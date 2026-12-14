@@ -1,7 +1,7 @@
 // N01: occurrence queue and active scene checkpoint candidate. A01 owns actual
 // active admission, storage, continuation and command/receipt replay.
 import * as C from '../chronicle.js';
-import {endedCycles,maxCycle,sceneReached} from '../store.js';
+import {endedCycles,maxCycle,sceneReached,cycLevels} from '../store.js';
 import {reject,count,positive} from './progress.js';
 import {accepted,copy,frozen,record,token,narrativeProjection,own} from './narrative-context.js';
 import {eligible,conditionValue,narrativeFacts} from './narrative-condition.js';
@@ -11,7 +11,7 @@ function whereValid(w,d){
   if(!record(w))return false;
   switch(w.kind){
     case 'first':case 'after':return true;
-    case 'card':return positive(w.cycle)&&w.cycle<=maxCycle(d)&&positive(w.L)&&w.L<=60&&w.L<=(w.cycle===1?d.maxL:d.cyc?.[w.cycle]?.maxL??1);
+    case 'card':return positive(w.cycle)&&w.cycle<=maxCycle(d)&&positive(w.L)&&w.L<=cycLevels(w.cycle)&&w.L<=(w.cycle===1?d.maxL:d.cyc?.[w.cycle]?.maxL??1);
     case 'ending':return positive(w.cycle)&&w.cycle<=endedCycles(d);
     case 'event':return token(w.event);
     default:return false;

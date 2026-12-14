@@ -16,7 +16,7 @@ import * as D from '../../assets/defense.js';
 const C='currency:coins',P='currency:parts',T='currency:relic-ticket';
 const must=r=>{assert.equal(r.ok,true,JSON.stringify(r));return r;};
 const cp=()=>structuredClone(createProgress());
-const level=(c,L)=>{const p=cp();if(c>1)p.maxL=61;for(let i=2;i<c;i++)p.cyc[i]={maxL:61,cur:60,stars:{},best:{},fails:{},roll:{}};if(c===1)p.maxL=L;else p.cyc[c]={maxL:L,cur:L,stars:{},best:{},fails:{},roll:{}};return p;};
+const level=(c,L)=>{const p=cp();if(c>1)p.maxL=116;for(let i=2;i<c;i++)p.cyc[i]={maxL:61,cur:60,stars:{},best:{},fails:{},roll:{}};if(c===1)p.maxL=L;else p.cyc[c]={maxL:L,cur:L,stars:{},best:{},fails:{},roll:{}};return p;};
 const activity={spGot:1,heroUses:2,spUp:3,flips:4};
 const campaign=(c,L,outcome='won')=>({runId:'c-'+c+'-'+L,kind:c===1?'campaign':c===2?'learning':'patrol',cycle:c,level:L,tag:'',outcome,troops:{end:100,peak:110},kills:23,crateCoins:13,specials:2});
 const terms={receipt:false,par:100,support:false,coinPct:30,joyPct:10,coinMultiplier:2,activity,deck:['mungchi'],runLead:'mungchi',currentLead:'mungchi',anyInput:true,restartCounts:true};
@@ -55,8 +55,8 @@ test('M01 campaign first clear, replay, loss, quit and receipt',()=>{
  assert.equal(planCampaignSettlement(p,{...f,kind:'attract'},terms).ok,false);
 });
 test('M01 ending gift one-time, learning and cycle selection',()=>{
- const p=level(1,60);assert.equal(planEnding(p,1).ok,false);
- const a=must(planCampaignSettlement(p,campaign(1,60),terms));
+ const p=level(1,115);assert.equal(planEnding(p,1).ok,false);
+ const a=must(planCampaignSettlement(p,campaign(1,115),terms));
  assert.equal(progressFacts(a.progress).endedCycles,1);
  const b=must(planEnding(a.progress,1));assert.equal(sum(walletDeltas(b),P),CALL.parts);
  assert.equal(sum(walletDeltas(must(planEnding(b.progress,1))),P),0);
@@ -103,7 +103,7 @@ test('M01 rejects inconsistent ledger; retry immutable and first milestones neve
  assert.equal(planEndlessSettlement(p,{...f,bank:f.bank+1},ectx).ok,false);
  assert.equal(planEndlessSettlement(p,{...f,ledger:[f.ledger[0],...f.ledger.slice(0,-1)]},ectx).ok,false);
 });
-const ctxAt=(L=5)=>({progress:level(1,L),town:{day:1},quest:{}});
+const ctxAt=(L=21)=>({progress:level(1,L),town:{day:1},quest:{}});
 const rich=()=>wallet({[C]:100000,[P]:1000});
 const sync=(ctx,w=rich())=>must(reduceDefense(createDefense(),ctx,{type:'sync-defense'},port(w))).defense;
 const legacy=(ctx,state,w)=>{
@@ -130,7 +130,7 @@ test('M03 alarm, settlement history and direct reward/defeat parity; battle dama
 });
 test('M03 auto / hire reward and failure cost parity with injected draws',()=>{
  for(const how of ['auto','hire'])for(const roll of [0,0.9999]){
-  const ctx=ctxAt(61),w=rich(),s=structuredClone(sync(ctx,w));s.fort.fac.tower=1;s.fort.scar=s.fort.scar.filter(id=>id!=='tower');
+  const ctx=ctxAt(116),w=rich(),s=structuredClone(sync(ctx,w));s.fort.fac.tower=1;s.fort.scar=s.fort.scar.filter(id=>id!=='tower');
   const d=legacy(ctx,s,w),due=G.raidDue(d);assert.ok(due);
   const cmd={type:how,c:due.c,k:due.k,pick:{guard:1},rolls:[roll,0.2]};
   const a=must(reduceDefense(s,ctx,cmd,port(w)));let i=0;
@@ -217,8 +217,8 @@ test('M03 direct admission consumable cost, free repair, repeated-blueprint draw
  assert.deepEqual(loss.defense,repair);assert.deepEqual(loss.wallet,w);
 });
 
-test('M03 briefing probability follows selected consumables, admission and actual auto result (L31)',()=>{
- const ctx=ctxAt(31),w=rich(),s=structuredClone(sync(ctx,w)),d=legacy(ctx,s,w);
+test('M03 briefing probability follows selected consumables, admission and actual auto result (L61)',()=>{
+ const ctx=ctxAt(61),w=rich(),s=structuredClone(sync(ctx,w)),d=legacy(ctx,s,w);
  const due=G.raidDue(d);assert.ok(due);assert.equal(due.k,6);
  const before=structuredClone({ctx,s,w});
  const base=defenseFacts(s,ctx,port(w));

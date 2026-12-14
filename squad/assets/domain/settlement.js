@@ -4,7 +4,7 @@
 import {CARD,MILESTONE,starsFor,coinsFor,endlessCoins} from '../core.js';
 import {campaignParts,bossSig,lapPick,KING_EVERY} from '../mates.js';
 import {CALL,MATES,AMMO,AMMO_IDS2,GUNS,GUN_IDS} from '../roster.js';
-import {chapterUnlocks,endedCycles,endlessUnlocks,totalStars,allStars} from '../store.js';
+import {chapterUnlocks,endedCycles,endlessUnlocks,totalStars,allStars,cycLevels} from '../store.js';
 import {WALLET_IDS as W} from '../catalog/wallet-data.js';
 import {deepFreeze} from './roster.js';
 import {editCycle,levelValid,count,positive,reject,progressFacts} from './progress.js';
@@ -74,7 +74,7 @@ export function planCampaignSettlement(progress,f,ctx){
   add(steps,W.coins,joy,'campaign-joy',{cycle:c,L,runId:f.runId});
   if(won){
     P.stars[L]=Math.max(prevStars,stars);P.best[L]=Math.max(P.best[L]??0,f.troops.end);
-    P.maxL=Math.max(P.maxL,L+1);P.cur=Math.max(P.cur,Math.min(60,L+1));P.fails[L]=0;
+    P.maxL=Math.max(P.maxL,L+1);P.cur=Math.max(P.cur,Math.min(cycLevels(c),L+1));P.fails[L]=0;
     if(!prevStars&&c<=2&&!P.roll[L])P.roll[L]=member(ctx.currentLead)?ctx.currentLead:'mungchi';
     p.cycle=Math.max(p.cycle,c);
   }else{P.fails[L]=(P.fails[L]??0)+1;if(!count(P.fails[L]))return reject('OVERFLOW');}

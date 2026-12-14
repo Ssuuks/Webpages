@@ -15,7 +15,8 @@ function projection(d,R,G,D,T){
     ...Object.fromEntries(T.DECOS.filter(x=>x.kind==='shop').map(x=>[shopItemId(x.id),d.town.buy?.[x.id]??0]))
   };
 }
-export function economicParity({S,R,M,G,D,T}){
+// lv: 판 번호 fixture. 기본값은 현재 제품(1회차 115판, 첫 경보 L20 뒤), 고정 oracle은 자기 값을 넘긴다.
+export function economicParity({S,R,M,G,D,T},lv={raid:21,shop:116}){
   const project=d=>projection(d,R,G,D,T);
   const seed=d=>{const result=planWalletChange(c,z,Object.entries(project(d)).map(([id,n])=>ch(id,n)));assert.equal(result.ok,true);return result.state;};
   const compare=(state,d,changes,operation,success)=>{
@@ -40,7 +41,7 @@ export function economicParity({S,R,M,G,D,T}){
   const next=M.nextStep(d.mates[id]);
   s=compare(s,d,[ch(signalId(id),-next.cost)],()=>M.stepUp(d,id),Boolean);
   // Direct defense grants one unique blueprint; subsequent success can grant another, not consume it.
-  d=S.defaults();d.maxL=5;d.coins=5000;d.parts=30;G.syncRaid(d);s=seed(d);
+  d=S.defaults();d.maxL=lv.raid;d.coins=5000;d.parts=30;G.syncRaid(d);s=seed(d);
   let rw=G.raidReward(d,1,1);
   assert.equal(rw.bp,G.BLUEPRINTS[0].id);
   s=compare(s,d,[ch(I.coins,rw.coin),ch(I.parts,rw.parts),ch(blueprintId(rw.bp),1)],()=>G.winRaid(d,1,1,{},()=>0),x=>!!x.bp);
@@ -65,7 +66,7 @@ export function economicParity({S,R,M,G,D,T}){
   assert.equal(cost.bpOk,true);
   s=compare(s,d,pay(cost.coin,cost.parts),()=>D.buildFac(d,'lamp'),x=>x.ok);
   // M05 shop: purchased quantity is stock, placement/progression remains with owner.
-  d=S.defaults();d.maxL=61;d.raid.done[60]='direct';d.coins=800;s=seed(d);
+  d=S.defaults();d.maxL=lv.shop;d.raid.done[60]='direct';d.coins=800;s=seed(d);
   const item=T.DECOS.find(x=>x.id==='shop_bench');
   s=compare(s,d,[...pay(item.price),ch(shopItemId(item.id),1)],()=>T.buy(d,item.id),x=>x.ok);
   s=compare(s,d,[...pay(item.price),ch(shopItemId(item.id),1)],()=>T.buy(d,item.id),x=>x.ok);

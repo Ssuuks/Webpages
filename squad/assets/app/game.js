@@ -1,7 +1,7 @@
 // AR-I-A01: single permanent game state = owner snapshots + A01 app slice.
 // The legacy `d` object used by existing screens is a detached READ projection
 // rebuilt after every committed revision; writing to it never persists.
-import {defaults,maxCycle} from '../store.js';
+import {defaults,maxCycle,CYCLE_LEVELS} from '../store.js';
 import {HERO_IDS,HERO_MAX_LV} from '../roster.js';
 import {createProgress} from '../domain/progress.js';
 import {createRoster,validateRoster,deepFreeze} from '../domain/roster.js';
@@ -42,7 +42,7 @@ export function validGame(catalog,game){
     (a.sceneRoute==null || (record(a.sceneRoute) && typeof a.sceneRoute.id==='string' &&
       record(a.sceneRoute.route) && ['hub','card','ending-ack'].includes(a.sceneRoute.route.kind) &&
       (a.sceneRoute.route.kind==='hub'||(Number.isSafeInteger(a.sceneRoute.route.cycle)&&a.sceneRoute.route.cycle>0)) &&
-      (a.sceneRoute.route.kind!=='card'||(Number.isSafeInteger(a.sceneRoute.route.L)&&a.sceneRoute.route.L>=1&&a.sceneRoute.route.L<=60))));
+      (a.sceneRoute.route.kind!=='card'||(Number.isSafeInteger(a.sceneRoute.route.L)&&a.sceneRoute.route.L>=1&&a.sceneRoute.route.L<=CYCLE_LEVELS))));
 }
 /** M04 read/plan port over one wallet snapshot. */
 export const walletPort=(catalog,wallet)=>({

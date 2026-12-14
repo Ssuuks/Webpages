@@ -39,7 +39,7 @@ try{
  const first=await page.evaluate(async()=>{
    const C=await import('/squad/assets/core.js'), S=await import('/squad/assets/store.js'), R=await import('/squad/assets/roster.js'), M=await import('/squad/assets/mates.js');
    const A=window.__arReward;
-   const d=S.defaults();d.maxL=61;d.cur=61;d.endSeen=1;d.set.sound=false;d.set.music=false;M.joinByProgress(d);S.save(d);
+   const d=S.defaults();d.maxL=116;d.cur=116;d.endSeen=1;d.set.sound=false;d.set.music=false;M.joinByProgress(d);S.save(d);
    const st=C.newEndless({seed:21,start:100,fire:10,hero:{id:'mungchi',lv:1},unl:1});
    for(let i=0;i<12000&&!st.boss&&st.phase==='run';i++)C.step(st,C.botInput(st));
    if(!st.boss||st.phase!=='arena')throw Error('arena fixture unreachable');

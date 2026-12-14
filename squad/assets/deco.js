@@ -6,6 +6,7 @@ import { partsEvent } from './playlog.js';
    - 판 규칙은 건드리지 않는다. */
 import { BIOMES, MATES, MATE_IDS } from './roster.js';
 import { endedCycles, maxCycle, allStars, placedN } from './store.js';
+import { worldStart, worldEnd, settledBy } from './c1.js';
 import { townStage, townDay, BUILDINGS, dawnLoops, dawnPop, DAWN } from './town.js';
 import { guardOn, raidDue } from './guard.js';
 import { pityOf } from './mates.js';
@@ -75,7 +76,8 @@ export function star3(d, b) {
   for (let c = 1; c <= maxCycle(d); c++) {
     const stars = c === 1 ? d.stars : d.cyc && d.cyc[c] && d.cyc[c].stars;
     let n = 0;
-    for (let L = 10 * b + 1; L <= 10 * b + 10; L++) if ((stars && stars[L] | 0) >= 3) n++;
+    const [a, z] = c === 1 ? [worldStart(b), worldEnd(b)] : [10 * b + 1, 10 * b + 10];   // BT-C: 1회차는 c1.js 지역(15 · 20판), 2회차부터 10판 장
+    for (let L = a; L <= z; L++) if ((stars && stars[L] | 0) >= 3) n++;
     best = Math.max(best, n);
   }
   return best;
@@ -84,7 +86,7 @@ function progressOwned(d) {
   const out = {};
   const add = (id, n = 1) => { if (n > 0) out[id] = Math.max(out[id] || 0, n); };
   for (let b = 0; b < BIOMES.length; b++) {
-    if ((d.maxL | 0) > 10 * (b + 1) || endedCycles(d) >= 1) add(`${BIOMES[b].id}_base`);
+    if ((d.maxL | 0) > worldEnd(b) || endedCycles(d) >= 1) add(`${BIOMES[b].id}_base`);   // BT-C: 그 지역 대왕(c1.js 지역 끝)을 깼다
     const n = star3(d, b);
     for (let j = 0; j < DECO.star.length; j++) if (n >= DECO.star[j]) add(`${BIOMES[b].id}_s${j + 1}`);
     if (dawnLoops(d, b) >= 1) add(`${BIOMES[b].id}_sp`);
@@ -105,7 +107,10 @@ export function decoOwned(d) {
   return out;
 }
 /* 꾸미기를 놓을 수 있는 건물(화면의 잠금과 같다 — townview lockedById): 무전탑은 1회차 엔딩 뒤, 막사 · 방어 시설은 수비대 결성 뒤 */
+/* BT-C: 첫 정착(P01 L15 승리) 전에는 마을이 없어 꾸미기도 놓지 못한다 */
+export const settledTown = (d) => maxCycle(d) > 1 || endedCycles(d) >= 1 || settledBy(d.maxL);
 export function placeOpen(d, bid) {
+  if (!settledTown(d)) return false;
   if (bid === 'radio') return endedCycles(d) >= 1;
   if (bid === 'guard' || bid === 'fort') return guardOn(d);
   return PLACES.includes(bid);
