@@ -46,7 +46,7 @@ export const E5_BATTLE = [
   mod('medkit', 1, [{ kind: 'heal.mul', value: lv(2) }]),
   mod('recruit', 1, [{ kind: 'gain.mul', value: lv(2), causes: ['skill'] }]),
   mod('gatekeep', 1, [{ kind: 'gate.reduce', value: lv(0.5) }]),
-  mod('swift', 1, [{ kind: 'move.mul', value: lv(2) }]),
+  mod('swift', 1, [{ kind: 'gate.reduce', value: lv(0.25) }]),
   mod('power', 2, [{ kind: 'attack.mul', value: lv(2, 3), src: ['body'] }]),
   mod('haste', 1, [{ kind: 'attack.speed', value: lv(1.5), src: ['body', 'special'] }]),
   mod('frost', 2, [{ kind: 'attack.rider', ids: ['l2effect:chill', 'l2effect:burn'], src: ['body'] }]),
@@ -57,10 +57,8 @@ export const E5_BATTLE = [
   // Finite composition (V2-01): strong multipliers per point and a 0x one declared after them (sorted id order).
   mod('surge', 1, [{ kind: 'gain.mul', value: lv(100) }]),
   mod('tonic', 1, [{ kind: 'heal.mul', value: lv(100) }]),
-  mod('jet', 1, [{ kind: 'move.mul', value: lv(10) }]),
   mod('zgain', 1, [{ kind: 'gain.mul', value: lv(0) }]),
   mod('zheal', 1, [{ kind: 'heal.mul', value: lv(0) }]),
-  mod('zmove', 1, [{ kind: 'move.mul', value: lv(0) }]),
   mod('zmul', 1, [{ kind: 'attack.mul', value: lv(0), src: ['body'] }]),
   mod('rush', 1, [{ kind: 'attack.mul', value: lv(2), src: ['body'] }], { duration: 1 }),
   ...[['capa',0,8],['capb',8,16],['capc',16,MAX_RIDERS-3],['capd',MAX_RIDERS-3,MAX_RIDERS+1]].map(([key,start,end])=>
