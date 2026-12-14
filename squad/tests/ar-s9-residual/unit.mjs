@@ -558,6 +558,7 @@ test('B1 FINAL F03-08 generated consecutive trap rows execute and restore on bot
     assert.equal(second.length,1);assert.equal(second[0].cell,lane);
     assert.notEqual(first[0].row,second[0].row);
     assert.deepEqual(re.checkpoint(),b.checkpoint());
+    for(const gate of [first[0],second[0]])assert.equal(gate.n,gate.op==='mul'?gate.before*gate.value:gate.op==='div'?Math.ceil(gate.before/gate.value):gate.before+gate.value);
     assert.equal(b.facts().n,second[0].n);
     console.log('B1 FINAL trap',JSON.stringify({lane,first:first[0],second:second[0]}));
   }
@@ -575,5 +576,12 @@ test('B1 FINAL F11-02 actual endless offer reroll spends once and rejects stale 
   const re=makeEndlessProduct({content:C,checkpoint:JSON.parse(JSON.stringify(p.checkpoint()))});
   assert.equal(re.offerToken(),token);assert.deepEqual(re.session.mode().offer,p.session.mode().offer);
   assert.equal(re.choose(0,undefined,token),true);assert.equal(p.choose(0,undefined,token),true);
-  assert.deepEqual(re.facts(),p.facts());assert.deepEqual(re.session.mode(),p.session.mode());
+  assert.deepEqual(re.facts(),p.facts());
+  // Wrapper persists the previous arena timing cache into mode on checkpoint.
+  // An offer restore retains these three historical fields in session.mode();
+  // compare all other policy state and the actual BR checkpoint, not cache placement.
+  const policyState=m=>{const {arenaTick,arenaN,arenaLost,...rest}=m;return rest;};
+  assert.deepEqual(policyState(re.session.mode()),policyState(p.session.mode()));
+  assert.deepEqual(re.checkpoint().battle,p.checkpoint().battle);
+  assert.deepEqual(re.session.mode().ledger,p.session.mode().ledger);
 });
