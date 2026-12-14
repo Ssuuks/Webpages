@@ -59,7 +59,7 @@ export function buildView(st, l2, content, start) {
     field: { row:st.field.row, props:st.field.props.flatMap(p=>{
       const e=byId.get(p.l2);
       return e?.alive&&!p.bit?[{id:p.id,def:p.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,
-        halfX:def(p.def).halfX,rewardKey:p.rewardKey,open:!e.hittable}]:[];
+        halfX:p.halfX??def(p.def).halfX,rewardKey:p.rewardKey,open:!e.hittable}]:[];
     }) },
     foes:st.foes.active.flatMap(f=>{
       const e=byId.get(f.l2);
