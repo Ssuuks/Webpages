@@ -14,7 +14,7 @@ import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemp
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
-import { BOSS_PAT } from '../roster.js';
+import { BOSS_PAT, BOSS_PATTERN_VARIANTS } from '../roster.js';
 import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
@@ -625,7 +625,7 @@ function runtime(cfg, content, st0, l20, ports) {
         return sh.kind==='line'&&anyPart(shape,{...shape,x,z:sq.z},p=>
           inLine(t.ox,t.oz,t.dx,t.dz,t.extent?.length??sh.length.value,t.extent?.width??sh.width.value,p));
       };
-      const guarded=st.foes.boss.tele.filter(t=>['slam','wide','double'].includes(t.role)&&!hit(t,prevX));
+      const guarded=st.foes.boss.tele.filter(t=>BOSS_PATTERN_VARIANTS[t.role]?.guardReentry===true&&!hit(t,prevX));
       const enters=x=>guarded.some(t=>hit(t,x));
       if(enters(sq.x)){
         let safe=prevX,unsafe=sq.x;
