@@ -34,12 +34,12 @@ export function createSquad(def, x = 0, z = 0) {
 export const STOP = 100;
 /** R2 movement: input {dir:-1|0|1, tx?:number}. Forward speed `fwd` (0 in arena). Returns nothing; owns x/vx/z.
  *  tx (finger/mouse drag): the squad is placed at tx this tick (1:1 follow, no speed limit; the caller sends the
- *  current x plus the drag delta). dir (keyboard hold): accelerate to fixed VMAX (TURN when reversing), brake
+ *  current x plus the drag delta). Direct placement has no stored momentum. dir (keyboard hold): accelerate to fixed VMAX (TURN when reversing), brake
  *  with STOP on release. */
 export function moveSquad(sq, input, fwd) {
   if (input && Number.isFinite(input.tx)) {
     const x = Math.max(-EDGE, Math.min(EDGE, input.tx));
-    sq.vx = (x - sq.x) / DT; sq.x = x; sq.z += fwd * DT;
+    sq.vx = 0; sq.x = x; sq.z += fwd * DT;
     return;
   }
   const want = input && (input.dir === 1 || input.dir === -1) ? input.dir : 0;

@@ -22,6 +22,7 @@ import { PATCH } from './patch.js';
 import {createProductBattleContent,productCombos,productContentDescriptions} from './battle/product.js';
 import {createCampaignSession,restoreCampaignSession} from './battle/campaign-session.js';
 import {campaignBotInput,newCampaignDisplay,syncCampaignView} from './battle/campaign-view.js';
+import {createDragInput} from './battle/drag-input.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
@@ -215,8 +216,7 @@ function nextCapText(stage, kind) {
 /* 끌기(손가락·마우스 공통, pointer 이벤트): 화면 어디든 누른 채 옆으로 끌면 분대가 손가락과 1:1로 같은 거리만큼 옮겨진다.
    누른 자리로 뛰지 않고(상대 이동), 길 끝에서 더 끌어도 되돌리는 순간 바로 따라온다. 바람·벽에 밀린 자리에서 이어 간다.
    키보드 ← →(A·D)는 책상 시험용으로 남긴다 */
-const pointers = new Map();
-let activeId = null;
+const drag = createDragInput();
 const keys = { left: false, right: false };
 let anyInput = false;
 let blurred = false;
@@ -227,25 +227,17 @@ function onDown(e) {
   if (mode !== 'play' && mode !== 'card') return;
   if (e.target.closest && e.target.closest('button')) return;
   e.preventDefault();
-  pointers.set(e.pointerId, { x: e.clientX, used: e.clientX });
-  activeId = e.pointerId;
+  drag.down(e.pointerId, e.clientX);
   try { cvs.setPointerCapture(e.pointerId); } catch { /* 무시 */ }
   if (mode === 'play') markInput();
 }
 function onMove(e) {
-  const p = pointers.get(e.pointerId);
-  if (!p) return;
-  p.x = e.clientX;
-  if (mode === 'play' && Math.abs(p.x - p.used) > 8 && !data.tips.dragged) markTip('dragged');   // 끌기를 써 봤으면 보스전 '끌기' 안내는 그만
+  const dx = drag.move(e.pointerId, e.clientX);
+  if (mode === 'play' && dx !== null && Math.abs(dx) > 8 && !data.tips.dragged) markTip('dragged');
 }
 function onUp(e) {
-  pointers.delete(e.pointerId);
-  if (activeId === e.pointerId) {
-    activeId = null;
-    for (const id of pointers.keys()) activeId = id;   // 남아 있는 손가락 중 마지막 — 지금 자리에서 이어 간다(예전 기준점으로 튀지 않게)
-    const p = activeId != null ? pointers.get(activeId) : null;
-    if (p) p.used = p.x;
-  }
+  drag.up(e.pointerId, e.type === 'pointerup' ? e.clientX : undefined);
+  if (mode !== 'play' && !drag.held) drag.discard();
 }
 function markInput() {
   if (!anyInput) {
@@ -260,11 +252,10 @@ function endTutorial() {
 function currentInput() {
   let dir = 0;
   let tx = null;
-  const p = activeId != null ? pointers.get(activeId) : null;
-  if (p && s) {
-    // 지난 틱 뒤로 끈 만큼만 옮긴다(한 프레임에 틱이 여럿이면 첫 틱이 다 쓰고 나머지는 제자리)
-    tx = Math.max(-EDGE, Math.min(EDGE, s.squad.x + (p.x - p.used) * DRAG_M_PER_PX()));
-    p.used = p.x;
+  const dx = drag.take();
+  if (dx !== null && s) {
+    // Apply the last unconsumed delta even if the pointer has already been released.
+    tx = Math.max(-EDGE, Math.min(EDGE, s.squad.x + dx * DRAG_M_PER_PX()));
   }
   if (keys.left !== keys.right) { dir = keys.left ? -1 : 1; tx = null; }
   const br=brFor(s);
@@ -303,8 +294,7 @@ window.addEventListener('keyup', (e) => {
 window.addEventListener('blur', () => {
   blurred = true;
   keys.left = keys.right = false;
-  pointers.clear();
-  activeId = null;
+  drag.clear();
   pickArm = null;   // 3택 1은 그대로 둔다(판은 어차피 멈춰 있다) — 누르던 카드만 잊는다
   if (mode === 'play') pause();
 });
@@ -1691,8 +1681,7 @@ function startLevel(L, opts = {}) {
   $('spChips').textContent = '';
   spKey = 0;
   hudCache = '';
-  pointers.clear();
-  activeId = null;
+  drag.clear();
   const token = ++startToken;
   if (opts.quick) {
     const first = L === 1 && runCycle === 1 && firstSortie(data);
@@ -1741,8 +1730,7 @@ function startRaid(level, st, meta) {
   $('spChips').textContent = '';
   spKey = 0;
   hudCache = '';
-  pointers.clear();
-  activeId = null;
+  drag.clear();
   ++startToken;
   prepBiome(level.L, meta.c, 'raid');
   lv = level;
@@ -2255,8 +2243,7 @@ function startEndless(opts = {}) {
   $('spChips').textContent = '';
   spKey = 0;
   hudCache = '';
-  pointers.clear();
-  activeId = null;
+  drag.clear();
   run = null;
   const token = ++startToken;
   if (opts.quick) {
@@ -2755,8 +2742,7 @@ function openPick() {
   if (!s || attract || !offerOf(s)) return;
   mode = 'pick';
   acc = 0;
-  pointers.clear();
-  activeId = null;
+  drag.clear();
   keys.left = keys.right = false;
   pickAt = performance.now();
   pickArm = null;
@@ -2987,10 +2973,8 @@ async function beginOwned(L) {
   setSkillFace();
   show(null);
   // 카드가 떠 있을 때부터 누르고 있던 손가락은 그대로 이어서 쓴다
-  if (pointers.size) {
-    for (const id of pointers.keys()) activeId = id;
-    markInput();
-  }
+  drag.discard();   // pre-battle motion must not jump the squad on the first tick
+  if (drag.held) markInput();
   requestWake();
   armHistory();
   // 카드가 떠 있는 동안 다른 앱으로 갔으면 멈춘 채로 시작
@@ -3011,8 +2995,7 @@ function pause() {
   mode = 'pause';
   $('pRestart').textContent = isEndless() ? '여기서 끝내고 새로 시작' : '처음부터 다시';
   $('pSaveQuit').textContent = isRaid() ? '그만두고 마을로' : '저장하고 나가기';
-  pointers.clear();
-  activeId = null;
+  drag.clear();
   keys.left = keys.right = false;
   releaseWake();
   saveRunNow();
@@ -3442,8 +3425,7 @@ function showGuide(text, head = '안내', icon = '') {
   guideHold = true;
   guideAt = performance.now();
   keys.left = keys.right = false;
-  pointers.clear();
-  activeId = null;
+  drag.clear();
   setTimeout(() => { if (guideHold) $('guideOk').focus({ preventScroll: true }); }, 30);
 }
 function closeGuide() {

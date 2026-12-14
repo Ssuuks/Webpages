@@ -133,7 +133,7 @@ test('drag input places the squad 1:1 in one tick; keyboard keeps acceleration',
   const sq = { x: 0, vx: 0, z: 0 };
   moveSquad(sq, { dir: 0, tx: 2.7 }, 10);
   assert.equal(sq.x, 2.7);                       // 한 틱에 끈 자리 그대로(예전: 최고 11m/s로 쫓아감)
-  assert.ok(Math.abs(sq.vx - 2.7 / DT) < 1e-9);
+  assert.equal(sq.vx, 0);   // direct positioning must not become keyboard momentum
   assert.ok(Math.abs(sq.z - 10 * DT) < 1e-12);
   moveSquad(sq, { dir: 0, tx: 99 }, 0);
   assert.equal(sq.x, EDGE);                      // 길 끝에서 멈춘다
@@ -144,4 +144,42 @@ test('drag input places the squad 1:1 in one tick; keyboard keeps acceleration',
   assert.ok(k.vx > 0 && k.vx < VMAX);            // 키보드는 한 틱에 최고 속도가 되지 않는다
   for (let i = 0; i < 60; i++) moveSquad(k, { dir: 1 }, 0);
   assert.ok(Math.abs(k.vx) <= VMAX + 1e-9 || k.x === EDGE);
+});
+
+import {createDragInput} from '../../assets/battle/drag-input.js';
+test('drag release stops at the chosen position even after a fast swipe', () => {
+  for (const x of [0.1, 0.625, 1, 2.7, -2.7]) {
+    const sq = {x:0,vx:0,z:0};
+    moveSquad(sq,{tx:x},0);
+    for(let i=0;i<60;i++) moveSquad(sq,{dir:0},0);
+    assert.equal(sq.x,x);
+    assert.equal(sq.vx,0);
+  }
+});
+test('pointerup retains the final unconsumed delta exactly once', () => {
+  const d=createDragInput(), sq={x:0,vx:0,z:0}, mPerPx=0.03125;
+  const step=()=>{const dx=d.take();moveSquad(sq,dx===null?{dir:0}:{tx:sq.x+dx*mPerPx},0);};
+  d.down(1,100);d.move(1,120);step();
+  assert.equal(sq.x,0.625);
+  d.move(1,135);d.up(1,140);step();
+  assert.equal(sq.x,1.25);
+  assert.equal(d.held,false);
+  for(let i=0;i<60;i++)step();
+  assert.equal(sq.x,1.25);
+  d.down(2,300);d.up(2,280);step();
+  assert.equal(sq.x,0.625);
+});
+test('drag handoff, cancel and clear cannot jump or replay stale input', () => {
+  const d=createDragInput();
+  d.down(1,100);d.move(1,120);d.down(2,300);d.move(2,310);
+  assert.equal(d.take(),30);
+  d.move(1,150);d.up(2,315);
+  assert.equal(d.take(),5);
+  d.move(1,145);d.up(1,undefined);
+  assert.equal(d.take(),-5);
+  assert.equal(d.take(),null);
+  d.down(3,200);d.move(3,250);d.clear();
+  assert.equal(d.take(),null);
+  d.down(4,200);d.move(4,250);d.discard();
+  assert.equal(d.take(),0);
 });
