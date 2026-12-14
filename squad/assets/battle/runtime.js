@@ -233,6 +233,11 @@ function admitConfig(c, content) {
   const ids = [...(l.hero ? [l.hero] : []), ...(l.supports ?? [])];
   if (l.kitMode !== undefined && !['attack','defense'].includes(l.kitMode)) bad('config.loadout.kitMode', 'attack|defense');
   if (l.kitLevels !== undefined && (!l.kitLevels || typeof l.kitLevels !== 'object' || Array.isArray(l.kitLevels) || Object.entries(l.kitLevels).some(([id, lv]) => !ids.includes(id) || !Number.isSafeInteger(lv) || lv < 1 || lv > 10))) bad('config.loadout.kitLevels', 'equipped kit IDs with level 1..10');
+  if(l.kitResonance!==undefined){
+    const q=l.kitResonance;
+    if(m.kind!=='endless'||!q||typeof q!=='object'||Array.isArray(q)||Object.entries(q).some(([id,v])=>!ids.includes(id)||!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).some(k=>!['factor','reductionCap'].includes(k))||!Number.isFinite(v.factor)||v.factor<1||v.factor>Number.MAX_SAFE_INTEGER||(v.reductionCap!==undefined&&(!id.startsWith('bhero:')||!Number.isFinite(v.reductionCap)||v.reductionCap<0||v.reductionCap>1))))
+      bad('config.loadout.kitResonance','equipped endless kit factors and optional leader reduction cap required');
+  }
   if (l.referenceTroops !== undefined && (!Number.isSafeInteger(l.referenceTroops) || l.referenceTroops < 1 || l.referenceTroops > sq.nMax)) bad('config.loadout.referenceTroops', 'positive reference troops within nMax');
   if (l.referenceTroops === undefined && ids.some(id => kitActions(kitForMode(defOf(content, id, id.split(':')[0]), l.kitMode)).some(usesReferenceTroops))) bad('config.loadout.referenceTroops', 'required by ratio troop grant');
   // §6.1 / V1-04: the activation window covers the longest allied reach so a dormant body never hides a hittable target.
@@ -293,6 +298,7 @@ function runtime(cfg, content, st0, l20, ports) {
     def: id => content.battle.require(nsOf(id), id).data,
     kit: id => kitForMode(content.battle.require(nsOf(id), id).data, cfg.loadout.kitMode),
     kitLevel: id => cfg.loadout.kitLevels?.[id] ?? 1,
+    kitResonance: id => cfg.loadout.kitResonance?.[id]?.factor ?? 1,
     newId: () => S.st.nextId++,
     link: (l2id, rec) => { S.st.registry[l2id] = rec; },
     drop: l2id => { S.l2.remove(l2id); tomb(l2id); },
@@ -330,6 +336,19 @@ function runtime(cfg, content, st0, l20, ports) {
   }
   const supportMultipliers = ['attack.mul','attack.speed','heal.mul','gain.mul','move.mul','facility.attack','kit.charge','kit.duration'];
   const supportAbsolute = ['heal.periodic','loss.reduce','loss.contact','gate.reduce'];
+  // Resonance scales the existing numeric contribution once. Multipliers
+  // grow their bonus above 1; reductions/rates grow their amount. IDs,
+  // riders, counts and field actions are not silently redefined.
+  const resonanceMultipliers = [...supportMultipliers,'support.amp','foe.move','boss.rate','facility.dur'];
+  const resonanceAbsolute = [...supportAbsolute,'gate.bonus','death.guard','loss.evade'];
+  function resonanceValue(inst,e,v){
+    if(!['kit','skill'].includes(inst.owner))return v;
+    const q=cfg.loadout.kitResonance?.[inst.src],point=e.kind;
+    if(!q||(!resonanceMultipliers.includes(point)&&!resonanceAbsolute.includes(point)))return v;
+    const origin=resonanceMultipliers.includes(point)?1:0, p=MOD_POINTS[point];
+    const max=q.reductionCap!==undefined&&['loss.reduce','loss.contact','gate.reduce','death.guard','loss.evade'].includes(point)?Math.max(v,Math.min(p.max,q.reductionCap)):p.max;
+    return Math.max(p.min,Math.min(max,origin+(v-origin)*q.factor));
+  }
   /** Contributions of a point in the fixed order: bmod declaration order, owner order, source id, then effect order. */
   function contributions(point) {
     modIndex();
@@ -343,9 +362,10 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const {inst,e} of effects) {
       if (point === 'move.mul' && e.terrain !== undefined && BF.onPad(ctx) !== (e.terrain === 'pad')) continue;
       let v = e.kind === 'attack.rider' ? e.ids[inst.lv - 1] : e.kind === 'attack.profile' ? null : e.value[inst.lv - 1];
+      v=resonanceValue(inst,e,v);
       // Only original numeric support contributions are amplified, once. Never recurse or amplify the amplifier itself.
       if (['kit','skill'].includes(inst.owner) && inst.src.startsWith('bsupport:') && (supportMultipliers.includes(point) || supportAbsolute.includes(point))) {
-        const amp = finiteProduct((effectsByPoint.get('support.amp')??[]).filter(x=>x.inst.src!==inst.src&&['kit','skill'].includes(x.inst.owner)&&x.inst.src.startsWith('bsupport:')).map(x=>x.e.value[x.inst.lv-1]),4);
+        const amp = finiteProduct((effectsByPoint.get('support.amp')??[]).filter(x=>x.inst.src!==inst.src&&['kit','skill'].includes(x.inst.owner)&&x.inst.src.startsWith('bsupport:')).map(x=>resonanceValue(x.inst,x.e,x.e.value[x.inst.lv-1])),4);
         if (amp !== 1) { const origin = supportMultipliers.includes(point) ? 1 : 0; const p = MOD_POINTS[point]; v = Math.max(p.min, Math.min(p.max, origin + (v - origin) * amp)); }
       }
       out.push({ inst, e, v });
@@ -384,7 +404,7 @@ function runtime(cfg, content, st0, l20, ports) {
       const m = modDef(a.mod);
       upsertMod(a.mod, 'skill', k.def, kitModLevel(a, ctx.kitLevel(k.def), m.maxLv), BA.kitDuration(a.duration ?? (d.duration || null) ?? m.duration ?? null, durationMul, 3600), m.uses ?? null);
       cues.push({ kind: 'modOn', mod: a.mod, owner: 'skill', src: k.def });
-    } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, kitTroopGrant(a, ctx.kitLevel(k.def), cfg.loadout.referenceTroops), 'skill', sqDef, pipe());
+    } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, Math.floor(kitTroopGrant(a, ctx.kitLevel(k.def), cfg.loadout.referenceTroops)*ctx.kitResonance(k.def)), 'skill', sqDef, pipe());
     else if (a.kind === 'fieldAction') {
       // The cast pre-check (fieldCheck) already admitted it; nothing changed between the check and here.
       const why = BF.fieldAction(ctx, a, false);
