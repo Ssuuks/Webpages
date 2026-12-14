@@ -40,7 +40,7 @@ import { firstSortie, recallDue, settleDue, chiefSceneDue, bossBand, patName, ar
 import { raidRecord } from './guard.js';
 import { FACS, facOn, facLv } from './defense.js';
 import { newsLeft, newsText, labOpt, bonusCoins } from './village.js';
-import { plazaInfo, bondInfo, campInfo, winLine, shoutOf, peekBond } from './bond.js';
+import { plazaInfo, bondInfo, campInfo, winLine, shoutOf, peekBond, pairLine } from './bond.js';
 import * as BR from './br.js';
 import { sendInfo } from './send.js';
 import { questInfo, notesInfo } from './quest.js';
@@ -745,6 +745,15 @@ const matesView = createMatesView({
   data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
   petOpen: () => petOpen(), pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
+  showPair: () => {
+    if (modalOpen() || mode !== 'hero') return false;
+    // Use the original current-deck and both released bond-stage requirements.
+    const pair = pairLine(data, deckIds(data));
+    if (!pair) return false;
+    const opened = story.playExcerpt('동료 이야기', pair.lines.map(([who,text]) => ({who,text})));
+    if (opened) { sfx.click(); armHistory(); }
+    return opened;
+  },
   bondEpisode: (id,lv) => BR.bondEpisode(data,id,lv),
   showBondEpisode: (id,lv) => {
     if (modalOpen() || mode !== 'hero') return false;

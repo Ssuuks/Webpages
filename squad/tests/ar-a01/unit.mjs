@@ -692,6 +692,13 @@ test('C1 later anchors: scoped cards, first-clear scenes and no C2 reveal',async
   assert.ok(!missing.some(l=>['cat','penguin','nabi','click'].includes(l.who)));
   assert.ok(linesOf(sceneById('dawn1_4'),row(76)).some(l=>l.text.includes('그날 돌아오지 못한')));
   assert.ok(linesOf(sceneById('dawn1_5'),row(96)).some(l=>l.text.includes('20:41')));
+  const newt=sceneById('join_newt');
+  assert.ok(!dueScenes(row(80),{kind:'after'}).includes(newt));
+  assert.ok(!dueScenes(row(81),{kind:'after'}).includes(newt));
+  const joined={...row(81),mates:{newt:{}}};
+  assert.ok(dueScenes(joined,{kind:'after'}).includes(newt));
+  assert.ok(linesOf(newt,joined).some(l=>l.text.includes('주변 거주지에 제한적으로 전력을 공급')));
+  assert.ok(!dueScenes({...joined,story:{seen:['join_newt']}},{kind:'after'}).includes(newt));
   assert.ok(!linesOf(sceneById('br_p06_park_entry'),row(96)).some(l=>l.text.includes('하루')));
   assert.ok(linesOf(sceneById('confession'),row(111)).some(l=>l.text.includes('하루')));
   assert.ok(!linesOf(sceneById('ending1'),row(116)).some(l=>l.text.includes('부활')));

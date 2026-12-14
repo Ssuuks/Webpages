@@ -391,6 +391,8 @@ export const SCENES = [
   { id: 'join_newt', grp: '1회차 5장 · 용암 협곡', title: '영차 합류 — 협곡 갱도', when: { join: 'newt' }, lines: [
     { who: 'narr', text: '협곡 갱도 입구. 어디선가 노랫소리가 들린다.' },
     { who: 'newt', text: '허허, 종소리 듣고 왔나! 어깨 좀 빌려 주게. 영차! …허리야.' },
+    // C1-P05 EP1: approved fact only; leave draft cast dialogue and settlement out.
+    { who: 'narr', text: '영차는 이미 주변 거주지에 제한적으로 전력을 공급해 온 작업반장이다.' },
   ] },
   { id: 'dawn1_5', grp: '1회차 5장 · 용암 협곡', title: '새벽 — 불이 켜지는 마을', when: { cycle: 1, L: levelAt(4, 20), clear: true }, lines: [
     {"who":"narr","text":"넘치던 불길이 잦아들고, 침식에 끌려 움직이던 빈 수레가 멈춘다. 셔터가 더 이상 오르내리지 않는다."},

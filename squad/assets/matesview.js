@@ -162,8 +162,10 @@ export function createMatesView(ctx) {
     const pair = pairLine(d, deckIds(d));
     pairBox.hidden = !pair;
     if (pair) {
-      pairBox.append(el('b', '', '짝 대화'));
-      for (const [mate, text] of pair.lines) pairBox.append(el('p', '', `${MATES[mate].name}: “${text}”`));
+      const read = el('button', 'btn', `${pair.ids.map(id => MATES[id].name).join(' · ')} 대화 보기`);
+      read.type = 'button';
+      read.addEventListener('click', () => ctx.showPair());
+      pairBox.append(read);
     }
     // 고른 동료
     const id = view, M = MATES[id], m = mateOf(d, id);
