@@ -425,13 +425,13 @@ export function bossUpdate(ctx) {
   };
   if (d.gap === undefined) { for (const i of due) start(i); return; }
   if (t + 1e-9 < b.gapT) return;
-  if(b.tele.length&&due.some(i=>d.patterns[i].kind==='charge'))return;
+  if(b.tele.length&&due.some(i=>d.patterns[i].kind==='charge'&&d.patterns[i].up))return;
   // One start per gap: a weighted draw (ai stream) among the due patterns that can start now (charge: only alone).
   const ok = due.filter(i => canStart(ctx, b, ee, i) && !(d.patterns[i].kind === 'charge' && b.tele.length));
   if (!ok.length) return;
-  // A due charge must get a quiet window. Without this reservation overlapping
+  // A due enhanced charge must get a quiet window. Preserve base draw order. Without this reservation overlapping
   // repeats and strikes can keep it from ever starting in late learned pools.
-  const waitingCharge=due.find(i=>d.patterns[i].kind==='charge');
+  const waitingCharge=due.find(i=>d.patterns[i].kind==='charge'&&d.patterns[i].up);
   if(waitingCharge!==undefined){
     if(b.tele.length||!canStart(ctx,b,ee,waitingCharge))return;
     start(waitingCharge);b.gapT=t+d.gap;return;
