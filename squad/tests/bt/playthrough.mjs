@@ -6,7 +6,7 @@ import { install } from '../ar-a01/dom-stub.mjs';
 install();
 const errors = [];
 process.on('unhandledRejection', (e) => errors.push(e));
-process.on('uncaughtException', (e) => errors.push(e));
+process.on('uncaughtException', (e) => { errors.push(e); process.stdout.write('UNCAUGHT ' + (e?.stack || e) + '\n'); });
 const origError = console.error;
 console.error = (...a) => errors.push(a);
 console.warn = () => {};
@@ -51,8 +51,9 @@ for (let n = 0; n < N; n++) {
       const bought = [];
       for (let k = 0; k < 12; k++) {
         const id = k % 2 ? 'fire' : 'start';
-        const r = await sq.app.dispatch({ type: 'owner', owner: 'M02', command: { type: 'raise-upgrade', id } });
-        if (!r.ok) { bought.push(id + ':' + r.code); break; }
+        const before = sq.data.coins;
+        await sq.upgrade('raise-upgrade', id);   // 화면 버튼과 같은 경로(buyUpgrade)
+        if (sq.data.coins >= before) { bought.push(id + ':no'); break; }
         bought.push(id);
       }
       out.push({ n, buy: bought.join(',') }); out.push({ n, town: true, presettle: el('scrTown').dataset?.presettle ?? null, raid: el('raidBand')?.hidden === false, playL: el('tPlayL').textContent }); click('btnPlay'); }
