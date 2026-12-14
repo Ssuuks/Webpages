@@ -12,5 +12,5 @@ assert.equal(git('rev-parse','HEAD'),sha);
 assert.equal(git('status','--porcelain','--untracked-files=no'),'');
 const names={S:'store',R:'roster',M:'mates',G:'guard',D:'defense',T:'deco'};
 const modules=Object.fromEntries(await Promise.all(Object.entries(names).map(async ([k,v])=>[k,await import(pathToFileURL(resolve(root,'squad/assets/'+v+'.js')).href)])));
-assert.ok(economicParity(modules));
+assert.ok(economicParity(modules,{raid:5,shop:61}));   // 고정 oracle은 1회차 60판, 첫 경보 L5
 console.log('M04 pinned oracle: representative legacy economic transactions PASS',sha);

@@ -2,6 +2,7 @@ import { ValidationError, requireCount, requireUint32 } from '../kernel/contract
 import { createRng, rand, snapshotRng, restoreRng } from '../kernel/rng.js';
 
 import { BASIC_UPGRADE_PRICE } from '../catalog/roster-legacy-data.js';
+import { worldOf, settledBy } from '../c1.js';
 
 const coin='currency:coins', parts='currency:parts', pick='currency:pick-signal';
 const owns=(o,k)=>Object.hasOwn(o,k);
@@ -38,7 +39,7 @@ const chapter=f=>Math.min(5,Math.floor(Math.max(0,f.cycle2MaxLevel-1)/10));
 export const supportSlotCount=(c,s,f)=>Math.max(s.ownedSlots,...rulesOf(c).chapters.slice(0,chapter(f)));
 const supportsOpen=f=>f.endedCycles>=1;
 const stage=f=>f.endedCycles<1?1:f.endedCycles>=2?4:f.perfectCycle?3:2;
-const heroCap=l=>Math.min(5,2+Math.floor((Math.max(1,l)-1)/10));
+const heroCap=l=>Math.min(5,2+worldOf(l));   // BT-C: 지역마다 +1(roster.heroCap과 같다)
 const score=(r,l)=>r.upgCapByLevel[Math.min(r.upgCapByLevel.length,Math.max(1,l))-1];
 export const UPG_CYCLE_K=BASIC_UPGRADE_PRICE.bandGain;
 export const upgradePrice=(l,{base,grow,levelsPerBand,bandGain}=BASIC_UPGRADE_PRICE)=>
@@ -51,6 +52,8 @@ export const finalPrice=(c,l)=>{const x=rulesOf(c).fin;return Math.round(x.base*
 export function growthLimit(c,f,kind) {
   const r=rulesOf(c), n=stage(f), isHero=kind==='lead';
   const max=(isHero?r.stageHero:r.stageUpg)[n-1];
+  // 제품 A01은 N01의 영속 완료 여부를 전달한다. 독립 도메인 호출은 레벨 계약을 유지한다.
+  if(f.firstSettlementComplete===false || n<=1&&!settledBy(f.maxLevel))return isHero?1:0;
   return n>1?max:Math.min(max,isHero?heroCap(f.maxLevel):score(r,f.maxLevel));
 }
 export function growthQuery(c,s,f,id) {

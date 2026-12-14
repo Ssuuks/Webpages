@@ -93,8 +93,17 @@ test('settle fault keeps the staged pending result; retry and reboot recovery pa
 });
 
 test('command receipt: re-delivered cmdId returns the stored outcome and does not re-run effects',async()=>{
+  const {sceneNow}=await import('../../assets/app/commands.js');
   const app=await boot();
-  ok(await earn(app,'r3'));
+  for(let L=1;L<=15;L++)ok(await earn(app,'r3-'+L,{L}));
+  ok(await app.dispatch({type:'scene.enqueue',where:{kind:'after'}}));
+  for(let i=0;i<10;i++){
+    const id=sceneNow(app.catalog,app.game()).nextId;if(!id)break;
+    const sessionId='receipt-prime-'+i;
+    ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
+    ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}));
+  }
+  assert.equal(app.game().scene.history.dawn1_1.skipped,true);
   const c0=coins(app);
   const first=ok(await app.dispatch({cmdId:'buy-1',type:'owner',owner:'M02',command:{type:'raise-upgrade',id:'start'}}));
   const c1=coins(app);assert.ok(c1<c0);
@@ -102,6 +111,41 @@ test('command receipt: re-delivered cmdId returns the stored outcome and does no
   const second=ok(await app.dispatch({cmdId:'buy-1',type:'owner',owner:'M02',command:{type:'raise-upgrade',id:'start'}}));
   assert.equal(second.duplicate,true);assert.deepEqual(second.value,first.value);
   assert.equal(coins(app),c1);assert.equal(app.revision,rev);
+});
+
+for (const read of [false,true]) test('first settlement: growth waits for durable '+(read?'completion':'skip'),async()=>{
+  const {sceneNow}=await import('../../assets/app/commands.js');
+  const adapter=createMemoryAdapter();
+  let app=await boot({adapter});
+  for(let L=1;L<=15;L++)ok(await earn(app,'settle-win-'+L,{L}));
+  const c0=coins(app);
+  const upgrade={cmdId:'settlement-growth',type:'owner',owner:'M02',command:{type:'raise-upgrade',id:'start'}};
+  const rejectGrowth=async()=>{const rev=app.revision;const r=await app.dispatch(upgrade);assert.equal(r.ok,false);assert.equal(r.code,'AT_CAP');assert.equal(coins(app),c0);assert.equal(app.revision,rev);};
+  await rejectGrowth(); // L15 won; the scene has not started.
+  ok(await app.dispatch({type:'scene.enqueue',where:{kind:'after'}}));
+  for(let i=0;i<10;i++){
+    const id=sceneNow(app.catalog,app.game()).nextId;
+    if(id==='dawn1_1')break;
+    assert.ok(id);
+    const sessionId='settle-pre-'+i;
+    ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
+    ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}));
+  }
+  assert.equal(sceneNow(app.catalog,app.game()).nextId,'dawn1_1');
+  const id='dawn1_1',sessionId='settlement-active';
+  ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
+  app=await boot({adapter});
+  assert.equal(app.game().app.sceneSession.occurrenceId,id);
+  await rejectGrowth(); // Saved and restored with scene still active.
+  ok(await app.dispatch({type:'scene.finish',id,sessionId,read}));
+  const h=app.game().scene.history[id];
+  assert.equal(h.read,read);assert.equal(h.skipped,!read);
+  app=await boot({adapter});
+  ok(await app.dispatch(upgrade));
+  const c1=coins(app);
+  assert.ok(c1<c0);
+  assert.equal(ok(await app.dispatch(upgrade)).duplicate,true);
+  assert.equal(coins(app),c1);
 });
 
 test('single writer: a second tab is read-only until explicit takeover; the old tab then fails stale and refreshes',async()=>{
@@ -293,7 +337,7 @@ test('app.boot reconciliation: nothing to change writes nothing; a due alert for
   const {createApp}=await import('../../assets/app/app.js');
   const adapter=createMemoryAdapter();
   const seeded=await createApp({adapter,lock:{held:true,acquire:async()=>true,steal:async()=>true,release(){},onLost(){}},writerId:'s',
-    handlers:{...handlers,'test.progress':tx=>{tx.editProgress(p=>{p.maxL=61;p.cur=60;p.endSeen=1;});return {};}},settlers,log:null});
+    handlers:{...handlers,'test.progress':tx=>{tx.editProgress(p=>{p.maxL=116;p.cur=115;p.endSeen=1;});return {};}},settlers,log:null});
   ok(await seeded.dispatch({type:'test.progress'}));
   assert.equal(seeded.game().defense.guard,null);
   const r0=seeded.revision;
@@ -347,7 +391,7 @@ async function storyHarness(t, failAt) {
   const adapter=createMemoryAdapter({fault:()=>{const f=fault;fault=null;return f;}});
   const {handlers,settlers}=createCommands({catalog:appCatalog});
   const app=await createApp({adapter,handlers:{...handlers,'test.story-progress':tx=>{
-    tx.editProgress(p=>{p.maxL=61;p.cur=60;p.endSeen=1;p.cycle=2;
+    tx.editProgress(p=>{p.maxL=116;p.cur=115;p.endSeen=1;p.cycle=2;
       p.cyc[2]={maxL:60,cur:1,stars:{},best:{},fails:{},roll:{}};});
     return {};
   }},settlers,lock:{held:true,acquire:async()=>true,steal:async()=>true,release(){},onLost(){}},log:null});
@@ -445,7 +489,7 @@ test('card route survives active scene reboot and finish-before-screen reboot, t
   const {createApp}=await import('../../assets/app/app.js');
   const {createCommands}=await import('../../assets/app/commands.js');
   const c=createCommands({catalog:appCatalog});
-  app=await createApp({adapter,handlers:{...c.handlers,seed(tx){tx.editProgress(p=>{p.maxL=61;p.endSeen=1;p.cur=60;p.cycle=2;});return{};}},settlers:c.settlers,channel:null,log:null});
+  app=await createApp({adapter,handlers:{...c.handlers,seed(tx){tx.editProgress(p=>{p.maxL=116;p.endSeen=1;p.cur=115;p.cycle=2;});return{};}},settlers:c.settlers,channel:null,log:null});
   ok(await app.dispatch({type:'seed'}));
   const where={kind:'card',cycle:2,L:1};
   ok(await app.dispatch({type:'scene.enqueue',where}));
@@ -514,4 +558,47 @@ test('product retries only the failed scene route acknowledgement and opens late
       assert.match(out,new RegExp('PASS '+mode));
     }
   }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('C1 P02 L15: discovery may be skipped, only L30 victory grants radio companion once',async()=>{
+  const {dueScenes}=await import('../../assets/chronicle.js');
+  const {sceneReached}=await import('../../assets/store.js');
+  const {levelAt}=await import('../../assets/c1.js');
+  const L=levelAt(1,15);
+  assert.equal(L,30);
+  const app=await boot();
+  const before={kind:'card',cycle:1,L}, after={kind:'after'};
+  const has=(w,id)=>dueScenes(app.view(),w).some(s=>s.id===id);
+  const id='mate:penguin', scene='br_penguin_discover', join='join_penguin';
+  assert.equal(sceneReached({mates:{penguin:{}},maxL:L},{join:'penguin',minClear:L}),false);
+  for(let n=1;n<L;n++)ok(await earn(app,'radio-to-'+n,{L:n}));
+  assert.equal(app.game().roster.members[id],undefined);
+  assert.equal(has({...before,L:L-1},scene),false);
+  assert.equal(has({...before,cycle:2},scene),false);
+  assert.equal(has(before,scene),true);
+  ok(await app.dispatch({type:'scene.enqueue',where:before}));
+  ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id:scene,sessionId:'radio-before'}}));
+  ok(await app.dispatch({type:'scene.finish',id:scene,sessionId:'radio-before',read:false}));
+  assert.equal(app.game().roster.members[id],undefined);
+  ok(await earn(app,'radio-loss',{L,outcome:'lost'}));
+  assert.equal(app.game().roster.members[id],undefined);
+  assert.equal(has(after,join),false);
+  const win=ok(await earn(app,'radio-win',{L}));
+  assert.equal(win.events.filter(e=>e.owner==='M02'&&e.event.type==='MemberAcquired'&&e.event.id===id).length,1);
+  assert.equal(has(before,scene),false);
+  assert.equal(has(after,join),true);
+  const replay=ok(await earn(app,'radio-replay',{L}));
+  assert.ok(!replay.events.some(e=>e.owner==='M02'&&e.event.type==='MemberAcquired'&&e.event.id===id));
+});
+
+test('P02 first alert VN: requires both the L20 victory and a formed guard',async()=>{
+  const {sceneReached}=await import('../../assets/store.js');
+  const {sceneById,linesOf}=await import('../../assets/chronicle.js');
+  const sc=sceneById('raid_form');
+  assert.equal(sceneReached({maxL:20,guard:{n:10}},sc.when),false);
+  assert.equal(sceneReached({maxL:21,guard:null},sc.when),false);
+  assert.equal(sceneReached({maxL:21,guard:{n:10}},sc.when),true);
+  assert.ok(linesOf(sc).some(x=>x.who==='p01Elder'));
+  assert.ok(linesOf(sc).some(x=>x.who==='resident'));
+  assert.ok(linesOf(sc).some(x=>x.text.includes('…여덟, 아홉, 열')));
 });

@@ -10,6 +10,8 @@ import { RAID, RAID_SP, raidK, raidL, raidLook, raidRow, raidMix, raidPlan, expe
 import { townPop, townStage, RESCUE } from './town.js';
 import { maxCycle } from './store.js';
 import { BOSS_PAT } from './roster.js';
+import { isWorldEnd, worldOf, C1_LEVELS, RAID_AT } from './c1.js';
+export { RAID_AT };
 
 /* ---------- 수치 [초안 — STORY.md 7.3 · 5.3 · 7.6] ---------- */
 export const GUARD = {
@@ -61,8 +63,10 @@ export const BP = Object.fromEntries(BLUEPRINTS.map((b) => [b.id, b]));
 
 /* ---------- 행렬 ---------- */
 const cycMaxL = (d, c) => { const P = c <= 1 ? d : d.cyc && d.cyc[c]; return P ? P.maxL | 0 : 0; };
-/* 회차 c에서 행렬 k의 경보가 왔나(L5k가 열렸다 = L5k−1을 깼다) */
-export const raidReached = (d, c, k) => cycMaxL(d, c) >= raidL(k);
+/* BT-C(2026-12-14): 1회차 115판에서 행렬 k의 경보가 오는 레벨(그 레벨을 처음 깨면 — 첫 경보는 P02 L5 승리 뒤).
+   행렬의 세기 · 기록 칸은 그대로 raidL(k)(= 5k)이다 */
+/* 회차 c에서 행렬 k의 경보가 왔나 — 1회차는 RAID_AT[k−1]을 깼다, 2회차부터는 L5k가 열렸다(L5k−1을 깼다) */
+export const raidReached = (d, c, k) => cycMaxL(d, c) >= (c <= 1 ? RAID_AT[raidK(k) - 1] + 1 : raidL(k));
 /* 회차 c에서 경보가 온 가장 늦은 행렬(없으면 0) */
 export function raidTop(d, c) { for (let k = RAID.n; k >= 1; k--) if (raidReached(d, c, k)) return k; return 0; }
 /* 행렬 정보(화면용): { c, k, L(경보 레벨), look(우두머리 그림 레벨), kind, kinds(겹침이면 섞인 것), name, what, good, plan } */
@@ -74,7 +78,7 @@ export function raidInfo(c, k0) {
   return {
     c, k, L: raidL(k), look: raidLook(k), kind, kinds: mix || [kind],
     name: K.name, what: mix ? `${mix.map((m) => RAID_KINDS[m].name).join(' + ')} 행렬을 섞었어요` : K.what, good: K.good,
-    plan: raidPlan(k, c), region: Math.floor((raidLook(k) - 1) / 10),
+    plan: raidPlan(k, c), region: worldOf(raidLook(k)),
   };
 }
 /* 행렬이 도는 회차: 열린 가장 높은 회차 — 그 회차에 아직 경보가 없으면(L5 전) 앞 회차(대왕 행렬이 다음 회차 첫 경보까지 남는다) */
@@ -356,7 +360,7 @@ function popExp(c, L) {
 const popOfStars = (L, st) => {   // town.popOf(그대로 — 순환 import를 피해 여기서 같은 식)
   const t = levelTag(L).tag;
   const R = t === 'super' ? RESCUE.super : t === 'hard' ? RESCUE.hard : RESCUE.normal;
-  return Math.round(R * RESCUE.star[st]) + (L >= 10 && L <= 60 && L % 10 === 0 ? RESCUE.migrant * (L / 10) : 0);
+  return Math.round(R * RESCUE.star[st]) + (L <= C1_LEVELS && isWorldEnd(L) ? RESCUE.migrant * (worldOf(L) + 1) : 0);
 };
 export function baseGuards(cMax = 3) {
   const out = {};

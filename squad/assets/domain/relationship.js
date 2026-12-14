@@ -5,6 +5,7 @@ import {QUEST} from '../quest.js';
 import {MATE_IDS} from '../roster.js';
 import {count,reject} from './progress.js';
 import {accepted,frozen,legacyMate,narrativeProjection,own,stableMate,token,record} from './narrative-context.js';
+import { C1_LEVELS } from '../c1.js';
 export const createRelationship=()=>frozen({members:{},campDay:-1});
 export const bondProjection=state=>frozen(Object.fromEntries(Object.entries(state.members).map(([id,b])=>[legacyMate(id),b])));
 function projection(state,ctx){return narrativeProjection({...ctx,relationship:state});}
@@ -52,7 +53,7 @@ export function reduceRelationship(state,ctx,cmd){
       B.sortieBond(d,id,cmd.supports.map(legacyMate));break;
     }
     case 'quest-completed':
-      if(!run()||!id||!Number.isInteger(cmd.level)||cmd.level<1||cmd.level>60||!d.quest[cmd.level])return reject('INVALID_RESULT');
+      if(!run()||!id||!Number.isInteger(cmd.level)||cmd.level<1||cmd.level>C1_LEVELS||!d.quest[cmd.level])return reject('INVALID_RESULT');
       B.addBond(d,id,QUEST.bond);break;
     case 'defense-completed':
       if(!run()||!id)return reject('INVALID_RESULT');

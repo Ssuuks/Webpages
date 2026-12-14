@@ -165,7 +165,7 @@ test('E08 S04: direct victory receipt commits coins, parts and village effects o
   const {raidDue}=await import('../../assets/guard.js');
   const {normalize}=await import('../../assets/store.js');
   const {stageRaidSettlement,loadRaidSettlement,clearRaidSettlement}=await import('../../assets/save.js');
-  const d0=normalize({plays:1,coins:100,maxL:5,stars:{1:3,2:3,3:3,4:3}});
+  const d0=normalize({plays:1,coins:100,maxL:21,stars:Object.fromEntries(Array.from({length:20},(_,i)=>[i+1,3]))});   // BT-C: 첫 경보는 L20을 깬 뒤
   syncDefense(d0);
   const due=raidDue(d0);
   assert.ok(due&&d0.guard);

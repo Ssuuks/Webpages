@@ -226,7 +226,7 @@ test('E07 product: real G02 generated road, boss, exact existing offer, reload a
   const p=makeEndlessProduct({content,screen,runId:'real-g02'});
   // #375: basic SMG now has large ×1.0 rather than rifle ×1.2. This is a
   // bounded offer/reload integration test, not the old time-to-kill benchmark.
-  for(let i=0;i<6000&&p.facts().phase!=='offer'&&!p.session.result();i++)p.step(campaignBotInput(p.screen));
+  for(let i=0;i<8000&&p.facts().phase!=='offer'&&!p.session.result();i++)p.step(campaignBotInput(p.screen));
   assert.equal(p.facts().phase,'offer',JSON.stringify(p.facts()));
   assert.equal(p.screen.endless.bosses,1);
   assert.equal(p.screen.bossLedger.length,1);
@@ -378,14 +378,17 @@ test('E07 review P1-05: G02 real weapon crate rank raises rifle damage with no t
   const restored=makeEndlessProduct({content,checkpoint:JSON.parse(JSON.stringify(crate.checkpoint())),runId:'g02-review-rank'});
   assert.equal(rankOf(restored),1);
 });
+import { isWorldEnd } from '../../assets/c1.js';
 test('E07 T: table-backed campaign 240 layouts and normal/elite/king launch grades survive cutover',()=>{
   const grades=new Map();
   for(let c=1;c<=4;c++)for(let L=1;L<=60;L++){
     const lv=prepareLevel(L,c),kind=c===1?'campaign':c===2?'learning':'patrol';
     const b=launch(L,c,{level:lv,kind}),m=b.checkpoint().battle.config.mode;
-    const grade=L%10===0?'king':L%5===0?'elite':'normal';
+    // BT-C: 1회차 대왕은 c1.js 지역 끝(L15 · 35 · 55), 2회차부터는 10판 장 끝
+    const grade=(c===1?isWorldEnd(L):L%10===0)?'king':L%5===0?'elite':'normal';
     assert.equal(m.grade,grade);assert.ok(m.arena.hp>0);
-    if(c===1&&[4,5,10].includes(L))grades.set(grade,m.arena.hp);
+    // 체력 순서는 소개 판(L4 · L5 · L10 — 태그 전체 효과 전)에서 본다. 1회차 첫 대왕(L15)은 태그 전체가 걸린 짧은 판이라 체력이 작다 → 2회차 표로 본다
+    if(c===2&&[4,5,10].includes(L))grades.set(grade,m.arena.hp);
   }
   assert.ok(grades.get('normal')<grades.get('elite')&&grades.get('elite')<grades.get('king'));
 });

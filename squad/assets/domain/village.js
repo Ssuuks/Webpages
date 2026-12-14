@@ -10,6 +10,7 @@ import { placedN } from '../store.js';
 import { WALLET_IDS as W, shopItemId, signalId } from '../catalog/wallet-data.js';
 import { deepFreeze } from './roster.js';
 import { count, reject } from './progress.js';
+import { C1_LEVELS } from '../c1.js';
 export {questFactsFromBattle} from '../battle/campaign-quest-facts.js';
 
 const clone=structuredClone, own=(x,k)=>Object.hasOwn(x,k);
@@ -195,7 +196,7 @@ export function reduceVillage(state,ctx,cmd,wallet){
         outcome=L.choose(d,cmd.row,cmd.id);if(!outcome?.ok)return bad('BLOCKED',typeof outcome==='string'?outcome:'');
         event('ResearchChanged',{row:cmd.row,id:cmd.id});break;
       case 'campaign-finished': {
-        if(!run()||typeof cmd.paid!=='boolean'||typeof cmd.won!=='boolean'||!deck()||!count(cmd.cycle)||!count(cmd.L)||cmd.L<1||cmd.L>60||
+        if(!run()||typeof cmd.paid!=='boolean'||typeof cmd.won!=='boolean'||!deck()||!count(cmd.cycle)||!count(cmd.L)||cmd.L<1||cmd.L>C1_LEVELS||
           !count(cmd.prevStars)||cmd.prevStars>3)return reject('INVALID_RESULT');
         if(!cmd.paid)break;
         const decision=questDecision(state,ctx,cmd,wallet);if(!decision.ok)return decision;

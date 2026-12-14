@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VD — 마을 공간 미리보기 (비제품)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#211e2d;color:#f7f1e3;font:15px system-ui,sans-serif}main{max-width:430px;margin:auto;background:#2c2935;min-height:100dvh;display:flex;flex-direction:column}header{padding:12px 14px 8px}small{color:#c9b6d9}h1{font-size:21px;margin:4px 0}nav,footer{display:flex;gap:6px;padding:8px 12px}button{font:inherit;cursor:pointer;color:inherit;background:#433b51;border:1px solid #766a80;border-radius:8px;padding:10px;flex:1}button[aria-pressed=true]{background:#f4dc9c;color:#372d29;border-color:#f4dc9c}footer button:first-child{background:#f4dc9c;color:#372d29;font-weight:700}#map{width:100%;display:block;aspect-ratio:390/540;background:#392948;touch-action:manipulation}#map [role=button]{cursor:pointer}#map [role=button]:focus-visible{outline:3px solid #fff}#info{min-height:74px;margin:0 12px;padding:10px 12px;background:#3e3546;border-radius:8px}#info strong{display:block;color:#f4dc9c;margin-bottom:3px}.notice{font-size:11px;color:#c9b6d9;padding:4px 12px 12px}
+</style>
+<main>
+<header><small>VD 공간·동선 시안 · 게임 기능 미연결</small><h1 id="title">피난 캠프</h1><span id="subtitle">모래 고개 해방 이후 · 새롭게 돌아올 곳</span></header>
+<nav aria-label="발전 단계 비교"><button id="early" aria-pressed="true">V1 최초 정착</button><button id="late" aria-pressed="false">V3 중기 후보</button><button id="night" aria-pressed="false">밤</button></nav>
+<svg id="map" viewBox="0 0 390 540" xmlns="http://www.w3.org/2000/svg" aria-label="마을 지도"></svg>
+<div id="info" aria-live="polite"><strong>기능 거점 2곳</strong>작전본부와 훈련·정비 거점만 조작합니다. 나머지는 생활 배경입니다.</div>
+<footer><button data-action="출격">다음 출격</button><button data-action="성장">성장</button><button data-action="동료">동료</button></footer>
+<div class="notice">벡터 임시 표현 · 시설 효과/전투/저장/VN 미연결 · 최종 아트 아님</div>
+</main>
+<script type="module">
+const map=document.querySelector('#map'), info=document.querySelector('#info');
+let tier=1,night=false;
+const services={
+'작전본부':'출격 · 지역 선택 · 영웅 편성 · 동료 관리. 기존 메뉴를 한 거점에서 제공합니다.',
+'훈련·정비':'병력 · 화력 · 보급 · 탄약 · 영웅 성장. 기존 강화 메뉴를 통합합니다.',
+'출격':'기존 다음 전투 준비 화면으로 연결할 예정입니다.',
+'성장':'기존 강화 화면으로 연결할 예정입니다.',
+'동료':'기존 편성·동료·일상·인연·모닥불로 연결할 예정입니다.'};
+function select(label){info.replaceChildren();const strong=document.createElement('strong');strong.textContent=label;info.append(strong,document.createTextNode(services[label]||''));}
+function target(label,x,y,shape){
+return '<g role="button" tabindex="0" data-service="'+label+'" aria-label="'+label+'" transform="translate('+x+' '+y+')">'+shape+'<rect x="-43" y="24" width="86" height="20" rx="5" fill="#302b37" opacity=".94"/><text y="38" text-anchor="middle" fill="#fff2d3" font-size="12">'+label+'</text></g>';
+}
+const tent=(c)=>'<ellipse cy="15" rx="39" ry="13" fill="#514c39" opacity=".35"/><path d="M-40 17L-26 -24 22 -24 41 17Z" fill="'+c+'" stroke="#6b5940" stroke-width="2"/><path d="M-26 -24L0 17 22 -24" fill="#fff1bb" opacity=".45"/><path d="M-9 17L0 -5 10 17" fill="#63523f"/>';
+const house=(c)=>'<ellipse cy="18" rx="42" ry="12" fill="#514c39" opacity=".35"/><rect x="-36" y="-17" width="72" height="40" rx="2" fill="'+c+'" stroke="#73664e" stroke-width="2"/><path d="M-42 -17V-25H42V-17Z" fill="#69747b"/><rect x="-25" y="-8" width="15" height="13" fill="#f8e3a1"/><rect x="9" y="-8" width="15" height="13" fill="#f8e3a1"/><rect x="-6" y="6" width="13" height="17" fill="#495961"/>';
+function npc(x,y,c,label){return '<g transform="translate('+x+' '+y+')"><ellipse cy="9" rx="9" ry="4" fill="#5d503f" opacity=".4"/><path d="M-6 0Q0 -5 6 0L8 9H-8Z" fill="'+c+'"/><circle cy="-6" r="6" fill="#f5d3ab" stroke="#6c5147" stroke-width="1.5"/><text x="0" y="-17" text-anchor="middle" font-size="10" font-weight="700" fill="#3b3040" stroke="#f9e8c8" stroke-width="2.8" paint-order="stroke">'+label+'</text></g>';}
+function draw(){
+const late=tier===3;
+const boundary=late?'M25 130Q25 70 99 60H294Q360 73 369 143L377 414Q367 485 292 488H95Q15 484 13 414Z':'M90 193Q96 159 151 155H244Q300 160 307 210L316 385Q305 432 254 437H132Q75 432 74 380Z';
+const land=night?'#8d8468':'#c6bd8b',path=night?'#b2a480':'#efe1ad';
+let s='<defs><pattern id="grain" width="42" height="32" patternUnits="userSpaceOnUse"><path d="M6 8l8 3m18 15l5 -4" stroke="#86638c" opacity=".3" stroke-width="2"/></pattern></defs><rect width="390" height="540" fill="'+(night?'#29203e':'#59416d')+'"/><rect width="390" height="540" fill="url(#grain)"/>';
+for(const [x,y] of [[23,53],[343,32],[18,215],[360,248],[38,481],[345,510],[180,26],[191,518]])s+='<path d="M'+x+' '+y+'l-11 16 8 -28 9 21 14 -11 -9 23z" fill="#8c62a4" opacity=".7"/>';
+s+='<path d="'+boundary+'" fill="'+land+'" stroke="#b39b77" stroke-width="8" stroke-linejoin="round"/><path d="M195 413V280H110M195 280H278M195 280V'+(late?110:200)+'" fill="none" stroke="'+path+'" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>';
+if(late)s+='<path d="M65 130H325M65 130V400H325V130" stroke="'+path+'" stroke-width="15" fill="none" stroke-linejoin="round"/>';
+s+='<ellipse cx="195" cy="286" rx="49" ry="31" fill="'+path+'"/>';
+// Non-interactive everyday buildings: the story does not require distinct service UI.
+const scenery=(x,y,shape)=>'<g transform="translate('+x+' '+y+')">'+shape+'</g>';
+const container=(c)=>'<rect x="-37" y="-23" width="74" height="42" rx="2" fill="'+c+'" stroke="#596268" stroke-width="2"/><path d="M-32 -22V18M-22 -22V18M-12 -22V18M-2 -22V18M8 -22V18M18 -22V18M28 -22V18" stroke="#596268" opacity=".4"/><rect x="-9" y="-10" width="18" height="29" fill="#53616a"/>';
+s+=scenery(195,276,'<ellipse cy="7" rx="18" ry="11" fill="#7d9e9e" stroke="#665e50" stroke-width="4"/>');
+s+=scenery(119,235,late?house('#e2c6a1'):container('#d4b58c'));
+s+=scenery(271,235,late?house('#e3e1cf'):tent('#d3d7c2'));
+s+=target('작전본부',115,353,late?house('#b8c3c3'):container('#a5b6b9'));
+s+=target('훈련·정비',272,353,late?house('#c1c5b6'):container('#b8ad86'));
+s+=scenery(195,394,'<ellipse cy="10" rx="17" ry="8" fill="#9e8566"/><path d="M0 -19Q17 -1 8 10H-8Q-14 -4 0 -19" fill="#e67e42"/>');
+if(late){s+=scenery(70,109,house('#d6bd92'))+scenery(195,109,house('#c3c1ac'))+scenery(319,109,'<path d="M-18 23L0 -38 18 23M-12 5H12M-8 -10H8" stroke="#5f626b" stroke-width="5" fill="none"/><circle cy="-38" r="5" fill="#f4ad72"/>')+scenery(195,177,house('#b8b6a4'));}
+s+=npc(143,291,'#d89677','모루')+npc(250,292,'#a6c5bc','보리')+npc(244,391,'#d7a65a','뭉치');
+if(night){for(const [x,y] of (late?[[65,145],[325,145],[195,235],[195,369],[66,400],[325,400]]:[[195,394]]))s+='<circle cx="'+x+'" cy="'+y+'" r="21" fill="#ffe09a" opacity=".19"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#ffdf9a"/>';}
+map.innerHTML=s;
+document.querySelector('#title').textContent=late?'고갯읍 · 중기 후보':'피난 캠프';
+document.querySelector('#subtitle').textContent=late?'전력 복구 이후 · 같은 광장에서 넓어진 생활권':'모래 고개 해방 이후 · 새롭게 돌아올 곳';
+for(const [id,pressed] of [['early',!late],['late',late],['night',night]])document.querySelector('#'+id).setAttribute('aria-pressed',String(pressed));
+}
+map.addEventListener('click',e=>{const t=e.target.closest('[data-service]');if(t)select(t.dataset.service);});
+map.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const t=e.target.closest('[data-service]');if(t){e.preventDefault();select(t.dataset.service);}}});
+document.querySelector('#early').onclick=()=>{tier=1;draw();select('작전본부');};
+document.querySelector('#late').onclick=()=>{tier=3;draw();select('작전본부');};
+document.querySelector('#night').onclick=()=>{night=!night;draw();};
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>select(b.dataset.action));
+draw();
+</script>
+</html>

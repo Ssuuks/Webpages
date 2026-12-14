@@ -3,6 +3,7 @@
 import { HEROES, HERO_IDS, HERO_MAX_LV, HERO_LV_HARD, heroesEarned, heroCap, CAPS, PET_IDS, PET_MAX_LV, PET_SLOTS, AMMO, RELICS, RELIC_IDS, GUNS, LEARN, LEARN_IDS, MATES, MATE_IDS, matesEarned, STAR_MAX, CALL, CHAPTER_UNLOCKS } from './roster.js';
 import { SCENES } from './story.js';
 import { normalizeAcquisitions, normalizeNews } from './brstate.js';
+import { C1_LEVELS, worldOf } from './c1.js';
 export { UPG_CYCLE_K, upgradePrice as upgCost } from './domain/roster.js';
 
 const KEY = 'squad.v1';
@@ -65,7 +66,10 @@ export function defaults() {
   };
 }
 /* 회차 하나는 L1~CYCLE_LEVELS. 그 회차의 L60을 깨면(maxL > 60) 끝난 회차다 */
-export const CYCLE_LEVELS = 60;
+export const CYCLE_LEVELS = C1_LEVELS;   // BT-C: 1회차 115판(c1.js)
+/* 회차 c의 판 수 — 1회차 115판, 2회차부터는 회차 표(cyctable.js)대로 60판 */
+export const CYC_LEVELS = 60;
+export const cycLevels = (c) => (c <= 1 ? C1_LEVELS : CYC_LEVELS);
 const newProg = () => ({ maxL: 1, cur: 1, stars: {}, best: {}, fails: {} });
 /* 회차 c의 진행 { maxL, cur, stars, best, fails } — 1회차는 저장 그 자체(옛 필드), 2회차부터는 data.cyc[c](없으면 만든다) */
 export function prog(d, c = d.cycle) {
@@ -77,7 +81,7 @@ export function prog(d, c = d.cycle) {
 /* 끝낸(엔딩을 본 것으로 치는) 가장 높은 회차. 예전에 L60을 넘긴 저장(maxL > 60)은 1회차를 끝낸 것 */
 export function endedCycles(d) {
   let c = 0;
-  while ((c === 0 ? d.maxL : d.cyc && d.cyc[c + 1] ? d.cyc[c + 1].maxL : 0) > CYCLE_LEVELS) c++;
+  while ((c === 0 ? d.maxL : d.cyc && d.cyc[c + 1] ? d.cyc[c + 1].maxL : 0) > cycLevels(c + 1)) c++;
   return c;
 }
 /* 열린 가장 높은 회차 */
@@ -217,9 +221,9 @@ export function normalize(o) {
   const src = o.cyc && typeof o.cyc === 'object' ? o.cyc : {};
   for (let c = 2; src[c] && typeof src[c] === 'object' && endedCycles(out) >= c - 1; c++) {
     const p = src[c];
-    const q = { maxL: clampInt(p.maxL, 1, CYCLE_LEVELS + 1), cur: 1, stars: { ...(p.stars || {}) }, best: { ...(p.best || {}) }, fails: { ...(p.fails || {}) } };
+    const q = { maxL: clampInt(p.maxL, 1, CYC_LEVELS + 1), cur: 1, stars: { ...(p.stars || {}) }, best: { ...(p.best || {}) }, fails: { ...(p.fails || {}) } };
     if (p.roll && typeof p.roll === 'object') q.roll = fixRoll(p.roll);   // 주민 명부(2회차부터 — 쓴 적이 있을 때만 생긴다)
-    q.cur = clampInt(p.cur, 1, Math.min(CYCLE_LEVELS, q.maxL));
+    q.cur = clampInt(p.cur, 1, Math.min(CYC_LEVELS, q.maxL));
     for (const k of Object.keys(q.stars)) q.stars[k] = clampInt(q.stars[k], 0, 3);
     out.cyc[c] = q;
   }
@@ -525,7 +529,7 @@ export function totalStars(d) {
 export function cycleStars(d, c) {
   const st = (c <= 1 ? d.stars : d.cyc && d.cyc[c] ? d.cyc[c].stars : null) || {};
   let n = 0;
-  for (let L = 1; L <= CYCLE_LEVELS; L++) n += st[L] | 0;
+  for (let L = 1; L <= cycLevels(c); L++) n += st[L] | 0;
   return n;
 }
 
@@ -535,7 +539,7 @@ export function cycleStars(d, c) {
    + 보상 한 칸씩(순서 상관없이): 2회차 엔딩(end2Done) · 어느 회차든 L1~60 모두 별 3개(올 별3 — allStars) — 하나면 3, 둘 다면 4 = 최종(CAPS.upgFinal · heroFinal).
    올 별3을 1회차에서 해도 1회차 동안은 단계 1(2회차가 열리는 순간 3) */
 export function allStars(d) {
-  for (let c = 1; c <= maxCycle(d); c++) if ((c === 1 || (d.cyc && d.cyc[c])) && cycleStars(d, c) >= CYCLE_LEVELS * 3) return true;
+  for (let c = 1; c <= maxCycle(d); c++) if ((c === 1 || (d.cyc && d.cyc[c])) && cycleStars(d, c) >= cycLevels(c) * 3) return true;
   return false;
 }
 export const end2Done = (d) => endedCycles(d) >= 2;
@@ -579,7 +583,8 @@ export function ammoChapter(id) {
 /* ---------- 이야기 장면의 때(story.js SCENES의 when) — 이 저장에서 이미 지났나 ---------- */
 export function sceneReached(d, when) {
   if (when.unlock === 'first') return (d.plays | 0) > 0 || (d.maxL | 0) > 1 || totalStars(d) > 0;
-  if (when.join) return !!(d.mates && d.mates[when.join]);
+  if (when.minClear && (d.maxL | 0) <= when.minClear) return false;
+  if (when.join) return !!d.mates?.[when.join];
   if (when.guard) return !!(d.guard && d.guard.n > 0);   // 밤 행렬: 수비대가 생겼다(첫 경보 — guard.syncRaid)
   const c = when.cycle | 0;
   if (when.ending) return endedCycles(d) >= c;
