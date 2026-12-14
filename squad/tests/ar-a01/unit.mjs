@@ -672,3 +672,48 @@ test('P02 first defense and appointment through actual owners: loss blocks, save
   assert.equal(isChief(),false);
   assert.equal(app.game().scene.history[id].read,true);
 });
+
+test('C1 later anchors: scoped cards, first-clear scenes and no C2 reveal',async()=>{
+  const {dueScenes,sceneById,linesOf}=await import('../../assets/chronicle.js');
+  const row=maxL=>({maxL,cycle:1,cyc:{},mates:{},story:{seen:[]},guard:null,send:[]});
+  for(const [id,L] of [['br_p03_city_entry',36],['br_p03_open_road',55],['br_p06_park_entry',96],['br_p06_empty_costume',115]]){
+    const has=(maxL,L,cycle)=>dueScenes(row(maxL),{kind:'card',cycle,L}).some(s=>s.id===id);
+    assert.ok(has(L,L,1),id);assert.ok(!has(L+1,L,1),id);
+    assert.ok(!has(L,L-1,1),id);assert.ok(!has(L,L,2),id);
+  }
+  for(const [id,L] of [['br_p03_houses',45],['dawn1_3',55],['dawn1_4',75],['dawn1_5',95],['confession',110]]){
+    const has=L=>dueScenes(row(L),{kind:'after'}).some(s=>s.id===id);
+    assert.equal(has(L),false,id);assert.equal(has(L+1),true,id);
+    assert.equal(dueScenes({...row(L+1),story:{seen:[id]}},{kind:'after'}).some(s=>s.id===id),false,id);
+  }
+  const missing=linesOf(sceneById('dawn1_3'),row(56));
+  assert.ok(missing.some(l=>l.text==='사상자 없음.'));
+  assert.ok(missing.some(l=>l.text.includes('놀이공원 축제의 날짜')));
+  assert.ok(!missing.some(l=>['cat','penguin','nabi','click'].includes(l.who)));
+  assert.ok(linesOf(sceneById('dawn1_4'),row(76)).some(l=>l.text.includes('그날 돌아오지 못한')));
+  assert.ok(linesOf(sceneById('dawn1_5'),row(96)).some(l=>l.text.includes('20:41')));
+  assert.ok(!linesOf(sceneById('br_p06_park_entry'),row(96)).some(l=>l.text.includes('하루')));
+  assert.ok(linesOf(sceneById('confession'),row(111)).some(l=>l.text.includes('하루')));
+  assert.ok(!linesOf(sceneById('ending1'),row(116)).some(l=>l.text.includes('부활')));
+});
+test('C1 115 victory and original ending ID are the only owner path to the ending',async()=>{
+  const {sceneNow}=await import('../../assets/app/commands.js');
+  const adapter=createMemoryAdapter();
+  let app=await boot({adapter});
+  for(let L=1;L<115;L++)ok(await earn(app,'c1-full-'+L,{L}));
+  const ending={kind:'ending',cycle:1};
+  assert.equal((await app.dispatch({type:'scene.enqueue',where:ending})).ok,false);
+  ok(await earn(app,'c1-final-loss',{L:115,outcome:'lost'}));
+  assert.equal((await app.dispatch({type:'scene.enqueue',where:ending})).ok,false);
+  ok(await earn(app,'c1-full-115',{L:115}));
+  assert.equal(app.view().maxL,116);
+  ok(await app.dispatch({type:'scene.enqueue',where:ending}));
+  assert.equal(sceneNow(app.catalog,app.game()).nextId,'ending1');
+  const id='ending1',sessionId='c1-real-ending';
+  ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
+  app=await boot({adapter});
+  assert.equal(app.game().app.sceneSession.occurrenceId,id);
+  ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}));
+  assert.equal(app.game().scene.history[id].skipped,true);
+  assert.equal(sceneNow(app.catalog,app.game()).nextId,null);
+});
