@@ -105,5 +105,71 @@
     "dotIdentity": "로즈 핑크 트윈테일·하트 모자·큰 하트 가방·아이보리 하체를 우선; 미세 가터/자수는 축소 시 단순화.",
     "productApplied": false,
     "review": "실제 생성 원화 직접 시각 검수, PNG 및 WebP 해시 계산, WebP 인코딩 및 Git blob 일치. 얼굴·피부의 얼룩을 줄이고 천·가죽·금속 디테일 보존. 제품 alpha/crop/anchor/모바일 실표시는 미검증; AR-I-U02 후속."
+  },
+  "motionPilot": {
+    "date": "2026-12-14",
+    "character": "bori",
+    "status": "REFERENCE_ONLY",
+    "productApplied": false,
+    "generator": "Google Gemini",
+    "publicGuard": "C1-P01 L10 발견 이후에만 외형 사용; L15 정착과 누적 별50 전투 소유는 별도. 인연/인간 정체 등 기존 공개 가드 유지.",
+    "source": {
+      "path": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+      "ref": "1b8c33dfd9bc9472fb20a9b534fd684f51202109",
+      "gitBlobSha": "94c3e8d9d6a87b8ba611fad02176e91bd344c1ea",
+      "sha256": "78e6567f19eec8d9f6635069a24b986912e8674fc2d8e6ff5170facb9e5ba5ca",
+      "submittedDerivative": {
+        "background": "#00FF00",
+        "sha256": "7431381ff4e78da1b886a160691d5841efc0610c87f633b02dece121e624edad"
+      }
+    },
+    "review": {
+      "scope": "사용자 확인용으로 제시한 기본 2종의 원본 GIF 등록 실험. 제품 납품·재생 성능·변환 방식은 미검증/미승인.",
+      "provenance": "Gemini 다운로드 원본, 재인코딩·편집 없음. 생성 마크 및 원본 메타데이터 그대로 보존. 내장 서명 진위는 별도 검증하지 않음."
+    },
+    "images": [
+      {
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "status": "REFERENCE_ONLY",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "format": "GIF",
+        "assetId": "br_a1_bori_notebook_green_v04",
+        "path": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04.gif",
+        "role": "key-background-fullbody-motion-source",
+        "sha256": "f3821e003d895cd7fd42fcbe3898537a7c4364a0e9f1d11123f225fb7bf9a0a9",
+        "bytes": 2455368,
+        "gitBlobSha": "e8128f60db38afe5a2ba0264826674f9bdb9ed01",
+        "review": "단색 녹색 배경이 있는 전신 수첩 모션. 투명 파생 제작용이며 현재 GIF는 알파 아님. 반복 경계에서 첫·끝 표정이 조금 다름."
+      },
+      {
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "status": "REFERENCE_ONLY",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "format": "GIF",
+        "assetId": "br_a1_bori_infirmary_v08",
+        "path": "squad/art-concepts/br-character/bori/bori-gemini-infirmary-v08.gif",
+        "role": "background-included-character-vignette",
+        "sha256": "f588d0968f3a96dfb95cb0e2a862dd5a2201c6353bc5ef928a86b9e243cb196f",
+        "bytes": 4125236,
+        "gitBlobSha": "abb1732356f32b2d756b9815822f73fcf413dab8",
+        "review": "의무실 배경과 허벅지 위 구도. 수첩을 펼치는 손동작과 표정, 캐릭터 소품 확인. 마지막 열린 수첩과 첫 프레임 사이 점프는 시안 단계에서 수용."
+      }
+    ]
   }
 }
