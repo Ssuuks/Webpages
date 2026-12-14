@@ -7,9 +7,9 @@ import { DT, ValidationError } from '../kernel/contracts.js';
 import { BOSS_PAT, BUILD } from '../roster.js';
 import { BOSS_CHARGE_ESCORT } from '../catalog/combat-tuning.js';
 import { rand } from '../kernel/rng.js';
-import { SQUAD_DEPTH, EDGE, radiusWithCap } from './geometry.js';
+import { SQUAD_DEPTH, EDGE, radiusWithCap, fairWarn } from './geometry.js';
 import { rowCircles } from './l2/geometry.js';
-import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
+import { admitSwap, finiteProduct, SQUAD_R_CAP, dodgeDistance, LANE_W } from './content.js';
 
 export function createFoes() { return { next: 0, active: [], boss: null }; }
 const shapeOfBody = (hx, hz, k, parts) => { if(parts)return {shapes:parts}; const c = rowCircles(hx, hz, k); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
@@ -164,19 +164,19 @@ export function onKill(ctx, ev, killerRole) {
 // ---------------- boss ----------------
 // Reuse compiled, validated pattern/slot pairs without changing catalog identity.
 const compositions = new WeakMap();
-export function bossDefinition(content, id, extra, king) {
+export function bossDefinition(content, id, extra, king, up) {
   const base = content.battle.require('bboss', id).data;
-  if (extra === undefined && king === undefined) return base;
+  if (extra === undefined && king === undefined && up === undefined) return base;
   const fail = () => { throw new ValidationError('boss.extraPatterns', 'distinct registered supplemental roles required'); };
   if (king !== undefined && (extra !== undefined || !Array.isArray(king) || king.length > 4 ||
       king.some(x => typeof x !== 'string' || x === 'slam' || x === 'clash') || new Set(king).size !== king.length)) fail();
-  if (extra !== undefined && (!Array.isArray(extra) || extra.length < 1 || extra.length > 2 ||
+  if (extra !== undefined && (!Array.isArray(extra) || extra.length < 1 || extra.length > 3 ||
       extra.some(x => typeof x !== 'string' || base.patterns.some(p => p.role === x)) ||
       new Set(extra).size !== extra.length)) fail();
-  const additions = king === undefined ? extra : ['slam',...king].filter(x=>!base.patterns.some(p=>p.role===x));
+  const additions = king === undefined ? (extra??[]) : ['slam',...king].filter(x=>!base.patterns.some(p=>p.role===x));
   let cache = compositions.get(content);
   if (!cache) { cache = new Map(); compositions.set(content, cache); }
-  const key = JSON.stringify([id, extra, king]);
+  const key = JSON.stringify([id, extra, king, up]);
   if (cache.has(key)) return cache.get(key);
   const patterns = [], slots = [];
   for (const role of additions) {
@@ -207,16 +207,54 @@ export function bossDefinition(content, id, extra, king) {
     }))};
   }
   if(d.slots.length>8||d.phases.some(ph=>ph.slots.length>8))fail();
+  if(up!==undefined){
+    if(!up||Array.isArray(up)||typeof up!=='object'||Object.keys(up).length>8||
+       Object.entries(up).some(([k,v])=>!d.patterns.some(p=>p.role===k)||!Number.isInteger(v)||v<0||v>3))fail();
+    d={...d,patterns:d.patterns.map(p=>{
+      const u=up[p.role]??0;if(!u)return p;
+      const P=BOSS_PAT[p.role], next={...p,up:u};
+      if(u&1){
+        if(P?.cd2)next.every=P.cd2;
+        if(p.role==='volley')next.repeat={...p.repeat,gap:P.gap2};
+        if(p.role==='slam')next.repeat={count:2,gap:p.warn+P.then};
+      }
+      if(u&2){
+        if(p.role==='volley')next.repeat={...next.repeat,count:P.n2};
+        if(p.role==='line')next.line={...p.line,rows:2,dz:P.row2};
+        if(p.role==='wide')next.repeat={count:2,gap:p.warn+P.then2};
+      }
+      return next;
+    })};
+  }
   cache.set(key,d);
   return d;
 }
-const liveBossDef = (ctx,b) => bossDefinition(ctx.content,b.def,b.extraPatterns,b.kingPatterns);
+const liveBossDef = (ctx,b) => bossDefinition(ctx.content,b.def,b.extraPatterns,b.kingPatterns,b.patternUp);
+export function validateBossReference(b){
+  for(const k of ['escortHp','lossReference'])if(b[k]!==undefined&&(!Number.isSafeInteger(b[k])||b[k]<1||b[k]>1e9))
+    throw new ValidationError('boss.'+k,'positive bounded reference');
+}
+export function bossExtentScale(p,a){
+  if(!(p.up&2))return undefined;
+  if(p.role==='charge')return 1+2*BOSS_PAT.charge.ext2/a.shape.width.value;
+  if(p.role==='slam')return 1+2*BOSS_PAT.slam.ext/a.shape.width.value;
+  if(p.role==='volley')return BOSS_PAT.volley.r2;
+  return undefined;
+}
+function warningOf(p,a){
+  const scale=bossExtentScale(p,a);
+  if(scale===undefined)return p.warn;
+  const sh=a.shape,k=sh.kind==='line'?'width':'radius';
+  const widened={...sh,[k]:{...sh[k],value:sh[k].value*scale}};
+  return Math.max(p.warn,fairWarn(dodgeDistance(widened),LANE_W)-(a.delivery.kind==='area'?a.delivery.delay.value:0));
+}
 const bossPhase = (d, b) => b.phase ? d.phases[b.phase - 1] : null;
 // Legacy front contact distance: squad depth plus the current boss body's front extent.
 const bossReach = (ctx, d, b) => ctx.st.squad.z + SQUAD_DEPTH * radiusWithCap(ctx.st.squad.n, SQUAD_R_CAP) + (bossPhase(d, b)?.depth ?? d.depth) * 0.6;
 const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx, d, b) + 1e-9;
 export function enterArena(ctx, def, x, z, instance = {}) {
-  const d = bossDefinition(ctx.content, def, instance.extraPatterns, instance.kingPatterns);
+  validateBossReference(instance);
+  const d = bossDefinition(ctx.content, def, instance.extraPatterns, instance.kingPatterns,instance.patternUp);
   const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: instance.hp ?? d.hp, maxHp: instance.hp ?? d.hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4, d.bodyParts),
     attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: instance.speed ?? d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
     abilities: d.slots.map(s => ({ ability: s.ability, auto: s.auto })), reactions: [] });
@@ -224,7 +262,7 @@ export function enterArena(ctx, def, x, z, instance = {}) {
   ctx.link(l2, { role: 'boss:' + d.label, def, kind: 'boss', id });
   // pats: next start time per pattern; gapT: earliest next start (d.gap); rep: a repeating pattern's remaining starts.
   // acc: damage taken toward the next stagger; stun: the stagger ends at this time (patterns and movement wait).
-  ctx.st.foes.boss = { id, def, l2, ...(instance.extraPatterns ? {extraPatterns:[...instance.extraPatterns]} : {}), ...(instance.kingPatterns!==undefined?{kingPatterns:[...instance.kingPatterns],calmUntil:0,holdSlamUntil:0,fresh:[]}:{}), phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + p.every),
+  ctx.st.foes.boss = { id, def, l2, ...(instance.patternUp!==undefined?{patternUp:{...instance.patternUp}}:{}), ...(instance.escortHp!==undefined?{escortHp:instance.escortHp}:{}), ...(instance.lossReference!==undefined?{lossReference:instance.lossReference}:{}), ...(instance.extraPatterns ? {extraPatterns:[...instance.extraPatterns]} : {}), ...(instance.kingPatterns!==undefined?{kingPatterns:[...instance.kingPatterns],calmUntil:0,holdSlamUntil:0,fresh:[]}:{}), phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + p.every),
     tele: [], down: false, gapT: ctx.st.clock.t, rep: null, acc: 0, stun: 0 };
 }
 /** Stagger (bboss.stagger, legacy clash knockback): damage taken outside a stagger accumulates; at `damage` the boss is
@@ -273,20 +311,20 @@ function canStart(ctx, b, e, i) {
   const per = Math.max(a.period.value / Math.max(e.attackSpeed, 1e-9), DT);
   let ready = slot ? slot.next : Infinity;
   for (const x of b.tele) if (x.ability === ab) ready = Math.max(ready, x.at + per);
-  return ready <= ctx.st.clock.t + p.warn + 1e-9;
+  return ready <= ctx.st.clock.t + warningOf(p,a) + 1e-9;
 }
 /** A charge's escorts belong to the warning, not to its hit or resolution.
  *  R4 spawns them once using the same registered foe path as ordinary waves.
  *  A block cancels the dash, never rolls back these already-live bodies. */
-function chargeEscort(ctx,e) {
-  const q=BOSS_CHARGE_ESCORT,n=BOSS_PAT.charge.n;
+function chargeEscort(ctx,b,e,p) {
+  const q=BOSS_CHARGE_ESCORT,n=p.up&2?BOSS_PAT.charge.n2:BOSS_PAT.charge.n;
   // All production charge definitions have the common runner registered.
   // A synthetic catalog without that optional production foe has no escort.
   if(!ctx.content.battle.get('bfoe',q.foe))return;
   for(let i=0;i<n;i++){
     const x=clampX(e.x-q.halfX+2*q.halfX*(i+0.5)/n+(rand(ctx.st.rng.ai)-0.5)*q.jitter);
     const z=e.z-q.zNear-rand(ctx.st.rng.ai)*q.zSpread;
-    spawnFoe(ctx,q.foe,x,z);
+    spawnFoe(ctx,q.foe,x,z,b.escortHp===undefined?{}:{hp:b.escortHp});
   }
   ctx.cue({kind:'bossEscort',n,foe:q.foe});
 }
@@ -299,8 +337,9 @@ function startTele(ctx, b, e, i) {
   const a = ctx.content.l2.require('l2ability', ab).data;
   const dx = sq.x - e.x, dz = sq.z - e.z, l = Math.hypot(dx, dz) || 1;
   const delay = kind !== 'summon' && a.delivery.kind === 'area' ? a.delivery.delay.value : 0;
-  b.tele.push({ pat: i, role: p.role, kind, ability: ab, ...(kind === 'charge' ? {hpAtWarn:e.hp} : {}), x: sq.x, z: sq.z, ox: e.x, oz: e.z, dx: dx / l, dz: dz / l, at: t + p.warn, judgeAt: t + p.warn + delay });
-  if(kind==='charge')chargeEscort(ctx,e);
+  const scale=bossExtentScale(p,a),warn=warningOf(p,a);
+  b.tele.push({ pat: i, role: p.role, kind, ability: ab, ...(scale!==undefined?{extentScale:scale}:{}), ...(kind === 'charge' ? {hpAtWarn:e.hp} : {}), x: sq.x, z: sq.z, ox: e.x, oz: e.z, dx: dx / l, dz: dz / l, at: t + warn, judgeAt: t + warn + delay });
+  if(kind==='charge')chargeEscort(ctx,b,e,p);
   return true;
 }
 /** R4: HP-threshold phase (one way; healing never reverts) applies S2 -> S8 -> S1 in one tick; then movement (only while
@@ -408,7 +447,7 @@ export function resolvePatterns(ctx) {
       results.push({ pat: x.pat, ok: true });
       continue;
     }
-    const r = ctx.l2.activate(b.l2, x.ability, { x: x.x, z: x.z });
+    const r = ctx.l2.activate(b.l2, x.ability, { x: x.x, z: x.z,...(x.extentScale!==undefined?{extentScale:x.extentScale}:{}) });
     results.push({ ...r, pat: x.pat });
     if (x.kind === 'charge' && r.ok) {
       const len = ctx.content.l2.require('l2ability', x.ability).data.shape.length.value;
