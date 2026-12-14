@@ -8,7 +8,7 @@ import {newCampaignDisplay,syncCampaignView,hiddenPropKeys} from './campaign-vie
 import {planEndlessLoadout} from './endless-loadout.js';
 import {supportCoinMultiplier,bossGrade,bodyWeaponId} from './product.js';
 import {endlessSettlementFacts} from './endless-ledger.js';
-import {createEndlessSession} from './endless-session.js';
+import {createEndlessSession,legacyEndlessTerminal} from './endless-session.js';
 
 const copy=x=>structuredClone(x);
 const tail=id=>id.split(':').at(-1);
@@ -156,7 +156,7 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
   const session=createEndlessSession({content,policy,checkpoint,...initial});
   const terms=session.mode().coinSupport;
   if(!terms||!Array.isArray(terms.supports)||!Number.isSafeInteger(terms.seed))throw new TypeError('Invalid endless settlement support record');
-  if(checkpoint){
+  if(checkpoint&&!legacyEndlessTerminal(checkpoint)){
     const expected=kitResonanceOf(session.mode().policy.hero,terms.supports,terms.resonance);
     const actual=checkpoint.battle.config.loadout.kitResonance??{};
     if(Object.keys(actual).length!==Object.keys(expected).length||Object.entries(expected).some(([id,v])=>actual[id]?.factor!==v.factor||actual[id]?.reductionCap!==v.reductionCap))
