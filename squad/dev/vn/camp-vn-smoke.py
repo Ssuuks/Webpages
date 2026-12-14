@@ -16,6 +16,7 @@ with sync_playwright() as pw:
     const {appCatalog}=await import('/squad/assets/app/catalog.js');
     const {createCommands,sceneNow}=await import('/squad/assets/app/commands.js');
     const {createIndexedDbAdapter}=await import('/squad/assets/persistence/idb.js');
+    const {pendingAcquisitions}=await import('/squad/assets/br.js');
     const {campaignFacts,campaignCtx,battleActive}=await import('/squad/tests/ar-a01/fixtures.mjs');
     const {handlers,settlers}=createCommands({catalog:appCatalog});
     const app=await createApp({adapter:createIndexedDbAdapter(),settlers,handlers:{...handlers,'test.bond'(tx){
@@ -42,12 +43,19 @@ with sync_playwright() as pw:
       ok(await app.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',active:battleActive(runId),day:{expectedDay:app.game().village.town.day}}));
       ok(await app.settle({runId,source:'campaign',payload:{type:'campaign',facts:campaignFacts(runId,{L:15}),ctx:campaignCtx}}));
     }
+    for(let i=0;i<20;i++){
+      const head=pendingAcquisitions(app.view())[0];if(!head)break;
+      ok(await app.dispatch({type:'owner',owner:'N03',command:{type:'ack-acquisition',token:head.token,chooseLead:false}}));
+    }
   }""")
   page.goto(base,wait_until='domcontentloaded')
   page.wait_for_function("window.__squad?.mode === 'title'")
   page.wait_for_timeout(1000)
-  if page.locator('#scrJoin').is_visible():
-    page.locator('#joinLater').tap()
+  for _ in range(5):
+    if not page.locator('#scrNotice').is_visible(): break
+    page.locator('#scrNotice button').first.tap()
+    page.wait_for_timeout(350)
+  expect(page.locator('#scrNotice')).to_be_hidden()
   player=lambda:page.locator('#storyVN .vn-panel')
   camp=page.locator('#btnTownCamp')
   before=page.evaluate("JSON.stringify(window.__squad.app.game().relationship)")

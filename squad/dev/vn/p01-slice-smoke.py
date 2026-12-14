@@ -57,15 +57,15 @@ with sync_playwright() as pw:
     assert page.evaluate("window.__squad.data.maxL") == level
     assert not page.evaluate('window.__squad.app.readOnly')
     tap('#btnPlay')
-    expect(page.locator('#storyBox')).to_be_visible()
+    expect(page.locator('#storyVN .vn-panel')).to_be_visible()
     page.wait_for_function('id=>window.__squad.app.game().app.sceneSession?.occurrenceId===id',arg=before,timeout=9000)
     assert not own()
     assert page.evaluate('window.__squad.app.active()') is None
     page.reload(wait_until='domcontentloaded')
-    expect(page.locator('#storyBox')).to_be_visible()
+    expect(page.locator('#storyVN .vn-panel')).to_be_visible()
     page.wait_for_function('id=>window.__squad.app.game().app.sceneSession?.occurrenceId===id',arg=before,timeout=9000)
     assert not own()
-    tap('#storySkip')
+    tap('#storyVN [data-vn=skip]')
     for _ in range(15):
         if page.evaluate("window.__squad.mode") == 'play':
             break
@@ -86,9 +86,9 @@ with sync_playwright() as pw:
     assert page.evaluate("window.__squad.data.maxL") == level+1 and own() == (level==5)
     coins = page.evaluate('window.__squad.data.coins')
     tap('#resPrimary')
-    expect(page.locator('#storyBox')).to_be_visible()
+    expect(page.locator('#storyVN .vn-panel')).to_be_visible()
     page.wait_for_function('id=>window.__squad.app.game().app.sceneSession?.occurrenceId===id',arg=after,timeout=9000)
-    tap('#storySkip')
+    tap('#storyVN [data-vn=skip]')
     page.wait_for_function('id=>window.__squad.app.game().app.sceneSession?.occurrenceId!==id',arg=after)
     assert own() == (level==5)
     assert page.evaluate('window.__squad.data.coins') == coins

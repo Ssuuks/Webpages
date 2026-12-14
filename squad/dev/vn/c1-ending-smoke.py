@@ -1,7 +1,9 @@
 """C1 ending UI smoke: real A01/IndexedDB, seeded earlier wins instead of 115 manual battles."""
-import os
+import os, re
 from playwright.sync_api import sync_playwright, expect
 base=os.getenv('VN_PRODUCT_URL','http://127.0.0.1:8073/squad/')
+read_all=os.getenv('VN_ENDING_READ')=='1'
+history='read' if read_all else 'skipped'
 with sync_playwright() as pw:
   browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE'),args=['--no-sandbox'])
   ctx=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block')
@@ -43,15 +45,45 @@ with sync_playwright() as pw:
   page.reload(wait_until='domcontentloaded')
   page.wait_for_function(get,timeout=18000)
   assert page.evaluate("window.__squad.data.parts")==parts
-  expect(page.locator('#storySkip')).to_be_visible()
-  page.locator('#storySkip').tap()
+  expect(page.locator('#storyVN .vn-panel')).to_be_visible()
+  if read_all:
+    def cursor():
+      return page.evaluate("window.__squad.app.game().app.sceneSession.cursor")
+    length=page.evaluate("window.__squad.app.game().app.sceneSession.frames.length")
+    for i in range(length):
+      assert cursor()==i
+      page.locator('#storyVN [data-vn=next]').tap()
+      if i+1<length:
+        page.wait_for_function("i=>window.__squad?.app.game().app.sceneSession?.cursor===i",arg=i+1)
+        assert page.evaluate("window.__squad.data.parts")==parts
+        if i==2:
+          page.reload(wait_until='domcontentloaded')
+          page.wait_for_function("i=>window.__squad?.app.game().app.sceneSession?.cursor===i",arg=i+1)
+  else:
+    page.get_by_role('button',name='건너뛰기',exact=True).tap()
   expect(page.locator('#scrEnding')).to_be_visible()
   expect(page.locator('#endNextInfo')).to_contain_text('준비 중')
   expect(page.locator('#endNext')).to_have_text('마을로')
   paid=page.evaluate("window.__squad.data.parts")
   assert paid>parts
   page.reload(wait_until='domcontentloaded')
-  page.wait_for_function("window.__squad?.app.game().scene.history.ending1?.skipped && window.__squad?.mode==='title'")
+  page.wait_for_function("key=>window.__squad?.app.game().scene.history.ending1?.[key] && window.__squad?.mode==='title'",arg=history)
+  assert page.evaluate("window.__squad.data.parts")==paid
+  page.wait_for_timeout(1000)
+  for _ in range(5):
+    if not page.locator('#scrNotice').is_visible(): break
+    page.locator('#scrNotice button').first.tap()
+    page.wait_for_timeout(350)
+  expect(page.locator('#scrNotice')).to_be_hidden()
+  snapshot=page.evaluate("JSON.stringify(window.__squad.app.game().scene.history.ending1)")
+  page.locator('#btnFacilities').tap()
+  page.locator('#townFacilityList').get_by_role('button',name=re.compile('본부')).tap()
+  page.locator('#btnPast').tap()
+  page.get_by_role('button',name='빈 탈 — 우리가 해냈다',exact=True).tap()
+  expect(page.locator('#storyVN .vn-panel')).to_be_visible()
+  expect(page.locator('#storyVN [data-vn=skip]')).to_be_hidden()
+  page.locator('#storyVN [data-vn=next]').tap()
+  assert page.evaluate("JSON.stringify(window.__squad.app.game().scene.history.ending1)")==snapshot
   assert page.evaluate("window.__squad.data.parts")==paid
   assert not errors,errors
-  print('Mobile Chromium: L115 receipt fixture; ending resumes without payout; skip pays once, C2 stays closed.')
+  print(f'Mobile Chromium: L115 receipt fixture; resume; {history} pays once; C2 closed and replay read-only.')

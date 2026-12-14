@@ -44,8 +44,8 @@ with sync_playwright() as pw:
   page.wait_for_function("window.__squad?.mode==='title'")
   page.wait_for_timeout(800)
   for _ in range(12):
-    if page.locator('#storySkip').is_visible():
-      page.locator('#storySkip').tap()
+    if page.get_by_role('button',name='건너뛰기',exact=True).is_visible():
+      page.get_by_role('button',name='건너뛰기',exact=True).tap()
       page.wait_for_timeout(180)
       continue
     if page.locator('#scrJoin').is_visible():
