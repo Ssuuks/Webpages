@@ -414,6 +414,12 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 .boss-pats > span.past { opacity: 0.45; filter: grayscale(0.7); }
 .boss-pats > span.next { background: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55); }
 .boss-pats > span.next canvas { opacity: 0.18; }
+/* Combat HUD only: retained pattern list teaches the active attack. */
+#bossPats > span { opacity: 0.55; box-shadow: 0 0 0 1px rgba(255,255,255,0.3); }
+#bossPats > span.pattern-warn { opacity: 1; box-shadow: 0 0 0 2px #FFC93C, 0 0 8px #FFC93C; animation: boss-pat-warn 0.65s ease-in-out infinite alternate; }
+#bossPats > span.pattern-fire { opacity: 1; transform: scale(1.18); box-shadow: 0 0 0 2px #FFF1DE, 0 0 12px #FFC93C; transition: transform 0.12s ease-out; }
+@keyframes boss-pat-warn { from { opacity: 0.75; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #bossPats > span.pattern-warn { animation: none; } #bossPats > span.pattern-fire { transform: none; transition: none; } }
 .boss-pats sup { position: absolute; right: -3px; bottom: -4px; font-size: 10px; line-height: 1; color: #FFFFFF; text-shadow: 0 1px 0 var(--edge), 1px 0 0 var(--edge), -1px 0 0 var(--edge); }
 .pick-next .boss-pats { display: inline-flex; vertical-align: middle; margin-left: 4px; }
 .guide-ic { display: inline-grid; place-items: center; vertical-align: middle; margin-right: 6px; }
