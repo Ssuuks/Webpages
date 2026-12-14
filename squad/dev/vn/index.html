@@ -21,7 +21,8 @@ main {max-width:32rem;min-height:100dvh;margin:auto;display:flex;flex-direction:
 </style>
 <main>
   <header class="page"><h1>숫자부대 돌격 · VN 미리보기</h1><p>개발용 예문입니다. 정식 대사나 보상은 포함하지 않아요.</p></header>
-  <section id="menu" aria-label="장면 선택">
+  <p id="preview-unavailable" role="status">개발용 미리보기는 로컬 실행에서만 열려요.</p>
+  <section id="menu" aria-label="장면 선택" hidden>
     <h2>장면 선택</h2>
     <button type="button" id="resume" hidden>이어서 보기</button>
     <button type="button" id="start">대표 장면 시작</button>
@@ -30,5 +31,14 @@ main {max-width:32rem;min-height:100dvh;margin:auto;display:flex;flex-direction:
   </section>
   <div id="player" hidden></div>
 </main>
-<script type="module" src="./preview.js"></script>
+<script type="module">
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  if (local) {
+    import('./preview.js').then(() => {
+      document.querySelector('#preview-unavailable').hidden = true;
+    }).catch(() => {
+      document.querySelector('#preview-unavailable').textContent = '로컬 서버에서 미리보기를 다시 열어 주세요.';
+    });
+  }
+</script>
 </html>

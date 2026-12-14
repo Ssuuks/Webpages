@@ -60,11 +60,17 @@ const TOWN_PLATES = new Set([
   './assets/town/scene-tent.webp', './assets/town/scene-wood.webp',
   './assets/town/scene-stone.webp', './assets/town/scene-steel.webp',
 ].map((path) => new URL(path, self.registration.scope).href));
+const DEV_VN = new URL('./dev/vn', self.registration.scope).pathname;
+const SHELL_PATHS = new Set(SHELL.map((path) => new URL(path, self.registration.scope).pathname));
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const plateLoads = new Map();
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).catch(() => {}));
-  self.skipWaiting();
+  // Bypass the HTTP cache while warming a coherent shell. A previously
+  // installed worker can have older ESM files that are still HTTP-fresh.
+  const shell = SHELL.map((path) => new Request(path, { cache: 'reload' }));
+  e.waitUntil(caches.open(VERSION)
+    .then((cache) => cache.addAll(shell))
+    .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
@@ -81,7 +87,11 @@ self.addEventListener('fetch', (e) => {
   }
   if (FONT_HOSTS.includes(url.hostname)) { e.respondWith(cacheFirst(req)); return; }
   if (url.origin !== self.location.origin || !url.pathname.includes('/squad/')) return;
-  e.respondWith(fetch(req).then((res) => {
+  if (url.pathname === DEV_VN || url.pathname.startsWith(DEV_VN + '/')) return;
+  // Network-first still revalidates shell files instead of mixing a prior
+  // HTTP-cache entry with ESM imports from the newly installed worker.
+  const shellRequest = SHELL_PATHS.has(url.pathname);
+  e.respondWith(fetch(req, shellRequest ? { cache: 'no-cache' } : undefined).then((res) => {
     if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {}); }
     return res;
   }).catch(() => caches.match(req, { ignoreSearch: true })
