@@ -6,7 +6,7 @@
 .vn-cg{object-fit:contain;background:#111e24}
 /* Frame the upper body from the original full-body art. Leave CG art untouched. */
 .vn-actor {inset:auto auto 0;width:122%;height:auto;max-height:220%;transform:translateY(56%);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 12px #0008)}
-.vn-center {left:-23%;width:146%}
+.vn-center {left:-11%}
 .vn-left {left:-31%}
 .vn-right {right:-31%}
 .vn-listening {filter:brightness(.62) drop-shadow(0 6px 12px #0008)}

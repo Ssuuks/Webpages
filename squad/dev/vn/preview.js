@@ -1,18 +1,18 @@
 import {mountVN} from '../../assets/vn-player.js';
 import {createVNFixture,ID} from './fixture.js';
 
-// Publicly approved existing V0 art, plus explicitly synthetic local fixture art.
+// Existing V0 art and hero reference art for this isolated fixture only.
 const assets=new Map([
   ['preview.fixture.mungchi.clean','../../art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png'],
   ['background.c1-p01.battle.far','../../art-concepts/remaster/batches/A15/sand-pass-far-ridge-v01.png'],
-  ['preview.fixture.static','./fixture-actor.svg'],
-  ['preview.fixture.motion','./fixture-motion.webp'],
+  ['preview.fixture.static','./newt-idle-preview-still.webp'],
+  ['preview.fixture.motion','../../art-concepts/br-character/newt/newt-idle-v01.webp'],
   ['preview.fixture.cg','./fixture-cg.svg']
 ]);
 const port=createVNFixture(), menu=document.querySelector('#menu'), player=document.querySelector('#player');
 const start=document.querySelector('#start'),resume=document.querySelector('#resume'),replay=document.querySelector('#replay');
 const read=()=>port.view().active;
-const name=id=>({mungchi:'뭉치',fixture:'여행자 (시험용)'})[id];
+const name=id=>({mungchi:'뭉치',fixture:'영차'})[id];
 let ui;
 const withinPlayer=()=>history.state?.vnPreview===true;
 if(withinPlayer()) history.replaceState(null,'');

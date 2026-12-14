@@ -16,7 +16,7 @@ with sync_playwright() as p:
   page.on('pageerror',lambda e: errors.append(str(e)))
   page.on('request',lambda r: requests.append(r.url))
   local_file=urlparse(URL).scheme=='file'
-  if fault and not local_file:page.route('**/fixture-motion.webp',lambda route: route.abort())
+  if fault and not local_file:page.route('**/newt-idle-v01.webp',lambda route: route.abort())
   url=URL
   page.goto(url)
   page.locator('#start').tap()
@@ -26,13 +26,15 @@ with sync_playwright() as p:
   check_image('.vn-bg')
   page.get_by_role('button',name='다음',exact=True).press('Enter')
   check_image('.vn-center')
+  solo_width=page.locator('.vn-center').bounding_box()['width']
   if w==390 and ARTIFACT_DIR:page.screenshot(path=str(Path(ARTIFACT_DIR)/'vn01.png'),full_page=True)
   page.get_by_role('button',name='다음',exact=True).tap()
   check_image('.vn-right')
+  assert abs(solo_width-page.locator('.vn-left').bounding_box()['width'])<1
   assert page.locator('.vn-speaking').get_attribute('data-actor')=='fixture'
   src=page.locator('.vn-right').get_attribute('src')
   static=reduce or (fault and not local_file)
-  assert (src.startswith('data:image/'+('svg+xml' if static else 'webp')+';') if local_file else src.endswith('.svg' if static else '.webp'))
+  assert (src.startswith('data:image/'+'webp'+';') if local_file else src.endswith('newt-idle-preview-still.webp' if static else 'newt-idle-v01.webp'))
   if w==390 and ARTIFACT_DIR:page.screenshot(path=str(Path(ARTIFACT_DIR)/'vn02.png'),full_page=True)
   page.go_back()
   page.locator('#resume').tap()
