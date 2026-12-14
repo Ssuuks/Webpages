@@ -465,11 +465,11 @@ export function resolvePatterns(ctx) {
   for (const x of due) {
     const p = d.patterns[x.pat];
     if (x.kind === 'summon') {
-      // A summon line leaves `gaps` distinct empty slots per row, drawn from the ai stream at resolution.
+      // One contiguous opening per row, independent of all other rows.
+      // Existing count/gaps/rows/spread are sufficient; no previous-row state.
       const line = p.line, count = p.count ?? 1, skip = line ? Array.from({ length: line.rows ?? 1 }, () => {
-        const free = Array.from({ length: count }, (_, i) => i), out = [];
-        for (let g = 0; g < line.gaps; g++) out.push(free.splice(Math.floor(rand(ctx.st.rng.ai) * free.length), 1)[0]);
-        return out.sort((a, c) => a - c);
+        const first=Math.floor(rand(ctx.st.rng.ai)*(count-line.gaps+1));
+        return Array.from({length:line.gaps},(_,i)=>first+i);
       }) : null;
       payloads.push({ kind: 'spawn', epoch: ctx.st.clock.epoch, x: x.ox, z: x.oz - d.depth - 1, foe: p.foe, count, spread: p.spread ?? 1,
         ...(line ? { rows: line.rows ?? 1, dz: line.dz ?? 1, skip } : {}), role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label });
