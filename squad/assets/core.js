@@ -4,7 +4,7 @@ import {PHYS,TRAP3,FOE_BASE,FOE2,WEAPON} from './catalog/combat-tuning.js';
 export { TRAP3, WEAPON };
 
 import {modeNewEndless,modeMutRoll,modeMutSeg,modeRelicOfferB,modeMakeOffer3,modeRerollCards,modePickCardB,modeTrimB,modeStartSegmentB,modeNextSegment,modeApplyEndlessCratePolicy,modeFinishEndlessBoss} from './mode/endless.js';
-import {createCampaignGenerator,campaignLearning} from './mode/campaign.js';
+import {createCampaignGenerator,campaignLearning,campaignBossPatterns} from './mode/campaign.js';
 import {selectRaidRow,selectRaidMix,selectRaidPlan,prepareRaidScreen} from './mode/defense.js';
 import {applyGateOperation} from './battle/gate.js';
 
@@ -3208,24 +3208,7 @@ export const bossPats = (s) => (s.endless ? bossPatsAt(s, s.endless.seg) : cycBo
    2회차가 그 레벨에 가르치는 패턴 하나(LEARN boss — 연속 내려찍기 · 드럼통 굴리기 · 불 뿌리기도 한 패턴으로), 대왕 문턱을 배운 뒤의 매우 어려움(10의 배수)은 대왕
    (배운 패턴 다 — 문턱마다 둘씩, 연속을 배웠으면 내려찍기에 간격 강화 비트), 그 밖의 보스 레벨은 배운 패턴 하나를 레벨로 돌려 쓴다(CYC_BOSS.rot).
    3회차부터는 다 안다(가르치는 레벨 없이 섞는다 — 매우 어려움은 늘 대왕) */
-const CYC_BOSS = { rot: ['volley', 'charge', 'line', 'wide', 'double', 'drumroll', 'firespray'] };
-
-export function cycBoss(s) {
-  const none = { pats: [], king: false };
-  if (!s || s.endless || !(s.cyc >= 2)) return none;
-  const L = s.L, tag = levelTag(L).tag;
-  if (tag !== 'hard' && tag !== 'super') return none;
-  const teach = s.cyc === 2 ? LEARN_IDS.find((id) => LEARN[id].boss && LEARN[id].L === L) : null;
-  if (teach && teach !== 'king') return { pats: [{ k: teach, up: 0 }], king: false };
-  if (tag === 'super' && knS(s, 'king')) {
-    let sp = BUILD.bossPat.order.filter((k) => k !== 'slam' && knS(s, k)).concat(['drumroll', 'firespray'].filter((k) => knS(s, k)));
-    // 대왕을 처음 가르치는 L30은 1바퀴 순서 그대로, 그 뒤는 레벨마다 섞는다(문턱 셋이라 넷까지만 나온다). 4회차부터는 3회차의 순서(배치처럼 — prepareCycle)
-    if (!teach) sp = shuffle({ rs: hash(VERSION, 'cycKing', Math.min(s.cyc, 3), L) }, sp);
-    return { pats: [{ k: 'slam', up: knS(s, 'double') ? 1 : 0 }, ...sp.map((k) => ({ k, up: 0 }))], king: true };
-  }
-  const pool = CYC_BOSS.rot.filter((k) => knS(s, k));
-  return pool.length ? { pats: [{ k: pool[Math.floor(L / 5) % pool.length], up: 0 }], king: false } : none;
-}
+function cycBoss(s) { return campaignBossPatterns(s,s ? levelTag(s.L).tag : '',VERSION); }
 
 export function bossPatsAt(s, k, existing = []) {
   const e = s.endless;
