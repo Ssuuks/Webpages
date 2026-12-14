@@ -416,7 +416,7 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
     const ca = ab('bfoe', f.id, 'contact.ability', f.data.contact.ability);
     // §6.10: a detected contact must never be refused as out-of-range.
     if (!(ca.range.value >= f.data.contact.reach)) fail('bfoe', f.id, 'contact', 'contact ability range below contact reach');
-    if (ca.targeting.mode !== 'target' || ca.delivery.kind !== 'instant') fail('bfoe', f.id, 'contact', 'contact ability is instant/target');
+    if (ca.targeting.mode !== 'target' || ca.delivery.kind !== 'instant' || ca.shape.kind !== 'single') fail('bfoe', f.id, 'contact', 'body contact ability is instant/single/target');
     for (const x of f.data.contact.events ?? []) if (!eventShape(ab('bfoe', f.id, 'contact.events', x.ability))) fail('bfoe', f.id, 'contact.events', 'contact event must be non-target, burst 1 and fixed-anchor');
     for (const x of f.data.abilities ?? []) ab('bfoe', f.id, 'abilities', x);
     if (f.data.r > 0 && 2 * f.data.r > MAX_LENGTH) fail('bfoe', f.id, 'r', 'radius');
@@ -431,6 +431,7 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
     if (p.data.contact) {
       const ca = ab('bprop', p.id, 'contact.ability', p.data.contact.ability);
       if (!(ca.range.value >= p.data.contact.reach)) fail('bprop', p.id, 'contact', 'contact ability range below contact reach');
+      if(ca.targeting.mode!=='target'||ca.delivery.kind!=='instant'||ca.shape.kind!=='single')fail('bprop',p.id,'contact','body contact ability is instant/single/target');
       if (p.data.contact.every !== undefined && ca.period.value > p.data.contact.every + 1e-9) fail('bprop', p.id, 'contact.every', 'every below the contact ability period');
     }
     if (p.data.death) {

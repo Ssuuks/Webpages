@@ -5,7 +5,7 @@
 // 'gate' (no combat pipeline). No content-ID branches: behaviour comes from typed data.
 import { DT } from '../kernel/contracts.js';
 import { EDGE } from './geometry.js';
-import { bodyOverlaps, rowCircles } from './l2/geometry.js';
+import { rowCircles } from './l2/geometry.js';
 import { GATE_DEPTH } from './content.js';
 
 /** t0: segment start time (foe rows with `at`); gates: live shot-changed cells; zones: active floor zones; cross:
@@ -204,16 +204,16 @@ export function moveProps(ctx) {
 /** R4: shared body geometry with strict contact: consumed props bite once, persistent ones (contact.every)
  *  every `every` s. Floor zones: squad centre inside the rectangle -> the zone source (moved to the squad) bites. */
 export function detectContacts(ctx) {
-  const sq = ctx.st.squad, body=ctx.l2.body(ctx.st.forces.body.l2), t = ctx.st.clock.t, out = [];
+  const sq = ctx.st.squad, bodyId=ctx.st.forces.body.l2, t = ctx.st.clock.t, out = [];
   for (const p of ctx.st.field.props) {
     const d = ctx.def(p.def);
     if (p.bit || !d.contact || p.trig || isOpen(d, t)) continue;
-    const e=ctx.l2.body(p.l2);
-    if (!e?.alive || !bodyOverlaps(body,e,false)) continue;
-    if (d.contact.every === undefined) p.bit = true;
-    else if (t + 1e-9 >= p.next) p.next = t + d.contact.every;
-    else continue;
-    out.push({ src: p.l2, ability: d.contact.ability, owner: 'prop', id: p.id });
+    if (d.contact.every !== undefined && t + 1e-9 < p.next) continue;
+    if (!ctx.l2.bodiesContact(p.l2,bodyId)) continue;
+    out.push({src:p.l2,ability:d.contact.ability,owner:'prop',id:p.id,accept:()=>{
+      if(d.contact.every===undefined)p.bit=true;
+      else p.next=t+d.contact.every;
+    }});
   }
   for (const z of ctx.st.field.zones) {
     if (sq.z < z.z0 || sq.z > z.z1 || sq.x < z.x0 || sq.x > z.x1 || t + 1e-9 < z.next) continue;

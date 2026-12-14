@@ -559,3 +559,17 @@ test('S9-G4 mixed area/line only once per entity, a second ability remains indep
   fire(s,src,'e4-ring');assert.equal(of(s.drainEvents(),'damage',{tgt:a}).length,1);
   fire(s,src,'e4-beam');assert.equal(of(s.drainEvents(),'damage',{tgt:a}).length,1);
 });
+
+test('S9-G9 contact entry cannot extend ordinary attack range or activate a non-overlap',()=>{
+  const s=session(), src=shooter(s,'e4-zap',{shapes:[{x:0,z:12,hx:1,hz:1}]}),t=spawnAt(s,{x:0,z:12,moveSpeed:0});
+  const before=s.digest();
+  assert.equal(s.activate(src,'l2ability:e4-zap',{targetId:t}).reason,'out-of-range');
+  assert.equal(s.digest(),before);
+  assert.equal(s.activateContact(src,'l2ability:e4-zap',t).ok,true);
+  assert.equal(of(s.drainEvents(),'damage',{tgt:t}).length,1);
+  const other=spawnAt(s,{x:5,z:12,moveSpeed:0});
+  stepN(s,2);
+  const pre=s.digest();
+  assert.equal(s.activateContact(src,'l2ability:e4-zap',other).reason,'no-contact');
+  assert.equal(s.digest(),pre);
+});

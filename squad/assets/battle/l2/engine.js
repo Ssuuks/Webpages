@@ -919,6 +919,44 @@ function runtime(catalog, plans, state) {
     if(withStats)Object.assign(out,stats(e));
     return Object.freeze(out);
   }
+  function physicalOverlap(a,b) {
+    if(!a?.alive||!b?.alive)return false;
+    // r is an admitted conservative bound, not the narrow collision radius of an explicit body.
+    const r=a.r+b.r;
+    if(Math.abs(a.x-b.x)>r||Math.abs(a.z-b.z)>r)return false;
+    return bodyOverlaps(a,b,false);
+  }
+  /** Shared manual activation admission; only explicit physical contact substitutes strict overlap for range. */
+  function manualActivate(id, abilityId, aim, physical=false) {
+      const e = index.get(id);
+      if (!e || !e.alive) return { ok: false, reason: 'dead' };
+      const slot = e.slots.find(s => s.ab === abilityId);
+      if (!slot) return { ok: false, reason: 'unknown-ability' };
+      const st = stats(e);
+      if (!st.canAttack) return { ok: false, reason: 'restricted' };
+      if (slot.next > state.t + EPS || firedNow(e, abilityId)) return { ok: false, reason: 'cooldown' };
+      const p = plan(abilityId);
+      if (physical && (p.mode !== 'target' || p.delivery.kind !== 'instant' || p.shape.kind !== 'single')) return {ok:false,reason:'invalid-contact-ability'};
+      let a = {};
+      if (p.mode === 'target') {
+        const t = index.get(aim?.targetId);
+        if (!eligible(e.team, e.id, p, t)) return { ok: false, reason: 'invalid-aim' };
+        if (physical) {
+          if (!physicalOverlap(e,t)) return {ok:false,reason:'no-contact'};
+        } else if (!inRange(e, p, t)) return { ok: false, reason: 'out-of-range' };
+        a = { targetId: t.id };
+      } else if (p.mode === 'point') {
+        if (!aim || !Number.isFinite(aim.x) || !Number.isFinite(aim.z)) return { ok: false, reason: 'invalid-aim' };
+        if (Math.hypot(aim.x - e.x, aim.z - e.z) > p.range) return { ok: false, reason: 'out-of-range' };
+        a = { x: aim.x, z: aim.z };
+      } else if (aim !== undefined && aim !== null) return { ok: false, reason: 'invalid-aim' };
+      if (saturated(e, p)) return { ok: false, reason: 'saturated' };
+      const act = activate(e, p, a, 0, slot.rd);
+      markFired(e, abilityId);
+      slot.next = state.t + periodOf(p, st);
+      return { ok: true, act };
+  }
+
   const api = {
     spawn(spec) {
       const { slots, reactions, shape } = admitSpawn(spec, plans);
@@ -993,33 +1031,13 @@ function runtime(catalog, plans, state) {
       if (e.pa === 'none') bad('defense', 'portAffinity none body has no affinity to change');
       e.defense = type;
     },
-    /** Manual activation now. Rejections return a reason and change nothing. */
-    activate(id, abilityId, aim) {
-      const e = index.get(id);
-      if (!e || !e.alive) return { ok: false, reason: 'dead' };
-      const slot = e.slots.find(s => s.ab === abilityId);
-      if (!slot) return { ok: false, reason: 'unknown-ability' };
-      const st = stats(e);
-      if (!st.canAttack) return { ok: false, reason: 'restricted' };
-      if (slot.next > state.t + EPS || firedNow(e, abilityId)) return { ok: false, reason: 'cooldown' };
-      const p = plan(abilityId);
-      let a = {};
-      if (p.mode === 'target') {
-        const t = index.get(aim?.targetId);
-        if (!eligible(e.team, e.id, p, t)) return { ok: false, reason: 'invalid-aim' };
-        if (!inRange(e, p, t)) return { ok: false, reason: 'out-of-range' };
-        a = { targetId: t.id };
-      } else if (p.mode === 'point') {
-        if (!aim || !Number.isFinite(aim.x) || !Number.isFinite(aim.z)) return { ok: false, reason: 'invalid-aim' };
-        if (Math.hypot(aim.x - e.x, aim.z - e.z) > p.range) return { ok: false, reason: 'out-of-range' };
-        a = { x: aim.x, z: aim.z };
-      } else if (aim !== undefined && aim !== null) return { ok: false, reason: 'invalid-aim' };
-      if (saturated(e, p)) return { ok: false, reason: 'saturated' };
-      const act = activate(e, p, a, 0, slot.rd);
-      markFired(e, abilityId);
-      slot.next = state.t + periodOf(p, st);
-      return { ok: true, act };
-    },
+    /** Ordinary manual activation preserves center-to-target range and other rules. */
+    activate(id, abilityId, aim) { return manualActivate(id,abilityId,aim); },
+    /** BR physical contact: no arbitrary bypass flag; requires actual strict body overlap,
+     * an instant single-target slot, target eligibility and normal cooldown/restriction/work limits. */
+    activateContact(id,abilityId,targetId) { return manualActivate(id,abilityId,{targetId},true); },
+    /** Narrow no-allocation rejection for BR contact candidates; no snapshot or stat calculation. */
+    bodiesContact(id,targetId) { return physicalOverlap(index.get(id),index.get(targetId)); },
     /** One fixed step (kernel DT). Order: clock, statuses, scheduled shots/pulses, auto activations, projectiles, contacts, cleanup. */
     step() {
       state.tick++; state.t += DT;

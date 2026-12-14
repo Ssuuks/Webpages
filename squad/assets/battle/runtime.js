@@ -622,9 +622,15 @@ function runtime(cfg, content, st0, l20, ports) {
     runDeferredNow();
     const contactEvents = [];
     for (const k of contacts) {
-      const r = S.l2.activate(k.src, k.ability, { targetId: st.forces.body.l2 });
+      // Only body contacts use overlap admission; zones/boss clash keep their authored rules.
+      const r = k.owner==='foe'||k.owner==='prop'
+        ? S.l2.activateContact(k.src,k.ability,st.forces.body.l2)
+        : S.l2.activate(k.src,k.ability,{targetId:st.forces.body.l2});
       cues.push({ kind: 'contact', owner: k.owner, ok: r.ok, reason: r.reason });
-      if (r.ok && k.payloads?.length) contactEvents.push(...k.payloads);
+      if(r.ok){
+        k.accept?.(); // accepted hit (even if guarded/evaded), never a rejected activation
+        if(k.payloads?.length)contactEvents.push(...k.payloads);
+      }
     }
     // C1: distribute bites with their live source coordinates; then consume without kill credit before
     // collateral events, which are still drained in this barrier. Separate death payloads cannot double-fire.

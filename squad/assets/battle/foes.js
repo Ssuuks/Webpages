@@ -6,7 +6,7 @@
 import { DT } from '../kernel/contracts.js';
 import { rand } from '../kernel/rng.js';
 import { SQUAD_DEPTH, EDGE, radiusWithCap } from './geometry.js';
-import { rowCircles, bodyOverlaps } from './l2/geometry.js';
+import { rowCircles } from './l2/geometry.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
 
 export function createFoes() { return { next: 0, active: [], boss: null }; }
@@ -124,16 +124,14 @@ export function moveFoes(ctx, windAt = () => 0) {
 }
 /** R4: same L2 body geometry; strict contact and squad's existing CONTACT_GRACE, one bite each. */
 export function detectContacts(ctx) {
-  const sq = ctx.l2.body(ctx.st.forces.body.l2), out = [];
+  const bodyId=ctx.st.forces.body.l2, out = [];
   for (const f of ctx.st.foes.active) {
     if (f.bit) continue;
-    const e = ctx.l2.body(f.l2);
-    if (!e || !e.alive) continue;
-    if (bodyOverlaps(sq,e,false)) {
-      f.bit = true;
+    if (ctx.l2.bodiesContact(f.l2,bodyId)) {
+      const e = ctx.l2.body(f.l2);
       const d = ctx.def(f.def), role = 'foe:' + d.label;
       const payloads = (d.contact.events ?? []).map(p => ({ kind: 'event', epoch: ctx.st.clock.epoch, x: e.x, z: e.z, role, def: f.def, creditRole: role, ...p }));
-      out.push({ src: f.l2, ability: d.contact.ability, owner: 'foe', id: f.id, payloads });
+      out.push({ src: f.l2, ability: d.contact.ability, owner: 'foe', id: f.id, payloads, accept:()=>{f.bit=true;} });
     }
   }
   return out;
