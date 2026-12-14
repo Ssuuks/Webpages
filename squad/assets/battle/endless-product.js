@@ -37,7 +37,10 @@ function arenaOf(content,s){
   // The frozen supplier did not add rage.more on king segments.
   const extra=mutLv(s,'rage')&&segInfo(seg).tag!=='super'
     ?bossPatsAt(s,seg,base).slice(1).map(p=>p.k):[];
+  const king=s.endless.bld&&segInfo(seg).tag==='super'&&(!s.learn||s.learn.includes('king'))
+    ?bossPatsAt(s,seg).map(p=>p.k).filter(k=>k!=='slam').slice(0,4):undefined;
   return {kind:'enterArena',boss,dz:BOSS_GAP,hp:s.bossHp,speed:s.params.bossWalk,
+    ...(king!==undefined?{kingPatterns:king}:{}),
     ...(extra.length?{extraPatterns:extra}:{})};
 }
 
