@@ -457,6 +457,7 @@ test('F05-21 real charge warning is cancelled by warning-period HP damage, and J
   const {b,saved,warn}=witness;
   const cp=b.checkpoint(), body=b.view().boss;
   assert.ok(warn.hpAtWarn-body.hp>=body.maxHp*.08-1e-9);
+  assert.ok(warn.extent.length>20&&b.view().t<warn.goAt,'actual long-range warning block before motion');
   assert.ok(body.z>warn.oz);
   assert.ok(!cp.foes.boss.tele.some(t=>t.kind==='charge'));
   assert.ok(!b.cues().some(x=>x.kind==='pattern'&&x.pat===warn.pat&&x.ok));
@@ -671,6 +672,23 @@ test('B1 FINAL F11-06/F05-25 G02 generated late/king supplier retains learned bi
   }
   assert.ok(ram&&ram.hit&&ram.z<3);assert.equal(spawns,0);assert.ok(b.view().t>=warn.at-1e-8);
   assert.deepEqual(re.checkpoint(),b.checkpoint());
+  // Fork the very same generated 28m enhanced warning into a lateral dodge.
+  const dodge=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(saved))});
+  let miss=null,missLosses=0,mid=null,duplicates=0;
+  for(let i=0;i<240&&!miss&&!dodge.result();i++){
+    dodge.step({tx:4.4});
+    if(mid){mid.step({tx:4.4});assert.deepEqual(mid.cues(),dodge.cues());}
+    const c=dodge.cues();
+    miss=c.find(x=>x.kind==='bossRam');
+    missLosses+=c.filter(x=>x.kind==='loss'&&x.cause==='boss').length;
+    duplicates+=c.filter(x=>x.kind==='bossEscort').length;
+    if(!mid&&dodge.view().t>=warn.goAt+.1&&!miss)mid=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(dodge.checkpoint()))});
+  }
+  assert.ok(miss&&!miss.hit&&mid);assert.equal(missLosses,0);assert.equal(duplicates,0);
+  assert.ok(Math.abs(miss.z-ram.z-BOSS_PAT.charge.near)<1e-8);
+  assert.ok(Math.abs(miss.until-dodge.view().t-BOSS_PAT.charge.miss)<1e-8);
+  assert.deepEqual(mid.checkpoint(),dodge.checkpoint());
+  console.log('B1 FINAL V01 long enhanced dodge',JSON.stringify({length:drawn.length,miss,missLosses,duplicates}));
   console.log('B1 FINAL enhanced charge',JSON.stringify({seg:witness.screen.endless.seg,count:escort.length,hp:cmd.escortHp,width:drawn.width,length:drawn.length,dash:warn.at-warn.goAt,ram}));
 });
 
@@ -905,4 +923,85 @@ test('B1 FINAL F08-03 actual lost campaign sessions count to three, supported wi
   const previous=clone(progress);previous.stars[1]=3;
   assert.equal(planCampaignSettlement(previous,f,terms(true)).progress.stars[1],3);
   console.log('B1 FINAL three-loss help',JSON.stringify({aid,start:p.result().troops.start,end:p.result().troops.end,stars:paid.result.stars}));
+});
+
+
+// Independent review V01: the damage threshold is a warning-period counter,
+// not a way to cancel an already committed movement. Keep the real BR/L2
+// attack pipeline and compare JSON-restored execution, without injecting HP.
+test('B1 FINAL V01 long charge damage after motion starts cannot block the committed dash',()=>{
+  let witness=null;
+  for(const attackMul of [.48,1,2,4,8,16,32]){
+    const b=battle({}, {attackMul,troops:1,cap:1000,lossMul:.000001,weapon:'bweapon:shotgun'});
+    ok(b.command({kind:'enterArena',boss:'bboss:park',x:0,dz:28,speed:.01,hp:1000,patternUp:{charge:1}}));
+    let warn=null,started=false,re=null,ram=null,stagger=0,spawns=0;
+    for(let i=0;i<1800&&!b.result();i++){
+      b.step({tx:0});
+      if(re){re.step({tx:0});assert.deepEqual(re.cues(),b.cues());}
+      warn??=b.state().foes.boss?.tele.find(x=>x.kind==='charge');
+      if(!warn)continue;
+      if(!started&&b.view().t>=warn.goAt+.02){
+        if(!b.state().foes.boss?.tele.some(t=>t.kind==='charge'))break;
+        assert.ok(warn.extent.length>20&&b.view().boss.z<warn.oz);
+        started=true;
+        ok(b.command({kind:'grantTroops',n:999,why:'test'}));
+        ok(b.command({kind:'setWeapon',weapon:'bweapon:rifle'}));
+        re=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+      }
+      if(!started)continue;
+      const c=b.cues();
+      stagger+=c.filter(x=>x.kind==='bossStagger'&&x.reason==='charge-block').length;
+      spawns+=c.filter(x=>x.kind==='bossEscort').length;
+      ram=c.find(x=>x.kind==='bossRam');
+      if(ram||!b.state().foes.boss?.tele.some(t=>t.kind==='charge'))break;
+    }
+    const hp=b.view().boss?.hp??0,delta=warn?warn.hpAtWarn-hp:0;
+    console.log('B1 FINAL V01 late damage probe',JSON.stringify({attackMul,started,delta,hp,ram,stagger,spawns}));
+    if(started&&hp>0&&delta>=1000*BOSS_PAT.charge.block){
+      assert.ok(ram?.hit,'must complete despite threshold damage after motion begins');
+      assert.equal(stagger,0);assert.equal(spawns,0);
+      assert.deepEqual(re.checkpoint(),b.checkpoint());
+      witness={attackMul,delta,hp,ram};break;
+    }
+  }
+  assert.ok(witness,'actual post-start threshold damage witness required');
+  console.log('B1 FINAL V01 late damage',JSON.stringify(witness));
+});
+
+// Independent review V02: compare damage specifically from the second
+// common repeat activation (other boss abilities may overlap that tick).
+test('B1 FINAL V02 second independent wide warning resolves to real hit or dodge',()=>{
+  const b=battle({}, {troops:200});
+  ok(b.command({kind:'enterArena',boss:'bboss:city',x:0,dz:10,speed:.01,hp:100000,patternUp:{wide:2}}));
+  const seen=new Set();let first=null,second=null,cp=null;
+  for(let i=0;i<1800&&!b.result()&&!second;i++){
+    b.step({tx:0});
+    for(const t of b.state().foes.boss.tele.filter(t=>t.role==='wide')){
+      if(seen.has(t.at))continue;
+      seen.add(t.at);
+      if(!first)first=t;else{second=t;cp=b.checkpoint();}
+    }
+  }
+  assert.ok(first&&second&&cp&&second.at>first.at);
+  const source=cp.foes.boss.l2,ab=second.ability,pat=second.pat;
+  const damage=p=>p.l2view().ledger()[source]?.byAbility?.[ab]?.portDamage??0;
+  const initial=damage(b);
+  assert.ok(initial>0,'first wide actually hit');
+  function resolve(tx){
+    const p=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(cp))});
+    const re=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(cp))});
+    let resolved=false,loss=[];
+    for(let i=0;i<240&&!p.result();i++){
+      p.step({tx});re.step({tx});assert.deepEqual(p.cues(),re.cues());
+      const c=p.cues();if(c.some(x=>x.kind==='pattern'&&x.pat===pat&&x.ok)){
+        resolved=true;loss=c.filter(x=>x.kind==='loss'&&x.cause==='boss');break;
+      }
+    }
+    assert.ok(resolved);assert.deepEqual(p.checkpoint(),re.checkpoint());
+    return {delta:damage(p)-initial,loss,n:p.facts().n};
+  }
+  const hit=resolve(0),miss=resolve(4.4);
+  assert.ok(hit.delta>0&&hit.loss.some(x=>x.amount>0),'second wide actual damage');
+  assert.equal(miss.delta,0,'second wide actual avoidance');
+  console.log('B1 FINAL V02 second wide',JSON.stringify({firstDamage:initial,hit,miss}));
 });
