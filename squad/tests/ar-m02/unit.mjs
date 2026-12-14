@@ -24,10 +24,10 @@ test('C01 schemas cover legacy definitions; source mutation cannot leak; progres
   const defs=rosterDefinitions(),d=defs.find(x=>x.id===m);d.data.stats[0].atOne=999;
   assert.equal(catalog.require('mate',m).data.stats[0].atOne,1.2);
   assert.equal(rosterDefinitions().find(x=>x.id===m).data.stats[0].atOne,1.2);
-  const a=must(doIt(createRoster(),facts({maxLevel:4,stars:30}),{type:'join-progress',autoLead:true}));
+  const a=must(doIt(createRoster(),facts({maxLevel:6,stars:30}),{type:'join-progress',autoLead:true}));
   assert.deepEqual(a.outcome,[m,fox,'mate:nabi']);
   assert.equal(a.roster.deck.lead,m);
-  assert.deepEqual(must(doIt(a.roster,facts({maxLevel:4,stars:30}),{type:'join-progress'})).outcome,[]);
+  assert.deepEqual(must(doIt(a.roster,facts({maxLevel:6,stars:30}),{type:'join-progress'})).outcome,[]);
   assert.deepEqual(rosterFacts(catalog,a.roster)[m],{owned:true,level:1,star:1,resonance:0});
   assert.equal(rosterFacts(catalog,a.roster)[b].owned,false);
 });
@@ -181,8 +181,8 @@ test('M02 product modules have no Wallet/Battle/legacy/persistence imports and a
 
 
 test('review: auto-lead does not bypass an away first choice; new acquisition retains exact legacy origin',()=>{
-  const f=facts({maxLevel:4,stars:30,away:[m]});
-  const origin={runId:'run-1',cycle:1,L:3};
+  const f=facts({maxLevel:6,stars:30,away:[m]});
+  const origin={runId:'run-1',cycle:1,L:5};
   const a=must(doIt(createRoster(),f,{type:'join-progress',autoLead:true,origin}));
   assert.equal(a.roster.deck.lead,null);
   assert.equal(a.roster.members[fox].level,1);

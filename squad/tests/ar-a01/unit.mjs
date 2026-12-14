@@ -176,6 +176,33 @@ test('P01 Moru: L5 card discovery is skippable; L5 victory alone recruits once',
   assert.ok(!replay.events.some(e=>e.owner==='M02'&&e.event.type==='MemberAcquired'&&e.event.id===id));
 });
 
+test('P01 Bori: infirmary discovery is independent of battle ownership; owner awards at 50 stars',async()=>{
+  const {dueScenes}=await import('../../assets/chronicle.js');
+  const app=await boot(), id='mate:bori', at=(L)=>({kind:'card',cycle:1,L});
+  const after={kind:'after'}, has=(w,id)=>dueScenes(app.view(),w).some(s=>s.id===id);
+  for(let L=1;L<=9;L++)ok(await earn(app,'bori-pre-'+L,{L}));
+  assert.equal(app.game().roster.members[id],undefined);
+  assert.equal(has(at(9),'br_infirmary_approach'),false);
+  assert.ok(has(at(10),'br_infirmary_approach'));
+  ok(await earn(app,'bori-loss',{L:10,outcome:'lost'}));
+  assert.equal(has(after,'br_bori_discover'),false);
+  ok(await earn(app,'bori-infirmary',{L:10}));
+  assert.ok(has(after,'br_bori_discover'));
+  assert.equal(has(at(10),'br_infirmary_approach'),false);
+  assert.equal(has(after,'join_bori'),false);
+  assert.equal(app.game().roster.members[id],undefined);
+  let ownedAt=0;
+  for(let L=11;L<=26&&!ownedAt;L++){
+    const r=ok(await earn(app,'bori-late-'+L,{L}));
+    if(app.game().roster.members[id]){
+      ownedAt=L;
+      assert.equal(r.events.filter(e=>e.owner==='M02'&&e.event.type==='MemberAcquired'&&e.event.id===id).length,1);
+    }
+  }
+  assert.ok(ownedAt>=17);
+  assert.ok(has(after,'join_bori'));
+});
+
 test('telemetry failure never fails a committed result',async()=>{
   const app=await boot({telemetry:{publishCommitted(){throw new Error('disk');}}});
   ok(await earn(app,'r5'));

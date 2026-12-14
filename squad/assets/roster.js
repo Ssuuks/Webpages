@@ -956,7 +956,7 @@ export const PET_SLOTS = [0, 3000, 8000];
 export const MATES = {
   mungchi: { name: '뭉치', kind: '운영', join: { type: 'clear', L: 1 }, lead: true, sup: true },
   fox: { name: '모루', kind: '공격', join: { type: 'clear', L: 5 }, lead: true, sup: true },
-  bori: { name: '보리', kind: '방어', join: { type: 'clear', L: 8 }, lead: true, sup: true },
+  bori: { name: '보리', kind: '방어', join: { type: 'stars', n: 50 }, lead: true, sup: true },
   penguin: { name: '방울', kind: '공격', join: { type: 'clear', L: 14 }, lead: true, sup: true },
   nabi: { name: '나비', kind: '공격', join: { type: 'stars', n: 30 }, lead: true, sup: true },
   cat: { name: '쪽지', kind: '운영', join: { type: 'clear', L: 23 }, lead: true, sup: true },
