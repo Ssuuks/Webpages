@@ -49,7 +49,7 @@ with sync_playwright() as pw:
       page.wait_for_timeout(180)
       continue
     if page.locator('#scrJoin').is_visible():
-      page.locator('#joinLater').tap()
+      page.locator('#joinConfirm').tap()
       page.wait_for_timeout(180)
       continue
     break

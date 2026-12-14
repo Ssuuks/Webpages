@@ -1,3 +1,4 @@
+import {presentJoinArt} from './join-art.js';
 /* 숫자부대 돌격 — 게임 루프, 조작, 화면 흐름, 저장 */
 import {
   DT, START_N, BOSS_GAP, RAID, EDGE, UNLOCK, SIM, prepareLevel, starsFor, starGoals, parFor, coinsFor,
@@ -22,13 +23,14 @@ import { PATCH } from './patch.js';
 import {createProductBattleContent,productCombos,productContentDescriptions} from './battle/product.js';
 import {createCampaignSession,restoreCampaignSession} from './battle/campaign-session.js';
 import {campaignBotInput,newCampaignDisplay,syncCampaignView} from './battle/campaign-view.js';
+import {createDragInput} from './battle/drag-input.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {makeEndlessProduct} from './battle/endless-product.js';
 import { paintedPortrait } from './settlementart.js';
-import { upgState, heroLimitOf, rescueOf, rescueTarget, migrantsOf, townPop, townStageInfo, townDots, anyDot, RESCUE } from './town.js';
-import { createTownView, rescueLine } from './townview.js';
+import { upgState, heroLimitOf, townPop, townStageInfo, townDots, anyDot } from './town.js';
+import { createTownView } from './townview.js';
 import { createDecoView } from './decoview.js';
 import { canSup, supLv, deckIds, resForRun, campaignParts, runSig, lapPick, sigLine, joinByProgress, leadStar, joined as mateJoined } from './mates.js';
 import { createMatesView } from './matesview.js';
@@ -212,66 +214,31 @@ function nextCapText(stage, kind) {
 }
 
 /* ---------- 조작 ---------- */
-/* 좌우 누르기: 화면 왼쪽·오른쪽 절반을 누르고 있으면 그쪽으로 간다.
-   끌기: 옆으로 크게 밀면(가운데에서 시작하면 조금만 밀어도) 끄는 만큼 따라온다. */
-const pointers = new Map();
-let activeId = null;
+/* 끌기(손가락·마우스 공통): 상대 이동 목표를 유지하며 기존 B01 속도(최대 16m/s)로 따라간다.
+   누른 자리로 뛰지 않고, 길 끝을 넘겨 끌면 목표를 제한한다.
+   키보드 ← →(A·D)는 책상 시험용으로 남긴다 */
+const drag = createDragInput();
 const keys = { left: false, right: false };
 let anyInput = false;
 let blurred = false;
-
-function restX() {
-  // 지금 속도로 멈추면 설 자리(끌기로 바뀌는 순간 덜컥 서지 않게)
-  if (!s) return 0;
-  const q = s.squad;
-  return Math.max(-EDGE, Math.min(EDGE, q.x + (Math.sign(q.vx) * q.vx * q.vx) / 200));
-}
+const DRAG_M_PER_PX = () => 10 / (0.8 * scr().col);   // 화면 px → 길 m(길 폭에 맞춘 기존 비율)
 
 function onDown(e) {
   unlock();
   if (mode !== 'play' && mode !== 'card') return;
   if (e.target.closest && e.target.closest('button')) return;
   e.preventDefault();
-  const w = scr().w;
-  const dead = Math.abs(e.clientX - w / 2) < w * 0.06;
-  pointers.set(e.pointerId, {
-    x0: e.clientX, x: e.clientX, side: dead ? 0 : e.clientX < w / 2 ? -1 : 1, drag: false, sx0: restX(),
-  });
-  activeId = e.pointerId;
+  drag.down(e.pointerId, e.clientX);
   try { cvs.setPointerCapture(e.pointerId); } catch { /* 무시 */ }
   if (mode === 'play') markInput();
 }
 function onMove(e) {
-  const p = pointers.get(e.pointerId);
-  if (!p) return;
-  p.x = e.clientX;
-  if (p.drag) return;
-  const dx = p.x - p.x0;
-  // 누르고 있는 엄지가 조금 구르는 정도로는 끌기로 바뀌지 않는다(누른 쪽으로 미는 건 더 너그럽게)
-  const w = scr().w;
-  const limit = p.side === 0 ? 10 : Math.sign(dx) === p.side ? Math.max(40, w * 0.1) : Math.max(24, w * 0.06);
-  if (Math.abs(dx) > limit) {
-    p.drag = true;
-    p.x0 = p.x;
-    p.sx0 = restX();
-    // 끌기를 한 번이라도 써 봤으면 보스전의 '끌기' 안내는 띄우지 않는다(다음 저장 때 함께 남는다)
-    if (mode === 'play' && !data.tips.dragged) markTip('dragged');
-  }
+  const dx = drag.move(e.pointerId, e.clientX);
+  if (mode === 'play' && dx !== null && Math.abs(dx) > 8 && !data.tips.dragged) markTip('dragged');
 }
 function onUp(e) {
-  pointers.delete(e.pointerId);
-  if (activeId === e.pointerId) {
-    activeId = null;
-    for (const id of pointers.keys()) activeId = id;   // 남아 있는 손가락 중 마지막
-    const p = activeId != null ? pointers.get(activeId) : null;
-    if (p) {
-      // 남은 손가락은 지금 자리에서 다시 시작(예전 기준점으로 튀지 않게)
-      p.x0 = p.x;
-      p.sx0 = restX();
-      const w = scr().w;
-      if (!p.drag) p.side = Math.abs(p.x - w / 2) < w * 0.06 ? 0 : p.x < w / 2 ? -1 : 1;
-    }
-  }
+  drag.up(e.pointerId, e.type === 'pointerup' ? e.clientX : undefined);
+  if (mode !== 'play' && !drag.held) drag.discard();
 }
 function markInput() {
   if (!anyInput) {
@@ -286,21 +253,8 @@ function endTutorial() {
 function currentInput() {
   let dir = 0;
   let tx = null;
-  const p = activeId != null ? pointers.get(activeId) : null;
-  if (p) {
-    if (p.drag) {
-      tx = p.sx0 + ((p.x - p.x0) * 10) / (0.8 * scr().col);
-      // 길 끝을 넘겨 끌었으면 기준점을 옮겨, 되돌리는 순간 바로 반응하게
-      if (Math.abs(tx) > EDGE) {
-        tx = Math.sign(tx) * EDGE;
-        p.sx0 = tx;
-        p.x0 = p.x;
-      }
-    } else dir = p.side;
-  }
-  if (keys.left !== keys.right) { dir = keys.left ? -1 : 1; tx = null; }
-  $('touchL').classList.toggle('on', (!!p && !p.drag && p.side < 0) || keys.left);
-  $('touchR').classList.toggle('on', (!!p && !p.drag && p.side > 0) || keys.right);
+  if (s) tx = drag.target(s.squad.x, DRAG_M_PER_PX(), EDGE);
+  if (keys.left !== keys.right) { dir = keys.left ? -1 : 1; tx = null; drag.discard(); }
   const br=brFor(s);
   return { dir, tx, skill: skillPressed || (data.set.autoSkill && !!br?.facts().hero?.ready) };   // 사람의 자동 발동(뭉치는 싸움 먼저 — 26.1)
 }
@@ -337,8 +291,7 @@ window.addEventListener('keyup', (e) => {
 window.addEventListener('blur', () => {
   blurred = true;
   keys.left = keys.right = false;
-  pointers.clear();
-  activeId = null;
+  drag.clear();
   pickArm = null;   // 3택 1은 그대로 둔다(판은 어차피 멈춰 있다) — 누르던 카드만 잊는다
   if (mode === 'play') pause();
 });
@@ -382,7 +335,7 @@ function armHistory() {
 window.addEventListener('popstate', () => {
   historyArmed = false;
   if (story.isOpen()) { story.skip(); armHistory(); return; }   // 이야기 상자: 뒤로 가기 = 건너뛰기
-  if (!$('scrJoin').hidden) { joinAfter = null; closeJoin(false); armHistory(); return; }
+  if (!$('scrJoin').hidden) { if (!$('joinDetails').hidden) setJoinDetails(false); else confirmJoin(); armHistory(); return; }
   if (!$('infoPop').hidden) { closeInfo(); armHistory(); return; }   // 설명 팝업(38절)
   if (!$('scrNotice').hidden) { if(!terminalRetry&&!pendingRaidResult()&&!sceneRouteRetryId)$('scrNotice').hidden = true; armHistory(); return; }
   if (mode === 'play' || mode === 'pick') { pause(); armHistory(); return; }
@@ -392,7 +345,7 @@ window.addEventListener('popstate', () => {
     return;
   }
   if (mode === 'pause' || mode === 'card') { armHistory(); return; }
-  if (mode === 'result') { resultToTown(); return; }   // 결과의 '마을로'와 같다(첫 승리 회상 포함)
+  if (mode === 'result') { resultToTown(); return; }   // 결과의 '메뉴로/마을로'와 같다
   if (mode === 'title') return;
   // 하위 화면은 그 화면의 돌아가기 버튼과 똑같이(일시정지·카드·결과·설정으로 한 단계씩)
   const bk = document.querySelector('.screen:not([hidden]):not([inert]) [data-back]');
@@ -502,8 +455,6 @@ function show(id) {
   $('hud').dataset.battle = s?.mode === 'raid' ? 'raid' : '';
   $('hud').hidden = townSceneVisible || !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
   const touch = mode === 'play';
-  $('touchL').hidden = !touch;
-  $('touchR').hidden = !touch;
   $('skillBtn').hidden = !(touch && s && s.hero);
   if (!touch) $('tip').hidden = true;
   // 3택 1도 일시정지처럼 멈춘 그림으로: 판이 멈춰 시뮬레이션 시간이 안 가니 렌더러도 0.25초 뒤 스스로 멈춘다 — 바로 멈춰 같은 그림을 다시 그리지 않는다
@@ -514,7 +465,7 @@ function show(id) {
   updateMusic();
 }
 
-function goTitle() {
+function goTitle(deferStory = false) {
   if(terminalRetry)$('scrNotice').hidden=true;
   terminalRetry=null;
   ownedRunId=null;
@@ -533,7 +484,7 @@ function goTitle() {
   renderTitle();
   show('scrTown');
   startAttract();
-  if(!showPendingRaid()&&!showPendingSettlement())setTimeout(nextJoinNotice, 600);
+  if(!showPendingRaid()&&!showPendingSettlement()&&deferStory!==true)setTimeout(nextJoinNotice, 600);
 }
 
 /* 숫자 뒤 조사: 레벨 15를 · 레벨 13을 (끝자리 0·1·3·6·7·8은 받침이 있다) */
@@ -859,9 +810,8 @@ const renderHero = () => matesView.renderHouse();
 const renderPet = () => matesView.renderRadio();
 
 /* 새로 합류한 영웅 안내(한 명씩) */
-const deferredAcquisitions = new Set();  // session-only: later/back never acknowledge ownership
 function newlyEarned() {
-  return BR.pendingAcquisitions(data).filter(x => !deferredAcquisitions.has(x.token)).map(x => x.id);
+  return BR.pendingAcquisitions(data).map(x => x.id);
 }
 /* 안내 · 소식 확인은 N03 명령. 화면 이동은 확정 전에 열고, N03이 지금 소식과 같은지 다시 본다 */
 const NOTICE_WHY = { STALE_NOTICE: 'stale', SETTLEMENT_UNAVAILABLE: 'unavailable', INVALID_ACTION: 'route' };
@@ -1037,45 +987,58 @@ function showEndgameNote() {
   notice('끝이 생겼어요', `레벨 ${CYCLE_LEVELS}의 대왕 곰곰이를 물리치면 엔딩이에요. 그 뒤에는 더 센 2회차(강화·대장 상한이 풀려요), 죽을 때까지 이어지는 무한모드, 무전탑 호출과 지원 칸이 열려요.`, [{ label: '알겠어요', primary: true }]);
   return true;
 }
-function openJoin(id) {
-  const receipt = BR.pendingAcquisitions(data).find(x => x.id === id);
-  if (!receipt) return;
-  const H = HEROES[id];
-  const already = data.deck.lead === id;
-  $('joinTake').textContent = already ? '좋아요!' : '지금 데려가기';
-  $('joinLater').hidden = false;
-  const face = $('joinFace');
-  face.textContent = '';
-  face.appendChild(townFaceEl(id, 4));
-  $('joinName').textContent = `${H.name} · ${H.role}`;
-  $('joinLine').textContent = `“${H.line}”`;
-  $('joinSkill').innerHTML = `<b>${H.skill.name}</b>${H.skill.text(1)}<br><small>게이지가 다 차면 화면 아래 가운데 대장 버튼${FINE ? '(또는 Space 키)' : ''}을 눌러요</small>`;
-  $('scrJoin').hidden = false;
-  $('scrJoin').dataset.id = id;
-  $('scrJoin').dataset.receipt = receipt.token;
-  setTimeout(() => { if (!$('scrJoin').hidden) $('joinTake').focus({ preventScroll: true }); }, 30);
-  sfx.join();
+function setJoinDetails(show, focus = true) {
+  const button = $('joinInspect'), details = $('joinDetails'), el = $('scrJoin');
+  if (show && !matesView.renderJoinDetails(details, el.dataset.id)) return;
+  details.hidden = !show;
+  $('joinFace').hidden = show;
+  $('joinSummary').hidden = show;
+  button.setAttribute('aria-expanded', String(show));
+  button.textContent = show ? '소개로 돌아가기' : '자세히 보기';
+  if (focus) button.focus({ preventScroll: true });
 }
-async function closeJoin(take) {
-  const el = $('scrJoin');
+function openJoin(id) {
+  const el = $('scrJoin'), receipt = BR.pendingAcquisitions(data).find(x => x.id === id);
+  if (!receipt || !el.hidden || !HEROES[id]) return false;
+  const H = HEROES[id];
+  $('joinName').textContent = MATES[id]?.name || H.name;
+  $('joinSummary').textContent = `${H.role} · “${H.line}”`;
+  $('joinStatus').textContent = '';
+  el.dataset.id = id;
+  el.dataset.receipt = receipt.token;
+  const stillOnly = data.set.low || autoLow || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  presentJoinArt($('joinFace'), id, () => townFaceEl(id, 4), stillOnly);
+  setJoinDetails(false, false);
+  el.hidden = false;
+  armHistory();
+  $('joinConfirm').focus({ preventScroll: true });
+  sfx.join();
+  return true;
+}
+async function confirmJoin() {
+  const el = $('scrJoin'), token = el.dataset.receipt;
   if (el.hidden || joinWritePending) return;
   joinWritePending = true;
-  const token = el.dataset.receipt;
+  const buttons = [$('joinConfirm'), $('joinInspect')];
+  buttons.forEach(b => { b.disabled = true; });
+  $('joinStatus').textContent = '';
+  let result;
+  try {
+    // N03 only acknowledges the notice. M02 already granted ownership in settlement.
+    result = await brActions.confirmAcquisition(token, false);
+  } catch {
+    result = {ok:false,why:'lock'};
+  } finally {
+    joinWritePending = false;
+    buttons.forEach(b => { b.disabled = false; });
+  }
+  if (!result.ok && (result.why !== 'stale' || BR.pendingAcquisitions(data).some(x=>x.token===token))) {
+    $('joinStatus').textContent = '확인을 저장하지 못했어요. 다시 눌러 주세요.';
+    return;
+  }
   el.hidden = true;
-  // Back/later are not confirmation. Keep the pending receipt across reload.
-  if (!take) deferredAcquisitions.add(token);
-  const receipt = BR.pendingAcquisitions(data).find(x => x.token === token);
-  let result = {ok:false,changed:false,why:'stale'};
-  if (receipt) {
-    // Historical seenHeroes remains the legacy three-character seen flag only (A01 app mark).
-    if (HERO_IDS.includes(receipt.id) && !data.seenHeroes.includes(receipt.id)) await act({ type: 'app.heroes-seen', ids: [receipt.id] });
-    // Existing button explicitly chooses the leader; no implicit deck change.
-    result = take ? await brActions.confirmAcquisition(token, data.deck.lead !== receipt.id) : {ok:true,changed:false};
-  }
-  joinWritePending = false;
-  if (!result.ok && result.why !== 'stale') {
-    deferredAcquisitions.add(token); toast('저장을 다시 확인해 주세요');
-  }
+  $('joinFace').replaceChildren();
+  $('joinDetails').replaceChildren();
   const after = joinAfter;
   joinAfter = null;
   if (after) { after(); return; }
@@ -1544,7 +1507,7 @@ async function markBackedUp() {
 
 /* ---------- 레벨 시작 ---------- */
 const NEW_THING = {
-  1: '화면 왼쪽·오른쪽을 눌러 큰 숫자 게이트로!',
+  1: '화면을 누른 채 옆으로 끌어 큰 숫자 게이트로!',
   2: '새로 나와요: ×2 게이트, 쏴서 올리는 마이너스 게이트, 뭉치 대장과 함께 출격',
   3: '새로 나와요: 바리케이드',
   4: '새로 나와요: 보급 상자, 질주 좀비',
@@ -1576,6 +1539,12 @@ function tryStart(L, opts = {}) {
   opts = { ...opts, cycle: cyc };
   const r = pendingRun();
   if (terminalSavedRun(r)) { resumeRun(); return; }
+  // Menu exit never auto-opens a story; defer unseen after-scenes to the next deliberate sortie.
+  if (['title','levels','quests'].includes(mode) && !opts.sceneRoute && !opts.afterStoryDone && story.playAfter(() => tryStart(L,{...opts,afterStoryDone:true}))) return;
+  if (['title','levels','quests'].includes(mode) && !opts.sceneRoute) {
+    const id = newlyEarned()[0];
+    if (id && openJoin(id)) { joinAfter = () => tryStart(L, {...opts, afterStoryDone:true}); return; }
+  }
   const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true}),{sceneCard:{cycle:cyc,L}});
   if (!opts.quick && !opts.sceneRoute && story.playCard(cyc, L, afterCard)) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
   if (!r) { startLevel(L, opts); return; }
@@ -1710,9 +1679,8 @@ function fillCard(L) {
   const cl = story.cardLine(runCycle, L);   // 장의 첫 레벨 카드 한 줄(이야기 — story.js CARD_LINES)
   $('cardStory').hidden = !cl;
   $('cardStory').textContent = cl;
-  const rl = rescueLine(data, runCycle, L);   // 구조 n/m — 구한 사람이 마을 사람이 된다(town.js)
-  $('cardRescue').hidden = !rl;
-  $('cardRescue').textContent = rl;
+  $('cardRescue').hidden = true;
+  $('cardRescue').textContent = '';
   $('cardNew').textContent = (learnId ? `새로 배우는 것 · ${LEARN[learnId].name}` : runCycle > 1 ? '' : NEW_THING[L]) || TAG_LINE[tg.tag] || (!hasTags() && L % 5 === 0 ? '강한 보스가 기다려요' : '');
   const newUnit = UNIT_IDS.find((k) => UNITS[k].unlock === L);
   const bb = b.boss;
@@ -1756,8 +1724,7 @@ function startLevel(L, opts = {}) {
   $('spChips').textContent = '';
   spKey = 0;
   hudCache = '';
-  pointers.clear();
-  activeId = null;
+  drag.clear();
   const token = ++startToken;
   if (opts.quick) {
     const first = L === 1 && runCycle === 1 && firstSortie(data);
@@ -1806,8 +1773,7 @@ function startRaid(level, st, meta) {
   $('spChips').textContent = '';
   spKey = 0;
   hudCache = '';
-  pointers.clear();
-  activeId = null;
+  drag.clear();
   ++startToken;
   prepBiome(level.L, meta.c, 'raid');
   lv = level;
@@ -1861,7 +1827,7 @@ function setBossPats() {
   patIcons($('bossPats'), list, b);
 }
 let bossBarFor = null;
-function showBossBarLater() { bossBarFor = s; setTimeout(() => { if (s && s === bossBarFor && s.boss) $('bossBar').hidden = false; }, 1600); }
+function showBossBarLater() { bossBarFor = s; const target = s; setTimeout(() => { if (s === target && s === bossBarFor && s.boss && !s.boss.dead) $('bossBar').hidden = false; }, 1600); }
 /* 지역 그림과 그 회차의 보스 그림을 쉬는 틈에 굽는다 */
 function prepBiome(L, cyc = 1, mode = '') {
   const bid = biomeOf(Math.max(1, L | 0)).id;
@@ -2320,8 +2286,7 @@ function startEndless(opts = {}) {
   $('spChips').textContent = '';
   spKey = 0;
   hudCache = '';
-  pointers.clear();
-  activeId = null;
+  drag.clear();
   run = null;
   const token = ++startToken;
   if (opts.quick) {
@@ -2820,8 +2785,7 @@ function openPick() {
   if (!s || attract || !offerOf(s)) return;
   mode = 'pick';
   acc = 0;
-  pointers.clear();
-  activeId = null;
+  drag.clear();
   keys.left = keys.right = false;
   pickAt = performance.now();
   pickArm = null;
@@ -3041,7 +3005,7 @@ async function beginOwned(L) {
   skillPressed = false;
   tutorial = L === 1 && !data.tips.moved;
   $('tut').hidden = !tutorial;
-  if (tutorial && FINE) $('tutText').textContent = '←/→ 키나 화면 왼쪽·오른쪽을 눌러 이동';
+  if (tutorial && FINE) $('tutText').textContent = '마우스를 누른 채 옆으로 끌어 이동';
   $('cardGo').classList.add('off');
   slowUntil = 0;
   tipQueue.length = 0;
@@ -3052,10 +3016,8 @@ async function beginOwned(L) {
   setSkillFace();
   show(null);
   // 카드가 떠 있을 때부터 누르고 있던 손가락은 그대로 이어서 쓴다
-  if (pointers.size) {
-    for (const id of pointers.keys()) activeId = id;
-    markInput();
-  }
+  drag.discard();   // pre-battle motion must not jump the squad on the first tick
+  if (drag.held) markInput();
   requestWake();
   armHistory();
   // 카드가 떠 있는 동안 다른 앱으로 갔으면 멈춘 채로 시작
@@ -3076,8 +3038,7 @@ function pause() {
   mode = 'pause';
   $('pRestart').textContent = isEndless() ? '여기서 끝내고 새로 시작' : '처음부터 다시';
   $('pSaveQuit').textContent = isRaid() ? '그만두고 마을로' : '저장하고 나가기';
-  pointers.clear();
-  activeId = null;
+  drag.clear();
   keys.left = keys.right = false;
   releaseWake();
   saveRunNow();
@@ -3507,8 +3468,7 @@ function showGuide(text, head = '안내', icon = '') {
   guideHold = true;
   guideAt = performance.now();
   keys.left = keys.right = false;
-  pointers.clear();
-  activeId = null;
+  drag.clear();
   setTimeout(() => { if (guideHold) $('guideOk').focus({ preventScroll: true }); }, 30);
 }
 function closeGuide() {
@@ -3526,7 +3486,7 @@ function updateTips(now) {
   el.hidden = true;
   if (mode !== 'play' || tutorial) { if (mode !== 'play' && guideHold) $('guide').hidden = true; return; }
   if (guideHold) { $('guide').hidden = false; return; }   // 일시정지에서 돌아오면 그대로 다시
-  if (!tipQueue.length) return;
+  if (renderer.bossIntroActive || !tipQueue.length) return;
   const t = tipQueue.shift();
   if (t.key === 'heroReady' && s && s.hero && (s.hero.charge < 1 || s.hero.act > 0)) return;   // 그새 써 버렸다 — 다음에 다시
   tipKey = t.key;
@@ -4033,7 +3993,6 @@ async function finishNow(onWriteFailure) {
   const v = got.value || {};
   const stars = paid ? v.stars : won ? (support ? 1 : starsFor(par, n, true, lv)) : 0;
   const P = prog(data, cyc);
-  const prevStars = paid ? v.prevStars : P.stars[L] | 0;
   const coins = paid ? v.coins : 0;
   const egg = paid && v.parts > 0;
   const joined2 = HERO_IDS.filter((id) => ownedHero(id) && !heroesBefore.has(id));
@@ -4072,14 +4031,6 @@ async function finishNow(onWriteFailure) {
   lines.push(['처치', `${s.stats.kills}`]);
   if (!paid) lines.push(['정산', '다른 탭에서 이미 완료']);
   lines.push(['획득 코인', `+${coins}` + (paid && tg.coinMul > 1 ? ` (${tg.label} ${mulText(tg.coinMul)})` : '') + (paid && coinMultiplier > 1 ? ' · 줍줍! 두 배' : '')]);
-  if (won && cyc <= RESCUE.cycles) {   // 구조 = 마을 사람(town.js — 별 1 60% · 별 2 80% · 별 3 100%, 대왕이면 이주민)
-    const bestStars = P.stars[L] | 0;
-    const gain = paid ? rescueOf(L, bestStars) - rescueOf(L, prevStars) : 0;
-    const mig = paid ? migrantsOf(L, bestStars) - migrantsOf(L, prevStars) : 0;
-    lines.push(['구조', `${rescueOf(L, bestStars)}/${rescueTarget(L)}명${gain > 0 ? ` (+${gain})` : ''}${stars < 3 && !support ? ` · ★${stars + 1}이면 ${rescueOf(L, stars + 1)}명` : ''}`]);
-    if (mig > 0) lines.push(['이주민', `+${mig}명 — 지역에 여명이 왔어요`]);
-    lines.push(['마을 사람', `${townPop(data)}명`]);
-  }
   if (egg) lines.push(['부품', `+${v.parts} (대왕 첫 격파)`]);
   if (joined2.length) lines.push(['새 대장 합류', joined2.map((id) => HEROES[id].name).join(', ')]);
   if (newMates.length) lines.push(['새 동료 합류', `${newMates.map((id) => MATES[id].name).join(', ')} — 동료 숙소에서 만나요`]);
@@ -4101,7 +4052,7 @@ async function finishNow(onWriteFailure) {
   fillResDmg(false);   // 39.3: 캠페인은 위 셋만
   renderNear(won);
   const cause = !won && !anyInput
-    ? ['한 번도 움직이지 않았어요', FINE ? '←/→ 키로 큰 숫자 게이트 쪽으로 가세요' : '화면 왼쪽·오른쪽을 꾹 눌러 큰 숫자 게이트로 가세요']
+    ? ['한 번도 움직이지 않았어요', FINE ? '마우스를 누른 채 옆으로 끌어 큰 숫자 게이트로 가세요' : '화면을 누른 채 옆으로 끌어 큰 숫자 게이트로 가세요']
     : CAUSE[s.cause] || CAUSE.foe;
   $('resCause').hidden = won;
   $('resCause').innerHTML = won ? '' : `<b>${cause[0]}</b><span>${cause[1]}</span>`;
@@ -4118,7 +4069,7 @@ async function finishNow(onWriteFailure) {
   const lastWin = won && L >= cycLevels(runCycle);   // BT-C: 1회차 끝 = L115(2회차부터 L60)
   const firstRecall = won && recallDue(data);
   const firstSettle = won && settleDue(data);   // BT-C: P01 L15 — 새벽 · 정착을 보고 최초 마을로
-  $('resPrimary').textContent = firstSettle ? '새벽 보고 마을로' : firstRecall ? '회상 보고 다음 레벨' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : C2_OPEN ? `${cycName(cyc + 1)}로` : '마을로') : won ? '다음 레벨' : '다시 도전';
+  $('resPrimary').textContent = firstSettle ? '마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : C2_OPEN ? `${cycName(cyc + 1)}로` : '마을로') : won ? '다음 레벨' : '다시 도전';
   // 별을 다 못 받은 승리: 바로 다시 해서 별을 채울 수 있게(다음 별까지 몇 명 더 — 지원 판은 지원 없이 다시)
   const replay = won && stars < 3 && !firstRecall;
   $('resReplay').hidden = !replay;
@@ -4454,6 +4405,7 @@ function showHudCoins(amount) {
   $('hudCoins').setAttribute('aria-label', `코인 ${amount.toLocaleString('ko')}`);
 }
 function updateHud() {
+  $('hud').classList.toggle('boss-intro', renderer.bossIntroActive);
   const p = s.boss ? 1 : progress(s);
   $('hudBar').style.transform = `scaleX(${p})`;
   const coins = data.coins + s.stats.coins + (s.endless ? s.endless.bank : 0);
@@ -4634,14 +4586,13 @@ on('pSaveQuit', () => {
 const afterStory = (fn) => {
   if(continueSceneRoute())return;
   // BT-C(2026-12-14): 첫 승리의 회상 프롤로그는 보고 다음 판으로 — 마을은 P01 L15(대왕 우락이)를 깨고 정착한 뒤 처음 연다
-  if (settleDue(data)) fn = () => { goTitle(); townView.showFirstReturn(); };
+  if (settleDue(data)) fn = () => { goTitle(true); townView.showFirstReturn(); };
   if (!story.playAfter(fn)) fn();
 };
-/* 결과에서 마을로(마을로 버튼 · 뒤로 가기): 첫 승리 회상이 남았으면 보고 간다. 다른 장면은 지금처럼 건너뛴다(뒤에 다시 나온다) */
+/* 일반 메뉴는 곧바로 이동한다. 첫 마을이 실제로 열리는 L15만 정착 장면을 끝낸다. */
 function resultToTown() {
-  if (!recallDue(data) && !settleDue(data)) { goTitle(); return; }
-  armHistory();   // 회상 중 뒤로 가기 = 건너뛰기
-  afterStory(goTitle);
+  if (s?.phase === 'won' && settleDue(data)) { afterStory(() => goTitle(true)); return; }
+  goTitle(true);
 }
 on('resPrimary', () => {
   if (isEndless()) { startEndless({ quick: true }); return; }
@@ -4686,8 +4637,8 @@ on('cardHero', () => {
   openLoad();
 });
 on('cardGo', () => { if (mode === 'card') begin(run && run.mode !== 'endless' ? run.L : run ? 0 : curProg().cur); });
-on('joinTake', () => { sfx.click(); closeJoin(true); });
-on('joinLater', () => { sfx.click(); closeJoin(false); });
+on('joinConfirm', () => { sfx.click(); confirmJoin(); });
+on('joinInspect', () => { sfx.click(); setJoinDetails($('joinDetails').hidden); });
 on('storeChip', () => {
   const full = storageMode() === 'full';
   notice(full ? '저장 공간이 가득 찼어요' : '저장이 꺼져 있어요',

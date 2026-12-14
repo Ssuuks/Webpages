@@ -38,8 +38,9 @@
 #storyVN:not([hidden]) {height:100%;width:min(100%,36rem)}
 #storyVN .vn-bg {height:100%;mask-image:none;opacity:.72}
 #storyVN .vn-panel {padding-bottom:max(1rem,env(safe-area-inset-bottom))}
-/* The approved interim V0 portrait is not a new normalized landscape asset. */
-#storyVN .vn-actor {width:min(74%,17rem);max-height:86%;transform:translate(-50%,0);filter:none}
+/* Display the whole source in the same stage slots. Full-body interim art
+   and a dedicated landscape bust both fit without retouching or auto-crop. */
+#storyVN .vn-actor {width:min(56%,17rem);max-height:86%;transform:translate(-50%,0) scaleX(var(--vn-face-direction,1));filter:none}
 
 /* First scene starts in darkness until the first approved visual. */
 #storyVN .vn-stage:empty {background:#0b1216}

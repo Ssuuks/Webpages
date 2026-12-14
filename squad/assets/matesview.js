@@ -68,6 +68,13 @@ export function createMatesView(ctx) {
     box.append(lead, sup);
     return box;
   }
+  function renderJoinDetails(box, id) {
+    const d = D(), m = mateOf(d, id);
+    if (!m || !MATES[id]) return false;
+    const stats = el('p', 'muted', `대장 Lv${Math.max(1,heroLvOf(d,id))} · ${m.star}성 · ${MATES[id].kind}`);
+    box.replaceChildren(stats, roleBoxes(id, m));
+    return true;
+  }
   function addRoleDetails(box, id, mate, open) {
     const details = el('details', 'mate-details');
     details.open = open;
@@ -381,5 +388,5 @@ export function createMatesView(ctx) {
     if (r.first.length) body.push(firstLines(r.first));
     ctx.notice(r.n > 1 ? `호출 ${r.n}번 — 응답했어요!` : `${MATES[ids[0]].name}${ctx.ga ? ctx.ga(MATES[ids[0]].name) : '이'} 응답했어요!`, body.join('\n'), [{ label: '좋아요!', primary: true }]);
   }
-  return { renderHouse, renderRadio, setView: (id) => { view = id; }, setRadio: (id) => { radioView = id; } };
+  return { renderHouse, renderRadio, renderJoinDetails, setView: (id) => { view = id; }, setRadio: (id) => { radioView = id; } };
 }

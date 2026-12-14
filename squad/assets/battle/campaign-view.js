@@ -29,6 +29,7 @@ export function campaignBotInput(screen) {
   let tx=cell?(cell.x0+cell.x1)/2:screen.phase==='arena'?(screen.boss?.x??0):0;
   const warn=screen.newTelegraphs?.find(t=>t.kind!=='summon'&&t.at>screen.t&&Math.abs((t.x??0)-tx)<2);
   if(warn) tx=(warn.x??0)>=0?-3.6:3.6;
+  // The movement engine itself applies the original capped target-following speed.
   return {tx,skill:true};
 }
 
@@ -38,7 +39,8 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   screen.t=p.t;screen.tick=p.tick;screen.phase=p.phase;screen.endT=p.endT;screen.cause=p.cause??'';
   Object.assign(q,{n:p.n,peak:p.peak,x:p.squad.x,z:p.squad.z,vx:p.squad.vx,pool:p.squad.pool,
     vz:oldTick+1===p.tick?(p.squad.z-lastZ)/DT:p.phase==='run'?screen.speed:0,
-    tier:Math.max(0,Math.min(3,p.squad.shots)),
+    // Shot tier tracks troop count; only actual weapon crate upgrades drive this chip.
+    tier:Math.max(0,Math.min(3,p.squad.weaponRank??0)),
     sp:p.squad.specials.map(o=>({id:o.order,k:tail(o.kind),lv:o.lv,cd:0}))});
   if(screen.hero&&p.hero) Object.assign(screen.hero,{charge:p.hero.charge/100,cd:p.hero.cd,act:p.hero.act});
   // Only the active shot-gate projection writes cell values; the old

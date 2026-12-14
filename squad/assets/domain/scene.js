@@ -132,8 +132,8 @@ export function reduceScene(state,ctx,cmd,catalog=null){
       const queued=new Set(s.queue.map(x=>x.id));
       const next=pending(d,s,cmd.where,catalog).filter(e=>!queued.has(e.id)&&!state.seen.includes(e.id));
       const c=cmd.where.kind==='ending'?{kind:'ending-ack',cycle:cmd.where.cycle}:cmd.continuation??null;
-      // First victory recall returns to hub after all queued after-scenes.
-      const follow=cmd.where.kind==='after'&&C.recallDue(d)?{kind:'hub'}:c;
+      // Respect the caller's continuation; a recall does not override the requested destination.
+      const follow=c;
       // A01 must settle a different outstanding route before admitting a new
       // one. Null/same routes may share the batch without losing either.
       if(route&&follow&&!sameRoute(route,follow))return reject('CONTINUATION_PENDING');

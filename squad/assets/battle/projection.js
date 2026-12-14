@@ -54,6 +54,7 @@ export function buildView(st, l2, content, start) {
     endT: st.clock.endT, cause: st.clock.cause,
     squad: { x:sq.x,z:sq.z,vx:sq.vx,pool:sq.pool,radius:radiusOf(sq.n),
       shots:st.forces.body?.tier??0, weapon:st.forces.body?.weapon??null,
+      weaponRank:st.mods.find(m=>m.mod==='bmod:campaign-crate-rank'&&m.owner==='cmd'&&m.src==='campaign:crate-rank')?.lv??0,
       specials:sq.sp.map(x=>({...x})) },
     field: { row:st.field.row, props:st.field.props.flatMap(p=>{
       const e=byId.get(p.l2);

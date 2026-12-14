@@ -23,7 +23,7 @@ for(let s=1;s<=cases;s++){
   const ids=[0,1,2].map(i=>({id:ammo[(s+i)%ammo.length],tier:r(3)}));
   const mods=[...projectWeaponModifiers({weapon,gunTier:r(3),ammo:ids}),...projectComboModifiers({ammo:ids,specials:special,hero})];
   assert.ok(b.command({kind:'setMods',add:[...new Set(mods)].map(mod=>({mod,src:'stress'}))}).ok);
-  const registered=['relic:resonator','relic:cryo','relic:ap','relic:powder','relic:boots','enh:flame.legend',...(weapon==='rifle'?['enh:rifle.legend']:[])];
+  const registered=['relic:resonator','relic:cryo','relic:ap','relic:powder','enh:flame.legend',...(weapon==='rifle'?['enh:rifle.legend']:[])];
   assert.ok(b.command({kind:'setMods',add:registered.flatMap(src=>productBindings[src].map(mod=>({mod,src})))}).ok);
   for(let level=2;level<=10;level++) assert.ok(b.command({kind:'levelSpecial',special:'bspecial:sniper'}).ok);
   const eligible=['supply:revive','enh:medic.legend','relic:guard']; // Medic is in this stress loadout, but not Lv10.

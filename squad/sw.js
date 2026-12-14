@@ -1,9 +1,9 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.108.0';
+const VERSION = 'squad-v2.110.3';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
-  './assets/vn-player.js', './assets/vn-player.css', './art-concepts/br-character/mungchi-base-v02.webp',
+  './assets/vn-player.js', './assets/join-art.js', './assets/vn-player.css', './art-concepts/br-character/mungchi-base-v02.webp',
   './assets/main.js', './assets/core.js', './assets/render.js', './assets/view.js',
   './assets/domain/progress.js', './assets/domain/settlement.js', './assets/domain/defense.js', './assets/domain/village.js', './assets/battle/campaign-quest-facts.js',
   './assets/domain/wallet.js', './assets/catalog/wallet-data.js',
@@ -20,7 +20,7 @@ const SHELL = [
   './assets/battle/product.js',
   './assets/mode/campaign.js', './assets/mode/defense.js', './assets/mode/endless.js',
   './assets/battle/campaign-session.js',
-  './assets/battle/campaign-view.js',
+  './assets/battle/campaign-view.js', './assets/battle/drag-input.js',
   './assets/battle/raid-session.js',
   './assets/battle/endless-product.js', './assets/battle/endless-session.js',
   './assets/battle/endless-ledger.js', './assets/battle/endless-loadout.js',

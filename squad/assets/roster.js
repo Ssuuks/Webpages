@@ -480,10 +480,9 @@ export const RELICS = {
   pouch: { name: '넓은 탄낭', kings: 5, tribe: 'build', slots: 3, text: () => `탄 효과를 ${FX_SLOTS}개 → ${RELICS.pouch.slots}개까지 가질 수 있어요`, cost: () => '병력을 늘리는 증원 카드가 안 나와요' },
   ward: { name: '방패막', kings: 5, tribe: 'live', saw: 2, spit: 1, road: 1, rock: 1, mine: 1, text: () => `구간마다 처음 닿는 톱날 ${RELICS.ward.saw}개 · 독침 · 길의 불 · 낙석 · 지뢰 한 번씩은 안 잃어요`, cost: () => '' },   // 84절: 길의 것(불 · 낙석 · 지뢰)도 — 개편 판만(앞 단계 판은 톱날 · 독침 하나)
   lucky: { name: '행운의 동전', kings: 6, tribe: 'luck', b2: true, p: 0.6, big: 0.2, text: () => `? 상자가 한 단계 좋게 열리고(대는 병사 +${apc(RELICS.lucky.big)}%), ? 상자 길이 ${apc(LANES_LUCK_P)} → ${apc(RELICS.lucky.p)}%로 잦아요`, cost: () => '' },
-  // 77절(68.4): 유물 열 개 — 새 여섯(개편 판만 b2). 뺀 열둘(RELIC_CUT)은 새 판에 안 나온다(옛 저장 · 이어하기의 것은 그대로 든다)
+  // 77절(68.4): 유물 아홉 개 — 새 다섯(개편 판만 b2). 뺀 열둘(RELIC_CUT)은 새 판에 안 나온다(옛 저장 · 이어하기의 것은 그대로 든다)
   guard: { name: '근위대', kings: 0, tribe: 'live', b2: true, n: 3, men: 4, text: () => `큰 피해에 특수병 대신 호위 병사 ${RELICS.guard.men}명이 막아요(구간마다 ${RELICS.guard.n}번)`, cost: () => '' },
   hoard: { name: '보물 자루', kings: 0, tribe: 'build', b2: true, v: 3, text: () => `카드가 희귀 · 전설로 나올 확률 ×${RELICS.hoard.v}`, cost: () => '' },
-  boots: { name: '강행군 장화', kings: 1, tribe: 'live', b2: true, v: 1.25, pad: 1.5, text: () => `옆으로 움직이는 빠르기 +${apc(RELICS.boots.v - 1)}%(가속 발판 위 +${apc(RELICS.boots.pad - 1)}%)`, cost: () => '' },
   cryo: { name: '냉각 코일', kings: 3, tribe: 'rule', b2: true, v: 1.5, text: () => `불이 얼음을 녹이지 않고, 느려진 좀비는 불 지대에서 피해 ×${RELICS.cryo.v}`, cost: () => '' },
   powder: { name: '화약 전문가', kings: 3, tribe: 'rule', b2: true, r: 1.3, cr: 4, v: 0.6, text: () => `드럼통 폭발 반경 ×${RELICS.powder.r} · 무너진 벽 · 장갑문이 터져 둘레 ${RELICS.powder.cr}m에 벽 체력의 ${apc(RELICS.powder.v)}%`, cost: () => '' },
   ap: { name: '철갑탄', kings: 4, tribe: 'rule', b2: true, text: () => '장갑문 · 방패 · 장갑 변이에 총알이 제 피해로 들어가요', cost: () => '' },
@@ -493,7 +492,7 @@ export const RELIC_TRIBE = { build: '빌드', grow: '성장', boss: '보스', la
 /* 77절(68.4): 개편 판의 새 판에 안 나오는 유물 — 병력만 주거나(지워진다 — 68.1) 고르기 · 다시 뽑기를 더 주는 것, 그리고 자리를 넘긴 것(부활 서약 → 근위대 · 폭약 배낭 → 화약 전문가) */
 export const RELIC_CUT = ['ladder', 'loot', 'dice', 'compass', 'megaphone', 'scope', 'lucky', 'coil', 'drum', 'manual', 'pledge', 'charge'];
 /* 8-E2(STORY.md 8.1): 원정 유물의 지역(BIOMES 차례) — 그 지역에 새벽을 가져온 바퀴에 먼저 나온다 */
-export const RELIC_REGION = { boots: 0, hoard: 0, cryo: 1, ward: 1, powder: 2, ap: 2, resonator: 3, pouch: 3, guard: 4, fourth: 5 };
+export const RELIC_REGION = { hoard: 0, cryo: 1, ward: 1, powder: 2, ap: 2, resonator: 3, pouch: 3, guard: 4, fourth: 5 };
 /* 8-E3 연구소(STORY.md 10.1): 원정 판에 드는 갈래와 수치 [초안 — 같은 단계의 두 갈래를 같은 세기로 잰다(tools/endless.mjs --pair lab:n)].
    판 안의 것(LAB_RUN)만 core.newEndless opt.lab으로 들어간다. coin · sig는 판 밖(원정 정산 — lab.labMeta) */
 export const LAB = { card: 1, rr: 1, rr2: 2, crate: 1.2, trap: 0.8, trapBy: ['saw', 'fire', 'rock', 'mine'], sp: 3, spN: 1, men: 0.1 };

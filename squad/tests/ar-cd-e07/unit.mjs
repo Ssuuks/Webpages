@@ -140,7 +140,7 @@ test('E07 B1/B2: selected legacy loadout facts reach E06 as one command; run/seg
     loadout:{specialCap:4,specials:['bspecial:medic'],specialLevels:{'bspecial:medic':10},facilities:[]},
     stage:{rows:[],props:[],foes:[],speed:0,window:{ahead:120,back:10}}}});
   const b=make(),input={content,facts:{segment:1,weapon:'rifle',weaponLevel:10,ammoLevels:{pierce:5,cure:10},
-    specialLevels:{medic:10},enh:{medic:{l:1},rifle:{l:1}},relics:['guard','boots','resonator','pouch','ladder'],scoped:['supply:revive']}};
+    specialLevels:{medic:10},enh:{medic:{l:1},rifle:{l:1}},relics:['guard','resonator','pouch','ladder'],scoped:['supply:revive']}};
   const plan=(battle,issued,facts=input.facts)=>planEndlessLoadout({...input,facts,activeMods:battle.checkpoint().mods,issued});
   const first=plan(b,{});
   assert.deepEqual(first.unmapped,['relic:ladder']);
@@ -290,19 +290,23 @@ test('E07: high-damage gate saturates without walking billions of increments',as
   assert.equal(g.v,10_000_000_000);
   assert.equal(g.acc,0);
 });
-test('E07: campaign gun/lucky crates claim their combat and coin rewards once across reload',()=>{
+test('E07: campaign gun/lucky crates claim their combat and coin rewards once across reload',async()=>{
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
   const level=prepareLevel(1),props=[
     {kind:'crate',x0:-1,x1:1,z:4,hp:1,id:101,reward:{type:'gun'}},
     {kind:'crate',x0:-1,x1:1,z:8,hp:1,id:102,reward:{type:'lucky',size:1}},
   ];
   const b=createCampaignSession({content,runId:'campaign-rank',level:{...level,props,speed:0,foes:[],rows:[]},
     biome:'desert',bossGap:BOSS_GAP,start:60});
+  assert.ok(b.view().squad.shots>3,'many troops have a high shot tier');
+  assert.equal(syncCampaignView(newCampaignDisplay(level),b).squad.tier,0,'no crate, no weapon rank');
   tick(b,300);
   const r=restore(b),snapshot=r.checkpoint().battle;
   assert.equal(snapshot.stats.rewards.length,2);
   assert.ok(snapshot.stats.rewards.every(x=>x.claimed));
   assert.equal(snapshot.squad.n,66);
   assert.equal(snapshot.mods.find(x=>x.mod==='bmod:campaign-crate-rank').lv,1);
+  assert.equal(syncCampaignView(newCampaignDisplay(level),r).squad.tier,1,'actual rank survives restore');
   assert.equal(r.abort().ok,true);
   assert.equal(r.settlementFacts().crateCoins,13);
   assert.deepEqual(r.settlementFacts().unresolved,[]);

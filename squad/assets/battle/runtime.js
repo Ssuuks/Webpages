@@ -9,7 +9,7 @@ import { hash } from '../kernel/hash.js';
 import { keyedRng } from '../kernel/rng.js';
 import { createL2Session, restoreL2Session, MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
 import { MAX_SHAPE_CIRCLES } from './l2/contracts.js';
-import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, kitForMode, kitModLevel, kitTroopGrant, usesReferenceTroops, MOD_POINTS, MOD_OWNERS, finiteProduct, MOVE_MUL_LIMIT } from './content.js';
+import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, kitForMode, kitModLevel, kitTroopGrant, usesReferenceTroops, MOD_POINTS, MOD_OWNERS, finiteProduct } from './content.js';
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
@@ -318,20 +318,18 @@ function runtime(cfg, content, st0, l20, ports) {
       effectsByPoint.get(e.kind).push({inst,e});
     }
   }
-  const supportMultipliers = ['attack.mul','attack.speed','heal.mul','gain.mul','move.mul','facility.attack','kit.charge','kit.duration'];
+  const supportMultipliers = ['attack.mul','attack.speed','heal.mul','gain.mul','facility.attack','kit.charge','kit.duration'];
   const supportAbsolute = ['heal.periodic','loss.reduce','loss.contact','gate.reduce'];
   /** Contributions of a point in the fixed order: bmod declaration order, owner order, source id, then effect order. */
   function contributions(point) {
     modIndex();
     const effects=effectsByPoint.get(point);
     if(!effects)return noContributors;
-    // Terrain is evaluated against the live squad position; all other points
-    // depend only on indexed modifier levels, not their remaining time/uses.
-    const cacheable=point!=='move.mul', cached=cacheable&&pointCache.get(point);
+    // Numeric contributions depend on indexed modifier levels, not their remaining time/uses.
+    const cached=pointCache.get(point);
     if(cached)return cached;
     const out = [];
     for (const {inst,e} of effects) {
-      if (point === 'move.mul' && e.terrain !== undefined && BF.onPad(ctx) !== (e.terrain === 'pad')) continue;
       let v = e.kind === 'attack.rider' ? e.ids[inst.lv - 1] : e.kind === 'attack.profile' ? null : e.value[inst.lv - 1];
       // Only original numeric support contributions are amplified, once. Never recurse or amplify the amplifier itself.
       if (['kit','skill'].includes(inst.owner) && inst.src.startsWith('bsupport:') && (supportMultipliers.includes(point) || supportAbsolute.includes(point))) {
@@ -340,7 +338,7 @@ function runtime(cfg, content, st0, l20, ports) {
       }
       out.push({ inst, e, v });
     }
-    if(cacheable)pointCache.set(point,out);
+    pointCache.set(point,out);
     return out;
   }
   /** A count-limited contribution fired: one use; the instance ends at zero. */
@@ -566,7 +564,7 @@ function runtime(cfg, content, st0, l20, ports) {
     // R2 squad: move (pads scale the forward speed; a held defence front stops it), wind and dividers (BF), R once per
     // tick, shape only when it changes (S1), companions follow.
     const fwd = c.phase === 'arena' || st.mode.front?.hold ? 0 : ctx.stage.speed * BF.forwardMul(ctx);
-    BS.moveSquad(sq, input, fwd, finiteProduct(contributions('move.mul').map(x => x.v), MOVE_MUL_LIMIT));
+    BS.moveSquad(sq, input, fwd);
     for (const k of BF.constrainSquad(ctx, prevX)) cues.push(k);
     const R = BS.radiusOf(sq.n), shape = BS.shapeOf(R);
     if (!BS.sameShape(shape, S.l2.body(st.forces.body.l2))) { S.l2.setShape(st.forces.body.l2, shape); cues.push({ kind: 'shape', n: sq.n }); }

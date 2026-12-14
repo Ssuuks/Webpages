@@ -59,11 +59,11 @@ async function playToResult() {
   await settle(400);
   return ok;
 }
-// What a player does between screens: skip a story scene (N01 skip-scene) or leave a join card for later.
+// What a player does between screens: skip a story scene (N01 skip-scene) or acknowledge a join card without changing the deck.
 async function clearOverlays() {
   for (let i = 0; i < 40; i++) {
     if (el('scrStory').hidden === false) el('scrStory').__fire('click', { target: { closest: (q) => (q === '#storySkip' ? {} : null) } });
-    else if (el('scrJoin').hidden === false) click('joinLater');
+    else if (el('scrJoin').hidden === false) click('joinConfirm');
     else return true;
     await settle(120);
   }
@@ -108,7 +108,12 @@ test('first sortie settles once: rewards and progress commit together, active cl
 
 let midRun = null;
 test('save and quit mid-battle keeps one checkpointed active run; resume finishes it once', async () => {
-  await toTown();
+  assert.equal(el('resPrimary').textContent,'다음 레벨');
+  click('resMenu');
+  await settle(900); // longer than the old automatic story timer
+  assert.equal(sq.mode,'title','Menu returns directly to the menu');
+  assert.equal(el('scrStory').hidden,true,'Menu does not force the first recall');
+  assert.equal(sq.app.game().app.sceneSession,null,'No active scene was started by Menu');
   sq.startLevel(2);
   assert.ok(await waitMode('play'), 'L2 started');
   const runId = sq.app.active()?.runId;

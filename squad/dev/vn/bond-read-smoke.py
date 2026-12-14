@@ -43,7 +43,7 @@ with sync_playwright() as pw:
   page.wait_for_function("window.__squad?.mode === 'title'")
   page.wait_for_timeout(1000)
   if page.locator('#scrJoin').is_visible():
-    page.locator('#joinLater').tap()
+    page.locator('#joinConfirm').tap()
   page.evaluate("window.__squad.screen('hero')")
   expect(page.get_by_role('button',name='인연 1 이야기')).to_be_visible()
   assert page.get_by_role('button',name='인연 5 이야기').count()==0

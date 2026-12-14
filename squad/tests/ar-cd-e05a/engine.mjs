@@ -43,6 +43,7 @@ test('E05A-C1 catalog: one value per level, point value ranges, profile key, rid
   await bad([m('x3', { maxLv: 1, effects: [{ kind: 'attack.profile', key: 'nope' }] })]);
   await bad([m('x4', { maxLv: 1, effects: [{ kind: 'attack.rider', ids: ['l2effect:nope'], src: ['body'] }] })]);
   await bad([m('x5', { maxLv: 1, effects: [{ kind: 'warp.speed', value: [1] }] })]);
+  await bad([m('x5b', { maxLv: 1, effects: [{ kind: 'move.mul', value: [2] }] })], [], 'lateral speed growth removed after direct drag');
   await bad([m('x6', { maxLv: 1, effects: [{ kind: 'loss.revive', value: [1.5] }] })], [], 'revive N is a whole number');
   const k = (key, data) => ({ namespace: 'bhero', id: 'bhero:' + key, source: 't', data: { label: key, ability: 'l2ability:rt-grenade', chargeMax: 1, chargePerSec: 1, cost: 1, cd: 1, ...data } });
   await bad([k('h1', { actions: [{ kind: 'l2Activate', ability: 'l2ability:rt-grenade' }, { kind: 'l2Activate', ability: 'l2ability:rt-medic' }] })]);
@@ -310,23 +311,23 @@ test('E05A-K3 technical saturation (V1-04): strong builds keep the L2 limits ins
   assert.ok(st.state().forces.supports[0].uses > 0);
 });
 
-test('E05A-K5 finite composition in the runtime (V2-01): attack.mul 1e6 x 53 sources then 0x -> attack 0, gain/move through 0x, steps and restore stay finite', () => {
+test('E05A-K5 finite composition in the runtime (V2-01): attack.mul 1e6 x 53 sources then 0x -> attack 0, gain through 0x, steps and restore stay finite', () => {
   const finite = bt => { const sq = bt.state().squad; return [sq.n, sq.x, sq.vx, sq.pool, sq.healAcc, sq.lossFrac, sq.ledger.gained].every(Number.isFinite); };
   const bt = battle({ stage: { speed: 0, foes: grunts(3, 8, 1, 'bfoe:post') } });
   const srcs = Array.from({ length: 53 }, (_, i) => 'relic:' + i);
-  for (const src of srcs) assert.ok(setMods(bt, { add: [{ mod: 'bmod:mega' }, { mod: 'bmod:surge' }, { mod: 'bmod:jet' }] }, src).ok);
+  for (const src of srcs) assert.ok(setMods(bt, { add: [{ mod: 'bmod:mega' }, { mod: 'bmod:surge' }] }, src).ok);
   assert.equal(ent(bt, body(bt).l2).attack, 1e15, 'saturated without the 0x source');
-  assert.ok(setMods(bt, { add: [{ mod: 'bmod:zmul' }, { mod: 'bmod:zgain' }, { mod: 'bmod:zmove' }] }, 'relic:zero').ok, 'admitted, no exception');
+  assert.ok(setMods(bt, { add: [{ mod: 'bmod:zmul' }, { mod: 'bmod:zgain' }] }, 'relic:zero').ok, 'admitted, no exception');
   assert.equal(ent(bt, body(bt).l2).attack, 0, '1e318 x 0 = 0, not NaN');
   assert.ok(bt.command({ kind: 'grantTroops', n: 5 }).ok); assert.equal(bt.state().squad.n, 10, 'gain through 0x');
   run(bt, 20, { dir: 1 });
-  assert.equal(bt.state().squad.vx, 0, 'move through 0x'); assert.ok(finite(bt)); assert.equal(bt.result(), null);
+  assert.ok(finite(bt)); assert.equal(bt.result(), null);
   const rs = restore(JSON.parse(JSON.stringify(bt.checkpoint())));
   assert.equal(rs.digest(), bt.digest());
-  assert.ok(setMods(bt, { remove: ['bmod:zmul', 'bmod:zgain', 'bmod:zmove'] }, 'relic:zero').ok);
+  assert.ok(setMods(bt, { remove: ['bmod:zmul', 'bmod:zgain'] }, 'relic:zero').ok);
   assert.equal(ent(bt, body(bt).l2).attack, 1e15);
   assert.ok(bt.command({ kind: 'grantTroops', n: 1 }).ok); assert.equal(bt.state().squad.n, 300, 'gain saturated at nMax');
-  run(bt, 30, { dir: -1 }); assert.ok(finite(bt)); assert.ok(bt.state().squad.x < 0, 'move factor saturated, motion stays finite (lane edge)');
+  run(bt, 30, { dir: -1 }); assert.ok(finite(bt)); assert.ok(bt.state().squad.x < 0, 'motion stays finite (lane edge)');
   const r2 = restore(JSON.parse(JSON.stringify(bt.checkpoint())));
   run(bt, 10); run(r2, 10); assert.equal(r2.digest(), bt.digest(), 'restored saturated state continues identically');
 });
@@ -348,7 +349,7 @@ test('E05A-K4 kit targets follow the ability filter (V1-07): a friendly targeted
   assert.ok(skipped.some(x => x.kind === 'allied' && x.what === 'skill' && x.ok));
 });
 
-test('E05A-B1 runtime loss wiring: contact-only reduction, cause-excluded pool, periodic recovery, revive before wipe, move.mul', () => {
+test('E05A-B1 runtime loss wiring: contact-only reduction, cause-excluded pool, periodic recovery, revive before wipe', () => {
   const ogre = { speed: 0, foes: [{ z: 1.5, x: 0, def: 'bfoe:ogre' }] };
   const plain = battle({ stage: ogre }), shield = battle({ stage: ogre });
   assert.ok(setMods(shield, { add: [{ mod: 'bmod:shield' }] }).ok);
@@ -369,10 +370,6 @@ test('E05A-B1 runtime loss wiring: contact-only reduction, cause-excluded pool, 
   const cues = run(ph, 900);
   assert.ok(cues.some(c => c.kind === 'loss' && c.revived === 6), 'revive cue');
   assert.equal(ph.result()?.outcome ?? 'lost', 'lost', 'single-use revive, then the wipe');
-  const m1 = battle({ stage: { speed: 0 } }), m2 = battle({ stage: { speed: 0 } });
-  assert.ok(setMods(m2, { add: [{ mod: 'bmod:swift' }] }).ok);
-  run(m1, 15, { dir: 1 }); run(m2, 15, { dir: 1 });
-  assert.equal(m1.state().squad.vx, 11); assert.ok(m2.state().squad.vx > 1.5 * m1.state().squad.vx, 'lateral speed cap x2');
   const gate = { speed: 6, rows: [{ z: 1, cells: [{ op: 'add', value: -6, x0: -5, x1: 5 }] }] };
   const g1 = battle({ stage: gate }), g2 = battle({ stage: gate });
   assert.ok(setMods(g2, { add: [{ mod: 'bmod:gatekeep' }, { mod: 'bmod:armor', lv: 2 }] }).ok);

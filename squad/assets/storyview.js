@@ -9,6 +9,7 @@ import { maxCycle } from './store.js';
 import { SCENE_ART } from './settlementart.js';
 import { worldOf } from './c1.js';
 import { mountVN } from './vn-player.js';
+import { JOIN_ART } from './join-art.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -25,6 +26,23 @@ const VN_ART = {
 
 // Ordinary C1 story beats share the VN screen; tapes, rewards and C2 retain
 // their dedicated legacy views. The chapter selection is presentation only.
+function defaultVisual(sc, lines, i) {
+  const line = lines[i], who = line.who, background = SCENE_ART[sc.id];
+  const pilot = VN_PILOTS[sc.id];
+  if (pilot) {
+    const portrait = pilot.portraits.includes(who);
+    return { background:portrait || who === 'cmd' || who === 'sfx' ? undefined : pilot.background,
+      actors:portrait ? [{who,slot:'center',art:who}] : [] };
+  }
+  if (sc.id === 'ending1' && i === 0 && background) return {cg:background};
+  if (!Object.hasOwn(JOIN_ART, who)) return {background,actors:[]};
+  const before = lines[i-1]?.who, after = lines[i+1]?.who;
+  const other = [before, after].find(id=>id!==who && Object.hasOwn(JOIN_ART,id));
+  // Consecutive dialogue from the actual filtered scene is the only implicit pair.
+  const actors = !other ? [{who,slot:'center',art:'clean:'+who}]
+    : [who,other].sort().map((id,k)=>({who:id,slot:k?'right':'left',art:'clean:'+id}));
+  return {background,actors};
+}
 const usesVN = sc => !!sc && (sc.excerpt || sc.catalogVisual || Object.hasOwn(VN_PILOTS, sc.id)
   || (!sc.kind && (sc.when?.cycle === 1 || sc.when?.join || sc.when?.guard || sc.when?.firstDefenseSafe)));
 const hasVNShell = () => typeof HTMLElement !== 'undefined' && $('storyVN') instanceof HTMLElement;
@@ -59,22 +77,18 @@ export function createStoryView(ctx) {
     shell.hidden = false;
     root().classList.add('story-vn-active');
     vn = mountVN(shell, {
-      resolve: key => Object.hasOwn(VN_ART, key) ? VN_ART[key] : null,
+      resolve: key => Object.hasOwn(VN_ART, key) ? VN_ART[key] : key.startsWith('clean:') ? JOIN_ART[key.slice(6)]?.still : null,
       name: id => WHO[id]?.name ?? '',
       lowMotion: () => !!D().set.low,
       ...(cur.choice ? {onExit:()=>{if(!pumping)close();},exitLabel:'나중에'} : {}),
       read: () => {
         if (!cur) return null;
         const { sc, lines, i, replay, sessionId } = cur;
-        const line = lines[i], pilot = VN_PILOTS[sc.id] ?? { portraits: ['mungchi'] }, back = sc.recall && i === lines.length - 1;
-        const portrait = pilot.portraits.includes(line.who);
-        const background = SCENE_ART[sc.id];
+        const line = lines[i], pilot = VN_PILOTS[sc.id], back = sc.recall && i === lines.length - 1;
         return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay, skippable:!cur.choice,
           title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
-          actionLabel: i === lines.length - 1 && !replay ? pilot.endLabel : undefined,
-          frame: { who:line.who, text:line.text, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:sc.catalogVisual || sc.excerpt ? line.visual : {
-            background: sc.id !== 'prologue' ? background : portrait || line.who === 'cmd' || line.who === 'sfx' ? undefined : pilot.background,
-            actors:portrait ? [{ who:line.who, slot:'center', art:line.who }] : [] } } };
+          actionLabel: i === lines.length - 1 && !replay ? pilot?.endLabel : undefined,
+          frame: { who:line.who, text:line.text, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:line.visual ?? defaultVisual(sc, lines, i) } };
       },
       send: cmd => {
         if(cur?.choice){

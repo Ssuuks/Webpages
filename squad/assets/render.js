@@ -1,6 +1,6 @@
 import {telegraphOutline} from './battle/telegraph-view.js';
 /* 화면 그리기(도트) — 시뮬레이션 상태를 읽기만 한다(상태에 아무것도 쓰지 않는다).
-   가로 약 190px의 낮은 해상도 버퍼에 그리고, 브라우저가 CSS image-rendering: pixelated 로 정수배 확대한다.
+   가로 약 190px의 논리 좌표를 유지하고 일반 품질은 2배 실제 버퍼에, 저사양은 1배 버퍼에 그린다.
    이펙트(파편·떠오르는 숫자·흔들림)와 렌더러 전용 상태(축소 단계·번쩍임 제한)는 모두 여기서만 산다. */
 import { makeView, fitView, project, P } from './view.js';
 import { TRAP3, shutOpen, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, pickCell, BULLET_SPEED, DT, slamZone, SPIT_R, POOL_R, SQUAD_DEPTH, hitShapes, levelTag, fxCan, doorMul, shieldMul, mutLv, mutRaw, laneAt, relicOn, TERRAIN, hideDistOf, forkPeek, tierMax, nMax, radiusCap, enhN } from './core.js';
@@ -144,6 +144,14 @@ export function pickBuffer(w, h, ratio) {
   const BW = intCss(Math.max(1, Math.ceil(devW / K)));
   const BH = intCss(Math.max(1, Math.ceil(devH / K)));
   return { K, BW, BH, cssPer: per, cssW: Math.round(BW * per), cssH: Math.round(BH * per), VW: devW / K, VH: devH / K, col };
+}
+
+/* 화면 해상도만 분리한다. 카메라·대형·조작·atlas anchor는 기존 논리 px 그대로. */
+export function battlePixelScale(quality) { return quality === 'low' ? 1 : 2; }
+export function groundPixelView(view, scale, out = {}) {
+  Object.assign(out, view);
+  for (const key of ['w', 'h', 'col', 'cx', 'cy', 'F', 'horizon', 'shakeX', 'shakeY']) out[key] = view[key] * scale;
+  return out;
 }
 
 /* 카메라 맞춤(순수 함수). 보스전(dolly→1)에는 조금 뒤·위로 빠지되, 분대는 70% 안팎·영웅 발은 78% 이하에 남게(T4).
@@ -650,7 +658,8 @@ export function createRenderer(cvs) {
   const font = createFont(atlas);
   const ground = createGround();
   let BW = 0, BH = 0, VW = 0, VH = 0, K = 1, dpr = 1, cssPer = 1, cssW = 0, cssH = 0;
-  let img = null, u32 = null;
+  let img = null, u32 = null, pixelScale = 1;
+  const groundView = makeView();
   let quality = 'high';
   let shakeOn = true;
   let preview = false;
@@ -731,6 +740,8 @@ export function createRenderer(cvs) {
   };
 
   /* 프레임 상태 */
+  const teleSeen = new Map(), teleHits = [];   // 예고 첫 본 시각 · 맞는 순간 번쩍임(drawBattleTelegraphs)
+  let teleT = -1;
   let time = 0, prevTime = 0, f60 = 0, camX = 0, dolly = 0, fitted = -1, trauma = 0;
   let flashA = 0, flashRGB = '255,255,255', flashCss = 'rgb(255,255,255)';
   let shownN = 0, countPop = 0, countTint = 0, lastN = -1, pillA = 1;
@@ -881,20 +892,25 @@ export function createRenderer(cvs) {
     const b = pickBuffer(w, h, dpr);
     K = b.K; BW = b.BW; BH = b.BH; VW = b.VW; VH = b.VH;
     cssPer = b.cssPer;
-    cvs.width = BW;
-    cvs.height = BH;
-    // CSS 크기는 정수 px(소수 DPR에서도 버퍼 한 칸 = 기기 픽셀 K개로 고르게, T2)
+    resizeSurface();
+    // CSS 크기와 논리 좌표는 그대로(일반 품질의 실제 픽셀 배율은 K/2).
     cvs.style.width = b.cssW + 'px';
     cvs.style.height = b.cssH + 'px';
     cvs.style.imageRendering = RENDERING;
-    ctx.imageSmoothingEnabled = false;
-    img = ctx.createImageData(BW, BH);
-    u32 = new Uint32Array(img.data.buffer);
     fitted = -1;
     layout();
     screen.w = w; screen.h = h; screen.col = b.col;
     if (ov) { sizeOverlay(); idle(renderTitles); }
     dirty = true;
+  }
+  function resizeSurface() {
+    pixelScale = battlePixelScale(quality);
+    cvs.width = BW * pixelScale;
+    cvs.height = BH * pixelScale;
+    ctx.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    img = ctx.createImageData(cvs.width, cvs.height);
+    u32 = new Uint32Array(img.data.buffer);
   }
   function layout() {
     if (!BW) return;
@@ -905,7 +921,13 @@ export function createRenderer(cvs) {
     fitted = dolly;
   }
 
-  function setQuality(q) { quality = q === 'low' ? 'low' : 'high'; fitted = -1; dirty = true; }
+  function setQuality(q) {
+    const next = q === 'low' ? 'low' : 'high';
+    if (next === quality) return;
+    quality = next;
+    if (BW && BH) resizeSurface();
+    fitted = -1; dirty = true;
+  }
   function setShake(on) { shakeOn = !!on; if (!on) trauma = 0; }
   function setPreview(on) { preview = !!on; dirty = true; }
   function setFrozen(on) { frozenSet = !!on; dirty = true; }
@@ -953,6 +975,7 @@ export function createRenderer(cvs) {
     castT = -9; castRun = false; castArena = false; healT = -9; rocketT = -9; snipeT = -9; readyT = -9; healSum = 0; healShown = -9; flameT = -9;
     cut = null; bossCut = null; supportAt.clear(); clearOverlay();
     lodScen.clear(); lodFoe.clear(); lodSaw.clear(); lodCage.clear(); lodBoss = undefined;
+    teleSeen.clear(); teleHits.length = 0; teleT = -1;
     flashFoe.clear(); flashBoss.clear(); hitSeen.clear(); tickAt.clear(); bruteStep.clear(); spSeen.clear(); pendingGet.length = 0;
     for (const f of flips) f.on = false;
     spUpAt.clear(); spBig.clear();
@@ -3673,12 +3696,16 @@ export function createRenderer(cvs) {
     const after = !low && tier >= 3;
     const crackle = !low && tier >= 4;   // 4단계(과부하 코일): 총알 옆에 1px 전기 불꽃이 좌우로 튄다(총알마다 다른 박자 — 몸 모양·자리는 그대로)
     const plane = s.boss && s.boss.hp > 0 ? s.boss.z - 1 : Infinity;
+    // 총구 선(그리기만): 시뮬 총알은 분대 몸 가운데(q.z)에서 나온다. 몸 안을 지나는 동안은 그리지 않고, 꼬리까지 맨 앞줄
+    // 앞(q.z + SQUAD_DEPTH·R)을 지난 총알만 그린다 — 총알이 병사 앞에서 나가 보이게. 자리·맞음은 그대로
+    const muzzleZ = s.squad.n > 0 ? s.squad.z + SQUAD_DEPTH * (s.battleRadius ?? radius(s.squad.n)) + 0.15 : -Infinity;
     const ammo = shotAmmo(s), ac = AMMO_COL[ammo];
     // 총알 빛(고사양, 무기 2단계부터·뭉치 금탄): 머리 둘레가 단계 색으로 번진다 — 한 번에 48발까지
     const lit = !low && (gold || tier >= 2);
     let nLit = 0;
     for (const b of s.bullets) {
       if ((b.z + ext > plane) !== behind) continue;
+      if (b.z - (b.g === 'm' ? 5 : b.g === 's' ? 0 : 2.6) < muzzleZ) continue;   // 꼬리가 아직 분대 몸 안
       if (!project(view, b.x, 0.75, b.z + ext)) continue;
       const hx = Math.round(P.x), hy = Math.round(P.y);
       if (lit && nLit < 48) {
@@ -4274,23 +4301,100 @@ export function createRenderer(cvs) {
     pline(ax, ay, P.x, P.y);
   }
   // Draw the runtime's exact world-space outline, not a legacy pattern estimate.
+  /* 예고와 맞는 순간을 눈으로 나눈다(그리기만 — 모양·시각은 런타임 값 그대로, 판정·AI에 쓰지 않는다).
+     예고 중: 옅은 바탕 + 깜빡이는 테두리(맞을 때가 가까울수록 빨리) + 안쪽에서 테두리까지 차오르는 채움 — 다 차면 그 순간 맞는다.
+     맞는 순간(at, 늦게 닿는 공격은 judgeAt): 흰빛 → 빨강으로 번쩍이며 사라지는 같은 모양, 분대가 안에 있으면 화면이 붉게 번쩍·흔들림.
+     도중에 취소된 예고(경직·페이즈 전환·보스 처치)는 번쩍이지 않고 그냥 사라진다 */
+  const teleKey = t => t.source + '|' + t.kind + '|' + t.at + '|' + t.ox + '|' + t.oz + '|' + t.x + '|' + t.z;
+  function telePath(poly, y) {
+    const p = [];
+    for (const [x, z] of poly) { if (!project(view, x, y, z)) return null; p.push([P.x, P.y]); }
+    ctx.beginPath();
+    for (let i = 0; i < p.length; i++) if (i === 0) ctx.moveTo(p[i][0], p[i][1]); else ctx.lineTo(p[i][0], p[i][1]);
+    ctx.closePath();
+    return p;
+  }
+  function teleEdge(poly) { for (let i = 0; i < poly.length; i++) hbLine(...poly[i], ...poly[(i + 1) % poly.length]); }
+  function inPoly(poly, x, z) {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, zi] = poly[i], [xj, zj] = poly[j];
+      if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+    }
+    return c;
+  }
   function drawBattleTelegraphs(s) {
-    for(const t of s.newTelegraphs??[]){
-      if(t.judgeAt<s.t)continue;
-      const poly=telegraphOutline(t);
-      if(poly.length<3)continue;
-      const p=[];
-      for(const [x,z] of poly)if(project(view,x,0.02,z))p.push([P.x,P.y]);
-      const mark=t.kind==='summon'||t.shape==='marker'||t.shape==='single';
-      ctx.fillStyle=mark?'#FFDA68':'#FF4659';
-      if(p.length===poly.length) {
-        ctx.save();
-        ctx.globalAlpha=mark?0.28:0.23;
-        ctx.beginPath();
-        for(let i=0;i<p.length;i++)if(i===0)ctx.moveTo(...p[i]);else ctx.lineTo(...p[i]);
-        ctx.closePath();ctx.fill();ctx.restore();
+    const now = s.t;
+    if (now < teleT) { teleSeen.clear(); teleHits.length = 0; }   // 새 판·되돌린 판
+    teleT = now;
+    const live = new Set();
+    for (const t of s.newTelegraphs ?? []) {
+      const k = teleKey(t);
+      live.add(k);
+      let rec = teleSeen.get(k);
+      if (!rec) { rec = { t0: now, tele: t }; teleSeen.set(k, rec); }
+      rec.tele = t;
+    }
+    // 목록에서 빠진 예고: 제때(at) 빠졌으면 맞는 순간, 일찍 빠졌으면 취소
+    for (const [k, rec] of teleSeen) {
+      if (live.has(k)) continue;
+      teleSeen.delete(k);
+      const t = rec.tele;
+      const mark = t.kind === 'summon' || t.shape === 'marker' || t.shape === 'single';
+      if (mark || now < t.at - 2 * DT) continue;
+      const poly = telegraphOutline(t);
+      if (poly.length < 3) continue;
+      teleHits.push({ poly, at: Math.max(t.at, t.judgeAt ?? t.at), done: false });
+    }
+    for (const t of s.newTelegraphs ?? []) {
+      if (t.judgeAt < now) continue;
+      const poly = telegraphOutline(t);
+      if (poly.length < 3) continue;
+      const mark = t.kind === 'summon' || t.shape === 'marker' || t.shape === 'single';
+      const rec = teleSeen.get(teleKey(t));
+      const span = Math.max(DT, t.at - rec.t0), u = clamp((now - rec.t0) / span, 0, 1), left = t.at - now;
+      ctx.save();
+      if (mark) {
+        ctx.fillStyle = '#FFDA68'; ctx.globalAlpha = 0.28;
+        if (telePath(poly, 0.02)) ctx.fill();
+        ctx.restore();
+        teleEdge(poly);
+        continue;
       }
-      for(let i=0;i<poly.length;i++)hbLine(...poly[i],...poly[(i+1)%poly.length]);
+      // 바탕: 맞을 자리 전체(옅게)
+      ctx.fillStyle = '#FF4659'; ctx.globalAlpha = 0.14;
+      if (telePath(poly, 0.02)) ctx.fill();
+      // 차오르는 채움: 원은 가운데에서, 선·부채꼴은 보스 쪽에서 바깥으로
+      if (u > 0.02) {
+        const grow = telegraphOutline({ ...t, radius: (t.radius ?? 0) * u, length: (t.length ?? 0) * u });
+        if (grow.length >= 3) { ctx.fillStyle = '#FF2E48'; ctx.globalAlpha = 0.2 + 0.25 * u; if (telePath(grow, 0.025)) ctx.fill(); }
+      }
+      ctx.restore();
+      // 테두리: 남은 시간이 짧을수록 빨리 깜빡이고 마지막 0.25초는 흰빛으로 켜져 있다
+      const per = left > 0.6 ? 0.36 : left > 0.25 ? 0.16 : 0;
+      const on = per === 0 || ((now / per) | 0) % 2 === 0;
+      ctx.fillStyle = per === 0 ? '#FFF1F3' : on ? '#FF4659' : '#7A1E2A';
+      teleEdge(poly);
+    }
+    // 맞는 순간: 같은 모양이 흰빛으로 번쩍 → 빨강으로 사라진다(0.35초)
+    for (let i = teleHits.length - 1; i >= 0; i--) {
+      const h = teleHits[i], age = now - h.at;
+      if (age < 0) {   // 늦게 닿는 공격: 날아오는 동안은 테두리를 켜 둔다
+        ctx.fillStyle = '#FFF1F3'; teleEdge(h.poly); continue;
+      }
+      if (age > 0.35) { teleHits.splice(i, 1); continue; }
+      if (!h.done) {
+        h.done = true;
+        const q = s.squad;
+        if (q.n > 0 && inPoly(h.poly, q.x, q.z)) { screenFlash(0.2, '255,70,60'); shake(0.4); } else shake(0.15);
+      }
+      const k = age / 0.35;
+      ctx.save();
+      ctx.fillStyle = k < 0.3 ? '#FFFFFF' : '#FF3A4E';
+      ctx.globalAlpha = (1 - k) * 0.6;
+      if (telePath(h.poly, 0.03)) ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = 1 - k; teleEdge(h.poly); ctx.globalAlpha = 1;
     }
   }
   function drawHitbox(s, qx, lag) {
@@ -4575,7 +4679,7 @@ export function createRenderer(cvs) {
     if (ov || typeof document === 'undefined' || !cvs.parentNode) return ov;
     ov = document.createElement('canvas');
     ov.setAttribute('aria-hidden', 'true');
-    ov.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:1;display:none;';
+    ov.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:13;display:none;';
     cvs.parentNode.insertBefore(ov, cvs.nextSibling);
     octx = ov.getContext('2d');
     sizeOverlay();
@@ -4973,7 +5077,9 @@ export function createRenderer(cvs) {
     view.shakeY = shakeOn && !fixedRaid ? Math.round((Math.random() * 2 - 1) * 4 * t2) : 0;
 
     const tg0 = performance.now();
-    ground.draw(u32, BW, BH, view, s.mode === 'raid' ? RAID_GROUND : bio, camX, quality);
+    ground.draw(u32, BW * pixelScale, BH * pixelScale,
+      pixelScale === 1 ? view : groundPixelView(view, pixelScale, groundView),
+      s.mode === 'raid' ? RAID_GROUND : bio, camX, quality, pixelScale);
     const tgm = performance.now();
     ctx.putImageData(img, 0, 0);
     const tg1 = performance.now();
@@ -5181,10 +5287,11 @@ export function createRenderer(cvs) {
   const api = {
     view, screen, resize, draw, events, reset, setRaidGate, setQuality, setShake, setPreview, setFrozen, setCard, setBossBand, setHudTarget, setHitbox,
     get hitbox() { return hitboxOn; },
+    get bossIntroActive() { return bossCut !== null; },
     portrait, petFace, icon, ready, prepBiome, prepBoss, burst: burstCompat, float: floatCompat,
     get info() {
       return {
-        BW, BH, K, dpr, cssPer, quality, frozen: frozenSet || stillFor > 0.25, reduce, pages: atlas.pages.length,
+        BW, BH, K, dpr, cssPer, pixelScale, bufferW: BW * pixelScale, bufferH: BH * pixelScale, quality, frozen: frozenSet || stillFor > 0.25, reduce, pages: atlas.pages.length,
         groundMs: +groundMs.toFixed(2), putMs: +putMs.toFixed(2), drawMs: +drawMs.toFixed(2),
         lateBakes: atlas.lateBakes, sealed: atlas.sealed, biomes: atlas.groups(), parts: nLive, hitbox: hitboxOn,
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
