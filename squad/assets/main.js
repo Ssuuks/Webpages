@@ -22,7 +22,7 @@ import { sceneNow, sceneUpcoming } from './app/commands.js';
 import { PATCH } from './patch.js';
 import {createProductBattleContent,productCombos,productContentDescriptions} from './battle/product.js';
 import {createCampaignSession,restoreCampaignSession} from './battle/campaign-session.js';
-import {campaignBotInput,newCampaignDisplay,syncCampaignView} from './battle/campaign-view.js';
+import {campaignBotInput,newCampaignDisplay,syncCampaignView,bossPatternStates} from './battle/campaign-view.js';
 import {createDragInput} from './battle/drag-input.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
@@ -1829,6 +1829,19 @@ function setBossPats() {
   if (key === patKey) return;
   patKey = key;
   patIcons($('bossPats'), list, b);
+  bossPatternUiKey = '';
+}
+let bossPatternUiKey = '';
+function updateBossPatternUi() {
+  const box = $('bossPats'), states = bossPatternStates(s, box.children.length);
+  const key = states.join(',');
+  if (key === bossPatternUiKey) return;
+  bossPatternUiKey = key;
+  for (let i = 0; i < states.length; i++) {
+    const el = box.children[i];
+    el.classList.toggle('pattern-warn', states[i] === 'warn');
+    el.classList.toggle('pattern-fire', states[i] === 'fire');
+  }
 }
 let bossBarFor = null;
 function showBossBarLater() { bossBarFor = s; const target = s; setTimeout(() => { if (s === target && s === bossBarFor && s.boss && !s.boss.dead) $('bossBar').hidden = false; }, 1600); }
@@ -4410,6 +4423,7 @@ function showHudCoins(amount) {
 }
 function updateHud() {
   $('hud').classList.toggle('boss-intro', renderer.bossIntroActive);
+  updateBossPatternUi();
   const p = s.boss ? 1 : progress(s);
   $('hudBar').style.transform = `scaleX(${p})`;
   const coins = data.coins + s.stats.coins + (s.endless ? s.endless.bank : 0);

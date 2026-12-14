@@ -52,7 +52,7 @@ export function projectCampaignStage(content, level, {scope='campaign',endless=f
       if (Object.hasOwn(rewards,rewardKey)) throw new TypeError('Duplicate campaign prop '+p.id);
       const {type,v,k,size}=p.reward;
       rewards[rewardKey]=endless?{...p.reward,propId:p.id,...(p.lg?{group:p.lg}:{}),...(p.treasure?{treasure:true}:{})}:type==='unit'?{type,k}:type==='lucky'?{type,size,grouped:!!p.lg,treasure:!!p.treasure}:type==='gun'?{type}:{type,v};
-      return {...loc,def:'bprop:reward-crate',rewardKey,...(p.lg?{group:'campaign:lucky:'+p.lg}:{})};
+      return {...loc,halfX:(p.x1-p.x0)/2,def:'bprop:reward-crate',rewardKey,...(p.lg?{group:'campaign:lucky:'+p.lg}:{})};
     }
     if (!props.has(p.kind)) throw new TypeError('Unmapped campaign prop '+p.kind);
     return {...loc,def:get(content,'bprop','bprop:'+p.kind).id};

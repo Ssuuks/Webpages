@@ -89,7 +89,7 @@ function stageShapes(s, content, propNext = 0, gateNext = 0) {
   const rows = [];
   for (const p of s.props.slice(propNext)) {
     const d = defOf(content, p.def, 'bprop');
-    const n = BF.fieldShape(d.halfX, d.halfZ).circles?.length ?? 0;
+    const n = BF.fieldShape(p.halfX ?? d.halfX, d.halfZ).circles?.length ?? 0;
     if (n) rows.push({ z: p.z, n, prop: true });
   }
   for (const r of s.rows.slice(gateNext)) for (const c of r.cells) {
@@ -170,7 +170,7 @@ function admitStage(s, content, f) {
   });
   band(s.winds, f + '.winds', w => { if (!(Math.abs(w.vx) <= 20)) bad(f + '.winds', '|vx| <= 20'); });
   band(s.zones, f + '.zones', w => { defOf(content, w.def, 'bzone'); if (!Number.isFinite(w.x0) || !Number.isFinite(w.x1) || w.x1 < w.x0) bad(f + '.zones', 'x0 <= x1'); });
-  for (const x of s.props) { admitEncounter(x, f + '.props'); const d = defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); if (x.rewardKey !== undefined && (d.reward?.kind !== 'external' || !isSrc(x.rewardKey))) bad(f + '.props', 'external reward key'); }
+  for (const x of s.props) { admitEncounter(x, f + '.props'); if (x.halfX !== undefined) bounded(x.halfX, 0.05, 8, f + '.props.halfX'); const d = defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); if (x.rewardKey !== undefined && (d.reward?.kind !== 'external' || !isSrc(x.rewardKey))) bad(f + '.props', 'external reward key'); }
   if (!s.window || !(s.window.ahead >= 0) || !(s.window.back >= 0)) bad(f + '.window', 'ahead/back >= 0');
   if (s.arenaZ !== undefined && !Number.isFinite(s.arenaZ)) bad(f + '.arenaZ', 'finite');
   if(s.recoveryFloor!==undefined&&(!Number.isSafeInteger(s.recoveryFloor)||s.recoveryFloor<1))bad(f+'.recoveryFloor','positive integer');
@@ -1151,6 +1151,10 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const p of st.field.props) {
       known('bprop', p.def, 'field.props'); linked(p, 'prop', 'field.props');
       if (p.rewardKey !== undefined) need(isSrc(p.rewardKey) && defOf(content, p.def, 'bprop').reward?.kind === 'external' && ctx.stage.props.some(x => x.def === p.def && x.rewardKey === p.rewardKey), 'field.props.rewardKey', 'supplied external key');
+      if (p.halfX !== undefined) {
+        need(Number.isFinite(p.halfX) && p.halfX >= 0.05 && p.halfX <= 8 && ctx.stage.props.some(x => x.def === p.def && x.x === p.x0 && x.halfX === p.halfX && x.rewardKey === p.rewardKey), 'field.props.halfX', 'stage half-width');
+        need(BS.sameShape(BF.fieldShape(p.halfX, defOf(content,p.def,'bprop').halfZ), l2.entity(p.l2)), 'field.props.halfX', 'body matches width');
+      }
       need(p.trig === null || (!!defOf(content, p.def, 'bprop').trigger && Number.isFinite(p.trig.at)), 'field.props.trig', 'trigger');
     }
     for (const g of st.field.gates) { linked(g, 'gate', 'field.gates'); need(!!ctx.stage.rows[g.row]?.cells[g.cell]?.shot && g.row >= st.field.row && Number.isFinite(g.v) && g.acc >= 0, 'field.gates', 'gate cell'); }
