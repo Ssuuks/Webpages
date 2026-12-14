@@ -4282,10 +4282,21 @@ export function createRenderer(cvs) {
     if(s.battleBodies){
       for(const b of s.battleBodies) {
         ctx.fillStyle=b.team==='ally'?HB_COL.squad:HB_COL.foe;
-        for(const c of b.circles)for(let i=0;i<16;i++){
-          const a=i*Math.PI/8,n=(i+1)*Math.PI/8;
-          hbLine(c.x+c.r*Math.cos(a),c.z+c.r*Math.sin(a),c.x+c.r*Math.cos(n),c.z+c.r*Math.sin(n));
+        if(b.contactOnly)ctx.fillStyle='#FFAA44';
+        for(const c of b.shapes??b.circles){
+          if(c.hx!==undefined){
+            const x0=c.x-c.hx,x1=c.x+c.hx,z0=c.z-c.hz,z1=c.z+c.hz;
+            hbLine(x0,z0,x1,z0);hbLine(x1,z0,x1,z1);hbLine(x1,z1,x0,z1);hbLine(x0,z1,x0,z0);
+          }else for(let i=0;i<16;i++){
+            const a=i*Math.PI/8,n=(i+1)*Math.PI/8;
+            hbLine(c.x+c.r*Math.cos(a),c.z+c.r*Math.sin(a),c.x+c.r*Math.cos(n),c.z+c.r*Math.sin(n));
+          }
         }
+      }
+      for(const a of s.battleContactAreas??[]){
+        ctx.fillStyle=a.kind==='clash'?'#FF4040':'#FFAA44';
+        hbLine(a.x0,a.z0,a.x1,a.z0);
+        if(a.kind==='zone'){hbLine(a.x1,a.z0,a.x1,a.z1);hbLine(a.x1,a.z1,a.x0,a.z1);hbLine(a.x0,a.z1,a.x0,a.z0);}
       }
       return;
     }
