@@ -472,3 +472,41 @@ test('body weapon restoration: all three real campaign and endless launches, cra
     assert.equal(e.screen.endless.bld.gt,weapon);
   }
 });
+
+
+test('body continuous fire: every product body profile shoots without targets; other sources retain target gating',()=>{
+  for(const w of content.battle.list('bweapon')) {
+    const templates=[w.data.template,...(w.data.profiles??[]).map(p=>p.template)];
+    for(const t of templates) for(const row of w.data.shotTable) {
+      const a=content.l2.require('l2ability',t+'~x'+row.shots).data;
+      assert.equal(a.autoTrigger,'continuous',t);
+      assert.equal(a.targeting.mode,'forward');
+      assert.equal(a.delivery.homing,undefined);
+    }
+  }
+  for(const a of content.l2.list('l2ability')) {
+    if(a.data.autoTrigger==='continuous') assert.ok(content.battle.list('bweapon').some(w=>[w.data.template,...(w.data.profiles??[]).map(p=>p.template)].some(t=>a.id===t||a.id.startsWith(t+'~x'))),a.id);
+  }
+  for(const weapon of ['rifle','shotgun','marksman']) {
+    const level={...prepareLevel(1),speed:0,foes:[],props:[],rows:[],fires:[]};
+    const b=launch(1,1,{level,weapon,start:80,specials:[{id:'rocket',lv:2},{id:'sniper',lv:2}]});
+    const seen=new Set();
+    const step=run=>{
+      run.step({tx:0});
+      const v=run.view();
+      assert.equal(v.foes.length,0);
+      for(const p of v.projectiles) {
+        assert.equal(p.source,'body','specials must not shoot into empty space');
+        assert.ok(Math.abs(p.dx)<1e-9&&p.dz>0,'forward only');
+        seen.add(p.act);
+      }
+    };
+    for(let i=0;i<60;i++)step(b);
+    assert.ok(seen.size>=2,weapon+' must fire repeatedly on an empty road');
+    const r=restore(b);
+    for(let i=0;i<90;i++){step(b);step(r);}
+    assert.deepEqual(b.checkpoint(),r.checkpoint());
+    assert.ok(b.abort().ok);
+    const end=b.checkpoint();b.step({tx:0});assert.deepEqual(b.checkpoint(),end);
+  }
+});
