@@ -23,7 +23,7 @@ const forKind = (ctx, point, kind, defId) => ctx.at(point).filter(c => attackSou
 /** Composed multiplier of one point for a source kind, times `base` last (finite, V2-01; saturated by base()). */
 const mul = (ctx, point, kind, base = 1, defId) => finiteProduct([...forKind(ctx, point, kind, defId).map(c => c.v), base]);
 export const kitDuration = (value, multiplier, cap = 600) => value == null ? value : finiteProduct([value, multiplier], cap);
-const kitPower = (ctx, d, k, shotAtk) => d.power ? d.power.attackScale[Math.min(ctx.kitLevel(k.def), d.power.attackScale.length) - 1] * (1 + d.power.troopInfluence * (shotAtk - 1)) : 1;
+const kitPower = (ctx, d, k, shotAtk) => d.power ? d.power.attackScale[Math.min(ctx.kitLevel(k.def), d.power.attackScale.length) - 1] * (1 + d.power.troopInfluence * (shotAtk - 1)) * (ctx.kitResonance?.(k.def) ?? 1) : 1;
 const basicAuto = (ctx, d, a) => d.basic?.ability === a && ['self','forward'].includes(ctx.content.l2.require('l2ability', a).data.targeting.mode);
 /** Technical saturation (V1-04): a composed base is clamped to what L2 admits (attack <= MAX_MAGNITUDE, attackSpeed <=
  *  MAX_RATE) and riders to the first MAX_RIDERS in the fixed order. These are L2 technical limits, not balance caps:
