@@ -150,13 +150,13 @@ export function propWindow(ctx) {
     if (row.group !== undefined && fd.opened.includes(row.group)) { fd.propNext++; continue; } // an opened group's dormant boxes never come
     const d = ctx.def(row.def);
     const l2 = ctx.l2.spawn({ label: 'prop', targetMeta: { definitionId: row.def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: row.hp ?? d.hp, maxHp: row.hp ?? d.hp, x: row.x, z: row.z,
-      ...fieldShape(d.halfX, d.halfZ), attack: row.attack ?? d.attack, attackSpeed: 1, moveSpeed: 0, killable: true, displaceable: false,
+      ...fieldShape(row.halfX ?? d.halfX, d.halfZ), attack: row.attack ?? d.attack, attackSpeed: 1, moveSpeed: 0, killable: true, displaceable: false,
       hittable: (d.hittable ?? true) && !isOpen(d, ctx.st.clock.t), guidance: 'none', abilities: d.contact ? [{ ability: d.contact.ability, auto: false }] : [], reactions: [] });
     const id = ctx.newId();
     ctx.link(l2, { role: 'hazard:' + d.label, def: row.def, kind: 'prop', id });
     // x0: sway centre; next: persistent contact clock; trig: telegraphed trigger {at, x, z} once started; group: lucky
     // box group of the stage row (null = none).
-    fd.props.push({ id, def: row.def, l2, x: row.x, z: row.z, x0: row.x, bit: false, next: 0, trig: null, group: row.group ?? null, ...(row.rewardKey === undefined ? {} : { rewardKey: row.rewardKey }) });
+    fd.props.push({ id, def: row.def, l2, x: row.x, z: row.z, x0: row.x, bit: false, next: 0, trig: null, group: row.group ?? null, ...(row.halfX === undefined ? {} : {halfX:row.halfX}), ...(row.rewardKey === undefined ? {} : { rewardKey: row.rewardKey }) });
     fd.propNext++;
   }
 }
@@ -193,7 +193,7 @@ export function detectContacts(ctx, R) {
   for (const p of ctx.st.field.props) {
     const d = ctx.def(p.def);
     if (p.bit || !d.contact || p.trig || isOpen(d, t)) continue;
-    if (!touches(p.x - sq.x, p.z - sq.z, hx, hz, d.halfX, d.halfZ)) continue;
+    if (!touches(p.x - sq.x, p.z - sq.z, hx, hz, p.halfX ?? d.halfX, d.halfZ)) continue;
     if (d.contact.every === undefined) p.bit = true;
     else if (t + 1e-9 >= p.next) p.next = t + d.contact.every;
     else continue;
