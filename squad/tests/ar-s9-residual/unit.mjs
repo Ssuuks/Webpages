@@ -307,7 +307,7 @@ test('B1-R F05-03: death pool has fixed actual area, periodic damage and safe ou
   };
   assert.equal(go(0),0);assert.ok(go(2)>0);
 });
-for(const [biome,roles] of [['desert',['slam','line']],['lava',['firespray']],['park',['charge']]])test('B1-R F05-15/19/21/22/24: '+biome+' actual boss pattern warning and execution',()=>{
+for(const [biome,roles] of [['desert',['slam','line']],['city',['drumroll']],['lava',['firespray']],['park',['charge']]])test('B1-R F05-15/19/21/22/24: '+biome+' actual boss pattern warning and execution',()=>{
   const b=battle();ok(b.command({kind:'enterArena',boss:'bboss:'+biome,x:0,dz:30,speed:0.01,hp:100000}));
   const keys=C.battle.require('bboss','bboss:'+biome).data.patterns.map(p=>p.role);
   const tele=new Set(),done=new Set();
@@ -342,4 +342,22 @@ test('B1-R F04-24: G02 edge fog actual loss, protected middle/maze, tier growth 
     for(let i=1;i<lv;i++)ok(q.command({kind:'addSpecial',special:'bspecial:medic'}));
     run(q,240,{tx:4.4});return q.view().losses.fog??0;};
   assert.ok(ward(1)>0);assert.equal(ward(5),0);
+});
+
+test('B1-R F05-08/17: production leap landing is fixed and real boss enters enrage phase',()=>{
+  const go=away=>{
+    const b=battle({foes:[foe('leap',6,{hp:100000})]});
+    let tele=false;
+    const c=run(b,95,()=>({tx:away&&tele?4.4:0}),x=>{tele||=x.view().telegraphs.some(t=>t.kind==='leap');});
+    assert.ok(tele);assert.ok(c.filter(x=>x.kind==='foeAct'&&x.act==='leap'&&x.ok).length>=2);
+    return c.filter(x=>x.kind==='loss'&&x.cause==='leap'&&x.amount>0).length;
+  };
+  assert.ok(go(false)>0);assert.equal(go(true),0);
+  const b=battle({}, {attackMul:1});
+  ok(b.command({kind:'enterArena',boss:'bboss:snow',x:0,dz:10,speed:0.01,hp:200}));
+  let changed=false;
+  for(let i=0;i<1800&&!changed&&!b.result();i++){
+    b.step({tx:0});changed=b.cues().some(c=>c.kind==='bossPhase'&&c.phase===1);
+  }
+  assert.ok(changed);assert.equal(b.view().boss.phase,1);assert.ok(b.view().boss.hp<b.view().boss.maxHp*0.5);
 });
