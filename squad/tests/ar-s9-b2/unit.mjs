@@ -16,7 +16,7 @@ const ok=r=>{assert.equal(r.ok,true,JSON.stringify(r));return r;};
 const C=W.coins,P=W.parts;
 const rich=()=>wallet({[C]:100000,[P]:1000});
 const ctxAt=L=>({progress:{...structuredClone(createProgress()),maxL:L},town:{day:1},quest:{}});
-const q=(s,ctx,w)=>defenseFacts(s,ctx,port(w));
+const q=(s,ctx,w,pick={})=>defenseFacts(s,ctx,port(w),pick);
 function resolved(L,w){
   const ctx=ctxAt(L);
   const s=structuredClone(ok(reduceDefense(createDefense(),ctx,{type:'sync-defense'},port(w))).defense);
@@ -243,6 +243,7 @@ test('B2 village: dawn cap, regional decor acquisition, life tiers and scar reco
  }
  ctx.progress.maxL=61;ctx.progress.stars=Object.fromEntries(Array.from({length:60},(_,i)=>[i+1,3]));
  ctx.defense.raid.rec={5:{p:1,a:1,f:1}};
+ ctx.roster=ok(reduceRoster(catalog,ctx.roster,rosterFacts({maxLevel:61,endedCycles:1,stars:180}),{type:'join-progress',autoLead:true},port(w))).roster;
  ctx.bond={mungchi:{p:100}};
  const a=read(),owned=new Set(a.decor.owned.map(x=>x.id));
  for(const x of DECOS.filter(x=>['base','star','sp','rec','gold'].includes(x.kind)))assert.ok(owned.has(x.id),x.id);
@@ -257,4 +258,21 @@ test('B2 village: dawn cap, regional decor acquisition, life tiers and scar reco
  ctx.defense.raid.done={60:'direct'};
  const bought=ok(reduceVillage(state,ctx,buy,port(w)));
  assert.equal(bought.steps.filter(x=>x.owner==='M04').length,2);
+});
+
+test('B2 F18-06/F10-02: second cycle chapter completion boundaries and final ending rights',()=>{
+ const p=structuredClone(createProgress());p.maxL=61;
+ const expected=[{unl:0,slots:0,ammo:[]},{unl:2,slots:2,ammo:[]},{unl:2,slots:2,ammo:['shock']},{unl:3,slots:2,ammo:['shock']},{unl:3,slots:2,ammo:['shock','acid']},{unl:3,slots:3,ammo:['shock','acid','cure']}];
+ for(let chapter=1;chapter<=6;chapter++){
+   for(const L of [chapter*10,chapter*10+1]){
+     p.cyc[2]={maxL:L,cur:Math.min(L,60),stars:{},best:{},fails:{},roll:{}};
+     const f=progressFacts(p),n=Math.min(5,Math.floor((L-1)/10));
+     assert.deepEqual(f.chapters,expected[n]);
+     assert.equal(f.endedCycles,L===61?2:1);
+     assert.equal(f.maxCycle,L===61?3:2);
+     assert.equal(f.endless.unl,Math.max(1,expected[n].unl));
+     assert.equal(f.endless.flame,L===61);
+     if(L===61)assert.deepEqual(f.endless.relics,RELIC_IDS);
+   }
+ }
 });
