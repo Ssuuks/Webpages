@@ -312,7 +312,7 @@ function canStart(ctx, b, e, i) {
   const per = Math.max(a.period.value / Math.max(e.attackSpeed, 1e-9), DT);
   let ready = slot ? slot.next : Infinity;
   for (const x of b.tele) if (x.ability === ab) ready = Math.max(ready, x.at + per);
-  return ready <= ctx.st.clock.t + warningOf(p,a) + 1e-9;
+  return ready <= ctx.st.clock.t + warningOf(p,a) + (p.kind==='charge'?BOSS_PAT.charge.dash:0) + 1e-9;
 }
 /** A charge's escorts belong to the warning, not to its hit or resolution.
  *  R4 spawns them once using the same registered foe path as ordinary waves.
@@ -420,14 +420,22 @@ export function bossUpdate(ctx) {
     const p = d.patterns[i];
     if (b.rep || charging() || (p.kind === 'charge' && b.tele.length) || !startTele(ctx, b, ee, i)) return;
     if(d.king) b.fresh=b.fresh.filter(role=>role!==p.role);
-    b.pats[i] = t + p.every / rate;
+    b.pats[i] = t + Math.max(p.every / rate, p.up&&BOSS_PAT[p.role]?.cd?BOSS_PAT[p.role].cd*BUILD.bossPat.cdFloor:0);
     if (p.repeat) b.rep = { pat: i, left: p.repeat.count - 1, next: t + p.repeat.gap };
   };
   if (d.gap === undefined) { for (const i of due) start(i); return; }
   if (t + 1e-9 < b.gapT) return;
+  if(b.tele.length&&due.some(i=>d.patterns[i].kind==='charge'))return;
   // One start per gap: a weighted draw (ai stream) among the due patterns that can start now (charge: only alone).
   const ok = due.filter(i => canStart(ctx, b, ee, i) && !(d.patterns[i].kind === 'charge' && b.tele.length));
   if (!ok.length) return;
+  // A due charge must get a quiet window. Without this reservation overlapping
+  // repeats and strikes can keep it from ever starting in late learned pools.
+  const waitingCharge=due.find(i=>d.patterns[i].kind==='charge');
+  if(waitingCharge!==undefined){
+    if(b.tele.length||!canStart(ctx,b,ee,waitingCharge))return;
+    start(waitingCharge);b.gapT=t+d.gap;return;
+  }
   const total = ok.reduce((sum, i) => sum + (d.patterns[i].weight ?? 1), 0);
   let r = rand(ctx.st.rng.ai) * total, pick = ok[ok.length - 1];
   for (const i of ok) { r -= d.patterns[i].weight ?? 1; if (r < 0) { pick = i; break; } }
