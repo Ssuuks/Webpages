@@ -124,20 +124,30 @@ export const CARD_LINES = {
    lines: { who, text } · { tape: n }(그 녹음 조각의 줄이 그 자리에 들어간다). 순서가 이야기의 차례다 — 같은 때에 걸린 장면은 이 차례로 나온다.
    recall: true — 지난 일을 돌아보는 회상(화면이 다르게 보일 수 있다). 프롤로그는 첫 출격(L1)을 이긴 결과 뒤에 '첫 출격 직전'의 회상으로 나온다(PLAN.md 3.6a) */
 export const SCENES = [
-  { id: 'prologue', grp: '프롤로그', title: '수를 세는 사람', when: { cycle: 1, L: 1, clear: true }, recall: true, lines: [
-    { who: 'narr', text: '회상 — 첫 출격 직전, 모래 고개 기슭의 피난 캠프. 아주 작은 목소리가 수를 센다.' },
-    { who: 'cmd', text: '…서른아홉, 마흔, 마흔하나. …하나, 둘, 셋…' },
-    { who: 'narr', text: '확성기 잡음.' },
-    { who: 'mungchi', text: '일어나! 일어나라고! …오, 눈 떴다! 방금 뭐 셌어? 숫자? 좋아, 너 오늘부터 지휘관!' },
-    { who: 'narr', text: '촌장 할머니가 지휘관을 오래 본다. 그러다 고개를 돌린다.' },
-    { who: 'chief', text: '…자네, 어디서 본 얼굴인디.' },
-    { who: 'chief', text: '길에 잠든 사람들이 천지여. 혼자 두지 마. 혼자 두면 먹혀.' },
-    { who: 'mungchi', text: '많이 뭉칠수록 안 먹혀! 그래서 숫자부대야. 숫자부대, 돌격!' },
-    { who: 'narr', text: '다시 지금. 첫 출격에서 돌아온 피난 캠프.' },
+  // C1-P01: approved opening before L1, then Mungchi's lifecycle scene after the L1 grant.
+  { id: 'prologue', grp: '프롤로그', title: '수를 세는 사람', when: { unlock: 'first' }, lines: [
+    {"who":"cmd","text":"…서른아홉, 마흔, 마흔하나. …하나, 둘, 셋……."},
+    {"who":"sfx","text":"확성기 잡음."},
+    {"who":"mungchi","text":"일어나! 일어나라고!"},
+    {"who":"mungchi","text":"오, 눈 떴다! 방금 숫자 셌어?"},
+    {"who":"mungchi","text":"잘됐네! 사람 모으러 갈 건데, 네가 숫자 좀 세 줘!"},
+    {"who":"mungchi","text":"좋아, 너 오늘부터 지휘관!"},
+    {"who":"mungchi","text":"총은 우리가 쏠 테니까, 사람 많이 모이는 쪽으로 이끌어 줘!"},
+    {"who":"mungchi","text":"숫자부대, 돌격!"},
+    {"who":"narr","text":"사람들이 환호하며 달려 나간다."},
   ] },
 
-  { id: 'join_mungchi', grp: '1회차 1장 · 모래 고개', title: '뭉치 합류 — 피난 캠프', when: { join: 'mungchi' }, lines: [
-    { who: 'mungchi', text: '봤지? 숫자는 거짓말 안 해. 이제 내가 앞장선다!' },
+  { id: 'join_mungchi', grp: '1회차 1장 · 모래 고개', title: '뭉치 합류', when: { join: 'mungchi' }, lines: [
+    {"who":"narr","text":"전투가 끝나고 사람들이 모인다. 뭉치가 출발하려는데 지휘관이 손을 들어 멈춰 세운다."},
+    {"who":"narr","text":"조금 떨어진 곳에서 뒤늦게 돌아오는 사람이 보인다."},
+    {"who":"mungchi","text":"어? 한 명 더 있었어?"},
+    {"who":"mungchi","text":"거기! 이리 와! 여기 자리 있어!"},
+    {"who":"narr","text":"마지막 사람이 부대에 합류한다. 지휘관이 그 사람까지 포함해 숫자를 센다."},
+    {"who":"mungchi","text":"오, 너 이런 거 잘한다?"},
+    {"who":"mungchi","text":"좋아! 앞으로 너는 숫자를 세고, 내가 사람들을 부를게."},
+    {"who":"mungchi","text":"아무도 빠뜨리지 말고 가자!"},
+    {"who":"mungchi","text":"봤지? 숫자는 거짓말 안 해. 이제 내가 앞장선다!"},
+    {"who":"mungchi","text":"힘들 땐 나한테 맡겨! 나도 한몫할 수 있거든!"},
   ] },
   // 밤 행렬(STORY.md 7 · lore/SCENARIO.md 5.1 — PLAN.md 단계 5): 첫 경보에 수비대가 생기는 순간(when.guard — 결과 화면 뒤 · 방어 시트 앞)
   { id: 'raid_form', grp: '1회차 1장 · 모래 고개', title: '첫 행렬 — 수비대 결성', when: { guard: true }, lines: [

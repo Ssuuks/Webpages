@@ -16,7 +16,29 @@ with sync_playwright() as pw:
     page.on('pageerror', lambda exc: errors.append(str(exc)))
     page.clock.install()
     page.goto(BASE, wait_until='domcontentloaded')
-    page.wait_for_function('() => window.__squad?.mode === "play"')
+    panel = page.locator('#storyVN .vn-panel')
+    text = page.locator('#storyVN .vn-text')
+    expect(panel).to_be_visible()
+    assert page.evaluate("window.__squad.app.game().app.sceneSession?.occurrenceId") == 'prologue'
+    assert page.evaluate("window.__squad.app.active()") is None, 'no L1 before the opening ends'
+    assert not page.get_by_role('button', name='나가기', exact=True).is_visible()
+    first = text.text_content()
+    page.locator('#storyVN .vn-stage').tap()
+    assert text.text_content() == first
+    panel.tap(position={'x':6,'y':12})
+    assert text.text_content() != first
+    page.reload(wait_until='domcontentloaded')
+    expect(panel).to_be_visible()
+    assert page.evaluate("window.__squad.app.game().app.sceneSession?.occurrenceId") == 'prologue'
+    assert page.evaluate("window.__squad.app.active()") is None
+    for _ in range(12):
+        if not panel.is_visible():
+            break
+        panel.tap(position={'x':6,'y':12})
+        page.clock.run_for(80)
+    expect(panel).to_be_hidden()
+    page.wait_for_function('() => window.__squad.mode === "play"')
+    assert page.evaluate("window.__squad.data.town.day") == 1, 'exactly one first sortie'
     page.evaluate('() => { window.__squad.auto = true; }')
     for _ in range(160):
         page.clock.run_for(1000)
@@ -27,35 +49,22 @@ with sync_playwright() as pw:
     expect(page.locator('#resMenu')).to_be_visible(timeout=7000)
     assert page.evaluate('window.__squad.state.phase') == 'won'
     assert page.evaluate('window.__squad.data.maxL') == 2
+    assert page.evaluate("!!window.__squad.data.mates.mungchi"), 'L1 grants combat ownership before the scene'
     coins = page.evaluate('window.__squad.data.coins')
     page.locator('#resMenu').tap()
-    expect(page.locator('#storyVN')).to_be_visible()
-    assert page.evaluate('window.__squad.app.game().app.sceneSession.occurrenceId') == 'prologue'
-    assert not page.get_by_role('button', name='나가기', exact=True).is_visible()
-    panel = page.locator('#storyVN .vn-panel')
     expect(panel).to_be_visible()
-    text = page.locator('#storyVN .vn-text')
-    intro = text.text_content()
-    page.locator('#storyVN .vn-stage').tap()
-    assert text.text_content() == intro, 'outside the dialogue is not an advance tap'
+    assert page.evaluate('window.__squad.app.game().app.sceneSession.occurrenceId') == 'join_mungchi'
     lines = []
-    for _ in range(9):
-        lines.append(text.text_content())
-        if '오늘부터 지휘관' in lines[-1]:
-            page.wait_for_function('document.querySelector("#storyVN .vn-actor")?.naturalWidth>0')
-            assert page.locator('#storyVN .vn-bg').count() == 0, 'old illustration must not duplicate a speaking portrait'
-            if os.getenv('VN_PRODUCT_SCREEN'):
-                page.screenshot(path=os.environ['VN_PRODUCT_SCREEN'])
-        if '첫 출격에서 돌아온' in lines[-1]:
+    for _ in range(12):
+        if not panel.is_visible():
             break
-        panel.tap(position={'x': 6, 'y': 12})
-    else:
-        raise AssertionError('did not reach the end by tapping the dialogue text')
-    assert len(set(lines)) == 9
-    assert any('숫자부대, 돌격' in x for x in lines)
-    panel.tap(position={'x': 6, 'y': 12})
-    expect(page.locator('#storyVN')).to_be_hidden()
+        lines.append(text.text_content())
+        panel.tap(position={'x':6,'y':12})
+        page.clock.run_for(80)
+    expect(panel).to_be_hidden()
+    assert len(set(lines)) == 10
+    assert any('아무도 빠뜨리지' in line for line in lines)
     page.wait_for_function('() => window.__squad.mode === "title" && !window.__squad.app.game().app.sceneSession')
-    assert page.evaluate('window.__squad.data.coins') == coins, 'scene did not pay or charge again'
+    assert page.evaluate('window.__squad.data.coins') == coins, 'the scene did not pay or charge again'
     assert not errors, errors
-    print('390x844: live product L1 victory → nine VN lines by panel taps → town; scene closed, coins unchanged.')
+    print('390x844: fresh prologue, reload, one L1, victory, Mungchi ownership, ten join lines; no duplicated payment.')

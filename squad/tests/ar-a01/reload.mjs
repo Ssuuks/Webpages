@@ -24,7 +24,7 @@ test('reload during the prologue reopens the same scene, and finishing it closes
   try {
     const a = phase('first');
     assert.deepEqual(a.errors, []);
-    assert.equal(a.before.storyOpen, true, 'prologue recall is open before the reload');
+    assert.equal(a.before.storyOpen, true, 'prologue is open before the first sortie and reload');
     assert.equal(a.before.session?.id, 'prologue', 'the open scene is committed as the active session');
 
     const b = phase('second');
@@ -35,6 +35,6 @@ test('reload during the prologue reopens the same scene, and finishing it closes
     assert.equal(b.after.maxL, a.before.maxL, 'no progress lost or repeated');
     assert.equal(b.closed.storyOpen, false);
     assert.equal(b.closed.session, null, 'finishing the reopened scene closes the saved session');
-    assert.equal(b.closed.mode, 'title', 'back in town');
+    assert.equal(b.closed.mode, 'play', 'the first sortie starts after the restored scene closes');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

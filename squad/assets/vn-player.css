@@ -40,3 +40,6 @@
 #storyVN .vn-panel {padding-bottom:max(1rem,env(safe-area-inset-bottom))}
 /* The approved interim V0 portrait is not a new normalized landscape asset. */
 #storyVN .vn-actor {width:min(74%,17rem);max-height:86%;transform:translate(-50%,0);filter:none}
+
+/* First scene starts in darkness until the first approved visual. */
+#storyVN .vn-stage:empty {background:#0b1216}

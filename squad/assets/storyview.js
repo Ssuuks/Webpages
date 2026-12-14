@@ -13,7 +13,10 @@ const $ = (id) => document.getElementById(id);
 
 // P01 pilot visuals only. Occurrence, text, rewards and return routes remain
 // with chronicle/N01/A01. Use only the existing public-approved V0 portrait.
-const VN_PILOTS = { prologue: { background: 'camp', portraits: ['mungchi'] } };
+const VN_PILOTS = {
+  prologue: { background: 'camp', portraits: ['mungchi'], endLabel: '탭해서 출격' },
+  join_mungchi: { portraits: ['mungchi'] },
+};
 const VN_ART = {
   camp: './assets/town/story-camp.webp',
   mungchi: './art-concepts/br-character/mungchi-base-v02.webp',
@@ -44,7 +47,7 @@ export function createStoryView(ctx) {
   }
   function syncPilot() {
     const shell = $('storyVN');
-    if (!(shell instanceof HTMLElement) || !Object.hasOwn(VN_PILOTS, cur?.sc.id)) { closePilot(); return; }
+    if (typeof HTMLElement === 'undefined' || !(shell instanceof HTMLElement) || !Object.hasOwn(VN_PILOTS, cur?.sc.id)) { closePilot(); return; }
     if (vn) { vn.render(); return; }
     shell.hidden = false;
     root().classList.add('story-vn-active');
@@ -59,8 +62,8 @@ export function createStoryView(ctx) {
         const portrait = pilot.portraits.includes(line.who);
         return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay,
           title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
-          actionLabel: back && !replay ? '탭해서 마을로' : undefined,
-          frame: { who:line.who, text:line.text, visual:{ background:portrait ? undefined : pilot.background,
+          actionLabel: i === lines.length - 1 && !replay ? pilot.endLabel : undefined,
+          frame: { who:line.who, text:line.text, visual:{ background:portrait || line.who === 'cmd' || line.who === 'sfx' ? undefined : pilot.background,
             actors:portrait ? [{ who:line.who, slot:'center', art:line.who }] : [] } } };
       },
       send: cmd => {
@@ -132,7 +135,7 @@ export function createStoryView(ctx) {
     $('storyWho').textContent = w.name || '';
     $('storyWho').style.color = w.color || '';
     const noisy = cur.noise && ln.who !== 'sfx';
-    setText(noisy ? scramble(ln.text) : ln.text, noisy || ($('storyVN') instanceof HTMLElement && Object.hasOwn(VN_PILOTS, sc.id)));
+    setText(noisy ? scramble(ln.text) : ln.text, noisy || (Object.hasOwn(VN_PILOTS, sc.id) && typeof HTMLElement !== 'undefined' && $('storyVN') instanceof HTMLElement));
     const dots = $('storyDots');
     dots.textContent = lines.length <= 14 ? lines.map((_, k) => (k === i ? '●' : '○')).join('') : `${i + 1} / ${lines.length}`;
     $('storyNext').textContent = i >= lines.length - 1 ? (back && !cur.replay ? '탭해서 마을로' : '탭해서 닫아요') : '탭해서 넘겨요 ▶';

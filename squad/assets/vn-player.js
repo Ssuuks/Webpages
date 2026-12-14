@@ -99,7 +99,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, lowMotion = ()
     next.hidden=!a || !!(choices.length && !answered);
     next.disabled=pending;
     next.textContent=a?.actionLabel??(frame?'탭해서 계속':'닫기');
-    next.setAttribute('aria-label',a?.actionLabel?'마을로':frame?'다음':'닫기');
+    next.setAttribute('aria-label',a?.actionLabel??(frame?'다음':'닫기'));
     $('[data-vn=exit]').hidden=!onExit;
     skip.hidden=!a || a.replay;
     skip.disabled=pending;

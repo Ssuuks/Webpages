@@ -134,14 +134,16 @@ test('stale token from a raced writer is rejected and the tab becomes read-only'
 
 test('owner events are projected into N03 in the same commit as the settlement',async()=>{
   const app=await boot();
-  ok(await earn(app,'r4a'));
-  const r=ok(await earn(app,'r4b',{L:2}));          // L2 first clear: mungchi joins (M02 join-progress)
+  const r=ok(await earn(app,'r4a',{L:1}));     // Approved P01: Mungchi joins on the first L1 clear.
   const kinds=r.events.map(x=>x.owner+':'+x.event.type);
   assert.ok(kinds.includes('M01:RunEnded'));assert.ok(kinds.includes('M02:MemberAcquired'));
+  assert.equal(r.events.filter(x=>x.owner==='M02'&&x.event.type==='MemberAcquired'&&x.event.id==='mate:mungchi').length,1);
   assert.ok(app.game().roster.members['mate:mungchi']);
   assert.ok(app.game().notice.acquisitions.length>=1);
-  assert.equal(app.game().notice.results.at(-1).runId,'r4b');
+  assert.equal(app.game().notice.results.at(-1).runId,'r4a');
   assert.ok(app.view().deck.lead||app.view().heroes.sel!==undefined);
+  const next=ok(await earn(app,'r4b',{L:2}));
+  assert.ok(!next.events.some(x=>x.owner==='M02'&&x.event.type==='MemberAcquired'&&x.event.id==='mate:mungchi'));
   assert.equal((await app.dispatch({type:'campaign.ending',cycle:1})).code,'LOCKED');
 });
 

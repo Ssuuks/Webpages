@@ -27,7 +27,7 @@ export function dueScenes(d, where) {
     if (isSeen(d, sc.id)) continue;
     const w = sc.when;
     let hit = false;
-    if (where.kind === 'first') hit = w.unlock === 'first';
+    if (where.kind === 'first') hit = w.unlock === 'first' && firstSortie(d);
     else if (where.kind === 'card') hit = !!w.L && !w.clear && w.cycle === where.cycle && w.L === where.L;
     else if (where.kind === 'ending') hit = !!w.ending && w.cycle === where.cycle;
     else if (where.kind === 'after') hit = (!!w.join || !!w.clear || !!w.guard) && sceneReached(d, w);
@@ -37,12 +37,13 @@ export function dueScenes(d, where) {
 }
 
 /* ---------- 첫 출격(PLAN.md 3.6a · STORY.md 2절) ----------
-   새 진행은 메뉴나 대화 없이 L1로 바로 들어간다. '새 진행' = 한 번도 출격하지 않았고(plays 0) 깬 레벨 · 별 · 지난 회차 · 본 프롤로그가 없다.
+   새 진행 = 한 번도 출격하지 않았고(plays 0) 깬 레벨 · 별 · 지난 회차가 없다. 출격 전 프롤로그를 봐도 출격 자격은 유지된다.
    한 번이라도 출격했으면(진 판 · 판 중 저장 포함) 아니다 — 판 중 이어 하기와 마을이 먼저. main.start가 부른다 */
 export function firstSortie(d) {
   if (!d || (d.plays | 0) > 0 || (d.maxL | 0) > 1 || totalStars(d) > 0 || endedCycles(d) > 0) return false;
   if (d.cyc && Object.keys(d.cyc).some((c) => +c > 1)) return false;
-  return !isSeen(d, 'prologue');
+  // Showing or skipping the opening does not spend the first sortie.
+  return true;
 }
 /* 첫 출격을 시작할 때: 옛 저장에게만 하던 한 번 안내(마을과 이야기가 생겼다 · 끝이 생겼다 — main.showStoryNote · showEndgameNote)는 새 진행에 맞지 않으니 본 것으로 */
 export function beginFirstSortie(d) {
@@ -52,7 +53,7 @@ export function beginFirstSortie(d) {
 /* 첫 승리 뒤: 프롤로그(회상)가 나올 차례 — 결과 화면을 나가면 그 장면을 보고 다음 판 대신 마을로 돌아간다(main.afterStory) */
 export function recallDue(d) {
   const sc = BY_ID.get('prologue');
-  return !!sc && !isSeen(d, sc.id) && sceneReached(d, sc.when);
+  return !!sc?.recall && !isSeen(d, sc.id) && sceneReached(d, sc.when);
 }
 
 /* 장면의 줄(녹음 조각이 들어간다) */
