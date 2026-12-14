@@ -3227,7 +3227,7 @@ function cycBoss(s) {
   return pool.length ? { pats: [{ k: pool[Math.floor(L / 5) % pool.length], up: 0 }], king: false } : none;
 }
 
-export function bossPatsAt(s, k) {
+export function bossPatsAt(s, k, existing = []) {
   const e = s.endless;
   if (!e || !e.bld) return [];
   const n = Math.max(1, Math.floor(k));
@@ -3243,7 +3243,7 @@ export function bossPatsAt(s, k) {
   }
   const k0 = kp(order[pos]) ? order[pos] : 'slam';
   const rg = mutLv(s, 'rage');   // 79절 분노한 보스: 패턴을 more개 더(체력 · 간격은 그대로)
-  if (rg) { const out = [{ k: k0, up: uk(k0, up) }]; for (let i = 1; i <= order.length && out.length < 1 + MUTATIONS.rage.more[rg - 1]; i++) { const k2 = order[(pos + i) % order.length]; if (k2 !== 'slam' && kp(k2) && !out.some((o) => o.k === k2)) out.push({ k: k2, up }); } return out; }
+  if (rg) { const out = [{ k: k0, up: uk(k0, up) }]; for (let i = 1; i <= order.length && out.length < 1 + MUTATIONS.rage.more[rg - 1]; i++) { const k2 = order[(pos + i) % order.length]; if (k2 !== 'slam' && kp(k2) && !existing.includes(k2) && !out.some((o) => o.k === k2)) out.push({ k: k2, up }); } return out; }
   return [{ k: k0, up: uk(k0, up) }];
 }
 
