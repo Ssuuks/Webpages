@@ -73,6 +73,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     p.phase==='won'&&oldBoss?{...oldBoss,hp:0,dead:true}:null;
   screen.newTelegraphs=p.telegraphs;
   screen.battleBodies=p.bodies;
+  screen.battleContactAreas=p.contactAreas??[];
   screen.battleRadius=p.squad.radius;
   screen.battlePhase=p.boss?.phase??null;
   // Town layout is the prefix; an appended run-only wall is never a town facility.

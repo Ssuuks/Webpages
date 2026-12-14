@@ -17,7 +17,8 @@ import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
 
-export const BATTLE_STATE_VERSION = 5;
+// Old active battle snapshots retain legacy field geometry; reject rather than mix rules mid-run.
+export const BATTLE_STATE_VERSION = 6;
 /** Follow-up rounds per tick after C3 (§5 R8, provisional). Remaining follow-ups go to deferred[]. */
 export const FOLLOW_MAX = 4;
 /** Event activations per tick (deferred at R6a + follow-up rounds; §6.13 budget, provisional). */
@@ -80,7 +81,7 @@ function admitEncounter(row, field, speed = false) {
   if (row.attack !== undefined) bounded(row.attack, 0, MAX_MAGNITUDE, field + '.attack');
   if (speed && row.speed !== undefined) bounded(row.speed, 0, MAX_RATE, field + '.speed');
 }
-// Only multi-circle bodies consume L2's shape budget. Foes (including wave/child
+// Explicit part lists consume L2's shape budget. Foes (including wave/child
 // spawns), companions, facilities and event/zone sources use a single radius.
 // Reserve the squad's maximum shape, regardless of starting troop count.
 const SQUAD_SHAPE_RESERVE = 3;
@@ -97,12 +98,12 @@ function stageShapes(s, content, propNext = 0, gateNext = 0) {
   const rows = [];
   for (const p of s.props.slice(propNext)) {
     const d = defOf(content, p.def, 'bprop');
-    const n = BF.fieldShape(d.halfX, d.halfZ).circles?.length ?? 0;
+    const n = BF.fieldAdmissionCost(d);
     if (n) rows.push({ z: p.z, n, prop: true });
   }
   for (const r of s.rows.slice(gateNext)) for (const c of r.cells) {
     if (!c.shot) continue;
-    const n = BF.gateShape(c).circles?.length ?? 0;
+    const n = BF.gateAdmissionCost(c);
     if (n) rows.push({ z: r.z, n, prop: false });
   }
   return rows.sort((a,b) => a.z-b.z);
@@ -136,12 +137,13 @@ function admitInitialShapes(s, content, field, z, advancing = false) {
   const n = stageShapes(s,content).filter(r=>r.z<=end+1e-8 && (r.prop || r.z>=z-s.window.back-1e-8)).reduce((a,r)=>a+r.n,0);
   checkShapeCount(n,field);
 }
-function admitArenaShapes(s, content, field, z, fd) {
+function admitArenaShapes(s, content, field, z, fd, boss) {
   // enterArena clears all current field bodies but retains dormant cursors.
   // No further z advance in arena; budget the pending bodies plus the
   // maximum boss phase geometry (including later shape changes).
   const n = stageShapes(s,content,fd.propNext,fd.gateNext).filter(r=>r.z<=z+s.window.ahead+1e-8 && (r.prop || r.z>=z-s.window.back-1e-8)).reduce((a,r)=>a+r.n,0);
-  checkShapeCount(n,field,SQUAD_SHAPE_RESERVE+BOSS_SHAPE_RESERVE);
+  const bossReserve=Math.max(BOSS_SHAPE_RESERVE,boss.bodyParts?.length??0,...boss.phases.map(p=>p.bodyParts?.length??0));
+  checkShapeCount(n,field,SQUAD_SHAPE_RESERVE+bossReserve);
 }
 
 /** StageSpec (config.stage and beginSegment{stage}): sorted rows/foes/props, gate cells, window, speed, arenaZ. */
@@ -609,7 +611,7 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z))) cues.push(k);
     for (const f of BE.drainers(ctx)) BF.drainNear(ctx, f.x, f.z, f.reach, f.frac);
     const bossContact = BE.bossUpdate(ctx);
-    const contacts = [...BE.detectContacts(ctx, R), ...BF.detectContacts(ctx, R), ...(bossContact ? [bossContact] : [])];
+    const contacts = [...BE.detectContacts(ctx), ...BF.detectContacts(ctx), ...(bossContact ? [bossContact] : [])];
     // R5 domain timers and periodic recovery (§7.1: pool -> N, never after a wipe), then queues only (role slots,
     // targets); no resource spent.
     tickMods();
@@ -620,9 +622,15 @@ function runtime(cfg, content, st0, l20, ports) {
     runDeferredNow();
     const contactEvents = [];
     for (const k of contacts) {
-      const r = S.l2.activate(k.src, k.ability, { targetId: st.forces.body.l2 });
+      // Only body contacts use overlap admission; zones/boss clash keep their authored rules.
+      const r = k.owner==='foe'||k.owner==='prop'
+        ? S.l2.activateContact(k.src,k.ability,st.forces.body.l2)
+        : S.l2.activate(k.src,k.ability,{targetId:st.forces.body.l2});
       cues.push({ kind: 'contact', owner: k.owner, ok: r.ok, reason: r.reason });
-      if (r.ok && k.payloads?.length) contactEvents.push(...k.payloads);
+      if(r.ok){
+        k.accept?.(); // accepted hit (even if guarded/evaded), never a rejected activation
+        if(k.payloads?.length)contactEvents.push(...k.payloads);
+      }
     }
     // C1: distribute bites with their live source coordinates; then consume without kill credit before
     // collateral events, which are still drained in this barrier. Separate death payloads cannot double-fire.
@@ -803,8 +811,8 @@ function runtime(cfg, content, st0, l20, ports) {
           admitInitialShapes(stage,content,'beginSegment.stage',sq.z,true);
           windowCheck(stage);
         } else {
-          defOf(content, cmd.boss, 'bboss'); admitEncounter(cmd, 'enterArena', true);
-          admitArenaShapes(ctx.stage,content,'enterArena.stage',sq.z,st.field);
+          const boss=defOf(content, cmd.boss, 'bboss'); admitEncounter(cmd, 'enterArena', true);
+          admitArenaShapes(ctx.stage,content,'enterArena.stage',sq.z,st.field,boss);
         }
         st.clock.epoch++;
         dropDeferred();

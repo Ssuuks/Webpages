@@ -5,12 +5,12 @@
 // typed data (bfoeMove / bdeath / boss patterns); labels are opaque role tails.
 import { DT } from '../kernel/contracts.js';
 import { rand } from '../kernel/rng.js';
-import { hitHalf, SQUAD_DEPTH, touches, EDGE, radiusWithCap } from './geometry.js';
+import { SQUAD_DEPTH, EDGE, radiusWithCap } from './geometry.js';
 import { rowCircles } from './l2/geometry.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
 
 export function createFoes() { return { next: 0, active: [], boss: null }; }
-const shapeOfBody = (hx, hz, k) => { const c = rowCircles(hx, hz, k); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
+const shapeOfBody = (hx, hz, k, parts) => { if(parts)return {shapes:parts}; const c = rowCircles(hx, hz, k); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
 const clampX = x => Math.max(-EDGE, Math.min(EDGE, x));
 /** Composed foe.move modifier (multiplies; one reader: BE R4). */
 const moveMul = ctx => finiteProduct(ctx.at('foe.move').map(c => c.v), 10);
@@ -122,18 +122,16 @@ export function moveFoes(ctx, windAt = () => 0) {
   }
   return out;
 }
-/** R4: body contact with the squad's legacy rectangle (±hitHalf(R), ±0.55R) vs the foe footprint; one bite each. */
-export function detectContacts(ctx, R) {
-  const sq = ctx.st.squad, hx = hitHalf(R), hz = SQUAD_DEPTH * R, out = [];
+/** R4: same L2 body geometry; strict contact and squad's existing CONTACT_GRACE, one bite each. */
+export function detectContacts(ctx) {
+  const bodyId=ctx.st.forces.body.l2, out = [];
   for (const f of ctx.st.foes.active) {
     if (f.bit) continue;
-    const e = ctx.l2.body(f.l2);
-    if (!e || !e.alive) continue;
-    if (touches(e.x - sq.x, e.z - sq.z, hx, hz, e.r, e.r)) {
-      f.bit = true;
+    if (ctx.l2.bodiesContact(f.l2,bodyId)) {
+      const e = ctx.l2.body(f.l2);
       const d = ctx.def(f.def), role = 'foe:' + d.label;
       const payloads = (d.contact.events ?? []).map(p => ({ kind: 'event', epoch: ctx.st.clock.epoch, x: e.x, z: e.z, role, def: f.def, creditRole: role, ...p }));
-      out.push({ src: f.l2, ability: d.contact.ability, owner: 'foe', id: f.id, payloads });
+      out.push({ src: f.l2, ability: d.contact.ability, owner: 'foe', id: f.id, payloads, accept:()=>{f.bit=true;} });
     }
   }
   return out;
@@ -168,7 +166,7 @@ const bossReach = (ctx, d, b) => ctx.st.squad.z + SQUAD_DEPTH * radiusWithCap(ct
 const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx, d, b) + 1e-9;
 export function enterArena(ctx, def, x, z, instance = {}) {
   const d = ctx.def(def);
-  const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: instance.hp ?? d.hp, maxHp: instance.hp ?? d.hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4),
+  const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: instance.hp ?? d.hp, maxHp: instance.hp ?? d.hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4, d.bodyParts),
     attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: instance.speed ?? d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
     abilities: d.slots.map(s => ({ ability: s.ability, auto: s.auto })), reactions: [] });
   const id = ctx.newId();
@@ -245,7 +243,7 @@ export function bossUpdate(ctx) {
     admitSwap(a => roleOf.get(a), current, next);
     ctx.l2.setAbilities(b.l2, { abilities: next, reactions: [] }); // S2
     ctx.l2.setDefense(b.l2, ph.defense); // S8
-    ctx.l2.setShape(b.l2, shapeOfBody(d.halfX, ph.depth, 4)); // S1
+    ctx.l2.setShape(b.l2, shapeOfBody(d.halfX, ph.depth, 4, ph.bodyParts)); // S1
     b.slots = Object.fromEntries(ph.slots.map(s => [s.role, s.ability]));
     // A telegraph shows the judgement shape of the ability captured at its start (§6.10): one whose ability the phase
     // removed is cancelled; the others keep their point and resolve. A repeat whose role lost its slot stops.
