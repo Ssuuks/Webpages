@@ -4679,7 +4679,7 @@ export function createRenderer(cvs) {
     if (ov || typeof document === 'undefined' || !cvs.parentNode) return ov;
     ov = document.createElement('canvas');
     ov.setAttribute('aria-hidden', 'true');
-    ov.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:1;display:none;';
+    ov.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:13;display:none;';
     cvs.parentNode.insertBefore(ov, cvs.nextSibling);
     octx = ov.getContext('2d');
     sizeOverlay();
@@ -5287,6 +5287,7 @@ export function createRenderer(cvs) {
   const api = {
     view, screen, resize, draw, events, reset, setRaidGate, setQuality, setShake, setPreview, setFrozen, setCard, setBossBand, setHudTarget, setHitbox,
     get hitbox() { return hitboxOn; },
+    get bossIntroActive() { return bossCut !== null; },
     portrait, petFace, icon, ready, prepBiome, prepBoss, burst: burstCompat, float: floatCompat,
     get info() {
       return {
