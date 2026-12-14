@@ -2,7 +2,7 @@
 // No DOM, Wallet, legacy tick or storage dependency. The app owns settlement and save publication.
 import {createBattle, restoreBattle} from './runtime.js';
 import {campaignBossPatterns} from '../mode/campaign.js';
-import {dps} from '../core.js';
+import {referenceDps as dps} from '../catalog/combat-tuning.js';
 import {BOSS_PAT} from '../roster.js';
 import {bossDefinition,validateBossReference} from './foes.js';
 import {questFactsFromBattle} from './campaign-quest-facts.js';
