@@ -427,3 +427,49 @@ test('B2 post-377 F25-02: actual lab trap modifier reduces all four hazard losse
    assert.deepEqual(b.checkpoint(),c.checkpoint());
  }
 });
+
+test('B1-R F17-08: all nine selectable leaders gain actual basic damage through M02 to G02/BR',async()=>{
+ const content=await createProductBattleContent();
+ const f=rosterFacts({maxLevel:61,endedCycles:2,cycle2MaxLevel:61,stars:360,perfectCycle:true});
+ const base=structuredClone(ok(reduceRoster(catalog,createRoster(),f,{type:'join-progress',autoLead:true},port(rich()))).roster);
+ const actual=[];
+ for(const id of Object.keys(base.members)){
+   const launch=res=>{
+     const s=structuredClone(base);
+     s.deck={lead:id,support:[]};Object.assign(s.members[id],{level:5,star:5,resonance:res});
+     const screen=newEndless(endlessOptionsFromRoster(projectLoadout(catalog,s,f,{mode:'endless'}),{seed:151,unl:3,start:200}));
+     screen.hero.charge=0;screen.speed=0;screen.arenaZ=120;
+     for(const key of ['rows','foes','props','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds'])screen[key]=[];
+     screen.foes=[{id:880,kind:'grunt',x:0,z:2.8,hp:100000,spd:0}];
+     return makeEndlessProduct({content,screen,runId:'s9-res-all-'+id});
+   };
+   const a=launch(0),b=launch(5);
+   for(let i=0;i<240;i++){a.step({tx:0});b.step({tx:0});}
+   const damage=p=>Object.entries(p.checkpoint().battle.stats.damage).filter(([k])=>k.startsWith('hero:')).flatMap(([,v])=>Object.values(v)).reduce((x,y)=>x+y,0);
+   const lo=damage(a),hi=damage(b);
+   assert.ok(lo>0&&hi>lo,id+': '+lo+' -> '+hi);
+   assert.equal(a.view().hero.uses,0);assert.equal(b.view().hero.uses,0);
+   const resumed=makeEndlessProduct({content,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+   for(let i=0;i<60;i++){b.step({tx:0});resumed.step({tx:0});}
+   assert.deepEqual(b.checkpoint(),resumed.checkpoint());
+   actual.push([id,lo,hi]);
+ }
+ assert.equal(actual.length,9);
+ console.log('F17-08 actual leader damage',JSON.stringify(actual));
+});
+test('B1-R F17-08 CHARACTERIZATION: two registered BR leaders are absent from M02 and legacy G02 admission',async()=>{
+ const content=await createProductBattleContent();
+ const f=rosterFacts({maxLevel:61,endedCycles:2,cycle2MaxLevel:61,stars:360,perfectCycle:true});
+ const base=ok(reduceRoster(catalog,createRoster(),f,{type:'join-progress',autoLead:true},port(rich()))).roster;
+ for(const id of ['eutteum','click']){
+   assert.ok(content.battle.get('bhero:'+id),'registered battle leader');
+   assert.equal(catalog.get('mate:'+id),undefined);
+   assert.ok(!Object.hasOwn(base.members,'mate:'+id));
+   const s=newEndless({seed:151,unl:3,start:200,build:2,hero:{id,lv:5},pets:[{id,lv:10}],res:{[id]:5}});
+   assert.equal(s.hero,null);assert.equal(s.pet,undefined);
+   const p=makeEndlessProduct({content,screen:s,runId:'s9-roster-missing-'+id});
+   assert.equal(p.view().hero,null);
+   assert.deepEqual(p.checkpoint().battle.config.loadout.supports,[]);
+ }
+ console.log('F17-08 roster missing registered eutteum and click',Object.keys(base.members));
+});
