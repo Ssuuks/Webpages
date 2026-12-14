@@ -15,7 +15,7 @@ import {
   prog, endedCycles, maxCycle, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, chapterUnlocks, slotFloor, ammoOpenOf, ammoChapter, chapterEnds,
 } from './store.js';
 import { loadRaidOutbox as loadRaidSettlement, stageRaidOutbox, clearRaidOutbox as clearRaidSettlement } from './save.js';   // 방어전 종료 사실 보관함(정본 아님 · 재시도용)
-import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES } from './app/product.js';
+import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES, usableSavedRun } from './app/product.js';
 import { encodeBackupCode, decodeBackupCode, peekBackup, BackupCodeError } from './app/backup.js';
 import { legacyView } from './app/game.js';
 import { sceneNow } from './app/commands.js';
@@ -27,6 +27,7 @@ import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {makeEndlessProduct} from './battle/endless-product.js';
+import {ENDLESS_SESSION_VERSION} from './battle/endless-session.js';
 import { paintedPortrait } from './settlementart.js';
 import { upgState, heroLimitOf, rescueOf, rescueTarget, migrantsOf, townPop, townStageInfo, townDots, anyDot, RESCUE } from './town.js';
 import { createTownView, rescueLine } from './townview.js';
@@ -563,8 +564,7 @@ const savedRestartCounts=r=>r.v===2?(r.state?.battle?.field?.row??0)>0:restartCo
 const runSource = (r = run) => (r && r.mode === 'endless' ? 'endless' : 'campaign');
 const rngOf = (state) => state?.battle?.rng ?? null;
 function usableRun(a) {
-  const r = a && a.kind === 'battle' ? a.payload : null;
-  return r && r.id === a.runId && r.sim === SIM && (r.mode === 'endless' ? r.v === 3 && a.source === 'endless' : r.v === 2 && a.source === 'campaign') ? r : null;
+  return usableSavedRun(a,{sim:SIM,endlessVersion:ENDLESS_SESSION_VERSION});
 }
 function pendingRun() {
   return usableRun(app.active());
@@ -573,8 +573,14 @@ function pendingRun() {
 async function discardUnusable() {
   const a = app.active();
   if (!a || a.kind !== 'battle' || usableRun(a)) return null;
+  const oldEndless = a.source==='endless' && a.payload?.mode==='endless' &&
+    a.payload.state?.v!==ENDLESS_SESSION_VERSION;
   const r = await act({ type: 'run.discard', runId: a.runId, source: a.source });
-  return r.ok ? a : null;
+  if (!r.ok) return null;
+  toast(oldEndless
+    ? '원정 전투 규칙이 바뀌어 하던 판은 다시 시작해요. 영구 성장·보유 재화는 그대로예요.'
+    : '게임이 바뀌어서 하던 판은 처음부터 다시 해요', 5000);
+  return a;
 }
 
 function renderTitle() {
@@ -3385,7 +3391,7 @@ async function resumeOwned() {
   if(modalOpen())return;
   if(app.active()?.kind==='pending-settlement'){showPendingSettlement();return;}
   const r = pendingRun();
-  if (!r) { if(await discardUnusable())toast('게임이 바뀌어서 하던 판은 처음부터 다시 해요', 3000); renderTitle(); return; }
+  if (!r) { await discardUnusable(); renderTitle(); return; }
   const endless = r.mode === 'endless';
   const level = endless ? null : prepareLevel(r.L, r.cycle || 1);
   let st;
@@ -4693,7 +4699,7 @@ function start() {
   const ready = app.status === 'ready' && !app.readOnly;
   // 규칙(SIM)이 바뀌기 전에 저장한 판은 이어 할 수 없다 — 조용히 사라지지 않게 알린다(진 판으로 세지 않는다)
   const stale = ready ? app.active() : null;
-  if (stale && stale.kind === 'battle' && !usableRun(stale)) discardUnusable().then((a) => { if (a) toast(`게임이 업데이트돼서 하던 판(레벨 ${a.payload?.L ?? '?'})은 처음부터 다시 해요`, 3600); renderTitle(); });
+  if (stale && stale.kind === 'battle' && !usableRun(stale)) discardUnusable().then(() => { renderTitle(); });
   // 보관된 방어전 결과 · 정산 대기는 goTitle이 먼저 알린다
   // 첫 출격(PLAN.md 3.6a): 새 진행은 메뉴 · 대화 없이 L1로 바로(첫 입력까지 느린 진행) — 손상 · 읽기 전용 · 하던 판이 있으면 마을부터
   const autoFirst = ready && !app.active() && !app.game().app.sceneSession && !app.game().app.sceneRoute && !pendingRaidResult() && firstSortie(data);   // 보던 장면이 남아 있으면 마을에서 그 장면부터
