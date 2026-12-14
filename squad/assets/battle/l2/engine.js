@@ -1056,6 +1056,8 @@ function runtime(catalog, plans, state) {
       retireLedgers();
     },
     drainEvents() { const out = events; events = []; return out; },
+    /** Read the actual synchronous hit outcome without consuming the C3 event stream. */
+    hasPendingHit(act, targetId) { return events.some(e=>e.type==='hit'&&e.act===act&&e.tgt===targetId); },
     // ----- read-only queries (detached copies) -----
     get tick() { return state.tick; },
     get time() { return state.t; },
