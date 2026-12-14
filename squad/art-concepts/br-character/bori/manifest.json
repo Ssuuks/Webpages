@@ -125,7 +125,12 @@
     },
     "review": {
       "scope": "사용자 확인용으로 제시한 기본 2종의 원본 GIF 등록 실험. 제품 납품·재생 성능·변환 방식은 미검증/미승인.",
-      "provenance": "Gemini 다운로드 원본, 재인코딩·편집 없음. 생성 마크 및 원본 메타데이터 그대로 보존. 내장 서명 진위는 별도 검증하지 않음."
+      "provenance": "Gemini 다운로드 원본, 재인코딩·편집 없음. 생성 마크 및 원본 메타데이터 그대로 보존. 내장 서명 진위는 별도 검증하지 않음.",
+      "latestFramingCheck": {
+        "date": "2026-12-14",
+        "result": "HOLD_FOR_KNEE_SAFE_CROP",
+        "note": "새 원본을 생성했으나 무릎 이하 여백이 충분하지 않아 별도 후보로만 전달. 기존 두 업로드는 그대로 유지."
+      }
     },
     "images": [
       {
@@ -147,7 +152,24 @@
         "sha256": "f3821e003d895cd7fd42fcbe3898537a7c4364a0e9f1d11123f225fb7bf9a0a9",
         "bytes": 2455368,
         "gitBlobSha": "e8128f60db38afe5a2ba0264826674f9bdb9ed01",
-        "review": "단색 녹색 배경이 있는 전신 수첩 모션. 투명 파생 제작용이며 현재 GIF는 알파 아님. 반복 경계에서 첫·끝 표정이 조금 다름."
+        "review": "단색 녹색 배경이 있는 전신 수첩 모션. 투명 파생 제작용이며 현재 GIF는 알파 아님. 반복 경계에서 첫·끝 표정이 조금 다름.",
+        "observedMotion": "한 손을 가방끈에서 수첩 쪽으로 옮겨 수첩을 살핀 뒤 시선과 표정이 바뀐다. 전신이 움직이는 이동 모션은 아님.",
+        "framing": {
+          "kind": "full-body",
+          "feetVisible": true,
+          "camera": "고정",
+          "background": "불투명 단색 녹색"
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "NO",
+          "backgroundRemoval": "투명 파생은 별도 아트 검수 후. 오른쪽 아래 별은 인물과 떨어져 있음."
+        },
+        "verification": {
+          "readability": "전신, 의료 가방, 수첩 식별 가능",
+          "loop": "첫·끝 표정과 손 위치가 미세하게 다름",
+          "production": "NOT_TESTED"
+        }
       },
       {
         "referenceOnly": true,
@@ -168,8 +190,64 @@
         "sha256": "f588d0968f3a96dfb95cb0e2a862dd5a2201c6353bc5ef928a86b9e243cb196f",
         "bytes": 4125236,
         "gitBlobSha": "abb1732356f32b2d756b9815822f73fcf413dab8",
-        "review": "의무실 배경과 허벅지 위 구도. 수첩을 펼치는 손동작과 표정, 캐릭터 소품 확인. 마지막 열린 수첩과 첫 프레임 사이 점프는 시안 단계에서 수용."
+        "review": "의무실 배경과 허벅지 위 구도. 수첩을 펼치는 손동작과 표정, 캐릭터 소품 확인. 마지막 열린 수첩과 첫 프레임 사이 점프는 시안 단계에서 수용.",
+        "observedMotion": "두 손으로 수첩을 열고 손가락으로 페이지를 짚은 뒤 시선을 든다. 수첩을 닫기 전에 첫 프레임으로 돌아간다.",
+        "framing": {
+          "kind": "background-included upper-body vignette",
+          "camera": "고정",
+          "visible": "머리·양손·수첩·의료 가방·허벅지 상부",
+          "background": "창 빛과 붕대 선반이 있는 목조 의무실, 배경 일체형"
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "HOLD",
+          "recommendedCropRectPx": null,
+          "reason": "원본 구도에 무릎이 안 보여, 하단 절단 뒤에도 무릎쯤까지 남는다는 요구를 충족하지 못함. 범용 고정 자르기 금지."
+        },
+        "verification": {
+          "readability": "얼굴·수첩·손동작·의무실 구분 가능",
+          "loop": "끝에 수첩이 열려 있어 경계에서 점프",
+          "production": "NOT_TESTED"
+        }
       }
-    ]
+    ],
+    "developerHandoff": {
+      "version": 1,
+      "readFirst": "개발 에이전트는 이 manifest의 role·observedMotion·framing·postProcess·verification을 먼저 읽는다. 원본 GIF/Base64·전체 프레임을 모델 컨텍스트에 적재하거나 동작과 구도를 재추론하지 않는다. 형식·해시·프레임은 도구로 확인하고 새 시각 판정은 아트 담당에게 요청한다.",
+      "productionStatus": "REFERENCE_ONLY / U02 기술 승인 전 제품 배치·자동 변환·binding 금지",
+      "framingPolicy": {
+        "keyedFullBody": "머리부터 발끝까지 보존. 배경 제거 작업과 함께 하단 모서리 마크를 검토하되 원본을 덮어쓰거나 하단 전체를 crop하지 않는다.",
+        "backgroundVignette": "상체 중심, 원본에 무릎 아래 여유를 두어 후처리 crop 뒤에도 무릎 부근까지 남는 구도 목표. crop은 고정 좌표로 전 프레임 검수 후 승인. 목표는 제품 확정 규격이나 현재 후보의 합격 판정이 아니다."
+      },
+      "technicalVerification": {
+        "measured": {
+          "format": "GIF",
+          "dimensionsPx": [
+            360,
+            640
+          ],
+          "aspectRatio": "9:16",
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": "프레임 전체 불투명"
+        },
+        "visualSampleFramesZeroBased": [
+          0,
+          6,
+          12,
+          18,
+          24,
+          29
+        ],
+        "notTested": [
+          "게임 내 디코딩·모바일 성능",
+          "최종 제품 crop·anchor",
+          "투명 변환 및 가장자리 품질",
+          "내장 출처 서명 검증"
+        ]
+      }
+    }
   }
 }
