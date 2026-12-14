@@ -330,24 +330,43 @@ test('B2 F25-02: research launch effects, first offer and real BR crate gain wit
  assert.equal(a.view().n,220);assert.equal(b.view().n,224);
  assert.deepEqual(c.checkpoint(),b.checkpoint());
 });
-test('B2 F17-08 characterization: permanent resonance reaches G02 but not the BR loadout (known gap; not feature acceptance)',async()=>{
+test('B1-R F17-08: endless permanent resonance changes actual hero damage and support recovery, with JSON resume',async()=>{
  const content=await createProductBattleContent();
  const f=rosterFacts({maxLevel:61,endedCycles:2,cycle2MaxLevel:61,stars:180});
  const w=rich(),s=structuredClone(ok(reduceRoster(catalog,createRoster(),f,{type:'join-progress',autoLead:true},port(w))).roster);
  s.deck.support=['mate:bori'];s.members['mate:mungchi'].star=5;s.members['mate:bori'].star=5;
  s.members['mate:mungchi'].level=5;
- const boosted=structuredClone(s);boosted.members['mate:mungchi'].resonance=5;boosted.members['mate:bori'].resonance=5;
- const launch=state=>{
+ const launch=(lead,sup)=>{
+   const state=structuredClone(s);state.members['mate:mungchi'].resonance=lead;state.members['mate:bori'].resonance=sup;
    const loadout=projectLoadout(catalog,state,f,{mode:'endless'});
    const screen=newEndless(endlessOptionsFromRoster(loadout,{seed:151,unl:3,start:200}));
-   screen.hero.charge=1;
+   screen.hero.charge=1;screen.speed=0;screen.arenaZ=120;
+   for(const key of ['rows','foes','props','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds'])screen[key]=[];
+   screen.foes=[{id:880,kind:'grunt',x:0,z:3,hp:100000,spd:0}];
+   screen.flames=[{road:true,x:0,z:1,w:4,len:6}];
    return makeEndlessProduct({content,screen,runId:'b2-resonance-compare'});
  };
- const a=launch(s),b=launch(boosted);
+ const a=launch(0,0),h=launch(5,0),u=launch(0,5),b=launch(5,5);
  assert.deepEqual(b.checkpoint().mode.coinSupport.resonance,{mungchi:5,bori:5});
- assert.deepEqual(a.checkpoint().battle,b.checkpoint().battle);
- for(let i=0;i<240;i++){a.step({tx:0,skill:i===0});b.step({tx:0,skill:i===0});}
- assert.deepEqual(a.checkpoint().battle,b.checkpoint().battle);
+ assert.deepEqual(b.checkpoint().battle.config.loadout.kitResonance,{
+   'bhero:mungchi':{factor:1.5,reductionCap:0.9},'bsupport:bori':{factor:1.5}});
+ assert.equal(a.checkpoint().battle.config.loadout.kitResonance,undefined);
+ assert.ok(Math.abs(h.checkpoint().battle.forces.hero.atk/a.checkpoint().battle.forces.hero.atk-1.5)<1e-9);
+ for(let i=0;i<240;i++)for(const p of [a,h,u,b])p.step({tx:0,skill:i===0});
+ const resumed=makeEndlessProduct({content,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+ const damage=p=>Object.values(p.checkpoint().battle.stats.damage['hero:뭉치']??{}).reduce((x,y)=>x+y,0);
+ assert.ok(damage(a)>0,'hero actual damage');
+ assert.ok(damage(h)>damage(a),'hero resonance damage: '+damage(a)+' -> '+damage(h));
+ assert.equal(a.view().hero.uses,1);assert.equal(h.view().hero.uses,1);
+ for(let i=240;i<600;i++)for(const p of [a,h,u,b,resumed])p.step({tx:0});
+ assert.ok(a.view().losses.fire>0,'actual recoverable hazard loss');
+ assert.ok(a.view().ledger.healed>0);
+ assert.ok(u.view().ledger.healed>a.view().ledger.healed,'support recovery: '+a.view().ledger.healed+' -> '+u.view().ledger.healed);
+ assert.equal(u.view().ledger.lost,a.view().ledger.lost);
+ assert.deepEqual(b.checkpoint(),resumed.checkpoint());
+ const bad=structuredClone(b.checkpoint());delete bad.battle.config.loadout.kitResonance;
+ assert.throws(()=>makeEndlessProduct({content,checkpoint:bad}));
+ console.log('F17-08 actual hero damage',damage(a),damage(h),'support healed',a.view().ledger.healed,u.view().ledger.healed);
 });
 test('B2 F37-03: real guidance policies and observed/estimated boundaries',()=>{
  const level=prepareLevel(30),data={maxL:30,upg:{start:0,fire:0}};
