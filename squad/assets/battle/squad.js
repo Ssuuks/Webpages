@@ -33,13 +33,14 @@ export function createSquad(def, x = 0, z = 0) {
 /** Release brake (m/s²) for the keyboard hold: the pre-AR product's value (B01 moveLateral). */
 export const STOP = 100;
 /** R2 movement: input {dir:-1|0|1, tx?:number}. Forward speed `fwd` (0 in arena). Returns nothing; owns x/vx/z.
- *  tx (finger/mouse drag): the squad is placed at tx this tick (1:1 follow, no speed limit; the caller sends the
- *  current x plus the drag delta). Direct placement has no stored momentum. dir (keyboard hold): accelerate to fixed VMAX (TURN when reversing), brake
- *  with STOP on release. */
+ *  tx (finger/mouse drag): follow a retained target with the original B01 gain (12/s) and 16m/s cap.
+ *  dir (keyboard hold): accelerate to fixed VMAX (TURN when reversing), brake with STOP on release. */
 export function moveSquad(sq, input, fwd) {
   if (input && Number.isFinite(input.tx)) {
-    const x = Math.max(-EDGE, Math.min(EDGE, input.tx));
-    sq.vx = 0; sq.x = x; sq.z += fwd * DT;
+    const tx = Math.max(-EDGE, Math.min(EDGE, input.tx));
+    sq.vx = Math.max(-16, Math.min(16, (tx - sq.x) * 12));
+    sq.x = Math.max(-EDGE, Math.min(EDGE, sq.x + sq.vx * DT));
+    sq.z += fwd * DT;
     return;
   }
   const want = input && (input.dir === 1 || input.dir === -1) ? input.dir : 0;
