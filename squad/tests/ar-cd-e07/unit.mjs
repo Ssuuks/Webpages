@@ -113,7 +113,13 @@ test('E07 B4: actual fixed-front and repair plans execute in BR, keeping permane
   assert.equal(b.view().facilities.find(f=>f.def==='bfacility:mortar').state,'INACTIVE');
   assert.equal(b.view().facilities.find(f=>f.def==='bfacility:barricade').durMax,28);
   assert.equal(b.view().foes.length,0);
-  tick(b,140);
+  let emptyBodyFire=false;
+  for(let i=0;i<140&&!b.result();i++){
+    b.step({tx:0});
+    const v=b.view();
+    if(!v.foes.length&&v.projectiles.some(p=>p.source==='body'))emptyBodyFire=true;
+  }
+  assert.ok(emptyBodyFire,'fixed-front defense fires before the first wave');
   assert.equal(b.view().squad.z,0);
   assert.ok(b.view().foes.length>0);
   tick(b,70*60);
@@ -470,6 +476,14 @@ test('body weapon restoration: all three real campaign and endless launches, cra
     assert.deepEqual(JSON.parse(JSON.stringify(e.checkpoint())),JSON.parse(JSON.stringify(resumed.checkpoint())));
     assert.equal(e.checkpoint().battle.stats.rewards.length,1);
     assert.equal(e.screen.endless.bld.gt,weapon);
+    const emptyActs=new Set();
+    for(let i=0;i<60;i++){
+      e.step({tx:0});
+      const v=e.view();
+      assert.equal(v.foes.length,0);
+      for(const p of v.projectiles)if(p.source==='body')emptyActs.add(p.act);
+    }
+    assert.ok(emptyActs.size>=2,weapon+' endless empty road must keep firing');
   }
 });
 
@@ -507,6 +521,15 @@ test('body continuous fire: every product body profile shoots without targets; o
     for(let i=0;i<90;i++){step(b);step(r);}
     assert.deepEqual(b.checkpoint(),r.checkpoint());
     assert.ok(b.abort().ok);
-    const end=b.checkpoint();b.step({tx:0});assert.deepEqual(b.checkpoint(),end);
+    // Terminal animation time still advances; combat, including L2, must be frozen.
+    const end=b.checkpoint(), {clock:before,...frozen}=end.battle;
+    const settlement=b.settlementFacts();
+    for(let i=0;i<30;i++)b.step({tx:0});
+    const {clock:after,...later}=b.checkpoint().battle;
+    assert.equal(after.tick,before.tick+30);
+    assert.ok(after.endT>before.endT);
+    assert.deepEqual(later,frozen);
+    assert.deepEqual(b.settlementFacts(),settlement);
+    assert.deepEqual(b.cues(),[]);
   }
 });
