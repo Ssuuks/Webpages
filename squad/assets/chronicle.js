@@ -6,6 +6,8 @@ import { SCENES, TAPES, GRAVES, ROLL, LAST_LINE, CARD_LINES, BAND_ITEMS, UNLOCK_
 import { prog, chapterEnds, endedCycles, sceneReached, totalStars, cycLevels } from './store.js';
 import { MATES, BIOMES, bossNameOf, biomeOf, BOSS_PAT, MATE_IDS } from './roster.js';
 import { levelTag } from './core.js';
+import { firstRaidSafeReturn } from './guard.js';
+import { isAway } from './mates.js';
 import { worldOf, worldEnd, isWorldEnd, isWorldStart, C1_LEVELS } from './c1.js';
 
 const BY_ID = new Map(SCENES.map((s) => [s.id, s]));
@@ -22,6 +24,7 @@ export function markSeen(d, id) {
 /* ---------- 지금 나올 장면 ----------
    where: { kind: 'first' } 처음 실행 · { kind: 'card', cycle, L } 그 레벨 카드 앞 · { kind: 'after' } 결과 화면 뒤(합류 · 깬 직후 · 장 끝) · { kind: 'ending', cycle } 엔딩 앞.
    돌려주는 것: 장면 목록(SCENES의 차례) */
+export const chiefSceneDue = (d, where) => where?.safeVillage === true && isSeen(d, 'raid_form') && firstRaidSafeReturn(d);
 export function dueScenes(d, where) {
   const out = [];
   for (const sc of SCENES) {
@@ -33,7 +36,9 @@ export function dueScenes(d, where) {
       && (!w.beforeJoin || !d.mates?.[w.beforeJoin])
       && (!(w.beforeClear || w.beforeJoin) || !sceneReached(d, w));
     else if (where.kind === 'ending') hit = !!w.ending && w.cycle === where.cycle;
-    else if (where.kind === 'after') hit = (!!w.join || !!w.clear || !!w.guard) && sceneReached(d, w);
+    else if (where.kind === 'after') hit = w.firstDefenseSafe
+      ? chiefSceneDue(d, where)
+      : (!!w.join || !!w.clear || !!w.guard) && sceneReached(d, w);
     if (hit) out.push(sc);
   }
   return out;
@@ -67,7 +72,10 @@ export function settleDue(d) {
 /* 장면의 줄(녹음 조각이 들어간다) */
 export function linesOf(sc, d = null) {
   const out = [];
+  const present=id=>!!d?.mates?.[id]&&!isAway(d,id);
   for (const ln of sc.lines || []) {
+    if (d && (ln.onsite?.some(id=>!present(id)) || (ln.without && present(ln.without)))) continue;
+    if (!d && ln.without) continue;
     if (ln.tape) {
       const t = TAPES[ln.tape];
       out.push({ who: 'sfx', text: `— ${t.title} —`, head: true });

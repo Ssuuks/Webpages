@@ -971,7 +971,7 @@ function nextJoinNotice() {
   if(continueSceneRoute())return;
   // 이야기(단계 2): 처음 실행의 프롤로그 · 결과 화면 뒤에 못 본 장면(합류 · 새벽 · 장 끝)을 먼저 — 대장 합류 안내는 그 뒤에
   const again = () => { renderTitle(); setTimeout(nextJoinNotice, 300); };
-  if (story.playFirst(again) || story.playAfter(again)) return;
+  if (story.playFirst(again) || story.playAfter(again, true)) return;
   const id = newlyEarned()[0];
   if (!id) { if (!pendingEnding() && !showStoryNote() && !showBalanceNote() && !showEndgameNote() && !showTownNews()) maybeNudge(); return; }
   openJoin(id);

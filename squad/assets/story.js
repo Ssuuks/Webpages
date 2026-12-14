@@ -265,6 +265,15 @@ export const SCENES = [
     {"who":"mungchi","text":"이제 돌아오면 다 같이 쉬고 이야기도 할 수 있겠다!"},
   ] },
 
+  { id: 'br_p02_chief', grp: '1회차 2장 · 눈보라 기지', title: '처음 부르는 이름', when: { firstDefenseSafe: true }, lines: [
+    {"who":"narr","text":"주민들이 다음 밤 당번과 거처 문제를 물으러 할머니에게 모인다."},
+    {"who":"resident","text":"할머니, 오늘 밤에는 누가 보초를 서면 될까요?"},
+    {"who":"resident","text":"저희 집 옆에 빈자리가 있는데, 새로 온 사람들한테 내줘도 될까요?"},
+    {"who":"p01Elder","text":"아이고, 하나씩 좀 물어봐."},
+    {"who":"mungchi","text":"아하하! 할머니 완전히 촌장님이네!"},
+    {"who":"resident","text":"그러게요. 앞으로 촌장님이라고 부를까요?"},
+    {"who":"p01Elder","text":"참말로 사람 귀찮게들 하네. 그래, 장작부터 좀 가져와 봐."},
+  ] },
   { id: 'br_penguin_discover', grp: '1회차 2장 · 눈보라 기지', title: '통신실 밖의 발소리', when: { cycle: 1, L: levelAt(1, 15), beforeJoin: 'penguin' }, lines: [
     {"who":"narr","text":"텅 빈 통신 시설. 방울이 헤드셋을 쓰고 마이크 앞에 앉아 있다."},
     {"who":"penguin","text":"여기는 눈보라 기지입니다! 오늘도 눈이 많이 내리고 있어요."},
@@ -289,9 +298,21 @@ export const SCENES = [
     { who: 'nabi', text: '…너희가 그 시끄러운 부대? 기지가 너무 조용해서. 대답하는 사람이 있는 데로 왔어.' },
     { who: 'nabi', text: '혼자면 먹혀.' },
   ] },
-  { id: 'dawn1_2', grp: '1회차 2장 · 눈보라 기지', title: '새벽 — 빙수', when: { cycle: 1, L: 35, clear: true }, lines: [
-    { who: 'bingsu', text: '교대 왔어? …그럼 이제 녹아도 돼?' },
-    { who: 'narr', text: '레이더와 한 몸이 된 기지장이 새벽에도 자리를 떠나지 않고 함께 멈춘다.' },
+  { id: 'dawn1_2', grp: '1회차 2장 · 눈보라 기지', title: '새벽 — 빙수', when: { cycle: 1, L: levelAt(1, 20), clear: true }, lines: [
+    {"who":"narr","text":"금관이 부서지고 회전하던 레이더가 느려진다."},
+    {"who":"bingsu","text":"교대 왔어? …그럼 이제 녹아도 돼?"},
+    {"who":"mungchi","text":"교대? 무슨 소리야?"},
+    {"who":"narr","text":"빙수가 레이더 쪽을 한 번 돌아본다. 눈보라가 짙어지고 시야에서 사라진다. 월드 내내 돌던 경계등과 레이더가 멈추고 새벽이 밝는다."},
+    {"who":"narr","text":"방울이 날짜별 무전 기록을 넘긴다. 여러 날짜에는 기록이 빼곡하지만 한 구간만 비어 있다. 앞뒤 기록을 다시 대조하고 손가락으로 빈 부분을 짚는다.","onsite":["penguin"]},
+    {"who":"penguin","text":"여기만 이상해요. 앞뒤 날짜는 다 있는데…","onsite":["penguin"]},
+    {"who":"penguin","text":"대침식 무렵 것만 비어 있어요.","onsite":["penguin"]},
+    {"who":"narr","text":"나비가 방울의 어깨 너머 기록을 바라본다. 졸린 듯했던 눈이 조금 커진다.","onsite":["penguin","nabi"]},
+    {"who":"penguin","text":"언니, 혹시 뭔가 알아요?","onsite":["penguin","nabi"]},
+    {"who":"nabi","text":"……일단 챙겨. 나중에 보자.","onsite":["penguin","nabi"]},
+    {"who":"narr","text":"날짜별 무전 기록에 대침식 무렵의 한 구간만 비어 있다.","without":"penguin"},
+    {"who":"narr","text":"기지 지도에서 도시로 이어지는 길을 확인한다."},
+    {"who":"penguin","text":"도시 쪽에도 시설이 있네요! 거기도 사람이 있을까요?","onsite":["penguin"]},
+    {"who":"mungchi","text":"그럼 다음엔 저기로 간다!"},
   ] },
 
   { id: 'join_cat', grp: '1회차 3장 · 무너진 도시', title: '쪽지 합류 — 본사 사무실', when: { join: 'cat' }, lines: [

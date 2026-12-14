@@ -459,7 +459,7 @@ export function createStoryView(ctx) {
     isOpen, skip, openPast, openRoll, play, resume, playWhere, resetView,
     playFirst: (done) => playWhere({ kind: 'first' }, done),
     playCard: (cycle, L, done) => playWhere({ kind: 'card', cycle, L }, done),
-    playAfter: (done) => playWhere({ kind: 'after' }, done),
+    playAfter: (done, safeVillage = false) => playWhere({ kind: 'after', ...(safeVillage ? { safeVillage: true } : {}) }, done),
     playEnding: (cycle, done) => playWhere({ kind: 'ending', cycle }, done),
     cardLine,
     hasDue: (where) => dueScenes(D(), where).length > 0,

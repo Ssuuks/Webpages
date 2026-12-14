@@ -54,7 +54,9 @@ function policy(e,def,d,currentWhere,catalog){
   if(!def)return 'omit';
   if(def.legacy){
     if(e.where.kind==='card'&&currentWhere&&!sameWhere(e.where,currentWhere))return 'omit';
-    return C.isSeen(d,e.sceneId)?'omit':'ready';
+    if(C.isSeen(d,e.sceneId))return 'omit';
+    if(def.legacy.when.firstDefenseSafe&&!C.chiefSceneDue(d,e.where))return 'defer';
+    return 'ready';
   }
   if(def.stale){
     const stale=conditionValue(def.stale,read(d,e.where,catalog));

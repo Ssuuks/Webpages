@@ -602,3 +602,73 @@ test('P02 first alert VN: requires both the L20 victory and a formed guard',asyn
   assert.ok(linesOf(sc).some(x=>x.who==='resident'));
   assert.ok(linesOf(sc).some(x=>x.text.includes('…여덟, 아홉, 열')));
 });
+
+test('P02 appointment waits for a settled first defense and safe town, never a skipped alert',async()=>{
+  const {dueScenes}=await import('../../assets/chronicle.js');
+  const {raidL}=await import('../../assets/core.js');
+  const L=raidL(1),has=(maxL,done,safeVillage,seen=['raid_form'])=>dueScenes(
+    {maxL,cycle:1,cyc:{},mates:{},story:{seen},guard:{n:10},raid:{c:1,done:{[L]:done}}},
+    {kind:'after',safeVillage}).some(s=>s.id==='br_p02_chief');
+  assert.equal(has(21,'direct',true),true);
+  assert.equal(has(21,'lost',true),true);
+  assert.equal(has(21,'pass',true),false);
+  assert.equal(has(21,'',true),false);
+  assert.equal(has(21,'direct',false),false);
+  assert.equal(has(26,'direct',true),false); // next alert is still live
+  assert.equal(has(21,'direct',true,[]),false);
+  assert.equal(has(21,'direct',true,['raid_form','br_p02_chief']),false);
+});
+test('P02 boss aftermath: record gap is mandatory at L35 and absent speakers are replaced',async()=>{
+  const {dueScenes,sceneById,linesOf}=await import('../../assets/chronicle.js');
+  const row=maxL=>({maxL,cycle:1,cyc:{},mates:{},story:{seen:[]},guard:null,send:[]});
+  const show=maxL=>dueScenes(row(maxL),{kind:'after'}).some(s=>s.id==='dawn1_2');
+  assert.equal(show(35),false);assert.equal(show(36),true);
+  const sc=sceneById('dawn1_2');
+  const missing=linesOf(sc,row(36));
+  assert.ok(missing.some(x=>x.text.includes('대침식 무렵의 한 구간만 비어')));
+  assert.ok(!missing.some(x=>['penguin','nabi'].includes(x.who)));
+  const present=linesOf(sc,{...row(36),mates:{penguin:{},nabi:{}}});
+  assert.ok(present.some(x=>x.who==='nabi'));
+  assert.ok(!present.some(x=>x.without));
+  const away=linesOf(sc,{...row(36),mates:{penguin:{},nabi:{}},send:[{id:'penguin'}]});
+  assert.deepEqual(away,missing);
+});
+
+test('P02 first defense and appointment through actual owners: loss blocks, saved win permits one scene',async()=>{
+  const {sceneNow}=await import('../../assets/app/commands.js');
+  const adapter=createMemoryAdapter();
+  let app=await boot({adapter});
+  for(let L=1;L<=20;L++)ok(await earn(app,'first-raid-p02-'+L,{L}));
+  const hub={kind:'after',safeVillage:true},isChief=()=>sceneNow(app.catalog,app.game()).nextId==='br_p02_chief';
+  const drain=async()=>{for(let i=0;i<20;i++){
+    const id=sceneNow(app.catalog,app.game()).nextId;
+    if(!id)break;
+    assert.notEqual(id,'br_p02_chief');
+    const sessionId='p02-drain-'+i;
+    ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
+    ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}));
+  }
+  const route=app.game().app.sceneRoute;if(route)ok(await app.dispatch({type:'scene.route.ack',id:route.id}));};
+  ok(await app.dispatch({type:'scene.enqueue',where:hub}));await drain();
+  assert.equal(app.game().scene.history.raid_form.skipped,true);
+  const settle=async outcome=>app.dispatch({type:'defense.terminal',cmdId:'p02-raid-'+outcome,lineage:app.lineage,
+    facts:{runId:'p02-raid-'+outcome,kind:'defense',fix:false,cycle:1,k:1,facilities:[],outcome},
+    rec:{},rolls:[0.9],result:{won:outcome==='won'}});
+  ok(await settle('lost'));
+  ok(await app.dispatch({type:'scene.enqueue',where:hub}));await drain();
+  assert.equal(isChief(),false);
+  ok(await settle('won'));
+  app=await boot({adapter});
+  ok(await app.dispatch({type:'scene.enqueue',where:{kind:'after'}}));await drain();
+  assert.equal(isChief(),false);
+  ok(await app.dispatch({type:'scene.enqueue',where:hub}));
+  assert.equal(isChief(),true);
+  const id='br_p02_chief',sessionId='chief-first';
+  ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
+  ok(await app.dispatch({type:'scene.finish',id,sessionId,read:true}));
+  await drain();
+  app=await boot({adapter});
+  ok(await app.dispatch({type:'scene.enqueue',where:hub}));
+  assert.equal(isChief(),false);
+  assert.equal(app.game().scene.history[id].read,true);
+});

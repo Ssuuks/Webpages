@@ -582,6 +582,7 @@ export function ammoChapter(id) {
 
 /* ---------- 이야기 장면의 때(story.js SCENES의 when) — 이 저장에서 이미 지났나 ---------- */
 export function sceneReached(d, when) {
+  if (when.firstDefenseSafe) return false; // special occurrence only; replay still follows seen/history
   if (when.unlock === 'first') return (d.plays | 0) > 0 || (d.maxL | 0) > 1 || totalStars(d) > 0;
   if (when.minClear && (d.maxL | 0) <= when.minClear) return false;
   if (when.join) return !!d.mates?.[when.join];
