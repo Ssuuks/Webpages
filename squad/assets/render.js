@@ -4062,8 +4062,6 @@ export function createRenderer(cvs) {
         glow(P.x, P.y, (R + 1) * P.s, (R + 1) * P.s * 0.4, PAD_COL.chev, 0.3 + 0.1 * Math.sin(time * 20));
         if (!reduce) for (let i = beats(28); i > 0; i--) { const sd = Math.random() < 0.5 ? -1 : 1; part(qx + sd * (R + 0.4 + Math.random() * 1.6), 0.15 + Math.random() * 1.2, q.z + 4 + Math.random() * 6, 0, 0, 0, 0.22, Math.random() < 0.5 ? '#FFFFFF' : PAD_COL.hot, 1, 0, 'streak'); }
       }
-      ctx.fillStyle = bio.aim;
-      groundQuad(qx - R - 0.3, qx + R + 0.3, q.z + R * 0.5, q.z + 30, 0.01);
       // 그림자 = 분대 몸(옆 ±R, 앞뒤 ±SQUAD_DEPTH·R)보다 조금 넓게, 대형과 같은 둥근 네모(SIM 8)
       ctx.fillStyle = bio.shadow;
       squadShadow(qx, q.z, R + 0.12, SQUAD_DEPTH * R + 0.12);
