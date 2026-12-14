@@ -297,13 +297,15 @@ test('B1-R F04-20/21 and F05-10/27: mine dodge, lateral wind, thief gate drain, 
   run(b,60);const g=b.view().foes.find(x=>x.def==='bfoe:grunt'),r=b.view().foes.find(x=>x.def==='bfoe:runner');
   assert.ok(g&&r&&r.z<g.z&&r.speed>g.speed);
 });
-test('B1-R F05-03: death pool has fixed actual area and periodic damage',()=>{
-  const b=battle({foes:[foe('toxic',2.5,{hp:1})]},{attackMul:100});
-  let area=null;
-  const c=run(b,240,{tx:0},x=>{area??=x.view().telegraphs.find(t=>t.source==='foe'&&t.kind==='strike');});
-  assert.ok(has(c,'kill'));assert.ok(area&&area.shape==='circle'&&area.radius===1.5);
-  // The initial kill is at range; the pool must not be a global damage effect.
-  assert.ok(!has(c,'loss',x=>x.cause==='toxic-pool'||x.cause==='pool'));
+test('B1-R F05-03: death pool has fixed actual area, periodic damage and safe outside',()=>{
+  const go=speed=>{
+    const b=battle({speed,foes:[foe('toxic',4,{hp:1,speed:0})]},{attackMul:100});
+    let area=null;
+    const c=run(b,240,{tx:0},x=>{area??=x.view().telegraphs.find(t=>t.source==='foe'&&t.kind==='strike');});
+    assert.ok(has(c,'kill'));assert.ok(area&&area.shape==='circle'&&area.radius===1.5);
+    return c.filter(x=>x.kind==='loss'&&x.cause==='toxin'&&x.amount>0).length;
+  };
+  assert.equal(go(0),0);assert.ok(go(2)>0);
 });
 for(const [biome,roles] of [['desert',['slam','line']],['lava',['firespray']],['park',['charge']]])test('B1-R F05-15/19/21/22/24: '+biome+' actual boss pattern warning and execution',()=>{
   const b=battle();ok(b.command({kind:'enterArena',boss:'bboss:'+biome,x:0,dz:30,speed:0.01,hp:100000}));
@@ -316,4 +318,28 @@ for(const [biome,roles] of [['desert',['slam','line']],['lava',['firespray']],['
   for(const r of roles){assert.ok(tele.has(r),biome+' warning '+r);assert.ok(done.has(r),biome+' resolve '+r);}
   const copy=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
   run(b,30);run(copy,30);assert.deepEqual(copy.checkpoint(),b.checkpoint());
+});
+
+test('B1-R F04-24: G02 edge fog actual loss, protected middle/maze, tier growth and JSON resume',()=>{
+  const launch=(mut,maze=false)=>{
+    const screen=newEndless({seed:151,start:200,build:2,unl:3});
+    screen.speed=0;screen.arenaZ=120;screen.endless.mut=mut;
+    for(const key of ['rows','foes','props','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds'])screen[key]=[];
+    if(maze)screen.lanes=[{z0:0,z1:10,open:[[0,0,10],[1,0,10]]}];
+    return makeEndlessProduct({content:C,screen,runId:'b1-r-fog'});
+  };
+  const no=launch([]),a=launch(['fog']),b=launch(['fog','fog']),safe=launch(['fog','fog']),maze=launch(['fog','fog'],true);
+  for(let i=0;i<120;i++)for(const p of [no,a,b,safe,maze])p.step({tx:p===safe?0:4.4});
+  const saved=makeEndlessProduct({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+  for(let i=0;i<120;i++){
+    for(const p of [no,a,b,safe,maze,saved])p.step({tx:p===safe?0:4.4});
+  }
+  assert.equal(no.view().losses.fog??0,0);assert.equal(safe.view().losses.fog??0,0);
+  assert.equal(maze.view().losses.fog??0,0);
+  assert.ok(a.view().losses.fog>0);assert.ok(b.view().losses.fog>a.view().losses.fog);
+  assert.equal(b.view().n,200-b.view().losses.fog);assert.deepEqual(saved.checkpoint(),b.checkpoint());
+  const ward=lv=>{const q=battle({edgeLoss:{cause:'fog',outside:2.6,rates:[0,0.055],ward:{kind:'bspecial:medic',lv:5},exclude:[]}}, {}, ['bspecial:medic']);
+    for(let i=1;i<lv;i++)ok(q.command({kind:'addSpecial',special:'bspecial:medic'}));
+    run(q,240,{tx:4.4});return q.view().losses.fog??0;};
+  assert.ok(ward(1)>0);assert.equal(ward(5),0);
 });
