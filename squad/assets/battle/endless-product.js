@@ -30,7 +30,7 @@ function kitResonanceOf(hero,supports,resonance={}){
   }
   return out;
 }
-function arenaOf(content,s){
+export function arenaOf(content,s){
   const boss='bboss:'+biomeOf(s.L).id, seg=s.endless.seg;
   const base=content.battle.require('bboss',boss).data.patterns.map(p=>p.role);
   // Count only new roles; continue through the same learned order.
