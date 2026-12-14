@@ -36,6 +36,12 @@ with sync_playwright() as pw:
     p.clock.run_for(900)
     expect(p.locator('#scrStory')).to_be_hidden()
     expect(p.locator('#scrJoin')).to_be_hidden()
+    # Reopening an ordinary result menu must not force an unstarted after-scene.
+    p.reload(wait_until='domcontentloaded')
+    p.wait_for_function("window.__squad?.mode==='title'")
+    p.clock.run_for(1500)
+    expect(p.locator('#scrStory')).to_be_hidden()
+    expect(p.locator('#scrJoin')).to_be_hidden()
     p.locator('#btnPlay').tap()
     expect(p.locator('#storyVN .vn-tag')).to_contain_text('뭉치 합류')
     p.locator('#storyVN [data-vn=skip]').tap()

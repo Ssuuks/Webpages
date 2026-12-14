@@ -36,7 +36,7 @@ import { canSup, supLv, deckIds, resForRun, campaignParts, runSig, lapPick, sigL
 import { createMatesView } from './matesview.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
-import { firstSortie, recallDue, settleDue, bossBand, patName, arenaLine } from './chronicle.js';
+import { firstSortie, recallDue, settleDue, chiefSceneDue, bossBand, patName, arenaLine } from './chronicle.js';
 import { raidRecord } from './guard.js';
 import { FACS, facOn, facLv } from './defense.js';
 import { newsLeft, newsText, labOpt, bonusCoins } from './village.js';
@@ -465,7 +465,7 @@ function show(id) {
   updateMusic();
 }
 
-function goTitle(deferStory = false) {
+function goTitle(deferStory = false, deferOptionalOnBoot = false) {
   if(terminalRetry)$('scrNotice').hidden=true;
   terminalRetry=null;
   ownedRunId=null;
@@ -484,7 +484,7 @@ function goTitle(deferStory = false) {
   renderTitle();
   show('scrTown');
   startAttract();
-  if(!showPendingRaid()&&!showPendingSettlement()&&deferStory!==true)setTimeout(nextJoinNotice, 600);
+  if(!showPendingRaid()&&!showPendingSettlement()&&deferStory!==true)setTimeout(() => nextJoinNotice(deferOptionalOnBoot), 600);
 }
 
 /* 숫자 뒤 조사: 레벨 15를 · 레벨 13을 (끝자리 0·1·3·6·7·8은 받침이 있다) */
@@ -937,13 +937,17 @@ function continueSceneRoute(fallback) {
     .finally(()=>{renderingSceneRoute=false;});
   return true;
 }
-function nextJoinNotice() {
+function nextJoinNotice(deferOptional = false) {
   if (mode !== 'title' || modalOpen() || renderingSceneRoute) return;
   if(continueSceneRoute())return;
   // 이야기(단계 2): 처음 실행의 프롤로그 · 결과 화면 뒤에 못 본 장면(합류 · 새벽 · 장 끝)을 먼저 — 대장 합류 안내는 그 뒤에
-  const again = () => { renderTitle(); setTimeout(nextJoinNotice, 300); };
-  if (story.playFirst(again) || story.playAfter(again, true)) return;
-  const id = newlyEarned()[0];
+  const again = () => { renderTitle(); setTimeout(() => nextJoinNotice(deferOptional), 300); };
+  // Reopening the menu doesn't replace the user's decision to take a sortie.
+  // Restore active VN and the actual first village/safe-defense transition.
+  const resumeOrRequired = !!app.game().app.sceneSession || settleDue(data)
+    || (!data.story?.seen?.includes('br_p02_chief') && chiefSceneDue(data,{safeVillage:true}));
+  if (story.playFirst(again) || ((!deferOptional || resumeOrRequired) && story.playAfter(again, true))) return;
+  const id = deferOptional ? null : newlyEarned()[0];
   if (!id) { if (!pendingEnding() && !showStoryNote() && !showBalanceNote() && !showEndgameNote() && !showTownNews()) maybeNudge(); return; }
   openJoin(id);
 }
@@ -4684,7 +4688,7 @@ function start() {
   applySettings();
   resize();
   prepBiome(curProg().cur, data.cycle);   // 이어 할 레벨의 지역(첫 화면이 떠 있는 동안)
-  goTitle();
+  goTitle(false, true);
   const ready = app.status === 'ready' && !app.readOnly;
   // 규칙(SIM)이 바뀌기 전에 저장한 판은 이어 할 수 없다 — 조용히 사라지지 않게 알린다(진 판으로 세지 않는다)
   const stale = ready ? app.active() : null;
