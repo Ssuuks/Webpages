@@ -61,6 +61,17 @@ with sync_playwright() as p:
  assert new.evaluate('__squad.app.revision')>=rev  # re-acquiring ownership can advance the revision
  new.locator('#btnTownMenu').tap();assert new.locator('#tVer').inner_text()=='2.108.0';new.locator('#townMenuClose').tap()
  assert new.evaluate('__squad.app.active().runId')==rid
- new.locator('#resumeGo').tap();new.wait_for_function('__squad.mode==="pause"')
+ new.bring_to_front()
+ new.wait_for_function("!document.hidden&&document.hasFocus()")
+ assert new.locator('#resumeGo').inner_text()=='처음부터 다시'
+ permanent=new.evaluate('({coins:__squad.data.coins,maxL:__squad.data.maxL,receipts:__squad.app.receipts()})')
+ new.locator('#resumeGo').tap()
+ n=new.locator('#scrNotice')
+ assert '전투 규칙이 바뀌었어요' in n.inner_text()
+ n.get_by_role('button',name='취소',exact=True).tap()
  assert new.evaluate('__squad.app.active().runId')==rid
- print('v2.107.1→v2.108.0 same origin, Chrome Web Locks+IDB: explicit takeover, old tab blocked, same checkpoint resumed',flush=True)
+ new.locator('#resumeGo').tap()
+ n.get_by_role('button',name='처음부터 다시',exact=True).tap()
+ new.wait_for_function('__squad.app.active()?.runId!=='+repr(rid))
+ assert new.evaluate('({coins:__squad.data.coins,maxL:__squad.data.maxL,receipts:__squad.app.receipts()})')==permanent
+ print('actual v2.107.1→v2.108.0: stale writer blocked; incompatible checkpoint retained until explicit restart, no loss/debit/receipt',flush=True)

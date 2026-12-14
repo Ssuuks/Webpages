@@ -535,7 +535,7 @@ function runtime(cfg, content, st0, l20, ports) {
         tomb(ev.tgt);
         // E05-B: death behaviour reads the kill point (L2 kill x/z, captured before R7 removal) and the killer role.
         const fe = BE.onKill(ctx, ev, k);
-        if (fe?.boss) tickFacts.push({ kind: 'bossDown', def: tgt.def });
+        if (fe?.boss) tickFacts.push({ kind: 'bossDown', def: tgt.def, x: ev.x, z: ev.z });
         if (fe && !sq.wiped) followups.push(...fe.payloads);
         const pf = BF.onKill(ctx, ev, k);
         if (pf && !sq.wiped) followups.push(...pf.payloads);

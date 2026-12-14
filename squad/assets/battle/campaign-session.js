@@ -1,6 +1,7 @@
 // CD-E07-A: campaign generation/progression is supplied by G01; only BR/L2 executes the encounter.
 // No DOM, Wallet, legacy tick or storage dependency. The app owns settlement and save publication.
-import {createBattle, restoreBattle} from './runtime.js';
+import {createBattle, restoreBattle, BATTLE_STATE_VERSION} from './runtime.js';
+import {BATTLE_RULES_VERSION} from './content.js';
 import {campaignBossPatterns} from '../mode/campaign.js';
 import {referenceDps as dps} from '../catalog/combat-tuning.js';
 import {BOSS_PAT} from '../roster.js';
@@ -13,6 +14,9 @@ import {MAX_N, ROAD} from './geometry.js';
 import {MAX_MAGNITUDE, MAX_RATE} from './l2/engine.js';
 
 export const CAMPAIGN_SESSION_VERSION = 2;
+// Version admission only; restoreBattle still verifies content and all state.
+export const canResumeCampaignVersion = cp => cp?.v===CAMPAIGN_SESSION_VERSION &&
+  cp.battle?.v===BATTLE_STATE_VERSION && cp.battle.battleRules===BATTLE_RULES_VERSION;
 const kinds = new Set(['campaign','learning','patrol','attract']);
 const byZ = (a,b) => a.z-b.z;
 const byZ0 = (a,b) => a.z0-b.z0;
