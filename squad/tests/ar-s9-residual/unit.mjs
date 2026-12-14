@@ -731,3 +731,45 @@ test('B1 FINAL F04-08 generated gaunt saws actually run before a selected gate',
   assert.ok(saw&&gate);assert.equal(gate.cell,1);assert.equal(b.view().field.row,1);
   console.log('B1 FINAL generated gaunt',JSON.stringify({saws:props.length,gate,loss:b.view().losses.saw??0}));
 });
+
+
+// Actual owner receipt/claim path using an isolated generated campaign chunk.
+// No crate HP, lane or reward is invented; high fire isolates the branch choice.
+function chunkSession(lv,props,foes,divs,shift,runId){
+  const level={...clone(lv),rows:[],props:props.map(p=>({...p,z:p.z+shift})),foes:foes.map(f=>({...f,z:f.z+shift})),
+    divs:divs.map(d=>({...d,z0:d.z0+shift,z1:d.z1+shift})),lanes:[],saws:[],rocks:[],mines:[],pads:[],winds:[],fires:[],
+    arenaZ:Math.max(...props.map(p=>p.z+shift),...divs.map(d=>d.z1+shift))+80};
+  return createCampaignSession({content:C,level,runId,biome:biomeOf(lv.L).id,bossGap:BOSS_GAP,start:200,fire:100,weapon:'rifle'});
+}
+test('B1 FINAL F04-03 generated key and rival crates open on their respective lanes once',()=>{
+  const lv=findLevel(l=>l.props.some(p=>p.key&&l.props.some(q=>q.id!==p.id&&q.z===p.z&&q.kind==='crate'&&q.reward?.type==='men')));
+  const key=lv.props.find(p=>p.key&&lv.props.some(q=>q.id!==p.id&&q.z===p.z&&q.kind==='crate'&&q.reward?.type==='men'));
+  const rival=lv.props.find(q=>q.id!==key.id&&q.z===key.z&&q.kind==='crate'&&q.reward?.type==='men');
+  for(const target of [key,rival]){
+    const p=chunkSession(lv,[key,rival],[],[],45-key.z,'key-'+target.id),tx=(target.x0+target.x1)/2;
+    for(let i=0;i<1200&&p.view().squad.z<50&&!p.result();i++)p.step({tx});
+    const receipts=p.view().rewards;
+    assert.equal(receipts.length,1,JSON.stringify({target:target.id,receipts}));
+    assert.equal(receipts[0].key,'campaign:prop:'+target.id);assert.equal(receipts[0].claimed,true);
+    const re=restoreCampaignSession({content:C,checkpoint:JSON.parse(JSON.stringify(p.checkpoint()))});
+    for(let i=0;i<30;i++){p.step({tx});re.step({tx});}
+    assert.deepEqual(p.checkpoint(),re.checkpoint());assert.equal(re.view().rewards.length,1);
+    console.log('B1 FINAL key choice',JSON.stringify({target:target.reward.type,receipts}));
+  }
+});
+test('B1 FINAL F04-11 generated fork safe path skips reward, risk path earns it',()=>{
+  const lv=findLevel(l=>l.divs?.some(d=>d.wall&&l.props.some(p=>p.id===d.wall)&&l.props.some(p=>p.fork&&p.kind==='crate'&&p.z>=d.z0&&p.z<=d.z1)));
+  const d=lv.divs.find(d=>d.wall&&lv.props.some(p=>p.id===d.wall)&&lv.props.some(p=>p.fork&&p.kind==='crate'&&p.z>=d.z0&&p.z<=d.z1));
+  const wall=lv.props.find(p=>p.id===d.wall),crate=lv.props.find(p=>p.fork&&p.kind==='crate'&&p.z>=d.z0&&p.z<=d.z1);
+  const foes=lv.foes.filter(f=>f.z>=d.z0&&f.z<=d.z1);
+  for(const risk of [false,true]){
+    const p=chunkSession(lv,[wall,crate],foes,[d],30-d.z0,'fork-'+risk);
+    const tx=(crate.x0+crate.x1)/2*(risk?1:-1);
+    for(let i=0;i<1800&&p.view().squad.z<d.z1+30-d.z0+4&&!p.result();i++)p.step({tx});
+    const receipts=p.view().rewards;
+    assert.equal(receipts.length,risk?1:0,JSON.stringify({risk,receipts}));
+    if(risk){assert.equal(receipts[0].key,'campaign:prop:'+crate.id);assert.equal(receipts[0].claimed,true);}
+    assert.ok(p.view().squad.z>=d.z1+30-d.z0);assert.ok(p.facts().n>0);
+    console.log('B1 FINAL fork',JSON.stringify({risk,receipts,n:p.facts().n}));
+  }
+});
