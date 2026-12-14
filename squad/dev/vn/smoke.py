@@ -16,7 +16,9 @@ with sync_playwright() as p:
   page.on('pageerror',lambda e: errors.append(str(e)))
   page.on('request',lambda r: requests.append(r.url))
   local_file=urlparse(URL).scheme=='file'
-  if fault and not local_file:page.route('**/newt-idle-v01.webp',lambda route: route.abort())
+  if fault and not local_file:
+   page.route('**/newt-idle-v01.webp',lambda route: route.abort())
+   page.route('**/newt-preview-sheet.webp',lambda route: route.abort())
   url=URL
   page.goto(url)
   page.locator('#start').tap()
@@ -35,6 +37,14 @@ with sync_playwright() as p:
   src=page.locator('.vn-right').get_attribute('src')
   static=reduce or (fault and not local_file)
   assert (src.startswith('data:image/'+'webp'+';') if local_file else src.endswith('newt-idle-preview-still.webp' if static else 'newt-idle-v01.webp'))
+  if not fault or local_file:
+   page.get_by_role('button',name='프레임 재생').tap()
+   canvas=page.locator('canvas.vn-right')
+   expect(canvas).to_be_visible()
+   before=canvas.evaluate('c=>c.toDataURL()')
+   page.wait_for_function('before=>{const c=document.querySelector("canvas.vn-right");return c&&c.toDataURL()!==before;}',arg=before,timeout=1600)
+   page.get_by_role('button',name='모션 끄기').tap()
+   expect(page.locator('img.vn-right')).to_be_visible()
   if w==390 and ARTIFACT_DIR:page.screenshot(path=str(Path(ARTIFACT_DIR)/'vn02.png'),full_page=True)
   page.go_back()
   page.locator('#resume').tap()
@@ -61,5 +71,10 @@ with sync_playwright() as p:
   assert page.evaluate('document.documentElement.scrollWidth')<=w
   page.reload()
   expect(page.locator('#start')).to_be_visible(); expect(page.locator('#resume')).to_be_hidden()
+  page.get_by_role('button',name='캐릭터 원화 비교 (9명)').tap()
+  page.get_by_label('왼쪽·가운데').select_option(label='보리')
+  page.get_by_label('오른쪽').select_option(label='나비')
+  expect(page.locator('#gallery .vn-left')).to_be_visible()
+  expect(page.locator('#gallery .vn-right')).to_be_visible()
   context.close()
   print(f"{w}x{h} PASS: actual N01 flow; {'static' if static else 'Animated WebP'}; zero persistent store calls; no overflow")
