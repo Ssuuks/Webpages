@@ -7,8 +7,17 @@ import { MATES, BIOMES } from './roster.js';
 import { dueScenes, linesOf, sceneById, tapeNoisy, graveChOf, gravesOf, gravesListed, gravesTotal, lastLine, bandOf, cardLine, pastList, rollList, STORY_CYCLES, isSeen } from './chronicle.js';
 import { maxCycle } from './store.js';
 import { SCENE_ART } from './settlementart.js';
+import { mountVN } from './vn-player.js';
 
 const $ = (id) => document.getElementById(id);
+
+// P01 pilot visuals only. Occurrence, text, rewards and return routes remain
+// with chronicle/N01/A01. Use only the existing public-approved V0 portrait.
+const VN_PILOTS = { prologue: { background: 'camp', portraits: ['mungchi'] } };
+const VN_ART = {
+  camp: './assets/town/story-camp.webp',
+  mungchi: './art-concepts/br-character/mungchi-base-v02.webp',
+};
 
 export function createStoryView(ctx) {
   /* ctx: { data, scene, faceEl(id, scale), petFaceEl(id, scale), sfx, open(modeName, screenId), pop() 마을 주민 수 }
@@ -26,6 +35,41 @@ export function createStoryView(ctx) {
   let firstRecall = false;
   let typing = 0;          // 글자가 나오는 타이머
   let full = '';           // 지금 줄의 온전한 글
+  let vn = null;
+  function closePilot() {
+    if (!vn) return;
+    vn.destroy(); vn = null;
+    $('storyVN').hidden = true;
+    root().classList.remove('story-vn-active');
+  }
+  function syncPilot() {
+    const shell = $('storyVN');
+    if (!(shell instanceof HTMLElement) || !Object.hasOwn(VN_PILOTS, cur?.sc.id)) { closePilot(); return; }
+    if (vn) { vn.render(); return; }
+    shell.hidden = false;
+    root().classList.add('story-vn-active');
+    vn = mountVN(shell, {
+      resolve: key => Object.hasOwn(VN_ART, key) ? VN_ART[key] : null,
+      name: id => WHO[id]?.name ?? '',
+      lowMotion: () => !!D().set.low,
+      read: () => {
+        if (!cur) return null;
+        const { sc, lines, i, replay, sessionId } = cur;
+        const line = lines[i], pilot = VN_PILOTS[sc.id], back = sc.recall && i === lines.length - 1;
+        return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay,
+          title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
+          actionLabel: back && !replay ? '탭해서 마을로' : undefined,
+          frame: { who:line.who, text:line.text, visual:{ background:pilot.background,
+            actors:pilot.portraits.includes(line.who) ? [{ who:line.who, slot:'center', art:line.who }] : [] } } };
+      },
+      send: cmd => {
+        if (cmd.type === 'skip-scene') skip();
+        else if (cmd.type === 'advance-scene' || cmd.type === 'complete-scene') advance();
+        else return {ok:false};
+        return {ok:true};
+      },
+    });
+  }
   let shown = false;       // 지금 줄이 다 나왔나
 
   const isOpen = () => pumping || !root().hidden;
@@ -87,12 +131,14 @@ export function createStoryView(ctx) {
     $('storyWho').textContent = w.name || '';
     $('storyWho').style.color = w.color || '';
     const noisy = cur.noise && ln.who !== 'sfx';
-    setText(noisy ? scramble(ln.text) : ln.text, noisy);
+    setText(noisy ? scramble(ln.text) : ln.text, noisy || ($('storyVN') instanceof HTMLElement && Object.hasOwn(VN_PILOTS, sc.id)));
     const dots = $('storyDots');
     dots.textContent = lines.length <= 14 ? lines.map((_, k) => (k === i ? '●' : '○')).join('') : `${i + 1} / ${lines.length}`;
     $('storyNext').textContent = i >= lines.length - 1 ? (back && !cur.replay ? '탭해서 마을로' : '탭해서 닫아요') : '탭해서 넘겨요 ▶';
+    syncPilot();
   }
   function renderBand() {
+    closePilot();
     const b = bandOf(cur.sc);
     $('storyBox').className = 'story-box st-band';
     $('storyLine').hidden = true;
@@ -145,6 +191,7 @@ export function createStoryView(ctx) {
   // 저장 실패는 닫기/완료가 아니다. 이미 열린 장면은 현재 줄을 유지하고,
   // enqueue/start 실패에는 같은 이야기 상자에서 다시 시도할 수 있게 한다.
   function showRetry(fn, keepScene = false) {
+    closePilot();
     retry = fn;
     stopTyping();
     if (!keepScene) {
@@ -177,6 +224,7 @@ export function createStoryView(ctx) {
   }
   let viewGeneration=0;
   function resetView() {
+    closePilot();
     viewGeneration++;
     pumping=false;
     stopTyping();
@@ -204,6 +252,7 @@ export function createStoryView(ctx) {
       close(); return;
     }
     const generation=viewGeneration;
+    closePilot();
     pumping = true;
     stopTyping();
     root().hidden = true;
@@ -243,6 +292,7 @@ export function createStoryView(ctx) {
     close();
   }
   function close() {
+    closePilot();
     stopTyping();
     root().hidden = true;
     cur = null;
@@ -307,10 +357,10 @@ export function createStoryView(ctx) {
     return true;
   }
 
-  root().addEventListener('click', (e) => { if (e.target.closest('#storySkip')) skip(); else advance(); });
+  root().addEventListener('click', (e) => { if (vn) return; if (e.target.closest('#storySkip')) skip(); else advance(); });
   document.addEventListener('keydown', (e) => {
     if (!isOpen()) return;
-    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); advance(); }
+    if (e.key === ' ' || e.key === 'Enter') { if (vn && e.target.closest?.('#storyVN button')) return; e.preventDefault(); advance(); }
     else if (e.key === 'Escape') { e.preventDefault(); skip(); }
   });
 

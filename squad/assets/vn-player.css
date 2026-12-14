@@ -5,17 +5,17 @@
 .vn-bg {top:auto;height:47%;object-position:50% 57%;mask-image:linear-gradient(transparent,#000 35%);opacity:.8}
 .vn-cg{object-fit:contain;background:#111e24}
 /* Frame the upper body from the original full-body art. Leave CG art untouched. */
-.vn-actor {inset:auto auto 0;width:calc(148% * var(--vn-zoom,1));height:auto;max-height:calc(220% * var(--vn-zoom,1));transform:translate(-50%,56%);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 12px #0008)}
+.vn-actor {inset:auto auto 0;width:calc(148% * var(--vn-zoom,1));height:auto;max-height:calc(220% * var(--vn-zoom,1));transform:translate(-50%,56%) scaleX(var(--vn-face-direction,1));object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 12px #0008)}
 .vn-center {left:50%}
 .vn-left {left:28%}
-.vn-right {left:72%}
+.vn-right {left:72%;--vn-face-direction:-1}
 .vn-listening {filter:brightness(.62) drop-shadow(0 6px 12px #0008)}
 .vn-speaking {z-index:1}
 .vn-panel {padding:clamp(.7rem,4vw,1.35rem);background:#142228;border-top:2px solid #668e86}
 .vn-panel header,.vn-panel footer {display:flex;align-items:center;gap:.55rem;justify-content:space-between}
 .vn-tag {color:#b9d8d4;overflow-wrap:anywhere}
 .vn-who {display:block;min-height:1.35rem;color:#ffd692;font-size:1.16rem}
-.vn-text {font-size:1.05rem;line-height:1.6;margin:.25rem 0 .8rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.vn-text {min-height:1.6em;font-size:1.05rem;line-height:1.6;margin:.25rem 0 .8rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .vn-options {display:grid;gap:.4rem}
 .vn button {min-height:44px;padding:.38rem .68rem;border:1px solid #68908c;border-radius:.45rem;background:#263e42;color:inherit;font:inherit}
 .vn button:disabled {opacity:.6}
@@ -29,3 +29,14 @@
 .gallery-controls select {min-height:38px;font:inherit;max-width:10rem}
 .gallery-stage {flex:1}
 .gallery-stage [data-vn=next] {display:none}
+
+.vn-panel [data-vn=next] {background:none;border-color:transparent;color:#b9d8d4}
+.vn-panel:has([data-vn=next]:not([hidden])) {cursor:pointer}
+#scrStory.story-vn-active {padding:0;cursor:default}
+#scrStory.story-vn-active > :not(#storyVN) {display:none!important}
+#storyVN[hidden] {display:none!important}
+#storyVN:not([hidden]) {height:100%;width:min(100%,36rem)}
+#storyVN .vn-bg {height:100%;mask-image:none;opacity:.72}
+#storyVN .vn-panel {padding-bottom:max(1rem,env(safe-area-inset-bottom))}
+/* The approved interim V0 portrait is not a new normalized landscape asset. */
+#storyVN .vn-actor {width:min(74%,17rem);max-height:86%;transform:translate(-50%,0);filter:none}

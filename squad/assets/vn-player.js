@@ -98,7 +98,9 @@ export function mountVN(root, {read, send, resolve, name, onExit, lowMotion = ()
     }
     next.hidden=!a || !!(choices.length && !answered);
     next.disabled=pending;
-    next.textContent=frame?'다음':'닫기';
+    next.textContent=a?.actionLabel??(frame?'탭해서 계속':'닫기');
+    next.setAttribute('aria-label',a?.actionLabel?'마을로':frame?'다음':'닫기');
+    $('[data-vn=exit]').hidden=!onExit;
     skip.hidden=!a || a.replay;
     skip.disabled=pending;
     $('[data-vn=exit]').disabled=pending;
@@ -122,10 +124,17 @@ export function mountVN(root, {read, send, resolve, name, onExit, lowMotion = ()
     }
   }
   function click(e){
+    e.stopPropagation();
     const b=e.target.closest('button');
-    if(!b||b.disabled||pending)return;
+    if(pending||b?.disabled)return;
+    if(!b){
+      const a=read();
+      if(a&&!next.hidden&&e.target.closest('.vn-panel')&&!e.target.closest('a,input,select,textarea,label'))
+        command(a.frame?'advance-scene':'complete-scene');
+      return;
+    }
     const a=read();
-    if(b.dataset.vn==='exit') onExit();
+    if(b.dataset.vn==='exit') onExit?.();
     else if(b.dataset.vn==='skip') command('skip-scene');
     else if(b.dataset.vn==='next' && !next.hidden) command(a?.frame?'advance-scene':'complete-scene');
     else if(b.dataset.option) command('choose-scene',{option:b.dataset.option});

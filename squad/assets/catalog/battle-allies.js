@@ -34,6 +34,7 @@ const profiles = ['pierce'];
 const gunAbility = (g, profile = '') => ability('gun-' + g.key + (profile ? '-' + profile : ''), {
   ...atk(g.type), coefficient: g.coef * (profile === 'pierce' ? 0.96 : 1), period: S(1 / g.hz), range: M(g.range),
   targeting: { mode: 'forward' },
+  autoTrigger: 'continuous',
   volley: { count: 1, spreadDeg: 0, lane: { from: 'body', pad: g.pad, jitter: 0.8 } },
   delivery: projectile(g.speed, g.range, profile === 'pierce' ? 2 : 1, profile === 'pierce' ? 0.6 : 1)
 }, 'GUNS/AMMO');

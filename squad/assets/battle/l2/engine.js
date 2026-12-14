@@ -52,6 +52,7 @@ function planAbility(d, effects) {
   const by = t => Object.freeze(effs.filter(e => e.trigger === t));
   return Object.freeze({
     id: d.id, attackType: x.attackType ?? null, coef: x.coefficient, period: x.period.value, range: x.range.value,
+    autoTrigger: x.autoTrigger ?? 'onTarget',
     mode: x.targeting.mode, select: x.targeting.select ?? null, filter: x.filter, targetLabels: x.targetLabels ? Object.freeze([...x.targetLabels]) : null,
     volley: x.volley.count, spread: x.volley.spreadDeg, burst: x.burst.count, burstInterval: x.burst.interval.value,
     lane: x.volley.lane ? Object.freeze({ ...x.volley.lane }) : null,
@@ -560,6 +561,8 @@ function runtime(catalog, plans, state) {
     return false;
   }
   function autoAim(src, p) {
+    // Continuous forward projectiles do not depend on an eligible target; collision still resolves normally.
+    if (p.autoTrigger === 'continuous') return {};
     const R = p.range, fz = facing(src);
     // Aiming only reads candidates; no nested grid query before iteration ends.
     ensureGrid();

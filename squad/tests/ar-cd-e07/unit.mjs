@@ -113,7 +113,13 @@ test('E07 B4: actual fixed-front and repair plans execute in BR, keeping permane
   assert.equal(b.view().facilities.find(f=>f.def==='bfacility:mortar').state,'INACTIVE');
   assert.equal(b.view().facilities.find(f=>f.def==='bfacility:barricade').durMax,28);
   assert.equal(b.view().foes.length,0);
-  tick(b,140);
+  let emptyBodyFire=false;
+  for(let i=0;i<140&&!b.result();i++){
+    b.step({tx:0});
+    const v=b.view();
+    if(!v.foes.length&&v.projectiles.some(p=>p.source==='body'))emptyBodyFire=true;
+  }
+  assert.ok(emptyBodyFire,'fixed-front defense fires before the first wave');
   assert.equal(b.view().squad.z,0);
   assert.ok(b.view().foes.length>0);
   tick(b,70*60);
@@ -470,5 +476,60 @@ test('body weapon restoration: all three real campaign and endless launches, cra
     assert.deepEqual(JSON.parse(JSON.stringify(e.checkpoint())),JSON.parse(JSON.stringify(resumed.checkpoint())));
     assert.equal(e.checkpoint().battle.stats.rewards.length,1);
     assert.equal(e.screen.endless.bld.gt,weapon);
+    const emptyActs=new Set();
+    for(let i=0;i<60;i++){
+      e.step({tx:0});
+      const v=e.view();
+      assert.equal(v.foes.length,0);
+      for(const p of v.projectiles)if(p.source==='body')emptyActs.add(p.act);
+    }
+    assert.ok(emptyActs.size>=2,weapon+' endless empty road must keep firing');
+  }
+});
+
+
+test('body continuous fire: every product body profile shoots without targets; other sources retain target gating',()=>{
+  for(const w of content.battle.list('bweapon')) {
+    const templates=[w.data.template,...(w.data.profiles??[]).map(p=>p.template)];
+    for(const t of templates) for(const row of w.data.shotTable) {
+      const a=content.l2.require('l2ability',t+'~x'+row.shots).data;
+      assert.equal(a.autoTrigger,'continuous',t);
+      assert.equal(a.targeting.mode,'forward');
+      assert.equal(a.delivery.homing,undefined);
+    }
+  }
+  for(const a of content.l2.list('l2ability')) {
+    if(a.data.autoTrigger==='continuous') assert.ok(content.battle.list('bweapon').some(w=>[w.data.template,...(w.data.profiles??[]).map(p=>p.template)].some(t=>a.id===t||a.id.startsWith(t+'~x'))),a.id);
+  }
+  for(const weapon of ['rifle','shotgun','marksman']) {
+    const level={...prepareLevel(1),speed:0,foes:[],props:[],rows:[],fires:[]};
+    const b=launch(1,1,{level,weapon,start:80,specials:[{id:'rocket',lv:2},{id:'sniper',lv:2}]});
+    const seen=new Set();
+    const step=run=>{
+      run.step({tx:0});
+      const v=run.view();
+      assert.equal(v.foes.length,0);
+      for(const p of v.projectiles) {
+        assert.equal(p.source,'body','specials must not shoot into empty space');
+        assert.ok(Math.abs(p.dx)<1e-9&&p.dz>0,'forward only');
+        seen.add(p.act);
+      }
+    };
+    for(let i=0;i<60;i++)step(b);
+    assert.ok(seen.size>=2,weapon+' must fire repeatedly on an empty road');
+    const r=restore(b);
+    for(let i=0;i<90;i++){step(b);step(r);}
+    assert.deepEqual(b.checkpoint(),r.checkpoint());
+    assert.ok(b.abort().ok);
+    // Terminal animation time still advances; combat, including L2, must be frozen.
+    const end=b.checkpoint(), {clock:before,...frozen}=end.battle;
+    const settlement=b.settlementFacts();
+    for(let i=0;i<30;i++)b.step({tx:0});
+    const {clock:after,...later}=b.checkpoint().battle;
+    assert.equal(after.tick,before.tick+30);
+    assert.ok(after.endT>before.endT);
+    assert.deepEqual(later,frozen);
+    assert.deepEqual(b.settlementFacts(),settlement);
+    assert.deepEqual(b.cues(),[]);
   }
 });
