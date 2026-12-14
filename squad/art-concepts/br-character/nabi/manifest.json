@@ -284,5 +284,141 @@
       },
       "technical": "Pillow RGB decode, WebP quality 92, SHA-256/Git blob SHA local and uploaded blob match. Product crop/display not tested."
     }
+  },
+  "motionPilot": {
+    "date": "2026-12-14",
+    "character": "nabi",
+    "status": "REFERENCE_ONLY",
+    "productApplied": false,
+    "generator": "Google Gemini",
+    "publicGuard": "C1-P02 실제 발견 이전 외형 공개 금지. 발견 이후 전투 소유 및 서사 공개 조건 유지.",
+    "source": {
+      "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+      "ref": "1b8c33dfd9bc9472fb20a9b534fd684f51202109",
+      "gitBlobSha": "fb858ae88f44de1fb55900507d754545bb9745b1",
+      "sha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
+      "usage": "채택 Clean 원화 한 장 업로드, 동일 대화 후속 요청은 재첨부 없음"
+    },
+    "developerHandoff": {
+      "readFirst": "GIF 전체나 Base64를 모델에 넣지 말고 이 manifest의 역할·동작·구도·좌표·검수 상태를 먼저 읽는다.",
+      "productionStatus": "U02 및 ART-DELIVERY 승인 전 변환·배치·등록 금지",
+      "verificationScope": "원본 디코딩 30프레임, 기본 메타데이터, 대표 프레임 동작 및 모서리 마크 검수. 제품 표시·모바일 성능·최종 크롭 미검증."
+    },
+    "review": {
+      "selection": "전신 무전 v01과 창가 나비핀 v02 원본. 기지 무전 v01은 동작 중복으로 비교 후보이며 미등록.",
+      "provenance": "Gemini 다운로드 원본. 마크·메타데이터는 그대로, 내장 서명 검증은 별도 수행하지 않음."
+    },
+    "images": [
+      {
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "status": "REFERENCE_ONLY",
+        "userSelection": "ADOPTED_AS_REFERENCE",
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": "opaque",
+        "assetId": "br_a1_nabi_radio_key_green_v01",
+        "bytes": 3007656,
+        "sha256": "2fddda18f18f8c4120ffc65653440e496ed7d05b2813f916262761dc7488b470",
+        "role": "key-background-fullbody-motion-source",
+        "observedMotion": "서 있는 나비가 휴대 무전기를 코트 쪽에서 들어 올려 옆을 살핀 뒤 내린다. 기존 등에 멘 장비를 꺼내지 않는다.",
+        "framing": {
+          "camera": "고정",
+          "kind": "전신",
+          "feetVisible": true,
+          "background": "불투명 녹색, 좌상단 표본에서 프레임별 색 편차 확인"
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "NO",
+          "backgroundRemoval": "별도 아트 검수. 원본 재인코딩과 자동 변환 금지."
+        },
+        "verification": {
+          "readability": "손·무전기·발·코트·나비핀 구분",
+          "loop": "처음과 끝에서 기본 선 자세로 복귀; 세부 동작 차이는 허용",
+          "production": "NOT_TESTED"
+        },
+        "path": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01.gif",
+        "gitBlobSha": "4d4627ecadb13cd1069aac8dac085276b7677ba8",
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            283,
+            563,
+            316,
+            601
+          ],
+          "coordinateConvention": "original px, left/top inclusive; right/bottom exclusive",
+          "observedFrames": 30,
+          "method": "원본의 모든 프레임 하단 영역을 확인한 보수적인 범위; 마스크 아님",
+          "subjectOverlap": "NO"
+        }
+      },
+      {
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "status": "REFERENCE_ONLY",
+        "userSelection": "ADOPTED_AS_REFERENCE",
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": "opaque",
+        "assetId": "br_a1_nabi_hairpin_frost_window_v02",
+        "bytes": 3265898,
+        "sha256": "7610df92501ae7dc80b6b5c6643543f3c32b8b67f8826e886b9a679c2328df72",
+        "role": "background-included-character-vignette",
+        "observedMotion": "나비가 기존 나비핀에 손을 대고 창 쪽으로 장갑 낀 손을 뻗어 바깥을 살핀다. 성에가 명확히 지워지지는 않는다. 근경 창틀이 옆으로 이동한다.",
+        "framing": {
+          "camera": "옆으로 느리게 이동; 창틀이 인물을 일부 가림",
+          "kind": "머리~무릎 부근 목표, 긴 코트와 창턱이 아래를 일부 가림",
+          "background": "눈 덮인 숲과 서리 낀 초소 창, 분리하지 않는 배경"
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "HOLD",
+          "recommendedCropRectPx": null,
+          "reason": "대표 프레임에서 상단 555px을 보이는 미리보기는 손·핀 동작을 보존했으나 제품 크롭은 미승인. 별 영역이 코트 하단과 겹쳐 보여 부분 마스킹을 자동 적용하지 않는다."
+        },
+        "verification": {
+          "readability": "핀에 손을 대는 동작·창틀 이동 확인. 성에 제거는 명확하지 않음.",
+          "loop": "시작과 끝의 자세·카메라 위치가 달라 반복 경계가 보임",
+          "production": "NOT_TESTED"
+        },
+        "path": "squad/art-concepts/br-character/nabi/nabi-hairpin-frost-window-v02.gif",
+        "gitBlobSha": "c70ecf64db39343b815e784ee0dd73cf040aa887",
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            283,
+            563,
+            316,
+            601
+          ],
+          "coordinateConvention": "original px, left/top inclusive; right/bottom exclusive",
+          "observedFrames": 30,
+          "method": "원본의 모든 프레임 하단 영역을 확인한 보수적인 범위; 마스크 아님",
+          "subjectOverlap": "APPARENT_COAT_OVERLAP"
+        }
+      }
+    ]
   }
 }
