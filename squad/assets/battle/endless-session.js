@@ -3,7 +3,10 @@
 import {createBattle,restoreBattle} from './runtime.js';
 import {recordEndlessBoss,creditEndlessBoss} from './endless-ledger.js';
 
-export const ENDLESS_SESSION_VERSION=1;
+// v1 ran without permanent combat resonance and edge fog. Its in-flight
+// battle cannot resume under these changed rules; permanent save schema and
+// campaign/defense checkpoint versions are deliberately unchanged.
+export const ENDLESS_SESSION_VERSION=2;
 const copy=x=>structuredClone(x);
 const choices=o=>o.options.map(x=>x.commands??[]);
 function valid(meta) {
