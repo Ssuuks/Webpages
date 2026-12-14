@@ -3210,7 +3210,7 @@ export const bossPats = (s) => (s.endless ? bossPatsAt(s, s.endless.seg) : cycBo
    3회차부터는 다 안다(가르치는 레벨 없이 섞는다 — 매우 어려움은 늘 대왕) */
 const CYC_BOSS = { rot: ['volley', 'charge', 'line', 'wide', 'double', 'drumroll', 'firespray'] };
 
-function cycBoss(s) {
+export function cycBoss(s) {
   const none = { pats: [], king: false };
   if (!s || s.endless || !(s.cyc >= 2)) return none;
   const L = s.L, tag = levelTag(L).tag;
