@@ -74,7 +74,7 @@ test('G02 actual loss through gate, immutable terminal clock and JSON restore',(
 test('G02 multi-seed king policy: relic offer, mutation, reroll, choice and segment supply deterministic',()=>{
   for(const seed of [17,531,909]){
     const a=newEndless({seed,start:500,fire:12,build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost'],
-      relicsOpen:['boots','cryo','guard','ward'],supply:{legend:true}});
+      relicsOpen:['hoard','cryo','guard','ward'],supply:{legend:true}});
     a.endless.seg=6;a.endless.bosses=5;a.params.tag='super';
     const b=structuredClone(a),boss={x:0,z:a.arenaZ,t:10,touch:false};
     finishEndlessModePolicy(a,boss);finishEndlessModePolicy(b,boss);

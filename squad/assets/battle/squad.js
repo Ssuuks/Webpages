@@ -30,15 +30,22 @@ export function createSquad(def, x = 0, z = 0) {
     ledger: { lost: 0, gained: 0, healed: 0, byCause: {} } };
 }
 
-/** R2 movement: input {dir:-1|0|1, tx?:number}. Forward speed `fwd` (0 in arena). Returns nothing; owns x/vx/z. */
-export function moveSquad(sq, input, fwd, vmul = 1) {
-  let want = 0;
-  if (input && Number.isFinite(input.tx)) { const d = input.tx - sq.x; want = Math.abs(d) < 0.05 ? 0 : Math.sign(d); }
-  else if (input && (input.dir === 1 || input.dir === -1)) want = input.dir;
-  const target = want * VMAX * vmul, a = sq.vx && Math.sign(sq.vx) !== Math.sign(target) && target ? TURN : ACCEL;
+/** Release brake (m/s²) for the keyboard hold: the pre-AR product's value (B01 moveLateral). */
+export const STOP = 100;
+/** R2 movement: input {dir:-1|0|1, tx?:number}. Forward speed `fwd` (0 in arena). Returns nothing; owns x/vx/z.
+ *  tx (finger/mouse drag): the squad is placed at tx this tick (1:1 follow, no speed limit; the caller sends the
+ *  current x plus the drag delta). Direct placement has no stored momentum. dir (keyboard hold): accelerate to fixed VMAX (TURN when reversing), brake
+ *  with STOP on release. */
+export function moveSquad(sq, input, fwd) {
+  if (input && Number.isFinite(input.tx)) {
+    const x = Math.max(-EDGE, Math.min(EDGE, input.tx));
+    sq.vx = 0; sq.x = x; sq.z += fwd * DT;
+    return;
+  }
+  const want = input && (input.dir === 1 || input.dir === -1) ? input.dir : 0;
+  const target = want * VMAX, a = sq.vx && Math.sign(sq.vx) !== Math.sign(target) && target ? TURN : target ? ACCEL : STOP;
   if (sq.vx < target) sq.vx = Math.min(target, sq.vx + a * DT); else if (sq.vx > target) sq.vx = Math.max(target, sq.vx - a * DT);
   let x = sq.x + sq.vx * DT;
-  if (input && Number.isFinite(input.tx) && Math.sign(input.tx - x) !== Math.sign(input.tx - sq.x)) { x = input.tx; sq.vx = 0; }
   if (x > EDGE) { x = EDGE; sq.vx = 0; } else if (x < -EDGE) { x = -EDGE; sq.vx = 0; }
   sq.x = x;
   sq.z += fwd * DT;

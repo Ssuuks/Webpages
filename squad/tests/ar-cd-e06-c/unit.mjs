@@ -28,7 +28,6 @@ const pointBattle = [
   ];
 const testBattle = [
   d('bmod','c-test-hit-rider',{label:'fixture armor bonus',maxLv:1,effects:[{kind:'attack.rider',src:['body'],targetIds:['bweapon:c-test-gun'],ids:[rider.id]}]}),
-  d('bmod','c-test-boots',{label:'fixture boots',maxLv:1,effects:[{kind:'move.mul',value:[1.25],terrain:'offPad'},{kind:'move.mul',value:[1.5],terrain:'pad'}]}),
   ...['valueTarget','highestTier','highestHp'].flatMap(aim=>[
     d('bweapon','c-test-'+aim,{template:gun.id,role:'gun',aim,shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:1}]}),
     d('bsquad','c-test-'+aim,{label:'test',start:100,nMax:300,weapon:'bweapon:c-test-'+aim,death:{minLoss:3,frac:0.2,chance:1},escortMin:0})]),
@@ -376,7 +375,7 @@ test('B4 pad x/z centre boundaries, legacy full-width and malformed range admiss
   for(const pad of [{x0:1},{x1:1},{x0:2,x1:1},{x0:-6,x1:1},{x0:-1,x1:6},{x0:NaN,x1:1}])
     assert.throws(()=>make({pads:[{z0:0,z1:3,mul:2,...pad}]}),/pads/);
 });
-test('B4 two lanes, entry/exit, mutually exclusive move.mul and checkpoint replay',()=>{
+test('B4 two lanes, entry/exit, fixed lateral speed and checkpoint replay',()=>{
   const stage={speed:1,pads:[{x0:-5,x1:0,z0:0,z1:100,mul:2}]};
   const l=make(stage),r=make(stage);
   run(l,30,{tx:-3});run(r,30,{tx:3});
@@ -388,10 +387,9 @@ test('B4 two lanes, entry/exit, mutually exclusive move.mul and checkpoint repla
   assert.deepEqual(run(copy,60,{tx:3}),run(l,60,{tx:3}));assert.equal(copy.digest(),l.digest());
   const z=l.state().squad.z;run(l,1,{dir:0});assert.ok(Math.abs(l.state().squad.z-z-DT)<1e-8);
   const a=make({pads:[{z0:0,z1:100,mul:2}]}),b=make({});
-  for(const bt of [a,b])assert.ok(bt.command({kind:'setMods',add:[{mod:'bmod:c-test-boots',src:'fixture'}]}).ok);
   run(a,15,{dir:1});run(b,15,{dir:1});
-  assert.ok(Math.abs(a.state().squad.vx-VMAX*1.5)<1e-8);
-  assert.ok(Math.abs(b.state().squad.vx-VMAX*1.25)<1e-8);
+  assert.ok(Math.abs(a.state().squad.vx-VMAX)<1e-8);
+  assert.ok(Math.abs(b.state().squad.vx-VMAX)<1e-8);
 });
 
 test('B1 actual production healer excludes rolling drum and boss summon retains movement owner',()=>{
@@ -427,14 +425,13 @@ test('B2 source targetIds selects the shooter and hitTarget independently select
   assert.ok(Math.abs(shot('bfoe:shield','bsquad:c-test-valueTarget',1)-base)<1e-8);
   assert.equal(shot('bfoe:grunt',null,1),shot('bfoe:grunt',null,0));
 });
-test('B4 conditional boots switch lateral speed on pad exit and entry, including restore',()=>{
-  const boot=stage=>{const b=make(stage);assert.ok(b.command({kind:'setMods',add:[{mod:'bmod:c-test-boots',src:'fixture'}]}).ok);return b;};
-  const a=boot({speed:1,pads:[{z0:0,z1:0.45,mul:1.5}]});
-  run(a,15,{dir:1});assert.ok(Math.abs(a.state().squad.vx-VMAX*1.5)<1e-8);
+test('B4 pad entry and exit preserve fixed lateral speed, including restore',()=>{
+  const a=make({speed:1,pads:[{z0:0,z1:0.45,mul:1.5}]});
+  run(a,15,{dir:1});assert.ok(Math.abs(a.state().squad.vx-VMAX)<1e-8);
   const copy=restoreBattle({checkpoint:a.checkpoint(),content:C});
   assert.deepEqual(run(copy,6,{dir:1}),run(a,6,{dir:1}));assert.equal(copy.digest(),a.digest());
-  assert.ok(Math.abs(a.state().squad.vx-VMAX*1.25)<1e-8);
-  const b=boot({speed:1,pads:[{z0:0.21,z1:2,mul:1.5}]});
-  run(b,12,{dir:1});assert.ok(Math.abs(b.state().squad.vx-VMAX*1.25)<1e-8);
-  run(b,5,{dir:1});assert.ok(Math.abs(b.state().squad.vx-VMAX*1.5)<1e-8);
+  assert.ok(Math.abs(a.state().squad.vx-VMAX)<1e-8);
+  const b=make({speed:1,pads:[{z0:0.21,z1:2,mul:1.5}]});
+  run(b,12,{dir:1});assert.ok(Math.abs(b.state().squad.vx-VMAX)<1e-8);
+  run(b,5,{dir:1});assert.ok(Math.abs(b.state().squad.vx-VMAX)<1e-8);
 });
