@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {prepareLevel,buildSegment,segMood,BOSS_GAP,newEndless,bossPatsAt} from '../../assets/core.js';
 import {biomeOf,BUILD,MUTATIONS} from '../../assets/roster.js';
 import {createProductBattleContent,productRequiredAhead} from '../../assets/battle/product.js';
-import {createCampaignSession,projectCampaignStage} from '../../assets/battle/campaign-session.js';
+import {createCampaignSession,restoreCampaignSession,projectCampaignStage} from '../../assets/battle/campaign-session.js';
 import {newCampaignDisplay,syncCampaignView,campaignBotInput} from '../../assets/battle/campaign-view.js';
 import {makeEndlessProduct} from '../../assets/battle/endless-product.js';
 import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
@@ -373,10 +373,16 @@ test('B1-R F05-25 learned king enters three HP phases while early teaching grade
    const phases=[],slots=[];
    let reached=false;
    for(let i=0;i<2400&&!p.result();i++){
+     const before=p.checkpoint();
      p.step({tx:0});
-     const b=p.checkpoint().battle.foes.boss;
+     const after=p.checkpoint(),b=after.battle.foes.boss;
      if(b&&!reached){reached=true;slots.push(Object.keys(b.slots).sort());}
-     for(const c of p.cues())if(c.kind==='bossPhase'){phases.push(c.phase);slots.push(Object.keys(b.slots).sort());}
+     for(const c of p.cues())if(c.kind==='bossPhase'){
+       phases.push(c.phase);slots.push(Object.keys(b.slots).sort());
+       const restored=restoreCampaignSession({content:C,checkpoint:JSON.parse(JSON.stringify(before))});
+       restored.step({tx:0});assert.deepEqual(restored.checkpoint(),after);
+       assert.deepEqual(restoreCampaignSession({content:C,checkpoint:JSON.parse(JSON.stringify(after))}).checkpoint(),after);
+     }
    }
    assert.ok(reached);assert.equal(p.result()?.outcome,'won');
    return {grade:p.checkpoint().battle.config.mode.grade,phases,slots};
@@ -430,19 +436,20 @@ test('B1-R F11-06 G02 rage supplies distinct learned regional supplements and ex
 test('F05-21 real charge warning is cancelled by warning-period HP damage, and JSON resume agrees',()=>{
   let witness=null;
   for(const attackMul of [.03,.06,.12,.24,.48,1,2,4,8,16,32]){
-    const b=battle({}, {attackMul,troops:200,cap:1000,lossMul:.000001});
+    const b=battle({}, {attackMul,troops:200,cap:1000,lossMul:.000001,weapon:'bweapon:shotgun'});
     ok(b.command({kind:'enterArena',boss:'bboss:park',x:0,dz:30,speed:.01,hp:1000}));
     let saved=null, warn=null;
     for(let i=0;i<1200&&!b.result();i++){
       b.step({tx:0});
       const t=b.state().foes.boss?.tele.find(x=>x.kind==='charge');
-      if(t&&!saved){warn=t;saved=b.checkpoint();ok(b.command({kind:'grantTroops',n:800,why:'test'}));}
+      if(t&&!saved){warn=t;saved=b.checkpoint();ok(b.command({kind:'grantTroops',n:800,why:'test'}));ok(b.command({kind:'setWeapon',weapon:'bweapon:rifle'}));}
       if(saved&&b.cues().some(x=>x.kind==='bossStagger'&&x.reason==='charge-block')){
         witness={b,saved,warn};break;
       }
       if(saved&&!t)break;
     }
     if(witness)break;
+    console.log('F05-21 probe',JSON.stringify({attackMul,warn:warn?.hpAtWarn??null,hp:b.view().boss?.hp??null,n:b.view().n,phase:b.facts().phase}));
   }
   assert.ok(witness,'real charge-block witness required');
   const {b,saved,warn}=witness;
@@ -452,7 +459,24 @@ test('F05-21 real charge warning is cancelled by warning-period HP damage, and J
   assert.ok(!cp.foes.boss.tele.some(t=>t.kind==='charge'));
   assert.ok(!b.cues().some(x=>x.kind==='pattern'&&x.pat===warn.pat&&x.ok));
   const restored=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(saved))});
-  ok(restored.command({kind:'grantTroops',n:800,why:'test'}));
+  ok(restored.command({kind:'grantTroops',n:800,why:'test'}));ok(restored.command({kind:'setWeapon',weapon:'bweapon:rifle'}));
   while(restored.facts().tick<b.facts().tick)restored.step({tx:0});
   assert.deepEqual(restored.checkpoint(),cp);
+});
+
+// A real product slam is drawn and judged from the same fixed origin. Fork a
+// checkpoint at the warning; identical ticks except for the player's steering.
+test('F05-26 actual boss slam warning allows a lateral dodge with no boss loss',()=>{
+  const b=battle({}, {troops:20});
+  ok(b.command({kind:'enterArena',boss:'bboss:desert',x:0,dz:10,speed:.01,hp:100000}));
+  let warn=null;
+  for(let i=0;i<480&&!warn&&!b.result();i++){b.step({tx:0});warn=b.view().telegraphs.find(t=>t.source==='boss'&&t.role==='slam');}
+  assert.ok(warn,'actual slam warning');assert.equal(warn.shape,'line');
+  const cp=JSON.parse(JSON.stringify(b.checkpoint())),n=b.view().n;
+  const dodge=restoreBattle({content:C,checkpoint:cp});
+  assert.ok(warn.judgeAt-b.view().t>=1.7,'warning duration');
+  const ticks=Math.ceil((warn.judgeAt-b.view().t)*60)+2;
+  const stayCues=run(b,ticks,{tx:0}),dodgeCues=run(dodge,ticks,{tx:4.4});
+  assert.ok(has(stayCues,'loss',c=>c.cause==='boss'));assert.ok(b.view().n<n);
+  assert.ok(!has(dodgeCues,'loss',c=>c.cause==='boss'));assert.equal(dodge.view().n,n);
 });
