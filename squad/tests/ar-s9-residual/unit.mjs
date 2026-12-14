@@ -700,23 +700,41 @@ test('B1 FINAL D03/D04 declaration uses common repeat and independent summon row
   assert.equal(desc('city','wide',1).every,3);
   assert.equal(desc('city','wide',2).repeat.count,2);
   assert.equal(desc('city','wide',3).repeat.count,2);
+  const wide=battle({}, {troops:200,lossMul:.000001});
+  ok(wide.command({kind:'enterArena',boss:'bboss:city',x:0,dz:28,speed:.01,hp:100000,patternUp:{wide:2}}));
+  const warnings=[], seen=new Set();
+  for(let i=0;i<2400&&!wide.result()&&warnings.length<2;i++){
+    wide.step({tx:warnings.length?4.4:-3});
+    for(const t of wide.state().foes.boss.tele.filter(t=>t.role==='wide')){
+      if(!seen.has(t.at)){seen.add(t.at);warnings.push({x:t.x,at:t.at,squad:wide.view().squad.x});}
+    }
+  }
+  assert.equal(warnings.length,2);assert.ok(warnings.every(w=>w.x===w.squad));
+  assert.ok(warnings[1].x>warnings[0].x+1);
   const observed=[];
   for(const up of [0,2]){
     const p=desc('snow','line',up),rows=up?2:1;
     assert.equal(p.line.rows,rows);
     const b=battle({}, {troops:200,lossMul:.000001});
     ok(b.command({kind:'enterArena',boss:'bboss:snow',x:0,dz:28,speed:.01,hp:100000,patternUp:{line:up}}));
-    let count=null;
+    let count=null,warn,gaps;
     for(let i=0;i<2400&&!b.result();i++){
       b.step({tx:0});
+      warn??=b.state().foes.boss.tele.find(t=>t.role==='line');
       if(b.cues().some(c=>c.kind==='pattern'&&c.ok&&c.pat===1)){
         const live=b.view().foes.filter(f=>f.def==='bfoe:grunt');
-        count=live.length;break;
+        count=live.length;
+        const groups=new Map();
+        for(const f of live){const slots=groups.get(f.z)??[];slots.push(Math.round((f.x-warn.ox+p.spread)*(p.count-1)/(2*p.spread)));groups.set(f.z,slots);}
+        gaps=[...groups.values()].map(slots=>Array.from({length:p.count},(_,j)=>j).filter(j=>!slots.includes(j)));
+        break;
       }
     }
-    assert.equal(count,rows*(p.count-p.line.gaps));
-    observed.push({up,rows,count});
+    assert.equal(count,rows*(p.count-p.line.gaps));assert.equal(gaps.length,rows);
+    assert.ok(gaps.every(g=>g.length===p.line.gaps&&g.every((j,i)=>j===g[0]+i)));
+    observed.push({up,rows,count,gaps});
   }
+  console.log('B1 FINAL D03 independent wide',JSON.stringify(warnings));
   console.log('B1 FINAL D03/D04 declared variants',JSON.stringify(observed));
 });
 
