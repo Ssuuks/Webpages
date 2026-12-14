@@ -18,7 +18,7 @@ const inRange = (list, z) => (list ?? []).filter(w => z >= w.z0 && z <= w.z1);
 const sumAt = (ctx, point) => ctx.at(point).reduce((s, c) => s + c.v, 0);
 
 // ---------------- squad lane: pads, wind, dividers ----------------
-/** One centre-point, inclusive x/z judgement for forward speed and lateral modifiers. Missing x bounds = full width. */
+/** One centre-point, inclusive x/z judgement for forward speed. Missing x bounds = full width. */
 export function padsAt(ctx) {
   const { x, z } = ctx.st.squad;
   return inRange(ctx.stage.pads, z).filter(p => p.x0 === undefined || (x >= p.x0 && x <= p.x1));

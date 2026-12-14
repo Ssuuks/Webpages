@@ -137,8 +137,8 @@ test('drag input places the squad 1:1 in one tick; keyboard keeps acceleration',
   assert.ok(Math.abs(sq.z - 10 * DT) < 1e-12);
   moveSquad(sq, { dir: 0, tx: 99 }, 0);
   assert.equal(sq.x, EDGE);                      // 길 끝에서 멈춘다
-  moveSquad(sq, { dir: 0, tx: EDGE - 0.5 }, 0, 1.5);
-  assert.equal(sq.x, EDGE - 0.5);                // 좌우 속도 배율은 끌기에 쓰이지 않는다
+  moveSquad(sq, { dir: 0, tx: EDGE - 0.5 }, 0);
+  assert.equal(sq.x, EDGE - 0.5);                // 길 끝에서도 즉시 반대 방향으로 이동
   const k = { x: 0, vx: 0, z: 0 };
   moveSquad(k, { dir: 1 }, 0);
   assert.ok(k.vx > 0 && k.vx < VMAX);            // 키보드는 한 틱에 최고 속도가 되지 않는다

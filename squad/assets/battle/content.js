@@ -36,10 +36,9 @@ export const MOD_OWNERS = Object.freeze(['kit', 'cmd', 'skill']);
  *  death.guard  BS stage 7 (before the special death roll): the special is kept w.p. v
  *  heal.periodic BS R5: v soldiers/s back from the pool  heal.mul BS: pool returns (port + periodic) *= v
  *  gain.mul     BS gain pipeline (not gates): amount *= v gate.reduce BS gate path: a gate loss is cut by v (separate)
- *  move.mul     BS R2 lateral speed *= v
  *  attack.mul / attack.speed  BA base attack / attackSpeed *= v (per source kind)
  *  attack.rider BA S3 rider ids[lv-1] on hostile damage slots   attack.profile BA body profile axis key
- *  Composition across instances (one instance per (mod, owner, src), §7.6 A1/A4/A5): multipliers (attack.*, move,
+ *  Composition across instances (one instance per (mod, owner, src), §7.6 A1/A4/A5): multipliers (attack.*,
  *  gain, heal) multiply; reductions (loss.reduce/contact, gate.reduce) multiply their residuals (1 - v) and are made
  *  whole once; heal.periodic adds; evade draws independently per source; profile picks one key; revive and guard fire
  *  per source. Riders dedupe by rider id and keep the first MAX_RIDERS (L2 S3 technical contract, not source stacking). */
@@ -47,7 +46,7 @@ export const MOD_POINTS = Object.freeze({
   'loss.reduce': { owner: 'BS', min: 0, max: 1 }, 'loss.contact': { owner: 'BS', min: 0, max: 1 }, 'loss.evade': { owner: 'BS', min: 0, max: 1 },
   'loss.revive': { owner: 'BS', min: 1, max: 1e6 }, 'death.guard': { owner: 'BS', min: 0, max: 1 },
   'heal.periodic': { owner: 'BS', min: 0, max: 1e6 }, 'heal.mul': { owner: 'BS', min: 0, max: 100 }, 'gain.mul': { owner: 'BS', min: 0, max: 100 },
-  'gate.reduce': { owner: 'BS', min: 0, max: 1 }, 'move.mul': { owner: 'BS', min: 0, max: 10 },
+  'gate.reduce': { owner: 'BS', min: 0, max: 1 },
   'attack.mul': { owner: 'BA', min: 0, max: 1e6 }, 'attack.speed': { owner: 'BA', min: 0, max: 100 },
   'attack.rider': { owner: 'BA', min: 0, max: 0 }, 'attack.profile': { owner: 'BA', min: 0, max: 0 },
   'kit.charge': { owner: 'BA', min: 0, max: 10 }, 'kit.duration': { owner: 'BA', min: 1, max: 10 },
@@ -83,9 +82,6 @@ export function finiteProduct(values, limit = Number.MAX_VALUE) {
   m *= 2 ** e;
   return m < limit ? m : limit;
 }
-/** move.mul technical bound: the composed lateral speed factor stays finite (lane edge and acceleration already bound
- *  the motion; not a balance cap). */
-export const MOVE_MUL_LIMIT = 1e3;
 /** Source kinds a BA contribution may target. */
 export const SOURCE_KINDS = Object.freeze(['body', 'special', 'hero', 'support']);
 const SOURCE_NAMESPACE = Object.freeze({ body: 'bweapon', special: 'bspecial', hero: 'bhero', support: 'bsupport' });
@@ -129,7 +125,7 @@ const battleRules = {
       threshold: opt(obj({basis:enm(RECOVERY_BASES),ratio:num({min:0,max:10}),comparison:enm(['lt','lte'])})),
       minTroops: opt(num({count:true,min:0})), allowReinforcement:opt(bool) }, 'death.guard': { value: perLevel, ...filters },
     'heal.periodic': { value: perLevel }, 'heal.mul': { value: perLevel }, 'gain.mul': { value: perLevel, causes: opt(arr(str, 1, 16)) },
-    'gate.reduce': { value: perLevel }, 'move.mul': { value: perLevel, terrain: opt(enm(['pad', 'offPad'])) },
+    'gate.reduce': { value: perLevel },
     'attack.mul': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4), targetIds: opt(arr(str, 1, 32)) },
     'attack.speed': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4), targetIds: opt(arr(str, 1, 32)) },
     'attack.rider': { ids: arr(str, 1, 10), src: arr(enm(SOURCE_KINDS), 1, 4), targetIds: opt(arr(str, 1, 32)) }, 'attack.profile': { key: str },

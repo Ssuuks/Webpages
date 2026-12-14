@@ -34,16 +34,16 @@ export function createSquad(def, x = 0, z = 0) {
 export const STOP = 100;
 /** R2 movement: input {dir:-1|0|1, tx?:number}. Forward speed `fwd` (0 in arena). Returns nothing; owns x/vx/z.
  *  tx (finger/mouse drag): the squad is placed at tx this tick (1:1 follow, no speed limit; the caller sends the
- *  current x plus the drag delta). dir (keyboard hold): accelerate to VMAX x move.mul (TURN when reversing), brake
- *  with STOP on release. move.mul therefore only scales the keyboard hold. */
-export function moveSquad(sq, input, fwd, vmul = 1) {
+ *  current x plus the drag delta). dir (keyboard hold): accelerate to fixed VMAX (TURN when reversing), brake
+ *  with STOP on release. */
+export function moveSquad(sq, input, fwd) {
   if (input && Number.isFinite(input.tx)) {
     const x = Math.max(-EDGE, Math.min(EDGE, input.tx));
     sq.vx = (x - sq.x) / DT; sq.x = x; sq.z += fwd * DT;
     return;
   }
   const want = input && (input.dir === 1 || input.dir === -1) ? input.dir : 0;
-  const target = want * VMAX * vmul, a = sq.vx && Math.sign(sq.vx) !== Math.sign(target) && target ? TURN : target ? ACCEL : STOP;
+  const target = want * VMAX, a = sq.vx && Math.sign(sq.vx) !== Math.sign(target) && target ? TURN : target ? ACCEL : STOP;
   if (sq.vx < target) sq.vx = Math.min(target, sq.vx + a * DT); else if (sq.vx > target) sq.vx = Math.max(target, sq.vx - a * DT);
   let x = sq.x + sq.vx * DT;
   if (x > EDGE) { x = EDGE; sq.vx = 0; } else if (x < -EDGE) { x = -EDGE; sq.vx = 0; }

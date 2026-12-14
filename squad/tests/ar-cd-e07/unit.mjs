@@ -140,7 +140,7 @@ test('E07 B1/B2: selected legacy loadout facts reach E06 as one command; run/seg
     loadout:{specialCap:4,specials:['bspecial:medic'],specialLevels:{'bspecial:medic':10},facilities:[]},
     stage:{rows:[],props:[],foes:[],speed:0,window:{ahead:120,back:10}}}});
   const b=make(),input={content,facts:{segment:1,weapon:'rifle',weaponLevel:10,ammoLevels:{pierce:5,cure:10},
-    specialLevels:{medic:10},enh:{medic:{l:1},rifle:{l:1}},relics:['guard','boots','resonator','pouch','ladder'],scoped:['supply:revive']}};
+    specialLevels:{medic:10},enh:{medic:{l:1},rifle:{l:1}},relics:['guard','resonator','pouch','ladder'],scoped:['supply:revive']}};
   const plan=(battle,issued,facts=input.facts)=>planEndlessLoadout({...input,facts,activeMods:battle.checkpoint().mods,issued});
   const first=plan(b,{});
   assert.deepEqual(first.unmapped,['relic:ladder']);

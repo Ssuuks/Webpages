@@ -676,14 +676,14 @@ const setFx = (o, fx, ammo) => { o.endless.fx = { ...fx }; if (ammo) o.ammo = am
 test('단계 해금(store.endlessUnlocks): 1회차 엔딩 → 1, + 무한모드 3구간(best ≥ 2) → 2, + 첫 대왕(best ≥ 6) → 3(만든 단계까지). 화염병은 2회차 엔딩, 유물은 3단계의 넷 + 대왕 누적 2·3·4·5번에 하나씩. endlessStage는 그 unl', () => {
   const base4 = ['compass', 'dice', 'megaphone', 'coil'];
   // 24절: 새 유물 여덟(개편 판만 — b2)이 열리는 순서 사이에 끼었다(대왕 누적 1·1·2·3·4·4·6·7번)
-  assert.deepEqual(R.RELIC_IDS, [...base4, 'loot', 'scope', 'fourth', 'resonator', 'pledge', 'drum', 'bag', 'charge', 'ladder', 'pouch', 'ward', 'lucky', 'guard', 'hoard', 'boots', 'cryo', 'powder', 'ap', 'manual']);   // 77절 새 여섯
-  assert.deepEqual(R.RELIC_IDS.map((id) => R.RELICS[id].kings), [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 6, 0, 0, 1, 3, 3, 4, 7]);   // 77절 새 여섯(근위대 · 보물 자루 0)
+  assert.deepEqual(R.RELIC_IDS, [...base4, 'loot', 'scope', 'fourth', 'resonator', 'pledge', 'drum', 'bag', 'charge', 'ladder', 'pouch', 'ward', 'lucky', 'guard', 'hoard', 'cryo', 'powder', 'ap', 'manual']);   // 77절 새 여섯
+  assert.deepEqual(R.RELIC_IDS.map((id) => R.RELICS[id].kings), [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 6, 0, 0, 3, 3, 4, 7]);   // 77절 새 여섯(근위대 · 보물 자루 0)
   const sv = (o) => S.normalize(o);
   const ended1 = { maxL: 61 }, ended2 = { maxL: 75, cyc: { 2: { maxL: 61 } } };
   assert.equal(S.endedCycles(sv(ended2)), 2);
   const openK = (k) => R.RELIC_IDS.filter((id) => k >= R.RELICS[id].kings);
   const nextK = (k) => { const id = R.RELIC_IDS.find((r) => k < R.RELICS[r].kings); return id ? { relic: id, kings: R.RELICS[id].kings } : null; };
-  assert.deepEqual(openK(1), [...base4, 'loot', 'scope', 'guard', 'hoard', 'boots']);
+  assert.deepEqual(openK(1), [...base4, 'loot', 'scope', 'guard', 'hoard']);
   const cases = [
     // [저장, stageMax, { unl, flame, relics, next }]
     [{ maxL: 40, endless: { best: 9, kings: 4 } }, 3, { unl: 0, flame: false, relics: [], next: null }],
@@ -719,7 +719,7 @@ test('단계 해금(store.endlessUnlocks): 1회차 엔딩 → 1, + 무한모드 
   assert.equal(C.CARD.stageMax, 3, '선형 단계는 3(유물)까지 — 5단계는 유물이 하나씩 더 열릴 뿐');
   assert.equal(S.endlessStage(sv({ ...ended1, endless: { best: 9 } })), 1);
   assert.equal(S.endlessUnlocks(sv({ ...ended1, endless: { best: 9 } }), C.CARD.stageMax).unl, 3);
-  assert.deepEqual(S.endlessUnlocks(sv({ ...ended1, endless: { best: 9 } }), C.CARD.stageMax).relics, [...base4, 'loot', 'scope', 'guard', 'hoard', 'boots'], 'best ≥ 6이면 대왕 1번으로 친다(넷째 자리는 2번부터 — 24절 전리품 자루·황금 조준경은 1번)');
+  assert.deepEqual(S.endlessUnlocks(sv({ ...ended1, endless: { best: 9 } }), C.CARD.stageMax).relics, [...base4, 'loot', 'scope', 'guard', 'hoard'], 'best ≥ 6이면 대왕 1번으로 친다(넷째 자리는 2번부터 — 24절 전리품 자루·황금 조준경은 1번)');
 });
 
 test('2단계 옵션: s.endless에는 그 단계가 열려 뜻이 있을 때만 싣는다 — fx(unl ≥ 2, 출격 탄종 Lv2), flame(카드가 있는 판에 true일 때만), relicsOpen(unl ≥ 3). 이어하기는 이상한 값을 고친다', () => {
@@ -4466,13 +4466,13 @@ test('23.2 — 강화판: 독침 세례 범위(발 수·폭)·간격, 돌진 범
     assert.ok(w > lw + 0.4 && w <= lw + 2 * V.slam.ext + 1e-9, `띠 폭 ${w.toFixed(2)}`); }
 });
 test('24절 — 유물: 개편 판은 대신이 없고(코일 지원병 상자·넷째 자리 호위·확성기 파란 칸 그대로) 수집가의 가방은 안 나온다(옛 저장은 전리품 자루로). 새 유물 여덟은 개편 판에만, 셋 중 하나에 같은 갈래는 둘까지', () => {
-  assert.equal(R.RELIC_IDS.length, 23);   // 77절: 새 여섯
+  assert.equal(R.RELIC_IDS.length, 22);   // 77절: 새 여섯
   for (const id of ['loot', 'scope', 'resonator', 'drum', 'charge', 'ladder', 'lucky', 'manual']) { assert.ok(R.RELICS[id] && R.RELICS[id].b2 && R.RELICS[id].tribe, id); assert.equal(R.RELICS[id].cost(), '', `${id}에는 대신이 없다`); }
   for (const id of R.RELIC_IDS) assert.ok(R.RELIC_TRIBE[R.RELICS[id].tribe], `${id} 갈래`);
   const b = C.newEndless({ seed: 31, ...BLD }), o = C.newEndless({ seed: 31, ...CARD3 });
   assert.ok(!C.relicFits(b, 'bag') && C.relicFits(o, 'bag'), '가방은 앞 단계 판에만');
   for (const id of ['loot', 'manual', 'ladder']) assert.ok(!C.relicFits(b, id) && !C.relicFits(o, id), `${id}: 77절 — 개편 판의 새 판에도 안 나온다`);
-  for (const id of ['hoard', 'boots', 'resonator']) assert.ok(C.relicFits(b, id) && !C.relicFits(o, id), `${id}는 개편 판에만`);
+  for (const id of ['hoard', 'resonator']) assert.ok(C.relicFits(b, id) && !C.relicFits(o, id), `${id}는 개편 판에만`);
   const withR = (rl, co = BLD) => C.newEndless({ seed: 31, ...co, relics: rl });
   assert.equal(C.spEscort(withR(['fourth'])), C.SP_ESCORT, '개편 판 넷째 자리: 호위 그대로');
   assert.equal(C.spEscort(withR(['fourth'], { ...CARD3, flame: true })), R.RELICS.fourth.escort, '앞 단계 판은 그대로');
@@ -6404,12 +6404,12 @@ test('75절 — 레벨 접기(66.6): 개편 판의 카드 한 장 = 표 레벨 1
 });
 
 /* ---------- 77절(70.4의 7단계): 유물 열 개 ---------- */
-test('77절 — 유물 열 개(68.4): 뺀 열둘은 개편 판에 안 나오고, 새 여섯(근위대 · 보물 자루 · 강행군 장화 · 냉각 코일 · 화약 전문가 · 철갑탄)이 규칙대로 든다 · 넷째 자리 Lv2 합류 · 공명기 맞물림', () => {
+test('77절 — 유물 아홉 개(68.4, #399): 뺀 열둘은 개편 판에 안 나오고, 새 다섯(근위대 · 보물 자루 · 냉각 코일 · 화약 전문가 · 철갑탄)이 규칙대로 든다 · 넷째 자리 Lv2 합류 · 공명기 맞물림', () => {
   const s0 = C.newEndless({ seed: 31, ...BLD });
   for (const id of R.RELIC_CUT) assert.equal(C.relicFits(s0, id), false, id);
-  for (const id of ['guard', 'hoard', 'boots', 'cryo', 'powder', 'ap', 'pouch', 'ward', 'resonator']) assert.equal(C.relicFits(s0, id), true, id);
+  for (const id of ['guard', 'hoard', 'cryo', 'powder', 'ap', 'pouch', 'ward', 'resonator']) assert.equal(C.relicFits(s0, id), true, id);
   const kept = R.RELIC_IDS.filter((id) => !R.RELIC_CUT.includes(id) && id !== 'bag' && C.relicFits(s0, id));
-  assert.equal(kept.length + (C.relicFits(s0, 'fourth') ? 0 : 1), 10, `열 개 ${kept.join()}`);
+  assert.equal(kept.length + (C.relicFits(s0, 'fourth') ? 0 : 1), 9, `아홉 개 ${kept.join()}`);
   const old = C.newEndless({ seed: 31, start: 40, fire: 10, unl: 3, ammoOpen: R.AMMO_IDS, relicsOpen: R.RELIC_IDS.slice(), flame: true });
   assert.equal(C.relicFits(old, 'guard'), false, '앞 단계 판에는 새 유물이 없다');
   const mk = (relics) => {
@@ -6428,9 +6428,7 @@ test('77절 — 유물 열 개(68.4): 뺀 열둘은 개편 판에 안 나오고,
   // 보물 자루: 희귀 · 전설 확률 ×3
   { const cnt = (h) => { let k = 0; for (let i = 0; i < 2000; i++) if (C.rarityOfT((i + 0.5) / 2000, '', 3, h) >= 2) k++; return k / 2000; };
     const a = cnt(1), b = cnt(R.RELICS.hoard.v); assert.ok(Math.abs(b - 3 * a) < 0.01, `${a} → ${b}`); }
-  // 강행군 장화: 옆으로 +25%
-  { const mv = (relics) => { const s = mk(relics); s.squad.x = 0; s.squad.vx = 5; C.step(s, { dir: 1 }); return s.squad.x; };
-    const a = mv([]), b = mv(['boots']); assert.ok(Math.abs(b / a - R.RELICS.boots.v) < 0.02, `${a} → ${b}`); }
+  assert.ok(!R.RELIC_IDS.includes('boots'));
   // 냉각 코일: 불이 느려짐을 안 지우고, 느려진 좀비는 ×1.5
   { const burn = (relics) => { const s = mk(relics); const f = { id: 9981, kind: 'grunt', x: 0, z: s.squad.z + 30, hp: 1e9, max: 1e9, spd: 0, home: 0, homeDist: 0, r: 0.42, alive: true, awake: true, hitT: -9, slowT: s.t + 9 };
       s.foes = [f]; s.flames = [{ x: 0, z: f.z, w: 3, len: 3, d: 100, t: 9, src: 'flame' }]; C.step(s, { dir: 0 }); return { slow: f.slowT > s.t, d: 1e9 - f.hp }; };
