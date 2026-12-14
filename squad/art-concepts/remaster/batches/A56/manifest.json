@@ -908,6 +908,199 @@
     "totalPreservedCandidates": 14,
     "weaponMasterForm": "Simplified fictional gun silhouette inventory art and icon, not realistic firearm illustration; no mechanical design.",
     "historicalWeaponRoleCandidates": 3,
-    "userDirectionV02": "2026-12-14: Rapid should be a thin piercing-style ammo form, not stopwatch. All three guns must look like guns rather than role emblems, simplified icon silhouette rather than realism."
+    "userDirectionV02": "2026-12-14: Rapid should be a thin piercing-style ammo form, not stopwatch. All three guns must look like guns rather than role emblems, simplified icon silhouette rather than realism.",
+    "commonAmmoV03": {
+      "status": "CANDIDATE_USER_REVIEW",
+      "adoption": "PENDING",
+      "userDirection": "공통 탄 원화 하나에 원형 문장 슬롯을 놓고 효과 기호 합성. 미니 아이콘에는 같은 효과 기호만 사용.",
+      "master": {
+        "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/common-v03/ap4-ammo-common-v03.png",
+        "filename": "ap4-ammo-common-v03.png",
+        "gitBlobSha": "adbad1d221cd7a47310b692843b081551066b74a",
+        "sha256": "0b05f3396ac1b08a79bf29ecd461740ea4bfd5627f0a3aaa32ffa31d7bf528ad",
+        "bytes": 871526,
+        "driveFileId": "1l8TxWzRfKbH0htGthVuqjFnnIRSjPGho",
+        "driveUrl": "https://drive.google.com/file/d/1l8TxWzRfKbH0htGthVuqjFnnIRSjPGho/view?usp=drivesdk",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA"
+      },
+      "glyphs": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/common-v03/pierce-glyph-v03.png",
+          "filename": "pierce-glyph-v03.png",
+          "gitBlobSha": "f5b02623d85e052cc68fa885f1e4203ecd38e362",
+          "sha256": "2372355bb39922e0fb195de07561ba4babf946e79b206dd5a6ff42a694971b82",
+          "bytes": 3268,
+          "driveFileId": "1XDky_kI1j7CY6fuTJZNEV5-bzz3t_MWa",
+          "driveUrl": "https://drive.google.com/file/d/1XDky_kI1j7CY6fuTJZNEV5-bzz3t_MWa/view?usp=drivesdk",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "ammoKey": "pierce",
+          "catalogId": "bmod:ally-ammo-pierce"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/common-v03/burst-glyph-v03.png",
+          "filename": "burst-glyph-v03.png",
+          "gitBlobSha": "037c3a073dd72b153df2e6d9cc251025775ee9ad",
+          "sha256": "718a4c420d6cac2c81b73bb0841cf4812595d76f6470ad5eacc48efaf413bb5d",
+          "bytes": 6452,
+          "driveFileId": "1IOR2TUMfq_JfbZmDIPCnjgLdlDmNVlHl",
+          "driveUrl": "https://drive.google.com/file/d/1IOR2TUMfq_JfbZmDIPCnjgLdlDmNVlHl/view?usp=drivesdk",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "ammoKey": "burst",
+          "catalogId": "bmod:ally-ammo-burst"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/common-v03/rapid-glyph-v03.png",
+          "filename": "rapid-glyph-v03.png",
+          "gitBlobSha": "a1394782c89a6d7982b5a02992bb5177d4ab8f51",
+          "sha256": "dd306e0c87d91ee5833cca5b2e2462ed05f84cbbd52268b5bf5366a9d518cd37",
+          "bytes": 5371,
+          "driveFileId": "1IganOASMtLceU5uHkuji6hDgcKlB6pQI",
+          "driveUrl": "https://drive.google.com/file/d/1IganOASMtLceU5uHkuji6hDgcKlB6pQI/view?usp=drivesdk",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "ammoKey": "rapid",
+          "catalogId": "bmod:ally-ammo-rapid"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/common-v03/frost-glyph-v03.png",
+          "filename": "frost-glyph-v03.png",
+          "gitBlobSha": "904ef6c352487c2e2517ebbce1ad2278d1e54ba5",
+          "sha256": "1afd0c8aa2060fdb03e339c7325394e7608e448d2d24a65c9014e2193096a71b",
+          "bytes": 10301,
+          "driveFileId": "1j6abjvYkXqAyBeQeFUgYXYZig1zCWVHg",
+          "driveUrl": "https://drive.google.com/file/d/1j6abjvYkXqAyBeQeFUgYXYZig1zCWVHg/view?usp=drivesdk",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "ammoKey": "frost",
+          "catalogId": "bmod:ally-ammo-frost"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/common-v03/shock-glyph-v03.png",
+          "filename": "shock-glyph-v03.png",
+          "gitBlobSha": "714e2428cfbf9bbd2c42a7bf691a84da79e5a4bf",
+          "sha256": "0fe4d9849d2c7c77167ca721bd326539f9a82af7ca2be032bc60946f12b14b75",
+          "bytes": 4484,
+          "driveFileId": "1vIElW_cdEmHu2_ZnZQcHN3LGbRVWiBNH",
+          "driveUrl": "https://drive.google.com/file/d/1vIElW_cdEmHu2_ZnZQcHN3LGbRVWiBNH/view?usp=drivesdk",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "ammoKey": "shock",
+          "catalogId": "bmod:ally-ammo-shock"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/common-v03/acid-glyph-v03.png",
+          "filename": "acid-glyph-v03.png",
+          "gitBlobSha": "cd267d06cf1a7a0343f8c4ffd399929ec7f84773",
+          "sha256": "9a8df8945b6fb3ca5a85ecbcd38aeae4ac9111ed1e63e5f0f71784c96fe95b17",
+          "bytes": 5259,
+          "driveFileId": "1PR3L3VXzKYpD8YhfIme8Z4rKRZdg5vnl",
+          "driveUrl": "https://drive.google.com/file/d/1PR3L3VXzKYpD8YhfIme8Z4rKRZdg5vnl/view?usp=drivesdk",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "ammoKey": "acid",
+          "catalogId": "bmod:ally-ammo-acid"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/common-v03/execute-glyph-v03.png",
+          "filename": "execute-glyph-v03.png",
+          "gitBlobSha": "7f38b8778cb3327343830682a003939f9abc68bc",
+          "sha256": "e4e3a6a3081b073732c8643cd9d9bb76ca5aae9d11e45792fc3d5448580dfa81",
+          "bytes": 6940,
+          "driveFileId": "1xwusK1TaQJMmEUSR-QLoYjRgNNl-eMax",
+          "driveUrl": "https://drive.google.com/file/d/1xwusK1TaQJMmEUSR-QLoYjRgNNl-eMax/view?usp=drivesdk",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "ammoKey": "execute",
+          "catalogId": "bmod:ally-ammo-execute"
+        }
+      ],
+      "comparisons": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/common-v03/ammo-common-preview-light-v03.png",
+          "filename": "ammo-common-preview-light-v03.png",
+          "gitBlobSha": "b0fb15465994d3148dc0d528b1f2e61464e7b06b",
+          "sha256": "dd921f6c6f554c7e4dd44b28ceb61747b5524aaf0b59e83dc098999e9b7567d7",
+          "bytes": 161503,
+          "driveFileId": "1gfSQy-T9of5-skYMgyBIheQRt6b40FaM",
+          "driveUrl": "https://drive.google.com/file/d/1gfSQy-T9of5-skYMgyBIheQRt6b40FaM/view?usp=drivesdk",
+          "dimensions": [
+            1200,
+            770
+          ],
+          "mode": "RGB"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/common-v03/ammo-common-preview-dark-v03.png",
+          "filename": "ammo-common-preview-dark-v03.png",
+          "gitBlobSha": "528fd1651ad0ca490843e3419fb386ee23b05959",
+          "sha256": "06e539fa80a9b863e0260813b1cbdf8430d7940e6327e8479d328b3669e36e92",
+          "bytes": 153505,
+          "driveFileId": "1JpFE8tlC1pMsvv3NhyG4Gy4jad-oW7-R",
+          "driveUrl": "https://drive.google.com/file/d/1JpFE8tlC1pMsvv3NhyG4Gy4jad-oW7-R/view?usp=drivesdk",
+          "dimensions": [
+            1200,
+            770
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "previewComposition": {
+        "base": "blank original",
+        "glyphCenter": [
+          620,
+          623
+        ],
+        "glyphSize": [
+          360,
+          360
+        ],
+        "referenceCanvas": [
+          1254,
+          1254
+        ],
+        "usage": "review only; not a binding or product specification",
+        "miniPreviewSizes": [
+          48,
+          24,
+          18
+        ]
+      },
+      "source": {
+        "master": "ImageGen fictional capsule with blank round medallion; alpha preserved",
+        "glyphs": "original geometric UI glyphs rendered separately and composited for comparison; same glyph file shared between both displays"
+      },
+      "quality": "Visual composite bright/dark; 18px symbol-only concept readable; final product crop/contrast/size U02. Base alpha 0..255, bbox alpha128 [137,120,1119,1140].",
+      "productApplied": false,
+      "referenceOnly": true,
+      "runtimeAdoption": false,
+      "noReplacement": "V02 assets and status unchanged; common design is alternative candidate, no new assetKey, no adoption, no runtime wiring."
+    }
   }
 }
