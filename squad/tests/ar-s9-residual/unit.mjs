@@ -2,15 +2,16 @@
 // These tests exercise the active BR and owner reducers; view projection is not canvas acceptance.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {prepareLevel,buildSegment,segMood,BOSS_GAP,newEndless,bossPatsAt,dps} from '../../assets/core.js';
+import {prepareLevel,buildSegment,segMood,BOSS_GAP,newEndless,bossPatsAt,dps,rerollCards,supportFor} from '../../assets/core.js';
 import {biomeOf,BUILD,MUTATIONS,BOSS_PAT,BOSS_FLOOR} from '../../assets/roster.js';
-import {createProductBattleContent,productRequiredAhead} from '../../assets/battle/product.js';
+import {createProductBattleContent,productRequiredAhead,productBindings} from '../../assets/battle/product.js';
 import {createCampaignSession,restoreCampaignSession,projectCampaignStage} from '../../assets/battle/campaign-session.js';
 import {newCampaignDisplay,syncCampaignView,campaignBotInput} from '../../assets/battle/campaign-view.js';
 import {makeEndlessProduct,arenaOf} from '../../assets/battle/endless-product.js';
 import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
 import {bossDefinition} from '../../assets/battle/foes.js';
 import {createProgress} from '../../assets/domain/progress.js';
+import {planCampaignSettlement} from '../../assets/domain/settlement.js';
 import {createDefense,reduceDefense,defenseFacts} from '../../assets/domain/defense.js';
 import {wallet,port} from '../ar-m02/fixtures.mjs';
 import {raidRecord,GUARD} from '../../assets/guard.js';
@@ -771,5 +772,54 @@ test('B1 FINAL F04-11 generated fork safe path skips reward, risk path earns it'
     if(risk){assert.equal(receipts[0].key,'campaign:prop:'+crate.id);assert.equal(receipts[0].claimed,true);}
     assert.ok(p.view().squad.z>=d.z1+30-d.z0);assert.ok(p.facts().n>0);
     console.log('B1 FINAL fork',JSON.stringify({risk,receipts,n:p.facts().n}));
+  }
+});
+
+
+test('B1 FINAL F10-03 generated rich reward changes the eligible card, lean does not guarantee rarity',()=>{
+  let witness;
+  for(let seed=1;seed<=120&&!witness;seed++){
+    const seg=2;if(segMood(seed,seg)!=='rich')continue;
+    const s=newEndless({seed,start:200,fire:12,build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost']});
+    Object.assign(s.endless,{seg,mood:'rich',offer:[{k:'gun',n:1}]});
+    const lean=clone(s);lean.endless.mood='lean';
+    assert.equal(rerollCards(s),true);assert.equal(rerollCards(lean),true);
+    const i=s.endless.offer.findIndex(c=>c.rich===1);
+    if(i>=0){witness={seed,seg,i,rich:s.endless.offer[i],lean:lean.endless.offer[i]};}
+  }
+  assert.ok(witness);assert.equal(witness.rich.n,2);assert.equal(witness.lean.n,1);
+  assert.equal(witness.rich.k,witness.lean.k);assert.equal(witness.lean.rich,undefined);
+  console.log('B1 FINAL mood rarity',JSON.stringify(witness));
+});
+
+test('B1 FINAL F07-06/F11-02 full ammo swap and actual rarity card selection issue BR modifiers',()=>{
+  const screen=newEndless({seed:531,start:200,fire:12,build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost'],supply:{revive:true}});
+  screen.endless.fx={pierce:2,frost:3};
+  const p=makeEndlessProduct({content:C,screen,runId:'s9-ammo-choice'});
+  for(let i=0;i<6000&&p.facts().phase!=='offer'&&!p.session.result();i++)p.step(campaignBotInput(p.screen));
+  assert.equal(p.facts().phase,'offer',JSON.stringify(p.facts()));
+  const cp=p.checkpoint();
+  assert.ok(cp.mode.policy.endless.fx.pierce&&cp.mode.policy.endless.fx.frost);
+  // Actual generated offer state; fix only the chosen card's rarity and type
+  // to isolate the same legal selection for the three branches.
+  for(const n of [1,2,3]){
+    const fixture=clone(cp),card={k:'fx',a:'rapid',n};
+    fixture.mode.offer.options[0].card=card;fixture.mode.policy.endless.offer[0]=card;
+    const branch=makeEndlessProduct({content:C,checkpoint:fixture});
+    const token=branch.offerToken();assert.equal(branch.choose(0,'pierce',token),true);
+    const save=branch.checkpoint(),fx=save.mode.policy.endless.fx;
+    assert.equal(fx.pierce,undefined);assert.ok(fx.frost>0);assert.equal(fx.rapid,1);
+    assert.equal(Object.values(fx).filter(v=>v>0).length,2);
+    const enh=save.mode.policy.endless.bld.enh?.rapid;
+    assert.equal(enh?.r??0,n===2?1:0);assert.equal(enh?.l??0,n===3?1:0);
+    for(const [rank,expect] of [['rare',n===2],['legend',n===3]]){
+      for(const mod of productBindings['enh:rapid.'+rank])assert.equal(save.battle.mods.some(m=>m.mod===mod),expect);
+    }
+    for(const mod of productBindings['ammo:pierce'])assert.ok(!save.battle.mods.some(m=>m.mod===mod));
+    const resume=makeEndlessProduct({content:C,checkpoint:JSON.parse(JSON.stringify(save))});
+    assert.deepEqual(resume.checkpoint(),save);assert.equal(resume.choose(0,'pierce',token),false);
+    for(let i=0;i<60;i++){branch.step({tx:0});resume.step({tx:0});}
+    assert.deepEqual(branch.checkpoint(),resume.checkpoint());
+    console.log('B1 FINAL ammo rarity',JSON.stringify({n,fx,enh,mods:save.battle.mods.filter(m=>m.src.includes('enh:rapid'))}));
   }
 });
