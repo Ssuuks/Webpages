@@ -2,14 +2,16 @@
 // These tests exercise the active BR and owner reducers; view projection is not canvas acceptance.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {prepareLevel,buildSegment,segMood,BOSS_GAP,newEndless,bossPatsAt} from '../../assets/core.js';
+import {prepareLevel,buildSegment,segMood,BOSS_GAP,newEndless,bossPatsAt,dps,rerollCards,supportFor} from '../../assets/core.js';
 import {biomeOf,BUILD,MUTATIONS,BOSS_PAT} from '../../assets/roster.js';
-import {createProductBattleContent,productRequiredAhead} from '../../assets/battle/product.js';
+import {createProductBattleContent,productRequiredAhead,productBindings} from '../../assets/battle/product.js';
 import {createCampaignSession,restoreCampaignSession,projectCampaignStage} from '../../assets/battle/campaign-session.js';
 import {newCampaignDisplay,syncCampaignView,campaignBotInput} from '../../assets/battle/campaign-view.js';
-import {makeEndlessProduct} from '../../assets/battle/endless-product.js';
+import {makeEndlessProduct,arenaOf} from '../../assets/battle/endless-product.js';
 import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
+import {bossDefinition} from '../../assets/battle/foes.js';
 import {createProgress} from '../../assets/domain/progress.js';
+import {planCampaignSettlement} from '../../assets/domain/settlement.js';
 import {createDefense,reduceDefense,defenseFacts} from '../../assets/domain/defense.js';
 import {wallet,port} from '../ar-m02/fixtures.mjs';
 import {raidRecord,GUARD} from '../../assets/guard.js';
@@ -455,6 +457,7 @@ test('F05-21 real charge warning is cancelled by warning-period HP damage, and J
   const {b,saved,warn}=witness;
   const cp=b.checkpoint(), body=b.view().boss;
   assert.ok(warn.hpAtWarn-body.hp>=body.maxHp*.08-1e-9);
+  assert.ok(warn.extent.length>20&&b.view().t<warn.goAt,'actual long-range warning block before motion');
   assert.ok(body.z>warn.oz);
   assert.ok(!cp.foes.boss.tele.some(t=>t.kind==='charge'));
   assert.ok(!b.cues().some(x=>x.kind==='pattern'&&x.pat===warn.pat&&x.ok));
@@ -602,4 +605,403 @@ test('B1 FINAL F01-03 slam permits exit and prevents re-entry until judgement',(
   assert.equal(losses.length,0);assert.equal(b.facts().n,n);
   assert.ok(b.view().squad.x>0.5,'cannot move back into warned line');
   assert.deepEqual(re.checkpoint(),b.checkpoint());
+});
+
+test('B1 FINAL F11-06/F05-25 G02 generated late/king supplier retains learned bits and rage exception',()=>{
+  function generatedArena(seg,rage,learn){
+    const seed=531,screen=newEndless({seed,start:200,fire:12,build:2,unl:3});
+    const lv=buildSegment(seed,seg,200,1,0,{bk:true,terrain:true,obs:true});
+    Object.assign(screen,{L:lv.L,params:lv.params,bossHp:lv.bossHp,bossRef:lv.arrive,refFire:lv.fireE,refMul:lv.refMul});
+    screen.endless.seg=seg;screen.endless.mut=Array(rage).fill('rage');
+    if(learn!==undefined)screen.learn=learn;
+    return {screen,cmd:arenaOf(C,screen)};
+  }
+  for(const seg of [6,7,12,13,18,19,24]){
+    const {screen,cmd}=generatedArena(seg,2);
+    const base=C.battle.require('bboss',cmd.boss).data.patterns.map(p=>p.role);
+    const assigned=bossPatsAt(screen,seg,base);
+    const d=bossDefinition(C,cmd.boss,cmd.extraPatterns,cmd.kingPatterns,cmd.patternUp);
+    for(const {k,up} of assigned){
+      assert.equal(cmd.patternUp[k],up);
+      assert.equal(d.patterns.find(p=>p.role===k).up??0,up);
+    }
+    assert.equal(cmd.escortHp,Math.max(1,Math.round(BOSS_PAT.charge.hp*.1*dps(screen.bossRef,0,screen.refFire)*(screen.refMul||1))));
+    assert.equal(cmd.lossReference,undefined);
+    if(seg%6===0){
+      assert.deepEqual(cmd.kingPatterns,generatedArena(seg,0).cmd.kingPatterns);
+      assert.equal(cmd.extraPatterns,undefined);
+      assert.deepEqual(d.phases.map(p=>p.below),[.75,.5,.25]);
+    }else for(const role of base)assert.ok(d.patterns.some(p=>p.role===role));
+    console.log('B1 FINAL G02 supplier',JSON.stringify({seg,extra:cmd.extraPatterns,king:cmd.kingPatterns,bits:cmd.patternUp,reference:screen.bossRef,escortHp:cmd.escortHp}));
+  }
+  const locked=generatedArena(13,2,[]).cmd;
+  assert.ok(Object.keys(locked.patternUp).every(k=>k==='slam'));assert.equal(locked.extraPatterns,undefined);
+  assert.equal(locked.patternUp.slam&1,0);
+  // Use the exact generated arena command (only scale time/HP for isolation).
+  let witness;
+  for(let seg=13;seg<=23;seg++)if(seg%6){
+    const a=generatedArena(seg,2);
+    if((a.cmd.patternUp.charge??0)&2){witness=a;break;}
+  }
+  assert.ok(witness);
+  const {cmd}=witness,b=battle({}, {troops:100,lossMul:.000001});
+  ok(b.command({...cmd,dz:28,speed:.01,hp:100000}));
+  let warn,saved,oldIds;
+  for(let i=0;i<2400&&!warn&&!b.result();i++){
+    oldIds=new Set(b.state().foes.active.map(x=>x.id));
+    b.step({tx:0});warn=b.state().foes.boss?.tele.find(t=>t.kind==='charge');
+  }
+  assert.ok(warn,'actual late enhanced charge warning');
+  saved=b.checkpoint();
+  const escort=saved.foes.active.filter(f=>!oldIds.has(f.id)&&f.def==='bfoe:runner');
+  assert.equal(escort.length,9);
+  for(const f of escort)assert.equal(b.l2view().entity(f.l2).maxHp,cmd.escortHp);
+  const drawn=b.view().telegraphs.find(t=>t.role==='charge');
+  assert.ok(Math.abs(drawn.width-(2.2+2*BOSS_PAT.charge.ext2))<1e-9);
+  assert.ok(drawn.length>20&&Math.abs(drawn.length-Math.hypot(warn.x-warn.ox,warn.z-warn.oz))<1e-8);
+  assert.ok(Math.abs(warn.at-warn.goAt-BOSS_PAT.charge.dash)<1e-8);
+  let early=0;
+  while(b.view().t<warn.goAt+.12){b.step({tx:0});early+=b.cues().filter(c=>c.kind==='loss'&&c.cause==='boss').length;}
+  assert.equal(early,0);assert.ok(b.view().boss.z<warn.oz&&b.view().boss.z>warn.dashZ);
+  const re=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+  let ram=null,spawns=0;
+  for(let i=0;i<40&&!ram;i++){
+    b.step({tx:0});re.step({tx:0});assert.deepEqual(re.cues(),b.cues());
+    spawns+=b.cues().filter(c=>c.kind==='bossEscort').length;
+    ram=b.cues().find(c=>c.kind==='bossRam');
+  }
+  assert.ok(ram&&ram.hit&&ram.z<3);assert.equal(spawns,0);assert.ok(b.view().t>=warn.at-1e-8);
+  assert.deepEqual(re.checkpoint(),b.checkpoint());
+  // Fork the very same generated 28m enhanced warning into a lateral dodge.
+  const dodge=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(saved))});
+  let miss=null,missLosses=0,mid=null,duplicates=0;
+  for(let i=0;i<240&&!miss&&!dodge.result();i++){
+    dodge.step({tx:4.4});
+    if(mid){mid.step({tx:4.4});assert.deepEqual(mid.cues(),dodge.cues());}
+    const c=dodge.cues();
+    miss=c.find(x=>x.kind==='bossRam');
+    missLosses+=c.filter(x=>x.kind==='loss'&&x.cause==='boss').length;
+    duplicates+=c.filter(x=>x.kind==='bossEscort').length;
+    if(!mid&&dodge.view().t>=warn.goAt+.1&&!miss)mid=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(dodge.checkpoint()))});
+  }
+  assert.ok(miss&&!miss.hit&&mid);assert.equal(missLosses,0);assert.equal(duplicates,0);
+  assert.ok(Math.abs(miss.z-ram.z-BOSS_PAT.charge.near)<1e-8);
+  assert.ok(Math.abs(miss.until-dodge.view().t-BOSS_PAT.charge.miss)<1e-8);
+  assert.deepEqual(mid.checkpoint(),dodge.checkpoint());
+  console.log('B1 FINAL V01 long enhanced dodge',JSON.stringify({length:drawn.length,miss,missLosses,duplicates}));
+  console.log('B1 FINAL enhanced charge',JSON.stringify({seg:witness.screen.endless.seg,count:escort.length,hp:cmd.escortHp,width:drawn.width,length:drawn.length,dash:warn.at-warn.goAt,ram}));
+});
+
+test('B1 FINAL F05-26 fixed boss damage does not shrink with remaining troops; no legacy reference floor',()=>{
+  const losses=[];
+  for(const troops of [40,10,1]){
+    const b=battle({}, {troops});
+    ok(b.command({kind:'enterArena',boss:'bboss:desert',x:0,dz:10,speed:.01,hp:100000}));
+    let warn;
+    for(let i=0;i<480&&!warn&&!b.result();i++){b.step({tx:0});warn=b.view().telegraphs.find(t=>t.role==='slam');}
+    assert.ok(warn);
+    const re=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+    const n=b.facts().n,ticks=Math.ceil((warn.judgeAt-b.view().t)*60)+2;
+    const hit=run(b,ticks,{tx:0}).filter(c=>c.kind==='loss'&&c.cause==='boss');
+    const miss=run(re,ticks,{tx:4.4}).filter(c=>c.kind==='loss'&&c.cause==='boss');
+    assert.equal(hit.length,1);assert.ok(hit[0].raw>0);assert.equal(b.facts().n,Math.max(0,n-hit[0].amount));
+    assert.equal(miss.length,0);assert.equal(re.facts().n,n);
+    losses.push({n,raw:hit[0].raw,after:b.facts().n,dodge:re.facts().n});
+  }
+  assert.ok(losses.every(x=>x.raw===losses[0].raw));assert.equal(losses.at(-1).after,0);
+  console.log('B1 FINAL D00 fixed damage',JSON.stringify(losses));
+});
+
+test('B1 FINAL D03/D04 declaration uses common repeat and independent summon rows, not previous-attack flags',()=>{
+  const desc=(id,role,u)=>bossDefinition(C,'bboss:'+id,undefined,undefined,{[role]:u}).patterns.find(x=>x.role===role);
+  assert.equal(desc('city','wide',0).repeat,undefined);
+  assert.equal(desc('city','wide',1).every,3);
+  assert.equal(desc('city','wide',2).repeat.count,2);
+  assert.equal(desc('city','wide',3).repeat.count,2);
+  const wide=battle({}, {troops:200,lossMul:.000001});
+  ok(wide.command({kind:'enterArena',boss:'bboss:city',x:0,dz:28,speed:.01,hp:100000,patternUp:{wide:2}}));
+  const warnings=[], seen=new Set();
+  for(let i=0;i<2400&&!wide.result()&&warnings.length<2;i++){
+    wide.step({tx:warnings.length?4.4:-3});
+    for(const t of wide.state().foes.boss.tele.filter(t=>t.role==='wide')){
+      if(!seen.has(t.at)){seen.add(t.at);warnings.push({x:t.x,at:t.at,squad:wide.view().squad.x});}
+    }
+  }
+  assert.equal(warnings.length,2);assert.ok(warnings.every(w=>w.x===w.squad));
+  assert.ok(warnings[1].x>warnings[0].x+1);
+  const observed=[];
+  for(const up of [0,2]){
+    const p=desc('snow','line',up),rows=up?2:1;
+    assert.equal(p.line.rows,rows);
+    const b=battle({}, {troops:200,lossMul:.000001});
+    ok(b.command({kind:'enterArena',boss:'bboss:snow',x:0,dz:28,speed:.01,hp:100000,patternUp:{line:up}}));
+    let count=null,warn,gaps;
+    for(let i=0;i<2400&&!b.result();i++){
+      b.step({tx:0});
+      warn??=b.state().foes.boss.tele.find(t=>t.role==='line');
+      if(b.cues().some(c=>c.kind==='pattern'&&c.ok&&c.pat===1)){
+        const live=b.view().foes.filter(f=>f.def==='bfoe:grunt');
+        count=live.length;
+        const groups=new Map();
+        for(const f of live){const slots=groups.get(f.z)??[];slots.push(Math.round((f.x-warn.ox+p.spread)*(p.count-1)/(2*p.spread)));groups.set(f.z,slots);}
+        gaps=[...groups.values()].map(slots=>Array.from({length:p.count},(_,j)=>j).filter(j=>!slots.includes(j)));
+        break;
+      }
+    }
+    assert.equal(count,rows*(p.count-p.line.gaps));assert.equal(gaps.length,rows);
+    assert.ok(gaps.every(g=>g.length===p.line.gaps&&g.every((j,i)=>j===g[0]+i)));
+    observed.push({up,rows,count,gaps});
+  }
+  console.log('B1 FINAL D03 independent wide',JSON.stringify(warnings));
+  console.log('B1 FINAL D03/D04 declared variants',JSON.stringify(observed));
+});
+
+// Isolate authored terrain bands rather than substituting hand-authored walls.
+test('B1 FINAL F01-03/F04-12 generated maze blocks a closed crossing and admits its opening before a gate',()=>{
+  const lv=findLevel(l=>l.lanes?.some(v=>v.k==='maze'&&v.open.length));
+  const maze=lv.lanes.find(v=>v.k==='maze'&&v.open.length), [side,lo,hi]=maze.open[0];
+  const p=projected(lv), shift=20-maze.z0;
+  const walls=p.walls.filter(w=>w.z0>=maze.z0-1e-8&&w.z1<=maze.z1+1e-8).map(w=>({...w,z0:w.z0+shift,z1:w.z1+shift}));
+  const w=walls.find(w=>Math.abs(w.z1-lo-shift)<1e-7);
+  assert.ok(w&&w.z0<w.z1);
+  const rows=p.rows.filter(r=>r.z>=maze.z0&&r.z<=maze.z1).map(r=>({...r,z:r.z+shift}));
+  const b=battle({speed:lv.speed,rows,walls});let blocked=0,crossed=false,selected=null;
+  for(let i=0;i<3000&&!b.result();i++){
+    const z=b.view().squad.z, tx=z<w.z0+1?w.x-.65:w.x+.65;
+    b.step({tx});const v=b.view().squad;
+    if(b.cues().some(c=>c.kind==='blocked'))blocked++;
+    if(v.z>=w.z0+1&&v.z<w.z1)assert.ok(v.x<w.x);
+    if(v.z>=lo+shift&&v.z<=hi+shift&&v.x>w.x)crossed=true;
+    for(const c of b.cues())if(c.kind==='gate'&&c.z>=hi+shift&&crossed&&!selected){
+      selected=c;assert.equal(c.cell,side+1);
+    }
+    if(selected)break;
+  }
+  assert.ok(blocked>0&&crossed&&selected,JSON.stringify({blocked,crossed,selected}));
+  const re=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+  for(let i=0;i<30;i++){b.step({tx:w.x+.65});re.step({tx:w.x+.65});}
+  assert.deepEqual(b.checkpoint(),re.checkpoint());
+  console.log('B1 FINAL generated maze',JSON.stringify({side,lo,hi,blocked,selected}));
+});
+
+test('B1 FINAL F04-08 generated gaunt saws actually run before a selected gate',()=>{
+  const lv=findLevel(l=>l.rows.some(r=>r.kind==='gaunt')),r=lv.rows.find(r=>r.kind==='gaunt'),p=projected(lv);
+  const source=p.props.filter(x=>x.def==='bprop:saw'&&x.z<r.z&&r.z-x.z<30);
+  assert.ok(source.length);
+  const shift=40-r.z,props=source.map(x=>({...x,z:x.z+shift})),rows=p.rows.filter(x=>x.z===r.z).map(x=>({...x,z:40}));
+  const b=battle({speed:lv.speed,props,rows});
+  const target=rows[0].cells[1],tx=(target.x0+target.x1)/2;
+  let saw=false,gate=null;
+  for(let i=0;i<1200&&!gate&&!b.result();i++){
+    b.step({tx});saw||=b.view().field.props.some(x=>x.def==='bprop:saw');
+    gate=b.cues().find(c=>c.kind==='gate')??null;
+  }
+  assert.ok(saw&&gate);assert.equal(gate.cell,1);assert.equal(b.view().field.row,1);
+  console.log('B1 FINAL generated gaunt',JSON.stringify({saws:props.length,gate,loss:b.view().losses.saw??0}));
+});
+
+
+// Actual owner receipt/claim path using an isolated generated campaign chunk.
+// No crate HP, lane or reward is invented; high fire isolates the branch choice.
+function chunkSession(lv,props,foes,divs,shift,runId){
+  const level={...clone(lv),rows:[],props:props.map(p=>({...p,z:p.z+shift})),foes:foes.map(f=>({...f,z:f.z+shift})),
+    divs:divs.map(d=>({...d,z0:d.z0+shift,z1:d.z1+shift})),lanes:[],saws:[],rocks:[],mines:[],pads:[],winds:[],fires:[],
+    arenaZ:Math.max(...props.map(p=>p.z+shift),...divs.map(d=>d.z1+shift))+80};
+  return createCampaignSession({content:C,level,runId,biome:biomeOf(lv.L).id,bossGap:BOSS_GAP,start:200,fire:100,weapon:'rifle'});
+}
+test('B1 FINAL F04-03 generated key and rival crates open on their respective lanes once',()=>{
+  const lv=findLevel(l=>l.props.some(p=>p.key&&l.props.some(q=>q.id!==p.id&&q.z===p.z&&q.kind==='crate'&&q.reward?.type==='men')));
+  const key=lv.props.find(p=>p.key&&lv.props.some(q=>q.id!==p.id&&q.z===p.z&&q.kind==='crate'&&q.reward?.type==='men'));
+  const rival=lv.props.find(q=>q.id!==key.id&&q.z===key.z&&q.kind==='crate'&&q.reward?.type==='men');
+  for(const target of [key,rival]){
+    const p=chunkSession(lv,[key,rival],[],[],45-key.z,'key-'+target.id),tx=(target.x0+target.x1)/2;
+    for(let i=0;i<1200&&p.view().squad.z<50&&!p.result();i++)p.step({tx});
+    const receipts=p.view().rewards;
+    assert.equal(receipts.length,1,JSON.stringify({target:target.id,receipts}));
+    assert.equal(receipts[0].key,'campaign:prop:'+target.id);assert.equal(receipts[0].claimed,true);
+    const re=restoreCampaignSession({content:C,checkpoint:JSON.parse(JSON.stringify(p.checkpoint()))});
+    for(let i=0;i<30;i++){p.step({tx});re.step({tx});}
+    assert.deepEqual(p.checkpoint(),re.checkpoint());assert.equal(re.view().rewards.length,1);
+    console.log('B1 FINAL key choice',JSON.stringify({target:target.reward.type,receipts}));
+  }
+});
+test('B1 FINAL F04-11 generated fork safe path skips reward, risk path earns it',()=>{
+  const lv=findLevel(l=>l.divs?.some(d=>d.wall&&l.props.some(p=>p.id===d.wall)&&l.props.some(p=>p.fork&&p.kind==='crate'&&p.z>=d.z0&&p.z<=d.z1)));
+  const d=lv.divs.find(d=>d.wall&&lv.props.some(p=>p.id===d.wall)&&lv.props.some(p=>p.fork&&p.kind==='crate'&&p.z>=d.z0&&p.z<=d.z1));
+  const wall=lv.props.find(p=>p.id===d.wall),crate=lv.props.find(p=>p.fork&&p.kind==='crate'&&p.z>=d.z0&&p.z<=d.z1);
+  const foes=lv.foes.filter(f=>f.z>=d.z0&&f.z<=d.z1);
+  for(const risk of [false,true]){
+    const p=chunkSession(lv,[wall,crate],foes,[d],30-d.z0,'fork-'+risk);
+    const tx=(crate.x0+crate.x1)/2*(risk?1:-1);
+    for(let i=0;i<1800&&p.view().squad.z<d.z1+30-d.z0+4&&!p.result();i++)p.step({tx});
+    const receipts=p.view().rewards;
+    assert.equal(receipts.length,risk?1:0,JSON.stringify({risk,receipts}));
+    if(risk){assert.equal(receipts[0].key,'campaign:prop:'+crate.id);assert.equal(receipts[0].claimed,true);}
+    assert.ok(p.view().squad.z>=d.z1+30-d.z0);assert.ok(p.facts().n>0);
+    console.log('B1 FINAL fork',JSON.stringify({risk,receipts,n:p.facts().n}));
+  }
+});
+
+
+test('B1 FINAL F10-03 generated rich reward changes the eligible card, lean does not guarantee rarity',()=>{
+  let witness;
+  for(let seed=1;seed<=120&&!witness;seed++){
+    const seg=2;if(segMood(seed,seg)!=='rich')continue;
+    const s=newEndless({seed,start:200,fire:12,build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost']});
+    Object.assign(s.endless,{seg,mood:'rich',offer:[{k:'gun',n:1}]});
+    const lean=clone(s);lean.endless.mood='lean';
+    assert.equal(rerollCards(s),true);assert.equal(rerollCards(lean),true);
+    const i=s.endless.offer.findIndex(c=>c.rich===1);
+    if(i>=0){witness={seed,seg,i,rich:s.endless.offer[i],lean:lean.endless.offer[i]};}
+  }
+  assert.ok(witness);assert.equal(witness.rich.n,2);assert.equal(witness.lean.n,1);
+  assert.equal(witness.rich.k,witness.lean.k);assert.equal(witness.lean.rich,undefined);
+  console.log('B1 FINAL mood rarity',JSON.stringify(witness));
+});
+
+test('B1 FINAL F07-06/F11-02 full ammo swap and actual rarity card selection issue BR modifiers',()=>{
+  const screen=newEndless({seed:531,start:200,fire:12,build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost'],supply:{revive:true}});
+  screen.endless.fx={pierce:2,frost:3};
+  const p=makeEndlessProduct({content:C,screen,runId:'s9-ammo-choice'});
+  for(let i=0;i<6000&&p.facts().phase!=='offer'&&!p.session.result();i++)p.step(campaignBotInput(p.screen));
+  assert.equal(p.facts().phase,'offer',JSON.stringify(p.facts()));
+  const cp=p.checkpoint();
+  assert.ok(cp.mode.policy.endless.fx.pierce&&cp.mode.policy.endless.fx.frost);
+  // Actual generated offer state; fix only the chosen card's rarity and type
+  // to isolate the same legal selection for the three branches.
+  for(const n of [1,2,3]){
+    const fixture=clone(cp),card={k:'fx',a:'rapid',n};
+    fixture.mode.offer.options[0].card=card;fixture.mode.policy.endless.offer[0]=card;
+    const branch=makeEndlessProduct({content:C,checkpoint:fixture});
+    const token=branch.offerToken();assert.equal(branch.choose(0,'pierce',token),true);
+    const save=branch.checkpoint(),fx=save.mode.policy.endless.fx;
+    assert.equal(fx.pierce,undefined);assert.ok(fx.frost>0);assert.equal(fx.rapid,1);
+    assert.equal(Object.values(fx).filter(v=>v>0).length,2);
+    const enh=save.mode.policy.endless.bld.enh?.rapid;
+    assert.equal(enh?.r??0,n===2?1:0);assert.equal(enh?.l??0,n===3?1:0);
+    for(const [rank,expect] of [['rare',n===2],['legend',n===3]]){
+      for(const mod of productBindings['enh:rapid.'+rank])assert.equal(save.battle.mods.some(m=>m.mod===mod),expect);
+    }
+    for(const mod of productBindings['ammo:pierce'])assert.ok(!save.battle.mods.some(m=>m.mod===mod));
+    const resume=makeEndlessProduct({content:C,checkpoint:JSON.parse(JSON.stringify(save))});
+    assert.deepEqual(resume.checkpoint(),save);assert.equal(resume.choose(0,'pierce',token),false);
+    for(let i=0;i<60;i++){branch.step({tx:0});resume.step({tx:0});}
+    assert.deepEqual(branch.checkpoint(),resume.checkpoint());
+    console.log('B1 FINAL ammo rarity',JSON.stringify({n,fx,enh,mods:save.battle.mods.filter(m=>m.src.includes('enh:rapid'))}));
+  }
+});
+
+
+test('B1 FINAL F08-03 actual lost campaign sessions count to three, supported win caps stars and preserves receipt semantics',()=>{
+  const source=prepareLevel(1,1),level={...clone(source),rows:[],foes:[],props:[],saws:[],divs:[],lanes:[],pads:[],winds:[],fires:[],rocks:[],mines:[],arenaZ:1};
+  const play=(runId,start,fire)=>{
+    const p=createCampaignSession({content:C,level,runId,biome:biomeOf(level.L).id,bossGap:BOSS_GAP,start,fire,weapon:'rifle'});
+    for(let i=0;i<12000&&!p.result();i++)p.step({tx:0});
+    assert.ok(p.result(),JSON.stringify(p.facts()));
+    return p;
+  };
+  const terms=(support=false,receipt=false)=>({par:source.par,support,receipt,coinPct:0,joyPct:0,coinMultiplier:1,
+    activity:{spGot:0,heroUses:0,spUp:0,flips:0},deck:[],runLead:null,anyInput:true});
+  let progress=createProgress();
+  for(let i=1;i<=3;i++){
+    const p=play('s9-three-loss-'+i,1,0);
+    assert.equal(p.result().outcome,'lost');
+    const f=p.settlementFacts(),plan=planCampaignSettlement(progress,f,terms());
+    assert.equal(plan.ok,true,JSON.stringify(plan));
+    progress=plan.progress;assert.equal(progress.fails[1],i);
+    assert.equal(progress.fails[1]>=3,i===3);
+  }
+  const own={start:12,fire:100},aid=supportFor(source,own);
+  assert.ok(aid>0);
+  const p=play('s9-help-win',own.start+aid,own.fire),f=p.settlementFacts();
+  assert.equal(p.result().outcome,'won');assert.equal(p.result().troops.start,own.start+aid);
+  const paid=planCampaignSettlement(progress,f,terms(true));
+  assert.equal(paid.ok,true,JSON.stringify(paid));assert.equal(paid.result.stars,1);
+  assert.equal(paid.progress.stars[1],1);assert.equal(paid.progress.fails[1],0);
+  const duplicate=planCampaignSettlement(paid.progress,f,terms(true,true));
+  assert.equal(duplicate.already,true);assert.equal(duplicate.steps.length,0);
+  const previous=clone(progress);previous.stars[1]=3;
+  assert.equal(planCampaignSettlement(previous,f,terms(true)).progress.stars[1],3);
+  console.log('B1 FINAL three-loss help',JSON.stringify({aid,start:p.result().troops.start,end:p.result().troops.end,stars:paid.result.stars}));
+});
+
+
+// Independent review V01: the damage threshold is a warning-period counter,
+// not a way to cancel an already committed movement. Keep the real BR/L2
+// attack pipeline and compare JSON-restored execution, without injecting HP.
+test('B1 FINAL V01 long charge damage after motion starts cannot block the committed dash',()=>{
+  let witness=null;
+  for(const attackMul of [.48,1,2,4,8,16,32]){
+    const b=battle({}, {attackMul,troops:1,cap:1000,lossMul:.000001,weapon:'bweapon:shotgun'});
+    ok(b.command({kind:'enterArena',boss:'bboss:park',x:0,dz:28,speed:.01,hp:1000,patternUp:{charge:1}}));
+    let warn=null,started=false,re=null,ram=null,stagger=0,spawns=0;
+    for(let i=0;i<1800&&!b.result();i++){
+      b.step({tx:0});
+      if(re){re.step({tx:0});assert.deepEqual(re.cues(),b.cues());}
+      warn??=b.state().foes.boss?.tele.find(x=>x.kind==='charge');
+      if(!warn)continue;
+      if(!started&&b.view().t>=warn.goAt+.02){
+        if(!b.state().foes.boss?.tele.some(t=>t.kind==='charge'))break;
+        assert.ok(warn.extent.length>20&&b.view().boss.z<warn.oz);
+        started=true;
+        ok(b.command({kind:'grantTroops',n:999,why:'test'}));
+        ok(b.command({kind:'setWeapon',weapon:'bweapon:rifle'}));
+        re=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+      }
+      if(!started)continue;
+      const c=b.cues();
+      stagger+=c.filter(x=>x.kind==='bossStagger'&&x.reason==='charge-block').length;
+      spawns+=c.filter(x=>x.kind==='bossEscort').length;
+      ram=c.find(x=>x.kind==='bossRam');
+      if(ram||!b.state().foes.boss?.tele.some(t=>t.kind==='charge'))break;
+    }
+    const hp=b.view().boss?.hp??0,delta=warn?warn.hpAtWarn-hp:0;
+    console.log('B1 FINAL V01 late damage probe',JSON.stringify({attackMul,started,delta,hp,ram,stagger,spawns}));
+    if(started&&hp>0&&delta>=1000*BOSS_PAT.charge.block){
+      assert.ok(ram?.hit,'must complete despite threshold damage after motion begins');
+      assert.equal(stagger,0);assert.equal(spawns,0);
+      assert.deepEqual(re.checkpoint(),b.checkpoint());
+      witness={attackMul,delta,hp,ram};break;
+    }
+  }
+  assert.ok(witness,'actual post-start threshold damage witness required');
+  console.log('B1 FINAL V01 late damage',JSON.stringify(witness));
+});
+
+// Independent review V02: compare damage specifically from the second
+// common repeat activation (other boss abilities may overlap that tick).
+test('B1 FINAL V02 second independent wide warning resolves to real hit or dodge',()=>{
+  const b=battle({}, {troops:200});
+  ok(b.command({kind:'enterArena',boss:'bboss:city',x:0,dz:10,speed:.01,hp:100000,patternUp:{wide:2}}));
+  const seen=new Set();let first=null,second=null,cp=null;
+  for(let i=0;i<1800&&!b.result()&&!second;i++){
+    b.step({tx:0});
+    for(const t of b.state().foes.boss.tele.filter(t=>t.role==='wide')){
+      if(seen.has(t.at))continue;
+      seen.add(t.at);
+      if(!first)first=t;else{second=t;cp=b.checkpoint();}
+    }
+  }
+  assert.ok(first&&second&&cp&&second.at>first.at);
+  const source=cp.foes.boss.l2,ab=second.ability,pat=second.pat;
+  const damage=p=>p.l2view().ledger()[source]?.byAbility?.[ab]?.portDamage??0;
+  const initial=damage(b);
+  assert.ok(initial>0,'first wide actually hit');
+  function resolve(tx){
+    const p=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(cp))});
+    const re=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(cp))});
+    let resolved=false,loss=[];
+    for(let i=0;i<240&&!p.result();i++){
+      p.step({tx});re.step({tx});assert.deepEqual(p.cues(),re.cues());
+      const c=p.cues();if(c.some(x=>x.kind==='pattern'&&x.pat===pat&&x.ok)){
+        resolved=true;loss=c.filter(x=>x.kind==='loss'&&x.cause==='boss');break;
+      }
+    }
+    assert.ok(resolved);assert.deepEqual(p.checkpoint(),re.checkpoint());
+    return {delta:damage(p)-initial,loss,n:p.facts().n};
+  }
+  const hit=resolve(0),miss=resolve(4.4);
+  assert.ok(hit.delta>0&&hit.loss.some(x=>x.amount>0),'second wide actual damage');
+  assert.equal(miss.delta,0,'second wide actual avoidance');
+  console.log('B1 FINAL V02 second wide',JSON.stringify({firstDamage:initial,hit,miss}));
 });

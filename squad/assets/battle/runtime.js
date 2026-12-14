@@ -14,7 +14,7 @@ import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemp
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
-import { BOSS_PAT } from '../roster.js';
+import { BOSS_PAT, BOSS_PATTERN_VARIANTS } from '../roster.js';
 import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
@@ -623,9 +623,9 @@ function runtime(cfg, content, st0, l20, ports) {
       const hit=(t,x)=>{
         const sh=content.l2.require('l2ability',t.ability).data.shape;
         return sh.kind==='line'&&anyPart(shape,{...shape,x,z:sq.z},p=>
-          inLine(t.ox,t.oz,t.dx,t.dz,sh.length.value,sh.width.value,p));
+          inLine(t.ox,t.oz,t.dx,t.dz,t.extent?.length??sh.length.value,t.extent?.width??sh.width.value,p));
       };
-      const guarded=st.foes.boss.tele.filter(t=>['slam','wide','double'].includes(t.role)&&!hit(t,prevX));
+      const guarded=st.foes.boss.tele.filter(t=>BOSS_PATTERN_VARIANTS[t.role]?.guardReentry===true&&!hit(t,prevX));
       const enters=x=>guarded.some(t=>hit(t,x));
       if(enters(sq.x)){
         let safe=prevX,unsafe=sq.x;
@@ -873,7 +873,8 @@ function runtime(cfg, content, st0, l20, ports) {
           windowCheck(stage);
         } else {
           defOf(content, cmd.boss, 'bboss'); admitEncounter(cmd, 'enterArena', true);
-          const boss=BE.bossDefinition(content,cmd.boss,cmd.extraPatterns,cmd.kingPatterns);
+          const boss=BE.bossDefinition(content,cmd.boss,cmd.extraPatterns,cmd.kingPatterns,cmd.patternUp);
+          BE.validateBossReference(cmd);
           admitArenaShapes(ctx.stage,content,'enterArena.stage',sq.z,st.field,boss);
         }
         st.clock.epoch++;
@@ -1262,12 +1263,16 @@ function runtime(cfg, content, st0, l20, ports) {
     if (inArena) need(!!boss, 'foes.boss', 'arena needs a boss');
     if (boss) {
       known('bboss', boss.def, 'foes.boss');
-      const d = BE.bossDefinition(content,boss.def,boss.extraPatterns,boss.kingPatterns);
+      const d = BE.bossDefinition(content,boss.def,boss.extraPatterns,boss.kingPatterns,boss.patternUp);
+      BE.validateBossReference(boss);
       int(boss.phase, 0, d.phases.length, 'foes.boss.phase');
       const slots = boss.phase === 0 ? d.slots : d.phases[boss.phase - 1].slots;
       need(canonical(boss.slots) === canonical(Object.fromEntries(slots.map(x => [x.role, x.ability]))), 'foes.boss.slots', 'slots differ from the boss phase');
       need(Array.isArray(boss.pats) && boss.pats.length === d.patterns.length, 'foes.boss.pats', 'pattern clocks');
-      for (const t of boss.tele) need(Object.values(boss.slots).includes(t.ability) && d.patterns[t.pat]?.role === t.role && t.kind === (d.patterns[t.pat].kind ?? 'strike'), 'foes.boss.tele', 'telegraph ability not installed');
+      for (const t of boss.tele) {
+        need(Object.values(boss.slots).includes(t.ability) && d.patterns[t.pat]?.role === t.role && t.kind === (d.patterns[t.pat].kind ?? 'strike'), 'foes.boss.tele', 'telegraph ability not installed');
+        need(canonical(t.extent??null)===canonical(BE.bossExtent(d.patterns[t.pat],content.l2.require('l2ability',t.ability).data,t)??null),'foes.boss.tele.extent','pattern extent differs');
+      }
       need(boss.rep === null || (!!d.patterns[boss.rep.pat]?.repeat && Number.isSafeInteger(boss.rep.left) && boss.rep.left >= 1), 'foes.boss.rep', 'repeat');
       need(Number.isFinite(boss.gapT), 'foes.boss.gapT', 'gap clock');
       if(d.king)need(Number.isFinite(boss.calmUntil)&&Number.isFinite(boss.holdSlamUntil)&&Array.isArray(boss.fresh)&&
@@ -1279,7 +1284,14 @@ function runtime(cfg, content, st0, l20, ports) {
         // The boss holds still while a telegraph is pending: the drawn origin is the judged origin.
         const be = l2.entity(boss.l2);
         for (const t of boss.tele) {
-          need(t.ox === be.x && t.oz === be.z, 'foes.boss.tele', 'telegraph origin differs from the boss position');
+          if(t.goAt!==undefined){
+            need(t.kind==='charge'&&Number.isFinite(t.goAt)&&Math.abs(t.at-t.goAt-BOSS_PAT.charge.dash)<1e-8&&
+              Number.isFinite(t.dashX)&&Math.abs(t.dashX)<=EDGE&&Number.isFinite(t.dashZ),
+              'foes.boss.tele.dash','invalid committed dash');
+            const k=Math.max(0,Math.min(1,(c.t-t.goAt)/BOSS_PAT.charge.dash));
+            need(Math.abs(be.x-(t.ox+(t.dashX-t.ox)*k))<1e-7&&Math.abs(be.z-(t.oz+(t.dashZ-t.oz)*k))<1e-7,
+              'foes.boss.tele.dash','body differs from committed dash position');
+          }else need(t.ox === be.x && t.oz === be.z, 'foes.boss.tele', 'telegraph origin differs from the boss position');
           if(t.hpAtWarn!==undefined)need(t.kind==='charge'&&Number.isFinite(t.hpAtWarn)&&t.hpAtWarn>0&&t.hpAtWarn<=be.maxHp,'foes.boss.tele.hpAtWarn','charge warning HP');
         }
       } else need(!boss.tele.length && boss.rep === null, 'foes.boss', 'a downed boss keeps no telegraph');

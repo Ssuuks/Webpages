@@ -601,18 +601,30 @@ export const BOSS_PAT = {
   volley: { name: '독침 세례', n: 3, gap: 0.7, cd: 6, first: 2.5, hit: 0.12, gap2: 0.5, cd2: 4.5, n2: 5, r2: 1.3, text: () => '독침을 잇달아 던져요 — 계속 움직이세요' },
   line: { name: '좀비 장벽', n: 7, hp: 1.2, gap: 2.8, cd: 7, first: 4, cd2: 5, row2: 4, text: () => '길을 가로지르는 졸개 줄 — 빈틈으로 빠지거나 쏴서 뚫으세요' },
   charge: { name: '돌진', warn: 1.0, dash: 0.35, minD: 4, cd: 6.5, first: 3.5, cd2: 4.5, ext2: 0.6, block: 0.08, blockStun: 0.6, push: 3, n: 6, n2: 9, hp: 0.8, hit: 0.2, miss: 0.4, near: 0.8,
-    text: () => `한 칸을 겨누고(주황 띠) 분대 앞까지 들이받아요 — 겨누는 동안 보스 체력 ${Math.round(BOSS_PAT.charge.block * 100)}%를 깎으면 막아서 뒤로 밀어내요. 못 막으면 보스가 코앞에 남고, 띠 안에 있으면 병력 ${Math.round(BOSS_PAT.charge.hit * 100)}%를 잃어요` },   // 93절: 예전엔 1.5초 서 있다 2m만 뛰어 '공짜로 쏘는 때'였다. warn: 겨누기(분대가 선 칸 — 비키는 데 드는 시간이 길면 공정성 규칙만큼 늘린다) · dash: 들이받는 초(분대 앞까지 다) · minD: 이만큼 떨어져 있어야 시작 · ext2: 범위 확대면 띠가 칸 밖으로 · blockStun: 막으면 비틀(예전 1초) · push: 막으면 뒤로 밀려나는 m · hit: 받히면 병력 몫(바닥 BOSS_FLOOR.charge) · miss: 빗나가면 비틀 · near: 빗나간 뒤 분대 앞 이만큼에 남는다(붙으러 온다)   // stop: 돌진이 분대 앞 이만큼(m)에서 멈춘다(바로 붙지 않게) · 42절: 숨 고르기(warn) 동안 질주 좀비 n마리(범위 확대 n2)가 함께 나오고, 그동안 보스 최대 체력의 block을 깎으면 돌진을 막는다(비틀거림)
-  wide: { name: '넓은 내려찍기', pad: 0.25, then2: 0.6, text: () => '세 칸 중 두 칸을 한꺼번에 내려찍어요 — 남은 가장자리 칸으로' },
+    text: () => `한 칸을 겨누고(주황 띠) 분대 앞까지 들이받아요 — 겨누는 동안 보스 체력 ${Math.round(BOSS_PAT.charge.block * 100)}%를 깎으면 막아서 뒤로 밀어내요. 못 막으면 보스가 코앞에 남고, 띠 안에 있으면 공격 피해를 받아요` },   // 93절: 예전엔 1.5초 서 있다 2m만 뛰어 '공짜로 쏘는 때'였다. warn: 겨누기(분대가 선 칸 — 비키는 데 드는 시간이 길면 공정성 규칙만큼 늘린다) · dash: 들이받는 초(분대 앞까지 다) · minD: 이만큼 떨어져 있어야 시작 · ext2: 범위 확대면 띠가 칸 밖으로 · blockStun: 막으면 비틀(예전 1초) · push: 막으면 뒤로 밀려나는 m · hit: 받히면 병력 몫(바닥 BOSS_FLOOR.charge) · miss: 빗나가면 비틀 · near: 빗나간 뒤 분대 앞 이만큼에 남는다(붙으러 온다)   // stop: 돌진이 분대 앞 이만큼(m)에서 멈춘다(바로 붙지 않게) · 42절: 숨 고르기(warn) 동안 질주 좀비 n마리(범위 확대 n2)가 함께 나오고, 그동안 보스 최대 체력의 block을 깎으면 돌진을 막는다(비틀거림)
+  wide: { name: '넓은 내려찍기', pad: 0.25, then2: 0.6, text: () => '넓은 띠를 내려찍어요 — 예고 범위 밖으로' },
   double: { name: '연속 내려찍기', then: 0.3, text: () => '내려찍은 뒤 지금 선 칸을 곧바로 한 번 더' },
   // 83절: 길의 것을 쓰는 보스(개편 판 13 · 18구간부터 — 배정표와 따로 얹는다, core TRAP3.bossRoll · bossFire)
   drumroll: { name: '드럼통 굴리기', text: () => '드럼통 셋을 굴려요 — 보스 가까이서 쏘아 터뜨리면 보스도 다쳐요' },
   firespray: { name: '불 뿌리기', text: () => '선 칸에 불을 뿌려요 — 바닥이 붉어지면 옆 칸으로' },   // 옛 저장(23절 전)의 보스만 — 지금은 내려찍기의 간격 강화판
 };
+// S9-D03/D04: generation supplies a bitmask; the pattern definition, not
+// the executor, owns its resolved numeric patches. Nested repeat/line
+// fields are merged by the common composition path. No cross-attack memory.
+export const BOSS_PATTERN_VARIANTS=Object.freeze({
+  slam:{guardReentry:true,1:{repeat:{count:2},afterWarn:BOSS_PAT.slam.then},2:{extent:{widthAdd:2*BOSS_PAT.slam.ext}}},
+  volley:{1:{every:BOSS_PAT.volley.cd2,repeat:{gap:BOSS_PAT.volley.gap2}},2:{repeat:{count:BOSS_PAT.volley.n2},extent:{radiusScale:BOSS_PAT.volley.r2}},minEvery:BOSS_PAT.volley.cd*BUILD.bossPat.cdFloor},
+  line:{base:{line:{rows:1}},1:{every:BOSS_PAT.line.cd2},2:{line:{rows:2,dz:BOSS_PAT.line.row2}},minEvery:BOSS_PAT.line.cd*BUILD.bossPat.cdFloor},
+  charge:{1:{every:BOSS_PAT.charge.cd2,reserveWindow:true},2:{extent:{widthAdd:2*BOSS_PAT.charge.ext2},escortCount:BOSS_PAT.charge.n2,reserveWindow:true},minEvery:BOSS_PAT.charge.cd*BUILD.bossPat.cdFloor},
+  wide:{guardReentry:true,1:{every:3},2:{repeat:{count:2},afterWarn:BOSS_PAT.wide.then2}},
+  double:{guardReentry:true},
+});
 /* 출격 보급품(무한모드 개편 판 — ENDGAME.md 27절): 출격 카드의 '함께 출격'에서 코인으로 사서 그 판에만 쓴다(출격하는 순간 코인이 빠지고 고른 것은 비워진다).
    men: 시작 병력 ×v · legend: 보스 뒤 첫 카드에서 강화가 있는 장 하나가 전설 · revive: 병력이 0이 되는 순간 한 번, 그 구간 바닥선의 v배로 되살아난다
    relic: 열린 유물 하나를 처음부터 쥐고 출발 [값은 초안 — 보스 30마리 판의 벌이가 4,800코인쯤] */
 /* 보스 피해의 바닥(무한모드 개편 판 — ENDGAME.md 30절): 보스 공격은 지금 병력의 몫(밟기 12% · 내려찍기 25% · 독침 세례)이라 병력이 줄수록 덜 아파,
    이미 밀린 판이 한참 끌렸다. 그 구간 기준 병력(s.bossRef — 보스 앞에 도착할 것으로 본 병력)의 이 몫보다는 덜 잃지 않는다(병력이 기준의 절반쯤 넘으면 그대로) */
+// Legacy reference only; S9-D00 retires this compensator from live BR.
 export const BOSS_FLOOR = { stomp: 0.04, slam: 0.1, spit: 0.04, charge: 0.08 };   // 0.06·0.15·0.06에서는 약한 빌드(정밀)가 빌드 균형 띠 밖으로 밀려 낮췄다
 export const SUPPLY = {
   men: { name: '증원 부대', cost: 300, v: 1.5, text: () => `시작 병력 ×${SUPPLY.men.v}` },
@@ -628,9 +640,9 @@ export const BOSS_PAT_UP = { 1: '간격 단축', 2: '범위 확대', 3: '간격 
 export const BOSS_PAT_UPTEXT = {
   slam: { 1: '내려찍은 뒤 지금 선 칸을 곧바로 한 번 더', 2: '빨간 띠가 칸 경계를 넘어 넓어요' },
   volley: { 1: '더 빨리, 더 자주 던져요', 2: '독침이 더 많고 넓게 떨어져요' },
-  line: { 1: '졸개 줄이 더 자주 와요', 2: '졸개 줄이 두 겹 — 빈틈이 서로 옆 칸이에요' },
+  line: { 1: '졸개 줄이 더 자주 와요', 2: '졸개 줄이 두 겹 — 각 줄의 빈틈을 보세요' },
   charge: { 1: '더 자주 들이받아요', 2: '띠가 칸 밖으로 넓어요' },
-  wide: { 1: '내려찍을 때마다 두 칸을 넓게', 2: '넓게 찍은 뒤 안전 칸이 반대쪽으로 옮겨 한 번 더' },
+  wide: { 1: '넓은 내려찍기가 더 자주 와요', 2: '넓은 내려찍기가 한 번 더 와요 — 새 예고를 보세요' },
 };
 /* 72절: 2회차가 가르치는 개편 판(무한모드)의 것 — 2회차의 그 레벨 L에서 처음 나오고(그 레벨에 반드시 한 번 · 45m 앞에서 이름과 한 줄),
    그 레벨을 깨면 무한모드에도 나온다(store.learnedOf). 2회차를 다 깨면 무한모드는 예전 그대로, 2회차 레벨은 배운 것을 섞어 쓰고 3회차부터는 다 섞는다.

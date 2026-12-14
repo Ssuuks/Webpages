@@ -22,6 +22,8 @@ export const TRAP3 = {
 export const PHYS = { blast: 1, wall: 1.5, push: 0.8, near: 0.03, fire: 1, fuse: 1, melt: 1, saw: 1, sawBite: 0.5, sawRate: 1.5, sawHorde: { from: 7, p: 0.25, ahead: 6 }, snipe: 1, shatter: 2 };
 
 export const WEAPON = [1, 1.35, 1.7, 2.1, 2.5, 2.8, 3.1, 3.4, 3.7, 4];
+// Generation/reference estimate only, never the live BR attack.
+export function referenceDps(n,tier=0,fireLv=0){return n<=0?0:6*n**.8*WEAPON[tier<0?0:tier>WEAPON.length-1?WEAPON.length-1:tier]*(1+.05*fireLv);}
 
 export const FOE_BASE = {
   grunt: { r: 0.42, spd: 3.2, home: 0.9, homeDist: 24 },

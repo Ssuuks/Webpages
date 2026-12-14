@@ -1,5 +1,5 @@
 // E07 product game generation, progression, and mode policies; BR/L2 owns combat.
-import {PHYS,TRAP3,FOE_BASE,FOE2,WEAPON} from './catalog/combat-tuning.js';
+import {PHYS,TRAP3,FOE_BASE,FOE2,WEAPON,referenceDps} from './catalog/combat-tuning.js';
 
 export { TRAP3, WEAPON };
 
@@ -195,7 +195,7 @@ const has = (L, m) => L >= UNLOCK[m];
 
 /* ---------- 공통 수식 ---------- */
 // Generation/reference estimate only; BR computes the actual attack.
-export function dps(n,tier=0,fireLv=0){return n<=0?0:6*n**.8*WEAPON[clamp(tier,0,WEAPON.length-1)]*(1+.05*fireLv);}
+export const dps=referenceDps;
 
 /* 몸 반지름 상한: 보통 2.4m, 개편 판은 BUILD.narrow(세 칸 길 — 갈림 벽·세 칸 게이트·세 칸 내려찍기 — 한 칸(3.3m)에 몸이 들어가게, ENDGAME.md 20.2).
    step·buildSegment·botTarget이 그 판에 맞춰 정한다(화면은 마지막 step의 값을 쓴다) */

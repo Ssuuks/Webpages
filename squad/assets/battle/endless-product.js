@@ -1,8 +1,8 @@
 // Existing G02 generation and rules, applied to detached candidates. BR never steps
 // legacy state; the only commits are typed BR commands + the matching mode record.
 import {BOSS_GAP,ENDLESS,finishEndlessModePolicy,applyEndlessCratePolicy,
-  segInfo,segFloor,segCoins,eggP,mutLv,mutRaw,spMax,pickCard,rerollCards,fxOf,petsOf,bossPatsAt} from '../core.js';
-import {biomeOf,CALL,RES,FOG_X,MUTATIONS,BUILD} from '../roster.js';
+  segInfo,segFloor,segCoins,eggP,mutLv,mutRaw,spMax,pickCard,rerollCards,fxOf,petsOf,bossPatsAt,dps} from '../core.js';
+import {biomeOf,CALL,RES,FOG_X,MUTATIONS,BUILD,BOSS_PAT} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView,hiddenPropKeys} from './campaign-view.js';
 import {planEndlessLoadout} from './endless-loadout.js';
@@ -30,18 +30,23 @@ function kitResonanceOf(hero,supports,resonance={}){
   }
   return out;
 }
-function arenaOf(content,s){
+export function arenaOf(content,s){
   const boss='bboss:'+biomeOf(s.L).id, seg=s.endless.seg;
   const base=content.battle.require('bboss',boss).data.patterns.map(p=>p.role);
   // Count only new roles; continue through the same learned order.
   // The frozen supplier did not add rage.more on king segments.
-  const extra=mutLv(s,'rage')&&segInfo(seg).tag!=='super'
-    ?bossPatsAt(s,seg,base).slice(1).map(p=>p.k):[];
+  const learned=bossPatsAt(s,seg,base);
   const king=s.endless.bld&&segInfo(seg).tag==='super'&&(!s.learn||s.learn.includes('king'))
-    ?bossPatsAt(s,seg).map(p=>p.k).filter(k=>k!=='slam').slice(0,4):undefined;
+    ?learned.map(p=>p.k).filter(k=>k!=='slam').slice(0,4):undefined;
+  const extra=king===undefined?learned.map(p=>p.k).filter(k=>!base.includes(k)):[];
+  const roles=king===undefined?[...base,...extra]:[...base,'slam',...king];
+  const patternUp=Object.fromEntries(learned.filter(p=>roles.includes(p.k)).map(p=>[p.k,p.up]));
+  const reference=s.bossRef;
   return {kind:'enterArena',boss,dz:BOSS_GAP,hp:s.bossHp,speed:s.params.bossWalk,
     ...(king!==undefined?{kingPatterns:king}:{}),
-    ...(extra.length?{extraPatterns:extra}:{})};
+    ...(extra.length?{extraPatterns:extra}:{}),
+    patternUp,
+    ...(reference>0?{escortHp:Math.max(1,Math.round(BOSS_PAT.charge.hp*.1*dps(reference,0,s.refFire||0)*(s.refMul||1)))}:{})};
 }
 
 // The oracle's edge fog is proportional to the current troop count, not a fixed-damage zone.
