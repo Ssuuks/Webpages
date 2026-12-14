@@ -124,3 +124,24 @@ test('1회차 끝은 L115 승리: 그 전에는 끝난 회차가 없다', () => 
   assert.equal(endedCycles(save(115)), 0);
   assert.equal(endedCycles(save(116)), 1);
 });
+
+// 실플레이 피드백(2026-12-14): 손가락·마우스 끌기는 1:1(속도 한도 없음), 키보드는 가속(ACCEL·VMAX) 그대로.
+import { moveSquad } from '../../assets/battle/squad.js';
+import { EDGE, VMAX } from '../../assets/battle/geometry.js';
+import { DT } from '../../assets/kernel/contracts.js';
+test('drag input places the squad 1:1 in one tick; keyboard keeps acceleration', () => {
+  const sq = { x: 0, vx: 0, z: 0 };
+  moveSquad(sq, { dir: 0, tx: 2.7 }, 10);
+  assert.equal(sq.x, 2.7);                       // 한 틱에 끈 자리 그대로(예전: 최고 11m/s로 쫓아감)
+  assert.ok(Math.abs(sq.vx - 2.7 / DT) < 1e-9);
+  assert.ok(Math.abs(sq.z - 10 * DT) < 1e-12);
+  moveSquad(sq, { dir: 0, tx: 99 }, 0);
+  assert.equal(sq.x, EDGE);                      // 길 끝에서 멈춘다
+  moveSquad(sq, { dir: 0, tx: EDGE - 0.5 }, 0, 1.5);
+  assert.equal(sq.x, EDGE - 0.5);                // 좌우 속도 배율은 끌기에 쓰이지 않는다
+  const k = { x: 0, vx: 0, z: 0 };
+  moveSquad(k, { dir: 1 }, 0);
+  assert.ok(k.vx > 0 && k.vx < VMAX);            // 키보드는 한 틱에 최고 속도가 되지 않는다
+  for (let i = 0; i < 60; i++) moveSquad(k, { dir: 1 }, 0);
+  assert.ok(Math.abs(k.vx) <= VMAX + 1e-9 || k.x === EDGE);
+});

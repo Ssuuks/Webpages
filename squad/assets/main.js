@@ -212,31 +212,22 @@ function nextCapText(stage, kind) {
 }
 
 /* ---------- 조작 ---------- */
-/* 좌우 누르기: 화면 왼쪽·오른쪽 절반을 누르고 있으면 그쪽으로 간다.
-   끌기: 옆으로 크게 밀면(가운데에서 시작하면 조금만 밀어도) 끄는 만큼 따라온다. */
+/* 끌기(손가락·마우스 공통, pointer 이벤트): 화면 어디든 누른 채 옆으로 끌면 분대가 손가락과 1:1로 같은 거리만큼 옮겨진다.
+   누른 자리로 뛰지 않고(상대 이동), 길 끝에서 더 끌어도 되돌리는 순간 바로 따라온다. 바람·벽에 밀린 자리에서 이어 간다.
+   키보드 ← →(A·D)는 책상 시험용으로 남긴다 */
 const pointers = new Map();
 let activeId = null;
 const keys = { left: false, right: false };
 let anyInput = false;
 let blurred = false;
-
-function restX() {
-  // 지금 속도로 멈추면 설 자리(끌기로 바뀌는 순간 덜컥 서지 않게)
-  if (!s) return 0;
-  const q = s.squad;
-  return Math.max(-EDGE, Math.min(EDGE, q.x + (Math.sign(q.vx) * q.vx * q.vx) / 200));
-}
+const DRAG_M_PER_PX = () => 10 / (0.8 * scr().col);   // 화면 px → 길 m(길 폭에 맞춘 기존 비율)
 
 function onDown(e) {
   unlock();
   if (mode !== 'play' && mode !== 'card') return;
   if (e.target.closest && e.target.closest('button')) return;
   e.preventDefault();
-  const w = scr().w;
-  const dead = Math.abs(e.clientX - w / 2) < w * 0.06;
-  pointers.set(e.pointerId, {
-    x0: e.clientX, x: e.clientX, side: dead ? 0 : e.clientX < w / 2 ? -1 : 1, drag: false, sx0: restX(),
-  });
+  pointers.set(e.pointerId, { x: e.clientX, used: e.clientX });
   activeId = e.pointerId;
   try { cvs.setPointerCapture(e.pointerId); } catch { /* 무시 */ }
   if (mode === 'play') markInput();
@@ -245,32 +236,15 @@ function onMove(e) {
   const p = pointers.get(e.pointerId);
   if (!p) return;
   p.x = e.clientX;
-  if (p.drag) return;
-  const dx = p.x - p.x0;
-  // 누르고 있는 엄지가 조금 구르는 정도로는 끌기로 바뀌지 않는다(누른 쪽으로 미는 건 더 너그럽게)
-  const w = scr().w;
-  const limit = p.side === 0 ? 10 : Math.sign(dx) === p.side ? Math.max(40, w * 0.1) : Math.max(24, w * 0.06);
-  if (Math.abs(dx) > limit) {
-    p.drag = true;
-    p.x0 = p.x;
-    p.sx0 = restX();
-    // 끌기를 한 번이라도 써 봤으면 보스전의 '끌기' 안내는 띄우지 않는다(다음 저장 때 함께 남는다)
-    if (mode === 'play' && !data.tips.dragged) markTip('dragged');
-  }
+  if (mode === 'play' && Math.abs(p.x - p.used) > 8 && !data.tips.dragged) markTip('dragged');   // 끌기를 써 봤으면 보스전 '끌기' 안내는 그만
 }
 function onUp(e) {
   pointers.delete(e.pointerId);
   if (activeId === e.pointerId) {
     activeId = null;
-    for (const id of pointers.keys()) activeId = id;   // 남아 있는 손가락 중 마지막
+    for (const id of pointers.keys()) activeId = id;   // 남아 있는 손가락 중 마지막 — 지금 자리에서 이어 간다(예전 기준점으로 튀지 않게)
     const p = activeId != null ? pointers.get(activeId) : null;
-    if (p) {
-      // 남은 손가락은 지금 자리에서 다시 시작(예전 기준점으로 튀지 않게)
-      p.x0 = p.x;
-      p.sx0 = restX();
-      const w = scr().w;
-      if (!p.drag) p.side = Math.abs(p.x - w / 2) < w * 0.06 ? 0 : p.x < w / 2 ? -1 : 1;
-    }
+    if (p) p.used = p.x;
   }
 }
 function markInput() {
@@ -287,20 +261,12 @@ function currentInput() {
   let dir = 0;
   let tx = null;
   const p = activeId != null ? pointers.get(activeId) : null;
-  if (p) {
-    if (p.drag) {
-      tx = p.sx0 + ((p.x - p.x0) * 10) / (0.8 * scr().col);
-      // 길 끝을 넘겨 끌었으면 기준점을 옮겨, 되돌리는 순간 바로 반응하게
-      if (Math.abs(tx) > EDGE) {
-        tx = Math.sign(tx) * EDGE;
-        p.sx0 = tx;
-        p.x0 = p.x;
-      }
-    } else dir = p.side;
+  if (p && s) {
+    // 지난 틱 뒤로 끈 만큼만 옮긴다(한 프레임에 틱이 여럿이면 첫 틱이 다 쓰고 나머지는 제자리)
+    tx = Math.max(-EDGE, Math.min(EDGE, s.squad.x + (p.x - p.used) * DRAG_M_PER_PX()));
+    p.used = p.x;
   }
   if (keys.left !== keys.right) { dir = keys.left ? -1 : 1; tx = null; }
-  $('touchL').classList.toggle('on', (!!p && !p.drag && p.side < 0) || keys.left);
-  $('touchR').classList.toggle('on', (!!p && !p.drag && p.side > 0) || keys.right);
   const br=brFor(s);
   return { dir, tx, skill: skillPressed || (data.set.autoSkill && !!br?.facts().hero?.ready) };   // 사람의 자동 발동(뭉치는 싸움 먼저 — 26.1)
 }
@@ -502,8 +468,6 @@ function show(id) {
   $('hud').dataset.battle = s?.mode === 'raid' ? 'raid' : '';
   $('hud').hidden = townSceneVisible || !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
   const touch = mode === 'play';
-  $('touchL').hidden = !touch;
-  $('touchR').hidden = !touch;
   $('skillBtn').hidden = !(touch && s && s.hero);
   if (!touch) $('tip').hidden = true;
   // 3택 1도 일시정지처럼 멈춘 그림으로: 판이 멈춰 시뮬레이션 시간이 안 가니 렌더러도 0.25초 뒤 스스로 멈춘다 — 바로 멈춰 같은 그림을 다시 그리지 않는다
@@ -1519,7 +1483,7 @@ async function markBackedUp() {
 
 /* ---------- 레벨 시작 ---------- */
 const NEW_THING = {
-  1: '화면 왼쪽·오른쪽을 눌러 큰 숫자 게이트로!',
+  1: '화면을 누른 채 옆으로 끌어 큰 숫자 게이트로!',
   2: '새로 나와요: ×2 게이트, 쏴서 올리는 마이너스 게이트, 뭉치 대장과 함께 출격',
   3: '새로 나와요: 바리케이드',
   4: '새로 나와요: 보급 상자, 질주 좀비',
@@ -3012,7 +2976,7 @@ async function beginOwned(L) {
   skillPressed = false;
   tutorial = L === 1 && !data.tips.moved;
   $('tut').hidden = !tutorial;
-  if (tutorial && FINE) $('tutText').textContent = '←/→ 키나 화면 왼쪽·오른쪽을 눌러 이동';
+  if (tutorial && FINE) $('tutText').textContent = '마우스를 누른 채 옆으로 끌어 이동';
   $('cardGo').classList.add('off');
   slowUntil = 0;
   tipQueue.length = 0;
@@ -4072,7 +4036,7 @@ async function finishNow(onWriteFailure) {
   fillResDmg(false);   // 39.3: 캠페인은 위 셋만
   renderNear(won);
   const cause = !won && !anyInput
-    ? ['한 번도 움직이지 않았어요', FINE ? '←/→ 키로 큰 숫자 게이트 쪽으로 가세요' : '화면 왼쪽·오른쪽을 꾹 눌러 큰 숫자 게이트로 가세요']
+    ? ['한 번도 움직이지 않았어요', FINE ? '마우스를 누른 채 옆으로 끌어 큰 숫자 게이트로 가세요' : '화면을 누른 채 옆으로 끌어 큰 숫자 게이트로 가세요']
     : CAUSE[s.cause] || CAUSE.foe;
   $('resCause').hidden = won;
   $('resCause').innerHTML = won ? '' : `<b>${cause[0]}</b><span>${cause[1]}</span>`;

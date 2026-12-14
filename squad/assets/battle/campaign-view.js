@@ -29,6 +29,8 @@ export function campaignBotInput(screen) {
   let tx=cell?(cell.x0+cell.x1)/2:screen.phase==='arena'?(screen.boss?.x??0):0;
   const warn=screen.newTelegraphs?.find(t=>t.kind!=='summon'&&t.at>screen.t&&Math.abs((t.x??0)-tx)<2);
   if(warn) tx=(warn.x??0)>=0?-3.6:3.6;
+  // Touch drag places the squad 1:1 (no speed cap); the bot is no finger, so it closes in at most 0.25 m a tick.
+  tx=q.x+Math.max(-0.25,Math.min(0.25,tx-q.x));
   return {tx,skill:true};
 }
 
