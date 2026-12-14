@@ -78,6 +78,7 @@ export function linesOf(sc, d = null) {
     if (!d && ln.without) continue;
     if (ln.tape) {
       const t = TAPES[ln.tape];
+      if (!t) continue;
       out.push({ who: 'sfx', text: `— ${t.title} —`, head: true });
       for (const x of t.lines) out.push(x);
     } else if (ln.fire && d) {
@@ -91,7 +92,7 @@ export function linesOf(sc, d = null) {
 export const tapeNoisy = (d, n) => !!(TAPES[n] && TAPES[n].noise) && chapterEnds(d) < 3;
 
 /* ---------- 2회차 엔딩 · 진보스 · 경기장(9-E1) ---------- */
-export function nightBoss(cycle, L) { return cycle === 2 && L === 60; }
+export function nightBoss(cycle, L) { return !!NIGHT_BOSS.name && cycle === 2 && L === 60; }
 export function bossBand(cycle, L, tag = '') {
   if (nightBoss(cycle, L)) return { name: NIGHT_BOSS.name, kind: NIGHT_BOSS.kind, title: NIGHT_BOSS.title, line: NIGHT_BOSS.line };
   const boss = biomeOf(L).boss;
@@ -148,6 +149,7 @@ export function gravesListed(d, cycle) {
 export const gravesTotal = (cycle) => { let n = 0; for (let ch = 1; ch <= 6; ch++) n += gravesOf(cycle, ch).filter((g) => g.name).length; return n; };
 /* 마흔두 번째 줄 — 2회차 4장 끝에 보이고(찾지 못한 사람), 2회차 엔딩에 줄이 그어진다 */
 export function lastLine(d) {
+  if (!LAST_LINE.note) return null;
   if (endedCycles(d) >= 2) return { state: 'done', text: LAST_LINE.done };
   return chapterEnds(d) >= 4 ? { state: 'open', text: LAST_LINE.note } : null;
 }

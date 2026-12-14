@@ -391,10 +391,9 @@ async function storyHarness(t, failAt) {
   const adapter=createMemoryAdapter({fault:()=>{const f=fault;fault=null;return f;}});
   const {handlers,settlers}=createCommands({catalog:appCatalog});
   const app=await createApp({adapter,handlers:{...handlers,'test.story-progress':tx=>{
-    tx.editProgress(p=>{p.maxL=116;p.cur=115;p.endSeen=1;p.cycle=2;
-      p.cyc[2]={maxL:60,cur:1,stars:{},best:{},fails:{},roll:{}};});
+    tx.editProgress(p=>{p.maxL=5;p.cur=5;});
     return {};
-  }},settlers,lock:{held:true,acquire:async()=>true,steal:async()=>true,release(){},onLost(){}},log:null});
+  },'test.story-progress-second':tx=>{tx.editProgress(p=>{p.maxL=10;p.cur=10;});return{};}},settlers,lock:{held:true,acquire:async()=>true,steal:async()=>true,release(){},onLost(){}},log:null});
   ok(await app.dispatch({type:'test.story-progress'}));
   const command=async(stage,cmd)=>{
     if(stage===failAt&&!failed){fault='QuotaExceededError';failed=true;}
@@ -437,8 +436,8 @@ for(const failAt of [null,'enqueue','start','finish']){
     let callbacks=0,launches=0;
     // Same synchronous modal guard and recursive card check as main.tryStart.
     const launch=()=>{callbacks++;if(view.isOpen())return;
-      if(view.playCard(2,1,launch))return;launches++;};
-    assert.equal(view.playCard(2,1,launch),true);
+      if(view.playCard(1,5,launch))return;launches++;};
+    assert.equal(view.playCard(1,5,launch),true);
     if(failAt==='enqueue'||failAt==='start'){
       await wait(()=>el('storyNext').textContent==='탭해서 저장 다시 시도');
       assert.equal(callbacks,0);assert.equal(view.isOpen(),true);
@@ -448,7 +447,7 @@ for(const failAt of [null,'enqueue','start','finish']){
       assert.equal(callbacks,0);
       tap();
     }
-    await wait(()=>app.game().app.sceneSession?.occurrenceId==='prologue2'&&el('storySkip').hidden===false&&el('scrStory').hidden===false);
+    await wait(()=>app.game().app.sceneSession?.occurrenceId==='br_fox_discover'&&el('storySkip').hidden===false&&el('scrStory').hidden===false);
     const session=app.game().app.sceneSession.sessionId;
     view.skip();
     if(failAt==='finish'){
@@ -456,26 +455,27 @@ for(const failAt of [null,'enqueue','start','finish']){
       assert.equal(callbacks,0);assert.equal(launches,0);
       assert.equal(view.isOpen(),true);assert.equal(el('scrStory').hidden,false);
       assert.equal(app.game().app.sceneSession.sessionId,session);
-      assert.equal(app.game().scene.history.prologue2,undefined);
+      assert.equal(app.game().scene.history.br_fox_discover,undefined);
       tap();
     }
     await wait(()=>launches===1);
     assert.equal(callbacks,1);assert.equal(view.isOpen(),false);
     assert.equal(app.game().app.sceneSession,null);
-    assert.equal(app.game().scene.history.prologue2.skipped,true);
+    assert.equal(app.game().scene.history.br_fox_discover.skipped,true);
   });
 }
 
 test('story completion can synchronously open another card without losing its pumping lock',async t=>{
   const {app,view,el,wait}=await storyHarness(t,null);
   let secondOpen=false,secondLocked=false,finished=0;
-  assert.equal(view.playCard(2,1,()=>{
-    secondOpen=view.playCard(2,60,()=>{finished++;});
+  assert.equal(view.playCard(1,5,()=>{
+    secondOpen=view.playCard(1,10,()=>{finished++;});
     secondLocked=view.isOpen();
   }),true);
-  await wait(()=>app.game().app.sceneSession?.occurrenceId==='prologue2'&&!el('scrStory').hidden);
+  await wait(()=>app.game().app.sceneSession?.occurrenceId==='br_fox_discover'&&!el('scrStory').hidden);
+  ok(await app.dispatch({type:'test.story-progress-second'}));
   view.skip();
-  await wait(()=>app.game().app.sceneSession?.occurrenceId==='parade'&&!el('scrStory').hidden);
+  await wait(()=>app.game().app.sceneSession?.occurrenceId==='br_infirmary_approach'&&!el('scrStory').hidden);
   assert.equal(secondOpen,true);assert.equal(secondLocked,true);
   view.skip();
   await wait(()=>finished===1);
@@ -489,9 +489,9 @@ test('card route survives active scene reboot and finish-before-screen reboot, t
   const {createApp}=await import('../../assets/app/app.js');
   const {createCommands}=await import('../../assets/app/commands.js');
   const c=createCommands({catalog:appCatalog});
-  app=await createApp({adapter,handlers:{...c.handlers,seed(tx){tx.editProgress(p=>{p.maxL=116;p.endSeen=1;p.cur=115;p.cycle=2;});return{};}},settlers:c.settlers,channel:null,log:null});
+  app=await createApp({adapter,handlers:{...c.handlers,seed(tx){tx.editProgress(p=>{p.maxL=5;p.cur=5;});return{};}},settlers:c.settlers,channel:null,log:null});
   ok(await app.dispatch({type:'seed'}));
-  const where={kind:'card',cycle:2,L:1};
+  const where={kind:'card',cycle:1,L:5};
   ok(await app.dispatch({type:'scene.enqueue',where}));
   const id=app.game().scene.queue[0]?.id;
   assert.ok(id);
@@ -534,8 +534,8 @@ test('damaged recovery requires confirmation and preserves a verified run receip
 test('a replaced scene never leaves an unfinishable save-retry overlay or calls the old route',async t=>{
   const {app,view,el,wait}=await storyHarness(t,null);
   let callbacks=0;
-  assert.equal(view.playCard(2,1,()=>{callbacks++;}),true);
-  await wait(()=>app.game().app.sceneSession?.occurrenceId==='prologue2'&&!el('scrStory').hidden);
+  assert.equal(view.playCard(1,5,()=>{callbacks++;}),true);
+  await wait(()=>app.game().app.sceneSession?.occurrenceId==='br_fox_discover'&&!el('scrStory').hidden);
   ok(await app.startOver({confirm:'discard-current-progress'}));
   view.skip();
   await wait(()=>!view.isOpen());
@@ -842,5 +842,25 @@ test('join presentation does not bind reference-only motion',async()=>{
       assert.ok(['ADOPTED','READY'].includes(motion?.status));
       assert.deepEqual(motion?.dimensions,[360,640]);
     }
+  }
+});
+
+test('product ships no unapproved C2 scene, recording, or epilogue text',async()=>{
+  const s=await import('../../assets/story.js');
+  const k=await import('../../assets/chronicle.js');
+  const app=await boot();
+  assert.ok(s.SCENES.some(sc=>sc.id==='ending1'));
+  assert.ok(s.SCENES.every(sc=>(sc.when?.cycle??1)===1&&!sc.kind&&sc.lines.every(l=>!l.tape&&!l.fire)));
+  assert.deepEqual(s.TAPES,[]);
+  assert.equal(s.CARD_LINES[2],undefined);
+  assert.equal(s.GRAVES[2],undefined);
+  assert.deepEqual(k.linesOf({lines:[{tape:1}]}),[]);
+  assert.equal(k.nightBoss(2,60),false);
+  assert.equal(k.arenaLine(2,10,'hard'),null);
+  assert.equal(k.lastLine(app.view()),null);
+  for(const where of [{kind:'card',cycle:2,L:1},{kind:'ending',cycle:2}]){
+    const refused=await app.dispatch({type:'scene.enqueue',where});
+    assert.equal(refused.code,'INVALID_TRIGGER');
+    assert.deepEqual(app.game().scene.queue,[]);
   }
 });
