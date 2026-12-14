@@ -52,7 +52,13 @@ export async function generateV1(){
        if(name==='terminal'){
          screen.speed=2;
          screen.endless.mut=['fog','fog'];
-         screen.props=[{id:880,kind:'crate',x0:-1,x1:1,z:4,hp:1,reward:{type:'coin',v:75}}];
+         // Old coin events include undefined optional k/a fields. A later actual
+         // lucky size-2 crate replaces that presentation event without changing
+         // the 75 earned coins. Keep the old P01 envelope genuinely admissible.
+         screen.props=[
+           {id:880,kind:'crate',x0:-1,x1:1,z:4,hp:1,reward:{type:'coin',v:75}},
+           {id:881,kind:'crate',x0:-1,x1:1,z:8,hp:1,reward:{type:'lucky',size:2}},
+         ];
          screen.rows=[{z:12,cells:[{x0:-5,x1:5,op:'add',v:-1000}]}];
        }
        p=makeEndlessProduct({content,screen,runId});
