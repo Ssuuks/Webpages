@@ -169,6 +169,22 @@
           "readability": "전신, 의료 가방, 수첩 식별 가능",
           "loop": "첫·끝 표정과 손 위치가 미세하게 다름",
           "production": "NOT_TESTED"
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "observedFrames": 30,
+          "boundsPxUnionWithMargin": [
+            284,
+            564,
+            320,
+            602
+          ],
+          "method": "원본 360×640에서 30프레임 모서리 비교, 육안 판독 범위에 여유 포함",
+          "subjectOverlap": false,
+          "sourceModified": false,
+          "note": "단색 녹색 배경 위. 인물·소품과 겹치지 않음. 하단 일괄 크롭은 발을 자르므로 적용 금지."
         }
       },
       {
@@ -208,6 +224,22 @@
           "readability": "얼굴·수첩·손동작·의무실 구분 가능",
           "loop": "끝에 수첩이 열려 있어 경계에서 점프",
           "production": "NOT_TESTED"
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "observedFrames": 30,
+          "boundsPxUnionWithMargin": [
+            284,
+            564,
+            316,
+            597
+          ],
+          "method": "원본 360×640에서 30프레임 모서리 비교, 육안 판독 범위에 여유 포함",
+          "subjectOverlap": false,
+          "sourceModified": false,
+          "note": "의무실 배경의 나무 가구 위. 인물·소품과 겹치지 않으나 하단을 통째로 자르면 원하는 허벅지 구도를 보장할 수 없어 크롭 보류."
         }
       }
     ],
@@ -247,7 +279,8 @@
           "투명 변환 및 가장자리 품질",
           "내장 출처 서명 검증"
         ]
-      }
+      },
+      "visibleMark": "각 images[].visibleGenerationMark의 프레임 합집합 확인 영역을 참조. 원점은 원본 왼쪽 위, 좌표는 [left, top, rightExclusive, bottomExclusive] px. 시각 확인용 여유 포함 범위이며 픽셀 마스크·공용 크롭 좌표·후처리 지시가 아니다."
     }
   }
 }
