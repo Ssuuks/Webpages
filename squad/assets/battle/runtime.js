@@ -1291,7 +1291,14 @@ function runtime(cfg, content, st0, l20, ports) {
         // The boss holds still while a telegraph is pending: the drawn origin is the judged origin.
         const be = l2.entity(boss.l2);
         for (const t of boss.tele) {
-          need(t.ox === be.x && t.oz === be.z, 'foes.boss.tele', 'telegraph origin differs from the boss position');
+          if(t.goAt!==undefined){
+            need(t.kind==='charge'&&Number.isFinite(t.goAt)&&Math.abs(t.at-t.goAt-BOSS_PAT.charge.dash)<1e-8&&
+              Number.isFinite(t.dashX)&&Math.abs(t.dashX)<=EDGE&&Number.isFinite(t.dashZ),
+              'foes.boss.tele.dash','invalid committed dash');
+            const k=Math.max(0,Math.min(1,(c.t-t.goAt)/BOSS_PAT.charge.dash));
+            need(Math.abs(be.x-(t.ox+(t.dashX-t.ox)*k))<1e-7&&Math.abs(be.z-(t.oz+(t.dashZ-t.oz)*k))<1e-7,
+              'foes.boss.tele.dash','body differs from committed dash position');
+          }else need(t.ox === be.x && t.oz === be.z, 'foes.boss.tele', 'telegraph origin differs from the boss position');
           if(t.hpAtWarn!==undefined)need(t.kind==='charge'&&Number.isFinite(t.hpAtWarn)&&t.hpAtWarn>0&&t.hpAtWarn<=be.maxHp,'foes.boss.tele.hpAtWarn','charge warning HP');
         }
       } else need(!boss.tele.length && boss.rep === null, 'foes.boss', 'a downed boss keeps no telegraph');
