@@ -2,13 +2,14 @@
 // These tests exercise the active BR and owner reducers; view projection is not canvas acceptance.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {prepareLevel,buildSegment,segMood,BOSS_GAP,newEndless,bossPatsAt} from '../../assets/core.js';
-import {biomeOf,BUILD,MUTATIONS,BOSS_PAT} from '../../assets/roster.js';
+import {prepareLevel,buildSegment,segMood,BOSS_GAP,newEndless,bossPatsAt,dps} from '../../assets/core.js';
+import {biomeOf,BUILD,MUTATIONS,BOSS_PAT,BOSS_FLOOR} from '../../assets/roster.js';
 import {createProductBattleContent,productRequiredAhead} from '../../assets/battle/product.js';
 import {createCampaignSession,restoreCampaignSession,projectCampaignStage} from '../../assets/battle/campaign-session.js';
 import {newCampaignDisplay,syncCampaignView,campaignBotInput} from '../../assets/battle/campaign-view.js';
-import {makeEndlessProduct} from '../../assets/battle/endless-product.js';
+import {makeEndlessProduct,arenaOf} from '../../assets/battle/endless-product.js';
 import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
+import {bossDefinition} from '../../assets/battle/foes.js';
 import {createProgress} from '../../assets/domain/progress.js';
 import {createDefense,reduceDefense,defenseFacts} from '../../assets/domain/defense.js';
 import {wallet,port} from '../ar-m02/fixtures.mjs';
@@ -602,4 +603,86 @@ test('B1 FINAL F01-03 slam permits exit and prevents re-entry until judgement',(
   assert.equal(losses.length,0);assert.equal(b.facts().n,n);
   assert.ok(b.view().squad.x>0.5,'cannot move back into warned line');
   assert.deepEqual(re.checkpoint(),b.checkpoint());
+});
+
+test('B1 FINAL F11-06/F05-25 G02 generated late/king supplier retains learned bits and rage exception',()=>{
+  function generatedArena(seg,rage,learn){
+    const seed=531,screen=newEndless({seed,start:200,fire:12,build:2,unl:3});
+    const lv=buildSegment(seed,seg,200,1,0,{bk:true,terrain:true,obs:true});
+    Object.assign(screen,{L:lv.L,params:lv.params,bossHp:lv.bossHp,bossRef:lv.arrive,refFire:lv.fireE,refMul:lv.refMul});
+    screen.endless.seg=seg;screen.endless.mut=Array(rage).fill('rage');
+    if(learn!==undefined)screen.learn=learn;
+    return {screen,cmd:arenaOf(C,screen)};
+  }
+  for(const seg of [6,7,12,13,18,19,24]){
+    const {screen,cmd}=generatedArena(seg,2);
+    const base=C.battle.require('bboss',cmd.boss).data.patterns.map(p=>p.role);
+    const assigned=bossPatsAt(screen,seg,base);
+    const d=bossDefinition(C,cmd.boss,cmd.extraPatterns,cmd.kingPatterns,cmd.patternUp);
+    for(const {k,up} of assigned){
+      assert.equal(cmd.patternUp[k],up);
+      assert.equal(d.patterns.find(p=>p.role===k).up??0,up);
+    }
+    assert.equal(cmd.escortHp,Math.max(1,Math.round(BOSS_PAT.charge.hp*.1*dps(screen.bossRef,0,screen.refFire)*(screen.refMul||1))));
+    assert.equal(cmd.lossReference,screen.bossRef);
+    if(seg%6===0){
+      assert.deepEqual(cmd.kingPatterns,generatedArena(seg,0).cmd.kingPatterns);
+      assert.equal(cmd.extraPatterns,undefined);
+      assert.deepEqual(d.phases.map(p=>p.below),[.75,.5,.25]);
+    }else for(const role of base)assert.ok(d.patterns.some(p=>p.role===role));
+    console.log('B1 FINAL G02 supplier',JSON.stringify({seg,extra:cmd.extraPatterns,king:cmd.kingPatterns,bits:cmd.patternUp,reference:cmd.lossReference,escortHp:cmd.escortHp}));
+  }
+  const locked=generatedArena(13,2,[]).cmd;
+  assert.ok(Object.keys(locked.patternUp).every(k=>k==='slam'));assert.equal(locked.extraPatterns,undefined);
+  assert.equal(locked.patternUp.slam&1,0);
+  // Use the exact generated arena command (only scale time/HP for isolation).
+  let witness;
+  for(let seg=13;seg<=23;seg++)if(seg%6){
+    const a=generatedArena(seg,2);
+    if((a.cmd.patternUp.charge??0)&2){witness=a;break;}
+  }
+  assert.ok(witness);
+  const {cmd}=witness,b=battle({}, {troops:100,lossMul:.000001});
+  ok(b.command({...cmd,dz:10,speed:.01,hp:100000}));
+  let warn,saved,oldIds;
+  for(let i=0;i<2400&&!warn&&!b.result();i++){
+    oldIds=new Set(b.state().foes.active.map(x=>x.id));
+    b.step({tx:0});warn=b.state().foes.boss?.tele.find(t=>t.kind==='charge');
+  }
+  assert.ok(warn,'actual late enhanced charge warning');
+  saved=b.checkpoint();
+  const escort=saved.foes.active.filter(f=>!oldIds.has(f.id)&&f.def==='bfoe:runner');
+  assert.equal(escort.length,9);
+  for(const f of escort)assert.equal(b.l2view().entity(f.l2).maxHp,cmd.escortHp);
+  assert.equal(b.view().telegraphs.find(t=>t.role==='charge').width,2.2+2*BOSS_PAT.charge.ext2);
+  assert.ok(Math.abs(warn.at-warn.goAt-BOSS_PAT.charge.dash)<1e-8);
+  let early=0;
+  while(b.view().t<warn.goAt+.12){b.step({tx:0});early+=b.cues().filter(c=>c.kind==='loss'&&c.cause==='boss').length;}
+  assert.equal(early,0);assert.ok(b.view().boss.z<warn.oz&&b.view().boss.z>warn.dashZ);
+  const re=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+  let ram=null,spawns=0;
+  for(let i=0;i<40&&!ram;i++){
+    b.step({tx:0});re.step({tx:0});assert.deepEqual(re.cues(),b.cues());
+    spawns+=b.cues().filter(c=>c.kind==='bossEscort').length;
+    ram=b.cues().find(c=>c.kind==='bossRam');
+  }
+  assert.ok(ram&&ram.hit);assert.equal(spawns,0);assert.ok(b.view().t>=warn.at-1e-8);
+  assert.deepEqual(re.checkpoint(),b.checkpoint());
+  console.log('B1 FINAL enhanced charge',JSON.stringify({seg:witness.screen.endless.seg,count:escort.length,hp:cmd.escortHp,width:warn.extentScale*2.2,dash:warn.at-warn.goAt,ram}));
+});
+
+test('B1 FINAL F05-26 low-troop actual slam floor is before loss mitigation, never on a dodge',()=>{
+  const b=battle({}, {troops:40});
+  ok(b.command({kind:'enterArena',boss:'bboss:desert',x:0,dz:10,speed:.01,hp:100000,lossReference:200}));
+  let warn;
+  for(let i=0;i<480&&!warn&&!b.result();i++){b.step({tx:0});warn=b.view().telegraphs.find(t=>t.role==='slam');}
+  assert.ok(warn);
+  const re=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+  const n=b.facts().n,ticks=Math.ceil((warn.judgeAt-b.view().t)*60)+2;
+  const hit=run(b,ticks,{tx:0}).filter(c=>c.kind==='loss'&&c.cause==='boss');
+  const miss=run(re,ticks,{tx:4.4}).filter(c=>c.kind==='loss'&&c.cause==='boss');
+  assert.equal(hit.length,1);assert.equal(hit[0].raw,Math.ceil(200*BOSS_FLOOR.slam));
+  assert.equal(hit[0].amount,20);assert.equal(b.facts().n,n-20);
+  assert.equal(miss.length,0);assert.equal(re.facts().n,n);
+  console.log('B1 FINAL low troop floor',JSON.stringify({reference:200,before:n,hit:hit[0],after:b.facts().n,dodge:re.facts().n}));
 });
