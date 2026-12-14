@@ -105,5 +105,77 @@
     "dotIdentity": "귤빛 단발·별 모자·우상향 골드 스카프·확성기·네이비 코트 자락을 우선. 소형 도트에서 스카프는 한두 개의 굵은 색 덩어리로 단순화.",
     "productApplied": false,
     "review": "실제 생성 원화 직접 시각 검수, PNG 및 WebP 해시 계산, WebP 인코딩 및 Git blob 일치. 얼굴·피부의 얼룩을 줄이고 천·가죽·금속 디테일 보존. 제품 alpha/crop/anchor/모바일 실표시는 미검증; AR-I-U02 후속."
+  },
+  "motionPilot": {
+    "date": "2026-12-14",
+    "character": "mungchi",
+    "status": "REFERENCE_ONLY",
+    "productApplied": false,
+    "generator": "Google Gemini",
+    "source": {
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+      "gitBlobSha": "8a34fa1933d70207cdf5f3c164f4bbb731c3370c",
+      "sha256": "a8409d6a45c45f94b7150945a18fc9e01cfcc7f88a992584b265bd3be7e2cf98",
+      "usage": "채택된 V07 투명 전신을 생성 참조로 사용."
+    },
+    "developerHandoff": {
+      "readFirst": "GIF 전체 대신 이 manifest의 동작·구도·후처리 한계를 먼저 확인.",
+      "productionStatus": "편성·대기 모션 참고. 제품 변환·런타임 연결·READY 미승인."
+    },
+    "images": [
+      {
+        "assetId": "br_a1_mungchi_megaphone_loop_v01",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01.gif",
+        "role": "key-background-fullbody-motion-source",
+        "format": "GIF",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "status": "REFERENCE_ONLY",
+        "userSelection": "REQUESTED_AS_REFERENCE",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": "opaque",
+        "bytes": 2587242,
+        "sha256": "a77c4932bca8c974005784bebb01170e6bc2f61f573c3015fc553a1ca3b9cfff",
+        "gitBlobSha": "6bd3e15a06641144c48c10929f6f2229b6656eb3",
+        "observedMotion": "제자리에서 붉은 확성기를 들어 짧게 구령한 뒤 내려놓는다. 노란 스카프가 우측으로 크게 휘날린다.",
+        "framing": {
+          "camera": "고정 세로 전신. 두 부츠가 보임.",
+          "background": "불투명 녹색 분리용 배경.",
+          "limitation": "일부 프레임에서 우측 스카프 끝이 프레임 밖으로 잘림."
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "HOLD",
+          "reason": "원본은 그대로 보존. 우측 잘림은 제품 적용 전 여백 있는 시안 재검토. 투명 파생본 별도 검증."
+        },
+        "verification": {
+          "readability": "샘플 프레임에서 확성기 구령 동작과 두 부츠 확인. 전 프레임 디코딩 및 타이밍 확인.",
+          "production": "NOT_TESTED"
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            282,
+            562,
+            319,
+            601
+          ],
+          "coordinateConvention": "original px, left/top inclusive; right/bottom exclusive",
+          "observedFrames": 30,
+          "method": "우하단 후보 영역 30프레임 픽셀 측정과 시각 대조. 기록용 보수적 좌표로 제거 마스크 아님.",
+          "subjectOverlap": "확인한 샘플에서 캐릭터와 겹치지 않음."
+        }
+      }
+    ]
   }
 }
