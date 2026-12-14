@@ -37,6 +37,8 @@
 | BR4 | C2 상세 분량·공개/해금 앵커 및 승인 원고, 필수 정합만 보완 | 서사 총괄 | 정본의 승인 게이트 | 진행 | [서사 진입점](work/base-remaster/BR4-NARRATIVE-INDEX.md), [ROADMAP](work/base-remaster/BR4-ROADMAP.md) |
 | BR-A1/A2/A3 · BR8/9 | 재사용 우선 에셋 확보·채택·납품, 필수 결손 및 표시 규격 대응. 실제 제품 적용은 별도 | 아트 총괄/전담 | 승인 원고 및 AP 게이트 | 진행 | [ART-PIPELINE](work/base-remaster/ART-PIPELINE.md), [#254](https://github.com/Ssuuks/Webpages/pull/254), [#258](https://github.com/Ssuuks/Webpages/pull/258); 신규 보스 리마스터와 정합 |
 
+| VD | 마을 리마스터 — 핵심 경험·외형/공간·생활·서사·서비스·렌더, 대표 슬라이스 및 독립검증 | 설계 총괄/UX/엔진/서사/아트/테스트 | 기존 M/N/A01 인수, #390 규격 및 단계별 사용자 승인, 구현은 ST-04/06·BR10 정합 | 제안 — 계획 검토 후 VD-00~01 착수; 기존 전투·아트 독립 진행 | [VD 작업판·승인 게이트](work/village-design/VD-REMASTER-PLAN.md) |
+
 ### 0.1 완료 작업 기록 (재착수 금지)
 
 2026-12-13, main `2b172c105fef861780c8305669b109a77236194c` 기준 #343 머지 확인. 완료는 해당 모듈/검증 산출물의 인수이며 모든 제품 연결·247 ID 동등성·출시 완료가 아니다.
