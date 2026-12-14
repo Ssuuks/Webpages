@@ -3,7 +3,8 @@
 // cooldown/enrage and telegraphs (CD-E03 §6.2, §6.10, §6.13, §6.14.4, §7.4). Owns `state.foes` only. HP, damage and
 // statuses are L2's: BE reads entity queries each tick and keeps no copy. No content-ID branches: behaviour comes from
 // typed data (bfoeMove / bdeath / boss patterns); labels are opaque role tails.
-import { DT } from '../kernel/contracts.js';
+import { DT, ValidationError } from '../kernel/contracts.js';
+import { BOSS_PAT } from '../roster.js';
 import { rand } from '../kernel/rng.js';
 import { SQUAD_DEPTH, EDGE, radiusWithCap } from './geometry.js';
 import { rowCircles } from './l2/geometry.js';
@@ -160,12 +161,45 @@ export function onKill(ctx, ev, killerRole) {
 }
 
 // ---------------- boss ----------------
+// Reuse compiled, validated pattern/slot pairs without changing catalog identity.
+const compositions = new WeakMap();
+export function bossDefinition(content, id, extra) {
+  const base = content.battle.require('bboss', id).data;
+  if (extra === undefined) return base;
+  const fail = () => { throw new ValidationError('boss.extraPatterns', 'distinct registered supplemental roles required'); };
+  if (!Array.isArray(extra) || extra.length < 1 || extra.length > 2 ||
+      extra.some(x => typeof x !== 'string' || base.patterns.some(p => p.role === x)) ||
+      new Set(extra).size !== extra.length) fail();
+  let cache = compositions.get(content);
+  if (!cache) { cache = new Map(); compositions.set(content, cache); }
+  const key = JSON.stringify([id, extra]);
+  if (cache.has(key)) return cache.get(key);
+  const patterns = [], slots = [];
+  for (const role of extra) {
+    const donor = content.battle.list('bboss').find(x =>
+      x.data.patterns.some(p => p.role === role) && x.data.slots.some(s => s.role === role && !s.auto));
+    if (!donor) fail();
+    const p = donor.data.patterns.find(p => p.role === role);
+    const s = donor.data.slots.find(s => s.role === role);
+    if (base.slots.some(x => x.role === role || x.ability === s.ability) ||
+        base.phases.some(ph => ph.slots.some(x => x.role === role || x.ability === s.ability)) ||
+        slots.some(x => x.ability === s.ability)) fail();
+    patterns.push(p); slots.push(s);
+  }
+  if (base.slots.length + slots.length > 8 || base.patterns.length + patterns.length > 8 ||
+      base.phases.some(ph => ph.slots.length + slots.length > 8)) fail();
+  const d = {...base, patterns:[...base.patterns,...patterns], slots:[...base.slots,...slots],
+    phases:base.phases.map(ph=>({...ph,slots:[...ph.slots,...slots]}))};
+  cache.set(key,d);
+  return d;
+}
+const liveBossDef = (ctx,b) => bossDefinition(ctx.content,b.def,b.extraPatterns);
 const bossPhase = (d, b) => b.phase ? d.phases[b.phase - 1] : null;
 // Legacy front contact distance: squad depth plus the current boss body's front extent.
 const bossReach = (ctx, d, b) => ctx.st.squad.z + SQUAD_DEPTH * radiusWithCap(ctx.st.squad.n, SQUAD_R_CAP) + (bossPhase(d, b)?.depth ?? d.depth) * 0.6;
 const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx, d, b) + 1e-9;
 export function enterArena(ctx, def, x, z, instance = {}) {
-  const d = ctx.def(def);
+  const d = bossDefinition(ctx.content, def, instance.extraPatterns);
   const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: instance.hp ?? d.hp, maxHp: instance.hp ?? d.hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4, d.bodyParts),
     attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: instance.speed ?? d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
     abilities: d.slots.map(s => ({ ability: s.ability, auto: s.auto })), reactions: [] });
@@ -173,7 +207,7 @@ export function enterArena(ctx, def, x, z, instance = {}) {
   ctx.link(l2, { role: 'boss:' + d.label, def, kind: 'boss', id });
   // pats: next start time per pattern; gapT: earliest next start (d.gap); rep: a repeating pattern's remaining starts.
   // acc: damage taken toward the next stagger; stun: the stagger ends at this time (patterns and movement wait).
-  ctx.st.foes.boss = { id, def, l2, phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + p.every),
+  ctx.st.foes.boss = { id, def, l2, ...(instance.extraPatterns ? {extraPatterns:[...instance.extraPatterns]} : {}), phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + p.every),
     tele: [], down: false, gapT: ctx.st.clock.t, rep: null, acc: 0, stun: 0 };
 }
 /** Stagger (bboss.stagger, legacy clash knockback): damage taken outside a stagger accumulates; at `damage` the boss is
@@ -186,7 +220,17 @@ export function onBossDamage(ctx, amount) {
   // and kill events. Damage still counts in BR's ledger; no stagger on a dead boss.
   const e = ctx.l2.body(b.l2);
   if (!e || !e.alive) return;
-  const d = ctx.def(b.def), t = ctx.st.clock.t;
+  const d = liveBossDef(ctx,b), t = ctx.st.clock.t;
+  // C2 drains damage before R8: a blocked charge cannot execute or move.
+  const charge = b.tele.find(x => x.kind === 'charge' && x.hpAtWarn !== undefined);
+  if (charge && charge.hpAtWarn - e.hp + 1e-9 >= e.maxHp * BOSS_PAT.charge.block) {
+    const cancelled = b.tele.length;
+    b.tele = []; b.rep = null; b.acc = 0;
+    b.stun = t + BOSS_PAT.charge.blockStun;
+    ctx.l2.move(b.l2,e.x,e.z + Math.sign(e.z - ctx.st.squad.z || 1)*BOSS_PAT.charge.push);
+    ctx.cue({kind:'bossStagger', until:b.stun, cancelled, reason:'charge-block'});
+    return;
+  }
   if (!d.stagger || t + 1e-9 < b.stun) return;
   if (d.stagger.contactOnly && !atClash(ctx, d, b, e)) { b.acc = 0; return; }
   b.acc += amount;
@@ -198,14 +242,14 @@ export function onBossDamage(ctx, amount) {
 }
 /** Pattern interval divisor: the current phase's enrage rate x the boss.rate modifiers (multiply). */
 export function bossRate(ctx, b) {
-  const d = ctx.def(b.def), ph = b.phase > 0 ? d.phases[b.phase - 1] : null;
+  const d = liveBossDef(ctx,b), ph = b.phase > 0 ? d.phases[b.phase - 1] : null;
   return finiteProduct([ph?.rate ?? 1, ...ctx.at('boss.rate').map(c => c.v)], 100);
 }
 /** A telegraph is a promise (§6.10): it starts only when its ability will be ready at the judge time (slot cooldown and
  *  the pending telegraphs of the same ability at the current attack speed), so it never resolves as a cooldown refusal.
  *  Not startable now = the pattern stays due and retries next tick. Summons activate nothing. */
 function canStart(ctx, b, e, i) {
-  const p = ctx.def(b.def).patterns[i], ab = b.slots[p.role];
+  const p = liveBossDef(ctx,b).patterns[i], ab = b.slots[p.role];
   if (ab === undefined) return false;
   if ((p.kind ?? 'strike') === 'summon') return true;
   const a = ctx.content.l2.require('l2ability', ab).data, slot = ctx.l2.slots(b.l2).find(s => s.ability === ab);
@@ -218,12 +262,12 @@ function canStart(ctx, b, e, i) {
  *  pending, so a line/cone judged from the source position matches the drawn origin). */
 function startTele(ctx, b, e, i) {
   if (!canStart(ctx, b, e, i)) return false;
-  const d = ctx.def(b.def), p = d.patterns[i], ab = b.slots[p.role];
+  const d = liveBossDef(ctx,b), p = d.patterns[i], ab = b.slots[p.role];
   const sq = ctx.st.squad, t = ctx.st.clock.t, kind = p.kind ?? 'strike';
   const a = ctx.content.l2.require('l2ability', ab).data;
   const dx = sq.x - e.x, dz = sq.z - e.z, l = Math.hypot(dx, dz) || 1;
   const delay = kind !== 'summon' && a.delivery.kind === 'area' ? a.delivery.delay.value : 0;
-  b.tele.push({ pat: i, role: p.role, kind, ability: ab, x: sq.x, z: sq.z, ox: e.x, oz: e.z, dx: dx / l, dz: dz / l, at: t + p.warn, judgeAt: t + p.warn + delay });
+  b.tele.push({ pat: i, role: p.role, kind, ability: ab, ...(kind === 'charge' ? {hpAtWarn:e.hp} : {}), x: sq.x, z: sq.z, ox: e.x, oz: e.z, dx: dx / l, dz: dz / l, at: t + p.warn, judgeAt: t + p.warn + delay });
   return true;
 }
 /** R4: HP-threshold phase (one way; healing never reverts) applies S2 -> S8 -> S1 in one tick; then movement (only while
@@ -234,7 +278,7 @@ export function bossUpdate(ctx) {
   if (!b || b.down) return;
   const e = ctx.l2.body(b.l2,true);
   if (!e || !e.alive) return;
-  const d = ctx.def(b.def), t = ctx.st.clock.t;
+  const d = liveBossDef(ctx,b), t = ctx.st.clock.t;
   while (b.phase < d.phases.length && e.hp / e.maxHp < d.phases[b.phase].below) {
     const ph = d.phases[b.phase++];
     const roleOf = new Map([...Object.entries(b.slots).map(([r, a]) => [a, r]), ...ph.slots.map(s => [s.ability, s.role])]);
@@ -304,7 +348,7 @@ export function resolvePatterns(ctx) {
   b.tele = b.tele.filter(x => !due.includes(x));
   const e = ctx.l2.body(b.l2);
   if (!e || !e.alive) return { results, payloads };
-  const d = ctx.def(b.def);
+  const d = liveBossDef(ctx,b);
   for (const x of due) {
     const p = d.patterns[x.pat];
     if (x.kind === 'summon') {
