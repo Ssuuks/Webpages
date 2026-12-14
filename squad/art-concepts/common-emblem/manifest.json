@@ -1,0 +1,38 @@
+{
+  "status": "ADOPTED",
+  "decisionDate": "2026-12-15",
+  "owner": "art-direction",
+  "referenceOnly": true,
+  "productApplied": false,
+  "assets": [
+    {
+      "role": "formal",
+      "path": "squad-emblem-formal-v01.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA",
+      "bytes": 1227416,
+      "sha256": "086bf4e21d31d7df2c9e5ca5b1d43adbd480f7fe37818b88baab1726376e85ee",
+      "gitBlobSha": "750a0ddf3d11317b1b8c77184a68b0245553fb7e",
+      "driveUrl": "https://drive.google.com/file/d/15oi98ymdkoVVLLfNcojX13qX2_P2bA3c/view",
+      "usage": "타이틀·합류·승리·주요 서사 연출"
+    },
+    {
+      "role": "simple",
+      "path": "squad-emblem-simple-v01.png",
+      "dimensions": [
+        2007,
+        783
+      ],
+      "mode": "RGBA",
+      "bytes": 1593729,
+      "sha256": "2bddd3988f32046f65a6d18d066923d08370d31e17315727179254d27bcd1eb5",
+      "gitBlobSha": "ace050916fe9874642b38a8acc09a52c8a0e27e4",
+      "driveUrl": "https://drive.google.com/file/d/1PubeFCoXC7d-T3CdtYieynQ9L5Khc5Kq/view",
+      "usage": "깃발·군복·병력·차량·시설·일상 UI"
+    }
+  ],
+  "notes": "사용자 채택 ImageGen 원본 불변. 제품용 알파 가장자리/축소 가독성/크롭 검수 별도; 초소형 오각별은 약식의 축소 표현만 허용. 기존 아트 전면 재제작 금지."
+}
