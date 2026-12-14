@@ -28,8 +28,8 @@ import {campaignLaunchOptions} from './mode/campaign.js';
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {makeEndlessProduct} from './battle/endless-product.js';
 import { paintedPortrait } from './settlementart.js';
-import { upgState, heroLimitOf, rescueOf, rescueTarget, migrantsOf, townPop, townStageInfo, townDots, anyDot, RESCUE } from './town.js';
-import { createTownView, rescueLine } from './townview.js';
+import { upgState, heroLimitOf, townPop, townStageInfo, townDots, anyDot } from './town.js';
+import { createTownView } from './townview.js';
 import { createDecoView } from './decoview.js';
 import { canSup, supLv, deckIds, resForRun, campaignParts, runSig, lapPick, sigLine, joinByProgress, leadStar, joined as mateJoined } from './mates.js';
 import { createMatesView } from './matesview.js';
@@ -344,7 +344,7 @@ window.addEventListener('popstate', () => {
     return;
   }
   if (mode === 'pause' || mode === 'card') { armHistory(); return; }
-  if (mode === 'result') { resultToTown(); return; }   // 결과의 '마을로'와 같다(첫 승리 회상 포함)
+  if (mode === 'result') { resultToTown(); return; }   // 결과의 '메뉴로/마을로'와 같다
   if (mode === 'title') return;
   // 하위 화면은 그 화면의 돌아가기 버튼과 똑같이(일시정지·카드·결과·설정으로 한 단계씩)
   const bk = document.querySelector('.screen:not([hidden]):not([inert]) [data-back]');
@@ -464,7 +464,7 @@ function show(id) {
   updateMusic();
 }
 
-function goTitle() {
+function goTitle(deferStory = false) {
   if(terminalRetry)$('scrNotice').hidden=true;
   terminalRetry=null;
   ownedRunId=null;
@@ -483,7 +483,7 @@ function goTitle() {
   renderTitle();
   show('scrTown');
   startAttract();
-  if(!showPendingRaid()&&!showPendingSettlement())setTimeout(nextJoinNotice, 600);
+  if(!showPendingRaid()&&!showPendingSettlement()&&deferStory!==true)setTimeout(nextJoinNotice, 600);
 }
 
 /* 숫자 뒤 조사: 레벨 15를 · 레벨 13을 (끝자리 0·1·3·6·7·8은 받침이 있다) */
@@ -1497,6 +1497,8 @@ function tryStart(L, opts = {}) {
   opts = { ...opts, cycle: cyc };
   const r = pendingRun();
   if (terminalSavedRun(r)) { resumeRun(); return; }
+  // Menu exit never auto-opens a story; defer unseen after-scenes to the next deliberate sortie.
+  if (mode === 'title' && !opts.sceneRoute && !opts.afterStoryDone && story.playAfter(() => tryStart(L,{...opts,afterStoryDone:true}))) return;
   const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true}),{sceneCard:{cycle:cyc,L}});
   if (!opts.quick && !opts.sceneRoute && story.playCard(cyc, L, afterCard)) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
   if (!r) { startLevel(L, opts); return; }
@@ -1631,9 +1633,8 @@ function fillCard(L) {
   const cl = story.cardLine(runCycle, L);   // 장의 첫 레벨 카드 한 줄(이야기 — story.js CARD_LINES)
   $('cardStory').hidden = !cl;
   $('cardStory').textContent = cl;
-  const rl = rescueLine(data, runCycle, L);   // 구조 n/m — 구한 사람이 마을 사람이 된다(town.js)
-  $('cardRescue').hidden = !rl;
-  $('cardRescue').textContent = rl;
+  $('cardRescue').hidden = true;
+  $('cardRescue').textContent = '';
   $('cardNew').textContent = (learnId ? `새로 배우는 것 · ${LEARN[learnId].name}` : runCycle > 1 ? '' : NEW_THING[L]) || TAG_LINE[tg.tag] || (!hasTags() && L % 5 === 0 ? '강한 보스가 기다려요' : '');
   const newUnit = UNIT_IDS.find((k) => UNITS[k].unlock === L);
   const bb = b.boss;
@@ -1780,7 +1781,7 @@ function setBossPats() {
   patIcons($('bossPats'), list, b);
 }
 let bossBarFor = null;
-function showBossBarLater() { bossBarFor = s; setTimeout(() => { if (s && s === bossBarFor && s.boss) $('bossBar').hidden = false; }, 1600); }
+function showBossBarLater() { bossBarFor = s; const target = s; setTimeout(() => { if (s === target && s === bossBarFor && s.boss && !s.boss.dead) $('bossBar').hidden = false; }, 1600); }
 /* 지역 그림과 그 회차의 보스 그림을 쉬는 틈에 굽는다 */
 function prepBiome(L, cyc = 1, mode = '') {
   const bid = biomeOf(Math.max(1, L | 0)).id;
@@ -3439,7 +3440,7 @@ function updateTips(now) {
   el.hidden = true;
   if (mode !== 'play' || tutorial) { if (mode !== 'play' && guideHold) $('guide').hidden = true; return; }
   if (guideHold) { $('guide').hidden = false; return; }   // 일시정지에서 돌아오면 그대로 다시
-  if (!tipQueue.length) return;
+  if (renderer.bossIntroActive || !tipQueue.length) return;
   const t = tipQueue.shift();
   if (t.key === 'heroReady' && s && s.hero && (s.hero.charge < 1 || s.hero.act > 0)) return;   // 그새 써 버렸다 — 다음에 다시
   tipKey = t.key;
@@ -3946,7 +3947,6 @@ async function finishNow(onWriteFailure) {
   const v = got.value || {};
   const stars = paid ? v.stars : won ? (support ? 1 : starsFor(par, n, true, lv)) : 0;
   const P = prog(data, cyc);
-  const prevStars = paid ? v.prevStars : P.stars[L] | 0;
   const coins = paid ? v.coins : 0;
   const egg = paid && v.parts > 0;
   const joined2 = HERO_IDS.filter((id) => ownedHero(id) && !heroesBefore.has(id));
@@ -3985,14 +3985,6 @@ async function finishNow(onWriteFailure) {
   lines.push(['처치', `${s.stats.kills}`]);
   if (!paid) lines.push(['정산', '다른 탭에서 이미 완료']);
   lines.push(['획득 코인', `+${coins}` + (paid && tg.coinMul > 1 ? ` (${tg.label} ${mulText(tg.coinMul)})` : '') + (paid && coinMultiplier > 1 ? ' · 줍줍! 두 배' : '')]);
-  if (won && cyc <= RESCUE.cycles) {   // 구조 = 마을 사람(town.js — 별 1 60% · 별 2 80% · 별 3 100%, 대왕이면 이주민)
-    const bestStars = P.stars[L] | 0;
-    const gain = paid ? rescueOf(L, bestStars) - rescueOf(L, prevStars) : 0;
-    const mig = paid ? migrantsOf(L, bestStars) - migrantsOf(L, prevStars) : 0;
-    lines.push(['구조', `${rescueOf(L, bestStars)}/${rescueTarget(L)}명${gain > 0 ? ` (+${gain})` : ''}${stars < 3 && !support ? ` · ★${stars + 1}이면 ${rescueOf(L, stars + 1)}명` : ''}`]);
-    if (mig > 0) lines.push(['이주민', `+${mig}명 — 지역에 여명이 왔어요`]);
-    lines.push(['마을 사람', `${townPop(data)}명`]);
-  }
   if (egg) lines.push(['부품', `+${v.parts} (대왕 첫 격파)`]);
   if (joined2.length) lines.push(['새 대장 합류', joined2.map((id) => HEROES[id].name).join(', ')]);
   if (newMates.length) lines.push(['새 동료 합류', `${newMates.map((id) => MATES[id].name).join(', ')} — 동료 숙소에서 만나요`]);
@@ -4031,7 +4023,7 @@ async function finishNow(onWriteFailure) {
   const lastWin = won && L >= cycLevels(runCycle);   // BT-C: 1회차 끝 = L115(2회차부터 L60)
   const firstRecall = won && recallDue(data);
   const firstSettle = won && settleDue(data);   // BT-C: P01 L15 — 새벽 · 정착을 보고 최초 마을로
-  $('resPrimary').textContent = firstSettle ? '새벽 보고 마을로' : firstRecall ? '회상 보고 다음 레벨' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : C2_OPEN ? `${cycName(cyc + 1)}로` : '마을로') : won ? '다음 레벨' : '다시 도전';
+  $('resPrimary').textContent = firstSettle ? '마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : C2_OPEN ? `${cycName(cyc + 1)}로` : '마을로') : won ? '다음 레벨' : '다시 도전';
   // 별을 다 못 받은 승리: 바로 다시 해서 별을 채울 수 있게(다음 별까지 몇 명 더 — 지원 판은 지원 없이 다시)
   const replay = won && stars < 3 && !firstRecall;
   $('resReplay').hidden = !replay;
@@ -4367,6 +4359,7 @@ function showHudCoins(amount) {
   $('hudCoins').setAttribute('aria-label', `코인 ${amount.toLocaleString('ko')}`);
 }
 function updateHud() {
+  $('hud').classList.toggle('boss-intro', renderer.bossIntroActive);
   const p = s.boss ? 1 : progress(s);
   $('hudBar').style.transform = `scaleX(${p})`;
   const coins = data.coins + s.stats.coins + (s.endless ? s.endless.bank : 0);
@@ -4550,12 +4543,8 @@ const afterStory = (fn) => {
   if (settleDue(data)) fn = () => { goTitle(); townView.showFirstReturn(); };
   if (!story.playAfter(fn)) fn();
 };
-/* 결과에서 마을로(마을로 버튼 · 뒤로 가기): 첫 승리 회상이 남았으면 보고 간다. 다른 장면은 지금처럼 건너뛴다(뒤에 다시 나온다) */
-function resultToTown() {
-  if (!recallDue(data) && !settleDue(data)) { goTitle(); return; }
-  armHistory();   // 회상 중 뒤로 가기 = 건너뛰기
-  afterStory(goTitle);
-}
+/* 결과에서 메뉴/마을로: 즉시 이동. 미열람 서사는 다음 출격에서 이어간다. */
+function resultToTown() { goTitle(true); }
 on('resPrimary', () => {
   if (isEndless()) { startEndless({ quick: true }); return; }
   const won = s.phase === 'won';
