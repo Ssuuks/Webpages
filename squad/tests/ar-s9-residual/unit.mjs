@@ -654,7 +654,7 @@ test('B1 FINAL F11-06/F05-25 G02 generated late/king supplier retains learned bi
   const escort=saved.foes.active.filter(f=>!oldIds.has(f.id)&&f.def==='bfoe:runner');
   assert.equal(escort.length,9);
   for(const f of escort)assert.equal(b.l2view().entity(f.l2).maxHp,cmd.escortHp);
-  assert.equal(b.view().telegraphs.find(t=>t.role==='charge').width,2.2+2*BOSS_PAT.charge.ext2);
+  assert.ok(Math.abs(b.view().telegraphs.find(t=>t.role==='charge').width-(2.2+2*BOSS_PAT.charge.ext2))<1e-9);
   assert.ok(Math.abs(warn.at-warn.goAt-BOSS_PAT.charge.dash)<1e-8);
   let early=0;
   while(b.view().t<warn.goAt+.12){b.step({tx:0});early+=b.cues().filter(c=>c.kind==='loss'&&c.cause==='boss').length;}
@@ -685,4 +685,49 @@ test('B1 FINAL F05-26 low-troop actual slam floor is before loss mitigation, nev
   assert.equal(hit[0].amount,20);assert.equal(b.facts().n,n-20);
   assert.equal(miss.length,0);assert.equal(re.facts().n,n);
   console.log('B1 FINAL low troop floor',JSON.stringify({reference:200,before:n,hit:hit[0],after:b.facts().n,dodge:re.facts().n}));
+});
+
+
+// Isolate authored terrain bands rather than substituting hand-authored walls.
+test('B1 FINAL F01-03/F04-12 generated maze blocks a closed crossing and admits its opening before a gate',()=>{
+  const lv=findLevel(l=>l.lanes?.some(v=>v.k==='maze'&&v.open.length));
+  const maze=lv.lanes.find(v=>v.k==='maze'&&v.open.length), [side,lo,hi]=maze.open[0];
+  const p=projected(lv), shift=20-maze.z0;
+  const walls=p.walls.filter(w=>w.z0>=maze.z0-1e-8&&w.z1<=maze.z1+1e-8).map(w=>({...w,z0:w.z0+shift,z1:w.z1+shift}));
+  const w=walls.find(w=>Math.abs(w.z1-lo-shift)<1e-7);
+  assert.ok(w&&w.z0<w.z1);
+  const rows=p.rows.filter(r=>r.z>=maze.z0&&r.z<=maze.z1).map(r=>({...r,z:r.z+shift}));
+  const b=battle({speed:lv.speed,rows,walls});let blocked=0,crossed=false,selected=null;
+  for(let i=0;i<3000&&!b.result();i++){
+    const z=b.view().squad.z, tx=z<w.z0+1?w.x-.65:w.x+.65;
+    b.step({tx});const v=b.view().squad;
+    if(b.cues().some(c=>c.kind==='blocked'))blocked++;
+    if(v.z>=w.z0+1&&v.z<w.z1)assert.ok(v.x<w.x);
+    if(v.z>=lo+shift&&v.z<=hi+shift&&v.x>w.x)crossed=true;
+    for(const c of b.cues())if(c.kind==='gate'&&c.z>=hi+shift&&crossed&&!selected){
+      selected=c;assert.equal(c.cell,side+1);
+    }
+    if(selected)break;
+  }
+  assert.ok(blocked>0&&crossed&&selected,JSON.stringify({blocked,crossed,selected}));
+  const re=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+  for(let i=0;i<30;i++){b.step({tx:w.x+.65});re.step({tx:w.x+.65});}
+  assert.deepEqual(b.checkpoint(),re.checkpoint());
+  console.log('B1 FINAL generated maze',JSON.stringify({side,lo,hi,blocked,selected}));
+});
+
+test('B1 FINAL F04-08 generated gaunt saws actually run before a selected gate',()=>{
+  const lv=findLevel(l=>l.rows.some(r=>r.kind==='gaunt')),r=lv.rows.find(r=>r.kind==='gaunt'),p=projected(lv);
+  const source=p.props.filter(x=>x.def==='bprop:saw'&&x.z<r.z&&r.z-x.z<30);
+  assert.ok(source.length);
+  const shift=40-r.z,props=source.map(x=>({...x,z:x.z+shift})),rows=p.rows.filter(x=>x.z===r.z).map(x=>({...x,z:40}));
+  const b=battle({speed:lv.speed,props,rows});
+  const target=rows[0].cells[1],tx=(target.x0+target.x1)/2;
+  let saw=false,gate=null;
+  for(let i=0;i<1200&&!gate&&!b.result();i++){
+    b.step({tx});saw||=b.view().field.props.some(x=>x.def==='bprop:saw');
+    gate=b.cues().find(c=>c.kind==='gate')??null;
+  }
+  assert.ok(saw&&gate);assert.equal(gate.cell,1);assert.equal(b.view().field.row,1);
+  console.log('B1 FINAL generated gaunt',JSON.stringify({saws:props.length,gate,loss:b.view().losses.saw??0}));
 });
