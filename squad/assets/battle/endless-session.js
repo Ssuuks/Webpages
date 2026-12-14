@@ -33,7 +33,7 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
   const resultOnly=legacyEndlessTerminal(checkpoint);
   if(mode.arena.extraPatterns!==undefined||mode.arena.kingPatterns!==undefined||mode.arena.patternUp!==undefined)bossDefinition(content,mode.arena.boss,mode.arena.extraPatterns,mode.arena.kingPatterns,mode.arena.patternUp);
   validateBossReference(mode.arena);
-  if(checkpoint?.battle?.clock?.phase==='arena')for(const k of ['extraPatterns','kingPatterns','patternUp','escortHp','lossReference'])
+  if(checkpoint?.battle?.clock?.phase==='arena')for(const k of ['extraPatterns','kingPatterns','patternUp','escortHp'])
     if(JSON.stringify(checkpoint.battle.foes.boss?.[k])!==JSON.stringify(mode.arena[k]))throw new TypeError('BR and G02 boss composition disagree');
   let pending=null, blocked=false, planned,revision=0;
   const offerToken=()=>mode.offer?JSON.stringify([mode.offer.id,mode.offerGeneration??0]):null;
