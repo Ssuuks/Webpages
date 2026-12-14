@@ -825,3 +825,22 @@ test('C1 forest and volcano entry use their own first-card anchor with no effect
     if(pending)ok(await a.dispatch({type:'scene.route.ack',id:pending.id}));
   }
 });
+
+test('join presentation does not bind reference-only motion',async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const {JOIN_ART}=await import('../../assets/join-art.js');
+  for(const id of ['sprite','newt']){
+    const manifest=JSON.parse(await readFile(new URL(`../../art-concepts/br-character/${id}/manifest.json`,import.meta.url),'utf8'));
+    const records=Object.values(manifest).flatMap(v=>Array.isArray(v)?v:[]);
+    const byPath=path=>records.find(item=>item?.file===path?.split('/').at(-1));
+    const visual=JOIN_ART[id], still=byPath(visual.still);
+    assert.equal(still?.status,'ADOPTED');
+    assert.deepEqual(still?.dimensions,[1024,1536]);
+    if(visual.motion){
+      const motion=byPath(visual.motion);
+      assert.equal(motion?.referenceOnly,false);
+      assert.ok(['ADOPTED','READY'].includes(motion?.status));
+      assert.deepEqual(motion?.dimensions,[360,640]);
+    }
+  }
+});

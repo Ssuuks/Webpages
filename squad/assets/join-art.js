@@ -1,5 +1,6 @@
-/* Interim, already-public Clean/motion sources for the join presentation only.
-   Not delivery/READY declarations. Load on demand, not at game boot. */
+/* Join uses the adopted clean source until a product-approved 360×640 motion
+   replaces it. Manifest CANDIDATE/referenceOnly clips are not product bindings.
+   Load on demand, not at game boot. */
 const dir = './art-concepts/br-character/';
 export const JOIN_ART = Object.freeze({
   mungchi: { still: dir+'mungchi/mungchi-hero-v07-transparent.png' },
@@ -8,8 +9,8 @@ export const JOIN_ART = Object.freeze({
   nabi: { still: dir+'nabi/nabi-fullbody-v23-transparent.png' },
   penguin: { still: dir+'penguin/penguin-fullbody-v07-transparent.png' },
   cat: { still: dir+'cat/cat-fullbody-v14-transparent.png' },
-  sprite: { still: dir+'sprite/sprite-fullbody-v08-transparent.png', motion: dir+'sprite/sprite-idle-v01.webp' },
-  newt: { still: dir+'newt/newt-fullbody-v08-transparent.png', motion: dir+'newt/newt-idle-v01.webp' },
+  sprite: { still: dir+'sprite/sprite-fullbody-v08-transparent.png' },
+  newt: { still: dir+'newt/newt-fullbody-v08-transparent.png' },
   puppy: { still: dir+'puppy/puppy-fullbody-v04-transparent.png' },
 });
 
