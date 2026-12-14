@@ -32,3 +32,21 @@ test('S9-C endless boss kills preserve a serializable offer and earned boss ledg
   assert.equal(restored.checkpoint().mode.ledger.length,1);
   assert.ok(restored.screen.endless.seg>screen.endless.seg);
 });
+
+test('S9-C campaign UI version gate agrees with BR without migrating old active saves', async () => {
+  const { createCampaignSession, canResumeCampaignVersion } = await import('../../assets/battle/campaign-session.js');
+  const { prepareLevel, BOSS_GAP } = await import('../../assets/core.js');
+  const content = await createProductBattleContent();
+  const live = createCampaignSession({content,level:prepareLevel(1,1),runId:'campaign-ui-version',
+    biome:'desert',bossGap:BOSS_GAP,start:12}).checkpoint();
+  assert.equal(canResumeCampaignVersion(live),true);
+  const v5 = structuredClone(live);
+  v5.battle.v=5;
+  assert.equal(canResumeCampaignVersion(v5),false);
+  const oldRules=structuredClone(live);
+  oldRules.battle.battleRules--;
+  assert.equal(canResumeCampaignVersion(oldRules),false);
+  assert.equal(canResumeCampaignVersion({...live,v:live.v+1}),false);
+  assert.equal(canResumeCampaignVersion(null),false);
+  assert.equal(v5.battle.v,5,'admission never rewrites a checkpoint');
+});
