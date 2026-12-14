@@ -125,49 +125,66 @@ test('1회차 끝은 L115 승리: 그 전에는 끝난 회차가 없다', () => 
   assert.equal(endedCycles(save(116)), 1);
 });
 
-// 실플레이 피드백(2026-12-14): 손가락·마우스 끌기는 1:1(속도 한도 없음), 키보드는 가속(ACCEL·VMAX) 그대로.
+// Restore B01 target following, retaining the drag-only input and fixed keyboard speed.
 import { moveSquad } from '../../assets/battle/squad.js';
 import { EDGE, VMAX } from '../../assets/battle/geometry.js';
 import { DT } from '../../assets/kernel/contracts.js';
-test('drag input places the squad 1:1 in one tick; keyboard keeps acceleration', () => {
-  const sq = { x: 0, vx: 0, z: 0 };
-  moveSquad(sq, { dir: 0, tx: 2.7 }, 10);
-  assert.equal(sq.x, 2.7);                       // 한 틱에 끈 자리 그대로(예전: 최고 11m/s로 쫓아감)
-  assert.equal(sq.vx, 0);   // direct positioning must not become keyboard momentum
-  assert.ok(Math.abs(sq.z - 10 * DT) < 1e-12);
-  moveSquad(sq, { dir: 0, tx: 99 }, 0);
-  assert.equal(sq.x, EDGE);                      // 길 끝에서 멈춘다
-  moveSquad(sq, { dir: 0, tx: EDGE - 0.5 }, 0);
-  assert.equal(sq.x, EDGE - 0.5);                // 길 끝에서도 즉시 반대 방향으로 이동
-  const k = { x: 0, vx: 0, z: 0 };
-  moveSquad(k, { dir: 1 }, 0);
-  assert.ok(k.vx > 0 && k.vx < VMAX);            // 키보드는 한 틱에 최고 속도가 되지 않는다
-  for (let i = 0; i < 60; i++) moveSquad(k, { dir: 1 }, 0);
-  assert.ok(Math.abs(k.vx) <= VMAX + 1e-9 || k.x === EDGE);
-});
-
 import {createDragInput} from '../../assets/battle/drag-input.js';
-test('drag release stops at the chosen position even after a fast swipe', () => {
-  for (const x of [0.1, 0.625, 1, 2.7, -2.7]) {
-    const sq = {x:0,vx:0,z:0};
-    moveSquad(sq,{tx:x},0);
-    for(let i=0;i<60;i++) moveSquad(sq,{dir:0},0);
-    assert.equal(sq.x,x);
-    assert.equal(sq.vx,0);
-  }
+test('drag follows the original 12/s gain and 16m/s cap; keyboard keeps acceleration', () => {
+  const sq = { x: 0, vx: 0, z: 0 };
+  moveSquad(sq, { tx: 2.7 }, 10);
+  assert.equal(sq.vx, 16);
+  assert.equal(sq.x, 16 * DT);
+  assert.ok(Math.abs(sq.z - 10 * DT) < 1e-12);
+  for(let i=0;i<60;i++) moveSquad(sq,{tx:2.7},0);
+  assert.ok(Math.abs(sq.x-2.7)<1e-5);
+  const near={x:0,vx:0,z:0};
+  moveSquad(near,{tx:0.5},0);
+  assert.equal(near.vx,6);
+  const edge={x:EDGE,vx:0,z:0};
+  moveSquad(edge,{tx:99},0);
+  assert.equal(edge.x,EDGE);
+  moveSquad(edge,{tx:EDGE-0.5},0);
+  assert.equal(edge.vx,-6);
+  assert.ok(edge.x<EDGE && edge.x>EDGE-0.5);
+  const k={x:0,vx:0,z:0};
+  moveSquad(k,{dir:1},0);
+  assert.ok(k.vx>0 && k.vx<VMAX);
+  for(let i=0;i<60;i++) moveSquad(k,{dir:1},0);
+  assert.ok(Math.abs(k.vx)<=VMAX+1e-9);
 });
-test('pointerup retains the final unconsumed delta exactly once', () => {
-  const d=createDragInput(), sq={x:0,vx:0,z:0}, mPerPx=0.03125;
-  const step=()=>{const dx=d.take();moveSquad(sq,dx===null?{dir:0}:{tx:sq.x+dx*mPerPx},0);};
-  d.down(1,100);d.move(1,120);step();
-  assert.equal(sq.x,0.625);
-  d.move(1,135);d.up(1,140);step();
-  assert.equal(sq.x,1.25);
-  assert.equal(d.held,false);
+test('retained drag target catches up across ticks, release brakes as before', () => {
+  const d=createDragInput(),sq={x:0,vx:0,z:0},scale=0.03125;
+  const step=()=>{const tx=d.target(sq.x,scale,EDGE);moveSquad(sq,tx===null?{dir:0}:{tx},0);return tx;};
+  d.down(1,100);d.move(1,180);
+  assert.equal(step(),2.5);
+  assert.equal(sq.x,16*DT);
+  assert.equal(step(),2.5);
   for(let i=0;i<60;i++)step();
-  assert.equal(sq.x,1.25);
-  d.down(2,300);d.up(2,280);step();
-  assert.equal(sq.x,0.625);
+  assert.ok(Math.abs(sq.x-2.5)<1e-5);
+  d.move(1,220);step();d.up(1,224);
+  assert.equal(step(),3.875);
+  assert.equal(d.held,false);
+  const x=sq.x,vx=sq.vx;
+  assert.equal(step(),null);
+  assert.ok(Math.abs(sq.vx-Math.max(0,vx-100*DT))<1e-9);
+  assert.ok(sq.x>=x);
+  for(let i=0;i<60;i++)step();
+  assert.equal(sq.vx,0);
+  d.down(2,300);d.move(2,310);
+  const before=sq.x;
+  assert.ok(Math.abs(step()-Math.min(EDGE,before+10*scale))<1e-9);
+});
+test('retained target clamps at road edge and clear/discard remove stale target',()=>{
+  const d=createDragInput();
+  d.down(1,100);d.move(1,500);
+  assert.equal(d.target(0,0.03125,EDGE),EDGE);
+  d.move(1,490);
+  assert.equal(d.target(0,0.03125,EDGE),EDGE-0.3125);
+  d.discard();
+  assert.equal(d.target(1,0.03125,EDGE),1);
+  d.clear();
+  assert.equal(d.target(0,0.03125,EDGE),null);
 });
 test('drag handoff, cancel and clear cannot jump or replay stale input', () => {
   const d=createDragInput();
