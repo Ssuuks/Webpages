@@ -238,12 +238,13 @@ const TAG_INFO = {
   rest: { tag: 'rest', label: '쉼', coinMul: 1 },
 };
 
-export function levelTag(L) {
+/* BT-C(2026-12-14): 1회차는 지역 끝(c1.js — L15 · 35 · 55 · 75 · 95 · 115)이 대왕(매우 어려움)이고, 지역 안 5의 배수가 정예(어려움)다.
+   2회차부터(cyctable.js — 60판 · 10판 장)는 예전처럼 10의 배수가 대왕. 판 구성 · 표시 · 코인 · 구조 · 별이 모두 이 등급을 쓴다 */
+export function levelTag(L, cycle = 1) {
   const l = Math.max(1, Math.floor(L));
   let t = '';
-  // BT-C: 보정표(caltable.js)가 이 식으로 만들어져 있어 판 구성은 그대로 둔다. 지역 끝(c1.js) 판은 대왕 판으로 보여 주기만 한다
   if (l >= 5) {
-    if (l % 10 === 0) t = 'super';
+    if ((Math.floor(cycle) || 1) <= 1 ? isWorldEnd(l) : l % 10 === 0) t = 'super';
     else if (l % 5 === 0) t = 'hard';
     else if (l % 5 === 1) t = 'rest';
   }
@@ -321,12 +322,12 @@ function bossSpecFor(L, tag = levelTag(L).tag) {
 }
 
 /* ---------- 레벨 기준값 ---------- */
-function levelParams(L) {
+function levelParams(L, cycle = 1) {
   const l = Math.max(1, Math.floor(L));
   const kt = Math.min(l - 1, 29) / 29;          // 시간에 걸린 값(속도·보스·내려찍기): L1→0, L30 이후→1
   const over = Math.max(0, l - 30);
   const k = kt + Math.min(0.6, 0.01 * over);     // 위협 쪽 값은 L30 뒤에도 천천히 오른다
-  const tg = levelTag(l);
+  const tg = levelTag(l, cycle);
   const tagFull = !!tg.tag && l >= TAG_FULL_FROM;
   const hardish = tg.tag === 'hard' || tg.tag === 'super';
   const baseChunks = Math.min(12, 7 + Math.floor(l / 3));
@@ -1623,7 +1624,7 @@ function buildLevel(L, attempt = 0, bare = false, cycle = 1) {
 }
 
 function buildLevel0(L, attempt, bare, cycle, C) {
-  const p = levelParams(L);
+  const p = levelParams(L, cycle);
   // 4회차부터는 3회차와 같은 배치(섞는 세기 · 아는 것이 같다 — 숫자만 회차의 힘만큼): 4회차 표 · 그 자리 보정이 3회차 표의 배치를 먼저 본다(cycKeep)
   const cs = C ? hash(VERSION, 'camp', Math.min(cycle, 3), p.L, attempt) : 0;
   // 72절: 무한모드 지형의 문턱을 k(구간 번호 자리)로 — 2회차는 아는 것만(kn). 가속 몰이(보스 바로 앞 빠른 게이트 줄)는 보통 · 쉼 레벨에만 —
@@ -1800,7 +1801,7 @@ const ENDLESS_MIX = { stake: 0.3, jack: 0.4, plain: 0.3 };
 
 function segParams(k) {
   const i = segInfo(k);
-  const p = levelParams(i.L);
+  const p = levelParams(i.L, 2);   // 원정의 가상 레벨은 예전 10판 장 등급(BT-C의 1회차 지역 등급과 무관 — 원정 지도는 닫아 둠)
   const E = ENDLESS;
   p.endless = true;
   p.seg = i.k;
@@ -3215,7 +3216,7 @@ const CYC_BOSS = { rot: ['volley', 'charge', 'line', 'wide', 'double', 'drumroll
 function cycBoss(s) {
   const none = { pats: [], king: false };
   if (!s || s.endless || !(s.cyc >= 2)) return none;
-  const L = s.L, tag = levelTag(L).tag;
+  const L = s.L, tag = levelTag(L, s.cyc).tag;
   if (tag !== 'hard' && tag !== 'super') return none;
   const teach = s.cyc === 2 ? LEARN_IDS.find((id) => LEARN[id].boss && LEARN[id].L === L) : null;
   if (teach && teach !== 'king') return { pats: [{ k: teach, up: 0 }], king: false };
@@ -3284,9 +3285,10 @@ function foeLeftover(foes, x, R, span, D, vz, qz, sk = 1) {
    L1~120은 미리 계산한 표(caltable.js)를 쓰고, 그 뒤는 처음 열 때 계산한다. */
 // G01 owns calibrated selection/cache; the public facade preserves shared callers.
 const prepareCalibrated=createCampaignGenerator({buildLevel,getCal:()=>CALT,getCycles:()=>CYCT,sim:SIM});
-/* BT-C(2026-12-14): ÷ 첫 판이 L8에서 L17(P02 L2)로 옮겨 와 그 판은 보정 때보다 적게 모인 채 대왕에 닿는다.
-   보정 도구(tools/caltable.mjs)는 보관된 옛 엔진을 써서 다시 돌릴 수 없어, 제품 엔진 봇으로 잰 도착 비율만큼 대왕 체력을 줄인다 */
-const BT_BOSS_HP = { 17: 0.46 };
+/* BT-C(2026-12-14): 보정 도구(tools/caltable.mjs)는 보관된 옛 엔진을 써서 다시 돌릴 수 없다. 보정 행(배치 · 대왕 체력)은 그대로 쓰고,
+   제품 엔진 봇(기대 강화)으로 졌던 판만 대왕 체력을 줄인다 — L17: ÷ 첫 판이 L8에서 옮겨 와 적게 모인 채 닿는다.
+   L35 · L75: 지역 끝이 대왕 등급이 되며(levelTag) 보정 때(정예)보다 대왕전이 길어졌다 */
+const BT_BOSS_HP = { 17: 0.46, 35: 0.75, 75: 0.6 };
 const btScaled = new WeakSet();
 export function prepareLevel(L, cycle = 1) {
   const lv = prepareCalibrated(L, cycle);
@@ -3332,7 +3334,7 @@ export function starsFor(par, n, won, lv) {
 
 /* 판이 끝났을 때 받는 코인. 기본 몫에 레벨 태그 배수(levelTag(L).coinMul)를 곱한다 */
 export function coinsFor(lv, s, won, stars, bonusPct = 0) {
-  const mul = levelTag(lv.L).coinMul;
+  const mul = levelTag(lv.L, lv.cycle || 1).coinMul;
   const base = (won ? 10 + 2 * lv.L + 5 * stars : Math.floor((10 + 2 * lv.L) * 0.25)) * mul;
   const kills = Math.floor(s.stats.kills / 10);
   const sp = won ? 3 * s.squad.sp.length : 0;   // 살아남은 특수병 1명당 3코인

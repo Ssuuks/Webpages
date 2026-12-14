@@ -6,7 +6,7 @@ import { SCENES, TAPES, GRAVES, ROLL, LAST_LINE, CARD_LINES, BAND_ITEMS, UNLOCK_
 import { prog, chapterEnds, endedCycles, sceneReached, totalStars, cycLevels } from './store.js';
 import { MATES, BIOMES, bossNameOf, biomeOf, BOSS_PAT, MATE_IDS } from './roster.js';
 import { levelTag } from './core.js';
-import { worldOf, isWorldEnd, isWorldStart, C1_LEVELS } from './c1.js';
+import { worldOf, worldEnd, isWorldEnd, isWorldStart, C1_LEVELS } from './c1.js';
 
 const BY_ID = new Map(SCENES.map((s) => [s.id, s]));
 export const sceneById = (id) => BY_ID.get(id) || null;
@@ -129,7 +129,7 @@ export const gravesOf = (cycle, ch) => (GRAVES[cycle] && GRAVES[cycle][ch]) || [
 export function gravesListed(d, cycle) {
   const out = [];
   for (let ch = 1; ch <= 6; ch++) {
-    if (!sceneReached(d, { cycle, L: ch * 10, clear: true })) break;
+    if (!sceneReached(d, { cycle, L: cycle <= 1 ? worldEnd(ch - 1) : ch * 10, clear: true })) break;   // BT-C: 1회차 장 끝 = c1.js 지역 끝
     for (const g of gravesOf(cycle, ch)) out.push({ ch, cycle, ...g });
   }
   return out;
@@ -149,9 +149,11 @@ export function bandOf(sc) {
 
 /* ---------- 레벨 카드 한 줄 — 장의 첫 레벨(1회차 · 2회차) ---------- */
 export function cardLine(cycle, L) {
-  if (cycle < 1 || cycle > STORY_CYCLES || L < 1 || !isWorldStart(L)) return '';
+  if (cycle < 1 || cycle > STORY_CYCLES || L < 1) return '';
+  // BT-C: 1회차 장의 첫 레벨 = c1.js 지역 시작(1 · 16 · 36 · 56 · 76 · 96), 2회차는 10판 장(1 · 11 · …)
+  const ch = cycle <= 1 ? (L <= C1_LEVELS && isWorldStart(L) ? worldOf(L) + 1 : 0) : (L % 10 === 1 ? (L - 1) / 10 + 1 : 0);
   const tab = CARD_LINES[cycle];
-  return (tab && tab[(L - 1) / 10 + 1]) || '';
+  return (ch && tab && tab[ch]) || '';
 }
 
 /* ---------- 지난 이야기 ---------- */

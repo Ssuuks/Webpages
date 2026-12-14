@@ -11,7 +11,9 @@ import { catalog, facts, wallet, port } from '../ar-m02/fixtures.mjs';
 import { normalize, endedCycles, cycLevels } from '../../assets/store.js';
 import { syncDefense } from '../../assets/defense.js';
 import { raidDue } from '../../assets/guard.js';
-import { settleDue } from '../../assets/chronicle.js';
+import { settleDue, gravesListed, cardLine } from '../../assets/chronicle.js';
+import { placeOpen, decoOwned, star3 } from '../../assets/deco.js';
+import { coinsFor } from '../../assets/core.js';
 
 const ops = (lv) => new Set(lv.rows.flatMap((r) => (r.cells || []).map((c) => c.op)));
 const join = (maxLevel, stars = 0) => {
@@ -33,8 +35,46 @@ test('C1 지역 배치: 15 · 20 · 20 · 20 · 20 · 20 = 115, 모든 판이 �
     assert.ok(lv.bossHp > 0 && lv.rows.length > 0, 'L' + L);
   }
   assert.equal(cycLevels(1), 115); assert.equal(cycLevels(2), 60);
-  // 판 구성(태그)은 보정표가 만들어진 식 그대로 — 바꾸면 보정 행과 판이 어긋난다
-  assert.equal(levelTag(10).tag, 'super'); assert.equal(levelTag(15).tag, 'hard'); assert.equal(levelTag(16).tag, 'rest');
+});
+
+test('대왕 등급: 1회차는 지역 끝(15 · 35 · 55 · 75 · 95 · 115)만 매우 어려움, 지역 안 5의 배수는 어려움 — 판 · 코인이 같은 등급을 쓴다', () => {
+  for (let L = 1; L <= W.C1_LEVELS; L++) {
+    const want = W.isWorldEnd(L) ? 'super' : L >= 5 && L % 5 === 0 ? 'hard' : L >= 5 && L % 5 === 1 ? 'rest' : '';
+    assert.equal(levelTag(L).tag, want, 'tag L' + L);
+    assert.equal(prepareLevel(L, 1).params.tag, want, 'level params L' + L);
+  }
+  assert.equal(levelTag(10).tag, 'hard'); assert.equal(levelTag(15).tag, 'super');
+  // 정산 코인 배수도 실제 등급: 대왕 ×2, 정예 ×1.5
+  const s = { stats: { kills: 0, coins: 0 }, squad: { sp: [] } };
+  assert.equal(coinsFor({ L: 15 }, s, true, 0), (10 + 30) * 2);
+  assert.equal(coinsFor({ L: 10 }, s, true, 0), (10 + 20) * 1.5);
+  // 2회차(60판 · 10판 장 보정표)는 예전 등급 그대로
+  assert.equal(levelTag(10, 2).tag, 'super'); assert.equal(levelTag(15, 2).tag, 'hard');
+  assert.equal(prepareLevel(10, 2).params.tag, 'super');
+});
+
+test('지역 경계: 추모 명부 · 레벨 카드 첫 줄 · 지역 꾸미기 보상은 c1.js 지역 끝/시작에서만', () => {
+  // 추모 명부: P01 명부는 L15 승리 뒤(L10 승리로는 아님), P02 명부는 L35 승리 뒤
+  const chs = (maxL) => [...new Set(gravesListed(save(maxL), 1).map((g) => g.ch))];
+  assert.deepEqual(chs(11), []); assert.deepEqual(chs(15), []);
+  assert.ok(chs(16).every((c) => c === 1));
+  assert.ok(!chs(35).includes(2) && !chs(60).includes(4));
+  // 레벨 카드 첫 줄: 지역 시작 판에만 있고 빈 줄이 아니다
+  for (const L of [1, 16, 36, 56, 76, 96]) assert.ok(cardLine(1, L), 'card line L' + L);
+  for (const L of [11, 21, 31, 41, 51]) assert.equal(cardLine(1, L), '', 'no card line L' + L);
+  assert.ok(cardLine(2, 11)); assert.equal(cardLine(2, 16), '');
+  // 지역 꾸미기(장 끝 여명): 모래 고개는 L15 승리 뒤, 눈보라 기지는 L35 승리 뒤
+  assert.ok(!decoOwned(save(11)).desert_base); assert.ok(!decoOwned(save(15)).desert_base);
+  assert.ok(decoOwned(save(16)).desert_base); assert.ok(!decoOwned(save(30)).snow_base); assert.ok(decoOwned(save(36)).snow_base);
+  // 별 3 꾸미기는 지역 판(P01 15판)에서 센다
+  const d = save(16); for (let L = 11; L <= 15; L++) d.stars[L] = 3;
+  assert.equal(star3(d, 0), 5); assert.equal(star3(d, 1), 0);
+});
+
+test('첫 정착 전에는 꾸미기를 놓을 수 없다', () => {
+  assert.equal(placeOpen(save(10), 'plaza'), false);
+  assert.equal(placeOpen(save(15), 'plaza'), false);
+  assert.equal(placeOpen(save(16), 'plaza'), true);
 });
 
 test('게이트 연산 해금: L1은 +/−만, × L2, ÷는 L17(P02 L2) 전에는 없다', () => {

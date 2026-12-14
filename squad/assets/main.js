@@ -598,11 +598,11 @@ function renderTitle() {
   $('storeChip').hidden = storageMode() === 'ok';
   $('storeChip').textContent = storageMode() === 'full' ? '저장 공간이 가득 찼어요' : '저장 꺼짐 · 눌러서 확인';
   // 무한모드·무전탑(펫): 엔딩 뒤(또는 시험용 주소 ?endless=1)에 열린다
-  $('endRow').hidden = !endlessOpen();
+  $('endRow').hidden = !endlessMapOpen();
   raidView.renderBand();   // 밤 행렬 비상(raidview.js — 단계 5)
   townView.render(data, townFlags());   // 마을: 건물 · 주민 수 · 마을 단계 · 새 일 점(town.js · townview.js)
   // BT-C: 모래 고개(P01 L15)를 되찾기 전(1회차)에는 마을이 없다 — 출격 · 메뉴만(마을 그림 · 시설 · 동료 · 수비대는 정착 뒤)
-  const presettle = !settledBy(data.maxL) && topCycle() <= 1;
+  const presettle = presettled();
   $('scrTown').toggleAttribute('data-presettle', presettle);
   if (presettle) $('townNext').textContent = `모래 고개의 대왕을 물리치면(레벨 ${P01_END}) 마을이 생겨요 · 지금 ${Math.min(P01_END, curProg().cur)}/${P01_END}`;
   const eb = endlessBest();
@@ -709,7 +709,11 @@ function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; 
 function openHero() { sfx.click(); mode = 'hero'; heroPickFromCard = false; matesView.setView(data.deck.lead); renderHero(); show('scrHero'); armHistory(); }
 function openUpg(only = '') { sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
 function openPet() { sfx.click(); mode = 'pet'; renderPet(); show('scrPet'); armHistory(); }
+/* BT-C: 첫 정착(P01 L15) 전에는 마을이 없다 — 레벨 선택 · 영웅 편성만 연다(꾸미기 · 시설 · 수비대 등은 정착 뒤) */
+function presettled() { return topCycle() <= 1 && !settledBy(data.maxL); }
+const PRESETTLE_OPENS = ['levels', 'hero'];
 function openBuilding(b) {
+  if (presettled() && !PRESETTLE_OPENS.includes(b.opens)) { sfx.deny(); toast(`모래 고개의 대왕을 물리치면(레벨 ${P01_END}) 마을이 생겨요`); return; }
   if (b.opens === 'levels') openLevels();
   else if (b.opens === 'hero') openHero();
   else if (b.opens === 'pet') openPet();
@@ -2136,6 +2140,8 @@ const testUnl = (() => {
 const endlessParam = testUnl.endless || testUnl.unl != null;
 const testRun = () => testUnl.unl != null || testUnl.relics != null || testUnl.hold != null;   // 시험 옵션으로 연 판(알림 기록을 올리지 않는다)
 function endlessOpen() { return endedCycles(data) >= 1 || endlessParam; }
+/* BT-C: 원정 지도는 지역 · 등급(segInfo)이 1회차 115판과 아직 맞지 않아 닫아 둔다(시험 주소 ?endless=1만). 펫 등 엔딩 뒤 보상은 endlessOpen 그대로 */
+function endlessMapOpen() { return endlessParam; }
 function endlessBest() { const e = data.endless || {}; return { best: e.best | 0, bestN: Math.floor(Number(e.bestN) || 0), runs: e.runs | 0 }; }
 const isEndless = () => !!(run && run.mode === 'endless');
 const isRaid = () => !!(run && run.mode === 'raid');
@@ -2229,7 +2235,7 @@ function updateTime() {
   for (let i = msShown; i < MILESTONE.length; i++) if (s.t >= MILESTONE[i].t) { msShown = i + 1; toast(`${MILESTONE[i].t / 60}분! · 정산 코인 ×${MILESTONE[i].mul}${MILESTONE[i].relics && !((data.endless || {})[['m5', 'm10', 'm20'][i]] | 0) ? ` · 처음이면 시작 유물 무료 ${MILESTONE[i].relics}번` : ''}`, 2200); sfx.win(); vibe([20, 30, 20]); }
 }
 function tryEndless() {
-  if (modalOpen() || !endlessOpen()) return;
+  if (modalOpen() || !endlessMapOpen()) return;
   const r = pendingRun();
   if (!r) { startEndless(); return; }
   if (terminalSavedRun(r)) { resumeRun(); return; }
@@ -4099,7 +4105,8 @@ async function finishNow(onWriteFailure) {
   $('resHelp').dataset.n = helpN;
   $('resBackup').hidden = storageMode() === 'ok';
   $('resUpg').classList.toggle('glow', affordable);
-  $('resUpg').hidden = topCycle() <= 1 && !settledBy(data.maxL);   // BT-C: 첫 정착 전에는 영구 성장(강화)이 없다
+  $('resUpg').hidden = presettled();   // BT-C: 첫 정착 전에는 영구 성장(강화)이 없다
+  $('resMenu').firstChild.textContent = presettled() ? '메뉴로' : '마을로';
   showHudCoins(data.coins);
   hudCache = '';
   markTownDot();
@@ -4502,7 +4509,7 @@ function on(id, fn) { $(id).addEventListener('click', (e) => { unlock(); fn(e); 
 on('btnPlay', () => tryStart(curProg().cur));
 on('cycPrev', () => { sfx.click(); levelsCycle--; renderLevels(); });
 on('cycNext', () => { sfx.click(); levelsCycle++; renderLevels(); });
-on('btnEndless', () => { if (!modalOpen() && endlessOpen()) fieldView.openDawn(); });
+on('btnEndless', () => { if (!modalOpen() && endlessMapOpen()) fieldView.openDawn(); });
 on('pickReroll', () => rerollPick());
 on('endNext', () => { sfx.click(); mode = 'title'; startCycle(endingCycle + 1); });
 on('endEndless', () => { sfx.click(); mode = 'title'; goTitle(); tryEndless(); });

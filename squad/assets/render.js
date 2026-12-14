@@ -4948,7 +4948,7 @@ export function createRenderer(cvs) {
     curBid = biomeOf(s.L || 1).id;
     if (curBid !== touchedBid) { touchedBid = curBid; biomeCache.touch(curBid); }   // 그리는 지역 = 가장 최근에 쓴 지역(비우기 차례)
     const cycle = s.cyc || 1;
-    if ((s.L || 1) !== tagL || cycle !== tagCycle) { tagL = s.L || 1; tagCycle = cycle; bossTag = levelTag(tagL).tag; idle(renderBossTitle); }
+    if ((s.L || 1) !== tagL || cycle !== tagCycle) { tagL = s.L || 1; tagCycle = cycle; bossTag = levelTag(tagL, cycle).tag; idle(renderBossTitle); }
     const bio = BIOME[curBid] || BIOME.desert;
     alpha = clamp(alpha || 0, 0, 1);
     const lag = (1 - alpha) * DT;

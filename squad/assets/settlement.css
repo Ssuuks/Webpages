@@ -1156,5 +1156,7 @@
 #scrTown[data-presettle] .town-visit-list,
 #scrTown[data-presettle] .town-news,
 #scrTown[data-presettle] .town-first-return,
-#scrTown[data-presettle] .town-shortcut:not(#btnTownMenu) { display: none !important; }
+#scrTown[data-presettle] .town-shortcut:not(#btnTownMenu),
+#scrTown[data-presettle] #btnTownDecor,
+#scrTown[data-presettle] #endRow { display: none !important; }
 #scrTown[data-presettle] .town-next { font-size: 15px; margin-top: 24px; }
