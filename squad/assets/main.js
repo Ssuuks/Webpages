@@ -657,28 +657,32 @@ function openCamp() {
     return;
   }
   const id = info.id, name = MATES[id] ? MATES[id].name : '동료';
-  notice(`${name} · 모닥불`, info.q, info.a.map((answer, i) => ({
-    label: answer,
-    primary: i === 0,
-    fn: () => answerCampNow(i, { id, name }),
-  })));
+  const shown = { id, name, day: data.town.day | 0, index: peekBond(data, id).q | 0 };
+  if(modalOpen())return;
+  if(story.playChoice(`${name} · 모닥불`,{who:id,text:info.q},
+    info.a.map((text,i)=>({id:String(i),text})),
+    async option=>{
+      const result=await answerCampNow(Number(option),shown,{inline:true});
+      return result.ok ? {...result,text:campReplyText(result)} : result;
+    }, result=>{if(result.news?.length)showTownNews();}))armHistory();
 }
 /* 모닥불 대답은 N02가 확정한다. 질문 번호는 지금 보이는 질문(낡은 대답은 거절) */
 let campBusy = false;
-async function answerCampNow(i, shown = null) {
+const campReplyText = result => (result.reply || '') + (result.gain > 0 ? `\n인연 +${result.gain}` : '');
+async function answerCampNow(i, shown = null, {inline=false} = {}) {
   if (campBusy) return { ok: false, why: 'busy' };
   const info = campInfo(data);
-  if (!info.due || (shown && info.id !== shown.id)) { toast('지난 이야기예요', 1600); return { ok: false, why: 'stale' }; }
+  if (!info.due || (shown && (info.id !== shown.id || (data.town.day | 0) !== shown.day || (peekBond(data, info.id).q | 0) !== shown.index))) { toast('지난 이야기예요', 1600); return { ok: false, why: 'stale' }; }
   const id = info.id, name = shown?.name || (MATES[id] ? MATES[id].name : '동료');
   campBusy = true;
   let r;
-  try { r = await ownerAct('N02', { type: 'answer-camp', id: 'mate:' + id, day: data.town.day | 0, index: peekBond(data, id).q | 0, choice: i }); }
+  try { r = await ownerAct('N02', { type: 'answer-camp', id: 'mate:' + id, day: shown?.day ?? (data.town.day | 0), index: shown?.index ?? (peekBond(data, id).q | 0), choice: i }); }
   finally { campBusy = false; }
   if (!r.ok) { if (!r.storage) { sfx.deny(); toast(r.why || '지난 이야기예요', 1800); } renderTitle(); return r; }
   const result = r.value?.outcome || {};
   const news = newsOf(r);
   renderTitle();
-  notice(`${name}의 대답`, (result.reply || '') + (result.gain > 0 ? `\n인연 +${result.gain}` : ''), [{ label: '좋아요!', primary: true, fn: () => { if (news.length) showTownNews(); } }]);
+  if(!inline) notice(`${name}의 대답`,campReplyText(result),[{label:'좋아요!',primary:true,fn:()=>{if(news.length)showTownNews();}}]);
   return { ok: true, ...result, news };
 }
 const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding, onVisit: talkToVisitor, onCamp: openCamp, onNewsClose: dismissTownNews });

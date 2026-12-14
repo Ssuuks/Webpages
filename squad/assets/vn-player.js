@@ -1,5 +1,5 @@
 // Shared VN presentation. The caller owns commands, persistence and asset visibility.
-export function mountVN(root, {read, send, resolve, name, onExit, lowMotion = () => false, respectReducedMotion = true}) {
+export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true}) {
   root.classList.add('vn');
   root.innerHTML = `<div class="vn-stage" aria-hidden="true"></div>
     <section class="vn-panel" aria-label="이야기"><header><small class="vn-tag"></small><button type="button" data-vn="skip">건너뛰기</button></header>
@@ -101,7 +101,8 @@ export function mountVN(root, {read, send, resolve, name, onExit, lowMotion = ()
     next.textContent=a?.actionLabel??(frame?'탭해서 계속':'닫기');
     next.setAttribute('aria-label',a?.actionLabel??(frame?'다음':'닫기'));
     $('[data-vn=exit]').hidden=!onExit;
-    skip.hidden=!a || a.replay;
+    $('[data-vn=exit]').textContent=exitLabel;
+    skip.hidden=!a || a.replay || a.skippable===false;
     skip.disabled=pending;
     $('[data-vn=exit]').disabled=pending;
   }
