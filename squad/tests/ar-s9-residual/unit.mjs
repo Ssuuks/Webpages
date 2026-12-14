@@ -512,7 +512,8 @@ test('F05-21 warning summons six live runners exactly once; hit and dodge use di
   assert.deepEqual(restore().checkpoint(),saved,'mid-warning no duplicate escort');
   function resolve(away){
     const p=restore();let ram=null,count=0,losses=0;
-    for(let i=0;i<Math.ceil((warning.at-p.view().t)*60)+4&&!p.result();i++){
+    const ticks=Math.ceil((warning.at-p.view().t)*60)+4;
+    for(let i=0;i<ticks&&!p.result();i++){
       p.step({tx:away?4.4:0});
       const c=p.cues();count+=c.filter(x=>x.kind==='bossEscort').length;
       losses+=c.filter(x=>x.kind==='loss'&&x.cause==='boss').length;
