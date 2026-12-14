@@ -5,6 +5,7 @@
 // typed data (bfoeMove / bdeath / boss patterns); labels are opaque role tails.
 import { DT, ValidationError } from '../kernel/contracts.js';
 import { BOSS_PAT, BUILD } from '../roster.js';
+import { BOSS_CHARGE_ESCORT } from '../catalog/combat-tuning.js';
 import { rand } from '../kernel/rng.js';
 import { SQUAD_DEPTH, EDGE, radiusWithCap } from './geometry.js';
 import { rowCircles } from './l2/geometry.js';
@@ -274,6 +275,21 @@ function canStart(ctx, b, e, i) {
   for (const x of b.tele) if (x.ability === ab) ready = Math.max(ready, x.at + per);
   return ready <= ctx.st.clock.t + p.warn + 1e-9;
 }
+/** A charge's escorts belong to the warning, not to its hit or resolution.
+ *  R4 spawns them once using the same registered foe path as ordinary waves.
+ *  A block cancels the dash, never rolls back these already-live bodies. */
+function chargeEscort(ctx,e) {
+  const q=BOSS_CHARGE_ESCORT,n=BOSS_PAT.charge.n;
+  // All production charge definitions have the common runner registered.
+  // A synthetic catalog without that optional production foe has no escort.
+  if(!ctx.content.battle.get('bfoe',q.foe))return;
+  for(let i=0;i<n;i++){
+    const x=clampX(e.x-q.halfX+2*q.halfX*(i+0.5)/n+(rand(ctx.st.rng.ai)-0.5)*q.jitter);
+    const z=e.z-q.zNear-rand(ctx.st.rng.ai)*q.zSpread;
+    spawnFoe(ctx,q.foe,x,z);
+  }
+  ctx.cue({kind:'bossEscort',n,foe:q.foe});
+}
 /** Telegraph start: point = squad position now, origin = boss position now (the boss holds still while any telegraph is
  *  pending, so a line/cone judged from the source position matches the drawn origin). */
 function startTele(ctx, b, e, i) {
@@ -284,6 +300,7 @@ function startTele(ctx, b, e, i) {
   const dx = sq.x - e.x, dz = sq.z - e.z, l = Math.hypot(dx, dz) || 1;
   const delay = kind !== 'summon' && a.delivery.kind === 'area' ? a.delivery.delay.value : 0;
   b.tele.push({ pat: i, role: p.role, kind, ability: ab, ...(kind === 'charge' ? {hpAtWarn:e.hp} : {}), x: sq.x, z: sq.z, ox: e.x, oz: e.z, dx: dx / l, dz: dz / l, at: t + p.warn, judgeAt: t + p.warn + delay });
+  if(kind==='charge')chargeEscort(ctx,e);
   return true;
 }
 /** R4: HP-threshold phase (one way; healing never reverts) applies S2 -> S8 -> S1 in one tick; then movement (only while
@@ -395,8 +412,14 @@ export function resolvePatterns(ctx) {
     results.push({ ...r, pat: x.pat });
     if (x.kind === 'charge' && r.ok) {
       const len = ctx.content.l2.require('l2ability', x.ability).data.shape.length.value;
-      const z = x.oz + x.dz * len;
-      ctx.l2.move(b.l2, clampX(x.ox + x.dx * len), d.move?.approach ? Math.max(bossReach(ctx, d, b), z) : z);
+      // A successful activation is not a hit. Read the exact L2 target hit,
+      // not squad loss (which can be reduced or absorbed) or another attack.
+      const hit=ctx.l2.hasPendingHit(r.act,ctx.st.forces.body.l2);
+      const end=x.oz+x.dz*len, reach=bossReach(ctx,d,b);
+      const z=d.move?.approach?Math.max(reach+(hit?0:BOSS_PAT.charge.near),end):end;
+      ctx.l2.move(b.l2,clampX(x.ox+x.dx*len),z);
+      if(!hit)b.stun=Math.max(b.stun,ctx.st.clock.t+BOSS_PAT.charge.miss);
+      ctx.cue({kind:'bossRam',hit,z,...(!hit?{until:b.stun}:{})});
     }
   }
   return { results, payloads };
