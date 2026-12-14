@@ -767,8 +767,9 @@ test('C01 product City Entry is admitted on C1 L36, resumed by N01, archived onc
   const {CITY_ENTRY}=await import('../../assets/catalog/narrative-product.js');
   assert.deepEqual(await appIdentity(),await productIdentity(createAppCatalog({narrative:false}),APP_DESCRIPTOR));
   const adapter=createMemoryAdapter();let a=await boot({adapter});
-  for(let L=1;L<=35;L++)ok(await earn(a,'c01-city-pre-'+L,{L}));
   const card={kind:'card',cycle:1,L:36};
+  assert.equal(sceneUpcoming(a.catalog,a.game(),card),false);
+  for(let L=1;L<=35;L++)ok(await earn(a,'c01-city-pre-'+L,{L}));
   assert.equal(sceneUpcoming(a.catalog,a.game(),card),true);
   assert.equal(sceneUpcoming(a.catalog,a.game(),{...card,L:37}),false);
   assert.equal(sceneUpcoming(a.catalog,a.game(),{...card,cycle:2}),false);
@@ -793,6 +794,7 @@ test('C1 forest and volcano entry use their own first-card anchor with no effect
   const {sceneNow,sceneUpcoming}=await import('../../assets/app/commands.js');
   const {FOREST_ENTRY,VOLCANO_ENTRY}=await import('../../assets/catalog/narrative-product.js');
   const a=await boot();
+  for(const L of [56,76]) assert.equal(sceneUpcoming(a.catalog,a.game(),{kind:'card',cycle:1,L}),false);
   for(let L=1;L<=75;L++){
     ok(await earn(a,'vn-region-pre-'+L,{L}));
     const entry=L===55?[56,FOREST_ENTRY,'푸른 숲']:L===75?[76,VOLCANO_ENTRY,'희미한 전등']:null;

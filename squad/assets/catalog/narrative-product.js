@@ -6,7 +6,7 @@ const compare=(kind,op,value)=>({kind:'compare',metric:{kind},op,value});
 const entry=(id,world,L,title,frames)=>({
   namespace:'narrative-scene',id,source:`lore/SCENARIO.md — C1-${world} EP0`,
   data:{title,trigger:'card',priority:0,
-    condition:{kind:'all',children:[compare('trigger-cycle','eq',1),compare('trigger-level','eq',L),compare('max-cleared-level','lt',L)]},
+    condition:{kind:'all',children:[compare('trigger-cycle','eq',1),compare('trigger-level','eq',L),compare('max-cleared-level','eq',L-1)]},
     frames}
 });
 export const productNarrativeDefinitions=({city,forest,volcano})=>[
