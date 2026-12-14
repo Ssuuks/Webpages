@@ -255,7 +255,7 @@ export function restoreL2Session({ catalog, snapshot }) {
     if (!p) bad('snapshot.act', 'unknown ability ' + a.ab);
     if (!Number.isSafeInteger(a.root) || a.root < 1) bad('snapshot.act.root', 'root act id required');
     admitRiders(a.rd, p, plans, () => {}, 'snapshot.act.' + a.id + '.rd');
-    if(a.extentScale!==undefined&&!validPointExtent(p,a.extentScale))bad('snapshot.act.extentScale','invalid point extent');
+    if(a.extent!==undefined&&!validPointExtent(p,a.extent))bad('snapshot.act.extent','invalid point extent');
   }
   return runtime(catalog, plans, state);
 }
@@ -271,13 +271,16 @@ function canonical(v) {
   return JSON.stringify(v);
 }
 
-// A bounded extent rider on a manual, one-shot point attack. Keep the
-// catalog identity and the committed direction/point; only width or radius
-// changes. Delayed fixed areas carry the same extent in their act snapshot.
+// Bounded geometry parameters on the existing manual point attack.
+// One generic patch, not per-pattern L2 branches. Catalog identity is
+// unchanged; delayed fixed areas preserve the exact committed geometry.
 function validPointExtent(p,v){
-  return Number.isFinite(v)&&v>=1&&v<=2&&p.mode==='point'&&p.burst===1&&p.volley===1&&!p.chain&&
-    ['line','circle'].includes(p.shape.kind)&&
-    (p.delivery.kind==='instant'||(p.delivery.kind==='area'&&p.delivery.anchor==='fixed'));
+  if(!v||typeof v!=='object'||Array.isArray(v)||p.mode!=='point'||p.burst!==1||p.volley!==1||p.chain||
+    !(p.delivery.kind==='instant'||(p.delivery.kind==='area'&&p.delivery.anchor==='fixed')))return false;
+  const caps=p.shape.kind==='line'?{width:p.shape.width*2,length:Math.max(p.shape.length,p.range)}
+    :p.shape.kind==='circle'?{radius:p.shape.radius*2}:{};
+  const entries=Object.entries(v);
+  return entries.length>0&&entries.every(([k,n])=>Object.hasOwn(caps,k)&&Number.isFinite(n)&&n>=p.shape[k]&&n<=caps[k]);
 }
 function runtime(catalog, plans, state) {
   const AFF = affinityTable(catalog, state.affinity);
@@ -303,10 +306,8 @@ function runtime(catalog, plans, state) {
     return x;
   }
   const actPlan = act => {
-    const p=planWith(act.ab,act.rd),v=act.extentScale;
-    if(v===undefined)return p;
-    const k=p.shape.kind==='line'?'width':'radius';
-    return {...p,shape:{...p.shape,[k]:p.shape[k]*v}};
+    const p=planWith(act.ab,act.rd);
+    return act.extent===undefined?p:{...p,shape:{...p.shape,...act.extent}};
   };
   /** S7 provenance carried by hit/damage/heal/port/kill events; status ticks carry nulls. */
   const prov = ctx => ({ act: ctx.act ? ctx.act.id : null, root: ctx.act ? ctx.act.root : null, hitId: ctx.hitId ?? null });
@@ -612,7 +613,7 @@ function runtime(catalog, plans, state) {
     if (!Number.isFinite(unitAmount)) bad('activation', 'non-finite damage'); // unreachable: bounded admission + saturation
     const id = state.nextId++;
     // S7 root: a fresh activation is its own root; S3: the slot riders are snapshotted on the act (act.rd).
-    const act = { id, root: id, src: src.id, ab: p.id, team: src.team, at: p.attackType, atk: st.attack, unit: unitAmount, dx, dz, px, pz, tgt, cnt: {}, live: 1, halt: false, depth, rd: [...rd],...(aim.extentScale!==undefined?{extentScale:aim.extentScale}:{}) };
+    const act = { id, root: id, src: src.id, ab: p.id, team: src.team, at: p.attackType, atk: st.attack, unit: unitAmount, dx, dz, px, pz, tgt, cnt: {}, live: 1, halt: false, depth, rd: [...rd],...(aim.extent!==undefined?{extent:{...aim.extent}}:{}) };
     p = actPlan(act);
     state.acts[act.id] = act;
     state.work += p.work;
@@ -962,8 +963,8 @@ function runtime(catalog, plans, state) {
       } else if (p.mode === 'point') {
         if (!aim || !Number.isFinite(aim.x) || !Number.isFinite(aim.z)) return { ok: false, reason: 'invalid-aim' };
         if (Math.hypot(aim.x - e.x, aim.z - e.z) > p.range) return { ok: false, reason: 'out-of-range' };
-        if(aim.extentScale!==undefined&&!validPointExtent(p,aim.extentScale))return {ok:false,reason:'invalid-extent'};
-        a = { x: aim.x, z: aim.z,...(aim.extentScale!==undefined?{extentScale:aim.extentScale}:{}) };
+        if(aim.extent!==undefined&&!validPointExtent(p,aim.extent))return {ok:false,reason:'invalid-extent'};
+        a = { x: aim.x, z: aim.z,...(aim.extent!==undefined?{extent:{...aim.extent}}:{}) };
       } else if (aim !== undefined && aim !== null) return { ok: false, reason: 'invalid-aim' };
       if (saturated(e, p)) return { ok: false, reason: 'saturated' };
       const act = activate(e, p, a, 0, slot.rd);
@@ -1099,7 +1100,7 @@ function runtime(catalog, plans, state) {
         if (q.kind !== 'pulse' || !q.fixed) continue;
         const act = state.acts[q.act];
         if (act.team !== 'enemy' || !abilities.has(act.ab)) continue;
-        out.push({ ability: act.ab, x: q.ox, z: q.oz, at: q.at, judgeAt: q.t0 + (q.n - 1) * plan(act.ab).delivery.interval,...(act.extentScale!==undefined?{extentScale:act.extentScale}:{}) });
+        out.push({ ability: act.ab, x: q.ox, z: q.oz, at: q.at, judgeAt: q.t0 + (q.n - 1) * plan(act.ab).delivery.interval,...(act.extent!==undefined?{extent:{...act.extent}}:{}) });
       }
       return out;
     },
