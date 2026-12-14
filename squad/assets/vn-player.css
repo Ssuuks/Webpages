@@ -14,7 +14,14 @@
 .vn-panel {padding:clamp(.7rem,4vw,1.35rem);background:#142228;border-top:2px solid #668e86}
 .vn-panel header,.vn-panel footer {display:flex;align-items:center;gap:.55rem;justify-content:space-between}
 .vn-tag {color:#b9d8d4;overflow-wrap:anywhere}
-.vn-who {display:block;min-height:1.35rem;color:#ffd692;font-size:1.16rem}
+/* Names remain explicit: color is only a secondary speaker cue. */
+.vn-who {display:inline-block;align-self:start;margin-top:.18rem;padding:.15rem .52rem;
+  color:var(--vn-name,#ffe0a6);background:#111c25e8;border-inline-start:2px solid currentColor;
+  border-radius:.32rem;font-size:1rem;line-height:1.28}
+.vn-who:is([data-who=mungchi],[data-who=cmd]) {--vn-name:#ffcf95}
+.vn-who:is([data-who=fox],[data-who=moru],[data-who=newt]) {--vn-name:#ffb48e}
+.vn-who:is([data-who=bori],[data-who=sprite]) {--vn-name:#b9efbb}
+.vn-who:is([data-who=nabi],[data-who=penguin],[data-who=cat]) {--vn-name:#b5e1ff}
 .vn-text {min-height:1.6em;font-size:1.05rem;line-height:1.6;margin:.25rem 0 .8rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .vn-options {display:grid;gap:.4rem}
 .vn button {min-height:44px;padding:.38rem .68rem;border:1px solid #68908c;border-radius:.45rem;background:#263e42;color:inherit;font:inherit}
@@ -30,7 +37,8 @@
 .gallery-stage {flex:1}
 .gallery-stage [data-vn=next] {display:none}
 
-.vn-panel [data-vn=next] {background:none;border-color:transparent;color:#b9d8d4}
+.vn-panel [data-vn=next] {background:none;border-color:transparent;color:#deeee9;
+  min-width:44px;min-height:44px;padding:0;font-size:1.12rem;line-height:1}
 .vn-panel:has([data-vn=next]:not([hidden])) {cursor:pointer}
 #scrStory.story-vn-active {padding:0;cursor:default}
 #scrStory.story-vn-active > :not(#storyVN) {display:none!important}
@@ -45,3 +53,27 @@
 
 /* First scene starts in darkness until the first approved visual. */
 #storyVN .vn-stage:empty {background:#0b1216}
+
+/* Lift the dialogue above the bottom safe area while keeping portraits above
+   the text. Only the scenery under the top edge of the box is overlapped. */
+@media (orientation:portrait), (min-height:561px) {
+  .vn {--vn-lift:clamp(2.5rem,9dvh,5rem);--vn-overlap:2.8rem}
+  .vn-stage {margin-block-end:calc(-1 * var(--vn-overlap));min-height:0}
+  .vn .vn-actor {bottom:var(--vn-overlap);max-height:calc(86% - var(--vn-overlap))}
+  .vn-panel {position:relative;z-index:2;margin:0 clamp(.5rem,3vw,.85rem)
+      max(calc(var(--vn-lift) + env(safe-area-inset-bottom,0px)),1rem);
+    padding:clamp(.55rem,2.6vw,.95rem);background:rgb(12 22 28 / .82);
+    border:1px solid #82a39999;border-radius:.65rem;box-shadow:0 .4rem 1rem #0006;
+    max-height:58dvh;overflow:auto;overscroll-behavior:contain}
+  .vn-panel:not(:has(.vn-options button)) {padding-inline-end:3.15rem}
+  .vn-panel:not(:has(.vn-options button)) footer:not(:has([data-vn=exit]:not([hidden]),.vn-status:not(:empty))) {
+    position:absolute;inset:auto .18rem .12rem auto;margin:0
+  }
+  .vn-panel:not(:has(.vn-options button)) footer:not(:has([data-vn=exit]:not([hidden]),.vn-status:not(:empty))) [data-vn=next] {align-self:end}
+  .vn-text {margin-block:.38rem .12rem}
+  #storyVN .vn-panel {padding-bottom:clamp(.55rem,2.6vw,.95rem)}
+  #storyVN .vn-actor {max-height:calc(86% - var(--vn-overlap))}
+}
+@media (orientation:landscape) and (max-height:560px) {
+  .vn-panel {background:rgb(12 22 28 / .9);overflow:auto}
+}

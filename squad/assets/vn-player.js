@@ -86,7 +86,10 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     const a=read(), frame=a?.frame;
     renderVisual(frame);
     $('.vn-tag').textContent=a ? `${a.title} · ${Math.min(a.cursor+1,a.length)}/${a.length}` : '장면 끝';
-    $('.vn-who').textContent=safeName(frame?.who);
+    const speaker=$('.vn-who'), speakerName=safeName(frame?.who);
+    speaker.textContent=speakerName;
+    speaker.hidden=!speakerName;
+    speaker.dataset.who=frame?.who ?? '';
     $('.vn-text').textContent=frame?.text??(a?'이야기를 다 읽었어요.':'장면 선택으로 돌아갈 수 있어요.');
     const choices=frame?.options??[], answered=a?.recordedChoice;
     options.replaceChildren();
@@ -98,7 +101,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     }
     next.hidden=!a || !!(choices.length && !answered);
     next.disabled=pending;
-    next.textContent=a?.actionLabel??(frame?'탭해서 계속':'닫기');
+    next.textContent=frame?'↵':'닫기';
     next.setAttribute('aria-label',a?.actionLabel??(frame?'다음':'닫기'));
     $('[data-vn=exit]').hidden=!onExit;
     $('[data-vn=exit]').textContent=exitLabel;
