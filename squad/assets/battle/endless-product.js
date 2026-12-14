@@ -1,8 +1,8 @@
 // Existing G02 generation and rules, applied to detached candidates. BR never steps
 // legacy state; the only commits are typed BR commands + the matching mode record.
 import {BOSS_GAP,ENDLESS,finishEndlessModePolicy,applyEndlessCratePolicy,
-  segInfo,segFloor,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf} from '../core.js';
-import {biomeOf,CALL,RES} from '../roster.js';
+  segInfo,segFloor,segCoins,eggP,mutLv,mutRaw,spMax,pickCard,rerollCards,fxOf,petsOf} from '../core.js';
+import {biomeOf,CALL,RES,FOG_X,MUTATIONS,BUILD} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView,hiddenPropKeys} from './campaign-view.js';
 import {planEndlessLoadout} from './endless-loadout.js';
@@ -32,10 +32,17 @@ function kitResonanceOf(hero,supports,resonance={}){
 }
 const arenaOf=s=>({kind:'enterArena',boss:'bboss:'+biomeOf(s.L).id,dz:BOSS_GAP,hp:s.bossHp,speed:s.params.bossWalk});
 
+// The oracle's edge fog is proportional to the current troop count, not a fixed-damage zone.
+function edgeLossOf(s){
+  const lv=mutRaw(s,'fog');
+  return lv?{cause:'fog',outside:FOG_X,rates:[0,...MUTATIONS.fog.v.slice(0,lv)],
+    ward:{kind:'bspecial:medic',lv:BUILD.evo},exclude:(s.lanes??[]).map(({z0,z1})=>({z0,z1})).sort((a,b)=>a.z0-b.z0)}:undefined;
+}
 function stageOf(content,s){
   const out=projectCampaignStage(content,source(s),{scope:'endless:'+s.endless.seg,endless:true});
   // Segment 1 has no generator floor; use the actual BR segment-start reference instead.
   const floor=segFloor(s.endless.seg);if(floor)out.stage.recoveryFloor=floor;
+  const edge=edgeLossOf(s);if(edge)out.stage.edgeLoss=edge;
   return out;
 }
 function player(s,view){
