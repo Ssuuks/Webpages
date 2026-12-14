@@ -612,11 +612,12 @@ export const BOSS_PAT = {
 // the executor, owns its resolved numeric patches. Nested repeat/line
 // fields are merged by the common composition path. No cross-attack memory.
 export const BOSS_PATTERN_VARIANTS=Object.freeze({
-  slam:{1:{repeat:{count:2},afterWarn:BOSS_PAT.slam.then},2:{extent:{widthAdd:2*BOSS_PAT.slam.ext}}},
+  slam:{guardReentry:true,1:{repeat:{count:2},afterWarn:BOSS_PAT.slam.then},2:{extent:{widthAdd:2*BOSS_PAT.slam.ext}}},
   volley:{1:{every:BOSS_PAT.volley.cd2,repeat:{gap:BOSS_PAT.volley.gap2}},2:{repeat:{count:BOSS_PAT.volley.n2},extent:{radiusScale:BOSS_PAT.volley.r2}},minEvery:BOSS_PAT.volley.cd*BUILD.bossPat.cdFloor},
   line:{base:{line:{rows:1}},1:{every:BOSS_PAT.line.cd2},2:{line:{rows:2,dz:BOSS_PAT.line.row2}},minEvery:BOSS_PAT.line.cd*BUILD.bossPat.cdFloor},
   charge:{1:{every:BOSS_PAT.charge.cd2,reserveWindow:true},2:{extent:{widthAdd:2*BOSS_PAT.charge.ext2},escortCount:BOSS_PAT.charge.n2,reserveWindow:true},minEvery:BOSS_PAT.charge.cd*BUILD.bossPat.cdFloor},
-  wide:{1:{every:3},2:{repeat:{count:2},afterWarn:BOSS_PAT.wide.then2}},
+  wide:{guardReentry:true,1:{every:3},2:{repeat:{count:2},afterWarn:BOSS_PAT.wide.then2}},
+  double:{guardReentry:true},
 });
 /* 출격 보급품(무한모드 개편 판 — ENDGAME.md 27절): 출격 카드의 '함께 출격'에서 코인으로 사서 그 판에만 쓴다(출격하는 순간 코인이 빠지고 고른 것은 비워진다).
    men: 시작 병력 ×v · legend: 보스 뒤 첫 카드에서 강화가 있는 장 하나가 전설 · revive: 병력이 0이 되는 순간 한 번, 그 구간 바닥선의 v배로 되살아난다
