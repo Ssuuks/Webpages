@@ -104,7 +104,7 @@
     },
     "purpose": "독립 고해상도 SD 제작 참조; ImageGen 생성, 원화 원본 해상도·alpha 그대로 보존",
     "design": "적갈색 후드·차콜색 배낭·화염 문장·큰 녹색 병. A01 원안과 코드 외형 충돌의 시각 개선 후보, 과거 이동/공격 프레임 이력 불변.",
-    "emblem": "사용자 첨부 게임 로고 깃발의 황금 날개별 (축약 오각별), 의료병 역할 문장 우선",
+    "emblem": "사용자 첨부 게임 로고 깃발의 황금 날개별 (축약 오각별), 의료병 역할 문장 우선; 2026-12-15 이후 신규/수정 제작은 squad/art-concepts/common-emblem/manifest.json 약식 정본 참조 (기존 원화/채택 이력 불변)",
     "adoption": "ADOPTED",
     "referenceOnly": true,
     "productApplied": false,
