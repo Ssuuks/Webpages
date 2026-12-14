@@ -707,15 +707,24 @@ test('C1 115 victory and original ending ID are the only owner path to the endin
   assert.equal((await app.dispatch({type:'scene.enqueue',where:ending})).ok,false);
   ok(await earn(app,'c1-full-115',{L:115}));
   assert.equal(app.view().maxL,116);
+  const parts=app.view().parts;
+  assert.equal((await app.dispatch({type:'campaign.ending',cycle:1})).code,'ENDING_SCENE_PENDING');
+  assert.equal(app.view().parts,parts);
   ok(await app.dispatch({type:'scene.enqueue',where:ending}));
   assert.equal(sceneNow(app.catalog,app.game()).nextId,'ending1');
   const id='ending1',sessionId='c1-real-ending';
   ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
   app=await boot({adapter});
   assert.equal(app.game().app.sceneSession.occurrenceId,id);
+  assert.equal((await app.dispatch({type:'campaign.ending',cycle:1})).code,'ENDING_SCENE_PENDING');
   ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}));
   assert.equal(app.game().scene.history[id].skipped,true);
   assert.equal(sceneNow(app.catalog,app.game()).nextId,null);
+  const grant=ok(await app.dispatch({type:'campaign.ending',cycle:1}));
+  assert.ok(grant.value.parts>0);
+  assert.equal(app.view().parts,parts+grant.value.parts);
+  assert.equal(ok(await app.dispatch({type:'campaign.ending',cycle:1})).value.parts,0);
+  assert.equal(app.view().parts,parts+grant.value.parts);
 });
 
 test('VN cursor saves one visible beat, rejects stale advance and resumes after power loss',async()=>{

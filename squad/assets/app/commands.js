@@ -86,6 +86,11 @@ export function createCommands({catalog}){
     /** First ending acknowledgement: M01 flag + M04 parts gift atomically. */
     'campaign.ending'(tx,{cycle}){
       const plan=planEnding(tx.game.progress,cycle);if(!plan.ok)return plan;
+      // The gift and ending access are after the existing durable N01 outcome.
+      if(cycle===1){
+        const h=tx.game.scene.history.ending1;
+        if(!h||h.omitted||!(h.read||h.skipped))return reject('ENDING_SCENE_PENDING');
+      }
       tx.plan(plan.steps);for(const e of plan.events)tx.event('M01',e);
       return {value:plan.result};
     },
