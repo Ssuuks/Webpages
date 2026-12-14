@@ -29,7 +29,7 @@ export async function generateV1(){
    const {WALLET_IDS:W}=await load('catalog/wallet-data.js');
    const {walletBalance}=await load('domain/wallet.js');
    const content=await createProductBattleContent();
-   const ok=r=>assert.equal(r.ok,true,JSON.stringify(r));
+   const ok=(r,label)=>assert.equal(r.ok,true,label+': '+JSON.stringify(r));
    const out={source:SOURCE,sim:SIM,cases:{},terminalFacts:{}};
    for(const name of ['resonance','fog','campaign','terminal']){
      const runId='s9-compat-'+name,source=name==='campaign'?'campaign':'endless';
@@ -41,7 +41,7 @@ export async function generateV1(){
        return {};
      };
      const app=await createApp({adapter,channel:null,lock:{acquire:async()=>true},handlers:{...c.handlers,seed},settlers:c.settlers,writerId:'old-'+name,newId:()=>runId+'-'+(++n),clock:()=>1000,log:null});
-     ok(await app.dispatch({type:'seed'}));
+     ok(await app.dispatch({type:'seed'}),name+' seed');
      let p,record;
      if(source==='endless'){
        const opt={seed:151,start:200,build:2,unl:3,...(['resonance','terminal'].includes(name)?{hero:{id:'mungchi',lv:5},pets:[{id:'bori',lv:5}],res:{mungchi:5,bori:5}}:{})};
@@ -63,7 +63,7 @@ export async function generateV1(){
        record=()=>({v:2,sim:SIM,id:runId,at:1000,L:level.L,cycle:1,attempt:level.attempt,start:200,fire:0,state:p.checkpoint()});
      }
      const active=()=>{const payload=record();return {kind:'battle',runId,source,payload,rng:payload.state.battle.rng};};
-     ok(await app.dispatch({type:'run.launch',runId,source,mode:source,active:active(),...(source==='endless'?{supply:{cost:300,relicFree:true}}:{})}));
+     ok(await app.dispatch({type:'run.launch',runId,source,mode:source,active:active(),...(source==='endless'?{supply:{cost:300,relicFree:true}}:{})}),name+' launch');
      if(name==='terminal'){
        for(let i=0;i<1800&&!p.result();i++)p.step({tx:0});
        assert.equal(p.result()?.outcome,'lost');
@@ -72,7 +72,10 @@ export async function generateV1(){
        assert.equal(facts.kills,0);assert.equal(facts.bank,0);
        out.terminalFacts[name]=JSON.parse(JSON.stringify({facts,result:p.result()}));
      }else for(let i=0;i<120;i++)p.step({tx:name==='fog'?4.4:0});
-     ok(await app.checkpoint(active()));
+     const savedActive=active();
+     const invalid=[];const scan=(v,k)=>{if(v===undefined||typeof v==='number'&&(!Number.isFinite(v)||Object.is(v,-0)))invalid.push([k,String(v)]);else if(v&&typeof v==='object')for(const [p,x] of Object.entries(v))scan(x,k+'.'+p);};scan(savedActive,'active');
+     assert.deepEqual(invalid,[],name+' noncanonical checkpoint fields');
+     ok(await app.checkpoint(savedActive),name+' checkpoint');
      const saved=app.active();
      assert.equal(saved.payload.state.battle.v,6);
      if(name!=='terminal')assert.equal(saved.payload.state.battle.clock.tick,120);
