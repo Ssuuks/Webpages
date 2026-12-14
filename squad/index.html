@@ -653,18 +653,50 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 .roll-line { font-size: 13px; color: #E7DFFF; margin-top: 2px; }
 .grave-list { list-style: none; display: grid; gap: 4px; font-size: 14px; }
 .grave-list li.done { text-decoration: line-through; color: var(--muted); }
-#scrJoin { z-index: 30; padding: 0; background: #0c151bd9; }
+#scrJoin { z-index: 30; padding: 0; background: #081424e8; }
 #scrJoin:not([hidden]) { display: grid; place-items: center; }
-.join-sheet { display: flex; flex-direction: column; text-align: center; position: relative; width: min(100%,36rem); height: 100%; max-height: 100%; min-height: 0; padding: max(.85rem,env(safe-area-inset-top)) 1rem max(.85rem,env(safe-area-inset-bottom)); background: radial-gradient(at 50% 40%,#45605a,#182830 72%); color:#f7f3e8; }
-.join-sheet h2 { margin: .25rem 0; }
-.join-art { flex: 1; min-height: 0; position: relative; display: grid; place-items: center; overflow: hidden; }
-.join-art img { display: block; width: 100%; height: 100%; max-width: 28rem; object-fit: contain; object-position: center bottom; }
-.join-sheet .portrait { display: grid; place-items: center; }
-.join-sheet footer { display: flex; gap: .65rem; justify-content: center; }
-.join-sheet footer button { flex: 1; min-height: 44px; }
-.join-details { text-align: left; overflow: auto; min-height: 0; flex: 1; }
-#joinSummary { margin: .45rem 0 .7rem; }
-#joinStatus:empty { display: none; }
+.join-sheet {
+  --join-backdrop:none; --join-top:clamp(.75rem,3dvh,1.5rem);
+  isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto auto auto auto;
+  gap:clamp(.25rem,1.15dvh,.65rem);
+  position:relative; width:min(100%,36rem); height:100%; min-height:0;
+  padding:max(var(--join-top),env(safe-area-inset-top)) clamp(.65rem,4vw,1.3rem)
+    max(.75rem,env(safe-area-inset-bottom));
+  background:
+    linear-gradient(0deg,#0a1327 1%,#0a1327dd 14%,#0a132780 28%,transparent 48%),
+    var(--join-backdrop) 50% 0 / cover no-repeat,
+    radial-gradient(ellipse at 50% 38%,#566b9c 0%,#2c497b 36%,#101e3e 72%);
+  color:#fff5df; text-align:center;
+}
+.join-sheet > header {display:contents}
+.join-sheet > header > div {grid-area:1/1;align-self:center;
+  font-size:clamp(1.3rem,6.5vw,2rem);line-height:1.12;font-weight:900;color:#ffe6a8;
+  text-shadow:0 1px 2px #111f3b,0 0 14px #e6b454a0}
+.join-sheet > header > div::before,.join-sheet > header > div::after {
+  content:"✦";margin-inline:.26em;color:#eec879;font-size:.65em;vertical-align:.14em}
+#joinName {grid-area:3/1;margin:0;font-size:clamp(1.75rem,7.4vw,2.35rem);
+  line-height:1.02;text-shadow:0 2px 6px #080e21}
+.join-art {grid-area:2/1;min-height:0;position:relative;display:grid;
+  place-items:center;isolation:isolate;overflow:hidden}
+.join-art::before {content:"";position:absolute;inset:2% 3%;z-index:-1;
+  background:radial-gradient(ellipse,#ffe0a435,transparent 69%)}
+.join-art img {position:absolute;inset:0;display:block;width:100%;height:100%;
+  object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 12px #0b142d99)}
+.join-sheet .portrait { display:grid; place-items:center }
+.join-sheet footer {grid-area:6/1;display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.join-sheet footer button {min-height:44px;border-radius:.5rem;border:1px solid #94a8cd;
+  background:#182946;color:#eff3ff;padding:.34rem .4rem}
+.join-sheet footer button.primary {border-color:#ffe4a0;
+  background:linear-gradient(#ffe6a1,#d7a544);color:#221709;box-shadow:0 0 12px #f6c96560}
+.join-sheet footer button:focus-visible {outline:2px solid #fff4bf;outline-offset:2px}
+.join-details {grid-area:2/1;min-height:0;overflow:auto;text-align:left;
+  align-self:center;max-height:100%;background:#111f3aee;padding:.6rem .75rem;border-radius:.55rem}
+#joinSummary {grid-area:4/1;margin:0;padding:.36rem .45rem;color:#fff6dc;font-size:.92rem;
+  line-height:1.4;border-block:1px solid #ceb27680;background:#111c3478}
+#joinStatus {grid-area:5/1;margin:0;font-size:.82rem}
+#joinStatus:empty,.join-sheet [hidden] {display:none!important}
+@media (max-height:620px) { .join-sheet {--join-top:.5rem;gap:.28rem} }
 .end-row .btn { flex: 1; min-width: 0; }
 .end-row #btnEndless { flex: 1.6; }
 .btn.pet-up { flex-direction: column; gap: 2px; line-height: 1.15; padding: 6px 12px; }
