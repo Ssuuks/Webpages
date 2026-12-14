@@ -14,15 +14,17 @@
 .vn-panel {padding:clamp(.7rem,4vw,1.35rem);background:#142228;border-top:2px solid #668e86}
 .vn-panel header,.vn-panel footer {display:flex;align-items:center;gap:.55rem;justify-content:space-between}
 .vn-tag {color:#b9d8d4;overflow-wrap:anywhere}
-/* Names remain explicit: color is only a secondary speaker cue. */
-.vn-who {display:inline-block;align-self:start;margin-top:.18rem;padding:.15rem .52rem;
-  color:var(--vn-name,#ffe0a6);background:#111c25e8;border-inline-start:2px solid currentColor;
-  border-radius:.32rem;font-size:1rem;line-height:1.28}
+/* A name is plain text; the tint only helps distinguish speakers. */
+.vn-who {grid-area:1 / 1;align-self:center;justify-self:start;min-width:0;
+  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  color:var(--vn-name,#ffe0a6);font-size:1rem;line-height:1.28}
 .vn-who:is([data-who=mungchi],[data-who=cmd]) {--vn-name:#ffcf95}
 .vn-who:is([data-who=fox],[data-who=moru],[data-who=newt]) {--vn-name:#ffb48e}
 .vn-who:is([data-who=bori],[data-who=sprite]) {--vn-name:#b9efbb}
 .vn-who:is([data-who=nabi],[data-who=penguin],[data-who=cat]) {--vn-name:#b5e1ff}
-.vn-text {min-height:1.6em;font-size:1.05rem;line-height:1.6;margin:.25rem 0 .8rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.vn-text {grid-area:2 / 1;min-height:0;font-size:1.05rem;line-height:1.48;margin:0;
+  padding-inline-end:2.25rem;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;
+  scrollbar-width:thin;overscroll-behavior:contain;}
 .vn-options {display:grid;gap:.4rem}
 .vn button {min-height:44px;padding:.38rem .68rem;border:1px solid #68908c;border-radius:.45rem;background:#263e42;color:inherit;font:inherit}
 .vn button:disabled {opacity:.6}
@@ -65,15 +67,30 @@
     padding:clamp(.55rem,2.6vw,.95rem);background:rgb(12 22 28 / .82);
     border:1px solid #82a39999;border-radius:.65rem;box-shadow:0 .4rem 1rem #0006;
     max-height:58dvh;overflow:auto;overscroll-behavior:contain}
-  .vn-panel:not(:has(.vn-options button)) {padding-inline-end:3.15rem}
-  .vn-panel:not(:has(.vn-options button)) footer:not(:has([data-vn=exit]:not([hidden]),.vn-status:not(:empty))) {
-    position:absolute;inset:auto .18rem .12rem auto;margin:0
-  }
-  .vn-panel:not(:has(.vn-options button)) footer:not(:has([data-vn=exit]:not([hidden]),.vn-status:not(:empty))) [data-vn=next] {align-self:end}
-  .vn-text {margin-block:.38rem .12rem}
   #storyVN .vn-panel {padding-bottom:clamp(.55rem,2.6vw,.95rem)}
   #storyVN .vn-actor {max-height:calc(86% - var(--vn-overlap))}
 }
 @media (orientation:landscape) and (max-height:560px) {
   .vn-panel {background:rgb(12 22 28 / .9);overflow:auto}
 }
+
+/* Fixed name row and three dialogue lines. Controls and choices never
+   participate in the panel's height or shift the portrait between beats. */
+.vn .vn-panel {--vn-inset:clamp(.58rem,2.6vw,.85rem);
+  position:relative;z-index:2;display:grid;grid-template-rows:1.32rem calc(3 * 1.05rem * 1.48);
+  gap:.24rem;align-content:start;min-width:0;max-height:none;overflow:visible;
+  align-self:end;padding:var(--vn-inset)}
+#storyVN .vn-panel {padding:var(--vn-inset)}
+.vn-panel header {position:absolute;inset:.12rem .2rem auto auto;z-index:1}
+.vn-panel header [data-vn=skip] {font-size:.78rem;background:transparent;
+  color:#d6e8e3;border-color:transparent;min-height:44px}
+.vn-panel footer {position:absolute;inset:auto .18rem .12rem auto;margin:0;}
+.vn-status:not(:empty) {max-width:12rem;background:#192727;padding:.2rem .35rem;border-radius:.25rem}
+.vn-options:not(:empty) {position:absolute;inset:auto 0 calc(100% + .35rem);
+  max-height:38dvh;overflow:auto;overscroll-behavior:contain;
+  padding:.38rem;border-radius:.5rem;background:rgb(12 22 28 / .92)}
+@media (orientation:landscape) and (max-height:560px) {
+  .vn .vn-panel {margin:.4rem;max-height:none}
+}
+
+.vn-options:empty {display:none}

@@ -2,13 +2,13 @@
 export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true}) {
   root.classList.add('vn');
   root.innerHTML = `<div class="vn-stage" aria-hidden="true"></div>
-    <section class="vn-panel" aria-label="이야기"><header><small class="vn-tag"></small><button type="button" data-vn="skip">건너뛰기</button></header>
+    <section class="vn-panel" aria-label="이야기"><header><small class="vn-tag" hidden></small><button type="button" data-vn="skip">건너뛰기</button></header>
     <strong class="vn-who"></strong><p class="vn-text" aria-live="polite"></p><div class="vn-options"></div>
     <footer><p class="vn-status" role="status"></p><button type="button" data-vn="exit">나가기</button><button type="button" data-vn="next">다음</button></footer></section>`;
   const $ = s => root.querySelector(s);
-  const stage=$('.vn-stage'), options=$('.vn-options'), status=$('.vn-status'), next=$('[data-vn=next]'), skip=$('[data-vn=skip]');
+  const dialogue=$('.vn-text'), stage=$('.vn-stage'), options=$('.vn-options'), status=$('.vn-status'), next=$('[data-vn=next]'), skip=$('[data-vn=skip]');
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let pending=false, destroyed=false, visualKey=null, motionTimer=0;
+  let pending=false, destroyed=false, visualKey=null, motionTimer=0, dialogueKey=null;
   const allowMotion=()=>!document.hidden&&!lowMotion()&&(!respectReducedMotion||!media.matches);
   function stopMotion(){clearTimeout(motionTimer);motionTimer=0;}
   const safeName = id => id==='narr' ? '' : name(id) || '';
@@ -90,7 +90,9 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     speaker.textContent=speakerName;
     speaker.hidden=!speakerName;
     speaker.dataset.who=frame?.who ?? '';
-    $('.vn-text').textContent=frame?.text??(a?'이야기를 다 읽었어요.':'장면 선택으로 돌아갈 수 있어요.');
+    const shown=frame?.text??(a?'이야기를 다 읽었어요.':'장면 선택으로 돌아갈 수 있어요.');
+    const key=JSON.stringify([a?.occurrenceId,a?.cursor,shown]);
+    if(key!==dialogueKey){dialogueKey=key;dialogue.textContent=shown;dialogue.scrollTop=0;}
     const choices=frame?.options??[], answered=a?.recordedChoice;
     options.replaceChildren();
     for(const o of choices){
@@ -127,6 +129,15 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
       }
     }
   }
+  function nextBeat(a){
+    // The pane stays three lines tall even for a long approved line. Let
+    // the next tap reveal remaining text before changing the saved beat.
+    if(a?.frame && dialogue.scrollTop+dialogue.clientHeight+1<dialogue.scrollHeight){
+      dialogue.scrollTop+=dialogue.clientHeight;
+      return;
+    }
+    command(a?.frame?'advance-scene':'complete-scene');
+  }
   function click(e){
     e.stopPropagation();
     const b=e.target.closest('button');
@@ -134,13 +145,13 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     if(!b){
       const a=read();
       if(a&&!next.hidden&&e.target.closest('.vn-panel')&&!e.target.closest('a,input,select,textarea,label'))
-        command(a.frame?'advance-scene':'complete-scene');
+        nextBeat(a);
       return;
     }
     const a=read();
     if(b.dataset.vn==='exit') onExit?.();
     else if(b.dataset.vn==='skip') command('skip-scene');
-    else if(b.dataset.vn==='next' && !next.hidden) command(a?.frame?'advance-scene':'complete-scene');
+    else if(b.dataset.vn==='next' && !next.hidden) nextBeat(a);
     else if(b.dataset.option) command('choose-scene',{option:b.dataset.option});
   }
   root.addEventListener('click',click);
