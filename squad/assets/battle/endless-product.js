@@ -2,7 +2,7 @@
 // legacy state; the only commits are typed BR commands + the matching mode record.
 import {BOSS_GAP,ENDLESS,finishEndlessModePolicy,applyEndlessCratePolicy,
   segInfo,segFloor,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf} from '../core.js';
-import {biomeOf,CALL} from '../roster.js';
+import {biomeOf,CALL,RES} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView,hiddenPropKeys} from './campaign-view.js';
 import {planEndlessLoadout} from './endless-loadout.js';
@@ -20,6 +20,16 @@ const visualOf=s=>fields(s,visualKeys);
 const modeOf=s=>fields(s,contextKeys);
 const offerOf=(s,id)=>s.endless.offer?.length?{id,options:s.endless.offer.map(card=>({card}))}:null;
 const source = s=>({...s,seed:s.rs,fires:s.flames?.filter(x=>x.road)});
+// The oracle's permanent resonance is endless-only. Project the existing
+// growth factors onto the current numeric kit effects, not legacy skill IDs.
+function kitResonanceOf(hero,supports,resonance={}){
+  const out={};
+  for(const [role,p] of [...(hero?[['hero',hero]]:[]),...supports.map(p=>['support',p])]){
+    const n=resonance[p.id]??0;
+    if(n>0)out['b'+role+':'+p.id]={factor:1+(role==='hero'?RES.lead:RES.sup)*n,...(role==='hero'?{reductionCap:RES.cut}:{})};
+  }
+  return out;
+}
 const arenaOf=s=>({kind:'enterArena',boss:'bboss:'+biomeOf(s.L).id,dz:BOSS_GAP,hp:s.bossHp,speed:s.params.bossWalk});
 
 function stageOf(content,s){
@@ -91,11 +101,12 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
     const support=petsOf(initial).filter(x=>x.id!=='click');
     const kitLevels=Object.fromEntries([...(hero?[[`bhero:${hero.id}`,Math.min(10,hero.lv)]]:[]),
       ...support.map(p=>[`bsupport:${p.id}`,Math.min(10,p.lv)])]);
+    const kitResonance=kitResonanceOf(hero,support,initial.res);
     const mods=planMods(content,initial,{issued:{}},[]);
     initial={config:{runId,seed:e.seed,squad:'bsquad:main',mode:{win:'none',kind:'endless'},stage:out.stage,
       initial:{troops:start,cap:ENDLESS.maxN,attackMul:1+0.05*(initial.fireLv??baseFire??0),weapon:bodyWeaponId(weapon),
         ...(hero?{heroCharge:(hero.charge??0)*100}:{})},
-      loadout:{specialCap:4,startSpecialCap:spMax(initial),specials:[],facilities:[],kitMode:'attack',kitLevels,referenceTroops:start,
+      loadout:{specialCap:4,startSpecialCap:spMax(initial),specials:[],facilities:[],kitMode:'attack',kitLevels,referenceTroops:start,...(Object.keys(kitResonance).length?{kitResonance}:{}),
         ...(hero?{hero:'bhero:'+hero.id}:{}),supports:support.map(x=>'bsupport:'+x.id)}},
       meta:{segment:1,arena:arenaOf(initial),rewards:out.rewards,ledger:[],issued:mods.issued,
         initialCommand:{kind:'setMods',...(mods.command??{}),add:[{src:'core:launch',mod:'bmod:ally-saw-special-guard'},...(mods.command?.add??[])]},
@@ -138,6 +149,12 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
   const session=createEndlessSession({content,policy,checkpoint,...initial});
   const terms=session.mode().coinSupport;
   if(!terms||!Array.isArray(terms.supports)||!Number.isSafeInteger(terms.seed))throw new TypeError('Invalid endless settlement support record');
+  if(checkpoint){
+    const expected=kitResonanceOf(session.mode().policy.hero,terms.supports,terms.resonance);
+    const actual=checkpoint.battle.config.loadout.kitResonance??{};
+    if(Object.keys(actual).length!==Object.keys(expected).length||Object.entries(expected).some(([id,v])=>actual[id]?.factor!==v.factor||actual[id]?.reductionCap!==v.reductionCap))
+      throw new TypeError('BR and G02 resonance checkpoints disagree');
+  }
   const coinMultiplier=()=>supportCoinMultiplier({...terms,runId:checkpoint?.battle?.config?.runId??runId,outcome:session.facts().phase});
   const settlementFacts=()=>{const result=session.result();if(!result)return null;const m=session.mode();return endlessSettlementFacts(result,m,{...m.terminalClock,coinMultiplier:coinMultiplier()});};
   let current,m,revision=-1,arenaTick=null,arenaN=null,arenaLost=null;
