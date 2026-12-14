@@ -676,7 +676,7 @@ test('P02 first defense and appointment through actual owners: loss blocks, save
 test('C1 later anchors: scoped cards, first-clear scenes and no C2 reveal',async()=>{
   const {dueScenes,sceneById,linesOf}=await import('../../assets/chronicle.js');
   const row=maxL=>({maxL,cycle:1,cyc:{},mates:{},story:{seen:[]},guard:null,send:[]});
-  for(const [id,L] of [['br_p03_city_entry',36],['br_p03_open_road',55],['br_p06_park_entry',96],['br_p06_empty_costume',115]]){
+  for(const [id,L] of [['br_p03_open_road',55],['br_p06_park_entry',96],['br_p06_empty_costume',115]]){
     const has=(maxL,L,cycle)=>dueScenes(row(maxL),{kind:'card',cycle,L}).some(s=>s.id===id);
     assert.ok(has(L,L,1),id);assert.ok(!has(L+1,L,1),id);
     assert.ok(!has(L,L-1,1),id);assert.ok(!has(L,L,2),id);
@@ -749,4 +749,33 @@ test('VN-04B read-only excerpt opens and closes without any owner command or sav
   assert.equal(view.isOpen(),false);
   assert.equal(app.revision,rev);
   assert.deepEqual(app.game(),g);
+});
+
+test('C01 product City Entry is admitted on C1 L36, resumed by N01, archived once and gives nothing',async()=>{
+  const {appIdentity,createAppCatalog,APP_DESCRIPTOR}=await import('../../assets/app/catalog.js');
+  const {productIdentity}=await import('../../assets/persistence/envelope.js');
+  const {sceneNow,sceneUpcoming}=await import('../../assets/app/commands.js');
+  const {CITY_ENTRY}=await import('../../assets/catalog/narrative-product.js');
+  assert.deepEqual(await appIdentity(),await productIdentity(createAppCatalog({narrative:false}),APP_DESCRIPTOR));
+  const adapter=createMemoryAdapter();let a=await boot({adapter});
+  for(let L=1;L<=35;L++)ok(await earn(a,'c01-city-pre-'+L,{L}));
+  const card={kind:'card',cycle:1,L:36};
+  assert.equal(sceneUpcoming(a.catalog,a.game(),card),true);
+  assert.equal(sceneUpcoming(a.catalog,a.game(),{...card,L:37}),false);
+  assert.equal(sceneUpcoming(a.catalog,a.game(),{...card,cycle:2}),false);
+  const c0=coins(a),members=structuredClone(a.game().roster.members);
+  ok(await a.dispatch({type:'scene.enqueue',where:card}));
+  assert.equal(sceneNow(a.catalog,a.game()).nextId,CITY_ENTRY);
+  const id=CITY_ENTRY,sessionId='c01-city-start';
+  ok(await a.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
+  ok(await a.dispatch({type:'scene.advance',id,sessionId,cursor:0}));
+  a=await boot({adapter});
+  const active=sceneNow(a.catalog,a.game()).active;
+  assert.equal(active.occurrenceId,id);assert.equal(active.cursor,1);
+  assert.ok(active.frame.text.includes('천막'));
+  ok(await a.dispatch({type:'scene.finish',id,sessionId,read:false}));
+  assert.equal(a.game().scene.history[id].skipped,true);
+  assert.equal(sceneUpcoming(a.catalog,a.game(),card),false);
+  assert.ok(sceneNow(a.catalog,a.game()).past.some(r=>r.id===id));
+  assert.equal(coins(a),c0);assert.deepEqual(a.game().roster.members,members);
 });

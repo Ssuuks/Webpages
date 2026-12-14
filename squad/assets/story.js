@@ -315,14 +315,6 @@ export const SCENES = [
     {"who":"mungchi","text":"그럼 다음엔 저기로 간다!"},
   ] },
 
-  { id: 'br_p03_city_entry', grp: '1회차 3장 · 무너진 도시', title: '집을 지으러 가자', when: { cycle: 1, L: levelAt(2, 1), beforeClear: true }, lines: [
-    {"who":"narr","text":"눈보라 기지에서 돌아온 마을. 국밥집에는 줄, 보건소에는 천막 아래 대기하는 주민들."},
-    {"who":"p01Elder","text":"이젠 천막 말고 제대로 된 집을 좀 지어야겠구나."},
-    {"who":"fox","text":"저도 식당을 좀 넓히고 싶어요. 서서 국밥 드시는 분들이 생겼거든요.","onsite":["fox"]},
-    {"who":"penguin","text":"여기 보세요! 도시 쪽에 자재 창고가 표시되어 있어요!","onsite":["penguin"]},
-    {"who":"narr","text":"기지에서 가져온 지도에 도시의 자재 창고가 표시되어 있다.","without":"penguin"},
-    {"who":"mungchi","text":"좋아! 이번엔 우리 집을 지으러 가는 거야!"},
-  ] },
   { id: 'join_cat', grp: '1회차 3장 · 무너진 도시', title: '쪽지 합류 — 본사 사무실', when: { join: 'cat', minClear: levelAt(2, 10) }, lines: [
     { who: 'narr', text: '본사 사무실. 먼지 쌓인 책상 사이에서 누가 서류를 정리하고 있다.' },
     { who: 'cat', text: '안녕하세요. 오늘이 며칠인지… 마감이… 아, 회사가 없구나. 와.' },

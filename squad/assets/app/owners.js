@@ -67,7 +67,7 @@ function runOne(catalog,g,owner,command,{internal,revision}){
       g.village=r.village;return {steps:r.steps,events:r.events,outcome:r.outcome};
     }
     case 'N01':{
-      const r=reduceScene(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession,internal}),command);
+      const r=reduceScene(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession,internal}),command,catalog);
       if(!r.ok)fail(r,owner,command);
       g.scene=r.scene;g.app={...g.app,sceneSession:r.active?copy(r.active):null};
       return {steps:r.steps,events:r.events,outcome:{continuation:r.continuation}};

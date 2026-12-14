@@ -48,7 +48,7 @@ export function createStoryView(ctx) {
   }
   function syncPilot() {
     const shell = $('storyVN');
-    if (typeof HTMLElement === 'undefined' || !(shell instanceof HTMLElement) || (!cur?.sc.excerpt && !Object.hasOwn(VN_PILOTS, cur?.sc.id))) { closePilot(); return; }
+    if (typeof HTMLElement === 'undefined' || !(shell instanceof HTMLElement) || (!cur?.sc.excerpt && !cur?.sc.catalogVisual && !Object.hasOwn(VN_PILOTS, cur?.sc.id))) { closePilot(); return; }
     if (vn) { vn.render(); return; }
     shell.hidden = false;
     root().classList.add('story-vn-active');
@@ -64,7 +64,7 @@ export function createStoryView(ctx) {
         return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay,
           title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
           actionLabel: i === lines.length - 1 && !replay ? pilot.endLabel : undefined,
-          frame: { who:line.who, text:line.text, visual:{ background:portrait || line.who === 'cmd' || line.who === 'sfx' ? undefined : pilot.background,
+          frame: { who:line.who, text:line.text, visual:sc.catalogVisual || sc.excerpt ? line.visual : { background:portrait || line.who === 'cmd' || line.who === 'sfx' ? undefined : pilot.background,
             actors:portrait ? [{ who:line.who, slot:'center', art:line.who }] : [] } } };
       },
       send: cmd => {
@@ -136,7 +136,7 @@ export function createStoryView(ctx) {
     $('storyWho').textContent = w.name || '';
     $('storyWho').style.color = w.color || '';
     const noisy = cur.noise && ln.who !== 'sfx';
-    setText(noisy ? scramble(ln.text) : ln.text, noisy || ((sc.excerpt || Object.hasOwn(VN_PILOTS, sc.id)) && typeof HTMLElement !== 'undefined' && $('storyVN') instanceof HTMLElement));
+    setText(noisy ? scramble(ln.text) : ln.text, noisy || ((sc.excerpt || sc.catalogVisual || Object.hasOwn(VN_PILOTS, sc.id)) && typeof HTMLElement !== 'undefined' && $('storyVN') instanceof HTMLElement));
     const dots = $('storyDots');
     dots.textContent = lines.length <= 14 ? lines.map((_, k) => (k === i ? '●' : '○')).join('') : `${i + 1} / ${lines.length}`;
     $('storyNext').textContent = i >= lines.length - 1 ? (back && !cur.replay ? '탭해서 마을로' : '탭해서 닫아요') : '탭해서 넘겨요 ▶';
@@ -288,7 +288,7 @@ export function createStoryView(ctx) {
         const st = await ctx.scene.start(id);
         if(generation!==viewGeneration)return;
         if (!st.ok) { showRetry(() => nextScene()); return; }
-        const sc = sceneById(id);
+        const sc = sceneById(id) ?? ctx.scene.definition?.(id);
         if (!sc) { missing = { id, sessionId: st.sessionId }; continue; }
         startScene(sc, false, st.sessionId);
         return;
@@ -372,7 +372,7 @@ export function createStoryView(ctx) {
     if (isOpen()) return false;
     // 새로고침 · 재접속으로 확정된 진행 중 장면이 남아 있으면 그 장면부터 다시 연다(N01은 진행 중 장면이 있으면 다음 장면을 주지 않는다)
     if (resume(done)) return true;
-    const fresh = dueScenes(D(), where).length > 0;
+    const fresh = dueScenes(D(), where).length > 0 || ctx.scene.upcoming?.(where) === true;
     if (!fresh && !ctx.scene.next()) return false;
     queue = []; queue.replay = false;
     after = done || null;
@@ -383,7 +383,7 @@ export function createStoryView(ctx) {
   function resume(done) {
     const a = ctx.scene.active();
     if (!a || a.replay || isOpen()) return false;
-    const sc = sceneById(a.occurrenceId);
+    const sc = sceneById(a.occurrenceId) ?? ctx.scene.definition?.(a.occurrenceId);
     if (!sc) return false;
     queue = []; queue.replay = false;
     after = done || null;
@@ -416,8 +416,15 @@ export function createStoryView(ctx) {
       b.addEventListener('click', () => { ctx.sfx.click(); play([sc], () => {}, { replay: true }); });
       box.appendChild(b);
     }
+    const catalogPast=ctx.scene.catalogPast?.() ?? [];
+    for(const entry of catalogPast){
+      const sc=ctx.scene.definition?.(entry.id);
+      if(!sc?.lines?.length)continue;
+      const b=document.createElement('button'); b.type='button'; b.className='btn past-row'; b.textContent=sc.title;
+      b.addEventListener('click',()=>playExcerpt(sc.title,sc.lines)); box.appendChild(b);
+    }
     $('pastMeta').textContent = hidden ? `아직 모르는 이야기가 ${hidden}개 남았어요` : '지금까지의 이야기를 모두 봤어요';
-    if (!list.some((x) => x.open)) box.textContent = '아직 들려줄 이야기가 없어요.';
+    if (!catalogPast.length && !list.some((x) => x.open)) box.textContent = '아직 들려줄 이야기가 없어요.';
   }
   function openPast() { ctx.sfx.click(); renderPast(); ctx.open('past', 'scrPast'); }
 

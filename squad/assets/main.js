@@ -17,7 +17,7 @@ import { loadRaidOutbox as loadRaidSettlement, stageRaidOutbox, clearRaidOutbox 
 import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES } from './app/product.js';
 import { encodeBackupCode, decodeBackupCode, peekBackup, BackupCodeError } from './app/backup.js';
 import { legacyView } from './app/game.js';
-import { sceneNow } from './app/commands.js';
+import { sceneNow, sceneUpcoming } from './app/commands.js';
 import { PATCH } from './patch.js';
 import {createProductBattleContent,productCombos,productContentDescriptions} from './battle/product.js';
 import {createCampaignSession,restoreCampaignSession} from './battle/campaign-session.js';
@@ -805,6 +805,13 @@ const story = createStoryView({
   data: () => data,
   scene: {
     enqueue: (where) => act({ type: 'scene.enqueue', where }),
+    upcoming: where => sceneUpcoming(app.catalog, app.game(), where),
+    definition: id => {
+      const d=app.catalog.list('narrative-scene').find(s=>s.id===id)?.data;
+      return d ? {id,title:d.title,lines:d.frames,catalogVisual:true} : null;
+    },
+    catalogPast: () => sceneNow(app.catalog,app.game()).past.filter(s=>s.id.startsWith('narrative-scene:')),
+
     next: () => { const q = sceneNow(app.catalog, app.game()); return q.active ? null : q.nextId; },
     start: async (id) => { const sessionId = 'scene-' + randomSeed().toString(36) + Date.now().toString(36); const r = await ownerAct('N01', { type: 'start-scene', id, sessionId }); return { ...r, sessionId }; },
     finish: (id, sessionId, read) => act({ type: 'scene.finish', id, sessionId, read }),

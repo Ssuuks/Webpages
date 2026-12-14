@@ -1,0 +1,69 @@
+"""Mobile product smoke for C01 City Entry using real A01/IndexedDB fixtures."""
+import os
+from playwright.sync_api import sync_playwright, expect
+base=os.getenv('VN_PRODUCT_URL','http://127.0.0.1:8067/squad/')
+id='narrative-scene:br_p03_city_entry'
+with sync_playwright() as pw:
+  browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE'),args=['--no-sandbox'])
+  ctx=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block')
+  page=ctx.new_page()
+  page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+  page.route(base+'dev/vn/test-prime',lambda r:r.fulfill(body='<html></html>',content_type='text/html'))
+  errors=[]
+  page.on('pageerror',lambda exc:errors.append(str(exc)))
+  page.goto(base+'dev/vn/test-prime')
+  page.evaluate("""async () => {
+    const {bootProductApp}=await import('/squad/assets/app/product.js');
+    const {sceneNow}=await import('/squad/assets/app/commands.js');
+    const {raidDue}=await import('/squad/assets/guard.js');
+    const {campaignFacts,campaignCtx,battleActive}=await import('/squad/tests/ar-a01/fixtures.mjs');
+    const a=await bootProductApp({locks:null,Channel:null});
+    const ok=r=>{if(!r.ok)throw Error(JSON.stringify(r));};
+    for(let L=1;L<=35;L++){
+      const runId='c01-browser-'+L;
+      ok(await a.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',active:battleActive(runId),day:{expectedDay:a.game().village.town.day}}));
+      ok(await a.settle({runId,source:'campaign',payload:{type:'campaign',facts:campaignFacts(runId,{L}),ctx:campaignCtx}}));
+      const alarm=raidDue(a.view());
+      if(alarm){
+        const id='c01-before-'+L;
+        ok(await a.dispatch({type:'defense.terminal',cmdId:id,lineage:a.lineage,
+          facts:{runId:id,kind:'defense',fix:false,cycle:alarm.c,k:alarm.k,facilities:[],outcome:'won'},
+          rec:{},rolls:[0.9],result:{won:true}}));
+      }
+    }
+    ok(await a.dispatch({type:'scene.enqueue',where:{kind:'after',safeVillage:true}}));
+    for(let i=0;i<25;i++){
+      const id=sceneNow(a.catalog,a.game()).nextId;if(!id)break;
+      const sessionId='c01-browser-after-'+i;
+      ok(await a.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
+      ok(await a.dispatch({type:'scene.finish',id,sessionId,read:false}));
+    }
+    const r=a.game().app.sceneRoute;if(r)ok(await a.dispatch({type:'scene.route.ack',id:r.id}));
+  }""")
+  page.goto(base,wait_until='domcontentloaded')
+  page.wait_for_function("window.__squad?.mode==='title'")
+  page.wait_for_timeout(800)
+  for _ in range(12):
+    if page.locator('#storySkip').is_visible():
+      page.locator('#storySkip').tap()
+      page.wait_for_timeout(180)
+      continue
+    if page.locator('#scrJoin').is_visible():
+      page.locator('#joinLater').tap()
+      page.wait_for_timeout(180)
+      continue
+    break
+  page.locator('#btnPlay').tap(timeout=7000)
+  page.wait_for_function("id=>window.__squad?.app.game().app.sceneSession?.occurrenceId===id",arg=id)
+  expect(page.locator('#storyVN .vn-panel')).to_be_visible()
+  assert page.locator('#storyVN .vn-text').text_content().startswith('눈보라 기지')
+  page.locator('#storyVN .vn-panel').tap(position={'x':12,'y':22})
+  page.wait_for_function("window.__squad.app.game().app.sceneSession.cursor===1")
+  page.reload(wait_until='domcontentloaded')
+  expect(page.locator('#storyVN .vn-panel')).to_be_visible()
+  assert page.evaluate("window.__squad.app.game().app.sceneSession.cursor")==1
+  assert page.locator('#storyVN .vn-text').text_content()=='이젠 천막 말고 제대로 된 집을 좀 지어야겠구나.'
+  page.get_by_role('button',name='건너뛰기').tap()
+  page.wait_for_function("id=>window.__squad.app.game().scene.history[id]?.skipped",arg=id)
+  assert not errors,errors
+  print('Mobile 390×844: C01 City Entry selected from L36 card, frozen beat resumes, skip records once.')
