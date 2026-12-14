@@ -1,9 +1,9 @@
 // Actual cross-build P01 envelopes, not current snapshots with forged version numbers.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
-import {gzipSync,gunzipSync} from 'node:zlib';
-import {SOURCE,generateV1} from './generate-v1.mjs';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {SOURCE} from './generate-v1.mjs';
 import {boot,createMemoryAdapter} from '../ar-a01/fixtures.mjs';
 import {usableSavedRun} from '../../assets/app/product.js';
 import {ENDLESS_SESSION_VERSION,acceptsEndlessCheckpoint} from '../../assets/battle/endless-session.js';
@@ -91,13 +91,8 @@ test('S9-B1-R old real campaign checkpoint stays usable; pending settlement is n
 });
 
 const terminalFixture=new URL('./v1-terminal.json.gz.b64',import.meta.url);
-let terminal;
-if(existsSync(terminalFixture))terminal=JSON.parse(gunzipSync(Buffer.from(readFileSync(terminalFixture,'utf8').trim(),'base64')).toString());
-else{
- const generated=await generateV1();
- terminal={source:generated.source,envelope:generated.cases.terminal,expected:generated.terminalFacts.terminal};
- console.log('S9_TERMINAL_FIXTURE='+gzipSync(JSON.stringify(terminal)).toString('base64'));
-}
+// Frozen from the original #366 source, including the pre-fix result facts.
+const terminal=JSON.parse(gunzipSync(Buffer.from(readFileSync(terminalFixture,'utf8').trim(),'base64')).toString());
 assert.equal(terminal.source,SOURCE);
 test('S9-B1-R old completed 75-coin run: result-only admission, exact old facts and exactly-once settlement',async()=>{
  const adapter=createMemoryAdapter();
@@ -131,7 +126,7 @@ test('S9-B1-R old completed 75-coin run: result-only admission, exact old facts 
  assert.equal(app.active().kind,'pending-settlement');assert.equal(coins(app),700);
  adapter.compareAndSwap=orig;
  const reopened=await boot({adapter});
- const paid=ok(await reopened.retryPending());
+ const paid=await reopened.retryPending();ok(paid);
  assert.equal(paid.value.coins,75);
  assert.equal(coins(reopened),775);assert.equal(reopened.active(),null);
  assert.equal(reopened.game().progress.endless.runs,1);
