@@ -738,5 +738,90 @@
       "productApplied": false,
       "review": "전신 및 동일 원본 크롭 직접 시각 검수, WebP 디코딩 및 Git blob 해시 확인. 제품 크롭/표정/alpha/anchor/모바일 미검증."
     }
+  },
+  "motionPilot": {
+    "date": "2026-12-14",
+    "character": "penguin",
+    "status": "REFERENCE_ONLY",
+    "productApplied": false,
+    "generator": "Google Gemini",
+    "publicGuard": "C1-P02 L15 첫 발견 장면의 후보. 별·인연·합류 해금 또는 기존 재생 조건을 변경하지 않는다.",
+    "source": {
+      "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+      "ref": "2f4130c68ba52fcebd183d3b815a367163a8dad1",
+      "gitBlobSha": "ee973eb2ecdfb61309abe0130882895f7379faf3",
+      "sha256": "425625c2b62dc33d84065bf28f1432ffe3c69667a6607c2f0c15b9ae5537ae25",
+      "usage": "채택 투명 전신 원화 한 장, 같은 대화에서 재첨부 없이 생성"
+    },
+    "developerHandoff": {
+      "readFirst": "원본 GIF 전체나 Base64 대신 이 항목의 동작·구도·좌표부터 확인한다.",
+      "productionStatus": "제품 변환·크롭·재생 연결·READY는 별도 승인. ART-DELIVERY 미변경.",
+      "verificationScope": "원본 30프레임 디코딩 및 전 프레임 단독 인물·생성 마크·동작 검수. 실제 제품 재생 및 성능 미검증."
+    },
+    "review": {
+      "selection": "정면 환영 v04만 참고 원본으로 등록. 헤드셋 전신, 광장·머그 및 첫 등장 이전 버전은 이번에 등록하지 않음.",
+      "provenance": "Gemini 다운로드 원본. 생성 마크와 메타데이터 유지. 내장 서명 별도 검증하지 않음."
+    },
+    "images": [
+      {
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "status": "REFERENCE_ONLY",
+        "userSelection": "ADOPTED_AS_REFERENCE",
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": "opaque",
+        "assetId": "br_a1_penguin_first_scene_v04",
+        "path": "squad/art-concepts/br-character/penguin/bangul-first-scene-v04.gif",
+        "bytes": 2617501,
+        "sha256": "1876450d91ab86d88456424d78997fc23b2b4ad3ee39896d652be70c184c2d92",
+        "gitBlobSha": "997af4b7387821838be93dd9971145ea15cc0463",
+        "role": "background-included-story-intro-reference",
+        "sourceSceneId": "br_penguin_discover",
+        "sourceScene": "squad/work/base-remaster/cast/penguin.md",
+        "trait": "정확하게 무전하던 통신병이 상대와 눈을 맞추며 환하게 반기는 변화",
+        "observedMotion": "앉아 유선 무전기에 말한다. 잠시 멈칫한 후 손의 무전기를 내리면서 일어나 정면으로 돌아서고, 지휘관 시점과 눈을 맞추며 환하게 웃는다. 복도나 상대 인물은 화면에 없음.",
+        "framing": {
+          "camera": "고정 관찰점. 옆에서 시작해 인물 자체가 정면으로 돌아섬.",
+          "kind": "머리~무릎 부근(전신 아님)",
+          "background": "눈보라 기지의 푸른 금속벽·장비, 한 명만 표시"
+        },
+        "comparison": "나비는 창가에서 나비핀에 손을 대며 카메라가 옆으로 움직인다. 방울은 고정 화면에서 무전기를 내리고 자리에서 일어나 정면을 본다.",
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "HOLD",
+          "recommendedCropRectPx": null,
+          "reason": "마크는 인물 옆 바닥/의자 영역. 하단을 일괄 자르면 정면 포즈의 허벅지·무릎 여백이 줄어 제품 크롭은 별도 검수."
+        },
+        "verification": {
+          "readability": "유선 무전기, 사선 무전, 정면 응시·활짝 웃음 확인. 배경 인물 0/30.",
+          "loop": "원본은 무한 반복이며 서 있는 마지막 포즈에서 앉은 첫 프레임으로 컷이 보임. 제품 연출 검토 시 1회 재생 뒤 마지막 화면 유지가 후보.",
+          "production": "NOT_TESTED"
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            280,
+            563,
+            319,
+            609
+          ],
+          "coordinateConvention": "original px, left/top inclusive; right/bottom exclusive",
+          "observedFrames": 30,
+          "method": "모든 디코딩 프레임에서 우하단 원본 좌표를 육안 검수한 보수적 범위; 마스크 아님.",
+          "subjectOverlap": "겹침 확인 안 됨. 의자와 바닥 위에 표시됨."
+        }
+      }
+    ]
   }
 }
