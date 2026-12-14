@@ -540,3 +540,19 @@ test('body continuous fire: every product body profile shoots without targets; o
     assert.deepEqual(b.cues(),[]);
   }
 });
+
+
+test('Boss pattern HUD follows indexed warnings and actual successful casts, not foe warnings',async()=>{
+  const {bossPatternStates}=await import('../../assets/battle/campaign-view.js');
+  const {telegraphShape}=await import('../../assets/battle/projection.js');
+  const warning=telegraphShape(content,{pat:1,role:'line',kind:'summon',at:8});
+  assert.equal(warning.pat,1);
+  const screen={phase:'arena',boss:{dead:false},t:7,newTelegraphs:[warning,{source:'foe',pat:0}],bossPatternFired:[]};
+  assert.deepEqual(bossPatternStates(screen,3),['idle','warn','idle']);
+  screen.bossPatternFired[1]=7.35;
+  assert.deepEqual(bossPatternStates(screen,3),['idle','fire','idle']);
+  screen.newTelegraphs=[];screen.t=8;
+  assert.deepEqual(bossPatternStates(screen,3),['idle','idle','idle']);
+  screen.newTelegraphs=[warning];screen.boss.dead=true;
+  assert.deepEqual(bossPatternStates(screen,3),['idle','idle','idle']);
+});
