@@ -305,7 +305,8 @@ test('B2 F25-02: research launch effects, first offer and real BR crate gain wit
    assert.deepEqual(s.endless.lab,[lab]);
    if(lab==='rr'||lab==='rr2')assert.equal(s.endless.bld.rr,base.endless.bld.rr+LAB[lab]);
    if(lab==='men')assert.equal(s.squad.n,Math.round(base.squad.n*(1+LAB.men)));
-   if(lab==='gun2')assert.equal(s.endless.bld.gl.rifle,2);
+   // Pinned oracle and current FOLD are [1,3,5,7,8,10]; gun2 means one folded step.
+   if(lab==='gun2')assert.equal(s.endless.bld.gl.rifle,3);
    if(lab==='tier')assert.equal(s.squad.tier,base.squad.tier+1);
    if(lab==='fx1')assert.equal(s.endless.fx.pierce,base.endless.fx.pierce+1);
    if(lab==='card4'){
