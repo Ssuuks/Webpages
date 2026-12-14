@@ -68,7 +68,7 @@ A1 ID: mungchi(뭉치), fox(모루), bori(보리), penguin(방울), nabi(나비)
 - 원본 승인 외형: assets/town/portraits.webp, assets/town/town-cast.webp, art-src/town/cast.webp, 해당 캐릭터 전투 시트 및 승인 cast.
 - #177에서 캐릭터 개별 기본 초상 <id>-base-v02.webp 및 추가 행동 후보를 실제로 읽어 재사용 가치 판단. 기존 제품 외형과 후보가 충돌하면 승인 원본 우선, 연령/체형/헤어/의상 변경은 총괄 또는 사용자 승인.
 - #177 미머지여도 정확한 head에서 참조 가능. 다른 세션은 #177에 동시 커밋하지 않는다. 총괄이 기존 PR 검수·정합·인수 순서를 관리하며 직접 머지하지 않는다.
-- 원본 Drive 보관소: https://drive.google.com/drive/folders/1OaoMez38Czb4CsyPaOr9l5_zXQZkFFTu (기존 공유 설정 유지, 신규 작업은 캐릭터별 하위 폴더 권장).
+- BR-A1 원본 Drive 보관소는 [아트 저장소·계정 운영](#아트-저장소계정-운영-2026-12-14-전환-정책안)의 신규 게임 전용 BR-A1 루트에서 조회한다. 기존 계정의 역사적 경로·출처는 이전 commit 및 비공개 이관 대조표로 보존하며 기존 링크를 신규 작업 입력으로 사용하지 않는다.
 
 ## 3. 이미지 입력 및 제작 방식
 
@@ -150,22 +150,46 @@ A1 ID: mungchi(뭉치), fox(모루), bori(보리), penguin(방울), nabi(나비)
 신규 제품 개발 공급용 [아트 납품 Manifest 계약](ART-HANDOFF-CONTRACT.md) 및 [스키마 제안](ART-HANDOFF-SCHEMA.json)을 참조한다. 기존 제작 manifest는 유지하고 채택된 파일/논리 슬롯/표시 metadata를 아트 총괄이 인수한다. 현행 CD-E03~08 이후 AR-I 및 제품 적용 승인 게이트를 따른다. 기존 BR-C 슬라이스는 과거 요구/검수 증거이며 현재 제품 착수 순서가 아니다. 이 연결은 실제 에셋 채택 또는 구현 승인 아님.
 
 - GIF 등록을 제외한 기존 아트 작업은 한 전담당 독립 브랜치 chat/ux-br-a1-<id> 및 PR([UX] BR-A1 <인물>); A2/A3도 서로 겹치지 않는 경로·브랜치. 캐릭터 GIF 공통 PR 운영은 §3의 GIF 2종 절차를 우선한다. 최신 main 기준, 미머지 선행 파일이 필요하면 exact ref/의존 PR 명시. 외부 계정 멘션·직접 머지·타 세션 브랜치 강제 변경 금지. 공통 PLAN/기존 flat manifest는 총괄 전용.
-- 원본 PNG/가능한 최대 해상도는 Drive의 BR-A1/<id>/ 등 하위 폴더에 보존; 실제 독립 변환 WebP/PNG는 GitHub 하위 경로에 등록한다. Drive 원본이 존재한다고 GitHub 등록으로 계산하지 않는다. 파일 SHA, 원본→변환 관계, Git blob readback/로컬 일치 검증. 원본 GitHub 미등록은 명시, 원본·후보·검수·제품 적용 분리. Drive 공유 상태 변경 금지.
+- 원본 PNG/가능한 최대 해상도는 아래 저장소·계정 운영에서 확인된 게임 전용 Drive 하위 폴더에 보존; 채택·필수 제작/검수용 및 제품 승인 WebP/PNG는 GitHub 하위 경로에 등록한다. Drive 원본이 존재한다고 GitHub 등록으로 계산하지 않는다. 파일 SHA, 원본→변환 관계, Git blob readback/로컬 일치 검증. 원본 GitHub 미등록은 명시, 원본·후보·검수·제품 적용 분리. Drive 공유 상태 변경 금지.
 - **생성 이미지 바이너리 이관 필수:** 아래 'Drive → GitHub 바이너리 전달' 절차를 따른다. 작업 도구가 다르더라도 실제 바이트를 이관·검증하는 계약은 동일하다. 사용자에게 이미 성공한 전달 방법을 다시 설명하도록 요구하지 않는다.
 - 하위 manifest.json: assetId 고유 namespace(예 br_a1_<id>_<purpose>_vNN), 실제 경로, character/region, purpose, sceneIDs/조건/visibility·spoiler, expression/pose/props/outfit, appearance/source reference 및 exact commit, originalPath/sourceStatus, convertedPath/status, dimensions/hash/blob, reviewStatus, appliedStatus(false/none 기본), reuse/new, 중복 여부, 결손/실패. 미승인 장면은 HOLD. 기존 #177 snake_case 필드는 호환해 읽으며 새 하위 manifest 형식은 일관 유지. 파일 없는 항목을 완료로 계산 금지.
 - 총괄이 하위 manifest를 읽어 공통 인덱스 갱신·중복/공개/파일 일치 검사. 역할별 진행 보고는 GitHub PR과 사람이 전달하는 프롬프트 사용. 원본 저장은 Drive, 결정과 실제 파일 상태는 GitHub. 다른 세션을 자동으로 실행하거나 결과 도착을 보장하지 않는다.
 - 비제품 원화에는 제품 코드·저장·SW·버전·전투/DR 그래픽·밸런스 변경 없음. 관련 이미지 실제 열람, 파일 존재/해시·manifest 검증, 필수 CI/사용자 머지 절차 유지. 전체 제품 시험 반복 금지. G1/G2 및 BR-C/BR10은 기존 계약 유지.
 
 
+### 아트 저장소·계정 운영 (2026-12-14 전환 정책안)
+
+**상태: ACTIVE_NEW_WRITES / LEGACY_CLEANUP_PENDING (2026-12-14).** 사용자 결정에 따라 메인/가족용 Google Drive와 게임 개발용 Google Drive(`개인용` 연결)를 분리했다. 신규 계정의 프로젝트 루트 소유권·비공개 확인, 기존 게임 자료 114개 복사 및 원격 재다운로드 SHA-256 대조 114/114 PASS, 새 Drive → GitHub blob 및 exact-commit 기존 파일 readback 대조 PASS. 신규 게임 작업은 확인된 새 루트에만 저장한다. 기존 계정·임의 루트로 자동 대체 금지. 기존 원본 삭제·연결 해제는 미실행; 제작 원본 및 아트 관리 문서의 Drive 링크 감사·정비 완료; 제품 런타임 전체 실행 검증 및 기존 계정 정리는 별도 게이트다. 기존 개인/가족 데이터는 작업 범위 밖.
+
+| 자료 | GitHub | 게임 전용 Drive |
+| --- | --- | --- |
+| 코드·설계·채택 결정·제작 manifest·제품 delivery | 정본 | 필요시 백업 |
+| 채택 디자인 Master, 제작 기본 Clean, 재현/검수에 필요한 대표 원화·모션 | 실제 파일 및 정확한 ref가 정본 | 원본/백업 보존 |
+| 제품 승인 에셋·런타임 registry | 실제 파일/승인 계약/생성 결과 | 필요시 백업 |
+| 생성 원본 PNG/GIF 등 고해상도·고용량 파일 | 기본 미등록; 채택 제작 입력·검수·재현에 꼭 필요한 파일만 명시적 예외 | 원본 바이트 정본 |
+| 미채택 비교 시안·가치 있는 중간본 | 비교에 꼭 필요한 경우만 예외 | 재현 가능한 가치가 있을 때 보존 |
+| 임시 전달본·재생성 가능한 중간본 | 등록하지 않음 | Transfer에서 검증 후 정리 후보 |
+
+- 기존 GitHub 파일·채택 원본·PR 이력·SHA는 그대로 유지한다. 저장 정책 변경을 이유로 삭제, 이력 재작성, Git LFS 전환, 기존 승인본 재처리 금지. 원본 GIF가 현재 제작 기준인 경우 그 참조를 유지하며 제품 승인으로 승격하지 않는다. 향후 GIF 제작 PR은 기존 승인된 공통 운영 및 동일 작업 PR 내 커밋 추가 방식을 존중한다.
+- 게임 실행·빌드·CI·제품 에셋 해석은 Drive 권한/URL/API에 의존하지 않는다. 신규 캐릭터 후속 제작의 기본 입력(Clean 등)과 필수 디자인/검수 기준은 GitHub 실제 파일로 확보한다. Drive는 선택적 원본 복구·보관/바이너리 전달 경로다. 연결 장애 시 필수 원본 결손만 HOLD.
+- 신규 루트의 단일 설정 위치는 이 절이다. 연결 표시명: `개인용`; 프로젝트 루트: `숫자부대 돌격`; 검증된 root ID: `1bkXlnOLHR3pKP7QyUkSHKOAycx-jO8r8` ([게임 전용 루트](https://drive.google.com/drive/folders/1bkXlnOLHR3pKP7QyUkSHKOAycx-jO8r8)). 신규 `BR-A1/`은 [이 폴더](https://drive.google.com/drive/folders/1Cfur4pTMWTmDy2HiH-71j0bIzoC8form)이며 나머지 폴더는 루트 하위 이름으로 확인한다. 소유권·비공개 확인 완료. 공개 저장소에는 계정 이메일·인증정보·접근 토큰·개인 파일 목록을 넣지 않는다. 폴더 ID/원본 링크는 필요한 경우에만 추적 정보로 기록하며 공유 권한은 확대하지 않는다. 계정 선택 기능이 없는 도구는 대상 폴더 소유 및 접근 범위를 검증하고 불명확하면 중단한다.
+- 루트 구조: `BR-A1/` (기존 보관 트리 그대로), `AP1-Characters/<characterId>/`, `AP2-Allies/<unitId>/`, `AP3-Enemies/<enemyId>/`, `Animations/<characterId>/`, `CG-Backgrounds/<world-or-sceneId>/`, `Transfer/<workId>/`. 작업 단위 하위에 필요할 때만 `original/`, `candidates/`, `derived/`를 만든다. 원본과 파생은 동일 파일 덮어쓰기 금지; 기존 asset ID/버전/용도 기반 파일명 유지. 동일 바이트의 반복 업로드는 피하되 파일명만으로 동일 판단 금지.
+- 제작 manifest는 기존 스키마·소유권을 유지하며 논리 ID, 원본/파생 관계, GitHub path/ref/blob, bytes/hash, 채택·검수·제품 상태를 추적한다. Drive 원본의 실제 ID/경로는 필요한 제작 기록에 출처로 남긴다. 기존 원본 ID/URL은 역사적 근거로 유지하고 새 복사본 ID를 구분 기록한다. 새 병렬 SSOT/에셋맵을 만들지 않으며 이관 대조표는 일회성 검증 증거로만 사용한다. [2026-12-14 이관 검증 대조표 v02](https://drive.google.com/file/d/1uuA1IeT8sA8mqRN0o_ZtNO2ukMqM1XZB/view)는 신규 Drive 루트의 비공개 JSON으로, 114개 원본/신규 파일 ID, 경로, 크기, SHA-256 대조 결과를 기록한다. 양쪽 계정 목록에서 114/114 ID·경로·크기를 재대조하고 모루 v02의 원본 ID 전사 오류 1건을 수정했다. 실제 원본·복사본의 provider SHA-256과 크기는 일치; 이미지 바이트 변경 없음. v01은 이전 증거로 그대로 보존한다. 과거 원본 링크가 필요한 경우 기존 제작 manifest의 ID를 이 대조표의 source_file_id와 연결하여 target_file_id를 조회하고 실제 파일의 해시를 확인한다. 과거 참조의 역사적 의미를 훼손하는 일괄 문자열 치환은 금지. 2026-12-14 참조 감사: 기준 commit `eee434e21f6c723a0240326d9897b8e02d003d41`의 art-concepts 텍스트 255개 및 관련 아트/보스/에셋 운영 문서 33개를 직접 읽었다. 기존 계정 활성 참조가 있는 제작 문서 9개의 URL 62회 및 ID 필드 41회만 검증된 동일 경로/바이트의 신규 ID로 전환했다. 기존 출처는 Git 이력과 v02 대조표로 추적하고, asset ID·원화/제품 바이트·채택·검수·제품 상태는 불변. ART-PIPELINE의 기존 루트 및 대조표 링크도 신규 기준으로 정리했다. 동일 변경 기준 `squad/assets/`의 실행 관련 텍스트 129개, `squad/` 루트 실행 관련 파일 3개, `.github/workflows/` 8개(총 140개)의 Drive/Docs URL, Drive API 및 Google Drive 문자열 정적 조사 결과 0건. 이 범위 밖 문서/코드의 전수 조사 또는 브라우저 실행·빌드·CI 시험을 완료로 간주하지 않는다.
+- 이관 게이트: (1) 기존 프로젝트 하위 및 명시적으로 식별된 루트 이관 파일의 경로·ID·크기·해시 인벤토리 확정, 개인 자료 제외 (2) 신규 계정/루트 소유 확인 및 비파괴 복사, 이름 충돌은 HOLD (3) 파일 수·상대 경로·MIME·바이트 크기 및 원본/복사본 실제 SHA-256 또는 동일 전체 바이트 대조, 누락/불일치 0건 확인 (4) 기존 Drive 참조를 제작 manifest/문서에서 필요한 범위만 조사하고 기존 링크 보존 + 검증된 신규 링크 연결 (5) 신규 Drive → GitHub 실제 바이너리 전달 및 exact commit readback 검증, 제품 런타임 무의존 확인 (6) 정책 상태 ACTIVE로 변경, 신규 작업은 새 계정만 사용. 복사나 공유 바로가기만으로 계정 분리 완료로 판정하지 않는다.
+- 원본 이동/삭제, 공유 설정 변경, 메인 계정 연결 해제는 별도 사용자 승인 후에만 수행한다. 기존 자료는 검증 완료까지 보존하고 새 계정에서 직접 소유한 복사본을 확인한다. 복사 실패·권한 문제·참조 결손은 파일 단위 HOLD와 사유를 기록하며 부분 성공을 전체 성공으로 보고하지 않는다.
+- 용량 관리: GitHub 500MB에서 추이 확인, 750MB에서 신규 대형 원본/비교본 분리 검토, 1GB에서 배포 범위·아카이브 구조 재평가. Pages 실제 배포본 용량은 저장소 API size와 분리 측정한다. 500MB 배포본에서 최적화/CDN 검토. 위 수치는 내부 운영 검토 기준이며 서비스 강제 제한으로 간주하지 않는다. 용량 정리는 기존 채택 파일/재현성 훼손 없이 별도 승인한다.
+
 ### Drive → GitHub 바이너리 전달
 
 ImageGen 결과가 직접 GitHub에 전달되지 않거나 생성 세션과 등록 세션이 분리된 경우 Google Drive를 바이너리 전달 경로로 사용한다. 과거 BR-A1 원화 납품에서 사용한 Drive 원본 보관 → GitHub 파일 등록 → 원격 readback 대조 방식을 재현한다.
 
-1. **생성 및 저장:** 실제 생성 원본의 파일 참조를 확보한다. 기존 승인 원본은 덮어쓰지 않는다. 지정된 프로젝트 Drive 하위 폴더에 실제 파일을 업로드한다. 연결 도구의 경우 `upload_file(file_uri, parent_folder_id, file_name, mime_type)`을 사용하고 응답의 file ID/URL 및 실제 크기·MIME·해시(제공되는 경우)를 확인한다. 파일 참조가 없는 단순 이미지 미리보기/채팅 링크를 파일 업로드 성공으로 간주하지 않는다.
+**2026-12-14 이관 증거:** 프로젝트 내부 108개 및 확인된 기존 Drive 루트 파일 6개, 총 191,685,001 bytes. 기존 BR-A1 구조 보존, 루트 파일은 BR-A1 1개/AP2-Allies 1개/AP3-Enemies 4개로 분류. 원격 재다운로드 114개, SHA-256·크기·MIME/경로 대조 모두 일치. 신규 계정 `penguin-radio-v01.webp` 129,866 bytes의 raw Base64 → GitHub create_blob → 기존 commit `01c16736d4cd902150d8938df96d3dfb9d45c388`의 `squad/art-concepts/br-character/penguin-radio-v01.webp` 정확한 readback과 동일 blob `c0cc8ef5785b43fbe2d95016e2b6c71ddc5a4fa1` 확인. 동일 blob이므로 테스트 파일/불필요한 커밋을 생성하지 않음. 신규 원본의 새 tree/commit 등록 시험 및 제품 실행 시험은 별도 수행하지 않았다.
+
+1. **생성 및 저장:** 실제 생성 원본의 파일 참조를 확보한다. 기존 승인 원본은 덮어쓰지 않는다. 위 계정 운영 절에서 확인된 게임 전용 프로젝트 Drive 하위 폴더에 실제 파일을 업로드한다. 신규 루트가 PENDING이면 Drive 쓰기만 HOLD하고 직접 GitHub 등록 가능한 경로를 우선 사용한다. 연결 도구의 경우 `upload_file(file_uri, parent_folder_id, file_name, mime_type)`을 사용하고 응답의 file ID/URL 및 실제 크기·MIME·해시(제공되는 경우)를 확인한다. 연결이 여러 개인 경우 실제 도구 스키마의 `개인용` 계정 선택값을 명시하고 하드코딩하지 않는다. 2026-12-14 파일 참조 형식 오류 시 검증된 대안: 실제 파일 스냅샷 또는 원본 raw materialize → `files__manage_library` create-only upload (`/Google Drive/개인용/숫자부대 돌격/...`) → 대상 계정/경로 및 원격 raw readback 해시 확인. 컨테이너 경로 사용 시 실제 세션·파일 존재를 먼저 확인한다. 동일 이름 충돌 시 중단; 원본과 권한 보존. 파일 참조가 없는 단순 이미지 미리보기/채팅 링크를 파일 업로드 성공으로 간주하지 않는다.
 2. **원본 바이트 조회:** Drive 파일 URL을 대상으로 `fetch(url, download_raw_file=true, include_base64=true)`를 사용한다. 응답의 `result.b64_string`이 전체 파일 바이너리를 담은 Base64인지 확인한다. 기본 텍스트 fetch, 미리보기/썸네일, 설명문, 이미지 재생성으로 대체 금지. 실제 원본과 변환본이 다르면 각각 구분하며, 필요한 변환은 별도 파일로 보존한다.
 3. **GitHub 바이너리 등록:** 동일한 도구 실행 흐름에서 Drive 응답의 Base64 값을 그대로 GitHub `create_blob(repository_full_name="Ssuuks/Webpages", content=<b64_string>, encoding="base64")`에 전달한다. Base64를 모델 출력/프롬프트에 펼치거나 복사해 재작성하지 않는다. 반환 blob SHA로 기존 브랜치 기준 `create_tree`(path, mode=100644, type=blob, sha), `create_commit`, `update_ref`를 수행한다. 여러 원화 및 관련 텍스트 manifest는 같은 작업 커밋에 포함 가능하다. 브랜치 head 검증 및 동시 변경 보호, 강제 푸시 금지.
 4. **원격 검증:** 정확한 새 commit SHA에서 GitHub `fetch_file(path, ref, encoding="base64")`로 다시 읽어 원래 전달한 바이트(정규화한 Base64 또는 실제 SHA-256/바이트 크기)와 대조하고 Git blob SHA 일치를 확인한다. 실물 디코딩·크기·alpha 확인은 가능한 실제 파일 검사 도구로 수행한다. 변환본은 그 변환본의 바이트와 대조한다. 원본과 변환본의 SHA가 서로 다른 것은 정상이다. LFS 포인터·잘린 응답·미리보기·메타데이터만으로 PASS 금지.
-5. **기록 및 인계:** 기존 제작 manifest에 원본 Drive ID/경로/링크, GitHub 경로·commit/blob SHA, 크기·해시·원본→변환 관계·채택/검수/미결·제품 미적용 상태를 기록한다. PR에 직접 이미지 링크와 readback 결과 및 미실행 항목을 포함한다. 다른 세션은 이 문서와 실제 manifest를 인수하며 원본 재생성·사용자 재전달을 기본 해결책으로 삼지 않는다.
+5. **기록 및 인계:** 기존 제작 manifest에 실제 보관한 원본 Drive ID/경로/링크(해당 시), GitHub 경로·commit/blob SHA, 크기·해시·원본→변환 관계·채택/검수/미결·제품 미적용 상태를 기록한다. PR에 직접 이미지 링크와 readback 결과 및 미실행 항목을 포함한다. 다른 세션은 이 문서와 실제 manifest를 인수하며 원본 재생성·사용자 재전달을 기본 해결책으로 삼지 않는다.
 
 연결 도구의 핵심 전달 예시(현재 도구 스키마 기준; 실제 반환된 file URL만 사용):
 
