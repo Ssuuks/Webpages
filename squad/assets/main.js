@@ -1498,7 +1498,7 @@ function tryStart(L, opts = {}) {
   const r = pendingRun();
   if (terminalSavedRun(r)) { resumeRun(); return; }
   // Menu exit never auto-opens a story; defer unseen after-scenes to the next deliberate sortie.
-  if (mode === 'title' && !opts.sceneRoute && !opts.afterStoryDone && story.playAfter(() => tryStart(L,{...opts,afterStoryDone:true}))) return;
+  if (['title','levels','quests'].includes(mode) && !opts.sceneRoute && !opts.afterStoryDone && story.playAfter(() => tryStart(L,{...opts,afterStoryDone:true}))) return;
   const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true}),{sceneCard:{cycle:cyc,L}});
   if (!opts.quick && !opts.sceneRoute && story.playCard(cyc, L, afterCard)) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
   if (!r) { startLevel(L, opts); return; }
