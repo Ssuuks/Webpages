@@ -256,3 +256,64 @@ test('F31-05 real boss HP and warning projection agree with BR through arena ent
   }
   assert.ok(boss);assert.ok(warning,'actual boss warning witness required');
 });
+
+
+test('B1-R F05-02/13: fixed enemy warning, hit vs dodge and checkpoint continuity',()=>{
+  for(const key of ['spit','cannon']){
+    const go=away=>{
+      const b=battle({foes:[foe(key,12,{hp:100000})]});
+      let warning=null, before=null, saved=null, losses=0, end=Infinity;
+      for(let i=0;i<360&&i<=end;i++){
+        b.step({tx:away&&warning?4.4:0});
+        if(saved){saved.step({tx:away&&before?4.4:0});assert.deepEqual(saved.checkpoint(),b.checkpoint());}
+        if(!warning){
+          const t=b.view().telegraphs.find(t=>t.source==='foe'&&t.kind==='strike');
+          if(t){warning=t;before=t;end=i+Math.ceil((t.judgeAt-b.view().t)*60)+2;
+            assert.ok(t.judgeAt>b.view().t);assert.equal(t.shape,'circle');assert.ok(t.radius>0);
+            saved=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+            assert.deepEqual(saved.view().telegraphs,b.view().telegraphs);}
+        }
+        if(warning)losses+=b.cues().filter(c=>c.kind==='loss'&&c.cause===key).length;
+      }
+      assert.ok(warning,key+' missing warning');return losses;
+    };
+    assert.ok(go(false)>0,key+' should hit');assert.equal(go(true),0,key+' should miss after dodge');
+  }
+});
+test('B1-R F04-20/21 and F05-10/27: mine dodge, lateral wind, thief gate drain, runner speed',()=>{
+  const mine=away=>{const b=battle({props:[prop('mine',1)]});let warned=false;
+    const c=run(b,180,()=>({tx:away&&warned?4.4:0}),x=>{warned||=x.view().telegraphs.some(t=>t.source==='hazard');});
+    assert.ok(warned);return has(c,'loss',x=>x.cause==='mine');};
+  assert.equal(mine(false),true);assert.equal(mine(true),false);
+  const calm=battle(),wind=battle({winds:[{z0:-1,z1:8,vx:2}]});
+  run(calm,30,{});run(wind,30,{});assert.ok(wind.view().squad.x>calm.view().squad.x+0.5);
+  const gate={z:6,cells:[{op:'add',value:20,x0:-5,x1:5}]};
+  const t=battle({speed:2,rows:[gate],foes:[foe('thief',6,{hp:100000})]});
+  run(t,60);assert.ok(t.view().drain['0:0']>0);
+  const copy=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(t.checkpoint()))});
+  const tc=run(t,150);run(copy,150);assert.deepEqual(copy.checkpoint(),t.checkpoint());
+  assert.ok(has(tc,'gate'));assert.ok(t.facts().n<220);
+  const b=battle({foes:[foe('grunt',30,{x:-3,hp:100000}),foe('runner',30,{x:3,hp:100000})]});
+  run(b,60);const g=b.view().foes.find(x=>x.def==='bfoe:grunt'),r=b.view().foes.find(x=>x.def==='bfoe:runner');
+  assert.ok(g&&r&&r.z<g.z&&r.speed>g.speed);
+});
+test('B1-R F05-03: death pool has fixed actual area and periodic damage',()=>{
+  const b=battle({foes:[foe('toxic',2.5,{hp:1})]},{attackMul:100});
+  let area=null;
+  const c=run(b,240,{tx:0},x=>{area??=x.view().telegraphs.find(t=>t.source==='foe'&&t.kind==='strike');});
+  assert.ok(has(c,'kill'));assert.ok(area&&area.shape==='circle'&&area.radius===1.5);
+  // The initial kill is at range; the pool must not be a global damage effect.
+  assert.ok(!has(c,'loss',x=>x.cause==='toxic-pool'||x.cause==='pool'));
+});
+for(const [biome,roles] of [['desert',['slam','line']],['lava',['firespray']],['park',['charge']]])test('B1-R F05-15/19/21/22/24: '+biome+' actual boss pattern warning and execution',()=>{
+  const b=battle();ok(b.command({kind:'enterArena',boss:'bboss:'+biome,x:0,dz:30,speed:0.01,hp:100000}));
+  const keys=C.battle.require('bboss','bboss:'+biome).data.patterns.map(p=>p.role);
+  const tele=new Set(),done=new Set();
+  for(let i=0;i<2400&&!b.result()&&!roles.every(r=>done.has(r));i++){
+    b.step({tx:0});for(const t of b.state().foes.boss?.tele??[])tele.add(keys[t.pat]);
+    for(const c of b.cues())if(c.kind==='pattern'&&c.ok)done.add(keys[c.pat]);
+  }
+  for(const r of roles){assert.ok(tele.has(r),biome+' warning '+r);assert.ok(done.has(r),biome+' resolve '+r);}
+  const copy=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+  run(b,30);run(copy,30);assert.deepEqual(copy.checkpoint(),b.checkpoint());
+});
