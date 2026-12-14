@@ -13,7 +13,7 @@ import { JOIN_ART } from './join-art.js';
 
 const $ = (id) => document.getElementById(id);
 
-// Existing public-approved V0 portrait and product illustrations only.
+// Adopted full-body portraits and existing product illustrations only.
 // Occurrence, text, rewards and return routes remain with chronicle/N01/A01.
 const VN_PILOTS = {
   prologue: { background: 'camp', portraits: ['mungchi'], endLabel: '탭해서 출격' },
@@ -21,7 +21,7 @@ const VN_PILOTS = {
 };
 const VN_ART = {
   ...Object.fromEntries(Object.values(SCENE_ART).map(key => [key, `./assets/town/story-${key}.webp`])),
-  mungchi: './art-concepts/br-character/mungchi-base-v02.webp',
+  mungchi: JOIN_ART.mungchi.still,
 };
 
 // Ordinary C1 story beats share the VN screen; tapes, rewards and C2 retain
