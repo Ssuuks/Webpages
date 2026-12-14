@@ -41,6 +41,7 @@
 /* Display the whole source in the same stage slots. Full-body interim art
    and a dedicated landscape bust both fit without retouching or auto-crop. */
 #storyVN .vn-actor {width:min(56%,17rem);max-height:86%;transform:translate(-50%,0) scaleX(var(--vn-face-direction,1));filter:none}
+#storyVN .vn-listening {filter:brightness(.62)}
 
 /* First scene starts in darkness until the first approved visual. */
 #storyVN .vn-stage:empty {background:#0b1216}

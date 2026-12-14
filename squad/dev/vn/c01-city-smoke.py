@@ -76,6 +76,12 @@ with sync_playwright() as pw:
   expect(page.locator('#storyVN .vn-panel')).to_be_visible()
   assert page.evaluate("window.__squad.app.game().app.sceneSession.cursor")==1
   assert page.locator('#storyVN .vn-text').text_content()==line
+  if level in (56,76):
+    expect(page.locator('#storyVN .vn-speaking')).to_have_count(1)
+    expect(page.locator('#storyVN .vn-listening')).to_have_count(1)
+    assert 'brightness' in page.locator('#storyVN .vn-listening').evaluate('e=>getComputedStyle(e).filter')
+    assert page.locator('#storyVN .vn-speaking').evaluate('e=>getComputedStyle(e).filter')=='none'
+
   page.get_by_role('button',name='건너뛰기').tap()
   page.wait_for_function("id=>window.__squad.app.game().scene.history[id]?.skipped",arg=id)
   assert not errors,errors
