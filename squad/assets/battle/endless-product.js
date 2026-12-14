@@ -1,7 +1,7 @@
 // Existing G02 generation and rules, applied to detached candidates. BR never steps
 // legacy state; the only commits are typed BR commands + the matching mode record.
 import {BOSS_GAP,ENDLESS,finishEndlessModePolicy,applyEndlessCratePolicy,
-  segInfo,segFloor,segCoins,eggP,mutLv,mutRaw,spMax,pickCard,rerollCards,fxOf,petsOf} from '../core.js';
+  segInfo,segFloor,segCoins,eggP,mutLv,mutRaw,spMax,pickCard,rerollCards,fxOf,petsOf,bossPatsAt} from '../core.js';
 import {biomeOf,CALL,RES,FOG_X,MUTATIONS,BUILD} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView,hiddenPropKeys} from './campaign-view.js';
@@ -30,7 +30,16 @@ function kitResonanceOf(hero,supports,resonance={}){
   }
   return out;
 }
-const arenaOf=s=>({kind:'enterArena',boss:'bboss:'+biomeOf(s.L).id,dz:BOSS_GAP,hp:s.bossHp,speed:s.params.bossWalk});
+function arenaOf(content,s){
+  const boss='bboss:'+biomeOf(s.L).id, seg=s.endless.seg;
+  const base=content.battle.require('bboss',boss).data.patterns.map(p=>p.role);
+  // Count only new roles; continue through the same learned order.
+  // The frozen supplier did not add rage.more on king segments.
+  const extra=mutLv(s,'rage')&&segInfo(seg).tag!=='super'
+    ?bossPatsAt(s,seg,base).slice(1).map(p=>p.k):[];
+  return {kind:'enterArena',boss,dz:BOSS_GAP,hp:s.bossHp,speed:s.params.bossWalk,
+    ...(extra.length?{extraPatterns:extra}:{})};
+}
 
 // The oracle's edge fog is proportional to the current troop count, not a fixed-damage zone.
 function edgeLossOf(s){
@@ -96,7 +105,7 @@ function modeDiff(content,mode,s,view,activeMods,{id,allowStage=true}={}){
   const offer=offerOf(s,id??mode.offer?.id??('boss:'+mode.segment));
   return {commands,next:{...mode,segment:e.seg,policy:modeOf(s),gunStars:s.squad.tier,n:s.squad.n,
     bossT:s.stats.bossT,segs:s.stats.segs,luck:s.stats.luck,crateCoins:s.stats.coins,
-    ...(prep?{visual:visualOf(s),arena:arenaOf(s),rewards:prep.rewards}:{}),offer,
+    ...(prep?{visual:visualOf(s),arena:arenaOf(content,s),rewards:prep.rewards}:{}),offer,
     issued:mod.issued,slotCap,unmapped:mod.unmapped,events:copy(s.ev)}};
 }
 
@@ -115,7 +124,7 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
         ...(hero?{heroCharge:(hero.charge??0)*100}:{})},
       loadout:{specialCap:4,startSpecialCap:spMax(initial),specials:[],facilities:[],kitMode:'attack',kitLevels,referenceTroops:start,...(Object.keys(kitResonance).length?{kitResonance}:{}),
         ...(hero?{hero:'bhero:'+hero.id}:{}),supports:support.map(x=>'bsupport:'+x.id)}},
-      meta:{segment:1,arena:arenaOf(initial),rewards:out.rewards,ledger:[],issued:mods.issued,
+      meta:{segment:1,arena:arenaOf(content,initial),rewards:out.rewards,ledger:[],issued:mods.issued,
         initialCommand:{kind:'setMods',...(mods.command??{}),add:[{src:'core:launch',mod:'bmod:ally-saw-special-guard'},...(mods.command?.add??[])]},
         visual:visualOf(initial),policy:modeOf(initial),coinSupport:{seed:e.seed,supports:support,resonance:initial.res??{}},slotCap:spMax(initial),gunStars:initial.squad.tier,n:start,crateCoins:0,events:[],unmapped:mods.unmapped}};
   }
