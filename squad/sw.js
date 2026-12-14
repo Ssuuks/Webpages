@@ -51,6 +51,7 @@ const SHELL = [
   './assets/settlement.css', './assets/settlementart.js', './assets/town/ridge.webp',
   './assets/town/portraits.webp', './assets/town/story-camp.webp', './assets/town/story-procession.webp',
   './assets/town/story-campfire.webp', './assets/town/story-mask.webp', './assets/town/story-festival.webp', './assets/town/story-dawn.webp',
+  './assets/battle-art/cutin-mungchi.webp', './assets/battle-art/cutin-fox.webp', './assets/battle-art/cutin-bori.webp', './assets/battle-art/cutin-penguin.webp', './assets/battle-art/cutin-nabi.webp', './assets/battle-art/cutin-cat.webp', './assets/battle-art/cutin-sprite.webp', './assets/battle-art/cutin-newt.webp', './assets/battle-art/cutin-puppy.webp',
   './assets/icon.svg', './assets/icon-180.png', './assets/icon-192.png', './assets/icon-512.png', './assets/icon-512-maskable.png',
 ];
 // 큰 원화는 해당 단계 마을을 열 때 오프라인 캐시에 담는다.

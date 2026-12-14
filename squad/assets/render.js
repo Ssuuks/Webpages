@@ -747,6 +747,23 @@ export function createRenderer(cvs) {
   const fireTileBuf = [];   // 불 지대 바닥 타일(fireTiles, 재사용)
   let healSum = 0, healShown = -9, groundMs = 0, putMs = 0, drawMs = 0, hurtSeed = 0;
   let cut = null;        // 컷인 { t, id }
+  /* BT-B 고화질 컷인: 채택 Clean 원화의 상반신 파생(assets/battle-art/cutin-<id>.webp, tools/bt-cutins.py)을 덧캔버스에 기기 해상도로.
+     그 판 대장의 것만 판이 시작될 때 불러 둔다. 못 불렀거나 아직이면 예전 도트/초상 얼굴 그대로(판정·시간·입력 무관) */
+  const CUTIN_IDS = new Set(['mungchi', 'fox', 'bori', 'penguin', 'nabi', 'cat', 'sprite', 'newt', 'puppy']);
+  const cutArt = new Map();
+  function cutImage(id) {
+    if (!CUTIN_IDS.has(id) || typeof Image === 'undefined') return null;
+    let r = cutArt.get(id);
+    if (!r) {
+      r = { img: new Image(), ok: false };
+      r.img.decoding = 'async';
+      r.img.onload = () => { r.ok = r.img.naturalWidth > 0; };
+      r.img.onerror = () => { r.ok = false; };
+      r.img.src = `./assets/battle-art/cutin-${id}.webp`;
+      cutArt.set(id, r);
+    }
+    return r.ok ? r.img : null;
+  }
   let bossCut = null;    // 보스 등장 띠 { t }
   let tagL = -1, tagCycle = 1, bossTag = '', bossBandOf = null, bossTitle = null, bossTitleKey = '';   // 이 레벨의 보스 등급과 미리 그린 이름 띠
   let lookNext = 3;
@@ -2263,10 +2280,7 @@ export function createRenderer(cvs) {
     }
     if (size) {
       const lw = font.measure(t, size, scale), lh = font.height(size, scale);
-      if (scale === 2 && lw + 4 <= room && lh + 2 <= ph) {
-        ctx.fillStyle = st.out;
-        ctx.fillRect(Math.round(mx - lw / 2) - 2, Math.round(my - lh / 2), lw + 4, lh + 1);
-      }
+      // BT-B (2026-12-14 사용자 결정): 큰 숫자 뒤의 별도 사각 배경은 그리지 않는다 — 판 색·글자 외곽선만
       font.draw(ctx, t, mx, my, { size, scale, fill: '#FFFFFF', out: st.out });
       const arw = st.arrow && (size === 'big' || size === 'slim') && ph > 22;
       if (arw) arrow(mx, my - (scale === 2 ? 14 : 9), st === PANEL.good);
@@ -4727,17 +4741,31 @@ export function createRenderer(cvs) {
       const xx = ((i * 53 + time * 420) % (BW + 60)) - 30;
       ctx.fillRect(Math.round(xx) + slide, yy, 14 + (i % 3) * 8, 1);
     }
-    const fr = faceRecord(cut.id, art, SHEETS[art.portrait].frames.length > 1 ? 1 : 0);   // painted face, legacy expression fallback
-    const sc = Math.max(1, Math.min(BW >= 170 ? 3 : 2, Math.floor((hh - 4) / fr.h)));
-    const px = slide + 6, py = y0 + Math.round((hh - fr.h * sc) / 2);
-    ctx.drawImage(fr.img, fr.sx, fr.sy, fr.w, fr.h, px, py, fr.w * sc, fr.h * sc);
-    // 한글 스킬 이름은 띠 크기 덧캔버스에(Jua). 띠 위쪽이 덧캔버스 0
+    const hi = cutImage(cut.id);
     const o = overlay();
+    let faceR;   // 얼굴이 차지한 오른쪽 끝(버퍼 좌표)
+    const px = slide + 6;
+    if (hi && o) {
+      faceR = px + hh - 2;   // 띠 높이의 정사각 상반신(덧캔버스에 그린다)
+    } else {
+      const fr = faceRecord(cut.id, art, SHEETS[art.portrait].frames.length > 1 ? 1 : 0);   // painted face, legacy expression fallback
+      const sc = Math.max(1, Math.min(BW >= 170 ? 3 : 2, Math.floor((hh - 4) / fr.h)));
+      const py = y0 + Math.round((hh - fr.h * sc) / 2);
+      ctx.drawImage(fr.img, fr.sx, fr.sy, fr.w, fr.h, px, py, fr.w * sc, fr.h * sc);
+      faceR = px + fr.w * sc;
+    }
+    // 한글 스킬 이름은 띠 크기 덧캔버스에(Jua). 띠 위쪽이 덧캔버스 0
     if (!o) return;
     if (!ovShown) { ov.style.display = 'block'; ovShown = true; }
     octx.clearRect(0, 0, ov.width, ov.height);
+    if (hi) {
+      const side = Math.max(1, (hh - 2) * K);
+      octx.imageSmoothingEnabled = true;
+      octx.imageSmoothingQuality = 'high';
+      octx.drawImage(hi, Math.round(px * K), Math.round(K), side, side);
+    }
     if (!H) return;
-    const X = (px + fr.w * sc + 8) * K, Y = hh * 0.42 * K;
+    const X = (faceR + 8) * K, Y = hh * 0.42 * K;
     const tl = titles.get(cut.id);
     if (tl) { octx.drawImage(tl.c, Math.round(X - tl.ox), Math.round(Y - tl.oy)); return; }
     // 아직 제목을 미리 못 그렸으면(글꼴이 늦게 왔을 때) 바로 쓴다
@@ -4915,6 +4943,7 @@ export function createRenderer(cvs) {
     time += rdt;
     f60 = (time * 60) | 0;      // 60Hz 시계(깜빡임·박자는 프레임 수가 아니라 이것으로, T8)
     selLbl.on = false;
+    if (s.hero && s.hero.id) cutImage(s.hero.id);   // 첫 스킬 전에 대장 컷인 원화를 미리(한 번만 요청)
     const q = s.squad;
     curBid = biomeOf(s.L || 1).id;
     if (curBid !== touchedBid) { touchedBid = curBid; biomeCache.touch(curBid); }   // 그리는 지역 = 가장 최근에 쓴 지역(비우기 차례)
