@@ -10,7 +10,7 @@
 <header><small>VD 공간·동선 시안 · 게임 기능 미연결</small><h1 id="title">피난 캠프</h1><span id="subtitle">모래 고개 해방 이후 · 새롭게 돌아올 곳</span></header>
 <nav aria-label="발전 단계 비교"><button id="early" aria-pressed="true">V1 최초 정착</button><button id="late" aria-pressed="false">V3 중기 후보</button><button id="night" aria-pressed="false">밤</button></nav>
 <svg id="map" viewBox="0 0 390 540" xmlns="http://www.w3.org/2000/svg" aria-label="마을 지도"></svg>
-<div id="info" aria-live="polite"><strong>광장과 우물</strong>마을의 중심. 건물이나 동료를 눌러 진입 동선을 확인할 수 있습니다.</div>
+<div id="info" aria-live="polite"><strong>기능 거점 2곳</strong>작전본부와 훈련·정비 거점만 조작합니다. 나머지는 생활 배경입니다.</div>
 <footer><button data-action="출격">다음 출격</button><button data-action="성장">성장</button><button data-action="동료">동료</button></footer>
 <div class="notice">벡터 임시 표현 · 시설 효과/전투/저장/VN 미연결 · 최종 아트 아님</div>
 </main>
@@ -18,24 +18,17 @@
 const map=document.querySelector('#map'), info=document.querySelector('#info');
 let tier=1,night=false;
 const services={
-'광장과 우물':'마을의 중심. 우물은 생활 소품이며 별도 채집 시스템은 없습니다.',
-'국밥집':'모루가 주민을 돌봅니다. 기존 생활 대화로 연결하며 신규 식사 버프는 없습니다.',
-'보건소':'보리가 정착하여 의료를 담당합니다. 전투 영웅 획득 전에도 등장합니다.',
-'훈련마당':'뭉치와 기존 병력·화력·보급 강화 UI에 접근합니다.',
-'천막 숙소':'동료와 주민의 거처. 별도 건설·업그레이드 메뉴는 없습니다.',
-'모닥불':'기존 인연·모닥불 장면에 접근합니다.',
-'주택':'생활 공간. 독립 메뉴 없이 정착지의 성장을 표현합니다.',
-'작업장':'P05 이후 영차의 정비 거점 후보. 신규 제작 시스템은 없습니다.',
-'무전탑':'통신 표현 후보. 실제 설치·서비스 해금과 구분합니다.',
+'작전본부':'출격 · 지역 선택 · 영웅 편성 · 동료 관리. 기존 메뉴를 한 거점에서 제공합니다.',
+'훈련·정비':'병력 · 화력 · 보급 · 탄약 · 영웅 성장. 기존 강화 메뉴를 통합합니다.',
 '출격':'기존 다음 전투 준비 화면으로 연결할 예정입니다.',
 '성장':'기존 강화 화면으로 연결할 예정입니다.',
-'동료':'기존 편성·동료·생활 화면으로 연결할 예정입니다.'};
+'동료':'기존 편성·동료·일상·인연·모닥불로 연결할 예정입니다.'};
 function select(label){info.replaceChildren();const strong=document.createElement('strong');strong.textContent=label;info.append(strong,document.createTextNode(services[label]||''));}
 function target(label,x,y,shape){
 return '<g role="button" tabindex="0" data-service="'+label+'" aria-label="'+label+'" transform="translate('+x+' '+y+')">'+shape+'<rect x="-43" y="24" width="86" height="20" rx="5" fill="#302b37" opacity=".94"/><text y="38" text-anchor="middle" fill="#fff2d3" font-size="12">'+label+'</text></g>';
 }
 const tent=(c)=>'<ellipse cy="15" rx="39" ry="13" fill="#514c39" opacity=".35"/><path d="M-40 17L-26 -24 22 -24 41 17Z" fill="'+c+'" stroke="#6b5940" stroke-width="2"/><path d="M-26 -24L0 17 22 -24" fill="#fff1bb" opacity=".45"/><path d="M-9 17L0 -5 10 17" fill="#63523f"/>';
-const house=(c)=>'<ellipse cy="18" rx="42" ry="12" fill="#514c39" opacity=".35"/><rect x="-36" y="-17" width="72" height="40" rx="2" fill="'+c+'" stroke="#73664e" stroke-width="2"/><path d="M-42 -17L-31 -33H27L42 -17Z" fill="#8b6756"/><rect x="-25" y="-8" width="15" height="13" fill="#f8e3a1"/><rect x="9" y="-8" width="15" height="13" fill="#f8e3a1"/><rect x="-6" y="6" width="13" height="17" fill="#5d5146"/>';
+const house=(c)=>'<ellipse cy="18" rx="42" ry="12" fill="#514c39" opacity=".35"/><rect x="-36" y="-17" width="72" height="40" rx="2" fill="'+c+'" stroke="#73664e" stroke-width="2"/><path d="M-42 -17V-25H42V-17Z" fill="#69747b"/><rect x="-25" y="-8" width="15" height="13" fill="#f8e3a1"/><rect x="9" y="-8" width="15" height="13" fill="#f8e3a1"/><rect x="-6" y="6" width="13" height="17" fill="#495961"/>';
 function npc(x,y,c,label){return '<g transform="translate('+x+' '+y+')"><ellipse cy="9" rx="9" ry="4" fill="#5d503f" opacity=".4"/><path d="M-6 0Q0 -5 6 0L8 9H-8Z" fill="'+c+'"/><circle cy="-6" r="6" fill="#f5d3ab" stroke="#6c5147" stroke-width="1.5"/><text x="0" y="-17" text-anchor="middle" font-size="10" font-weight="700" fill="#3b3040" stroke="#f9e8c8" stroke-width="2.8" paint-order="stroke">'+label+'</text></g>';}
 function draw(){
 const late=tier===3;
@@ -46,13 +39,16 @@ for(const [x,y] of [[23,53],[343,32],[18,215],[360,248],[38,481],[345,510],[180,
 s+='<path d="'+boundary+'" fill="'+land+'" stroke="#b39b77" stroke-width="8" stroke-linejoin="round"/><path d="M195 413V280H110M195 280H278M195 280V'+(late?110:200)+'" fill="none" stroke="'+path+'" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>';
 if(late)s+='<path d="M65 130H325M65 130V400H325V130" stroke="'+path+'" stroke-width="15" fill="none" stroke-linejoin="round"/>';
 s+='<ellipse cx="195" cy="286" rx="49" ry="31" fill="'+path+'"/>';
-s+=target('광장과 우물',195,276,'<ellipse cy="7" rx="18" ry="11" fill="#7d9e9e" stroke="#665e50" stroke-width="4"/><path d="M-19 4V-18H19V4M-23 -18L0 -29 23 -18" fill="none" stroke="#78644c" stroke-width="4" stroke-linejoin="round"/>');
-s+=target('국밥집',119,235,late?house('#e2c6a1'):tent('#dfa16e'));
-s+=target('보건소',271,235,(late?house('#e3e1cf'):tent('#e1e2c2'))+'<path d="M-5 -12H5V-5H12V5H5V12H-5V5H-12V-5H-5Z" fill="#b45c57"/>');
-s+=target('훈련마당',272,353,'<rect x="-35" y="-25" width="70" height="46" rx="4" fill="#baa879" stroke="#8d7957" stroke-dasharray="4 3"/><path d="M-19 11V-16M0 11V-16M19 11V-16" stroke="#7f654c" stroke-width="4"/><circle cx="-19" cy="-12" r="8" fill="#c7785b"/><circle cy="-12" r="8" fill="#c7785b"/><circle cx="19" cy="-12" r="8" fill="#c7785b"/>');
-s+=target('천막 숙소',115,353,late?house('#d9bda3'):tent('#b9bf89'));
-s+=target('모닥불',195,394,'<ellipse cy="10" rx="17" ry="8" fill="#9e8566"/><path d="M0 -19Q17 -1 8 10H-8Q-14 -4 0 -19" fill="#e67e42"/><path d="M0 -6Q7 4 0 10Q-7 4 0 -6" fill="#ffde81"/>');
-if(late){s+=target('주택',70,109,house('#d6bd92'))+target('주택',195,109,house('#c3c1ac'))+target('무전탑',319,109,'<path d="M-18 23L0 -38 18 23M-12 5H12M-8 -10H8" stroke="#5f626b" stroke-width="5" fill="none"/><circle cy="-38" r="5" fill="#f4ad72"/>')+target('작업장',195,177,house('#b8b6a4'));}
+// Non-interactive everyday buildings: the story does not require distinct service UI.
+const scenery=(x,y,shape)=>'<g transform="translate('+x+' '+y+')">'+shape+'</g>';
+const container=(c)=>'<rect x="-37" y="-23" width="74" height="42" rx="2" fill="'+c+'" stroke="#596268" stroke-width="2"/><path d="M-32 -22V18M-22 -22V18M-12 -22V18M-2 -22V18M8 -22V18M18 -22V18M28 -22V18" stroke="#596268" opacity=".4"/><rect x="-9" y="-10" width="18" height="29" fill="#53616a"/>';
+s+=scenery(195,276,'<ellipse cy="7" rx="18" ry="11" fill="#7d9e9e" stroke="#665e50" stroke-width="4"/>');
+s+=scenery(119,235,late?house('#e2c6a1'):container('#d4b58c'));
+s+=scenery(271,235,late?house('#e3e1cf'):tent('#d3d7c2'));
+s+=target('작전본부',115,353,late?house('#b8c3c3'):container('#a5b6b9'));
+s+=target('훈련·정비',272,353,late?house('#c1c5b6'):container('#b8ad86'));
+s+=scenery(195,394,'<ellipse cy="10" rx="17" ry="8" fill="#9e8566"/><path d="M0 -19Q17 -1 8 10H-8Q-14 -4 0 -19" fill="#e67e42"/>');
+if(late){s+=scenery(70,109,house('#d6bd92'))+scenery(195,109,house('#c3c1ac'))+scenery(319,109,'<path d="M-18 23L0 -38 18 23M-12 5H12M-8 -10H8" stroke="#5f626b" stroke-width="5" fill="none"/><circle cy="-38" r="5" fill="#f4ad72"/>')+scenery(195,177,house('#b8b6a4'));}
 s+=npc(143,291,'#d89677','모루')+npc(250,292,'#a6c5bc','보리')+npc(244,391,'#d7a65a','뭉치');
 if(night){for(const [x,y] of (late?[[65,145],[325,145],[195,235],[195,369],[66,400],[325,400]]:[[195,394]]))s+='<circle cx="'+x+'" cy="'+y+'" r="21" fill="#ffe09a" opacity=".19"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#ffdf9a"/>';}
 map.innerHTML=s;
@@ -62,8 +58,8 @@ for(const [id,pressed] of [['early',!late],['late',late],['night',night]])docume
 }
 map.addEventListener('click',e=>{const t=e.target.closest('[data-service]');if(t)select(t.dataset.service);});
 map.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const t=e.target.closest('[data-service]');if(t){e.preventDefault();select(t.dataset.service);}}});
-document.querySelector('#early').onclick=()=>{tier=1;draw();select('광장과 우물');};
-document.querySelector('#late').onclick=()=>{tier=3;draw();select('광장과 우물');};
+document.querySelector('#early').onclick=()=>{tier=1;draw();select('작전본부');};
+document.querySelector('#late').onclick=()=>{tier=3;draw();select('작전본부');};
 document.querySelector('#night').onclick=()=>{night=!night;draw();};
 document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>select(b.dataset.action));
 draw();
