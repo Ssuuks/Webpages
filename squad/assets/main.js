@@ -213,8 +213,8 @@ function nextCapText(stage, kind) {
 }
 
 /* ---------- 조작 ---------- */
-/* 끌기(손가락·마우스 공통, pointer 이벤트): 화면 어디든 누른 채 옆으로 끌면 분대가 손가락과 1:1로 같은 거리만큼 옮겨진다.
-   누른 자리로 뛰지 않고(상대 이동), 길 끝에서 더 끌어도 되돌리는 순간 바로 따라온다. 바람·벽에 밀린 자리에서 이어 간다.
+/* 끌기(손가락·마우스 공통): 상대 이동 목표를 유지하며 기존 B01 속도(최대 16m/s)로 따라간다.
+   누른 자리로 뛰지 않고, 길 끝을 넘겨 끌면 목표를 제한한다.
    키보드 ← →(A·D)는 책상 시험용으로 남긴다 */
 const drag = createDragInput();
 const keys = { left: false, right: false };
@@ -252,12 +252,8 @@ function endTutorial() {
 function currentInput() {
   let dir = 0;
   let tx = null;
-  const dx = drag.take();
-  if (dx !== null && s) {
-    // Apply the last unconsumed delta even if the pointer has already been released.
-    tx = Math.max(-EDGE, Math.min(EDGE, s.squad.x + dx * DRAG_M_PER_PX()));
-  }
-  if (keys.left !== keys.right) { dir = keys.left ? -1 : 1; tx = null; }
+  if (s) tx = drag.target(s.squad.x, DRAG_M_PER_PX(), EDGE);
+  if (keys.left !== keys.right) { dir = keys.left ? -1 : 1; tx = null; drag.discard(); }
   const br=brFor(s);
   return { dir, tx, skill: skillPressed || (data.set.autoSkill && !!br?.facts().hero?.ready) };   // 사람의 자동 발동(뭉치는 싸움 먼저 — 26.1)
 }
