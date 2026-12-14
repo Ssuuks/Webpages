@@ -14,7 +14,7 @@ import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemp
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
-import { BOSS_PAT } from '../roster.js';
+import { BOSS_PAT, BOSS_FLOOR } from '../roster.js';
 import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
@@ -515,9 +515,16 @@ function runtime(cfg, content, st0, l20, ports) {
       }
       const u = units.get(key);
       if (u) u.amount += ev.amount;
-      else units.set(key, { unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
+      else units.set(key, { unitKey: key, ability:polAb, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
         x: S.l2.body(ev.src)?.x ?? sq.x });
     });
+    // Reference floor belongs to the actual boss hit, before mitigation and
+    // absorption; no additional boss damage budget and no loss on a miss.
+    const floorRole={'l2ability:c-clash':'stomp','l2ability:c-slam':'slam','l2ability:c-wide':'slam',
+      'l2ability:c-double':'slam','l2ability:c-volley':'spit','l2ability:c-charge':'charge'};
+    const reference=st.foes.boss?.lossReference;
+    if(reference)for(const u of units.values())if(u.role.startsWith('boss:')&&floorRole[u.ability])
+      u.amount=Math.max(u.amount,Math.ceil(BOSS_FLOOR[floorRole[u.ability]]*reference));
     applyLossUnits(units.values());
     evs.forEach((ev, i) => {
       const who = roles[i];
@@ -623,7 +630,7 @@ function runtime(cfg, content, st0, l20, ports) {
       const hit=(t,x)=>{
         const sh=content.l2.require('l2ability',t.ability).data.shape;
         return sh.kind==='line'&&anyPart(shape,{...shape,x,z:sq.z},p=>
-          inLine(t.ox,t.oz,t.dx,t.dz,sh.length.value,sh.width.value,p));
+          inLine(t.ox,t.oz,t.dx,t.dz,sh.length.value,sh.width.value*(t.extentScale??1),p));
       };
       const guarded=st.foes.boss.tele.filter(t=>['slam','wide','double'].includes(t.role)&&!hit(t,prevX));
       const enters=x=>guarded.some(t=>hit(t,x));
@@ -873,7 +880,8 @@ function runtime(cfg, content, st0, l20, ports) {
           windowCheck(stage);
         } else {
           defOf(content, cmd.boss, 'bboss'); admitEncounter(cmd, 'enterArena', true);
-          const boss=BE.bossDefinition(content,cmd.boss,cmd.extraPatterns,cmd.kingPatterns);
+          const boss=BE.bossDefinition(content,cmd.boss,cmd.extraPatterns,cmd.kingPatterns,cmd.patternUp);
+          BE.validateBossReference(cmd);
           admitArenaShapes(ctx.stage,content,'enterArena.stage',sq.z,st.field,boss);
         }
         st.clock.epoch++;
@@ -1262,12 +1270,16 @@ function runtime(cfg, content, st0, l20, ports) {
     if (inArena) need(!!boss, 'foes.boss', 'arena needs a boss');
     if (boss) {
       known('bboss', boss.def, 'foes.boss');
-      const d = BE.bossDefinition(content,boss.def,boss.extraPatterns,boss.kingPatterns);
+      const d = BE.bossDefinition(content,boss.def,boss.extraPatterns,boss.kingPatterns,boss.patternUp);
+      BE.validateBossReference(boss);
       int(boss.phase, 0, d.phases.length, 'foes.boss.phase');
       const slots = boss.phase === 0 ? d.slots : d.phases[boss.phase - 1].slots;
       need(canonical(boss.slots) === canonical(Object.fromEntries(slots.map(x => [x.role, x.ability]))), 'foes.boss.slots', 'slots differ from the boss phase');
       need(Array.isArray(boss.pats) && boss.pats.length === d.patterns.length, 'foes.boss.pats', 'pattern clocks');
-      for (const t of boss.tele) need(Object.values(boss.slots).includes(t.ability) && d.patterns[t.pat]?.role === t.role && t.kind === (d.patterns[t.pat].kind ?? 'strike'), 'foes.boss.tele', 'telegraph ability not installed');
+      for (const t of boss.tele) {
+        need(Object.values(boss.slots).includes(t.ability) && d.patterns[t.pat]?.role === t.role && t.kind === (d.patterns[t.pat].kind ?? 'strike'), 'foes.boss.tele', 'telegraph ability not installed');
+        need(t.extentScale===BE.bossExtentScale(d.patterns[t.pat],content.l2.require('l2ability',t.ability).data),'foes.boss.tele.extentScale','pattern extent differs');
+      }
       need(boss.rep === null || (!!d.patterns[boss.rep.pat]?.repeat && Number.isSafeInteger(boss.rep.left) && boss.rep.left >= 1), 'foes.boss.rep', 'repeat');
       need(Number.isFinite(boss.gapT), 'foes.boss.gapT', 'gap clock');
       if(d.king)need(Number.isFinite(boss.calmUntil)&&Number.isFinite(boss.holdSlamUntil)&&Array.isArray(boss.fresh)&&
