@@ -1,9 +1,9 @@
 // Actual cross-build P01 envelopes, not current snapshots with forged version numbers.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
-import {gzipSync,gunzipSync} from 'node:zlib';
-import {generateV1,SOURCE} from './generate-v1.mjs';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {SOURCE} from './generate-v1.mjs';
 import {boot,createMemoryAdapter} from '../ar-a01/fixtures.mjs';
 import {usableSavedRun} from '../../assets/app/product.js';
 import {ENDLESS_SESSION_VERSION} from '../../assets/battle/endless-session.js';
@@ -15,10 +15,9 @@ import {appCatalog} from '../../assets/app/catalog.js';
 import {WALLET_IDS as W} from '../../assets/catalog/wallet-data.js';
 import {walletBalance} from '../../assets/domain/wallet.js';
 const fixture=new URL('./v1-saves.json.gz.b64',import.meta.url);
-const frozen=existsSync(fixture);
-const old=frozen?JSON.parse(gunzipSync(Buffer.from(readFileSync(fixture,'utf8').trim(),'base64')).toString()):await generateV1();
-// During initial fixture creation only, emit the exact old P01 envelopes for check-in.
-if(!frozen)console.log('S9_V1_FIXTURE='+gzipSync(JSON.stringify(old)).toString('base64'));
+// Frozen from exact-head CI 49191365018 using generate-v1.mjs against SOURCE.
+// No old git object or network is needed for ordinary regression runs.
+const old=JSON.parse(gunzipSync(Buffer.from(readFileSync(fixture,'utf8').trim(),'base64')).toString());
 assert.equal(old.source,SOURCE);
 assert.equal(old.sim,SIM);
 const content=await createProductBattleContent();
