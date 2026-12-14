@@ -16,5 +16,647 @@
     }
   ],
   "checks": "Code icon definitions contain 4 special units, ammo icons, relics, boss pattern warning icons, general reward icons. Existing painted HUD atlas has 8 cells, visually inspected. No identified static-art absence requiring speculative new images.",
-  "limits": "Actual battle HUD layout, contrast, semantic color, click targets and gate digits not verified. Legacy pet egg no longer new-art target after mate/call migration. Preserve icons and numeric fonts; 10-U5 screen-based selection pending."
+  "limits": "Actual battle HUD layout, contrast, semantic color, click targets and gate digits not verified. Legacy pet egg no longer new-art target after mate/call migration. Preserve icons and numeric fonts; 10-U5 screen-based selection pending.",
+  "ap4A01": {
+    "date": "2026-12-14",
+    "baseCommit": "4c05b292f511f405a7c9a495b921a7feef7838c0",
+    "stage": "USER_REVIEW_PARTIAL_HOLD",
+    "scope": "3 body weapons and 7 ammo semantic representative masters/icons, no product binding",
+    "weaponResolution": "#375 SMG/Shotgun/Rifle; no standalone marksman or sniper weapon. Existing cure ID/icon excluded.",
+    "existingReview": {
+      "hud": "8 town menu cells, inappropriate for weapons/ammo; preserve.",
+      "legacy": "No standalone high-resolution weapon/ammo candidate found in legacy inventory. Existing 9x9 fx_pierce/burst/rapid/frost/shock/acid are current semantic UI fallbacks; fx_cure obsolete for execute; no change."
+    },
+    "candidateCount": 10,
+    "weaponMastersPrepared": 0,
+    "ammoCandidatesPrepared": 7,
+    "weaponRoleCandidatesPrepared": 3,
+    "referenceOnly": true,
+    "runtimeAdoption": false,
+    "productApplied": false,
+    "quality": "All original 1254x1254 RGBA, alpha 0..255, alpha128 bounding box wholly inside canvas, edge alpha max 0..1; light/dark compositing verified. 72px/36px/18px preview, 18px and small-screen differentiation of pierce/shock/execute limited. No product size/crop spec.",
+    "generationLimit": "ImageGen blocked direct gun images (3) and rapid cartridge cluster; alternative abstract roles and speed icon only. No attempt to circumvent. Weapon representative master 3 HOLD; user adoption not asserted. Frost V01 same silhouette, execute V01 nontransparent background, both rejected; local originals retained, not GitHub candidates.",
+    "sourceRefs": [
+      "squad/assets/catalog/battle-allies.js",
+      "squad/assets/roster.js",
+      "squad/assets/pix/art.js",
+      "squad/assets/town/hud-icons.webp"
+    ],
+    "designPrompt": "Original square transparent isolated fantasy game icon, handpainted bold dark outline/chipped matte steel, enamel and brass matching AP2 soldier. Different physical silhouettes or abstract functional symbols; no background/frame/text/ground shadow. Per item concept in visualReview notes.",
+    "comparisons": [
+      {
+        "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/comparison-light.png",
+        "blob": "2f9c4a089709978d108ebc805fa151ce8dccecb6",
+        "driveFileId": "1oIUMCoVAnExN5S9jErju3x76CM6u_603",
+        "driveUrl": "https://drive.google.com/file/d/1oIUMCoVAnExN5S9jErju3x76CM6u_603/view?usp=drivesdk",
+        "kind": "review sheet only (not atlas)"
+      },
+      {
+        "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/comparison-dark.png",
+        "blob": "21e94ec48849fdc3bae3801a9fb1c2b4fdd97595",
+        "driveFileId": "1e_9-CBiEdfHMvq9qW6LhyJVj_RtLaGl-",
+        "driveUrl": "https://drive.google.com/file/d/1e_9-CBiEdfHMvq9qW6LhyJVj_RtLaGl-/view?usp=drivesdk",
+        "kind": "review sheet only (not atlas)"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "smg",
+        "subject": "기관단총",
+        "catalogId": "bweapon:smg",
+        "rosterKey": "rifle",
+        "weaponMaster": "HOLD_GENERATION_BLOCKED",
+        "version": "v01",
+        "kind": "abstract-role-icon-candidate",
+        "status": "CANDIDATE_USER_REVIEW",
+        "adoption": "PENDING",
+        "productApplied": false,
+        "referenceOnly": true,
+        "source": "ImageGen built-in; generated RGBA original bytes preserved",
+        "references": [
+          {
+            "path": "squad/art-concepts/remaster/v13/allies/soldier/ap2-representative-v01.png",
+            "ref": "4c05b292f511f405a7c9a495b921a7feef7838c0",
+            "blob": "f9f5c3fcee43c405fe94e97c6764614098b547c4"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-pierce-v01.png",
+            "blob": "8fdc010780ea47e2ea24672846f0c16c2974f469",
+            "role": "material style only"
+          }
+        ],
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-smg-role-v01.png",
+          "filename": "ap4-smg-role-v01.png",
+          "bytes": 661310,
+          "sha256": "82d7387153e133431f08e8a49884120314f10393c0b899b902a69b7fd1122e85",
+          "gitBlobSha": "89827460adb00587d55b519838336af199594cef",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 1325457,
+          "partialAlphaPixels": 246464,
+          "opaquePixels": 595,
+          "bboxAlpha128": [
+            369,
+            315,
+            885,
+            966
+          ],
+          "edgeAlphaMax": 1,
+          "driveFileId": "1OXeMMPehpuRB1m52WXj-ItJlAn46YWa1",
+          "driveUrl": "https://drive.google.com/file/d/1OXeMMPehpuRB1m52WXj-ItJlAn46YWa1/view?usp=drivesdk"
+        },
+        "visualReview": {
+          "brightDark": "PASS",
+          "alpha": "PASS",
+          "size72": "PASS_CONCEPT",
+          "size36": "REVIEW_READABILITY",
+          "size18": "HOLD_PRODUCT_SCALE",
+          "notes": "3연 청색 chevron; 계급장으로 오해 가능, 총기 원화 대체 불가."
+        }
+      },
+      {
+        "id": "shotgun",
+        "subject": "산탄총",
+        "catalogId": "bweapon:shotgun",
+        "rosterKey": "shotgun",
+        "weaponMaster": "HOLD_GENERATION_BLOCKED",
+        "version": "v01",
+        "kind": "abstract-role-icon-candidate",
+        "status": "CANDIDATE_USER_REVIEW",
+        "adoption": "PENDING",
+        "productApplied": false,
+        "referenceOnly": true,
+        "source": "ImageGen built-in; generated RGBA original bytes preserved",
+        "references": [
+          {
+            "path": "squad/art-concepts/remaster/v13/allies/soldier/ap2-representative-v01.png",
+            "ref": "4c05b292f511f405a7c9a495b921a7feef7838c0",
+            "blob": "f9f5c3fcee43c405fe94e97c6764614098b547c4"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-pierce-v01.png",
+            "blob": "8fdc010780ea47e2ea24672846f0c16c2974f469",
+            "role": "material style only"
+          }
+        ],
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-shotgun-role-v01.png",
+          "filename": "ap4-shotgun-role-v01.png",
+          "bytes": 902598,
+          "sha256": "830e314ef718fe4cc057d0ea8d6cae5e411ebdf6290c2ee37f57349cda38c4de",
+          "gitBlobSha": "023b17cde7dc3d03f1eeaf77bf4e65f078cac59e",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 1185922,
+          "partialAlphaPixels": 385242,
+          "opaquePixels": 1352,
+          "bboxAlpha128": [
+            144,
+            200,
+            1111,
+            1075
+          ],
+          "edgeAlphaMax": 1,
+          "driveFileId": "1g68lY1SGsnHGpLNEctot0hEnAp-HhFBC",
+          "driveUrl": "https://drive.google.com/file/d/1g68lY1SGsnHGpLNEctot0hEnAp-HhFBC/view?usp=drivesdk"
+        },
+        "visualReview": {
+          "brightDark": "PASS",
+          "alpha": "PASS",
+          "size72": "PASS_CONCEPT",
+          "size36": "REVIEW_READABILITY",
+          "size18": "HOLD_PRODUCT_SCALE",
+          "notes": "넓게 펼쳐진 3방향 주황 화살; 총기 원화 대체 불가."
+        }
+      },
+      {
+        "id": "rifle",
+        "subject": "소총",
+        "catalogId": "bweapon:rifle",
+        "rosterKey": "marksman",
+        "weaponMaster": "HOLD_GENERATION_BLOCKED",
+        "version": "v01",
+        "kind": "abstract-role-icon-candidate",
+        "status": "CANDIDATE_USER_REVIEW",
+        "adoption": "PENDING",
+        "productApplied": false,
+        "referenceOnly": true,
+        "source": "ImageGen built-in; generated RGBA original bytes preserved",
+        "references": [
+          {
+            "path": "squad/art-concepts/remaster/v13/allies/soldier/ap2-representative-v01.png",
+            "ref": "4c05b292f511f405a7c9a495b921a7feef7838c0",
+            "blob": "f9f5c3fcee43c405fe94e97c6764614098b547c4"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-pierce-v01.png",
+            "blob": "8fdc010780ea47e2ea24672846f0c16c2974f469",
+            "role": "material style only"
+          }
+        ],
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-rifle-role-v01.png",
+          "filename": "ap4-rifle-role-v01.png",
+          "bytes": 1141867,
+          "sha256": "97f0ea9f20b04eae1650d46039748cd680e8e168150e1092b7ed613ed3b53360",
+          "gitBlobSha": "32dc8a1d268e957e77fead810fc976cd5b38369b",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 1094365,
+          "partialAlphaPixels": 476550,
+          "opaquePixels": 1601,
+          "bboxAlpha128": [
+            147,
+            135,
+            1111,
+            1115
+          ],
+          "edgeAlphaMax": 1,
+          "driveFileId": "13F96zGtaKJ-1ZAC-RBE4GhCWPbut7rrZ",
+          "driveUrl": "https://drive.google.com/file/d/13F96zGtaKJ-1ZAC-RBE4GhCWPbut7rrZ/view?usp=drivesdk"
+        },
+        "visualReview": {
+          "brightDark": "PASS",
+          "alpha": "PASS",
+          "size72": "PASS_CONCEPT",
+          "size36": "REVIEW_READABILITY",
+          "size18": "HOLD_PRODUCT_SCALE",
+          "notes": "올리브색 링과 직선 화살; 총기 원화 대체 불가."
+        }
+      },
+      {
+        "id": "pierce",
+        "subject": "관통탄",
+        "catalogId": "bmod:ally-ammo-pierce",
+        "ammoKey": "pierce",
+        "conceptKey": "ammo:pierce",
+        "version": "v01",
+        "kind": "ammo-representative-and-icon-candidate",
+        "status": "CANDIDATE_USER_REVIEW",
+        "adoption": "PENDING",
+        "productApplied": false,
+        "referenceOnly": true,
+        "source": "ImageGen built-in; generated RGBA original bytes preserved",
+        "references": [
+          {
+            "path": "squad/art-concepts/remaster/v13/allies/soldier/ap2-representative-v01.png",
+            "ref": "4c05b292f511f405a7c9a495b921a7feef7838c0",
+            "blob": "f9f5c3fcee43c405fe94e97c6764614098b547c4"
+          }
+        ],
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-pierce-v01.png",
+          "filename": "ap4-pierce-v01.png",
+          "bytes": 745287,
+          "sha256": "524d9e4074533d475c1e391fc3d165ea1dd46560d1d15ed7af9b6ef74c6202f4",
+          "gitBlobSha": "8fdc010780ea47e2ea24672846f0c16c2974f469",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 1239908,
+          "partialAlphaPixels": 331866,
+          "opaquePixels": 742,
+          "bboxAlpha128": [
+            150,
+            116,
+            1139,
+            1172
+          ],
+          "edgeAlphaMax": 1,
+          "driveFileId": "18SKJXW5nVQIhG9xUNp9k_ZMomwW0GVrC",
+          "driveUrl": "https://drive.google.com/file/d/18SKJXW5nVQIhG9xUNp9k_ZMomwW0GVrC/view?usp=drivesdk"
+        },
+        "visualReview": {
+          "brightDark": "PASS",
+          "alpha": "PASS",
+          "size72": "PASS_CONCEPT",
+          "size36": "REVIEW_READABILITY",
+          "size18": "HOLD_PRODUCT_SCALE",
+          "notes": "길고 날카로운 은색 쐐기."
+        }
+      },
+      {
+        "id": "burst",
+        "subject": "작렬탄",
+        "catalogId": "bmod:ally-ammo-burst",
+        "ammoKey": "burst",
+        "conceptKey": "ammo:burst",
+        "version": "v01",
+        "kind": "ammo-representative-and-icon-candidate",
+        "status": "CANDIDATE_USER_REVIEW",
+        "adoption": "PENDING",
+        "productApplied": false,
+        "referenceOnly": true,
+        "source": "ImageGen built-in; generated RGBA original bytes preserved",
+        "references": [
+          {
+            "path": "squad/art-concepts/remaster/v13/allies/soldier/ap2-representative-v01.png",
+            "ref": "4c05b292f511f405a7c9a495b921a7feef7838c0",
+            "blob": "f9f5c3fcee43c405fe94e97c6764614098b547c4"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-pierce-v01.png",
+            "blob": "8fdc010780ea47e2ea24672846f0c16c2974f469",
+            "role": "material style only"
+          }
+        ],
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-burst-v01.png",
+          "filename": "ap4-burst-v01.png",
+          "bytes": 811375,
+          "sha256": "df14570f3065f34d64f0b3920d77573e54b4f30dc9f706b3fe5d0a494581826e",
+          "gitBlobSha": "e9b59cd2b0fc3267049c15138103c31dc0915797",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 1207533,
+          "partialAlphaPixels": 364298,
+          "opaquePixels": 685,
+          "bboxAlpha128": [
+            157,
+            122,
+            1101,
+            1153
+          ],
+          "edgeAlphaMax": 1,
+          "driveFileId": "1wF6TnFSFpj2CSaDNEJqX6gAmga3J82RZ",
+          "driveUrl": "https://drive.google.com/file/d/1wF6TnFSFpj2CSaDNEJqX6gAmga3J82RZ/view?usp=drivesdk"
+        },
+        "visualReview": {
+          "brightDark": "PASS",
+          "alpha": "PASS",
+          "size72": "PASS_CONCEPT",
+          "size36": "REVIEW_READABILITY",
+          "size18": "HOLD_PRODUCT_SCALE",
+          "notes": "주황색 별형 넓은 끝."
+        }
+      },
+      {
+        "id": "rapid",
+        "subject": "속사탄",
+        "catalogId": "bmod:ally-ammo-rapid",
+        "ammoKey": "rapid",
+        "conceptKey": "ammo:rapid",
+        "version": "v01",
+        "kind": "ammo-representative-and-icon-candidate",
+        "status": "CANDIDATE_USER_REVIEW",
+        "adoption": "PENDING",
+        "productApplied": false,
+        "referenceOnly": true,
+        "source": "ImageGen built-in; generated RGBA original bytes preserved",
+        "references": [
+          {
+            "path": "squad/art-concepts/remaster/v13/allies/soldier/ap2-representative-v01.png",
+            "ref": "4c05b292f511f405a7c9a495b921a7feef7838c0",
+            "blob": "f9f5c3fcee43c405fe94e97c6764614098b547c4"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-pierce-v01.png",
+            "blob": "8fdc010780ea47e2ea24672846f0c16c2974f469",
+            "role": "material style only"
+          }
+        ],
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-rapid-symbol-v01.png",
+          "filename": "ap4-rapid-symbol-v01.png",
+          "bytes": 1518606,
+          "sha256": "07e179cb49ece5e5bdd79d00f6a4efa604fabb17693220b2894ca638e5993880",
+          "gitBlobSha": "88fc2555a01b913f43e883dd0779fc81a75069e7",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 925889,
+          "partialAlphaPixels": 645337,
+          "opaquePixels": 1290,
+          "bboxAlpha128": [
+            94,
+            103,
+            1124,
+            1145
+          ],
+          "edgeAlphaMax": 1,
+          "driveFileId": "1o0wJQw8s5Dm8iqlFhmGzSRYVvm6ZpReH",
+          "driveUrl": "https://drive.google.com/file/d/1o0wJQw8s5Dm8iqlFhmGzSRYVvm6ZpReH/view?usp=drivesdk"
+        },
+        "visualReview": {
+          "brightDark": "PASS",
+          "alpha": "PASS",
+          "size72": "PASS_CONCEPT",
+          "size36": "REVIEW_READABILITY",
+          "size18": "HOLD_PRODUCT_SCALE",
+          "notes": "속도계와 전진 chevron; 물리 탄약 형태 대신 기능 상징."
+        }
+      },
+      {
+        "id": "frost",
+        "subject": "빙결탄",
+        "catalogId": "bmod:ally-ammo-frost",
+        "ammoKey": "frost",
+        "conceptKey": "ammo:frost",
+        "version": "v02",
+        "kind": "ammo-representative-and-icon-candidate",
+        "status": "CANDIDATE_USER_REVIEW",
+        "adoption": "PENDING",
+        "productApplied": false,
+        "referenceOnly": true,
+        "source": "ImageGen built-in; generated RGBA original bytes preserved",
+        "references": [
+          {
+            "path": "squad/art-concepts/remaster/v13/allies/soldier/ap2-representative-v01.png",
+            "ref": "4c05b292f511f405a7c9a495b921a7feef7838c0",
+            "blob": "f9f5c3fcee43c405fe94e97c6764614098b547c4"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-pierce-v01.png",
+            "blob": "8fdc010780ea47e2ea24672846f0c16c2974f469",
+            "role": "material style only"
+          }
+        ],
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-frost-v02.png",
+          "filename": "ap4-frost-v02.png",
+          "bytes": 1435984,
+          "sha256": "88931d2f34e21658f808bc5408f99b61ba50628eafcfd633333284c6fd8195e2",
+          "gitBlobSha": "7aceec5695a624d09b22842819759ff786397aa6",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 957586,
+          "partialAlphaPixels": 614322,
+          "opaquePixels": 608,
+          "bboxAlpha128": [
+            137,
+            108,
+            1118,
+            1131
+          ],
+          "edgeAlphaMax": 1,
+          "driveFileId": "1erxytD-S9LUW2uUBWEAxNkl5vGkHaIq6",
+          "driveUrl": "https://drive.google.com/file/d/1erxytD-S9LUW2uUBWEAxNkl5vGkHaIq6/view?usp=drivesdk"
+        },
+        "visualReview": {
+          "brightDark": "PASS",
+          "alpha": "PASS",
+          "size72": "PASS_CONCEPT",
+          "size36": "REVIEW_READABILITY",
+          "size18": "HOLD_PRODUCT_SCALE",
+          "notes": "육각 눈꽃 결정; V01은 관통과 유사하여 미채택."
+        }
+      },
+      {
+        "id": "shock",
+        "subject": "전격탄",
+        "catalogId": "bmod:ally-ammo-shock",
+        "ammoKey": "shock",
+        "conceptKey": "ammo:shock",
+        "version": "v01",
+        "kind": "ammo-representative-and-icon-candidate",
+        "status": "CANDIDATE_USER_REVIEW",
+        "adoption": "PENDING",
+        "productApplied": false,
+        "referenceOnly": true,
+        "source": "ImageGen built-in; generated RGBA original bytes preserved",
+        "references": [
+          {
+            "path": "squad/art-concepts/remaster/v13/allies/soldier/ap2-representative-v01.png",
+            "ref": "4c05b292f511f405a7c9a495b921a7feef7838c0",
+            "blob": "f9f5c3fcee43c405fe94e97c6764614098b547c4"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-pierce-v01.png",
+            "blob": "8fdc010780ea47e2ea24672846f0c16c2974f469",
+            "role": "material style only"
+          }
+        ],
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-shock-v01.png",
+          "filename": "ap4-shock-v01.png",
+          "bytes": 755203,
+          "sha256": "2d449dadbea61618fceef41da9219312b4d1ac890df030ffe212e2f3fa5d3581",
+          "gitBlobSha": "bbaceff4ea28dbf542704ae7c014416e815585e9",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 1262882,
+          "partialAlphaPixels": 308879,
+          "opaquePixels": 755,
+          "bboxAlpha128": [
+            151,
+            124,
+            1153,
+            1159
+          ],
+          "edgeAlphaMax": 0,
+          "driveFileId": "1BbQ4XjzTJ_W9YIAlZEzDUwkwrvFYCz8P",
+          "driveUrl": "https://drive.google.com/file/d/1BbQ4XjzTJ_W9YIAlZEzDUwkwrvFYCz8P/view?usp=drivesdk"
+        },
+        "visualReview": {
+          "brightDark": "PASS",
+          "alpha": "PASS",
+          "size72": "PASS_CONCEPT",
+          "size36": "REVIEW_READABILITY",
+          "size18": "HOLD_PRODUCT_SCALE",
+          "notes": "보라색 지그재그 번개와 들쭉날쭉한 외곽."
+        }
+      },
+      {
+        "id": "acid",
+        "subject": "부식탄",
+        "catalogId": "bmod:ally-ammo-acid",
+        "ammoKey": "acid",
+        "conceptKey": "ammo:acid",
+        "version": "v01",
+        "kind": "ammo-representative-and-icon-candidate",
+        "status": "CANDIDATE_USER_REVIEW",
+        "adoption": "PENDING",
+        "productApplied": false,
+        "referenceOnly": true,
+        "source": "ImageGen built-in; generated RGBA original bytes preserved",
+        "references": [
+          {
+            "path": "squad/art-concepts/remaster/v13/allies/soldier/ap2-representative-v01.png",
+            "ref": "4c05b292f511f405a7c9a495b921a7feef7838c0",
+            "blob": "f9f5c3fcee43c405fe94e97c6764614098b547c4"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-pierce-v01.png",
+            "blob": "8fdc010780ea47e2ea24672846f0c16c2974f469",
+            "role": "material style only"
+          }
+        ],
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-acid-v01.png",
+          "filename": "ap4-acid-v01.png",
+          "bytes": 935547,
+          "sha256": "5dfc78a70623961f449902a715adf326e3aea3c8ff7a4a437b86ba74a6f6c9c5",
+          "gitBlobSha": "0da9e4c60bff51b4063d5a20bc5cbba58f1b0d81",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 1186553,
+          "partialAlphaPixels": 385249,
+          "opaquePixels": 714,
+          "bboxAlpha128": [
+            162,
+            126,
+            1096,
+            1157
+          ],
+          "edgeAlphaMax": 0,
+          "driveFileId": "1gkokQk8QvUe1O7KOGbqOsicZN7JqWwz1",
+          "driveUrl": "https://drive.google.com/file/d/1gkokQk8QvUe1O7KOGbqOsicZN7JqWwz1/view?usp=drivesdk"
+        },
+        "visualReview": {
+          "brightDark": "PASS",
+          "alpha": "PASS",
+          "size72": "PASS_CONCEPT",
+          "size36": "REVIEW_READABILITY",
+          "size18": "HOLD_PRODUCT_SCALE",
+          "notes": "녹색 큰 물방울과 마모·부식 캡슐."
+        }
+      },
+      {
+        "id": "execute",
+        "subject": "소멸탄",
+        "catalogId": "bmod:ally-ammo-execute",
+        "ammoKey": "execute",
+        "conceptKey": "ammo:execute",
+        "version": "v02",
+        "kind": "ammo-representative-and-icon-candidate",
+        "status": "CANDIDATE_USER_REVIEW",
+        "adoption": "PENDING",
+        "productApplied": false,
+        "referenceOnly": true,
+        "source": "ImageGen built-in; generated RGBA original bytes preserved",
+        "references": [
+          {
+            "path": "squad/art-concepts/remaster/v13/allies/soldier/ap2-representative-v01.png",
+            "ref": "4c05b292f511f405a7c9a495b921a7feef7838c0",
+            "blob": "f9f5c3fcee43c405fe94e97c6764614098b547c4"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-pierce-v01.png",
+            "blob": "8fdc010780ea47e2ea24672846f0c16c2974f469",
+            "role": "material style only"
+          }
+        ],
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-execute-v02.png",
+          "filename": "ap4-execute-v02.png",
+          "bytes": 792619,
+          "sha256": "0e83222a561b24fcc78dcae81254e950db842051c84189ecd824a9d280620770",
+          "gitBlobSha": "a011b5f067dd8984b925cc3df5adabc7a6529e8e",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 1239060,
+          "partialAlphaPixels": 332411,
+          "opaquePixels": 1045,
+          "bboxAlpha128": [
+            148,
+            121,
+            1132,
+            1166
+          ],
+          "edgeAlphaMax": 0,
+          "driveFileId": "13KxvnFVSFeCXnKclHh8ooc97-ADHMH_Z",
+          "driveUrl": "https://drive.google.com/file/d/13KxvnFVSFeCXnKclHh8ooc97-ADHMH_Z/view?usp=drivesdk"
+        },
+        "visualReview": {
+          "brightDark": "PASS",
+          "alpha": "PASS",
+          "size72": "PASS_CONCEPT",
+          "size36": "REVIEW_READABILITY",
+          "size18": "HOLD_PRODUCT_SCALE",
+          "notes": "보라 공허와 갈라지는 세 조각; 치료 표현 없음. V01은 배경 알파 불합격."
+        }
+      }
+    ],
+    "delivery": "No existing specific weapon/advanced ammo demand; ART-DELIVERY and runtime registry unchanged.",
+    "next": "User reviews candidates; actual 3 weapon masters HOLD. U02 determines production icon crop, sizing/contrast, existing icon reuse and qualification."
+  }
 }
