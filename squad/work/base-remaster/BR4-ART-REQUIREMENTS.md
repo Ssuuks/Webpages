@@ -1,5 +1,7 @@
 # BR4 아트 요구사항 수동 등록·개발 납품 운영
 
+> **공통 부대 문장:** [디자인 정본](../../art-concepts/common-emblem/README.md) 적용. 문장이 필요한 신규/수정 아트는 정식·약식 용도 및 원본 참조 규칙을 따른다. 기존 채택/제품 상태는 변경하지 않는다.
+
 [서사 단일 진입점](BR4-NARRATIVE-INDEX.md) · [#242 납품 계약](ART-HANDOFF-CONTRACT.md) · [#242 스키마](ART-HANDOFF-SCHEMA.json) · [공용 authoring manifest](../../art-concepts/ART-DELIVERY.json).
 
 이 문서는 #242의 4단계 공급 계약을 사용한다. 별도의 schema/자동 요구 추출/생성 요구 색인을 만들지 않는다. 이 PR은 #242 선행 머지 이후 유효하다. 기존 cast cue와 SCENARIO는 원문이며 자동으로 제작 수요가 되지 않는다.

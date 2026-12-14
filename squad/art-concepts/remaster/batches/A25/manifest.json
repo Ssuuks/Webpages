@@ -119,7 +119,7 @@
     },
     "purpose": "독립 고해상도 SD 제작 참조; ImageGen 생성, 원화 원본 해상도·alpha 그대로 보존",
     "design": "올리브 길리슈트·큼직한 잎사귀 덩어리·긴 저격총 실루엣. 사용자 요청 수정 V02 우선 비교, V01 야전모 후보 보존.",
-    "emblem": "사용자 첨부 게임 로고 깃발의 황금 날개별 (축약 오각별), 의료병 역할 문장 우선",
+    "emblem": "사용자 첨부 게임 로고 깃발의 황금 날개별 (축약 오각별), 의료병 역할 문장 우선; 2026-12-15 이후 신규/수정 제작은 squad/art-concepts/common-emblem/manifest.json 약식 정본 참조 (기존 원화/채택 이력 불변)",
     "adoption": "ADOPTED",
     "referenceOnly": true,
     "productApplied": false,

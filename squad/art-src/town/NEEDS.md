@@ -1,5 +1,7 @@
 # 마을 그림 — 더 필요한 것(그림 주문서)
 
+> **공통 부대 문장:** [디자인 정본](../../art-concepts/common-emblem/README.md) 적용. 문장이 필요한 신규/수정 아트는 정식·약식 용도 및 원본 참조 규칙을 따른다. 기존 채택/제품 상태는 변경하지 않는다.
+
 v2.86.1의 새 시트는 `facilities.webp`(훈련소 · 보급창 · 숙소), `defenses.webp`(성문 · 망루 · 담), `decor.webp`(마당 · 골목 소품)이다. 투명 격자를 `townart.py`의 `GRID_SPEC`으로 읽고 기존 시트와 함께 굽는다. 주민 보행 프레임은 현재 아틀라스의 앞·뒤 그림에서 만들고, 동료는 전투 시트의 프레임을 공유한다.
 
 지금 마을(`assets/townworld.js`, PLAN.md 3.1.6)은 AI 시트 다섯 장(`hq` · `forge` · `radio` · `lab` · `sheet`)과 코드 도트(`assets/pix/townprops.js`)로 그린다.
