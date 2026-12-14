@@ -1,7 +1,7 @@
 // CD-E07-A: campaign generation/progression is supplied by G01; only BR/L2 executes the encounter.
 // No DOM, Wallet, legacy tick or storage dependency. The app owns settlement and save publication.
 import {createBattle, restoreBattle} from './runtime.js';
-import {cycBoss} from '../core.js';
+import {campaignBossPatterns} from '../mode/campaign.js';
 import {bossDefinition} from './foes.js';
 import {questFactsFromBattle} from './campaign-quest-facts.js';
 import {productRequiredAhead, projectWeaponModifiers,CAMPAIGN_CRATE_RANK,supportCoinMultiplier,bossGrade,bodyWeaponId} from './product.js';
@@ -128,7 +128,7 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
     throw new TypeError('Invalid campaign launch metadata');
   const {stage,rewards}=projectCampaignStage(content,level);
   const boss=get(content,'bboss','bboss:'+biome).id;
-  const learned=cycBoss({L:level.L,cyc:level.cycle??1,learn:level.learn});
+  const learned=campaignBossPatterns({L:level.L,cyc:level.cycle??1,learn:level.learn},level.tag);
   const base=content.battle.require('bboss',boss).data.patterns.map(p=>p.role);
   const extra=learned.pats.map(p=>p.k).filter(role=>!base.includes(role));
   const composition=learned.king?{kingPatterns:learned.pats.map(p=>p.k).filter(k=>k!=='slam').slice(0,4)}
