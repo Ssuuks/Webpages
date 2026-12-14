@@ -1,6 +1,6 @@
 import {telegraphOutline} from './battle/telegraph-view.js';
 /* 화면 그리기(도트) — 시뮬레이션 상태를 읽기만 한다(상태에 아무것도 쓰지 않는다).
-   가로 약 190px의 낮은 해상도 버퍼에 그리고, 브라우저가 CSS image-rendering: pixelated 로 정수배 확대한다.
+   가로 약 190px의 논리 좌표를 유지하고 일반 품질은 2배 실제 버퍼에, 저사양은 1배 버퍼에 그린다.
    이펙트(파편·떠오르는 숫자·흔들림)와 렌더러 전용 상태(축소 단계·번쩍임 제한)는 모두 여기서만 산다. */
 import { makeView, fitView, project, P } from './view.js';
 import { TRAP3, shutOpen, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, pickCell, BULLET_SPEED, DT, slamZone, SPIT_R, POOL_R, SQUAD_DEPTH, hitShapes, levelTag, fxCan, doorMul, shieldMul, mutLv, mutRaw, laneAt, relicOn, TERRAIN, hideDistOf, forkPeek, tierMax, nMax, radiusCap, enhN } from './core.js';
@@ -144,6 +144,14 @@ export function pickBuffer(w, h, ratio) {
   const BW = intCss(Math.max(1, Math.ceil(devW / K)));
   const BH = intCss(Math.max(1, Math.ceil(devH / K)));
   return { K, BW, BH, cssPer: per, cssW: Math.round(BW * per), cssH: Math.round(BH * per), VW: devW / K, VH: devH / K, col };
+}
+
+/* 화면 해상도만 분리한다. 카메라·대형·조작·atlas anchor는 기존 논리 px 그대로. */
+export function battlePixelScale(quality) { return quality === 'low' ? 1 : 2; }
+export function groundPixelView(view, scale, out = {}) {
+  Object.assign(out, view);
+  for (const key of ['w', 'h', 'col', 'cx', 'cy', 'F', 'horizon', 'shakeX', 'shakeY']) out[key] = view[key] * scale;
+  return out;
 }
 
 /* 카메라 맞춤(순수 함수). 보스전(dolly→1)에는 조금 뒤·위로 빠지되, 분대는 70% 안팎·영웅 발은 78% 이하에 남게(T4).
@@ -650,7 +658,8 @@ export function createRenderer(cvs) {
   const font = createFont(atlas);
   const ground = createGround();
   let BW = 0, BH = 0, VW = 0, VH = 0, K = 1, dpr = 1, cssPer = 1, cssW = 0, cssH = 0;
-  let img = null, u32 = null;
+  let img = null, u32 = null, pixelScale = 1;
+  const groundView = makeView();
   let quality = 'high';
   let shakeOn = true;
   let preview = false;
@@ -883,20 +892,25 @@ export function createRenderer(cvs) {
     const b = pickBuffer(w, h, dpr);
     K = b.K; BW = b.BW; BH = b.BH; VW = b.VW; VH = b.VH;
     cssPer = b.cssPer;
-    cvs.width = BW;
-    cvs.height = BH;
-    // CSS 크기는 정수 px(소수 DPR에서도 버퍼 한 칸 = 기기 픽셀 K개로 고르게, T2)
+    resizeSurface();
+    // CSS 크기와 논리 좌표는 그대로(일반 품질의 실제 픽셀 배율은 K/2).
     cvs.style.width = b.cssW + 'px';
     cvs.style.height = b.cssH + 'px';
     cvs.style.imageRendering = RENDERING;
-    ctx.imageSmoothingEnabled = false;
-    img = ctx.createImageData(BW, BH);
-    u32 = new Uint32Array(img.data.buffer);
     fitted = -1;
     layout();
     screen.w = w; screen.h = h; screen.col = b.col;
     if (ov) { sizeOverlay(); idle(renderTitles); }
     dirty = true;
+  }
+  function resizeSurface() {
+    pixelScale = battlePixelScale(quality);
+    cvs.width = BW * pixelScale;
+    cvs.height = BH * pixelScale;
+    ctx.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    img = ctx.createImageData(cvs.width, cvs.height);
+    u32 = new Uint32Array(img.data.buffer);
   }
   function layout() {
     if (!BW) return;
@@ -907,7 +921,13 @@ export function createRenderer(cvs) {
     fitted = dolly;
   }
 
-  function setQuality(q) { quality = q === 'low' ? 'low' : 'high'; fitted = -1; dirty = true; }
+  function setQuality(q) {
+    const next = q === 'low' ? 'low' : 'high';
+    if (next === quality) return;
+    quality = next;
+    if (BW && BH) resizeSurface();
+    fitted = -1; dirty = true;
+  }
   function setShake(on) { shakeOn = !!on; if (!on) trauma = 0; }
   function setPreview(on) { preview = !!on; dirty = true; }
   function setFrozen(on) { frozenSet = !!on; dirty = true; }
@@ -5057,7 +5077,9 @@ export function createRenderer(cvs) {
     view.shakeY = shakeOn && !fixedRaid ? Math.round((Math.random() * 2 - 1) * 4 * t2) : 0;
 
     const tg0 = performance.now();
-    ground.draw(u32, BW, BH, view, s.mode === 'raid' ? RAID_GROUND : bio, camX, quality);
+    ground.draw(u32, BW * pixelScale, BH * pixelScale,
+      pixelScale === 1 ? view : groundPixelView(view, pixelScale, groundView),
+      s.mode === 'raid' ? RAID_GROUND : bio, camX, quality, pixelScale);
     const tgm = performance.now();
     ctx.putImageData(img, 0, 0);
     const tg1 = performance.now();
@@ -5268,7 +5290,7 @@ export function createRenderer(cvs) {
     portrait, petFace, icon, ready, prepBiome, prepBoss, burst: burstCompat, float: floatCompat,
     get info() {
       return {
-        BW, BH, K, dpr, cssPer, quality, frozen: frozenSet || stillFor > 0.25, reduce, pages: atlas.pages.length,
+        BW, BH, K, dpr, cssPer, pixelScale, bufferW: BW * pixelScale, bufferH: BH * pixelScale, quality, frozen: frozenSet || stillFor > 0.25, reduce, pages: atlas.pages.length,
         groundMs: +groundMs.toFixed(2), putMs: +putMs.toFixed(2), drawMs: +drawMs.toFixed(2),
         lateBakes: atlas.lateBakes, sealed: atlas.sealed, biomes: atlas.groups(), parts: nLive, hitbox: hitboxOn,
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
