@@ -95,3 +95,166 @@ test('B2 F11-07: supply selection, quota retry, atomic coin/ticket debit and com
   assert.equal(reject.ok,false);assert.equal(reopened.active(),null);
   assert.equal(bal(reopened,W.coins),700);assert.equal(bal(reopened,W.relicTicket),0);
 });
+
+
+import {CLASSES,BLUEPRINTS,GUARD,raidReward} from '../../assets/guard.js';
+import {DEF,KITS} from '../../assets/defense.js';
+import {raidL,CARD} from '../../assets/core.js';
+import {RELIC_IDS,RELICS} from '../../assets/roster.js';
+import {planEndlessSettlement} from '../../assets/domain/settlement.js';
+import {progressFacts} from '../../assets/domain/progress.js';
+import {createRoster,reduceRoster,growthLimit,leaderPrice,ammoUnlocked} from '../../assets/domain/roster.js';
+import {projectLoadout} from '../../assets/domain/loadout.js';
+import {catalog,facts as rosterFacts} from '../ar-m02/fixtures.mjs';
+import {createVillage,villageQuery,reduceVillage} from '../../assets/domain/village.js';
+import {DECOS,LIFE} from '../../assets/deco.js';
+import {shopItemId,kitId,blueprintId} from '../../assets/catalog/wallet-data.js';
+
+test('B2 guard lifecycle: formation, all class unlocks, recruit cap, gear, training, promotion and kits',()=>{
+ let w=wallet({[C]:100000,[P]:1000}),s=createDefense(),ctx=ctxAt(raidL(1)-1);
+ const act=cmd=>{const a=ok(reduceDefense(s,ctx,cmd,port(w)));s=a.defense;w=a.wallet;return a;};
+ act({type:'sync-defense'});assert.equal(s.guard,null);
+ ctx=ctxAt(raidL(1));act({type:'sync-defense'});
+ assert.equal(s.guard.n,GUARD.form.n);assert.equal(s.guard.gun,1);assert.equal(s.guard.armor,1);
+ assert.equal(reduceDefense(s,ctx,{type:'hire-unit',id:'sniper'},port(w)).ok,false);
+ for(let k=1;k<=6;k++){
+   ctx=ctxAt(raidL(k));act({type:'sync-defense'});
+   const due=q(s,ctx,w).due;assert.equal(due.k,k);
+   act({type:'terminal',facts:{kind:'defense',runId:'guard-'+k,outcome:'won',fix:false,cycle:1,k,facilities:[]},receipt:false,rec:{},rolls:[0,0]});
+   assert.deepEqual(s.guard.open,CLASSES.filter(x=>x.k<=k).map(x=>x.id));
+ }
+ ctx=ctxAt(61);act({type:'sync-defense'});
+ ctx.town.mig=200;
+ const cap=q(s,ctx,w).guardCap;
+ for(let i=0;s.guard.n<cap&&i<100;i++)act({type:'recruit'});
+ assert.equal(s.guard.n,cap);assert.equal(reduceDefense(s,ctx,{type:'recruit'},port(w)).ok,false);
+ for(const id of ['gun','armor']){const before=s.guard[id];act({type:'gear',id});assert.equal(s.guard[id],before+1);}
+ for(const x of CLASSES){
+   const candidate=structuredClone(s);candidate.guard.units=[];
+   const a=ok(reduceDefense(candidate,ctx,{type:'hire-unit',id:x.id},port(w)));
+   assert.equal(a.defense.guard.units[0].cls,x.id);
+ }
+ const slots=q(s,ctx,w).unitSlots;
+ for(let i=s.guard.units.length;i<slots;i++)act({type:'hire-unit',id:'sniper'});
+ assert.equal(reduceDefense(s,ctx,{type:'hire-unit',id:'heavy'},port(w)).ok,false);
+ const uid=s.guard.units[0].id;
+ act({type:'train',uid});assert.equal(reduceDefense(s,ctx,{type:'train',uid},port(w)).ok,false);
+ act({type:'promote',uid});ctx.town.day++;
+ act({type:'train',uid});
+ const knowledge=Object.fromEntries(BLUEPRINTS.map(b=>[blueprintId(b.id),1]));
+ w=wallet({[C]:100000,[P]:1000,...knowledge});
+ for(const k of KITS){
+   act({type:'craft-kit',id:k.id});assert.equal(w.balances[kitId(k.id)],1);
+   act({type:'equip-kit',uid,id:k.id});assert.equal(s.guard.units[0].kit,k.id);assert.equal(w.balances[kitId(k.id)],0);
+   act({type:'equip-kit',uid,id:''});assert.equal(w.balances[kitId(k.id)],1);
+   assert.equal(w.balances[blueprintId(k.id)],1);
+ }
+});
+test('B2 hire gate, facility blueprint gate, magazine pricing and bell/infirmary permanent effects',()=>{
+ const w=rich(),early=resolved(31,w);
+ // Explicit live alert: resolved() normally removes it.
+ const d=q(early.s,early.ctx,w).next;
+ const at=ctxAt(31),s=structuredClone(ok(reduceDefense(createDefense(),at,{type:'sync-defense'},port(w))).defense);
+ const due=q(s,at,w).due;
+ assert.ok(due);assert.equal(q(s,at,w).hire,false);
+ assert.equal(reduceDefense(s,at,{type:'hire',c:due.c,k:due.k},port(w)).ok,false);
+ const end=ctxAt(61),es=structuredClone(ok(reduceDefense(createDefense(),end,{type:'sync-defense'},port(w))).defense);
+ const e=q(es,end,w),hd=e.due;assert.equal(e.hire,true);
+ const hire=ok(reduceDefense(es,end,{type:'hire',c:hd.c,k:hd.k},port(w)));
+ assert.equal(hire.outcome.won,true);assert.equal(hire.outcome.coin,Math.round(2*e.base*DEF.reward.hire.coin));
+ assert.equal(hire.wallet.balances[C],w.balances[C]-e.briefing.hireCost.coin+hire.outcome.coin);
+ const rr=resolved(61,w);rr.s.fort.fac={barricade:1};
+ assert.equal(reduceDefense(rr.s,rr.ctx,{type:'build-facility',id:'barricade',expectedLv:1},port(w)).ok,false);
+ const bp=wallet({[C]:100000,[P]:1000,[blueprintId('barricade')]:1});
+ const built=ok(reduceDefense(rr.s,rr.ctx,{type:'build-facility',id:'barricade',expectedLv:1},port(bp)));
+ assert.equal(built.defense.fort.fac.barricade,2);assert.equal(built.wallet.balances[blueprintId('barricade')],1);
+ const base=structuredClone(s);base.guard.n=10;base.guard.units=[];base.guard.hurt=0;base.guard.heal=0;base.fort.fac={tower:1};base.fort.scar=[];
+ const mag=structuredClone(base);mag.fort.fac.magazine=1;
+ const a=q(base,at,w,{ammo:2}),b=q(mag,at,w,{ammo:2});
+ assert.equal(a.briefing.cons.ammo,1);assert.equal(b.briefing.cons.ammo,2);
+ assert.equal(b.briefing.consCost.coin,2*Math.ceil(b.base*DEF.cons.ammo.b*(1-DEF.magazine.cut)));
+ const low=state=>ok(reduceDefense(state,at,{type:'auto',c:due.c,k:due.k,pick:{},rolls:[0.999999,0]},port(w)));
+ const bare=low(base);assert.equal(bare.outcome.won,false);assert.ok(bare.defense.fort.sleep>0);
+ const helped=structuredClone(base);helped.fort.fac.bell=1;helped.fort.fac.infirmary=1;
+ const loss=low(helped);assert.equal(loss.outcome.won,false);assert.equal(loss.outcome.loss.woke,'bell');
+ assert.equal(loss.defense.fort.sleep,base.fort.sleep);
+ const fact={kind:'defense',runId:'heal',outcome:'lost',fix:false,cycle:due.c,k:due.k,facilities:[]};
+ const defeat=state=>ok(reduceDefense(state,at,{type:'terminal',facts:fact,receipt:false},port(w))).defense;
+ assert.equal(defeat(base).guard.heal,2);assert.equal(defeat(helped).guard.heal,1);
+});
+test('B2 F19-03/F10-02: repeat endless settlement, high-water records and all king unlock thresholds',()=>{
+ let p=structuredClone(createProgress());p.maxL=61;
+ const activity={spGot:0,heroUses:0,spUp:0,flips:0};
+ const settle=(n,peak,seconds,i)=>{
+   const runId='b2-record-'+i,ledger=Array.from({length:n},(_,j)=>({id:runId+':boss:'+(j+1),runId,segment:j+1,grade:(j+1)%6===0?'super':'normal',coin:50,bonus:0,trimCoin:0,bankDelta:50,parts:0}));
+   const facts={runId,kind:'endless',outcome:'lost',segment:n+1,bosses:n,kings:Math.floor(n/6),ledger,baseBossCoins:n*50,bank:n*50,parts:0,troops:{end:0,peak},kills:1,crateCoins:0,coinMultiplier:1,policy:{unl:progressFacts(p).endless.unl,flame:false},deck:{hero:null,supports:[]}};
+   const a=ok(planEndlessSettlement(p,facts,{receipt:false,coinPct:0,settlementSeconds:seconds,bld:true,petOpen:true,activity}));
+   assert.equal(ok(planEndlessSettlement(a.progress,facts,{receipt:true})).already,true);
+   p=a.progress;return a.result;
+ };
+ assert.equal(progressFacts(p).endless.unl,1);
+ settle(1,100,299,1);assert.equal(progressFacts(p).endless.unl,1);
+ settle(2,200,300,2);assert.equal(progressFacts(p).endless.unl,Math.min(2,CARD.stageMax));
+ settle(6,300,1200,3);assert.equal(progressFacts(p).endless.unl,Math.min(3,CARD.stageMax));
+ for(let k=1;k<=6;k++){
+   const f=progressFacts(p).endless;
+   assert.equal(p.endless.kings,k);
+   if(f.unl>=3)assert.deepEqual(f.relics,RELIC_IDS.filter(id=>RELICS[id].kings<=k));
+   if(k<6)settle(6,150,600,k+3);
+ }
+ assert.equal(p.endless.best,6);assert.equal(p.endless.bestN,300);assert.equal(p.endless.bestT,1200);
+ assert.equal(p.endless.runs,8);
+ assert.equal(p.endless.m20,1);
+ const q=structuredClone(p);q.cyc[2]={maxL:61,cur:60,stars:{},best:{},fails:{},roll:{}};
+ assert.equal(progressFacts(q).endless.flame,true);
+});
+test('B2 growth and ammo rights: paid captain level, cap rejection, final-mode projection, star/chapter edges',()=>{
+ let s=createRoster(),w=rich(),f=rosterFacts({maxLevel:61,endedCycles:2,cycle2MaxLevel:61,stars:180});
+ const joined=ok(reduceRoster(catalog,s,f,{type:'join-progress',autoLead:true},port(w)));s=joined.roster;w=joined.wallet;
+ const id='mate:mungchi';assert.equal(s.deck.lead,id);
+ const before=w.balances[C],price=leaderPrice(catalog,s.members[id].level);
+ const a=ok(reduceRoster(catalog,s,f,{type:'raise-lead',id},port(w)));
+ assert.equal(a.roster.members[id].level,2);assert.equal(a.wallet.balances[C],before-price);
+ const maxed=structuredClone(a.roster);maxed.members[id].level=growthLimit(catalog,f,'lead');maxed.upgrades.fire=30;
+ assert.equal(reduceRoster(catalog,maxed,f,{type:'raise-lead',id},port(w)).code,'AT_CAP');
+ const final=ok(reduceRoster(catalog,maxed,f,{type:'raise-final',id:'fire'},port(w)));
+ assert.equal(projectLoadout(catalog,final.roster,f,{mode:'endless'}).final.fire,1);
+ assert.equal(projectLoadout(catalog,final.roster,f,{mode:'campaign',level:3}).final,null);
+ for(const d of catalog.list('roster-ammo')){
+   const x=d.data;
+   if(x.stars>0)assert.equal(ammoUnlocked(catalog,d.id,rosterFacts({stars:x.stars-1}),true),false);
+   assert.equal(ammoUnlocked(catalog,d.id,rosterFacts({stars:x.stars}),true),true);
+   if(x.endlessOnly)assert.equal(ammoUnlocked(catalog,d.id,f,false),false);
+   if(x.chapter>0){
+     assert.equal(ammoUnlocked(catalog,d.id,rosterFacts({cycle2MaxLevel:x.chapter*10+1}),true),true);
+     if(x.stars>0)assert.equal(ammoUnlocked(catalog,d.id,rosterFacts({cycle2MaxLevel:x.chapter*10}),true),false);
+   }
+ }
+});
+test('B2 village: dawn cap, regional decor acquisition, life tiers and scar recovery projection',()=>{
+ const w=rich(),state=createVillage(),ctx={progress:structuredClone(createProgress()),roster:createRoster(),defense:structuredClone(createDefense()),bond:{},receipt:false};
+ const read=()=>villageQuery(state,ctx,port(w));
+ assert.equal(read().dawn.mig,0);
+ for(const n of [1,6,7,29,30,31,60]){
+   ctx.progress.endless.best=n;
+   const a=read();assert.equal(a.dawn.mig,Math.min(n,30)*10);
+   assert.equal(a.population.dawn,a.dawn.mig);
+   assert.equal(a.dawn.lands.filter(x=>x.loops>0).length,Math.min(n,6));
+ }
+ ctx.progress.maxL=61;ctx.progress.stars=Object.fromEntries(Array.from({length:60},(_,i)=>[i+1,3]));
+ ctx.defense.raid.rec={5:{p:1,a:1,f:1}};
+ ctx.bond={mungchi:{p:100}};
+ const a=read(),owned=new Set(a.decor.owned.map(x=>x.id));
+ for(const x of DECOS.filter(x=>['base','star','sp','rec','gold'].includes(x.kind)))assert.ok(owned.has(x.id),x.id);
+ assert.ok(owned.has('mate_mungchi'));
+ assert.ok(a.joy.shops.every(x=>x.lv===3));assert.equal(a.joy.stage,3);
+ const scar=LIFE[0].id;ctx.defense.fort.scar=[scar];
+ assert.equal(read().joy.shops.find(x=>x.id===scar).lv,0);
+ ctx.defense.fort.scar=[];assert.equal(read().joy.shops.find(x=>x.id===scar).lv,3);
+ const buy={type:'buy-decor',id:'shop_bench',expectedCount:0};
+ ctx.defense.raid.done={};
+ assert.equal(reduceVillage(state,ctx,buy,port(w)).ok,false);
+ ctx.defense.raid.done={60:'direct'};
+ const bought=ok(reduceVillage(state,ctx,buy,port(w)));
+ assert.equal(bought.steps.filter(x=>x.owner==='M04').length,2);
+});
