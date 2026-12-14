@@ -72,7 +72,7 @@ try:
             missing[0]=True
             state=page.evaluate('''async()=>{
               const r=await navigator.serviceWorker.getRegistration('/squad/');
-              
+
               await r.update();
               const installing=r.installing;
               if(!installing)throw Error('No installing release worker');

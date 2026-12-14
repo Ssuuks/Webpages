@@ -85,7 +85,7 @@ with sync_playwright() as pw:
     page.evaluate('window.__squad.auto = true')
     for _ in range(200):
         advance(1000)
-        confirm = page.get_by_role('button', name='확인 · 눌러서 계속')
+        confirm = page.locator('#guideOk')
         if confirm.is_visible():
             confirm.tap()
         if page.evaluate('window.__squad.mode') == 'result':
@@ -99,7 +99,9 @@ with sync_playwright() as pw:
     if level==15:
         page.reload(wait_until='domcontentloaded')
         page.wait_for_function('id=>window.__squad?.app.game().app.sceneSession?.occurrenceId===id',arg=after)
-        assert page.locator('#scrTown').get_attribute('data-presettle') is not None
+        expect(page.locator('#storyVN .vn-panel')).to_be_visible()
+        state=page.evaluate("({maxL:window.__squad.data.maxL,cycle:window.__squad.data.cycle,history:window.__squad.app.game().scene.history.dawn1_1??null,locked:document.querySelector('#scrTown').hasAttribute('data-presettle')})")
+        assert state['locked'] and not (state['history'] or {}).get('read') and not (state['history'] or {}).get('skipped'),state
     tap('#storyVN [data-vn=skip]')
     page.wait_for_function('id=>window.__squad.app.game().app.sceneSession?.occurrenceId!==id',arg=after)
     if level==15:
