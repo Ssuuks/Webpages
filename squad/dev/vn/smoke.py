@@ -31,20 +31,16 @@ with sync_playwright() as p:
   solo_width=page.locator('.vn-center').bounding_box()['width']
   if w==390 and ARTIFACT_DIR:page.screenshot(path=str(Path(ARTIFACT_DIR)/'vn01.png'),full_page=True)
   page.get_by_role('button',name='다음',exact=True).tap()
-  check_image('.vn-right')
+  static=fault and not local_file
+  if static: check_image('img.vn-right')
+  else: expect(page.locator('canvas.vn-right')).to_be_visible()
   assert abs(solo_width-page.locator('.vn-left').bounding_box()['width'])<1
   assert page.locator('.vn-speaking').get_attribute('data-actor')=='fixture'
-  src=page.locator('.vn-right').get_attribute('src')
-  static=reduce or (fault and not local_file)
-  assert (src.startswith('data:image/'+'webp'+';') if local_file else src.endswith('newt-idle-preview-still.webp' if static else 'newt-idle-v01.webp'))
-  if not fault or local_file:
-   page.get_by_role('button',name='프레임 재생').tap()
+  assert page.locator('[data-vn=motion], #low').count()==0
+  if not static:
    canvas=page.locator('canvas.vn-right')
-   expect(canvas).to_be_visible()
    before=canvas.evaluate('c=>c.toDataURL()')
    page.wait_for_function('before=>{const c=document.querySelector("canvas.vn-right");return c&&c.toDataURL()!==before;}',arg=before,timeout=1600)
-   page.get_by_role('button',name='모션 끄기').tap()
-   expect(page.locator('img.vn-right')).to_be_visible()
   if w==390 and ARTIFACT_DIR:page.screenshot(path=str(Path(ARTIFACT_DIR)/'vn02.png'),full_page=True)
   page.go_back()
   page.locator('#resume').tap()
@@ -77,4 +73,4 @@ with sync_playwright() as p:
   expect(page.locator('#gallery .vn-left')).to_be_visible()
   expect(page.locator('#gallery .vn-right')).to_be_visible()
   context.close()
-  print(f"{w}x{h} PASS: actual N01 flow; {'static' if static else 'Animated WebP'}; zero persistent store calls; no overflow")
+  print(f"{w}x{h} PASS: actual N01 flow; {'static' if static else 'automatic frames'}; zero persistent store calls; no overflow")

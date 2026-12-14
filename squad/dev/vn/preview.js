@@ -39,8 +39,7 @@ function show(push=true){
   if(!read())return;
   if(push&&!withinPlayer()) history.pushState({vnPreview:true},'');
   menu.hidden=true;player.hidden=false;
-  ui=mountVN(player,{read,send:port.send,resolve:key=>assets.get(key),name,motionControl:true,onExit:()=>{if(withinPlayer())history.back();else close();},
-    lowMotion:()=>document.querySelector('#low').checked});
+  ui=mountVN(player,{read,send:port.send,resolve:key=>assets.get(key),name,respectReducedMotion:false,onExit:()=>{if(withinPlayer())history.back();else close();}});
   player.querySelector('button:not([hidden]):not(:disabled)')?.focus();
 }
 start.onclick=()=>{if(port.open())show();};

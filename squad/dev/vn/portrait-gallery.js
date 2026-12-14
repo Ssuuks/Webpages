@@ -18,7 +18,7 @@ export function installPortraitGallery(mountVN,assets){
       ...(sel.value==='preview.fixture.static'?{motion:'preview.fixture.motion'}:{})
     }));
     pane=mountVN(screen,{read:()=>({title:'원화 비교',cursor:0,length:1,replay:true,frame:{who:'narr',text:'인원 수를 바꿔도 각 캐릭터의 배율은 그대로예요. 정식 대사가 아닌 구도 테스트예요.',visual:{actors}}}),
-      resolve:key=>assets.get(key),name:id=>id,send:()=>({ok:false}),motionControl:true,
+      resolve:key=>assets.get(key),name:id=>id,send:()=>({ok:false}),respectReducedMotion:false,
       onExit:()=>{pane.destroy();area.hidden=true;menu.hidden=false;launch.focus();}});
   }
   left.onchange=right.onchange=paint;

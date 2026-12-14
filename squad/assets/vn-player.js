@@ -1,15 +1,15 @@
 // Shared VN presentation. The caller owns commands, persistence and asset visibility.
-export function mountVN(root, {read, send, resolve, name, onExit, lowMotion = () => false, motionControl = false}) {
+export function mountVN(root, {read, send, resolve, name, onExit, lowMotion = () => false, respectReducedMotion = true}) {
   root.classList.add('vn');
   root.innerHTML = `<div class="vn-stage" aria-hidden="true"></div>
     <section class="vn-panel" aria-label="이야기"><header><small class="vn-tag"></small><button type="button" data-vn="skip">건너뛰기</button></header>
     <strong class="vn-who"></strong><p class="vn-text" aria-live="polite"></p><div class="vn-options"></div>
-    <footer><p class="vn-status" role="status"></p><button type="button" data-vn="motion" hidden aria-pressed="false">모션 재생</button><button type="button" data-vn="exit">나가기</button><button type="button" data-vn="next">다음</button></footer></section>`;
+    <footer><p class="vn-status" role="status"></p><button type="button" data-vn="exit">나가기</button><button type="button" data-vn="next">다음</button></footer></section>`;
   const $ = s => root.querySelector(s);
-  const stage=$('.vn-stage'), options=$('.vn-options'), status=$('.vn-status'), next=$('[data-vn=next]'), skip=$('[data-vn=skip]'), motionButton=$('[data-vn=motion]');
+  const stage=$('.vn-stage'), options=$('.vn-options'), status=$('.vn-status'), next=$('[data-vn=next]'), skip=$('[data-vn=skip]');
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let pending=false, destroyed=false, visualKey=null, manualMotion=null, motionTimer=0;
-  const allowMotion=()=>!document.hidden&&(manualMotion==='sheet'||(manualMotion!=='off'&&!media.matches&&!lowMotion()));
+  let pending=false, destroyed=false, visualKey=null, motionTimer=0;
+  const allowMotion=()=>!document.hidden&&!lowMotion()&&(!respectReducedMotion||!media.matches);
   function stopMotion(){clearTimeout(motionTimer);motionTimer=0;}
   const safeName = id => id==='narr' ? '' : name(id) || '';
   function picture(className, key, motionKey) {
@@ -18,7 +18,8 @@ export function mountVN(root, {read, send, resolve, name, onExit, lowMotion = ()
     const img = document.createElement('img');
     img.alt=''; img.className=className; img.decoding='async';
     const rendition = motionKey && resolve(motionKey);
-    const motion = allowMotion() && (typeof rendition==='string' ? rendition : manualMotion!=='sheet' && rendition?.animated);
+    const motion = allowMotion() && (typeof rendition==='string' ? rendition : rendition?.animated);
+    const sheet = allowMotion() && rendition?.sheet;
     if(rendition?.scale) img.style.setProperty('--vn-zoom',rendition.scale);
     const startSheet=()=>{
       if(!allowMotion() || !rendition?.sheet)return;
@@ -26,12 +27,12 @@ export function mountVN(root, {read, send, resolve, name, onExit, lowMotion = ()
       atlas.onload=()=>{
         if(destroyed||!img.isConnected||!allowMotion())return;
         const {width:w,height:h,cols,count,ms}=rendition;
-        if(atlas.naturalWidth!==w*cols||atlas.naturalHeight!==h*Math.ceil(count/cols))return;
+        if(atlas.naturalWidth!==w*cols||atlas.naturalHeight!==h*Math.ceil(count/cols)){playNative();return;}
         const canvas=document.createElement('canvas');
         canvas.width=w;canvas.height=h;canvas.className=img.className;
         canvas.style.cssText=img.style.cssText;canvas.dataset.actor=img.dataset.actor;
         const ctx=canvas.getContext('2d');
-        if(!ctx)return;
+        if(!ctx){playNative();return;}
         img.replaceWith(canvas);
         let i=0;
         const draw=()=>{
@@ -43,19 +44,23 @@ export function mountVN(root, {read, send, resolve, name, onExit, lowMotion = ()
         };
         draw();
       };
+      atlas.onerror=playNative;
       atlas.src=rendition.sheet;
     };
-    if(!motion) startSheet();
+    function playNative(){
+      if(motion && img.isConnected && allowMotion()) img.src=motion;
+    }
     img.onerror=()=>{
-      if(motion && img.getAttribute('src')===motion){img.src=src;startSheet();return;}
+      if(motion && img.getAttribute('src')===motion){img.src=src;return;}
       img.remove();
     };
-    img.src=motion || src;
+    img.src=(sheet?src:motion) || src;
     stage.append(img);
+    if(sheet)startSheet();
     return img;
   }
   function renderVisual(frame) {
-    const v=frame?.visual, code=JSON.stringify([v,allowMotion(),manualMotion]);
+    const v=frame?.visual, code=JSON.stringify([v,allowMotion()]);
     if(code!==visualKey){
       stopMotion();
       stage.replaceChildren();
@@ -96,10 +101,6 @@ export function mountVN(root, {read, send, resolve, name, onExit, lowMotion = ()
     next.textContent=frame?'다음':'닫기';
     skip.hidden=!a || a.replay;
     skip.disabled=pending;
-    motionButton.hidden=!motionControl||!frame?.visual?.actors?.some(actor=>actor.motion);
-    motionButton.disabled=pending;
-    motionButton.setAttribute('aria-pressed',String(manualMotion==='sheet'));
-    motionButton.textContent=manualMotion==='sheet'?'모션 끄기':'프레임 재생';
     $('[data-vn=exit]').disabled=pending;
   }
   async function command(type, extra={}) {
@@ -124,8 +125,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, lowMotion = ()
     const b=e.target.closest('button');
     if(!b||b.disabled||pending)return;
     const a=read();
-    if(b.dataset.vn==='motion'){manualMotion=manualMotion==='sheet'?'off':'sheet';render();}
-    else if(b.dataset.vn==='exit') onExit();
+    if(b.dataset.vn==='exit') onExit();
     else if(b.dataset.vn==='skip') command('skip-scene');
     else if(b.dataset.vn==='next' && !next.hidden) command(a?.frame?'advance-scene':'complete-scene');
     else if(b.dataset.option) command('choose-scene',{option:b.dataset.option});
