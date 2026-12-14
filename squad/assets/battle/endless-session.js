@@ -1,7 +1,7 @@
 // BR transaction coordinator for G02. The mode policy supplies boss reward terms,
 // typed reward/choice commands and generated stages. No new card rules live here.
 import {createBattle,restoreBattle} from './runtime.js';
-import {bossDefinition} from './foes.js';
+import {bossDefinition,validateBossReference} from './foes.js';
 import {recordEndlessBoss,creditEndlessBoss} from './endless-ledger.js';
 
 // v1 ran without permanent combat resonance and edge fog. Its in-flight
@@ -31,8 +31,9 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
   if(cfg?.mode?.win!=='none'||cfg.mode.kind!=='endless'||!valid(mode)||
       (checkpoint&&!acceptsEndlessCheckpoint(checkpoint)))throw new TypeError('Invalid endless active run');
   const resultOnly=legacyEndlessTerminal(checkpoint);
-  if(mode.arena.extraPatterns!==undefined||mode.arena.kingPatterns!==undefined)bossDefinition(content,mode.arena.boss,mode.arena.extraPatterns,mode.arena.kingPatterns);
-  if(checkpoint?.battle?.clock?.phase==='arena')for(const k of ['extraPatterns','kingPatterns'])
+  if(mode.arena.extraPatterns!==undefined||mode.arena.kingPatterns!==undefined||mode.arena.patternUp!==undefined)bossDefinition(content,mode.arena.boss,mode.arena.extraPatterns,mode.arena.kingPatterns,mode.arena.patternUp);
+  validateBossReference(mode.arena);
+  if(checkpoint?.battle?.clock?.phase==='arena')for(const k of ['extraPatterns','kingPatterns','patternUp','escortHp','lossReference'])
     if(JSON.stringify(checkpoint.battle.foes.boss?.[k])!==JSON.stringify(mode.arena[k]))throw new TypeError('BR and G02 boss composition disagree');
   let pending=null, blocked=false, planned,revision=0;
   const offerToken=()=>mode.offer?JSON.stringify([mode.offer.id,mode.offerGeneration??0]):null;
