@@ -30,6 +30,21 @@ export function createSquad(def, x = 0, z = 0) {
     ledger: { lost: 0, gained: 0, healed: 0, byCause: {} } };
 }
 
+/** Percent-of-current-N environmental attrition. The authored raw fractional
+ * carry is separate from the shared post-reduction loss carry. No effect in
+ * protected lane bands; the ward lowers the rate while the specialist lives. */
+export function stepEdgeLoss(sq,spec) {
+  if(!spec||sq.wiped||Math.abs(sq.x)<=spec.outside||
+      spec.exclude.some(b=>sq.z>=b.z0&&sq.z<=b.z1))return 0;
+  const ward=sq.sp.some(s=>s.kind===spec.ward.kind&&s.lv>=spec.ward.lv);
+  const rate=spec.rates[spec.rates.length-1-Number(ward)];
+  if(!rate)return 0;
+  const raw=(sq.edgeLossCarry??0)+sq.n*rate*DT;
+  const n=Math.floor(raw+1e-9);
+  sq.edgeLossCarry=Math.max(0,raw-n);
+  return n;
+}
+
 /** R2 movement: input {dir:-1|0|1, tx?:number}. Forward speed `fwd` (0 in arena). Returns nothing; owns x/vx/z. */
 export function moveSquad(sq, input, fwd, vmul = 1) {
   let want = 0;
