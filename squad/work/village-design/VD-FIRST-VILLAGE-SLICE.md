@@ -5,6 +5,8 @@
 기존 VD-REMASTER-PLAN의 세계관/소유권 참고. 새 상태 원장, 마이그레이션, 구제품 동등성 게이트 없음.
 현재 작업은 화면 검토용 격리 prototype과 실행 설계이며 제품 기능 완료 선언 아님.
 
+> **2026-12-15 사용자 결정:** #405 VD04 지도를 제품 공간 기준으로 채택. 추가 컨셉 제작 없이 [VD04 제품 지도 PILOT](VD04-PRODUCT-PILOT.md)부터 진행. 기존 V3 대표 이미지 채택 단계는 이 결정으로 충족, 실제 원본 레이어/좌표 유지. 제품 기본 렌더 교체와 시나리오 연결은 검수 이후.
+
 ## 현재 코드에서 직접 확인
 - main.js goTitle()은 무조건 scrTown; resultToTown()은 recallDue 기준, P01 정착 개방 가드 없음. resUpg도 직접 open. renderTitle → townView.render(data,townFlags()).
 - store.js CYCLE_LEVELS=60; SCENARIO/BR4-CONTENT-PROGRESSION의 C1 115 및 P01 L15는 콘텐츠 목표. 전체 캠페인 전환은 공통 진행 담당과 조율; VD에 별도 레벨 테이블 금지.
