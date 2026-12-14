@@ -18,8 +18,8 @@
 - W01 인간형: Drive 승인 PNG 한 장만 입력. 마스크 지정은 지원되지 않아 전체 재렌더링 방식으로 진행했다. 사용자의 단계별 지시에 따라 안전모를 허리 손에 쥔 v02를 채택했다. 전신·표정·자세·배경은 대체로 유지됐으나 의상 주름과 주변 세부의 픽셀 보존은 완전하지 않다.
 - W03 대왕: 사용자가 제공한 비교판에서 대왕 영역만 분리해 입력했다. 한 번에 한 이미지·한 개체만 생성했고 제목·라벨·일반 보스·세부 패널은 생성 입력에서 제외했다. 안전모를 별도 소품으로 얹는 안에서 출발했으나 사용자의 피드백에 따라 안전모 외피·챙·주황 띠를 상체 전체 구조로 통합했다. 마지막 수정에서 안전모 위 보석을 제거하고 보라색 침식을 국소 보강했다.
 - 종합시안 방지는 성공했다. 마스크 편집 부재로 전신의 정확한 픽셀 고정은 불가능했고, 반복 편집에서 일부 실루엣·부품 세부가 재생성될 수 있음을 확인했다.
-- 인간형 PNG 원본: Drive [hareuruk-human-v02.png](https://drive.google.com/file/d/1AlJqH8uUvAhbhXJr6HAHleqQ4Jq0oah_/view), 1024×1536, SHA-256 `87adc608405e563de9016cbdf3ea992edacd155132ceffedd15c2027e6d41dab`.
-- 대왕 PNG 원본: Drive [hareuruk-boss-king-v01.png](https://drive.google.com/file/d/1rzNKUV9gMuBF1TCmfKyTLrS_8I1nFLjo/view), 1283×1226, SHA-256 `0b2095f89f9c684f04258d72e95d8b4cd5d68ad0c9403590e3d381edf360d295`. Drive에서 재다운로드해 동일 SHA를 확인했다.
+- 인간형 PNG 원본: Drive [hareuruk-human-v02.png](https://drive.google.com/file/d/1BYtgOFmJohbiW1Psl_D82IQs7kHHiZRL/view), 1024×1536, SHA-256 `87adc608405e563de9016cbdf3ea992edacd155132ceffedd15c2027e6d41dab`.
+- 대왕 PNG 원본: Drive [hareuruk-boss-king-v01.png](https://drive.google.com/file/d/1uQ2OAt2PCmONLIAlXVRvL9XETBoMYcrP/view), 1283×1226, SHA-256 `0b2095f89f9c684f04258d72e95d8b4cd5d68ad0c9403590e3d381edf360d295`. Drive에서 재다운로드해 동일 SHA를 확인했다.
 - GitHub WebP q90: `hareuruk-boss-king-v01.webp`, 373482 bytes, SHA-256 `d6edd5f030491a1a7e1591ee075d8a6ff7cc92f19b51d01858789e17f78b232e`, Git blob SHA `c73e2484dabd245397a221818ee82905e3da569e`.
 - 재사용 제안: 입력 전에 단일 보스 원화만 분리하고, 생성 지시도 외형 변경에 필요한 내용으로 제한한다. 프롬프트는 대상 개체·변경 부위·유지 조건·금지사항을 짧게 고정하고 각 결과를 직접 확인한다. 마스크가 없는 현재 편집 방식은 컨셉 재구성 후보에 한정하며, 픽셀 단위 보존이 필요한 수정의 근거로 사용하지 않는다.
 
