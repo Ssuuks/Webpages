@@ -5034,6 +5034,276 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "tab.selected",
+      "path": "navigation/tab-selected-v01.png",
+      "category": "navigation",
+      "usage": "선택 탭",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-08/sources/tab-rows-v01.png",
+        "version": "v01",
+        "sha256": "54553794351a729230a483a03a8223f3ce7ce8ae5f9d92366b139e77fa372580",
+        "crop": [
+          76,
+          119,
+          742,
+          142
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 742,
+      "height": 142,
+      "aspectRatio": 5.225352112676056,
+      "sha256": "81d2ec50122bce09939c40dc4c5947ea241b8c9092bdc3af6492c57bc5fd9d28",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16702,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        54
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        208,
+        48,
+        326,
+        45
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "tab.normal",
+      "path": "navigation/tab-normal-v01.png",
+      "category": "navigation",
+      "usage": "일반 탭",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-08/sources/tab-rows-v01.png",
+        "version": "v01",
+        "sha256": "54553794351a729230a483a03a8223f3ce7ce8ae5f9d92366b139e77fa372580",
+        "crop": [
+          954,
+          119,
+          741,
+          142
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 741,
+      "height": 142,
+      "aspectRatio": 5.21830985915493,
+      "sha256": "d544d7ecf352d8ce52f3cef49bb35e0360a81fdfeaccfd123db1f876d9d03554",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16464,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        54
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        207,
+        48,
+        326,
+        45
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "tab.disabled",
+      "path": "navigation/tab-disabled-v01.png",
+      "category": "navigation",
+      "usage": "비활성 탭",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-08/sources/tab-rows-v01.png",
+        "version": "v01",
+        "sha256": "54553794351a729230a483a03a8223f3ce7ce8ae5f9d92366b139e77fa372580",
+        "crop": [
+          77,
+          384,
+          741,
+          142
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 741,
+      "height": 142,
+      "aspectRatio": 5.21830985915493,
+      "sha256": "41b3c2a4e375bdfdf88ef27dec571ba4687cb5abc71ffa38b76fd08c7c696e68",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16307,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        54
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        207,
+        48,
+        326,
+        45
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "row.selected",
+      "path": "panels/row-selected-v01.png",
+      "category": "panels",
+      "usage": "선택 목록 행",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-08/sources/tab-rows-v01.png",
+        "version": "v01",
+        "sha256": "54553794351a729230a483a03a8223f3ce7ce8ae5f9d92366b139e77fa372580",
+        "crop": [
+          912,
+          383,
+          803,
+          147
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 803,
+      "height": 147,
+      "aspectRatio": 5.462585034013605,
+      "sha256": "73526451602d6a12cdc5244506ce6fa41b1861a472399a4297274117d686c661",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 6334,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        51
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        225,
+        50,
+        353,
+        47
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "row.normal",
+      "path": "panels/row-normal-v01.png",
+      "category": "panels",
+      "usage": "일반 목록 행",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-08/sources/tab-rows-v01.png",
+        "version": "v01",
+        "sha256": "54553794351a729230a483a03a8223f3ce7ce8ae5f9d92366b139e77fa372580",
+        "crop": [
+          54,
+          634,
+          795,
+          146
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 795,
+      "height": 146,
+      "aspectRatio": 5.445205479452055,
+      "sha256": "006cc8ada6239f881b0480e62fdea3849c95c09ec5f744331f7b449d62e208ea",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 6175,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        51
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        223,
+        50,
+        350,
+        47
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "row.locked",
+      "path": "panels/row-locked-v01.png",
+      "category": "panels",
+      "usage": "잠긴 목록 행",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-08/sources/tab-rows-v01.png",
+        "version": "v01",
+        "sha256": "54553794351a729230a483a03a8223f3ce7ce8ae5f9d92366b139e77fa372580",
+        "crop": [
+          919,
+          633,
+          801,
+          147
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 801,
+      "height": 147,
+      "aspectRatio": 5.448979591836735,
+      "sha256": "e5d330247748e44ea5e893af164f419c8fac3ef13a92c661a3826c874d47fdf1",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 6325,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        51
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        224,
+        50,
+        352,
+        47
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ],
   "aliases": {
