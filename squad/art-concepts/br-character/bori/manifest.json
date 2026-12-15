@@ -239,28 +239,87 @@
       "normal": {
         "assetKey": "fullbody.bori.vn.normal",
         "status": "REUSE_SOURCE",
-        "sourcePath": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png"
+        "sourcePath": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+        "path": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+        "sha256": "78e6567f19eec8d9f6635069a24b986912e8674fc2d8e6ff5170facb9e5ba5ca",
+        "gitBlobSha": "94c3e8d9d6a87b8ba611fad02176e91bd344c1ea",
+        "bytes": 985196,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "ADOPTED_CLEAN",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "adopted-clean"
       },
       "happy": {
         "assetKey": "fullbody.bori.vn.happy",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/bori/bori-vn-happy-v01.webp",
+        "sha256": "a255ed2a8240858011493c7552bec019090564ae4d6ea98e8dae0c9b7d0e9478",
+        "gitBlobSha": "136b5f03960d93d144aacdb8643cb9221030c45f",
+        "bytes": 663408,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "sad": {
         "assetKey": "fullbody.bori.vn.sad",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/bori/bori-vn-sad-v01.webp",
+        "sha256": "37d87722ac6778b8c09fec1403b2cc02aa1071fc6324dcd48aa195e8816e0e7a",
+        "gitBlobSha": "e68606b7511e733927291bd42bad863f1112002b",
+        "bytes": 661902,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "serious": {
         "assetKey": "fullbody.bori.vn.serious",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/bori/bori-vn-serious-v01.webp",
+        "sha256": "2aaf54ab7d0851fbd8b8f69c732b28dac33ee4d5f855408d9deccf20102cabea",
+        "gitBlobSha": "c6b698d9db2a8e76f4cdc70ed41a9434bc8f73c9",
+        "bytes": 662324,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "signature": {
         "assetKey": "fullbody.bori.vn.signature",
-        "status": "REQUESTED",
+        "status": "READY",
         "design": "눈을 빛내는 연구광 미소",
-        "trigger": "새 연구 대상·발견에 흥분할 때"
+        "trigger": "새 연구 대상·발견에 흥분할 때",
+        "path": "squad/art-concepts/br-character/bori/bori-vn-signature-v01.webp",
+        "sha256": "b70dba491515b4f3cea5fbbbd8bd1ef221b1127e538837d0617833f645e4f74d",
+        "gitBlobSha": "b5bd5bb1633f18bce131c5fea3c42f5a03e1de48",
+        "bytes": 665900,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       }
     },
-    "productApplied": false,
-    "notes": "normal은 기존 Clean 재사용. 신규 파일/검수/납품 binding 확보 전 REQUESTED; 신규 파일 없음. 기존 제품 normal 유지."
+    "productApplied": true,
+    "notes": "원본 Clean 기반 얼굴 편집 및 자체 시각·치수·알파 검수. 실제 파일만 납품 연결. 사용자 개별 승인 전."
   }
 }
