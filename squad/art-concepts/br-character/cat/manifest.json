@@ -205,28 +205,87 @@
       "normal": {
         "assetKey": "fullbody.cat.vn.normal",
         "status": "REUSE_SOURCE",
-        "sourcePath": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png"
+        "sourcePath": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+        "path": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+        "sha256": "3756277986852f92f61ca6cfc0c6a3ed17c3f903735eb40d04a2851de1da82cb",
+        "gitBlobSha": "9e4ee3743ad664f280b532505678af64c5f98f53",
+        "bytes": 645407,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "ADOPTED_CLEAN",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "adopted-clean"
       },
       "happy": {
         "assetKey": "fullbody.cat.vn.happy",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/cat/cat-vn-happy-v01.webp",
+        "sha256": "9c87f5205054f593ed2fe7712229320544c1382736f22fafe4349b692bf97f27",
+        "gitBlobSha": "86ceb0e797e3ec768a0094d05f8dcff39417b474",
+        "bytes": 406150,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "sad": {
         "assetKey": "fullbody.cat.vn.sad",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/cat/cat-vn-sad-v01.webp",
+        "sha256": "e0438ac25c0be26d2e3abd019378d4929bf7f5f5d9933afdf953d12a6f356680",
+        "gitBlobSha": "5366b32391283204f95b7fe8898584b2ba82700d",
+        "bytes": 404276,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "serious": {
         "assetKey": "fullbody.cat.vn.serious",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/cat/cat-vn-serious-v01.webp",
+        "sha256": "765039d27eb603ff9b4734a68d316a2a4d20961134d1d2d34393cc4c38f18873",
+        "gitBlobSha": "24dd089e6d55b6ab42ede5f2cbfbb7205c163dde",
+        "bytes": 405982,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "signature": {
         "assetKey": "fullbody.cat.vn.signature",
-        "status": "REQUESTED",
+        "status": "READY",
         "design": "지적이고 자신만만한 미소",
-        "trigger": "계획·예측 적중에 자부심을 드러낼 때"
+        "trigger": "계획·예측 적중에 자부심을 드러낼 때",
+        "path": "squad/art-concepts/br-character/cat/cat-vn-signature-v01.webp",
+        "sha256": "269a53d7ebd0d6f6230bc2cf90836d7a1a1521a1c1c45a1f266373acb651d4b0",
+        "gitBlobSha": "1af512ac57528d215575df40d6293d8e14584262",
+        "bytes": 404450,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       }
     },
-    "productApplied": false,
-    "notes": "normal은 기존 Clean 재사용. 신규 파일/검수/납품 binding 확보 전 REQUESTED; 신규 파일 없음. 기존 제품 normal 유지."
+    "productApplied": true,
+    "notes": "원본 Clean 기반 얼굴 편집 및 자체 시각·치수·알파 검수. 실제 파일만 납품 연결. 사용자 개별 승인 전."
   }
 }

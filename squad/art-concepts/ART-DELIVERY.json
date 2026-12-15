@@ -4120,7 +4120,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 normal: 평상시·설명·애매한 감정·놀람/당황; 캐릭터 고유 기본 얼굴. 채택 Clean 재사용; 신규 생성 금지. 기존 제품 경로 유지. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4137,7 +4137,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 happy: 일반 기쁨·감사·안도·친밀감. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4154,7 +4154,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 sad: 슬픔·걱정·미안함·실망. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4171,7 +4171,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 serious: 결의·분노·경계·긴장. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4188,7 +4188,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 signature: 개성 미소; 명시된 인물별 트리거와 웃음 의도가 모두 확인될 때만. 지적이고 자신만만한 미소; 자신의 계획·예측이 적중해 자부심을 드러낼 때. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -11672,6 +11672,291 @@
         ],
         "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       }
+    },
+    {
+      "assetId": "fullbody.cat.vn.signature.269a53d7ebd0",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/cat/manifest.json",
+        "recordId": "vnExpressions.slots.signature",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/cat/cat-vn-signature-v01.webp",
+        "mime": "image/webp",
+        "bytes": 404450,
+        "sha256": "269a53d7ebd0d6f6230bc2cf90836d7a1a1521a1c1c45a1f266373acb651d4b0",
+        "gitBlobSha": "1af512ac57528d215575df40d6293d8e14584262",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "cat",
+        "actorId": "cat",
+        "variant": "vn-expression",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/cat/cat-vn-signature-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.cat.vn.serious.765039d27eb6",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/cat/manifest.json",
+        "recordId": "vnExpressions.slots.serious",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/cat/cat-vn-serious-v01.webp",
+        "mime": "image/webp",
+        "bytes": 405982,
+        "sha256": "765039d27eb603ff9b4734a68d316a2a4d20961134d1d2d34393cc4c38f18873",
+        "gitBlobSha": "24dd089e6d55b6ab42ede5f2cbfbb7205c163dde",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "cat",
+        "actorId": "cat",
+        "variant": "vn-expression",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/cat/cat-vn-serious-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.cat.vn.sad.e0438ac25c0b",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/cat/manifest.json",
+        "recordId": "vnExpressions.slots.sad",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/cat/cat-vn-sad-v01.webp",
+        "mime": "image/webp",
+        "bytes": 404276,
+        "sha256": "e0438ac25c0be26d2e3abd019378d4929bf7f5f5d9933afdf953d12a6f356680",
+        "gitBlobSha": "5366b32391283204f95b7fe8898584b2ba82700d",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "cat",
+        "actorId": "cat",
+        "variant": "vn-expression",
+        "expression": "sad",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/cat/cat-vn-sad-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.cat.vn.happy.9c87f5205054",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/cat/manifest.json",
+        "recordId": "vnExpressions.slots.happy",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/cat/cat-vn-happy-v01.webp",
+        "mime": "image/webp",
+        "bytes": 406150,
+        "sha256": "9c87f5205054f593ed2fe7712229320544c1382736f22fafe4349b692bf97f27",
+        "gitBlobSha": "86ceb0e797e3ec768a0094d05f8dcff39417b474",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "cat",
+        "actorId": "cat",
+        "variant": "vn-expression",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/cat/cat-vn-happy-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.cat.vn.normal.375627798685",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/cat/manifest.json",
+        "recordId": "vnExpressions.slots.normal",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+        "mime": "image/png",
+        "bytes": 645407,
+        "sha256": "3756277986852f92f61ca6cfc0c6a3ed17c3f903735eb40d04a2851de1da82cb",
+        "gitBlobSha": "9e4ee3743ad664f280b532505678af64c5f98f53",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "cat",
+        "actorId": "cat",
+        "variant": "vn-expression",
+        "expression": "normal",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
     }
   ],
   "bindings": [
@@ -12877,6 +13162,46 @@
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:penguin",
       "assetId": "fullbody.penguin.vn.normal.425625c2b62d",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.signature",
+      "assetKey": "fullbody.cat.vn.signature",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:cat",
+      "assetId": "fullbody.cat.vn.signature.269a53d7ebd0",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.serious",
+      "assetKey": "fullbody.cat.vn.serious",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:cat",
+      "assetId": "fullbody.cat.vn.serious.765039d27eb6",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.sad",
+      "assetKey": "fullbody.cat.vn.sad",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:cat",
+      "assetId": "fullbody.cat.vn.sad.e0438ac25c0b",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.happy",
+      "assetKey": "fullbody.cat.vn.happy",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:cat",
+      "assetId": "fullbody.cat.vn.happy.9c87f5205054",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.normal",
+      "assetKey": "fullbody.cat.vn.normal",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:cat",
+      "assetId": "fullbody.cat.vn.normal.375627798685",
       "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
     }
   ]
