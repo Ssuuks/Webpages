@@ -11,8 +11,8 @@ import { SHEETS, PAL, OUT } from '../../assets/pix/art.js';
 import { frameRaster, rgb } from '../../assets/pix/raster.js';
 import { createAtlas, hdSheetSource } from '../../assets/pix/atlas.js';
 import { createHDSource } from '../../assets/pix/hd.js';
-import { HD_SHEETS } from '../../assets/pix/hd-sheets.js';
-import { decodePNG, intake, build, propose, HD_SCALE } from '../../tools/battle-hd.mjs';
+import { HD_SHEETS, HD_ENV } from '../../assets/pix/hd-sheets.js';
+import { decodePNG, encodePNG, intake, build, propose, deriveSheet, HD_SCALE } from '../../tools/battle-hd.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');   // squad/
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel));
@@ -51,10 +51,21 @@ test('HD02 레지스트리: 납품 SSOT의 승인 binding에서 다시 만들면
   assert.deepEqual(errors, [], '검수 제외 없음');
   assert.equal(read('assets/pix/hd-sheets.js').toString('utf8'), js, 'node squad/tools/battle-hd.mjs로 다시 만들 것');
   assert.ok(entries.length >= 1 && HD_SHEETS.soldier, '대표 어셋(1인 소총병)이 연결돼 있다');
-  for (const c of copies) {
-    const a = fs.readFileSync(path.join(ROOT, '..', c.from)), b = fs.readFileSync(path.join(ROOT, '..', c.to));
-    assert.ok(a.equals(b), `${c.to}는 납품 원본과 같은 바이트`);
+  for (const c of copies) assert.ok(c.buf.equals(fs.readFileSync(path.join(ROOT, '..', c.to))), `${c.to}는 다시 만든 것과 같은 바이트`);
+  for (const [sheet, e] of Object.entries(HD_SHEETS)) {
+    const img = px(e.src.replace('./', ''));
+    assert.deepEqual([img.w, img.h], [e.w, e.h], sheet);
+    assert.ok(e.s === 1 || e.s === 2, sheet);
   }
+  // 지역 판(P02~P06): 다섯 지역 모두 원경·중경·도로, 크기는 땅이 읽는 크기
+  assert.deepEqual(Object.keys(HD_ENV).sort(), ['city', 'forest', 'lava', 'park', 'snow']);
+  for (const [k, e] of Object.entries(HD_ENV)) for (const [l, w, h] of [['far', 96, 64], ['mid', 96, 32], ['road', 64, 64]]) {
+    const img = px(e[l].src.replace('./', ''));
+    assert.deepEqual([e[l].w, e[l].h, img.w, img.h], [w, h, w, h], k + ' ' + l);
+  }
+  // #422가 인수한 AP-BT 범주가 모두 연결돼 있다(병력·특수병·영웅·일반 적·정예·보스·필드·시설·길가 소품)
+  for (const n of ['sq10', 'sq100', 'sq1000', 'medic', 'sniper', 'rocket', 'flame', 'hero_mungchi', 'hero_puppy', 'grunt', 'runner', 'brute', 'spit',
+    'bt_foe_shield', 'bt_foe_thief', 'boss', 'boss_park', 'bt_field_wall', 'bt_field_cage', 'boulder', 'landmine', 'bt_fac_mortar', 'bt_env_snow_0', 'bt_env_park_2']) assert.ok(HD_SHEETS[n], n);
   // 승인 binding만: 레지스트리의 시트마다 납품 행이 APPROVED_ASSET로 묶여 있다
   const d = JSON.parse(read('art-concepts/ART-DELIVERY.json'));
   for (const [sheet, e] of Object.entries(HD_SHEETS)) {
@@ -68,10 +79,12 @@ test('HD02 레지스트리: 납품 SSOT의 승인 binding에서 다시 만들면
 });
 
 test('HD02 검수: 프레임 수·rect 크기(2×기존 칸)·그림 밖·빈 프레임·반투명·없는 clip 프레임은 그 어셋만 뺀다(던지지 않는다)', () => {
-  const img = px('assets/battle-art/hd/battle.ally.soldier.default.png');
+  // 프레임 계약(rect·anchor)까지 납품된 원본(A20 2× 소총병 3×2 칸)
+  const img = px('art-concepts/remaster/v13/allies/soldier/soldier-density2x-test-v01.png');
   const geo = SHEETS.soldier.frames.map((f) => { const R = frameRaster(f, PAL[SHEETS.soldier.pal] || SHEETS.soldier.pal); return [R.w, R.h]; });
-  const good = { frames: HD_SHEETS.soldier.frames.map((f, i) => ({ id: 'f' + i, rect: f.slice(0, 4), anchor: [f[4] / f[2], f[5] / f[3]], durationMs: 100 })), clips: [{ id: 'walk', sequence: ['f0', 'f1'], loop: true }] };
-  assert.deepEqual(intake('soldier', geo, img, good).frames, HD_SHEETS.soldier.frames);
+  const A20 = [[0, 0, 28, 28, 14, 28], [28, 0, 28, 28, 14, 28], [56, 0, 28, 28, 14, 28], [0, 28, 28, 28, 14, 28], [28, 28, 28, 28, 14, 28], [56, 28, 28, 28, 14, 28]];
+  const good = { frames: A20.map((f, i) => ({ id: 'f' + i, rect: f.slice(0, 4), anchor: [f[4] / f[2], f[5] / f[3]], durationMs: 100 })), clips: [{ id: 'walk', sequence: ['f0', 'f1'], loop: true }] };
+  assert.deepEqual(intake('soldier', geo, img, good).frames, A20);
   const bad = (mut) => { const a = structuredClone(good); mut(a); return intake('soldier', geo, img, a).error; };
   assert.match(bad((a) => a.frames.pop()), /프레임 5개/);
   assert.match(bad((a) => { a.frames[0].rect = [0, 0, 26, 26]; }), /≠ 2×기존 칸 14×14/);
@@ -84,6 +97,25 @@ test('HD02 검수: 프레임 수·rect 크기(2×기존 칸)·그림 밖·빈 �
   holes.data[(3 * img.w + 30) * 4 + 3] = 90;
   assert.match(intake('soldier', geo, { ...holes }, good).error, /f[01]: (빈 프레임|반투명 픽셀 1개)/);
   assert.match(intake('nope', null, img, good).error, /시트가 아니다/);
+});
+
+test('HD03 자동 가공: 원본 그림만 납품(가로 같은 칸 = 시트 프레임 수)이면 계약 칸(2×기존 칸)에 맞춰 아래 가운데에 붙이고, 1배 원본은 s = 1', () => {
+  const strip = (k, w, h, draw) => { const o = { w: w * k, h, data: new Uint8Array(w * k * h * 4) }; for (let f = 0; f < k; f++) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (draw(x, y, f)) o.data.set([200, 100, 50, 255], ((y * o.w) + f * w + x) * 4); return o; };
+  // 2× 원본(14×14 칸 → 28×28): 그림 20×24가 그대로(배율 1) 칸 아래 가운데에
+  const geo = [[12, 12], [12, 12]];
+  const a = deriveSheet(strip(2, 30, 30, (x, y) => x >= 5 && x < 25 && y >= 3 && y < 27), geo);
+  assert.equal(a.s, 2); assert.deepEqual(a.frames, [[0, 0, 28, 28, 14, 28], [28, 0, 28, 28, 14, 28]]);
+  const at = (d, x, y) => d.img.data[(y * d.img.w + x) * 4 + 3];
+  assert.equal(at(a, 4, 27), 255); assert.equal(at(a, 23, 27), 255); assert.equal(at(a, 3, 27), 0); assert.equal(at(a, 4, 3), 0); assert.equal(at(a, 4, 4), 255);
+  // 1배 원본(보스처럼 그림이 계약 칸의 절반 이하): s = 1, 키우지 않는다
+  const b = deriveSheet(strip(2, 14, 14, (x, y) => y > 1), geo);
+  assert.equal(b.s, 1); assert.deepEqual(b.frames, [[0, 0, 14, 14, 7, 14], [14, 0, 14, 14, 7, 14]]);
+  // 넘치면 줄인다(가까운 픽셀) · 반투명은 0/255로
+  const c = deriveSheet(strip(2, 30, 32, (x, y) => y > 0), geo);
+  assert.equal(c.s, 2); assert.ok(c.img.data.every((v, i) => i % 4 !== 3 || v === 0 || v === 255));
+  assert.match(deriveSheet(strip(1, 31, 10, () => true), geo).error, /나눌 수 없다/);
+  // PNG 쓰기 → 읽기 같은 픽셀
+  assert.deepEqual(decodePNG(encodePNG(a.img)).data, a.img.data);
 });
 
 test('HD01 소비: 1인 소총병 — HD 칸은 납품 원본 픽셀 그대로(줄였다 키우지 않는다), 원본 rect 28×28 → 논리 14×14, 고화질·저화질 같은 접지점', async () => {
@@ -201,8 +233,8 @@ test('HD01 대체: 원본 없음·프레임 수/크기 불일치는 그 시트�
     // 불러오기 실패·크기 다름: null로 기억, 두 번 요청하지 않는다
     let calls = 0;
     const hs = createHDSource(HD_SHEETS, { loadImage: () => { calls++; return Promise.reject(new Error('404')); } });
-    assert.deepEqual(await hs.load(hs.boot()), []);
-    assert.deepEqual(await hs.load(hs.boot()), []);
+    assert.deepEqual(await hs.load(['soldier']), []);
+    assert.deepEqual(await hs.load(['soldier']), []);
     assert.equal(calls, 1); assert.equal(hs.get('soldier'), null); assert.deepEqual(hs.failed, ['soldier']);
     const wrong = createHDSource(HD_SHEETS, { loadImage: () => Promise.resolve({ w: 10, h: 10, data: new Uint8Array(400) }) });
     await wrong.load(['soldier']);
@@ -214,7 +246,7 @@ test('HD01 대체: 원본 없음·프레임 수/크기 불일치는 그 시트�
     const late = createAtlas({ hd: ok });
     await new Promise((res) => late.bakeIdle(['soldier', 'grunt'], res));
     assert.equal(late.sealed, true); assert.equal(late.isHD('soldier'), false);
-    assert.deepEqual(await ok.load(ok.boot()), ['soldier']);
+    assert.deepEqual(await ok.load(['soldier']), ['soldier']);
     await new Promise((res) => late.refresh(ok.loaded, res));
     assert.equal(late.isHD('soldier'), true); assert.equal(late.isHD('grunt'), false);
     assert.equal(late.lateBakes, 0, '그리는 중 굽기 0');

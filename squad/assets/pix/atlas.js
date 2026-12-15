@@ -538,7 +538,7 @@ function alignHD(C, ax, ay, s) {
 export function hdSheetSource(name, src, sh = SHEETS[name]) {
   if (!src || !sh || !src.px || !src.frames) return null;
   const s = src.s | 0, pal = resolvePal(sh.pal);
-  if (s < 2 || src.frames.length !== sh.frames.length) return null;
+  if (s < 1 || src.frames.length !== sh.frames.length) return null;   // s = 1: 원본이 1배 도트(보스 등) — 저화질에서도 그 칸을 쓴다
   for (let i = 0; i < sh.frames.length; i++) {
     const f = src.frames[i], base = frameRaster(sh.frames[i], pal);
     if (!f || f.length < 6) return null;
@@ -783,6 +783,16 @@ export function createAtlas(opt = {}) {
     if (h && hdOn && density >= h.s) ctx.drawImage(h.img, h.sx, h.sy, h.w, h.h, x + r.ax - h.ax / h.s, y + r.ay - h.ay / h.s, h.w / h.s, h.h / h.s);
     else ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h, x, y, r.w, r.h);
   }
+  /* 상자 맞춤(BT-HD03 필드·시설): HD 원본으로 구운 시트만 그림(외곽선 안쪽 칸)을 목적지 상자에 늘려 그린다 → 그렸으면 true.
+     HD가 아닌 시트(원본 없음·개발용 끄개)는 그리지 않는다 — 부르는 쪽이 예전 그림을 그린다 */
+  function fill(ctx, name, frame, dx, dy, dw, dh) {
+    const sh = sheets.get(name);
+    if (!sh || !sh.hd) return false;
+    const r = get(name, frame, 0), h = r.hd;
+    if (h && hdOn && density >= h.s) ctx.drawImage(h.img, h.sx + 1, h.sy + 1, h.w - 2, h.h - 2, dx, dy, dw, dh);   // 굽기에서 둘러 준 외곽선 1px은 뺀다(원본 칸 그대로)
+    else ctx.drawImage(r.img, r.sx + 1, r.sy + 1, r.w - 2, r.h - 2, dx, dy, dw, dh);
+    return true;
+  }
   /* 임의의 작은 래스터(글꼴 글자·아이콘)를 작은 페이지에 한 번 굽고 기억 */
   function rasterRec(key, make, defer = false) {
     let r = custom.get(key);
@@ -838,6 +848,7 @@ export function createAtlas(opt = {}) {
   return {
     get, draw, blit, sheet, has: (n) => sheets.has(n), bake: sheet, bakeIdle, rasterRec, icon, flush, pages, evict, refresh,
     isHD: (n) => !!(sheets.get(n) && sheets.get(n).hd),
+    fill,
     setDensity(d) { density = d > 0 ? d : 1; }, get density() { return density; },
     /* 개발용 비교 끄개: 끄면 HD가 있는 시트를 예전 도트로, 켜면 다시 HD로 쉬는 틈에 굽는다(구운 시트만). 제품은 늘 켬 */
     setHD(on, onDone) {

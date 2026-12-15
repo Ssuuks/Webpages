@@ -912,6 +912,26 @@ Object.assign(SHEETS, BOSS_SHEETS, BOSS_LOOKS);
 for (const [bid, sheet] of Object.entries(BOSS_SKIN)) if (sheet !== 'boss') (SKIN[bid] || (SKIN[bid] = {})).boss = sheet;
 /* 사막(기본) 밖의 지역에서만 쓰는 시트(좀비 옷·보스·길가 소품) — 부팅 때 굽지 않는다(보스 하나 ≈ 0.75M px, 여섯을 다 구우면 페이지 다섯 장).
    renderer.prepBiome(bid)가 그 지역에 가기 전에 쉬는 틈에 굽고, 그리는 쪽은 아직 없으면 기본 시트로 그린다 */
+/* AP-BT 전투 도트 슬롯(BT-HD03) — 그림 칸만 만든다(전투 정체·행동·판정은 그대로). 그림은 assets/pix/hd-sheets.js의 HD 원본으로 굽고,
+   원본이 없으면 정예는 졸개 그림, 빈 칸(필드·시설)은 그리지 않고 예전 그림을 쓴다(render.js). */
+const btBlank = (w, h) => ({ pal: { x: '#2B1D2E' }, frames: [Array.from({ length: h }, (_, y) => (y === h - 1 ? 'x' : '.').repeat(w))] });   // 칸 크기만(바닥 그림자 한 줄)
+for (const kind of ['shield', 'ice', 'healer', 'officer', 'cannon', 'bomb', 'cart', 'toxic', 'split', 'mycelium', 'firez', 'mole', 'thief']) {
+  SHEETS['bt_foe_' + kind] = { ...SHEETS.grunt, alts: {}, flash: true };
+}
+// 벽·문·셔터·철창·상자·보상 상자: 기존 투영 면에 맞춰 그린다(논리 칸 = 원본 칸의 절반, 외곽선 전)
+for (const [key, w, h] of [['wall', 18, 12], ['door', 18, 13], ['shutter', 18, 13], ['cage', 14, 15], ['crate', 13, 11], ['reward_crate', 13, 11]]) SHEETS['bt_field_' + key] = btBlank(w, h);
+// 방어 시설 1단계(논리 32×32)
+for (const id of ['barricade', 'tower', 'lamp', 'bell', 'magazine', 'infirmary', 'mg_tower', 'mortar']) SHEETS['bt_fac_' + id] = btBlank(30, 30);
+// 지역 길가 소품(P02~P06): 앞 세 칸을 AP-BT 소품으로
+for (const region of ['snow', 'city', 'forest', 'lava', 'park']) {
+  for (let i = 0; i < 3; i++) {
+    const name = 'bt_env_' + region + '_' + i;
+    SHEETS[name] = i === 0 ? btBlank(38, 12) : btBlank(22, 24);
+    WORLD_H[name] = i === 0 ? 0.65 : i === 1 ? 2.1 : 1.35;
+  }
+  BIOME[region].props = [0, 1, 2].map((i) => 'bt_env_' + region + '_' + i).concat(BIOME[region].props.slice(3));
+}
+
 const DESERT_SHEETS = biomeSheets('desert');
 export const BIOME_ONLY = new Set(Object.keys(BIOME).filter((b) => b !== 'desert').flatMap((b) => biomeSheets(b)).filter((n) => !DESERT_SHEETS.includes(n)));
 /* 지역 시트 → 그 지역(아틀라스 묶음 — 오래 안 간 지역을 비울 때 그 지역 그림만 빠지게, createBiomeCache). 시트 하나는 한 지역에만 쓴다(tests/art.mjs) */

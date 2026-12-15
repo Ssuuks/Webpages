@@ -108,8 +108,13 @@ const R = Math.round;
 /* 안개가 시작하는 깊이(안개 끝 far에 대한 비율) */
 const FOG0 = 0.61;
 
+/* 지역 판(RGBA, pix/hd.js가 받은 것) → 색 u32(투명 = 0) */
+const planeU32 = (px) => { const o = new Uint32Array(px.w * px.h); for (let i = 0; i < o.length; i++) { const d = px.data, k = i * 4; o[i] = d[k + 3] < 128 ? 0 : pack(d[k], d[k + 1], d[k + 2]); } return o; };
+
 export function createGround() {
   const pals = new Map();
+  const envs = new Map();   // 지형(BIOME.terrainArt) → 지역 원경·중경·도로 판(AP-BT P02~P06, setEnv)
+  let envGen = 0;
   let base = null, baseKey = '';        // 하늘 그라데이션 + 해
   let sky = null, skyKey = '', skyRows = 0, skyW = 0;   // + 언덕
 
@@ -131,6 +136,17 @@ export function createGround() {
     if (direct) {
       [p.road, p.road2] = direct.road.map(u);
       [p.g1, p.g2] = direct.ground.map(u);
+    }
+    const env = envs.get(b.terrainArt);
+    if (env) {
+      // AP-BT 지역 판: 원경(하늘 포함)·중경을 하늘에, 반복 도로를 월드 좌표로 도로 위에(안개 단계 5개를 미리 섞는다)
+      p.ridgeArt = { far: planeU32(env.far), mid: planeU32(env.mid), fw: env.far.w, fh: env.far.h, mw: env.mid.w, mh: env.mid.h };
+      p.btRidge = true;
+      const road = planeU32(env.road), lookup = new Map(), indices = new Uint16Array(road.length), list = [];
+      for (let i = 0; i < road.length; i++) { const c = road[i]; let k = lookup.get(c); if (k === undefined) { k = list.length; lookup.set(c, k); list.push(c); } indices[i] = k; }
+      const colors = new Uint32Array(list.length * 5);
+      list.forEach((c, i) => { const base = c ? lerpU32(p.road, c, 0.45) : p.road; for (let f = 0; f < 5; f++) colors[i * 5 + f] = f ? lerpU32(base, p.fog, f / 4) : base; });
+      p.btRoad = { indices, colors, w: env.road.w, h: env.road.h };
     }
     p.roadMix = lerpU32(p.road, p.road2, 0.5);
     p.curbMix = lerpU32(p.curbA, p.curbB, 0.5);
@@ -263,6 +279,22 @@ export function createGround() {
     // 언덕: 열마다 높이만 계산해 위에서 아래로 칠한다(먼 언덕은 느리게, 가까운 언덕은 빠르게 밀린다)
     const nearOff = Math.round(off * 1.6);
     for (let x = 0; x < BW; x++) {
+      if (p.btRidge) {
+        // AP-BT 원경은 하늘까지 그려져 있다: 지평선까지 하늘 전체를 채우고(위쪽 네모 경계가 생기지 않게), 가까운 중경을 겹친다. 좌우는 거울로 이어 붙인다
+        const A = p.ridgeArt, mirror = (n, w) => { const k = ((Math.floor(n / 2) % (w * 2)) + w * 2) % (w * 2); return k < w ? k : w * 2 - 1 - k; };
+        const fx = mirror(x + off, A.fw), mx = mirror(x + nearOff, A.mw);
+        for (let y = 0; y < rows; y++) {
+          const fy = Math.max(0, Math.min(A.fh - 1, Math.floor((y * A.fh) / Math.max(1, hz))));
+          const far = A.far[fy * A.fw + fx];
+          if (far) sky[y * BW + x] = far;
+          const my = y - (hz - 12);
+          if (my >= 0) {
+            const mid = A.mid[Math.min(A.mh - 1, Math.floor((my * A.mh) / 12)) * A.mw + mx];
+            if (mid) sky[y * BW + x] = lerpU32(sky[y * BW + x], mid, Math.min(1, (my + 1) / 4));
+          }
+        }
+        continue;
+      }
       if (p.ridgeArt) {
         const y0 = Math.max(0, Math.ceil(hz) - RIDGE_H);
         for (let y = y0; y < rows; y++) {
@@ -327,7 +359,7 @@ export function createGround() {
     const sw = BW / pixelScale, sh = BH / pixelScale, skyHz = hz / pixelScale;
     const rows = Math.max(1, Math.min(sh, Math.ceil(skyHz)) + 4);
     const hzR = Math.round(skyHz);
-    const bk = `${sw}|${rows}|${hzR}|${b.sky[0]}|${quality}`;
+    const bk = `${sw}|${rows}|${hzR}|${b.sky[0]}|${quality}|${envGen}`;
     if (bk !== baseKey) { buildBase(sw, rows, hzR, p, quality); baseKey = bk; skyKey = ''; }
     const key = bk + '|' + off;
     if (key !== skyKey) { buildSky(sw, rows, hzR, off, p); skyKey = key; }
@@ -408,6 +440,17 @@ export function createGround() {
       // 도로 + 속도감 띠(4u)
       const xRL = cx + (-ROAD - vx) * s, xRR = cx + (ROAD - vx) * s;
       seg(u32, row, BW, R(xRL), R(xRR), span < 1.6 ? ((Math.floor(wz / 4) & 1) ? ROAD2 : ROAD1) : ROADMIX, mask);
+      // AP-BT 반복 도로: 월드 좌표로 찍는다(먼 줄은 기존 단색 — 픽셀보다 잘게 떨리지 않게)
+      if (p.btRoad && s > 5 && span < (2 * ROAD / p.btRoad.h) * 2) {
+        const { indices, colors, w: tw, h: th } = p.btRoad;
+        const ty = ((Math.floor((wz * th) / (2 * ROAD)) % th) + th) % th;
+        const fog = Math.max(0, Math.min(4, Math.round(fogK * 4)));
+        for (let x = Math.max(0, R(xRL)); x < Math.min(BW, R(xRR)); x++) {
+          const wx = vx + (x + 0.5 - cx) / s;
+          const tx = Math.max(0, Math.min(tw - 1, Math.floor(((wx + ROAD) * tw) / (2 * ROAD))));
+          u32[row + x] = colors[indices[ty * tw + tx] * 5 + fog];
+        }
+      }
       // 지역 후보의 어두운 입자만 월드 격자에 찍는다. 기존 도로색·연석·점선·안개 유지.
       if (p.roadMask && hiQ && s > 5 && span < 0.8) {
         const zz = Math.floor(wz * 2), zn = Math.floor((camZ + dzA) * 2);
@@ -433,5 +476,10 @@ export function createGround() {
       if (span < 2 && (((wz % 7) + 7) % 7) < 3) seg(u32, row, BW, R(cx + (-0.09 - vx) * s), R(cx + (0.09 - vx) * s), span < 1 ? LINE : LINEDIM, mask);
     }
   }
-  return { draw };
+  /* 지역 판이 도착하면(pix/hd.js loadEnv) 그 지형 색표·하늘을 다시 만든다. null이면 예전 지형으로 */
+  function setEnv(key, env) {
+    if (env) envs.set(key, env); else envs.delete(key);
+    pals.clear(); envGen++;
+  }
+  return { draw, setEnv, hasEnv: (key) => envs.has(key) };
 }
