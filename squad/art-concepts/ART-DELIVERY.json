@@ -4298,11 +4298,12 @@
       "refs": [
         "world:C1-P01",
         "source:squad/art-concepts/remaster/batches/A58/manifest.json",
-        "source:squad/work/village-design/VD06.md#v1"
+        "source:squad/work/village-design/VD06.md#v1",
+        "source:squad/art-concepts/remaster/batches/A60/manifest.json"
       ],
       "owner": "VD",
       "status": "READY",
-      "notes": "정착 장면 완료 후 V1 한 화면. 고정 시설과 경계 포함."
+      "notes": "정착 장면 완료 후 V1 한 화면. 사용자 채택 원경 수정본과 고정 시설 포함."
     },
     {
       "demandId": "demand.ui.town.v1.camp-icons",
@@ -14417,6 +14418,53 @@
         ],
         "approvalRef": "squad/work/product-design/AP-VN-BG.md"
       }
+    },
+    {
+      "assetId": "product.background.town.v1.1154e80dbabd",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A60/manifest.json",
+        "recordId": "v1NoArch",
+        "commit": "175aa25db9a4f02994dd7427c9cfc74437177202"
+      },
+      "file": {
+        "path": "squad/assets/town/v1.webp",
+        "mime": "image/webp",
+        "bytes": 692426,
+        "sha256": "4cc67fcb838f33d9d3e26b7b9c1461514f97bcdfbadf70380d82f7e6b9dcfc7c",
+        "gitBlobSha": "1154e80dbabdcc40d77146a97ee8eaef5be65edb",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-v1",
+        "variant": "V1-no-arch-v01"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/village-design/VD06.md#v1-배경-교체"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/remaster/batches/A60/manifest.json",
+            "recordId": "v1NoArch",
+            "commit": "175aa25db9a4f02994dd7427c9cfc74437177202"
+          }
+        ],
+        "approvalRef": "squad/work/village-design/VD06.md#v1-배경-교체"
+      }
     }
   ],
   "bindings": [
@@ -15721,8 +15769,8 @@
       "assetKey": "background.town.v1",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "product.background.town.v1.a4f95da28bd5",
-      "approvalRef": "squad/work/village-design/VD06.md#v1"
+      "assetId": "product.background.town.v1.1154e80dbabd",
+      "approvalRef": "squad/work/village-design/VD06.md#v1-배경-교체"
     },
     {
       "demandId": "demand.ui.town.v1.camp-icons",
