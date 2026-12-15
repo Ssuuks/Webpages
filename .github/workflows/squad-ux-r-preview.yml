@@ -1,0 +1,51 @@
+name: squad-ux-r-preview
+on:
+  pull_request:
+    paths:
+      - 'squad/assets/ux-r.css'
+      - 'squad/dev/ux-r/mobile-review.py'
+      - '.github/workflows/squad-ux-r-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium review dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium --with-deps
+      - name: Actual product mobile captures
+        env:
+          UX_REVIEW_DIR: ${{ runner.temp }}/ux-r-review
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m http.server 8024 --bind 127.0.0.1 > "$RUNNER_TEMP/ux-r-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8024/squad/ >/dev/null; then break; fi
+            sleep 1
+          done
+          python squad/dev/ux-r/mobile-review.py
+      - name: Upload product screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ux-r-mobile-review
+          path: ${{ runner.temp }}/ux-r-review/*.png
+          if-no-files-found: warn
+          retention-days: 7
