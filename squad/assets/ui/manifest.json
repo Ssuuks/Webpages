@@ -6294,6 +6294,53 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "button.sortie.clean",
+      "path": "buttons/button-sortie-clean-v01.png",
+      "category": "buttons",
+      "usage": "출격 V06 글자 제거 파생본",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-14/sources/sortie-blank-v01.png",
+        "version": "v01",
+        "sha256": "5752e95707914d3e302d1fcd9e30a0fe1ae14865099f2a7fba81bf22a41c098b",
+        "crop": [
+          78,
+          20,
+          2017,
+          629
+        ],
+        "method": "alpha component cleanup"
+      },
+      "width": 2017,
+      "height": 629,
+      "aspectRatio": 3.206677265500795,
+      "sha256": "6083fad870720e780bb45963e2cb8d9a0bd999884f5dc3d5c58ccd714642f15d",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 340779,
+        "partialPixels": 927877
+      },
+      "recommendedDisplay": [
+        270,
+        90
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        565,
+        214,
+        887,
+        201
+      ],
+      "containsBakedText": false,
+      "states": {},
+      "alternateOf": "button.sortie.hero",
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ],
   "aliases": {
