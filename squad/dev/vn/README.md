@@ -50,3 +50,5 @@
 
 ### 12/15 최신 VN 시안
 사용자 승인 9:16 키비주얼의 일반 대화용 화면: 1인 확대/2인 좌우 슬롯, 전체 배경, 반투명 금색 패널 및 이름표, 3줄 고정, 현재 장면 로그와 AUTO(마지막 줄/선택/숨김에서 멈춤). 이전 전신 고정/동일 배율 요구를 화면 크롭 방식으로 대체. CG는 전체 유지. 정식 원화와 원고 및 저장은 불변. 자동 진행은 기존 advance 명령을 호출하며 로그는 현재 세션에서 실제 본 줄만 메모리에 보유한다.
+
+`node --experimental-default-type=module squad/tools/export-vn-review.mjs /tmp/vn-review/index.html` — 독립 HTML 검수. `VN_REVIEW_HTML=/tmp/vn-review/index.html VN_ARTIFACT_DIR=/tmp/vn-shots python squad/dev/vn/dialogue-check-smoke.py` — 390×844/320×568/360×640 화면·조작 시험.

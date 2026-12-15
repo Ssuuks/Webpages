@@ -146,9 +146,9 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     pending=true;status.textContent='';render();
     try{
       const r=await send({type,id:a.occurrenceId,sessionId:a.sessionId,cursor:a.cursor,...extra});
-      if(!destroyed && !r?.ok) status.textContent='진행하지 못했어요. 다시 시도해 주세요.';
+      if(!destroyed && !r?.ok){stopAuto();status.textContent='진행하지 못했어요. 다시 시도해 주세요.';}
     }catch{
-      if(!destroyed) status.textContent='진행하지 못했어요. 다시 시도해 주세요.';
+      if(!destroyed){stopAuto();status.textContent='진행하지 못했어요. 다시 시도해 주세요.';}
     }finally{
       if(!destroyed){
         pending=false;render();

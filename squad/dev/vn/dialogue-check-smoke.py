@@ -1,0 +1,41 @@
+"""Actual self-contained review, product renderer and UI assets. No saves or network."""
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+url=Path(os.environ['VN_REVIEW_HTML']).resolve().as_uri()
+out=Path(os.environ.get('VN_ARTIFACT_DIR','.'));out.mkdir(parents=True,exist_ok=True)
+with sync_playwright() as pw:
+    b=pw.chromium.launch(args=['--no-sandbox'])
+    for w,h in [(390,844),(320,568),(360,640)]:
+        ctx=b.new_context(viewport={'width':w,'height':h},is_mobile=True,has_touch=True,device_scale_factor=2)
+        errors=[];remote=[]
+        ctx.add_init_script("""for(const k of ['localStorage','sessionStorage','indexedDB','caches'])Object.defineProperty(window,k,{get(){throw Error('forbidden '+k);}});""")
+        p=ctx.new_page();p.on('pageerror',lambda e:errors.append(str(e)));p.on('request',lambda r:remote.append(r.url) if r.url.startswith(('http:','https:')) else None)
+        p.goto(url)
+        expect(p.locator('#storyVN[data-cast="2"]')).to_be_visible()
+        p.wait_for_function("Array.from(document.querySelectorAll('.vn-stage img')).every(im=>im.complete&&im.naturalWidth>0)&&document.querySelectorAll('.vn-stage img').length===3")
+        box=p.locator('.vn-panel').bounding_box();assert box['y']>=0 and box['y']+box['height']<=h
+        assert p.evaluate("document.documentElement.scrollWidth")<=w
+        p.screenshot(path=str(out/f'vn-duo-{w}x{h}.png'))
+        p.locator('[data-vn=next]').tap()
+        expect(p.locator('.vn-speaking')).to_have_attribute('data-actor','fox')
+        p.locator('[data-vn=log]').tap()
+        expect(p.locator('.vn-log-list p')).to_have_count(2)
+        p.locator('[data-vn=log-close]').tap()
+        expect(p.locator('.vn-log')).to_be_hidden()
+        p.locator('[data-vn=skip]').tap()
+        expect(p.locator('.vn-options button')).to_have_count(2)
+        expect(p.locator('[data-vn=next]')).to_be_hidden()
+        p.locator('.vn-options button').first.tap()
+        expect(p.locator('.vn-text')).to_have_text('좋아요. 그럼 그렇게 할게요.')
+        p.locator('[data-vn=exit]').tap()
+        p.locator('#reviewMode').select_option('solo')
+        p.locator('#reviewStart').tap()
+        expect(p.locator('#storyVN[data-cast="1"]')).to_be_visible()
+        p.wait_for_function("document.querySelector('.vn-center')?.naturalWidth>0")
+        p.screenshot(path=str(out/f'vn-solo-{w}x{h}.png'))
+        assert not errors,errors
+        assert not remote,remote
+        ctx.close()
+    b.close()
+print('PASS: 3 mobile sizes; actual assets, cast, log, skip choice, solo, no persistent store/network')

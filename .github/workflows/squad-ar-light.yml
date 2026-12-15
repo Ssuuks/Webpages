@@ -86,3 +86,23 @@ jobs:
           path: ${{ runner.temp }}/join-review/index.html
           retention-days: 7
           if-no-files-found: error
+
+      - name: Build standalone VN dialogue review
+        id: vn_review
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [[ -f squad/tools/export-vn-review.mjs ]] && { [[ -z "$BASE_SHA" ]] || git diff --name-only "$BASE_SHA...HEAD" | grep -E '^squad/(assets/vn-player\.|assets/vn-ui/|dev/vn/dialogue-check|tools/export-vn-review\.mjs)' >/dev/null; }; then
+            node --experimental-default-type=module squad/tools/export-vn-review.mjs "$RUNNER_TEMP/vn-review/index.html"
+            echo 'created=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload standalone VN dialogue review
+        if: steps.vn_review.outputs.created == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: vn-dialogue-review
+          path: ${{ runner.temp }}/vn-review/index.html
+          retention-days: 7
+          if-no-files-found: error
