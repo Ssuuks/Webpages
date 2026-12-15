@@ -1245,6 +1245,7 @@ function renderLevels() {
     if (isWorldStart(L)) {
       const head = document.createElement('h3');
       head.className = 'ux-region';
+      head.dataset.uxRegion = String(worldOf(L));
       head.textContent = `${worldOf(L)+1}장 · ${biomeOf(L).name}`;
       grid.appendChild(head);
     }

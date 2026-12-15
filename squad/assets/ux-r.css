@@ -107,3 +107,40 @@
 #scrNotice .row{flex-wrap:wrap}
 #scrNotice .row>.btn{flex:1 1 100px;white-space:normal}
 @media(max-width:350px){#scrLevels #levelGrid{gap:4px}#scrLevels .lv b{font-size:18px}#scrHero .hero-list{gap:4px}#scrHero .deck-row{gap:4px}#scrHero .deck-slot small{font-size:10px}}
+
+/* UX-R-ART-01: generated raster decoration; gameplay labels remain real DOM. */
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn.primary:not(.small),
+#scrTown[data-presettle] #btnPlay{
+  background:#d3ad6c url("./ux-r-art/ux-r-buttons-v01.webp") center 50%/100% 300% no-repeat;
+  border-color:transparent;color:#30200f;box-shadow:none;
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn:not(.primary):not(.small):not(.ux-bond-stage):not(.buy):not(:disabled){
+  background:#14243c url("./ux-r-art/ux-r-buttons-v01.webp") center top/100% 300% no-repeat;
+  border-color:transparent;box-shadow:none;
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn.primary:disabled{
+  background:#49505d url("./ux-r-art/ux-r-buttons-v01.webp") center bottom/100% 300% no-repeat;color:#fff4db;
+}
+#scrTown[data-presettle] #btnSet::before,#scrLevels #btnPast::before,#scrLevels #btnRoll::before{
+  content:"";display:inline-block;width:24px;height:24px;vertical-align:middle;flex:none;margin-right:4px;
+  background:url("./ux-r-art/ux-r-menu-icons-v01.webp") 0 0/500% 100% no-repeat;pointer-events:none;
+}
+#scrLevels #btnPast::before{background-position:50% 0}
+#scrLevels #btnRoll::before{background-position:75% 0}
+#scrLevels .ux-region[data-ux-region="0"],#scrLevels .ux-region[data-ux-region="1"],#scrLevels .ux-region[data-ux-region="2"]{
+  --ux-banner-y:0%;min-height:62px;display:flex;align-items:flex-end;padding:9px;
+  color:#fff4db;text-shadow:0 1px 4px #000,0 1px 8px #000;border:1px solid #b49a6980;border-radius:6px;
+  background-image:linear-gradient(180deg,#0b152710,#0b1527c9),url("./ux-r-art/ux-r-regions-p01-p03-v01.webp");
+  background-position:center,var(--ux-banner-y);background-size:100% 100%,100% 300%;background-repeat:no-repeat;
+}
+#scrLevels .ux-region[data-ux-region="1"]{--ux-banner-y:50%}
+#scrLevels .ux-region[data-ux-region="2"]{--ux-banner-y:100%}
+#scrResult #resTitle::before{
+  content:"";display:block;width:min(74%,245px);height:clamp(52px,10vh,88px);margin:0 auto 4px;
+  background:url("./ux-r-art/ux-r-results-v01.webp") center top/100% 200% no-repeat;pointer-events:none;
+}
+#scrResult.lost #resTitle::before{background-position:center bottom}
+#hud #btnPause{
+  background:#0b1527d9 url("./ux-r-art/ux-r-pause-v01.webp") center/100% 100% no-repeat;border-color:transparent;
+}
+#hud #btnPause::before{display:none}
