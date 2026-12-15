@@ -6,7 +6,8 @@
     "No official emblem replacement; current emblem remains canonical.",
     "Region original retained in Drive only due to raw GitHub transfer error; derivative verified.",
     "Management atlas: generic frame, separator and navigation icons extracted and bound; incompatible crests omitted.",
-    "P01-P06 region banner derivatives now produced; P04-P06 original stored in existing Drive folder. Browser verification pending."
+    "P01-P06 region banner derivatives now produced; P04-P06 original stored in existing Drive folder. Browser verification pending.",
+    "H01 generated portrait-oriented lobby background and 3 atlas derivatives bound to existing product screens. No new functions, no VD map/facility changes; browser verification pending."
   ],
   "sources": [
     {
@@ -71,6 +72,19 @@
       "dimensions": [
         1536,
         1024
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "name": "lobby-background-v01.png",
+      "path": "sources/lobby-background-v01.png",
+      "gitBlobSha": "f18566644c578036c3e617cc3a7e411985dfc319",
+      "sha256": "509f07d7725eeffdb1852974a17fc50534e6003c5f7bc6b4187f1dd57df50092",
+      "driveId": "1utIROksswePnpZGD7jqPoaJpqHn-WlyT",
+      "bytes": 2344302,
+      "dimensions": [
+        941,
+        1672
       ],
       "status": "CANDIDATE"
     }
@@ -200,6 +214,62 @@
       "driveId": "1BD7jT0rrlbItvmIaGXnu7kO_woxdQaH0",
       "source": "management-atlas-v01.png",
       "binding": "4 cells: back, forward, home, settings; existing DOM buttons/headings",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-lobby-v01.webp",
+      "gitBlobSha": "ef2a6d94fb39fddaef2814cb199f463d72cb6d43",
+      "bytes": 132998,
+      "dimensions": [
+        720,
+        1279
+      ],
+      "sha256": "0b3b10c1b860628bd812671917bf9a4697657399da45562b65ee89f72072d62f",
+      "driveId": "1qqeVtgBrp3P4ufO8zOLbxIUoNde_2Iud",
+      "source": "lobby-background-v01.png",
+      "binding": "H01 pre-settlement lobby; H02–H06 management and R01–R06 record background",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-compact-buttons-v01.webp",
+      "gitBlobSha": "f4403e4af7c8b0ecb43249a831b562abdf8cfeb4",
+      "bytes": 10674,
+      "dimensions": [
+        320,
+        288
+      ],
+      "sha256": "6b4a8fc6bc740a1c43b294b20e9c85ab73ea37367c8cab238e3b3f7e2dde5894",
+      "driveId": "1eXL61IwuCQLKP0frD4Dwd61bg7l3Hk3s",
+      "source": "management-atlas-v01.png",
+      "binding": "3 cells navy/ivory/disabled; compact management, results and notice actions",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-navy-panel-v01.webp",
+      "gitBlobSha": "2ad9921c5552ec305c918204d4cd1d281a94518f",
+      "bytes": 6620,
+      "dimensions": [
+        384,
+        192
+      ],
+      "sha256": "02d8d01cc75c7ae4bd41e58a59259d34543aabd99a259f01ca3ad934f58a9cf4",
+      "driveId": "1OPfqX0aKjvRhTmJi3SthU2ptKrf_u1qn",
+      "source": "ui-ornament-atlas-v01.png",
+      "binding": "9-slice dark panels for notices, record rows and companion bonds",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-tactical-panel-v01.webp",
+      "gitBlobSha": "19b443b47a2dfa947e0467ceed9d10b411638d13",
+      "bytes": 3150,
+      "dimensions": [
+        340,
+        152
+      ],
+      "sha256": "4b2db7e09f9c831baf8333325017ddcd1f374e2fa997fcaaed7cf31cacb0c74d",
+      "driveId": "1E6GhRGEmko5MKaGw2D235WYl9Tip_x21",
+      "source": "battle-hud-atlas-v01.png",
+      "binding": "B02 tactical choice heading and B04 result statistics, no rank/decision change",
       "status": "PRODUCT_BOUND_UNVERIFIED"
     }
   ]

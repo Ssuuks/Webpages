@@ -276,3 +276,87 @@
 #scrResult .result-actions{padding:10px;gap:8px;border-top:1px solid #b49a6970}
 #scrResult .result-actions .row>.btn{min-width:0;flex:1}
 #scrResult #resPrimary{min-height:52px}
+
+/* UX-R-LAYOUT-03: H01 / H02-H06 / R01-R06 / B02-B04.
+   Actual generated background and extracted atlas parts, data and controls remain DOM.
+   Pre-settlement selector deliberately excludes the VD map and all facility surfaces. */
+#scrTown[data-presettle]{
+  background:linear-gradient(180deg,#0b15274d 0%,transparent 37%,#0b152736 65%,#0b1527ed 100%),url("./ux-r-art/ux-r-lobby-v01.webp") center/cover no-repeat;
+  grid-template-rows:auto minmax(100px,1fr) auto;
+  padding:0;
+}
+#scrTown[data-presettle] .town-head{width:min(100%,460px);position:relative;z-index:2}
+#scrTown[data-presettle] .town-top{display:block}
+#scrTown[data-presettle] .town-identity{display:grid;justify-items:center;gap:3px}
+#scrTown[data-presettle] .logo-s{font:900 clamp(25px,7vw,36px)/1.13 Georgia,"Batang",serif;letter-spacing:-.045em;text-shadow:0 2px 2px #09101d,0 0 12px #111d34}
+#scrTown[data-presettle] .town-chips{justify-content:center}
+#scrTown[data-presettle] .town-res>span{background:#0c192bdc}
+#scrTown[data-presettle]::before{background-size:auto 75%;filter:drop-shadow(0 4px 16px #121e3b60)}
+#scrTown[data-presettle]:has(#tLeaderFace[data-id="mungchi"])::before{background-size:auto 107%;background-position:center 4%;margin:0;min-height:120px}
+#scrTown[data-presettle] .town-strip{position:relative;z-index:2;background:none;border:0;box-shadow:none;padding:6px 10px 0;max-width:460px}
+#scrTown[data-presettle] .town-dock{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;justify-items:center}
+#scrTown[data-presettle] #btnPlay{
+  width:min(100%,300px);min-height:68px;max-height:none;border:0;border-radius:0;background:transparent url("./ux-r-art/ux-r-buttons-v01.webp") center top/100% 300% no-repeat;box-shadow:none;color:#ffedbf;gap:0;
+  text-shadow:0 1px 3px #080f1d;padding:7px 36px;filter:drop-shadow(0 3px 5px #0009)
+}
+#scrTown[data-presettle] #btnPlay .hud-art{display:none}
+#scrTown[data-presettle] #btnPlay b{font:850 clamp(24px,7vw,31px)/1.12 Georgia,"Batang",serif;color:#ffe9b0}
+#scrTown[data-presettle] #btnPlay small{font:650 12px/1.15 var(--body);color:#fff4db}
+#scrTown[data-presettle] .town-shortcuts{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;width:100%}
+#scrTown[data-presettle] .town-shortcut{flex:1 1 76px;max-width:135px;min-height:48px;padding:5px 9px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:5px;border:0;border-radius:0;background:transparent url("./ux-r-art/ux-r-compact-buttons-v01.webp") center top/100% 300% no-repeat;color:#fff4db;box-shadow:none;font:700 13px/1.2 var(--body)}
+#scrTown[data-presettle] #btnTownMenu{min-height:48px;width:auto;flex-direction:row}
+#scrTown[data-presettle] #btnTownMenu .hud-art,#scrTown[data-presettle] #btnTownMates .hud-art{
+  width:23px;height:23px;background:url("./ux-r-art/ux-r-menu-icons-v01.webp") 0 0/500% 100% no-repeat;filter:none
+}
+#scrTown[data-presettle] #btnTownMates .hud-art{background-position:75% 0}
+#scrTown[data-presettle] #townMenu:not([hidden]){background:#101d30f5;border:10px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 stretch;padding:5px}
+#scrTown[data-presettle] #townMenu .town-menu-action{min-height:46px;background:#172b44;border:1px solid #b49a6950;border-radius:4px}
+@media(max-height:620px){
+ #scrTown[data-presettle]{grid-template-rows:auto minmax(80px,1fr) auto}
+ #scrTown[data-presettle]:has(#tLeaderFace[data-id="mungchi"])::before{min-height:80px;background-size:auto 98%}
+ #scrTown[data-presettle] #btnPlay{min-height:58px}
+ #scrTown[data-presettle] .town-head{gap:4px}
+}
+/* H02-H06 retain their real lists and deck; use the same painted key visual in the backdrop. */
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog):not(.field-screen){
+ background:linear-gradient(180deg,#0b15274d,#0b1527cf 60%,#0b1527f3),url("./ux-r-art/ux-r-lobby-v01.webp") center/cover no-repeat
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog):not(.field-screen)>.sheet{
+ background:linear-gradient(180deg,#172842c2,#101e34f2 40%,#101d32f9);border-color:#c7ac7d70
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn:not(.small):not(.ux-bond-stage):not(.buy),
+#scrCard .card-go {
+ background:transparent url("./ux-r-art/ux-r-compact-buttons-v01.webp") center top/100% 300% no-repeat;border:0;border-radius:0;box-shadow:none;color:#fff4db;padding-inline:13px
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn.primary:not(.small),
+#scrCard .card-go{background-position:center 50%;color:#30200f}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn.primary:disabled{background-position:center bottom;color:#fff4db}
+#scrHero #heroDetail .portrait{height:clamp(132px,25dvh,220px);background:radial-gradient(ellipse at 50% 22%,#7188a730,#14243c50 78%),url("./ux-r-art/ux-r-lobby-v01.webp") center 45%/cover}
+#scrHero #heroDetail .hero-top{grid-template-columns:minmax(88px,43%) minmax(0,1fr)}
+#scrHero .ux-bond-stage{border:9px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch;background:none;padding:4px 6px;min-height:50px;box-shadow:none}
+#scrHero .ux-bond-stage:disabled{border-style:solid}
+#scrSet .set-row{border-bottom:1px solid #b49a6936;padding:7px 3px}
+#scrSet #setList{margin:0 0 10px}
+#scrNotice>.sheet{
+ background:#101d32;border:12px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch;box-shadow:0 14px 40px #0009;padding:12px 10px
+}
+#scrNotice>.sheet>h2{font:800 22px/1.3 var(--body);text-shadow:none}
+#scrNotice .row>.btn{min-height:46px;font:700 15px/1.25 var(--body)}
+/* R03-R06: keep existing VN-specific rendering, replay handlers and record data. */
+:is(#scrPast,#scrRoll) .sheet:before{
+ background:linear-gradient(180deg,#0b152740,#0e1a2e),url("./ux-r-art/ux-r-lobby-v01.webp") center 40%/cover;opacity:.78
+}
+#scrPast .past-row,#scrRoll .roll-card{
+ border:10px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch;
+ background:none;min-height:54px;padding:6px 12px
+}
+#scrPast .past-row{padding-right:26px}
+#scrRoll #rollGraves{padding:8px 10px;border:10px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch}
+#scrEnding #endStats>div{border:8px solid transparent;border-image:url("./ux-r-art/ux-r-tactical-panel-v01.webp") 28 fill stretch;background:none;padding:6px 7px}
+#scrEnding .ending{background:linear-gradient(180deg,#101c3460,#101b30ee 53%,#0a1425),url("./ux-r-art/ux-r-lobby-v01.webp") center/cover no-repeat}
+/* B02 / B04: actual generated tactical plate, existing rarity and choice rules preserved. */
+#scrPick:not(.relic) .pick-head{border:10px solid transparent;border-image:url("./ux-r-art/ux-r-tactical-panel-v01.webp") 28 fill stretch;background:none;padding:6px 9px;box-shadow:none;border-radius:0}
+#scrPick:not(.relic) .pick-head b{font:850 clamp(18px,5vw,24px)/1.25 var(--body);text-shadow:0 1px 4px #050b17;color:#ffe3a6}
+#scrPick .pick-card .pick-chg{font-family:var(--body);font-weight:750}
+#scrResult #resStats .res-reward{border:8px solid transparent;border-image:url("./ux-r-art/ux-r-tactical-panel-v01.webp") 28 fill stretch;background:none;padding:6px}
+#scrResult:not(.lost)>.sheet{background:linear-gradient(180deg,#0b152755,#0b1527ee 37%,#101e34),url("./ux-r-art/ux-r-lobby-v01.webp") center/cover}
