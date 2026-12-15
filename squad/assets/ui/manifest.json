@@ -5344,6 +5344,261 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "hud.progress.track",
+      "path": "hud/hud-progress-track-v01.png",
+      "category": "hud",
+      "usage": "진행 표시 바탕",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-10/sources/progress-toast-v01.png",
+        "version": "v01",
+        "sha256": "a3ae6f001ea8b1374f08464c64611998e2973368791da3290be929c5c4a8ef23",
+        "crop": [
+          32,
+          149,
+          704,
+          87
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 704,
+      "height": 87,
+      "aspectRatio": 8.091954022988507,
+      "sha256": "443b59208715a30b514a613eb322a657664cd7b10900e3fb376393db5d128f1b",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 7243,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        35
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.progress.cyan",
+      "path": "hud/hud-progress-cyan-v01.png",
+      "category": "hud",
+      "usage": "청록 진행 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-10/sources/progress-toast-v01.png",
+        "version": "v01",
+        "sha256": "a3ae6f001ea8b1374f08464c64611998e2973368791da3290be929c5c4a8ef23",
+        "crop": [
+          800,
+          149,
+          704,
+          87
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 704,
+      "height": 87,
+      "aspectRatio": 8.091954022988507,
+      "sha256": "d4526324f74be9a6946ff5795ded19f27fd1dc27ef310397214dddf24379b516",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 7240,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        35
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.progress.gold",
+      "path": "hud/hud-progress-gold-v01.png",
+      "category": "hud",
+      "usage": "금색 진행 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-10/sources/progress-toast-v01.png",
+        "version": "v01",
+        "sha256": "a3ae6f001ea8b1374f08464c64611998e2973368791da3290be929c5c4a8ef23",
+        "crop": [
+          32,
+          463,
+          704,
+          88
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 704,
+      "height": 88,
+      "aspectRatio": 8.0,
+      "sha256": "8755cb516b74f95302a42841e3f804141432b659ec9c0b9ff28e6e9ca9588b3c",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 7914,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        35
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.resource.capsule",
+      "path": "hud/hud-resource-capsule-v01.png",
+      "category": "hud",
+      "usage": "자원 수치 바탕",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-10/sources/progress-toast-v01.png",
+        "version": "v01",
+        "sha256": "a3ae6f001ea8b1374f08464c64611998e2973368791da3290be929c5c4a8ef23",
+        "crop": [
+          900,
+          428,
+          504,
+          158
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 504,
+      "height": 158,
+      "aspectRatio": 3.189873417721519,
+      "sha256": "9add40414bb07db9dc14e0ad3eca39ae52f3a4b1cc930e08b2345888d697a24d",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 21322,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        88
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        141,
+        54,
+        222,
+        51
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "panel.toast.navy",
+      "path": "panels/panel-toast-navy-v01.png",
+      "category": "panels",
+      "usage": "알림 패널",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-10/sources/progress-toast-v01.png",
+        "version": "v01",
+        "sha256": "a3ae6f001ea8b1374f08464c64611998e2973368791da3290be929c5c4a8ef23",
+        "crop": [
+          32,
+          727,
+          703,
+          203
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 703,
+      "height": 203,
+      "aspectRatio": 3.4630541871921183,
+      "sha256": "3ce8f9ba7fec755d5c7d927dd12c2e71d2be837b93eef8af01caff117740feb9",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 21209,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        81
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        197,
+        69,
+        309,
+        65
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "panel.toast.ivory",
+      "path": "panels/panel-toast-ivory-v01.png",
+      "category": "panels",
+      "usage": "밝은 알림 패널",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-10/sources/progress-toast-v01.png",
+        "version": "v01",
+        "sha256": "a3ae6f001ea8b1374f08464c64611998e2973368791da3290be929c5c4a8ef23",
+        "crop": [
+          800,
+          727,
+          703,
+          203
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 703,
+      "height": 203,
+      "aspectRatio": 3.4630541871921183,
+      "sha256": "abab67e69cca261a97e1851b2d42c1f0c78967a51a6b64d0322bc77405acf745",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 21098,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        81
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        197,
+        69,
+        309,
+        65
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ],
   "aliases": {
