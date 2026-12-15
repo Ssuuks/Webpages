@@ -828,6 +828,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <link rel="preload" href="./assets/fonts/jua.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="./assets/settlement.css">
 <link rel="stylesheet" href="./assets/vn-surfaces.css">
+<link rel="stylesheet" href="./assets/firstcamp.css">
 </head>
 <body>
 <canvas id="cv" aria-label="게임 화면"></canvas>
@@ -878,10 +879,13 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <button id="townNewsClose" type="button" aria-label="마을 소식 닫기">×</button>
     </aside>
   </header>
+  <div class="first-camp" hidden>
+    <div class="camp-actors" aria-hidden="true"></div><output></output>
+  </div>
   <div class="town-world" id="townWorld" aria-label="마을 둘러보기"></div>
   <button id="townOverview" type="button" class="town-overview" aria-pressed="false">전체 보기</button>
   <div class="menu town-strip">
-    <p id="townFirstReturn" class="town-first-return" role="status" hidden>시설에서 마을 건물과 강화를 확인해요.</p>
+    <p id="townFirstReturn" class="town-first-return" role="status" hidden>작전본부에서 다음 지역을 고르고 훈련·정비에서 부대를 강화해요.</p>
     <button id="storeChip" hidden>저장 꺼짐 · 눌러서 확인</button>
     <div id="resumeCard" hidden>
       <b>작전 이어하기</b>
@@ -955,7 +959,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <h2>레벨 선택 <button class="back" data-back="title" data-focus>닫기</button></h2>
     <div id="cycBar" class="cyc-bar" hidden><button id="cycPrev" class="btn small" aria-label="앞 회차">◀</button><b id="cycName"></b><button id="cycNext" class="btn small" aria-label="다음 회차">▶</button></div>
     <div class="row story-row"><button id="btnPast" class="btn small">지난 이야기</button><button id="btnRoll" class="btn small">주민 명부</button></div>
-    <div id="levelGrid"></div>
+    <button class="btn camp-roster" type="button">동료 · 편성</button><div id="levelGrid"></div>
   </div>
 </section>
 
@@ -991,7 +995,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <section id="scrUpg" class="screen dim" hidden>
   <div class="sheet">
     <h2><span id="upgTitle">강화</span> <span class="coinchip" id="uCoins">0</span></h2>
-    <div id="upgList" class="stack"></div>
+    <button class="btn camp-roster" type="button">영웅 성장 · 편성</button><div id="upgList" class="stack"></div>
     <div id="upgAmmoBox">
     <h3>탄종 <small id="ammoStars" class="muted"></small></h3>
     <p class="muted" style="font-size:13px;margin:0 0 8px">캠페인에 들고 갈 탄종이에요. 별을 모으면 열려요. 별은 줄지 않아요. 좋은 점과 대신 잃는 점이 있어요. 출격 카드의 ‘함께 출격’에서도 고를 수 있어요(무한모드 탄종·총은 무한모드 출격 카드에서).</p>

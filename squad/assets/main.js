@@ -50,7 +50,7 @@ import { createFieldView } from './fieldview.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
 import { SRC_NAME, LOSS_NAME } from './playlog.js';
-import { worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END } from './c1.js';
+import { levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
   FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, LEARN, learnAtLevel, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
@@ -597,7 +597,7 @@ function startAttract() {
 }
 
 /* ---------- 마을(town.js · townview.js) — 건물은 지금 화면을 그대로 연다 ---------- */
-const townFlags = () => ({ petOpen: endlessOpen(), newHero: newlyEarned().length > 0, guardOpen: !!data.guard, guardDot: raidView.dot(data), fortDot: fortView.dot(data) });
+const townFlags = () => ({ firstCamp: firstVillageUnlocked() && data.maxL <= levelAt(2, 10), petOpen: endlessOpen(), newHero: newlyEarned().length > 0, guardOpen: !!data.guard, guardDot: raidView.dot(data), fortDot: fortView.dot(data) });
 let upgOnly = '';   // 강화 화면이 보여 줄 칸: '' 모두 · start 훈련소 · fire 대장간 · coin 보급창 · ammo 무기고
 const UPG_TITLE = { '': '강화', start: '훈련소', fire: '대장간', coin: '보급창', ammo: '무기고' };
 function openCamp() {
@@ -671,6 +671,9 @@ function openPet() { sfx.click(); mode = 'pet'; renderPet(); show('scrPet'); arm
 /* BT-C: 첫 정착(P01 L15) 전에는 마을이 없다 — 레벨 선택 · 영웅 편성만 연다(꾸미기 · 시설 · 수비대 등은 정착 뒤) */
 function presettled() { return topCycle() <= 1 && !firstVillageUnlocked(); }
 const PRESETTLE_OPENS = ['levels', 'hero'];
+for (const button of document.querySelectorAll('.camp-roster')) {
+  button.addEventListener('click', () => openBuilding({ opens: 'hero' }));
+}
 function openBuilding(b) {
   if (presettled() && !PRESETTLE_OPENS.includes(b.opens)) { sfx.deny(); toast(`모래 고개의 대왕을 물리치면(레벨 ${P01_END}) 마을이 생겨요`); return; }
   if (b.opens === 'levels') openLevels();
@@ -1244,6 +1247,12 @@ function renderLevels() {
   for (let L = 1; L <= top; L++) {
     const b = document.createElement('button');
     b.className = 'lv';
+    if (isWorldStart(L) && $('scrTown').hasAttribute('data-camp')) {
+      const region = document.createElement('strong');
+      region.className = 'camp-region';
+      region.textContent = biomeOf(L).name;
+      grid.append(region);
+    }
     const open = L <= P.maxL;
     b.disabled = !open;
     const st = P.stars[L] | 0;

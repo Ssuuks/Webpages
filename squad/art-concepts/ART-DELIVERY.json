@@ -2690,6 +2690,23 @@
       "owner": "combat",
       "status": "HOLD",
       "notes": "[현행 제품 파생] main에 존재하고 render.js가 파일명으로 직접 참조하는 BT-B 정적 컷인. 제작 입력 squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png; 384×384 alpha WebP; 정확한 바이트 SHA256 및 Git blob 확인. 실제 시각·공개 가드·납품 승인·registry 연결은 미검증, 기존 동작 변경 없음. 원장 HOLD는 새 제품 승인/registry 승격 미결이며 현행 동작 차단 지시가 아님. 신규 제작 요구 아님. 검토 대상 assetId: product.battle.cutin.puppy.068abf8e44dc."
+    },
+    {
+      "demandId": "demand.background.town.v1",
+      "assetKey": "background.town.v1",
+      "scope": "V1",
+      "priority": "P0",
+      "required": true,
+      "kind": "background",
+      "subjectId": "town-v1",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/art-concepts/remaster/batches/A58/manifest.json",
+        "source:squad/work/village-design/VD06.md#v1"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "정착 장면 완료 후 V1 한 화면. 고정 시설과 경계 포함."
     }
   ],
   "assets": [
@@ -3346,6 +3363,53 @@
         ],
         "reviewedSourceRefs": []
       }
+    },
+    {
+      "assetId": "product.background.town.v1.506b6ea78a6b",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
+        "recordId": "vd06",
+        "commit": "04ca0cbe23ea1020f60439c31f16e16bea6cd5d5"
+      },
+      "file": {
+        "path": "squad/assets/town/vd06.webp",
+        "mime": "image/webp",
+        "bytes": 775474,
+        "sha256": "01059ed0ff19a22522e8ef7c5f3efae2c97b216ae04bdf714fb37c2f20a0aa1d",
+        "gitBlobSha": "506b6ea78a6b9feba4733c89897dfd7aa78e3689",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-v1",
+        "variant": "VD06"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/village-design/VD06.md#v1"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
+            "recordId": "vd06",
+            "commit": "04ca0cbe23ea1020f60439c31f16e16bea6cd5d5"
+          }
+        ],
+        "approvalRef": "squad/work/village-design/VD06.md#v1"
+      }
     }
   ],
   "bindings": [
@@ -3598,6 +3662,14 @@
       "assetKey": "battle.hero.puppy.cutin",
       "status": "HOLD",
       "visibilityRef": null
+    },
+    {
+      "demandId": "demand.background.town.v1",
+      "assetKey": "background.town.v1",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "firstSettlementComplete",
+      "assetId": "product.background.town.v1.506b6ea78a6b",
+      "approvalRef": "squad/work/village-design/VD06.md#v1"
     }
   ]
 }

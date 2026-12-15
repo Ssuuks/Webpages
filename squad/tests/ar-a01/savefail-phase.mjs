@@ -50,6 +50,9 @@ el('noticeBtns').appendChild = (c) => { kids.push(c); return c; };
 const out = { kase };
 await settle(400);
 if (kase === 'stage' || kase === 'settle') {
+  // The product now opens the prologue before the first sortie.
+  el('scrStory').__fire('click', {target:{closest:q => q === '#storySkip' ? {} : null}});
+  for (let i = 0; i < 40 && sq.mode !== 'play'; i++) { await pump(5); await wait(50); }
   sq.auto = true;   // the first sortie starts by itself; arm the full disk once the run has ended
   await pump(60 * 900, () => { if (!armed && ['won', 'lost'].includes(sq.state?.phase)) armed = true; return el('scrNotice').hidden === false || sq.mode === 'result'; });
   sq.auto = false;
