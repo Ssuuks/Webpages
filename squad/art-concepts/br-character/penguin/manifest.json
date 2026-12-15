@@ -738,5 +738,298 @@
       "productApplied": false,
       "review": "전신 및 동일 원본 크롭 직접 시각 검수, WebP 디코딩 및 Git blob 해시 확인. 제품 크롭/표정/alpha/anchor/모바일 미검증."
     }
+  },
+  "motionPilot": {
+    "date": "2026-12-14",
+    "character": "penguin",
+    "status": "REFERENCE_ONLY",
+    "productApplied": false,
+    "generator": "Google Gemini",
+    "publicGuard": "C1-P02 L15 첫 발견 장면의 후보. 별·인연·합류 해금 또는 기존 재생 조건을 변경하지 않는다.",
+    "source": {
+      "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+      "ref": "2f4130c68ba52fcebd183d3b815a367163a8dad1",
+      "gitBlobSha": "ee973eb2ecdfb61309abe0130882895f7379faf3",
+      "sha256": "425625c2b62dc33d84065bf28f1432ffe3c69667a6607c2f0c15b9ae5537ae25",
+      "usage": "채택 투명 전신 원화 한 장, 같은 대화에서 재첨부 없이 생성"
+    },
+    "developerHandoff": {
+      "readFirst": "원본 GIF 전체나 Base64 대신 이 항목의 동작·구도·좌표부터 확인한다.",
+      "productionStatus": "제품 변환·크롭·재생 연결·READY는 별도 승인. ART-DELIVERY 미변경.",
+      "verificationScope": "원본 30프레임 디코딩 및 전 프레임 단독 인물·생성 마크·동작 검수. 실제 제품 재생 및 성능 미검증."
+    },
+    "review": {
+      "selection": "첫 등장 정면 v04를 기준 참고본으로 유지. 사용자 요청으로 전신 헤드셋·광장 공지·머그·초기 무전실 문가 원본 4편을 추가 보존. 제품 채택 아님.",
+      "provenance": "Gemini 다운로드 원본. 생성 마크와 메타데이터 유지. 내장 서명 별도 검증하지 않음."
+    },
+    "images": [
+      {
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "status": "REFERENCE_ONLY",
+        "userSelection": "ADOPTED_AS_REFERENCE",
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": "opaque",
+        "assetId": "br_a1_penguin_first_scene_v04",
+        "path": "squad/art-concepts/br-character/penguin/bangul-first-scene-v04.gif",
+        "bytes": 2617501,
+        "sha256": "1876450d91ab86d88456424d78997fc23b2b4ad3ee39896d652be70c184c2d92",
+        "gitBlobSha": "997af4b7387821838be93dd9971145ea15cc0463",
+        "role": "background-included-story-intro-reference",
+        "sourceSceneId": "br_penguin_discover",
+        "sourceScene": "squad/work/base-remaster/cast/penguin.md",
+        "trait": "정확하게 무전하던 통신병이 상대와 눈을 맞추며 환하게 반기는 변화",
+        "observedMotion": "앉아 유선 무전기에 말한다. 잠시 멈칫한 후 손의 무전기를 내리면서 일어나 정면으로 돌아서고, 지휘관 시점과 눈을 맞추며 환하게 웃는다. 복도나 상대 인물은 화면에 없음.",
+        "framing": {
+          "camera": "고정 관찰점. 옆에서 시작해 인물 자체가 정면으로 돌아섬.",
+          "kind": "머리~무릎 부근(전신 아님)",
+          "background": "눈보라 기지의 푸른 금속벽·장비, 한 명만 표시"
+        },
+        "comparison": "나비는 창가에서 나비핀에 손을 대며 카메라가 옆으로 움직인다. 방울은 고정 화면에서 무전기를 내리고 자리에서 일어나 정면을 본다.",
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "HOLD",
+          "recommendedCropRectPx": null,
+          "reason": "마크는 인물 옆 바닥/의자 영역. 하단을 일괄 자르면 정면 포즈의 허벅지·무릎 여백이 줄어 제품 크롭은 별도 검수."
+        },
+        "verification": {
+          "readability": "유선 무전기, 사선 무전, 정면 응시·활짝 웃음 확인. 배경 인물 0/30.",
+          "loop": "원본은 무한 반복이며 서 있는 마지막 포즈에서 앉은 첫 프레임으로 컷이 보임. 제품 연출 검토 시 1회 재생 뒤 마지막 화면 유지가 후보.",
+          "production": "NOT_TESTED"
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            280,
+            563,
+            319,
+            609
+          ],
+          "coordinateConvention": "original px, left/top inclusive; right/bottom exclusive",
+          "observedFrames": 30,
+          "method": "모든 디코딩 프레임에서 우하단 원본 좌표를 육안 검수한 보수적 범위; 마스크 아님.",
+          "subjectOverlap": "겹침 확인 안 됨. 의자와 바닥 위에 표시됨."
+        }
+      },
+      {
+        "assetId": "br_a1_bangul_headset_loop_v01",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "status": "REFERENCE_ONLY",
+        "userSelection": "REQUESTED_AS_REFERENCE",
+        "path": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01.gif",
+        "role": "key-background-fullbody-motion-source",
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": "opaque",
+        "bytes": 2377742,
+        "sha256": "4f9fc98dbb612022ec8008cf8cf4ab1fed2f351e4ea257ca1583d3ce00bb03f6",
+        "gitBlobSha": "2b1ba623958a137d0a36bb5b20e8af66b424de86",
+        "observedMotion": "옆으로 경쾌하게 한 발 옮기며 헤드셋을 고쳐 쓰고 웃은 뒤 처음 자세에 가깝게 돌아온다.",
+        "framing": {
+          "camera": "고정 전신, 두 부츠 포함",
+          "background": "불투명 녹색 키 배경"
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "HOLD",
+          "reason": "발 보존을 위해 하단 일괄 크롭 금지. 누끼와 투명 파생본은 별도 확인 필요."
+        },
+        "verification": {
+          "readability": "편성·대기 모션 참고. 시작·끝의 자세가 가깝다.",
+          "production": "NOT_TESTED"
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            282,
+            562,
+            319,
+            601
+          ],
+          "coordinateConvention": "original px, left/top inclusive; right/bottom exclusive",
+          "observedFrames": 30,
+          "method": "30프레임 우하단 원본 좌표의 보수적 육안 범위; 마스크 아님.",
+          "subjectOverlap": "프레임에 따라 부츠가 생성 마크 근처까지 오지만 표시 위는 침범하지 않는 것으로 보임."
+        }
+      },
+      {
+        "assetId": "br_a1_bangul_plaza_notice_v02",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "status": "REFERENCE_ONLY",
+        "userSelection": "REQUESTED_AS_REFERENCE",
+        "path": "squad/art-concepts/br-character/penguin/bangul-plaza-notice-v02.gif",
+        "role": "background-included-character-vignette",
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": "opaque",
+        "bytes": 3353949,
+        "sha256": "62072dd853a3521b1afaa703297f56c5de9350fb12fd8a5713a104e262494088",
+        "gitBlobSha": "2552a65b29cf23dbc2586d421d12033d7ffe6a14",
+        "observedMotion": "눈 덮인 광장에서 날아간 공지를 쫓아 잡고 두 팔을 들어 웃는다.",
+        "framing": {
+          "camera": "고정 와이드, 약간 높은 시점, 전신",
+          "background": "눈 덮인 마을 광장과 게시판"
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "HOLD",
+          "reason": "종이가 잠깐 얼굴을 가린다. 하단 크롭은 발과 동작 검토 뒤 별도 결정."
+        },
+        "verification": {
+          "readability": "마을 일상 컷 참고. 시작·끝 자세가 달라 반복 경계가 보인다.",
+          "production": "NOT_TESTED"
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            282,
+            562,
+            319,
+            601
+          ],
+          "coordinateConvention": "original px, left/top inclusive; right/bottom exclusive",
+          "observedFrames": 30,
+          "method": "30프레임 우하단 원본 좌표의 보수적 육안 범위; 마스크 아님.",
+          "subjectOverlap": "눈·바닥 그림자 위. 부츠가 가까워지는 프레임 있음."
+        }
+      },
+      {
+        "assetId": "br_a1_bangul_warm_mug_v03",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "status": "REFERENCE_ONLY",
+        "userSelection": "REQUESTED_AS_REFERENCE",
+        "path": "squad/art-concepts/br-character/penguin/bangul-warm-mug-v03.gif",
+        "role": "background-included-bond-vignette-candidate",
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": "opaque",
+        "bytes": 3023787,
+        "sha256": "f364c75794d88a50680ceedc7b88faa5250cc5b4e4e74139e1e6c346d5850c02",
+        "gitBlobSha": "47338514d8a5cd855753355ead750952b7242c26",
+        "observedMotion": "김 나는 머그잔에 두 손을 대고, 카메라가 올라오면 턱을 괴고 다정하게 웃는다.",
+        "framing": {
+          "camera": "탁상 높이 클로즈업에서 얼굴로 틸트업",
+          "background": "따뜻한 실내와 목재 테이블"
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "HOLD",
+          "reason": "말미의 컵 유입은 트리밍 검토 사항. 프레이밍과 최종 제품 크롭 미승인."
+        },
+        "verification": {
+          "readability": "인연창 연출 후보일 뿐 특정 인연 성급·해금·장면 미지정.",
+          "production": "NOT_TESTED"
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            282,
+            562,
+            319,
+            601
+          ],
+          "coordinateConvention": "original px, left/top inclusive; right/bottom exclusive",
+          "observedFrames": 30,
+          "method": "30프레임 우하단 원본 좌표의 보수적 육안 범위; 마스크 아님.",
+          "subjectOverlap": "목재 테이블 위. 말미에 별개 컵 테두리처럼 보이는 요소가 프레임 가장자리에 나타남."
+        }
+      },
+      {
+        "assetId": "br_a1_bangul_snowy_radio_door_v01",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "status": "REFERENCE_ONLY",
+        "userSelection": "REQUESTED_AS_REFERENCE",
+        "path": "squad/art-concepts/br-character/penguin/bangul-snowy-radio-door-v01.gif",
+        "role": "background-included-radio-vignette-alternate",
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": "opaque",
+        "bytes": 3602079,
+        "sha256": "df882aafadc6a68b09a7099da5c4ba0c6f0115bcf4416ba2065b60568ea86878",
+        "gitBlobSha": "0f490d7b9e410d20c2f5d90c0f8c991b4eac2cf4",
+        "observedMotion": "눈 내리는 무전실 문가에서 수신 반응을 보이고 몸을 돌려 손을 흔들며 웃는다.",
+        "framing": {
+          "camera": "문틀 너머로 카메라가 옆으로 이동, 머리~무릎",
+          "background": "기지 무전실 문가와 눈"
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "HOLD",
+          "reason": "나비 창가 편과 옆 이동과 등장 동작이 겹쳐 처음 만든 대안으로 보존. 첫 등장 정본은 v04."
+        },
+        "verification": {
+          "readability": "무전실 문가 초기안. 제품 배치 또는 정본 채택 아님.",
+          "production": "NOT_TESTED"
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            282,
+            562,
+            319,
+            601
+          ],
+          "coordinateConvention": "original px, left/top inclusive; right/bottom exclusive",
+          "observedFrames": 30,
+          "method": "30프레임 우하단 원본 좌표의 보수적 육안 범위; 마스크 아님.",
+          "subjectOverlap": "문틀/배경 위. 원본 하단의 코트·손 보존 검토 필요."
+        }
+      }
+    ]
   }
 }
