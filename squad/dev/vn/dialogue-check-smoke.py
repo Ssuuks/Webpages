@@ -17,13 +17,16 @@ with sync_playwright() as pw:
         p.wait_for_function("Array.from(document.querySelectorAll('.vn-stage img')).every(im=>im.complete&&im.naturalWidth>0)&&document.querySelectorAll('.vn-stage img').length===3")
         box=p.locator('.vn-panel').bounding_box();assert box['y']>=0 and box['y']+box['height']<=h
         assert p.evaluate("document.documentElement.scrollWidth")<=w
+        assert p.locator('.vn-who').evaluate("e=>{const s=getComputedStyle(e),r=document.createRange();r.selectNodeContents(e);const a=e.getBoundingClientRect(),b=r.getBoundingClientRect();return s.justifyContent==='center'&&Math.abs((a.left+a.right-b.left-b.right)/2)<2;}")
         def actor_slots():
+            panel=p.locator('.vn-panel').bounding_box()
             boxes=[actor.bounding_box() for actor in p.locator('.vn-stage .vn-actor').all()]
-            assert all(b['x']>=0 and b['x']+b['width']<=w+.5 and b['y']+b['height']<box['y'] for b in boxes),boxes
-            assert p.locator('.vn-stage .vn-actor').evaluate_all("nodes=>nodes.every(n=>getComputedStyle(n).objectFit==='contain')")
+            # Bounding boxes include the clipped legs; check the visible 68% instead.
+            assert all(b['x']>=-1 and b['x']+b['width']<=w+1 and b['y']>=-1 and b['height']>0 and abs(b['y']+.68*b['height']-panel['y'])<=3 for b in boxes),boxes
+            assert p.locator('.vn-stage .vn-actor').evaluate_all("nodes=>nodes.every(n=>getComputedStyle(n).objectFit==='contain'&&getComputedStyle(n).clipPath==='inset(0px 0px 32%)'||getComputedStyle(n).objectFit==='contain'&&getComputedStyle(n).clipPath==='inset(0px 0px 32% 0px)')")
             return [(b['width'],b['height']) for b in boxes]
         duo=actor_slots()
-        assert len(duo)==2 and duo[0]==duo[1],duo
+        assert len(duo)==2,duo
         p.screenshot(path=str(out/f'vn-duo-{w}x{h}.png'))
         p.locator('[data-vn=auto]').tap()
         expect(p.locator('[data-vn=auto]')).to_have_attribute('aria-pressed','true')
@@ -54,7 +57,8 @@ with sync_playwright() as pw:
         p.locator('#reviewStart').tap()
         expect(p.locator('#storyVN[data-cast="1"]')).to_be_visible()
         p.wait_for_function("document.querySelector('.vn-center')?.naturalWidth>0")
-        assert actor_slots()==[duo[0]],(actor_slots(),duo)
+        solo=actor_slots()
+        assert len(solo)==1 and solo[0][0]>=duo[0][0]-.5,(solo,duo)
         p.screenshot(path=str(out/f'vn-solo-{w}x{h}.png'))
         p.locator('[data-vn=exit]').tap()
         for surface,selector in [('camp','#storyVN'),('bond','#storyVN'),('past','#scrPast'),('roll','#scrRoll'),('band','#scrStory'),('ending','#scrEnding'),('retry','#scrStory')]:

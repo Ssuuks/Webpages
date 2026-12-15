@@ -852,22 +852,21 @@
       "sha256": "6e9ba1f9c14baabc796eb0fac2b8685b8db104817ad85617e7de32ee352b1872"
     },
     "sortieArt": {
-      "source": "squad/art-concepts/town/camp-sortie-v04.png",
-      "sourceSha256": "60cc3b87a5dab04937bb8ff4166d4995dbf849094cba62fe518dbf6c4b1d8c66",
-      "product": "squad/assets/town/camp-sortie-v04.webp",
-      "productSha256": "f9f5b075ad40f2c055a1926d718e1e06e138a0dff1f0b6e372322c9f8f4ae627",
+      "source": "squad/art-concepts/town/camp-sortie-v05.png",
+      "sourceSha256": "7c5b46f95e9000b8bb7cdec3acdb6d5be4a362a8159f9067539e6093ef646918",
+      "product": "squad/assets/town/camp-sortie-v05.webp",
+      "productSha256": "6e719e6a849241d3b89eb07a382f702211d40703070209046bd73d9273d9aa4e",
       "dimensions": [
         336,
         138
       ],
-      "display": "100–120 × 46 CSS px",
-      "reference": "Flat 112 × 46 CSS px action inside the town dock",
-      "status": "ARCHIVED"
+      "display": "112 × 46 CSS px, fixed aspect ratio",
+      "status": "ADOPTED"
     },
     "dock": {
-      "layout": "One continuous bar with equal-size native labels and a flat amber sortie segment.",
-      "sortieImage": "Removed from runtime to avoid stretching.",
-      "labelSizeCssPx": 13
+      "layout": "Continuous navigation bar with a fixed-ratio sortie image.",
+      "labelSizeCssPx": 13,
+      "pins": "Opaque navy pill labels with a subtle gloss."
     }
   }
 }

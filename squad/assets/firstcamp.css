@@ -258,7 +258,7 @@
 }
 #scrTown[data-camp] .town-dock :is(.town-shortcut,#btnPlay) {
   display:flex; flex:1 1 0%; flex-direction:column; align-items:center; justify-content:center;
-  min-width:44px; min-height:54px; padding:3px 0; gap:3px;
+  min-width:44px; min-height:46px; padding:3px 0; gap:2px;
   border:0; box-shadow:none; text-shadow:none;
   font:600 13px/1.15 var(--body); letter-spacing:0;
 }
@@ -271,24 +271,25 @@
 }
 #scrTown[data-camp] .town-dock .town-shortcut[aria-expanded=true] { background:#293b54 }
 #scrTown[data-camp] .town-dock #btnPlay {
-  order:1; height:auto; width:auto;
-  background:#e5c58a; color:#17243a; border-radius:0 8px 8px 0;
+  position:relative; order:1; flex:0 0 112px; width:112px; height:46px;
+  min-height:46px; padding:0; gap:0; overflow:hidden;
+  background:#d9af70 url('./town/camp-sortie-v05.webp') center / 112px 46px no-repeat;
+  color:#17243a; border-radius:0 8px 8px 0;
 }
-#scrTown[data-camp] .town-dock #btnPlay > span { display:block; margin:0 }
-#scrTown[data-camp] .town-dock #btnPlay b {
-  display:block; color:inherit; font:inherit; letter-spacing:inherit; text-shadow:none;
+#scrTown[data-camp] .town-dock #btnPlay > span {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
 }
-#scrTown[data-camp] .town-dock #btnPlay .hud-art {
-  display:block; width:20px; height:20px; background:#17243a;
-  mask:none; filter:none; clip-path:polygon(25% 12%,88% 50%,25% 88%);
-}
+#scrTown[data-camp] .town-dock #btnPlay .hud-art { display:none }
+#scrTown[data-camp] .town-dock #btnPlay b { color:inherit; font:inherit }
 #scrTown[data-camp] .town-dock #btnPlay:focus-visible {
   outline:2px solid #fff0c6; outline-offset:-3px; filter:none;
 }
 #scrTown[data-camp] .camp-pin span {
-  background:#14243be8; border:1px solid #b2bfd04d; border-radius:6px;
-  padding:5px 8px; color:#f3e8d1; box-shadow:none;
-  font:600 13px/1.25 var(--body); backdrop-filter:blur(6px);
+  background:linear-gradient(165deg,#354b64 0%,#293e56 38%,#1b2d43 67%,#20334a 100%);
+  border:1px solid #687b91; border-radius:999px;
+  padding:5px 10px; color:#f3e8d1;
+  box-shadow:inset 0 1px 0 #ffffff24,0 2px 5px #07132366;
+  font:600 13px/1.25 var(--body); backdrop-filter:none;
 }
 [data-camp] .camp-pin span::after { display:none }
 @media (max-width:350px) {
@@ -297,4 +298,23 @@
 @media (forced-colors:active) {
   #scrTown[data-camp] .town-dock #btnPlay { background:ButtonFace; color:ButtonText; border:1px solid ButtonText }
   #scrTown[data-camp] .town-dock #btnPlay .hud-art { background:ButtonText }
+}
+
+@media (max-width:350px) {
+  #scrTown[data-camp] .town-dock #btnPlay {
+    flex:1 1 0%; width:auto; background:#e5c58a; gap:2px;
+  }
+  #scrTown[data-camp] .town-dock #btnPlay > span {
+    position:static; width:auto; height:auto; overflow:visible; clip-path:none;
+  }
+  #scrTown[data-camp] .town-dock #btnPlay .hud-art {
+    display:block; width:20px; height:20px; background:#17243a;
+    mask:none; filter:none; clip-path:polygon(25% 12%,88% 50%,25% 88%);
+  }
+}
+
+@media (forced-colors:active) {
+  #scrTown[data-camp] .town-dock #btnPlay > span {
+    position:static; width:auto; height:auto; overflow:visible; clip-path:none;
+  }
 }
