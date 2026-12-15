@@ -109,6 +109,7 @@ with sync_playwright() as pw:
         page.wait_for_function("['scrCard','scrStory','scrJoin'].some(id=>!document.getElementById(id).hidden)")
         if page.locator("#scrCard").is_visible():
             expect(page.locator("#cardL")).to_have_text("2")
+            expect(page.locator("#cardGoal")).not_to_have_text("준비 중…")
             shot("pre-sortie")
         elif page.locator("#scrStory").is_visible():
             shot("sortie-story")
@@ -155,7 +156,14 @@ with sync_playwright() as pw:
     shot("mate-bond")
     tap("#heroBack")
     expect(page.locator("#btnPlay")).to_be_visible()
+    tap("#btnTownMenu")
+    tap("#btnSet")
+    tap("#setLog")
+    expect(page.locator("#scrLog")).to_be_visible()
+    shot("play-records")
+    page.locator("#scrLog [data-back=set]").tap()
+    expect(page.locator("#scrSet")).to_be_visible()
     assert not errors, errors
-    print("390x844: settled village companion detail/deck/bond and return")
+    print("390x844: settled village companion detail/deck/bond, play records and return")
     context.close()
     browser.close()
