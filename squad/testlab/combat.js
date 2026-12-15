@@ -1,0 +1,54 @@
+import {DT,ROAD} from '../assets/core.js';
+import {C1_LEVELS,localOf} from '../assets/c1.js';
+import {biomeOf} from '../assets/roster.js';
+import {bossBand} from '../assets/chronicle.js';
+import {createRenderer} from '../assets/render.js';
+import {campaignBotInput,syncCampaignView} from '../assets/battle/campaign-view.js';
+import {FOES,HERO_LIST,SUPPORT_LIST,SPECIAL_LIST,WEAPONS,AMMO_LIST,normalizeConfig,launchLab,labContent} from './encounter.js';
+const $=id=>document.getElementById(id);
+const fields=['level','scenario','troops','fire','weapon','ammo','hero','support','heroLevel','special','specialLevel','foe','foeCount','speed','auto','hitbox','charged'];
+const options=(id,list,empty)=>{const el=$(id);if(empty)el.add(new Option(empty,''));for(const x of list){const opt=new Option(x.label+(x.available===false?' · '+x.reason:''),x.id);opt.disabled=x.available===false;el.add(opt);}};
+options('level',Array.from({length:C1_LEVELS},(_,i)=>({id:String(i+1),label:'L'+(i+1)+' · '+biomeOf(i+1).name+' '+localOf(i+1)})));
+options('weapon',WEAPONS);options('ammo',AMMO_LIST,'없음');options('hero',HERO_LIST,'없음');options('support',SUPPORT_LIST,'없음');options('special',SPECIAL_LIST,'없음');options('foe',FOES);
+const query=new URLSearchParams(location.search);
+for(const id of fields){const el=$(id);if(!query.has(id))continue;if(el.type==='checkbox')el.checked=query.get(id)==='1';else if(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===query.get(id)&&!o.disabled))el.value=query.get(id);}
+const read=()=>Object.fromEntries(fields.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));
+function writeQuery(){const url=new URL(location.href);url.search='';for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));history.replaceState(null,'',url);return url.href;}
+function showError(e){$('status').textContent='오류: '+(e?.message||String(e));$('status').classList.add('error');console.error(e);}
+let content,renderer,run=null,paused=true,acc=0,last=0,prevZ=0,skill=false,target=0,drag=null,keys=new Set();
+function resize(){if(!renderer)return;const r=$('frame').getBoundingClientRect();if(r.width&&r.height)renderer.resize(r.width,r.height,devicePixelRatio||1);}
+function setPause(v){paused=v;acc=0;renderer?.setFrozen(v);$('pause').textContent=v?'계속':'일시정지';}
+function metrics(){if(!run)return;const s=run.screen;$('meter').textContent='병력 '+s.squad.n+' · '+s.phase+' · '+s.t.toFixed(1)+'초 · 적 '+s.foes.length+(s.boss?' · 보스 HP '+Math.ceil(s.boss.hp):'')+(s.hero?' · 스킬 '+Math.round(s.hero.charge*100)+'%':'');}
+function start(){try{
+  if(!content)return;const next=launchLab(content,read());run=next;target=0;drag=null;keys.clear();skill=false;prevZ=run.screen.squad.z;
+  renderer.reset();renderer.setHitbox($('hitbox').checked);renderer.prepBiome(biomeOf(run.level.L).id);
+  setPause(false);for(const id of ['pause','step','skill'])$(id).disabled=false;
+  $('status').classList.remove('error');$('status').textContent='실행: L'+run.level.L+' · '+run.config.scenario+' · 게임 저장 없음';
+  writeQuery();metrics();
+}catch(e){setPause(true);showError(e);}}
+function tick(){if(!run)return;const {screen:s,session}=run;prevZ=s.squad.z;
+  const left=keys.has('ArrowLeft')||keys.has('a'),right=keys.has('ArrowRight')||keys.has('d');
+  const inp=$('auto').checked?campaignBotInput(s):left!==right?{dir:right?1:-1}:{tx:target};
+  session.step({dir:inp.dir??0,...(Number.isFinite(inp.tx)?{tx:inp.tx}:{}),skill:skill||!!inp.skill});skill=false;
+  syncCampaignView(s,session,{events:true});renderer.events(s,s.ev);
+  if(['won','lost'].includes(s.phase)&&s.endT>2){setPause(true);$('status').textContent='종료: '+s.phase+' · 재시작으로 반복';}
+}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,Math.max(0,(now-last)/1000));last=now;if(!run)return;
+  try{if(!paused){acc+=dt*Number($('speed').value||1);let n=0;while(!paused&&acc>=DT&&n++<24){acc-=DT;tick();}if(n>=24)acc=0;}
+    renderer.draw(run.screen,paused?1:Math.min(1,acc/DT),dt,prevZ);metrics();
+  }catch(e){setPause(true);run=null;showError(e);}}
+$('run').onclick=start;$('pause').onclick=()=>setPause(!paused);
+$('step').onclick=()=>{if(!run)return;try{setPause(true);tick();renderer.setFrozen(true);renderer.draw(run.screen,1,0,run.screen.squad.z);metrics();}catch(e){showError(e);}};
+$('skill').onclick=()=>{skill=true;};
+$('hitbox').onchange=()=>renderer?.setHitbox($('hitbox').checked);
+$('copy').onclick=async()=>{const url=writeQuery();try{await navigator.clipboard.writeText(url);$('status').textContent='조건 URL 복사 완료';}catch{$('status').textContent='주소창에 조건을 기록했습니다.';}};
+for(const [id,x] of [['left',-4],['center',0],['right',4]])$(id).onclick=()=>{target=x;};
+const cv=$('cv');cv.addEventListener('pointerdown',e=>{if(!run)return;drag={id:e.pointerId,x:e.clientX};target=run.screen.squad.x;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x;drag.x=e.clientX;target=Math.max(-ROAD,Math.min(ROAD,target+dx*ROAD*2/cv.getBoundingClientRect().width));});
+for(const name of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(name,e=>{if(drag?.id===e.pointerId)drag=null;});
+window.addEventListener('keydown',e=>{if(e.target.matches?.('input,select,button,textarea'))return;if(['ArrowLeft','ArrowRight','a','d',' '].includes(e.key)){e.preventDefault();if(e.key===' ')skill=true;else keys.add(e.key);}});
+window.addEventListener('keyup',e=>{if(keys.delete(e.key)&&run)target=run.screen.squad.x;});window.addEventListener('blur',()=>keys.clear());
+try{renderer=createRenderer(cv);renderer.setBossBand(bossBand);resize();new ResizeObserver(resize).observe($('frame'));content=labContent;await renderer.ready;
+  $('run').disabled=false;$('status').textContent='준비 완료 · 실행을 누르세요';last=performance.now();requestAnimationFrame(frame);
+  if(query.has('level'))start();
+}catch(e){showError(e);}

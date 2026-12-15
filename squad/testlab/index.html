@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="../"><title>숫자부대 돌격 · Test Lab</title><link rel="stylesheet" href="./testlab/lab.css"></head>
+<body><header><h1>TEST LAB</h1><p>개발자 검수 전용 · 실제 게임 진행 및 저장과 분리</p><nav><a aria-current="page" href="./testlab/">전투</a><a href="./vd04-preview.html">마을 V1~V4 ↗</a><a href="./testlab/vn.html">서사</a><a href="./testlab/art.html">어셋</a></nav></header>
+<main class="combat-layout"><section class="controls" aria-label="전투 조건">
+<h2>전투 실험실</h2><p>전체 레벨 또는 분리된 상황을 실제 BR 전투 세션으로 실행합니다.</p>
+<div class="fields">
+<label>레벨<select id="level"></select></label>
+<label>상황<select id="scenario"><option value="stage">실제 스테이지</option><option value="boss">보스만</option><option value="foe">적 무리</option><option value="gate">게이트</option><option value="crate">보급 상자</option><option value="empty">빈 도로 · 사격</option></select></label>
+<label>병력<input id="troops" type="number" min="1" max="9999" value="30"></label>
+<label>화력 강화<input id="fire" type="number" min="0" max="100" value="0"></label>
+<label>무기<select id="weapon"></select></label>
+<label>탄 효과<select id="ammo"></select></label>
+<label>메인 영웅<select id="hero"></select></label>
+<label>지원 영웅<select id="support"></select></label>
+<label>영웅·지원 레벨<input id="heroLevel" type="number" min="1" max="10" value="1"></label>
+<label>특수병<select id="special"></select></label>
+<label>특수병 레벨<input id="specialLevel" type="number" min="1" max="3" value="1"></label>
+<label>적 종류<select id="foe"></select></label>
+<label>적 수<input id="foeCount" type="number" min="1" max="60" value="12"></label>
+<label>배속<select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+</div><div class="checks"><label><input id="auto" type="checkbox"> 자동 조작·스킬</label><label><input id="hitbox" type="checkbox"> 충돌 범위</label><label><input id="charged" type="checkbox" checked> 시작 스킬 게이지 최대</label></div>
+<div class="actions"><button id="run" disabled>실행 / 재시작</button><button id="pause" disabled>일시정지</button><button id="step" disabled>1틱</button><button id="skill" disabled>스킬</button><button id="copy">조건 URL 복사</button></div>
+<p id="status" role="status">엔진 준비 중…</p><p class="muted">테스트용 레벨·영웅·적 수는 출격 시 적용됩니다. 배속·자동 조작·충돌 표시만 즉시 변경됩니다.</p></section>
+<section class="preview" aria-label="실제 전투 렌더러"><div class="meter" id="meter" role="status">준비 중</div><div id="frame"><canvas id="cv" aria-label="전투 화면"></canvas></div><div class="actions"><button id="left">◀</button><button id="center">중앙</button><button id="right">▶</button></div><p class="muted">전투 화면을 좌우로 드래그하거나 방향키를 사용합니다. Space: 스킬.</p></section></main>
+<script type="module" src="./testlab/combat.js"></script></body></html>
