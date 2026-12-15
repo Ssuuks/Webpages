@@ -6,7 +6,7 @@
     "No official emblem replacement; current emblem remains canonical.",
     "Region original retained in Drive only due to raw GitHub transfer error; derivative verified.",
     "Management atlas candidate only; no runtime dependency.",
-    "P04-P06 not yet produced as usable background assets. Browser and CI verification pending."
+    "P01-P06 region banner derivatives now produced; P04-P06 original stored in existing Drive folder. Browser verification pending."
   ],
   "sources": [
     {
@@ -55,6 +55,19 @@
       "sha256": "dbcd7eb508259b33763d4584a8a4b19f74d065b7816a618fd46a763e045f4358",
       "driveId": "1YZje0Tod4qYR-0uFl37LXAZ07vIx5Jvq",
       "bytes": 3268021,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "name": "region-p04-p06-strip-v01.png",
+      "path": null,
+      "gitBlobSha": null,
+      "sha256": "a04ccb0d846a042a0c1c6f28afdddf3793f3c9cfd4bfb5df9eb584989a3461c8",
+      "driveId": "1CEwOcxBrfaPOPb-wyNUDUKAkVSoObcnZ",
+      "bytes": 2709816,
       "dimensions": [
         1536,
         1024
@@ -131,6 +144,20 @@
       "driveId": "1V3vaUjCTZs5RlVfrSIwCP1gEJRByNZcl",
       "source": "battle-hud-atlas-v01.png",
       "binding": "HUD pause; existing click and aria-label preserved",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-regions-p04-p06-v01.webp",
+      "gitBlobSha": "b035982f775b32df79e79ffaeb9ac7a797cc69e5",
+      "bytes": 90286,
+      "dimensions": [
+        768,
+        510
+      ],
+      "sha256": "ca2fd94fba9d2bfd87256798cd5a5c1fcc99221b197ee4ee83c82a69d419376f",
+      "driveId": "1fNtkuAHA7o8NdIXCLPUXrSLa5PhSiIQk",
+      "source": "region-p04-p06-strip-v01.png",
+      "binding": "3 rows: P04 mushroom forest, P05 lava canyon power plant, P06 amusement park; level-grid region headings",
       "status": "PRODUCT_BOUND_UNVERIFIED"
     }
   ]

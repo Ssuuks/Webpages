@@ -60,6 +60,23 @@ with sync_playwright() as pw:
         page.evaluate("document.fonts.ready")
         def shot(name):
             page.screenshot(path=str(out/f"{width}x{height}-{name}.png"),animations="disabled")
+        # A progressed fixture may show a normal existing boot notice. Use its
+        # real button, not forced clicks or mutation of the product DOM.
+        allowed_notices = {
+            "난이도가 새로 맞춰졌어요": "알겠어요",
+            "마을과 이야기가 생겼어요": "알겠어요",
+            "1회차 엔딩": "확인",
+            "진행을 지키는 방법": "다음에",
+        }
+        notice = page.locator("#scrNotice")
+        for i in range(4):
+            if not notice.is_visible():
+                break
+            title = page.locator("#noticeTitle").inner_text()
+            assert title in allowed_notices, f"Unexpected boot notice: {title}"
+            shot(f"boot-notice-{i}")
+            notice.get_by_role("button", name=allowed_notices[title], exact=True).tap()
+        expect(notice).to_be_hidden()
         shot("title")
         page.locator("#btnTownMenu").tap()
         expect(page.locator("#townMenu")).to_be_visible()
