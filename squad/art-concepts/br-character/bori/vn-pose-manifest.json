@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "actorId": "bori",
+  "standard": "AP-VN-POSE",
+  "normal": {
+    "path": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+    "sha256": "78e6567f19eec8d9f6635069a24b986912e8674fc2d8e6ff5170facb9e5ba5ca",
+    "status": "REUSE_SOURCE"
+  },
+  "slots": {
+    "happy": {
+      "assetKey": "fullbody.bori.vn.pose.happy",
+      "path": "squad/art-concepts/br-character/bori/bori-vn-pose-happy-v01.webp",
+      "sha256": "3627405f324bdecc4bad44194f7538531d272422f9c93275dbe7fbdd5cb1afc5",
+      "bytes": 233720,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "expression": "happy",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1504
+      },
+      "sourcePath": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+      "sourceSha256": "78e6567f19eec8d9f6635069a24b986912e8674fc2d8e6ff5170facb9e5ba5ca",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.bori.vn.pose.sad",
+      "path": "squad/art-concepts/br-character/bori/bori-vn-pose-sad-v01.webp",
+      "sha256": "4d271a1aea1a597d2434232c24e2436e9b9f06ac15d2aee111827bda4fb50211",
+      "bytes": 176262,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "expression": "sad",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1504
+      },
+      "sourcePath": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+      "sourceSha256": "78e6567f19eec8d9f6635069a24b986912e8674fc2d8e6ff5170facb9e5ba5ca",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.bori.vn.pose.serious",
+      "path": "squad/art-concepts/br-character/bori/bori-vn-pose-serious-v01.webp",
+      "sha256": "09e9f0929ec3589ab77dbabe616899017d87b036de6c3d5b1c596fea5ef52ea9",
+      "bytes": 221522,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "expression": "serious",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1504
+      },
+      "sourcePath": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+      "sourceSha256": "78e6567f19eec8d9f6635069a24b986912e8674fc2d8e6ff5170facb9e5ba5ca",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.bori.vn.pose.signature",
+      "path": "squad/art-concepts/br-character/bori/bori-vn-pose-signature-v01.webp",
+      "sha256": "94e3250a01515273c5254d7d519240e8833d8cd03694a987e92d28093ec33ff6",
+      "bytes": 219518,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "expression": "signature",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1504
+      },
+      "sourcePath": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+      "sourceSha256": "78e6567f19eec8d9f6635069a24b986912e8674fc2d8e6ff5170facb9e5ba5ca",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    }
+  }
+}
