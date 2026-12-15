@@ -147,3 +147,30 @@
   background:#0b1527d9 url("./ux-r-art/ux-r-pause-v01.webp") center/100% 100% no-repeat;border-color:transparent;
 }
 #hud #btnPause::before{display:none}
+
+/* UX-R management atlas: 9-slice generic frame, divider and navigation.
+   Keep canonical emblems, existing VN records and all controls/labels intact. */
+#scrHero #heroDetail:not(:empty){
+  border:12px solid transparent;
+  border-image:url("./ux-r-art/ux-r-management-frame-v01.webp") 48 stretch;
+  background:linear-gradient(155deg,#20324d65,#101d3280);
+  padding:8px;
+  margin-top:12px;
+}
+#scrHero .ux-bond-stages h4,
+:is(#scrHero,#scrSet,#scrNotes,#scrLog,#scrUpg):not(.field-screen)>.sheet>h2{
+  border-bottom:0;
+  background:url("./ux-r-art/ux-r-section-divider-v01.webp") center bottom/min(100%,250px) 16px no-repeat;
+  padding-bottom:17px;
+}
+:is(#scrLevels .back,#heroBack,#upgBack,#setBack,#resMenu,#cardGo)::before{
+  content:"";display:inline-block;flex:none;width:22px;height:22px;margin-right:5px;vertical-align:middle;
+  background:url("./ux-r-art/ux-r-management-nav-v01.webp") 0 0/400% 100% no-repeat;pointer-events:none;
+}
+#cardGo::before{background-position:33.3333% 0}
+#resMenu::before{background-position:66.6667% 0}
+#scrSet>.sheet>h2::before{
+  content:"";display:inline-block;flex:none;width:27px;height:27px;margin-right:5px;vertical-align:middle;
+  background:url("./ux-r-art/ux-r-management-nav-v01.webp") 100% 0/400% 100% no-repeat;pointer-events:none;
+}
+@media(max-width:350px){#scrHero #heroDetail:not(:empty){border-width:9px;padding:5px}}

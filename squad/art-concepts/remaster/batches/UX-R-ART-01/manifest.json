@@ -5,7 +5,7 @@
   "notes": [
     "No official emblem replacement; current emblem remains canonical.",
     "Region original retained in Drive only due to raw GitHub transfer error; derivative verified.",
-    "Management atlas candidate only; no runtime dependency.",
+    "Management atlas: generic frame, separator and navigation icons extracted and bound; incompatible crests omitted.",
     "P01-P06 region banner derivatives now produced; P04-P06 original stored in existing Drive folder. Browser verification pending."
   ],
   "sources": [
@@ -158,6 +158,48 @@
       "driveId": "1fNtkuAHA7o8NdIXCLPUXrSLa5PhSiIQk",
       "source": "region-p04-p06-strip-v01.png",
       "binding": "3 rows: P04 mushroom forest, P05 lava canyon power plant, P06 amusement park; level-grid region headings",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-section-divider-v01.webp",
+      "gitBlobSha": "4aa8f16ba708ef4b7b95a133a1ae3ad1ef42894f",
+      "bytes": 6782,
+      "dimensions": [
+        340,
+        48
+      ],
+      "sha256": "bb3bf7e37431268dab5151b65f3a510711e82c3a8eb1a9a0fa49a9931de9c7e4",
+      "driveId": "1BOBKe7jWETuAbTELuZr220PUM-xMb52J",
+      "source": "management-atlas-v01.png",
+      "binding": "generic divider: management titles and bond subsection",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-management-frame-v01.webp",
+      "gitBlobSha": "131ad9600dfc675e38945f0eea4fd41adc9de867",
+      "bytes": 6714,
+      "dimensions": [
+        144,
+        144
+      ],
+      "sha256": "2a43b10ad2d51e219fe5e8311ea624e2caff483aaf51e71b625c7ebc27b10d85",
+      "driveId": "1pM-a5qGdqimqz_f078ir09DzkgbpAVWn",
+      "source": "management-atlas-v01.png",
+      "binding": "emblem-free 9-slice: companion detail panel",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-management-nav-v01.webp",
+      "gitBlobSha": "35e1d8033f9fa3f48abb5cfa303d99ac76ef4296",
+      "bytes": 7874,
+      "dimensions": [
+        256,
+        64
+      ],
+      "sha256": "a112c1bca292550c691f046ea307f677702bd935a4f6da8db1ef41038ea92bf7",
+      "driveId": "1BD7jT0rrlbItvmIaGXnu7kO_woxdQaH0",
+      "source": "management-atlas-v01.png",
+      "binding": "4 cells: back, forward, home, settings; existing DOM buttons/headings",
       "status": "PRODUCT_BOUND_UNVERIFIED"
     }
   ]
