@@ -2707,6 +2707,74 @@
       "owner": "VD",
       "status": "READY",
       "notes": "정착 장면 완료 후 V1 한 화면. 고정 시설과 경계 포함."
+    },
+    {
+      "demandId": "demand.ui.town.v1.camp-icons",
+      "assetKey": "ui.town.v1.camp-icons",
+      "scope": "V1",
+      "priority": "P0",
+      "required": true,
+      "kind": "ui",
+      "subjectId": "town-v1",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/art-concepts/remaster/batches/A58/manifest.json",
+        "source:squad/work/village-design/VD06.md#v1"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "VD06 첫 정착지 UI · camp-icons"
+    },
+    {
+      "demandId": "demand.ui.town.v1.camp-plate",
+      "assetKey": "ui.town.v1.camp-plate",
+      "scope": "V1",
+      "priority": "P0",
+      "required": true,
+      "kind": "ui",
+      "subjectId": "town-v1",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/art-concepts/remaster/batches/A58/manifest.json",
+        "source:squad/work/village-design/VD06.md#v1"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "VD06 첫 정착지 UI · camp-plate"
+    },
+    {
+      "demandId": "demand.ui.town.v1.camp-go",
+      "assetKey": "ui.town.v1.camp-go",
+      "scope": "V1",
+      "priority": "P0",
+      "required": true,
+      "kind": "ui",
+      "subjectId": "town-v1",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/art-concepts/remaster/batches/A58/manifest.json",
+        "source:squad/work/village-design/VD06.md#v1"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "VD06 첫 정착지 UI · camp-go"
+    },
+    {
+      "demandId": "demand.ui.town.v1.camp-wing",
+      "assetKey": "ui.town.v1.camp-wing",
+      "scope": "V1",
+      "priority": "P0",
+      "required": true,
+      "kind": "ui",
+      "subjectId": "town-v1",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/art-concepts/remaster/batches/A58/manifest.json",
+        "source:squad/work/village-design/VD06.md#v1"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "VD06 첫 정착지 UI · camp-wing"
     }
   ],
   "assets": [
@@ -3365,20 +3433,20 @@
       }
     },
     {
-      "assetId": "product.background.town.v1.506b6ea78a6b",
+      "assetId": "product.background.town.v1.1d3396130225",
       "category": "background",
       "owner": "VD",
       "sourceRef": {
         "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
         "recordId": "vd06",
-        "commit": "04ca0cbe23ea1020f60439c31f16e16bea6cd5d5"
+        "commit": "15da421a920670514bbbc8b1cc0fe0b7258b3d04"
       },
       "file": {
         "path": "squad/assets/town/vd06.webp",
         "mime": "image/webp",
-        "bytes": 775474,
-        "sha256": "01059ed0ff19a22522e8ef7c5f3efae2c97b216ae04bdf714fb37c2f20a0aa1d",
-        "gitBlobSha": "506b6ea78a6b9feba4733c89897dfd7aa78e3689",
+        "bytes": 874692,
+        "sha256": "defd9a5be936001c5db91a7e841fa49711d89690c7dea4a43202c6f3b75c4e7e",
+        "gitBlobSha": "1d339613022569b1195b4008d745d8703725dc32",
         "width": 941,
         "height": 1672
       },
@@ -3405,7 +3473,179 @@
           {
             "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
             "recordId": "vd06",
-            "commit": "04ca0cbe23ea1020f60439c31f16e16bea6cd5d5"
+            "commit": "15da421a920670514bbbc8b1cc0fe0b7258b3d04"
+          }
+        ],
+        "approvalRef": "squad/work/village-design/VD06.md#v1"
+      }
+    },
+    {
+      "assetId": "product.ui.town.v1.camp-icons.e05e9ded9216",
+      "category": "ui",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
+        "recordId": "vd06",
+        "commit": "15da421a920670514bbbc8b1cc0fe0b7258b3d04"
+      },
+      "file": {
+        "path": "squad/assets/town/camp-icons.webp",
+        "mime": "image/webp",
+        "bytes": 27346,
+        "sha256": "797bf70ccd35c750d4d6d670f30d73e1768f8ef5ae9f77cf9f6e8e180fe1510d",
+        "gitBlobSha": "e05e9ded9216bc564043e11e650c90433580c96f",
+        "width": 512,
+        "height": 128
+      },
+      "semantic": {
+        "subjectId": "town-v1",
+        "variant": "VD06"
+      },
+      "render": {
+        "fit": "contain",
+        "alpha": "transparent",
+        "layer": "hud"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/village-design/VD06.md#v1"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
+            "recordId": "vd06",
+            "commit": "15da421a920670514bbbc8b1cc0fe0b7258b3d04"
+          }
+        ],
+        "approvalRef": "squad/work/village-design/VD06.md#v1"
+      }
+    },
+    {
+      "assetId": "product.ui.town.v1.camp-plate.4f9968b6b8cb",
+      "category": "ui",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
+        "recordId": "vd06",
+        "commit": "15da421a920670514bbbc8b1cc0fe0b7258b3d04"
+      },
+      "file": {
+        "path": "squad/assets/town/camp-plate.webp",
+        "mime": "image/webp",
+        "bytes": 17880,
+        "sha256": "dbf7a471be3099c3b8ac882a66c5a8d4c2e18ac224d222f782c7e9a8a62a5b30",
+        "gitBlobSha": "4f9968b6b8cba1f1f3434d2da790b6d0297feebb",
+        "width": 480,
+        "height": 152
+      },
+      "semantic": {
+        "subjectId": "town-v1",
+        "variant": "VD06"
+      },
+      "render": {
+        "fit": "contain",
+        "alpha": "transparent",
+        "layer": "hud"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/village-design/VD06.md#v1"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
+            "recordId": "vd06",
+            "commit": "15da421a920670514bbbc8b1cc0fe0b7258b3d04"
+          }
+        ],
+        "approvalRef": "squad/work/village-design/VD06.md#v1"
+      }
+    },
+    {
+      "assetId": "product.ui.town.v1.camp-go.c8447bf5c8dc",
+      "category": "ui",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
+        "recordId": "vd06",
+        "commit": "15da421a920670514bbbc8b1cc0fe0b7258b3d04"
+      },
+      "file": {
+        "path": "squad/assets/town/camp-go.webp",
+        "mime": "image/webp",
+        "bytes": 21438,
+        "sha256": "1d911215ca21769978bc4bff7ced759196d7f8cac9474d8a44fe5b99a19e4a25",
+        "gitBlobSha": "c8447bf5c8dc9ff9cb60867f54ebb1d9555aa6ee",
+        "width": 540,
+        "height": 170
+      },
+      "semantic": {
+        "subjectId": "town-v1",
+        "variant": "VD06"
+      },
+      "render": {
+        "fit": "contain",
+        "alpha": "transparent",
+        "layer": "hud"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/village-design/VD06.md#v1"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
+            "recordId": "vd06",
+            "commit": "15da421a920670514bbbc8b1cc0fe0b7258b3d04"
+          }
+        ],
+        "approvalRef": "squad/work/village-design/VD06.md#v1"
+      }
+    },
+    {
+      "assetId": "product.ui.town.v1.camp-wing.77fa48924e71",
+      "category": "ui",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
+        "recordId": "vd06",
+        "commit": "15da421a920670514bbbc8b1cc0fe0b7258b3d04"
+      },
+      "file": {
+        "path": "squad/assets/town/camp-wing.webp",
+        "mime": "image/webp",
+        "bytes": 13794,
+        "sha256": "db0eb5cc23a782ab7376c0bd7c0a02e91ad00a50cae94273222b740d2ad0dc95",
+        "gitBlobSha": "77fa48924e711f1963f1f67bd7f260cbcd3ef084",
+        "width": 200,
+        "height": 78
+      },
+      "semantic": {
+        "subjectId": "town-v1",
+        "variant": "VD06"
+      },
+      "render": {
+        "fit": "contain",
+        "alpha": "transparent",
+        "layer": "hud"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/village-design/VD06.md#v1"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
+            "recordId": "vd06",
+            "commit": "15da421a920670514bbbc8b1cc0fe0b7258b3d04"
           }
         ],
         "approvalRef": "squad/work/village-design/VD06.md#v1"
@@ -3668,7 +3908,39 @@
       "assetKey": "background.town.v1",
       "status": "APPROVED_ASSET",
       "visibilityRef": "firstSettlementComplete",
-      "assetId": "product.background.town.v1.506b6ea78a6b",
+      "assetId": "product.background.town.v1.1d3396130225",
+      "approvalRef": "squad/work/village-design/VD06.md#v1"
+    },
+    {
+      "demandId": "demand.ui.town.v1.camp-icons",
+      "assetKey": "ui.town.v1.camp-icons",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "firstSettlementComplete",
+      "assetId": "product.ui.town.v1.camp-icons.e05e9ded9216",
+      "approvalRef": "squad/work/village-design/VD06.md#v1"
+    },
+    {
+      "demandId": "demand.ui.town.v1.camp-plate",
+      "assetKey": "ui.town.v1.camp-plate",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "firstSettlementComplete",
+      "assetId": "product.ui.town.v1.camp-plate.4f9968b6b8cb",
+      "approvalRef": "squad/work/village-design/VD06.md#v1"
+    },
+    {
+      "demandId": "demand.ui.town.v1.camp-go",
+      "assetKey": "ui.town.v1.camp-go",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "firstSettlementComplete",
+      "assetId": "product.ui.town.v1.camp-go.c8447bf5c8dc",
+      "approvalRef": "squad/work/village-design/VD06.md#v1"
+    },
+    {
+      "demandId": "demand.ui.town.v1.camp-wing",
+      "assetKey": "ui.town.v1.camp-wing",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "firstSettlementComplete",
+      "assetId": "product.ui.town.v1.camp-wing.77fa48924e71",
       "approvalRef": "squad/work/village-design/VD06.md#v1"
     }
   ]

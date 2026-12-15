@@ -16,49 +16,71 @@
 }
 [data-camp] #townStage::after { display:none }
 [data-camp] #townDay { color:#f7dfb2; font-size:12px }
-[data-camp] .town-res { max-width:210px; gap:4px }
+[data-camp] .town-res { max-width:210px; gap:4px; justify-self:end; justify-content:flex-end }
 [data-camp] .town-res > span { background:#10213eea; border:1px solid #d8b57499; padding:3px 6px; font-size:13px }
 .camp-pin {
   position:absolute; transform:translateX(-50%); width:34%; height:12%;
   background:none; border:0; padding:0; display:flex; align-items:start; justify-content:center;
 }
 .camp-pin span {
-  position:relative; padding:6px 15px; color:#fff1ce; white-space:nowrap;
-  background:linear-gradient(#294569,#101e38); font:bold 15px/1.2 var(--body);
-  border:1px solid #ffe5a4; border-radius:5px;
-  box-shadow:inset 0 0 0 2px #11243c,inset 0 0 0 3px #a9875377,0 3px 6px #2314309c;
+  position:relative; padding:10px 18px; min-width:112px; color:#fff1ce;
+  background:center/100% 100% no-repeat url('./town/camp-plate.webp');
+  filter:drop-shadow(0 3px 3px #14112db3); text-shadow:0 2px 2px #080d27;
+  white-space:nowrap; font:700 15px/1.2 var(--body);
 }
-.camp-pin span::before { content:'◆'; color:#f7ca75; font-size:11px; margin-right:6px }
 .camp-pin span::after {
-  content:''; position:absolute; top:100%; left:calc(50% - 6px);
+  content:''; position:absolute; top:98%; left:calc(50% - 6px);
   border:6px solid transparent; border-top-color:#ffe5a4;
 }
 .camp-pin:active span { filter:brightness(1.4) }
-.camp-actors i {
-  position:absolute; width:7.2%; aspect-ratio:3/4; background-size:300% 300%;
-  transform:translate(-50%,-100%); image-rendering:pixelated;
+.camp-pin span.novel::before {
+  content:''; position:absolute; top:3px; right:6px; width:8px; height:8px;
+  background:#fa7753; border:1px solid #ffe2a3; border-radius:50%;
 }
-@media (prefers-reduced-motion:no-preference) {
-  #scrTown:not([inert]) .camp-actors i { animation:camp-idle 2.2s ease-in-out infinite alternate }
-  .camp-actors i:nth-child(2) { animation-delay:-1.3s }
-}
-@keyframes camp-idle { to { translate:0 -2px } }
 .first-camp output:not(:empty) {
   position:absolute; top:34%; left:50%; transform:translateX(-50%); z-index:2;
   width:min(68%,300px); background:#10203af5; padding:12px; border:1px solid #eac787;
   border-radius:10px; color:ivory; white-space:pre-line; pointer-events:none;
 }
-[data-camp] .town-dock { flex-direction:row-reverse; gap:6px }
-[data-camp] .town-shortcuts { flex:1; gap:4px; display:flex; flex-wrap:nowrap }
-[data-camp] .town-shortcut {
-  flex:1; width:auto; min-width:44px; min-height:58px; padding:4px 1px;
-  background:linear-gradient(#284263,#101d35); border:1px solid #e7c78e;
-  font:700 13px var(--body); border-radius:8px
+#scrTown[data-camp] .town-strip { width:100%; margin-bottom:0 }
+#scrTown[data-camp] .town-dock {
+  flex-direction:row-reverse; gap:2px; align-items:center;
+  padding:9px 9px max(9px,env(safe-area-inset-bottom));
+  background:linear-gradient(#203354fa,#09132b 80%); border-top:2px solid #dcb780;
+  box-shadow:0 -6px 22px #050f27b3,inset 0 3px 0 #101934,inset 0 4px 0 #c39e6455;
 }
-[data-camp] .town-shortcut i.hud-art { width:28px; height:28px }
-#scrTown[data-camp] #btnPlay { min-width:0; width:31%; flex:0 0 31%; justify-content:center; padding:3px; gap:3px; min-height:60px; border-radius:9px }
-[data-camp] #btnPlay b { font-size:23px }
-[data-camp] #btnPlay .hud-art { width:30px; height:30px }
+[data-camp] .town-shortcuts { flex:1; gap:0; display:flex; padding:0 }
+[data-camp] .town-shortcut {
+  position:relative; flex:1; width:auto; min-width:44px; min-height:62px;
+  padding:0; gap:3px; background:none; border:0; box-shadow:none;
+  font:700 13px/1.2 var(--body); color:#ffedca; text-shadow:0 2px 3px #080b20;
+}
+[data-camp] .town-shortcut[aria-expanded=true] { background:linear-gradient(transparent,#e1ae5138); color:white }
+[data-camp] .town-shortcut:not(:last-child)::before {
+  content:''; position:absolute; right:0; top:8%; width:1px; height:84%;
+  background:linear-gradient(transparent,#e0bb7888,transparent)
+}
+[data-camp] .town-shortcut i:first-child {
+  display:block; width:32px; height:32px; font-size:0;
+  background:url('./town/camp-icons.webp') var(--icon,0%) center / 400% 100% no-repeat;
+  filter:drop-shadow(0 2px 1px #060a22);
+}
+[data-camp] #btnTownCamp { --icon:33.3333% }
+[data-camp] #btnTownMates { --icon:66.6667% }
+[data-camp] #btnTownMenu { --icon:100% }
+#scrTown[data-camp] #btnPlay {
+  flex:0 0 35%; min-width:0; min-height:60px; padding:0; gap:3px; justify-content:center;
+  background:center/100% 100% no-repeat url('./town/camp-go.webp');
+  color:#ffedbd; border:0; box-shadow:none; text-shadow:0 2px 3px #020633;
+  filter:drop-shadow(0 1px 4px #fdba4766)
+}
+[data-camp] #btnPlay b { font:900 22px/1 var(--body); letter-spacing:2px }
+[data-camp] #btnPlay small { color:#fff0d6; font-size:11px }
+[data-camp] #btnPlay .hud-art {
+  width:clamp(36px,10vw,52px); height:36px; background:center/contain no-repeat url('./town/camp-wing.webp');
+  filter:drop-shadow(0 2px 2px #020626)
+}
+[data-camp] .town-dock button:active { transform:translateY(2px); opacity:.82 }
 .btn.camp-roster { display:none }
 #scrTown[data-camp]:not([hidden]) ~ :is(#scrLevels,#scrUpg) .camp-roster { display:block; margin:8px 0; width:100%; min-height:44px }
 #scrTown[data-camp]:not([hidden]) ~ :is(#scrLevels,#scrUpg) .sheet {
@@ -67,8 +89,7 @@
 }
 #scrTown[data-camp] ~ :is(#scrLevels,#scrUpg) h2 { text-shadow:0 2px 4px #071630; color:#ffdfa1 }
 #scrTown[data-camp] ~ #scrUpg .upg { background:#20334f; border:1px solid #a38c6355 }
-[data-camp] .camp-pin span.novel { border-color:#ffcb6b; box-shadow:0 0 9px #ffad40 }
-[data-camp] .town-top { padding:5px 10px; background:#0e213cdd; border-color:#dabc80 }
+[data-camp] .town-top { padding:7px 14px; background:center/100% 100% no-repeat url("./town/camp-plate.webp"); border:0; text-align:center; box-shadow:none }
 /* Shared UX-R palette (#419), scoped to first settlement. */
 #scrTown[data-camp] ~ :is(#scrLevels,#scrUpg) {
   --panel:#15233c; --panel2:#20324d; --edge:#0a1324; --line:#a9b6cd38;
@@ -91,3 +112,8 @@
     filter:blur(14px) brightness(.52);
   }
 }
+[data-camp] .town-visit-list button {
+  background:#0c1d39eb; border:1px solid #d3b37c; color:#fff2d6;
+  border-radius:22px; padding-inline:14px;
+}
+[data-camp] .town-visit-list button::before { color:#ffda8c }
