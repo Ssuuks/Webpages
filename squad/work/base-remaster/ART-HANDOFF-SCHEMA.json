@@ -705,6 +705,51 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "required": [
+              "category",
+              "semantic"
+            ],
+            "properties": {
+              "category": {
+                "const": "fullbody"
+              },
+              "semantic": {
+                "required": [
+                  "variant"
+                ],
+                "properties": {
+                  "variant": {
+                    "const": "vn-expression"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "semantic": {
+                "required": [
+                  "actorId",
+                  "expression",
+                  "outfit"
+                ],
+                "properties": {
+                  "expression": {
+                    "enum": [
+                      "normal",
+                      "happy",
+                      "sad",
+                      "serious",
+                      "signature"
+                    ]
+                  }
+                }
+              }
+            }
+          }
         }
       ],
       "additionalProperties": false
