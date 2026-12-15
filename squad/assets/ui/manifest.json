@@ -3146,6 +3146,301 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "hud.gauge.boss.frame",
+      "path": "hud/hud-gauge-boss-frame.png",
+      "category": "hud",
+      "usage": "보스 또는 주요 게이지 외곽",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          23,
+          733,
+          509,
+          105
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 509,
+      "height": 105,
+      "aspectRatio": 4.847619047619047,
+      "sha256": "2667722c7f4818204e13cea4c95c85e7caec88e2381700f72371353a3365bdc8",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 36347,
+        "partialPixels": 6225
+      },
+      "recommendedDisplay": [
+        255,
+        52
+      ],
+      "renderMode": "gauge-frame",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.gauge.compact.frame",
+      "path": "hud/hud-gauge-compact-frame.png",
+      "category": "hud",
+      "usage": "소형 게이지 외곽",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          40,
+          901,
+          475,
+          57
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 475,
+      "height": 57,
+      "aspectRatio": 8.333333333333334,
+      "sha256": "9ece5e29de331bcbbecc5e2c89a372f5bfa08c9413f189717f693b29bebcc03f",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 15611,
+        "partialPixels": 6349
+      },
+      "recommendedDisplay": [
+        233,
+        24
+      ],
+      "renderMode": "gauge-frame",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.gauge.fill.red",
+      "path": "hud/hud-gauge-fill-red.png",
+      "category": "hud",
+      "usage": "체력 게이지 채움",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          560,
+          759,
+          445,
+          49
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 445,
+      "height": 49,
+      "aspectRatio": 9.081632653061224,
+      "sha256": "7fd643128a277273ce70c23f9c429209c7155dfd593ad84ecbd0a605feba66b3",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 4727,
+        "partialPixels": 2650
+      },
+      "recommendedDisplay": [
+        210,
+        19
+      ],
+      "renderMode": "gauge-fill",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.gauge.fill.cyan",
+      "path": "hud/hud-gauge-fill-cyan.png",
+      "category": "hud",
+      "usage": "청색 진행 게이지 채움",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          1058,
+          759,
+          445,
+          49
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 445,
+      "height": 49,
+      "aspectRatio": 9.081632653061224,
+      "sha256": "2baeb83a1fa5d406456a05ad8d9f3b0d70d759737ca7f15338bdeabc4bf5751a",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 4727,
+        "partialPixels": 2718
+      },
+      "recommendedDisplay": [
+        210,
+        19
+      ],
+      "renderMode": "gauge-fill",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.gauge.fill.gold",
+      "path": "hud/hud-gauge-fill-gold.png",
+      "category": "hud",
+      "usage": "금색 진행 게이지 채움",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          558,
+          904,
+          441,
+          49
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 441,
+      "height": 49,
+      "aspectRatio": 9,
+      "sha256": "23c365fb3535c94dddfd6d9e4aaeecb192b4d73cddf08cb384257bc9f6cd4322",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 4656,
+        "partialPixels": 3005
+      },
+      "recommendedDisplay": [
+        210,
+        19
+      ],
+      "renderMode": "gauge-fill",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "control.slider.track",
+      "path": "controls/control-slider-track.png",
+      "category": "controls",
+      "usage": "슬라이더 트랙",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          1058,
+          907,
+          352,
+          42
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 352,
+      "height": 42,
+      "aspectRatio": 8.380952380952381,
+      "sha256": "6ecc5963def619efa1471c662d82301f7edc76ffb6b6fbe05b019549b3cdd14d",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 3392,
+        "partialPixels": 2133
+      },
+      "recommendedDisplay": [
+        171,
+        16
+      ],
+      "renderMode": "horizontal-expand",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate-slice-browser-unverified",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "slice": {
+        "top": 9,
+        "right": 22,
+        "bottom": 9,
+        "left": 22,
+        "unit": "px",
+        "basis": "rounded ends plus crop margin"
+      }
+    },
+    {
+      "id": "control.slider.knob",
+      "path": "controls/control-slider-knob.png",
+      "category": "controls",
+      "usage": "슬라이더 손잡이",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          1434,
+          897,
+          63,
+          62
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 63,
+      "height": 62,
+      "aspectRatio": 1.0161290322580645,
+      "sha256": "8530ea007b9af4954cfd0ec3b11d23dc2a0d0f591e038c6168dc60aafec1e069",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 1650,
+        "partialPixels": 416
+      },
+      "recommendedDisplay": [
+        26,
+        26
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ],
   "aliases": {
