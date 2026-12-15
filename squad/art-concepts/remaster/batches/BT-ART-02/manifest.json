@@ -283,7 +283,580 @@
         "runtimeReady": false
       },
       "sha256": "d0805610715ae6460b3e1b57c503d884e88db363115e4c3a5dbf8445030a0eb7",
-      "bytes": 35436
+      "bytes": 35436,
+      "s05Production": {
+        "workId": "BT-S05-C",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+          "recordId": "hero_mungchi",
+          "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+          "sha256": "a8409d6a45c45f94b7150945a18fc9e01cfcc7f88a992584b265bd3be7e2cf98",
+          "description": "기존 채택 hero_mungchi 디자인 원화"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "hero_mungchi",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "a64a9cb58f7205f7e7e925069c6233b764088ee11b8d12ec011a1aefffa40fe5"
+          }
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/hero_mungchi-s05-master-r01.png",
+          "role": "high-resolution ImageGen master using the adopted hero design and hero_mungchi standard motion sheet as two image references",
+          "dimensions": [
+            1619,
+            971
+          ],
+          "format": "RGBA PNG",
+          "bytes": 2829745,
+          "sha256": "8a8bf7ae3921e61e5a07dcf4d98ec8b89e9b6dac410bfade4f8a9b4e10ab0e1a",
+          "gitBlobSha": "9017eb9cc1afb81b370b9a0b380f4ade92fbb911"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/hero_mungchi-s05-hd2-r01.png",
+          "dimensions": [
+            540,
+            44
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit 5x3 source frame map; per-character fixed scale; area-downsample into standard manifest rects; binary alpha; frame grounds and anchors aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "walkA_contactR",
+              "sourceCellRect": [
+                0,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                66,
+                18,
+                206,
+                286
+              ],
+              "productRect": [
+                0,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.11972,
+              "groundAlignPx": 9,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passL",
+              "sourceCellRect": [
+                324,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                390,
+                17,
+                195,
+                284
+              ],
+              "productRect": [
+                36,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.11972,
+              "groundAlignPx": 9,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_contactL",
+              "sourceCellRect": [
+                648,
+                0,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                705,
+                18,
+                196,
+                282
+              ],
+              "productRect": [
+                72,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.11972,
+              "groundAlignPx": 9,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passR",
+              "sourceCellRect": [
+                971,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1027,
+                18,
+                192,
+                282
+              ],
+              "productRect": [
+                108,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.11972,
+              "groundAlignPx": 9,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactR",
+              "sourceCellRect": [
+                1295,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1343,
+                11,
+                199,
+                292
+              ],
+              "productRect": [
+                144,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.11972,
+              "groundAlignPx": 8,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passL",
+              "sourceCellRect": [
+                0,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                73,
+                337,
+                200,
+                281
+              ],
+              "productRect": [
+                180,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.11972,
+              "groundAlignPx": 9,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactL",
+              "sourceCellRect": [
+                324,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                390,
+                337,
+                201,
+                285
+              ],
+              "productRect": [
+                216,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.11972,
+              "groundAlignPx": 9,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passR",
+              "sourceCellRect": [
+                648,
+                324,
+                323,
+                323
+              ],
+              "sourceContentRect": [
+                703,
+                337,
+                202,
+                283
+              ],
+              "productRect": [
+                252,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.11972,
+              "groundAlignPx": 9,
+              "productBottom": 42
+            },
+            {
+              "id": "idle_up",
+              "sourceCellRect": [
+                971,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                1019,
+                338,
+                201,
+                280
+              ],
+              "productRect": [
+                288,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.11972,
+              "groundAlignPx": 8,
+              "productBottom": 41
+            },
+            {
+              "id": "idle_down",
+              "sourceCellRect": [
+                1295,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                1337,
+                343,
+                205,
+                278
+              ],
+              "productRect": [
+                324,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.11972,
+              "groundAlignPx": 9,
+              "productBottom": 41
+            },
+            {
+              "id": "ko_sit",
+              "sourceCellRect": [
+                0,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                62,
+                734,
+                220,
+                211
+              ],
+              "productRect": [
+                360,
+                12,
+                36,
+                32
+              ],
+              "anchor": [
+                18,
+                30
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.11972,
+              "groundAlignPx": 5,
+              "productBottom": 29
+            },
+            {
+              "id": "cast_raise",
+              "sourceCellRect": [
+                324,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                371,
+                663,
+                221,
+                280
+              ],
+              "productRect": [
+                396,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.11972,
+              "groundAlignPx": 9,
+              "productBottom": 42
+            },
+            {
+              "id": "cast_thrust",
+              "sourceCellRect": [
+                648,
+                647,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                671,
+                663,
+                284,
+                280
+              ],
+              "productRect": [
+                432,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.11972,
+              "groundAlignPx": 9,
+              "productBottom": 42
+            },
+            {
+              "id": "look",
+              "sourceCellRect": [
+                971,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1016,
+                663,
+                205,
+                280
+              ],
+              "productRect": [
+                468,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.11972,
+              "groundAlignPx": 8,
+              "productBottom": 41
+            },
+            {
+              "id": "look_blink",
+              "sourceCellRect": [
+                1295,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1337,
+                667,
+                207,
+                277
+              ],
+              "productRect": [
+                504,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.11972,
+              "groundAlignPx": 9,
+              "productBottom": 41
+            }
+          ],
+          "bytes": 24512,
+          "sha256": "b58e5f9af06e24fad63d1ca352d140a6c7ed0418d2c17e53f4d7979b7f2260d6",
+          "gitBlobSha": "330a927fefb82865ea37f73c78bf3e6386fe88ee"
+        },
+        "clips": [
+          {
+            "id": "hero.walk",
+            "sequence": [
+              "walkA_contactR",
+              "walkA_passL",
+              "walkA_contactL",
+              "walkA_passR",
+              "walkB_contactR",
+              "walkB_passL",
+              "walkB_contactL",
+              "walkB_passR"
+            ],
+            "fps": 9,
+            "loop": true
+          },
+          {
+            "id": "hero.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          {
+            "id": "hero.ko",
+            "sequence": [
+              "ko_sit"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.cast",
+            "sequence": [
+              "cast_raise",
+              "cast_thrust"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.look",
+            "sequence": [
+              "look"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.blink",
+            "sequence": [
+              "look_blink"
+            ],
+            "fps": null,
+            "loop": false
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            18,
+            42
+          ],
+          "normalizedAnchor": [
+            0.5,
+            0.9545454545454546
+          ],
+          "sameForEveryFrame": false,
+          "frameGroundRows": [
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            41,
+            41,
+            41,
+            42,
+            42,
+            41,
+            41
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab hero 15-frame comparison at normal and reduced speeds for all nine products; hero_mungchi actual battle HD render confirms the existing hero consumption path"
+        }
+      }
     },
     {
       "catalogId": "bhero:fox",
@@ -559,7 +1132,580 @@
         "runtimeReady": false
       },
       "sha256": "3cf1248111045a3a2e6579430325dfc9fc55ce30432ce313b7d2c590a93f5bbf",
-      "bytes": 33316
+      "bytes": 33316,
+      "s05Production": {
+        "workId": "BT-S05-C",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+          "recordId": "hero_fox",
+          "commit": "4e23e990053de4ea5698e84e4a30a9c0c560c4f0",
+          "sha256": "35173ad3182f65210d200a2e5e7841c0a0a15d924c2aaae59814720617575359",
+          "description": "기존 채택 hero_fox 디자인 원화"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "hero_mungchi",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "a64a9cb58f7205f7e7e925069c6233b764088ee11b8d12ec011a1aefffa40fe5"
+          }
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/hero_fox-s05-master-r01.png",
+          "role": "high-resolution ImageGen master using the adopted hero design and hero_mungchi standard motion sheet as two image references",
+          "dimensions": [
+            1619,
+            971
+          ],
+          "format": "RGBA PNG",
+          "bytes": 1614837,
+          "sha256": "f526a21dbf568ff69239ff9f9812906cbcf5d57ff049f5171c2404d31a1dd081",
+          "gitBlobSha": "cec4d4ea9c8e847f94ed69687d1b6ce7ecacb192"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/hero_fox-s05-hd2-r01.png",
+          "dimensions": [
+            540,
+            44
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit 5x3 source frame map; per-character fixed scale; area-downsample into standard manifest rects; binary alpha; frame grounds and anchors aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "walkA_contactR",
+              "sourceCellRect": [
+                0,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                90,
+                8,
+                157,
+                297
+              ],
+              "productRect": [
+                0,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passL",
+              "sourceCellRect": [
+                324,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                411,
+                8,
+                158,
+                296
+              ],
+              "productRect": [
+                36,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_contactL",
+              "sourceCellRect": [
+                648,
+                0,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                735,
+                10,
+                156,
+                291
+              ],
+              "productRect": [
+                72,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passR",
+              "sourceCellRect": [
+                971,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1059,
+                8,
+                148,
+                292
+              ],
+              "productRect": [
+                108,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactR",
+              "sourceCellRect": [
+                1295,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1372,
+                11,
+                157,
+                294
+              ],
+              "productRect": [
+                144,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passL",
+              "sourceCellRect": [
+                0,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                89,
+                333,
+                156,
+                292
+              ],
+              "productRect": [
+                180,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactL",
+              "sourceCellRect": [
+                324,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                411,
+                333,
+                159,
+                293
+              ],
+              "productRect": [
+                216,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passR",
+              "sourceCellRect": [
+                648,
+                324,
+                323,
+                323
+              ],
+              "sourceContentRect": [
+                730,
+                336,
+                159,
+                286
+              ],
+              "productRect": [
+                252,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "idle_up",
+              "sourceCellRect": [
+                971,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                1057,
+                331,
+                161,
+                291
+              ],
+              "productRect": [
+                288,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 3,
+              "productBottom": 41
+            },
+            {
+              "id": "idle_down",
+              "sourceCellRect": [
+                1295,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                1377,
+                342,
+                161,
+                283
+              ],
+              "productRect": [
+                324,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 4,
+              "productBottom": 41
+            },
+            {
+              "id": "ko_sit",
+              "sourceCellRect": [
+                0,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                76,
+                708,
+                211,
+                232
+              ],
+              "productRect": [
+                360,
+                12,
+                36,
+                32
+              ],
+              "anchor": [
+                18,
+                30
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.12931,
+              "groundAlignPx": 0,
+              "productBottom": 29
+            },
+            {
+              "id": "cast_raise",
+              "sourceCellRect": [
+                324,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                405,
+                656,
+                186,
+                296
+              ],
+              "productRect": [
+                396,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "cast_thrust",
+              "sourceCellRect": [
+                648,
+                647,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                715,
+                664,
+                212,
+                288
+              ],
+              "productRect": [
+                432,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "look",
+              "sourceCellRect": [
+                971,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1046,
+                651,
+                167,
+                302
+              ],
+              "productRect": [
+                468,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 1,
+              "productBottom": 41
+            },
+            {
+              "id": "look_blink",
+              "sourceCellRect": [
+                1295,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1372,
+                656,
+                165,
+                298
+              ],
+              "productRect": [
+                504,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 2,
+              "productBottom": 41
+            }
+          ],
+          "bytes": 25553,
+          "sha256": "9ef2ef17d10ada9112f7a4a1e9a62d395e40b4a174615eeebb82d4f16be1d390",
+          "gitBlobSha": "9dfa785d8c6691fdd260763865324df6dc79fe41"
+        },
+        "clips": [
+          {
+            "id": "hero.walk",
+            "sequence": [
+              "walkA_contactR",
+              "walkA_passL",
+              "walkA_contactL",
+              "walkA_passR",
+              "walkB_contactR",
+              "walkB_passL",
+              "walkB_contactL",
+              "walkB_passR"
+            ],
+            "fps": 9,
+            "loop": true
+          },
+          {
+            "id": "hero.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          {
+            "id": "hero.ko",
+            "sequence": [
+              "ko_sit"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.cast",
+            "sequence": [
+              "cast_raise",
+              "cast_thrust"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.look",
+            "sequence": [
+              "look"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.blink",
+            "sequence": [
+              "look_blink"
+            ],
+            "fps": null,
+            "loop": false
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            18,
+            42
+          ],
+          "normalizedAnchor": [
+            0.5,
+            0.9545454545454546
+          ],
+          "sameForEveryFrame": false,
+          "frameGroundRows": [
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            41,
+            41,
+            41,
+            42,
+            42,
+            41,
+            41
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab hero 15-frame comparison at normal and reduced speeds for all nine products; hero_mungchi actual battle HD render confirms the existing hero consumption path"
+        }
+      }
     },
     {
       "catalogId": "bhero:bori",
@@ -835,7 +1981,580 @@
         "runtimeReady": false
       },
       "sha256": "22dc2e18a4af271a3abc9548c5870c5e967fa6c995cb0defc5d666e8b3114c8e",
-      "bytes": 48985
+      "bytes": 48985,
+      "s05Production": {
+        "workId": "BT-S05-C",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+          "recordId": "hero_bori",
+          "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+          "sha256": "78e6567f19eec8d9f6635069a24b986912e8674fc2d8e6ff5170facb9e5ba5ca",
+          "description": "기존 채택 hero_bori 디자인 원화"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "hero_mungchi",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "a64a9cb58f7205f7e7e925069c6233b764088ee11b8d12ec011a1aefffa40fe5"
+          }
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/hero_bori-s05-master-r01.png",
+          "role": "high-resolution ImageGen master using the adopted hero design and hero_mungchi standard motion sheet as two image references",
+          "dimensions": [
+            1619,
+            971
+          ],
+          "format": "RGBA PNG",
+          "bytes": 1826521,
+          "sha256": "87edf827ebb4db4d1e59803e019be6dcee14212e3c07aed62a9cc799621176cf",
+          "gitBlobSha": "f22cb3232ee8fda73b3a2651a483a664752a2905"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/hero_bori-s05-hd2-r01.png",
+          "dimensions": [
+            540,
+            44
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit 5x3 source frame map; per-character fixed scale; area-downsample into standard manifest rects; binary alpha; frame grounds and anchors aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "walkA_contactR",
+              "sourceCellRect": [
+                0,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                100,
+                11,
+                157,
+                288
+              ],
+              "productRect": [
+                0,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13889,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passL",
+              "sourceCellRect": [
+                324,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                415,
+                10,
+                157,
+                291
+              ],
+              "productRect": [
+                36,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13889,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_contactL",
+              "sourceCellRect": [
+                648,
+                0,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                728,
+                15,
+                156,
+                284
+              ],
+              "productRect": [
+                72,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13889,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passR",
+              "sourceCellRect": [
+                971,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1044,
+                10,
+                159,
+                289
+              ],
+              "productRect": [
+                108,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13889,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactR",
+              "sourceCellRect": [
+                1295,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1361,
+                15,
+                159,
+                286
+              ],
+              "productRect": [
+                144,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13889,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passL",
+              "sourceCellRect": [
+                0,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                97,
+                337,
+                157,
+                289
+              ],
+              "productRect": [
+                180,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13889,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactL",
+              "sourceCellRect": [
+                324,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                410,
+                336,
+                167,
+                288
+              ],
+              "productRect": [
+                216,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13889,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passR",
+              "sourceCellRect": [
+                648,
+                324,
+                323,
+                323
+              ],
+              "sourceContentRect": [
+                728,
+                334,
+                166,
+                291
+              ],
+              "productRect": [
+                252,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13889,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "idle_up",
+              "sourceCellRect": [
+                971,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                1043,
+                331,
+                162,
+                293
+              ],
+              "productRect": [
+                288,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.13889,
+              "groundAlignPx": 1,
+              "productBottom": 41
+            },
+            {
+              "id": "idle_down",
+              "sourceCellRect": [
+                1295,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                1361,
+                343,
+                159,
+                281
+              ],
+              "productRect": [
+                324,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.13889,
+              "groundAlignPx": 3,
+              "productBottom": 41
+            },
+            {
+              "id": "ko_sit",
+              "sourceCellRect": [
+                0,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                84,
+                709,
+                165,
+                239
+              ],
+              "productRect": [
+                360,
+                12,
+                36,
+                32
+              ],
+              "anchor": [
+                18,
+                30
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.12552,
+              "groundAlignPx": 0,
+              "productBottom": 29
+            },
+            {
+              "id": "cast_raise",
+              "sourceCellRect": [
+                324,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                405,
+                661,
+                173,
+                289
+              ],
+              "productRect": [
+                396,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13889,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "cast_thrust",
+              "sourceCellRect": [
+                648,
+                647,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                712,
+                663,
+                200,
+                287
+              ],
+              "productRect": [
+                432,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13889,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "look",
+              "sourceCellRect": [
+                971,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1042,
+                661,
+                163,
+                289
+              ],
+              "productRect": [
+                468,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13889,
+              "groundAlignPx": 2,
+              "productBottom": 41
+            },
+            {
+              "id": "look_blink",
+              "sourceCellRect": [
+                1295,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1361,
+                663,
+                159,
+                287
+              ],
+              "productRect": [
+                504,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13889,
+              "groundAlignPx": 2,
+              "productBottom": 41
+            }
+          ],
+          "bytes": 29272,
+          "sha256": "004e86ce7c3af9ca35a1c4802a312a307dafa892a0a5cbd7ff5d548117cf0b6d",
+          "gitBlobSha": "9f7c07df9d8c4703ebb5f38aa08522f5bcf8c862"
+        },
+        "clips": [
+          {
+            "id": "hero.walk",
+            "sequence": [
+              "walkA_contactR",
+              "walkA_passL",
+              "walkA_contactL",
+              "walkA_passR",
+              "walkB_contactR",
+              "walkB_passL",
+              "walkB_contactL",
+              "walkB_passR"
+            ],
+            "fps": 9,
+            "loop": true
+          },
+          {
+            "id": "hero.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          {
+            "id": "hero.ko",
+            "sequence": [
+              "ko_sit"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.cast",
+            "sequence": [
+              "cast_raise",
+              "cast_thrust"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.look",
+            "sequence": [
+              "look"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.blink",
+            "sequence": [
+              "look_blink"
+            ],
+            "fps": null,
+            "loop": false
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            18,
+            42
+          ],
+          "normalizedAnchor": [
+            0.5,
+            0.9545454545454546
+          ],
+          "sameForEveryFrame": false,
+          "frameGroundRows": [
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            41,
+            41,
+            41,
+            42,
+            42,
+            41,
+            41
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab hero 15-frame comparison at normal and reduced speeds for all nine products; hero_mungchi actual battle HD render confirms the existing hero consumption path"
+        }
+      }
     },
     {
       "catalogId": "bhero:nabi",
@@ -1111,7 +2830,580 @@
         "runtimeReady": false
       },
       "sha256": "fb1b8e1960296efe2e736087b5af87ea4fb398ca8555498a00e3d669c054c281",
-      "bytes": 40549
+      "bytes": 40549,
+      "s05Production": {
+        "workId": "BT-S05-C",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+          "recordId": "hero_nabi",
+          "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+          "sha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
+          "description": "기존 채택 hero_nabi 디자인 원화"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "hero_mungchi",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "a64a9cb58f7205f7e7e925069c6233b764088ee11b8d12ec011a1aefffa40fe5"
+          }
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/hero_nabi-s05-master-r01.png",
+          "role": "high-resolution ImageGen master using the adopted hero design and hero_mungchi standard motion sheet as two image references",
+          "dimensions": [
+            1619,
+            971
+          ],
+          "format": "RGBA PNG",
+          "bytes": 1730749,
+          "sha256": "3e283e61b4160dc6b63b683cc3bc65960052f0cb04707fafc6c8b4a792ad5bf7",
+          "gitBlobSha": "1ada77cb9693aa7291aaa3261ac6846ff9d5c598"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/hero_nabi-s05-hd2-r01.png",
+          "dimensions": [
+            540,
+            44
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit 5x3 source frame map; per-character fixed scale; area-downsample into standard manifest rects; binary alpha; frame grounds and anchors aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "walkA_contactR",
+              "sourceCellRect": [
+                0,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                69,
+                17,
+                185,
+                292
+              ],
+              "productRect": [
+                0,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13699,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passL",
+              "sourceCellRect": [
+                324,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                400,
+                17,
+                174,
+                292
+              ],
+              "productRect": [
+                36,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13699,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_contactL",
+              "sourceCellRect": [
+                648,
+                0,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                721,
+                20,
+                178,
+                289
+              ],
+              "productRect": [
+                72,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13699,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passR",
+              "sourceCellRect": [
+                971,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1036,
+                15,
+                179,
+                294
+              ],
+              "productRect": [
+                108,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13699,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactR",
+              "sourceCellRect": [
+                1295,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1363,
+                20,
+                188,
+                289
+              ],
+              "productRect": [
+                144,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13699,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passL",
+              "sourceCellRect": [
+                0,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                76,
+                337,
+                172,
+                295
+              ],
+              "productRect": [
+                180,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13699,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactL",
+              "sourceCellRect": [
+                324,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                398,
+                343,
+                179,
+                290
+              ],
+              "productRect": [
+                216,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13699,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passR",
+              "sourceCellRect": [
+                648,
+                324,
+                323,
+                323
+              ],
+              "sourceContentRect": [
+                716,
+                338,
+                166,
+                294
+              ],
+              "productRect": [
+                252,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13699,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "idle_up",
+              "sourceCellRect": [
+                971,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                1042,
+                334,
+                159,
+                299
+              ],
+              "productRect": [
+                288,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.13699,
+              "groundAlignPx": 1,
+              "productBottom": 41
+            },
+            {
+              "id": "idle_down",
+              "sourceCellRect": [
+                1295,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                1356,
+                347,
+                168,
+                287
+              ],
+              "productRect": [
+                324,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.13699,
+              "groundAlignPx": 3,
+              "productBottom": 41
+            },
+            {
+              "id": "ko_sit",
+              "sourceCellRect": [
+                0,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                54,
+                711,
+                248,
+                245
+              ],
+              "productRect": [
+                360,
+                12,
+                36,
+                32
+              ],
+              "anchor": [
+                18,
+                30
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.12245,
+              "groundAlignPx": 0,
+              "productBottom": 29
+            },
+            {
+              "id": "cast_raise",
+              "sourceCellRect": [
+                324,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                377,
+                657,
+                200,
+                298
+              ],
+              "productRect": [
+                396,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13699,
+              "groundAlignPx": 2,
+              "productBottom": 42
+            },
+            {
+              "id": "cast_thrust",
+              "sourceCellRect": [
+                648,
+                647,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                683,
+                663,
+                235,
+                291
+              ],
+              "productRect": [
+                432,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13699,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "look",
+              "sourceCellRect": [
+                971,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1036,
+                658,
+                164,
+                297
+              ],
+              "productRect": [
+                468,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13699,
+              "groundAlignPx": 1,
+              "productBottom": 41
+            },
+            {
+              "id": "look_blink",
+              "sourceCellRect": [
+                1295,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1363,
+                658,
+                160,
+                297
+              ],
+              "productRect": [
+                504,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13699,
+              "groundAlignPx": 1,
+              "productBottom": 41
+            }
+          ],
+          "bytes": 32413,
+          "sha256": "c6b529be57d7f2ffa787edc21137279d3af33b92f61a19be2fbceb27c746d672",
+          "gitBlobSha": "0cab521cb3f26bd255869f0d28e18e18f89c8975"
+        },
+        "clips": [
+          {
+            "id": "hero.walk",
+            "sequence": [
+              "walkA_contactR",
+              "walkA_passL",
+              "walkA_contactL",
+              "walkA_passR",
+              "walkB_contactR",
+              "walkB_passL",
+              "walkB_contactL",
+              "walkB_passR"
+            ],
+            "fps": 9,
+            "loop": true
+          },
+          {
+            "id": "hero.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          {
+            "id": "hero.ko",
+            "sequence": [
+              "ko_sit"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.cast",
+            "sequence": [
+              "cast_raise",
+              "cast_thrust"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.look",
+            "sequence": [
+              "look"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.blink",
+            "sequence": [
+              "look_blink"
+            ],
+            "fps": null,
+            "loop": false
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            18,
+            42
+          ],
+          "normalizedAnchor": [
+            0.5,
+            0.9545454545454546
+          ],
+          "sameForEveryFrame": false,
+          "frameGroundRows": [
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            41,
+            41,
+            41,
+            42,
+            42,
+            41,
+            41
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab hero 15-frame comparison at normal and reduced speeds for all nine products; hero_mungchi actual battle HD render confirms the existing hero consumption path"
+        }
+      }
     },
     {
       "catalogId": "bhero:penguin",
@@ -1387,7 +3679,580 @@
         "runtimeReady": false
       },
       "sha256": "bcc48e0b1508e1607a9b5ec944add36a6a508ce74a3f42f282f24fb8a623cff5",
-      "bytes": 42466
+      "bytes": 42466,
+      "s05Production": {
+        "workId": "BT-S05-C",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+          "recordId": "hero_penguin",
+          "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+          "sha256": "425625c2b62dc33d84065bf28f1432ffe3c69667a6607c2f0c15b9ae5537ae25",
+          "description": "기존 채택 hero_penguin 디자인 원화"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "hero_mungchi",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "a64a9cb58f7205f7e7e925069c6233b764088ee11b8d12ec011a1aefffa40fe5"
+          }
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/hero_penguin-s05-master-r01.png",
+          "role": "high-resolution ImageGen master using the adopted hero design and hero_mungchi standard motion sheet as two image references",
+          "dimensions": [
+            1619,
+            971
+          ],
+          "format": "RGBA PNG",
+          "bytes": 1494596,
+          "sha256": "13de22b761f826c04a5df6d56c684c7a1d84b5b70eebdb097b87c98d7446dc79",
+          "gitBlobSha": "61226b5702f6705ff680da9b7878aa6cb4418cc4"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/hero_penguin-s05-hd2-r01.png",
+          "dimensions": [
+            540,
+            44
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit 5x3 source frame map; per-character fixed scale; area-downsample into standard manifest rects; binary alpha; frame grounds and anchors aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "walkA_contactR",
+              "sourceCellRect": [
+                0,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                108,
+                9,
+                153,
+                301
+              ],
+              "productRect": [
+                0,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13289,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passL",
+              "sourceCellRect": [
+                324,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                423,
+                9,
+                151,
+                300
+              ],
+              "productRect": [
+                36,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13289,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_contactL",
+              "sourceCellRect": [
+                648,
+                0,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                732,
+                12,
+                164,
+                299
+              ],
+              "productRect": [
+                72,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13289,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passR",
+              "sourceCellRect": [
+                971,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1067,
+                11,
+                139,
+                297
+              ],
+              "productRect": [
+                108,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13289,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactR",
+              "sourceCellRect": [
+                1295,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1376,
+                9,
+                148,
+                302
+              ],
+              "productRect": [
+                144,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13289,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passL",
+              "sourceCellRect": [
+                0,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                107,
+                332,
+                149,
+                293
+              ],
+              "productRect": [
+                180,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13289,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactL",
+              "sourceCellRect": [
+                324,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                412,
+                334,
+                147,
+                296
+              ],
+              "productRect": [
+                216,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13289,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passR",
+              "sourceCellRect": [
+                648,
+                324,
+                323,
+                323
+              ],
+              "sourceContentRect": [
+                747,
+                334,
+                126,
+                292
+              ],
+              "productRect": [
+                252,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13289,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "idle_up",
+              "sourceCellRect": [
+                971,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                1059,
+                332,
+                132,
+                296
+              ],
+              "productRect": [
+                288,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.13289,
+              "groundAlignPx": 3,
+              "productBottom": 41
+            },
+            {
+              "id": "idle_down",
+              "sourceCellRect": [
+                1295,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                1374,
+                341,
+                134,
+                287
+              ],
+              "productRect": [
+                324,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.13289,
+              "groundAlignPx": 4,
+              "productBottom": 41
+            },
+            {
+              "id": "ko_sit",
+              "sourceCellRect": [
+                0,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                62,
+                737,
+                212,
+                217
+              ],
+              "productRect": [
+                360,
+                12,
+                36,
+                32
+              ],
+              "anchor": [
+                18,
+                30
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13289,
+              "groundAlignPx": 1,
+              "productBottom": 29
+            },
+            {
+              "id": "cast_raise",
+              "sourceCellRect": [
+                324,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                415,
+                660,
+                162,
+                293
+              ],
+              "productRect": [
+                396,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13289,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "cast_thrust",
+              "sourceCellRect": [
+                648,
+                647,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                701,
+                661,
+                210,
+                292
+              ],
+              "productRect": [
+                432,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13289,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "look",
+              "sourceCellRect": [
+                971,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1050,
+                657,
+                139,
+                295
+              ],
+              "productRect": [
+                468,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13289,
+              "groundAlignPx": 3,
+              "productBottom": 41
+            },
+            {
+              "id": "look_blink",
+              "sourceCellRect": [
+                1295,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1368,
+                657,
+                137,
+                295
+              ],
+              "productRect": [
+                504,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13289,
+              "groundAlignPx": 3,
+              "productBottom": 41
+            }
+          ],
+          "bytes": 25467,
+          "sha256": "e16d539deab4c2179b48615621d0e80ee10ccbcec010bc43f67d6a59c8517197",
+          "gitBlobSha": "8d5ba336f19da8b8852bba399a87cb14ef3e7a6f"
+        },
+        "clips": [
+          {
+            "id": "hero.walk",
+            "sequence": [
+              "walkA_contactR",
+              "walkA_passL",
+              "walkA_contactL",
+              "walkA_passR",
+              "walkB_contactR",
+              "walkB_passL",
+              "walkB_contactL",
+              "walkB_passR"
+            ],
+            "fps": 9,
+            "loop": true
+          },
+          {
+            "id": "hero.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          {
+            "id": "hero.ko",
+            "sequence": [
+              "ko_sit"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.cast",
+            "sequence": [
+              "cast_raise",
+              "cast_thrust"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.look",
+            "sequence": [
+              "look"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.blink",
+            "sequence": [
+              "look_blink"
+            ],
+            "fps": null,
+            "loop": false
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            18,
+            42
+          ],
+          "normalizedAnchor": [
+            0.5,
+            0.9545454545454546
+          ],
+          "sameForEveryFrame": false,
+          "frameGroundRows": [
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            41,
+            41,
+            41,
+            42,
+            42,
+            41,
+            41
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab hero 15-frame comparison at normal and reduced speeds for all nine products; hero_mungchi actual battle HD render confirms the existing hero consumption path"
+        }
+      }
     },
     {
       "catalogId": "bhero:cat",
@@ -1663,7 +4528,580 @@
         "runtimeReady": false
       },
       "sha256": "13e0175d92a0dcde052a3f361731e67226b2cb0e04521a3fe72c3834ce485136",
-      "bytes": 39908
+      "bytes": 39908,
+      "s05Production": {
+        "workId": "BT-S05-C",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+          "recordId": "hero_cat",
+          "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+          "sha256": "3756277986852f92f61ca6cfc0c6a3ed17c3f903735eb40d04a2851de1da82cb",
+          "description": "기존 채택 hero_cat 디자인 원화"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "hero_mungchi",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "a64a9cb58f7205f7e7e925069c6233b764088ee11b8d12ec011a1aefffa40fe5"
+          }
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/hero_cat-s05-master-r01.png",
+          "role": "high-resolution ImageGen master using the adopted hero design and hero_mungchi standard motion sheet as two image references",
+          "dimensions": [
+            1619,
+            971
+          ],
+          "format": "RGBA PNG",
+          "bytes": 984244,
+          "sha256": "e3b857a61c9e51df8f8beb19844eb61b28511267e2df92ff94eff1a2ddd19cd3",
+          "gitBlobSha": "40edbfacab6711a56aeac7fabbf278f290a102f0"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/hero_cat-s05-hd2-r01.png",
+          "dimensions": [
+            540,
+            44
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit 5x3 source frame map; per-character fixed scale; area-downsample into standard manifest rects; binary alpha; frame grounds and anchors aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "walkA_contactR",
+              "sourceCellRect": [
+                0,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                113,
+                14,
+                124,
+                298
+              ],
+              "productRect": [
+                0,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13423,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passL",
+              "sourceCellRect": [
+                324,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                432,
+                14,
+                123,
+                298
+              ],
+              "productRect": [
+                36,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13423,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_contactL",
+              "sourceCellRect": [
+                648,
+                0,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                749,
+                17,
+                127,
+                289
+              ],
+              "productRect": [
+                72,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13423,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passR",
+              "sourceCellRect": [
+                971,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1068,
+                14,
+                123,
+                298
+              ],
+              "productRect": [
+                108,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13423,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactR",
+              "sourceCellRect": [
+                1295,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1386,
+                17,
+                127,
+                291
+              ],
+              "productRect": [
+                144,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13423,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passL",
+              "sourceCellRect": [
+                0,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                113,
+                341,
+                122,
+                291
+              ],
+              "productRect": [
+                180,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13423,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactL",
+              "sourceCellRect": [
+                324,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                432,
+                341,
+                124,
+                291
+              ],
+              "productRect": [
+                216,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13423,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passR",
+              "sourceCellRect": [
+                648,
+                324,
+                323,
+                323
+              ],
+              "sourceContentRect": [
+                749,
+                342,
+                123,
+                290
+              ],
+              "productRect": [
+                252,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13423,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "idle_up",
+              "sourceCellRect": [
+                971,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                1063,
+                333,
+                124,
+                300
+              ],
+              "productRect": [
+                288,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.13423,
+              "groundAlignPx": 2,
+              "productBottom": 41
+            },
+            {
+              "id": "idle_down",
+              "sourceCellRect": [
+                1295,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                1383,
+                344,
+                126,
+                289
+              ],
+              "productRect": [
+                324,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.13423,
+              "groundAlignPx": 3,
+              "productBottom": 41
+            },
+            {
+              "id": "ko_sit",
+              "sourceCellRect": [
+                0,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                105,
+                734,
+                134,
+                223
+              ],
+              "productRect": [
+                360,
+                12,
+                36,
+                32
+              ],
+              "anchor": [
+                18,
+                30
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13423,
+              "groundAlignPx": 0,
+              "productBottom": 29
+            },
+            {
+              "id": "cast_raise",
+              "sourceCellRect": [
+                324,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                422,
+                661,
+                144,
+                296
+              ],
+              "productRect": [
+                396,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13423,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "cast_thrust",
+              "sourceCellRect": [
+                648,
+                647,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                731,
+                662,
+                186,
+                295
+              ],
+              "productRect": [
+                432,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13423,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "look",
+              "sourceCellRect": [
+                971,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1059,
+                659,
+                128,
+                298
+              ],
+              "productRect": [
+                468,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13423,
+              "groundAlignPx": 2,
+              "productBottom": 41
+            },
+            {
+              "id": "look_blink",
+              "sourceCellRect": [
+                1295,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1378,
+                662,
+                129,
+                295
+              ],
+              "productRect": [
+                504,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13423,
+              "groundAlignPx": 2,
+              "productBottom": 41
+            }
+          ],
+          "bytes": 21160,
+          "sha256": "504d9f0ed2204912397469a59367bf9f7f908194f9bb08af2235c96715ce0d94",
+          "gitBlobSha": "a49f21f0f5aba2d0f4d031765981b8d4ae6289dc"
+        },
+        "clips": [
+          {
+            "id": "hero.walk",
+            "sequence": [
+              "walkA_contactR",
+              "walkA_passL",
+              "walkA_contactL",
+              "walkA_passR",
+              "walkB_contactR",
+              "walkB_passL",
+              "walkB_contactL",
+              "walkB_passR"
+            ],
+            "fps": 9,
+            "loop": true
+          },
+          {
+            "id": "hero.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          {
+            "id": "hero.ko",
+            "sequence": [
+              "ko_sit"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.cast",
+            "sequence": [
+              "cast_raise",
+              "cast_thrust"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.look",
+            "sequence": [
+              "look"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.blink",
+            "sequence": [
+              "look_blink"
+            ],
+            "fps": null,
+            "loop": false
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            18,
+            42
+          ],
+          "normalizedAnchor": [
+            0.5,
+            0.9545454545454546
+          ],
+          "sameForEveryFrame": false,
+          "frameGroundRows": [
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            41,
+            41,
+            41,
+            42,
+            42,
+            41,
+            41
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab hero 15-frame comparison at normal and reduced speeds for all nine products; hero_mungchi actual battle HD render confirms the existing hero consumption path"
+        }
+      }
     },
     {
       "catalogId": "bhero:sprite",
@@ -1939,7 +5377,580 @@
         "runtimeReady": false
       },
       "sha256": "2b46e46bd8353c5c1d48d65dab69faa7b17aa48e2c7615cff16db410b1ccb909",
-      "bytes": 35455
+      "bytes": 35455,
+      "s05Production": {
+        "workId": "BT-S05-C",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png",
+          "recordId": "hero_sprite",
+          "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+          "sha256": "b4fa267e877a815763ef8a2f24bcdc173f18b96919358fc392d8b18ca7901ccc",
+          "description": "기존 채택 hero_sprite 디자인 원화"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "hero_mungchi",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "a64a9cb58f7205f7e7e925069c6233b764088ee11b8d12ec011a1aefffa40fe5"
+          }
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/hero_sprite-s05-master-r01.png",
+          "role": "high-resolution ImageGen master using the adopted hero design and hero_mungchi standard motion sheet as two image references",
+          "dimensions": [
+            1619,
+            971
+          ],
+          "format": "RGBA PNG",
+          "bytes": 1426105,
+          "sha256": "642b3c186d29fe6f0292002390221c503ae0ac89e0f9908e0cefab4233850194",
+          "gitBlobSha": "5a31c5a7cbc5254456f32878ab025f0aafff77c4"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/hero_sprite-s05-hd2-r01.png",
+          "dimensions": [
+            540,
+            44
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit 5x3 source frame map; per-character fixed scale; area-downsample into standard manifest rects; binary alpha; frame grounds and anchors aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "walkA_contactR",
+              "sourceCellRect": [
+                0,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                82,
+                8,
+                176,
+                285
+              ],
+              "productRect": [
+                0,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.14035,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passL",
+              "sourceCellRect": [
+                324,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                407,
+                8,
+                165,
+                285
+              ],
+              "productRect": [
+                36,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.14035,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_contactL",
+              "sourceCellRect": [
+                648,
+                0,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                725,
+                8,
+                170,
+                285
+              ],
+              "productRect": [
+                72,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.14035,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passR",
+              "sourceCellRect": [
+                971,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1051,
+                8,
+                155,
+                285
+              ],
+              "productRect": [
+                108,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.14035,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactR",
+              "sourceCellRect": [
+                1295,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1366,
+                8,
+                166,
+                285
+              ],
+              "productRect": [
+                144,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.14035,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passL",
+              "sourceCellRect": [
+                0,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                87,
+                331,
+                162,
+                288
+              ],
+              "productRect": [
+                180,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.14035,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactL",
+              "sourceCellRect": [
+                324,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                402,
+                332,
+                166,
+                285
+              ],
+              "productRect": [
+                216,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.14035,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passR",
+              "sourceCellRect": [
+                648,
+                324,
+                323,
+                323
+              ],
+              "sourceContentRect": [
+                719,
+                331,
+                171,
+                288
+              ],
+              "productRect": [
+                252,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.14035,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "idle_up",
+              "sourceCellRect": [
+                971,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                1052,
+                333,
+                152,
+                285
+              ],
+              "productRect": [
+                288,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.14035,
+              "groundAlignPx": 2,
+              "productBottom": 41
+            },
+            {
+              "id": "idle_down",
+              "sourceCellRect": [
+                1295,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                1367,
+                338,
+                165,
+                280
+              ],
+              "productRect": [
+                324,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.14035,
+              "groundAlignPx": 3,
+              "productBottom": 41
+            },
+            {
+              "id": "ko_sit",
+              "sourceCellRect": [
+                0,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                55,
+                734,
+                222,
+                211
+              ],
+              "productRect": [
+                360,
+                12,
+                36,
+                32
+              ],
+              "anchor": [
+                18,
+                30
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.14035,
+              "groundAlignPx": 0,
+              "productBottom": 29
+            },
+            {
+              "id": "cast_raise",
+              "sourceCellRect": [
+                324,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                390,
+                657,
+                189,
+                287
+              ],
+              "productRect": [
+                396,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.14035,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "cast_thrust",
+              "sourceCellRect": [
+                648,
+                647,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                709,
+                665,
+                215,
+                280
+              ],
+              "productRect": [
+                432,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.14035,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "look",
+              "sourceCellRect": [
+                971,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1046,
+                661,
+                163,
+                283
+              ],
+              "productRect": [
+                468,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.14035,
+              "groundAlignPx": 2,
+              "productBottom": 41
+            },
+            {
+              "id": "look_blink",
+              "sourceCellRect": [
+                1295,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1372,
+                661,
+                160,
+                283
+              ],
+              "productRect": [
+                504,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.14035,
+              "groundAlignPx": 2,
+              "productBottom": 41
+            }
+          ],
+          "bytes": 29400,
+          "sha256": "b8382986a3d345000c837b77f706c223f375992de82b4470a41a32b8e403b678",
+          "gitBlobSha": "9b46f8165018f2be2bbeff9c9ab40a00997447d9"
+        },
+        "clips": [
+          {
+            "id": "hero.walk",
+            "sequence": [
+              "walkA_contactR",
+              "walkA_passL",
+              "walkA_contactL",
+              "walkA_passR",
+              "walkB_contactR",
+              "walkB_passL",
+              "walkB_contactL",
+              "walkB_passR"
+            ],
+            "fps": 9,
+            "loop": true
+          },
+          {
+            "id": "hero.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          {
+            "id": "hero.ko",
+            "sequence": [
+              "ko_sit"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.cast",
+            "sequence": [
+              "cast_raise",
+              "cast_thrust"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.look",
+            "sequence": [
+              "look"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.blink",
+            "sequence": [
+              "look_blink"
+            ],
+            "fps": null,
+            "loop": false
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            18,
+            42
+          ],
+          "normalizedAnchor": [
+            0.5,
+            0.9545454545454546
+          ],
+          "sameForEveryFrame": false,
+          "frameGroundRows": [
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            41,
+            41,
+            41,
+            42,
+            42,
+            41,
+            41
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab hero 15-frame comparison at normal and reduced speeds for all nine products; hero_mungchi actual battle HD render confirms the existing hero consumption path"
+        }
+      }
     },
     {
       "catalogId": "bhero:newt",
@@ -2215,7 +6226,580 @@
         "runtimeReady": false
       },
       "sha256": "bf404c87e7fe93b2bba52e63956770ab1feeec3207871a365b8807f5fef08154",
-      "bytes": 49273
+      "bytes": 49273,
+      "s05Production": {
+        "workId": "BT-S05-C",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+          "recordId": "hero_newt",
+          "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+          "sha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72",
+          "description": "기존 채택 hero_newt 디자인 원화"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "hero_mungchi",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "a64a9cb58f7205f7e7e925069c6233b764088ee11b8d12ec011a1aefffa40fe5"
+          }
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/hero_newt-s05-master-r01.png",
+          "role": "high-resolution ImageGen master using the adopted hero design and hero_mungchi standard motion sheet as two image references",
+          "dimensions": [
+            1619,
+            972
+          ],
+          "format": "RGBA PNG",
+          "bytes": 1510738,
+          "sha256": "f699f345b89a5067744ae22e7ec3a24f612cf1a14d06496ba6dfd338ff016c44",
+          "gitBlobSha": "348c006384bac2bf07a81fc72e42a7db5b3d9bf9"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/hero_newt-s05-hd2-r01.png",
+          "dimensions": [
+            540,
+            44
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit 5x3 source frame map; per-character fixed scale; area-downsample into standard manifest rects; binary alpha; frame grounds and anchors aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "walkA_contactR",
+              "sourceCellRect": [
+                0,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                108,
+                18,
+                174,
+                297
+              ],
+              "productRect": [
+                0,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13439,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passL",
+              "sourceCellRect": [
+                324,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                431,
+                18,
+                167,
+                292
+              ],
+              "productRect": [
+                36,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13439,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_contactL",
+              "sourceCellRect": [
+                648,
+                0,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                753,
+                18,
+                160,
+                297
+              ],
+              "productRect": [
+                72,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13439,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passR",
+              "sourceCellRect": [
+                971,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1064,
+                17,
+                157,
+                294
+              ],
+              "productRect": [
+                108,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13439,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactR",
+              "sourceCellRect": [
+                1295,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1373,
+                19,
+                166,
+                296
+              ],
+              "productRect": [
+                144,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13439,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passL",
+              "sourceCellRect": [
+                0,
+                324,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                110,
+                337,
+                166,
+                292
+              ],
+              "productRect": [
+                180,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13439,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactL",
+              "sourceCellRect": [
+                324,
+                324,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                427,
+                337,
+                167,
+                293
+              ],
+              "productRect": [
+                216,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13439,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passR",
+              "sourceCellRect": [
+                648,
+                324,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                747,
+                338,
+                150,
+                290
+              ],
+              "productRect": [
+                252,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13439,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "idle_up",
+              "sourceCellRect": [
+                971,
+                324,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1058,
+                335,
+                153,
+                295
+              ],
+              "productRect": [
+                288,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.13439,
+              "groundAlignPx": 2,
+              "productBottom": 41
+            },
+            {
+              "id": "idle_down",
+              "sourceCellRect": [
+                1295,
+                324,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1377,
+                345,
+                154,
+                285
+              ],
+              "productRect": [
+                324,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.13439,
+              "groundAlignPx": 4,
+              "productBottom": 41
+            },
+            {
+              "id": "ko_sit",
+              "sourceCellRect": [
+                0,
+                648,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                79,
+                736,
+                216,
+                216
+              ],
+              "productRect": [
+                360,
+                12,
+                36,
+                32
+              ],
+              "anchor": [
+                18,
+                30
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13439,
+              "groundAlignPx": 1,
+              "productBottom": 29
+            },
+            {
+              "id": "cast_raise",
+              "sourceCellRect": [
+                324,
+                648,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                408,
+                649,
+                182,
+                305
+              ],
+              "productRect": [
+                396,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13439,
+              "groundAlignPx": 2,
+              "productBottom": 42
+            },
+            {
+              "id": "cast_thrust",
+              "sourceCellRect": [
+                648,
+                648,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                697,
+                667,
+                253,
+                283
+              ],
+              "productRect": [
+                432,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13439,
+              "groundAlignPx": 5,
+              "productBottom": 42
+            },
+            {
+              "id": "look",
+              "sourceCellRect": [
+                971,
+                648,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1049,
+                657,
+                159,
+                295
+              ],
+              "productRect": [
+                468,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13439,
+              "groundAlignPx": 2,
+              "productBottom": 41
+            },
+            {
+              "id": "look_blink",
+              "sourceCellRect": [
+                1295,
+                648,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1373,
+                662,
+                155,
+                291
+              ],
+              "productRect": [
+                504,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13439,
+              "groundAlignPx": 3,
+              "productBottom": 41
+            }
+          ],
+          "bytes": 26798,
+          "sha256": "50b337a99a79c922d7e334e7a483d4f964442d8c1cc19e6be4bb47d5becc51ea",
+          "gitBlobSha": "24d8d34235f2d09b5dfa01e995b8e4d207cdb2c7"
+        },
+        "clips": [
+          {
+            "id": "hero.walk",
+            "sequence": [
+              "walkA_contactR",
+              "walkA_passL",
+              "walkA_contactL",
+              "walkA_passR",
+              "walkB_contactR",
+              "walkB_passL",
+              "walkB_contactL",
+              "walkB_passR"
+            ],
+            "fps": 9,
+            "loop": true
+          },
+          {
+            "id": "hero.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          {
+            "id": "hero.ko",
+            "sequence": [
+              "ko_sit"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.cast",
+            "sequence": [
+              "cast_raise",
+              "cast_thrust"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.look",
+            "sequence": [
+              "look"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.blink",
+            "sequence": [
+              "look_blink"
+            ],
+            "fps": null,
+            "loop": false
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            18,
+            42
+          ],
+          "normalizedAnchor": [
+            0.5,
+            0.9545454545454546
+          ],
+          "sameForEveryFrame": false,
+          "frameGroundRows": [
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            41,
+            41,
+            41,
+            42,
+            42,
+            41,
+            41
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab hero 15-frame comparison at normal and reduced speeds for all nine products; hero_mungchi actual battle HD render confirms the existing hero consumption path"
+        }
+      }
     },
     {
       "catalogId": "bhero:puppy",
@@ -2491,7 +7075,580 @@
         "runtimeReady": false
       },
       "sha256": "007698390caa1eb4948d4603840c700c0e8a518da202a1d8930213647a6d05a9",
-      "bytes": 47296
+      "bytes": 47296,
+      "s05Production": {
+        "workId": "BT-S05-C",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+          "recordId": "hero_puppy",
+          "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+          "sha256": "f3a4edb4a9a872ace078b7ee16849c0490557007ad56d12fab377368a3321672",
+          "description": "기존 채택 hero_puppy 디자인 원화"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "hero_mungchi",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "a64a9cb58f7205f7e7e925069c6233b764088ee11b8d12ec011a1aefffa40fe5"
+          }
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/hero_puppy-s05-master-r01.png",
+          "role": "high-resolution ImageGen master using the adopted hero design and hero_mungchi standard motion sheet as two image references",
+          "dimensions": [
+            1619,
+            971
+          ],
+          "format": "RGBA PNG",
+          "bytes": 1569193,
+          "sha256": "ef30b7b424118f60a069d52f586a7150e5cf7c72089ee6fe99005ffeaf364eb1",
+          "gitBlobSha": "d34891a07a74874d4ea8b1a742f4e2a435116bb3"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/hero_puppy-s05-hd2-r01.png",
+          "dimensions": [
+            540,
+            44
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit 5x3 source frame map; per-character fixed scale; area-downsample into standard manifest rects; binary alpha; frame grounds and anchors aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "walkA_contactR",
+              "sourceCellRect": [
+                0,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                84,
+                13,
+                183,
+                297
+              ],
+              "productRect": [
+                0,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passL",
+              "sourceCellRect": [
+                324,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                402,
+                13,
+                187,
+                297
+              ],
+              "productRect": [
+                36,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_contactL",
+              "sourceCellRect": [
+                648,
+                0,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                718,
+                13,
+                188,
+                297
+              ],
+              "productRect": [
+                72,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkA_passR",
+              "sourceCellRect": [
+                971,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1037,
+                13,
+                188,
+                297
+              ],
+              "productRect": [
+                108,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactR",
+              "sourceCellRect": [
+                1295,
+                0,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1360,
+                13,
+                188,
+                297
+              ],
+              "productRect": [
+                144,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passL",
+              "sourceCellRect": [
+                0,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                76,
+                336,
+                200,
+                294
+              ],
+              "productRect": [
+                180,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_contactL",
+              "sourceCellRect": [
+                324,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                400,
+                336,
+                192,
+                294
+              ],
+              "productRect": [
+                216,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "walkB_passR",
+              "sourceCellRect": [
+                648,
+                324,
+                323,
+                323
+              ],
+              "sourceContentRect": [
+                718,
+                336,
+                194,
+                294
+              ],
+              "productRect": [
+                252,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 111,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "idle_up",
+              "sourceCellRect": [
+                971,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                1044,
+                331,
+                188,
+                296
+              ],
+              "productRect": [
+                288,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 2,
+              "productBottom": 41
+            },
+            {
+              "id": "idle_down",
+              "sourceCellRect": [
+                1295,
+                324,
+                324,
+                323
+              ],
+              "sourceContentRect": [
+                1366,
+                340,
+                186,
+                290
+              ],
+              "productRect": [
+                324,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 500,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 3,
+              "productBottom": 41
+            },
+            {
+              "id": "ko_sit",
+              "sourceCellRect": [
+                0,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                83,
+                723,
+                183,
+                231
+              ],
+              "productRect": [
+                360,
+                12,
+                36,
+                32
+              ],
+              "anchor": [
+                18,
+                30
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.12987,
+              "groundAlignPx": 0,
+              "productBottom": 29
+            },
+            {
+              "id": "cast_raise",
+              "sourceCellRect": [
+                324,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                389,
+                658,
+                215,
+                296
+              ],
+              "productRect": [
+                396,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 3,
+              "productBottom": 42
+            },
+            {
+              "id": "cast_thrust",
+              "sourceCellRect": [
+                648,
+                647,
+                323,
+                324
+              ],
+              "sourceContentRect": [
+                692,
+                664,
+                238,
+                290
+              ],
+              "productRect": [
+                432,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 4,
+              "productBottom": 42
+            },
+            {
+              "id": "look",
+              "sourceCellRect": [
+                971,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1045,
+                656,
+                172,
+                298
+              ],
+              "productRect": [
+                468,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 2,
+              "productBottom": 41
+            },
+            {
+              "id": "look_blink",
+              "sourceCellRect": [
+                1295,
+                647,
+                324,
+                324
+              ],
+              "sourceContentRect": [
+                1368,
+                661,
+                179,
+                293
+              ],
+              "productRect": [
+                504,
+                0,
+                36,
+                44
+              ],
+              "anchor": [
+                18,
+                42
+              ],
+              "durationMs": 1000,
+              "sourceScale": 0.13468,
+              "groundAlignPx": 3,
+              "productBottom": 41
+            }
+          ],
+          "bytes": 29886,
+          "sha256": "4f1aa47daae562d180e2e33421778fd9769ba752daa3fa5615bdb5b76165694d",
+          "gitBlobSha": "45380615be7ab333c547634469e22ee578cc5176"
+        },
+        "clips": [
+          {
+            "id": "hero.walk",
+            "sequence": [
+              "walkA_contactR",
+              "walkA_passL",
+              "walkA_contactL",
+              "walkA_passR",
+              "walkB_contactR",
+              "walkB_passL",
+              "walkB_contactL",
+              "walkB_passR"
+            ],
+            "fps": 9,
+            "loop": true
+          },
+          {
+            "id": "hero.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          {
+            "id": "hero.ko",
+            "sequence": [
+              "ko_sit"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.cast",
+            "sequence": [
+              "cast_raise",
+              "cast_thrust"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.look",
+            "sequence": [
+              "look"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "hero.blink",
+            "sequence": [
+              "look_blink"
+            ],
+            "fps": null,
+            "loop": false
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            18,
+            42
+          ],
+          "normalizedAnchor": [
+            0.5,
+            0.9545454545454546
+          ],
+          "sameForEveryFrame": false,
+          "frameGroundRows": [
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            42,
+            41,
+            41,
+            41,
+            42,
+            42,
+            41,
+            41
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab hero 15-frame comparison at normal and reduced speeds for all nine products; hero_mungchi actual battle HD render confirms the existing hero consumption path"
+        }
+      }
     },
     {
       "catalogId": "bhero:eutteum",

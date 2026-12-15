@@ -102,7 +102,326 @@
       "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
       "productApplied": false,
       "runtimeReady": false,
-      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged."
+      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged.",
+      "s05Production": {
+        "workId": "BT-S05-A",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/remaster/v13/allies/soldier/ap2-representative-v01.png",
+          "recordId": "ap2Representative",
+          "commit": "c400e802779ea64f50f4ce8596fd0906318eed9d",
+          "sha256": "3d146b9c635637c690f52a40e23a43e89a4d544a2b824459e63cb386b380f0f8",
+          "description": "청색 둥근 헬멧·소총·황금 날개별 배낭. 기존 청색 조형 계승."
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/soldier.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "soldier",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "2aa81245d9de7ed188c73d4f918d02c4091e6f027328bbb69feb2d7db51e879f"
+          }
+        },
+        "generatedMaster": {
+          "path": "s05/source/soldier-s05-master-r01.png",
+          "role": "high-resolution ImageGen master with adopted design and standard motion reference images; retained separately from product derivative",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 1752737,
+          "sha256": "e0baa0c2d2dbf4b4ba8c67aabf9c90b9c68815cabda80aeec15b18e1165358e7",
+          "gitBlobSha": "1845613cb6ca82e92c94cbca6f83bb353a0a78e9"
+        },
+        "productDerivative": {
+          "path": "s05/product/soldier-s05-hd2-r01.png",
+          "dimensions": [
+            168,
+            28
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit per-frame source cell and content rects; area-weighted downsample into standard manifest rects; binary alpha; RGB cleared where transparent; frame centers and ground rows aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "walk_contactR",
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                44,
+                12,
+                400,
+                480
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 100,
+              "muzzleLocalHdPx": [
+                25,
+                11
+              ]
+            },
+            {
+              "id": "walk_passL",
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                556,
+                12,
+                400,
+                480
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 100,
+              "muzzleLocalHdPx": [
+                25,
+                9
+              ]
+            },
+            {
+              "id": "walk_contactL",
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1068,
+                12,
+                400,
+                480
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 100,
+              "muzzleLocalHdPx": [
+                25,
+                11
+              ]
+            },
+            {
+              "id": "walk_passR",
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                44,
+                524,
+                400,
+                480
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 100,
+              "muzzleLocalHdPx": [
+                25,
+                9
+              ]
+            },
+            {
+              "id": "idle_up",
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                556,
+                524,
+                400,
+                480
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 500,
+              "muzzleLocalHdPx": [
+                25,
+                11
+              ]
+            },
+            {
+              "id": "idle_down",
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1068,
+                524,
+                400,
+                480
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 500,
+              "muzzleLocalHdPx": [
+                25,
+                13
+              ]
+            }
+          ],
+          "bytes": 5412,
+          "sha256": "3c33a5bade6431e2d732784b0b44a32e8de31d8ea7458e210fc7015b336ebdb2",
+          "gitBlobSha": "49c3decc567bd5d3b5e7aa778e264c05990c6273"
+        },
+        "clips": [
+          {
+            "id": "tier.walk",
+            "sequence": [
+              "walk_contactR",
+              "walk_passL",
+              "walk_contactL",
+              "walk_passR"
+            ],
+            "fps": 10,
+            "loop": true
+          },
+          {
+            "id": "tier.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "fps": 2,
+            "loop": true
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            14,
+            27
+          ],
+          "normalizedAnchor": [
+            0.5,
+            0.9642857142857143
+          ],
+          "sameForEveryFrame": true,
+          "frameGroundRows": [
+            27,
+            26,
+            27,
+            26,
+            26,
+            26
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab standard comparison at normal and reduced playback speeds; product frame order, direction, grounding, weapon pose, and attack transition reviewed"
+        },
+        "muzzleContract": {
+          "source": "BT-S01~03 soldier standard manifest; existing engine muzzle timing and firing rules unchanged",
+          "points": [
+            {
+              "frame": "walk_contactR",
+              "pointHdPx": [
+                25,
+                11
+              ]
+            },
+            {
+              "frame": "walk_passL",
+              "pointHdPx": [
+                53,
+                9
+              ]
+            },
+            {
+              "frame": "walk_contactL",
+              "pointHdPx": [
+                81,
+                11
+              ]
+            },
+            {
+              "frame": "walk_passR",
+              "pointHdPx": [
+                109,
+                9
+              ]
+            },
+            {
+              "frame": "idle_up",
+              "pointHdPx": [
+                137,
+                11
+              ]
+            },
+            {
+              "frame": "idle_down",
+              "pointHdPx": [
+                165,
+                13
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "bsquad:main",
@@ -198,7 +517,326 @@
       "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
       "productApplied": false,
       "runtimeReady": false,
-      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged."
+      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged.",
+      "s05Production": {
+        "workId": "BT-S05-A",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/remaster/v13/allies/sq10/ap2-representative-v01.png",
+          "recordId": "ap2Representative",
+          "commit": "424a6c3f504386955b8a98efa967abf06eaf4920",
+          "sha256": "8175c90096d905e372f9e678b28791249540bce5a45bf1a273a94836132a1595",
+          "description": "붉은 제복·금색 견장과 날개별·금테 붉은 장교모·금발·권총."
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/sq10.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "sq10",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "cc277a69f0a8d0c9db7439bd824d6600917c9255f004c35eb3115c096c805f98"
+          }
+        },
+        "generatedMaster": {
+          "path": "s05/source/sq10-s05-master-r01.png",
+          "role": "high-resolution ImageGen master with adopted design and standard motion reference images; retained separately from product derivative",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 1921468,
+          "sha256": "fca11c6ef51deacc4ca76c0d442645ff74ca9898f2f84ff383e5aaa8d74fae1b",
+          "gitBlobSha": "4f5d4c3a6b06d4026d4adf39e948af6e626db5a5"
+        },
+        "productDerivative": {
+          "path": "s05/product/sq10-s05-hd2-r01.png",
+          "dimensions": [
+            216,
+            36
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit per-frame source cell and content rects; area-weighted downsample into standard manifest rects; binary alpha; RGB cleared where transparent; frame centers and ground rows aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "walk_contactR",
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                56,
+                10,
+                400,
+                480
+              ],
+              "productRect": [
+                0,
+                0,
+                36,
+                36
+              ],
+              "anchor": [
+                18,
+                35
+              ],
+              "durationMs": 100,
+              "muzzleLocalHdPx": [
+                33,
+                9
+              ]
+            },
+            {
+              "id": "walk_passL",
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                568,
+                10,
+                400,
+                480
+              ],
+              "productRect": [
+                36,
+                0,
+                36,
+                36
+              ],
+              "anchor": [
+                18,
+                35
+              ],
+              "durationMs": 100,
+              "muzzleLocalHdPx": [
+                33,
+                7
+              ]
+            },
+            {
+              "id": "walk_contactL",
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1080,
+                10,
+                400,
+                480
+              ],
+              "productRect": [
+                72,
+                0,
+                36,
+                36
+              ],
+              "anchor": [
+                18,
+                35
+              ],
+              "durationMs": 100,
+              "muzzleLocalHdPx": [
+                33,
+                9
+              ]
+            },
+            {
+              "id": "walk_passR",
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                56,
+                522,
+                400,
+                480
+              ],
+              "productRect": [
+                108,
+                0,
+                36,
+                36
+              ],
+              "anchor": [
+                18,
+                35
+              ],
+              "durationMs": 100,
+              "muzzleLocalHdPx": [
+                33,
+                7
+              ]
+            },
+            {
+              "id": "idle_up",
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                568,
+                522,
+                400,
+                480
+              ],
+              "productRect": [
+                144,
+                0,
+                36,
+                36
+              ],
+              "anchor": [
+                18,
+                35
+              ],
+              "durationMs": 500,
+              "muzzleLocalHdPx": [
+                33,
+                9
+              ]
+            },
+            {
+              "id": "idle_down",
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1080,
+                522,
+                400,
+                480
+              ],
+              "productRect": [
+                180,
+                0,
+                36,
+                36
+              ],
+              "anchor": [
+                18,
+                35
+              ],
+              "durationMs": 500,
+              "muzzleLocalHdPx": [
+                33,
+                11
+              ]
+            }
+          ],
+          "bytes": 9711,
+          "sha256": "93c1b20796774c5423c349cf9ffd65e707c035fff321dac8d8fcb1cf43a14612",
+          "gitBlobSha": "940cd88151549d3ad2cb6b250f7eddf74a171dc1"
+        },
+        "clips": [
+          {
+            "id": "tier.walk",
+            "sequence": [
+              "walk_contactR",
+              "walk_passL",
+              "walk_contactL",
+              "walk_passR"
+            ],
+            "fps": 10,
+            "loop": true
+          },
+          {
+            "id": "tier.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "fps": 2,
+            "loop": true
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            18,
+            35
+          ],
+          "normalizedAnchor": [
+            0.5,
+            0.9722222222222222
+          ],
+          "sameForEveryFrame": true,
+          "frameGroundRows": [
+            35,
+            34,
+            35,
+            34,
+            34,
+            34
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab standard comparison at normal and reduced playback speeds; product frame order, direction, grounding, weapon pose, and attack transition reviewed"
+        },
+        "muzzleContract": {
+          "source": "BT-S01~03 sq10 standard manifest; existing engine muzzle timing and firing rules unchanged",
+          "points": [
+            {
+              "frame": "walk_contactR",
+              "pointHdPx": [
+                33,
+                9
+              ]
+            },
+            {
+              "frame": "walk_passL",
+              "pointHdPx": [
+                69,
+                7
+              ]
+            },
+            {
+              "frame": "walk_contactL",
+              "pointHdPx": [
+                105,
+                9
+              ]
+            },
+            {
+              "frame": "walk_passR",
+              "pointHdPx": [
+                141,
+                7
+              ]
+            },
+            {
+              "frame": "idle_up",
+              "pointHdPx": [
+                177,
+                9
+              ]
+            },
+            {
+              "frame": "idle_down",
+              "pointHdPx": [
+                213,
+                11
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "bsquad:main",
@@ -294,7 +932,326 @@
       "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
       "productApplied": false,
       "runtimeReady": false,
-      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged."
+      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged.",
+      "s05Production": {
+        "workId": "BT-S05-A",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/remaster/v13/allies/sq100/ap2-representative-v01.png",
+          "recordId": "ap2Representative",
+          "commit": "424a6c3f504386955b8a98efa967abf06eaf4920",
+          "sha256": "82873e416d232d487cc6da64228d2e840d08aac82ed7a34e885c3b234d21767b",
+          "description": "올리브색 6륜 장갑차·금색 날개별 장식·포탑과 전방포."
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/sq100.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "sq100",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "a68430298dbf9c8f1995c469d5d7fa4151570357079c5a7462ac3a57b02da760"
+          }
+        },
+        "generatedMaster": {
+          "path": "s05/source/sq100-s05-master-r01.png",
+          "role": "high-resolution ImageGen master with adopted design and standard motion reference images; retained separately from product derivative",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 1900668,
+          "sha256": "a806d5c90794ad51dc26f7a3387808d981f05d5fd1efdf444d33430a82191690",
+          "gitBlobSha": "f8921d060e42fcd393596a66dc863a2076c05870"
+        },
+        "productDerivative": {
+          "path": "s05/product/sq100-s05-hd2-r01.png",
+          "dimensions": [
+            264,
+            44
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit per-frame source cell and content rects; area-weighted downsample into standard manifest rects; binary alpha; RGB cleared where transparent; frame centers and ground rows aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "wheel_0",
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "productRect": [
+                0,
+                0,
+                44,
+                44
+              ],
+              "anchor": [
+                22,
+                44
+              ],
+              "durationMs": 125,
+              "muzzleLocalHdPx": [
+                37,
+                5
+              ]
+            },
+            {
+              "id": "wheel_1",
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "productRect": [
+                44,
+                0,
+                44,
+                44
+              ],
+              "anchor": [
+                22,
+                44
+              ],
+              "durationMs": 125,
+              "muzzleLocalHdPx": [
+                37,
+                3
+              ]
+            },
+            {
+              "id": "wheel_2",
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "productRect": [
+                88,
+                0,
+                44,
+                44
+              ],
+              "anchor": [
+                22,
+                44
+              ],
+              "durationMs": 125,
+              "muzzleLocalHdPx": [
+                37,
+                5
+              ]
+            },
+            {
+              "id": "wheel_3",
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "productRect": [
+                132,
+                0,
+                44,
+                44
+              ],
+              "anchor": [
+                22,
+                44
+              ],
+              "durationMs": 125,
+              "muzzleLocalHdPx": [
+                37,
+                3
+              ]
+            },
+            {
+              "id": "idle_0",
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "productRect": [
+                176,
+                0,
+                44,
+                44
+              ],
+              "anchor": [
+                22,
+                44
+              ],
+              "durationMs": 500,
+              "muzzleLocalHdPx": [
+                37,
+                5
+              ]
+            },
+            {
+              "id": "idle_1",
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "productRect": [
+                220,
+                0,
+                44,
+                44
+              ],
+              "anchor": [
+                22,
+                44
+              ],
+              "durationMs": 500,
+              "muzzleLocalHdPx": [
+                37,
+                7
+              ]
+            }
+          ],
+          "bytes": 13452,
+          "sha256": "84f852e6fb12cfbe7155c456040029ba440ff251585304b7aa9c716aee05fc6a",
+          "gitBlobSha": "bc924678276db077ad215722f2489883c6e374dc"
+        },
+        "clips": [
+          {
+            "id": "tier.walk",
+            "sequence": [
+              "wheel_0",
+              "wheel_1",
+              "wheel_2",
+              "wheel_3"
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          {
+            "id": "tier.idle",
+            "sequence": [
+              "idle_0",
+              "idle_1"
+            ],
+            "fps": 2,
+            "loop": true
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            22,
+            44
+          ],
+          "normalizedAnchor": [
+            0.5,
+            1.0
+          ],
+          "sameForEveryFrame": true,
+          "frameGroundRows": [
+            42,
+            42,
+            42,
+            42,
+            42,
+            42
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab standard comparison at normal and reduced playback speeds; product frame order, direction, grounding, weapon pose, and attack transition reviewed"
+        },
+        "muzzleContract": {
+          "source": "BT-S01~03 sq100 standard manifest; existing engine muzzle timing and firing rules unchanged",
+          "points": [
+            {
+              "frame": "wheel_0",
+              "pointHdPx": [
+                37,
+                5
+              ]
+            },
+            {
+              "frame": "wheel_1",
+              "pointHdPx": [
+                81,
+                3
+              ]
+            },
+            {
+              "frame": "wheel_2",
+              "pointHdPx": [
+                125,
+                5
+              ]
+            },
+            {
+              "frame": "wheel_3",
+              "pointHdPx": [
+                169,
+                3
+              ]
+            },
+            {
+              "frame": "idle_0",
+              "pointHdPx": [
+                213,
+                5
+              ]
+            },
+            {
+              "frame": "idle_1",
+              "pointHdPx": [
+                257,
+                7
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "bsquad:main",
@@ -390,7 +1347,326 @@
       "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
       "productApplied": false,
       "runtimeReady": false,
-      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged."
+      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged.",
+      "s05Production": {
+        "workId": "BT-S05-A",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/remaster/v13/allies/sq1000/ap2-representative-v01.png",
+          "recordId": "ap2Representative",
+          "commit": "424a6c3f504386955b8a98efa967abf06eaf4920",
+          "sha256": "1ae1973915fc174bf0ce80f80480ba53c7228078ed5ba5699439519697c6dfbe",
+          "description": "남색 치비 전차·금색 날개별 장식·포탑과 전방포·궤도."
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/sq1000.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "sq1000",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "3596320b7b86ed7eb5a9a8841bea621c40fcea572f9c1f99344b38f90ad4b73e"
+          }
+        },
+        "generatedMaster": {
+          "path": "s05/source/sq1000-s05-master-r01.png",
+          "role": "high-resolution ImageGen master with adopted design and standard motion reference images; retained separately from product derivative",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 1960220,
+          "sha256": "595c2677c3a5fff2f307b8c7a3c1c9c8b42e370812ce7f7d3c3b7a23f1aa2cc4",
+          "gitBlobSha": "5489e04e31d93886c406dd9d572a32ff1216e58e"
+        },
+        "productDerivative": {
+          "path": "s05/product/sq1000-s05-hd2-r01.png",
+          "dimensions": [
+            360,
+            44
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit per-frame source cell and content rects; area-weighted downsample into standard manifest rects; binary alpha; RGB cleared where transparent; frame centers and ground rows aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "tread_0",
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                20,
+                30,
+                472,
+                452
+              ],
+              "productRect": [
+                0,
+                0,
+                60,
+                44
+              ],
+              "anchor": [
+                30,
+                44
+              ],
+              "durationMs": 125,
+              "muzzleLocalHdPx": [
+                31,
+                5
+              ]
+            },
+            {
+              "id": "tread_1",
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                532,
+                30,
+                472,
+                452
+              ],
+              "productRect": [
+                60,
+                0,
+                60,
+                44
+              ],
+              "anchor": [
+                30,
+                44
+              ],
+              "durationMs": 125,
+              "muzzleLocalHdPx": [
+                31,
+                3
+              ]
+            },
+            {
+              "id": "tread_2",
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1044,
+                30,
+                472,
+                452
+              ],
+              "productRect": [
+                120,
+                0,
+                60,
+                44
+              ],
+              "anchor": [
+                30,
+                44
+              ],
+              "durationMs": 125,
+              "muzzleLocalHdPx": [
+                31,
+                5
+              ]
+            },
+            {
+              "id": "tread_3",
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                20,
+                542,
+                472,
+                452
+              ],
+              "productRect": [
+                180,
+                0,
+                60,
+                44
+              ],
+              "anchor": [
+                30,
+                44
+              ],
+              "durationMs": 125,
+              "muzzleLocalHdPx": [
+                31,
+                3
+              ]
+            },
+            {
+              "id": "idle_0",
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                532,
+                542,
+                472,
+                452
+              ],
+              "productRect": [
+                240,
+                0,
+                60,
+                44
+              ],
+              "anchor": [
+                30,
+                44
+              ],
+              "durationMs": 333,
+              "muzzleLocalHdPx": [
+                31,
+                5
+              ]
+            },
+            {
+              "id": "idle_1",
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1044,
+                542,
+                472,
+                452
+              ],
+              "productRect": [
+                300,
+                0,
+                60,
+                44
+              ],
+              "anchor": [
+                30,
+                44
+              ],
+              "durationMs": 333,
+              "muzzleLocalHdPx": [
+                31,
+                3
+              ]
+            }
+          ],
+          "bytes": 22916,
+          "sha256": "784e3518658874217f45c92b16f4feff42823cfaff8a889dff14735967a63fba",
+          "gitBlobSha": "72bd249be5f3a6e04485acf83ea4d41547772aac"
+        },
+        "clips": [
+          {
+            "id": "tier.walk",
+            "sequence": [
+              "tread_0",
+              "tread_1",
+              "tread_2",
+              "tread_3"
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          {
+            "id": "tier.idle",
+            "sequence": [
+              "idle_0",
+              "idle_1"
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            30,
+            44
+          ],
+          "normalizedAnchor": [
+            0.5,
+            1.0
+          ],
+          "sameForEveryFrame": true,
+          "frameGroundRows": [
+            42,
+            42,
+            42,
+            42,
+            42,
+            42
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab standard comparison at normal and reduced playback speeds; product frame order, direction, grounding, weapon pose, and attack transition reviewed"
+        },
+        "muzzleContract": {
+          "source": "BT-S01~03 sq1000 standard manifest; existing engine muzzle timing and firing rules unchanged",
+          "points": [
+            {
+              "frame": "tread_0",
+              "pointHdPx": [
+                31,
+                5
+              ]
+            },
+            {
+              "frame": "tread_1",
+              "pointHdPx": [
+                91,
+                3
+              ]
+            },
+            {
+              "frame": "tread_2",
+              "pointHdPx": [
+                151,
+                5
+              ]
+            },
+            {
+              "frame": "tread_3",
+              "pointHdPx": [
+                211,
+                3
+              ]
+            },
+            {
+              "frame": "idle_0",
+              "pointHdPx": [
+                271,
+                5
+              ]
+            },
+            {
+              "frame": "idle_1",
+              "pointHdPx": [
+                331,
+                3
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "bspecial:medic",
@@ -485,7 +1761,326 @@
       "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
       "productApplied": false,
       "runtimeReady": false,
-      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged."
+      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged.",
+      "s05Production": {
+        "workId": "BT-S05-B",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/remaster/v13/allies/medic/ap2-representative-v01.png",
+          "recordId": "ap2Representative",
+          "commit": "424a6c3f504386955b8a98efa967abf06eaf4920",
+          "sha256": "1c1df47664e88335197d0b103722dc0fb136c4c6f3afff0693e14f390062cd6b",
+          "description": "분홍 십자의 흰 의무 헬멧과 의료 배낭, 파란 제복."
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/soldier.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "soldier",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "2aa81245d9de7ed188c73d4f918d02c4091e6f027328bbb69feb2d7db51e879f"
+          }
+        },
+        "generatedMaster": {
+          "path": "s05/source/medic-s05-master-r01.png",
+          "role": "high-resolution ImageGen master with adopted design and standard motion reference images; retained separately from product derivative",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 1898014,
+          "sha256": "198bd7eca7947fd9f1a57cb3979787f50d47f98bc49802bbf3b5681b12151c51",
+          "gitBlobSha": "25c9e3c461d20092fe086d3123332df133d00182"
+        },
+        "productDerivative": {
+          "path": "s05/product/medic-s05-hd2-r01.png",
+          "dimensions": [
+            168,
+            28
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit per-frame source cell and content rects; area-weighted downsample into standard manifest rects; binary alpha; RGB cleared where transparent; frame centers and ground rows aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "walk_contactR",
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 100,
+              "muzzleLocalHdPx": [
+                25,
+                11
+              ]
+            },
+            {
+              "id": "walk_passL",
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 100,
+              "muzzleLocalHdPx": [
+                25,
+                9
+              ]
+            },
+            {
+              "id": "walk_contactL",
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 100,
+              "muzzleLocalHdPx": [
+                25,
+                11
+              ]
+            },
+            {
+              "id": "walk_passR",
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 100,
+              "muzzleLocalHdPx": [
+                25,
+                9
+              ]
+            },
+            {
+              "id": "idle_up",
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 500,
+              "muzzleLocalHdPx": [
+                25,
+                11
+              ]
+            },
+            {
+              "id": "idle_down",
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 500,
+              "muzzleLocalHdPx": [
+                25,
+                13
+              ]
+            }
+          ],
+          "bytes": 4992,
+          "sha256": "d76458c40a7ce8f35c82104fb74cad5ca9d51d7796f4dda0e86ab1e5f6ac9ce9",
+          "gitBlobSha": "1ac4b7865ba20bc1283a051904631c9ce11f8c49"
+        },
+        "clips": [
+          {
+            "id": "tier.walk",
+            "sequence": [
+              "walk_contactR",
+              "walk_passL",
+              "walk_contactL",
+              "walk_passR"
+            ],
+            "fps": 10,
+            "loop": true
+          },
+          {
+            "id": "tier.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "fps": 2,
+            "loop": true
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            14,
+            27
+          ],
+          "normalizedAnchor": [
+            0.5,
+            0.9642857142857143
+          ],
+          "sameForEveryFrame": true,
+          "frameGroundRows": [
+            27,
+            26,
+            27,
+            26,
+            26,
+            26
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab standard comparison at normal and reduced playback speeds; product frame order, direction, grounding, weapon pose, and attack transition reviewed"
+        },
+        "muzzleContract": {
+          "source": "BT-S01~03 soldier standard manifest; existing engine muzzle timing and firing rules unchanged",
+          "points": [
+            {
+              "frame": "walk_contactR",
+              "pointHdPx": [
+                25,
+                11
+              ]
+            },
+            {
+              "frame": "walk_passL",
+              "pointHdPx": [
+                53,
+                9
+              ]
+            },
+            {
+              "frame": "walk_contactL",
+              "pointHdPx": [
+                81,
+                11
+              ]
+            },
+            {
+              "frame": "walk_passR",
+              "pointHdPx": [
+                109,
+                9
+              ]
+            },
+            {
+              "frame": "idle_up",
+              "pointHdPx": [
+                137,
+                11
+              ]
+            },
+            {
+              "frame": "idle_down",
+              "pointHdPx": [
+                165,
+                13
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "bspecial:sniper",
@@ -581,7 +2176,326 @@
       "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
       "productApplied": false,
       "runtimeReady": false,
-      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged."
+      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged.",
+      "s05Production": {
+        "workId": "BT-S05-B",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/remaster/v13/allies/sniper/ap2-representative-v02.png",
+          "recordId": "ap2Representative",
+          "commit": "424a6c3f504386955b8a98efa967abf06eaf4920",
+          "sha256": "fe9af6b9d069b36b17e30fb9a9c7bb9c6bd09fc58b4d5e97f775e5e1d78a6216",
+          "description": "올리브 길리 슈트와 장거리 조준경 소총을 든 저격수."
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/soldier.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "soldier",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "2aa81245d9de7ed188c73d4f918d02c4091e6f027328bbb69feb2d7db51e879f"
+          }
+        },
+        "generatedMaster": {
+          "path": "s05/source/sniper-s05-master-r01.png",
+          "role": "high-resolution ImageGen master with adopted design and standard motion reference images; retained separately from product derivative",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 2098529,
+          "sha256": "44a22ac52d9499c2b2189006849ceabedf00339dce9ed718b495ffb2863ff8b7",
+          "gitBlobSha": "9c50f0f1b70e1fc47b200f43ba2539a7adb43d37"
+        },
+        "productDerivative": {
+          "path": "s05/product/sniper-s05-hd2-r01.png",
+          "dimensions": [
+            168,
+            28
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit per-frame source cell and content rects; area-weighted downsample into standard manifest rects; binary alpha; RGB cleared where transparent; frame centers and ground rows aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "walk_contactR",
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 100,
+              "muzzleLocalHdPx": [
+                25,
+                11
+              ]
+            },
+            {
+              "id": "walk_passL",
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 100,
+              "muzzleLocalHdPx": [
+                25,
+                9
+              ]
+            },
+            {
+              "id": "walk_contactL",
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 100,
+              "muzzleLocalHdPx": [
+                25,
+                11
+              ]
+            },
+            {
+              "id": "walk_passR",
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 100,
+              "muzzleLocalHdPx": [
+                25,
+                9
+              ]
+            },
+            {
+              "id": "idle_up",
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 500,
+              "muzzleLocalHdPx": [
+                25,
+                11
+              ]
+            },
+            {
+              "id": "idle_down",
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "durationMs": 500,
+              "muzzleLocalHdPx": [
+                25,
+                13
+              ]
+            }
+          ],
+          "bytes": 4424,
+          "sha256": "cca327517a9618685a2d79385e041986a90f4a8d144ce0aae95478f31a5c520b",
+          "gitBlobSha": "1c22951aa1e1fa0b2f4e464d62f74aad3afc79d5"
+        },
+        "clips": [
+          {
+            "id": "tier.walk",
+            "sequence": [
+              "walk_contactR",
+              "walk_passL",
+              "walk_contactL",
+              "walk_passR"
+            ],
+            "fps": 10,
+            "loop": true
+          },
+          {
+            "id": "tier.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "fps": 2,
+            "loop": true
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            14,
+            27
+          ],
+          "normalizedAnchor": [
+            0.5,
+            0.9642857142857143
+          ],
+          "sameForEveryFrame": true,
+          "frameGroundRows": [
+            27,
+            26,
+            27,
+            26,
+            26,
+            26
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab standard comparison at normal and reduced playback speeds; product frame order, direction, grounding, weapon pose, and attack transition reviewed"
+        },
+        "muzzleContract": {
+          "source": "BT-S01~03 soldier standard manifest; existing engine muzzle timing and firing rules unchanged",
+          "points": [
+            {
+              "frame": "walk_contactR",
+              "pointHdPx": [
+                25,
+                11
+              ]
+            },
+            {
+              "frame": "walk_passL",
+              "pointHdPx": [
+                53,
+                9
+              ]
+            },
+            {
+              "frame": "walk_contactL",
+              "pointHdPx": [
+                81,
+                11
+              ]
+            },
+            {
+              "frame": "walk_passR",
+              "pointHdPx": [
+                109,
+                9
+              ]
+            },
+            {
+              "frame": "idle_up",
+              "pointHdPx": [
+                137,
+                11
+              ]
+            },
+            {
+              "frame": "idle_down",
+              "pointHdPx": [
+                165,
+                13
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "bspecial:rocket",
@@ -703,7 +2617,326 @@
       "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
       "productApplied": false,
       "runtimeReady": false,
-      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged."
+      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged.",
+      "s05Production": {
+        "workId": "BT-S05-B",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v06.png",
+          "recordId": "ap2Representative",
+          "commit": "e6b6a5f4c7343de33605a827cccc44c08340addd",
+          "sha256": "03a4523539299e470159aadc453b7095aecd89f8032dfdda0b080c00b9bd37e9",
+          "description": "기존 로켓 발사기와 병과 실루엣을 유지."
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/rocket.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "rocket",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "4be4663c0cc48dcd645f325ea8d6f944409b7ad3708b039a90cb198f2ddfcf9b"
+          }
+        },
+        "generatedMaster": {
+          "path": "s05/source/rocket-s05-master-r01.png",
+          "role": "high-resolution ImageGen master with adopted design and standard motion reference images; retained separately from product derivative",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 2254016,
+          "sha256": "7bd9056f8afcf4382cbc50c33744eb2859fc1219b059e6e28988e9dc657215d0",
+          "gitBlobSha": "583433fdc38c85821d34b866bef22af00aadce85"
+        },
+        "productDerivative": {
+          "path": "s05/product/rocket-s05-hd2-r01.png",
+          "dimensions": [
+            224,
+            30
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit per-frame source cell and content rects; area-weighted downsample into standard manifest rects; binary alpha; RGB cleared where transparent; frame centers and ground rows aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "walk_contactR",
+              "sourceCellRect": [
+                0,
+                0,
+                384,
+                512
+              ],
+              "sourceContentRect": [
+                0,
+                10,
+                384,
+                490
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "durationMs": 100
+            },
+            {
+              "id": "walk_passL",
+              "sourceCellRect": [
+                384,
+                0,
+                384,
+                512
+              ],
+              "sourceContentRect": [
+                384,
+                10,
+                384,
+                490
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "durationMs": 100
+            },
+            {
+              "id": "walk_contactL",
+              "sourceCellRect": [
+                768,
+                0,
+                384,
+                512
+              ],
+              "sourceContentRect": [
+                768,
+                10,
+                384,
+                490
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "durationMs": 100
+            },
+            {
+              "id": "walk_passR",
+              "sourceCellRect": [
+                1152,
+                0,
+                384,
+                512
+              ],
+              "sourceContentRect": [
+                1152,
+                10,
+                384,
+                490
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "durationMs": 100
+            },
+            {
+              "id": "idle_up",
+              "sourceCellRect": [
+                0,
+                512,
+                384,
+                512
+              ],
+              "sourceContentRect": [
+                0,
+                522,
+                384,
+                490
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "durationMs": 500
+            },
+            {
+              "id": "idle_down",
+              "sourceCellRect": [
+                384,
+                512,
+                384,
+                512
+              ],
+              "sourceContentRect": [
+                384,
+                522,
+                384,
+                490
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "durationMs": 500
+            },
+            {
+              "id": "fire_brace",
+              "sourceCellRect": [
+                768,
+                512,
+                384,
+                512
+              ],
+              "sourceContentRect": [
+                768,
+                522,
+                384,
+                490
+              ],
+              "productRect": [
+                168,
+                2,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                26
+              ],
+              "durationMs": 111
+            },
+            {
+              "id": "fire_recoil",
+              "sourceCellRect": [
+                1152,
+                512,
+                384,
+                512
+              ],
+              "sourceContentRect": [
+                1152,
+                522,
+                384,
+                490
+              ],
+              "productRect": [
+                196,
+                4,
+                28,
+                26
+              ],
+              "anchor": [
+                14,
+                24
+              ],
+              "durationMs": 111
+            }
+          ],
+          "bytes": 7961,
+          "sha256": "56026b1524ddcab21758aba875e3a2071b769fa10e09270e5a044588d4912521",
+          "gitBlobSha": "0b9a50c89dada2beacd986f0338cbd8d0d469e7f"
+        },
+        "clips": [
+          {
+            "id": "special.walk",
+            "sequence": [
+              "walk_contactR",
+              "walk_passL",
+              "walk_contactL",
+              "walk_passR"
+            ],
+            "fps": 10,
+            "loop": true
+          },
+          {
+            "id": "special.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          {
+            "id": "special.hit",
+            "sequence": [
+              "idle_up"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "rocket.fire",
+            "sequence": [
+              "fire_brace",
+              "fire_recoil"
+            ],
+            "fps": 9,
+            "loop": true
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            14,
+            28
+          ],
+          "normalizedAnchor": [
+            0.5,
+            0.9333333333333333
+          ],
+          "sameForEveryFrame": false,
+          "frameGroundRows": [
+            28,
+            27,
+            28,
+            27,
+            27,
+            27,
+            27,
+            25
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab standard comparison at normal and reduced playback speeds; product frame order, direction, grounding, weapon pose, and attack transition reviewed"
+        }
+      }
     },
     {
       "id": "bspecial:flame",
@@ -824,7 +3057,326 @@
       "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
       "productApplied": false,
       "runtimeReady": false,
-      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged."
+      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged.",
+      "s05Production": {
+        "workId": "BT-S05-B",
+        "createdAt": "2026-12-16 KST",
+        "status": "PRODUCT_APPLIED",
+        "designReference": {
+          "path": "squad/art-concepts/remaster/v13/allies/flame/ap2-representative-v01.png",
+          "recordId": "ap2Representative",
+          "commit": "424a6c3f504386955b8a98efa967abf06eaf4920",
+          "sha256": "46705a7eabc65593e50f41a6e1a0602f7136e4cbc465fed1a1d9f7213c1cc5f7",
+          "description": "녹색 화염병 장비와 기존 병과 실루엣."
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/flame.png",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "recordId": "flame",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": {
+            "png": "296803d527d2ac36b65981f66d091b93cc3c26f0c7341c9201866aca2deb860f"
+          }
+        },
+        "generatedMaster": {
+          "path": "s05/source/flame-s05-master-r01.png",
+          "role": "high-resolution ImageGen master with adopted design and standard motion reference images; retained separately from product derivative",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 2155966,
+          "sha256": "aade2579c186de50ce763d847a0644055fe27d2a89bdbb7e7342d25efa7626a4",
+          "gitBlobSha": "dd54dd0e076388f569857595cf20d166c50dfb9e"
+        },
+        "productDerivative": {
+          "path": "s05/product/flame-s05-hd2-r01.png",
+          "dimensions": [
+            224,
+            30
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit per-frame source cell and content rects; area-weighted downsample into standard manifest rects; binary alpha; RGB cleared where transparent; frame centers and ground rows aligned to standard PNG",
+          "frameRects": [
+            {
+              "id": "walk_contactR",
+              "sourceCellRect": [
+                0,
+                0,
+                384,
+                512
+              ],
+              "sourceContentRect": [
+                0,
+                10,
+                384,
+                490
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "durationMs": 100
+            },
+            {
+              "id": "walk_passL",
+              "sourceCellRect": [
+                384,
+                0,
+                384,
+                512
+              ],
+              "sourceContentRect": [
+                384,
+                10,
+                384,
+                490
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "durationMs": 100
+            },
+            {
+              "id": "walk_contactL",
+              "sourceCellRect": [
+                768,
+                0,
+                384,
+                512
+              ],
+              "sourceContentRect": [
+                768,
+                10,
+                384,
+                490
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "durationMs": 100
+            },
+            {
+              "id": "walk_passR",
+              "sourceCellRect": [
+                1152,
+                0,
+                384,
+                512
+              ],
+              "sourceContentRect": [
+                1152,
+                10,
+                384,
+                490
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "durationMs": 100
+            },
+            {
+              "id": "idle_up",
+              "sourceCellRect": [
+                0,
+                512,
+                384,
+                512
+              ],
+              "sourceContentRect": [
+                0,
+                522,
+                384,
+                490
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "durationMs": 500
+            },
+            {
+              "id": "idle_down",
+              "sourceCellRect": [
+                384,
+                512,
+                384,
+                512
+              ],
+              "sourceContentRect": [
+                384,
+                522,
+                384,
+                490
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "durationMs": 500
+            },
+            {
+              "id": "throw_windup",
+              "sourceCellRect": [
+                768,
+                512,
+                384,
+                512
+              ],
+              "sourceContentRect": [
+                768,
+                522,
+                384,
+                490
+              ],
+              "productRect": [
+                168,
+                2,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                26
+              ],
+              "durationMs": 111
+            },
+            {
+              "id": "throw_release",
+              "sourceCellRect": [
+                1152,
+                512,
+                384,
+                512
+              ],
+              "sourceContentRect": [
+                1152,
+                522,
+                384,
+                490
+              ],
+              "productRect": [
+                196,
+                2,
+                28,
+                28
+              ],
+              "anchor": [
+                14,
+                26
+              ],
+              "durationMs": 111
+            }
+          ],
+          "bytes": 8012,
+          "sha256": "dc042b76658ef78786b47f2ecd50a9fce0bd4dc2093ff25820bd31edaa1816ab",
+          "gitBlobSha": "19a5dc65fb4bbe4c4e7b618f835be373196559d1"
+        },
+        "clips": [
+          {
+            "id": "special.walk",
+            "sequence": [
+              "walk_contactR",
+              "walk_passL",
+              "walk_contactL",
+              "walk_passR"
+            ],
+            "fps": 10,
+            "loop": true
+          },
+          {
+            "id": "special.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          {
+            "id": "special.hit",
+            "sequence": [
+              "idle_up"
+            ],
+            "fps": null,
+            "loop": false
+          },
+          {
+            "id": "flame.throw",
+            "sequence": [
+              "throw_windup",
+              "throw_release"
+            ],
+            "fps": 9,
+            "loop": true
+          }
+        ],
+        "anchorContract": {
+          "standardPixelAnchor": [
+            14,
+            28
+          ],
+          "normalizedAnchor": [
+            0.5,
+            0.9333333333333333
+          ],
+          "sameForEveryFrame": false,
+          "frameGroundRows": [
+            28,
+            27,
+            28,
+            27,
+            27,
+            27,
+            27,
+            26
+          ]
+        },
+        "playbackReview": {
+          "status": "PASS",
+          "scope": "Test Lab standard comparison at normal and reduced playback speeds; product frame order, direction, grounding, weapon pose, and attack transition reviewed"
+        }
+      }
     }
   ],
   "preview": [
