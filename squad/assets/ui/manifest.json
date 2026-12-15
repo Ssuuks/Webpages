@@ -1868,6 +1868,171 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "button.result.retry",
+      "path": "buttons/button-result-retry.png",
+      "category": "buttons",
+      "usage": "결과 화면 행동",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1015,
+          866,
+          172,
+          104
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 172,
+      "height": 104,
+      "aspectRatio": 1.6538461538461537,
+      "sha256": "a925418d439f44e69cccea63931a54f27734eadac82b5c4b780766120d28e54d",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 1700,
+        "partialPixels": 72
+      },
+      "recommendedDisplay": [
+        84,
+        50
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.result.next",
+      "path": "buttons/button-result-next.png",
+      "category": "buttons",
+      "usage": "결과 화면 행동",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1204,
+          866,
+          172,
+          104
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 172,
+      "height": 104,
+      "aspectRatio": 1.6538461538461537,
+      "sha256": "bd19e54dadc1da853a7d90aac1843fe307d644c2d34200a6d06e0eee2388bf86",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 1700,
+        "partialPixels": 72
+      },
+      "recommendedDisplay": [
+        84,
+        50
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.result.home",
+      "path": "buttons/button-result-home.png",
+      "category": "buttons",
+      "usage": "결과 화면 행동",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1374,
+          866,
+          149,
+          104
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 149,
+      "height": 104,
+      "aspectRatio": 1.4326923076923077,
+      "sha256": "b94276acbcc96a78fff73966d24fcfe2d8e3c5cfba9c503f785cc73d90416fbd",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 1608,
+        "partialPixels": 72
+      },
+      "recommendedDisplay": [
+        84,
+        50
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "panel.modal.titled",
+      "path": "panels/panel-modal-titled.png",
+      "category": "panels",
+      "usage": "제목 있는 정보 프레임",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          15,
+          816,
+          613,
+          184
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 613,
+      "height": 184,
+      "aspectRatio": 3.3315217391304346,
+      "sha256": "7c96455097ee0d25608d389453e58c6f435d8e7692254c2cc39f04ababe5cc43",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 11560,
+        "partialPixels": 131
+      },
+      "recommendedDisplay": [
+        305,
+        90
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        26,
+        70,
+        565,
+        100
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ]
 }
