@@ -33,8 +33,9 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = 'ë
   const allowMotion=()=>!document.hidden&&!lowMotion()&&(!respectReducedMotion||!media.matches);
   function stopMotion(){clearTimeout(motionTimer);motionTimer=0;}
   const safeName = id => id==='narr' ? '' : name(id) || '';
-  function picture(className, key, motionKey) {
-    const src = key && resolve(key);
+  function picture(className, key, motionKey, fallbackKey) {
+    const fallback = fallbackKey && resolve(fallbackKey);
+    const src = (key && resolve(key)) || fallback;
     if (!src) return;
     const img = document.createElement('img');
     img.alt=''; img.className=className; img.decoding='async';
@@ -73,6 +74,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = 'ë
     }
     img.onerror=()=>{
       if(motion && img.getAttribute('src')===motion){img.src=src;return;}
+      if(fallback && img.getAttribute('src')!==fallback){img.src=fallback;return;}
       img.remove();
     };
     img.src=(sheet?src:motion) || src;
@@ -94,7 +96,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = 'ë
         let motionUsed=false;
         for(const a of v?.actors??[]){
           const motion=!motionUsed && a.motion;
-          const img=picture('vn-actor vn-'+a.slot,a.art,motion);
+          const img=picture('vn-actor vn-'+a.slot,a.art,motion,a.fallbackArt);
           if(img){ img.dataset.actor=a.who; motionUsed ||= !!motion; }
         }
       }

@@ -1,0 +1,22 @@
+// AP-VN-EXPR: only reviewed delivery bindings enter this VN-specific registry.
+export const VN_EXPRESSIONS=Object.freeze(['normal','happy','sad','serious','signature']);
+export const VN_EXPRESSION_ART=Object.freeze({
+  // No approved new variant bytes in this draft; do not insert guessed paths.
+});
+export const expressionOf=value=>VN_EXPRESSIONS.includes(value)?value:'normal';
+export const expressionKey=(actor,value)=>'fullbody.'+actor+'.vn.'+expressionOf(value);
+export function expressionPath(actor,value,normal,registry=VN_EXPRESSION_ART){
+  const key=expressionKey(actor,value);
+  return Object.hasOwn(registry,key)?registry[key]:normal;
+}
+// Only default VN character art can receive an expression. Authored CG, motion
+// and non-default art retain their existing asset selection.
+export function expressionVisual(visual,frame){
+  if(!visual?.actors||visual.cg)return visual;
+  return {...visual,actors:visual.actors.map(actor=>{
+    if(actor.motion || (actor.art!=='clean:'+actor.who && actor.art!==actor.who))return actor;
+    const value=expressionOf(actor.expression??(actor.who===frame.who?frame.expression:undefined));
+    if(value==='normal')return actor;
+    return {...actor,art:expressionKey(actor.who,value),fallbackArt:actor.art};
+  })};
+}

@@ -10,6 +10,7 @@ import { SCENE_ART } from './settlementart.js';
 import { worldOf } from './c1.js';
 import { mountVN } from './vn-player.js';
 import { JOIN_ART } from './join-art.js';
+import { expressionVisual, expressionPath } from './vn-expressions.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -77,7 +78,13 @@ export function createStoryView(ctx) {
     shell.hidden = false;
     root().classList.add('story-vn-active');
     vn = mountVN(shell, {
-      resolve: key => Object.hasOwn(VN_ART, key) ? VN_ART[key] : key.startsWith('clean:') ? JOIN_ART[key.slice(6)]?.still : null,
+      resolve: key => {
+        if(Object.hasOwn(VN_ART,key)) return VN_ART[key];
+        if(key.startsWith('clean:')) return Object.hasOwn(JOIN_ART,key.slice(6))?JOIN_ART[key.slice(6)].still:null;
+        const match=/^fullbody\.([a-z]+)\.vn\.(normal|happy|sad|serious|signature)$/.exec(key);
+        if(match && Object.hasOwn(JOIN_ART,match[1])) return expressionPath(match[1],match[2],JOIN_ART[match[1]].still);
+        return null;
+      },
       name: id => WHO[id]?.name ?? '',
       lowMotion: () => !!D().set.low,
       ...(cur.choice ? {onExit:()=>{if(!pumping)close();},exitLabel:'나중에'} : {}),
@@ -88,7 +95,7 @@ export function createStoryView(ctx) {
         return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay, skippable:!cur.choice,
           title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
           actionLabel: i === lines.length - 1 && !replay ? pilot?.endLabel : undefined,
-          frame: { who:line.who, text:line.text, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:line.visual ?? defaultVisual(sc, lines, i) } };
+          frame: { who:line.who, text:line.text, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:expressionVisual(line.visual ?? defaultVisual(sc, lines, i),line) } };
       },
       send: cmd => {
         if(cur?.choice){
