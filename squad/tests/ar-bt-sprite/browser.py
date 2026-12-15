@@ -58,6 +58,7 @@ with sync_playwright() as pw:
             page.click("#prev"); page.wait_for_timeout(300)
             c = snap()
             print("step check:", a, b, c)
+            if errors: print("errors so far:", *errors[:10], sep="\n  ")
             assert not a[1]["playing"] and b[1]["step"] == a[1]["step"] + 1, ("버튼 상태", a, b)
             assert a[0] != b[0], ("한 프레임 넘기기", a, b)
             assert a[0] == c[0], ("한 프레임 되돌리기", a, c)
