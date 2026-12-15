@@ -401,3 +401,23 @@
  #scrPick #pickList .pick-card:is([data-ux-kind="men"],[data-ux-kind="gun"],[data-ux-kind="gunlv"],[data-ux-kind="fx"]){grid-template-columns:52px minmax(0,1fr);gap:7px}
  #scrPick #pickList .pick-card:is([data-ux-kind="men"],[data-ux-kind="gun"],[data-ux-kind="gunlv"],[data-ux-kind="fx"]) .pick-ic{width:52px;height:60px}
 }
+
+/* First-pass lobby controls: keep the painted scene visible and the actions legible. */
+#scrTown[data-presettle] #btnPlay {
+  width:min(100%,300px); min-height:58px; padding:6px 16px; gap:3px;
+  background:linear-gradient(180deg,#ffe4a8,#e8b964); color:#2c2114;
+  border:1px solid #fff0c0; border-radius:6px; box-shadow:0 2px 0 #896538,0 4px 12px #07132355;
+  filter:none; text-shadow:none;
+}
+#scrTown[data-presettle] #btnPlay b {
+  font:800 clamp(21px,6vw,26px)/1.15 var(--body); color:#2c2114;
+}
+#scrTown[data-presettle] #btnPlay small { color:#493219; font:700 12px/1.2 var(--body) }
+#scrTown[data-presettle] #btnTownMenu {
+  background:#172940ed; border:1px solid #c7ac7d88; border-radius:6px;
+  min-height:44px; min-width:100px; box-shadow:0 2px 8px #07132344;
+}
+#scrTown[data-presettle] #townMenu:not([hidden]) {
+  background:#14243cf5; border:1px solid #b49a6988; border-image:none;
+  border-radius:8px; padding:10px; box-shadow:0 8px 24px #07132366;
+}
