@@ -1368,3 +1368,16 @@ test('BT-S06-A: projected scale is monotonic and continuous at old LOD boundarie
     assert.equal(projectedScale(1.2,min),1);
   }
 });
+
+
+test('BT-S06-A: lower framing preserves pre-change lens and formation scale', () => {
+  for (const [w,h] of [[160,284],[180,320],[195,422],[182,400]]) for(const d of [0,0.5,1]) {
+    const o=lensOpt(w,h,d), old=lensOpt(w,h,d,true);
+    const a=makeView(),b=makeView(); fitView(a,w,h,ROAD,d,o);fitView(b,w,h,ROAD,d,old);a.camZ=-a.back;b.camZ=-b.back;
+    for(const key of ['up','back','F','sin','cos','squadD']) assert.equal(a[key],b[key]);
+    for (const n of [11,205]) {
+      const pa=planOf(a,n), pb=planOf(b,n); assert.deepEqual(pa.comp,pb.comp);assert.equal(pa.units.length,pb.units.length);
+    }
+    project(a,0,0,0);const at=P.y/h; if(!d)assert.ok(at>=.765&&at<=.805);if(d===1)assert.ok(at<=.755);
+  }
+});

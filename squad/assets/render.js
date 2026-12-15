@@ -21,7 +21,7 @@ import { RAID_BACKDROP, RAID_GATES, raidGateTile, PORTRAITS_SRC } from './settle
    카메라는 분대 24m 뒤(망원) — 분대를 아래에 두고 앞을 멀리·크게 본다(390×844에서 40m 앞 게이트 폭 25px), 분대 자리의 도트 크기는 그대로.
    far = 그리는 끝(카메라 깊이 m): 분대 앞 160m쯤까지 — 도로가 화면 17~18% 높이(지평선 바로 아래)까지 이어지고, 그 끝의 배율(px/m)은 예전 카메라의 끝(115)과 비슷하다.
    낮은 품질은 farLow(분대 앞 130m쯤 — 그릴 물건이 조금 적게) */
-const FIT = { at: 0.80, up: 20, back: 24, minHz: 0.075, far: 180, farLow: 150 };
+const FIT = { at: 0.70, up: 20, back: 24, minHz: 0.075, far: 180, farLow: 150 };
 const RAID_GROUND = {
   sky: ['#1b1730', '#352646', '#684363'],
   sun: '#efd0a3', hillF: '#47344e', hillN: '#39283d', moon: true, stars: true,
@@ -157,12 +157,13 @@ export function groundPixelView(view, scale, out = {}) {
   return out;
 }
 
-/* 카메라 맞춤(순수 함수). 보스전(dolly→1)에는 조금 뒤·위로 빠지되, 분대는 70% 안팎·영웅 발은 78% 이하에 남게(T4).
+/* 카메라 맞춤(순수 함수). 러너 분대 위치만 77~80%로 내리고 기존 렌즈 각도·거리·배율 유지. 방어전은 기존 70% 기준(T4).
    달리기 카메라가 이미 24m 뒤라(망원) 보스전에 더 빠지는 거리는 3m — 많이 빠지면 무리가 더 납작해져 줄이 겹친다 */
 export function lensOpt(w, h, dolly = 0, raid = false) {
   const col = Math.min(w, h * 0.62);
   const at = raid ? 0.70 : 0.77 + 0.03 * clamp((h - 320) / 102, 0, 1);
-  const up = clamp(((at - FIT.minHz) * h * 0.93) / (0.09 * col), 9.5, FIT.up);
+  // Preserve the pre-443 lens geometry. Lower the squad through the principal point only.
+  const up = clamp(((FIT.at - FIT.minHz) * h * 0.93) / (0.09 * col), 9.5, FIT.up);
   // 짧은 버퍼(360x640·가로 화면)일수록 덜 빠지고, 지평선 하한을 풀어 분대가 아래로 밀려나지 않게
   const short = clamp((400 - h) / 100, 0, 1);
   return {
@@ -623,7 +624,7 @@ export function formPositions(arr, g, out = []) {
       if (j > 0 && j < row.length - 1 && row[j] < 2) {
         const gap = Math.min(xs[j] - xs[j-1], xs[j+1] - xs[j]);
         o.x += (r % 2 ? 1 : -1) * Math.min(0.12, Math.max(0, gap) / g.ppm * 0.12);
-        if (r > 0 && r < m - 1) o.z += ((r + j) % 2 ? 1 : -1) * Math.min(0.08, g.D / Math.max(1,m-1) * 0.1);
+        // Row depth stays exact: the formation envelope, occlusion and row identity share it.
       }
       n++;
     }
@@ -3606,6 +3607,10 @@ export function createRenderer(cvs, opt = {}) {
       z = seen.fz + (z - seen.fz) * u;
       y = 1.6 * 4 * u * (1 - u);
     }
+    if (project(view, x, 0, z)) {
+      ctx.fillStyle = 'rgba(43,29,46,.28)';
+      ellipse(P.x, P.y, 5, 1.6);
+    }
     if (!project(view, x, y, z)) return;
     const won = s.phase === 'won';
     const moving = q.vz > 0.5 && !won;
@@ -3976,24 +3981,23 @@ export function createRenderer(cvs, opt = {}) {
     }
   }
 
-  /* 분대 그림자: 땅 위 둥근 네모(대형과 같은 초타원) — 줄마다 폭을 구해 채운다 */
-  function squadShadow(cx, cz, hx, hz) {
-    if (!project(view, cx, 0, cz - hz)) return;
-    const yN = P.y;
-    if (!project(view, cx, 0, cz + hz)) return;
-    const yF = P.y;
-    const y0 = Math.round(yF), y1 = Math.round(yN);
-    for (let y = y0; y <= y1; y++) {
-      const v = y1 === y0 ? 0 : ((y + 0.5 - yF) / (yN - yF)) * 2 - 1;   // −1 먼 끝 … +1 가까운 끝
-      const av = Math.min(1, Math.abs(v));
-      const w = Math.pow(Math.max(0, 1 - av ** FORM_P), 1 / FORM_P);
-      // 그 줄의 깊이에서의 배율(가까울수록 크다)
-      const zz = cz + hz - ((v + 1) / 2) * 2 * hz;
-      if (!project(view, cx, 0, zz)) continue;
-      const half = hx * w * P.s;
-      const l = Math.round(P.x - half), r = Math.round(P.x + half);
-      if (r > l) ctx.fillRect(l, y, r - l, 1);
+  /* Contact shadows use the same interpolated world anchors and fixed logical sprite widths
+     as drawMember. No collision-radius blob: its size can differ from battleRadius and art. */
+  function squadContactShadows(bio, qx) {
+    const q = sq;
+    ctx.fillStyle = bio.shadow;
+    ctx.globalAlpha = 0.58;
+    const shadow = (u) => {
+      if (!project(view, qx + u.x, 0, q.z + u.z)) return;
+      const w = TIER[u.t].w;
+      ellipse(P.x, P.y, w * (u.t === 3 ? 0.43 : 0.34), Math.max(1.5, w * 0.12));
+    };
+    for (const u of units) {
+      if (time < u.pop || (u.hop > 0 && time < u.hop)) continue;
+      shadow(u);
     }
+    for (const gh of fading) shadow(gh);
+    ctx.globalAlpha = 1;
   }
 
   /* 불 지대 하나(화염병): 바닥 주황 타일 바둑판(fireTiles — 그린 네모 = 타는 네모) + 밝은 테두리 + 피어오르는 불꽃 혀(파편 풀을 같이 쓴다 — 'flick').
@@ -4135,21 +4139,19 @@ export function createRenderer(cvs, opt = {}) {
     }
     ctx.globalAlpha = 1;
   }
-  function drawDecals(s, bio, qx, lag) {
+  function drawDecals(s, bio, qx, lag, R) {
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
     // 폭발 드럼통의 폭발 반경(맨 아래 — 분대 그림자·독침 고리가 위에). 지나친 통은 더 못 쏘므로 그리지 않는다
     for (const p of s.props) if (p.kind === 'drum' && p.alive && !p.passed) drawBlastZone(s, p);
     if (s.pads) for (const o of s.pads) drawPad(o, q.z);
     if (q.n > 0) {
-      const R = radius(q.n);
       // 가속 중(46.1): 발밑 호박빛 + 양옆으로 흘러 지나가는 속도선
       if (s.squad.boost && (s.phase === 'run') && project(view, qx, 0.02, q.z)) {
         glow(P.x, P.y, (R + 1) * P.s, (R + 1) * P.s * 0.4, PAD_COL.chev, 0.3 + 0.1 * Math.sin(time * 20));
         if (!reduce) for (let i = beats(28); i > 0; i--) { const sd = Math.random() < 0.5 ? -1 : 1; part(qx + sd * (R + 0.4 + Math.random() * 1.6), 0.15 + Math.random() * 1.2, q.z + 4 + Math.random() * 6, 0, 0, 0, 0.22, Math.random() < 0.5 ? '#FFFFFF' : PAD_COL.hot, 1, 0, 'streak'); }
       }
-      // 그림자 = 분대 몸(옆 ±R, 앞뒤 ±SQUAD_DEPTH·R)보다 조금 넓게, 대형과 같은 둥근 네모(SIM 8)
-      ctx.fillStyle = bio.shadow;
-      squadShadow(qx, q.z, R + 0.12, SQUAD_DEPTH * R + 0.12);
+      // 그림자 = 현재 그리는 병사의 발밑; 충돌/스킬 범위는 R을 따로 사용.
+      squadContactShadows(bio, qx);
       // 총구 빛: 쏘는 동안 분대 앞 땅이 무기 단계 색으로 깜박인다(2단계부터 더 밝고 넓다)
       if ((s.phase === 'run' || s.phase === 'arena') && s.t > 0 && project(view, qx, 0.02, q.z + SQUAD_DEPTH * R + 0.9)) {
         const tr = sq.tier | 0, gold = s.hero && s.hero.id === 'mungchi' && s.hero.act > 0;
@@ -5175,7 +5177,8 @@ export function createRenderer(cvs, opt = {}) {
     putMs += (tg1 - tgm - putMs) * 0.05;
     ctx.globalAlpha = 1;
     if (s.mode === 'raid') drawRaidApproach(s);
-    drawDecals(s, bio, qx, lag);
+    const R = updateFormation(s, rdt, qx);
+    drawDecals(s, bio, qx, lag, R);
     drawBattleTelegraphs(s);
     for(const p of s.battleHostileShots??[])if(project(view,p.x,0.55,p.z)){
       const x=Math.round(P.x),y=Math.round(P.y),r=Math.max(1,Math.min(4,Math.round(P.s*.16)));
@@ -5194,7 +5197,6 @@ export function createRenderer(cvs, opt = {}) {
     for (const w of s.saws) if (w.z < zMax && w.z > view.camZ + 2) push(w.z, 3, w);
     for (const f of s.foes) if (f.alive && f.z < zMax && f.z > view.camZ + 2) push(f.z, 4, f);
     if (s.boss && (s.boss.hp > 0 || bossDeath)) { push(s.boss.z, 5, s.boss); push(s.boss.z + 0.05, 11, null); }
-    const R = updateFormation(s, rdt, qx);
     {
       // 총알 모양 몫(합친 병사 구성) · 물결의 맨 앞줄
       const c = fComp || EMPTY_COMP;
