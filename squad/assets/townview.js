@@ -2,6 +2,7 @@
    건물을 누르면 지금 화면을 그대로 연다(열고 닫는 일은 main.js의 onOpen) — 이 파일은 이름표 글 · 점 · 장면에 넘길 값만 맡는다.
    마을 단계가 오르면 원화와 그 안의 동선이 함께 바뀐다. */
 import { createTownWorld, TIER_ORDER, lookOf } from './townworld.js';
+import { createVD04TownWorld } from './vd04map.js';
 import { SPRITES, ATLAS_W, ATLAS_H } from './townart.js';
 import { HEROES, AMMO, LEAD_IDS, MATES } from './roster.js';
 import { heroLvOf, UPGRADES, prog, maxCycle } from './store.js';
@@ -105,7 +106,9 @@ export function rescueLine(d, cycle, L) {
 }
 
 export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClose }) {
-  const world = createTownWorld({ host, onOpen, onVisit: speak });
+  // VD04 first product pilot: opt-in only until actual scenario/visual integration is verified.
+  const vd04Pilot = new URLSearchParams(window.location.search).get('vd04') === '1';
+  const world = (vd04Pilot ? createVD04TownWorld : createTownWorld)({ host, onOpen, onVisit: speak });
   world.setButtons(FACILITIES);
   const firstReturn = root.querySelector('#townFirstReturn');
   const news = root.querySelector('#townNews');
@@ -177,6 +180,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     if (openPanel) selectPanel(null);
   });
   const overview = root.querySelector('#townOverview');
+  if (vd04Pilot) overview.style.display = 'none';
   function setOverview(on) {
     overview.setAttribute('aria-pressed', String(on));
     overview.textContent = on ? '가까이 보기' : '전체 보기';
@@ -252,7 +256,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     const ph = dayPhase(d);
     root.dataset.tier = info.tier;
     root.dataset.phase = ph.id;
-    root.querySelector('#townStage').textContent = info.name;
+    root.querySelector('#townStage').textContent = vd04Pilot ? '피난 캠프 · 지도 검수' : info.name;
     root.querySelector('#townPop').textContent = `주민 ${pad(pop.total)}명`;
     root.querySelector('#townDay').textContent = `${townDay(d) + 1}일째 · ${ph.name}`;
     const goal = nextText(d);
