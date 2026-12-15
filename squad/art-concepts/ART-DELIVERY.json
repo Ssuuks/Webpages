@@ -2747,7 +2747,7 @@
       "assetKey": "ui.town.v1.camp-go",
       "scope": "V1",
       "priority": "P0",
-      "required": false,
+      "required": true,
       "kind": "ui",
       "subjectId": "town-v1",
       "refs": [
@@ -2756,8 +2756,8 @@
         "source:squad/work/village-design/VD06.md#v1"
       ],
       "owner": "VD",
-      "status": "HOLD",
-      "notes": "04 평면 UI 적용으로 장식 프레임 미사용. 원본 보존."
+      "status": "READY",
+      "notes": "VD06 첫 정착지 UI · camp-go"
     },
     {
       "demandId": "demand.ui.town.v1.camp-wing",
@@ -3566,22 +3566,22 @@
       }
     },
     {
-      "assetId": "product.ui.town.v1.camp-go.c8447bf5c8dc",
+      "assetId": "product.ui.town.v1.camp-go.242b1357e567",
       "category": "ui",
       "owner": "VD",
       "sourceRef": {
         "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
         "recordId": "vd06",
-        "commit": "15da421a920670514bbbc8b1cc0fe0b7258b3d04"
+        "commit": "ab6f12dbc18f5aae5e121eb0d0bbe4909a2abe85"
       },
       "file": {
-        "path": "squad/assets/town/camp-go.webp",
-        "mime": "image/webp",
-        "bytes": 21438,
-        "sha256": "1d911215ca21769978bc4bff7ced759196d7f8cac9474d8a44fe5b99a19e4a25",
-        "gitBlobSha": "c8447bf5c8dc9ff9cb60867f54ebb1d9555aa6ee",
-        "width": 540,
-        "height": 170
+        "path": "squad/assets/town/camp-sortie.svg",
+        "mime": "image/svg+xml",
+        "bytes": 2288,
+        "sha256": "09e2bedf3ca4c8678ee26bf4ded4d42b3b9ee5bbb94f22c348d49469bf4a147b",
+        "gitBlobSha": "242b1357e567f801eb24d580111e591583b6a1c2",
+        "width": 240,
+        "height": 108
       },
       "semantic": {
         "subjectId": "town-v1",
@@ -3602,7 +3602,7 @@
           {
             "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
             "recordId": "vd06",
-            "commit": "15da421a920670514bbbc8b1cc0fe0b7258b3d04"
+            "commit": "ab6f12dbc18f5aae5e121eb0d0bbe4909a2abe85"
           }
         ],
         "approvalRef": "squad/work/village-design/VD06.md#v1"
@@ -3928,8 +3928,10 @@
     {
       "demandId": "demand.ui.town.v1.camp-go",
       "assetKey": "ui.town.v1.camp-go",
-      "status": "HOLD",
-      "visibilityRef": null
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "firstSettlementComplete",
+      "assetId": "product.ui.town.v1.camp-go.242b1357e567",
+      "approvalRef": "squad/work/village-design/VD06.md#v1"
     },
     {
       "demandId": "demand.ui.town.v1.camp-wing",

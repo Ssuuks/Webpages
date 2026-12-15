@@ -121,11 +121,13 @@
 [data-camp] #btnTownMenu { --icon:100% }
 #scrTown[data-camp] #btnPlay {
   flex:0 0 clamp(88px,29vw,138px); min-width:0; min-height:52px;
-  padding:var(--camp-pad); justify-content:center; border:1px solid #ffe3a9; border-radius:var(--camp-radius);
-  background:linear-gradient(#ffe5ac,#f6c675 55%,#e7a84b);
-  color:#101e37; text-shadow:none; box-shadow:inset 0 1px 0 #fff7dc99; filter:none;
+  padding:0; justify-content:center; border:0; border-radius:0;
+  background:url('./town/camp-sortie.svg') center / 100% 100% no-repeat;
+  color:#101e37; text-shadow:0 1px #fff0bc; box-shadow:none; filter:none;
 }
-[data-camp] #btnPlay b { font:900 21px/1 var(--body); letter-spacing:2px }
+[data-camp] #btnPlay b {
+  font:800 21px/1 "Noto Serif KR",Batang,serif; letter-spacing:1px;
+}
 [data-camp] #btnPlay .hud-art { display:none }
 [data-camp] #sortieLevel {
   font:700 11px/1.3 var(--body); white-space:nowrap; color:#ffdf9e;
@@ -205,6 +207,12 @@
   box-shadow:none; top:3px; right:4px; background:#fa7753; border:1px solid #ffe2a3;
 }
 [data-camp] button:focus-visible { outline:2px solid #fff1be; outline-offset:-2px }
+#scrTown[data-camp] #btnPlay:focus-visible {
+  outline:none; filter:drop-shadow(0 1px 0 #fff5ce) drop-shadow(0 -1px 0 #fff5ce);
+}
+@media (forced-colors:active) {
+  #scrTown[data-camp] #btnPlay:focus-visible { outline:2px solid Highlight }
+}
 @media (max-height:700px) {
 
   [data-camp] .town-res > span { font-size:12px; min-height:22px; padding:1px 4px }
