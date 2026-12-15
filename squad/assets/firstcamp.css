@@ -290,3 +290,12 @@
   #scrTown[data-camp] #btnPlay { background:ButtonFace; border:1px solid ButtonText }
   #scrTown[data-camp] #btnPlay b { color:ButtonText }
 }
+
+/* Keep the navigation inside the shared dock. */
+#scrTown[data-camp] .town-dock .town-shortcuts {
+  border:0; border-radius:0; background:none; box-shadow:none; backdrop-filter:none;
+}
+#scrTown[data-camp] .town-dock #btnPlay {
+  border:0; box-shadow:none; background-color:transparent;
+}
+#scrTown[data-camp] .town-dock #btnPlay:not(:focus-visible) { outline:0 }
