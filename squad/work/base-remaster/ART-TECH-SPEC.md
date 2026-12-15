@@ -1,14 +1,14 @@
-# ART-TECH-SPEC — S9-D / AR-I-U02 제품 에셋 기술 규격 v0.2 — HD2
+# ART-TECH-SPEC — S9-D / AR-I-U02 제품 에셋 기술 규격 v0.3 — HD2
 
-2026-12-15 KST. **HD2 전투 렌더링 2배 기준 LOCK(사용자 결정 및 #402 머지), 신규 고해상도 파생 규격 PILOT, 실제 적용·성능 검증 별도.** 이 문서는 [ART-PIPELINE](ART-PIPELINE.md)의 제품 기술 인계이며 [ART-HANDOFF-CONTRACT](ART-HANDOFF-CONTRACT.md)와 [ART-HANDOFF-SCHEMA](ART-HANDOFF-SCHEMA.json)를 대체하지 않는다. ART-DELIVERY.json만 납품/승인/binding 정본. 별도 SSOT·catalog·runtime 변경 없음. 기존 ADOPTED Master/Clean/모션, READY·CD-BAL·제품 버전·전체 동등성 표 변경 금지.
+2026-12-15 KST. **HD2 전투 렌더링 2배 기준 LOCK(사용자 결정 및 #402 머지), #424/#425 파일 기반 소비 구현 및 1차 제품 적용 완료, 실제 화면·성능 검증 별도.** 이 문서는 [ART-PIPELINE](ART-PIPELINE.md)의 제품 기술 인계이며 [ART-HANDOFF-CONTRACT](ART-HANDOFF-CONTRACT.md)와 [ART-HANDOFF-SCHEMA](ART-HANDOFF-SCHEMA.json)를 대체하지 않는다. ART-DELIVERY.json만 납품/승인/binding 정본. 별도 SSOT·catalog·runtime 변경 없음. 기존 ADOPTED Master/Clean/모션, READY·CD-BAL·제품 버전·전체 동등성 표 변경 금지.
 
 ## HD2 현행 기준 — 아트 전담 먼저 읽기 (LOCK)
 
 - [#402](https://github.com/Ssuuks/Webpages/pull/402) 머지 `10e4a4c4721ae7d4d183b3b59ad389bcf3108c9b`, [#403](https://github.com/Ssuuks/Webpages/pull/403) 머지 `4742bfd2d994a278af9bbc4b937a60a2e948b23f`로 HD2 유지. 최신 확인 main `cf39b0ae0a5de350b86b480ec2241090df5e9bf9`의 render.js에서 battlePixelScale(high=2, low=1), resizeSurface, groundPixelView, info.bufferW/H 확인. 신규 전투 아트는 일반 2× 실제 픽셀을 활용할 수 있도록 제작하며 저사양은 기존 1×를 유지한다.
 - 논리 px, worldSize, 투영, 접지점, HUD/컷인, CSS 이동, 판정은 변경 대상 아님. 390×844 CSS/DPR3 예: 논리 195×422, 실제 high 390×844, low 195×422. 기기별 실제 값은 info.BW/BH(논리), bufferW/H(실제), pixelScale, DPR을 기록. high의 픽셀 수 및 단일 RGBA 버퍼는 4배(82,290→329,160 px; 약 0.314→1.256 MiB CALC). 전체 프레임 비용/메모리가 4배라는 뜻은 아님.
-- 현재 적용: 도로/지면 직접 2× 샘플링, Canvas2D 논리 좌표 2× transform, 기존 도트 atlas/하늘·산·관람차는 원본 상세도 유지(확대). 신규 HD sprite atlas/binding은 미구현. 기존 저해상도 파일을 확대 저장해 HD 완료로 보고하지 않는다. 고해상도 Clean에서 직접 별도 파생; 기존 atlas의 drawImage destination 크기는 논리 px/기존 worldSize를 유지하고 source rect만 2× 대응하도록 후속 구현. 실제 파일럿 1개 후 양산/적용; low에서도 동일 외형/접점/표시 상자 유지. 신규 원화 재생성·일괄 교체·READY 승격 금지.
+- 현재 적용: #424/#425 머지(`7c0ee974`, v2.112.0). `tools/battle-hd.mjs`가 ART-DELIVERY의 승인 binding에서 `assets/pix/hd-sheets.js` 및 `assets/battle-art/hd/`, `assets/battle-art/env/` 제품 PNG를 생성한다. source rect와 논리 destination rect·anchor 분리, HD2/1× 및 원래 1× 시트(s=1) 지원, 기존 atlas fallback, 공용/지역별 로딩 및 캐시. 픽셀 내장 JS 방식은 승계하지 않았다. 현재 74개 시트 및 5개 신규 지역 환경(원경·중경·도로 15파일); P01은 기존 환경. 실제 규격은 기존 시트 논리 칸과 생성 도구가 우선하며 자동 가공으로 단순 크기·anchor 차이를 처리한다. 대표 후보 크기를 강제해 재제작하지 않는다. [제품 인수 기록](AP-BT-PRODUCT-INTAKE.md).
 - 본대 티어별 신규 HD bake 기준: 1인 28×28, 10인 36×36, 100인 44×44, 1000인 60×44. 특수병 대표 28×30, 대장 36×44, 일반 적 대표 28×30, 사막 보스 대표 112×108은 해당 기존 논리 box의 2× 후보(원근/종류/LOD/실물 비율에 따라 다름). 기존 §3 중간 rendition 상자는 유지; 최종 source rect와 anchor는 실물 검수 후 확정. 전투 외 마을/VN/컷인/HUD에 일괄 2× 강제 금지. BT-B 컷인은 현행 384×384 alpha WebP 9개(별도 슬롯, #409), 기존 전신/모션 원본 보존. 마을/VN 신규 트랙의 실제 규격은 각 제품 PR이 우선한다.
-- 성능 §5~6은 #389의 HD2 이전 역사 baseline과 목표. HD2 실기/CI 재검증과 신규 atlas A/B는 별도이며 미실행. 아트 제작/규격 인수는 진행 가능; 실기 미검증을 원화 제작 중단 사유로 쓰지 않는다.
+- 성능 §5~6은 #389의 HD2 이전 역사 baseline과 목표. #425 단위 검증 595/0 및 Node DOM 대역 굽기 보고는 인수했다. 실제 브라우저·실기기·장시간 성능 및 신규 atlas A/B 실측은 별도이며 이 문서에서 재실행하지 않았다. 아트 제작/규격 인수는 진행 가능; 실기 미검증을 원화 제작 중단 사유로 쓰지 않는다.
 
 ## 0. 기준과 증거 등급
 
@@ -16,7 +16,7 @@
 - 아트/정책 참조 main f6dcfab61ba6ef2464d2bc921dac7db866dffa57: AGENTS, TOBE §1.1, AR-ARCHITECTURE, ART-PIPELINE, HANDOFF 및 schema. #366 과거 merged/revert 이후 개발 브랜치 계속 사용, [WORKBOARD](https://github.com/Ssuuks/Webpages/blob/1c4d9fec041346ff4a85098ec77bd8a2c1f65fc1/squad/work/base-remaster/br-c-functional-analysis/AR-S8-S9-WORKBOARD.md) 참조. main과 개발 branch는 diverged. 이 항목은 역사적 출처이며 최신 main에는 문서만 승계한다. 과거 개발 브랜치의 제품 코드/동등성 표를 다시 머지하지 않는다.
 - [AR-U01-U03-P03-HANDOFF](https://github.com/Ssuuks/Webpages/blob/1c4d9fec041346ff4a85098ec77bd8a2c1f65fc1/squad/work/base-remaster/br-c-functional-analysis/AR-U01-U03-P03-HANDOFF.md), [AR-EQ-TRACE](https://github.com/Ssuuks/Webpages/blob/1c4d9fec041346ff4a85098ec77bd8a2c1f65fc1/squad/work/base-remaster/br-c-functional-analysis/AR-EQ-TRACE.tsv)의 공식 판정은 총괄 소유.
 - **OBS** = #389 실측을 그대로 인수하거나 이 세션에서 원격 코드/파일 header를 확인한 사실(구분 표시). **CALC** = 식으로 계산한 값; 실측 아님. **LOCK** = 기존 계약에서 그대로 확정 가능한 제작/좌표 규칙. **PILOT** = 권장 제품 파생/예산, 대표 파일 화면 및 성능 비교 후 승격. **HOLD** = 아직 증거 부족/미구현. Galaxy 실제, 신규 브라우저/동일 모션 인코딩 비교는 미실행(현 환경 원격 GitHub 읽기/쓰기 가능, git clone 네트워크 및 제품 실행 불가). 새 수치를 기존 실측으로 표기하지 않는다.
-- 역사적 #390 원장 스냅샷: 137 demands, 5 assets, 23 bindings; 본 문서는 원장 분모의 정본이 아니다. 현행 수치는 ART-DELIVERY 및 #409에서 조회한다. 예: 승인된 mungchi 초상 336×505 WebP 50,060B, contain, [0.5,0.5]. 이는 신규 초상 전수 규격 승인 아님.
+- 역사적 #390 원장 스냅샷: 137 demands, 5 assets, 23 bindings; 본 문서는 원장 분모의 정본이 아니다. 현행 수치는 ART-DELIVERY 및 ART-PIPELINE 상단 #425 인수 기록에서 조회한다. 예: 승인된 mungchi 초상 336×505 WebP 50,060B, contain, [0.5,0.5]. 이는 신규 초상 전수 규격 승인 아님.
 
 ## 1. 세 단계 및 공통 LOCK
 
@@ -64,7 +64,7 @@
 
 ## 3. 유형별 제작/납품 실무표 (PILOT 크기와 파일 예산)
 
-아래 해상도는 납품 중간 rendition 권장 상자(W×H px, 내용물 비율 보존, 필요 시 확장), 기존 atlas 실제 baked frame 크기가 아니다. 기존 active slot은 논리 rect/anchor 유지. 신규 HD2 bake는 아래 기준으로 원본에서 직접 파생하고, 런타임 source/destination 분리 후 적용; 64px/128px 파일을 새로 매 frame decode하지 않는다. 예산 KiB=1024B, MiB=1024²B; 목표를 초과하면 대표 1개 비교/사유 제출(무조건 품질 저하 금지), 개별 파일 초과가 자동 출시 금지나 READY 승인으로 이어지지 않는다.
+아래 해상도는 납품 중간 rendition 권장 상자(W×H px, 내용물 비율 보존, 필요 시 확장), 기존 atlas 실제 baked frame 크기가 아니다. 기존 active slot은 논리 rect/anchor 유지. 신규 HD2 bake는 아래 기준으로 원본에서 직접 파생하고, 현행 source/destination 분리 경로로 적용; 64px/128px 파일을 새로 매 frame decode하지 않는다. 예산 KiB=1024B, MiB=1024²B; 목표를 초과하면 대표 1개 비교/사유 제출(무조건 품질 저하 금지), 개별 파일 초과가 자동 출시 금지나 READY 승인으로 이어지지 않는다.
 
 | 유형 | 신규 Master 권장(기존 불변) / 비율 | Production 권장 / 형식 | 개별 전송 목표 / 검수 |
 |---|---|---|---|

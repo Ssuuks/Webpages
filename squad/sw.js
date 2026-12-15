@@ -1,8 +1,25 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.110.11';
+const VERSION = 'squad-v2.112.2';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
+  './assets/ux-r-polish.css',
+  './assets/fonts/squad-ui-regular.woff',
+  './assets/fonts/squad-ui-bold.woff',
+  './assets/ux-r-art/icons/camp.svg',
+  './assets/ux-r-art/icons/coin.svg',
+  './assets/ux-r-art/icons/guard.svg',
+  './assets/ux-r-art/icons/history.svg',
+  './assets/ux-r-art/icons/map.svg',
+  './assets/ux-r-art/icons/mates.svg',
+  './assets/ux-r-art/icons/menu.svg',
+  './assets/ux-r-art/icons/parts.svg',
+  './assets/ux-r-art/icons/pause.svg',
+  './assets/ux-r-art/icons/roster.svg',
+  './assets/ux-r-art/icons/settings.svg',
+  './assets/ux-r-art/icons/sortie.svg',
+  './assets/ux-r-art/icons/star.svg',
+
   './assets/ux-r-product.css',
   './assets/ux-r-art/ux-r-archive-dusk-v01.webp',
   './assets/ux-r-art/ux-r-button-disabled-v01.webp',
@@ -27,11 +44,23 @@ const SHELL = [
   './assets/ux-r-art/mates/puppy-head-v01.webp',
   './assets/ux-r-art/mates/sprite-body-v01.webp',
   './assets/ux-r-art/mates/sprite-head-v01.webp',
-  './assets/vn-player.js', './assets/join-art.js', './assets/vn-surfaces.css', './assets/ux-r.css',
+  './assets/ux-r.css',
   './assets/ux-r-art/ux-r-tactical-category-v01.webp',
-  './assets/ux-r-art/ux-r-lobby-v01.webp', './assets/ux-r-art/ux-r-compact-buttons-v01.webp', './assets/ux-r-art/ux-r-navy-panel-v01.webp', './assets/ux-r-art/ux-r-tactical-panel-v01.webp',
-  './assets/ux-r-art/ux-r-buttons-v01.webp', './assets/ux-r-art/ux-r-menu-icons-v01.webp', './assets/ux-r-art/ux-r-results-v01.webp', './assets/ux-r-art/ux-r-regions-p01-p03-v01.webp', './assets/ux-r-art/ux-r-regions-p04-p06-v01.webp', './assets/ux-r-art/ux-r-pause-v01.webp', './assets/ux-r-art/ux-r-section-divider-v01.webp', './assets/ux-r-art/ux-r-management-frame-v01.webp', './assets/ux-r-art/ux-r-management-nav-v01.webp',
-  './art-concepts/common-emblem/squad-emblem-formal-v01.png',
+  './assets/ux-r-art/ux-r-lobby-v01.webp',
+  './assets/ux-r-art/ux-r-compact-buttons-v01.webp',
+  './assets/ux-r-art/ux-r-navy-panel-v01.webp',
+  './assets/ux-r-art/ux-r-tactical-panel-v01.webp',
+  './assets/ux-r-art/ux-r-buttons-v01.webp',
+  './assets/ux-r-art/ux-r-menu-icons-v01.webp',
+  './assets/ux-r-art/ux-r-results-v01.webp',
+  './assets/ux-r-art/ux-r-regions-p01-p03-v01.webp',
+  './assets/ux-r-art/ux-r-regions-p04-p06-v01.webp',
+  './assets/ux-r-art/ux-r-pause-v01.webp',
+  './assets/ux-r-art/ux-r-section-divider-v01.webp',
+  './assets/ux-r-art/ux-r-management-frame-v01.webp',
+  './assets/ux-r-art/ux-r-management-nav-v01.webp',
+
+  './assets/vn-player.js', './assets/join-art.js', './assets/vn-surfaces.css',
   './assets/vn-ui/record-card.svg', './assets/vn-ui/archive-seal.svg', './assets/vn-ui/completion-medal-v02.webp',
   './assets/vn-ui/dialogue-frame.svg', './assets/vn-ui/speaker-plate.svg', './assets/vn-ui/control-button.svg', './assets/vn-ui/divider.svg',
   './assets/join-ui/title-laurel.svg', './assets/join-ui/quote-frame.svg', './assets/join-ui/motion-frame.svg', './assets/join-ui/button-gold.svg', './assets/join-ui/button-navy.svg', './assets/join-ui/identity-plaque.svg', './assets/join-ui/sparkles.svg', './assets/town/join-backdrop-v01.webp', './assets/vn-player.css', './art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png',
@@ -75,7 +104,7 @@ const SHELL = [
   './assets/battle/geometry.js', './assets/battle/terrain.js', './assets/battle/motion.js',
   './assets/battle/gate.js',
   './assets/catalog/combat-tuning.js',
-  './assets/pix/art.js', './assets/pix/raster.js', './assets/pix/atlas.js', './assets/pix/font.js', './assets/pix/ground.js',
+  './assets/pix/art.js', './assets/pix/raster.js', './assets/pix/atlas.js', './assets/pix/hd.js', './assets/pix/hd-sheets.js', './assets/pix/font.js', './assets/pix/ground.js',
   './assets/pix/heroines.js', './assets/pix/foes.js', './assets/pix/biomes.js', './assets/pix/bosses.js', './assets/pix/boss-direct.js', './assets/pix/pets.js', './assets/pix/obstacles.js', './assets/pix/town.js',
   './assets/audio.js', './assets/music.js', './assets/store.js', './assets/brstate.js', './assets/br.js', './assets/save.js', './assets/roster.js', './assets/c1.js', './assets/caltable.js', './assets/cyctable.js', './assets/insight.js', './assets/patch.js', './assets/playlog.js', './assets/town.js', './assets/townview.js', './assets/vd04map.js', './assets/vd04/layout.js', './assets/decoview.js', './assets/townworld.js', './assets/townart.js', './assets/pix/townprops.js', './assets/mates.js', './assets/matesview.js', './assets/story.js', './assets/chronicle.js', './assets/storyview.js', './assets/guard.js', './assets/raidview.js', './assets/raidtable.js', './assets/defense.js', './assets/facilities.js', './assets/fortview.js', './assets/village.js', './assets/bond.js', './assets/deco.js', './assets/send.js', './assets/town/atlas.webp',
   './assets/catalog/roster-legacy-data.js', './assets/catalog/roster-data.js', './assets/domain/roster.js', './assets/domain/loadout.js',
@@ -84,6 +113,8 @@ const SHELL = [
   './assets/town/portraits.webp', './assets/town/story-camp.webp', './assets/town/story-procession.webp',
   './assets/town/story-campfire.webp', './assets/town/story-mask.webp', './assets/town/story-festival.webp', './assets/town/story-dawn.webp',
   './assets/battle-art/cutin-mungchi.webp', './assets/battle-art/cutin-fox.webp', './assets/battle-art/cutin-bori.webp', './assets/battle-art/cutin-penguin.webp', './assets/battle-art/cutin-nabi.webp', './assets/battle-art/cutin-cat.webp', './assets/battle-art/cutin-sprite.webp', './assets/battle-art/cutin-newt.webp', './assets/battle-art/cutin-puppy.webp',
+  // 전투 HD 도트 원본(pix/hd-sheets.js — tools/battle-hd.mjs 생성; 지역 없는 것만. 지역 원본은 그 지역에 갈 때 받는다)
+  './assets/battle-art/hd/battle.boss.uragi.normal.png', './assets/battle-art/hd/battle.obstacle.boulder.png', './assets/battle-art/hd/battle.foe.brute.default.png', './assets/battle-art/hd/battle.facility.barricade.level1.png', './assets/battle-art/hd/battle.facility.bell.level1.png', './assets/battle-art/hd/battle.facility.infirmary.level1.png', './assets/battle-art/hd/battle.facility.lamp.level1.png', './assets/battle-art/hd/battle.facility.magazine.level1.png', './assets/battle-art/hd/battle.facility.mg_tower.level1.png', './assets/battle-art/hd/battle.facility.mortar.level1.png', './assets/battle-art/hd/battle.facility.tower.level1.png', './assets/battle-art/hd/battle.obstacle.cage.png', './assets/battle-art/hd/battle.obstacle.crate.png', './assets/battle-art/hd/battle.obstacle.armored-door.png', './assets/battle-art/hd/battle.obstacle.reward-crate.png', './assets/battle-art/hd/battle.obstacle.shutter.png', './assets/battle-art/hd/battle.obstacle.wall.png', './assets/battle-art/hd/battle.foe.suicide.default.png', './assets/battle-art/hd/battle.foe.cannon.default.png', './assets/battle-art/hd/battle.foe.cart.default.png', './assets/battle-art/hd/battle.foe.fire.default.png', './assets/battle-art/hd/battle.foe.healer.default.png', './assets/battle-art/hd/battle.foe.ice.default.png', './assets/battle-art/hd/battle.foe.mole.default.png', './assets/battle-art/hd/battle.foe.mycelium.default.png', './assets/battle-art/hd/battle.foe.officer.default.png', './assets/battle-art/hd/battle.foe.shield.default.png', './assets/battle-art/hd/battle.foe.split.default.png', './assets/battle-art/hd/battle.foe.thief.default.png', './assets/battle-art/hd/battle.foe.contaminated.default.png', './assets/battle-art/hd/battle.obstacle.drum.png', './assets/battle-art/hd/battle.obstacle.drum-roll.png', './assets/battle-art/hd/battle.ally.flame.default.png', './assets/battle-art/hd/battle.foe.grunt.default.png', './assets/battle-art/hd/battle.hero.bori.default.png', './assets/battle-art/hd/battle.hero.cat.default.png', './assets/battle-art/hd/battle.hero.fox.default.png', './assets/battle-art/hd/battle.hero.mungchi.default.png', './assets/battle-art/hd/battle.hero.nabi.default.png', './assets/battle-art/hd/battle.hero.newt.default.png', './assets/battle-art/hd/battle.hero.penguin.default.png', './assets/battle-art/hd/battle.hero.puppy.default.png', './assets/battle-art/hd/battle.hero.sprite.default.png', './assets/battle-art/hd/battle.obstacle.mine.png', './assets/battle-art/hd/battle.ally.medic.default.png', './assets/battle-art/hd/battle.ally.rocket.default.png', './assets/battle-art/hd/battle.foe.runner.default.png', './assets/battle-art/hd/battle.obstacle.saw.png', './assets/battle-art/hd/battle.ally.sniper.default.png', './assets/battle-art/hd/battle.ally.soldier.default.png', './assets/battle-art/hd/battle.foe.spit.default.png', './assets/battle-art/hd/battle.ally.sq10.default.png', './assets/battle-art/hd/battle.ally.sq100.default.png', './assets/battle-art/hd/battle.ally.sq1000.default.png',
   './assets/icon.svg', './assets/icon-180.png', './assets/icon-192.png', './assets/icon-512.png', './assets/icon-512-maskable.png',
 ];
 // 큰 원화는 해당 단계 마을을 열 때 오프라인 캐시에 담는다.
