@@ -1,0 +1,182 @@
+name: squad-ux-r-preview
+on:
+  pull_request:
+    paths:
+      - 'squad/assets/ux-r.css'
+      - 'squad/assets/ux-r-art/**'
+      - 'squad/assets/main.js'
+      - 'squad/assets/matesview.js'
+      - 'squad/index.html'
+      - 'squad/dev/ux-r/mobile-review.py'
+      - '.github/workflows/squad-ux-r-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium review dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium --with-deps
+      - name: Actual product mobile captures
+        env:
+          UX_REVIEW_DIR: ${{ runner.temp }}/ux-r-review
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m http.server 8024 --bind 127.0.0.1 > "$RUNNER_TEMP/ux-r-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8024/squad/ >/dev/null; then break; fi
+            sleep 1
+          done
+          python squad/dev/ux-r/mobile-review.py
+      - name: Upload product screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ux-r-mobile-review
+          path: ${{ runner.temp }}/ux-r-review/*.png
+          if-no-files-found: warn
+          retention-days: 7
+  gallery:
+    # Publish only same-repository PRs. The capture job remains read-only.
+    if: ${{ always() && !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    needs: mobile
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Read screenshot evidence
+        id: evidence
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: ux-r-mobile-review
+          path: ${{ runner.temp }}/ux-r-gallery-input
+      - name: Publish direct-view gallery
+        if: steps.evidence.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CAPTURE_RESULT: ${{ needs.mobile.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$PR" =~ ^[0-9]+$ && "$HEAD_SHA" =~ ^[a-f0-9]{40}$ ]]
+          branch="review/ux-r-pr-$PR"
+          export GALLERY_BRANCH="$branch"
+          export GALLERY_SOURCE="$RUNNER_TEMP/ux-r-gallery-input"
+          export GALLERY_DIR="$RUNNER_TEMP/ux-r-gallery-publish"
+          mkdir -p "$GALLERY_DIR"
+          python3 - <<'PY'
+          import os, re, shutil
+          from pathlib import Path
+          source = Path(os.environ['GALLERY_SOURCE'])
+          out = Path(os.environ['GALLERY_DIR'])
+          repo = os.environ['GITHUB_REPOSITORY']
+          run = os.environ['GITHUB_RUN_ID']
+          head = os.environ['HEAD_SHA']
+          result = os.environ['CAPTURE_RESULT']
+          files = []
+          for path in sorted(source.iterdir()):
+              if not re.fullmatch(r'(390x844|360x640|320x568)-[A-Za-z0-9-]+\.png', path.name):
+                  continue
+              if not path.is_file() or path.is_symlink() or path.stat().st_size > 12_000_000:
+                  continue
+              with path.open('rb') as file:
+                  if file.read(8) != b'\x89PNG\r\n\x1a\n':
+                      continue
+              shutil.copyfile(path, out / path.name)
+              files.append(path.name)
+          if not files:
+              raise SystemExit('No valid screenshot evidence to publish')
+          if len(files) > 60:
+              raise SystemExit('Unexpected screenshot count')
+          lines = ['<!-- ux-r-ci-gallery -->', '# UX-R 모바일 화면 검수', '',
+                   f'제품 커밋: `{head}` · 캡처 결과: **{result}**',
+                   f'[Actions 실행](https://github.com/{repo}/actions/runs/{run})', '',
+                   'ZIP 다운로드 없이 이미지를 직접 확인하세요. 아래는 실제 제품 캡처이며, 실패 시 부분 캡처일 수 있습니다.', '']
+          for viewport in ('390x844', '360x640', '320x568'):
+              names = [n for n in files if n.startswith(viewport+'-')]
+              if not names:
+                  continue
+              lines.extend([f'## {viewport}', ''])
+              for name in names:
+                  label = name.removeprefix(viewport+'-').removesuffix('.png')
+                  lines.extend([f'### {label}', f'[<img src="{name}" width="290" alt="{label}">]({name})', ''])
+          (out / 'README.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
+          PY
+          cd "$GALLERY_DIR"
+          git init --quiet
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          old=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
+          if [[ -n "$old" ]]; then
+            git fetch --quiet --depth=1 origin "refs/heads/$branch"
+            git show FETCH_HEAD:README.md | grep -Fxq '<!-- ux-r-ci-gallery -->' || { echo 'Not a managed review branch'; exit 1; }
+          fi
+          git add -- README.md *.png
+          git commit --quiet -m "UX-R preview PR $PR / $HEAD_SHA"
+          gallery_sha=$(git rev-parse HEAD)
+          # Only replace this managed gallery branch, never the product branch.
+          git push --force-with-lease="refs/heads/$branch:$old" origin "HEAD:refs/heads/$branch"
+          export GALLERY_SHA="$gallery_sha"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          repo = os.environ['GITHUB_REPOSITORY']
+          run = os.environ['GITHUB_RUN_ID']
+          head = os.environ['HEAD_SHA']
+          result = os.environ['CAPTURE_RESULT']
+          sha = os.environ['GALLERY_SHA']
+          root = f'https://github.com/{repo}'
+          gallery = f'{root}/tree/{sha}'
+          lines = ['<!-- ux-r-ci-preview-comment -->', '### UX-R 실제 모바일 화면', '',
+                   f'**[화면 갤러리 바로 보기]({gallery})** · [CI 실행]({root}/actions/runs/{run})',
+                   f'제품 HEAD `{head[:12]}` · 캡처: **{result}**', '',
+                   '| 화면 | 390×844 | 360×640 | 320×568 |', '|---|---|---|---|']
+          files = {p.name for p in Path(os.environ['GALLERY_DIR']).glob('*.png')}
+          views = ('390x844', '360x640', '320x568')
+          screens = sorted({name.split('-', 1)[1][:-4] for name in files}, key=lambda s: (s not in ('title','menu','settings','return'), s))
+          for screen in screens:
+              cells = []
+              for view in views:
+                  name = f'{view}-{screen}.png'
+                  cells.append(f'[보기]({root}/blob/{sha}/{name})' if name in files else '—')
+              lines.append('| '+screen+' | '+' | '.join(cells)+' |')
+          lines += ['', 'ZIP은 원본 증적 보관용입니다. 실패한 화면은 미생성일 수 있습니다.']
+          text = '\n'.join(lines)+'\n'
+          Path(os.environ['RUNNER_TEMP'], 'ux-r-gallery-comment.md').write_text(text, encoding='utf-8')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+              f.write(text)
+          PY
+          # Keep a single up-to-date review comment per PR.
+          comment=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- ux-r-ci-preview-comment -->"))) | .id' | tail -1)
+          if [[ -n "$comment" ]]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment" -F body=@"$RUNNER_TEMP/ux-r-gallery-comment.md" >/dev/null
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@"$RUNNER_TEMP/ux-r-gallery-comment.md" >/dev/null
+          fi
+      - name: Explain missing capture evidence
+        if: steps.evidence.outcome != 'success'
+        run: echo 'No screenshot artifact was available; see the capture job logs.' >> "$GITHUB_STEP_SUMMARY"

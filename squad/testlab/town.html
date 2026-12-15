@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><base href="../">
+<style>#storeChip{font-size:0!important}#storeChip::after{content:"Test Lab · 새로고침 시 초기화";font-size:12px}</style><title>Test Lab · 첫 마을</title>
+<script type="importmap">
+{"scopes":{"./assets/main.js":{"./assets/app/product.js":"./testlab/town.js"}}}
+</script></head><body>임시 정착지를 준비하고 있어요.
+<script type="module">
+if (!HTMLScriptElement.supports?.("importmap")) throw Error("최신 브라우저에서 열어 주세요.");
+const page = new DOMParser().parseFromString(await (await fetch('./index.html')).text(), 'text/html');
+document.head.append(...page.head.querySelectorAll('meta,style,link[rel=stylesheet]'));
+document.body.replaceChildren(...page.body.children);
+await import('./assets/main.js');
+if (['vd04', 'vd04-close'].includes(new URLSearchParams(location.search).get('map'))) await import('./testlab/town-vd04.js');
+</script></body></html>
