@@ -834,6 +834,17 @@
     ],
     "scope": "First settlement only; VD06 remains archived.",
     "anchors": "squad/assets/firstcamp.js",
-    "status": "CANDIDATE_PRODUCT_REVIEW"
+    "status": "CANDIDATE_PRODUCT_REVIEW",
+    "sortie": {
+      "source": "squad/art-concepts/town/camp-sortie-v02.png",
+      "sourceSha256": "7093eba3c1857cc3b4a5bb80e66835a60ffe6398bea0d0a59de0070a52c45dbb",
+      "product": "squad/assets/town/camp-sortie-v02.webp",
+      "productSha256": "21422ac96d70d36913bf599cca2a45de635e11ffdc6f2103d0fe338918fd248d",
+      "dimensions": [
+        720,
+        240
+      ],
+      "reference": "squad/work/product-design/ux-references/ux-04-hub-growth.webp H01"
+    }
   }
 }

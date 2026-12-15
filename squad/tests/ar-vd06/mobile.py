@@ -63,7 +63,9 @@ with sync_playwright() as pw:
         assert badge.is_visible() and "레벨" in badge.inner_text()
         play = page.locator("#btnPlay")
         assert badge.bounding_box()["y"] + badge.bounding_box()["height"] < page.locator(".camp-pin").first.bounding_box()["y"]
-        assert play.evaluate("e => getComputedStyle(e).backgroundImage.includes('camp-sortie.svg')")
+        assert play.evaluate("e => getComputedStyle(e).backgroundImage.includes('camp-sortie-v02.webp')")
+        assert play.bounding_box()["width"] >= min(112, w * .35)
+        assert play.bounding_box()["height"] >= 66
         assert not page.locator(".town-dock #sortieLevel").count()
         visit = page.locator(".town-visit-list").bounding_box()
         assert visit["y"] + visit["height"] + 8 <= page.locator(".camp-pin").first.bounding_box()["y"]

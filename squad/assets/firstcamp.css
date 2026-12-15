@@ -120,13 +120,13 @@
 [data-camp] #btnTownMates { --icon:66.6667% }
 [data-camp] #btnTownMenu { --icon:100% }
 #scrTown[data-camp] #btnPlay {
-  flex:0 0 clamp(88px,29vw,138px); min-width:0; min-height:52px;
-  padding:0; justify-content:center; border:0; border-radius:0;
-  background:url('./town/camp-sortie.svg') center / 100% 100% no-repeat;
-  color:#101e37; text-shadow:0 1px #fff0bc; box-shadow:none; filter:none;
+  flex:0 0 clamp(112px,38vw,166px); min-width:0; min-height:66px;
+  padding:10px 16px 4px; justify-content:center; border:0; border-radius:0;
+  background:transparent url('./town/camp-sortie-v02.webp') center / 100% 100% no-repeat;
+  color:#fff0c6; text-shadow:0 1px 3px #071123; box-shadow:none; filter:none;
 }
 [data-camp] #btnPlay b {
-  font:800 21px/1 "Noto Serif KR",Batang,serif; letter-spacing:1px;
+  font:800 clamp(20px,5.8vw,27px)/1 var(--body); letter-spacing:0;
 }
 [data-camp] #btnPlay .hud-art { display:none }
 [data-camp] #sortieLevel {
@@ -235,3 +235,10 @@
 }
 #scrTown[data-camp] ~ #scrUpg .buy:enabled { background:#f3d59a; color:#101e37 }
 #scrTown[data-camp] ~ #scrUpg .buy:disabled { background:#16263d; color:#bac4d2 }
+
+@media (max-width:350px) {
+  #scrTown[data-camp] .town-dock {
+    padding-inline:max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-right)); gap:3px;
+  }
+  [data-camp] .town-shortcuts { padding-inline:0; min-width:0 }
+}

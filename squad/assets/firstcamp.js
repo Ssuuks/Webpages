@@ -3,7 +3,7 @@
 
 export function createFirstCamp(root, buildings, open, closePanels) {
   const plane = root.querySelector('.first-camp');
-  const spots = [['hq', '작전본부', 71, 39], ['camp', '훈련·정비', 38, 60]];
+  const spots = [['hq', '작전본부', 71, 41], ['camp', '훈련·정비', 38, 62]];
   const pins = spots.map(([id, title, x, y]) => {
     const b = buildings.find(item => item.id === id);
     const button = document.createElement('button');
