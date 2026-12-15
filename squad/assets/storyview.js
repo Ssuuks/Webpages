@@ -1,3 +1,5 @@
+import { withPose } from './vn-pose-player.js';
+function mountWithPose(...args) { return withPose(mountVN)(...args); }
 /* 이야기 화면(STORY.md 3.4 · 6.4 — PLAN.md 단계 2): 대화 상자 · 장 끝 보상 띠 · 본부의 '지난 이야기' · '주민 명부'.
    셈은 chronicle.js(DOM 없음), 글은 story.js. 여기는 DOM만 — main.js는 createStoryView에 그리기 도구(얼굴 · 효과음 · 화면 전환)를 넘기고 아래 몇 군데에서 부른다:
    첫 실행(playFirst) · 레벨 카드 앞(playCard) · 결과 화면 뒤(playAfter) · 엔딩 앞(playEnding) · 레벨 카드 한 줄(cardLine) · 본부 버튼(openPast · openRoll).
@@ -51,6 +53,7 @@ const usesVN = sc => !!sc && (sc.excerpt || sc.catalogVisual || Object.hasOwn(VN
 const hasVNShell = () => typeof HTMLElement !== 'undefined' && $('storyVN') instanceof HTMLElement;
 
 export function createStoryView(ctx) {
+  const mountVN = mountWithPose;
   /* ctx: { data, scene, faceEl(id, scale), petFaceEl(id, scale), sfx, open(modeName, screenId), pop() 마을 주민 수 }
      scene(AR-I-A01 · N01 포트): enqueue(where) · next() · start(id) · finish(id, sessionId, read) · active().
      장면을 보는 순간 N01 start-scene이 '본 것'과 진행 중 장면을 함께 확정하고, 닫을 때 finish가 끝까지 읽음/건너뜀을 확정한다.

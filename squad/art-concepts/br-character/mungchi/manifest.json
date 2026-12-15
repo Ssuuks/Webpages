@@ -1,4 +1,5 @@
 {
+  "vnPose": { "manifest": "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json", "variant": "vn-pose" },
   "character": "mungchi",
   "track": "A1",
   "sourceMain": "c8d10dc5bc401e6600c7a848ff106d16228a46d7",

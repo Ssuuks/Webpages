@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "actorId": "mungchi",
+  "sourceManifest": "squad/art-concepts/br-character/mungchi/manifest.json",
+  "normal": {
+    "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+    "sha256": "a8409d6a45c45f94b7150945a18fc9e01cfcc7f88a992584b265bd3be7e2cf98",
+    "reused": true
+  },
+  "slots": {
+    "happy": {
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v01.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 246120,
+      "sha256": "4296ea861c3d7523e49aa115afa8a0c3c8bcba4023bd5e5183812a15c3cbd969",
+      "gitBlobSha": "4ec1b53c3030956f24982bb44532a1da9d706b27",
+      "alphaBBox": [
+        38,
+        11,
+        942,
+        1519
+      ],
+      "referencePath": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+      "referenceSha256": "a8409d6a45c45f94b7150945a18fc9e01cfcc7f88a992584b265bd3be7e2cf98",
+      "referenceCommit": "e19a0256356407580e2836af2a91fd92af2ca021",
+      "expression": "happy",
+      "assetKey": "fullbody.mungchi.vn-pose.happy",
+      "review": "visual-self-check",
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "signature": {
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v01.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 255344,
+      "sha256": "57d0075d06c9d4688c2de081815b440d3082c8a34dde3841342b8e15324011c8",
+      "gitBlobSha": "c4157f85e7b1e148aa1de9a74a9d96171d431172",
+      "alphaBBox": [
+        124,
+        27,
+        931,
+        1509
+      ],
+      "referencePath": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+      "referenceSha256": "a8409d6a45c45f94b7150945a18fc9e01cfcc7f88a992584b265bd3be7e2cf98",
+      "referenceCommit": "e19a0256356407580e2836af2a91fd92af2ca021",
+      "expression": "signature",
+      "assetKey": "fullbody.mungchi.vn-pose.signature",
+      "review": "visual-self-check",
+      "anchor": [
+        0.5,
+        1
+      ]
+    }
+  },
+  "pending": [
+    "sad",
+    "serious"
+  ],
+  "reviewScope": "전신 실루엣, 감정, 의상, 발끝 및 투명도 자체 확인. 개별 사용자 승인 없음."
+}
