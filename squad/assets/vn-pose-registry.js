@@ -35,5 +35,11 @@ export const VN_POSE_ART = {
     "sad": "./art-concepts/br-character/penguin/penguin-vn-pose-sad-v01.webp",
     "serious": "./art-concepts/br-character/penguin/penguin-vn-pose-serious-v01.webp",
     "signature": "./art-concepts/br-character/penguin/penguin-vn-pose-signature-v01.webp"
+  },
+  "sprite": {
+    "happy": "./art-concepts/br-character/sprite/sprite-vn-pose-happy-v01.webp",
+    "sad": "./art-concepts/br-character/sprite/sprite-vn-pose-sad-v01.webp",
+    "serious": "./art-concepts/br-character/sprite/sprite-vn-pose-serious-v01.webp",
+    "signature": "./art-concepts/br-character/sprite/sprite-vn-pose-signature-v01.webp"
   }
 };
