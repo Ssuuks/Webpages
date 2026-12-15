@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 1,
+  "batch": "BT-ART-03",
+  "category": "common-foes",
+  "baseMain": "c5f5f772ec99f2c5ca00a13e3be0149fc172f4b0",
+  "status": "CANDIDATE_NOT_READY",
+  "candidateCount": 4,
+  "runtimeReady": false,
+  "productApplied": false,
+  "frameContract": "Matches current art.js / foes.js counts and state groups: grunt 4 walk + 2 lunge; runner 4 walk + 2 lunge; spit 5 states; brute 4 walk. No unused frames are emitted.",
+  "visualDirection": "Preserves AP3-adopted identities and silhouettes while using the recent user-liked friendly P01 grunt as style reference; reduces gore/decay cues.",
+  "supersedes": {
+    "version": "v01",
+    "manifest": "squad/art-concepts/remaster/batches/BT-ART-03/common/manifest-v01.json",
+    "reason": "v01 enemy art was too dark/grotesque relative to the latest user-liked P01 zombie direction; retained unchanged as history."
+  },
+  "assets": [
+    {
+      "catalogId": "bfoe:grunt",
+      "type": "grunt",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        14,
+        15
+      ],
+      "hd2Cell": [
+        28,
+        30
+      ],
+      "adoptedDesign": {
+        "assetId": "br_ap3c_grunt_concept_v01",
+        "path": "squad/art-concepts/br-foe/common/grunt-concept-v01.png",
+        "sourceCommit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0",
+        "sha256": "f7f7294f4a480a45306dc7ff0b20ea07c3ca5178f262c22c06d89661a35b9692",
+        "bytes": 1673614,
+        "dimensions": [
+          1122,
+          1402
+        ],
+        "reviewStatus": "USER_ADOPTED_DESIGN"
+      },
+      "styleReference": {
+        "libraryFileId": "libfile_ca550241137881918a2f78c2c2f74deb",
+        "fileName": "p01-grunt.png",
+        "libraryVersion": 0,
+        "sha256": "6d5485cbb5ed23e584d24d202fd5c023e2783c7d88e56805ab61a8aeeb88895f",
+        "localArchive": "squad/art-concepts/remaster/batches/BT-ART-03/sources/p01-grunt-style-v01.png",
+        "use": "user-liked friendly pixel style reference only; not upscaled or used as raster source"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-03/sources/foe-common-atlas-v03.png",
+        "sha256": "344a290cc30e9091f35b82af773dea531a64c59b452ff04ebd5038395763befd",
+        "bytes": 1854012,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "grid": {
+          "columns": 6,
+          "rows": 4,
+          "row": 0
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-03/common/grunt-hd2-v02.png",
+        "imageSize": [
+          168,
+          30
+        ],
+        "frameCount": 6,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk0",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk1",
+            "rect": {
+              "x": 28,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk2",
+            "rect": {
+              "x": 56,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk3",
+            "rect": {
+              "x": 84,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 4,
+            "name": "lunge0",
+            "rect": {
+              "x": 112,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 5,
+            "name": "lunge1",
+            "rect": {
+              "x": 140,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          }
+        ],
+        "cellAnchor": "center-bottom [14,29]",
+        "pixels": "new sprite poses generated from adopted AP3 design and user-liked style reference, alpha cleanup, proportional downscale, 48-color quantization",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "7878e2d8ec4da28fc837207f0801f2bb876e75d90e8ef3389bed013d13702e5f",
+      "bytes": 9685
+    },
+    {
+      "catalogId": "bfoe:runner",
+      "type": "runner",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        14,
+        15
+      ],
+      "hd2Cell": [
+        28,
+        30
+      ],
+      "adoptedDesign": {
+        "assetId": "br_ap3c_runner_concept_v01",
+        "path": "squad/art-concepts/br-foe/common/runner-concept-v01.png",
+        "sourceCommit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0",
+        "sha256": "4f88590028a9433fc65f73798f4348668fef6c6363943665c5d467ced2d2a2e8",
+        "bytes": 1773225,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "reviewStatus": "USER_ADOPTED_DESIGN"
+      },
+      "styleReference": {
+        "libraryFileId": "libfile_ca550241137881918a2f78c2c2f74deb",
+        "fileName": "p01-grunt.png",
+        "libraryVersion": 0,
+        "sha256": "6d5485cbb5ed23e584d24d202fd5c023e2783c7d88e56805ab61a8aeeb88895f",
+        "localArchive": "squad/art-concepts/remaster/batches/BT-ART-03/sources/p01-grunt-style-v01.png",
+        "use": "user-liked friendly pixel style reference only; not upscaled or used as raster source"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-03/sources/foe-common-atlas-v03.png",
+        "sha256": "344a290cc30e9091f35b82af773dea531a64c59b452ff04ebd5038395763befd",
+        "bytes": 1854012,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "grid": {
+          "columns": 6,
+          "rows": 4,
+          "row": 1
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-03/common/runner-hd2-v02.png",
+        "imageSize": [
+          168,
+          30
+        ],
+        "frameCount": 6,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk0",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk1",
+            "rect": {
+              "x": 28,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk2",
+            "rect": {
+              "x": 56,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk3",
+            "rect": {
+              "x": 84,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 4,
+            "name": "lunge0",
+            "rect": {
+              "x": 112,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 5,
+            "name": "lunge1",
+            "rect": {
+              "x": 140,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          }
+        ],
+        "cellAnchor": "center-bottom [14,29]",
+        "pixels": "new sprite poses generated from adopted AP3 design and user-liked style reference, alpha cleanup, proportional downscale, 48-color quantization",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "15c0e946d740a242530071a5349151b0dd97bae0f9fecd0ee84166402886d177",
+      "bytes": 7791
+    },
+    {
+      "catalogId": "bfoe:brute",
+      "type": "brute",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        14,
+        15
+      ],
+      "hd2Cell": [
+        28,
+        30
+      ],
+      "adoptedDesign": {
+        "assetId": "br_ap3c_brute_concept_v01",
+        "path": "squad/art-concepts/br-foe/common/brute-concept-v01.png",
+        "sourceCommit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0",
+        "sha256": "0f5a114b5892e0f587c9d678f944283320872115df0eeb47cc0137abb1566cad",
+        "bytes": 1758325,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "reviewStatus": "USER_ADOPTED_DESIGN"
+      },
+      "styleReference": {
+        "libraryFileId": "libfile_ca550241137881918a2f78c2c2f74deb",
+        "fileName": "p01-grunt.png",
+        "libraryVersion": 0,
+        "sha256": "6d5485cbb5ed23e584d24d202fd5c023e2783c7d88e56805ab61a8aeeb88895f",
+        "localArchive": "squad/art-concepts/remaster/batches/BT-ART-03/sources/p01-grunt-style-v01.png",
+        "use": "user-liked friendly pixel style reference only; not upscaled or used as raster source"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-03/sources/foe-common-atlas-v03.png",
+        "sha256": "344a290cc30e9091f35b82af773dea531a64c59b452ff04ebd5038395763befd",
+        "bytes": 1854012,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "grid": {
+          "columns": 6,
+          "rows": 4,
+          "row": 2
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-03/common/brute-hd2-v02.png",
+        "imageSize": [
+          112,
+          30
+        ],
+        "frameCount": 4,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk0",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk1",
+            "rect": {
+              "x": 28,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk2",
+            "rect": {
+              "x": 56,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk3",
+            "rect": {
+              "x": 84,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          }
+        ],
+        "cellAnchor": "center-bottom [14,29]",
+        "pixels": "new sprite poses generated from adopted AP3 design and user-liked style reference, alpha cleanup, proportional downscale, 48-color quantization",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "9ab78d62e488955d9ce6702c037a93850909822a3ce3a799398d32d8f0f21ee9",
+      "bytes": 8337
+    },
+    {
+      "catalogId": "bfoe:spit",
+      "type": "spit",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        14,
+        15
+      ],
+      "hd2Cell": [
+        28,
+        30
+      ],
+      "adoptedDesign": {
+        "assetId": "br_ap3c_spit_concept_v01",
+        "path": "squad/art-concepts/br-foe/common/spit-concept-v01.png",
+        "sourceCommit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0",
+        "sha256": "84d16607bf7421d35044ce17fa0e94aa7d0d4d1b598c50ae44af068a79da10e3",
+        "bytes": 1598822,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "reviewStatus": "USER_ADOPTED_DESIGN"
+      },
+      "styleReference": {
+        "libraryFileId": "libfile_ca550241137881918a2f78c2c2f74deb",
+        "fileName": "p01-grunt.png",
+        "libraryVersion": 0,
+        "sha256": "6d5485cbb5ed23e584d24d202fd5c023e2783c7d88e56805ab61a8aeeb88895f",
+        "localArchive": "squad/art-concepts/remaster/batches/BT-ART-03/sources/p01-grunt-style-v01.png",
+        "use": "user-liked friendly pixel style reference only; not upscaled or used as raster source"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-03/sources/foe-common-atlas-v03.png",
+        "sha256": "344a290cc30e9091f35b82af773dea531a64c59b452ff04ebd5038395763befd",
+        "bytes": 1854012,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "grid": {
+          "columns": 6,
+          "rows": 4,
+          "row": 3
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-03/common/spit-hd2-v02.png",
+        "imageSize": [
+          140,
+          30
+        ],
+        "frameCount": 5,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "rest",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 1,
+            "name": "belly-swell",
+            "rect": {
+              "x": 28,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 2,
+            "name": "cheek-puff",
+            "rect": {
+              "x": 56,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 3,
+            "name": "belly-glow",
+            "rect": {
+              "x": 84,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          },
+          {
+            "index": 4,
+            "name": "mouth-open",
+            "rect": {
+              "x": 112,
+              "y": 0,
+              "w": 28,
+              "h": 30
+            },
+            "anchor": {
+              "x": 14,
+              "y": 29
+            }
+          }
+        ],
+        "cellAnchor": "center-bottom [14,29]",
+        "pixels": "new sprite poses generated from adopted AP3 design and user-liked style reference, alpha cleanup, proportional downscale, 48-color quantization",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "5a6f9cceccb6cdd6ab7b1119f106fd291068c34c3ea94d1b94d99a7ba73109bc",
+      "bytes": 9933
+    }
+  ],
+  "comparisonFiles": {
+    "1x": "squad/art-concepts/remaster/batches/BT-ART-03/common/comparison-v02-1x.png",
+    "2x": "squad/art-concepts/remaster/batches/BT-ART-03/common/comparison-v02-2x.png"
+  },
+  "review": "Minimum 1x/2x raster preview only. No runtime binding or gameplay effects."
+}

@@ -1,0 +1,391 @@
+{
+  "id": "BT-ART-03-common",
+  "date": "2026-12-15",
+  "sourceMain": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+  "sourceManifest": "squad/art-concepts/br-foe/common/manifest.json",
+  "sourceCommit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0",
+  "status": "CANDIDATE_NOT_READY",
+  "runtimeAdoption": false,
+  "generatedSource": {
+    "path": "squad/art-concepts/remaster/batches/BT-ART-03/sources/foe-common-atlas-v02.png",
+    "version": "v02",
+    "sha256": "3b19001214816d57a0940de87a388d95e21f284a9e7978807eddebdc1cfb94a5",
+    "bytes": 2271742,
+    "layout": "6 columns x 4 rows; rows grunt, runner, brute, spit; frames 0-3 walk, 4-5 idle"
+  },
+  "produced": [
+    {
+      "catalogId": "bfoe:grunt",
+      "name": "grunt",
+      "sourceAP3AssetId": "br_ap3c_grunt_concept_v01",
+      "sourceDesignPath": "squad/art-concepts/br-foe/common/grunt-concept-v01.png",
+      "sourceCommit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/sources/foe-common-atlas-v02.png",
+      "generatedAtlasVersion": "v02",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/common/grunt-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "size": [
+        168,
+        30
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center bottom; per-row body scale shared across six frames"
+      },
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle-0",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "idle-1",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "sha256": "9c0ff9ed1ba7219527f2a7640635ee58fbdfad7f98f0fd51d5e612027d418014",
+      "bytes": 5663,
+      "status": "PRODUCT_CANDIDATE_NOT_BOUND",
+      "review": "6-frame AI pixel-art walk/idle sheet; check camera angle, silhouette, and alpha edges at 1x/2x game scale"
+    },
+    {
+      "catalogId": "bfoe:runner",
+      "name": "runner",
+      "sourceAP3AssetId": "br_ap3c_runner_concept_v01",
+      "sourceDesignPath": "squad/art-concepts/br-foe/common/runner-concept-v01.png",
+      "sourceCommit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/sources/foe-common-atlas-v02.png",
+      "generatedAtlasVersion": "v02",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/common/runner-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "size": [
+        168,
+        30
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center bottom; per-row body scale shared across six frames"
+      },
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle-0",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "idle-1",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "sha256": "19d33203a7aff51ba08339d40ff52559cab048806d871cce31cfaeb5b8b16401",
+      "bytes": 5664,
+      "status": "PRODUCT_CANDIDATE_NOT_BOUND",
+      "review": "6-frame AI pixel-art walk/idle sheet; check camera angle, silhouette, and alpha edges at 1x/2x game scale"
+    },
+    {
+      "catalogId": "bfoe:brute",
+      "name": "brute",
+      "sourceAP3AssetId": "br_ap3c_brute_concept_v01",
+      "sourceDesignPath": "squad/art-concepts/br-foe/common/brute-concept-v01.png",
+      "sourceCommit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/sources/foe-common-atlas-v02.png",
+      "generatedAtlasVersion": "v02",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/common/brute-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "size": [
+        168,
+        30
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center bottom; per-row body scale shared across six frames"
+      },
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle-0",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "idle-1",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "sha256": "96ee97805429d5a15938d9e24b63eaae85b7e180d0df0f4c93a10b8fc74c7a11",
+      "bytes": 8128,
+      "status": "PRODUCT_CANDIDATE_NOT_BOUND",
+      "review": "6-frame AI pixel-art walk/idle sheet; check camera angle, silhouette, and alpha edges at 1x/2x game scale"
+    },
+    {
+      "catalogId": "bfoe:spit",
+      "name": "spit",
+      "sourceAP3AssetId": "br_ap3c_spit_concept_v01",
+      "sourceDesignPath": "squad/art-concepts/br-foe/common/spit-concept-v01.png",
+      "sourceCommit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/sources/foe-common-atlas-v02.png",
+      "generatedAtlasVersion": "v02",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/common/spit-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "size": [
+        168,
+        30
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center bottom; per-row body scale shared across six frames"
+      },
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle-0",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "idle-1",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "sha256": "3851953555548ab4003245584f4890f78831a060e6b39c534890a01589da1c00",
+      "bytes": 6172,
+      "status": "PRODUCT_CANDIDATE_NOT_BOUND",
+      "review": "6-frame AI pixel-art walk/idle sheet; check camera angle, silhouette, and alpha edges at 1x/2x game scale"
+    }
+  ],
+  "notYetProduced": [
+    "toxic",
+    "split",
+    "shield",
+    "bomb",
+    "cart",
+    "leap",
+    "healer",
+    "thief",
+    "firez",
+    "mole",
+    "cannon",
+    "ice",
+    "officer",
+    "mycelium"
+  ],
+  "limits": "Only the four approved common archetypes are included. Full attack, hit, and death animations are not generated; no gameplay effects or extra variants have been invented."
+}
