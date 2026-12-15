@@ -74,6 +74,29 @@ BATCHES.update({
         ('panel.toast.navy','panels','알림 패널'),
         ('panel.toast.ivory','panels','밝은 알림 패널')])
 })
+BATCHES.update({
+    '11': ('wallet-icons-v01.png', 3, 2, [
+        ('icon.wallet.coins','icons','코인'),
+        ('icon.wallet.parts','icons','부품'),
+        ('icon.wallet.signal','icons','신호 재화'),
+        ('icon.wallet.relic-ticket','icons','유물 티켓'),
+        ('icon.wallet.blueprint','icons','설계도'),
+        ('icon.wallet.supply','icons','보급품')]),
+    '12': ('stage-medals-v01.png', 3, 2, [
+        ('stage.medal.locked','cards','잠긴 판 표시'),
+        ('stage.medal.available','cards','진입 가능한 판 표시'),
+        ('stage.medal.cleared','cards','완료한 판 표시'),
+        ('stage.medal.star-one','cards','별 1개 표시'),
+        ('stage.medal.star-two','cards','별 2개 표시'),
+        ('stage.medal.star-three','cards','별 3개 표시')]),
+    '13': ('portrait-frames-v01.png', 3, 2, [
+        ('portrait.frame.normal','cards','동료 초상 테두리'),
+        ('portrait.frame.selected','cards','선택 동료 초상 테두리'),
+        ('portrait.frame.locked','cards','잠긴 동료 초상 테두리'),
+        ('portrait.frame.name','cards','이름 영역이 있는 초상 테두리'),
+        None,
+        ('portrait.frame.thumbnail','cards','작은 초상 테두리')])
+})
 ALTERNATES = {
     'icon.camp.interaction':'icon.menu.campfire',
     'icon.roster.group':'icon.menu.roster',
@@ -83,6 +106,13 @@ ALTERNATES = {
     'button.sortie.blank':'button.sortie.hero',
     'result.victory.blank':'result.victory.banner',
     'result.defeat.blank':'result.defeat.banner',
+}
+CATALOG_REFS = {
+    'icon.wallet.coins':'currency:coins',
+    'icon.wallet.parts':'currency:parts',
+    'icon.wallet.signal':'currency:pick-signal',
+    'icon.wallet.relic-ticket':'currency:relic-ticket',
+    'icon.site.infirmary':'bfacility:infirmary'
 }
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -95,9 +125,12 @@ def produce(batch):
     h, w = rgb.shape[:2]
     manifest = json.loads(MANIFEST.read_text())
     known = {a['id'] for a in manifest['assets']}
-    if any(e[0] in known for e in entries):
+    if any(e is not None and e[0] in known for e in entries):
         raise ValueError('Batch IDs already registered')
-    for index, (ident, category, usage) in enumerate(entries):
+    for index, entry in enumerate(entries):
+        if entry is None:
+            continue
+        ident, category, usage = entry
         row, col = divmod(index, cols)
         x0, x1 = round(col*w/cols), round((col+1)*w/cols)
         y0, y1 = round(row*h/rows), round((row+1)*h/rows)
@@ -111,7 +144,7 @@ def produce(batch):
             raise ValueError(f'No substantial sprite: {ident}')
         keep = sizes >= max(80, int(largest*0.012))
         keep[0] = False
-        mask = ndimage.binary_fill_holes(keep[labels])
+        mask = keep[labels] if batch=='13' else ndimage.binary_fill_holes(keep[labels])
         ys,xs = np.where(mask)
         left,top,right,bottom = max(0,int(xs.min())-2),max(0,int(ys.min())-2),min(x1-x0,int(xs.max())+3),min(y1-y0,int(ys.max())+3)
         tile = tile[top:bottom,left:right].astype(np.uint8)
@@ -136,11 +169,19 @@ def produce(batch):
             item['contentSafeArea']=[round(iw*.28),round(ih*.34),round(iw*.44),round(ih*.32)]
         if ident in ALTERNATES:
             item['alternateOf']=ALTERNATES[ident]
+        if batch == '12':
+            item['recommendedDisplay'] = [64,64]
+            item['renderMode'] = 'icon'
+        if batch == '13':
+            item['recommendedDisplay'] = [96,round(96/item['aspectRatio'])]
+            item['renderMode'] = 'fixed-ratio'
+        if batch == '11' and ident in CATALOG_REFS:
+            item['catalogRefs'] = [CATALOG_REFS[ident]]
         if ident == 'navigation.left.rail':
             item['recommendedDisplay'] = [54,270]
         manifest['assets'].append(item)
     MANIFEST.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-    print(f'UX-A-{batch}: {len(entries)} sprites')
+    print(f'UX-A-{batch}: {sum(e is not None for e in entries)} sprites')
 
 if __name__ == '__main__':
     produce(sys.argv[1])

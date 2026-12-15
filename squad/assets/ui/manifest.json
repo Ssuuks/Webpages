@@ -3680,7 +3680,10 @@
         "review": "candidate",
         "userAccepted": false,
         "productLinked": false
-      }
+      },
+      "catalogRefs": [
+        "bfacility:infirmary"
+      ]
     },
     {
       "id": "icon.site.warehouse",
@@ -5592,6 +5595,258 @@
         309,
         65
       ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.wallet.coins",
+      "path": "icons/icon-wallet-coins-v01.png",
+      "category": "icons",
+      "usage": "코인",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-11/sources/wallet-icons-v01.png",
+        "version": "v01",
+        "sha256": "1ca0ede0cbf6f1f00959895941970014f0a00b67035ba26def6413728b3e106e",
+        "crop": [
+          47,
+          52,
+          386,
+          422
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 386,
+      "height": 422,
+      "aspectRatio": 0.9146919431279621,
+      "sha256": "f4d653fda56e0877a1a582f4e4fc9331b33f6b6e5c7dde37457ac051f9ac0731",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 39819,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "catalogRefs": [
+        "currency:coins"
+      ]
+    },
+    {
+      "id": "icon.wallet.parts",
+      "path": "icons/icon-wallet-parts-v01.png",
+      "category": "icons",
+      "usage": "부품",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-11/sources/wallet-icons-v01.png",
+        "version": "v01",
+        "sha256": "1ca0ede0cbf6f1f00959895941970014f0a00b67035ba26def6413728b3e106e",
+        "crop": [
+          545,
+          60,
+          437,
+          411
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 437,
+      "height": 411,
+      "aspectRatio": 1.0632603406326033,
+      "sha256": "a3da29b046a9f75265af537f6040fc0e296153fd790de19a8dea548aa4d04842",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 50652,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "catalogRefs": [
+        "currency:parts"
+      ]
+    },
+    {
+      "id": "icon.wallet.signal",
+      "path": "icons/icon-wallet-signal-v01.png",
+      "category": "icons",
+      "usage": "신호 재화",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-11/sources/wallet-icons-v01.png",
+        "version": "v01",
+        "sha256": "1ca0ede0cbf6f1f00959895941970014f0a00b67035ba26def6413728b3e106e",
+        "crop": [
+          1094,
+          52,
+          391,
+          401
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 391,
+      "height": 401,
+      "aspectRatio": 0.9750623441396509,
+      "sha256": "03e695731d5a48068620afc497b75547a683bfb8bbb0211adf3e63217c8bf731",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 53506,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "catalogRefs": [
+        "currency:pick-signal"
+      ]
+    },
+    {
+      "id": "icon.wallet.relic-ticket",
+      "path": "icons/icon-wallet-relic-ticket-v01.png",
+      "category": "icons",
+      "usage": "유물 티켓",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-11/sources/wallet-icons-v01.png",
+        "version": "v01",
+        "sha256": "1ca0ede0cbf6f1f00959895941970014f0a00b67035ba26def6413728b3e106e",
+        "crop": [
+          24,
+          599,
+          455,
+          314
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 455,
+      "height": 314,
+      "aspectRatio": 1.4490445859872612,
+      "sha256": "677b2416161d2a87b63da1e73ab7371eb4f240bdc79938c2d8ca18f1229a3e02",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 38405,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "catalogRefs": [
+        "currency:relic-ticket"
+      ]
+    },
+    {
+      "id": "icon.wallet.blueprint",
+      "path": "icons/icon-wallet-blueprint-v01.png",
+      "category": "icons",
+      "usage": "설계도",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-11/sources/wallet-icons-v01.png",
+        "version": "v01",
+        "sha256": "1ca0ede0cbf6f1f00959895941970014f0a00b67035ba26def6413728b3e106e",
+        "crop": [
+          514,
+          551,
+          472,
+          401
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 472,
+      "height": 401,
+      "aspectRatio": 1.1770573566084788,
+      "sha256": "0f33d16e3c7ab6fccddfb14b04d5fd13e4f3a232c41b2825a7f09fbfce845b93",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 51874,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.wallet.supply",
+      "path": "icons/icon-wallet-supply-v01.png",
+      "category": "icons",
+      "usage": "보급품",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-11/sources/wallet-icons-v01.png",
+        "version": "v01",
+        "sha256": "1ca0ede0cbf6f1f00959895941970014f0a00b67035ba26def6413728b3e106e",
+        "crop": [
+          1072,
+          568,
+          435,
+          383
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 435,
+      "height": 383,
+      "aspectRatio": 1.1357702349869452,
+      "sha256": "b0bf7857f65ee5b5abecf35301d7cadbe8771f6dc3956cb45ff165686c93aa98",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 35661,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
       "states": {},
       "status": {
         "production": "complete",
