@@ -1,12 +1,36 @@
 // N01: occurrence queue and active scene checkpoint candidate. A01 owns actual
 // active admission, storage, continuation and command/receipt replay.
 import * as C from '../chronicle.js';
+import {SCENES} from '../story.js';
 import {endedCycles,maxCycle,sceneReached,cycLevels} from '../store.js';
 import {reject,count,positive} from './progress.js';
 import {accepted,copy,frozen,record,token,narrativeProjection,own} from './narrative-context.js';
 import {eligible,conditionValue,narrativeFacts} from './narrative-condition.js';
 export const createScene=()=>frozen({seen:[],queue:[],history:{}});
-function definition(id,catalog){const sc=C.sceneById(id);return sc?{id,legacy:sc}:catalog?.list('narrative-scene').find(x=>x.id===id)?.data??null;}
+// Catalog replacements retain the existing semantic scene ID (progress/guards).
+// A new catalog-only scene keeps its namespaced ID. A replacement owns both
+// its trigger and frames; the old entry is never a second candidate or fallback.
+const catalogEntries=catalog=>catalog?.list('narrative-scene')??[];
+export function narrativeSceneId(def){
+  const key=def.id.slice('narrative-scene:'.length);
+  return C.sceneById(key)?key:def.id;
+}
+const catalogEntry=(id,catalog)=>catalogEntries(catalog).find(x=>narrativeSceneId(x)===id);
+function definition(id,catalog){
+  const current=catalogEntry(id,catalog);
+  if(current)return current.data;
+  const sc=C.sceneById(id);return sc?{id,legacy:sc}:null;
+}
+export function catalogScenePresentation(id,catalog){
+  const def=catalogEntry(id,catalog);
+  if(!def)return null;
+  return {id,title:def.data.title,lines:def.data.frames,catalogVisual:true};
+}
+export function scenePresentationList(catalog){
+  const current=catalogEntries(catalog).map(x=>catalogScenePresentation(narrativeSceneId(x),catalog));
+  const ids=new Set(current.map(x=>x.id));
+  return [...SCENES.filter(sc=>!ids.has(sc.id)),...current];
+}
 function whereValid(w,d){
   if(!record(w))return false;
   switch(w.kind){
@@ -17,13 +41,19 @@ function whereValid(w,d){
     default:return false;
   }
 }
-const read=(d,w,catalog)=>narrativeFacts(d,{...w,knownScenes:new Set((catalog?.list('narrative-scene')??[]).map(x=>x.id))});
+const read=(d,w,catalog)=>{
+  const defs=catalogEntries(catalog), aliases=new Map(defs.map(x=>[x.id,narrativeSceneId(x)]));
+  const facts=narrativeFacts(d,{...w,knownScenes:new Set(aliases.values())});
+  return (type,f)=>facts(type,type==='fact'&&f?.kind==='scene-seen'&&aliases.has(f.id)?{...f,id:aliases.get(f.id)}:f);
+};
 function entry(id,where,priority=0){return {id,sceneId:id,where:copy(where),priority,recall:false};}
 function pending(d,s,where,catalog){
-  const out=C.dueScenes(d,where).map((sc,i)=>entry(sc.id,where,i));
-  for(const def of catalog?.list('narrative-scene')??[]){
-    if(def.data.trigger===where.kind&&!s.seen.includes(def.id)&&!own(s.history,def.id)&&eligible(def.data.condition,read(d,where,catalog)))
-      out.push(entry(def.id,where,def.data.priority));
+  const defs=catalogEntries(catalog), owned=new Set(defs.map(narrativeSceneId));
+  const out=C.dueScenes(d,where).flatMap((sc,i)=>owned.has(sc.id)?[]:[entry(sc.id,where,i)]);
+  for(const def of defs){
+    const id=narrativeSceneId(def);
+    if(def.data.trigger===where.kind&&!s.seen.includes(id)&&!own(s.history,id)&&eligible(def.data.condition,read(d,where,catalog)))
+      out.push(entry(id,where,def.data.priority));
   }
   // Stable source order for equal priority. Legacy source order is unchanged.
   return out.sort((a,b)=>a.priority-b.priority);
@@ -102,9 +132,13 @@ export function sceneHasUpcoming(s,ctx,catalog,where){
 
 export function sceneQuery(s,ctx,catalog=null){
   const d=narrativeProjection({...ctx,scene:s}),a=ctx.active;
-  const past=C.pastList(d),visible=past.filter(x=>x.open).map(({sc})=>({id:sc.id,title:sc.title,group:sc.grp,seen:C.isSeen(d,sc.id),noise:sc.kind==='tape'&&C.tapeNoisy(d,sc.tape)}));
-  const others=catalog?.list('narrative-scene')??[];
-  for(const def of others)if(openPast(d,s,def.id,catalog))visible.push({id:def.id,title:def.data.title,seen:s.seen.includes(def.id)});
+  const others=catalogEntries(catalog), owned=new Set(others.map(narrativeSceneId));
+  const past=C.pastList(d).filter(({sc})=>!owned.has(sc.id));
+  const visible=past.filter(x=>x.open).map(({sc})=>({id:sc.id,title:sc.title,group:sc.grp,seen:C.isSeen(d,sc.id),noise:sc.kind==='tape'&&C.tapeNoisy(d,sc.tape)}));
+  for(const def of others){
+    const id=narrativeSceneId(def);
+    if(openPast(d,s,id,catalog))visible.push({id,title:def.data.title,seen:s.seen.includes(id),catalog:true});
+  }
   const queue=s.queue.map(e=>({id:e.id,sceneId:e.sceneId,recall:e.recall,status:queuePolicy(e,d,catalog)}));
   return frozen({firstSortie:C.firstSortie(d),recallDue:C.recallDue(d),queue,
     nextId:queue.find(e=>runnable(e.status))?.id??null,
@@ -207,7 +241,10 @@ export function reduceScene(state,ctx,cmd,catalog=null){
       if(!choice||answered(i)||active.replay)return reject('INVALID_CHOICE');
       active.choices[String(i)]=choice.id;
       for(const effect of choice.points??[])steps.push({owner:'N02',command:{type:'scene-points',id:effect.id,points:effect.points}});
-      if(choice.next)active.followups.push(choice.next);
+      if(choice.next){
+        const next=catalogEntries(catalog).find(x=>x.id===choice.next);
+        active.followups.push(next?narrativeSceneId(next):choice.next);
+      }
       active.cursor++;return done();
     }
     case 'skip-scene': {

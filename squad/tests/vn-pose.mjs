@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
 import {VN_POSE_ART} from '../assets/vn-pose-registry.js';
-import {poseVisual} from '../assets/vn-pose.js';
+import {poseVisual,resolvePoseArt,VN_STILLS} from '../assets/vn-pose.js';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 const read=p=>readFileSync(resolve(root,p));
 const delivery=JSON.parse(read('squad/art-concepts/ART-DELIVERY.json'));
@@ -54,4 +54,19 @@ test('poses follow the speaker and preserve explicit art, motion and CG',()=>{
   assert.equal(poseVisual(tagged,{}).actors[0].art,'pose:bori:sad');
   assert.equal(poseVisual(tagged,{}).actors[0].fallbackArt,'clean:bori');
   assert.deepEqual(poseVisual(visual,{who:'mungchi',expression:'invalid'}),visual);
+});
+
+test('every normal and emotional art key resolves through the product resolver',()=>{
+  assert.equal(Object.keys(VN_STILLS).length,11);
+  for(const [who,still] of Object.entries(VN_STILLS)){
+    assert.equal(resolvePoseArt('clean:'+who),still);
+    assert.equal(resolvePoseArt('fullbody.'+who+'.vn.normal'),still);
+    assert.ok(read('squad/'+still.slice(2)).length);
+    for(const expression of ['happy','sad','serious','signature']){
+      const key='fullbody.'+who+'.vn.pose.'+expression;
+      const v=poseVisual({actors:[{who,art:key}]},{who});
+      assert.equal(resolvePoseArt(v.actors[0].art),VN_POSE_ART[who][expression]);
+      assert.equal(resolvePoseArt(v.actors[0].fallbackArt),still);
+    }
+  }
 });

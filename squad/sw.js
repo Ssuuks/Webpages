@@ -1,8 +1,9 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.112.5';
+const VERSION = 'squad-v2.112.6';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/vn-pose.js', './assets/vn-pose-registry.js',
+  './art-concepts/br-character/click/click-fullbody-v15-transparent.png', './art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png',
   './', './index.html', './manifest.webmanifest',
   './assets/vn-player.js', './assets/join-art.js', './assets/vn-surfaces.css', './assets/ux-r.css',
   './assets/ux-r-art/ux-r-tactical-category-v01.webp',

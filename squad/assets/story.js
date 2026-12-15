@@ -38,6 +38,7 @@ export const WHO = {
   puppy: { name: '짤랑', face: 'hero', color: '#FF8FB8' },
   chief: { name: '촌장 할머니', color: '#E8D9B0' },
   click: { name: '딸깍', color: '#B8C4D6' },
+  eutteum: { name: '으뜸', color: '#B8A4E6' },
   haru: { name: '하루', color: '#F7C6D9' },
   bcast: { name: '밤 방송', color: '#D6A8FF' },
   radio: { name: '무전', color: '#9FB4C8' },
