@@ -1612,28 +1612,87 @@
       "normal": {
         "assetKey": "fullbody.fox.vn.normal",
         "status": "REUSE_SOURCE",
-        "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png"
+        "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+        "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+        "sha256": "35173ad3182f65210d200a2e5e7841c0a0a15d924c2aaae59814720617575359",
+        "gitBlobSha": "271302a638df4031c103fef1573e013c99bbbbde",
+        "bytes": 952860,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "ADOPTED_CLEAN",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "adopted-clean"
       },
       "happy": {
         "assetKey": "fullbody.fox.vn.happy",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/moru-sol/fox-vn-happy-v01.webp",
+        "sha256": "51a4d3e53325af627b0ca9f3eef2b239445fc59c3caa81dcd5b0c46228af85f9",
+        "gitBlobSha": "b2046dbcd45424bc61670467d2d2ec39dd8eaae7",
+        "bytes": 628710,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "sad": {
         "assetKey": "fullbody.fox.vn.sad",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/moru-sol/fox-vn-sad-v01.webp",
+        "sha256": "341027954cb2c4c2a9716b4fdd1b1cea0d276f73113c03471bd014bbb7937971",
+        "gitBlobSha": "7ba224f2eadf92a76859dfc8d6048e98fc35eafb",
+        "bytes": 627962,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "serious": {
         "assetKey": "fullbody.fox.vn.serious",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/moru-sol/fox-vn-serious-v01.webp",
+        "sha256": "706ccc077c58f9b6bb20b327c6cc51d788a28d76aefd3843464dde581094cad6",
+        "gitBlobSha": "73f4eca42398f45da75c00cc36698560f129ce1a",
+        "bytes": 631150,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "signature": {
         "assetKey": "fullbody.fox.vn.signature",
-        "status": "REQUESTED",
+        "status": "READY",
         "design": "호전적이고 여유로운 미소",
-        "trigger": "강적·힘겨루기를 반기거나 힘을 과시할 때"
+        "trigger": "강적·힘겨루기를 반기거나 힘을 과시할 때",
+        "path": "squad/art-concepts/br-character/moru-sol/fox-vn-signature-v01.webp",
+        "sha256": "7cfef48b5bb847cedf7ad516e81d0a04f2689811fa5c6dab78cb80e504de1659",
+        "gitBlobSha": "d867e2403775c14d38c1b29e0f4567b93d341d1e",
+        "bytes": 632510,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       }
     },
-    "productApplied": false,
-    "notes": "normal은 기존 Clean 재사용. 신규 파일/검수/납품 binding 확보 전 REQUESTED; 신규 파일 없음. 기존 제품 normal 유지."
+    "productApplied": true,
+    "notes": "원본 Clean 기반 얼굴 편집 및 자체 시각·치수·알파 검수. 실제 파일만 납품 연결. 사용자 개별 승인 전."
   }
 }
