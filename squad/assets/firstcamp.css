@@ -15,8 +15,8 @@
 }
 .first-camp {
   position:absolute; z-index:1; left:50%; top:50%; transform:translate(-50%,-50%);
-  height:max(100%, min(calc(100vw * 1536 / 711), 125%)); aspect-ratio:711/1536; pointer-events:auto;
-  --art:url('./town/vd07.webp') center / 100% 100% no-repeat;
+  height:max(100%, min(calc(100vw * 1672 / 941), 125%)); aspect-ratio:941/1672; pointer-events:auto;
+  --art:url('./town/v1.webp') center / 100% 100% no-repeat;
   --light:.84;
 }
 [data-phase=day] .first-camp { --light:.58 }
@@ -31,12 +31,12 @@
 }
 .camp-light {
   background:var(--art); opacity:var(--light);
-  mask-image:radial-gradient(ellipse 15% 7% at 33% 32%, black 25%, transparent),
-    radial-gradient(ellipse 18% 8% at 71% 43%, black 20%, transparent),
-    radial-gradient(ellipse 11% 6% at 48% 51%, black 22%, transparent);
+  mask-image:radial-gradient(ellipse 15% 7% at 23% 46%, black 25%, transparent),
+    radial-gradient(ellipse 18% 8% at 53% 40%, black 20%, transparent),
+    radial-gradient(ellipse 11% 6% at 52% 50%, black 22%, transparent);
 }
 .camp-light::after {
-  content:''; position:absolute; left:48%; top:51%; width:2px; height:2px;
+  content:''; position:absolute; left:52%; top:50%; width:2px; height:2px;
   border-radius:50%; background:#ffd787; box-shadow:4px -4px 2px #ffbc52;
 }
 @media (prefers-reduced-motion:no-preference) {
@@ -45,8 +45,8 @@
 @keyframes camp-ember { to { transform:translate(5px,-16px); opacity:0 } }
 /* Workbench lamp reflects an existing upgrade, not a separate building level. */
 .camp-workshop {
-  background:radial-gradient(ellipse 9% 4% at 38% 64%, #ffcf7999, transparent),
-    radial-gradient(ellipse 12% 2% at 38% 66%, #ffba5844, transparent);
+  background:radial-gradient(ellipse 9% 4% at 70% 58%, #ffcf7999, transparent),
+    radial-gradient(ellipse 12% 2% at 70% 60%, #ffba5844, transparent);
 }
 #scrTown[data-camp] .town-head {
   grid-template-columns:auto minmax(0,1fr); gap:4px;
@@ -168,9 +168,9 @@
   background:#182b47; border:var(--camp-rim); border-radius:var(--camp-radius);
 }
 #scrTown[data-camp] .town-menu-action { box-shadow:none; background:var(--camp-panel); border:var(--camp-rim) }
-@media (min-aspect-ratio: 711/1536) {
+@media (min-aspect-ratio: 941/1672) {
   #scrTown[data-camp]::before {
-    content:''; position:absolute; inset:0; background:center/cover url('./town/vd07.webp');
+    content:''; position:absolute; inset:0; background:center/cover url('./town/v1.webp');
     filter:blur(14px) brightness(.52) saturate(.8);
   }
 }
