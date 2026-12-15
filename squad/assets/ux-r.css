@@ -1,0 +1,109 @@
+/* UX-R first pass: product screens only. VD map/facility and VN surfaces keep ownership. */
+:is(#scrTown[data-presettle],#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrResult,#scrPause,#scrCard,#scrPick,#scrNotes,#scrLog,#scrNotice,#scrRaid,#scrRaidRes,#infoPop,#guide){
+  --ink:#0b1527;--panel:#15233c;--panel2:#20324d;--edge:#0a1324;
+  --line:#a9b6cd38;--text:#fff4db;--muted:#c3cde0;--amber:#edcd91;--amber-dark:#a47b43;--amber-ink:#30200f;
+  --display:var(--body);color:var(--text);
+}
+#scrUpg:not(.field-screen){--panel:#15233c;--panel2:#20324d;--edge:#0a1324;--line:#a9b6cd38;--text:#fff4db;--muted:#c3cde0;--amber:#edcd91;--amber-dark:#a47b43;--amber-ink:#30200f}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg):not(.field-screen){
+  background:linear-gradient(180deg,#0b1527de,#0b1527f5 45%),url("./town/ridge.webp") center/cover;
+  padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes):not(.field-screen)>.sheet{
+  background:linear-gradient(155deg,#1c2d49,#111e34 70%);border:1px solid #b49a6977;border-radius:12px;
+  box-shadow:0 1px 0 #e8cb9330 inset,0 12px 32px #060c1b80;
+  scrollbar-width:thin;overscroll-behavior:contain;
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg):not(.field-screen)>.sheet{width:min(100%,460px);max-height:100%;padding:14px}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg,#scrPause,#scrNotice,#scrRaid,#scrRaidRes):not(.field-screen)>.sheet>h2{
+  color:#ffe5b0;font:750 clamp(20px,5.5vw,26px)/1.3 var(--body);border-bottom:1px solid #b49a6966;padding-bottom:8px;flex-wrap:wrap;gap:6px;
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes,#scrTown[data-presettle],#scrCard,#scrPick,#infoPop,#guide):not(.field-screen) .btn{
+  min-height:44px;border:1px solid #aa916775;border-radius:8px;background:linear-gradient(180deg,#293c59,#14243c);color:#fff4db;
+  box-shadow:0 2px 0 #080f1d70;font:700 15px/1.25 var(--body);padding:8px 12px;
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes,#scrTown[data-presettle],#scrCard,#scrPick,#infoPop,#guide):not(.field-screen) .btn.primary{
+  background:linear-gradient(180deg,#ffe6ae,#d3ad6c);border-color:#f9e1ad;color:#30200f;font-size:18px;box-shadow:0 2px 0 #896538;
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes,#scrTown[data-presettle],#scrCard,#scrPick,#infoPop,#guide) .btn:active{transform:translateY(1px)}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes,#scrTown[data-presettle],#scrCard,#scrPick,#infoPop,#guide) .btn:disabled{opacity:.48;cursor:default}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .muted{font-size:13px;line-height:1.55}
+#scrLevels .back{font:700 14px var(--body);color:#edcd91}
+#scrTown[data-presettle]{pointer-events:auto;isolation:isolate;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;justify-content:space-between;
+  background:linear-gradient(180deg,#0b1527e8 0%,#101a30a0 40%,#0b1527f5 100%),url("./town/ridge.webp") center/cover no-repeat;}
+#scrTown[data-presettle] .town-head{order:0;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;padding:max(12px,env(safe-area-inset-top)) 16px 0}
+#scrTown[data-presettle] .town-top{order:1;display:flex;justify-content:center;align-items:center;width:100%;padding:0;background:none;border:0;box-shadow:none;gap:8px}
+#scrTown[data-presettle] .town-leader{display:none}
+#scrTown[data-presettle] .logo-s{font:800 clamp(30px,9vw,50px)/1.1 var(--body);letter-spacing:-.06em;gap:7px;text-shadow:0 3px 8px #060b17}
+#scrTown[data-presettle] .logo-s .l1{color:#fff4db}
+#scrTown[data-presettle] .logo-s .l2{color:#edcd91}
+#scrTown[data-presettle] .town-res{order:0;justify-content:center;align-self:center;gap:6px}
+#scrTown[data-presettle] .town-res>span{background:#111e34d9;border-color:#b49a6970;color:#fff4db}
+#scrTown[data-presettle] .town-next{order:2;display:block;max-width:100%;margin:0;padding:7px 10px;background:#111e34d9;border-color:#b49a6955;color:#c3cde0;font-size:13px;line-height:1.45;text-shadow:none}
+#scrTown[data-presettle]::before{content:"";order:1;flex:1 1 160px;width:min(82%,330px);min-height:90px;margin:8px auto;
+  background:url("../art-concepts/common-emblem/squad-emblem-formal-v01.png") center/contain no-repeat;pointer-events:none;}
+#scrTown[data-presettle]:has(#tLeaderFace[data-id="mungchi"])::before{
+  background:url("../art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png") center top/contain no-repeat;}
+#scrTown[data-presettle]:has(#tLeaderFace[data-id="mungchi"]) .town-identity::before{content:"";display:block;width:80px;height:40px;margin:auto;background:url("../art-concepts/common-emblem/squad-emblem-formal-v01.png") center/contain no-repeat}
+#scrTown[data-presettle] .town-strip{order:2;flex:none;width:min(420px,calc(100% - 24px));background:#111e34ef;border:1px solid #b49a6999;border-radius:12px;box-shadow:0 6px 28px #060b17b0;padding:10px;gap:8px}
+#scrTown[data-presettle] .town-dock{display:flex;align-items:stretch;gap:8px}
+#scrTown[data-presettle] #btnPlay{flex:1;min-width:0;min-height:64px;padding:8px 12px;border-radius:8px;border:1px solid #ffe6ae;background:linear-gradient(#ffe6ae,#d3ad6c);box-shadow:0 2px 0 #896538;color:#30200f}
+#scrTown[data-presettle] #btnPlay b{font:800 24px var(--body)}
+#scrTown[data-presettle] #btnPlay small{font:700 12px var(--body)}
+#scrTown[data-presettle] #btnPlay .hud-art{width:38px;height:38px;filter:none}
+#scrTown[data-presettle] #btnTownMenu{width:68px;min-height:64px;border:1px solid #b49a6977;border-radius:8px;background:linear-gradient(#293c59,#14243c);box-shadow:none;color:#fff4db}
+#scrTown[data-presettle] #townMenu,#scrTown[data-presettle] #resumeCard{background:#15233c;border:1px solid #b49a6977;box-shadow:none;max-height:35dvh;overflow:auto;touch-action:pan-y}
+#scrTown[data-presettle] .town-menu-action{background:#20324d;border-color:#b49a6944;color:#fff4db}
+#scrTown[data-presettle] #storeChip{min-height:44px}
+@media(max-height:620px){#scrTown[data-presettle]::before{min-height:60px;margin:4px auto}#scrTown[data-presettle] .town-head{gap:5px}#scrTown[data-presettle] .town-next{padding:4px 8px}#scrTown[data-presettle] .town-identity::before{max-height:26px}}
+/* R02: existing grid, loadout and settlement contracts */
+#scrLevels #levelGrid{gap:6px}
+#scrLevels .ux-region{grid-column:1/-1;padding:10px 4px 5px;color:#edcd91;font:750 15px var(--body);border-bottom:1px solid #b49a6955}
+#scrLevels .lv{min-height:44px;border:1px solid #a9b6cd50;border-radius:8px;background:linear-gradient(#243953,#182941);box-shadow:none}
+#scrLevels .lv b{font:750 20px var(--body)}
+#scrLevels .lv.cur{border:2px solid #edcd91;box-shadow:0 0 0 2px #edcd9129 inset}
+#scrLevels .lv:disabled{opacity:.47;border-style:dashed}
+#scrLevels .lv .st{font-size:10px;color:#edcd91;letter-spacing:0}
+#scrCard .card{width:min(100%,390px);max-height:100%;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;padding:16px;background:linear-gradient(155deg,#172740eb,#0b1527f5);border:1px solid #b49a6977;border-radius:12px;box-shadow:0 10px 30px #050b19a0}
+#scrCard .card .big{font:800 clamp(50px,16vw,76px)/1 var(--body);color:#ffe5b0;text-shadow:none}
+#scrCard .card .region{color:#edcd91;font-weight:700}
+#scrCard .card-hero{min-height:44px;border:1px solid #b49a6977;background:#20324d;box-shadow:none}
+#scrLoad .ld-opt{min-height:44px;border:1px solid #a9b6cd55;border-radius:8px;background:#20324d}
+#scrLoad .ld-opt.on{border-color:#edcd91;box-shadow:0 0 0 1px #edcd91 inset}
+#scrResult #resTitle{font:800 clamp(32px,10vw,48px)/1.2 var(--body);text-shadow:none}
+#scrResult:not(.lost) #resTitle{color:#ffe5b0}
+#scrResult.lost #resTitle{color:#ff9b9b;text-shadow:none}
+#scrResult #resStars span.on{color:#edcd91;text-shadow:none}
+#scrResult .result-actions{background:#111e34;border-color:#b49a6955}
+#scrResult #resStats .res-reward{background:#edcd9112;border-color:#edcd9166}
+#scrResult .result-scroll{scrollbar-width:thin}
+ /* R03: keep #396 painted portrait rules; do not restyle VD-only facility screens. */
+#scrHero .hero-list{gap:6px}
+#scrHero .hero-pick,#scrHero .deck-slot{border-radius:8px;box-shadow:none}
+#scrHero .hero-pick.sel{outline:2px solid #edcd91;outline-offset:-2px}
+#scrHero .hero-pick.locked{opacity:.58}
+#scrHero .ux-bond-stages{display:grid;gap:6px;margin-top:12px}
+#scrHero .ux-bond-stages h4{color:#edcd91;font:750 14px var(--body)}
+#scrHero .ux-bond-stage{width:100%;justify-content:space-between;text-align:left}
+#scrHero .ux-bond-stage span{font:600 12px var(--body);color:#c3cde0}
+#scrHero .ux-bond-stage:disabled{opacity:.66;border-style:dashed}
+#scrUpg .upg{border:1px solid #b49a6955;border-radius:8px;background:#20324d}
+#scrUpg .buy{border:1px solid #edcd91;border-radius:8px;background:#edcd91;color:#30200f;box-shadow:none;font:700 14px var(--body)}
+#scrUpg .buy:disabled{background:#17243a;color:#c3cde0;border-color:#a9b6cd38}
+ /* R05: no canvas, pointer, grade, skill or boss warning changes. */
+#hud .hud-coins,#hud #btnPause{background:#0b1527d9;border:1px solid #b49a6977;border-radius:7px}
+#hud .hud-lvl{font-variant-numeric:tabular-nums}
+#scrPick .pick-head:not(.relic){border-radius:9px}
+#scrPick .pick-card:not(.relic):not(.curse){border-radius:9px;background:linear-gradient(145deg,#20324d,#15233c)}
+#scrPick .pick-chg{font-size:20px}
+#scrPick .pick-det{font-size:13px}
+#scrPause .sp-list .st-grid{background:#0b1527a0}
+ /* R07: existing options, backup, log, modal. */
+#scrSet .set-row{min-height:52px;gap:8px}
+#scrSet .switch:checked{background:#3d86a8}
+#scrSet .danger .btn{color:#ffb4a6;border-color:#ff8a7955}
+#scrBackup textarea.code{background:#0b1527;border:1px solid #a9b6cd66;color:#fff4db}
+#infoPop .info-card,#guide .guide-card{background:#15233c;border:1px solid #b49a6977;border-radius:10px;box-shadow:0 8px 24px #080f1d99}
+#scrNotice .row{flex-wrap:wrap}
+#scrNotice .row>.btn{flex:1 1 100px;white-space:normal}
+@media(max-width:350px){#scrLevels #levelGrid{gap:4px}#scrLevels .lv b{font-size:18px}#scrHero .hero-list{gap:4px}#scrHero .deck-row{gap:4px}#scrHero .deck-slot small{font-size:10px}}
