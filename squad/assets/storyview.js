@@ -2,6 +2,7 @@
    셈은 chronicle.js(DOM 없음), 글은 story.js. 여기는 DOM만 — main.js는 createStoryView에 그리기 도구(얼굴 · 효과음 · 화면 전환)를 넘기고 아래 몇 군데에서 부른다:
    첫 실행(playFirst) · 레벨 카드 앞(playCard) · 결과 화면 뒤(playAfter) · 엔딩 앞(playEnding) · 레벨 카드 한 줄(cardLine) · 본부 버튼(openPast · openRoll).
    판 안(캔버스)에는 글이 없다 — 대화는 판 밖의 DOM 상자에서만 뜬다. */
+import {poseVisual} from './vn-pose.js';
 import { WHO } from './story.js';
 import { MATES, BIOMES } from './roster.js';
 import { dueScenes, linesOf, sceneById, tapeNoisy, graveChOf, gravesOf, gravesListed, gravesTotal, lastLine, bandOf, cardLine, pastList, rollList, STORY_CYCLES, isSeen } from './chronicle.js';
@@ -83,6 +84,7 @@ export function createStoryView(ctx) {
       resolve: key => Object.hasOwn(VN_ART, key) ? VN_ART[key] : key.startsWith('clean:') ? JOIN_ART[key.slice(6)]?.still : null,
       name: id => WHO[id]?.name ?? '',
       lowMotion: () => !!D().set.low,
+      transformVisual:poseVisual,
       ...(cur.choice ? {onExit:()=>{if(!pumping)close();},exitLabel:'나중에'} : {}),
       read: () => {
         if (!cur) return null;

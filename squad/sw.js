@@ -2,6 +2,7 @@
 const VERSION = 'squad-v2.112.5';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
+  './assets/vn-pose.js', './assets/vn-pose-registry.js',
   './', './index.html', './manifest.webmanifest',
   './assets/vn-player.js', './assets/join-art.js', './assets/vn-surfaces.css', './assets/ux-r.css',
   './assets/ux-r-art/ux-r-tactical-category-v01.webp',

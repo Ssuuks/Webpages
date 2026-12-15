@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "actorId": "fox",
+  "standard": "AP-VN-POSE",
+  "normal": {
+    "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+    "sha256": "35173ad3182f65210d200a2e5e7841c0a0a15d924c2aaae59814720617575359",
+    "status": "REUSE_SOURCE"
+  },
+  "slots": {
+    "happy": {
+      "assetKey": "fullbody.fox.vn.pose.happy",
+      "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-happy-v01.webp",
+      "sha256": "7b6556b7a8dbf241423cf47a2a89f265eb1dd1098d0e419843c37c413300e835",
+      "bytes": 189282,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "expression": "happy",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1525
+      },
+      "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+      "sourceSha256": "35173ad3182f65210d200a2e5e7841c0a0a15d924c2aaae59814720617575359",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.fox.vn.pose.sad",
+      "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-sad-v01.webp",
+      "sha256": "394336d5bcf2ec154d37f48d87cf7961864dc60ebdea2d7f51deb9d6d9f436fc",
+      "bytes": 158470,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "expression": "sad",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1525
+      },
+      "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+      "sourceSha256": "35173ad3182f65210d200a2e5e7841c0a0a15d924c2aaae59814720617575359",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.fox.vn.pose.serious",
+      "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-serious-v01.webp",
+      "sha256": "554f2b1c0955b59db39eb2e760cfc75e84b5bf11fd8bf93b6a2e9ba598d1afcc",
+      "bytes": 189248,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "expression": "serious",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1525
+      },
+      "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+      "sourceSha256": "35173ad3182f65210d200a2e5e7841c0a0a15d924c2aaae59814720617575359",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.fox.vn.pose.signature",
+      "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-signature-v01.webp",
+      "sha256": "ca19fde9056b1789b1ebf1f65b37462de130dc99922ac123bcfc95db76366720",
+      "bytes": 192124,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "expression": "signature",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1525
+      },
+      "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+      "sourceSha256": "35173ad3182f65210d200a2e5e7841c0a0a15d924c2aaae59814720617575359",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    }
+  }
+}

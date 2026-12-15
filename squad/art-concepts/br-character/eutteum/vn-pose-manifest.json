@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "actorId": "eutteum",
+  "standard": "AP-VN-POSE",
+  "normal": {
+    "path": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+    "sha256": "fde18455c6481910c964fd10460794d0bd622082395bab8e314e9756bf912772",
+    "status": "REUSE_SOURCE"
+  },
+  "slots": {
+    "happy": {
+      "assetKey": "fullbody.eutteum.vn.pose.happy",
+      "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-happy-v01.webp",
+      "sha256": "c1f0f92b6b0cadb1140839bbf9efae418e12d80acd1306d4a363eadb1023317d",
+      "bytes": 217536,
+      "dimensions": [
+        1072,
+        1608
+      ],
+      "expression": "happy",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1560
+      },
+      "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+      "sourceSha256": "fde18455c6481910c964fd10460794d0bd622082395bab8e314e9756bf912772",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.eutteum.vn.pose.sad",
+      "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-sad-v01.webp",
+      "sha256": "4614a620e0badbd00c4e996c0d2ba3a3b6c9191aa31788540e9037d19cf12ce2",
+      "bytes": 187854,
+      "dimensions": [
+        1072,
+        1608
+      ],
+      "expression": "sad",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1560
+      },
+      "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+      "sourceSha256": "fde18455c6481910c964fd10460794d0bd622082395bab8e314e9756bf912772",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.eutteum.vn.pose.serious",
+      "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-serious-v01.webp",
+      "sha256": "9464e67052afac0076a84bbb5c1b0ddc8f28594f4b19bc9d9032726bf600ea2a",
+      "bytes": 217148,
+      "dimensions": [
+        1072,
+        1608
+      ],
+      "expression": "serious",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1560
+      },
+      "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+      "sourceSha256": "fde18455c6481910c964fd10460794d0bd622082395bab8e314e9756bf912772",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.eutteum.vn.pose.signature",
+      "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-signature-v01.webp",
+      "sha256": "c56e3cb4e21eb3e2e309d0458f90b749d5374e99b4442e78b8f93fa58ab75be4",
+      "bytes": 220992,
+      "dimensions": [
+        1072,
+        1608
+      ],
+      "expression": "signature",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1560
+      },
+      "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+      "sourceSha256": "fde18455c6481910c964fd10460794d0bd622082395bab8e314e9756bf912772",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    }
+  }
+}
