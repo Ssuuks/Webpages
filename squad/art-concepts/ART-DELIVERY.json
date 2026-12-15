@@ -3950,7 +3950,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 normal: 평상시·설명·애매한 감정·놀람/당황; 캐릭터 고유 기본 얼굴. 채택 Clean 재사용; 신규 생성 금지. 기존 제품 경로 유지. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -3967,7 +3967,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 happy: 일반 기쁨·감사·안도·친밀감. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -3984,7 +3984,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 sad: 슬픔·걱정·미안함·실망. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4001,7 +4001,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 serious: 결의·분노·경계·긴장. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4018,7 +4018,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 signature: 개성 미소; 명시된 인물별 트리거와 웃음 의도가 모두 확인될 때만. 눈을 반짝이는 장난스러운 미소; 재미있는 일을 능동적으로 제안하거나 장난을 칠 때. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -11387,6 +11387,291 @@
         ],
         "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       }
+    },
+    {
+      "assetId": "fullbody.penguin.vn.signature.9ca17b7ce7e4",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/penguin/manifest.json",
+        "recordId": "vnExpressions.slots.signature",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-signature-v01.webp",
+        "mime": "image/webp",
+        "bytes": 564420,
+        "sha256": "9ca17b7ce7e4c70fbf0fa226fb14cff96837fe0bbf45bfcebd518389ae1597ca",
+        "gitBlobSha": "3e8dc5d3a8bbb726e3491e7885d8b30126c36e4b",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "penguin",
+        "actorId": "penguin",
+        "variant": "vn-expression",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/penguin/penguin-vn-signature-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.penguin.vn.serious.19b57be758f2",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/penguin/manifest.json",
+        "recordId": "vnExpressions.slots.serious",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-serious-v01.webp",
+        "mime": "image/webp",
+        "bytes": 566918,
+        "sha256": "19b57be758f231b22ce3bd37b2c7bf29a9c8483f81816164a0b7ba3461354caf",
+        "gitBlobSha": "8efc8f278f3227d77ea7eab66efde03730123a52",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "penguin",
+        "actorId": "penguin",
+        "variant": "vn-expression",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/penguin/penguin-vn-serious-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.penguin.vn.sad.2cbe87880361",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/penguin/manifest.json",
+        "recordId": "vnExpressions.slots.sad",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-sad-v01.webp",
+        "mime": "image/webp",
+        "bytes": 563748,
+        "sha256": "2cbe87880361b17b4d806d8c9ed164c7f2b630ff51ec8c748e02c965b612b1b0",
+        "gitBlobSha": "7ddbbbd197ee1064f99956ea3fd073c257659051",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "penguin",
+        "actorId": "penguin",
+        "variant": "vn-expression",
+        "expression": "sad",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/penguin/penguin-vn-sad-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.penguin.vn.happy.1b503e307634",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/penguin/manifest.json",
+        "recordId": "vnExpressions.slots.happy",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-happy-v01.webp",
+        "mime": "image/webp",
+        "bytes": 565690,
+        "sha256": "1b503e307634e983f3059b6c9806d5074b2e7b04213cb421ce2b2d783bfcdd35",
+        "gitBlobSha": "0160f9a5a529d98447a09b847a0ba07635627242",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "penguin",
+        "actorId": "penguin",
+        "variant": "vn-expression",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/penguin/penguin-vn-happy-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.penguin.vn.normal.425625c2b62d",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/penguin/manifest.json",
+        "recordId": "vnExpressions.slots.normal",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+        "mime": "image/png",
+        "bytes": 887014,
+        "sha256": "425625c2b62dc33d84065bf28f1432ffe3c69667a6607c2f0c15b9ae5537ae25",
+        "gitBlobSha": "ee973eb2ecdfb61309abe0130882895f7379faf3",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "penguin",
+        "actorId": "penguin",
+        "variant": "vn-expression",
+        "expression": "normal",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
     }
   ],
   "bindings": [
@@ -12552,6 +12837,46 @@
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:nabi",
       "assetId": "fullbody.nabi.vn.normal.198c78f8a31e",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.signature",
+      "assetKey": "fullbody.penguin.vn.signature",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:penguin",
+      "assetId": "fullbody.penguin.vn.signature.9ca17b7ce7e4",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.serious",
+      "assetKey": "fullbody.penguin.vn.serious",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:penguin",
+      "assetId": "fullbody.penguin.vn.serious.19b57be758f2",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.sad",
+      "assetKey": "fullbody.penguin.vn.sad",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:penguin",
+      "assetId": "fullbody.penguin.vn.sad.2cbe87880361",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.happy",
+      "assetKey": "fullbody.penguin.vn.happy",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:penguin",
+      "assetId": "fullbody.penguin.vn.happy.1b503e307634",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.normal",
+      "assetKey": "fullbody.penguin.vn.normal",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:penguin",
+      "assetId": "fullbody.penguin.vn.normal.425625c2b62d",
       "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
     }
   ]

@@ -1043,28 +1043,87 @@
       "normal": {
         "assetKey": "fullbody.penguin.vn.normal",
         "status": "REUSE_SOURCE",
-        "sourcePath": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png"
+        "sourcePath": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+        "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+        "sha256": "425625c2b62dc33d84065bf28f1432ffe3c69667a6607c2f0c15b9ae5537ae25",
+        "gitBlobSha": "ee973eb2ecdfb61309abe0130882895f7379faf3",
+        "bytes": 887014,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "ADOPTED_CLEAN",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "adopted-clean"
       },
       "happy": {
         "assetKey": "fullbody.penguin.vn.happy",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-happy-v01.webp",
+        "sha256": "1b503e307634e983f3059b6c9806d5074b2e7b04213cb421ce2b2d783bfcdd35",
+        "gitBlobSha": "0160f9a5a529d98447a09b847a0ba07635627242",
+        "bytes": 565690,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "sad": {
         "assetKey": "fullbody.penguin.vn.sad",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-sad-v01.webp",
+        "sha256": "2cbe87880361b17b4d806d8c9ed164c7f2b630ff51ec8c748e02c965b612b1b0",
+        "gitBlobSha": "7ddbbbd197ee1064f99956ea3fd073c257659051",
+        "bytes": 563748,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "serious": {
         "assetKey": "fullbody.penguin.vn.serious",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-serious-v01.webp",
+        "sha256": "19b57be758f231b22ce3bd37b2c7bf29a9c8483f81816164a0b7ba3461354caf",
+        "gitBlobSha": "8efc8f278f3227d77ea7eab66efde03730123a52",
+        "bytes": 566918,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "signature": {
         "assetKey": "fullbody.penguin.vn.signature",
-        "status": "REQUESTED",
+        "status": "READY",
         "design": "장난스러운 반짝이는 미소",
-        "trigger": "재미있는 일 제안 또는 장난을 칠 때"
+        "trigger": "재미있는 일 제안 또는 장난을 칠 때",
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-signature-v01.webp",
+        "sha256": "9ca17b7ce7e4c70fbf0fa226fb14cff96837fe0bbf45bfcebd518389ae1597ca",
+        "gitBlobSha": "3e8dc5d3a8bbb726e3491e7885d8b30126c36e4b",
+        "bytes": 564420,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       }
     },
-    "productApplied": false,
-    "notes": "normal은 기존 Clean 재사용. 신규 파일/검수/납품 binding 확보 전 REQUESTED; 신규 파일 없음. 기존 제품 normal 유지."
+    "productApplied": true,
+    "notes": "원본 Clean 기반 얼굴 편집 및 자체 시각·치수·알파 검수. 실제 파일만 납품 연결. 사용자 개별 승인 전."
   }
 }
