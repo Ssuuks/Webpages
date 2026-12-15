@@ -1,6 +1,5 @@
-import {poseVisual} from './vn-pose.js';
 // Shared VN presentation. The caller owns commands, persistence and asset visibility.
-export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true}) {
+export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true, transformVisual = visual => visual}) {
   root.classList.add('vn');
   root.innerHTML = `<div class="vn-stage" aria-hidden="true"></div>
     <header class="vn-toolbar"><small class="vn-tag" hidden></small>
@@ -84,7 +83,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     return img;
   }
   function renderVisual(frame) {
-    const v=poseVisual(frame?.visual,frame), code=JSON.stringify([v,allowMotion()]);
+    const v=transformVisual(frame?.visual,frame), code=JSON.stringify([v,allowMotion()]);
     root.dataset.cast=v?.cg?'cg':String(Math.min(2,v?.actors?.length??0));
     if(code!==visualKey){
       stopMotion();
