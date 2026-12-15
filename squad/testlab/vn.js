@@ -1,5 +1,8 @@
 // Reuse product markup/styles and storyview's documented non-persistent replay route.
-import {SCENES,WHO} from '../assets/story.js';
+import {WHO} from '../assets/story.js';
+import {appCatalog} from '../assets/app/catalog.js';
+import {scenePresentationList} from '../assets/domain/scene.js';
+const SCENES=scenePresentationList(appCatalog);
 import {defaults} from '../assets/store.js';
 import {createStoryView} from '../assets/storyview.js';
 import {paintedPortrait} from '../assets/settlementart.js';
