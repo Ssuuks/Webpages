@@ -6341,6 +6341,90 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "result.victory.clean",
+      "path": "results/result-victory-clean-v01.png",
+      "category": "results",
+      "usage": "승리 배너 외곽 정리",
+      "source": {
+        "path": "squad/assets/ui/results/result-victory-banner.webp",
+        "version": "v01",
+        "sha256": "58abebbacbbaccd8b100a024a26cafe1baa69cc5e147797907f80202c728cee8",
+        "crop": [
+          1,
+          6,
+          470,
+          209
+        ],
+        "method": "alpha component cleanup"
+      },
+      "width": 470,
+      "height": 209,
+      "aspectRatio": 2.248803827751196,
+      "sha256": "dd43101b039df2880aad259debd8001bf84d6ab1963c7a09274cd08d3df75b70",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 24140,
+        "partialPixels": 74090
+      },
+      "recommendedDisplay": [
+        235,
+        104
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "containsBakedText": false,
+      "states": {},
+      "alternateOf": "result.victory.banner",
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "result.defeat.clean",
+      "path": "results/result-defeat-clean-v01.png",
+      "category": "results",
+      "usage": "패배 배너 외곽 정리",
+      "source": {
+        "path": "squad/assets/ui/results/result-defeat-banner.webp",
+        "version": "v01",
+        "sha256": "bb0a9cec189eabd3895ec76a6f9012a3614efe2bddf7200a55dd8d8dfb468ab3",
+        "crop": [
+          0,
+          0,
+          452,
+          213
+        ],
+        "method": "alpha component cleanup"
+      },
+      "width": 452,
+      "height": 213,
+      "aspectRatio": 2.1220657276995305,
+      "sha256": "aee34bab1c691e4456df57ea65c5a1ee6578f6a4254c57fc9e8cacf6d3d873e1",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 20192,
+        "partialPixels": 76084
+      },
+      "recommendedDisplay": [
+        226,
+        106
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "containsBakedText": false,
+      "states": {},
+      "alternateOf": "result.defeat.banner",
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ],
   "aliases": {
