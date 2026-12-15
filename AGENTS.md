@@ -6,6 +6,16 @@
 
 **착수 필수:** 최신 main/기준 SHA → [PLAN.md](squad/PLAN.md) 0절 현재 작업판 → 열린 PR/중복 담당 확인 → 해당 작업의 소유 정본만 읽는다. 명시된 사용자 작업/승인 범위가 우선한다. 선행 PR 기반 작업은 정확한 head와 의존성을 고정한다. 현재 최우선은 구조 완성이며 세부 진척은 PLAN과 해당 작업판에서 관리한다. 완료·비활성·과거 계획은 평소 읽지 않거나 재실행하지 않는다. 세션/끝 보고 규격은 [PLAN §6](squad/PLAN.md#6-세션-운영--사람은-전달--머지--결정만).
 
+## 공통 UX·Asset 개발원칙 — 필수 (2026-12-16 사용자 승인)
+
+화면·입력·UI 어셋·표시를 설계/구현/수정/리뷰하는 모든 에이전트(ChatGPT, Codex, Claude Code 등)는 [UX·Asset Design Standard v1.0](squad/work/product-design/UX-DESIGN-STANDARD.md)를 단일 UX 정본으로 적용한다. 착수 시 변경 화면에 해당하는 규칙과 기존 [UX-R 계획](squad/work/product-design/UX-R-PRODUCT-PLAN.md), [UI Manifest](squad/assets/ui/manifest.json)를 확인한다. 기존 소유권 및 엔진·콘텐츠·저장·아트 승인 계약을 변경하지 않는다.
+
+- 주요 행동은 엄지 접근 가능한 위치, 실제 터치 48×48 CSS px 기본(승인 예외만 44px 하한), 인접 터치 영역 8px 기본, 화면별 주요 CTA·정보 위계·공통 토큰·safe area를 준수한다. 전투/서사/마을은 해당 화면 유형별 예외를 따른다.
+- 기존 채택 시안과 어셋 우선. Manifest의 renderMode·slice·contentSafeArea를 준수하고 이미지 비율을 임의 왜곡하지 않는다. 명시된 Slice 후보만 브라우저 검증 후 확장. 적합한 어셋이 있는데 임시 CSS/SVG/이모지로 대체하거나 신규 어셋을 양산하지 않는다. DOM 텍스트와 이미지 표현 분리. 후보 채택·제품 binding은 기존 ART-DELIVERY 절차 준수.
+- 기존 CSS/HTML/JS 표현 계층과 공통 컴포넌트를 재사용한다. 화면별 임의 토큰/중복 어셋 원장/새 UX 엔진 금지. 기능·판정·경제·저장 변경은 UX 표준의 승인 범위가 아니다.
+- 해당 UX PR은 규칙 ID·적용 어셋·예외·실제 제품 before/after 캡처 및 관련 검증을 기록한다. 변경 화면의 최종 통합 검수는 320×568/360×640/390×844 기준과 표준 QA를 따른다. P0 미충족/필수 미검증 HOLD, P1 해결 또는 명시적 잔여 승인. 정적 시안·CI만으로 UX 합격을 단정하지 않는다. 초벌 진행과 최종 머지 게이트 구분.
+- 기존 화면 전체를 즉시 재작성하지 않는다. 진행 중인 UX-R/VD/VN/BT 작업은 담당자가 변경 범위에서 본 표준을 인수하고, 나머지 미준수는 기존 UX-R 작업판에 순차 반영한다. 30→80 및 P0/P1 원칙 유지.
+
 ## 기본 아키텍처 — 필수
 
 **Data-Driven Modular Game Architecture.** [TOBE-ARCHITECTURE.md](squad/work/base-remaster/br-c-functional-analysis/TOBE-ARCHITECTURE.md)가 상세 정본이다. 모든 목표 설계 및 승인된 신규/변경 구현·리뷰에 적용한다.
