@@ -5304,6 +5304,46 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "navigation.left.rail",
+      "path": "navigation/navigation-left-rail-v01.png",
+      "category": "navigation",
+      "usage": "왼쪽 메뉴 바탕, 아이콘 별도 배치",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-09/sources/left-menu-rail-v01.png",
+        "version": "v01",
+        "sha256": "c720b463b01b9bd8e3b2cc259b2413e70335fb9d07e6d4a66a2c82b2bc21ef8c",
+        "crop": [
+          260,
+          77,
+          368,
+          1616
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 368,
+      "height": 1616,
+      "aspectRatio": 0.22772277227722773,
+      "sha256": "f16c43747a443039f1fcd394990058a2477c6f8db3272bb5b35d9c3711612f18",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 15734,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        54,
+        270
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ],
   "aliases": {
