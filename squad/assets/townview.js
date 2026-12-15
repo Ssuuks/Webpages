@@ -1,7 +1,8 @@
 /* 마을 화면(PLAN.md 단계 1 · 1.5) — 둘러보는 마을 장면(townworld.js) + 위 글(단계 · 주민 · 날짜). 판 규칙 · 저장은 건드리지 않고 저장(data)을 읽어 그리기만 한다.
    건물을 누르면 지금 화면을 그대로 연다(열고 닫는 일은 main.js의 onOpen) — 이 파일은 이름표 글 · 점 · 장면에 넘길 값만 맡는다.
    마을 단계가 오르면 원화와 그 안의 동선이 함께 바뀐다. */
-import { createTownWorld, TIER_ORDER, lookOf } from './townworld.js';
+import { TIER_ORDER, lookOf } from './townworld.js';
+import { villageNextText } from './vd05progress.js';
 import { createVD04TownWorld } from './vd04map.js';
 import { SPRITES, ATLAS_W, ATLAS_H } from './townart.js';
 import { HEROES, AMMO, LEAD_IDS, MATES } from './roster.js';
@@ -106,9 +107,7 @@ export function rescueLine(d, cycle, L) {
 }
 
 export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClose }) {
-  // VD04 first product pilot: opt-in only until actual scenario/visual integration is verified.
-  const vd04Pilot = new URLSearchParams(window.location.search).get('vd04') === '1';
-  const world = (vd04Pilot ? createVD04TownWorld : createTownWorld)({ host, onOpen, onVisit: speak });
+  const world = createVD04TownWorld({ host, onOpen, onVisit: speak });
   world.setButtons(FACILITIES);
   const firstReturn = root.querySelector('#townFirstReturn');
   const news = root.querySelector('#townNews');
@@ -143,7 +142,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     icon.setAttribute('aria-hidden', 'true');
     paintFacilityArt(icon, 'hq' + (stage.n - 1));
     const label = document.createElement('span');
-    label.textContent = stage.name;
+    label.textContent = stage.n === 1 ? '임시 정착지' : stage.name;
     item.append(icon, label);
     growthSteps.append(item);
     return item;
@@ -180,13 +179,13 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     if (openPanel) selectPanel(null);
   });
   const overview = root.querySelector('#townOverview');
-  if (vd04Pilot) overview.style.display = 'none';
+  overview.hidden = true;
   function setOverview(on) {
     overview.setAttribute('aria-pressed', String(on));
     overview.textContent = on ? '가까이 보기' : '전체 보기';
     world.setOverview(on);
   }
-  overview.addEventListener('click', () => setOverview(overview.getAttribute('aria-pressed') !== 'true'));
+  overview.addEventListener('click', () => world.setOverview(false));
 
   function speak(id) {
     const visit = visits.find((v) => v.id === id);
@@ -239,27 +238,30 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     copy.className = 'town-facility-copy';
     const name = document.createElement('b');
     const detail = document.createElement('small');
-    name.textContent = building.name;
+    name.textContent = building.id === 'camp' ? '훈련·정비' : building.id === 'hq' ? '작전본부' : building.id === 'lodge' ? '동료' : building.name;
     copy.append(name, detail);
     button.append(artBox, copy);
     button.addEventListener('click', () => {
       selectPanel(null);
-      onOpen(building);
+      onOpen(building.id === 'camp' ? { ...building, only: '' } : building);
     });
     list.append(button);
     shortcuts.set(building.id, { button, detail, icon });
   }
   /* d: 저장. flags: { petOpen(무전탑이 열렸다), newHero(합류 안내를 아직 안 본 영웅이 있다) } */
   function render(d, flags = {}) {
-    const info = townStageInfo(d);
+    const stage = flags.villageStage || 0;
+    const info = TOWN_STAGES[stage || 1];
     const pop = townPopInfo(d);
     const ph = dayPhase(d);
     root.dataset.tier = info.tier;
     root.dataset.phase = ph.id;
-    root.querySelector('#townStage').textContent = vd04Pilot ? '피난 캠프 · 지도 검수' : info.name;
+    root.querySelector('#townStage').textContent = stage === 1 ? '임시 정착지' : info.name;
+    overview.hidden = stage < 2;
+    overview.textContent = '원위치';
     root.querySelector('#townPop').textContent = `주민 ${pad(pop.total)}명`;
     root.querySelector('#townDay').textContent = `${townDay(d) + 1}일째 · ${ph.name}`;
-    const goal = nextText(d);
+    const goal = villageNextText(stage);
     root.querySelector('#townNext').textContent = goal;
     growthGoal.textContent = goal;
     const ti = TIER_ORDER.indexOf(info.tier);
@@ -275,6 +277,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     root.querySelector('#btnTownMenu').classList.toggle('novel', hasDecor);
     root.querySelector('#btnTownMenu').setAttribute('aria-label', hasDecor ? '메뉴 · 놓을 꾸미기가 있어요' : '메뉴');
     root.querySelector('#btnFacilities').classList.toggle('novel', anyDot(dots));
+    guard.hidden = !flags.guardOpen;
     guard.disabled = !flags.guardOpen;
     guard.title = flags.guardOpen ? '수비대 막사' : '첫 밤 행렬에 열려요';
     const lockedById = {
@@ -284,7 +287,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     for (const b of FACILITIES) {
       const el = world.buttons.get(b.id);
       const locked = !!lockedById[b.id];
-      const sub = subOf(d, b.id, flags);
+      const sub = b.id === 'camp' ? '병력 · 화력 · 보급 · 탄약 강화' : subOf(d, b.id, flags);
       el.classList.toggle('locked', locked);
       el.disabled = locked;
       if (b.id === 'quests' || b.id === 'lab') el.hidden = locked;
@@ -292,6 +295,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
       el.querySelector('.nudge').hidden = !dots[b.id];
       el.setAttribute('aria-label', `${b.name} — ${sub}${dots[b.id] ? ' · 새 일이 있어요' : ''}`);
       const shortcut = shortcuts.get(b.id);
+      shortcut.button.hidden = locked || ['forge', 'depot', 'armory'].includes(b.id);
       shortcut.button.disabled = locked;
       shortcut.button.classList.toggle('novel', !!dots[b.id]);
       shortcut.detail.textContent = sub;
@@ -303,6 +307,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     const plaza = plazaInfo(d);
     const camp = campInfo(d);
     const campButton = root.querySelector('#btnTownCamp');
+    campButton.hidden = !camp.open;
     campButton.querySelector('.nudge').hidden = !camp.due;
     campButton.classList.toggle('novel', camp.due);
     const campLabel = camp.due ? '모닥불 · 질문이 있어요' : !camp.open ? '모닥불 · 첫 장을 깨면 열려요' : camp.left ? `모닥불 · 출격 ${camp.left}번 뒤` : '모닥불 · 오늘의 대화를 마쳤어요';
@@ -312,7 +317,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     const placed = Object.fromEntries(PLACES.filter(id=>slotsOf(d,id)>0).map(id=>[id,placedOf(d,id)]));
     const shops = lifeInfo(d);
     world.update({
-      ti, placed, shops, defenseFacilities: getDefenseLayout(d),
+      stage, ti, placed, shops, defenseFacilities: getDefenseLayout(d),
       phase: ph.id,
       alarm: root.classList.contains('alarm'),
       low: d.set.low,
@@ -330,7 +335,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     const decor = world.decorations;
     const count = Object.values(placed).reduce((n, items)=>n+items.length,0);
     const lifeN = shops.filter(x=>x.lv>0).length;
-    growthDecor.textContent = `배치 장식 ${count}개 · 생활 시설 ${lifeN}곳${decor.omitted.length ? ` · 공간 부족으로 ${decor.omitted.length}개 그림 생략` : ''}`;
+    growthDecor.textContent = `배치 장식 ${count}개 · 생활 시설 ${lifeN}곳`;
     return anyDot(dots);
   }
   return {

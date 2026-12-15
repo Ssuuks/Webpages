@@ -69,6 +69,18 @@ export function install(){
   globalThis.localStorage={getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),key:i=>[...m.keys()][i]??null,get length(){return m.size;}};
   globalThis.sessionStorage=globalThis.localStorage;
   globalThis.Image=class{constructor(){this._s='';this.style={setProperty(){},removeProperty(){}};this.classList=stub('cl');}remove(){}addEventListener(t,f){if(t==='load')this._l=f;}removeEventListener(){}decode(){return Promise.resolve();}get src(){return this._s;}set src(v){this._s=String(v);queueMicrotask(()=>{this.onload?.();this._l?.();});}};
+  // The default VD04 map observes its host even before settlement. This stub
+  // has no layout engine, so deliver the initial observation asynchronously.
+  globalThis.ResizeObserver=class{
+    constructor(callback){this.callback=callback;this.targets=new Set();}
+    observe(target){
+      if(this.targets.has(target))return;
+      this.targets.add(target);
+      queueMicrotask(()=>{if(this.targets.has(target))this.callback([{target,contentRect:target.getBoundingClientRect()}],this);});
+    }
+    unobserve(target){this.targets.delete(target);}
+    disconnect(){this.targets.clear();}
+  };
   globalThis.OffscreenCanvas=class{constructor(){return stub('offscreen');}};
   globalThis.HTMLElement=class{};globalThis.Path2D=class{constructor(){return stub('path');}};
   globalThis.AudioContext=undefined;

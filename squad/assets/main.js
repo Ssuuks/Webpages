@@ -50,6 +50,7 @@ import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
 import { SRC_NAME, LOSS_NAME } from './playlog.js';
 import { worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, P01_END } from './c1.js';
+import { villageAppearance, settlementComplete } from './vd05progress.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
   FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, LEARN, learnAtLevel, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
@@ -554,7 +555,10 @@ function renderTitle() {
   // BT-C: 모래 고개(P01 L15)를 되찾기 전(1회차)에는 마을이 없다 — 출격 · 메뉴만(마을 그림 · 시설 · 동료 · 수비대는 정착 뒤)
   const presettle = presettled();
   $('scrTown').toggleAttribute('data-presettle', presettle);
-  if (presettle) $('townNext').textContent = `모래 고개의 대왕을 물리치면(레벨 ${P01_END}) 마을이 생겨요 · 지금 ${Math.min(P01_END, curProg().cur)}/${P01_END}`;
+  const awaitingSettlement = presettle && settledBy(data.maxL);
+  if (presettle) $('townNext').textContent = awaitingSettlement ? '정착 이야기를 마치면 첫 마을이 열려요.' : `모래 고개의 대왕을 물리치면(레벨 ${P01_END}) 마을이 생겨요 · 지금 ${Math.min(P01_END, curProg().cur)}/${P01_END}`;
+  $('btnPlay').querySelector('b').textContent = awaitingSettlement ? '정착 이야기' : '출격';
+  $('btnPlay').querySelector('small').hidden = awaitingSettlement;
   const eb = endlessBest();
   $('tEndless').textContent = eb.runs ? `최고 기록 · 보스 ${eb.best}` : '죽을 때까지 이어지는 한 판';
   const r = pendingRun();
@@ -592,7 +596,7 @@ function startAttract() {
 }
 
 /* ---------- 마을(town.js · townview.js) — 건물은 지금 화면을 그대로 연다 ---------- */
-const townFlags = () => ({ petOpen: endlessOpen(), newHero: newlyEarned().length > 0, guardOpen: !!data.guard, guardDot: raidView.dot(data), fortDot: fortView.dot(data) });
+const townFlags = () => ({ villageStage: villageAppearance(app.game()), petOpen: endlessOpen(), newHero: newlyEarned().length > 0, guardOpen: !!data.guard, guardDot: raidView.dot(data), fortDot: fortView.dot(data) });
 let upgOnly = '';   // 강화 화면이 보여 줄 칸: '' 모두 · start 훈련소 · fire 대장간 · coin 보급창 · ammo 무기고
 const UPG_TITLE = { '': '강화', start: '훈련소', fire: '대장간', coin: '보급창', ammo: '무기고' };
 function openCamp() {
@@ -660,7 +664,7 @@ function openHero() { sfx.click(); mode = 'hero'; heroPickFromCard = false; mate
 function openUpg(only = '') { sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
 function openPet() { sfx.click(); mode = 'pet'; renderPet(); show('scrPet'); armHistory(); }
 /* BT-C: 첫 정착(P01 L15) 전에는 마을이 없다 — 레벨 선택 · 영웅 편성만 연다(꾸미기 · 시설 · 수비대 등은 정착 뒤) */
-function presettled() { return topCycle() <= 1 && !settledBy(data.maxL); }
+function presettled() { return !settlementComplete(app.game()); }
 const PRESETTLE_OPENS = ['levels', 'hero'];
 function openBuilding(b) {
   if (presettled() && !PRESETTLE_OPENS.includes(b.opens)) { sfx.deny(); toast(`모래 고개의 대왕을 물리치면(레벨 ${P01_END}) 마을이 생겨요`); return; }
@@ -749,7 +753,7 @@ const story = createStoryView({
     active: () => { const a = app.game().app.sceneSession; return a ? { occurrenceId: a.occurrenceId, sessionId: a.sessionId, cursor: a.cursor, replay: a.replay } : null; },
   }, sfx, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), pop: () => townPop(data),
   open: (name, id) => { mode = name; show(id); armHistory(); },
-  onFirstRecall: () => { if (mode === 'title' && settledBy(data.maxL)) townView.showFirstReturn(); },
+  onFirstRecall: () => { if (mode === 'title' && !presettled()) townView.showFirstReturn(); },
   onStale: () => goTitle(),
 });
 /* 밤 행렬(raidview.js — 단계 5): 비상 띠 · 방어 시트 · 수비대 막사 · 방어전 결과. 셈은 guard.js, 판은 core.newRaid */
@@ -1267,7 +1271,7 @@ function renderUpg() {
 /* 강화 · 최종 강화 구매는 M02 명령. 화면이 보여 준 단계가 아직 맞을 때만 보낸다 */
 let upgBusy = false;
 async function buyUpgrade(type, id, stillShown) {
-  if (upgBusy) return;
+  if (upgBusy || presettled()) return;
   if (!stillShown()) { sfx.deny(); renderUpg(); return; }
   upgBusy = true;
   let r;
@@ -1498,6 +1502,11 @@ function tryStart(L, opts = {}) {
   const r = pendingRun();
   if (terminalSavedRun(r)) { resumeRun(); return; }
   // Menu exit never auto-opens a story; defer unseen after-scenes to the next deliberate sortie.
+  if (['title','levels','quests'].includes(mode) && !opts.sceneRoute && settledBy(data.maxL) && presettled()) {
+    // Menu exit stays immediate; the next deliberate sortie resumes required settlement first.
+    if (!story.playAfter(() => { goTitle(); if (!presettled()) townView.showFirstReturn(); })) toast('정착 이야기를 먼저 마쳐 주세요.');
+    return;
+  }
   if (['title','levels','quests'].includes(mode) && !opts.sceneRoute && !opts.afterStoryDone && story.playAfter(() => tryStart(L,{...opts,afterStoryDone:true}))) return;
   const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true}),{sceneCard:{cycle:cyc,L}});
   if (!opts.quick && !opts.sceneRoute && story.playCard(cyc, L, afterCard)) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
@@ -4035,7 +4044,7 @@ async function finishNow(onWriteFailure) {
   // 회차의 마지막 레벨(L60)을 깼으면: 엔딩(처음 한 번) → 다음 회차
   const lastWin = won && L >= cycLevels(runCycle);   // BT-C: 1회차 끝 = L115(2회차부터 L60)
   const firstRecall = won && recallDue(data);
-  const firstSettle = won && settleDue(data);   // BT-C: P01 L15 — 새벽 · 정착을 보고 최초 마을로
+  const firstSettle = won && settledBy(data.maxL) && presettled();   // BT-C: P01 L15 — 새벽 · 정착을 보고 최초 마을로
   $('resPrimary').textContent = firstSettle ? '마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : C2_OPEN ? `${cycName(cyc + 1)}로` : '마을로') : won ? '다음 레벨' : '다시 도전';
   // 별을 다 못 받은 승리: 바로 다시 해서 별을 채울 수 있게(다음 별까지 몇 명 더 — 지원 판은 지원 없이 다시)
   const replay = won && stars < 3 && !firstRecall;
@@ -4554,7 +4563,7 @@ on('pSaveQuit', () => {
 const afterStory = (fn) => {
   if(continueSceneRoute())return;
   // BT-C(2026-12-14): 첫 승리의 회상 프롤로그는 보고 다음 판으로 — 마을은 P01 L15(대왕 우락이)를 깨고 정착한 뒤 처음 연다
-  if (settleDue(data)) fn = () => { goTitle(); townView.showFirstReturn(); };
+  if (settledBy(data.maxL) && presettled()) fn = () => { goTitle(); if (!presettled()) townView.showFirstReturn(); };
   if (!story.playAfter(fn)) fn();
 };
 /* 결과에서 메뉴/마을로: 즉시 이동. 미열람 서사는 다음 출격에서 이어간다. */
@@ -4587,7 +4596,7 @@ on('resReplay', () => {
   });
 });
 on('resHelp', () => afterStory(() => tryStart(lv.L, { support: Number($('resHelp').dataset.n) || 0, quick: true, cycle: runCycle })));
-on('resUpg', () => { sfx.click(); mode = 'upg'; upgOnly = ''; renderUpg(); show('scrUpg'); $('upgBack').dataset.back = 'result'; });
+on('resUpg', () => { if (presettled()) return; sfx.click(); mode = 'upg'; upgOnly = ''; renderUpg(); show('scrUpg'); $('upgBack').dataset.back = 'result'; });
 on('resMenu', () => { sfx.click(); resultToTown(); });
 on('resBackup', () => { sfx.click(); $('bkBack').dataset.back = 'result'; openBackup('make'); });
 on('resumeGo', () => { sfx.click(); resumeRun(); });
