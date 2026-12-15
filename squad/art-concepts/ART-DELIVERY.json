@@ -9003,6 +9003,49 @@
         ],
         "approvalRef": "squad/work/village-design/VD06.md#v1"
       }
+    },
+    {
+      "assetId": "product.ui.town.v1.camp-go.581baac281db",
+      "category": "ui",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
+        "recordId": "vd07",
+        "commit": "6da5df59ca79c1d14f6e7efed97990ee5dd9e794"
+      },
+      "file": {
+        "path": "squad/assets/town/camp-sortie-v05.webp",
+        "mime": "image/webp",
+        "bytes": 4272,
+        "sha256": "6e719e6a849241d3b89eb07a382f702211d40703070209046bd73d9273d9aa4e",
+        "gitBlobSha": "581baac281dbbf9e03f4f43b3b9311c951e17c36",
+        "width": 336,
+        "height": 138
+      },
+      "semantic": {
+        "subjectId": "town-v1",
+        "variant": "VD07"
+      },
+      "render": {
+        "fit": "contain",
+        "alpha": "opaque",
+        "layer": "hud"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/village-design/VD06.md#출격-및-지도-명판-최신-적용"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
+            "recordId": "vd07",
+            "commit": "6da5df59ca79c1d14f6e7efed97990ee5dd9e794"
+          }
+        ],
+        "approvalRef": "squad/work/village-design/VD06.md#출격-및-지도-명판-최신-적용"
+      }
     }
   ],
   "bindings": [
@@ -9975,8 +10018,10 @@
     {
       "demandId": "demand.ui.town.v1.camp-go",
       "assetKey": "ui.town.v1.camp-go",
-      "status": "HOLD",
-      "visibilityRef": null
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "product.ui.town.v1.camp-go.581baac281db",
+      "approvalRef": "squad/work/village-design/VD06.md#출격-및-지도-명판-최신-적용"
     },
     {
       "demandId": "demand.ui.town.v1.camp-wing",
