@@ -197,28 +197,87 @@
       "normal": {
         "assetKey": "fullbody.eutteum.vn.normal",
         "status": "REUSE_SOURCE",
-        "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png"
+        "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+        "sha256": "fde18455c6481910c964fd10460794d0bd622082395bab8e314e9756bf912772",
+        "gitBlobSha": "025c97f72736b90ddd5a76912889d2a91a1d0ab9",
+        "bytes": 1086510,
+        "dimensions": [
+          1072,
+          1608
+        ],
+        "review": "ADOPTED_CLEAN",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "adopted-clean"
       },
       "happy": {
         "assetKey": "fullbody.eutteum.vn.happy",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-happy-v01.webp",
+        "sha256": "8a9e971a1aced38842f150dfdbf7a1e097b7d8f8a2f9a0ca27f5ccc1570b1a20",
+        "gitBlobSha": "5cbcfc33389edb60a8d87b31b5a7d21062d2ec3d",
+        "bytes": 696464,
+        "dimensions": [
+          1072,
+          1608
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "sad": {
         "assetKey": "fullbody.eutteum.vn.sad",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-sad-v01.webp",
+        "sha256": "982ad291f084feab28b263c714229bf63f1bb59d9526d9c8d00378dcb67f5ad4",
+        "gitBlobSha": "67bd93c43ebbcf0ab7804eb4a32ede84da3ff789",
+        "bytes": 695082,
+        "dimensions": [
+          1072,
+          1608
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "serious": {
         "assetKey": "fullbody.eutteum.vn.serious",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-serious-v01.webp",
+        "sha256": "d24c66b58f72f805ef62cc4a36fa0607f3aa04265ade981f387acf7e110fd3c9",
+        "gitBlobSha": "29c1a3a27f60535f50ce820637cc96b8b255dc91",
+        "bytes": 695646,
+        "dimensions": [
+          1072,
+          1608
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "signature": {
         "assetKey": "fullbody.eutteum.vn.signature",
-        "status": "REQUESTED",
+        "status": "READY",
         "design": "송곳니를 드러낸 오만한 미소",
-        "trigger": "천재성을 과시하거나 상대를 깔볼 때"
+        "trigger": "천재성을 과시하거나 상대를 깔볼 때",
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-signature-v01.webp",
+        "sha256": "42109398bef08f17b4b3aedfdd58f9259da53f4d2d16a8e36c8e02c92fdd6b8e",
+        "gitBlobSha": "96b00a2820f864cd37a6ffe053990bc0f8e74536",
+        "bytes": 695014,
+        "dimensions": [
+          1072,
+          1608
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       }
     },
-    "productApplied": false,
-    "notes": "normal은 기존 Clean 재사용. 신규 파일/검수/납품 binding 확보 전 REQUESTED; 신규 파일 없음. 기존 제품 normal 유지."
+    "productApplied": true,
+    "notes": "원본 Clean 기반 얼굴 편집 및 자체 시각·치수·알파 검수. 실제 파일만 납품 연결. 사용자 개별 승인 전."
   }
 }

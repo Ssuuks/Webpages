@@ -4460,7 +4460,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 normal: 평상시·설명·애매한 감정·놀람/당황; 캐릭터 고유 기본 얼굴. 채택 Clean 재사용; 신규 생성 금지. 기존 제품 경로 유지. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4477,7 +4477,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 happy: 일반 기쁨·감사·안도·친밀감. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4494,7 +4494,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 sad: 슬픔·걱정·미안함·실망. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4511,7 +4511,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 serious: 결의·분노·경계·긴장. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4528,7 +4528,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 signature: 개성 미소; 명시된 인물별 트리거와 웃음 의도가 모두 확인될 때만. 송곳니를 드러낸 오만한 미소; 천재성을 과시하거나 상대를 깔볼 때. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -12812,6 +12812,291 @@
         ],
         "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       }
+    },
+    {
+      "assetId": "fullbody.eutteum.vn.signature.42109398bef0",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/eutteum/manifest.json",
+        "recordId": "vnExpressions.slots.signature",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-signature-v01.webp",
+        "mime": "image/webp",
+        "bytes": 695014,
+        "sha256": "42109398bef08f17b4b3aedfdd58f9259da53f4d2d16a8e36c8e02c92fdd6b8e",
+        "gitBlobSha": "96b00a2820f864cd37a6ffe053990bc0f8e74536",
+        "width": 1072,
+        "height": 1608
+      },
+      "semantic": {
+        "subjectId": "eutteum",
+        "actorId": "eutteum",
+        "variant": "vn-expression",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1072,
+          1608
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/eutteum/eutteum-vn-signature-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.eutteum.vn.serious.d24c66b58f72",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/eutteum/manifest.json",
+        "recordId": "vnExpressions.slots.serious",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-serious-v01.webp",
+        "mime": "image/webp",
+        "bytes": 695646,
+        "sha256": "d24c66b58f72f805ef62cc4a36fa0607f3aa04265ade981f387acf7e110fd3c9",
+        "gitBlobSha": "29c1a3a27f60535f50ce820637cc96b8b255dc91",
+        "width": 1072,
+        "height": 1608
+      },
+      "semantic": {
+        "subjectId": "eutteum",
+        "actorId": "eutteum",
+        "variant": "vn-expression",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1072,
+          1608
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/eutteum/eutteum-vn-serious-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.eutteum.vn.sad.982ad291f084",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/eutteum/manifest.json",
+        "recordId": "vnExpressions.slots.sad",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-sad-v01.webp",
+        "mime": "image/webp",
+        "bytes": 695082,
+        "sha256": "982ad291f084feab28b263c714229bf63f1bb59d9526d9c8d00378dcb67f5ad4",
+        "gitBlobSha": "67bd93c43ebbcf0ab7804eb4a32ede84da3ff789",
+        "width": 1072,
+        "height": 1608
+      },
+      "semantic": {
+        "subjectId": "eutteum",
+        "actorId": "eutteum",
+        "variant": "vn-expression",
+        "expression": "sad",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1072,
+          1608
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/eutteum/eutteum-vn-sad-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.eutteum.vn.happy.8a9e971a1ace",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/eutteum/manifest.json",
+        "recordId": "vnExpressions.slots.happy",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-happy-v01.webp",
+        "mime": "image/webp",
+        "bytes": 696464,
+        "sha256": "8a9e971a1aced38842f150dfdbf7a1e097b7d8f8a2f9a0ca27f5ccc1570b1a20",
+        "gitBlobSha": "5cbcfc33389edb60a8d87b31b5a7d21062d2ec3d",
+        "width": 1072,
+        "height": 1608
+      },
+      "semantic": {
+        "subjectId": "eutteum",
+        "actorId": "eutteum",
+        "variant": "vn-expression",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1072,
+          1608
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/eutteum/eutteum-vn-happy-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.eutteum.vn.normal.fde18455c648",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/eutteum/manifest.json",
+        "recordId": "vnExpressions.slots.normal",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+        "mime": "image/png",
+        "bytes": 1086510,
+        "sha256": "fde18455c6481910c964fd10460794d0bd622082395bab8e314e9756bf912772",
+        "gitBlobSha": "025c97f72736b90ddd5a76912889d2a91a1d0ab9",
+        "width": 1072,
+        "height": 1608
+      },
+      "semantic": {
+        "subjectId": "eutteum",
+        "actorId": "eutteum",
+        "variant": "vn-expression",
+        "expression": "normal",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1072,
+          1608
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
     }
   ],
   "bindings": [
@@ -14177,6 +14462,46 @@
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:puppy",
       "assetId": "fullbody.puppy.vn.normal.f3a4edb4a9a8",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.signature",
+      "assetKey": "fullbody.eutteum.vn.signature",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:eutteum",
+      "assetId": "fullbody.eutteum.vn.signature.42109398bef0",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.serious",
+      "assetKey": "fullbody.eutteum.vn.serious",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:eutteum",
+      "assetId": "fullbody.eutteum.vn.serious.d24c66b58f72",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.sad",
+      "assetKey": "fullbody.eutteum.vn.sad",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:eutteum",
+      "assetId": "fullbody.eutteum.vn.sad.982ad291f084",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.happy",
+      "assetKey": "fullbody.eutteum.vn.happy",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:eutteum",
+      "assetId": "fullbody.eutteum.vn.happy.8a9e971a1ace",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.normal",
+      "assetKey": "fullbody.eutteum.vn.normal",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:eutteum",
+      "assetId": "fullbody.eutteum.vn.normal.fde18455c648",
       "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
     }
   ]
