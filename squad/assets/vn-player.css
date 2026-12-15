@@ -36,9 +36,10 @@
 .vn-who:is([data-who=nabi],[data-who=penguin],[data-who=cat]){--vn-name:#d1e7ff}
 .vn-text{grid-row:2;min-height:0;margin:0;font-size:clamp(.94rem,4.15vw,1.12rem);line-height:var(--vn-line-height);white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;text-shadow:0 1px 2px #030914}
 .vn-panel footer{grid-row:3;display:flex;align-items:center;justify-content:space-between;gap:.25rem;position:relative}
-.vn-panel footer:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:url("./vn-ui/divider.svg") center / 100% 100% no-repeat;opacity:.7;pointer-events:none}
 .vn-status{font-size:.74rem;color:#ffd49e;margin:0;flex:1}
 .vn-panel [data-vn=next]{min-width:44px;min-height:44px;position:relative;border:0;padding:0 .35rem;background:none;color:#ffe0a4;font-size:1.15rem;line-height:1;white-space:nowrap}
+/* Keep keyboard focus discoverable without drawing a box around the next glyph. */
+.vn-panel [data-vn=next]:focus-visible{outline:none;text-decoration:underline;text-underline-offset:.2em}
 .vn-panel:has([data-vn=next]:not([hidden])){cursor:pointer}
 .vn-options:empty{display:none}
 .vn-options:not(:empty){position:absolute;inset:auto 0 calc(100% + 1.6rem);display:grid;gap:.35rem;max-height:36dvh;overflow:auto;overscroll-behavior:contain;padding:.5rem;background:#0e192de8;border:1px solid #cfaa70}
