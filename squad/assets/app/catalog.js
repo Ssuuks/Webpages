@@ -9,7 +9,6 @@ import {walletSchemas,walletDefinitions} from '../catalog/wallet-data.js';
 import {rosterSchemas,rosterDefinitions} from '../catalog/roster-data.js';
 import {narrativeContracts} from '../catalog/narrative-data.js';
 import {productNarrativeDefinitions} from '../catalog/narrative-product.js';
-import {levelAt} from '../c1.js';
 import {productIdentity} from '../persistence/envelope.js';
 
 export const APP_STATE_VERSION=1;
@@ -19,7 +18,7 @@ export const APP_DESCRIPTOR=Object.freeze({app:'numbers-squad',state:'ar-a01',ow
 const ownerDefinitions=()=>[...walletDefinitions(),...rosterDefinitions()];
 const ownerSchemas={...walletSchemas,...rosterSchemas};
 export function createAppCatalog({narrative=true}={}){
-  const scenes=narrative?productNarrativeDefinitions({city:levelAt(2,1),forest:levelAt(3,1),volcano:levelAt(4,1)}):[];
+  const scenes=narrative?productNarrativeDefinitions():[];
   // Keep presentation-only text outside the permanent-owner identity.
   // A reward/choice-bearing definition must use an explicitly approved owner contract.
   if(scenes.some(s=>s.data.frames.some(f=>f.options?.length)))throw Error('Unapproved product narrative choice');

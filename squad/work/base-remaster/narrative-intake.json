@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "voices": {
+    "촌장": "chief",
+    "모루": "fox",
+    "방울": "penguin",
+    "뭉치": "mungchi",
+    "보리": "bori",
+    "쪽지": "cat",
+    "이슬": "sprite"
+  },
+  "entries": [
+    {
+      "id": "br_p03_city_entry",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "#### EP0 — 집을 지으러 가자 / L1 전",
+        "until": "L1 산탄총 접근 안내를 출격 전 기존 장면에 연결. 실제 총기 선택은 자유, 정확한 공격 효과는 기존 무기 UI에서 안내.",
+        "fingerprint": "1aec644554ebaed8"
+      },
+      "runtime": {
+        "title": "집을 지으러 가자",
+        "trigger": "card",
+        "priority": 0,
+        "card": {
+          "world": 3,
+          "local": 1
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": []
+        },
+        {
+          "background": "town-plaza",
+          "actors": []
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "serious"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "br_p04_forest_entry",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "#### EP0 — 숲으로 / L1 전",
+        "until": "#### EP1 — 나무 위에서 만난 소녀 / L5",
+        "stripPrefix": "P03 종료 식량·약초 동기 이어받음. ",
+        "fingerprint": "8f235407abbfa979"
+      },
+      "runtime": {
+        "title": "숲으로",
+        "trigger": "card",
+        "priority": 0,
+        "card": {
+          "world": 4,
+          "local": 1
+        }
+      },
+      "visuals": [
+        {
+          "background": "p04-forest",
+          "actors": []
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "happy"
+            },
+            {
+              "who": "bori",
+              "slot": "right",
+              "art": "clean:bori",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "serious"
+            },
+            {
+              "who": "bori",
+              "slot": "right",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-deep",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p04-deep",
+          "actors": []
+        },
+        {
+          "background": "p04-deep",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "br_p05_volcano_entry",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "#### EP0 — 불이 모자란 마을 / L1 전",
+        "until": "새 전력 소비/생산 UI, 무전 호출/지원/파견 기능 조기 해금 없음. 전력 부족은 서사 동기 및 외형만.",
+        "fingerprint": "41ccf3c290d42194"
+      },
+      "runtime": {
+        "title": "불이 모자란 마을",
+        "trigger": "card",
+        "priority": 0,
+        "card": {
+          "world": 5,
+          "local": 1
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-night",
+          "actors": []
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "happy"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "happy"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
