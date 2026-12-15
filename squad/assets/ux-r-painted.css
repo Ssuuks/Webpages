@@ -245,3 +245,22 @@
   background-size: contain; background-repeat: no-repeat; color: #8b5d20;
 }
 #scrResult #resStars span.on { color: #9a5d13; text-shadow: none; }
+/* Compact controls retain the painted edges without stretching the panel artwork. */
+#scrHero .ux-bond-stage {
+  border: 7px solid transparent;
+  border-image: url("./ux-r-art/painted/management-button-navy-v01.webp") 20 54 fill / 5px 13px stretch;
+  background: #192a42; min-height: 44px; padding: 4px 8px;
+}
+#scrHero .ux-bond-stage:disabled {
+  border-image-source: url("./ux-r-art/painted/button-disabled-v01.webp");
+  opacity: .8;
+}
+#scrSet #setList {
+  border-image: var(--paint-panel) 38 48 / 8px 11px stretch;
+  background: #192a42;
+}
+#scrSet .sheet .btn.small {
+  border: 7px solid transparent;
+  border-image: var(--paint-navy) 24 62 fill / 5px 13px stretch;
+  border-radius: 0; background: #182b45; color: #fff1d5;
+}
