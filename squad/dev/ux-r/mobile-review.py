@@ -104,19 +104,6 @@ with sync_playwright() as pw:
         expect(page.locator("#btnPlay")).to_be_visible()
         shot("return")
         assert page.evaluate("window.__squad.data.maxL")==2
-        tap("#btnTownMates")
-        expect(page.locator("#scrHero")).to_be_visible()
-        expect(page.locator("#heroDetail .ux-mate-body")).to_be_visible()
-        shot("mate-detail")
-        page.locator('[data-hero-tab="deck"]').tap()
-        expect(page.locator("#heroDeck")).to_be_visible()
-        shot("mate-deck")
-        page.locator('[data-hero-tab="bond"]').tap()
-        expect(page.locator("#heroBondPanel")).to_be_visible()
-        expect(page.locator("#heroBondPanel .ux-bond-stage")).to_have_count(5)
-        shot("mate-bond")
-        tap("#heroBack")
-        expect(page.locator("#btnPlay")).to_be_visible()
         # Exercise the real sortie entry; an authored VN/join may precede the card.
         tap("#btnPlay")
         page.wait_for_function("['scrCard','scrStory','scrJoin'].some(id=>!document.getElementById(id).hidden)")
@@ -130,4 +117,45 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(f"{width}x{height}: actual title/menu/settings/back, existing owner fixture, no page errors")
         context.close()
+
+    # The companion screen is available after first settlement. Build that state
+    # through the same launch, settlement and narrative owners used by the game.
+    village_prime = prime[:prime.index("  const runId=")] + """
+  for(let level=1;level<=15;level++){
+    const runId='ux-review-level-'+level;
+    ok(await app.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',
+      active:battleActive(runId),day:{expectedDay:app.game().village.town.day}}));
+    ok(await app.settle({runId,source:'campaign',payload:{type:'campaign',facts:campaignFacts(runId,{L:level}),ctx:campaignCtx}}));
+  }
+  """ + prime[prime.index("  ok(await app.dispatch({type:'scene.enqueue'"):].replace("i<20","i<60")
+    context = browser.new_context(viewport={"width":390,"height":844},device_scale_factor=2,
+                                  is_mobile=True,has_touch=True,service_workers="block",reduced_motion="reduce")
+    page = context.new_page()
+    width,height=390,844
+    notice=page.locator("#scrNotice")
+    page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+    page.route(base+"dev/ux-r/test-prime",lambda r:r.fulfill(body="<html></html>",content_type="text/html"))
+    errors=[]
+    page.on("pageerror",lambda exc:errors.append(str(exc)))
+    page.goto(base+"dev/ux-r/test-prime")
+    page.evaluate(village_prime)
+    page.goto(base,wait_until="domcontentloaded")
+    page.wait_for_function("window.__squad?.mode === 'title'")
+    expect(page.locator("#scrTown")).not_to_have_attribute("data-presettle","")
+    tap("#btnTownMates")
+    expect(page.locator("#scrHero")).to_be_visible()
+    expect(page.locator("#heroDetail .ux-mate-body")).to_be_visible()
+    shot("mate-detail")
+    page.locator('[data-hero-tab="deck"]').tap()
+    expect(page.locator("#heroDeck")).to_be_visible()
+    shot("mate-deck")
+    page.locator('[data-hero-tab="bond"]').tap()
+    expect(page.locator("#heroBondPanel")).to_be_visible()
+    expect(page.locator("#heroBondPanel .ux-bond-stage")).to_have_count(5)
+    shot("mate-bond")
+    tap("#heroBack")
+    expect(page.locator("#btnPlay")).to_be_visible()
+    assert not errors, errors
+    print("390x844: settled village companion detail/deck/bond and return")
+    context.close()
     browser.close()

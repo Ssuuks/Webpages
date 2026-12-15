@@ -107,3 +107,6 @@
 #scrHero .ux-hero-tabs { position:sticky;top:0;z-index:4;background:#14233bf5;padding:4px 0; }
 #scrHero #heroDeck .deck-slot { border:1px solid #b49a6977;border-radius:4px;background:#192b45; }
 #scrHero #heroList .hero-pick.sel { border-color:#edcd91; }
+/* Before settlement only the menu is available. */
+#scrTown[data-presettle] .town-shortcuts { display:flex;justify-content:center; }
+#scrTown[data-presettle] #btnTownMenu { width:120px; }
