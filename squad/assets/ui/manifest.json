@@ -588,31 +588,31 @@
       "id": "icon.menu.records",
       "path": "icons/icon-menu-records.png",
       "category": "icons",
-      "usage": "records",
+      "usage": "공통 메뉴 아이콘",
       "source": {
-        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-03/sources/menu-icons-generated-v01.png",
         "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
         "version": "v01",
         "crop": [
-          1198,
-          684,
-          74,
-          73
+          1095,
+          585,
+          328,
+          328
         ],
         "method": "manual silhouette polygon, 2x2 coverage"
       },
-      "width": 74,
-      "height": 73,
-      "aspectRatio": 1.0136986301369864,
-      "sha256": "18fc6fd6a2ab0c98096a562aeba5517386d8b7ac5b29739a4cbfbdd072800602",
+      "width": 328,
+      "height": 328,
+      "aspectRatio": 1,
+      "sha256": "c1bb684fbfac7f510303cfc473efcef58074438b0b1f6b9ca2d5bdbecb90b7ac",
       "transparent": true,
       "alpha": {
-        "transparentPixels": 752,
-        "partialPixels": 40
+        "transparentPixels": 11452,
+        "partialPixels": 268
       },
       "recommendedDisplay": [
-        35,
-        35
+        40,
+        40
       ],
       "renderMode": "icon",
       "contentSafeArea": null,
@@ -628,31 +628,31 @@
       "id": "icon.menu.roster",
       "path": "icons/icon-menu-roster.png",
       "category": "icons",
-      "usage": "roster",
+      "usage": "공통 메뉴 아이콘",
       "source": {
-        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-03/sources/menu-icons-generated-v01.png",
         "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
         "version": "v01",
         "crop": [
-          1282,
-          684,
-          74,
-          73
+          1095,
+          111,
+          328,
+          328
         ],
         "method": "manual silhouette polygon, 2x2 coverage"
       },
-      "width": 74,
-      "height": 73,
-      "aspectRatio": 1.0136986301369864,
-      "sha256": "bd43f02eb68950158647b504b4da9ca797b08338664f488ba22accdb22925ee9",
+      "width": 328,
+      "height": 328,
+      "aspectRatio": 1,
+      "sha256": "06c5becf58ea2d0bba1ebc8a72fd301005d8d93125069d667fbe5e132d18382e",
       "transparent": true,
       "alpha": {
-        "transparentPixels": 752,
-        "partialPixels": 40
+        "transparentPixels": 11452,
+        "partialPixels": 268
       },
       "recommendedDisplay": [
-        35,
-        35
+        40,
+        40
       ],
       "renderMode": "icon",
       "contentSafeArea": null,
@@ -788,31 +788,31 @@
       "id": "icon.menu.settings",
       "path": "icons/icon-menu-settings.png",
       "category": "icons",
-      "usage": "settings",
+      "usage": "공통 메뉴 아이콘",
       "source": {
-        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-03/sources/menu-icons-generated-v01.png",
         "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
         "version": "v01",
         "crop": [
-          1432,
-          73,
-          92,
-          80
+          604,
+          585,
+          328,
+          328
         ],
         "method": "manual silhouette polygon, 2x2 coverage"
       },
-      "width": 92,
-      "height": 80,
-      "aspectRatio": 1.15,
-      "sha256": "8fba30a1df9bca118d41903127793b029e47db10a8ee3fab44f212f5ad68af32",
+      "width": 328,
+      "height": 328,
+      "aspectRatio": 1,
+      "sha256": "82988a4a9ae62ce138810499f58514e8ae04b802f8e53930d99653d3edf0b57e",
       "transparent": true,
       "alpha": {
-        "transparentPixels": 936,
-        "partialPixels": 48
+        "transparentPixels": 11452,
+        "partialPixels": 268
       },
       "recommendedDisplay": [
-        44,
-        38
+        40,
+        40
       ],
       "renderMode": "icon",
       "contentSafeArea": null,
@@ -1921,18 +1921,18 @@
         "crop": [
           1204,
           866,
-          172,
+          154,
           104
         ],
         "method": "manual silhouette polygon, 2x2 coverage"
       },
-      "width": 172,
+      "width": 154,
       "height": 104,
-      "aspectRatio": 1.6538461538461537,
-      "sha256": "bd19e54dadc1da853a7d90aac1843fe307d644c2d34200a6d06e0eee2388bf86",
+      "aspectRatio": 1.4807692307692308,
+      "sha256": "7573786bc8b387aaeab58c9b307600f485232427ec56e380544398a37a1f2f18",
       "transparent": true,
       "alpha": {
-        "transparentPixels": 1700,
+        "transparentPixels": 1628,
         "partialPixels": 72
       },
       "recommendedDisplay": [
@@ -2408,6 +2408,126 @@
       "recommendedDisplay": [
         32,
         32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.menu.campfire",
+      "path": "icons/icon-menu-campfire.png",
+      "category": "icons",
+      "usage": "공통 메뉴 아이콘",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-03/sources/menu-icons-generated-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          111,
+          111,
+          328,
+          328
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 328,
+      "height": 328,
+      "aspectRatio": 1,
+      "sha256": "2dcf78368a0905dfb1f8e4e454e2e10b841a3be9a99c783be02d0fcb8710aa89",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 11452,
+        "partialPixels": 268
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.menu.map",
+      "path": "icons/icon-menu-map.png",
+      "category": "icons",
+      "usage": "공통 메뉴 아이콘",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-03/sources/menu-icons-generated-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          604,
+          111,
+          328,
+          328
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 328,
+      "height": 328,
+      "aspectRatio": 1,
+      "sha256": "6fa2e0ec7017ad6eb57ebe0a07656312f633748c4c598a3ee3b76bd10a4dc129",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 11452,
+        "partialPixels": 268
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.resource.coins",
+      "path": "icons/icon-resource-coins.png",
+      "category": "icons",
+      "usage": "공통 메뉴 아이콘",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-03/sources/menu-icons-generated-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          111,
+          585,
+          328,
+          328
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 328,
+      "height": 328,
+      "aspectRatio": 1,
+      "sha256": "8ba111727d018680f79eda7e5cc74d22963308294343542e8b1f3c250804e369",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 11452,
+        "partialPixels": 268
+      },
+      "recommendedDisplay": [
+        40,
+        40
       ],
       "renderMode": "icon",
       "contentSafeArea": null,

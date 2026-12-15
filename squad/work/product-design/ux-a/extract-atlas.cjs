@@ -43,8 +43,11 @@ add("hud.pause","hud",ell(1391,20,127,128),"전투 일시정지",[44,44],null,"i
 for(const [name,x,y] of [["attack",1236,215],["defense",1335,215],["movement",1434,215],["growth",1236,326],["aim",1335,326],["duration",1434,326]])add("icon.battle."+name,"icons",oct(x,y,85,85,12),name,[32,32],null,"icon");
 for(const [name,x] of [["attack",258],["burst",499],["flag",739],["recovery",980]])add("card.tactical."+name,"cards",[[x+14,203],[x+87,203],[x+109,189],[x+130,203],[x+204,203],[x+218,217],[x+218,453],[x+203,470],[x+126,470],[x+109,483],[x+92,470],[x+14,470],[x,454],[x,218]],"전술 카드 주제별 프레임(등급 아님)",[110,147],[15,200,192,65]);
 add("hud.info.navy","hud",oct(655,844,329,144,13),"전투 정보 패널",[164,72],[17,30,295,100]);
-for(const [name,x] of [["retry",1017],["next",1206],["home",1376]])add("button.result."+name,"buttons",oct(x,868,name==="home"?145:168,100,18),"결과 화면 행동",[84,50]);
+for(const [name,x] of [["retry",1017],["next",1206],["home",1376]])add("button.result."+name,"buttons",oct(x,868,name==="home"?145:name==="next"?150:168,100,18),"결과 화면 행동",[84,50]);
 add("panel.modal.titled","panels",[[39,841],[165,841],[195,818],[440,818],[469,841],[606,841],[626,860],[626,979],[607,998],[37,998],[17,980],[17,860]],"제목 있는 정보 프레임",[305,90],[26,70,565,100]);
+}
+if(group==="menu"){
+for(const [id,x,y] of [["icon.menu.campfire",113,113],["icon.menu.map",606,113],["icon.menu.roster",1097,113],["icon.resource.coins",113,587],["icon.menu.settings",606,587],["icon.menu.records",1097,587]])add(id,"icons",oct(x,y,324,324,67),"공통 메뉴 아이콘",[40,40],null,"icon");
 }
 if(group==="management"){
 add("button.secondary.navy","buttons",[[1243,517],[1494,517],[1521,549],[1494,582],[1243,582],[1215,549]],"보조 버튼",[154,33],[35,10,238,48]);
