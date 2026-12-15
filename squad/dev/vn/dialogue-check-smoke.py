@@ -22,8 +22,8 @@ with sync_playwright() as pw:
             panel=p.locator('.vn-panel').bounding_box()
             boxes=[actor.bounding_box() for actor in p.locator('.vn-stage .vn-actor').all()]
             # Full-size canvases overlap horizontally; keep their centers and most of each canvas visible.
-            assert all(min(w,b['x']+b['width'])-max(0,b['x'])>=.75*b['width'] and 0<=b['x']+.5*b['width']<=w and b['y']>=-1 and b['height']>0 and abs(b['y']+.68*b['height']-panel['y'])<=3 for b in boxes),boxes
-            assert p.locator('.vn-stage .vn-actor').evaluate_all("nodes=>nodes.every(n=>getComputedStyle(n).objectFit==='contain'&&getComputedStyle(n).clipPath==='inset(0px 0px 32%)'||getComputedStyle(n).objectFit==='contain'&&getComputedStyle(n).clipPath==='inset(0px 0px 32% 0px)')")
+            assert all(min(w,b['x']+b['width'])-max(0,b['x'])>=.75*b['width'] and 0<=b['x']+.5*b['width']<=w and b['y']>=-1 and b['height']>0 and b['y']<panel['y']<b['y']+b['height'] and abs(b['y']+b['height']-h)<=3 for b in boxes),boxes
+            assert p.locator('.vn-stage .vn-actor').evaluate_all("nodes=>nodes.every(n=>getComputedStyle(n).objectFit==='contain'&&getComputedStyle(n).clipPath==='none')")
             return [(b['width'],b['height']) for b in boxes]
         duo=actor_slots()
         assert len(duo)==2,duo
