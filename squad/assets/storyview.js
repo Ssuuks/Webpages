@@ -9,8 +9,7 @@ import { maxCycle } from './store.js';
 import { SCENE_ART } from './settlementart.js';
 import { worldOf } from './c1.js';
 import { mountVN } from './vn-player.js';
-import { JOIN_ART } from './join-art.js';
-import { expressionVisual, expressionPath } from './vn-expressions.js';
+import { expressionVisual, expressionPath, VN_CLEAN_ART } from './vn-expressions.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -22,7 +21,7 @@ const VN_PILOTS = {
 };
 const VN_ART = {
   ...Object.fromEntries(Object.values(SCENE_ART).map(key => [key, `./assets/town/story-${key}.webp`])),
-  mungchi: JOIN_ART.mungchi.still,
+  mungchi: VN_CLEAN_ART.mungchi,
 };
 
 // Ordinary C1 story beats share the VN screen; tapes, rewards and C2 retain
@@ -36,9 +35,9 @@ function defaultVisual(sc, lines, i) {
       actors:portrait ? [{who,slot:'center',art:who}] : [] };
   }
   if (sc.id === 'ending1' && i === 0 && background) return {cg:background};
-  if (!Object.hasOwn(JOIN_ART, who)) return {background,actors:[]};
+  if (!Object.hasOwn(VN_CLEAN_ART, who)) return {background,actors:[]};
   const before = lines[i-1]?.who, after = lines[i+1]?.who;
-  const other = [before, after].find(id=>id!==who && Object.hasOwn(JOIN_ART,id));
+  const other = [before, after].find(id=>id!==who && Object.hasOwn(VN_CLEAN_ART,id));
   // Consecutive dialogue from the actual filtered scene is the only implicit pair.
   const actors = !other ? [{who,slot:'center',art:'clean:'+who}]
     : [who,other].sort().map((id,k)=>({who:id,slot:k?'right':'left',art:'clean:'+id}));
@@ -80,9 +79,9 @@ export function createStoryView(ctx) {
     vn = mountVN(shell, {
       resolve: key => {
         if(Object.hasOwn(VN_ART,key)) return VN_ART[key];
-        if(key.startsWith('clean:')) return Object.hasOwn(JOIN_ART,key.slice(6))?JOIN_ART[key.slice(6)].still:null;
+        if(key.startsWith('clean:')) return Object.hasOwn(VN_CLEAN_ART,key.slice(6))?VN_CLEAN_ART[key.slice(6)]:null;
         const match=/^fullbody\.([a-z]+)\.vn\.(normal|happy|sad|serious|signature)$/.exec(key);
-        if(match && Object.hasOwn(JOIN_ART,match[1])) return expressionPath(match[1],match[2],JOIN_ART[match[1]].still);
+        if(match && Object.hasOwn(VN_CLEAN_ART,match[1])) return expressionPath(match[1],match[2],VN_CLEAN_ART[match[1]]);
         return null;
       },
       name: id => WHO[id]?.name ?? '',

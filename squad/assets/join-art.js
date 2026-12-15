@@ -2,15 +2,13 @@
 const dir = './art-concepts/br-character/';
 export const JOIN_ART = Object.freeze({
   mungchi: { still: dir+'mungchi/mungchi-hero-v07-transparent.png' },
-  fox: { still: dir+'moru-sol/moru-fullbody-sol-v07-transparent.png' },
+  fox: { still: dir+'moru-sol/moru-fullbody-sol-v06-transparent.png' },
   bori: { still: dir+'bori/bori-rework-fullbody-v06-transparent.png' },
   nabi: { still: dir+'nabi/nabi-fullbody-v23-transparent.png' },
   penguin: { still: dir+'penguin/penguin-fullbody-v07-transparent.png' },
   cat: { still: dir+'cat/cat-fullbody-v14-transparent.png' },
   sprite: { still: dir+'sprite/sprite-fullbody-v08-transparent.png', motion: dir+'sprite/sprite-idle-v01.webp', motionWidth:720, motionHeight:1280, durationMs:3000 },
   newt: { still: dir+'newt/newt-fullbody-v08-transparent.png', motion: dir+'newt/newt-idle-v01.webp', motionWidth:360, motionHeight:640, durationMs:2900 },
-  eutteum: { still: dir+'eutteum/eutteum-fullbody-v07-transparent.png' },
-  click: { still: dir+'click/click-fullbody-v15-transparent.png' },
   puppy: { still: dir+'puppy/puppy-fullbody-v04-transparent.png' },
 });
 

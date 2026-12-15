@@ -1,4 +1,17 @@
 // AP-VN-EXPR: only reviewed delivery bindings enter this VN-specific registry.
+export const VN_CLEAN_ART=Object.freeze({
+  "mungchi": "./art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+  "fox": "./art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+  "bori": "./art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+  "nabi": "./art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+  "penguin": "./art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+  "cat": "./art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+  "sprite": "./art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png",
+  "newt": "./art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+  "puppy": "./art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+  "eutteum": "./art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+  "click": "./art-concepts/br-character/click/click-fullbody-v15-transparent.png"
+});
 export const VN_EXPRESSIONS=Object.freeze(['normal','happy','sad','serious','signature']);
 export const VN_EXPRESSION_ART=Object.freeze({
   "fullbody.mungchi.vn.signature": "./art-concepts/br-character/mungchi/mungchi-vn-signature-v01.webp",
