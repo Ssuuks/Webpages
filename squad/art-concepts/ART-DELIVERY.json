@@ -3680,6 +3680,941 @@
       "owner": "VD",
       "status": "READY",
       "notes": "VD08 camp-plaque"
+    },
+    {
+      "demandId": "demand.fullbody.mungchi.vn.normal",
+      "assetKey": "fullbody.mungchi.vn.normal",
+      "scope": "V0",
+      "priority": "P0",
+      "required": true,
+      "kind": "fullbody",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 normal: 평상시·설명·애매한 감정·놀람/당황; 캐릭터 고유 기본 얼굴. 채택 Clean 재사용; 신규 생성 금지. 기존 제품 경로 유지. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.mungchi.vn.happy",
+      "assetKey": "fullbody.mungchi.vn.happy",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 happy: 일반 기쁨·감사·안도·친밀감. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.mungchi.vn.sad",
+      "assetKey": "fullbody.mungchi.vn.sad",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 sad: 슬픔·걱정·미안함·실망. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.mungchi.vn.serious",
+      "assetKey": "fullbody.mungchi.vn.serious",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 serious: 결의·분노·경계·긴장. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.mungchi.vn.signature",
+      "assetKey": "fullbody.mungchi.vn.signature",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 signature: 개성 미소; 명시된 인물별 트리거와 웃음 의도가 모두 확인될 때만. 자신감 넘치는 씩 웃음; 동료를 안심시키기 위해 자신감을 과시하거나 승리를 장담할 때. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.fox.vn.normal",
+      "assetKey": "fullbody.fox.vn.normal",
+      "scope": "V1",
+      "priority": "P0",
+      "required": true,
+      "kind": "fullbody",
+      "subjectId": "fox",
+      "refs": [
+        "actor:fox",
+        "source:squad/art-concepts/br-character/moru-sol/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 normal: 평상시·설명·애매한 감정·놀람/당황; 캐릭터 고유 기본 얼굴. 채택 Clean 재사용; 신규 생성 금지. 기존 제품 경로 유지. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.fox.vn.happy",
+      "assetKey": "fullbody.fox.vn.happy",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "fox",
+      "refs": [
+        "actor:fox",
+        "source:squad/art-concepts/br-character/moru-sol/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 happy: 일반 기쁨·감사·안도·친밀감. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.fox.vn.sad",
+      "assetKey": "fullbody.fox.vn.sad",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "fox",
+      "refs": [
+        "actor:fox",
+        "source:squad/art-concepts/br-character/moru-sol/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 sad: 슬픔·걱정·미안함·실망. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.fox.vn.serious",
+      "assetKey": "fullbody.fox.vn.serious",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "fox",
+      "refs": [
+        "actor:fox",
+        "source:squad/art-concepts/br-character/moru-sol/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 serious: 결의·분노·경계·긴장. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.fox.vn.signature",
+      "assetKey": "fullbody.fox.vn.signature",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "fox",
+      "refs": [
+        "actor:fox",
+        "source:squad/art-concepts/br-character/moru-sol/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 signature: 개성 미소; 명시된 인물별 트리거와 웃음 의도가 모두 확인될 때만. 호전적이고 여유로운 미소; 강적·힘겨루기를 반기거나 힘을 과시할 때. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.bori.vn.normal",
+      "assetKey": "fullbody.bori.vn.normal",
+      "scope": "V1",
+      "priority": "P0",
+      "required": true,
+      "kind": "fullbody",
+      "subjectId": "bori",
+      "refs": [
+        "actor:bori",
+        "source:squad/art-concepts/br-character/bori/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 normal: 평상시·설명·애매한 감정·놀람/당황; 캐릭터 고유 기본 얼굴. 채택 Clean 재사용; 신규 생성 금지. 기존 제품 경로 유지. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.bori.vn.happy",
+      "assetKey": "fullbody.bori.vn.happy",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "bori",
+      "refs": [
+        "actor:bori",
+        "source:squad/art-concepts/br-character/bori/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 happy: 일반 기쁨·감사·안도·친밀감. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.bori.vn.sad",
+      "assetKey": "fullbody.bori.vn.sad",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "bori",
+      "refs": [
+        "actor:bori",
+        "source:squad/art-concepts/br-character/bori/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 sad: 슬픔·걱정·미안함·실망. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.bori.vn.serious",
+      "assetKey": "fullbody.bori.vn.serious",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "bori",
+      "refs": [
+        "actor:bori",
+        "source:squad/art-concepts/br-character/bori/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 serious: 결의·분노·경계·긴장. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.bori.vn.signature",
+      "assetKey": "fullbody.bori.vn.signature",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "bori",
+      "refs": [
+        "actor:bori",
+        "source:squad/art-concepts/br-character/bori/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 signature: 개성 미소; 명시된 인물별 트리거와 웃음 의도가 모두 확인될 때만. 눈을 빛내는 연구광 미소; 새로운 연구 대상·발견에 연구자로서 흥분할 때. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.normal",
+      "assetKey": "fullbody.penguin.vn.normal",
+      "scope": "V1",
+      "priority": "P0",
+      "required": true,
+      "kind": "fullbody",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "source:squad/art-concepts/br-character/penguin/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 normal: 평상시·설명·애매한 감정·놀람/당황; 캐릭터 고유 기본 얼굴. 채택 Clean 재사용; 신규 생성 금지. 기존 제품 경로 유지. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.happy",
+      "assetKey": "fullbody.penguin.vn.happy",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "source:squad/art-concepts/br-character/penguin/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 happy: 일반 기쁨·감사·안도·친밀감. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.sad",
+      "assetKey": "fullbody.penguin.vn.sad",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "source:squad/art-concepts/br-character/penguin/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 sad: 슬픔·걱정·미안함·실망. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.serious",
+      "assetKey": "fullbody.penguin.vn.serious",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "source:squad/art-concepts/br-character/penguin/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 serious: 결의·분노·경계·긴장. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.signature",
+      "assetKey": "fullbody.penguin.vn.signature",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "source:squad/art-concepts/br-character/penguin/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 signature: 개성 미소; 명시된 인물별 트리거와 웃음 의도가 모두 확인될 때만. 눈을 반짝이는 장난스러운 미소; 재미있는 일을 능동적으로 제안하거나 장난을 칠 때. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.normal",
+      "assetKey": "fullbody.nabi.vn.normal",
+      "scope": "V1",
+      "priority": "P0",
+      "required": true,
+      "kind": "fullbody",
+      "subjectId": "nabi",
+      "refs": [
+        "actor:nabi",
+        "source:squad/art-concepts/br-character/nabi/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 normal: 평상시·설명·애매한 감정·놀람/당황; 캐릭터 고유 기본 얼굴. 채택 Clean 재사용; 신규 생성 금지. 기존 제품 경로 유지. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.happy",
+      "assetKey": "fullbody.nabi.vn.happy",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "nabi",
+      "refs": [
+        "actor:nabi",
+        "source:squad/art-concepts/br-character/nabi/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 happy: 일반 기쁨·감사·안도·친밀감. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.sad",
+      "assetKey": "fullbody.nabi.vn.sad",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "nabi",
+      "refs": [
+        "actor:nabi",
+        "source:squad/art-concepts/br-character/nabi/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 sad: 슬픔·걱정·미안함·실망. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.serious",
+      "assetKey": "fullbody.nabi.vn.serious",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "nabi",
+      "refs": [
+        "actor:nabi",
+        "source:squad/art-concepts/br-character/nabi/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 serious: 결의·분노·경계·긴장. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.signature",
+      "assetKey": "fullbody.nabi.vn.signature",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "nabi",
+      "refs": [
+        "actor:nabi",
+        "source:squad/art-concepts/br-character/nabi/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 signature: 개성 미소; 명시된 인물별 트리거와 웃음 의도가 모두 확인될 때만. 입꼬리만 살짝 올린 미소; 은근한 만족을 드러내며 능청스럽게 상대를 놀릴 때. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.normal",
+      "assetKey": "fullbody.cat.vn.normal",
+      "scope": "V1",
+      "priority": "P0",
+      "required": true,
+      "kind": "fullbody",
+      "subjectId": "cat",
+      "refs": [
+        "actor:cat",
+        "source:squad/art-concepts/br-character/cat/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 normal: 평상시·설명·애매한 감정·놀람/당황; 캐릭터 고유 기본 얼굴. 채택 Clean 재사용; 신규 생성 금지. 기존 제품 경로 유지. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.happy",
+      "assetKey": "fullbody.cat.vn.happy",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "cat",
+      "refs": [
+        "actor:cat",
+        "source:squad/art-concepts/br-character/cat/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 happy: 일반 기쁨·감사·안도·친밀감. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.sad",
+      "assetKey": "fullbody.cat.vn.sad",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "cat",
+      "refs": [
+        "actor:cat",
+        "source:squad/art-concepts/br-character/cat/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 sad: 슬픔·걱정·미안함·실망. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.serious",
+      "assetKey": "fullbody.cat.vn.serious",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "cat",
+      "refs": [
+        "actor:cat",
+        "source:squad/art-concepts/br-character/cat/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 serious: 결의·분노·경계·긴장. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.signature",
+      "assetKey": "fullbody.cat.vn.signature",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "cat",
+      "refs": [
+        "actor:cat",
+        "source:squad/art-concepts/br-character/cat/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 signature: 개성 미소; 명시된 인물별 트리거와 웃음 의도가 모두 확인될 때만. 지적이고 자신만만한 미소; 자신의 계획·예측이 적중해 자부심을 드러낼 때. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.normal",
+      "assetKey": "fullbody.sprite.vn.normal",
+      "scope": "V1",
+      "priority": "P0",
+      "required": true,
+      "kind": "fullbody",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "source:squad/art-concepts/br-character/sprite/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 normal: 평상시·설명·애매한 감정·놀람/당황; 캐릭터 고유 기본 얼굴. 채택 Clean 재사용; 신규 생성 금지. 기존 제품 경로 유지. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.happy",
+      "assetKey": "fullbody.sprite.vn.happy",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "source:squad/art-concepts/br-character/sprite/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 happy: 일반 기쁨·감사·안도·친밀감. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.sad",
+      "assetKey": "fullbody.sprite.vn.sad",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "source:squad/art-concepts/br-character/sprite/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 sad: 슬픔·걱정·미안함·실망. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.serious",
+      "assetKey": "fullbody.sprite.vn.serious",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "source:squad/art-concepts/br-character/sprite/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 serious: 결의·분노·경계·긴장. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.signature",
+      "assetKey": "fullbody.sprite.vn.signature",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "source:squad/art-concepts/br-character/sprite/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 signature: 개성 미소; 명시된 인물별 트리거와 웃음 의도가 모두 확인될 때만. 짓궂은 개구쟁이 미소; 장난을 계획하거나 상대를 골탕 먹일 때. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.normal",
+      "assetKey": "fullbody.newt.vn.normal",
+      "scope": "V1",
+      "priority": "P0",
+      "required": true,
+      "kind": "fullbody",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "source:squad/art-concepts/br-character/newt/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 normal: 평상시·설명·애매한 감정·놀람/당황; 캐릭터 고유 기본 얼굴. 채택 Clean 재사용; 신규 생성 금지. 기존 제품 경로 유지. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.happy",
+      "assetKey": "fullbody.newt.vn.happy",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "source:squad/art-concepts/br-character/newt/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 happy: 일반 기쁨·감사·안도·친밀감. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.sad",
+      "assetKey": "fullbody.newt.vn.sad",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "source:squad/art-concepts/br-character/newt/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 sad: 슬픔·걱정·미안함·실망. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.serious",
+      "assetKey": "fullbody.newt.vn.serious",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "source:squad/art-concepts/br-character/newt/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 serious: 결의·분노·경계·긴장. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.signature",
+      "assetKey": "fullbody.newt.vn.signature",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "source:squad/art-concepts/br-character/newt/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 signature: 개성 미소; 명시된 인물별 트리거와 웃음 의도가 모두 확인될 때만. 호탕하고 자신감 있는 웃음; 기술·경험을 자랑하거나 장인으로서 자신할 때. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.normal",
+      "assetKey": "fullbody.puppy.vn.normal",
+      "scope": "V1",
+      "priority": "P0",
+      "required": true,
+      "kind": "fullbody",
+      "subjectId": "puppy",
+      "refs": [
+        "actor:puppy",
+        "source:squad/art-concepts/br-character/puppy/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 normal: 평상시·설명·애매한 감정·놀람/당황; 캐릭터 고유 기본 얼굴. 채택 Clean 재사용; 신규 생성 금지. 기존 제품 경로 유지. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.happy",
+      "assetKey": "fullbody.puppy.vn.happy",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "puppy",
+      "refs": [
+        "actor:puppy",
+        "source:squad/art-concepts/br-character/puppy/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 happy: 일반 기쁨·감사·안도·친밀감. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.sad",
+      "assetKey": "fullbody.puppy.vn.sad",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "puppy",
+      "refs": [
+        "actor:puppy",
+        "source:squad/art-concepts/br-character/puppy/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 sad: 슬픔·걱정·미안함·실망. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.serious",
+      "assetKey": "fullbody.puppy.vn.serious",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "puppy",
+      "refs": [
+        "actor:puppy",
+        "source:squad/art-concepts/br-character/puppy/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 serious: 결의·분노·경계·긴장. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.signature",
+      "assetKey": "fullbody.puppy.vn.signature",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "puppy",
+      "refs": [
+        "actor:puppy",
+        "source:squad/art-concepts/br-character/puppy/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 signature: 개성 미소; 명시된 인물별 트리거와 웃음 의도가 모두 확인될 때만. 섬뜩하고 해맑은 얀데레 미소; 이익·집착·독점욕을 웃음으로 드러낼 때. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.normal",
+      "assetKey": "fullbody.eutteum.vn.normal",
+      "scope": "V3",
+      "priority": "P0",
+      "required": true,
+      "kind": "fullbody",
+      "subjectId": "eutteum",
+      "refs": [
+        "actor:eutteum",
+        "source:squad/art-concepts/br-character/eutteum/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 normal: 평상시·설명·애매한 감정·놀람/당황; 캐릭터 고유 기본 얼굴. 채택 Clean 재사용; 신규 생성 금지. 기존 제품 경로 유지. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.happy",
+      "assetKey": "fullbody.eutteum.vn.happy",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "eutteum",
+      "refs": [
+        "actor:eutteum",
+        "source:squad/art-concepts/br-character/eutteum/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 happy: 일반 기쁨·감사·안도·친밀감. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.sad",
+      "assetKey": "fullbody.eutteum.vn.sad",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "eutteum",
+      "refs": [
+        "actor:eutteum",
+        "source:squad/art-concepts/br-character/eutteum/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 sad: 슬픔·걱정·미안함·실망. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.serious",
+      "assetKey": "fullbody.eutteum.vn.serious",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "eutteum",
+      "refs": [
+        "actor:eutteum",
+        "source:squad/art-concepts/br-character/eutteum/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 serious: 결의·분노·경계·긴장. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.signature",
+      "assetKey": "fullbody.eutteum.vn.signature",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "eutteum",
+      "refs": [
+        "actor:eutteum",
+        "source:squad/art-concepts/br-character/eutteum/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 signature: 개성 미소; 명시된 인물별 트리거와 웃음 의도가 모두 확인될 때만. 송곳니를 드러낸 오만한 미소; 천재성을 과시하거나 상대를 깔볼 때. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.click.vn.normal",
+      "assetKey": "fullbody.click.vn.normal",
+      "scope": "V3",
+      "priority": "P0",
+      "required": true,
+      "kind": "fullbody",
+      "subjectId": "click",
+      "refs": [
+        "actor:click",
+        "source:squad/art-concepts/br-character/click/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 normal: 평상시·설명·애매한 감정·놀람/당황; 캐릭터 고유 기본 얼굴. 채택 Clean 재사용; 신규 생성 금지. 기존 제품 경로 유지. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.click.vn.happy",
+      "assetKey": "fullbody.click.vn.happy",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "click",
+      "refs": [
+        "actor:click",
+        "source:squad/art-concepts/br-character/click/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 happy: 일반 기쁨·감사·안도·친밀감. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.click.vn.sad",
+      "assetKey": "fullbody.click.vn.sad",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "click",
+      "refs": [
+        "actor:click",
+        "source:squad/art-concepts/br-character/click/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 sad: 슬픔·걱정·미안함·실망. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.click.vn.serious",
+      "assetKey": "fullbody.click.vn.serious",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "click",
+      "refs": [
+        "actor:click",
+        "source:squad/art-concepts/br-character/click/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 serious: 결의·분노·경계·긴장. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
+    },
+    {
+      "demandId": "demand.fullbody.click.vn.signature",
+      "assetKey": "fullbody.click.vn.signature",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "click",
+      "refs": [
+        "actor:click",
+        "source:squad/art-concepts/br-character/click/manifest.json",
+        "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 기본복 전신 signature: 개성 미소; 명시된 인물별 트리거와 웃음 의도가 모두 확인될 때만. 능글맞은 윙크와 미소; 상대를 놀리거나 능청스럽게 친근한 추파를 던질 때. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     }
   ],
   "assets": [
