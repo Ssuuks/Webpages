@@ -7,6 +7,7 @@ import {resolvePoseArt,VN_STILLS} from '../assets/vn-pose.js';
 import {WHO} from '../assets/story.js';
 import {compileCatalog} from '../assets/catalog/compile.js';
 import {narrativeContracts} from '../assets/catalog/narrative-data.js';
+import {walletSchemas,walletDefinitions} from '../assets/catalog/wallet-data.js';
 import {rosterSchemas,rosterDefinitions} from '../assets/catalog/roster-data.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>readFileSync(resolve(root,p),'utf8');
@@ -75,7 +76,7 @@ export function buildProduct(){
   }
  });
  // Run the same schema, typed conditions and references as the game.
- compileCatalog({schemaVersion:1,rulesVersion:1,profile:'product',definitions:[...rosterDefinitions(),...defs]}, {schemas:{...rosterSchemas,...narrativeContracts.schemas},variables:narrativeContracts.variables});
+ compileCatalog({schemaVersion:1,rulesVersion:1,profile:'product',definitions:[...walletDefinitions(),...rosterDefinitions(),...defs]}, {schemas:{...walletSchemas,...rosterSchemas,...narrativeContracts.schemas},variables:narrativeContracts.variables});
  return render(defs);
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
