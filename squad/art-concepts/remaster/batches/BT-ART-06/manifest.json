@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "batch": "BT-ART-06",
+  "category": "battle-defense-facilities",
+  "baseMain": "c5f5f772ec99f2c5ca00a13e3be0149fc172f4b0",
+  "sourceCatalog": "squad/assets/catalog/battle-facilities.js",
+  "catalogSourceSha": "8d210a2072c40747f2eeec6584a39dbcf5362626",
+  "status": "CANDIDATE_NOT_READY",
+  "uniqueAssetCount": 8,
+  "runtimeReady": false,
+  "productApplied": false,
+  "designBasis": "Existing catalog defines eight facility IDs and functions but no battle sprite source or display-cell/anchor contract. This batch supplies first-pass visual candidates only; 32x32 logical / 64x64 HD2 cell is provisional for review.",
+  "stageCoverage": "One intact pose per facility. Current catalog does not define visual growth or damage-stage sprites; none were invented.",
+  "assets": [
+    {
+      "catalogId": "bfacility:barricade",
+      "key": "barricade",
+      "label": "목책",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        32,
+        32
+      ],
+      "hd2Cell": [
+        64,
+        64
+      ],
+      "imageSize": [
+        64,
+        64
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "intact",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "anchor": {
+            "x": 32,
+            "y": 62
+          }
+        }
+      ],
+      "anchorType": "bottom-center",
+      "sourceGeneratedAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-06/sources/facilities-atlas-generated-v01.png",
+        "sha256": "2d317905c8a2656bca6cede7a2d80e3ce7a789463ab563439c9bbab978716aef",
+        "bytes": 1177002,
+        "grid": {
+          "columns": 4,
+          "rows": 2,
+          "cellIndex": 0,
+          "order": [
+            "barricade",
+            "tower",
+            "lamp",
+            "bell",
+            "magazine",
+            "infirmary",
+            "mg_tower",
+            "mortar"
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-06/facilities/barricade-hd2.png",
+        "pixelSource": "generated facility board segmented by transparent alpha bounds; proportionally downscaled, 64-color quantized; candidate only",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "3b1e4191dfd9c75c17e386ab16c76ebcbc0a0eaa26ed11c19e0a186003c2a671",
+      "bytes": 4355
+    },
+    {
+      "catalogId": "bfacility:tower",
+      "key": "tower",
+      "label": "감시탑",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        32,
+        32
+      ],
+      "hd2Cell": [
+        64,
+        64
+      ],
+      "imageSize": [
+        64,
+        64
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "intact",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "anchor": {
+            "x": 32,
+            "y": 62
+          }
+        }
+      ],
+      "anchorType": "bottom-center",
+      "sourceGeneratedAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-06/sources/facilities-atlas-generated-v01.png",
+        "sha256": "2d317905c8a2656bca6cede7a2d80e3ce7a789463ab563439c9bbab978716aef",
+        "bytes": 1177002,
+        "grid": {
+          "columns": 4,
+          "rows": 2,
+          "cellIndex": 1,
+          "order": [
+            "barricade",
+            "tower",
+            "lamp",
+            "bell",
+            "magazine",
+            "infirmary",
+            "mg_tower",
+            "mortar"
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-06/facilities/tower-hd2.png",
+        "pixelSource": "generated facility board segmented by transparent alpha bounds; proportionally downscaled, 64-color quantized; candidate only",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "b927ba953bb593ae7de841355e91ddea1d1a9122c6bbaf4413b2389b1ef1b305",
+      "bytes": 4387
+    },
+    {
+      "catalogId": "bfacility:lamp",
+      "key": "lamp",
+      "label": "조명등",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        32,
+        32
+      ],
+      "hd2Cell": [
+        64,
+        64
+      ],
+      "imageSize": [
+        64,
+        64
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "intact",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "anchor": {
+            "x": 32,
+            "y": 62
+          }
+        }
+      ],
+      "anchorType": "bottom-center",
+      "sourceGeneratedAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-06/sources/facilities-atlas-generated-v01.png",
+        "sha256": "2d317905c8a2656bca6cede7a2d80e3ce7a789463ab563439c9bbab978716aef",
+        "bytes": 1177002,
+        "grid": {
+          "columns": 4,
+          "rows": 2,
+          "cellIndex": 2,
+          "order": [
+            "barricade",
+            "tower",
+            "lamp",
+            "bell",
+            "magazine",
+            "infirmary",
+            "mg_tower",
+            "mortar"
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-06/facilities/lamp-hd2.png",
+        "pixelSource": "generated facility board segmented by transparent alpha bounds; proportionally downscaled, 64-color quantized; candidate only",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "284672025378bab7df0c5b9e83e956a65a8e6c39abadb6193e90a2692d220d21",
+      "bytes": 3985
+    },
+    {
+      "catalogId": "bfacility:bell",
+      "key": "bell",
+      "label": "종탑",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        32,
+        32
+      ],
+      "hd2Cell": [
+        64,
+        64
+      ],
+      "imageSize": [
+        64,
+        64
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "intact",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "anchor": {
+            "x": 32,
+            "y": 62
+          }
+        }
+      ],
+      "anchorType": "bottom-center",
+      "sourceGeneratedAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-06/sources/facilities-atlas-generated-v01.png",
+        "sha256": "2d317905c8a2656bca6cede7a2d80e3ce7a789463ab563439c9bbab978716aef",
+        "bytes": 1177002,
+        "grid": {
+          "columns": 4,
+          "rows": 2,
+          "cellIndex": 3,
+          "order": [
+            "barricade",
+            "tower",
+            "lamp",
+            "bell",
+            "magazine",
+            "infirmary",
+            "mg_tower",
+            "mortar"
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-06/facilities/bell-hd2.png",
+        "pixelSource": "generated facility board segmented by transparent alpha bounds; proportionally downscaled, 64-color quantized; candidate only",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "2b64eb7c281c75b7ebade7cb0fec72d85db3f790ab3605c649dbc4cf42efc254",
+      "bytes": 4448
+    },
+    {
+      "catalogId": "bfacility:magazine",
+      "key": "magazine",
+      "label": "탄약고",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        32,
+        32
+      ],
+      "hd2Cell": [
+        64,
+        64
+      ],
+      "imageSize": [
+        64,
+        64
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "intact",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "anchor": {
+            "x": 32,
+            "y": 62
+          }
+        }
+      ],
+      "anchorType": "bottom-center",
+      "sourceGeneratedAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-06/sources/facilities-atlas-generated-v01.png",
+        "sha256": "2d317905c8a2656bca6cede7a2d80e3ce7a789463ab563439c9bbab978716aef",
+        "bytes": 1177002,
+        "grid": {
+          "columns": 4,
+          "rows": 2,
+          "cellIndex": 4,
+          "order": [
+            "barricade",
+            "tower",
+            "lamp",
+            "bell",
+            "magazine",
+            "infirmary",
+            "mg_tower",
+            "mortar"
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-06/facilities/magazine-hd2.png",
+        "pixelSource": "generated facility board segmented by transparent alpha bounds; proportionally downscaled, 64-color quantized; candidate only",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "4d4955a5e3587b90710e701a691e63845480237b41cea07da757a168c10e94ae",
+      "bytes": 4824
+    },
+    {
+      "catalogId": "bfacility:infirmary",
+      "key": "infirmary",
+      "label": "의무실",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        32,
+        32
+      ],
+      "hd2Cell": [
+        64,
+        64
+      ],
+      "imageSize": [
+        64,
+        64
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "intact",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "anchor": {
+            "x": 32,
+            "y": 62
+          }
+        }
+      ],
+      "anchorType": "bottom-center",
+      "sourceGeneratedAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-06/sources/facilities-atlas-generated-v01.png",
+        "sha256": "2d317905c8a2656bca6cede7a2d80e3ce7a789463ab563439c9bbab978716aef",
+        "bytes": 1177002,
+        "grid": {
+          "columns": 4,
+          "rows": 2,
+          "cellIndex": 5,
+          "order": [
+            "barricade",
+            "tower",
+            "lamp",
+            "bell",
+            "magazine",
+            "infirmary",
+            "mg_tower",
+            "mortar"
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-06/facilities/infirmary-hd2.png",
+        "pixelSource": "generated facility board segmented by transparent alpha bounds; proportionally downscaled, 64-color quantized; candidate only",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "b5b289caf34c74443bdabaa34ecf4846158c3978875f446be94274c1a2e4ecfb",
+      "bytes": 5386
+    },
+    {
+      "catalogId": "bfacility:mg_tower",
+      "key": "mg_tower",
+      "label": "기관총탑",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        32,
+        32
+      ],
+      "hd2Cell": [
+        64,
+        64
+      ],
+      "imageSize": [
+        64,
+        64
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "intact",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "anchor": {
+            "x": 32,
+            "y": 62
+          }
+        }
+      ],
+      "anchorType": "bottom-center",
+      "sourceGeneratedAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-06/sources/facilities-atlas-generated-v01.png",
+        "sha256": "2d317905c8a2656bca6cede7a2d80e3ce7a789463ab563439c9bbab978716aef",
+        "bytes": 1177002,
+        "grid": {
+          "columns": 4,
+          "rows": 2,
+          "cellIndex": 6,
+          "order": [
+            "barricade",
+            "tower",
+            "lamp",
+            "bell",
+            "magazine",
+            "infirmary",
+            "mg_tower",
+            "mortar"
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-06/facilities/mg_tower-hd2.png",
+        "pixelSource": "generated facility board segmented by transparent alpha bounds; proportionally downscaled, 64-color quantized; candidate only",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "6fc00061f826fda2d02b4ca9044b4b89294ed05ae99637e1f59a57dfa237949a",
+      "bytes": 5908
+    },
+    {
+      "catalogId": "bfacility:mortar",
+      "key": "mortar",
+      "label": "박격포",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        32,
+        32
+      ],
+      "hd2Cell": [
+        64,
+        64
+      ],
+      "imageSize": [
+        64,
+        64
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "intact",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "anchor": {
+            "x": 32,
+            "y": 62
+          }
+        }
+      ],
+      "anchorType": "bottom-center",
+      "sourceGeneratedAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-06/sources/facilities-atlas-generated-v01.png",
+        "sha256": "2d317905c8a2656bca6cede7a2d80e3ce7a789463ab563439c9bbab978716aef",
+        "bytes": 1177002,
+        "grid": {
+          "columns": 4,
+          "rows": 2,
+          "cellIndex": 7,
+          "order": [
+            "barricade",
+            "tower",
+            "lamp",
+            "bell",
+            "magazine",
+            "infirmary",
+            "mg_tower",
+            "mortar"
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-06/facilities/mortar-hd2.png",
+        "pixelSource": "generated facility board segmented by transparent alpha bounds; proportionally downscaled, 64-color quantized; candidate only",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "93f4380a43af3382d9f1939b102ca930ea6ea56e2767d02f01a123f46f0d8ec2",
+      "bytes": 5776
+    }
+  ],
+  "atlas": {
+    "file": "squad/art-concepts/remaster/batches/BT-ART-06/facilities-hd2-atlas.png",
+    "imageSize": [
+      256,
+      128
+    ],
+    "cell": [
+      64,
+      64
+    ],
+    "order": [
+      "barricade",
+      "tower",
+      "lamp",
+      "bell",
+      "magazine",
+      "infirmary",
+      "mg_tower",
+      "mortar"
+    ],
+    "sha256": "c5d3706debad2eec7816f1f4dcafe66777bd23cdf19ed37c441639e0f711a778",
+    "bytes": 38408
+  },
+  "styleReference": {
+    "path": "squad/art-concepts/remaster/batches/BT-ART-05/sources/battle-p01-obstacles-v01.png",
+    "libraryFileId": "libfile_45318a5f55a081919bc4ff2487282192",
+    "sha256": "d3aca5ba44217ba7a61f01936e41cde201b1d66df0c41ca21b14a55553106dc",
+    "use": "recent user-liked battle obstacle sprite style; visual reference only"
+  },
+  "notes": [
+    "Catalog functions and IDs are preserved; no facility behavior, durability, placement, collision, attack or growth values changed.",
+    "All sprites are candidate only pending product display-size and render-anchor confirmation."
+  ]
+}

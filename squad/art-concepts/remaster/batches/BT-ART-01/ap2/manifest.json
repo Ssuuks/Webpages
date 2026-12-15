@@ -1,0 +1,836 @@
+{
+  "id": "BT-ART-01",
+  "date": "2026-12-15",
+  "sourceMain": "c5f5f772ec99f2c5ca00a13e3be0149fc172f4b0",
+  "sourceFiles": {
+    "squad/assets/pix/art.js": "2b8a1a48c2910c38ee617721ed20a7e5ae990aba",
+    "squad/assets/catalog/battle-allies.js": "ad64cfc3463e8795273560ea5bcb0ec2fbfba5b8"
+  },
+  "status": "CANDIDATE_NOT_READY",
+  "runtimeAdoption": false,
+  "units": [
+    {
+      "id": "bsquad:main",
+      "name": "01-soldier",
+      "lib": "libfile_1dc92a35c1388191bd8187f490decd60",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/01-soldier-hd2.png",
+      "cell": [
+        28,
+        28
+      ],
+      "size": [
+        168,
+        28
+      ],
+      "rects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            28
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            28
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            28
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            28
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle-0",
+          "rect": [
+            112,
+            0,
+            28,
+            28
+          ]
+        },
+        {
+          "index": 5,
+          "name": "idle-1",
+          "rect": [
+            140,
+            0,
+            28,
+            28
+          ]
+        }
+      ],
+      "sha256": "a0f106a91d3ad8dcfa600eb5fe547835e2a86a87050f68a5c5f4e4e7abec27d5",
+      "bytes": 1339,
+      "sourceReference": {
+        "kind": "Library adopted AP2 source",
+        "libraryFileId": "libfile_1dc92a35c1388191bd8187f490decd60",
+        "fileName": "날개별 장비를 멘 코발트 보병.png",
+        "acceptedVersion": "AP2-adopted; exact old version label not recorded in local export",
+        "sha256": "3d146b9c635637c690f52a40e23a43e89a4d544a2b824459e63cb386b380f0f8",
+        "bytes": 1660942
+      },
+      "anchor": {
+        "x": 14,
+        "y": 28,
+        "description": "center bottom; provisional aligned to existing low-resolution sprite foot/ground origin"
+      },
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false,
+      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged."
+    },
+    {
+      "id": "bsquad:main",
+      "role": "tier-10-officer",
+      "name": "10-officer",
+      "lib": "libfile_fef001881e48819196e976b1927b5129",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/10-officer-hd2.png",
+      "cell": [
+        36,
+        36
+      ],
+      "size": [
+        216,
+        36
+      ],
+      "rects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            36,
+            36
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            36,
+            0,
+            36,
+            36
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            72,
+            0,
+            36,
+            36
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            108,
+            0,
+            36,
+            36
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle-0",
+          "rect": [
+            144,
+            0,
+            36,
+            36
+          ]
+        },
+        {
+          "index": 5,
+          "name": "idle-1",
+          "rect": [
+            180,
+            0,
+            36,
+            36
+          ]
+        }
+      ],
+      "sha256": "ef16be80546f2e45c3f4f392f476f23ec61345e028b12c6a3e9f2e8a6379fe23",
+      "bytes": 2061,
+      "sourceReference": {
+        "kind": "Library adopted AP2 source",
+        "libraryFileId": "libfile_fef001881e48819196e976b1927b5129",
+        "fileName": "붉은 장교와 황금 날개별.png",
+        "acceptedVersion": "AP2-adopted; exact old version label not recorded in local export",
+        "sha256": "8175c90096d905e372f9e678b28791249540bce5a45bf1a273a94836132a1595",
+        "bytes": 1607245
+      },
+      "anchor": {
+        "x": 18,
+        "y": 36,
+        "description": "center bottom; provisional aligned to existing low-resolution sprite foot/ground origin"
+      },
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false,
+      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged."
+    },
+    {
+      "id": "bsquad:main",
+      "role": "tier-100-mechanized",
+      "name": "100-mechanized",
+      "lib": "libfile_f281c75a1da88191bcbb92dc1d30630a",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/100-mechanized-hd2.png",
+      "cell": [
+        44,
+        44
+      ],
+      "size": [
+        264,
+        44
+      ],
+      "rects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            44,
+            44
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            44,
+            0,
+            44,
+            44
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            88,
+            0,
+            44,
+            44
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            132,
+            0,
+            44,
+            44
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle-0",
+          "rect": [
+            176,
+            0,
+            44,
+            44
+          ]
+        },
+        {
+          "index": 5,
+          "name": "idle-1",
+          "rect": [
+            220,
+            0,
+            44,
+            44
+          ]
+        }
+      ],
+      "sha256": "51585f82bc3dfcb0d67747a020d8145c894f08be6e1bb0d67d4741fdc87d8268",
+      "bytes": 2938,
+      "sourceReference": {
+        "kind": "Library adopted AP2 source",
+        "libraryFileId": "libfile_f281c75a1da88191bcbb92dc1d30630a",
+        "fileName": "황금 날개별의 올리브 6륜 장갑차.png",
+        "acceptedVersion": "AP2-adopted; exact old version label not recorded in local export",
+        "sha256": "82873e416d232d487cc6da64228d2e840d08aac82ed7a34e885c3b234d21767b",
+        "bytes": 1599745
+      },
+      "anchor": {
+        "x": 22,
+        "y": 44,
+        "description": "center bottom; provisional aligned to existing low-resolution sprite foot/ground origin"
+      },
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false,
+      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged."
+    },
+    {
+      "id": "bsquad:main",
+      "role": "tier-1000-tank",
+      "name": "1000-tank",
+      "lib": "libfile_3a32f7d52ce08191882201a6868f1fa2",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/1000-tank-hd2.png",
+      "cell": [
+        60,
+        44
+      ],
+      "size": [
+        360,
+        44
+      ],
+      "rects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            60,
+            44
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            60,
+            0,
+            60,
+            44
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            120,
+            0,
+            60,
+            44
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            180,
+            0,
+            60,
+            44
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle-0",
+          "rect": [
+            240,
+            0,
+            60,
+            44
+          ]
+        },
+        {
+          "index": 5,
+          "name": "idle-1",
+          "rect": [
+            300,
+            0,
+            60,
+            44
+          ]
+        }
+      ],
+      "sha256": "8887fe81ff1402f276e0ba4ca6c58281ee1cfbf28ac479bd7658ae4d5deeef37",
+      "bytes": 4481,
+      "sourceReference": {
+        "kind": "Library adopted AP2 source",
+        "libraryFileId": "libfile_3a32f7d52ce08191882201a6868f1fa2",
+        "fileName": "황금 날개별의 남색 치비 전차.png",
+        "acceptedVersion": "AP2-adopted; exact old version label not recorded in local export",
+        "sha256": "1ae1973915fc174bf0ce80f80480ba53c7228078ed5ba5699439519697c6dfbe",
+        "bytes": 1717540
+      },
+      "anchor": {
+        "x": 30,
+        "y": 44,
+        "description": "center bottom; provisional aligned to existing low-resolution sprite foot/ground origin"
+      },
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false,
+      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged."
+    },
+    {
+      "id": "bspecial:medic",
+      "name": "medic",
+      "lib": "libfile_af1bc627d9188191b48f889d650cec03",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/medic-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "size": [
+        168,
+        30
+      ],
+      "rects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle-0",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "idle-1",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "sha256": "1ba729306bfebbc39f980f376581f9a1ba058daa4b314bf9945765998978fb6c",
+      "bytes": 1532,
+      "sourceReference": {
+        "kind": "Library adopted AP2 source",
+        "libraryFileId": "libfile_af1bc627d9188191b48f889d650cec03",
+        "fileName": "분홍 십자의 파란 의무병.png",
+        "acceptedVersion": "AP2-adopted; exact old version label not recorded in local export",
+        "sha256": "1c1df47664e88335197d0b103722dc0fb136c4c6f3afff0693e14f390062cd6b",
+        "bytes": 1807798
+      },
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center bottom; provisional aligned to existing low-resolution sprite foot/ground origin"
+      },
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false,
+      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged."
+    },
+    {
+      "id": "bspecial:sniper",
+      "name": "sniper-v02",
+      "lib": "libfile_5d4155dbe8f08191ab99beb5a9439904",
+      "version": "V02",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/sniper-v02-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "size": [
+        168,
+        30
+      ],
+      "rects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle-0",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "idle-1",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "sha256": "7613ec9c9bccfa3305b017d170edd7bd62672fdabdf289a635ca6c77e2ebdaf7",
+      "bytes": 1620,
+      "sourceReference": {
+        "kind": "Library adopted AP2 source",
+        "libraryFileId": "libfile_5d4155dbe8f08191ab99beb5a9439904",
+        "fileName": "올리브 길리 슈트 저격수.png",
+        "acceptedVersion": "V02",
+        "sha256": "fe9af6b9d069b36b17e30fb9a9c7bb9c6bd09fc58b4d5e97f775e5e1d78a6216",
+        "bytes": 1925809
+      },
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center bottom; provisional aligned to existing low-resolution sprite foot/ground origin"
+      },
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false,
+      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged."
+    },
+    {
+      "id": "bspecial:rocket",
+      "name": "rocket-v06",
+      "lib": "libfile_5454355fa0488191b6fadcb05fe3154f",
+      "version": "V06",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/rocket-v06-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "size": [
+        224,
+        30
+      ],
+      "rects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle-0",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "idle-1",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 6,
+          "name": "attack-crouch",
+          "rect": [
+            168,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 7,
+          "name": "attack-fire",
+          "rect": [
+            196,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "sha256": "8d97a3b3bae0a409dc5ea2651fc8d4652bccfb9b6a0f67d51d7723e04bcddb95",
+      "bytes": 8934,
+      "sourceReference": {
+        "kind": "Library adopted AP2 source",
+        "libraryFileId": "libfile_5454355fa0488191b6fadcb05fe3154f",
+        "fileName": "ap2-representative-v06.png",
+        "acceptedVersion": "V06",
+        "sha256": "03a4523539299e470159aadc453b7095aecd89f8032dfdda0b080c00b9bd37e9",
+        "bytes": 1742029
+      },
+      "generatedSource": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/sources/rocket-v06-source-atlas.png",
+        "sha256": "5b5f8c8daf2573691c50b614b9197b83bacda71fbd9f228f855beee99bc59276",
+        "bytes": 2014515,
+        "layout": "2 columns x 4 rows; 0-3 walk, 4-5 idle, 6-7 attack posture"
+      },
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center bottom; provisional aligned to existing low-resolution sprite foot/ground origin"
+      },
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false,
+      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged."
+    },
+    {
+      "id": "bspecial:flame",
+      "name": "flame",
+      "lib": "libfile_42c910fca3248191a08b9687665875c2",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/flame-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "size": [
+        224,
+        30
+      ],
+      "rects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle-0",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "idle-1",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 6,
+          "name": "attack-windup",
+          "rect": [
+            168,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 7,
+          "name": "attack-throw",
+          "rect": [
+            196,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "sha256": "1773d2f44d67e96d9a1808c2012e4121df1ec316196d03c6dd2ca85d4ed47171",
+      "bytes": 7792,
+      "sourceReference": {
+        "kind": "Library adopted AP2 source",
+        "libraryFileId": "libfile_42c910fca3248191a08b9687665875c2",
+        "fileName": "초록 불꽃병을 든 황무지 병사.png",
+        "acceptedVersion": "AP2-adopted; exact old version label not recorded in local export",
+        "sha256": "46705a7eabc65593e50f41a6e1a0602f7136e4cbc465fed1a1d9f7213c1cc5f7",
+        "bytes": 1865424
+      },
+      "generatedSource": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/sources/flame-source-atlas.png",
+        "sha256": "82e7b83ba64e049b76de8099e5b1b3c4eaeb06e578d6df6956e9c847a1d97164",
+        "bytes": 1177512,
+        "layout": "2 columns x 4 rows; 0-3 walk, 4-5 idle, 6-7 attack posture"
+      },
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center bottom; provisional aligned to existing low-resolution sprite foot/ground origin"
+      },
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false,
+      "generation": "High-resolution AP2 adopted source used directly or as image-generation reference; alpha cleanup; 20-color median-cut palette at target cell; frames composed and aligned in code. No old low-resolution atlas art was enlarged."
+    }
+  ],
+  "preview": [
+    "squad/art-concepts/remaster/batches/BT-ART-01/ap2/comparison-1x.png",
+    "squad/art-concepts/remaster/batches/BT-ART-01/ap2/comparison-2x.png"
+  ],
+  "frameContract": "Frames 0-3 walk, 4-5 idle. Rocket 6-7 crouch/fire; flame 6-7 wind-up/throw. Existing logical display and product atlas are unchanged.",
+  "anchorRule": "center-bottom anchor, provisional. Keep feet/vehicle contact on the cell bottom line."
+}

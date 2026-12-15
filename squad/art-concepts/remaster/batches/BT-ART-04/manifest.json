@@ -1,0 +1,1248 @@
+{
+  "schemaVersion": 1,
+  "batch": "BT-ART-04",
+  "category": "world-king-bosses",
+  "baseMain": "c5f5f772ec99f2c5ca00a13e3be0149fc172f4b0",
+  "status": "CANDIDATE_NOT_READY",
+  "candidateCount": 6,
+  "runtimeReady": false,
+  "productApplied": false,
+  "frameContract": "Current bosses.js BOSS_POSE_NAMES: walk0-3, windup, slam, roar0-1, stomp0-1, dead. Uses current BOSS_W/H 108x104, not a new rendering contract.",
+  "assets": [
+    {
+      "catalogId": "bboss:forest",
+      "boss": "bogeul",
+      "region": "P04 mushroom forest",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        108,
+        104
+      ],
+      "hd2Cell": [
+        108,
+        104
+      ],
+      "sourceReference": {
+        "assetId": "br_bv_bogeul_boss_tier_board_v05",
+        "path": "squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp",
+        "designSourceCommit": "ee4238c1294368221dccf0d0cafc3d13eae81a3d",
+        "fetchedFromMain": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+        "sha256": "0396923c66f5c19189452bf067f46a7590168e537b8302c2d34f8f772e8262eb",
+        "bytes": 414612,
+        "adoption": "user-adopted current king/monster design"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-04/sources/bogeul-king-atlas-v02.png",
+        "sha256": "649a2f39292d74c8423fa7acd2e2ae7627954ea728a03adca6da5daa3c55effa",
+        "bytes": 3550614,
+        "version": "v02",
+        "grid": {
+          "columns": 4,
+          "rows": 3,
+          "usedCells": 11,
+          "unusedCell": 12
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-04/bosses/bogeul-king-hd2.png",
+        "imageSize": [
+          1188,
+          104
+        ],
+        "frameCount": 11,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk0",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk1",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk2",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk3",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 4,
+            "name": "windup",
+            "rect": {
+              "x": 432,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 5,
+            "name": "slam",
+            "rect": {
+              "x": 540,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 6,
+            "name": "roar0",
+            "rect": {
+              "x": 648,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 7,
+            "name": "roar1",
+            "rect": {
+              "x": 756,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 8,
+            "name": "stomp0",
+            "rect": {
+              "x": 864,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 9,
+            "name": "stomp1",
+            "rect": {
+              "x": 972,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 10,
+            "name": "dead",
+            "rect": {
+              "x": 1080,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          }
+        ],
+        "cellAnchor": "boss center-bottom [54,101] matching BOSS_W/H contract",
+        "pixelSource": "generated from accepted boss design, segmented from 4x3 pose atlas, background cleanup, proportional raster downscale and 64-color pixel quantization",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "c9902abcc7cd3ce6e9682f8055daad00288a54737ce2a079bf429b47b7b4e890",
+      "bytes": 235189
+    },
+    {
+      "catalogId": "bboss:snow",
+      "boss": "bingsu",
+      "region": "P02 snow base",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        108,
+        104
+      ],
+      "hd2Cell": [
+        108,
+        104
+      ],
+      "sourceReference": {
+        "assetId": "br_bv_bingsu_boss_tier_board_v05",
+        "path": "squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp",
+        "designSourceCommit": "93c7399141e22b08ab55477a45aa2a0ee1ed7fb7",
+        "fetchedFromMain": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+        "sha256": "02c793cfeeb3667e03be3be927749dcf459dbdac6e0a3510e135f5845cc59dc3",
+        "bytes": 491518,
+        "adoption": "user-adopted current king/monster design"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-04/sources/bingsu-king-atlas-v01.png",
+        "sha256": "f24ab601963043a5b208ae7d24b54635b30ec641736452a1e6034f3d8795607d",
+        "bytes": 2554329,
+        "version": "v01",
+        "grid": {
+          "columns": 4,
+          "rows": 3,
+          "usedCells": 11,
+          "unusedCell": 12
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-04/bosses/bingsu-king-hd2.png",
+        "imageSize": [
+          1188,
+          104
+        ],
+        "frameCount": 11,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk0",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk1",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk2",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk3",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 4,
+            "name": "windup",
+            "rect": {
+              "x": 432,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 5,
+            "name": "slam",
+            "rect": {
+              "x": 540,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 6,
+            "name": "roar0",
+            "rect": {
+              "x": 648,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 7,
+            "name": "roar1",
+            "rect": {
+              "x": 756,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 8,
+            "name": "stomp0",
+            "rect": {
+              "x": 864,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 9,
+            "name": "stomp1",
+            "rect": {
+              "x": 972,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 10,
+            "name": "dead",
+            "rect": {
+              "x": 1080,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          }
+        ],
+        "cellAnchor": "boss center-bottom [54,101] matching BOSS_W/H contract",
+        "pixelSource": "generated from accepted boss design, segmented from 4x3 pose atlas, background cleanup, proportional raster downscale and 64-color pixel quantization",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "bbc8677c4aa9ff2f95f7b2f509eacb8acc6d1189462ed210d259ddfcb0b64374",
+      "bytes": 242622
+    },
+    {
+      "catalogId": "bboss:desert",
+      "boss": "urak",
+      "region": "P01 sand ridge",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        108,
+        104
+      ],
+      "hd2Cell": [
+        108,
+        104
+      ],
+      "sourceReference": {
+        "assetId": "br_bv_urak_boss_tier_board_final",
+        "path": "squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp",
+        "designSourceCommit": "e83be182cb79b2480b5c744bf5b17971da1c764a",
+        "fetchedFromMain": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+        "sha256": "ff473843fe01b5d308edd15fe13729802792b9b95eddef1cfa37e5c9f2cc8ac9",
+        "bytes": 372338,
+        "adoption": "user-adopted current king/monster design"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-04/sources/urak-king-atlas-v01.png",
+        "sha256": "99691d38a817974d87afba84c572a3931ddf715e657e033399da8aa59b619e64",
+        "bytes": 3500337,
+        "version": "v01",
+        "grid": {
+          "columns": 4,
+          "rows": 3,
+          "usedCells": 11,
+          "unusedCell": 12
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-04/bosses/urak-king-hd2.png",
+        "imageSize": [
+          1188,
+          104
+        ],
+        "frameCount": 11,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk0",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk1",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk2",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk3",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 4,
+            "name": "windup",
+            "rect": {
+              "x": 432,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 5,
+            "name": "slam",
+            "rect": {
+              "x": 540,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 6,
+            "name": "roar0",
+            "rect": {
+              "x": 648,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 7,
+            "name": "roar1",
+            "rect": {
+              "x": 756,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 8,
+            "name": "stomp0",
+            "rect": {
+              "x": 864,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 9,
+            "name": "stomp1",
+            "rect": {
+              "x": 972,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 10,
+            "name": "dead",
+            "rect": {
+              "x": 1080,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          }
+        ],
+        "cellAnchor": "boss center-bottom [54,101] matching BOSS_W/H contract",
+        "pixelSource": "generated from accepted boss design, segmented from 4x3 pose atlas, background cleanup, proportional raster downscale and 64-color pixel quantization",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "b262837396b44b36fcf319876bb02c3c5a76fdea9a3ac1bed3b1158c434d1546",
+      "bytes": 258431
+    },
+    {
+      "catalogId": "bboss:city",
+      "boss": "jangchang",
+      "region": "P03 ruined city",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        108,
+        104
+      ],
+      "hd2Cell": [
+        108,
+        104
+      ],
+      "sourceReference": {
+        "assetId": "br_bv_jangchang_boss_tier_board_final",
+        "path": "squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
+        "designSourceCommit": "e32856e1668acdcd2a2b8d8084ba4e956060600c",
+        "fetchedFromMain": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+        "sha256": "f7b4f9e4133af1fcf011f55eabd209d5297fc586b2048d8dc835c87484d6ab24",
+        "bytes": 486720,
+        "adoption": "user-adopted current king/monster design"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-04/sources/jangchang-king-atlas-v01.png",
+        "sha256": "7c0a1c4ed4718696548e33f28143b85bdc67a2f4102bc1bc4963a12f92457663",
+        "bytes": 2546294,
+        "version": "v01",
+        "grid": {
+          "columns": 4,
+          "rows": 3,
+          "usedCells": 11,
+          "unusedCell": 12
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-04/bosses/jangchang-king-hd2.png",
+        "imageSize": [
+          1188,
+          104
+        ],
+        "frameCount": 11,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk0",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk1",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk2",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk3",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 4,
+            "name": "windup",
+            "rect": {
+              "x": 432,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 5,
+            "name": "slam",
+            "rect": {
+              "x": 540,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 6,
+            "name": "roar0",
+            "rect": {
+              "x": 648,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 7,
+            "name": "roar1",
+            "rect": {
+              "x": 756,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 8,
+            "name": "stomp0",
+            "rect": {
+              "x": 864,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 9,
+            "name": "stomp1",
+            "rect": {
+              "x": 972,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 10,
+            "name": "dead",
+            "rect": {
+              "x": 1080,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          }
+        ],
+        "cellAnchor": "boss center-bottom [54,101] matching BOSS_W/H contract",
+        "pixelSource": "generated from accepted boss design, segmented from 4x3 pose atlas, background cleanup, proportional raster downscale and 64-color pixel quantization",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "c74140c6d84f126e862ebe64ce8ea918aef41d6a0c10489241e05da060d1f153",
+      "bytes": 228376
+    },
+    {
+      "catalogId": "bboss:lava",
+      "boss": "hareuruk",
+      "region": "P05 lava gorge",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        108,
+        104
+      ],
+      "hd2Cell": [
+        108,
+        104
+      ],
+      "sourceReference": {
+        "assetId": "br_bv_hareuruk_boss_king_v01",
+        "path": "squad/art-concepts/br-boss/hareuruk/hareuruk-boss-king-v01.webp",
+        "designSourceCommit": "5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0",
+        "fetchedFromMain": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+        "sha256": "d6edd5f030491a1a7e1591ee075d8a6ff7cc92f19b51d01858789e17f78b232e",
+        "bytes": 373482,
+        "adoption": "user-adopted current king/monster design"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-04/sources/hareuruk-king-atlas-v01.png",
+        "sha256": "60bc544dc5067b00983185dceae2a8e78c280c2daff972e08d4aafb750988600",
+        "bytes": 2987458,
+        "version": "v01",
+        "grid": {
+          "columns": 4,
+          "rows": 3,
+          "usedCells": 11,
+          "unusedCell": 12
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-04/bosses/hareuruk-king-hd2.png",
+        "imageSize": [
+          1188,
+          104
+        ],
+        "frameCount": 11,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk0",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk1",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk2",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk3",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 4,
+            "name": "windup",
+            "rect": {
+              "x": 432,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 5,
+            "name": "slam",
+            "rect": {
+              "x": 540,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 6,
+            "name": "roar0",
+            "rect": {
+              "x": 648,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 7,
+            "name": "roar1",
+            "rect": {
+              "x": 756,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 8,
+            "name": "stomp0",
+            "rect": {
+              "x": 864,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 9,
+            "name": "stomp1",
+            "rect": {
+              "x": 972,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 10,
+            "name": "dead",
+            "rect": {
+              "x": 1080,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          }
+        ],
+        "cellAnchor": "boss center-bottom [54,101] matching BOSS_W/H contract",
+        "pixelSource": "generated from accepted boss design, segmented from 4x3 pose atlas, background cleanup, proportional raster downscale and 64-color pixel quantization",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "c534cbac1afd931e7b60996c0260c93fce987f75a201f0fcfe20f628d94a3c6d",
+      "bytes": 228954
+    },
+    {
+      "catalogId": "bboss:park",
+      "boss": "gomgom",
+      "region": "P06 amusement park",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        108,
+        104
+      ],
+      "hd2Cell": [
+        108,
+        104
+      ],
+      "sourceReference": {
+        "assetId": "br_bv_gomgom_boss_king_v02",
+        "path": "squad/art-concepts/br-boss/gomgom/gomgom-boss-king-v02.webp",
+        "designSourceCommit": "5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0",
+        "fetchedFromMain": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+        "sha256": "0e47ab8959eed6ad284e6ce65365af732ff8565477c3ccef8c0467d5903979c2",
+        "bytes": 590416,
+        "adoption": "user-adopted current king/monster design"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-04/sources/gomgom-king-atlas-v01.png",
+        "sha256": "05c6ae871094138f3224ca3a5774ed4635962ed14b645bccb7536db1bff4ca60",
+        "bytes": 3202391,
+        "version": "v01",
+        "grid": {
+          "columns": 4,
+          "rows": 3,
+          "usedCells": 11,
+          "unusedCell": 12
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-04/bosses/gomgom-king-hd2.png",
+        "imageSize": [
+          1188,
+          104
+        ],
+        "frameCount": 11,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk0",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk1",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk2",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk3",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 4,
+            "name": "windup",
+            "rect": {
+              "x": 432,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 5,
+            "name": "slam",
+            "rect": {
+              "x": 540,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 6,
+            "name": "roar0",
+            "rect": {
+              "x": 648,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 7,
+            "name": "roar1",
+            "rect": {
+              "x": 756,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 8,
+            "name": "stomp0",
+            "rect": {
+              "x": 864,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 9,
+            "name": "stomp1",
+            "rect": {
+              "x": 972,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          },
+          {
+            "index": 10,
+            "name": "dead",
+            "rect": {
+              "x": 1080,
+              "y": 0,
+              "w": 108,
+              "h": 104
+            },
+            "anchor": {
+              "x": 54,
+              "y": 101
+            }
+          }
+        ],
+        "cellAnchor": "boss center-bottom [54,101] matching BOSS_W/H contract",
+        "pixelSource": "generated from accepted boss design, segmented from 4x3 pose atlas, background cleanup, proportional raster downscale and 64-color pixel quantization",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "2eb892e34a800a3b4fdae0e6bb4ee948b2b15e651f15b7119f4ad7fb9a96f499",
+      "bytes": 209893
+    }
+  ],
+  "comparisonFiles": {
+    "1x": "squad/art-concepts/remaster/batches/BT-ART-04/comparison-1x.png",
+    "2x": "squad/art-concepts/remaster/batches/BT-ART-04/comparison-2x.png"
+  },
+  "review": "One cell per named existing boss pose; minimum raster review. Not bound to runtime. No ranges, telegraphs, or effects included."
+}

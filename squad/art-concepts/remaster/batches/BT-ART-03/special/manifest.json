@@ -1,0 +1,1241 @@
+{
+  "id": "BT-ART-03-special",
+  "date": "2026-12-15",
+  "sourceMain": "c5f5f772ec99f2c5ca00a13e3be0149fc172f4b0",
+  "sourceCatalog": "squad/assets/catalog/battle-foes.js",
+  "catalogSourceSha": "a3aefe44ac223607c0902f59ce024e45ecb71382",
+  "status": "CANDIDATE_NOT_READY",
+  "runtimeAdoption": false,
+  "frameContract": "0-3 walk, 4 idle, 5 a single role pose; pose does not include projectiles, hitboxes, range, ground effects or damage zones. 28x30 per HD2 frame; center-bottom anchor.",
+  "produced": [
+    {
+      "catalogId": "bfoe:shield",
+      "name": "shield",
+      "sourceDesignAssetId": "shield-concept-v01",
+      "sourceDesignPath": "squad/art-concepts/br-world/c1-p02/shield-concept-v01.png",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p02/manifest.json",
+      "sourceDesignVersion": "v01",
+      "sourceManifestBase": "5a7c142dc63fdbd4d92c486c65563933e189bef8",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-a-v01.png",
+      "generatedAtlasSHA256": "1af5e43207e57031bdf5498f1203164892b5deafcf2dda1c875a612f80caf31f",
+      "generatedAtlasBytes": 2081387,
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/shield-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "imageSize": [
+        168,
+        30
+      ],
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "brace",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center-bottom; per-row body scale shared across all six frames"
+      },
+      "sha256": "93adfcbd6f26fc2cda180fa91120e75d3eee37ae66b5021c27e3565254834027",
+      "bytes": 6883,
+      "rolePose": "brace",
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false
+    },
+    {
+      "catalogId": "bfoe:ice",
+      "name": "ice",
+      "sourceDesignAssetId": "ice-concept-v02",
+      "sourceDesignPath": "squad/art-concepts/br-world/c1-p02/ice-concept-v02.png",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p02/manifest.json",
+      "sourceDesignVersion": "v02",
+      "sourceManifestBase": "5a7c142dc63fdbd4d92c486c65563933e189bef8",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-a-v01.png",
+      "generatedAtlasSHA256": "1af5e43207e57031bdf5498f1203164892b5deafcf2dda1c875a612f80caf31f",
+      "generatedAtlasBytes": 2081387,
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/ice-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "imageSize": [
+        168,
+        30
+      ],
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "cold-stance",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center-bottom; per-row body scale shared across all six frames"
+      },
+      "sha256": "c7ad0298f849041816037bff5750d4c64e349d131575a8ecb09d2908dba5fcec",
+      "bytes": 5667,
+      "rolePose": "cold-stance",
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false
+    },
+    {
+      "catalogId": "bfoe:healer",
+      "name": "healer",
+      "sourceDesignAssetId": "medic-concept-v01",
+      "sourceDesignPath": "squad/art-concepts/br-world/c1-p02/medic-concept-v01.png",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p02/manifest.json",
+      "sourceDesignVersion": "v01",
+      "sourceManifestBase": "5a7c142dc63fdbd4d92c486c65563933e189bef8",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-a-v01.png",
+      "generatedAtlasSHA256": "1af5e43207e57031bdf5498f1203164892b5deafcf2dda1c875a612f80caf31f",
+      "generatedAtlasBytes": 2081387,
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/healer-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "imageSize": [
+        168,
+        30
+      ],
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "support-gesture",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center-bottom; per-row body scale shared across all six frames"
+      },
+      "sha256": "a3d6b5b62004c1547bf4415c27ad4fc31901de59a28709a14f46816116304531",
+      "bytes": 7734,
+      "rolePose": "support-gesture",
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false
+    },
+    {
+      "catalogId": "bfoe:officer",
+      "name": "officer",
+      "sourceDesignAssetId": "officer-concept-v01",
+      "sourceDesignPath": "squad/art-concepts/br-world/c1-p02/officer-concept-v01.png",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p02/manifest.json",
+      "sourceDesignVersion": "v01",
+      "sourceManifestBase": "5a7c142dc63fdbd4d92c486c65563933e189bef8",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-a-v01.png",
+      "generatedAtlasSHA256": "1af5e43207e57031bdf5498f1203164892b5deafcf2dda1c875a612f80caf31f",
+      "generatedAtlasBytes": 2081387,
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/officer-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "imageSize": [
+        168,
+        30
+      ],
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "command-point",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center-bottom; per-row body scale shared across all six frames"
+      },
+      "sha256": "954094df219c85a32b17cb406db13821aca53f12d49d6a9fc6df14c4688a353d",
+      "bytes": 5826,
+      "rolePose": "command-point",
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false
+    },
+    {
+      "catalogId": "bfoe:cannon",
+      "name": "cannon",
+      "sourceDesignAssetId": "mortar-concept-v01",
+      "sourceDesignPath": "squad/art-concepts/br-world/c1-p02/mortar-concept-v01.png",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p02/manifest.json",
+      "sourceDesignVersion": "v01",
+      "sourceManifestBase": "5a7c142dc63fdbd4d92c486c65563933e189bef8",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-a-v01.png",
+      "generatedAtlasSHA256": "1af5e43207e57031bdf5498f1203164892b5deafcf2dda1c875a612f80caf31f",
+      "generatedAtlasBytes": 2081387,
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/cannon-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "imageSize": [
+        168,
+        30
+      ],
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "aim-mortar",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center-bottom; per-row body scale shared across all six frames"
+      },
+      "sha256": "eecd8fb64ec21a2048572acfe8c7b6077a581efeb5b4ea60dee8715480203d80",
+      "bytes": 8753,
+      "rolePose": "aim-mortar",
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false
+    },
+    {
+      "catalogId": "bfoe:bomb",
+      "name": "bomb",
+      "sourceDesignAssetId": "br_ap34_p03_city_suicide_v02",
+      "sourceDesignPath": "squad/art-concepts/br-world/c1-p03/city-suicide-v02.webp",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p03-and-c1-p04/manifest.json",
+      "sourceDesignVersion": "v02",
+      "sourceManifestBase": "65b880329af5bcf9e96c3cca98bbb2b92476179b",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-b-v01.png",
+      "generatedAtlasSHA256": "b0d24fd121c9bef34c47b9eea1ccc7a2d4e8aeed8071e3cc6fa83d8f8cd98bc4",
+      "generatedAtlasBytes": 2174537,
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/bomb-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "imageSize": [
+        168,
+        30
+      ],
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "compress",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center-bottom; per-row body scale shared across all six frames"
+      },
+      "sha256": "14974936e698c1179df80c15dfd0bedf48724600d63b48adf82c33bca44f0c99",
+      "bytes": 6846,
+      "rolePose": "compress",
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false
+    },
+    {
+      "catalogId": "bfoe:cart",
+      "name": "cart",
+      "sourceDesignAssetId": "br_ap34_p03_city_cart_v02",
+      "sourceDesignPath": "squad/art-concepts/br-world/c1-p03/city-cart-v02.webp",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p03-and-c1-p04/manifest.json",
+      "sourceDesignVersion": "v02",
+      "sourceManifestBase": "65b880329af5bcf9e96c3cca98bbb2b92476179b",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-b-v01.png",
+      "generatedAtlasSHA256": "b0d24fd121c9bef34c47b9eea1ccc7a2d4e8aeed8071e3cc6fa83d8f8cd98bc4",
+      "generatedAtlasBytes": 2174537,
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/cart-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "imageSize": [
+        168,
+        30
+      ],
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "push",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center-bottom; per-row body scale shared across all six frames"
+      },
+      "sha256": "5b330f20acc283769b2b0b363f800421a2b8bf4a73f671e7edaa08a9d97e65d7",
+      "bytes": 5902,
+      "rolePose": "push",
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false
+    },
+    {
+      "catalogId": "bfoe:toxic",
+      "name": "toxic",
+      "sourceDesignAssetId": "toxic-concept-v01",
+      "sourceDesignPath": "squad/art-concepts/br-world/c1-p04/toxic-concept-v01.png",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p03-and-c1-p04/manifest.json",
+      "sourceDesignVersion": "toxic-concept-v01",
+      "sourceManifestBase": "d2b99263fd181db82e89e56bfb2896396548ea26",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-b-v01.png",
+      "generatedAtlasSHA256": "b0d24fd121c9bef34c47b9eea1ccc7a2d4e8aeed8071e3cc6fa83d8f8cd98bc4",
+      "generatedAtlasBytes": 2174537,
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/toxic-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "imageSize": [
+        168,
+        30
+      ],
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "lunge",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center-bottom; per-row body scale shared across all six frames"
+      },
+      "sha256": "f47bffb9b78f4a0a9e08668ddb81cdce2885d3c301feb472f4f3102b7da33316",
+      "bytes": 4632,
+      "rolePose": "lunge",
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false
+    },
+    {
+      "catalogId": "bfoe:split",
+      "name": "split",
+      "sourceDesignAssetId": "split-concept-v01",
+      "sourceDesignPath": "squad/art-concepts/br-world/c1-p04/split-concept-v01.png",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p03-and-c1-p04/manifest.json",
+      "sourceDesignVersion": "split-concept-v01",
+      "sourceManifestBase": "d2b99263fd181db82e89e56bfb2896396548ea26",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-b-v01.png",
+      "generatedAtlasSHA256": "b0d24fd121c9bef34c47b9eea1ccc7a2d4e8aeed8071e3cc6fa83d8f8cd98bc4",
+      "generatedAtlasBytes": 2174537,
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/split-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "imageSize": [
+        168,
+        30
+      ],
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "lunge",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center-bottom; per-row body scale shared across all six frames"
+      },
+      "sha256": "4210a5474e7afd51121dc8e48e534ba64a591016ba4dd97bcc7b1ccfc7835097",
+      "bytes": 6644,
+      "rolePose": "lunge",
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false
+    },
+    {
+      "catalogId": "bfoe:mycelium",
+      "name": "mycelium",
+      "sourceDesignAssetId": "mycelium-concept-v01",
+      "sourceDesignPath": "squad/art-concepts/br-world/c1-p04/mycelium-concept-v01.png",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p03-and-c1-p04/manifest.json",
+      "sourceDesignVersion": "mycelium-concept-v01",
+      "sourceManifestBase": "d2b99263fd181db82e89e56bfb2896396548ea26",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-b-v01.png",
+      "generatedAtlasSHA256": "b0d24fd121c9bef34c47b9eea1ccc7a2d4e8aeed8071e3cc6fa83d8f8cd98bc4",
+      "generatedAtlasBytes": 2174537,
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/mycelium-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "imageSize": [
+        168,
+        30
+      ],
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "reach",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center-bottom; per-row body scale shared across all six frames"
+      },
+      "sha256": "939145008166873158c1d92ab730e6b752effe8c1e2fa9ef4f9d27dca74b8b36",
+      "bytes": 6333,
+      "rolePose": "reach",
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false
+    },
+    {
+      "catalogId": "bfoe:firez",
+      "name": "firez",
+      "sourceDesignAssetId": "firez-concept-v04",
+      "sourceDesignPath": "squad/art-concepts/br-world/c1-p05/firez-concept-v04.webp",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p05-and-c1-p06/manifest.json",
+      "sourceDesignVersion": "firez-concept-v04",
+      "sourceManifestBase": "a300c2f6247f47f7b5e41a8701d6115fc43f9bcd",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-c-v01.png",
+      "generatedAtlasSHA256": "3d218cbc64c7145a15fe9113d09936029ac6ccc5301f35e26a3b6cb2e0f25da1",
+      "generatedAtlasBytes": 2083488,
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/firez-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "imageSize": [
+        168,
+        30
+      ],
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "fire-stance",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center-bottom; per-row body scale shared across all six frames"
+      },
+      "sha256": "efe62120bc251ba810503cdd601242eee37116f585c516760eeb52530003c350",
+      "bytes": 6563,
+      "rolePose": "fire-stance",
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false
+    },
+    {
+      "catalogId": "bfoe:mole",
+      "name": "mole",
+      "sourceDesignAssetId": "mole-concept-v03",
+      "sourceDesignPath": "squad/art-concepts/br-world/c1-p05/mole-concept-v03.webp",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p05-and-c1-p06/manifest.json",
+      "sourceDesignVersion": "mole-concept-v03",
+      "sourceManifestBase": "a300c2f6247f47f7b5e41a8701d6115fc43f9bcd",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-c-v01.png",
+      "generatedAtlasSHA256": "3d218cbc64c7145a15fe9113d09936029ac6ccc5301f35e26a3b6cb2e0f25da1",
+      "generatedAtlasBytes": 2083488,
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/mole-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "imageSize": [
+        168,
+        30
+      ],
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "digging-crouch",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center-bottom; per-row body scale shared across all six frames"
+      },
+      "sha256": "08fdd81e2170d6cfe84b62e1a1fa253b88763bbbd7055a6e7fa8273441aa3320",
+      "bytes": 7361,
+      "rolePose": "digging-crouch",
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false
+    },
+    {
+      "catalogId": "bfoe:thief",
+      "name": "thief",
+      "sourceDesignAssetId": "thief-concept-v01",
+      "sourceDesignPath": "squad/art-concepts/br-world/c1-p06/thief-concept-v01.webp",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p05-and-c1-p06/manifest.json",
+      "sourceDesignVersion": "thief-concept-v01",
+      "sourceManifestBase": "9d926451077acb64c3234c78fb5d74e49284e8ee",
+      "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-c-v01.png",
+      "generatedAtlasSHA256": "3d218cbc64c7145a15fe9113d09936029ac6ccc5301f35e26a3b6cb2e0f25da1",
+      "generatedAtlasBytes": 2083488,
+      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/thief-hd2.png",
+      "cell": [
+        28,
+        30
+      ],
+      "imageSize": [
+        168,
+        30
+      ],
+      "frameRects": [
+        {
+          "index": 0,
+          "name": "walk-0",
+          "rect": [
+            0,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 1,
+          "name": "walk-1",
+          "rect": [
+            28,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 2,
+          "name": "walk-2",
+          "rect": [
+            56,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 3,
+          "name": "walk-3",
+          "rect": [
+            84,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 4,
+          "name": "idle",
+          "rect": [
+            112,
+            0,
+            28,
+            30
+          ]
+        },
+        {
+          "index": 5,
+          "name": "reach-gate",
+          "rect": [
+            140,
+            0,
+            28,
+            30
+          ]
+        }
+      ],
+      "anchor": {
+        "x": 14,
+        "y": 30,
+        "description": "center-bottom; per-row body scale shared across all six frames"
+      },
+      "sha256": "d17c346f341db814180d1dc28238b39afde639eb32ca60b476ff98323f57b550",
+      "bytes": 7673,
+      "rolePose": "reach-gate",
+      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
+      "productApplied": false,
+      "runtimeReady": false
+    }
+  ],
+  "notProduced": [
+    {
+      "catalogId": "bfoe:leap",
+      "reason": "FOE-BOARD marks the approved design as missing/unadopted; no design was invented in this pass."
+    }
+  ],
+  "limits": "13 adopted regional designs converted into candidate sheets. Role poses are visual poses only; no hit/death frames were created. Catalog IDs and mechanics were not changed. All outputs remain unbound candidates."
+}

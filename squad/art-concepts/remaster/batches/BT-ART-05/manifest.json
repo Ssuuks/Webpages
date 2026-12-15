@@ -1,0 +1,818 @@
+{
+  "schemaVersion": 1,
+  "batch": "BT-ART-05",
+  "category": "field-obstacles-and-rewards",
+  "baseMain": "c5f5f772ec99f2c5ca00a13e3be0149fc172f4b0",
+  "status": "CANDIDATE_NOT_READY",
+  "uniqueAssetCount": 13,
+  "runtimeReady": false,
+  "productApplied": false,
+  "styleReference": {
+    "libraryFileId": "libfile_45318a5f55a081919bc4ff2487282192",
+    "fileName": "battle-p01-obstacles-v01.png",
+    "libraryVersion": 0,
+    "sha256": "d3aca5ba44217ba7a61f01936e41cde201b1d66df0c41ca21b14a55553106dc",
+    "path": "squad/art-concepts/remaster/batches/BT-ART-05/sources/battle-p01-obstacles-v01.png",
+    "use": "recent user-liked obstacle style reference; not copied into runtime"
+  },
+  "assets": [
+    {
+      "catalogId": "bprop:wall",
+      "key": "wall",
+      "status": "CANDIDATE_NOT_READY",
+      "imageSize": [
+        40,
+        28
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "default",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 40,
+            "h": 28
+          },
+          "anchor": {
+            "x": 20,
+            "y": 27
+          }
+        }
+      ],
+      "anchorType": "bottom",
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-05/sources/field-static-atlas-v01.png",
+        "sha256": "4f1928e62dd484b3ba746697c91a770d0fdc3fb8832974f9709bf3cf83a84f5d",
+        "bytes": 2238486,
+        "grid": {
+          "columns": 4,
+          "rows": 3,
+          "cells": [
+            0,
+            0
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-05/field/wall-hd2.png",
+        "pixelSource": "generated from the recent user-liked battle obstacle board and actual field-object definitions, segmented, background-cleaned, proportional downscaled, 48-color quantized",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "beb929be6c68279594826efabc46eb85a5c344c0cece1172afacaae3434c9619",
+      "bytes": 2161
+    },
+    {
+      "catalogId": "bprop:door",
+      "key": "door",
+      "status": "CANDIDATE_NOT_READY",
+      "imageSize": [
+        40,
+        30
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "default",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 40,
+            "h": 30
+          },
+          "anchor": {
+            "x": 20,
+            "y": 29
+          }
+        }
+      ],
+      "anchorType": "bottom",
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-05/sources/field-static-atlas-v01.png",
+        "sha256": "4f1928e62dd484b3ba746697c91a770d0fdc3fb8832974f9709bf3cf83a84f5d",
+        "bytes": 2238486,
+        "grid": {
+          "columns": 4,
+          "rows": 3,
+          "cells": [
+            0,
+            1
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-05/field/door-hd2.png",
+        "pixelSource": "generated from the recent user-liked battle obstacle board and actual field-object definitions, segmented, background-cleaned, proportional downscaled, 48-color quantized",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "4ced55a54f32962999121a690fea61c773dfb87f5f041d17b56212c6009bf25d",
+      "bytes": 2280
+    },
+    {
+      "catalogId": "bprop:shutter",
+      "key": "shutter",
+      "status": "CANDIDATE_NOT_READY",
+      "imageSize": [
+        40,
+        30
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "closed",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 40,
+            "h": 30
+          },
+          "anchor": {
+            "x": 20,
+            "y": 29
+          }
+        }
+      ],
+      "anchorType": "bottom",
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-05/sources/field-static-atlas-v01.png",
+        "sha256": "4f1928e62dd484b3ba746697c91a770d0fdc3fb8832974f9709bf3cf83a84f5d",
+        "bytes": 2238486,
+        "grid": {
+          "columns": 4,
+          "rows": 3,
+          "cells": [
+            0,
+            2
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-05/field/shutter-hd2.png",
+        "pixelSource": "generated from the recent user-liked battle obstacle board and actual field-object definitions, segmented, background-cleaned, proportional downscaled, 48-color quantized",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "799e378866872fcb8ad8f04de0deac90b33e7f9ba8d3c469d2c403fcb94ec496",
+      "bytes": 1837
+    },
+    {
+      "catalogId": "bprop:cage",
+      "key": "cage",
+      "status": "CANDIDATE_NOT_READY",
+      "imageSize": [
+        32,
+        34
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "closed",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 34
+          },
+          "anchor": {
+            "x": 16,
+            "y": 33
+          }
+        }
+      ],
+      "anchorType": "bottom",
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-05/sources/field-static-atlas-v01.png",
+        "sha256": "4f1928e62dd484b3ba746697c91a770d0fdc3fb8832974f9709bf3cf83a84f5d",
+        "bytes": 2238486,
+        "grid": {
+          "columns": 4,
+          "rows": 3,
+          "cells": [
+            0,
+            3
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-05/field/cage-hd2.png",
+        "pixelSource": "generated from the recent user-liked battle obstacle board and actual field-object definitions, segmented, background-cleaned, proportional downscaled, 48-color quantized",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "1357f179efec4992ce26454dc125360af911684325259a8318db298b9fc4d128",
+      "bytes": 2006
+    },
+    {
+      "catalogId": "bprop:crate",
+      "key": "crate",
+      "status": "CANDIDATE_NOT_READY",
+      "imageSize": [
+        30,
+        26
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "default",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 30,
+            "h": 26
+          },
+          "anchor": {
+            "x": 15,
+            "y": 25
+          }
+        }
+      ],
+      "anchorType": "bottom",
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-05/sources/field-static-atlas-v01.png",
+        "sha256": "4f1928e62dd484b3ba746697c91a770d0fdc3fb8832974f9709bf3cf83a84f5d",
+        "bytes": 2238486,
+        "grid": {
+          "columns": 4,
+          "rows": 3,
+          "cells": [
+            1,
+            0
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-05/field/crate-hd2.png",
+        "pixelSource": "generated from the recent user-liked battle obstacle board and actual field-object definitions, segmented, background-cleaned, proportional downscaled, 48-color quantized",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "2ecaba38f116fa992927920f180481d6be7e7b073672bf1f881dfc1c0ef109df",
+      "bytes": 1756
+    },
+    {
+      "catalogId": "bprop:reward-crate",
+      "key": "reward-crate",
+      "status": "CANDIDATE_NOT_READY",
+      "imageSize": [
+        30,
+        26
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "default",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 30,
+            "h": 26
+          },
+          "anchor": {
+            "x": 15,
+            "y": 25
+          }
+        }
+      ],
+      "anchorType": "bottom",
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-05/sources/field-static-atlas-v01.png",
+        "sha256": "4f1928e62dd484b3ba746697c91a770d0fdc3fb8832974f9709bf3cf83a84f5d",
+        "bytes": 2238486,
+        "grid": {
+          "columns": 4,
+          "rows": 3,
+          "cells": [
+            1,
+            1
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-05/field/reward-crate-hd2.png",
+        "pixelSource": "generated from the recent user-liked battle obstacle board and actual field-object definitions, segmented, background-cleaned, proportional downscaled, 48-color quantized",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "3c624d6d068df02cc8b0aa42f21e7bab8e4865b0f7046f6be988677c5960790c",
+      "bytes": 1905
+    },
+    {
+      "catalogId": "bzone:fire",
+      "key": "fire",
+      "status": "CANDIDATE_NOT_READY",
+      "imageSize": [
+        32,
+        20
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "ground",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 20
+          },
+          "anchor": {
+            "x": 16,
+            "y": 10
+          }
+        }
+      ],
+      "anchorType": "center",
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-05/sources/field-static-atlas-v01.png",
+        "sha256": "4f1928e62dd484b3ba746697c91a770d0fdc3fb8832974f9709bf3cf83a84f5d",
+        "bytes": 2238486,
+        "grid": {
+          "columns": 4,
+          "rows": 3,
+          "cells": [
+            1,
+            2
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-05/field/fire-hd2.png",
+        "pixelSource": "generated from the recent user-liked battle obstacle board and actual field-object definitions, segmented, background-cleaned, proportional downscaled, 48-color quantized",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "982062b28b7be3d84a318f608db77d98b474e482be8cb766b30fee38276a8c8c",
+      "bytes": 1573
+    },
+    {
+      "catalogId": "bzone:poison",
+      "key": "poison",
+      "status": "CANDIDATE_NOT_READY",
+      "imageSize": [
+        32,
+        20
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "ground",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 20
+          },
+          "anchor": {
+            "x": 16,
+            "y": 10
+          }
+        }
+      ],
+      "anchorType": "center",
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-05/sources/field-static-atlas-v01.png",
+        "sha256": "4f1928e62dd484b3ba746697c91a770d0fdc3fb8832974f9709bf3cf83a84f5d",
+        "bytes": 2238486,
+        "grid": {
+          "columns": 4,
+          "rows": 3,
+          "cells": [
+            1,
+            3
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-05/field/poison-hd2.png",
+        "pixelSource": "generated from the recent user-liked battle obstacle board and actual field-object definitions, segmented, background-cleaned, proportional downscaled, 48-color quantized",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "c488a3c8ee7d5e8cbacdf5767970c7c71e5a8c26d8b0c4ba873d05f8bdbd9aa0",
+      "bytes": 1355
+    },
+    {
+      "catalogId": "bprop:rock",
+      "key": "rock",
+      "status": "CANDIDATE_NOT_READY",
+      "imageSize": [
+        44,
+        30
+      ],
+      "frameCount": 1,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "default",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 44,
+            "h": 30
+          },
+          "anchor": {
+            "x": 22,
+            "y": 29
+          }
+        }
+      ],
+      "anchorType": "bottom",
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-05/sources/field-static-atlas-v01.png",
+        "sha256": "4f1928e62dd484b3ba746697c91a770d0fdc3fb8832974f9709bf3cf83a84f5d",
+        "bytes": 2238486,
+        "grid": {
+          "columns": 4,
+          "rows": 3,
+          "cells": [
+            2,
+            0
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-05/field/rock-hd2.png",
+        "pixelSource": "generated from the recent user-liked battle obstacle board and actual field-object definitions, segmented, background-cleaned, proportional downscaled, 48-color quantized",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "95e70eda19899dfb82d02a4cc920005f6b92a0dd883936a84b869f846db49d83",
+      "bytes": 2277
+    },
+    {
+      "catalogId": "bprop:drum",
+      "key": "drum",
+      "status": "CANDIDATE_NOT_READY",
+      "imageSize": [
+        60,
+        34
+      ],
+      "frameCount": 2,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "normal",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 30,
+            "h": 34
+          },
+          "anchor": {
+            "x": 15,
+            "y": 33
+          }
+        },
+        {
+          "index": 1,
+          "name": "hazard-light",
+          "rect": {
+            "x": 30,
+            "y": 0,
+            "w": 30,
+            "h": 34
+          },
+          "anchor": {
+            "x": 15,
+            "y": 33
+          }
+        }
+      ],
+      "anchorType": "bottom",
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-05/sources/field-animated-atlas-v01.png",
+        "sha256": "5ad3b1e53c76ef3efee5c9bf6c5d0711d5cc259f5fec37e49b128d2fa82fe93a",
+        "bytes": 2065388,
+        "grid": {
+          "columns": 4,
+          "rows": 4,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-05/field/drum-hd2.png",
+        "pixelSource": "generated from the recent user-liked battle obstacle board and actual field-object definitions, segmented, background-cleaned, proportional downscaled, 48-color quantized",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "9d6276e2dc99dca3471da0bfbf135c7d1a877d67178ff2fd4bfa35cd3b37bb3c",
+      "bytes": 3881
+    },
+    {
+      "catalogId": "bprop:roll",
+      "key": "roll",
+      "status": "CANDIDATE_NOT_READY",
+      "imageSize": [
+        120,
+        22
+      ],
+      "frameCount": 4,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "roll0",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 30,
+            "h": 22
+          },
+          "anchor": {
+            "x": 15,
+            "y": 11
+          }
+        },
+        {
+          "index": 1,
+          "name": "roll1",
+          "rect": {
+            "x": 30,
+            "y": 0,
+            "w": 30,
+            "h": 22
+          },
+          "anchor": {
+            "x": 15,
+            "y": 11
+          }
+        },
+        {
+          "index": 2,
+          "name": "roll2",
+          "rect": {
+            "x": 60,
+            "y": 0,
+            "w": 30,
+            "h": 22
+          },
+          "anchor": {
+            "x": 15,
+            "y": 11
+          }
+        },
+        {
+          "index": 3,
+          "name": "roll3",
+          "rect": {
+            "x": 90,
+            "y": 0,
+            "w": 30,
+            "h": 22
+          },
+          "anchor": {
+            "x": 15,
+            "y": 11
+          }
+        }
+      ],
+      "anchorType": "center",
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-05/sources/field-animated-atlas-v01.png",
+        "sha256": "5ad3b1e53c76ef3efee5c9bf6c5d0711d5cc259f5fec37e49b128d2fa82fe93a",
+        "bytes": 2065388,
+        "grid": {
+          "columns": 4,
+          "rows": 4,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-05/field/roll-hd2.png",
+        "pixelSource": "generated from the recent user-liked battle obstacle board and actual field-object definitions, segmented, background-cleaned, proportional downscaled, 48-color quantized",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "870bf514646fbb1a61ef419ec4a60a561431fe5889745714d6b1f2fee03a8aa0",
+      "bytes": 5736
+    },
+    {
+      "catalogId": "bprop:saw",
+      "key": "saw",
+      "status": "CANDIDATE_NOT_READY",
+      "imageSize": [
+        128,
+        32
+      ],
+      "frameCount": 4,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "rotate0",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 32
+          },
+          "anchor": {
+            "x": 16,
+            "y": 16
+          }
+        },
+        {
+          "index": 1,
+          "name": "rotate1",
+          "rect": {
+            "x": 32,
+            "y": 0,
+            "w": 32,
+            "h": 32
+          },
+          "anchor": {
+            "x": 16,
+            "y": 16
+          }
+        },
+        {
+          "index": 2,
+          "name": "rotate2",
+          "rect": {
+            "x": 64,
+            "y": 0,
+            "w": 32,
+            "h": 32
+          },
+          "anchor": {
+            "x": 16,
+            "y": 16
+          }
+        },
+        {
+          "index": 3,
+          "name": "rotate3",
+          "rect": {
+            "x": 96,
+            "y": 0,
+            "w": 32,
+            "h": 32
+          },
+          "anchor": {
+            "x": 16,
+            "y": 16
+          }
+        }
+      ],
+      "anchorType": "center",
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-05/sources/field-animated-atlas-v01.png",
+        "sha256": "5ad3b1e53c76ef3efee5c9bf6c5d0711d5cc259f5fec37e49b128d2fa82fe93a",
+        "bytes": 2065388,
+        "grid": {
+          "columns": 4,
+          "rows": 4,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-05/field/saw-hd2.png",
+        "pixelSource": "generated from the recent user-liked battle obstacle board and actual field-object definitions, segmented, background-cleaned, proportional downscaled, 48-color quantized",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "6c83b3ca994c330c7ca46043d31b8bd034cfbbb787fd413ba8381555f79d2d71",
+      "bytes": 10054
+    },
+    {
+      "catalogId": "bprop:mine",
+      "key": "mine",
+      "status": "CANDIDATE_NOT_READY",
+      "imageSize": [
+        52,
+        14
+      ],
+      "frameCount": 2,
+      "frameOrder": [
+        {
+          "index": 0,
+          "name": "light-on",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 26,
+            "h": 14
+          },
+          "anchor": {
+            "x": 13,
+            "y": 7
+          }
+        },
+        {
+          "index": 1,
+          "name": "light-off",
+          "rect": {
+            "x": 26,
+            "y": 0,
+            "w": 26,
+            "h": 14
+          },
+          "anchor": {
+            "x": 13,
+            "y": 7
+          }
+        }
+      ],
+      "anchorType": "center",
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-05/sources/field-animated-atlas-v01.png",
+        "sha256": "5ad3b1e53c76ef3efee5c9bf6c5d0711d5cc259f5fec37e49b128d2fa82fe93a",
+        "bytes": 2065388,
+        "grid": {
+          "columns": 4,
+          "rows": 4,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-05/field/mine-hd2.png",
+        "pixelSource": "generated from the recent user-liked battle obstacle board and actual field-object definitions, segmented, background-cleaned, proportional downscaled, 48-color quantized",
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "24bda01991496f3fdbb130212d3d337fc6b2dd5b80277fbdd682d6d4be292256",
+      "bytes": 1728
+    }
+  ],
+  "reusedCatalogAssets": [
+    {
+      "catalogId": "bprop:lucky-good",
+      "usesAsset": "bprop:reward-crate",
+      "reason": "same container; reward result is data-driven"
+    },
+    {
+      "catalogId": "bprop:lucky-blank",
+      "usesAsset": "bprop:reward-crate",
+      "reason": "same container; result remains code-driven"
+    },
+    {
+      "catalogId": "bprop:lucky-empty",
+      "usesAsset": "bprop:reward-crate",
+      "reason": "same container; no new sprite needed"
+    }
+  ],
+  "comparisons": {
+    "1x": "squad/art-concepts/remaster/batches/BT-ART-05/comparison-1x.png",
+    "2x": "squad/art-concepts/remaster/batches/BT-ART-05/comparison-2x.png"
+  },
+  "review": "Candidate-only sprites, frames follow current obstacles.js for drum/roll/mine and art.js for saw. Fire/poison contain no damage geometry; geometry and gates stay code-owned. Lucky box variants reuse one shared reward-crate image."
+}
