@@ -331,7 +331,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     const mates = LEAD_IDS.filter(id => heroLvOf(d, id) > 0);
     if (first) {
       world.setActive(false);
-      campView.render(dots);
+      campView.render(dots, UPGRADES.map(({id, name}) => ({name, lv:upgState(d, id).lv})), d.set.low);
       growthDecor.textContent = '';
       return anyDot(dots);
     }

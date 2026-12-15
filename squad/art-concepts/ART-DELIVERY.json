@@ -2764,7 +2764,7 @@
       "assetKey": "ui.town.v1.camp-wing",
       "scope": "V1",
       "priority": "P0",
-      "required": true,
+      "required": false,
       "kind": "ui",
       "subjectId": "town-v1",
       "refs": [
@@ -2773,8 +2773,8 @@
         "source:squad/work/village-design/VD06.md#v1"
       ],
       "owner": "VD",
-      "status": "READY",
-      "notes": "VD06 첫 정착지 UI · camp-wing"
+      "status": "HOLD",
+      "notes": "출격 버튼의 중복 문장 제거. 이전 원본과 파생 이력 보존."
     }
   ],
   "assets": [
@@ -3938,10 +3938,8 @@
     {
       "demandId": "demand.ui.town.v1.camp-wing",
       "assetKey": "ui.town.v1.camp-wing",
-      "status": "APPROVED_ASSET",
-      "visibilityRef": "firstSettlementComplete",
-      "assetId": "product.ui.town.v1.camp-wing.77fa48924e71",
-      "approvalRef": "squad/work/village-design/VD06.md#v1"
+      "status": "HOLD",
+      "visibilityRef": null
     }
   ]
 }

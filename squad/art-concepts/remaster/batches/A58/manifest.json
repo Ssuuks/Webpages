@@ -798,8 +798,10 @@
       1672
     ],
     "layers": [
-      "opaque environment without people",
-      "HTML facility hit areas, dialogue, HUD and dock"
+      "sRGB plate with CSS saturation 0.8 / brightness 0.92 / contrast 0.96",
+      "masked original lights and ember",
+      "upgrade-driven workshop light",
+      "9-slice UI, anchors and notices"
     ],
     "anchors": "squad/assets/firstcamp.js",
     "scope": "First settlement only. A58 legacy atlas review unchanged.",
@@ -812,7 +814,9 @@
     "uiProducts": [
       "squad/assets/town/camp-icons.webp",
       "squad/assets/town/camp-plate.webp",
-      "squad/assets/town/camp-go.webp",
+      "squad/assets/town/camp-go.webp"
+    ],
+    "retiredUI": [
       "squad/assets/town/camp-wing.webp"
     ]
   }

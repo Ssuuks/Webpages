@@ -27,7 +27,13 @@ export function createFirstCamp(root, buildings, open, closePanels) {
       clearTimeout(timer);
       timer = setTimeout(() => { reply.textContent = ''; }, 5000);
     },
-    render(dots) {
+    render(dots, upgrades, low) {
+      plane.classList.toggle('low', !!low);
+      const levels = upgrades.map(({name, lv}) => name + ' ' + lv + '단계').join(' · ');
+      const workshop = plane.querySelector('.camp-workshop');
+      workshop.hidden = !upgrades.some(({lv}) => lv > 0);
+      pins[1].title = levels;
+      pins[1].setAttribute('aria-label', spots[1][1] + ' · ' + levels + (dots.camp ? ' · 새 소식' : ''));
       pins[1].firstChild.classList.toggle('novel', !!dots.camp);
     },
   };
