@@ -9,6 +9,7 @@ export function createFirstCamp(root, buildings, open, closePanels) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'camp-pin';
+    button.dataset.campId = id;
     button.style.left = x + '%';
     button.style.top = y + '%';
     const label = document.createElement('span');

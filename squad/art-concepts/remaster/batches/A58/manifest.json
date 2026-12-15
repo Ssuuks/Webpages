@@ -845,6 +845,35 @@
         240
       ],
       "reference": "squad/work/product-design/ux-references/ux-04-hub-growth.webp H01"
+    },
+    "menuArt": {
+      "reference": "H01",
+      "sources": [
+        "squad/art-concepts/town/camp-sortie-v03.png",
+        "squad/art-concepts/town/camp-menu-labels-v01.png"
+      ],
+      "products": [
+        "squad/assets/town/camp-sortie-v03.webp",
+        "squad/assets/town/camp-hq-v01.webp",
+        "squad/assets/town/camp-training-v01.webp",
+        "squad/assets/town/camp-label-facilities-v01.webp",
+        "squad/assets/town/camp-label-bonfire-v01.webp",
+        "squad/assets/town/camp-label-mates-v01.webp",
+        "squad/assets/town/camp-label-menu-v01.webp"
+      ],
+      "labels": [
+        "출격",
+        "작전본부",
+        "훈련·정비",
+        "시설",
+        "모닥불",
+        "동료",
+        "메뉴"
+      ],
+      "sourceSha256": [
+        "48726cc9bf3dd02c9f4a1e3dc40e56f9bad8a9bd6045e2833fded780982f097e",
+        "c1eba585579d61b5b909ff3e9a70061219740865dbd488dd15f92053416d994d"
+      ]
     }
   }
 }
