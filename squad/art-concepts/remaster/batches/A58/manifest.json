@@ -783,14 +783,14 @@
   },
   "limits": "Atlas size and source mapping verified, raw visual review only. Some red/gray edge fringes visible in atlas (especially trees/stalls); whether visible in gameplay unknown. Active scene-by-scene coverage, 51 logical IDs, fallback composition and performance not fully verified. Do not declare no defect or rebuild all. 7-U3 real-screen selection pending.",
   "vd06": {
-    "version": "VD06-V1-02",
+    "version": "VD06-V1-03",
     "tool": "ImageGen",
     "selection": "adopted for V1",
     "runtimeAdoption": true,
-    "source": "squad/art-concepts/town/vd06-v2.png",
+    "source": "squad/art-concepts/town/vd06-v3.png",
     "references": [
-      "04ca0cbe:squad/art-concepts/town/vd06-v1.png",
-      "squad/art-concepts/common-emblem/squad-emblem-simple-v01.png"
+      "15da421a:squad/art-concepts/town/vd06-v2.png",
+      "User-provided V01 village screenshot (twilight palette)"
     ],
     "product": "squad/assets/town/vd06.webp",
     "dimensions": [
@@ -803,7 +803,7 @@
     ],
     "anchors": "squad/assets/firstcamp.js",
     "scope": "First settlement only. A58 legacy atlas review unchanged.",
-    "previous": "04ca0cbe:squad/art-concepts/town/vd06-v1.png",
+    "previous": "15da421a:squad/art-concepts/town/vd06-v2.png",
     "uiSources": [
       "squad/art-concepts/town/vd06-icons.png",
       "squad/art-concepts/town/vd06-plates.png",
