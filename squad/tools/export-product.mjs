@@ -37,7 +37,7 @@ const join = Object.values(JOIN_ART).flatMap(({ still, motion }) => {
   return [still, motion].filter(Boolean).map(path => path.slice(2));
 });
 const paths = [...new Set([...entries(shell), ...entries(plates), ...join, 'sw.js', 'assets/fonts/Jua-OFL.txt'])].sort();
-const permitted = /^(?:index\.html|manifest\.webmanifest|sw\.js|assets\/fonts\/Jua-OFL\.txt|assets\/[\w/-]+\.(?:js|css|webp|png|svg|woff)|art-concepts\/br-character\/[\w/-]+\.(?:webp|png))$/;
+const permitted = /^(?:index\.html|manifest\.webmanifest|sw\.js|assets\/fonts\/Jua-OFL\.txt|assets\/[\w/-]+\.(?:js|css|webp|png|svg|woff)|art-concepts\/(?:br-character|common-emblem)\/[\w/-]+\.(?:webp|png))$/;
 for (const path of paths) {
   if (!permitted.test(path)) throw new Error('Not a runtime file: ' + path);
   const input = resolve(source, path);

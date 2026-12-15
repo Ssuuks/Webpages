@@ -1,4 +1,4 @@
-import {presentJoinArt} from './join-art.js';
+import {presentJoinArt, createJoinPresentation, JOIN_BACKDROP, JOIN_EMBLEM} from './join-art.js';
 /* 숫자부대 돌격 — 게임 루프, 조작, 화면 흐름, 저장 */
 import {
   DT, START_N, BOSS_GAP, RAID, EDGE, UNLOCK, SIM, prepareLevel, starsFor, starGoals, parFor, coinsFor,
@@ -335,7 +335,7 @@ function armHistory() {
 window.addEventListener('popstate', () => {
   historyArmed = false;
   if (story.isOpen()) { story.skip(); armHistory(); return; }   // 이야기 상자: 뒤로 가기 = 건너뛰기
-  if (!$('scrJoin').hidden) { if (!$('joinDetails').hidden) setJoinDetails(false); else confirmJoin(); armHistory(); return; }
+  if (!$('scrJoin').hidden) { if (joinPresentation?.playing) joinPresentation.skip(); else if (!$('joinDetails').hidden) setJoinDetails(false); else confirmJoin(); armHistory(); return; }
   if (!$('infoPop').hidden) { closeInfo(); armHistory(); return; }   // 설명 팝업(38절)
   if (!$('scrNotice').hidden) { if(!terminalRetry&&!pendingRaidResult()&&!sceneRouteRetryId)$('scrNotice').hidden = true; armHistory(); return; }
   if (mode === 'play' || mode === 'pick') { pause(); armHistory(); return; }
@@ -1000,12 +1000,14 @@ function showEndgameNote() {
   notice('1회차 엔딩', `레벨 ${CYCLE_LEVELS}의 대왕 곰곰이를 물리치면 1회차 엔딩을 볼 수 있어요.`, [{ label: '확인', primary: true }]);
   return true;
 }
+let joinPresentation = null;
 function setJoinDetails(show, focus = true) {
   const button = $('joinInspect'), details = $('joinDetails'), el = $('scrJoin');
-  if (show && !matesView.renderJoinDetails(details, el.dataset.id)) return;
+  if (joinPresentation?.playing || (show && !matesView.renderJoinDetails(details, el.dataset.id))) return;
   details.hidden = !show;
   $('joinFace').hidden = show;
   $('joinSummary').hidden = show;
+  el.classList.toggle('join-inspecting',show);
   button.setAttribute('aria-expanded', String(show));
   button.textContent = show ? '소개로 돌아가기' : '자세히 보기';
   if (focus) button.focus({ preventScroll: true });
@@ -1015,22 +1017,33 @@ function openJoin(id) {
   if (!receipt || !el.hidden || !HEROES[id]) return false;
   const H = HEROES[id];
   $('joinName').textContent = MATES[id]?.name || H.name;
-  $('joinSummary').textContent = `${H.role} · “${H.line}”`;
+  $('joinRole').textContent = H.role;
+  const stars = Math.max(1, Math.min(5, data.mates[id]?.star | 0));
+  $('joinStars').textContent = '★'.repeat(stars);
+  $('joinStars').setAttribute('aria-label', `${stars}성`);
+  $('joinSummary').textContent = `“${H.line}”`;
   $('joinStatus').textContent = '';
   el.dataset.id = id;
   el.dataset.receipt = receipt.token;
   const stillOnly = data.set.low || autoLow || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  presentJoinArt($('joinFace'), id, () => townFaceEl(id, 4), stillOnly);
+  joinPresentation?.destroy();
+  joinPresentation=null;
+  el.querySelector('.join-sheet').style.setProperty('--join-backdrop', `url("${JOIN_BACKDROP}")`);
+  $('joinEmblem').src=JOIN_EMBLEM;
+  presentJoinArt($('joinFace'), id, () => townFaceEl(id, 4));
   setJoinDetails(false, false);
   el.hidden = false;
   armHistory();
-  $('joinConfirm').focus({ preventScroll: true });
+  joinPresentation=createJoinPresentation(el,{id,stillOnly,
+    onReveal:()=> $('joinConfirm').focus({preventScroll:true}),
+    onPlay:()=> $('joinSkip').focus({preventScroll:true})});
+  joinPresentation.start();
   sfx.join();
   return true;
 }
 async function confirmJoin() {
   const el = $('scrJoin'), token = el.dataset.receipt;
-  if (el.hidden || joinWritePending) return;
+  if (el.hidden || joinWritePending || joinPresentation?.playing) return;
   joinWritePending = true;
   const buttons = [$('joinConfirm'), $('joinInspect')];
   buttons.forEach(b => { b.disabled = true; });
@@ -1049,6 +1062,7 @@ async function confirmJoin() {
     $('joinStatus').textContent = '확인을 저장하지 못했어요. 다시 눌러 주세요.';
     return;
   }
+  joinPresentation?.destroy(); joinPresentation=null;
   el.hidden = true;
   $('joinFace').replaceChildren();
   $('joinDetails').replaceChildren();
@@ -4666,6 +4680,9 @@ on('cardHero', () => {
 on('cardGo', () => { if (mode === 'card') begin(run && run.mode !== 'endless' ? run.L : run ? 0 : curProg().cur); });
 on('joinConfirm', () => { sfx.click(); confirmJoin(); });
 on('joinInspect', () => { sfx.click(); setJoinDetails($('joinDetails').hidden); });
+on('joinSkip', () => joinPresentation?.skip());
+on('joinMotionContinue', () => joinPresentation?.skip());
+on('joinReplay', () => { if (!joinWritePending && $('joinDetails').hidden) void joinPresentation?.play(); });
 on('storeChip', () => {
   const full = storageMode() === 'full';
   notice(full ? '저장 공간이 가득 찼어요' : '저장이 꺼져 있어요',
