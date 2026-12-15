@@ -647,14 +647,15 @@ export function muzzleOn(f60, ph, period, low) {
   return ((f60 + ph) % period) === 0;
 }
 
-export function createRenderer(cvs) {
+export function createRenderer(cvs, opt = {}) {
   const ctx = cvs.getContext('2d', { alpha: false });
   const view = makeView();
   const screen = { w: 0, h: 0, col: 0 };
   /* BT-HD01 전투 HD 원본(pix/hd-sheets.js — 납품 SSOT의 승인 binding에서 생성): 고화질에서 2배 원본을 줄이지 않고 논리 크기로 찍는다.
      ?hd=0 이면 끈다(예전 도트만 — 개발용 비교). 원본이 없거나 못 불러도 그 시트만 예전 도트 */
   const hdParam = (() => { try { return typeof location !== 'undefined' ? new URLSearchParams(location.search).get('hd') : null; } catch { return null; } })();
-  const hdSrc = createHDSource(undefined, { enabled: hdParam !== '0' });
+  // opt.hdSource: 개발 검수(Test Lab ?std=1 — BT-S03 표준 스프라이트를 실제 전투에 겹쳐 본다)만 쓴다. 제품은 넘기지 않아 늘 아래 기본 원본
+  const hdSrc = opt.hdSource || createHDSource(undefined, { enabled: hdParam !== '0' });
   const atlas = createAtlas({ groupOf: biomeGroup, hd: hdSrc });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
   const facilityArt = new Map();
   for(const id of FACILITY_ART_IDS) for(let lv=1;lv<=3;lv++){

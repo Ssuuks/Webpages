@@ -8,7 +8,7 @@ import { dueScenes, linesOf, sceneById, tapeNoisy, graveChOf, gravesOf, gravesLi
 import { maxCycle } from './store.js';
 import { SCENE_ART, SCENE_CUTS, sceneBackground } from './settlementart.js';
 import { worldOf } from './c1.js';
-import { mountPoseVN as mountVN } from './vn-pose.js';
+import { mountVN } from './vn-player.js';
 import { JOIN_ART } from './join-art.js';
 
 const $ = (id) => document.getElementById(id);
@@ -89,7 +89,6 @@ export function createStoryView(ctx) {
         const { sc, lines, i, replay, sessionId } = cur;
         const line = lines[i], pilot = VN_PILOTS[sc.id], back = sc.recall && i === lines.length - 1;
         return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay, skippable:!cur.choice,
-          expression: line.expression,
           title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
           actionLabel: i === lines.length - 1 && !replay ? pilot?.endLabel : undefined,
           frame: { who:line.who, text:line.text, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:line.visual ? { ...(line.visual.cg ? {} : {background:sceneBackground(sc, line)}), ...line.visual } : defaultVisual(sc, lines, i) } };

@@ -6,7 +6,7 @@ import {createRenderer} from '../assets/render.js';
 import {campaignBotInput,syncCampaignView} from '../assets/battle/campaign-view.js';
 import {FOES,HERO_LIST,SUPPORT_LIST,SPECIAL_LIST,WEAPONS,AMMO_LIST,normalizeConfig,launchLab,labContent} from './encounter.js';
 const $=id=>document.getElementById(id);
-const fields=['level','scenario','troops','fire','weapon','ammo','hero','support','heroLevel','special','specialLevel','foe','foeCount','speed','auto','hitbox','charged','hdArt','lowq'];
+const fields=['level','scenario','troops','fire','weapon','ammo','hero','support','heroLevel','special','specialLevel','foe','foeCount','speed','auto','hitbox','charged','hdArt','lowq','std'];
 const options=(id,list,empty)=>{const el=$(id);if(empty)el.add(new Option(empty,''));for(const x of list){const opt=new Option(x.label+(x.available===false?' · '+x.reason:''),x.id);opt.disabled=x.available===false;el.add(opt);}};
 options('level',Array.from({length:C1_LEVELS},(_,i)=>({id:String(i+1),label:'L'+(i+1)+' · '+biomeOf(i+1).name+' '+localOf(i+1)})));
 options('weapon',WEAPONS);options('ammo',AMMO_LIST,'없음');options('hero',HERO_LIST,'없음');options('support',SUPPORT_LIST,'없음');options('special',SPECIAL_LIST,'없음');options('foe',FOES);
@@ -43,7 +43,7 @@ $('skill').onclick=()=>{skill=true;};
 $('hitbox').onchange=()=>renderer?.setHitbox($('hitbox').checked);
 /* BT-HD04: 실제 전투에서 예전/고해상도 도트, 고화질(2×)/저사양(1×) 즉시 비교 */
 const artView=()=>{if(!renderer)return;renderer.setHD($('hdArt').checked);renderer.setQuality($('lowq').checked?'low':'high');};
-$('hdArt').onchange=artView;$('lowq').onchange=artView;
+$('std').onchange=()=>{writeQuery();location.reload();};$('hdArt').onchange=artView;$('lowq').onchange=artView;
 $('copy').onclick=async()=>{const url=writeQuery();try{await navigator.clipboard.writeText(url);$('status').textContent='조건 URL 복사 완료';}catch{$('status').textContent='주소창에 조건을 기록했습니다.';}};
 for(const [id,x] of [['left',-4],['center',0],['right',4]])$(id).onclick=()=>{target=x;};
 const cv=$('cv');cv.addEventListener('pointerdown',e=>{if(!run)return;drag={id:e.pointerId,x:e.clientX};target=run.screen.squad.x;cv.setPointerCapture(e.pointerId);});
@@ -54,7 +54,10 @@ window.addEventListener('keyup',e=>{if(keys.delete(e.key)&&run)target=run.screen
 let readyTimer;
 try{
   $('status').textContent='렌더러 및 도트 준비 중…';
-  renderer=createRenderer(cv);renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
+  // BT-S03 ?std=1: 표준 스프라이트(art-concepts/battle/sprite-standard)를 같은 종류 제품 시트 대신 HD 경로로 굽는다(검수 전용, 제품 저장·바인딩 불변)
+  let hdSource;
+  if(query.get('std')==='1'){const [{loadStandard},{createHDSource},{HD_SHEETS,HD_ENV}]=await Promise.all([import('./sprite-std.js'),import('../assets/pix/hd.js'),import('../assets/pix/hd-sheets.js')]);hdSource=createHDSource({...HD_SHEETS,...(await loadStandard()).swap},{env:HD_ENV});}
+  renderer=createRenderer(cv,{hdSource});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
   // Readiness can take longer on a phone. Keep the status and recovery link
   // visible rather than leaving an apparently broken disabled launch button.
   readyTimer=setTimeout(()=>{$('status').textContent='도트 준비가 지연되고 있습니다. 기본 도트로 다시 열 수 있습니다.';$('bootHelp').hidden=false;},10000);

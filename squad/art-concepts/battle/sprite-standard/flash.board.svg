@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="112" viewBox="0 -12 24 28">
+<!-- 안내판: 회색 = 프레임 rect, 청록 = 접지선(anchor y), 자주 원 = anchor, 빨강 + = 총구 -->
+<g transform="translate(0 4)"><polygon points="5,0.8 5.849,4.151 9.2,5 5.849,5.849 5,9.2 4.151,5.849 0.8,5 4.151,4.151" fill="#FFF4B0"/><circle cx="5" cy="5" r="1.2" fill="#FFFFFF"/></g><rect x="0" y="4" width="10" height="10" fill="none" stroke="#888" stroke-width="0.25"/><line x1="0" y1="14" x2="10" y2="14" stroke="#0aa" stroke-width="0.3"/><circle cx="5" cy="14" r="0.8" fill="none" stroke="#c0c" stroke-width="0.3"/><text x="0.5" y="-2" font-size="2.6" font-family="monospace">0 small</text>
+<g transform="translate(10 0)"><polygon points="7,0.8 8.273,5.727 13.2,7 8.273,8.273 7,13.2 5.727,8.273 0.8,7 5.727,5.727" fill="#FFF4B0"/><circle cx="7" cy="7" r="1.8" fill="#FFFFFF"/></g><rect x="10" y="0" width="14" height="14" fill="none" stroke="#888" stroke-width="0.25"/><line x1="10" y1="14" x2="24" y2="14" stroke="#0aa" stroke-width="0.3"/><circle cx="17" cy="14" r="0.8" fill="none" stroke="#c0c" stroke-width="0.3"/><text x="10.5" y="-2" font-size="2.6" font-family="monospace">1 big</text>
+</svg>

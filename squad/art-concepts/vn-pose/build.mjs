@@ -4,6 +4,10 @@ import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const actors=resolve(root,'art-concepts/br-character');
+const delivery=JSON.parse(readFileSync(resolve(root,'art-concepts/ART-DELIVERY.json'),'utf8'));
+const assets=new Map(delivery.assets.map(x=>[x.assetId,x]));
+const bindings=new Map(delivery.bindings.map(x=>[x.assetKey,x]));
+const demands=new Set(delivery.demands.map(x=>x.demandId));
 const out={};
 for(const folder of readdirSync(actors,{withFileTypes:true})){
   if(!folder.isDirectory())continue;
@@ -13,8 +17,16 @@ for(const folder of readdirSync(actors,{withFileTypes:true})){
   out[m.actorId]={};
   for(const [expression,slot] of Object.entries(m.slots)){
     if(!['happy','sad','serious','signature'].includes(expression))throw Error('Invalid expression '+expression);
+    const binding=bindings.get(slot.assetKey), asset=assets.get(binding?.assetId);
+    if(!binding || binding.status!=='APPROVED_ASSET' || !demands.has(binding.demandId) ||
+       !asset || asset.file.path!==slot.path || asset.semantic.actorId!==m.actorId ||
+       asset.semantic.expression!==expression || asset.semantic.variant!=='vn-pose' ||
+       asset.review.artReview!=='PASS' || asset.review.adoption!=='APPROVED')
+      throw Error('Invalid delivery '+slot.assetKey);
     const bytes=readFileSync(resolve(root,slot.path.replace(/^squad\//,'')));
-    if(createHash('sha256').update(bytes).digest('hex')!==slot.sha256)throw Error('Hash mismatch '+slot.path);
+    const hash=createHash('sha256').update(bytes).digest('hex');
+    if(hash!==slot.sha256 || hash!==asset.file.sha256 || bytes.length!==asset.file.bytes)
+      throw Error('Hash or size mismatch '+slot.path);
     out[m.actorId][expression]='./'+slot.path.replace(/^squad\//,'');
   }
 }
