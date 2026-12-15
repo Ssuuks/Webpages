@@ -1,0 +1,6440 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "61128373b8c36187a044337495387ae8b0e060f0",
+  "artDelivery": "../../art-concepts/ART-DELIVERY.json",
+  "approvalPolicy": "candidate is not user approval or product integration",
+  "assets": [
+    {
+      "id": "button.decorated.navy",
+      "path": "buttons/button-decorated-navy.png",
+      "category": "buttons",
+      "usage": "강조 보조 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          18,
+          23,
+          354,
+          79
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 354,
+      "height": 79,
+      "aspectRatio": 4.481012658227848,
+      "sha256": "4ef916473af3dcea8264bbeaad9f466241622ad7b5fd1b19cfafaef8eebb2cf8",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 2728,
+        "partialPixels": 92
+      },
+      "recommendedDisplay": [
+        175,
+        38
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        65,
+        12,
+        220,
+        50
+      ],
+      "states": {
+        "alternate": "button.disabled.gray"
+      },
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.primary.gold",
+      "path": "buttons/button-primary-gold.png",
+      "category": "buttons",
+      "usage": "주요 행동",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          18,
+          112,
+          354,
+          79
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 354,
+      "height": 79,
+      "aspectRatio": 4.481012658227848,
+      "sha256": "d3618eaa66921d8fe755e74fa6ced6263cc68d8cb20c7df49b1baaac9ac5754e",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 2728,
+        "partialPixels": 92
+      },
+      "recommendedDisplay": [
+        175,
+        38
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        65,
+        12,
+        220,
+        50
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.secondary.ivory",
+      "path": "buttons/button-secondary-ivory.png",
+      "category": "buttons",
+      "usage": "밝은 보조 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          21,
+          200,
+          346,
+          70
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 346,
+      "height": 70,
+      "aspectRatio": 4.942857142857143,
+      "sha256": "09dec519a5d1f1f4b10879f812f095093dd441f143463b30838d6c0f7185874b",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 2332,
+        "partialPixels": 76
+      },
+      "recommendedDisplay": [
+        171,
+        33
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        65,
+        10,
+        210,
+        46
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.disabled.gray",
+      "path": "buttons/button-disabled-gray.png",
+      "category": "buttons",
+      "usage": "비활성 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          22,
+          281,
+          344,
+          58
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 344,
+      "height": 58,
+      "aspectRatio": 5.931034482758621,
+      "sha256": "e4ad04d4033bc73e5c1cdc371e710392a452038823ba881ceb7600e700840023",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 2012,
+        "partialPixels": 60
+      },
+      "recommendedDisplay": [
+        170,
+        27
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        65,
+        8,
+        210,
+        38
+      ],
+      "states": {
+        "alternate": "button.decorated.navy"
+      },
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.control.next-double",
+      "path": "icons/icon-control-next-double.png",
+      "category": "icons",
+      "usage": "next-double",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          395,
+          24,
+          92,
+          66
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 92,
+      "height": 66,
+      "aspectRatio": 1.393939393939394,
+      "sha256": "51ec44092a7ff6cd06880016991ccfeea414773e0185fdc94697e11da1211cdb",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 880,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        44,
+        31
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.control.back",
+      "path": "icons/icon-control-back.png",
+      "category": "icons",
+      "usage": "back",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          395,
+          112,
+          92,
+          66
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 92,
+      "height": 66,
+      "aspectRatio": 1.393939393939394,
+      "sha256": "fb820c64cb0a104cabd8f4d8a52c43055b1195b9adebd7932808c5a3edf163a2",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 880,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        44,
+        31
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.control.close",
+      "path": "icons/icon-control-close.png",
+      "category": "icons",
+      "usage": "close",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          395,
+          198,
+          92,
+          66
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 92,
+      "height": 66,
+      "aspectRatio": 1.393939393939394,
+      "sha256": "c192674976cbffbc240e009ed904ca21a0b550963707916cafc0632c46a18874",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 880,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        44,
+        31
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.control.check",
+      "path": "icons/icon-control-check.png",
+      "category": "icons",
+      "usage": "check",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          395,
+          275,
+          92,
+          66
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 92,
+      "height": 66,
+      "aspectRatio": 1.393939393939394,
+      "sha256": "031cc9df4056d4e7333a42be8483a152058f9cefcd21f0936d86babab4e6555c",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 880,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        44,
+        31
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.action.attack",
+      "path": "icons/icon-action-attack.png",
+      "category": "icons",
+      "usage": "attack",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1114,
+          591,
+          74,
+          72
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 74,
+      "height": 72,
+      "aspectRatio": 1.0277777777777777,
+      "sha256": "6de18863aceace107aef1f481b9259c74b0daa5115cd265b4adb57fdaa250653",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 712,
+        "partialPixels": 36
+      },
+      "recommendedDisplay": [
+        35,
+        34
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.action.defense",
+      "path": "icons/icon-action-defense.png",
+      "category": "icons",
+      "usage": "defense",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1197,
+          591,
+          74,
+          72
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 74,
+      "height": 72,
+      "aspectRatio": 1.0277777777777777,
+      "sha256": "a6f9ff64bed32850b27e1cf171f83542b8df10aadfecf682b4905b7075cfeae9",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 712,
+        "partialPixels": 36
+      },
+      "recommendedDisplay": [
+        35,
+        34
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.action.aim",
+      "path": "icons/icon-action-aim.png",
+      "category": "icons",
+      "usage": "aim",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1281,
+          591,
+          74,
+          72
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 74,
+      "height": 72,
+      "aspectRatio": 1.0277777777777777,
+      "sha256": "1ac4b164a7dc64385e7a9a6544ac189affdee83fad71815957c30abe987c179d",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 712,
+        "partialPixels": 36
+      },
+      "recommendedDisplay": [
+        35,
+        34
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.action.speed",
+      "path": "icons/icon-action-speed.png",
+      "category": "icons",
+      "usage": "speed",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1365,
+          591,
+          74,
+          72
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 74,
+      "height": 72,
+      "aspectRatio": 1.0277777777777777,
+      "sha256": "12ad6fdcbc62f809aed6ed9cfb6fa30db5dc6ef21e203626f758ba2a44df06cf",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 712,
+        "partialPixels": 36
+      },
+      "recommendedDisplay": [
+        35,
+        34
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.action.scout",
+      "path": "icons/icon-action-scout.png",
+      "category": "icons",
+      "usage": "scout",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1448,
+          591,
+          74,
+          72
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 74,
+      "height": 72,
+      "aspectRatio": 1.0277777777777777,
+      "sha256": "e5fdc85061bfe5a16f510e3d748bac4ebd389dcc7904c77067c14a153b81836b",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 712,
+        "partialPixels": 36
+      },
+      "recommendedDisplay": [
+        35,
+        34
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.menu.flag",
+      "path": "icons/icon-menu-flag.png",
+      "category": "icons",
+      "usage": "flag",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1114,
+          684,
+          74,
+          73
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 74,
+      "height": 73,
+      "aspectRatio": 1.0136986301369864,
+      "sha256": "210c3a2fcbbbc327e148aedb7ca6f83efecd868bd9ccf028a8b564d8cf46bb39",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 752,
+        "partialPixels": 40
+      },
+      "recommendedDisplay": [
+        35,
+        35
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.menu.records",
+      "path": "icons/icon-menu-records.png",
+      "category": "icons",
+      "usage": "공통 메뉴 아이콘",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-03/sources/menu-icons-generated-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1095,
+          585,
+          328,
+          328
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/menu-icons-generated-v01.png"
+      },
+      "width": 328,
+      "height": 328,
+      "aspectRatio": 1,
+      "sha256": "c1bb684fbfac7f510303cfc473efcef58074438b0b1f6b9ca2d5bdbecb90b7ac",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 11452,
+        "partialPixels": 268
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.menu.roster",
+      "path": "icons/icon-menu-roster.png",
+      "category": "icons",
+      "usage": "공통 메뉴 아이콘",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-03/sources/menu-icons-generated-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1095,
+          111,
+          328,
+          328
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/menu-icons-generated-v01.png"
+      },
+      "width": 328,
+      "height": 328,
+      "aspectRatio": 1,
+      "sha256": "06c5becf58ea2d0bba1ebc8a72fd301005d8d93125069d667fbe5e132d18382e",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 11452,
+        "partialPixels": 268
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.menu.shop",
+      "path": "icons/icon-menu-shop.png",
+      "category": "icons",
+      "usage": "shop",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1366,
+          684,
+          74,
+          73
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 74,
+      "height": 73,
+      "aspectRatio": 1.0136986301369864,
+      "sha256": "43c1f4c8b875abf659e53a5d57e35884935220444c7036942d16a84a0086eeef",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 752,
+        "partialPixels": 40
+      },
+      "recommendedDisplay": [
+        35,
+        35
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.menu.facility",
+      "path": "icons/icon-menu-facility.png",
+      "category": "icons",
+      "usage": "facility",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1449,
+          684,
+          74,
+          73
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 74,
+      "height": 73,
+      "aspectRatio": 1.0136986301369864,
+      "sha256": "841f6950bf10a85405170dac0f5249016733d376a855f4f28fd313cfd156e990",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 752,
+        "partialPixels": 40
+      },
+      "recommendedDisplay": [
+        35,
+        35
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.menu.chat",
+      "path": "icons/icon-menu-chat.png",
+      "category": "icons",
+      "usage": "chat",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1124,
+          73,
+          92,
+          80
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 92,
+      "height": 80,
+      "aspectRatio": 1.15,
+      "sha256": "3dd9627a9b0690b83c469e06d0e7365155c06debcd3c89a99ff4321a48fc3d99",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 936,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        44,
+        38
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.menu.settings",
+      "path": "icons/icon-menu-settings.png",
+      "category": "icons",
+      "usage": "공통 메뉴 아이콘",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-03/sources/menu-icons-generated-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          604,
+          585,
+          328,
+          328
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/menu-icons-generated-v01.png"
+      },
+      "width": 328,
+      "height": 328,
+      "aspectRatio": 1,
+      "sha256": "82988a4a9ae62ce138810499f58514e8ae04b802f8e53930d99653d3edf0b57e",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 11452,
+        "partialPixels": 268
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "panel.standard.navy",
+      "path": "panels/panel-standard-navy.png",
+      "category": "panels",
+      "usage": "장식 정보 패널",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          610,
+          357,
+          475,
+          236
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 475,
+      "height": 236,
+      "aspectRatio": 2.01271186440678,
+      "sha256": "1b5af4a41dc6b9586dae835ac4ab1e552dad91847c91a7a480bcca48ff2add6b",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 3318,
+        "partialPixels": 62
+      },
+      "recommendedDisplay": [
+        236,
+        116
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        30,
+        25,
+        410,
+        175
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "panel.landscape.ivory",
+      "path": "panels/panel-landscape-ivory.png",
+      "category": "panels",
+      "usage": "밝은 정보 카드",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1111,
+          316,
+          408,
+          240
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 408,
+      "height": 240,
+      "aspectRatio": 1.7,
+      "sha256": "94cf09fd4af64205cf3d8096e2816e987aa78065d0f7fdf6f5027b598c585ef7",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 3128,
+        "partialPixels": 69
+      },
+      "recommendedDisplay": [
+        202,
+        118
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        25,
+        20,
+        350,
+        180
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "navigation.bottom.frame",
+      "path": "navigation/navigation-bottom-frame.png",
+      "category": "navigation",
+      "usage": "하단 통합바 후보",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          15,
+          803,
+          445,
+          78
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 445,
+      "height": 78,
+      "aspectRatio": 5.705128205128205,
+      "sha256": "ac0ff3b17f5447aabf6696d15c24de51902274f37467abf4c1443f2fd0395ceb",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 2256,
+        "partialPixels": 40
+      },
+      "recommendedDisplay": [
+        352,
+        59
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        18,
+        10,
+        405,
+        54
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "ornament.speech.ivory",
+      "path": "ornaments/ornament-speech-ivory.png",
+      "category": "ornaments",
+      "usage": "서사 말칸 후보",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          19,
+          634,
+          439,
+          157
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 439,
+      "height": 157,
+      "aspectRatio": 2.7961783439490446,
+      "sha256": "9e35c5051d65e8325dd2bb6670de12e736bd7a1b8ac563715f12ac3fe313d0f5",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 13705,
+        "partialPixels": 117
+      },
+      "recommendedDisplay": [
+        348,
+        122
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        26,
+        44,
+        390,
+        82
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "navigation.page.back",
+      "path": "navigation/navigation-page-back.png",
+      "category": "navigation",
+      "usage": "페이지 이동",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          22,
+          894,
+          46,
+          45
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 46,
+      "height": 45,
+      "aspectRatio": 1.0222222222222221,
+      "sha256": "505919d4c98c6bf5f7ca2f267b385e50ae3ec7c87cfdea9888f8f3e015d498c7",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 432,
+        "partialPixels": 28
+      },
+      "recommendedDisplay": [
+        28,
+        28
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "navigation.page.forward",
+      "path": "navigation/navigation-page-forward.png",
+      "category": "navigation",
+      "usage": "페이지 이동",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          88,
+          894,
+          46,
+          45
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 46,
+      "height": 45,
+      "aspectRatio": 1.0222222222222221,
+      "sha256": "f8a3d750ce0b548f934e5a8e20b0f0862014731f49db42a62229e322e6b3b554",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 432,
+        "partialPixels": 28
+      },
+      "recommendedDisplay": [
+        28,
+        28
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "control.checkbox.unchecked",
+      "path": "controls/control-checkbox-unchecked.png",
+      "category": "controls",
+      "usage": "체크박스",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          23,
+          964,
+          41,
+          41
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 41,
+      "height": 41,
+      "aspectRatio": 1,
+      "sha256": "ee669705d5cd473f681a81f40147b35195a49e12baa9b38158e2cceb56f4b95f",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 352,
+        "partialPixels": 20
+      },
+      "recommendedDisplay": [
+        24,
+        24
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {
+        "alternate": "control.checkbox.checked"
+      },
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "control.checkbox.checked",
+      "path": "controls/control-checkbox-checked.png",
+      "category": "controls",
+      "usage": "체크박스",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          89,
+          964,
+          41,
+          41
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 41,
+      "height": 41,
+      "aspectRatio": 1,
+      "sha256": "737745a8ccd1570f1533c537f971436188d072655a77490aa14197a00ae59c4f",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 352,
+        "partialPixels": 20
+      },
+      "recommendedDisplay": [
+        24,
+        24
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {
+        "alternate": "control.checkbox.unchecked"
+      },
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "control.checkbox.ivory",
+      "path": "controls/control-checkbox-ivory.png",
+      "category": "controls",
+      "usage": "체크박스",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          154,
+          964,
+          41,
+          41
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 41,
+      "height": 41,
+      "aspectRatio": 1,
+      "sha256": "a2c95e7510a0703fcf9fd616dbe9333091fd860da7a446ff33a1f85298d03980",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 352,
+        "partialPixels": 20
+      },
+      "recommendedDisplay": [
+        24,
+        24
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "control.radio.off",
+      "path": "controls/control-radio-off.png",
+      "category": "controls",
+      "usage": "라디오 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          235,
+          967,
+          35,
+          36
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 35,
+      "height": 36,
+      "aspectRatio": 0.9722222222222222,
+      "sha256": "1f851b857edf13a4e7abbd9ab1715781096427560c0cfac7c57efefa7424c724",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 452,
+        "partialPixels": 52
+      },
+      "recommendedDisplay": [
+        24,
+        24
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {
+        "alternate": "control.radio.on"
+      },
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "control.radio.on",
+      "path": "controls/control-radio-on.png",
+      "category": "controls",
+      "usage": "라디오 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          285,
+          967,
+          35,
+          36
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 35,
+      "height": 36,
+      "aspectRatio": 0.9722222222222222,
+      "sha256": "c9be8d21d5faddb45f5321b6e279921c47592a2cb2c9d37143a88fce5495867e",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 452,
+        "partialPixels": 52
+      },
+      "recommendedDisplay": [
+        24,
+        24
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {
+        "alternate": "control.radio.off"
+      },
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "control.toggle.on",
+      "path": "controls/control-toggle-on.png",
+      "category": "controls",
+      "usage": "토글 ON",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          350,
+          964,
+          77,
+          42
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 77,
+      "height": 42,
+      "aspectRatio": 1.8333333333333333,
+      "sha256": "c0fad9f4669646ec6cd4e467d15f0e829de02962b32022aa8cd0d30a75dce5a7",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 879,
+        "partialPixels": 79
+      },
+      "recommendedDisplay": [
+        52,
+        27
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {
+        "alternate": "control.toggle.off"
+      },
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "control.toggle.off",
+      "path": "controls/control-toggle-off.png",
+      "category": "controls",
+      "usage": "토글 OFF",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          443,
+          964,
+          75,
+          42
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
+      },
+      "width": 75,
+      "height": 42,
+      "aspectRatio": 1.7857142857142858,
+      "sha256": "14c8a803a709d8be9daad335a1bbaf876a2b99230f59414a8fd5f99cea299204",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 824,
+        "partialPixels": 78
+      },
+      "recommendedDisplay": [
+        52,
+        27
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {
+        "alternate": "control.toggle.on"
+      },
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.pause",
+      "path": "hud/hud-pause.png",
+      "category": "hud",
+      "usage": "전투 일시정지",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1389,
+          18,
+          131,
+          132
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
+      },
+      "width": 131,
+      "height": 132,
+      "aspectRatio": 0.9924242424242424,
+      "sha256": "526491de7096d29dabf4327cb3b648954899c33cbad08757994d3d47b79beb55",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 4412,
+        "partialPixels": 256
+      },
+      "recommendedDisplay": [
+        44,
+        44
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.battle.attack",
+      "path": "icons/icon-battle-attack.png",
+      "category": "icons",
+      "usage": "attack",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1234,
+          213,
+          89,
+          89
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
+      },
+      "width": 89,
+      "height": 89,
+      "aspectRatio": 1,
+      "sha256": "9ad16cea74db4cf92f655287902516f9466e8b8e6d5eb428e53ce24a64eb5bb4",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 960,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.battle.defense",
+      "path": "icons/icon-battle-defense.png",
+      "category": "icons",
+      "usage": "defense",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1333,
+          213,
+          89,
+          89
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
+      },
+      "width": 89,
+      "height": 89,
+      "aspectRatio": 1,
+      "sha256": "7e1eff93da5c3d3c77fff20e412c000d8150ef18b257a5c72acfdcf628958a6c",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 960,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.battle.movement",
+      "path": "icons/icon-battle-movement.png",
+      "category": "icons",
+      "usage": "movement",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1432,
+          213,
+          89,
+          89
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
+      },
+      "width": 89,
+      "height": 89,
+      "aspectRatio": 1,
+      "sha256": "c402094af0d46c11b1f3bcf303d681d953e80fe00d81bc6cd3486eafa56f262f",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 960,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.battle.growth",
+      "path": "icons/icon-battle-growth.png",
+      "category": "icons",
+      "usage": "growth",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1234,
+          324,
+          89,
+          89
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
+      },
+      "width": 89,
+      "height": 89,
+      "aspectRatio": 1,
+      "sha256": "d75a32bbf9e3167c560697806e1d17d29fa81e429316895c9f68bdb055def52a",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 960,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.battle.aim",
+      "path": "icons/icon-battle-aim.png",
+      "category": "icons",
+      "usage": "aim",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1333,
+          324,
+          89,
+          89
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
+      },
+      "width": 89,
+      "height": 89,
+      "aspectRatio": 1,
+      "sha256": "d08e9cee42c5b9957857b57fb2bbcf9ddfd2c0063071f2b2abcf58cb7d384942",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 960,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.battle.duration",
+      "path": "icons/icon-battle-duration.png",
+      "category": "icons",
+      "usage": "duration",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1432,
+          324,
+          89,
+          89
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
+      },
+      "width": 89,
+      "height": 89,
+      "aspectRatio": 1,
+      "sha256": "cd91a8d0ddf6d5d6f2baf7c249240140c98cf4deecd6317f4b778d367001b27a",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 960,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "card.tactical.attack",
+      "path": "cards/card-tactical-attack.png",
+      "category": "cards",
+      "usage": "전술 카드 주제별 프레임(등급 아님)",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          256,
+          187,
+          222,
+          298
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
+      },
+      "width": 222,
+      "height": 298,
+      "aspectRatio": 0.7449664429530202,
+      "sha256": "70e592cc8be5e635dd5a5af3abc8706125faffc232344e07af4abd1d26bbd148",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 7810,
+        "partialPixels": 122
+      },
+      "recommendedDisplay": [
+        110,
+        147
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        15,
+        200,
+        192,
+        65
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "card.tactical.burst",
+      "path": "cards/card-tactical-burst.png",
+      "category": "cards",
+      "usage": "전술 카드 주제별 프레임(등급 아님)",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          497,
+          187,
+          222,
+          298
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
+      },
+      "width": 222,
+      "height": 298,
+      "aspectRatio": 0.7449664429530202,
+      "sha256": "28cb960fd7742137890ca5462bdad0412ebedbc94d1e36e9a951713ea4a7a2a4",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 7810,
+        "partialPixels": 122
+      },
+      "recommendedDisplay": [
+        110,
+        147
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        15,
+        200,
+        192,
+        65
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "card.tactical.flag",
+      "path": "cards/card-tactical-flag.png",
+      "category": "cards",
+      "usage": "전술 카드 주제별 프레임(등급 아님)",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          737,
+          187,
+          222,
+          298
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
+      },
+      "width": 222,
+      "height": 298,
+      "aspectRatio": 0.7449664429530202,
+      "sha256": "206823326b6f435235bfd03c28c4d1d23a8445bf5d4f8e40e3de5d2c900100e7",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 7810,
+        "partialPixels": 122
+      },
+      "recommendedDisplay": [
+        110,
+        147
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        15,
+        200,
+        192,
+        65
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "card.tactical.recovery",
+      "path": "cards/card-tactical-recovery.png",
+      "category": "cards",
+      "usage": "전술 카드 주제별 프레임(등급 아님)",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          978,
+          187,
+          222,
+          298
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
+      },
+      "width": 222,
+      "height": 298,
+      "aspectRatio": 0.7449664429530202,
+      "sha256": "9323a04800a09862b69148ce1481a1f35c1817d635e22ed0a39fc1ec3f7ba85e",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 7810,
+        "partialPixels": 122
+      },
+      "recommendedDisplay": [
+        110,
+        147
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        15,
+        200,
+        192,
+        65
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.info.navy",
+      "path": "hud/hud-info-navy.png",
+      "category": "hud",
+      "usage": "전투 정보 패널",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          653,
+          842,
+          333,
+          148
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
+      },
+      "width": 333,
+      "height": 148,
+      "aspectRatio": 2.25,
+      "sha256": "4d064f91c473f253933a059243bcd6b2b8780d693197a10170ec022494a1495a",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 2220,
+        "partialPixels": 52
+      },
+      "recommendedDisplay": [
+        164,
+        72
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        17,
+        30,
+        295,
+        100
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.result.retry",
+      "path": "buttons/button-result-retry.png",
+      "category": "buttons",
+      "usage": "결과 화면 행동",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1015,
+          866,
+          172,
+          104
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
+      },
+      "width": 172,
+      "height": 104,
+      "aspectRatio": 1.6538461538461537,
+      "sha256": "a925418d439f44e69cccea63931a54f27734eadac82b5c4b780766120d28e54d",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 1700,
+        "partialPixels": 72
+      },
+      "recommendedDisplay": [
+        84,
+        50
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.result.next",
+      "path": "buttons/button-result-next.png",
+      "category": "buttons",
+      "usage": "결과 화면 행동",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1204,
+          866,
+          154,
+          104
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
+      },
+      "width": 154,
+      "height": 104,
+      "aspectRatio": 1.4807692307692308,
+      "sha256": "7573786bc8b387aaeab58c9b307600f485232427ec56e380544398a37a1f2f18",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 1628,
+        "partialPixels": 72
+      },
+      "recommendedDisplay": [
+        84,
+        50
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.result.home",
+      "path": "buttons/button-result-home.png",
+      "category": "buttons",
+      "usage": "결과 화면 행동",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1374,
+          866,
+          149,
+          104
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
+      },
+      "width": 149,
+      "height": 104,
+      "aspectRatio": 1.4326923076923077,
+      "sha256": "b94276acbcc96a78fff73966d24fcfe2d8e3c5cfba9c503f785cc73d90416fbd",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 1608,
+        "partialPixels": 72
+      },
+      "recommendedDisplay": [
+        84,
+        50
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "panel.modal.titled",
+      "path": "panels/panel-modal-titled.png",
+      "category": "panels",
+      "usage": "제목 있는 정보 프레임",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          15,
+          816,
+          613,
+          184
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
+      },
+      "width": 613,
+      "height": 184,
+      "aspectRatio": 3.3315217391304346,
+      "sha256": "7c96455097ee0d25608d389453e58c6f435d8e7692254c2cc39f04ababe5cc43",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 11560,
+        "partialPixels": 131
+      },
+      "recommendedDisplay": [
+        305,
+        90
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        26,
+        70,
+        565,
+        100
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.secondary.navy",
+      "path": "buttons/button-secondary-navy.png",
+      "category": "buttons",
+      "usage": "보조 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1213,
+          515,
+          310,
+          69
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
+      },
+      "width": 310,
+      "height": 69,
+      "aspectRatio": 4.492753623188406,
+      "sha256": "70e77f75379d051d96d7f0fd21336c8b8091c3d0a4fba7b969d1a90aae9fe8bd",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 3228,
+        "partialPixels": 122
+      },
+      "recommendedDisplay": [
+        154,
+        33
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        35,
+        10,
+        238,
+        48
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.secondary.paper",
+      "path": "buttons/button-secondary-paper.png",
+      "category": "buttons",
+      "usage": "밝은 보조 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1213,
+          597,
+          310,
+          69
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
+      },
+      "width": 310,
+      "height": 69,
+      "aspectRatio": 4.492753623188406,
+      "sha256": "2f27df6ab1c719b4eb205ff0ae9b988a21693da1dc84b3dcf1cddc3f39ddd03d",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 3228,
+        "partialPixels": 122
+      },
+      "recommendedDisplay": [
+        154,
+        33
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        35,
+        10,
+        238,
+        48
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.compact.navy",
+      "path": "buttons/button-compact-navy.png",
+      "category": "buttons",
+      "usage": "소형 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1219,
+          702,
+          101,
+          47
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
+      },
+      "width": 101,
+      "height": 47,
+      "aspectRatio": 2.148936170212766,
+      "sha256": "df51875558f3283f6b21b579a66d155db03cfbeca57cc31ea3782c2967cd5142",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 720,
+        "partialPixels": 36
+      },
+      "recommendedDisplay": [
+        64,
+        29
+      ],
+      "renderMode": "horizontal-expand",
+      "contentSafeArea": [
+        10,
+        7,
+        77,
+        28
+      ],
+      "states": {
+        "alternate": "button.compact.disabled"
+      },
+      "status": {
+        "production": "complete",
+        "review": "candidate-slice-browser-unverified",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "slice": {
+        "left": 12,
+        "right": 12,
+        "top": 10,
+        "bottom": 10,
+        "unit": "px",
+        "basis": "2px transparent margin + 9px traced corner; horizontal expansion only"
+      }
+    },
+    {
+      "id": "button.compact.ivory",
+      "path": "buttons/button-compact-ivory.png",
+      "category": "buttons",
+      "usage": "소형 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1323,
+          702,
+          101,
+          47
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
+      },
+      "width": 101,
+      "height": 47,
+      "aspectRatio": 2.148936170212766,
+      "sha256": "aa2fcc0ac5e97e0f44e8487ea86526124a84138d051464db064a198ebf21aa61",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 720,
+        "partialPixels": 36
+      },
+      "recommendedDisplay": [
+        64,
+        29
+      ],
+      "renderMode": "horizontal-expand",
+      "contentSafeArea": [
+        10,
+        7,
+        77,
+        28
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate-slice-browser-unverified",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "slice": {
+        "left": 12,
+        "right": 12,
+        "top": 10,
+        "bottom": 10,
+        "unit": "px",
+        "basis": "2px transparent margin + 9px traced corner; horizontal expansion only"
+      }
+    },
+    {
+      "id": "button.compact.disabled",
+      "path": "buttons/button-compact-disabled.png",
+      "category": "buttons",
+      "usage": "소형 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1423,
+          702,
+          101,
+          47
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
+      },
+      "width": 101,
+      "height": 47,
+      "aspectRatio": 2.148936170212766,
+      "sha256": "d3f2d29ba8cf038d7f948b217be0c0b508da5d6634616a799a43cfad18ba283c",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 720,
+        "partialPixels": 36
+      },
+      "recommendedDisplay": [
+        64,
+        29
+      ],
+      "renderMode": "horizontal-expand",
+      "contentSafeArea": [
+        10,
+        7,
+        77,
+        28
+      ],
+      "states": {
+        "alternate": "button.compact.navy"
+      },
+      "status": {
+        "production": "complete",
+        "review": "candidate-slice-browser-unverified",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "slice": {
+        "left": 12,
+        "right": 12,
+        "top": 10,
+        "bottom": 10,
+        "unit": "px",
+        "basis": "2px transparent margin + 9px traced corner; horizontal expansion only"
+      }
+    },
+    {
+      "id": "navigation.control.back",
+      "path": "navigation/navigation-control-back.png",
+      "category": "navigation",
+      "usage": "관리 화면 제어",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1228,
+          776,
+          60,
+          60
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
+      },
+      "width": 60,
+      "height": 60,
+      "aspectRatio": 1,
+      "sha256": "3c5bbd3f27f1fb2e9a2f978695fce7ab465fe820c44760540805ee4be04831d7",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 644,
+        "partialPixels": 40
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "navigation.control.forward",
+      "path": "navigation/navigation-control-forward.png",
+      "category": "navigation",
+      "usage": "관리 화면 제어",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1305,
+          776,
+          60,
+          60
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
+      },
+      "width": 60,
+      "height": 60,
+      "aspectRatio": 1,
+      "sha256": "498bc648c42b83b4fc2fb6d523e6e6d1b07bf06b63ed630475796a7adb3d0045",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 644,
+        "partialPixels": 40
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "navigation.control.home",
+      "path": "navigation/navigation-control-home.png",
+      "category": "navigation",
+      "usage": "관리 화면 제어",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1381,
+          776,
+          60,
+          60
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
+      },
+      "width": 60,
+      "height": 60,
+      "aspectRatio": 1,
+      "sha256": "f25e1e51d81d84f0ddbb4a8a086cf94fea1911b7cd3a89b57208dfe685d0e5b1",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 644,
+        "partialPixels": 40
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "navigation.control.settings",
+      "path": "navigation/navigation-control-settings.png",
+      "category": "navigation",
+      "usage": "관리 화면 제어",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1457,
+          776,
+          60,
+          60
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
+      },
+      "width": 60,
+      "height": 60,
+      "aspectRatio": 1,
+      "sha256": "ecb81d7c9639b25a8884de67c15cb816a1e414fc979e92fbafaf2cc953627f47",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 644,
+        "partialPixels": 40
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.menu.campfire",
+      "path": "icons/icon-menu-campfire.png",
+      "category": "icons",
+      "usage": "공통 메뉴 아이콘",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-03/sources/menu-icons-generated-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          111,
+          111,
+          328,
+          328
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/menu-icons-generated-v01.png"
+      },
+      "width": 328,
+      "height": 328,
+      "aspectRatio": 1,
+      "sha256": "2dcf78368a0905dfb1f8e4e454e2e10b841a3be9a99c783be02d0fcb8710aa89",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 11452,
+        "partialPixels": 268
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.menu.map",
+      "path": "icons/icon-menu-map.png",
+      "category": "icons",
+      "usage": "공통 메뉴 아이콘",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-03/sources/menu-icons-generated-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          604,
+          111,
+          328,
+          328
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/menu-icons-generated-v01.png"
+      },
+      "width": 328,
+      "height": 328,
+      "aspectRatio": 1,
+      "sha256": "6fa2e0ec7017ad6eb57ebe0a07656312f633748c4c598a3ee3b76bd10a4dc129",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 11452,
+        "partialPixels": 268
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.resource.coins",
+      "path": "icons/icon-resource-coins.png",
+      "category": "icons",
+      "usage": "공통 메뉴 아이콘",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-03/sources/menu-icons-generated-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          111,
+          585,
+          328,
+          328
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/menu-icons-generated-v01.png"
+      },
+      "width": 328,
+      "height": 328,
+      "aspectRatio": 1,
+      "sha256": "8ba111727d018680f79eda7e5cc74d22963308294343542e8b1f3c250804e369",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 11452,
+        "partialPixels": 268
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.sortie.hero",
+      "path": "buttons/button-sortie-hero.webp",
+      "category": "buttons",
+      "usage": "출격 전용, 텍스트 포함 보존",
+      "source": {
+        "path": "squad/assets/town/camp-sortie-v06.webp",
+        "ref": "95924dfa53bd5e99cc1f0aab023d49fdc444dddb",
+        "version": "v06",
+        "method": "unchanged source blob"
+      },
+      "width": 720,
+      "height": 240,
+      "aspectRatio": 3,
+      "sha256": "519f9d1869096b185c58b80a5cea1e20fedb08a9bb8a6b2ea82023d0af65da00",
+      "transparent": true,
+      "alpha": {
+        "verified": "format flag only; not pixel scanned"
+      },
+      "recommendedDisplay": [
+        270,
+        86
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "reused",
+        "review": "needs-edge-cleanup",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "containsBakedText": true
+    },
+    {
+      "id": "result.chapter.medal",
+      "path": "results/result-chapter-medal.webp",
+      "category": "results",
+      "usage": "기존 장 완료 메달",
+      "source": {
+        "path": "squad/assets/vn-ui/completion-medal-v02.webp",
+        "ref": "61128373b8c36187a044337495387ae8b0e060f0",
+        "version": "v02",
+        "method": "unchanged source blob"
+      },
+      "width": 640,
+      "height": 640,
+      "aspectRatio": 1,
+      "sha256": "39489d32cf2a3bbcf4f796cf02c424ec771dc64bdcfa32a38c0ef23701e71863",
+      "transparent": true,
+      "alpha": {
+        "verified": "format flag only; not pixel scanned"
+      },
+      "recommendedDisplay": [
+        120,
+        120
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "reused",
+        "review": "reused-candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "containsBakedText": false
+    },
+    {
+      "id": "ornament.emblem.formal",
+      "path": "ornaments/ornament-emblem-formal.png",
+      "category": "ornaments",
+      "usage": "정식 문장",
+      "source": {
+        "path": "squad/art-concepts/common-emblem/squad-emblem-formal-v01.png",
+        "ref": "61128373b8c36187a044337495387ae8b0e060f0",
+        "version": "v01",
+        "method": "unchanged source blob"
+      },
+      "width": 1199,
+      "height": 1312,
+      "aspectRatio": 0.9138719512195121,
+      "sha256": "086bf4e21d31d7df2c9e5ca5b1d43adbd480f7fe37818b88baab1726376e85ee",
+      "transparent": true,
+      "alpha": {
+        "verified": "format flag only; not pixel scanned"
+      },
+      "recommendedDisplay": [
+        110,
+        120
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "reused",
+        "review": "canon-design-product-edge-review",
+        "userAccepted": true,
+        "productLinked": false
+      },
+      "containsBakedText": false
+    },
+    {
+      "id": "ornament.emblem.simple",
+      "path": "ornaments/ornament-emblem-simple.png",
+      "category": "ornaments",
+      "usage": "약식 문장",
+      "source": {
+        "path": "squad/art-concepts/common-emblem/squad-emblem-simple-v01.png",
+        "ref": "61128373b8c36187a044337495387ae8b0e060f0",
+        "version": "v01",
+        "method": "unchanged source blob"
+      },
+      "width": 2007,
+      "height": 783,
+      "aspectRatio": 2.5632183908045976,
+      "sha256": "2bddd3988f32046f65a6d18d066923d08370d31e17315727179254d27bcd1eb5",
+      "transparent": true,
+      "alpha": {
+        "verified": "format flag only; not pixel scanned"
+      },
+      "recommendedDisplay": [
+        110,
+        43
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "reused",
+        "review": "canon-design-product-edge-review",
+        "userAccepted": true,
+        "productLinked": false
+      },
+      "containsBakedText": false
+    },
+    {
+      "id": "result.victory.banner",
+      "path": "results/result-victory-banner.webp",
+      "category": "results",
+      "usage": "승리 배너 원본 파생 후보",
+      "source": {
+        "path": "squad/assets/ux-r-art/painted/result-victory-v01.webp",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "method": "unchanged source blob"
+      },
+      "width": 471,
+      "height": 215,
+      "aspectRatio": 2.1906976744186046,
+      "sha256": "58abebbacbbaccd8b100a024a26cafe1baa69cc5e147797907f80202c728cee8",
+      "transparent": true,
+      "alpha": {
+        "verified": "format flag only; not pixel scanned"
+      },
+      "recommendedDisplay": [
+        235,
+        108
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "reused",
+        "review": "needs-edge-cleanup",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "containsBakedText": false
+    },
+    {
+      "id": "result.defeat.banner",
+      "path": "results/result-defeat-banner.webp",
+      "category": "results",
+      "usage": "패배 배너 원본 파생 후보",
+      "source": {
+        "path": "squad/assets/ux-r-art/painted/result-defeat-v01.webp",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "method": "unchanged source blob"
+      },
+      "width": 452,
+      "height": 213,
+      "aspectRatio": 2.1220657276995305,
+      "sha256": "bb0a9cec189eabd3895ec76a6f9012a3614efe2bddf7200a55dd8d8dfb468ab3",
+      "transparent": true,
+      "alpha": {
+        "verified": "format flag only; not pixel scanned"
+      },
+      "recommendedDisplay": [
+        226,
+        107
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "reused",
+        "review": "needs-edge-cleanup",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "containsBakedText": false
+    },
+    {
+      "id": "panel.plain.navy",
+      "path": "panels/panel-plain-navy.png",
+      "category": "panels",
+      "usage": "간결한 네이비 정보 패널",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          38,
+          60,
+          448,
+          186
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 448,
+      "height": 186,
+      "aspectRatio": 2.4086021505376345,
+      "sha256": "97741450e0e353e28417914ef54bdc89bb2a14d7c77bdd5d4295e15953975d92",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 5069,
+        "partialPixels": 3524
+      },
+      "recommendedDisplay": [
+        220,
+        91
+      ],
+      "renderMode": "9-slice",
+      "contentSafeArea": [
+        29,
+        24,
+        390,
+        138
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate-slice-browser-unverified",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "slice": {
+        "top": 27,
+        "right": 27,
+        "bottom": 27,
+        "left": 27,
+        "unit": "px",
+        "basis": "20px bevel + 4px margin + 3px guard; texture center stretch candidate"
+      }
+    },
+    {
+      "id": "panel.plain.ivory",
+      "path": "panels/panel-plain-ivory.png",
+      "category": "panels",
+      "usage": "아이보리 정보 패널",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          543,
+          60,
+          452,
+          186
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 452,
+      "height": 186,
+      "aspectRatio": 2.4301075268817205,
+      "sha256": "d248e91d79be21e8fa20ad6fa7d62c5f5994ca35757ec6b18646c96bbea4c60e",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 5252,
+        "partialPixels": 3468
+      },
+      "recommendedDisplay": [
+        222,
+        91
+      ],
+      "renderMode": "9-slice",
+      "contentSafeArea": [
+        29,
+        24,
+        394,
+        138
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate-slice-browser-unverified",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "slice": {
+        "top": 27,
+        "right": 27,
+        "bottom": 27,
+        "left": 27,
+        "unit": "px",
+        "basis": "20px bevel + 4px margin + 3px guard"
+      }
+    },
+    {
+      "id": "panel.glass.navy",
+      "path": "panels/panel-glass-navy.png",
+      "category": "panels",
+      "usage": "광택 반투명 네이비 패널",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          1050,
+          60,
+          449,
+          186
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 449,
+      "height": 186,
+      "aspectRatio": 2.413978494623656,
+      "sha256": "7ee488fc06049c3585a9727b981168bc463a560ffdff7080c86c66e90b6cf8f0",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 5370,
+        "partialPixels": 67192
+      },
+      "recommendedDisplay": [
+        220,
+        91
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        29,
+        24,
+        390,
+        138
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "card.frame.normal",
+      "path": "cards/card-frame-normal.png",
+      "category": "cards",
+      "usage": "동료 및 아이템 기본 카드",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          121,
+          308,
+          288,
+          374
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 288,
+      "height": 374,
+      "aspectRatio": 0.7700534759358288,
+      "sha256": "d91a1a89d14da58d03d10a31aa8371b172b94b3b7edea8af039195a1d1131bb2",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 72808,
+        "partialPixels": 7537
+      },
+      "recommendedDisplay": [
+        140,
+        182
+      ],
+      "renderMode": "ornament-overlay",
+      "contentSafeArea": [
+        26,
+        44,
+        236,
+        286
+      ],
+      "states": {
+        "selected": "card.frame.selected",
+        "locked": "card.frame.locked"
+      },
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "card.frame.selected",
+      "path": "cards/card-frame-selected.png",
+      "category": "cards",
+      "usage": "선택 상태 카드",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          624,
+          308,
+          288,
+          374
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 288,
+      "height": 374,
+      "aspectRatio": 0.7700534759358288,
+      "sha256": "1d9a31dddd5e1760b3d5f8dfa59c71bf9a8c288e5419ccee601810f08b974fae",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 71766,
+        "partialPixels": 7886
+      },
+      "recommendedDisplay": [
+        140,
+        182
+      ],
+      "renderMode": "ornament-overlay",
+      "contentSafeArea": [
+        26,
+        44,
+        236,
+        286
+      ],
+      "states": {
+        "normal": "card.frame.normal"
+      },
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "card.frame.locked",
+      "path": "cards/card-frame-locked.png",
+      "category": "cards",
+      "usage": "잠금 카드",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          1127,
+          308,
+          288,
+          374
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 288,
+      "height": 374,
+      "aspectRatio": 0.7700534759358288,
+      "sha256": "2bdf4d7fd8d33725565bd8cbf36a159b9f6b24c190bada5ac30ec7c2815f5c6f",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 72346,
+        "partialPixels": 7585
+      },
+      "recommendedDisplay": [
+        140,
+        182
+      ],
+      "renderMode": "ornament-overlay",
+      "contentSafeArea": [
+        26,
+        44,
+        236,
+        286
+      ],
+      "states": {
+        "normal": "card.frame.normal"
+      },
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.gauge.boss.frame",
+      "path": "hud/hud-gauge-boss-frame.png",
+      "category": "hud",
+      "usage": "보스 또는 주요 게이지 외곽",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          23,
+          733,
+          509,
+          105
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 509,
+      "height": 105,
+      "aspectRatio": 4.847619047619047,
+      "sha256": "2667722c7f4818204e13cea4c95c85e7caec88e2381700f72371353a3365bdc8",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 36347,
+        "partialPixels": 6225
+      },
+      "recommendedDisplay": [
+        255,
+        52
+      ],
+      "renderMode": "gauge-frame",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.gauge.compact.frame",
+      "path": "hud/hud-gauge-compact-frame.png",
+      "category": "hud",
+      "usage": "소형 게이지 외곽",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          40,
+          901,
+          475,
+          57
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 475,
+      "height": 57,
+      "aspectRatio": 8.333333333333334,
+      "sha256": "9ece5e29de331bcbbecc5e2c89a372f5bfa08c9413f189717f693b29bebcc03f",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 15611,
+        "partialPixels": 6349
+      },
+      "recommendedDisplay": [
+        233,
+        24
+      ],
+      "renderMode": "gauge-frame",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.gauge.fill.red",
+      "path": "hud/hud-gauge-fill-red.png",
+      "category": "hud",
+      "usage": "체력 게이지 채움",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          560,
+          759,
+          445,
+          49
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 445,
+      "height": 49,
+      "aspectRatio": 9.081632653061224,
+      "sha256": "7fd643128a277273ce70c23f9c429209c7155dfd593ad84ecbd0a605feba66b3",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 4727,
+        "partialPixels": 2650
+      },
+      "recommendedDisplay": [
+        210,
+        19
+      ],
+      "renderMode": "gauge-fill",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.gauge.fill.cyan",
+      "path": "hud/hud-gauge-fill-cyan.png",
+      "category": "hud",
+      "usage": "청색 진행 게이지 채움",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          1058,
+          759,
+          445,
+          49
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 445,
+      "height": 49,
+      "aspectRatio": 9.081632653061224,
+      "sha256": "2baeb83a1fa5d406456a05ad8d9f3b0d70d759737ca7f15338bdeabc4bf5751a",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 4727,
+        "partialPixels": 2718
+      },
+      "recommendedDisplay": [
+        210,
+        19
+      ],
+      "renderMode": "gauge-fill",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.gauge.fill.gold",
+      "path": "hud/hud-gauge-fill-gold.png",
+      "category": "hud",
+      "usage": "금색 진행 게이지 채움",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          558,
+          904,
+          441,
+          49
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 441,
+      "height": 49,
+      "aspectRatio": 9,
+      "sha256": "23c365fb3535c94dddfd6d9e4aaeecb192b4d73cddf08cb384257bc9f6cd4322",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 4656,
+        "partialPixels": 3005
+      },
+      "recommendedDisplay": [
+        210,
+        19
+      ],
+      "renderMode": "gauge-fill",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "control.slider.track",
+      "path": "controls/control-slider-track.png",
+      "category": "controls",
+      "usage": "슬라이더 트랙",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          1058,
+          907,
+          352,
+          42
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 352,
+      "height": 42,
+      "aspectRatio": 8.380952380952381,
+      "sha256": "6ecc5963def619efa1471c662d82301f7edc76ffb6b6fbe05b019549b3cdd14d",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 3392,
+        "partialPixels": 2133
+      },
+      "recommendedDisplay": [
+        171,
+        16
+      ],
+      "renderMode": "horizontal-expand",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate-slice-browser-unverified",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "slice": {
+        "top": 9,
+        "right": 22,
+        "bottom": 9,
+        "left": 22,
+        "unit": "px",
+        "basis": "rounded ends plus crop margin"
+      }
+    },
+    {
+      "id": "control.slider.knob",
+      "path": "controls/control-slider-knob.png",
+      "category": "controls",
+      "usage": "슬라이더 손잡이",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          1434,
+          897,
+          63,
+          62
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 63,
+      "height": 62,
+      "aspectRatio": 1.0161290322580645,
+      "sha256": "8530ea007b9af4954cfd0ec3b11d23dc2a0d0f591e038c6168dc60aafec1e069",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 1650,
+        "partialPixels": 416
+      },
+      "recommendedDisplay": [
+        26,
+        26
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.site.headquarters",
+      "path": "icons/icon-site-headquarters-v01.png",
+      "category": "icons",
+      "usage": "지휘본부",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          84,
+          57,
+          327,
+          325
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 325,
+      "aspectRatio": 1.0061538461538462,
+      "sha256": "8e77bcb6e195b2c0737476f1f4fc047d14d8ef486fab2314ff3cccd214a452b4",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16866,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.site.village",
+      "path": "icons/icon-site-village-v01.png",
+      "category": "icons",
+      "usage": "마을",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          481,
+          57,
+          327,
+          325
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 325,
+      "aspectRatio": 1.0061538461538462,
+      "sha256": "8d61c22e42bdbd45dc5723bc3ab7b0783e99a6fcac8715984dbc725dbafae558",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16852,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.site.training",
+      "path": "icons/icon-site-training-v01.png",
+      "category": "icons",
+      "usage": "훈련",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          878,
+          57,
+          327,
+          325
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 325,
+      "aspectRatio": 1.0061538461538462,
+      "sha256": "481aa5f9895d99602034ef3991d6249c2b573a4234143f769a18c5fe37ac390f",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16809,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.site.maintenance",
+      "path": "icons/icon-site-maintenance-v01.png",
+      "category": "icons",
+      "usage": "정비",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          84,
+          436,
+          327,
+          325
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 325,
+      "aspectRatio": 1.0061538461538462,
+      "sha256": "048b7902fed35cedea496fdb44dfb29d4efc341471439d16d4ea40634cf3ddeb",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 17024,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.bond.relationship",
+      "path": "icons/icon-bond-relationship-v01.png",
+      "category": "icons",
+      "usage": "인연",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          481,
+          436,
+          327,
+          325
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 325,
+      "aspectRatio": 1.0061538461538462,
+      "sha256": "082f0a4a217cb51e401e1a8cea5c530a022a6d4fddac03f5f8bbf24813d87616",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 17004,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.site.infirmary",
+      "path": "icons/icon-site-infirmary-v01.png",
+      "category": "icons",
+      "usage": "의무실",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          878,
+          436,
+          327,
+          325
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 325,
+      "aspectRatio": 1.0061538461538462,
+      "sha256": "8ed081d3a963e0ff0430bd2537218691ac70356d529c17e8e3c1c260ff5f34f8",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16953,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "catalogRefs": [
+        "bfacility:infirmary"
+      ]
+    },
+    {
+      "id": "icon.site.warehouse",
+      "path": "icons/icon-site-warehouse-v01.png",
+      "category": "icons",
+      "usage": "창고",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          84,
+          816,
+          327,
+          324
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 324,
+      "aspectRatio": 1.0092592592592593,
+      "sha256": "67d7786eef911e43cdcb7de085b758401128f24ccbe98daa6a04554f0e605f25",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16692,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.site.shop",
+      "path": "icons/icon-site-shop-v01.png",
+      "category": "icons",
+      "usage": "상점",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          481,
+          816,
+          327,
+          324
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 324,
+      "aspectRatio": 1.0092592592592593,
+      "sha256": "edd5263b6f7aa7f6102bd999e6443323ebce7d732833bf97bf6df27a2317563e",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16727,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.record.memorial",
+      "path": "icons/icon-record-memorial-v01.png",
+      "category": "icons",
+      "usage": "추모",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          878,
+          816,
+          327,
+          324
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 324,
+      "aspectRatio": 1.0092592592592593,
+      "sha256": "9d1801bea23e3a7ea5f801bbe2a51278da44d42e5c049019b31c697c213b9016",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16690,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.story.archive",
+      "path": "icons/icon-story-archive-v01.png",
+      "category": "icons",
+      "usage": "지난 이야기",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          36,
+          35,
+          356,
+          359
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 356,
+      "height": 359,
+      "aspectRatio": 0.9916434540389972,
+      "sha256": "656cc6a78e36f1f48a06115a968216bb90733eae712acfd7562e2a56eb2d0901",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 20551,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.story.dialogue",
+      "path": "icons/icon-story-dialogue-v01.png",
+      "category": "icons",
+      "usage": "대화",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          448,
+          35,
+          357,
+          359
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 357,
+      "height": 359,
+      "aspectRatio": 0.9944289693593314,
+      "sha256": "ff39074c3534aa24f29c950c1c313066a1d112bc0fbde99abc547c23c2728473",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 20851,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.camp.interaction",
+      "path": "icons/icon-camp-interaction-v01.png",
+      "category": "icons",
+      "usage": "모닥불 아이콘 대안",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          861,
+          35,
+          358,
+          359
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 358,
+      "height": 359,
+      "aspectRatio": 0.9972144846796658,
+      "sha256": "81935d3757172691bfb6782a54bd2aad370a72ec5a289f4fd9ef7d582283280b",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 21041,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "alternateOf": "icon.menu.campfire"
+    },
+    {
+      "id": "icon.roster.group",
+      "path": "icons/icon-roster-group-v01.png",
+      "category": "icons",
+      "usage": "동료 목록 아이콘 대안",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          35,
+          444,
+          357,
+          360
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 357,
+      "height": 360,
+      "aspectRatio": 0.9916666666666667,
+      "sha256": "2f29e9c58566da5b072c7f3c7d6494b4b745520c9c5d72dc9b917827b08bc808",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 21001,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "alternateOf": "icon.menu.roster"
+    },
+    {
+      "id": "icon.growth.progress",
+      "path": "icons/icon-growth-progress-v01.png",
+      "category": "icons",
+      "usage": "성장",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          448,
+          444,
+          357,
+          360
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 357,
+      "height": 360,
+      "aspectRatio": 0.9916666666666667,
+      "sha256": "a526035ad3df6541e8d1b0398543b7796d1d687648ebeabf4c22e904abe58b38",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 20719,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.settings.gear",
+      "path": "icons/icon-settings-gear-v01.png",
+      "category": "icons",
+      "usage": "설정 아이콘 대안",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          861,
+          444,
+          358,
+          360
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 358,
+      "height": 360,
+      "aspectRatio": 0.9944444444444445,
+      "sha256": "9814eaf3ceae7f2cf5a7e879298935226a78092ba35d6077995b6377da7d7c7e",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 20823,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "alternateOf": "icon.menu.settings"
+    },
+    {
+      "id": "icon.stage.route",
+      "path": "icons/icon-stage-route-v01.png",
+      "category": "icons",
+      "usage": "출격 지도 아이콘 대안",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          35,
+          858,
+          357,
+          360
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 357,
+      "height": 360,
+      "aspectRatio": 0.9916666666666667,
+      "sha256": "e1b88e3353d1f4e3c502052d1f3259f6a02f31133b460c93cc69b381cecc9b51",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 20895,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "alternateOf": "icon.menu.map"
+    },
+    {
+      "id": "icon.objective.flag",
+      "path": "icons/icon-objective-flag-v01.png",
+      "category": "icons",
+      "usage": "목표 깃발 아이콘 대안",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          448,
+          858,
+          357,
+          360
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 357,
+      "height": 360,
+      "aspectRatio": 0.9916666666666667,
+      "sha256": "40c5e73b9cb61022d807ca4cc6d0bb79dd69edfea95083db16f064ab297c9390",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 20847,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "alternateOf": "icon.menu.flag"
+    },
+    {
+      "id": "icon.control.refresh",
+      "path": "icons/icon-control-refresh-v01.png",
+      "category": "icons",
+      "usage": "새로 고침",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          861,
+          858,
+          358,
+          360
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 358,
+      "height": 360,
+      "aspectRatio": 0.9944444444444445,
+      "sha256": "8ff69951d0a964851e516f23f783f1ad2e61fc6d31b100790540856d68af96c8",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 21038,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "reward.supply.closed",
+      "path": "rewards/reward-supply-closed-v01.png",
+      "category": "rewards",
+      "usage": "보급 상자 닫힘",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-05/sources/reward-objects-v01.png",
+        "version": "v01",
+        "sha256": "967cea00ee169025404b76dcfbfa2098230615f31666ea498238a53d1beb21cc",
+        "crop": [
+          72,
+          124,
+          409,
+          346
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 409,
+      "height": 346,
+      "aspectRatio": 1.1820809248554913,
+      "sha256": "9052f2f71cfc00490209ebdfb181f55c9e2c32cb6412df290243c9fded16a891",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 25754,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        72,
+        72
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "reward.supply.open",
+      "path": "rewards/reward-supply-open-v01.png",
+      "category": "rewards",
+      "usage": "보급 상자 열림",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-05/sources/reward-objects-v01.png",
+        "version": "v01",
+        "sha256": "967cea00ee169025404b76dcfbfa2098230615f31666ea498238a53d1beb21cc",
+        "crop": [
+          575,
+          50,
+          421,
+          442
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 421,
+      "height": 442,
+      "aspectRatio": 0.9524886877828054,
+      "sha256": "1659de52e0b840325c32c14105066e873cb23aa5776b8d7994eca4f3590d1b6a",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 45562,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        72,
+        72
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "reward.coin.pouch",
+      "path": "rewards/reward-coin-pouch-v01.png",
+      "category": "rewards",
+      "usage": "코인 주머니",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-05/sources/reward-objects-v01.png",
+        "version": "v01",
+        "sha256": "967cea00ee169025404b76dcfbfa2098230615f31666ea498238a53d1beb21cc",
+        "crop": [
+          1079,
+          108,
+          375,
+          372
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 375,
+      "height": 372,
+      "aspectRatio": 1.0080645161290323,
+      "sha256": "e6b14b50dbcaf91fe3b2f5f432b8afce5587907086a4bee07a79a4d51a63630f",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 56293,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        72,
+        72
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "reward.coin.stack",
+      "path": "rewards/reward-coin-stack-v01.png",
+      "category": "rewards",
+      "usage": "코인 묶음",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-05/sources/reward-objects-v01.png",
+        "version": "v01",
+        "sha256": "967cea00ee169025404b76dcfbfa2098230615f31666ea498238a53d1beb21cc",
+        "crop": [
+          77,
+          595,
+          374,
+          348
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 374,
+      "height": 348,
+      "aspectRatio": 1.0747126436781609,
+      "sha256": "c54bff936581371a2f195569d3b967288184435569c85b2203a183e56204ba5d",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 42223,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        72,
+        72
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "reward.document.sealed",
+      "path": "rewards/reward-document-sealed-v01.png",
+      "category": "rewards",
+      "usage": "문서 장식",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-05/sources/reward-objects-v01.png",
+        "version": "v01",
+        "sha256": "967cea00ee169025404b76dcfbfa2098230615f31666ea498238a53d1beb21cc",
+        "crop": [
+          521,
+          603,
+          467,
+          327
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 467,
+      "height": 327,
+      "aspectRatio": 1.4281345565749235,
+      "sha256": "29fb19ae3ca2f5806cd622defecc47722df10f46123692a7804d40d5d3bba1a3",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 47078,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        72,
+        72
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "reward.material.crystal",
+      "path": "rewards/reward-material-crystal-v01.png",
+      "category": "rewards",
+      "usage": "재료 장식",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-05/sources/reward-objects-v01.png",
+        "version": "v01",
+        "sha256": "967cea00ee169025404b76dcfbfa2098230615f31666ea498238a53d1beb21cc",
+        "crop": [
+          1107,
+          560,
+          343,
+          390
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 343,
+      "height": 390,
+      "aspectRatio": 0.8794871794871795,
+      "sha256": "b41b95ad5f9501e00bb240ec28195e7efdcad42bec838077772745a9a24fb4a0",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 55179,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        72,
+        72
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.sortie.blank",
+      "path": "buttons/button-sortie-blank-v01.png",
+      "category": "buttons",
+      "usage": "출격 버튼 글자 없는 대안",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-06/sources/blank-plaques-v01.png",
+        "version": "v01",
+        "sha256": "2727d084ab3faa48bd120a548372ab94f695f2eb593302a83de1c9849debcf38",
+        "crop": [
+          40,
+          94,
+          703,
+          208
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 703,
+      "height": 208,
+      "aspectRatio": 3.3798076923076925,
+      "sha256": "55fddb3bfd80c285f7674766d98db7fcd0b3c3266f646bd8bd7a68962ba19107",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 45633,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        83
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        197,
+        71,
+        309,
+        67
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "alternateOf": "button.sortie.hero"
+    },
+    {
+      "id": "result.victory.blank",
+      "path": "results/result-victory-blank-v01.png",
+      "category": "results",
+      "usage": "승리 제목 배너",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-06/sources/blank-plaques-v01.png",
+        "version": "v01",
+        "sha256": "2727d084ab3faa48bd120a548372ab94f695f2eb593302a83de1c9849debcf38",
+        "crop": [
+          785,
+          100,
+          720,
+          209
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 720,
+      "height": 209,
+      "aspectRatio": 3.444976076555024,
+      "sha256": "91c8c37cf9ea75ecf144316c08d5d61a8e5f70acd72d4cf3b8b325bbd5990961",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 59051,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        81
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        202,
+        71,
+        317,
+        67
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "alternateOf": "result.victory.banner"
+    },
+    {
+      "id": "result.defeat.blank",
+      "path": "results/result-defeat-blank-v01.png",
+      "category": "results",
+      "usage": "패배 제목 배너",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-06/sources/blank-plaques-v01.png",
+        "version": "v01",
+        "sha256": "2727d084ab3faa48bd120a548372ab94f695f2eb593302a83de1c9849debcf38",
+        "crop": [
+          35,
+          414,
+          711,
+          209
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 711,
+      "height": 209,
+      "aspectRatio": 3.401913875598086,
+      "sha256": "d611d5c9695139c80ce395f152054c76e96302d17d7f199a01a5904ad3fccdcc",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 58566,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        82
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        199,
+        71,
+        313,
+        67
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "alternateOf": "result.defeat.banner"
+    },
+    {
+      "id": "plate.facility.name",
+      "path": "ornaments/plate-facility-name-v01.png",
+      "category": "ornaments",
+      "usage": "시설 명판",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-06/sources/blank-plaques-v01.png",
+        "version": "v01",
+        "sha256": "2727d084ab3faa48bd120a548372ab94f695f2eb593302a83de1c9849debcf38",
+        "crop": [
+          808,
+          453,
+          674,
+          115
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 674,
+      "height": 115,
+      "aspectRatio": 5.860869565217391,
+      "sha256": "bb197ce810c19649305d3d194361e0e9bbe5477b92ba10491a8e4d945a2c2fc1",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 8397,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        48
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        189,
+        39,
+        297,
+        37
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "plate.chapter.title",
+      "path": "ornaments/plate-chapter-title-v01.png",
+      "category": "ornaments",
+      "usage": "장 제목 명판",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-06/sources/blank-plaques-v01.png",
+        "version": "v01",
+        "sha256": "2727d084ab3faa48bd120a548372ab94f695f2eb593302a83de1c9849debcf38",
+        "crop": [
+          50,
+          691,
+          681,
+          264
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 681,
+      "height": 264,
+      "aspectRatio": 2.5795454545454546,
+      "sha256": "e8b7fd5144744987b429d674b35322470d8d64d050dd2ec74c18283d2084d8cf",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 59719,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        109
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        191,
+        90,
+        300,
+        84
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "plate.section.divider",
+      "path": "ornaments/plate-section-divider-v01.png",
+      "category": "ornaments",
+      "usage": "절 구분 장식",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-06/sources/blank-plaques-v01.png",
+        "version": "v01",
+        "sha256": "2727d084ab3faa48bd120a548372ab94f695f2eb593302a83de1c9849debcf38",
+        "crop": [
+          800,
+          800,
+          684,
+          69
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 684,
+      "height": 69,
+      "aspectRatio": 9.91304347826087,
+      "sha256": "4abf293ba2f20122380e9c6cee653b601b9e534198874028230cf8fc25762d55",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 9549,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        28
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.locked",
+      "path": "icons/icon-status-locked-v01.png",
+      "category": "icons",
+      "usage": "잠금",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          68,
+          65,
+          323,
+          325
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 323,
+      "height": 325,
+      "aspectRatio": 0.9938461538461538,
+      "sha256": "dafc0ecf25579110b436eec301985b2d7118851fa46a5ed6ac8a474dde748812",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 25051,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.unlocked",
+      "path": "icons/icon-status-unlocked-v01.png",
+      "category": "icons",
+      "usage": "해금",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          490,
+          66,
+          322,
+          324
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 322,
+      "height": 324,
+      "aspectRatio": 0.9938271604938271,
+      "sha256": "96a2e4b8a054fb2bbbf36bee1354ed4a9e3570e65c010698960b34caa1fe3747",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 24473,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.complete",
+      "path": "icons/icon-status-complete-v01.png",
+      "category": "icons",
+      "usage": "완료",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          911,
+          66,
+          324,
+          324
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 324,
+      "height": 324,
+      "aspectRatio": 1.0,
+      "sha256": "649c25aee520eb8910dce0ad6eb98fe6e97081d0a438a5b40ed5f47f60649a36",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 24791,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.warning",
+      "path": "icons/icon-status-warning-v01.png",
+      "category": "icons",
+      "usage": "주의",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          67,
+          427,
+          324,
+          329
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 324,
+      "height": 329,
+      "aspectRatio": 0.9848024316109423,
+      "sha256": "5b992fc2d326987c148498ae43de0538e5c95b760206ab8cba4ae9f51f69ee30",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 25449,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.info",
+      "path": "icons/icon-status-info-v01.png",
+      "category": "icons",
+      "usage": "정보",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          488,
+          427,
+          324,
+          330
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 324,
+      "height": 330,
+      "aspectRatio": 0.9818181818181818,
+      "sha256": "a614dcc5ba45c4eb1345a6b79d70279bb6a0c7d487c075e868ad644e0427a21c",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 25816,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.waiting",
+      "path": "icons/icon-status-waiting-v01.png",
+      "category": "icons",
+      "usage": "대기",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          910,
+          427,
+          326,
+          330
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 326,
+      "height": 330,
+      "aspectRatio": 0.9878787878787879,
+      "sha256": "79b058dde23ca3042541dea05c8bad6d9ec852d09adb6504795277ba77e71b67",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 26011,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.star",
+      "path": "icons/icon-status-star-v01.png",
+      "category": "icons",
+      "usage": "별 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          67,
+          799,
+          324,
+          327
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 324,
+      "height": 327,
+      "aspectRatio": 0.9908256880733946,
+      "sha256": "ffde82ab1f0167073f24e999e1566348a0fe60546ebf6006a17f7cf84926f647",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 24380,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.stars",
+      "path": "icons/icon-status-stars-v01.png",
+      "category": "icons",
+      "usage": "별 묶음 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          488,
+          799,
+          324,
+          327
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 324,
+      "height": 327,
+      "aspectRatio": 0.9908256880733946,
+      "sha256": "0caea4491c191048fb410e21b14bde4bfb6c40bf4b075057b27746295dce2c4c",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 24324,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.bookmark",
+      "path": "icons/icon-status-bookmark-v01.png",
+      "category": "icons",
+      "usage": "책갈피",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          910,
+          799,
+          326,
+          327
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 326,
+      "height": 327,
+      "aspectRatio": 0.9969418960244648,
+      "sha256": "8cb9b0b72a2f0dc63c21deb609a2b09f08e0a7b4fc444e51f6f97a6ae9852504",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 24390,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "tab.selected",
+      "path": "navigation/tab-selected-v01.png",
+      "category": "navigation",
+      "usage": "선택 탭",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-08/sources/tab-rows-v01.png",
+        "version": "v01",
+        "sha256": "54553794351a729230a483a03a8223f3ce7ce8ae5f9d92366b139e77fa372580",
+        "crop": [
+          76,
+          119,
+          742,
+          142
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 742,
+      "height": 142,
+      "aspectRatio": 5.225352112676056,
+      "sha256": "81d2ec50122bce09939c40dc4c5947ea241b8c9092bdc3af6492c57bc5fd9d28",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16702,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        54
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        208,
+        48,
+        326,
+        45
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "tab.normal",
+      "path": "navigation/tab-normal-v01.png",
+      "category": "navigation",
+      "usage": "일반 탭",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-08/sources/tab-rows-v01.png",
+        "version": "v01",
+        "sha256": "54553794351a729230a483a03a8223f3ce7ce8ae5f9d92366b139e77fa372580",
+        "crop": [
+          954,
+          119,
+          741,
+          142
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 741,
+      "height": 142,
+      "aspectRatio": 5.21830985915493,
+      "sha256": "d544d7ecf352d8ce52f3cef49bb35e0360a81fdfeaccfd123db1f876d9d03554",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16464,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        54
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        207,
+        48,
+        326,
+        45
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "tab.disabled",
+      "path": "navigation/tab-disabled-v01.png",
+      "category": "navigation",
+      "usage": "비활성 탭",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-08/sources/tab-rows-v01.png",
+        "version": "v01",
+        "sha256": "54553794351a729230a483a03a8223f3ce7ce8ae5f9d92366b139e77fa372580",
+        "crop": [
+          77,
+          384,
+          741,
+          142
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 741,
+      "height": 142,
+      "aspectRatio": 5.21830985915493,
+      "sha256": "41b3c2a4e375bdfdf88ef27dec571ba4687cb5abc71ffa38b76fd08c7c696e68",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16307,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        54
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        207,
+        48,
+        326,
+        45
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "row.selected",
+      "path": "panels/row-selected-v01.png",
+      "category": "panels",
+      "usage": "선택 목록 행",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-08/sources/tab-rows-v01.png",
+        "version": "v01",
+        "sha256": "54553794351a729230a483a03a8223f3ce7ce8ae5f9d92366b139e77fa372580",
+        "crop": [
+          912,
+          383,
+          803,
+          147
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 803,
+      "height": 147,
+      "aspectRatio": 5.462585034013605,
+      "sha256": "73526451602d6a12cdc5244506ce6fa41b1861a472399a4297274117d686c661",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 6334,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        51
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        225,
+        50,
+        353,
+        47
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "row.normal",
+      "path": "panels/row-normal-v01.png",
+      "category": "panels",
+      "usage": "일반 목록 행",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-08/sources/tab-rows-v01.png",
+        "version": "v01",
+        "sha256": "54553794351a729230a483a03a8223f3ce7ce8ae5f9d92366b139e77fa372580",
+        "crop": [
+          54,
+          634,
+          795,
+          146
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 795,
+      "height": 146,
+      "aspectRatio": 5.445205479452055,
+      "sha256": "006cc8ada6239f881b0480e62fdea3849c95c09ec5f744331f7b449d62e208ea",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 6175,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        51
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        223,
+        50,
+        350,
+        47
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "row.locked",
+      "path": "panels/row-locked-v01.png",
+      "category": "panels",
+      "usage": "잠긴 목록 행",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-08/sources/tab-rows-v01.png",
+        "version": "v01",
+        "sha256": "54553794351a729230a483a03a8223f3ce7ce8ae5f9d92366b139e77fa372580",
+        "crop": [
+          919,
+          633,
+          801,
+          147
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 801,
+      "height": 147,
+      "aspectRatio": 5.448979591836735,
+      "sha256": "e5d330247748e44ea5e893af164f419c8fac3ef13a92c661a3826c874d47fdf1",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 6325,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        51
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        224,
+        50,
+        352,
+        47
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "navigation.left.rail",
+      "path": "navigation/navigation-left-rail-v01.png",
+      "category": "navigation",
+      "usage": "왼쪽 메뉴 바탕, 아이콘 별도 배치",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-09/sources/left-menu-rail-v01.png",
+        "version": "v01",
+        "sha256": "c720b463b01b9bd8e3b2cc259b2413e70335fb9d07e6d4a66a2c82b2bc21ef8c",
+        "crop": [
+          260,
+          77,
+          368,
+          1616
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 368,
+      "height": 1616,
+      "aspectRatio": 0.22772277227722773,
+      "sha256": "f16c43747a443039f1fcd394990058a2477c6f8db3272bb5b35d9c3711612f18",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 15734,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        54,
+        270
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.progress.track",
+      "path": "hud/hud-progress-track-v01.png",
+      "category": "hud",
+      "usage": "진행 표시 바탕",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-10/sources/progress-toast-v01.png",
+        "version": "v01",
+        "sha256": "a3ae6f001ea8b1374f08464c64611998e2973368791da3290be929c5c4a8ef23",
+        "crop": [
+          32,
+          149,
+          704,
+          87
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 704,
+      "height": 87,
+      "aspectRatio": 8.091954022988507,
+      "sha256": "443b59208715a30b514a613eb322a657664cd7b10900e3fb376393db5d128f1b",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 7243,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        35
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.progress.cyan",
+      "path": "hud/hud-progress-cyan-v01.png",
+      "category": "hud",
+      "usage": "청록 진행 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-10/sources/progress-toast-v01.png",
+        "version": "v01",
+        "sha256": "a3ae6f001ea8b1374f08464c64611998e2973368791da3290be929c5c4a8ef23",
+        "crop": [
+          800,
+          149,
+          704,
+          87
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 704,
+      "height": 87,
+      "aspectRatio": 8.091954022988507,
+      "sha256": "d4526324f74be9a6946ff5795ded19f27fd1dc27ef310397214dddf24379b516",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 7240,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        35
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.progress.gold",
+      "path": "hud/hud-progress-gold-v01.png",
+      "category": "hud",
+      "usage": "금색 진행 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-10/sources/progress-toast-v01.png",
+        "version": "v01",
+        "sha256": "a3ae6f001ea8b1374f08464c64611998e2973368791da3290be929c5c4a8ef23",
+        "crop": [
+          32,
+          463,
+          704,
+          88
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 704,
+      "height": 88,
+      "aspectRatio": 8.0,
+      "sha256": "8755cb516b74f95302a42841e3f804141432b659ec9c0b9ff28e6e9ca9588b3c",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 7914,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        35
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.resource.capsule",
+      "path": "hud/hud-resource-capsule-v01.png",
+      "category": "hud",
+      "usage": "자원 수치 바탕",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-10/sources/progress-toast-v01.png",
+        "version": "v01",
+        "sha256": "a3ae6f001ea8b1374f08464c64611998e2973368791da3290be929c5c4a8ef23",
+        "crop": [
+          900,
+          428,
+          504,
+          158
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 504,
+      "height": 158,
+      "aspectRatio": 3.189873417721519,
+      "sha256": "9add40414bb07db9dc14e0ad3eca39ae52f3a4b1cc930e08b2345888d697a24d",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 21322,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        88
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        141,
+        54,
+        222,
+        51
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "panel.toast.navy",
+      "path": "panels/panel-toast-navy-v01.png",
+      "category": "panels",
+      "usage": "알림 패널",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-10/sources/progress-toast-v01.png",
+        "version": "v01",
+        "sha256": "a3ae6f001ea8b1374f08464c64611998e2973368791da3290be929c5c4a8ef23",
+        "crop": [
+          32,
+          727,
+          703,
+          203
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 703,
+      "height": 203,
+      "aspectRatio": 3.4630541871921183,
+      "sha256": "3ce8f9ba7fec755d5c7d927dd12c2e71d2be837b93eef8af01caff117740feb9",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 21209,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        81
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        197,
+        69,
+        309,
+        65
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "panel.toast.ivory",
+      "path": "panels/panel-toast-ivory-v01.png",
+      "category": "panels",
+      "usage": "밝은 알림 패널",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-10/sources/progress-toast-v01.png",
+        "version": "v01",
+        "sha256": "a3ae6f001ea8b1374f08464c64611998e2973368791da3290be929c5c4a8ef23",
+        "crop": [
+          800,
+          727,
+          703,
+          203
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 703,
+      "height": 203,
+      "aspectRatio": 3.4630541871921183,
+      "sha256": "abab67e69cca261a97e1851b2d42c1f0c78967a51a6b64d0322bc77405acf745",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 21098,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        81
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        197,
+        69,
+        309,
+        65
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.wallet.coins",
+      "path": "icons/icon-wallet-coins-v01.png",
+      "category": "icons",
+      "usage": "코인",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-11/sources/wallet-icons-v01.png",
+        "version": "v01",
+        "sha256": "1ca0ede0cbf6f1f00959895941970014f0a00b67035ba26def6413728b3e106e",
+        "crop": [
+          47,
+          52,
+          386,
+          422
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 386,
+      "height": 422,
+      "aspectRatio": 0.9146919431279621,
+      "sha256": "f4d653fda56e0877a1a582f4e4fc9331b33f6b6e5c7dde37457ac051f9ac0731",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 39819,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "catalogRefs": [
+        "currency:coins"
+      ]
+    },
+    {
+      "id": "icon.wallet.parts",
+      "path": "icons/icon-wallet-parts-v01.png",
+      "category": "icons",
+      "usage": "부품",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-11/sources/wallet-icons-v01.png",
+        "version": "v01",
+        "sha256": "1ca0ede0cbf6f1f00959895941970014f0a00b67035ba26def6413728b3e106e",
+        "crop": [
+          545,
+          60,
+          437,
+          411
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 437,
+      "height": 411,
+      "aspectRatio": 1.0632603406326033,
+      "sha256": "a3da29b046a9f75265af537f6040fc0e296153fd790de19a8dea548aa4d04842",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 50652,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "catalogRefs": [
+        "currency:parts"
+      ]
+    },
+    {
+      "id": "icon.wallet.signal",
+      "path": "icons/icon-wallet-signal-v01.png",
+      "category": "icons",
+      "usage": "신호 재화",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-11/sources/wallet-icons-v01.png",
+        "version": "v01",
+        "sha256": "1ca0ede0cbf6f1f00959895941970014f0a00b67035ba26def6413728b3e106e",
+        "crop": [
+          1094,
+          52,
+          391,
+          401
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 391,
+      "height": 401,
+      "aspectRatio": 0.9750623441396509,
+      "sha256": "03e695731d5a48068620afc497b75547a683bfb8bbb0211adf3e63217c8bf731",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 53506,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "catalogRefs": [
+        "currency:pick-signal"
+      ]
+    },
+    {
+      "id": "icon.wallet.relic-ticket",
+      "path": "icons/icon-wallet-relic-ticket-v01.png",
+      "category": "icons",
+      "usage": "유물 티켓",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-11/sources/wallet-icons-v01.png",
+        "version": "v01",
+        "sha256": "1ca0ede0cbf6f1f00959895941970014f0a00b67035ba26def6413728b3e106e",
+        "crop": [
+          24,
+          599,
+          455,
+          314
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 455,
+      "height": 314,
+      "aspectRatio": 1.4490445859872612,
+      "sha256": "677b2416161d2a87b63da1e73ab7371eb4f240bdc79938c2d8ca18f1229a3e02",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 38405,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "catalogRefs": [
+        "currency:relic-ticket"
+      ]
+    },
+    {
+      "id": "icon.wallet.blueprint",
+      "path": "icons/icon-wallet-blueprint-v01.png",
+      "category": "icons",
+      "usage": "설계도",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-11/sources/wallet-icons-v01.png",
+        "version": "v01",
+        "sha256": "1ca0ede0cbf6f1f00959895941970014f0a00b67035ba26def6413728b3e106e",
+        "crop": [
+          514,
+          551,
+          472,
+          401
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 472,
+      "height": 401,
+      "aspectRatio": 1.1770573566084788,
+      "sha256": "0f33d16e3c7ab6fccddfb14b04d5fd13e4f3a232c41b2825a7f09fbfce845b93",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 51874,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.wallet.supply",
+      "path": "icons/icon-wallet-supply-v01.png",
+      "category": "icons",
+      "usage": "보급품",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-11/sources/wallet-icons-v01.png",
+        "version": "v01",
+        "sha256": "1ca0ede0cbf6f1f00959895941970014f0a00b67035ba26def6413728b3e106e",
+        "crop": [
+          1072,
+          568,
+          435,
+          383
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 435,
+      "height": 383,
+      "aspectRatio": 1.1357702349869452,
+      "sha256": "b0bf7857f65ee5b5abecf35301d7cadbe8771f6dc3956cb45ff165686c93aa98",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 35661,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "stage.medal.locked",
+      "path": "cards/stage-medal-locked-v01.png",
+      "category": "cards",
+      "usage": "잠긴 판 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-12/sources/stage-medals-v01.png",
+        "version": "v01",
+        "sha256": "0d558ebe4cfeb41227a99bfb84a467a3f824110186dbb9d9c84adc02ea869a18",
+        "crop": [
+          58,
+          35,
+          416,
+          426
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 416,
+      "height": 426,
+      "aspectRatio": 0.9765258215962441,
+      "sha256": "6d5b8adb769a501f32779eae299dbfdbe9a89f7c5b4b14ab75329933d63c61e0",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 57545,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        64,
+        64
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "stage.medal.available",
+      "path": "cards/stage-medal-available-v01.png",
+      "category": "cards",
+      "usage": "진입 가능한 판 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-12/sources/stage-medals-v01.png",
+        "version": "v01",
+        "sha256": "0d558ebe4cfeb41227a99bfb84a467a3f824110186dbb9d9c84adc02ea869a18",
+        "crop": [
+          558,
+          35,
+          416,
+          426
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 416,
+      "height": 426,
+      "aspectRatio": 0.9765258215962441,
+      "sha256": "805971f36e23e4304fee19a5eadd691cacc1944a870c4f07a97f1e95dae8ec89",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 57218,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        64,
+        64
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "stage.medal.cleared",
+      "path": "cards/stage-medal-cleared-v01.png",
+      "category": "cards",
+      "usage": "완료한 판 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-12/sources/stage-medals-v01.png",
+        "version": "v01",
+        "sha256": "0d558ebe4cfeb41227a99bfb84a467a3f824110186dbb9d9c84adc02ea869a18",
+        "crop": [
+          1058,
+          35,
+          415,
+          426
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 415,
+      "height": 426,
+      "aspectRatio": 0.9741784037558685,
+      "sha256": "8d02a13bfeddb482e922eb9190204b71039d81cc9a37f413b1803c1c529c2edf",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 57260,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        64,
+        64
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "stage.medal.star-one",
+      "path": "cards/stage-medal-star-one-v01.png",
+      "category": "cards",
+      "usage": "별 1개 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-12/sources/stage-medals-v01.png",
+        "version": "v01",
+        "sha256": "0d558ebe4cfeb41227a99bfb84a467a3f824110186dbb9d9c84adc02ea869a18",
+        "crop": [
+          58,
+          542,
+          416,
+          423
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 416,
+      "height": 423,
+      "aspectRatio": 0.983451536643026,
+      "sha256": "0fdcddcd75c463b82700da1a35e6bb3002cc7aa13941e836f8c0f1000041bde6",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 57041,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        64,
+        64
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "stage.medal.star-two",
+      "path": "cards/stage-medal-star-two-v01.png",
+      "category": "cards",
+      "usage": "별 2개 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-12/sources/stage-medals-v01.png",
+        "version": "v01",
+        "sha256": "0d558ebe4cfeb41227a99bfb84a467a3f824110186dbb9d9c84adc02ea869a18",
+        "crop": [
+          557,
+          542,
+          418,
+          423
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 418,
+      "height": 423,
+      "aspectRatio": 0.9881796690307328,
+      "sha256": "84a52268dcf8b933a4da019605d96cc90fa1bca412d8d5007bf53b57c5da752e",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 57400,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        64,
+        64
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "stage.medal.star-three",
+      "path": "cards/stage-medal-star-three-v01.png",
+      "category": "cards",
+      "usage": "별 3개 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-12/sources/stage-medals-v01.png",
+        "version": "v01",
+        "sha256": "0d558ebe4cfeb41227a99bfb84a467a3f824110186dbb9d9c84adc02ea869a18",
+        "crop": [
+          1058,
+          543,
+          417,
+          423
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 417,
+      "height": 423,
+      "aspectRatio": 0.9858156028368794,
+      "sha256": "65e93cc091f71ef13bc96d2e4f1921da0bd4fb22bc084459c1e225f2f359db85",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 57305,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        64,
+        64
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "portrait.frame.normal",
+      "path": "cards/portrait-frame-normal-v01.png",
+      "category": "cards",
+      "usage": "동료 초상 테두리",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-13/sources/portrait-frames-v01.png",
+        "version": "v01",
+        "sha256": "3138c46eafe9680c8696edda8b9f83a5d2b595b1be388d38514f37eec3c8116c",
+        "crop": [
+          138,
+          23,
+          303,
+          431
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 303,
+      "height": 431,
+      "aspectRatio": 0.703016241299304,
+      "sha256": "2212cd77d7567d29d957fe02c8444d1a318fdb25060193f6d01016d9e5376283",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 104211,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        96,
+        137
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "portrait.frame.selected",
+      "path": "cards/portrait-frame-selected-v01.png",
+      "category": "cards",
+      "usage": "선택 동료 초상 테두리",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-13/sources/portrait-frames-v01.png",
+        "version": "v01",
+        "sha256": "3138c46eafe9680c8696edda8b9f83a5d2b595b1be388d38514f37eec3c8116c",
+        "crop": [
+          617,
+          13,
+          303,
+          451
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 303,
+      "height": 451,
+      "aspectRatio": 0.6718403547671841,
+      "sha256": "4269133011409ac6351d7f1f21b3baa954ebd6ed39e12309f2bb38ae141c926f",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 108873,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        96,
+        143
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "portrait.frame.locked",
+      "path": "cards/portrait-frame-locked-v01.png",
+      "category": "cards",
+      "usage": "잠긴 동료 초상 테두리",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-13/sources/portrait-frames-v01.png",
+        "version": "v01",
+        "sha256": "3138c46eafe9680c8696edda8b9f83a5d2b595b1be388d38514f37eec3c8116c",
+        "crop": [
+          1096,
+          24,
+          304,
+          430
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 304,
+      "height": 430,
+      "aspectRatio": 0.7069767441860465,
+      "sha256": "67302a48d8dbb39b80a80b2546ae7da25312e76c0900457f84fb390e3c6652bc",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 105146,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        96,
+        136
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "portrait.frame.name",
+      "path": "cards/portrait-frame-name-v01.png",
+      "category": "cards",
+      "usage": "이름 영역이 있는 초상 테두리",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-13/sources/portrait-frames-v01.png",
+        "version": "v01",
+        "sha256": "3138c46eafe9680c8696edda8b9f83a5d2b595b1be388d38514f37eec3c8116c",
+        "crop": [
+          113,
+          544,
+          351,
+          444
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 351,
+      "height": 444,
+      "aspectRatio": 0.7905405405405406,
+      "sha256": "b3431f41e20ebc54c5259316ea70509e2830e7903f4f654a1aa294e94384a2ef",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 115068,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        96,
+        121
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "portrait.frame.thumbnail",
+      "path": "cards/portrait-frame-thumbnail-v01.png",
+      "category": "cards",
+      "usage": "작은 초상 테두리",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-13/sources/portrait-frames-v01.png",
+        "version": "v01",
+        "sha256": "3138c46eafe9680c8696edda8b9f83a5d2b595b1be388d38514f37eec3c8116c",
+        "crop": [
+          1133,
+          601,
+          229,
+          313
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 229,
+      "height": 313,
+      "aspectRatio": 0.731629392971246,
+      "sha256": "bc8f54bffeb1036150e699b2c2ab4c0e4957bd7dd5c8c80ed411ca0343ceb329",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 54942,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        96,
+        131
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.sortie.clean",
+      "path": "buttons/button-sortie-clean-v01.png",
+      "category": "buttons",
+      "usage": "출격 V06 글자 제거 파생본",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-14/sources/sortie-blank-v01.png",
+        "version": "v01",
+        "sha256": "5752e95707914d3e302d1fcd9e30a0fe1ae14865099f2a7fba81bf22a41c098b",
+        "crop": [
+          78,
+          20,
+          2017,
+          629
+        ],
+        "method": "alpha component cleanup"
+      },
+      "width": 2017,
+      "height": 629,
+      "aspectRatio": 3.206677265500795,
+      "sha256": "6083fad870720e780bb45963e2cb8d9a0bd999884f5dc3d5c58ccd714642f15d",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 340779,
+        "partialPixels": 927877
+      },
+      "recommendedDisplay": [
+        270,
+        90
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        565,
+        214,
+        887,
+        201
+      ],
+      "containsBakedText": false,
+      "states": {},
+      "alternateOf": "button.sortie.hero",
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "result.victory.clean",
+      "path": "results/result-victory-clean-v01.png",
+      "category": "results",
+      "usage": "승리 배너 외곽 정리",
+      "source": {
+        "path": "squad/assets/ui/results/result-victory-banner.webp",
+        "version": "v01",
+        "sha256": "58abebbacbbaccd8b100a024a26cafe1baa69cc5e147797907f80202c728cee8",
+        "crop": [
+          1,
+          6,
+          470,
+          209
+        ],
+        "method": "alpha component cleanup"
+      },
+      "width": 470,
+      "height": 209,
+      "aspectRatio": 2.248803827751196,
+      "sha256": "dd43101b039df2880aad259debd8001bf84d6ab1963c7a09274cd08d3df75b70",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 24140,
+        "partialPixels": 74090
+      },
+      "recommendedDisplay": [
+        235,
+        104
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "containsBakedText": false,
+      "states": {},
+      "alternateOf": "result.victory.banner",
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "result.defeat.clean",
+      "path": "results/result-defeat-clean-v01.png",
+      "category": "results",
+      "usage": "패배 배너 외곽 정리",
+      "source": {
+        "path": "squad/assets/ui/results/result-defeat-banner.webp",
+        "version": "v01",
+        "sha256": "bb0a9cec189eabd3895ec76a6f9012a3614efe2bddf7200a55dd8d8dfb468ab3",
+        "crop": [
+          0,
+          0,
+          452,
+          213
+        ],
+        "method": "alpha component cleanup"
+      },
+      "width": 452,
+      "height": 213,
+      "aspectRatio": 2.1220657276995305,
+      "sha256": "aee34bab1c691e4456df57ea65c5a1ee6578f6a4254c57fc9e8cacf6d3d873e1",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 20192,
+        "partialPixels": 76084
+      },
+      "recommendedDisplay": [
+        226,
+        106
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "containsBakedText": false,
+      "states": {},
+      "alternateOf": "result.defeat.banner",
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    }
+  ],
+  "aliases": {
+    "icon.menu.companions": "icon.menu.roster",
+    "icon.menu.operations": "icon.menu.map"
+  },
+  "renderingPolicy": {
+    "default": "fixed-ratio; no nonuniform scaling",
+    "slice": "only explicit per-asset slice; horizontal-expand keeps original height ratio",
+    "safeArea": "x,y,width,height in original image pixels; null means no text overlay contract",
+    "alpha": "PNG silhouette measured; reused WebP format flag only"
+  }
+}
