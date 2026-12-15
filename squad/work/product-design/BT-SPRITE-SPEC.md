@@ -32,7 +32,8 @@
 
 - **걷기 박이 없어졌다.** 예전 도트 걷기는 0·2번이 두 발 접지, 1번 왼발·3번 오른발이 들리고(바닥 줄 `LR ·R LR L·`), 들린 박에 몸이 1px 올라간다(맨 위 줄 1/0/1/0). 지금 HD 원본은 걷는 인간형 10개(soldier·sq10·sq100·rocket·flame·hero·grunt·runner·brute·boss) 중 7개가 네 프레임 모두 두 발이 바닥에 닿아 있고(`LR LR LR LR`), 맨 위 줄이 거의 일정하다(예: soldier 2/2/2/2, sq100 20/20/20/20). 화면에서는 다리를 벌린 채 좌우로 흔들며 미끄러지는 모양이 된다(BV-D08 관찰과 일치).
 - **영웅·보스는 한쪽 발로만 서 있다.** hero_mungchi `L· L· L· L·`, boss `L· L· ·R ·R` — 걷기 네 박이 아니라 두 자세를 되풀이한다.
-- **원인 가설(코드로 확인한 것):** #425 `battle-hd.mjs deriveSheet`는 생성 그림을 가로로 똑같이 나누고 알파 합집합으로 잘라 바닥 가운데를 anchor로 잡는다. 프레임마다 자세가 맞는지, 어느 박인지 보지 않는다. sq100의 위쪽 빈 줄 20px도 합집합 자르기 흔적이다.
+- **원인 가설(코드로 확인한 것, 인과는 아직 확정 아님):** #425 `battle-hd.mjs deriveSheet`는 생성 그림을 가로로 똑같이 나누고 알파 합집합으로 잘라 바닥 가운데를 anchor로 잡는다. 프레임마다 자세가 맞는지, 어느 박인지 보지 않는다. sq100의 위쪽 빈 줄 20px도 합집합 자르기 흔적으로 보인다. 위 수치는 바닥 줄 알파 통계라서, 실제 접지·프레임 문제의 원인은 원본과 파생 시트를 맞대어 본 뒤(S04) 확정한다.
+- **분대 100은 표현 자체가 바뀐다.** 지금 소비 중인 sq100(예전 도트·현재 HD)은 두 다리로 걷는 중화기병 모양이고 위 걷기 통계에 들어간다. 사용자가 채택한 AP2 대표 디자인은 「100 기계화보병 = 올리브 6륜 장갑차」(ART-PIPELINE AP2)다. 그래서 표준은 sq100을 6륜 장갑차로 그리고, 현행 소비(6칸·20×20·fps·총구)만 그대로 지킨다. 전차(sq1000)와는 별도 표준이다(궤도 ↔ 바퀴).
 - 표준(BT-S03)은 같은 통계로 예전 박을 지킨다: 후면 소총수 `L· ·R ·R L·`(1번 왼발·3번 오른발 들림 — 앞뒤 보폭이라 접지 박에서 뒷발이 원근상 1줄 아래), 맨 위 줄 3/1/3/1(들린 박에 1 논리 px 올라감).
 
 ## 3. BT-S02 — 최종 제작 규격
@@ -61,7 +62,7 @@
 | 계열 | 프레임(번호 뜻) | 규칙 |
 |---|---|---|
 | 후면 소총수(분대 1·10, 의무병·저격수) | 0 접지-오른발 앞 · 1 지나감-왼발 들림 · 2 접지-왼발 앞 · 3 지나감-오른발 들림 · 4 대기 위 · 5 대기 아래 | 걷기 4박(§3.5), 총구 매 프레임 |
-| 후면 중화기(분대 100) | 소총수와 같은 6칸, 몸·무기 굵게 | 같음 |
+| 후면 바퀴 차량(분대 100 기계화보병 = 6륜 장갑차) | 0-3 바퀴 홈 무늬가 1/4씩 돎(같은 쪽 세 바퀴가 같은 위상) · 1·3번 차체 1px 올라감(바퀴는 땅에 그대로) · 4 대기 · 5 대기(엔진 떨림 1px) | 현행 6칸·20×20·fps 8/2·총구(오른쪽 위) 그대로. 발이 없으니 들림 0, 바퀴 맨 아래가 접지선 |
 | 후면 차량(분대 1000 전차) | 0-3 궤도 무늬 한 칸씩 이동 · 1·3번 차체 1px 올라감 · 4-5 대기(차체 숨) | 바퀴·궤도 무늬가 한 방향으로 흘러야 한다(앞뒤로 왔다 갔다 금지) |
 | 후면 특수(로켓) | 0-5 소총수와 같은 걷기·대기 · 6 발사 버팀(뒤로 후폭풍) · 7 반동 | 발사 0.12초씩 6→7→걷기 0 |
 | 후면 특수(화염병) | 0-5 걷기·대기 · 6 던지기 준비(팔 뒤로) · 7 던짐(팔 앞으로) | 0.1/0.12초 |
@@ -97,7 +98,7 @@
 ### 3.8 색·알파·외곽선
 
 - 알파는 0 또는 255만(반투명 금지). 외곽선은 굽기가 1 HD px 더하므로 원본에 따로 그리지 않아도 된다.
-- 표준은 시트 팔레트 색만 쓰고, 왼쪽·오른쪽 팔다리를 다른 두 톤으로 칠해 어느 다리가 앞인지 보이게 했다. 제품 그림에서 좌우 톤을 지킬지는 아트 판단(§7 결정 1).
+- 표준은 시트 팔레트 색만 쓰고, 왼쪽·오른쪽 팔다리를 다른 두 톤으로 칠해 어느 다리가 앞인지 보이게 했다. 이 두 톤은 참조판을 읽기 쉽게 하려는 것이지 캐릭터 채색 규칙이 아니다. 표준의 색 전체가 그렇다(장갑차 표준은 부대 회색조이고, 채택 디자인의 올리브를 대신하지 않는다).
 
 ### 3.9 납품 방법
 
@@ -119,13 +120,13 @@
 |---|---|---|---|---|---|---|---|---|---|
 | soldier | rear-humanoid-rifle | rear | medic, sniper, soldier | 2 | 12×12 | 1 | 0 walk_contactR · 1 walk_passL · 2 walk_contactL · 3 walk_passR · 4 idle_up · 5 idle_down | tier.walk [0,1,2,3] 10fps<br>tier.idle [4,5] 2fps | 있음 |
 | sq10 | rear-humanoid-rifle | rear | sq10 | 2 | 16×16 | 1 | 0 walk_contactR · 1 walk_passL · 2 walk_contactL · 3 walk_passR · 4 idle_up · 5 idle_down | tier.walk [0,1,2,3] 10fps<br>tier.idle [4,5] 2fps | 있음 |
-| sq100 | rear-humanoid-heavy | rear | sq100 | 2 | 20×20 | 1 | 0 walk_contactR · 1 walk_passL · 2 walk_contactL · 3 walk_passR · 4 idle_up · 5 idle_down | tier.walk [0,1,2,3] 8fps<br>tier.idle [4,5] 2fps | 있음 |
+| sq100 | rear-vehicle-wheeled | rear | sq100 | 2 | 20×20 | 0 | 0 wheel_0 · 1 wheel_1 · 2 wheel_2 · 3 wheel_3 · 4 idle_0 · 5 idle_1 | tier.walk [0,1,2,3] 8fps<br>tier.idle [4,5] 2fps | 있음 |
 | sq1000 | rear-vehicle | rear | sq1000 | 2 | 28×20 | 0 | 0 tread_0 · 1 tread_1 · 2 tread_2 · 3 tread_3 · 4 idle_0 · 5 idle_1 | tier.walk [0,1,2,3] 8fps<br>tier.idle [4,5] 3fps | 있음 |
 | rocket | rear-humanoid-special-fire | rear | rocket | 2 | 12×13 외 | 2 | 0 walk_contactR · 1 walk_passL · 2 walk_contactL · 3 walk_passR · 4 idle_up · 5 idle_down · 6 fire_brace · 7 fire_recoil | special.walk [0,1,2,3] 10fps<br>special.idle [4,5] 2fps<br>special.hit [4] 상태로 고름<br>rocket.fire [6,7] 9fps |  |
 | flame | rear-humanoid-special-throw | rear | flame | 2 | 12×13 외 | 2 | 0 walk_contactR · 1 walk_passL · 2 walk_contactL · 3 walk_passR · 4 idle_up · 5 idle_down · 6 throw_windup · 7 throw_release | special.walk [0,1,2,3] 10fps<br>special.idle [4,5] 2fps<br>special.hit [4] 상태로 고름<br>flame.throw [6,7] 9fps |  |
 | hero_mungchi | rear-hero | rear | hero_bori, hero_cat, hero_fox 외 6 | 2 | 16×20 외 | 2 | 0 walkA_contactR · 1 walkA_passL · 2 walkA_contactL · 3 walkA_passR · 4 walkB_contactR · 5 walkB_passL · 6 walkB_contactL · 7 walkB_passR · 8 idle_up · 9 idle_down · 10 ko_sit · 11 cast_raise · 12 cast_thrust · 13 look · 14 look_blink | hero.walk [0,1,2,3,4,5,6,7] 9fps<br>hero.idle [8,9] 2fps<br>hero.ko [10] 상태로 고름<br>hero.cast [11,12] 상태로 고름<br>hero.look [13] 상태로 고름<br>hero.blink [14] 상태로 고름 |  |
 | captive_medic | front-captive | front | captive_flame, captive_medic, captive_rocket 외 1 | 2 | 12×13 | 2 | 0 wave_left · 1 wave_right · 2 sad | captive.wave [0,1] 4fps<br>captive.sad [2] 상태로 고름 |  |
-| grunt | front-humanoid-walk | front | bt_foe_bomb, bt_foe_cart, bt_foe_firez 외 15 | 2 | 12×13 | 3 | 0 walk_contactL · 1 walk_passR · 2 walk_contactR · 3 walk_passL · 4 lunge_crouch · 5 lunge_leap | foe.walk [0,1,2,3] 7fps<br>foe.idle [0,2] 상태로 고름<br>foe.lunge [4,5] 12fps |  |
+| grunt | front-humanoid-walk | front | bt_foe_bomb, bt_foe_firez, bt_foe_healer 외 14 | 2 | 12×13 | 3 | 0 walk_contactL · 1 walk_passR · 2 walk_contactR · 3 walk_passL · 4 lunge_crouch · 5 lunge_leap | foe.walk [0,1,2,3] 7fps<br>foe.idle [0,2] 상태로 고름<br>foe.lunge [4,5] 12fps |  |
 | runner | front-humanoid-fast | front | runner, runner_city, runner_forest 외 3 | 2 | 12×13 | 4 | 0 walk_contactL · 1 walk_passR · 2 walk_contactR · 3 walk_passL · 4 lunge_crouch · 5 lunge_leap | foe.walk [0,1,2,3] 12fps<br>foe.idle [0,2] 상태로 고름<br>foe.lunge [4,5] 12fps |  |
 | spit | front-ranged-tell | front | spit, spit_city, spit_forest 외 3 | 2 | 12×13 | 2 | 0 idle_up · 1 idle_down · 2 tell_lean · 3 tell_puff · 4 tell_spit | spit.idle [0,1] 3fps<br>spit.tell [2,3,4] 상태로 고름 |  |
 | brute | front-large | front | brute, brute_city, brute_forest 외 3 | 1 | 28×31 | 3 | 0 walk_contactL · 1 walk_passR_armsUp · 2 walk_contactR · 3 walk_passL | brute.walk [0,1,2,3] 5fps<br>brute.lunge [1] 상태로 고름 |  |
@@ -151,6 +152,7 @@
 
 | 대상 | 사유 | 다음 |
 |---|---|---|
+| 손수레 정예 `bt_foe_cart`(6칸) | 바퀴 달린 탈것이 섞인 정예다. 엔진은 좀비 몸 프레임(FR.foe: 걷기 0-3 · 달려들기 4-5)으로 그리지만, 사람 걷기 4박을 탈것 움직임 기준으로 강제하지 않는다. 사람 부분이 있으면 정면 좀비 걷기, 바퀴는 §3.4 바퀴 차량 규칙(홈 무늬가 한 방향으로 돎)을 따른다 | 칸 규격만(부록 A-D). 전용 표준은 그 정예 그림을 다시 만들 때(S05) |
 | 대포 정예 `bt_foe_cannon`(6칸) | 엔진은 침 좀비 자리에서 0-4칸만 쓴다(FR.spit). 침 좀비 표준(5칸)을 0-4칸 밑그림으로 쓴다. 5번 칸은 쓰이지 않는다 | 칸 수 정리는 S06에서 판단 |
 | 행진 보스 `boss_parade`(17칸) | `paradeFrame` 전용 순서(포즈 × 피 단계 + 쓰러짐). 일반 보스 표준과 칸 수가 다르다 | HOLD — 행진 보스 그림 손볼 때 따로 |
 | 영웅 얼굴 `face_*`(2칸) | HUD 초상의 표정 교체(평소·외침). 원근·접지·보행이 없다 | 칸 규격만(부록 A-D) |
@@ -158,7 +160,7 @@
 
 ## 7. 사용자 결정이 필요한 것
 
-1. 표준의 접지 규칙(시트 공통 anchor + 들림)과 좌우 팔다리 두 톤 구분을 제품 그림 제작 기준으로 채택할지(BT-S04).
+1. 표준의 접지 규칙(시트 공통 anchor + 들림)을 제품 그림 제작 기준으로 채택할지(BT-S04). 좌우 두 톤은 참조판 표시일 뿐 채택 대상이 아니다.
 2. 지금 HD 원본(#425, `deriveSheet`로 만든 89행) 중 걷기 박이 없는 시트를 표준 기준으로 다시 납품받을지, 어느 계열부터인지(BT-S05).
 
 ## 8. 검증 상태·HOLD
@@ -166,7 +168,7 @@
 - Node에서 확인: 표준 23시트 전부 기존 납품 검수(`battle-hd intake`) 통과, 알파 0/255, 총구 칸 채워짐, 연속 프레임 중복 없음, 걷기 4박 접지 교대, 발끝이 엉덩이 폭 안, 표준이 HD 경로(`hdSheetSource`)로 구워짐(DOM 대역), 생성물 = 파일(`--check`), render.js 프레임 선택 코드 감시.
 - **실제 브라우저:** 작업 환경에는 브라우저가 없어, PR CI의 `squad-bt-sprite-preview`(Chromium, 모바일 390×844·데스크톱 1280×900)로 돌렸다. `sprites.html` 23시트 그리기·한 프레임 넘기기, 전투 `?std=0/1`(stage·foe·boss) 실행, 페이지·콘솔 오류 0 — 통과. 이것은 "깨지지 않고 그려진다"까지이고, 움직임 품질은 사람 눈 확인(S04)이 남는다. Galaxy 미확인.
 - 카메라 각은 화면비마다 다르다(23.5~30.2°). 표준은 휴대폰 세로(30°) 기준.
-- 관찰만(이번 범위 아님): main에서 `patch.js` 2.112.3 · `sw.js` squad-v2.112.4 · RULES.md v2.112.3로 버전 표기가 이미 어긋나 있다.
+- 버전 표기: PR을 처음 열 때 main은 `patch.js` 2.112.3 · `sw.js` squad-v2.112.4로 어긋나 있었고(이 PR 밖), 이후 main이 2.112.5로 맞췄다. 이 PR은 최신 main을 합쳤고 버전을 건드리지 않는다.
 
 ## 부록 A. 현행 소비 규격 전수(생성)
 
@@ -370,7 +372,7 @@
 |---|---|---|---|---|---|---|---|---|
 | soldier | LR ·R LR L· | LR LR LR LR | L· ·R ·R L· | 1/0/1/0 | 2/2/2/2 | 3/1/3/1 | 0~1 | 0 |
 | sq10 | LR ·R LR L· | LR LR LR LR | L· ·R ·R L· | 1/0/1/0 | 2/2/2/2 | 3/1/3/1 | 0~1 | 0 |
-| sq100 | LR LR LR L· | LR LR LR LR | L· ·R ·R L· | 1/0/1/0 | 20/20/20/20 | 4/2/4/2 | 0~1 | 0 |
+| sq100 | LR LR LR L· | LR LR LR LR | LR LR LR LR | 1/0/1/0 | 20/20/20/20 | 4/2/4/2 | 0~1 | 0 |
 | sq1000 | LR LR LR LR | LR LR LR LR | LR LR LR LR | 1/0/1/0 | 5/5/5/5 | 3/1/3/1 | 0~1 | 0 |
 | rocket | LR ·R LR L· | LR LR L· L· | L· ·R ·R L· | 1/0/1/0 | 4/4/4/4 | 2/1/2/1 | 0~0 | 0 |
 | flame | LR ·R LR L· | LR LR LR LR | L· ·R ·R L· | 1/0/1/0 | 2/2/3/3 | 2/1/2/1 | 0~0 | 0 |

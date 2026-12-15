@@ -100,7 +100,19 @@ test('S02 걷기 4박: 앞뒤 보폭, 1번 화면 왼쪽·3번 화면 오른쪽 
       w.forEach((f, i) => assert.ok(Math.max(J[i].toeL[1], J[i].toeR[1]) >= f.anchor[1] - s.s * 3, `${s.sheet}/${f.id}: 한 발 접지`));
     }
   }
-  assert.ok(n >= 11, `걷기 묶음 ${n}개(분대·특수·영웅 두 벌·좀비·러너·거구·보스)`);
+  assert.ok(n >= 10, `걷기 묶음 ${n}개(분대·특수·영웅 두 벌·좀비·러너·거구·보스)`);
+  // 탈것(분대 100 장갑차·1000 전차)은 발이 없다: 관절 없이, 들림 0, 매 프레임 맨 아래 줄(바퀴·궤도)이 접지선에 닿는다
+  const veh = manifest.sheets.filter((s) => /^rear-vehicle/.test(s.family));
+  assert.ok(veh.length >= 2, '탈것 표준(바퀴·궤도)');
+  for (const s of veh) {
+    const img = decodePNG(read(STD + s.files.png));
+    for (const f of s.frames) {
+      assert.ok(!f.joints, `${s.sheet}: 관절 없음`);
+      const [x, y, w, h] = f.rect, row = y + h - 1 - 1;   // 칸 +2 테두리 안쪽 맨 아래 줄
+      let ink = 0; for (let xx = x; xx < x + w; xx++) ink += img.data[(row * img.w + xx) * 4 + 3] ? 1 : 0;
+      assert.ok(ink > 0 && f.anchor[1] - h === s.frames[0].anchor[1] - s.frames[0].rect[3], `${s.sheet}/${f.id}: 바퀴가 접지선에`);
+    }
+  }
 });
 
 test('S02 총구: 분대 4계층은 프레임마다 art.js muzzles 칸 위에 총·포신 끝이 있다', () => {
@@ -145,7 +157,7 @@ test('검수: Test Lab 표준 로더(sprite-std.js)의 레지스트리를 제품
         assert.equal(r.hd.ay, fay + pad + 1, `${n}: 접지점 = 표준 anchor`);
       }
     }
-    assert.ok(Object.keys(std.swap).length >= 79, '대신하는 제품 시트(의무병·저격수·지역 스킨·정예·밤 보스 포함)');
+    assert.ok(Object.keys(std.swap).length >= 78, '대신하는 제품 시트(의무병·저격수·지역 스킨·정예·밤 보스 포함, 손수레 정예 제외)');
   } finally { undo(); globalThis.fetch = savedFetch; }
 });
 

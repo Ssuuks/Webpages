@@ -204,6 +204,44 @@ function tank(geo, pal, info) {
   });
 }
 
+/* 장갑차(분대 100 = 사용자 채택 AP2 「기계화보병: 6륜 장갑차」): 후면에서 본 차체·바퀴 3쌍·원격 사수 기관총.
+   현행 소비는 그대로 — 6칸(20×20), 걷기 0-3 · 대기 4-5, fps 8/2, 총구 = muzzles(오른쪽 위).
+   걷기 0-3 = 바퀴 홈 무늬가 한 칸씩 돈다(같은 쪽 세 바퀴가 같은 위상), 1·3번 차체 1px 위(서스펜션);
+   대기 4-5 = 엔진 떨림(5번 1px 위). 바퀴 맨 아래가 접지선 — 사람처럼 발을 들지 않는다(들림 0).
+   색은 참조용(부대 팔레트 회색조) — 채택 디자인의 올리브 채색을 강제하지 않는다. */
+function apc(geo, pal, info) {
+  const c = (k) => pal[k];
+  return geo.map(([bw, bh], i) => {
+    const RW = bw + 2, RH = bh + 2, bob = i === 1 || i === 3 || i === 5 ? 1 : 0;
+    const m = [info.muzzles[i][0] + 1.5, info.muzzles[i][1] + 1.5];
+    const out = [];
+    const bot = RH - 0.6, ph = i < 4 ? i : 0;
+    // 바퀴(양옆 3개씩, 먼 바퀴가 화면 위) — 먼 것부터 그린다. 바퀴는 땅에 붙어 있어 차체처럼 덜컹이지 않는다.
+    const rows = [11.4, 6.8, 2.2], rx = 1.9, ry = 2.2;
+    for (const dy of rows) for (const x of [3.3, RW - 3.3]) {
+      const cy = bot - dy;
+      out.push(shape.ell([x, cy], rx, ry, c('K')));
+      for (const k of [0, 0.5]) {   // 홈 두 줄이 위상 1/4씩 아래로(뒤에서 보면 앞으로 굴러 홈이 아래로 지나간다)
+        const t = (k + ph * 0.125) % 1, y = cy - ry + 0.5 + t * (2 * ry - 1);
+        out.push(shape.cap([x - rx + 0.6, y], [x + rx - 0.6, y], 0.32, c('G')));
+      }
+    }
+    // 차체: 아래 = 뒷문 판, 위 = 지붕(멀수록 좁다), 앞 경사판
+    const hb = bot - 1.6 - bob, ht = bot - 15.2 - bob, L = 4.6, R = RW - 4.6;
+    out.push(shape.poly([[L, hb], [R, hb], [R - 0.6, ht + 1.4], [L + 0.6, ht + 1.4]], c('g')));
+    out.push(shape.poly([[L + 0.6, ht + 1.4], [R - 0.6, ht + 1.4], [R - 1.6, ht], [L + 1.6, ht]], c('G')));
+    out.push(shape.poly([[L, hb], [R, hb], [R, hb - 4.2], [L, hb - 4.2]], c('q')));
+    out.push(shape.cap([RW / 2, hb - 0.6], [RW / 2, hb - 3.6], 0.3, c('G')));   // 뒷문 가운데 선
+    out.push(shape.cap([L + 1.2, hb - 2.1], [RW / 2 - 1.2, hb - 2.1], 0.35, c('A')));   // 손잡이
+    // 원격 사수 기관총: 지붕 오른쪽 받침 → 포구(muzzles 칸 가운데)
+    const tc = [m[0] - 1.8, ht + 4.6];
+    out.push(shape.ell(tc, 2.2, 1.6, c('n')));
+    out.push(shape.cap(tc, m, 0.7, c('K')));
+    out.push(shape.circ(m, 0.75, c('G')));
+    return { id: ['wheel_0', 'wheel_1', 'wheel_2', 'wheel_3', 'idle_0', 'idle_1'][i], shapes: out, w: RW, h: RH, lift: 0, points: { muzzle: m } };
+  });
+}
+
 /* 영웅(후면): 0-3 걸음 A, 4-7 걸음 B(같은 발 자세·목도리 끝이 반대로 나부낌), 8-9 대기, 10 쓰러짐(앉아 고개 숙임, 칸이 낮다), 11-12 스킬(팔 올림·내밀기), 13 뒤돌아봄, 14 뒤돌아봄 눈 감음 */
 function hero(col) {
   const B = BUILD.sd;
@@ -384,8 +422,7 @@ export const STANDARD = [
     appliesTo: 'tier 1(분대 1인)', motions: ['walk', 'idle', 'shoot(muzzle)'] },
   { sheet: 'sq10', family: 'rear-humanoid-rifle', facing: REAR, make: () => rifleman({ build: BUILD.sd, col: { torso: 'b', legL: 'n', legR: 'c', hips: 'n', armL: 'B', armR: 'h', hand: 's', skin: 's', head: 'k', foot: 'k', gun: 'q', helm: 'y' }, gunR: 0.6, gunBack: [-0.9, -5.2], hat: helmet('helm', 'd') }),
     appliesTo: 'tier 10', motions: ['walk', 'idle', 'shoot(muzzle)'] },
-  { sheet: 'sq100', family: 'rear-humanoid-heavy', facing: REAR, make: () => rifleman({ build: BUILD.heavy, col: { torso: 'B', legL: 'n', legR: 'c', hips: 'n', armL: 'c', armR: 'h', hand: 's', skin: 's', head: 'k', foot: 'k', gun: 'q', helm: 'a' }, gunR: 0.75, gunBack: [-1.2, -5.6], hat: helmet('helm', 'y') }),
-    appliesTo: 'tier 100', motions: ['walk', 'idle', 'shoot(muzzle)'] },
+  { sheet: 'sq100', family: 'rear-vehicle-wheeled', facing: REAR, vehicle: apc, appliesTo: 'tier 100(기계화보병 = 6륜 장갑차, AP2 채택)', motions: ['drive(wheels)', 'idle(engine)', 'shoot(muzzle)'] },
   { sheet: 'sq1000', family: 'rear-vehicle', facing: REAR, vehicle: tank, appliesTo: 'tier 1000(전차)', motions: ['drive(tread)', 'idle(engine)', 'shoot(muzzle)'] },
   { sheet: 'rocket', family: 'rear-humanoid-special-fire', facing: REAR, make: () => rocketeer({ torso: 'b', legL: 'n', legR: 'c', hips: 'n', armL: 'B', armR: 'h', hand: 's', skin: 's', head: 'k', foot: 'k', gun: 'T', tip: 'E', blast: 'F', helm: 'B' }),
     appliesTo: 'rocket 특수병(분대 특수병 걷기·대기 + 발사 2박)', motions: ['walk', 'idle', 'fire', 'recoil'] },
@@ -396,7 +433,7 @@ export const STANDARD = [
   { sheet: 'captive_medic', family: 'front-captive', facing: FRONT, make: () => captive({ torso: 'h', legL: 'n', legR: 'c', hips: 'n', armL: 'b', armR: 'B', hand: 's', skin: 's', head: 's', foot: 'k', hair: 'k', eye: 'K', mouth: 'm' }),
     appliesTo: 'captive_* 4종', motions: ['wave', 'sad'] },
   { sheet: 'grunt', family: 'front-humanoid-walk', facing: FRONT, make: () => shambler({ torso: 'u', legL: 'l', legR: 'U', hips: 'l', armL: 'G', armR: 'g', hand: 'g', skin: 'g', head: 'g', foot: 'f', eye: 'K', mouth: 'm' }),
-    appliesTo: 'grunt + 지역 스킨 + bt_foe_* 정예(대포 정예 제외)', motions: ['walk', 'idle(0,2)', 'lunge'] },
+    appliesTo: 'grunt + 지역 스킨 + bt_foe_* 정예(대포·손수레 정예 제외)', motions: ['walk', 'idle(0,2)', 'lunge'] },
   { sheet: 'runner', family: 'front-humanoid-fast', facing: FRONT, make: () => shambler({ torso: 'u', legL: 'l', legR: 'U', hips: 'l', armL: 'G', armR: 'g', hand: 'g', skin: 'g', head: 'g', foot: 'f', eye: 'K', mouth: 'm' }, { lean: 22, st: 0.16, pump: true }),
     appliesTo: 'runner + 지역 스킨', motions: ['run', 'idle(0,2)', 'lunge'] },
   { sheet: 'spit', family: 'front-ranged-tell', facing: FRONT, make: () => spitter({ torso: 'u', legL: 'l', legR: 'U', hips: 'l', armL: 'G', armR: 'g', hand: 'g', skin: 'g', head: 'g', foot: 'f', eye: 'K', mouth: 'm', venom: 'V' }),

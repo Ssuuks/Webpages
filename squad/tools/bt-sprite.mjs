@@ -200,6 +200,7 @@ export function groupKey(E, n) {
   if (/^hero_/.test(n)) return 'hero';
   if (/^captive_/.test(n)) return 'captive';
   if (n === 'bt_foe_cannon') return 'spit:spit';
+  if (n === 'bt_foe_cart') return null;   // 손수레(바퀴 달린 탈것): 사람 걷기 표준을 강제하지 않는다 — 규격서 §6
   if (/^bt_foe_/.test(n)) return 'foe:grunt';   // 정예는 grunt 몸(FR.foe)으로 그린다
   // 밤 보스(art.js bossLookOf: BOSS_SKIN + '_night')는 낮 보스와 같은 FR.boss 프레임으로 그린다
   if (/_night$/.test(n) && E.render.FRAMES.boss.sheets.includes(n.replace(/_night$/, ''))) return 'boss:boss';
