@@ -4674,6 +4674,366 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "icon.status.locked",
+      "path": "icons/icon-status-locked-v01.png",
+      "category": "icons",
+      "usage": "잠금",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          68,
+          65,
+          323,
+          325
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 323,
+      "height": 325,
+      "aspectRatio": 0.9938461538461538,
+      "sha256": "dafc0ecf25579110b436eec301985b2d7118851fa46a5ed6ac8a474dde748812",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 25051,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.unlocked",
+      "path": "icons/icon-status-unlocked-v01.png",
+      "category": "icons",
+      "usage": "해금",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          490,
+          66,
+          322,
+          324
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 322,
+      "height": 324,
+      "aspectRatio": 0.9938271604938271,
+      "sha256": "96a2e4b8a054fb2bbbf36bee1354ed4a9e3570e65c010698960b34caa1fe3747",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 24473,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.complete",
+      "path": "icons/icon-status-complete-v01.png",
+      "category": "icons",
+      "usage": "완료",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          911,
+          66,
+          324,
+          324
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 324,
+      "height": 324,
+      "aspectRatio": 1.0,
+      "sha256": "649c25aee520eb8910dce0ad6eb98fe6e97081d0a438a5b40ed5f47f60649a36",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 24791,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.warning",
+      "path": "icons/icon-status-warning-v01.png",
+      "category": "icons",
+      "usage": "주의",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          67,
+          427,
+          324,
+          329
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 324,
+      "height": 329,
+      "aspectRatio": 0.9848024316109423,
+      "sha256": "5b992fc2d326987c148498ae43de0538e5c95b760206ab8cba4ae9f51f69ee30",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 25449,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.info",
+      "path": "icons/icon-status-info-v01.png",
+      "category": "icons",
+      "usage": "정보",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          488,
+          427,
+          324,
+          330
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 324,
+      "height": 330,
+      "aspectRatio": 0.9818181818181818,
+      "sha256": "a614dcc5ba45c4eb1345a6b79d70279bb6a0c7d487c075e868ad644e0427a21c",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 25816,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.waiting",
+      "path": "icons/icon-status-waiting-v01.png",
+      "category": "icons",
+      "usage": "대기",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          910,
+          427,
+          326,
+          330
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 326,
+      "height": 330,
+      "aspectRatio": 0.9878787878787879,
+      "sha256": "79b058dde23ca3042541dea05c8bad6d9ec852d09adb6504795277ba77e71b67",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 26011,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.star",
+      "path": "icons/icon-status-star-v01.png",
+      "category": "icons",
+      "usage": "별 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          67,
+          799,
+          324,
+          327
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 324,
+      "height": 327,
+      "aspectRatio": 0.9908256880733946,
+      "sha256": "ffde82ab1f0167073f24e999e1566348a0fe60546ebf6006a17f7cf84926f647",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 24380,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.stars",
+      "path": "icons/icon-status-stars-v01.png",
+      "category": "icons",
+      "usage": "별 묶음 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          488,
+          799,
+          324,
+          327
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 324,
+      "height": 327,
+      "aspectRatio": 0.9908256880733946,
+      "sha256": "0caea4491c191048fb410e21b14bde4bfb6c40bf4b075057b27746295dce2c4c",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 24324,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.status.bookmark",
+      "path": "icons/icon-status-bookmark-v01.png",
+      "category": "icons",
+      "usage": "책갈피",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-07/sources/status-icons-v01.png",
+        "version": "v01",
+        "sha256": "f4a8f0c409462da9813b4b4402d0b32a79e1a7e773364dae8fbc7a4e80061773",
+        "crop": [
+          910,
+          799,
+          326,
+          327
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 326,
+      "height": 327,
+      "aspectRatio": 0.9969418960244648,
+      "sha256": "8cb9b0b72a2f0dc63c21deb609a2b09f08e0a7b4fc444e51f6f97a6ae9852504",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 24390,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ],
   "aliases": {

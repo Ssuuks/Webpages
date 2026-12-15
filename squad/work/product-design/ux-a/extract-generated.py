@@ -46,6 +46,34 @@ BATCHES = {
         ('plate.chapter.title','ornaments','장 제목 명판'),
         ('plate.section.divider','ornaments','절 구분 장식')])
 }
+BATCHES.update({
+    '07': ('status-icons-v01.png', 3, 3, [
+        ('icon.status.locked','icons','잠금'),
+        ('icon.status.unlocked','icons','해금'),
+        ('icon.status.complete','icons','완료'),
+        ('icon.status.warning','icons','주의'),
+        ('icon.status.info','icons','정보'),
+        ('icon.status.waiting','icons','대기'),
+        ('icon.status.star','icons','별 표시'),
+        ('icon.status.stars','icons','별 묶음 표시'),
+        ('icon.status.bookmark','icons','책갈피')]),
+    '08': ('tab-rows-v01.png', 2, 3, [
+        ('tab.selected','navigation','선택 탭'),
+        ('tab.normal','navigation','일반 탭'),
+        ('tab.disabled','navigation','비활성 탭'),
+        ('row.selected','panels','선택 목록 행'),
+        ('row.normal','panels','일반 목록 행'),
+        ('row.locked','panels','잠긴 목록 행')]),
+    '09': ('left-menu-rail-v01.png', 1, 1, [
+        ('navigation.left.rail','navigation','왼쪽 메뉴 바탕, 아이콘 별도 배치')]),
+    '10': ('progress-toast-v01.png', 2, 3, [
+        ('hud.progress.track','hud','진행 표시 바탕'),
+        ('hud.progress.cyan','hud','청록 진행 표시'),
+        ('hud.progress.gold','hud','금색 진행 표시'),
+        ('hud.resource.capsule','hud','자원 수치 바탕'),
+        ('panel.toast.navy','panels','알림 패널'),
+        ('panel.toast.ivory','panels','밝은 알림 패널')])
+})
 ALTERNATES = {
     'icon.camp.interaction':'icon.menu.campfire',
     'icon.roster.group':'icon.menu.roster',
@@ -104,10 +132,12 @@ def produce(batch):
             alpha=dict(transparentPixels=int(np.sum(alpha==0)),partialPixels=0),
             recommendedDisplay=display,renderMode='icon' if category in ('icons','rewards') else 'fixed-ratio',
             contentSafeArea=None,states={},status=dict(production='complete',review='candidate',userAccepted=False,productLinked=False))
-        if batch=='06' and ident!='plate.section.divider':
+        if (batch=='06' and ident!='plate.section.divider') or batch=='08' or ident in ('hud.resource.capsule','panel.toast.navy','panel.toast.ivory'):
             item['contentSafeArea']=[round(iw*.28),round(ih*.34),round(iw*.44),round(ih*.32)]
         if ident in ALTERNATES:
             item['alternateOf']=ALTERNATES[ident]
+        if ident == 'navigation.left.rail':
+            item['recommendedDisplay'] = [54,270]
         manifest['assets'].append(item)
     MANIFEST.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
     print(f'UX-A-{batch}: {len(entries)} sprites')
