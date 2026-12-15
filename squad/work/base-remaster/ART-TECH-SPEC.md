@@ -2,6 +2,10 @@
 
 2026-12-15 KST. **HD2 전투 렌더링 2배 기준 LOCK(사용자 결정 및 #402 머지), #424/#425 파일 기반 소비 구현 및 1차 제품 적용 완료, 실제 화면·성능 검증 별도.** 이 문서는 [ART-PIPELINE](ART-PIPELINE.md)의 제품 기술 인계이며 [ART-HANDOFF-CONTRACT](ART-HANDOFF-CONTRACT.md)와 [ART-HANDOFF-SCHEMA](ART-HANDOFF-SCHEMA.json)를 대체하지 않는다. ART-DELIVERY.json만 납품/승인/binding 정본. 별도 SSOT·catalog·runtime 변경 없음. 기존 ADOPTED Master/Clean/모션, READY·CD-BAL·제품 버전·전체 동등성 표 변경 금지.
 
+> **전투 모션 제작 순서 갱신 (2026-12-15 사용자 결정):** [BT-S 실행 계획](../product-design/BT-COMBAT-PRODUCT-PLAN.md#4-bt-s--전투-스프라이트-표준-선행-및-비주얼-완성-2026-12-15-kst) 우선. 본 문서는 HD2/좌표/성능 공통 계약이며 프레임별 모션 제작 계약의 완료를 의미하지 않는다. S01~03 단일 개발 PR에서 실제 소비 규격 및 목표 상세 규격(`BT-SPRITE-SPEC.md`)과 막대인간/단순 도형 표준 시트를 확보하고 S04 실제 재생 검수 전 해당 계열 추가 양산을 금지한다. 아래 기존 동작형 제작 권장값은 상세 계약 확정 전 참고값; 확정된 기존 공통 기술 계약은 유지한다.
+>
+> **BT-S01~03 결과(2026-12-15):** 전투 동작형 시트의 프레임 순서·자세·접지(시트 공통 anchor + 들림)·총구·관절 규격은 [BT-SPRITE-SPEC](../product-design/BT-SPRITE-SPEC.md), 표준 시트 실물은 [`art-concepts/battle/sprite-standard/`](../../art-concepts/battle/sprite-standard/README.md)(STANDARD_REFERENCE, S04 사용자 채택 전). 이 문서의 HD2·알파·성능 계약은 그대로다.
+
 ## HD2 현행 기준 — 아트 전담 먼저 읽기 (LOCK)
 
 - [#402](https://github.com/Ssuuks/Webpages/pull/402) 머지 `10e4a4c4721ae7d4d183b3b59ad389bcf3108c9b`, [#403](https://github.com/Ssuuks/Webpages/pull/403) 머지 `4742bfd2d994a278af9bbc4b937a60a2e948b23f`로 HD2 유지. 최신 확인 main `cf39b0ae0a5de350b86b480ec2241090df5e9bf9`의 render.js에서 battlePixelScale(high=2, low=1), resizeSurface, groundPixelView, info.bufferW/H 확인. 신규 전투 아트는 일반 2× 실제 픽셀을 활용할 수 있도록 제작하며 저사양은 기존 1×를 유지한다.

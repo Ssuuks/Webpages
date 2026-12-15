@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "actorId": "nabi",
+  "standard": "AP-VN-POSE",
+  "normal": {
+    "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+    "sha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
+    "status": "REUSE_SOURCE"
+  },
+  "slots": {
+    "happy": {
+      "assetKey": "fullbody.nabi.vn.pose.happy",
+      "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01.webp",
+      "sha256": "1d7f5b71315b1960b75f99f97890c016ae8f4f171a98e02c3646ad591d4ecb11",
+      "bytes": 277560,
+      "dimensions": [
+        970,
+        1622
+      ],
+      "expression": "happy",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1595
+      },
+      "sourcePath": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+      "sourceSha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.nabi.vn.pose.sad",
+      "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01.webp",
+      "sha256": "5bf411bb435b27cfef093becf06eb986bf94bcccda517bb3429ee6853c68de56",
+      "bytes": 228692,
+      "dimensions": [
+        970,
+        1622
+      ],
+      "expression": "sad",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1595
+      },
+      "sourcePath": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+      "sourceSha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.nabi.vn.pose.serious",
+      "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01.webp",
+      "sha256": "d958b43be169351fa88539455f7b1230fcc5e554468f333d2f582e740f47a130",
+      "bytes": 289738,
+      "dimensions": [
+        970,
+        1622
+      ],
+      "expression": "serious",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1595
+      },
+      "sourcePath": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+      "sourceSha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.nabi.vn.pose.signature",
+      "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01.webp",
+      "sha256": "b8c3dbcb577f0c99e79c6578a2c59361cc116ed215099212dd24c43ce1de949e",
+      "bytes": 245858,
+      "dimensions": [
+        970,
+        1622
+      ],
+      "expression": "signature",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1595
+      },
+      "sourcePath": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+      "sourceSha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    }
+  }
+}

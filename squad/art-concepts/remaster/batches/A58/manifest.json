@@ -781,5 +781,115 @@
     },
     "allRectsWithinAtlas": true
   },
-  "limits": "Atlas size and source mapping verified, raw visual review only. Some red/gray edge fringes visible in atlas (especially trees/stalls); whether visible in gameplay unknown. Active scene-by-scene coverage, 51 logical IDs, fallback composition and performance not fully verified. Do not declare no defect or rebuild all. 7-U3 real-screen selection pending."
+  "limits": "Atlas size and source mapping verified, raw visual review only. Some red/gray edge fringes visible in atlas (especially trees/stalls); whether visible in gameplay unknown. Active scene-by-scene coverage, 51 logical IDs, fallback composition and performance not fully verified. Do not declare no defect or rebuild all. 7-U3 real-screen selection pending.",
+  "vd06": {
+    "version": "VD06-V1-03",
+    "tool": "ImageGen",
+    "selection": "V1 selected again after review of 04",
+    "runtimeAdoption": false,
+    "source": "squad/art-concepts/town/vd06-v3.png",
+    "references": [
+      "15da421a:squad/art-concepts/town/vd06-v2.png",
+      "User-provided V01 village screenshot (twilight palette)"
+    ],
+    "product": "squad/assets/town/vd06.webp",
+    "dimensions": [
+      941,
+      1672
+    ],
+    "layers": [
+      "sRGB background with CSS saturation 0.96",
+      "masked original lights and ember",
+      "upgrade-driven workshop light",
+      "Navy glass HUD with grouped resources, title level tag and masked SVG icons"
+    ],
+    "anchors": "squad/assets/firstcamp.js",
+    "scope": "First settlement only. A58 legacy atlas review unchanged.",
+    "previous": "ca288740:squad/art-concepts/town/vd06-v4.png",
+    "uiSources": [
+      "squad/assets/town/camp-tabs.svg",
+      "squad/assets/town/camp-sortie.svg"
+    ],
+    "uiProducts": [
+      "squad/assets/town/camp-tabs.svg",
+      "squad/assets/town/camp-sortie.svg"
+    ],
+    "retiredUI": [
+      "squad/assets/town/camp-wing.webp",
+      "squad/assets/town/camp-icons.webp",
+      "squad/assets/town/camp-plate.webp",
+      "squad/assets/town/camp-go.webp"
+    ],
+    "sortie": "H01 silhouette adapted to amber. 240x108 vector, live label, V1 only. Reference squad/work/product-design/ux-references/ux-04-hub-growth.webp"
+  },
+  "vd07": {
+    "version": "VD07-V1",
+    "source": "squad/art-concepts/town/vd07-v1.png",
+    "sourceSha256": "1842034663a4ca1d8bf8acab433efe4711b6967e272a8180b95007a3fd936206",
+    "product": "squad/assets/town/vd07.webp",
+    "productSha256": "90f3aec19f6daf4df7ba23945cc0f77d0a974943b57cf8282b2edc18f709ed35",
+    "dimensions": [
+      711,
+      1536
+    ],
+    "scope": "First settlement only; VD06 remains archived.",
+    "anchors": "squad/assets/firstcamp.js",
+    "status": "CANDIDATE_PRODUCT_REVIEW",
+    "menuArt": {
+      "status": "RETIRED",
+      "sources": [
+        "squad/art-concepts/town/camp-sortie-v03.png",
+        "squad/art-concepts/town/camp-menu-labels-v01.png"
+      ]
+    },
+    "dockIcons": {
+      "source": "squad/assets/town/camp-tabs.svg",
+      "product": "squad/assets/town/camp-tabs.png",
+      "dimensions": [
+        192,
+        48
+      ],
+      "sha256": "6e9ba1f9c14baabc796eb0fac2b8685b8db104817ad85617e7de32ee352b1872"
+    },
+    "sortieArt": {
+      "source": "squad/art-concepts/town/camp-sortie-v05.png",
+      "sourceSha256": "7c5b46f95e9000b8bb7cdec3acdb6d5be4a362a8159f9067539e6093ef646918",
+      "product": "squad/assets/town/camp-sortie-v05.webp",
+      "productSha256": "6e719e6a849241d3b89eb07a382f702211d40703070209046bd73d9273d9aa4e",
+      "dimensions": [
+        336,
+        138
+      ],
+      "display": "112 × 46 CSS px, fixed aspect ratio",
+      "status": "ADOPTED"
+    },
+    "dock": {
+      "layout": "Continuous navigation bar with a fixed-ratio sortie image.",
+      "labelSizeCssPx": 13,
+      "pins": "Opaque navy pill labels with a subtle gloss."
+    }
+  },
+  "vd08": {
+    "status": "ADOPTED",
+    "source": "squad/art-concepts/town/ui-sheet-v08-source.webp",
+    "sourceSha256": "5762094b70432c070e912b92dfc246756a73b8ea38620714ff5989d483b74c51",
+    "sortieSource": "squad/art-concepts/town/camp-sortie-v06-source.webp",
+    "sortieSourceSha256": "b85bee8c7c29aa839b4c65feb968b2328a79cdd8ed517e7dbe011635e87fbccb",
+    "layout": "Asset framed dock with navigation to the left of the sortie; source artwork displayed without stretching.",
+    "products": [
+      "camp-dock-frame-v06.webp",
+      "camp-nav-icons-v06.webp",
+      "camp-panel-v06.webp",
+      "camp-plaque-v06.webp",
+      "camp-sortie-v06.webp"
+    ],
+    "tiles": [
+      "facility",
+      "mates",
+      "guard",
+      "menu",
+      "flag",
+      "book"
+    ]
+  }
 }

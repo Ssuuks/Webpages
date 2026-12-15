@@ -4,7 +4,7 @@ import {createProgress} from '../../assets/domain/progress.js';
 import {createRoster} from '../../assets/domain/roster.js';
 import {createDefense} from '../../assets/domain/defense.js';
 import {createVillage} from '../../assets/domain/village.js';
-import {createScene,reduceScene,sceneQuery} from '../../assets/domain/scene.js';
+import {createScene,reduceScene,sceneQuery,catalogScenePresentation,scenePresentationList} from '../../assets/domain/scene.js';
 import {createRelationship,reduceRelationship,relationshipQuery,relationshipLines,bondProjection} from '../../assets/domain/relationship.js';
 import {createNotice,reduceNotice,noticeQuery} from '../../assets/domain/notice.js';
 import {narrativeProjection} from '../../assets/domain/narrative-context.js';
@@ -294,4 +294,26 @@ test('F26 P1: conflicting foreground continuation is not silently overwritten',(
   scene(c,cmd,cat);
   scene(c,{type:'start-scene',id:'narrative-scene:next-event',sessionId:'next'},cat);
   assert.deepEqual(scene(c,activeCmd(c,'skip-scene'),cat).continuation,cmd.continuation);
+});
+
+test('catalog replacement owns trigger, text and replay identity; no legacy duplicate',()=>{
+  const id='prologue',fresh=context(1,0,[]);
+  const catalog=compileCatalog({schemaVersion:1,rulesVersion:1,profile:'product',definitions:[
+    {namespace:'narrative-scene',id:'narrative-scene:'+id,source:'replacement fixture',data:{
+      title:'NEW',trigger:'event',priority:0,condition:{kind:'always'},frames:[{who:'mungchi',text:'NEW',expression:'happy',visual:{background:'camp',actors:[{who:'mungchi',slot:'center',art:'clean:mungchi',expression:'happy'}]}}]
+    }}]},narrativeContracts);
+  assert.equal(catalogScenePresentation(id,catalog).lines[0].text,'NEW');
+  assert.equal(scenePresentationList(catalog).filter(x=>x.id===id).length,1);
+  scene(fresh,{type:'enqueue-scenes',where:{kind:'first'}},catalog);
+  assert.ok(!fresh.scene.queue.some(x=>x.id===id));
+  scene(fresh,{type:'enqueue-scenes',where:{kind:'event',event:'fixture'}},catalog);
+  assert.deepEqual(fresh.scene.queue.map(x=>x.id),[id]);
+  scene(fresh,{type:'start-scene',id,sessionId:'new'},catalog);
+  assert.equal(fresh.active.frames[0].text,'NEW');
+  scene(fresh,activeCmd(fresh,'advance-scene'),catalog);
+  scene(fresh,activeCmd(fresh,'complete-scene'),catalog);
+  const past=sceneQuery(fresh.scene,fresh,catalog).past.filter(x=>x.id===id);
+  assert.equal(past.length,1);assert.equal(past[0].title,'NEW');
+  scene(fresh,{type:'replay-scene',id,sessionId:'replay-new'},catalog);
+  assert.equal(fresh.active.frames[0].text,'NEW');
 });

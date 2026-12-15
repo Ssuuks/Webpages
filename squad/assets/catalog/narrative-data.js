@@ -9,10 +9,11 @@ const choice={type:'object',fields:{id:str,text:str,
 const condition={type:'condition'};
 const enumOf=values=>({type:'enum',values});
 const assetKey={type:'string',minLength:1,maxLength:160};
-const actor={type:'object',fields:{who:str,slot:enumOf(['left','center','right']),art:assetKey,motion:optional(assetKey)}};
+const expression=enumOf(['normal','happy','sad','serious','signature']);
+const actor={type:'object',fields:{who:str,slot:enumOf(['left','center','right']),art:assetKey,motion:optional(assetKey),expression:optional(expression),fallbackArt:optional(assetKey)}};
 const visual={type:'object',fields:{background:optional(assetKey),cg:optional(assetKey),
   actors:optional({type:'array',max:2,items:actor})}};
-const frame={type:'object',fields:{who:str,text:str,options:optional({type:'array',min:1,items:choice}),visual:optional(visual)}};
+const frame={type:'object',fields:{who:str,text:str,expression:optional(expression),options:optional({type:'array',min:1,items:choice}),visual:optional(visual)}};
 export const narrativeContracts={
   schemas:{'narrative-scene':{fields:{
     title:str,trigger:enumOf(['first','card','after','ending','event','followup']),

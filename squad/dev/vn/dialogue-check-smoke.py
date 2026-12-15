@@ -21,9 +21,15 @@ with sync_playwright() as pw:
         def actor_slots():
             panel=p.locator('.vn-panel').bounding_box()
             boxes=[actor.bounding_box() for actor in p.locator('.vn-stage .vn-actor').all()]
-            # Bounding boxes include the clipped legs; check the visible 68% instead.
-            assert all(b['x']>=-1 and b['x']+b['width']<=w+1 and b['y']>=-1 and b['height']>0 and abs(b['y']+.68*b['height']-panel['y'])<=3 for b in boxes),boxes
-            assert p.locator('.vn-stage .vn-actor').evaluate_all("nodes=>nodes.every(n=>getComputedStyle(n).objectFit==='contain'&&getComputedStyle(n).clipPath==='inset(0px 0px 32%)'||getComputedStyle(n).objectFit==='contain'&&getComputedStyle(n).clipPath==='inset(0px 0px 32% 0px)')")
+            stage=p.locator('.vn-stage').bounding_box()
+            # The full canvas may extend past the sides. The same scale is
+            # retained for solo and duo, with the panel over the lower body.
+            assert all(b['y']>=-1 and b['height']>0 and b['x']<w and b['x']+b['width']>0
+                       and abs(b['y']+b['height']-stage['y']-stage['height'])<=3
+                       and b['y']<panel['y']<b['y']+b['height'] for b in boxes),boxes
+            assert p.locator('.vn-stage .vn-actor').evaluate_all("nodes=>nodes.every(n=>getComputedStyle(n).objectFit==='contain'&&getComputedStyle(n).clipPath==='none')")
+            if len(boxes)==2:
+                assert all(abs(b['x']+b['width']/2-w*f)<=3 for b,f in zip(boxes,(.3,.7))),boxes
             return [(b['width'],b['height']) for b in boxes]
         duo=actor_slots()
         assert len(duo)==2,duo
@@ -58,7 +64,7 @@ with sync_playwright() as pw:
         expect(p.locator('#storyVN[data-cast="1"]')).to_be_visible()
         p.wait_for_function("document.querySelector('.vn-center')?.naturalWidth>0")
         solo=actor_slots()
-        assert len(solo)==1 and solo[0][0]>=duo[0][0]-.5,(solo,duo)
+        assert len(solo)==1 and abs(solo[0][0]-duo[0][0])<=.5,(solo,duo)
         p.screenshot(path=str(out/f'vn-solo-{w}x{h}.png'))
         p.locator('[data-vn=exit]').tap()
         for surface,selector in [('camp','#storyVN'),('bond','#storyVN'),('past','#scrPast'),('roll','#scrRoll'),('band','#scrStory'),('ending','#scrEnding'),('retry','#scrStory')]:

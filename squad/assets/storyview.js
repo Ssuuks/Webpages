@@ -2,11 +2,12 @@
    셈은 chronicle.js(DOM 없음), 글은 story.js. 여기는 DOM만 — main.js는 createStoryView에 그리기 도구(얼굴 · 효과음 · 화면 전환)를 넘기고 아래 몇 군데에서 부른다:
    첫 실행(playFirst) · 레벨 카드 앞(playCard) · 결과 화면 뒤(playAfter) · 엔딩 앞(playEnding) · 레벨 카드 한 줄(cardLine) · 본부 버튼(openPast · openRoll).
    판 안(캔버스)에는 글이 없다 — 대화는 판 밖의 DOM 상자에서만 뜬다. */
+import {poseVisual, resolvePoseArt, VN_STILLS} from './vn-pose.js';
 import { WHO } from './story.js';
 import { MATES, BIOMES } from './roster.js';
 import { dueScenes, linesOf, sceneById, tapeNoisy, graveChOf, gravesOf, gravesListed, gravesTotal, lastLine, bandOf, cardLine, pastList, rollList, STORY_CYCLES, isSeen } from './chronicle.js';
 import { maxCycle } from './store.js';
-import { SCENE_ART } from './settlementart.js';
+import { SCENE_ART, SCENE_CUTS, sceneBackground } from './settlementart.js';
 import { worldOf } from './c1.js';
 import { mountVN } from './vn-player.js';
 import { JOIN_ART } from './join-art.js';
@@ -17,27 +18,30 @@ const $ = (id) => document.getElementById(id);
 // Occurrence, text, rewards and return routes remain with chronicle/N01/A01.
 const VN_PILOTS = {
   prologue: { background: 'camp', portraits: ['mungchi'], endLabel: '탭해서 출격' },
-  join_mungchi: { portraits: ['mungchi'] },
+  join_mungchi: { background: 'p01-pass', portraits: ['mungchi'] },
 };
 const VN_ART = {
-  ...Object.fromEntries(Object.values(SCENE_ART).map(key => [key, `./assets/town/story-${key}.webp`])),
+  ...Object.fromEntries([...new Set([
+    ...Object.values(SCENE_ART), ...Object.values(SCENE_CUTS).flatMap(cuts => cuts.map(([, key]) => key)),
+    'camp', 'mask', 'town-plaza', 'town-hq', 'town-campfire', 'procession', 'campfire', 'festival', 'dawn',
+  ])].map(key => [key, `./assets/town/story-${key}.webp`])),
   mungchi: JOIN_ART.mungchi.still,
 };
 
 // Ordinary C1 story beats share the VN screen; tapes, rewards and C2 retain
 // their dedicated legacy views. The chapter selection is presentation only.
 function defaultVisual(sc, lines, i) {
-  const line = lines[i], who = line.who, background = sc.id==='camp-excerpt'?'campfire':SCENE_ART[sc.id];
-  const pilot = VN_PILOTS[sc.id];
+  const line = lines[i], who = line.who, background = sc.background ?? (sc.id==='camp-excerpt'?'town-campfire':sc.catalogVisual&&!sc.id.startsWith('narrative-scene:')?undefined:sceneBackground(sc, line));
+  const pilot = !sc.catalogVisual && VN_PILOTS[sc.id];
   if (pilot) {
     const portrait = pilot.portraits.includes(who);
     return { background:who === 'cmd' || who === 'sfx' ? undefined : pilot.background,
       actors:portrait ? [{who,slot:'center',art:who}] : [] };
   }
-  if (sc.id === 'ending1' && i === 0 && background) return {cg:background};
-  if (!Object.hasOwn(JOIN_ART, who)) return {background,actors:[]};
+  if (!sc.catalogVisual && sc.id === 'ending1' && i === 0) return {cg:'mask'};
+  if (!Object.hasOwn(VN_STILLS, who)) return {background,actors:[]};
   const before = lines[i-1]?.who, after = lines[i+1]?.who;
-  const other = [before, after].find(id=>id!==who && Object.hasOwn(JOIN_ART,id));
+  const other = [before, after].find(id=>id!==who && Object.hasOwn(VN_STILLS,id));
   // Consecutive dialogue from the actual filtered scene is the only implicit pair.
   const actors = !other ? [{who,slot:'center',art:'clean:'+who}]
     : [who,other].sort().map((id,k)=>({who:id,slot:k?'right':'left',art:'clean:'+id}));
@@ -77,9 +81,10 @@ export function createStoryView(ctx) {
     shell.hidden = false;
     root().classList.add('story-vn-active');
     vn = mountVN(shell, {
-      resolve: key => Object.hasOwn(VN_ART, key) ? VN_ART[key] : key.startsWith('clean:') ? JOIN_ART[key.slice(6)]?.still : null,
+      resolve: key => Object.hasOwn(VN_ART, key) ? VN_ART[key] : resolvePoseArt(key),
       name: id => WHO[id]?.name ?? '',
       lowMotion: () => !!D().set.low,
+      transformVisual:poseVisual,
       ...(cur.choice ? {onExit:()=>{if(!pumping)close();},exitLabel:'나중에'} : {}),
       read: () => {
         if (!cur) return null;
@@ -88,7 +93,7 @@ export function createStoryView(ctx) {
         return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay, skippable:!cur.choice,
           title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
           actionLabel: i === lines.length - 1 && !replay ? pilot?.endLabel : undefined,
-          frame: { who:line.who, text:line.text, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:line.visual ?? defaultVisual(sc, lines, i) } };
+          frame: { who:line.who, text:line.text, expression:line.expression, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:line.visual ? { ...(line.visual.cg || (sc.catalogVisual&&!sc.id.startsWith('narrative-scene:')) ? {} : {background:sceneBackground(sc, line)}), ...line.visual } : defaultVisual(sc, lines, i) } };
       },
       send: cmd => {
         if(cur?.choice){
@@ -316,7 +321,7 @@ export function createStoryView(ctx) {
         const st = await ctx.scene.start(id);
         if(generation!==viewGeneration)return;
         if (!st.ok) { showRetry(() => nextScene()); return; }
-        const sc = sceneById(id) ?? ctx.scene.definition?.(id);
+        const sc = ctx.scene.definition?.(id) ?? sceneById(id);
         if (!sc) { missing = { id, sessionId: st.sessionId }; continue; }
         startScene(sc, false, st.sessionId);
         return;
@@ -390,11 +395,11 @@ export function createStoryView(ctx) {
     return true;
   }
   /* N02 already validated access. A replay here has no scene/save/points command. */
-  function playExcerpt(title, lines) {
+  function playExcerpt(title, lines, background = 'town-plaza') {
     if (isOpen() || !Array.isArray(lines) || !lines.length || lines.some(x => typeof x?.who !== 'string' || typeof x?.text !== 'string')) return false;
     queue = [];
     after = null;
-    startScene({ id: 'bond-excerpt', title, excerpt: true, lines }, true);
+    startScene({ id: 'bond-excerpt', title, excerpt: true, lines, background }, true);
     return true;
   }
   function playChoice(title, line, options, answer, onClosed) {
@@ -436,7 +441,7 @@ export function createStoryView(ctx) {
   function resume(done) {
     const a = ctx.scene.active();
     if (!a || a.replay || isOpen()) return false;
-    const sc = sceneById(a.occurrenceId) ?? ctx.scene.definition?.(a.occurrenceId);
+    const sc = ctx.scene.definition?.(a.occurrenceId) ?? sceneById(a.occurrenceId);
     if (!sc) return false;
     queue = []; queue.replay = false;
     after = done || null;
@@ -456,7 +461,7 @@ export function createStoryView(ctx) {
     const d = D();
     const box = $('pastList');
     box.textContent = '';
-    const list = pastList(d);
+    const list = pastList(d).filter(({sc})=>!ctx.scene.definition?.(sc.id)?.catalogVisual);
     let last = '';
     let hidden = 0;
     for (const { sc, open } of list) {
@@ -475,7 +480,7 @@ export function createStoryView(ctx) {
       const sc=ctx.scene.definition?.(entry.id);
       if(!sc?.lines?.length)continue;
       const b=document.createElement('button'); b.type='button'; b.className='btn past-row'; b.textContent=sc.title;
-      b.addEventListener('click',()=>playExcerpt(sc.title,sc.lines)); box.appendChild(b);
+      b.addEventListener('click',()=>play([sc],()=>{},{replay:true})); box.appendChild(b);
     }
     $('pastMeta').textContent = hidden ? `아직 모르는 이야기가 ${hidden}개 남았어요` : '지금까지의 이야기를 모두 봤어요';
     if (!catalogPast.length && !list.some((x) => x.open)) box.textContent = '아직 들려줄 이야기가 없어요.';

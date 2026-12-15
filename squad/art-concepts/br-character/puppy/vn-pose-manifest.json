@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "actorId": "puppy",
+  "standard": "AP-VN-POSE",
+  "normal": {
+    "path": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+    "sha256": "f3a4edb4a9a872ace078b7ee16849c0490557007ad56d12fab377368a3321672",
+    "status": "REUSE_SOURCE"
+  },
+  "slots": {
+    "happy": {
+      "assetKey": "fullbody.puppy.vn.pose.happy",
+      "path": "squad/art-concepts/br-character/puppy/puppy-vn-pose-happy-v01.webp",
+      "sha256": "127a470eabaf648b3bbcef3dda7292bf113f993b2a79733f65a9040c2bcad106",
+      "bytes": 205152,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "expression": "happy",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1529
+      },
+      "sourcePath": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+      "sourceSha256": "f3a4edb4a9a872ace078b7ee16849c0490557007ad56d12fab377368a3321672",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.puppy.vn.pose.sad",
+      "path": "squad/art-concepts/br-character/puppy/puppy-vn-pose-sad-v01.webp",
+      "sha256": "e562cc36934d168b5926cad0f28642777fa0741c27da24ea1f43415358581223",
+      "bytes": 179580,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "expression": "sad",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1529
+      },
+      "sourcePath": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+      "sourceSha256": "f3a4edb4a9a872ace078b7ee16849c0490557007ad56d12fab377368a3321672",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.puppy.vn.pose.serious",
+      "path": "squad/art-concepts/br-character/puppy/puppy-vn-pose-serious-v01.webp",
+      "sha256": "0e76b71b547870752128962c823a05c6df54d913cc9791cfe72f78d2a346d617",
+      "bytes": 206906,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "expression": "serious",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1529
+      },
+      "sourcePath": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+      "sourceSha256": "f3a4edb4a9a872ace078b7ee16849c0490557007ad56d12fab377368a3321672",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.puppy.vn.pose.signature",
+      "path": "squad/art-concepts/br-character/puppy/puppy-vn-pose-signature-v01.webp",
+      "sha256": "6cd9fb7bfb67c711d8ea8cf19f7c0573eed4b88e044d8bb9a13981e1ce593994",
+      "bytes": 212470,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "expression": "signature",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1529
+      },
+      "sourcePath": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+      "sourceSha256": "f3a4edb4a9a872ace078b7ee16849c0490557007ad56d12fab377368a3321672",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    }
+  }
+}

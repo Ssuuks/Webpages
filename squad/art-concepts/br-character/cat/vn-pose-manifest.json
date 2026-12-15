@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "actorId": "cat",
+  "standard": "AP-VN-POSE",
+  "normal": {
+    "path": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+    "sha256": "3756277986852f92f61ca6cfc0c6a3ed17c3f903735eb40d04a2851de1da82cb",
+    "status": "REUSE_SOURCE"
+  },
+  "slots": {
+    "happy": {
+      "assetKey": "fullbody.cat.vn.pose.happy",
+      "path": "squad/art-concepts/br-character/cat/cat-vn-pose-happy-v01.webp",
+      "sha256": "35a4e16df410f01ed6d5e39d9f5fda80fd8f1fcac39b35c1f9e5377e915f3606",
+      "bytes": 122696,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "expression": "happy",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1486
+      },
+      "sourcePath": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+      "sourceSha256": "3756277986852f92f61ca6cfc0c6a3ed17c3f903735eb40d04a2851de1da82cb",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.cat.vn.pose.sad",
+      "path": "squad/art-concepts/br-character/cat/cat-vn-pose-sad-v01.webp",
+      "sha256": "ba89a91c3afd7a607a1c5beec6d289206b58d3df11a739430a6d85e9f2f8ac28",
+      "bytes": 100772,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "expression": "sad",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1486
+      },
+      "sourcePath": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+      "sourceSha256": "3756277986852f92f61ca6cfc0c6a3ed17c3f903735eb40d04a2851de1da82cb",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.cat.vn.pose.serious",
+      "path": "squad/art-concepts/br-character/cat/cat-vn-pose-serious-v01.webp",
+      "sha256": "3cb222edc8609a3b75944363cec0e7f5ffc07902e37ca6b2223e718a3455139b",
+      "bytes": 124586,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "expression": "serious",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1486
+      },
+      "sourcePath": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+      "sourceSha256": "3756277986852f92f61ca6cfc0c6a3ed17c3f903735eb40d04a2851de1da82cb",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.cat.vn.pose.signature",
+      "path": "squad/art-concepts/br-character/cat/cat-vn-pose-signature-v01.webp",
+      "sha256": "919faacf1df8b2459d4a1de074273cb0fcb6561ea106ab726540470269e6549f",
+      "bytes": 116560,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "expression": "signature",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1486
+      },
+      "sourcePath": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+      "sourceSha256": "3756277986852f92f61ca6cfc0c6a3ed17c3f903735eb40d04a2851de1da82cb",
+      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
+      "method": "imagegen-fullbody-alpha-normalized",
+      "review": "VISUAL_80_SELF_REVIEW",
+      "product": "vn-pose-registry"
+    }
+  }
+}
