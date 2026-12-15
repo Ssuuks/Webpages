@@ -1539,10 +1539,66 @@
           "approvalScope": "사용자 결정: 투명 마스터 완성, 후속 제작 기본 입력으로 채택. 제품 납품/표시 승인 아님."
         },
         "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v06-transparent.png",
-        "defaultGenerationReference": true
+        "defaultGenerationReference": false,
+        "supersededBy": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png"
+      },
+      {
+        "subjectId": "fox",
+        "role": "representative-fullbody-clean-derivative",
+        "file": "moru-fullbody-sol-v07-transparent.png",
+        "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+        "status": "ADOPTED",
+        "referenceOnly": true,
+        "assetKeys": [],
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sourceDimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "bytes": 952860,
+        "sha256": "35173ad3182f65210d200a2e5e7841c0a0a15d924c2aaae59814720617575359",
+        "gitBlobSha": "271302a638df4031c103fef1573e013c99bbbbde",
+        "derivedFrom": "moru-fullbody-sol-v06-transparent.png",
+        "revision": "clean-v02",
+        "source": {
+          "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v06-transparent.png",
+          "gitBlobSha": "80cceccc5bb89bea8323b5c948fd3d1cc54af54c",
+          "ref": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
+        },
+        "generatedOriginalSha256": "413361bf3a88b5907b7b042925df05763dd468d798d7ce22b38dd6b1f24ff823",
+        "generatedOriginalDriveUrl": "https://drive.google.com/file/d/1tQdIAdH1ux4Jwg7mU6auC4RNvvpJ4Yaw/view?usp=drivesdk",
+        "productApplied": false,
+        "defaultGenerationReference": true,
+        "review": {
+          "method": "사용자 채택 ImageGen 근육 보강 시안. 기존 Clean과 V07 얼굴/체형 방향을 기준으로 제작; alpha 0~5→0, 250~255→255 및 완전 투명 RGB 초기화. 리사이즈/형태 마스킹 없음.",
+          "alpha": {
+            "min": 0,
+            "max": 255,
+            "transparentPixels": 1114265,
+            "partialPixels": 45544,
+            "opaquePixels": 413055,
+            "bbox": [
+              171,
+              1,
+              794,
+              1526
+            ]
+          },
+          "visual": "회색 합성 직접 검수. 여성적인 얼굴, 탄탄한 복서 체형, 붉은 머리띠/앞치마/글러브 유지. 머리 상단 여백 1px로 향후 제품 크롭 검수 필요.",
+          "userApproval": "APPROVED",
+          "approvalDate": "2026-12-15",
+          "approvalScope": "후속 제작 기본 투명 마스터 교체만 승인. 제품 납품/기존 초상·CG·컷인 교체 아님.",
+          "productDisplay": "NOT_TESTED"
+        }
       }
     ],
     "productApplied": false,
-    "review": "전신 및 동일 원본 크롭 직접 시각 검수, WebP 디코딩 및 Git blob 해시 확인. 제품 크롭/표정/alpha/anchor/모바일 미검증."
+    "review": "전신 및 동일 원본 크롭 직접 시각 검수, WebP 디코딩 및 Git blob 해시 확인. 제품 크롭/표정/alpha/anchor/모바일 미검증.",
+    "cleanRevision": "v07",
+    "cleanDecision": "2026-12-15 사용자 채택: 과도한 남성형 근육 표현 억제, 성숙한 여성 복서 얼굴 및 운동선수 체형; 직전 시안보다 근육 소폭 보강. V06 배경 포함 디자인 원본 및 기존 제품 자산 보존."
   }
 }
