@@ -447,8 +447,8 @@ export function createStoryView(ctx) {
   root().addEventListener('click', (e) => { if (vn) return; if (e.target.closest('#storySkip')) skip(); else advance(); });
   document.addEventListener('keydown', (e) => {
     if (!isOpen()) return;
-    if (e.key === ' ' || e.key === 'Enter') { if (vn && e.target.closest?.('#storyVN button')) return; e.preventDefault(); advance(); }
-    else if (e.key === 'Escape') { e.preventDefault(); skip(); }
+    if (e.key === ' ' || e.key === 'Enter') { if (vn && e.target.closest?.('#storyVN button')) return; e.preventDefault(); if(vn)vn.advance();else advance(); }
+    else if (e.key === 'Escape') { e.preventDefault(); if(!vn?.escape())skip(); }
   });
 
   /* ---------- 지난 이야기 ---------- */

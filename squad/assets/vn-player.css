@@ -1,93 +1,55 @@
-.vn {position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;width:100%;min-width:0;color:#f7f3e8;background:#172429}
-.vn [hidden] {display:none!important}
-.vn-stage {position:relative;min-height:12rem;overflow:hidden;overflow:clip;background:radial-gradient(ellipse at 50% 5%,#7c9485,#23343a 70%);}
-.vn-bg,.vn-cg,.vn-actor{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.vn-bg {top:auto;height:47%;object-position:50% 57%;mask-image:linear-gradient(transparent,#000 35%);opacity:.8}
-.vn-cg{object-fit:contain;background:#111e24}
-/* Ordinary VN dialogue always keeps the full portrait in both cast layouts. */
-.vn-actor {inset:auto auto 0;width:min(56%,17rem);height:auto;max-height:86%;transform:translateX(-50%) scaleX(var(--vn-face-direction,1));object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 12px #0008)}
-.vn-center {left:50%}
-.vn-left {left:28%}
-.vn-right {left:72%;--vn-face-direction:-1}
-.vn-listening {filter:brightness(.62) drop-shadow(0 6px 12px #0008)}
-.vn-speaking {z-index:1}
-.vn-panel {padding:clamp(.7rem,4vw,1.35rem);background:#142228;border-top:2px solid #668e86}
-.vn-panel header,.vn-panel footer {display:flex;align-items:center;gap:.55rem;justify-content:space-between}
-.vn-tag {color:#b9d8d4;overflow-wrap:anywhere}
-/* A name is plain text; the tint only helps distinguish speakers. */
-.vn-who {grid-area:1 / 1;align-self:center;justify-self:start;min-width:0;
-  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  color:var(--vn-name,#ffe0a6);font-size:1rem;line-height:1.28}
-.vn-who:is([data-who=mungchi],[data-who=cmd]) {--vn-name:#ffcf95}
-.vn-who:is([data-who=fox],[data-who=moru],[data-who=newt]) {--vn-name:#ffb48e}
-.vn-who:is([data-who=bori],[data-who=sprite]) {--vn-name:#b9efbb}
-.vn-who:is([data-who=nabi],[data-who=penguin],[data-who=cat]) {--vn-name:#b5e1ff}
-.vn-text {grid-area:2 / 1;min-height:0;font-size:1.05rem;line-height:1.48;margin:0;
-  padding-inline-end:2.25rem;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;
-  scrollbar-width:thin;overscroll-behavior:contain;}
-.vn-options {display:grid;gap:.4rem}
-.vn button {min-height:44px;padding:.38rem .68rem;border:1px solid #68908c;border-radius:.45rem;background:#263e42;color:inherit;font:inherit}
-.vn button:disabled {opacity:.6}
-.vn button:focus-visible {outline:3px solid #ffdb8f;outline-offset:2px}
-.vn-status {font-size:.83rem;color:#ffd191;margin:0;flex:1}
-.vn-panel footer {margin-top:.45rem}
-@media (orientation:landscape) and (max-height:560px){.vn{grid-template-columns:minmax(13rem,1fr) minmax(16rem,1fr);grid-template-rows:1fr}.vn-panel{border-top:none;border-left:2px solid #668e86;align-self:stretch}}
-
-#gallery:not([hidden]) {flex:1;display:flex;flex-direction:column;min-width:0}
-.gallery-controls {display:flex;flex-wrap:wrap;gap:.4rem .8rem;padding:.65rem 1rem;background:#203437}
-.gallery-controls select {min-height:38px;font:inherit;max-width:10rem}
-.gallery-stage {flex:1}
-.gallery-stage [data-vn=next] {display:none}
-
-.vn-panel [data-vn=next] {background:none;border-color:transparent;color:#deeee9;
-  min-width:44px;min-height:44px;padding:0;font-size:1.12rem;line-height:1}
-.vn-panel:has([data-vn=next]:not([hidden])) {cursor:pointer}
-#scrStory.story-vn-active {padding:0;cursor:default}
-#scrStory.story-vn-active > :not(#storyVN) {display:none!important}
-#storyVN[hidden] {display:none!important}
-#storyVN:not([hidden]) {height:100%;width:min(100%,36rem)}
-#storyVN .vn-bg {height:100%;mask-image:none;opacity:.72}
-#storyVN .vn-panel {padding-bottom:max(1rem,env(safe-area-inset-bottom))}
-#storyVN .vn-actor {filter:none}
-#storyVN .vn-listening {filter:brightness(.62)}
-
-/* First scene starts in darkness until the first approved visual. */
-#storyVN .vn-stage:empty {background:#0b1216}
-
-/* Lift the dialogue above the bottom safe area while keeping portraits above
-   the text. Only the scenery under the top edge of the box is overlapped. */
-@media (orientation:portrait), (min-height:561px) {
-  .vn {--vn-lift:clamp(2.5rem,9dvh,5rem);--vn-overlap:2.8rem}
-  .vn-stage {margin-block-end:calc(-1 * var(--vn-overlap));min-height:0}
-  .vn .vn-actor {bottom:var(--vn-overlap);max-height:calc(86% - var(--vn-overlap))}
-  .vn-panel {position:relative;z-index:2;margin:0 clamp(.5rem,3vw,.85rem)
-      max(calc(var(--vn-lift) + env(safe-area-inset-bottom,0px)),1rem);
-    padding:clamp(.55rem,2.6vw,.95rem);background:rgb(12 22 28 / .82);
-    border:1px solid #82a39999;border-radius:.65rem;box-shadow:0 .4rem 1rem #0006;
-    max-height:58dvh;overflow:auto;overscroll-behavior:contain}
-  #storyVN .vn-panel {padding-bottom:clamp(.55rem,2.6vw,.95rem)}
-}
-@media (orientation:landscape) and (max-height:560px) {
-  .vn-panel {background:rgb(12 22 28 / .9);overflow:auto}
-}
-
-/* Fixed name row and three dialogue lines. Controls and choices never
-   participate in the panel's height or shift the portrait between beats. */
-.vn .vn-panel {--vn-inset:clamp(.58rem,2.6vw,.85rem);
-  position:relative;z-index:2;display:grid;grid-template-rows:1.32rem calc(3 * 1.05rem * 1.48);
-  gap:.24rem;align-content:start;min-width:0;max-height:none;overflow:visible;
-  align-self:end;padding:var(--vn-inset)}
-#storyVN .vn-panel {padding:var(--vn-inset)}
-.vn-panel header {position:absolute;inset:.12rem .2rem auto auto;z-index:1}
-.vn-panel header [data-vn=skip] {font-size:.78rem;background:transparent;
-  color:#d6e8e3;border-color:transparent;min-height:44px}
-.vn-panel footer {position:absolute;inset:auto .18rem .12rem auto;margin:0;}
-.vn-status:not(:empty) {max-width:12rem;background:#192727;padding:.2rem .35rem;border-radius:.25rem}
-.vn-options:not(:empty) {position:absolute;inset:auto 0 calc(100% + .35rem);
-  max-height:38dvh;overflow:auto;overscroll-behavior:contain;
-  padding:.38rem;border-radius:.5rem;background:rgb(12 22 28 / .92)}
-@media (orientation:landscape) and (max-height:560px) {
-  .vn .vn-panel {margin:.4rem;max-height:none}
-}
-
-.vn-options:empty {display:none}
+/* Portrait visual novel — full-bleed scenic art, independently layered actor and UI artwork. */
+.vn{position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:65dvh;width:100%;min-width:0;overflow:hidden;color:#fff9eb;background:#0b1527;font-family:system-ui,"Noto Sans KR",sans-serif}
+.vn [hidden]{display:none!important}
+.vn-stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#4e5968,#111b2c 75%)}
+.vn-stage:empty{background:#0b1216}
+.vn-bg,.vn-cg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.vn-cg{object-fit:contain;background:#0b1320}
+.vn-stage:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,#081020eb 0%,#0a14257a 20%,transparent 47%,transparent 88%,#10182b55 100%);pointer-events:none}
+.vn-actor{position:absolute;inset:auto auto 0;top:clamp(3rem,11%,6rem);height:auto;max-height:none;width:var(--vn-actor-width,82%);max-width:none;object-fit:contain;object-position:center top;transform:translateX(-50%) scaleX(var(--vn-face-direction,1));filter:drop-shadow(0 5px 10px #07121e44)}
+.vn[data-cast="1"]{--vn-actor-width:135%}
+.vn[data-cast="2"]{--vn-actor-width:80%}
+.vn[data-cast="2"] .vn-actor{top:24%}
+.vn-center{left:50%}
+.vn-left{left:24%}
+.vn-right{left:76%;--vn-face-direction:-1}
+.vn-listening{filter:brightness(.68) saturate(.8) drop-shadow(0 5px 10px #07121e44)}
+.vn-speaking{z-index:1}
+.vn-toolbar{position:absolute;z-index:5;inset:max(.5rem,env(safe-area-inset-top)) clamp(.5rem,3vw,.8rem) auto;display:flex;justify-content:flex-end;gap:.3rem;align-items:center;pointer-events:none}
+.vn-toolbar:before{content:"";flex:1;min-width:0;height:1px;background:linear-gradient(90deg,transparent,#d4b77caa)}
+.vn button{min-height:44px;font:inherit;color:inherit;cursor:pointer}
+.vn-toolbar button,.vn-log header button{pointer-events:auto;border:0;padding:.3rem .66rem;min-width:44px;background:transparent url("./vn-ui/control-button.svg") center / 100% 100% no-repeat;color:#fff1ce;font-size:clamp(.7rem,3vw,.86rem);font-weight:750;white-space:nowrap;text-shadow:0 1px 3px #071020}
+.vn-toolbar [aria-pressed=true]{color:#ffdc87;filter:drop-shadow(0 0 5px #e3ac56)}
+.vn button:disabled{opacity:.48;cursor:default}
+.vn button:focus-visible{outline:2px solid #ffe1a0;outline-offset:2px}
+.vn-panel{grid-row:2;position:relative;z-index:3;align-self:end;min-width:0;display:grid;grid-template-rows:0 calc(3 * var(--vn-line-height)) 1.85rem;--vn-line-height:1.48rem;gap:.25rem;margin:0 clamp(.45rem,2.6vw,.85rem) max(4dvh,env(safe-area-inset-bottom),.7rem);padding:1.35rem clamp(.85rem,5vw,1.6rem) .5rem;background:url("./vn-ui/dialogue-frame.svg") center / 100% 100% no-repeat;filter:drop-shadow(0 4px 7px #060d1b70);overflow:visible}
+.vn-who{position:absolute;left:.35rem;top:-1.42rem;z-index:1;display:flex;align-items:center;min-height:2.15rem;min-width:6.4rem;max-width:85%;padding:.2rem 1.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:url("./vn-ui/speaker-plate.svg") center / 100% 100% no-repeat;color:var(--vn-name,#ffe2a8);font-size:clamp(1rem,4.9vw,1.3rem);font-weight:800;text-shadow:0 1px 3px #080f21}
+.vn-who:is([data-who=mungchi],[data-who=cmd]){--vn-name:#ffe0a4}
+.vn-who:is([data-who=fox],[data-who=moru],[data-who=newt]){--vn-name:#ffd0b1}
+.vn-who:is([data-who=bori],[data-who=sprite]){--vn-name:#d7f0ca}
+.vn-who:is([data-who=nabi],[data-who=penguin],[data-who=cat]){--vn-name:#d1e7ff}
+.vn-text{grid-row:2;min-height:0;margin:0;font-size:clamp(.94rem,4.15vw,1.12rem);line-height:var(--vn-line-height);white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;text-shadow:0 1px 2px #030914}
+.vn-panel footer{grid-row:3;display:flex;align-items:center;justify-content:space-between;gap:.25rem;position:relative}
+.vn-panel footer:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:url("./vn-ui/divider.svg") center / 100% 100% no-repeat;opacity:.7;pointer-events:none}
+.vn-status{font-size:.74rem;color:#ffd49e;margin:0;flex:1}
+.vn-panel [data-vn=next]{min-width:44px;min-height:44px;position:relative;border:0;padding:0 .35rem;background:none;color:#ffe0a4;font-size:1.15rem;line-height:1;white-space:nowrap}
+.vn-panel:has([data-vn=next]:not([hidden])){cursor:pointer}
+.vn-options:empty{display:none}
+.vn-options:not(:empty){position:absolute;inset:auto 0 calc(100% + 1.6rem);display:grid;gap:.35rem;max-height:36dvh;overflow:auto;overscroll-behavior:contain;padding:.5rem;background:#0e192de8;border:1px solid #cfaa70}
+.vn-options button{border:1px solid #b99560;border-radius:.2rem;padding:.45rem .65rem;background:linear-gradient(#2b3c55,#142239);color:#fff3d8;text-align:left}
+.vn-log{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;gap:.6rem;padding:max(1rem,env(safe-area-inset-top)) .9rem max(1rem,env(safe-area-inset-bottom));background:#0b1429f5;color:#f9f2e3}
+.vn-log header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c2a16b}
+.vn-log-list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.vn-log-list p{display:grid;gap:.3rem;padding:.55rem 0;border-bottom:1px solid #bda47733;white-space:pre-wrap;line-height:1.45}
+.vn-log-list strong{color:#f0cf91}
+#gallery:not([hidden]){flex:1;display:flex;flex-direction:column;min-width:0}
+.gallery-controls{display:flex;flex-wrap:wrap;gap:.4rem .8rem;padding:.65rem 1rem;background:#203437}
+.gallery-controls select{min-height:38px;font:inherit;max-width:10rem}
+.gallery-stage{flex:1}
+.gallery-stage [data-vn=next]{display:none}
+#scrStory.story-vn-active{padding:0;cursor:default}
+#scrStory.story-vn-active > :not(#storyVN){display:none!important}
+#storyVN[hidden]{display:none!important}
+#storyVN:not([hidden]){height:100%;min-height:0;width:min(100%,36rem)}
+@media(max-height:620px){.vn-panel{--vn-line-height:1.28rem;margin-bottom:max(2.2dvh,env(safe-area-inset-bottom),.4rem);padding-top:1.1rem}.vn-who{top:-1.2rem;min-height:1.9rem}.vn[data-cast="1"] .vn-actor{top:12%;width:121%}.vn[data-cast="2"] .vn-actor{top:19%}}
+@media(orientation:landscape) and (max-height:560px){#storyVN:not([hidden]){width:100%}.vn-panel{width:min(70%,42rem);justify-self:center;--vn-line-height:1.15rem;margin-bottom:.4rem;padding-top:.8rem}.vn[data-cast="1"] .vn-actor{width:min(55%,27rem);top:8%}.vn[data-cast="2"] .vn-actor{width:min(48%,25rem);top:13%}.vn-left{left:29%}.vn-right{left:71%}}

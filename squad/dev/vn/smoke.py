@@ -34,7 +34,8 @@ with sync_playwright() as p:
   static=fault and not local_file
   if static: check_image('img.vn-right')
   else: expect(page.locator('canvas.vn-right')).to_be_visible()
-  assert abs(solo_width-page.locator('.vn-left').bounding_box()['width'])<1
+  if w<h: assert solo_width>page.locator('.vn-left').bounding_box()['width']
+  assert page.locator('.vn[data-cast="2"]').is_visible()
   assert page.locator('.vn-speaking').get_attribute('data-actor')=='fixture'
   assert page.locator('[data-vn=motion], #low').count()==0
   if not static:

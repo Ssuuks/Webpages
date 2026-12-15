@@ -2,13 +2,34 @@
 export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true}) {
   root.classList.add('vn');
   root.innerHTML = `<div class="vn-stage" aria-hidden="true"></div>
-    <section class="vn-panel" aria-label="이야기"><header><small class="vn-tag" hidden></small><button type="button" data-vn="skip">건너뛰기</button></header>
-    <strong class="vn-who"></strong><p class="vn-text" aria-live="polite"></p><div class="vn-options"></div>
-    <footer><p class="vn-status" role="status"></p><button type="button" data-vn="exit">나가기</button><button type="button" data-vn="next">다음</button></footer></section>`;
+    <header class="vn-toolbar"><small class="vn-tag" hidden></small>
+      <button type="button" data-vn="auto" aria-pressed="false">▷ AUTO</button>
+      <button type="button" data-vn="log" aria-expanded="false">로그</button>
+      <button type="button" data-vn="skip">건너뛰기</button>
+      <button type="button" data-vn="exit">나가기</button>
+    </header>
+    <section class="vn-panel" aria-label="이야기">
+      <strong class="vn-who"></strong><p class="vn-text" aria-live="polite"></p><div class="vn-options"></div>
+      <footer><p class="vn-status" role="status"></p><button type="button" data-vn="next">다음</button></footer>
+    </section>
+    <section class="vn-log" aria-label="현재 대화 기록" hidden><header><strong>대화 기록</strong><button type="button" data-vn="log-close">닫기</button></header><div class="vn-log-list"></div></section>`;
   const $ = s => root.querySelector(s);
   const dialogue=$('.vn-text'), stage=$('.vn-stage'), options=$('.vn-options'), status=$('.vn-status'), next=$('[data-vn=next]'), skip=$('[data-vn=skip]');
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
   let pending=false, destroyed=false, visualKey=null, motionTimer=0, dialogueKey=null;
+  let auto=false, autoTimer=0, logScope=null;
+  const seen=new Map(), autoButton=$('[data-vn=auto]'), logButton=$('[data-vn=log]'), log=$('.vn-log');
+  function stopAuto(){clearTimeout(autoTimer);autoTimer=0;auto=false;autoButton.setAttribute('aria-pressed','false');autoButton.textContent='▷ AUTO';}
+  function scheduleAuto(){
+    clearTimeout(autoTimer);autoTimer=0;
+    const a=read();
+    if(!auto||destroyed||pending||document.hidden||!log.hidden||!a?.frame||next.hidden||a.cursor>=a.length-1){if(auto && (!a?.frame||next.hidden||a.cursor>=a.length-1))stopAuto();return;}
+    autoTimer=setTimeout(()=>{if(auto&&!pending&&!destroyed&&log.hidden&&!document.hidden){nextBeat(read());scheduleAuto();}},Math.max(1800,Math.min(5500,800+String(a.frame.text??'').length*65)));
+  }
+  function toggleLog(open){
+    if(open){stopAuto();const list=$('.vn-log-list');list.replaceChildren();for(const row of seen.values()){const p=document.createElement('p');if(row.name){const b=document.createElement('strong');b.textContent=row.name;p.append(b);}const span=document.createElement('span');span.textContent=row.text;p.append(span);list.append(p);}log.hidden=false;logButton.setAttribute('aria-expanded','true');list.scrollTop=list.scrollHeight;$('[data-vn=log-close]').focus();}
+    else{log.hidden=true;logButton.setAttribute('aria-expanded','false');logButton.focus();}
+  }
   const allowMotion=()=>!document.hidden&&!lowMotion()&&(!respectReducedMotion||!media.matches);
   function stopMotion(){clearTimeout(motionTimer);motionTimer=0;}
   const safeName = id => id==='narr' ? '' : name(id) || '';
@@ -61,6 +82,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
   }
   function renderVisual(frame) {
     const v=frame?.visual, code=JSON.stringify([v,allowMotion()]);
+    root.dataset.cast=v?.cg?'cg':String(Math.min(2,v?.actors?.length??0));
     if(code!==visualKey){
       stopMotion();
       stage.replaceChildren();
@@ -93,6 +115,10 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     const shown=frame?.text??(a?'이야기를 다 읽었어요.':'장면 선택으로 돌아갈 수 있어요.');
     const key=JSON.stringify([a?.occurrenceId,a?.cursor,shown]);
     if(key!==dialogueKey){dialogueKey=key;dialogue.textContent=shown;dialogue.scrollTop=0;}
+    const scope=JSON.stringify([a?.occurrenceId,a?.sessionId]);
+    if(scope!==logScope){logScope=scope;seen.clear();log.hidden=true;logButton.setAttribute('aria-expanded','false');}
+    if(frame&&!seen.has(a.cursor))seen.set(a.cursor,{name:speakerName,text:shown});
+    logButton.disabled=!seen.size||pending;
     const choices=frame?.options??[], answered=a?.recordedChoice;
     options.replaceChildren();
     for(const o of choices){
@@ -110,6 +136,9 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     skip.hidden=!a || a.replay || a.skippable===false;
     skip.disabled=pending;
     $('[data-vn=exit]').disabled=pending;
+    autoButton.hidden=!a||a.replay||!frame;
+    autoButton.disabled=pending||next.hidden||!frame||a.cursor>=a.length-1;
+    scheduleAuto();
   }
   async function command(type, extra={}) {
     const a=read();
@@ -142,6 +171,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     e.stopPropagation();
     const b=e.target.closest('button');
     if(pending||b?.disabled)return;
+    if(!log.hidden&&b?.dataset.vn!=='log-close')return;
     if(!b){
       const a=read();
       if(a&&!next.hidden&&e.target.closest('.vn-panel')&&!e.target.closest('a,input,select,textarea,label'))
@@ -149,14 +179,22 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
       return;
     }
     const a=read();
-    if(b.dataset.vn==='exit') onExit?.();
-    else if(b.dataset.vn==='skip') command('skip-scene');
+    if(b.dataset.vn==='auto'){if(auto)stopAuto();else{auto=true;autoButton.setAttribute('aria-pressed','true');autoButton.textContent='Ⅱ AUTO';scheduleAuto();}}
+    else if(b.dataset.vn==='log')toggleLog(true);
+    else if(b.dataset.vn==='log-close')toggleLog(false);
+    else if(b.dataset.vn==='exit'){stopAuto();onExit?.();}
+    else if(b.dataset.vn==='skip'){stopAuto();command('skip-scene');}
     else if(b.dataset.vn==='next' && !next.hidden) nextBeat(a);
     else if(b.dataset.option) command('choose-scene',{option:b.dataset.option});
   }
-  root.addEventListener('click',click);
+  function keydown(e){
+    if(!log.hidden && ['Escape',' ','Enter'].includes(e.key)){e.stopPropagation();if(e.key==='Escape'){e.preventDefault();toggleLog(false);}return;}
+    if(e.target.closest?.('button')&&e.key!=='Escape')return;
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();if(!pending&&!next.hidden)nextBeat(read());}
+  }
+  root.addEventListener('click',click);root.addEventListener('keydown',keydown);
   media.addEventListener?.('change',render);
   document.addEventListener('visibilitychange',render);
   render();
-  return {render,destroy(){destroyed=true;stopMotion();root.removeEventListener('click',click);media.removeEventListener?.('change',render);document.removeEventListener('visibilitychange',render);root.classList.remove('vn');root.replaceChildren();}};
+  return {render,advance(){if(!log.hidden||pending||next.hidden)return;nextBeat(read());},escape(){if(!log.hidden){toggleLog(false);return true;}return false;},destroy(){destroyed=true;stopAuto();stopMotion();root.removeEventListener('click',click);root.removeEventListener('keydown',keydown);media.removeEventListener?.('change',render);document.removeEventListener('visibilitychange',render);root.classList.remove('vn');root.replaceChildren();}};
 }
