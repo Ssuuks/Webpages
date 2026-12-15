@@ -9,7 +9,7 @@ with sync_playwright() as pw:
         p.goto(base)
         p.evaluate("""async () => {
           const {createJoinPresentation,presentJoinArt,joinCrop}=await import('./assets/join-art.js');
-          const root=document.querySelector('#scrJoin');root.hidden=false;
+          const root=document.querySelector('#scrJoin');root.hidden=false;root.querySelector('#joinName').textContent='영차';
           presentJoinArt(root.querySelector('#joinFace'),'newt',()=>document.createElement('b'));
           window.testJoin=createJoinPresentation(root,{id:'newt'});
           root.querySelector('#joinSkip').onclick=()=>window.testJoin.skip();

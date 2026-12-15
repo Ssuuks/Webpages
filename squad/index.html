@@ -661,15 +661,16 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   height:100%;min-height:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;
   padding:max(.5rem,env(safe-area-inset-top)) clamp(.65rem,4vw,1.25rem) max(.65rem,env(safe-area-inset-bottom));
   gap:clamp(.25rem,1dvh,.6rem);color:#fff5df;
-  background:linear-gradient(0deg,#0a1429f5 0%,#0a1429a6 25%,transparent 65%,#0a142990 100%),var(--join-backdrop) center / cover no-repeat,radial-gradient(ellipse at 50% 38%,#7189bc,#233a61 62%,#101e3e);
+  background:linear-gradient(0deg,#0a1429f5 0%,#0a1429a6 25%,transparent 65%,#0a142940 100%),var(--join-backdrop) center top / cover no-repeat,radial-gradient(ellipse at 50% 38%,#7189bc,#233a61 62%,#101e3e);
 }
 .join-sheet [hidden]{display:none!important}
 .join-header{grid-row:1;text-align:center;position:relative;z-index:3;pointer-events:none}
 .join-brand{font-size:clamp(.8rem,3.7vw,1rem);letter-spacing:.12em;color:#fff6de;text-shadow:0 2px 6px #0a152a}
-#joinEmblem{display:block;height:clamp(2.9rem,10dvh,5.8rem);max-width:55%;object-fit:contain;margin:-.1rem auto}
+/* The provided background already includes the crest: leave its sky area unobstructed. */
+.join-mark-space{height:clamp(4.4rem,16dvh,8.5rem)}
 #joinTitle{font-size:clamp(1.2rem,6vw,2rem);line-height:1.1;color:#ffe5aa;font-weight:900;text-shadow:0 2px 4px #0b1930,0 0 18px #ffc7739c}
 .join-en{font-size:.58rem;letter-spacing:.24em;color:#e3c58b;margin:.2rem 0}
-.join-art{position:absolute;inset:16% -8% 5%;z-index:-1;overflow:hidden;pointer-events:none}
+.join-art{position:absolute;inset:24% -8% 2%;z-index:-1;overflow:hidden;pointer-events:none}
 .join-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center top;filter:drop-shadow(0 6px 10px #0a132a66)}
 .join-art .portrait{height:100%;display:grid;place-items:center}
 .join-identity{grid-row:3;position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:.15rem .5rem;text-shadow:0 2px 8px #0a1222}
@@ -694,7 +695,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 #joinMotionFrame:empty:after{content:"불러오는 중…";position:absolute;inset:0;display:grid;place-items:center;color:#ffe4ad;font-size:.9rem}
 #joinMotionFrame img{position:absolute;top:0;left:0;width:100%;height:var(--motion-full-height,123.0769%);object-fit:fill;display:block}
 #joinMotionContinue{pointer-events:auto;min-height:44px;color:#ffe7b3;background:#101c34d9;border:1px solid #c5a46b;border-radius:1rem;padding:.25rem 1.2rem;margin-bottom:clamp(.65rem,6dvh,3rem)}
-@media(max-height:620px){.join-sheet{gap:.25rem}.join-art{inset:18% -8% 5%}#joinEmblem{height:clamp(2rem,8dvh,4rem)}#joinMotionFrame{margin-top:2rem}}
+@media(max-height:620px){.join-sheet{gap:.25rem}.join-art{inset:25% -8% 2%}.join-mark-space{height:clamp(3.2rem,15dvh,5.5rem)}#joinMotionFrame{margin-top:2rem}}
 .end-row .btn { flex: 1; min-width: 0; }
 .end-row #btnEndless { flex: 1.6; }
 .btn.pet-up { flex-direction: column; gap: 2px; line-height: 1.15; padding: 6px 12px; }
@@ -1329,7 +1330,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrJoin" class="screen dim" role="dialog" aria-modal="true" aria-labelledby="joinTitle" hidden>
   <div class="join-sheet">
-    <header class="join-header"><div class="join-brand">숫자부대 돌격</div><img id="joinEmblem" alt=""><div id="joinTitle">새로운 동료 합류!</div><p class="join-en">NEW ALLY JOINED</p></header>
+    <header class="join-header"><div class="join-brand">숫자부대 돌격</div><div class="join-mark-space" aria-hidden="true"></div><div id="joinTitle">새로운 동료 합류!</div><p class="join-en">NEW ALLY JOINED</p></header>
     <div class="join-art" id="joinFace" aria-hidden="true"></div>
     <div id="joinDetails" class="join-details" hidden></div>
     <div class="join-identity"><div><span id="joinRole"></span><h2 id="joinName"></h2><span id="joinStars"></span></div><button id="joinReplay" type="button" hidden>▶ 모션 재생</button></div>

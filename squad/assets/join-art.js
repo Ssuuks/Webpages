@@ -13,8 +13,8 @@ export const JOIN_ART = Object.freeze({
 });
 
 
-export const JOIN_EMBLEM = './art-concepts/common-emblem/squad-emblem-formal-v01.png';
-export const JOIN_BACKDROP = './assets/town/story-camp.webp';
+// User-provided 1000099481: winged-star emblem is already baked into this common background.
+export const JOIN_BACKDROP = './assets/town/join-backdrop-v01.webp';
 
 // The requested 120px crop is measured at a 640px source height.
 // At 320×640 this preserves exactly the top 320×520 pixels.

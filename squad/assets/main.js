@@ -1,4 +1,4 @@
-import {presentJoinArt, createJoinPresentation, JOIN_BACKDROP, JOIN_EMBLEM} from './join-art.js';
+import {presentJoinArt, createJoinPresentation, JOIN_BACKDROP} from './join-art.js';
 /* 숫자부대 돌격 — 게임 루프, 조작, 화면 흐름, 저장 */
 import {
   DT, START_N, BOSS_GAP, RAID, EDGE, UNLOCK, SIM, prepareLevel, starsFor, starGoals, parFor, coinsFor,
@@ -1029,7 +1029,6 @@ function openJoin(id) {
   joinPresentation?.destroy();
   joinPresentation=null;
   el.querySelector('.join-sheet').style.setProperty('--join-backdrop', `url("${JOIN_BACKDROP}")`);
-  $('joinEmblem').src=JOIN_EMBLEM;
   presentJoinArt($('joinFace'), id, () => townFaceEl(id, 4));
   setJoinDetails(false, false);
   el.hidden = false;
