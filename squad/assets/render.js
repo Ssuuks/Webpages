@@ -17,11 +17,11 @@ import { facilityRaster, FACILITY_ART_IDS, FACILITY_ART_LABEL } from './pix/town
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
 import { RAID_BACKDROP, RAID_GATES, raidGateTile, PORTRAITS_SRC } from './settlementart.js';
 
-/* 화면 배치: 분대는 화면 높이 70%, 영웅은 그 바로 뒤(78% 안 — 엄지가 쉬는 아래쪽 버튼·안내는 비운다).
+/* 화면 배치: 분대는 화면 높이 약 77~80%, 짧은 화면/보스/방어전은 별도 안전 배치. 영웅과 하단 버튼 간격은 실제 제품 검수.
    카메라는 분대 24m 뒤(망원) — 분대를 아래에 두고 앞을 멀리·크게 본다(390×844에서 40m 앞 게이트 폭 25px), 분대 자리의 도트 크기는 그대로.
    far = 그리는 끝(카메라 깊이 m): 분대 앞 160m쯤까지 — 도로가 화면 17~18% 높이(지평선 바로 아래)까지 이어지고, 그 끝의 배율(px/m)은 예전 카메라의 끝(115)과 비슷하다.
    낮은 품질은 farLow(분대 앞 130m쯤 — 그릴 물건이 조금 적게) */
-const FIT = { at: 0.70, up: 20, back: 24, minHz: 0.075, far: 180, farLow: 150 };
+const FIT = { at: 0.80, up: 20, back: 24, minHz: 0.075, far: 180, farLow: 150 };
 const RAID_GROUND = {
   sky: ['#1b1730', '#352646', '#684363'],
   sun: '#efd0a3', hillF: '#47344e', hillN: '#39283d', moon: true, stars: true,
@@ -31,6 +31,8 @@ const RAID_GROUND = {
 };
 const STEPS3 = [1, 0.75, 0.5];
 const STEPS4 = [1, 0.75, 0.5, 0.33];
+// Render-only continuous scale. Keep the old contact/full-size cap, not the LOD steps.
+export function projectedScale(want, min = 0.33) { return Math.max(min, Math.min(1, want)); }
 const biomeGroup = (n) => BIOME_GROUP.get(n) || '';   // 지역 시트 → 그 지역(아틀라스 묶음), 나머지는 ''(늘 남는 공용 페이지)
 /* 무기 단계 색. 다섯째(4단계)는 과부하 코일(무한모드 유물)로만 닿는다 — 전기 보라(총알 옆에 튀는 불꽃, drawBullets). core WEAPON과 같은 길이(tests/art.mjs) */
 export const WTIER = ['#FFE38A', '#FFB347', '#7FE8FF', '#FF7AD9', '#B98CFF', '#7CFF8A', '#FF5A5A', '#FFFFFF', '#3F7BFF', '#2BE8B0'];   // 총 ★1~10(개편 판)
@@ -157,13 +159,14 @@ export function groundPixelView(view, scale, out = {}) {
 
 /* 카메라 맞춤(순수 함수). 보스전(dolly→1)에는 조금 뒤·위로 빠지되, 분대는 70% 안팎·영웅 발은 78% 이하에 남게(T4).
    달리기 카메라가 이미 24m 뒤라(망원) 보스전에 더 빠지는 거리는 3m — 많이 빠지면 무리가 더 납작해져 줄이 겹친다 */
-export function lensOpt(w, h, dolly = 0) {
+export function lensOpt(w, h, dolly = 0, raid = false) {
   const col = Math.min(w, h * 0.62);
-  const up = clamp(((FIT.at - FIT.minHz) * h * 0.93) / (0.09 * col), 9.5, FIT.up);
+  const at = raid ? 0.70 : 0.77 + 0.03 * clamp((h - 320) / 102, 0, 1);
+  const up = clamp(((at - FIT.minHz) * h * 0.93) / (0.09 * col), 9.5, FIT.up);
   // 짧은 버퍼(360x640·가로 화면)일수록 덜 빠지고, 지평선 하한을 풀어 분대가 아래로 밀려나지 않게
   const short = clamp((400 - h) / 100, 0, 1);
   return {
-    at: FIT.at - (0.05 + 0.04 * short) * dolly, up, back: FIT.back, minHz: FIT.minHz * (1 - 0.85 * dolly),
+    at: at - (0.05 + 0.04 * short) * dolly, up, back: FIT.back, minHz: FIT.minHz * (1 - 0.85 * dolly),
     extraBack: 3 - short, extraUp: 3 - short, far: FIT.far,
   };
 }
@@ -617,6 +620,11 @@ export function formPositions(arr, g, out = []) {
     for (let j = 0; j < row.length; j++) {
       const o = out[n] || (out[n] = { t: 0, x: 0, z: 0, r: 0, j: 0 });
       o.t = row[j]; o.x = xs[j] * (xs[j] < 0 ? kL : kR); o.z = z; o.r = r; o.j = j;
+      if (j > 0 && j < row.length - 1 && row[j] < 2) {
+        const gap = Math.min(xs[j] - xs[j-1], xs[j+1] - xs[j]);
+        o.x += (r % 2 ? 1 : -1) * Math.min(0.12, Math.max(0, gap) / g.ppm * 0.12);
+        if (r > 0 && r < m - 1) o.z += ((r + j) % 2 ? 1 : -1) * Math.min(0.08, g.D / Math.max(1,m-1) * 0.1);
+      }
       n++;
     }
   }
@@ -749,6 +757,27 @@ export function createRenderer(cvs, opt = {}) {
   let touchedBid = '';
   /* 지역 원경·중경·도로 판(AP-BT P02~P06): 그 지역을 처음 준비하거나 그릴 때 한 번 받아 땅에 건넨다. 오기 전·못 받으면 예전 지형 */
   const envAsked = new Set(), envReady = new Map();
+  let farPilot = null, farPilotAsked = false;
+  function wantFarPilot(b) {
+    if (b.terrainArt !== 'sand-pass' || farPilotAsked || typeof Image !== 'function') return;
+    farPilotAsked = true;
+    const img = new Image(); img.decoding = 'async';
+    img.onload = () => { farPilot = img; dirty = true; };
+    img.src = './assets/town/story-p01-pass.webp';
+  }
+  function drawFarPilot(b) {
+    if (!farPilot || b.terrainArt !== 'sand-pass' || !atlas.hdOn || quality === 'low') return;
+    const horizon = Math.max(0, Math.min(BH, view.horizon + view.shakeY));
+    if (horizon < 8) return;
+    const im = farPilot, sw = im.naturalWidth * 0.90, sh = Math.min(im.naturalHeight * 0.40, sw * horizon / BW);
+    if (!(sw > 0 && sh > 0)) return;
+    const x = im.naturalWidth * 0.05 + clamp(camX * im.naturalWidth * 0.004, -im.naturalWidth * 0.045, im.naturalWidth * 0.045);
+    ctx.save(); ctx.globalAlpha = 0.85; ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(im, x, 0, sw, sh, 0, 0, BW, horizon);
+    const fade = ctx.createLinearGradient(0, horizon * 0.82, 0, horizon);
+    fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, b.fog);
+    ctx.globalAlpha = 1; ctx.fillStyle = fade; ctx.fillRect(0, horizon * 0.82, BW, horizon * 0.18); ctx.restore();
+  }
   function wantEnv(b) {
     const k = b && b.terrainArt;
     if (!k || envAsked.has(k) || !hdSrc.hasEnv(k)) return;
@@ -765,6 +794,7 @@ export function createRenderer(cvs, opt = {}) {
   const teleSeen = new Map(), teleHits = [];   // 예고 첫 본 시각 · 맞는 순간 번쩍임(drawBattleTelegraphs)
   let teleT = -1;
   let time = 0, prevTime = 0, f60 = 0, camX = 0, dolly = 0, fitted = -1, trauma = 0;
+  let raidLens = false, runStride = 0;
   let flashA = 0, flashRGB = '255,255,255', flashCss = 'rgb(255,255,255)';
   let shownN = 0, countPop = 0, countTint = 0, lastN = -1, pillA = 1;
   let lastS = null, lastT = -1, stillFor = 0;
@@ -938,7 +968,7 @@ export function createRenderer(cvs, opt = {}) {
   function layout() {
     if (!BW) return;
     // 보이는 영역(VW×VH) 기준으로 맞춘다 — 버퍼가 정수 CSS 크기 때문에 조금 넓어져도 도로는 화면 가운데
-    const o = lensOpt(VW, VH, dolly);
+    const o = lensOpt(VW, VH, dolly, raidLens);
     if (quality === 'low') o.far = FIT.farLow;
     fitView(view, VW, VH, ROAD, dolly, o);
     fitted = dolly;
@@ -998,7 +1028,7 @@ export function createRenderer(cvs, opt = {}) {
     for (const t of tracers) t.on = false;
     for (const r of rings) r.on = false;
     trauma = 0; flashA = 0; camX = 0; units.length = 0; fading.length = 0; fComp = null; fArr = null; fGeo = null; fN = -1; formS = null; pendingLoss = 0; lastN = -1; countTint = 0; countPop = 0; shownN = 0; pillA = 1;
-    dolly = 0; layout();   // 보스전 렌즈를 되돌린다(R1)
+    dolly = 0; raidLens = false; runStride = 0; layout();   // 보스전 렌즈를 되돌린다(R1)
     hurtAt = -9; bossImpactT = -9; roarT = -9; bossIntroT = -9; bossDeath = null; enrageT = -9; surgeT = -9; stompT = -9;
     castT = -9; castRun = false; castArena = false; healT = -9; rocketT = -9; snipeT = -9; readyT = -9; healSum = 0; healShown = -9; flameT = -9;
     cut = null; bossCut = null; supportAt.clear(); clearOverlay();
@@ -2696,7 +2726,7 @@ export function createRenderer(cvs, opt = {}) {
       const st = lodStep(lodCage, p.id, want, STEPS3);
       const sad = p.passed;
       const fr = sad ? FR.captive.sad[0] : FR.captive.wave[((time * 4 + p.id) | 0) & 1];
-      atlas.draw(ctx, sheet, fr, P.x, P.y, st);
+      atlas.draw(ctx, sheet, fr, P.x, P.y, 0, '', projectedScale(want, 0.5));
       // 말풍선 '!'
       if (!sad && st === 0 && (((time * 2) | 0) & 1)) atlas.draw(ctx, 'bubble', 0, P.x + 9, P.y - 15);
     }
@@ -2853,7 +2883,7 @@ export function createRenderer(cvs, opt = {}) {
     }
     if (rolling && !lowFx() && Math.random() < 0.5) part(x + (Math.random() - 0.5) * 0.7, 0.05, p.z + 0.35, (Math.random() - 0.5) * 0.8, 0.6 + Math.random() * 0.6, 0.8, 0.45, Math.random() < 0.5 ? '#B9A88E' : '#8E806C', 1, 3);   // 뒤로 이는 흙먼지
     const fr = p.roll ? ((Math.floor(-p.z / 0.1) % 4) + 4) % 4 : ((time * 2.5 + p.id * 0.37) | 0) & 1;   // 굴러온 거리 0.1m마다 띠가 한 줄 아래로
-    const rr = atlas.draw(ctx, key, fr, px, py, st, white ? 'white' : '');
+    const rr = atlas.draw(ctx, key, fr, px, py, 0, white ? 'white' : '', projectedScale(want, 0.5));
     if (!p.passed) {
       const t = String(Math.max(1, Math.ceil(p.hp))), ty = Math.round(py) - rr.ay - 4;
       // 옆 상자·철창 숫자와 겹치면 통 몸 가운데에(통이 숫자보다 크면), 아직 작으면 접는다(drumLabelClash)
@@ -2960,7 +2990,7 @@ export function createRenderer(cvs, opt = {}) {
     ctx.fillStyle = '#3A3550';
     ctx.fillRect(Math.round(P.x) - 1, Math.round(P.y - P.s * 0.7), 2, Math.round(P.s * 0.7));
     if (a < 1) ctx.globalAlpha = a;
-    atlas.draw(ctx, 'saw', ((time * 30) | 0) & 3, P.x, P.y - Math.round(P.s * 0.15), st);
+    atlas.draw(ctx, 'saw', ((time * 30) | 0) & 3, P.x, P.y - Math.round(P.s * 0.15), 0, '', projectedScale(want, 0.5));
     ctx.globalAlpha = 1;
   }
 
@@ -3027,7 +3057,8 @@ export function createRenderer(cvs, opt = {}) {
       ctx.fillStyle = ec.glow; ellipse(pxs, pys, Math.max(3, f.r * 1.5 * ps * pu), Math.max(1.5, f.r * 0.55 * ps * pu));
       ctx.fillStyle = ec.ring; ellRing(pxs, pys, Math.max(4, f.r * 1.7 * ps * pu), Math.max(2, f.r * 0.62 * ps * pu), 1);
     }
-    const rr = atlas.draw(ctx, sheet, fr, pxs, pys, st, white ? 'white' : ALT3[f.seed % 3]);
+    const scale = projectedScale(want, 0.5);
+    const rr = atlas.draw(ctx, sheet, fr, pxs, pys, 0, white ? 'white' : ALT3[f.seed % 3], scale);
     if (burning && st < 2) {
       // 타는 좀비: 몸 아래쪽에 불꽃 혀 두 개가 엇갈려 일렁인다(가까운 단계만 — 먼 것은 바닥 불꽃으로 충분하다)
       const ph = ((time * 8 + f.seed) | 0) & 1, hh = Math.round(rr.h * 0.35);
@@ -3038,8 +3069,8 @@ export function createRenderer(cvs, opt = {}) {
       // 방패: 몸 앞(카메라 쪽)에 든 철판 — 눈·볼은 방패 위로 보인다. 걸음에 맞춰 몸과 함께 1px 흔들리고(shieldAt), 막힌 총알은 방패에서 하얀 불똥으로 튄다
       // 방패 정예 새 그림은 방패를 이미 들고 있다 — 철판은 겹쳐 그리지 않고 불똥만
       if (!special) {
-        const at = shieldAt(fr, STEPS3[st]);
-        atlas.draw(ctx, 'riotShield', 0, pxs + at.dx, pys + at.dy, st, shieldWhite ? 'white' : '');
+        const at = shieldAt(fr, scale);
+        atlas.draw(ctx, 'riotShield', 0, pxs + at.dx, pys + at.dy, 0, shieldWhite ? 'white' : '', scale);
       }
       const prev = shieldSeen.get(f.id);
       if (prev !== f.hitT) {
@@ -3245,18 +3276,19 @@ export function createRenderer(cvs, opt = {}) {
     const dt0 = bossDeath ? time - bossDeath.t0 : 9;
     const spriteFrame = parade ? paradeFrame(fr, b.hp / b.max, dt0) : fr;
     const white = b.hp > 0 ? flashBoss.on(-1, b.hitT, s.t, time, reduce) : !reduce && !!bossDeath && (dt0 < 0.05 || (dt0 > 0.4 && dt0 < 0.45));
-    atlas.draw(ctx, body, spriteFrame, px, py, st, body === bs && b.enraged ? 'rage' : '');
+    const scale = projectedScale(want);
+    atlas.draw(ctx, body, spriteFrame, px, py, 0, body === bs && b.enraged ? 'rage' : '', scale);
     if (white) {
       const ga = ctx.globalAlpha;
       ctx.globalAlpha = ga * 0.5;
-      atlas.draw(ctx, parade ? body : bs, spriteFrame, px, py, st, 'white');
+      atlas.draw(ctx, parade ? body : bs, spriteFrame, px, py, 0, 'white', scale);
       ctx.globalAlpha = ga;
     }
     // 정예(5의 배수)·대왕(10의 배수): 머리에 왕관(자세마다 자리, 줄인 단계면 그 배율로) + 기운 반짝이 — 그림만
     const tier = parade ? null : BOSS_TIER[bossTag];
     if (tier) {
       const c = BOSS_CROWN[bs] && BOSS_CROWN[bs][fr];
-      if (c && atlas.has(tier.crown)) atlas.draw(ctx, tier.crown, c[2], px + Math.round(c[0] * STEPS4[st]), py + Math.round(c[1] * STEPS4[st]), st, bossTag === 'hard' ? curBid : '');
+      if (c && atlas.has(tier.crown)) atlas.draw(ctx, tier.crown, c[2], px + c[0] * scale, py + c[1] * scale, 0, bossTag === 'hard' ? curBid : '', scale);
       if (b.hp > 0) {
         const sc = tier.sparkCol || bfx().spark;
         for (let k = beats(tier.sparks); k > 0; k--) part(b.x + (Math.random() - 0.5) * 3.4, 1 + Math.random() * 5, z, (Math.random() - 0.5) * 0.4, 0.8 + Math.random(), 0, 0.7, sc[k & 1], 1, -1);
@@ -3331,7 +3363,7 @@ export function createRenderer(cvs, opt = {}) {
       pendingLoss = 0;
     }
     formPositions(arr, g, fPos);
-    const k = Math.min(1, dt * 12);
+    const k = 1 - Math.exp(-dt * 15);
     for (const u of units) {
       const p = fPos[u.slot];
       if (!p) continue;
@@ -3531,7 +3563,8 @@ export function createRenderer(cvs, opt = {}) {
     }
     const T = TIER[u.t], sheet = T.sheet;
     const moving = q.vz > 0.5 && !won;
-    const fr = moving ? FR.tier.walk[((time * T.fps + ph) | 0) & 3] : FR.tier.idle[((time * T.idleFps + u.id * 0.31) | 0) & 1];
+    const fr = moving ? FR.tier.walk[((runStride * T.fps + ph) | 0) & 3] : FR.tier.idle[((time * T.idleFps + u.id * 0.31) | 0) & 1];
+    if (!gh && moving && !reduce && !lowFx() && u.t === 0 && u.id % 7 === 0 && beats(3) > 0) part(wx, 0.03, wz - 0.18, 0, 0.25, 0, 0.24, '#CBB99E', 1, 0, 'dust');
     const hurt = !gh && time - hurtAt < 0.15 && (u.hr + hurtSeed) % hurtMod === 0;
     // 총구 불꽃은 60Hz 시계로(120Hz 화면에서 두 배로 번쩍이지 않게, T8)
     const fire = !gh && !won && q.n > 0 && s.t > 0 && u.fire && muzzleOn(f60, u.ph, firePeriod, quality === 'low');
@@ -4181,9 +4214,9 @@ export function createRenderer(cvs, opt = {}) {
         ellipse(P.x, P.y, Math.max(1, rr * (0.3 + 0.7 * k)), Math.max(1, rr * 0.38 * (0.3 + 0.7 * k)));
         ctx.globalAlpha = 1; ctx.fillStyle = (time * 6 | 0) & 1 ? '#FF5A36' : '#FFB347'; ellRing(P.x, P.y, rr, rr * 0.38, 1);   // 94절: 끝이 깜박인다(위험)
         const u = clamp((k - 0.55) / 0.45, 0, 1);   // 94절: 예고의 끝 0.45초 동안 하늘에서 떨어진다(빨라지며)
-        if (u > 0 && project(view, o.x, 9 * (1 - u * u), o.z)) atlas.draw(ctx, 'boulder', 0, P.x, P.y, st);
+        if (u > 0 && project(view, o.x, 9 * (1 - u * u), o.z)) atlas.draw(ctx, 'boulder', 0, P.x, P.y, 0, '', projectedScale((P.s * WORLD_H.boulder) / 15, 0.5));
       } else {
-        atlas.draw(ctx, 'boulder', 0, P.x, P.y + 2, st);   // 94절: 금 간 바위(도형 → 그림)
+        atlas.draw(ctx, 'boulder', 0, P.x, P.y + 2, 0, '', projectedScale((P.s * WORLD_H.boulder) / 15, 0.5));   // 94절: 금 간 바위(도형 → 그림)
       }
     }
     if (s.mines) for (const m of s.mines) {   // 81절 지뢰: 납작한 원판 + 깜박이는 빨간 점
@@ -5109,6 +5142,7 @@ export function createRenderer(cvs, opt = {}) {
     const lag = (1 - alpha) * DT;
     // 카메라(보스전에는 뒤로 빠진다. 다시 시작하면 reset에서 되돌린다)
     const fixedRaid = !!s.raid?.front;
+    if (raidLens !== fixedRaid) { raidLens = fixedRaid; fitted = -1; }
     const wantDolly = fixedRaid || s.boss ? 1 : 0;
     if (fixedRaid) dolly = wantDolly; // no zoom transition when the boss appears
     else if (dolly !== wantDolly) {
@@ -5118,6 +5152,7 @@ export function createRenderer(cvs, opt = {}) {
     if (dolly !== fitted) layout();
     const qx = q.x - (q.vx || 0) * lag;
     sq.x = qx; sq.z = q.z - (q.vz || 0) * lag; sq.vz = q.vz || 0; sq.vx = q.vx || 0; sq.n = q.n; sq.tier = q.tier || 0; sq.sp = q.sp || []; sq.pool = q.pool || 0;
+    if (sq.vz > 0.5) runStride += rdt * clamp(sq.vz / 8, 0.65, 1.35);
     if (fixedRaid) camX = 0;
     else camX += (qx * 0.35 - camX) * Math.min(1, rdt * 8);
     view.camX = camX;
@@ -5128,12 +5163,13 @@ export function createRenderer(cvs, opt = {}) {
     view.shakeY = shakeOn && !fixedRaid ? Math.round((Math.random() * 2 - 1) * 4 * t2) : 0;
 
     const tg0 = performance.now();
-    if (s.mode !== 'raid') wantEnv(bio);
+    if (s.mode !== 'raid') { wantEnv(bio); wantFarPilot(bio); }
     ground.draw(u32, BW * pixelScale, BH * pixelScale,
       pixelScale === 1 ? view : groundPixelView(view, pixelScale, groundView),
       s.mode === 'raid' ? RAID_GROUND : bio, camX, quality, pixelScale);
     const tgm = performance.now();
     ctx.putImageData(img, 0, 0);
+    if (s.mode !== 'raid') drawFarPilot(bio);
     const tg1 = performance.now();
     groundMs += (tgm - tg0 - groundMs) * 0.05;
     putMs += (tg1 - tgm - putMs) * 0.05;

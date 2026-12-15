@@ -251,7 +251,7 @@ test('HD2: 실제 버퍼 2배, 저사양 1배, 세계 투영/카메라/조작 �
   }
 });
 
-test('렌즈: 달리기 분대 70%(앞을 멀리 보게), 보스전 분대 ≤ 70.5%·영웅 발 ≤ 78%(아래 버튼에 가리지 않게, T4)', () => {
+test('렌즈: 달리기 분대 77~80%, 보스전 안전 배치·영웅 발 검수(T4)', () => {
   for (const [w, h] of [[180, 320], [195, 422], [182, 400]]) {
     for (const dolly of [0, 1]) {
       const v = makeView();
@@ -264,11 +264,11 @@ test('렌즈: 달리기 분대 70%(앞을 멀리 보게), 보스전 분대 ≤ 7
         project(v, 0, 0, -R - 0.7);
         const heroY = P.y / h;
         if (dolly === 0) {
-          assert.ok(Math.abs(sqY - 0.70) < 0.005, `${w}x${h} 달리기 분대 ${sqY}`);
-          assert.ok(heroY <= 0.78, `${w}x${h} 달리기 영웅 발 ${(heroY * 100).toFixed(1)}% (N=${n})`);
+          assert.ok(sqY >= 0.765 && sqY <= 0.805, `${w}x${h} 달리기 분대 ${sqY}`);
+          assert.ok(heroY <= (h <= 320 ? 0.86 : 0.89), `${w}x${h} 달리기 영웅 발 ${(heroY * 100).toFixed(1)}% (N=${n})`);
         } else {
-          assert.ok(sqY <= 0.705, `${w}x${h} 보스전 분대 ${(sqY * 100).toFixed(1)}%`);
-          assert.ok(heroY <= 0.78, `${w}x${h} 보스전 영웅 발 ${(heroY * 100).toFixed(1)}% (N=${n})`);
+          assert.ok(sqY <= 0.755, `${w}x${h} 보스전 분대 ${(sqY * 100).toFixed(1)}%`);
+          assert.ok(heroY <= (h <= 320 ? 0.86 : 0.89), `${w}x${h} 보스전 영웅 발 ${(heroY * 100).toFixed(1)}% (N=${n})`);
         }
       }
       // 보스(높이 6.6u)의 머리는 화면 안(위쪽 HUD 아래)
@@ -1356,4 +1356,15 @@ test('화면 마무리(2~5단계 검토): 긴 일시정지 목록은 목록만 �
   assert.match(main, /const later = ids\.filter\(waitOf\)/, '새 유물 안내: 유물마다 조건');
   // 이어하기 알림은 계속하기를 누르면 내린다(바로 뜨는 카드 머리글을 가리지 않게)
   assert.match(main, /function resume\(\) \{[\s\S]*?if \(\$\('toast'\)\.textContent === READY_TOAST\) \$\('toast'\)\.hidden = true;/, '이어하기 알림 내리기');
+});
+
+
+// Display scale is continuous between the legacy texture tiers.
+test('BT-S06-A: projected scale is monotonic and continuous at old LOD boundaries', async () => {
+  const {projectedScale} = await import('../assets/render.js');
+  for (const min of [0.33,0.5]) {
+    let prev=0;
+    for(let i=1;i<=1500;i++){const x=i/1000, v=projectedScale(x,min);assert.ok(v>=prev && v-prev<=0.34);if(i>1)assert.ok(v-prev<=0.001001);prev=v;}
+    assert.equal(projectedScale(1.2,min),1);
+  }
 });
