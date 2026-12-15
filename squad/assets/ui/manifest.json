@@ -3801,6 +3801,371 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "icon.story.archive",
+      "path": "icons/icon-story-archive-v01.png",
+      "category": "icons",
+      "usage": "지난 이야기",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          36,
+          35,
+          356,
+          359
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 356,
+      "height": 359,
+      "aspectRatio": 0.9916434540389972,
+      "sha256": "656cc6a78e36f1f48a06115a968216bb90733eae712acfd7562e2a56eb2d0901",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 20551,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.story.dialogue",
+      "path": "icons/icon-story-dialogue-v01.png",
+      "category": "icons",
+      "usage": "대화",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          448,
+          35,
+          357,
+          359
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 357,
+      "height": 359,
+      "aspectRatio": 0.9944289693593314,
+      "sha256": "ff39074c3534aa24f29c950c1c313066a1d112bc0fbde99abc547c23c2728473",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 20851,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.camp.interaction",
+      "path": "icons/icon-camp-interaction-v01.png",
+      "category": "icons",
+      "usage": "모닥불 아이콘 대안",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          861,
+          35,
+          358,
+          359
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 358,
+      "height": 359,
+      "aspectRatio": 0.9972144846796658,
+      "sha256": "81935d3757172691bfb6782a54bd2aad370a72ec5a289f4fd9ef7d582283280b",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 21041,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "alternateOf": "icon.menu.campfire"
+    },
+    {
+      "id": "icon.roster.group",
+      "path": "icons/icon-roster-group-v01.png",
+      "category": "icons",
+      "usage": "동료 목록 아이콘 대안",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          35,
+          444,
+          357,
+          360
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 357,
+      "height": 360,
+      "aspectRatio": 0.9916666666666667,
+      "sha256": "2f29e9c58566da5b072c7f3c7d6494b4b745520c9c5d72dc9b917827b08bc808",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 21001,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "alternateOf": "icon.menu.roster"
+    },
+    {
+      "id": "icon.growth.progress",
+      "path": "icons/icon-growth-progress-v01.png",
+      "category": "icons",
+      "usage": "성장",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          448,
+          444,
+          357,
+          360
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 357,
+      "height": 360,
+      "aspectRatio": 0.9916666666666667,
+      "sha256": "a526035ad3df6541e8d1b0398543b7796d1d687648ebeabf4c22e904abe58b38",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 20719,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.settings.gear",
+      "path": "icons/icon-settings-gear-v01.png",
+      "category": "icons",
+      "usage": "설정 아이콘 대안",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          861,
+          444,
+          358,
+          360
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 358,
+      "height": 360,
+      "aspectRatio": 0.9944444444444445,
+      "sha256": "9814eaf3ceae7f2cf5a7e879298935226a78092ba35d6077995b6377da7d7c7e",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 20823,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "alternateOf": "icon.menu.settings"
+    },
+    {
+      "id": "icon.stage.route",
+      "path": "icons/icon-stage-route-v01.png",
+      "category": "icons",
+      "usage": "출격 지도 아이콘 대안",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          35,
+          858,
+          357,
+          360
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 357,
+      "height": 360,
+      "aspectRatio": 0.9916666666666667,
+      "sha256": "e1b88e3353d1f4e3c502052d1f3259f6a02f31133b460c93cc69b381cecc9b51",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 20895,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "alternateOf": "icon.menu.map"
+    },
+    {
+      "id": "icon.objective.flag",
+      "path": "icons/icon-objective-flag-v01.png",
+      "category": "icons",
+      "usage": "목표 깃발 아이콘 대안",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          448,
+          858,
+          357,
+          360
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 357,
+      "height": 360,
+      "aspectRatio": 0.9916666666666667,
+      "sha256": "40c5e73b9cb61022d807ca4cc6d0bb79dd69edfea95083db16f064ab297c9390",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 20847,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "alternateOf": "icon.menu.flag"
+    },
+    {
+      "id": "icon.control.refresh",
+      "path": "icons/icon-control-refresh-v01.png",
+      "category": "icons",
+      "usage": "새로 고침",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-04/sources/functional-icons-v01.png",
+        "version": "v01",
+        "sha256": "19d554d7da28bbd1e61da581d91699dad9d130ea52e12954ed5bdb9c10458231",
+        "crop": [
+          861,
+          858,
+          358,
+          360
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 358,
+      "height": 360,
+      "aspectRatio": 0.9944444444444445,
+      "sha256": "8ff69951d0a964851e516f23f783f1ad2e61fc6d31b100790540856d68af96c8",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 21038,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ],
   "aliases": {
