@@ -3649,7 +3649,7 @@
       }
     },
     {
-      "assetId": "product.ui.town.v1.camp-icons.43779d42a0a0",
+      "assetId": "product.ui.town.v1.camp-icons.1112999adc77",
       "category": "ui",
       "owner": "VD",
       "sourceRef": {
@@ -3658,13 +3658,13 @@
         "commit": "ca288740d6e69867e6ab6d5941b644035f54d553"
       },
       "file": {
-        "path": "squad/assets/town/camp-tabs.svg",
-        "mime": "image/svg+xml",
-        "bytes": 600,
-        "sha256": "de9923dfa65c22cf9812ca7334566aec8b04cc7dd3fd50616859c7e9646e48d7",
-        "gitBlobSha": "43779d42a0a0abac29be069d2ddf009583c4fd11",
-        "width": 96,
-        "height": 24
+        "path": "squad/assets/town/camp-tabs.png",
+        "mime": "image/png",
+        "bytes": 3036,
+        "sha256": "6e9ba1f9c14baabc796eb0fac2b8685b8db104817ad85617e7de32ee352b1872",
+        "gitBlobSha": "1112999adc77420aee3ec6dcedbcb171bfac83ab",
+        "width": 192,
+        "height": 48
       },
       "semantic": {
         "subjectId": "town-v1",
@@ -4087,7 +4087,7 @@
       "assetKey": "ui.town.v1.camp-icons",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "product.ui.town.v1.camp-icons.43779d42a0a0",
+      "assetId": "product.ui.town.v1.camp-icons.1112999adc77",
       "approvalRef": "squad/work/village-design/VD06.md#v1"
     },
     {

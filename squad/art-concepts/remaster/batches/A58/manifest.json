@@ -842,6 +842,7 @@
         "squad/art-concepts/town/camp-menu-labels-v01.png"
       ]
     },
+    "dockIcons": {"source":"squad/assets/town/camp-tabs.svg","product":"squad/assets/town/camp-tabs.png","dimensions":[192,48],"sha256":"6e9ba1f9c14baabc796eb0fac2b8685b8db104817ad85617e7de32ee352b1872"},
     "sortieArt": {
       "source": "squad/art-concepts/town/camp-sortie-v04.png",
       "sourceSha256": "60cc3b87a5dab04937bb8ff4166d4995dbf849094cba62fe518dbf6c4b1d8c66",

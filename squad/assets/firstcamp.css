@@ -114,7 +114,7 @@
 [data-camp] .town-shortcut[aria-expanded=true] { background:#243957; color:white }
 [data-camp] .town-shortcut i:first-child {
   display:block; width:23px; height:23px; font-size:0; background:#e4c58e;
-  mask:url('./town/camp-tabs.svg') var(--icon,0%) center / 400% 100% no-repeat;
+  mask:url('./town/camp-tabs.png') var(--icon,0%) center / 400% 100% no-repeat;
 }
 [data-camp] #btnTownCamp { --icon:33.3333% }
 [data-camp] #btnTownMates { --icon:66.6667% }
