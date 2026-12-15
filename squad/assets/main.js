@@ -30,7 +30,18 @@ import {campaignLaunchOptions} from './mode/campaign.js';
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {makeEndlessProduct} from './battle/endless-product.js';
 import { paintedPortrait } from './settlementart.js';
-import { VN_POSE_ART } from './vn-pose-registry.js';
+// Battle-skill source expressions: #436 backup, serious slot only (not VN binding).
+const SKILL_FACE_SOURCE = Object.freeze({
+  "mungchi": "./art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp",
+  "bori": "./art-concepts/br-character/bori/bori-vn-serious-v01.webp",
+  "nabi": "./art-concepts/br-character/nabi/nabi-vn-serious-v01.webp",
+  "fox": "./art-concepts/br-character/moru-sol/fox-vn-serious-v01.webp",
+  "penguin": "./art-concepts/br-character/penguin/penguin-vn-serious-v01.webp",
+  "cat": "./art-concepts/br-character/cat/cat-vn-serious-v01.webp",
+  "sprite": "./art-concepts/br-character/sprite/sprite-vn-serious-v01.webp",
+  "newt": "./art-concepts/br-character/newt/newt-vn-serious-v01.webp",
+  "puppy": "./art-concepts/br-character/puppy/puppy-vn-serious-v01.webp"
+});
 import { upgState, heroLimitOf, townPop, townStageInfo, townDots, anyDot } from './town.js';
 import { createTownView } from './townview.js';
 import { createDecoView } from './decoview.js';
@@ -4207,13 +4218,13 @@ function setSkillFace() {
   if (s && s.hero) {
     const fallback = faceEl(s.hero.id, 2);
     face.appendChild(fallback);
-    const src = VN_POSE_ART[s.hero.id]?.serious;
+    const src = SKILL_FACE_SOURCE[s.hero.id];
     if (src) {
       const image = new Image(); image.decoding = 'async';
       image.onload = () => {
         if (!fallback.isConnected || !image.naturalWidth || !image.naturalHeight) return;
         try {
-          // Crop the upper silhouette from the existing accepted full-body pose; keep fallback on failure.
+          // Crop the upper silhouette from the face-edited #436 full-body source; keep fallback on failure.
           const sample = document.createElement('canvas'); sample.width = 96; sample.height = Math.round(96 * image.naturalHeight / image.naturalWidth);
           const g = sample.getContext('2d', {willReadFrequently:true}); g.drawImage(image,0,0,sample.width,sample.height);
           const {data} = g.getImageData(0,0,sample.width,sample.height);

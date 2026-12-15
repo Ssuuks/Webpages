@@ -2,6 +2,16 @@
 const VERSION = 'squad-v2.112.8';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
+  // BT-S06-A: #436 serious expressions; only the skill UI consumes these sources.
+  './art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp',
+  './art-concepts/br-character/bori/bori-vn-serious-v01.webp',
+  './art-concepts/br-character/nabi/nabi-vn-serious-v01.webp',
+  './art-concepts/br-character/moru-sol/fox-vn-serious-v01.webp',
+  './art-concepts/br-character/penguin/penguin-vn-serious-v01.webp',
+  './art-concepts/br-character/cat/cat-vn-serious-v01.webp',
+  './art-concepts/br-character/sprite/sprite-vn-serious-v01.webp',
+  './art-concepts/br-character/newt/newt-vn-serious-v01.webp',
+  './art-concepts/br-character/puppy/puppy-vn-serious-v01.webp',
   './assets/vn-pose.js', './assets/vn-pose-registry.js',
   // AP-VN-POSE: all approved full-body expressions in the product export and offline shell.
   './art-concepts/br-character/bori/bori-vn-pose-happy-v01.webp',
