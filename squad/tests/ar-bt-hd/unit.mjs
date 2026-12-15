@@ -228,3 +228,18 @@ test('HD 배포: 오프라인 캐시에 HD 모듈·지역 없는 원본이 있�
   const core = read('assets/core.js').toString('utf8');
   assert.ok(!/pix\/hd|hd-sheets|atlas\.js/.test(core), '규칙(core)은 그림 해상도와 무관');
 });
+
+test('HD04 비교는 기존 Test Lab: 실제 전투에 도트·화질 즉시 전환, 도트 탭은 시트 목록을 손으로 적지 않는다(TL-CONTRACT)', () => {
+  const index = read('testlab/index.html').toString('utf8'), combat = read('testlab/combat.js').toString('utf8');
+  for (const id of ['hdArt', 'lowq']) {
+    assert.ok(index.includes(`id="${id}"`), id);
+    assert.ok(new RegExp(`fields=\\[[^\\]]*'${id}'`).test(combat), id + ' 조건 URL');
+  }
+  assert.ok(/renderer\.setHD\(\$\('hdArt'\)\.checked\)/.test(combat) && /renderer\.setQuality\(\$\('lowq'\)\.checked\?'low':'high'\)/.test(combat));
+  for (const p of ['testlab/index.html', 'testlab/art.html', 'testlab/vn.html']) assert.ok(read(p).toString('utf8').includes('./testlab/hd.html'), p + ' 탭');
+  const hd = read('testlab/hd.html').toString('utf8');
+  assert.ok(hd.includes('hdSrc.names()') && hd.includes('Object.keys(SHEETS)'), '자동 발견');
+  const literal = Object.keys(SHEETS).filter((n) => new RegExp(`['"]${n}['"]`).test(hd));
+  assert.deepEqual(literal, [], '시트 ID를 손으로 적지 않는다');
+  assert.ok(!fs.existsSync(path.join(ROOT, 'hd-preview.html')) && !read('sw.js').toString('utf8').includes('testlab/'), '개발 화면은 제품 캐시 밖');
+});
