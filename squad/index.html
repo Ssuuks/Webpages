@@ -828,6 +828,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <link rel="preload" href="./assets/fonts/jua.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="./assets/settlement.css">
 <link rel="stylesheet" href="./assets/vn-surfaces.css">
+<link rel="stylesheet" href="./assets/ux-r.css">
 <link rel="stylesheet" href="./assets/firstcamp.css">
 </head>
 <body>
@@ -885,6 +886,10 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <output></output>
   </div>
   <div class="town-world" id="townWorld" aria-label="마을 둘러보기"></div>
+  <div class="ux-lobby-scene" aria-hidden="true">
+    <img class="ux-lobby-backdrop" src="./assets/ux-r-art/ux-r-lobby-v01.webp" alt="" decoding="async">
+    <img class="ux-lobby-portrait" src="./art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png" alt="" decoding="async">
+  </div>
   <button id="townOverview" type="button" class="town-overview" aria-pressed="false">전체 보기</button>
   <div class="menu town-strip">
     <p id="townFirstReturn" class="town-first-return" role="status" hidden>작전본부에서 다음 지역을 고르고 훈련·정비에서 부대를 강화해요.</p>
@@ -1110,9 +1115,11 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrCard" class="screen" hidden>
   <div class="card">
-    <div class="eyebrow" id="cardEyebrow">레벨</div>
-    <div class="big" id="cardL">1</div>
-    <div class="region" id="cardRegion"></div>
+    <div class="ux-card-banner">
+      <div class="eyebrow" id="cardEyebrow">레벨</div>
+      <div class="big" id="cardL">1</div>
+      <div class="region" id="cardRegion"></div>
+    </div>
     <div class="card-story" id="cardStory" hidden></div>
     <div class="card-tag" id="cardTag" hidden></div>
     <div class="rescue" id="cardRescue" hidden></div>
