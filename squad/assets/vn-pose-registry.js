@@ -6,6 +6,12 @@ export const VN_POSE_ART = {
     "serious": "./art-concepts/br-character/bori/bori-vn-pose-serious-v01.webp",
     "signature": "./art-concepts/br-character/bori/bori-vn-pose-signature-v01.webp"
   },
+  "cat": {
+    "happy": "./art-concepts/br-character/cat/cat-vn-pose-happy-v01.webp",
+    "sad": "./art-concepts/br-character/cat/cat-vn-pose-sad-v01.webp",
+    "serious": "./art-concepts/br-character/cat/cat-vn-pose-serious-v01.webp",
+    "signature": "./art-concepts/br-character/cat/cat-vn-pose-signature-v01.webp"
+  },
   "fox": {
     "happy": "./art-concepts/br-character/moru-sol/moru-sol-vn-pose-happy-v01.webp",
     "sad": "./art-concepts/br-character/moru-sol/moru-sol-vn-pose-sad-v01.webp",
