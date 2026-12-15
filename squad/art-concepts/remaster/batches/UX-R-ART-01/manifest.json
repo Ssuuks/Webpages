@@ -1,0 +1,291 @@
+{
+  "batch": "UX-R-ART-01",
+  "status": "CANDIDATE_PRODUCT_BOUND_UNVERIFIED",
+  "sourceFormat": "ImageGen PNG; original immutable",
+  "notes": [
+    "No official emblem replacement; current emblem remains canonical.",
+    "Region original retained in Drive only due to raw GitHub transfer error; derivative verified.",
+    "Management atlas: generic frame, separator and navigation icons extracted and bound; incompatible crests omitted.",
+    "P01-P06 region banner derivatives now produced; P04-P06 original stored in existing Drive folder. Browser verification pending.",
+    "H01 generated portrait-oriented lobby background and 3 atlas derivatives bound to existing product screens. No new functions, no VD map/facility changes; browser verification pending.",
+    "Actual first mobile capture passed controls but painted background and canonical hero were not visible as intended; explicit H01 image nodes replace pseudo-element. B02 card artwork extracted from existing atlas; rejected ImageGen composite concept output not shipped."
+  ],
+  "sources": [
+    {
+      "name": "ui-ornament-atlas-v01.png",
+      "path": "sources/ui-ornament-atlas-v01.png",
+      "gitBlobSha": "45c1df851edf10e29de9b7b1e67cb1246bb9674d",
+      "sha256": "58f199b176c5c55f8bb23d481daecd821bc5b580175bae1250dd7bfdf4456f66",
+      "driveId": "1XoL_7NYFEPchLLhG4M2hzIRE223LROh5",
+      "bytes": 2355014,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "name": "battle-hud-atlas-v01.png",
+      "path": "sources/battle-hud-atlas-v01.png",
+      "gitBlobSha": "db20f5eb13c5f384dbd4ec2a28aaca7355469601",
+      "sha256": "c9ecd0b82a6b5ce1820b7151a8a9c0a42174292d436c5019d13b99b67837e4ff",
+      "driveId": "13asH2mpBWA_oayFpAekKKhjTyuFUm_qm",
+      "bytes": 2490826,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "name": "management-atlas-v01.png",
+      "path": "sources/management-atlas-v01.png",
+      "gitBlobSha": "b45585ed86cd1bdbe7edd881e5b8b1d050e92e6b",
+      "sha256": "e764bede6f7059171714a67d25c194df855696af725a0d8fb6a0c16c54a20562",
+      "driveId": "1IzJdRe6rsfypKGSd9V0maokDoi7Bvo3U",
+      "bytes": 2574693,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "name": "region-p01-p03-strip-v01.png",
+      "path": null,
+      "gitBlobSha": null,
+      "sha256": "dbcd7eb508259b33763d4584a8a4b19f74d065b7816a618fd46a763e045f4358",
+      "driveId": "1YZje0Tod4qYR-0uFl37LXAZ07vIx5Jvq",
+      "bytes": 3268021,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "name": "region-p04-p06-strip-v01.png",
+      "path": null,
+      "gitBlobSha": null,
+      "sha256": "a04ccb0d846a042a0c1c6f28afdddf3793f3c9cfd4bfb5df9eb584989a3461c8",
+      "driveId": "1CEwOcxBrfaPOPb-wyNUDUKAkVSoObcnZ",
+      "bytes": 2709816,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "name": "lobby-background-v01.png",
+      "path": "sources/lobby-background-v01.png",
+      "gitBlobSha": "f18566644c578036c3e617cc3a7e411985dfc319",
+      "sha256": "509f07d7725eeffdb1852974a17fc50534e6003c5f7bc6b4187f1dd57df50092",
+      "driveId": "1utIROksswePnpZGD7jqPoaJpqHn-WlyT",
+      "bytes": 2344302,
+      "dimensions": [
+        941,
+        1672
+      ],
+      "status": "CANDIDATE"
+    }
+  ],
+  "derivatives": [
+    {
+      "path": "squad/assets/ux-r-art/ux-r-buttons-v01.webp",
+      "gitBlobSha": "497909b72653b0e5e42f27c824f8dc8cb55a838d",
+      "bytes": 22990,
+      "dimensions": [
+        360,
+        270
+      ],
+      "sha256": "947a4fc46ef1b0ac004519a8bf940a548e49bd053c717757f7bd54c357a3e6b0",
+      "driveId": "152pYvR7XSDQfhAg0yDwliryTb5feDCyB",
+      "source": "ui-ornament-atlas-v01.png",
+      "binding": "3 rows: navy, gold, disabled; wide common buttons and pre-settlement sortie",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-menu-icons-v01.webp",
+      "gitBlobSha": "40df2cc01171177314a511cdad0841c7916c0457",
+      "bytes": 13322,
+      "dimensions": [
+        400,
+        80
+      ],
+      "sha256": "483d3dcdfc08a9f3ba8732d5aac3b434ae47311122bcebc991a7053e56385195",
+      "driveId": "1BNH_pC6CvhM0lbU0pRjhPqdzqZ9ysNgy",
+      "source": "ui-ornament-atlas-v01.png",
+      "binding": "5 columns: gear, flag, book, mates, hammer; menu/records",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-results-v01.webp",
+      "gitBlobSha": "94dcfdeb7d42a9ca35c98fc5900de3bf1029fb87",
+      "bytes": 48898,
+      "dimensions": [
+        480,
+        400
+      ],
+      "sha256": "2adfaa6b66681de9586fdfa7b0bf4dead0687ba17e6165856b9d84f6cd2a5ccd",
+      "driveId": "1VUhAFfWRgg7W4EGYYli6jygZc7-bIAXb",
+      "source": "battle-hud-atlas-v01.png",
+      "binding": "2 rows: victory, defeat; result title decoration",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-regions-p01-p03-v01.webp",
+      "gitBlobSha": "69d2d2a4192ad7a71c437999849bf9b1e32406c9",
+      "bytes": 154508,
+      "dimensions": [
+        768,
+        510
+      ],
+      "sha256": "626ce9041e380608dc5f2332fab13b49b20ca9826e9d0a09ce7e15ba0e362872",
+      "driveId": "19z-smFP8rCQv9__JmzczTUAtXktKI1bV",
+      "source": "region-p01-p03-strip-v01.png",
+      "binding": "3 rows: P01, P02, P03; level-grid region headings",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-pause-v01.webp",
+      "gitBlobSha": "8c8a06fd715da13581813c204dbd07567be4d611",
+      "bytes": 4780,
+      "dimensions": [
+        96,
+        96
+      ],
+      "sha256": "14026b59166a471f35061825df79c721dda05e38871d18ad9fe955efa9b0b2d2",
+      "driveId": "1V3vaUjCTZs5RlVfrSIwCP1gEJRByNZcl",
+      "source": "battle-hud-atlas-v01.png",
+      "binding": "HUD pause; existing click and aria-label preserved",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-regions-p04-p06-v01.webp",
+      "gitBlobSha": "b035982f775b32df79e79ffaeb9ac7a797cc69e5",
+      "bytes": 90286,
+      "dimensions": [
+        768,
+        510
+      ],
+      "sha256": "ca2fd94fba9d2bfd87256798cd5a5c1fcc99221b197ee4ee83c82a69d419376f",
+      "driveId": "1fNtkuAHA7o8NdIXCLPUXrSLa5PhSiIQk",
+      "source": "region-p04-p06-strip-v01.png",
+      "binding": "3 rows: P04 mushroom forest, P05 lava canyon power plant, P06 amusement park; level-grid region headings",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-section-divider-v01.webp",
+      "gitBlobSha": "4aa8f16ba708ef4b7b95a133a1ae3ad1ef42894f",
+      "bytes": 6782,
+      "dimensions": [
+        340,
+        48
+      ],
+      "sha256": "bb3bf7e37431268dab5151b65f3a510711e82c3a8eb1a9a0fa49a9931de9c7e4",
+      "driveId": "1BOBKe7jWETuAbTELuZr220PUM-xMb52J",
+      "source": "management-atlas-v01.png",
+      "binding": "generic divider: management titles and bond subsection",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-management-frame-v01.webp",
+      "gitBlobSha": "131ad9600dfc675e38945f0eea4fd41adc9de867",
+      "bytes": 6714,
+      "dimensions": [
+        144,
+        144
+      ],
+      "sha256": "2a43b10ad2d51e219fe5e8311ea624e2caff483aaf51e71b625c7ebc27b10d85",
+      "driveId": "1pM-a5qGdqimqz_f078ir09DzkgbpAVWn",
+      "source": "management-atlas-v01.png",
+      "binding": "emblem-free 9-slice: companion detail panel",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-management-nav-v01.webp",
+      "gitBlobSha": "35e1d8033f9fa3f48abb5cfa303d99ac76ef4296",
+      "bytes": 7874,
+      "dimensions": [
+        256,
+        64
+      ],
+      "sha256": "a112c1bca292550c691f046ea307f677702bd935a4f6da8db1ef41038ea92bf7",
+      "driveId": "1BD7jT0rrlbItvmIaGXnu7kO_woxdQaH0",
+      "source": "management-atlas-v01.png",
+      "binding": "4 cells: back, forward, home, settings; existing DOM buttons/headings",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-lobby-v01.webp",
+      "gitBlobSha": "ef2a6d94fb39fddaef2814cb199f463d72cb6d43",
+      "bytes": 132998,
+      "dimensions": [
+        720,
+        1279
+      ],
+      "sha256": "0b3b10c1b860628bd812671917bf9a4697657399da45562b65ee89f72072d62f",
+      "driveId": "1qqeVtgBrp3P4ufO8zOLbxIUoNde_2Iud",
+      "source": "lobby-background-v01.png",
+      "binding": "H01 pre-settlement lobby; H02–H06 management and R01–R06 record background",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-compact-buttons-v01.webp",
+      "gitBlobSha": "f4403e4af7c8b0ecb43249a831b562abdf8cfeb4",
+      "bytes": 10674,
+      "dimensions": [
+        320,
+        288
+      ],
+      "sha256": "6b4a8fc6bc740a1c43b294b20e9c85ab73ea37367c8cab238e3b3f7e2dde5894",
+      "driveId": "1eXL61IwuCQLKP0frD4Dwd61bg7l3Hk3s",
+      "source": "management-atlas-v01.png",
+      "binding": "3 cells navy/ivory/disabled; compact management, results and notice actions",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-navy-panel-v01.webp",
+      "gitBlobSha": "2ad9921c5552ec305c918204d4cd1d281a94518f",
+      "bytes": 6620,
+      "dimensions": [
+        384,
+        192
+      ],
+      "sha256": "02d8d01cc75c7ae4bd41e58a59259d34543aabd99a259f01ca3ad934f58a9cf4",
+      "driveId": "1OPfqX0aKjvRhTmJi3SthU2ptKrf_u1qn",
+      "source": "ui-ornament-atlas-v01.png",
+      "binding": "9-slice dark panels for notices, record rows and companion bonds",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-tactical-panel-v01.webp",
+      "gitBlobSha": "19b443b47a2dfa947e0467ceed9d10b411638d13",
+      "bytes": 3150,
+      "dimensions": [
+        340,
+        152
+      ],
+      "sha256": "4b2db7e09f9c831baf8333325017ddcd1f374e2fa997fcaaed7cf31cacb0c74d",
+      "driveId": "1E6GhRGEmko5MKaGw2D235WYl9Tip_x21",
+      "source": "battle-hud-atlas-v01.png",
+      "binding": "B02 tactical choice heading and B04 result statistics, no rank/decision change",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-tactical-category-v01.webp",
+      "gitBlobSha": "765b3db3c1eaaad2f551090d9792e7251fcfcdc1",
+      "bytes": 12152,
+      "dimensions": [
+        192,
+        576
+      ],
+      "sha256": "94326b560b5993e5b67bffdefa38aafbccc3672549f23868d4943bf28c7d8986",
+      "driveId": "1Bty5zlSILcz2gU5RnAWScV_j-GXtLZAQ",
+      "source": "battle-hud-atlas-v01.png",
+      "binding": "B02: three artwork cells for men, gun/gunlv, fx; actual icon, effect details and rank retained",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    }
+  ]
+}

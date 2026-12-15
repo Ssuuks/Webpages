@@ -6,6 +6,7 @@ import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, callOdds, pa
 import { MATE_LINES, RES_OPEN } from './story.js';
 import { bondInfo, pairLine, shoutOf } from './bond.js';
 import { sendInfo } from './send.js';
+import { JOIN_ART } from './join-art.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const dia = (n) => '◆'.repeat(n) + '◇'.repeat(Math.max(0, STAR_MAX - n));
@@ -17,6 +18,29 @@ const ko = (n) => (n | 0).toLocaleString('ko');
 export function createMatesView(ctx) {
   let view = '';      // 숙소에서 보는 동료
   let radioView = ''; // 무전탑에서 보는 동료
+  let houseTab = 'detail';
+  const tabs = document.getElementById('heroTabs');
+  function setHouseTab(tab) {
+    houseTab = tab;
+    document.getElementById('scrHero').dataset.houseTab = tab;
+    for (const button of tabs.querySelectorAll('button'))
+      button.setAttribute('aria-pressed', String(button.dataset.heroTab === tab));
+  }
+  tabs.addEventListener('click', event => {
+    const tab = event.target.closest('[data-hero-tab]')?.dataset.heroTab;
+    if (!tab) return;
+    ctx.sfx.click(); setHouseTab(tab); renderHouse();
+    document.querySelector('#scrHero .sheet').scrollTop = 0;
+  });
+  setHouseTab('detail');
+  function matePicture(id, type, fallback) {
+    if (!JOIN_ART[id]) return fallback();
+    const img = document.createElement('img');
+    img.alt = ''; img.decoding = 'async'; img.className = 'ux-mate-' + type;
+    img.src = './assets/ux-r-art/mates/' + id + '-' + type + '-v01.webp';
+    img.addEventListener('error', () => { if (img.isConnected) img.replaceWith(fallback()); }, { once: true });
+    return img;
+  }
   const D = () => ctx.data();
   const face = (id, scale) => (HEROES[id] ? ctx.faceEl(id, scale) : el('span', 'fallback', '?'));   // 단계 4: 아홉 모두 30×30 얼굴
   const slots = () => (ctx.petOpen() ? D().pets.slots : 0);
@@ -96,15 +120,22 @@ export function createMatesView(ctx) {
       progress.setAttribute('aria-label', `${MATES[id].name} 인연 점수`);
       box.append(progress);
     }
-    const episodes=el('div','actions');
-    for(let lv=1;lv<=Math.min(5,bond.lv);lv++){
-      if(!ctx.bondEpisode?.(id,lv)?.lines?.length)continue;
-      const item=el('button','btn small',`인연 ${lv} 이야기`);
+    const episodes=el('section','ux-bond-stages');
+    episodes.setAttribute('aria-label', '인연 이야기 1~5단계');
+    episodes.append(el('h4','','인연 이야기'));
+    for(let lv=1;lv<=5;lv++){
+      const unlocked=lv<=bond.lv;
+      const readable=unlocked && !!ctx.bondEpisode?.(id,lv)?.lines?.length;
+      const status=readable ? '다시 보기' : unlocked ? '열람 불가' : '잠김';
+      const item=el('button','btn small ux-bond-stage');
       item.type='button';
-      item.addEventListener('click',()=>ctx.showBondEpisode?.(id,lv));
+      item.disabled=!readable;
+      item.append(el('b','',`인연 ${lv}단계`),el('span','',status));
+      item.setAttribute('aria-label', `인연 ${lv}단계 · ${status}`);
+      if(readable)item.addEventListener('click',()=>ctx.showBondEpisode?.(id,lv));
       episodes.append(item);
     }
-    if(episodes.childElementCount)box.append(episodes);
+    box.append(episodes);
     return box;
   }
 
@@ -116,7 +147,7 @@ export function createMatesView(ctx) {
     const b = el('button', 'hero-pick' + (id === cur ? ' sel' : '') + (m ? '' : ' locked') + (away ? ' away' : ''));
     b.setAttribute('aria-pressed', String(id === cur));
     if (away) b.setAttribute('aria-label', `${MATES[id].name} · 파견 중`);
-    b.appendChild(face(id, 2));
+    b.appendChild(m ? matePicture(id, 'head', () => face(id, 2)) : face(id, 2));
     b.appendChild(el('span', '', MATES[id].name + (m && HEROES[id] ? ` Lv${heroLvOf(d, id)}` : '')));
     b.appendChild(el('small', 'mate-dia', m ? dia(m.star) + (m.res ? ` 공명 ${m.res}` : '') : MATES[id].joinText));
     if (m && sub) b.appendChild(el('small', '', sub(id, m)));
@@ -175,7 +206,7 @@ export function createMatesView(ctx) {
     box.textContent = '';
     const top = el('div', 'hero-top');
     const pf = el('div', 'portrait');
-    pf.appendChild(face(id, 3));
+    pf.appendChild(m ? matePicture(id, 'body', () => face(id, 3)) : face(id, 3));
     const info = el('div');
     info.appendChild(el('div', 'hero-name', M.name + (m && HEROES[id] ? ` Lv${heroLvOf(d, id)}` : '')));
     info.appendChild(el('span', 'hero-role', M.kind));
@@ -184,8 +215,12 @@ export function createMatesView(ctx) {
     info.appendChild(el('p', 'hero-line mate-shout-detail', `스킬 외침 · “${shoutOf(d, id) || currentShout}”`));
     top.append(pf, info);
     box.appendChild(top);
+    const bondPanel = document.getElementById('heroBondPanel');
+    bondPanel.replaceChildren();
     const bond = bondProgress(d, id);
-    if (bond) box.append(bond);
+    const bondHead = el('div', 'ux-bond-heading');
+    bondHead.append(m ? matePicture(id, 'head', () => face(id, 2)) : face(id, 2), el('h3', '', M.name + ' · 인연 조회'));
+    bondPanel.append(bondHead, bond || el('p', 'muted', '합류한 동료의 인연을 조회할 수 있어요.'));
 
     const act = el('div', 'stack');
     act.style.marginTop = '12px';
@@ -227,7 +262,11 @@ export function createMatesView(ctx) {
     const list = document.getElementById('heroList');
     const offset = list.scrollLeft;
     list.textContent = '';
-    for (const x of MATE_IDS) list.appendChild(card(x, view, (v) => { view = v; renderHouse(); }, (i) => (d.deck.lead === i ? '대장' : d.deck.sup.includes(i) ? '지원' : MATES[i].kind)));
+    for (const x of MATE_IDS) list.appendChild(card(x, view, (v) => {
+      view = v; renderHouse();
+      const target = houseTab === 'bond' ? bondPanel : box;
+      target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }, (i) => (d.deck.lead === i ? '대장' : d.deck.sup.includes(i) ? '지원' : MATES[i].kind)));
     list.scrollLeft = offset;
   }
 
@@ -390,5 +429,5 @@ export function createMatesView(ctx) {
     if (r.first.length) body.push(firstLines(r.first));
     ctx.notice(r.n > 1 ? `호출 ${r.n}번 — 응답했어요!` : `${MATES[ids[0]].name}${ctx.ga ? ctx.ga(MATES[ids[0]].name) : '이'} 응답했어요!`, body.join('\n'), [{ label: '좋아요!', primary: true }]);
   }
-  return { renderHouse, renderRadio, renderJoinDetails, setView: (id) => { view = id; }, setRadio: (id) => { radioView = id; } };
+  return { renderHouse, renderRadio, renderJoinDetails, setView: (id) => { view = id; setHouseTab('detail'); }, setRadio: (id) => { radioView = id; } };
 }

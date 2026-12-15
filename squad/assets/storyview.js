@@ -20,6 +20,7 @@ const VN_PILOTS = {
   join_mungchi: { portraits: ['mungchi'] },
 };
 const VN_ART = {
+  'ux-camp': './assets/ux-r-art/ux-r-camp-night-v01.webp',
   ...Object.fromEntries(Object.values(SCENE_ART).map(key => [key, `./assets/town/story-${key}.webp`])),
   mungchi: JOIN_ART.mungchi.still,
 };
@@ -27,7 +28,7 @@ const VN_ART = {
 // Ordinary C1 story beats share the VN screen; tapes, rewards and C2 retain
 // their dedicated legacy views. The chapter selection is presentation only.
 function defaultVisual(sc, lines, i) {
-  const line = lines[i], who = line.who, background = sc.id==='camp-excerpt'?'campfire':SCENE_ART[sc.id];
+  const line = lines[i], who = line.who, background = sc.id==='camp-excerpt'?'ux-camp':SCENE_ART[sc.id];
   const pilot = VN_PILOTS[sc.id];
   if (pilot) {
     const portrait = pilot.portraits.includes(who);

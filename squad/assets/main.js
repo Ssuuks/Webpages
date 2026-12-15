@@ -1242,6 +1242,13 @@ function renderLevels() {
   // 한 회차는 L1~60(예전에 L61+를 연 저장도 60까지만 보인다 — 받은 별·기록은 그대로 남는다)
   const top = Math.min(cycLevels(levelsCycle), Math.max(30, Math.ceil((P.maxL + 2) / 5) * 5));
   for (let L = 1; L <= top; L++) {
+    if (isWorldStart(L)) {
+      const head = document.createElement('h3');
+      head.className = 'ux-region';
+      head.dataset.uxRegion = String(worldOf(L));
+      head.textContent = `${worldOf(L)+1}장 · ${biomeOf(L).name}`;
+      grid.appendChild(head);
+    }
     const b = document.createElement('button');
     b.className = 'lv';
     const open = L <= P.maxL;
@@ -1680,6 +1687,7 @@ function ownLoadout() {
 
 /* 레벨 카드 글자(지역·태그·새 메커닉) */
 function fillCard(L) {
+  $('scrCard').dataset.uxRegion = String(worldOf(L));
   $('cardEyebrow').textContent = runCycle > 1 || topCycle() > 1 ? `${cycName(runCycle)} · 레벨` : '레벨';
   $('cardL').textContent = L;
   const b = biomeOf(L);
@@ -2295,6 +2303,7 @@ function startEndless(opts = {}) {
   tutorial = false;
   heroPickFromCard = false;
   $('tut').hidden = true;
+  delete $('scrCard').dataset.uxRegion;
   $('cardEyebrow').textContent = '무한모드';
   fogTold = false; mutNote = '';
   $('cardL').textContent = '∞';
@@ -2701,6 +2710,8 @@ function renderPick() {
     const T = cardText(info);
     const b = document.createElement('button');
     b.className = 'pick-card' + (T.relic ? ' relic' : '') + (T.n === 2 ? ' rare' : T.n >= 3 ? ' legend' : '') + (T.curse ? ' curse' : '');
+    // Presentation category only: retain T.icon, effect text, rarity and choice handlers.
+    b.dataset.uxKind = info.k;
     b.dataset.i = i;
     b.style.setProperty('--acc', T.col);
     b.style.animationDelay = `${i * 70}ms`;
