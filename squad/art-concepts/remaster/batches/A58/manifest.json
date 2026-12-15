@@ -781,5 +781,29 @@
     },
     "allRectsWithinAtlas": true
   },
-  "limits": "Atlas size and source mapping verified, raw visual review only. Some red/gray edge fringes visible in atlas (especially trees/stalls); whether visible in gameplay unknown. Active scene-by-scene coverage, 51 logical IDs, fallback composition and performance not fully verified. Do not declare no defect or rebuild all. 7-U3 real-screen selection pending."
+  "limits": "Atlas size and source mapping verified, raw visual review only. Some red/gray edge fringes visible in atlas (especially trees/stalls); whether visible in gameplay unknown. Active scene-by-scene coverage, 51 logical IDs, fallback composition and performance not fully verified. Do not declare no defect or rebuild all. 7-U3 real-screen selection pending.",
+  "vd06": {
+    "version": "VD06-V1-01",
+    "tool": "ImageGen",
+    "selection": "adopted for V1",
+    "runtimeAdoption": true,
+    "source": "squad/art-concepts/town/vd06-v1.png",
+    "references": [
+      "squad/work/village-design/layer-study-04/town.jpg",
+      "squad/work/product-design/ux-references/ux-05-battle-village.webp",
+      "squad/art-concepts/common-emblem/squad-emblem-simple-v01.png"
+    ],
+    "product": "squad/assets/town/vd06.webp",
+    "dimensions": [
+      941,
+      1672
+    ],
+    "layers": [
+      "opaque terrain, buildings, residents, road, wall and skyline",
+      "town-cast.webp alpha sprites, bottom center",
+      "HTML facility hit areas and HUD"
+    ],
+    "anchors": "squad/assets/firstcamp.js",
+    "scope": "First settlement only. A58 legacy atlas review unchanged."
+  }
 }
