@@ -1,9 +1,9 @@
 # 숫자부대 돌격 — UX·Asset Design Standard v1.0
 
-2026-12-16 KST · **사용자 검토안 / 문서 전용**. 모바일 UX 연구를 기존 제품·어셋에 연결하는 공통 표현 계약. 신규 이미지, 기능, 엔진, 저장 구조의 승인이나 제품 적용을 의미하지 않는다.
+2026-12-16 KST · **사용자 승인 · 개발 공통 필수 표준 / 문서 전용**. 모바일 UX 연구를 기존 제품·어셋에 연결하는 공통 표현 계약. 2026-12-16 사용자 결정: 코드 기반 초벌 시안의 방향을 수용하고 본 UX 표준을 확정하여 개발원칙에 반영한다. 신규 이미지, 기능, 엔진, 저장 구조의 승인이나 제품 적용을 의미하지 않는다.
 
 ## 0. 단일 정본과 적용 경계
-- 실행/owner: [UX-R](UX-R-PRODUCT-PLAN.md), [VD/VN/BT](PRODUCT-TRACKS.md). UX-R01의 공통 규칙을 상세화한다. 상충 수치는 본 문서의 제안이 승인되기 전까지 기존 규칙을 유지한다.
+- 실행/owner: [UX-R](UX-R-PRODUCT-PLAN.md), [VD/VN/BT](PRODUCT-TRACKS.md). UX-R01의 공통 규칙을 상세화한다. 공통 UX 배치·표현·터치·검수에 상충하는 이전 규격은 본 승인 표준을 우선한다. 엔진/저장/콘텐츠/트랙 고유 계약은 그대로 유지한다.
 - 구도: [31개 시안·5개 보드](ux-references/README.md) (#416). 시각 방향만 승인. 시안의 가상 기능·수치·장비·캐릭터는 구현 금지.
 - 어셋 기술 메타데이터: [UI manifest](../../assets/ui/manifest.json), [gallery](../../assets/ui/gallery.html), [UX-A 생산/검증](ux-a/README.md) (#430). 기존 ID·renderMode·slice·contentSafeArea·recommendedDisplay·states·status·aliases를 소비한다. 중복 registry/manifest 생성 금지.
 - 제품 승인·binding 정본: [ART-DELIVERY](../../art-concepts/ART-DELIVERY.json). 후보/채택/납품/제품 연결은 별개. 공식 문장 정본, 승인 캐릭터·마을·전투 어셋 우선.
@@ -26,9 +26,9 @@
 | UX-11 | P1 | 불필요한 클릭·모달·복귀 제거. 기존 다음 전투/재도전 경로가 가능할 때 결과에서 한 번 조작 목표. 필수 서사·정산·해금·고위험 확인은 유지. 신규 자동전투/자동 보상 규칙 금지. |
 | UX-12 | P1 | 입력 수신과 처리 결과를 분리하여 표시. 성공·실패·변화량·쿨타임 명확. 저장/복귀/재시도는 기존 권위와 receipt/continuation을 소비. 정산 완료 전 성공 연출 금지. |
 
-연구의 수치 구분: Android 48dp 및 8dp 간격 권고, WCAG 2.2 2.5.8 AA 24 CSS px(예외 포함), 2.5.5 AAA 44 CSS px(예외 포함). 위 48px는 게임 자체의 보수적 제안이며 단위 간 동일 물리 크기를 주장하지 않는다. 엄지 도달 영역은 기기·손에 따라 달라 고정 비율의 절대 규칙이 아니다. 일반 앱의 Z 패턴이나 색상 수 제한을 게임에 강제하지 않는다.
+연구의 수치 구분: Android 48dp 및 8dp 간격 권고, WCAG 2.2 2.5.8 AA 24 CSS px(예외 포함), 2.5.5 AAA 44 CSS px(예외 포함). 위 48px는 승인된 게임 자체의 보수적 기본 기준이며 단위 간 동일 물리 크기를 주장하지 않는다. 엄지 도달 영역은 기기·손에 따라 달라 고정 비율의 절대 규칙이 아니다. 일반 앱의 Z 패턴이나 색상 수 제한을 게임에 강제하지 않는다.
 
-## 2. 공통 Design Token (초기 제안)
+## 2. 공통 Design Token (승인 기본값)
 CSS 논리 px. 기존 공통 스타일을 먼저 조사하여 동일 의미 토큰을 통합하고 중복 변수를 추가하지 않는다.
 | 역할 | 값 |
 |---|---|
@@ -138,4 +138,4 @@ P0 미충족은 HOLD(사전 승인 예외 제외), P1은 해결 또는 명시적
 - [WCAG 2.2 target size minimum](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), [enhanced](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html), [contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
 - [CSS border-image-slice](https://developer.mozilla.org/en-US/docs/Web/CSS/border-image-slice)
 - [NN/g recognition rather than recall](https://www.nngroup.com/articles/recognition-and-recall/)
-기존 문서와 사용자 제공 연구를 통합한 제안. 실제 이미지 전수 육안 검토, 제품의 현재 토큰/사용 매핑/실기/9-slice/게이지 검증은 미실행. 48px 기본(44px 예외), 토큰 수치, 대표 ID 우선순위는 제안이며 사용자 검토와 실제 화면 확인 후 확정한다. 신규 어셋, 런타임, 저장, manifest 승인 상태 변경 없음.
+기존 문서와 사용자 제공 연구를 통합한 승인 표준. 48px 기본(44px 승인 예외), §2 수치 기본값과 §4 어셋 선택 정책을 적용한다. 색상 최종값·폰트 패밀리 및 개별 후보 제품 채택은 실제 화면 대조 후 기존 승인 절차로 확정한다. 코드 기반 초벌 시안 수용은 전체 제품/개별 이미지/9-slice/게이지 검증 통과를 뜻하지 않는다. 실제 이미지 전수 육안 검토, 제품의 현재 토큰/사용 매핑/실기/9-slice/게이지 검증은 후속 작업. 신규 어셋, 런타임, 저장, manifest 승인 상태 변경 없음.
