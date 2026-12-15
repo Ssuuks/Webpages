@@ -5854,6 +5854,246 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "stage.medal.locked",
+      "path": "cards/stage-medal-locked-v01.png",
+      "category": "cards",
+      "usage": "잠긴 판 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-12/sources/stage-medals-v01.png",
+        "version": "v01",
+        "sha256": "0d558ebe4cfeb41227a99bfb84a467a3f824110186dbb9d9c84adc02ea869a18",
+        "crop": [
+          58,
+          35,
+          416,
+          426
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 416,
+      "height": 426,
+      "aspectRatio": 0.9765258215962441,
+      "sha256": "6d5b8adb769a501f32779eae299dbfdbe9a89f7c5b4b14ab75329933d63c61e0",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 57545,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        64,
+        64
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "stage.medal.available",
+      "path": "cards/stage-medal-available-v01.png",
+      "category": "cards",
+      "usage": "진입 가능한 판 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-12/sources/stage-medals-v01.png",
+        "version": "v01",
+        "sha256": "0d558ebe4cfeb41227a99bfb84a467a3f824110186dbb9d9c84adc02ea869a18",
+        "crop": [
+          558,
+          35,
+          416,
+          426
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 416,
+      "height": 426,
+      "aspectRatio": 0.9765258215962441,
+      "sha256": "805971f36e23e4304fee19a5eadd691cacc1944a870c4f07a97f1e95dae8ec89",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 57218,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        64,
+        64
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "stage.medal.cleared",
+      "path": "cards/stage-medal-cleared-v01.png",
+      "category": "cards",
+      "usage": "완료한 판 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-12/sources/stage-medals-v01.png",
+        "version": "v01",
+        "sha256": "0d558ebe4cfeb41227a99bfb84a467a3f824110186dbb9d9c84adc02ea869a18",
+        "crop": [
+          1058,
+          35,
+          415,
+          426
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 415,
+      "height": 426,
+      "aspectRatio": 0.9741784037558685,
+      "sha256": "8d02a13bfeddb482e922eb9190204b71039d81cc9a37f413b1803c1c529c2edf",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 57260,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        64,
+        64
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "stage.medal.star-one",
+      "path": "cards/stage-medal-star-one-v01.png",
+      "category": "cards",
+      "usage": "별 1개 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-12/sources/stage-medals-v01.png",
+        "version": "v01",
+        "sha256": "0d558ebe4cfeb41227a99bfb84a467a3f824110186dbb9d9c84adc02ea869a18",
+        "crop": [
+          58,
+          542,
+          416,
+          423
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 416,
+      "height": 423,
+      "aspectRatio": 0.983451536643026,
+      "sha256": "0fdcddcd75c463b82700da1a35e6bb3002cc7aa13941e836f8c0f1000041bde6",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 57041,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        64,
+        64
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "stage.medal.star-two",
+      "path": "cards/stage-medal-star-two-v01.png",
+      "category": "cards",
+      "usage": "별 2개 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-12/sources/stage-medals-v01.png",
+        "version": "v01",
+        "sha256": "0d558ebe4cfeb41227a99bfb84a467a3f824110186dbb9d9c84adc02ea869a18",
+        "crop": [
+          557,
+          542,
+          418,
+          423
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 418,
+      "height": 423,
+      "aspectRatio": 0.9881796690307328,
+      "sha256": "84a52268dcf8b933a4da019605d96cc90fa1bca412d8d5007bf53b57c5da752e",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 57400,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        64,
+        64
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "stage.medal.star-three",
+      "path": "cards/stage-medal-star-three-v01.png",
+      "category": "cards",
+      "usage": "별 3개 표시",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-12/sources/stage-medals-v01.png",
+        "version": "v01",
+        "sha256": "0d558ebe4cfeb41227a99bfb84a467a3f824110186dbb9d9c84adc02ea869a18",
+        "crop": [
+          1058,
+          543,
+          417,
+          423
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 417,
+      "height": 423,
+      "aspectRatio": 0.9858156028368794,
+      "sha256": "65e93cc091f71ef13bc96d2e4f1921da0bd4fb22bc084459c1e225f2f359db85",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 57305,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        64,
+        64
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ],
   "aliases": {
