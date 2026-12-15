@@ -1,0 +1,700 @@
+{
+  "batch": "UX-R-ART-03",
+  "sources": {
+    "ui": "ui-ornament-user-v01.webp",
+    "management": "management-user-v01.webp",
+    "battle": "battle-user-v01.webp",
+    "extra": "companion-records-generated-v01.png",
+    "icons": "menu-icons-generated-v01.png"
+  },
+  "assets": [
+    {
+      "path": "squad/assets/ux-r-art/painted/menu-camp-v01.webp",
+      "source": "menu-icons-generated-v01.png",
+      "box": [
+        109,
+        109,
+        443,
+        443
+      ],
+      "size": [
+        327,
+        327
+      ],
+      "sha256": "2f1892bb872f7d3f6208cc80c829992574333464ce57c17455ddd04124a721b8",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/menu-map-v01.webp",
+      "source": "menu-icons-generated-v01.png",
+      "box": [
+        601,
+        109,
+        936,
+        443
+      ],
+      "size": [
+        327,
+        327
+      ],
+      "sha256": "e9eda262162b0938e16d1c1c5d462144e1f9e42ef8bfdf1657d46c2a1d5b3c7e",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/menu-mates-v01.webp",
+      "source": "menu-icons-generated-v01.png",
+      "box": [
+        1092,
+        109,
+        1428,
+        443
+      ],
+      "size": [
+        329,
+        327
+      ],
+      "sha256": "ec66aadfcb1a513b0f81683c68f45aa6020dc11bfb6e5cfb5465793d9486f4e8",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/menu-coins-v01.webp",
+      "source": "menu-icons-generated-v01.png",
+      "box": [
+        109,
+        582,
+        443,
+        918
+      ],
+      "size": [
+        327,
+        327
+      ],
+      "sha256": "d467731d664f30d3b64e70e52295b709f1b81a12c98bfc768b9ba4aeef687c3c",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/menu-settings-v01.webp",
+      "source": "menu-icons-generated-v01.png",
+      "box": [
+        601,
+        582,
+        936,
+        918
+      ],
+      "size": [
+        327,
+        327
+      ],
+      "sha256": "bc0e2328de42cb78b6922fac6cc817d22063d3eb3a5c93713ba9eb9a014dafd6",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/menu-records-v01.webp",
+      "source": "menu-icons-generated-v01.png",
+      "box": [
+        1092,
+        582,
+        1428,
+        918
+      ],
+      "size": [
+        329,
+        327
+      ],
+      "sha256": "118fe03cef04730b521d3777cadda5b0b7149d385267a724dc3aad6553e96b10",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/button-navy-v01.webp",
+      "source": "ui-ornament-user-v01.webp",
+      "box": [
+        12,
+        14,
+        378,
+        107
+      ],
+      "size": [
+        354,
+        83
+      ],
+      "sha256": "15d37497e4bd39c965d8da3c5ff834c499714cb8989066f718cc40cf41bacec7",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/button-gold-v01.webp",
+      "source": "ui-ornament-user-v01.webp",
+      "box": [
+        12,
+        108,
+        377,
+        194
+      ],
+      "size": [
+        354,
+        82
+      ],
+      "sha256": "5ddf9dd33b393fa412f7e9eed0bfcf76ba12befd251cea1e2908326ebbc96337",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/button-parchment-v01.webp",
+      "source": "ui-ornament-user-v01.webp",
+      "box": [
+        12,
+        197,
+        376,
+        279
+      ],
+      "size": [
+        346,
+        73
+      ],
+      "sha256": "0a54c58515d2261a6ae58cabde3f981e63f27e8c9668e0c795297057e4c65238",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/button-disabled-v01.webp",
+      "source": "ui-ornament-user-v01.webp",
+      "box": [
+        13,
+        281,
+        375,
+        346
+      ],
+      "size": [
+        345,
+        59
+      ],
+      "sha256": "02eba2202ce3420895a5efb3443411ee449f657e58bde91631f6ca75ab2337a2",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/control-next-v01.webp",
+      "source": "ui-ornament-user-v01.webp",
+      "box": [
+        389,
+        17,
+        495,
+        100
+      ],
+      "size": [
+        93,
+        70
+      ],
+      "sha256": "af6b6ba7325b8fa85d4ff5dfda43b84e7f6872b78a5d10e28052d0198c628e4e",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/control-back-v01.webp",
+      "source": "ui-ornament-user-v01.webp",
+      "box": [
+        389,
+        108,
+        495,
+        189
+      ],
+      "size": [
+        93,
+        69
+      ],
+      "sha256": "7ebc9654eed28e2976f27add45d3980d1e4d9fe9b27e41a33ee74c3e123fa8df",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/control-check-v01.webp",
+      "source": "ui-ornament-user-v01.webp",
+      "box": [
+        390,
+        274,
+        496,
+        344
+      ],
+      "size": [
+        93,
+        66
+      ],
+      "sha256": "9339eb4e6f330efcee832e3ca2d59bac5d86528190574f9e0e3002c820421ea2",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/panel-parchment-v01.webp",
+      "source": "ui-ornament-user-v01.webp",
+      "box": [
+        5,
+        350,
+        600,
+        610
+      ],
+      "size": [
+        574,
+        239
+      ],
+      "sha256": "0abf1ba31d3659387bda866621904ae485c43928d474b54076f316e3a3eda2a3",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/panel-navy-v01.webp",
+      "source": "ui-ornament-user-v01.webp",
+      "box": [
+        603,
+        350,
+        1095,
+        605
+      ],
+      "size": [
+        479,
+        240
+      ],
+      "sha256": "ab88c445c3ae9e50632b3e8ccb6a6a500e29a6c59d38f915e0087dc2693aef00",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/panel-landscape-v01.webp",
+      "source": "ui-ornament-user-v01.webp",
+      "box": [
+        1104,
+        309,
+        1531,
+        569
+      ],
+      "size": [
+        408,
+        245
+      ],
+      "sha256": "c83bb6bc0d5c0fc3278d81bb4d1c8987b88f37d36f297178777c5af63815ed19",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/icon-chat-v01.webp",
+      "source": "ui-ornament-user-v01.webp",
+      "box": [
+        1120,
+        65,
+        1221,
+        161
+      ],
+      "size": [
+        94,
+        91
+      ],
+      "sha256": "8b0fc21e945aa203f82682b160d7087ab8933321d18fd5ac3a82949894ad8536",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/icon-settings-v01.webp",
+      "source": "ui-ornament-user-v01.webp",
+      "box": [
+        1429,
+        64,
+        1529,
+        163
+      ],
+      "size": [
+        92,
+        84
+      ],
+      "sha256": "2ad8ed9069d95f85373396be1c26bdf40a9bb7619e9caeeba31e5ec3ff8f3d81",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/icon-flag-v01.webp",
+      "source": "ui-ornament-user-v01.webp",
+      "box": [
+        1109,
+        683,
+        1190,
+        763
+      ],
+      "size": [
+        76,
+        75
+      ],
+      "sha256": "766ef6275c57dcc3ca654970ae304dd227497bbfb95c7f11478cd0a0ab36edb3",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/icon-book-v01.webp",
+      "source": "ui-ornament-user-v01.webp",
+      "box": [
+        1193,
+        683,
+        1276,
+        765
+      ],
+      "size": [
+        75,
+        75
+      ],
+      "sha256": "a536bee4b8f7416911aaa6d40c080c849478c4669777e3a559e366a3a07a0cc6",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/icon-mates-v01.webp",
+      "source": "ui-ornament-user-v01.webp",
+      "box": [
+        1277,
+        684,
+        1358,
+        765
+      ],
+      "size": [
+        75,
+        75
+      ],
+      "sha256": "5c98e3b085581213dc4806efa79d00b6c88b2f1652f3db9cd13a5caf46794c38",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/badge-guard-v01.webp",
+      "source": "ui-ornament-user-v01.webp",
+      "box": [
+        1215,
+        794,
+        1317,
+        897
+      ],
+      "size": [
+        87,
+        92
+      ],
+      "sha256": "e9f26331a4d04e23ae9683ccc4c695c69d6707f1c9bd858671c320c84aa470e5",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/management-button-navy-v01.webp",
+      "source": "management-user-v01.webp",
+      "box": [
+        1207,
+        511,
+        1532,
+        593
+      ],
+      "size": [
+        310,
+        70
+      ],
+      "sha256": "cbad0eb1614cc5898e571543272078885beda18129a0489712d473eab4b2ecb3",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/management-button-paper-v01.webp",
+      "source": "management-user-v01.webp",
+      "box": [
+        1207,
+        594,
+        1533,
+        671
+      ],
+      "size": [
+        310,
+        69
+      ],
+      "sha256": "4b72ebe466032772fe88c58f7bdff79d81026db9a62c7dd94cc9fcb51ace33a4",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/result-victory-v01.webp",
+      "source": "management-user-v01.webp",
+      "box": [
+        733,
+        550,
+        1209,
+        775
+      ],
+      "size": [
+        471,
+        215
+      ],
+      "sha256": "58abebbacbbaccd8b100a024a26cafe1baa69cc5e147797907f80202c728cee8",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/result-defeat-v01.webp",
+      "source": "management-user-v01.webp",
+      "box": [
+        736,
+        775,
+        1204,
+        1006
+      ],
+      "size": [
+        452,
+        213
+      ],
+      "sha256": "bb0a9cec189eabd3895ec76a6f9012a3614efe2bddf7200a55dd8d8dfb468ab3",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/battle-pause-v01.webp",
+      "source": "battle-user-v01.webp",
+      "box": [
+        1387,
+        15,
+        1526,
+        157
+      ],
+      "size": [
+        139,
+        142
+      ],
+      "sha256": "8de0a7c188f985601f921c316ce6f626d8938dcfef661755cce0db632814b04a",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/battle-card-blue-v01.webp",
+      "source": "battle-user-v01.webp",
+      "box": [
+        253,
+        185,
+        485,
+        476
+      ],
+      "size": [
+        229,
+        290
+      ],
+      "sha256": "d34f2d93dd62ea3494ba439ee3b305f73c92fcc9fa8ee0158974bb5450350c8a",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/battle-card-gold-v01.webp",
+      "source": "battle-user-v01.webp",
+      "box": [
+        493,
+        185,
+        726,
+        480
+      ],
+      "size": [
+        230,
+        294
+      ],
+      "sha256": "e4d9c4fdabaff45a020f5e00343883adc6a754a578d92d34f11ae63b3c15a913",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/battle-card-flag-v01.webp",
+      "source": "battle-user-v01.webp",
+      "box": [
+        734,
+        185,
+        968,
+        480
+      ],
+      "size": [
+        231,
+        294
+      ],
+      "sha256": "701e50fb3e251f4aea66a6d6bb8eeac85e9357c8e2742609b06b31085d28d06b",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/battle-card-green-v01.webp",
+      "source": "battle-user-v01.webp",
+      "box": [
+        972,
+        185,
+        1208,
+        480
+      ],
+      "size": [
+        233,
+        294
+      ],
+      "sha256": "42185d7222c21209f2f625135d17c84e97622ef32037131fc6d1d5237c5ada9e",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/battle-chest-v01.webp",
+      "source": "battle-user-v01.webp",
+      "box": [
+        43,
+        490,
+        192,
+        607
+      ],
+      "size": [
+        145,
+        108
+      ],
+      "sha256": "a511841c2d1dceefd882f94e3767e7ef87bc2a0bf6f9fa55cb7ee6dc049cf248",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/battle-bag-v01.webp",
+      "source": "battle-user-v01.webp",
+      "box": [
+        374,
+        492,
+        482,
+        603
+      ],
+      "size": [
+        104,
+        103
+      ],
+      "sha256": "e472ea70c315dbdba4b214623e80c3b91533ed01937837ec299623760aaf420d",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/battle-star-v01.webp",
+      "source": "battle-user-v01.webp",
+      "box": [
+        866,
+        494,
+        969,
+        595
+      ],
+      "size": [
+        94,
+        93
+      ],
+      "sha256": "8f682b010d9b43c638daa2eff2c3e2013ccdb413d67247dd7cae24d41bbb4c47",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/battle-lock-v01.webp",
+      "source": "battle-user-v01.webp",
+      "box": [
+        1276,
+        492,
+        1374,
+        599
+      ],
+      "size": [
+        94,
+        99
+      ],
+      "sha256": "79c3fef192633d3f54d072480f45a43480822c7dd9b5824739b29791f60bb375",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/extra-portrait-frame-v01.webp",
+      "source": "companion-records-generated-v01.png",
+      "box": [
+        8,
+        6,
+        767,
+        324
+      ],
+      "size": [
+        739,
+        307
+      ],
+      "sha256": "209b5d8d4c6c5873bc67633b6c18f69565e6dfeab1427d45fe56e8ac552a1948",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/extra-growth-frame-v01.webp",
+      "source": "companion-records-generated-v01.png",
+      "box": [
+        812,
+        8,
+        1495,
+        320
+      ],
+      "size": [
+        657,
+        297
+      ],
+      "sha256": "aeda7b029061aff059f7fe8255b1d8e13c0747abae59840669c2e4619e542b9c",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/extra-reward-v01.webp",
+      "source": "companion-records-generated-v01.png",
+      "box": [
+        12,
+        335,
+        762,
+        560
+      ],
+      "size": [
+        729,
+        215
+      ],
+      "sha256": "7f1dba92d8b9af3234ca401b85e606ddbe2232459a8ab09bbfed51be94693c4b",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/extra-record-v01.webp",
+      "source": "companion-records-generated-v01.png",
+      "box": [
+        808,
+        365,
+        1497,
+        551
+      ],
+      "size": [
+        672,
+        173
+      ],
+      "sha256": "aab30d4e5c3cadb1aaa3ed121df673b099263623d17bcce892a02078a17057d0",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/extra-bond-v01.webp",
+      "source": "companion-records-generated-v01.png",
+      "box": [
+        91,
+        572,
+        683,
+        855
+      ],
+      "size": [
+        576,
+        271
+      ],
+      "sha256": "7abc11ce3c968c925b0a031a6b0c179dd5e24be09ec5a06195999ec956d29db1",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/extra-star-v01.webp",
+      "source": "companion-records-generated-v01.png",
+      "box": [
+        936,
+        600,
+        1371,
+        826
+      ],
+      "size": [
+        420,
+        205
+      ],
+      "sha256": "396c2efcc32577dba09d2b05ead2e47a126da1a93143db7f1eed36fae5a2b2bb",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/extra-progress-v01.webp",
+      "source": "companion-records-generated-v01.png",
+      "box": [
+        31,
+        881,
+        745,
+        992
+      ],
+      "size": [
+        698,
+        88
+      ],
+      "sha256": "6289157e0cb5134a80e9689baea0cdb2a97fbbb511d53c446d45e34fe5ac433a",
+      "status": "PRODUCT_BOUND"
+    },
+    {
+      "path": "squad/assets/ux-r-art/painted/extra-button-v01.webp",
+      "source": "companion-records-generated-v01.png",
+      "box": [
+        810,
+        855,
+        1499,
+        1014
+      ],
+      "size": [
+        667,
+        142
+      ],
+      "sha256": "bfc744f748065055e49eafff4fb0054c0bfe9af6ba8b8140160b63af048dcb20",
+      "status": "PRODUCT_BOUND"
+    }
+  ]
+}

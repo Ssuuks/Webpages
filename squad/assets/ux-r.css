@@ -1,0 +1,423 @@
+/* UX-R first pass: product screens only. VD map/facility and VN surfaces keep ownership. */
+:is(#scrTown[data-presettle],#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrResult,#scrPause,#scrCard,#scrPick,#scrNotes,#scrLog,#scrNotice,#scrRaid,#scrRaidRes,#infoPop,#guide){
+  --ink:#0b1527;--panel:#15233c;--panel2:#20324d;--edge:#0a1324;
+  --line:#a9b6cd38;--text:#fff4db;--muted:#c3cde0;--amber:#edcd91;--amber-dark:#a47b43;--amber-ink:#30200f;
+  --display:var(--body);color:var(--text);
+}
+#scrUpg:not(.field-screen){--panel:#15233c;--panel2:#20324d;--edge:#0a1324;--line:#a9b6cd38;--text:#fff4db;--muted:#c3cde0;--amber:#edcd91;--amber-dark:#a47b43;--amber-ink:#30200f}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg):not(.field-screen){
+  background:linear-gradient(180deg,#0b1527de,#0b1527f5 45%),url("./town/ridge.webp") center/cover;
+  padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes):not(.field-screen)>.sheet{
+  background:linear-gradient(155deg,#1c2d49,#111e34 70%);border:1px solid #b49a6977;border-radius:12px;
+  box-shadow:0 1px 0 #e8cb9330 inset,0 12px 32px #060c1b80;
+  scrollbar-width:thin;overscroll-behavior:contain;
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg):not(.field-screen)>.sheet{width:min(100%,460px);max-height:100%;padding:14px}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg,#scrPause,#scrNotice,#scrRaid,#scrRaidRes):not(.field-screen)>.sheet>h2{
+  color:#ffe5b0;font:750 clamp(20px,5.5vw,26px)/1.3 var(--body);border-bottom:1px solid #b49a6966;padding-bottom:8px;flex-wrap:wrap;gap:6px;
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes,#scrTown[data-presettle],#scrCard,#scrPick,#infoPop,#guide):not(.field-screen) .btn{
+  min-height:44px;border:1px solid #aa916775;border-radius:8px;background:linear-gradient(180deg,#293c59,#14243c);color:#fff4db;
+  box-shadow:0 2px 0 #080f1d70;font:700 15px/1.25 var(--body);padding:8px 12px;
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes,#scrTown[data-presettle],#scrCard,#scrPick,#infoPop,#guide):not(.field-screen) .btn.primary{
+  background:linear-gradient(180deg,#ffe6ae,#d3ad6c);border-color:#f9e1ad;color:#30200f;font-size:18px;box-shadow:0 2px 0 #896538;
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes,#scrTown[data-presettle],#scrCard,#scrPick,#infoPop,#guide) .btn:active{transform:translateY(1px)}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes,#scrTown[data-presettle],#scrCard,#scrPick,#infoPop,#guide) .btn:disabled{opacity:.48;cursor:default}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .muted{font-size:13px;line-height:1.55}
+#scrLevels .back{font:700 14px var(--body);color:#edcd91}
+#scrTown[data-presettle]{pointer-events:auto;isolation:isolate;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;justify-content:space-between;
+  background:linear-gradient(180deg,#0b1527e8 0%,#101a30a0 40%,#0b1527f5 100%),url("./town/ridge.webp") center/cover no-repeat;}
+#scrTown[data-presettle] .town-head{order:0;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;padding:max(12px,env(safe-area-inset-top)) 16px 0}
+#scrTown[data-presettle] .town-top{order:1;display:flex;justify-content:center;align-items:center;width:100%;padding:0;background:none;border:0;box-shadow:none;gap:8px}
+#scrTown[data-presettle] .town-leader{display:none}
+#scrTown[data-presettle] .logo-s{font:800 clamp(30px,9vw,50px)/1.1 var(--body);letter-spacing:-.06em;gap:7px;text-shadow:0 3px 8px #060b17}
+#scrTown[data-presettle] .logo-s .l1{color:#fff4db}
+#scrTown[data-presettle] .logo-s .l2{color:#edcd91}
+#scrTown[data-presettle] .town-res{order:0;justify-content:center;align-self:center;gap:6px}
+#scrTown[data-presettle] .town-res>span{background:#111e34d9;border-color:#b49a6970;color:#fff4db}
+#scrTown[data-presettle] .town-next{order:2;display:block;max-width:100%;margin:0;padding:7px 10px;background:#111e34d9;border-color:#b49a6955;color:#c3cde0;font-size:13px;line-height:1.45;text-shadow:none}
+#scrTown[data-presettle]::before{content:"";order:1;flex:1 1 160px;width:min(82%,330px);min-height:90px;margin:8px auto;
+  background:url("../art-concepts/common-emblem/squad-emblem-formal-v01.png") center/contain no-repeat;pointer-events:none;}
+#scrTown[data-presettle]:has(#tLeaderFace[data-id="mungchi"])::before{
+  background:url("../art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png") center top/contain no-repeat;}
+#scrTown[data-presettle]:has(#tLeaderFace[data-id="mungchi"]) .town-identity::before{content:"";display:block;width:80px;height:40px;margin:auto;background:url("../art-concepts/common-emblem/squad-emblem-formal-v01.png") center/contain no-repeat}
+#scrTown[data-presettle] .town-strip{order:2;flex:none;width:min(420px,calc(100% - 24px));background:#111e34ef;border:1px solid #b49a6999;border-radius:12px;box-shadow:0 6px 28px #060b17b0;padding:10px;gap:8px}
+#scrTown[data-presettle] .town-dock{display:flex;align-items:stretch;gap:8px}
+#scrTown[data-presettle] #btnPlay{flex:1;min-width:0;min-height:64px;padding:8px 12px;border-radius:8px;border:1px solid #ffe6ae;background:linear-gradient(#ffe6ae,#d3ad6c);box-shadow:0 2px 0 #896538;color:#30200f}
+#scrTown[data-presettle] #btnPlay b{font:800 24px var(--body)}
+#scrTown[data-presettle] #btnPlay small{font:700 12px var(--body)}
+#scrTown[data-presettle] #btnPlay .hud-art{width:38px;height:38px;filter:none}
+#scrTown[data-presettle] #btnTownMenu{width:68px;min-height:64px;border:1px solid #b49a6977;border-radius:8px;background:linear-gradient(#293c59,#14243c);box-shadow:none;color:#fff4db}
+#scrTown[data-presettle] #townMenu,#scrTown[data-presettle] #resumeCard{background:#15233c;border:1px solid #b49a6977;box-shadow:none;max-height:35dvh;overflow:auto;touch-action:pan-y}
+#scrTown[data-presettle] .town-menu-action{background:#20324d;border-color:#b49a6944;color:#fff4db}
+#scrTown[data-presettle] #storeChip{min-height:44px}
+@media(max-height:620px){#scrTown[data-presettle]::before{min-height:60px;margin:4px auto}#scrTown[data-presettle] .town-head{gap:5px}#scrTown[data-presettle] .town-next{padding:4px 8px}#scrTown[data-presettle] .town-identity::before{max-height:26px}}
+/* R02: existing grid, loadout and settlement contracts */
+#scrLevels #levelGrid{gap:6px}
+#scrLevels .ux-region{grid-column:1/-1;padding:10px 4px 5px;color:#edcd91;font:750 15px var(--body);border-bottom:1px solid #b49a6955}
+#scrLevels .lv{min-height:44px;border:1px solid #a9b6cd50;border-radius:8px;background:linear-gradient(#243953,#182941);box-shadow:none}
+#scrLevels .lv b{font:750 20px var(--body)}
+#scrLevels .lv.cur{border:2px solid #edcd91;box-shadow:0 0 0 2px #edcd9129 inset}
+#scrLevels .lv:disabled{opacity:.47;border-style:dashed}
+#scrLevels .lv .st{font-size:10px;color:#edcd91;letter-spacing:0}
+#scrCard .card{width:min(100%,390px);max-height:100%;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;padding:16px;background:linear-gradient(155deg,#172740eb,#0b1527f5);border:1px solid #b49a6977;border-radius:12px;box-shadow:0 10px 30px #050b19a0}
+#scrCard .card .big{font:800 clamp(50px,16vw,76px)/1 var(--body);color:#ffe5b0;text-shadow:none}
+#scrCard .card .region{color:#edcd91;font-weight:700}
+#scrCard .card-hero{min-height:44px;border:1px solid #b49a6977;background:#20324d;box-shadow:none}
+#scrLoad .ld-opt{min-height:44px;border:1px solid #a9b6cd55;border-radius:8px;background:#20324d}
+#scrLoad .ld-opt.on{border-color:#edcd91;box-shadow:0 0 0 1px #edcd91 inset}
+#scrResult #resTitle{font:800 clamp(32px,10vw,48px)/1.2 var(--body);text-shadow:none}
+#scrResult:not(.lost) #resTitle{color:#ffe5b0}
+#scrResult.lost #resTitle{color:#ff9b9b;text-shadow:none}
+#scrResult #resStars span.on{color:#edcd91;text-shadow:none}
+#scrResult .result-actions{background:#111e34;border-color:#b49a6955}
+#scrResult #resStats .res-reward{background:#edcd9112;border-color:#edcd9166}
+#scrResult .result-scroll{scrollbar-width:thin}
+ /* R03: keep #396 painted portrait rules; do not restyle VD-only facility screens. */
+#scrHero .hero-list{gap:6px}
+#scrHero .hero-pick,#scrHero .deck-slot{border-radius:8px;box-shadow:none}
+#scrHero .hero-pick.sel{outline:2px solid #edcd91;outline-offset:-2px}
+#scrHero .hero-pick.locked{opacity:.58}
+#scrHero .ux-bond-stages{display:grid;gap:6px;margin-top:12px}
+#scrHero .ux-bond-stages h4{color:#edcd91;font:750 14px var(--body)}
+#scrHero .ux-bond-stage{width:100%;justify-content:space-between;text-align:left}
+#scrHero .ux-bond-stage span{font:600 12px var(--body);color:#c3cde0}
+#scrHero .ux-bond-stage:disabled{opacity:.66;border-style:dashed}
+#scrUpg .upg{border:1px solid #b49a6955;border-radius:8px;background:#20324d}
+#scrUpg .buy{border:1px solid #edcd91;border-radius:8px;background:#edcd91;color:#30200f;box-shadow:none;font:700 14px var(--body)}
+#scrUpg .buy:disabled{background:#17243a;color:#c3cde0;border-color:#a9b6cd38}
+ /* R05: no canvas, pointer, grade, skill or boss warning changes. */
+#hud .hud-coins,#hud #btnPause{background:#0b1527d9;border:1px solid #b49a6977;border-radius:7px}
+#hud .hud-lvl{font-variant-numeric:tabular-nums}
+#scrPick .pick-head:not(.relic){border-radius:9px}
+#scrPick .pick-card:not(.relic):not(.curse){border-radius:9px;background:linear-gradient(145deg,#20324d,#15233c)}
+#scrPick .pick-chg{font-size:20px}
+#scrPick .pick-det{font-size:13px}
+#scrPause .sp-list .st-grid{background:#0b1527a0}
+ /* R07: existing options, backup, log, modal. */
+#scrSet .set-row{min-height:52px;gap:8px}
+#scrSet .switch:checked{background:#3d86a8}
+#scrSet .danger .btn{color:#ffb4a6;border-color:#ff8a7955}
+#scrBackup textarea.code{background:#0b1527;border:1px solid #a9b6cd66;color:#fff4db}
+#infoPop .info-card,#guide .guide-card{background:#15233c;border:1px solid #b49a6977;border-radius:10px;box-shadow:0 8px 24px #080f1d99}
+#scrNotice .row{flex-wrap:wrap}
+#scrNotice .row>.btn{flex:1 1 100px;white-space:normal}
+@media(max-width:350px){#scrLevels #levelGrid{gap:4px}#scrLevels .lv b{font-size:18px}#scrHero .hero-list{gap:4px}#scrHero .deck-row{gap:4px}#scrHero .deck-slot small{font-size:10px}}
+
+/* UX-R-ART-01: generated raster decoration; gameplay labels remain real DOM. */
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn.primary:not(.small),
+#scrTown[data-presettle] #btnPlay{
+  background:#d3ad6c url("./ux-r-art/ux-r-buttons-v01.webp") center 50%/100% 300% no-repeat;
+  border-color:transparent;color:#30200f;box-shadow:none;
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn:not(.primary):not(.small):not(.ux-bond-stage):not(.buy):not(:disabled){
+  background:#14243c url("./ux-r-art/ux-r-buttons-v01.webp") center top/100% 300% no-repeat;
+  border-color:transparent;box-shadow:none;
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn.primary:disabled{
+  background:#49505d url("./ux-r-art/ux-r-buttons-v01.webp") center bottom/100% 300% no-repeat;color:#fff4db;
+}
+#scrTown[data-presettle] #btnSet::before,#scrLevels #btnPast::before,#scrLevels #btnRoll::before{
+  content:"";display:inline-block;width:24px;height:24px;vertical-align:middle;flex:none;margin-right:4px;
+  background:url("./ux-r-art/ux-r-menu-icons-v01.webp") 0 0/500% 100% no-repeat;pointer-events:none;
+}
+#scrLevels #btnPast::before{background-position:50% 0}
+#scrLevels #btnRoll::before{background-position:75% 0}
+#scrLevels .ux-region:is([data-ux-region="0"],[data-ux-region="1"],[data-ux-region="2"],[data-ux-region="3"],[data-ux-region="4"],[data-ux-region="5"]){
+  --ux-banner-y:0%;min-height:62px;display:flex;align-items:flex-end;padding:9px;
+  color:#fff4db;text-shadow:0 1px 4px #000,0 1px 8px #000;border:1px solid #b49a6980;border-radius:6px;
+  background-image:linear-gradient(180deg,#0b152710,#0b1527c9),var(--ux-banner-image,url("./ux-r-art/ux-r-regions-p01-p03-v01.webp"));
+  background-position:center,var(--ux-banner-y);background-size:100% 100%,100% 300%;background-repeat:no-repeat;
+}
+#scrLevels .ux-region[data-ux-region="1"]{--ux-banner-y:50%}
+#scrLevels .ux-region[data-ux-region="2"]{--ux-banner-y:100%}
+#scrLevels .ux-region:is([data-ux-region="3"],[data-ux-region="4"],[data-ux-region="5"]){--ux-banner-image:url("./ux-r-art/ux-r-regions-p04-p06-v01.webp")}
+#scrLevels .ux-region[data-ux-region="4"]{--ux-banner-y:50%}
+#scrLevels .ux-region[data-ux-region="5"]{--ux-banner-y:100%}
+#scrResult #resTitle::before{
+  content:"";display:block;width:min(74%,245px);height:clamp(52px,10vh,88px);margin:0 auto 4px;
+  background:url("./ux-r-art/ux-r-results-v01.webp") center top/100% 200% no-repeat;pointer-events:none;
+}
+#scrResult.lost #resTitle::before{background-position:center bottom}
+#hud #btnPause{
+  background:#0b1527d9 url("./ux-r-art/ux-r-pause-v01.webp") center/100% 100% no-repeat;border-color:transparent;
+}
+#hud #btnPause::before{display:none}
+
+/* UX-R management atlas: 9-slice generic frame, divider and navigation.
+   Keep canonical emblems, existing VN records and all controls/labels intact. */
+#scrHero #heroDetail:not(:empty){
+  border:12px solid transparent;
+  border-image:url("./ux-r-art/ux-r-management-frame-v01.webp") 48 stretch;
+  background:linear-gradient(155deg,#20324d65,#101d3280);
+  padding:8px;
+  margin-top:12px;
+}
+#scrHero .ux-bond-stages h4,
+:is(#scrHero,#scrSet,#scrNotes,#scrLog,#scrUpg):not(.field-screen)>.sheet>h2{
+  border-bottom:0;
+  background:url("./ux-r-art/ux-r-section-divider-v01.webp") center bottom/min(100%,250px) 16px no-repeat;
+  padding-bottom:17px;
+}
+:is(#scrLevels .back,#heroBack,#upgBack,#setBack,#resMenu,#cardGo)::before{
+  content:"";display:inline-block;flex:none;width:22px;height:22px;margin-right:5px;vertical-align:middle;
+  background:url("./ux-r-art/ux-r-management-nav-v01.webp") 0 0/400% 100% no-repeat;pointer-events:none;
+}
+#cardGo::before{background-position:33.3333% 0}
+#resMenu::before{background-position:66.6667% 0}
+#scrSet>.sheet>h2::before{
+  content:"";display:inline-block;flex:none;width:27px;height:27px;margin-right:5px;vertical-align:middle;
+  background:url("./ux-r-art/ux-r-management-nav-v01.webp") 100% 0/400% 100% no-repeat;pointer-events:none;
+}
+@media(max-width:350px){#scrHero #heroDetail:not(:empty){border-width:9px;padding:5px}}
+
+/* UX-R-LAYOUT-02 — actual product composition, no changes to progression. */
+#scrTown[data-presettle]{
+  display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(100px,1fr) auto;
+  align-items:stretch;justify-items:center;gap:0;
+  background:linear-gradient(180deg,#0b1527cc 0%,#0b152730 38%,#0b15276e 66%,#0b1527fa 100%),url("./town/ridge.webp") center/cover no-repeat;
+}
+#scrTown[data-presettle] .town-head{grid-row:1;grid-column:1;min-width:0;gap:8px;align-self:start;padding: max(10px,env(safe-area-inset-top)) 12px 0}
+#scrTown[data-presettle] .town-res{background:transparent;padding:0;max-width:100%;flex-wrap:wrap;justify-content:center}
+#scrTown[data-presettle] .town-res>span{padding:5px 10px;border:1px solid #b49a6960;border-radius:6px;font-variant-numeric:tabular-nums}
+#scrTown[data-presettle] .town-next{margin-top:0;max-width:100%;font-size:12px;border-radius:6px}
+#scrTown[data-presettle]::before{
+  grid-row:2;grid-column:1;order:unset;align-self:stretch;justify-self:stretch;
+  width:100%;height:auto;min-height:100px;margin:0;z-index:0;
+  background-size:auto 91%;background-position:center;
+  filter:drop-shadow(0 8px 18px #03081380);
+}
+#scrTown[data-presettle]:has(#tLeaderFace[data-id="mungchi"])::before{
+  background-size:contain;background-position:center bottom;
+}
+#scrTown[data-presettle] .town-strip{
+  grid-row:3;grid-column:1;align-self:end;width:min(460px,calc(100% - 20px));
+  margin:0 auto max(10px,env(safe-area-inset-bottom));padding:9px;
+}
+#scrTown[data-presettle] .town-dock{align-items:stretch;gap:8px}
+#scrTown[data-presettle] .town-shortcuts{padding:0;border:0;background:none;box-shadow:none;flex:0 0 auto}
+#scrTown[data-presettle] #btnPlay{min-height:70px;display:flex;align-items:center;justify-content:center;gap:10px}
+#scrTown[data-presettle] #btnTownMenu{min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#scrTown[data-presettle] .logo-s .l2{transform:none}
+#scrTown[data-presettle] #townMenu:not([hidden]){display:grid;gap:6px;max-height:30dvh;overflow-y:auto}
+#scrTown[data-presettle] #townMenu .town-menu-action{min-height:44px;width:100%;text-align:left}
+@media(max-height:620px){
+  #scrTown[data-presettle]{grid-template-rows:auto minmax(72px,1fr) auto}
+  #scrTown[data-presettle]::before{min-height:72px}
+  #scrTown[data-presettle] .town-head{gap:4px}
+  #scrTown[data-presettle] #btnPlay,#scrTown[data-presettle] #btnTownMenu{min-height:58px}
+}
+/* Level selection: one scrolling surface, prominent region banners, useful states. */
+#scrLevels>.sheet,#scrHero>.sheet,#scrLoad>.sheet{height:100%;min-height:0;overscroll-behavior:contain}
+#scrLevels>.sheet>h2,#scrHero>.sheet>h2,#scrLoad>.sheet>h2{
+  position:sticky;top:-14px;z-index:3;margin-top:0;
+  background-color:#182840;padding-top:9px;
+}
+#scrLevels .story-row{gap:7px;margin:0 0 9px}
+#scrLevels .story-row>.btn{flex:1;min-height:44px;font-size:13px;padding:5px}
+#scrLevels #levelGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#scrLevels .ux-region{margin:12px 0 3px;min-height:clamp(62px,11vh,86px);font-size:16px}
+#scrLevels .lv{aspect-ratio:auto;min-height:58px;padding:4px 1px;color:#fff4db}
+#scrLevels .lv.cur{background:linear-gradient(160deg,#50617b,#22354f);color:#ffe5b0}
+#scrLevels .lv:disabled{opacity:.55;color:#bcc7d9}
+#scrLevels .lv:disabled .st{color:#b3a17d}
+/* Campaign card: image and real heading are layered, not baked into the art. */
+#scrCard .card{gap:8px;align-content:start;padding:12px;max-height:100%;width:min(100%,440px)}
+#scrCard .ux-card-banner{
+  --ux-banner-image:url("./ux-r-art/ux-r-regions-p01-p03-v01.webp");--ux-banner-y:0%;
+  display:grid;justify-items:center;align-content:center;gap:3px;width:100%;min-height:clamp(112px,23vh,180px);
+  padding:9px;border:1px solid #b49a697d;border-radius:8px;
+  background-image:linear-gradient(180deg,#0b152738,#0b1527d1),var(--ux-banner-image);
+  background-size:100% 100%,100% 300%;background-position:center,var(--ux-banner-y);background-repeat:no-repeat;
+}
+#scrCard[data-ux-region="1"] .ux-card-banner,#scrCard[data-ux-region="4"] .ux-card-banner{--ux-banner-y:50%}
+#scrCard[data-ux-region="2"] .ux-card-banner,#scrCard[data-ux-region="5"] .ux-card-banner{--ux-banner-y:100%}
+#scrCard:is([data-ux-region="3"],[data-ux-region="4"],[data-ux-region="5"]) .ux-card-banner{--ux-banner-image:url("./ux-r-art/ux-r-regions-p04-p06-v01.webp")}
+#scrCard .ux-card-banner .eyebrow{font:700 13px/1.25 var(--body);color:#fff4db}
+#scrCard .ux-card-banner .big{font-size:clamp(44px,14vw,68px);text-shadow:0 2px 8px #030813}
+#scrCard .ux-card-banner .region{font:700 15px/1.3 var(--body);color:#fff4db;text-shadow:0 1px 5px #000}
+#scrCard :is(.card-story,.new,.boss-line,.goal,.unit-tip){font-family:var(--body);line-height:1.5;overflow-wrap:anywhere}
+#scrCard .card-hero,#scrCard .card-go{width:100%;min-height:48px;max-width:none}
+#scrCard .card-go{margin-top:2px;background:#d3ad6c url("./ux-r-art/ux-r-buttons-v01.webp") center 50%/100% 300% no-repeat;border-color:transparent;color:#30200f}
+#scrCard .card-go.off{visibility:hidden;pointer-events:none}
+@media(max-height:620px){#scrCard .card{gap:5px;padding:9px}#scrCard .ux-card-banner{min-height:96px}}
+/* Companion roster stays available while detail gets the majority of space. */
+#scrHero #heroList{
+  display:flex;align-items:stretch;overflow-x:auto;overscroll-behavior-x:contain;
+  touch-action:pan-x pan-y;scroll-snap-type:x proximity;scrollbar-width:thin;
+  gap:7px;padding:4px 2px 8px;margin-top:10px;
+}
+#scrHero #heroList .hero-pick{flex:0 0 clamp(86px,26%,112px);min-width:0;min-height:100px;scroll-snap-align:start;padding:5px 3px;align-content:start}
+#scrHero #heroList .hero-pick .mate-shout{display:none}
+#scrHero #heroList .hero-pick small{font-size:11px;overflow-wrap:anywhere}
+#scrHero #heroList .hero-pick>span{font:700 13px/1.25 var(--body)}
+#scrHero #heroDeck{gap:5px;margin-bottom:5px}
+#scrHero #heroDeck .deck-slot{min-width:0;padding:4px 2px;overflow-wrap:anywhere}
+#scrHero #heroDetail:not(:empty){margin-top:6px;padding:9px}
+#scrHero #heroDetail .hero-top{grid-template-columns:minmax(88px,38%) minmax(0,1fr);gap:10px;align-items:center}
+#scrHero #heroDetail .portrait{width:100%;height:clamp(104px,19vh,160px);border:1px solid #b49a6970;border-radius:8px;background:radial-gradient(ellipse at 50% 25%,#546b83,#14243c 78%)}
+#scrHero #heroDetail .portrait img{max-width:100%;max-height:100%;object-fit:contain}
+#scrHero #heroDetail .hero-name{font:800 clamp(20px,6vw,27px)/1.2 var(--body);color:#ffe5b0;overflow-wrap:anywhere}
+#scrHero #heroDetail .hero-role{font-size:13px}
+#scrHero #heroDetail .hero-line{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+#scrHero #heroDetail .stack>.btn{white-space:normal;min-height:46px}
+#scrHero #heroDetail .mate-details{margin-top:12px;padding:9px;border:1px solid #b49a6966;border-radius:6px}
+#scrHero #heroDetail .mate-details summary{min-height:36px;cursor:pointer;color:#ffe5b0}
+#scrHero #heroBack{min-height:44px}
+@media(max-width:350px){#scrLevels #levelGrid{gap:4px}#scrHero #heroDetail .hero-top{gap:6px}}
+/* Results keep the next-action area visible while detailed statistics scroll. */
+#scrResult>.sheet{width:min(100%,440px);max-height:calc(100dvh - 24px)}
+#scrResult #resScroll{padding:12px 14px 8px;min-height:0}
+#scrResult .result-actions{padding:10px;gap:8px;border-top:1px solid #b49a6970}
+#scrResult .result-actions .row>.btn{min-width:0;flex:1}
+#scrResult #resPrimary{min-height:52px}
+
+/* UX-R-LAYOUT-03: H01 / H02-H06 / R01-R06 / B02-B04.
+   Actual generated background and extracted atlas parts, data and controls remain DOM.
+   Pre-settlement selector deliberately excludes the VD map and all facility surfaces. */
+#scrTown[data-presettle]{
+  background:linear-gradient(180deg,#0b15274d 0%,transparent 37%,#0b152736 65%,#0b1527ed 100%),url("./ux-r-art/ux-r-lobby-v01.webp") center/cover no-repeat;
+  grid-template-rows:auto minmax(100px,1fr) auto;
+  padding:0;
+}
+#scrTown[data-presettle] .town-head{width:min(100%,460px);position:relative;z-index:2}
+#scrTown[data-presettle] .town-top{display:block}
+#scrTown[data-presettle] .town-identity{display:grid;justify-items:center;gap:3px}
+#scrTown[data-presettle] .logo-s{font:900 clamp(25px,7vw,36px)/1.13 Georgia,"Batang",serif;letter-spacing:-.045em;text-shadow:0 2px 2px #09101d,0 0 12px #111d34}
+#scrTown[data-presettle] .town-chips{justify-content:center}
+#scrTown[data-presettle] .town-res>span{background:#0c192bdc}
+#scrTown[data-presettle]::before{background-size:auto 75%;filter:drop-shadow(0 4px 16px #121e3b60)}
+#scrTown[data-presettle]:has(#tLeaderFace[data-id="mungchi"])::before{background-size:auto 107%;background-position:center 4%;margin:0;min-height:120px}
+#scrTown[data-presettle] .town-strip{position:relative;z-index:2;background:none;border:0;box-shadow:none;padding:6px 10px 0;max-width:460px}
+#scrTown[data-presettle] .town-dock{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;justify-items:center}
+#scrTown[data-presettle] #btnPlay{
+  width:min(100%,300px);min-height:68px;max-height:none;border:0;border-radius:0;background:transparent url("./ux-r-art/ux-r-buttons-v01.webp") center top/100% 300% no-repeat;box-shadow:none;color:#ffedbf;gap:0;
+  text-shadow:0 1px 3px #080f1d;padding:7px 36px;filter:drop-shadow(0 3px 5px #0009)
+}
+#scrTown[data-presettle] #btnPlay .hud-art{display:none}
+#scrTown[data-presettle] #btnPlay b{font:850 clamp(24px,7vw,31px)/1.12 Georgia,"Batang",serif;color:#ffe9b0}
+#scrTown[data-presettle] #btnPlay small{font:650 12px/1.15 var(--body);color:#fff4db}
+#scrTown[data-presettle] .town-shortcuts{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;width:100%}
+#scrTown[data-presettle] .town-shortcut{flex:1 1 76px;max-width:135px;min-height:48px;padding:5px 9px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:5px;border:0;border-radius:0;background:transparent url("./ux-r-art/ux-r-compact-buttons-v01.webp") center top/100% 300% no-repeat;color:#fff4db;box-shadow:none;font:700 13px/1.2 var(--body)}
+#scrTown[data-presettle] #btnTownMenu{min-height:48px;width:auto;flex-direction:row}
+#scrTown[data-presettle] #btnTownMenu .hud-art,#scrTown[data-presettle] #btnTownMates .hud-art{
+  width:23px;height:23px;background:url("./ux-r-art/ux-r-menu-icons-v01.webp") 0 0/500% 100% no-repeat;filter:none
+}
+#scrTown[data-presettle] #btnTownMates .hud-art{background-position:75% 0}
+#scrTown[data-presettle] #townMenu:not([hidden]){background:#101d30f5;border:10px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 stretch;padding:5px}
+#scrTown[data-presettle] #townMenu .town-menu-action{min-height:46px;background:#172b44;border:1px solid #b49a6950;border-radius:4px}
+@media(max-height:620px){
+ #scrTown[data-presettle]{grid-template-rows:auto minmax(80px,1fr) auto}
+ #scrTown[data-presettle]:has(#tLeaderFace[data-id="mungchi"])::before{min-height:80px;background-size:auto 98%}
+ #scrTown[data-presettle] #btnPlay{min-height:58px}
+ #scrTown[data-presettle] .town-head{gap:4px}
+}
+/* H02-H06 retain their real lists and deck; use the same painted key visual in the backdrop. */
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog):not(.field-screen){
+ background:linear-gradient(180deg,#0b15274d,#0b1527cf 60%,#0b1527f3),url("./ux-r-art/ux-r-lobby-v01.webp") center/cover no-repeat
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog):not(.field-screen)>.sheet{
+ background:linear-gradient(180deg,#172842c2,#101e34f2 40%,#101d32f9);border-color:#c7ac7d70
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn:not(.small):not(.ux-bond-stage):not(.buy),
+#scrCard .card-go {
+ background:transparent url("./ux-r-art/ux-r-compact-buttons-v01.webp") center top/100% 300% no-repeat;border:0;border-radius:0;box-shadow:none;color:#fff4db;padding-inline:13px
+}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn.primary:not(.small),
+#scrCard .card-go{background-position:center 50%;color:#30200f}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn.primary:disabled{background-position:center bottom;color:#fff4db}
+#scrHero #heroDetail .portrait{height:clamp(132px,25dvh,220px);background:radial-gradient(ellipse at 50% 22%,#7188a730,#14243c50 78%),url("./ux-r-art/ux-r-lobby-v01.webp") center 45%/cover}
+#scrHero #heroDetail .hero-top{grid-template-columns:minmax(88px,43%) minmax(0,1fr)}
+#scrHero .ux-bond-stage{border:9px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch;background:none;padding:4px 6px;min-height:50px;box-shadow:none}
+#scrHero .ux-bond-stage:disabled{border-style:solid}
+#scrSet .set-row{border-bottom:1px solid #b49a6936;padding:7px 3px}
+#scrSet #setList{margin:0 0 10px}
+#scrNotice>.sheet{
+ background:#101d32;border:12px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch;box-shadow:0 14px 40px #0009;padding:12px 10px
+}
+#scrNotice>.sheet>h2{font:800 22px/1.3 var(--body);text-shadow:none}
+#scrNotice .row>.btn{min-height:46px;font:700 15px/1.25 var(--body)}
+/* R03-R06: keep existing VN-specific rendering, replay handlers and record data. */
+:is(#scrPast,#scrRoll) .sheet:before{
+ background:linear-gradient(180deg,#0b152740,#0e1a2e),url("./ux-r-art/ux-r-lobby-v01.webp") center 40%/cover;opacity:.78
+}
+#scrPast .past-row,#scrRoll .roll-card{
+ border:10px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch;
+ background:none;min-height:54px;padding:6px 12px
+}
+#scrPast .past-row{padding-right:26px}
+#scrRoll #rollGraves{padding:8px 10px;border:10px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch}
+#scrEnding #endStats>div{border:8px solid transparent;border-image:url("./ux-r-art/ux-r-tactical-panel-v01.webp") 28 fill stretch;background:none;padding:6px 7px}
+#scrEnding .ending{background:linear-gradient(180deg,#101c3460,#101b30ee 53%,#0a1425),url("./ux-r-art/ux-r-lobby-v01.webp") center/cover no-repeat}
+/* B02 / B04: actual generated tactical plate, existing rarity and choice rules preserved. */
+#scrPick:not(.relic) .pick-head{border:10px solid transparent;border-image:url("./ux-r-art/ux-r-tactical-panel-v01.webp") 28 fill stretch;background:none;padding:6px 9px;box-shadow:none;border-radius:0}
+#scrPick:not(.relic) .pick-head b{font:850 clamp(18px,5vw,24px)/1.25 var(--body);text-shadow:0 1px 4px #050b17;color:#ffe3a6}
+#scrPick .pick-card .pick-chg{font-family:var(--body);font-weight:750}
+#scrResult #resStats .res-reward{border:8px solid transparent;border-image:url("./ux-r-art/ux-r-tactical-panel-v01.webp") 28 fill stretch;background:none;padding:6px}
+#scrResult:not(.lost)>.sheet{background:linear-gradient(180deg,#0b152755,#0b1527ee 37%,#101e34),url("./ux-r-art/ux-r-lobby-v01.webp") center/cover}
+
+/* Explicit H01 image layers: no pseudo-element-sized character or town canvas behind it. */
+.ux-lobby-scene{display:none}
+#scrTown[data-presettle]{isolation:isolate;background:#101c32}
+#scrTown[data-presettle]::before{content:none}
+#scrTown[data-presettle] .ux-lobby-scene{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#scrTown[data-presettle] .ux-lobby-backdrop{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;display:block}
+#scrTown[data-presettle] .ux-lobby-portrait{
+ display:none;position:absolute;z-index:1;left:0;top:18%;width:100%;height:73%;max-width:none;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 16px #14233b66)
+}
+#scrTown[data-presettle]:has(#tLeaderFace[data-id="mungchi"]) .ux-lobby-portrait{display:block}
+#scrTown[data-presettle] .ux-lobby-scene::after{
+ content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,#0b152799,transparent 28%,transparent 66%,#0b1527d9 100%);pointer-events:none
+}
+#scrTown[data-presettle] .town-head,#scrTown[data-presettle] .town-strip{z-index:2}
+#scrTown[data-presettle] .town-next{max-width:min(100%,400px);font:600 12px/1.45 system-ui,"Noto Sans KR","Malgun Gothic",sans-serif;background:#101c32d9}
+#scrTown[data-presettle] #btnTownMenu{
+ border:0;border-radius:0;background:transparent url("./ux-r-art/ux-r-compact-buttons-v01.webp") center top/100% 300% no-repeat;
+ box-shadow:none;min-height:48px;width:auto;min-width:112px;padding:6px 14px;font:700 14px/1.2 system-ui,"Noto Sans KR","Malgun Gothic",sans-serif
+}
+:is(#scrTown[data-presettle],#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrResult,#scrNotice,#scrPause,#scrCard,#scrPick,#scrNotes,#scrLog){
+ --body:system-ui,"Noto Sans KR","Malgun Gothic",sans-serif
+}
+@media(max-height:620px){#scrTown[data-presettle] .ux-lobby-portrait{top:23%;height:65%}}
+/* B02: extracted category artwork behind the actual per-option game icon. */
+#scrPick #pickList .pick-card:is([data-ux-kind="men"],[data-ux-kind="gun"],[data-ux-kind="gunlv"],[data-ux-kind="fx"]){
+ grid-template-columns:64px minmax(0,1fr);gap:9px
+}
+#scrPick #pickList .pick-card:is([data-ux-kind="men"],[data-ux-kind="gun"],[data-ux-kind="gunlv"],[data-ux-kind="fx"]) .pick-ic{
+ width:64px;height:72px;position:relative;overflow:hidden;border-radius:5px;
+ background-image:linear-gradient(0deg,#0b1527aa,transparent 65%),url("./ux-r-art/ux-r-tactical-category-v01.webp");
+ background-repeat:no-repeat;background-size:100% 100%,100% 300%;background-position:center,center var(--ux-cat-y,0%);
+ place-items:end center;padding-bottom:4px
+}
+#scrPick #pickList .pick-card:is([data-ux-kind="gun"],[data-ux-kind="gunlv"]){--ux-cat-y:50%}
+#scrPick #pickList .pick-card[data-ux-kind="fx"]{--ux-cat-y:100%}
+#scrPick #pickList .pick-card[data-ux-kind] .pick-ic canvas{filter:drop-shadow(0 1px 2px #000)}
+@media(max-width:350px){
+ #scrPick #pickList .pick-card:is([data-ux-kind="men"],[data-ux-kind="gun"],[data-ux-kind="gunlv"],[data-ux-kind="fx"]){grid-template-columns:52px minmax(0,1fr);gap:7px}
+ #scrPick #pickList .pick-card:is([data-ux-kind="men"],[data-ux-kind="gun"],[data-ux-kind="gunlv"],[data-ux-kind="fx"]) .pick-ic{width:52px;height:60px}
+}
+
+/* First-pass lobby controls: keep the painted scene visible and the actions legible. */
+#scrTown[data-presettle] #btnPlay {
+  width:min(100%,300px); min-height:58px; padding:6px 16px; gap:3px;
+  background:linear-gradient(180deg,#ffe4a8,#e8b964); color:#2c2114;
+  border:1px solid #fff0c0; border-radius:6px; box-shadow:0 2px 0 #896538,0 4px 12px #07132355;
+  filter:none; text-shadow:none;
+}
+#scrTown[data-presettle] #btnPlay b {
+  font:800 clamp(21px,6vw,26px)/1.15 var(--body); color:#2c2114;
+}
+#scrTown[data-presettle] #btnPlay small { color:#493219; font:700 12px/1.2 var(--body) }
+#scrTown[data-presettle] #btnTownMenu {
+  background:#172940ed; border:1px solid #c7ac7d88; border-radius:6px;
+  min-height:44px; min-width:100px; box-shadow:0 2px 8px #07132344;
+}
+#scrTown[data-presettle] #townMenu:not([hidden]) {
+  background:#14243cf5; border:1px solid #b49a6988; border-image:none;
+  border-radius:8px; padding:10px; box-shadow:0 8px 24px #07132366;
+}

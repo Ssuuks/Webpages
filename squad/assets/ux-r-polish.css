@@ -1,0 +1,116 @@
+/* Local Korean UI faces. The same family is used for headings, controls and text. */
+@font-face {
+  font-family: "Squad UI";
+  src: url("./fonts/squad-ui-regular.woff") format("woff");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "Squad UI";
+  src: url("./fonts/squad-ui-bold.woff") format("woff");
+  font-style: normal; font-weight: 700; font-display: swap;
+}
+:is(#scrTown[data-presettle],#scrLevels,#scrHero,#scrUpg,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard,#scrPick,#scrResult,#scrPause,#scrNotice,#scrPast,#scrRoll,#scrEnding,#scrStory,#scrJoin,.vn) {
+  --body: "Squad UI", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --display: var(--body);
+  font-family: var(--body);
+}
+:is(#scrTown[data-presettle],#scrLevels,#scrHero,#scrUpg,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard,#scrPick,#scrResult,#scrPause,#scrNotice,#scrPast,#scrRoll,#scrEnding,#scrStory,#scrJoin,.vn) :is(h1,h2,h3,h4,button,.logo-s,.hero-name,.band-title,.story-body b,.vn-who,#endTitle) {
+  font-family: var(--body);
+}
+:is(#scrLevels,#scrHero,#scrUpg,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrPast,#scrRoll) .sheet > h2 {
+  font-size: 24px; font-weight: 700; line-height: 1.3; letter-spacing: -.035em;
+}
+:is(#scrLevels,#scrHero,#scrUpg,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard,#scrPick,#scrResult,#scrPause,#scrNotice,#scrPast,#scrRoll) :is(h3,h4) {
+  font-size: 17px; font-weight: 700; line-height: 1.4; letter-spacing: -.02em;
+}
+:is(#scrLevels,#scrHero,#scrUpg,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard,#scrPick,#scrResult,#scrPause,#scrNotice,#scrPast,#scrRoll) :is(.btn,.back,.ux-hero-tabs button,.hero-pick,.deck-slot) {
+  font-size: 15px; font-weight: 700; line-height: 1.3;
+}
+:is(#scrHero,#scrUpg,#scrSet,#scrLevels,#scrCard,#scrResult,#scrPast,#scrRoll,#scrLog) :is(small,.muted,.notes-meta,.hero-line,.mate-dia,.boss-line) {
+  font-size: 13px; line-height: 1.45;
+}
+#scrHero .hero-pick :is(span,small),#scrHero .deck-slot small { font-size: 12px; line-height: 1.35; }
+#scrTown[data-presettle] .logo-s { font-size: clamp(28px,7.5vw,36px); font-weight: 700; letter-spacing: -.04em; }
+#scrTown[data-presettle] #btnPlay b { font-size: 26px; font-weight: 700; }
+#scrTown[data-presettle] #btnPlay small { font-size: 13px; font-weight: 400; }
+#scrTown[data-presettle] .town-next { font-size: 13px; font-weight: 400; }
+#scrResult #resTitle,#scrEnding #endTitle { font-family: var(--body); font-weight: 700; }
+.vn .vn-who { font-family: var(--body); font-weight: 700; font-size: 18px; }
+.vn .vn-text { font-family: var(--body); font-size: 16px; }
+#hud,.coinchip { font-variant-numeric: tabular-nums; }
+:is(#scrTown[data-presettle],#scrLevels,#scrHero,#scrUpg,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard,#scrPick,#scrResult,#scrPause,#scrNotice,#scrPast,#scrRoll,#scrEnding,#scrStory,#scrJoin) .coinchip::before,
+#hud .coinchip::before {
+  content: ""; display: inline-block; width: 19px; height: 19px; flex: none;
+  border-radius: 0; box-shadow: none;
+  background: url("./ux-r-art/icons/coin.svg") center / contain no-repeat;
+}
+
+#scrTown[data-presettle] .hud-art.hud-sortie,
+:is(#scrLevels,#scrHero,#scrUpg,#scrSet,#scrCard,#scrResult,#scrNotice) .hud-art.hud-sortie {
+  background: url("./ux-r-art/icons/sortie.svg") center / contain no-repeat; filter: none;
+}
+
+#scrTown[data-presettle] .hud-art.hud-map,
+:is(#scrLevels,#scrHero,#scrUpg,#scrSet,#scrCard,#scrResult,#scrNotice) .hud-art.hud-map {
+  background: url("./ux-r-art/icons/map.svg") center / contain no-repeat; filter: none;
+}
+
+#scrTown[data-presettle] .hud-art.hud-mates,
+:is(#scrLevels,#scrHero,#scrUpg,#scrSet,#scrCard,#scrResult,#scrNotice) .hud-art.hud-mates {
+  background: url("./ux-r-art/icons/mates.svg") center / contain no-repeat; filter: none;
+}
+
+#scrTown[data-presettle] .hud-art.hud-guard,
+:is(#scrLevels,#scrHero,#scrUpg,#scrSet,#scrCard,#scrResult,#scrNotice) .hud-art.hud-guard {
+  background: url("./ux-r-art/icons/guard.svg") center / contain no-repeat; filter: none;
+}
+
+#scrTown[data-presettle] .hud-art.hud-coins,
+:is(#scrLevels,#scrHero,#scrUpg,#scrSet,#scrCard,#scrResult,#scrNotice) .hud-art.hud-coins {
+  background: url("./ux-r-art/icons/coin.svg") center / contain no-repeat; filter: none;
+}
+
+#scrTown[data-presettle] .hud-art.hud-parts,
+:is(#scrLevels,#scrHero,#scrUpg,#scrSet,#scrCard,#scrResult,#scrNotice) .hud-art.hud-parts {
+  background: url("./ux-r-art/icons/parts.svg") center / contain no-repeat; filter: none;
+}
+
+#scrTown[data-presettle] .hud-art.hud-stars,
+:is(#scrLevels,#scrHero,#scrUpg,#scrSet,#scrCard,#scrResult,#scrNotice) .hud-art.hud-stars {
+  background: url("./ux-r-art/icons/star.svg") center / contain no-repeat; filter: none;
+}
+
+#scrTown[data-presettle] .hud-art.hud-menu,
+:is(#scrLevels,#scrHero,#scrUpg,#scrSet,#scrCard,#scrResult,#scrNotice) .hud-art.hud-menu {
+  background: url("./ux-r-art/icons/menu.svg") center / contain no-repeat; filter: none;
+}
+
+#scrTown[data-presettle] #btnSet::before { background: url("./ux-r-art/icons/settings.svg") center / contain no-repeat; width: 22px; height: 22px; }
+
+#scrLevels #btnPast::before { background: url("./ux-r-art/icons/history.svg") center / contain no-repeat; width: 22px; height: 22px; }
+
+#scrLevels #btnRoll::before { background: url("./ux-r-art/icons/roster.svg") center / contain no-repeat; width: 22px; height: 22px; }
+
+#scrHero [data-hero-tab="detail"]::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 4px; vertical-align: middle; background: url("./ux-r-art/icons/roster.svg") center / contain no-repeat; }
+
+#scrHero [data-hero-tab="deck"]::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 4px; vertical-align: middle; background: url("./ux-r-art/icons/guard.svg") center / contain no-repeat; }
+
+#scrHero [data-hero-tab="bond"]::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 4px; vertical-align: middle; background: url("./ux-r-art/icons/star.svg") center / contain no-repeat; }
+
+#scrTown[data-presettle] #btnTownMenu .hud-art { width: 22px; height: 22px; }
+#scrTown[data-presettle] #btnTownCamp > i { display: inline-block; width: 22px; height: 22px; font-size: 0; background: url("./ux-r-art/icons/camp.svg") center / contain no-repeat; }
+#hud #btnPause { background: #14243c url("./ux-r-art/icons/pause.svg") center / 28px 28px no-repeat; }
+@media (max-width: 350px) {
+  #scrHero .ux-hero-tabs button { font-size: 13px; }
+  #scrHero [data-hero-tab]::before { width: 15px; height: 15px; margin-right: 2px; }
+}
+/* Shared town controls keep the same icons after settlement as well. */
+#scrTown .town-shortcuts .hud-art.hud-menu { background: url("./ux-r-art/icons/menu.svg") center / contain no-repeat; filter: none; }
+#scrTown .town-shortcuts .hud-art.hud-mates { background: url("./ux-r-art/icons/mates.svg") center / contain no-repeat; filter: none; }
+#scrTown .town-shortcuts .hud-art.hud-guard { background: url("./ux-r-art/icons/guard.svg") center / contain no-repeat; filter: none; }
+#scrTown .town-shortcuts .hud-art.hud-map { background: url("./ux-r-art/icons/map.svg") center / contain no-repeat; filter: none; }
+#scrTown .town-res .hud-art.hud-coins { background: url("./ux-r-art/icons/coin.svg") center / contain no-repeat; }
+#scrTown .town-res .hud-art.hud-parts { background: url("./ux-r-art/icons/parts.svg") center / contain no-repeat; }
+#scrTown .town-res .hud-art.hud-stars { background: url("./ux-r-art/icons/star.svg") center / contain no-repeat; }
+#scrTown .town-shortcuts button { font-family: "Squad UI", "Noto Sans KR", sans-serif; }
+#scrTown .town-camp-shortcut > i:not(.hud-art) { display: inline-block; width: 22px; height: 22px; font-size: 0; background: url("./ux-r-art/icons/camp.svg") center / contain no-repeat; }

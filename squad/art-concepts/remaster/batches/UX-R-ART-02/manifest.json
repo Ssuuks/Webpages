@@ -1,0 +1,282 @@
+{
+  "batch": "UX-R-ART-02",
+  "status": "PRODUCT_BOUND_UNVERIFIED",
+  "notes": [
+    "New environment sources generated for this batch. Companion images are crops and resized derivatives of the adopted JOIN_ART stills. Button states are crops of UX-R-ART-01. Disabled button retained for future use."
+  ],
+  "sources": [
+    {
+      "path": "squad/art-concepts/remaster/batches/UX-R-ART-02/sources/archive-dusk-v01.png",
+      "sha256": "e0e166e17757888e0b39b71f6423f784f0be5a8fbd2c293b6b3e11c6b24a2fa2",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "bytes": 2275497
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/UX-R-ART-02/sources/camp-night-v01.png",
+      "sha256": "1dc280766cf915c5066d2d8e1c729fa3fe093098b7b0c7641faa57a5461947ba",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "bytes": 2138956
+    }
+  ],
+  "derivatives": [
+    {
+      "path": "squad/assets/ux-r-art/ux-r-archive-dusk-v01.webp",
+      "sha256": "58cf3e6272abb9ca70a9556b11d207f2540941c2910707334f0b596396349022",
+      "dimensions": [
+        720,
+        1279
+      ],
+      "bytes": 123068,
+      "source": "archive-dusk-v01.png",
+      "binding": "R03/R05 archive and ending"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-button-disabled-v01.webp",
+      "sha256": "fc6c2169ed0b3c96b0f46bf299226e45a5404e4b0a0158d17d013593c26e8bfa",
+      "dimensions": [
+        320,
+        96
+      ],
+      "bytes": 18680,
+      "source": "UX-R-ART-01/ux-r-compact-buttons-v01.webp",
+      "binding": "shared button state"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-button-gold-v01.webp",
+      "sha256": "d197041f798ac3e33561b98a5b965f7caa6a11edf3b0d7213bcd2bc7f05832c5",
+      "dimensions": [
+        320,
+        96
+      ],
+      "bytes": 16520,
+      "source": "UX-R-ART-01/ux-r-compact-buttons-v01.webp",
+      "binding": "shared button state"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-button-navy-v01.webp",
+      "sha256": "237740155f887e6084f3f962a518bd825231bf7f6a46a4900c7bf9b7e9e7444a",
+      "dimensions": [
+        320,
+        96
+      ],
+      "bytes": 18698,
+      "source": "UX-R-ART-01/ux-r-compact-buttons-v01.webp",
+      "binding": "shared button state"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-camp-night-v01.webp",
+      "sha256": "3f7f578f7c6231b3baec0d2838e78e606d3de5ab940c9daab0243587955da4d7",
+      "dimensions": [
+        720,
+        1279
+      ],
+      "bytes": 99130,
+      "source": "camp-night-v01.png",
+      "binding": "R08 camp dialogue"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/bori-body-v01.webp",
+      "sha256": "5ec85c32976dec3f88fd6d5b57d13c0d4ffa76507b10e8d35b10f48b26592ec9",
+      "dimensions": [
+        512,
+        768
+      ],
+      "bytes": 63610,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, bori"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/bori-head-v01.webp",
+      "sha256": "002df97b5379d1d550b62c4b1525029dbecbfd877ba09be574672c4163070d22",
+      "dimensions": [
+        240,
+        240
+      ],
+      "bytes": 28234,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, bori"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/cat-body-v01.webp",
+      "sha256": "f9fa6044038da36dffb67d90d9571b8d1b74fc62549a0202cfdf87262cb4be6d",
+      "dimensions": [
+        512,
+        768
+      ],
+      "bytes": 40264,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, cat"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/cat-head-v01.webp",
+      "sha256": "9d1ae73172d2625b2e08230c73278fbd22144ab70e25070bf57ced201dbfb6c3",
+      "dimensions": [
+        240,
+        240
+      ],
+      "bytes": 19578,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, cat"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/fox-body-v01.webp",
+      "sha256": "a2396e812036e7f48adbf80b12e371ae0b4bcf33e96afbcb12d202dda3046022",
+      "dimensions": [
+        512,
+        768
+      ],
+      "bytes": 59072,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, fox"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/fox-head-v01.webp",
+      "sha256": "99c82784d2a67b8734814cc8fbc2b6ec0a60765f61696132d7791ecfa587f9f7",
+      "dimensions": [
+        240,
+        240
+      ],
+      "bytes": 17754,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, fox"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/mungchi-body-v01.webp",
+      "sha256": "c941b64993ae5fa91366a36f85aa0b7597d40f8c1f882ec6ae51b6998f31e9f0",
+      "dimensions": [
+        512,
+        768
+      ],
+      "bytes": 71840,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, mungchi"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/mungchi-head-v01.webp",
+      "sha256": "8a9af0a8cf55b81a3a14530b6ad43fb6cd9c0c47d7ce493c4906a7dcc9bcae50",
+      "dimensions": [
+        240,
+        240
+      ],
+      "bytes": 21392,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, mungchi"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/nabi-body-v01.webp",
+      "sha256": "396a0eb067862fbfc55e536f6cceee5604a7e256b815bbc2d534e0a0ed6a3a56",
+      "dimensions": [
+        459,
+        768
+      ],
+      "bytes": 68542,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, nabi"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/nabi-head-v01.webp",
+      "sha256": "1b043778eea243d7f370fba868d10702c64e75fa4eef3e2b8a6097125282289f",
+      "dimensions": [
+        240,
+        240
+      ],
+      "bytes": 23604,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, nabi"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/newt-body-v01.webp",
+      "sha256": "a1b022a789c1a29adb8e4a044b8080f39162c4f12195bc686c00115a8a6854c7",
+      "dimensions": [
+        512,
+        768
+      ],
+      "bytes": 75762,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, newt"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/newt-head-v01.webp",
+      "sha256": "0ee01667fe76bc47f006d40b7ebfbc41141687d3c989f75202c59a81ea690b14",
+      "dimensions": [
+        240,
+        240
+      ],
+      "bytes": 26358,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, newt"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/penguin-body-v01.webp",
+      "sha256": "4c5830b1af3a89c7c3fed89abf9f076f3fd880a91a85ea4d9e960b05a58062f7",
+      "dimensions": [
+        512,
+        768
+      ],
+      "bytes": 50156,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, penguin"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/penguin-head-v01.webp",
+      "sha256": "301a2a4481760110a3b064ce05597e8d79648f07017ff2c8d382f1846689fde4",
+      "dimensions": [
+        240,
+        240
+      ],
+      "bytes": 19212,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, penguin"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/puppy-body-v01.webp",
+      "sha256": "4c89e96a0e2a45834de50472a83b03a4c6e86d6c402d69f27ae49647a0bf671f",
+      "dimensions": [
+        512,
+        768
+      ],
+      "bytes": 58928,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, puppy"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/puppy-head-v01.webp",
+      "sha256": "1442a48e107b4b6fa273c0f12f51ab8476ff49787e5fc33938f5c30d02442a18",
+      "dimensions": [
+        240,
+        240
+      ],
+      "bytes": 26722,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, puppy"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/sprite-body-v01.webp",
+      "sha256": "75b2175ff743ffc5468bd5971518163e739d189b282356c6dbabf8cdbabc5256",
+      "dimensions": [
+        512,
+        768
+      ],
+      "bytes": 83030,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, sprite"
+    },
+    {
+      "path": "squad/assets/ux-r-art/mates/sprite-head-v01.webp",
+      "sha256": "da29b369e5077e8ff6422e14b95de8e164e32421f7f282664988cf40b37c028b",
+      "dimensions": [
+        240,
+        240
+      ],
+      "bytes": 27594,
+      "binding": "H03/H04/R01 companion detail, selection and bond",
+      "source": "adopted JOIN_ART still, sprite"
+    }
+  ]
+}

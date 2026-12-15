@@ -828,6 +828,10 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <link rel="preload" href="./assets/fonts/jua.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="./assets/settlement.css">
 <link rel="stylesheet" href="./assets/vn-surfaces.css">
+<link rel="stylesheet" href="./assets/ux-r.css">
+<link rel="stylesheet" href="./assets/ux-r-product.css">
+<link rel="stylesheet" href="./assets/ux-r-polish.css">
+<link rel="stylesheet" href="./assets/ux-r-painted.css">
 </head>
 <body>
 <canvas id="cv" aria-label="게임 화면"></canvas>
@@ -879,6 +883,10 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     </aside>
   </header>
   <div class="town-world" id="townWorld" aria-label="마을 둘러보기"></div>
+  <div class="ux-lobby-scene" aria-hidden="true">
+    <img class="ux-lobby-backdrop" src="./assets/ux-r-art/ux-r-lobby-v01.webp" alt="" decoding="async">
+    <img class="ux-lobby-portrait" src="./art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png" alt="" decoding="async">
+  </div>
   <button id="townOverview" type="button" class="town-overview" aria-pressed="false">전체 보기</button>
   <div class="menu town-strip">
     <p id="townFirstReturn" class="town-first-return" role="status" hidden>시설에서 마을 건물과 강화를 확인해요.</p>
@@ -980,6 +988,13 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <section id="scrHero" class="screen dim" hidden>
   <div class="sheet">
     <h2>동료 숙소 <span class="coinchip" id="hCoins">0</span></h2>
+    <nav id="heroTabs" class="ux-hero-tabs" aria-label="동료 화면">
+      <button type="button" data-hero-tab="detail" aria-pressed="true">동료 상세</button>
+      <button type="button" data-hero-tab="deck" aria-pressed="false">편성</button>
+      <button type="button" data-hero-tab="bond" aria-pressed="false">인연</button>
+    </nav>
+    <div id="heroBondPanel"></div>
+    <h3 class="ux-roster-label">동료 선택</h3>
     <div id="heroDeck" class="deck-row" aria-label="덱 — 대장 하나와 지원 칸"></div>
     <div id="heroPair" class="hero-pair" aria-live="polite" hidden></div>
     <div class="hero-list" id="heroList" aria-label="동료 선택"></div>
@@ -1104,9 +1119,11 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrCard" class="screen" hidden>
   <div class="card">
-    <div class="eyebrow" id="cardEyebrow">레벨</div>
-    <div class="big" id="cardL">1</div>
-    <div class="region" id="cardRegion"></div>
+    <div class="ux-card-banner">
+      <div class="eyebrow" id="cardEyebrow">레벨</div>
+      <div class="big" id="cardL">1</div>
+      <div class="region" id="cardRegion"></div>
+    </div>
     <div class="card-story" id="cardStory" hidden></div>
     <div class="card-tag" id="cardTag" hidden></div>
     <div class="rescue" id="cardRescue" hidden></div>

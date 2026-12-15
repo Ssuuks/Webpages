@@ -1,0 +1,266 @@
+/* Painted UI from UX-R-ART-03. Text, values and interaction remain live DOM. */
+:root {
+  --paint-navy: url("./ux-r-art/painted/button-navy-v01.webp");
+  --paint-gold: url("./ux-r-art/painted/button-gold-v01.webp");
+  --paint-paper: url("./ux-r-art/painted/button-parchment-v01.webp");
+  --paint-off: url("./ux-r-art/painted/button-disabled-v01.webp");
+  --paint-panel: url("./ux-r-art/painted/panel-navy-v01.webp");
+  --paint-page: url("./ux-r-art/painted/panel-parchment-v01.webp");
+}
+:is(#scrLevels,#scrHero,#scrUpg,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard,#scrPick,#scrResult,#scrPause,#scrNotice,#scrPast,#scrRoll,#scrEnding) .btn:not(.buy),
+#scrTown[data-presettle] #btnPlay, #scrTown .town-menu-action, #scrTown .town-shortcut,
+#scrHero .ux-hero-tabs button {
+  background: #182b45;
+  border: 8px solid transparent;
+  border-image: var(--paint-navy) 24 62 fill / 7px 17px stretch;
+  border-radius: 0; box-shadow: none; color: #fff1d5;
+  text-shadow: 0 1px 2px #081327;
+}
+:is(#scrLevels,#scrHero,#scrUpg,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard,#scrPick,#scrResult,#scrPause,#scrNotice,#scrPast,#scrRoll,#scrEnding) .btn.primary,
+#scrTown[data-presettle] #btnPlay, #scrHero .ux-hero-tabs button[aria-pressed=true] {
+  border-image-source: var(--paint-gold);
+  color: #30200e; text-shadow: 0 1px #f6d99b99;
+}
+:is(#scrLevels,#scrHero,#scrUpg,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard,#scrPick,#scrResult,#scrPause,#scrNotice,#scrPast,#scrRoll,#scrEnding) .btn:disabled {
+  border-image-source: var(--paint-off); color: #e0e4ec; opacity: .8; text-shadow: none;
+}
+#scrTown[data-presettle] #btnPlay { min-height: 70px; padding: 5px 24px; width: min(100%, 320px); }
+#scrTown[data-presettle] #btnPlay :is(b,small) { color: #30200e; text-shadow: none; }
+#scrTown .town-shortcut { min-height: 44px; }
+#scrTown .town-menu-action { text-align: left; padding: 5px 12px; }
+#scrTown .town-menu-action::before, #scrLevels .story-row .btn::before {
+  content: ""; display: inline-block; width: 24px; height: 24px; flex: none;
+  vertical-align: middle; margin-right: 6px; background: center / contain no-repeat;
+}
+#scrTown #btnSet::before { background-image: url("./ux-r-art/painted/icon-settings-v01.webp"); }
+#scrTown #btnNotes::before, #scrLevels #btnPast::before { background-image: url("./ux-r-art/painted/icon-book-v01.webp"); }
+#scrTown #btnEndless::before { background-image: url("./ux-r-art/painted/icon-flag-v01.webp"); }
+#scrLevels #btnRoll::before { background-image: url("./ux-r-art/painted/icon-mates-v01.webp"); }
+#scrTown :is(.town-res,.town-shortcuts) .hud-art,
+#hud #btnPause { background-position: center; background-size: contain; background-repeat: no-repeat; filter: none; }
+#scrTown .town-res .hud-coins { background-image: url("./ux-r-art/painted/battle-bag-v01.webp"); }
+#scrTown .town-res .hud-parts { background-image: url("./ux-r-art/painted/icon-settings-v01.webp"); }
+#scrTown .town-res .hud-stars { background-image: url("./ux-r-art/painted/battle-star-v01.webp"); }
+#scrTown .town-shortcuts .hud-mates { background-image: url("./ux-r-art/painted/icon-mates-v01.webp"); }
+#scrTown .town-shortcuts .hud-guard { background-image: url("./ux-r-art/painted/badge-guard-v01.webp"); }
+#scrTown .town-shortcuts .hud-map { background-image: url("./ux-r-art/painted/icon-flag-v01.webp"); }
+#scrTown .town-shortcuts .hud-menu { background-image: url("./ux-r-art/painted/control-next-v01.webp"); }
+#hud #btnPause { background-image: url("./ux-r-art/painted/battle-pause-v01.webp"); }
+#hud .coinchip::before, :is(#scrHero,#scrUpg,#scrLoad) .coinchip::before {
+  background: url("./ux-r-art/painted/battle-bag-v01.webp") center / contain no-repeat;
+  width: 23px; height: 21px; border-radius: 0; box-shadow: none;
+}
+#scrTown .town-camp-shortcut > i:not(.hud-art) {
+  background: url("./ux-r-art/painted/icon-chat-v01.webp") center / contain no-repeat;
+  width: 24px; height: 24px; font-size: 0;
+}
+/* The sheets use separate corners and centers so large panels retain their bevels. */
+:is(#scrLevels,#scrHero,#scrUpg,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrPast,#scrRoll) > .sheet,
+#scrCard .card {
+  background: #15243b; border: 14px solid transparent;
+  border-image: var(--paint-panel) 38 48 fill / 11px 15px stretch;
+  border-radius: 0; box-shadow: 0 8px 24px #060e1c99;
+}
+#scrNotice > .sheet {
+  background: #e3d2b5; border: 18px solid transparent;
+  border-image: var(--paint-page) 46 52 fill / 15px 18px stretch;
+  border-radius: 0; color: #30200e;
+}
+#scrNotice > .sheet :is(h2,.muted) { color: #382715; text-shadow: none; }
+#scrNotice > .sheet h2 { border-color: #98754666; }
+#scrHero #heroDetail:not(:empty), #scrSet #setList, #scrResult .res-reward {
+  background: #192a43; border: 12px solid transparent;
+  border-image: var(--paint-panel) 38 48 fill / 9px 12px stretch;
+  border-radius: 0;
+}
+#scrUpg .upg {
+  background: #182841; border: 14px solid transparent;
+  border-image: url("./ux-r-art/painted/extra-growth-frame-v01.webp") 65 100 fill / 12px 16px stretch;
+  padding: 5px; border-radius: 0;
+}
+#scrHero .ux-hero-tabs button { min-width: 0; padding: 4px 3px; }
+#scrHero .ux-bond-heading {
+  min-height: 72px; padding: 4px 10px;
+  background: url("./ux-r-art/painted/extra-portrait-frame-v01.webp") center / 100% 100% no-repeat;
+}
+#scrHero .ux-bond-heading img {
+  width: 54px; height: 54px; border-radius: 50%; object-fit: cover;
+  box-shadow: 0 0 0 2px #e4bf80;
+}
+#scrHero .ux-bond-stage, #scrPast .past-row, #scrRoll .roll-card, #scrLog #logList li {
+  background: #192a42; border: 8px solid transparent;
+  border-image: url("./ux-r-art/painted/extra-record-v01.webp") 30 75 fill / 5px 13px stretch;
+  border-radius: 0; color: #fff0d3;
+}
+#scrHero .ux-bond-stage:disabled { opacity: .62; }
+#scrHero .mate-bond progress {
+  appearance: none; width: 100%; height: 19px; border: 0; border-radius: 0;
+  background: url("./ux-r-art/painted/extra-progress-v01.webp") center / 100% 100% no-repeat;
+}
+#scrHero .mate-bond progress::-webkit-progress-bar { background: transparent; }
+#scrHero .mate-bond progress::-webkit-progress-value { background: linear-gradient(#f6d68a,#aa7734); border-radius: 4px; }
+#scrHero .mate-bond progress::-moz-progress-bar { background: linear-gradient(#f6d68a,#aa7734); border-radius: 4px; }
+#scrResult #resTitle::before {
+  width: min(190px,75%); height: 88px;
+  background: url("./ux-r-art/painted/result-victory-v01.webp") center / contain no-repeat;
+}
+#scrResult.lost #resTitle::before { background-image: url("./ux-r-art/painted/result-defeat-v01.webp"); }
+#scrResult #resStars {
+  min-height: 42px; background: url("./ux-r-art/painted/extra-reward-v01.webp") center / 100% 100% no-repeat;
+}
+#scrEnding #endTitle::before {
+  content: ""; display: block; width: 150px; height: 76px; margin: 0 auto 4px;
+  background: url("./ux-r-art/painted/extra-star-v01.webp") center / contain no-repeat;
+}
+#scrPick .pick-card[data-ux-kind]:not(.drop-back) { grid-template-columns: 62px minmax(0,1fr); gap: 8px; }
+#scrPick .pick-card[data-ux-kind] .pick-ic {
+  width: 62px; height: 78px; border: 0; border-radius: 0; box-shadow: none;
+  background: url("./ux-r-art/painted/battle-card-blue-v01.webp") center / 100% 100% no-repeat;
+  display: flex; align-items: end; justify-content: center; padding-bottom: 7px;
+}
+#scrPick .pick-card[data-ux-kind=gunlv] .pick-ic {
+  background-image: url("./ux-r-art/painted/battle-card-gold-v01.webp");
+}
+#scrPick .pick-card[data-ux-kind=men] .pick-ic {
+  background-image: url("./ux-r-art/painted/battle-card-flag-v01.webp");
+}
+#scrPick .pick-card[data-ux-kind=fx] .pick-ic {
+  background-image: url("./ux-r-art/painted/battle-card-green-v01.webp");
+}
+#scrPick .pick-card[data-ux-kind] .pick-ic canvas { width: 21px; height: 21px; }
+#scrPick .pick-card[data-ux-kind] .pick-bullet { height: 16px; width: 6px; }
+.vn .vn-panel {
+  background: #e7d8bf; border: 10px solid transparent;
+  border-image: var(--paint-page) 44 52 fill / 8px 13px stretch;
+  color: #302416; filter: drop-shadow(0 3px 5px #070f20aa);
+}
+.vn .vn-panel .vn-who {
+  left: 50%; transform: translateX(-50%); text-align: center;
+}
+.vn .vn-panel :is(.vn-text,.vn-status) { color: #302416; text-shadow: none; }
+.vn .vn-panel [data-vn=next] { color: #493018; }
+.vn .vn-toolbar button, .vn .vn-log header button {
+  background: var(--paint-navy) center / 100% 100% no-repeat; border: 0;
+}
+@media(max-width:350px) {
+  #scrPick .pick-card[data-ux-kind]:not(.drop-back) { grid-template-columns: 48px minmax(0,1fr); }
+  #scrPick .pick-card[data-ux-kind] .pick-ic { width: 48px; height: 62px; padding-bottom: 5px; }
+  :is(#scrLevels,#scrHero,#scrUpg,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrPast,#scrRoll) > .sheet {
+    border-image-width: 8px 10px;
+  }
+}
+/* Menu pictograms painted together for consistent scale and material. */
+#scrTown .town-res .hud-coins, #hud .coinchip::before, :is(#scrHero,#scrUpg,#scrLoad) .coinchip::before {
+  background-image: url("./ux-r-art/painted/menu-coins-v01.webp");
+}
+#scrTown .town-shortcuts .hud-map { background-image: url("./ux-r-art/painted/menu-map-v01.webp"); }
+#scrTown .town-shortcuts .hud-mates { background-image: url("./ux-r-art/painted/menu-mates-v01.webp"); }
+#scrTown .town-res .hud-parts { background-image: url("./ux-r-art/painted/menu-settings-v01.webp"); }
+#scrTown .town-camp-shortcut > i:not(.hud-art) {
+  background-image: url("./ux-r-art/painted/menu-camp-v01.webp");
+}
+#scrTown #btnSet::before { background-image: url("./ux-r-art/painted/menu-settings-v01.webp"); }
+#scrTown #btnNotes::before, #scrLevels #btnPast::before { background-image: url("./ux-r-art/painted/menu-records-v01.webp"); }
+#scrLevels #btnRoll::before { background-image: url("./ux-r-art/painted/menu-mates-v01.webp"); }
+#scrHero [data-hero-tab=detail]::before { background-image: url("./ux-r-art/painted/menu-mates-v01.webp"); }
+#scrTown .town-menu-action {
+  border: 7px solid transparent;
+  border-image: url("./ux-r-art/painted/management-button-navy-v01.webp") 20 54 fill / 6px 15px stretch;
+}
+#scrTown .town-menu-action:active, #scrTown .town-menu-action:focus-visible {
+  border-image-source: url("./ux-r-art/painted/management-button-paper-v01.webp");
+  color: #30200e;
+}
+#scrHero .ux-hero-tabs button[aria-pressed=true] {
+  border-image-source: var(--paint-paper); color: #30200e;
+}
+#scrHero .ux-bond-heading img {
+  width: 88px; height: 70px; padding: 12px 25px; border-radius: 0; box-shadow: none;
+  background: url("./ux-r-art/painted/extra-bond-v01.webp") center / contain no-repeat;
+  object-fit: cover;
+}
+#scrHero #heroDetail .portrait {
+  border: 10px solid transparent;
+  border-image: var(--paint-panel) 38 48 fill / 8px 10px stretch;
+}
+#scrCard .ux-card-banner, #scrLevels .ux-region {
+  border: 9px solid transparent;
+  border-image: url("./ux-r-art/painted/panel-landscape-v01.webp") 26 32 / 7px 9px stretch;
+}
+#scrLevels .lv {
+  border: 7px solid transparent; border-image: var(--paint-panel) 38 48 fill / 5px 7px stretch;
+  border-radius: 0;
+}
+#scrLevels .lv.cur { border-image-source: var(--paint-gold); }
+#scrLoad .ld-opt {
+  border: 7px solid transparent;
+  border-image: url("./ux-r-art/painted/management-button-navy-v01.webp") 20 54 fill / 6px 15px stretch;
+  border-radius: 0;
+}
+#scrLoad .ld-opt.on {
+  border-image-source: url("./ux-r-art/painted/management-button-paper-v01.webp"); color: #30200e;
+}
+:is(#scrLevels .back,#scrHero #heroBack,#scrLoad #ldOk,#scrPause #pResume) {
+  position: relative;
+}
+#scrLevels .back::before, #scrHero #heroBack::before, #scrLoad #ldOk::before {
+  content: ""; display: inline-block; width: 20px; height: 20px; margin-right: 5px; vertical-align: middle;
+  background: url("./ux-r-art/painted/control-back-v01.webp") center / contain no-repeat;
+}
+#scrLoad #ldOk::before { background-image: url("./ux-r-art/painted/control-check-v01.webp"); }
+#scrResult .res-reward::before {
+  content: ""; display: inline-block; width: 30px; height: 26px; vertical-align: middle;
+  background: url("./ux-r-art/painted/battle-chest-v01.webp") center / contain no-repeat;
+}
+#scrHero .hero-pick.locked { position: relative; }
+#scrHero .hero-pick.locked::after {
+  content: ""; position: absolute; right: 3px; top: 3px; width: 17px; height: 19px;
+  background: url("./ux-r-art/painted/battle-lock-v01.webp") center / contain no-repeat;
+}
+#scrTown #btnTownDecor::before { background-image: url("./ux-r-art/painted/menu-map-v01.webp"); }
+#scrHero .hero-pair button::before {
+  content: ""; display: inline-block; width: 22px; height: 22px; margin-right: 5px; vertical-align: middle;
+  background: url("./ux-r-art/painted/icon-chat-v01.webp") center / contain no-repeat;
+}
+#scrSet #setStory::before {
+  content: ""; display: inline-block; width: 22px; height: 22px; margin-right: 5px; vertical-align: middle;
+  background: url("./ux-r-art/painted/icon-book-v01.webp") center / contain no-repeat;
+}
+#scrHero [data-hero-tab=deck]::before {
+  background-image: url("./ux-r-art/painted/icon-mates-v01.webp");
+}
+#scrHero #heroBack {
+  background: url("./ux-r-art/painted/extra-button-v01.webp") center / 100% 100% no-repeat;
+  border: 0; color: #fff1d5; text-shadow: 0 1px 2px #081327;
+}
+#scrResult #resTitle {
+  display: grid; place-items: end center; width: min(220px,80%); height: 104px; margin: 0 auto;
+  padding: 0 0 8px; font-size: 26px; line-height: 1.15; color: #342410; text-shadow: none;
+  background: url("./ux-r-art/painted/result-victory-v01.webp") center / contain no-repeat;
+}
+#scrResult #resTitle::before { display: none; }
+#scrResult.lost #resTitle { color: #5b2720; background-image: url("./ux-r-art/painted/result-defeat-v01.webp"); }
+#scrResult #resStars {
+  width: min(160px,60%); min-height: 48px; margin: 0 auto;
+  background-size: contain; background-repeat: no-repeat; color: #8b5d20;
+}
+#scrResult #resStars span.on { color: #9a5d13; text-shadow: none; }
+/* Compact controls retain the painted edges without stretching the panel artwork. */
+#scrHero .ux-bond-stage {
+  border: 7px solid transparent;
+  border-image: url("./ux-r-art/painted/management-button-navy-v01.webp") 20 54 fill / 5px 13px stretch;
+  background: #192a42; min-height: 44px; padding: 4px 8px;
+}
+#scrHero .ux-bond-stage:disabled {
+  border-image-source: url("./ux-r-art/painted/button-disabled-v01.webp");
+  opacity: .8;
+}
+#scrSet #setList {
+  border-image: var(--paint-panel) 38 48 / 8px 11px stretch;
+  background: #192a42;
+}
+#scrSet .sheet .btn.small {
+  border: 7px solid transparent;
+  border-image: var(--paint-navy) 24 62 fill / 5px 13px stretch;
+  border-radius: 0; background: #182b45; color: #fff1d5;
+}
