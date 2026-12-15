@@ -12,7 +12,11 @@ export const VN_EXPRESSION_ART=Object.freeze({
   "fullbody.bori.vn.signature": "./art-concepts/br-character/bori/bori-vn-signature-v01.webp",
   "fullbody.bori.vn.serious": "./art-concepts/br-character/bori/bori-vn-serious-v01.webp",
   "fullbody.bori.vn.sad": "./art-concepts/br-character/bori/bori-vn-sad-v01.webp",
-  "fullbody.bori.vn.happy": "./art-concepts/br-character/bori/bori-vn-happy-v01.webp"
+  "fullbody.bori.vn.happy": "./art-concepts/br-character/bori/bori-vn-happy-v01.webp",
+  "fullbody.nabi.vn.signature": "./art-concepts/br-character/nabi/nabi-vn-signature-v01.webp",
+  "fullbody.nabi.vn.serious": "./art-concepts/br-character/nabi/nabi-vn-serious-v01.webp",
+  "fullbody.nabi.vn.sad": "./art-concepts/br-character/nabi/nabi-vn-sad-v01.webp",
+  "fullbody.nabi.vn.happy": "./art-concepts/br-character/nabi/nabi-vn-happy-v01.webp"
 });
 export const expressionOf=value=>VN_EXPRESSIONS.includes(value)?value:'normal';
 export const expressionKey=(actor,value)=>'fullbody.'+actor+'.vn.'+expressionOf(value);

@@ -4035,7 +4035,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 normal: 평상시·설명·애매한 감정·놀람/당황; 캐릭터 고유 기본 얼굴. 채택 Clean 재사용; 신규 생성 금지. 기존 제품 경로 유지. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4052,7 +4052,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 happy: 일반 기쁨·감사·안도·친밀감. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4069,7 +4069,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 sad: 슬픔·걱정·미안함·실망. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4086,7 +4086,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 serious: 결의·분노·경계·긴장. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4103,7 +4103,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 signature: 개성 미소; 명시된 인물별 트리거와 웃음 의도가 모두 확인될 때만. 입꼬리만 살짝 올린 미소; 은근한 만족을 드러내며 능청스럽게 상대를 놀릴 때. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -11102,6 +11102,291 @@
         ],
         "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.signature.da9b81fe441f",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/manifest.json",
+        "recordId": "vnExpressions.slots.signature",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-signature-v01.webp",
+        "mime": "image/webp",
+        "bytes": 830736,
+        "sha256": "da9b81fe441fd5b0b855410f612d79a7ab2a7285921e062929bdbe9f81c546a4",
+        "gitBlobSha": "f9009a5cab50ce5994df4f859a93c12ee60954f5",
+        "width": 970,
+        "height": 1622
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-expression",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          970,
+          1622
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/nabi/nabi-vn-signature-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.serious.920efc32fcdb",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/manifest.json",
+        "recordId": "vnExpressions.slots.serious",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-serious-v01.webp",
+        "mime": "image/webp",
+        "bytes": 831988,
+        "sha256": "920efc32fcdb77f24ad197d7df7d9eb026aa8b3266c1f19bb72c67136693b182",
+        "gitBlobSha": "5853d22cf4d967f42ffcfa703a481086c80a45de",
+        "width": 970,
+        "height": 1622
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-expression",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          970,
+          1622
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/nabi/nabi-vn-serious-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.sad.2ae339bd817f",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/manifest.json",
+        "recordId": "vnExpressions.slots.sad",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-sad-v01.webp",
+        "mime": "image/webp",
+        "bytes": 837794,
+        "sha256": "2ae339bd817f48ca55f50ecb0fdb7a8668d6da156c609679492786ce69ec5470",
+        "gitBlobSha": "250d32977f3977681a4847f791c641da584a4d8e",
+        "width": 970,
+        "height": 1622
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-expression",
+        "expression": "sad",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          970,
+          1622
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/nabi/nabi-vn-sad-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.happy.ff2fe0ab78a3",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/manifest.json",
+        "recordId": "vnExpressions.slots.happy",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-happy-v01.webp",
+        "mime": "image/webp",
+        "bytes": 828976,
+        "sha256": "ff2fe0ab78a3662d07a68c52ad37236432b42bd15d15445558635499118373e3",
+        "gitBlobSha": "610f5ed673bb92e8eece8b97751df5001b7c28e5",
+        "width": 970,
+        "height": 1622
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-expression",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          970,
+          1622
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/nabi/nabi-vn-happy-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.normal.198c78f8a31e",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/manifest.json",
+        "recordId": "vnExpressions.slots.normal",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+        "mime": "image/png",
+        "bytes": 1265250,
+        "sha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
+        "gitBlobSha": "fb858ae88f44de1fb55900507d754545bb9745b1",
+        "width": 970,
+        "height": 1622
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-expression",
+        "expression": "normal",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          970,
+          1622
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
     }
   ],
   "bindings": [
@@ -12227,6 +12512,46 @@
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:bori",
       "assetId": "fullbody.bori.vn.normal.78e6567f19ee",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.signature",
+      "assetKey": "fullbody.nabi.vn.signature",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:nabi",
+      "assetId": "fullbody.nabi.vn.signature.da9b81fe441f",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.serious",
+      "assetKey": "fullbody.nabi.vn.serious",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:nabi",
+      "assetId": "fullbody.nabi.vn.serious.920efc32fcdb",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.sad",
+      "assetKey": "fullbody.nabi.vn.sad",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:nabi",
+      "assetId": "fullbody.nabi.vn.sad.2ae339bd817f",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.happy",
+      "assetKey": "fullbody.nabi.vn.happy",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:nabi",
+      "assetId": "fullbody.nabi.vn.happy.ff2fe0ab78a3",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.normal",
+      "assetKey": "fullbody.nabi.vn.normal",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:nabi",
+      "assetId": "fullbody.nabi.vn.normal.198c78f8a31e",
       "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
     }
   ]

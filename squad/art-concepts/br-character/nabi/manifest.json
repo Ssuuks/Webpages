@@ -432,28 +432,87 @@
       "normal": {
         "assetKey": "fullbody.nabi.vn.normal",
         "status": "REUSE_SOURCE",
-        "sourcePath": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png"
+        "sourcePath": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+        "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+        "sha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
+        "gitBlobSha": "fb858ae88f44de1fb55900507d754545bb9745b1",
+        "bytes": 1265250,
+        "dimensions": [
+          970,
+          1622
+        ],
+        "review": "ADOPTED_CLEAN",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "adopted-clean"
       },
       "happy": {
         "assetKey": "fullbody.nabi.vn.happy",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-happy-v01.webp",
+        "sha256": "ff2fe0ab78a3662d07a68c52ad37236432b42bd15d15445558635499118373e3",
+        "gitBlobSha": "610f5ed673bb92e8eece8b97751df5001b7c28e5",
+        "bytes": 828976,
+        "dimensions": [
+          970,
+          1622
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "sad": {
         "assetKey": "fullbody.nabi.vn.sad",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-sad-v01.webp",
+        "sha256": "2ae339bd817f48ca55f50ecb0fdb7a8668d6da156c609679492786ce69ec5470",
+        "gitBlobSha": "250d32977f3977681a4847f791c641da584a4d8e",
+        "bytes": 837794,
+        "dimensions": [
+          970,
+          1622
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "serious": {
         "assetKey": "fullbody.nabi.vn.serious",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-serious-v01.webp",
+        "sha256": "920efc32fcdb77f24ad197d7df7d9eb026aa8b3266c1f19bb72c67136693b182",
+        "gitBlobSha": "5853d22cf4d967f42ffcfa703a481086c80a45de",
+        "bytes": 831988,
+        "dimensions": [
+          970,
+          1622
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "signature": {
         "assetKey": "fullbody.nabi.vn.signature",
-        "status": "REQUESTED",
+        "status": "READY",
         "design": "입꼬리만 살짝 올린 미소",
-        "trigger": "은근한 만족이나 능청스러운 놀림"
+        "trigger": "은근한 만족이나 능청스러운 놀림",
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-signature-v01.webp",
+        "sha256": "da9b81fe441fd5b0b855410f612d79a7ab2a7285921e062929bdbe9f81c546a4",
+        "gitBlobSha": "f9009a5cab50ce5994df4f859a93c12ee60954f5",
+        "bytes": 830736,
+        "dimensions": [
+          970,
+          1622
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       }
     },
-    "productApplied": false,
-    "notes": "normal은 기존 Clean 재사용. 신규 파일/검수/납품 binding 확보 전 REQUESTED; 신규 파일 없음. 기존 제품 normal 유지."
+    "productApplied": true,
+    "notes": "원본 Clean 기반 얼굴 편집 및 자체 시각·치수·알파 검수. 실제 파일만 납품 연결. 사용자 개별 승인 전."
   }
 }
