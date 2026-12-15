@@ -1,12 +1,20 @@
 """Join motion controller: real product assets and an isolated 320×640 crop contract."""
 import os
+import re
+from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 base=os.getenv('VN_PRODUCT_URL','http://127.0.0.1:8098/squad/')
+source=(Path(__file__).resolve().parents[2]/'index.html').read_text(encoding='utf-8')
+styles=''.join(re.findall(r'<style[^>]*>[\s\S]*?</style>',source))
+section=re.search(r'<section id="scrJoin"[\s\S]*?</section>',source).group(0)
+fixture='<html><head><meta name="viewport" content="width=device-width, initial-scale=1">'+styles+'</head><body>'+section+'</body></html>'
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE'),args=['--no-sandbox'])
     for viewport in [{'width':390,'height':844},{'width':320,'height':568}]:
         p=b.new_page(viewport=viewport,device_scale_factor=3,is_mobile=True,has_touch=True)
-        p.goto(base)
+        stub=base+'join-art-test'
+        p.route(stub,lambda route:route.fulfill(body=fixture,content_type='text/html'))
+        p.goto(stub)
         p.evaluate("""async () => {
           const {createJoinPresentation,presentJoinArt,joinCrop}=await import('./assets/join-art.js');
           const root=document.querySelector('#scrJoin');root.hidden=false;root.querySelector('#joinName').textContent='영차';

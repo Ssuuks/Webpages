@@ -4681,6 +4681,7 @@ on('joinConfirm', () => { sfx.click(); confirmJoin(); });
 on('joinInspect', () => { sfx.click(); setJoinDetails($('joinDetails').hidden); });
 on('joinSkip', () => joinPresentation?.skip());
 on('joinMotionContinue', () => joinPresentation?.skip());
+on('joinMotionFrame', () => joinPresentation?.skip());
 on('joinReplay', () => { if (!joinWritePending && $('joinDetails').hidden) void joinPresentation?.play(); });
 on('storeChip', () => {
   const full = storageMode() === 'full';
