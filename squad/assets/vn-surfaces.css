@@ -25,7 +25,7 @@
 #scrRoll .grave-list{padding:.2rem .1rem;list-style:none}
 #scrRoll .grave-list li{border-bottom:1px solid #c9b38a30;padding:.4rem .2rem;color:#ded6c8;line-height:1.45}
 #scrEnding .ending{display:flex;flex-direction:column;justify-content:safe center;gap:.75rem;padding-top:max(1rem,env(safe-area-inset-top));background:linear-gradient(180deg,#101c34a6,#101b30ee 53%,#0a1425),url("./town/story-camp.webp") center / cover no-repeat}
-#scrEnding .ending:before{content:"";display:block;flex:none;height:clamp(4.2rem,17dvh,9rem);width:100%;background:url("./vn-ui/completion-medal.svg") center / contain no-repeat;filter:drop-shadow(0 0 10px #e9bd6860)}
+#scrEnding .ending:before{content:"";display:block;flex:none;height:clamp(5.2rem,21dvh,11rem);width:100%;background:url("./vn-ui/completion-medal-v02.webp") center / contain no-repeat;filter:drop-shadow(0 0 10px #e9bd6860)}
 #scrEnding #endTitle{font-family:Georgia,"Noto Serif KR","Batang",serif;font-weight:900;font-size:clamp(1.9rem,9.3vw,3.2rem);line-height:1.15;color:#ffe7ab;text-shadow:0 2px #8d6130,0 4px 12px #090f22;letter-spacing:-.045em}
 #scrEnding .end-line{font-size:clamp(.83rem,3.7vw,1rem);line-height:1.5;color:#fff3dc;margin:0}
 #scrEnding #endStats{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;padding:.3rem 0}
@@ -46,7 +46,7 @@
 #scrStory:not(.story-vn-active) .story-foot{border:0;background:url("./vn-ui/divider.svg") center top / 90% 5px no-repeat;color:#e5cb9b;padding-top:.75rem}
 #scrStory:not(.story-vn-active) .story-next{color:#ffe2a6;animation:none}
 #scrStory:not(.story-vn-active) .story-box.st-band{margin:auto 0;padding:2.6rem 1rem .9rem}
-#scrStory .story-box.st-band .story-band:before{content:"";display:block;height:clamp(2.8rem,10dvh,5rem);background:url("./vn-ui/completion-medal.svg") center / contain no-repeat}
+#scrStory .story-box.st-band .story-band:before{content:"";display:block;height:clamp(4rem,15dvh,7.5rem);background:url("./vn-ui/completion-medal-v02.webp") center / contain no-repeat}
 #scrStory .story-band .band-title{text-align:center;color:#ffdfa2;font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(1.1rem,5vw,1.55rem);font-weight:800;margin:.2rem 0 .8rem}
 #scrStory .story-band ul{padding:0;gap:.35rem}
 #scrStory .story-band li{padding:.55rem .9rem;background:url("./vn-ui/record-card.svg") center / 100% 100% no-repeat;line-height:1.4}
@@ -61,4 +61,4 @@
 #scrJoin .join-details .skill-box em{color:#bde3cc}
 #scrJoin.join-inspecting #joinInspect{font-size:clamp(.78rem,3.5vw,1rem)}
 :is(#scrPast,#scrRoll,#scrEnding) button:focus-visible,#scrJoin .join-details:focus-visible{outline:2px solid #ffe4ac;outline-offset:2px}
-@media(max-height:620px){#scrEnding .ending{justify-content:safe start;gap:.45rem}#scrEnding .ending:before{height:4.2rem}#scrEnding #endStats>div{min-height:55px;padding:.4rem .75rem}#scrEnding #endNextInfo,#scrEnding #endEndlessInfo{font-size:.77rem;padding:.35rem .5rem}}
+@media(max-height:620px){#scrEnding .ending{justify-content:safe start;gap:.45rem}#scrEnding .ending:before{height:clamp(4.5rem,14dvh,6rem)}#scrEnding #endStats>div{min-height:55px;padding:.4rem .75rem}#scrEnding #endNextInfo,#scrEnding #endEndlessInfo{font-size:.77rem;padding:.35rem .5rem}}
