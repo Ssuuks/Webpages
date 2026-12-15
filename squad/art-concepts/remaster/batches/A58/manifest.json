@@ -824,7 +824,7 @@
   },
   "vd07": {
     "version": "VD07-V1",
-    "source": "https://chatgpt.com/library?file_id=libfile_0f0758acdc408191ab9f547e8f89b63a&account_id=personal",
+    "source": "squad/art-concepts/town/vd07-v1.png",
     "sourceSha256": "1842034663a4ca1d8bf8acab433efe4711b6967e272a8180b95007a3fd936206",
     "product": "squad/assets/town/vd07.webp",
     "productSha256": "90f3aec19f6daf4df7ba23945cc0f77d0a974943b57cf8282b2edc18f709ed35",
