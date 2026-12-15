@@ -47,12 +47,17 @@ with sync_playwright() as pw:
                 page.locator("#anim").screenshot(path=str(out / f"std-{name}-play.png"))
         if label == "mobile":
             # 저속·한 프레임 넘기기: 멈추고 넘기면 재생 줄이 바뀐다
+            # 멈춘 뒤 그리기 한 바퀴가 돌 때까지 기다려야 '재생 중 화면'과 비교하지 않는다
             page.select_option("#sheet", sheets[0])
-            page.click("#play")
+            page.wait_for_timeout(300)
+            page.click("#play"); page.wait_for_timeout(300)
             a = page.locator("#anim").screenshot()
-            page.click("#next"); page.wait_for_timeout(100)
+            page.click("#next"); page.wait_for_timeout(300)
             b = page.locator("#anim").screenshot()
+            page.click("#prev"); page.wait_for_timeout(300)
+            c = page.locator("#anim").screenshot()
             assert a != b, "한 프레임 넘기기"
+            assert a == c, "한 프레임 되돌리기"
             page.screenshot(path=str(out / "sprites-page-mobile.png"), full_page=True)
         page.close()
 
