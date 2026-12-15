@@ -6,10 +6,9 @@
   --camp-panel:#101e37;
   --camp-text:#fff1d2;
   --camp-rim:1px solid #bda575;
-  --camp-radius:8px;
-  --camp-outline:0 1px 2px #070e1e;
-  --camp-shadow:0 2px 3px #060c2180;
-  --camp-frame:url('./town/camp-plate.webp');
+  --camp-radius:6px;
+  --camp-pad:6px 10px;
+  --camp-gap:6px;
   background:#132339;
 }
 .first-camp {
@@ -49,14 +48,14 @@
 }
 #scrTown[data-camp] .town-head {
   grid-template-columns:auto minmax(0,1fr); gap:4px;
-  padding:calc(var(--safe-t) + 8px) var(--safe-r) 12px var(--safe-l);
-  background:linear-gradient(#081a35e6,#11254466 49%,transparent);
+  padding:calc(var(--safe-t) + var(--camp-gap)) var(--safe-r) var(--camp-gap) var(--safe-l);
+  background:none;
 }
 [data-camp] :is(.logo-s,#townNext,.town-leader,#townOverview) { display:none }
 [data-camp] .town-top, [data-camp] .town-chips { display:block }
 [data-camp] #townStage {
   display:block; color:var(--camp-text); font:800 16px/1.25 var(--body);
-  text-shadow:var(--camp-outline); white-space:nowrap
+  text-shadow:none; white-space:nowrap
 }
 [data-camp] #townStage::after { display:none }
 [data-camp] #townDay { color:#f7dfb2; font-size:12px }
@@ -67,17 +66,12 @@
   background:none; border:0; padding:0; display:flex; align-items:start; justify-content:center;
 }
 .camp-pin span {
-  position:relative; min-width:110px;
-
-  white-space:nowrap; font:700 15px/1.2 var(--body);
+  position:relative; min-width:94px; white-space:nowrap;
+  font:700 14px/1.25 var(--body);
 }
-.camp-pin span::after {
-  content:''; position:absolute; top:98%; left:calc(50% - 6px);
-  border:6px solid transparent; border-top-color:#ffe5a4;
-}
-.camp-pin:active span { filter:brightness(1.4) }
+.camp-pin:active span { background:#263d59 }
 .camp-pin span.novel::before {
-  content:''; position:absolute; top:-8px; right:-5px; width:8px; height:8px;
+  content:''; position:absolute; top:-4px; right:-4px; width:8px; height:8px;
   background:#fa7753; border:1px solid #ffe2a3; border-radius:50%;
 }
 .first-camp output:not(:empty) {
@@ -87,46 +81,41 @@
 }
 #scrTown[data-camp] .town-strip { width:100%; margin-bottom:0 }
 #scrTown[data-camp] .town-dock {
-  flex-direction:row-reverse; gap:2px; align-items:center;
-  padding:6px var(--safe-r) calc(8px + var(--safe-b)) var(--safe-l);
-  background:linear-gradient(#203354fa,#09132b 80%); border-top:2px solid #dcb780;
-  box-shadow:0 -6px 22px #050f27b3,inset 0 3px 0 #101934,inset 0 4px 0 #c39e6455;
+  flex-direction:row-reverse; gap:var(--camp-gap); align-items:center;
+  padding:var(--camp-gap) var(--safe-r) calc(var(--camp-gap) + var(--safe-b)) var(--safe-l);
+  background:var(--camp-panel); border-top:var(--camp-rim); box-shadow:none;
 }
 [data-camp] .town-shortcuts { flex:1; gap:0; display:flex; padding:0 }
 [data-camp] .town-shortcut {
-  position:relative; flex:1; width:auto; min-width:44px; min-height:56px;
-  padding:0; gap:3px; background:none; border:0; box-shadow:none;
-  font:700 13px/1.2 var(--body); color:#ffedca; text-shadow:var(--camp-outline);
+  position:relative; flex:1; width:auto; min-width:44px; min-height:44px;
+  padding:0; gap:2px; background:none; border:0; box-shadow:none;
+  font:700 12px/1.2 var(--body); color:var(--camp-text); text-shadow:none;
 }
-[data-camp] .town-shortcut[aria-expanded=true] { background:linear-gradient(transparent,#e1ae5138); color:white }
-[data-camp] .town-shortcut:not(:last-child)::before {
-  content:''; position:absolute; right:0; top:8%; width:1px; height:84%;
-  background:linear-gradient(transparent,#e0bb7888,transparent)
-}
+[data-camp] .town-shortcut[aria-expanded=true] { background:#243957; color:white }
 [data-camp] .town-shortcut i:first-child {
-  display:block; width:32px; height:32px; font-size:0;
-  background:url('./town/camp-icons.webp') var(--icon,0%) center / 400% 100% no-repeat;
-  filter:drop-shadow(0 2px 1px #060a22);
+  display:block; width:23px; height:23px; font-size:0; background:#e4c58e;
+  mask:url('./town/camp-tabs.svg') var(--icon,0%) center / 400% 100% no-repeat;
 }
 [data-camp] #btnTownCamp { --icon:33.3333% }
 [data-camp] #btnTownMates { --icon:66.6667% }
 [data-camp] #btnTownMenu { --icon:100% }
 #scrTown[data-camp] #btnPlay {
-  --camp-frame:url('./town/camp-go.webp');
-  flex:0 0 34%; min-width:0; min-height:52px; justify-content:center;
+  flex:0 0 clamp(72px,22vw,108px); min-width:0; min-height:44px;
+  padding:var(--camp-pad); justify-content:center; border:0; border-radius:var(--camp-radius);
+  background:#f3d59a; color:#101e37; text-shadow:none; box-shadow:none; filter:none;
 }
-[data-camp] #btnPlay b { font:800 19px/1 var(--body); letter-spacing:1px }
-[data-camp] #btnPlay small { color:var(--camp-text); font-size:12px }
+[data-camp] #btnPlay b { font:800 18px/1 var(--body); letter-spacing:1px }
 [data-camp] #btnPlay .hud-art { display:none }
-[data-camp] .town-dock button:active { transform:translateY(2px); opacity:.82 }
+[data-camp] #sortieLevel { font:700 12px/1.25 var(--body); white-space:nowrap }
+[data-camp] .town-dock button:active { opacity:.8 }
 .btn.camp-roster { display:none }
 #scrTown[data-camp]:not([hidden]) ~ :is(#scrLevels,#scrUpg) .camp-roster { display:block; margin:8px 0; width:100%; min-height:44px }
 #scrTown[data-camp]:not([hidden]) ~ :is(#scrLevels,#scrUpg) .sheet {
   background:linear-gradient(#101f38a3,#101e35 132px),center 32% / cover url('./town/vd06.webp');
-  border:1px solid #d9bc82; color:#fff5df; border-radius:16px;
+  border:1px solid #bda575; box-shadow:none; color:#fff5df; border-radius:6px;
 }
-#scrTown[data-camp] ~ :is(#scrLevels,#scrUpg) h2 { text-shadow:0 2px 4px #071630; color:#ffdfa1 }
-#scrTown[data-camp] ~ #scrUpg .upg { background:#20334f; border:1px solid #a38c6355 }
+#scrTown[data-camp] ~ :is(#scrLevels,#scrUpg) h2 { text-shadow:none; color:#ffdfa1 }
+#scrTown[data-camp] ~ #scrUpg .upg { background:#20334f; border:1px solid #bda575; box-shadow:none; padding:8px; border-radius:6px }
 
 /* Shared UX-R palette (#419), scoped to first settlement. */
 #scrTown[data-camp] ~ :is(#scrLevels,#scrUpg) {
@@ -134,29 +123,36 @@
   --text:#fff4db; --muted:#c3cde0; --amber:#edcd91; --amber-dark:#a47b43;
 }
 #scrTown[data-camp] ~ :is(#scrLevels,#scrUpg) :is(.camp-roster,.story-row .btn,.lv:not(.cur)) {
-  background:linear-gradient(#263d60,#172945); border:1px solid #c9ae7888;
-  color:#fff4db; box-shadow:0 2px 0 #071021;
+  background:#192e4a; border:1px solid #bda575;
+  color:#fff4db; box-shadow:none;
 }
 #scrTown[data-camp]:not([hidden]) ~ :is(#scrLevels,#scrUpg) .sheet { background-size:cover, 135% auto; background-repeat:no-repeat; background-color:#101e35 }
 #scrTown[data-camp]:not([hidden]) ~ #scrLevels .sheet { background-position:center,center -168px }
 #scrTown[data-camp]:not([hidden]) ~ #scrUpg .sheet { background-position:center,80% -335px }
 #scrTown[data-camp] ~ #scrLevels .back { min-height:44px; min-width:44px; color:ivory }
 .camp-region { grid-column:1/-1; font:700 14px var(--body); color:#f6d69c; text-align:left; margin-top:4px }
-[data-camp] .town-growth-steps { display:none }
-[data-camp] .town-facilities { background:#10213bf7; border:1px solid #c6a776 }
+[data-camp] .town-growth, [data-camp] .town-facility-icon { display:none }
+#scrTown[data-camp] .town-facilities {
+  right:var(--safe-r); width:min(365px,calc(100% - var(--safe-l) - var(--safe-r)));
+  bottom:calc(100% + var(--camp-gap)); padding:var(--camp-pad);
+}
+#scrTown[data-camp] .town-facility-list button {
+  grid-template-columns:1fr; min-height:44px; padding:var(--camp-pad);
+  background:#182b47; border:var(--camp-rim); border-radius:var(--camp-radius);
+}
+#scrTown[data-camp] .town-menu-action { box-shadow:none; background:var(--camp-panel); border:var(--camp-rim) }
 @media (min-aspect-ratio: 941/1672) {
   #scrTown[data-camp]::before {
     content:''; position:absolute; inset:0; background:center/cover url('./town/vd06.webp');
     filter:blur(14px) brightness(.52) saturate(.8);
   }
 }
-/* 9-slice corners stay fixed when the text or the button width changes. */
-#scrTown[data-camp] :is(.town-top,.town-visit-list button,.camp-pin span,#btnPlay) {
-  box-sizing:border-box; border:9px solid transparent;
-  border-image:var(--camp-frame) 46 fill stretch;
-  border-radius:var(--camp-radius); padding:1px 6px; text-align:center;
-  color:var(--camp-text); text-shadow:var(--camp-outline);
-  background:none; box-shadow:none; filter:drop-shadow(var(--camp-shadow));
+#scrTown[data-camp] :is(.town-top,.town-visit-list button,.camp-pin span,#sortieLevel,.town-facilities,.town-news,.town-res > span) {
+  box-sizing:border-box; border:var(--camp-rim); border-radius:var(--camp-radius);
+  color:var(--camp-text); background:var(--camp-panel); box-shadow:none; text-shadow:none;
+}
+[data-camp] :is(.town-top,.town-visit-list button,.camp-pin span,#sortieLevel) {
+  padding:var(--camp-pad); text-align:center;
 }
 [data-camp] .town-visit-list {
   width:max-content; max-width:100%; min-width:0; flex-wrap:nowrap; overflow-x:auto;
@@ -170,20 +166,33 @@
 [data-camp] .town-head:has(.town-news:not([hidden])) .town-visit-list { display:none }
 [data-camp] .town-news { max-height:clamp(60px,calc(25dvh - var(--safe-t) - 76px),14dvh); overflow:auto; pointer-events:auto; background:var(--camp-panel) }
 [data-camp] .town-news button { position:sticky; top:0 }
-[data-camp] .hud-parts { filter:brightness(1.65) saturate(.6) drop-shadow(0 0 1px #fff0d3) }
+[data-camp] .hud-parts { filter:brightness(1.55) saturate(.65) }
 [data-camp] .town-shortcut:not(.novel):not([aria-expanded=true]) i { filter:saturate(.55) brightness(.93) }
 [data-camp] .town-shortcut:is(:disabled,.locked) i { filter:grayscale(1) brightness(.62) }
-[data-camp] .town-shortcut.novel i { filter:drop-shadow(0 0 4px #efad5266) }
+[data-camp] .town-shortcut.novel i { background:#ffe1a6 }
 [data-camp] .town-shortcut.novel:not(.town-camp-shortcut)::after,
 [data-camp] .town-camp-shortcut .nudge {
-  top:3px; right:4px; background:#fa7753; border:1px solid #ffe2a3;
+  box-shadow:none; top:3px; right:4px; background:#fa7753; border:1px solid #ffe2a3;
 }
 [data-camp] button:focus-visible { outline:2px solid #fff1be; outline-offset:-2px }
 @media (max-height:700px) {
-  [data-camp] .town-shortcut { min-height:48px }
-  [data-camp] .town-shortcut i:first-child { width:26px; height:26px }
-  #scrTown[data-camp] #btnPlay { min-height:46px }
   [data-camp] #townDay { display:none }
   [data-camp] .town-res > span { font-size:12px; min-height:22px; padding:1px 4px }
   [data-camp] .town-res i.hud-art { width:17px; height:17px }
 }
+#scrTown[data-camp] ~ :is(#scrLevels,#scrUpg) :is(.lv.cur,.btn.primary) {
+  background:#f3d59a; border:1px solid #bda575; box-shadow:none; text-shadow:none; color:#101e37;
+}
+@media (max-width:340px) {
+  [data-camp] #sortieLevel { padding-inline:4px }
+  #scrTown[data-camp] .town-dock { gap:2px }
+}
+
+#scrTown[data-camp] ~ :is(#scrLevels,#scrUpg) :is(.buy,.btn,.lv) {
+  border:1px solid #bda575; border-radius:6px; box-shadow:none; text-shadow:none;
+}
+#scrTown[data-camp] ~ #scrUpg .buy {
+  min-width:82px; min-height:44px; font:700 14px var(--body);
+}
+#scrTown[data-camp] ~ #scrUpg .buy:enabled { background:#f3d59a; color:#101e37 }
+#scrTown[data-camp] ~ #scrUpg .buy:disabled { background:#16263d; color:#bac4d2 }

@@ -258,7 +258,19 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
   }
   /* d: 저장. flags: { petOpen(무전탑이 열렸다), newHero(합류 안내를 아직 안 본 영웅이 있다) } */
   function render(d, flags = {}) {
-    first = !!flags.firstCamp && !vd04Pilot;
+    const useCamp = !!flags.firstCamp && !vd04Pilot;
+    if (first !== useCamp) {
+      const play = root.querySelector('#btnPlay');
+      const level = root.querySelector('#sortieLevel');
+      if (useCamp) {
+        play.after(level);
+        play.setAttribute('aria-describedby', level.id);
+      } else {
+        play.querySelector('span').append(level);
+        play.removeAttribute('aria-describedby');
+      }
+    }
+    first = useCamp;
     root.toggleAttribute('data-camp', first);
     root.querySelector('.first-camp').hidden = !first;
     host.hidden = first;

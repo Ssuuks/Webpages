@@ -4,7 +4,7 @@ import os
 import shutil
 from playwright.sync_api import sync_playwright
 
-# Sample the lightest pixel behind each text range with glyphs and shadows hidden.
+# Sample the worst contrasting background pixel behind each text range with glyphs and shadows hidden.
 CONTRAST = """async bytes=>{
     const img=new Image();img.src='data:image/png;base64,'+bytes;await img.decode();
     const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
@@ -13,15 +13,15 @@ CONTRAST = """async bytes=>{
     const read=(el)=>{
       const fg=lum(getComputedStyle(el).color.match(/[0-9]+/g));
       const range=new Range();range.selectNodeContents(el);
-      let max=0;const d=devicePixelRatio;
+      let max=0,min=1;const d=devicePixelRatio;
       for(const r of range.getClientRects()){
         if(!r.width||!r.height)continue;
         const a=ctx.getImageData(r.x*d,r.y*d,r.width*d,r.height*d).data;
-        for(let i=0;i<a.length;i+=4)max=Math.max(max,lum(a.subarray(i,i+3)));
+        for(let i=0;i<a.length;i+=4){ const l=lum(a.subarray(i,i+3)); max=Math.max(max,l); min=Math.min(min,l); }
       }
-      return [el.innerText,((fg+.05)/(max+.05)).toFixed(2)]
+      return [el.innerText,(fg >= max ? (fg+.05)/(max+.05) : (min+.05)/(fg+.05)).toFixed(2)]
     }
-    return [...document.querySelectorAll('#townStage,.town-visit-list button,.camp-pin span,#btnPlay b,#btnPlay small,#tParts')].map(read)
+    return [...document.querySelectorAll('#townStage,.town-visit-list button,.camp-pin span,#btnPlay b,#sortieLevel,#tParts')].map(read)
    }"""
 
 with sync_playwright() as pw:
@@ -51,6 +51,11 @@ with sync_playwright() as pw:
             assert min(box["width"], box["height"]) >= 44, box
             assert box["x"] >= 0 and box["x"] + box["width"] <= w + .1, box
             assert box["y"] >= top and box["y"] + box["height"] <= h - bottom, box
+        badge = page.locator(".town-dock > #sortieLevel")
+        assert badge.is_visible() and "레벨" in badge.inner_text()
+        play = page.locator("#btnPlay")
+        assert badge.bounding_box()["x"] + badge.bounding_box()["width"] < play.bounding_box()["x"]
+        assert play.evaluate("e => getComputedStyle(e).boxShadow") == "none"
         visit = page.locator(".town-visit-list").bounding_box()
         assert visit["y"] + visit["height"] + 8 <= page.locator(".camp-pin").first.bounding_box()["y"]
         style = page.add_style_tag(content="[data-camp] * {-webkit-text-fill-color:transparent!important;text-shadow:none!important}")
