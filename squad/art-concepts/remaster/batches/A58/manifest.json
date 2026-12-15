@@ -783,14 +783,13 @@
   },
   "limits": "Atlas size and source mapping verified, raw visual review only. Some red/gray edge fringes visible in atlas (especially trees/stalls); whether visible in gameplay unknown. Active scene-by-scene coverage, 51 logical IDs, fallback composition and performance not fully verified. Do not declare no defect or rebuild all. 7-U3 real-screen selection pending.",
   "vd06": {
-    "version": "VD06-V1-03",
+    "version": "VD06-V1-04",
     "tool": "ImageGen",
     "selection": "adopted for V1",
     "runtimeAdoption": true,
-    "source": "squad/art-concepts/town/vd06-v3.png",
+    "source": "squad/art-concepts/town/vd06-v4.png",
     "references": [
-      "15da421a:squad/art-concepts/town/vd06-v2.png",
-      "User-provided V01 village screenshot (twilight palette)"
+      "4866baa4:squad/art-concepts/town/vd06-v3.png"
     ],
     "product": "squad/assets/town/vd06.webp",
     "dimensions": [
@@ -801,23 +800,22 @@
       "sRGB plate with CSS saturation 0.8 / brightness 0.92 / contrast 0.96",
       "masked original lights and ember",
       "upgrade-driven workshop light",
-      "9-slice UI, anchors and notices"
+      "flat navy HUD, 1px gold border, independent level badge and CSS masked line icons"
     ],
     "anchors": "squad/assets/firstcamp.js",
     "scope": "First settlement only. A58 legacy atlas review unchanged.",
-    "previous": "15da421a:squad/art-concepts/town/vd06-v2.png",
+    "previous": "4866baa4:squad/art-concepts/town/vd06-v3.png",
     "uiSources": [
-      "squad/art-concepts/town/vd06-icons.png",
-      "squad/art-concepts/town/vd06-plates.png",
-      "squad/art-concepts/common-emblem/squad-emblem-simple-v01.png"
+      "squad/assets/town/camp-tabs.svg"
     ],
     "uiProducts": [
+      "squad/assets/town/camp-tabs.svg"
+    ],
+    "retiredUI": [
+      "squad/assets/town/camp-wing.webp",
       "squad/assets/town/camp-icons.webp",
       "squad/assets/town/camp-plate.webp",
       "squad/assets/town/camp-go.webp"
-    ],
-    "retiredUI": [
-      "squad/assets/town/camp-wing.webp"
     ]
   }
 }
