@@ -1,14 +1,22 @@
-# ART-TECH-SPEC — S9-D / AR-I-U02 제품 에셋 기술 규격 v0.1
+# ART-TECH-SPEC — S9-D / AR-I-U02 제품 에셋 기술 규격 v0.2 — HD2
 
-2026-12-14 KST. **제작 준비 GO(아래 확정 계약), 제품 파생 권장안 PILOT, 런타임 신규 적용·성능 합격 HOLD.** 이 문서는 [ART-PIPELINE](ART-PIPELINE.md)의 제품 기술 인계이며 [ART-HANDOFF-CONTRACT](ART-HANDOFF-CONTRACT.md)와 [ART-HANDOFF-SCHEMA](ART-HANDOFF-SCHEMA.json)를 대체하지 않는다. ART-DELIVERY.json만 납품/승인/binding 정본. 별도 SSOT·catalog·runtime 변경 없음. 기존 ADOPTED Master/Clean/모션, READY·CD-BAL·제품 버전·전체 동등성 표 변경 금지.
+2026-12-15 KST. **HD2 전투 렌더링 2배 기준 LOCK(사용자 결정 및 #402 머지), 신규 고해상도 파생 규격 PILOT, 실제 적용·성능 검증 별도.** 이 문서는 [ART-PIPELINE](ART-PIPELINE.md)의 제품 기술 인계이며 [ART-HANDOFF-CONTRACT](ART-HANDOFF-CONTRACT.md)와 [ART-HANDOFF-SCHEMA](ART-HANDOFF-SCHEMA.json)를 대체하지 않는다. ART-DELIVERY.json만 납품/승인/binding 정본. 별도 SSOT·catalog·runtime 변경 없음. 기존 ADOPTED Master/Clean/모션, READY·CD-BAL·제품 버전·전체 동등성 표 변경 금지.
+
+## HD2 현행 기준 — 아트 전담 먼저 읽기 (LOCK)
+
+- [#402](https://github.com/Ssuuks/Webpages/pull/402) 머지 `10e4a4c4721ae7d4d183b3b59ad389bcf3108c9b`, [#403](https://github.com/Ssuuks/Webpages/pull/403) 머지 `4742bfd2d994a278af9bbc4b937a60a2e948b23f`로 HD2 유지. 최신 확인 main `cf39b0ae0a5de350b86b480ec2241090df5e9bf9`의 render.js에서 battlePixelScale(high=2, low=1), resizeSurface, groundPixelView, info.bufferW/H 확인. 신규 전투 아트는 일반 2× 실제 픽셀을 활용할 수 있도록 제작하며 저사양은 기존 1×를 유지한다.
+- 논리 px, worldSize, 투영, 접지점, HUD/컷인, CSS 이동, 판정은 변경 대상 아님. 390×844 CSS/DPR3 예: 논리 195×422, 실제 high 390×844, low 195×422. 기기별 실제 값은 info.BW/BH(논리), bufferW/H(실제), pixelScale, DPR을 기록. high의 픽셀 수 및 단일 RGBA 버퍼는 4배(82,290→329,160 px; 약 0.314→1.256 MiB CALC). 전체 프레임 비용/메모리가 4배라는 뜻은 아님.
+- 현재 적용: 도로/지면 직접 2× 샘플링, Canvas2D 논리 좌표 2× transform, 기존 도트 atlas/하늘·산·관람차는 원본 상세도 유지(확대). 신규 HD sprite atlas/binding은 미구현. 기존 저해상도 파일을 확대 저장해 HD 완료로 보고하지 않는다. 고해상도 Clean에서 직접 별도 파생; 기존 atlas의 drawImage destination 크기는 논리 px/기존 worldSize를 유지하고 source rect만 2× 대응하도록 후속 구현. 실제 파일럿 1개 후 양산/적용; low에서도 동일 외형/접점/표시 상자 유지. 신규 원화 재생성·일괄 교체·READY 승격 금지.
+- 본대 티어별 신규 HD bake 기준: 1인 28×28, 10인 36×36, 100인 44×44, 1000인 60×44. 특수병 대표 28×30, 대장 36×44, 일반 적 대표 28×30, 사막 보스 대표 112×108은 해당 기존 논리 box의 2× 후보(원근/종류/LOD/실물 비율에 따라 다름). 기존 §3 중간 rendition 상자는 유지; 최종 source rect와 anchor는 실물 검수 후 확정. 전투 외 마을/VN/컷인/HUD에 일괄 2× 강제 금지. BT-B 컷인은 현행 384×384 alpha WebP 9개(별도 슬롯, #409), 기존 전신/모션 원본 보존. 마을/VN 신규 트랙의 실제 규격은 각 제품 PR이 우선한다.
+- 성능 §5~6은 #389의 HD2 이전 역사 baseline과 목표. HD2 실기/CI 재검증과 신규 atlas A/B는 별도이며 미실행. 아트 제작/규격 인수는 진행 가능; 실기 미검증을 원화 제작 중단 사유로 쓰지 않는다.
 
 ## 0. 기준과 증거 등급
 
-- 개발 base chat/engine-ar-s8-s9-product-equivalence = 1c4d9fec041346ff4a85098ec77bd8a2c1f65fc1 (#389 merged). #389 exact 검증 f6d62162d01b789e7dd2e2b51cc6fe3da1c951c1, [CI 653/653](https://github.com/Ssuuks/Webpages/actions/runs/49239000381) 및 [C 종료 실측](br-c-functional-analysis/S9-C-BROWSER-CLOSURE.md), [C 1차](br-c-functional-analysis/S9-C-BROWSER-RESULTS.md), [#384](https://github.com/Ssuuks/Webpages/pull/384) 기존 판정 증거 인수. 독립 재실행 아님.
-- 아트/정책 참조 main f6dcfab61ba6ef2464d2bc921dac7db866dffa57: AGENTS, TOBE §1.1, AR-ARCHITECTURE, ART-PIPELINE, HANDOFF 및 schema. #366 과거 merged/revert 이후 개발 브랜치 계속 사용, [WORKBOARD](br-c-functional-analysis/AR-S8-S9-WORKBOARD.md) 참조. main과 개발 branch는 diverged; 최종 승계 때 최신 아트/정책 보존. 지금 main에 머지하거나 되돌리지 않는다.
-- [AR-U01-U03-P03-HANDOFF](br-c-functional-analysis/AR-U01-U03-P03-HANDOFF.md), [AR-EQ-TRACE](br-c-functional-analysis/AR-EQ-TRACE.tsv)의 공식 판정은 총괄 소유.
+- 개발 base chat/engine-ar-s8-s9-product-equivalence = 1c4d9fec041346ff4a85098ec77bd8a2c1f65fc1 (#389 merged). #389 exact 검증 f6d62162d01b789e7dd2e2b51cc6fe3da1c951c1, [CI 653/653](https://github.com/Ssuuks/Webpages/actions/runs/49239000381) 및 [C 종료 실측](https://github.com/Ssuuks/Webpages/blob/1c4d9fec041346ff4a85098ec77bd8a2c1f65fc1/squad/work/base-remaster/br-c-functional-analysis/S9-C-BROWSER-CLOSURE.md), [C 1차](https://github.com/Ssuuks/Webpages/blob/1c4d9fec041346ff4a85098ec77bd8a2c1f65fc1/squad/work/base-remaster/br-c-functional-analysis/S9-C-BROWSER-RESULTS.md), [#384](https://github.com/Ssuuks/Webpages/pull/384) 기존 판정 증거 인수. 독립 재실행 아님.
+- 아트/정책 참조 main f6dcfab61ba6ef2464d2bc921dac7db866dffa57: AGENTS, TOBE §1.1, AR-ARCHITECTURE, ART-PIPELINE, HANDOFF 및 schema. #366 과거 merged/revert 이후 개발 브랜치 계속 사용, [WORKBOARD](https://github.com/Ssuuks/Webpages/blob/1c4d9fec041346ff4a85098ec77bd8a2c1f65fc1/squad/work/base-remaster/br-c-functional-analysis/AR-S8-S9-WORKBOARD.md) 참조. main과 개발 branch는 diverged. 이 항목은 역사적 출처이며 최신 main에는 문서만 승계한다. 과거 개발 브랜치의 제품 코드/동등성 표를 다시 머지하지 않는다.
+- [AR-U01-U03-P03-HANDOFF](https://github.com/Ssuuks/Webpages/blob/1c4d9fec041346ff4a85098ec77bd8a2c1f65fc1/squad/work/base-remaster/br-c-functional-analysis/AR-U01-U03-P03-HANDOFF.md), [AR-EQ-TRACE](https://github.com/Ssuuks/Webpages/blob/1c4d9fec041346ff4a85098ec77bd8a2c1f65fc1/squad/work/base-remaster/br-c-functional-analysis/AR-EQ-TRACE.tsv)의 공식 판정은 총괄 소유.
 - **OBS** = #389 실측을 그대로 인수하거나 이 세션에서 원격 코드/파일 header를 확인한 사실(구분 표시). **CALC** = 식으로 계산한 값; 실측 아님. **LOCK** = 기존 계약에서 그대로 확정 가능한 제작/좌표 규칙. **PILOT** = 권장 제품 파생/예산, 대표 파일 화면 및 성능 비교 후 승격. **HOLD** = 아직 증거 부족/미구현. Galaxy 실제, 신규 브라우저/동일 모션 인코딩 비교는 미실행(현 환경 원격 GitHub 읽기/쓰기 가능, git clone 네트워크 및 제품 실행 불가). 새 수치를 기존 실측으로 표기하지 않는다.
-- main ART-DELIVERY 원격 JSON parse: 137 demands, 5 assets, 23 bindings; 본 작업은 기존 행 무수정. 예: 승인된 mungchi 초상 336×505 WebP 50,060B, contain, [0.5,0.5]. 이는 신규 초상 전수 규격 승인 아님.
+- 역사적 #390 원장 스냅샷: 137 demands, 5 assets, 23 bindings; 본 문서는 원장 분모의 정본이 아니다. 현행 수치는 ART-DELIVERY 및 #409에서 조회한다. 예: 승인된 mungchi 초상 336×505 WebP 50,060B, contain, [0.5,0.5]. 이는 신규 초상 전수 규격 승인 아님.
 
 ## 1. 세 단계 및 공통 LOCK
 
@@ -20,27 +28,27 @@
 
 좌표(LOCK): cropRect/frame rect = 원본 좌상단 정수 px [x,y,w,h], 각 frame rect 내 anchor=[ax/w,ay/h] (0~1). 실제 접지 픽셀을 찍고 x/y 분수값 및 단위를 기록; 하단 여백이 있는 경우 무조건 (0.5,1) 금지. 발·바퀴·건물 문턱 등 같은 세계 접점 기준. 프레임별 root 이동 방지: 동일 canvas/기준선, 움직이는 소품 포함 union bounds, per-frame rect/anchor 명시. 투명 여백은 필수 형상 및 1~2px 제품 셀 extrusion/gutter 검토(필터·패커에 따라); 임의 전신 10% crop 강제 금지. 엔진 warning shape는 별도 projection, 가독성 저하 시 VFX를 줄이지 경고를 제거하지 않는다.
 
-필터: 현 pixel canvas nearest 유지, 신규 회화 원화는 오프라인 축소 시 고품질 alpha-aware filter 후 최종 픽셀 확인, 일반 DOM illustration linear. 투명 RGB fringe/isolated alpha 검사. DPR을 이유로 모든 전투 원화를 3배 버퍼에 상주시킬 필요 없음. 기존 canvas 렌더링 비율 유지.
+필터: 현 pixel canvas nearest 유지, 신규 회화 원화는 오프라인 축소 시 고품질 alpha-aware filter 후 최종 픽셀 확인, 일반 DOM illustration linear. 투명 RGB fringe/isolated alpha 검사. DPR을 이유로 모든 전투 원화를 3배 버퍼에 상주시킬 필요 없음. 기존 논리/CSS 비율 유지; 실제 high backing buffer 2×, low 1×.
 
 ## 2. 실제 표현 경로 및 OBS
 
-코드 기준은 위 개발 base. 파일 링크는 해당 브랜치 경로이며 심벌이 권위.
+아래 비-HD2 OBS 및 실측은 위 역사 개발 base 기준이다. HD2 변경은 상단 LOCK 및 최신 main 확인이 우선한다. 마을/VN의 현행 제품 트랙은 별도 최신 코드/승인 PR을 확인한다.
 
 | 경로 | OBS (코드 확인) |
 |---|---|
-| [render.js](../../assets/render.js) pickBuffer / resize / lensOpt / layout | 기기 px 기준 도로 기둥 190 내부 px 근처(160~220 선호), 정수 K=1..12 선택, 실제 viewport VW/VH 및 CSS 정렬. 390×844에서 관측 195×422. 다른 비율·DPR은 실제 pickBuffer 출력 사용. 보스 dolly 보정, far high 180 / low 150. |
-| render.js TIER / formationPlan / drawMember | 1,10,100,1000 worth → 14×14 /18×18 /22×22 /30×22 버퍼 px 코드 기준. 대형은 표시 폭/줄에 맞춰 묶음 선택; 병력 수가 곧 sprite 수가 아님. 1000단계 실제 최대 동시 수 미계측. 기존 사격/걷기 표시 전용. |
+| [render.js](../../assets/render.js) pickBuffer / resize / lensOpt / layout | 기기 px 기준 도로 기둥 190 내부 px 근처(160~220 선호), 정수 K=1..12 선택, 실제 viewport VW/VH 및 CSS 정렬. #389 390×844에서 관측 195×422(논리); #402 이후 high 실제 390×844, low 195×422(코드 계산). 다른 비율·DPR은 실제 pickBuffer 및 bufferW/H 출력 사용. 보스 dolly 보정, far high 180 / low 150. |
+| render.js TIER / formationPlan / drawMember | 1,10,100,1000 worth → 14×14 /18×18 /22×22 /30×22 논리 px 코드 기준. high의 대응 실제 px는 28×28 /36×36 /44×44 /60×44. 대형은 표시 폭/줄에 맞춰 묶음 선택; 병력 수가 곧 sprite 수가 아님. 1000단계 실제 최대 동시 수 미계측. 기존 사격/걷기 표시 전용. |
 | render.js drawSpecial / drawHero | 특수병 slotPos 최대 4번째 자리가 존재; 별도 영웅 heroZ. 기존 atlas frame과 고정 anchor 사용. 전체 지원/최대 동시 모션 수로 추정하지 않음. |
 | render.js drawFoe / drawBoss / drawRow / drawWall / drawFx | 적 want=projected P.s×WORLD_H/(원본 frame h-2), 1/.75/.5 LOD; 보스 want=P.s×6.4/(frame h-2), 1/.75/.5/.33 LOD, 1 상한. 원근/종류별 실제 범위는 대표 실측 외 미확정. 경고·벽·피해는 기존 geometry/cue. |
 | [pix/atlas.js](../../assets/pix/atlas.js) createAtlas / draw / createBiomeCache | 실제 코드 sheet→frame record→drawImage(r.img,sx,sy,w,h,round(x)-ax,round(y)-ay,w,h). 1024 일반 페이지, 256 소형 페이지; biome cache keep=3(render.js). 준비 후 lateBake=0 계약. 기존 sprite sheet/variant/LOD/anchor와 연결. 새 arbitrary WebP 파일 직접 적용 경로를 확인하지 못함. |
 | [townart.js](../../assets/townart.js), [townworld.js](../../assets/townworld.js) atlasDraw / drawAgent 계열 | atlas 2048×1215, rect와 별도 logical w/h; 하단 중앙 접지. camp0..3 logical 91×69.7~111×92.7, house 110.3×107.5. town cast 72×96 source tile, 코드 draw 배율 .265(원 tile 가정 약 19×25 논리 px; 실제 frame 재가공/화면 배율 확인 필요). viewport scale=overview min(w/768,h/432), wide max, 기본 max(w/360,h/(432+42)); DPR 최대 2. |
 | [townscene.js](../../assets/townscene.js) | scene 768×432 (16:9), 검수 grid 768×512 y 환산. 별도 배경/동선/클릭 영역 분리. 새 배경이 클릭 hit 영역을 바꾸지 않음. |
 | [settlementart.js](../../assets/settlementart.js), [settlement.css](../../assets/settlement.css), [storyview.js](../../assets/storyview.js) | 기존 초상 3×3 192px tile, 9인, 576×576; canvas fallback. 대화 painted face 70 CSS px, ≤440px에서 55px(outer57), deck34/pick49. CG cover, width min(100%,940px), height 100%, 기본 focal 50%/40%, 일부 장면 개별 focal, 52% 이하부터 mask fade. 11인/new registry 연결·fullbody/CG 신규 slot은 확인된 코드 밖; 임의 구현 금지. |
-| [ART-HANDOFF](ART-HANDOFF-CONTRACT.md) §1,3,7 | 생성 runtime registry는 승인 delivery의 결과라는 계약. 이 브랜치의 현행 전투는 직접 atlas, 마을/대화는 legacy mapping 사용. app/catalog 및 main import 확인 범위에서 일반 artKey registry가 전투/마을 전체에 연결됐다는 증거 없음. READY를 실제 적용으로 간주하지 말고 후속 담당이 승인 binding의 기존 생성/resolve 경로만 연결. |
+| [ART-HANDOFF](ART-HANDOFF-CONTRACT.md) §1,3,7 | 생성 runtime registry는 승인 delivery의 결과라는 계약. 역사 개발 base의 전투는 직접 atlas, 마을/대화는 legacy mapping 사용. app/catalog 및 main import 확인 범위에서 일반 artKey registry가 전투/마을 전체에 연결됐다는 증거 없음. READY를 실제 적용으로 간주하지 말고 후속 담당이 승인 binding의 기존 생성/resolve 경로만 연결. |
 
-#389 OBS: 390×844 CSS / 195×422 buffer (DPR3 Chromium). 사각형은 padding 포함, 피격 박스 아님.
+역사적 #389 OBS: 390×844 CSS / 195×422 buffer (DPR3 Chromium). #402 high 실제 px는 아래 CSS px와 같은 수치(CALC); 내부 px 열은 논리 좌표이며 실제 신규 source rect 승인 아님. 사각형은 padding 포함, 피격 박스 아님.
 
-| 대상 | 내부 px | CSS px | 기존 pivot px / anchor(정규화) |
+| 대상 | 논리 px(기존) | CSS px / HD2 대응 실제 px(CALC) | 기존 pivot px / anchor(정규화) |
 |---|---:|---:|---|
 | 1 / 1000 병력 | 14×14 / 30×22 (코드) | 28×28 / 60×44(해당 2배 조건 계산) | 실제 frame 조사 필요; 하단 접점 |
 | 10 | 18×18 | 36×36 | (9,17) / (0.5,17/18) |
@@ -56,15 +64,15 @@
 
 ## 3. 유형별 제작/납품 실무표 (PILOT 크기와 파일 예산)
 
-아래 해상도는 납품 중간 rendition 권장 상자(W×H px, 내용물 비율 보존, 필요 시 확장), 기존 atlas 실제 baked frame 크기가 아니다. 기존 active slot에는 기존 rect/anchor 계약대로 오프라인 bake; 64px/128px 파일을 새로 매 frame decode하지 않는다. 예산 KiB=1024B, MiB=1024²B; 목표를 초과하면 대표 1개 비교/사유 제출(무조건 품질 저하 금지), 개별 파일 초과가 자동 출시 금지나 READY 승인으로 이어지지 않는다.
+아래 해상도는 납품 중간 rendition 권장 상자(W×H px, 내용물 비율 보존, 필요 시 확장), 기존 atlas 실제 baked frame 크기가 아니다. 기존 active slot은 논리 rect/anchor 유지. 신규 HD2 bake는 아래 기준으로 원본에서 직접 파생하고, 런타임 source/destination 분리 후 적용; 64px/128px 파일을 새로 매 frame decode하지 않는다. 예산 KiB=1024B, MiB=1024²B; 목표를 초과하면 대표 1개 비교/사유 제출(무조건 품질 저하 금지), 개별 파일 초과가 자동 출시 금지나 READY 승인으로 이어지지 않는다.
 
 | 유형 | 신규 Master 권장(기존 불변) / 비율 | Production 권장 / 형식 | 개별 전송 목표 / 검수 |
 |---|---|---|---|
-| 병력 1·10·100 | 512~1024 long edge SD, 1:1 | 64×64 셀, RGBA PNG→기존 atlas, 14/18/22 내부 px bake | 정적 ≤16KiB, clip sheet ≤128KiB; 무기·머리 잘림/티어 실루엣, 실제 3단계 |
-| 1000 전차 | 768~1024 long edge, 4:3 가까운 자연 비율 | 96×72 셀→30×22 기존 bake | 정적 ≤24KiB, sheet ≤192KiB; 바퀴 접지/차체 폭, 상징 |
-| 특수병/대장 | SD 512~1024, 3:4 또는 자연 비율. 대장 Clean 고해상도 별도 | 특수병 64×80, 대장 80×96, RGBA→atlas | 정적 ≤24KiB, sheet ≤192KiB. 14×15/18×22 실화면에서 병과/무기 구분; 컷인과 분리 |
-| 일반 적/정예 | 512~1024 long, 1:1~3:4 자연 비율 | 64×80, 대형은 96×96; PNG→atlas, 기존 LOD | 정적 ≤24KiB, sheet ≤192KiB; 정예 표시/타격 cue/원근별 가독성 |
-| 보스/대왕 | 1024~2048 long, 조형 우선 | 192×192 상자, 가로형 256×192; PNG→atlas, 기존 1/.75/.5/.33 | 정적 ≤80KiB, sheet ≤512KiB; 사막 56×54, 최전방/최원거리·대왕 표식, 컷인 분리 |
+| 병력 1·10·100 | 512~1024 long edge SD, 1:1 | 64×64 셀, RGBA PNG→기존 atlas, 28/36/44 실제 px HD2 bake 후보(논리 14/18/22 유지) | 정적 ≤16KiB, clip sheet ≤128KiB; 무기·머리 잘림/티어 실루엣, 실제 3단계 |
+| 1000 전차 | 768~1024 long edge, 4:3 가까운 자연 비율 | 96×72 셀→60×44 HD2 bake 후보(논리 30×22 유지) | 정적 ≤24KiB, sheet ≤192KiB; 바퀴 접지/차체 폭, 상징 |
+| 특수병/대장 | SD 512~1024, 3:4 또는 자연 비율. 대장 Clean 고해상도 별도 | 특수병 64×80, 대장 80×96, RGBA→atlas | 정적 ≤24KiB, sheet ≤192KiB. 28×30/36×44 HD2 대표 실제 px(논리 14×15/18×22)에서 병과/무기 구분; 컷인과 분리 |
+| 일반 적/정예 | 512~1024 long, 1:1~3:4 자연 비율 | 64×80, 대형은 96×96; PNG→atlas, 기존 LOD 및 2× source rect 후보 | 정적 ≤24KiB, sheet ≤192KiB; 정예 표시/타격 cue/원근별 가독성 |
+| 보스/대왕 | 1024~2048 long, 조형 우선 | 192×192 상자, 가로형 256×192; PNG→atlas, 기존 1/.75/.5/.33 | 정적 ≤80KiB, sheet ≤512KiB; 사막 대표 112×108 HD2(논리 56×54), 최전방/최원거리·대왕 표식, 컷인 분리 |
 | 장애물/함정/게이트 | 512~1024, 물체 형상 자연 비율 | 32~128 long, 게이트 panel 기존 코드 조합; PNG/WebP alpha→atlas | 소품 ≤16KiB, 큰 장애물 ≤48KiB, sheet ≤192KiB. 수치/연산/위험 표시와 안전 간격은 코드, 가림 금지 |
 | 마을 이동 캐릭터 | 승인 Clean 원본, 3:4~9:16 | 96×128 또는 기존 72×96 atlas tile 재사용, PNG/WebP alpha; 동선 발점 | 정적 ≤32KiB, 행동 sheet ≤256KiB; 19×25 논리 px는 추정만, 실제 CSS·줌 최대 확인 |
 | 마을 건물·시설·소품 | 768~1536 long, 건물 자연 비율 | 소품 64~128 long, 건물 256~512 long, atlas ≤2048 edge 목표, PNG/WebP | 소품 ≤32KiB, 건물 ≤128KiB, 지역 atlas ≤768KiB; 문턱/기초 하단, hover/hit zone 별도 |
@@ -107,7 +115,7 @@ OBS: #362 원격 보고서의 실제 Pillow 전체 decode 59/59, 100ms/frame, lo
 
 동일 모션 시험(잔여): #362 영차 29 frame을 임시 scratch에서 lossless decode, 공통 alpha/anchor/union crop 확인. (A) 360×640 WebP, (B) 같은 frame/시간의 정적 sheet, (C) 실제 마을 축소 96×128 WebP/시트, (D) 정적 fallback, 모두 동일 source & output crop/scale, frame duration/loop와 reference PNG 대비 alpha/경계 차이 기록. compressed bytes, decode median/p95, decoded surface/actual heap+GPU 가능 범위, first draw, 1/2/4명의 동일 화면에서 frame 분포/추가 draw, 화면 이탈/일시정지/low/error 후 CPU·재개 동작 비교. source 변경·전체 모션 재압축 금지. scratch 결과만 제출; 새로운 runtime binding은 별도 승인. 직접 decode/시각/브라우저 재생 검증이 없어 이 비교 완료는 HOLD.
 
-## 5. 성능 OBS 및 해석
+## 5. 성능 OBS 및 해석 — HD2 이전 역사 기준선
 
 #389 실제 생성 L1 저부하(초기12명): 100 rAF 간격 1× p95 16.7/16.7ms, 4× 16.7/16.8ms, >50ms 0. drawMs snapshot 약 0.92→3.83 / 1.00→3.78ms(분포 아님). L1 low 부하 tick/p50/p99/동시 부하 전체 미계측.
 
@@ -118,13 +126,13 @@ OBS: #362 원격 보고서의 실제 Pillow 전체 decode 59/59, 100ms/frame, lo
 | 1× | 16.7/16.8/16.8 | .6/1.4/2.0 | 1.4/2.2/3.1 | 0/240=0% |
 | CPU4× 2회 | 16.7/33.5~50/99.9~100.1 | 2.1~2.3/5.0~6.9/16.2~19.9 | 5.2~5.6/9.3~9.5/15.1~19.9 | 7/240=2.92%, 12/240=5% |
 
-기존 품질 한 회 high→low, 한 회 high 유지. 4× 저장/reload 동일 tick, 조향 x0→-4.4 확인(반대방향 차선 제약). **CPU4×는 Galaxy 성능으로 환산 금지, 표는 합격선 아님.** tick/draw 서로 다른 분포의 p95를 빼거나 더해 기타 시간을 산출하지 않는다. 같은 프레임 timestamp에서 raw rAF interval, 실제 step 총합(0~5), draw, app projection/event/HUD/save dispatch, 전체 callback CPU time, residual=callback CPU−계측 구간 합을 각각 기록. IDB async 완료 latency 별도. callback 밖 wait/paint/composite/GC는 raw interval과 callback CPU를 구분해 기술하고 중복 계상하지 않는다. 기존 0.1s clamp는 게임 진행용이지 측정용 아님.
+HD2 이전 기존 품질 한 회 high→low, 한 회 high 유지. 4× 저장/reload 동일 tick, 조향 x0→-4.4 확인(반대방향 차선 제약). **CPU4×는 Galaxy 성능으로 환산 금지, 표는 합격선 아님.** tick/draw 서로 다른 분포의 p95를 빼거나 더해 기타 시간을 산출하지 않는다. 같은 프레임 timestamp에서 raw rAF interval, 실제 step 총합(0~5), draw, app projection/event/HUD/save dispatch, 전체 callback CPU time, residual=callback CPU−계측 구간 합을 각각 기록. IDB async 완료 latency 별도. callback 밖 wait/paint/composite/GC는 raw interval과 callback CPU를 구분해 기술하고 중복 계상하지 않는다. 기존 0.1s clamp는 게임 진행용이지 측정용 아님.
 
 최종 대표 장면(기존 생성/승인 fixture만): A L1 시작12→자연 게이트 증가, B 캠페인 대장/특수병 혼성 및 보스 경고, C 실제 17→18 생성 구간, D 정규 HP 18대왕/소환·광역→19 선택, E 방어 시설/보스, F 마을 이동/동료 및 대화/CG. C를 현 고부하 baseline으로 사용, D/E/F 신규 실측 필요. 최대 부하는 현재 허용 생성에서 관측; 엔진 cap(병력 999,999,999,999 등) 강제 주입 금지. oracle #280(c8e037a9b3da520f09ee154a573154ffab7cd5df)과 현 제품은 전투/생성 구조가 달라 동일 seed만으로 동일 work 보장 안 됨. 실제 동일 scene/entity count/cue/버퍼가 재현될 때만 A/B; 아니면 현 제품에서 정적 fallback↔대표 신규 파생 A/B 동일 checkpoint/입력 기록. 여기서 oracle A/B 미실행.
 
 ## 6. 제품 예산 및 합격 목표 (PILOT, 총괄 승인·실기 전 PASS 아님)
 
-60Hz 16.67ms 단위. 1× #389 18구간 p95 tick1.4/draw2.2는 각각 기준점이지 같은 프레임 합 아님. 기존 4× 꼬리 실패를 숨기지 않는다. 다음은 **초기 설계 예산**: 여유를 남기고 증분을 제한하려는 목표이며 모든 기기 보장 아님.
+60Hz 16.67ms 단위. HD2 적용 후 실측 없음; 아래 목표는 유지하되 실제 high/low 별도 측정. CPU 1× #389 HD2 이전 18구간 p95 tick1.4/draw2.2는 각각 기준점이지 같은 프레임 합 아님. 기존 4× 꼬리 실패를 숨기지 않는다. 다음은 **초기 설계 예산**: 여유를 남기고 증분을 제한하려는 목표이며 모든 기기 보장 아님.
 
 | 측정 | 60Hz 중급 실제 Galaxy 목표 | low/저사양 허용 목표 | 대표 신규 적용 A/B |
 |---|---|---|---|
@@ -148,7 +156,7 @@ OBS: #362 원격 보고서의 실제 Pillow 전체 decode 59/59, 100ms/frame, lo
 
 ## 7. 자동 저사양 정책
 
-main.js frame(4390~4445), applySettings: dtReal=min(0.1,max(0,delta)); play 중 수동 low/autoLow 아닌 경우 120 frame rolling mean >0.024s → autoLow true; render.setQuality low. 코드 확인: quality 변경은 projection far180→150, 일부 VFX·glow·muzzle·날씨 감소, pickBuffer 자체는 동일(기존 F31-10 390×844 DPR2 high/low 195×422 인수). 신규 에셋을 위해 렌더러 재설계/해상도 알고리즘 신설 금지.
+main.js frame(4390~4445), applySettings: dtReal=min(0.1,max(0,delta)); play 중 수동 low/autoLow 아닌 경우 120 frame rolling mean >0.024s → autoLow true; render.setQuality low. 코드 확인: quality 변경은 projection far180→150, 일부 VFX·glow·muzzle·날씨 감소, pickBuffer 자체는 동일(역사 F31-10). #402 이후 pickBuffer 논리 좌표는 동일하지만 resizeSurface가 high 2×→low 1× 실제 버퍼를 재할당한다. 수동/자동 전환 시 일회성 할당/GC 및 화면 깜빡임 검수. 별도 해상도 알고리즘 신설 불필요.
 
 CALC: 120프레임 중 7개 100ms + 113개 16.7ms이면 평균 약21.56ms, 24ms 미만이라 꼬리 5.83%여도 전환하지 않을 수 있다. #389 한 회 전환/한 회 미전환 및 p99 약100ms와 부합하는 위험 설명이며 동일 구간 인과 증명 아님. dt clamp도 긴 stall을 과소반영. 자동 low 전환 후에도 꼬리가 남는지 실기/동일 생성 checkpoint 비교 필요.
 
@@ -159,12 +167,12 @@ CALC: 120프레임 중 7개 100ms + 113개 16.7ms이면 평균 약21.56ms, 24ms 
 1. 최신 main의 ART-PIPELINE/AP와 기존 demand 조회. AP2 티어 색/실루엣, 특수병 4종, AP4 총기 3개 채택 원화/공통 탄종 기호, AP1 11 Clean과 승인 모션을 그대로 사용한다. 기존 정적 필수 순서, 신규 애니메이션 이연 정책 유지. 승인된 역할/슬롯 없는 에셋을 만들지 않는다.
 2. 기존 파일 이름의 버전/owner 관행 유지. 신규 파생 권장: subject-usage-pose-vNN.ext 또는 기존 manifest 규칙; 명시 role/variant/facing, frame rect 및 durationMs, cropRect/anchor/worldSize와 단위, fit/filter/alpha, sourceRef. 파일명으로 actorId·assetKey·visibility 추론 금지(moru↔fox 명시).
 3. Master/Clean 별도 보존; 원화 source path/commit/blob, output bytes/dimensions/mime/sha256/gitBlobSha/alpha/frame metadata를 기존 제작 manifest에 기록. 실제 파일/해시/치수/알파 검사 도구 결과만 개발 담당에게 전달. 기존 ART-HANDOFF schema를 그대로 검증; 새 assetId는 승인 rendition, 안정 assetKey는 기존 demand 사용, 동일 binding 하나, fallback 승인/visibilityRef 필수. schema 미지원 신규 animation format은 임의 필드 추가하지 말고 기술 검토.
-4. 이 문서로 READY 승격·새 manifest SSOT·제품 코드 배선 승인하지 않음. 제품 적용은 UX가 기존 renderer 경로의 sprite rect/anchor/cue와 맞추고 실제 화면 evidence, exact SHA CI 및 해시/저장 무변이 검증. 아트 총괄은 별도 승인. ART-PIPELINE의 main 최신본에 이 문서 링크를 승계 시 추가하도록 인계(분기 내 오래된 ART-PIPELINE을 편집하면 최신 아트 변경을 덮을 위험이 있어 무수정).
+4. 이 문서로 READY 승격·새 manifest SSOT·제품 코드 배선 승인하지 않음. 제품 적용은 UX가 기존 renderer 경로의 sprite rect/anchor/cue와 맞추고 실제 화면 evidence, exact SHA CI 및 해시/저장 무변이 검증. 아트 총괄은 별도 승인. ART-PIPELINE 및 ART-DELIVERY의 최신 원장에 이 문서 링크를 연결(#409와 조정), 과거 분기 파일은 덮지 않는다.
 
 | 아트 담당 지금 가능 | 제품 적용 전 남은 일 |
 |---|---|
 | 병력/특수병/일반 적/보스/장애물의 승인 원화와 개별 정적 파생 1개씩, 명확한 접지선 및 자연 비율. | 대표 제품 bake/실화면 320×640+390×844, 모든 필수 프레임/원근/피해경고 경계, 정확한 max draw 수 |
-| 마을 캐릭터/건물/시설/소품 Master/Clean, 16:9 마을 배경, 기존 클릭 좌표/개별 anchor 참조 | 실제 확대·viewport crop/동시 표시 및 scene cache 예산 |
+| 마을 캐릭터/건물/시설/소품 Master/Clean, 16:9 마을 배경, 기존 클릭 좌표/개별 anchor 참조 | 실제 확대·viewport crop/동시 표시 및 scene cache 예산(VD04 최신 승인 별도) |
 | 초상/전신/CG 원본 유지 및 192 tile/360×640/720×1280 등 대표 파생 후보 | 상세 슬롯 크롭·컷인·11인 공개 가드 및 CG fallback |
 | 아이콘·HUD·VFX 승인 디자인에 맞춘 작고 선명한 정적 glyph 후보 | 실제 작은 UI/전투 식별성, 기존 binding |
 | 기존 대기/행동 모션 원본 보존, 필요 시 영차 1개 파일럿용 파생(별도 승인) | 동일 source codec/메모리/시간/알파 및 1·2·4 동시 비교, 저사양/화면 이탈; 일괄 제작 금지 |
@@ -174,7 +182,7 @@ CALC: 120프레임 중 7개 100ms + 113개 16.7ms이면 평균 약21.56ms, 24ms 
 ## 9. Galaxy / 후속 수행 절차
 
 - 정확한 제품 SHA/배포 URL·브라우저/Android 버전·모델·refresh 60Hz/120Hz·DPR·배터리/충전/절전·온도/밝기, 앱 background 상태 기록. 60Hz 기본/low 각각, cold/warm/오프라인 구분. 실제 Galaxy 중급기 1대 + 가능하면 저사양 1대, 또는 사용자 실기 1대로 확인 범위 명시.
-- #389 harness squad/tests/ar-s9-c/browser.py 및 C 보고서를 재사용. 동일 제품 checkpoint와 정상 입력 trace, L1/A~F 장면별 warmup 10초, 최소 60초×3회(rAF raw, tick sum, draw, 기타, 50ms초과%, entity/cue/visible draw/atlas pages/heap, cache hit/bytes/decode durations). normal 17→19 정규 HP 완주 및 10분 연속 고부하에서 thermal/GC/메모리 상승 확인. 앱을 계속 쓰는 실제 사람 조향 별도 확인. high↔manual low↔auto low와 품질 전환 시간을 기록. 4×는 Chromium stress로만 사용.
+- #389 harness squad/tests/ar-s9-c/browser.py 및 C 보고서를 재사용. 동일 제품 checkpoint와 정상 입력 trace, L1/A~F 장면별 warmup 10초, 최소 60초×3회(rAF raw, tick sum, draw, 기타, 50ms초과%, entity/cue/visible draw/atlas pages/heap, cache hit/bytes/decode durations). normal 17→19 정규 HP 완주 및 10분 연속 고부하에서 thermal/GC/메모리 상승 확인. 앱을 계속 쓰는 실제 사람 조향 별도 확인. high↔manual low↔auto low와 품질 전환 시간, 논리/실제 bufferW/H, 재할당 직후 frame tail 및 HD2 sprite source/destination/anchor 일치를 기록. 4×는 Chromium stress로만 사용.
 - 비교는 기존 정적 fallback vs 신규 대표 한 개(전투 sprite/마을 모션/상세 모션/CG), 동일 frame trace, capture + input latency + save roundtrip; 가능한 동일 source sheet vs Animated WebP. 계측은 test harness에서만, 제품 stateHash/checkpoint/receipt 동일. 브라우저 메모리 API 미지원 시 불명 표시하고 RGBA 추산과 구분.
 - F31-10: §6 한도와 실제 조향, 실제 고부하 판 중 저장→나가기→reload→동일 tick/병력/보스 예고/카드→이어하기→정산 1회. 가독성(게이트 숫자/경고) 및 touch 누락0.
 - F33-01/02: 실제 스피커/진동 켬·끔 각각 게이트/스킬/보스, 배경음 지역/보스/일시정지 및 reload 설정 유지, 중복/끊김 없고 OFF일 때 물리 출력 없음. WebAudio/API 호출만으로 PASS 금지.
@@ -192,4 +200,4 @@ CALC: 120프레임 중 7개 100ms + 113개 16.7ms이면 평균 약21.56ms, 24ms 
 | 기존 승인/SSOT/코드 유지 | doc-only PR, source metadata read-only | 변경 없음 |
 | CI/작업 SHA | PR exact HEAD 및 Actions 별도 참조 | 이 문서 작성 시 새 CI 미확인, 기존 653/653은 #389에 한정 |
 
-총괄 요청: 이 PR은 기술 규격 초안/제작 LOCK 인수용, S9-D 전체 종결 또는 S9 전체 GO 아님. #389 기존 화면 증거를 다시 전수 실행하지 말고 미실행 비교·실기만 보강. 새 합격 근거 없이 제품 에셋 READY 및 F31-10/F33-01/F33-02/F33-04 PASS 변경 금지. 최종 승계는 총괄만.
+총괄 요청: 최신 main 문서 승계 및 HD2 제작 LOCK 인수용. S9-D 전체 종결 또는 S9 전체 GO 아님. #389 기존 화면 증거를 다시 전수 실행하지 말고 미실행 비교·실기만 보강. 새 합격 근거 없이 제품 에셋 READY 및 F31-10/F33-01/F33-02/F33-04 PASS 변경 금지. 최종 승계는 총괄만.
