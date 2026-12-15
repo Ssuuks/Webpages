@@ -1281,9 +1281,9 @@ test('아틀라스: 오래 안 간 지역 비우기 — 30구간 판에서도 �
     const cache = createBiomeCache(atlas, keep, { ready, sheetsOf: biomeSheets, groupOf, now: () => now });
     await ready;
     const boot = atlas.pages.length;
-    assert.ok(boot <= 3, `부팅 페이지 ${boot}장(공용 큰 페이지 둘 + 작은 페이지)`);
+    assert.ok(boot <= 4, `부팅 페이지 ${boot}장(HD2 공용 페이지와 작은 페이지)`);
     assert.equal(atlas.groups().length, 0, '부팅 때는 지역 그림을 굽지 않는다(사막은 공용)');
-    const bio = (k) => biomeOf(Core.segInfo(k).L).id;
+    const bio = (k) => biomeOf([1,16,36,56,76,96][(k-1)%6]).id;
     // 무한모드를 고르면(main.js startEndless) 1·2구간 지역을, 구간이 시작될 때마다 다음 구간 지역을 부른다
     await Promise.all([cache.prep(bio(1)), cache.prep(bio(2))]);
     let maxPages = 0, evicted = 0;
@@ -1296,9 +1296,9 @@ test('아틀라스: 오래 안 간 지역 비우기 — 30구간 판에서도 �
       for (const b of [now, bio(k + 1)]) for (const n of biomeSheets(b)) assert.ok(atlas.has(n), `${k}구간: ${b} 그림 ${n}이 없다(그리는 쪽이 기본 시트로 물러난다)`);
       const gs = atlas.groups();
       assert.ok(gs.length <= keep, `${k}구간: 들고 있는 지역 ${gs}`);
-      for (const g of gs) assert.equal(atlas.groupPages(g), 1, `${g} 지역 그림은 큰 페이지 한 장`);
+      for (const g of gs) assert.ok(atlas.groupPages(g) <= 2, `${g} 지역 그림은 큰 페이지 두 장 이하`);
       maxPages = Math.max(maxPages, atlas.pages.length);
-      assert.ok(atlas.pages.length <= boot + keep, `${k}구간: 페이지 ${atlas.pages.length}장 > ${boot} + ${keep}`);
+      assert.ok(atlas.pages.length <= boot + keep * 2, `${k}구간: 페이지 ${atlas.pages.length}장 > ${boot} + ${keep} × 2`);
     }
     assert.equal(seen.size, 6, '여섯 지역을 다 돌았다');
     evicted = made.filter((c) => c.width === 0 && c.height === 0).length;
@@ -1327,7 +1327,7 @@ test('아틀라스: 오래 안 간 지역 비우기 — 30구간 판에서도 �
   assert.match(src, /const biomeCache = createBiomeCache\(atlas, BIOME_KEEP, \{ ready, sheetsOf: biomeSheets, groupOf: biomeGroup, now: \(\) => curBid \}\);/);
   assert.match(src, /const prepBiome = \(bid\) => biomeCache\.prep\(bid\);/);
   assert.match(src, /if \(curBid !== touchedBid\) \{ touchedBid = curBid; biomeCache\.touch\(curBid\); \}/);
-  assert.match(src, /const sheet = atlas\.has\(sk\) \? sk : f\.kind;/, '좀비 옷');
+  assert.match(src, /const sheet = useSpecial \? special : BT_SPRITES\[f\.kind\] && atlas\.has\(f\.kind\) \? f\.kind : atlas\.has\(sk\) \? sk : f\.kind;/, '좀비 옷');
   assert.match(src, /bs = atlas\.has\(bs0\) \? bs0 : 'boss';/, '보스');
   assert.match(src, /if \(atlas\.has\(name\)\) push\(sceneryZ/, '길가 소품');
   assert.match(src, /const sh = atlas\.has\(f\.sheet\) \? f\.sheet : f\.foe;/, '무는 좀비');

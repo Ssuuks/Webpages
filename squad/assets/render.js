@@ -13,6 +13,7 @@ import { createFont, opText, compactTexts, shortN } from './pix/font.js';
 import { createGround } from './pix/ground.js';
 import { frameRaster, outline } from './pix/raster.js';
 import { facilityRaster, FACILITY_ART_IDS, FACILITY_ART_LABEL } from './pix/townprops.js';
+import { BT_SPRITES, btRaster } from './pix/bt-art.js';
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
 import { RAID_BACKDROP, RAID_GATES, raidGateTile, PORTRAITS_SRC } from './settlementart.js';
 
@@ -236,6 +237,7 @@ const ELITE_COL = {
   cannon: { ring: '#C9CED8', glow: 'rgba(201,206,216,.28)', hi: '#FFFFFF', burst: ['#C9CED8', '#5A606C', '#FF5A36'] },
   ice: { ring: '#8FD3FF', glow: 'rgba(143,211,255,.34)', hi: '#FFFFFF', burst: ['#8FD3FF', '#E8F6FF', '#4A8FD0'] },
 };
+const eliteColor = id => ELITE_COL[id] || ELITE_COL[({officer:'shield', mycelium:'toxic', mole:'cart'})[id]] || ELITE_COL.toxic;
 /* 가속 발판(46.1) 색: 판 = 짙은 호박색, 셰브런 = 노랑(흐르는 빛), 가속 길 가장자리 점선 */
 const PAD_COL = { base: '#7A4A12', chev: '#FFC83D', hot: '#FFF4B0', edge: '#FFB347' };
 const MAX_PARTS = 320;
@@ -648,11 +650,35 @@ export function createRenderer(cvs) {
   const ctx = cvs.getContext('2d', { alpha: false });
   const view = makeView();
   const screen = { w: 0, h: 0, col: 0 };
-  const atlas = createAtlas({ groupOf: biomeGroup });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
+  const atlas = createAtlas({ groupOf: biomeGroup, low: () => quality === 'low' });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
   const facilityArt = new Map();
   for(const id of FACILITY_ART_IDS) for(let lv=1;lv<=3;lv++){
     const key=id+':'+lv;
-    facilityArt.set(key,atlas.rasterRec('facility:'+key,()=>facilityRaster(id,lv),true));
+    const name = 'bt_fac_' + id;
+    if (lv === 1 && BT_SPRITES[name]) {
+      const low = atlas.rasterRec('facility:'+key+':low',()=>btRaster(name,0,false),true);
+      const high = atlas.rasterRec('facility:'+key+':high',()=>btRaster(name),true,2);
+      high.low = low;
+      facilityArt.set(key,high);
+    } else facilityArt.set(key,atlas.rasterRec('facility:'+key,()=>facilityRaster(id,lv),true));
+  }
+  const fieldArt = new Map();
+  for (const key of ['wall','door','shutter','cage','crate','reward_crate']) {
+    const name = 'bt_field_' + key;
+    const low = atlas.rasterRec(name+':low',()=>btRaster(name,0,false),true);
+    const high = atlas.rasterRec(name+':high',()=>btRaster(name),true,2);
+    high.low = low;
+    fieldArt.set(key,high);
+  }
+  // Fit the artwork to the existing projected bounds; gameplay geometry stays unchanged.
+  function fieldSprite(key, top) {
+    const rec = fieldArt.get(key);
+    if (!rec) return false;
+    const r = quality === 'low' ? rec.low : rec;
+    const x = Math.round(face.ax), y = Math.round(top.ty);
+    const w = Math.max(1,Math.round(face.bx-face.ax)), h = Math.max(1,Math.round(face.ay-top.ty));
+    ctx.drawImage(r.img,r.sx,r.sy,r.sw || r.w,r.sh || r.h,x,y,w,h);
+    return true;
   }
   atlas.flush();
   const font = createFont(atlas);
@@ -1342,7 +1368,7 @@ export function createRenderer(cvs) {
             ring(e.x, e.z, 0.22, big ? 1.8 : 1.25, 0.24, s.mode === 'raid' ? '#D7A5DC' : '#F4D2A3', { thick: 1 });
           }
           fx('puff', e.x, big ? 0.9 : 0.5, e.z, big ? 0.4 : 0.3, { step: big ? 0 : 1 });
-          const kc = e.elite ? ELITE_COL[e.elite].burst : e.kind === 'spit' ? FX_COL.purple : FOE_BURST[curBid] || FX_COL.green;
+          const kc = e.elite ? eliteColor(e.elite).burst : e.kind === 'spit' ? FX_COL.purple : FOE_BURST[curBid] || FX_COL.green;
           if (e.by === 'drum' && lastBlast) {
             // 드럼통 폭발: 폭발 가운데에서 바깥으로 날아간다(위로 높이, 멀리)
             const dx = e.x - lastBlast.x, dz = e.z - lastBlast.z, d = Math.max(0.3, Math.hypot(dx, dz));
@@ -2213,7 +2239,7 @@ export function createRenderer(cvs) {
       const sc = f.t < 0.04 || f.t >= FLIP_POP ? 1 : 2;
       const by = P.y - 16 - Math.round(12 * f.t);
       ctx.globalAlpha = f.t > FLIP_T - 0.25 ? (FLIP_T - f.t) / 0.25 : 1;
-      ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h, Math.round(P.x - (r.w * sc) / 2), Math.round(by - r.h * sc), r.w * sc, r.h * sc);
+      ctx.drawImage(r.img, r.sx, r.sy, r.sw || r.w, r.sh || r.h, Math.round(P.x - (r.w * sc) / 2), Math.round(by - r.h * sc), r.w * sc, r.h * sc);
       ctx.globalAlpha = 1;
     }
   }
@@ -2511,6 +2537,7 @@ export function createRenderer(cvs) {
         if (!lowFx() && Math.random() < 0.04) part(p.x0 + Math.random() * (p.x1 - p.x0), WALL_H, p.z - 0.4, 0, -0.5, -0.3, 0.6, FX_COL.dust[0], 1, 6);
       }
     }
+    fieldSprite('wall',top);
     drawMarks(p, w, h);
     ctx.fillStyle = OUT;
     trapLine(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy, 1);
@@ -2547,6 +2574,7 @@ export function createRenderer(cvs) {
     ctx.fillRect(Math.round(face.dx), Math.round(face.dy), Math.round(face.cx - face.dx), 1);
     ctx.fillStyle = OUT;
     trapLine(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy, 1);
+    fieldSprite(p.reward && p.reward.type && p.reward.type !== 'men' ? 'reward_crate' : 'crate',top);
     const mx = (face.ax + face.bx) / 2, my = face.ay - h / 2;
     const fxOk = !!(p.reward && p.reward.type === 'fx' && fxCan(s, p.reward.a));
     // 파워업 상자(무기 · 탄 효과)는 위로 빛기둥이 선다 — 멀리서도 '저 상자가 강화'가 보인다. 가까우면 별이 피어오른다
@@ -2659,6 +2687,7 @@ export function createRenderer(cvs) {
       if (!sad && st === 0 && (((time * 2) | 0) & 1)) atlas.draw(ctx, 'bubble', 0, P.x + 9, P.y - 15);
     }
     // 창살
+    if (!fieldSprite('cage',top)) {
     const hit = s.t - p.hitT < 0.1;
     ctx.fillStyle = hit ? '#B7BEC9' : '#8A93A6';
     trap(face.dx, face.cx, face.dy, top.tL, top.tR, top.ty);
@@ -2671,6 +2700,7 @@ export function createRenderer(cvs) {
     ctx.fillStyle = OUT;
     ctx.fillRect(Math.round(face.dx), Math.round(face.dy), Math.round(w), 1);
     ctx.fillRect(Math.round(face.ax), Math.round(face.ay) - 1, Math.round(w), 1);
+    }
     const t = String(Math.max(1, Math.ceil(p.hp)));
     if (!p.passed) font.draw(ctx, t, (face.ax + face.bx) / 2, top.ty - (h > 16 ? 6 : 4), { size: h > 16 ? 'big' : 'small', fill: '#FFF09A' });
     if (p.key === true && !p.passed) keyMark((face.ax + face.bx) / 2, top.ty - (h > 16 ? 6 : 4) - font.height(h > 16 ? 'big' : 'small') / 2, w, crateIcon(p.reward, false));
@@ -2737,6 +2767,7 @@ export function createRenderer(cvs) {
       const by = Y0 + lint + Math.round((HH - lint - kick) * 0.78);
       ctx.fillRect(Math.round(X0 + W * 0.27) - 1, by, 2, 2); ctx.fillRect(Math.round(X0 + W * 0.73) - 1, by, 2, 2);
     }
+    fieldSprite(p.shut != null ? 'shutter' : 'door',top);
     // 체력 단계(오른 순간 쇳조각) + 맞은 자리 자국(탄 효과 모양). 마지막 단계면 문짝 귀퉁이가 벌어져 가끔 불똥
     const stg = propStage(p, FX_COL.iron);
     drawMarks(p, w, h);
@@ -2929,6 +2960,7 @@ export function createRenderer(cvs) {
       return;
     }
     const moving = f.kind !== 'spit' && f.awake && f.lp !== 1 && f.lp !== 2;   // 도약 좀비(46.6)는 웅크리기·뛰기 동안 걸음을 앞질러 그리지 않는다
+    const walkingPose = moving || (f.kind !== 'spit' && f.spd > 0 && s.phase === 'run' && f.lp !== 1 && f.lp !== 2);
     const approachingSpit = !!s.raid?.front && f.kind === 'spit' && f.spd > 0;
     const z = moving || approachingSpit ? f.z + f.spd * lag : f.z;
     const hop = f.lp === 2 ? Math.sin(Math.PI * clamp((s.t - f.lpT) / 0.35, 0, 1)) * 1.5 : 0;   // 뛰는 동안 포물선
@@ -2937,19 +2969,23 @@ export function createRenderer(cvs) {
     const a = fadeIn(P.d) * (s.raid?.front ? clamp((s.raid.front.spawnZ - z) / 5, 0, 1) : 1);
     if (!a) return;
     const sk = skinOf(f.kind, curBid);
-    const sheet = atlas.has(sk) ? sk : f.kind;   // 그 지역 시트를 아직 굽지 않았으면 기본(그리는 중에는 굽지 않는다)
+    const special = 'bt_foe_' + f.elite;
+    const useSpecial = f.kind !== 'brute' && f.kind !== 'spit' && BT_SPRITES[special] && atlas.has(special);
+    const sheet = useSpecial ? special : BT_SPRITES[f.kind] && atlas.has(f.kind) ? f.kind : atlas.has(sk) ? sk : f.kind;
     const sh = atlas.sheet(sheet);
     const want = (P.s * (WORLD_H[f.kind] || 1.05)) / (sh.frames[0][0].h - 2);
     const st = lodStep(lodFoe, f.id, want, STEPS3);
     let fr;
-    if (f.kind === 'spit') {
+    if (useSpecial) {
+      fr = walkingPose ? ((time * 8 + f.seed) | 0) & 3 : 4;
+    } else if (f.kind === 'spit') {
       const dzq = f.z - s.squad.z;
       const armed = s.phase === 'run' && dzq < 32 && dzq > 6;
       const T = FR.spit.tell;
       if (armed && f.cd < 0.35) fr = f.cd < 0.12 ? T[2] : f.cd < 0.23 ? T[1] : T[0];
       else if (armed && f.cd > 2.25) fr = T[2];   // 방금 쐈다
       else fr = FR.spit.idle[((time * 3 + f.seed) | 0) & 1];
-    } else if (moving) {
+    } else if (walkingPose) {
       const fps = f.kind === 'runner' ? 12 : f.kind === 'brute' ? 5 : 7;
       fr = FR.foe.walk[((time * fps + f.seed) | 0) & 3];
     } else fr = FR.foe.idle[((time * 2 + f.seed) | 0) & 1];
@@ -2969,12 +3005,12 @@ export function createRenderer(cvs) {
     // 방패 정예: 정면 총알이 방패에 막히는 판(shieldMul < 1 — 관통 효과가 없다)이면 번쩍임은 몸 대신 방패에(막힌 것이 보이게)
     const shieldUp = f.elite === 'shield' && shieldMul(s) < 1;
     const shieldWhite = shieldUp && white;
-    if (shieldWhite) white = false;
+    if (shieldWhite && !useSpecial) white = false;
     const tell = f.kind === 'spit' && (fr === FR.spit.tell[0] || fr === FR.spit.tell[1]);
     if (tell) { ctx.fillStyle = '#B9F25B'; ellRing(pxs, pys, Math.max(4, f.r * 1.6 * ps), Math.max(2, f.r * 0.6 * ps), 1); }
     if (f.elite) {
       // 정예 좀비: 발밑에 맥동하는 색 고리(오염 = 보라, 분열 = 주황) — 멀리서도 졸개와 가려 보이게
-      const ec = ELITE_COL[f.elite];
+      const ec = eliteColor(f.elite);
       const pu = 1 + 0.18 * (((time * 4 + f.seed) | 0) & 1);
       ctx.fillStyle = ec.glow; ellipse(pxs, pys, Math.max(3, f.r * 1.5 * ps * pu), Math.max(1.5, f.r * 0.55 * ps * pu));
       ctx.fillStyle = ec.ring; ellRing(pxs, pys, Math.max(4, f.r * 1.7 * ps * pu), Math.max(2, f.r * 0.62 * ps * pu), 1);
@@ -2986,7 +3022,7 @@ export function createRenderer(cvs) {
       atlas.draw(ctx, 'flick', ph, pxs - 2, pys - hh + 2);
       atlas.draw(ctx, 'flick', 1 - ph, pxs + 3, pys - hh + 4);
     }
-    if (f.elite === 'shield') {
+    if (f.elite === 'shield' && !useSpecial) {
       // 방패: 몸 앞(카메라 쪽)에 든 철판 — 눈·볼은 방패 위로 보인다. 걸음에 맞춰 몸과 함께 1px 흔들리고(shieldAt), 막힌 총알은 방패에서 하얀 불똥으로 튄다
       const at = shieldAt(fr, STEPS3[st]);
       atlas.draw(ctx, 'riotShield', 0, pxs + at.dx, pys + at.dy, st, shieldWhite ? 'white' : '');
@@ -2998,7 +3034,7 @@ export function createRenderer(cvs) {
     }
     if (f.elite) {
       // 머리 위 표식: 오염 = 보라 방울이 보글보글, 분열 = 주황 두 점이 벌어졌다 모인다, 방패 = 청록 방패꼴
-      const ec = ELITE_COL[f.elite];
+      const ec = eliteColor(f.elite);
       const hx = Math.round(pxs), hy = Math.round(pys) - rr.ay - 4, ph = ((time * 6 + f.seed) | 0) & 3;
       if (f.elite === 'shield') {
         ctx.fillStyle = OUT; ctx.fillRect(hx - 2, hy - 2, 5, 4); ctx.fillRect(hx - 1, hy + 2, 3, 1);
@@ -3563,7 +3599,7 @@ export function createRenderer(cvs) {
       ctx.fillRect(x + 2, y + 2, size, size);
       const scale = Math.min(size / r.w, size / r.h);
       const w = Math.max(1, Math.round(r.w * scale)), h = Math.max(1, Math.round(r.h * scale));
-      ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h,
+      ctx.drawImage(r.img, r.sx, r.sy, r.sw || r.w, r.sh || r.h,
         x + 2 + Math.floor((size - w) / 2), y + 2 + Math.floor((size - h) / 2), w, h);
       ctx.globalAlpha = 1;
     }
@@ -4814,7 +4850,7 @@ export function createRenderer(cvs) {
     const pose = FR.boss.roar[((time * 8) | 0) & 1];
     const fr = atlas.get(body, body === PARADE_BOSS ? paradeFrame(pose) : pose, 3);
     const bx = slide + BW - 8 - fr.w, by = y0 + hh - 3 - fr.h;
-    ctx.drawImage(fr.img, fr.sx, fr.sy, fr.w, fr.h, bx, Math.max(y0 + 1, by), fr.w, fr.h);
+    ctx.drawImage(fr.img, fr.sx, fr.sy, fr.sw || fr.w, fr.sh || fr.h, bx, Math.max(y0 + 1, by), fr.w, fr.h);
     const o = overlay();
     if (!o) return;
     if (!ovShown) { ov.style.display = 'block'; ovShown = true; }
@@ -4853,7 +4889,7 @@ export function createRenderer(cvs) {
       const fr = faceRecord(cut.id, art, SHEETS[art.portrait].frames.length > 1 ? 1 : 0);   // painted face, legacy expression fallback
       const sc = Math.max(1, Math.min(BW >= 170 ? 3 : 2, Math.floor((hh - 4) / fr.h)));
       const py = y0 + Math.round((hh - fr.h * sc) / 2);
-      ctx.drawImage(fr.img, fr.sx, fr.sy, fr.w, fr.h, px, py, fr.w * sc, fr.h * sc);
+      ctx.drawImage(fr.img, fr.sx, fr.sy, fr.sw || fr.w, fr.sh || fr.h, px, py, fr.w * sc, fr.h * sc);
       faceR = px + fr.w * sc;
     }
     // 한글 스킬 이름은 띠 크기 덧캔버스에(Jua). 띠 위쪽이 덧캔버스 0
@@ -4966,7 +5002,8 @@ export function createRenderer(cvs) {
     if(Array.isArray(s.raid.facilities)){
       facilityStates=s.raid.facilities.map(f=>({id:f.id,level:f.level,state:f.state,cdTicks:f.cdTicks,hp:f.hp,maxHp:f.maxHp,uses:f.uses}));
       for(const f of [...s.raid.facilities].sort((a,b)=>b.z-a.z)){
-        const art=facilityArt.get(f.id+':'+f.level); if(!art)continue;
+        const rec=facilityArt.get(f.id+':'+f.level); if(!rec)continue;
+        const art=quality==='low' && rec.low ? rec.low : rec;
         for(const [dx,dz] of f.parts||[[0,0]]){
           if(!project(view,f.x+dx,0,f.z+dz))continue;
           const w=Math.max(3,Math.round((f.id==='barricade'?2.8:1.65)*P.s)),h=Math.max(3,Math.round(w*art.h/art.w));
@@ -4975,7 +5012,7 @@ export function createRenderer(cvs) {
           ctx.save();
           const broken=f.state==='BROKEN', inactive=f.state==='INACTIVE'||!f.active;
           ctx.globalAlpha=broken?.43:inactive?.55:1;
-          ctx.drawImage(art.img,art.sx,art.sy,art.w,art.h,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h);
+          ctx.drawImage(art.img,art.sx,art.sy,art.sw || art.w,art.sh || art.h,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h);
           ctx.globalAlpha=1;
           if(!inactive&&!broken){
             ctx.fillStyle='#241A2C';ctx.fillRect(x,y-3,w,2);
@@ -5264,7 +5301,7 @@ export function createRenderer(cvs) {
       if (!fr) return;
       const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
       g.imageSmoothingEnabled = false;
-      g.drawImage(fr.img, fr.sx, fr.sy, fr.w, fr.h, 0, 0, c.width, c.height);
+      g.drawImage(fr.img, fr.sx, fr.sy, fr.sw || fr.w, fr.sh || fr.h, 0, 0, c.width, c.height);
     };
     if (paintedFaces.has(id)) paint(); else portraitReady.then(paint);
     return c;

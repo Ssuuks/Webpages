@@ -912,6 +912,20 @@ Object.assign(SHEETS, BOSS_SHEETS, BOSS_LOOKS);
 for (const [bid, sheet] of Object.entries(BOSS_SKIN)) if (sheet !== 'boss') (SKIN[bid] || (SKIN[bid] = {})).boss = sheet;
 /* 사막(기본) 밖의 지역에서만 쓰는 시트(좀비 옷·보스·길가 소품) — 부팅 때 굽지 않는다(보스 하나 ≈ 0.75M px, 여섯을 다 구우면 페이지 다섯 장).
    renderer.prepBiome(bid)가 그 지역에 가기 전에 쉬는 틈에 굽고, 그리는 쪽은 아직 없으면 기본 시트로 그린다 */
+// AP-BT visual slots. These do not create combat identities or behaviors.
+for (const kind of ['shield','ice','healer','officer','cannon','bomb','cart','toxic','split','mycelium','firez','mole','thief']) {
+  SHEETS['bt_foe_' + kind] = { ...SHEETS.grunt, alts: {}, flash: true };
+}
+for (const region of ['snow','city','forest','lava','park']) {
+  for (let i=0;i<3;i++) {
+    const name = 'bt_env_' + region + '_' + i;
+    const [w,h] = i === 0 ? [38,12] : [22,24];
+    SHEETS[name] = { pal: { x: '#2B1D2E' }, frames: [Array.from({length:h},(_,y) => y === h-1 ? 'x'.repeat(w) : '.'.repeat(w))] };
+    WORLD_H[name] = i === 0 ? 0.65 : i === 1 ? 2.1 : 1.35;
+  }
+  BIOME[region].props = [0,1,2].map(i => 'bt_env_' + region + '_' + i).concat(BIOME[region].props.slice(3));
+}
+
 const DESERT_SHEETS = biomeSheets('desert');
 export const BIOME_ONLY = new Set(Object.keys(BIOME).filter((b) => b !== 'desert').flatMap((b) => biomeSheets(b)).filter((n) => !DESERT_SHEETS.includes(n)));
 /* 지역 시트 → 그 지역(아틀라스 묶음 — 오래 안 간 지역을 비울 때 그 지역 그림만 빠지게, createBiomeCache). 시트 하나는 한 지역에만 쓴다(tests/art.mjs) */

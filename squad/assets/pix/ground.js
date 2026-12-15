@@ -7,6 +7,7 @@
    - 줄마다 바뀌는 값은 draw()의 지역 변수로만 둔다(클로저 변수에 실수를 쓰면 매번 상자에 담겨 쓰레기가 된다).
    - 넓은 화면(가로·태블릿)에서는 폰 기둥 바깥에 자갈을 찍지 않는다. */
 import { ROAD } from '../core.js';
+import { BT_ENV, unpackPixels } from './bt-art.js';
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
 const bay = (x, y) => BAYER[((y & 3) << 2) | (x & 3)];
@@ -98,9 +99,10 @@ function decodeRidge(raw) {
   return out;
 }
 const ridgeColumn = (x) => ((Math.floor(x / 2) % RIDGE_W) + RIDGE_W) % RIDGE_W;
-function ridgePixel(layer, x, y, hz) {
+function ridgePixel(layer, x, y, hz, mirror = false) {
   const iy = RIDGE_H + y - Math.ceil(hz);
-  return iy < 0 ? 0 : layer[Math.min(RIDGE_H - 1, iy) * RIDGE_W + ridgeColumn(x)];
+  const col = ((Math.floor(x / 2) % (RIDGE_W * 2)) + RIDGE_W * 2) % (RIDGE_W * 2);
+  return iy < 0 ? 0 : layer[Math.min(RIDGE_H - 1, iy) * RIDGE_W + (mirror ? (col < RIDGE_W ? col : RIDGE_W * 2 - 1 - col) : ridgeColumn(x))];
 }
 const tileAt = (tile,x,z) => tile[((z & 15) << 4) | (x & 15)];
 const ridgeAt = (ridge,x) => ridge[((x % ridge.length) + ridge.length) % ridge.length];
@@ -131,6 +133,22 @@ export function createGround() {
     if (direct) {
       [p.road, p.road2] = direct.road.map(u);
       [p.g1, p.g2] = direct.ground.map(u);
+    }
+    const env = BT_ENV[b.terrainArt];
+    if (env) {
+      const ridgePlane = (data,h) => Uint32Array.from(unpackPixels(data,0,RIDGE_W,h).a,c => c ? u(c) : 0);
+      p.ridgeArt = { far: ridgePlane(env.far,64), mid: ridgePlane(env.mid,RIDGE_H) };
+      p.btRidge = true;
+      const road = unpackPixels(env.road,0,64,64);
+      const palette = env.road.palette;
+      const lookup = new Map(palette.map((c,i) => [c,i]));
+      const indices = Uint8Array.from(road.a,c => lookup.get(c) || 0);
+      const colors = new Uint32Array(palette.length * 5);
+      palette.forEach((c,i) => {
+        const base = c ? lerpU32(p.road,u(c),0.45) : p.road;
+        for (let f=0;f<5;f++) colors[i*5+f] = f ? lerpU32(base,p.fog,f/4) : base;
+      });
+      p.btRoad = { indices, colors };
     }
     p.roadMix = lerpU32(p.road, p.road2, 0.5);
     p.curbMix = lerpU32(p.curbA, p.curbB, 0.5);
@@ -263,10 +281,27 @@ export function createGround() {
     // 언덕: 열마다 높이만 계산해 위에서 아래로 칠한다(먼 언덕은 느리게, 가까운 언덕은 빠르게 밀린다)
     const nearOff = Math.round(off * 1.6);
     for (let x = 0; x < BW; x++) {
+      if (p.btRidge) {
+        // The candidates include sky. Fill the complete sky to avoid a hard
+        // rectangular edge above the horizon, then layer the nearer silhouette.
+        const col = n => { const k = ((Math.floor(n/2) % (RIDGE_W*2)) + RIDGE_W*2) % (RIDGE_W*2); return k < RIDGE_W ? k : RIDGE_W*2-1-k; };
+        const fx = col(x+off), mx = col(x+nearOff);
+        for (let y=0; y<rows; y++) {
+          const fy = Math.max(0,Math.min(63,Math.floor(y*64/Math.max(1,hz))));
+          const far = p.ridgeArt.far[fy*RIDGE_W+fx];
+          if (far) sky[y*BW+x] = far;
+          const my = y - (hz-12);
+          if (my >= 0) {
+            const mid = p.ridgeArt.mid[Math.min(31,Math.floor(my*32/12))*RIDGE_W+mx];
+            if (mid) sky[y*BW+x] = lerpU32(sky[y*BW+x],mid,Math.min(1,(my+1)/4));
+          }
+        }
+        continue;
+      }
       if (p.ridgeArt) {
         const y0 = Math.max(0, Math.ceil(hz) - RIDGE_H);
         for (let y = y0; y < rows; y++) {
-          const c = ridgePixel(p.ridgeArt.mid, x + nearOff, y, hz) || ridgePixel(p.ridgeArt.far, x + off, y, hz);
+          const c = ridgePixel(p.ridgeArt.mid, x + nearOff, y, hz, p.btRidge) || ridgePixel(p.ridgeArt.far, x + off, y, hz, p.btRidge);
           if (c) sky[y * BW + x] = c;
         }
         continue;
@@ -408,6 +443,18 @@ export function createGround() {
       // 도로 + 속도감 띠(4u)
       const xRL = cx + (-ROAD - vx) * s, xRR = cx + (ROAD - vx) * s;
       seg(u32, row, BW, R(xRL), R(xRR), span < 1.6 ? ((Math.floor(wz / 4) & 1) ? ROAD2 : ROAD1) : ROADMIX, mask);
+      // Sample the repeatable road in world coordinates. Far rows keep the
+      // existing flat fill to avoid subpixel shimmer.
+      if (p.btRoad && s > 5 && span < (2 * ROAD / 64) * 2) {
+        const { indices, colors } = p.btRoad;
+        const ty = ((Math.floor(wz * 64 / (2 * ROAD)) % 64) + 64) % 64;
+        const fog = Math.max(0,Math.min(4,Math.round(fogK * 4)));
+        for (let x=Math.max(0,R(xRL)); x<Math.min(BW,R(xRR)); x++) {
+          const wx = vx + (x + 0.5 - cx) / s;
+          const tx = Math.max(0,Math.min(63,Math.floor((wx + ROAD) * 64 / (2 * ROAD))));
+          u32[row+x] = colors[indices[ty*64+tx]*5+fog];
+        }
+      }
       // 지역 후보의 어두운 입자만 월드 격자에 찍는다. 기존 도로색·연석·점선·안개 유지.
       if (p.roadMask && hiQ && s > 5 && span < 0.8) {
         const zz = Math.floor(wz * 2), zn = Math.floor((camZ + dzA) * 2);

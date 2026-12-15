@@ -10,6 +10,7 @@
 import { SHEETS, PAL, OUT, ICONS, ICON_PAL_EXPORT } from './art.js';
 import { BOSS_DIRECT } from './boss-direct.js';
 import { Raster, frameRaster, outline, downscale, silhouette, toRGBA, rgb } from './raster.js';
+import { BT_SPRITES, btRaster } from './bt-art.js';
 
 const PAGE = 1024;
 const GPAGE = 256;
@@ -540,8 +541,13 @@ export function createAtlas(opt = {}) {
       let best = null;
       for (const s of pk.shelves) if (h <= s.h && h >= s.h * 0.8 && s.x + w <= pk.size && (!best || s.h < best.h)) best = s;
       if (best) { const x = best.x; best.x += w + 1; return { x, y: best.y }; }
-    } else for (const s of pk.shelves) {
-      if (h <= s.h && h >= s.h * 0.5 && s.x + w <= pk.size) { const x = s.x; s.x += w + 1; return { x, y: s.y }; }
+    } else {
+      // HD2 and 1x records share pages. Fill the closest fitting shelf first.
+      let best = null;
+      for (const s of pk.shelves) {
+        if (h <= s.h && s.x + w <= pk.size && (!best || s.h < best.h)) best = s;
+      }
+      if (best) { const x = best.x; best.x += w + 1; return { x, y: best.y }; }
     }
     if (pk.shelfY + h > pk.size) newPage(pk);
     const s = { y: pk.shelfY, h, x: w + 1 };
@@ -549,7 +555,7 @@ export function createAtlas(opt = {}) {
     pk.shelfY += h + 1;
     return { x: 0, y: s.y };
   }
-  function put(R, pk = big) {
+  function put(R, pk = big, scale = 1) {
     const { x, y } = place(pk, R.w, R.h);
     if (pk.img) {
       writeRGBA(pk.img.data, pk.size, R, x, y);
@@ -560,7 +566,8 @@ export function createAtlas(opt = {}) {
       pk.pg.putImageData(new ImageData(toRGBA(R), R.w, R.h), x, y);
     }
     bakedPx += R.w * R.h;
-    return { img: pk.page, sx: x, sy: y, w: R.w, h: R.h, ax: R.w >> 1, ay: R.h - 1 };
+    const w = R.w / scale, h = R.h / scale;
+    return { img: pk.page, sx: x, sy: y, sw: R.w, sh: R.h, w, h, ax: w >> 1, ay: h - 1 };
   }
   function flushOne(pk) {
     const d = pk.dirty;
@@ -618,6 +625,35 @@ export function createAtlas(opt = {}) {
     for (const [vn, vp, vo] of variants) {
       const list = [];
       for (let i = 0; i < sh.frames.length; i++) {
+        const candidate = BT_SPRITES[name];
+        if (candidate && i < candidate.high.frames.length) {
+          const low = btRaster(name, i, false, pal, vp);
+          const high = candidate.scale === 2 ? btRaster(name, i, true, pal, vp) : null;
+          const per = [];
+          for (let j = 0; j < lods.length; j++) {
+            const k = lods[j];
+            const lr = k >= 1 ? low : downscale(low, k, detail);
+            const record = put(lr, pk);
+            if (j === 0 && high) {
+              const hr = put(high, pk, 2);
+              hr.low = record;
+              per.push(hr);
+            } else per.push(record);
+            if (!vn && sh.flash) {
+              if (!rec.white[i]) rec.white[i] = [];
+              const wr = put(silhouette(lr), pk);
+              if (j === 0 && high) {
+                const wh = put(silhouette(high), pk, 2);
+                wh.low = wr;
+                rec.white[i].push(wh);
+              } else rec.white[i].push(wr);
+            }
+          }
+          list.push(per);
+          yield;
+          if (pk.dead) return;
+          continue;
+        }
         const base = sourceRaster(name, i, frameRaster(sh.frames[i], vp), pal, vp, vn);
         const per = [];
         for (const k of lods) {
@@ -667,22 +703,23 @@ export function createAtlas(opt = {}) {
     const f = ((frame % sh.n) + sh.n) % sh.n;
     const list = variant === 'white' ? sh.white : variant ? sh.alts[variant] || sh.frames : sh.frames;
     const per = list[f] || sh.frames[f];
-    return per[Math.min(step, per.length - 1)];
+    const r = per[Math.min(step, per.length - 1)];
+    return opt.low && opt.low() && r.low ? r.low : r;
   }
   /* 발끝(아래 가운데) 기준으로 정수 좌표에 1:1로 찍는다 */
   function draw(ctx, name, frame, x, y, step = 0, variant = '') {
     const r = get(name, frame, step, variant);
-    ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h, Math.round(x) - r.ax, Math.round(y) - r.ay, r.w, r.h);
+    ctx.drawImage(r.img, r.sx, r.sy, r.sw, r.sh, Math.round(x) - r.ax, Math.round(y) - r.ay, r.w, r.h);
     return r;
   }
   function blit(ctx, r, x, y) {
-    ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h, x, y, r.w, r.h);
+    ctx.drawImage(r.img, r.sx, r.sy, r.sw, r.sh, x, y, r.w, r.h);
   }
   /* 임의의 작은 래스터(글꼴 글자·아이콘)를 작은 페이지에 한 번 굽고 기억 */
-  function rasterRec(key, make, defer = false) {
+  function rasterRec(key, make, defer = false, scale = 1) {
     let r = custom.get(key);
     if (!r) {
-      r = put(make(), small);
+      r = put(make(), small, scale);
       custom.set(key, r);
       if (!defer) flushOne(small);
       if (sealed) late++;
