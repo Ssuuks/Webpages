@@ -654,48 +654,60 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 .grave-list { list-style: none; display: grid; gap: 4px; font-size: 14px; }
 .grave-list li.done { text-decoration: line-through; color: var(--muted); }
 
-#scrJoin {z-index:30;padding:0;background:#081424f2}
+/* Join reveal: a dedicated decorative UI kit, not the generic modal theme. */
+#scrJoin {z-index:30;padding:0;background:#081424}
 #scrJoin:not([hidden]) {display:grid;place-items:center}
 .join-sheet {
   --join-backdrop:none;isolation:isolate;position:relative;width:min(100%,36rem);
   height:100%;min-height:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;
-  padding:max(.5rem,env(safe-area-inset-top)) clamp(.65rem,4vw,1.25rem) max(.65rem,env(safe-area-inset-bottom));
-  gap:clamp(.25rem,1dvh,.6rem);color:#fff5df;
-  background:linear-gradient(0deg,#0a1429f5 0%,#0a1429a6 25%,transparent 65%,#0a142940 100%),var(--join-backdrop) center top / cover no-repeat,radial-gradient(ellipse at 50% 38%,#7189bc,#233a61 62%,#101e3e);
+  padding:max(.45rem,env(safe-area-inset-top)) clamp(.85rem,5vw,1.6rem) max(4.2dvh,env(safe-area-inset-bottom),.8rem);
+  gap:clamp(.3rem,1.05dvh,.7rem);color:#fff5df;
+  background:linear-gradient(0deg,#071125e8 0%,#0b172a82 19%,transparent 42%,transparent 86%,#0b17374d 100%),var(--join-backdrop) center top / cover no-repeat,#203855;
 }
 .join-sheet [hidden]{display:none!important}
 .join-header{grid-row:1;text-align:center;position:relative;z-index:3;pointer-events:none}
-.join-brand{font-size:clamp(.8rem,3.7vw,1rem);letter-spacing:.12em;color:#fff6de;text-shadow:0 2px 6px #0a152a}
-/* The provided background already includes the crest: leave its sky area unobstructed. */
-.join-mark-space{height:clamp(4.4rem,16dvh,8.5rem)}
-#joinTitle{font-size:clamp(1.2rem,6vw,2rem);line-height:1.1;color:#ffe5aa;font-weight:900;text-shadow:0 2px 4px #0b1930,0 0 18px #ffc7739c}
-.join-en{font-size:.58rem;letter-spacing:.24em;color:#e3c58b;margin:.2rem 0}
-.join-art{position:absolute;inset:24% -8% 2%;z-index:-1;overflow:hidden;pointer-events:none}
-.join-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center top;filter:drop-shadow(0 6px 10px #0a132a66)}
+.join-brand{display:flex;align-items:center;justify-content:center;gap:.45rem;font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(.76rem,3.6vw,1rem);font-weight:800;letter-spacing:.05em;color:#fff6de;text-shadow:0 2px 6px #0a152a}
+.join-brand:before,.join-brand:after{content:"";width:17%;height:1px;background:linear-gradient(90deg,transparent,#eac67d)}
+.join-brand:after{transform:scaleX(-1)}
+.join-mark-space{height:clamp(3.9rem,16.4dvh,8.9rem)}
+.join-heading{position:relative;padding:.25rem 5% .65rem;background:url("./assets/join-ui/title-laurel.svg") center / 100% 100% no-repeat;filter:drop-shadow(0 2px 5px #0c152d80)}
+#joinTitle{white-space:nowrap;font-family:Georgia,"Noto Serif KR","Batang",serif;font-size:clamp(1.2rem,6.3vw,2.45rem);line-height:1.2;color:#fff0c4;font-weight:900;letter-spacing:-.06em;text-shadow:0 1px #a36931,0 2px 2px #523515,0 0 10px #ffda8490}
+.join-en{font-family:Georgia,serif;font-size:clamp(.44rem,1.9vw,.75rem);letter-spacing:.23em;color:#ffe1a5;margin:.25rem 0 0}
+.join-art{position:absolute;inset:25% 0 0;z-index:0;overflow:hidden;pointer-events:none}
+.join-art img{position:absolute;top:0;left:50%;width:138%;height:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 4px 13px #1b263a66)}
+.join-art:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,#0c172ec2,transparent 72%)}
 .join-art .portrait{height:100%;display:grid;place-items:center}
-.join-identity{grid-row:3;position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:.15rem .5rem;text-shadow:0 2px 8px #0a1222}
-#joinRole{display:block;font-size:.85rem;color:#f2cb7e}
-#joinName{margin:0;font-size:clamp(1.9rem,8vw,2.8rem);line-height:1.08;color:#fff4db}
-#joinStars{display:block;color:#ffdc80;letter-spacing:.08em;font-size:1.15rem}
-#joinReplay{align-self:end;min-height:44px;padding:.25rem .7rem;border:1px solid #d7b875;border-radius:2rem;background:#12213de8;color:#fff1cd;font-size:.82rem}
-#joinSummary{grid-row:4;margin:0;padding:.65rem .7rem;border:1px solid #dbbc81;background:#101b32e6;color:#fff7df;text-align:center;line-height:1.45;box-shadow:0 0 10px #e2ba622e;border-radius:.35rem}
-#joinStatus{position:absolute;inset:auto 1rem 4.2rem;color:#ffd7a0;background:#17223b;padding:.25rem;z-index:5;text-align:center}
+.join-sparkles{position:absolute;inset:19% 0 0;z-index:1;pointer-events:none;background:url("./assets/join-ui/sparkles.svg") center / 100% 100% no-repeat;opacity:.72}
+.join-identity{grid-row:3;position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:end;gap:.15rem .35rem;min-width:0;text-shadow:0 2px 8px #0a1222}
+.join-nameplate{min-width:0;padding:.3rem .35rem .45rem 3.1rem;background:url("./assets/join-ui/identity-plaque.svg") left bottom / 100% 100% no-repeat}
+#joinRole{display:block;font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(.72rem,3.2vw,1rem);font-weight:700;color:#f5d48e}
+#joinName{margin:0;font-family:Georgia,"Noto Serif KR","Batang",serif;font-size:clamp(1.8rem,9vw,3.2rem);font-weight:900;line-height:1.08;color:#fff4db;white-space:nowrap}
+#joinStars{display:block;color:#ffe09a;letter-spacing:.08em;font-size:clamp(1rem,4.6vw,1.55rem);line-height:1.2;text-shadow:0 1px #a56627,0 0 7px #ffbf58a8}
+#joinReplay,#joinSkip{min-height:44px;padding:.3rem .65rem;border:1px solid #e9cb83;border-radius:2rem;background:linear-gradient(#304363e8,#101d35eb);color:#fff1cd;font-size:clamp(.68rem,3vw,.85rem);font-weight:700;box-shadow:0 0 9px #e5b75f40;white-space:nowrap}
+#joinReplay{align-self:end;margin-bottom:.4rem}
+#joinSummary{grid-row:4;z-index:2;position:relative;margin:0;min-height:clamp(3.4rem,8.5dvh,5.3rem);display:grid;place-items:center;padding:.65rem 8%;background:url("./assets/join-ui/quote-frame.svg") center / 100% 100% no-repeat;color:#fff7df;font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(.83rem,3.9vw,1.1rem);text-align:center;line-height:1.42;white-space:pre-line;filter:drop-shadow(0 2px 4px #08101e80)}
+#joinStatus{position:absolute;inset:auto 1rem 4.4rem;color:#ffd7a0;background:#17223b;padding:.25rem;z-index:5;text-align:center}
 #joinStatus:empty{display:none}
-.join-sheet footer{grid-row:5;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;z-index:3}
-.join-sheet footer button{min-height:44px;border-radius:.35rem;border:1px solid #a6b6d6;background:#1a2b4b;color:#eff3ff;padding:.35rem .45rem}
-.join-sheet footer button.primary{border-color:#ffe4a0;background:linear-gradient(#ffe6a1,#d7a544);color:#221709;box-shadow:0 0 12px #f6c96560}
+.join-sheet footer{grid-row:5;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;z-index:3}
+.join-sheet footer button,.join-sheet footer button.primary{display:flex;justify-content:center;align-items:center;gap:.4rem;min-height:clamp(44px,6.2dvh,58px);padding:.3rem .35rem;border:0;border-radius:0;box-shadow:none;background:transparent url("./assets/join-ui/button-navy.svg") center / 100% 100% no-repeat;color:#eff3ff;font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(.85rem,4vw,1.18rem);font-weight:800;text-shadow:0 1px 3px #121d35}
+.join-sheet footer button.primary{background-image:url("./assets/join-ui/button-gold.svg");color:#31220e;text-shadow:0 1px #ffe8ad;filter:drop-shadow(0 0 5px #dba64d85)}
+.join-sheet footer button svg{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.join-sheet footer button:active{filter:brightness(.86)}
 .join-sheet button:focus-visible{outline:2px solid #fff4bf;outline-offset:2px}
-.join-details{grid-row:2;min-height:0;overflow:auto;text-align:left;align-self:center;max-height:100%;background:#111f3aee;padding:.65rem .75rem;border:1px solid #a88a57;border-radius:.55rem}
+.join-details{grid-row:2;z-index:2;min-height:0;overflow:auto;text-align:left;align-self:center;max-height:100%;background:#111f3af2;padding:.65rem .75rem;border:1px solid #cfa962;border-radius:.3rem}
 .join-inspecting #joinReplay{visibility:hidden}
-.join-playing .join-art,.join-playing .join-identity,.join-playing #joinSummary,.join-playing .join-sheet footer,.join-playing #joinStatus{visibility:hidden}
-.join-playing .join-sheet:after{content:"";position:absolute;inset:0;z-index:1;background:#08132370;pointer-events:none}
+.join-playing .join-art,.join-playing .join-sparkles,.join-playing .join-identity,.join-playing #joinSummary,.join-playing .join-sheet footer,.join-playing #joinStatus{visibility:hidden}
+.join-playing .join-sheet:after{content:"";position:absolute;inset:0;z-index:1;background:#08132372;pointer-events:none}
 .join-motion-overlay{position:absolute;inset:0;z-index:4;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-items:center;padding:clamp(.5rem,2dvh,1rem);pointer-events:none}
-#joinSkip{justify-self:end;min-height:44px;border:1px solid #d7b875;border-radius:1.5rem;padding:.25rem .8rem;background:#10203de8;color:#fff1cd;pointer-events:auto}
-#joinMotionFrame{align-self:center;position:relative;aspect-ratio:var(--motion-ratio,.61538);width:min(var(--motion-max-width,320px),64vw,calc(50dvh * var(--motion-ratio,.61538)));margin-top:clamp(3rem,10dvh,6rem);max-width:100%;overflow:hidden;background:linear-gradient(#364b69,#142640);border:2px solid #ffe2a0;border-radius:.4rem;box-shadow:0 0 0 2px #88683e,0 0 20px #eabd66a0;pointer-events:auto}
-#joinMotionFrame:empty:after{content:"불러오는 중…";position:absolute;inset:0;display:grid;place-items:center;color:#ffe4ad;font-size:.9rem}
+#joinSkip{justify-self:end;pointer-events:auto}
+#joinMotionFrame{align-self:center;position:relative;aspect-ratio:var(--motion-ratio,.61538);width:min(var(--motion-max-width,320px),64vw,calc(50dvh * var(--motion-ratio,.61538)));margin-top:clamp(5rem,17dvh,9rem);max-width:100%;overflow:hidden;background:linear-gradient(140deg,#3b567b,#18263c);border:0;box-shadow:0 0 22px #efbb5870;pointer-events:auto}
+#joinMotionFrame:before{content:"";position:absolute;inset:0;background:var(--join-backdrop) center / cover no-repeat;opacity:.75}
+#joinMotionFrame:after{content:"";position:absolute;inset:0;z-index:2;background:url("./assets/join-ui/motion-frame.svg") center / 100% 100% no-repeat;pointer-events:none}
 #joinMotionFrame img{position:absolute;top:0;left:0;width:100%;height:var(--motion-full-height,123.0769%);object-fit:fill;display:block}
-#joinMotionContinue{pointer-events:auto;min-height:44px;color:#ffe7b3;background:#101c34d9;border:1px solid #c5a46b;border-radius:1rem;padding:.25rem 1.2rem;margin-bottom:clamp(.65rem,6dvh,3rem)}
-@media(max-height:620px){.join-sheet{gap:.25rem}.join-art{inset:25% -8% 2%}.join-mark-space{height:clamp(3.2rem,15dvh,5.5rem)}#joinMotionFrame{margin-top:2rem}}
+#joinMotionContinue{pointer-events:auto;min-height:44px;color:#ffe7b3;background:transparent;border:0;text-shadow:0 1px 5px #111b30;font-family:Georgia,"Noto Serif KR",serif;font-weight:700;font-size:1rem;padding:.25rem 1.2rem;margin-bottom:clamp(1rem,7dvh,3.5rem)}
+#joinMotionContinue:before,#joinMotionContinue:after{content:" ◆ ";color:#e2bc79;font-size:.55em}
+@media(max-height:620px){.join-sheet{gap:.25rem;padding-bottom:max(.55rem,env(safe-area-inset-bottom))}.join-art{inset:26% 0 0}.join-mark-space{height:clamp(3.2rem,15dvh,5.5rem)}.join-nameplate{padding-left:2.6rem}#joinMotionFrame{margin-top:clamp(3rem,15dvh,5.5rem)}#joinMotionContinue{margin-bottom:1rem}}
+@media(orientation:landscape) and (max-height:500px){.join-sheet{max-width:420px}.join-mark-space{height:2.5rem}.join-heading{padding-bottom:.2rem}#joinTitle{font-size:1.2rem}.join-art{inset:29% 0 0}#joinSummary{min-height:2.5rem;padding:.3rem 8%}.join-nameplate{padding-top:0;padding-bottom:.15rem}#joinName{font-size:1.6rem}#joinMotionFrame{margin-top:2rem}}
 .end-row .btn { flex: 1; min-width: 0; }
 .end-row #btnEndless { flex: 1.6; }
 .btn.pet-up { flex-direction: column; gap: 2px; line-height: 1.15; padding: 6px 12px; }
@@ -1330,12 +1342,12 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrJoin" class="screen dim" role="dialog" aria-modal="true" aria-labelledby="joinTitle" hidden>
   <div class="join-sheet">
-    <header class="join-header"><div class="join-brand">숫자부대 돌격</div><div class="join-mark-space" aria-hidden="true"></div><div id="joinTitle">새로운 동료 합류!</div><p class="join-en">NEW ALLY JOINED</p></header>
-    <div class="join-art" id="joinFace" aria-hidden="true"></div>
+    <header class="join-header"><div class="join-brand">숫자부대 돌격</div><div class="join-mark-space" aria-hidden="true"></div><div class="join-heading"><div id="joinTitle">새로운 동료 합류!</div><p class="join-en">NEW ALLY JOINED</p></div></header>
+    <div class="join-art" id="joinFace" aria-hidden="true"></div><div class="join-sparkles" aria-hidden="true"></div>
     <div id="joinDetails" class="join-details" hidden></div>
-    <div class="join-identity"><div><span id="joinRole"></span><h2 id="joinName"></h2><span id="joinStars"></span></div><button id="joinReplay" type="button" hidden>▶ 모션 재생</button></div>
+    <div class="join-identity"><div class="join-nameplate"><span id="joinRole"></span><h2 id="joinName"></h2><span id="joinStars"></span></div><button id="joinReplay" type="button" hidden>▶ 모션 재생</button></div>
     <p id="joinSummary"></p><p id="joinStatus" role="status"></p>
-    <footer><button id="joinInspect" class="btn" type="button" aria-controls="joinDetails" aria-expanded="false">자세히 보기</button><button id="joinConfirm" class="btn primary" type="button">확인</button></footer>
+    <footer><button id="joinInspect" class="btn" type="button" aria-controls="joinDetails" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span id="joinInspectLabel">자세히 보기</span></button><button id="joinConfirm" class="btn primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>확인</button></footer>
     <div id="joinMotion" class="join-motion-overlay" hidden>
       <button id="joinSkip" type="button">건너뛰기 »</button>
       <div id="joinMotionFrame" aria-hidden="true"></div>

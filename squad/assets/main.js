@@ -1009,7 +1009,7 @@ function setJoinDetails(show, focus = true) {
   $('joinSummary').hidden = show;
   el.classList.toggle('join-inspecting',show);
   button.setAttribute('aria-expanded', String(show));
-  button.textContent = show ? '소개로 돌아가기' : '자세히 보기';
+  $('joinInspectLabel').textContent = show ? '소개로 돌아가기' : '자세히 보기';
   if (focus) button.focus({ preventScroll: true });
 }
 function openJoin(id) {
