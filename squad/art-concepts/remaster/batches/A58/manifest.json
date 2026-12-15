@@ -783,13 +783,14 @@
   },
   "limits": "Atlas size and source mapping verified, raw visual review only. Some red/gray edge fringes visible in atlas (especially trees/stalls); whether visible in gameplay unknown. Active scene-by-scene coverage, 51 logical IDs, fallback composition and performance not fully verified. Do not declare no defect or rebuild all. 7-U3 real-screen selection pending.",
   "vd06": {
-    "version": "VD06-V1-04",
+    "version": "VD06-V1-03",
     "tool": "ImageGen",
-    "selection": "adopted for V1",
+    "selection": "V1 selected again after review of 04",
     "runtimeAdoption": true,
-    "source": "squad/art-concepts/town/vd06-v4.png",
+    "source": "squad/art-concepts/town/vd06-v3.png",
     "references": [
-      "4866baa4:squad/art-concepts/town/vd06-v3.png"
+      "15da421a:squad/art-concepts/town/vd06-v2.png",
+      "User-provided V01 village screenshot (twilight palette)"
     ],
     "product": "squad/assets/town/vd06.webp",
     "dimensions": [
@@ -797,14 +798,14 @@
       1672
     ],
     "layers": [
-      "sRGB plate with CSS saturation 0.8 / brightness 0.92 / contrast 0.96",
+      "sRGB background with CSS saturation 0.96",
       "masked original lights and ember",
       "upgrade-driven workshop light",
-      "flat navy HUD, 1px gold border, independent level badge and CSS masked line icons"
+      "Navy glass HUD with grouped resources, title level tag and masked SVG icons"
     ],
     "anchors": "squad/assets/firstcamp.js",
     "scope": "First settlement only. A58 legacy atlas review unchanged.",
-    "previous": "4866baa4:squad/art-concepts/town/vd06-v3.png",
+    "previous": "ca288740:squad/art-concepts/town/vd06-v4.png",
     "uiSources": [
       "squad/assets/town/camp-tabs.svg"
     ],

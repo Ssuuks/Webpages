@@ -262,11 +262,14 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     if (first !== useCamp) {
       const play = root.querySelector('#btnPlay');
       const level = root.querySelector('#sortieLevel');
+      const population = root.querySelector('#townPop');
       if (useCamp) {
         root.querySelector('#townStage').after(level);
+        root.querySelector('.town-chips').append(population);
         play.setAttribute('aria-describedby', level.id);
       } else {
         play.querySelector('span').append(level);
+        root.querySelector('.town-res').append(population);
         play.removeAttribute('aria-describedby');
       }
     }

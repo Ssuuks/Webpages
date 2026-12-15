@@ -51,6 +51,13 @@ with sync_playwright() as pw:
             assert min(box["width"], box["height"]) >= 44, box
             assert box["x"] >= 0 and box["x"] + box["width"] <= w + .1, box
             assert box["y"] >= top and box["y"] + box["height"] <= h - bottom, box
+        assert page.locator(".town-chips > #townPop").is_visible()
+        title = page.locator(".town-top").bounding_box()
+        resources = page.locator(".town-res").bounding_box()
+        assert title["x"] + title["width"] <= resources["x"]
+        assert resources["x"] + resources["width"] <= w
+        assert len(set(page.locator(".town-res > span").evaluate_all(
+            "items => items.map(e => e.getBoundingClientRect().top)"))) == 1
         badge = page.locator(".town-chips > #sortieLevel")
         assert badge.is_visible() and "레벨" in badge.inner_text()
         play = page.locator("#btnPlay")
