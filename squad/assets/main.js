@@ -750,7 +750,7 @@ const matesView = createMatesView({
     // Use the original current-deck and both released bond-stage requirements.
     const pair = pairLine(data, deckIds(data));
     if (!pair) return false;
-    const opened = story.playExcerpt('동료 이야기', pair.lines.map(([who,text]) => ({who,text})));
+    const opened = story.playExcerpt('동료 이야기', pair.lines.map(([who,text]) => ({who,text})), 'town-hq');
     if (opened) { sfx.click(); armHistory(); }
     return opened;
   },

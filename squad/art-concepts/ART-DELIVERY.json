@@ -3544,6 +3544,486 @@
       ],
       "owner": "combat",
       "status": "READY"
+    },
+    {
+      "demandId": "demand.background.vn.p01-dawn",
+      "assetKey": "background.vn.p01-dawn",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p01-dawn",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p01/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p01-infirmary",
+      "assetKey": "background.vn.p01-infirmary",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p01-infirmary",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p01/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p01-pass",
+      "assetKey": "background.vn.p01-pass",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p01-pass",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p01/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p01-rest-interior",
+      "assetKey": "background.vn.p01-rest-interior",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p01-rest-interior",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p01/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p01-rest-stop",
+      "assetKey": "background.vn.p01-rest-stop",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p01-rest-stop",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p01/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p01-shuttle",
+      "assetKey": "background.vn.p01-shuttle",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p01-shuttle",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p01/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p02-comms",
+      "assetKey": "background.vn.p02-comms",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p02-comms",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p02/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p02-dawn",
+      "assetKey": "background.vn.p02-dawn",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p02-dawn",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p02/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p02-outskirts",
+      "assetKey": "background.vn.p02-outskirts",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p02-outskirts",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p02/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p02-watchtower",
+      "assetKey": "background.vn.p02-watchtower",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p02-watchtower",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p02/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p03-archive",
+      "assetKey": "background.vn.p03-archive",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p03-archive",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p03/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p03-home",
+      "assetKey": "background.vn.p03-home",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p03-home",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p03/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p03-office",
+      "assetKey": "background.vn.p03-office",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p03-office",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p03/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p03-open-road",
+      "assetKey": "background.vn.p03-open-road",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p03-open-road",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p03/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p03-street",
+      "assetKey": "background.vn.p03-street",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p03-street",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p03/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p04-deep",
+      "assetKey": "background.vn.p04-deep",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p04-deep",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p04/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p04-forest",
+      "assetKey": "background.vn.p04-forest",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p04-forest",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p04/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p04-memorial",
+      "assetKey": "background.vn.p04-memorial",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p04-memorial",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p04/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p05-control",
+      "assetKey": "background.vn.p05-control",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p05-control",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p05/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p05-plant",
+      "assetKey": "background.vn.p05-plant",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p05-plant",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p05/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p05-valley",
+      "assetKey": "background.vn.p05-valley",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p05-valley",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p05/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p05-workshop",
+      "assetKey": "background.vn.p05-workshop",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p05-workshop",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p05/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p06-entrance",
+      "assetKey": "background.vn.p06-entrance",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p06-entrance",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p06/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p06-plaza",
+      "assetKey": "background.vn.p06-plaza",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p06-plaza",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p06/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.p06-reopened",
+      "assetKey": "background.vn.p06-reopened",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p06-reopened",
+      "refs": [
+        "source:squad/art-concepts/br-world/c1-p06/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-campfire",
+      "assetKey": "background.vn.town-campfire",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-campfire",
+      "refs": [
+        "source:squad/assets/vd04/layout.js",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-hq",
+      "assetKey": "background.vn.town-hq",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-hq",
+      "refs": [
+        "source:squad/assets/vd04/layout.js",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-lit",
+      "assetKey": "background.vn.town-lit",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-lit",
+      "refs": [
+        "source:squad/assets/vd04/layout.js",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-night",
+      "assetKey": "background.vn.town-night",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-night",
+      "refs": [
+        "source:squad/assets/vd04/layout.js",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-plaza",
+      "assetKey": "background.vn.town-plaza",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-plaza",
+      "refs": [
+        "source:squad/assets/vd04/layout.js",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
     }
   ],
   "assets": [
@@ -8699,6 +9179,1381 @@
         ],
         "filter": "nearest"
       }
+    },
+    {
+      "assetId": "ap-vn.bg.p01-dawn.710709d75ac5",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p01/manifest.json",
+        "recordId": "br_ap34_p01_key_visual_v01",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p01-dawn.webp",
+        "mime": "image/webp",
+        "bytes": 300632,
+        "sha256": "710709d75ac538b38a3595e796062bbe9332dcc657b8acdddf5eca1679422a46",
+        "gitBlobSha": "be9069abdd3a45ce1535c960b7579d2f37ce0481",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p01-dawn",
+        "regionId": "C1-P01"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p01/manifest.json",
+            "recordId": "br_ap34_p01_key_visual_v01",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p01-infirmary.1292cb2c36f1",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p01/manifest.json",
+        "recordId": "br_ap34_p01_key_visual_v01",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p01-infirmary.webp",
+        "mime": "image/webp",
+        "bytes": 341946,
+        "sha256": "1292cb2c36f1a81cfb6c55ccb02af9808e834c4f4255c5feb5c6a34e9fc91571",
+        "gitBlobSha": "ed248718afc403f95218345426dcbf155b077ad8",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p01-infirmary",
+        "regionId": "C1-P01"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p01/manifest.json",
+            "recordId": "br_ap34_p01_key_visual_v01",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p01-pass.c49a67743295",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p01/manifest.json",
+        "recordId": "br_ap34_p01_key_visual_v01",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p01-pass.webp",
+        "mime": "image/webp",
+        "bytes": 397180,
+        "sha256": "c49a677432957ffeebb5468d0d61fa2cec76b9b3415daa1de3b3b02dc8e1027c",
+        "gitBlobSha": "51d44e311d0e8ba43a23bcb90e24d110c2df521a",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p01-pass",
+        "regionId": "C1-P01"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p01/manifest.json",
+            "recordId": "br_ap34_p01_key_visual_v01",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p01-rest-interior.769215aff72d",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p01/manifest.json",
+        "recordId": "br_ap34_p01_key_visual_v01",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p01-rest-interior.webp",
+        "mime": "image/webp",
+        "bytes": 338924,
+        "sha256": "769215aff72dfb55aceb2ab7141f191fdb44048a77212f9d280af80ae0410e3e",
+        "gitBlobSha": "fbf5f819df1ff21c9d07b02b8e586781263f0e61",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p01-rest-interior",
+        "regionId": "C1-P01"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p01/manifest.json",
+            "recordId": "br_ap34_p01_key_visual_v01",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p01-rest-stop.94411e588ef2",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p01/manifest.json",
+        "recordId": "br_ap34_p01_key_visual_v01",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p01-rest-stop.webp",
+        "mime": "image/webp",
+        "bytes": 344694,
+        "sha256": "94411e588ef2e45797b2a2a5c24585a07f5b9bb3c9e47b21b597c1073dbdea0d",
+        "gitBlobSha": "5f0718f3ebda92f3d06f7103b6cbe102b1479b2b",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p01-rest-stop",
+        "regionId": "C1-P01"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p01/manifest.json",
+            "recordId": "br_ap34_p01_key_visual_v01",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p01-shuttle.951bce825a35",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p01/manifest.json",
+        "recordId": "br_ap34_p01_key_visual_v01",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p01-shuttle.webp",
+        "mime": "image/webp",
+        "bytes": 336132,
+        "sha256": "951bce825a359727af7ee6a8c5aba8b89fa083a69b108d49c7ca849871f5d57d",
+        "gitBlobSha": "2601a7ede4df87423715f43417a3c0049a9479eb",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p01-shuttle",
+        "regionId": "C1-P01"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p01/manifest.json",
+            "recordId": "br_ap34_p01_key_visual_v01",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p02-comms.adfe6fdba29d",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p02/manifest.json",
+        "recordId": "outpost",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p02-comms.webp",
+        "mime": "image/webp",
+        "bytes": 406084,
+        "sha256": "adfe6fdba29d6b31313ceef4edf7077a23c2ecf8790a143be4b9b825340803e5",
+        "gitBlobSha": "acd0ea95a86ba1082541ad2fce858df4f216bf5e",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p02-comms",
+        "regionId": "C1-P02"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p02/manifest.json",
+            "recordId": "outpost",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p02-dawn.e290a7607c0a",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p02/manifest.json",
+        "recordId": "outpost",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p02-dawn.webp",
+        "mime": "image/webp",
+        "bytes": 430256,
+        "sha256": "e290a7607c0af23fb05afa84e0927fa259c427af41c96884c83dafb68df6b3ad",
+        "gitBlobSha": "6eaa6fc1b522c36bca6655e3c462167180a37257",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p02-dawn",
+        "regionId": "C1-P02"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p02/manifest.json",
+            "recordId": "outpost",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p02-outskirts.0fea53f88c73",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p02/manifest.json",
+        "recordId": "outpost",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p02-outskirts.webp",
+        "mime": "image/webp",
+        "bytes": 425218,
+        "sha256": "0fea53f88c73e7a166a0d348bf9671a9433c3494b03bfb5df7eb258b5daf5b65",
+        "gitBlobSha": "981bb74d3b115e67526d5dbd83f391b664adba2f",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p02-outskirts",
+        "regionId": "C1-P02"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p02/manifest.json",
+            "recordId": "outpost",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p02-watchtower.c4c7bbbafb47",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p02/manifest.json",
+        "recordId": "outpost",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p02-watchtower.webp",
+        "mime": "image/webp",
+        "bytes": 446744,
+        "sha256": "c4c7bbbafb473572ee40c03c878f99c54d79c10df288c9ed9840ae8299a85832",
+        "gitBlobSha": "ff90c8859859d01e4e2ec425ac4c862df5da1ccb",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p02-watchtower",
+        "regionId": "C1-P02"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p02/manifest.json",
+            "recordId": "outpost",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p03-archive.cad6c2a200ca",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p03/manifest.json",
+        "recordId": "br_ap34_p03_city_key_visual_v01",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p03-archive.webp",
+        "mime": "image/webp",
+        "bytes": 407800,
+        "sha256": "cad6c2a200ca556d624b7b75348097e708e885e37ed89f8364c66b6d3ab8ef8e",
+        "gitBlobSha": "bfc7150c5a0b9794900b30e5a8b1ea6676168cc1",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p03-archive",
+        "regionId": "C1-P03"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p03/manifest.json",
+            "recordId": "br_ap34_p03_city_key_visual_v01",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p03-home.e9aa91acd465",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p03/manifest.json",
+        "recordId": "br_ap34_p03_city_key_visual_v01",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p03-home.webp",
+        "mime": "image/webp",
+        "bytes": 354812,
+        "sha256": "e9aa91acd465b7ff221a792f47bf91db89a14264fa2715704db129275a87218b",
+        "gitBlobSha": "b14a7f22c6f90fa81e9e31292315fd03fd4bf7e6",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p03-home",
+        "regionId": "C1-P03"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p03/manifest.json",
+            "recordId": "br_ap34_p03_city_key_visual_v01",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p03-office.144ec1d39dec",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p03/manifest.json",
+        "recordId": "br_ap34_p03_city_key_visual_v01",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p03-office.webp",
+        "mime": "image/webp",
+        "bytes": 337990,
+        "sha256": "144ec1d39decb99b8341643ce24c699b44d11c4f655b3e4f338e9c62e8399240",
+        "gitBlobSha": "ac2cd8f62523f93587594054c0845bbff223ee70",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p03-office",
+        "regionId": "C1-P03"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p03/manifest.json",
+            "recordId": "br_ap34_p03_city_key_visual_v01",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p03-open-road.7a92941135ac",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p03/manifest.json",
+        "recordId": "br_ap34_p03_city_key_visual_v01",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p03-open-road.webp",
+        "mime": "image/webp",
+        "bytes": 521368,
+        "sha256": "7a92941135ace8fb8d76dbb08db22bae4ac96098faa5f34d547bed9d34ed8e9d",
+        "gitBlobSha": "e1767ac9cbff5875b3ad6318af4532820b8a1907",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p03-open-road",
+        "regionId": "C1-P03"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p03/manifest.json",
+            "recordId": "br_ap34_p03_city_key_visual_v01",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p03-street.737624371468",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p03/manifest.json",
+        "recordId": "br_ap34_p03_city_key_visual_v01",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p03-street.webp",
+        "mime": "image/webp",
+        "bytes": 531806,
+        "sha256": "737624371468d413db014008f81d81805a0701f0f56770cc07c1b73b79312b37",
+        "gitBlobSha": "31155fb4908238eb1e5ba77a6a2d631dd8ab3fe2",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p03-street",
+        "regionId": "C1-P03"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p03/manifest.json",
+            "recordId": "br_ap34_p03_city_key_visual_v01",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p04-deep.5e728462fe85",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p04/manifest.json",
+        "recordId": "world",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p04-deep.webp",
+        "mime": "image/webp",
+        "bytes": 477204,
+        "sha256": "5e728462fe85d0c9b03d80de2595ae15508d8193cccd4e90e4c1953a7ac6a3fd",
+        "gitBlobSha": "45752f8fc02914bf2176144a23f783b4b0b645be",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p04-deep",
+        "regionId": "C1-P04"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p04/manifest.json",
+            "recordId": "world",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p04-forest.c16de1976a2a",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p04/manifest.json",
+        "recordId": "world",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p04-forest.webp",
+        "mime": "image/webp",
+        "bytes": 548690,
+        "sha256": "c16de1976a2ac023ba19a1b4802d00afd2fa0d0454639ce8ca8d532aed503a60",
+        "gitBlobSha": "717379c8108098fa834b4989e7affd16d3ead8af",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p04-forest",
+        "regionId": "C1-P04"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p04/manifest.json",
+            "recordId": "world",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p04-memorial.b548fecc8115",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p04/manifest.json",
+        "recordId": "world",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p04-memorial.webp",
+        "mime": "image/webp",
+        "bytes": 490144,
+        "sha256": "b548fecc81152633991713f8a94660bf2552b904c7d90c990180380a0c787d70",
+        "gitBlobSha": "7b99d1b829abd56c93441740e878a4df99338a5c",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p04-memorial",
+        "regionId": "C1-P04"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p04/manifest.json",
+            "recordId": "world",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p05-control.f5a7078837c0",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p05/manifest.json",
+        "recordId": "world",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p05-control.webp",
+        "mime": "image/webp",
+        "bytes": 347862,
+        "sha256": "f5a7078837c02cdae68d597dc44ef34baaef26e58dd3e2972b0ecce2bf4e0382",
+        "gitBlobSha": "f538bd16f7c875017c90f441f144f02086c4c526",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p05-control",
+        "regionId": "C1-P05"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p05/manifest.json",
+            "recordId": "world",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p05-plant.94cfe29aecc7",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p05/manifest.json",
+        "recordId": "world",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p05-plant.webp",
+        "mime": "image/webp",
+        "bytes": 468810,
+        "sha256": "94cfe29aecc7005273b284cb3cac7a2e35fe63fc987f1566ed18fd51806af869",
+        "gitBlobSha": "9a70af72ad48e0e397e3ae7963b6256f60564e6a",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p05-plant",
+        "regionId": "C1-P05"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p05/manifest.json",
+            "recordId": "world",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p05-valley.12ad6f60e712",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p05/manifest.json",
+        "recordId": "world",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p05-valley.webp",
+        "mime": "image/webp",
+        "bytes": 484004,
+        "sha256": "12ad6f60e7126f6930d16f0b48bc691a6a05805c68903e393791bb8f22e48f6d",
+        "gitBlobSha": "fc93fd0cbc08c006ab185a8ca5e6e933beb5c9b9",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p05-valley",
+        "regionId": "C1-P05"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p05/manifest.json",
+            "recordId": "world",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p05-workshop.b0d4a5b9e92d",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p05/manifest.json",
+        "recordId": "world",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p05-workshop.webp",
+        "mime": "image/webp",
+        "bytes": 479800,
+        "sha256": "b0d4a5b9e92d6f0d33d74169b8cc2c2ef65328c638513d8394cb051d08464867",
+        "gitBlobSha": "f161f207b6ba2763037693e7eb8021c21f15b7a6",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p05-workshop",
+        "regionId": "C1-P05"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p05/manifest.json",
+            "recordId": "world",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p06-entrance.8ac69f2cf915",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p06/manifest.json",
+        "recordId": "world",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p06-entrance.webp",
+        "mime": "image/webp",
+        "bytes": 536862,
+        "sha256": "8ac69f2cf9159b9471b49487294beb0e7a66bb54557a6cebc87cc041a0c90eff",
+        "gitBlobSha": "97eb2c369144d994a36e4287215fb52218d0f908",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p06-entrance",
+        "regionId": "C1-P06"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p06/manifest.json",
+            "recordId": "world",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p06-plaza.0165fe8a7aaf",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p06/manifest.json",
+        "recordId": "world",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p06-plaza.webp",
+        "mime": "image/webp",
+        "bytes": 523240,
+        "sha256": "0165fe8a7aaf23088bb14ed2b8c3a31249fc82c1d25c2d4bbb54ca0e10dd967a",
+        "gitBlobSha": "a66816f1748eb9af544443a522f45318ba7ae011",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p06-plaza",
+        "regionId": "C1-P06"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p06/manifest.json",
+            "recordId": "world",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.p06-reopened.c5e8c0a006ae",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p06/manifest.json",
+        "recordId": "world",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p06-reopened.webp",
+        "mime": "image/webp",
+        "bytes": 473532,
+        "sha256": "c5e8c0a006ae4322a10c944b44fff599d441a44377c2b2fd9620fa40f1373cf5",
+        "gitBlobSha": "37dd8586db8ac5f962a8e75239a6ce96c1999c9d",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p06-reopened",
+        "regionId": "C1-P06"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p06/manifest.json",
+            "recordId": "world",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-campfire.eabf0bef6b5a",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/assets/vd04/layout.js",
+        "recordId": "VD04",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-campfire.webp",
+        "mime": "image/webp",
+        "bytes": 533214,
+        "sha256": "eabf0bef6b5a0856a3fe8f6343b81827ce19d7937663b76a06af625e46fb9afb",
+        "gitBlobSha": "20204ba1f2f22ca1e785492547f4477642c73057",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "town-campfire"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/assets/vd04/layout.js",
+            "recordId": "VD04",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-hq.31c0a2d8af2a",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/assets/vd04/layout.js",
+        "recordId": "VD04",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-hq.webp",
+        "mime": "image/webp",
+        "bytes": 507458,
+        "sha256": "31c0a2d8af2ad9485ddbc345e8536efaebdb9d6bba998c0d014de855a65634ea",
+        "gitBlobSha": "2b271dbb84bdc64fdee628d2bc6e6fdae88bfa48",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "town-hq"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/assets/vd04/layout.js",
+            "recordId": "VD04",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-lit.814a6f6a7ca3",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/assets/vd04/layout.js",
+        "recordId": "VD04",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-lit.webp",
+        "mime": "image/webp",
+        "bytes": 640258,
+        "sha256": "814a6f6a7ca3c11c57ea8787cbf46dc1650b4bb060fe92ac243f0eb43b767723",
+        "gitBlobSha": "8dc703542e8f036ddde81e415aa0fda055675ca2",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "town-lit"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/assets/vd04/layout.js",
+            "recordId": "VD04",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-night.352f8457dce0",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/assets/vd04/layout.js",
+        "recordId": "VD04",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-night.webp",
+        "mime": "image/webp",
+        "bytes": 407192,
+        "sha256": "352f8457dce06f2e435788741fea5db0cf8b441f95956af522d46776bbc360d3",
+        "gitBlobSha": "0cc2b974f39970f809e18f82a107286fd2c511b3",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "town-night"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/assets/vd04/layout.js",
+            "recordId": "VD04",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-plaza.fe2477176cde",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/assets/vd04/layout.js",
+        "recordId": "VD04",
+        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-plaza.webp",
+        "mime": "image/webp",
+        "bytes": 639258,
+        "sha256": "fe2477176cde08b5dc1fba344d7039648b1563ed3360fcddbafd2137c6ed26b0",
+        "gitBlobSha": "b578a164d52942ba393378682492793292c3e037",
+        "width": 1672,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "town-plaza"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/assets/vd04/layout.js",
+            "recordId": "VD04",
+            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      }
     }
   ],
   "bindings": [
@@ -9645,6 +11500,246 @@
       "visibilityRef": "public",
       "assetId": "ap-bt.battle.terrain.park.prop2.d3b8bb394bb4",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
+    },
+    {
+      "demandId": "demand.background.vn.p01-dawn",
+      "assetKey": "background.vn.p01-dawn",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p01-dawn.710709d75ac5",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p01-infirmary",
+      "assetKey": "background.vn.p01-infirmary",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p01-infirmary.1292cb2c36f1",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p01-pass",
+      "assetKey": "background.vn.p01-pass",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p01-pass.c49a67743295",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p01-rest-interior",
+      "assetKey": "background.vn.p01-rest-interior",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p01-rest-interior.769215aff72d",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p01-rest-stop",
+      "assetKey": "background.vn.p01-rest-stop",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p01-rest-stop.94411e588ef2",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p01-shuttle",
+      "assetKey": "background.vn.p01-shuttle",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p01-shuttle.951bce825a35",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p02-comms",
+      "assetKey": "background.vn.p02-comms",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p02-comms.adfe6fdba29d",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p02-dawn",
+      "assetKey": "background.vn.p02-dawn",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p02-dawn.e290a7607c0a",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p02-outskirts",
+      "assetKey": "background.vn.p02-outskirts",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p02-outskirts.0fea53f88c73",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p02-watchtower",
+      "assetKey": "background.vn.p02-watchtower",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p02-watchtower.c4c7bbbafb47",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p03-archive",
+      "assetKey": "background.vn.p03-archive",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p03-archive.cad6c2a200ca",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p03-home",
+      "assetKey": "background.vn.p03-home",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p03-home.e9aa91acd465",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p03-office",
+      "assetKey": "background.vn.p03-office",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p03-office.144ec1d39dec",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p03-open-road",
+      "assetKey": "background.vn.p03-open-road",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p03-open-road.7a92941135ac",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p03-street",
+      "assetKey": "background.vn.p03-street",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p03-street.737624371468",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p04-deep",
+      "assetKey": "background.vn.p04-deep",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p04-deep.5e728462fe85",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p04-forest",
+      "assetKey": "background.vn.p04-forest",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p04-forest.c16de1976a2a",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p04-memorial",
+      "assetKey": "background.vn.p04-memorial",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p04-memorial.b548fecc8115",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p05-control",
+      "assetKey": "background.vn.p05-control",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p05-control.f5a7078837c0",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p05-plant",
+      "assetKey": "background.vn.p05-plant",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p05-plant.94cfe29aecc7",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p05-valley",
+      "assetKey": "background.vn.p05-valley",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p05-valley.12ad6f60e712",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p05-workshop",
+      "assetKey": "background.vn.p05-workshop",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p05-workshop.b0d4a5b9e92d",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p06-entrance",
+      "assetKey": "background.vn.p06-entrance",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p06-entrance.8ac69f2cf915",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p06-plaza",
+      "assetKey": "background.vn.p06-plaza",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p06-plaza.0165fe8a7aaf",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.p06-reopened",
+      "assetKey": "background.vn.p06-reopened",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.p06-reopened.c5e8c0a006ae",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.town-campfire",
+      "assetKey": "background.vn.town-campfire",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-campfire.eabf0bef6b5a",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.town-hq",
+      "assetKey": "background.vn.town-hq",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-hq.31c0a2d8af2a",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.town-lit",
+      "assetKey": "background.vn.town-lit",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-lit.814a6f6a7ca3",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.town-night",
+      "assetKey": "background.vn.town-night",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-night.352f8457dce0",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.background.vn.town-plaza",
+      "assetKey": "background.vn.town-plaza",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-plaza.fe2477176cde",
+      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
     }
   ]
 }

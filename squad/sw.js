@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.112.1';
+const VERSION = 'squad-v2.112.2';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
@@ -54,6 +54,36 @@ const SHELL = [
   './assets/quest.js', './assets/lab.js', './assets/fieldview.js', './assets/townscene.js', './assets/fonts/jua.woff', './assets/town/hud-icons.webp', './assets/town/scene-gates.webp', './assets/town/town-cast.webp',
   './assets/settlement.css', './assets/settlementart.js', './assets/town/ridge.webp',
   './assets/town/portraits.webp', './assets/town/story-camp.webp', './assets/town/story-procession.webp',
+  './assets/town/story-p01-dawn.webp',
+  './assets/town/story-p01-infirmary.webp',
+  './assets/town/story-p01-pass.webp',
+  './assets/town/story-p01-rest-interior.webp',
+  './assets/town/story-p01-rest-stop.webp',
+  './assets/town/story-p01-shuttle.webp',
+  './assets/town/story-p02-comms.webp',
+  './assets/town/story-p02-dawn.webp',
+  './assets/town/story-p02-outskirts.webp',
+  './assets/town/story-p02-watchtower.webp',
+  './assets/town/story-p03-archive.webp',
+  './assets/town/story-p03-home.webp',
+  './assets/town/story-p03-office.webp',
+  './assets/town/story-p03-open-road.webp',
+  './assets/town/story-p03-street.webp',
+  './assets/town/story-p04-deep.webp',
+  './assets/town/story-p04-forest.webp',
+  './assets/town/story-p04-memorial.webp',
+  './assets/town/story-p05-control.webp',
+  './assets/town/story-p05-plant.webp',
+  './assets/town/story-p05-valley.webp',
+  './assets/town/story-p05-workshop.webp',
+  './assets/town/story-p06-entrance.webp',
+  './assets/town/story-p06-plaza.webp',
+  './assets/town/story-p06-reopened.webp',
+  './assets/town/story-town-campfire.webp',
+  './assets/town/story-town-hq.webp',
+  './assets/town/story-town-lit.webp',
+  './assets/town/story-town-night.webp',
+  './assets/town/story-town-plaza.webp',
   './assets/town/story-campfire.webp', './assets/town/story-mask.webp', './assets/town/story-festival.webp', './assets/town/story-dawn.webp',
   './assets/battle-art/cutin-mungchi.webp', './assets/battle-art/cutin-fox.webp', './assets/battle-art/cutin-bori.webp', './assets/battle-art/cutin-penguin.webp', './assets/battle-art/cutin-nabi.webp', './assets/battle-art/cutin-cat.webp', './assets/battle-art/cutin-sprite.webp', './assets/battle-art/cutin-newt.webp', './assets/battle-art/cutin-puppy.webp',
   // 전투 HD 도트 원본(pix/hd-sheets.js — tools/battle-hd.mjs 생성; 지역 없는 것만. 지역 원본은 그 지역에 갈 때 받는다)

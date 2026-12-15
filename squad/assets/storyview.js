@@ -6,7 +6,7 @@ import { WHO } from './story.js';
 import { MATES, BIOMES } from './roster.js';
 import { dueScenes, linesOf, sceneById, tapeNoisy, graveChOf, gravesOf, gravesListed, gravesTotal, lastLine, bandOf, cardLine, pastList, rollList, STORY_CYCLES, isSeen } from './chronicle.js';
 import { maxCycle } from './store.js';
-import { SCENE_ART } from './settlementart.js';
+import { SCENE_ART, SCENE_CUTS, sceneBackground } from './settlementart.js';
 import { worldOf } from './c1.js';
 import { mountVN } from './vn-player.js';
 import { JOIN_ART } from './join-art.js';
@@ -17,24 +17,27 @@ const $ = (id) => document.getElementById(id);
 // Occurrence, text, rewards and return routes remain with chronicle/N01/A01.
 const VN_PILOTS = {
   prologue: { background: 'camp', portraits: ['mungchi'], endLabel: '탭해서 출격' },
-  join_mungchi: { portraits: ['mungchi'] },
+  join_mungchi: { background: 'p01-pass', portraits: ['mungchi'] },
 };
 const VN_ART = {
-  ...Object.fromEntries(Object.values(SCENE_ART).map(key => [key, `./assets/town/story-${key}.webp`])),
+  ...Object.fromEntries([...new Set([
+    ...Object.values(SCENE_ART), ...Object.values(SCENE_CUTS).flatMap(cuts => cuts.map(([, key]) => key)),
+    'camp', 'mask', 'town-plaza', 'town-hq', 'town-campfire',
+  ])].map(key => [key, `./assets/town/story-${key}.webp`])),
   mungchi: JOIN_ART.mungchi.still,
 };
 
 // Ordinary C1 story beats share the VN screen; tapes, rewards and C2 retain
 // their dedicated legacy views. The chapter selection is presentation only.
 function defaultVisual(sc, lines, i) {
-  const line = lines[i], who = line.who, background = sc.id==='camp-excerpt'?'campfire':SCENE_ART[sc.id];
+  const line = lines[i], who = line.who, background = sc.background ?? (sc.id==='camp-excerpt'?'town-campfire':sceneBackground(sc, line));
   const pilot = VN_PILOTS[sc.id];
   if (pilot) {
     const portrait = pilot.portraits.includes(who);
     return { background:who === 'cmd' || who === 'sfx' ? undefined : pilot.background,
       actors:portrait ? [{who,slot:'center',art:who}] : [] };
   }
-  if (sc.id === 'ending1' && i === 0 && background) return {cg:background};
+  if (sc.id === 'ending1' && i === 0) return {cg:'mask'};
   if (!Object.hasOwn(JOIN_ART, who)) return {background,actors:[]};
   const before = lines[i-1]?.who, after = lines[i+1]?.who;
   const other = [before, after].find(id=>id!==who && Object.hasOwn(JOIN_ART,id));
@@ -88,7 +91,7 @@ export function createStoryView(ctx) {
         return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay, skippable:!cur.choice,
           title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
           actionLabel: i === lines.length - 1 && !replay ? pilot?.endLabel : undefined,
-          frame: { who:line.who, text:line.text, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:line.visual ?? defaultVisual(sc, lines, i) } };
+          frame: { who:line.who, text:line.text, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:line.visual ? { ...(line.visual.cg ? {} : {background:sceneBackground(sc, line)}), ...line.visual } : defaultVisual(sc, lines, i) } };
       },
       send: cmd => {
         if(cur?.choice){
@@ -390,11 +393,11 @@ export function createStoryView(ctx) {
     return true;
   }
   /* N02 already validated access. A replay here has no scene/save/points command. */
-  function playExcerpt(title, lines) {
+  function playExcerpt(title, lines, background = 'town-plaza') {
     if (isOpen() || !Array.isArray(lines) || !lines.length || lines.some(x => typeof x?.who !== 'string' || typeof x?.text !== 'string')) return false;
     queue = [];
     after = null;
-    startScene({ id: 'bond-excerpt', title, excerpt: true, lines }, true);
+    startScene({ id: 'bond-excerpt', title, excerpt: true, lines, background }, true);
     return true;
   }
   function playChoice(title, line, options, answer, onClosed) {
