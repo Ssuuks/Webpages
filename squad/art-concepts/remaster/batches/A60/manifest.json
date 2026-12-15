@@ -1,0 +1,22 @@
+{
+  "id": "A60",
+  "date": "2026-12-16",
+  "status": "USER-APPROVED",
+  "baseCommit": "d721978a27996a0a52c5e19e917800b53f595252",
+  "newArtCount": 1,
+  "v1NoArch": {
+    "version": "V1-no-arch-v01",
+    "input": "squad/work/village-design/references/V1.webp",
+    "inputSha256": "a0ce8c54f62019ac0f1d6850be7c884b517c56ae3096f9ef36a67b0ec937d7d4",
+    "source": "squad/art-concepts/remaster/batches/A60/sources/v1-no-arch-v01.png",
+    "sourceSha256": "9765f416bfb98022f7c116e5731d545944664ddccf7bf7b03fcc6786df0f90b9",
+    "product": "squad/assets/town/v1.webp",
+    "productSha256": "4cc67fcb838f33d9d3e26b7b9c1461514f97bcdfbadf70380d82f7e6b9dcfc7c",
+    "dimensions": [
+      941,
+      1672
+    ],
+    "scope": "First settlement background only. Distant semicircular structure removed.",
+    "approvalRef": "squad/work/village-design/VD06.md#v1-배경-교체"
+  }
+}
