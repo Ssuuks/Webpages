@@ -6,7 +6,11 @@
    - 준비(ready)가 끝나기 전에는 픽셀을 CPU 버퍼에 모아 두었다가, 그 시트를 처음 그릴 때나 준비가 끝날 때 한 번에 올린다.
    - 준비가 끝난 뒤의 굽기는 lateBakes로 센다(그리는 중 굽기 = 0이어야 한다).
    - 묶음(group): opt.groupOf(시트 이름)이 이름을 주는 시트(지역 그림)는 그 묶음만의 큰 페이지에 굽는다 — evict(묶음)이 그 페이지를 통째로 버려
-     오래 안 간 지역 그림을 비운다(createBiomeCache). 묶음이 없는 시트·글자·아이콘은 늘 남는다. */
+     오래 안 간 지역 그림을 비운다(createBiomeCache). 묶음이 없는 시트·글자·아이콘은 늘 남는다.
+   - HD 원본(BT-HD01): opt.hd.get(시트 이름)이 2배 원본(납품 PNG 픽셀·프레임 rect·접지 anchor)을 주면 그 시트는 원본을 줄이지 않고 굽는다.
+     기록의 기본 칸(img·sx·sy·w·h·ax·ay)은 저화질(1×)용 — HD 원본을 1/2로 줄여 만든다. 기록.hd는 원본 그대로의 HD 칸(외곽선 1 HD px).
+     draw/blit은 화면 밀도(setDensity — 렌더러의 pixelScale)가 hd.s 이상이면 HD 칸을 원본 rect에서 논리 크기(w/s×h/s) 목적지로 찍는다.
+     두 칸은 같은 접지점(anchor)과 같은 논리 내용 크기를 갖는다. HD 원본이 없거나 규격이 안 맞으면 그 시트는 예전 그대로 굽는다. */
 import { SHEETS, PAL, OUT, ICONS, ICON_PAL_EXPORT } from './art.js';
 import { BOSS_DIRECT } from './boss-direct.js';
 import { Raster, frameRaster, outline, downscale, silhouette, toRGBA, rgb } from './raster.js';
@@ -437,13 +441,24 @@ export function sourceRaster(name, i, base, pal, variantPal, variant = '') {
   const raw = DIRECT_SOURCE[name]?.[i];
   if (!raw || raw.length !== base.w * base.h * 6) return base;
   const R = new Raster(base.w, base.h);
-  const entries = Object.entries(pal).filter(([, c]) => /^#[0-9a-f]{6}$/i.test(c));
+  const shift = paletteShift(pal, variantPal);
   for (let j = 0; j < R.a.length; j++) {
     const token = raw.slice(j * 6, j * 6 + 6);
     if (token === '------') continue;
-    const color = '#' + token;
-    if (variantPal === pal) { R.a[j] = color; continue; }
-    // Retain source shading; transfer only the semantic palette delta for hurt/a/b.
+    R.a[j] = shift('#' + token);
+  }
+  return R;
+}
+
+/* 원본 색 → 변형(hurt/glow/a/b) 색: 원본 음영은 두고 가장 가까운 팔레트 칸의 의미 차이(변형 팔레트 − 기본 팔레트)만 옮긴다.
+   직접 원본(DIRECT_SOURCE)과 HD 원본(BT-HD01)이 같은 규칙을 쓴다. 같은 색은 한 번만 계산한다. */
+export function paletteShift(pal, variantPal) {
+  if (variantPal === pal) return (color) => color;
+  const entries = Object.entries(pal).filter(([, c]) => /^#[0-9a-f]{6}$/i.test(c));
+  const memo = new Map();
+  return (color) => {
+    let out = memo.get(color);
+    if (out !== undefined) return out;
     const v = rgb(color);
     let best = null, distance = Infinity;
     for (const [key, c] of entries) {
@@ -451,11 +466,14 @@ export function sourceRaster(name, i, base, pal, variantPal, variant = '') {
       if (d < distance) { best = key; distance = d; }
     }
     const a = best && pal[best], b = best && variantPal[best];
-    if (!a || !b || a === b) { R.a[j] = color; continue; }
-    const av = rgb(a), bv = rgb(b);
-    R.a[j] = '#' + v.map((x, k) => Math.max(0, Math.min(255, x + bv[k] - av[k])).toString(16).padStart(2, '0')).join('');
-  }
-  return R;
+    if (!a || !b || a === b) out = color;
+    else {
+      const av = rgb(a), bv = rgb(b);
+      out = '#' + v.map((x, k) => Math.max(0, Math.min(255, x + bv[k] - av[k])).toString(16).padStart(2, '0')).join('');
+    }
+    memo.set(color, out);
+    return out;
+  };
 }
 
 
@@ -495,6 +513,42 @@ function writeRGBA(data, stride, R, x, y) {
   }
 }
 
+/* HD 원본 한 프레임 → 래스터(알파 128 이상만 칠한다 — 납품 검수는 0/255만 통과시킨다). 변형은 paletteShift로 */
+function hdFrameRaster(px, rect, shift) {
+  const [fx, fy, w, h] = rect;
+  const R = new Raster(w, h), d = px.data, stride = px.w;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const o = ((fy + y) * stride + fx + x) * 4;
+    if (d[o + 3] < 128) continue;
+    R.a[y * w + x] = shift('#' + ((1 << 24) | (d[o] << 16) | (d[o + 1] << 8) | d[o + 2]).toString(16).slice(1));
+  }
+  return R;
+}
+/* 접지 anchor(ax, ay, HD px)가 s의 배수가 되게 왼쪽·위를, 크기가 s의 배수가 되게 오른쪽·아래를 투명으로 덧댄다(그림은 anchor에 대해 그대로) */
+function alignHD(C, ax, ay, s) {
+  ax = Math.round(ax); ay = Math.round(ay);
+  const L = ((s - (ax % s)) % s + s) % s, T = ((s - (ay % s)) % s + s) % s;
+  const W = Math.ceil((C.w + L) / s) * s, H = Math.ceil((C.h + T) / s) * s;
+  if (!L && !T && W === C.w && H === C.h) return { R: C, ax, ay };
+  const R = new Raster(W, H);
+  for (let y = 0; y < C.h; y++) for (let x = 0; x < C.w; x++) R.a[(y + T) * W + x + L] = C.a[y * C.w + x];
+  return { R, ax: ax + L, ay: ay + T };
+}
+/* 이 시트의 HD 원본을 쓸 수 있는가: 프레임 수 = 시트 프레임 수, 프레임 크기 = s × (기존 논리 칸 + 외곽선 2), rect가 그림 안. 아니면 null(예전 그림) */
+export function hdSheetSource(name, src, sh = SHEETS[name]) {
+  if (!src || !sh || !src.px || !src.frames) return null;
+  const s = src.s | 0, pal = resolvePal(sh.pal);
+  if (s < 2 || src.frames.length !== sh.frames.length) return null;
+  for (let i = 0; i < sh.frames.length; i++) {
+    const f = src.frames[i], base = frameRaster(sh.frames[i], pal);
+    if (!f || f.length < 6) return null;
+    const [x, y, w, h] = f;
+    if (w !== s * (base.w + 2) || h !== s * (base.h + 2)) return null;
+    if (x < 0 || y < 0 || x + w > src.px.w || y + h > src.px.h) return null;
+  }
+  return src;
+}
+
 export function createAtlas(opt = {}) {
   const pages = [];
   let buffered = true;   // 준비가 끝나면(release) 바로 쓰기로 바꾼다
@@ -518,6 +572,8 @@ export function createAtlas(opt = {}) {
   const custom = new Map();
   const unflushed = [];        // 다 구웠지만 아직 페이지에 올리지 않은 시트
   let bakedPx = 0;
+  const hdSrc = opt.hd || null;   // { get(name) → { s, px: {w, h, data}, frames: [[x, y, w, h, ax, ay]…] } | null }
+  let density = 1, hdOn = true;   // 화면 밀도(렌더러 pixelScale) · HD 칸 쓰기(개발용 비교 끄개)
 
   function newPage(pk) {
     flushOne(pk);
@@ -615,9 +671,17 @@ export function createAtlas(opt = {}) {
         else variants.push([an, a, undefined]);
       }
     }
+    const hd = hdSrc ? hdSheetSource(name, hdSrc.get(name), sh) : null;
+    if (hd) rec.hd = true;
     for (const [vn, vp, vo] of variants) {
       const list = [];
+      const shift = hd ? paletteShift(pal, vp) : null;
       for (let i = 0; i < sh.frames.length; i++) {
+        if (hd) {
+          list.push(yield* hdSteps(hd, sh, i, lods, detail, outOf(i, vo), shift, !vn && sh.flash ? rec.white : null, pk));
+          if (pk.dead) return;
+          continue;
+        }
         const base = sourceRaster(name, i, frameRaster(sh.frames[i], vp), pal, vp, vn);
         const per = [];
         for (const k of lods) {
@@ -640,6 +704,42 @@ export function createAtlas(opt = {}) {
     sheets.set(name, rec);
     pending.delete(name);
     if (pk.img) unflushed.push(rec); else rec.live = true;
+  }
+  /* HD 원본 한 프레임의 단계들: 원본(HD px)을 그대로 — 1단계는 줄이지 않고, 먼 단계만 원본에서 바로 줄인다.
+     HD 칸 = 원본 + 외곽선 1 HD px, 저화질 칸 = 같은 원본을 1/s로 줄이고 외곽선 1px. 두 칸의 접지 anchor는 같은 논리 점.
+     mx·my = 예전 논리 칸의 기준점(총구 불꽃처럼 예전 격자 좌표를 쓰는 곳이 쓰는 원점 — 접지점 기준으로 예전과 같은 자리) */
+  function* hdSteps(hd, sh, i, lods, detail, out, shift, white, pk) {
+    const s = hd.s, f = hd.frames[i];
+    const C0 = hdFrameRaster(hd.px, f, shift);
+    const bw = f[2] / s - 2, bh = f[3] / s - 2;   // 예전 논리 그림(외곽선 전) 크기
+    const per = [];
+    for (const k of lods) {
+      let C = C0, ax = f[4], ay = f[5];
+      if (k < 1) {
+        C = downscale(C0, k, detail);
+        ax = (ax - C0.w / 2) * k + C.w / 2;
+        ay = (ay - C0.h) * k + C.h;
+      }
+      if (sh.frames[i].dither) C = ditherOut(C);
+      const A = alignHD(C, ax, ay, s);
+      const Hr = outline(A.R, out), Lr = outline(downscale(A.R, 1 / s, detail), out);
+      const lo = put(Lr, pk), hi = put(Hr, pk);
+      lo.ax = A.ax / s + 1; lo.ay = A.ay / s + 1;
+      lo.hd = { img: hi.img, sx: hi.sx, sy: hi.sy, w: hi.w, h: hi.h, ax: A.ax + 1, ay: A.ay + 1, s };
+      const lw = k >= 1 ? bw : Math.max(1, Math.round(bw * k)), lh = k >= 1 ? bh : Math.max(1, Math.round(bh * k));
+      lo.mx = (lw + 2) >> 1; lo.my = lh + 1;
+      per.push(lo);
+      if (white) {
+        if (!white[i]) white[i] = [];
+        const wl = put(silhouette(Lr), pk), wh = put(silhouette(Hr), pk);
+        wl.ax = lo.ax; wl.ay = lo.ay; wl.mx = lo.mx; wl.my = lo.my;
+        wl.hd = { ...lo.hd, img: wh.img, sx: wh.sx, sy: wh.sy };
+        white[i].push(wl);
+      }
+      yield;
+      if (pk.dead) return per;
+    }
+    return per;
   }
   function bake(name) {
     let g = pending.get(name);
@@ -672,11 +772,16 @@ export function createAtlas(opt = {}) {
   /* 발끝(아래 가운데) 기준으로 정수 좌표에 1:1로 찍는다 */
   function draw(ctx, name, frame, x, y, step = 0, variant = '') {
     const r = get(name, frame, step, variant);
-    ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h, Math.round(x) - r.ax, Math.round(y) - r.ay, r.w, r.h);
+    const h = r.hd;
+    // HD 칸: 원본 rect(HD px) → 목적지는 논리 크기(w/s × h/s), 접지점은 저화질 칸과 같은 논리 점
+    if (h && hdOn && density >= h.s) ctx.drawImage(h.img, h.sx, h.sy, h.w, h.h, Math.round(x) - h.ax / h.s, Math.round(y) - h.ay / h.s, h.w / h.s, h.h / h.s);
+    else ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h, Math.round(x) - r.ax, Math.round(y) - r.ay, r.w, r.h);
     return r;
   }
   function blit(ctx, r, x, y) {
-    ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h, x, y, r.w, r.h);
+    const h = r.hd;
+    if (h && hdOn && density >= h.s) ctx.drawImage(h.img, h.sx, h.sy, h.w, h.h, x + r.ax - h.ax / h.s, y + r.ay - h.ay / h.s, h.w / h.s, h.h / h.s);
+    else ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h, x, y, r.w, r.h);
   }
   /* 임의의 작은 래스터(글꼴 글자·아이콘)를 작은 페이지에 한 번 굽고 기억 */
   function rasterRec(key, make, defer = false) {
@@ -694,8 +799,8 @@ export function createAtlas(opt = {}) {
   }
 
   /* 쉬는 틈에 나머지 굽기: 시트 이름 또는 함수(작은 일) 목록. 한 번에 쉬는 시간만큼(4~40ms, 기본 8ms) */
-  function bakeIdle(tasks, onDone) {
-    const todo = tasks.filter((n) => typeof n === 'function' || !sheets.has(n));
+  function bakeIdle(tasks, onDone, force = false) {
+    const todo = tasks.filter((n) => typeof n === 'function' || force || !sheets.has(n));
     const idle = typeof requestIdleCallback === 'function' ? (fn) => requestIdleCallback(fn, { timeout: 120 }) : (fn) => setTimeout(fn, 16);
     let gen = null, genName = '';
     const run = (deadline) => {
@@ -705,11 +810,12 @@ export function createAtlas(opt = {}) {
       const budget = left < 4 ? 4 : left > 40 ? 40 : left;
       while ((gen || todo.length) && performance.now() - t0 < budget) {
         if (gen) {
-          if (gen.next().done || sheets.has(genName)) gen = null;
+          if (gen.next().done || (!force && sheets.has(genName))) gen = null;
           continue;
         }
         const n = todo.shift();
         if (typeof n === 'function') { n(); continue; }
+        if (force) { genName = n; gen = bakeSteps(n); continue; }   // 다시 굽기: 다 구우면 새 기록으로 바꾼다(그때까지 예전 기록으로 그린다)
         if (sheets.has(n)) continue;
         genName = n;
         gen = pending.get(n);
@@ -722,8 +828,18 @@ export function createAtlas(opt = {}) {
     idle(run);
   }
 
+  /* HD 원본이 늦게 온 시트를 쉬는 틈에 다시 굽는다(이미 구운 것만 — 아직 안 구운 시트는 처음 구울 때 HD로 굽는다) */
+  function refresh(names, onDone) {
+    const todo = names.filter((n) => sheets.has(n) && !sheets.get(n).hd);
+    if (!todo.length) { if (onDone) onDone(); return 0; }
+    bakeIdle(todo, onDone, true);
+    return todo.length;
+  }
   return {
-    get, draw, blit, sheet, has: (n) => sheets.has(n), bake: sheet, bakeIdle, rasterRec, icon, flush, pages, evict,
+    get, draw, blit, sheet, has: (n) => sheets.has(n), bake: sheet, bakeIdle, rasterRec, icon, flush, pages, evict, refresh,
+    isHD: (n) => !!(sheets.get(n) && sheets.get(n).hd),
+    setDensity(d) { density = d > 0 ? d : 1; }, get density() { return density; },
+    setHD(on) { hdOn = !!on; }, get hdOn() { return hdOn; },
     groups: () => [...groups.keys()], groupPages: (g) => (groups.has(g) ? groups.get(g).pk.all.length : 0),
     get bakedPx() { return bakedPx; }, get lateBakes() { return late; }, get sealed() { return sealed; },
   };
@@ -765,7 +881,9 @@ export function createBiomeCache(atlas, keep = 3, o = {}) {
       api.touch(bid);
       let p = prepped.get(bid);
       if (!p) {
-        p = chain = chain.then(() => new Promise((res) => {
+        // o.before(시트들): 굽기 전에 기다릴 일(그 지역의 HD 원본 불러오기 — 없거나 실패하면 예전 도트로 굽는다)
+        const before = o.before ? (names) => Promise.resolve(o.before(names)).catch(() => null) : () => Promise.resolve();
+        p = chain = chain.then(() => before(o.sheetsOf(bid))).then(() => new Promise((res) => {
           const todo = o.sheetsOf(bid).filter((n) => !atlas.has(n));
           if (todo.some((n) => groupOf(n) === bid)) api.room(bid, o.now ? o.now() : '');
           if (!todo.length) res(true); else atlas.bakeIdle(todo, () => res(true));
