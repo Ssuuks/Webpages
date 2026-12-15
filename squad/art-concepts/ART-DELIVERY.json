@@ -3,6 +3,86 @@
   "sourceCommit": "b77f0d7cfa30488ad97c295986528059497d0368",
   "demands": [
     {
+      "demandId": "demand.fullbody.mungchi.vn-pose.normal",
+      "assetKey": "fullbody.mungchi.vn-pose.normal",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 전신 감정 포즈 normal"
+    },
+    {
+      "demandId": "demand.fullbody.mungchi.vn-pose.happy",
+      "assetKey": "fullbody.mungchi.vn-pose.happy",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 전신 감정 포즈 happy"
+    },
+    {
+      "demandId": "demand.fullbody.mungchi.vn-pose.sad",
+      "assetKey": "fullbody.mungchi.vn-pose.sad",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 전신 감정 포즈 sad"
+    },
+    {
+      "demandId": "demand.fullbody.mungchi.vn-pose.serious",
+      "assetKey": "fullbody.mungchi.vn-pose.serious",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "VN 전신 감정 포즈 serious"
+    },
+    {
+      "demandId": "demand.fullbody.mungchi.vn-pose.signature",
+      "assetKey": "fullbody.mungchi.vn-pose.signature",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 전신 감정 포즈 signature"
+    },
+    {
       "demandId": "demand.scene.c1-p01.start.cg.main",
       "assetKey": "scene.c1-p01.start.cg.main",
       "scope": "V0",
@@ -4163,6 +4243,174 @@
     }
   ],
   "assets": [
+    {
+      "assetId": "fullbody.mungchi.vn-pose.normal.a8409d6a45c4",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json",
+        "recordId": "normal",
+        "commit": "5de8cb976ba831791edae5afe136a66d06176257"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+        "bytes": 992865,
+        "sha256": "a8409d6a45c45f94b7150945a18fc9e01cfcc7f88a992584b265bd3be7e2cf98",
+        "gitBlobSha": "8a34fa1933d70207cdf5f3c164f4bbb731c3370c",
+        "width": 1024,
+        "height": 1536,
+        "mime": "image/png"
+      },
+      "semantic": {
+        "subjectId": "mungchi",
+        "actorId": "mungchi",
+        "variant": "vn-pose",
+        "expression": "normal",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "e19a0256356407580e2836af2a91fd92af2ca021"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json"
+      }
+    },
+    {
+      "assetId": "fullbody.mungchi.vn-pose.happy.4296ea861c3d",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json",
+        "recordId": "happy",
+        "commit": "5de8cb976ba831791edae5afe136a66d06176257"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v01.webp",
+        "bytes": 246120,
+        "sha256": "4296ea861c3d7523e49aa115afa8a0c3c8bcba4023bd5e5183812a15c3cbd969",
+        "gitBlobSha": "4ec1b53c3030956f24982bb44532a1da9d706b27",
+        "width": 1024,
+        "height": 1536,
+        "mime": "image/webp"
+      },
+      "semantic": {
+        "subjectId": "mungchi",
+        "actorId": "mungchi",
+        "variant": "vn-pose",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "e19a0256356407580e2836af2a91fd92af2ca021"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json"
+      }
+    },
+    {
+      "assetId": "fullbody.mungchi.vn-pose.signature.57d0075d06c9",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json",
+        "recordId": "signature",
+        "commit": "5de8cb976ba831791edae5afe136a66d06176257"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v01.webp",
+        "bytes": 255344,
+        "sha256": "57d0075d06c9d4688c2de081815b440d3082c8a34dde3841342b8e15324011c8",
+        "gitBlobSha": "c4157f85e7b1e148aa1de9a74a9d96171d431172",
+        "width": 1024,
+        "height": 1536,
+        "mime": "image/webp"
+      },
+      "semantic": {
+        "subjectId": "mungchi",
+        "actorId": "mungchi",
+        "variant": "vn-pose",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "e19a0256356407580e2836af2a91fd92af2ca021"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json"
+      }
+    },
     {
       "assetId": "legacy.art.concepts.br.character.mungchi.base.v02.webp.488074aa78f9",
       "category": "portrait",
@@ -11170,6 +11418,30 @@
     }
   ],
   "bindings": [
+    {
+      "demandId": "demand.fullbody.mungchi.vn-pose.normal",
+      "assetKey": "fullbody.mungchi.vn-pose.normal",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:mungchi",
+      "assetId": "fullbody.mungchi.vn-pose.normal.a8409d6a45c4",
+      "approvalRef": "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json"
+    },
+    {
+      "demandId": "demand.fullbody.mungchi.vn-pose.happy",
+      "assetKey": "fullbody.mungchi.vn-pose.happy",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:mungchi",
+      "assetId": "fullbody.mungchi.vn-pose.happy.4296ea861c3d",
+      "approvalRef": "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json"
+    },
+    {
+      "demandId": "demand.fullbody.mungchi.vn-pose.signature",
+      "assetKey": "fullbody.mungchi.vn-pose.signature",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:mungchi",
+      "assetId": "fullbody.mungchi.vn-pose.signature.57d0075d06c9",
+      "approvalRef": "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json"
+    },
     {
       "demandId": "demand.portrait.mungchi.default.neutral",
       "assetKey": "portrait.mungchi.default.neutral",
