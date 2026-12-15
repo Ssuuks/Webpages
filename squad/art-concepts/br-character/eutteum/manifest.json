@@ -185,5 +185,40 @@
     "candidateDisposition": "NOT_ADOPTED_COMPARISON_HISTORY",
     "userDecision": "오키 다만 v16은 조형 완성도가 높아서 표정으로 써먹을수있을듯 그거까진 저장하고 완료",
     "reason": "비교 검토 이력; v07 특유의 오만한 천재 표정과 송곳니 미소가 더 명확하여 기존안 유지. 제품용/대표 참조 아님."
+  },
+  "vnExpressions": {
+    "standard": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+    "actorId": "eutteum",
+    "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+    "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+    "sourceGitBlobSha": "025c97f72736b90ddd5a76912889d2a91a1d0ab9",
+    "sourceSha256": "fde18455c6481910c964fd10460794d0bd622082395bab8e314e9756bf912772",
+    "slots": {
+      "normal": {
+        "assetKey": "fullbody.eutteum.vn.normal",
+        "status": "REUSE_SOURCE",
+        "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png"
+      },
+      "happy": {
+        "assetKey": "fullbody.eutteum.vn.happy",
+        "status": "REQUESTED"
+      },
+      "sad": {
+        "assetKey": "fullbody.eutteum.vn.sad",
+        "status": "REQUESTED"
+      },
+      "serious": {
+        "assetKey": "fullbody.eutteum.vn.serious",
+        "status": "REQUESTED"
+      },
+      "signature": {
+        "assetKey": "fullbody.eutteum.vn.signature",
+        "status": "REQUESTED",
+        "design": "송곳니를 드러낸 오만한 미소",
+        "trigger": "천재성을 과시하거나 상대를 깔볼 때"
+      }
+    },
+    "productApplied": false,
+    "notes": "normal은 기존 Clean 재사용. 신규 파일/검수/납품 binding 확보 전 REQUESTED; 신규 파일 없음. 기존 제품 normal 유지."
   }
 }

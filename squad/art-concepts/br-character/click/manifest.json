@@ -174,5 +174,40 @@
     "candidateDisposition": "ADOPTED_EXPRESSION_REFERENCE_ONLY",
     "userDecision": "오키 다만 v16은 조형 완성도가 높아서 표정으로 써먹을수있을듯 그거까진 저장하고 완료",
     "reason": "사용자 승인 윙크 표정 파생 제작용 전신 참조. 조형 완성도가 높으므로 보존하되 v15 대표 전신/기본 초상 대체 금지. 실제 표정 초상 제작·납품·binding은 후속 별도 승인."
+  },
+  "vnExpressions": {
+    "standard": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+    "actorId": "click",
+    "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+    "sourcePath": "squad/art-concepts/br-character/click/click-fullbody-v15-transparent.png",
+    "sourceGitBlobSha": "0dd0a6c28ca87dd2c100c6de4360ffb656fd501e",
+    "sourceSha256": "f128e0f5cc8eeb41660df0ec0a48a796007e7e3216cf93cbf51a220a2b049407",
+    "slots": {
+      "normal": {
+        "assetKey": "fullbody.click.vn.normal",
+        "status": "REUSE_SOURCE",
+        "sourcePath": "squad/art-concepts/br-character/click/click-fullbody-v15-transparent.png"
+      },
+      "happy": {
+        "assetKey": "fullbody.click.vn.happy",
+        "status": "REQUESTED"
+      },
+      "sad": {
+        "assetKey": "fullbody.click.vn.sad",
+        "status": "REQUESTED"
+      },
+      "serious": {
+        "assetKey": "fullbody.click.vn.serious",
+        "status": "REQUESTED"
+      },
+      "signature": {
+        "assetKey": "fullbody.click.vn.signature",
+        "status": "REQUESTED",
+        "design": "능글맞은 윙크와 미소",
+        "trigger": "상대를 놀리거나 능청스럽게 친근한 추파를 던질 때"
+      }
+    },
+    "productApplied": false,
+    "notes": "normal은 기존 Clean 재사용. 신규 파일/검수/납품 binding 확보 전 REQUESTED; 신규 파일 없음. 기존 제품 normal 유지."
   }
 }

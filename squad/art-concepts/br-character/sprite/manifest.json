@@ -123,7 +123,12 @@
       "file": "sprite-idle-v01.webp",
       "status": "CANDIDATE",
       "referenceOnly": true,
-      "joinPresentation": {"status": "APPROVED", "scope": "join-only", "cropBottomAt640": 120, "decision": "2026-12-15 user-directed motion reveal"},
+      "joinPresentation": {
+        "status": "APPROVED",
+        "scope": "join-only",
+        "cropBottomAt640": 120,
+        "decision": "2026-12-15 user-directed motion reveal"
+      },
       "assetKeys": [],
       "dimensions": [
         720,
@@ -243,5 +248,40 @@
       "sourceStatus": "생성 PNG 개인 보관, WebP만 repository 등록"
     },
     "productApplied": false
+  },
+  "vnExpressions": {
+    "standard": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+    "actorId": "sprite",
+    "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+    "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png",
+    "sourceGitBlobSha": "15e77b2e4e850ad09d0127342f85129ba36782a9",
+    "sourceSha256": "b4fa267e877a815763ef8a2f24bcdc173f18b96919358fc392d8b18ca7901ccc",
+    "slots": {
+      "normal": {
+        "assetKey": "fullbody.sprite.vn.normal",
+        "status": "REUSE_SOURCE",
+        "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png"
+      },
+      "happy": {
+        "assetKey": "fullbody.sprite.vn.happy",
+        "status": "REQUESTED"
+      },
+      "sad": {
+        "assetKey": "fullbody.sprite.vn.sad",
+        "status": "REQUESTED"
+      },
+      "serious": {
+        "assetKey": "fullbody.sprite.vn.serious",
+        "status": "REQUESTED"
+      },
+      "signature": {
+        "assetKey": "fullbody.sprite.vn.signature",
+        "status": "REQUESTED",
+        "design": "짓궂은 개구쟁이 미소",
+        "trigger": "장난을 계획하거나 상대를 골탕 먹일 때"
+      }
+    },
+    "productApplied": false,
+    "notes": "normal은 기존 Clean 재사용. 신규 파일/검수/납품 binding 확보 전 REQUESTED; 신규 파일 없음. 기존 제품 normal 유지."
   }
 }
