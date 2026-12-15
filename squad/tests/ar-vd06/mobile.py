@@ -51,11 +51,12 @@ with sync_playwright() as pw:
             assert min(box["width"], box["height"]) >= 44, box
             assert box["x"] >= 0 and box["x"] + box["width"] <= w + .1, box
             assert box["y"] >= top and box["y"] + box["height"] <= h - bottom, box
-        badge = page.locator(".town-dock > #sortieLevel")
+        badge = page.locator(".town-chips > #sortieLevel")
         assert badge.is_visible() and "레벨" in badge.inner_text()
         play = page.locator("#btnPlay")
-        assert badge.bounding_box()["x"] + badge.bounding_box()["width"] < play.bounding_box()["x"]
-        assert play.evaluate("e => getComputedStyle(e).boxShadow") == "none"
+        assert badge.bounding_box()["y"] + badge.bounding_box()["height"] < page.locator(".camp-pin").first.bounding_box()["y"]
+        assert play.evaluate("e => getComputedStyle(e).backgroundImage.includes('linear-gradient')")
+        assert not page.locator(".town-dock #sortieLevel").count()
         visit = page.locator(".town-visit-list").bounding_box()
         assert visit["y"] + visit["height"] + 8 <= page.locator(".camp-pin").first.bounding_box()["y"]
         style = page.add_style_tag(content="[data-camp] * {-webkit-text-fill-color:transparent!important;text-shadow:none!important}")

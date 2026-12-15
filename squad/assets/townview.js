@@ -263,7 +263,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
       const play = root.querySelector('#btnPlay');
       const level = root.querySelector('#sortieLevel');
       if (useCamp) {
-        play.after(level);
+        root.querySelector('#townStage').after(level);
         play.setAttribute('aria-describedby', level.id);
       } else {
         play.querySelector('span').append(level);

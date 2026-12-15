@@ -5,8 +5,10 @@
   --safe-r:max(10px,env(safe-area-inset-right,0px));
   --camp-panel:#101e37;
   --camp-text:#fff1d2;
-  --camp-rim:1px solid #bda575;
-  --camp-radius:6px;
+  --camp-rim:1px solid #e2c995bf;
+  --camp-glass:linear-gradient(165deg,#344867c9,#132441d9 52%,#0b1933de);
+  --camp-sheen:inset 0 1px 0 #fff8dc35,inset 0 -1px 0 #05132b55;
+  --camp-radius:9px;
   --camp-pad:6px 10px;
   --camp-gap:6px;
   background:#132339;
@@ -25,7 +27,7 @@
 }
 .first-camp::before {
   content:''; background:var(--art);
-  filter:saturate(.8) brightness(.92) contrast(.96);
+  filter:saturate(.94) contrast(1.035);
 }
 .camp-light {
   background:var(--art); opacity:var(--light);
@@ -52,24 +54,31 @@
   background:none;
 }
 [data-camp] :is(.logo-s,#townNext,.town-leader,#townOverview) { display:none }
-[data-camp] .town-top, [data-camp] .town-chips { display:block }
+[data-camp] .town-top { display:block }
+[data-camp] .town-chips {
+  display:grid; grid-template-columns:auto auto; align-items:center; gap:4px 7px;
+}
 [data-camp] #townStage {
   display:block; color:var(--camp-text); font:800 16px/1.25 var(--body);
   text-shadow:none; white-space:nowrap
 }
 [data-camp] #townStage::after { display:none }
-[data-camp] #townDay { color:#f7dfb2; font-size:12px }
-[data-camp] .town-res { max-width:210px; gap:4px; justify-self:end; justify-content:flex-end }
-[data-camp] .town-res > span { background:var(--camp-panel); border:var(--camp-rim); border-radius:var(--camp-radius); padding:3px 6px; font-size:13px }
+[data-camp] #townDay { grid-column:1/-1; color:#efdfc5; font-size:12px; text-align:left }
+[data-camp] .town-res { max-width:min(100%,210px); gap:4px; justify-self:end; justify-content:flex-end }
+[data-camp] .town-res > span { padding:3px 6px; font-size:13px }
 .camp-pin {
   position:absolute; transform:translateX(-50%); width:34%; height:12%;
   background:none; border:0; padding:0; display:flex; align-items:start; justify-content:center;
 }
 .camp-pin span {
-  position:relative; min-width:94px; white-space:nowrap;
+  position:relative; min-width:98px; white-space:nowrap;
   font:700 14px/1.25 var(--body);
 }
-.camp-pin:active span { background:#263d59 }
+.camp-pin span::after {
+  content:''; position:absolute; left:calc(50% - 5px); top:100%;
+  border:5px solid transparent; border-top-color:#e7d09f;
+}
+.camp-pin:active span { transform:translateY(1px) }
 .camp-pin span.novel::before {
   content:''; position:absolute; top:-4px; right:-4px; width:8px; height:8px;
   background:#fa7753; border:1px solid #ffe2a3; border-radius:50%;
@@ -83,13 +92,17 @@
 #scrTown[data-camp] .town-dock {
   flex-direction:row-reverse; gap:var(--camp-gap); align-items:center;
   padding:var(--camp-gap) var(--safe-r) calc(var(--camp-gap) + var(--safe-b)) var(--safe-l);
-  background:var(--camp-panel); border-top:var(--camp-rim); box-shadow:none;
+  background:transparent; border:0; box-shadow:none;
 }
-[data-camp] .town-shortcuts { flex:1; gap:0; display:flex; padding:0 }
+[data-camp] .town-shortcuts { flex:1; gap:0; display:flex; padding:3px 2px }
+[data-camp] .town-shortcut:not(:last-child)::before {
+  content:''; position:absolute; right:0; height:58%; top:21%; width:1px;
+  background:linear-gradient(transparent,#e7d3af59,transparent);
+}
 [data-camp] .town-shortcut {
   position:relative; flex:1; width:auto; min-width:44px; min-height:44px;
   padding:0; gap:2px; background:none; border:0; box-shadow:none;
-  font:700 12px/1.2 var(--body); color:var(--camp-text); text-shadow:none;
+  font:700 12px/1.2 var(--body); color:var(--camp-text); text-shadow:0 1px 1px #07152c;
 }
 [data-camp] .town-shortcut[aria-expanded=true] { background:#243957; color:white }
 [data-camp] .town-shortcut i:first-child {
@@ -100,13 +113,18 @@
 [data-camp] #btnTownMates { --icon:66.6667% }
 [data-camp] #btnTownMenu { --icon:100% }
 #scrTown[data-camp] #btnPlay {
-  flex:0 0 clamp(72px,22vw,108px); min-width:0; min-height:44px;
-  padding:var(--camp-pad); justify-content:center; border:0; border-radius:var(--camp-radius);
-  background:#f3d59a; color:#101e37; text-shadow:none; box-shadow:none; filter:none;
+  flex:0 0 clamp(88px,29vw,138px); min-width:0; min-height:52px;
+  padding:var(--camp-pad); justify-content:center; border:1px solid #ffe3a9; border-radius:var(--camp-radius);
+  background:linear-gradient(#ffe5ac,#f6c675 55%,#e7a84b);
+  color:#101e37; text-shadow:none; box-shadow:inset 0 1px 0 #fff7dc99; filter:none;
 }
-[data-camp] #btnPlay b { font:800 18px/1 var(--body); letter-spacing:1px }
+[data-camp] #btnPlay b { font:900 21px/1 var(--body); letter-spacing:2px }
 [data-camp] #btnPlay .hud-art { display:none }
-[data-camp] #sortieLevel { font:700 12px/1.25 var(--body); white-space:nowrap }
+[data-camp] #sortieLevel {
+  font:700 11px/1.3 var(--body); white-space:nowrap; color:#ffdf9e;
+  border:1px solid #e4c68f77; border-radius:5px; padding:2px 5px;
+  background:#dec08a19; font-variant-numeric:tabular-nums;
+}
 [data-camp] .town-dock button:active { opacity:.8 }
 .btn.camp-roster { display:none }
 #scrTown[data-camp]:not([hidden]) ~ :is(#scrLevels,#scrUpg) .camp-roster { display:block; margin:8px 0; width:100%; min-height:44px }
@@ -147,11 +165,16 @@
     filter:blur(14px) brightness(.52) saturate(.8);
   }
 }
-#scrTown[data-camp] :is(.town-top,.town-visit-list button,.camp-pin span,#sortieLevel,.town-facilities,.town-news,.town-res > span) {
+#scrTown[data-camp] :is(.town-top,.town-visit-list button,.camp-pin span,.town-shortcuts,.town-news,.town-res > span) {
   box-sizing:border-box; border:var(--camp-rim); border-radius:var(--camp-radius);
-  color:var(--camp-text); background:var(--camp-panel); box-shadow:none; text-shadow:none;
+  color:var(--camp-text); background:var(--camp-glass); box-shadow:var(--camp-sheen);
+  -webkit-backdrop-filter:blur(9px); backdrop-filter:blur(9px);
 }
-[data-camp] :is(.town-top,.town-visit-list button,.camp-pin span,#sortieLevel) {
+#scrTown[data-camp] :is(.camp-pin span,.town-shortcuts) {
+  background:linear-gradient(#233751de,#0a1933ec);
+  box-shadow:var(--camp-sheen),0 2px 5px #0813254d;
+}
+[data-camp] :is(.town-top,.town-visit-list button,.camp-pin span) {
   padding:var(--camp-pad); text-align:center;
 }
 [data-camp] .town-visit-list {
@@ -184,7 +207,8 @@
   background:#f3d59a; border:1px solid #bda575; box-shadow:none; text-shadow:none; color:#101e37;
 }
 @media (max-width:340px) {
-  [data-camp] #sortieLevel { padding-inline:4px }
+  [data-camp] #sortieLevel { padding-inline:3px }
+  [data-camp] #townStage { font-size:14px }
   #scrTown[data-camp] .town-dock { gap:2px }
 }
 
