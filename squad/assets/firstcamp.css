@@ -122,7 +122,7 @@
 #scrTown[data-camp] #btnPlay {
   flex:0 0 clamp(112px,38vw,166px); min-width:0; min-height:66px;
   padding:10px 16px 4px; justify-content:center; border:0; border-radius:0;
-  background:transparent url('./town/camp-sortie-v03.webp') center / 100% 100% no-repeat;
+  background:transparent url('./town/camp-sortie-v04.webp') center / 100% 100% no-repeat;
   color:#fff0c6; text-shadow:0 1px 3px #071123; box-shadow:none; filter:none;
 }
 [data-camp] #btnPlay b {
@@ -243,40 +243,50 @@
   [data-camp] .town-shortcuts { padding-inline:0; min-width:0 }
 }
 
-/* Painted menu lettering. Keep the live labels for accessibility. */
+
+/* One dock for navigation and the primary action. */
+#scrTown[data-camp] .town-dock {
+  display:flex; flex-direction:row-reverse; align-items:center; gap:6px;
+  width:min(500px,calc(100% - var(--safe-l) - var(--safe-r)));
+  margin:0 auto calc(8px + var(--safe-b)); padding:5px 6px;
+  background:rgba(17,30,49,.96); border:1px solid #aab8cd45;
+  border-radius:12px; box-shadow:0 3px 12px #07132355;
+}
+#scrTown[data-camp] .town-shortcuts {
+  flex:1; min-width:0; padding:0; gap:0;
+  background:none; border:0; box-shadow:none; backdrop-filter:none;
+}
+#scrTown[data-camp] .town-shortcut {
+  min-width:44px; min-height:46px; gap:3px; border-radius:6px;
+  color:#e6eaf1; text-shadow:none; font:600 12px/1.15 var(--body);
+}
+#scrTown[data-camp] .town-shortcut:not(:last-child)::before { display:none }
+#scrTown[data-camp] .town-shortcut i:first-child {
+  width:20px; height:20px; background:#c5cfdf;
+}
+#scrTown[data-camp] .town-shortcut[aria-expanded=true] { background:#293b54 }
+#scrTown[data-camp] #btnPlay {
+  flex:0 0 clamp(100px,29vw,120px); min-height:46px; height:46px;
+  padding:0; border-radius:7px; background:url('./town/camp-sortie-v04.webp') center / 100% 100% no-repeat;
+  color:#17243a; text-shadow:none; box-shadow:none;
+}
+#scrTown[data-camp] #btnPlay b { color:transparent; text-shadow:none }
+#scrTown[data-camp] #btnPlay:focus-visible {
+  outline:2px solid #fff0c6; outline-offset:2px; filter:none;
+}
 #scrTown[data-camp] .camp-pin span {
-  display:block; width:100%; min-width:98px; height:32px; padding:0;
-  background:transparent center / 100% 100% no-repeat;
-  border:0; border-radius:0; box-shadow:none; backdrop-filter:none;
-  color:transparent; text-shadow:none; font-size:0;
+  background:#14243be8; border:1px solid #b2bfd04d; border-radius:6px;
+  padding:5px 8px; color:#f3e8d1; box-shadow:none;
+  font:600 13px/1.25 var(--body); backdrop-filter:blur(6px);
 }
-#scrTown[data-camp] .camp-pin[data-camp-id="hq"] span { background-image:url('./town/camp-hq-v01.webp') }
-#scrTown[data-camp] .camp-pin[data-camp-id="camp"] span { background-image:url('./town/camp-training-v01.webp') }
 [data-camp] .camp-pin span::after { display:none }
-#scrTown[data-camp] #btnPlay b, #scrTown[data-presettle] #btnPlay b {
-  color:transparent; text-shadow:none;
-}
-#scrTown[data-presettle] #btnPlay {
-  position:relative; width:min(100%,220px); min-height:74px; border:0; border-radius:0;
-  background:transparent url('./town/camp-sortie-v03.webp') center / 100% 100% no-repeat;
-  box-shadow:none; filter:none;
-}
-#scrTown[data-presettle] #btnPlay small {
-  position:absolute; bottom:3px; color:#fff0c6; font:700 10px/1.1 var(--body);
-}
-#scrTown:is([data-camp],[data-presettle]) .camp-tab-label {
-  display:block; width:44px; max-width:100%; height:16px;
-  background:transparent center / contain no-repeat;
-  color:transparent; font-size:0; text-shadow:none;
-}
-#scrTown:is([data-camp],[data-presettle]) #btnFacilities .camp-tab-label { background-image:url('./town/camp-label-facilities-v01.webp') }
-#scrTown:is([data-camp],[data-presettle]) #btnTownCamp .camp-tab-label { background-image:url('./town/camp-label-bonfire-v01.webp') }
-#scrTown:is([data-camp],[data-presettle]) #btnTownMates .camp-tab-label { background-image:url('./town/camp-label-mates-v01.webp') }
-#scrTown:is([data-camp],[data-presettle]) #btnTownMenu .camp-tab-label { background-image:url('./town/camp-label-menu-v01.webp') }
-@media (forced-colors:active) {
-  #scrTown[data-camp] .camp-pin span,
-  #scrTown:is([data-camp],[data-presettle]) .camp-tab-label {
-    color:ButtonText; font-size:14px; background:ButtonFace; forced-color-adjust:auto;
+@media (max-width:350px) {
+  #scrTown[data-camp] .town-dock {
+    width:calc(100% - 12px); gap:3px; padding-inline:4px;
   }
-  #scrTown[data-camp] #btnPlay b, #scrTown[data-presettle] #btnPlay b { color:ButtonText }
+  #scrTown[data-camp] .town-shortcuts { min-width:0 }
+}
+@media (forced-colors:active) {
+  #scrTown[data-camp] #btnPlay { background:ButtonFace; border:1px solid ButtonText }
+  #scrTown[data-camp] #btnPlay b { color:ButtonText }
 }

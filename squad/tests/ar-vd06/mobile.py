@@ -22,7 +22,7 @@ CONTRAST = """async bytes=>{
       }
       return [el.innerText,(fg >= max ? (fg+.05)/(max+.05) : (min+.05)/(fg+.05)).toFixed(2)]
     }
-    return [...document.querySelectorAll('#townStage,.town-visit-list button,#sortieLevel,#tParts')].map(read)
+    return [...document.querySelectorAll('#townStage,.town-visit-list button,.camp-pin span,#sortieLevel,#tParts')].map(read)
    }"""
 
 with sync_playwright() as pw:
@@ -63,14 +63,14 @@ with sync_playwright() as pw:
         assert badge.is_visible() and "레벨" in badge.inner_text()
         play = page.locator("#btnPlay")
         assert badge.bounding_box()["y"] + badge.bounding_box()["height"] < page.locator(".camp-pin").first.bounding_box()["y"]
-        assert play.evaluate("e => getComputedStyle(e).backgroundImage.includes('camp-sortie-v03.webp')")
-        assert play.bounding_box()["width"] >= min(112, w * .35)
-        assert play.bounding_box()["height"] >= 66
+        assert play.evaluate("e => getComputedStyle(e).backgroundImage.includes('camp-sortie-v04.webp')")
+        assert play.bounding_box()["width"] >= 100
+        assert play.bounding_box()["height"] >= 44
         assert page.get_by_role("button", name="출격", exact=False).count() >= 1
         assert page.locator(".camp-pin[data-camp-id]").count() == 2
         assert page.evaluate("""async base => {
-          const names = ['camp-sortie-v03','camp-hq-v01','camp-training-v01','camp-label-facilities-v01','camp-label-bonfire-v01','camp-label-mates-v01','camp-label-menu-v01'];
-          return (await Promise.all(names.map(async n => { const im = new Image(); im.src = base + '/assets/town/' + n + '.webp'; await im.decode(); return im.naturalWidth > 0; }))).every(Boolean);
+          const im = new Image(); im.src = base + '/assets/town/camp-sortie-v04.webp';
+          await im.decode(); return im.naturalWidth === 336;
         }""", base)
         assert not page.locator(".town-dock #sortieLevel").count()
         visit = page.locator(".town-visit-list").bounding_box()
@@ -84,7 +84,7 @@ with sync_playwright() as pw:
             out.mkdir(parents=True, exist_ok=True)
             page.screenshot(path=str(out / f'{w}x{h}-safe{top}.png'))
         print(w, top, values)
-        assert len(values) >= 4 and all(float(ratio) >= 4.5 for _, ratio in values)
+        assert len(values) >= 6 and all(float(ratio) >= 4.5 for _, ratio in values)
     page.locator(".camp-pin").first.tap()
     page.locator("#scrLevels .back").tap()
     assert page.locator(".camp-workshop").is_hidden()
