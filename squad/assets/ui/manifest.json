@@ -1363,6 +1363,511 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "hud.pause",
+      "path": "hud/hud-pause.png",
+      "category": "hud",
+      "usage": "전투 일시정지",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1389,
+          18,
+          131,
+          132
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 131,
+      "height": 132,
+      "aspectRatio": 0.9924242424242424,
+      "sha256": "526491de7096d29dabf4327cb3b648954899c33cbad08757994d3d47b79beb55",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 4412,
+        "partialPixels": 256
+      },
+      "recommendedDisplay": [
+        44,
+        44
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.battle.attack",
+      "path": "icons/icon-battle-attack.png",
+      "category": "icons",
+      "usage": "attack",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1234,
+          213,
+          89,
+          89
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 89,
+      "height": 89,
+      "aspectRatio": 1,
+      "sha256": "9ad16cea74db4cf92f655287902516f9466e8b8e6d5eb428e53ce24a64eb5bb4",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 960,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.battle.defense",
+      "path": "icons/icon-battle-defense.png",
+      "category": "icons",
+      "usage": "defense",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1333,
+          213,
+          89,
+          89
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 89,
+      "height": 89,
+      "aspectRatio": 1,
+      "sha256": "7e1eff93da5c3d3c77fff20e412c000d8150ef18b257a5c72acfdcf628958a6c",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 960,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.battle.movement",
+      "path": "icons/icon-battle-movement.png",
+      "category": "icons",
+      "usage": "movement",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1432,
+          213,
+          89,
+          89
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 89,
+      "height": 89,
+      "aspectRatio": 1,
+      "sha256": "c402094af0d46c11b1f3bcf303d681d953e80fe00d81bc6cd3486eafa56f262f",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 960,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.battle.growth",
+      "path": "icons/icon-battle-growth.png",
+      "category": "icons",
+      "usage": "growth",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1234,
+          324,
+          89,
+          89
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 89,
+      "height": 89,
+      "aspectRatio": 1,
+      "sha256": "d75a32bbf9e3167c560697806e1d17d29fa81e429316895c9f68bdb055def52a",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 960,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.battle.aim",
+      "path": "icons/icon-battle-aim.png",
+      "category": "icons",
+      "usage": "aim",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1333,
+          324,
+          89,
+          89
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 89,
+      "height": 89,
+      "aspectRatio": 1,
+      "sha256": "d08e9cee42c5b9957857b57fb2bbcf9ddfd2c0063071f2b2abcf58cb7d384942",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 960,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.battle.duration",
+      "path": "icons/icon-battle-duration.png",
+      "category": "icons",
+      "usage": "duration",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1432,
+          324,
+          89,
+          89
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 89,
+      "height": 89,
+      "aspectRatio": 1,
+      "sha256": "cd91a8d0ddf6d5d6f2baf7c249240140c98cf4deecd6317f4b778d367001b27a",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 960,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "card.tactical.attack",
+      "path": "cards/card-tactical-attack.png",
+      "category": "cards",
+      "usage": "전술 카드 주제별 프레임(등급 아님)",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          256,
+          187,
+          222,
+          298
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 222,
+      "height": 298,
+      "aspectRatio": 0.7449664429530202,
+      "sha256": "70e592cc8be5e635dd5a5af3abc8706125faffc232344e07af4abd1d26bbd148",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 7810,
+        "partialPixels": 122
+      },
+      "recommendedDisplay": [
+        110,
+        147
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        15,
+        200,
+        192,
+        65
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "card.tactical.burst",
+      "path": "cards/card-tactical-burst.png",
+      "category": "cards",
+      "usage": "전술 카드 주제별 프레임(등급 아님)",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          497,
+          187,
+          222,
+          298
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 222,
+      "height": 298,
+      "aspectRatio": 0.7449664429530202,
+      "sha256": "28cb960fd7742137890ca5462bdad0412ebedbc94d1e36e9a951713ea4a7a2a4",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 7810,
+        "partialPixels": 122
+      },
+      "recommendedDisplay": [
+        110,
+        147
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        15,
+        200,
+        192,
+        65
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "card.tactical.flag",
+      "path": "cards/card-tactical-flag.png",
+      "category": "cards",
+      "usage": "전술 카드 주제별 프레임(등급 아님)",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          737,
+          187,
+          222,
+          298
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 222,
+      "height": 298,
+      "aspectRatio": 0.7449664429530202,
+      "sha256": "206823326b6f435235bfd03c28c4d1d23a8445bf5d4f8e40e3de5d2c900100e7",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 7810,
+        "partialPixels": 122
+      },
+      "recommendedDisplay": [
+        110,
+        147
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        15,
+        200,
+        192,
+        65
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "card.tactical.recovery",
+      "path": "cards/card-tactical-recovery.png",
+      "category": "cards",
+      "usage": "전술 카드 주제별 프레임(등급 아님)",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          978,
+          187,
+          222,
+          298
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 222,
+      "height": 298,
+      "aspectRatio": 0.7449664429530202,
+      "sha256": "9323a04800a09862b69148ce1481a1f35c1817d635e22ed0a39fc1ec3f7ba85e",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 7810,
+        "partialPixels": 122
+      },
+      "recommendedDisplay": [
+        110,
+        147
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        15,
+        200,
+        192,
+        65
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "hud.info.navy",
+      "path": "hud/hud-info-navy.png",
+      "category": "hud",
+      "usage": "전투 정보 패널",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/battle-hud-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          653,
+          842,
+          333,
+          148
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 333,
+      "height": 148,
+      "aspectRatio": 2.25,
+      "sha256": "4d064f91c473f253933a059243bcd6b2b8780d693197a10170ec022494a1495a",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 2220,
+        "partialPixels": 52
+      },
+      "recommendedDisplay": [
+        164,
+        72
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        17,
+        30,
+        295,
+        100
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ]
 }
