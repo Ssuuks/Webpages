@@ -1,0 +1,2904 @@
+{
+  "schemaVersion": 1,
+  "batch": "BT-ART-02",
+  "category": "heroes",
+  "baseMain": "c5f5f772ec99f2c5ca00a13e3be0149fc172f4b0",
+  "status": "CANDIDATE_NOT_READY",
+  "candidateCount": 11,
+  "runtimeReady": false,
+  "productApplied": false,
+  "frameContract": "Current 15-frame heroine contract: walk 0-7, idle 8-9, knockdown 10, role-action 11-12, look 13-14. Eutteum and Click have no heroine-specific sprite frame definition in current art source; only adopted-source walk/idle 10 frames are supplied, with other poses intentionally omitted.",
+  "assets": [
+    {
+      "catalogId": "bhero:mungchi",
+      "character": "mungchi",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        18,
+        22
+      ],
+      "hd2Cell": [
+        36,
+        44
+      ],
+      "sourceReference": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+        "revision": "clean-v02",
+        "sha256": "a8409d6a45c45f94b7150945a18fc9e01cfcc7f88a992584b265bd3be7e2cf98",
+        "bytes": 992865,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sourceCommit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-02/sources/mungchi-clean-v02-atlas-v01.png",
+        "sha256": "3d591443f1d63961ec55e3fd164bf9a95e97093b81de078730c038bbee1a1a72",
+        "bytes": 2951011,
+        "grid": {
+          "columns": 5,
+          "rows": 3,
+          "characterStartRow": 0
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-02/heroes/mungchi-hd2.png",
+        "imageSize": [
+          540,
+          44
+        ],
+        "frameCount": 15,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk-0",
+            "type": "walk",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk-1",
+            "type": "walk",
+            "rect": {
+              "x": 36,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk-2",
+            "type": "walk",
+            "rect": {
+              "x": 72,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk-3",
+            "type": "walk",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 4,
+            "name": "walk-4",
+            "type": "walk",
+            "rect": {
+              "x": 144,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 5,
+            "name": "walk-5",
+            "type": "walk",
+            "rect": {
+              "x": 180,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 6,
+            "name": "walk-6",
+            "type": "walk",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 7,
+            "name": "walk-7",
+            "type": "walk",
+            "rect": {
+              "x": 252,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 8,
+            "name": "idle-0",
+            "type": "idle",
+            "rect": {
+              "x": 288,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 9,
+            "name": "idle-1",
+            "type": "idle",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 10,
+            "name": "knockdown",
+            "type": "knockdown",
+            "rect": {
+              "x": 360,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 11,
+            "name": "action-0",
+            "type": "role-action",
+            "rect": {
+              "x": 396,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 12,
+            "name": "action-1",
+            "type": "role-action",
+            "rect": {
+              "x": 432,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 13,
+            "name": "look-0",
+            "type": "look",
+            "rect": {
+              "x": 468,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 14,
+            "name": "look-1",
+            "type": "look",
+            "rect": {
+              "x": 504,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          }
+        ],
+        "cellAnchor": "center-bottom [18,42]",
+        "pixels": "derived from adopted Clean reference by AI pose-atlas generation, background cleanup, proportional downscale and 64-color pixel quantization",
+        "comparisonCandidate": true,
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "d0805610715ae6460b3e1b57c503d884e88db363115e4c3a5dbf8445030a0eb7",
+      "bytes": 35436
+    },
+    {
+      "catalogId": "bhero:fox",
+      "character": "fox",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        18,
+        22
+      ],
+      "hd2Cell": [
+        36,
+        44
+      ],
+      "sourceReference": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+        "revision": "clean-v07",
+        "sha256": "35173ad3182f65210d200a2e5e7841c0a0a15d924c2aaae59814720617575359",
+        "bytes": 952860,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sourceCommit": "4e23e990053de4ea5698e84e4a30a9c0c560c4f0"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-02/sources/fox-v07-atlas-generated-v01.png",
+        "sha256": "30cbf0dd0aa0ed71ad4dd671d049d82c050ba1b7144d3234b431a75db4aed04c",
+        "bytes": 1878744,
+        "grid": {
+          "columns": 5,
+          "rows": 3,
+          "characterStartRow": 0
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-02/heroes/fox-hd2.png",
+        "imageSize": [
+          540,
+          44
+        ],
+        "frameCount": 15,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk-0",
+            "type": "walk",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk-1",
+            "type": "walk",
+            "rect": {
+              "x": 36,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk-2",
+            "type": "walk",
+            "rect": {
+              "x": 72,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk-3",
+            "type": "walk",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 4,
+            "name": "walk-4",
+            "type": "walk",
+            "rect": {
+              "x": 144,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 5,
+            "name": "walk-5",
+            "type": "walk",
+            "rect": {
+              "x": 180,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 6,
+            "name": "walk-6",
+            "type": "walk",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 7,
+            "name": "walk-7",
+            "type": "walk",
+            "rect": {
+              "x": 252,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 8,
+            "name": "idle-0",
+            "type": "idle",
+            "rect": {
+              "x": 288,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 9,
+            "name": "idle-1",
+            "type": "idle",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 10,
+            "name": "knockdown",
+            "type": "knockdown",
+            "rect": {
+              "x": 360,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 11,
+            "name": "action-0",
+            "type": "role-action",
+            "rect": {
+              "x": 396,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 12,
+            "name": "action-1",
+            "type": "role-action",
+            "rect": {
+              "x": 432,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 13,
+            "name": "look-0",
+            "type": "look",
+            "rect": {
+              "x": 468,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 14,
+            "name": "look-1",
+            "type": "look",
+            "rect": {
+              "x": 504,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          }
+        ],
+        "cellAnchor": "center-bottom [18,42]",
+        "pixels": "derived from user-adopted Moru Clean V07 by generated 5x3 pose atlas, alpha cleanup, proportional downscale and 64-color pixel quantization; candidate only",
+        "comparisonCandidate": true,
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "3cf1248111045a3a2e6579430325dfc9fc55ce30432ce313b7d2c590a93f5bbf",
+      "bytes": 33316
+    },
+    {
+      "catalogId": "bhero:bori",
+      "character": "bori",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        18,
+        22
+      ],
+      "hd2Cell": [
+        36,
+        44
+      ],
+      "sourceReference": {
+        "path": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+        "revision": "clean-v01",
+        "sha256": "78e6567f19eec8d9f6635069a24b986912e8674fc2d8e6ff5170facb9e5ba5ca",
+        "bytes": 985196,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sourceCommit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-02/sources/fox-bori-clean-atlas-v01.png",
+        "sha256": "501f1f0a0ab395b3c30b5264c03e6d57dc1d70274a3608b2917ebfc969f8bf98",
+        "bytes": 2236805,
+        "grid": {
+          "columns": 5,
+          "rows": 6,
+          "characterStartRow": 3
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-02/heroes/bori-hd2.png",
+        "imageSize": [
+          540,
+          44
+        ],
+        "frameCount": 15,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk-0",
+            "type": "walk",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk-1",
+            "type": "walk",
+            "rect": {
+              "x": 36,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk-2",
+            "type": "walk",
+            "rect": {
+              "x": 72,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk-3",
+            "type": "walk",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 4,
+            "name": "walk-4",
+            "type": "walk",
+            "rect": {
+              "x": 144,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 5,
+            "name": "walk-5",
+            "type": "walk",
+            "rect": {
+              "x": 180,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 6,
+            "name": "walk-6",
+            "type": "walk",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 7,
+            "name": "walk-7",
+            "type": "walk",
+            "rect": {
+              "x": 252,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 8,
+            "name": "idle-0",
+            "type": "idle",
+            "rect": {
+              "x": 288,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 9,
+            "name": "idle-1",
+            "type": "idle",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 10,
+            "name": "knockdown",
+            "type": "knockdown",
+            "rect": {
+              "x": 360,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 11,
+            "name": "action-0",
+            "type": "role-action",
+            "rect": {
+              "x": 396,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 12,
+            "name": "action-1",
+            "type": "role-action",
+            "rect": {
+              "x": 432,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 13,
+            "name": "look-0",
+            "type": "look",
+            "rect": {
+              "x": 468,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 14,
+            "name": "look-1",
+            "type": "look",
+            "rect": {
+              "x": 504,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          }
+        ],
+        "cellAnchor": "center-bottom [18,42]",
+        "pixels": "derived from adopted Clean reference by AI pose-atlas generation, background cleanup, proportional downscale and 64-color pixel quantization",
+        "comparisonCandidate": true,
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "22dc2e18a4af271a3abc9548c5870c5e967fa6c995cb0defc5d666e8b3114c8e",
+      "bytes": 48985
+    },
+    {
+      "catalogId": "bhero:nabi",
+      "character": "nabi",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        18,
+        22
+      ],
+      "hd2Cell": [
+        36,
+        44
+      ],
+      "sourceReference": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+        "revision": "clean-v02",
+        "sha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
+        "bytes": 1265250,
+        "dimensions": [
+          970,
+          1622
+        ],
+        "sourceCommit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-02/sources/nabi-penguin-clean-atlas-v01.png",
+        "sha256": "c3b6283781c4d26b7d9f8fb4c3448125b0947707b9ad875d72d6feaf8b80452a",
+        "bytes": 2319029,
+        "grid": {
+          "columns": 5,
+          "rows": 6,
+          "characterStartRow": 0
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-02/heroes/nabi-hd2.png",
+        "imageSize": [
+          540,
+          44
+        ],
+        "frameCount": 15,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk-0",
+            "type": "walk",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk-1",
+            "type": "walk",
+            "rect": {
+              "x": 36,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk-2",
+            "type": "walk",
+            "rect": {
+              "x": 72,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk-3",
+            "type": "walk",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 4,
+            "name": "walk-4",
+            "type": "walk",
+            "rect": {
+              "x": 144,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 5,
+            "name": "walk-5",
+            "type": "walk",
+            "rect": {
+              "x": 180,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 6,
+            "name": "walk-6",
+            "type": "walk",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 7,
+            "name": "walk-7",
+            "type": "walk",
+            "rect": {
+              "x": 252,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 8,
+            "name": "idle-0",
+            "type": "idle",
+            "rect": {
+              "x": 288,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 9,
+            "name": "idle-1",
+            "type": "idle",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 10,
+            "name": "knockdown",
+            "type": "knockdown",
+            "rect": {
+              "x": 360,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 11,
+            "name": "action-0",
+            "type": "role-action",
+            "rect": {
+              "x": 396,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 12,
+            "name": "action-1",
+            "type": "role-action",
+            "rect": {
+              "x": 432,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 13,
+            "name": "look-0",
+            "type": "look",
+            "rect": {
+              "x": 468,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 14,
+            "name": "look-1",
+            "type": "look",
+            "rect": {
+              "x": 504,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          }
+        ],
+        "cellAnchor": "center-bottom [18,42]",
+        "pixels": "derived from adopted Clean reference by AI pose-atlas generation, background cleanup, proportional downscale and 64-color pixel quantization",
+        "comparisonCandidate": true,
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "fb1b8e1960296efe2e736087b5af87ea4fb398ca8555498a00e3d669c054c281",
+      "bytes": 40549
+    },
+    {
+      "catalogId": "bhero:penguin",
+      "character": "penguin",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        18,
+        22
+      ],
+      "hd2Cell": [
+        36,
+        44
+      ],
+      "sourceReference": {
+        "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+        "revision": "clean-v01",
+        "sha256": "425625c2b62dc33d84065bf28f1432ffe3c69667a6607c2f0c15b9ae5537ae25",
+        "bytes": 887014,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sourceCommit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-02/sources/nabi-penguin-clean-atlas-v01.png",
+        "sha256": "c3b6283781c4d26b7d9f8fb4c3448125b0947707b9ad875d72d6feaf8b80452a",
+        "bytes": 2319029,
+        "grid": {
+          "columns": 5,
+          "rows": 6,
+          "characterStartRow": 3
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-02/heroes/penguin-hd2.png",
+        "imageSize": [
+          540,
+          44
+        ],
+        "frameCount": 15,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk-0",
+            "type": "walk",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk-1",
+            "type": "walk",
+            "rect": {
+              "x": 36,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk-2",
+            "type": "walk",
+            "rect": {
+              "x": 72,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk-3",
+            "type": "walk",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 4,
+            "name": "walk-4",
+            "type": "walk",
+            "rect": {
+              "x": 144,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 5,
+            "name": "walk-5",
+            "type": "walk",
+            "rect": {
+              "x": 180,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 6,
+            "name": "walk-6",
+            "type": "walk",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 7,
+            "name": "walk-7",
+            "type": "walk",
+            "rect": {
+              "x": 252,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 8,
+            "name": "idle-0",
+            "type": "idle",
+            "rect": {
+              "x": 288,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 9,
+            "name": "idle-1",
+            "type": "idle",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 10,
+            "name": "knockdown",
+            "type": "knockdown",
+            "rect": {
+              "x": 360,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 11,
+            "name": "action-0",
+            "type": "role-action",
+            "rect": {
+              "x": 396,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 12,
+            "name": "action-1",
+            "type": "role-action",
+            "rect": {
+              "x": 432,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 13,
+            "name": "look-0",
+            "type": "look",
+            "rect": {
+              "x": 468,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 14,
+            "name": "look-1",
+            "type": "look",
+            "rect": {
+              "x": 504,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          }
+        ],
+        "cellAnchor": "center-bottom [18,42]",
+        "pixels": "derived from adopted Clean reference by AI pose-atlas generation, background cleanup, proportional downscale and 64-color pixel quantization",
+        "comparisonCandidate": true,
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "bcc48e0b1508e1607a9b5ec944add36a6a508ce74a3f42f282f24fb8a623cff5",
+      "bytes": 42466
+    },
+    {
+      "catalogId": "bhero:cat",
+      "character": "cat",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        18,
+        22
+      ],
+      "hd2Cell": [
+        36,
+        44
+      ],
+      "sourceReference": {
+        "path": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+        "revision": "clean-v02",
+        "sha256": "3756277986852f92f61ca6cfc0c6a3ed17c3f903735eb40d04a2851de1da82cb",
+        "bytes": 645407,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sourceCommit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-02/sources/cat-sprite-clean-atlas-v01.png",
+        "sha256": "91dbcdd3efb3dd82be2af0bba08786092fdd3c3aaf668827eab5e7724f13a516",
+        "bytes": 2644919,
+        "grid": {
+          "columns": 5,
+          "rows": 6,
+          "characterStartRow": 0
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-02/heroes/cat-hd2.png",
+        "imageSize": [
+          540,
+          44
+        ],
+        "frameCount": 15,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk-0",
+            "type": "walk",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk-1",
+            "type": "walk",
+            "rect": {
+              "x": 36,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk-2",
+            "type": "walk",
+            "rect": {
+              "x": 72,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk-3",
+            "type": "walk",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 4,
+            "name": "walk-4",
+            "type": "walk",
+            "rect": {
+              "x": 144,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 5,
+            "name": "walk-5",
+            "type": "walk",
+            "rect": {
+              "x": 180,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 6,
+            "name": "walk-6",
+            "type": "walk",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 7,
+            "name": "walk-7",
+            "type": "walk",
+            "rect": {
+              "x": 252,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 8,
+            "name": "idle-0",
+            "type": "idle",
+            "rect": {
+              "x": 288,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 9,
+            "name": "idle-1",
+            "type": "idle",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 10,
+            "name": "knockdown",
+            "type": "knockdown",
+            "rect": {
+              "x": 360,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 11,
+            "name": "action-0",
+            "type": "role-action",
+            "rect": {
+              "x": 396,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 12,
+            "name": "action-1",
+            "type": "role-action",
+            "rect": {
+              "x": 432,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 13,
+            "name": "look-0",
+            "type": "look",
+            "rect": {
+              "x": 468,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 14,
+            "name": "look-1",
+            "type": "look",
+            "rect": {
+              "x": 504,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          }
+        ],
+        "cellAnchor": "center-bottom [18,42]",
+        "pixels": "derived from adopted Clean reference by AI pose-atlas generation, background cleanup, proportional downscale and 64-color pixel quantization",
+        "comparisonCandidate": true,
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "13e0175d92a0dcde052a3f361731e67226b2cb0e04521a3fe72c3834ce485136",
+      "bytes": 39908
+    },
+    {
+      "catalogId": "bhero:sprite",
+      "character": "sprite",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        18,
+        22
+      ],
+      "hd2Cell": [
+        36,
+        44
+      ],
+      "sourceReference": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png",
+        "revision": "clean-v01",
+        "sha256": "b4fa267e877a815763ef8a2f24bcdc173f18b96919358fc392d8b18ca7901ccc",
+        "bytes": 1282468,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sourceCommit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-02/sources/cat-sprite-clean-atlas-v01.png",
+        "sha256": "91dbcdd3efb3dd82be2af0bba08786092fdd3c3aaf668827eab5e7724f13a516",
+        "bytes": 2644919,
+        "grid": {
+          "columns": 5,
+          "rows": 6,
+          "characterStartRow": 3
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-02/heroes/sprite-hd2.png",
+        "imageSize": [
+          540,
+          44
+        ],
+        "frameCount": 15,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk-0",
+            "type": "walk",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk-1",
+            "type": "walk",
+            "rect": {
+              "x": 36,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk-2",
+            "type": "walk",
+            "rect": {
+              "x": 72,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk-3",
+            "type": "walk",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 4,
+            "name": "walk-4",
+            "type": "walk",
+            "rect": {
+              "x": 144,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 5,
+            "name": "walk-5",
+            "type": "walk",
+            "rect": {
+              "x": 180,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 6,
+            "name": "walk-6",
+            "type": "walk",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 7,
+            "name": "walk-7",
+            "type": "walk",
+            "rect": {
+              "x": 252,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 8,
+            "name": "idle-0",
+            "type": "idle",
+            "rect": {
+              "x": 288,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 9,
+            "name": "idle-1",
+            "type": "idle",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 10,
+            "name": "knockdown",
+            "type": "knockdown",
+            "rect": {
+              "x": 360,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 11,
+            "name": "action-0",
+            "type": "role-action",
+            "rect": {
+              "x": 396,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 12,
+            "name": "action-1",
+            "type": "role-action",
+            "rect": {
+              "x": 432,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 13,
+            "name": "look-0",
+            "type": "look",
+            "rect": {
+              "x": 468,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 14,
+            "name": "look-1",
+            "type": "look",
+            "rect": {
+              "x": 504,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          }
+        ],
+        "cellAnchor": "center-bottom [18,42]",
+        "pixels": "derived from adopted Clean reference by AI pose-atlas generation, background cleanup, proportional downscale and 64-color pixel quantization",
+        "comparisonCandidate": true,
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "2b46e46bd8353c5c1d48d65dab69faa7b17aa48e2c7615cff16db410b1ccb909",
+      "bytes": 35455
+    },
+    {
+      "catalogId": "bhero:newt",
+      "character": "newt",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        18,
+        22
+      ],
+      "hd2Cell": [
+        36,
+        44
+      ],
+      "sourceReference": {
+        "path": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+        "revision": "clean-v02",
+        "sha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72",
+        "bytes": 1142517,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sourceCommit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-02/sources/newt-puppy-clean-atlas-v01.png",
+        "sha256": "92fc5a3fee6bba4fc09f5486714835d1118dcad70a8b70fe825ad875297ecd30",
+        "bytes": 3329365,
+        "grid": {
+          "columns": 5,
+          "rows": 6,
+          "characterStartRow": 0
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-02/heroes/newt-hd2.png",
+        "imageSize": [
+          540,
+          44
+        ],
+        "frameCount": 15,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk-0",
+            "type": "walk",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk-1",
+            "type": "walk",
+            "rect": {
+              "x": 36,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk-2",
+            "type": "walk",
+            "rect": {
+              "x": 72,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk-3",
+            "type": "walk",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 4,
+            "name": "walk-4",
+            "type": "walk",
+            "rect": {
+              "x": 144,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 5,
+            "name": "walk-5",
+            "type": "walk",
+            "rect": {
+              "x": 180,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 6,
+            "name": "walk-6",
+            "type": "walk",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 7,
+            "name": "walk-7",
+            "type": "walk",
+            "rect": {
+              "x": 252,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 8,
+            "name": "idle-0",
+            "type": "idle",
+            "rect": {
+              "x": 288,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 9,
+            "name": "idle-1",
+            "type": "idle",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 10,
+            "name": "knockdown",
+            "type": "knockdown",
+            "rect": {
+              "x": 360,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 11,
+            "name": "action-0",
+            "type": "role-action",
+            "rect": {
+              "x": 396,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 12,
+            "name": "action-1",
+            "type": "role-action",
+            "rect": {
+              "x": 432,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 13,
+            "name": "look-0",
+            "type": "look",
+            "rect": {
+              "x": 468,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 14,
+            "name": "look-1",
+            "type": "look",
+            "rect": {
+              "x": 504,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          }
+        ],
+        "cellAnchor": "center-bottom [18,42]",
+        "pixels": "derived from adopted Clean reference by AI pose-atlas generation, background cleanup, proportional downscale and 64-color pixel quantization",
+        "comparisonCandidate": true,
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "bf404c87e7fe93b2bba52e63956770ab1feeec3207871a365b8807f5fef08154",
+      "bytes": 49273
+    },
+    {
+      "catalogId": "bhero:puppy",
+      "character": "puppy",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        18,
+        22
+      ],
+      "hd2Cell": [
+        36,
+        44
+      ],
+      "sourceReference": {
+        "path": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+        "revision": "clean-v01",
+        "sha256": "f3a4edb4a9a872ace078b7ee16849c0490557007ad56d12fab377368a3321672",
+        "bytes": 1009693,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sourceCommit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-02/sources/newt-puppy-clean-atlas-v01.png",
+        "sha256": "92fc5a3fee6bba4fc09f5486714835d1118dcad70a8b70fe825ad875297ecd30",
+        "bytes": 3329365,
+        "grid": {
+          "columns": 5,
+          "rows": 6,
+          "characterStartRow": 3
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-02/heroes/puppy-hd2.png",
+        "imageSize": [
+          540,
+          44
+        ],
+        "frameCount": 15,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk-0",
+            "type": "walk",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk-1",
+            "type": "walk",
+            "rect": {
+              "x": 36,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk-2",
+            "type": "walk",
+            "rect": {
+              "x": 72,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk-3",
+            "type": "walk",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 4,
+            "name": "walk-4",
+            "type": "walk",
+            "rect": {
+              "x": 144,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 5,
+            "name": "walk-5",
+            "type": "walk",
+            "rect": {
+              "x": 180,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 6,
+            "name": "walk-6",
+            "type": "walk",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 7,
+            "name": "walk-7",
+            "type": "walk",
+            "rect": {
+              "x": 252,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 8,
+            "name": "idle-0",
+            "type": "idle",
+            "rect": {
+              "x": 288,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 9,
+            "name": "idle-1",
+            "type": "idle",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 10,
+            "name": "knockdown",
+            "type": "knockdown",
+            "rect": {
+              "x": 360,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 11,
+            "name": "action-0",
+            "type": "role-action",
+            "rect": {
+              "x": 396,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 12,
+            "name": "action-1",
+            "type": "role-action",
+            "rect": {
+              "x": 432,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 13,
+            "name": "look-0",
+            "type": "look",
+            "rect": {
+              "x": 468,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 14,
+            "name": "look-1",
+            "type": "look",
+            "rect": {
+              "x": 504,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          }
+        ],
+        "cellAnchor": "center-bottom [18,42]",
+        "pixels": "derived from adopted Clean reference by AI pose-atlas generation, background cleanup, proportional downscale and 64-color pixel quantization",
+        "comparisonCandidate": true,
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "007698390caa1eb4948d4603840c700c0e8a518da202a1d8930213647a6d05a9",
+      "bytes": 47296
+    },
+    {
+      "catalogId": "bhero:eutteum",
+      "character": "eutteum",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        18,
+        22
+      ],
+      "hd2Cell": [
+        36,
+        44
+      ],
+      "sourceReference": {
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+        "revision": "clean-v01",
+        "sha256": "fde18455c6481910c964fd10460794d0bd622082395bab8e314e9756bf912772",
+        "bytes": 1086510,
+        "dimensions": [
+          1072,
+          1608
+        ],
+        "sourceCommit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-02/sources/eutteum-click-clean-atlas-v01.png",
+        "sha256": "1b12b0f5fc1d29accb14c1c4977e7743d2dd97d0fa14c3f3a2ccd5429dbeaedb",
+        "bytes": 2011883,
+        "grid": {
+          "columns": 5,
+          "rows": 4,
+          "characterStartRow": 0
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-02/heroes/eutteum-hd2.png",
+        "imageSize": [
+          360,
+          44
+        ],
+        "frameCount": 10,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk-0",
+            "type": "walk",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk-1",
+            "type": "walk",
+            "rect": {
+              "x": 36,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk-2",
+            "type": "walk",
+            "rect": {
+              "x": 72,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk-3",
+            "type": "walk",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 4,
+            "name": "walk-4",
+            "type": "walk",
+            "rect": {
+              "x": 144,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 5,
+            "name": "walk-5",
+            "type": "walk",
+            "rect": {
+              "x": 180,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 6,
+            "name": "walk-6",
+            "type": "walk",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 7,
+            "name": "walk-7",
+            "type": "walk",
+            "rect": {
+              "x": 252,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 8,
+            "name": "idle-0",
+            "type": "idle",
+            "rect": {
+              "x": 288,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 9,
+            "name": "idle-1",
+            "type": "idle",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          }
+        ],
+        "cellAnchor": "center-bottom [18,42]",
+        "pixels": "derived from adopted Clean reference by AI pose-atlas generation, background cleanup, proportional downscale and 64-color pixel quantization",
+        "comparisonCandidate": true,
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "d028f8a4b2c6a93afac5225a23e1ea41fe8567f9f262ba10ca0ac7240e5766cd",
+      "bytes": 29771
+    },
+    {
+      "catalogId": "bhero:click",
+      "character": "click",
+      "status": "CANDIDATE_NOT_READY",
+      "logicalCell": [
+        18,
+        22
+      ],
+      "hd2Cell": [
+        36,
+        44
+      ],
+      "sourceReference": {
+        "path": "squad/art-concepts/br-character/click/click-fullbody-v15-transparent.png",
+        "revision": "clean-v02",
+        "sha256": "f128e0f5cc8eeb41660df0ec0a48a796007e7e3216cf93cbf51a220a2b049407",
+        "bytes": 997435,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sourceCommit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-02/sources/eutteum-click-clean-atlas-v01.png",
+        "sha256": "1b12b0f5fc1d29accb14c1c4977e7743d2dd97d0fa14c3f3a2ccd5429dbeaedb",
+        "bytes": 2011883,
+        "grid": {
+          "columns": 5,
+          "rows": 4,
+          "characterStartRow": 2
+        }
+      },
+      "production": {
+        "file": "squad/art-concepts/remaster/batches/BT-ART-02/heroes/click-hd2.png",
+        "imageSize": [
+          360,
+          44
+        ],
+        "frameCount": 10,
+        "frameOrder": [
+          {
+            "index": 0,
+            "name": "walk-0",
+            "type": "walk",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 1,
+            "name": "walk-1",
+            "type": "walk",
+            "rect": {
+              "x": 36,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 2,
+            "name": "walk-2",
+            "type": "walk",
+            "rect": {
+              "x": 72,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 3,
+            "name": "walk-3",
+            "type": "walk",
+            "rect": {
+              "x": 108,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 4,
+            "name": "walk-4",
+            "type": "walk",
+            "rect": {
+              "x": 144,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 5,
+            "name": "walk-5",
+            "type": "walk",
+            "rect": {
+              "x": 180,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 6,
+            "name": "walk-6",
+            "type": "walk",
+            "rect": {
+              "x": 216,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 7,
+            "name": "walk-7",
+            "type": "walk",
+            "rect": {
+              "x": 252,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 8,
+            "name": "idle-0",
+            "type": "idle",
+            "rect": {
+              "x": 288,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          },
+          {
+            "index": 9,
+            "name": "idle-1",
+            "type": "idle",
+            "rect": {
+              "x": 324,
+              "y": 0,
+              "w": 36,
+              "h": 44
+            },
+            "anchor": {
+              "x": 18,
+              "y": 42
+            }
+          }
+        ],
+        "cellAnchor": "center-bottom [18,42]",
+        "pixels": "derived from adopted Clean reference by AI pose-atlas generation, background cleanup, proportional downscale and 64-color pixel quantization",
+        "comparisonCandidate": true,
+        "productApplied": false,
+        "runtimeReady": false
+      },
+      "sha256": "a8314cd5769831d1b635122155022ce1f9042730932e4c3c5c5b10d3ef632ded",
+      "bytes": 30044
+    }
+  ],
+  "comparisonFiles": {
+    "1x": "squad/art-concepts/remaster/batches/BT-ART-02/comparison-1x.png",
+    "2x": "squad/art-concepts/remaster/batches/BT-ART-02/comparison-2x.png"
+  },
+  "review": "Minimum raster review at 1x and 2x; candidates only, no runtime atlas/catalog binding."
+}
