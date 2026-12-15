@@ -82,6 +82,7 @@ export function createStoryView(ctx) {
     vn = mountVN(shell, {
       resolve: key => {
         if (Object.hasOwn(VN_ART,key)) return VN_ART[key];
+        if (Object.hasOwn(VN_CLEAN_ART,key)) return VN_CLEAN_ART[key];
         if (key.startsWith('clean:')) return VN_CLEAN_ART[key.slice(6)] ?? null;
         const match=/^fullbody\.([a-z]+)\.vn\.(normal|happy|sad|serious|signature)$/.exec(key);
         return match && Object.hasOwn(VN_CLEAN_ART,match[1]) ? expressionPath(match[1],match[2],VN_CLEAN_ART[match[1]]) : null;
