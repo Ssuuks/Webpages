@@ -671,7 +671,7 @@ export function createAtlas(opt = {}) {
         else variants.push([an, a, undefined]);
       }
     }
-    const hd = hdSrc ? hdSheetSource(name, hdSrc.get(name), sh) : null;
+    const hd = hdSrc && hdOn ? hdSheetSource(name, hdSrc.get(name), sh) : null;   // 개발용 끄개: 끄면 예전 도트로 굽는다
     if (hd) rec.hd = true;
     for (const [vn, vp, vo] of variants) {
       const list = [];
@@ -830,7 +830,7 @@ export function createAtlas(opt = {}) {
 
   /* HD 원본이 늦게 온 시트를 쉬는 틈에 다시 굽는다(이미 구운 것만 — 아직 안 구운 시트는 처음 구울 때 HD로 굽는다) */
   function refresh(names, onDone) {
-    const todo = names.filter((n) => sheets.has(n) && !sheets.get(n).hd);
+    const todo = hdOn ? names.filter((n) => sheets.has(n) && !sheets.get(n).hd) : [];
     if (!todo.length) { if (onDone) onDone(); return 0; }
     bakeIdle(todo, onDone, true);
     return todo.length;
@@ -839,7 +839,17 @@ export function createAtlas(opt = {}) {
     get, draw, blit, sheet, has: (n) => sheets.has(n), bake: sheet, bakeIdle, rasterRec, icon, flush, pages, evict, refresh,
     isHD: (n) => !!(sheets.get(n) && sheets.get(n).hd),
     setDensity(d) { density = d > 0 ? d : 1; }, get density() { return density; },
-    setHD(on) { hdOn = !!on; }, get hdOn() { return hdOn; },
+    /* 개발용 비교 끄개: 끄면 HD가 있는 시트를 예전 도트로, 켜면 다시 HD로 쉬는 틈에 굽는다(구운 시트만). 제품은 늘 켬 */
+    setHD(on, onDone) {
+      on = !!on;
+      if (on === hdOn) { if (onDone) onDone(); return 0; }
+      hdOn = on;
+      const todo = hdSrc ? (hdSrc.names ? hdSrc.names() : [...sheets.keys()]).filter((n) => sheets.has(n) && (on ? !sheets.get(n).hd : sheets.get(n).hd)) : [];
+      if (!todo.length) { if (onDone) onDone(); return 0; }
+      bakeIdle(todo, onDone, true);
+      return todo.length;
+    },
+    get hdOn() { return hdOn; },
     groups: () => [...groups.keys()], groupPages: (g) => (groups.has(g) ? groups.get(g).pk.all.length : 0),
     get bakedPx() { return bakedPx; }, get lateBakes() { return late; }, get sealed() { return sealed; },
   };

@@ -132,11 +132,16 @@ test('HD01 소비: 1인 소총병 — HD 칸은 납품 원본 픽셀 그대로(�
         assert.equal(dx + 1, Math.round(x) - 7); assert.equal(dy + 1 + 14, y);
       }
     }
-    // 개발용 비교 끄개: HD를 끄면 밀도 2에서도 1× 칸
-    atlas.setDensity(2); atlas.setHD(false);
+    // 개발용 비교 끄개: 끄면 예전 도트로 다시 굽고(예전 아틀라스와 같은 크기·앵커), 켜면 HD로 돌아온다
+    atlas.setDensity(2);
+    await new Promise((done) => atlas.setHD(false, done));
+    const legacy0 = createAtlas().get('soldier', 0), off = atlas.get('soldier', 0);
+    assert.ok(!atlas.isHD('soldier') && !off.hd);
+    assert.deepEqual([off.w, off.h, off.ax, off.ay], [legacy0.w, legacy0.h, legacy0.ax, legacy0.ay]);
     const ctx = ctxSpy(); atlas.draw(ctx, 'soldier', 0, x, y);
-    assert.equal(ctx.calls[0][7], 16);
-    atlas.setHD(true);
+    assert.equal(ctx.calls[0][7], legacy0.w);
+    await new Promise((done) => atlas.setHD(true, done));
+    assert.ok(atlas.isHD('soldier') && atlas.get('soldier', 0).hd);
     // blit(왼쪽 위 기준)도 같은 접지점
     const r = atlas.get('soldier', 0), c2 = ctxSpy();
     atlas.blit(c2, r, 50, 60);

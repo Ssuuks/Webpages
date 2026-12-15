@@ -742,7 +742,7 @@ export function createRenderer(cvs) {
      가장 오래 안 쓴 지역(지금 그리는 지역은 빼고)을 통째로 비운다(createBiomeCache — 페이지 ≤ 공용 3장 + BIOME_KEEP장, 예전에는 다 돌면 8장).
      셋: 지금 지역 + 미리 굽는 다음 지역 + 하나 더(이어하기가 다음·지금 지역을 차례로 부를 때 아직 앞 판 지역을 그리고 있어도 다음 지역이 밀려나지 않게) */
   const BIOME_KEEP = 3;
-  const biomeCache = createBiomeCache(atlas, BIOME_KEEP, { ready, sheetsOf: biomeSheets, groupOf: biomeGroup, now: () => curBid, before: (names) => hdSrc.load(names) });
+  const biomeCache = createBiomeCache(atlas, BIOME_KEEP, { ready, sheetsOf: biomeSheets, groupOf: biomeGroup, now: () => curBid, before: (names) => Promise.race([hdSrc.load(names), new Promise((r) => setTimeout(r, 1500))]) });   // 원본이 멈춰도 지역 굽기를 막지 않는다
   let touchedBid = '';
   const prepBiome = (bid) => biomeCache.prep(bid);
   const prepBoss = (bid, sortie) => {
@@ -941,8 +941,8 @@ export function createRenderer(cvs) {
     fitted = -1; dirty = true;
   }
   function setShake(on) { shakeOn = !!on; if (!on) trauma = 0; }
-  /* 개발용 비교(BT-HD04): HD 칸 쓰기 끄고 켜기(구운 기록은 그대로 — 다시 굽지 않는다). __squad.hd */
-  function setHD(on) { atlas.setHD(on); dirty = true; }
+  /* 개발용 비교(BT-HD04): 끄면 HD가 있는 시트를 예전 도트로 다시 굽고, 켜면 HD로 되돌린다. __squad.hd */
+  function setHD(on) { atlas.setHD(on, () => { dirty = true; }); dirty = true; }
   function setPreview(on) { preview = !!on; dirty = true; }
   function setFrozen(on) { frozenSet = !!on; dirty = true; }
   function setBossBand(fn) { bossBandOf = typeof fn === 'function' ? fn : null; bossTitleKey = ''; if (tagL > 0) idle(renderBossTitle); }
