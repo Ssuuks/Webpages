@@ -1,6 +1,7 @@
 /* 마을 화면(PLAN.md 단계 1 · 1.5) — 둘러보는 마을 장면(townworld.js) + 위 글(단계 · 주민 · 날짜). 판 규칙 · 저장은 건드리지 않고 저장(data)을 읽어 그리기만 한다.
    건물을 누르면 지금 화면을 그대로 연다(열고 닫는 일은 main.js의 onOpen) — 이 파일은 이름표 글 · 점 · 장면에 넘길 값만 맡는다.
    마을 단계가 오르면 원화와 그 안의 동선이 함께 바뀐다. */
+import { createFirstCamp } from './firstcamp.js';
 import { createTownWorld, TIER_ORDER, lookOf } from './townworld.js';
 import { createVD04TownWorld } from './vd04map.js';
 import { SPRITES, ATLAS_W, ATLAS_H } from './townart.js';
@@ -110,6 +111,8 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
   const vd04Pilot = new URLSearchParams(window.location.search).get('vd04') === '1';
   const world = (vd04Pilot ? createVD04TownWorld : createTownWorld)({ host, onOpen, onVisit: speak });
   world.setButtons(FACILITIES);
+  let first = false;
+  const campView = createFirstCamp(root, FACILITIES, onOpen, () => selectPanel(null));
   const firstReturn = root.querySelector('#townFirstReturn');
   const news = root.querySelector('#townNews');
   const newsText = root.querySelector('#townNewsText');
@@ -143,7 +146,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     icon.setAttribute('aria-hidden', 'true');
     paintFacilityArt(icon, 'hq' + (stage.n - 1));
     const label = document.createElement('span');
-    label.textContent = stage.name;
+    label.textContent = stage.n === 1 ? '임시 정착지' : stage.name;
     item.append(icon, label);
     growthSteps.append(item);
     return item;
@@ -195,7 +198,9 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
       if (!visit.tapped && !reply?.ok) return;
       const line = reply.line || '오늘 이야기를 나눴어요.';
       const reward = !visit.tapped && reply.gain > 0 ? `\n인연 +${reply.gain}` : '';
-      world.sayVisitor(id, `${MATES[id].name}\n${line}${reward}`);
+      const text = `${MATES[id].name}\n${line}${reward}`;
+      if (first) campView.say(text);
+      else world.sayVisitor(id, text);
     };
     // A01: a new talk is confirmed by the app first (onVisit may return a Promise).
     if (visit.tapped) say(visit);
@@ -203,12 +208,13 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
   }
   function renderVisits(who) {
     visits = who.map((visit) => ({ ...visit, location: BUILDINGS.find((b) => b.id === visit.spot)?.name || '광장' }));
-    const key = visits.map(({ id, spot, tapped }) => `${id}:${spot}:${!!tapped}`).join();
+    const key = String(first) + visits.map(({ id, spot, tapped }) => `${id}:${spot}:${!!tapped}`).join();
     if (key === visitKey) return;
     visitKey = key;
     visitList.replaceChildren();
     visitList.hidden = !visits.length;
-    for (const { id, location, tapped } of visits) {
+    for (const { id, location: spotName, tapped } of visits) {
+      const location = first ? '대화' : spotName;
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = `${MATES[id].name} · ${location}${tapped ? ' · 대화 완료' : ''}`;
@@ -217,7 +223,8 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
       button.addEventListener('click', () => {
         selectPanel(null);
         if (overview.getAttribute('aria-pressed') === 'true') setOverview(false);
-        world.focusVisitor(id);
+        if (first) speak(id);
+        else world.focusVisitor(id);
       });
       visitList.append(button);
     }
@@ -244,22 +251,42 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     button.append(artBox, copy);
     button.addEventListener('click', () => {
       selectPanel(null);
-      onOpen(building);
+      onOpen(first && building.id === 'camp' ? { ...building, only: '' } : building);
     });
     list.append(button);
-    shortcuts.set(building.id, { button, detail, icon });
+    shortcuts.set(building.id, { name, button, detail, icon });
   }
   /* d: 저장. flags: { petOpen(무전탑이 열렸다), newHero(합류 안내를 아직 안 본 영웅이 있다) } */
   function render(d, flags = {}) {
+    const useCamp = !!flags.firstCamp && !vd04Pilot;
+    if (first !== useCamp) {
+      const play = root.querySelector('#btnPlay');
+      const level = root.querySelector('#sortieLevel');
+      const population = root.querySelector('#townPop');
+      if (useCamp) {
+        root.querySelector('#townStage').after(level);
+        root.querySelector('.town-chips').append(population);
+        play.setAttribute('aria-describedby', level.id);
+      } else {
+        play.querySelector('span').append(level);
+        root.querySelector('.town-res').append(population);
+        play.removeAttribute('aria-describedby');
+      }
+    }
+    first = useCamp;
+    root.toggleAttribute('data-camp', first);
+    root.querySelector('.first-camp').hidden = !first;
+    host.hidden = first;
+    overview.hidden = first;
     const info = townStageInfo(d);
     const pop = townPopInfo(d);
     const ph = dayPhase(d);
     root.dataset.tier = info.tier;
     root.dataset.phase = ph.id;
-    root.querySelector('#townStage').textContent = vd04Pilot ? '피난 캠프 · 지도 검수' : info.name;
+    root.querySelector('#townStage').textContent = vd04Pilot ? '피난 캠프 · 지도 검수' : first ? '임시 정착지' : info.name;
     root.querySelector('#townPop').textContent = `주민 ${pad(pop.total)}명`;
     root.querySelector('#townDay').textContent = `${townDay(d) + 1}일째 · ${ph.name}`;
-    const goal = nextText(d);
+    const goal = first ? '본부에서 지역 선택 · 훈련·정비에서 강화' : nextText(d);
     root.querySelector('#townNext').textContent = goal;
     growthGoal.textContent = goal;
     const ti = TIER_ORDER.indexOf(info.tier);
@@ -269,12 +296,14 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
       else el.removeAttribute('aria-current');
     });
     const dots = townDots(d, flags);
+    if (first) dots.camp = !!(dots.camp || dots.forge || dots.depot || dots.armory);
     dots.radio = !!(dots.radio || (flags.petOpen && sendDot(d)));
     const hasDecor = decoDot(d);
     root.querySelector('#btnTownDecor').classList.toggle('novel', hasDecor);
     root.querySelector('#btnTownMenu').classList.toggle('novel', hasDecor);
     root.querySelector('#btnTownMenu').setAttribute('aria-label', hasDecor ? '메뉴 · 놓을 꾸미기가 있어요' : '메뉴');
     root.querySelector('#btnFacilities').classList.toggle('novel', anyDot(dots));
+    guard.hidden = first;
     guard.disabled = !flags.guardOpen;
     guard.title = flags.guardOpen ? '수비대 막사' : '첫 밤 행렬에 열려요';
     const lockedById = {
@@ -292,17 +321,20 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
       el.querySelector('.nudge').hidden = !dots[b.id];
       el.setAttribute('aria-label', `${b.name} — ${sub}${dots[b.id] ? ' · 새 일이 있어요' : ''}`);
       const shortcut = shortcuts.get(b.id);
+      shortcut.button.hidden = first && (locked || ['forge', 'depot', 'armory'].includes(b.id));
+      shortcut.name.textContent = first && b.id === 'camp' ? '훈련·정비' : first && b.id === 'hq' ? '작전본부' : b.name;
       shortcut.button.disabled = locked;
       shortcut.button.classList.toggle('novel', !!dots[b.id]);
-      shortcut.detail.textContent = sub;
+      shortcut.detail.textContent = first && b.id === 'camp' ? '병력 · 화력 · 보급 · 탄종' : sub;
       paintFacilityArt(shortcut.icon, facilityArt(b.id, ti));
-      shortcut.button.setAttribute('aria-label', `${b.name} — ${sub}${dots[b.id] ? ' · 새 일이 있어요' : ''}`);
+      shortcut.button.setAttribute('aria-label', `${shortcut.name.textContent} — ${shortcut.detail.textContent}${dots[b.id] ? ' · 새 일이 있어요' : ''}`);
 
     }
     const fort = d.fort;
     const plaza = plazaInfo(d);
     const camp = campInfo(d);
     const campButton = root.querySelector('#btnTownCamp');
+    campButton.hidden = first && !camp.open;
     campButton.querySelector('.nudge').hidden = !camp.due;
     campButton.classList.toggle('novel', camp.due);
     const campLabel = camp.due ? '모닥불 · 질문이 있어요' : !camp.open ? '모닥불 · 첫 장을 깨면 열려요' : camp.left ? `모닥불 · 출격 ${camp.left}번 뒤` : '모닥불 · 오늘의 대화를 마쳤어요';
@@ -311,6 +343,13 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     renderVisits(plaza.who);
     const placed = Object.fromEntries(PLACES.filter(id=>slotsOf(d,id)>0).map(id=>[id,placedOf(d,id)]));
     const shops = lifeInfo(d);
+    const mates = LEAD_IDS.filter(id => heroLvOf(d, id) > 0);
+    if (first) {
+      world.setActive(false);
+      campView.render(dots, UPGRADES.map(({id, name}) => ({name, lv:upgState(d, id).lv})), d.set.low);
+      growthDecor.textContent = '';
+      return anyDot(dots);
+    }
     world.update({
       ti, placed, shops, defenseFacilities: getDefenseLayout(d),
       phase: ph.id,
@@ -323,7 +362,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
         fixed: Object.keys(fort?.fixed || {}).length > 0,
         sleep: fort?.sleep | 0,
       },
-      mates: LEAD_IDS.filter((id) => heroLvOf(d, id) > 0),
+      mates,
       visits,
       visitDay: plaza.day,
     });
@@ -349,7 +388,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
         firstReturn.hidden = true;
         news.hidden = true;
       }
-      world.setActive(on);
+      world.setActive(on && !first);
     },
   };
 }

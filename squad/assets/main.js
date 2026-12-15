@@ -50,7 +50,7 @@ import { createFieldView } from './fieldview.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
 import { SRC_NAME, LOSS_NAME } from './playlog.js';
-import { worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END } from './c1.js';
+import { levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
   FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, LEARN, learnAtLevel, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
@@ -461,7 +461,10 @@ function show(id) {
   if (renderer.setFrozen) renderer.setFrozen(townSceneVisible || ['pause', 'result', 'pick', 'title', 'quests', 'lab', 'dawn', 'deco'].includes(mode));
   if (renderer.setCard) renderer.setCard(mode === 'card');   // 레벨 카드 뒤에는 병력 숫자·떠오르는 숫자를 그리지 않는다
   const focus = id && $(id).querySelector('[data-focus]');
-  if (focus) setTimeout(() => focus.focus({ preventScroll: true }), 30);
+  // Touch users enter the town without an automatic keyboard focus ring.
+  if (focus && !(id === 'scrTown' && globalThis.matchMedia?.('(pointer: coarse)').matches)) {
+    setTimeout(() => focus.focus({ preventScroll: true }), 30);
+  }
   updateMusic();
 }
 
@@ -597,7 +600,7 @@ function startAttract() {
 }
 
 /* ---------- 마을(town.js · townview.js) — 건물은 지금 화면을 그대로 연다 ---------- */
-const townFlags = () => ({ petOpen: endlessOpen(), newHero: newlyEarned().length > 0, guardOpen: !!data.guard, guardDot: raidView.dot(data), fortDot: fortView.dot(data) });
+const townFlags = () => ({ firstCamp: firstVillageUnlocked() && data.maxL <= levelAt(2, 10), petOpen: endlessOpen(), newHero: newlyEarned().length > 0, guardOpen: !!data.guard, guardDot: raidView.dot(data), fortDot: fortView.dot(data) });
 let upgOnly = '';   // 강화 화면이 보여 줄 칸: '' 모두 · start 훈련소 · fire 대장간 · coin 보급창 · ammo 무기고
 const UPG_TITLE = { '': '강화', start: '훈련소', fire: '대장간', coin: '보급창', ammo: '무기고' };
 function openCamp() {
@@ -671,6 +674,9 @@ function openPet() { sfx.click(); mode = 'pet'; renderPet(); show('scrPet'); arm
 /* BT-C: 첫 정착(P01 L15) 전에는 마을이 없다 — 레벨 선택 · 영웅 편성만 연다(꾸미기 · 시설 · 수비대 등은 정착 뒤) */
 function presettled() { return topCycle() <= 1 && !firstVillageUnlocked(); }
 const PRESETTLE_OPENS = ['levels', 'hero'];
+for (const button of document.querySelectorAll('.camp-roster')) {
+  button.addEventListener('click', () => openBuilding({ opens: 'hero' }));
+}
 function openBuilding(b) {
   if (presettled() && !PRESETTLE_OPENS.includes(b.opens)) { sfx.deny(); toast(`모래 고개의 대왕을 물리치면(레벨 ${P01_END}) 마을이 생겨요`); return; }
   if (b.opens === 'levels') openLevels();
@@ -1242,8 +1248,21 @@ function renderLevels() {
   // 한 회차는 L1~60(예전에 L61+를 연 저장도 60까지만 보인다 — 받은 별·기록은 그대로 남는다)
   const top = Math.min(cycLevels(levelsCycle), Math.max(30, Math.ceil((P.maxL + 2) / 5) * 5));
   for (let L = 1; L <= top; L++) {
+    if (isWorldStart(L)) {
+      const head = document.createElement('h3');
+      head.className = 'ux-region';
+      head.dataset.uxRegion = String(worldOf(L));
+      head.textContent = `${worldOf(L)+1}장 · ${biomeOf(L).name}`;
+      grid.appendChild(head);
+    }
     const b = document.createElement('button');
     b.className = 'lv';
+    if (isWorldStart(L) && $('scrTown').hasAttribute('data-camp')) {
+      const region = document.createElement('strong');
+      region.className = 'camp-region';
+      region.textContent = biomeOf(L).name;
+      grid.append(region);
+    }
     const open = L <= P.maxL;
     b.disabled = !open;
     const st = P.stars[L] | 0;
@@ -1680,6 +1699,7 @@ function ownLoadout() {
 
 /* 레벨 카드 글자(지역·태그·새 메커닉) */
 function fillCard(L) {
+  $('scrCard').dataset.uxRegion = String(worldOf(L));
   $('cardEyebrow').textContent = runCycle > 1 || topCycle() > 1 ? `${cycName(runCycle)} · 레벨` : '레벨';
   $('cardL').textContent = L;
   const b = biomeOf(L);
@@ -2295,6 +2315,7 @@ function startEndless(opts = {}) {
   tutorial = false;
   heroPickFromCard = false;
   $('tut').hidden = true;
+  delete $('scrCard').dataset.uxRegion;
   $('cardEyebrow').textContent = '무한모드';
   fogTold = false; mutNote = '';
   $('cardL').textContent = '∞';
@@ -2701,6 +2722,8 @@ function renderPick() {
     const T = cardText(info);
     const b = document.createElement('button');
     b.className = 'pick-card' + (T.relic ? ' relic' : '') + (T.n === 2 ? ' rare' : T.n >= 3 ? ' legend' : '') + (T.curse ? ' curse' : '');
+    // Presentation category only: retain T.icon, effect text, rarity and choice handlers.
+    b.dataset.uxKind = info.k;
     b.dataset.i = i;
     b.style.setProperty('--acc', T.col);
     b.style.animationDelay = `${i * 70}ms`;
