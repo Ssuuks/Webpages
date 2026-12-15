@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "61128373b8c36187a044337495387ae8b0e060f0",
+  "artDelivery": "../../art-concepts/ART-DELIVERY.json",
+  "approvalPolicy": "candidate is not user approval or product integration",
+  "assets": [
+    {
+      "id": "button.decorated.navy",
+      "path": "buttons/button-decorated-navy.png",
+      "category": "buttons",
+      "usage": "강조 보조 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          18,
+          23,
+          354,
+          79
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 354,
+      "height": 79,
+      "aspectRatio": 4.481012658227848,
+      "sha256": "4ef916473af3dcea8264bbeaad9f466241622ad7b5fd1b19cfafaef8eebb2cf8",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 2728,
+        "partialPixels": 92
+      },
+      "recommendedDisplay": [
+        175,
+        38
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        65,
+        12,
+        220,
+        50
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.primary.gold",
+      "path": "buttons/button-primary-gold.png",
+      "category": "buttons",
+      "usage": "주요 행동",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          18,
+          112,
+          354,
+          79
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 354,
+      "height": 79,
+      "aspectRatio": 4.481012658227848,
+      "sha256": "d3618eaa66921d8fe755e74fa6ced6263cc68d8cb20c7df49b1baaac9ac5754e",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 2728,
+        "partialPixels": 92
+      },
+      "recommendedDisplay": [
+        175,
+        38
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        65,
+        12,
+        220,
+        50
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.secondary.ivory",
+      "path": "buttons/button-secondary-ivory.png",
+      "category": "buttons",
+      "usage": "밝은 보조 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          21,
+          200,
+          346,
+          70
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 346,
+      "height": 70,
+      "aspectRatio": 4.942857142857143,
+      "sha256": "09dec519a5d1f1f4b10879f812f095093dd441f143463b30838d6c0f7185874b",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 2332,
+        "partialPixels": 76
+      },
+      "recommendedDisplay": [
+        171,
+        33
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        65,
+        10,
+        210,
+        46
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.disabled.gray",
+      "path": "buttons/button-disabled-gray.png",
+      "category": "buttons",
+      "usage": "비활성 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          22,
+          281,
+          344,
+          58
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 344,
+      "height": 58,
+      "aspectRatio": 5.931034482758621,
+      "sha256": "e4ad04d4033bc73e5c1cdc371e710392a452038823ba881ceb7600e700840023",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 2012,
+        "partialPixels": 60
+      },
+      "recommendedDisplay": [
+        170,
+        27
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        65,
+        8,
+        210,
+        38
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.control.next-double",
+      "path": "icons/icon-control-next-double.png",
+      "category": "icons",
+      "usage": "next-double",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          395,
+          24,
+          92,
+          66
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 92,
+      "height": 66,
+      "aspectRatio": 1.393939393939394,
+      "sha256": "51ec44092a7ff6cd06880016991ccfeea414773e0185fdc94697e11da1211cdb",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 880,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        44,
+        31
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.control.back",
+      "path": "icons/icon-control-back.png",
+      "category": "icons",
+      "usage": "back",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          395,
+          112,
+          92,
+          66
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 92,
+      "height": 66,
+      "aspectRatio": 1.393939393939394,
+      "sha256": "fb820c64cb0a104cabd8f4d8a52c43055b1195b9adebd7932808c5a3edf163a2",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 880,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        44,
+        31
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.control.close",
+      "path": "icons/icon-control-close.png",
+      "category": "icons",
+      "usage": "close",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          395,
+          198,
+          92,
+          66
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 92,
+      "height": 66,
+      "aspectRatio": 1.393939393939394,
+      "sha256": "c192674976cbffbc240e009ed904ca21a0b550963707916cafc0632c46a18874",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 880,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        44,
+        31
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.control.check",
+      "path": "icons/icon-control-check.png",
+      "category": "icons",
+      "usage": "check",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          395,
+          275,
+          92,
+          66
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 92,
+      "height": 66,
+      "aspectRatio": 1.393939393939394,
+      "sha256": "031cc9df4056d4e7333a42be8483a152058f9cefcd21f0936d86babab4e6555c",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 880,
+        "partialPixels": 48
+      },
+      "recommendedDisplay": [
+        44,
+        31
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.action.attack",
+      "path": "icons/icon-action-attack.png",
+      "category": "icons",
+      "usage": "attack",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1114,
+          591,
+          74,
+          72
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 74,
+      "height": 72,
+      "aspectRatio": 1.0277777777777777,
+      "sha256": "6de18863aceace107aef1f481b9259c74b0daa5115cd265b4adb57fdaa250653",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 712,
+        "partialPixels": 36
+      },
+      "recommendedDisplay": [
+        35,
+        34
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.action.defense",
+      "path": "icons/icon-action-defense.png",
+      "category": "icons",
+      "usage": "defense",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1197,
+          591,
+          74,
+          72
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 74,
+      "height": 72,
+      "aspectRatio": 1.0277777777777777,
+      "sha256": "a6f9ff64bed32850b27e1cf171f83542b8df10aadfecf682b4905b7075cfeae9",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 712,
+        "partialPixels": 36
+      },
+      "recommendedDisplay": [
+        35,
+        34
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.action.aim",
+      "path": "icons/icon-action-aim.png",
+      "category": "icons",
+      "usage": "aim",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1281,
+          591,
+          74,
+          72
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 74,
+      "height": 72,
+      "aspectRatio": 1.0277777777777777,
+      "sha256": "1ac4b164a7dc64385e7a9a6544ac189affdee83fad71815957c30abe987c179d",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 712,
+        "partialPixels": 36
+      },
+      "recommendedDisplay": [
+        35,
+        34
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.action.speed",
+      "path": "icons/icon-action-speed.png",
+      "category": "icons",
+      "usage": "speed",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/ui-ornament-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1365,
+          591,
+          74,
+          72
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 74,
+      "height": 72,
+      "aspectRatio": 1.0277777777777777,
+      "sha256": "12ad6fdcbc62f809aed6ed9cfb6fa30db5dc6ef21e203626f758ba2a44df06cf",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 712,
+        "partialPixels": 36
+      },
+      "recommendedDisplay": [
+        35,
+        34
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    }
+  ]
+}
