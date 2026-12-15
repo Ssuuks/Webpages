@@ -2847,6 +2847,305 @@
         "productLinked": false
       },
       "containsBakedText": false
+    },
+    {
+      "id": "panel.plain.navy",
+      "path": "panels/panel-plain-navy.png",
+      "category": "panels",
+      "usage": "간결한 네이비 정보 패널",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          38,
+          60,
+          448,
+          186
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 448,
+      "height": 186,
+      "aspectRatio": 2.4086021505376345,
+      "sha256": "97741450e0e353e28417914ef54bdc89bb2a14d7c77bdd5d4295e15953975d92",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 5069,
+        "partialPixels": 3524
+      },
+      "recommendedDisplay": [
+        220,
+        91
+      ],
+      "renderMode": "9-slice",
+      "contentSafeArea": [
+        29,
+        24,
+        390,
+        138
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate-slice-browser-unverified",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "slice": {
+        "top": 27,
+        "right": 27,
+        "bottom": 27,
+        "left": 27,
+        "unit": "px",
+        "basis": "20px bevel + 4px margin + 3px guard; texture center stretch candidate"
+      }
+    },
+    {
+      "id": "panel.plain.ivory",
+      "path": "panels/panel-plain-ivory.png",
+      "category": "panels",
+      "usage": "아이보리 정보 패널",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          543,
+          60,
+          452,
+          186
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 452,
+      "height": 186,
+      "aspectRatio": 2.4301075268817205,
+      "sha256": "d248e91d79be21e8fa20ad6fa7d62c5f5994ca35757ec6b18646c96bbea4c60e",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 5252,
+        "partialPixels": 3468
+      },
+      "recommendedDisplay": [
+        222,
+        91
+      ],
+      "renderMode": "9-slice",
+      "contentSafeArea": [
+        29,
+        24,
+        394,
+        138
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate-slice-browser-unverified",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "slice": {
+        "top": 27,
+        "right": 27,
+        "bottom": 27,
+        "left": 27,
+        "unit": "px",
+        "basis": "20px bevel + 4px margin + 3px guard"
+      }
+    },
+    {
+      "id": "panel.glass.navy",
+      "path": "panels/panel-glass-navy.png",
+      "category": "panels",
+      "usage": "광택 반투명 네이비 패널",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          1050,
+          60,
+          449,
+          186
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 449,
+      "height": 186,
+      "aspectRatio": 2.413978494623656,
+      "sha256": "7ee488fc06049c3585a9727b981168bc463a560ffdff7080c86c66e90b6cf8f0",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 5370,
+        "partialPixels": 67192
+      },
+      "recommendedDisplay": [
+        220,
+        91
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        29,
+        24,
+        390,
+        138
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "card.frame.normal",
+      "path": "cards/card-frame-normal.png",
+      "category": "cards",
+      "usage": "동료 및 아이템 기본 카드",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          121,
+          308,
+          288,
+          374
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 288,
+      "height": 374,
+      "aspectRatio": 0.7700534759358288,
+      "sha256": "d91a1a89d14da58d03d10a31aa8371b172b94b3b7edea8af039195a1d1131bb2",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 72808,
+        "partialPixels": 7537
+      },
+      "recommendedDisplay": [
+        140,
+        182
+      ],
+      "renderMode": "ornament-overlay",
+      "contentSafeArea": [
+        26,
+        44,
+        236,
+        286
+      ],
+      "states": {
+        "selected": "card.frame.selected",
+        "locked": "card.frame.locked"
+      },
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "card.frame.selected",
+      "path": "cards/card-frame-selected.png",
+      "category": "cards",
+      "usage": "선택 상태 카드",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          624,
+          308,
+          288,
+          374
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 288,
+      "height": 374,
+      "aspectRatio": 0.7700534759358288,
+      "sha256": "1d9a31dddd5e1760b3d5f8dfa59c71bf9a8c288e5419ccee601810f08b974fae",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 71766,
+        "partialPixels": 7886
+      },
+      "recommendedDisplay": [
+        140,
+        182
+      ],
+      "renderMode": "ornament-overlay",
+      "contentSafeArea": [
+        26,
+        44,
+        236,
+        286
+      ],
+      "states": {
+        "normal": "card.frame.normal"
+      },
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "card.frame.locked",
+      "path": "cards/card-frame-locked.png",
+      "category": "cards",
+      "usage": "잠금 카드",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-02/sources/panels-hud-atlas-v01.png",
+        "version": "v01",
+        "sha256": "2ff15aaa3c898063623405e873b452b043717ed603251dded63b91c7ec63cc29",
+        "crop": [
+          1127,
+          308,
+          288,
+          374
+        ],
+        "method": "ImageGen + alpha cleanup + manually traced outer/inner boundaries",
+        "driveUrl": "https://drive.google.com/file/d/1QldHZhKk84Q97jBhJFpX-k5ihZV2MJSP/view"
+      },
+      "width": 288,
+      "height": 374,
+      "aspectRatio": 0.7700534759358288,
+      "sha256": "2bdf4d7fd8d33725565bd8cbf36a159b9f6b24c190bada5ac30ec7c2815f5c6f",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 72346,
+        "partialPixels": 7585
+      },
+      "recommendedDisplay": [
+        140,
+        182
+      ],
+      "renderMode": "ornament-overlay",
+      "contentSafeArea": [
+        26,
+        44,
+        236,
+        286
+      ],
+      "states": {
+        "normal": "card.frame.normal"
+      },
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ],
   "aliases": {
