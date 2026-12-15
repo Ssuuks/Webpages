@@ -112,6 +112,8 @@
 - 프레임 수·타이밍은 S02에서 결정; 기존 4/8/11 슬롯은 참고. 원근·크기·논리/HD2·low의 동일 위치 검증. 신규 프레임 순서 자동 추정/무조건 균등 분할 금지.
 - S05에서는 표준 모션과 개별 채택 Clean의 두 참조를 함께 사용(아트 전담). 합격한 자세·카메라·크기·접지·타이밍 유지, 외형만 입힌다. 재생 결과가 표준과 어긋나면 재작업. 74개 일괄 승인/가공 반복 금지.
 
+**S01~03 산출(2026-12-15, 단일 PR):** [BT-SPRITE-SPEC](BT-SPRITE-SPEC.md)(현행 소비 전수 표 = 코드에서 생성 · 목표 규격 · HD/도트/표준 수치 비교) · 표준 23시트 SVG/PNG/검수판/manifest [`art-concepts/battle/sprite-standard/`](../../art-concepts/battle/sprite-standard/README.md) · `tools/bt-sprite.mjs [--check]` · Test Lab `testlab/sprites.html` + 전투 탭 `?std=1`. 엔진 변경은 `createRenderer` `opt.hdSource` 하나(검수용, 제품 동작 불변). S04(실제 브라우저 재생·사용자 채택) 전.
+
 ### 4.5 통합 및 검수 계약
 
 - 엔진 판정/히트박스/입력 반응/발사 주기/병력 수·티어/밸런스/저장·정산/결정론 불변. 기존 Canvas 2D/ESM, HD2/low, ART-DELIVERY 및 Test Lab 유지. 표현 좌표는 실제 위험 geometry와 일치. 구버전 호환·마이그레이션·새 엔진·정밀 밸런스 금지.
