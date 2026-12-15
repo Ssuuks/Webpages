@@ -4781,6 +4781,8 @@ window.__squad = {
   // 충돌 크기 보기: 시뮬레이션이 재는 모양을 그림 위에 그린다(주소에 ?hitbox=1 을 붙여도 켜진다)
   get hitbox() { return renderer.hitbox; }, set hitbox(v) { renderer.setHitbox(v); },
   get info() { return renderer.info; },   // 렌더러 상태(그리는 시간·늦은 굽기 수·아틀라스 페이지·들고 있는 지역 그림 등)
+  // 전투 HD 도트 비교(BT-HD04): __squad.hd = false면 예전 도트, true면 HD(고화질에서). 읽으면 불러온·구운 HD 시트. 주소 ?hd=0 은 처음부터 예전 도트만
+  get hd() { return renderer.hd; }, set hd(v) { renderer.setHD(v); },
   prepBiome: (id) => renderer.prepBiome(id),   // 그 지역 그림을 쉬는 틈에 굽는다(오래 안 간 지역은 비운다 — 시험용)
   // 시험 표면도 같은 명령 경로를 쓴다(직접 상태 변경 없음 — 돌려주는 것은 명령 결과 Promise)
   deco: { info: () => decoInfo(data), joy: () => joyInfo(data), map: () => dawnMap(data),

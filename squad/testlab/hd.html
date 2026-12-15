@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="../"><title>Test Lab · 전투 도트</title><link rel="stylesheet" href="./testlab/lab.css">
+<style>#bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#bar button.on{outline:2px solid #e8c25a}#dots{background:#3c4a3a;image-rendering:pixelated;max-width:none}.scroll{overflow:auto}</style></head>
+<body><header><h1>전투 도트 실험실</h1><p>실제 게임 아틀라스로 예전 도트(왼쪽)와 지금(오른쪽, 고해상도 원본이 있는 시트만 HD)을 같은 접지선에 비교합니다. 섞인 부대·원근·많은 적은 전투 탭의 「고해상도 도트」「저사양 화질」로 실제 전투에서 확인합니다.</p>
+<nav><a href="./testlab/">전투</a><a href="./vd04-preview.html">마을 ↗</a><a href="./testlab/vn.html">서사</a><a href="./testlab/art.html">어셋</a><a aria-current="page" href="./testlab/hd.html">전투 도트</a></nav></header>
+<main><section class="panel"><div id="bar">
+<label>시트<select id="scope"><option value="hd">고해상도 원본이 있는 시트</option><option value="all">전체 전투 시트</option></select></label>
+<button data-q="high" class="on">고화질 2×</button><button data-q="low">저사양 1×</button>
+<button data-hd="1" class="on">HD 켬</button><button data-hd="0">HD 끔</button>
+<button data-z="2">확대 2</button><button data-z="3" class="on">확대 3</button><button data-z="4">확대 4</button>
+<button id="walk" class="on">걷기 재생</button></div>
+<p id="status" role="status">불러오는 중…</p><div class="scroll"><canvas id="dots"></canvas></div></section></main>
+<script type="module">
+/* BT-HD04 개발용 비교. 제품 메뉴 아님 · 저장/세이브 없음.
+   시트 목록은 자동 발견(TL-CONTRACT): 고해상도 원본 = pix/hd-sheets.js(ART-DELIVERY 승인 binding 생성물), 전체 = pix/art.js SHEETS.
+   각 시트: 모든 프레임 × 먼 단계(LOD) × 변형(다침 등·번쩍), 붉은 선 = 접지점(그리기 y). 걷기 재생은 render.js FRAMES의 walk. */
+import { createAtlas } from './assets/pix/atlas.js';
+import { createHDSource } from './assets/pix/hd.js';
+import { SHEETS } from './assets/pix/art.js';
+import { FRAMES } from './assets/render.js';
+const $ = (id) => document.getElementById(id);
+const hdSrc = createHDSource();
+await hdSrc.load(hdSrc.names());
+const old = createAtlas(), cur = createAtlas({ hd: hdSrc });
+const cv = $('dots'), ctx = cv.getContext('2d');
+let q = 'high', hdOn = true, zoom = 3, walk = true, t = 0, scope = new URLSearchParams(location.search).get('scope') === 'all' ? 'all' : 'hd';
+$('scope').value = scope;
+$('status').textContent = `고해상도 원본: ${hdSrc.loaded.join(', ') || '없음'}${hdSrc.failed.length ? ' · 못 불러옴: ' + hdSrc.failed.join(', ') : ''} — 나머지 시트는 예전 도트`;
+const walkOf = (n) => { for (const v of Object.values(FRAMES)) if (Array.isArray(v.sheets) && v.sheets.includes(n) && Array.isArray(v.walk)) return v.walk; return null; };
+const variantsOf = (n) => ['', ...Object.keys(SHEETS[n].alts || {}), ...(SHEETS[n].flash ? ['white'] : [])];
+const W = 760;
+let L;
+function layout() {
+  const names = scope === 'all' ? Object.keys(SHEETS) : hdSrc.names().filter((n) => SHEETS[n]);
+  let y = 12; const rows = [];
+  for (const n of names) {
+    let sh; try { sh = cur.sheet(n); old.sheet(n); } catch { continue; }
+    if (!sh || !sh.frames?.length) continue;
+    const h = Math.max(...sh.frames.map((f) => f[0].h)) + 14;
+    rows.push({ n, y, h, sh }); y += h * variantsOf(n).length + 6;
+  }
+  L = { rows, H: Math.max(y, 40) };
+}
+const ground = (x0, x1, y) => { ctx.fillStyle = 'rgba(255,60,60,.7)'; ctx.fillRect(x0, y, x1 - x0, 0.5); };
+function draw() {
+  const ps = q === 'low' ? 1 : 2;
+  cv.width = W * ps; cv.height = L.H * ps; cv.style.width = W * zoom + 'px'; cv.style.height = L.H * zoom + 'px';
+  ctx.setTransform(ps, 0, 0, ps, 0, 0); ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = '#3c4a3a'; ctx.fillRect(0, 0, W, L.H);
+  for (const a of [old, cur]) a.setDensity(ps);
+  ctx.font = '6px sans-serif'; ctx.fillStyle = '#fff';
+  ctx.fillText('예전 도트', 90, 7); ctx.fillText(hdOn ? '지금(HD 켬)' : '지금(HD 끔)', 425, 7);
+  for (const { n, y, h, sh } of L.rows) {
+    const wk = walk && walkOf(n);
+    variantsOf(n).forEach((v, vi) => {
+      const gy = y + h * (vi + 1) - 4;
+      ctx.fillStyle = '#fff'; ctx.fillText(`${n}${v ? ' · ' + v : ''}${cur.isHD(n) ? ' · HD' : ''}`, 2, gy - h + 9);
+      [old, cur].forEach((a, side) => {
+        let x = 90 + side * 335;
+        if (wk) {   // 걷기: 단계마다 한 칸씩 걷는 프레임
+          for (let st = 0; st < sh.lods.length; st++) {
+            const r = a.get(n, wk[(t >> 3) % wk.length], st, v);
+            ground(x - r.ax, x - r.ax + r.w, gy); a.draw(ctx, n, wk[(t >> 3) % wk.length], x, gy, st, v); x += r.w + 4;
+          }
+          return;
+        }
+        for (let i = 0; i < sh.n; i++) for (let st = 0; st < sh.lods.length; st++) {
+          const r = a.get(n, i, st, v);
+          if (x - r.ax + r.w > 90 + side * 335 + 320) return;
+          ground(x - r.ax, x - r.ax + r.w, gy); a.draw(ctx, n, i, x, gy, st, v); x += r.w + 2;
+        }
+      });
+    });
+  }
+}
+function loop() { if (walk) { t++; draw(); } requestAnimationFrame(loop); }
+const sync = () => { for (const x of document.querySelectorAll('#bar button')) x.classList.toggle('on', (x.dataset.q && x.dataset.q === q) || (x.dataset.hd && (x.dataset.hd === '1') === hdOn) || (x.dataset.z && +x.dataset.z === zoom) || (x.id === 'walk' && walk)); };
+$('bar').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.q) q = b.dataset.q; if (b.dataset.hd) { hdOn = b.dataset.hd === '1'; cur.setHD(hdOn, draw); } if (b.dataset.z) zoom = +b.dataset.z; if (b.id === 'walk') walk = !walk;
+  sync(); draw();
+});
+$('scope').onchange = () => { scope = $('scope').value; layout(); draw(); };
+layout(); sync(); draw(); loop();
+</script></body></html>

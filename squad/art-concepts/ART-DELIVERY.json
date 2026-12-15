@@ -1605,8 +1605,8 @@
         "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
-      "status": "HOLD",
-      "notes": "기본 소총 병력의 이동/대기 및 사격 식별, 밀집 표현은 UX 책임. A20의 4 walk+2 idle; 사격/muzzle는 별도 검토. #245 HOLD 후보: legacy.art.concepts.remaster.v13.allies.soldier.soldier.size.test.14x14.v01.png.d607cbbda7cb, legacy.art.concepts.remaster.v13.allies.soldier.soldier.density2x.test.v01.png.c6392d786418. 구 코드 추출/표현 비교 후보: squad/assets/pix/art.js, squad/assets/pix/atlas.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 A20 2x 외형 채택 확정. 프레임/anchor 후보는 검수표; 신규 worldSize 및 duration/clip 계약 미확정, asset row 보류.\n2026-12-14 AP2 대표 SD 1/10/100/1000 채택(사용자 확인), 일반병 청색·황금 날개별 제작 원본은 A20 manifest ap2Representative 참조. 개별 제작 원본만, 기존 A20 2x 외형/제품 후속 검증 이력 보존. HOLD/기존 assetKey/binding 유지, U02 규격·실물 검수 별도.\n2026-12-15 사용자 채택 공통 문장: squad/art-concepts/common-emblem/manifest.json (약식 별+날개, 초소형 별 축약). 디자인 참조만 갱신; 기존 상태/제품 적용 유지.\n2026-12-15 현행화: [리메이크 대표 디자인] AP2 일반병/장교/기계화보병/전차 및 4특수병 채택 이력은 ART-PIPELINE의 AP2 항목과 각 A20~A25/A01/A03 제작 manifest가 소유. 현재 전투 atlas의 기존 도트는 실사용 표현이며 새 대표 원화는 교체 승인 아님. 약식 문장 디자인 정본 참조."
+      "status": "READY",
+      "notes": "기본 소총 병력의 이동/대기 및 사격 식별, 밀집 표현은 UX 책임. A20의 4 walk+2 idle; 사격/muzzle는 별도 검토. #245 HOLD 후보: legacy.art.concepts.remaster.v13.allies.soldier.soldier.size.test.14x14.v01.png.d607cbbda7cb, legacy.art.concepts.remaster.v13.allies.soldier.soldier.density2x.test.v01.png.c6392d786418. 구 코드 추출/표현 비교 후보: squad/assets/pix/art.js, squad/assets/pix/atlas.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 A20 2x 외형 채택 확정. 프레임/anchor 후보는 검수표; 신규 worldSize 및 duration/clip 계약 미확정, asset row 보류.\n2026-12-14 AP2 대표 SD 1/10/100/1000 채택(사용자 확인), 일반병 청색·황금 날개별 제작 원본은 A20 manifest ap2Representative 참조. 개별 제작 원본만, 기존 A20 2x 외형/제품 후속 검증 이력 보존. HOLD/기존 assetKey/binding 유지, U02 규격·실물 검수 별도.\n2026-12-15 사용자 채택 공통 문장: squad/art-concepts/common-emblem/manifest.json (약식 별+날개, 초소형 별 축약). 디자인 참조만 갱신; 기존 상태/제품 적용 유지.\n2026-12-15 현행화: [리메이크 대표 디자인] AP2 일반병/장교/기계화보병/전차 및 4특수병 채택 이력은 ART-PIPELINE의 AP2 항목과 각 A20~A25/A01/A03 제작 manifest가 소유. 현재 전투 atlas의 기존 도트는 실사용 표현이며 새 대표 원화는 교체 승인 아님. 약식 문장 디자인 정본 참조.\n2026-12-15 BT-HD01~02: A20 2x 원본(28×28 6프레임)을 전투 HD 원본으로 납품 행·APPROVED_ASSET binding 연결(대표 어셋). 기술 계약: 프레임 rect = 2×기존 논리 칸 14×14, 접지 anchor (0.5, 1), walk f0~f3 100ms·idle f4~f5 500ms(기존 render.js 시간 그대로), worldSize 28×28 css-px = ART-TECH-SPEC 기준 기기(논리 195 = CSS 390) 표시 크기, 런타임은 기존 논리 칸 14×14(rect ÷ 2)를 그대로 쓴다. 런타임 = squad/tools/battle-hd.mjs → assets/pix/hd-sheets.js. 총구 불꽃 위치는 기존 접지 기준 좌표 유지(보정 별도). PR 머지 전까지 승인 아님."
     },
     {
       "demandId": "demand.battle.foe.grunt.default",
@@ -3346,6 +3346,175 @@
         ],
         "reviewedSourceRefs": []
       }
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.allies.soldier.soldier.density2x.test.v01.png.c6392d786418",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A20/manifest.json",
+        "recordId": "selected[scale=2]",
+        "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/v13/allies/soldier/soldier-density2x-test-v01.png",
+        "mime": "image/png",
+        "bytes": 6857,
+        "sha256": "f8a127ce3f7999b93bbae7da9480e0130d6aaa0bd56fb8b62cd5af49fd29624a",
+        "gitBlobSha": "c6392d786418b6429561356775da8c98b3881074",
+        "width": 84,
+        "height": 56
+      },
+      "semantic": {
+        "subjectId": "soldier",
+        "variant": "default",
+        "facing": "back",
+        "tier": "1"
+      },
+      "render": {
+        "fit": "native",
+        "anchor": [
+          0.5,
+          1
+        ],
+        "worldSize": {
+          "width": 28,
+          "height": 28,
+          "unit": "css-px"
+        },
+        "layer": "battle-unit",
+        "alpha": "transparent",
+        "filter": "nearest"
+      },
+      "animation": {
+        "frames": [
+          {
+            "id": "f0",
+            "rect": [
+              0,
+              0,
+              28,
+              28
+            ],
+            "anchor": [
+              0.5,
+              1
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "f1",
+            "rect": [
+              28,
+              0,
+              28,
+              28
+            ],
+            "anchor": [
+              0.5,
+              1
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "f2",
+            "rect": [
+              56,
+              0,
+              28,
+              28
+            ],
+            "anchor": [
+              0.5,
+              1
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "f3",
+            "rect": [
+              0,
+              28,
+              28,
+              28
+            ],
+            "anchor": [
+              0.5,
+              1
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "f4",
+            "rect": [
+              28,
+              28,
+              28,
+              28
+            ],
+            "anchor": [
+              0.5,
+              1
+            ],
+            "durationMs": 500
+          },
+          {
+            "id": "f5",
+            "rect": [
+              56,
+              28,
+              28,
+              28
+            ],
+            "anchor": [
+              0.5,
+              1
+            ],
+            "durationMs": 500
+          }
+        ],
+        "clips": [
+          {
+            "id": "walk",
+            "sequence": [
+              "f0",
+              "f1",
+              "f2",
+              "f3"
+            ],
+            "loop": true
+          },
+          {
+            "id": "idle",
+            "sequence": [
+              "f4",
+              "f5"
+            ],
+            "loop": true
+          }
+        ]
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/blob/5d9a47625195aa4a0ab877f88ffd6b90dd50c557/squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05",
+          "squad/tools/battle-hd.mjs (BT-HD02 검수: 6프레임 28×28 = 2×기존 14×14, 알파 0/255, 접지 줄 27 → anchor (0.5, 1))"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/remaster/batches/A20/manifest.json",
+            "recordId": "selected[scale=2]",
+            "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
+          },
+          {
+            "path": "squad/art-concepts/remaster/v13/allies/soldier/soldier-density2x-test-v01.png",
+            "recordId": "exact file; tool intake (frames, alpha, rect, anchor)",
+            "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D01 A20 2x 외형 채택) + 2026-12-15 BT-HD 제품 적용 지시; 제품 binding은 이 PR 머지로 사용자 승인"
+      }
     }
   ],
   "bindings": [
@@ -3518,8 +3687,10 @@
     {
       "demandId": "demand.battle.ally.soldier.default",
       "assetKey": "battle.ally.soldier.default",
-      "status": "HOLD",
-      "visibilityRef": null
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "legacy.art.concepts.remaster.v13.allies.soldier.soldier.density2x.test.v01.png.c6392d786418",
+      "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D01) + 2026-12-15 BT-HD 제품 적용 지시(BT-HD01~02 대표 어셋); PR 머지 = 사용자 승인"
     },
     {
       "demandId": "demand.battle.foe.grunt.default",
