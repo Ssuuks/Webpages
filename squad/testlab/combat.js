@@ -3,16 +3,15 @@ import {C1_LEVELS,localOf} from '../assets/c1.js';
 import {biomeOf} from '../assets/roster.js';
 import {bossBand} from '../assets/chronicle.js';
 import {createRenderer} from '../assets/render.js';
-import {createProductBattleContent} from '../assets/battle/product.js';
 import {campaignBotInput,syncCampaignView} from '../assets/battle/campaign-view.js';
-import {FOES,HERO_LIST,SUPPORT_LIST,SPECIAL_LIST,WEAPONS,AMMO_LIST,normalizeConfig,launchLab} from './encounter.js';
+import {FOES,HERO_LIST,SUPPORT_LIST,SPECIAL_LIST,WEAPONS,AMMO_LIST,normalizeConfig,launchLab,labContent} from './encounter.js';
 const $=id=>document.getElementById(id);
 const fields=['level','scenario','troops','fire','weapon','ammo','hero','support','heroLevel','special','specialLevel','foe','foeCount','speed','auto','hitbox','charged'];
-const options=(id,list,empty)=>{const el=$(id);if(empty)el.add(new Option(empty,''));for(const x of list)el.add(new Option(x.label,x.id));};
+const options=(id,list,empty)=>{const el=$(id);if(empty)el.add(new Option(empty,''));for(const x of list){const opt=new Option(x.label+(x.available===false?' · '+x.reason:''),x.id);opt.disabled=x.available===false;el.add(opt);}};
 options('level',Array.from({length:C1_LEVELS},(_,i)=>({id:String(i+1),label:'L'+(i+1)+' · '+biomeOf(i+1).name+' '+localOf(i+1)})));
 options('weapon',WEAPONS);options('ammo',AMMO_LIST,'없음');options('hero',HERO_LIST,'없음');options('support',SUPPORT_LIST,'없음');options('special',SPECIAL_LIST,'없음');options('foe',FOES);
 const query=new URLSearchParams(location.search);
-for(const id of fields){const el=$(id);if(!query.has(id))continue;if(el.type==='checkbox')el.checked=query.get(id)==='1';else if(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===query.get(id)))el.value=query.get(id);}
+for(const id of fields){const el=$(id);if(!query.has(id))continue;if(el.type==='checkbox')el.checked=query.get(id)==='1';else if(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===query.get(id)&&!o.disabled))el.value=query.get(id);}
 const read=()=>Object.fromEntries(fields.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));
 function writeQuery(){const url=new URL(location.href);url.search='';for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));history.replaceState(null,'',url);return url.href;}
 function showError(e){$('status').textContent='오류: '+(e?.message||String(e));$('status').classList.add('error');console.error(e);}
@@ -49,7 +48,7 @@ cv.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;con
 for(const name of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(name,e=>{if(drag?.id===e.pointerId)drag=null;});
 window.addEventListener('keydown',e=>{if(e.target.matches?.('input,select,button,textarea'))return;if(['ArrowLeft','ArrowRight','a','d',' '].includes(e.key)){e.preventDefault();if(e.key===' ')skill=true;else keys.add(e.key);}});
 window.addEventListener('keyup',e=>{if(keys.delete(e.key)&&run)target=run.screen.squad.x;});window.addEventListener('blur',()=>keys.clear());
-try{renderer=createRenderer(cv);renderer.setBossBand(bossBand);resize();new ResizeObserver(resize).observe($('frame'));content=await createProductBattleContent();await renderer.ready;
+try{renderer=createRenderer(cv);renderer.setBossBand(bossBand);resize();new ResizeObserver(resize).observe($('frame'));content=labContent;await renderer.ready;
   $('run').disabled=false;$('status').textContent='준비 완료 · 실행을 누르세요';last=performance.now();requestAnimationFrame(frame);
   if(query.has('level'))start();
 }catch(e){showError(e);}

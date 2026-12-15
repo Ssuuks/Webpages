@@ -1,23 +1,30 @@
 // Test-only launch adapter. Production stage generation, BR session and projection are unchanged.
 import {prepareLevel,BOSS_GAP,ROAD} from '../assets/core.js';
 import {C1_LEVELS} from '../assets/c1.js';
-import {biomeOf,HEROES,PETS,UNITS,GUNS} from '../assets/roster.js';
-import {battle as foeCatalog} from '../assets/catalog/battle-foes.js';
-import {battle as allyCatalog} from '../assets/catalog/battle-allies.js';
+import {biomeOf,HEROES,PETS,UNITS,GUNS,AMMO} from '../assets/roster.js';
+import {createProductBattleContent,productBindings} from '../assets/battle/product.js';
 import {createCampaignSession} from '../assets/battle/campaign-session.js';
 import {newCampaignDisplay,syncCampaignView} from '../assets/battle/campaign-view.js';
-const of=(list,ns)=>list.filter(d=>d.namespace===ns);
+// One assembled product catalog, no parallel content registration.
+export const labContent=await createProductBattleContent();
 const tail=d=>d.id.slice(d.id.indexOf(':')+1);
-const byId=(list,ns,roster)=>of(list,ns).filter(d=>Object.hasOwn(roster,tail(d))).map(d=>({id:tail(d),label:roster[tail(d)].name||d.data.label||tail(d)}));
-export const FOES=of(foeCatalog,'bfoe').map(d=>({id:tail(d),label:d.data.label||tail(d),hp:d.data.hp,speed:d.data.speed}));
-export const HERO_LIST=byId(allyCatalog,'bhero',HEROES);
-export const SUPPORT_LIST=byId(allyCatalog,'bsupport',PETS);
-export const SPECIAL_LIST=byId(allyCatalog,'bspecial',UNITS);
-export const WEAPONS=Object.entries(GUNS).map(([id,v])=>({id,label:v.name||id}));
-export const AMMO_LIST=['pierce','burst','rapid','frost','shock','acid','execute'].map(id=>({id,label:id}));
+const catalogOptions=(ns,roster)=>labContent.battle.list(ns).map(d=>{
+  const id=tail(d),available=Object.hasOwn(roster,id);
+  return {id,label:roster[id]?.name||d.data.label||id,available,
+    ...(available?{}:{reason:'제품 로스터/표현 연결 대기'})};
+});
+const bindingOptions=(prefix,roster)=>Object.keys(productBindings)
+  .filter(key=>key.startsWith(prefix+':'))
+  .map(key=>{const id=key.slice(prefix.length+1);return {id,label:roster[id]?.name||id,available:true};});
+export const FOES=labContent.battle.list('bfoe').map(d=>({id:tail(d),label:d.data.label||tail(d),hp:d.data.hp,speed:d.data.speed,available:true}));
+export const HERO_LIST=catalogOptions('bhero',HEROES);
+export const SUPPORT_LIST=catalogOptions('bsupport',PETS);
+export const SPECIAL_LIST=catalogOptions('bspecial',UNITS);
+export const WEAPONS=bindingOptions('weapon',GUNS);
+export const AMMO_LIST=bindingOptions('ammo',AMMO);
 export const SCENARIOS=['stage','boss','foe','gate','crate','empty'];
 const integer=(v,min,max,fallback)=>Number.isFinite(Number(v))&&v!==null&&v!==''?Math.max(min,Math.min(max,Math.floor(Number(v)))):fallback;
-const valid=(list,v,fallback='')=>list.some(x=>x.id===v)?v:fallback;
+const valid=(list,v,fallback='')=>list.some(x=>x.id===v&&x.available!==false)?v:fallback;
 export function normalizeConfig(raw={}){
   return {level:integer(raw.level,1,C1_LEVELS,1),scenario:SCENARIOS.includes(raw.scenario)?raw.scenario:'stage',
     troops:integer(raw.troops,1,9999,30),fire:integer(raw.fire,0,100,0),
