@@ -2,6 +2,7 @@
 import base64
 import os
 import shutil
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 # Sample the worst contrasting background pixel behind each text range with glyphs and shadows hidden.
@@ -70,6 +71,10 @@ with sync_playwright() as pw:
         blank = base64.b64encode(page.screenshot()).decode()
         style.evaluate("e => e.remove()")
         values = page.evaluate(CONTRAST, blank)
+        if os.getenv('VD07_REVIEW_DIR'):
+            out = Path(os.environ['VD07_REVIEW_DIR'])
+            out.mkdir(parents=True, exist_ok=True)
+            page.screenshot(path=str(out / f'{w}x{h}-safe{top}.png'))
         print(w, top, values)
         assert len(values) >= 7 and all(float(ratio) >= 4.5 for _, ratio in values)
     page.locator(".camp-pin").first.tap()

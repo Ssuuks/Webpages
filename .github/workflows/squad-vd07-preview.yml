@@ -1,0 +1,46 @@
+name: squad-vd07-preview
+on:
+  pull_request:
+    paths:
+      - 'squad/assets/firstcamp.*'
+      - 'squad/assets/town/vd07.webp'
+      - 'squad/tests/ar-vd06/mobile.py'
+      - '.github/workflows/squad-vd07-preview.yml'
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium --with-deps
+      - name: Verify actual first settlement
+        env:
+          VD07_REVIEW_DIR: ${{ runner.temp }}/vd07-review
+        run: |
+          set -euo pipefail
+          python -m http.server 8060 --bind 127.0.0.1 > "$RUNNER_TEMP/vd07-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8060/squad/ >/dev/null; then break; fi
+            sleep 1
+          done
+          python squad/tests/ar-vd06/mobile.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vd07-mobile-review
+          path: ${{ runner.temp }}/vd07-review/*.png
+          if-no-files-found: warn
+          retention-days: 7
