@@ -48,6 +48,17 @@ with sync_playwright() as pw:
         expect(p.locator('#storyVN[data-cast="1"]')).to_be_visible()
         p.wait_for_function("document.querySelector('.vn-center')?.naturalWidth>0")
         p.screenshot(path=str(out/f'vn-solo-{w}x{h}.png'))
+        p.locator('[data-vn=exit]').tap()
+        for surface,selector in [('camp','#storyVN'),('bond','#storyVN'),('past','#scrPast'),('roll','#scrRoll'),('band','#scrStory'),('ending','#scrEnding'),('retry','#scrStory')]:
+            p.locator('#reviewSurface').select_option(surface)
+            p.locator('#reviewStart').tap()
+            expect(p.locator(selector)).to_be_visible()
+            p.screenshot(path=str(out/f'vn-{surface}-{w}x{h}.png'))
+            if surface in ('camp','bond'):p.locator('[data-vn=exit]').tap()
+            elif surface in ('past','roll'):p.locator(selector+' .back').tap()
+            elif surface=='ending':p.locator('#endMenu').tap()
+            else:p.locator('#storyNext').tap()
+            expect(p.locator('#reviewTools')).to_be_visible()
         assert not errors,errors
         assert not remote,remote
         ctx.close()
