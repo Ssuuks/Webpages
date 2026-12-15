@@ -20,9 +20,9 @@ export function mountDialogueReview(root,assets,names){
   }
   const read=()=>({occurrenceId:'review-'+session,sessionId:'memory',cursor,length:frames().length,title:'검수용 대화',recordedChoice:cursor===4?recordedChoice:null,frame:frames()[cursor]});
   function send(c){if(c.cursor!==cursor)return {ok:false};if(c.type==='skip-scene'){cursor=4;recordedChoice=null;}else if(c.type==='choose-scene'){recordedChoice=c.option;cursor++;}else if(c.type==='advance-scene'){if(cursor===4&&!recordedChoice)return {ok:false};cursor++;}else if(c.type==='complete-scene'){showTools();}else return {ok:false};return {ok:true};}
-  function showTools(){player?.destroy();player=null;root.hidden=true;tools.open=true;}
+  function showTools(){player?.destroy();player=null;root.hidden=true;tools.hidden=false;tools.open=true;}
   function reset(){player?.destroy();session++;cursor=0;recordedChoice=null;mode=M.value;left=L.value;right=R.value===left?Object.keys(names).find(id=>id!==left):R.value;R.value=right;background=B.value;
-    root.hidden=false;player=mountVN(root,{read,send,resolve:key=>assets[key],name:id=>names[id]||'',onExit:showTools,exitLabel:'메뉴'});tools.open=false;}
+    root.hidden=false;player=mountVN(root,{read,send,resolve:key=>assets[key],name:id=>names[id]||'',onExit:showTools,exitLabel:'메뉴'});tools.open=false;tools.hidden=true;}
   document.querySelector('#reviewStart').onclick=reset;
   document.querySelector('#reviewSwitch').onclick=()=>{M.value=M.value==='duo'?'solo':'duo';reset();};
   reset();

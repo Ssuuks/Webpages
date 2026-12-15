@@ -72,7 +72,7 @@ export function createMatesView(ctx) {
     const d = D(), m = mateOf(d, id);
     if (!m || !MATES[id]) return false;
     const stats = el('p', 'muted', `대장 Lv${Math.max(1,heroLvOf(d,id))} · ${m.star}성 · ${MATES[id].kind}`);
-    box.replaceChildren(stats, roleBoxes(id, m));
+    box.replaceChildren(el('h3','join-detail-title','동료 능력 상세'), stats, roleBoxes(id, m));
     return true;
   }
   function addRoleDetails(box, id, mate, open) {

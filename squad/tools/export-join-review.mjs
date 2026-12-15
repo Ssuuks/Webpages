@@ -21,6 +21,9 @@ if(!css||!section)throw Error('Missing product review markup');
 for(const match of css.matchAll(/url\("(\.\/assets\/join-ui\/[^"]+)"\)/g)){
   css=css.replaceAll(match[1],await uri(match[1]));
 }
+let skin=await read('assets/vn-surfaces.css');
+for(const match of skin.matchAll(/url\("(\.\/[^\"]+)"\)/g))skin=skin.replaceAll(match[1],await uri('./assets/'+match[1].slice(2)));
+css+='\n'+skin;
 const source=(await read('assets/join-art.js')).replace(/^export /gm,'').replace(
   "const JOIN_BACKDROP = '"+JOIN_BACKDROP+"';",
   'const JOIN_BACKDROP = '+JSON.stringify(await uri(JOIN_BACKDROP))+';');

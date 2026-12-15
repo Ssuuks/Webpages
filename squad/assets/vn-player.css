@@ -53,3 +53,11 @@
 #storyVN:not([hidden]){height:100%;min-height:0;width:min(100%,36rem)}
 @media(max-height:620px){.vn-panel{--vn-line-height:1.28rem;margin-bottom:max(2.2dvh,env(safe-area-inset-bottom),.4rem);padding-top:1.1rem}.vn-who{top:-1.2rem;min-height:1.9rem}.vn[data-cast="1"] .vn-actor{top:12%;width:121%}.vn[data-cast="2"] .vn-actor{top:19%}}
 @media(orientation:landscape) and (max-height:560px){#storyVN:not([hidden]){width:100%}.vn-panel{width:min(70%,42rem);justify-self:center;--vn-line-height:1.15rem;margin-bottom:.4rem;padding-top:.8rem}.vn[data-cast="1"] .vn-actor{width:min(55%,27rem);top:8%}.vn[data-cast="2"] .vn-actor{width:min(48%,25rem);top:13%}.vn-left{left:29%}.vn-right{left:71%}}
+
+/* Choices and the log use the same independent decoration as the story archive. */
+.vn-options:not(:empty){background:url("./vn-ui/dialogue-frame.svg") center / 100% 100% no-repeat;border:0;padding:.6rem .75rem}
+.vn-options button{border:0;border-radius:0;background:url("./vn-ui/record-card.svg") center / 100% 100% no-repeat;padding:.6rem 1.1rem;line-height:1.4}
+.vn-log{background:radial-gradient(ellipse at 50% 0%,#263852,#0b1429 70%);padding-inline:clamp(.75rem,4vw,1.35rem)}
+.vn-log header>strong{display:flex;align-items:center;gap:.55rem;font-family:Georgia,"Noto Serif KR",serif;font-size:1.25rem;color:#ffe0a4}
+.vn-log header>strong:before{content:"";width:2.5rem;height:2.5rem;background:url("./vn-ui/archive-seal.svg") center / contain no-repeat}
+.vn-log-list p{margin:.4rem 0;padding:.7rem 1rem;background:url("./vn-ui/record-card.svg") center / 100% 100% no-repeat;border:0}

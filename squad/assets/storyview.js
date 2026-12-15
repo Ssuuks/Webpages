@@ -27,11 +27,11 @@ const VN_ART = {
 // Ordinary C1 story beats share the VN screen; tapes, rewards and C2 retain
 // their dedicated legacy views. The chapter selection is presentation only.
 function defaultVisual(sc, lines, i) {
-  const line = lines[i], who = line.who, background = SCENE_ART[sc.id];
+  const line = lines[i], who = line.who, background = sc.id==='camp-excerpt'?'campfire':SCENE_ART[sc.id];
   const pilot = VN_PILOTS[sc.id];
   if (pilot) {
     const portrait = pilot.portraits.includes(who);
-    return { background:portrait || who === 'cmd' || who === 'sfx' ? undefined : pilot.background,
+    return { background:who === 'cmd' || who === 'sfx' ? undefined : pilot.background,
       actors:portrait ? [{who,slot:'center',art:who}] : [] };
   }
   if (sc.id === 'ending1' && i === 0 && background) return {cg:background};
@@ -464,6 +464,7 @@ export function createStoryView(ctx) {
       if (sc.grp !== last) { last = sc.grp; const h = document.createElement('h3'); h.textContent = sc.grp; box.appendChild(h); }
       const b = document.createElement('button');
       b.className = 'btn past-row';
+      b.type = 'button'; b.dataset.unread = String(!isSeen(d, sc.id));
       const noisy = sc.kind === 'tape' && tapeNoisy(d, sc.tape);
       b.textContent = `${sc.title}${noisy ? ' — 잡음뿐이에요' : ''}${isSeen(d, sc.id) ? '' : ' · 새 이야기'}`;
       b.addEventListener('click', () => { ctx.sfx.click(); play([sc], () => {}, { replay: true }); });

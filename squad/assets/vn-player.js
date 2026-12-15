@@ -116,8 +116,8 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = 'ë
     const key=JSON.stringify([a?.occurrenceId,a?.cursor,shown]);
     if(key!==dialogueKey){dialogueKey=key;dialogue.textContent=shown;dialogue.scrollTop=0;}
     const scope=JSON.stringify([a?.occurrenceId,a?.sessionId]);
-    if(scope!==logScope){logScope=scope;seen.clear();log.hidden=true;logButton.setAttribute('aria-expanded','false');}
-    if(frame&&!seen.has(a.cursor))seen.set(a.cursor,{name:speakerName,text:shown});
+    if(scope!==logScope){stopAuto();logScope=scope;seen.clear();log.hidden=true;logButton.setAttribute('aria-expanded','false');}
+    if(frame&&!seen.has(key))seen.set(key,{name:speakerName,text:shown});
     logButton.disabled=!seen.size||pending;
     const choices=frame?.options??[], answered=a?.recordedChoice;
     options.replaceChildren();
