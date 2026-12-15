@@ -722,8 +722,8 @@ export function createAtlas(opt = {}) {
       }
       if (sh.frames[i].dither) C = ditherOut(C);
       const A = alignHD(C, ax, ay, s);
-      const Hr = outline(A.R, out), Lr = outline(downscale(A.R, 1 / s, detail), out);
-      const lo = put(Lr, pk), hi = put(Hr, pk);
+      const Hr = outline(A.R, out), Lr = s === 1 ? Hr : outline(downscale(A.R, 1 / s, detail), out);
+      const lo = put(Lr, pk), hi = s === 1 ? lo : put(Hr, pk);   // s=1(1배 원본): HD 칸과 저화질 칸이 같다 — 한 번만 굽는다
       lo.ax = A.ax / s + 1; lo.ay = A.ay / s + 1;
       lo.hd = { img: hi.img, sx: hi.sx, sy: hi.sy, w: hi.w, h: hi.h, ax: A.ax + 1, ay: A.ay + 1, s };
       const lw = k >= 1 ? bw : Math.max(1, Math.round(bw * k)), lh = k >= 1 ? bh : Math.max(1, Math.round(bh * k));
@@ -731,7 +731,7 @@ export function createAtlas(opt = {}) {
       per.push(lo);
       if (white) {
         if (!white[i]) white[i] = [];
-        const wl = put(silhouette(Lr), pk), wh = put(silhouette(Hr), pk);
+        const wl = put(silhouette(Lr), pk), wh = s === 1 ? wl : put(silhouette(Hr), pk);
         wl.ax = lo.ax; wl.ay = lo.ay; wl.mx = lo.mx; wl.my = lo.my;
         wl.hd = { ...lo.hd, img: wh.img, sx: wh.sx, sy: wh.sy };
         white[i].push(wl);

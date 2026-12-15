@@ -903,6 +903,7 @@ export function biomeSheets(bid) {
   if (Object.hasOwn(BOSS_LOOKS, bid)) return [bid];
   const out = Object.values(SKIN[bid] || {});
   for (const p of (BIOME[bid] && BIOME[bid].props) || []) out.push(p);
+  for (const p of (BIOME[bid] && BIOME[bid].btProps) || []) out.push(p);
   return out.filter((n, i) => SHEETS[n] && out.indexOf(n) === i);
 }
 export { FOE_BURST };
@@ -922,14 +923,14 @@ for (const kind of ['shield', 'ice', 'healer', 'officer', 'cannon', 'bomb', 'car
 for (const [key, w, h] of [['wall', 18, 12], ['door', 18, 13], ['shutter', 18, 13], ['cage', 14, 15], ['crate', 13, 11], ['reward_crate', 13, 11]]) SHEETS['bt_field_' + key] = btBlank(w, h);
 // 방어 시설 1단계(논리 32×32)
 for (const id of ['barricade', 'tower', 'lamp', 'bell', 'magazine', 'infirmary', 'mg_tower', 'mortar']) SHEETS['bt_fac_' + id] = btBlank(30, 30);
-// 지역 길가 소품(P02~P06): 앞 세 칸을 AP-BT 소품으로
+// 지역 길가 소품(P02~P06): 앞 세 칸 자리에 AP-BT 소품 — HD 원본이 구워졌을 때만 바꿔 그리고, 아니면 예전 소품(render.js scenery)
 for (const region of ['snow', 'city', 'forest', 'lava', 'park']) {
-  for (let i = 0; i < 3; i++) {
+  BIOME[region].btProps = [0, 1, 2].map((i) => {
     const name = 'bt_env_' + region + '_' + i;
-    SHEETS[name] = i === 0 ? btBlank(38, 12) : btBlank(22, 24);
+    SHEETS[name] = { ...(i === 0 ? btBlank(38, 12) : btBlank(22, 24)), lod: [1, 0.75, 0.5] };
     WORLD_H[name] = i === 0 ? 0.65 : i === 1 ? 2.1 : 1.35;
-  }
-  BIOME[region].props = [0, 1, 2].map((i) => 'bt_env_' + region + '_' + i).concat(BIOME[region].props.slice(3));
+    return name;
+  });
 }
 
 const DESERT_SHEETS = biomeSheets('desert');

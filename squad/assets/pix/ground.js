@@ -324,7 +324,7 @@ export function createGround() {
       }
     }
     // 대관람차(놀이공원): 먼 언덕과 같은 빠르기로 밀린다 — 테·살 8개·다리 둘(언덕색), 테의 전구 12개(연석 두 색)
-    if (style === 'fair') {
+    if (style === 'fair' && !p.btRidge) {   // AP-BT 원경에는 관람차가 그려져 있다 — 예전 관람차를 겹치지 않는다
       const R = 14, cy = hz - 19;
       const span = BW + 4 * R;
       const cxw = ((((BW * 0.24 - off) % span) + span) % span) - 2 * R;
@@ -445,10 +445,11 @@ export function createGround() {
         const { indices, colors, w: tw, h: th } = p.btRoad;
         const ty = ((Math.floor((wz * th) / (2 * ROAD)) % th) + th) % th;
         const fog = Math.max(0, Math.min(4, Math.round(fogK * 4)));
-        for (let x = Math.max(0, R(xRL)); x < Math.min(BW, R(xRR)); x++) {
-          const wx = vx + (x + 0.5 - cx) / s;
-          const tx = Math.max(0, Math.min(tw - 1, Math.floor(((wx + ROAD) * tw) / (2 * ROAD))));
-          u32[row + x] = colors[indices[ty * tw + tx] * 5 + fog];
+        const x0 = Math.max(0, R(xRL)), x1 = Math.min(BW, R(xRR)), k = tw / (2 * ROAD * s), base = ty * tw;
+        let fx = (vx + (x0 + 0.5 - cx) / s + ROAD) * (tw / (2 * ROAD));   // 줄마다 한 번 — 칸 좌표는 x에 대해 1차라 더해 가기만 한다
+        for (let x = x0; x < x1; x++, fx += k) {
+          const tx = fx < 0 ? 0 : fx >= tw ? tw - 1 : fx | 0;
+          u32[row + x] = colors[indices[base + tx] * 5 + fog];
         }
       }
       // 지역 후보의 어두운 입자만 월드 격자에 찍는다. 기존 도로색·연석·점선·안개 유지.

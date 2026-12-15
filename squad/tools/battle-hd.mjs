@@ -201,6 +201,18 @@ export async function build() {
   const rows = new Map(delivery.assets.map((a) => [a.assetId, a]));
   const entries = [], errors = [], copies = [], planes = {};
   const out = (path, buf) => { copies.push({ to: path, buf, sha256: sha256(buf) }); return sha256(buf); };
+  /* 가공한 그림: 같은 픽셀의 파일이 이미 있으면 그 bytes를 쓴다(zlib 판마다 압축 bytes가 달라도 --check가 어긋나지 않게) */
+  const outImg = (path, img) => {
+    const at = join(ROOT, path);
+    if (existsSync(at)) {
+      const old = readFileSync(at);
+      try {
+        const o = decodePNG(old);
+        if (o.w === img.w && o.h === img.h && Buffer.from(o.data).equals(Buffer.from(img.data))) return out(path, old);
+      } catch { /* 깨진 파일 — 새로 쓴다 */ }
+    }
+    return out(path, encodePNG(img));
+  };
   for (const a of assets) {
     if (a.use.kind !== 'asset') continue;
     const row = rows.get(a.use.renditionId);
@@ -210,7 +222,7 @@ export async function build() {
       if (row.file.mime !== 'image/png') { errors.push(`${a.id}: PNG만 받는다(${row.file.mime})`); continue; }
       const img = derivePlane(decodePNG(readFileSync(join(ROOT, row.file.path))), ENV_SIZE[env[2]]);
       const file = `${ENV_DIR}/${a.id}.png`;
-      (planes[env[1]] || (planes[env[1]] = {}))[env[2]] = { src: './' + file.slice('squad/'.length), w: img.w, h: img.h, sha256: out(file, encodePNG(img)), asset: a.use.renditionId };
+      (planes[env[1]] || (planes[env[1]] = {}))[env[2]] = { src: './' + file.slice('squad/'.length), w: img.w, h: img.h, sha256: outImg(file, img), asset: a.use.renditionId };
       continue;
     }
     if (a.kind !== 'sprite' && a.kind !== 'background') continue;   // 길가 소품(bt_env_*)은 배경 납품이지만 아틀라스 시트다
@@ -228,7 +240,7 @@ export async function build() {
       // 원본 그림만 납품(BT-ART 묶음): 자동 가공해 계약 칸으로
       const d = deriveSheet(decodePNG(buf), geo);
       if (d.error) { errors.push(`${sheet}: ${d.error}`); continue; }
-      e = { s: d.s, frames: d.frames, w: d.img.w, h: d.img.h, sha256: out(file, encodePNG(d.img)) };
+      e = { s: d.s, frames: d.frames, w: d.img.w, h: d.img.h, sha256: outImg(file, d.img) };
     }
     entries.push({ sheet, key: a.id, src: './' + file.slice('squad/'.length), ...e,
       region: BIOME_GROUP.get(sheet) || a.use.semantic.regionId || '', demand: a.demand.demandId, asset: a.use.renditionId });
