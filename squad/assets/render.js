@@ -599,6 +599,7 @@ const edgeAt = (g, z, t) => g.R * ppmAt(g, Math.min(0, z + TIER[t].h / (4 * g.vb
    가운데보다 뒤(가까운 쪽) 줄은 원근으로 화면에서 넓어지는데, 키 큰 그림(중장갑·전차)은 머리가 가운데 깊이까지 솟는다 — 그 줄의 옆 끝은 그림 키 1/4 높이의
    깊이에서 잰 몸 끝(R·그 깊이의 배율)에 맞춘다: 옆 한가운데서 무는 좀비가 그림 머리에 너무 깊이 파묻히지 않고(5px 안), 뒤 모서리도 비지 않게(tests/art.mjs) */
 export function formPositions(arr, g, out = []) {
+  if (arr.crowd) return crowdPositions(arr, g, out);
   const rows = arr.rows, m = rows.length, xs = FORM_XS, ys = rowYs(rows, g.S);
   let n = 0;
   for (let r = 0; r < m; r++) {
@@ -620,7 +621,7 @@ export function formPositions(arr, g, out = []) {
     }
     for (let j = 0; j < row.length; j++) {
       const o = out[n] || (out[n] = { t: 0, x: 0, z: 0, r: 0, j: 0 });
-      o.t = row[j]; o.x = xs[j] * (xs[j] < 0 ? kL : kR); o.z = z; o.r = r; o.j = j;
+      o.t = row[j]; o.x = xs[j] * (xs[j] < 0 ? kL : kR); o.z = z; o.r = r; o.j = j; o.scale = 1;
       if (j > 0 && j < row.length - 1 && row[j] < 2) {
         const gap = Math.min(xs[j] - xs[j-1], xs[j+1] - xs[j]);
         o.x += (r % 2 ? 1 : -1) * Math.min(0.12, Math.max(0, gap) / g.ppm * 0.12);
@@ -631,6 +632,55 @@ export function formPositions(arr, g, out = []) {
   }
   out.length = n;
   return out;
+}
+/* Runner crowd presentation: growth first fills visible slots; once full,
+   upgrade some slots without vacating the rest. The original weighted composition
+   remains the source for bullet appearance. Neither plan changes battleRadius or n.
+   Counts depend on n and R, not camera/quality. 43 is the standard-R hard cap. */
+export function crowdArrange(n, g) {
+  n = Math.max(0, Math.floor(n));
+  const cap = Math.min(43, Math.max(12, 12 + Math.floor(g.R * 13)));
+  const count = Math.min(n, cap, 12 + Math.ceil(Math.max(0, n - 12) * 0.45));
+  const c = [count, 0, 0, 0];
+  if (count === cap) {
+    let extra = n - count;
+    for (const [t, cost, fraction] of [[3,999,.07],[2,99,.17],[1,9,.32]]) {
+      c[t] = Math.min(Math.floor(count * fraction), Math.floor(extra / cost));
+      c[0] -= c[t]; extra -= c[t] * cost;
+    }
+  }
+  const m = Math.min(count, Math.max(3, Math.min(6, Math.round(Math.sqrt(count * .55)))));
+  const ts = seqOf(c), rows = [], sizes = [];
+  for (let r=0,i=0;r<m;r++) {
+    const size = Math.floor(count / m) + (r < count % m ? 1 : 0);
+    sizes.push(size); rows.push(rowOrder(ts.slice(i,i+size),r)); i += size;
+  }
+  const widest = Math.max(1,...rows.map(row=>row.reduce((a,t)=>a+TIER[t].w,0)));
+  // Keep heads readable while letting bodies overlap; do not enlarge the hit envelope.
+  const scale = clamp(Math.min(1, g.W / (widest * .78), g.S / (Math.max(1,m-1) * TIER[0].h * .50)), .48, 1);
+  const ck = c.join(',');
+  return { crowd:true, comp:ck, count, cap, scale, rows, sizes, key:'crowd:'+ck+'|'+sizes.join('.'), cost:0 };
+}
+function crowdPositions(arr,g,out) {
+  const m=arr.rows.length, xs=FORM_XS, scale=arr.scale;
+  let n=0;
+  for(let r=0;r<m;r++){
+    const row=arr.rows[r];
+    const y=m>1 ? g.S*r/(m-1)-g.D*g.vf : 0;
+    const z=m<=1?0:r===0?g.D:r===m-1?-g.D:y<=0?-y/g.vf:-y/g.vb;
+    const pr=g.D>0?1/(1/g.ppm+(z/-g.D)*(1/g.pb-1/g.ppm)):g.ppm;
+    rowXs(row,2*g.R*pr/scale,xs);
+    for(let j=0;j<row.length;j++){
+      const p=out[n]||(out[n]={t:0,x:0,z:0,r:0,j:0,scale:1});
+      p.t=row[j];p.x=xs[j]*scale/pr;p.z=z;p.r=r;p.j=j;p.scale=scale;
+      if(j>0&&j<row.length-1){
+        const gap=Math.max(0,Math.min(xs[j]-xs[j-1],xs[j+1]-xs[j]));
+        p.x+=(r%2?1:-1)*Math.min(.07,gap*scale/pr*.12);
+      }
+      n++;
+    }
+  }
+  out.length=n;return out;
 }
 /* 한 번에: 병력 n, 분대 반지름 R, 배율 → { comp, arr, g, units: [{ t, x, z, r, j }] } (테스트·처음 그릴 때) */
 export function formationPlan(n, R, ppm, vf, vb, pb) {
@@ -3352,9 +3402,13 @@ export function createRenderer(cvs, opt = {}) {
       const g = formGeom(R, ppm, vf, vb, pb);
       formPlans++;
       const comp = n <= 0 ? EMPTY_COMP : fComp ? nextComp(fComp, fN, n, g) : composeSquad(n, g);
-      const same = fComp && fArr && comp.join(',') === fArr.comp;
-      const arr = formArrange(comp, g, same ? fArr : null);
-      if (!fArr || arr.key !== fArr.key) remap(arr, g, !fComp || !units.length, n > fN ? 1 : n < fN ? -1 : 0);
+      const same = fComp && fArr && !fArr.crowd && comp.join(',') === fArr.comp;
+      const arr = s.mode !== 'raid' && n > 12 ? crowdArrange(n,g) : formArrange(comp,g,same?fArr:null);
+      if (!fArr || arr.key !== fArr.key) {
+        const first=!fComp||!units.length, dir=n>fN?1:n<fN?-1:0;
+        if(arr.crowd||fArr?.crowd) remapCrowd(arr,g,first,dir);
+        else remap(arr,g,first,dir);
+      }
       fArr = arr; fComp = comp; fN = n; fGeo = g;
     }
     const g = fGeo, arr = fArr;
@@ -3370,6 +3424,7 @@ export function createRenderer(cvs, opt = {}) {
       if (!p) continue;
       u.x += (p.x - u.x) * k;
       u.z += (p.z - u.z) * k;
+      u.scale = (u.scale ?? p.scale) + (p.scale - (u.scale ?? p.scale)) * k;
     }
     // 합쳐지는 것: 새 그림 자리로 빨려 들어가고, 다 가면 사라진다 / 나뉘는 것: 잠깐 부풀었다 펑
     for (let i = fading.length - 1; i >= 0; i--) {
@@ -3388,6 +3443,44 @@ export function createRenderer(cvs, opt = {}) {
       }
     }
     return R;
+  }
+  /* One-to-one crowd promotions, no ten-to-one visual disappearance at capacity.
+     Existing members keep their IDs and position; changed ranks get the same pop FX. */
+  function remapCrowd(arr,g,first,dir){
+    const pos=formPositions(arr,g,[]);
+    if(first){
+      units.length=0;fading.length=0;
+      for(let i=0;i<pos.length;i++){const p=pos[i],u=newUnit(p.t,i,p.x,p.z,-9);u.scale=p.scale;units.push(u);}
+      rankUnits(pos);return;
+    }
+    const used=new Set(), claimed=new Set(), next=[];
+    function match(sameTier){
+      for(let i=0;i<pos.length;i++){
+        if(claimed.has(i))continue;
+        const p=pos[i];let best=null,bd=Infinity;
+        for(const u of units){
+          if(used.has(u)||(sameTier&&u.t!==p.t))continue;
+          const d=(u.x-p.x)**2+(u.z-p.z)**2;
+          if(d<bd){bd=d;best=u;}
+        }
+        if(!best)continue;
+        used.add(best);claimed.add(i);best.slot=i;
+        if(best.t!==p.t){
+          const up=p.t>best.t;best.t=p.t;
+          best.pop=up&&!reduce?Math.max(.0001,time):-9;best.fx=0;best.hop=-9;
+        }
+        next.push(best);
+      }
+    }
+    match(true);match(false);
+    for(let i=0;i<pos.length;i++)if(!claimed.has(i)){
+      const p=pos[i],u=newUnit(p.t,i,p.x,p.z,reduce?-9:time);u.scale=p.scale;next.push(u);
+    }
+    let removed=0;
+    for(const u of units)if(!used.has(u)&&dir<0&&removed++<6)lossFx(sq.x+u.x,sq.z+u.z,u.t);
+    if(removed)pendingLoss=0;
+    units.length=0;for(const u of next)units.push(u);
+    rankUnits(pos);
   }
   /* 새 배치로 짝짓기 — first면(레벨 시작·이어하기) 움직임 없이 바로. dir = 병력이 움직인 쪽(+ 얻음, − 잃음, 0 배율만) */
   function remap(arr, g, first, dir) {
@@ -3569,12 +3662,13 @@ export function createRenderer(cvs, opt = {}) {
     const hurt = !gh && time - hurtAt < 0.15 && (u.hr + hurtSeed) % hurtMod === 0;
     // 총구 불꽃은 60Hz 시계로(120Hz 화면에서 두 배로 번쩍이지 않게, T8)
     const fire = !gh && !won && q.n > 0 && s.t > 0 && u.fire && muzzleOn(f60, u.ph, firePeriod, quality === 'low');
-    const r = atlas.draw(ctx, sheet, fr, px, y + (fire ? 1 : 0), 0, hurt ? 'hurt' : '');
+    const scale = u.scale ?? 1;
+    const r = atlas.draw(ctx, sheet, fr, px, y + (fire ? 1 : 0), 0, hurt ? 'hurt' : '', scale);
     if (fire) {
       // 총구 끝 칸(프레임마다 — 걸음에 따라 솟는다, art.js muzzles) 위 외곽선 한 칸 위에 불꽃. ox·oy = 반동으로 1px 내린 그림의 왼쪽 위
       // HD 칸(r.mx·my)은 예전 논리 칸의 기준점 — 접지점에서 예전과 같은 자리
-      const m = SHEETS[sheet].muzzles[fr], ox = px - (r.mx ?? r.ax), oy = y + 1 - (r.my ?? r.ay);
-      atlas.draw(ctx, 'flash', (f60 + u.id) & 1, ox + m[0] + 1, oy + m[1] - 1);
+      const m = SHEETS[sheet].muzzles[fr], ox = px - (r.mx == null ? r.ax : r.mx * scale), oy = y + 1 - (r.my == null ? r.ay : r.my * scale);
+      atlas.draw(ctx, 'flash', (f60 + u.id) & 1, ox + (m[0] + 1) * scale, oy + (m[1] - 1) * scale, 0, '', scale);
       // 탄피: 중장갑·전차 옆으로 한 점
       if (u.t >= 2 && quality !== 'low') part(wx + 0.3, 0.7, wz, 1.5 + Math.random(), 2 + Math.random(), q.vz - 1, 0.35, '#E8C36A', 1, 12);
     }
@@ -3989,8 +4083,8 @@ export function createRenderer(cvs, opt = {}) {
     ctx.globalAlpha = 0.58;
     const shadow = (u) => {
       if (!project(view, qx + u.x, 0, q.z + u.z)) return;
-      const w = TIER[u.t].w;
-      ellipse(P.x, P.y, w * (u.t === 3 ? 0.43 : 0.34), Math.max(1.5, w * 0.12));
+      const w = TIER[u.t].w * (u.scale ?? 1);
+      ellipse(P.x, P.y, w * (u.t === 3 ? 0.43 : 0.34), Math.max(1, w * 0.12));
     };
     for (const u of units) {
       if (time < u.pop || (u.hop > 0 && time < u.hop)) continue;
@@ -5388,7 +5482,7 @@ export function createRenderer(cvs, opt = {}) {
         hd: { on: atlas.hdOn, loaded: hdSrc.loaded, baked: hdSrc.names().filter((n) => atlas.isHD(n)) },
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
         raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn], states: facilityStates.map(f=>({...f})), ownedDrawn:[...facilityOwnedDrawn], events: facilityEvents, eventTypes:{...facilityEventTypes} },
-        squad: { units: units.length, fading: fading.length, comp: fComp ? fComp.join(',') : '', rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
+        squad: { units: units.length, fading: fading.length, comp: fComp ? fComp.join(',') : '', displayComp:fArr?.comp ?? '', displayCapacity:fArr?.cap ?? null, displayScale:fArr?.scale ?? 1, rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
       };
     },
   };

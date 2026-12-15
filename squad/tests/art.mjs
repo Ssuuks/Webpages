@@ -1381,3 +1381,29 @@ test('BT-S06-A: lower framing preserves pre-change lens and formation scale', ()
     project(a,0,0,0);const at=P.y/h; if(!d)assert.ok(at>=.765&&at<=.805);if(d===1)assert.ok(at<=.755);
   }
 });
+
+
+test('BT-S06-A crowd: fill first, then promote without losing visible soldiers', async () => {
+  const {crowdArrange,formPositions}=await import('../assets/render.js');
+  for(const R of [1.4,2.4]) {
+    const g=formGeom(R,17.55,8,9,18.5);
+    let last=0,full=0;
+    for(let n=13;n<=9999;n++){
+      const a=crowdArrange(n,g),c=a.comp.split(',').map(Number);
+      assert.ok(a.count>=last && a.count<=n && a.count<=43);
+      assert.equal(compCount(c),a.count);assert.ok(compSum(c)<=n);
+      if(a.count<a.cap)assert.deepEqual(c,[a.count,0,0,0]);else{if(!full)full=a.count;assert.equal(a.count,full);}
+      assert.ok(c[0]>=Math.ceil(a.count*.44));
+      last=a.count;
+      if([13,50,100,205,500,2000,9999].includes(n)){
+        const p=formPositions(a,g,[]);
+        assert.equal(p.length,a.count);
+        for(const u of p){assert.ok(Math.abs(u.x)<=R+1e-8);assert.ok(Math.abs(u.z)<=g.D+1e-8);assert.ok(u.scale>=.48 && u.scale<=1);}
+      }
+    }
+    const a=crowdArrange(205,g),b=crowdArrange(9999,g);
+    assert.ok(a.count>=30);assert.equal(a.count,b.count);
+    assert.ok(b.comp.split(',').map(Number)[3]>0);
+    const zoom=crowdArrange(205,formGeom(R,12,5,6,13));assert.equal(zoom.comp,a.comp);assert.equal(zoom.count,a.count);
+  }
+});
