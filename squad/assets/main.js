@@ -461,7 +461,10 @@ function show(id) {
   if (renderer.setFrozen) renderer.setFrozen(townSceneVisible || ['pause', 'result', 'pick', 'title', 'quests', 'lab', 'dawn', 'deco'].includes(mode));
   if (renderer.setCard) renderer.setCard(mode === 'card');   // 레벨 카드 뒤에는 병력 숫자·떠오르는 숫자를 그리지 않는다
   const focus = id && $(id).querySelector('[data-focus]');
-  if (focus) setTimeout(() => focus.focus({ preventScroll: true }), 30);
+  // Touch users enter the town without an automatic keyboard focus ring.
+  if (focus && !(id === 'scrTown' && globalThis.matchMedia?.('(pointer: coarse)').matches)) {
+    setTimeout(() => focus.focus({ preventScroll: true }), 30);
+  }
   updateMusic();
 }
 
