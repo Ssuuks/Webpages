@@ -356,28 +356,87 @@
       "normal": {
         "assetKey": "fullbody.newt.vn.normal",
         "status": "REUSE_SOURCE",
-        "sourcePath": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png"
+        "sourcePath": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+        "path": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+        "sha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72",
+        "gitBlobSha": "5eb7cf1a28fa26ef505f66d931c42d7d02d06476",
+        "bytes": 1142517,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "ADOPTED_CLEAN",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "adopted-clean"
       },
       "happy": {
         "assetKey": "fullbody.newt.vn.happy",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/newt/newt-vn-happy-v01.webp",
+        "sha256": "e71dfc2e3e3dff957f9ce5bd3e6cd5858185e1b73cb960c0b81fc725d81e4b8b",
+        "gitBlobSha": "918158bb25c9696d957d4cb9998ee951ab4a9bcc",
+        "bytes": 815396,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "sad": {
         "assetKey": "fullbody.newt.vn.sad",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/newt/newt-vn-sad-v01.webp",
+        "sha256": "f22d0cbd1364accde49e3f2459c66ea46674908ff3cf8a8caab7f4c95c2d02f0",
+        "gitBlobSha": "205515697cfc62d9d856637ea18bc8a13a3acc2b",
+        "bytes": 814738,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "serious": {
         "assetKey": "fullbody.newt.vn.serious",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/newt/newt-vn-serious-v01.webp",
+        "sha256": "5d712a767e1f4c97cc2fddc41a24597a9952ca663b2d14b83e92def40dc2d07c",
+        "gitBlobSha": "6528417389951484be7b9e7f005b320478011932",
+        "bytes": 814496,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "signature": {
         "assetKey": "fullbody.newt.vn.signature",
-        "status": "REQUESTED",
+        "status": "READY",
         "design": "호탕하고 자신감 있는 웃음",
-        "trigger": "기술·경험을 자랑하거나 장인으로서 자신할 때"
+        "trigger": "기술·경험을 자랑하거나 장인으로서 자신할 때",
+        "path": "squad/art-concepts/br-character/newt/newt-vn-signature-v01.webp",
+        "sha256": "189b64ffccb0e0984c28a0dbdfcabc280c6f8c50a1d9487d38d3e49aa56e8f54",
+        "gitBlobSha": "a61ab43a06871b31b6b927eebc377e4691fb4fc1",
+        "bytes": 814982,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       }
     },
-    "productApplied": false,
-    "notes": "normal은 기존 Clean 재사용. 신규 파일/검수/납품 binding 확보 전 REQUESTED; 신규 파일 없음. 기존 제품 normal 유지."
+    "productApplied": true,
+    "notes": "원본 Clean 기반 얼굴 편집 및 자체 시각·치수·알파 검수. 실제 파일만 납품 연결. 사용자 개별 승인 전."
   }
 }
