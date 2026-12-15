@@ -1,7 +1,10 @@
 // AP-VN-EXPR: only reviewed delivery bindings enter this VN-specific registry.
 export const VN_EXPRESSIONS=Object.freeze(['normal','happy','sad','serious','signature']);
 export const VN_EXPRESSION_ART=Object.freeze({
-  // No approved new variant bytes in this draft; do not insert guessed paths.
+  "fullbody.mungchi.vn.signature": "./art-concepts/br-character/mungchi/mungchi-vn-signature-v01.webp",
+  "fullbody.mungchi.vn.serious": "./art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp",
+  "fullbody.mungchi.vn.sad": "./art-concepts/br-character/mungchi/mungchi-vn-sad-v01.webp",
+  "fullbody.mungchi.vn.happy": "./art-concepts/br-character/mungchi/mungchi-vn-happy-v01.webp"
 });
 export const expressionOf=value=>VN_EXPRESSIONS.includes(value)?value:'normal';
 export const expressionKey=(actor,value)=>'fullbody.'+actor+'.vn.'+expressionOf(value);

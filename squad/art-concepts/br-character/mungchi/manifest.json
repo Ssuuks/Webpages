@@ -241,28 +241,87 @@
       "normal": {
         "assetKey": "fullbody.mungchi.vn.normal",
         "status": "REUSE_SOURCE",
-        "sourcePath": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png"
+        "sourcePath": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+        "sha256": "a8409d6a45c45f94b7150945a18fc9e01cfcc7f88a992584b265bd3be7e2cf98",
+        "gitBlobSha": "8a34fa1933d70207cdf5f3c164f4bbb731c3370c",
+        "bytes": 992865,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "ADOPTED_CLEAN",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "adopted-clean"
       },
       "happy": {
         "assetKey": "fullbody.mungchi.vn.happy",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-happy-v01.webp",
+        "sha256": "b3e4ddcb86ac97bf808c1b25922e63c86c67ec22a167f6170a8aa4e02acffb71",
+        "gitBlobSha": "020aee29873ae3ab8346e67b2209560a5cddc6bd",
+        "bytes": 693946,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "sad": {
         "assetKey": "fullbody.mungchi.vn.sad",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-sad-v01.webp",
+        "sha256": "f27ecac58d3bc04d43538b8a47015eecd23be8a6dc8699da851a0d9f9e2e6780",
+        "gitBlobSha": "34dccfb445abcf25e76e926ff4ab95d31bc5be69",
+        "bytes": 691486,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "serious": {
         "assetKey": "fullbody.mungchi.vn.serious",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp",
+        "sha256": "6f92789dab362ae43e6537ccff0cf9da052fb846b745553c13d63199d1b587dc",
+        "gitBlobSha": "8f19dee9cf5ebbb2e263c15487ea3e4cda005033",
+        "bytes": 685374,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "signature": {
         "assetKey": "fullbody.mungchi.vn.signature",
-        "status": "REQUESTED",
+        "status": "READY",
         "design": "자신감 넘치는 씩 웃음",
-        "trigger": "동료를 안심시키려 자신감을 과시하거나 승리를 장담할 때"
+        "trigger": "동료를 안심시키려 자신감을 과시하거나 승리를 장담할 때",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-signature-v01.webp",
+        "sha256": "05524e225512a1b1ce68c0be6ecbabbd4f6ddff9019032ffba44defd35f995e1",
+        "gitBlobSha": "e1b9b122656959dca2dcb981a12de25dfbfe3c3a",
+        "bytes": 691524,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       }
     },
-    "productApplied": false,
-    "notes": "normal은 기존 Clean 재사용. 신규 파일/검수/납품 binding 확보 전 REQUESTED; 신규 파일 없음. 기존 제품 normal 유지."
+    "productApplied": true,
+    "notes": "원본 Clean 기반 얼굴 편집 및 자체 시각·치수·알파 검수. 실제 파일만 납품 연결. 사용자 개별 승인 전."
   }
 }
