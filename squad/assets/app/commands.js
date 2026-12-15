@@ -5,7 +5,7 @@ import {prepareSummon} from '../domain/roster.js';
 import {planCampaignSettlement,planEndlessSettlement,planEnding} from '../domain/settlement.js';
 import {WALLET_IDS as W} from '../catalog/wallet-data.js';
 import {rosterFactsOf,narrativeCtx} from './owners.js';
-import {sceneQuery} from '../domain/scene.js';
+import {sceneQuery,sceneHasUpcoming} from '../domain/scene.js';
 import {defaults} from '../store.js';
 import {walletPort,SUPPLY_EMPTY} from './game.js';
 
@@ -32,6 +32,7 @@ const uint32=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 
 /** N01 read model over one game (queue head, active session, past list). */
 export const sceneNow=(catalog,g)=>sceneQuery(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession}),catalog);
+export const sceneUpcoming=(catalog,g,where)=>sceneHasUpcoming(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession}),catalog,where);
 export function createCommands({catalog}){
   function keepRoute(tx,route){
     if(route)tx.patchApp(a=>{a.sceneRoute={id:tx.newId(),route};});
@@ -85,6 +86,11 @@ export function createCommands({catalog}){
     /** First ending acknowledgement: M01 flag + M04 parts gift atomically. */
     'campaign.ending'(tx,{cycle}){
       const plan=planEnding(tx.game.progress,cycle);if(!plan.ok)return plan;
+      // The gift and ending access are after the existing durable N01 outcome.
+      if(cycle===1){
+        const h=tx.game.scene.history.ending1;
+        if(!h||h.omitted||!(h.read||h.skipped))return reject('ENDING_SCENE_PENDING');
+      }
       tx.plan(plan.steps);for(const e of plan.events)tx.event('M01',e);
       return {value:plan.result};
     },
@@ -127,6 +133,15 @@ export function createCommands({catalog}){
       const r=tx.run('N01',{type:'enqueue-scenes',where,continuation},{internal:true});
       keepRoute(tx,r?.continuation);
       return {value:{continuation:r?.continuation??null,nextId:sceneNow(catalog,tx.game).nextId}};
+    },
+    /** N01: one shown beat per saved cursor; retries cannot advance a different beat. */
+    'scene.advance'(tx,{id,sessionId,cursor}){
+      const a=tx.game.app.sceneSession;
+      if(!a||a.occurrenceId!==id||a.sessionId!==sessionId||a.replay||!Number.isSafeInteger(cursor)||a.cursor!==cursor)
+        return reject('STALE_SCENE');
+      if(cursor<0||cursor>=a.frames.length-1)return reject('INVALID_CURSOR');
+      tx.run('N01',{type:'advance-scene',id,sessionId,cursor});
+      return {value:{cursor:tx.game.app.sceneSession.cursor}};
     },
     /** N01: close the shown scene in one transaction (read to the end, or skipped). */
     'scene.finish'(tx,{id,sessionId,read}){

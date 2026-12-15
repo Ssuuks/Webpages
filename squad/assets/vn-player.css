@@ -1,0 +1,68 @@
+/* Portrait visual novel — full-bleed scenic art, independently layered actor and UI artwork. */
+.vn{position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:65dvh;width:100%;min-width:0;overflow:hidden;color:#fff9eb;background:#0b1527;font-family:system-ui,"Noto Sans KR",sans-serif}
+.vn [hidden]{display:none!important}
+.vn-stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#4e5968,#111b2c 75%)}
+.vn-stage:empty{background:#0b1216}
+.vn-bg,.vn-cg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.vn-cg{object-fit:contain;background:#0b1320}
+.vn-stage:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,#081020eb 0%,#0a14257a 20%,transparent 47%,transparent 88%,#10182b55 100%);pointer-events:none}
+/* Give every actor the same uncut slot; cast size only changes horizontal placement. */
+.vn{
+  --vn-line-height:1.48rem;
+  --vn-panel-top:1.35rem;
+  --vn-panel-bottom:max(4dvh,env(safe-area-inset-bottom),.7rem);
+  --vn-actor-top:max(3.5rem,calc(env(safe-area-inset-top) + 3rem));
+  --vn-actor-bottom:calc(var(--vn-panel-bottom) + var(--vn-panel-top) + 3 * var(--vn-line-height) + 44px + 2.6rem);
+}
+.vn-actor{position:absolute;top:var(--vn-actor-top);width:min(calc(50% - .5rem),32rem);height:max(0px,calc(100% - var(--vn-actor-top) - var(--vn-actor-bottom)));object-fit:contain;object-position:center bottom;transform:translateX(-50%) scaleX(var(--vn-face-direction,1));filter:drop-shadow(0 5px 10px #07121e44)}
+.vn-center{left:50%}
+.vn-left{left:25%}
+.vn-right{left:75%;--vn-face-direction:-1}
+.vn-listening{filter:brightness(.68) saturate(.8) drop-shadow(0 5px 10px #07121e44)}
+.vn-speaking{z-index:1}
+.vn-toolbar{position:absolute;z-index:5;inset:max(.5rem,env(safe-area-inset-top)) clamp(.5rem,3vw,.8rem) auto;display:flex;justify-content:flex-end;gap:.3rem;align-items:center;pointer-events:none}
+.vn-toolbar:before{content:"";flex:1;min-width:0;height:1px;background:linear-gradient(90deg,transparent,#d4b77caa)}
+.vn button{min-height:44px;font:inherit;color:inherit;cursor:pointer}
+.vn-toolbar button,.vn-log header button{pointer-events:auto;border:0;padding:.3rem .66rem;min-width:44px;background:transparent url("./vn-ui/control-button.svg") center / 100% 100% no-repeat;color:#fff1ce;font-size:clamp(.7rem,3vw,.86rem);font-weight:750;white-space:nowrap;text-shadow:0 1px 3px #071020}
+.vn-toolbar [aria-pressed=true]{color:#ffdc87;filter:drop-shadow(0 0 5px #e3ac56)}
+.vn button:disabled{opacity:.48;cursor:default}
+.vn button:focus-visible{outline:2px solid #ffe1a0;outline-offset:2px}
+.vn-panel{grid-row:2;position:relative;z-index:3;align-self:end;min-width:0;display:grid;grid-template-rows:0 calc(3 * var(--vn-line-height)) 44px;gap:.25rem;margin:0 clamp(.45rem,2.6vw,.85rem) var(--vn-panel-bottom);padding:var(--vn-panel-top) clamp(.85rem,5vw,1.6rem) .5rem;background:url("./vn-ui/dialogue-frame.svg") center / 100% 100% no-repeat;filter:drop-shadow(0 4px 7px #060d1b70);overflow:visible}
+.vn-who{position:absolute;left:.35rem;top:-1.42rem;z-index:1;display:flex;align-items:center;min-height:2.15rem;min-width:6.4rem;max-width:85%;padding:.2rem 1.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:url("./vn-ui/speaker-plate.svg") center / 100% 100% no-repeat;color:var(--vn-name,#ffe2a8);font-size:clamp(1rem,4.9vw,1.3rem);font-weight:800;text-shadow:0 1px 3px #080f21}
+.vn-who:is([data-who=mungchi],[data-who=cmd]){--vn-name:#ffe0a4}
+.vn-who:is([data-who=fox],[data-who=moru],[data-who=newt]){--vn-name:#ffd0b1}
+.vn-who:is([data-who=bori],[data-who=sprite]){--vn-name:#d7f0ca}
+.vn-who:is([data-who=nabi],[data-who=penguin],[data-who=cat]){--vn-name:#d1e7ff}
+.vn-text{grid-row:2;min-height:0;margin:0;font-size:clamp(.94rem,4.15vw,1.12rem);line-height:var(--vn-line-height);white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;text-shadow:0 1px 2px #030914}
+.vn-panel footer{grid-row:3;display:flex;align-items:center;justify-content:space-between;gap:.25rem;position:relative}
+.vn-panel footer:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:url("./vn-ui/divider.svg") center / 100% 100% no-repeat;opacity:.7;pointer-events:none}
+.vn-status{font-size:.74rem;color:#ffd49e;margin:0;flex:1}
+.vn-panel [data-vn=next]{min-width:44px;min-height:44px;position:relative;border:0;padding:0 .35rem;background:none;color:#ffe0a4;font-size:1.15rem;line-height:1;white-space:nowrap}
+.vn-panel:has([data-vn=next]:not([hidden])){cursor:pointer}
+.vn-options:empty{display:none}
+.vn-options:not(:empty){position:absolute;inset:auto 0 calc(100% + 1.6rem);display:grid;gap:.35rem;max-height:36dvh;overflow:auto;overscroll-behavior:contain;padding:.5rem;background:#0e192de8;border:1px solid #cfaa70}
+.vn-options button{border:1px solid #b99560;border-radius:.2rem;padding:.45rem .65rem;background:linear-gradient(#2b3c55,#142239);color:#fff3d8;text-align:left}
+.vn-log{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;gap:.6rem;padding:max(1rem,env(safe-area-inset-top)) .9rem max(1rem,env(safe-area-inset-bottom));background:#0b1429f5;color:#f9f2e3}
+.vn-log header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c2a16b}
+.vn-log-list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.vn-log-list p{display:grid;gap:.3rem;padding:.55rem 0;border-bottom:1px solid #bda47733;white-space:pre-wrap;line-height:1.45}
+.vn-log-list strong{color:#f0cf91}
+#gallery:not([hidden]){flex:1;display:flex;flex-direction:column;min-width:0}
+.gallery-controls{display:flex;flex-wrap:wrap;gap:.4rem .8rem;padding:.65rem 1rem;background:#203437}
+.gallery-controls select{min-height:38px;font:inherit;max-width:10rem}
+.gallery-stage{flex:1}
+.gallery-stage [data-vn=next]{display:none}
+#scrStory.story-vn-active{padding:0;cursor:default}
+#scrStory.story-vn-active > :not(#storyVN){display:none!important}
+#storyVN[hidden]{display:none!important}
+#storyVN:not([hidden]){height:100%;min-height:0;width:min(100%,36rem)}
+@media(max-height:620px){.vn{--vn-line-height:1.28rem;--vn-panel-bottom:max(2.2dvh,env(safe-area-inset-bottom),.4rem);--vn-panel-top:1.1rem}.vn-who{top:-1.2rem;min-height:1.9rem}}
+@media(orientation:landscape) and (max-height:560px){#storyVN:not([hidden]){width:100%}.vn{--vn-line-height:1.15rem;--vn-panel-bottom:.4rem;--vn-panel-top:.8rem}.vn-panel{width:min(70%,42rem);justify-self:center}}
+
+/* Choices and the log use the same independent decoration as the story archive. */
+.vn-options:not(:empty){background:url("./vn-ui/dialogue-frame.svg") center / 100% 100% no-repeat;border:0;padding:.6rem .75rem}
+.vn-options button{border:0;border-radius:0;background:url("./vn-ui/record-card.svg") center / 100% 100% no-repeat;padding:.6rem 1.1rem;line-height:1.4}
+.vn-log{background:radial-gradient(ellipse at 50% 0%,#263852,#0b1429 70%);padding-inline:clamp(.75rem,4vw,1.35rem)}
+.vn-log header>strong{display:flex;align-items:center;gap:.55rem;font-family:Georgia,"Noto Serif KR",serif;font-size:1.25rem;color:#ffe0a4}
+.vn-log header>strong:before{content:"";width:2.5rem;height:2.5rem;background:url("./vn-ui/archive-seal.svg") center / contain no-repeat}
+.vn-log-list p{margin:.4rem 0;padding:.7rem 1rem;background:url("./vn-ui/record-card.svg") center / 100% 100% no-repeat;border:0}

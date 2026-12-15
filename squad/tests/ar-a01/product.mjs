@@ -59,11 +59,11 @@ async function playToResult() {
   await settle(400);
   return ok;
 }
-// What a player does between screens: skip a story scene (N01 skip-scene) or leave a join card for later.
+// What a player does between screens: skip a story scene (N01 skip-scene) or acknowledge a join card without changing the deck.
 async function clearOverlays() {
   for (let i = 0; i < 40; i++) {
     if (el('scrStory').hidden === false) el('scrStory').__fire('click', { target: { closest: (q) => (q === '#storySkip' ? {} : null) } });
-    else if (el('scrJoin').hidden === false) click('joinLater');
+    else if (el('scrJoin').hidden === false) click('joinConfirm');
     else return true;
     await settle(120);
   }
@@ -81,7 +81,11 @@ function oneRecordedRun(kind,runId){
 }
 
 
-test('boot reaches the app layer and auto-launches the first sortie through run.launch', async () => {
+test('fresh boot opens the prologue, then skip launches L1 once', async () => {
+  for(let i=0;i<40 && el('scrStory').hidden;i++){await pump(5);await wait(50);}
+  assert.equal(sq.app.game().app.sceneSession?.occurrenceId,'prologue');
+  assert.equal(sq.app.active(),null,'no battle before the intro');
+  el('scrStory').__fire('click',{target:{closest:q=>q==='#storySkip'?{}:null}});
   for (let i = 0; i < 40 && sq.mode !== 'play'; i++) { await pump(5); await wait(50); }
   assert.ok(['ready', 'memory'].includes(sq.app.status) || sq.app.status, 'app booted');
   assert.equal(sq.mode, 'play');
@@ -98,6 +102,7 @@ test('first sortie settles once: rewards and progress commit together, active cl
   assert.equal(sq.app.active(), null);
   assert.ok(view().coins > before, 'coins credited');
   assert.equal(view().maxL, 2);
+  assert.ok(view().mates.mungchi,'first win grants Mungchi before the narrative');
   oneRecordedRun('campaign',runId);
 });
 

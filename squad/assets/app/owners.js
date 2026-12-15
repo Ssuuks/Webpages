@@ -11,6 +11,7 @@ import {reduceRelationship,bondProjection} from '../domain/relationship.js';
 import {reduceScene} from '../domain/scene.js';
 import {reduceNotice} from '../domain/notice.js';
 import {walletPort} from './game.js';
+import {firstSettlementComplete} from '../c1.js';
 
 const copy=structuredClone;
 const MAX_STEPS=512;
@@ -21,7 +22,7 @@ export class StepError extends Error{
 export function rosterFactsOf(game){
   const pf=progressFacts(game.progress),vf=villageFacts(game.village);
   return {maxLevel:pf.maxLevel,cycle2MaxLevel:pf.cycle2MaxLevel,endedCycles:pf.endedCycles,stars:pf.stars,
-    perfectCycle:pf.perfectCycle,day:vf.day,radioDecor:vf.radioDecor,away:[...vf.away]};
+    perfectCycle:pf.perfectCycle,firstSettlementComplete:firstSettlementComplete(pf.maxLevel,game.scene),day:vf.day,radioDecor:vf.radioDecor,away:[...vf.away]};
 }
 export const narrativeCtx=(catalog,g,extra={})=>({progress:g.progress,roster:g.roster,defense:g.defense,village:g.village,
   relationship:g.relationship,scene:g.scene,wallet:walletPort(catalog,g.wallet),receipt:false,...extra});
@@ -66,7 +67,7 @@ function runOne(catalog,g,owner,command,{internal,revision}){
       g.village=r.village;return {steps:r.steps,events:r.events,outcome:r.outcome};
     }
     case 'N01':{
-      const r=reduceScene(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession,internal}),command);
+      const r=reduceScene(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession,internal}),command,catalog);
       if(!r.ok)fail(r,owner,command);
       g.scene=r.scene;g.app={...g.app,sceneSession:r.active?copy(r.active):null};
       return {steps:r.steps,events:r.events,outcome:{continuation:r.continuation}};

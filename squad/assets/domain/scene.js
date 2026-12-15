@@ -54,7 +54,9 @@ function policy(e,def,d,currentWhere,catalog){
   if(!def)return 'omit';
   if(def.legacy){
     if(e.where.kind==='card'&&currentWhere&&!sameWhere(e.where,currentWhere))return 'omit';
-    return C.isSeen(d,e.sceneId)?'omit':'ready';
+    if(C.isSeen(d,e.sceneId))return 'omit';
+    if(def.legacy.when.firstDefenseSafe&&!C.chiefSceneDue(d,e.where))return 'defer';
+    return 'ready';
   }
   if(def.stale){
     const stale=conditionValue(def.stale,read(d,e.where,catalog));
@@ -93,6 +95,11 @@ function activeValid(a){
     a.frames.every((f,i)=>record(f)&&(!f.options?.length||i>=a.cursor||own(a.choices,String(i))))&&
     Object.entries(a.choices).every(([i,id])=>String(Number(i))===i&&a.frames[Number(i)]?.options?.some(o=>o.id===id));
 }
+export function sceneHasUpcoming(s,ctx,catalog,where){
+  const d=narrativeProjection({...ctx,scene:s});
+  return whereValid(where,d) && pending(d,s,where,catalog).length>0;
+}
+
 export function sceneQuery(s,ctx,catalog=null){
   const d=narrativeProjection({...ctx,scene:s}),a=ctx.active;
   const past=C.pastList(d),visible=past.filter(x=>x.open).map(({sc})=>({id:sc.id,title:sc.title,group:sc.grp,seen:C.isSeen(d,sc.id),noise:sc.kind==='tape'&&C.tapeNoisy(d,sc.tape)}));

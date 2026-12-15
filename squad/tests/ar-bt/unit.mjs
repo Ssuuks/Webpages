@@ -62,7 +62,7 @@ test('지역 경계: 추모 명부 · 레벨 카드 첫 줄 · 지역 꾸미기 
   // 레벨 카드 첫 줄: 지역 시작 판에만 있고 빈 줄이 아니다
   for (const L of [1, 16, 36, 56, 76, 96]) assert.ok(cardLine(1, L), 'card line L' + L);
   for (const L of [11, 21, 31, 41, 51]) assert.equal(cardLine(1, L), '', 'no card line L' + L);
-  assert.ok(cardLine(2, 11)); assert.equal(cardLine(2, 16), '');
+  assert.equal(cardLine(2, 11), ''); assert.equal(cardLine(2, 16), ''); // C2 text not shipped
   // 지역 꾸미기(장 끝 여명): 모래 고개는 L15 승리 뒤, 눈보라 기지는 L35 승리 뒤
   assert.ok(!decoOwned(save(11)).desert_base); assert.ok(!decoOwned(save(15)).desert_base);
   assert.ok(decoOwned(save(16)).desert_base); assert.ok(!decoOwned(save(30)).snow_base); assert.ok(decoOwned(save(36)).snow_base);

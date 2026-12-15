@@ -1,3 +1,4 @@
+import {presentJoinArt, createJoinPresentation, JOIN_BACKDROP} from './join-art.js';
 /* 숫자부대 돌격 — 게임 루프, 조작, 화면 흐름, 저장 */
 import {
   DT, START_N, BOSS_GAP, RAID, EDGE, UNLOCK, SIM, prepareLevel, starsFor, starGoals, parFor, coinsFor,
@@ -17,7 +18,7 @@ import { loadRaidOutbox as loadRaidSettlement, stageRaidOutbox, clearRaidOutbox 
 import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES } from './app/product.js';
 import { encodeBackupCode, decodeBackupCode, peekBackup, BackupCodeError } from './app/backup.js';
 import { legacyView } from './app/game.js';
-import { sceneNow } from './app/commands.js';
+import { sceneNow, sceneUpcoming } from './app/commands.js';
 import { PATCH } from './patch.js';
 import {createProductBattleContent,productCombos,productContentDescriptions} from './battle/product.js';
 import {createCampaignSession,restoreCampaignSession} from './battle/campaign-session.js';
@@ -35,11 +36,11 @@ import { canSup, supLv, deckIds, resForRun, campaignParts, runSig, lapPick, sigL
 import { createMatesView } from './matesview.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
-import { firstSortie, recallDue, settleDue, bossBand, patName, arenaLine } from './chronicle.js';
+import { firstSortie, recallDue, settleDue, chiefSceneDue, bossBand, patName, arenaLine } from './chronicle.js';
 import { raidRecord } from './guard.js';
 import { FACS, facOn, facLv } from './defense.js';
 import { newsLeft, newsText, labOpt, bonusCoins } from './village.js';
-import { plazaInfo, bondInfo, campInfo, winLine, shoutOf, peekBond } from './bond.js';
+import { plazaInfo, bondInfo, campInfo, winLine, shoutOf, peekBond, pairLine } from './bond.js';
 import * as BR from './br.js';
 import { sendInfo } from './send.js';
 import { questInfo, notesInfo } from './quest.js';
@@ -49,7 +50,7 @@ import { createFieldView } from './fieldview.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
 import { SRC_NAME, LOSS_NAME } from './playlog.js';
-import { worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, P01_END } from './c1.js';
+import { worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
   FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, LEARN, learnAtLevel, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
@@ -334,7 +335,7 @@ function armHistory() {
 window.addEventListener('popstate', () => {
   historyArmed = false;
   if (story.isOpen()) { story.skip(); armHistory(); return; }   // 이야기 상자: 뒤로 가기 = 건너뛰기
-  if (!$('scrJoin').hidden) { joinAfter = null; closeJoin(false); armHistory(); return; }
+  if (!$('scrJoin').hidden) { if (joinPresentation?.playing) joinPresentation.skip(); else if (!$('joinDetails').hidden) setJoinDetails(false); else confirmJoin(); armHistory(); return; }
   if (!$('infoPop').hidden) { closeInfo(); armHistory(); return; }   // 설명 팝업(38절)
   if (!$('scrNotice').hidden) { if(!terminalRetry&&!pendingRaidResult()&&!sceneRouteRetryId)$('scrNotice').hidden = true; armHistory(); return; }
   if (mode === 'play' || mode === 'pick') { pause(); armHistory(); return; }
@@ -464,7 +465,7 @@ function show(id) {
   updateMusic();
 }
 
-function goTitle(deferStory = false) {
+function goTitle(deferStory = false, deferOptionalOnBoot = false) {
   if(terminalRetry)$('scrNotice').hidden=true;
   terminalRetry=null;
   ownedRunId=null;
@@ -483,7 +484,7 @@ function goTitle(deferStory = false) {
   renderTitle();
   show('scrTown');
   startAttract();
-  if(!showPendingRaid()&&!showPendingSettlement()&&deferStory!==true)setTimeout(nextJoinNotice, 600);
+  if(!showPendingRaid()&&!showPendingSettlement()&&deferStory!==true)setTimeout(() => nextJoinNotice(deferOptionalOnBoot), 600);
 }
 
 /* 숫자 뒤 조사: 레벨 15를 · 레벨 13을 (끝자리 0·1·3·6·7·8은 받침이 있다) */
@@ -526,6 +527,10 @@ async function discardUnusable() {
   return r.ok ? a : null;
 }
 
+function firstVillageUnlocked() {
+  return firstSettlementComplete(data.maxL, app.game().scene);
+}
+
 function renderTitle() {
   $('tVer').textContent = PATCH.ver;   // 패치 노트 버전(새 코드가 불러와졌는지)
   $('tPlayL').textContent = curProg().cur;
@@ -554,7 +559,7 @@ function renderTitle() {
   // BT-C: 모래 고개(P01 L15)를 되찾기 전(1회차)에는 마을이 없다 — 출격 · 메뉴만(마을 그림 · 시설 · 동료 · 수비대는 정착 뒤)
   const presettle = presettled();
   $('scrTown').toggleAttribute('data-presettle', presettle);
-  if (presettle) $('townNext').textContent = `모래 고개의 대왕을 물리치면(레벨 ${P01_END}) 마을이 생겨요 · 지금 ${Math.min(P01_END, curProg().cur)}/${P01_END}`;
+  if (presettle) $('townNext').textContent = settledBy(data.maxL) ? '새벽 이야기를 마치면 첫 마을이 열려요' : `모래 고개의 대왕을 물리치면(레벨 ${P01_END}) 마을이 생겨요 · 지금 ${Math.min(P01_END, curProg().cur)}/${P01_END}`;
   const eb = endlessBest();
   $('tEndless').textContent = eb.runs ? `최고 기록 · 보스 ${eb.best}` : '죽을 때까지 이어지는 한 판';
   const r = pendingRun();
@@ -603,28 +608,32 @@ function openCamp() {
     return;
   }
   const id = info.id, name = MATES[id] ? MATES[id].name : '동료';
-  notice(`${name} · 모닥불`, info.q, info.a.map((answer, i) => ({
-    label: answer,
-    primary: i === 0,
-    fn: () => answerCampNow(i, { id, name }),
-  })));
+  const shown = { id, name, day: data.town.day | 0, index: peekBond(data, id).q | 0 };
+  if(modalOpen())return;
+  if(story.playChoice(`${name} · 모닥불`,{who:id,text:info.q},
+    info.a.map((text,i)=>({id:String(i),text})),
+    async option=>{
+      const result=await answerCampNow(Number(option),shown,{inline:true});
+      return result.ok ? {...result,text:campReplyText(result)} : result;
+    }, result=>{if(result.news?.length)showTownNews();}))armHistory();
 }
 /* 모닥불 대답은 N02가 확정한다. 질문 번호는 지금 보이는 질문(낡은 대답은 거절) */
 let campBusy = false;
-async function answerCampNow(i, shown = null) {
+const campReplyText = result => (result.reply || '') + (result.gain > 0 ? `\n인연 +${result.gain}` : '');
+async function answerCampNow(i, shown = null, {inline=false} = {}) {
   if (campBusy) return { ok: false, why: 'busy' };
   const info = campInfo(data);
-  if (!info.due || (shown && info.id !== shown.id)) { toast('지난 이야기예요', 1600); return { ok: false, why: 'stale' }; }
+  if (!info.due || (shown && (info.id !== shown.id || (data.town.day | 0) !== shown.day || (peekBond(data, info.id).q | 0) !== shown.index))) { toast('지난 이야기예요', 1600); return { ok: false, why: 'stale' }; }
   const id = info.id, name = shown?.name || (MATES[id] ? MATES[id].name : '동료');
   campBusy = true;
   let r;
-  try { r = await ownerAct('N02', { type: 'answer-camp', id: 'mate:' + id, day: data.town.day | 0, index: peekBond(data, id).q | 0, choice: i }); }
+  try { r = await ownerAct('N02', { type: 'answer-camp', id: 'mate:' + id, day: shown?.day ?? (data.town.day | 0), index: shown?.index ?? (peekBond(data, id).q | 0), choice: i }); }
   finally { campBusy = false; }
   if (!r.ok) { if (!r.storage) { sfx.deny(); toast(r.why || '지난 이야기예요', 1800); } renderTitle(); return r; }
   const result = r.value?.outcome || {};
   const news = newsOf(r);
   renderTitle();
-  notice(`${name}의 대답`, (result.reply || '') + (result.gain > 0 ? `\n인연 +${result.gain}` : ''), [{ label: '좋아요!', primary: true, fn: () => { if (news.length) showTownNews(); } }]);
+  if(!inline) notice(`${name}의 대답`,campReplyText(result),[{label:'좋아요!',primary:true,fn:()=>{if(news.length)showTownNews();}}]);
   return { ok: true, ...result, news };
 }
 const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding, onVisit: talkToVisitor, onCamp: openCamp, onNewsClose: dismissTownNews });
@@ -660,7 +669,7 @@ function openHero() { sfx.click(); mode = 'hero'; heroPickFromCard = false; mate
 function openUpg(only = '') { sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
 function openPet() { sfx.click(); mode = 'pet'; renderPet(); show('scrPet'); armHistory(); }
 /* BT-C: 첫 정착(P01 L15) 전에는 마을이 없다 — 레벨 선택 · 영웅 편성만 연다(꾸미기 · 시설 · 수비대 등은 정착 뒤) */
-function presettled() { return topCycle() <= 1 && !settledBy(data.maxL); }
+function presettled() { return topCycle() <= 1 && !firstVillageUnlocked(); }
 const PRESETTLE_OPENS = ['levels', 'hero'];
 function openBuilding(b) {
   if (presettled() && !PRESETTLE_OPENS.includes(b.opens)) { sfx.deny(); toast(`모래 고개의 대왕을 물리치면(레벨 ${P01_END}) 마을이 생겨요`); return; }
@@ -736,20 +745,46 @@ const matesView = createMatesView({
   data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
   petOpen: () => petOpen(), pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
+  showPair: () => {
+    if (modalOpen() || mode !== 'hero') return false;
+    // Use the original current-deck and both released bond-stage requirements.
+    const pair = pairLine(data, deckIds(data));
+    if (!pair) return false;
+    const opened = story.playExcerpt('동료 이야기', pair.lines.map(([who,text]) => ({who,text})));
+    if (opened) { sfx.click(); armHistory(); }
+    return opened;
+  },
+  bondEpisode: (id,lv) => BR.bondEpisode(data,id,lv),
+  showBondEpisode: (id,lv) => {
+    if (modalOpen() || mode !== 'hero') return false;
+    const episode = BR.bondEpisode(data,id,lv);
+    if (!episode?.lines?.length) return false;
+    const opened=story.playExcerpt(`${MATES[id].name} · 인연 ${lv}`, episode.lines);
+    if (opened) armHistory();
+    return opened;
+  },
 });
 /* 이야기(storyview.js — 단계 2): 대화 상자 · 지난 이야기 · 주민 명부. 장면은 story.js, 셈은 chronicle.js */
 const story = createStoryView({
   data: () => data,
   scene: {
     enqueue: (where) => act({ type: 'scene.enqueue', where }),
+    upcoming: where => sceneUpcoming(app.catalog, app.game(), where),
+    definition: id => {
+      const d=app.catalog.list('narrative-scene').find(s=>s.id===id)?.data;
+      return d ? {id,title:d.title,lines:d.frames,catalogVisual:true} : null;
+    },
+    catalogPast: () => sceneNow(app.catalog,app.game()).past.filter(s=>s.id.startsWith('narrative-scene:')),
+
     next: () => { const q = sceneNow(app.catalog, app.game()); return q.active ? null : q.nextId; },
     start: async (id) => { const sessionId = 'scene-' + randomSeed().toString(36) + Date.now().toString(36); const r = await ownerAct('N01', { type: 'start-scene', id, sessionId }); return { ...r, sessionId }; },
     finish: (id, sessionId, read) => act({ type: 'scene.finish', id, sessionId, read }),
+    advance: (id, sessionId, cursor) => act({ type: 'scene.advance', id, sessionId, cursor }),
     continue: continueSceneRoute,
-    active: () => { const a = app.game().app.sceneSession; return a ? { occurrenceId: a.occurrenceId, sessionId: a.sessionId, cursor: a.cursor, replay: a.replay } : null; },
+    active: () => { const a = app.game().app.sceneSession; return a ? { occurrenceId: a.occurrenceId, sessionId: a.sessionId, cursor: a.cursor, replay: a.replay, frames: a.frames } : null; },
   }, sfx, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), pop: () => townPop(data),
   open: (name, id) => { mode = name; show(id); armHistory(); },
-  onFirstRecall: () => { if (mode === 'title' && settledBy(data.maxL)) townView.showFirstReturn(); },
+  onFirstRecall: () => { if (mode === 'title' && firstVillageUnlocked()) townView.showFirstReturn(); },
   onStale: () => goTitle(),
 });
 /* 밤 행렬(raidview.js — 단계 5): 비상 띠 · 방어 시트 · 수비대 막사 · 방어전 결과. 셈은 guard.js, 판은 core.newRaid */
@@ -784,9 +819,8 @@ const renderHero = () => matesView.renderHouse();
 const renderPet = () => matesView.renderRadio();
 
 /* 새로 합류한 영웅 안내(한 명씩) */
-const deferredAcquisitions = new Set();  // session-only: later/back never acknowledge ownership
 function newlyEarned() {
-  return BR.pendingAcquisitions(data).filter(x => !deferredAcquisitions.has(x.token)).map(x => x.id);
+  return BR.pendingAcquisitions(data).map(x => x.id);
 }
 /* 안내 · 소식 확인은 N03 명령. 화면 이동은 확정 전에 열고, N03이 지금 소식과 같은지 다시 본다 */
 const NOTICE_WHY = { STALE_NOTICE: 'stale', SETTLEMENT_UNAVAILABLE: 'unavailable', INVALID_ACTION: 'route' };
@@ -912,13 +946,17 @@ function continueSceneRoute(fallback) {
     .finally(()=>{renderingSceneRoute=false;});
   return true;
 }
-function nextJoinNotice() {
+function nextJoinNotice(deferOptional = false) {
   if (mode !== 'title' || modalOpen() || renderingSceneRoute) return;
   if(continueSceneRoute())return;
   // 이야기(단계 2): 처음 실행의 프롤로그 · 결과 화면 뒤에 못 본 장면(합류 · 새벽 · 장 끝)을 먼저 — 대장 합류 안내는 그 뒤에
-  const again = () => { renderTitle(); setTimeout(nextJoinNotice, 300); };
-  if (story.playFirst(again) || story.playAfter(again)) return;
-  const id = newlyEarned()[0];
+  const again = () => { renderTitle(); setTimeout(() => nextJoinNotice(deferOptional), 300); };
+  // Reopening the menu doesn't replace the user's decision to take a sortie.
+  // Restore active VN and the actual first village/safe-defense transition.
+  const resumeOrRequired = !!app.game().app.sceneSession || settleDue(data)
+    || (!data.story?.seen?.includes('br_p02_chief') && chiefSceneDue(data,{safeVillage:true}));
+  if (story.playFirst(again) || ((!deferOptional || resumeOrRequired) && story.playAfter(again, true))) return;
+  const id = deferOptional ? null : newlyEarned()[0];
   if (!id) { if (!pendingEnding() && !showStoryNote() && !showBalanceNote() && !showEndgameNote() && !showTownNews()) maybeNudge(); return; }
   openJoin(id);
 }
@@ -959,48 +997,74 @@ function showEndgameNote() {
   if (data.tips.endgame) return false;
   markTip('endgame');
   if (data.maxL <= 1 || endedCycles(data) >= 1) return false;
-  notice('끝이 생겼어요', `레벨 ${CYCLE_LEVELS}의 대왕 곰곰이를 물리치면 엔딩이에요. 그 뒤에는 더 센 2회차(강화·대장 상한이 풀려요), 죽을 때까지 이어지는 무한모드, 무전탑 호출과 지원 칸이 열려요.`, [{ label: '알겠어요', primary: true }]);
+  notice('1회차 엔딩', `레벨 ${CYCLE_LEVELS}의 대왕 곰곰이를 물리치면 1회차 엔딩을 볼 수 있어요.`, [{ label: '확인', primary: true }]);
   return true;
 }
-function openJoin(id) {
-  const receipt = BR.pendingAcquisitions(data).find(x => x.id === id);
-  if (!receipt) return;
-  const H = HEROES[id];
-  const already = data.deck.lead === id;
-  $('joinTake').textContent = already ? '좋아요!' : '지금 데려가기';
-  $('joinLater').hidden = false;
-  const face = $('joinFace');
-  face.textContent = '';
-  face.appendChild(townFaceEl(id, 4));
-  $('joinName').textContent = `${H.name} · ${H.role}`;
-  $('joinLine').textContent = `“${H.line}”`;
-  $('joinSkill').innerHTML = `<b>${H.skill.name}</b>${H.skill.text(1)}<br><small>게이지가 다 차면 화면 아래 가운데 대장 버튼${FINE ? '(또는 Space 키)' : ''}을 눌러요</small>`;
-  $('scrJoin').hidden = false;
-  $('scrJoin').dataset.id = id;
-  $('scrJoin').dataset.receipt = receipt.token;
-  setTimeout(() => { if (!$('scrJoin').hidden) $('joinTake').focus({ preventScroll: true }); }, 30);
-  sfx.join();
+let joinPresentation = null;
+function setJoinDetails(show, focus = true) {
+  const button = $('joinInspect'), details = $('joinDetails'), el = $('scrJoin');
+  if (joinPresentation?.playing || (show && !matesView.renderJoinDetails(details, el.dataset.id))) return;
+  details.hidden = !show;
+  $('joinFace').hidden = show;
+  $('joinSummary').hidden = show;
+  el.classList.toggle('join-inspecting',show);
+  button.setAttribute('aria-expanded', String(show));
+  $('joinInspectLabel').textContent = show ? '소개로 돌아가기' : '자세히 보기';
+  if (focus) button.focus({ preventScroll: true });
 }
-async function closeJoin(take) {
-  const el = $('scrJoin');
-  if (el.hidden || joinWritePending) return;
+function openJoin(id) {
+  const el = $('scrJoin'), receipt = BR.pendingAcquisitions(data).find(x => x.id === id);
+  if (!receipt || !el.hidden || !HEROES[id]) return false;
+  const H = HEROES[id];
+  $('joinName').textContent = MATES[id]?.name || H.name;
+  $('joinRole').textContent = H.role;
+  const stars = Math.max(1, Math.min(5, data.mates[id]?.star | 0));
+  $('joinStars').textContent = '★'.repeat(stars);
+  $('joinStars').setAttribute('aria-label', `${stars}성`);
+  $('joinSummary').textContent = `“${H.line}”`;
+  $('joinStatus').textContent = '';
+  el.dataset.id = id;
+  el.dataset.receipt = receipt.token;
+  const stillOnly = data.set.low || autoLow || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  joinPresentation?.destroy();
+  joinPresentation=null;
+  el.querySelector('.join-sheet').style.setProperty('--join-backdrop', `url("${JOIN_BACKDROP}")`);
+  presentJoinArt($('joinFace'), id, () => townFaceEl(id, 4));
+  setJoinDetails(false, false);
+  el.hidden = false;
+  armHistory();
+  joinPresentation=createJoinPresentation(el,{id,stillOnly,
+    onReveal:()=> $('joinConfirm').focus({preventScroll:true}),
+    onPlay:()=> $('joinSkip').focus({preventScroll:true})});
+  joinPresentation.start();
+  sfx.join();
+  return true;
+}
+async function confirmJoin() {
+  const el = $('scrJoin'), token = el.dataset.receipt;
+  if (el.hidden || joinWritePending || joinPresentation?.playing) return;
   joinWritePending = true;
-  const token = el.dataset.receipt;
+  const buttons = [$('joinConfirm'), $('joinInspect')];
+  buttons.forEach(b => { b.disabled = true; });
+  $('joinStatus').textContent = '';
+  let result;
+  try {
+    // N03 only acknowledges the notice. M02 already granted ownership in settlement.
+    result = await brActions.confirmAcquisition(token, false);
+  } catch {
+    result = {ok:false,why:'lock'};
+  } finally {
+    joinWritePending = false;
+    buttons.forEach(b => { b.disabled = false; });
+  }
+  if (!result.ok && (result.why !== 'stale' || BR.pendingAcquisitions(data).some(x=>x.token===token))) {
+    $('joinStatus').textContent = '확인을 저장하지 못했어요. 다시 눌러 주세요.';
+    return;
+  }
+  joinPresentation?.destroy(); joinPresentation=null;
   el.hidden = true;
-  // Back/later are not confirmation. Keep the pending receipt across reload.
-  if (!take) deferredAcquisitions.add(token);
-  const receipt = BR.pendingAcquisitions(data).find(x => x.token === token);
-  let result = {ok:false,changed:false,why:'stale'};
-  if (receipt) {
-    // Historical seenHeroes remains the legacy three-character seen flag only (A01 app mark).
-    if (HERO_IDS.includes(receipt.id) && !data.seenHeroes.includes(receipt.id)) await act({ type: 'app.heroes-seen', ids: [receipt.id] });
-    // Existing button explicitly chooses the leader; no implicit deck change.
-    result = take ? await brActions.confirmAcquisition(token, data.deck.lead !== receipt.id) : {ok:true,changed:false};
-  }
-  joinWritePending = false;
-  if (!result.ok && result.why !== 'stale') {
-    deferredAcquisitions.add(token); toast('저장을 다시 확인해 주세요');
-  }
+  $('joinFace').replaceChildren();
+  $('joinDetails').replaceChildren();
   const after = joinAfter;
   joinAfter = null;
   if (after) { after(); return; }
@@ -1133,9 +1197,9 @@ async function openEndingScreen(c) {
     : '';
   // 4회차부터는 기대 강화가 최종 상한 그대로(core.expectAt) — 회차마다 더 세지지 않는다
   const foeLine = c <= 2 ? '적이 더 세져요' : c === 3 ? `적이 최종 강화(${CAPS.upgFinal}단계 · Lv${CAPS.heroFinal}) 기준으로 세져요` : '지난 회차와 같은 세기예요';
-  $('endNextInfo').textContent = `${cycName(c + 1)}: 레벨 1부터 다시! ${foeLine}. ${capLine ? capLine + '. ' : ''}지난 회차 레벨은 레벨 화면에서 다시 할 수 있어요.`;
+  $('endNextInfo').textContent = !C2_OPEN ? '다음 회차는 준비 중이에요. 마을로 돌아가거나 레벨 화면에서 다시 출격할 수 있어요.' : `${cycName(c + 1)}: 레벨 1부터 다시! ${foeLine}. ${capLine ? capLine + '. ' : ''}지난 회차 레벨은 레벨 화면에서 다시 할 수 있어요.`;
   // 2회차 엔딩: 무한모드에 넷째 특수병 화염병이 합류한다(단계 해금 4단계 — store.endlessUnlocks의 flame, 끝낸 회차 2 이상)
-  $('endEndlessInfo').textContent = c === 2 && endlessUnlocks(data, CARD.stageMax).flame ? `화염병 합류! 무한모드의 특수병 카드·철창에서 만나요 — ${UNITS.flame.line} 뭉치와 함께면 돌격 나팔 동안 불 지대가 넓어져요.`
+  $('endEndlessInfo').textContent = !endlessMapOpen() ? '원정 지도는 준비 중이에요. 무전탑의 이용 가능 기능은 마을에서 확인할 수 있어요.' : c === 2 && endlessUnlocks(data, CARD.stageMax).flame ? `화염병 합류! 무한모드의 특수병 카드·철창에서 만나요 — ${UNITS.flame.line} 뭉치와 함께면 돌격 나팔 동안 불 지대가 넓어져요.`
     : c > 1 ? '무한모드: 죽을 때까지 이어지는 한 판 — 보스마다 카드 셋 중 하나를 골라요. 강화가 오른 만큼 더 멀리 가요.'
     : '무한모드가 열렸어요: 지역이 끝없이 이어지는, 죽을 때까지 가는 한 판이에요. 보스를 잡을 때마다 카드 셋 중 하나를 골라 부대를 키워요. 무전탑에서 동료를 호출하고, 지원 칸에 동료를 태울 수 있어요.';
   $('endNext').textContent = C2_OPEN ? `${cycName(c + 1)} 시작` : '마을로';
@@ -1493,12 +1557,20 @@ let support = 0;        // 연패 지원 병력
 function tryStart(L, opts = {}) {
   if (modalOpen() || (!opts.sceneRoute && continueSceneRoute())) return;
   const cyc = opts.cycle || data.cycle;
-  if (cyc > 1 && !C2_OPEN) { toast('2회차는 준비 중이에요. 1회차 레벨과 원정 지도는 계속 할 수 있어요', 2600); goTitle(); return; }   // BT-C: C1(115판)까지
+  if (cyc === 1 && L > P01_END && !firstVillageUnlocked()) {
+    afterStory(goTitle);
+    return;
+  }
+  if (cyc > 1 && !C2_OPEN) { toast('2회차는 준비 중이에요. 1회차는 계속 플레이할 수 있어요.', 2600); goTitle(); return; }   // BT-C: C1(115판)까지
   opts = { ...opts, cycle: cyc };
   const r = pendingRun();
   if (terminalSavedRun(r)) { resumeRun(); return; }
   // Menu exit never auto-opens a story; defer unseen after-scenes to the next deliberate sortie.
   if (['title','levels','quests'].includes(mode) && !opts.sceneRoute && !opts.afterStoryDone && story.playAfter(() => tryStart(L,{...opts,afterStoryDone:true}))) return;
+  if (['title','levels','quests'].includes(mode) && !opts.sceneRoute) {
+    const id = newlyEarned()[0];
+    if (id && openJoin(id)) { joinAfter = () => tryStart(L, {...opts, afterStoryDone:true}); return; }
+  }
   const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true}),{sceneCard:{cycle:cyc,L}});
   if (!opts.quick && !opts.sceneRoute && story.playCard(cyc, L, afterCard)) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
   if (!r) { startLevel(L, opts); return; }
@@ -2101,7 +2173,7 @@ const testUnl = (() => {
 })();
 const endlessParam = testUnl.endless || testUnl.unl != null;
 const testRun = () => testUnl.unl != null || testUnl.relics != null || testUnl.hold != null;   // 시험 옵션으로 연 판(알림 기록을 올리지 않는다)
-function endlessOpen() { return endedCycles(data) >= 1 || endlessParam; }
+function endlessOpen() { return (endedCycles(data) >= 1 && (data.endSeen | 0) >= 1) || endlessParam; }
 /* BT-C: 원정 지도는 지역 · 등급(segInfo)이 1회차 115판과 아직 맞지 않아 닫아 둔다(시험 주소 ?endless=1만). 펫 등 엔딩 뒤 보상은 endlessOpen 그대로 */
 function endlessMapOpen() { return endlessParam; }
 function endlessBest() { const e = data.endless || {}; return { best: e.best | 0, bestN: Math.floor(Number(e.bestN) || 0), runs: e.runs | 0 }; }
@@ -4554,11 +4626,14 @@ on('pSaveQuit', () => {
 const afterStory = (fn) => {
   if(continueSceneRoute())return;
   // BT-C(2026-12-14): 첫 승리의 회상 프롤로그는 보고 다음 판으로 — 마을은 P01 L15(대왕 우락이)를 깨고 정착한 뒤 처음 연다
-  if (settleDue(data)) fn = () => { goTitle(); townView.showFirstReturn(); };
+  if (settleDue(data)) fn = () => { goTitle(true); townView.showFirstReturn(); };
   if (!story.playAfter(fn)) fn();
 };
-/* 결과에서 메뉴/마을로: 즉시 이동. 미열람 서사는 다음 출격에서 이어간다. */
-function resultToTown() { goTitle(true); }
+/* 일반 메뉴는 곧바로 이동한다. 첫 마을이 실제로 열리는 L15만 정착 장면을 끝낸다. */
+function resultToTown() {
+  if (s?.phase === 'won' && settleDue(data)) { afterStory(() => goTitle(true)); return; }
+  goTitle(true);
+}
 on('resPrimary', () => {
   if (isEndless()) { startEndless({ quick: true }); return; }
   const won = s.phase === 'won';
@@ -4602,8 +4677,12 @@ on('cardHero', () => {
   openLoad();
 });
 on('cardGo', () => { if (mode === 'card') begin(run && run.mode !== 'endless' ? run.L : run ? 0 : curProg().cur); });
-on('joinTake', () => { sfx.click(); closeJoin(true); });
-on('joinLater', () => { sfx.click(); closeJoin(false); });
+on('joinConfirm', () => { sfx.click(); confirmJoin(); });
+on('joinInspect', () => { sfx.click(); setJoinDetails($('joinDetails').hidden); });
+on('joinSkip', () => joinPresentation?.skip());
+on('joinMotionContinue', () => joinPresentation?.skip());
+on('joinMotionFrame', () => joinPresentation?.skip());
+on('joinReplay', () => { if (!joinWritePending && $('joinDetails').hidden) void joinPresentation?.play(); });
 on('storeChip', () => {
   const full = storageMode() === 'full';
   notice(full ? '저장 공간이 가득 찼어요' : '저장이 꺼져 있어요',
@@ -4649,15 +4728,21 @@ function start() {
   applySettings();
   resize();
   prepBiome(curProg().cur, data.cycle);   // 이어 할 레벨의 지역(첫 화면이 떠 있는 동안)
-  goTitle();
+  goTitle(false, true);
   const ready = app.status === 'ready' && !app.readOnly;
   // 규칙(SIM)이 바뀌기 전에 저장한 판은 이어 할 수 없다 — 조용히 사라지지 않게 알린다(진 판으로 세지 않는다)
   const stale = ready ? app.active() : null;
   if (stale && stale.kind === 'battle' && !usableRun(stale)) discardUnusable().then((a) => { if (a) toast(`게임이 업데이트돼서 하던 판(레벨 ${a.payload?.L ?? '?'})은 처음부터 다시 해요`, 3600); renderTitle(); });
   // 보관된 방어전 결과 · 정산 대기는 goTitle이 먼저 알린다
-  // 첫 출격(PLAN.md 3.6a): 새 진행은 메뉴 · 대화 없이 L1로 바로(첫 입력까지 느린 진행) — 손상 · 읽기 전용 · 하던 판이 있으면 마을부터
-  const autoFirst = ready && !app.active() && !app.game().app.sceneSession && !app.game().app.sceneRoute && !pendingRaidResult() && firstSortie(data);   // 보던 장면이 남아 있으면 마을에서 그 장면부터
-  if (autoFirst) startLevel(1, { quick: true, cycle: 1 });
+  // C1-P01 starts with the approved opening, not a post-victory flashback.
+  // A reload can leave either a committed scene or its hub continuation.
+  const bootStory = app.game().app.sceneSession, bootRoute = app.game().app.sceneRoute;
+  const autoFirst = ready && !app.active() && (!bootStory || bootStory.occurrenceId === 'prologue')
+    && (!bootRoute || bootRoute.kind === 'hub') && !pendingRaidResult() && firstSortie(data);
+  if (autoFirst) {
+    const launch = () => { if (mode === 'title' && !app.readOnly && !app.active() && firstSortie(data)) startLevel(1, { quick: true, cycle: 1 }); };
+    if (!continueSceneRoute(launch) && !story.playFirst(launch)) launch();
+  }
   // 난이도 개편 뒤 처음 열었을 때 한 번: 기존 플레이어에게 무엇이 바뀌었는지(영웅 합류 안내 다음 차례에 — nextJoinNotice)
   if (!autoFirst && ready && hasTags() && (data.seenSim | 0) < SIM) {
     if (data.maxL > 1) balanceNote = true;

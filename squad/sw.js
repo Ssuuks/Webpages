@@ -1,13 +1,17 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.110.4';
+const VERSION = 'squad-v2.110.10';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
+  './assets/vn-player.js', './assets/join-art.js', './assets/vn-surfaces.css',
+  './assets/vn-ui/record-card.svg', './assets/vn-ui/archive-seal.svg', './assets/vn-ui/completion-medal-v02.webp',
+  './assets/vn-ui/dialogue-frame.svg', './assets/vn-ui/speaker-plate.svg', './assets/vn-ui/control-button.svg', './assets/vn-ui/divider.svg',
+  './assets/join-ui/title-laurel.svg', './assets/join-ui/quote-frame.svg', './assets/join-ui/motion-frame.svg', './assets/join-ui/button-gold.svg', './assets/join-ui/button-navy.svg', './assets/join-ui/identity-plaque.svg', './assets/join-ui/sparkles.svg', './assets/town/join-backdrop-v01.webp', './assets/vn-player.css', './art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png',
   './assets/main.js', './assets/core.js', './assets/render.js', './assets/view.js',
   './assets/domain/progress.js', './assets/domain/settlement.js', './assets/domain/defense.js', './assets/domain/village.js', './assets/battle/campaign-quest-facts.js',
   './assets/domain/wallet.js', './assets/catalog/wallet-data.js',
   './assets/domain/narrative-context.js', './assets/domain/narrative-condition.js', './assets/domain/scene.js',
-  './assets/domain/relationship.js', './assets/domain/notice.js', './assets/domain/telemetry.js', './assets/catalog/narrative-data.js',
+  './assets/domain/relationship.js', './assets/domain/notice.js', './assets/domain/telemetry.js', './assets/catalog/narrative-data.js', './assets/catalog/narrative-product.js',
   './assets/catalog/compile.js', './assets/catalog/sample-schema.js', './assets/catalog/sample-data.js',
   './assets/catalog/battle-common.js',
   './assets/catalog/battle-allies.js',
@@ -59,11 +63,17 @@ const TOWN_PLATES = new Set([
   './assets/town/scene-tent.webp', './assets/town/scene-wood.webp',
   './assets/town/scene-stone.webp', './assets/town/scene-steel.webp',
 ].map((path) => new URL(path, self.registration.scope).href));
+const DEV_VN = new URL('./dev/vn', self.registration.scope).pathname;
+const SHELL_PATHS = new Set(SHELL.map((path) => new URL(path, self.registration.scope).pathname));
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const plateLoads = new Map();
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).catch(() => {}));
-  self.skipWaiting();
+  // Bypass the HTTP cache while warming a coherent shell. A previously
+  // installed worker can have older ESM files that are still HTTP-fresh.
+  const shell = SHELL.map((path) => new Request(path, { cache: 'reload' }));
+  e.waitUntil(caches.open(VERSION)
+    .then((cache) => cache.addAll(shell))
+    .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
@@ -80,7 +90,11 @@ self.addEventListener('fetch', (e) => {
   }
   if (FONT_HOSTS.includes(url.hostname)) { e.respondWith(cacheFirst(req)); return; }
   if (url.origin !== self.location.origin || !url.pathname.includes('/squad/')) return;
-  e.respondWith(fetch(req).then((res) => {
+  if (url.pathname === DEV_VN || url.pathname.startsWith(DEV_VN + '/')) return;
+  // Network-first still revalidates shell files instead of mixing a prior
+  // HTTP-cache entry with ESM imports from the newly installed worker.
+  const shellRequest = SHELL_PATHS.has(url.pathname);
+  e.respondWith(fetch(req, shellRequest ? { cache: 'no-cache' } : undefined).then((res) => {
     if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {}); }
     return res;
   }).catch(() => caches.match(req, { ignoreSearch: true })

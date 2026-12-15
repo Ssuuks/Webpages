@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 720">
+<defs><linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#27394e"/><stop offset="1" stop-color="#e19367"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h540v720H0z"/><circle fill="#f6cf8b" cx="363" cy="282" r="68"/>
+<path fill="#435260" d="m0 428 147-113 116 122 132-77 145 94v266H0z"/><path fill="#263f49" d="m0 550 162-88 160 103 218-72v227H0z"/>
+<path fill="#eac780" d="m367 546 18-14 18 14v21h-36z"/>
+<text x="270" y="675" text-anchor="middle" fill="#fff3dc" font-family="sans-serif" font-size="25">CG 전환 시험용</text>
+</svg>

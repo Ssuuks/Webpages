@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "batch": "BT-ART-07",
+  "category": "unresolved-midbosses-and-parade-v04",
+  "baseMain": "e2b6f1d712e08dc454fa62473b5fe338e04a980e",
+  "continuedPullRequest": 417,
+  "status": "CANDIDATE_NOT_READY",
+  "candidateCount": 7,
+  "runtimeReady": false,
+  "productApplied": false,
+  "dimensionsNote": "108x104 is a preview cell aligned to the existing BT-ART boss candidate sheets; it is not a confirmed runtime/display contract.",
+  "combatIdentity": "No combat IDs, asset keys, catalog entries, encounter assignments, or patterns are assigned by this batch.",
+  "frameContract": "Single static neutral idle pose only. No attack, wind-up, impact, throw, jump, stomp, telegraph, damage, or defeat frames.",
+  "assets": [
+    {
+      "candidateName": "lost-giant",
+      "displayName": "길 잃은 거인",
+      "world": "P01",
+      "status": "CANDIDATE_NOT_READY",
+      "approvedReference": {
+        "path": "squad/art-concepts/br-world/c1-p01/sand-pass-midboss-v01.webp",
+        "sha256": "e005771a06a55aaf34b0fa7f3e4db59fbe192f3f7f4f43b38d122b3b4d2f82f5",
+        "verifiedFromMain": "e2b6f1d712e08dc454fa62473b5fe338e04a980e"
+      },
+      "sprite": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-07/midbosses/lost-giant-candidate.png",
+        "logicalCell": [
+          108,
+          104
+        ],
+        "imageSize": [
+          108,
+          104
+        ],
+        "frameCount": 1,
+        "frameName": "idle-neutral",
+        "anchor": {
+          "x": 54,
+          "y": 101
+        },
+        "pose": "neutral standing; travel load at rest",
+        "attackFrames": [],
+        "paletteLimit": 64,
+        "alpha": "transparent",
+        "productApplied": false,
+        "runtimeReady": false,
+        "sha256": "37777cb54b8c4a7a68b8db8e769d0c89139e69c84f31480e2c4eba06060094fd",
+        "bytes": 15799
+      },
+      "processing": {
+        "fitBox": [
+          183,
+          21,
+          1088,
+          1234
+        ],
+        "scaledPixels": [
+          75,
+          100
+        ],
+        "cellOffset": [
+          16,
+          1
+        ],
+        "method": "alpha threshold 224, one-source-pixel inward edge trim, proportional LANCZOS downscale, 64-color quantization without dithering"
+      },
+      "imageGenMaster": {
+        "sha256": "7734bb31080115cc6704f0eef8933cf1a480f5bebea6c291983dea0bd83473f4",
+        "bytes": 1506107,
+        "retainedInWorkspace": true,
+        "repositoryCopy": false
+      }
+    },
+    {
+      "candidateName": "yeti",
+      "displayName": "설인",
+      "world": "P02",
+      "status": "CANDIDATE_NOT_READY",
+      "approvedReference": {
+        "path": "squad/art-concepts/br-world/c1-p02/yeti-concept-v01.png",
+        "sha256": "eaff3d03a67d180c14635fe769e3db3a44d48a5892a11d7ee06d7dfb9415a3e5",
+        "verifiedFromMain": "e2b6f1d712e08dc454fa62473b5fe338e04a980e"
+      },
+      "sprite": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-07/midbosses/yeti-candidate.png",
+        "logicalCell": [
+          108,
+          104
+        ],
+        "imageSize": [
+          108,
+          104
+        ],
+        "frameCount": 1,
+        "frameName": "idle-neutral",
+        "anchor": {
+          "x": 54,
+          "y": 101
+        },
+        "pose": "neutral grounded idle; no lunge",
+        "attackFrames": [],
+        "paletteLimit": 64,
+        "alpha": "transparent",
+        "productApplied": false,
+        "runtimeReady": false,
+        "sha256": "76b5c365aad6c52c20c2012d64177bfa497514a23e15394d9a96ed79576e94b0",
+        "bytes": 18279
+      },
+      "processing": {
+        "fitBox": [
+          32,
+          105,
+          1250,
+          1133
+        ],
+        "scaledPixels": [
+          102,
+          86
+        ],
+        "cellOffset": [
+          3,
+          15
+        ],
+        "method": "alpha threshold 224, one-source-pixel inward edge trim, proportional LANCZOS downscale, 64-color quantization without dithering"
+      },
+      "imageGenMaster": {
+        "sha256": "d078a29af5f34a7415852a7ad1c9ab1b791a1527a8bd8cd86d1e597c096ba188",
+        "bytes": 1366208,
+        "retainedInWorkspace": true,
+        "repositoryCopy": false
+      }
+    },
+    {
+      "candidateName": "demolition-worker",
+      "displayName": "철거 작업자",
+      "world": "P03",
+      "status": "CANDIDATE_NOT_READY",
+      "approvedReference": {
+        "path": "squad/art-concepts/br-world/c1-p03/city-midboss-v01.webp",
+        "sha256": "7f492eed6a3be4de9239a75b9d5c0153a67a327bdd2ac6ed9336caf1da434f1c",
+        "verifiedFromMain": "e2b6f1d712e08dc454fa62473b5fe338e04a980e"
+      },
+      "sprite": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-07/midbosses/demolition-worker-candidate.png",
+        "logicalCell": [
+          108,
+          104
+        ],
+        "imageSize": [
+          108,
+          104
+        ],
+        "frameCount": 1,
+        "frameName": "idle-neutral",
+        "anchor": {
+          "x": 54,
+          "y": 101
+        },
+        "pose": "neutral standing; machine arm lowered",
+        "attackFrames": [],
+        "paletteLimit": 64,
+        "alpha": "transparent",
+        "productApplied": false,
+        "runtimeReady": false,
+        "sha256": "e459401ad9a7bb864dd5acdc86e8e5905ab6a453cc51e0ac4a589da7c2f379e2",
+        "bytes": 13885
+      },
+      "processing": {
+        "fitBox": [
+          171,
+          19,
+          1134,
+          1213
+        ],
+        "scaledPixels": [
+          81,
+          100
+        ],
+        "cellOffset": [
+          13,
+          1
+        ],
+        "method": "alpha threshold 224, one-source-pixel inward edge trim, proportional LANCZOS downscale, 64-color quantization without dithering"
+      },
+      "imageGenMaster": {
+        "sha256": "bc7af3a5cf15aaf900cb7b14cc765ee361e80b1fcac1239184252344afc84f6f",
+        "bytes": 1093060,
+        "retainedInWorkspace": true,
+        "repositoryCopy": false
+      }
+    },
+    {
+      "candidateName": "mycelium-giant",
+      "displayName": "균사 거인",
+      "world": "P04",
+      "status": "CANDIDATE_NOT_READY",
+      "approvedReference": {
+        "path": "squad/art-concepts/br-world/c1-p04/mycelium-giant-concept-v01.png",
+        "sha256": "25fdd762269e172cec333db8ddc3edf3611b92f46f380c2d1304f9679d666c00",
+        "verifiedFromMain": "e2b6f1d712e08dc454fa62473b5fe338e04a980e"
+      },
+      "sprite": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-07/midbosses/mycelium-giant-candidate.png",
+        "logicalCell": [
+          108,
+          104
+        ],
+        "imageSize": [
+          108,
+          104
+        ],
+        "frameCount": 1,
+        "frameName": "idle-neutral",
+        "anchor": {
+          "x": 54,
+          "y": 101
+        },
+        "pose": "neutral standing; arms lowered",
+        "attackFrames": [],
+        "paletteLimit": 64,
+        "alpha": "transparent",
+        "productApplied": false,
+        "runtimeReady": false,
+        "sha256": "9530189e3da18580726965b63abe0ee13163ea63cd107e86e206fff859b1d9f4",
+        "bytes": 12564
+      },
+      "processing": {
+        "fitBox": [
+          240,
+          24,
+          1055,
+          1206
+        ],
+        "scaledPixels": [
+          69,
+          100
+        ],
+        "cellOffset": [
+          19,
+          1
+        ],
+        "method": "alpha threshold 224, one-source-pixel inward edge trim, proportional LANCZOS downscale, 64-color quantization without dithering"
+      },
+      "imageGenMaster": {
+        "sha256": "91ef00282bede1c741ee373767cf629d2bb193b842e1ca4a516c70bbbf2ce115",
+        "bytes": 1038289,
+        "retainedInWorkspace": true,
+        "repositoryCopy": false
+      }
+    },
+    {
+      "candidateName": "coal-laborer-giant",
+      "displayName": "석탄 노동 거인",
+      "world": "P05",
+      "status": "CANDIDATE_NOT_READY",
+      "approvedReference": {
+        "path": "squad/art-concepts/br-world/c1-p05/coal-laborer-miniboss-v02.webp",
+        "sha256": "9dbd2d875c858138f135ccbe618bb41cd730ad3f75da3b0368995b1270df1bcf",
+        "verifiedFromMain": "e2b6f1d712e08dc454fa62473b5fe338e04a980e"
+      },
+      "sprite": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-07/midbosses/coal-laborer-giant-candidate.png",
+        "logicalCell": [
+          108,
+          104
+        ],
+        "imageSize": [
+          108,
+          104
+        ],
+        "frameCount": 1,
+        "frameName": "idle-neutral",
+        "anchor": {
+          "x": 54,
+          "y": 101
+        },
+        "pose": "neutral resting pose; shovel lowered beside body",
+        "attackFrames": [],
+        "paletteLimit": 64,
+        "alpha": "transparent",
+        "productApplied": false,
+        "runtimeReady": false,
+        "sha256": "846a7d1ae9617dd6f6997793c9f28fe84dbeaf99958af77d9178d880720da927",
+        "bytes": 15438
+      },
+      "processing": {
+        "fitBox": [
+          177,
+          17,
+          1076,
+          1218
+        ],
+        "scaledPixels": [
+          75,
+          100
+        ],
+        "cellOffset": [
+          16,
+          1
+        ],
+        "method": "alpha threshold 224, one-source-pixel inward edge trim, proportional LANCZOS downscale, 64-color quantization without dithering"
+      },
+      "imageGenMaster": {
+        "sha256": "1ab8f7d16918c0821be22ba76d97e614e42edeff591d99318c9f5bc818d4125b",
+        "bytes": 1496289,
+        "retainedInWorkspace": true,
+        "repositoryCopy": false
+      }
+    },
+    {
+      "candidateName": "band-conductor",
+      "displayName": "악단 지휘자",
+      "world": "P06",
+      "status": "CANDIDATE_NOT_READY",
+      "approvedReference": {
+        "path": "squad/art-concepts/br-world/c1-p06/conductor-miniboss-v01.webp",
+        "sha256": "a4b99b089231952faade48e3e25e384938dd12bb23afa421b6d7dfd02b36a230",
+        "verifiedFromMain": "e2b6f1d712e08dc454fa62473b5fe338e04a980e"
+      },
+      "sprite": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-07/midbosses/band-conductor-candidate.png",
+        "logicalCell": [
+          108,
+          104
+        ],
+        "imageSize": [
+          108,
+          104
+        ],
+        "frameCount": 1,
+        "frameName": "idle-neutral",
+        "anchor": {
+          "x": 54,
+          "y": 101
+        },
+        "pose": "neutral standing; baton lowered",
+        "attackFrames": [],
+        "paletteLimit": 64,
+        "alpha": "transparent",
+        "productApplied": false,
+        "runtimeReady": false,
+        "sha256": "0fb8b9e2a1d9e08a23454475fa984e9d3dc682025406bad6e648ff7aa7205993",
+        "bytes": 10566
+      },
+      "processing": {
+        "fitBox": [
+          221,
+          58,
+          890,
+          1192
+        ],
+        "scaledPixels": [
+          59,
+          100
+        ],
+        "cellOffset": [
+          24,
+          1
+        ],
+        "method": "alpha threshold 224, one-source-pixel inward edge trim, proportional LANCZOS downscale, 64-color quantization without dithering"
+      },
+      "imageGenMaster": {
+        "sha256": "83cce304145babb951eb07d5e45632069e81c5260128d3b584e2da6c65b4f8fc",
+        "bytes": 801960,
+        "retainedInWorkspace": true,
+        "repositoryCopy": false
+      }
+    },
+    {
+      "candidateName": "parade-final-v04",
+      "displayName": "퍼레이드 최종보스 V04",
+      "world": "P06",
+      "status": "CANDIDATE_NOT_READY",
+      "approvedReference": {
+        "path": "squad/art-concepts/br-boss/parade/parade-final-boss-v04.webp",
+        "sha256": "2fc7160f91a673f210bebd681d7e3a5023e43531db40a8cb3f0d4cd875bd2b30",
+        "verifiedFromMain": "e2b6f1d712e08dc454fa62473b5fe338e04a980e"
+      },
+      "sprite": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-07/final-boss/parade-final-v04-candidate.png",
+        "logicalCell": [
+          108,
+          104
+        ],
+        "imageSize": [
+          108,
+          104
+        ],
+        "frameCount": 1,
+        "frameName": "idle-neutral",
+        "anchor": {
+          "x": 54,
+          "y": 101
+        },
+        "pose": "stationary idle object; no attack motion",
+        "attackFrames": [],
+        "paletteLimit": 64,
+        "alpha": "transparent",
+        "productApplied": false,
+        "runtimeReady": false,
+        "sha256": "88a5878d0144825726113130318860c86ea5895618669b35af9ba10a971a7e09",
+        "bytes": 21715
+      },
+      "processing": {
+        "fitBox": [
+          77,
+          12,
+          1187,
+          1203
+        ],
+        "scaledPixels": [
+          93,
+          100
+        ],
+        "cellOffset": [
+          7,
+          1
+        ],
+        "method": "alpha threshold 224, one-source-pixel inward edge trim, proportional LANCZOS downscale, 64-color quantization without dithering"
+      },
+      "imageGenMaster": {
+        "sha256": "7d9dc381ba73f20cff221c18fae29992ee99d54ad73434ce157e36604a5dbfb3",
+        "bytes": 1922758,
+        "retainedInWorkspace": true,
+        "repositoryCopy": false
+      }
+    }
+  ],
+  "comparisonOrder": [
+    "lost-giant",
+    "yeti",
+    "demolition-worker",
+    "mycelium-giant",
+    "coal-laborer-giant",
+    "band-conductor",
+    "parade-final-v04"
+  ],
+  "comparisonFiles": {
+    "1x": "squad/art-concepts/remaster/batches/BT-ART-07/comparison-1x.png",
+    "2x": "squad/art-concepts/remaster/batches/BT-ART-07/comparison-2x.png"
+  },
+  "excluded": [
+    {
+      "subject": "도약 적",
+      "reason": "FOE-BOARD 미채택; 이번 후보 제작에서 제외"
+    }
+  ],
+  "review": "All seven candidates were visually checked at 1x and 2x. The coal-laborer draft was corrected to restore the approved shovel and remove invented headgear. No runtime or behavior review is implied.",
+  "generator": "OpenAI built-in ImageGen; original approved design supplied as identity reference; existing BT-ART sprite comparison supplied as pixel-style reference.",
+  "promptSummary": "One static neutral idle pose per subject, full silhouette, true transparent background, existing game pixel-art language. No attack/action frames or new gameplay decisions."
+}

@@ -954,9 +954,9 @@ export const PET_SLOTS = [0, 3000, 8000];
    누구든 대장으로도 지원으로도 나간다 — 대장 키트는 HEROES, 지원 솜씨는 PETS(단계 4부터 아홉 모두). id는 그대로(옛 저장의 heroes · pets와 같은 id). 차례 = 합류 차례.
    kind: 결(공격 · 방어 · 운영) · join: 합류(1회차 그 레벨을 깨면 / 별) · lead · sup: 그 자리에 나갈 수 있나 */
 export const MATES = {
-  mungchi: { name: '뭉치', kind: '운영', join: { type: 'clear', L: 2 }, lead: true, sup: true },
-  fox: { name: '모루', kind: '공격', join: { type: 'clear', L: 3 }, lead: true, sup: true },
-  bori: { name: '보리', kind: '방어', join: { type: 'clear', L: 8 }, lead: true, sup: true },
+  mungchi: { name: '뭉치', kind: '운영', join: { type: 'clear', L: 1 }, lead: true, sup: true },
+  fox: { name: '모루', kind: '공격', join: { type: 'clear', L: 5 }, lead: true, sup: true },
+  bori: { name: '보리', kind: '방어', join: { type: 'stars', n: 50 }, lead: true, sup: true },
   penguin: { name: '방울', kind: '공격', join: { type: 'clear', L: 14 }, lead: true, sup: true },
   nabi: { name: '나비', kind: '공격', join: { type: 'stars', n: 30 }, lead: true, sup: true },
   cat: { name: '쪽지', kind: '운영', join: { type: 'clear', L: 23 }, lead: true, sup: true },

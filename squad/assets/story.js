@@ -1,3 +1,4 @@
+import { levelAt } from './c1.js';
 /* 이야기 · 대사 한곳(PLAN.md 1절 — 한국어는 DOM에서만, 판 안(캔버스)에는 글이 없다). 글의 정본은 lore/(CHARACTERS.md · SCENARIO.md). 글과 조건만 — 셈은 chronicle.js, 화면은 storyview.js.
    단계 3: 동료의 '호출' 한 줄(그 동료의 신호를 처음 받을 때)과 5성 한 줄(공명이 열릴 때).
    단계 2: 장면(SCENES) · 말하는 사람(WHO) · 녹음 조각(TAPES) · 기억할 이름(GRAVES) · 주민 명부 풀(ROLL) · 레벨 카드 한 줄(CARD_LINES) · 장 끝 보상 띠 글(UNLOCK_ITEMS) · 원정 새벽 띠(DAWN_BAND) */
@@ -40,6 +41,9 @@ export const WHO = {
   haru: { name: '하루', color: '#F7C6D9' },
   bcast: { name: '밤 방송', color: '#D6A8FF' },
   radio: { name: '무전', color: '#9FB4C8' },
+  medic: { name: '의료 인력', color: '#8FD3FF' },
+  resident: { name: '주민', color: '#D6C6A5' },
+  p01Elder: { name: '할머니', color: '#E8D9B0' },
   urak: { name: '우락이', color: '#E3B25C' },
   bingsu: { name: '빙수', color: '#BFE6FF' },
   jangchang: { name: '와장창', color: '#C9A27A' },
@@ -51,39 +55,8 @@ export const WHO = {
   folk: { name: '주민', color: '#E0D6C2' },
 };
 
-/* ---------- 녹음 조각 여섯(STORY.md 10.4 · lore/SCENARIO.md 4.3) ----------
-   2회차 대왕을 그 회차에서 처음 깰 때마다 하나. 저장하지 않고 2회차 진행에서 셈한다. noise: 3장 끝(딸깍)까지는 잡음만 보인다 */
-export const TAPES = [
-  null,
-  { id: 'tape1', noise: true, title: '녹음 조각 1 — 불꽃', lines: [
-    { who: 'sfx', text: '환호 소리. 퍼레이드 음악.' },
-    { who: 'sfx', text: '펑 — 불꽃이 엉뚱한 쪽으로 솟는다.' },
-    { who: 'sfx', text: '환호가 비명으로 바뀐다. 퍼레이드 음악은 멈추지 않는다.' },
-  ] },
-  { id: 'tape2', noise: true, title: '녹음 조각 2 — 중계 기지', lines: [
-    { who: 'radio', text: '공원 구조 신호. 화재, 정전.' },
-    { who: 'radio', text: '대기하라. 규정상 출동 불가.' },
-    { who: 'nabi', text: '…알았다, 대기한다.' },
-  ] },
-  { id: 'tape3', title: '녹음 조각 3 — 주출구', lines: [
-    { who: 'radio', text: '주출구 임시 폐쇄. 손님은 완충 구역에 대기. 옆 출구로 나눠 보낸다.' },
-    { who: 'bcast', text: '잠시만 기다려 주십시오.' },
-  ] },
-  { id: 'tape4', title: '녹음 조각 4 — 완충 구역', lines: [
-    { who: 'sfx', text: '차고 앞 어둠 속, 누군가 수를 센다.' },
-    { who: 'cmd', text: '…열하나, 열둘. 다 있어요. 같이 있으면 괜찮아요. 곧 문 열어 드릴게요.' },
-  ] },
-  { id: 'tape5', title: '녹음 조각 5 — 발전소', lines: [
-    { who: 'radio', text: '20:41 과부하. 보호 장치 동작, 송전 차단.' },
-    { who: 'sfx', text: '일지 메모 — 정기 점검: 축제 끝나고(본사).' },
-    { who: 'sfx', text: '조각 1이 다르게 들린다. 불꽃 오발은 정전의 시작이었다.' },
-  ] },
-  { id: 'tape6', title: '녹음 조각 6 — 마지막', lines: [
-    { who: 'haru', text: '가! 사람들 데리고 가!' },
-    { who: 'sfx', text: '뭉치의 확성기가 울린다.' },
-    { who: 'bcast', text: '아직 나가지 못한 손님이 계십니다… 돌아오—' },
-  ] },
-];
+// C2 녹음 조각은 제품 승인 전에는 배포하지 않는다.
+export const TAPES = [];
 
 /* ---------- 장 끝 보상 띠(STORY.md 9절): 열린 것 · 처음 써 볼 곳. soon: 아직 없는 것(단계 7 · 8) — 띠에 오르지 않는다 ---------- */
 export const UNLOCK_ITEMS = {
@@ -110,11 +83,6 @@ export const CARD_LINES = {
     '', '표지판에 없는 마을 이름이 적혀 있다.', '경계등이 돈다. 아무도 없는데.', '양복 차림 좀비들이 무너진 벽돌을 다시 쌓는다. 밤마다.',
     '나무에서 누가 이름을 부른다. 아무도 대답하지 않는다.', '연료가 없는데 발전소가 돈다. 퇴근 종이 울리지 않는다.', '회전목마가 혼자 돈다. 객석은 비었는데 박수 소리가 난다.',
   ],
-  2: [
-    '', '그날 밤의 우락이 — 공원에 간 가족을 “아무도 못 돌아온다”며 정류장 줄에 묶는다.', '그날 밤의 빙수 — 구조 신호를 못 들은 척하는 경계가 돈다.',
-    '그날 밤의 와장창 — “사상자 없음”을 세우는 공사가 한창이다.', '그날 밤의 뽀글이 — 추모비를 통째로 삼키려는 숲.', '그날 밤의 화르륵 — 20시 41분에 멈추는 심장.',
-    '밤 방송이 기다린다 — 끝나지 않는 마지막 퍼레이드.',
-  ],
 };
 
 /* ---------- 장면(STORY.md 3.4 · lore/SCENARIO.md) ----------
@@ -124,83 +92,286 @@ export const CARD_LINES = {
    lines: { who, text } · { tape: n }(그 녹음 조각의 줄이 그 자리에 들어간다). 순서가 이야기의 차례다 — 같은 때에 걸린 장면은 이 차례로 나온다.
    recall: true — 지난 일을 돌아보는 회상(화면이 다르게 보일 수 있다). 프롤로그는 첫 출격(L1)을 이긴 결과 뒤에 '첫 출격 직전'의 회상으로 나온다(PLAN.md 3.6a) */
 export const SCENES = [
-  { id: 'prologue', grp: '프롤로그', title: '수를 세는 사람', when: { cycle: 1, L: 1, clear: true }, recall: true, lines: [
-    { who: 'narr', text: '회상 — 첫 출격 직전, 모래 고개 기슭의 피난 캠프. 아주 작은 목소리가 수를 센다.' },
-    { who: 'cmd', text: '…서른아홉, 마흔, 마흔하나. …하나, 둘, 셋…' },
-    { who: 'narr', text: '확성기 잡음.' },
-    { who: 'mungchi', text: '일어나! 일어나라고! …오, 눈 떴다! 방금 뭐 셌어? 숫자? 좋아, 너 오늘부터 지휘관!' },
-    { who: 'narr', text: '촌장 할머니가 지휘관을 오래 본다. 그러다 고개를 돌린다.' },
-    { who: 'chief', text: '…자네, 어디서 본 얼굴인디.' },
-    { who: 'chief', text: '길에 잠든 사람들이 천지여. 혼자 두지 마. 혼자 두면 먹혀.' },
-    { who: 'mungchi', text: '많이 뭉칠수록 안 먹혀! 그래서 숫자부대야. 숫자부대, 돌격!' },
-    { who: 'narr', text: '다시 지금. 첫 출격에서 돌아온 피난 캠프.' },
+  // C1-P01: approved opening before L1, then Mungchi's lifecycle scene after the L1 grant.
+  { id: 'prologue', grp: '프롤로그', title: '수를 세는 사람', when: { unlock: 'first' }, lines: [
+    {"who":"cmd","text":"…서른아홉, 마흔, 마흔하나. …하나, 둘, 셋……."},
+    {"who":"sfx","text":"확성기 잡음."},
+    {"who":"mungchi","text":"일어나! 일어나라고!"},
+    {"who":"mungchi","text":"오, 눈 떴다! 방금 숫자 셌어?"},
+    {"who":"mungchi","text":"잘됐네! 사람 모으러 갈 건데, 네가 숫자 좀 세 줘!"},
+    {"who":"mungchi","text":"좋아, 너 오늘부터 지휘관!"},
+    {"who":"mungchi","text":"총은 우리가 쏠 테니까, 사람 많이 모이는 쪽으로 이끌어 줘!"},
+    {"who":"mungchi","text":"숫자부대, 돌격!"},
+    {"who":"narr","text":"사람들이 환호하며 달려 나간다."},
   ] },
 
-  { id: 'join_mungchi', grp: '1회차 1장 · 모래 고개', title: '뭉치 합류 — 피난 캠프', when: { join: 'mungchi' }, lines: [
-    { who: 'mungchi', text: '봤지? 숫자는 거짓말 안 해. 이제 내가 앞장선다!' },
+  { id: 'join_mungchi', grp: '1회차 1장 · 모래 고개', title: '뭉치 합류', when: { join: 'mungchi' }, lines: [
+    {"who":"narr","text":"전투가 끝나고 사람들이 모인다. 뭉치가 출발하려는데 지휘관이 손을 들어 멈춰 세운다."},
+    {"who":"narr","text":"조금 떨어진 곳에서 뒤늦게 돌아오는 사람이 보인다."},
+    {"who":"mungchi","text":"어? 한 명 더 있었어?"},
+    {"who":"mungchi","text":"거기! 이리 와! 여기 자리 있어!"},
+    {"who":"narr","text":"마지막 사람이 부대에 합류한다. 지휘관이 그 사람까지 포함해 숫자를 센다."},
+    {"who":"mungchi","text":"오, 너 이런 거 잘한다?"},
+    {"who":"mungchi","text":"좋아! 앞으로 너는 숫자를 세고, 내가 사람들을 부를게."},
+    {"who":"mungchi","text":"아무도 빠뜨리지 말고 가자!"},
+    {"who":"mungchi","text":"봤지? 숫자는 거짓말 안 해. 이제 내가 앞장선다!"},
+    {"who":"mungchi","text":"힘들 땐 나한테 맡겨! 나도 한몫할 수 있거든!"},
   ] },
   // 밤 행렬(STORY.md 7 · lore/SCENARIO.md 5.1 — PLAN.md 단계 5): 첫 경보에 수비대가 생기는 순간(when.guard — 결과 화면 뒤 · 방어 시트 앞)
-  { id: 'raid_form', grp: '1회차 1장 · 모래 고개', title: '첫 행렬 — 수비대 결성', when: { guard: true }, lines: [
-    { who: 'narr', text: '밤. 고개 아래에서 북소리. 등불을 든 사람들이 줄지어 올라온다. 고깔을 쓰고, 웃고, 눈을 감고 있다.' },
-    { who: 'bcast', text: '(멀리, 지지직) 손님 여러분~ 아직 대기 중인 분들을 모시러 갑니다~' },
-    { who: 'chief', text: '마을 사람을 데려가려는 거여. 축제로. …혼자 자는 집부터.' },
-    { who: 'mungchi', text: '부대는 방금 들어왔는데! 경비대! …경비대 있어?' },
-    { who: 'narr', text: '주민들이 하나둘 손을 든다. 지휘관이 센다.' },
-    { who: 'cmd', text: '…여덟, 아홉, 열.' },
-    { who: 'mungchi', text: '좋아, 오늘부터 수비대! 총은 이쪽 끝이 앞이야!' },
+  { id: 'raid_form', grp: '1회차 2장 · 눈보라 기지', title: '첫 행렬 — 수비대 결성', when: { guard: true, minClear: levelAt(1, 5) }, lines: [
+    {"who":"narr","text":"귀환한 마을. 저녁, 그릇 부딪치는 소리와 집마다 작은 등불. 고개 아래 북소리가 들리자 주민이 문밖으로 내다본다. 고깔을 쓰고 웃으며 눈을 감은 사람들이 등불을 들고 줄지어 올라온다."},
+    {"who":"bcast","text":"손님 여러분~ 아직 대기 중인 분들을 모시러 갑니다~"},
+    {"who":"resident","text":"저 사람들, 우리 집 쪽으로 오는데요?"},
+    {"who":"resident","text":"길을 막아야 하는 거 아니에요?!"},
+    {"who":"p01Elder","text":"잠깐! 아직 밖에 있는 사람은?"},
+    {"who":"narr","text":"주민들이 서로의 얼굴을 확인한다. 할머니가 안쪽을 가리킨다."},
+    {"who":"p01Elder","text":"집에 혼자 있는 사람부터 데려와. 다 들어왔는지 확인하고 길을 막어!"},
+    {"who":"fox","text":"안으로 들어와요! 국밥집에 자리 많으니까!"},
+    {"who":"bori","text":"뛰지 마세요! 다치신 분들은 이쪽으로 오세요!"},
+    {"who":"narr","text":"뭉치가 확성기를 들어 올린다."},
+    {"who":"mungchi","text":"경비대! 앞으로 나와!"},
+    {"who":"narr","text":"아무도 나오지 않는다."},
+    {"who":"mungchi","text":"……아, 우리 아직 경비대 없지?"},
+    {"who":"narr","text":"주민 하나가 손을 들고 앞으로 나온다."},
+    {"who":"resident","text":"저도 싸우겠습니다."},
+    {"who":"narr","text":"다른 주민들도 그 옆에 선다. 지휘관이 자원한 수비대원을 센다."},
+    {"who":"cmd","text":"…여덟, 아홉, 열."},
+    {"who":"mungchi","text":"좋아! 오늘부터 너희는 우리 마을 수비대야!"},
+    {"who":"resident","text":"출격하실 때도 마을은 저희가 지키겠습니다. 우선 길목에 바리케이드를 놓을 자리부터 봐 둘게요."},
+    {"who":"mungchi","text":"좋아! 수비대도 우리처럼 훈련하면 더 든든해지겠지!"},
+  ] },
+  { id: 'br_fox_discover', grp: '1회차 1장 · 모래 고개', title: '무너진 휴게소', when: { cycle: 1, L: 5, beforeJoin: 'fox' }, lines: [
+    {"who":"narr","text":"휴게소에 다다르기 전, 뭉치가 길가의 낯익은 표지판을 가리킨다."},
+    {"who":"mungchi","text":"어? 저 표지판 아까도 봤는데?"},
+    {"who":"narr","text":"뭉치가 표지판 기둥에 작은 표시를 남긴다."},
+    {"who":"mungchi","text":"다음에 보면 알겠지!"},
+    {"who":"mungchi","text":"뭐, 일단 저기 사람부터 구하자!"},
+    {"who":"narr","text":"무너진 휴게소의 닫힌 문 안쪽에서 두드리는 소리가 들린다."},
+    {"who":"fox","text":"거기 사람 있어요? 문 앞에 뭐가 걸린 것 같은데."},
+    {"who":"narr","text":"모루가 문에서 한 걸음 물러난다."},
+    {"who":"fox","text":"밖에 위험한 게 있으면 먼저 처리해요. 안에 있는 사람들은 제가 챙길게요."},
   ] },
   { id: 'join_fox', grp: '1회차 1장 · 모래 고개', title: '모루 합류 — 무너진 휴게소', when: { join: 'fox' }, lines: [
-    { who: 'narr', text: '무너진 휴게소. 솥에서 국밥 냄새가 난다.' },
-    { who: 'fox', text: '…문 열어 줘서 고마워요. 배고프죠? 일단 먹고 얘기해요.' },
+    {"who":"narr","text":"무너진 휴게소의 문이 열린다. 문 밖에 나온 모루에게 좀비 하나가 달려든다."},
+    {"who":"narr","text":"모루가 한 걸음 내딛고 가볍게 원투를 날린다. 좀비가 나가떨어진다."},
+    {"who":"narr","text":"모루는 아무렇지도 않게 글러브를 벗는다. 솥에서 국밥 냄새가 나고 모루가 그릇을 내민다."},
+    {"who":"fox","text":"…문 열어 줘서 고마워요. 배고프죠? 일단 먹고 얘기해요."},
+    {"who":"narr","text":"모루가 남은 그릇을 정리한다."},
+    {"who":"fox","text":"놀이공원 사고 이후로 가족을 찾으러 오는 분들이 있었어요."},
+    {"who":"fox","text":"다들 밥도 제대로 못 드시길래 여기 들르실 때마다 한 그릇씩 드렸죠."},
+    {"who":"narr","text":"모루가 그릇을 내려놓고 지휘관의 장비를 살핀다."},
+    {"who":"fox","text":"다른 사람들도 구하러 다니는 거예요?"},
+    {"who":"narr","text":"지휘관이 고개를 끄덕인다."},
+    {"who":"fox","text":"그럼 나도 갈게요. 밥은 해 줄 수 있고, 싸우는 것도 자신 있으니까."},
   ] },
-  { id: 'join_bori', grp: '1회차 1장 · 모래 고개', title: '보리 합류 — 고개 보건소', when: { join: 'bori' }, lines: [
-    { who: 'narr', text: '고개 보건소. 잠든 사람들 사이에서 누군가 고개를 든다.' },
-    { who: 'bori', text: '쏘지 마요! …아니, 쏴요. 외피만 깨요. 이 사람들 아직 자는 거예요.' },
+  { id: 'br_infirmary_approach', grp: '1회차 1장 · 모래 고개', title: '다시 만난 표지판', when: { cycle: 1, L: 10, beforeClear: true }, lines: [
+    {"who":"narr","text":"보건소에 도착하기 직전 또 같은 표지판이 나타난다. 뭉치가 기둥을 확인한다. 전에 남긴 표시가 그대로 있다."},
+    {"who":"mungchi","text":"잠깐만! 이거 내가 해 놓은 표시잖아!"},
+    {"who":"mungchi","text":"우리 계속 앞으로 달렸는데 왜 다시 여기야?"},
+    {"who":"narr","text":"보건소 앞에서 의료 인력이 부대를 향해 손을 흔든다."},
+    {"who":"medic","text":"부상자 생기면 저희가 도울게요! 길 좀 열어 주세요!"},
   ] },
-  { id: 'dawn1_1', grp: '1회차 1장 · 모래 고개', title: '새벽 — 우락이', when: { cycle: 1, L: 15, clear: true }, lines: [
-    { who: 'urak', text: '…지나가라. 다들, 지나가.' },
-    { who: 'narr', text: '표지판과 한 몸이 된 할아버지가 모래로 무너진다.' },
-    { who: 'bori', text: '이 사람은… 이름만 적어 둬요.' },
+  { id: 'br_bori_discover', grp: '1회차 1장 · 모래 고개', title: '고개 보건소', when: { cycle: 1, L: 10, clear: true }, lines: [
+    {"who":"narr","text":"고개 보건소 앞. 보리가 구급 가방을 들고 나온다."},
+    {"who":"bori","text":"어머, 다치신 분 계세요? 잠깐만요. 그 팔 좀 보여 주세요."},
+    {"who":"narr","text":"보리가 주민의 팔에 붕대를 감고 상태를 확인한다."},
+    {"who":"bori","text":"네, 됐어요! 당분간은 무거운 거 들지 마세요."},
+    {"who":"narr","text":"보리가 멀어지는 몬스터를 발견한다."},
+    {"who":"bori","text":"어머! 저 아이 좀 보세요!"},
+    {"who":"mungchi","text":"어디? 좀비?"},
+    {"who":"bori","text":"다리가 저렇게 짧은데 얼마나 열심히 뛰는지 봐요. 너무 귀엽지 않아요?"},
+    {"who":"narr","text":"뭉치가 몬스터와 보리를 번갈아 바라본다."},
+    {"who":"mungchi","text":"……저게?"},
+    {"who":"bori","text":"네!"},
+    {"who":"narr","text":"보리가 활짝 웃다가 보건소 쪽으로 돌아선다."},
+    {"who":"bori","text":"아, 지휘관님. 여기 계신 환자분들도 같이 데려가 주실 수 있어요?"},
+    {"who":"narr","text":"지휘관이 고개를 끄덕인다."},
+    {"who":"bori","text":"감사해요! 가는 동안은 제가 돌볼게요!"},
+  ] },
+  { id: 'join_bori', grp: '1회차 1장 · 모래 고개', title: '보리 합류 — 현장에 가고 싶어요', when: { join: 'bori' }, lines: [
+    {"who":"bori","text":"지휘관님, 다음 출격에는 저도 데려가 주세요!"},
+    {"who":"bori","text":"환자가 생기면 현장에서 바로 처치하는 게 좋으니까요."},
+    {"who":"bori","text":"그리고 출격할 때마다 신기한 아이들을 그렇게 많이 만나신다면서요? 저도 보고 싶어요!"},
+    {"who":"narr","text":"보리가 구급 가방을 단단히 멘다."},
+    {"who":"bori","text":"걱정 마세요. 간호는 제가 전문가니까요."},
+  ] },
+  { id: 'br_urak_standoff', grp: '1회차 1장 · 모래 고개', title: '막힌 셔틀 정류장', when: { cycle: 1, L: 15, beforeClear: true }, lines: [
+    {"who":"narr","text":"표시가 남아 있는 표지판 옆의 오래된 셔틀 정류장. 이번에는 금관을 쓴 거대한 우락이가 방망이를 들고 길을 가로막는다."},
+    {"who":"urak","text":"아직 못 지나가! 아무도 집에 못 가!"},
+    {"who":"mungchi","text":"왜? 언제까지 여기 있어야 하는데?"},
+    {"who":"urak","text":"아직 안 왔잖아!"},
+    {"who":"mungchi","text":"누가?"},
+    {"who":"narr","text":"우락이는 대답하지 않고 방망이를 들어 올린다."},
+    {"who":"urak","text":"내 방망이 맛 좀 볼래?"},
+  ] },
+  { id: 'dawn1_1', grp: '1회차 1장 · 모래 고개', title: '새벽 — 처음 돌아올 곳', when: { cycle: 1, L: 15, clear: true }, lines: [
+    {"who":"narr","text":"대왕을 쓰러뜨리자 금관이 깨진다. 우락이가 텅 빈 길 너머를 한동안 바라본다."},
+    {"who":"urak","text":"…지나가라. 다들, 지나가."},
+    {"who":"narr","text":"우락이는 모래와 먼지 속으로 사라지고 새벽이 밝는다. 뭉치가 정류장 너머로 달려 나간다. 이번에는 같은 고개가 다시 나타나지 않는다. 처음 보는 넓은 땅과 멀리 이어지는 길이 펼쳐진다."},
+    {"who":"mungchi","text":"지휘관! 길이 나왔어! 이번엔 진짜야!"},
+    {"who":"narr","text":"먼지가 걷힌 표지판에 '놀이공원 앞'이 적혀 있다. 뭉치가 잠깐 표지판을 바라본다. 지휘관의 시선도 같은 방향을 향한다."},
+    {"who":"narr","text":"구조된 주민들 중 한 할머니가 어깨에 메고 있던 보따리를 내려놓는다. 허리를 펴고 주변을 둘러본다."},
+    {"who":"p01Elder","text":"아이고, 이제 좀 짐을 내려놔도 되겠구먼."},
+    {"who":"p01Elder","text":"여기서 살면 어떻겠어?"},
+    {"who":"narr","text":"다른 주민들도 하나둘 짐을 내려놓는다. 모루가 가져온 솥을 바닥에 내려놓는다."},
+    {"who":"fox","text":"그럼 오늘 저녁은 앉아서 천천히 먹어요. 이제 서둘러 갈 데도 없잖아요."},
+    {"who":"narr","text":"보리가 환자들이 쉴 자리를 살펴본다."},
+    {"who":"bori","text":"저쪽은 햇볕이 잘 드네요! 아픈 분들이 쉬기 좋겠어요."},
+    {"who":"narr","text":"뭉치가 주변을 둘러보다 지휘관을 바라본다."},
+    {"who":"mungchi","text":"그럼 우리 이제 돌아올 데가 생긴 거야?"},
+    {"who":"narr","text":"지휘관이 고개를 끄덕인다. 뭉치가 활짝 웃으며 확성기를 들어 올린다."},
+    {"who":"mungchi","text":"좋아! 그럼 여기부터 우리 마을이다!"},
+    {"who":"narr","text":"주민들이 건물을 지을 자리를 정한다. 할머니가 우물 자리를 살피고 뭉치가 빈터를 가리킨다."},
+    {"who":"p01Elder","text":"물은 여기서 길어 쓰면 되겠구먼. 사람 사는 데 물부터 있어야지."},
+    {"who":"fox","text":"솥은 이쪽에 둘게요. 앞으로 여기가 국밥집이에요."},
+    {"who":"bori","text":"저는 저기 보건소를 마련할게요. 아프시면 참지 말고 찾아오세요!"},
+    {"who":"mungchi","text":"그럼 이 빈터는 훈련마당! 사람도 모으고, 총도 손보고, 다음 출격 준비도 여기서 하자!"},
+    {"who":"mungchi","text":"이제 돌아오면 다 같이 쉬고 이야기도 할 수 있겠다!"},
   ] },
 
-  { id: 'join_penguin', grp: '1회차 2장 · 눈보라 기지', title: '방울 합류 — 기지 통신실', when: { join: 'penguin' }, lines: [
-    { who: 'narr', text: '기지 통신실. 꺼진 줄 알았던 무전기에 불이 들어온다.' },
-    { who: 'penguin', text: '수신, 수신! 진짜 사람 목소리다… 아, 울면 안 되는데. 오버!' },
+  { id: 'br_p02_chief', grp: '1회차 2장 · 눈보라 기지', title: '처음 부르는 이름', when: { firstDefenseSafe: true }, lines: [
+    {"who":"narr","text":"주민들이 다음 밤 당번과 거처 문제를 물으러 할머니에게 모인다."},
+    {"who":"resident","text":"할머니, 오늘 밤에는 누가 보초를 서면 될까요?"},
+    {"who":"resident","text":"저희 집 옆에 빈자리가 있는데, 새로 온 사람들한테 내줘도 될까요?"},
+    {"who":"p01Elder","text":"아이고, 하나씩 좀 물어봐."},
+    {"who":"mungchi","text":"아하하! 할머니 완전히 촌장님이네!"},
+    {"who":"resident","text":"그러게요. 앞으로 촌장님이라고 부를까요?"},
+    {"who":"p01Elder","text":"참말로 사람 귀찮게들 하네. 그래, 장작부터 좀 가져와 봐."},
+  ] },
+  { id: 'br_penguin_discover', grp: '1회차 2장 · 눈보라 기지', title: '통신실 밖의 발소리', when: { cycle: 1, L: levelAt(1, 15), beforeJoin: 'penguin' }, lines: [
+    {"who":"narr","text":"텅 빈 통신 시설. 방울이 헤드셋을 쓰고 마이크 앞에 앉아 있다."},
+    {"who":"penguin","text":"여기는 눈보라 기지입니다! 오늘도 눈이 많이 내리고 있어요."},
+    {"who":"penguin","text":"밖에 계신 분들은 따뜻하게 입으세요!"},
+    {"who":"narr","text":"잠시 기다리지만 아무런 응답이 없다."},
+    {"who":"penguin","text":"혹시 듣고 계신 분 있으면 대답해 주세요. 오버!"},
+    {"who":"narr","text":"잡음만 들린다."},
+    {"who":"penguin","text":"……오늘도 안 들리나?"},
+    {"who":"narr","text":"그때 문밖에서 사람들의 목소리가 들린다."},
+    {"who":"penguin","text":"어?"},
+    {"who":"narr","text":"방울이 헤드셋을 벗고 달려간다."},
+    {"who":"penguin","text":"여기 사람 있어요! 여기요!"},
+  ] },
+  { id: 'join_penguin', grp: '1회차 2장 · 눈보라 기지', title: '진짜 사람이 왔어요', when: { join: 'penguin', minClear: levelAt(1, 15) }, lines: [
+    {"who":"narr","text":"통신 시설 앞. 방울이 실제로 들어온 사람들을 보고 헤드셋을 벗는다."},
+    {"who":"penguin","text":"수신, 수신! 진짜 사람 목소리다… 아, 울면 안 되는데. 오버!"},
+    {"who":"penguin","text":"다들 어디서 오셨어요? 그쪽에도 사람이 많아요?"},
+    {"who":"narr","text":"방울이 무전기를 등에 멘다."},
+    {"who":"penguin","text":"저도 같이 가면 안 돼요? 통신은 제가 맡을게요. 잘해요, 저!"},
   ] },
   { id: 'join_nabi', grp: '1회차 2장 · 눈보라 기지', title: '나비 합류 — 기지 경계탑', when: { join: 'nabi' }, lines: [
     { who: 'nabi', text: '…너희가 그 시끄러운 부대? 기지가 너무 조용해서. 대답하는 사람이 있는 데로 왔어.' },
     { who: 'nabi', text: '혼자면 먹혀.' },
   ] },
-  { id: 'dawn1_2', grp: '1회차 2장 · 눈보라 기지', title: '새벽 — 빙수', when: { cycle: 1, L: 35, clear: true }, lines: [
-    { who: 'bingsu', text: '교대 왔어? …그럼 이제 녹아도 돼?' },
-    { who: 'narr', text: '레이더와 한 몸이 된 기지장이 새벽에도 자리를 떠나지 않고 함께 멈춘다.' },
+  { id: 'dawn1_2', grp: '1회차 2장 · 눈보라 기지', title: '새벽 — 빙수', when: { cycle: 1, L: levelAt(1, 20), clear: true }, lines: [
+    {"who":"narr","text":"금관이 부서지고 회전하던 레이더가 느려진다."},
+    {"who":"bingsu","text":"교대 왔어? …그럼 이제 녹아도 돼?"},
+    {"who":"mungchi","text":"교대? 무슨 소리야?"},
+    {"who":"narr","text":"빙수가 레이더 쪽을 한 번 돌아본다. 눈보라가 짙어지고 시야에서 사라진다. 월드 내내 돌던 경계등과 레이더가 멈추고 새벽이 밝는다."},
+    {"who":"narr","text":"방울이 날짜별 무전 기록을 넘긴다. 여러 날짜에는 기록이 빼곡하지만 한 구간만 비어 있다. 앞뒤 기록을 다시 대조하고 손가락으로 빈 부분을 짚는다.","onsite":["penguin"]},
+    {"who":"penguin","text":"여기만 이상해요. 앞뒤 날짜는 다 있는데…","onsite":["penguin"]},
+    {"who":"penguin","text":"대침식 무렵 것만 비어 있어요.","onsite":["penguin"]},
+    {"who":"narr","text":"나비가 방울의 어깨 너머 기록을 바라본다. 졸린 듯했던 눈이 조금 커진다.","onsite":["penguin","nabi"]},
+    {"who":"penguin","text":"언니, 혹시 뭔가 알아요?","onsite":["penguin","nabi"]},
+    {"who":"nabi","text":"……일단 챙겨. 나중에 보자.","onsite":["penguin","nabi"]},
+    {"who":"narr","text":"날짜별 무전 기록에 대침식 무렵의 한 구간만 비어 있다.","without":"penguin"},
+    {"who":"narr","text":"기지 지도에서 도시로 이어지는 길을 확인한다."},
+    {"who":"penguin","text":"도시 쪽에도 시설이 있네요! 거기도 사람이 있을까요?","onsite":["penguin"]},
+    {"who":"mungchi","text":"그럼 다음엔 저기로 간다!"},
   ] },
 
-  { id: 'join_cat', grp: '1회차 3장 · 무너진 도시', title: '쪽지 합류 — 본사 사무실', when: { join: 'cat' }, lines: [
+  { id: 'join_cat', grp: '1회차 3장 · 무너진 도시', title: '쪽지 합류 — 본사 사무실', when: { join: 'cat', minClear: levelAt(2, 10) }, lines: [
     { who: 'narr', text: '본사 사무실. 먼지 쌓인 책상 사이에서 누가 서류를 정리하고 있다.' },
     { who: 'cat', text: '안녕하세요. 오늘이 며칠인지… 마감이… 아, 회사가 없구나. 와.' },
   ] },
-  { id: 'dawn1_3', grp: '1회차 3장 · 무너진 도시', title: '새벽 — 와장창', when: { cycle: 1, L: 55, clear: true }, lines: [
-    { who: 'jangchang', text: '…원래대로는 안 되는구나.' },
-    { who: 'narr', text: '너무 오래 ‘자재’였던 몇이 구조물에서 나오지 않는다. 송신탑 꼭대기에 불이 하나 켜진다.' },
+  { id: 'br_p03_houses', grp: '1회차 3장 · 무너진 도시', title: '진짜 우리 집', when: { cycle: 1, L: levelAt(2, 10), clear: true }, lines: [
+    {"who":"narr","text":"귀환 후 주민들이 목재와 자재를 옮기고 지붕을 올린다."},
+    {"who":"narr","text":"새로 지어진 집에서 뭉치가 창문을 열었다 닫았다 한다."},
+    {"who":"mungchi","text":"봐봐! 문도 있고 창문도 있어!"},
+    {"who":"fox","text":"집이니까 당연히 있죠.","onsite":["fox"]},
+    {"who":"mungchi","text":"비 와도 안 새겠지? 바람 불어도 안 날아가겠지?"},
+    {"who":"narr","text":"뭉치가 창밖으로 고개를 내밀고 활짝 웃는다."},
+    {"who":"mungchi","text":"이야! 진짜 우리 집이다!"},
+  ] },
+  { id: 'br_p03_open_road', grp: '1회차 3장 · 무너진 도시', title: '새로 세운 표지판', when: { cycle: 1, L: levelAt(2, 20), beforeClear: true }, lines: [
+    {"who":"narr","text":"본사 중심부. 주민들과 함께 만든 통로를 따라 부대가 들어선다."},
+    {"who":"cat","text":"이쪽입니다! 지난번에 주민들과 함께 통로를 만들어 뒀어요.","onsite":["cat"]},
+    {"who":"narr","text":"와장창이 주민들이 새로 설치한 나무 표지판을 뽑아 부순다."},
+    {"who":"cat","text":"아! 그거 어제 새로 달아 놓은 건데!","onsite":["cat"]},
+    {"who":"narr","text":"와장창은 무너진 벽을 다시 쌓기 시작한다. 주민들이 뒤로 물러선다."},
+    {"who":"cat","text":"거기는 길입니다! 사람들이 다니는 길이라고요!","onsite":["cat"]},
+    {"who":"jangchang","text":"원래 벽이 있던 자리다."},
+    {"who":"cat","text":"그건 예전 이야기잖습니까!","onsite":["cat"]},
+    {"who":"jangchang","text":"공사 중! 싹 다 밀어 버린다!"},
+  ] },
+  { id: 'dawn1_3', grp: '1회차 3장 · 무너진 도시', title: '새벽 — 다시 열린 길', when: { cycle: 1, L: levelAt(2, 20), clear: true }, lines: [
+    {"who":"narr","text":"금관이 부서지자 인부들이 멈춘다."},
+    {"who":"jangchang","text":"……원래대로는 안 되는구나."},
+    {"who":"narr","text":"와장창이 폐허 너머로 후퇴한다. 주민들이 열린 통로로 나온다."},
+    {"who":"narr","text":"부대와 주민들이 새 표지판을 다시 세운다. 다음 날 돌아와도 길과 표지판이 그대로 남아 있다."},
+    {"who":"cat","text":"드디어 지도를 다시 그릴 필요가 없어졌습니다!","onsite":["cat"]},
+    {"who":"mungchi","text":"축하해! 이제 일 좀 줄겠네!","onsite":["cat"]},
+    {"who":"cat","text":"네! 그럼 남는 시간에 회의를….","onsite":["cat"]},
+    {"who":"mungchi","text":"아니, 좀 쉬라고!","onsite":["cat"]},
+    {"who":"narr","text":"해방 뒤 접근 가능해진 본사 문서 보관실에서 오래된 경위서를 발견한다."},
+    {"who":"narr","text":"일시적인 전력 이상으로 행사를 중단함."},
+    {"who":"narr","text":"사상자 없음."},
+    {"who":"narr","text":"기타 특이사항 없음."},
+    {"who":"penguin","text":"어? 놀이공원 축제 때 일이네요.","onsite":["penguin"]},
+    {"who":"narr","text":"경위서에는 놀이공원 축제의 날짜와 제목이 적혀 있다.","without":"penguin"},
+    {"who":"nabi","text":"…이게 전부야?","onsite":["nabi"]},
+    {"who":"mungchi","text":"행사가 중단됐다는데, 무슨 일이 있었는지는 안 써 있네."},
+    {"who":"cat","text":"……이 서류는 제가 보관하겠습니다.","onsite":["cat"]},
+    {"who":"narr","text":"멀리 송신탑에 불 하나가 켜져 있다."},
+    {"who":"penguin","text":"어? 저기 불이 켜졌어요!","onsite":["penguin"]},
+    {"who":"narr","text":"휴대 무전기를 꺼내 보지만 응답이 없다."},
+    {"who":"penguin","text":"저기에도 누가 있는 걸까요?","onsite":["penguin"]},
+    {"who":"narr","text":"트럭이 멀어져도 불은 켜져 있다."},
   ] },
 
   { id: 'join_sprite', grp: '1회차 4장 · 버섯 숲', title: '이슬 합류 — 숲 속 추모비', when: { join: 'sprite' }, lines: [
     { who: 'narr', text: '숲 속 추모비. 균사에 덮인 비석을 누군가 천으로 닦고 있다.' },
     { who: 'sprite', text: '신호탄 보고 왔구나. 줄 하나 던져 줄래? …아니, 내가 당길게. 버티기만 해.' },
   ] },
-  { id: 'dawn1_4', grp: '1회차 4장 · 버섯 숲', title: '새벽 — 뽀글이', when: { cycle: 1, L: 75, clear: true }, lines: [
-    { who: 'bogeul', text: '…이름이 아파. 그래도 남겨 둘게.' },
-    { who: 'narr', text: '이름을 불러 줄 사람이 남지 않은 이들이 균사와 함께 흩어진다.' },
+  { id: 'dawn1_4', grp: '1회차 4장 · 버섯 숲', title: '새벽 — 내일 또 오자', when: { cycle: 1, L: levelAt(3, 20), clear: true }, lines: [
+    {"who":"narr","text":"금관이 부서진 뒤 균사가 힘을 잃는다. 뽀글이가 비석을 향해 마지막 힘으로 균사를 걷어 낸다."},
+    {"who":"bogeul","text":"……또 지저분해졌네."},
+    {"who":"bogeul","text":"이름이 아파……. 그래도 남겨 둘게."},
+    {"who":"narr","text":"뽀글이는 더 이상 움직이지 않는다."},
+    {"who":"narr","text":"균사가 걷힌 비석에 ‘한밤 놀이공원 — 마지막 퍼레이드의 밤 / 그날 돌아오지 못한 사람들을 기억하며’가 드러난다."},
+    {"who":"penguin","text":"한밤 놀이공원…… 마지막 퍼레이드의 밤.","onsite":["penguin"]},
+    {"who":"cat","text":"……잠시만요.","onsite":["cat"]},
+    {"who":"narr","text":"도시에서 가져온 경위서를 다시 펼친다."},
+    {"who":"mungchi","text":"거기에 아무도 안 다쳤다고 써 있지 않았어?"},
+    {"who":"mungchi","text":"……그럼 왜 아무도 없었다고 쓴 거야?"},
+    {"who":"narr","text":"뭉치와 지휘관이 한동안 비석의 이름들을 바라본다."},
+    {"who":"sprite","text":"어? 내 천인데.","onsite":["sprite","fox"]},
+    {"who":"fox","text":"알아. 빨았어.","onsite":["sprite","fox"]},
+    {"who":"sprite","text":"내일 또 닦아야 하는데.","onsite":["sprite","fox"]},
+    {"who":"fox","text":"그럼 내일 또 오면 되지.","onsite":["sprite","fox"]},
+    {"who":"sprite","text":"같이?","onsite":["sprite","fox"]},
+    {"who":"fox","text":"그래. 도시락 싸 줄 테니까 아침 일찍 출발하자.","onsite":["sprite","fox"]},
   ] },
 
   { id: 'join_newt', grp: '1회차 5장 · 용암 협곡', title: '영차 합류 — 협곡 갱도', when: { join: 'newt' }, lines: [
     { who: 'narr', text: '협곡 갱도 입구. 어디선가 노랫소리가 들린다.' },
     { who: 'newt', text: '허허, 종소리 듣고 왔나! 어깨 좀 빌려 주게. 영차! …허리야.' },
+    // C1-P05 EP1: approved fact only; leave draft cast dialogue and settlement out.
+    { who: 'narr', text: '영차는 이미 주변 거주지에 제한적으로 전력을 공급해 온 작업반장이다.' },
   ] },
-  { id: 'dawn1_5', grp: '1회차 5장 · 용암 협곡', title: '새벽 — 화르륵', when: { cycle: 1, L: 95, clear: true }, lines: [
-    { who: 'hareuruk', text: '…멈춰도 되는구나.' },
-    { who: 'narr', text: '발전소가 7년 만에 멈춘다. 기계와 너무 오래 붙어 있던 작업자 몇이 발전소와 함께 식는다.' },
+  { id: 'dawn1_5', grp: '1회차 5장 · 용암 협곡', title: '새벽 — 불이 켜지는 마을', when: { cycle: 1, L: levelAt(4, 20), clear: true }, lines: [
+    {"who":"narr","text":"넘치던 불길이 잦아들고, 침식에 끌려 움직이던 빈 수레가 멈춘다. 셔터가 더 이상 오르내리지 않는다."},
+    {"who":"mungchi","text":"……조용하다."},
+    {"who":"newt","text":"그러게 말일세. 이제야 제대로 손을 볼 수 있겠군.","onsite":["newt"]},
+    {"who":"narr","text":"안전한 내부 설비를 확인하다 오래된 발전소 일지가 보인다. 펼친 페이지의 한 줄에 ‘20:41’이 남아 있다."},
+    {"who":"cat","text":"……이 일지는 가져가겠습니다.","onsite":["cat"]},
+    {"who":"narr","text":"한동안 준비와 점검을 마친 뒤 마을로 귀환한다. 어둑했던 마을에 불빛이 하나씩 들어온다."},
+    {"who":"fox","text":"오늘은 다들 얼굴 보고 밥 먹겠네!","onsite":["fox"]},
+    {"who":"newt","text":"자, 퇴근일세! 오늘은 불 켜 놓고 밥 먹자고!","onsite":["newt"]},
+    {"who":"narr","text":"가까운 놀이공원의 대관람차와 놀이시설에 불이 하나씩 켜진다."},
+    {"who":"sprite","text":"어? 저기도 불 켜졌다!","onsite":["sprite"]},
+    {"who":"mungchi","text":"……곰곰이."},
+    {"who":"fox","text":"뭐라고?","onsite":["fox"]},
+    {"who":"mungchi","text":"……뭐지?"},
   ] },
 
   { id: 'join_puppy', grp: '1회차 6장 · 한밤 놀이공원', title: '짤랑 합류 — 공원 매표소', when: { join: 'puppy' }, lines: [
@@ -208,119 +379,59 @@ export const SCENES = [
     { who: 'puppy', text: '마지막 표예요~ …어머, 뭉치?' },
     { who: 'puppy', text: '퍼레이드 뭉치가 대장이 됐어? …표 있으세요? 농담이에요. 들어와요.' },
   ] },
-  { id: 'confession', grp: '1회차 6장 · 한밤 놀이공원', title: '뭉치의 고백 — 모닥불', when: { cycle: 1, L: 110, clear: true }, lines: [
-    { who: 'narr', text: '모닥불. 뭉치가 확성기를 무릎에 올려놓고 오래 말이 없다.' },
-    { who: 'mungchi', text: '나 여기서 일했어. 퍼레이드 맨 앞, 곰곰이 옆에서.' },
-    { who: 'mungchi', text: '곰곰이 탈 안에 하루가 있었어. 내가 퍼레이드 일 시작한 게 하루 때문이야.' },
-    { who: 'mungchi', text: '약속했거든. 손님 다 보내고 나면, 우리 둘만 마지막 퍼레이드 하자고.' },
-    { who: 'mungchi', text: '불이 났고, 하루가 가라고 했어. 사람들 데리고 가라고. …그래서 나만 나왔어.' },
-    { who: 'mungchi', text: '이번엔 데리러 갈게. 지휘관, 같이 세어 줘. 하나도 빼먹지 않게.' },
+  { id: 'br_p06_park_entry', grp: '1회차 6장 · 한밤 놀이공원', title: '다시 켜진 불빛', when: { cycle: 1, L: levelAt(5, 1), beforeClear: true }, lines: [
+    {"who":"narr","text":"밤사이 불이 켜진 놀이공원이 멀리 보인다."},
+    {"who":"mungchi","text":"지휘관, 어제 불 켜진 곳 있잖아. 밤새 거기 생각만 나더라."},
+    {"who":"mungchi","text":"곰곰이를 찾아야 할 것 같아. 왜인지는 모르겠는데."},
+    {"who":"mungchi","text":"어? 다들 뭐 해? 이번엔 우리가 좀 개인적으로 가 보려는 건데."},
+    {"who":"fox","text":"그래서? 너희 둘만 보내게?","onsite":["fox"]},
+    {"who":"mungchi","text":"…하하! 좋아, 그럼 같이 가자!"},
   ] },
-  { id: 'ending1', grp: '1회차 엔딩', title: '빈 탈', when: { cycle: 1, ending: true }, lines: [
-    { who: 'narr', text: '금관이 부서진다. 곰곰이가 쓰러지고 탈이 열린다. 안은 비어 있다.' },
-    { who: 'mungchi', text: '…없네. 안에 아무도 없어. 하하. 원래 없었나 봐.' },
-    { who: 'narr', text: '고향 길 사람들이 고갯마을로 온다. 안전모가 무전탑을 세운다.' },
-    { who: 'penguin', text: '무전탑 개통! 이제 트럭에서도 무전으로 도울 수 있어요. 오버!' },
-    { who: 'puppy', text: '고개 너머 확실 경비 연락처도 받아 왔어요, 단골님. 비싸요.' },
-    { who: 'narr', text: '놀이공원 하늘만 밝아지지 않는다. 불꽃이 하나 오르고 스피커가 지지직거린다.' },
-    { who: 'bcast', text: '…아직 나가지 못한 손님이 계십니다~' },
-    { who: 'narr', text: '불티가 길 너머 먼 땅으로 날아간다.' },
-    { who: 'nabi', text: '저 너머에도 사람이 있어.' },
-    { who: 'mungchi', text: '…그럼 가야지. 원정대, 결성!' },
-    { who: 'sys', text: '고향 길을 되찾았어요. 원정이 열렸어요 — 길 너머 먼 땅으로.' },
+  { id: 'confession', grp: '1회차 6장 · 한밤 놀이공원', title: '둘만의 약속', when: { cycle: 1, L: levelAt(5, 15), clear: true }, lines: [
+    {"who":"narr","text":"모닥불. 뭉치가 확성기를 무릎에 올려놓고 오래 말이 없다. 지휘관이 곁에 앉는다."},
+    {"who":"mungchi","text":"나 여기서 일했어. 퍼레이드 맨 앞, 곰곰이 옆에서."},
+    {"who":"mungchi","text":"곰곰이 탈 안에 하루가 있었어. 내가 퍼레이드 일 시작한 게 하루 때문이야."},
+    {"who":"mungchi","text":"우리 같은 고아원에서 자랐거든. 가족이나 다름없었지."},
+    {"who":"mungchi","text":"내가 무슨 말을 해도 그 녀석은 몸짓으로 받아 줬어. 둘이 맞춰 보지도 않았는데 손님들이 막 웃고 그랬다?"},
+    {"who":"mungchi","text":"하하. 우리 진짜 잘 맞았는데."},
+    {"who":"mungchi","text":"약속했거든. 손님 다 보내고 나면, 우리 둘만 마지막 퍼레이드 하자고."},
+    {"who":"mungchi","text":"불이 났고, 하루가 가라고 했어. 사람들 데리고 가라고. …그래서 나만 나왔어."},
+    {"who":"mungchi","text":"…그래서 그렇게 찾고 싶었나 봐."},
+    {"who":"mungchi","text":"저 탈 안에 누가 있는지 확인하고 싶어. …이번엔 그냥 돌아오고 싶지 않아. 지휘관, 끝까지 같이 있어 줄래?"},
+    {"who":"narr","text":"지휘관이 곁에 남아 뭉치의 부탁을 받아 준다."},
+  ] },
+  { id: 'br_p06_empty_costume', grp: '1회차 6장 · 한밤 놀이공원', title: '중심 광장', when: { cycle: 1, L: levelAt(5, 20), beforeClear: true }, lines: [
+    {"who":"narr","text":"중심 광장. 곰곰이가 부대를 발견하고 반가운 듯 손을 흔든다."},
+    {"who":"mungchi","text":"…곰곰아."},
+    {"who":"narr","text":"곰곰이가 허리를 숙이고 손을 내민다. 뭉치가 손을 뻗으려는 순간 부대 주변으로 적들이 몰려온다."},
+    {"who":"mungchi","text":"저대로 두면 우리도 다쳐. 일단 멈춰야겠어."},
+    {"who":"mungchi","text":"이번에는 내가 앞에 설게."},
+    {"who":"fox","text":"그래. 앞은 네가 맡아. 뒤는 우리가 맡을 테니까.","onsite":["fox"]},
+    {"who":"nabi","text":"준비됐습니다.","onsite":["nabi"]},
+    {"who":"mungchi","text":"…좋아! 숫자부대, 출발!"},
+  ] },
+  { id: 'ending1', grp: '1회차 6장 · 한밤 놀이공원', title: '빈 탈 — 우리가 해냈다', when: { cycle: 1, ending: true }, lines: [
+    {"who":"narr","text":"금관이 부서진다. 곰곰이가 쓰러지고 탈이 열린다. 뭉치가 조심스럽게 탈 머리를 들어 올린다. 안은 비어 있다."},
+    {"who":"mungchi","text":"…없네. 안에 아무도 없어. 하하. 원래 없었나 봐."},
+    {"who":"narr","text":"뭉치가 빈 탈을 끌어안은 채 한동안 움직이지 않는다. 동료들은 아무 말 없이 기다린다. 지휘관은 먼저 돌아서지 않는다."},
+    {"who":"narr","text":"한참 뒤 뭉치가 조심스럽게 탈을 내려놓는다. 고개를 들자 아직 자신을 기다리는 동료들이 보인다."},
+    {"who":"mungchi","text":"…가자. 다들 기다리겠다."},
+    {"who":"narr","text":"뭉치가 먼저 걸음을 옮기고 지휘관과 부대가 뒤따른다. 공원 조명은 여전히 켜져 있다."},
+    {"who":"narr","text":"안전 귀환. 불 켜진 마을, 주민들이 부대를 반긴다. 주민들이 그릇과 의자를 나르고 긴 식탁을 마련한다."},
+    {"who":"newt","text":"이 정도면 튼튼하겠네. 자, 마음껏 먹어!","onsite":["newt"]},
+    {"who":"cat","text":"오늘은 승전 보고와 물자 정산을 마친 다음에…","onsite":["cat"]},
+    {"who":"fox","text":"밥부터 먹어. 다 식겠다.","onsite":["fox"]},
+    {"who":"cat","text":"…그럼 식사 후에 하겠습니다.","onsite":["fox","cat"]},
+    {"who":"sprite","text":"지휘관! 여기!","onsite":["sprite"]},
+    {"who":"narr","text":"동료들이 옆자리를 비워 준다."},
+    {"who":"mungchi","text":"자, 오늘은 아무도 출격 안 한다! 대장 명령이야!"},
+    {"who":"fox","text":"네가 제일 먼저 밥 먹어.","onsite":["fox"]},
+    {"who":"mungchi","text":"…국밥 한 그릇 더!"},
+    {"who":"fox","text":"벌써?","onsite":["fox"]},
+    {"who":"narr","text":"뭉치가 웃는다. 지휘관도 동료들이 마련한 자리에 앉는다. 마을 사람들이 식사를 나누고 이야기한다."},
   ] },
 
-  /* ----- 2회차 '그날 밤' ----- */
-  { id: 'prologue2', grp: '2회차 프롤로그', title: '첫 축제의 밤', when: { cycle: 2, L: 1 }, lines: [
-    { who: 'narr', text: '고갯마을의 첫 축제. 등불, 무대, 빙수 가게 줄. 뭉치는 빈 곰곰이 탈을 광장에 걸어 두었다.' },
-    { who: 'narr', text: '공원 하늘에서 불꽃이 한꺼번에 오른다. 끝도 없이.' },
-    { who: 'bcast', text: '손님 여러분, 잠시만 기다려 주십시오~ 여기선 아무도 다치지 않았으니까요~' },
-    { who: 'puppy', text: '저거… 그날 밤 그 방송이에요.' },
-    { who: 'narr', text: '재가 길 전체에 내린다. 길 위에 퍼레이드 깃발과 드럼통이 선다. 광장의 빈 탈이 사라졌다.' },
-    { who: 'narr', text: '마을 사람 몇이 “기다려야 해…” 하며 멈춰 선다.' },
-    { who: 'bori', text: '옆 사람 이름 불러요! 크게!' },
-    { who: 'radio', text: '…이번엔… 끝까지…' },
-    { who: 'mungchi', text: '길이 그날 밤이 됐어. 숫자부대, 다시 돌격!' },
-  ] },
-
-  { id: 'tape1', kind: 'tape', tape: 1, grp: '2회차 1장 · 모래 고개', title: '녹음 조각 1', when: { cycle: 2, L: 10, clear: true }, lines: [{ tape: 1 }] },
-  { id: 'dawn2_1', grp: '2회차 1장 · 모래 고개', title: '새벽 — 그날 밤의 우락이', when: { cycle: 2, L: 10, clear: true }, lines: [
-    { who: 'urak', text: '…지나가라. 이번엔 진짜로.' },
-    { who: 'narr', text: '줄이 풀린다. 몇은 끝까지 남는다 — 기다리는 사람이 돌아오지 않아서.' },
-  ] },
-  { id: 'band2_1', kind: 'band', n: 1, grp: '2회차 1장 · 모래 고개', title: '1장 끝', when: { cycle: 2, L: 10, clear: true } },
-
-  { id: 'tape2', kind: 'tape', tape: 2, grp: '2회차 2장 · 눈보라 기지', title: '녹음 조각 2', when: { cycle: 2, L: 20, clear: true }, lines: [{ tape: 2 }] },
-  { id: 'dawn2_2', grp: '2회차 2장 · 눈보라 기지', title: '새벽 — 그날 밤의 빙수', when: { cycle: 2, L: 20, clear: true }, lines: [
-    { who: 'bingsu', text: '못 들은 게 아니라 안 들은 거야.' },
-    { who: 'nabi', text: '…알아. 나도 거기 있었어.' },
-  ] },
-  { id: 'band2_2', kind: 'band', n: 2, grp: '2회차 2장 · 눈보라 기지', title: '2장 끝', when: { cycle: 2, L: 20, clear: true } },
-
-  { id: 'deulkkak', grp: '2회차 3장 · 무너진 도시', title: '송신탑의 딸깍', when: { cycle: 2, L: 30, clear: true }, lines: [
-    { who: 'narr', text: '송신탑 꼭대기 방송실. 7년 동안 꺼진 마이크 앞에 앉아 있던 사람이 고개를 든다.' },
-    { who: 'click', text: '…그 방송, 제 목소리예요. 기다리라고 한 거.' },
-    { who: 'click', text: '잡음 걷어 낼게요. …들을 준비 됐어요? 저는 안 됐어요.' },
-    { tape: 1 }, { tape: 2 }, { tape: 3 },
-    { who: 'narr', text: '광장에서 듣던 촌장이 등불을 내려놓는다. 아무 말 없이 집으로 들어간다.' },
-    { who: 'click', text: '이번엔 끝까지 읽을게요. 끝까지 읽을 수 있게 해 주세요.' },
-    { who: 'sys', text: '딸깍이 곁에 섰어요. 녹음 조각은 본부 ‘지난 이야기’에서 다시 들을 수 있어요.' },
-  ] },
-  { id: 'band2_3', kind: 'band', n: 3, grp: '2회차 3장 · 무너진 도시', title: '3장 끝', when: { cycle: 2, L: 30, clear: true } },
-
-  { id: 'tape4', kind: 'tape', tape: 4, grp: '2회차 4장 · 버섯 숲', title: '녹음 조각 4', when: { cycle: 2, L: 40, clear: true }, lines: [{ tape: 4 }] },
-  { id: 'lastline', grp: '2회차 4장 · 버섯 숲', title: '마지막 줄', when: { cycle: 2, L: 40, clear: true }, lines: [
-    { who: 'narr', text: '균사가 걷힌 추모비. 이슬이 마지막 줄을 닦는다. 명단은 마흔두 줄이다.' },
-    { who: 'sprite', text: '마흔한 줄은 그날 밤 돌아오지 못한 사람. 마지막 한 줄은… 찾지 못한 사람.' },
-    { who: 'sfx', text: '조각 4가 다시 흐른다. “…열하나, 열둘. 다 있어요.” 보리가 고개를 든다. 그 목소리를 안다.' },
-    { who: 'bori', text: '지휘관님… 이거, 지휘관님 이름이에요.' },
-    { who: 'mungchi', text: '그래서 그렇게 셌구나. 7년 동안.' },
-    { who: 'narr', text: '지휘관이 곁의 동료를 하나씩 센다. 화면에 숫자가 오른다. 촌장은 그 자리에 오지 않았다.' },
-    { who: 'cmd', text: '하나, 둘, 셋, 넷…' },
-  ] },
-  { id: 'band2_4', kind: 'band', n: 4, grp: '2회차 4장 · 버섯 숲', title: '4장 끝', when: { cycle: 2, L: 40, clear: true } },
-
-  { id: 'tape5', kind: 'tape', tape: 5, grp: '2회차 5장 · 용암 협곡', title: '녹음 조각 5', when: { cycle: 2, L: 50, clear: true }, lines: [{ tape: 5 }] },
-  { id: 'dawn2_5', grp: '2회차 5장 · 용암 협곡', title: '새벽 — 그날 밤의 화르륵', when: { cycle: 2, L: 50, clear: true }, lines: [
-    { who: 'hareuruk', text: '누가 있었어도 멈췄다. 네 탓이 아냐.' },
-    { who: 'newt', text: '…아니. 도장 찍은 건 나야. 다음 점검은 안 미뤄.' },
-  ] },
-  { id: 'band2_5', kind: 'band', n: 5, grp: '2회차 5장 · 용암 협곡', title: '5장 끝', when: { cycle: 2, L: 50, clear: true } },
-
-  { id: 'chief56', grp: '2회차 6장 · 한밤 놀이공원', title: '촌장 — 광장의 등불', when: { cycle: 2, L: 56, clear: true }, lines: [
-    { who: 'narr', text: '밤. 촌장이 광장 한가운데 등불을 들고 선다. 마을 사람들이 모인다.' },
-    { who: 'chief', text: '그날 출구를 닫으라 한 사람이 나여. 사람이 깔릴까 봐. 그게 맞다고 믿었어.' },
-    { who: 'chief', text: '그래서 기다린 사람 마흔하나가 못 나왔어.' },
-    { who: 'chief', text: '7년 동안, 다 내보냈다는 기억이랑 내가 문을 닫았다는 기억이 같이 있었어. 말하면 하나가 참이 될까 봐 안 했어. 이제 말해.' },
-    { who: 'chief', text: '용서해 달라고는 안 해. 다 끝나면 그 이름들, 내가 읽을 거여.' },
-    { who: 'click', text: '읽은 건 저예요.' },
-    { who: 'mungchi', text: '두고 나온 건 나야.' },
-    { who: 'narr', text: '지휘관이 세 사람 곁에 선다.' },
-  ] },
-  { id: 'parade', grp: '2회차 6장 · 한밤 놀이공원', title: '마지막 퍼레이드 — 경기장 앞', when: { cycle: 2, L: 60 }, lines: [
-    { who: 'narr', text: '경기장 앞. 불붙은 꽃수레가 전구 얼굴로 웃는다. 머리에는 스피커 금관, 줄에 매달려 손을 흔드는 곰곰이 탈.' },
-    { who: 'bcast', text: '손님 여러분~ 마지막 퍼레이드가 시작됩니다~ 아무도 나가지 마세요~' },
-    { who: 'mungchi', text: '…하루 탈이야.' },
-  ] },
-  { id: 'tape6', kind: 'tape', tape: 6, grp: '2회차 6장 · 한밤 놀이공원', title: '녹음 조각 6', when: { cycle: 2, L: 60, clear: true }, lines: [{ tape: 6 }] },
-  { id: 'ending2', grp: '2회차 엔딩', title: '폐장', when: { cycle: 2, ending: true }, lines: [
-    { who: 'narr', text: '곰곰이 탈이 수레에서 떨어진다. 이번에는 안에서 목소리가 난다.' },
-    { who: 'haru', text: '늦었잖아, 뭉치.' },
-    { who: 'narr', text: '지휘관이 출구를 연다. 방송실에서 딸깍이 마이크를 켠다.' },
-    { who: 'click', text: '안전 요원이 도착했습니다. 출구가 열렸습니다. 손님 여러분, 이제 집으로 돌아가십시오.' },
-    { who: 'narr', text: '그날 밤 기다리던 손님들이 출구로 온다. 촌장이 명부를 펴고 이름을 하나씩 읽는다. 지휘관은 말없이 한 사람씩 센다.' },
-    { who: 'cmd', text: '1, 2, 3… 41.' },
-    { who: 'narr', text: '손님이 다 나간 광장. 뭉치가 확성기를 든다. 곰곰이 탈이 그 옆에 선다.' },
-    { who: 'mungchi', text: '하루야. 손님 다 보냈어. 이제 우리 차례야.' },
-    { who: 'narr', text: '둘만의 마지막 퍼레이드가 빈 거리를 한 바퀴 돈다. 출구 앞.' },
-    { who: 'haru', text: '고마워. 이제 가.' },
-    { who: 'narr', text: '탈이 가벼워진다. 뭉치 손에는 탈 머리만 남는다. 출구 밖은 아침이다.' },
-    { who: 'bcast', text: '…기다리지 않으셔도 됩니다. 안전하게 돌아가십시오. 오늘의 영업을 모두 마쳤습니다.' },
-    { who: 'narr', text: '스피커가 꺼지고 다시는 켜지지 않는다. 고갯마을 광장으로 추모비가 옮겨진다. 마흔두 줄 가운데 마지막 줄 — 지휘관의 이름에 줄이 그어지고, 그 이름은 주민 명부로 옮겨진다.' },
-    { who: 'narr', text: '밤. 진짜 불꽃놀이. 뭉치와 부대 모두가 함께 불꽃을 본다.', fire: true },
-    { who: 'sys', text: '모두가 돌아올 수는 없었다. 그래도 우리는 마지막 한 사람까지 세기로 했다.' },
-  ] },
-  { id: 'band2_6', kind: 'band', n: 6, grp: '2회차 엔딩', title: '2회차 엔딩', when: { cycle: 2, ending: true } },
+  // 미승인 C2 장면은 이 제품 모듈에 포함하지 않는다.
 ];
 export const SCENE_IDS = SCENES.map((s) => s.id);
 
@@ -337,36 +448,9 @@ export const GRAVES = {
     [{ name: '강두식', note: '발전소 작업자' }, { name: '노기태', note: '발전소 작업자' }],
     [],
   ],
-  2: [
-    null,
-    [
-      { name: '장미숙', note: '두 아이의 엄마' }, { name: '차민재', note: '곰 풍선을 든 아이' }, { name: '차예은', note: '오빠 손을 잡은 아이' },
-      { name: '오순례', note: '손녀를 데려온 할머니' }, { name: '배영식', note: '퇴직한 국어 선생님' }, { name: '한지아', note: '혼자 온 대학생' }, { name: '도상철', note: '사진을 찍어 주던 아저씨' },
-    ],
-    [
-      { name: '신혜진', note: '간호학과 학생' }, { name: '남궁현', note: '신혼여행 중이던 손님' }, { name: '이유나', note: '신혼여행 중이던 손님' },
-      { name: '곽태환', note: '풍선 장수' }, { name: '마수경', note: '휠체어를 밀던 보호자' }, { name: '윤성호', note: '휠체어를 탄 손님' }, { name: '설다은', note: '생일 모자를 쓴 아이' },
-    ],
-    [
-      { name: '구본길', note: '야간 근무 끝에 들른 손님' }, { name: '서진아', note: '친구들과 온 고등학생' }, { name: '민아린', note: '친구들과 온 고등학생' },
-      { name: '피우람', note: '친구들과 온 고등학생' }, { name: '감영자', note: '단체 손님을 안내하던 분' }, { name: '추명환', note: '단체 손님' }, { name: '연보라', note: '사진을 좋아한 직장인' },
-    ],
-    [
-      { name: '반태수', note: '아내와 함께 온 손님' }, { name: '고순옥', note: '남편과 함께 온 손님' }, { name: '지해강', note: '달리기를 좋아한 중학생' },
-      { name: '석가영', note: '응원봉을 든 손님' }, { name: '국민석', note: '아이스크림을 사 주던 아빠' }, { name: '맹하윤', note: '아빠 손을 잡은 아이' }, { name: '용수연', note: '인형을 안은 아이' },
-    ],
-    [
-      { name: '변광호', note: '마지막 열차를 놓친 손님' }, { name: '소혜원', note: '그림을 그리던 손님' }, { name: '팽성우', note: '기타를 멘 청년' },
-      { name: '예서린', note: '노래를 부르던 청년' }, { name: '진덕기', note: '종이컵 커피를 든 손님' }, { name: '노금옥', note: '모자를 눌러쓴 할머니' }, { name: '길도현', note: '아이를 업은 아빠' },
-    ],
-    [
-      { name: '천주희', note: '마지막 표를 산 손님' }, { name: '방세준', note: '마지막 표를 산 손님' }, { name: '탁은서', note: '곰곰이 인형을 안은 아이' },
-      { name: '목재희', note: '퍼레이드를 보러 온 손님' }, { name: '부경태', note: '퍼레이드 맨 앞줄에 선 손님' }, { name: '하유리', note: '곰곰이 모자를 쓴 손님' },
-    ],
-  ],
 };
 /* 마흔두 번째 줄 — 찾지 못한 사람(지휘관). 이름은 끝까지 적지 않는다(lore/CHARACTERS.md 0절) */
-export const LAST_LINE = { note: '마지막 줄 — 찾지 못한 사람', done: '지휘관 — 줄이 그어지고 이 명부로 옮겨졌어요' };
+export const LAST_LINE = {};
 
 /* ---------- 주민 명부 풀(STORY.md 6.4) — 레벨 첫 클리어마다 이름 있는 주민 하나. 시드(회차 · 레벨)로 고른다 ---------- */
 export const ROLL = {
@@ -489,7 +573,7 @@ export const BOND_LINES = {
     { text: '왔구나. 차 한 잔 해. 손 줘 봐… 굳은살이 꽤 있네.' },
     { text: '숲길 같이 걸을래? 버섯 따는 거 말고, 그냥 걷는 거.' },
     { text: '트럭에서 밧줄 정리할 때 네가 끝을 잡아 주면 금방이야.' },
-    { text: '추모비, 7년을 혼자 닦았어. 이제 같이 닦을 사람이 생겨서… 좀 쑥스럽네.', need: 'dawn1_4' },
+    { text: '추모비, 혼자 닦았어. 이제 같이 닦을 사람이 생겨서… 좀 쑥스럽네.', need: 'dawn1_4' },
     { text: '약속. 네가 놓치는 손은 내가 잡을게. 한번 잡은 건 안 놔.' },
   ],
   newt: [
@@ -610,35 +694,12 @@ export const QUEST_TEXT = {
 
 /* ---------- 2회차 엔딩 · 진보스(STORY.md 10.5 · lore/CHARACTERS.md 9절 — 9-E1) ---------- */
 /* 2회차 L60의 대왕 — 그림 · 판 규칙은 그대로, 이름과 띠 글만 */
-export const NIGHT_BOSS = {
-  name: '밤 방송', kind: '마지막 퍼레이드 차', title: '끝나지 않는 축제의 주인',
-  line: '손님 여러분~ 마지막 퍼레이드가 시작됩니다~ 아무도 나가지 마세요~',
-  pat: { slam: '바퀴', volley: '불꽃 발사대', line: '퍼레이드 줄', charge: '행진', wide: '방송 파동' },
-};
+export const NIGHT_BOSS = {};
 /* 엔딩 불꽃: 인연이 가장 높은 동료(3단계 이상)와 본다 — 없으면 ending2의 줄 그대로(뭉치와 부대 모두) */
-export const FIRE_LINES = {
-  mungchi: '밤. 진짜 불꽃놀이. 뭉치가 확성기를 내려놓고 지휘관 옆에 앉는다. 둘이 불꽃을 하나씩 센다. 이번에는 끝까지.',
-  bori: '밤. 진짜 불꽃놀이. 보리가 명부를 덮고 지휘관 옆에 앉는다. 오늘 밤은 아무도 적지 않아도 된다.',
-  nabi: '밤. 진짜 불꽃놀이. 나비가 지붕 위에서 지휘관을 부른다. 「…여기가 제일 잘 보여.」 이번엔 잠들지 않는다.',
-  fox: '밤. 진짜 불꽃놀이. 모루가 국 두 그릇을 들고 와 지휘관 옆에 앉는다. 수건은 주머니에 그대로 있다.',
-  penguin: '밤. 진짜 불꽃놀이. 방울이 무전기를 끄고 지휘관 옆에 앉는다. 「오늘은 대답 안 해도 돼요. 다 여기 있으니까.」',
-  cat: '밤. 진짜 불꽃놀이. 쪽지가 메모장을 덮는다. 「오늘 할 일: 불꽃 보기.」 지휘관 옆에서 끝까지 본다.',
-  sprite: '밤. 진짜 불꽃놀이. 이슬이 차 두 잔을 우려 와 지휘관 옆에 앉는다. 잡은 손은 놓지 않는다.',
-  newt: '밤. 진짜 불꽃놀이. 영차가 노래를 멈추고 지휘관 옆에 앉는다. 「허허, 오늘은 쉬는 날일세.」',
-  puppy: '밤. 진짜 불꽃놀이. 짤랑이 지휘관 옆에 앉는다. 「이건 공짜예요, 단골님. 평생.」',
-};
-/* 2회차 정예 · 대왕 경기장에 들어갈 때 그 지역의 작은 터줏대감이 한 줄(lore/WORLD.md — 2회차의 보스는 '내가 잊고 싶은 나').
-   ARENA_LINES[지역 차례] = { name, hard, super } — 놀이공원의 빈 곰곰이 탈은 말하지 않는다(name이 ''이면 글이 지문이다) */
-export const ARENA_LINES = [
-  { name: '꼬마 도깨비', hard: '저거 나 맞아. 그날 밤의 나. …세게 쳐 줘. 그래야 집에 가.', super: '골목대장 노릇은 이제 끝! 지휘관, 저 방망이 부숴 버려!' },
-  { name: '꼬마 설인', hard: '으슬으슬… 저렇게 차가웠구나, 나. 녹여 줘.', super: '꽁꽁 언 마음은 빙수로 만들자! 지휘관, 부탁해!' },
-  { name: '안전모', hard: '저건 무너진 걸 또 세우는 나야. 이번엔 진짜로 고치자.', super: '공사 중지! …아니, 공사 끝! 지휘관, 철거 부탁해요!' },
-  { name: '꼬마 버섯', hard: '포자 속에 이름이 묻혀 있어. 저걸 걷어 내면 다 보여.', super: '잊고 싶은 나를 잊지 말아 줘. 대신 이겨 줘!' },
-  { name: '불씨', hard: '꺼지지 않는 불은 무서운 불이야. 오늘은 꺼 줘.', super: '쉬는 날이 없던 나야. 지휘관, 이제 퇴근시켜 줘!' },
-  { name: '', hard: '빈 곰곰이 탈이 경기장 쪽으로 고개를 돌린다. 손을 한 번 흔든다.', super: '빈 곰곰이 탈이 출구 쪽을 가리킨다. 끝까지 가라는 듯이.' },
-];
+// C2 엔딩·경기장 대사는 제품 승인 전에는 배포하지 않는다.
+export const FIRE_LINES = {};
+export const ARENA_LINES = [];
 
-/* 만족도 단계(STORY.md 6.5 — 7-E1): 단계가 오르면 마을 알림 한 줄. 0 · 1은 비운다(처음 단계) */
 export const JOY_LINES = [
   null,
   null,
