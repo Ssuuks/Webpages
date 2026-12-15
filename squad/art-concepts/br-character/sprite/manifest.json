@@ -242,5 +242,73 @@
       "sourceStatus": "생성 PNG 개인 보관, WebP만 repository 등록"
     },
     "productApplied": false
+  },
+  "motionPilot": {
+    "date": "2026-12-15",
+    "character": "sprite",
+    "status": "REFERENCE_ONLY",
+    "productApplied": false,
+    "generator": "Google Gemini",
+    "publicGuard": "16세 캐릭터의 연령에 맞는 숲 연출 아트 원본. C1-P04 공개 가드 유지. 인연 성급, 해금, 공개 앵커를 새로 지정하지 않음.",
+    "source": {
+      "file": "sprite-fullbody-v08-transparent.png",
+      "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png",
+      "ref": "6f8e7975e96d6f24e2c778fdfc151b56a93e4cda",
+      "gitBlobSha": "15e77b2e4e850ad09d0127342f85129ba36782a9",
+      "sha256": "b4fa267e877a815763ef8a2f24bcdc173f18b96919358fc392d8b18ca7901ccc"
+    },
+    "review": {
+      "provenance": "Gemini 원본 GIF 바이트. 재인코딩·크롭·제품 파생 없음.",
+      "approval": "2026-12-15 15:46 KST 사용자가 v08을 메인 연출로 채택. v05 숲길은 보존 후보로 유지.",
+      "production": "NOT_TESTED"
+    },
+    "images": [
+      {
+        "assetId": "br_a1_sprite_mushroom_touch_v08",
+        "path": "squad/art-concepts/br-character/sprite/iseul-mushroom-touch-v08.gif",
+        "role": "background-character-mushroom-touch-primary-motion-source",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "userAdopted": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": false,
+        "sha256": "44c7d00ed73362fad43c9c8fd83a8a426dcd81aa3bd413018bd2a6c1ef075d1d",
+        "gitBlobSha": "adc962e503b774e68799b9fab3252d6c19920bfa",
+        "bytes": 4263257,
+        "observedMotion": "나무 옆에 이미 선 이슬이 검지로 푸른 버섯을 한 번 건드리면 은은한 푸른 빛이 퍼진다. 버섯은 나무에 그대로 붙어 있다.",
+        "framing": {
+          "kind": "face, hand and mushroom close framing",
+          "camera": "연속 숏, 얼굴과 손끝/버섯을 함께 유지",
+          "background": "버섯 숲의 이끼 낀 나무줄기"
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            280,
+            559,
+            318,
+            596
+          ],
+          "method": "30프레임의 우하단 비교에서 확인한 검토 영역, 원본 좌상단 기준. 마스크 아님.",
+          "sourceModified": false
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "NO",
+          "note": "원본 유지. 재생이나 제품 파생 별도 검수."
+        }
+      }
+    ]
   }
 }
