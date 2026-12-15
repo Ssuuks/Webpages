@@ -1,12 +1,13 @@
 {
   "batch": "UX-R-ART-01",
-  "status": "CANDIDATE_PRODUCT_BOUND_UNVERIFIED",
+  "status": "PARTIAL_PRODUCT_BOUND_UNVERIFIED",
   "sourceFormat": "ImageGen PNG; original immutable",
   "notes": [
     "No official emblem replacement; current emblem remains canonical.",
     "Region original retained in Drive only due to raw GitHub transfer error; derivative verified.",
     "Management atlas: generic frame, separator and navigation icons extracted and bound; incompatible crests omitted.",
-    "P01-P06 region banner derivatives now produced; P04-P06 original stored in existing Drive folder. Browser verification pending."
+    "P01-P06 region banner derivatives now produced; P04-P06 original stored in existing Drive folder. Browser verification pending.",
+    "2026-12-15: user rejected navy/gold skeuomorphic chrome. Seven decorative derivatives retired from runtime; originals and historical candidates retained. Regional landscape derivatives remain bound. Official emblem remains canonical and is not used as button ornament."
   ],
   "sources": [
     {
@@ -87,8 +88,9 @@
       "sha256": "947a4fc46ef1b0ac004519a8bf940a548e49bd053c717757f7bd54c357a3e6b0",
       "driveId": "152pYvR7XSDQfhAg0yDwliryTb5feDCyB",
       "source": "ui-ornament-atlas-v01.png",
-      "binding": "3 rows: navy, gold, disabled; wide common buttons and pre-settlement sortie",
-      "status": "PRODUCT_BOUND_UNVERIFIED"
+      "binding": null,
+      "status": "RETIRED_CANDIDATE_NOT_RUNTIME",
+      "previousBinding": "3 rows: navy, gold, disabled; wide common buttons and pre-settlement sortie"
     },
     {
       "path": "squad/assets/ux-r-art/ux-r-menu-icons-v01.webp",
@@ -101,8 +103,9 @@
       "sha256": "483d3dcdfc08a9f3ba8732d5aac3b434ae47311122bcebc991a7053e56385195",
       "driveId": "1BNH_pC6CvhM0lbU0pRjhPqdzqZ9ysNgy",
       "source": "ui-ornament-atlas-v01.png",
-      "binding": "5 columns: gear, flag, book, mates, hammer; menu/records",
-      "status": "PRODUCT_BOUND_UNVERIFIED"
+      "binding": null,
+      "status": "RETIRED_CANDIDATE_NOT_RUNTIME",
+      "previousBinding": "5 columns: gear, flag, book, mates, hammer; menu/records"
     },
     {
       "path": "squad/assets/ux-r-art/ux-r-results-v01.webp",
@@ -115,8 +118,9 @@
       "sha256": "2adfaa6b66681de9586fdfa7b0bf4dead0687ba17e6165856b9d84f6cd2a5ccd",
       "driveId": "1VUhAFfWRgg7W4EGYYli6jygZc7-bIAXb",
       "source": "battle-hud-atlas-v01.png",
-      "binding": "2 rows: victory, defeat; result title decoration",
-      "status": "PRODUCT_BOUND_UNVERIFIED"
+      "binding": null,
+      "status": "RETIRED_CANDIDATE_NOT_RUNTIME",
+      "previousBinding": "2 rows: victory, defeat; result title decoration"
     },
     {
       "path": "squad/assets/ux-r-art/ux-r-regions-p01-p03-v01.webp",
@@ -143,8 +147,9 @@
       "sha256": "14026b59166a471f35061825df79c721dda05e38871d18ad9fe955efa9b0b2d2",
       "driveId": "1V3vaUjCTZs5RlVfrSIwCP1gEJRByNZcl",
       "source": "battle-hud-atlas-v01.png",
-      "binding": "HUD pause; existing click and aria-label preserved",
-      "status": "PRODUCT_BOUND_UNVERIFIED"
+      "binding": null,
+      "status": "RETIRED_CANDIDATE_NOT_RUNTIME",
+      "previousBinding": "HUD pause; existing click and aria-label preserved"
     },
     {
       "path": "squad/assets/ux-r-art/ux-r-regions-p04-p06-v01.webp",
@@ -171,8 +176,9 @@
       "sha256": "bb3bf7e37431268dab5151b65f3a510711e82c3a8eb1a9a0fa49a9931de9c7e4",
       "driveId": "1BOBKe7jWETuAbTELuZr220PUM-xMb52J",
       "source": "management-atlas-v01.png",
-      "binding": "generic divider: management titles and bond subsection",
-      "status": "PRODUCT_BOUND_UNVERIFIED"
+      "binding": null,
+      "status": "RETIRED_CANDIDATE_NOT_RUNTIME",
+      "previousBinding": "generic divider: management titles and bond subsection"
     },
     {
       "path": "squad/assets/ux-r-art/ux-r-management-frame-v01.webp",
@@ -185,8 +191,9 @@
       "sha256": "2a43b10ad2d51e219fe5e8311ea624e2caff483aaf51e71b625c7ebc27b10d85",
       "driveId": "1pM-a5qGdqimqz_f078ir09DzkgbpAVWn",
       "source": "management-atlas-v01.png",
-      "binding": "emblem-free 9-slice: companion detail panel",
-      "status": "PRODUCT_BOUND_UNVERIFIED"
+      "binding": null,
+      "status": "RETIRED_CANDIDATE_NOT_RUNTIME",
+      "previousBinding": "emblem-free 9-slice: companion detail panel"
     },
     {
       "path": "squad/assets/ux-r-art/ux-r-management-nav-v01.webp",
@@ -199,8 +206,9 @@
       "sha256": "a112c1bca292550c691f046ea307f677702bd935a4f6da8db1ef41038ea92bf7",
       "driveId": "1BD7jT0rrlbItvmIaGXnu7kO_woxdQaH0",
       "source": "management-atlas-v01.png",
-      "binding": "4 cells: back, forward, home, settings; existing DOM buttons/headings",
-      "status": "PRODUCT_BOUND_UNVERIFIED"
+      "binding": null,
+      "status": "RETIRED_CANDIDATE_NOT_RUNTIME",
+      "previousBinding": "4 cells: back, forward, home, settings; existing DOM buttons/headings"
     }
   ]
 }
