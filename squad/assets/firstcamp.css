@@ -244,35 +244,46 @@
 }
 
 
-/* One dock for navigation and the primary action. */
+/* Shared navigation bar. Labels and hit areas stay native at every width. */
 #scrTown[data-camp] .town-dock {
-  display:flex; flex-direction:row-reverse; align-items:center; gap:6px;
+  display:flex; flex-direction:row; align-items:stretch; gap:0;
   width:min(500px,calc(100% - var(--safe-l) - var(--safe-r)));
-  margin:0 auto calc(8px + var(--safe-b)); padding:5px 6px;
-  background:rgba(17,30,49,.96); border:1px solid #aab8cd45;
-  border-radius:12px; box-shadow:0 3px 12px #07132355;
+  margin:0 auto calc(8px + var(--safe-b)); padding:0;
+  background:#17263b; border:1px solid #aab8cd45;
+  border-radius:10px; box-shadow:0 3px 12px #07132355;
 }
-#scrTown[data-camp] .town-shortcuts {
-  flex:1; min-width:0; padding:0; gap:0;
-  background:none; border:0; box-shadow:none; backdrop-filter:none;
+#scrTown[data-camp] .town-dock .town-shortcuts {
+  display:contents; padding:0; gap:0;
+  border:0; border-radius:0; background:none; box-shadow:none; backdrop-filter:none;
 }
-#scrTown[data-camp] .town-shortcut {
-  min-width:44px; min-height:46px; gap:3px; border-radius:6px;
-  color:#e6eaf1; text-shadow:none; font:600 12px/1.15 var(--body);
+#scrTown[data-camp] .town-dock :is(.town-shortcut,#btnPlay) {
+  display:flex; flex:1 1 0%; flex-direction:column; align-items:center; justify-content:center;
+  min-width:44px; min-height:54px; padding:3px 0; gap:3px;
+  border:0; box-shadow:none; text-shadow:none;
+  font:600 13px/1.15 var(--body); letter-spacing:0;
 }
-#scrTown[data-camp] .town-shortcut:not(:last-child)::before { display:none }
-#scrTown[data-camp] .town-shortcut i:first-child {
+#scrTown[data-camp] .town-dock .town-shortcut {
+  width:auto; background:none; color:#e6eaf1; border-radius:0;
+}
+#scrTown[data-camp] .town-dock .town-shortcut:not(:last-child)::before { display:none }
+#scrTown[data-camp] .town-dock .town-shortcut i:first-child {
   width:20px; height:20px; background:#c5cfdf;
 }
-#scrTown[data-camp] .town-shortcut[aria-expanded=true] { background:#293b54 }
-#scrTown[data-camp] #btnPlay {
-  flex:0 0 clamp(100px,29vw,120px); min-height:46px; height:46px;
-  padding:0; border-radius:7px; background:url('./town/camp-sortie-v04.webp') center / 100% 100% no-repeat;
-  color:#17243a; text-shadow:none; box-shadow:none;
+#scrTown[data-camp] .town-dock .town-shortcut[aria-expanded=true] { background:#293b54 }
+#scrTown[data-camp] .town-dock #btnPlay {
+  order:1; height:auto; width:auto;
+  background:#e5c58a; color:#17243a; border-radius:0 8px 8px 0;
 }
-#scrTown[data-camp] #btnPlay b { color:transparent; text-shadow:none }
-#scrTown[data-camp] #btnPlay:focus-visible {
-  outline:2px solid #fff0c6; outline-offset:2px; filter:none;
+#scrTown[data-camp] .town-dock #btnPlay > span { display:block; margin:0 }
+#scrTown[data-camp] .town-dock #btnPlay b {
+  display:block; color:inherit; font:inherit; letter-spacing:inherit; text-shadow:none;
+}
+#scrTown[data-camp] .town-dock #btnPlay .hud-art {
+  display:block; width:20px; height:20px; background:#17243a;
+  mask:none; filter:none; clip-path:polygon(25% 12%,88% 50%,25% 88%);
+}
+#scrTown[data-camp] .town-dock #btnPlay:focus-visible {
+  outline:2px solid #fff0c6; outline-offset:-3px; filter:none;
 }
 #scrTown[data-camp] .camp-pin span {
   background:#14243be8; border:1px solid #b2bfd04d; border-radius:6px;
@@ -281,21 +292,9 @@
 }
 [data-camp] .camp-pin span::after { display:none }
 @media (max-width:350px) {
-  #scrTown[data-camp] .town-dock {
-    width:calc(100% - 12px); gap:3px; padding-inline:4px;
-  }
-  #scrTown[data-camp] .town-shortcuts { min-width:0 }
+  #scrTown[data-camp] .town-dock { width:calc(100% - 12px) }
 }
 @media (forced-colors:active) {
-  #scrTown[data-camp] #btnPlay { background:ButtonFace; border:1px solid ButtonText }
-  #scrTown[data-camp] #btnPlay b { color:ButtonText }
+  #scrTown[data-camp] .town-dock #btnPlay { background:ButtonFace; color:ButtonText; border:1px solid ButtonText }
+  #scrTown[data-camp] .town-dock #btnPlay .hud-art { background:ButtonText }
 }
-
-/* Keep the navigation inside the shared dock. */
-#scrTown[data-camp] .town-dock .town-shortcuts {
-  border:0; border-radius:0; background:none; box-shadow:none; backdrop-filter:none;
-}
-#scrTown[data-camp] .town-dock #btnPlay {
-  border:0; box-shadow:none; background-color:transparent;
-}
-#scrTown[data-camp] .town-dock #btnPlay:not(:focus-visible) { outline:0 }

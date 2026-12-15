@@ -222,6 +222,8 @@ const FX_COL = {
   drum: ['#E8384F', '#A92644', '#FFD84A', '#6E1A33'], charred: ['#8E5A30', '#5E3B2E', '#3A2A2A', '#FFB347'],
 };
 /* 정예 좀비(무한모드) 표식 색: 오염 = 보라(독침의 연두와 다르게), 분열 = 주황, 방패(2단계 장애물) = 청록(roster OBSTACLES.shield.color) */
+/* 정예 색: 색표에 없는 정예(장교·균사·두더지 등)는 가까운 정예 색을 빌린다 */
+const eliteColor = (id) => ELITE_COL[id] || ELITE_COL[({ officer: 'shield', mycelium: 'toxic', mole: 'cart' })[id]] || ELITE_COL.toxic;
 const ELITE_COL = {
   toxic: { ring: '#B26BFF', glow: 'rgba(178,107,255,.35)', hi: '#F1DCFF', burst: ['#B26BFF', '#6B2FB8', '#F1DCFF'] },
   split: { ring: '#FF9A3D', glow: 'rgba(255,154,61,.32)', hi: '#FFE3B8', burst: ['#FF9A3D', '#FFD84A', '#E8607A'] },
@@ -744,7 +746,15 @@ export function createRenderer(cvs) {
   const BIOME_KEEP = 3;
   const biomeCache = createBiomeCache(atlas, BIOME_KEEP, { ready, sheetsOf: biomeSheets, groupOf: biomeGroup, now: () => curBid, before: (names) => Promise.race([hdSrc.load(names), new Promise((r) => setTimeout(r, 1500))]) });   // 원본이 멈춰도 지역 굽기를 막지 않는다
   let touchedBid = '';
-  const prepBiome = (bid) => biomeCache.prep(bid);
+  /* 지역 원경·중경·도로 판(AP-BT P02~P06): 그 지역을 처음 준비하거나 그릴 때 한 번 받아 땅에 건넨다. 오기 전·못 받으면 예전 지형 */
+  const envAsked = new Set(), envReady = new Map();
+  function wantEnv(b) {
+    const k = b && b.terrainArt;
+    if (!k || envAsked.has(k) || !hdSrc.hasEnv(k)) return;
+    envAsked.add(k);
+    hdSrc.loadEnv(k).then((env) => { if (!env) return; envReady.set(k, env); if (atlas.hdOn) ground.setEnv(k, env); dirty = true; });
+  }
+  const prepBiome = (bid) => { wantEnv(BIOME[bid]); return biomeCache.prep(bid); };
   const prepBoss = (bid, sortie) => {
     const look = bossLookOf(sortie, bid);
     if (look) return biomeCache.prep(look);
@@ -942,7 +952,10 @@ export function createRenderer(cvs) {
   }
   function setShake(on) { shakeOn = !!on; if (!on) trauma = 0; }
   /* 개발용 비교(BT-HD04): 끄면 HD가 있는 시트를 예전 도트로 다시 굽고, 켜면 HD로 되돌린다. __squad.hd */
-  function setHD(on) { atlas.setHD(on, () => { dirty = true; }); dirty = true; }
+  function setHD(on) {
+    atlas.setHD(on, () => { dirty = true; }); dirty = true;
+    for (const [k, env] of envReady) ground.setEnv(k, on ? env : null);   // 개발용 끄개: 지역 판도 예전 지형으로
+  }
   function setPreview(on) { preview = !!on; dirty = true; }
   function setFrozen(on) { frozenSet = !!on; dirty = true; }
   function setBossBand(fn) { bossBandOf = typeof fn === 'function' ? fn : null; bossTitleKey = ''; if (tagL > 0) idle(renderBossTitle); }
@@ -1356,7 +1369,7 @@ export function createRenderer(cvs) {
             ring(e.x, e.z, 0.22, big ? 1.8 : 1.25, 0.24, s.mode === 'raid' ? '#D7A5DC' : '#F4D2A3', { thick: 1 });
           }
           fx('puff', e.x, big ? 0.9 : 0.5, e.z, big ? 0.4 : 0.3, { step: big ? 0 : 1 });
-          const kc = e.elite ? ELITE_COL[e.elite].burst : e.kind === 'spit' ? FX_COL.purple : FOE_BURST[curBid] || FX_COL.green;
+          const kc = e.elite ? eliteColor(e.elite).burst : e.kind === 'spit' ? FX_COL.purple : FOE_BURST[curBid] || FX_COL.green;
           if (e.by === 'drum' && lastBlast) {
             // 드럼통 폭발: 폭발 가운데에서 바깥으로 날아간다(위로 높이, 멀리)
             const dx = e.x - lastBlast.x, dz = e.z - lastBlast.z, d = Math.max(0.3, Math.hypot(dx, dz));
@@ -1958,6 +1971,14 @@ export function createRenderer(cvs) {
     ctx.fillRect(rx, ry, rl, 1);
   }
   const face = { ax: 0, ay: 0, bx: 0, by: 0, cx: 0, cy: 0, dx: 0, dy: 0, s: 0, d: 0 };
+  /* AP-BT 필드 그림(벽·문·셔터·철창·상자·보상 상자): 기존 투영 범위(윗면 꼭대기 ~ 앞면 바닥)에 맞춰 그린다. 판정·크기는 그대로. 그림이 없으면 false.
+     그림은 바탕 면 대신이다 — 금·자국·숫자·포로는 그 위에 그린다. 맞는 순간은 앞면을 밝게 덮는다(예전 그림의 밝아지는 면과 같은 뜻) */
+  const fieldSprite = (key, top, hit) => {
+    const x = Math.round(face.ax), y = Math.round(top.ty), w = Math.max(1, Math.round(face.bx - face.ax)), h = Math.max(1, Math.round(face.ay - top.ty));
+    if (!atlas.fill(ctx, 'bt_field_' + key, 0, x, y, w, h)) return false;
+    if (hit) { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(x, Math.round(face.dy), w, Math.max(1, Math.round(face.ay - face.dy))); }
+    return true;
+  };
   function vface(x0, x1, y0, y1, z) {
     if (!project(view, x0, y0, z)) return false;
     face.ax = P.x; face.ay = P.y; face.s = P.s; face.d = P.d;
@@ -2051,7 +2072,8 @@ export function createRenderer(cvs) {
     const props = bio.props;
     for (let z = Math.floor((view.camZ + 4) / step) * step; z < view.camZ + view.zFar; z += step) {
       for (let side = -1; side <= 1; side += 2) {
-        const h = sceneryHash(z, side), name = props[h % props.length];
+        const h = sceneryHash(z, side), k = h % props.length, bt = bio.btProps && bio.btProps[k];
+        const name = bt && atlas.isHD(bt) ? bt : props[k];   // AP-BT 소품은 HD로 구워졌을 때만(아니면 예전 소품)
         // 그 지역 소품을 아직 굽지 않았으면 그 자리는 비워 둔다(그리는 중에는 굽지 않는다 — prepBiome이 쉬는 틈에 굽는다)
         if (atlas.has(name)) push(sceneryZ(h, z), 10, name, z * 2 + (side > 0 ? 1 : 0), sceneryX(h, side));
       }
@@ -2505,10 +2527,12 @@ export function createRenderer(cvs) {
     ctx.fillStyle = hit ? '#B7BEC9' : '#9AA2B0';
     trap(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy);
     const w = face.bx - face.ax, h = face.ay - face.dy;
-    if (mtx) { mtx.e = Math.round(face.ax); mtx.f = 0; hazard.setTransform(mtx); }
-    ctx.fillStyle = hazard;
-    const by = face.ay - h * 0.6, bh = Math.max(2, Math.round(h * 0.22));
-    ctx.fillRect(Math.round(face.ax), Math.round(by - bh), Math.round(w), bh);
+    if (!fieldSprite('wall', top, hit)) {
+      if (mtx) { mtx.e = Math.round(face.ax); mtx.f = 0; hazard.setTransform(mtx); }
+      ctx.fillStyle = hazard;
+      const by = face.ay - h * 0.6, bh = Math.max(2, Math.round(h * 0.22));
+      ctx.fillRect(Math.round(face.ax), Math.round(by - bh), Math.round(w), bh);
+    }
     // 금(체력 25·50·75% 줄 때마다 한 갈래씩 — 오른 순간 부스러기) + 맞은 자리 자국
     const stg = propStage(p, FX_COL.stone);
     if (stg && h > 8) {
@@ -2555,12 +2579,14 @@ export function createRenderer(cvs) {
     ctx.fillStyle = hit ? '#DDA066' : '#C98A4E';
     trap(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy);
     const w = face.bx - face.ax, h = face.ay - face.dy;
-    ctx.fillStyle = '#8E5A30';
-    for (let i = 1; i < 4; i++) ctx.fillRect(Math.round(face.ax), Math.round(face.ay - (h * i) / 4), Math.round(w), 1);
-    ctx.fillStyle = '#FFE08A';
-    ctx.fillRect(Math.round(face.dx), Math.round(face.dy), Math.round(face.cx - face.dx), 1);
-    ctx.fillStyle = OUT;
-    trapLine(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy, 1);
+    if (!fieldSprite(p.reward && p.reward.type && p.reward.type !== 'men' ? 'reward_crate' : 'crate', top, hit)) {
+      ctx.fillStyle = '#8E5A30';
+      for (let i = 1; i < 4; i++) ctx.fillRect(Math.round(face.ax), Math.round(face.ay - (h * i) / 4), Math.round(w), 1);
+      ctx.fillStyle = '#FFE08A';
+      ctx.fillRect(Math.round(face.dx), Math.round(face.dy), Math.round(face.cx - face.dx), 1);
+      ctx.fillStyle = OUT;
+      trapLine(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy, 1);
+    }
     const mx = (face.ax + face.bx) / 2, my = face.ay - h / 2;
     const fxOk = !!(p.reward && p.reward.type === 'fx' && fxCan(s, p.reward.a));
     // 파워업 상자(무기 · 탄 효과)는 위로 빛기둥이 선다 — 멀리서도 '저 상자가 강화'가 보인다. 가까우면 별이 피어오른다
@@ -2660,6 +2686,7 @@ export function createRenderer(cvs) {
     // 바닥판
     ctx.fillStyle = '#596277';
     ctx.fillRect(Math.round(face.ax), Math.round(face.ay) - Math.max(1, Math.round(h * 0.07)), Math.round(w), Math.max(1, Math.round(h * 0.07)));
+    const art = fieldSprite('cage', top, s.t - p.hitT < 0.1);   // AP-BT 철창 그림은 불투명하다 — 먼저 그리고 포로를 앞에 세운다(받을 병종이 보이게)
     // 안의 포로(앞모습, 손 흔들며 도와 달라고)
     const cx = (p.x0 + p.x1) / 2;
     if (project(view, cx, 0.12, p.z)) {
@@ -2672,19 +2699,21 @@ export function createRenderer(cvs) {
       // 말풍선 '!'
       if (!sad && st === 0 && (((time * 2) | 0) & 1)) atlas.draw(ctx, 'bubble', 0, P.x + 9, P.y - 15);
     }
-    // 창살
-    const hit = s.t - p.hitT < 0.1;
-    ctx.fillStyle = hit ? '#B7BEC9' : '#8A93A6';
-    trap(face.dx, face.cx, face.dy, top.tL, top.tR, top.ty);
-    const n = Math.max(3, Math.min(7, Math.round(w / 5)));
-    for (let i = 0; i <= n; i++) {
-      const bx = Math.round(face.ax + (i * (w - 1)) / n);
-      ctx.fillStyle = OUT; ctx.fillRect(bx - (i === 0 ? 0 : 1), Math.round(face.dy), i === 0 || i === n ? 2 : 2, Math.round(h));
-      ctx.fillStyle = hit ? '#E8ECF2' : '#C9CED6'; ctx.fillRect(bx, Math.round(face.dy), 1, Math.round(h));
+    // 창살(AP-BT 철창 그림이 있으면 그 그림)
+    if (!art) {
+      const hit = s.t - p.hitT < 0.1;
+      ctx.fillStyle = hit ? '#B7BEC9' : '#8A93A6';
+      trap(face.dx, face.cx, face.dy, top.tL, top.tR, top.ty);
+      const n = Math.max(3, Math.min(7, Math.round(w / 5)));
+      for (let i = 0; i <= n; i++) {
+        const bx = Math.round(face.ax + (i * (w - 1)) / n);
+        ctx.fillStyle = OUT; ctx.fillRect(bx - (i === 0 ? 0 : 1), Math.round(face.dy), i === 0 || i === n ? 2 : 2, Math.round(h));
+        ctx.fillStyle = hit ? '#E8ECF2' : '#C9CED6'; ctx.fillRect(bx, Math.round(face.dy), 1, Math.round(h));
+      }
+      ctx.fillStyle = OUT;
+      ctx.fillRect(Math.round(face.dx), Math.round(face.dy), Math.round(w), 1);
+      ctx.fillRect(Math.round(face.ax), Math.round(face.ay) - 1, Math.round(w), 1);
     }
-    ctx.fillStyle = OUT;
-    ctx.fillRect(Math.round(face.dx), Math.round(face.dy), Math.round(w), 1);
-    ctx.fillRect(Math.round(face.ax), Math.round(face.ay) - 1, Math.round(w), 1);
     const t = String(Math.max(1, Math.ceil(p.hp)));
     if (!p.passed) font.draw(ctx, t, (face.ax + face.bx) / 2, top.ty - (h > 16 ? 6 : 4), { size: h > 16 ? 'big' : 'small', fill: '#FFF09A' });
     if (p.key === true && !p.passed) keyMark((face.ax + face.bx) / 2, top.ty - (h > 16 ? 6 : 4) - font.height(h > 16 ? 'big' : 'small') / 2, w, crateIcon(p.reward, false));
@@ -2730,26 +2759,28 @@ export function createRenderer(cvs) {
     const w = face.bx - face.ax, h = face.ay - face.dy;
     const X0 = Math.round(face.ax), Y0 = Math.round(face.dy), W = Math.max(1, Math.round(w)), HH = Math.max(1, Math.round(h));
     const post = Math.max(1, Math.round(w * 0.08)), lint = Math.max(1, Math.round(h * 0.15)), kick = Math.max(1, Math.round(h * 0.16));
-    // 문틀: 양옆 기둥·위 상인방(짙은 쇠), 상인방에 리벳(밝은 점)
-    ctx.fillStyle = '#3B3F55';
-    ctx.fillRect(X0, Y0, post, HH); ctx.fillRect(X0 + W - post, Y0, post, HH); ctx.fillRect(X0, Y0, W, lint);
-    if (lint >= 3 && W >= 10) {
-      ctx.fillStyle = '#C9CED6';
-      const n = Math.max(2, Math.round(W / 5));
-      for (let i = 0; i < n; i++) ctx.fillRect(Math.round(X0 + post + ((W - 2 * post - 1) * (i + 0.5)) / n), Y0 + (lint >> 1), 1, 1);
-    }
-    // 아래 발판: 경고 띠(벽과 같은 무늬 — 위험한 쪽의 막는 물건)
-    if (mtx) { mtx.e = X0; mtx.f = 0; hazard.setTransform(mtx); }
-    ctx.fillStyle = hazard;
-    ctx.fillRect(X0 + post, Y0 + HH - kick, W - 2 * post, kick);
-    // 가운데 이음매(두 짝 문)와 판마다 빗장 볼트
     const mx = (face.ax + face.bx) / 2;
-    ctx.fillStyle = OUT;
-    if (HH > lint + kick + 2) ctx.fillRect(Math.round(mx), Y0 + lint, 1, HH - lint - kick);
-    if (W >= 12 && HH >= 14) {
-      ctx.fillStyle = '#9AA2B0';
-      const by = Y0 + lint + Math.round((HH - lint - kick) * 0.78);
-      ctx.fillRect(Math.round(X0 + W * 0.27) - 1, by, 2, 2); ctx.fillRect(Math.round(X0 + W * 0.73) - 1, by, 2, 2);
+    if (!fieldSprite(p.shut != null ? 'shutter' : 'door', top, hit)) {
+      // 문틀: 양옆 기둥·위 상인방(짙은 쇠), 상인방에 리벳(밝은 점)
+      ctx.fillStyle = '#3B3F55';
+      ctx.fillRect(X0, Y0, post, HH); ctx.fillRect(X0 + W - post, Y0, post, HH); ctx.fillRect(X0, Y0, W, lint);
+      if (lint >= 3 && W >= 10) {
+        ctx.fillStyle = '#C9CED6';
+        const n = Math.max(2, Math.round(W / 5));
+        for (let i = 0; i < n; i++) ctx.fillRect(Math.round(X0 + post + ((W - 2 * post - 1) * (i + 0.5)) / n), Y0 + (lint >> 1), 1, 1);
+      }
+      // 아래 발판: 경고 띠(벽과 같은 무늬 — 위험한 쪽의 막는 물건)
+      if (mtx) { mtx.e = X0; mtx.f = 0; hazard.setTransform(mtx); }
+      ctx.fillStyle = hazard;
+      ctx.fillRect(X0 + post, Y0 + HH - kick, W - 2 * post, kick);
+      // 가운데 이음매(두 짝 문)와 판마다 빗장 볼트
+      ctx.fillStyle = OUT;
+      if (HH > lint + kick + 2) ctx.fillRect(Math.round(mx), Y0 + lint, 1, HH - lint - kick);
+      if (W >= 12 && HH >= 14) {
+        ctx.fillStyle = '#9AA2B0';
+        const by = Y0 + lint + Math.round((HH - lint - kick) * 0.78);
+        ctx.fillRect(Math.round(X0 + W * 0.27) - 1, by, 2, 2); ctx.fillRect(Math.round(X0 + W * 0.73) - 1, by, 2, 2);
+      }
     }
     // 체력 단계(오른 순간 쇳조각) + 맞은 자리 자국(탄 효과 모양). 마지막 단계면 문짝 귀퉁이가 벌어져 가끔 불똥
     const stg = propStage(p, FX_COL.iron);
@@ -2951,7 +2982,9 @@ export function createRenderer(cvs) {
     const a = fadeIn(P.d) * (s.raid?.front ? clamp((s.raid.front.spawnZ - z) / 5, 0, 1) : 1);
     if (!a) return;
     const sk = skinOf(f.kind, curBid);
-    const sheet = atlas.has(sk) ? sk : f.kind;   // 그 지역 시트를 아직 굽지 않았으면 기본(그리는 중에는 굽지 않는다)
+    // AP-BT: 정예는 제 그림(bt_foe_<정예>), 졸개·러너는 새 그림이 있으면 지역 옷보다 새 그림. 그 지역 시트를 아직 굽지 않았으면 기본(그리는 중에는 굽지 않는다)
+    const special = f.elite && f.kind !== 'brute' && atlas.isHD('bt_foe_' + f.elite) ? 'bt_foe_' + f.elite : '';   // 거구는 몸이 커서 예전 그림(대포 정예 = 침 좀비 자리, FR.spit 칸 0~4를 그대로 쓴다)
+    const sheet = special || (atlas.isHD(f.kind) ? f.kind : atlas.has(sk) ? sk : f.kind);
     const sh = atlas.sheet(sheet);
     const want = (P.s * (WORLD_H[f.kind] || 1.05)) / (sh.frames[0][0].h - 2);
     const st = lodStep(lodFoe, f.id, want, STEPS3);
@@ -2983,12 +3016,12 @@ export function createRenderer(cvs) {
     // 방패 정예: 정면 총알이 방패에 막히는 판(shieldMul < 1 — 관통 효과가 없다)이면 번쩍임은 몸 대신 방패에(막힌 것이 보이게)
     const shieldUp = f.elite === 'shield' && shieldMul(s) < 1;
     const shieldWhite = shieldUp && white;
-    if (shieldWhite) white = false;
+    if (shieldWhite) white = false;   // 새 그림도 몸은 번쩍이지 않는다(막힌 총알은 불똥으로)
     const tell = f.kind === 'spit' && (fr === FR.spit.tell[0] || fr === FR.spit.tell[1]);
     if (tell) { ctx.fillStyle = '#B9F25B'; ellRing(pxs, pys, Math.max(4, f.r * 1.6 * ps), Math.max(2, f.r * 0.6 * ps), 1); }
     if (f.elite) {
       // 정예 좀비: 발밑에 맥동하는 색 고리(오염 = 보라, 분열 = 주황) — 멀리서도 졸개와 가려 보이게
-      const ec = ELITE_COL[f.elite];
+      const ec = eliteColor(f.elite);
       const pu = 1 + 0.18 * (((time * 4 + f.seed) | 0) & 1);
       ctx.fillStyle = ec.glow; ellipse(pxs, pys, Math.max(3, f.r * 1.5 * ps * pu), Math.max(1.5, f.r * 0.55 * ps * pu));
       ctx.fillStyle = ec.ring; ellRing(pxs, pys, Math.max(4, f.r * 1.7 * ps * pu), Math.max(2, f.r * 0.62 * ps * pu), 1);
@@ -3002,8 +3035,11 @@ export function createRenderer(cvs) {
     }
     if (f.elite === 'shield') {
       // 방패: 몸 앞(카메라 쪽)에 든 철판 — 눈·볼은 방패 위로 보인다. 걸음에 맞춰 몸과 함께 1px 흔들리고(shieldAt), 막힌 총알은 방패에서 하얀 불똥으로 튄다
-      const at = shieldAt(fr, STEPS3[st]);
-      atlas.draw(ctx, 'riotShield', 0, pxs + at.dx, pys + at.dy, st, shieldWhite ? 'white' : '');
+      // 방패 정예 새 그림은 방패를 이미 들고 있다 — 철판은 겹쳐 그리지 않고 불똥만
+      if (!special) {
+        const at = shieldAt(fr, STEPS3[st]);
+        atlas.draw(ctx, 'riotShield', 0, pxs + at.dx, pys + at.dy, st, shieldWhite ? 'white' : '');
+      }
       const prev = shieldSeen.get(f.id);
       if (prev !== f.hitT) {
         shieldSeen.set(f.id, f.hitT);
@@ -3012,7 +3048,7 @@ export function createRenderer(cvs) {
     }
     if (f.elite) {
       // 머리 위 표식: 오염 = 보라 방울이 보글보글, 분열 = 주황 두 점이 벌어졌다 모인다, 방패 = 청록 방패꼴
-      const ec = ELITE_COL[f.elite];
+      const ec = eliteColor(f.elite);
       const hx = Math.round(pxs), hy = Math.round(pys) - rr.ay - 4, ph = ((time * 6 + f.seed) | 0) & 3;
       if (f.elite === 'shield') {
         ctx.fillStyle = OUT; ctx.fillRect(hx - 2, hy - 2, 5, 4); ctx.fillRect(hx - 1, hy + 2, 3, 1);
@@ -4982,15 +5018,16 @@ export function createRenderer(cvs) {
       facilityStates=s.raid.facilities.map(f=>({id:f.id,level:f.level,state:f.state,cdTicks:f.cdTicks,hp:f.hp,maxHp:f.maxHp,uses:f.uses}));
       for(const f of [...s.raid.facilities].sort((a,b)=>b.z-a.z)){
         const art=facilityArt.get(f.id+':'+f.level); if(!art)continue;
+        const btFac=f.level===1&&atlas.isHD('bt_fac_'+f.id)?'bt_fac_'+f.id:'';   // AP-BT 시설 1단계 그림(없으면 예전 그림)
         for(const [dx,dz] of f.parts||[[0,0]]){
           if(!project(view,f.x+dx,0,f.z+dz))continue;
-          const w=Math.max(3,Math.round((f.id==='barricade'?2.8:1.65)*P.s)),h=Math.max(3,Math.round(w*art.h/art.w));
+          const w=Math.max(3,Math.round((f.id==='barricade'?2.8:1.65)*P.s)),h=Math.max(3,Math.round(btFac?w:w*art.h/art.w));
           const x=Math.round(P.x-w/2),y=Math.round(P.y-h);
           if(x+w<0||x>=BW||y>=BH||y+h<0)continue;
           ctx.save();
           const broken=f.state==='BROKEN', inactive=f.state==='INACTIVE'||!f.active;
           ctx.globalAlpha=broken?.43:inactive?.55:1;
-          ctx.drawImage(art.img,art.sx,art.sy,art.w,art.h,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h);
+          if(!btFac||!atlas.fill(ctx,btFac,0,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h))ctx.drawImage(art.img,art.sx,art.sy,art.w,art.h,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h);
           ctx.globalAlpha=1;
           if(!inactive&&!broken){
             ctx.fillStyle='#241A2C';ctx.fillRect(x,y-3,w,2);
@@ -5090,6 +5127,7 @@ export function createRenderer(cvs) {
     view.shakeY = shakeOn && !fixedRaid ? Math.round((Math.random() * 2 - 1) * 4 * t2) : 0;
 
     const tg0 = performance.now();
+    if (s.mode !== 'raid') wantEnv(bio);
     ground.draw(u32, BW * pixelScale, BH * pixelScale,
       pixelScale === 1 ? view : groundPixelView(view, pixelScale, groundView),
       s.mode === 'raid' ? RAID_GROUND : bio, camX, quality, pixelScale);

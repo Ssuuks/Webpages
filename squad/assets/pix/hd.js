@@ -3,10 +3,12 @@
    - 지역 없는 원본은 시작할 때(boot), 지역 원본(region)은 그 지역에 가기 전에(load) 불러온다.
    - 못 불렀거나(오류·크기 다름) 아직이면 get이 null — 그 시트는 예전 도트로 굽는다. 실패도 기억해 다시 내려받지 않는다.
    - 같은 파일은 한 번만 요청한다(서비스 워커가 오프라인 캐시에 담는다). */
-import { HD_SHEETS } from './hd-sheets.js';
+import { HD_SHEETS, HD_ENV } from './hd-sheets.js';
 import { mkCanvas } from './atlas.js';
 
 export function createHDSource(reg = HD_SHEETS, o = {}) {
+  const envReg = o.env || (reg === HD_SHEETS ? HD_ENV : {});
+  const envs = new Map();    // 지형 → 약속(→ { far, mid, road } RGBA 또는 null)
   const enabled = o.enabled !== false;
   const done = new Map();    // 시트 → { s, px, frames } 또는 null(실패)
   const loads = new Map();   // 시트 → 약속
@@ -33,6 +35,19 @@ export function createHDSource(reg = HD_SHEETS, o = {}) {
     regionOf: (name) => reg[name]?.region || '',
     /* 시트 이름들을 불러온다 → 이번에 새로 쓸 수 있게 된 이름들 */
     load: (names) => Promise.all(names.filter((n) => reg[n]).map(load1)).then((list) => list.filter(Boolean)),
+    /* 지역 원경·중경·도로 판(지형 = BIOME.terrainArt) — 한 번만 받는다. 없거나 못 받으면 null(예전 지형) */
+    loadEnv(key) {
+      const e = enabled && key && envReg[key];
+      if (!e) return Promise.resolve(null);
+      let p = envs.get(key);
+      if (!p) {
+        p = Promise.all(['far', 'mid', 'road'].map((l) => loadImage(e[l].src).then((px) => { if (!px || px.w !== e[l].w || px.h !== e[l].h) throw new Error('size'); return px; })))
+          .then(([far, mid, road]) => ({ far, mid, road })).catch(() => null);
+        envs.set(key, p);
+      }
+      return p;
+    },
+    hasEnv: (key) => !!(enabled && key && envReg[key]),
     get loaded() { return [...done.entries()].filter(([, v]) => v).map(([k]) => k); },
     get failed() { return [...done.entries()].filter(([, v]) => !v).map(([k]) => k); },
     enabled,
