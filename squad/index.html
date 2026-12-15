@@ -656,9 +656,9 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 /* Join reveal: a dedicated decorative UI kit, not the generic modal theme. */
 #scrJoin {z-index:30;padding:0;background:#081424}
-#scrJoin:not([hidden]) {display:grid;place-items:center}
+#scrJoin:not([hidden]) {display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:stretch}
 .join-sheet {
-  --join-backdrop:none;isolation:isolate;position:relative;width:min(100%,36rem);
+  --join-backdrop:none;isolation:isolate;position:relative;width:100%;min-width:0;
   height:100%;min-height:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;
   padding:max(.45rem,env(safe-area-inset-top)) clamp(.85rem,5vw,1.6rem) max(4.2dvh,env(safe-area-inset-bottom),.8rem);
   gap:clamp(.3rem,1.05dvh,.7rem);color:#fff5df;
@@ -707,7 +707,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 #joinMotionContinue{pointer-events:auto;min-height:44px;color:#ffe7b3;background:transparent;border:0;text-shadow:0 1px 5px #111b30;font-family:Georgia,"Noto Serif KR",serif;font-weight:700;font-size:1rem;padding:.25rem 1.2rem;margin-bottom:clamp(1rem,7dvh,3.5rem)}
 #joinMotionContinue:before,#joinMotionContinue:after{content:" ◆ ";color:#e2bc79;font-size:.55em}
 @media(max-height:620px){.join-sheet{gap:.25rem;padding-bottom:max(.55rem,env(safe-area-inset-bottom))}.join-art{inset:26% 0 0}.join-mark-space{height:clamp(3.2rem,15dvh,5.5rem)}.join-nameplate{padding-left:2.6rem}#joinMotionFrame{margin-top:clamp(3rem,15dvh,5.5rem)}#joinMotionContinue{margin-bottom:1rem}}
-@media(orientation:landscape) and (max-height:500px){.join-sheet{max-width:420px}.join-mark-space{height:2.5rem}.join-heading{padding-bottom:.2rem}#joinTitle{font-size:1.2rem}.join-art{inset:29% 0 0}#joinSummary{min-height:2.5rem;padding:.3rem 8%}.join-nameplate{padding-top:0;padding-bottom:.15rem}#joinName{font-size:1.6rem}#joinMotionFrame{margin-top:2rem}}
+@media(orientation:landscape) and (max-height:500px){.join-mark-space{height:2.5rem}.join-heading{padding-bottom:.2rem}#joinTitle{font-size:1.2rem}.join-art{inset:29% 0 0}#joinSummary{min-height:2.5rem;padding:.3rem 8%}.join-nameplate{padding-top:0;padding-bottom:.15rem}#joinName{font-size:1.6rem}#joinMotionFrame{margin-top:2rem}}
 .end-row .btn { flex: 1; min-width: 0; }
 .end-row #btnEndless { flex: 1.6; }
 .btn.pet-up { flex-direction: column; gap: 2px; line-height: 1.15; padding: 6px 12px; }

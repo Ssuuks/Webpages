@@ -6,13 +6,18 @@
 .vn-bg,.vn-cg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .vn-cg{object-fit:contain;background:#0b1320}
 .vn-stage:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,#081020eb 0%,#0a14257a 20%,transparent 47%,transparent 88%,#10182b55 100%);pointer-events:none}
-.vn-actor{position:absolute;inset:auto auto 0;top:clamp(3rem,11%,6rem);height:auto;max-height:none;width:var(--vn-actor-width,82%);max-width:none;object-fit:contain;object-position:center top;transform:translateX(-50%) scaleX(var(--vn-face-direction,1));filter:drop-shadow(0 5px 10px #07121e44)}
-.vn[data-cast="1"]{--vn-actor-width:135%}
-.vn[data-cast="2"]{--vn-actor-width:80%}
-.vn[data-cast="2"] .vn-actor{top:24%}
+/* Give every actor the same uncut slot; cast size only changes horizontal placement. */
+.vn{
+  --vn-line-height:1.48rem;
+  --vn-panel-top:1.35rem;
+  --vn-panel-bottom:max(4dvh,env(safe-area-inset-bottom),.7rem);
+  --vn-actor-top:max(3.5rem,calc(env(safe-area-inset-top) + 3rem));
+  --vn-actor-bottom:calc(var(--vn-panel-bottom) + var(--vn-panel-top) + 3 * var(--vn-line-height) + 44px + 2.6rem);
+}
+.vn-actor{position:absolute;top:var(--vn-actor-top);width:min(calc(50% - .5rem),32rem);height:max(0px,calc(100% - var(--vn-actor-top) - var(--vn-actor-bottom)));object-fit:contain;object-position:center bottom;transform:translateX(-50%) scaleX(var(--vn-face-direction,1));filter:drop-shadow(0 5px 10px #07121e44)}
 .vn-center{left:50%}
-.vn-left{left:24%}
-.vn-right{left:76%;--vn-face-direction:-1}
+.vn-left{left:25%}
+.vn-right{left:75%;--vn-face-direction:-1}
 .vn-listening{filter:brightness(.68) saturate(.8) drop-shadow(0 5px 10px #07121e44)}
 .vn-speaking{z-index:1}
 .vn-toolbar{position:absolute;z-index:5;inset:max(.5rem,env(safe-area-inset-top)) clamp(.5rem,3vw,.8rem) auto;display:flex;justify-content:flex-end;gap:.3rem;align-items:center;pointer-events:none}
@@ -22,7 +27,7 @@
 .vn-toolbar [aria-pressed=true]{color:#ffdc87;filter:drop-shadow(0 0 5px #e3ac56)}
 .vn button:disabled{opacity:.48;cursor:default}
 .vn button:focus-visible{outline:2px solid #ffe1a0;outline-offset:2px}
-.vn-panel{grid-row:2;position:relative;z-index:3;align-self:end;min-width:0;display:grid;grid-template-rows:0 calc(3 * var(--vn-line-height)) 44px;--vn-line-height:1.48rem;gap:.25rem;margin:0 clamp(.45rem,2.6vw,.85rem) max(4dvh,env(safe-area-inset-bottom),.7rem);padding:1.35rem clamp(.85rem,5vw,1.6rem) .5rem;background:url("./vn-ui/dialogue-frame.svg") center / 100% 100% no-repeat;filter:drop-shadow(0 4px 7px #060d1b70);overflow:visible}
+.vn-panel{grid-row:2;position:relative;z-index:3;align-self:end;min-width:0;display:grid;grid-template-rows:0 calc(3 * var(--vn-line-height)) 44px;gap:.25rem;margin:0 clamp(.45rem,2.6vw,.85rem) var(--vn-panel-bottom);padding:var(--vn-panel-top) clamp(.85rem,5vw,1.6rem) .5rem;background:url("./vn-ui/dialogue-frame.svg") center / 100% 100% no-repeat;filter:drop-shadow(0 4px 7px #060d1b70);overflow:visible}
 .vn-who{position:absolute;left:.35rem;top:-1.42rem;z-index:1;display:flex;align-items:center;min-height:2.15rem;min-width:6.4rem;max-width:85%;padding:.2rem 1.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:url("./vn-ui/speaker-plate.svg") center / 100% 100% no-repeat;color:var(--vn-name,#ffe2a8);font-size:clamp(1rem,4.9vw,1.3rem);font-weight:800;text-shadow:0 1px 3px #080f21}
 .vn-who:is([data-who=mungchi],[data-who=cmd]){--vn-name:#ffe0a4}
 .vn-who:is([data-who=fox],[data-who=moru],[data-who=newt]){--vn-name:#ffd0b1}
@@ -51,8 +56,8 @@
 #scrStory.story-vn-active > :not(#storyVN){display:none!important}
 #storyVN[hidden]{display:none!important}
 #storyVN:not([hidden]){height:100%;min-height:0;width:min(100%,36rem)}
-@media(max-height:620px){.vn-panel{--vn-line-height:1.28rem;margin-bottom:max(2.2dvh,env(safe-area-inset-bottom),.4rem);padding-top:1.1rem}.vn-who{top:-1.2rem;min-height:1.9rem}.vn[data-cast="1"] .vn-actor{top:12%;width:121%}.vn[data-cast="2"] .vn-actor{top:19%}}
-@media(orientation:landscape) and (max-height:560px){#storyVN:not([hidden]){width:100%}.vn-panel{width:min(70%,42rem);justify-self:center;--vn-line-height:1.15rem;margin-bottom:.4rem;padding-top:.8rem}.vn[data-cast="1"] .vn-actor{width:min(55%,27rem);top:8%}.vn[data-cast="2"] .vn-actor{width:min(48%,25rem);top:13%}.vn-left{left:29%}.vn-right{left:71%}}
+@media(max-height:620px){.vn{--vn-line-height:1.28rem;--vn-panel-bottom:max(2.2dvh,env(safe-area-inset-bottom),.4rem);--vn-panel-top:1.1rem}.vn-who{top:-1.2rem;min-height:1.9rem}}
+@media(orientation:landscape) and (max-height:560px){#storyVN:not([hidden]){width:100%}.vn{--vn-line-height:1.15rem;--vn-panel-bottom:.4rem;--vn-panel-top:.8rem}.vn-panel{width:min(70%,42rem);justify-self:center}}
 
 /* Choices and the log use the same independent decoration as the story archive. */
 .vn-options:not(:empty){background:url("./vn-ui/dialogue-frame.svg") center / 100% 100% no-repeat;border:0;padding:.6rem .75rem}

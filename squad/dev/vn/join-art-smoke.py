@@ -25,13 +25,20 @@ with sync_playwright() as pw:
           const crop=joinCrop(320,640);if(crop.width!==320||crop.height!==520||crop.bottom!==120)throw Error('crop');
           window.testJoin.start();
         }""")
+        def expect_full_width():
+            root=p.locator('#scrJoin').bounding_box()
+            sheet=p.locator('.join-sheet').bounding_box()
+            assert abs(root['width']-viewport['width'])<1 and abs(sheet['width']-root['width'])<1,(root,sheet)
+            assert abs(root['x']-sheet['x'])<1 and abs(root['height']-sheet['height'])<1,(root,sheet)
         expect(p.locator('#joinMotion')).to_be_visible()
+        expect_full_width()
         expect(p.locator('#joinName')).not_to_be_visible()
         p.wait_for_function("document.querySelector('#joinMotionFrame img')?.naturalWidth===360")
         dims=p.locator('#joinMotionFrame').bounding_box()
         assert dims['width']<=322 and dims['height']<=viewport['height']*.5+4
         expect(p.locator('#joinMotion')).to_be_hidden(timeout=6000)
         expect(p.locator('#joinName')).to_be_visible()
+        expect_full_width()
         expect(p.locator('#joinReplay')).to_be_visible()
         p.locator('#joinReplay').tap()
         expect(p.locator('#joinMotion')).to_be_visible()
@@ -40,4 +47,4 @@ with sync_playwright() as pw:
         p.evaluate("window.testJoin.destroy()")
         p.close()
     b.close()
-print('PASS: crop, actual motion, auto reveal, replay and skip')
+print('PASS: full game width across motion and still, crop, auto reveal, replay and skip')
