@@ -868,5 +868,28 @@
       "labelSizeCssPx": 13,
       "pins": "Opaque navy pill labels with a subtle gloss."
     }
+  },
+  "vd08": {
+    "status": "ADOPTED",
+    "source": "squad/art-concepts/town/ui-sheet-v08-source.webp",
+    "sourceSha256": "5762094b70432c070e912b92dfc246756a73b8ea38620714ff5989d483b74c51",
+    "sortieSource": "squad/art-concepts/town/camp-sortie-v06-source.webp",
+    "sortieSourceSha256": "b85bee8c7c29aa839b4c65feb968b2328a79cdd8ed517e7dbe011635e87fbccb",
+    "layout": "Asset framed dock with navigation to the left of the sortie; source artwork displayed without stretching.",
+    "products": [
+      "camp-dock-frame-v06.webp",
+      "camp-nav-icons-v06.webp",
+      "camp-panel-v06.webp",
+      "camp-plaque-v06.webp",
+      "camp-sortie-v06.webp"
+    ],
+    "tiles": [
+      "facility",
+      "mates",
+      "guard",
+      "menu",
+      "flag",
+      "book"
+    ]
   }
 }

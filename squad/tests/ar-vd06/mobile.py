@@ -64,9 +64,11 @@ with sync_playwright() as pw:
         play = page.locator("#btnPlay")
         assert badge.bounding_box()["y"] + badge.bounding_box()["height"] < page.locator(".camp-pin").first.bounding_box()["y"]
         assert play.bounding_box()["height"] >= 44
-        assert play.evaluate("e => getComputedStyle(e).backgroundImage.includes('camp-sortie-v05.webp')")
-        assert play.bounding_box()["width"] == 112
-        assert play.bounding_box()["height"] == 46
+        assert play.evaluate("e => getComputedStyle(e).backgroundImage.includes('camp-sortie-v06.webp')")
+        assert play.bounding_box()["width"] >= 88
+        assert play.evaluate("e => getComputedStyle(e).backgroundSize === 'contain'")
+        assert page.locator(".town-dock .town-shortcut i").first.evaluate(
+          "e => getComputedStyle(e).backgroundImage.includes('camp-nav-icons-v06.webp')")
         assert page.get_by_role("button", name="출격", exact=False).count() >= 1
         assert page.locator(".camp-pin[data-camp-id]").count() == 2
         assert page.locator(".town-dock button:visible").evaluate_all("""buttons => {
@@ -74,7 +76,7 @@ with sync_playwright() as pw:
           return boxes.every((r,i) => !i || Math.abs(r.left-boxes[i-1].right) <= 1);
         }""")
         assert page.locator(".camp-pin span").first.evaluate(
-          "e => getComputedStyle(e).backgroundImage.includes('linear-gradient')")
+          "e => getComputedStyle(e).backgroundImage.includes('camp-plaque-v06.webp')")
         assert not page.locator(".town-dock #sortieLevel").count()
         visit = page.locator(".town-visit-list").bounding_box()
         assert visit["y"] + visit["height"] + 8 <= page.locator(".camp-pin").first.bounding_box()["y"]
