@@ -6094,6 +6094,206 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "portrait.frame.normal",
+      "path": "cards/portrait-frame-normal-v01.png",
+      "category": "cards",
+      "usage": "동료 초상 테두리",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-13/sources/portrait-frames-v01.png",
+        "version": "v01",
+        "sha256": "3138c46eafe9680c8696edda8b9f83a5d2b595b1be388d38514f37eec3c8116c",
+        "crop": [
+          138,
+          23,
+          303,
+          431
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 303,
+      "height": 431,
+      "aspectRatio": 0.703016241299304,
+      "sha256": "2212cd77d7567d29d957fe02c8444d1a318fdb25060193f6d01016d9e5376283",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 104211,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        96,
+        137
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "portrait.frame.selected",
+      "path": "cards/portrait-frame-selected-v01.png",
+      "category": "cards",
+      "usage": "선택 동료 초상 테두리",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-13/sources/portrait-frames-v01.png",
+        "version": "v01",
+        "sha256": "3138c46eafe9680c8696edda8b9f83a5d2b595b1be388d38514f37eec3c8116c",
+        "crop": [
+          617,
+          13,
+          303,
+          451
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 303,
+      "height": 451,
+      "aspectRatio": 0.6718403547671841,
+      "sha256": "4269133011409ac6351d7f1f21b3baa954ebd6ed39e12309f2bb38ae141c926f",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 108873,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        96,
+        143
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "portrait.frame.locked",
+      "path": "cards/portrait-frame-locked-v01.png",
+      "category": "cards",
+      "usage": "잠긴 동료 초상 테두리",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-13/sources/portrait-frames-v01.png",
+        "version": "v01",
+        "sha256": "3138c46eafe9680c8696edda8b9f83a5d2b595b1be388d38514f37eec3c8116c",
+        "crop": [
+          1096,
+          24,
+          304,
+          430
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 304,
+      "height": 430,
+      "aspectRatio": 0.7069767441860465,
+      "sha256": "67302a48d8dbb39b80a80b2546ae7da25312e76c0900457f84fb390e3c6652bc",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 105146,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        96,
+        136
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "portrait.frame.name",
+      "path": "cards/portrait-frame-name-v01.png",
+      "category": "cards",
+      "usage": "이름 영역이 있는 초상 테두리",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-13/sources/portrait-frames-v01.png",
+        "version": "v01",
+        "sha256": "3138c46eafe9680c8696edda8b9f83a5d2b595b1be388d38514f37eec3c8116c",
+        "crop": [
+          113,
+          544,
+          351,
+          444
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 351,
+      "height": 444,
+      "aspectRatio": 0.7905405405405406,
+      "sha256": "b3431f41e20ebc54c5259316ea70509e2830e7903f4f654a1aa294e94384a2ef",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 115068,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        96,
+        121
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "portrait.frame.thumbnail",
+      "path": "cards/portrait-frame-thumbnail-v01.png",
+      "category": "cards",
+      "usage": "작은 초상 테두리",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-13/sources/portrait-frames-v01.png",
+        "version": "v01",
+        "sha256": "3138c46eafe9680c8696edda8b9f83a5d2b595b1be388d38514f37eec3c8116c",
+        "crop": [
+          1133,
+          601,
+          229,
+          313
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 229,
+      "height": 313,
+      "aspectRatio": 0.731629392971246,
+      "sha256": "bc8f54bffeb1036150e699b2c2ab4c0e4957bd7dd5c8c80ed411ca0343ceb329",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 54942,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        96,
+        131
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ],
   "aliases": {
