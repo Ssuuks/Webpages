@@ -1242,6 +1242,12 @@ function renderLevels() {
   // 한 회차는 L1~60(예전에 L61+를 연 저장도 60까지만 보인다 — 받은 별·기록은 그대로 남는다)
   const top = Math.min(cycLevels(levelsCycle), Math.max(30, Math.ceil((P.maxL + 2) / 5) * 5));
   for (let L = 1; L <= top; L++) {
+    if (isWorldStart(L)) {
+      const head = document.createElement('h3');
+      head.className = 'ux-region';
+      head.textContent = `${worldOf(L)+1}장 · ${biomeOf(L).name}`;
+      grid.appendChild(head);
+    }
     const b = document.createElement('button');
     b.className = 'lv';
     const open = L <= P.maxL;
