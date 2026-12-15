@@ -6,18 +6,24 @@
   "baseMainSha": "946a5627ca551fe1f30f2e1899677d0e0872d03b",
   "status": "CANDIDATE_NOT_READY",
   "production": {
-    "newCandidateTypes": 30,
-    "newFrames": 30,
-    "hd2AndLow1xVariants": 60,
+    "newCandidateTypes": 35,
+    "newFrames": 35,
+    "hd2AndLow1xVariants": 70,
     "sourceAtlases": 5,
-    "comparisonBoards": 2,
+    "comparisonBoards": 3,
     "notes": [
       "Each region contains six isolated candidate layers: far, mid, near edge, road surface, and two prop groups.",
       "The source atlas was 1254x1254 RGBA and arranged as 3 columns x 2 rows; cell coordinates are recorded row-major. Output file coordinates cover each isolated one-frame image.",
       "Low 1x files are nearest-neighbor half-size derivatives of the HD2 candidate; they are not additional frames.",
       "P01 Sand Pass V04 is reused from main; no duplicate P01 outputs were produced.",
-      "Layer placement anchors are tentative. Road seam continuity, actual logical slots, runtime scale and product fit have not been verified."
-    ]
+      "Layer placement anchors are tentative. First-pass road crops remain seam-unverified; additional road variants received a 2x2 visual repeat review, while runtime scale and product fit remain unverified.",
+      "Five additional regional road-surface candidates target the same five road slots already represented in the first pass; the 2x2 repeat preview was visually reviewed. These are additional versions, not five new logical runtime slots.",
+      "Generated road masters are preserved separately from palette-limited HD2 and nearest-neighbor 1x candidates; all remain CANDIDATE_NOT_READY."
+    ],
+    "uniqueTargetSlots": 30,
+    "additionalCandidateVariants": 5,
+    "additionalRoadSourceMasters": 5,
+    "totalSourceMasters": 10
   },
   "regions": [
     {
@@ -208,9 +214,53 @@
             "state": "CANDIDATE_NOT_READY"
           },
           "tentativeAnchor": "top-left (tentative)",
-          "repeatSeamStatus": "unverified",
+          "repeatSeamStatus": "original atlas road candidate seam unverified; separate repeatable variant below",
           "bindingStatus": "not-bound",
-          "logicalSizeStatus": "unconfirmed"
+          "logicalSizeStatus": "unconfirmed",
+          "additionalRepeatableVariant": {
+            "candidateKey": "P02-ENV-ROAD-REPEAT",
+            "targetSlot": "existing regional road surface",
+            "version": "v02",
+            "sourceMaster": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/sources/P02-road-snowpacked-seamless-source-v02.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "6424354ac2e374173d7bce00a6b5d4b105189d5fc8d05d08c510cff63d1dda53",
+              "bytes": 2551745,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "derivedFrom": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/road-snowpacked-tile-hd2-candidate-v01.png",
+              "approvedRegionReference": "squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png"
+            },
+            "hd2": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/road-snowpacked-seamless-hd2-candidate-v02.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "3455048713c74ef03444c4763d390dfdcb895f884c2ded5d2efb22f9f3474c2c",
+              "bytes": 2212787,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "low1x": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/road-snowpacked-seamless-low-candidate-v02.png",
+              "width": 627,
+              "height": 627,
+              "sha256": "1d28c1b569614b9e9ffc932ed6df8e76f54e1c3df946d6acfff6e277fa8adeb3",
+              "bytes": 677423,
+              "state": "CANDIDATE_NOT_READY",
+              "derivation": "nearest-neighbor half-size from HD2"
+            },
+            "frameCoordinates": {
+              "x": 0,
+              "y": 0,
+              "width": 1254,
+              "height": 1254,
+              "frameCount": 1
+            },
+            "tentativeAnchor": "top-left (tentative)",
+            "logicalSizeStatus": "unconfirmed",
+            "repeatSeamStatus": "2x2 visual preview reviewed; no obvious boundary; renderer fit remains unverified"
+          }
         },
         {
           "candidateKey": "P02-ENV-05",
@@ -486,9 +536,53 @@
             "state": "CANDIDATE_NOT_READY"
           },
           "tentativeAnchor": "top-left (tentative)",
-          "repeatSeamStatus": "unverified",
+          "repeatSeamStatus": "original atlas road candidate seam unverified; separate repeatable variant below",
           "bindingStatus": "not-bound",
-          "logicalSizeStatus": "unconfirmed"
+          "logicalSizeStatus": "unconfirmed",
+          "additionalRepeatableVariant": {
+            "candidateKey": "P03-ENV-ROAD-REPEAT",
+            "targetSlot": "existing regional road surface",
+            "version": "v01",
+            "sourceMaster": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/sources/P03-road-asphalt-seamless-source-v01.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "e12fafae7b499bf6e19642866702178f182dccdfbc9c8a97a23f0675dabdafb3",
+              "bytes": 1653600,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "derivedFrom": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/road-cracked-asphalt-tile-hd2-candidate-v01.png",
+              "approvedRegionReference": "squad/art-concepts/br-world/c1-p03/city-key-visual-v01.webp"
+            },
+            "hd2": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/road-asphalt-seamless-hd2-candidate-v01.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "857882d624bea53215534a5962bdb4ca243c9c5e58e0c95b26a9fc8d1ba3287d",
+              "bytes": 1329115,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "low1x": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/road-asphalt-seamless-low-candidate-v01.png",
+              "width": 627,
+              "height": 627,
+              "sha256": "bfcba4790184e0c8c35d96bdabb389ab5be68ab8c75698aa63a63f45cd94b17b",
+              "bytes": 419068,
+              "state": "CANDIDATE_NOT_READY",
+              "derivation": "nearest-neighbor half-size from HD2"
+            },
+            "frameCoordinates": {
+              "x": 0,
+              "y": 0,
+              "width": 1254,
+              "height": 1254,
+              "frameCount": 1
+            },
+            "tentativeAnchor": "top-left (tentative)",
+            "logicalSizeStatus": "unconfirmed",
+            "repeatSeamStatus": "2x2 visual preview reviewed; no obvious boundary; renderer fit remains unverified"
+          }
         },
         {
           "candidateKey": "P03-ENV-05",
@@ -764,9 +858,53 @@
             "state": "CANDIDATE_NOT_READY"
           },
           "tentativeAnchor": "top-left (tentative)",
-          "repeatSeamStatus": "unverified",
+          "repeatSeamStatus": "original atlas road candidate seam unverified; separate repeatable variant below",
           "bindingStatus": "not-bound",
-          "logicalSizeStatus": "unconfirmed"
+          "logicalSizeStatus": "unconfirmed",
+          "additionalRepeatableVariant": {
+            "candidateKey": "P04-ENV-ROAD-REPEAT",
+            "targetSlot": "existing regional road surface",
+            "version": "v01",
+            "sourceMaster": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/sources/P04-road-forest-path-seamless-source-v01.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "e123fe1442882e8ca514d6f0cebadeec961d9a502522967e4eb0e794150ae5bd",
+              "bytes": 1578922,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "derivedFrom": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/road-forest-path-tile-hd2-candidate-v01.png",
+              "approvedRegionReference": "squad/art-concepts/br-world/c1-p04/mushroom-forest-keyvisual-v01.png"
+            },
+            "hd2": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/road-forest-path-seamless-hd2-candidate-v01.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "c0326eb993d80f1cccdc9d3d69346e46023307883b34de2aded4bcdd7303e25c",
+              "bytes": 1259658,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "low1x": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/road-forest-path-seamless-low-candidate-v01.png",
+              "width": 627,
+              "height": 627,
+              "sha256": "b0910beaea56a1dc458fb248836adcba6ef5f39760e6eb5552335bbdb9decb1f",
+              "bytes": 403763,
+              "state": "CANDIDATE_NOT_READY",
+              "derivation": "nearest-neighbor half-size from HD2"
+            },
+            "frameCoordinates": {
+              "x": 0,
+              "y": 0,
+              "width": 1254,
+              "height": 1254,
+              "frameCount": 1
+            },
+            "tentativeAnchor": "top-left (tentative)",
+            "logicalSizeStatus": "unconfirmed",
+            "repeatSeamStatus": "2x2 visual preview reviewed; no obvious boundary; renderer fit remains unverified"
+          }
         },
         {
           "candidateKey": "P04-ENV-05",
@@ -1042,9 +1180,53 @@
             "state": "CANDIDATE_NOT_READY"
           },
           "tentativeAnchor": "top-left (tentative)",
-          "repeatSeamStatus": "unverified",
+          "repeatSeamStatus": "original atlas road candidate seam unverified; separate repeatable variant below",
           "bindingStatus": "not-bound",
-          "logicalSizeStatus": "unconfirmed"
+          "logicalSizeStatus": "unconfirmed",
+          "additionalRepeatableVariant": {
+            "candidateKey": "P05-ENV-ROAD-REPEAT",
+            "targetSlot": "existing regional road surface",
+            "version": "v01",
+            "sourceMaster": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/sources/P05-road-charred-asphalt-seamless-source-v01.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "e4aa7a6e373c5f6ac69514175f4b8c622171ce9b24dbf1c804c3edbf320f827d",
+              "bytes": 1568837,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "derivedFrom": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/road-charred-asphalt-tile-hd2-candidate-v01.png",
+              "approvedRegionReference": "squad/art-concepts/br-world/c1-p05/steelworks-keyvisual-v01.webp"
+            },
+            "hd2": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/road-charred-asphalt-seamless-hd2-candidate-v01.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "83b43c0592d5552804fc0f60982001571af4913ea36a3706aa3f3c76f370cdf3",
+              "bytes": 1240424,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "low1x": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/road-charred-asphalt-seamless-low-candidate-v01.png",
+              "width": 627,
+              "height": 627,
+              "sha256": "d815e0ef3dd2f48afd2b38179c3133ff9de624bdfa99989acb36bc73fa38fc07",
+              "bytes": 389650,
+              "state": "CANDIDATE_NOT_READY",
+              "derivation": "nearest-neighbor half-size from HD2"
+            },
+            "frameCoordinates": {
+              "x": 0,
+              "y": 0,
+              "width": 1254,
+              "height": 1254,
+              "frameCount": 1
+            },
+            "tentativeAnchor": "top-left (tentative)",
+            "logicalSizeStatus": "unconfirmed",
+            "repeatSeamStatus": "2x2 visual preview reviewed; no obvious boundary; renderer fit remains unverified"
+          }
         },
         {
           "candidateKey": "P05-ENV-05",
@@ -1320,9 +1502,53 @@
             "state": "CANDIDATE_NOT_READY"
           },
           "tentativeAnchor": "top-left (tentative)",
-          "repeatSeamStatus": "unverified",
+          "repeatSeamStatus": "original atlas road candidate seam unverified; separate repeatable variant below",
           "bindingStatus": "not-bound",
-          "logicalSizeStatus": "unconfirmed"
+          "logicalSizeStatus": "unconfirmed",
+          "additionalRepeatableVariant": {
+            "candidateKey": "P06-ENV-ROAD-REPEAT",
+            "targetSlot": "existing regional road surface",
+            "version": "v02",
+            "sourceMaster": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/sources/P06-road-parade-paving-seamless-source-v02.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "55a9cfe47485b8fce94d2f7445ee473d99c07665a6b175e73dde59fb6c8e77d6",
+              "bytes": 2769814,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "derivedFrom": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/road-parade-cobblestone-tile-hd2-candidate-v01.png",
+              "approvedRegionReference": "squad/art-concepts/br-world/c1-p06/midnight-park-keyvisual-v01.webp"
+            },
+            "hd2": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/road-parade-paving-seamless-hd2-candidate-v02.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "6c4a4a7725ee2bfc1eca5ada48f3d4859e7676aad0ec72a841152439abdf5d48",
+              "bytes": 2416916,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "low1x": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/road-parade-paving-seamless-low-candidate-v02.png",
+              "width": 627,
+              "height": 627,
+              "sha256": "63ff9c9eb3f037fafd351235af7043250863ce18b32805682edfbe2b0d49af95",
+              "bytes": 765386,
+              "state": "CANDIDATE_NOT_READY",
+              "derivation": "nearest-neighbor half-size from HD2"
+            },
+            "frameCoordinates": {
+              "x": 0,
+              "y": 0,
+              "width": 1254,
+              "height": 1254,
+              "frameCount": 1
+            },
+            "tentativeAnchor": "top-left (tentative)",
+            "logicalSizeStatus": "unconfirmed",
+            "repeatSeamStatus": "2x2 visual preview reviewed; no obvious boundary; renderer fit remains unverified"
+          }
         },
         {
           "candidateKey": "P06-ENV-05",
@@ -1434,6 +1660,14 @@
       "height": 470,
       "sha256": "d6af7ca00f6f8d35592c24e3dfcec1420d93143332a8062dd776f8e0160b94d8",
       "bytes": 245509,
+      "state": "CANDIDATE_NOT_READY"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/BT-ART-09/road-repeat-preview-2x2-v01.png",
+      "width": 820,
+      "height": 1230,
+      "sha256": "da14897622d7b50c08e2001329bb85d68a90aff0f428588afde47bc848256475",
+      "bytes": 525180,
       "state": "CANDIDATE_NOT_READY"
     }
   ],
