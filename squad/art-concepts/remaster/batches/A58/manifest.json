@@ -807,16 +807,19 @@
     "scope": "First settlement only. A58 legacy atlas review unchanged.",
     "previous": "ca288740:squad/art-concepts/town/vd06-v4.png",
     "uiSources": [
-      "squad/assets/town/camp-tabs.svg"
+      "squad/assets/town/camp-tabs.svg",
+      "squad/assets/town/camp-sortie.svg"
     ],
     "uiProducts": [
-      "squad/assets/town/camp-tabs.svg"
+      "squad/assets/town/camp-tabs.svg",
+      "squad/assets/town/camp-sortie.svg"
     ],
     "retiredUI": [
       "squad/assets/town/camp-wing.webp",
       "squad/assets/town/camp-icons.webp",
       "squad/assets/town/camp-plate.webp",
       "squad/assets/town/camp-go.webp"
-    ]
+    ],
+    "sortie": "H01 silhouette adapted to amber. 240x108 vector, live label, V1 only. Reference squad/work/product-design/ux-references/ux-04-hub-growth.webp"
   }
 }
