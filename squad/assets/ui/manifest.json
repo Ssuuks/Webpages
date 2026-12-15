@@ -4406,6 +4406,274 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "button.sortie.blank",
+      "path": "buttons/button-sortie-blank-v01.png",
+      "category": "buttons",
+      "usage": "출격 버튼 글자 없는 대안",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-06/sources/blank-plaques-v01.png",
+        "version": "v01",
+        "sha256": "2727d084ab3faa48bd120a548372ab94f695f2eb593302a83de1c9849debcf38",
+        "crop": [
+          40,
+          94,
+          703,
+          208
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 703,
+      "height": 208,
+      "aspectRatio": 3.3798076923076925,
+      "sha256": "55fddb3bfd80c285f7674766d98db7fcd0b3c3266f646bd8bd7a68962ba19107",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 45633,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        83
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        197,
+        71,
+        309,
+        67
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "alternateOf": "button.sortie.hero"
+    },
+    {
+      "id": "result.victory.blank",
+      "path": "results/result-victory-blank-v01.png",
+      "category": "results",
+      "usage": "승리 제목 배너",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-06/sources/blank-plaques-v01.png",
+        "version": "v01",
+        "sha256": "2727d084ab3faa48bd120a548372ab94f695f2eb593302a83de1c9849debcf38",
+        "crop": [
+          785,
+          100,
+          720,
+          209
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 720,
+      "height": 209,
+      "aspectRatio": 3.444976076555024,
+      "sha256": "91c8c37cf9ea75ecf144316c08d5d61a8e5f70acd72d4cf3b8b325bbd5990961",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 59051,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        81
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        202,
+        71,
+        317,
+        67
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "alternateOf": "result.victory.banner"
+    },
+    {
+      "id": "result.defeat.blank",
+      "path": "results/result-defeat-blank-v01.png",
+      "category": "results",
+      "usage": "패배 제목 배너",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-06/sources/blank-plaques-v01.png",
+        "version": "v01",
+        "sha256": "2727d084ab3faa48bd120a548372ab94f695f2eb593302a83de1c9849debcf38",
+        "crop": [
+          35,
+          414,
+          711,
+          209
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 711,
+      "height": 209,
+      "aspectRatio": 3.401913875598086,
+      "sha256": "d611d5c9695139c80ce395f152054c76e96302d17d7f199a01a5904ad3fccdcc",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 58566,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        82
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        199,
+        71,
+        313,
+        67
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "alternateOf": "result.defeat.banner"
+    },
+    {
+      "id": "plate.facility.name",
+      "path": "ornaments/plate-facility-name-v01.png",
+      "category": "ornaments",
+      "usage": "시설 명판",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-06/sources/blank-plaques-v01.png",
+        "version": "v01",
+        "sha256": "2727d084ab3faa48bd120a548372ab94f695f2eb593302a83de1c9849debcf38",
+        "crop": [
+          808,
+          453,
+          674,
+          115
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 674,
+      "height": 115,
+      "aspectRatio": 5.860869565217391,
+      "sha256": "bb197ce810c19649305d3d194361e0e9bbe5477b92ba10491a8e4d945a2c2fc1",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 8397,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        48
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        189,
+        39,
+        297,
+        37
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "plate.chapter.title",
+      "path": "ornaments/plate-chapter-title-v01.png",
+      "category": "ornaments",
+      "usage": "장 제목 명판",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-06/sources/blank-plaques-v01.png",
+        "version": "v01",
+        "sha256": "2727d084ab3faa48bd120a548372ab94f695f2eb593302a83de1c9849debcf38",
+        "crop": [
+          50,
+          691,
+          681,
+          264
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 681,
+      "height": 264,
+      "aspectRatio": 2.5795454545454546,
+      "sha256": "e8b7fd5144744987b429d674b35322470d8d64d050dd2ec74c18283d2084d8cf",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 59719,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        109
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        191,
+        90,
+        300,
+        84
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "plate.section.divider",
+      "path": "ornaments/plate-section-divider-v01.png",
+      "category": "ornaments",
+      "usage": "절 구분 장식",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-06/sources/blank-plaques-v01.png",
+        "version": "v01",
+        "sha256": "2727d084ab3faa48bd120a548372ab94f695f2eb593302a83de1c9849debcf38",
+        "crop": [
+          800,
+          800,
+          684,
+          69
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 684,
+      "height": 69,
+      "aspectRatio": 9.91304347826087,
+      "sha256": "4abf293ba2f20122380e9c6cee653b601b9e534198874028230cf8fc25762d55",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 9549,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        280,
+        28
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ],
   "aliases": {
