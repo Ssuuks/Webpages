@@ -3441,6 +3441,366 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "icon.site.headquarters",
+      "path": "icons/icon-site-headquarters-v01.png",
+      "category": "icons",
+      "usage": "지휘본부",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          84,
+          57,
+          327,
+          325
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 325,
+      "aspectRatio": 1.0061538461538462,
+      "sha256": "8e77bcb6e195b2c0737476f1f4fc047d14d8ef486fab2314ff3cccd214a452b4",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16866,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.site.village",
+      "path": "icons/icon-site-village-v01.png",
+      "category": "icons",
+      "usage": "마을",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          481,
+          57,
+          327,
+          325
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 325,
+      "aspectRatio": 1.0061538461538462,
+      "sha256": "8d61c22e42bdbd45dc5723bc3ab7b0783e99a6fcac8715984dbc725dbafae558",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16852,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.site.training",
+      "path": "icons/icon-site-training-v01.png",
+      "category": "icons",
+      "usage": "훈련",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          878,
+          57,
+          327,
+          325
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 325,
+      "aspectRatio": 1.0061538461538462,
+      "sha256": "481aa5f9895d99602034ef3991d6249c2b573a4234143f769a18c5fe37ac390f",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16809,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.site.maintenance",
+      "path": "icons/icon-site-maintenance-v01.png",
+      "category": "icons",
+      "usage": "정비",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          84,
+          436,
+          327,
+          325
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 325,
+      "aspectRatio": 1.0061538461538462,
+      "sha256": "048b7902fed35cedea496fdb44dfb29d4efc341471439d16d4ea40634cf3ddeb",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 17024,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.bond.relationship",
+      "path": "icons/icon-bond-relationship-v01.png",
+      "category": "icons",
+      "usage": "인연",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          481,
+          436,
+          327,
+          325
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 325,
+      "aspectRatio": 1.0061538461538462,
+      "sha256": "082f0a4a217cb51e401e1a8cea5c530a022a6d4fddac03f5f8bbf24813d87616",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 17004,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.site.infirmary",
+      "path": "icons/icon-site-infirmary-v01.png",
+      "category": "icons",
+      "usage": "의무실",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          878,
+          436,
+          327,
+          325
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 325,
+      "aspectRatio": 1.0061538461538462,
+      "sha256": "8ed081d3a963e0ff0430bd2537218691ac70356d529c17e8e3c1c260ff5f34f8",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16953,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.site.warehouse",
+      "path": "icons/icon-site-warehouse-v01.png",
+      "category": "icons",
+      "usage": "창고",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          84,
+          816,
+          327,
+          324
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 324,
+      "aspectRatio": 1.0092592592592593,
+      "sha256": "67d7786eef911e43cdcb7de085b758401128f24ccbe98daa6a04554f0e605f25",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16692,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.site.shop",
+      "path": "icons/icon-site-shop-v01.png",
+      "category": "icons",
+      "usage": "상점",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          481,
+          816,
+          327,
+          324
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 324,
+      "aspectRatio": 1.0092592592592593,
+      "sha256": "edd5263b6f7aa7f6102bd999e6443323ebce7d732833bf97bf6df27a2317563e",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16727,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "icon.record.memorial",
+      "path": "icons/icon-record-memorial-v01.png",
+      "category": "icons",
+      "usage": "추모",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-03/sources/site-icons-v01.png",
+        "version": "v01",
+        "sha256": "123c1771d4c7f6f1f9fbc3cb848295e4dc33c8454fd5db864606a110db360776",
+        "crop": [
+          878,
+          816,
+          327,
+          324
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 327,
+      "height": 324,
+      "aspectRatio": 1.0092592592592593,
+      "sha256": "9d1801bea23e3a7ea5f801bbe2a51278da44d42e5c049019b31c697c213b9016",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 16690,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        40,
+        40
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ],
   "aliases": {
