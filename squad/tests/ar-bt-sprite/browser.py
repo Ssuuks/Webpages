@@ -47,17 +47,20 @@ with sync_playwright() as pw:
                 page.locator("#anim").screenshot(path=str(out / f"std-{name}-play.png"))
         if label == "mobile":
             # 저속·한 프레임 넘기기: 멈추고 넘기면 재생 줄이 바뀐다
-            # 멈춘 뒤 그리기 한 바퀴가 돌 때까지 기다려야 '재생 중 화면'과 비교하지 않는다
+            # 멈춘 뒤 그리기 한 바퀴가 돌 때까지 기다리고, 재생 줄 캔버스 픽셀을 직접 비교한다
             page.select_option("#sheet", sheets[0])
             page.wait_for_timeout(300)
+            snap = lambda: page.evaluate("() => { const c = document.getElementById('anim'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let h = 0; for (let i = 0; i < d.length; i++) h = (h * 31 + d[i]) | 0; return [h, window.__sprites()]; }")
             page.click("#play"); page.wait_for_timeout(300)
-            a = page.locator("#anim").screenshot()
+            a = snap()
             page.click("#next"); page.wait_for_timeout(300)
-            b = page.locator("#anim").screenshot()
+            b = snap()
             page.click("#prev"); page.wait_for_timeout(300)
-            c = page.locator("#anim").screenshot()
-            assert a != b, "한 프레임 넘기기"
-            assert a == c, "한 프레임 되돌리기"
+            c = snap()
+            print("step check:", a, b, c)
+            assert not a[1]["playing"] and b[1]["step"] == a[1]["step"] + 1, ("버튼 상태", a, b)
+            assert a[0] != b[0], ("한 프레임 넘기기", a, b)
+            assert a[0] == c[0], ("한 프레임 되돌리기", a, c)
             page.screenshot(path=str(out / "sprites-page-mobile.png"), full_page=True)
         page.close()
 

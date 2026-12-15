@@ -108,4 +108,5 @@ document.addEventListener('click', (e) => {
 });
 pick(P.get('sheet') || std.manifest.sheets[0].sheet);
 requestAnimationFrame(loop);
+window.__sprites = () => ({ sheet: S?.sheet, clip: clip?.id, playing, step });   // 검수 스크립트(browser.py)가 상태를 읽는 곳 — 화면에는 영향 없음
 </script></body></html>
