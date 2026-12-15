@@ -28,3 +28,5 @@
 
 ### 12/15 시안 근접 개선 (join UI artwork)
 기존 단순 모달 스타일 제거. 실제 독립 SVG 7종(`assets/join-ui/`) 제작 및 제품 연결(월계관, 모션 금색 프레임, 대사 패널, 이름 명판, 금/남색 버튼, 빛 장식). 첨부 3번 합류 공개 구도를 우선하여 원화의 발끝 전체 표시 대신 캐릭터를 확대하고 하단은 화면 밖으로 크롭하는 키아트 구성. 일반 VN 전신 구도 및 원본 바이트는 불변. 기존 실제 직책·성급·대사 사용. `dev/vn/join-check.html`은 제품 index의 실제 스타일·합류 DOM·join-art 모듈을 그대로 읽는 비저장 검수 진입점이며 제품 export에서는 제외. 모바일 실제 사용자 검수 전 최종 디자인 승인 아님.
+
+검수용 단일 HTML은 `node --experimental-default-type=module squad/tools/export-join-review.mjs <output.html>`에서 동일 제품 마크업·스타일·모션 코드와 실제 에셋을 내장한다. UI 변경 PR의 light CI는 다운로드용 `join-ui-review` artifact를 생성하며 별도 호스팅/정식 배포나 저장 쓰기를 하지 않는다. 상세 내용은 검수 전용 Lv1 요약이며 제품의 실제 상세 진입을 대체하지 않는다.

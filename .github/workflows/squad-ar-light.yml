@@ -66,3 +66,23 @@ jobs:
             node --experimental-default-type=module --test "${tests[@]}"
           fi
           echo 'Legacy full, browser and oracle parity suites are manual/DEFERRED unless required by the package.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build standalone join UI review (changed join presentation only)
+        id: join_review
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [[ -f squad/tools/export-join-review.mjs ]] && { [[ -z "$BASE_SHA" ]] || git diff --name-only "$BASE_SHA...HEAD" | grep -E '^squad/(assets/join-art\.js|assets/join-ui/|dev/vn/join-check\.|tools/export-join-review\.mjs)' >/dev/null; }; then
+            node --experimental-default-type=module squad/tools/export-join-review.mjs "$RUNNER_TEMP/join-review/index.html"
+            echo 'created=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload standalone join UI review
+        if: steps.join_review.outputs.created == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: join-ui-review
+          path: ${{ runner.temp }}/join-review/index.html
+          retention-days: 7
+          if-no-files-found: error
