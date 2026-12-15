@@ -40,7 +40,7 @@
 | BR-A1/A2/A3 · BR8/9 | 재사용 우선 에셋 확보·채택·납품, 필수 결손 및 표시 규격 대응. 실제 제품 적용은 별도 | 아트 총괄/전담 | 승인 원고 및 AP 게이트 | 진행 | [ART-PIPELINE](work/base-remaster/ART-PIPELINE.md), [#254](https://github.com/Ssuuks/Webpages/pull/254), [#258](https://github.com/Ssuuks/Webpages/pull/258); 신규 보스 리마스터와 정합 |
 | VD | 마을 제품 완성 — P01 최초 정착 우선, 이후 영역 확장·생활 | VD 총괄/UX/엔진, VN·BT 연계 | 공통 진행·정착 query, M/N/A01; 구버전 호환 제외 | P01 실행판·PR 인수 통합 및 격리 미리보기; VD04 #405 채택 → 제품 지도 검수 옵션 착수 | [P01 실행판](work/village-design/VD-FIRST-VILLAGE-SLICE.md) · [VD04 지도 제품 PILOT](work/village-design/VD04-PRODUCT-PILOT.md) · [기존 계획](work/village-design/VD-REMASTER-PLAN.md) |
 | VN | 비주얼노벨 표현 리마스터 — 기존 N01~03/C01 인수, 대화·스프라이트·CG·서사 데이터 통합 | 설계 총괄/UX/서사/엔진/테스트 | #357/#363, U02-N, 승인 원고 및 ST-04/06·BR10 | 제안 — VN-01~02 설계 | [3트랙 §5](work/product-design/PRODUCT-TRACKS.md#5-vn--비주얼노벨-리마스터-소중) |
-| BT | 전투 제품 완성 — CD/AR 잔여 인수, 표현·UX·에셋·판 콘텐츠·성능 | 설계 총괄/UX/엔진/아트/테스트 | CD-E08, S9 승계, #390 U02-B 및 ST-04/06·BR10 | 진행 — BT-A~E 1차(C1 115판 플레이 경로) PR 검토 대기, 실제 브라우저·Galaxy 확인 남음; BV-R 비주얼 리마스터 제안 | [BT 작업판](work/product-design/BT-COMBAT-PRODUCT-PLAN.md) · [BV-R 실행 계획](work/product-design/BT-COMBAT-PRODUCT-PLAN.md#4-bv-r--전투-비주얼-리마스터-2026-12-15-kst) · [3트랙 §6](work/product-design/PRODUCT-TRACKS.md#6-bt--전투-제품-완성-중) |
+| BT | 전투 제품 완성 — CD/AR 잔여 인수, 표현·UX·에셋·판 콘텐츠·성능 | 설계 총괄/UX/엔진/아트/테스트 | CD-E08, S9 승계, #390 U02-B 및 ST-04/06·BR10 | 진행 — BT-A~E 1차(C1 115판 플레이 경로) PR 검토 대기, 실제 브라우저·Galaxy 확인 남음; BT-S01~03 단일 개발 세션 착수 — 현행/목표 규격 및 막대인간 표준 시트 확보, 추가 동작형 양산 HOLD | [BT 작업판](work/product-design/BT-COMBAT-PRODUCT-PLAN.md) · [BT-S 실행 계획](work/product-design/BT-COMBAT-PRODUCT-PLAN.md#4-bt-s--전투-스프라이트-표준-선행-및-비주얼-완성-2026-12-15-kst) · [3트랙 §6](work/product-design/PRODUCT-TRACKS.md#6-bt--전투-제품-완성-중) |
 
 ### 0.1 완료 작업 기록 (재착수 금지)
 
