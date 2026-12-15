@@ -40,7 +40,8 @@
           "cellHeight": 627,
           "order": "row-major"
         },
-        "state": "CANDIDATE_SOURCE"
+        "state": "CANDIDATE_NOT_READY",
+        "role": "production-source"
       },
       "assets": [
         {
@@ -317,7 +318,8 @@
           "cellHeight": 627,
           "order": "row-major"
         },
-        "state": "CANDIDATE_SOURCE"
+        "state": "CANDIDATE_NOT_READY",
+        "role": "production-source"
       },
       "assets": [
         {
@@ -594,7 +596,8 @@
           "cellHeight": 627,
           "order": "row-major"
         },
-        "state": "CANDIDATE_SOURCE"
+        "state": "CANDIDATE_NOT_READY",
+        "role": "production-source"
       },
       "assets": [
         {
@@ -871,7 +874,8 @@
           "cellHeight": 627,
           "order": "row-major"
         },
-        "state": "CANDIDATE_SOURCE"
+        "state": "CANDIDATE_NOT_READY",
+        "role": "production-source"
       },
       "assets": [
         {
@@ -1148,7 +1152,8 @@
           "cellHeight": 627,
           "order": "row-major"
         },
-        "state": "CANDIDATE_SOURCE"
+        "state": "CANDIDATE_NOT_READY",
+        "role": "production-source"
       },
       "assets": [
         {
@@ -1420,14 +1425,16 @@
       "width": 468,
       "height": 470,
       "sha256": "2f1e5bc8a8781a43e99df1c64a68a46897ff108eb78d218a19c8ad67a053d4f4",
-      "bytes": 242035
+      "bytes": 242035,
+      "state": "CANDIDATE_NOT_READY"
     },
     {
       "path": "squad/art-concepts/remaster/batches/BT-ART-09/comparison-1x.png",
       "width": 468,
       "height": 470,
       "sha256": "d6af7ca00f6f8d35592c24e3dfcec1420d93143332a8062dd776f8e0160b94d8",
-      "bytes": 245509
+      "bytes": 245509,
+      "state": "CANDIDATE_NOT_READY"
     }
   ],
   "excluded": [
