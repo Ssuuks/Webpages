@@ -3433,20 +3433,20 @@
       }
     },
     {
-      "assetId": "product.background.town.v1.1d3396130225",
+      "assetId": "product.background.town.v1.a4f95da28bd5",
       "category": "background",
       "owner": "VD",
       "sourceRef": {
         "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
         "recordId": "vd06",
-        "commit": "15da421a920670514bbbc8b1cc0fe0b7258b3d04"
+        "commit": "4866baa4039f70a222696cf2839475326e869cd5"
       },
       "file": {
         "path": "squad/assets/town/vd06.webp",
         "mime": "image/webp",
-        "bytes": 874692,
-        "sha256": "defd9a5be936001c5db91a7e841fa49711d89690c7dea4a43202c6f3b75c4e7e",
-        "gitBlobSha": "1d339613022569b1195b4008d745d8703725dc32",
+        "bytes": 729368,
+        "sha256": "41c9a3cf9319a89e348603ca79138d1d1a360e65032f5cdaf31e4eff343396fc",
+        "gitBlobSha": "a4f95da28bd5c01b3bde7d8a68f77b9abc494e51",
         "width": 941,
         "height": 1672
       },
@@ -3473,7 +3473,7 @@
           {
             "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
             "recordId": "vd06",
-            "commit": "15da421a920670514bbbc8b1cc0fe0b7258b3d04"
+            "commit": "4866baa4039f70a222696cf2839475326e869cd5"
           }
         ],
         "approvalRef": "squad/work/village-design/VD06.md#v1"
@@ -3908,7 +3908,7 @@
       "assetKey": "background.town.v1",
       "status": "APPROVED_ASSET",
       "visibilityRef": "firstSettlementComplete",
-      "assetId": "product.background.town.v1.1d3396130225",
+      "assetId": "product.background.town.v1.a4f95da28bd5",
       "approvalRef": "squad/work/village-design/VD06.md#v1"
     },
     {
