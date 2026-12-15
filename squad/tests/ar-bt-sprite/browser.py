@@ -29,7 +29,7 @@ with sync_playwright() as pw:
         page = browser.new_page(**opts)
         page.on("pageerror", lambda e, l=label: errors.append(f"{l} pageerror: {e}"))
         page.on("console", lambda m, l=label: errors.append(f"{l} console.{m.type}: {m.text}") if m.type == "error" else None)
-        page.route("https://fonts.googleapis.com/**", lambda route: route.abort())
+        page.route("https://fonts.googleapis.com/**", lambda route: route.fulfill(status=200, content_type="text/css", body=""))  # 외부 글꼴 대신 빈 CSS(중단하면 콘솔 오류로 남는다)
         page.goto(base + "/testlab/sprites.html")
         page.wait_for_function("document.getElementById('status').textContent.includes('모두 HD 경로로 구움')", timeout=30000)
         print(label, "status:", page.inner_text("#status"))
@@ -69,7 +69,8 @@ with sync_playwright() as pw:
     page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
     page.on("pageerror", lambda e: errors.append(f"battle pageerror: {e}"))
     page.on("console", lambda m: errors.append(f"battle console.{m.type}: {m.text}") if m.type == "error" else None)
-    page.route("https://fonts.googleapis.com/**", lambda route: route.abort())
+    page.on("requestfailed", lambda r: errors.append(f"battle requestfailed: {r.url} {r.failure}"))
+    page.route("https://fonts.googleapis.com/**", lambda route: route.fulfill(status=200, content_type="text/css", body=""))  # 외부 글꼴 대신 빈 CSS(중단하면 콘솔 오류로 남는다)
     for scenario, extra in [("stage", "&level=1&special=rocket&hero=mungchi"), ("foe", "&level=1&foe=runner&foeCount=12"), ("boss", "&level=15")]:
         for std in ("0", "1"):
             page.goto(f"{base}/testlab/index.html?scenario={scenario}{extra}&std={std}&hdArt=1&auto=1")

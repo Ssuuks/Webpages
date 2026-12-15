@@ -76,7 +76,7 @@ function drawAnim(now) {
   cv.width = LW * ps; cv.height = LH * ps; cv.style.width = LW * zoom + 'px'; cv.style.height = LH * zoom + 'px';
   c.setTransform(ps, 0, 0, ps, 0, 0); c.imageSmoothingEnabled = false; c.clearRect(0, 0, LW, LH);
   for (const a of [old, cur, stdAtlas]) a.setDensity(ps);
-  const el = (now - t0) / 1000, fps = clip.fps || 4, n = clip.frames.length;
+  const el = Math.max(0, now - t0) / 1000,   /* rAF 시각은 setClip의 performance.now()보다 앞설 수 있다 — 음수면 프레임 번호가 빈다 */ fps = clip.fps || 4, n = clip.frames.length;
   const idx = (slow) => playing ? Math.floor(el * fps * (slow ? 0.25 : 1)) % n : step % n;
   const gy = LH - 4;
   c.font = '5px sans-serif';
