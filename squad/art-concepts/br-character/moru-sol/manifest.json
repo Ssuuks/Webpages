@@ -1600,5 +1600,40 @@
     "review": "전신 및 동일 원본 크롭 직접 시각 검수, WebP 디코딩 및 Git blob 해시 확인. 제품 크롭/표정/alpha/anchor/모바일 미검증.",
     "cleanRevision": "v07",
     "cleanDecision": "2026-12-15 사용자 채택: 과도한 남성형 근육 표현 억제, 성숙한 여성 복서 얼굴 및 운동선수 체형; 직전 시안보다 근육 소폭 보강. V06 배경 포함 디자인 원본 및 기존 제품 자산 보존."
+  },
+  "vnExpressions": {
+    "standard": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+    "actorId": "fox",
+    "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+    "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+    "sourceGitBlobSha": "271302a638df4031c103fef1573e013c99bbbbde",
+    "sourceSha256": "35173ad3182f65210d200a2e5e7841c0a0a15d924c2aaae59814720617575359",
+    "slots": {
+      "normal": {
+        "assetKey": "fullbody.fox.vn.normal",
+        "status": "REUSE_SOURCE",
+        "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png"
+      },
+      "happy": {
+        "assetKey": "fullbody.fox.vn.happy",
+        "status": "REQUESTED"
+      },
+      "sad": {
+        "assetKey": "fullbody.fox.vn.sad",
+        "status": "REQUESTED"
+      },
+      "serious": {
+        "assetKey": "fullbody.fox.vn.serious",
+        "status": "REQUESTED"
+      },
+      "signature": {
+        "assetKey": "fullbody.fox.vn.signature",
+        "status": "REQUESTED",
+        "design": "호전적이고 여유로운 미소",
+        "trigger": "강적·힘겨루기를 반기거나 힘을 과시할 때"
+      }
+    },
+    "productApplied": false,
+    "notes": "normal은 기존 Clean 재사용. 신규 파일/검수/납품 binding 확보 전 REQUESTED; 신규 파일 없음. 기존 제품 normal 유지."
   }
 }
