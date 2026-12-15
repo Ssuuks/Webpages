@@ -2033,6 +2033,391 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "button.secondary.navy",
+      "path": "buttons/button-secondary-navy.png",
+      "category": "buttons",
+      "usage": "보조 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1213,
+          515,
+          310,
+          69
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 310,
+      "height": 69,
+      "aspectRatio": 4.492753623188406,
+      "sha256": "70e77f75379d051d96d7f0fd21336c8b8091c3d0a4fba7b969d1a90aae9fe8bd",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 3228,
+        "partialPixels": 122
+      },
+      "recommendedDisplay": [
+        154,
+        33
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        35,
+        10,
+        238,
+        48
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.secondary.paper",
+      "path": "buttons/button-secondary-paper.png",
+      "category": "buttons",
+      "usage": "밝은 보조 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1213,
+          597,
+          310,
+          69
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 310,
+      "height": 69,
+      "aspectRatio": 4.492753623188406,
+      "sha256": "2f27df6ab1c719b4eb205ff0ae9b988a21693da1dc84b3dcf1cddc3f39ddd03d",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 3228,
+        "partialPixels": 122
+      },
+      "recommendedDisplay": [
+        154,
+        33
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        35,
+        10,
+        238,
+        48
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.compact.navy",
+      "path": "buttons/button-compact-navy.png",
+      "category": "buttons",
+      "usage": "소형 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1219,
+          702,
+          101,
+          47
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 101,
+      "height": 47,
+      "aspectRatio": 2.148936170212766,
+      "sha256": "df51875558f3283f6b21b579a66d155db03cfbeca57cc31ea3782c2967cd5142",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 720,
+        "partialPixels": 36
+      },
+      "recommendedDisplay": [
+        64,
+        29
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        10,
+        7,
+        77,
+        28
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.compact.ivory",
+      "path": "buttons/button-compact-ivory.png",
+      "category": "buttons",
+      "usage": "소형 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1323,
+          702,
+          101,
+          47
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 101,
+      "height": 47,
+      "aspectRatio": 2.148936170212766,
+      "sha256": "aa2fcc0ac5e97e0f44e8487ea86526124a84138d051464db064a198ebf21aa61",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 720,
+        "partialPixels": 36
+      },
+      "recommendedDisplay": [
+        64,
+        29
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        10,
+        7,
+        77,
+        28
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "button.compact.disabled",
+      "path": "buttons/button-compact-disabled.png",
+      "category": "buttons",
+      "usage": "소형 버튼",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1423,
+          702,
+          101,
+          47
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 101,
+      "height": 47,
+      "aspectRatio": 2.148936170212766,
+      "sha256": "d3f2d29ba8cf038d7f948b217be0c0b508da5d6634616a799a43cfad18ba283c",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 720,
+        "partialPixels": 36
+      },
+      "recommendedDisplay": [
+        64,
+        29
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": [
+        10,
+        7,
+        77,
+        28
+      ],
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "navigation.control.back",
+      "path": "navigation/navigation-control-back.png",
+      "category": "navigation",
+      "usage": "관리 화면 제어",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1228,
+          776,
+          60,
+          60
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 60,
+      "height": 60,
+      "aspectRatio": 1,
+      "sha256": "3c5bbd3f27f1fb2e9a2f978695fce7ab465fe820c44760540805ee4be04831d7",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 644,
+        "partialPixels": 40
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "navigation.control.forward",
+      "path": "navigation/navigation-control-forward.png",
+      "category": "navigation",
+      "usage": "관리 화면 제어",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1305,
+          776,
+          60,
+          60
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 60,
+      "height": 60,
+      "aspectRatio": 1,
+      "sha256": "498bc648c42b83b4fc2fb6d523e6e6d1b07bf06b63ed630475796a7adb3d0045",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 644,
+        "partialPixels": 40
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "navigation.control.home",
+      "path": "navigation/navigation-control-home.png",
+      "category": "navigation",
+      "usage": "관리 화면 제어",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1381,
+          776,
+          60,
+          60
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 60,
+      "height": 60,
+      "aspectRatio": 1,
+      "sha256": "f25e1e51d81d84f0ddbb4a8a086cf94fea1911b7cd3a89b57208dfe685d0e5b1",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 644,
+        "partialPixels": 40
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "navigation.control.settings",
+      "path": "navigation/navigation-control-settings.png",
+      "category": "navigation",
+      "usage": "관리 화면 제어",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-R-ART-01/sources/management-atlas-v01.png",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "crop": [
+          1457,
+          776,
+          60,
+          60
+        ],
+        "method": "manual silhouette polygon, 2x2 coverage"
+      },
+      "width": 60,
+      "height": 60,
+      "aspectRatio": 1,
+      "sha256": "ecb81d7c9639b25a8884de67c15cb816a1e414fc979e92fbafaf2cc953627f47",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 644,
+        "partialPixels": 40
+      },
+      "recommendedDisplay": [
+        32,
+        32
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ]
 }
