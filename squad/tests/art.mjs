@@ -1237,7 +1237,12 @@ test('화염병 그림: 다른 특수병과 같은 격자·뒷모습(+던지기 
   const iFire = dec.indexOf('if (s.flames) for (const zn of s.flames) drawFire(zn);');
   assert.ok(iFire > 0, '바닥 표시가 불 지대를 그린다');
   for (const re of ['for (const sp of s.spits) {', 'if (s.pools) for (const pl of s.pools) {', 'if (b && b.slam && b.hp > 0) laneBand(']) assert.ok(dec.indexOf(re) > iFire, `불 지대가 '${re}'보다 아래층`);
-  assert.ok(dec.indexOf('squadShadow(qx, q.z') < iFire, '분대 그림자 위');
+  const iShadow = dec.indexOf('squadContactShadows(bio, qx)');
+  assert.ok(iShadow >= 0 && iShadow < iFire, '불 지대는 실제 접지 그림자 위');
+  const contact = src.slice(src.indexOf('function appendContactShadow('), src.indexOf('function drawFire('));
+  assert.match(contact, /project\(view, qx \+ u\.x, 0, qz \+ u\.z\)/, '화면 보간과 같은 지면 좌표');
+  assert.match(contact, /ellipse\([^;]+, true\)/, '겹치는 발 그림자를 단일 fill 경로에 추가');
+  assert.match(contact, /ctx\.beginPath\(\);[\s\S]*appendContactShadow\(qx, qz, u\);[\s\S]*ctx\.fill\(\);/);
   // 불꽃 혀는 파편 풀을 같이 쓴다(따로 풀을 만들지 않는다), 그린 타일 = fireTiles
   assert.match(src, /function drawFire\(zn\) \{[\s\S]*?for \(const t of fireTiles\(zn, fireTileBuf\)\)[\s\S]*?part\([^;]*'flick'\);/);
   // 이벤트 그림: 던진 병(화염병 자리 → 지대), 불에 탄 좀비(재·연기), 던지기 자세. 타는 동안은 흰 번쩍임 대신 불꽃(틱마다 맞으니 — core hitFoe)
@@ -1363,8 +1368,9 @@ test('화면 마무리(2~5단계 검토): 긴 일시정지 목록은 목록만 �
 test('BT-S06-A: projected scale is monotonic and continuous at old LOD boundaries', async () => {
   const {projectedScale} = await import('../assets/render.js');
   for (const min of [0.33,0.5]) {
-    let prev=0;
-    for(let i=1;i<=1500;i++){const x=i/1000, v=projectedScale(x,min);assert.ok(v>=prev && v-prev<=0.34);if(i>1)assert.ok(v-prev<=0.001001);prev=v;}
+    let prev=projectedScale(0,min);
+    assert.equal(prev,min);
+    for(let i=1;i<=1500;i++){const x=i/1000, v=projectedScale(x,min);assert.ok(v>=prev && v-prev<=0.001001);prev=v;}
     assert.equal(projectedScale(1.2,min),1);
   }
 });

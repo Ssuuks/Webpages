@@ -622,11 +622,7 @@ export function formPositions(arr, g, out = []) {
     for (let j = 0; j < row.length; j++) {
       const o = out[n] || (out[n] = { t: 0, x: 0, z: 0, r: 0, j: 0 });
       o.t = row[j]; o.x = xs[j] * (xs[j] < 0 ? kL : kR); o.z = z; o.r = r; o.j = j; o.scale = 1;
-      if (j > 0 && j < row.length - 1 && row[j] < 2) {
-        const gap = Math.min(xs[j] - xs[j-1], xs[j+1] - xs[j]);
-        o.x += (r % 2 ? 1 : -1) * Math.min(0.12, Math.max(0, gap) / g.ppm * 0.12);
-        // Row depth stays exact: the formation envelope, occlusion and row identity share it.
-      }
+      // Keep the legacy plan exact for defense and small squads. Crowd staggering lives only in crowdPositions.
       n++;
     }
   }
@@ -2011,14 +2007,17 @@ export function createRenderer(cvs, opt = {}) {
       ctx.fillRect(Math.round(bxR + (axR - bxR) * t) - w, y, w, 1);
     }
   }
-  function ellipse(cx, cy, rx, ry) {
+  function ellipse(cx, cy, rx, ry, pathOnly = false) {
     cx = Math.round(cx); cy = Math.round(cy);
     for (let y = Math.round(-ry); y <= Math.round(ry); y++) {
       const v = (y + 0.5) / ry;
       if (v * v > 1) continue;
       const hw = rx * Math.sqrt(1 - v * v);
       const l = Math.round(cx - hw), r = Math.round(cx + hw);
-      if (r > l) ctx.fillRect(l, cy + y, r - l, 1);
+      if (r > l) {
+        if (pathOnly) ctx.rect(l, cy + y, r - l, 1);
+        else ctx.fillRect(l, cy + y, r - l, 1);
+      }
     }
   }
   function ellRing(cx, cy, rx, ry, th = 1) {
@@ -4077,20 +4076,23 @@ export function createRenderer(cvs, opt = {}) {
 
   /* Contact shadows use the same interpolated world anchors and fixed logical sprite widths
      as drawMember. No collision-radius blob: its size can differ from battleRadius and art. */
+  function appendContactShadow(qx, qz, u) {
+    if (!project(view, qx + u.x, 0, qz + u.z)) return;
+    const w = TIER[u.t].w * (u.scale ?? 1);
+    ellipse(P.x, P.y, w * (u.t === 3 ? 0.43 : 0.34), Math.max(1, w * 0.12), true);
+  }
   function squadContactShadows(bio, qx) {
-    const q = sq;
+    const qz = sq.z;
     ctx.fillStyle = bio.shadow;
     ctx.globalAlpha = 0.58;
-    const shadow = (u) => {
-      if (!project(view, qx + u.x, 0, q.z + u.z)) return;
-      const w = TIER[u.t].w * (u.scale ?? 1);
-      ellipse(P.x, P.y, w * (u.t === 3 ? 0.43 : 0.34), Math.max(1, w * 0.12));
-    };
+    // One nonzero fill: touching footprints don't stack opacity into a dark patch.
+    ctx.beginPath();
     for (const u of units) {
       if (time < u.pop || (u.hop > 0 && time < u.hop)) continue;
-      shadow(u);
+      appendContactShadow(qx, qz, u);
     }
-    for (const gh of fading) shadow(gh);
+    for (const gh of fading) appendContactShadow(qx, qz, gh);
+    ctx.fill();
     ctx.globalAlpha = 1;
   }
 
