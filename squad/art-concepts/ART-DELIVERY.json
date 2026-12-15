@@ -146,7 +146,7 @@
       ],
       "owner": "A1",
       "status": "READY",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-11 승인 후 인수: D02 신규 A1 기본 대화 초상 채택. neutral은 기존 논리 슬롯 이름이며 실제 표정은 smile-speaking. 전투 SD 제복의 세부 차이 허용; 중립 표정 재제작 요구 없음. public은 첫 만남에서 사용 가능하다는 의미이며 장면 실행/도감 접근은 각 기능 가드 유지.\n2026-12-13 AP1-C02 V07 대표 디자인 사용자 채택. READY 초상은 직접 대조: 귤빛 단발·별 장교모·노란 목 스카프·네이비 제복·확성기·smile-speaking 표정 보존. 스카프의 매듭/길이와 신규 제복 디테일 차이는 존재. 기존 승인 초상과 binding 유지; 새 초상은 필요 시 V07 기반 후속 기술 후보만. 제품 상태/바인딩 불변.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도.\n2026-12-15 현행화: [제작 정본] AP1 사용자 채택 Clean은 squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png; 대표 Master 및 과거 후보는 소유 manifest에서 구분. Clean은 제작 입력용이며 초상 납품/교체 승인 아님. [기존 승인 유지] 현재 READY 초상은 기존 mungchi-base-v02.webp, 최신 전신으로 자동 교체 금지."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-11 승인 후 인수: D02 신규 A1 기본 대화 초상 채택. neutral은 기존 논리 슬롯 이름이며 실제 표정은 smile-speaking. 전투 SD 제복의 세부 차이 허용; 중립 표정 재제작 요구 없음. public은 첫 만남에서 사용 가능하다는 의미이며 장면 실행/도감 접근은 각 기능 가드 유지.\n2026-12-13 AP1-C02 V07 대표 디자인 사용자 채택. READY 초상은 직접 대조: 귤빛 단발·별 장교모·노란 목 스카프·네이비 제복·확성기·smile-speaking 표정 보존. 스카프의 매듭/길이와 신규 제복 디테일 차이는 존재. 기존 승인 초상과 binding 유지; 새 초상은 필요 시 V07 기반 후속 기술 후보만. 제품 상태/바인딩 불변.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도.\n2026-12-15 현행화: [제작 정본] AP1 사용자 채택 Clean은 squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png; 대표 Master 및 과거 후보는 소유 manifest에서 구분. Clean은 제작 입력용이며 초상 납품/교체 승인 아님. [기존 승인 유지] 현재 READY 초상은 기존 mungchi-base-v02.webp, 최신 전신으로 자동 교체 금지.\n2026-12-15 사용자 승인: 동일 경로의 투명 제작 정본을 clean-v03(좌측 저위 스카프)으로 교체. 기존 디자인 Master, READY 초상, 제품 asset/binding 불변."
     },
     {
       "demandId": "demand.portrait.fox.default.neutral",
@@ -2537,7 +2537,7 @@
       ],
       "owner": "combat",
       "status": "HOLD",
-      "notes": "[현행 제품 파생] main에 존재하고 render.js가 파일명으로 직접 참조하는 BT-B 정적 컷인. 제작 입력 squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png; 384×384 alpha WebP; 정확한 바이트 SHA256 및 Git blob 확인. 실제 시각·공개 가드·납품 승인·registry 연결은 미검증, 기존 동작 변경 없음. 원장 HOLD는 새 제품 승인/registry 승격 미결이며 현행 동작 차단 지시가 아님. 신규 제작 요구 아님. 검토 대상 assetId: product.battle.cutin.mungchi.6ef85ae0fd43."
+      "notes": "[현행 제품 파생] main에 존재하고 render.js가 파일명으로 직접 참조하는 BT-B 정적 컷인. 제작 입력 squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png; 384×384 alpha WebP; 정확한 바이트 SHA256 및 Git blob 확인. 실제 시각·공개 가드·납품 승인·registry 연결은 미검증, 기존 동작 변경 없음. 원장 HOLD는 새 제품 승인/registry 승격 미결이며 현행 동작 차단 지시가 아님. 신규 제작 요구 아님. 검토 대상 assetId: product.battle.cutin.mungchi.6ef85ae0fd43.\n2026-12-15: 기존 컷인 제작 입력은 clean-v02 역사적 blob 8a34fa1933d70207cdf5f3c164f4bbb731c3370c. 현재 Clean은 clean-v03으로 교체되었으나 컷인 재생성 및 제품 상태 변경 없음."
     },
     {
       "demandId": "demand.battle.hero.fox.cutin",
