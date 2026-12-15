@@ -4375,7 +4375,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 normal: 평상시·설명·애매한 감정·놀람/당황; 캐릭터 고유 기본 얼굴. 채택 Clean 재사용; 신규 생성 금지. 기존 제품 경로 유지. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4392,7 +4392,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 happy: 일반 기쁨·감사·안도·친밀감. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4409,7 +4409,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 sad: 슬픔·걱정·미안함·실망. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4426,7 +4426,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 serious: 결의·분노·경계·긴장. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -4443,7 +4443,7 @@
         "source:squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
+      "status": "READY",
       "notes": "VN 기본복 전신 signature: 개성 미소; 명시된 인물별 트리거와 웃음 의도가 모두 확인될 때만. 섬뜩하고 해맑은 얀데레 미소; 이익·집착·독점욕을 웃음으로 드러낼 때. 채택 Clean의 얼굴만 편집; 원본 크기/앵커/알파 고정. 누락 시 normal 대체. 실제 파일 검수 및 binding 전 READY 금지. 기존 공개·등장 가드 유지."
     },
     {
@@ -12527,6 +12527,291 @@
         ],
         "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
       }
+    },
+    {
+      "assetId": "fullbody.puppy.vn.signature.8d05796a94f9",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/puppy/manifest.json",
+        "recordId": "vnExpressions.slots.signature",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/puppy/puppy-vn-signature-v01.webp",
+        "mime": "image/webp",
+        "bytes": 671920,
+        "sha256": "8d05796a94f9e228feaf089b75534aecae337527e2cbd28dff95d7dcc88855ca",
+        "gitBlobSha": "6eb099022e5074c60e6ddeb2f7613c1cbfb7d068",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "puppy",
+        "actorId": "puppy",
+        "variant": "vn-expression",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/puppy/puppy-vn-signature-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.puppy.vn.serious.1c0e67e79a03",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/puppy/manifest.json",
+        "recordId": "vnExpressions.slots.serious",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/puppy/puppy-vn-serious-v01.webp",
+        "mime": "image/webp",
+        "bytes": 672192,
+        "sha256": "1c0e67e79a03d1ef886cfafef8f76f893552cfea83fc94e314a894b52d30778b",
+        "gitBlobSha": "d58680c248881db9c14a7523eb8c501cd70341ef",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "puppy",
+        "actorId": "puppy",
+        "variant": "vn-expression",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/puppy/puppy-vn-serious-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.puppy.vn.sad.71e9e82c6d46",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/puppy/manifest.json",
+        "recordId": "vnExpressions.slots.sad",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/puppy/puppy-vn-sad-v01.webp",
+        "mime": "image/webp",
+        "bytes": 671144,
+        "sha256": "71e9e82c6d4607232a3275b89530cec08af13e6ad37a268373502ce12c0a0cc7",
+        "gitBlobSha": "92a8507e57983b22becf4b423f409254218d1ea3",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "puppy",
+        "actorId": "puppy",
+        "variant": "vn-expression",
+        "expression": "sad",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/puppy/puppy-vn-sad-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.puppy.vn.happy.1da51f374da5",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/puppy/manifest.json",
+        "recordId": "vnExpressions.slots.happy",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/puppy/puppy-vn-happy-v01.webp",
+        "mime": "image/webp",
+        "bytes": 673406,
+        "sha256": "1da51f374da5e2130a2672b77a709861d2c5dfcf06e05b5218e962b4b0339fc7",
+        "gitBlobSha": "c9e2abe6a09d86e06e9391781390863c1ddef0e0",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "puppy",
+        "actorId": "puppy",
+        "variant": "vn-expression",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/puppy/puppy-vn-happy-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
+    },
+    {
+      "assetId": "fullbody.puppy.vn.normal.f3a4edb4a9a8",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/puppy/manifest.json",
+        "recordId": "vnExpressions.slots.normal",
+        "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+        "mime": "image/png",
+        "bytes": 1009693,
+        "sha256": "f3a4edb4a9a872ace078b7ee16849c0490557007ad56d12fab377368a3321672",
+        "gitBlobSha": "007b30b3cc586e740497aa440171d32ef739a924",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "puppy",
+        "actorId": "puppy",
+        "variant": "vn-expression",
+        "expression": "normal",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md",
+          "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+      }
     }
   ],
   "bindings": [
@@ -13852,6 +14137,46 @@
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:newt",
       "assetId": "fullbody.newt.vn.normal.6ec489fde82e",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.signature",
+      "assetKey": "fullbody.puppy.vn.signature",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:puppy",
+      "assetId": "fullbody.puppy.vn.signature.8d05796a94f9",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.serious",
+      "assetKey": "fullbody.puppy.vn.serious",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:puppy",
+      "assetId": "fullbody.puppy.vn.serious.1c0e67e79a03",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.sad",
+      "assetKey": "fullbody.puppy.vn.sad",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:puppy",
+      "assetId": "fullbody.puppy.vn.sad.71e9e82c6d46",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.happy",
+      "assetKey": "fullbody.puppy.vn.happy",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:puppy",
+      "assetId": "fullbody.puppy.vn.happy.1da51f374da5",
+      "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.normal",
+      "assetKey": "fullbody.puppy.vn.normal",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:puppy",
+      "assetId": "fullbody.puppy.vn.normal.f3a4edb4a9a8",
       "approvalRef": "squad/work/base-remaster/VN-EXPRESSION-STANDARD.md"
     }
   ]

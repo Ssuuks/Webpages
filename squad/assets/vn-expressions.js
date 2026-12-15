@@ -32,7 +32,11 @@ export const VN_EXPRESSION_ART=Object.freeze({
   "fullbody.newt.vn.signature": "./art-concepts/br-character/newt/newt-vn-signature-v01.webp",
   "fullbody.newt.vn.serious": "./art-concepts/br-character/newt/newt-vn-serious-v01.webp",
   "fullbody.newt.vn.sad": "./art-concepts/br-character/newt/newt-vn-sad-v01.webp",
-  "fullbody.newt.vn.happy": "./art-concepts/br-character/newt/newt-vn-happy-v01.webp"
+  "fullbody.newt.vn.happy": "./art-concepts/br-character/newt/newt-vn-happy-v01.webp",
+  "fullbody.puppy.vn.signature": "./art-concepts/br-character/puppy/puppy-vn-signature-v01.webp",
+  "fullbody.puppy.vn.serious": "./art-concepts/br-character/puppy/puppy-vn-serious-v01.webp",
+  "fullbody.puppy.vn.sad": "./art-concepts/br-character/puppy/puppy-vn-sad-v01.webp",
+  "fullbody.puppy.vn.happy": "./art-concepts/br-character/puppy/puppy-vn-happy-v01.webp"
 });
 export const expressionOf=value=>VN_EXPRESSIONS.includes(value)?value:'normal';
 export const expressionKey=(actor,value)=>'fullbody.'+actor+'.vn.'+expressionOf(value);

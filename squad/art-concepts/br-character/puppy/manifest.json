@@ -233,28 +233,87 @@
       "normal": {
         "assetKey": "fullbody.puppy.vn.normal",
         "status": "REUSE_SOURCE",
-        "sourcePath": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png"
+        "sourcePath": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+        "path": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+        "sha256": "f3a4edb4a9a872ace078b7ee16849c0490557007ad56d12fab377368a3321672",
+        "gitBlobSha": "007b30b3cc586e740497aa440171d32ef739a924",
+        "bytes": 1009693,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "ADOPTED_CLEAN",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "adopted-clean"
       },
       "happy": {
         "assetKey": "fullbody.puppy.vn.happy",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/puppy/puppy-vn-happy-v01.webp",
+        "sha256": "1da51f374da5e2130a2672b77a709861d2c5dfcf06e05b5218e962b4b0339fc7",
+        "gitBlobSha": "c9e2abe6a09d86e06e9391781390863c1ddef0e0",
+        "bytes": 673406,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "sad": {
         "assetKey": "fullbody.puppy.vn.sad",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/puppy/puppy-vn-sad-v01.webp",
+        "sha256": "71e9e82c6d4607232a3275b89530cec08af13e6ad37a268373502ce12c0a0cc7",
+        "gitBlobSha": "92a8507e57983b22becf4b423f409254218d1ea3",
+        "bytes": 671144,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "serious": {
         "assetKey": "fullbody.puppy.vn.serious",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/puppy/puppy-vn-serious-v01.webp",
+        "sha256": "1c0e67e79a03d1ef886cfafef8f76f893552cfea83fc94e314a894b52d30778b",
+        "gitBlobSha": "d58680c248881db9c14a7523eb8c501cd70341ef",
+        "bytes": 672192,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "signature": {
         "assetKey": "fullbody.puppy.vn.signature",
-        "status": "REQUESTED",
+        "status": "READY",
         "design": "섬뜩하고 해맑은 얀데레 미소",
-        "trigger": "이익·집착·독점욕을 웃음으로 드러낼 때"
+        "trigger": "이익·집착·독점욕을 웃음으로 드러낼 때",
+        "path": "squad/art-concepts/br-character/puppy/puppy-vn-signature-v01.webp",
+        "sha256": "8d05796a94f9e228feaf089b75534aecae337527e2cbd28dff95d7dcc88855ca",
+        "gitBlobSha": "6eb099022e5074c60e6ddeb2f7613c1cbfb7d068",
+        "bytes": 671920,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       }
     },
-    "productApplied": false,
-    "notes": "normal은 기존 Clean 재사용. 신규 파일/검수/납품 binding 확보 전 REQUESTED; 신규 파일 없음. 기존 제품 normal 유지."
+    "productApplied": true,
+    "notes": "원본 Clean 기반 얼굴 편집 및 자체 시각·치수·알파 검수. 실제 파일만 납품 연결. 사용자 개별 승인 전."
   }
 }
