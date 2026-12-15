@@ -25,3 +25,6 @@ BR-N4A/B(#237/#239), BR-N4I(#241), C1-P05(#232), C1-P01~04 해금 대사(#246)�
 
 ## 아트 요구사항 수동 인계
 시각 자산 요구 등록은 [수동 인계 계약](BR4-ART-REQUIREMENTS.md)을 따른다. [공용 authoring manifest](../../art-concepts/ART-DELIVERY.json)의 demands를 담당자가 직접 갱신한다. #242 납품 규격 및 실제 assets/bindings는 아트 총괄 소유.
+
+## 2026-12-15 VN 표정 5종 사용자 결정
+[AP-VN-EXPR 공통 규격](VN-EXPRESSION-STANDARD.md)을 표정 제작·납품·서사 매핑의 정본으로 적용한다. normal/happy/sad/serious/signature(개성 미소; 인물별 명시 트리거). 11인 55 슬롯, normal 기존 채택 Clean 재사용, 신규 최대 44종; 얼굴만 수정. 모호하면 normal, 기존 대사·공개 가드 유지. 이전 수량 추정·추가 표정 의무를 대체한다. 파일·검수·binding 없는 항목은 완료가 아니다.

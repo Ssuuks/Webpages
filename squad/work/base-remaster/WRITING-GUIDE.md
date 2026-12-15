@@ -142,3 +142,6 @@ canonRefs: [CHARACTERS.md §5.2, SCENARIO.md §3]
 
 ## 아트 요구사항 수동 인계
 메인·개인 장면의 필요한 시각 자산은 [수동 아트 요구 계약](BR4-ART-REQUIREMENTS.md)에 따라 담당자가 demands에 직접 등록한다. 원고 cue는 연출 정본, 모든 cue를 제작 요구로 승격하지 않는다. 기존 제작·승인 제약 유지.
+
+## 2026-12-15 VN 표정 5종 사용자 결정
+[AP-VN-EXPR 공통 규격](VN-EXPRESSION-STANDARD.md)을 표정 제작·납품·서사 매핑의 정본으로 적용한다. normal/happy/sad/serious/signature(개성 미소; 인물별 명시 트리거). 11인 55 슬롯, normal 기존 채택 Clean 재사용, 신규 최대 44종; 얼굴만 수정. 모호하면 normal, 기존 대사·공개 가드 유지. 이전 수량 추정·추가 표정 의무를 대체한다. 파일·검수·binding 없는 항목은 완료가 아니다.
