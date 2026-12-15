@@ -186,28 +186,87 @@
       "normal": {
         "assetKey": "fullbody.click.vn.normal",
         "status": "REUSE_SOURCE",
-        "sourcePath": "squad/art-concepts/br-character/click/click-fullbody-v15-transparent.png"
+        "sourcePath": "squad/art-concepts/br-character/click/click-fullbody-v15-transparent.png",
+        "path": "squad/art-concepts/br-character/click/click-fullbody-v15-transparent.png",
+        "sha256": "f128e0f5cc8eeb41660df0ec0a48a796007e7e3216cf93cbf51a220a2b049407",
+        "gitBlobSha": "0dd0a6c28ca87dd2c100c6de4360ffb656fd501e",
+        "bytes": 997435,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "ADOPTED_CLEAN",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "adopted-clean"
       },
       "happy": {
         "assetKey": "fullbody.click.vn.happy",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/click/click-vn-happy-v01.webp",
+        "sha256": "9d490e8f4dd662d10c4a1aa20d46a6f92e9d91e2bcd5cb2085e1b96c05f6034a",
+        "gitBlobSha": "9fc256655ba7ae01c33c6ec0f8877c6a65e7f9cd",
+        "bytes": 692242,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/click/click-fullbody-v15-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "sad": {
         "assetKey": "fullbody.click.vn.sad",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/click/click-vn-sad-v01.webp",
+        "sha256": "a3c0d9406a39e4f1059424b3ef39a03c03acf9d0e219fbbbc6ad3839ce202487",
+        "gitBlobSha": "cdb0f26180002e6d4b3e9c8bc7b221e02226db49",
+        "bytes": 690312,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/click/click-fullbody-v15-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "serious": {
         "assetKey": "fullbody.click.vn.serious",
-        "status": "REQUESTED"
+        "status": "READY",
+        "path": "squad/art-concepts/br-character/click/click-vn-serious-v01.webp",
+        "sha256": "45a22a6bff01583bf2da9e6b1bbd640b6e16d382d092537df46883100404f6b9",
+        "gitBlobSha": "2bf37f810e23d68c7419fc725a91012376b104be",
+        "bytes": 690884,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/click/click-fullbody-v15-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       },
       "signature": {
         "assetKey": "fullbody.click.vn.signature",
-        "status": "REQUESTED",
+        "status": "READY",
         "design": "능글맞은 윙크와 미소",
-        "trigger": "상대를 놀리거나 능청스럽게 친근한 추파를 던질 때"
+        "trigger": "상대를 놀리거나 능청스럽게 친근한 추파를 던질 때",
+        "path": "squad/art-concepts/br-character/click/click-vn-signature-v01.webp",
+        "sha256": "be5a4b93af85d03918afd14da0424dc97764f34eff7c46bd2b7413e00e7301af",
+        "gitBlobSha": "b4602ce15e2fbac9ffa2f41a34c5385362d6147d",
+        "bytes": 690560,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "review": "SELF_REVIEW_PASS",
+        "sourcePath": "squad/art-concepts/br-character/click/click-fullbody-v15-transparent.png",
+        "sourceCommit": "43b83d1f7bf688623cda6b1ffd5ff5b590d80047",
+        "method": "ImageGen 2x2 expression sheet; face-only composite on adopted clean, original alpha and canvas preserved"
       }
     },
-    "productApplied": false,
-    "notes": "normal은 기존 Clean 재사용. 신규 파일/검수/납품 binding 확보 전 REQUESTED; 신규 파일 없음. 기존 제품 normal 유지."
+    "productApplied": true,
+    "notes": "원본 Clean 기반 얼굴 편집 및 자체 시각·치수·알파 검수. 실제 파일만 납품 연결. 사용자 개별 승인 전."
   }
 }

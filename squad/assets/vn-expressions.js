@@ -40,7 +40,11 @@ export const VN_EXPRESSION_ART=Object.freeze({
   "fullbody.eutteum.vn.signature": "./art-concepts/br-character/eutteum/eutteum-vn-signature-v01.webp",
   "fullbody.eutteum.vn.serious": "./art-concepts/br-character/eutteum/eutteum-vn-serious-v01.webp",
   "fullbody.eutteum.vn.sad": "./art-concepts/br-character/eutteum/eutteum-vn-sad-v01.webp",
-  "fullbody.eutteum.vn.happy": "./art-concepts/br-character/eutteum/eutteum-vn-happy-v01.webp"
+  "fullbody.eutteum.vn.happy": "./art-concepts/br-character/eutteum/eutteum-vn-happy-v01.webp",
+  "fullbody.click.vn.signature": "./art-concepts/br-character/click/click-vn-signature-v01.webp",
+  "fullbody.click.vn.serious": "./art-concepts/br-character/click/click-vn-serious-v01.webp",
+  "fullbody.click.vn.sad": "./art-concepts/br-character/click/click-vn-sad-v01.webp",
+  "fullbody.click.vn.happy": "./art-concepts/br-character/click/click-vn-happy-v01.webp"
 });
 export const expressionOf=value=>VN_EXPRESSIONS.includes(value)?value:'normal';
 export const expressionKey=(actor,value)=>'fullbody.'+actor+'.vn.'+expressionOf(value);
