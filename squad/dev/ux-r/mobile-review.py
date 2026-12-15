@@ -5,7 +5,7 @@ test hooks, fake DOM, or persistent user saves. Screenshots go to UX_REVIEW_DIR.
 """
 import os
 from pathlib import Path
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, expect, sync_playwright
 
 base = os.getenv("UX_PRODUCT_URL", "http://127.0.0.1:8024/squad/")
 out = Path(os.getenv("UX_REVIEW_DIR", "ux-r-review"))
@@ -69,16 +69,25 @@ with sync_playwright() as pw:
             "진행을 지키는 방법": "다음에",
         }
         notice = page.locator("#scrNotice")
-        for i in range(4):
-            if not notice.is_visible():
+        for i in range(6):
+            if notice.is_visible():
+                title = page.locator("#noticeTitle").inner_text()
+                assert title in allowed_notices, f"Unexpected boot notice: {title}"
+                shot(f"boot-notice-{i}")
+                notice.get_by_role("button", name=allowed_notices[title], exact=True).tap()
+                expect(notice).to_be_hidden()
+            try:
+                # A boot notice may appear after title rendering. Trial checks
+                # hit-testing; retry the real touch only for the known popup.
+                page.locator("#btnTownMenu").tap(trial=True, timeout=1800)
+                shot("title")
+                page.locator("#btnTownMenu").tap(timeout=1800)
                 break
-            title = page.locator("#noticeTitle").inner_text()
-            assert title in allowed_notices, f"Unexpected boot notice: {title}"
-            shot(f"boot-notice-{i}")
-            notice.get_by_role("button", name=allowed_notices[title], exact=True).tap()
-        expect(notice).to_be_hidden()
-        shot("title")
-        page.locator("#btnTownMenu").tap()
+            except PlaywrightTimeoutError:
+                if not notice.is_visible():
+                    raise
+        else:
+            raise AssertionError("Boot notices never settled")
         expect(page.locator("#townMenu")).to_be_visible()
         shot("menu")
         page.locator("#btnSet").tap()
