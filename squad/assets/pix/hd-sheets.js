@@ -46,9 +46,9 @@ export const HD_SHEETS = {
   },
   "brute": {
     key: "battle.foe.brute.default", src: "./assets/battle-art/hd/battle.foe.brute.default.png",
-    sha256: "215e8686de7e13891d7df9493697b3d5ae16171ea46a3ecf8a54c5c1aaa94ad1", w: 120, h: 33, s: 1, region: "",
-    frames: [[0, 0, 30, 33, 15, 33], [30, 0, 30, 33, 15, 33], [60, 0, 30, 33, 15, 33], [90, 0, 30, 33, 15, 33]],
-    demand: "demand.battle.foe.brute.default", asset: "ap-bt.battle.foe.brute.default.9ab78d62e488",
+    sha256: "c3c909f642263e8c29caba19e305dbc2daa1d9f82b06656c9366ee9b41581b59", w: 240, h: 66, s: 2, region: "",
+    frames: [[0, 0, 60, 66, 30, 60], [60, 0, 60, 66, 30, 60], [120, 0, 60, 66, 30, 60], [180, 0, 60, 66, 30, 60]],
+    demand: "demand.battle.foe.brute.default", asset: "ap-bt.battle.foe.brute.default.c3c909f64226",
   },
   "bt_env_city_0": {
     key: "battle.terrain.city.prop0", src: "./assets/battle-art/hd/battle.terrain.city.prop0.png",
@@ -322,9 +322,9 @@ export const HD_SHEETS = {
   },
   "grunt": {
     key: "battle.foe.grunt.default", src: "./assets/battle-art/hd/battle.foe.grunt.default.png",
-    sha256: "93696fab09a27a6bcaff6208e943d12f399319059d4b511cc7c56f450fadb92c", w: 168, h: 30, s: 2, region: "",
-    frames: [[0, 0, 28, 30, 14, 30], [28, 0, 28, 30, 14, 30], [56, 0, 28, 30, 14, 30], [84, 0, 28, 30, 14, 30], [112, 0, 28, 30, 14, 30], [140, 0, 28, 30, 14, 30]],
-    demand: "demand.battle.foe.grunt.default", asset: "ap-bt.battle.foe.grunt.default.7878e2d8ec4d",
+    sha256: "b11907b296809d5b3221ee51ec90fa4bb73fc67b07a5122b6a565fb0cc0b5d61", w: 168, h: 30, s: 2, region: "",
+    frames: [[0, 0, 28, 30, 14, 27], [28, 0, 28, 30, 14, 27], [56, 0, 28, 30, 14, 27], [84, 0, 28, 30, 14, 27], [112, 0, 28, 30, 14, 27], [140, 0, 28, 30, 14, 27]],
+    demand: "demand.battle.foe.grunt.default", asset: "ap-bt.battle.foe.grunt.default.b11907b29680",
   },
   "hero_bori": {
     key: "battle.hero.bori.default", src: "./assets/battle-art/hd/battle.hero.bori.default.png",
@@ -400,9 +400,9 @@ export const HD_SHEETS = {
   },
   "runner": {
     key: "battle.foe.runner.default", src: "./assets/battle-art/hd/battle.foe.runner.default.png",
-    sha256: "baed5b471b40dd858d1c4f203f4941f32041c6a45cdcbbf36fbbe14b5294108b", w: 168, h: 30, s: 2, region: "",
-    frames: [[0, 0, 28, 30, 14, 30], [28, 0, 28, 30, 14, 30], [56, 0, 28, 30, 14, 30], [84, 0, 28, 30, 14, 30], [112, 0, 28, 30, 14, 30], [140, 0, 28, 30, 14, 30]],
-    demand: "demand.battle.foe.runner.default", asset: "ap-bt.battle.foe.runner.default.15c0e946d740",
+    sha256: "ea043b573342764138e4c6c20e207a9689a759576fab6b1e1323103486ca681b", w: 168, h: 30, s: 2, region: "",
+    frames: [[0, 0, 28, 30, 14, 26], [28, 0, 28, 30, 14, 26], [56, 0, 28, 30, 14, 26], [84, 0, 28, 30, 14, 26], [112, 0, 28, 30, 14, 26], [140, 0, 28, 30, 14, 26]],
+    demand: "demand.battle.foe.runner.default", asset: "ap-bt.battle.foe.runner.default.ea043b573342",
   },
   "saw": {
     key: "battle.obstacle.saw", src: "./assets/battle-art/hd/battle.obstacle.saw.png",
@@ -424,9 +424,9 @@ export const HD_SHEETS = {
   },
   "spit": {
     key: "battle.foe.spit.default", src: "./assets/battle-art/hd/battle.foe.spit.default.png",
-    sha256: "7b32c3a990ebbd010d4e22b6cc79074c6a4298d84909dd1945f1e37f9038cb0d", w: 140, h: 30, s: 2, region: "",
-    frames: [[0, 0, 28, 30, 14, 30], [28, 0, 28, 30, 14, 30], [56, 0, 28, 30, 14, 30], [84, 0, 28, 30, 14, 30], [112, 0, 28, 30, 14, 30]],
-    demand: "demand.battle.foe.spit.default", asset: "ap-bt.battle.foe.spit.default.5a6f9cceccb6",
+    sha256: "e77b03c3899edab4102176078c69e3a2a685fbedd2013c338a8f47c03a440b57", w: 140, h: 30, s: 2, region: "",
+    frames: [[0, 0, 28, 30, 14, 28], [28, 0, 28, 30, 14, 28], [56, 0, 28, 30, 14, 28], [84, 0, 28, 30, 14, 28], [112, 0, 28, 30, 14, 28]],
+    demand: "demand.battle.foe.spit.default", asset: "ap-bt.battle.foe.spit.default.e77b03c3899e",
   },
   "sq10": {
     key: "battle.ally.sq10.default", src: "./assets/battle-art/hd/battle.ally.sq10.default.png",

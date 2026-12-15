@@ -18972,6 +18972,646 @@
           }
         ]
       }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.grunt.default.b11907b29680",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-foe/common/grunt-concept-v01.png",
+        "recordId": "grunt",
+        "commit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/grunt-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 5440,
+        "sha256": "b11907b296809d5b3221ee51ec90fa4bb73fc67b07a5122b6a565fb0cc0b5d61",
+        "gitBlobSha": "17e52974c8a744c6ba8df8bdf5da9ed2aee0f846",
+        "width": 168,
+        "height": 30
+      },
+      "semantic": {
+        "subjectId": "grunt",
+        "variant": "default",
+        "facing": "front"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "user-task:BT-S05-D grunt production and product connection",
+          "squad/art-concepts/battle/sprite-standard/manifest.json#grunt",
+          "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-foe/common/grunt-concept-v01.png",
+            "recordId": "grunt",
+            "commit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/manifest.json",
+            "recordId": "grunt",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "user-task:BT-S05-D continuous production and product application"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 1.092,
+          "height": 1.17,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              28,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              56,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              84,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "lunge_crouch",
+            "rect": [
+              112,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "lunge_leap",
+            "rect": [
+              140,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          }
+        ],
+        "clips": [
+          {
+            "id": "foe.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true
+          },
+          {
+            "id": "foe.idle",
+            "sequence": [
+              "walk_contactL",
+              "walk_contactR"
+            ],
+            "loop": true
+          },
+          {
+            "id": "foe.lunge",
+            "sequence": [
+              "lunge_crouch",
+              "lunge_leap"
+            ],
+            "loop": false
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.runner.default.ea043b573342",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-foe/common/runner-concept-v01.png",
+        "recordId": "runner",
+        "commit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/runner-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 3923,
+        "sha256": "ea043b573342764138e4c6c20e207a9689a759576fab6b1e1323103486ca681b",
+        "gitBlobSha": "47a29c8b534602ae06f1de2a924820e587b20226",
+        "width": 168,
+        "height": 30
+      },
+      "semantic": {
+        "subjectId": "runner",
+        "variant": "default",
+        "facing": "front"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "user-task:BT-S05-D runner production and product connection",
+          "squad/art-concepts/battle/sprite-standard/manifest.json#runner",
+          "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-foe/common/runner-concept-v01.png",
+            "recordId": "runner",
+            "commit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/manifest.json",
+            "recordId": "runner",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "user-task:BT-S05-D continuous production and product application"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.8666666666666667
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 0.9707,
+          "height": 1.04,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.8666666666666667
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              28,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.8666666666666667
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              56,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.8666666666666667
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              84,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.8666666666666667
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "lunge_crouch",
+            "rect": [
+              112,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.8666666666666667
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "lunge_leap",
+            "rect": [
+              140,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.8666666666666667
+            ],
+            "durationMs": 83
+          }
+        ],
+        "clips": [
+          {
+            "id": "foe.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true
+          },
+          {
+            "id": "foe.idle",
+            "sequence": [
+              "walk_contactL",
+              "walk_contactR"
+            ],
+            "loop": true
+          },
+          {
+            "id": "foe.lunge",
+            "sequence": [
+              "lunge_crouch",
+              "lunge_leap"
+            ],
+            "loop": false
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.spit.default.e77b03c3899e",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-foe/common/spit-concept-v01.png",
+        "recordId": "spit",
+        "commit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/spit-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 4966,
+        "sha256": "e77b03c3899edab4102176078c69e3a2a685fbedd2013c338a8f47c03a440b57",
+        "gitBlobSha": "a8012152c31d4d94024880fe0251f95a316a95e3",
+        "width": 140,
+        "height": 30
+      },
+      "semantic": {
+        "subjectId": "spit",
+        "variant": "default",
+        "facing": "front"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "user-task:BT-S05-D spit production and product connection",
+          "squad/art-concepts/battle/sprite-standard/manifest.json#spit",
+          "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-foe/common/spit-concept-v01.png",
+            "recordId": "spit",
+            "commit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/manifest.json",
+            "recordId": "spit",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "user-task:BT-S05-D continuous production and product application"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.9333333333333333
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 1.1667,
+          "height": 1.25,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "frames": [
+          {
+            "id": "idle_up",
+            "rect": [
+              0,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9333333333333333
+            ],
+            "durationMs": 333
+          },
+          {
+            "id": "idle_down",
+            "rect": [
+              28,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9333333333333333
+            ],
+            "durationMs": 333
+          },
+          {
+            "id": "tell_lean",
+            "rect": [
+              56,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9333333333333333
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "tell_puff",
+            "rect": [
+              84,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9333333333333333
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "tell_spit",
+            "rect": [
+              112,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9333333333333333
+            ],
+            "durationMs": 100
+          }
+        ],
+        "clips": [
+          {
+            "id": "spit.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "loop": true
+          },
+          {
+            "id": "spit.tell",
+            "sequence": [
+              "tell_lean",
+              "tell_puff",
+              "tell_spit"
+            ],
+            "loop": false
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.brute.default.c3c909f64226",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-foe/common/brute-concept-v01.png",
+        "recordId": "brute",
+        "commit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/brute-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 19500,
+        "sha256": "c3c909f642263e8c29caba19e305dbc2daa1d9f82b06656c9366ee9b41581b59",
+        "gitBlobSha": "8da51afa464c8d08a53de4bdc367809db6671aaa",
+        "width": 240,
+        "height": 66
+      },
+      "semantic": {
+        "subjectId": "brute",
+        "variant": "default",
+        "facing": "front"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "user-task:BT-S05-D brute production and product connection",
+          "squad/art-concepts/battle/sprite-standard/manifest.json#brute",
+          "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-foe/common/brute-concept-v01.png",
+            "recordId": "brute",
+            "commit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/manifest.json",
+            "recordId": "brute",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "user-task:BT-S05-D continuous production and product application"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.9090909090909091
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 1.9091,
+          "height": 2.1,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              60,
+              66
+            ],
+            "anchor": [
+              0.5,
+              0.9090909090909091
+            ],
+            "durationMs": 200
+          },
+          {
+            "id": "walk_passR_armsUp",
+            "rect": [
+              60,
+              0,
+              60,
+              66
+            ],
+            "anchor": [
+              0.5,
+              0.9090909090909091
+            ],
+            "durationMs": 200
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              120,
+              0,
+              60,
+              66
+            ],
+            "anchor": [
+              0.5,
+              0.9090909090909091
+            ],
+            "durationMs": 200
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              180,
+              0,
+              60,
+              66
+            ],
+            "anchor": [
+              0.5,
+              0.9090909090909091
+            ],
+            "durationMs": 200
+          }
+        ],
+        "clips": [
+          {
+            "id": "brute.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR_armsUp",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true
+          },
+          {
+            "id": "brute.lunge",
+            "sequence": [
+              "walk_passR_armsUp"
+            ],
+            "loop": false
+          }
+        ]
+      }
     }
   ],
   "bindings": [
@@ -19506,7 +20146,7 @@
       "assetKey": "battle.foe.grunt.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.grunt.default.7878e2d8ec4d",
+      "assetId": "ap-bt.battle.foe.grunt.default.b11907b29680",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -19708,7 +20348,7 @@
       "assetKey": "battle.foe.runner.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.runner.default.15c0e946d740",
+      "assetId": "ap-bt.battle.foe.runner.default.ea043b573342",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -19716,7 +20356,7 @@
       "assetKey": "battle.foe.brute.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.brute.default.9ab78d62e488",
+      "assetId": "ap-bt.battle.foe.brute.default.c3c909f64226",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -19724,7 +20364,7 @@
       "assetKey": "battle.foe.spit.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.spit.default.5a6f9cceccb6",
+      "assetId": "ap-bt.battle.foe.spit.default.e77b03c3899e",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
