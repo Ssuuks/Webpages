@@ -786,7 +786,7 @@
     "version": "VD06-V1-03",
     "tool": "ImageGen",
     "selection": "V1 selected again after review of 04",
-    "runtimeAdoption": true,
+    "runtimeAdoption": false,
     "source": "squad/art-concepts/town/vd06-v3.png",
     "references": [
       "15da421a:squad/art-concepts/town/vd06-v2.png",
@@ -821,5 +821,19 @@
       "squad/assets/town/camp-go.webp"
     ],
     "sortie": "H01 silhouette adapted to amber. 240x108 vector, live label, V1 only. Reference squad/work/product-design/ux-references/ux-04-hub-growth.webp"
+  },
+  "vd07": {
+    "version": "VD07-V1",
+    "source": "https://chatgpt.com/library?file_id=libfile_0f0758acdc408191ab9f547e8f89b63a&account_id=personal",
+    "sourceSha256": "1842034663a4ca1d8bf8acab433efe4711b6967e272a8180b95007a3fd936206",
+    "product": "squad/assets/town/vd07.webp",
+    "productSha256": "90f3aec19f6daf4df7ba23945cc0f77d0a974943b57cf8282b2edc18f709ed35",
+    "dimensions": [
+      711,
+      1536
+    ],
+    "scope": "First settlement only; VD06 remains archived.",
+    "anchors": "squad/assets/firstcamp.js",
+    "status": "CANDIDATE_PRODUCT_REVIEW"
   }
 }

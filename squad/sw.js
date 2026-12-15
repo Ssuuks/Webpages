@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.110.18';
+const VERSION = 'squad-v2.110.19';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
@@ -60,7 +60,7 @@ const SHELL = [
 ];
 // 큰 원화는 해당 단계 마을을 열 때 오프라인 캐시에 담는다.
 const TOWN_PLATES = new Set([
-  './assets/town/vd06.webp', './assets/town/camp-tabs.svg', './assets/town/camp-sortie.svg',
+  './assets/town/vd06.webp', './assets/town/vd07.webp', './assets/town/camp-tabs.svg', './assets/town/camp-sortie.svg',
   './assets/town/scene-tent.webp', './assets/town/scene-wood.webp',
   './assets/town/scene-stone.webp', './assets/town/scene-steel.webp',
 ].map((path) => new URL(path, self.registration.scope).href));
