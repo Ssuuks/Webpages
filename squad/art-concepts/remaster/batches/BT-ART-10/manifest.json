@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "batch": "BT-ART-10",
+  "category": "battle-residual-audit",
+  "branch": "art/ap-bt-battle-dots-20261215-batch2",
+  "baseMainSha": "946a5627ca551fe1f30f2e1899677d0e0872d03b",
+  "status": "CANDIDATE_NOT_READY",
+  "newAssetCount": 0,
+  "newFrameCount": 0,
+  "reuse": [
+    {
+      "target": "6 kings / 11-frame sheets",
+      "sourceBatch": "BT-ART-04",
+      "status": "REUSE",
+      "note": "All six existing sheets retained; no additional rage, hit, or crown sprite identified that cannot be handled by current code."
+    },
+    {
+      "target": "8 defense facilities normal appearances",
+      "sourceBatch": "BT-ART-06",
+      "status": "REUSE",
+      "note": "Existing normal candidates retained: 목책, 감시탑, 기관총탑, 박격포, 조명등, 탄약고, 종탑, 의무실. No facility destruction state was confirmed as a required new static image."
+    },
+    {
+      "target": "field obstacles, rewards, supply objects",
+      "sourceBatch": "BT-ART-05",
+      "status": "REUSE",
+      "note": "Existing obstacle and reward candidates retained; no new product gap found in this audit."
+    },
+    {
+      "target": "battle markers and coded effects",
+      "sources": [
+        "squad/assets/render.js",
+        "squad/assets/catalog/battle-allies.js"
+      ],
+      "status": "REUSE",
+      "note": "Existing code expressions retained; no duplicate sprite made."
+    },
+    {
+      "target": "6 midbosses and Parade final boss V04",
+      "sourceBatch": "BT-ART-07",
+      "status": "PRESERVE_STATIC_CANDIDATES",
+      "note": "Keep existing static candidates. Midboss patterns and IDs are undecided; no attack motion generated. Parade V04 remains the existing candidate."
+    }
+  ],
+  "residualGaps": [],
+  "excluded": [
+    "Leap enemy remains excluded because it was not adopted in FOE-BOARD.",
+    "No new IDs, attack patterns, boss stages, facility growth variants, or runtime bindings."
+  ]
+}

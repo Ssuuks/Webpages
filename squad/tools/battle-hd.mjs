@@ -12,9 +12,9 @@
    node squad/tools/battle-hd.mjs --propose <sheet> <png 경로> <열>x<행> [시작 열,행]
         납품 행 초안(JSON)을 출력한다: 프레임 rect(시트 프레임 순서 = 행 우선), 공통 접지 anchor(모든 프레임 알파 합의 가장 아래 줄 + 1,
         가로 가운데), clip(walk/idle 등 render.js FRAMES의 시트 묶음 그대로). review·binding은 승인 절차대로 따로 쓴다. */
-import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { inflateSync } from 'node:zlib';
+import { inflateSync, deflateSync } from 'node:zlib';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -23,6 +23,8 @@ const DELIVERY = 'squad/art-concepts/ART-DELIVERY.json';
 const SCHEMA = 'squad/work/base-remaster/ART-HANDOFF-SCHEMA.json';
 const OUT_JS = 'squad/assets/pix/hd-sheets.js';
 const OUT_DIR = 'squad/assets/battle-art/hd';
+const ENV_DIR = 'squad/assets/battle-art/env';
+const ENV_SIZE = { far: [96, 64], mid: [96, 32], road: [64, 64] };   // 지역 원경·중경·반복 도로(pix/ground.js가 이 크기로 읽는다)
 export const HD_SCALE = 2;   // ART-TECH-SPEC HD2 LOCK: 전투 HD 원본 = 기존 논리 칸의 2배
 
 const sha256 = (b) => createHash('sha256').update(b).digest('hex');
@@ -107,31 +109,150 @@ export function intake(sheet, geo, img, animation, s = HD_SCALE) {
   return { frames: out };
 }
 
+
+/* PNG 쓰기(RGBA 8비트, 필터 0) — 같은 픽셀이면 같은 바이트(재생성 검사가 바이트로 비교한다) */
+const CRC = new Int32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c; });
+function crc32(b) { let c = -1; for (const x of b) c = CRC[(c ^ x) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; }
+export function encodePNG({ w, h, data }) {
+  const raw = Buffer.alloc((w * 4 + 1) * h);
+  for (let y = 0; y < h; y++) Buffer.from(data.buffer, data.byteOffset + y * w * 4, w * 4).copy(raw, y * (w * 4 + 1) + 1);
+  const chunk = (type, d) => { const b = Buffer.alloc(12 + d.length); b.writeUInt32BE(d.length, 0); b.write(type, 4, 'ascii'); d.copy(b, 8); b.writeUInt32BE(crc32(b.subarray(4, 8 + d.length)), 8 + d.length); return b; };
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 6;
+  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
+}
+const blank = (w, h) => ({ w, h, data: new Uint8Array(w * h * 4) });
+/* 넓이 평균으로 줄이기(알파 가중) */
+function boxResize(img, x0, y0, sw, sh, W, H) {
+  const o = blank(W, H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const ax = x0 + (x * sw) / W, bx = x0 + ((x + 1) * sw) / W, ay = y0 + (y * sh) / H, by = y0 + ((y + 1) * sh) / H;
+    let r = 0, g = 0, b = 0, a = 0, n = 0;
+    for (let yy = Math.floor(ay); yy < Math.ceil(by); yy++) for (let xx = Math.floor(ax); xx < Math.ceil(bx); xx++) {
+      const wgt = (Math.min(bx, xx + 1) - Math.max(ax, xx)) * (Math.min(by, yy + 1) - Math.max(ay, yy));
+      if (wgt <= 0) continue;
+      const i = (yy * img.w + xx) * 4, al = img.data[i + 3] * wgt;
+      r += img.data[i] * al; g += img.data[i + 1] * al; b += img.data[i + 2] * al; a += al; n += wgt;
+    }
+    const i = (y * W + x) * 4;
+    if (a > 0) { o.data[i] = Math.round(r / a); o.data[i + 1] = Math.round(g / a); o.data[i + 2] = Math.round(b / a); }
+    o.data[i + 3] = n ? Math.round(a / n) : 0;
+  }
+  return o;
+}
+function nearResize(img, x0, y0, sw, sh, W, H) {
+  const o = blank(W, H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const sx = x0 + Math.min(sw - 1, Math.floor(((x + 0.5) * sw) / W)), sy = y0 + Math.min(sh - 1, Math.floor(((y + 0.5) * sh) / H));
+    o.data.set(img.data.subarray((sy * img.w + sx) * 4, (sy * img.w + sx) * 4 + 4), (y * W + x) * 4);
+  }
+  return o;
+}
+const hardAlpha = (img) => { for (let i = 3; i < img.data.length; i += 4) img.data[i] = img.data[i] < 100 ? 0 : 255; return img; };
+
+/* BT-HD03 자동 가공: 프레임 정보 없이 납품된 원본(가로로 같은 칸 k개 = 시트 프레임 수)을 HD 계약 칸으로 맞춘다.
+   모든 프레임에 같은 배율·같은 위치(그림이 있는 영역의 합집합)를 써서 프레임끼리 흔들리지 않고, 칸 아래 가운데(접지)에 붙인다.
+   배율: 원본이 계약 칸(2 × 기존 칸)에 들어가면 그대로(정수 배로만 키움), 두 배 이상 남으면 1배 원본으로 보고 s = 1(보스처럼 원본이 1×인 것),
+   넘치면 줄인다(조금이면 가까운 픽셀, 반 넘게 줄면 넓이 평균). 반투명은 0/255로 자른다. → { s, img, frames } */
+export function deriveSheet(img, geo) {
+  const k = geo.length, cw = Math.floor(img.w / k);
+  if (cw < 1 || cw * k !== img.w) return { error: `가로 ${img.w}px를 프레임 ${k}칸으로 나눌 수 없다` };
+  let x0 = cw, y0 = img.h, x1 = -1, y1 = -1;
+  for (let f = 0; f < k; f++) for (let y = 0; y < img.h; y++) for (let x = 0; x < cw; x++) if (img.data[(y * img.w + f * cw + x) * 4 + 3] >= 100) {
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+  }
+  if (x1 < 0) return { error: '빈 그림' };
+  const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+  const fit = (s) => Math.min(...geo.map(([w, h]) => Math.min((s * (w + 2)) / bw, (s * (h + 2)) / bh)));
+  let s = HD_SCALE, r = fit(s);
+  if (r >= 2) { s = 1; r = fit(1); }
+  r = r >= 1 ? Math.floor(r) : r;
+  const W = geo.reduce((n, [w]) => n + s * (w + 2), 0), H = Math.max(...geo.map(([, h]) => s * (h + 2)));
+  const out = blank(W, H), frames = [];
+  let fx = 0;
+  for (let f = 0; f < k; f++) {
+    const cwf = s * (geo[f][0] + 2), chf = s * (geo[f][1] + 2);
+    const tw = Math.min(cwf, Math.max(1, Math.round(bw * r))), th = Math.min(chf, Math.max(1, Math.round(bh * r)));
+    const part = hardAlpha((r < 0.5 ? boxResize : nearResize)(img, f * cw + x0, y0, bw, bh, tw, th));
+    const ox = fx + ((cwf - tw) >> 1), oy = H - th;
+    for (let y = 0; y < th; y++) out.data.set(part.data.subarray(y * tw * 4, (y + 1) * tw * 4), ((oy + y) * W + ox) * 4);
+    frames.push([fx, H - chf, cwf, chf, cwf >> 1, chf]);
+    fx += cwf;
+  }
+  return { s, img: out, frames };
+}
+/* 지역 원경·중경·도로 판: 넓이 평균으로 줄이고 채도를 0.65로 낮춘다(앞의 병력·관문이 먼저 보이게) */
+export function derivePlane(img, [W, H]) {
+  const o = boxResize(img, 0, 0, img.w, img.h, W, H);
+  for (let i = 0; i < o.data.length; i += 4) {
+    const r = o.data[i], g = o.data[i + 1], b = o.data[i + 2], l = 0.299 * r + 0.587 * g + 0.114 * b;
+    o.data[i] = Math.round(l + 0.65 * (r - l)); o.data[i + 1] = Math.round(l + 0.65 * (g - l)); o.data[i + 2] = Math.round(l + 0.65 * (b - l));
+    o.data[i + 3] = o.data[i + 3] < 128 ? 0 : 255;
+  }
+  return o;
+}
+
 export async function build() {
   const { compileAssets } = await import(pathToFileURL(join(ROOT, 'squad-next/tools/content/lib/assets.mjs')).href);
+  const { BIOME_GROUP } = await import(pathToFileURL(join(ROOT, 'squad/assets/pix/art.js')).href);
   const delivery = JSON.parse(readFileSync(join(ROOT, DELIVERY), 'utf8'));
   const schema = JSON.parse(readFileSync(join(ROOT, SCHEMA), 'utf8'));
   const { assets } = compileAssets(delivery, { schema, scope: 'V3', deliveryPath: DELIVERY, repoRoot: ROOT });
   const geoOf = await sheetGeometry();
   const rows = new Map(delivery.assets.map((a) => [a.assetId, a]));
-  const entries = [], errors = [], copies = [];
+  const entries = [], errors = [], copies = [], planes = {};
+  const out = (path, buf) => { copies.push({ to: path, buf, sha256: sha256(buf) }); return sha256(buf); };
+  /* 가공한 그림: 같은 픽셀의 파일이 이미 있으면 그 bytes를 쓴다(zlib 판마다 압축 bytes가 달라도 --check가 어긋나지 않게) */
+  const outImg = (path, img) => {
+    const at = join(ROOT, path);
+    if (existsSync(at)) {
+      const old = readFileSync(at);
+      try {
+        const o = decodePNG(old);
+        if (o.w === img.w && o.h === img.h && Buffer.from(o.data).equals(Buffer.from(img.data))) return out(path, old);
+      } catch { /* 깨진 파일 — 새로 쓴다 */ }
+    }
+    return out(path, encodePNG(img));
+  };
   for (const a of assets) {
-    if (a.kind !== 'sprite' || a.use.kind !== 'asset') continue;
+    if (a.use.kind !== 'asset') continue;
+    const row = rows.get(a.use.renditionId);
+    // 지역 원경·중경·반복 도로(battle.terrain.<지형>.far|mid|road) — 세 판이 다 있는 지형만 쓴다(아래)
+    const env = a.kind === 'background' && /^battle\.terrain\.([a-z-]+)\.(far|mid|road)$/.exec(a.id);
+    if (env) {
+      if (row.file.mime !== 'image/png') { errors.push(`${a.id}: PNG만 받는다(${row.file.mime})`); continue; }
+      const img = derivePlane(decodePNG(readFileSync(join(ROOT, row.file.path))), ENV_SIZE[env[2]]);
+      const file = `${ENV_DIR}/${a.id}.png`;
+      (planes[env[1]] || (planes[env[1]] = {}))[env[2]] = { src: './' + file.slice('squad/'.length), w: img.w, h: img.h, sha256: outImg(file, img), asset: a.use.renditionId };
+      continue;
+    }
+    if (a.kind !== 'sprite' && a.kind !== 'background') continue;   // 길가 소품(bt_env_*)은 배경 납품이지만 아틀라스 시트다
     const sheet = a.use.semantic.subjectId, geo = geoOf(sheet);
     if (!geo) continue;   // 전투 아틀라스 시트가 아닌 sprite(마을 등)
-    const row = rows.get(a.use.renditionId);
     if (row.file.mime !== 'image/png') { errors.push(`${sheet}: PNG만 받는다(${row.file.mime})`); continue; }
-    const buf = readFileSync(join(ROOT, row.file.path));
-    const r = intake(sheet, geo, decodePNG(buf), a.use.animation);
-    if (r.error) { errors.push(r.error); continue; }
-    const file = `${OUT_DIR}/${a.id}.png`;
-    copies.push({ from: row.file.path, to: file, sha256: a.use.file.sha256 });
-    entries.push({ sheet, key: a.id, src: './' + file.slice('squad/'.length), sha256: a.use.file.sha256, w: a.use.file.width, h: a.use.file.height,
-      region: a.use.semantic.regionId || '', s: HD_SCALE, frames: r.frames, demand: a.demand.demandId, asset: a.use.renditionId, approval: a.source.approvalRef || '' });
+    const buf = readFileSync(join(ROOT, row.file.path)), file = `${OUT_DIR}/${a.id}.png`;
+    let e;
+    if (a.use.animation) {
+      // 프레임 계약(rect·anchor)까지 납품된 원본: 검수해 그대로 복사
+      const r = intake(sheet, geo, decodePNG(buf), a.use.animation);
+      if (r.error) { errors.push(r.error); continue; }
+      e = { s: HD_SCALE, frames: r.frames, w: a.use.file.width, h: a.use.file.height, sha256: out(file, buf) };
+    } else {
+      // 원본 그림만 납품(BT-ART 묶음): 자동 가공해 계약 칸으로
+      const d = deriveSheet(decodePNG(buf), geo);
+      if (d.error) { errors.push(`${sheet}: ${d.error}`); continue; }
+      e = { s: d.s, frames: d.frames, w: d.img.w, h: d.img.h, sha256: outImg(file, d.img) };
+    }
+    entries.push({ sheet, key: a.id, src: './' + file.slice('squad/'.length), ...e,
+      region: BIOME_GROUP.get(sheet) || a.use.semantic.regionId || '', demand: a.demand.demandId, asset: a.use.renditionId });
   }
   entries.sort((x, y) => (x.sheet < y.sheet ? -1 : 1));
   const dup = entries.find((e, i) => i && entries[i - 1].sheet === e.sheet);
   if (dup) throw new Error(`${dup.sheet}: 한 시트에 승인 HD 원본이 둘`);
+  const env = Object.keys(planes).sort().filter((k) => {
+    if (planes[k].far && planes[k].mid && planes[k].road) return true;   // 세 판이 다 없으면(모래 고개처럼 도로 무늬만) 예전 지형 그대로
+    for (const p of Object.values(planes[k])) { const i = copies.findIndex((c) => c.to === 'squad/' + p.src.slice(2)); if (i >= 0) copies.splice(i, 1); }
+    return false;
+  });
   const js = `/* 생성 파일 — 손대지 말 것. node squad/tools/battle-hd.mjs가 ${DELIVERY}의 승인 binding(APPROVED_ASSET)에서 만든다.
    시트 이름 → 전투 HD 원본: 제품 파일(src)·크기·배율 s·프레임 [x, y, w, h, 접지 ax, ay](HD px, 시트 프레임 순서)·region(있으면 그 지역에 갈 때 불러온다).
    여기에 없는 시트는 예전 도트 그대로 그린다(pix/atlas.js, pix/hd.js). */
@@ -143,8 +264,14 @@ ${entries.map((e) => `  ${JSON.stringify(e.sheet)}: {
     demand: ${JSON.stringify(e.demand)}, asset: ${JSON.stringify(e.asset)},
   },`).join('\n')}
 };
+/* 지형(BIOME.terrainArt) → 지역 원경(far)·중경(mid)·반복 도로(road) 판. 그 지역에 갈 때 불러와 pix/ground.js가 그린다. 없으면 예전 지형 */
+export const HD_ENV = {
+${env.map((k) => `  ${JSON.stringify(k)}: {
+${['far', 'mid', 'road'].map((l) => `    ${l}: { src: ${JSON.stringify(planes[k][l].src)}, w: ${planes[k][l].w}, h: ${planes[k][l].h}, sha256: ${JSON.stringify(planes[k][l].sha256)} },`).join('\n')}
+  },`).join('\n')}
+};
 `;
-  return { js, copies, errors, entries };
+  return { js, copies, errors, entries, env };
 }
 
 export function propose(sheet, path, grid, start = '0,0') {
@@ -176,7 +303,7 @@ if (isMain) {
   if (args[0] === '--propose') {
     console.log(JSON.stringify(await propose(args[1], args[2], args[3] || '3x2', args[4]), null, 2));
   } else {
-    const { js, copies, errors, entries } = await build();
+    const { js, copies, errors, entries, env } = await build();
     for (const e of errors) console.error('HD 검수 제외: ' + e);
     const stale = [];
     const jsPath = join(ROOT, OUT_JS);
@@ -187,16 +314,11 @@ if (isMain) {
     }
     if (args[0] === '--check') {
       if (stale.length) { console.error('HD 레지스트리가 납품 SSOT와 다르다: ' + stale.join(', ') + ' — node squad/tools/battle-hd.mjs'); process.exit(1); }
-      console.log(`HD 레지스트리 일치: ${entries.map((e) => e.sheet).join(', ') || '(없음)'}`);
+      console.log(`HD 레지스트리 일치: 시트 ${entries.length}개, 지형 ${env.length}개`);
     } else {
-      mkdirSync(join(ROOT, OUT_DIR), { recursive: true });
-      for (const c of copies) {
-        const buf = readFileSync(join(ROOT, c.from));
-        if (sha256(buf) !== c.sha256) throw new Error(c.from + ': sha256 불일치');
-        copyFileSync(join(ROOT, c.from), join(ROOT, c.to));
-      }
+      for (const c of copies) { mkdirSync(dirname(join(ROOT, c.to)), { recursive: true }); writeFileSync(join(ROOT, c.to), c.buf); }
       writeFileSync(jsPath, js);
-      console.log(`HD 레지스트리: ${entries.map((e) => e.sheet).join(', ') || '(없음)'}${stale.length ? ' (갱신: ' + stale.join(', ') + ')' : ''}`);
+      console.log(`HD 레지스트리: 시트 ${entries.length}개(${entries.map((e) => e.sheet + (e.s === 1 ? '×1' : '')).join(', ')}), 지형 ${env.join(', ') || '없음'}${stale.length ? ' (갱신 ' + stale.length + '개)' : ''}`);
     }
   }
 }

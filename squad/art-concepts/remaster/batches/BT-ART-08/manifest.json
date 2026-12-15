@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "batch": "BT-ART-08",
+  "category": "battle-weapons-projectiles-vfx",
+  "branch": "art/ap-bt-battle-dots-20261215-batch2",
+  "baseMainSha": "946a5627ca551fe1f30f2e1899677d0e0872d03b",
+  "status": "CANDIDATE_NOT_READY",
+  "newAssetCount": 0,
+  "newFrameCount": 0,
+  "findings": {
+    "weaponSprites": {
+      "status": "HELD",
+      "reason": "Sprite-atlas image generation from the user-selected AP4-A01 weapon art was refused by automatic image review with the displayed reason `illicit`. No alternative generation path was used and no selected artwork was changed.",
+      "references": [
+        {
+          "name": "기관단총",
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/user-originals/ap4-smg-user-original.png",
+          "sha256": "120c41d5e4b395752000cd3a224a21a6b38305f64710a83268d52036956ce4e8",
+          "bytes": 1590410,
+          "status": "USER_SELECTED_REFERENCE"
+        },
+        {
+          "name": "산탄총",
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/user-originals/ap4-shotgun-user-original.png",
+          "sha256": "7c03f330050482143a4f16cbae39de38d2eb4ed3e6dd6986d54dbddd5f4edf2c",
+          "bytes": 1577670,
+          "status": "USER_SELECTED_REFERENCE"
+        },
+        {
+          "name": "소총",
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/user-originals/ap4-rifle-user-original.png",
+          "sha256": "ba7724c2ddfbff55c1d197cdc3cb6c7da87e197acb592726d4e2cae27ec84a0a",
+          "bytes": 1528699,
+          "status": "USER_SELECTED_REFERENCE"
+        }
+      ]
+    },
+    "ammoCandidates": {
+      "status": "REUSE",
+      "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/common-v03/",
+      "catalogSymbols": [
+        "acid",
+        "burst",
+        "execute",
+        "frost",
+        "pierce",
+        "rapid",
+        "shock"
+      ],
+      "note": "Existing AP4-A01 V03 candidates; not redrawn. No unapproved ammo type or new catalog key added."
+    },
+    "projectileAndVfx": {
+      "status": "REUSE_CURRENT_RENDERER",
+      "file": "squad/assets/render.js",
+      "reuse": [
+        "drawBullets and AMMO_COL projectile/ammo expressions",
+        "code-drawn flash, spark, glint, boomfx, rocketShot, smoke, bottle effects",
+        "part, burst, ring, glow, drawSurges, drawCracks, drawWarn",
+        "existing healing, acid, frost, shock, stun/slow, boss impact and warning expressions"
+      ],
+      "note": "Current code already expresses existing projectile motion and visual effects. This batch adds no sprite key, attack range, hit area, duration, or warning geometry."
+    },
+    "allyStatusExpressions": {
+      "status": "REUSE_CURRENT_RENDERER",
+      "file": "squad/assets/catalog/battle-allies.js",
+      "effects": [
+        "frost",
+        "acid",
+        "shock arc",
+        "burst",
+        "execute",
+        "knockback",
+        "push",
+        "stun",
+        "healing"
+      ]
+    },
+    "deliveryLedger": {
+      "status": "REUSE_READY_CODE_ENTRIES",
+      "file": "squad/art-concepts/remaster/ART-DELIVERY.json",
+      "note": "Normal projectile, battle hit, and boss warning are already represented by READY code expressions."
+    }
+  },
+  "productChanges": [],
+  "excluded": [
+    "No changes to combat engine, product version, balance, saves, story, or service worker.",
+    "No user-unapproved ammo type.",
+    "No new attack, range, damage, or warning geometry."
+  ]
+}

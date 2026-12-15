@@ -1,0 +1,1677 @@
+{
+  "schemaVersion": 1,
+  "batch": "BT-ART-09",
+  "title": "C1 P02-P06 layered battle environment candidates",
+  "branch": "art/ap-bt-battle-dots-20261215-batch2",
+  "baseMainSha": "946a5627ca551fe1f30f2e1899677d0e0872d03b",
+  "status": "CANDIDATE_NOT_READY",
+  "production": {
+    "newCandidateTypes": 35,
+    "newFrames": 35,
+    "hd2AndLow1xVariants": 70,
+    "sourceAtlases": 5,
+    "comparisonBoards": 3,
+    "notes": [
+      "Each region contains six isolated candidate layers: far, mid, near edge, road surface, and two prop groups.",
+      "The source atlas was 1254x1254 RGBA and arranged as 3 columns x 2 rows; cell coordinates are recorded row-major. Output file coordinates cover each isolated one-frame image.",
+      "Low 1x files are nearest-neighbor half-size derivatives of the HD2 candidate; they are not additional frames.",
+      "P01 Sand Pass V04 is reused from main; no duplicate P01 outputs were produced.",
+      "Layer placement anchors are tentative. First-pass road crops remain seam-unverified; additional road variants received a 2x2 visual repeat review, while runtime scale and product fit remain unverified.",
+      "Five additional regional road-surface candidates target the same five road slots already represented in the first pass; the 2x2 repeat preview was visually reviewed. These are additional versions, not five new logical runtime slots.",
+      "Generated road masters are preserved separately from palette-limited HD2 and nearest-neighbor 1x candidates; all remain CANDIDATE_NOT_READY."
+    ],
+    "uniqueTargetSlots": 30,
+    "additionalCandidateVariants": 5,
+    "additionalRoadSourceMasters": 5,
+    "totalSourceMasters": 10
+  },
+  "regions": [
+    {
+      "regionId": "P02",
+      "regionName": "눈보라 기지",
+      "approvedReference": {
+        "path": "squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png",
+        "gitBlobSha": "1fb9987ea5e4c39f742981fd9395e39b89e86ffb"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-09/sources/P02-environment-atlas-source-v01.png",
+        "width": 1254,
+        "height": 1254,
+        "sha256": "63099474018be4842915138cba868381fb21f36d6d3ff92de138bb46da5a48f8",
+        "bytes": 1239555,
+        "grid": {
+          "columns": 3,
+          "rows": 2,
+          "cellWidth": 418,
+          "cellHeight": 627,
+          "order": "row-major"
+        },
+        "state": "CANDIDATE_NOT_READY",
+        "role": "production-source"
+      },
+      "assets": [
+        {
+          "candidateKey": "P02-ENV-01",
+          "name": "far-snow-ridge",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "far-background",
+          "order": 1,
+          "atlasFrameIndex": 0,
+          "sourceAtlasCellPx": {
+            "x": 0,
+            "y": 0,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 356,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/far-snow-ridge-hd2-candidate-v01.png",
+            "width": 390,
+            "height": 356,
+            "sha256": "7f34c9c4aa07ba03a0f3c6fff169000e69e730bccfeb40f816db2fb17e87befe",
+            "bytes": 57161,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/far-snow-ridge-low-candidate-v01.png",
+            "width": 195,
+            "height": 178,
+            "sha256": "15d1dce94a3f67e075ee51056b99ea5ba75738ce15b1be1f95419dddb0e1978e",
+            "bytes": 17578,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P02-ENV-02",
+          "name": "mid-outpost",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "mid-background",
+          "order": 2,
+          "atlasFrameIndex": 1,
+          "sourceAtlasCellPx": {
+            "x": 418,
+            "y": 0,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 420,
+            "height": 290,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/mid-outpost-hd2-candidate-v01.png",
+            "width": 420,
+            "height": 290,
+            "sha256": "9106aab06987feb3df791c13857250336e76bb5ab5e40e98c3540da45e5ff02c",
+            "bytes": 38093,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/mid-outpost-low-candidate-v01.png",
+            "width": 210,
+            "height": 145,
+            "sha256": "fd74b647215465dd2446574ff8e280f38651525ca45e489e674f07f679737ea3",
+            "bytes": 11845,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P02-ENV-03",
+          "name": "near-snowdrift",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "foreground-edge",
+          "order": 3,
+          "atlasFrameIndex": 2,
+          "sourceAtlasCellPx": {
+            "x": 836,
+            "y": 0,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 406,
+            "height": 132,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/near-snowdrift-hd2-candidate-v01.png",
+            "width": 406,
+            "height": 132,
+            "sha256": "3c6c7d064fffa54b2508b3627aa458cae3924d3e776b688da355f6b9614ed616",
+            "bytes": 12732,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/near-snowdrift-low-candidate-v01.png",
+            "width": 203,
+            "height": 66,
+            "sha256": "b680f75834f02a25891775a2c2cc7d09753d2f8184eab4e19bf681e605aea854",
+            "bytes": 4059,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P02-ENV-04",
+          "name": "road-snowpacked-tile",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "road-tile",
+          "order": 4,
+          "atlasFrameIndex": 3,
+          "sourceAtlasCellPx": {
+            "x": 0,
+            "y": 627,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 404,
+            "height": 380,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/road-snowpacked-tile-hd2-candidate-v01.png",
+            "width": 404,
+            "height": 380,
+            "sha256": "44c04f69c68e2fce12e7139c574d2595fc4884e3d366babef9186cf331bb45d9",
+            "bytes": 51649,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/road-snowpacked-tile-low-candidate-v01.png",
+            "width": 202,
+            "height": 190,
+            "sha256": "53f831b9ce214f1f94eade64974413675719139d65c9a5982640e911c3d977d9",
+            "bytes": 15734,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "original atlas road candidate seam unverified; separate repeatable variant below",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed",
+          "additionalRepeatableVariant": {
+            "candidateKey": "P02-ENV-ROAD-REPEAT",
+            "targetSlot": "existing regional road surface",
+            "version": "v02",
+            "sourceMaster": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/sources/P02-road-snowpacked-seamless-source-v02.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "6424354ac2e374173d7bce00a6b5d4b105189d5fc8d05d08c510cff63d1dda53",
+              "bytes": 2551745,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "derivedFrom": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/road-snowpacked-tile-hd2-candidate-v01.png",
+              "approvedRegionReference": "squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png"
+            },
+            "hd2": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/road-snowpacked-seamless-hd2-candidate-v02.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "3455048713c74ef03444c4763d390dfdcb895f884c2ded5d2efb22f9f3474c2c",
+              "bytes": 2212787,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "low1x": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/road-snowpacked-seamless-low-candidate-v02.png",
+              "width": 627,
+              "height": 627,
+              "sha256": "1d28c1b569614b9e9ffc932ed6df8e76f54e1c3df946d6acfff6e277fa8adeb3",
+              "bytes": 677423,
+              "state": "CANDIDATE_NOT_READY",
+              "derivation": "nearest-neighbor half-size from HD2"
+            },
+            "frameCoordinates": {
+              "x": 0,
+              "y": 0,
+              "width": 1254,
+              "height": 1254,
+              "frameCount": 1
+            },
+            "tentativeAnchor": "top-left (tentative)",
+            "logicalSizeStatus": "unconfirmed",
+            "repeatSeamStatus": "2x2 visual preview reviewed; no obvious boundary; renderer fit remains unverified"
+          }
+        },
+        {
+          "candidateKey": "P02-ENV-05",
+          "name": "fence-beacon",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "prop",
+          "order": 5,
+          "atlasFrameIndex": 4,
+          "sourceAtlasCellPx": {
+            "x": 418,
+            "y": 627,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 436,
+            "height": 394,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/fence-beacon-hd2-candidate-v01.png",
+            "width": 436,
+            "height": 394,
+            "sha256": "a6fa1dfce285117fddeaeedcb1a52022e98563c51d6e1c170092e90858b4b869",
+            "bytes": 46068,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/fence-beacon-low-candidate-v01.png",
+            "width": 218,
+            "height": 197,
+            "sha256": "6ab246472dac85db21f151e7c9c831a88d19ccef778a9370b84d27fe6c0066e8",
+            "bytes": 13948,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "bottom-center (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P02-ENV-06",
+          "name": "crates-comms-debris",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "prop",
+          "order": 6,
+          "atlasFrameIndex": 5,
+          "sourceAtlasCellPx": {
+            "x": 836,
+            "y": 627,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 412,
+            "height": 456,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/crates-comms-debris-hd2-candidate-v01.png",
+            "width": 412,
+            "height": 456,
+            "sha256": "1bcfa700d4fb498be41f10e1be7b7b4dc050b3179c48abe350abf130c095be62",
+            "bytes": 40846,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P02/crates-comms-debris-low-candidate-v01.png",
+            "width": 206,
+            "height": 228,
+            "sha256": "1b985393e53d133ff61b0f6c77b31494662e7861b72e43f3033d566b3a82d098",
+            "bytes": 12694,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "bottom-center (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "regionId": "P03",
+      "regionName": "무너진 도시",
+      "approvedReference": {
+        "path": "squad/art-concepts/br-world/c1-p03/city-key-visual-v01.webp",
+        "gitBlobSha": "f440b4d76af2a3eeff623f4d34e7d3f7e63b5dfd"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-09/sources/P03-environment-atlas-source-v01.png",
+        "width": 1254,
+        "height": 1254,
+        "sha256": "06e5f3a1853575828014afc3eb3f6533dfb8eb290b1bafbeb76263be35767a12",
+        "bytes": 1048334,
+        "grid": {
+          "columns": 3,
+          "rows": 2,
+          "cellWidth": 418,
+          "cellHeight": 627,
+          "order": "row-major"
+        },
+        "state": "CANDIDATE_NOT_READY",
+        "role": "production-source"
+      },
+      "assets": [
+        {
+          "candidateKey": "P03-ENV-01",
+          "name": "far-city-skyline",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "far-background",
+          "order": 1,
+          "atlasFrameIndex": 0,
+          "sourceAtlasCellPx": {
+            "x": 0,
+            "y": 0,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 412,
+            "height": 356,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/far-city-skyline-hd2-candidate-v01.png",
+            "width": 412,
+            "height": 356,
+            "sha256": "a7c4371ca7a5e39913315baf1d72d6b17d264e8c7419ac322edf0edfc24a60aa",
+            "bytes": 18726,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/far-city-skyline-low-candidate-v01.png",
+            "width": 206,
+            "height": 178,
+            "sha256": "27cf0af2b4ab38ded323cc842f1b34f6a1124e47cfa74da4269f4ced3c9a7102",
+            "bytes": 5808,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P03-ENV-02",
+          "name": "mid-ruined-blocks",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "mid-background",
+          "order": 2,
+          "atlasFrameIndex": 1,
+          "sourceAtlasCellPx": {
+            "x": 418,
+            "y": 0,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 432,
+            "height": 356,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/mid-ruined-blocks-hd2-candidate-v01.png",
+            "width": 432,
+            "height": 356,
+            "sha256": "c5362ec9fb5f475687ef155834f4da28d005761b0bbf92f90a63618587dc8cc9",
+            "bytes": 49942,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/mid-ruined-blocks-low-candidate-v01.png",
+            "width": 216,
+            "height": 178,
+            "sha256": "0fc51c477beb06855307b7ea3e87bc53c66ee1dd228fea31989cb19f96d724e7",
+            "bytes": 16151,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P03-ENV-03",
+          "name": "near-concrete-rubble",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "foreground-edge",
+          "order": 3,
+          "atlasFrameIndex": 2,
+          "sourceAtlasCellPx": {
+            "x": 836,
+            "y": 0,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 412,
+            "height": 182,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/near-concrete-rubble-hd2-candidate-v01.png",
+            "width": 412,
+            "height": 182,
+            "sha256": "fda201892edea108b353dbbf1804a7a91faf6e92e618df04953b7cb3e881932f",
+            "bytes": 20602,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/near-concrete-rubble-low-candidate-v01.png",
+            "width": 206,
+            "height": 91,
+            "sha256": "d124e34d4e2d7ad9c2d4a9221adb73d1c854af96aa4e1418ad38f3e994920838",
+            "bytes": 6571,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P03-ENV-04",
+          "name": "road-cracked-asphalt-tile",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "road-tile",
+          "order": 4,
+          "atlasFrameIndex": 3,
+          "sourceAtlasCellPx": {
+            "x": 0,
+            "y": 627,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 416,
+            "height": 380,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/road-cracked-asphalt-tile-hd2-candidate-v01.png",
+            "width": 416,
+            "height": 380,
+            "sha256": "15d341b87ca24db1fbb6dca8791849022253c3041afa00c6a90d616d7792a50e",
+            "bytes": 41087,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/road-cracked-asphalt-tile-low-candidate-v01.png",
+            "width": 208,
+            "height": 190,
+            "sha256": "075d4fb96d00f7408fee775ed645d3144b6815ceb0ece80308a01c3221330dd5",
+            "bytes": 12746,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "original atlas road candidate seam unverified; separate repeatable variant below",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed",
+          "additionalRepeatableVariant": {
+            "candidateKey": "P03-ENV-ROAD-REPEAT",
+            "targetSlot": "existing regional road surface",
+            "version": "v01",
+            "sourceMaster": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/sources/P03-road-asphalt-seamless-source-v01.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "e12fafae7b499bf6e19642866702178f182dccdfbc9c8a97a23f0675dabdafb3",
+              "bytes": 1653600,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "derivedFrom": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/road-cracked-asphalt-tile-hd2-candidate-v01.png",
+              "approvedRegionReference": "squad/art-concepts/br-world/c1-p03/city-key-visual-v01.webp"
+            },
+            "hd2": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/road-asphalt-seamless-hd2-candidate-v01.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "857882d624bea53215534a5962bdb4ca243c9c5e58e0c95b26a9fc8d1ba3287d",
+              "bytes": 1329115,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "low1x": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/road-asphalt-seamless-low-candidate-v01.png",
+              "width": 627,
+              "height": 627,
+              "sha256": "bfcba4790184e0c8c35d96bdabb389ab5be68ab8c75698aa63a63f45cd94b17b",
+              "bytes": 419068,
+              "state": "CANDIDATE_NOT_READY",
+              "derivation": "nearest-neighbor half-size from HD2"
+            },
+            "frameCoordinates": {
+              "x": 0,
+              "y": 0,
+              "width": 1254,
+              "height": 1254,
+              "frameCount": 1
+            },
+            "tentativeAnchor": "top-left (tentative)",
+            "logicalSizeStatus": "unconfirmed",
+            "repeatSeamStatus": "2x2 visual preview reviewed; no obvious boundary; renderer fit remains unverified"
+          }
+        },
+        {
+          "candidateKey": "P03-ENV-05",
+          "name": "wrecked-car-streetlight-sign",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "prop",
+          "order": 5,
+          "atlasFrameIndex": 4,
+          "sourceAtlasCellPx": {
+            "x": 418,
+            "y": 627,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 436,
+            "height": 464,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/wrecked-car-streetlight-sign-hd2-candidate-v01.png",
+            "width": 436,
+            "height": 464,
+            "sha256": "117272039b62a10f9f27c33dde394a600901dd757d7cf3111cefdc19dbaf5253",
+            "bytes": 34349,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/wrecked-car-streetlight-sign-low-candidate-v01.png",
+            "width": 218,
+            "height": 232,
+            "sha256": "19463546af1d5a79335b2af92d8668e52b2250ef646466247b9839b6f2281c10",
+            "bytes": 10732,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "bottom-center (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P03-ENV-06",
+          "name": "excavator-barrier-debris",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "prop",
+          "order": 6,
+          "atlasFrameIndex": 5,
+          "sourceAtlasCellPx": {
+            "x": 836,
+            "y": 627,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 412,
+            "height": 464,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/excavator-barrier-debris-hd2-candidate-v01.png",
+            "width": 412,
+            "height": 464,
+            "sha256": "a9435fc42e63052e06b2da58d688b0b5293da1f5527e260eb5e870f3593662b5",
+            "bytes": 41822,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P03/excavator-barrier-debris-low-candidate-v01.png",
+            "width": 206,
+            "height": 232,
+            "sha256": "ca99893079ec6764be5ef98f08218aab41403fc98cda409429803705357cb0ee",
+            "bytes": 13257,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "bottom-center (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "regionId": "P04",
+      "regionName": "버섯 숲",
+      "approvedReference": {
+        "path": "squad/art-concepts/br-world/c1-p04/mushroom-forest-keyvisual-v01.png",
+        "gitBlobSha": "6b0583bd3421f12941e17f47e35bb5d19f063d12"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-09/sources/P04-environment-atlas-source-v01.png",
+        "width": 1254,
+        "height": 1254,
+        "sha256": "cf951d802d9bb69d8eeb5b9fe7c4865736766d7a86ca6c788cd4e17c49bf31fd",
+        "bytes": 1447276,
+        "grid": {
+          "columns": 3,
+          "rows": 2,
+          "cellWidth": 418,
+          "cellHeight": 627,
+          "order": "row-major"
+        },
+        "state": "CANDIDATE_NOT_READY",
+        "role": "production-source"
+      },
+      "assets": [
+        {
+          "candidateKey": "P04-ENV-01",
+          "name": "far-forest-canopy",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "far-background",
+          "order": 1,
+          "atlasFrameIndex": 0,
+          "sourceAtlasCellPx": {
+            "x": 0,
+            "y": 0,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 428,
+            "height": 404,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/far-forest-canopy-hd2-candidate-v01.png",
+            "width": 428,
+            "height": 404,
+            "sha256": "699ce5e5761d882487cf5c026ccf1b514eda7b688c43cb64e6bd1da202bea0d8",
+            "bytes": 43224,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/far-forest-canopy-low-candidate-v01.png",
+            "width": 214,
+            "height": 202,
+            "sha256": "71f7c7f6dc30e429ae1d6fa4f67f36239b14672def8351f29fee23b8f0677b32",
+            "bytes": 14491,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P04-ENV-02",
+          "name": "mid-mycelium-tree",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "mid-background",
+          "order": 2,
+          "atlasFrameIndex": 1,
+          "sourceAtlasCellPx": {
+            "x": 418,
+            "y": 0,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 404,
+            "height": 404,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/mid-mycelium-tree-hd2-candidate-v01.png",
+            "width": 404,
+            "height": 404,
+            "sha256": "d9117a0b797350f892709615220a1a769099a7a4203b59920147e3e5e6cf1dc7",
+            "bytes": 57902,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/mid-mycelium-tree-low-candidate-v01.png",
+            "width": 202,
+            "height": 202,
+            "sha256": "bebfd57cc40363e7ca3ac3ff9dc712fa4fe700e801e28d215e445c1adacc8f14",
+            "bytes": 19309,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P04-ENV-03",
+          "name": "near-root-spore-edge",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "foreground-edge",
+          "order": 3,
+          "atlasFrameIndex": 2,
+          "sourceAtlasCellPx": {
+            "x": 836,
+            "y": 0,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 418,
+            "height": 194,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/near-root-spore-edge-hd2-candidate-v01.png",
+            "width": 418,
+            "height": 194,
+            "sha256": "cba36bd2873448ed4914a50249a5c6ba5fa34ebd80298fe7647f3c9e2c1e2e60",
+            "bytes": 23076,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/near-root-spore-edge-low-candidate-v01.png",
+            "width": 209,
+            "height": 97,
+            "sha256": "2a8ebf6bd48e746dd3b7ac481fdf3627640441d5e357093f81124c495abd0725",
+            "bytes": 7871,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P04-ENV-04",
+          "name": "road-forest-path-tile",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "road-tile",
+          "order": 4,
+          "atlasFrameIndex": 3,
+          "sourceAtlasCellPx": {
+            "x": 0,
+            "y": 627,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 380,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/road-forest-path-tile-hd2-candidate-v01.png",
+            "width": 414,
+            "height": 380,
+            "sha256": "b9aa7313b02db2d43fae6be82d1117c7c9322a70b3676587fa185ac06a4a3d78",
+            "bytes": 34981,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/road-forest-path-tile-low-candidate-v01.png",
+            "width": 207,
+            "height": 190,
+            "sha256": "b47cbaff3d6995d02befe204a60991aa6c246d75fdcd0e4d60615a09f6a57775",
+            "bytes": 11572,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "original atlas road candidate seam unverified; separate repeatable variant below",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed",
+          "additionalRepeatableVariant": {
+            "candidateKey": "P04-ENV-ROAD-REPEAT",
+            "targetSlot": "existing regional road surface",
+            "version": "v01",
+            "sourceMaster": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/sources/P04-road-forest-path-seamless-source-v01.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "e123fe1442882e8ca514d6f0cebadeec961d9a502522967e4eb0e794150ae5bd",
+              "bytes": 1578922,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "derivedFrom": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/road-forest-path-tile-hd2-candidate-v01.png",
+              "approvedRegionReference": "squad/art-concepts/br-world/c1-p04/mushroom-forest-keyvisual-v01.png"
+            },
+            "hd2": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/road-forest-path-seamless-hd2-candidate-v01.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "c0326eb993d80f1cccdc9d3d69346e46023307883b34de2aded4bcdd7303e25c",
+              "bytes": 1259658,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "low1x": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/road-forest-path-seamless-low-candidate-v01.png",
+              "width": 627,
+              "height": 627,
+              "sha256": "b0910beaea56a1dc458fb248836adcba6ef5f39760e6eb5552335bbdb9decb1f",
+              "bytes": 403763,
+              "state": "CANDIDATE_NOT_READY",
+              "derivation": "nearest-neighbor half-size from HD2"
+            },
+            "frameCoordinates": {
+              "x": 0,
+              "y": 0,
+              "width": 1254,
+              "height": 1254,
+              "frameCount": 1
+            },
+            "tentativeAnchor": "top-left (tentative)",
+            "logicalSizeStatus": "unconfirmed",
+            "repeatSeamStatus": "2x2 visual preview reviewed; no obvious boundary; renderer fit remains unverified"
+          }
+        },
+        {
+          "candidateKey": "P04-ENV-05",
+          "name": "mushroom-log-cluster",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "prop",
+          "order": 5,
+          "atlasFrameIndex": 4,
+          "sourceAtlasCellPx": {
+            "x": 418,
+            "y": 627,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 438,
+            "height": 440,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/mushroom-log-cluster-hd2-candidate-v01.png",
+            "width": 438,
+            "height": 440,
+            "sha256": "b12050f014acded911c00aba6f07a6b2be4b56bebad540e8675b1da3f7435d3e",
+            "bytes": 43953,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/mushroom-log-cluster-low-candidate-v01.png",
+            "width": 219,
+            "height": 220,
+            "sha256": "bf0bbd9d814c637d1a687c975dfec2c64b4e23c429ff3bf9e9786ea9573dfe3f",
+            "bytes": 14844,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "bottom-center (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P04-ENV-06",
+          "name": "fern-rock-mycelium",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "prop",
+          "order": 6,
+          "atlasFrameIndex": 5,
+          "sourceAtlasCellPx": {
+            "x": 836,
+            "y": 627,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 404,
+            "height": 380,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/fern-rock-mycelium-hd2-candidate-v01.png",
+            "width": 404,
+            "height": 380,
+            "sha256": "11ad85c544b193083257397c9b766e6e00544040ef6dff79fa020b7ea1df24af",
+            "bytes": 38570,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P04/fern-rock-mycelium-low-candidate-v01.png",
+            "width": 202,
+            "height": 190,
+            "sha256": "c567d24ab65385239420c989ed790d47dd4bf0aea5dc725e0213a0be89ba0039",
+            "bytes": 12649,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "bottom-center (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "regionId": "P05",
+      "regionName": "용암 협곡",
+      "approvedReference": {
+        "path": "squad/art-concepts/br-world/c1-p05/steelworks-keyvisual-v01.webp",
+        "gitBlobSha": "c790306bcda12f0c6bc70d1f10e92c66000edb64"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-09/sources/P05-environment-atlas-source-v01.png",
+        "width": 1254,
+        "height": 1254,
+        "sha256": "7ebd5aa5db649d65df967f5ed6a61acae8e91b1d020ec7d8f08995f11f2607d3",
+        "bytes": 998917,
+        "grid": {
+          "columns": 3,
+          "rows": 2,
+          "cellWidth": 418,
+          "cellHeight": 627,
+          "order": "row-major"
+        },
+        "state": "CANDIDATE_NOT_READY",
+        "role": "production-source"
+      },
+      "assets": [
+        {
+          "candidateKey": "P05-ENV-01",
+          "name": "far-volcano-works",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "far-background",
+          "order": 1,
+          "atlasFrameIndex": 0,
+          "sourceAtlasCellPx": {
+            "x": 0,
+            "y": 0,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 420,
+            "height": 350,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/far-volcano-works-hd2-candidate-v01.png",
+            "width": 420,
+            "height": 350,
+            "sha256": "02068b163d929f1bd82720b8394ea67e43e7d24d61fb61b06bee97788503e93a",
+            "bytes": 25470,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/far-volcano-works-low-candidate-v01.png",
+            "width": 210,
+            "height": 175,
+            "sha256": "e7394d90000faa0bebbdf112a9f24713a97b0a53ee0a74b51ae7eb12d209db49",
+            "bytes": 8127,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P05-ENV-02",
+          "name": "mid-steelworks",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "mid-background",
+          "order": 2,
+          "atlasFrameIndex": 1,
+          "sourceAtlasCellPx": {
+            "x": 418,
+            "y": 0,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 420,
+            "height": 390,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/mid-steelworks-hd2-candidate-v01.png",
+            "width": 420,
+            "height": 390,
+            "sha256": "70e0d4408684d7682e58fa4f8a1e4567b14b45c269752ba8f132530d0d52368d",
+            "bytes": 44123,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/mid-steelworks-low-candidate-v01.png",
+            "width": 210,
+            "height": 195,
+            "sha256": "767d782d76d0f4076e95538955da1006542b6421345f6dff2666db275932de51",
+            "bytes": 14234,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P05-ENV-03",
+          "name": "near-basalt-ember-edge",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "foreground-edge",
+          "order": 3,
+          "atlasFrameIndex": 2,
+          "sourceAtlasCellPx": {
+            "x": 836,
+            "y": 0,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 424,
+            "height": 310,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/near-basalt-ember-edge-hd2-candidate-v01.png",
+            "width": 424,
+            "height": 310,
+            "sha256": "df2be3e7f8c6b000ea894b37900fad3f831cca3422216639c172b3e1ac4c3ea8",
+            "bytes": 26960,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/near-basalt-ember-edge-low-candidate-v01.png",
+            "width": 212,
+            "height": 155,
+            "sha256": "b17d95e723d3f48bbcb395bf758450b8826abbf5c3c6f20e43ce0b858cafa520",
+            "bytes": 8908,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P05-ENV-04",
+          "name": "road-charred-asphalt-tile",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "road-tile",
+          "order": 4,
+          "atlasFrameIndex": 3,
+          "sourceAtlasCellPx": {
+            "x": 0,
+            "y": 627,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 410,
+            "height": 366,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/road-charred-asphalt-tile-hd2-candidate-v01.png",
+            "width": 410,
+            "height": 366,
+            "sha256": "7dd3056ddac0fd08f75850bdd297304e7189aae8867bfcbd4bc9c5f126197762",
+            "bytes": 38428,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/road-charred-asphalt-tile-low-candidate-v01.png",
+            "width": 205,
+            "height": 183,
+            "sha256": "ee598f39c5b62ee2b58e3c35ce3e3aeb93e4e84e3bb9261f3539b9999c37791d",
+            "bytes": 12036,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "original atlas road candidate seam unverified; separate repeatable variant below",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed",
+          "additionalRepeatableVariant": {
+            "candidateKey": "P05-ENV-ROAD-REPEAT",
+            "targetSlot": "existing regional road surface",
+            "version": "v01",
+            "sourceMaster": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/sources/P05-road-charred-asphalt-seamless-source-v01.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "e4aa7a6e373c5f6ac69514175f4b8c622171ce9b24dbf1c804c3edbf320f827d",
+              "bytes": 1568837,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "derivedFrom": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/road-charred-asphalt-tile-hd2-candidate-v01.png",
+              "approvedRegionReference": "squad/art-concepts/br-world/c1-p05/steelworks-keyvisual-v01.webp"
+            },
+            "hd2": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/road-charred-asphalt-seamless-hd2-candidate-v01.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "83b43c0592d5552804fc0f60982001571af4913ea36a3706aa3f3c76f370cdf3",
+              "bytes": 1240424,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "low1x": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/road-charred-asphalt-seamless-low-candidate-v01.png",
+              "width": 627,
+              "height": 627,
+              "sha256": "d815e0ef3dd2f48afd2b38179c3133ff9de624bdfa99989acb36bc73fa38fc07",
+              "bytes": 389650,
+              "state": "CANDIDATE_NOT_READY",
+              "derivation": "nearest-neighbor half-size from HD2"
+            },
+            "frameCoordinates": {
+              "x": 0,
+              "y": 0,
+              "width": 1254,
+              "height": 1254,
+              "frameCount": 1
+            },
+            "tentativeAnchor": "top-left (tentative)",
+            "logicalSizeStatus": "unconfirmed",
+            "repeatSeamStatus": "2x2 visual preview reviewed; no obvious boundary; renderer fit remains unverified"
+          }
+        },
+        {
+          "candidateKey": "P05-ENV-05",
+          "name": "broken-pipe-machinery",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "prop",
+          "order": 5,
+          "atlasFrameIndex": 4,
+          "sourceAtlasCellPx": {
+            "x": 418,
+            "y": 627,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 420,
+            "height": 360,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/broken-pipe-machinery-hd2-candidate-v01.png",
+            "width": 420,
+            "height": 360,
+            "sha256": "895836ffc1ab98b9872a631b50bb9b6d43504d20ddd3c48257a31f05ced2d14f",
+            "bytes": 36272,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/broken-pipe-machinery-low-candidate-v01.png",
+            "width": 210,
+            "height": 180,
+            "sha256": "9f2b6da1a2bb41f0032ef7fde10538557a6908ff70f6894e583c8ec3a85e9573",
+            "bytes": 11531,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "bottom-center (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P05-ENV-06",
+          "name": "coal-ore-plant-debris",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "prop",
+          "order": 6,
+          "atlasFrameIndex": 5,
+          "sourceAtlasCellPx": {
+            "x": 836,
+            "y": 627,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 424,
+            "height": 370,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/coal-ore-plant-debris-hd2-candidate-v01.png",
+            "width": 424,
+            "height": 370,
+            "sha256": "98ffe562853b54d587202825ef71130f30267e7fe068a76a4e165fa6c41b1a96",
+            "bytes": 36541,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P05/coal-ore-plant-debris-low-candidate-v01.png",
+            "width": 212,
+            "height": 185,
+            "sha256": "0853743b1270d4c967387a58d8fd7a71036c317cbe7c0381092eaaeee8545793",
+            "bytes": 11615,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "bottom-center (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "regionId": "P06",
+      "regionName": "놀이공원",
+      "approvedReference": {
+        "path": "squad/art-concepts/br-world/c1-p06/midnight-park-keyvisual-v01.webp",
+        "gitBlobSha": "34092b6b647c6e67468a39875c02c715201c0db6"
+      },
+      "sourceAtlas": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-09/sources/P06-environment-atlas-source-v01.png",
+        "width": 1254,
+        "height": 1254,
+        "sha256": "66bd8ce0114983fe76f66058e80d2633b59873d8e39abb5f3a97694bc513af32",
+        "bytes": 1556124,
+        "grid": {
+          "columns": 3,
+          "rows": 2,
+          "cellWidth": 418,
+          "cellHeight": 627,
+          "order": "row-major"
+        },
+        "state": "CANDIDATE_NOT_READY",
+        "role": "production-source"
+      },
+      "assets": [
+        {
+          "candidateKey": "P06-ENV-01",
+          "name": "far-night-park",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "far-background",
+          "order": 1,
+          "atlasFrameIndex": 0,
+          "sourceAtlasCellPx": {
+            "x": 0,
+            "y": 0,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 410,
+            "height": 400,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/far-night-park-hd2-candidate-v01.png",
+            "width": 410,
+            "height": 400,
+            "sha256": "8109d6c7c29dd6d86a9a423ba918de71ca0d4dbc2d761ccdc2c7eb0b6e303afa",
+            "bytes": 39139,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/far-night-park-low-candidate-v01.png",
+            "width": 205,
+            "height": 200,
+            "sha256": "d22c7af8fd0818c7c868dcc6fa99d5b633e0aeb42f4c4a7b9f33a0a75cb61670",
+            "bytes": 12935,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P06-ENV-02",
+          "name": "mid-fairground-silhouette",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "mid-background",
+          "order": 2,
+          "atlasFrameIndex": 1,
+          "sourceAtlasCellPx": {
+            "x": 418,
+            "y": 0,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 422,
+            "height": 400,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/mid-fairground-silhouette-hd2-candidate-v01.png",
+            "width": 422,
+            "height": 400,
+            "sha256": "443ae07bcf2b255fb0decad4f8f709a011aa649e30d8e07e77cf6aae3e93d06a",
+            "bytes": 59412,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/mid-fairground-silhouette-low-candidate-v01.png",
+            "width": 211,
+            "height": 200,
+            "sha256": "a6340f9e92e72046ff1249444e5cefb79c8b606f9640d964f61a8d1ad3522243",
+            "bytes": 18991,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P06-ENV-03",
+          "name": "near-pavement-planter-edge",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "foreground-edge",
+          "order": 3,
+          "atlasFrameIndex": 2,
+          "sourceAtlasCellPx": {
+            "x": 836,
+            "y": 0,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 406,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/near-pavement-planter-edge-hd2-candidate-v01.png",
+            "width": 414,
+            "height": 406,
+            "sha256": "1cd0901fe983b93f973bf07368252d39bf88b87c2e8ab8522f12f26fe8280bf1",
+            "bytes": 42288,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/near-pavement-planter-edge-low-candidate-v01.png",
+            "width": 207,
+            "height": 203,
+            "sha256": "416167b8bafdcfcb4dd1d238d9333e6d4d64ef3146530d7907ed0b5e88effa8e",
+            "bytes": 13339,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P06-ENV-04",
+          "name": "road-parade-cobblestone-tile",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "road-tile",
+          "order": 4,
+          "atlasFrameIndex": 3,
+          "sourceAtlasCellPx": {
+            "x": 0,
+            "y": 627,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 420,
+            "height": 430,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/road-parade-cobblestone-tile-hd2-candidate-v01.png",
+            "width": 420,
+            "height": 430,
+            "sha256": "6c237a31279b96cf2a9f72ff777c71ab6951d5158843205a04351a716c37bf1c",
+            "bytes": 80222,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/road-parade-cobblestone-tile-low-candidate-v01.png",
+            "width": 210,
+            "height": 215,
+            "sha256": "5eb07205546a1931f70d99cf6a455fbeee869bffdabb9c46ecbdce0f27088f34",
+            "bytes": 24793,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "top-left (tentative)",
+          "repeatSeamStatus": "original atlas road candidate seam unverified; separate repeatable variant below",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed",
+          "additionalRepeatableVariant": {
+            "candidateKey": "P06-ENV-ROAD-REPEAT",
+            "targetSlot": "existing regional road surface",
+            "version": "v02",
+            "sourceMaster": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/sources/P06-road-parade-paving-seamless-source-v02.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "55a9cfe47485b8fce94d2f7445ee473d99c07665a6b175e73dde59fb6c8e77d6",
+              "bytes": 2769814,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "derivedFrom": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/road-parade-cobblestone-tile-hd2-candidate-v01.png",
+              "approvedRegionReference": "squad/art-concepts/br-world/c1-p06/midnight-park-keyvisual-v01.webp"
+            },
+            "hd2": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/road-parade-paving-seamless-hd2-candidate-v02.png",
+              "width": 1254,
+              "height": 1254,
+              "sha256": "6c4a4a7725ee2bfc1eca5ada48f3d4859e7676aad0ec72a841152439abdf5d48",
+              "bytes": 2416916,
+              "state": "CANDIDATE_NOT_READY"
+            },
+            "low1x": {
+              "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/road-parade-paving-seamless-low-candidate-v02.png",
+              "width": 627,
+              "height": 627,
+              "sha256": "63ff9c9eb3f037fafd351235af7043250863ce18b32805682edfbe2b0d49af95",
+              "bytes": 765386,
+              "state": "CANDIDATE_NOT_READY",
+              "derivation": "nearest-neighbor half-size from HD2"
+            },
+            "frameCoordinates": {
+              "x": 0,
+              "y": 0,
+              "width": 1254,
+              "height": 1254,
+              "frameCount": 1
+            },
+            "tentativeAnchor": "top-left (tentative)",
+            "logicalSizeStatus": "unconfirmed",
+            "repeatSeamStatus": "2x2 visual preview reviewed; no obvious boundary; renderer fit remains unverified"
+          }
+        },
+        {
+          "candidateKey": "P06-ENV-05",
+          "name": "ticket-booth-fence",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "prop",
+          "order": 5,
+          "atlasFrameIndex": 4,
+          "sourceAtlasCellPx": {
+            "x": 418,
+            "y": 627,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 424,
+            "height": 464,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/ticket-booth-fence-hd2-candidate-v01.png",
+            "width": 424,
+            "height": 464,
+            "sha256": "b6792a9330123ca5bb4de5a28d59437f9ea9a4354fcd6eb5dad5dbb436a5f0e7",
+            "bytes": 63710,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/ticket-booth-fence-low-candidate-v01.png",
+            "width": 212,
+            "height": 232,
+            "sha256": "1083b85d358276739324c86c1c52bf02816a2d8580956cf835e9c5b428d4e91a",
+            "bytes": 20282,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "bottom-center (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        },
+        {
+          "candidateKey": "P06-ENV-06",
+          "name": "balloon-streamer-plush",
+          "existingAssetId": null,
+          "catalogId": null,
+          "class": "prop",
+          "order": 6,
+          "atlasFrameIndex": 5,
+          "sourceAtlasCellPx": {
+            "x": 836,
+            "y": 627,
+            "width": 418,
+            "height": 627
+          },
+          "outputFrame": {
+            "x": 0,
+            "y": 0,
+            "width": 410,
+            "height": 464,
+            "frameCount": 1
+          },
+          "hd2": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/balloon-streamer-plush-hd2-candidate-v01.png",
+            "width": 410,
+            "height": 464,
+            "sha256": "d3b8bb394bb4cec7ccc796e5e55ceef783f2b7ba2936e07bc419759a62783b6c",
+            "bytes": 39362,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "low1x": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-09/P06/balloon-streamer-plush-low-candidate-v01.png",
+            "width": 205,
+            "height": 232,
+            "sha256": "4318a07f8cfa32938ba609073f07e8bdf3d9067263b1d48012dda44b1b29f6ec",
+            "bytes": 12511,
+            "state": "CANDIDATE_NOT_READY"
+          },
+          "tentativeAnchor": "bottom-center (tentative)",
+          "repeatSeamStatus": "not-applicable",
+          "bindingStatus": "not-bound",
+          "logicalSizeStatus": "unconfirmed"
+        }
+      ]
+    }
+  ],
+  "reused": [
+    {
+      "regionId": "P01",
+      "regionName": "모래 고개",
+      "path": "squad/art-concepts/remaster/v13/regions/sand-pass/v04/",
+      "status": "existing V04 candidate layer set reused; not regenerated"
+    }
+  ],
+  "comparisonBoards": [
+    {
+      "path": "squad/art-concepts/remaster/batches/BT-ART-09/comparison-2x.png",
+      "width": 468,
+      "height": 470,
+      "sha256": "2f1e5bc8a8781a43e99df1c64a68a46897ff108eb78d218a19c8ad67a053d4f4",
+      "bytes": 242035,
+      "state": "CANDIDATE_NOT_READY"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/BT-ART-09/comparison-1x.png",
+      "width": 468,
+      "height": 470,
+      "sha256": "d6af7ca00f6f8d35592c24e3dfcec1420d93143332a8062dd776f8e0160b94d8",
+      "bytes": 245509,
+      "state": "CANDIDATE_NOT_READY"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/BT-ART-09/road-repeat-preview-2x2-v01.png",
+      "width": 820,
+      "height": 1230,
+      "sha256": "da14897622d7b50c08e2001329bb85d68a90aff0f428588afde47bc848256475",
+      "bytes": 525180,
+      "state": "CANDIDATE_NOT_READY"
+    }
+  ],
+  "excluded": [
+    "No midboss or Parade V04 redesign; no leap enemy; no runtime IDs, attacks, ranges or status logic introduced."
+  ]
+}
