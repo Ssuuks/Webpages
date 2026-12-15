@@ -651,28 +651,30 @@ export function crowdArrange(n, g) {
     const size = Math.floor(count / m) + (r < count % m ? 1 : 0);
     sizes.push(size); rows.push(rowOrder(ts.slice(i,i+size),r)); i += size;
   }
-  const widest = Math.max(1,...rows.map(row=>row.reduce((a,t)=>a+TIER[t].w,0)));
-  // Keep heads readable while letting bodies overlap; do not enlarge the hit envelope.
-  const scale = clamp(Math.min(1, g.W / (widest * .78), g.S / (Math.max(1,m-1) * TIER[0].h * .50)), .48, 1);
+  // User-approved: preserve original sprite size even when the crowd is full.
+  // Density comes from overlapping bodies, never shrinking individual soldiers.
+  const scale = 1;
   const ck = c.join(',');
   return { crowd:true, comp:ck, count, cap, scale, rows, sizes, key:'crowd:'+ck+'|'+sizes.join('.'), cost:0 };
 }
 function crowdPositions(arr,g,out) {
-  const m=arr.rows.length, xs=FORM_XS, scale=arr.scale;
+  const m=arr.rows.length;
   let n=0;
   for(let r=0;r<m;r++){
-    const row=arr.rows[r];
+    const row=arr.rows[r], k=row.length;
     const y=m>1 ? g.S*r/(m-1)-g.D*g.vf : 0;
     const z=m<=1?0:r===0?g.D:r===m-1?-g.D:y<=0?-y/g.vf:-y/g.vb;
     const pr=g.D>0?1/(1/g.ppm+(z/-g.D)*(1/g.pb-1/g.ppm)):g.ppm;
-    rowXs(row,2*g.R*pr/scale,xs);
-    for(let j=0;j<row.length;j++){
+    // Evenly spaced anchors, rather than subtracting sprite widths until gaps
+    // can become negative. Outer sprites meet the envelope where they fit;
+    // alternating interior offsets uncover heads between successive rows.
+    const left=-Math.max(0,g.R-TIER[row[0]].halfL/pr);
+    const right=Math.max(0,g.R-TIER[row[k-1]].halfR/pr);
+    const step=k>1?(right-left)/(k-1):0;
+    for(let j=0;j<k;j++){
       const p=out[n]||(out[n]={t:0,x:0,z:0,r:0,j:0,scale:1});
-      p.t=row[j];p.x=xs[j]*scale/pr;p.z=z;p.r=r;p.j=j;p.scale=scale;
-      if(j>0&&j<row.length-1){
-        const gap=Math.max(0,Math.min(xs[j]-xs[j-1],xs[j+1]-xs[j]));
-        p.x+=(r%2?1:-1)*Math.min(.07,gap*scale/pr*.12);
-      }
+      const stagger=k>2?(r%2?1:-1)*step*.30*Math.sin(Math.PI*j/(k-1)):0;
+      p.t=row[j];p.x=k>1?left+step*j+stagger:0;p.z=z;p.r=r;p.j=j;p.scale=1;
       n++;
     }
   }

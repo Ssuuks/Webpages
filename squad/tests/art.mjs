@@ -1404,12 +1404,30 @@ test('BT-S06-A crowd: fill first, then promote without losing visible soldiers',
       if([13,50,100,205,500,2000,9999].includes(n)){
         const p=formPositions(a,g,[]);
         assert.equal(p.length,a.count);
-        for(const u of p){assert.ok(Math.abs(u.x)<=R+1e-8);assert.ok(Math.abs(u.z)<=g.D+1e-8);assert.ok(u.scale>=.48 && u.scale<=1);}
+        for(const u of p){assert.ok(Math.abs(u.x)<=R+1e-8);assert.ok(Math.abs(u.z)<=g.D+1e-8);assert.equal(u.scale,1);}
       }
     }
     const a=crowdArrange(205,g),b=crowdArrange(9999,g);
     assert.ok(a.count>=30);assert.equal(a.count,b.count);
     assert.ok(b.comp.split(',').map(Number)[3]>0);
     const zoom=crowdArrange(205,formGeom(R,12,5,6,13));assert.equal(zoom.comp,a.comp);assert.equal(zoom.count,a.count);
+  }
+});
+
+
+test('BT-S06-A crowd: full-size sprites, ordered staggered anchors even at high overlap', async () => {
+  const {crowdArrange,formPositions}=await import('../assets/render.js');
+  for(const R of [1.1,1.4,2.4]) for(const ppm of [12,14.4,17.55,20]) {
+    const g=formGeom(R,ppm,ppm*.45,ppm*.50,ppm*1.08);
+    for(const n of [13,25,50,100,205,500,2000,9999]){
+      const a=crowdArrange(n,g),p=formPositions(a,g,[]);
+      assert.equal(a.scale,1);
+      assert.equal(p.length,a.count);
+      for(let i=0;i<p.length;i++){
+        const u=p[i];assert.equal(u.scale,1);assert.ok(Number.isFinite(u.x)&&Number.isFinite(u.z));
+        assert.ok(Math.abs(u.x)<=R+1e-8 && Math.abs(u.z)<=g.D+1e-8);
+        if(i>0&&u.r===p[i-1].r) assert.ok(u.x>=p[i-1].x-1e-8);
+      }
+    }
   }
 });
