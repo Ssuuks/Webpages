@@ -8,8 +8,44 @@ import { dueScenes, linesOf, sceneById, tapeNoisy, graveChOf, gravesOf, gravesLi
 import { maxCycle } from './store.js';
 import { SCENE_ART } from './settlementart.js';
 import { worldOf } from './c1.js';
+import { mountVN } from './vn-player.js';
+import { JOIN_ART } from './join-art.js';
 
 const $ = (id) => document.getElementById(id);
+
+// Adopted full-body portraits and existing product illustrations only.
+// Occurrence, text, rewards and return routes remain with chronicle/N01/A01.
+const VN_PILOTS = {
+  prologue: { background: 'camp', portraits: ['mungchi'], endLabel: '탭해서 출격' },
+  join_mungchi: { portraits: ['mungchi'] },
+};
+const VN_ART = {
+  ...Object.fromEntries(Object.values(SCENE_ART).map(key => [key, `./assets/town/story-${key}.webp`])),
+  mungchi: JOIN_ART.mungchi.still,
+};
+
+// Ordinary C1 story beats share the VN screen; tapes, rewards and C2 retain
+// their dedicated legacy views. The chapter selection is presentation only.
+function defaultVisual(sc, lines, i) {
+  const line = lines[i], who = line.who, background = sc.id==='camp-excerpt'?'campfire':SCENE_ART[sc.id];
+  const pilot = VN_PILOTS[sc.id];
+  if (pilot) {
+    const portrait = pilot.portraits.includes(who);
+    return { background:who === 'cmd' || who === 'sfx' ? undefined : pilot.background,
+      actors:portrait ? [{who,slot:'center',art:who}] : [] };
+  }
+  if (sc.id === 'ending1' && i === 0 && background) return {cg:background};
+  if (!Object.hasOwn(JOIN_ART, who)) return {background,actors:[]};
+  const before = lines[i-1]?.who, after = lines[i+1]?.who;
+  const other = [before, after].find(id=>id!==who && Object.hasOwn(JOIN_ART,id));
+  // Consecutive dialogue from the actual filtered scene is the only implicit pair.
+  const actors = !other ? [{who,slot:'center',art:'clean:'+who}]
+    : [who,other].sort().map((id,k)=>({who:id,slot:k?'right':'left',art:'clean:'+id}));
+  return {background,actors};
+}
+const usesVN = sc => !!sc && (sc.excerpt || sc.catalogVisual || Object.hasOwn(VN_PILOTS, sc.id)
+  || (!sc.kind && (sc.when?.cycle === 1 || sc.when?.join || sc.when?.guard || sc.when?.firstDefenseSafe)));
+const hasVNShell = () => typeof HTMLElement !== 'undefined' && $('storyVN') instanceof HTMLElement;
 
 export function createStoryView(ctx) {
   /* ctx: { data, scene, faceEl(id, scale), petFaceEl(id, scale), sfx, open(modeName, screenId), pop() 마을 주민 수 }
@@ -27,6 +63,46 @@ export function createStoryView(ctx) {
   let firstRecall = false;
   let typing = 0;          // 글자가 나오는 타이머
   let full = '';           // 지금 줄의 온전한 글
+  let vn = null;
+  function closePilot() {
+    if (!vn) return;
+    vn.destroy(); vn = null;
+    $('storyVN').hidden = true;
+    root().classList.remove('story-vn-active');
+  }
+  function syncPilot() {
+    const shell = $('storyVN');
+    if (!hasVNShell() || !usesVN(cur?.sc)) { closePilot(); return; }
+    if (vn) { vn.render(); return; }
+    shell.hidden = false;
+    root().classList.add('story-vn-active');
+    vn = mountVN(shell, {
+      resolve: key => Object.hasOwn(VN_ART, key) ? VN_ART[key] : key.startsWith('clean:') ? JOIN_ART[key.slice(6)]?.still : null,
+      name: id => WHO[id]?.name ?? '',
+      lowMotion: () => !!D().set.low,
+      ...(cur.choice ? {onExit:()=>{if(!pumping)close();},exitLabel:'나중에'} : {}),
+      read: () => {
+        if (!cur) return null;
+        const { sc, lines, i, replay, sessionId } = cur;
+        const line = lines[i], pilot = VN_PILOTS[sc.id], back = sc.recall && i === lines.length - 1;
+        return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay, skippable:!cur.choice,
+          title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
+          actionLabel: i === lines.length - 1 && !replay ? pilot?.endLabel : undefined,
+          frame: { who:line.who, text:line.text, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:line.visual ?? defaultVisual(sc, lines, i) } };
+      },
+      send: cmd => {
+        if(cur?.choice){
+          if(cmd.type==='choose-scene')return chooseExcerpt(cur,cmd.option);
+          if(cur.choice.done && ['advance-scene','complete-scene'].includes(cmd.type)){close();return {ok:true};}
+          return {ok:false};
+        }
+        if (cmd.type === 'skip-scene') skip();
+        else if (cmd.type === 'advance-scene' || cmd.type === 'complete-scene') return advance() ?? {ok:true};
+        else return {ok:false};
+        return {ok:true};
+      },
+    });
+  }
   let shown = false;       // 지금 줄이 다 나왔나
 
   const isOpen = () => pumping || !root().hidden;
@@ -88,12 +164,14 @@ export function createStoryView(ctx) {
     $('storyWho').textContent = w.name || '';
     $('storyWho').style.color = w.color || '';
     const noisy = cur.noise && ln.who !== 'sfx';
-    setText(noisy ? scramble(ln.text) : ln.text, noisy);
+    setText(noisy ? scramble(ln.text) : ln.text, noisy || (usesVN(sc) && hasVNShell()));
     const dots = $('storyDots');
     dots.textContent = lines.length <= 14 ? lines.map((_, k) => (k === i ? '●' : '○')).join('') : `${i + 1} / ${lines.length}`;
     $('storyNext').textContent = i >= lines.length - 1 ? (back && !cur.replay ? '탭해서 마을로' : '탭해서 닫아요') : '탭해서 넘겨요 ▶';
+    syncPilot();
   }
   function renderBand() {
+    closePilot();
     const b = bandOf(cur.sc);
     $('storyBox').className = 'story-box st-band';
     $('storyLine').hidden = true;
@@ -119,13 +197,15 @@ export function createStoryView(ctx) {
   /* 장면을 시작한다 — 보는 순간 '본 것'으로 적는다(건너뛰어도, 닫아도 다시 안 나온다. 지난 이야기에서 다시 본다) */
   function startScene(sc, replay, sessionId = null, at = 0) {
     const d = D();
-    let lines = sc.kind === 'band' ? [] : linesOf(sc, d);
+    const a = !replay && sessionId ? ctx.scene.active() : null;
+    const frozenFrames = a?.sessionId === sessionId && Array.isArray(a?.frames) ? a.frames : null;
+    let lines = frozenFrames ?? (sc.kind === 'band' ? [] : linesOf(sc, d));
     const ch = graveChOf(sc);
-    if (ch && sc.kind !== 'band') {
+    if (!frozenFrames && ch && sc.kind !== 'band') {
       const names = gravesOf(sc.when.cycle, ch);
       if (names.length) lines = lines.concat([{ who: 'sys', text: `명부에 적혔어요 — ${names.map((g) => g.name || g.note).join(' · ')}`, grave: true }]);
     }
-    cur = { sc, lines, i: Math.min(at, Math.max(0, lines.length - 1)), replay, sessionId, read: false, noise: sc.kind === 'tape' && tapeNoisy(d, sc.tape) };
+    cur = { sc, lines, i: Math.min(at, Math.max(0, lines.length - 1)), replay, sessionId, choice:sc.choice??null, read: false, noise: sc.kind === 'tape' && tapeNoisy(d, sc.tape) };
     if (!replay && sc.id === 'prologue' && sc.recall) firstRecall = true;
     const art = $('storyIllustration');
     const scene = Object.hasOwn(SCENE_ART, sc.id) ? SCENE_ART[sc.id] : '';
@@ -133,7 +213,7 @@ export function createStoryView(ctx) {
     root().classList.toggle('story-tape', sc.kind === 'tape');
     root().classList.remove('story-recall');
     art.hidden = true;
-    if (scene) {
+    if (scene && !(usesVN(sc) && hasVNShell())) {
       art.onload = () => { if (root().dataset.scene === scene) art.hidden = false; };
       art.onerror = () => { if (root().dataset.scene === scene) art.hidden = true; };
       art.src = `./assets/town/story-${scene}.webp`;
@@ -146,6 +226,7 @@ export function createStoryView(ctx) {
   // 저장 실패는 닫기/완료가 아니다. 이미 열린 장면은 현재 줄을 유지하고,
   // enqueue/start 실패에는 같은 이야기 상자에서 다시 시도할 수 있게 한다.
   function showRetry(fn, keepScene = false) {
+    closePilot();
     retry = fn;
     stopTyping();
     if (!keepScene) {
@@ -178,6 +259,7 @@ export function createStoryView(ctx) {
   }
   let viewGeneration=0;
   function resetView() {
+    closePilot();
     viewGeneration++;
     pumping=false;
     stopTyping();
@@ -205,6 +287,7 @@ export function createStoryView(ctx) {
       close(); return;
     }
     const generation=viewGeneration;
+    closePilot();
     pumping = true;
     stopTyping();
     root().hidden = true;
@@ -233,7 +316,7 @@ export function createStoryView(ctx) {
         const st = await ctx.scene.start(id);
         if(generation!==viewGeneration)return;
         if (!st.ok) { showRetry(() => nextScene()); return; }
-        const sc = sceneById(id);
+        const sc = sceneById(id) ?? ctx.scene.definition?.(id);
         if (!sc) { missing = { id, sessionId: st.sessionId }; continue; }
         startScene(sc, false, st.sessionId);
         return;
@@ -244,6 +327,9 @@ export function createStoryView(ctx) {
     close();
   }
   function close() {
+    const ephemeral = !!cur?.sc.excerpt;
+    const finishedChoice = cur?.choice?.done ? cur.choice : null;
+    closePilot();
     stopTyping();
     root().hidden = true;
     cur = null;
@@ -253,21 +339,41 @@ export function createStoryView(ctx) {
     const arrived = firstRecall;
     after = null;
     firstRecall = false;
+    if (ephemeral) { finishedChoice?.onClosed?.(finishedChoice.done);fn?.();return; }
     if (!ctx.scene.continue?.(fn) && fn) fn();
     if (arrived) ctx.onFirstRecall?.();
   }
   function advance() {
     if (retry) { retryScene(); return; }
-    if (!cur) return;
+    if (!cur || pumping) return;
+    if (cur.choice) { if(cur.choice.done)close();return; }
     if (!shown && cur.sc.kind !== 'band') { stopTyping(); $('storyText').textContent = cur.noise && cur.lines[cur.i].who !== 'sfx' ? scramble(full) : full; shown = true; $('storyNext').hidden = false; return; }
     ctx.sfx.click();
     if (cur.sc.kind === 'band' || cur.i >= cur.lines.length - 1) { nextScene(true); return; }
-    cur.i++;
+    if (cur.replay || !ctx.scene.advance) { cur.i++; renderLine(); return; }
+    return advanceCommitted(cur, cur.i);
+  }
+  async function advanceCommitted(view, cursor) {
+    if (pumping || cur !== view || view.i !== cursor) return {ok:false};
+    const generation = viewGeneration;
+    pumping = true;
+    let r;
+    try { r = await ctx.scene.advance(view.sc.id, view.sessionId, cursor); }
+    catch { r = {ok:false}; }
+    finally { if (generation === viewGeneration) pumping = false; }
+    if (generation !== viewGeneration || cur !== view) return {ok:false};
+    if (!r.ok) {
+      if (!staleCompletion(r)) showRetry(() => advanceCommitted(view, cursor), true);
+      return r;
+    }
+    view.i = r.value.cursor;
     renderLine();
+    return r;
   }
   /* 건너뛰기: 이 장면을 닫고 다음 장면으로(보상 띠는 건너뛰지 않는다 — 한 장이라 짧다) */
   function skip() {
-    if (retry || !cur) return;
+    if (retry || !cur || pumping) return;
+    if (cur.choice) {close();return;}
     ctx.sfx.click();
     nextScene(false);
   }
@@ -283,13 +389,43 @@ export function createStoryView(ctx) {
     nextScene();
     return true;
   }
+  /* N02 already validated access. A replay here has no scene/save/points command. */
+  function playExcerpt(title, lines) {
+    if (isOpen() || !Array.isArray(lines) || !lines.length || lines.some(x => typeof x?.who !== 'string' || typeof x?.text !== 'string')) return false;
+    queue = [];
+    after = null;
+    startScene({ id: 'bond-excerpt', title, excerpt: true, lines }, true);
+    return true;
+  }
+  function playChoice(title, line, options, answer, onClosed) {
+    if (isOpen() || !options.length || typeof answer !== 'function') return false;
+    queue=[];
+    after=null;
+    startScene({id:'camp-excerpt',title,excerpt:true,lines:[line],choice:{options,answer,onClosed,done:null}},false);
+    return true;
+  }
+  async function chooseExcerpt(view,id) {
+    if(pumping || view.choice.done || !view.choice.options.some(o=>o.id===id))return {ok:false};
+    const generation=viewGeneration;
+    pumping=true;
+    let result;
+    try{ result=await view.choice.answer(id); }
+    catch{result={ok:false};}
+    finally{if(generation===viewGeneration)pumping=false;}
+    if(cur!==view||generation!==viewGeneration||!result?.ok)return {ok:false};
+    view.choice.done=result;
+    view.lines=[{who:view.lines[0].who,text:result.text}];
+    view.i=0;
+    renderLine();
+    return {ok:true};
+  }
   /* where에 걸린 장면이 있으면(새로 걸린 것 · N01 큐에 남은 실행 가능 장면) 보여 주고 done을 부른다.
      없으면 false(done은 부르지 않는다 — 부르는 쪽이 이어서 한다). 큐에 넣기는 N01 enqueue 한 번으로 확정한다 */
   function playWhere(where, done) {
     if (isOpen()) return false;
     // 새로고침 · 재접속으로 확정된 진행 중 장면이 남아 있으면 그 장면부터 다시 연다(N01은 진행 중 장면이 있으면 다음 장면을 주지 않는다)
     if (resume(done)) return true;
-    const fresh = dueScenes(D(), where).length > 0;
+    const fresh = dueScenes(D(), where).length > 0 || ctx.scene.upcoming?.(where) === true;
     if (!fresh && !ctx.scene.next()) return false;
     queue = []; queue.replay = false;
     after = done || null;
@@ -300,7 +436,7 @@ export function createStoryView(ctx) {
   function resume(done) {
     const a = ctx.scene.active();
     if (!a || a.replay || isOpen()) return false;
-    const sc = sceneById(a.occurrenceId);
+    const sc = sceneById(a.occurrenceId) ?? ctx.scene.definition?.(a.occurrenceId);
     if (!sc) return false;
     queue = []; queue.replay = false;
     after = done || null;
@@ -308,11 +444,11 @@ export function createStoryView(ctx) {
     return true;
   }
 
-  root().addEventListener('click', (e) => { if (e.target.closest('#storySkip')) skip(); else advance(); });
+  root().addEventListener('click', (e) => { if (vn) return; if (e.target.closest('#storySkip')) skip(); else advance(); });
   document.addEventListener('keydown', (e) => {
     if (!isOpen()) return;
-    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); advance(); }
-    else if (e.key === 'Escape') { e.preventDefault(); skip(); }
+    if (e.key === ' ' || e.key === 'Enter') { if (vn && e.target.closest?.('#storyVN button')) return; e.preventDefault(); if(vn)vn.advance();else advance(); }
+    else if (e.key === 'Escape') { e.preventDefault(); if(!vn?.escape())skip(); }
   });
 
   /* ---------- 지난 이야기 ---------- */
@@ -328,13 +464,21 @@ export function createStoryView(ctx) {
       if (sc.grp !== last) { last = sc.grp; const h = document.createElement('h3'); h.textContent = sc.grp; box.appendChild(h); }
       const b = document.createElement('button');
       b.className = 'btn past-row';
+      b.type = 'button'; b.dataset.unread = String(!isSeen(d, sc.id));
       const noisy = sc.kind === 'tape' && tapeNoisy(d, sc.tape);
       b.textContent = `${sc.title}${noisy ? ' — 잡음뿐이에요' : ''}${isSeen(d, sc.id) ? '' : ' · 새 이야기'}`;
       b.addEventListener('click', () => { ctx.sfx.click(); play([sc], () => {}, { replay: true }); });
       box.appendChild(b);
     }
+    const catalogPast=ctx.scene.catalogPast?.() ?? [];
+    for(const entry of catalogPast){
+      const sc=ctx.scene.definition?.(entry.id);
+      if(!sc?.lines?.length)continue;
+      const b=document.createElement('button'); b.type='button'; b.className='btn past-row'; b.textContent=sc.title;
+      b.addEventListener('click',()=>playExcerpt(sc.title,sc.lines)); box.appendChild(b);
+    }
     $('pastMeta').textContent = hidden ? `아직 모르는 이야기가 ${hidden}개 남았어요` : '지금까지의 이야기를 모두 봤어요';
-    if (!list.some((x) => x.open)) box.textContent = '아직 들려줄 이야기가 없어요.';
+    if (!catalogPast.length && !list.some((x) => x.open)) box.textContent = '아직 들려줄 이야기가 없어요.';
   }
   function openPast() { ctx.sfx.click(); renderPast(); ctx.open('past', 'scrPast'); }
 
@@ -402,10 +546,10 @@ export function createStoryView(ctx) {
   $('rollTab2').addEventListener('click', () => { ctx.sfx.click(); rollCycle = 2; renderRoll(); });
 
   return {
-    isOpen, skip, openPast, openRoll, play, resume, playWhere, resetView,
+    isOpen, skip, openPast, openRoll, play, playExcerpt, playChoice, resume, playWhere, resetView,
     playFirst: (done) => playWhere({ kind: 'first' }, done),
     playCard: (cycle, L, done) => playWhere({ kind: 'card', cycle, L }, done),
-    playAfter: (done) => playWhere({ kind: 'after' }, done),
+    playAfter: (done, safeVillage = false) => playWhere({ kind: 'after', ...(safeVillage ? { safeVillage: true } : {}) }, done),
     playEnding: (cycle, done) => playWhere({ kind: 'ending', cycle }, done),
     cardLine,
     hasDue: (where) => dueScenes(D(), where).length > 0,

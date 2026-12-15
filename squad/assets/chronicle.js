@@ -6,6 +6,8 @@ import { SCENES, TAPES, GRAVES, ROLL, LAST_LINE, CARD_LINES, BAND_ITEMS, UNLOCK_
 import { prog, chapterEnds, endedCycles, sceneReached, totalStars, cycLevels } from './store.js';
 import { MATES, BIOMES, bossNameOf, biomeOf, BOSS_PAT, MATE_IDS } from './roster.js';
 import { levelTag } from './core.js';
+import { firstRaidSafeReturn } from './guard.js';
+import { isAway } from './mates.js';
 import { worldOf, worldEnd, isWorldEnd, isWorldStart, C1_LEVELS } from './c1.js';
 
 const BY_ID = new Map(SCENES.map((s) => [s.id, s]));
@@ -22,28 +24,34 @@ export function markSeen(d, id) {
 /* ---------- 지금 나올 장면 ----------
    where: { kind: 'first' } 처음 실행 · { kind: 'card', cycle, L } 그 레벨 카드 앞 · { kind: 'after' } 결과 화면 뒤(합류 · 깬 직후 · 장 끝) · { kind: 'ending', cycle } 엔딩 앞.
    돌려주는 것: 장면 목록(SCENES의 차례) */
+export const chiefSceneDue = (d, where) => where?.safeVillage === true && isSeen(d, 'raid_form') && firstRaidSafeReturn(d);
 export function dueScenes(d, where) {
   const out = [];
   for (const sc of SCENES) {
     if (isSeen(d, sc.id)) continue;
     const w = sc.when;
     let hit = false;
-    if (where.kind === 'first') hit = w.unlock === 'first';
-    else if (where.kind === 'card') hit = !!w.L && !w.clear && w.cycle === where.cycle && w.L === where.L;
+    if (where.kind === 'first') hit = w.unlock === 'first' && firstSortie(d);
+    else if (where.kind === 'card') hit = !!w.L && !w.clear && w.cycle === where.cycle && w.L === where.L
+      && (!w.beforeJoin || !d.mates?.[w.beforeJoin])
+      && (!(w.beforeClear || w.beforeJoin) || !sceneReached(d, w));
     else if (where.kind === 'ending') hit = !!w.ending && w.cycle === where.cycle;
-    else if (where.kind === 'after') hit = (!!w.join || !!w.clear || !!w.guard) && sceneReached(d, w);
+    else if (where.kind === 'after') hit = w.firstDefenseSafe
+      ? chiefSceneDue(d, where)
+      : (!!w.join || !!w.clear || !!w.guard) && sceneReached(d, w);
     if (hit) out.push(sc);
   }
   return out;
 }
 
 /* ---------- 첫 출격(PLAN.md 3.6a · STORY.md 2절) ----------
-   새 진행은 메뉴나 대화 없이 L1로 바로 들어간다. '새 진행' = 한 번도 출격하지 않았고(plays 0) 깬 레벨 · 별 · 지난 회차 · 본 프롤로그가 없다.
+   새 진행 = 한 번도 출격하지 않았고(plays 0) 깬 레벨 · 별 · 지난 회차가 없다. 출격 전 프롤로그를 봐도 출격 자격은 유지된다.
    한 번이라도 출격했으면(진 판 · 판 중 저장 포함) 아니다 — 판 중 이어 하기와 마을이 먼저. main.start가 부른다 */
 export function firstSortie(d) {
   if (!d || (d.plays | 0) > 0 || (d.maxL | 0) > 1 || totalStars(d) > 0 || endedCycles(d) > 0) return false;
   if (d.cyc && Object.keys(d.cyc).some((c) => +c > 1)) return false;
-  return !isSeen(d, 'prologue');
+  // Showing or skipping the opening does not spend the first sortie.
+  return true;
 }
 /* 첫 출격을 시작할 때: 옛 저장에게만 하던 한 번 안내(마을과 이야기가 생겼다 · 끝이 생겼다 — main.showStoryNote · showEndgameNote)는 새 진행에 맞지 않으니 본 것으로 */
 export function beginFirstSortie(d) {
@@ -53,7 +61,7 @@ export function beginFirstSortie(d) {
 /* 첫 승리 뒤: 프롤로그(회상)가 나올 차례 — 결과 화면을 나가면 그 장면을 보고 다음 판으로(BT-C: 마을은 P01 정착 뒤 — main.afterStory) */
 export function recallDue(d) {
   const sc = BY_ID.get('prologue');
-  return !!sc && !isSeen(d, sc.id) && sceneReached(d, sc.when);
+  return !!sc?.recall && !isSeen(d, sc.id) && sceneReached(d, sc.when);
 }
 /* BT-C: P01 L15(대왕 우락이)를 처음 깬 뒤 — 새벽(dawn1_1) · 정착을 보고 최초 마을로 간다(main.afterStory) */
 export function settleDue(d) {
@@ -64,9 +72,13 @@ export function settleDue(d) {
 /* 장면의 줄(녹음 조각이 들어간다) */
 export function linesOf(sc, d = null) {
   const out = [];
+  const present=id=>!!d?.mates?.[id]&&!isAway(d,id);
   for (const ln of sc.lines || []) {
+    if (d && (ln.onsite?.some(id=>!present(id)) || (ln.without && present(ln.without)))) continue;
+    if (!d && ln.without) continue;
     if (ln.tape) {
       const t = TAPES[ln.tape];
+      if (!t) continue;
       out.push({ who: 'sfx', text: `— ${t.title} —`, head: true });
       for (const x of t.lines) out.push(x);
     } else if (ln.fire && d) {
@@ -80,7 +92,7 @@ export function linesOf(sc, d = null) {
 export const tapeNoisy = (d, n) => !!(TAPES[n] && TAPES[n].noise) && chapterEnds(d) < 3;
 
 /* ---------- 2회차 엔딩 · 진보스 · 경기장(9-E1) ---------- */
-export function nightBoss(cycle, L) { return cycle === 2 && L === 60; }
+export function nightBoss(cycle, L) { return !!NIGHT_BOSS.name && cycle === 2 && L === 60; }
 export function bossBand(cycle, L, tag = '') {
   if (nightBoss(cycle, L)) return { name: NIGHT_BOSS.name, kind: NIGHT_BOSS.kind, title: NIGHT_BOSS.title, line: NIGHT_BOSS.line };
   const boss = biomeOf(L).boss;
@@ -137,6 +149,7 @@ export function gravesListed(d, cycle) {
 export const gravesTotal = (cycle) => { let n = 0; for (let ch = 1; ch <= 6; ch++) n += gravesOf(cycle, ch).filter((g) => g.name).length; return n; };
 /* 마흔두 번째 줄 — 2회차 4장 끝에 보이고(찾지 못한 사람), 2회차 엔딩에 줄이 그어진다 */
 export function lastLine(d) {
+  if (!LAST_LINE.note) return null;
   if (endedCycles(d) >= 2) return { state: 'done', text: LAST_LINE.done };
   return chapterEnds(d) >= 4 ? { state: 'open', text: LAST_LINE.note } : null;
 }

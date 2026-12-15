@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>숫자부대 돌격 · VN 미리보기</title>
+<link rel="stylesheet" href="../../assets/vn-player.css">
+<style>
+:root {color-scheme:dark;font-family:system-ui,sans-serif;background:#0f191d;color:#f7f3e8}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0}
+main {max-width:32rem;min-height:100dvh;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.page {padding:.7rem 1rem;background:#203437}
+.page h1 {margin:0;font-size:1.05rem}
+.page p {margin:.25rem 0 0;font-size:.8rem;color:#c0d4ce}
+#menu {padding:1rem}
+#menu button {display:block;margin:.55rem 0;min-height:44px;border:1px solid #68908c;border-radius:.45rem;background:#263e42;padding:.45rem .8rem;color:inherit;font:inherit}
+#player:not([hidden]) {flex:1}
+@media (orientation:landscape) and (max-height:560px){main{max-width:60rem}}
+</style>
+<main>
+  <header class="page"><h1>숫자부대 돌격 · VN 미리보기</h1><p>개발용 예문입니다. 정식 대사나 보상은 포함하지 않아요.</p></header>
+  <p id="preview-unavailable" role="status">개발용 미리보기는 로컬 실행에서만 열려요.</p>
+  <section id="menu" aria-label="장면 선택" hidden>
+    <h2>장면 선택</h2>
+    <button type="button" id="resume" hidden>이어서 보기</button>
+    <button type="button" id="start">대표 장면 시작</button>
+    <button type="button" id="replay" hidden>지난 장면 다시 보기</button>
+    <p>1인·2인 대화, 지문, 선택지를 볼 수 있어요. CG와 모션은 시험용이고, 이어보기는 이 탭 안에서만 유지돼요.</p>
+  </section>
+  <div id="player" hidden></div>
+</main>
+<script type="module">
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  if (local) {
+    import('./preview.js').then(() => {
+      document.querySelector('#preview-unavailable').hidden = true;
+    }).catch(() => {
+      document.querySelector('#preview-unavailable').textContent = '로컬 서버에서 미리보기를 다시 열어 주세요.';
+    });
+  }
+</script>
+</html>

@@ -68,6 +68,13 @@ export function createMatesView(ctx) {
     box.append(lead, sup);
     return box;
   }
+  function renderJoinDetails(box, id) {
+    const d = D(), m = mateOf(d, id);
+    if (!m || !MATES[id]) return false;
+    const stats = el('p', 'muted', `대장 Lv${Math.max(1,heroLvOf(d,id))} · ${m.star}성 · ${MATES[id].kind}`);
+    box.replaceChildren(el('h3','join-detail-title','동료 능력 상세'), stats, roleBoxes(id, m));
+    return true;
+  }
   function addRoleDetails(box, id, mate, open) {
     const details = el('details', 'mate-details');
     details.open = open;
@@ -89,6 +96,15 @@ export function createMatesView(ctx) {
       progress.setAttribute('aria-label', `${MATES[id].name} 인연 점수`);
       box.append(progress);
     }
+    const episodes=el('div','actions');
+    for(let lv=1;lv<=Math.min(5,bond.lv);lv++){
+      if(!ctx.bondEpisode?.(id,lv)?.lines?.length)continue;
+      const item=el('button','btn small',`인연 ${lv} 이야기`);
+      item.type='button';
+      item.addEventListener('click',()=>ctx.showBondEpisode?.(id,lv));
+      episodes.append(item);
+    }
+    if(episodes.childElementCount)box.append(episodes);
     return box;
   }
 
@@ -146,8 +162,10 @@ export function createMatesView(ctx) {
     const pair = pairLine(d, deckIds(d));
     pairBox.hidden = !pair;
     if (pair) {
-      pairBox.append(el('b', '', '짝 대화'));
-      for (const [mate, text] of pair.lines) pairBox.append(el('p', '', `${MATES[mate].name}: “${text}”`));
+      const read = el('button', 'btn', `${pair.ids.map(id => MATES[id].name).join(' · ')} 대화 보기`);
+      read.type = 'button';
+      read.addEventListener('click', () => ctx.showPair());
+      pairBox.append(read);
     }
     // 고른 동료
     const id = view, M = MATES[id], m = mateOf(d, id);
@@ -372,5 +390,5 @@ export function createMatesView(ctx) {
     if (r.first.length) body.push(firstLines(r.first));
     ctx.notice(r.n > 1 ? `호출 ${r.n}번 — 응답했어요!` : `${MATES[ids[0]].name}${ctx.ga ? ctx.ga(MATES[ids[0]].name) : '이'} 응답했어요!`, body.join('\n'), [{ label: '좋아요!', primary: true }]);
   }
-  return { renderHouse, renderRadio, setView: (id) => { view = id; }, setRadio: (id) => { radioView = id; } };
+  return { renderHouse, renderRadio, renderJoinDetails, setView: (id) => { view = id; }, setRadio: (id) => { radioView = id; } };
 }

@@ -52,8 +52,8 @@ export const finalPrice=(c,l)=>{const x=rulesOf(c).fin;return Math.round(x.base*
 export function growthLimit(c,f,kind) {
   const r=rulesOf(c), n=stage(f), isHero=kind==='lead';
   const max=(isHero?r.stageHero:r.stageUpg)[n-1];
-  // BT-C(SCENARIO 신규 L1~15): 첫 정착(P01 L15 승리) 전에는 영구 성장이 없다 — 강화 0단계 · 대장 Lv1 그대로
-  if(n<=1&&!settledBy(f.maxLevel))return isHero?1:0;
+  // 제품 A01은 N01의 영속 완료 여부를 전달한다. 독립 도메인 호출은 레벨 계약을 유지한다.
+  if(f.firstSettlementComplete===false || n<=1&&!settledBy(f.maxLevel))return isHero?1:0;
   return n>1?max:Math.min(max,isHero?heroCap(f.maxLevel):score(r,f.maxLevel));
 }
 export function growthQuery(c,s,f,id) {

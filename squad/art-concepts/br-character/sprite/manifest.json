@@ -123,6 +123,7 @@
       "file": "sprite-idle-v01.webp",
       "status": "CANDIDATE",
       "referenceOnly": true,
+      "joinPresentation": {"status": "APPROVED", "scope": "join-only", "cropBottomAt640": 120, "decision": "2026-12-15 user-directed motion reveal"},
       "assetKeys": [],
       "dimensions": [
         720,

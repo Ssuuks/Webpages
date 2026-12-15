@@ -39,12 +39,7 @@ const snap = () => ({ mode: sq.mode, storyOpen: storyOpen(), tag: el('storyTag')
 const out = { phase };
 await settle(400);
 if (phase === 'first') {
-  // Fresh page: the first sortie launches by itself; play it, go to town, the prologue recall opens.
-  sq.auto = true;
-  await pump(60 * 900, () => sq.mode === 'result');
-  sq.auto = false;
-  await settle(400);
-  click('resMenu');
+  // A fresh game shows the approved scene before a battle is admitted.
   for (let i = 0; i < 40 && !storyOpen(); i++) await settle(120);
   out.opened = snap();
   tapStory(false);   // read one line into the scene

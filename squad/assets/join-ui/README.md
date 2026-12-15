@@ -1,0 +1,2 @@
+# Join UI art kit — 2026-12-15
+Source-authored vector UI artwork, transparent where appropriate, based on approved join composition 1000099484/85. Seven SVGs: laurel, quote, motion frame, gold/navy buttons, identity plate, sparkles. Text and stats are live HTML, not baked in; character source is the existing approved art. SVGs are cached by product shell and included in export. No new game mechanics or independent asset catalog.

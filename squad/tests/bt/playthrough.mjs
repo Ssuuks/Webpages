@@ -33,7 +33,7 @@ const shown = [];
 async function clearOverlays() {
   for (let i = 0; i < 40; i++) {
     if (el('scrStory').hidden === false) { shown.push('story:' + (sq.app.game().app.sceneSession?.occurrenceId ?? '?')); el('scrStory').__fire('click', { target: { closest: (q) => (q === '#storySkip' ? {} : null) } }); }
-    else if (el('scrJoin').hidden === false) { shown.push('join'); click('joinLater'); }
+    else if (el('scrJoin').hidden === false) { shown.push('join'); click('joinConfirm'); }
     else return true;
     await settle(120);
   }

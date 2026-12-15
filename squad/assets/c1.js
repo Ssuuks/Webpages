@@ -31,3 +31,9 @@ export const P01_END = C1_WORLDS[0];
 export const settledBy = (maxL) => (maxL | 0) > P01_END;
 /* 1회차 방어 행렬 k(1~12)의 경보가 오는 레벨: 이 레벨을 처음 깨면(첫 경보 = P02 L5 승리 뒤). 마지막(대왕 행렬)은 P06 L15 */
 export const RAID_AT = Object.freeze([20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 105, 110]);
+
+/* P01 opens only when the existing N01 ending is durably read or skipped. */
+export function firstSettlementComplete(maxL, scene) {
+  const h = scene?.history?.dawn1_1;
+  return settledBy(maxL) && !!h && !h.omitted && (h.read === true || h.skipped === true);
+}
