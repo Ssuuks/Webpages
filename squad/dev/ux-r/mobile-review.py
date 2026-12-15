@@ -58,6 +58,15 @@ with sync_playwright() as pw:
         assert page.evaluate("document.querySelector('#tLeaderFace').dataset.id")=="mungchi"
         page.wait_for_function("Array.from(document.styleSheets).some(s=>s.href?.endsWith('/assets/ux-r.css'))")
         page.evaluate("document.fonts.ready")
+        # Prove the exact runtime image layers are loaded, not merely that a CSS URL exists.
+        expect(page.locator(".ux-lobby-scene")).to_be_visible()
+        expect(page.locator(".ux-lobby-portrait")).to_be_visible()
+        page.wait_for_function("""() => {
+          const bg=document.querySelector('.ux-lobby-backdrop'), hero=document.querySelector('.ux-lobby-portrait');
+          return bg.complete && bg.naturalWidth>0 && hero.complete && hero.naturalWidth>0 &&
+            getComputedStyle(bg).objectFit==='cover' && getComputedStyle(hero).display!=='none';
+        }""")
+        expect(page.locator("#townWorld")).to_be_hidden()
         def shot(name):
             page.screenshot(path=str(out/f"{width}x{height}-{name}.png"),animations="disabled")
         # A progressed fixture may show a normal existing boot notice. Use its
@@ -95,6 +104,16 @@ with sync_playwright() as pw:
         expect(page.locator("#btnPlay")).to_be_visible()
         shot("return")
         assert page.evaluate("window.__squad.data.maxL")==2
+        # Exercise the real sortie entry; an authored VN/join may precede the card.
+        tap("#btnPlay")
+        page.wait_for_function("['scrCard','scrStory','scrJoin'].some(id=>!document.getElementById(id).hidden)")
+        if page.locator("#scrCard").is_visible():
+            expect(page.locator("#cardL")).to_have_text("2")
+            shot("pre-sortie")
+        elif page.locator("#scrStory").is_visible():
+            shot("sortie-story")
+        else:
+            shot("sortie-join")
         assert not errors, errors
         print(f"{width}x{height}: actual title/menu/settings/back, existing owner fixture, no page errors")
         context.close()

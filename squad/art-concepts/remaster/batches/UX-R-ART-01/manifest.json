@@ -7,7 +7,8 @@
     "Region original retained in Drive only due to raw GitHub transfer error; derivative verified.",
     "Management atlas: generic frame, separator and navigation icons extracted and bound; incompatible crests omitted.",
     "P01-P06 region banner derivatives now produced; P04-P06 original stored in existing Drive folder. Browser verification pending.",
-    "H01 generated portrait-oriented lobby background and 3 atlas derivatives bound to existing product screens. No new functions, no VD map/facility changes; browser verification pending."
+    "H01 generated portrait-oriented lobby background and 3 atlas derivatives bound to existing product screens. No new functions, no VD map/facility changes; browser verification pending.",
+    "Actual first mobile capture passed controls but painted background and canonical hero were not visible as intended; explicit H01 image nodes replace pseudo-element. B02 card artwork extracted from existing atlas; rejected ImageGen composite concept output not shipped."
   ],
   "sources": [
     {
@@ -270,6 +271,20 @@
       "driveId": "1E6GhRGEmko5MKaGw2D235WYl9Tip_x21",
       "source": "battle-hud-atlas-v01.png",
       "binding": "B02 tactical choice heading and B04 result statistics, no rank/decision change",
+      "status": "PRODUCT_BOUND_UNVERIFIED"
+    },
+    {
+      "path": "squad/assets/ux-r-art/ux-r-tactical-category-v01.webp",
+      "gitBlobSha": "765b3db3c1eaaad2f551090d9792e7251fcfcdc1",
+      "bytes": 12152,
+      "dimensions": [
+        192,
+        576
+      ],
+      "sha256": "94326b560b5993e5b67bffdefa38aafbccc3672549f23868d4943bf28c7d8986",
+      "driveId": "1Bty5zlSILcz2gU5RnAWScV_j-GXtLZAQ",
+      "source": "battle-hud-atlas-v01.png",
+      "binding": "B02: three artwork cells for men, gun/gunlv, fx; actual icon, effect details and rank retained",
       "status": "PRODUCT_BOUND_UNVERIFIED"
     }
   ]

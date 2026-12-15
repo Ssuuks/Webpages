@@ -360,3 +360,44 @@
 #scrPick .pick-card .pick-chg{font-family:var(--body);font-weight:750}
 #scrResult #resStats .res-reward{border:8px solid transparent;border-image:url("./ux-r-art/ux-r-tactical-panel-v01.webp") 28 fill stretch;background:none;padding:6px}
 #scrResult:not(.lost)>.sheet{background:linear-gradient(180deg,#0b152755,#0b1527ee 37%,#101e34),url("./ux-r-art/ux-r-lobby-v01.webp") center/cover}
+
+/* Explicit H01 image layers: no pseudo-element-sized character or town canvas behind it. */
+.ux-lobby-scene{display:none}
+#scrTown[data-presettle]{isolation:isolate;background:#101c32}
+#scrTown[data-presettle]::before{content:none}
+#scrTown[data-presettle] .ux-lobby-scene{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#scrTown[data-presettle] .ux-lobby-backdrop{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;display:block}
+#scrTown[data-presettle] .ux-lobby-portrait{
+ display:none;position:absolute;z-index:1;left:0;top:18%;width:100%;height:73%;max-width:none;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 16px #14233b66)
+}
+#scrTown[data-presettle]:has(#tLeaderFace[data-id="mungchi"]) .ux-lobby-portrait{display:block}
+#scrTown[data-presettle] .ux-lobby-scene::after{
+ content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,#0b152799,transparent 28%,transparent 66%,#0b1527d9 100%);pointer-events:none
+}
+#scrTown[data-presettle] .town-head,#scrTown[data-presettle] .town-strip{z-index:2}
+#scrTown[data-presettle] .town-next{max-width:min(100%,400px);font:600 12px/1.45 system-ui,"Noto Sans KR","Malgun Gothic",sans-serif;background:#101c32d9}
+#scrTown[data-presettle] #btnTownMenu{
+ border:0;border-radius:0;background:transparent url("./ux-r-art/ux-r-compact-buttons-v01.webp") center top/100% 300% no-repeat;
+ box-shadow:none;min-height:48px;width:auto;min-width:112px;padding:6px 14px;font:700 14px/1.2 system-ui,"Noto Sans KR","Malgun Gothic",sans-serif
+}
+:is(#scrTown[data-presettle],#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrResult,#scrNotice,#scrPause,#scrCard,#scrPick,#scrNotes,#scrLog){
+ --body:system-ui,"Noto Sans KR","Malgun Gothic",sans-serif
+}
+@media(max-height:620px){#scrTown[data-presettle] .ux-lobby-portrait{top:23%;height:65%}}
+/* B02: extracted category artwork behind the actual per-option game icon. */
+#scrPick #pickList .pick-card:is([data-ux-kind="men"],[data-ux-kind="gun"],[data-ux-kind="gunlv"],[data-ux-kind="fx"]){
+ grid-template-columns:64px minmax(0,1fr);gap:9px
+}
+#scrPick #pickList .pick-card:is([data-ux-kind="men"],[data-ux-kind="gun"],[data-ux-kind="gunlv"],[data-ux-kind="fx"]) .pick-ic{
+ width:64px;height:72px;position:relative;overflow:hidden;border-radius:5px;
+ background-image:linear-gradient(0deg,#0b1527aa,transparent 65%),url("./ux-r-art/ux-r-tactical-category-v01.webp");
+ background-repeat:no-repeat;background-size:100% 100%,100% 300%;background-position:center,center var(--ux-cat-y,0%);
+ place-items:end center;padding-bottom:4px
+}
+#scrPick #pickList .pick-card:is([data-ux-kind="gun"],[data-ux-kind="gunlv"]){--ux-cat-y:50%}
+#scrPick #pickList .pick-card[data-ux-kind="fx"]{--ux-cat-y:100%}
+#scrPick #pickList .pick-card[data-ux-kind] .pick-ic canvas{filter:drop-shadow(0 1px 2px #000)}
+@media(max-width:350px){
+ #scrPick #pickList .pick-card:is([data-ux-kind="men"],[data-ux-kind="gun"],[data-ux-kind="gunlv"],[data-ux-kind="fx"]){grid-template-columns:52px minmax(0,1fr);gap:7px}
+ #scrPick #pickList .pick-card:is([data-ux-kind="men"],[data-ux-kind="gun"],[data-ux-kind="gunlv"],[data-ux-kind="fx"]) .pick-ic{width:52px;height:60px}
+}

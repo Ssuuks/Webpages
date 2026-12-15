@@ -2710,6 +2710,8 @@ function renderPick() {
     const T = cardText(info);
     const b = document.createElement('button');
     b.className = 'pick-card' + (T.relic ? ' relic' : '') + (T.n === 2 ? ' rare' : T.n >= 3 ? ' legend' : '') + (T.curse ? ' curse' : '');
+    // Presentation category only: retain T.icon, effect text, rarity and choice handlers.
+    b.dataset.uxKind = info.k;
     b.dataset.i = i;
     b.style.setProperty('--acc', T.col);
     b.style.animationDelay = `${i * 70}ms`;
