@@ -96,15 +96,22 @@ export function createMatesView(ctx) {
       progress.setAttribute('aria-label', `${MATES[id].name} 인연 점수`);
       box.append(progress);
     }
-    const episodes=el('div','actions');
-    for(let lv=1;lv<=Math.min(5,bond.lv);lv++){
-      if(!ctx.bondEpisode?.(id,lv)?.lines?.length)continue;
-      const item=el('button','btn small',`인연 ${lv} 이야기`);
+    const episodes=el('section','ux-bond-stages');
+    episodes.setAttribute('aria-label', '인연 이야기 1~5단계');
+    episodes.append(el('h4','','인연 이야기'));
+    for(let lv=1;lv<=5;lv++){
+      const unlocked=lv<=bond.lv;
+      const readable=unlocked && !!ctx.bondEpisode?.(id,lv)?.lines?.length;
+      const status=readable ? '다시 보기' : unlocked ? '열람 불가' : '잠김';
+      const item=el('button','btn small ux-bond-stage');
       item.type='button';
-      item.addEventListener('click',()=>ctx.showBondEpisode?.(id,lv));
+      item.disabled=!readable;
+      item.append(el('b','',`인연 ${lv}단계`),el('span','',status));
+      item.setAttribute('aria-label', `인연 ${lv}단계 · ${status}`);
+      if(readable)item.addEventListener('click',()=>ctx.showBondEpisode?.(id,lv));
       episodes.append(item);
     }
-    if(episodes.childElementCount)box.append(episodes);
+    box.append(episodes);
     return box;
   }
 
