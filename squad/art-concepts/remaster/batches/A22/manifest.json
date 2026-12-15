@@ -120,7 +120,7 @@
     },
     "purpose": "독립 고해상도 SD 제작 참조; ImageGen 생성, 원화 원본 해상도·alpha 그대로 보존",
     "design": "100 기계화보병: 올리브색 6륜 장갑차. 기존 방패 중장갑 보병과 완전히 다른 차량 실루엣, 색/높이 대비. 병력 티어 표현만; 전투 규칙·차량 독립 엔티티 변경 없음.",
-    "emblem": "사용자 첨부 게임 로고 깃발의 황금 날개별 (축약 오각별), 의료병 역할 문장 우선",
+    "emblem": "사용자 첨부 게임 로고 깃발의 황금 날개별 (축약 오각별), 의료병 역할 문장 우선; 2026-12-15 이후 신규/수정 제작은 squad/art-concepts/common-emblem/manifest.json 약식 정본 참조 (기존 원화/채택 이력 불변)",
     "adoption": "ADOPTED",
     "referenceOnly": true,
     "productApplied": false,

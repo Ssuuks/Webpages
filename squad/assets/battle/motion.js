@@ -16,7 +16,7 @@ export function moveLateral(q, input, R, boss, lateralScale) {
     if (dir && Math.sign(q.vx) !== dir && q.vx !== 0) q.vx += dir * 60 * DT;   // 방향 전환은 더 빠르게
   }
   const xPrev = q.x;
-  q.x += q.vx * DT * lateralScale();   // 77절 강행군 장화
+  q.x += q.vx * DT * lateralScale();
   // 보스전 내려찍기 예고 중(3단계, F2): 맞는 범위(빨간 띠) 밖에 있던 분대는 그 가장자리에서 멈춘다 — 밖에서 안으로 걸어 들어가지 않는다.
   // 꾹 누르기로 피한 뒤 보스 쪽으로 되돌아오다 넘쳐 다시 맞는 일을 막는다. 안에 있던 분대가 빠져나가는 것은 막지 않는다
   if (boss && boss.slam && boss.hp > 0) {

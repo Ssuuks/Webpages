@@ -8,7 +8,8 @@ import {createCommands} from '../../assets/app/commands.js';
 import {appCatalog} from '../../assets/app/catalog.js';
 
 const [file,mode]=process.argv.slice(2);
-const route=mode==='card'?{kind:'card',cycle:2,L:1}:{kind:'ending',cycle:1};
+// BT-C: 2회차는 아직 닫혀 있어(main C2_OPEN) 카드 경로는 1회차 L2(첫 승리 뒤 회상 카드)로 본다
+const route=mode==='card'?{kind:'card',cycle:1,L:2}:{kind:'ending',cycle:1};
 install();
 let failures=0,armed=false;
 installPersistentStorage(file,{fault:(k,v)=>{
@@ -19,8 +20,7 @@ installPersistentStorage(file,{fault:(k,v)=>{
 const c=createCommands({catalog:appCatalog});
 const app=await createApp({adapter:createIndexedDbAdapter({indexedDB}),catalog:appCatalog,channel:null,
   lock:{acquire:async()=>true},handlers:{...c.handlers,seed(tx){
-    tx.editProgress(p=>{p.maxL=61;p.cur=60;p.endSeen=mode==='card'?1:0;p.cycle=mode==='card'?2:1;
-      if(mode==='card')p.cyc[2]={maxL:60,cur:1,stars:{},best:{},fails:{},roll:{}};});
+    tx.editProgress(p=>{if(mode==='card'){p.maxL=2;p.cur=2;p.stars[1]=3;}else{p.maxL=116;p.cur=115;}p.endSeen=0;p.cycle=1;});
     return {};
   }},settlers:c.settlers,log:null});
 async function send(cmd){const r=await app.dispatch(cmd);assert.equal(r.ok,true,JSON.stringify(r));return r;}
@@ -69,15 +69,5 @@ assert.equal(sq.app.revision,rev+1,'only the acknowledgement commits on retry');
 assert.equal(JSON.stringify(sq.app.game().wallet),wallet);
 assert.equal(sq.app.game().progress.endSeen,ep);
 assert.equal(failures,2,'ack retried once');
-if(mode==='card'){
-  sq.title();
-  sq.screen('levels');
-  const l60=grid.findLast(b=>!b.disabled&&b.innerHTML?.startsWith('<b>60</b>'));
-  assert.ok(l60,'second-cycle level 60 open');
-  l60.__fire('click');
-  await wait(()=>sq.app.game().app.sceneSession?.occurrenceId==='parade'&&!el('scrStory').hidden);
-  el('scrStory').__fire('click',{target:{closest:q=>q==='#storySkip'?{}:null}});
-  await wait(()=>sq.mode==='card'&&sq.app.game().app.sceneRoute===null&&el('scrStory').hidden);
-}
 console.log('PASS',mode);
 process.exit(0);

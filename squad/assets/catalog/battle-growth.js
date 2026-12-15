@@ -10,7 +10,6 @@ const def = (product, effects, opts={}) => ({
   data:{label:product,maxLv:Math.max(...effects.map(x=>x.value?.length??1)),effects,...opts},
 });
 const one = (kind,value,extra={}) => ({kind,value:[value],...extra});
-const boots={normal:1.25,pad:1.5};
 const resonance={power:.30,radius:1.5,chance:.12,cooldown:.6};
 const powder={power:.50,radius:2};
 const cryoPower=.30, armorPower=.35;
@@ -51,7 +50,6 @@ export const scopedGrants=Object.freeze(Object.fromEntries([
 const recoveryMods=recovery.map(([id,,effect,mod])=>({...def(id,[effect],{uses:1}),id:mod}));
 const hazards = ['saw','fire','rock','mine'];
 const rows = [
-  ['relic:boots',[one('move.mul',boots.normal,{terrain:'offPad'}),one('move.mul',boots.pad,{terrain:'pad'})]],
   ...['resonator','cryo','powder','ap'].map(key=>['relic:'+key,[rider(key,key==='ap'?['body']:allies)]]),
   ['relic:guard',[one('death.guard',1,{threat:'heavy'})],{uses:3}],
   ['mutation:rush',[{kind:'foe.move',value:[1.3,1.5]}]],
@@ -79,7 +77,6 @@ export const bindings = {
 
 // Future E07 presentation reads these, not the legacy roster descriptions.
 export const descriptions = {
-  'relic:boots': `좌우 이동 속도 +${pct(boots.normal-1)}. 가속 발판 위에서는 대신 +${pct(boots.pad-1)}.`,
   'relic:guard': '구간당 3회, 중피해로 인한 특수병 사망을 막습니다.',
   'relic:resonator': `본대·공격 특수병이 적이나 보스를 맞히면 ${pct(resonance.chance)} 확률로 주변에 공격력 ${pct(resonance.power)} 피해. 공격당 발동 판정 1회, 같은 표적 재발동 간격 ${resonance.cooldown}초.`,
   'relic:cryo': `본대·공격 특수병이 빙결 상태의 적이나 보스에 적중하면 해당 공격 피해 ${pct(cryoPower)} 추가.`,

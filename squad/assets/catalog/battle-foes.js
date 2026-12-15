@@ -48,12 +48,12 @@ export const l2 = [
   ab('officer', { attackType: undefined, ...event(4), ...friendly, coefficient: 0, period: S(0.5), delivery: area(0, 1, 0, 'source'), effects: [E('officer')] }),
   // The telegraph draws these exact shapes; repeats get fresh warnings, not hidden second impacts.
   ab('clash', { range: M(8), period: S(0.5), coefficient: 2 }),
-  ab('slam', { targeting: near('point'), range: M(40), shape: line(26, 2.0) }),
+  ab('slam', { targeting: near('point'), range: M(40), shape: line(26, 3.3) }),
   ab('volley', { ...point(1.2, 0.3), coefficient: 0.8 }),
   ab('line', { ...point(1), coefficient: 0 }),
-  ab('charge', { targeting: near('point'), range: M(40), shape: line(12, 2.2), coefficient: 1.5 }),
-  ab('wide', { targeting: near('point'), range: M(40), shape: line(26, 4.4), coefficient: 1.25 }),
-  ab('double', { targeting: near('point'), range: M(40), shape: line(26, 1.8) }),
+  ab('charge', { targeting: near('point'), range: M(40), shape: line(12, 3.3), coefficient: 1.5 }),
+  ab('wide', { targeting: near('point'), range: M(40), shape: line(26, 6.6), coefficient: 1.25 }),
+  ab('double', { targeting: near('point'), range: M(40), shape: line(26, 3.3) }),
   ab('drumroll', { ...point(1), coefficient: 0 }),
   ab('firespray', { ...point(1.8, 0.3, 5, 0.5), coefficient: 0.45 }),
 ];

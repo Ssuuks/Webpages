@@ -8,7 +8,7 @@ const len = q => (q ? q.value : undefined);
 /** A telegraph draws the judgement shape of the ability it will fire (same data the resolution reads, CD-E03 §6.10).
  *  Boss strike/charge: shape at the fixed point from the fixed origin (ox/oz). Summon: a marker only (no damage shape). */
 export function telegraphShape(content, t) {
-  const base = { source: t.source ?? 'boss', kind: t.kind ?? 'strike', x: t.x, z: t.z, ox: t.ox, oz: t.oz, dx: t.dx, dz: t.dz, at: t.at, judgeAt: t.judgeAt ?? t.at };
+  const base = { source: t.source ?? 'boss', ...(Number.isInteger(t.pat) ? { pat: t.pat } : {}), kind: t.kind ?? 'strike', x: t.x, z: t.z, ox: t.ox, oz: t.oz, dx: t.dx, dz: t.dz, at: t.at, judgeAt: t.judgeAt ?? t.at };
   if (!t.ability || t.kind === 'summon') return { ...base, shape: t.kind === 'summon' ? 'marker' : t.shape ?? 'marker', length: t.length };
   const sh = content.l2.require('l2ability', t.ability).data.shape;
   return { ...base, shape: sh.kind, radius: len(sh.radius), length: len(sh.length), width: len(sh.width), angle: sh.angleDeg };
@@ -54,11 +54,12 @@ export function buildView(st, l2, content, start) {
     endT: st.clock.endT, cause: st.clock.cause,
     squad: { x:sq.x,z:sq.z,vx:sq.vx,pool:sq.pool,radius:radiusOf(sq.n),
       shots:st.forces.body?.tier??0, weapon:st.forces.body?.weapon??null,
+      weaponRank:st.mods.find(m=>m.mod==='bmod:campaign-crate-rank'&&m.owner==='cmd'&&m.src==='campaign:crate-rank')?.lv??0,
       specials:sq.sp.map(x=>({...x})) },
     field: { row:st.field.row, props:st.field.props.flatMap(p=>{
       const e=byId.get(p.l2);
       return e?.alive&&!p.bit?[{id:p.id,def:p.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,
-        halfX:def(p.def).halfX,rewardKey:p.rewardKey,open:!e.hittable}]:[];
+        halfX:p.halfX??def(p.def).halfX,rewardKey:p.rewardKey,open:!e.hittable}]:[];
     }) },
     foes:st.foes.active.flatMap(f=>{
       const e=byId.get(f.l2);

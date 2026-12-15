@@ -61,7 +61,7 @@ test('F26-01/02/03: legacy queue order, recall, immutable input, stale session a
   assert.deepEqual(c.scene,before);assert.deepEqual(out.steps,[]);assert.deepEqual(out.events,[]);
 });
 test('F26-04/05/06: recording, ending continuation, records and graves match legacy queries',()=>{
-  const c=context(61,8);
+  const c=context(116,8);
   c.progress.cyc[2]={maxL:11,cur:11,stars:{},best:{},fails:{},roll:{}};
   const d=narrativeProjection(c),q=sceneQuery(c.scene,c);
   assert.deepEqual(q.records.map(x=>x.roll),q.records.map(x=>C.rollList(d,x.cycle)));

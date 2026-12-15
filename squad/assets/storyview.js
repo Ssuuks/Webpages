@@ -7,6 +7,7 @@ import { MATES, BIOMES } from './roster.js';
 import { dueScenes, linesOf, sceneById, tapeNoisy, graveChOf, gravesOf, gravesListed, gravesTotal, lastLine, bandOf, cardLine, pastList, rollList, STORY_CYCLES, isSeen } from './chronicle.js';
 import { maxCycle } from './store.js';
 import { SCENE_ART } from './settlementart.js';
+import { worldOf } from './c1.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -339,7 +340,7 @@ export function createStoryView(ctx) {
 
   /* ---------- 주민 명부 ---------- */
   let rollCycle = 1;
-  const biomeName = (L) => BIOMES[Math.floor((L - 1) / 10) % BIOMES.length].name;
+  const biomeName = (L) => BIOMES[worldOf(L) % BIOMES.length].name;
   function renderRoll() {
     const d = D();
     const tc = Math.min(STORY_CYCLES, maxCycle(d));
@@ -353,7 +354,7 @@ export function createStoryView(ctx) {
     box.textContent = '';
     let lastCh = 0;
     for (const x of list) {
-      const ch = Math.floor((x.L - 1) / 10) + 1;
+      const ch = worldOf(x.L) + 1;
       if (ch !== lastCh) { lastCh = ch; const h = document.createElement('h3'); h.textContent = `${ch}장 · ${biomeName(x.L)}`; box.appendChild(h); }
       const card = document.createElement('div');
       card.className = 'roll-card';

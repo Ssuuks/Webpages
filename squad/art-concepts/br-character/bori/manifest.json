@@ -124,12 +124,12 @@
       }
     },
     "review": {
-      "scope": "사용자 확인용으로 제시한 기본 2종의 원본 GIF 등록 실험. 제품 납품·재생 성능·변환 방식은 미검증/미승인.",
+      "scope": "사용자 승인 범위의 전신 수첩 v04 원본 참고 등록. 배경 의무실 v08은 구도 HOLD로 정식 브랜치 미포함. 제품 적용·변환 승인 아님.",
       "provenance": "Gemini 다운로드 원본, 재인코딩·편집 없음. 생성 마크 및 원본 메타데이터 그대로 보존. 내장 서명 진위는 별도 검증하지 않음.",
       "latestFramingCheck": {
         "date": "2026-12-14",
         "result": "HOLD_PENDING_FRAMING_REVIEW",
-        "note": "사용자 구도 정정: 원본 무릎 부근, 하단 편집 후 허벅지까지. v08·미등록 v09에는 원본 무릎 구도가 확인되지 않음. 기본 전신 v04의 적용 기준은 그대로."
+        "note": "배경 의무실 v08은 원본 무릎 구도 조건 미충족으로 정식 브랜치에서 제외. 전신 v04만 참고 원본으로 유지."
       }
     },
     "images": [
@@ -185,61 +185,6 @@
           "subjectOverlap": false,
           "sourceModified": false,
           "note": "단색 녹색 배경 위. 인물·소품과 겹치지 않음. 하단 일괄 크롭은 발을 자르므로 적용 금지."
-        }
-      },
-      {
-        "referenceOnly": true,
-        "productApplied": false,
-        "assetKeys": [],
-        "status": "REFERENCE_ONLY",
-        "dimensions": [
-          360,
-          640
-        ],
-        "frameCount": 30,
-        "durationMs": 3000,
-        "loop": "infinite",
-        "format": "GIF",
-        "assetId": "br_a1_bori_infirmary_v08",
-        "path": "squad/art-concepts/br-character/bori/bori-gemini-infirmary-v08.gif",
-        "role": "background-included-character-vignette",
-        "sha256": "f588d0968f3a96dfb95cb0e2a862dd5a2201c6353bc5ef928a86b9e243cb196f",
-        "bytes": 4125236,
-        "gitBlobSha": "abb1732356f32b2d756b9815822f73fcf413dab8",
-        "review": "의무실 배경과 허벅지 위 구도. 수첩을 펼치는 손동작과 표정, 캐릭터 소품 확인. 마지막 열린 수첩과 첫 프레임 사이 점프는 시안 단계에서 수용.",
-        "observedMotion": "두 손으로 수첩을 열고 손가락으로 페이지를 짚은 뒤 시선을 든다. 수첩을 닫기 전에 첫 프레임으로 돌아간다.",
-        "framing": {
-          "kind": "background-included upper-body vignette",
-          "camera": "고정",
-          "visible": "머리·양손·수첩·의료 가방·허벅지 상부",
-          "background": "창 빛과 붕대 선반이 있는 목조 의무실, 배경 일체형"
-        },
-        "postProcess": {
-          "sourceUnchanged": true,
-          "bottomCrop": "HOLD",
-          "recommendedCropRectPx": null,
-          "reason": "기존 v08은 원본에서 무릎을 담지 못함. 원본 무릎 부근→최종 허벅지 구도 기준으로 확인된 crop 좌표가 없으므로 적용 보류."
-        },
-        "verification": {
-          "readability": "얼굴·수첩·손동작·의무실 구분 가능",
-          "loop": "끝에 수첩이 열려 있어 경계에서 점프",
-          "production": "NOT_TESTED"
-        },
-        "visibleGenerationMark": {
-          "type": "gemini-visible-sparkle",
-          "present": true,
-          "anchor": "bottom-right",
-          "observedFrames": 30,
-          "boundsPxUnionWithMargin": [
-            284,
-            564,
-            316,
-            597
-          ],
-          "method": "원본 360×640에서 30프레임 모서리 비교, 육안 판독 범위에 여유 포함",
-          "subjectOverlap": false,
-          "sourceModified": false,
-          "note": "의무실 배경의 나무 가구 위. 인물·소품과 겹치지 않으나 하단을 통째로 자르면 원하는 허벅지 구도를 보장할 수 없어 크롭 보류."
         }
       }
     ],

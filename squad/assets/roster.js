@@ -1,4 +1,5 @@
 import {AMMO_NUM,RECOVERY_TUNING as RT} from './catalog/combat-tuning.js';
+import { worldOf } from './c1.js';
 /* 영웅·특수병과 명단 — 이름·소개·수치를 한곳에 둔다(시뮬레이션·화면·테스트가 함께 읽는다). DOM 없음. */
 
 /* 특수병과: 판 안에서만 얻는다(철창 구출, 금색 게이트). 분대에 최대 3명, 병과마다 1명.
@@ -85,7 +86,7 @@ export const HEROES = {
     name: '뭉치 대장', role: '운영', color: '#FF9F43', match: 'flame',   // 짝 특수병 화염병(무한모드 4단계 판에만 — 캠페인에는 화염병이 없다): 합류·레벨 업에 게이지, 돌격 나팔 동안 불 지대 폭(UNITS.flame.horn)
     look: '별 달린 장교 모자를 비뚤게 쓴 귤빛 단발, 바람에 날리는 노랑 스카프, 몸만 한 확성기',
     line: '목소리는 부대 최강, 용기는… 연습 중!',
-    unlock: { type: 'clear', L: 2, text: '레벨 2를 깨면 합류' },
+    unlock: { type: 'clear', L: 1, text: '레벨 1을 깨면 합류' },
     num: { pump: [1.2, 1.4], dmg: [1.12, 1.25], guard: [0.1, 0.2] },
     passive: { name: '집합 나팔', text: (lv) => `덧셈 게이트를 쏴서 올리는 속도 ×${hv('mungchi', 'pump', lv).toFixed(2)}` },
     skill: { name: '돌격 나팔', cd: 16, dur: 5, text: (lv) => `5초 동안 총알 피해 ×${hv('mungchi', 'dmg', lv).toFixed(2)} (게이트 올리기에도 적용)` },
@@ -98,7 +99,7 @@ export const HEROES = {
     name: '보리', role: '방어', color: '#FF8FB8', match: 'medic',
     look: '하트 간호모, 흰 리본으로 묶은 솜사탕빛 트윈테일, 몸보다 큰 하트 가방, 볼에 반창고',
     line: '다치면 혼나요! …그래도 다치면 바로 와요.',
-    unlock: { type: 'clear', L: 8, text: '레벨 8을 깨면 합류' },
+    unlock: { type: 'stars', n: 50, text: '모래 고개를 되찾고 별 50개를 모으면 합류' },
     num: { share: [0.08, 0.18], heal: [0.4, 0.55], guard: 0.5, shareB: [0.25, 0.4] },   // shareB: 56절 개편 판 응급 간호(봇 32판 — 0.35~0.55 23.1 · 0.2~0.35 19.2 · 0.1~0.2 22.1, 뭉치 17.0 — 흔들림이 커 가운데로)
     passive: { name: '응급처치', text: (lv) => `잃은 병사의 ${pc(hv('bori', 'share', lv))}%가 천천히 돌아와요(게이트 손실 제외). 의무병 레벨이 오르면 더 많이` },
     skill: { name: '괜찮아 주사', cd: 20, dur: 2.5, text: (lv) => `방금 잃은 병사의 ${pc(hv('bori', 'heal', lv))}%를 바로 되살리고, 잠깐 손실을 크게 줄여요(의무병 Lv2·Lv3이면 더 많이)` },
@@ -109,7 +110,7 @@ export const HEROES = {
     name: '나비', role: '공격', color: '#4FD1C5', match: 'sniper',
     look: '커다란 분홍 나비 리본으로 묶은 긴 민트빛 머리, 졸린 반달눈, 키 두 배의 총',
     line: '하암… 한 발이면 돼. 깨우지 마.',
-    unlock: { type: 'stars', n: 30, text: '별 30개를 모으면 합류' },
+    unlock: { type: 'clear', L: 25, text: '레벨 25를 깨면 합류' },
     num: { snipe: [0.08, 0.13], every: 1.8, boost: [0.15, 0.3], shot: [0.25, 0.35], shots: 8 },
     passive: { name: '나비 눈', text: (lv) => `${HEROES.nabi.num.every}초마다 직접 저격(위력 ${pc(hv('nabi', 'snipe', lv))}%). 저격수가 있으면 대신 저격수 위력 +${pc(hv('nabi', 'boost', lv))}%(저격수 Lv3이면 +${pc(hv('nabi', 'boost', lv) * SYNERGY[2])}%)` },
     skill: { name: '벌처럼 쏜다', cd: 15, dur: 3, text: (lv) => `3초 동안 강한 적을 ${HEROES.nabi.num.shots}발 연속 저격(한 발 위력 ${pc(hv('nabi', 'shot', lv))}%, 보스전 추가 피해 한도 +${10 + 2 * (Math.max(1, Math.min(HERO_MAX_LV, lv)) - 1)}%)` },
@@ -120,7 +121,7 @@ export const HEROES = {
     name: '모루', role: '공격', color: '#E8B86A',
     look: '짧게 친 모래빛 머리에 이마 붕대, 빨간 권투 글러브, 소매를 걷은 앞치마',
     line: '맞는 건 자신 있어요. 빈틈은 더 잘 보고.',
-    unlock: { type: 'clear', L: 3, text: '레벨 3을 깨면 합류' },
+    unlock: { type: 'clear', L: 5, text: '레벨 5를 깨면 합류' },
     num: { near: [1.3, 1.5], reach: 8, push: 3.5, stun: 1.2, boss: 0.8 },
     passive: { name: '원투', text: (lv) => `앞 ${HEROES.fox.num.reach}m 안의 적에게 총알 피해 ×${hv('fox', 'near', lv).toFixed(2)}` },
     skill: { name: '카운터', cd: 15, dur: 3, text: () => `3초 동안 닿는 좀비를 ${HEROES.fox.num.push}m 튕겨 내고 ${HEROES.fox.num.stun}초 멈춰요(병사를 안 잃어요 · 자폭 좀비는 그 자리에서 터져요). 보스는 ${HEROES.fox.num.boss}초 비틀` },
@@ -129,7 +130,7 @@ export const HEROES = {
     name: '방울', role: '공격', color: '#8FD3FF',
     look: '귀까지 덮는 하늘색 털모자와 헤드셋, 등에 멘 커다란 무전기, 털 달린 파카',
     line: '수신 양호! 좌표만 불러 주세요, 오버!',
-    unlock: { type: 'clear', L: 14, text: '레벨 14를 깨면 합류' },
+    unlock: { type: 'clear', L: 30, text: '레벨 30을 깨면 합류' },
     num: { range: [1.15, 1.3], shell: [0.5, 0.75], shells: 6, r: 2.4, delay: 1 },
     passive: { name: '좌표 수신', text: (lv) => `총알 사거리 ×${hv('penguin', 'range', lv).toFixed(2)}` },
     skill: { name: '포격 요청', cd: 16, dur: 1.5, text: (lv) => `${HEROES.penguin.num.delay}초 뒤 앞의 넓은 칸에 포격 ${HEROES.penguin.num.shells}발(한 발 위력 ${pc(hv('penguin', 'shell', lv))}%, 반경 ${HEROES.penguin.num.r}m — 벽 · 상자에도 들어요)` },
@@ -138,7 +139,7 @@ export const HEROES = {
     name: '쪽지', role: '운영', color: '#B9B4C8',
     look: '단정한 회색 단발에 동그란 안경, 귀에 꽂은 연필, 메모지가 잔뜩 붙은 서류철',
     line: '결재 났습니다. 바로 진행하겠습니다.',
-    unlock: { type: 'clear', L: 23, text: '레벨 23을 깨면 합류' },
+    unlock: { type: 'clear', L: 45, text: '레벨 45를 깨면 합류' },
     num: { paper: [0.2, 0.35] },
     passive: { name: '결재 서류', text: (lv) => `− · ÷ 게이트로 잃는 병사 −${pc(hv('cat', 'paper', lv))}%` },
     skill: { name: '일정 당기기', cd: 16, dur: 0.5, text: () => '앞의 게이트 줄 하나의 덧셈 칸(빨간 칸 포함)을 끝까지 올려요' },
@@ -147,7 +148,7 @@ export const HEROES = {
     name: '이슬', role: '방어', color: '#FF7A8A',
     look: '하나로 땋아 늘인 짙은 붉은 머리, 어깨에 감은 밧줄, 차 주전자를 매단 감시원 조끼',
     line: '버텨. 내가 당길게.',
-    unlock: { type: 'clear', L: 33, text: '레벨 33을 깨면 합류' },
+    unlock: { type: 'clear', L: 65, text: '레벨 65를 깨면 합류' },
     num: { rope: [0.42, 0.5], pull: [0.5, 0.6] },
     passive: { name: '밧줄', text: (lv) => `길의 것(톱날 · 벽 · 상자 · 독침 · 웅덩이 · 독안개 · 낙석 · 지뢰 · 불)에 잃는 병사 −${pc(hv('sprite', 'rope', lv))}%` },
     skill: { name: '끌어올려', cd: 16, dur: 2, text: (lv) => `방금 잃은 병사의 ${pc(hv('sprite', 'pull', lv))}%를 바로 되돌리고, 2초 동안 길의 것에 잃는 병사가 없어요` },
@@ -156,7 +157,7 @@ export const HEROES = {
     name: '영차', role: '방어', color: '#FF8A3C',
     look: '안전모를 비스듬히 쓴 주황 곱슬머리, 굵은 팔에 감은 수건, 등에 진 커다란 스패너',
     line: '노동요 한 소절이면 다들 일어난다! 허허!',
-    unlock: { type: 'clear', L: 43, text: '레벨 43을 깨면 합류' },
+    unlock: { type: 'clear', L: 80, text: '레벨 80을 깨면 합류' },
     num: { song: [0.5, 0.7], fire: [1.6, 1.9], cut: 0.5 },
     passive: { name: '노동요', text: (lv) => `특수병이 쓰러지거나 떠날 일의 ${pc(hv('newt', 'song', lv))}%를 버텨요(호위 병사 손실 −)` },
     skill: { name: '영차!', cd: 16, dur: 4, text: (lv) => `4초 동안 벽 · 보스에 잃는 병사 절반, 특수병 화력 ×${hv('newt', 'fire', lv).toFixed(2)}` },
@@ -165,7 +166,7 @@ export const HEROES = {
     name: '짤랑', role: '운영', color: '#FF9FD0',
     look: '분홍 양갈래 머리에 매표소 모자, 목에 건 동전 지갑, 기념품이 주렁주렁 달린 앞치마',
     line: '흥정은 예술이에요, 단골님~',
-    unlock: { type: 'clear', L: 53, text: '레벨 53을 깨면 합류' },
+    unlock: { type: 'clear', L: 115, text: '1회차 엔딩 뒤 합류' },
     num: { deal: [0.2, 0.3], sale: [0.08, 0.12], ahead: 22 },
     passive: { name: '흥정', text: (lv) => `보급 상자 · 금테 상자 · 행운 길에서 얻는 병사 +${pc(hv('puppy', 'deal', lv))}%` },
     skill: { name: '떨이 세일', cd: 16, dur: 0.5, text: (lv) => `앞 ${HEROES.puppy.num.ahead}m 길에 보급 상자 하나(병력의 ${pc(hv('puppy', 'sale', lv))}% — 흥정도 들어요)` },
@@ -221,7 +222,7 @@ const pc = (x) => Math.round(x * 100);
 export const HERO_COST = [0, 150, 300, 500, 800];
 /* Lv5부터(2회차에서 풀리는 레벨)는 200·lv + 200: Lv5→6 1200, Lv6→7 1400 … */
 export function heroCost(lv) { return lv >= HERO_MAX_LV ? 200 * lv + 200 : HERO_COST[lv] ?? Infinity; }
-export function heroCap(maxL) { return Math.min(HERO_MAX_LV, 2 + Math.floor((Math.max(1, maxL) - 1) / 10)); }
+export function heroCap(maxL) { return Math.min(HERO_MAX_LV, 2 + worldOf(maxL)); }   // BT-C: 지역마다 +1
 /* 회차 c(열린 가장 높은 회차)와 그 회차의 진행(maxL)에서 새로 살 수 있는 영웅 레벨 상한: 회차마다 +2.
    앞 회차에서 다 풀린 상한(5 + 2·(c−2)) 아래로는 내려가지 않는다 — 2회차는 L21에 Lv6, L31에 Lv7 */
 /* 57절: 보정(core.expectAt · capLoadout)이 보는 상한 — CAPS.heroFinal(Lv9) 위로는 안 오른다(2·3회차는 그대로, 4회차부터 Lv9).
@@ -479,10 +480,9 @@ export const RELICS = {
   pouch: { name: '넓은 탄낭', kings: 5, tribe: 'build', slots: 3, text: () => `탄 효과를 ${FX_SLOTS}개 → ${RELICS.pouch.slots}개까지 가질 수 있어요`, cost: () => '병력을 늘리는 증원 카드가 안 나와요' },
   ward: { name: '방패막', kings: 5, tribe: 'live', saw: 2, spit: 1, road: 1, rock: 1, mine: 1, text: () => `구간마다 처음 닿는 톱날 ${RELICS.ward.saw}개 · 독침 · 길의 불 · 낙석 · 지뢰 한 번씩은 안 잃어요`, cost: () => '' },   // 84절: 길의 것(불 · 낙석 · 지뢰)도 — 개편 판만(앞 단계 판은 톱날 · 독침 하나)
   lucky: { name: '행운의 동전', kings: 6, tribe: 'luck', b2: true, p: 0.6, big: 0.2, text: () => `? 상자가 한 단계 좋게 열리고(대는 병사 +${apc(RELICS.lucky.big)}%), ? 상자 길이 ${apc(LANES_LUCK_P)} → ${apc(RELICS.lucky.p)}%로 잦아요`, cost: () => '' },
-  // 77절(68.4): 유물 열 개 — 새 여섯(개편 판만 b2). 뺀 열둘(RELIC_CUT)은 새 판에 안 나온다(옛 저장 · 이어하기의 것은 그대로 든다)
+  // 77절(68.4): 유물 아홉 개 — 새 다섯(개편 판만 b2). 뺀 열둘(RELIC_CUT)은 새 판에 안 나온다(옛 저장 · 이어하기의 것은 그대로 든다)
   guard: { name: '근위대', kings: 0, tribe: 'live', b2: true, n: 3, men: 4, text: () => `큰 피해에 특수병 대신 호위 병사 ${RELICS.guard.men}명이 막아요(구간마다 ${RELICS.guard.n}번)`, cost: () => '' },
   hoard: { name: '보물 자루', kings: 0, tribe: 'build', b2: true, v: 3, text: () => `카드가 희귀 · 전설로 나올 확률 ×${RELICS.hoard.v}`, cost: () => '' },
-  boots: { name: '강행군 장화', kings: 1, tribe: 'live', b2: true, v: 1.25, pad: 1.5, text: () => `옆으로 움직이는 빠르기 +${apc(RELICS.boots.v - 1)}%(가속 발판 위 +${apc(RELICS.boots.pad - 1)}%)`, cost: () => '' },
   cryo: { name: '냉각 코일', kings: 3, tribe: 'rule', b2: true, v: 1.5, text: () => `불이 얼음을 녹이지 않고, 느려진 좀비는 불 지대에서 피해 ×${RELICS.cryo.v}`, cost: () => '' },
   powder: { name: '화약 전문가', kings: 3, tribe: 'rule', b2: true, r: 1.3, cr: 4, v: 0.6, text: () => `드럼통 폭발 반경 ×${RELICS.powder.r} · 무너진 벽 · 장갑문이 터져 둘레 ${RELICS.powder.cr}m에 벽 체력의 ${apc(RELICS.powder.v)}%`, cost: () => '' },
   ap: { name: '철갑탄', kings: 4, tribe: 'rule', b2: true, text: () => '장갑문 · 방패 · 장갑 변이에 총알이 제 피해로 들어가요', cost: () => '' },
@@ -492,7 +492,7 @@ export const RELIC_TRIBE = { build: '빌드', grow: '성장', boss: '보스', la
 /* 77절(68.4): 개편 판의 새 판에 안 나오는 유물 — 병력만 주거나(지워진다 — 68.1) 고르기 · 다시 뽑기를 더 주는 것, 그리고 자리를 넘긴 것(부활 서약 → 근위대 · 폭약 배낭 → 화약 전문가) */
 export const RELIC_CUT = ['ladder', 'loot', 'dice', 'compass', 'megaphone', 'scope', 'lucky', 'coil', 'drum', 'manual', 'pledge', 'charge'];
 /* 8-E2(STORY.md 8.1): 원정 유물의 지역(BIOMES 차례) — 그 지역에 새벽을 가져온 바퀴에 먼저 나온다 */
-export const RELIC_REGION = { boots: 0, hoard: 0, cryo: 1, ward: 1, powder: 2, ap: 2, resonator: 3, pouch: 3, guard: 4, fourth: 5 };
+export const RELIC_REGION = { hoard: 0, cryo: 1, ward: 1, powder: 2, ap: 2, resonator: 3, pouch: 3, guard: 4, fourth: 5 };
 /* 8-E3 연구소(STORY.md 10.1): 원정 판에 드는 갈래와 수치 [초안 — 같은 단계의 두 갈래를 같은 세기로 잰다(tools/endless.mjs --pair lab:n)].
    판 안의 것(LAB_RUN)만 core.newEndless opt.lab으로 들어간다. coin · sig는 판 밖(원정 정산 — lab.labMeta) */
 export const LAB = { card: 1, rr: 1, rr2: 2, crate: 1.2, trap: 0.8, trapBy: ['saw', 'fire', 'rock', 'mine'], sp: 3, spN: 1, men: 0.1 };
@@ -1022,7 +1022,7 @@ export const LORE = {
     park: { town: '놀이공원 앞 마을', free: '놀이공원 불빛이 다시 마을을 비춰요', back: '한밤의 놀이공원에 좀비 퍼레이드가 다시 시작됐어요' },
   },
 };
-/* 보스 이름(정예 = 5의 배수 레벨, 대왕 = 10의 배수 — core.js levelTag의 tag) */
+/* 보스 이름(정예 = 지역 안 5의 배수, 대왕 = 지역 끝 — core.js levelTag의 tag) */
 export const BOSS_PREFIX = { hard: '정예', super: '대왕' };
 export function bossNameOf(L, tag = '') { const b = biomeOf(L).boss; return (BOSS_PREFIX[tag] ? BOSS_PREFIX[tag] + ' ' : '') + (b ? b.name : '보스'); }
-export function biomeOf(L) { return BIOMES[Math.floor((Math.max(1, L) - 1) / 10) % BIOMES.length]; }
+export function biomeOf(L) { return BIOMES[worldOf(L) % BIOMES.length]; }   // BT-C: c1.js 지역 배치(15 · 20 · 20 · 20 · 20 · 20)

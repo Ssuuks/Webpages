@@ -43,7 +43,7 @@ for(let i=0;i<=30;i++)assert.equal(finalPrice(catalog,i),R.finCost(i));
 const capFixtures=[];
 for(let maxL=1;maxL<=61;maxL++){const d=S.defaults(); d.maxL=maxL;capFixtures.push(d);}
 for(const lvl of [1,10,11,20,21,40,41,50,51,61])for(const perfect of [false,true]) {
-  const d=S.defaults();d.maxL=61;d.cyc[2]={maxL:lvl,stars:{}};
+  const d=S.defaults();d.maxL=116;d.cyc[2]={maxL:lvl,stars:{}};
   if(perfect) d.stars=Object.fromEntries(Array.from({length:60},(_,i)=>[i+1,3]));
   capFixtures.push(d);
 }
@@ -60,7 +60,7 @@ for(const d of capFixtures) {
 // Deterministic K01 samples use identical ordered draws in original native callMany.
 let callCases=0;
 for(const seed of [0,1,7,42,999,0x12345678,0xffffffff])for(const radio of [0,2])for(const pity of [0,8,9]) {
-  const d=S.defaults();d.maxL=61;d.town.place={radio:Array(radio).fill({})};d.parts=29;d.call.pity=pity;
+  const d=S.defaults();d.maxL=116;d.town.place={radio:Array(radio).fill({})};d.parts=29;d.call.pity=pity;
   const f=oldFacts(d),s=createRoster(),state=structuredClone(s);state.call.pity=pity;
   const w=wallet({[parts]:29}),p=prepareSummon(catalog,state,f,port(w),{cmdId:'parity',count:10,seed,revision:0});
   let at=0;
@@ -76,7 +76,7 @@ for(const seed of [0,1,7,42,999,0x12345678,0xffffffff])for(const radio of [0,2])
 
 let awakeCases=0;
 for(const k of R.MATE_IDS) {
-  const id=mat(k), d=S.defaults();d.maxL=61;d.mates[k]={lv:1,star:1,sig:100,res:0};
+  const id=mat(k), d=S.defaults();d.maxL=116;d.mates[k]={lv:1,star:1,sig:100,res:0};
   let s=owned(late),w=wallet({[sig(k)]:100});
   for(let j=0;j<7;j++){
     const a=good(doIt(s,late,{type:'raise-star',id},w)), o=M.stepUp(d,k);
@@ -93,7 +93,7 @@ for(const k of R.MATE_IDS) {
   assert.equal(r.wallet.balances[pick],d.call.pick);
 }
 {
-  const d=S.defaults();d.maxL=61;d.coins=1800;d.parts=0;
+  const d=S.defaults();d.maxL=116;d.coins=1800;d.parts=0;
   let s=owned(late),w=wallet({[coin]:1800});
   for(const day of [0,0,0,1]) {
     d.town.day=day;const f=oldFacts(d), before=packLeft(catalog,s,f);
@@ -117,7 +117,7 @@ for(const k of R.MATE_IDS) {
 
 let endlessInputs=0,campaignInputs=0;
 for(const leader of R.MATE_IDS)for(const level of [1,5,6,9])for(const star of [1,3,5]) {
-  const d=S.defaults();d.maxL=61;d.cyc[2]={maxL:21,stars:{}};
+  const d=S.defaults();d.maxL=116;d.cyc[2]={maxL:21,stars:{}};
   d.upg={start:3,fire:4,coin:5};d.fin={start:2,fire:3,coin:4};
   const support=R.MATE_IDS.find(k=>k!==leader);
   d.mates[leader]={lv:level,star,res:star===5?2:0,sig:0};

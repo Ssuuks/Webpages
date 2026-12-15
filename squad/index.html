@@ -396,8 +396,12 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 .hud-coins { background: rgba(14, 10, 26, 0.65); padding: 4px 9px; border-radius: 10px; font-size: 14px; border: 2px solid var(--edge); }
 #btnPause { pointer-events: auto; width: 44px; height: 44px; border-radius: 12px; background: rgba(14, 10, 26, 0.65); border: 2px solid var(--edge); display: grid; place-items: center; }
 #btnPause::before { content: ""; width: 12px; height: 16px; border-left: 4px solid #fff; border-right: 4px solid #fff; }
-#bossBar { margin: 10px auto 0; width: min(420px, 92%); display: flex; align-items: center; gap: 8px; font-family: var(--display); font-size: 16px; text-shadow: 0 2px 0 var(--edge); }
-#bossBar .bar { flex: 1; height: 14px; border-radius: 7px; overflow: hidden; background: rgba(14, 10, 26, 0.7); border: 2px solid var(--edge); position: relative; }
+#hud.boss-intro #bossBar, #hud.boss-intro #spChips { visibility: hidden; }
+#bossBar { margin: 22px auto 0; width: min(420px, 92%); display: grid; grid-template-columns: max-content minmax(0, 1fr) auto; grid-template-rows: 22px auto; align-items: center; column-gap: 8px; row-gap: 4px; font-family: var(--display); font-size: 16px; text-shadow: 0 2px 0 var(--edge); }
+#bossName { grid-row: 1; grid-column: 1; }
+#bossPats { grid-row: 1; grid-column: 2 / 4; justify-self: start; gap: 5px; }
+#bossBar #bossEta { grid-row: 2; grid-column: 3; }
+#bossBar .bar { grid-row: 2; grid-column: 1 / 3; min-width: 0; height: 14px; border-radius: 7px; overflow: hidden; background: rgba(14, 10, 26, 0.7); border: 2px solid var(--edge); position: relative; }
 #bossBar i { position: absolute; inset: 0; background: linear-gradient(90deg, #E8384F, #FF8A5C); transform-origin: left; }
 /* 보스 체력 막대: 깎인 만큼이 흰 띠로 잠깐 남았다 줄어들고(얼마나 깎았는지 보인다), 25%마다 눈금 — 75·50(분노)·25%에서 보스가 달라진다 */
 #bossBar i { box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.28), inset 0 -3px 0 rgba(110, 26, 51, 0.35); }
@@ -413,6 +417,14 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 .boss-pats > span.past { opacity: 0.45; filter: grayscale(0.7); }
 .boss-pats > span.next { background: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55); }
 .boss-pats > span.next canvas { opacity: 0.18; }
+/* Combat HUD only: retained pattern list teaches the active attack. */
+#bossPats > span { opacity: 0.55; transform-origin: center bottom; box-shadow: 0 0 0 1px rgba(255,255,255,0.3); }
+#bossPats > span.pattern-warn { z-index: 1; opacity: 1; box-shadow: 0 0 0 2px #FFC93C, 0 0 8px #FFC93C; animation: boss-pat-warn-in 0.5s ease-out both, boss-pat-warn 0.65s 0.5s ease-in-out infinite alternate; }
+#bossPats > span.pattern-fire { z-index: 2; opacity: 1; box-shadow: 0 0 0 2px #FFF1DE, 0 0 12px #FFC93C; animation: boss-pat-fire 0.35s ease-out both; }
+@keyframes boss-pat-warn-in { from { transform: scale(2.05); } to { transform: scale(1); } }
+@keyframes boss-pat-warn { from { opacity: 0.75; } to { opacity: 1; } }
+@keyframes boss-pat-fire { from { transform: scale(2.05); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { #bossPats > span.pattern-warn { animation: none; } #bossPats > span.pattern-fire { animation: none; transform: none; } }
 .boss-pats sup { position: absolute; right: -3px; bottom: -4px; font-size: 10px; line-height: 1; color: #FFFFFF; text-shadow: 0 1px 0 var(--edge), 1px 0 0 var(--edge), -1px 0 0 var(--edge); }
 .pick-next .boss-pats { display: inline-flex; vertical-align: middle; margin-left: 4px; }
 .guide-ic { display: inline-grid; place-items: center; vertical-align: middle; margin-right: 6px; }
@@ -437,16 +449,7 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 .relic-chip i.off { opacity: 0.35; filter: grayscale(1); }
 .sp-chip.off { opacity: 0.4; filter: grayscale(1); border-style: dashed; }   /* 39.9: 떠난 특수병 */
 
-/* 터치 안내·스킬 버튼 */
-.touch-hint {
-  position: fixed; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 9; pointer-events: none;
-  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
-  font-size: 22px; color: rgba(255, 255, 255, 0.55); background: rgba(14, 10, 26, 0.25); border: 2px solid rgba(255, 255, 255, 0.2);
-  transition: background 0.1s, color 0.1s, transform 0.1s;
-}
-#touchL { left: max(18px, env(safe-area-inset-left)); }
-#touchR { right: max(18px, env(safe-area-inset-right)); }
-.touch-hint.on { background: rgba(108, 192, 255, 0.55); color: #fff; border-color: #fff; transform: scale(1.08); }
+/* 스킬 버튼 */
 #skillBtn {
   position: fixed; z-index: 11; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
   width: 76px; height: 76px; border-radius: 50%; padding: 5px;
@@ -582,7 +585,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 #bossEta.soon { color: #FFD0C4; border-color: #E8384F; animation: etaPulse 0.5s ease-in-out infinite alternate; }
 #bossEta.clash { color: #fff; background: rgba(169, 38, 68, 0.9); }
 @keyframes etaPulse { to { box-shadow: 0 0 10px 2px rgba(255, 70, 50, 0.7); } }
-@media (max-width: 380px) { #bossEta { font-size: 13px; padding: 1px 7px; } #bossBar { gap: 6px; } }
+@media (max-width: 380px) { #bossEta { font-size: 13px; padding: 1px 7px; } #bossBar { column-gap: 6px; row-gap: 4px; } }
 
 /* 근소한 패배 */
 #resNear { display: grid; gap: 6px; margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 201, 60, 0.1); border: 2px solid rgba(255, 201, 60, 0.45); }
@@ -786,13 +789,11 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   <div id="bossBar" hidden><span id="bossName">보스</span><span id="bossPats" class="boss-pats" aria-label="보스 패턴"></span><div class="bar"><b id="bossGhost"></b><i id="bossFill"></i></div><span id="bossEta" hidden role="timer"><span id="bossEtaT"></span></span></div>
   <div id="spChips" aria-label="함께하는 특수병"></div>
 </div>
-<div id="touchL" class="touch-hint" hidden aria-hidden="true">◀</div>
-<div id="touchR" class="touch-hint" hidden aria-hidden="true">▶</div>
 <button id="skillBtn" hidden aria-label="대장 스킬"><span class="face" id="skillFace"></span><span class="lbl" id="skillLbl">스킬</span></button>
-<div id="tut" hidden><div class="hands"><span class="hand"></span><span class="hand"></span></div><p id="tutText">화면 왼쪽·오른쪽을 꾹 눌러 이동</p></div>
+<div id="tut" hidden><div class="hands"><span class="hand"></span><span class="hand"></span></div><p id="tutText">화면을 누른 채 옆으로 끌어 이동</p></div>
 <div id="tip" hidden role="status"></div>
 <!-- 안내 멈춤(무한모드·캠페인 공통): 안내가 뜨면 판이 멈추고, 눌러야 이어진다(실시간으로 가려지며 지나가던 안내를 읽을 수 있게) -->
-<div id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="guideText"><div class="guide-card"><small id="guideHead">안내</small><p id="guideText"></p><button id="guideOk" class="btn primary">확인 · 눌러서 계속</button></div></div>
+<div id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="guideText"><div class="guide-card"><small id="guideHead">안내</small><p id="guideText"></p><button id="guideOk" class="btn primary">확인</button></div></div>
 <div id="rotate" role="alert"><div><span aria-hidden="true">📱</span>세로로 돌려 주세요</div></div>
 <div id="toast" hidden role="status"></div>
 <div id="arenaSpeech" class="arena-speech" hidden role="status" aria-live="polite"><b id="arenaSpeaker" hidden></b><p id="arenaWords"></p></div>

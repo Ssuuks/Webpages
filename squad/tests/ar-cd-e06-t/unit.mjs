@@ -337,13 +337,12 @@ test('E06-C flame shield reduces actual contact only; frozen medic retains heali
  assert.ok(frost.state().squad.ledger.healed>bare.state().squad.ledger.healed);
 });
 
-test('E06-B4 production boots are exclusive on lane and off lane; restore and no boots',()=>{
+test('E06-B4 forward pads leave keyboard speed unchanged; checkpoint replay',()=>{
  const stage={...stageEmpty,speed:1,pads:[{x0:-5,x1:0,z0:0,z1:50,mul:1.5}]};
  const bare=make({stage}), lane=make({stage}), off=make({stage:{...stage,pads:[{x0:1,x1:5,z0:0,z1:50,mul:1.5}]}});
- grant(lane,['relic:boots']);grant(off,['relic:boots']);
  for(let i=0;i<15;i++){bare.step({dir:-1});lane.step({dir:-1});off.step({dir:-1});}
- near(lane.state().squad.vx/bare.state().squad.vx,1.5);
- near(off.state().squad.vx/bare.state().squad.vx,1.25);
+ near(lane.state().squad.vx/bare.state().squad.vx,1);
+ near(off.state().squad.vx/bare.state().squad.vx,1);
  near(lane.state().squad.z/off.state().squad.z,1.5);
  const r=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(lane.checkpoint()))});
  for(let i=0;i<38;i++){lane.step({dir:1});r.step({dir:1});}
@@ -406,7 +405,7 @@ test('E06 approved alternatives have bound content and replacement display descr
    assert.ok(productBindings[id]?.length,id);
    assert.ok(desc.length>0,id);
  }
- assert.match(productContentDescriptions['relic:boots'],/25%.*50%/);
+ assert.equal(productContentDescriptions['relic:boots'],undefined);
  assert.match(productContentDescriptions['relic:resonator'],/12%.*30%.*0.6초/);
  assert.match(productContentDescriptions['enh:flame.legend'],/15%.*지대 밖/);
  assert.match(productContentDescriptions['supply:revive'],/출격당 1회.*100%/);

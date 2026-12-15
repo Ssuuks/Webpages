@@ -1,7 +1,7 @@
 // N01: occurrence queue and active scene checkpoint candidate. A01 owns actual
 // active admission, storage, continuation and command/receipt replay.
 import * as C from '../chronicle.js';
-import {endedCycles,maxCycle,sceneReached} from '../store.js';
+import {endedCycles,maxCycle,sceneReached,cycLevels} from '../store.js';
 import {reject,count,positive} from './progress.js';
 import {accepted,copy,frozen,record,token,narrativeProjection,own} from './narrative-context.js';
 import {eligible,conditionValue,narrativeFacts} from './narrative-condition.js';
@@ -11,7 +11,7 @@ function whereValid(w,d){
   if(!record(w))return false;
   switch(w.kind){
     case 'first':case 'after':return true;
-    case 'card':return positive(w.cycle)&&w.cycle<=maxCycle(d)&&positive(w.L)&&w.L<=60&&w.L<=(w.cycle===1?d.maxL:d.cyc?.[w.cycle]?.maxL??1);
+    case 'card':return positive(w.cycle)&&w.cycle<=maxCycle(d)&&positive(w.L)&&w.L<=cycLevels(w.cycle)&&w.L<=(w.cycle===1?d.maxL:d.cyc?.[w.cycle]?.maxL??1);
     case 'ending':return positive(w.cycle)&&w.cycle<=endedCycles(d);
     case 'event':return token(w.event);
     default:return false;
@@ -125,8 +125,8 @@ export function reduceScene(state,ctx,cmd,catalog=null){
       const queued=new Set(s.queue.map(x=>x.id));
       const next=pending(d,s,cmd.where,catalog).filter(e=>!queued.has(e.id)&&!state.seen.includes(e.id));
       const c=cmd.where.kind==='ending'?{kind:'ending-ack',cycle:cmd.where.cycle}:cmd.continuation??null;
-      // First victory recall returns to hub after all queued after-scenes.
-      const follow=cmd.where.kind==='after'&&C.recallDue(d)?{kind:'hub'}:c;
+      // Respect the caller's continuation; a recall does not override the requested destination.
+      const follow=c;
       // A01 must settle a different outstanding route before admitting a new
       // one. Null/same routes may share the batch without losing either.
       if(route&&follow&&!sameRoute(route,follow))return reject('CONTINUATION_PENDING');

@@ -7,6 +7,7 @@ import { MATES } from './roster.js';
 import { QUEST_WHO, QUEST_TEXT } from './story.js';
 import { RESCUE } from './town.js';
 import { scarred } from './defense.js';
+import { worldOf } from './c1.js';
 
 export const QUEST = { cycle: 2, bond: 2 };   // [초안]
 export const QUESTS = {
@@ -104,7 +105,7 @@ export function boardShut(d, res) {
 export function questInfo(d, c, L) {
   const q = QUESTS[L];
   if (c !== QUEST.cycle || !q) return { on: false };
-  const who = QUEST_WHO[Math.floor((L - 1) / 10)];
+  const who = QUEST_WHO[worldOf(L)];
   return { on: true, shut: !!raidDue(d) || scarred(d, 'quests'), scar: scarred(d, 'quests'), done: !!(d.quest || {})[L], who, name: MATES[who].name, text: QUEST_TEXT[q.t](q) };
 }
 export function notesInfo(d) {

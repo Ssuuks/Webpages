@@ -1,5 +1,7 @@
 # BV — 보스 아트 리마스터 작업판
 
+> **공통 부대 문장:** [디자인 정본](../../art-concepts/common-emblem/README.md) 적용. 문장이 필요한 신규/수정 아트는 정식·약식 용도 및 원본 참조 규칙을 따른다. 기존 채택/제품 상태는 변경하지 않는다.
+
 2026-12-12 사용자 결정: 우락이보다 서사가 명확한 뽀글이·빙수를 먼저 제작하고 보스별 전담 세션 분리. 아트 총괄이 진척·채택·화풍 정합을 관리한다. 기준 main `f0bbd7d3ab9d8efb44ce1b724713fc46a8b49094` (#292 반영). [ART-PIPELINE](ART-PIPELINE.md#0-아트-디렉팅-정본), [CANON](CANON.md), [보스 정본](bosses/README.md), [SCENARIO](../../lore/SCENARIO.md) 우선.
 
 ## 작업판

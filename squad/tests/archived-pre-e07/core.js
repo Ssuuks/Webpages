@@ -3849,8 +3849,9 @@ const legacyContactPorts=Object.freeze({
 });
 function legacyBossBonus(...args) { return opponents.legacyBossBonus(...args); }
 const noBoots=Object.freeze({bootScale:1});
-const withBoots=Object.freeze({bootScale:RELICS.boots.v});
-const withBoostedBoots=Object.freeze({bootScale:RELICS.boots.pad});
+// 강행군 장화(boots)는 직접 끌기 이동 뒤 빠졌다 — 옛 판 셸은 1배로 남긴다.
+const withBoots=Object.freeze({bootScale:RELICS.boots?.v??1});
+const withBoostedBoots=Object.freeze({bootScale:RELICS.boots?.pad??1});
 const noFront=Object.freeze({advanceFront:()=>false});
 const noFacilities=Object.freeze({stepFacilities:()=>{}});
 function modeSlotFacts(name,s,arg) {

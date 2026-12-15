@@ -12,8 +12,8 @@ export const SELECTS = Object.freeze(['nearest', 'mostInjured']);
 export const TRIGGERS = Object.freeze(['activation', 'projectile', 'hit', 'kill']);
 export const STATS = Object.freeze(['attack', 'attackSpeed', 'moveSpeed']);
 /** Bumped whenever any L2 rule semantics change (C01: behavior change requires explicit version). */
-export const L2_RULES_VERSION = 11;
-export const L2_SCHEMA_VERSION = 7;
+export const L2_RULES_VERSION = 12;
+export const L2_SCHEMA_VERSION = 8;
 /** S1 hit shapes (CD-E03 §6.12-11): sub-circles per entity, session-wide sub-circle total of multi-circle entities,
  *  max |offset| per axis. Hard L2 safety caps; product admission (BC) is narrower. Provisional values. */
 export const MAX_SUBCIRCLES = 8;
@@ -153,6 +153,8 @@ function semanticAbility(a, { get, fail }) {
   if (!(a.range.value > 0)) fail('range.value', 'RANGE', 'positive range required');
   if ((mode === 'target' || mode === 'point') !== Object.hasOwn(a.targeting, 'select'))
     fail('targeting.select', 'COMBINATION', 'select is required for target/point and forbidden otherwise');
+  if (a.autoTrigger === 'continuous' && (mode !== 'forward' || d !== 'projectile'))
+    fail('autoTrigger', 'COMBINATION', 'continuous fire requires a forward projectile');
   if (a.filter === 'self' && mode !== 'self') fail('filter', 'COMBINATION', 'self filter requires self targeting');
   if (a.volley.count === 1 && a.volley.spreadDeg !== 0) fail('volley.spreadDeg', 'COMBINATION', 'single volley has no spread');
   if (Object.hasOwn(a.volley, 'lane')) { const why = laneProblem(a); if (why) fail('volley.lane', why[0], why[1]); }
@@ -231,6 +233,7 @@ export const l2Contracts = Object.freeze({
         attackType: opt({ type: 'ref', namespace: 'l2attack' }), coefficient: factor,
         period: q('Sec'), range: len(),
         targeting: obj({ mode: enm(TARGETING_MODES), select: opt(enm(SELECTS)) }),
+        autoTrigger: opt(enm(['continuous', 'onTarget'])),
         filter: enm(FILTERS),
         targetLabels: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
         // S9 (rules 6): lane is checked by laneProblem (fixed keys/ranges) so the same rule serves compile and restore.

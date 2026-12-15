@@ -9,7 +9,7 @@ import { hash } from '../kernel/hash.js';
 import { keyedRng } from '../kernel/rng.js';
 import { createL2Session, restoreL2Session, MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
 import { MAX_SHAPE_CIRCLES } from './l2/contracts.js';
-import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, kitForMode, kitModLevel, kitTroopGrant, usesReferenceTroops, MOD_POINTS, MOD_OWNERS, finiteProduct, MOVE_MUL_LIMIT } from './content.js';
+import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, kitForMode, kitModLevel, kitTroopGrant, usesReferenceTroops, MOD_POINTS, MOD_OWNERS, finiteProduct } from './content.js';
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
@@ -89,7 +89,7 @@ function stageShapes(s, content, propNext = 0, gateNext = 0) {
   const rows = [];
   for (const p of s.props.slice(propNext)) {
     const d = defOf(content, p.def, 'bprop');
-    const n = BF.fieldShape(d.halfX, d.halfZ).circles?.length ?? 0;
+    const n = BF.fieldShape(p.halfX ?? d.halfX, d.halfZ).circles?.length ?? 0;
     if (n) rows.push({ z: p.z, n, prop: true });
   }
   for (const r of s.rows.slice(gateNext)) for (const c of r.cells) {
@@ -170,7 +170,7 @@ function admitStage(s, content, f) {
   });
   band(s.winds, f + '.winds', w => { if (!(Math.abs(w.vx) <= 20)) bad(f + '.winds', '|vx| <= 20'); });
   band(s.zones, f + '.zones', w => { defOf(content, w.def, 'bzone'); if (!Number.isFinite(w.x0) || !Number.isFinite(w.x1) || w.x1 < w.x0) bad(f + '.zones', 'x0 <= x1'); });
-  for (const x of s.props) { admitEncounter(x, f + '.props'); const d = defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); if (x.rewardKey !== undefined && (d.reward?.kind !== 'external' || !isSrc(x.rewardKey))) bad(f + '.props', 'external reward key'); }
+  for (const x of s.props) { admitEncounter(x, f + '.props'); if (x.halfX !== undefined) bounded(x.halfX, 0.05, 8, f + '.props.halfX'); const d = defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); if (x.rewardKey !== undefined && (d.reward?.kind !== 'external' || !isSrc(x.rewardKey))) bad(f + '.props', 'external reward key'); }
   if (!s.window || !(s.window.ahead >= 0) || !(s.window.back >= 0)) bad(f + '.window', 'ahead/back >= 0');
   if (s.arenaZ !== undefined && !Number.isFinite(s.arenaZ)) bad(f + '.arenaZ', 'finite');
   if(s.recoveryFloor!==undefined&&(!Number.isSafeInteger(s.recoveryFloor)||s.recoveryFloor<1))bad(f+'.recoveryFloor','positive integer');
@@ -318,20 +318,18 @@ function runtime(cfg, content, st0, l20, ports) {
       effectsByPoint.get(e.kind).push({inst,e});
     }
   }
-  const supportMultipliers = ['attack.mul','attack.speed','heal.mul','gain.mul','move.mul','facility.attack','kit.charge','kit.duration'];
+  const supportMultipliers = ['attack.mul','attack.speed','heal.mul','gain.mul','facility.attack','kit.charge','kit.duration'];
   const supportAbsolute = ['heal.periodic','loss.reduce','loss.contact','gate.reduce'];
   /** Contributions of a point in the fixed order: bmod declaration order, owner order, source id, then effect order. */
   function contributions(point) {
     modIndex();
     const effects=effectsByPoint.get(point);
     if(!effects)return noContributors;
-    // Terrain is evaluated against the live squad position; all other points
-    // depend only on indexed modifier levels, not their remaining time/uses.
-    const cacheable=point!=='move.mul', cached=cacheable&&pointCache.get(point);
+    // Numeric contributions depend on indexed modifier levels, not their remaining time/uses.
+    const cached=pointCache.get(point);
     if(cached)return cached;
     const out = [];
     for (const {inst,e} of effects) {
-      if (point === 'move.mul' && e.terrain !== undefined && BF.onPad(ctx) !== (e.terrain === 'pad')) continue;
       let v = e.kind === 'attack.rider' ? e.ids[inst.lv - 1] : e.kind === 'attack.profile' ? null : e.value[inst.lv - 1];
       // Only original numeric support contributions are amplified, once. Never recurse or amplify the amplifier itself.
       if (['kit','skill'].includes(inst.owner) && inst.src.startsWith('bsupport:') && (supportMultipliers.includes(point) || supportAbsolute.includes(point))) {
@@ -340,7 +338,7 @@ function runtime(cfg, content, st0, l20, ports) {
       }
       out.push({ inst, e, v });
     }
-    if(cacheable)pointCache.set(point,out);
+    pointCache.set(point,out);
     return out;
   }
   /** A count-limited contribution fired: one use; the instance ends at zero. */
@@ -566,7 +564,7 @@ function runtime(cfg, content, st0, l20, ports) {
     // R2 squad: move (pads scale the forward speed; a held defence front stops it), wind and dividers (BF), R once per
     // tick, shape only when it changes (S1), companions follow.
     const fwd = c.phase === 'arena' || st.mode.front?.hold ? 0 : ctx.stage.speed * BF.forwardMul(ctx);
-    BS.moveSquad(sq, input, fwd, finiteProduct(contributions('move.mul').map(x => x.v), MOVE_MUL_LIMIT));
+    BS.moveSquad(sq, input, fwd);
     for (const k of BF.constrainSquad(ctx, prevX)) cues.push(k);
     const R = BS.radiusOf(sq.n), shape = BS.shapeOf(R);
     if (!BS.sameShape(shape, S.l2.body(st.forces.body.l2))) { S.l2.setShape(st.forces.body.l2, shape); cues.push({ kind: 'shape', n: sq.n }); }
@@ -1153,6 +1151,10 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const p of st.field.props) {
       known('bprop', p.def, 'field.props'); linked(p, 'prop', 'field.props');
       if (p.rewardKey !== undefined) need(isSrc(p.rewardKey) && defOf(content, p.def, 'bprop').reward?.kind === 'external' && ctx.stage.props.some(x => x.def === p.def && x.rewardKey === p.rewardKey), 'field.props.rewardKey', 'supplied external key');
+      if (p.halfX !== undefined) {
+        need(Number.isFinite(p.halfX) && p.halfX >= 0.05 && p.halfX <= 8 && ctx.stage.props.some(x => x.def === p.def && x.x === p.x0 && x.halfX === p.halfX && x.rewardKey === p.rewardKey), 'field.props.halfX', 'stage half-width');
+        need(BS.sameShape(BF.fieldShape(p.halfX, defOf(content,p.def,'bprop').halfZ), l2.entity(p.l2)), 'field.props.halfX', 'body matches width');
+      }
       need(p.trig === null || (!!defOf(content, p.def, 'bprop').trigger && Number.isFinite(p.trig.at)), 'field.props.trig', 'trigger');
     }
     for (const g of st.field.gates) { linked(g, 'gate', 'field.gates'); need(!!ctx.stage.rows[g.row]?.cells[g.cell]?.shot && g.row >= st.field.row && Number.isFinite(g.v) && g.acc >= 0, 'field.gates', 'gate cell'); }

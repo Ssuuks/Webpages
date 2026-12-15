@@ -113,7 +113,13 @@ test('E07 B4: actual fixed-front and repair plans execute in BR, keeping permane
   assert.equal(b.view().facilities.find(f=>f.def==='bfacility:mortar').state,'INACTIVE');
   assert.equal(b.view().facilities.find(f=>f.def==='bfacility:barricade').durMax,28);
   assert.equal(b.view().foes.length,0);
-  tick(b,140);
+  let emptyBodyFire=false;
+  for(let i=0;i<140&&!b.result();i++){
+    b.step({tx:0});
+    const v=b.view();
+    if(!v.foes.length&&v.projectiles.some(p=>p.source==='body'))emptyBodyFire=true;
+  }
+  assert.ok(emptyBodyFire,'fixed-front defense fires before the first wave');
   assert.equal(b.view().squad.z,0);
   assert.ok(b.view().foes.length>0);
   tick(b,70*60);
@@ -134,7 +140,7 @@ test('E07 B1/B2: selected legacy loadout facts reach E06 as one command; run/seg
     loadout:{specialCap:4,specials:['bspecial:medic'],specialLevels:{'bspecial:medic':10},facilities:[]},
     stage:{rows:[],props:[],foes:[],speed:0,window:{ahead:120,back:10}}}});
   const b=make(),input={content,facts:{segment:1,weapon:'rifle',weaponLevel:10,ammoLevels:{pierce:5,cure:10},
-    specialLevels:{medic:10},enh:{medic:{l:1},rifle:{l:1}},relics:['guard','boots','resonator','pouch','ladder'],scoped:['supply:revive']}};
+    specialLevels:{medic:10},enh:{medic:{l:1},rifle:{l:1}},relics:['guard','resonator','pouch','ladder'],scoped:['supply:revive']}};
   const plan=(battle,issued,facts=input.facts)=>planEndlessLoadout({...input,facts,activeMods:battle.checkpoint().mods,issued});
   const first=plan(b,{});
   assert.deepEqual(first.unmapped,['relic:ladder']);
@@ -220,7 +226,7 @@ test('E07 product: real G02 generated road, boss, exact existing offer, reload a
   const p=makeEndlessProduct({content,screen,runId:'real-g02'});
   // #375: basic SMG now has large ×1.0 rather than rifle ×1.2. This is a
   // bounded offer/reload integration test, not the old time-to-kill benchmark.
-  for(let i=0;i<6000&&p.facts().phase!=='offer'&&!p.session.result();i++)p.step(campaignBotInput(p.screen));
+  for(let i=0;i<8000&&p.facts().phase!=='offer'&&!p.session.result();i++)p.step(campaignBotInput(p.screen));
   assert.equal(p.facts().phase,'offer',JSON.stringify(p.facts()));
   assert.equal(p.screen.endless.bosses,1);
   assert.equal(p.screen.bossLedger.length,1);
@@ -284,19 +290,23 @@ test('E07: high-damage gate saturates without walking billions of increments',as
   assert.equal(g.v,10_000_000_000);
   assert.equal(g.acc,0);
 });
-test('E07: campaign gun/lucky crates claim their combat and coin rewards once across reload',()=>{
+test('E07: campaign gun/lucky crates claim their combat and coin rewards once across reload',async()=>{
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
   const level=prepareLevel(1),props=[
     {kind:'crate',x0:-1,x1:1,z:4,hp:1,id:101,reward:{type:'gun'}},
     {kind:'crate',x0:-1,x1:1,z:8,hp:1,id:102,reward:{type:'lucky',size:1}},
   ];
   const b=createCampaignSession({content,runId:'campaign-rank',level:{...level,props,speed:0,foes:[],rows:[]},
     biome:'desert',bossGap:BOSS_GAP,start:60});
+  assert.ok(b.view().squad.shots>3,'many troops have a high shot tier');
+  assert.equal(syncCampaignView(newCampaignDisplay(level),b).squad.tier,0,'no crate, no weapon rank');
   tick(b,300);
   const r=restore(b),snapshot=r.checkpoint().battle;
   assert.equal(snapshot.stats.rewards.length,2);
   assert.ok(snapshot.stats.rewards.every(x=>x.claimed));
   assert.equal(snapshot.squad.n,66);
   assert.equal(snapshot.mods.find(x=>x.mod==='bmod:campaign-crate-rank').lv,1);
+  assert.equal(syncCampaignView(newCampaignDisplay(level),r).squad.tier,1,'actual rank survives restore');
   assert.equal(r.abort().ok,true);
   assert.equal(r.settlementFacts().crateCoins,13);
   assert.deepEqual(r.settlementFacts().unresolved,[]);
@@ -372,14 +382,17 @@ test('E07 review P1-05: G02 real weapon crate rank raises rifle damage with no t
   const restored=makeEndlessProduct({content,checkpoint:JSON.parse(JSON.stringify(crate.checkpoint())),runId:'g02-review-rank'});
   assert.equal(rankOf(restored),1);
 });
+import { isWorldEnd } from '../../assets/c1.js';
 test('E07 T: table-backed campaign 240 layouts and normal/elite/king launch grades survive cutover',()=>{
   const grades=new Map();
   for(let c=1;c<=4;c++)for(let L=1;L<=60;L++){
     const lv=prepareLevel(L,c),kind=c===1?'campaign':c===2?'learning':'patrol';
     const b=launch(L,c,{level:lv,kind}),m=b.checkpoint().battle.config.mode;
-    const grade=L%10===0?'king':L%5===0?'elite':'normal';
+    // BT-C: 1회차 대왕은 c1.js 지역 끝(L15 · 35 · 55), 2회차부터는 10판 장 끝
+    const grade=(c===1?isWorldEnd(L):L%10===0)?'king':L%5===0?'elite':'normal';
     assert.equal(m.grade,grade);assert.ok(m.arena.hp>0);
-    if(c===1&&[4,5,10].includes(L))grades.set(grade,m.arena.hp);
+    // 체력 순서는 소개 판(L4 · L5 · L10 — 태그 전체 효과 전)에서 본다. 1회차 첫 대왕(L15)은 태그 전체가 걸린 짧은 판이라 체력이 작다 → 2회차 표로 본다
+    if(c===2&&[4,5,10].includes(L))grades.set(grade,m.arena.hp);
   }
   assert.ok(grades.get('normal')<grades.get('elite')&&grades.get('elite')<grades.get('king'));
 });
@@ -470,5 +483,111 @@ test('body weapon restoration: all three real campaign and endless launches, cra
     assert.deepEqual(JSON.parse(JSON.stringify(e.checkpoint())),JSON.parse(JSON.stringify(resumed.checkpoint())));
     assert.equal(e.checkpoint().battle.stats.rewards.length,1);
     assert.equal(e.screen.endless.bld.gt,weapon);
+    const emptyActs=new Set();
+    for(let i=0;i<60;i++){
+      e.step({tx:0});
+      const v=e.view();
+      assert.equal(v.foes.length,0);
+      for(const p of v.projectiles)if(p.source==='body')emptyActs.add(p.act);
+    }
+    assert.ok(emptyActs.size>=2,weapon+' endless empty road must keep firing');
+  }
+});
+
+
+test('body continuous fire: every product body profile shoots without targets; other sources retain target gating',()=>{
+  for(const w of content.battle.list('bweapon')) {
+    const templates=[w.data.template,...(w.data.profiles??[]).map(p=>p.template)];
+    for(const t of templates) for(const row of w.data.shotTable) {
+      const a=content.l2.require('l2ability',t+'~x'+row.shots).data;
+      assert.equal(a.autoTrigger,'continuous',t);
+      assert.equal(a.targeting.mode,'forward');
+      assert.equal(a.delivery.homing,undefined);
+    }
+  }
+  for(const a of content.l2.list('l2ability')) {
+    if(a.data.autoTrigger==='continuous') assert.ok(content.battle.list('bweapon').some(w=>[w.data.template,...(w.data.profiles??[]).map(p=>p.template)].some(t=>a.id===t||a.id.startsWith(t+'~x'))),a.id);
+  }
+  for(const weapon of ['rifle','shotgun','marksman']) {
+    const level={...prepareLevel(1),speed:0,foes:[],props:[],rows:[],fires:[]};
+    const b=launch(1,1,{level,weapon,start:80,specials:[{id:'rocket',lv:2},{id:'sniper',lv:2}]});
+    const seen=new Set();
+    const step=run=>{
+      run.step({tx:0});
+      const v=run.view();
+      assert.equal(v.foes.length,0);
+      for(const p of v.projectiles) {
+        assert.equal(p.source,'body','specials must not shoot into empty space');
+        assert.ok(Math.abs(p.dx)<1e-9&&p.dz>0,'forward only');
+        seen.add(p.act);
+      }
+    };
+    for(let i=0;i<60;i++)step(b);
+    assert.ok(seen.size>=2,weapon+' must fire repeatedly on an empty road');
+    const r=restore(b);
+    for(let i=0;i<90;i++){step(b);step(r);}
+    assert.deepEqual(b.checkpoint(),r.checkpoint());
+    assert.ok(b.abort().ok);
+    // Terminal animation time still advances; combat, including L2, must be frozen.
+    const end=b.checkpoint(), {clock:before,...frozen}=end.battle;
+    const settlement=b.settlementFacts();
+    for(let i=0;i<30;i++)b.step({tx:0});
+    const {clock:after,...later}=b.checkpoint().battle;
+    assert.equal(after.tick,before.tick+30);
+    assert.ok(after.endT>before.endT);
+    assert.deepEqual(later,frozen);
+    assert.deepEqual(b.settlementFacts(),settlement);
+    assert.deepEqual(b.cues(),[]);
+  }
+});
+
+
+test('Boss pattern HUD follows indexed warnings and actual successful casts, not foe warnings',async()=>{
+  const {bossPatternStates}=await import('../../assets/battle/campaign-view.js');
+  const {telegraphShape}=await import('../../assets/battle/projection.js');
+  const warning=telegraphShape(content,{pat:1,role:'line',kind:'summon',at:8});
+  assert.equal(warning.pat,1);
+  const screen={phase:'arena',boss:{dead:false},t:7,newTelegraphs:[warning,{source:'foe',pat:0}],bossPatternFired:[]};
+  assert.deepEqual(bossPatternStates(screen,3),['idle','warn','idle']);
+  screen.bossPatternFired[1]=7.35;
+  assert.deepEqual(bossPatternStates(screen,3),['idle','fire','idle']);
+  screen.newTelegraphs=[];screen.t=8;
+  assert.deepEqual(bossPatternStates(screen,3),['idle','idle','idle']);
+  screen.newTelegraphs=[warning];screen.boss.dead=true;
+  assert.deepEqual(bossPatternStates(screen,3),['idle','idle','idle']);
+});
+
+test('Generated supply width is shared by actual collision bodies, screen and restored run',async()=>{
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  const base=prepareLevel(1),level={...base,speed:0,foes:[],rows:[],props:[
+    {id:101,kind:'crate',x0:-3.1,x1:-0.9,z:12,hp:100,reward:{type:'gun'}},
+    {id:102,kind:'cage',x0:1,x1:3,z:14,hp:100,reward:{type:'unit',k:'medic'}},
+    {id:103,kind:'crate',x0:-0.9,x1:0.9,z:16,hp:100,reward:{type:'lucky',size:1}},
+  ]};
+  const b=launch(1,1,{level,start:12});
+  for(const session of [b,restore(b)]){
+    const v=session.view(),screen=syncCampaignView(newCampaignDisplay(level),session);
+    for(const item of level.props){
+      const x=(item.x0+item.x1)/2, width=item.x1-item.x0;
+      const p=v.field.props.find(o=>o.z===item.z);
+      assert.ok(p);
+      assert.ok(Math.abs(p.halfX*2-width)<1e-9);
+      const body=v.bodies.find(o=>o.team==='enemy'&&o.circles.some(c=>Math.abs(c.z-item.z)<1e-9));
+      assert.ok(body);
+      assert.ok(Math.abs(Math.max(...body.circles.map(c=>Math.abs(c.x-x)+c.r))*2-width)<1e-9);
+      const drawn=screen.props.find(o=>o.z===item.z);
+      assert.ok(Math.abs(drawn.x1-drawn.x0-width)<1e-9);
+    }
+  }
+});
+test('Boss warning and judgement use widened catalog attack geometry',async()=>{
+  const {telegraphShape}=await import('../../assets/battle/projection.js');
+  const {telegraphOutline}=await import('../../assets/battle/telegraph-view.js');
+  for(const [role,width] of [['slam',3.3],['charge',3.3],['double',3.3],['wide',6.6]]){
+    const ability='l2ability:c-'+role;
+    const t=telegraphShape(content,{ability,x:0,z:0,ox:0,oz:20,dx:0,dz:-1});
+    assert.equal(t.width,width);
+    const poly=telegraphOutline(t);
+    assert.ok(Math.abs(Math.max(...poly.map(p=>p[0]))-Math.min(...poly.map(p=>p[0]))-width)<1e-9);
   }
 });

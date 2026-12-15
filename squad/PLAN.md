@@ -6,6 +6,8 @@
 
 **제품 경계 (확정):** 2026-12-11 사용자 결정: 운영 배포판 없음. `main`의 `squad/`가 유일한 활성 제품 개발 경로이며 기존 JavaScript ESM·무빌드 구조를 유지한다(JSDoc/checkJs 등 개발 전용 검증 허용). `squad-v2/` 신설 및 장기 통합 브랜치 불필요; 작업별 PR을 main에 순차 반영한다. #276(`852774c98665797137cc8087a9433403dfa4b3c1`)은 분석 전용 동결 정본으로 머지/개발 금지, #280의 제품 SHA `c8e037a9b3da520f09ee154a573154ffab7cd5df`는 독립 실행 oracle, `squad-next/`는 동결된 선택적 재사용 자산이다. 기존 기능·규칙·검증 기준은 보존하되 파일/함수/상태 구조는 재편하고 대체 완료 코드는 제거한다. 구 저장 마이그레이션·하위호환·병행 운영 불필요; 신규 저장/복구 계약은 유지한다. 구현 착수 및 최종 출시 승인은 별도.
 
+**2026-12-14 제품 완성 3트랙:** 마을(VD)·비주얼노벨(VN)·전투(BT)를 독립 설계/제품 작업으로 분리하고 공통 AR/저장·경제·진행도 및 최종 통합 게이트는 유지한다. [3트랙 관리·소유권·착수 설계안](work/product-design/PRODUCT-TRACKS.md)을 트랙 공통 진입점으로 사용한다. 세부 상태는 각 소유 작업판에서 관리한다. #389의 개발 브랜치 승계와 #390 기술 규격 분리, AR-EQ/S9~S10 잔여는 총괄이 확인하며 설계 병렬화가 제품 구현/출시 승인을 대체하지 않는다.
+
 ## 0. 작업판
 
 이 표는 전체 프로젝트의 **현재 할 일과 게이트만** 관리한다. 세부 진척/수치/원고/테스트는 해당 소유 정본에서 관리하고 여기에 복제하지 않는다. 모든 세션은 착수 전 최신 main의 AGENTS.md와 이 표를 확인하고 열린 PR/담당 중복을 확인한다. 명시된 사용자 지시가 있는 경우 해당 승인 범위가 우선한다.
@@ -36,6 +38,9 @@
 | BR11 | 최종 기술·플레이·출시 검증 | 테스트/총괄 | BR10, CD-BAL, S-DONE/A-DONE, G1/G2 | 보류 | P0/P1 해결, 사용자 출시 승인 |
 | BR4 | C2 상세 분량·공개/해금 앵커 및 승인 원고, 필수 정합만 보완 | 서사 총괄 | 정본의 승인 게이트 | 진행 | [서사 진입점](work/base-remaster/BR4-NARRATIVE-INDEX.md), [ROADMAP](work/base-remaster/BR4-ROADMAP.md) |
 | BR-A1/A2/A3 · BR8/9 | 재사용 우선 에셋 확보·채택·납품, 필수 결손 및 표시 규격 대응. 실제 제품 적용은 별도 | 아트 총괄/전담 | 승인 원고 및 AP 게이트 | 진행 | [ART-PIPELINE](work/base-remaster/ART-PIPELINE.md), [#254](https://github.com/Ssuuks/Webpages/pull/254), [#258](https://github.com/Ssuuks/Webpages/pull/258); 신규 보스 리마스터와 정합 |
+| VD | 마을 제품 완성 — P01 최초 정착 우선, 이후 영역 확장·생활 | VD 총괄/UX/엔진, VN·BT 연계 | 공통 진행·정착 query, M/N/A01; 구버전 호환 제외 | P01 실행판·PR 인수 통합 및 격리 미리보기; 다음 V3 대표 마을 이미지 채택 → V1 역설계/제품 구현 | [P01 실행판](work/village-design/VD-FIRST-VILLAGE-SLICE.md) · [공간 미리보기](work/village-design/preview.html) · [기존 계획](work/village-design/VD-REMASTER-PLAN.md) |
+| VN | 비주얼노벨 표현 리마스터 — 기존 N01~03/C01 인수, 대화·스프라이트·CG·서사 데이터 통합 | 설계 총괄/UX/서사/엔진/테스트 | #357/#363, U02-N, 승인 원고 및 ST-04/06·BR10 | 제안 — VN-01~02 설계 | [3트랙 §5](work/product-design/PRODUCT-TRACKS.md#5-vn--비주얼노벨-리마스터-소중) |
+| BT | 전투 제품 완성 — CD/AR 잔여 인수, 표현·UX·에셋·판 콘텐츠·성능 | 설계 총괄/UX/엔진/아트/테스트 | CD-E08, S9 승계, #390 U02-B 및 ST-04/06·BR10 | 진행 — BT-A~E 1차(C1 115판 플레이 경로) PR 검토 대기, 실제 브라우저·Galaxy 확인 남음 | [BT 작업판](work/product-design/BT-COMBAT-PRODUCT-PLAN.md) · [3트랙 §6](work/product-design/PRODUCT-TRACKS.md#6-bt--전투-제품-완성-중) |
 
 ### 0.1 완료 작업 기록 (재착수 금지)
 

@@ -21,7 +21,6 @@ export const RAMP = {
   blush: '#FF8FA8',
   team: ['#DDF3FF', '#6CC0FF', '#3E8BEA', '#2B5EB8', '#2D3D74'],
   pack: ['#E2AE62', '#A8733C'],
-  boots: '#5A3B2E',
   gun: '#596277',
   zgreen: ['#C9E36A', '#8FD16A', '#5E9E4B'],
   zcloth: ['#9A73D1', '#6A4BA0', '#4A3D6E'],
@@ -768,10 +767,9 @@ export const ICONS = {
   relic_charge: ['......Y..', '.....fY..', '....k....', '.RRkRRR..', 'RRRRRRRR.', 'RhRRhRRh.', 'RRRRRRRR.', 'kkkkkkkk.', 'RRRRRRRR.'],
   relic_ladder: ['.w.....w.', '.wwwwwww.', '.w.....w.', '.w.....w.', '.wwwwwww.', '.w.....w.', '.w.....w.', '.wwwwwww.', '.w.....w.'],
   relic_lucky: ['...yyy...', '.yY111Yy.', 'yY11211Yd', 'y1121211d', 'y2222222d', 'y1121211d', 'yY11211Yd', '.yYY2YYd.', '...ddd...'],
-  /* 77절 새 유물: 근위대 = 금빛 투구 · 보물 자루 = 금테 보물 상자 · 강행군 장화 = 갈색 장화 · 냉각 코일 = 얼음 결정 · 화약 전문가 = 심지 붙은 화약통 · 철갑탄 = 끝이 뾰족한 탄두 */
+  /* 77절 새 유물: 근위대 = 금빛 투구 · 보물 자루 = 금테 보물 상자 · 냉각 코일 = 얼음 결정 · 화약 전문가 = 심지 붙은 화약통 · 철갑탄 = 끝이 뾰족한 탄두 */
   relic_guard: ['..ddddd..', '.dyyyyyd.', 'dyyyyyyyd', 'dyRRRRRyd', 'dyyyyyyyd', 'ddddddddd', '.d.d.d.d.', '.d.d.d.d.', '.ddddddd.'],
   relic_hoard: ['.........', '.yyyyyyy.', 'yYYYYYYYy', 'yYRYYYRYy', 'yyyyKyyyy', 'yhhhhhhhy', 'yhhhhhhhy', 'yhhhhhhhy', '.yyyyyyy.'],
-  relic_boots: ['.www.....', '.wNw.....', '.wNw.....', '.wNw.....', '.wNNw....', '.wNNNwww.', 'wNNNNNNNw', 'wNNNNNNNw', '.kkkkkkk.'],
   relic_cryo: ['....c....', '.c..c..c.', '..c.c.c..', '..ccCcc..', 'cccCWCccc', '..ccCcc..', '..c.c.c..', '.c..c..c.', '....c....'],
   relic_powder: ['....Y....', '...fY....', '....k....', '..hhhhh..', '.hRRRRRh.', 'hRRRRRRRh', 'hhhhhhhhh', 'hRRRRRRRh', '.hhhhhhh.'],
   relic_ap: ['....G....', '...GGG...', '...GGG...', '..gGGGg..', '..ggggg..', '..qqqqq..', '..qqqqq..', '..qqqqq..', '..kkkkk..'],

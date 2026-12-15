@@ -316,23 +316,36 @@ export function createGround() {
   }
 
   /* u32: 버퍼 픽셀, view: 버퍼 픽셀 기준 카메라 */
-  function draw(u32, BW, BH, view, b, camX, quality = 'high') {
+  function draw(u32, BW, BH, view, b, camX, quality = 'high', pixelScale = 1) {
     const p = palOf(b);
     const hz = view.horizon;
     const sy = view.shakeY | 0, sx = view.shakeX | 0;
     const hzI = Math.max(0, Math.min(BH, Math.ceil(hz + sy)));
     const off = Math.round(camX * 3);
-    const rows = Math.max(1, Math.min(BH, Math.ceil(hz)) + 4);
-    const hzR = Math.round(hz);
-    const bk = `${BW}|${rows}|${hzR}|${b.sky[0]}|${quality}`;
-    if (bk !== baseKey) { buildBase(BW, rows, hzR, p, quality); baseKey = bk; skyKey = ''; }
+    // 원본 하늘·산·관람차는 픽셀 좌표에 의존하므로 기존 크기로 유지.
+    // 도로/지면은 실제 2배 픽셀에서 직접 계산하고 하늘만 nearest 확대한다.
+    const sw = BW / pixelScale, sh = BH / pixelScale, skyHz = hz / pixelScale;
+    const rows = Math.max(1, Math.min(sh, Math.ceil(skyHz)) + 4);
+    const hzR = Math.round(skyHz);
+    const bk = `${sw}|${rows}|${hzR}|${b.sky[0]}|${quality}`;
+    if (bk !== baseKey) { buildBase(sw, rows, hzR, p, quality); baseKey = bk; skyKey = ''; }
     const key = bk + '|' + off;
-    if (key !== skyKey) { buildSky(BW, rows, hzR, off, p); skyKey = key; }
-    // 하늘(흔들림은 줄 단위로 밀어서)
-    if (sy === 0) u32.set(sky.subarray(0, hzI * BW), 0);
-    else for (let y = 0; y < hzI; y++) {
-      const src = Math.max(0, Math.min(skyRows - 1, y - sy));
-      u32.set(sky.subarray(src * skyW, src * skyW + BW), y * BW);
+    if (key !== skyKey) { buildSky(sw, rows, hzR, off, p); skyKey = key; }
+    if (pixelScale === 1) {
+      if (sy === 0) u32.set(sky.subarray(0, hzI * BW), 0);
+      else for (let y = 0; y < hzI; y++) {
+        const src = Math.max(0, Math.min(skyRows - 1, y - sy));
+        u32.set(sky.subarray(src * skyW, src * skyW + BW), y * BW);
+      }
+    } else {
+      let lastSrc = -1;
+      for (let y = 0; y < hzI; y++) {
+        const src = Math.max(0, Math.min(skyRows - 1, Math.floor((y - sy) / pixelScale)));
+        const row = y * BW;
+        if (src === lastSrc) { u32.copyWithin(row, row - BW, row); continue; }
+        for (let x = 0; x < BW; x++) u32[row + x] = sky[src * skyW + Math.floor(x / pixelScale)];
+        lastSrc = src;
+      }
     }
     const h = view.camH, sin = view.sin, cos = view.cos, F = view.F;
     const cyy = view.cy + sy;
