@@ -382,7 +382,8 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/art-concepts/br-boss/urak/DESIGN.md",
-        "source:squad/art-concepts/br-boss/urak/manifest.json"
+        "source:squad/art-concepts/br-boss/urak/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -398,7 +399,8 @@
       "subjectId": "crown",
       "refs": [
         "world:C1-P01",
-        "source:squad/lore/SCENARIO.md#C1-P01"
+        "source:squad/lore/SCENARIO.md#C1-P01",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -542,7 +544,8 @@
         "world:C1-P02",
         "source:squad/lore/SCENARIO.md#C1-P02",
         "source:squad/art-concepts/br-boss/bingsu/DESIGN.md",
-        "source:squad/art-concepts/br-boss/bingsu/manifest.json"
+        "source:squad/art-concepts/br-boss/bingsu/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -664,7 +667,8 @@
         "world:C1-P03",
         "source:squad/lore/SCENARIO.md#C1-P03",
         "source:squad/art-concepts/br-boss/jangchang/DESIGN.md",
-        "source:squad/art-concepts/br-boss/jangchang/manifest.json"
+        "source:squad/art-concepts/br-boss/jangchang/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -752,7 +756,8 @@
         "world:C1-P04",
         "source:squad/lore/SCENARIO.md#C1-P04",
         "source:squad/art-concepts/br-boss/bogeul/DESIGN.md",
-        "source:squad/art-concepts/br-boss/bogeul/manifest.json"
+        "source:squad/art-concepts/br-boss/bogeul/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -1525,7 +1530,8 @@
         "subject:last-parade",
         "source:squad/lore/SCENARIO.md#후반-메인-시나리오",
         "source:squad/art-concepts/br-boss/parade/DESIGN.md",
-        "source:squad/art-concepts/br-boss/parade/manifest.json"
+        "source:squad/art-concepts/br-boss/parade/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "HOLD",
@@ -1595,7 +1601,8 @@
         "feature:BT02",
         "source:squad/art-concepts/remaster/batches/A20/manifest.json",
         "source:squad/work/base-remaster/ART-PIPELINE.md",
-        "source:squad/art-concepts/common-emblem/manifest.json"
+        "source:squad/art-concepts/common-emblem/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "HOLD",
@@ -1616,7 +1623,8 @@
         "feature:BT02",
         "feature:BT04",
         "source:squad/art-concepts/br-foe/common/DESIGN.md",
-        "source:squad/art-concepts/br-foe/common/manifest.json"
+        "source:squad/art-concepts/br-foe/common/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "HOLD",
@@ -1634,7 +1642,8 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
-        "feature:BT04"
+        "feature:BT04",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "HOLD",
@@ -1652,7 +1661,8 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
-        "feature:BT04"
+        "feature:BT04",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "HOLD",
@@ -1674,7 +1684,8 @@
         "scene:join_mungchi",
         "feature:BT02",
         "feature:BT03",
-        "source:squad/art-concepts/br-character/mungchi/manifest.json"
+        "source:squad/art-concepts/br-character/mungchi/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "HOLD",
@@ -1694,7 +1705,8 @@
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
         "actor:mungchi",
         "feature:BT02",
-        "feature:BT03"
+        "feature:BT03",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "READY",
@@ -1712,7 +1724,8 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
-        "feature:BT02"
+        "feature:BT02",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "READY",
@@ -1730,7 +1743,8 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
-        "feature:BT02"
+        "feature:BT02",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "READY",
@@ -1748,7 +1762,8 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
-        "feature:BT02"
+        "feature:BT02",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "READY",
@@ -1767,7 +1782,8 @@
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
         "feature:BT02",
-        "feature:BT03"
+        "feature:BT03",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "READY",
@@ -1786,7 +1802,8 @@
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
         "feature:BT02",
-        "feature:BT04"
+        "feature:BT04",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "READY",
@@ -1804,7 +1821,8 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
-        "feature:BT04"
+        "feature:BT04",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "READY",
@@ -1824,7 +1842,8 @@
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
         "feature:AS01",
         "source:squad/art-concepts/br-world/c1-p01/DESIGN.md",
-        "source:squad/art-concepts/br-world/c1-p01/manifest.json"
+        "source:squad/art-concepts/br-world/c1-p01/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "A3",
       "status": "READY",
@@ -1844,7 +1863,8 @@
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
         "feature:AS01",
         "source:squad/art-concepts/br-world/c1-p01/DESIGN.md",
-        "source:squad/art-concepts/br-world/c1-p01/manifest.json"
+        "source:squad/art-concepts/br-world/c1-p01/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "A3",
       "status": "READY",
@@ -1863,7 +1883,8 @@
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
         "feature:AS01",
-        "feature:BT02"
+        "feature:BT02",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "A3",
       "status": "READY",
@@ -1881,7 +1902,8 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
-        "feature:AS01"
+        "feature:AS01",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "A3",
       "status": "READY",
@@ -1902,7 +1924,8 @@
         "feature:BT02",
         "feature:BT04",
         "feature:BT03",
-        "feature:AS01"
+        "feature:AS01",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "UX",
       "status": "READY",
@@ -1922,7 +1945,8 @@
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
         "actor:mungchi",
         "feature:BT02",
-        "feature:BT03"
+        "feature:BT03",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "UX",
       "status": "READY",
@@ -1943,7 +1967,8 @@
         "feature:BT06",
         "feature:SV01",
         "feature:ST02",
-        "feature:AS01"
+        "feature:AS01",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "UX",
       "status": "READY",
@@ -1981,7 +2006,8 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/art-concepts/br-foe/common/DESIGN.md",
-        "source:squad/art-concepts/br-foe/common/manifest.json"
+        "source:squad/art-concepts/br-foe/common/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -1999,7 +2025,8 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/art-concepts/br-foe/common/DESIGN.md",
-        "source:squad/art-concepts/br-foe/common/manifest.json"
+        "source:squad/art-concepts/br-foe/common/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2017,7 +2044,8 @@
         "world:C1-P02",
         "source:squad/lore/SCENARIO.md#C1-P02",
         "source:squad/art-concepts/br-world/c1-p02/DESIGN.md",
-        "source:squad/art-concepts/br-world/c1-p02/manifest.json"
+        "source:squad/art-concepts/br-world/c1-p02/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2035,7 +2063,8 @@
         "world:C1-P02",
         "source:squad/lore/SCENARIO.md#C1-P02",
         "source:squad/art-concepts/br-world/c1-p02/DESIGN.md",
-        "source:squad/art-concepts/br-world/c1-p02/manifest.json"
+        "source:squad/art-concepts/br-world/c1-p02/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2053,7 +2082,8 @@
         "world:C1-P03",
         "source:squad/lore/SCENARIO.md#C1-P03",
         "source:squad/art-concepts/br-world/c1-p03/DESIGN.md",
-        "source:squad/art-concepts/br-world/c1-p03/manifest.json"
+        "source:squad/art-concepts/br-world/c1-p03/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2071,7 +2101,8 @@
         "world:C1-P03",
         "source:squad/lore/SCENARIO.md#C1-P03",
         "source:squad/art-concepts/br-world/c1-p03/DESIGN.md",
-        "source:squad/art-concepts/br-world/c1-p03/manifest.json"
+        "source:squad/art-concepts/br-world/c1-p03/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2089,7 +2120,8 @@
         "world:C1-P04",
         "source:squad/lore/SCENARIO.md#C1-P04",
         "source:squad/art-concepts/br-foe/common/DESIGN.md",
-        "source:squad/art-concepts/br-foe/common/manifest.json"
+        "source:squad/art-concepts/br-foe/common/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2107,7 +2139,8 @@
         "world:C1-P04",
         "source:squad/lore/SCENARIO.md#C1-P04",
         "source:squad/art-concepts/br-world/c1-p04/DESIGN.md",
-        "source:squad/art-concepts/br-world/c1-p04/manifest.json"
+        "source:squad/art-concepts/br-world/c1-p04/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2125,7 +2158,8 @@
         "world:C1-P04",
         "source:squad/lore/SCENARIO.md#C1-P04",
         "source:squad/art-concepts/br-world/c1-p04/DESIGN.md",
-        "source:squad/art-concepts/br-world/c1-p04/manifest.json"
+        "source:squad/art-concepts/br-world/c1-p04/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2143,7 +2177,8 @@
         "world:C1-P05",
         "source:squad/lore/SCENARIO.md#C1-P05",
         "source:squad/art-concepts/br-world/c1-p05/DESIGN.md",
-        "source:squad/art-concepts/br-world/c1-p05/manifest.json"
+        "source:squad/art-concepts/br-world/c1-p05/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "HOLD",
@@ -2162,7 +2197,8 @@
         "source:squad/lore/SCENARIO.md#C1-P05",
         "source:squad/work/base-remaster/bosses/hareuruk.md",
         "source:squad/art-concepts/br-boss/hareuruk/DESIGN.md",
-        "source:squad/art-concepts/br-boss/hareuruk/manifest.json"
+        "source:squad/art-concepts/br-boss/hareuruk/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2181,7 +2217,8 @@
         "source:squad/lore/SCENARIO.md#C1-P06",
         "source:squad/work/base-remaster/bosses/gomgom.md",
         "source:squad/art-concepts/br-boss/gomgom/DESIGN.md",
-        "source:squad/art-concepts/br-boss/gomgom/manifest.json"
+        "source:squad/art-concepts/br-boss/gomgom/manifest.json",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2197,7 +2234,8 @@
       "subjectId": "wall",
       "refs": [
         "world:C1-P01",
-        "source:squad/lore/SCENARIO.md#C1-P01"
+        "source:squad/lore/SCENARIO.md#C1-P01",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2213,7 +2251,8 @@
       "subjectId": "shot-gate",
       "refs": [
         "world:C1-P01",
-        "source:squad/lore/SCENARIO.md#C1-P01"
+        "source:squad/lore/SCENARIO.md#C1-P01",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2229,7 +2268,8 @@
       "subjectId": "crate",
       "refs": [
         "world:C1-P01",
-        "source:squad/lore/SCENARIO.md#C1-P01"
+        "source:squad/lore/SCENARIO.md#C1-P01",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2245,7 +2285,8 @@
       "subjectId": "cage",
       "refs": [
         "world:C1-P01",
-        "source:squad/lore/SCENARIO.md#C1-P01"
+        "source:squad/lore/SCENARIO.md#C1-P01",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2261,7 +2302,8 @@
       "subjectId": "armored-door",
       "refs": [
         "world:C1-P02",
-        "source:squad/lore/SCENARIO.md#C1-P02"
+        "source:squad/lore/SCENARIO.md#C1-P02",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2277,7 +2319,8 @@
       "subjectId": "drum",
       "refs": [
         "world:C1-P03",
-        "source:squad/lore/SCENARIO.md#C1-P03"
+        "source:squad/lore/SCENARIO.md#C1-P03",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2293,7 +2336,8 @@
       "subjectId": "drum-roll",
       "refs": [
         "world:C1-P03",
-        "source:squad/lore/SCENARIO.md#C1-P03"
+        "source:squad/lore/SCENARIO.md#C1-P03",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2309,7 +2353,8 @@
       "subjectId": "saw",
       "refs": [
         "world:C1-P03",
-        "source:squad/lore/SCENARIO.md#C1-P03"
+        "source:squad/lore/SCENARIO.md#C1-P03",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2325,7 +2370,8 @@
       "subjectId": "poison-pool",
       "refs": [
         "world:C1-P04",
-        "source:squad/lore/SCENARIO.md#C1-P04"
+        "source:squad/lore/SCENARIO.md#C1-P04",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2341,7 +2387,8 @@
       "subjectId": "boulder",
       "refs": [
         "world:C1-P04",
-        "source:squad/lore/SCENARIO.md#C1-P04"
+        "source:squad/lore/SCENARIO.md#C1-P04",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -2357,7 +2404,8 @@
       "subjectId": "fire",
       "refs": [
         "world:C1-P05",
-        "source:squad/lore/SCENARIO.md#C1-P05"
+        "source:squad/lore/SCENARIO.md#C1-P05",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "HOLD",
@@ -2373,7 +2421,8 @@
       "subjectId": "shutter",
       "refs": [
         "world:C1-P05",
-        "source:squad/lore/SCENARIO.md#C1-P05"
+        "source:squad/lore/SCENARIO.md#C1-P05",
+        "source:squad/work/base-remaster/ART-TECH-SPEC.md"
       ],
       "owner": "combat",
       "status": "HOLD",
