@@ -174,3 +174,105 @@
   background:url("./ux-r-art/ux-r-management-nav-v01.webp") 100% 0/400% 100% no-repeat;pointer-events:none;
 }
 @media(max-width:350px){#scrHero #heroDetail:not(:empty){border-width:9px;padding:5px}}
+
+/* UX-R-LAYOUT-02 — actual product composition, no changes to progression. */
+#scrTown[data-presettle]{
+  display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(100px,1fr) auto;
+  align-items:stretch;justify-items:center;gap:0;
+  background:linear-gradient(180deg,#0b1527cc 0%,#0b152730 38%,#0b15276e 66%,#0b1527fa 100%),url("./town/ridge.webp") center/cover no-repeat;
+}
+#scrTown[data-presettle] .town-head{grid-row:1;grid-column:1;min-width:0;gap:8px;align-self:start;padding: max(10px,env(safe-area-inset-top)) 12px 0}
+#scrTown[data-presettle] .town-res{background:transparent;padding:0;max-width:100%;flex-wrap:wrap;justify-content:center}
+#scrTown[data-presettle] .town-res>span{padding:5px 10px;border:1px solid #b49a6960;border-radius:6px;font-variant-numeric:tabular-nums}
+#scrTown[data-presettle] .town-next{margin-top:0;max-width:100%;font-size:12px;border-radius:6px}
+#scrTown[data-presettle]::before{
+  grid-row:2;grid-column:1;order:unset;align-self:stretch;justify-self:stretch;
+  width:100%;height:auto;min-height:100px;margin:0;z-index:0;
+  background-size:auto 91%;background-position:center;
+  filter:drop-shadow(0 8px 18px #03081380);
+}
+#scrTown[data-presettle]:has(#tLeaderFace[data-id="mungchi"])::before{
+  background-size:contain;background-position:center bottom;
+}
+#scrTown[data-presettle] .town-strip{
+  grid-row:3;grid-column:1;align-self:end;width:min(460px,calc(100% - 20px));
+  margin:0 auto max(10px,env(safe-area-inset-bottom));padding:9px;
+}
+#scrTown[data-presettle] .town-dock{align-items:stretch;gap:8px}
+#scrTown[data-presettle] .town-shortcuts{padding:0;border:0;background:none;box-shadow:none;flex:0 0 auto}
+#scrTown[data-presettle] #btnPlay{min-height:70px;display:flex;align-items:center;justify-content:center;gap:10px}
+#scrTown[data-presettle] #btnTownMenu{min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#scrTown[data-presettle] .logo-s .l2{transform:none}
+#scrTown[data-presettle] #townMenu:not([hidden]){display:grid;gap:6px;max-height:30dvh;overflow-y:auto}
+#scrTown[data-presettle] #townMenu .town-menu-action{min-height:44px;width:100%;text-align:left}
+@media(max-height:620px){
+  #scrTown[data-presettle]{grid-template-rows:auto minmax(72px,1fr) auto}
+  #scrTown[data-presettle]::before{min-height:72px}
+  #scrTown[data-presettle] .town-head{gap:4px}
+  #scrTown[data-presettle] #btnPlay,#scrTown[data-presettle] #btnTownMenu{min-height:58px}
+}
+/* Level selection: one scrolling surface, prominent region banners, useful states. */
+#scrLevels>.sheet,#scrHero>.sheet,#scrLoad>.sheet{height:100%;min-height:0;overscroll-behavior:contain}
+#scrLevels>.sheet>h2,#scrHero>.sheet>h2,#scrLoad>.sheet>h2{
+  position:sticky;top:-14px;z-index:3;margin-top:0;
+  background-color:#182840;padding-top:9px;
+}
+#scrLevels .story-row{gap:7px;margin:0 0 9px}
+#scrLevels .story-row>.btn{flex:1;min-height:44px;font-size:13px;padding:5px}
+#scrLevels #levelGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#scrLevels .ux-region{margin:12px 0 3px;min-height:clamp(62px,11vh,86px);font-size:16px}
+#scrLevels .lv{aspect-ratio:auto;min-height:58px;padding:4px 1px;color:#fff4db}
+#scrLevels .lv.cur{background:linear-gradient(160deg,#50617b,#22354f);color:#ffe5b0}
+#scrLevels .lv:disabled{opacity:.55;color:#bcc7d9}
+#scrLevels .lv:disabled .st{color:#b3a17d}
+/* Campaign card: image and real heading are layered, not baked into the art. */
+#scrCard .card{gap:8px;align-content:start;padding:12px;max-height:100%;width:min(100%,440px)}
+#scrCard .ux-card-banner{
+  --ux-banner-image:url("./ux-r-art/ux-r-regions-p01-p03-v01.webp");--ux-banner-y:0%;
+  display:grid;justify-items:center;align-content:center;gap:3px;width:100%;min-height:clamp(112px,23vh,180px);
+  padding:9px;border:1px solid #b49a697d;border-radius:8px;
+  background-image:linear-gradient(180deg,#0b152738,#0b1527d1),var(--ux-banner-image);
+  background-size:100% 100%,100% 300%;background-position:center,var(--ux-banner-y);background-repeat:no-repeat;
+}
+#scrCard[data-ux-region="1"] .ux-card-banner,#scrCard[data-ux-region="4"] .ux-card-banner{--ux-banner-y:50%}
+#scrCard[data-ux-region="2"] .ux-card-banner,#scrCard[data-ux-region="5"] .ux-card-banner{--ux-banner-y:100%}
+#scrCard:is([data-ux-region="3"],[data-ux-region="4"],[data-ux-region="5"]) .ux-card-banner{--ux-banner-image:url("./ux-r-art/ux-r-regions-p04-p06-v01.webp")}
+#scrCard .ux-card-banner .eyebrow{font:700 13px/1.25 var(--body);color:#fff4db}
+#scrCard .ux-card-banner .big{font-size:clamp(44px,14vw,68px);text-shadow:0 2px 8px #030813}
+#scrCard .ux-card-banner .region{font:700 15px/1.3 var(--body);color:#fff4db;text-shadow:0 1px 5px #000}
+#scrCard :is(.card-story,.new,.boss-line,.goal,.unit-tip){font-family:var(--body);line-height:1.5;overflow-wrap:anywhere}
+#scrCard .card-hero,#scrCard .card-go{width:100%;min-height:48px;max-width:none}
+#scrCard .card-go{margin-top:2px;background:#d3ad6c url("./ux-r-art/ux-r-buttons-v01.webp") center 50%/100% 300% no-repeat;border-color:transparent;color:#30200f}
+#scrCard .card-go.off{visibility:hidden;pointer-events:none}
+@media(max-height:620px){#scrCard .card{gap:5px;padding:9px}#scrCard .ux-card-banner{min-height:96px}}
+/* Companion roster stays available while detail gets the majority of space. */
+#scrHero #heroList{
+  display:flex;align-items:stretch;overflow-x:auto;overscroll-behavior-x:contain;
+  touch-action:pan-x pan-y;scroll-snap-type:x proximity;scrollbar-width:thin;
+  gap:7px;padding:4px 2px 8px;margin-top:10px;
+}
+#scrHero #heroList .hero-pick{flex:0 0 clamp(86px,26%,112px);min-width:0;min-height:100px;scroll-snap-align:start;padding:5px 3px;align-content:start}
+#scrHero #heroList .hero-pick .mate-shout{display:none}
+#scrHero #heroList .hero-pick small{font-size:11px;overflow-wrap:anywhere}
+#scrHero #heroList .hero-pick>span{font:700 13px/1.25 var(--body)}
+#scrHero #heroDeck{gap:5px;margin-bottom:5px}
+#scrHero #heroDeck .deck-slot{min-width:0;padding:4px 2px;overflow-wrap:anywhere}
+#scrHero #heroDetail:not(:empty){margin-top:6px;padding:9px}
+#scrHero #heroDetail .hero-top{grid-template-columns:minmax(88px,38%) minmax(0,1fr);gap:10px;align-items:center}
+#scrHero #heroDetail .portrait{width:100%;height:clamp(104px,19vh,160px);border:1px solid #b49a6970;border-radius:8px;background:radial-gradient(ellipse at 50% 25%,#546b83,#14243c 78%)}
+#scrHero #heroDetail .portrait img{max-width:100%;max-height:100%;object-fit:contain}
+#scrHero #heroDetail .hero-name{font:800 clamp(20px,6vw,27px)/1.2 var(--body);color:#ffe5b0;overflow-wrap:anywhere}
+#scrHero #heroDetail .hero-role{font-size:13px}
+#scrHero #heroDetail .hero-line{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+#scrHero #heroDetail .stack>.btn{white-space:normal;min-height:46px}
+#scrHero #heroDetail .mate-details{margin-top:12px;padding:9px;border:1px solid #b49a6966;border-radius:6px}
+#scrHero #heroDetail .mate-details summary{min-height:36px;cursor:pointer;color:#ffe5b0}
+#scrHero #heroBack{min-height:44px}
+@media(max-width:350px){#scrLevels #levelGrid{gap:4px}#scrHero #heroDetail .hero-top{gap:6px}}
+/* Results keep the next-action area visible while detailed statistics scroll. */
+#scrResult>.sheet{width:min(100%,440px);max-height:calc(100dvh - 24px)}
+#scrResult #resScroll{padding:12px 14px 8px;min-height:0}
+#scrResult .result-actions{padding:10px;gap:8px;border-top:1px solid #b49a6970}
+#scrResult .result-actions .row>.btn{min-width:0;flex:1}
+#scrResult #resPrimary{min-height:52px}

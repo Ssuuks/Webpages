@@ -1687,6 +1687,7 @@ function ownLoadout() {
 
 /* 레벨 카드 글자(지역·태그·새 메커닉) */
 function fillCard(L) {
+  $('scrCard').dataset.uxRegion = String(worldOf(L));
   $('cardEyebrow').textContent = runCycle > 1 || topCycle() > 1 ? `${cycName(runCycle)} · 레벨` : '레벨';
   $('cardL').textContent = L;
   const b = biomeOf(L);
@@ -2302,6 +2303,7 @@ function startEndless(opts = {}) {
   tutorial = false;
   heroPickFromCard = false;
   $('tut').hidden = true;
+  delete $('scrCard').dataset.uxRegion;
   $('cardEyebrow').textContent = '무한모드';
   fogTold = false; mutNote = '';
   $('cardL').textContent = '∞';

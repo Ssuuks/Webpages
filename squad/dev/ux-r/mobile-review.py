@@ -69,32 +69,31 @@ with sync_playwright() as pw:
             "진행을 지키는 방법": "다음에",
         }
         notice = page.locator("#scrNotice")
-        for i in range(6):
-            if notice.is_visible():
-                title = page.locator("#noticeTitle").inner_text()
-                assert title in allowed_notices, f"Unexpected boot notice: {title}"
-                shot(f"boot-notice-{i}")
-                notice.get_by_role("button", name=allowed_notices[title], exact=True).tap()
-                expect(notice).to_be_hidden()
-            try:
-                # A boot notice may appear after title rendering. Trial checks
-                # hit-testing; retry the real touch only for the known popup.
-                page.locator("#btnTownMenu").tap(trial=True, timeout=1800)
-                shot("title")
-                page.locator("#btnTownMenu").tap(timeout=1800)
-                break
-            except PlaywrightTimeoutError:
-                if not notice.is_visible():
-                    raise
-        else:
-            raise AssertionError("Boot notices never settled")
+        def tap(selector, before=None):
+            for i in range(8):
+                if notice.is_visible():
+                    title = page.locator("#noticeTitle").inner_text()
+                    assert title in allowed_notices, f"Unexpected boot notice: {title}"
+                    shot(f"boot-notice-{selector.lstrip('#')}-{i}")
+                    notice.get_by_role("button", name=allowed_notices[title], exact=True).tap()
+                    expect(notice).to_be_hidden()
+                try:
+                    page.locator(selector).tap(trial=True, timeout=1800)
+                    if before:
+                        shot(before)
+                    page.locator(selector).tap(timeout=1800)
+                    return
+                except PlaywrightTimeoutError:
+                    if not notice.is_visible():
+                        raise
+            raise AssertionError("Boot notices never settled: " + selector)
+        tap("#btnTownMenu", "title")
         expect(page.locator("#townMenu")).to_be_visible()
-        shot("menu")
-        page.locator("#btnSet").tap()
+        tap("#btnSet", "menu")
         expect(page.locator("#scrSet")).to_be_visible()
-        shot("settings")
-        page.locator("#setBack").tap()
+        tap("#setBack", "settings")
         expect(page.locator("#btnPlay")).to_be_visible()
+        shot("return")
         assert page.evaluate("window.__squad.data.maxL")==2
         assert not errors, errors
         print(f"{width}x{height}: actual title/menu/settings/back, existing owner fixture, no page errors")
