@@ -9,6 +9,7 @@ import { gateAlts } from './insight.js';
 import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets } from './pix/art.js';
 import { PARADE_BOSS, bossLookOf, paradeFrame } from './pix/bosses.js';
 import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas, sourceRaster, combatIconRaster } from './pix/atlas.js';
+import { createHDSource } from './pix/hd.js';
 import { createFont, opText, compactTexts, shortN } from './pix/font.js';
 import { createGround } from './pix/ground.js';
 import { frameRaster, outline } from './pix/raster.js';
@@ -648,7 +649,11 @@ export function createRenderer(cvs) {
   const ctx = cvs.getContext('2d', { alpha: false });
   const view = makeView();
   const screen = { w: 0, h: 0, col: 0 };
-  const atlas = createAtlas({ groupOf: biomeGroup });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
+  /* BT-HD01 전투 HD 원본(pix/hd-sheets.js — 납품 SSOT의 승인 binding에서 생성): 고화질에서 2배 원본을 줄이지 않고 논리 크기로 찍는다.
+     ?hd=0 이면 끈다(예전 도트만 — 개발용 비교). 원본이 없거나 못 불러도 그 시트만 예전 도트 */
+  const hdParam = (() => { try { return typeof location !== 'undefined' ? new URLSearchParams(location.search).get('hd') : null; } catch { return null; } })();
+  const hdSrc = createHDSource(undefined, { enabled: hdParam !== '0' });
+  const atlas = createAtlas({ groupOf: biomeGroup, hd: hdSrc });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
   const facilityArt = new Map();
   for(const id of FACILITY_ART_IDS) for(let lv=1;lv<=3;lv++){
     const key=id+':'+lv;
@@ -721,7 +726,13 @@ export function createRenderer(cvs) {
       ...first,
       ...Object.keys(SHEETS).filter((n) => !first.includes(n) && !BIOME_ONLY.has(n)),
     ];
-    atlas.bakeIdle(tasks, () => { portraitReady.then(() => { readyResolve(true); idleAfterReady(); }); });
+    // HD 원본(작은 PNG 몇 장, 오프라인 캐시)을 먼저 받아 처음부터 HD로 굽는다 — 늦으면(HD_WAIT) 예전 도트로 굽고, 다 오면 그 시트만 쉬는 틈에 다시 굽는다
+    const hdBoot = hdSrc.load(hdSrc.boot());
+    const HD_WAIT = 1500;
+    Promise.race([hdBoot, new Promise((r) => setTimeout(r, HD_WAIT))]).then(() => {
+      atlas.bakeIdle(tasks, () => { portraitReady.then(() => { readyResolve(true); idleAfterReady(); }); });
+    });
+    Promise.all([hdBoot, ready]).then(([names]) => { if (names.length) atlas.refresh(names, () => { dirty = true; }); });
   }
   ensureJua();
   /* 지역 시트(좀비 옷·보스·길가 소품)는 그 지역에 가기 전에 쉬는 틈에 굽는다(부팅 때 여섯 보스를 다 굽지 않게 — 보스 하나 ≈ 0.75M px).
@@ -731,7 +742,7 @@ export function createRenderer(cvs) {
      가장 오래 안 쓴 지역(지금 그리는 지역은 빼고)을 통째로 비운다(createBiomeCache — 페이지 ≤ 공용 3장 + BIOME_KEEP장, 예전에는 다 돌면 8장).
      셋: 지금 지역 + 미리 굽는 다음 지역 + 하나 더(이어하기가 다음·지금 지역을 차례로 부를 때 아직 앞 판 지역을 그리고 있어도 다음 지역이 밀려나지 않게) */
   const BIOME_KEEP = 3;
-  const biomeCache = createBiomeCache(atlas, BIOME_KEEP, { ready, sheetsOf: biomeSheets, groupOf: biomeGroup, now: () => curBid });
+  const biomeCache = createBiomeCache(atlas, BIOME_KEEP, { ready, sheetsOf: biomeSheets, groupOf: biomeGroup, now: () => curBid, before: (names) => Promise.race([hdSrc.load(names), new Promise((r) => setTimeout(r, 1500))]) });   // 원본이 멈춰도 지역 굽기를 막지 않는다
   let touchedBid = '';
   const prepBiome = (bid) => biomeCache.prep(bid);
   const prepBoss = (bid, sortie) => {
@@ -909,6 +920,7 @@ export function createRenderer(cvs) {
     cvs.height = BH * pixelScale;
     ctx.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
     ctx.imageSmoothingEnabled = false;
+    atlas.setDensity(pixelScale);   // HD 칸은 밀도 2 이상(고화질)에서만, 저화질은 같은 원본에서 만든 1× 칸
     img = ctx.createImageData(cvs.width, cvs.height);
     u32 = new Uint32Array(img.data.buffer);
   }
@@ -929,6 +941,8 @@ export function createRenderer(cvs) {
     fitted = -1; dirty = true;
   }
   function setShake(on) { shakeOn = !!on; if (!on) trauma = 0; }
+  /* 개발용 비교(BT-HD04): 끄면 HD가 있는 시트를 예전 도트로 다시 굽고, 켜면 HD로 되돌린다. __squad.hd */
+  function setHD(on) { atlas.setHD(on, () => { dirty = true; }); dirty = true; }
   function setPreview(on) { preview = !!on; dirty = true; }
   function setFrozen(on) { frozenSet = !!on; dirty = true; }
   function setBossBand(fn) { bossBandOf = typeof fn === 'function' ? fn : null; bossTitleKey = ''; if (tagL > 0) idle(renderBossTitle); }
@@ -3487,7 +3501,8 @@ export function createRenderer(cvs) {
     const r = atlas.draw(ctx, sheet, fr, px, y + (fire ? 1 : 0), 0, hurt ? 'hurt' : '');
     if (fire) {
       // 총구 끝 칸(프레임마다 — 걸음에 따라 솟는다, art.js muzzles) 위 외곽선 한 칸 위에 불꽃. ox·oy = 반동으로 1px 내린 그림의 왼쪽 위
-      const m = SHEETS[sheet].muzzles[fr], ox = px - r.ax, oy = y + 1 - r.ay;
+      // HD 칸(r.mx·my)은 예전 논리 칸의 기준점 — 접지점에서 예전과 같은 자리
+      const m = SHEETS[sheet].muzzles[fr], ox = px - (r.mx ?? r.ax), oy = y + 1 - (r.my ?? r.ay);
       atlas.draw(ctx, 'flash', (f60 + u.id) & 1, ox + m[0] + 1, oy + m[1] - 1);
       // 탄피: 중장갑·전차 옆으로 한 점
       if (u.t >= 2 && quality !== 'low') part(wx + 0.3, 0.7, wz, 1.5 + Math.random(), 2 + Math.random(), q.vz - 1, 0.35, '#E8C36A', 1, 12);
@@ -5283,8 +5298,9 @@ export function createRenderer(cvs) {
   function floatCompat(x, y, z, text, color) { float(x, y, z, String(text).replace('−', '-').replace('×', 'x').replace('÷', '/'), color || '#FFFFFF'); }
 
   const api = {
-    view, screen, resize, draw, events, reset, setRaidGate, setQuality, setShake, setPreview, setFrozen, setCard, setBossBand, setHudTarget, setHitbox,
+    view, screen, resize, draw, events, reset, setRaidGate, setQuality, setShake, setPreview, setFrozen, setCard, setBossBand, setHudTarget, setHitbox, setHD,
     get hitbox() { return hitboxOn; },
+    get hd() { return { on: atlas.hdOn, density: atlas.density, enabled: hdSrc.enabled, sheets: hdSrc.names(), loaded: hdSrc.loaded, failed: hdSrc.failed, baked: hdSrc.names().filter((n) => atlas.isHD(n)) }; },
     get bossIntroActive() { return bossCut !== null; },
     portrait, petFace, icon, ready, prepBiome, prepBoss, burst: burstCompat, float: floatCompat,
     get info() {
@@ -5292,6 +5308,7 @@ export function createRenderer(cvs) {
         BW, BH, K, dpr, cssPer, pixelScale, bufferW: BW * pixelScale, bufferH: BH * pixelScale, quality, frozen: frozenSet || stillFor > 0.25, reduce, pages: atlas.pages.length,
         groundMs: +groundMs.toFixed(2), putMs: +putMs.toFixed(2), drawMs: +drawMs.toFixed(2),
         lateBakes: atlas.lateBakes, sealed: atlas.sealed, biomes: atlas.groups(), parts: nLive, hitbox: hitboxOn,
+        hd: { on: atlas.hdOn, loaded: hdSrc.loaded, baked: hdSrc.names().filter((n) => atlas.isHD(n)) },
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
         raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn], states: facilityStates.map(f=>({...f})), ownedDrawn:[...facilityOwnedDrawn], events: facilityEvents, eventTypes:{...facilityEventTypes} },
         squad: { units: units.length, fading: fading.length, comp: fComp ? fComp.join(',') : '', rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },

@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.110.22';
+const VERSION = 'squad-v2.111.1';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
@@ -51,7 +51,7 @@ const SHELL = [
   './assets/battle/geometry.js', './assets/battle/terrain.js', './assets/battle/motion.js',
   './assets/battle/gate.js',
   './assets/catalog/combat-tuning.js',
-  './assets/pix/art.js', './assets/pix/raster.js', './assets/pix/atlas.js', './assets/pix/font.js', './assets/pix/ground.js',
+  './assets/pix/art.js', './assets/pix/raster.js', './assets/pix/atlas.js', './assets/pix/hd.js', './assets/pix/hd-sheets.js', './assets/pix/font.js', './assets/pix/ground.js',
   './assets/pix/heroines.js', './assets/pix/foes.js', './assets/pix/biomes.js', './assets/pix/bosses.js', './assets/pix/boss-direct.js', './assets/pix/pets.js', './assets/pix/obstacles.js', './assets/pix/town.js',
   './assets/audio.js', './assets/music.js', './assets/store.js', './assets/brstate.js', './assets/br.js', './assets/save.js', './assets/roster.js', './assets/c1.js', './assets/caltable.js', './assets/cyctable.js', './assets/insight.js', './assets/patch.js', './assets/playlog.js', './assets/town.js', './assets/townview.js', './assets/firstcamp.js', './assets/firstcamp.css', './assets/vd04map.js', './assets/vd04/layout.js', './assets/decoview.js', './assets/townworld.js', './assets/townart.js', './assets/pix/townprops.js', './assets/mates.js', './assets/matesview.js', './assets/story.js', './assets/chronicle.js', './assets/storyview.js', './assets/guard.js', './assets/raidview.js', './assets/raidtable.js', './assets/defense.js', './assets/facilities.js', './assets/fortview.js', './assets/village.js', './assets/bond.js', './assets/deco.js', './assets/send.js', './assets/town/atlas.webp',
   './assets/catalog/roster-legacy-data.js', './assets/catalog/roster-data.js', './assets/domain/roster.js', './assets/domain/loadout.js',
@@ -60,6 +60,8 @@ const SHELL = [
   './assets/town/portraits.webp', './assets/town/story-camp.webp', './assets/town/story-procession.webp',
   './assets/town/story-campfire.webp', './assets/town/story-mask.webp', './assets/town/story-festival.webp', './assets/town/story-dawn.webp',
   './assets/battle-art/cutin-mungchi.webp', './assets/battle-art/cutin-fox.webp', './assets/battle-art/cutin-bori.webp', './assets/battle-art/cutin-penguin.webp', './assets/battle-art/cutin-nabi.webp', './assets/battle-art/cutin-cat.webp', './assets/battle-art/cutin-sprite.webp', './assets/battle-art/cutin-newt.webp', './assets/battle-art/cutin-puppy.webp',
+  // 전투 HD 도트 원본(pix/hd-sheets.js — tools/battle-hd.mjs 생성; 지역 없는 것만. 지역 원본은 그 지역에 갈 때 받는다)
+  './assets/battle-art/hd/battle.ally.soldier.default.png',
   './assets/icon.svg', './assets/icon-180.png', './assets/icon-192.png', './assets/icon-512.png', './assets/icon-512-maskable.png',
 ];
 // 큰 원화는 해당 단계 마을을 열 때 오프라인 캐시에 담는다.

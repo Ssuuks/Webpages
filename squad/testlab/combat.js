@@ -6,7 +6,7 @@ import {createRenderer} from '../assets/render.js';
 import {campaignBotInput,syncCampaignView} from '../assets/battle/campaign-view.js';
 import {FOES,HERO_LIST,SUPPORT_LIST,SPECIAL_LIST,WEAPONS,AMMO_LIST,normalizeConfig,launchLab,labContent} from './encounter.js';
 const $=id=>document.getElementById(id);
-const fields=['level','scenario','troops','fire','weapon','ammo','hero','support','heroLevel','special','specialLevel','foe','foeCount','speed','auto','hitbox','charged'];
+const fields=['level','scenario','troops','fire','weapon','ammo','hero','support','heroLevel','special','specialLevel','foe','foeCount','speed','auto','hitbox','charged','hdArt','lowq'];
 const options=(id,list,empty)=>{const el=$(id);if(empty)el.add(new Option(empty,''));for(const x of list){const opt=new Option(x.label+(x.available===false?' · '+x.reason:''),x.id);opt.disabled=x.available===false;el.add(opt);}};
 options('level',Array.from({length:C1_LEVELS},(_,i)=>({id:String(i+1),label:'L'+(i+1)+' · '+biomeOf(i+1).name+' '+localOf(i+1)})));
 options('weapon',WEAPONS);options('ammo',AMMO_LIST,'없음');options('hero',HERO_LIST,'없음');options('support',SUPPORT_LIST,'없음');options('special',SPECIAL_LIST,'없음');options('foe',FOES);
@@ -41,6 +41,9 @@ $('run').onclick=start;$('pause').onclick=()=>setPause(!paused);
 $('step').onclick=()=>{if(!run)return;try{setPause(true);tick();renderer.setFrozen(true);renderer.draw(run.screen,1,0,run.screen.squad.z);metrics();}catch(e){showError(e);}};
 $('skill').onclick=()=>{skill=true;};
 $('hitbox').onchange=()=>renderer?.setHitbox($('hitbox').checked);
+/* BT-HD04: 실제 전투에서 예전/고해상도 도트, 고화질(2×)/저사양(1×) 즉시 비교 */
+const artView=()=>{if(!renderer)return;renderer.setHD($('hdArt').checked);renderer.setQuality($('lowq').checked?'low':'high');};
+$('hdArt').onchange=artView;$('lowq').onchange=artView;
 $('copy').onclick=async()=>{const url=writeQuery();try{await navigator.clipboard.writeText(url);$('status').textContent='조건 URL 복사 완료';}catch{$('status').textContent='주소창에 조건을 기록했습니다.';}};
 for(const [id,x] of [['left',-4],['center',0],['right',4]])$(id).onclick=()=>{target=x;};
 const cv=$('cv');cv.addEventListener('pointerdown',e=>{if(!run)return;drag={id:e.pointerId,x:e.clientX};target=run.screen.squad.x;cv.setPointerCapture(e.pointerId);});
@@ -48,7 +51,7 @@ cv.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;con
 for(const name of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(name,e=>{if(drag?.id===e.pointerId)drag=null;});
 window.addEventListener('keydown',e=>{if(e.target.matches?.('input,select,button,textarea'))return;if(['ArrowLeft','ArrowRight','a','d',' '].includes(e.key)){e.preventDefault();if(e.key===' ')skill=true;else keys.add(e.key);}});
 window.addEventListener('keyup',e=>{if(keys.delete(e.key)&&run)target=run.screen.squad.x;});window.addEventListener('blur',()=>keys.clear());
-try{renderer=createRenderer(cv);renderer.setBossBand(bossBand);resize();new ResizeObserver(resize).observe($('frame'));content=labContent;await renderer.ready;
+try{renderer=createRenderer(cv);renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;await renderer.ready;
   $('run').disabled=false;$('status').textContent='준비 완료 · 실행을 누르세요';last=performance.now();requestAnimationFrame(frame);
   if(query.has('level'))start();
 }catch(e){showError(e);}
