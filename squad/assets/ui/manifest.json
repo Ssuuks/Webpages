@@ -4166,6 +4166,246 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "reward.supply.closed",
+      "path": "rewards/reward-supply-closed-v01.png",
+      "category": "rewards",
+      "usage": "보급 상자 닫힘",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-05/sources/reward-objects-v01.png",
+        "version": "v01",
+        "sha256": "967cea00ee169025404b76dcfbfa2098230615f31666ea498238a53d1beb21cc",
+        "crop": [
+          72,
+          124,
+          409,
+          346
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 409,
+      "height": 346,
+      "aspectRatio": 1.1820809248554913,
+      "sha256": "9052f2f71cfc00490209ebdfb181f55c9e2c32cb6412df290243c9fded16a891",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 25754,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        72,
+        72
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "reward.supply.open",
+      "path": "rewards/reward-supply-open-v01.png",
+      "category": "rewards",
+      "usage": "보급 상자 열림",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-05/sources/reward-objects-v01.png",
+        "version": "v01",
+        "sha256": "967cea00ee169025404b76dcfbfa2098230615f31666ea498238a53d1beb21cc",
+        "crop": [
+          575,
+          50,
+          421,
+          442
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 421,
+      "height": 442,
+      "aspectRatio": 0.9524886877828054,
+      "sha256": "1659de52e0b840325c32c14105066e873cb23aa5776b8d7994eca4f3590d1b6a",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 45562,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        72,
+        72
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "reward.coin.pouch",
+      "path": "rewards/reward-coin-pouch-v01.png",
+      "category": "rewards",
+      "usage": "코인 주머니",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-05/sources/reward-objects-v01.png",
+        "version": "v01",
+        "sha256": "967cea00ee169025404b76dcfbfa2098230615f31666ea498238a53d1beb21cc",
+        "crop": [
+          1079,
+          108,
+          375,
+          372
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 375,
+      "height": 372,
+      "aspectRatio": 1.0080645161290323,
+      "sha256": "e6b14b50dbcaf91fe3b2f5f432b8afce5587907086a4bee07a79a4d51a63630f",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 56293,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        72,
+        72
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "reward.coin.stack",
+      "path": "rewards/reward-coin-stack-v01.png",
+      "category": "rewards",
+      "usage": "코인 묶음",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-05/sources/reward-objects-v01.png",
+        "version": "v01",
+        "sha256": "967cea00ee169025404b76dcfbfa2098230615f31666ea498238a53d1beb21cc",
+        "crop": [
+          77,
+          595,
+          374,
+          348
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 374,
+      "height": 348,
+      "aspectRatio": 1.0747126436781609,
+      "sha256": "c54bff936581371a2f195569d3b967288184435569c85b2203a183e56204ba5d",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 42223,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        72,
+        72
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "reward.document.sealed",
+      "path": "rewards/reward-document-sealed-v01.png",
+      "category": "rewards",
+      "usage": "문서 장식",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-05/sources/reward-objects-v01.png",
+        "version": "v01",
+        "sha256": "967cea00ee169025404b76dcfbfa2098230615f31666ea498238a53d1beb21cc",
+        "crop": [
+          521,
+          603,
+          467,
+          327
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 467,
+      "height": 327,
+      "aspectRatio": 1.4281345565749235,
+      "sha256": "29fb19ae3ca2f5806cd622defecc47722df10f46123692a7804d40d5d3bba1a3",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 47078,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        72,
+        72
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
+    },
+    {
+      "id": "reward.material.crystal",
+      "path": "rewards/reward-material-crystal-v01.png",
+      "category": "rewards",
+      "usage": "재료 장식",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/UX-A-05/sources/reward-objects-v01.png",
+        "version": "v01",
+        "sha256": "967cea00ee169025404b76dcfbfa2098230615f31666ea498238a53d1beb21cc",
+        "crop": [
+          1107,
+          560,
+          343,
+          390
+        ],
+        "method": "magenta key, connected components, crop"
+      },
+      "width": 343,
+      "height": 390,
+      "aspectRatio": 0.8794871794871795,
+      "sha256": "b41b95ad5f9501e00bb240ec28195e7efdcad42bec838077772745a9a24fb4a0",
+      "transparent": true,
+      "alpha": {
+        "transparentPixels": 55179,
+        "partialPixels": 0
+      },
+      "recommendedDisplay": [
+        72,
+        72
+      ],
+      "renderMode": "icon",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "complete",
+        "review": "candidate",
+        "userAccepted": false,
+        "productLinked": false
+      }
     }
   ],
   "aliases": {
