@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="14" viewBox="0 0 52 14" shape-rendering="crispEdges">
+<!-- BT-S03 표준 landmine (object-state, flat) — 생성 파일: node squad/tools/bt-sprite.mjs. 프레임 그룹 id = f<번호>-<의미> -->
+<g id="f0-lit_on" transform="translate(0 0)"><ellipse cx="13" cy="10.2" rx="11.8" ry="3" fill="#5A606C"/><ellipse cx="13" cy="8.8" rx="9.8" ry="2.4" fill="#8A909C"/><circle cx="13" cy="7.2" r="2.1" fill="#FF5A36"/><circle cx="12.4" cy="6.4" r="0.8" fill="#C9CED6"/></g>
+<g id="f1-lit_off" transform="translate(26 0)"><ellipse cx="13" cy="10.2" rx="11.8" ry="3" fill="#5A606C"/><ellipse cx="13" cy="8.8" rx="9.8" ry="2.4" fill="#8A909C"/><circle cx="13" cy="7.2" r="2.1" fill="#7A2A20"/></g>
+</svg>

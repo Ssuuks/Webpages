@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="44" viewBox="0 0 80 44" shape-rendering="crispEdges">
+<!-- BT-S03 표준 boomfx (vfx, flat) — 생성 파일: node squad/tools/bt-sprite.mjs. 프레임 그룹 id = f<번호>-<의미> -->
+<g id="f0-flash" transform="translate(0 8)"><polygon points="34.4,18 26.66,23 26.2,32.203 18,28 9.8,32.203 9.34,23 1.6,18 9.34,13 9.8,3.797 18,8 26.2,3.797 26.66,13" fill="#FFB347"/><circle cx="18" cy="18" r="10" fill="#FFF4B0"/><circle cx="18" cy="18" r="5" fill="#FFFFFF"/></g>
+<g id="f1-fireball" transform="translate(36 0)"><polygon points="42.581,26.172 35.271,30.938 33.603,39.503 25.064,37.704 17.828,42.581 13.062,35.271 4.497,33.603 6.296,25.064 1.419,17.828 8.729,13.062 10.397,4.497 18.936,6.296 26.172,1.419 30.938,8.729 39.503,10.397 37.704,18.936" fill="#FF7A45"/><circle cx="22" cy="22" r="16" fill="#FFB347"/><circle cx="20" cy="20" r="10" fill="#FFF4B0"/></g>
+</svg>

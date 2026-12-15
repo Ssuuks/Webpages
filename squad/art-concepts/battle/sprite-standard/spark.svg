@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="14" viewBox="0 0 24 14" shape-rendering="crispEdges">
+<!-- BT-S03 표준 spark (vfx, flat) — 생성 파일: node squad/tools/bt-sprite.mjs. 프레임 그룹 id = f<번호>-<의미> -->
+<g id="f0-small" transform="translate(0 4)"><polygon points="5,0.6 5.707,4.293 9.4,5 5.707,5.707 5,9.4 4.293,5.707 0.6,5 4.293,4.293" fill="#FFD84A"/><circle cx="5" cy="5" r="1.2" fill="#FFFFFF"/></g>
+<g id="f1-big" transform="translate(10 0)"><polygon points="11.525,2.475 8,7 11.525,11.525 7,8 2.475,11.525 6,7 2.475,2.475 7,6" fill="#FFD84A"/><circle cx="7" cy="7" r="1.2" fill="#FFFFFF"/></g>
+</svg>

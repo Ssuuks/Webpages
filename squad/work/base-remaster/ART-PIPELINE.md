@@ -13,6 +13,8 @@
 
 **전투 동작형 추가 양산 중단.** [BT-S 실행 계획](../product-design/BT-COMBAT-PRODUCT-PLAN.md#4-bt-s--전투-스프라이트-표준-선행-및-비주얼-완성-2026-12-15-kst)이 #434 BV-R 및 아래 AP-BT의 후속 제작 순서보다 우선한다. 개발 담당은 S01~03을 한 PR에서 실행하여 현행 소비 규격, 목표 제작 계약, 실제 재생 가능한 막대인간/단순 도형 표준 PNG 시트까지 확보한다. S04에서 제품 렌더러 재생과 사용자 대표 품질 확인 후, S05 아트 담당은 합격 표준 모션과 개별 채택 Clean을 함께 참조해 양산한다. 표준 미확정 계열의 동작형 제작 HOLD. 기존 채택 원화·후보·정적 재고·binding은 보존하고 합격품 우선 재사용. VN/마을/UI 등 다른 제작 트랙은 이 중단 대상이 아니다.
 
+S01~03 산출(2026-12-15): 규격 [BT-SPRITE-SPEC](../product-design/BT-SPRITE-SPEC.md) · 표준 시트 [`art-concepts/battle/sprite-standard/`](../../art-concepts/battle/sprite-standard/README.md) · 생성/검사 `node squad/tools/bt-sprite.mjs [--check]` · 검수 Test Lab `testlab/sprites.html`과 전투 탭 `?std=1`. 납품은 표준 rect·anchor를 명시해 기존 `battle-hd.mjs` intake로 받는다(`deriveSheet` 균등 분할 금지). 해당 battle demand 행 refs에 표준·규격을 연결했다(상태 변경 없음).
+
 ## AP-BT 전투 도트 1차 양산·제품 적용 종료 (2026-12-15)
 
 - **현행 기준:** #417 제작, #421 후속 환경 후보, #422 제품 연결 결과를 #424 파일 기반 소비 구조로 #425에서 인수·머지(`7c0ee974`, v2.112.0). #421·#422는 승계 후 종료. 제작 후보 누적 105개 버전/443프레임(고유 대상 100종; 1× 파생 제외), 제품 시트 74개 및 신규 지역 환경 5곳(P02~06, P01 기존 환경 유지). 제작 후보 수와 실제 제품 시트 수는 다른 지표다. #422 후속 배치 파일 86/86의 main Git blob 동일성 확인. 상세 [AP-BT 제품 인수](AP-BT-PRODUCT-INTAKE.md).

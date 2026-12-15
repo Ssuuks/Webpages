@@ -6,6 +6,7 @@
 - `/squad/testlab/vn.html`: 제품 index의 장면 UI와 CSS 및 storyview.play(...,{replay:true}), SCENES 직접 선택. 제품 main.js는 실행하지 않는다. 현행 런타임 장면만 지원하며 미연결 원고·합류 전용 팝업·인연/모닥불 전용 UI는 후속.
 - `/squad/testlab/art.html`: ART-DELIVERY.json의 assets 배열 직접 읽기. 원본/1×/2×/4×, 픽셀 필터, 재로드, URL. 미등록 아트·아틀라스 개별 프레임 추출은 후속.
 - `/squad/testlab/hd.html` (BT-HD04): 실제 아틀라스로 예전 도트와 지금(고해상도 원본 있는 시트만 HD)을 프레임·먼 단계·변형·접지선으로 비교. 시트는 `pix/hd-sheets.js`(ART-DELIVERY 승인 binding 생성물)와 `pix/art.js` SHEETS에서 자동 발견. 전투 탭의 「고해상도 도트」「저사양 화질」은 실제 전투에서 즉시 전환(섞인 부대·원근·많은 적 확인용).
+- `/squad/testlab/sprites.html` (BT-S03): 전투 스프라이트 제작 표준(`art-concepts/battle/sprite-standard/`) 검수. 시트·프레임·동작·fps·접지·총구·관절은 표준 `manifest.json`에서 자동 발견(ID 목록 없음). 전 프레임(칸·접지선·anchor·총구·뼈대), 실제 아틀라스(createAtlas HD 경로)로 예전 도트·지금 제품·표준 정속·표준 ×0.25 나란히 재생, 한 프레임 넘기기, 확대, 밝은/어두운 바탕, 고화질/저사양. 전투 탭 「표준 스프라이트」(`?std=1`)는 표준을 실제 전투에 겹쳐 그린다(Test Lab 안에서만, 제품 저장·binding 불변).
 
 ## 안전 경계
 별도 페이지와 메모리 전투 세션; app.boot/dispatch, main.js, IndexedDB/LocalStorage/세이브/보상 정산, SW 등록 없음. 메인 제품 파일 수정 없음. 제품 SW가 이미 설치된 브라우저에서는 scope에 포함될 수 있으므로 온라인에서 최신 파일을 확인한다. 실제 저장 격리 브라우저 증거는 독립검증 필수. 개발 도구는 GitHub Pages 공개 경로이므로 출시 시 접근/배포 정책 별도 결정(비밀 보호 수단 아님).
