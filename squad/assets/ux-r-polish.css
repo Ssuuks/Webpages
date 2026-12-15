@@ -104,3 +104,13 @@
   #scrHero .ux-hero-tabs button { font-size: 13px; }
   #scrHero [data-hero-tab]::before { width: 15px; height: 15px; margin-right: 2px; }
 }
+/* Shared town controls keep the same icons after settlement as well. */
+#scrTown .town-shortcuts .hud-art.hud-menu { background: url("./ux-r-art/icons/menu.svg") center / contain no-repeat; filter: none; }
+#scrTown .town-shortcuts .hud-art.hud-mates { background: url("./ux-r-art/icons/mates.svg") center / contain no-repeat; filter: none; }
+#scrTown .town-shortcuts .hud-art.hud-guard { background: url("./ux-r-art/icons/guard.svg") center / contain no-repeat; filter: none; }
+#scrTown .town-shortcuts .hud-art.hud-map { background: url("./ux-r-art/icons/map.svg") center / contain no-repeat; filter: none; }
+#scrTown .town-res .hud-art.hud-coins { background: url("./ux-r-art/icons/coin.svg") center / contain no-repeat; }
+#scrTown .town-res .hud-art.hud-parts { background: url("./ux-r-art/icons/parts.svg") center / contain no-repeat; }
+#scrTown .town-res .hud-art.hud-stars { background: url("./ux-r-art/icons/star.svg") center / contain no-repeat; }
+#scrTown .town-shortcuts button { font-family: "Squad UI", "Noto Sans KR", sans-serif; }
+#scrTown .town-camp-shortcut > i:not(.hud-art) { display: inline-block; width: 22px; height: 22px; font-size: 0; background: url("./ux-r-art/icons/camp.svg") center / contain no-repeat; }
