@@ -19,7 +19,8 @@
           354,
           79
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 354,
       "height": 79,
@@ -41,7 +42,9 @@
         220,
         50
       ],
-      "states": {},
+      "states": {
+        "alternate": "button.disabled.gray"
+      },
       "status": {
         "production": "complete",
         "review": "candidate",
@@ -64,7 +67,8 @@
           354,
           79
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 354,
       "height": 79,
@@ -109,7 +113,8 @@
           346,
           70
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 346,
       "height": 70,
@@ -154,7 +159,8 @@
           344,
           58
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 344,
       "height": 58,
@@ -176,7 +182,9 @@
         210,
         38
       ],
-      "states": {},
+      "states": {
+        "alternate": "button.decorated.navy"
+      },
       "status": {
         "production": "complete",
         "review": "candidate",
@@ -199,7 +207,8 @@
           92,
           66
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 92,
       "height": 66,
@@ -239,7 +248,8 @@
           92,
           66
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 92,
       "height": 66,
@@ -279,7 +289,8 @@
           92,
           66
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 92,
       "height": 66,
@@ -319,7 +330,8 @@
           92,
           66
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 92,
       "height": 66,
@@ -359,7 +371,8 @@
           74,
           72
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 74,
       "height": 72,
@@ -399,7 +412,8 @@
           74,
           72
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 74,
       "height": 72,
@@ -439,7 +453,8 @@
           74,
           72
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 74,
       "height": 72,
@@ -479,7 +494,8 @@
           74,
           72
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 74,
       "height": 72,
@@ -519,7 +535,8 @@
           74,
           72
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 74,
       "height": 72,
@@ -559,7 +576,8 @@
           74,
           73
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 74,
       "height": 73,
@@ -599,7 +617,8 @@
           328,
           328
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/menu-icons-generated-v01.png"
       },
       "width": 328,
       "height": 328,
@@ -639,7 +658,8 @@
           328,
           328
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/menu-icons-generated-v01.png"
       },
       "width": 328,
       "height": 328,
@@ -679,7 +699,8 @@
           74,
           73
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 74,
       "height": 73,
@@ -719,7 +740,8 @@
           74,
           73
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 74,
       "height": 73,
@@ -759,7 +781,8 @@
           92,
           80
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 92,
       "height": 80,
@@ -799,7 +822,8 @@
           328,
           328
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/menu-icons-generated-v01.png"
       },
       "width": 328,
       "height": 328,
@@ -839,7 +863,8 @@
           475,
           236
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 475,
       "height": 236,
@@ -884,7 +909,8 @@
           408,
           240
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 408,
       "height": 240,
@@ -929,7 +955,8 @@
           445,
           78
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 445,
       "height": 78,
@@ -974,7 +1001,8 @@
           439,
           157
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 439,
       "height": 157,
@@ -1019,7 +1047,8 @@
           46,
           45
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 46,
       "height": 45,
@@ -1059,7 +1088,8 @@
           46,
           45
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 46,
       "height": 45,
@@ -1099,7 +1129,8 @@
           41,
           41
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 41,
       "height": 41,
@@ -1116,7 +1147,9 @@
       ],
       "renderMode": "icon",
       "contentSafeArea": null,
-      "states": {},
+      "states": {
+        "alternate": "control.checkbox.checked"
+      },
       "status": {
         "production": "complete",
         "review": "candidate",
@@ -1139,7 +1172,8 @@
           41,
           41
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 41,
       "height": 41,
@@ -1156,7 +1190,9 @@
       ],
       "renderMode": "icon",
       "contentSafeArea": null,
-      "states": {},
+      "states": {
+        "alternate": "control.checkbox.unchecked"
+      },
       "status": {
         "production": "complete",
         "review": "candidate",
@@ -1179,7 +1215,8 @@
           41,
           41
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 41,
       "height": 41,
@@ -1219,7 +1256,8 @@
           35,
           36
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 35,
       "height": 36,
@@ -1236,7 +1274,9 @@
       ],
       "renderMode": "icon",
       "contentSafeArea": null,
-      "states": {},
+      "states": {
+        "alternate": "control.radio.on"
+      },
       "status": {
         "production": "complete",
         "review": "candidate",
@@ -1259,7 +1299,8 @@
           35,
           36
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 35,
       "height": 36,
@@ -1276,7 +1317,9 @@
       ],
       "renderMode": "icon",
       "contentSafeArea": null,
-      "states": {},
+      "states": {
+        "alternate": "control.radio.off"
+      },
       "status": {
         "production": "complete",
         "review": "candidate",
@@ -1299,7 +1342,8 @@
           77,
           42
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 77,
       "height": 42,
@@ -1316,7 +1360,9 @@
       ],
       "renderMode": "fixed-ratio",
       "contentSafeArea": null,
-      "states": {},
+      "states": {
+        "alternate": "control.toggle.off"
+      },
       "status": {
         "production": "complete",
         "review": "candidate",
@@ -1339,7 +1385,8 @@
           75,
           42
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/ui-ornament-atlas-v01.png"
       },
       "width": 75,
       "height": 42,
@@ -1356,7 +1403,9 @@
       ],
       "renderMode": "fixed-ratio",
       "contentSafeArea": null,
-      "states": {},
+      "states": {
+        "alternate": "control.toggle.on"
+      },
       "status": {
         "production": "complete",
         "review": "candidate",
@@ -1379,7 +1428,8 @@
           131,
           132
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
       },
       "width": 131,
       "height": 132,
@@ -1419,7 +1469,8 @@
           89,
           89
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
       },
       "width": 89,
       "height": 89,
@@ -1459,7 +1510,8 @@
           89,
           89
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
       },
       "width": 89,
       "height": 89,
@@ -1499,7 +1551,8 @@
           89,
           89
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
       },
       "width": 89,
       "height": 89,
@@ -1539,7 +1592,8 @@
           89,
           89
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
       },
       "width": 89,
       "height": 89,
@@ -1579,7 +1633,8 @@
           89,
           89
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
       },
       "width": 89,
       "height": 89,
@@ -1619,7 +1674,8 @@
           89,
           89
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
       },
       "width": 89,
       "height": 89,
@@ -1659,7 +1715,8 @@
           222,
           298
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
       },
       "width": 222,
       "height": 298,
@@ -1704,7 +1761,8 @@
           222,
           298
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
       },
       "width": 222,
       "height": 298,
@@ -1749,7 +1807,8 @@
           222,
           298
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
       },
       "width": 222,
       "height": 298,
@@ -1794,7 +1853,8 @@
           222,
           298
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
       },
       "width": 222,
       "height": 298,
@@ -1839,7 +1899,8 @@
           333,
           148
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
       },
       "width": 333,
       "height": 148,
@@ -1884,7 +1945,8 @@
           172,
           104
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
       },
       "width": 172,
       "height": 104,
@@ -1924,7 +1986,8 @@
           154,
           104
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
       },
       "width": 154,
       "height": 104,
@@ -1964,7 +2027,8 @@
           149,
           104
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
       },
       "width": 149,
       "height": 104,
@@ -2004,7 +2068,8 @@
           613,
           184
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/battle-hud-atlas-v01.png"
       },
       "width": 613,
       "height": 184,
@@ -2049,7 +2114,8 @@
           310,
           69
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
       },
       "width": 310,
       "height": 69,
@@ -2094,7 +2160,8 @@
           310,
           69
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
       },
       "width": 310,
       "height": 69,
@@ -2139,7 +2206,8 @@
           101,
           47
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
       },
       "width": 101,
       "height": 47,
@@ -2161,7 +2229,9 @@
         77,
         28
       ],
-      "states": {},
+      "states": {
+        "alternate": "button.compact.disabled"
+      },
       "status": {
         "production": "complete",
         "review": "candidate",
@@ -2184,7 +2254,8 @@
           101,
           47
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
       },
       "width": 101,
       "height": 47,
@@ -2229,7 +2300,8 @@
           101,
           47
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
       },
       "width": 101,
       "height": 47,
@@ -2251,7 +2323,9 @@
         77,
         28
       ],
-      "states": {},
+      "states": {
+        "alternate": "button.compact.navy"
+      },
       "status": {
         "production": "complete",
         "review": "candidate",
@@ -2274,7 +2348,8 @@
           60,
           60
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
       },
       "width": 60,
       "height": 60,
@@ -2314,7 +2389,8 @@
           60,
           60
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
       },
       "width": 60,
       "height": 60,
@@ -2354,7 +2430,8 @@
           60,
           60
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
       },
       "width": 60,
       "height": 60,
@@ -2394,7 +2471,8 @@
           60,
           60
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/management-atlas-v01.png"
       },
       "width": 60,
       "height": 60,
@@ -2434,7 +2512,8 @@
           328,
           328
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/menu-icons-generated-v01.png"
       },
       "width": 328,
       "height": 328,
@@ -2474,7 +2553,8 @@
           328,
           328
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/menu-icons-generated-v01.png"
       },
       "width": 328,
       "height": 328,
@@ -2514,7 +2594,8 @@
           328,
           328
         ],
-        "method": "manual silhouette polygon, 2x2 coverage"
+        "method": "manual silhouette polygon, 2x2 coverage",
+        "preservedPath": "squad/art-concepts/remaster/batches/UX-A-01/sources/menu-icons-generated-v01.png"
       },
       "width": 328,
       "height": 328,
@@ -2538,6 +2619,214 @@
         "userAccepted": false,
         "productLinked": false
       }
+    },
+    {
+      "id": "button.sortie.hero",
+      "path": "buttons/button-sortie-hero.webp",
+      "category": "buttons",
+      "usage": "출격 전용, 텍스트 포함 보존",
+      "source": {
+        "path": "squad/assets/town/camp-sortie-v06.webp",
+        "ref": "95924dfa53bd5e99cc1f0aab023d49fdc444dddb",
+        "version": "v06",
+        "method": "unchanged source blob"
+      },
+      "width": 720,
+      "height": 240,
+      "aspectRatio": 3,
+      "sha256": "519f9d1869096b185c58b80a5cea1e20fedb08a9bb8a6b2ea82023d0af65da00",
+      "transparent": true,
+      "alpha": {
+        "verified": "format flag only; not pixel scanned"
+      },
+      "recommendedDisplay": [
+        270,
+        86
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "reused",
+        "review": "needs-edge-cleanup",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "containsBakedText": true
+    },
+    {
+      "id": "result.chapter.medal",
+      "path": "results/result-chapter-medal.webp",
+      "category": "results",
+      "usage": "기존 장 완료 메달",
+      "source": {
+        "path": "squad/assets/vn-ui/completion-medal-v02.webp",
+        "ref": "61128373b8c36187a044337495387ae8b0e060f0",
+        "version": "v02",
+        "method": "unchanged source blob"
+      },
+      "width": 640,
+      "height": 640,
+      "aspectRatio": 1,
+      "sha256": "39489d32cf2a3bbcf4f796cf02c424ec771dc64bdcfa32a38c0ef23701e71863",
+      "transparent": true,
+      "alpha": {
+        "verified": "format flag only; not pixel scanned"
+      },
+      "recommendedDisplay": [
+        120,
+        120
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "reused",
+        "review": "reused-candidate",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "containsBakedText": false
+    },
+    {
+      "id": "ornament.emblem.formal",
+      "path": "ornaments/ornament-emblem-formal.png",
+      "category": "ornaments",
+      "usage": "정식 문장",
+      "source": {
+        "path": "squad/art-concepts/common-emblem/squad-emblem-formal-v01.png",
+        "ref": "61128373b8c36187a044337495387ae8b0e060f0",
+        "version": "v01",
+        "method": "unchanged source blob"
+      },
+      "width": 1199,
+      "height": 1312,
+      "aspectRatio": 0.9138719512195121,
+      "sha256": "086bf4e21d31d7df2c9e5ca5b1d43adbd480f7fe37818b88baab1726376e85ee",
+      "transparent": true,
+      "alpha": {
+        "verified": "format flag only; not pixel scanned"
+      },
+      "recommendedDisplay": [
+        110,
+        120
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "reused",
+        "review": "canon-design-product-edge-review",
+        "userAccepted": true,
+        "productLinked": false
+      },
+      "containsBakedText": false
+    },
+    {
+      "id": "ornament.emblem.simple",
+      "path": "ornaments/ornament-emblem-simple.png",
+      "category": "ornaments",
+      "usage": "약식 문장",
+      "source": {
+        "path": "squad/art-concepts/common-emblem/squad-emblem-simple-v01.png",
+        "ref": "61128373b8c36187a044337495387ae8b0e060f0",
+        "version": "v01",
+        "method": "unchanged source blob"
+      },
+      "width": 2007,
+      "height": 783,
+      "aspectRatio": 2.5632183908045976,
+      "sha256": "2bddd3988f32046f65a6d18d066923d08370d31e17315727179254d27bcd1eb5",
+      "transparent": true,
+      "alpha": {
+        "verified": "format flag only; not pixel scanned"
+      },
+      "recommendedDisplay": [
+        110,
+        43
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "reused",
+        "review": "canon-design-product-edge-review",
+        "userAccepted": true,
+        "productLinked": false
+      },
+      "containsBakedText": false
+    },
+    {
+      "id": "result.victory.banner",
+      "path": "results/result-victory-banner.webp",
+      "category": "results",
+      "usage": "승리 배너 원본 파생 후보",
+      "source": {
+        "path": "squad/assets/ux-r-art/painted/result-victory-v01.webp",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "method": "unchanged source blob"
+      },
+      "width": 471,
+      "height": 215,
+      "aspectRatio": 2.1906976744186046,
+      "sha256": "58abebbacbbaccd8b100a024a26cafe1baa69cc5e147797907f80202c728cee8",
+      "transparent": true,
+      "alpha": {
+        "verified": "format flag only; not pixel scanned"
+      },
+      "recommendedDisplay": [
+        235,
+        108
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "reused",
+        "review": "needs-edge-cleanup",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "containsBakedText": false
+    },
+    {
+      "id": "result.defeat.banner",
+      "path": "results/result-defeat-banner.webp",
+      "category": "results",
+      "usage": "패배 배너 원본 파생 후보",
+      "source": {
+        "path": "squad/assets/ux-r-art/painted/result-defeat-v01.webp",
+        "ref": "0a43fc27e11d401f46121c406df32dccde6ebd40",
+        "version": "v01",
+        "method": "unchanged source blob"
+      },
+      "width": 452,
+      "height": 213,
+      "aspectRatio": 2.1220657276995305,
+      "sha256": "bb0a9cec189eabd3895ec76a6f9012a3614efe2bddf7200a55dd8d8dfb468ab3",
+      "transparent": true,
+      "alpha": {
+        "verified": "format flag only; not pixel scanned"
+      },
+      "recommendedDisplay": [
+        226,
+        107
+      ],
+      "renderMode": "fixed-ratio",
+      "contentSafeArea": null,
+      "states": {},
+      "status": {
+        "production": "reused",
+        "review": "needs-edge-cleanup",
+        "userAccepted": false,
+        "productLinked": false
+      },
+      "containsBakedText": false
     }
-  ]
+  ],
+  "aliases": {
+    "icon.menu.companions": "icon.menu.roster",
+    "icon.menu.operations": "icon.menu.map"
+  }
 }
