@@ -18,8 +18,8 @@
 <label>적 종류<select id="foe"></select></label>
 <label>적 수<input id="foeCount" type="number" min="1" max="60" value="12"></label>
 <label>배속<select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
-</div><div class="checks"><label><input id="auto" type="checkbox"> 자동 조작·스킬</label><label><input id="hitbox" type="checkbox"> 충돌 범위</label><label><input id="charged" type="checkbox" checked> 시작 스킬 게이지 최대</label></div>
+</div><div class="checks"><label><input id="auto" type="checkbox"> 자동 조작·스킬</label><label><input id="hitbox" type="checkbox"> 충돌 범위</label><label><input id="charged" type="checkbox" checked> 시작 스킬 게이지 최대</label><label><input id="hdArt" type="checkbox" checked> 고해상도 도트(끄면 예전 도트)</label><label><input id="lowq" type="checkbox"> 저사양 화질(1×)</label></div>
 <div class="actions"><button id="run" disabled>실행 / 재시작</button><button id="pause" disabled>일시정지</button><button id="step" disabled>1틱</button><button id="skill" disabled>스킬</button><button id="copy">조건 URL 복사</button></div>
-<p id="status" role="status">엔진 준비 중…</p><p class="muted">테스트용 레벨·영웅·적 수는 출격 시 적용됩니다. 배속·자동 조작·충돌 표시만 즉시 변경됩니다.</p></section>
+<p id="status" role="status">엔진 준비 중…</p><p class="muted">테스트용 레벨·영웅·적 수는 출격 시 적용됩니다. 배속·자동 조작·충돌 표시·도트·화질만 즉시 변경됩니다.</p></section>
 <section class="preview" aria-label="실제 전투 렌더러"><div class="meter" id="meter" role="status">준비 중</div><div id="frame"><canvas id="cv" aria-label="전투 화면"></canvas></div><div class="actions"><button id="left">◀</button><button id="center">중앙</button><button id="right">▶</button></div><p class="muted">전투 화면을 좌우로 드래그하거나 방향키를 사용합니다. Space: 스킬.</p></section></main>
 <script type="module" src="./testlab/combat.js"></script></body></html>

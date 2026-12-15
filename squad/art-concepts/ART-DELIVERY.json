@@ -4078,7 +4078,7 @@
       "demandId": "demand.background.town.v1",
       "assetKey": "background.town.v1",
       "status": "APPROVED_ASSET",
-      "visibilityRef": "firstSettlementComplete",
+      "visibilityRef": "public",
       "assetId": "product.background.town.v1.a4f95da28bd5",
       "approvalRef": "squad/work/village-design/VD06.md#v1"
     },
@@ -4086,7 +4086,7 @@
       "demandId": "demand.ui.town.v1.camp-icons",
       "assetKey": "ui.town.v1.camp-icons",
       "status": "APPROVED_ASSET",
-      "visibilityRef": "firstSettlementComplete",
+      "visibilityRef": "public",
       "assetId": "product.ui.town.v1.camp-icons.43779d42a0a0",
       "approvalRef": "squad/work/village-design/VD06.md#v1"
     },
@@ -4100,7 +4100,7 @@
       "demandId": "demand.ui.town.v1.camp-go",
       "assetKey": "ui.town.v1.camp-go",
       "status": "APPROVED_ASSET",
-      "visibilityRef": "firstSettlementComplete",
+      "visibilityRef": "public",
       "assetId": "product.ui.town.v1.camp-go.242b1357e567",
       "approvalRef": "squad/work/village-design/VD06.md#v1"
     },
