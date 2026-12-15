@@ -39,3 +39,18 @@ test('all delivered VN expressions resolve to distinct verified files',()=>{
   }
   assert.equal(paths.size,44);
 });
+
+import {VN_CLEAN_ART} from '../assets/vn-expressions.js';
+test('normal portraits match the adopted source and remain available for fallback',()=>{
+  const delivery=JSON.parse(readFileSync(new URL('../art-concepts/ART-DELIVERY.json',import.meta.url),'utf8'));
+  assert.equal(Object.keys(VN_CLEAN_ART).length,11);
+  for(const [actor,path] of Object.entries(VN_CLEAN_ART)){
+    const key=expressionKey(actor,'normal');
+    assert.equal(expressionPath(actor,'normal',null),null);
+    const binding=delivery.bindings.find(b=>b.assetKey===key);
+    const asset=delivery.assets.find(a=>a.assetId===binding?.assetId);
+    assert.equal(asset?.file.path,'squad/'+path.replace(/^\.\//,''),actor);
+    const bytes=readFileSync(new URL('../'+path.replace(/^\.\//,''),import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),asset.file.sha256,actor);
+  }
+});
