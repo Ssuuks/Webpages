@@ -4218,12 +4218,25 @@ function setSkillFace() {
   if (s && s.hero) {
     const fallback = faceEl(s.hero.id, 2);
     face.appendChild(fallback);
-    const src = SKILL_FACE_SOURCE[s.hero.id];
+    const heroId = s.hero.id;
+    const src = SKILL_FACE_SOURCE[heroId];
     if (src) {
       const image = new Image(); image.decoding = 'async';
       image.onload = () => {
         if (!fallback.isConnected || !image.naturalWidth || !image.naturalHeight) return;
         try {
+          // Mungchi's raised scarf is not part of the face bounds. Explicit crop measured
+          // on #436 serious source (1024×1536), normalized for proportional source sizes.
+          if (heroId === 'mungchi') {
+            const c = document.createElement('canvas'); c.width = c.height = 128;
+            const cg = c.getContext('2d'); cg.imageSmoothingQuality = 'high';
+            const k = image.naturalWidth / 1024;
+            if (Math.abs(image.naturalHeight / image.naturalWidth - 1.5) < 0.001) {
+              cg.drawImage(image, 345*k, 120*k, 320*k, 320*k, 0, 0, 128, 128);
+              fallback.replaceWith(c);
+              return;
+            }
+          }
           // Crop the upper silhouette from the face-edited #436 full-body source; keep fallback on failure.
           const sample = document.createElement('canvas'); sample.width = 96; sample.height = Math.round(96 * image.naturalHeight / image.naturalWidth);
           const g = sample.getContext('2d', {willReadFrequently:true}); g.drawImage(image,0,0,sample.width,sample.height);
