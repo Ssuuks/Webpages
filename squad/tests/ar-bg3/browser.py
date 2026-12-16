@@ -39,8 +39,14 @@ with sync_playwright() as pw:
                     assert start["info"]["bg3Frames"]==8 and start["info"]["bg3Loop"]["mode"]=="advance-fire",start["info"]
                     assert start["info"]["bg3Loop"]["phaseGroups"]==4,start["info"]
                     assert start["info"]["squad"]["displayScale"]==1,start["info"]
+                    formation=start["info"]["bg3Formation"]
+                    assert formation["kind"]=="square-loose",formation
+                    assert len(formation["slots"])==start["info"]["squad"]["units"],formation
+                    assert all(u["scale"]==1 and abs(u["x"])<=formation["R"]+1e-7 and abs(u["z"])<=formation["D"]+1e-7 for u in formation["slots"]),formation
+                    assert len(set(round(u["z"],5) for u in formation["slots"]))>len(start["info"]["squad"]["rows"].split(".")),formation
                 else:
                     assert start["hd"]["enabled"] and start["hd"]["on"],start["hd"]
+                    assert "bg3Formation" not in start["info"]
                 page.locator("#cv").screenshot(path=str(out/f"{w}x{h}-{mode}-n{count}-tick0.png"))
                 step_ms=page.evaluate("() => {const t=performance.now();for(let i=0;i<60;i++)document.getElementById('step').click();return (performance.now()-t)/60;}")
                 end=page.evaluate("window.__bg3Lab()")
@@ -60,6 +66,7 @@ with sync_playwright() as pw:
                     assert end["hd"]["baked"]==["soldier"],end["hd"]
                     assert end["info"]["bg3Frames"]==8,end["info"]
                     assert end["info"]["squad"]["displayScale"]==1,end["info"]
+                    assert end["info"]["bg3Formation"]["kind"]=="square-loose",end["info"]
                     assert end["info"]["lateBakes"]==start["info"]["lateBakes"],end["info"]
                     page.locator("#pause").click()
                     raf=page.evaluate("""()=>new Promise(resolve=>{const dt=[];let last=0;function f(t){if(last)dt.push(t-last);last=t;if(dt.length===60){resolve(dt);return;}requestAnimationFrame(f);}requestAnimationFrame(f);})""")
