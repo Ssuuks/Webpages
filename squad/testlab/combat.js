@@ -63,7 +63,7 @@ try{
   // visible rather than leaving an apparently broken disabled launch button.
   readyTimer=setTimeout(()=>{$('status').textContent='도트 준비가 지연되고 있습니다. 기본 도트로 다시 열 수 있습니다.';$('bootHelp').hidden=false;},10000);
   await renderer.ready;
-  window.__bossReview=()=>({def:run?.screen.boss?.def??null,phase:run?.screen.phase,hd:renderer.hd,stats:run?.screen.stats,events:run?.screen.ev?.map(e=>e.t)});
+  window.__bossReview=()=>({def:run?.screen.boss?.def??null,phase:run?.screen.phase,hd:renderer.hd,stats:run?.screen.stats,events:run?.screen.ev?.map(e=>e.t),result:run?.session.result(),settlement:run?.session.settlementFacts()});
   clearTimeout(readyTimer);
   $('run').disabled=false;$('status').textContent='준비 완료 · 실행을 누르세요';$('bootHelp').hidden=true;last=performance.now();requestAnimationFrame(frame);
   // First visit opens a live encounter as well as shared condition URLs.
