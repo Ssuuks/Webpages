@@ -106,19 +106,21 @@ with sync_playwright() as pw:
                 clip = walk or (moving[0] if moving else clips[0])
                 page.select_option("#clip", clip["id"])
                 page.click('button[data-q="high"]')
+                # Sample a time series: an exact whole-cycle gap can make a healthy
+                # four-frame walk appear frozen when only two frames are compared.
                 page.click('button[data-speed="1"]')
-                page.wait_for_timeout(500)
-                normal_a = page.evaluate(PRODUCT_LANE_HASH)
-                page.wait_for_timeout(550)
-                normal_b = page.evaluate(PRODUCT_LANE_HASH)
-                assert normal_a != normal_b, (target, clip["id"], "정속 재생이 움직이지 않음")
+                normal_hashes = []
+                for _ in range(9):
+                    page.wait_for_timeout(170)
+                    normal_hashes.append(page.evaluate(PRODUCT_LANE_HASH))
+                assert len(set(normal_hashes)) > 1, (target, clip["id"], "정속 재생이 움직이지 않음", normal_hashes)
                 page.locator("#anim").screenshot(path=str(out / f"df-{target}-normal.png"))
                 page.click('button[data-speed="0.25"]')
-                page.wait_for_timeout(650)
-                slow_a = page.evaluate(PRODUCT_LANE_HASH)
-                page.wait_for_timeout(650)
-                slow_b = page.evaluate(PRODUCT_LANE_HASH)
-                assert slow_a != slow_b, (target, clip["id"], "저속 재생이 움직이지 않음")
+                slow_hashes = []
+                for _ in range(10):
+                    page.wait_for_timeout(210)
+                    slow_hashes.append(page.evaluate(PRODUCT_LANE_HASH))
+                assert len(set(slow_hashes)) > 1, (target, clip["id"], "저속 재생이 움직이지 않음", slow_hashes)
                 page.locator("#anim").screenshot(path=str(out / f"df-{target}-slow.png"))
                 print("replay", target, clip["id"], "normal+0.25x PASS")
         page.close()
