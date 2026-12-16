@@ -125,6 +125,50 @@ with sync_playwright() as pw:
                 print("replay", target, clip["id"], "normal+0.25x PASS")
         page.close()
 
+    # #461: exercise the actual atlas with all held candidates, without activating them.
+    page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
+    page.on("pageerror", lambda e: errors.append(f"boss candidate pageerror: {e}"))
+    page.on("console", lambda m: errors.append(f"boss candidate console.{m.type}: {m.text}") if m.type == "error" else None)
+    page.route("https://fonts.googleapis.com/**", lambda route: route.fulfill(status=200, content_type="text/css", body=""))
+    page.goto(base + "/testlab/sprites.html?boss=1")
+    page.wait_for_function("window.__sprites && window.__sprites().candidateHD", timeout=30000)
+    ids = page.eval_on_selector_all("#sheet option", "o => o.map(x => x.value)")
+    assert len(ids) == len(set(ids)) == 18, ids
+    candidate_hash = """() => {
+      const c = document.getElementById('anim'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      let h = 2166136261, ink = 0;
+      for (let y = 18; y < c.height - 12; y++) for (let x = Math.floor(c.width / 2); x < Math.floor(c.width * 3 / 4); x++) {
+        const i = (y * c.width + x) * 4;
+        if (d[i+3]) ink++;
+        for (let k = 0; k < 4; k++) h = Math.imul(h ^ d[i+k], 16777619);
+      }
+      return {hash:h>>>0, ink};
+    }"""
+    for name in ids:
+        page.select_option("#sheet", name)
+        page.wait_for_function("(id) => window.__sprites().sheet === id && window.__sprites().candidateHD", arg=name)
+        assert page.evaluate("window.__sprites().candidateFrames") == 11
+        page.select_option("#clip", "*")
+        for quality in ("high", "low"):
+            page.click(f'button[data-q="{quality}"]')
+            hashes = []
+            for i in range(11):
+                if i == 0:
+                    # setClip resets to frame zero; stop if the previous pass left playback running.
+                    page.select_option("#clip", "*")
+                    if page.evaluate("window.__sprites().playing"):
+                        page.click("#play")
+                else:
+                    page.click("#next")
+                page.wait_for_timeout(100)
+                sample = page.evaluate(candidate_hash)
+                assert sample["ink"] > 100, (name, quality, i, sample)
+                hashes.append(sample["hash"])
+            assert len(set(hashes)) >= 4, (name, quality, hashes)
+            page.locator("#anim").screenshot(path=str(out / f"boss-candidate-{name.replace(':','-')}-{quality}.png"))
+        print("BT-D candidate atlas", name, "11 frames HD+low PASS", flush=True)
+    page.close()
+
     # Integrated #443 + #446 product playback sweep. Current Test Lab supports
     # campaign, boss, foe and gate fixtures; it has no fixed-defense session adapter.
     for w, h in [(320, 568), (360, 640), (390, 844)]:
