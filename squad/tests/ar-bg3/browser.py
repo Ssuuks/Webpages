@@ -24,6 +24,13 @@ with sync_playwright() as pw:
             for count in [11,50,100,205]:
                 page.locator("#troops").fill(str(count))
                 page.locator("#run").click()
+                if mode=="bg3-pilot":
+                    page.wait_for_function("""count => {
+                        const lab = window.__bg3Lab?.();
+                        return lab?.paused && lab.view.tick === 0 && lab.display.tick === 0
+                            && lab.view.n === count && lab.display.n === count
+                            && !!lab.info.bg3Formation;
+                    }""",arg=count)
                 start=page.evaluate("window.__bg3Lab()")
                 assert start["mode"]==mode and start["paused"],start
                 assert start["view"]["n"]==count,start
