@@ -2,7 +2,7 @@
 export const MASTER=64, FRAME=48, ENGINE=42, FRAMES=6;
 const P={
  ink:'#2c2431', dark:'#493643', metal:['#362e3d','#514653','#716370','#a18b88','#d3b7a2'],
- helmet:['#383341','#504451','#6e5964','#927777','#c5a39a'],
+ helmet:['#302b3b','#403748','#58495c','#756370','#9c8184','#d2afa0'],
  khaki:['#69503d','#997448','#c69a62','#dfb67c','#f3d4a1'],
  bag:['#483239','#69483f','#8c5d48','#ad7959','#ce976e'],
  boot:['#322b39','#493f4c','#66555c','#89716d'],
@@ -41,12 +41,12 @@ function frame(i){
    }if(inside)dot(x,y,c);
   }
  }
- const bob=[1,0,1,0,1,2][i], left=[0,-5,-3,0,0,0][i],right=[-3,0,0,-5,0,0][i];
+ const bob=[1,0,1,0,1,2][i], left=[0,-6,-2,0,0,0][i],right=[-2,0,0,-6,0,0][i];
  // planted / passing feet, with a stable maximum baseline at y=59.
- for(const [x,step] of [[18,left],[32,right]]){
-   box(x,44+bob,13,Math.max(5,10+step-bob),P.khaki,3);
-   box(x-1,51+step,14,9,P.boot,3);
-   rect(x+1,52+step,9,2,P.boot[2]);rect(x+1,57+step,10,1,P.boot[0]);
+ for(const [x,step] of [[19,left],[32,right]]){
+   box(x,42+bob,12,Math.max(7,12+step-bob),P.khaki,3);
+   box(x-1,51+step,12,9,P.boot,3);
+   rect(x+1,52+step,8,2,P.boot[2]);rect(x+1,57+step,8,1,P.boot[0]);
  }
  // Rifle silhouette, barrel, steel receiver and wood stock behind shoulder.
  box(48,5+bob,7,34,P.metal,2);
@@ -55,29 +55,30 @@ function frame(i){
  box(46,24+bob,10,17,P.wood,2);
  rect(48,26+bob,2,9,P.wood[3]);rect(49,35+bob,5,2,P.wood[0]);
  // Torso and sleeves.
- ell(31,41+bob,19,16,P.khaki,1);
- ell(13,39+bob,6,10,P.khaki,1);ell(47,39+bob,6,10,P.khaki,1);
- ell(12,44+bob,4,5,P.khaki,1);ell(48,43+bob,4,5,P.khaki,1);
- rect(18,34+bob,4,14,P.dark);rect(40,34+bob,4,14,P.dark);
+ ell(31,38+bob,16,13,P.khaki,1);
+ ell(15,36+bob,5,8,P.khaki,1);ell(45,36+bob,5,8,P.khaki,1);
+ ell(14,41+bob,4,4,P.khaki,1);ell(46,40+bob,4,4,P.khaki,1);
+ rect(19,31+bob,4,13,P.dark);rect(39,31+bob,4,13,P.dark);
  // Main rucksack, flap, buckles, straps and separate rolled blanket.
- box(16,34+bob,30,17,P.bag,4);box(17,35+bob,24,11,P.bag,3);
- rect(19,36+bob,19,1,P.bag[4]);rect(20,44+bob,18,1,P.bag[0]);
- box(27,41+bob,7,7,P.gold,1);rect(29,43+bob,3,3,P.bag[0]);dot(30,43+bob,P.gold[3]);
- box(39,39+bob,8,12,P.bag,2);rect(41,41+bob,4,2,P.gold[2]);dot(42,44+bob,P.gold[1]);
- box(13,46+bob,34,8,P.bag,3);ell(43,50+bob,4,4,P.bag,1);
- rect(17,47+bob,20,1,P.bag[4]);rect(19,47+bob,2,6,P.bag[0]);rect(36,47+bob,2,6,P.bag[0]);
+ box(18,31+bob,26,16,P.bag,4);box(19,32+bob,21,11,P.bag,3);
+ rect(21,33+bob,16,1,P.bag[4]);rect(21,41+bob,16,1,P.bag[0]);
+ box(27,37+bob,7,7,P.gold,1);rect(29,39+bob,3,3,P.bag[0]);dot(30,39+bob,P.gold[3]);
+ box(39,36+bob,7,10,P.bag,2);rect(41,38+bob,3,2,P.gold[2]);dot(42,41+bob,P.gold[1]);
+ box(16,43+bob,30,7,P.bag,3);ell(43,46+bob,3,3,P.bag,1);
+ rect(19,44+bob,17,1,P.bag[4]);rect(21,44+bob,2,5,P.bag[0]);rect(35,44+bob,2,5,P.bag[0]);
  // Rear helmet: broad rim, large shaded dome, warm upper-left reflection.
- ell(29,27+bob,24,11,P.helmet,2);
- ell(29,20+bob,22,17,P.helmet,1);
- ell(29,24+bob,23,13,P.helmet,1);
- // Dome highlight clusters, deliberately stepped without AA.
- poly([[10,17+bob],[13,11+bob],[19,7+bob],[27,5+bob],[21,8+bob],[16,13+bob],[14,19+bob]],P.helmet[3]);
- poly([[12,15+bob],[15,10+bob],[20,8+bob],[20,10+bob],[16,14+bob],[14,17+bob]],P.helmet[4]);
- poly([[7,27+bob],[10,31+bob],[17,34+bob],[30,35+bob],[43,33+bob],[50,29+bob],[49,33+bob],[43,36+bob],[29,38+bob],[16,36+bob],[9,33+bob]],P.helmet[3]);
+ ell(29,26+bob,21,9,P.helmet,1);
+ ell(29,18+bob,20,16,P.helmet,1);
+ // Curved rear brim, dark seam and warm reflective lower edge.
+ poly([[9,24+bob],[12,27+bob],[18,30+bob],[29,31+bob],[39,30+bob],[47,26+bob],[49,28+bob],[47,31+bob],[39,34+bob],[29,35+bob],[18,34+bob],[12,31+bob]],P.ink);
+ poly([[10,28+bob],[14,31+bob],[20,33+bob],[29,34+bob],[39,33+bob],[47,29+bob],[46,31+bob],[39,34+bob],[29,35+bob],[18,34+bob],[12,31+bob]],P.helmet[4]);
+ // Discrete highlight clusters at the upper-left, no smooth gradients.
+ poly([[13,14+bob],[15,9+bob],[19,6+bob],[25,5+bob],[23,8+bob],[19,9+bob],[16,12+bob],[15,16+bob]],P.helmet[4]);
+ poly([[15,11+bob],[18,8+bob],[21,7+bob],[22,8+bob],[19,10+bob],[17,13+bob]],P.helmet[5]);
  // Star and rear identity plate.
- const star=[];for(let j=0;j<10;j++){const a=-Math.PI/2+j*Math.PI/5,r=j%2?3.4:7;star.push([Math.round(38+Math.cos(a)*r),Math.round(19+bob+Math.sin(a)*r)]);}
- poly(star,P.gold[2]);poly([[38,12+bob],[39,17+bob],[44,17+bob],[40,20+bob],[37,19+bob]],P.gold[3]);
- box(22,29+bob,13,5,P.gold,1);
+ const star=[];for(let j=0;j<10;j++){const a=-Math.PI/2+j*Math.PI/5,r=j%2?3.4:7;star.push([Math.round(37+Math.cos(a)*r),Math.round(17+bob+Math.sin(a)*r)]);}
+ poly(star,P.gold[2]);poly([[37,10+bob],[38,15+bob],[43,15+bob],[39,18+bob],[36,17+bob]],P.gold[3]);
+ box(23,25+bob,12,5,P.gold,1);
  return data;
 }
 function resize(src,from,to){
