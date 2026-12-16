@@ -710,11 +710,17 @@ function crowdPositions(arr,g,out) {
    Keep visual count/tier policy; make the near rows foot-readable by placing higher tiers farther away.
    Square grid topology is projected with the existing camera, not a fixed screen-space square. */
 export function bg3LooseArrange(n,g,comp) {
-  const c=n>12?crowdArrange(n,g).comp.split(',').map(Number):comp;
+  const crowd=n>12?crowdArrange(n,g):null;
+  const c=crowd?crowd.comp.split(',').map(Number):comp;
   const ts=seqOf(c),count=ts.length,columns=Math.max(1,Math.ceil(Math.sqrt(count))),rows=[];
-  for(let i=0;i<count;i+=columns)rows.push(rowOrder(ts.slice(i,i+columns),rows.length));
+  // Redistribute the short final row so a lone soldier never forms a tail.
+  const depth=Math.ceil(count/columns);
+  for(let r=0,i=0;r<depth;r++){
+    const k=Math.floor(count/depth)+(r<count%depth?1:0);
+    rows.push(rowOrder(ts.slice(i,i+k),r));i+=k;
+  }
   const ck=c.join(',');
-  return {crowd:true,loose:true,comp:ck,count,cap:n>12?crowdArrange(n,g).cap:count,scale:1,columns,rows,
+  return {crowd:true,loose:true,comp:ck,count,cap:crowd?crowd.cap:count,scale:1,columns,rows,
     sizes:rows.map(r=>r.length),key:'bg3-loose:'+ck+'|'+rows.map(r=>r.join('.')).join('/'),cost:0};
 }
 function bg3LoosePositions(arr,g,out) {
@@ -725,7 +731,9 @@ function bg3LoosePositions(arr,g,out) {
     const y=m>1?r*stepY:g.D*g.vf;
     const z=y<=g.D*g.vf?(g.D*g.vf-y)/g.vf:(g.D*g.vf-y)/g.vb;
     const pr=bg3PPM(g,z);
-    const half=Math.max(...row.map(t=>Math.max(TIER[t].halfL,TIER[t].halfR)))/pr;
+    let half=0;
+    for(const t of row)half=Math.max(half,TIER[t].halfL,TIER[t].halfR);
+    half/=pr;
     const span=Math.max(0,g.R-half);
     const stepX=columns>1?2*span/(columns-1):0;
     for(let j=0;j<k;j++){
