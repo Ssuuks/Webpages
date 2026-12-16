@@ -33,3 +33,16 @@ test('P01 gate beam is a bounded raster, and the PNGs match their existing envir
     assert.deepEqual([f.readUInt32BE(16),f.readUInt32BE(20)],[w,h]);
   }
 });
+
+test('Barricade uses a narrow 3× shape catalog for intact, damaged, broken without modifying product data', async ()=>{
+  const {candidateFacilityRasters}=await import('../../testlab/bg3-field/defense-art.js');
+  const r=candidateFacilityRasters(), full=r['barricade:1:intact'], stress=r['barricade:1:damaged'], broken=r['barricade:1:broken'];
+  assert.deepEqual(Object.keys(r),['barricade:1:intact','barricade:1:damaged','barricade:1:broken']);
+  for(const f of [full,stress,broken]){
+    assert.equal(f.w,96);
+    assert.equal(f.h,96);
+    assert.ok(f.a.slice(95*f.w,96*f.w).some(Boolean));
+  }
+  assert.notDeepEqual(full.a,stress.a);
+  assert.ok(broken.count()<full.count());
+});
