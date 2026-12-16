@@ -3851,7 +3851,10 @@ export function createRenderer(cvs, opt = {}) {
     const HF = FR.hero;
     if (lost) fr = HF.ko[0];
     else if (h.act > 0 || time - castT < 0.22) fr = HF.cast[((time * 6) | 0) & 1];
-    else if (q.vz > 0.5 && !won) fr = HF.walk[(((time * 9) | 0) & 3) + 4 * (((time * 4 + 0.5) | 0) & 1)];
+    else if (q.vz > 0.5 && !won) {
+      const walkFPS = opt.bg3Pilot && atlas.isHD(art.back) && hdSrc.get(art.back)?.walkFPS;
+      fr = walkFPS ? HF.walk[((time * walkFPS) | 0) & 7] : HF.walk[(((time * 9) | 0) & 3) + 4 * (((time * 4 + 0.5) | 0) & 1)];
+    }
     else {
       fr = HF.idle[((time * 2) | 0) & 1];
       // 가끔 뒤돌아보며 눈을 깜빡인다

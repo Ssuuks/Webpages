@@ -9,12 +9,14 @@ import {infantrySource} from './bg3-infantry.js';
 export function createBG3CodeSource(){
   return createHDSource({}, {enabled:false});
 }
-export function createBG3PilotSource(){
-  const src=infantrySource();
-  return {enabled:true,get:n=>n==='soldier'?src:null,names:()=>['soldier'],boot:()=>['soldier'],regionOf:()=>'',load:async names=>names.filter(n=>n==='soldier'),loadEnv:async()=>null,hasEnv:()=>false,loaded:['soldier'],failed:[]};
+export function createBG3PilotSource({heroWalkSources=null}={}){
+  const entries=new Map([['soldier',infantrySource()]]);
+  if(heroWalkSources)for(const [name,source] of heroWalkSources)entries.set(name,source);
+  const names=()=>[...entries.keys()];
+  return {enabled:true,get:n=>entries.get(n)||null,names,boot:names,regionOf:()=>'',load:async names=>names.filter(n=>entries.has(n)),loadEnv:async()=>null,hasEnv:()=>false,loaded:names(),failed:[]};
 }
-export function createBG3Renderer(canvas,pilot=false){
-  if(pilot)return createRenderer(canvas,{hdSource:createBG3PilotSource(),bg3Pilot:true});
+export function createBG3Renderer(canvas,pilot=false,{heroWalkSources=null}={}){
+  if(pilot)return createRenderer(canvas,{hdSource:createBG3PilotSource({heroWalkSources}),bg3Pilot:true});
   const renderer=createRenderer(canvas,{hdSource:createBG3CodeSource()});
   // Also turn off the painted P01 far-ground override, which is gated on hdOn.
   renderer.setHD(false);
