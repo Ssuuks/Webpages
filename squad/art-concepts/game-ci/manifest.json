@@ -1,0 +1,73 @@
+{
+  "status": "ADOPTED",
+  "decisionDate": "2026-12-16",
+  "owner": "art-direction",
+  "referenceOnly": true,
+  "productApplied": false,
+  "defaultRole": "wordmark",
+  "sourceStorage": "Google Drive; same folder as common emblem",
+  "repoBinaryStatus": "NOT_MIRRORED",
+  "assets": [
+    {
+      "role": "wordmark",
+      "label": "글자",
+      "originalFilename": "squad-logo-wordmark-v01.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "bytes": 1487071,
+      "sha256": "eb3813e580d43ff4ef14f834ce75aa5f03256fd12cc79c5fd08609e83876cafd",
+      "driveUrl": "https://drive.google.com/file/d/1s_lwMiWh4-id2PyMHmkGDNSaqqGsJAjp/view?usp=drivesdk",
+      "driveHashVerified": true,
+      "usage": "기본 CI, 최초 타이틀 및 소형 UI"
+    },
+    {
+      "role": "dust",
+      "label": "먼지",
+      "originalFilename": "squad-logo-dust-v01.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "bytes": 1757204,
+      "sha256": "d34412b5f3bc0e363efd3c27ef288666ee8581c092eaa7cf6fe610d851c53af4",
+      "driveUrl": "https://drive.google.com/file/d/1LzLJDlWHaDiRZEyj8K2syHjEpfmddmOP/view?usp=drivesdk",
+      "driveHashVerified": true,
+      "usage": "먼지 효과가 있는 타이틀·연출·홍보"
+    },
+    {
+      "role": "mungchi",
+      "label": "뭉치",
+      "originalFilename": "squad-logo-mungchi-v01.png",
+      "dimensions": [
+        1671,
+        941
+      ],
+      "mode": "RGBA",
+      "bytes": 2161181,
+      "sha256": "4d3bc2dd959b0acdff549f2b756994ee8e312da2b8bfa2f4bd58fe3023abcf0b",
+      "driveUrl": "https://drive.google.com/file/d/1a4_NtnY3lJJKGV8S7E70yjqpSm0UoMJA/view?usp=drivesdk",
+      "driveHashVerified": true,
+      "usage": "뭉치와 일반 병력 중심 키비주얼"
+    },
+    {
+      "role": "ensemble",
+      "label": "전체 영웅",
+      "originalFilename": "squad-logo-ensemble-v01.png",
+      "dimensions": [
+        1671,
+        941
+      ],
+      "mode": "RGBA",
+      "bytes": 2807637,
+      "sha256": "2efea2c7a6387a18355c9f0a1ed1416f28ebd2654c1f26d177e4a31c675e2ee0",
+      "driveUrl": "https://drive.google.com/file/d/1DlVNvqi9o7hluZQEdTFPlnn2aE52ipOF/view?usp=drivesdk",
+      "driveHashVerified": true,
+      "usage": "스포일러 허용 홍보·전체 등장 이후 연출"
+    }
+  ],
+  "notes": "사용자 채택 원본 4개. 순서/색: 파랑 +, 빨강 −, 노랑 ÷, 초록 ×. 전체 영웅은 복수 영웅 키비주얼의 명칭이며 11인 개별 디자인 정본이나 전원 수록 인증이 아니다. 제품 파생/적용 및 공개 가드 별도. GitHub 바이너리 복제는 미실시."
+}
