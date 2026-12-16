@@ -831,6 +831,13 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <link rel="stylesheet" href="./assets/ux-r.css">
 <style>
 /* Functional village: static illustration and one responsive menu list. */
+#scrLanding { justify-content: space-between; align-items: center; padding: 48px 16px 20px; background: linear-gradient(transparent 48%, rgba(9,18,34,.86)), url('./assets/ux-r-art/ux-r-lobby-v01.webp') center / cover no-repeat; }
+#scrLanding .landing-actions { width: min(380px, 100%); margin-top: auto; }
+#scrLanding .landing-actions button { min-height: 48px; }
+#scrLevels[data-root] { background: #142238; }
+#scrLevels[data-root] .sheet { max-height: 100%; }
+#scrLevels[data-root] #mapResumeSlot #resumeCard { width: 100%; }
+#scrSet[data-save-only] #setList, #scrSet[data-save-only] #setLog, #scrSet[data-save-only] #setStory { display: none; }
 #scrTown[data-static-village] #townWorld { background: url('./assets/town/v1.webp') center / cover no-repeat; overflow: hidden; pointer-events: none; }
 #scrTown[data-static-village] .town-strip { max-height: 55dvh; overflow-y: auto; touch-action: pan-y; }
 #scrTown[data-static-village] #townFacilities { position: static; width: 100%; max-height: none; overflow: visible; padding: 4px; }
@@ -869,6 +876,13 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <div id="zoneBanner" hidden role="status"><span id="zoneName"></span><b id="zoneDelta"></b><span id="zoneFrom"></span></div>
 <div id="infoPop" hidden role="dialog" aria-modal="true" aria-labelledby="infoHead"><div class="info-card"><b id="infoHead"></b><div id="infoBody"></div><button id="infoOk" class="btn small">닫기</button></div></div>
 
+<section id="scrLanding" class="screen" hidden aria-label="숫자부대 돌격">
+  <h1 class="logo-s"><span class="l1">숫자부대</span><span class="l2">돌격</span></h1>
+  <div class="landing-actions stack">
+    <button id="landingPlay" class="btn primary" data-focus>게임 시작</button>
+    <div class="row"><button id="landingSet" class="btn">설정</button><button id="landingSave" class="btn">세이브 관리</button></div>
+  </div>
+</section>
 <section id="scrTown" class="screen" hidden data-tier="tent">
   <header class="town-head">
     <div class="town-top">
@@ -901,7 +915,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   <div class="menu town-strip">
     <p id="townFirstReturn" class="town-first-return" role="status" hidden>작전본부에서 다음 지역을 고르고 훈련·정비에서 부대를 강화해요.</p>
     <button id="storeChip" hidden>저장 꺼짐 · 눌러서 확인</button>
-    <div id="resumeCard" hidden>
+    <div id="townResumeSlot"><div id="resumeCard" hidden>
       <b>작전 이어하기</b>
       <span class="muted" id="resumeInfo"></span>
       <div class="row"><button id="resumeGo" class="btn">이어서 하기</button><button id="resumeDrop" class="btn small">포기</button></div>
@@ -909,6 +923,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
         <span class="warn">이 판을 포기할까요? 진 판으로 기록돼요.</span>
         <div class="row"><button id="resumeDropYes" class="btn small">포기하기</button><button id="resumeDropNo" class="btn small">취소</button></div>
       </div>
+    </div>
     </div>
     <div class="town-facilities" id="townFacilities" hidden>
       <h2 class="town-service-heading">마을 메뉴</h2>
@@ -921,6 +936,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       </div>
       <button id="btnTownDecor" class="town-menu-action" type="button"><b>생활 시설</b><small>만족도 · 수집 보상</small></button>
       <button id="btnSet" class="town-menu-action" type="button"><b>설정</b></button>
+      <button id="btnLanding" class="town-menu-action" type="button"><b>타이틀로</b></button>
       <button id="btnNotes" class="town-menu-action" type="button"><b>패치 노트</b><small>v<span id="tVer"></span></small></button>
     </div>
     <div class="town-dock">
@@ -970,7 +986,9 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrLevels" class="screen dim" hidden>
   <div class="sheet">
-    <h2>레벨 선택 <button class="back" data-back="title" data-focus>닫기</button></h2>
+    <h2>출격 · 지역 선택 <button id="levelsBack" class="back" data-back="title" data-focus>닫기</button></h2>
+    <div id="mapResumeSlot"></div>
+    <button id="mapSettlement" class="btn primary" hidden>이야기 계속</button>
     <div id="cycBar" class="cyc-bar" hidden><button id="cycPrev" class="btn small" aria-label="앞 회차">◀</button><b id="cycName"></b><button id="cycNext" class="btn small" aria-label="다음 회차">▶</button></div>
     <div class="row story-row"><button id="btnPast" class="btn small">지난 이야기</button><button id="btnRoll" class="btn small">주민 명부</button></div>
     <button class="btn camp-roster" type="button">동료 · 편성</button><div id="levelGrid"></div>
@@ -1021,7 +1039,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrSet" class="screen dim" hidden>
   <div class="sheet">
-    <h2>설정</h2>
+    <h2 id="setTitle">설정</h2>
     <div id="setList"></div>
     <h3>데이터</h3>
     <button id="setLog" class="btn small" style="width:100%;margin-bottom:8px">플레이 기록 — 어떤 무기가 셌나 · 어디서 졌나</button>
