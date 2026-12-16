@@ -17,12 +17,13 @@ const pilotMode=$('pilot').checked;
 const heroesMode=pilotMode&&query.get('bg3Heroes')==='1';
 const ranksMode=pilotMode&&query.get('bg3Ranks')==='1';
 const bg3Field=pilotMode&&query.get('bg3Field')==='1';
+const bg3Foe=pilotMode&&query.get('bg3foe')==='1';
 const bg3Boss=pilotMode&&query.get('bg3boss')==='1';
 const selectedBoss=c1BossDef(Number($('level').value));
 const bg3Mode=$('bg3').checked||pilotMode;
 if(bg3Mode){$('std').checked=false;$('std').disabled=true;$('hdArt').disabled=true;}
 const read=()=>Object.fromEntries(fields.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));
-function writeQuery(){const url=new URL(location.href);url.search='';for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));if(bg3Field)url.searchParams.set('bg3Field','1');if(ranksMode&&$('pilot').checked)url.searchParams.set('bg3Ranks','1');if(heroesMode&&$('pilot').checked)url.searchParams.set('bg3Heroes','1');if(bg3Boss&&$('pilot').checked)url.searchParams.set('bg3boss','1');history.replaceState(null,'',url);return url.href;}
+function writeQuery(){const url=new URL(location.href);url.search='';for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));if(bg3Field)url.searchParams.set('bg3Field','1');if(ranksMode&&$('pilot').checked)url.searchParams.set('bg3Ranks','1');if(heroesMode&&$('pilot').checked)url.searchParams.set('bg3Heroes','1');if(bg3Foe&&$('pilot').checked)url.searchParams.set('bg3foe','1');if(bg3Boss&&$('pilot').checked)url.searchParams.set('bg3boss','1');history.replaceState(null,'',url);return url.href;}
 function showError(e){$('status').textContent='전투 오류: '+(e?.message||String(e));$('status').classList.add('error');$('bootHelp').hidden=false;console.error(e);}
 let content,renderer,run=null,paused=true,acc=0,last=0,prevZ=0,skill=false,target=0,drag=null,keys=new Set();
 function resize(){if(!renderer)return;const r=$('frame').getBoundingClientRect();if(r.width&&r.height)renderer.resize(r.width,r.height,devicePixelRatio||1);}
@@ -74,6 +75,7 @@ try{
   const rankSources=ranksMode?(await import('./bg3-ranks.js')).bg3RankSources():undefined;
   const heroModule=heroesMode?await import('./bg3-hero-walk.js'):null;
   const heroSources=heroModule?Object.fromEntries(heroModule.BG3_HERO_WALK_NAMES.map(name=>[name,heroModule.heroWalkSource(name)])):undefined;
+  const foeSources=bg3Foe?{runner:(await import('./bg3-candidates/p01-runner.mjs')).default,brute:(await import('./bg3-candidates/p01-brute.mjs')).default,bt_foe_shield:(await import('./bg3-candidates/p02-shield.mjs')).default,bt_foe_ice:(await import('./bg3-candidates/p02-ice.mjs')).default}:{};
   const bossCandidates={
     'bboss:snow':{sheet:'bg3_bingsu_normal',base:'boss_snow',load:()=>import('./bg3-candidates/p02-bingsu-normal.mjs')},
     'bboss:desert-king':{sheet:'bg3_desert_king',base:'boss',load:()=>import('./bg3-candidates/p01-desert-king.mjs')},
@@ -92,7 +94,7 @@ try{
     sheets:{[pilotBoss.sheet]:art},
     previewBoss:{[selectedBoss]:{sheet:pilotBoss.sheet,base:pilotBoss.base,roles}},
   }:{};
-  renderer=bg3Mode?createBG3Renderer(cv,pilotMode,{...opts,sheets:{...rankSources,...heroSources,...opts.sheets},decorateSource:field?.withBG3Field,gateRail:field?.fieldGateRail}):createRenderer(cv,{hdSource});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
+  renderer=bg3Mode?createBG3Renderer(cv,pilotMode,{...opts,sheets:{...rankSources,...heroSources,...opts.sheets,...foeSources},previewFoeKeys:Object.keys(foeSources),decorateSource:field?.withBG3Field,gateRail:field?.fieldGateRail}):createRenderer(cv,{hdSource});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
   // Readiness can take longer on a phone. Keep the status and recovery link
   // visible rather than leaving an apparently broken disabled launch button.
   readyTimer=setTimeout(()=>{$('status').textContent='도트 준비가 지연되고 있습니다. 기본 도트로 다시 열 수 있습니다.';$('bootHelp').hidden=false;},10000);
