@@ -251,7 +251,7 @@ test('HD2: 실제 버퍼 2배, 저사양 1배, 세계 투영/카메라/조작 �
   }
 });
 
-test('렌즈: 달리기 분대 70%(앞을 멀리 보게), 보스전 분대 ≤ 70.5%·영웅 발 ≤ 78%(아래 버튼에 가리지 않게, T4)', () => {
+test('렌즈: 달리기 분대 77~80%, 보스전 안전 배치·영웅 발 검수(T4)', () => {
   for (const [w, h] of [[180, 320], [195, 422], [182, 400]]) {
     for (const dolly of [0, 1]) {
       const v = makeView();
@@ -264,11 +264,11 @@ test('렌즈: 달리기 분대 70%(앞을 멀리 보게), 보스전 분대 ≤ 7
         project(v, 0, 0, -R - 0.7);
         const heroY = P.y / h;
         if (dolly === 0) {
-          assert.ok(Math.abs(sqY - 0.70) < 0.005, `${w}x${h} 달리기 분대 ${sqY}`);
-          assert.ok(heroY <= 0.78, `${w}x${h} 달리기 영웅 발 ${(heroY * 100).toFixed(1)}% (N=${n})`);
+          assert.ok(sqY >= 0.765 && sqY <= 0.805, `${w}x${h} 달리기 분대 ${sqY}`);
+          assert.ok(heroY <= (h <= 320 ? 0.86 : 0.89), `${w}x${h} 달리기 영웅 발 ${(heroY * 100).toFixed(1)}% (N=${n})`);
         } else {
-          assert.ok(sqY <= 0.705, `${w}x${h} 보스전 분대 ${(sqY * 100).toFixed(1)}%`);
-          assert.ok(heroY <= 0.78, `${w}x${h} 보스전 영웅 발 ${(heroY * 100).toFixed(1)}% (N=${n})`);
+          assert.ok(sqY <= 0.755, `${w}x${h} 보스전 분대 ${(sqY * 100).toFixed(1)}%`);
+          assert.ok(heroY <= (h <= 320 ? 0.86 : 0.89), `${w}x${h} 보스전 영웅 발 ${(heroY * 100).toFixed(1)}% (N=${n})`);
         }
       }
       // 보스(높이 6.6u)의 머리는 화면 안(위쪽 HUD 아래)
@@ -1237,7 +1237,12 @@ test('화염병 그림: 다른 특수병과 같은 격자·뒷모습(+던지기 
   const iFire = dec.indexOf('if (s.flames) for (const zn of s.flames) drawFire(zn);');
   assert.ok(iFire > 0, '바닥 표시가 불 지대를 그린다');
   for (const re of ['for (const sp of s.spits) {', 'if (s.pools) for (const pl of s.pools) {', 'if (b && b.slam && b.hp > 0) laneBand(']) assert.ok(dec.indexOf(re) > iFire, `불 지대가 '${re}'보다 아래층`);
-  assert.ok(dec.indexOf('squadShadow(qx, q.z') < iFire, '분대 그림자 위');
+  const iShadow = dec.indexOf('squadContactShadows(bio, qx)');
+  assert.ok(iShadow >= 0 && iShadow < iFire, '불 지대는 실제 접지 그림자 위');
+  const contact = src.slice(src.indexOf('function appendContactShadow('), src.indexOf('function drawFire('));
+  assert.match(contact, /project\(view, qx \+ u\.x, 0, qz \+ u\.z\)/, '화면 보간과 같은 지면 좌표');
+  assert.match(contact, /ellipse\([^;]+, true\)/, '겹치는 발 그림자를 단일 fill 경로에 추가');
+  assert.match(contact, /ctx\.beginPath\(\);[\s\S]*appendContactShadow\(qx, qz, u\);[\s\S]*ctx\.fill\(\);/);
   // 불꽃 혀는 파편 풀을 같이 쓴다(따로 풀을 만들지 않는다), 그린 타일 = fireTiles
   assert.match(src, /function drawFire\(zn\) \{[\s\S]*?for \(const t of fireTiles\(zn, fireTileBuf\)\)[\s\S]*?part\([^;]*'flick'\);/);
   // 이벤트 그림: 던진 병(화염병 자리 → 지대), 불에 탄 좀비(재·연기), 던지기 자세. 타는 동안은 흰 번쩍임 대신 불꽃(틱마다 맞으니 — core hitFoe)
@@ -1356,4 +1361,94 @@ test('화면 마무리(2~5단계 검토): 긴 일시정지 목록은 목록만 �
   assert.match(main, /const later = ids\.filter\(waitOf\)/, '새 유물 안내: 유물마다 조건');
   // 이어하기 알림은 계속하기를 누르면 내린다(바로 뜨는 카드 머리글을 가리지 않게)
   assert.match(main, /function resume\(\) \{[\s\S]*?if \(\$\('toast'\)\.textContent === READY_TOAST\) \$\('toast'\)\.hidden = true;/, '이어하기 알림 내리기');
+});
+
+
+// Display scale is continuous between the legacy texture tiers.
+test('BT-S06-A: projected scale is monotonic and continuous at old LOD boundaries', async () => {
+  const {projectedScale} = await import('../assets/render.js');
+  for (const min of [0.33,0.5]) {
+    let prev=projectedScale(0,min);
+    assert.equal(prev,min);
+    for(let i=1;i<=1500;i++){const x=i/1000, v=projectedScale(x,min);assert.ok(v>=prev && v-prev<=0.001001);prev=v;}
+    assert.equal(projectedScale(1.2,min),1);
+  }
+});
+
+
+test('BT-S06-A: lower framing preserves pre-change lens and formation scale', () => {
+  for (const [w,h] of [[160,284],[180,320],[195,422],[182,400]]) for(const d of [0,0.5,1]) {
+    const o=lensOpt(w,h,d), old=lensOpt(w,h,d,true);
+    const a=makeView(),b=makeView(); fitView(a,w,h,ROAD,d,o);fitView(b,w,h,ROAD,d,old);a.camZ=-a.back;b.camZ=-b.back;
+    for(const key of ['up','back','F','sin','cos','squadD']) assert.equal(a[key],b[key]);
+    for (const n of [11,205]) {
+      const pa=planOf(a,n), pb=planOf(b,n); assert.deepEqual(pa.comp,pb.comp);assert.equal(pa.units.length,pb.units.length);
+    }
+    project(a,0,0,0);const at=P.y/h; if(!d)assert.ok(at>=.765&&at<=.805);if(d===1)assert.ok(at<=.755);
+  }
+});
+
+
+test('BT-S06-A crowd: grow slots and preserve them through early rank cues and saturation', async () => {
+  const {crowdArrange,formPositions}=await import('../assets/render.js');
+  for(const R of [1.4,2.4]) {
+    const g=formGeom(R,17.55,8,9,18.5);
+    let last=0,full=0;
+    for(let n=13;n<=9999;n++){
+      const a=crowdArrange(n,g),c=a.comp.split(',').map(Number);
+      assert.ok(a.count>=last && a.count<=n && a.count<=43);
+      assert.equal(compCount(c),a.count); // display slots are silhouettes, not troop accounting
+      if(a.count===a.cap){if(!full)full=a.count;assert.equal(a.count,full);}
+      assert.ok(c[0]>=Math.ceil(a.count*.44));
+      last=a.count;
+      if([13,50,100,205,500,2000,9999].includes(n)){
+        const p=formPositions(a,g,[]);
+        assert.equal(p.length,a.count);
+        for(const u of p){assert.ok(Math.abs(u.x)<=R+1e-8);assert.ok(Math.abs(u.z)<=g.D+1e-8);assert.equal(u.scale,1);}
+      }
+    }
+    const a=crowdArrange(205,g),b=crowdArrange(9999,g);
+    assert.ok(a.count>=30);assert.equal(a.count,b.count);
+    assert.ok(b.comp.split(',').map(Number)[3]>0);
+    const zoom=crowdArrange(205,formGeom(R,12,5,6,13));assert.equal(zoom.comp,a.comp);assert.equal(zoom.count,a.count);
+  }
+});
+
+
+test('BT-S06-A crowd: full-size sprites, ordered staggered anchors even at high overlap', async () => {
+  const {crowdArrange,formPositions}=await import('../assets/render.js');
+  for(const R of [1.1,1.4,2.4]) for(const ppm of [12,14.4,17.55,20]) {
+    const g=formGeom(R,ppm,ppm*.45,ppm*.50,ppm*1.08);
+    for(const n of [13,25,50,100,205,500,2000,9999]){
+      const a=crowdArrange(n,g),p=formPositions(a,g,[]);
+      assert.equal(a.scale,1);
+      assert.equal(p.length,a.count);
+      for(let i=0;i<p.length;i++){
+        const u=p[i];assert.equal(u.scale,1);assert.ok(Number.isFinite(u.x)&&Number.isFinite(u.z));
+        assert.ok(Math.abs(u.x)<=R+1e-8 && Math.abs(u.z)<=g.D+1e-8);
+        if(i>0&&u.r===p[i-1].r) assert.ok(u.x>=p[i-1].x-1e-8);
+      }
+    }
+  }
+});
+
+
+test('BT-S06-A crowd: main rank cues and readable near row; dense rear preserves headcount', async () => {
+  const {crowdArrange,formPositions}=await import('../assets/render.js');
+  for(const R of [1.1,1.4,2.4])for(const ppm of [12,14.4,17.55,20]){
+    const g=formGeom(R,ppm,ppm*.45,ppm*.50,ppm*1.08);
+    for(const n of [13,25,50,100,205,500,2000,9999]){
+      const a=crowdArrange(n,g),c=a.comp.split(',').map(Number),p=formPositions(a,g,[]);
+      const expected=Math.min(n,Math.min(43,Math.max(12,12+Math.floor(R*13))),12+Math.ceil((n-12)*.45));
+      assert.equal(p.length,expected);assert.equal(a.scale,1);
+      const front=p.filter(u=>u.r===a.rows.length-1),rear=p.filter(u=>u.r<a.rows.length-1);
+      assert.ok(front.some(u=>u.t===0),'front infantry');
+      const rank=Math.max(...p.map(u=>u.t));assert.ok(front.some(u=>u.t===rank),'highest rank exposed in front row');
+      assert.ok(front.length<=5 && front.length<rear.length);
+      assert.ok(front.every(u=>u.z===-g.D && u.scale===1));
+      if(a.showcaseCount)assert.ok(p.filter(u=>u.r===a.rows.length-2).every(u=>u.t>0));
+      if(n===50)assert.ok(c[1]>=5,'main-like squad leader silhouette at 50');
+      if(n===205)assert.ok(c[2]>=2,'heavy silhouette at 205');
+    }
+  }
 });

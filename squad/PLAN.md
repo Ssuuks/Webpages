@@ -1,6 +1,8 @@
 # 숫자부대 돌격 — 구조 완성 작업판
 
-**현재 최우선 목표: AR 잔여 구현 → 게임 구조 및 제품 통합 완성.** 2026-12-13 #343 머지 및 사용자 AR 재개 지시. CD-E01~08 전투 시스템은 완료 기반으로 인수하고 B01~05 실행 구현은 대체 완료한다. 최종 밸런싱은 구조·실제 콘텐츠 통합 후 별도 단계. [AR 재개 작업판](work/base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md). 2026-12-11 사용자 방향. 11인 캐릭터 원고와 C1 6지역 115판의 상세 서사는 1차 완료(#249). C2의 큰 방향은 확보했으나 상세 원고/해금·전체 분량은 미결이다. 지금은 서사를 계속 늘리기보다 승인된 서사와 아트로 필요한 게임 구조를 완성하는 데 집중한다.
+**현재 최우선 목표: UX-E 기능 완성 → 실제 게임 제품 통합 → UX-P 최종 디자인.** 2026-12-16 사용자 결정: 시각 디자인보다 실제 기능 완성을 먼저 확보한다. [UX-E/UX-P 기능 우선 실행 계획](work/product-design/UX-FUNCTION-FIRST-PLAN.md)이 UX 작업 순서·합격 기준의 최신 정본이며 기존 UX-R의 디자인 선행 요구보다 우선한다. 기존 AR 및 도메인 소유권·잔여 작업은 유지한다.
+
+**이전 구조 완성 기준 및 인수 기록:** 2026-12-13 #343 머지 및 사용자 AR 재개 지시. CD-E01~08 전투 시스템은 완료 기반으로 인수하고 B01~05 실행 구현은 대체 완료한다. 최종 밸런싱은 구조·실제 콘텐츠 통합 후 별도 단계. [AR 재개 작업판](work/base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md). 2026-12-11 사용자 방향. 11인 캐릭터 원고와 C1 6지역 115판의 상세 서사는 1차 완료(#249). C2의 큰 방향은 확보했으나 상세 원고/해금·전체 분량은 미결이다. 지금은 서사를 계속 늘리기보다 승인된 서사와 아트로 필요한 게임 구조를 완성하는 데 집중한다.
 
 기본 설계는 [데이터 주도형 모듈러 아키텍처](work/base-remaster/br-c-functional-analysis/TOBE-ARCHITECTURE.md)와 [AGENTS.md](../AGENTS.md)의 필수 원칙을 따른다. 엔진은 규칙/효과 실행, 콘텐츠는 ID/변수/조건/참조, 상태와 표현은 별도 책임. 기존 게임의 재미/검증된 규칙을 임의로 삭제하지 않는다.
 
@@ -14,6 +16,8 @@
 
 | ID | 할 일 / 종료 산출물 | 역할 | 선행 | 상태 | PR·정본 |
 |---|---|---|---|---|---|
+| UX-E | 기능적 프론트엔드 완성 — E01 화면·계약 확인, E02 공통 기능, E03 목업, E04 실제 연동, E05 기능 검수 | 공통 U01/U03 및 VD/VN/BT·기존 owner | 기존 구현/엔진 계약 인수 | 최우선 착수 — E01부터; P01 수직 슬라이스 후 승인 C1/P0/P1 확대 | [기능 우선 계획](work/product-design/UX-FUNCTION-FIRST-PLAN.md) |
+| UX-P | P01 공통 디자인, P02 최종 배치, P03 시각/통합 검수 | 기존 UX-R 및 화면 owner | UX-E05 | 후순위 — 기존 시안·어셋 보존, 디자인 구현 대기 | [기능 우선 계획](work/product-design/UX-FUNCTION-FIRST-PLAN.md) · [디자인 표준](work/product-design/UX-DESIGN-STANDARD.md) |
 | CD-BAL | 최종 수치·성장·난이도 밸런싱 | 설계/엔진 | AR 구조 및 실제 콘텐츠 통합, 별도 승인 | 정상 이관 (BR10 실제 콘텐츠 통합 후 별도 승인) | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | AR-I | 기존 기능 보존 리팩토링 및 순차 통합 | 엔진/UX | CD-E08 완료 및 재개 승인 | 재개 — 계획 머지 후 패키지별 착수; 기반 재사용, B01~05 대체 완료 | [AR 상세](work/base-remaster/br-c-functional-analysis/AR-ARCHITECTURE.md), [247 배정](work/base-remaster/br-c-functional-analysis/AR-FEATURE-OWNERSHIP.md) |
 | AR-I-G01 | 캠페인·학습·순찰·스테이지 생성; FOE-BOARD §5 관련 배치 후보 검토 | 엔진 | CD-E08 신규 전투 계약 | 완료 — S1 #348 머지, 독립 GO | [S1 인수](work/base-remaster/br-c-functional-analysis/AR-G01-G03-HANDOFF.md) |
@@ -40,7 +44,7 @@
 | BR-A1/A2/A3 · BR8/9 | 재사용 우선 에셋 확보·채택·납품, 필수 결손 및 표시 규격 대응. 실제 제품 적용은 별도 | 아트 총괄/전담 | 승인 원고 및 AP 게이트 | 진행 | [ART-PIPELINE](work/base-remaster/ART-PIPELINE.md), [#254](https://github.com/Ssuuks/Webpages/pull/254), [#258](https://github.com/Ssuuks/Webpages/pull/258); 신규 보스 리마스터와 정합 |
 | VD | 마을 제품 완성 — P01 최초 정착 우선, 이후 영역 확장·생활 | VD 총괄/UX/엔진, VN·BT 연계 | 공통 진행·정착 query, M/N/A01; 구버전 호환 제외 | P01 실행판·PR 인수 통합 및 격리 미리보기; VD04 #405 채택 → 제품 지도 검수 옵션 착수 | [P01 실행판](work/village-design/VD-FIRST-VILLAGE-SLICE.md) · [VD04 지도 제품 PILOT](work/village-design/VD04-PRODUCT-PILOT.md) · [기존 계획](work/village-design/VD-REMASTER-PLAN.md) |
 | VN | 비주얼노벨 표현 리마스터 — 기존 N01~03/C01 인수, 대화·스프라이트·CG·서사 데이터 통합 | 설계 총괄/UX/서사/엔진/테스트 | #357/#363, U02-N, 승인 원고 및 ST-04/06·BR10 | 제안 — VN-01~02 설계 | [3트랙 §5](work/product-design/PRODUCT-TRACKS.md#5-vn--비주얼노벨-리마스터-소중) |
-| BT | 전투 제품 완성 — CD/AR 잔여 인수, 표현·UX·에셋·판 콘텐츠·성능 | 설계 총괄/UX/엔진/아트/테스트 | CD-E08, S9 승계, #390 U02-B 및 ST-04/06·BR10 | 진행 — BT-A~E 1차(C1 115판 플레이 경로) PR 검토 대기, 실제 브라우저·Galaxy 확인 남음; BT-S01~03 #437 merged — [BT-SPRITE-SPEC](work/product-design/BT-SPRITE-SPEC.md)·표준 23시트·Test Lab 재생 검수; S04 대표 충분하다는 사용자 판단(미확인 계열/실기기 별도); #434 D01~08 독립 재검토: S05 아트·S06-A 렌더 병렬, S06-B P01 통합/대표 검수 후 확대 | [BT 작업판](work/product-design/BT-COMBAT-PRODUCT-PLAN.md) · [BT-S 실행 계획](work/product-design/BT-COMBAT-PRODUCT-PLAN.md#4-bt-s--전투-스프라이트-표준-선행-및-비주얼-완성-2026-12-15-kst) · [3트랙 §6](work/product-design/PRODUCT-TRACKS.md#6-bt--전투-제품-완성-중) |
+| BT | 전투 제품 완성 — CD/AR 잔여 인수, 표현·UX·에셋·판 콘텐츠·성능 | 설계 총괄/UX/엔진/아트/테스트 | CD-E08, S9 승계, #390 U02-B 및 ST-04/06·BR10 | 진행 — #446 최신 main a74e381f( #443·#448·#450 포함 ) 기준 통합 중. CI 3결함 원인 수정, HD/표준 focused checks PASS. D–F 23종 Actions 재생 및 S06-B 모바일/병력/품질 검수 실행 대기. 기존 Test Lab에 방어전 세션이 없어 고정 방어전 실재생은 HOLD로 기록.| [BT 작업판](work/product-design/BT-COMBAT-PRODUCT-PLAN.md) · [BT-S 실행 계획](work/product-design/BT-COMBAT-PRODUCT-PLAN.md#4-bt-s--전투-스프라이트-표준-선행-및-비주얼-완성-2026-12-15-kst) · [3트랙 §6](work/product-design/PRODUCT-TRACKS.md#6-bt--전투-제품-완성-중) |
 
 ### 0.1 완료 작업 기록 (재착수 금지)
 

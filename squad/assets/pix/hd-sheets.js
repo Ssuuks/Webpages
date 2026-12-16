@@ -389,7 +389,7 @@ export const HD_SHEETS = {
   "medic": {
     key: "battle.ally.medic.default", src: "./assets/battle-art/hd/battle.ally.medic.default.png",
     sha256: "d76458c40a7ce8f35c82104fb74cad5ca9d51d7796f4dda0e86ab1e5f6ac9ce9", w: 168, h: 28, s: 2, region: "",
-    frames: [[0, 0, 28, 28, 14, 27], [28, 0, 28, 28, 14, 27], [56, 0, 28, 28, 14, 27], [84, 0, 28, 28, 14, 27], [112, 0, 28, 28, 14, 27], [140, 0, 28, 28, 14, 27]],
+    frames: [[0, 0, 28, 28, 14, 28], [28, 0, 28, 28, 14, 28], [56, 0, 28, 28, 14, 28], [84, 0, 28, 28, 14, 28], [112, 0, 28, 28, 14, 28], [140, 0, 28, 28, 14, 28]],
     demand: "demand.battle.ally.medic.default", asset: "ap-bt.battle.ally.medic.default.d76458c40a7c",
   },
   "rocket": {
@@ -413,13 +413,13 @@ export const HD_SHEETS = {
   "sniper": {
     key: "battle.ally.sniper.default", src: "./assets/battle-art/hd/battle.ally.sniper.default.png",
     sha256: "cca327517a9618685a2d79385e041986a90f4a8d144ce0aae95478f31a5c520b", w: 168, h: 28, s: 2, region: "",
-    frames: [[0, 0, 28, 28, 14, 27], [28, 0, 28, 28, 14, 27], [56, 0, 28, 28, 14, 27], [84, 0, 28, 28, 14, 27], [112, 0, 28, 28, 14, 27], [140, 0, 28, 28, 14, 27]],
+    frames: [[0, 0, 28, 28, 14, 28], [28, 0, 28, 28, 14, 28], [56, 0, 28, 28, 14, 28], [84, 0, 28, 28, 14, 28], [112, 0, 28, 28, 14, 28], [140, 0, 28, 28, 14, 28]],
     demand: "demand.battle.ally.sniper.default", asset: "ap-bt.battle.ally.sniper.default.cca327517a96",
   },
   "soldier": {
     key: "battle.ally.soldier.default", src: "./assets/battle-art/hd/battle.ally.soldier.default.png",
     sha256: "3c33a5bade6431e2d732784b0b44a32e8de31d8ea7458e210fc7015b336ebdb2", w: 168, h: 28, s: 2, region: "",
-    frames: [[0, 0, 28, 28, 14, 27], [28, 0, 28, 28, 14, 27], [56, 0, 28, 28, 14, 27], [84, 0, 28, 28, 14, 27], [112, 0, 28, 28, 14, 27], [140, 0, 28, 28, 14, 27]],
+    frames: [[0, 0, 28, 28, 14, 28], [28, 0, 28, 28, 14, 28], [56, 0, 28, 28, 14, 28], [84, 0, 28, 28, 14, 28], [112, 0, 28, 28, 14, 28], [140, 0, 28, 28, 14, 28]],
     demand: "demand.battle.ally.soldier.default", asset: "ap-bt.battle.ally.soldier.default.3c33a5bade64",
   },
   "spit": {

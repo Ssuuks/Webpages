@@ -3476,9 +3476,7 @@
       "kind": "sprite",
       "subjectId": "medic",
       "refs": [
-        "source:squad/art-concepts/remaster/batches/BT-ART-01/ap2/manifest.json",
-        "source:squad/art-concepts/battle/sprite-standard/manifest.json",
-        "source:squad/work/product-design/BT-SPRITE-SPEC.md"
+        "source:squad/art-concepts/remaster/batches/BT-ART-01/ap2/manifest.json"
       ],
       "owner": "combat",
       "status": "READY",
@@ -3493,9 +3491,7 @@
       "kind": "sprite",
       "subjectId": "sniper",
       "refs": [
-        "source:squad/art-concepts/remaster/batches/BT-ART-01/ap2/manifest.json",
-        "source:squad/art-concepts/battle/sprite-standard/manifest.json",
-        "source:squad/work/product-design/BT-SPRITE-SPEC.md"
+        "source:squad/art-concepts/remaster/batches/BT-ART-01/ap2/manifest.json"
       ],
       "owner": "combat",
       "status": "READY",
@@ -14502,7 +14498,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05-A soldier production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#soldier",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법"
         ],
         "reviewedSourceRefs": [
@@ -14510,11 +14505,6 @@
             "path": "squad/art-concepts/remaster/batches/A20/manifest.json",
             "recordId": "ap2Representative",
             "commit": "c400e802779ea64f50f4ce8596fd0906318eed9d"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/manifest.json",
-            "recordId": "soldier",
-            "commit": "7a724b836436d044bc42150805973f08d75f3ca3"
           }
         ],
         "approvalRef": "user-task:BT-S05-A soldier production and product connection"
@@ -14670,7 +14660,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05 soldier production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#soldier",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab sprite comparison at normal and reduced playback speeds"
         ],
@@ -14679,11 +14668,6 @@
             "path": "squad/art-concepts/remaster/v13/allies/soldier/ap2-representative-v01.png",
             "recordId": "ap2Representative",
             "commit": "c400e802779ea64f50f4ce8596fd0906318eed9d"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/soldier.png",
-            "recordId": "soldier",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -14692,7 +14676,7 @@
         "fit": "contain",
         "anchor": [
           0.5,
-          0.9642857142857143
+          1
         ],
         "filter": "nearest",
         "worldSize": {
@@ -14713,7 +14697,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 100
           },
@@ -14727,7 +14711,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 100
           },
@@ -14741,7 +14725,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 100
           },
@@ -14755,7 +14739,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 100
           },
@@ -14769,7 +14753,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 500
           },
@@ -14783,7 +14767,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 500
           }
@@ -14839,7 +14823,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05 sq10 production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#sq10",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab sprite comparison at normal and reduced playback speeds"
         ],
@@ -14848,11 +14831,6 @@
             "path": "squad/art-concepts/remaster/v13/allies/sq10/ap2-representative-v01.png",
             "recordId": "ap2Representative",
             "commit": "424a6c3f504386955b8a98efa967abf06eaf4920"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/sq10.png",
-            "recordId": "sq10",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -15008,7 +14986,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05 sq100 production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#sq100",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab sprite comparison at normal and reduced playback speeds"
         ],
@@ -15017,11 +14994,6 @@
             "path": "squad/art-concepts/remaster/v13/allies/sq100/ap2-representative-v01.png",
             "recordId": "ap2Representative",
             "commit": "424a6c3f504386955b8a98efa967abf06eaf4920"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/sq100.png",
-            "recordId": "sq100",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -15030,7 +15002,7 @@
         "fit": "contain",
         "anchor": [
           0.5,
-          1.0
+          1
         ],
         "filter": "nearest",
         "worldSize": {
@@ -15051,7 +15023,7 @@
             ],
             "anchor": [
               0.5,
-              1.0
+              1
             ],
             "durationMs": 125
           },
@@ -15065,7 +15037,7 @@
             ],
             "anchor": [
               0.5,
-              1.0
+              1
             ],
             "durationMs": 125
           },
@@ -15079,7 +15051,7 @@
             ],
             "anchor": [
               0.5,
-              1.0
+              1
             ],
             "durationMs": 125
           },
@@ -15093,7 +15065,7 @@
             ],
             "anchor": [
               0.5,
-              1.0
+              1
             ],
             "durationMs": 125
           },
@@ -15107,7 +15079,7 @@
             ],
             "anchor": [
               0.5,
-              1.0
+              1
             ],
             "durationMs": 500
           },
@@ -15121,7 +15093,7 @@
             ],
             "anchor": [
               0.5,
-              1.0
+              1
             ],
             "durationMs": 500
           }
@@ -15177,7 +15149,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05 sq1000 production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#sq1000",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab sprite comparison at normal and reduced playback speeds"
         ],
@@ -15186,11 +15157,6 @@
             "path": "squad/art-concepts/remaster/v13/allies/sq1000/ap2-representative-v01.png",
             "recordId": "ap2Representative",
             "commit": "424a6c3f504386955b8a98efa967abf06eaf4920"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/sq1000.png",
-            "recordId": "sq1000",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -15199,7 +15165,7 @@
         "fit": "contain",
         "anchor": [
           0.5,
-          1.0
+          1
         ],
         "filter": "nearest",
         "worldSize": {
@@ -15220,7 +15186,7 @@
             ],
             "anchor": [
               0.5,
-              1.0
+              1
             ],
             "durationMs": 125
           },
@@ -15234,7 +15200,7 @@
             ],
             "anchor": [
               0.5,
-              1.0
+              1
             ],
             "durationMs": 125
           },
@@ -15248,7 +15214,7 @@
             ],
             "anchor": [
               0.5,
-              1.0
+              1
             ],
             "durationMs": 125
           },
@@ -15262,7 +15228,7 @@
             ],
             "anchor": [
               0.5,
-              1.0
+              1
             ],
             "durationMs": 125
           },
@@ -15276,7 +15242,7 @@
             ],
             "anchor": [
               0.5,
-              1.0
+              1
             ],
             "durationMs": 333
           },
@@ -15290,7 +15256,7 @@
             ],
             "anchor": [
               0.5,
-              1.0
+              1
             ],
             "durationMs": 333
           }
@@ -15346,7 +15312,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05 medic production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#soldier",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab sprite comparison at normal and reduced playback speeds"
         ],
@@ -15355,11 +15320,6 @@
             "path": "squad/art-concepts/remaster/v13/allies/medic/ap2-representative-v01.png",
             "recordId": "ap2Representative",
             "commit": "424a6c3f504386955b8a98efa967abf06eaf4920"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/soldier.png",
-            "recordId": "soldier",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -15368,7 +15328,7 @@
         "fit": "contain",
         "anchor": [
           0.5,
-          0.9642857142857143
+          1
         ],
         "filter": "nearest",
         "worldSize": {
@@ -15389,7 +15349,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 100
           },
@@ -15403,7 +15363,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 100
           },
@@ -15417,7 +15377,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 100
           },
@@ -15431,7 +15391,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 100
           },
@@ -15445,7 +15405,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 500
           },
@@ -15459,7 +15419,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 500
           }
@@ -15515,7 +15475,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05 sniper production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#soldier",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab sprite comparison at normal and reduced playback speeds"
         ],
@@ -15524,11 +15483,6 @@
             "path": "squad/art-concepts/remaster/v13/allies/sniper/ap2-representative-v02.png",
             "recordId": "ap2Representative",
             "commit": "424a6c3f504386955b8a98efa967abf06eaf4920"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/soldier.png",
-            "recordId": "soldier",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -15537,7 +15491,7 @@
         "fit": "contain",
         "anchor": [
           0.5,
-          0.9642857142857143
+          1
         ],
         "filter": "nearest",
         "worldSize": {
@@ -15558,7 +15512,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 100
           },
@@ -15572,7 +15526,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 100
           },
@@ -15586,7 +15540,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 100
           },
@@ -15600,7 +15554,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 100
           },
@@ -15614,7 +15568,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 500
           },
@@ -15628,7 +15582,7 @@
             ],
             "anchor": [
               0.5,
-              0.9642857142857143
+              1
             ],
             "durationMs": 500
           }
@@ -15684,7 +15638,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05 rocket production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#rocket",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab sprite comparison at normal and reduced playback speeds"
         ],
@@ -15693,11 +15646,6 @@
             "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v06.png",
             "recordId": "ap2Representative",
             "commit": "e6b6a5f4c7343de33605a827cccc44c08340addd"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/rocket.png",
-            "recordId": "rocket",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -15896,7 +15844,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05 flame production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#flame",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab sprite comparison at normal and reduced playback speeds"
         ],
@@ -15905,11 +15852,6 @@
             "path": "squad/art-concepts/remaster/v13/allies/flame/ap2-representative-v01.png",
             "recordId": "ap2Representative",
             "commit": "424a6c3f504386955b8a98efa967abf06eaf4920"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/flame.png",
-            "recordId": "flame",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -16107,7 +16049,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05-C hero_mungchi production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#hero_mungchi",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab hero sprite comparison at normal and reduced playback speeds"
         ],
@@ -16116,11 +16057,6 @@
             "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
             "recordId": "hero_mungchi",
             "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
-            "recordId": "hero_mungchi",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -16434,7 +16370,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05-C hero_fox production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#hero_mungchi",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab hero sprite comparison at normal and reduced playback speeds"
         ],
@@ -16443,11 +16378,6 @@
             "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
             "recordId": "hero_fox",
             "commit": "4e23e990053de4ea5698e84e4a30a9c0c560c4f0"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
-            "recordId": "hero_mungchi",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -16761,7 +16691,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05-C hero_bori production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#hero_mungchi",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab hero sprite comparison at normal and reduced playback speeds"
         ],
@@ -16770,11 +16699,6 @@
             "path": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
             "recordId": "hero_bori",
             "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
-            "recordId": "hero_mungchi",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -17088,7 +17012,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05-C hero_nabi production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#hero_mungchi",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab hero sprite comparison at normal and reduced playback speeds"
         ],
@@ -17097,11 +17020,6 @@
             "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
             "recordId": "hero_nabi",
             "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
-            "recordId": "hero_mungchi",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -17415,7 +17333,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05-C hero_penguin production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#hero_mungchi",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab hero sprite comparison at normal and reduced playback speeds"
         ],
@@ -17424,11 +17341,6 @@
             "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
             "recordId": "hero_penguin",
             "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
-            "recordId": "hero_mungchi",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -17742,7 +17654,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05-C hero_cat production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#hero_mungchi",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab hero sprite comparison at normal and reduced playback speeds"
         ],
@@ -17751,11 +17662,6 @@
             "path": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
             "recordId": "hero_cat",
             "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
-            "recordId": "hero_mungchi",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -18069,7 +17975,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05-C hero_sprite production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#hero_mungchi",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab hero sprite comparison at normal and reduced playback speeds"
         ],
@@ -18078,11 +17983,6 @@
             "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png",
             "recordId": "hero_sprite",
             "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
-            "recordId": "hero_mungchi",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -18396,7 +18296,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05-C hero_newt production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#hero_mungchi",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab hero sprite comparison at normal and reduced playback speeds"
         ],
@@ -18405,11 +18304,6 @@
             "path": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
             "recordId": "hero_newt",
             "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
-            "recordId": "hero_mungchi",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -18723,7 +18617,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05-C hero_puppy production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#hero_mungchi",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법",
           "Test Lab hero sprite comparison at normal and reduced playback speeds"
         ],
@@ -18732,11 +18625,6 @@
             "path": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
             "recordId": "hero_puppy",
             "commit": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/hero_mungchi.png",
-            "recordId": "hero_mungchi",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
@@ -19050,7 +18938,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05-D grunt production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#grunt",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법"
         ],
         "reviewedSourceRefs": [
@@ -19058,11 +18945,6 @@
             "path": "squad/art-concepts/br-foe/common/grunt-concept-v01.png",
             "recordId": "grunt",
             "commit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/manifest.json",
-            "recordId": "grunt",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05-D continuous production and product application"
@@ -19225,7 +19107,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05-D runner production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#runner",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법"
         ],
         "reviewedSourceRefs": [
@@ -19233,11 +19114,6 @@
             "path": "squad/art-concepts/br-foe/common/runner-concept-v01.png",
             "recordId": "runner",
             "commit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/manifest.json",
-            "recordId": "runner",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05-D continuous production and product application"
@@ -19400,7 +19276,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05-D spit production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#spit",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법"
         ],
         "reviewedSourceRefs": [
@@ -19408,11 +19283,6 @@
             "path": "squad/art-concepts/br-foe/common/spit-concept-v01.png",
             "recordId": "spit",
             "commit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/manifest.json",
-            "recordId": "spit",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05-D continuous production and product application"
@@ -19552,7 +19422,6 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "user-task:BT-S05-D brute production and product connection",
-          "squad/art-concepts/battle/sprite-standard/manifest.json#brute",
           "squad/work/product-design/BT-SPRITE-SPEC.md#3.9-납품-방법"
         ],
         "reviewedSourceRefs": [
@@ -19560,11 +19429,6 @@
             "path": "squad/art-concepts/br-foe/common/brute-concept-v01.png",
             "recordId": "brute",
             "commit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/manifest.json",
-            "recordId": "brute",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "user-task:BT-S05-D continuous production and product application"
@@ -19688,20 +19552,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-04/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/boss.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp",
             "recordId": "br_bv_urak_boss_tier_board_final",
             "commit": "e83be182cb79b2480b5c744bf5b17971da1c764a"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
-            "recordId": "boss",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -19960,20 +19817,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-04/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/boss.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp",
             "recordId": "br_bv_bingsu_boss_tier_board_v05",
             "commit": "93c7399141e22b08ab55477a45aa2a0ee1ed7fb7"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
-            "recordId": "boss",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -20232,20 +20082,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-04/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/boss.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
             "recordId": "br_bv_jangchang_boss_tier_board_final",
             "commit": "e32856e1668acdcd2a2b8d8084ba4e956060600c"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
-            "recordId": "boss",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -20504,20 +20347,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-04/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/boss.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp",
             "recordId": "br_bv_bogeul_boss_tier_board_v05",
             "commit": "ee4238c1294368221dccf0d0cafc3d13eae81a3d"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
-            "recordId": "boss",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -20776,20 +20612,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-04/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/boss.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-boss/hareuruk/hareuruk-boss-king-v01.webp",
             "recordId": "br_bv_hareuruk_boss_king_v01",
             "commit": "5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
-            "recordId": "boss",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -21048,20 +20877,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-04/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/boss.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-boss/gomgom/gomgom-boss-king-v02.webp",
             "recordId": "br_bv_gomgom_boss_king_v02",
             "commit": "5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
-            "recordId": "boss",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -21320,20 +21142,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/grunt.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-world/c1-p02/shield-concept-v01.png",
             "recordId": "shield-concept-v01",
             "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
-            "recordId": "grunt",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -21498,20 +21313,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/grunt.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-world/c1-p02/ice-concept-v02.png",
             "recordId": "ice-concept-v02",
             "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
-            "recordId": "grunt",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -21676,20 +21484,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/grunt.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-world/c1-p02/medic-concept-v01.png",
             "recordId": "medic-concept-v01",
             "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
-            "recordId": "grunt",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -21854,20 +21655,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/grunt.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-world/c1-p02/officer-concept-v01.png",
             "recordId": "officer-concept-v01",
             "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
-            "recordId": "grunt",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -22032,20 +21826,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/spit.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-world/c1-p02/mortar-concept-v01.png",
             "recordId": "mortar-concept-v01",
             "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/spit.png",
-            "recordId": "spit",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -22200,20 +21987,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/grunt.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-world/c1-p03/city-suicide-v02.webp",
             "recordId": "br_ap34_p03_city_suicide_v02",
             "commit": "65b880329af5bcf9e96c3cca98bbb2b92476179b"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
-            "recordId": "grunt",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -22378,20 +22158,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/grunt.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-world/c1-p03/city-cart-v02.webp",
             "recordId": "br_ap34_p03_city_cart_v02",
             "commit": "65b880329af5bcf9e96c3cca98bbb2b92476179b"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
-            "recordId": "grunt",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -22556,20 +22329,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/grunt.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-world/c1-p04/toxic-concept-v01.png",
             "recordId": "toxic-concept-v01",
             "commit": "d2b99263fd181db82e89e56bfb2896396548ea26"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
-            "recordId": "grunt",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -22734,20 +22500,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/grunt.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-world/c1-p04/split-concept-v01.png",
             "recordId": "split-concept-v01",
             "commit": "d2b99263fd181db82e89e56bfb2896396548ea26"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
-            "recordId": "grunt",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -22912,20 +22671,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/grunt.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-world/c1-p04/mycelium-concept-v01.png",
             "recordId": "mycelium-concept-v01",
             "commit": "d2b99263fd181db82e89e56bfb2896396548ea26"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
-            "recordId": "grunt",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -23090,20 +22842,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/grunt.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-world/c1-p05/firez-concept-v04.webp",
             "recordId": "firez-concept-v04",
             "commit": "a300c2f6247f47f7b5e41a8701d6115fc43f9bcd"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
-            "recordId": "grunt",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -23268,20 +23013,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/grunt.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-world/c1-p05/mole-concept-v03.webp",
             "recordId": "mole-concept-v03",
             "commit": "a300c2f6247f47f7b5e41a8701d6115fc43f9bcd"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
-            "recordId": "grunt",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
@@ -23446,20 +23184,13 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
-          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
-          "squad/art-concepts/battle/sprite-standard/manifest.json",
-          "squad/art-concepts/battle/sprite-standard/grunt.png"
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json"
         ],
         "reviewedSourceRefs": [
           {
             "path": "squad/art-concepts/br-world/c1-p06/thief-concept-v01.webp",
             "recordId": "thief-concept-v01",
             "commit": "9d926451077acb64c3234c78fb5d74e49284e8ee"
-          },
-          {
-            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
-            "recordId": "grunt",
-            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
           }
         ],
         "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"

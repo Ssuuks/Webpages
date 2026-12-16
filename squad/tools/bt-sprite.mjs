@@ -35,7 +35,7 @@ export async function loadEngine() {
 
 /* ── 엔진의 프레임 선택 코드(초당 프레임·조건) — 규격서가 인용한다. 코드가 바뀌면 --check가 실패해 규격서를 다시 보게 한다 ── */
 export const SELECT = [
-  ['분대 1·10·100·1000 걷기', 'FR.tier.walk[((time * T.fps + ph) | 0) & 3]', 'TIER.fps(10·10·8·8)로 0→1→2→3'],
+  ['분대 1·10·100·1000 걷기', 'FR.tier.walk[((runStride * T.fps + ph) | 0) & 3]', 'TIER.fps(10·10·8·8) × 주행 위상(runStride, 속도/8을 0.65~1.35로 제한)으로 0→1→2→3'],
   ['분대 대기', 'FR.tier.idle[((time * T.idleFps + u.id * 0.31) | 0) & 1]', 'TIER.idleFps(2·2·2·3)'],
   ['분대 총구 불꽃', 'm = SHEETS[sheet].muzzles[fr]', '프레임마다 총구 칸(art.js muzzles) 위에 불꽃'],
   ['특수병 걷기', 'FR.special.walk[((time * 10 + i * 0.5) | 0) & 3]', '10fps'],
@@ -154,7 +154,8 @@ export function buildSheets(E) {
   const { art, hd } = E, out = new Map(), manifest = [];
   for (const def of STANDARD) {
     const sh = art.SHEETS[def.sheet], pal = E.palOf(sh), geo = E.geo(def.sheet);
-    const s = hd.HD_SHEETS[def.sheet]?.s ?? E.bhd.HD_SCALE;
+    // Keep #437 reference scale independent of product bindings (e.g. brute).
+    const s = def.scale ?? hd.HD_SHEETS[def.sheet]?.s ?? E.bhd.HD_SCALE;
     const fr = buildStandard(def, geo, pal, { s, muzzles: sh.muzzles });
     const maxH = Math.max(...fr.map((f) => f.h));
     let x = 0;

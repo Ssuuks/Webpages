@@ -1,0 +1,45 @@
+name: squad-ux-reference
+on:
+  pull_request:
+    paths:
+      - 'squad/assets/ui/ux-reference-kit.css'
+      - 'squad/testlab/ux-reference.*'
+      - 'squad/tests/ar-ux-reference/**'
+      - '.github/workflows/squad-ux-reference.yml'
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install chromium --with-deps
+      - name: Reference layout smoke and capture
+        env:
+          UX_REFERENCE_REVIEW_DIR: ${{ runner.temp }}/ux-reference-review
+        run: |
+          set -euo pipefail
+          python -m http.server 8060 --bind 127.0.0.1 > "$RUNNER_TEMP/ux-reference-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8060/squad/testlab/ux-reference.html >/dev/null; then break; fi
+            sleep 1
+          done
+          python squad/tests/ar-ux-reference/mobile.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ux445-reference-review
+          path: ${{ runner.temp }}/ux-reference-review/*.png
+          if-no-files-found: warn
+          retention-days: 7
