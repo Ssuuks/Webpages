@@ -154,7 +154,9 @@ export function pickBuffer(w, h, ratio) {
 // Render-only, deterministic phase; no new product module or save dependency.
 export function advanceFireFrame(animation,stride,id,moving) {
   if (!moving) return animation.idle;
-  const phase = (Math.imul(id|0,0x9e3779b1)>>>0)&7;
+  const groups = animation.phaseGroups === 3 ? 3 : 4;
+  const group = ((id % groups) + groups) % groups;
+  const phase = Math.round(group * 8 / groups);
   return ((Math.floor(stride*animation.fps)+phase)%8+8)%8;
 }
 export function battlePixelScale(quality) { return quality === 'low' ? 1 : 2; }
