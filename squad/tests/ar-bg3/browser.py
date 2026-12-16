@@ -24,6 +24,11 @@ with sync_playwright() as pw:
             for count in [11,50,100,205]:
                 page.locator("#troops").fill(str(count))
                 page.locator("#run").click()
+                if mode=="bg3-pilot":
+                    # reset() clears renderer-only formation until the first paused RAF.
+                    page.wait_for_function("""n=>{const s=window.__bg3Lab?.();
+                        return s?.paused && s.view.n===n && s.display.tick===0 && !!s.info.bg3Formation;
+                    }""",arg=count,timeout=15000)
                 start=page.evaluate("window.__bg3Lab()")
                 assert start["mode"]==mode and start["paused"],start
                 assert start["view"]["n"]==count,start
