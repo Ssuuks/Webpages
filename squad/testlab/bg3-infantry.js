@@ -41,7 +41,7 @@ function frame(i){
    }if(inside)dot(x,y,c);
   }
  }
- const bob=[1,0,1,0,1,2][i], left=[0,-5,0,3,0,0][i],right=[0,3,0,-5,0,0][i];
+ const bob=[1,0,1,0,1,2][i], left=[0,-5,-3,0,0,0][i],right=[-3,0,0,-5,0,0][i];
  // planted / passing feet, with a stable maximum baseline at y=59.
  for(const [x,step] of [[18,left],[32,right]]){
    box(x,44+bob,13,Math.max(5,10+step-bob),P.khaki,3);
