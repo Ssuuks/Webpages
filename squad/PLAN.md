@@ -1,6 +1,8 @@
 # 숫자부대 돌격 — 구조 완성 작업판
 
-**현재 최우선 목표: AR 잔여 구현 → 게임 구조 및 제품 통합 완성.** 2026-12-13 #343 머지 및 사용자 AR 재개 지시. CD-E01~08 전투 시스템은 완료 기반으로 인수하고 B01~05 실행 구현은 대체 완료한다. 최종 밸런싱은 구조·실제 콘텐츠 통합 후 별도 단계. [AR 재개 작업판](work/base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md). 2026-12-11 사용자 방향. 11인 캐릭터 원고와 C1 6지역 115판의 상세 서사는 1차 완료(#249). C2의 큰 방향은 확보했으나 상세 원고/해금·전체 분량은 미결이다. 지금은 서사를 계속 늘리기보다 승인된 서사와 아트로 필요한 게임 구조를 완성하는 데 집중한다.
+**현재 최우선 목표: UX-E 기능 완성 → 실제 게임 제품 통합 → UX-P 최종 디자인.** 2026-12-16 사용자 결정: 시각 디자인보다 실제 기능 완성을 먼저 확보한다. [UX-E/UX-P 기능 우선 실행 계획](work/product-design/UX-FUNCTION-FIRST-PLAN.md)이 UX 작업 순서·합격 기준의 최신 정본이며 기존 UX-R의 디자인 선행 요구보다 우선한다. 기존 AR 및 도메인 소유권·잔여 작업은 유지한다.
+
+**이전 구조 완성 기준 및 인수 기록:** 2026-12-13 #343 머지 및 사용자 AR 재개 지시. CD-E01~08 전투 시스템은 완료 기반으로 인수하고 B01~05 실행 구현은 대체 완료한다. 최종 밸런싱은 구조·실제 콘텐츠 통합 후 별도 단계. [AR 재개 작업판](work/base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md). 2026-12-11 사용자 방향. 11인 캐릭터 원고와 C1 6지역 115판의 상세 서사는 1차 완료(#249). C2의 큰 방향은 확보했으나 상세 원고/해금·전체 분량은 미결이다. 지금은 서사를 계속 늘리기보다 승인된 서사와 아트로 필요한 게임 구조를 완성하는 데 집중한다.
 
 기본 설계는 [데이터 주도형 모듈러 아키텍처](work/base-remaster/br-c-functional-analysis/TOBE-ARCHITECTURE.md)와 [AGENTS.md](../AGENTS.md)의 필수 원칙을 따른다. 엔진은 규칙/효과 실행, 콘텐츠는 ID/변수/조건/참조, 상태와 표현은 별도 책임. 기존 게임의 재미/검증된 규칙을 임의로 삭제하지 않는다.
 
@@ -14,6 +16,8 @@
 
 | ID | 할 일 / 종료 산출물 | 역할 | 선행 | 상태 | PR·정본 |
 |---|---|---|---|---|---|
+| UX-E | 기능적 프론트엔드 완성 — E01 화면·계약 확인, E02 공통 기능, E03 목업, E04 실제 연동, E05 기능 검수 | 공통 U01/U03 및 VD/VN/BT·기존 owner | 기존 구현/엔진 계약 인수 | 최우선 착수 — E01부터; P01 수직 슬라이스 후 승인 C1/P0/P1 확대 | [기능 우선 계획](work/product-design/UX-FUNCTION-FIRST-PLAN.md) |
+| UX-P | P01 공통 디자인, P02 최종 배치, P03 시각/통합 검수 | 기존 UX-R 및 화면 owner | UX-E05 | 후순위 — 기존 시안·어셋 보존, 디자인 구현 대기 | [기능 우선 계획](work/product-design/UX-FUNCTION-FIRST-PLAN.md) · [디자인 표준](work/product-design/UX-DESIGN-STANDARD.md) |
 | CD-BAL | 최종 수치·성장·난이도 밸런싱 | 설계/엔진 | AR 구조 및 실제 콘텐츠 통합, 별도 승인 | 정상 이관 (BR10 실제 콘텐츠 통합 후 별도 승인) | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | AR-I | 기존 기능 보존 리팩토링 및 순차 통합 | 엔진/UX | CD-E08 완료 및 재개 승인 | 재개 — 계획 머지 후 패키지별 착수; 기반 재사용, B01~05 대체 완료 | [AR 상세](work/base-remaster/br-c-functional-analysis/AR-ARCHITECTURE.md), [247 배정](work/base-remaster/br-c-functional-analysis/AR-FEATURE-OWNERSHIP.md) |
 | AR-I-G01 | 캠페인·학습·순찰·스테이지 생성; FOE-BOARD §5 관련 배치 후보 검토 | 엔진 | CD-E08 신규 전투 계약 | 완료 — S1 #348 머지, 독립 GO | [S1 인수](work/base-remaster/br-c-functional-analysis/AR-G01-G03-HANDOFF.md) |
