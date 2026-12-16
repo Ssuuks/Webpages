@@ -363,7 +363,8 @@ window.addEventListener('popstate', () => {
   }
   if (mode === 'pause' || mode === 'card') { armHistory(); return; }
   if (mode === 'result') { resultToTown(); return; }   // 결과의 '메뉴로/마을로'와 같다
-  if (mode === 'title') return;
+  if (mode === 'landing') return;
+  if (mode === 'title') { goLanding(); return; }
   // 하위 화면은 그 화면의 돌아가기 버튼과 똑같이(일시정지·카드·결과·설정으로 한 단계씩)
   const bk = document.querySelector('.screen:not([hidden]):not([inert]) [data-back]');
   if (bk) bk.click(); else goTitle();
@@ -453,7 +454,7 @@ function notice(title, text, buttons) {
 }
 
 /* ---------- 화면 전환 ---------- */
-const SCREENS = ['scrTown', 'scrSocial', 'scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn'];
+const SCREENS = ['scrLanding', 'scrTown', 'scrSocial', 'scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn'];
 // 시설과 하위 화면은 진입한 장소를 유지한다. 실제 출격/전투/정산은 마을 배경을 끊는다.
 const TOWN_SUBSCREENS = new Set(['scrSocial', 'scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrEnding', 'scrPet', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn']);
 let townSceneVisible = false;
@@ -466,7 +467,7 @@ function show(id) {
   town.inert = townUnderlay;   // 아래 마을의 터치·키보드 포커스·접근성 탐색을 차단
   town.style.zIndex = townUnderlay ? '19' : '';
   // display:none은 렌더러의 캔버스 크기 계약에 영향을 줄 수 있으므로 visibility만 바꾼다.
-  $('cv').style.visibility = townSceneVisible ? 'hidden' : '';
+  $('cv').style.visibility = townSceneVisible || id === 'scrLanding' || (id === 'scrLevels' && mode === 'title') ? 'hidden' : '';
   if (mode !== 'play') { clearTimeout(arenaSpeechT); $('arenaSpeech').hidden = true; }   // 9-U2: 판 화면을 떠나면 경기장 말풍선을 거둔다
   townView.setActive(id === 'scrTown');
   renderVillageTabs(id, townSceneVisible);
@@ -476,7 +477,7 @@ function show(id) {
   $('skillBtn').hidden = !(touch && s && s.hero);
   if (!touch) $('tip').hidden = true;
   // 3택 1도 일시정지처럼 멈춘 그림으로: 판이 멈춰 시뮬레이션 시간이 안 가니 렌더러도 0.25초 뒤 스스로 멈춘다 — 바로 멈춰 같은 그림을 다시 그리지 않는다
-  if (renderer.setFrozen) renderer.setFrozen(townSceneVisible || ['pause', 'result', 'pick', 'title', 'quests', 'lab', 'dawn', 'deco'].includes(mode));
+  if (renderer.setFrozen) renderer.setFrozen(townSceneVisible || ['pause', 'result', 'pick', 'title', 'landing', 'quests', 'lab', 'dawn', 'deco'].includes(mode));
   if (renderer.setCard) renderer.setCard(mode === 'card');   // 레벨 카드 뒤에는 병력 숫자·떠오르는 숫자를 그리지 않는다
   const focus = id && $(id).querySelector('[data-focus]');
   // Touch users enter the town without an automatic keyboard focus ring.
@@ -486,6 +487,21 @@ function show(id) {
   updateMusic();
 }
 
+// Legacy internal 'title' mode is the game hub, never the external title.
+function goLanding() {
+  mode = 'landing';
+  attract = false;
+  marks.flush();
+  townSceneVisible = false;
+  show('scrLanding');
+}
+function enterGame() {
+  if (modalOpen() || app.status === 'damaged' || app.status === 'incompatible') return;
+  const stale = !app.readOnly && app.active();
+  if (stale && stale.kind === 'battle' && !usableRun(stale)) discardUnusable().then(() => { if (mode === 'title') renderTitle(); });
+  goTitle(false, true);
+  armHistory();
+}
 function goTitle(deferStory = false, deferOptionalOnBoot = false) {
   if(terminalRetry)$('scrNotice').hidden=true;
   terminalRetry=null;
@@ -503,8 +519,8 @@ function goTitle(deferStory = false, deferOptionalOnBoot = false) {
   $('heroBack').dataset.back = 'title';
   releaseWake();
   renderTitle();
-  show('scrTown');
-  startAttract();
+  show(presettled() ? 'scrLevels' : 'scrTown');
+  if (!presettled()) startAttract(); else attract = false;
   if(!showPendingRaid()&&!showPendingSettlement()&&deferStory!==true)setTimeout(() => nextJoinNotice(deferOptionalOnBoot), 600);
 }
 
@@ -581,7 +597,7 @@ function renderTitle() {
   // BT-C: 모래 고개(P01 L15)를 되찾기 전(1회차)에는 마을이 없다 — 출격 · 메뉴만(마을 그림 · 시설 · 동료 · 수비대는 정착 뒤)
   const presettle = presettled();
   $('scrTown').toggleAttribute('data-presettle', presettle);
-  if (presettle) $('townNext').textContent = settledBy(data.maxL) ? '새벽 이야기를 마치면 첫 마을이 열려요' : `모래 고개의 대왕을 물리치면(레벨 ${P01_END}) 마을이 생겨요 · 지금 ${Math.min(P01_END, curProg().cur)}/${P01_END}`;
+  if (presettle) $('townNext').textContent = '';
   $('btnPlay').querySelector('b').textContent = settlementPending() ? '정착 이야기' : '출격';
   $('sortieLevel').hidden = settlementPending();
   const eb = endlessBest();
@@ -598,6 +614,19 @@ function renderTitle() {
     // 첫 게이트를 지난 판만 진 판으로 센다(무한모드는 진 판이 없다 — 모은 코인을 받고 끝난다)
     $('resumeConfirm').querySelector('.warn').textContent = r.mode === 'endless' ? '이 판을 여기서 끝낼까요? 모은 코인을 받고, 최고 기록·플레이 기록에도 남아요.'
       : savedRestartCounts(r) ? '이 판을 포기할까요? 진 판으로 기록돼요.' : '이 판을 포기할까요?';
+  }
+  // One resume control and its existing handlers; move it between the two hubs.
+  const slot = $(presettle ? 'mapResumeSlot' : 'townResumeSlot');
+  if ($('resumeCard').parentElement !== slot) slot.appendChild($('resumeCard'));
+  if (mode === 'title') {
+    const target = presettle ? 'scrLevels' : 'scrTown';
+    if (presettle) {
+      townSceneVisible = false;
+      attract = false;
+      levelsCycle = data.cycle;
+      renderLevels();
+    }
+    if ($(target).hidden || $(target).inert) show(target);
   }
 }
 /* 저장된 판의 이름: '레벨 12' 또는 '무한모드 3구간' */
@@ -774,7 +803,7 @@ function openBuilding(b) {
     if(!group)return;
     b=group.tabs[0];
   }
-  if (presettled() && !PRESETTLE_OPENS.includes(b.opens)) { sfx.deny(); toast(`모래 고개의 대왕을 물리치면(레벨 ${P01_END}) 마을이 생겨요`); return; }
+  if (presettled() && !PRESETTLE_OPENS.includes(b.opens)) { sfx.deny(); return; }
   if (!presettled() && !villageMenus(data, townFlags()).some(entry => entry.opens === b.opens)) { sfx.deny(); toast('아직 열리지 않은 메뉴예요'); return; }
   if (b.opens === 'levels') openLevels();
   else if (b.opens === 'hero') openHero();
@@ -987,7 +1016,7 @@ let balanceNote = false;   // 난이도 개편 뒤 처음: 기존 플레이어�
 let shownTownNews = null;
 let newsWritePending = false;
 function showTownNews() {
-  if (mode !== 'title' || modalOpen()) return false;
+  if (mode !== 'title' || presettled() || modalOpen()) return false;
   if (newsWritePending) return true;
   const head = BR.newsHead(data);
   if (!head) { shownTownNews = null; return false; }
@@ -1352,6 +1381,14 @@ function maybeNudge() {
 /* ---------- 레벨 선택 ---------- */
 let levelsCycle = 1;   // 레벨 화면이 보여 주는 회차(지난 회차의 별 채우기)
 function renderLevels() {
+  const root = presettled() && mode === 'title';
+  $('scrLevels').toggleAttribute('data-root', root);
+  $('levelsBack').dataset.back = root ? 'landing' : 'title';
+  $('levelsBack').textContent = root ? '타이틀로' : '닫기';
+  $('mapSettlement').hidden = !root || !settlementPending();
+  $('btnPast').hidden = presettled();
+  $('btnRoll').hidden = presettled();
+  $('scrLevels').querySelector('.camp-roster').hidden = presettled() && heroCount(data) === 0;
   const grid = $('levelGrid');
   grid.textContent = '';
   const tc = topCycle();
@@ -1363,7 +1400,7 @@ function renderLevels() {
   $('cycPrev').disabled = levelsCycle <= 1;
   $('cycNext').disabled = levelsCycle >= tc;
   // 한 회차는 L1~60(예전에 L61+를 연 저장도 60까지만 보인다 — 받은 별·기록은 그대로 남는다)
-  const top = Math.min(cycLevels(levelsCycle), Math.max(30, Math.ceil((P.maxL + 2) / 5) * 5));
+  const top = Math.min(cycLevels(levelsCycle), P.maxL, presettled() && levelsCycle === 1 ? P01_END : Infinity);
   for (let L = 1; L <= top; L++) {
     if (isWorldStart(L)) {
       const head = document.createElement('h3');
@@ -1474,6 +1511,7 @@ async function buyUpgrade(type, id, stillShown) {
 /* ---------- 설정 ---------- */
 /* 충돌 범위 보기: 설정 스위치 또는 주소의 ?hitbox=1 */
 const hitboxParam = (() => { try { return new URLSearchParams(location.search).get('hitbox') === '1'; } catch { return false; } })();
+let landingSaveOnly = false;
 const SETTINGS = [
   { id: 'sound', name: '효과음' },
   { id: 'music', name: '배경 음악' },
@@ -1495,6 +1533,9 @@ function applySettings() {
   resize();
 }
 function renderSet() {
+  $('scrSet').toggleAttribute('data-save-only', $('setBack').dataset.back === 'landing' && landingSaveOnly);
+  $('setTitle').textContent = $('scrSet').hasAttribute('data-save-only') ? '세이브 관리' : '설정';
+  $('setStory').hidden = $('setBack').dataset.back === 'landing' || presettled();
   const list = $('setList');
   list.textContent = '';
   for (const it of SETTINGS) {
@@ -1605,7 +1646,7 @@ async function recoverDamagedSave(backup=null){
   clearRaidSettlement(loadRaidSettlement()?.id);
   data=readView();applySettings();
   toast(backup?'백업에서 진행을 복구했어요.':'새 진행으로 시작했어요.',3000);
-  goTitle();
+  if ($('setBack').dataset.back === 'landing') goLanding(); else goTitle();
 }
 function applyImport() {
   if(app.status==='damaged'){
@@ -1628,7 +1669,7 @@ async function applyImportLocked() {
   data = readView();
   applySettings();
   toast(same ? '백업으로 되돌렸어요.' : '진행을 옮겼어요. 설정의 되돌리기로 이전 진행을 살릴 수 있어요.', 3200);
-  goTitle();
+  if ($('setBack').dataset.back === 'landing') goLanding(); else goTitle();
 }
 function undoImport() {
   withRunSettlement(undoImportLocked);
@@ -1642,7 +1683,7 @@ async function undoImportLocked() {
   data = readView();
   applySettings();
   toast('이전 진행으로 되돌렸어요');
-  goTitle();
+  if ($('setBack').dataset.back === 'landing') goLanding(); else goTitle();
 }
 async function copyText(text, el) {
   try {
@@ -4259,7 +4300,7 @@ async function finishNow(onWriteFailure) {
   $('resBackup').hidden = storageMode() === 'ok';
   $('resUpg').classList.toggle('glow', affordable);
   $('resUpg').hidden = presettled();   // BT-C: 첫 정착 전에는 영구 성장(강화)이 없다
-  $('resMenu').firstChild.textContent = presettled() ? '메뉴로' : '마을로';
+  $('resMenu').firstChild.textContent = presettled() ? '출격 화면으로' : '마을로';
   showHudCoins(data.coins);
   hudCache = '';
   markTownDot();
@@ -4731,11 +4772,21 @@ on('logClear', () => {
 on('btnPast', () => story.openPast());
 on('btnRoll', () => story.openRoll());
 on('btnNotes', () => { sfx.click(); mode = 'notes'; renderNotes(); show('scrNotes'); armHistory(); });
-on('btnSet', () => { sfx.click(); mode = 'set'; renderSet(); show('scrSet'); armHistory(); });
+on('landingPlay', () => { sfx.click(); enterGame(); });
+function openLandingSettings(saveOnly) {
+  sfx.click(); landingSaveOnly = saveOnly; mode = 'set';
+  $('setBack').dataset.back = 'landing'; renderSet(); show('scrSet'); armHistory();
+}
+on('landingSet', () => openLandingSettings(false));
+on('landingSave', () => openLandingSettings(true));
+on('btnLanding', () => { sfx.click(); goLanding(); });
+on('mapSettlement', () => { if (settlementPending() && !modalOpen()) afterStory(goTitle); });
+on('btnSet', () => { sfx.click(); mode = 'set'; $('setBack').dataset.back = 'title'; renderSet(); show('scrSet'); armHistory(); });
 for (const b of document.querySelectorAll('[data-back]')) {
   b.addEventListener('click', () => {
     sfx.click();
     const to = b.dataset.back;
+    if (to === 'landing') { goLanding(); return; }
     if (to === 'pause') { mode = 'pause'; show('scrPause'); return; }
     if (to === 'result') { mode = 'result'; show('scrResult'); return; }
     if (to === 'set') { mode = 'set'; renderSet(); show('scrSet'); return; }
@@ -4794,7 +4845,7 @@ on('pSaveQuit', () => {
   if (isRaid()) { toast(run.fix ? '복구 의뢰는 언제든 다시 할 수 있어요' : '행렬은 아직 마을 앞에 있어요', 2000); goTitle(); return; }
   const saved=saveRunNow();
   Promise.resolve(saved||{ok:false}).then((r)=>{
-    toast(r.ok && storageMode()==='ok' ? '저장했어요. 타이틀에서 이어 할 수 있어요.' : '저장하지 못했어요. 마지막으로 저장된 자리부터 이어 할 수 있어요.',2600);
+    toast(r.ok && storageMode()==='ok' ? '저장했어요. 출격 화면 또는 마을에서 이어 할 수 있어요.' : '저장하지 못했어요. 마지막으로 저장된 자리부터 이어 할 수 있어요.',2600);
     goTitle();
   });
 });
@@ -4901,7 +4952,7 @@ on('resetYes', () => {
     applySettings();
     sfx.click();
     toast('초기화했어요. 설정의 되돌리기로 한 번은 살릴 수 있어요.', 3000);
-    goTitle();
+    if ($('setBack').dataset.back === 'landing') goLanding(); else goTitle();
   });
 });
 
@@ -4912,29 +4963,16 @@ function start() {
   applySettings();
   resize();
   prepBiome(curProg().cur, data.cycle);   // 이어 할 레벨의 지역(첫 화면이 떠 있는 동안)
-  goTitle(false, true);
+  goLanding();
   const ready = app.status === 'ready' && !app.readOnly;
-  // 규칙(SIM)이 바뀌기 전에 저장한 판은 이어 할 수 없다 — 조용히 사라지지 않게 알린다(진 판으로 세지 않는다)
-  const stale = ready ? app.active() : null;
-  if (stale && stale.kind === 'battle' && !usableRun(stale)) discardUnusable().then((a) => { if (a) toast(`게임이 업데이트돼서 하던 판(레벨 ${a.payload?.L ?? '?'})은 처음부터 다시 해요`, 3600); renderTitle(); });
-  // 보관된 방어전 결과 · 정산 대기는 goTitle이 먼저 알린다
-  // C1-P01 starts with the approved opening, not a post-victory flashback.
-  // A reload can leave either a committed scene or its hub continuation.
-  const bootStory = app.game().app.sceneSession, bootRoute = app.game().app.sceneRoute;
-  const autoFirst = ready && !app.active() && (!bootStory || bootStory.occurrenceId === 'prologue')
-    && (!bootRoute || bootRoute.kind === 'hub') && !pendingRaidResult() && firstSortie(data);
-  if (autoFirst) {
-    const launch = () => { if (mode === 'title' && !app.readOnly && !app.active() && firstSortie(data)) startLevel(1, { quick: true, cycle: 1 }); };
-    if (!continueSceneRoute(launch) && !story.playFirst(launch)) launch();
-  }
-  // 난이도 개편 뒤 처음 열었을 때 한 번: 기존 플레이어에게 무엇이 바뀌었는지(영웅 합류 안내 다음 차례에 — nextJoinNotice)
-  if (!autoFirst && ready && hasTags() && (data.seenSim | 0) < SIM) {
+  // Never start a story or a battle before the player chooses Game Start.
+  if (ready && hasTags() && (data.seenSim | 0) < SIM) {
     if (data.maxL > 1) balanceNote = true;
     else act({ type: 'app.marks', seenSim: SIM });
   }
   if (app.status === 'damaged') {
     notice('저장을 읽지 못했어요', '저장된 진행이 손상되어 지금은 바꿀 수 없어요. 손상된 저장을 내보내 두고, 백업 코드로 되살리거나 새로 시작할 수 있어요.', [
-      { label: '데이터 설정 열기', primary: true, fn: () => { mode = 'set'; $('setBack').dataset.back = 'title'; renderSet(); show('scrSet'); armHistory(); } },
+      { label: '데이터 설정 열기', primary: true, fn: () => openLandingSettings(true) },
       { label: '닫기' },
     ]);
   } else if (app.status === 'incompatible') {
