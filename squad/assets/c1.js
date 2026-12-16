@@ -40,6 +40,7 @@ const C1_BOSS_ROWS = Object.freeze([
 const C1_NAMED_ENCOUNTERS = new Set([
   [5,10], [5,10,15], [5,10,15], [5,10,16], [5,10,16], [5,11,15],
 ].flatMap((locals,w)=>locals.map(local=>levelAt(w,local))));
+export const isC1NamedEncounter = (L, cycle=1) => cycle === 1 && C1_NAMED_ENCOUNTERS.has(L);
 export function c1BossDef(L, cycle=1) {
   if (cycle !== 1 || !Number.isInteger(L) || L < 1 || L > C1_LEVELS) return null;
   const [named,mid] = C1_BOSS_ROWS[worldOf(L)];
