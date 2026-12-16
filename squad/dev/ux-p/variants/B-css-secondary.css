@@ -1,0 +1,5 @@
+/* 탐색용(제품 아님): 보조 버튼을 이미지 없이 CSS 표면으로 */
+:is(#scrPause,#scrNotice,#resumeCard) .btn:not(.primary){
+  border:1px solid #aa916775;border-image:none;border-radius:8px;padding:8px 12px;
+  background:linear-gradient(180deg,#293c59,#14243c);box-shadow:0 2px 0 #080f1d70;
+}

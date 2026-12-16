@@ -1,0 +1,5 @@
+/* 탐색용(제품 아님): 팝업 표면을 panel.plain.navy 9-slice(27px)로 */
+:is(#scrPause,#scrNotice)>.sheet{
+  border:18px solid transparent;border-radius:0;background:none;box-shadow:0 12px 32px #060c1bb0;padding:4px;
+  border-image:url("assets/ui/panels/panel-plain-navy.png") 27 fill / 18px stretch;
+}
