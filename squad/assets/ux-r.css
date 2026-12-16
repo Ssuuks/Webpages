@@ -428,13 +428,13 @@
   background:#132036f2;border:1px solid #b49a6973;box-shadow:0 12px 32px #060c1bb0;
   font-family:system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 #scrPause:not(.field-screen)>.sheet>h2{margin:0;padding-bottom:8px;font:700 22px/1.3 system-ui,"Noto Sans KR",sans-serif;color:#ffe5b0}
-#scrPause:not(.field-screen) .btn{min-height:48px;margin:0;padding:6px 8px;border:1px solid #8f7f6280;border-radius:8px;
+#scrPause#scrPause:not(.field-screen) .btn{min-height:48px;margin:0;padding:6px 8px;border:1px solid #8f7f6280;border-radius:8px;
   background:#1d2e4a;box-shadow:none;transform:none;color:#f3ead8;font:600 16px/1.2 system-ui,"Noto Sans KR",sans-serif;
   letter-spacing:-.2px;white-space:nowrap}
-#scrPause:not(.field-screen) .btn:active{background:#16253d}
-#scrPause #pResume{width:100%;max-width:300px;aspect-ratio:354/79;height:auto;min-height:0;align-self:center;
+#scrPause#scrPause:not(.field-screen) .btn:active{background:#16253d}
+#scrPause#scrPause #pResume{box-shadow:none;width:100%;max-width:300px;aspect-ratio:354/79;height:auto;min-height:0;align-self:center;
   padding:0 18% 2px;border:0;border-radius:0;background:url("./ui/buttons/button-primary-gold.png") center/100% 100% no-repeat;
   color:#2a1b08;font:800 18px/1 system-ui,"Noto Sans KR",sans-serif}
-#scrPause #pResume:active{filter:brightness(.92)}
+#scrPause#scrPause #pResume:active{filter:brightness(.92)}
 #scrPause .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#scrPause:not(.field-screen) .row>.btn{min-width:0}
+#scrPause#scrPause:not(.field-screen) .row>.btn{min-width:0;padding-inline:4px}
