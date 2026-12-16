@@ -90,14 +90,24 @@ def scenario(browser, base, width, height, css=None):
 
     def tap(sel, timeout=4000):
         clear_notices()
-        page.locator(sel).first.tap(timeout=timeout)
+        try:
+            page.locator(sel).first.tap(timeout=timeout)
+        except PWTimeout as exc:
+            raise PWTimeout(f"tap {sel}: {str(exc).splitlines()[0]}") from None
         page.wait_for_timeout(250)
 
     def step(name, fn):
         try:
             fn()
         except Exception as exc:  # keep later screens; report the broken step
-            log("warning", f"{width}x{height} {base} step {name}: {type(exc).__name__}: {str(exc)[:180]}")
+            try:
+                where = page.evaluate("""() => window.__squad?.mode + ' ' + [...document.querySelectorAll('section.screen')]
+                  .filter(s => !s.hidden && getComputedStyle(s).display !== 'none').map(s => s.id).join(',')
+                  + ' notice=' + (document.querySelector('#scrNotice:not([hidden]) #noticeTitle')?.textContent || '')""")
+            except Exception:
+                where = "?"
+            msg = str(exc).splitlines()[0][:160]
+            log("warning", f"{width}x{height} {base} step {name}: {type(exc).__name__}: {msg} | {where}")
 
     page.goto(base + "dev/ux-r/test-prime")
     page.evaluate(PRIME, 1)
@@ -130,7 +140,7 @@ def scenario(browser, base, width, height, css=None):
                     shot("card", "#scrCard")
                 tap("#cardGo")
             elif visible('#storyVN [data-vn="next"]'):
-                page.locator('#storyVN [data-vn="next"]').first.tap()
+                page.locator('#storyVN [data-vn="next"]').first.tap(timeout=3000)
             elif visible("#storySkip"):
                 tap("#storySkip")
             elif visible("#joinConfirm"):
@@ -160,11 +170,12 @@ def scenario(browser, base, width, height, css=None):
         page.wait_for_function("window.__squad?.mode === 'landing'")
         tap("#landingPlay")
         page.wait_for_timeout(600)
-        for sel in ("#resumeGo", "#levelGrid .lv.cur", "#landingPlay"):
+        clear_notices()
+        for sel in ("#resumeGo", "#levelGrid .lv.cur"):
             if visible("#scrNotice") and "다른 탭" in page.locator("#noticeTitle").inner_text():
                 break
             if visible(sel):
-                page.locator(sel).first.tap()
+                page.locator(sel).first.tap(timeout=4000)
                 page.wait_for_timeout(600)
         page.locator("#scrNotice").wait_for(state="visible", timeout=4000)
         shot("tab-notice", "#scrNotice")
