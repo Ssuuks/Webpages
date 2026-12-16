@@ -86,3 +86,23 @@ test('BG3-02 existing crowd keeps sprite size and compresses slots in a fixed fo
   // Row topology changes at different counts; minimum gap is not monotonic.
   assert.ok(dense[2]<dense[1] && dense[3]<=dense[2]);
 });
+
+test('BG3-02 wide gait keeps four transparent center pixels and shoulder-width stance',()=>{
+  const {frames,animation}=INFANTRY_MATRIX;
+  assert.equal(animation.fps,10);
+  assert.equal(animation.phaseGroups,4);
+  for(const f of frames){
+    assert.ok(f.slice(34).every(r=>r.slice(19,23)==='....'));
+    const xs=f.slice(34).flatMap(r=>[...r].flatMap((k,x)=>k==='.'?[]:[x]));
+    assert.equal(Math.max(...xs)-Math.min(...xs)+1,15);
+  }
+  const footY=(frame,side)=>Math.max(...frame.flatMap((r,y)=>y<34?[]:[...r.slice(side?23:0,side?42:19)].some(k=>k!=='.')?[y]:[]));
+  for(let i=0;i<4;i++){
+    assert.equal(footY(frames[i],false),footY(frames[i+4],true));
+    assert.equal(footY(frames[i],true),footY(frames[i+4],false));
+  }
+  const src=infantrySource();
+  let hash=2166136261>>>0;
+  for(const b of src.px.data)hash=Math.imul(hash^b,16777619)>>>0;
+  assert.equal(hash,0x4658d812);
+});
