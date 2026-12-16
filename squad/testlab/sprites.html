@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="../"><title>Test Lab · 스프라이트 표준</title><link rel="stylesheet" href="./testlab/lab.css">
 <style>#bar,#bar2{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#bar button.on,#bar2 button.on{outline:2px solid #e8c25a}canvas{image-rendering:pixelated;max-width:none}.scroll{overflow:auto}.dark canvas{background:#2c3340}.light canvas{background:#e9e6dc}#meta{font-size:13px;line-height:1.5}</style></head>
 <body class="dark"><header><h1>스프라이트 표준 실험실</h1><p>BT-S03 제작 표준(막대·단순 몸) 검수. 표준은 참조물이며 제품 아트·승인 binding이 아닙니다. 규격: <code>work/product-design/BT-SPRITE-SPEC.md</code>. 실제 전투에서 보려면 <a href="./testlab/index.html?std=1">전투 탭 · 표준 스프라이트 켬</a>.</p>
-<nav><a href="./testlab/index.html">전투</a><a href="./testlab/town.html">마을</a><a href="./testlab/vn.html">서사</a><a href="./testlab/art.html">어셋</a><a href="./testlab/hd.html">전투 도트</a><a aria-current="page" href="./testlab/sprites.html">스프라이트 표준</a></nav></header>
+<nav><a href="./testlab/index.html">전투</a><a href="./testlab/town.html">마을</a><a href="./testlab/vn.html">서사</a><a href="./testlab/art.html">어셋</a><a href="./testlab/hd.html">전투 도트</a><a href="./testlab/sprites.html?boss=1">보스 18종 검수</a><a aria-current="page" href="./testlab/sprites.html">스프라이트 표준</a></nav></header>
 <main><section class="panel"><div id="bar">
 <label>표준 시트<select id="sheet"></select></label>
 <label>재생 대상<select id="target"></select></label>
@@ -26,20 +26,42 @@
 import { createAtlas } from './assets/pix/atlas.js';
 import { createHDSource } from './assets/pix/hd.js';
 import { loadStandard, STD_BASE } from './testlab/sprite-std.js';
+import { SHEETS, C1_BOSS_ATLAS, c1BossAtlasSheet, skinOf } from './assets/pix/art.js';
 const $ = (id) => document.getElementById(id);
 const P = new URLSearchParams(location.search);
 let std, stdAtlas, old, cur, img = new Map();
+const bossReview = P.get('boss') === '1';
 let S, clip, target, zoom = 5, q = 'high', rate = 1, playing = true, t0 = performance.now(), step = 0;
 try {
-  std = await loadStandard();
+  if (bossReview) {
+    // Preview only: read the delivery batch directly, never promote a HOLD binding.
+    const response = await fetch('./art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json');
+    if (!response.ok) throw new Error('BT-S-BOSS-18 manifest ' + response.status);
+    const batch = await response.json();
+    const fc = batch.frameContract;
+    const own = {};
+    const sheets = batch.objects.map(o => {
+      const id = o.objectId, region = C1_BOSS_ATLAS[id];
+      if (!region || !c1BossAtlasSheet(id)) throw new Error('unknown boss ' + id);
+      SHEETS[id] = c1BossAtlasSheet(id);
+      const src = './' + o.productSprite.path.replace(/^squad\//, '');
+      const frames = fc.frames.map(f => [...f.rect, ...f.anchor]);
+      own[id] = { src, w: o.productSprite.width, h: o.productSprite.height, s: 1, frames };
+      return { sheet: id, family: o.tier, targets: [skinOf(o.tier === 'midboss' ? 'brute' : 'boss', region)],
+        clips: fc.clips, frames: fc.frames, size: fc.productSize, s: 1, lift: fc.productFrameSize[1] - fc.anchor[1],
+        facing: 'front', appliesTo: id, motions: fc.clips.map(c => c.id), previewSrc: src };
+    });
+    std = { own, manifest: { sheets, pitchDeg: '제품', bones: [] } };
+    document.querySelector('h1').textContent = '보스 18종 실제 아틀라스 검수 (HOLD)';
+  } else std = await loadStandard();
   const stdSrc = createHDSource(std.own, { env: {} }); await stdSrc.load(stdSrc.names());
   const curSrc = createHDSource(); await curSrc.load(curSrc.names());
   stdAtlas = createAtlas({ hd: stdSrc }); old = createAtlas(); cur = createAtlas({ hd: curSrc });
   for (const s of std.manifest.sheets) $('sheet').add(new Option(`${s.sheet} · ${s.family}`, s.sheet));
   const fail = stdSrc.failed;
-  $('status').textContent = `표준 ${std.manifest.sheets.length}시트 · 카메라 ${std.manifest.pitchDeg}° · ${fail.length ? '못 불러옴: ' + fail.join(', ') : '모두 HD 경로로 구움'}`;
+  $('status').textContent = `${bossReview ? '보스 후보(HOLD)' : '표준'} ${std.manifest.sheets.length}시트 · 카메라 ${std.manifest.pitchDeg}° · ${fail.length ? '못 불러옴: ' + fail.join(', ') : '이미지 로드 완료 — 선택 시 실제 아틀라스 재생'}`;
 } catch (e) { $('status').textContent = '불러오기 실패: ' + (e?.message || e); throw e; }
-const loadImg = (s) => img.get(s.sheet) || (img.set(s.sheet, new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.src = STD_BASE + s.files.png; })), img.get(s.sheet));
+const loadImg = (s) => img.get(s.sheet) || (img.set(s.sheet, new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => { $('status').textContent = '원본 이미지 로드 실패: ' + s.sheet; }; im.src = s.previewSrc || STD_BASE + s.files.png; })), img.get(s.sheet));
 function pick(name) {
   S = std.manifest.sheets.find((s) => s.sheet === name) || std.manifest.sheets[0];
   $('sheet').value = S.sheet;
@@ -89,6 +111,7 @@ function drawAnim(now) {
     const x = 5 + lw * k + lw / 2, fr = clip.frames[idx(slow, k < 2)];
     c.fillStyle = document.body.classList.contains('dark') ? '#ddd' : '#222'; c.fillText(`${label} · ${fr}`, 5 + lw * k, 6);
     let r; try { r = a.get(name, fr, 0, ''); } catch { return; }
+    if (bossReview && a === stdAtlas && !a.isHD(name)) { c.fillStyle = '#f66'; c.fillText('HD bake failed', 5 + lw * k, 12); return; }
     c.fillStyle = 'rgba(255,60,60,.8)'; c.fillRect(x - r.ax - 1, gy, r.w + 2, 1 / ps);
     a.draw(c, name, fr, x, gy, 0, '');
     if (a === stdAtlas && $('gMuzzle').checked && S.frames[fr].muzzle) {   // 엔진과 같은 식: 칸 왼쪽 위 + (총구 + 1)
