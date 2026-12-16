@@ -11,6 +11,7 @@ import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, IC
 import { PARADE_BOSS, bossLookOf, paradeFrame } from './pix/bosses.js';
 import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas, sourceRaster, combatIconRaster } from './pix/atlas.js';
 import { createHDSource } from './pix/hd.js';
+import { advanceFireFrame } from './pix/matrix.js';
 import { createFont, opText, compactTexts, shortN } from './pix/font.js';
 import { createGround } from './pix/ground.js';
 import { frameRaster, outline } from './pix/raster.js';
@@ -3677,17 +3678,18 @@ export function createRenderer(cvs, opt = {}) {
     }
     const T = TIER[u.t], sheet = T.sheet;
     const moving = q.vz > 0.5 && !won;
-    const fr = moving ? FR.tier.walk[((runStride * T.fps + ph) | 0) & 3] : FR.tier.idle[((time * T.idleFps + u.id * 0.31) | 0) & 1];
+    const loop = atlas.animation(sheet);
+    const fr = loop ? advanceFireFrame(loop, runStride, u.id, moving && !gh) : moving ? FR.tier.walk[((runStride * T.fps + ph) | 0) & 3] : FR.tier.idle[((time * T.idleFps + u.id * 0.31) | 0) & 1];
     if (!gh && moving && !reduce && !lowFx() && u.t === 0 && u.id % 7 === 0 && beats(3) > 0) part(wx, 0.03, wz - 0.18, 0, 0.25, 0, 0.24, '#CBB99E', 1, 0, 'dust');
     const hurt = !gh && time - hurtAt < 0.15 && (u.hr + hurtSeed) % hurtMod === 0;
     // 총구 불꽃은 60Hz 시계로(120Hz 화면에서 두 배로 번쩍이지 않게, T8)
-    const fire = !gh && !won && q.n > 0 && s.t > 0 && u.fire && muzzleOn(f60, u.ph, firePeriod, quality === 'low');
+    const fire = !loop && !gh && !won && q.n > 0 && s.t > 0 && u.fire && muzzleOn(f60, u.ph, firePeriod, quality === 'low');
     const scale = u.scale ?? 1;
     const r = atlas.draw(ctx, sheet, fr, px, y + (fire ? 1 : 0), 0, hurt ? 'hurt' : '', scale);
     if (fire) {
       // 총구 끝 칸(프레임마다 — 걸음에 따라 솟는다, art.js muzzles) 위 외곽선 한 칸 위에 불꽃. ox·oy = 반동으로 1px 내린 그림의 왼쪽 위
       // HD 칸(r.mx·my)은 예전 논리 칸의 기준점 — 접지점에서 예전과 같은 자리
-      const m = (sheet === 'soldier' && opt.bg3InfantryMuzzles ? opt.bg3InfantryMuzzles : SHEETS[sheet].muzzles)[fr], ox = px - (r.mx == null ? r.ax : r.mx * scale), oy = y + 1 - (r.my == null ? r.ay : r.my * scale);
+      const m = SHEETS[sheet].muzzles[fr], ox = px - (r.mx == null ? r.ax : r.mx * scale), oy = y + 1 - (r.my == null ? r.ay : r.my * scale);
       atlas.draw(ctx, 'flash', (f60 + u.id) & 1, ox + (m[0] + 1) * scale, oy + (m[1] - 1) * scale, 0, '', scale);
       // 탄피: 중장갑·전차 옆으로 한 점
       if (u.t >= 2 && quality !== 'low') part(wx + 0.3, 0.7, wz, 1.5 + Math.random(), 2 + Math.random(), q.vz - 1, 0.35, '#E8C36A', 1, 12);
