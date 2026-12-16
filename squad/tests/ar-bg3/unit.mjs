@@ -15,27 +15,38 @@ test('BG3-01 does not load product HD PNGs or environment images',async()=>{
 });
 
 import {createBG3PilotSource} from '../../testlab/bg3.js';
-import {MASTER,FRAME,ENGINE,FRAMES,infantryFrames,infantrySource} from '../../testlab/bg3-infantry.js';
+import {ENGINE,FRAMES,INFANTRY_MATRIX,INFANTRY_ANIMATION,infantrySource} from '../../testlab/bg3-infantry.js';
+import {matrixHDSource} from '../../assets/pix/matrix.js';
 import {hdSheetSource} from '../../assets/pix/atlas.js';
-test('BG3-02 six authored RGBA poses, transparent backgrounds and HD3 adapter',()=>{
-  assert.deepEqual([MASTER,FRAME,ENGINE,FRAMES],[64,48,42,6]);
-  for(const size of [MASTER,FRAME,ENGINE]){
-    const frames=infantryFrames(size);
-    assert.equal(frames.length,6);
-    assert.equal(new Set(frames.map(f=>Buffer.from(f).toString('base64'))).size,6);
-    for(const f of frames){
-      assert.equal(f.length,size*size*4);
-      let ink=0,clear=0,colors=new Set();
-      for(let i=0;i<f.length;i+=4){
-        assert.ok(f[i+3]===0||f[i+3]===255);
-        if(f[i+3]){ink++;colors.add(f.slice(i,i+3).join(','));}else clear++;
-      }
-      assert.ok(ink>size*size*.25 && clear>0 && colors.size>=15);
-    }
-  }
+import {advanceFireFrame} from '../../assets/render.js';
+test('BG3-02 preoutlined eight-frame matrix is accepted at native HD3 size',()=>{
+  assert.deepEqual([ENGINE,FRAMES],[42,8]);
   const src=infantrySource();
+  assert.equal(src.preoutlined,true);
+  assert.deepEqual(src.animation,INFANTRY_ANIMATION);
+  assert.equal(src.px.data.length,42*42*8*4);
   assert.equal(hdSheetSource('soldier',src),src);
   assert.ok(src.frames.every(f=>f[2]===42&&f[3]===42&&f[4]===21&&f[5]===39));
+  for(let i=3;i<src.px.data.length;i+=4)assert.ok(src.px.data[i]===0||src.px.data[i]===255);
+  assert.equal(hdSheetSource('soldier',{...src,animation:null,preoutlined:false}),null);
+  assert.equal(hdSheetSource('soldier',{...src,frames:src.frames.slice(0,6)}),null);
+  assert.equal(hdSheetSource('soldier',{...src,frames:src.frames.map((f,i)=>i===3?[...f.slice(0,4),18,39]:f)}),null);
+});
+test('BG3-02 matrix input rejects invalid dimensions, palette symbols, and loop',()=>{
+  assert.throws(()=>matrixHDSource({...INFANTRY_MATRIX,size:41}));
+  assert.throws(()=>matrixHDSource({...INFANTRY_MATRIX,anchor:[20,39]}));
+  assert.throws(()=>matrixHDSource({...INFANTRY_MATRIX,frames:INFANTRY_MATRIX.frames.slice(0,7)}));
+  assert.throws(()=>matrixHDSource({...INFANTRY_MATRIX,frames:INFANTRY_MATRIX.frames.map((f,i)=>i?f:['!'+f[0].slice(1),...f.slice(1)])}));
+});
+test('BG3-02 every phase is visited, 8 adjacent units stagger, stop holds neutral pose',()=>{
+  const a=INFANTRY_ANIMATION;
+  assert.equal(new Set(Array.from({length:8},(_,i)=>advanceFireFrame(a,(i+.1)/a.fps,1,true))).size,8);
+  for(const n of [11,50,100,205]){
+    const phase=Array(8).fill(0);
+    for(let i=1;i<=n;i++)phase[advanceFireFrame(a,1,i,true)]++;
+    assert.ok(Math.max(...phase)-Math.min(...phase)<=1);
+  }
+  assert.equal(advanceFireFrame(a,1e6,205,false),0);
 });
 test('BG3-02 one cached soldier only, no product HD or painted environment',async()=>{
   const src=createBG3PilotSource();
