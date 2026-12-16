@@ -191,8 +191,9 @@ with sync_playwright() as pw:
     for level in (15, 35, 55, 75, 95, 115):
         page.select_option("#scenario", "boss")
         page.select_option("#level", str(level))
+        page.select_option("#speed", "4")
         page.locator("#run").click()
-        page.wait_for_function("document.getElementById('status').textContent.startsWith('실행')", timeout=10000)
+        page.wait_for_function("document.getElementById('meter').textContent.includes('보스 HP')", timeout=20000)
         page.wait_for_timeout(900)
         meter = page.inner_text("#meter")
         assert "보스 HP" in meter, (level, meter)
@@ -202,11 +203,10 @@ with sync_playwright() as pw:
     page.select_option("#level", "15")
     page.select_option("#speed", "4")
     page.locator("#run").click()
-    page.wait_for_function("document.getElementById('status').textContent.startsWith('실행')", timeout=10000)
-    page.wait_for_timeout(1200)
-    page.locator("#frame").screenshot(path=str(out / "boss-urak-windup-impact-a.png"))
-    page.wait_for_timeout(1200)
-    page.locator("#frame").screenshot(path=str(out / "boss-urak-windup-impact-b.png"))
+    page.wait_for_function("document.getElementById('meter').textContent.includes('보스 HP')", timeout=20000)
+    for i in range(4):
+        page.wait_for_timeout(350)
+        page.locator("#frame").screenshot(path=str(out / f"boss-urak-windup-impact-{i + 1}.png"))
     for ammo in ("", "pierce", "burst", "rapid"):
         page.select_option("#scenario", "stage")
         page.select_option("#level", "1")
