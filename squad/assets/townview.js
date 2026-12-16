@@ -279,7 +279,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     root.querySelector('.first-camp').hidden = !first;
     host.hidden = first;
     overview.hidden = first;
-    const info = townStageInfo(d);
+    const info = TOWN_STAGES[flags.villageStage] || townStageInfo(d);
     const pop = townPopInfo(d);
     const ph = dayPhase(d);
     root.dataset.tier = info.tier;
@@ -287,7 +287,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     root.querySelector('#townStage').textContent = vd04Pilot ? '피난 캠프 · 지도 검수' : first ? '임시 정착지' : info.name;
     root.querySelector('#townPop').textContent = `주민 ${pad(pop.total)}명`;
     root.querySelector('#townDay').textContent = `${townDay(d) + 1}일째 · ${ph.name}`;
-    const goal = first ? '본부에서 지역 선택 · 훈련·정비에서 강화' : nextText(d);
+    const goal = flags.villageStage === 1 ? '다음 확장 · 무너진 도시 10판' : flags.villageStage === 2 ? '다음 확장 · 용암 협곡 마지막 판' : flags.villageStage === 3 ? 'C1 마을 확장 완료' : nextText(d);
     root.querySelector('#townNext').textContent = goal;
     growthGoal.textContent = goal;
     const ti = TIER_ORDER.indexOf(info.tier);
@@ -322,7 +322,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
       el.querySelector('.nudge').hidden = !dots[b.id];
       el.setAttribute('aria-label', `${b.name} — ${sub}${dots[b.id] ? ' · 새 일이 있어요' : ''}`);
       const shortcut = shortcuts.get(b.id);
-      shortcut.button.hidden = first && (locked || ['forge', 'depot', 'armory'].includes(b.id));
+      shortcut.button.hidden = locked || (first && ['forge', 'depot', 'armory'].includes(b.id));
       shortcut.name.textContent = first && b.id === 'camp' ? '훈련·정비' : first && b.id === 'hq' ? '작전본부' : b.name;
       shortcut.button.disabled = locked;
       shortcut.button.classList.toggle('novel', !!dots[b.id]);
@@ -335,7 +335,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     const plaza = plazaInfo(d);
     const camp = campInfo(d);
     const campButton = root.querySelector('#btnTownCamp');
-    campButton.hidden = first && !camp.open;
+    campButton.hidden = !camp.open;
     campButton.querySelector('.nudge').hidden = !camp.due;
     campButton.classList.toggle('novel', camp.due);
     const campLabel = camp.due ? '모닥불 · 질문이 있어요' : !camp.open ? '모닥불 · 첫 장을 깨면 열려요' : camp.left ? `모닥불 · 출격 ${camp.left}번 뒤` : '모닥불 · 오늘의 대화를 마쳤어요';
