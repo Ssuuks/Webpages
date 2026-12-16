@@ -9,7 +9,7 @@ export function matrixHDSource({size,scale,anchor,palette,frames,animation}){
     colors.set(key,[parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16),255]);
   }
   if(animation&&(animation.mode!=='advance-fire'||frames.length!==8||!Number.isFinite(animation.fps)||animation.fps<=0||
-     !Number.isInteger(animation.idle)||animation.idle<0||animation.idle>=frames.length))throw new Error('matrix animation');
+     (animation.phaseGroups!==3&&animation.phaseGroups!==4)||!Number.isInteger(animation.idle)||animation.idle<0||animation.idle>=frames.length))throw new Error('matrix animation');
   const w=size*frames.length,h=size,data=new Uint8ClampedArray(w*h*4);
   const rects=frames.map((rows,i)=>{
     if(!Array.isArray(rows)||rows.length!==size)throw new Error('matrix height');
