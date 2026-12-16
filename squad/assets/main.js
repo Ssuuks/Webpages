@@ -4896,8 +4896,6 @@ window.__squad = {
   prepBiome: (id) => renderer.prepBiome(id),   // 그 지역 그림을 쉬는 틈에 굽는다(오래 안 간 지역은 비운다 — 시험용)
   // 시험 표면도 같은 명령 경로를 쓴다(직접 상태 변경 없음 — 돌려주는 것은 명령 결과 Promise)
   deco: { info: () => decoInfo(data), joy: () => joyInfo(data), map: () => dawnMap(data),
-    place: (b, id) => ownerAct('M05', { type: 'place-decor', building: b, id }),
-    unplace: (b, i) => ownerAct('M05', { type: 'unplace-decor', building: b, index: i, expectedId: (data.town.place?.[b] || [])[i] }),
     buy: (id) => ownerAct('M05', { type: 'buy-decor', id, expectedCount: decoInfo(data).shop.items.find((x) => x.id === id)?.n ?? 0 }) },
   village: { plaza: () => plazaInfo(data), tap: talkToVisitor, tapPlaza: (id) => ownerAct('N02', { type: 'tap-plaza', id: 'mate:' + id, day: data.town.day | 0 }), bond: (id) => bondInfo(data, id), camp: () => campInfo(data),
     answer: (i) => answerCampNow(i), send: () => sendInfo(data), dispatch: (id, to) => ownerAct('M05', { type: 'dispatch', id: 'mate:' + id, to }), quest: (c, L) => questInfo(data, c, L), notes: () => notesInfo(data), lab: () => labInfo(data),
