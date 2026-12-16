@@ -23,4 +23,5 @@ $('upgrade').onclick=()=>{const s=stats[sel];if(coins<s.cost)return;coins-=s.cos
 $('sortie').onclick=()=>toast('출격 선택 확인 — 실제 전투는 연결하지 않았습니다.');
 root.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>show(el.dataset.go));root.querySelectorAll('[data-notice]').forEach(el=>el.onclick=()=>toast(el.dataset.notice));
 if(new URLSearchParams(location.search).get('guard')==='1'){$('guard').hidden=false;root.querySelector('.village-nav').style.setProperty('--nav-count','5')}
-stages();renderStats();const s=location.hash.slice(1);show(['stage','growth','village'].includes(s)?s:'stage');root.dataset.ready='true';
+function route(){const s=location.hash.slice(1);const k=['stage','growth','village'].includes(s)?s:'stage';if($(k).hidden||location.hash!=='#'+k)show(k)}
+stages();renderStats();const s=location.hash.slice(1);show(['stage','growth','village'].includes(s)?s:'stage');window.addEventListener('hashchange',route);root.dataset.ready='true';
