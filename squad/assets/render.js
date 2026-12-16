@@ -795,6 +795,8 @@ export function createRenderer(cvs, opt = {}) {
   // opt.hdSource: 개발 검수(Test Lab ?std=1 — BT-S03 표준 스프라이트를 실제 전투에 겹쳐 본다)만 쓴다. 제품은 넘기지 않아 늘 아래 기본 원본
   const hdSrc = opt.hdSource || createHDSource(undefined, { enabled: hdParam !== '0' });
   const atlas = createAtlas({ groupOf: biomeGroup, hd: hdSrc });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
+  // Optional Test Lab skin only; cached once, never changes gate geometry or labels.
+  const gateRail = opt.gateRail ? atlas.rasterRec('lab:gate-rail',opt.gateRail,true) : null;
   const facilityArt = new Map();
   for(const id of FACILITY_ART_IDS) for(let lv=1;lv<=3;lv++){
     const key=id+':'+lv;
@@ -2281,6 +2283,17 @@ export function createRenderer(cvs, opt = {}) {
     trap(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy);
     const barH = face.ay - face.dy;
     if (barH >= 2) {
+      if (gateRail && curBid === 'desert' && !lowFx() && barH >= 3) {
+        const x = Math.min(face.ax,face.dx), w = Math.max(face.bx,face.cx) - x;
+        if (w > 0) {
+          // Only the existing beam interior is painted. All indicators stay in front.
+          ctx.save();
+          ctx.beginPath(); ctx.moveTo(face.ax,face.ay); ctx.lineTo(face.bx,face.ay);
+          ctx.lineTo(face.cx,face.dy); ctx.lineTo(face.dx,face.dy); ctx.closePath(); ctx.clip();
+          ctx.drawImage(gateRail.img,gateRail.sx,gateRail.sy,gateRail.w,gateRail.h,x,face.dy,w,barH);
+          ctx.restore();
+        }
+      }
       const n = Math.max(2, Math.floor((face.bx - face.ax) / 4));
       const yb = Math.round((face.ay + face.dy) / 2) - 1;
       for (let i = 0; i < n; i++) {
