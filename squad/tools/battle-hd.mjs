@@ -72,10 +72,10 @@ export function decodePNG(buf) {
 
 /* 시트마다 기존 논리 그림(외곽선 전) 크기 */
 async function sheetGeometry() {
-  const { SHEETS, PAL } = await import(pathToFileURL(join(ROOT, 'squad/assets/pix/art.js')).href);
+  const { SHEETS, PAL, c1BossAtlasSheet } = await import(pathToFileURL(join(ROOT, 'squad/assets/pix/art.js')).href);
   const { frameRaster } = await import(pathToFileURL(join(ROOT, 'squad/assets/pix/raster.js')).href);
   return (name) => {
-    const sh = SHEETS[name];
+    const sh = SHEETS[name] || c1BossAtlasSheet(name);
     if (!sh) return null;
     const pal = typeof sh.pal === 'string' ? PAL[sh.pal] : sh.pal;
     return sh.frames.map((f) => { const R = frameRaster(f, pal); return [R.w, R.h]; });
