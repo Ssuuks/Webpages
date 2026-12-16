@@ -90,10 +90,15 @@ def scenario(browser, base, width, height, css=None):
 
     def tap(sel, timeout=4000):
         clear_notices()
-        try:
-            page.locator(sel).first.tap(timeout=timeout)
-        except PWTimeout as exc:
-            raise PWTimeout(f"tap {sel}: {str(exc).splitlines()[0]}") from None
+        for attempt in range(2):
+            try:
+                page.locator(sel).first.tap(timeout=timeout)
+                break
+            except PWTimeout as exc:
+                if attempt == 0 and visible("#scrNotice"):
+                    clear_notices()  # a boot notice can open just after the check
+                    continue
+                raise PWTimeout(f"tap {sel}: {str(exc).splitlines()[0]}") from None
         page.wait_for_timeout(250)
 
     def step(name, fn):
@@ -152,10 +157,13 @@ def scenario(browser, base, width, height, css=None):
             if mode == "play":
                 break
             if visible("#scrCard"):
-                page.wait_for_selector("#cardGo:not(.off)", timeout=6000)
                 if "card" not in shots:
+                    page.wait_for_timeout(600)
                     shot("card", "#scrCard")
-                tap("#cardGo")
+                if visible("#cardGo:not(.off)"):
+                    tap("#cardGo")
+                else:
+                    page.wait_for_timeout(250)
             elif visible('#storyVN [data-vn="next"]'):
                 page.locator('#storyVN [data-vn="next"]').first.tap(timeout=3000)
             elif visible("#storySkip"):
