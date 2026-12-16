@@ -11,7 +11,7 @@ import { BUILDINGS, TOWN_STAGES, townPopInfo, townStageInfo, townDay, townDots, 
 import { hurtN } from './guard.js';
 import { getDefenseLayout } from './facilities.js';
 import { campInfo, plazaInfo } from './bond.js';
-import { decoDot, placedOf, slotsOf, PLACES, lifeInfo } from './deco.js';
+import { lifeInfo } from './deco.js';
 import { sendDot } from './send.js';
 import { labOpen } from './lab.js';
 import { notesInfo, questInfo, QUEST } from './quest.js';
@@ -299,10 +299,9 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     const dots = townDots(d, flags);
     if (first) dots.camp = !!(dots.camp || dots.forge || dots.depot || dots.armory);
     dots.radio = !!(dots.radio || (flags.petOpen && sendDot(d)));
-    const hasDecor = decoDot(d);
-    root.querySelector('#btnTownDecor').classList.toggle('novel', hasDecor);
-    root.querySelector('#btnTownMenu').classList.toggle('novel', hasDecor);
-    root.querySelector('#btnTownMenu').setAttribute('aria-label', hasDecor ? '메뉴 · 놓을 꾸미기가 있어요' : '메뉴');
+    root.querySelector('#btnTownDecor').classList.remove('novel');
+    root.querySelector('#btnTownMenu').classList.remove('novel');
+    root.querySelector('#btnTownMenu').setAttribute('aria-label', '메뉴');
     root.querySelector('#btnFacilities').classList.toggle('novel', anyDot(dots));
     guard.hidden = !flags.guardOpen;
     guard.disabled = !flags.guardOpen;
@@ -342,7 +341,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     campButton.setAttribute('aria-label', campLabel);
     campButton.title = camp.due ? '동료가 기다려요' : !camp.open ? '첫 장을 깨면 열려요' : camp.left ? `다음 모닥불까지 출격 ${camp.left}번` : '오늘 들을 이야기가 없어요';
     renderVisits(plaza.who);
-    const placed = Object.fromEntries(PLACES.filter(id=>slotsOf(d,id)>0).map(id=>[id,placedOf(d,id)]));
+    const placed = {}; // no player-placed objects in the product
     const shops = lifeInfo(d);
     const mates = LEAD_IDS.filter(id => heroLvOf(d, id) > 0);
     if (first) {
@@ -367,10 +366,8 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
       visits,
       visitDay: plaza.day,
     });
-    const decor = world.decorations;
-    const count = Object.values(placed).reduce((n, items)=>n+items.length,0);
     const lifeN = shops.filter(x=>x.lv>0).length;
-    growthDecor.textContent = `배치 장식 ${count}개 · 생활 시설 ${lifeN}곳${decor.omitted.length ? ` · 공간 부족으로 ${decor.omitted.length}개 그림 생략` : ''}`;
+    growthDecor.textContent = `생활 시설 ${lifeN}곳`;
     return anyDot(dots);
   }
   return {
