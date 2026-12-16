@@ -308,6 +308,10 @@ def drive(page, rec_levels, want_shots, stop, budget, tag):
             page.wait_for_timeout(700)
             continue
         if mode == "card":
+            goal = page.evaluate("(document.getElementById('cardGoal')||{}).textContent||''")
+            if goal and goal != shots.get("cardGoal"):
+                shots["cardGoal"] = goal
+                report("card", {"tag": tag, "goal": goal, "hud": st["hud"]})
             if page.evaluate("!document.getElementById('cardGo').classList.contains('off')") and page.evaluate(VISIBLE, "cardGo"):
                 click(page, "#cardGo")
             page.wait_for_timeout(300)
@@ -363,11 +367,18 @@ def rep(browser):
         report("rep-prime", {"L": L, "secs": round(time.time() - t0), **(got or {})})
         page.goto(BASE + "/squad/", wait_until="domcontentloaded", timeout=120000)
         page.wait_for_function("window.__squad && window.__squad.mode && window.__squad.mode !== 'boot'", timeout=120000)
-        levels = {}
-        r = drive(page, levels, {L: ("start", "boss", "result")}, lambda rec, st, prim: rec.get("L") == L, 420, f"rep{L}")
-        rec = levels.get(L, {})
-        report("rep", {"L": L, "result": r, "title": rec.get("title"), "stars": rec.get("stars"), "bosses": rec.get("bosses"),
-                       "arenaN": rec.get("arenaN"), "endN": rec.get("endN"), "bossLeft": rec.get("bossLeft"), "bossMax": rec.get("bossMax")})
+        # 지면 제품의 '다시 도전'으로 이어 간다. 세 번 지면 다음 판에 3패 지원 병력(supportFor)이 붙는다 — 진행이 막히지 않는지 실제 경로로 본다
+        for attempt in range(1, 5):
+            levels = {}
+            want = {L: ("start", "boss", "result")} if attempt == 1 else {L: ("boss", "result")}
+            r = drive(page, levels, want, lambda rec, st, prim: rec.get("L") == L, 420, f"rep{L}-{attempt}")
+            rec = levels.get(L, {})
+            report("rep", {"L": L, "attempt": attempt, "result": r, "title": rec.get("title"), "stars": rec.get("stars"), "bosses": rec.get("bosses"),
+                           "startN": rec.get("startN"), "arenaN": rec.get("arenaN"), "endN": rec.get("endN"), "bossLeft": rec.get("bossLeft"), "bossMax": rec.get("bossMax")})
+            if r != "stop" or "승리" in (rec.get("title") or "") or "다시" not in (rec.get("primary") or ""):
+                break
+            click(page, "#resPrimary")
+            page.wait_for_timeout(800)
         ctx.close()
 
 
