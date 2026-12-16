@@ -152,9 +152,14 @@ function draw(time) {
 
     const sw=sheet.width/8,sh=sheet.height;
     const step=Number(get('spacing').value)/100;
-    const points=positions(side.count);
-    const extentX=1+2*step*Math.max(...points.map(({x})=>Math.abs(x)));
-    const extentY=1+2*step*Math.max(...points.map(({y})=>Math.abs(y)));
+    if(side.layout?.shape!==shape || side.layout?.count!==side.count){
+      const points=positions(side.count);
+      side.layout={shape,count:side.count,points,
+        halfX:Math.max(...points.map(({x})=>Math.abs(x))),
+        halfY:Math.max(...points.map(({y})=>Math.abs(y)))};
+    }
+    const {points,halfX,halfY}=side.layout;
+    const extentX=1+2*step*halfX, extentY=1+2*step*halfY;
     const base=Math.min(1,(width-12)/(extentX*sw),(height*.48)/(extentY*sh));
     const scale=base*Number(get('zoom').value)/100;
     const dw=sw*scale,dh=sh*scale;
