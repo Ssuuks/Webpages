@@ -5,6 +5,7 @@ import {telegraphOutline} from './battle/telegraph-view.js';
 import { makeView, fitView, project, P } from './view.js';
 import { TRAP3, shutOpen, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, pickCell, BULLET_SPEED, DT, slamZone, SPIT_R, POOL_R, SQUAD_DEPTH, hitShapes, levelTag, fxCan, doorMul, shieldMul, mutLv, mutRaw, laneAt, relicOn, TERRAIN, hideDistOf, forkPeek, tierMax, nMax, radiusCap, enhN } from './core.js';
 import { HEROES, PETS, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './roster.js';
+import {isMidBossDef} from './c1.js';
 import { gateAlts } from './insight.js';
 import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets } from './pix/art.js';
 import { PARADE_BOSS, bossLookOf, paradeFrame } from './pix/bosses.js';
@@ -893,7 +894,7 @@ export function createRenderer(cvs, opt = {}) {
     return r.ok ? r.img : null;
   }
   let bossCut = null;    // 보스 등장 띠 { t }
-  let tagL = -1, tagCycle = 1, bossTag = '', bossBandOf = null, bossTitle = null, bossTitleKey = '';   // 이 레벨의 보스 등급과 미리 그린 이름 띠
+  let tagL = -1, tagCycle = 1, bossTag = '', shownBossDef = null, bossBandOf = null, bossTitle = null, bossTitleKey = '';   // 이 레벨의 보스 등급과 미리 그린 이름 띠
   let lookNext = 3;
   const SPAWN_CAP = 160;
   let spawnBudget = SPAWN_CAP;   // 그리기 한 번(+그 뒤 이벤트)에 새로 띄우는 파편 수 상한 — 폭발이 한꺼번에 터져도 프레임이 튀지 않게(V5)
@@ -3305,11 +3306,13 @@ export function createRenderer(cvs, opt = {}) {
         ctx.fillRect(Math.round(cx + Math.cos(a) * rx - d / 2), Math.round(cy + Math.sin(a) * ry - d / 2), d, d);
       }
     }
-    const bs0 = skinOf('boss', curBid), bs = atlas.has(bs0) ? bs0 : 'boss';
-    const body = bossBody(s, bs);
+    // Interim distinct animated body; final six midboss sheets belong to BT-S.
+    const mid = isMidBossDef(b.def);
+    const bs0 = skinOf(mid?'brute':'boss', curBid), bs = atlas.has(bs0) ? bs0 : (mid?'brute':'boss');
+    const body = mid ? bs : bossBody(s, bs);
     const parade = body === PARADE_BOSS;
     const sh = atlas.sheet(body);
-    const want = (P.s * 6.4) / (sh.frames[0][0].h - 2);
+    const want = (P.s * (mid?5.2:6.4)) / (sh.frames[0][0].h - 2);
     const st = pickStep(Math.min(1, want), lodBoss, STEPS4);
     lodBoss = st;
     const px = P.x;
@@ -3342,7 +3345,7 @@ export function createRenderer(cvs, opt = {}) {
     const fr = bossFrame(s, b);
     // 피격: 흰 실루엣을 반투명(50%)으로 덧칠, 0.5초에 한 번(V9). 쓰러질 때의 두 번 번쩍임도 움직임 줄이기면 끈다(T10)
     const dt0 = bossDeath ? time - bossDeath.t0 : 9;
-    const spriteFrame = parade ? paradeFrame(fr, b.hp / b.max, dt0) : fr;
+    const spriteFrame = mid ? (fr < 4 ? fr : 1) : parade ? paradeFrame(fr, b.hp / b.max, dt0) : fr;
     const white = b.hp > 0 ? flashBoss.on(-1, b.hitT, s.t, time, reduce) : !reduce && !!bossDeath && (dt0 < 0.05 || (dt0 > 0.4 && dt0 < 0.45));
     const scale = projectedScale(want);
     atlas.draw(ctx, body, spriteFrame, px, py, 0, body === bs && b.enraged ? 'rage' : '', scale);
@@ -3353,7 +3356,7 @@ export function createRenderer(cvs, opt = {}) {
       ctx.globalAlpha = ga;
     }
     // 정예(5의 배수)·대왕(10의 배수): 머리에 왕관(자세마다 자리, 줄인 단계면 그 배율로) + 기운 반짝이 — 그림만
-    const tier = parade ? null : BOSS_TIER[bossTag];
+    const tier = parade || mid ? null : BOSS_TIER[bossTag];
     if (tier) {
       const c = BOSS_CROWN[bs] && BOSS_CROWN[bs][fr];
       if (c && atlas.has(tier.crown)) atlas.draw(ctx, tier.crown, c[2], px + c[0] * scale, py + c[1] * scale, 0, bossTag === 'hard' ? curBid : '', scale);
@@ -4926,14 +4929,14 @@ export function createRenderer(cvs, opt = {}) {
   /* bossBand의 이름·칭호·등장 대사를 쉬는 틈에 미리 그린다 */
   function renderBossTitle() {
     if (typeof document === 'undefined' || !cssW || tagL < 1) return;
-    const fromStory = bossBandOf ? bossBandOf(tagCycle, tagL, bossTag) : null;
+    const fromStory = bossBandOf ? bossBandOf(tagCycle, tagL, bossTag, shownBossDef) : null;
     const bio = biomeOf(tagL).boss;
     const band = fromStory
       ? { ...fromStory, line: tagCycle === 2 && tagL === 60 ? fromStory.line : (BOSS_TIER[bossTag]?.line || fromStory.line) }
       : bio ? { name: bossNameOf(tagL, bossTag), title: bio.title, line: BOSS_TIER[bossTag]?.line || bio.line } : null;
     if (!band) return;
     const { big, small } = titleFont();
-    const key = tagCycle + '|' + tagL + '|' + big + '|' + dpr;
+    const key = tagCycle + '|' + tagL + '|' + shownBossDef + '|' + big + '|' + dpr;
     if (key === bossTitleKey) return;
     bossTitleKey = key;
     const c = mkCanvas(1, 1);
@@ -5010,9 +5013,10 @@ export function createRenderer(cvs, opt = {}) {
       const xx = BW + 30 - (((i * 53 + time * 420) % (BW + 60)));
       ctx.fillRect(Math.round(xx) + slide, yy, 14 + (i % 3) * 8, 1);
     }
-    const bs0 = skinOf('boss', curBid), bs = atlas.has(bs0) ? bs0 : 'boss';
-    const body = bossBody(s, bs);
-    const pose = FR.boss.roar[((time * 8) | 0) & 1];
+    const mid = isMidBossDef(s.boss?.def);
+    const bs0 = skinOf(mid?'brute':'boss', curBid), bs = atlas.has(bs0) ? bs0 : (mid?'brute':'boss');
+    const body = mid ? bs : bossBody(s, bs);
+    const pose = mid ? 1 : FR.boss.roar[((time * 8) | 0) & 1];
     const fr = atlas.get(body, body === PARADE_BOSS ? paradeFrame(pose) : pose, 3);
     const bx = slide + BW - 8 - fr.w, by = y0 + hh - 3 - fr.h;
     ctx.drawImage(fr.img, fr.sx, fr.sy, fr.w, fr.h, bx, Math.max(y0 + 1, by), fr.w, fr.h);
@@ -5252,7 +5256,11 @@ export function createRenderer(cvs, opt = {}) {
     curBid = biomeOf(s.L || 1).id;
     if (curBid !== touchedBid) { touchedBid = curBid; biomeCache.touch(curBid); }   // 그리는 지역 = 가장 최근에 쓴 지역(비우기 차례)
     const cycle = s.cyc || 1;
-    if ((s.L || 1) !== tagL || cycle !== tagCycle) { tagL = s.L || 1; tagCycle = cycle; bossTag = levelTag(tagL, cycle).tag; idle(renderBossTitle); }
+    const liveBossDef=s.boss?.def??null;
+    if ((s.L || 1) !== tagL || cycle !== tagCycle || liveBossDef !== shownBossDef) {
+      tagL = s.L || 1; tagCycle = cycle; shownBossDef=liveBossDef; bossTag = levelTag(tagL, cycle).tag;
+      if(liveBossDef) renderBossTitle(); else idle(renderBossTitle);
+    }
     const bio = BIOME[curBid] || BIOME.desert;
     alpha = clamp(alpha || 0, 0, 1);
     const lag = (1 - alpha) * DT;

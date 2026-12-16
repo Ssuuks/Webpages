@@ -1,6 +1,7 @@
 // Temporary presentation boundary for the reused renderer and progression screens.
 // BR is the only battle writer. These presentation/record fields never travel back to it.
 import {DT} from '../kernel/contracts.js';
+import {isC1NamedEncounter} from '../c1.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
 
@@ -102,10 +103,13 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   screen.stats.lostBy=p.losses;
   screen.stats.coins=p.rewards.reduce((n,r)=>{const x=session.rewardInfo(r.key);return n+(x?.type==='coin'?x.v:x?.type==='lucky'&&x.size===1&&r.claimed?13:0);},0);
   if(p.hero)screen.stats.heroUses=p.hero.uses;
+  const end=session.result();
+  // Non-final named encounters are still ordinary wins; only omit the death presentation.
+  const encounter=end?.mode?.kind==='campaign' && isC1NamedEncounter(end.mode.level,end.mode.cycle);
   const ev=[];
   if(events){
     if(oldPhase==='run'&&p.phase==='arena'&&screen.boss)ev.push({t:'boss',x:screen.boss.x,z:screen.boss.z});
-    if(!['won','lost'].includes(oldPhase)&&p.phase==='won'&&screen.boss)ev.push({t:'bossDead',x:screen.boss.x,z:screen.boss.z});
+    if(!['won','lost'].includes(oldPhase)&&p.phase==='won'&&screen.boss&&!encounter)ev.push({t:'bossDead',x:screen.boss.x,z:screen.boss.z});
     if(oldPhase!=='lost'&&p.phase==='lost')ev.push({t:'lose'});
     const seenShots=new Set(oldBullets.map(b=>b.id));
     if(screen.bullets.some(b=>!seenShots.has(b.id)))ev.push({t:'shot'});
@@ -134,7 +138,6 @@ export function syncCampaignView(screen, session, {events=false}={}) {
       else if(old.lv<x.lv){ev.push({t:'spUp',k:x.k,lv:x.lv,x:q.x,z:q.z});}
     }
   }
-  const end=session.result();
   if(end) {
     const settle=session.settlementFacts();
     if(settle){
