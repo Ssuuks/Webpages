@@ -140,6 +140,7 @@ function onAppChange(why) {
     if (mode === 'title') renderTitle();
     else if (mode === 'set') renderSet();
     else if (mode === 'upg') renderUpg();
+    else if (mode === 'social') { if(presettled())goTitle(true);else { if(!villageMenus(data,townFlags()).some(t=>t.id===socialTab))socialTab='bond';renderSocial();renderVillageTabs('scrSocial',true); } }
   }
 }
 const storageText = (code) => code === 'quota' ? '저장 공간이 가득 찼어요. 백업 코드를 만들어 두고 공간을 비운 뒤 다시 시도하세요.'
@@ -574,7 +575,7 @@ function renderTitle() {
   $('storeChip').hidden = storageMode() === 'ok';
   $('storeChip').textContent = storageMode() === 'full' ? '저장 공간이 가득 찼어요' : '저장 꺼짐 · 눌러서 확인';
   // 무한모드·무전탑(펫): 엔딩 뒤(또는 시험용 주소 ?endless=1)에 열린다
-  $('endRow').hidden = !endlessMapOpen();
+  $('endRow').hidden = true; // 원정은 작전본부 내부 탭으로만 진입
   raidView.renderBand();   // 밤 행렬 비상(raidview.js — 단계 5)
   townView.render(data, townFlags());   // 마을: 건물 · 주민 수 · 마을 단계 · 새 일 점(town.js · townview.js)
   // BT-C: 모래 고개(P01 L15)를 되찾기 전(1회차)에는 마을이 없다 — 출격 · 메뉴만(마을 그림 · 시설 · 동료 · 수비대는 정착 뒤)
@@ -718,6 +719,7 @@ function renderVillageTabs(id,inTown) {
   let nav=sheet.querySelector('.village-tabs');
   if(nav)nav.hidden=true;
   if(!inTown||presettled()||(id==='scrHero'&&heroPickFromCard))return;
+  if(id==='scrLog'&&$('scrLog').querySelector('[data-back]').dataset.back==='set')return;
   if(id==='scrGuard'&&$('gdBack').dataset.back!=='title')return;
   if(id==='scrUpg'&&$('upgBack').dataset.back!=='title')return;
   const active=currentVillageTab(id),group=villageGroups(data,townFlags()).find(g=>g.tabs.some(t=>t.id===active));
@@ -752,7 +754,8 @@ function renderSocial(){
     const who=plazaInfo(data).who;
     if(!who.length)list.append(p('오늘 대화할 동료가 없어요.'));
     for(const v of who)list.append(button(MATES[v.id].name+(v.tapped?' · 대화 완료':' · 대화'),async()=>{
-      const result=await talkToVisitor(v.id);
+      let result;
+      try{result=await talkToVisitor(v.id);}catch{result={ok:false,why:'대화를 처리하지 못했어요.'};}
       if(!result.ok)toast(result.why||'지금은 이야기할 수 없어요');
       else if(!result.skipSpeak)toast(result.line||'오늘 이야기를 나눴어요.');
       if(mode==='social')renderSocial();
@@ -785,7 +788,7 @@ function openBuilding(b) {
   else if (b.opens === 'past') story.openPast();
   else if (b.opens === 'roll') story.openRoll();
   else if (b.opens === 'dawn') fieldView.openDawn();
-  else if (b.opens === 'log') { mode='log';logVer=PATCH.ver;renderLog();show('scrLog');armHistory(); }
+  else if (b.opens === 'log') { $('scrLog').querySelector('[data-back]').dataset.back='title';mode='log';logVer=PATCH.ver;renderLog();show('scrLog');armHistory(); }
   else if (b.opens === 'upg') openUpg(b.only);
 }
 /* 결과 화면의 '마을로' — 마을에 새 일이 있으면 점만 찍는다 */
@@ -870,7 +873,7 @@ function bondEpisode(id,lv) {
 function showBondScene(id,lv) {
     if (modalOpen() || !['hero','social'].includes(mode)) return false;
     const idOf=`br_${id}_bond_0${lv}`,manuscript=narrativeData(idOf),bond=bondInfo(data,id);
-    if (!manuscript?.frames?.length || bond?.lv<lv) return false;
+    if (!mateJoined(data,id) || !manuscript?.frames?.length || !bond || bond.lv<lv) return false;
     const saved=app.game().scene,seen=saved?.seen?.includes(idOf)||Object.hasOwn(saved?.history??{},idOf);
     const opened=seen?story.play([{id:idOf,title:manuscript.title,lines:manuscript.frames,catalogVisual:true}],()=>{},{replay:true}):story.playWhere({kind:'event',event:`bond:${id}:${lv}`});
     if (opened) armHistory();
@@ -4712,7 +4715,7 @@ on('infoOk', () => { sfx.click(); closeInfo(); });
 $('infoPop').addEventListener('click', (e) => { if (e.target === $('infoPop')) closeInfo(); });
 $('tTag').textContent = LORE.title;   // 93절: 타이틀 한 줄(세계관)
 on('setStory', () => { sfx.click(); notice('숫자부대 이야기', LORE.prologue, [{ label: '닫기', primary: true }]); });   // 93절
-on('setLog', () => { sfx.click(); mode = 'log'; logVer = PATCH.ver; renderLog(); show('scrLog'); armHistory(); });
+on('setLog', () => { sfx.click(); $('scrLog').querySelector('[data-back]').dataset.back='set'; mode = 'log'; logVer = PATCH.ver; renderLog(); show('scrLog'); armHistory(); });
 on('logAll', () => { sfx.click(); logVer = logVer ? '' : PATCH.ver; renderLog(); });
 on('logCopy', () => {
   const txt = JSON.stringify(loadLog(), null, 1);
