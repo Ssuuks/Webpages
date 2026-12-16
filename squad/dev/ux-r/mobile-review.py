@@ -141,6 +141,8 @@ with sync_playwright() as pw:
     assert page.evaluate("window.__squad.data.maxL")==16
     assert page.locator("#townFacilityList button").evaluate_all("els=>els.map(el=>el.dataset.group)")==["operations","training","social","administration"]
     expect(page.locator("#townOverview")).to_have_count(0)
+    # The village smoke uses a new page/context after closing the title fixtures.
+    notice = page.locator("#scrNotice")
     tap('[data-group="training"]', "village")
     expect(page.locator("#scrHero")).to_be_visible()
     tap('#scrHero [data-village-tab="upg"]')
