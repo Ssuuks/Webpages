@@ -1,8 +1,10 @@
 """BT 전투 제품 실제 플레이 검수(Chromium, Playwright).
 
 저장소 루트를 / 로 띄운 정적 서버에서 실행한다(squad-bt-play 워크플로).
-A. 제품 경로: 새 저장으로 /squad/ 를 열고 타이틀 → 출격 → 카드 → 전투(제품 봇 입력) → 결과 → 다음 레벨을
-   P01 L1~L15(+첫 정착 화면)까지 실제 버튼으로 진행한다. 판마다 승패·별·보스·병력·오류를 기록한다.
+A. 제품 경로: 새 저장으로 /squad/ 를 열고 첫 화면 → 시작 → 레벨 → 카드 → 전투(제품 봇 입력) → 결과 → 다음 레벨을
+   P01 L1~L15(+첫 정착 마을)까지 실제 버튼으로 진행한다. 판마다 승패·별·보스·병력·오류를 기록한다.
+R. 지역 대표판(BT_PLAY_REP): L-1까지 기존 owner fixture로 정착시키고(강화는 실제 코인으로 EXPECT까지 구매 시도)
+   L을 실제 화면·제품 봇으로 1판 진행한다. 결과 화면 이후로는 가지 않는다.
 B. 화면 조합: Test Lab 전투(같은 렌더러·제품 콘텐츠)를 휴대폰 크기 캔버스로 키워
    해상도(390×844 · 360×640 · 320×568) × 병력(11 · 50 · 205 · 1000) × 장면(진행 · 보스)을 찍는다.
 C. 움직임: 같은 장면을 짧은 간격으로 여러 장 찍어 이어 붙인다(발 위치·흔들림 확인용).
@@ -31,7 +33,7 @@ OUT = Path(os.getenv("BT_PLAY_DIR", "bt-play"))
 OUT.mkdir(parents=True, exist_ok=True)
 BASE = os.getenv("SQUAD_URL", "http://127.0.0.1:8070").rstrip("/")
 LOG_IMAGES = os.getenv("BT_PLAY_LOG_IMAGES") == "1"
-ONLY = set(filter(None, os.getenv("BT_PLAY_ONLY", "flow,views,motion").split(",")))
+ONLY = set(filter(None, os.getenv("BT_PLAY_ONLY", "flow,views,motion,rep").split(",")))
 MAX_L = int(os.getenv("BT_PLAY_MAX_L", "15"))
 errors = []
 logged = set()
@@ -129,61 +131,96 @@ def click(page, sel):
             return False
 
 
-def advance_overlays(page, st):
-    """VN·합류·알림·안내를 넘긴다. 넘긴 것이 있으면 이름을 돌려준다."""
-    scr = st["screens"]
-    if "scrStory" in scr:
-        for sel in ("[data-vn=skip]", ".vn-options button", "[data-vn=next]", "#storySkip", "#storyNext", "[data-vn=exit]"):
-            loc = page.locator(sel)
-            for i in range(loc.count()):
-                el = loc.nth(i)
-                try:
-                    if el.is_visible() and el.is_enabled():
-                        el.click(timeout=1500, force=True)
-                        return "story:" + sel
-                except Exception:
-                    pass
+PRIME = """async ({last, up}) => {
+  const {bootProductApp}=await import('/squad/assets/app/product.js');
+  const {sceneNow}=await import('/squad/assets/app/commands.js');
+  const {pendingAcquisitions}=await import('/squad/assets/br.js');
+  const {campaignFacts,campaignCtx,battleActive}=await import('/squad/tests/ar-a01/fixtures.mjs');
+  const app=await bootProductApp({locks:null,Channel:null});
+  const ok=r=>{if(!r.ok)throw Error(JSON.stringify(r));};
+  const drain=async(tag)=>{
+    for(let i=0;i<400;i++){
+      const id=sceneNow(app.catalog,app.game()).nextId; if(!id)break;
+      const sessionId='bt-play-'+tag+'-'+i;
+      ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
+      ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}));
+      const route=app.game().app.sceneRoute; if(route)ok(await app.dispatch({type:'scene.route.ack',id:route.id}));
+    }
+    const c=app.game().app.sceneRoute; if(c)ok(await app.dispatch({type:'scene.route.ack',id:c.id}));
+    for(const {token} of pendingAcquisitions(app.view()))
+      ok(await app.dispatch({type:'owner',owner:'N03',command:{type:'ack-acquisition',token,chooseLead:false}}));
+  };
+  for(let L=1;L<=last;L++){
+    const runId='bt-play-l'+L;
+    ok(await app.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',active:battleActive(runId),day:{expectedDay:app.game().village.town.day}}));
+    ok(await app.settle({runId,source:'campaign',payload:{type:'campaign',facts:campaignFacts(runId,{L}),ctx:campaignCtx}}));
+    ok(await app.dispatch({type:'scene.enqueue',where:{kind:'after'}}));
+    await drain('l'+L);
+  }
+  await app.dispatch({type:'owner',owner:'M02',command:{type:'set-lead',id:'mate:mungchi'}});
+  // 강화는 실제 코인으로 산다(테스트가 코인을 만들지 않는다). 기대 강화(EXPECT)까지 사 보고 실제로 오른 단계를 돌려준다.
+  const got={};
+  for(const id of ['start','fire','coin']){
+    for(let i=0;i<(up[id]|0);i++){const r=await app.dispatch({type:'owner',owner:'M02',command:{type:'raise-upgrade',id}});if(!r.ok)break;}
+  }
+  for(let i=0;i<(up.heroLv|0);i++){const r=await app.dispatch({type:'owner',owner:'M02',command:{type:'raise-lead',id:'mate:mungchi'}});if(!r.ok)break;}
+  const g=app.game();
+  return {upgrades:g.roster?.upgrades??null, coins:g.wallet?.coin??g.wallet?.coins??null};
+}"""
+
+
+def advance(page):
+    """VN·합류·알림·안내 한 단계 넘기기. 넘겼으면 이름, 아니면 None."""
+    if page.evaluate(VISIBLE, "scrNotice"):
+        btns = page.locator("#noticeBtns button")
+        if btns.count():
+            title = page.inner_text("#noticeTitle")[:40] if page.locator("#noticeTitle").count() else ""
+            texts = [btns.nth(i).inner_text().strip() for i in range(btns.count())]
+            # 백업·외부 이동 같은 곁가지로 빠지지 않게 '다음에/알겠어요/확인'을 먼저 누른다
+            pick = next((i for want in ("다음에", "알겠어요", "확인", "닫기") for i, t in enumerate(texts) if t == want), None)
+            if pick is None:
+                prim = page.locator("#noticeBtns button.primary")
+                (prim.first if prim.count() else btns.first).click(force=True)
+            else:
+                btns.nth(pick).click(force=True)
+            return "notice:" + title
+    if page.evaluate(VISIBLE, "scrStory"):
+        vn = page.locator("#storyVN")
+        if vn.count() and vn.is_visible():
+            for sel in ("[data-vn=skip]", ".vn-options button", "[data-vn=next]", "[data-vn=exit]"):
+                loc = page.locator(sel)
+                for i in range(loc.count()):
+                    el = loc.nth(i)
+                    try:
+                        if el.is_visible() and el.is_enabled():
+                            el.click(timeout=1500, force=True)
+                            return "story:" + sel
+                    except Exception:
+                        pass
+            page.keyboard.press("Escape")
+            return "story:esc"
+        for sel in ("#storySkip", "#storyNext", "#storyBox"):
+            if page.locator(sel).count() and page.locator(sel).first.is_visible():
+                click(page, sel)
+                return "story:" + sel
         return None
-    if "scrJoin" in scr:
-        for sel in ("#joinMotionContinue", "#joinSkip", "#joinConfirm"):
+    if page.evaluate(VISIBLE, "scrJoin"):
+        for sel in ("#joinSkip", "#joinMotionContinue", "#joinConfirm"):
             if page.evaluate(VISIBLE, sel[1:]) and click(page, sel):
                 return "join"
         return None
-    if "scrNotice" in scr:
-        btns = page.locator("#noticeBtns button")
-        if btns.count():
-            prim = page.locator("#noticeBtns button.primary")
-            (prim.first if prim.count() else btns.first).click(force=True)
-            return "notice"
-    if "guide" in scr:
-        click(page, "#guideOk") or click(page, "#guide")
-        return "guide"
-    if "infoPop" in scr:
-        click(page, "#infoOk")
-        return "info"
-    if "townNews" in scr and page.evaluate(VISIBLE, "townNewsClose"):
-        click(page, "#townNewsClose")
-        return "news"
-    if "tut" in scr:
-        click(page, "#tut")
-        return "tut"
+    for vid, sel, name in (("guide", "#guideOk", "guide"), ("infoPop", "#infoOk", "info"), ("townNews", "#townNewsClose", "news"), ("tut", "#tut", "tut")):
+        if page.evaluate(VISIBLE, vid):
+            click(page, sel)
+            return name
     return None
 
 
-def flow(browser):
-    ctx, page = page_for(browser, 390, 844, "flow")
-    page.goto(BASE + "/squad/", wait_until="domcontentloaded", timeout=120000)
-    page.wait_for_function("window.__squad && ['title','play','card'].includes(window.__squad.mode) || document.getElementById('scrStory') && !document.getElementById('scrStory').hidden", timeout=120000)
+def drive(page, rec_levels, want_shots, stop, budget, tag):
+    """제품 화면을 실제 버튼으로 진행한다. stop(rec, st, prim)이 True면 결과 화면에서 멈춘다."""
     t0 = time.time()
-    levels = {}
-    cur = None
-    shots = {}
-    first_title = True
-    last_mode = None
-    stuck_since = time.time()
-    last_sig = None
-    want_shots = {1: ("start", "gate", "boss", "result"), 5: ("boss", "result"), 10: ("boss",), 15: ("start", "boss", "result")}
-    while time.time() - t0 < 2300:
+    cur, shots, last_mode, last_sig, stuck_since = None, {}, None, None, time.time()
+    while time.time() - t0 < budget:
         st = page.evaluate(STATE)
         if not st:
             page.wait_for_timeout(200)
@@ -192,77 +229,76 @@ def flow(browser):
         if sig != last_sig:
             last_sig, stuck_since = sig, time.time()
         elif time.time() - stuck_since > 45:
-            report("stuck", {"state": st})
-            shot(page, f"stuck-{st['mode']}", log=True)
-            break
+            report("stuck", {"tag": tag, "state": st})
+            shot(page, f"{tag}-stuck-{st['mode']}", log=True)
+            return "stuck"
         mode = st["mode"]
         if mode != last_mode:
-            report("mode", {"mode": mode, "screens": st["screens"], "maxL": st["maxL"], "hud": st["hud"]})
+            report("mode", {"tag": tag, "mode": mode, "screens": st["screens"], "maxL": st["maxL"], "hud": st["hud"]})
             last_mode = mode
+        page.evaluate("window.__squad && (window.__squad.auto = true)")
         if mode == "play":
-            page.evaluate("window.__squad.auto = true")
             L = int(st["hud"]) if (st["hud"] or "").isdigit() else None
             if L and L != cur:
                 cur = L
-                levels.setdefault(L, {"L": L, "startN": st["n"], "bosses": set(), "minN": st["n"], "maxN": st["n"]})
+                rec_levels.setdefault(L, {"L": L, "startN": st["n"], "bosses": set(), "minN": st["n"], "maxN": st["n"]})
                 if "start" in want_shots.get(L, ()):
                     page.wait_for_timeout(1200)
-                    shot(page, f"flow-L{L:02d}-start", log=True, width=390, near=(0.04, 0.40, 0.96, 0.98))
-            rec = levels.get(cur)
+                    shot(page, f"{tag}-L{L:03d}-start", log=True, width=390, near=(0.04, 0.40, 0.96, 0.98))
+            rec = rec_levels.get(cur)
             if rec:
                 if st["n"] is not None:
                     rec["minN"] = min(rec["minN"], st["n"]); rec["maxN"] = max(rec["maxN"], st["n"])
                 if st["boss"]:
-                    rec["bosses"].add((st["boss"]["def"], st["boss"]["name"]))
+                    rec["bosses"].add(st["boss"]["def"])
+                    if st["phase"] == "arena" and rec.get("arenaN") is None:
+                        rec["arenaN"] = st["n"]; rec["bossMax"] = st["boss"]["max"]
                     if "boss" in want_shots.get(cur, ()) and not shots.get((cur, "boss")) and st["phase"] == "arena":
                         page.wait_for_timeout(2500)
-                        shot(page, f"flow-L{cur:02d}-boss", log=True, width=390, near=(0.04, 0.10, 0.96, 0.70))
+                        shot(page, f"{tag}-L{cur:03d}-boss", log=True, width=390, near=(0.04, 0.10, 0.96, 0.70))
                         shots[(cur, "boss")] = 1
                 if "gate" in want_shots.get(cur, ()) and not shots.get((cur, "gate")) and (st["t"] or 0) > 6:
-                    shot(page, f"flow-L{cur:02d}-gate", log=True, width=390, near=(0.04, 0.40, 0.96, 0.98))
+                    shot(page, f"{tag}-L{cur:03d}-gate", log=True, width=390, near=(0.04, 0.40, 0.96, 0.98))
                     shots[(cur, "gate")] = 1
-            ov = advance_overlays(page, st)
-            page.wait_for_timeout(250 if not ov else 300)
+                if st["boss"] and st["phase"] == "arena":
+                    rec["bossLeft"] = st["boss"]["hp"]
+            if advance(page):
+                page.wait_for_timeout(300)
+            else:
+                page.wait_for_timeout(250)
             continue
-        ov = advance_overlays(page, st)
+        ov = advance(page)
         if ov:
-            report("overlay", {"what": ov, "mode": mode, "maxL": st["maxL"]})
+            report("overlay", {"tag": tag, "what": ov, "mode": mode, "maxL": st["maxL"]})
             page.wait_for_timeout(400)
             continue
         if mode == "result" or "scrResult" in st["screens"]:
             title = page.inner_text("#resTitle")
             stars = page.locator("#resStars").inner_text() if page.evaluate(VISIBLE, "resStars") else ""
             prim = page.inner_text("#resPrimary")
-            rec = levels.get(cur, {"L": cur})
+            rec = rec_levels.get(cur, {"L": cur})
             if not rec.get("done"):
-                rec.update(done=True, title=title, stars=stars.strip(), primary=prim, endN=st["n"], maxL=st["maxL"], coins=st["coins"],
-                           secs=round(time.time() - t0))
+                rec.update(done=True, title=title, stars=stars.count("★") if "★" in stars else stars.strip(), primary=prim,
+                           endN=st["n"], maxL=st["maxL"], coins=st["coins"], secs=round(time.time() - t0))
                 rec["bosses"] = sorted(rec.get("bosses", set()))
-                report("level", rec)
+                report("level", {"tag": tag, **rec})
                 if "result" in want_shots.get(cur, ()):
-                    shot(page, f"flow-L{cur:02d}-result", log=True)
-            if st["maxL"] >= MAX_L and ("마을" in prim):
-                click(page, "#resPrimary")
-                page.wait_for_timeout(2500)
-                for _ in range(40):
-                    s2 = page.evaluate(STATE)
-                    if not advance_overlays(page, s2):
-                        break
-                    page.wait_for_timeout(500)
-                shot(page, "flow-after-L15", log=True)
-                report("end", {"state": page.evaluate(STATE)})
-                break
+                    shot(page, f"{tag}-L{cur:03d}-result", log=True)
+            if stop(rec, st, prim):
+                return "stop"
             click(page, "#resPrimary")
             page.wait_for_timeout(600)
             continue
-        if mode == "title":
-            if first_title:
-                shot(page, "flow-title", log=True)
-                first_title = False
-            if st["maxL"] >= MAX_L:
-                report("end", {"state": st})
-                break
+        if page.locator("#levelGrid .lv.cur").count() and page.locator("#levelGrid .lv.cur").first.is_visible():
+            click(page, "#levelGrid .lv.cur")
+            page.wait_for_timeout(700)
+            continue
+        if mode == "title" and page.evaluate(VISIBLE, "btnPlay"):
             click(page, "#btnPlay")
+            page.wait_for_timeout(700)
+            continue
+        if mode == "landing" and page.evaluate(VISIBLE, "landingPlay"):
+            click(page, "#landingPlay")
             page.wait_for_timeout(700)
             continue
         if mode == "card":
@@ -270,14 +306,63 @@ def flow(browser):
                 click(page, "#cardGo")
             page.wait_for_timeout(300)
             continue
-        if mode == "pick":
-            page.evaluate("window.__squad.auto = true")
         page.wait_for_timeout(300)
-    report("flow-summary", {"levels": len([l for l in levels.values() if l.get("done")]),
-                            "won": [l["L"] for l in levels.values() if l.get("done") and l.get("primary") != "다시 도전"],
-                            "lost": [l["L"] for l in levels.values() if l.get("primary") == "다시 도전"],
-                            "secs": round(time.time() - t0)})
+    report("timeout", {"tag": tag, "state": page.evaluate(STATE)})
+    return "timeout"
+
+
+def flow(browser):
+    """새 저장으로 P01 L1~MAX_L을 실제 제품 화면으로 진행한다(첫 정착 마을까지)."""
+    ctx, page = page_for(browser, 390, 844, "flow")
+    page.goto(BASE + "/squad/", wait_until="domcontentloaded", timeout=120000)
+    page.wait_for_function("window.__squad && window.__squad.mode && window.__squad.mode !== 'boot'", timeout=120000)
+    shot(page, "flow-landing", log=True)
+    levels = {}
+    want = {1: ("start", "gate", "boss", "result"), 5: ("boss", "result"), 10: ("boss",), 15: ("start", "boss", "result")}
+    t0 = time.time()
+    r = drive(page, levels, want, lambda rec, st, prim: st["maxL"] > MAX_L or (rec.get("L") == MAX_L and "다시" not in prim), 2400, "flow")
+    if r == "stop" and MAX_L >= 15:
+        click(page, "#resPrimary")
+        for _ in range(120):
+            if page.evaluate(VISIBLE, "scrTown") and not advance(page):
+                break
+            advance(page)
+            page.wait_for_timeout(400)
+        page.wait_for_timeout(1500)
+        shot(page, "flow-after-L15", log=True)
+        report("end", {"state": page.evaluate(STATE)})
+    done = [l for l in levels.values() if l.get("done")]
+    report("flow-summary", {"levels": len(done), "won": [l["L"] for l in done if "승리" in (l.get("title") or "")],
+                            "lost": [l["L"] for l in done if "승리" not in (l.get("title") or "")], "secs": round(time.time() - t0), "result": r})
     ctx.close()
+
+
+REP = [int(x) for x in os.getenv("BT_PLAY_REP", "").split(",") if x.strip()]
+
+
+def rep(browser):
+    """지역 대표판: L-1까지 기존 fixture로 정착시킨 뒤(강화는 실제 코인으로 EXPECT까지 구매 시도) L을 실제 화면으로 1판 진행."""
+    exp = json.loads(os.getenv("BT_PLAY_EXPECT", "{}") or "{}")
+    for L in REP:
+        ctx, page = page_for(browser, 390, 844, f"rep{L}")
+        page.route(BASE + "/squad/dev/bt-play/prime", lambda r: r.fulfill(body="<html></html>", content_type="text/html"))
+        page.goto(BASE + "/squad/dev/bt-play/prime")
+        t0 = time.time()
+        try:
+            got = page.evaluate(PRIME, {"last": L - 1, "up": exp.get(str(L), {})})
+        except Exception as e:  # noqa: BLE001
+            report("rep-prime-fail", {"L": L, "err": str(e)[:300]})
+            ctx.close()
+            continue
+        report("rep-prime", {"L": L, "secs": round(time.time() - t0), **(got or {})})
+        page.goto(BASE + "/squad/", wait_until="domcontentloaded", timeout=120000)
+        page.wait_for_function("window.__squad && window.__squad.mode && window.__squad.mode !== 'boot'", timeout=120000)
+        levels = {}
+        r = drive(page, levels, {L: ("start", "boss", "result")}, lambda rec, st, prim: rec.get("L") == L, 420, f"rep{L}")
+        rec = levels.get(L, {})
+        report("rep", {"L": L, "result": r, "title": rec.get("title"), "stars": rec.get("stars"), "bosses": rec.get("bosses"),
+                       "arenaN": rec.get("arenaN"), "endN": rec.get("endN"), "bossLeft": rec.get("bossLeft"), "bossMax": rec.get("bossMax")})
+        ctx.close()
 
 
 LAB_CSS = "#frame{max-width:none!important;width:%dpx!important;height:%dpx!important;aspect-ratio:auto!important}"
@@ -335,6 +420,8 @@ with sync_playwright() as pw:
             motion(browser)
         if "flow" in ONLY:
             flow(browser)
+        if "rep" in ONLY:
+            rep(browser)
     finally:
         browser.close()
 
