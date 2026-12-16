@@ -327,12 +327,12 @@ function brute(col) {
 }
 
 /* 보스(정면, s=1): 0-3 걷기, 4 내려찍기 준비(두 팔 머리 위), 5 내려찍기(웅크려 주먹이 땅), 6-7 포효(팔 벌림·고개 듦, 두 박), 8 발 구르기 듦, 9 구름, 10 쓰러짐 */
-function boss(col) {
+function boss(col, build = BUILD.boss) {
   const walk = (k) => ({ id: `walk_${FRONT_STEP[k]}`,
     pose: (B, ctx) => ({ pelvis: [0, pelvisY(B, 0.02) + (k & 1 ? 1 / ctx.H : 0), 0], lean: 6, feet: stride(gait(FRONT, k), { st: 0.08, back: 0.06, lift: 0.05 }), swing: { L: [-20, 0, 20, 0][k] + 10, R: [20, 0, -20, 0][k] + 10 } }) });
   const wide = { L: { at: [0, 0.02], x: -0.2 }, R: { at: [0, 0.02], x: 0.2 } };
   return {
-    facing: FRONT, build: BUILD.boss, col,
+    facing: FRONT, build, col,
     frames: [walk(0), walk(1), walk(2), walk(3),
       { id: 'windup', pose: (B) => ({ pelvis: [0, pelvisY(B, 0.02), -0.02], lean: -10, feet: wide, hands: { L: [-0.12, 1.08, -0.05], R: [0.12, 1.08, -0.05] }, head: { face: 'shout' } }) },
       { id: 'slam', pose: (B) => ({ pelvis: [0, pelvisY(B, 0.1), 0.02], lean: 30, feet: wide, hands: { L: [-0.18, 0.04, 0.14], R: [0.18, 0.04, 0.14] } }),
@@ -416,6 +416,94 @@ const FX = {
   smoke: (geo, pal) => flatSheet(geo, ['small', 'big'], (i, W, H) => ({ shapes: i ? [shape.circ([W / 2 - 0.8, H / 2 + 0.3], 1.5, C(pal, 'b')), shape.circ([W / 2 + 0.8, H / 2 - 0.2], 1.4, C(pal, 'a'))] : [shape.circ([W / 2, H / 2], 1.4, C(pal, 'a'))] })),
 };
 
+/* 평면 도형을 점 함수 f로 옮긴다(원·타원은 다각형으로 바꿔서) — 왕관 1번(비뚤어짐)처럼 그림 전체를 기울일 때 */
+const toPoly = (sh, n = 24) => sh.t === 'circ' ? toPoly({ t: 'ell', p: sh.p, rx: sh.r, ry: sh.r, c: sh.c }, n)
+  : sh.t === 'ell' ? shape.poly(Array.from({ length: n }, (_, k) => [sh.p[0] + sh.rx * Math.cos((2 * Math.PI * k) / n), sh.p[1] + sh.ry * Math.sin((2 * Math.PI * k) / n)]), sh.c) : sh;
+const mapShapes = (shapes, f) => shapes.map((sh) => { const q = toPoly(sh); return q.t === 'poly' ? shape.poly(q.pts.map(f), q.c) : shape.cap(f(q.a), f(q.b), q.r, q.c); });
+/* 왕관 비뚤어짐 = art.js shear와 같은 방향·양: 줄마다 위는 오른쪽, 아래는 왼쪽으로 민다(돌리지 않는다) */
+const shearOf = (H) => ([x, y]) => [x + 0.3 * (H - 1.5 - y) - 2, y];
+
+/* ── 왕관(보스 머리 위, 정면 평면). 0 = 바로, 1 = 비뚤어짐(쓰러질 때 BOSS_CROWN이 고른다). 접지점 = 테 아래 가운데 ── */
+const CROWN = {
+  /* 정예(hard 보스): 쇠 가시관 + 왼쪽 뒤로 솟아 휜 지역색 깃털(색은 alts가 바꾼다) + 가운데 지역색 보석 */
+  elite: (geo, pal) => flatSheet(geo, ['upright', 'tilted'], (i, W, H) => {
+    const out = [], col = (k) => C(pal, k);
+    const plume = [[4.4, 10.5, 2.3], [3.7, 7.6, 2.5], [4.3, 4.8, 2.3], [6, 2.8, 1.6]];
+    for (const [x, y, r] of plume) out.push(shape.circ([x + 0.5, y + 0.5], r, col('P')));
+    for (const [x, y, r] of plume) out.push(shape.circ([x, y], r, col('p')));
+    for (const [x, y, r] of plume.slice(1)) out.push(shape.circ([x - 0.7, y - 0.7], r * 0.4, col('q')));
+    for (const [x, top, w] of [[13, 2.2, 3.4], [8, 5.2, 2.6], [18, 5.2, 2.6]]) {
+      out.push(shape.poly([[x - w, 10.6], [x + w, 10.6], [x + 0.6, top], [x - 0.6, top]], col('I')));
+      out.push(shape.poly([[x + w * 0.35, 10.6], [x + w, 10.6], [x + 0.6, top]], col('J')));
+      out.push(shape.poly([[x - w, 10.6], [x - w + 0.9, 10.6], [x - 0.2, top + 0.6], [x - 0.6, top]], col('i')));
+    }
+    out.push(shape.poly([[4.5, 10], [22.5, 10], [22.5, 14], [4.5, 14]], col('I')));
+    out.push(shape.poly([[4.5, 10], [22.5, 10], [22.5, 10.9], [4.5, 10.9]], col('l')));
+    out.push(shape.poly([[4.5, 13.1], [22.5, 13.1], [22.5, 14], [4.5, 14]], col('J')));
+    for (const x of [7, 19]) out.push(shape.circ([x, 12], 0.7, col('J')));
+    out.push(shape.ell([13, 12], 2.2, 1.9, col('K')), shape.ell([13, 12], 1.5, 1.2, col('p')), shape.circ([12.4, 11.4], 0.45, col('W')));
+    return { shapes: i ? mapShapes(out, shearOf(H)) : out, points: { head: [W / 2, H - 2] } };
+  }),
+  /* 대왕(super 보스): 금관 봉우리 다섯(가운데가 가장 높다) + 띠 보석 셋 + 꼭대기 분홍 보석 */
+  king: (geo, pal) => flatSheet(geo, ['upright', 'tilted'], (i, W, H) => {
+    const out = [], col = (k) => C(pal, k);
+    const tips = [[3, 5], [8, 3.6], [13, 2.4], [18, 3.6], [23, 5]];
+    const body = [[2.5, 14], [2.5, 5.6]];
+    tips.forEach(([x, y], k) => { if (k) body.push([x - 2.5, 9.2]); body.push([x, y + 0.6]); });
+    body.push([23.5, 5.6], [23.5, 14]);
+    out.push(shape.poly(body.map(([x, y]) => [x + 0.5, y + 0.4]), col('d')));
+    out.push(shape.poly(body, col('y')));
+    for (const [x, y] of tips) out.push(shape.circ([x, y], x === 13 ? 1.9 : 1.5, col('y')));
+    for (const [x, y] of tips) out.push(shape.circ([x - 0.5, y - 0.5], 0.45, col('Y')));
+    out.push(shape.poly([[2, 10.4], [24, 10.4], [24, 14], [2, 14]], col('y')));
+    out.push(shape.cap([3, 10.2], [23, 10.2], 0.4, col('d')), shape.cap([3, 13.2], [23, 13.2], 0.4, col('d')));
+    out.push(shape.circ([13, 2.4], 1.4, col('g')), shape.circ([12.5, 1.9], 0.45, col('W')));
+    out.push(shape.ell([13, 11.6], 2.6, 2.1, col('G')), shape.ell([12.6, 11.2], 1.8, 1.4, col('g')), shape.circ([12.2, 10.9], 0.45, col('W')));
+    for (const x of [7, 19]) out.push(shape.ell([x, 11.6], 1.6, 1.5, col('T')), shape.circ([x - 0.3, 11.3], 1, col('t')));
+    return { shapes: i ? mapShapes(out, shearOf(H)) : out, points: { head: [W / 2, H - 2] } };
+  }),
+};
+
+/* ── 작은 효과(입자·상태 표시, 정면 평면). 엔진은 1번 프레임만 쓰는 시트도 있다(FR.one·FR.star) — 두 칸 모두 같은 그림의 큰·작은 판 ── */
+const SMALL = {
+  /* 하트(보리 영웅 기술·사람으로 돌아옴): 0 = 큰 하트, 1 = 작은 하트 */
+  heart: (geo, pal) => flatSheet(geo, ['big', 'small'], (i, W, H) => {
+    const [r, y, d, tip] = i ? [1.2, 2.6, 0.9, H - 0.8] : [1.55, 2.9, 1, H - 0.8];
+    return { shapes: [shape.circ([W / 2 - d, y], r, C(pal, 'p')), shape.circ([W / 2 + d, y], r, C(pal, 'p')), shape.poly([[W / 2 - d - r * 0.95, y + 0.5], [W / 2 + d + r * 0.95, y + 0.5], [W / 2, tip]], C(pal, 'p')), shape.circ([W / 2 - d - 0.3, y - 0.4], r * 0.36, C(pal, 'P'))] };
+  }),
+  /* 별(영웅 준비·환호·금 탄환 입자): 0 = 다섯 꼭지(넓은 칸), 1 = 네 꼭지(작은 칸, 엔진이 입자로 쓰는 칸) */
+  star: (geo, pal) => flatSheet(geo, ['five', 'four'], (i, W, H) => {
+    const c = i ? [W / 2, H / 2] : [W / 2, H / 2 + 0.25];
+    return { shapes: i ? [star(c, 0.8, 2.05, 4, -Math.PI / 2, C(pal, 'o')), shape.circ(c, 0.55, C(pal, 'C'))]
+      : [star(c, 1.1, 2.6, 5, -Math.PI / 2, C(pal, 'o')), shape.circ(c, 0.75, C(pal, 'C'))], points: { center: c } };
+  }),
+  /* 반짝임(맞음·나비 총구·준비): 0 = 십자, 1 = 엑스. 외곽선 없음(시트 out:null) */
+  glint: (geo, pal) => flatSheet(geo, ['plus', 'cross'], (i, W, H) => {
+    const c = [W / 2, H / 2], r = W / 2 - 0.9, k = r * 0.78;
+    return { shapes: i ? [shape.cap([c[0] - k, c[1] - k], [c[0] + k, c[1] + k], 0.45, C(pal, 'W')), shape.cap([c[0] - k, c[1] + k], [c[0] + k, c[1] - k], 0.45, C(pal, 'W'))]
+      : [shape.cap([c[0], c[1] - r], [c[0], c[1] + r], 0.45, C(pal, 'W')), shape.cap([c[0] - r, c[1]], [c[0] + r, c[1]], 0.45, C(pal, 'W')), shape.circ(c, 0.75, C(pal, 'W'))], points: { center: c } };
+  }),
+  /* 먼지(발밑·보스 등장): 0 = 땅에 붙은 더미, 1 = 양옆으로 흩어짐. 외곽선 없음 */
+  dust: (geo, pal) => flatSheet(geo, ['mound', 'spread'], (i, W, H) => ({
+    shapes: i ? [shape.circ([1.5, 1.7], 0.62, C(pal, 'd')), shape.circ([W - 1.5, 1.7], 0.62, C(pal, 'd')), shape.ell([W / 2, H - 1.1], 1.05, 0.55, C(pal, 'd'))]
+      : [shape.ell([W / 2, H - 1.05], W / 2 - 0.9, 1.05, C(pal, 'd')), shape.ell([W / 2, H - 0.9], W / 2 - 1.6, 0.5, C(pal, 'D'))],
+  })),
+  /* 깃발(분대 200명 이상, 엔진 3fps로 0↔1): 왼쪽 깃대(접지 = 깃대 밑) + 물결치는 천 두 위상, 노란 마름모 무늬 */
+  flag: (geo, pal) => flatSheet(geo, ['wave_a', 'wave_b'], (i, W, H) => {
+    const ph = i ? Math.PI * 0.75 : 0, x0 = 1.9, x1 = W - 1.1, n = 8;
+    const xs = Array.from({ length: n + 1 }, (_, k) => x0 + ((x1 - x0) * k) / n);
+    const wv = (x) => 0.55 * Math.sin(ph + (x - x0) * 1.1);
+    const top = xs.map((x) => [x, 1.3 + wv(x)]), bot = xs.map((x) => [x, 6.2 + wv(x) - (x - x0) * 0.18]).reverse();
+    const shade = xs.filter((x) => Math.sin(ph + (x - x0) * 1.1) < -0.2);
+    const out = [shape.poly([...top, ...bot], C(pal, 'b'))];
+    for (const x of shade) out.push(shape.poly([[x - 0.45, 1.5 + wv(x)], [x + 0.45, 1.5 + wv(x)], [x + 0.45, 6 + wv(x) - (x - x0) * 0.18], [x - 0.45, 6 + wv(x) - (x - x0) * 0.18]], C(pal, 'B')));
+    const ex = x0 + 2.8;
+    { const ey = 3.7 + wv(ex); out.push(shape.poly([[ex, ey - 1.5], [ex + 1.5, ey], [ex, ey + 1.5], [ex - 1.5, ey]], C(pal, 'y'))); }
+    out.push(shape.cap([1.4, 0.9], [1.4, H - 1], 0.5, C(pal, 'w')));
+    return { shapes: out, points: { pole: [1.4, H - 1] } };
+  }),
+};
+
 /* ── 표준 목록(현행 시트 이름 → 계열·적용 범위) ───────────────────── */
 export const STANDARD = [
   { sheet: 'soldier', family: 'rear-humanoid-rifle', facing: REAR, make: () => rifleman({ build: BUILD.sd, col: { torso: 'b', legL: 'n', legR: 'c', hips: 'n', armL: 'B', armR: 'h', hand: 's', skin: 's', head: 'k', foot: 'k', gun: 'g', helm: 'g' }, hat: helmet('helm') }),
@@ -442,6 +530,18 @@ export const STANDARD = [
     appliesTo: 'brute + 지역 스킨', motions: ['walk', 'lunge(1)'] },
   { sheet: 'boss', family: 'front-boss', facing: FRONT, make: () => boss({ torso: 'm', legL: 'M', legR: 'v', hips: 'M', armL: 'S', armR: 'n', hand: 'S', skin: 's', head: 's', foot: 'f', eye: 'K', mouth: 'f' }),
     appliesTo: '지역 보스 6종(BOSS_SKIN)', motions: ['walk', 'windup', 'slam', 'roar', 'stomp', 'dead'] },
+  /* 중간보스(1회차 bboss:mid-* 6종): 제품 시트가 아직 없다(render.js가 거구 시트로 임시로 그린다 — "final six midboss sheets belong to BT-S").
+     가상 표준: 칸·프레임은 보스 계약(FR.boss 11칸, 자세 의미 같음), 몸은 거구 비례·거구 팔레트, 칸은 보스(108×104)의 5.2/6.4 = 88×85 — 화면에서 보스보다 한 단 작게 보인다 */
+  { sheet: 'midboss', family: 'front-midboss', facing: FRONT, scale: 1, virtual: { pal: 'brute', clips: 'boss', geo: Array.from({ length: 11 }, () => [88, 85]) },
+    make: () => boss({ torso: 'u', legL: 'l', legR: 'U', hips: 'l', armL: 'G', armR: 'g', hand: 'G', skin: 'g', head: 'g', foot: 'f', eye: 'K', mouth: 'K' }, BUILD.brute),
+    appliesTo: '중간보스 6종(bboss:mid-*, 1회차 보스 판 중 지역 끝·이름 붙은 판 밖) — 제품 시트 없음', motions: ['walk', 'windup', 'slam', 'roar', 'stomp', 'dead'] },
+  { sheet: 'crown_elite', family: 'crown', facing: 'flat', flat: CROWN.elite, appliesTo: '정예 보스 왕관(hard, 지역색 깃털 alts)', motions: ['upright', 'tilted(쓰러짐)'] },
+  { sheet: 'crown_king', family: 'crown', facing: 'flat', flat: CROWN.king, appliesTo: '대왕 보스 왕관(super, 지역 끝 왕)', motions: ['upright', 'tilted(쓰러짐)'] },
+  { sheet: 'heart', family: 'vfx', facing: 'flat', flat: SMALL.heart, appliesTo: '하트 입자(보리 기술·구출)', motions: ['size'] },
+  { sheet: 'star', family: 'vfx', facing: 'flat', flat: SMALL.star, appliesTo: '별 입자(영웅 준비·환호·금 탄환)', motions: ['size'] },
+  { sheet: 'glint', family: 'vfx', facing: 'flat', flat: SMALL.glint, appliesTo: '반짝임(나비 총구·문 맞음·준비)', motions: ['flicker'] },
+  { sheet: 'dust', family: 'vfx', facing: 'flat', flat: SMALL.dust, appliesTo: '먼지(발밑·보스 등장)', motions: ['spread'] },
+  { sheet: 'flag', family: 'vfx', facing: 'flat', flat: SMALL.flag, fps: 3, appliesTo: '분대 깃발(200명 이상)', motions: ['wave'] },
   { sheet: 'saw', family: 'object-rotate', facing: 'flat', flat: OBJECTS.saw, appliesTo: '톱날 함정', motions: ['rotate'] },
   { sheet: 'drum', family: 'object-state', facing: 'flat', flat: OBJECTS.drum, appliesTo: '폭발 드럼통(서 있음)', motions: ['lit blink'] },
   { sheet: 'drumRoll', family: 'object-roll', facing: 'flat', flat: OBJECTS.drumRoll, appliesTo: '굴러오는 통', motions: ['roll'] },

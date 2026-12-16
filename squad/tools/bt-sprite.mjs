@@ -51,6 +51,9 @@ export const SELECT = [
   ['굴러오는 통', '((Math.floor(-p.z / 0.1) % 4) + 4) % 4', '굴러온 거리 0.1m마다 다음 프레임(시간이 아니라 거리)'],
   ['드럼통 깜박임', '((time * 2.5 + p.id * 0.37) | 0) & 1', '2.5fps'],
   ['지뢰 불', "atlas.draw(ctx, 'landmine', lit ? 0 : 1", '켜짐 0, 꺼짐 1'],
+  ['중간보스(임시)', 'const spriteFrame = mid ? (fr < 4 ? fr : 1)', '제품 시트가 없어 거구 시트 0-3(걷기)·그 밖 자세는 1번으로 그린다 — 표준 midboss는 보스 11칸 계약(제품 시트가 생기면 fr 그대로)'],
+  ['왕관 자리', 'const c = BOSS_CROWN[bs] && BOSS_CROWN[bs][fr]', '보스 자세(fr)마다 [dx, dy, 왕관 프레임] — 0 바로, 1 비뚤어짐. 중간보스·행진 보스는 왕관 없음'],
+  ['깃발', "atlas.draw(ctx, 'flag', ((time * 3 + i * 0.5) | 0) & 1", '3fps, 깃발마다 위상 0.5'],
 ];
 
 /* ── BT-S01: 현행 소비 규격(마크다운 표) ───────────────────────────── */
@@ -148,12 +151,21 @@ export function hdDiffMarkdown(E, std) {
 }
 
 /* ── BT-S03: 표준 시트 만들기 ─────────────────────────────────────── */
+const DEF = new Map(STANDARD.map((d) => [d.sheet, d]));
+/* 표준 하나의 바탕: 제품 시트면 art.js SHEETS에서(칸·팔레트·총구·동작 묶음), 제품 시트가 아직 없는 표준(def.virtual — 중간보스)이면
+   칸은 def에서, 팔레트·동작 묶음은 def가 가리키는 기존 시트에서 빌린다. 없으면 null */
+export function baseOf(E, name) {
+  const v = DEF.get(name)?.virtual;
+  if (!v) { const sh = E.art.SHEETS[name]; return sh ? { sh, pal: E.palOf(sh), geo: E.geo(name), clips: name, virtual: null } : null; }
+  const p = E.art.SHEETS[v.pal], c = E.art.SHEETS[v.clips];
+  return p && c ? { sh: { muzzles: null }, pal: E.palOf(p), geo: v.geo, clips: v.clips, virtual: v } : null;
+}
 function encode(E, w, h, data) { return E.bhd.encodePNG({ w, h, data }); }
 
 export function buildSheets(E) {
   const { art, hd } = E, out = new Map(), manifest = [];
   for (const def of STANDARD) {
-    const sh = art.SHEETS[def.sheet], pal = E.palOf(sh), geo = E.geo(def.sheet);
+    const { sh, pal, geo, clips: clipSheet, virtual } = baseOf(E, def.sheet);
     // Keep #437 reference scale independent of product bindings (e.g. brute).
     const s = def.scale ?? hd.HD_SHEETS[def.sheet]?.s ?? E.bhd.HD_SCALE;
     const fr = buildStandard(def, geo, pal, { s, muzzles: sh.muzzles });
@@ -174,11 +186,11 @@ export function buildSheets(E) {
     const svg = sheetSVG(def, fr, cells, s, W, Hh);
     const board = boardSVG(def, fr, cells, frames, s, W, Hh);
     const boardPng = boardPNG(E, px, W, Hh, frames, cells);
-    const clips = clipsOf(E, def.sheet);
+    const clips = clipsOf(E, clipSheet);
     const base = `${STD_DIR}/${def.sheet}`;
     out.set(`${base}.png`, png); out.set(`${base}.svg`, Buffer.from(svg)); out.set(`${base}.board.svg`, Buffer.from(board)); out.set(`${base}.board.png`, boardPng);
     manifest.push({
-      sheet: def.sheet, targets: targetsOf(E, def.sheet), family: def.family, facing: def.facing, appliesTo: def.appliesTo, motions: def.motions,
+      sheet: def.sheet, ...(virtual ? { virtual: { palette: virtual.pal, frames: virtual.clips } } : {}), targets: virtual ? [] : targetsOf(E, def.sheet), family: def.family, facing: def.facing, appliesTo: def.appliesTo, motions: def.motions,
       s, size: [W, Hh], lift: fr[0].lift * s, frames, clips,
       demand: hd.HD_SHEETS[def.sheet]?.demand || null,
       files: { png: `${def.sheet}.png`, svg: `${def.sheet}.svg`, board: `${def.sheet}.board.png`, boardSvg: `${def.sheet}.board.svg` },
@@ -235,6 +247,7 @@ function clipsOf(E, sheet) {
 
 /* 검수 재생용 초당 프레임: 분대는 TIER, 나머지는 art.js ANIM(문서 fps), 엔진이 시간 대신 상태로 고르는 동작은 null(한 장씩 본다) */
 function clipFps(E, sheet, g, k) {
+  if (DEF.get(sheet)?.fps) return DEF.get(sheet).fps;   // 묶음 기본값과 다르게 고르는 시트(깃발 3fps — SELECT '깃발')
   const T = E.render.TIER.find((t) => t.sheet === sheet);
   if (T) return k === 'walk' ? T.fps : k === 'idle' ? T.idleFps : null;
   const key = sheet.startsWith('hero_') ? 'hero' : sheet.startsWith('captive_') ? 'captive' : sheet === 'boss' ? 'boss' : sheet;
@@ -303,7 +316,7 @@ function boardPNG(E, px, W, H, frames, cells) {
 
 /* ── 검사(표준 시트 하나): 기존 HD 납품 검수 + 표준 고유 확인 ─────────── */
 export function verifySheet(E, entry, pngBuf) {
-  const errs = [], img = E.bhd.decodePNG(pngBuf), geo = E.geo(entry.sheet), sh = E.art.SHEETS[entry.sheet];
+  const errs = [], img = E.bhd.decodePNG(pngBuf), { geo, sh } = baseOf(E, entry.sheet);
   const animation = { frames: entry.frames.map((f) => ({ id: f.id, rect: f.rect, anchor: [f.anchor[0] / f.rect[2], f.anchor[1] / f.rect[3]] })), clips: entry.clips.map((c) => ({ id: c.id, sequence: c.frames.map((i) => entry.frames[i].id) })) };
   const r = E.bhd.intake(entry.sheet, geo, img, animation, entry.s);
   if (r.error) errs.push('intake: ' + r.error);
@@ -378,8 +391,12 @@ export function driftErrors(E) {
   const errs = [];
   for (const [what, code] of SELECT) if (!E.src.includes(code)) errs.push(`render.js 프레임 선택 코드가 바뀌었다(${what}): ${code}`);
   for (const def of STANDARD) {
-    const g = E.geo(def.sheet);
-    if (!g) errs.push(`${def.sheet}: 시트가 없다`);
+    const b = baseOf(E, def.sheet);
+    if (!b) errs.push(`${def.sheet}: 시트가 없다`);
+    // 가상 표준은 빌려 온 동작 묶음과 칸 수가 같아야 한다(제품 시트가 생기면 그 계약 그대로 받는다)
+    else if (b.virtual && E.art.SHEETS[b.clips].frames.length !== b.geo.length) errs.push(`${def.sheet}: 표준 ${b.geo.length}칸 ≠ ${b.clips} ${E.art.SHEETS[b.clips].frames.length}칸`);
+    // 이미 제품 시트가 생겼으면 가상 표준을 그 시트로 바꿔야 한다
+    if (b?.virtual && E.art.SHEETS[def.sheet]) errs.push(`${def.sheet}: 제품 시트가 생겼다 — virtual을 빼고 그 시트를 따른다`);
   }
   return errs;
 }

@@ -56,12 +56,12 @@ test('S01·S03 생성물: 다시 만들면 표준 시트·manifest·규격서 �
 
 test('S03 manifest: 표준은 참조물(STANDARD_REFERENCE), 파일 해시가 맞고, 모든 프레임이 제품과 같은 rect·시트 공통 anchor', () => {
   assert.equal(manifest.role, 'STANDARD_REFERENCE');
-  assert.equal(manifest.sheets.length, 23);
+  assert.equal(manifest.sheets.length, 31);
   for (const s of manifest.sheets) {
     const png = read(STD + s.files.png), img = decodePNG(png);
     assert.deepEqual([img.w, img.h], s.size, s.sheet);
     for (const k of ['png', 'svg']) assert.equal(s.sha256[k], require_hash(read(STD + s.files[k])), `${s.sheet}.${k} sha256`);
-    assert.ok(s.targets.includes(s.sheet) || s.targets.length, s.sheet);
+    assert.ok(s.targets.includes(s.sheet) || s.targets.length || (s.virtual && !SHEETS[s.sheet]), s.sheet);
     const a0 = s.frames[0].anchor[1] - s.frames[0].rect[3];
     for (const f of s.frames) {
       const [, , w, h] = f.rect;
@@ -190,4 +190,25 @@ test('연계: ART-DELIVERY는 표준을 refs로만 가리킨다(승인·binding�
   assert.deepEqual(d.demands.filter((x) => x.refs.includes(R1)).map((x) => x.demandId).sort(), want.map((s) => s.demand).sort(), '다른 행은 건드리지 않는다');
   const txt = JSON.stringify([d.assets, d.bindings]);
   assert.ok(!txt.includes('sprite-standard'), '표준은 제품 asset·binding이 아니다');
+});
+
+// BT-S03b(2026-12-16): 1회차 115판에 실제로 그려지는 나머지 시트만 표준을 더한다. 2회차 전용·전투가 그리지 않는 시트는 규격서 §6에 이유와 함께 뺀다
+test('S03b 남은 표준: 왕관 2·작은 효과 5는 제품 시트를 대신하고, 중간보스는 보스 11칸 계약의 가상 표준(제품 시트 없음)이다', () => {
+  const by = new Map(manifest.sheets.map((s) => [s.sheet, s]));
+  for (const n of ['crown_elite', 'crown_king', 'heart', 'star', 'glint', 'dust', 'flag']) {
+    const s = by.get(n);
+    assert.ok(s && s.targets.includes(n) && !s.virtual, n);
+    assert.equal(s.frames.length, SHEETS[n].frames.length, n);
+  }
+  for (const n of ['crown_elite', 'crown_king']) assert.deepEqual(by.get(n).frames.map((f) => f.id), ['upright', 'tilted'], n + ': 0 바로 · 1 비뚤어짐(BOSS_CROWN 왕관 프레임)');
+  const mid = by.get('midboss'), boss = by.get('boss');
+  assert.ok(mid && mid.virtual && mid.targets.length === 0 && !SHEETS.midboss, '중간보스: 제품 시트가 없는 가상 표준');
+  assert.deepEqual(mid.frames.map((f) => f.id), boss.frames.map((f) => f.id), '중간보스 = 보스 프레임 계약(같은 순서·의미)');
+  assert.deepEqual(mid.clips.map((c) => [c.id, c.frames]), boss.clips.map((c) => [c.id, c.frames]), '동작 묶음도 보스와 같다');
+  assert.ok(mid.size[1] < boss.size[1] && mid.frames[0].rect[3] / boss.frames[0].rect[3] > 0.78 && mid.frames[0].rect[3] / boss.frames[0].rect[3] < 0.84, '중간보스 칸 = 보스의 5.2/6.4');
+  const render = read('assets/render.js').toString('utf8');
+  assert.ok(render.includes('final six midboss sheets belong to BT-S'), '제품은 아직 거구 시트로 임시로 그린다 — 시트가 생기면 이 표준을 따른다');
+  // 2회차 전용·전투가 그리지 않는 시트는 표준을 만들지 않는다(규격서 §6 목록)
+  for (const n of ['boss_parade', 'bt_foe_cart', 'bt_foe_cannon', 'flick', 'plus', 'rocketShot', 'bottle', 'shard']) assert.ok(!by.has(n), n);
+  for (const n of Object.keys(SHEETS).filter((k) => /^(pet|face)_/.test(k))) assert.ok(!by.has(n) && !manifest.sheets.some((s) => s.targets.includes(n)), n);
 });

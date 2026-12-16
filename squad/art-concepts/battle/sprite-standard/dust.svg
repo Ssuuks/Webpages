@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="8" viewBox="0 0 24 8" shape-rendering="crispEdges">
+<!-- BT-S03 표준 dust (vfx, flat) — 생성 파일: node squad/tools/bt-sprite.mjs. 프레임 그룹 id = f<번호>-<의미> -->
+<g id="f0-mound" transform="translate(0 0)"><ellipse cx="6" cy="5.9" rx="4.2" ry="2.1" fill="#E6D2B0"/><ellipse cx="6" cy="6.2" rx="2.8" ry="1" fill="#B89A70"/></g>
+<g id="f1-spread" transform="translate(12 0)"><circle cx="3" cy="3.4" r="1.24" fill="#E6D2B0"/><circle cx="9" cy="3.4" r="1.24" fill="#E6D2B0"/><ellipse cx="6" cy="5.8" rx="2.1" ry="1.1" fill="#E6D2B0"/></g>
+</svg>

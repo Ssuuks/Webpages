@@ -1,6 +1,7 @@
 """BT-S03 실제 브라우저 검수(Chromium): Test Lab 스프라이트 표준 탭과 전투 탭 ?std=1.
 저장소 루트를 / 로 띄운 정적 서버에서 실행한다(squad-bt-sprite-preview 워크플로).
-- 표준 탭: manifest 23시트가 모두 HD 경로로 구워지고, 시트마다 전 프레임 캔버스와 재생 줄 네 칸(예전 도트·지금 제품·표준 정속·표준 저속)에 그림이 있다.
+- 표준 탭: manifest 전 시트(31)가 모두 HD 경로로 구워지고, 시트마다 전 프레임 캔버스와 재생 줄 네 칸(예전 도트·지금 제품·표준 정속·표준 저속)에 그림이 있다.
+  제품 시트가 아직 없는 표준(manifest virtual — 중간보스)은 예전·지금 칸이 비고 표준 두 칸만 그린다.
 - 전투 탭: 같은 판을 표준 끔/켬으로 실제 렌더러에서 몇 초 재생해 화면을 남긴다(사람이 보는 비교 자료).
 - 페이지 오류·콘솔 오류가 없어야 한다. 화면 파일은 BT_SPRITE_REVIEW_DIR에 남긴다."""
 import os
@@ -44,14 +45,17 @@ with sync_playwright() as pw:
         page.wait_for_function("document.getElementById('status').textContent.includes('모두 HD 경로로 구움')", timeout=30000)
         print(label, "status:", page.inner_text("#status"))
         sheets = page.eval_on_selector_all("#sheet option", "o => o.map(x => x.value)")
-        assert len(sheets) == 23, sheets
+        virtual = set(page.evaluate("async () => (await (await fetch('./art-concepts/battle/sprite-standard/manifest.json')).json()).sheets.filter((s) => s.virtual).map((s) => s.sheet)"))
+        total = page.evaluate("async () => (await (await fetch('./art-concepts/battle/sprite-standard/manifest.json')).json()).sheets.length")
+        assert len(sheets) == total == 31 and virtual == {"midboss"}, (sheets, virtual)
         for name in sheets:
             page.select_option("#sheet", name)
             page.wait_for_timeout(350)
             ink = page.evaluate(PANEL_INK)
             assert ink["frames"] > 0, (name, ink)
             # 예전 도트·지금 제품·표준 정속·표준 저속 — 네 칸 모두 그림이 있다
-            assert all(v > 0 for v in ink["ink"]), (name, ink)
+            lanes = ink["ink"][2:] if name in virtual else ink["ink"]
+            assert all(v > 0 for v in lanes), (name, ink)
             if label == "mobile":
                 page.locator("#frames").screenshot(path=str(out / f"std-{name}-frames.png"))
                 page.locator("#anim").screenshot(path=str(out / f"std-{name}-play.png"))

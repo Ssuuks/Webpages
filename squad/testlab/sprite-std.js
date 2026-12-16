@@ -8,6 +8,7 @@ export async function loadStandard(base = STD_BASE) {
   const manifest = await res.json();
   const entry = (s) => ({ key: 'standard.' + s.sheet, src: base + s.files.png, w: s.size[0], h: s.size[1], s: s.s, region: '', frames: s.frames.map((f) => [...f.rect, ...f.anchor]) });
   const own = {}, swap = {};
-  for (const s of manifest.sheets) { own[s.sheet] = entry(s); for (const t of s.targets) swap[t] = entry(s); }
+  // 제품 시트가 아직 없는 표준(manifest virtual — 중간보스)은 아틀라스가 구울 시트가 없다: 표준 탭이 PNG에서 바로 그린다
+  for (const s of manifest.sheets) { if (!s.virtual) own[s.sheet] = entry(s); for (const t of s.targets) swap[t] = entry(s); }
   return { manifest, own, swap };
 }

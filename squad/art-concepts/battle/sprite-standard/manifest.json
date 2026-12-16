@@ -7642,6 +7642,1474 @@
    }
   },
   {
+   "sheet": "midboss",
+   "virtual": {
+    "palette": "brute",
+    "frames": "boss"
+   },
+   "targets": [],
+   "family": "front-midboss",
+   "facing": "front",
+   "appliesTo": "중간보스 6종(bboss:mid-*, 1회차 보스 판 중 지역 끝·이름 붙은 판 밖) — 제품 시트 없음",
+   "motions": [
+    "walk",
+    "windup",
+    "slam",
+    "roar",
+    "stomp",
+    "dead"
+   ],
+   "s": 1,
+   "size": [
+    990,
+    87
+   ],
+   "lift": 11,
+   "frames": [
+    {
+     "id": "walk_contactL",
+     "rect": [
+      0,
+      0,
+      90,
+      87
+     ],
+     "anchor": [
+      45,
+      76
+     ],
+     "joints": {
+      "head": [
+       45,
+       23.9
+      ],
+      "neck": [
+       45,
+       32.9
+      ],
+      "pelvis": [
+       45,
+       55
+      ],
+      "hipL": [
+       55.4,
+       56.6
+      ],
+      "kneeL": [
+       56.3,
+       66.7
+      ],
+      "ankleL": [
+       55.4,
+       75
+      ],
+      "toeL": [
+       55.4,
+       77.9
+      ],
+      "hipR": [
+       34.6,
+       56.6
+      ],
+      "kneeR": [
+       33.4,
+       67.3
+      ],
+      "ankleR": [
+       34.6,
+       67
+      ],
+      "toeR": [
+       34.6,
+       66.5
+      ],
+      "shL": [
+       66.7,
+       39.1
+      ],
+      "elL": [
+       71.9,
+       47.1
+      ],
+      "handL": [
+       69.1,
+       61.7
+      ],
+      "shR": [
+       23.3,
+       39.1
+      ],
+      "elR": [
+       18.4,
+       53.6
+      ],
+      "handR": [
+       20.9,
+       68.6
+      ]
+     }
+    },
+    {
+     "id": "walk_passR",
+     "rect": [
+      90,
+      0,
+      90,
+      87
+     ],
+     "anchor": [
+      45,
+      76
+     ],
+     "joints": {
+      "head": [
+       45,
+       23.1
+      ],
+      "neck": [
+       45,
+       32
+      ],
+      "pelvis": [
+       45,
+       54.1
+      ],
+      "hipL": [
+       55.4,
+       55.7
+      ],
+      "kneeL": [
+       56.3,
+       66.5
+      ],
+      "ankleL": [
+       55.4,
+       71
+      ],
+      "toeL": [
+       55.4,
+       73.8
+      ],
+      "hipR": [
+       34.6,
+       55.7
+      ],
+      "kneeR": [
+       33.4,
+       65.4
+      ],
+      "ankleR": [
+       34.6,
+       69.6
+      ],
+      "toeR": [
+       34.6,
+       71
+      ],
+      "shL": [
+       66.7,
+       38.2
+      ],
+      "elL": [
+       71.6,
+       50.1
+      ],
+      "handL": [
+       69.1,
+       66
+      ],
+      "shR": [
+       23.3,
+       38.2
+      ],
+      "elR": [
+       18.4,
+       50.1
+      ],
+      "handR": [
+       20.9,
+       66
+      ]
+     }
+    },
+    {
+     "id": "walk_contactR",
+     "rect": [
+      180,
+      0,
+      90,
+      87
+     ],
+     "anchor": [
+      45,
+      76
+     ],
+     "joints": {
+      "head": [
+       45,
+       23.9
+      ],
+      "neck": [
+       45,
+       32.9
+      ],
+      "pelvis": [
+       45,
+       55
+      ],
+      "hipL": [
+       55.4,
+       56.6
+      ],
+      "kneeL": [
+       56.6,
+       67.3
+      ],
+      "ankleL": [
+       55.4,
+       67
+      ],
+      "toeL": [
+       55.4,
+       66.5
+      ],
+      "hipR": [
+       34.6,
+       56.6
+      ],
+      "kneeR": [
+       33.7,
+       66.7
+      ],
+      "ankleR": [
+       34.6,
+       75
+      ],
+      "toeR": [
+       34.6,
+       77.9
+      ],
+      "shL": [
+       66.7,
+       39.1
+      ],
+      "elL": [
+       71.6,
+       53.6
+      ],
+      "handL": [
+       69.1,
+       68.6
+      ],
+      "shR": [
+       23.3,
+       39.1
+      ],
+      "elR": [
+       18.1,
+       47.1
+      ],
+      "handR": [
+       20.9,
+       61.7
+      ]
+     }
+    },
+    {
+     "id": "walk_passL",
+     "rect": [
+      270,
+      0,
+      90,
+      87
+     ],
+     "anchor": [
+      45,
+      76
+     ],
+     "joints": {
+      "head": [
+       45,
+       23.1
+      ],
+      "neck": [
+       45,
+       32
+      ],
+      "pelvis": [
+       45,
+       54.1
+      ],
+      "hipL": [
+       55.4,
+       55.7
+      ],
+      "kneeL": [
+       56.6,
+       65.4
+      ],
+      "ankleL": [
+       55.4,
+       69.6
+      ],
+      "toeL": [
+       55.4,
+       71
+      ],
+      "hipR": [
+       34.6,
+       55.7
+      ],
+      "kneeR": [
+       33.7,
+       66.5
+      ],
+      "ankleR": [
+       34.6,
+       71
+      ],
+      "toeR": [
+       34.6,
+       73.8
+      ],
+      "shL": [
+       66.7,
+       38.2
+      ],
+      "elL": [
+       71.6,
+       50.1
+      ],
+      "handL": [
+       69.1,
+       66
+      ],
+      "shR": [
+       23.3,
+       38.2
+      ],
+      "elR": [
+       18.4,
+       50.1
+      ],
+      "handR": [
+       20.9,
+       66
+      ]
+     }
+    },
+    {
+     "id": "windup",
+     "rect": [
+      360,
+      0,
+      90,
+      87
+     ],
+     "anchor": [
+      45,
+      76
+     ],
+     "joints": {
+      "head": [
+       45,
+       18.1
+      ],
+      "neck": [
+       45,
+       28.5
+      ],
+      "pelvis": [
+       45,
+       54.2
+      ],
+      "hipL": [
+       55.4,
+       55.8
+      ],
+      "kneeL": [
+       58.7,
+       65.9
+      ],
+      "ankleL": [
+       61.1,
+       72.6
+      ],
+      "toeL": [
+       61.1,
+       75.4
+      ],
+      "hipR": [
+       34.6,
+       55.8
+      ],
+      "kneeR": [
+       31.3,
+       65.9
+      ],
+      "ankleR": [
+       28.9,
+       72.6
+      ],
+      "toeR": [
+       28.9,
+       75.4
+      ],
+      "shL": [
+       66.7,
+       35.7
+      ],
+      "elL": [
+       62.8,
+       22.1
+      ],
+      "handL": [
+       58.1,
+       9.3
+      ],
+      "shR": [
+       23.3,
+       35.7
+      ],
+      "elR": [
+       27.2,
+       22.1
+      ],
+      "handR": [
+       31.9,
+       9.3
+      ]
+     }
+    },
+    {
+     "id": "slam",
+     "rect": [
+      450,
+      0,
+      90,
+      87
+     ],
+     "anchor": [
+      45,
+      76
+     ],
+     "joints": {
+      "head": [
+       45,
+       42.2
+      ],
+      "neck": [
+       45,
+       47.7
+      ],
+      "pelvis": [
+       45,
+       61.4
+      ],
+      "hipL": [
+       55.4,
+       62.9
+      ],
+      "kneeL": [
+       59.3,
+       71.7
+      ],
+      "ankleL": [
+       61.1,
+       72.6
+      ],
+      "toeL": [
+       61.1,
+       75.4
+      ],
+      "hipR": [
+       34.6,
+       62.9
+      ],
+      "kneeR": [
+       30.7,
+       71.7
+      ],
+      "ankleR": [
+       28.9,
+       72.6
+      ],
+      "toeR": [
+       28.9,
+       75.4
+      ],
+      "shL": [
+       66.7,
+       51.5
+      ],
+      "elL": [
+       63.6,
+       64.9
+      ],
+      "handL": [
+       59.5,
+       78.5
+      ],
+      "shR": [
+       23.3,
+       51.5
+      ],
+      "elR": [
+       26.4,
+       64.9
+      ],
+      "handR": [
+       30.5,
+       78.5
+      ]
+     }
+    },
+    {
+     "id": "roar_0",
+     "rect": [
+      540,
+      0,
+      90,
+      87
+     ],
+     "anchor": [
+      45,
+      76
+     ],
+     "joints": {
+      "head": [
+       45,
+       17.3
+      ],
+      "neck": [
+       45,
+       28.3
+      ],
+      "pelvis": [
+       45,
+       53.6
+      ],
+      "hipL": [
+       55.4,
+       55.2
+      ],
+      "kneeL": [
+       58.7,
+       65.5
+      ],
+      "ankleL": [
+       61.1,
+       72.6
+      ],
+      "toeL": [
+       61.1,
+       75.4
+      ],
+      "hipR": [
+       34.6,
+       55.2
+      ],
+      "kneeR": [
+       31.3,
+       65.5
+      ],
+      "ankleR": [
+       28.9,
+       72.6
+      ],
+      "toeR": [
+       28.9,
+       75.4
+      ],
+      "shL": [
+       66.7,
+       35.4
+      ],
+      "elL": [
+       80.1,
+       26.6
+      ],
+      "handL": [
+       77.1,
+       21.9
+      ],
+      "shR": [
+       23.3,
+       35.4
+      ],
+      "elR": [
+       9.9,
+       26.6
+      ],
+      "handR": [
+       12.9,
+       21.9
+      ]
+     }
+    },
+    {
+     "id": "roar_1",
+     "rect": [
+      630,
+      0,
+      90,
+      87
+     ],
+     "anchor": [
+      45,
+      76
+     ],
+     "joints": {
+      "head": [
+       45,
+       17.4
+      ],
+      "neck": [
+       45,
+       28.5
+      ],
+      "pelvis": [
+       45,
+       54.5
+      ],
+      "hipL": [
+       55.4,
+       56
+      ],
+      "kneeL": [
+       58.8,
+       66.3
+      ],
+      "ankleL": [
+       61.1,
+       72.6
+      ],
+      "toeL": [
+       61.1,
+       75.4
+      ],
+      "hipR": [
+       34.6,
+       56
+      ],
+      "kneeR": [
+       31.2,
+       66.3
+      ],
+      "ankleR": [
+       28.9,
+       72.6
+      ],
+      "toeR": [
+       28.9,
+       75.4
+      ],
+      "shL": [
+       66.7,
+       35.8
+      ],
+      "elL": [
+       75.4,
+       24
+      ],
+      "handL": [
+       77.9,
+       14.2
+      ],
+      "shR": [
+       23.3,
+       35.8
+      ],
+      "elR": [
+       14.6,
+       24
+      ],
+      "handR": [
+       12.1,
+       14.2
+      ]
+     }
+    },
+    {
+     "id": "stomp_up",
+     "rect": [
+      720,
+      0,
+      90,
+      87
+     ],
+     "anchor": [
+      45,
+      76
+     ],
+     "joints": {
+      "head": [
+       48.3,
+       20.6
+      ],
+      "neck": [
+       47.4,
+       30.5
+      ],
+      "pelvis": [
+       45,
+       55
+      ],
+      "hipL": [
+       55.4,
+       56.6
+      ],
+      "kneeL": [
+       57.6,
+       67.2
+      ],
+      "ankleL": [
+       57.9,
+       71.8
+      ],
+      "toeL": [
+       57.9,
+       74.6
+      ],
+      "hipR": [
+       34.6,
+       56.6
+      ],
+      "kneeR": [
+       40.5,
+       61.2
+      ],
+      "ankleR": [
+       30.5,
+       58.9
+      ],
+      "toeR": [
+       30.5,
+       61.7
+      ],
+      "shL": [
+       68.3,
+       39
+      ],
+      "elL": [
+       73.2,
+       53.5
+      ],
+      "handL": [
+       70.7,
+       68.6
+      ],
+      "shR": [
+       25.1,
+       35.7
+      ],
+      "elR": [
+       20.1,
+       50.8
+      ],
+      "handR": [
+       22.7,
+       64.9
+      ]
+     }
+    },
+    {
+     "id": "stomp_down",
+     "rect": [
+      810,
+      0,
+      90,
+      87
+     ],
+     "anchor": [
+      45,
+      76
+     ],
+     "joints": {
+      "head": [
+       45,
+       29.1
+      ],
+      "neck": [
+       45,
+       37.5
+      ],
+      "pelvis": [
+       45,
+       58.5
+      ],
+      "hipL": [
+       55.4,
+       60
+      ],
+      "kneeL": [
+       58.6,
+       69.7
+      ],
+      "ankleL": [
+       59.5,
+       71.8
+      ],
+      "toeL": [
+       59.5,
+       74.6
+      ],
+      "hipR": [
+       34.6,
+       60
+      ],
+      "kneeR": [
+       31.3,
+       68.8
+      ],
+      "ankleR": [
+       28.9,
+       73.4
+      ],
+      "toeR": [
+       28.9,
+       76.2
+      ],
+      "shL": [
+       66.7,
+       43.4
+      ],
+      "elL": [
+       71.9,
+       51.5
+      ],
+      "handL": [
+       69.1,
+       66.1
+      ],
+      "shR": [
+       23.3,
+       43.4
+      ],
+      "elR": [
+       18.1,
+       51.5
+      ],
+      "handR": [
+       20.9,
+       66.1
+      ]
+     }
+    },
+    {
+     "id": "dead",
+     "rect": [
+      900,
+      0,
+      90,
+      87
+     ],
+     "anchor": [
+      45,
+      76
+     ],
+     "joints": {
+      "head": [
+       45,
+       24.3
+      ],
+      "neck": [
+       45,
+       34.3
+      ],
+      "pelvis": [
+       45,
+       61.5
+      ],
+      "hipL": [
+       55.4,
+       63
+      ],
+      "kneeL": [
+       56.4,
+       67.1
+      ],
+      "ankleL": [
+       61.1,
+       76.6
+      ],
+      "toeL": [
+       61.1,
+       79.5
+      ],
+      "hipR": [
+       34.6,
+       63
+      ],
+      "kneeR": [
+       33.6,
+       67.6
+      ],
+      "ankleR": [
+       27.3,
+       75.8
+      ],
+      "toeR": [
+       27.3,
+       78.7
+      ],
+      "shL": [
+       66.7,
+       41.9
+      ],
+      "elL": [
+       74,
+       41.3
+      ],
+      "handL": [
+       69.1,
+       41.9
+      ],
+      "shR": [
+       23.3,
+       41.9
+      ],
+      "elR": [
+       16,
+       41.3
+      ],
+      "handR": [
+       20.9,
+       41.9
+      ]
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "boss.walk",
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 4
+    },
+    {
+     "id": "boss.windup",
+     "frames": [
+      4
+     ],
+     "fps": null
+    },
+    {
+     "id": "boss.slam",
+     "frames": [
+      5
+     ],
+     "fps": null
+    },
+    {
+     "id": "boss.roar",
+     "frames": [
+      6,
+      7
+     ],
+     "fps": 8
+    },
+    {
+     "id": "boss.stomp",
+     "frames": [
+      8,
+      9
+     ],
+     "fps": 6
+    },
+    {
+     "id": "boss.dead",
+     "frames": [
+      10
+     ],
+     "fps": null
+    }
+   ],
+   "demand": null,
+   "files": {
+    "png": "midboss.png",
+    "svg": "midboss.svg",
+    "board": "midboss.board.png",
+    "boardSvg": "midboss.board.svg"
+   },
+   "sha256": {
+    "png": "84369833e232350ccc1ba830d2270f70cfe136e0169cb61a72989d05cf7e8b8d",
+    "svg": "1c8b6d43c39e2bd6261ff481c5f6b366cf030710cdf8dbc9e32fec3207c544ef"
+   }
+  },
+  {
+   "sheet": "crown_elite",
+   "targets": [
+    "crown_elite"
+   ],
+   "family": "crown",
+   "facing": "flat",
+   "appliesTo": "정예 보스 왕관(hard, 지역색 깃털 alts)",
+   "motions": [
+    "upright",
+    "tilted(쓰러짐)"
+   ],
+   "s": 2,
+   "size": [
+    104,
+    32
+   ],
+   "lift": 0,
+   "frames": [
+    {
+     "id": "upright",
+     "rect": [
+      0,
+      0,
+      52,
+      32
+     ],
+     "anchor": [
+      26,
+      32
+     ]
+    },
+    {
+     "id": "tilted",
+     "rect": [
+      52,
+      0,
+      52,
+      32
+     ],
+     "anchor": [
+      26,
+      32
+     ]
+    }
+   ],
+   "clips": [
+    {
+     "id": "frames",
+     "frames": [
+      0,
+      1
+     ],
+     "fps": null
+    }
+   ],
+   "demand": null,
+   "files": {
+    "png": "crown_elite.png",
+    "svg": "crown_elite.svg",
+    "board": "crown_elite.board.png",
+    "boardSvg": "crown_elite.board.svg"
+   },
+   "sha256": {
+    "png": "01612b03c7776c3ddb4be6bea3697b924de316288f80af73afbb8b4ab9ac16e7",
+    "svg": "b138451f010109232b6f2b01091cc401e5ab6db4e83baf319307a56858d4b01a"
+   }
+  },
+  {
+   "sheet": "crown_king",
+   "targets": [
+    "crown_king"
+   ],
+   "family": "crown",
+   "facing": "flat",
+   "appliesTo": "대왕 보스 왕관(super, 지역 끝 왕)",
+   "motions": [
+    "upright",
+    "tilted(쓰러짐)"
+   ],
+   "s": 2,
+   "size": [
+    104,
+    32
+   ],
+   "lift": 0,
+   "frames": [
+    {
+     "id": "upright",
+     "rect": [
+      0,
+      0,
+      52,
+      32
+     ],
+     "anchor": [
+      26,
+      32
+     ]
+    },
+    {
+     "id": "tilted",
+     "rect": [
+      52,
+      0,
+      52,
+      32
+     ],
+     "anchor": [
+      26,
+      32
+     ]
+    }
+   ],
+   "clips": [
+    {
+     "id": "frames",
+     "frames": [
+      0,
+      1
+     ],
+     "fps": null
+    }
+   ],
+   "demand": null,
+   "files": {
+    "png": "crown_king.png",
+    "svg": "crown_king.svg",
+    "board": "crown_king.board.png",
+    "boardSvg": "crown_king.board.svg"
+   },
+   "sha256": {
+    "png": "668dc2d8ec274176077b8543e84ed5658e0e0fd36de48b73e9d9c9bbd671ad7a",
+    "svg": "4dd83e9de40418c65beba8c05f3d4c3b58b10310ab57c54811f876ca064c6261"
+   }
+  },
+  {
+   "sheet": "heart",
+   "targets": [
+    "heart"
+   ],
+   "family": "vfx",
+   "facing": "flat",
+   "appliesTo": "하트 입자(보리 기술·구출)",
+   "motions": [
+    "size"
+   ],
+   "s": 2,
+   "size": [
+    28,
+    14
+   ],
+   "lift": 0,
+   "frames": [
+    {
+     "id": "big",
+     "rect": [
+      0,
+      0,
+      14,
+      14
+     ],
+     "anchor": [
+      7,
+      14
+     ]
+    },
+    {
+     "id": "small",
+     "rect": [
+      14,
+      2,
+      14,
+      12
+     ],
+     "anchor": [
+      7,
+      12
+     ]
+    }
+   ],
+   "clips": [
+    {
+     "id": "one.f",
+     "frames": [
+      0
+     ],
+     "fps": null
+    }
+   ],
+   "demand": null,
+   "files": {
+    "png": "heart.png",
+    "svg": "heart.svg",
+    "board": "heart.board.png",
+    "boardSvg": "heart.board.svg"
+   },
+   "sha256": {
+    "png": "4ae97ab0ae9cef79a93cc28527d5248df3023baa31616e540f38b97f946f0b32",
+    "svg": "edc5041abc8f5bc5cbfe19365b1eab64ab7b35d1fd005a826bdf6579ba153cf4"
+   }
+  },
+  {
+   "sheet": "star",
+   "targets": [
+    "star"
+   ],
+   "family": "vfx",
+   "facing": "flat",
+   "appliesTo": "별 입자(영웅 준비·환호·금 탄환)",
+   "motions": [
+    "size"
+   ],
+   "s": 2,
+   "size": [
+    24,
+    12
+   ],
+   "lift": 0,
+   "frames": [
+    {
+     "id": "five",
+     "rect": [
+      0,
+      0,
+      14,
+      12
+     ],
+     "anchor": [
+      7,
+      12
+     ]
+    },
+    {
+     "id": "four",
+     "rect": [
+      14,
+      2,
+      10,
+      10
+     ],
+     "anchor": [
+      5,
+      10
+     ]
+    }
+   ],
+   "clips": [
+    {
+     "id": "star.f",
+     "frames": [
+      1
+     ],
+     "fps": null
+    }
+   ],
+   "demand": null,
+   "files": {
+    "png": "star.png",
+    "svg": "star.svg",
+    "board": "star.board.png",
+    "boardSvg": "star.board.svg"
+   },
+   "sha256": {
+    "png": "d9a358c802eb5e2c018bd01b7a57b328561c83eb2039682e0abe10ab419e086c",
+    "svg": "4da0b7dabdaa35760efc27104b1aad789bbeffc7b31bbc799f1d45ff7ab867bd"
+   }
+  },
+  {
+   "sheet": "glint",
+   "targets": [
+    "glint"
+   ],
+   "family": "vfx",
+   "facing": "flat",
+   "appliesTo": "반짝임(나비 총구·문 맞음·준비)",
+   "motions": [
+    "flicker"
+   ],
+   "s": 2,
+   "size": [
+    28,
+    14
+   ],
+   "lift": 0,
+   "frames": [
+    {
+     "id": "plus",
+     "rect": [
+      0,
+      0,
+      14,
+      14
+     ],
+     "anchor": [
+      7,
+      14
+     ]
+    },
+    {
+     "id": "cross",
+     "rect": [
+      14,
+      0,
+      14,
+      14
+     ],
+     "anchor": [
+      7,
+      14
+     ]
+    }
+   ],
+   "clips": [
+    {
+     "id": "fx2.f",
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 12
+    }
+   ],
+   "demand": null,
+   "files": {
+    "png": "glint.png",
+    "svg": "glint.svg",
+    "board": "glint.board.png",
+    "boardSvg": "glint.board.svg"
+   },
+   "sha256": {
+    "png": "66182892cad568df79d83ed332040ad9ccb4a7d7c26fa4f9c9233129edf287af",
+    "svg": "794999400c2399026bf7e18ba1618403a2b23a6c711073266545580216b8e710"
+   }
+  },
+  {
+   "sheet": "dust",
+   "targets": [
+    "dust"
+   ],
+   "family": "vfx",
+   "facing": "flat",
+   "appliesTo": "먼지(발밑·보스 등장)",
+   "motions": [
+    "spread"
+   ],
+   "s": 2,
+   "size": [
+    24,
+    8
+   ],
+   "lift": 0,
+   "frames": [
+    {
+     "id": "mound",
+     "rect": [
+      0,
+      0,
+      12,
+      8
+     ],
+     "anchor": [
+      6,
+      8
+     ]
+    },
+    {
+     "id": "spread",
+     "rect": [
+      12,
+      0,
+      12,
+      8
+     ],
+     "anchor": [
+      6,
+      8
+     ]
+    }
+   ],
+   "clips": [
+    {
+     "id": "one.f",
+     "frames": [
+      0
+     ],
+     "fps": null
+    }
+   ],
+   "demand": null,
+   "files": {
+    "png": "dust.png",
+    "svg": "dust.svg",
+    "board": "dust.board.png",
+    "boardSvg": "dust.board.svg"
+   },
+   "sha256": {
+    "png": "b520cc74e28356cab3185b574fb268aa3ae556f794ac683e6ebe3e37a6a1cec2",
+    "svg": "7f431ae2298944f6b3d4463ae5824ec2726f25280545697b363db7407f3a7a83"
+   }
+  },
+  {
+   "sheet": "flag",
+   "targets": [
+    "flag"
+   ],
+   "family": "vfx",
+   "facing": "flat",
+   "appliesTo": "분대 깃발(200명 이상)",
+   "motions": [
+    "wave"
+   ],
+   "s": 2,
+   "size": [
+    40,
+    32
+   ],
+   "lift": 0,
+   "frames": [
+    {
+     "id": "wave_a",
+     "rect": [
+      0,
+      0,
+      20,
+      32
+     ],
+     "anchor": [
+      10,
+      32
+     ]
+    },
+    {
+     "id": "wave_b",
+     "rect": [
+      20,
+      0,
+      20,
+      32
+     ],
+     "anchor": [
+      10,
+      32
+     ]
+    }
+   ],
+   "clips": [
+    {
+     "id": "fx2.f",
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 3
+    }
+   ],
+   "demand": null,
+   "files": {
+    "png": "flag.png",
+    "svg": "flag.svg",
+    "board": "flag.board.png",
+    "boardSvg": "flag.board.svg"
+   },
+   "sha256": {
+    "png": "bd9789a284e8574bb2c96998df6e54afcb9eadd0920298a3c599adb19a4681c6",
+    "svg": "44ce3c2a0eaad142616da53d590ec9698265c2a6813d4ac60989e979a843d6ae"
+   }
+  },
+  {
    "sheet": "saw",
    "targets": [
     "saw"

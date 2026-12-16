@@ -2,6 +2,7 @@
 
 - 작업: BT-S01(현행 소비 규격) · BT-S02(최종 제작 규격) · BT-S03(표준 스프라이트 실물). 계획: [BT-COMBAT-PRODUCT-PLAN §4](BT-COMBAT-PRODUCT-PLAN.md#4-bt-s--전투-스프라이트-표준-선행-및-비주얼-완성-2026-12-15-kst)
 - 기준 main `4e62c7a6f54beb9e3f9e35952ac08f7c6ff2ba82`(#435 머지)
+- BT-S03b(2026-12-16, 기준 main `dc1092b5`, #458 머지): 1회차 115판에 실제로 그려지는 나머지 시트(왕관 2·작은 효과 5)와 중간보스 가상 표준을 더했다. 빠진 시트와 사유는 §6.
 - 이 문서는 [ART-TECH-SPEC](../base-remaster/ART-TECH-SPEC.md)(HD2·알파·성능)과 [ART-DELIVERY.json](../../art-concepts/ART-DELIVERY.json)(납품·승인·binding 유일 SSOT)을 **대체하지 않는다.** 전투 동작형 시트를 어떻게 그려 납품하는지(프레임·자세·접지·총구)만 정한다.
 - 수치 표(부록 A, §4 표)는 실행 코드에서 도구가 뽑는다. 손으로 고치지 않는다: `node squad/tools/bt-sprite.mjs`(갱신) · `--check`(어긋나면 exit 1, 단위 시험이 부른다).
 - 표준 시트 실물: [`art-concepts/battle/sprite-standard/`](../../art-concepts/battle/sprite-standard/README.md) — 역할 `STANDARD_REFERENCE`(검수 기준 그림). 제품 아트·승인 binding이 아니며 READY/APPROVED_ASSET로 올리지 않는다.
@@ -73,10 +74,13 @@
 | 정면 원거리 예고(침 좀비) | 0-1 대기 · 2 몸 젖힘 · 3 볼 부풂 · 4 뱉음(독 덩어리 효과점) | 쏘기 0.35초 전부터 2→3→4 |
 | 정면 대형(거구) | 0-3 걷기(1번 팔 들어 달려들기 겸용) | 5fps, 달려들기 = 1번 |
 | 정면 보스 | 0-3 걷기 · 4 내려찍기 준비 · 5 내려찍기 · 6-7 포효 · 8-9 쿵쿵(발 들기·내리기) · 10 죽음(주저앉음) | 4fps(격노 5) |
+| 정면 중간보스(1회차 `bboss:mid-*` 6종) | 보스와 같은 11칸·같은 뜻. 몸은 거구 비례, 칸 88×85(보스 108×104의 5.2/6.4 — 화면 키 5.2 대 6.4로 보스보다 한 단 작다), s = 1 | 제품 시트가 아직 없다. 지금 엔진은 거구 시트 0-3(걷기)·그 밖 1번으로 임시로 그린다(부록 A-C '중간보스(임시)'). 시트가 생기면 보스와 같은 프레임 선택을 받는다(§7-3) |
+| 왕관(정예 `crown_elite`·대왕 `crown_king`) | 0 바로 · 1 비뚤어짐(줄마다 위는 오른쪽·아래는 왼쪽으로 민 모양, 돌리지 않는다) | 엔진 `BOSS_CROWN[보스 시트][보스 프레임] = [dx, dy, 왕관 프레임]`이 자세마다 자리·프레임을 고른다. 접지점 = 테 아래 가운데. 정예 깃털·보석 색은 지역 alts가 바꾼다(팔레트 p·P·q만 쓴다) |
+| 깃발(분대 200명 이상) | 0-1 천 물결 두 위상, 왼쪽 깃대 | 3fps(깃발마다 위상 0.5), 접지점 = 깃대 밑 |
 | 오브젝트 회전(톱날) | 0-3 이 8개가 한 프레임에 11.25°씩 | 30fps |
 | 오브젝트 상태(드럼통·지뢰) | 0 켜짐 · 1 꺼짐 | 드럼통 2.5fps 깜박, 지뢰는 상태로 |
 | 오브젝트 구름(굴러오는 통) | 0-3 띠 무늬 한 칸씩 | 굴러온 거리 0.1m마다 |
-| VFX(섬광·불꽃·연기·폭발·동전) | 시트 프레임 순서 그대로, 커지거나 퍼지는 방향으로 | fx 묶음 fps |
+| VFX(섬광·불꽃·연기·폭발·동전·하트·별·반짝임·먼지) | 시트 프레임 순서 그대로, 커지거나 퍼지는 방향으로. 하트·먼지는 0번만, 별은 1번만 입자로 쓴다(FR.one·FR.star) — 두 칸 다 같은 그림의 큰·작은 판 | fx 묶음 fps, 입자는 엔진이 색을 입힌다 |
 
 ### 3.5 걷기 4박(BV-D08)
 
@@ -131,6 +135,14 @@
 | spit | front-ranged-tell | front | spit, spit_city, spit_forest 외 3 | 2 | 12×13 | 2 | 0 idle_up · 1 idle_down · 2 tell_lean · 3 tell_puff · 4 tell_spit | spit.idle [0,1] 3fps<br>spit.tell [2,3,4] 상태로 고름 |  |
 | brute | front-large | front | brute, brute_city, brute_forest 외 3 | 1 | 28×31 | 3 | 0 walk_contactL · 1 walk_passR_armsUp · 2 walk_contactR · 3 walk_passL | brute.walk [0,1,2,3] 5fps<br>brute.lunge [1] 상태로 고름 |  |
 | boss | front-boss | front | boss, boss_city, boss_city_night 외 9 | 1 | 108×104 | 13 | 0 walk_contactL · 1 walk_passR · 2 walk_contactR · 3 walk_passL · 4 windup · 5 slam · 6 roar_0 · 7 roar_1 · 8 stomp_up · 9 stomp_down · 10 dead | boss.walk [0,1,2,3] 4fps<br>boss.windup [4] 상태로 고름<br>boss.slam [5] 상태로 고름<br>boss.roar [6,7] 8fps<br>boss.stomp [8,9] 6fps<br>boss.dead [10] 상태로 고름 |  |
+| midboss | front-midboss | front |  | 1 | 88×85 | 11 | 0 walk_contactL · 1 walk_passR · 2 walk_contactR · 3 walk_passL · 4 windup · 5 slam · 6 roar_0 · 7 roar_1 · 8 stomp_up · 9 stomp_down · 10 dead | boss.walk [0,1,2,3] 4fps<br>boss.windup [4] 상태로 고름<br>boss.slam [5] 상태로 고름<br>boss.roar [6,7] 8fps<br>boss.stomp [8,9] 6fps<br>boss.dead [10] 상태로 고름 |  |
+| crown_elite | crown | flat | crown_elite | 2 | 24×14 | 0 | 0 upright · 1 tilted | frames [0,1] 상태로 고름 |  |
+| crown_king | crown | flat | crown_king | 2 | 24×14 | 0 | 0 upright · 1 tilted | frames [0,1] 상태로 고름 |  |
+| heart | vfx | flat | heart | 2 | 5×5 외 | 0 | 0 big · 1 small | one.f [0] 상태로 고름 |  |
+| star | vfx | flat | star | 2 | 5×4 외 | 0 | 0 five · 1 four | star.f [1] 상태로 고름 |  |
+| glint | vfx | flat | glint | 2 | 5×5 | 0 | 0 plus · 1 cross | fx2.f [0,1] 12fps |  |
+| dust | vfx | flat | dust | 2 | 4×2 | 0 | 0 mound · 1 spread | one.f [0] 상태로 고름 |  |
+| flag | vfx | flat | flag | 2 | 8×14 | 0 | 0 wave_a · 1 wave_b | fx2.f [0,1] 3fps |  |
 | saw | object-rotate | flat | saw | 2 | 17×17 | 0 | 0 rot_0 · 1 rot_1 · 2 rot_2 · 3 rot_3 | fx4.f [0,1,2,3] 30fps |  |
 | drum | object-state | flat | drum | 2 | 13×15 | 0 | 0 lit_on · 1 lit_off | drum.lit [0,1] 2.5fps |  |
 | drumRoll | object-roll | flat | drumRoll | 2 | 13×9 | 0 | 0 roll_0 · 1 roll_1 · 2 roll_2 · 3 roll_3 | frames [0,1,2,3] 상태로 고름 |  |
@@ -150,23 +162,28 @@
 
 ## 6. 이번 표준 시트가 없는 것(사유)
 
+기준: 지금 제품(1회차 115판, `campaign-view.js`가 넘기는 이벤트만 그림)에서 실제로 그려지는가. 2회차(엔딩 뒤)는 지금 범위 밖이다(#454 계획).
+
 | 대상 | 사유 | 다음 |
 |---|---|---|
-| 손수레 정예 `bt_foe_cart`(6칸) | 바퀴 달린 탈것이 섞인 정예다. 엔진은 좀비 몸 프레임(FR.foe: 걷기 0-3 · 달려들기 4-5)으로 그리지만, 사람 걷기 4박을 탈것 움직임 기준으로 강제하지 않는다. 사람 부분이 있으면 정면 좀비 걷기, 바퀴는 §3.4 바퀴 차량 규칙(홈 무늬가 한 방향으로 돎)을 따른다 | 칸 규격만(부록 A-D). 전용 표준은 그 정예 그림을 다시 만들 때(S05) |
-| 대포 정예 `bt_foe_cannon`(6칸) | 엔진은 침 좀비 자리에서 0-4칸만 쓴다(FR.spit). 침 좀비 표준(5칸)을 0-4칸 밑그림으로 쓴다. 5번 칸은 쓰이지 않는다 | 칸 수 정리는 S06에서 판단 |
-| 행진 보스 `boss_parade`(17칸) | `paradeFrame` 전용 순서(포즈 × 피 단계 + 쓰러짐). 일반 보스 표준과 칸 수가 다르다 | HOLD — 행진 보스 그림 손볼 때 따로 |
-| 영웅 얼굴 `face_*`(2칸) | HUD 초상의 표정 교체(평소·외침). 원근·접지·보행이 없다 | 칸 규격만(부록 A-D) |
-| 펫 `pet_*`(2칸) · 왕관 `crown_*` · 작은 입자(heart·plus·star·glint·dust·shard·flag·flick·rocketShot·bottle) | 2~3칸 깜박임·겹침 효과. VFX 계열 규칙(§3.4 마지막 줄)을 따른다 | 칸 규격만 |
+| 펫 `pet_*` | `PET_ART`·`PET_SHEETS`는 art.js만 가져다 쓰고, 전투·화면 어디에서도 그리지 않는다 | 펫을 다시 넣을 때 |
+| 영웅 얼굴 도트 `face_*` | 그린 초상(`PORTRAITS_SRC`)이 대신 그려진다. 도트는 초상을 못 읽을 때의 예비뿐이다 | 칸 규격만(부록 A-D) |
+| 회복 십자 `plus` · 로켓탄 `rocketShot` · 화염병 `bottle` · 파편 `shard` | 그리는 이벤트(heal·rocket·flame·slam)를 BT 전투가 만들지 않는다(`campaign-view.js`는 boss·bossDead·flip·gate·heroCast·kill·lose·loss·shot·spGet·spUp만). `rockets`·`spits`도 채우지 않는다. 화염병 특수병은 무한모드 전용 | 그 이벤트를 BT에 넣을 때 |
+| 행진 보스 `boss_parade`(17칸) | 2회차 60판에만 나온다. `paradeFrame` 전용 순서(포즈 × 피 단계 + 쓰러짐)라 일반 보스 표준과 칸 수가 다르다 | HOLD — 2회차를 손볼 때 |
+| 손수레 정예 `bt_foe_cart`(6칸) | 2회차 17판부터만 나온다(1회차 정예는 독·분열뿐). 바퀴 달린 탈것이 섞여 사람 걷기 4박을 강제하지 않는다. 사람 부분은 정면 좀비 걷기, 바퀴는 §3.4 바퀴 차량 규칙 | 칸 규격만(부록 A-D). 2회차 때 |
+| 대포 정예 `bt_foe_cannon`(6칸) | 2회차 39판에만 나온다. 엔진은 침 좀비 자리에서 0-4칸만 쓴다(FR.spit) — 침 좀비 표준(5칸)이 0-4칸 밑그림이다(§4 표 spit 대상에 포함). 5번 칸은 쓰이지 않는다 | 칸 수 정리는 2회차 때 |
+| 불길 `flick` | 불길 길(`level.fires`)이 2회차에만 있다(43판, 첫 판 18) | 2회차 때 |
 
 ## 7. 사용자 결정이 필요한 것
 
 1. 표준의 접지 규칙(시트 공통 anchor + 들림)을 제품 그림 제작 기준으로 채택할지(BT-S04). 좌우 두 톤은 참조판 표시일 뿐 채택 대상이 아니다.
 2. 지금 HD 원본(#425, `deriveSheet`로 만든 89행) 중 걷기 박이 없는 시트를 표준 기준으로 다시 납품받을지, 어느 계열부터인지(BT-S05).
+3. 중간보스 6종 시트를 표준대로 보스 11칸 계약으로 만들지(BT-S03b 표준), 지금 엔진이 쓰는 거구 4칸만 만들지. 11칸이면 내려찍기·포효·쿵쿵 자세가 화면에 보이고, 시트를 넣을 때 render.js의 임시 줄(`mid ? (fr < 4 ? fr : 1)`)을 보스와 같이 바꾼다. 4칸이면 지금 코드 그대로 쓰되 패턴 자세는 걷기 1번으로 남는다.
 
 ## 8. 검증 상태·HOLD
 
-- Node에서 확인: 표준 23시트 전부 기존 납품 검수(`battle-hd intake`) 통과, 알파 0/255, 총구 칸 채워짐, 연속 프레임 중복 없음, 걷기 4박 접지 교대, 발끝이 엉덩이 폭 안, 표준이 HD 경로(`hdSheetSource`)로 구워짐(DOM 대역), 생성물 = 파일(`--check`), render.js 프레임 선택 코드 감시.
-- **실제 브라우저:** 작업 환경에는 브라우저가 없어, PR CI의 `squad-bt-sprite-preview`(Chromium, 모바일 390×844·데스크톱 1280×900)로 돌렸다. `sprites.html` 23시트 그리기·한 프레임 넘기기, 전투 `?std=0/1`(stage·foe·boss) 실행, 페이지·콘솔 오류 0 — 통과. 이것은 "깨지지 않고 그려진다"까지이고, 움직임 품질은 사람 눈 확인(S04)이 남는다. Galaxy 미확인.
+- Node에서 확인: 표준 31시트(BT-S03b에서 왕관 2·작은 효과 5·중간보스 1 추가) 전부 기존 납품 검수(`battle-hd intake`) 통과, 알파 0/255, 총구 칸 채워짐, 연속 프레임 중복 없음, 걷기 4박 접지 교대, 발끝이 엉덩이 폭 안, 표준이 HD 경로(`hdSheetSource`)로 구워짐(DOM 대역), 생성물 = 파일(`--check`), render.js 프레임 선택 코드 감시.
+- **실제 브라우저:** 작업 환경에는 브라우저가 없어, PR CI의 `squad-bt-sprite-preview`(Chromium, 모바일 390×844·데스크톱 1280×900)로 돌렸다. `sprites.html` 표준 전 시트 그리기·한 프레임 넘기기, 전투 `?std=0/1`(stage·foe·boss) 실행, 페이지·콘솔 오류 0 — 통과. 이것은 "깨지지 않고 그려진다"까지이고, 움직임 품질은 사람 눈 확인(S04)이 남는다. Galaxy 미확인.
 - 카메라 각은 화면비마다 다르다(23.5~30.2°). 표준은 휴대폰 세로(30°) 기준.
 - 버전 표기: PR을 처음 열 때 main은 `patch.js` 2.112.3 · `sw.js` squad-v2.112.4로 어긋나 있었고(이 PR 밖), 이후 main이 2.112.5로 맞췄다. 이 PR은 최신 main을 합쳤고 버전을 건드리지 않는다.
 
@@ -225,6 +242,9 @@
 | 굴러오는 통 | `((Math.floor(-p.z / 0.1) % 4) + 4) % 4` | 굴러온 거리 0.1m마다 다음 프레임(시간이 아니라 거리) |
 | 드럼통 깜박임 | `((time * 2.5 + p.id * 0.37) \| 0) & 1` | 2.5fps |
 | 지뢰 불 | `atlas.draw(ctx, 'landmine', lit ? 0 : 1` | 켜짐 0, 꺼짐 1 |
+| 중간보스(임시) | `const spriteFrame = mid ? (fr < 4 ? fr : 1)` | 제품 시트가 없어 거구 시트 0-3(걷기)·그 밖 자세는 1번으로 그린다 — 표준 midboss는 보스 11칸 계약(제품 시트가 생기면 fr 그대로) |
+| 왕관 자리 | `const c = BOSS_CROWN[bs] && BOSS_CROWN[bs][fr]` | 보스 자세(fr)마다 [dx, dy, 왕관 프레임] — 0 바로, 1 비뚤어짐. 중간보스·행진 보스는 왕관 없음 |
+| 깃발 | `atlas.draw(ctx, 'flag', ((time * 3 + i * 0.5) \| 0) & 1` | 3fps, 깃발마다 위상 0.5 |
 
 참고: art.js ANIM은 문서용 fps 표다(엔진은 위 코드로 고른다). 다른 값: soldier.walk 10, soldier.idle 2, sq10.walk 10, sq10.idle 2, sq100.walk 8, sq100.idle 2, sq1000.walk 8, sq1000.idle 3, medic.walk 10, medic.idle 2, sniper.walk 10, sniper.idle 2, rocket.walk 10, rocket.idle 2, rocket.fire 9, flame.walk 10, flame.idle 2, flame.throw 9, hero.walk 9, hero.flutter 4, hero.idle 2, hero.act 6, captive.wave 4, grunt.walk 7, grunt.lunge 12, runner.walk 12, runner.lunge 12, spit.idle 3, brute.walk 5, boss.walk 4, boss.roar 8, boss.stomp 6, saw.spin 30, puff.pop 12, coin.spin 10.
 

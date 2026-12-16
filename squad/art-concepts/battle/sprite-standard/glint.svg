@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="14" viewBox="0 0 28 14" shape-rendering="crispEdges">
+<!-- BT-S03 표준 glint (vfx, flat) — 생성 파일: node squad/tools/bt-sprite.mjs. 프레임 그룹 id = f<번호>-<의미> -->
+<g id="f0-plus" transform="translate(0 0)"><line x1="7" y1="1.8" x2="7" y2="12.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><line x1="1.8" y1="7" x2="12.2" y2="7" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><circle cx="7" cy="7" r="1.5" fill="#FFFFFF"/></g>
+<g id="f1-cross" transform="translate(14 0)"><line x1="2.944" y1="2.944" x2="11.056" y2="11.056" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><line x1="2.944" y1="11.056" x2="11.056" y2="2.944" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/></g>
+</svg>

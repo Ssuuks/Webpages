@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="14" viewBox="0 0 28 14" shape-rendering="crispEdges">
+<!-- BT-S03 표준 heart (vfx, flat) — 생성 파일: node squad/tools/bt-sprite.mjs. 프레임 그룹 id = f<번호>-<의미> -->
+<g id="f0-big" transform="translate(0 0)"><circle cx="5" cy="5.8" r="3.1" fill="#FF6FA0"/><circle cx="9" cy="5.8" r="3.1" fill="#FF6FA0"/><polygon points="2.055,6.8 11.945,6.8 7,12.4" fill="#FF6FA0"/><circle cx="4.4" cy="5" r="1.116" fill="#FFB0CC"/></g>
+<g id="f1-small" transform="translate(14 2)"><circle cx="5.2" cy="5.2" r="2.4" fill="#FF6FA0"/><circle cx="8.8" cy="5.2" r="2.4" fill="#FF6FA0"/><polygon points="2.92,6.2 11.08,6.2 7,10.4" fill="#FF6FA0"/><circle cx="4.6" cy="4.4" r="0.864" fill="#FFB0CC"/></g>
+</svg>

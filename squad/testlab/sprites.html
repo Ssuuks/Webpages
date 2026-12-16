@@ -28,7 +28,7 @@ import { createHDSource } from './assets/pix/hd.js';
 import { loadStandard, STD_BASE } from './testlab/sprite-std.js';
 const $ = (id) => document.getElementById(id);
 const P = new URLSearchParams(location.search);
-let std, stdAtlas, old, cur, img = new Map();
+let std, stdAtlas, old, cur, img = new Map(), imgDone = new Map();
 let S, clip, target, zoom = 5, q = 'high', rate = 1, playing = true, t0 = performance.now(), step = 0;
 try {
   std = await loadStandard();
@@ -39,7 +39,7 @@ try {
   const fail = stdSrc.failed;
   $('status').textContent = `표준 ${std.manifest.sheets.length}시트 · 카메라 ${std.manifest.pitchDeg}° · ${fail.length ? '못 불러옴: ' + fail.join(', ') : '모두 HD 경로로 구움'}`;
 } catch (e) { $('status').textContent = '불러오기 실패: ' + (e?.message || e); throw e; }
-const loadImg = (s) => img.get(s.sheet) || (img.set(s.sheet, new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.src = STD_BASE + s.files.png; })), img.get(s.sheet));
+const loadImg = (s) => img.get(s.sheet) || (img.set(s.sheet, new Promise((res) => { const im = new Image(); im.onload = () => { imgDone.set(s.sheet, im); res(im); }; im.src = STD_BASE + s.files.png; })), img.get(s.sheet));
 function pick(name) {
   S = std.manifest.sheets.find((s) => s.sheet === name) || std.manifest.sheets[0];
   $('sheet').value = S.sheet;
@@ -51,7 +51,7 @@ function pick(name) {
   $('clip').add(new Option(`전부 [0-${S.frames.length - 1}]`, '*'));
   const want = P.get('clip'); if (want && [...$('clip').options].some((o) => o.value === want)) $('clip').value = want;
   setClip();
-  $('meta').innerHTML = `<b>${S.sheet}</b> · 재생 제품 대상 <b>${target}</b> · ${S.facing === 'rear' ? '후면(아군, 화면 위로 전진)' : S.facing === 'front' ? '정면(적, 화면 아래로 다가옴)' : '정면 평면(오브젝트·VFX)'} · s=${S.s} · 시트 ${S.size.join('×')} HD px · 접지 들림 ${S.lift} HD px<br>대신 그려지는 제품 시트(전투 ?std=1): ${S.targets.join(', ')}<br>적용: ${S.appliesTo} · 동작: ${S.motions.join(', ')}`;
+  $('meta').innerHTML = `<b>${S.sheet}</b> · 재생 제품 대상 <b>${target}</b> · ${S.facing === 'rear' ? '후면(아군, 화면 위로 전진)' : S.facing === 'front' ? '정면(적, 화면 아래로 다가옴)' : '정면 평면(오브젝트·VFX)'} · s=${S.s} · 시트 ${S.size.join('×')} HD px · 접지 들림 ${S.lift} HD px<br>대신 그려지는 제품 시트(전투 ?std=1): ${S.virtual ? `없음 — 제품 시트가 아직 없는 표준(팔레트 ${S.virtual.palette}, 프레임 계약 ${S.virtual.frames}), PNG를 바로 재생` : S.targets.join(', ')}<br>적용: ${S.appliesTo} · 동작: ${S.motions.join(', ')}`;
   loadImg(S).then(drawFrames);
 }
 function setClip() { const v = $('clip').value; clip = v === '*' ? { id: '*', frames: S.frames.map((_, i) => i), fps: 4 } : S.clips.find((c) => c.id === v); step = 0; t0 = performance.now(); }
@@ -88,6 +88,13 @@ function drawAnim(now) {
   [['예전 도트', old, 0, target], ['지금 제품', cur, 0, target], [`표준 ${fps}fps`, stdAtlas, 0, S.sheet], ['표준 ×0.25', stdAtlas, 1, S.sheet]].forEach(([label, a, slow, name], k) => {
     const x = 5 + lw * k + lw / 2, fr = clip.frames[idx(slow, k < 2)];
     c.fillStyle = document.body.classList.contains('dark') ? '#ddd' : '#222'; c.fillText(`${label} · ${fr}`, 5 + lw * k, 6);
+    if (a === stdAtlas && S.virtual) {   // 아틀라스 시트가 없는 표준: 표준 PNG의 rect·anchor 그대로(같은 접지선)
+      const im = imgDone.get(S.sheet), f = S.frames[fr]; if (!im) return;
+      const [rx, ry, w, h] = f.rect;
+      c.fillStyle = 'rgba(255,60,60,.8)'; c.fillRect(x - f.anchor[0] / S.s - 1, gy, w / S.s + 2, 1 / ps);
+      c.drawImage(im, rx, ry, w, h, x - f.anchor[0] / S.s, gy - f.anchor[1] / S.s, w / S.s, h / S.s);
+      return;
+    }
     let r; try { r = a.get(name, fr, 0, ''); } catch { return; }
     c.fillStyle = 'rgba(255,60,60,.8)'; c.fillRect(x - r.ax - 1, gy, r.w + 2, 1 / ps);
     a.draw(c, name, fr, x, gy, 0, '');
