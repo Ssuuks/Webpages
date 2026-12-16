@@ -3,7 +3,7 @@ import test from 'node:test';
 import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('../../assets/decoview.js',import.meta.url),'utf8');
 const compile=new Function('BUILDINGS','decoInfo','joyInfo','decoRaster','document',source.replace(/^import .*;\n/gm,'').replace('export function createDecoView','function createDecoView')+'\nreturn createDecoView;');
-test('deco UI lock, pending, committed refresh and rejection',async()=>{
+test('collection UI has no placement and retains purchase guard',async()=>{
 
 const check = (condition, label) => { if (!condition) throw new Error(label); };
 class Element {
@@ -41,15 +41,8 @@ const original=buy();original.click();original.click();
 check(calls.length===1&&calls[0].expectedCount===1&&buy().disabled,'pending purchase / double click');
 state.coins=200;shopItem.n=2;owned.n=2;resolveCommand({ok:true});await flush();
 check(buy().disabled&&buy().textContent==='코인 부족'&&get('decoJoyDetail').textContent.includes('200코인'),'committed purchase refresh');
-get('decoInventory').children[0].click();const slot=get('decoSlots').children[0];slot.click();slot.click();
-check(calls.length===2&&calls[1].type==='place-decor'&&calls[1].id==='bench','pending place');
-info.place.plaza.push('bench');state.town.place.plaza.push('bench');owned.placed=1;resolveCommand({ok:true});await flush();
-const occupied=get('decoSlots').children[0];check(occupied.textContent.includes('빼기'),'committed placement refresh');
-occupied.click();occupied.click();
-check(calls.length===3&&calls[2].expectedId==='bench'&&calls[2].index===0,'pending remove');
-resolveCommand({ok:false,why:'상태 변경'});await flush();
-check(!get('decoSlots').children[0].disabled&&messages.includes('상태 변경'),'rejected action refresh and feedback');
-get('decoSlots').children[0].click();info.place.plaza=[];state.town.place.plaza=[];owned.placed=0;resolveCommand({ok:true});await flush();
-check(get('decoSlots').children[0].textContent==='빈 칸','committed removal refresh');
-
+check(!get('decoInventory').children[0].listeners.click,'collection is display only');
+check(!/place-decor|unplace-decor|decoSlots|decoTargets/.test(source),'no placement UI or commands');
+state.coins=1000;view.open();buy().click();resolveCommand({ok:false,why:'상태 변경'});await flush();
+check(!buy().disabled&&messages.includes('상태 변경'),'rejected purchase refresh and feedback');
 });
