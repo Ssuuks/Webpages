@@ -12,7 +12,25 @@ export const productNarrativeDefinitions=()=>([
       "trigger": "first",
       "priority": 0,
       "condition": {
-        "kind": "always"
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level"
+            },
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-cycle"
+            },
+            "op": "eq",
+            "value": 1
+          }
+        ]
       },
       "frames": [
         {

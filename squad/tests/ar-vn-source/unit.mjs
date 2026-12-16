@@ -23,6 +23,10 @@ test('runtime definitions match approved sources + staged visuals',()=>{
   assert.ok(!defs.some(d=>d.id==='narrative-scene:'+id),id);
  const first=manifest.entries[0],rows=parseSource(sourceBlock(read(first.source.path),first),first,manifest.voices);
  assert.deepEqual(defs[0].data.frames.map(({who,text})=>({who,text})),rows);
+ assert.deepEqual(defs[0].data.condition,{kind:'all',children:[
+  {kind:'compare',metric:{kind:'max-cleared-level'},op:'eq',value:0},
+  {kind:'compare',metric:{kind:'trigger-cycle'},op:'eq',value:1},
+ ]});
 });
 test('source edits and duplicate or misaligned stage IDs fail closed',()=>{
  const readChanged=p=>read(p).replace('저도 식당을 좀 넓히고 싶어요.','수정된 대사.');

@@ -134,7 +134,7 @@ function runtimeFor(entry,world,local,trigger,priority,owner=null,kind='story',e
  if(trigger==='card')runtime.card={world,local};
  else if(trigger==='after')runtime.condition={kind:'all',children:[{kind:'compare',metric:{kind:'trigger-cycle'},op:'eq',value:1},{kind:'compare',metric:{kind:'max-cleared-level'},op:'eq',value:level}]};
  else if(trigger==='ending')runtime.condition={kind:'all',children:[{kind:'compare',metric:{kind:'trigger-cycle'},op:'eq',value:1}]};
- else if(trigger==='first')runtime.condition={kind:'always'};
+ else if(trigger==='first')runtime.condition={kind:'all',children:[{kind:'compare',metric:{kind:'max-cleared-level'},op:'eq',value:0},{kind:'compare',metric:{kind:'trigger-cycle'},op:'eq',value:1}]};
  else runtime.condition={kind:'all',children:[{kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:entry.event},...(owner?[{kind:'fact',fact:{kind:'member-owned',id:'mate:'+owner}}]:[]),...extra]};
  return runtime;
 }

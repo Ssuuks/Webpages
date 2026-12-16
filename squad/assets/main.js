@@ -989,7 +989,7 @@ function nextJoinNotice(deferOptional = false) {
   // Restore active VN and the actual first village/safe-defense transition.
   const resumeOrRequired = !!app.game().app.sceneSession || settleDue(data)
     || (!data.story?.seen?.includes('br_p02_chief') && chiefSceneDue(data,{safeVillage:true}));
-  if (story.playFirst(again) || ((!deferOptional || resumeOrRequired) && story.playAfter(again, true))) return;
+  if ((firstSortie(data) && story.playFirst(again)) || ((!deferOptional || resumeOrRequired) && story.playAfter(again, true))) return;
   const id = deferOptional ? null : newlyEarned()[0];
   if (!id) { if (!pendingEnding() && !showStoryNote() && !showBalanceNote() && !showEndgameNote() && !showTownNews()) maybeNudge(); return; }
   openJoin(id);
