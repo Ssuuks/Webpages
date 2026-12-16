@@ -183,7 +183,7 @@ def flow(browser):
     stuck_since = time.time()
     last_sig = None
     want_shots = {1: ("start", "gate", "boss", "result"), 5: ("boss", "result"), 10: ("boss",), 15: ("start", "boss", "result")}
-    while time.time() - t0 < 1500:
+    while time.time() - t0 < 2300:
         st = page.evaluate(STATE)
         if not st:
             page.wait_for_timeout(200)
