@@ -33,3 +33,17 @@ test('BG3-06 ordinary Urak and Lost Giant have distinct, existing atlas contract
     assert.equal(new Set(data.frames.map(rows=>rows.join(''))).size,source.frames.length);
   }
 });
+
+test('BG3-06 P03 demolition candidate is the first city encounter and keeps the four-frame city brute atlas', async () => {
+  const {c1BossDef}=await import('../../assets/c1.js');
+  const {default:art}=await import('../../testlab/bg3-candidates/p03-demolition.mjs');
+  assert.equal(c1BossDef(36),'bboss:mid-demolition');
+  assert.equal(c1BossDef(40),'bboss:city');
+  assert.equal(c1BossDef(55),'bboss:city-king');
+  const src=matrixHDSource(art),key='bg3_mid_demolition';
+  assert.equal(hdSheetSource(key,src,SHEETS.brute_city),src);
+  assert.deepEqual([src.s,src.frames.length,...src.frames[0].slice(2)],[3,4,90,99,45,96]);
+  assert.equal(new Set(art.frames.map(frame=>frame.join(''))).size,4);
+  assert.ok(art.frames.every(f=>f.slice(96).every(row=>/^\.+$/.test(row))&&/[^.]/.test(f[95])));
+  assert.equal(createBG3PilotSource().get(key),null);
+});

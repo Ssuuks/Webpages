@@ -72,6 +72,7 @@ try{
     'bboss:desert-king':{sheet:'bg3_desert_king',base:'boss',load:()=>import('./bg3-candidates/p01-desert-king.mjs')},
     'bboss:desert':{sheet:'bg3_desert_normal',base:'boss',load:()=>import('./bg3-candidates/p01-urak-normal.mjs')},
     'bboss:mid-lost-giant':{sheet:'bg3_mid_lost_giant',base:'brute',load:()=>import('./bg3-candidates/p01-lost-giant.mjs')},
+    'bboss:mid-demolition':{sheet:'bg3_mid_demolition',base:'brute_city',load:()=>import('./bg3-candidates/p03-demolition.mjs')},
     'bboss:mid-yeti':{sheet:'bg3_mid_yeti',base:'brute_snow',load:()=>import('./bg3-candidates/p02-yeti.mjs')},
     'bboss:snow-king':{sheet:'bg3_snow_king',base:'boss_snow',load:()=>import('./bg3-candidates/p02-bingsu-king.mjs')},
   };
