@@ -629,52 +629,68 @@ export function formPositions(arr, g, out = []) {
   out.length = n;
   return out;
 }
-/* Runner crowd presentation: growth first fills visible slots; once full,
-   upgrade some slots without vacating the rest. The original weighted composition
-   remains the source for bullet appearance. Neither plan changes battleRadius or n.
-   Counts depend on n and R, not camera/quality. 43 is the standard-R hard cap. */
+/* Runner crowd presentation: keep the visual slot count independent of camera/quality.
+   The legacy weighted composition remains authoritative for bullet appearance.
+   Crowd slots are silhouettes, NOT additive troop values: ordinary escorts can
+   coexist with a main-sized rank even when the visual sum exceeds n. HUD remains exact.
+   Rows are ordered far (screen top) to near (screen bottom); the near row is the
+   readable front, the penultimate row is a rank showcase, the rear packs densely. */
 export function crowdArrange(n, g) {
   n = Math.max(0, Math.floor(n));
   const cap = Math.min(43, Math.max(12, 12 + Math.floor(g.R * 13)));
-  const count = Math.min(n, cap, 12 + Math.ceil(Math.max(0, n - 12) * 0.45));
+  const count = Math.min(n, cap, 12 + Math.ceil(Math.max(0, n - 12) * .45));
+  // Restore main-like growth cues BEFORE the crowd fills. Slot count stays unchanged.
   const c = [count, 0, 0, 0];
-  if (count === cap) {
-    let extra = n - count;
-    for (const [t, cost, fraction] of [[3,999,.07],[2,99,.17],[1,9,.32]]) {
-      c[t] = Math.min(Math.floor(count * fraction), Math.floor(extra / cost));
-      c[0] -= c[t]; extra -= c[t] * cost;
-    }
+  for (const [t, cost, fraction] of [[3,1000,.07],[2,100,.17],[1,10,.32]]) {
+    c[t] = Math.min(Math.floor(count * fraction), Math.floor(n / cost));
+    c[0] -= c[t];
   }
-  const m = Math.min(count, Math.max(3, Math.min(6, Math.round(Math.sqrt(count * .55)))));
-  const ts = seqOf(c), rows = [], sizes = [];
-  for (let r=0,i=0;r<m;r++) {
-    const size = Math.floor(count / m) + (r < count % m ? 1 : 0);
-    sizes.push(size); rows.push(rowOrder(ts.slice(i,i+size),r)); i += size;
+  const ranks=seqOf([0,c[1],c[2],c[3]]);
+  const foot=Array(c[0]).fill(0), front=[], showcase=[];
+  // Use a fixed reference width (320px phone logical projection) for row roles.
+  // Count, tier, and row topology do not fluctuate as the boss lens moves.
+  const frontCount=Math.min(count,Math.max(2,Math.min(5,Math.floor((2*g.R*14.4+2)/14))));
+  const featured=ranks.length?ranks.shift():null;
+  const footCount=Math.min(foot.length,frontCount-(featured===null?0:1));
+  for(let i=0;i<footCount;i++)front.push(foot.pop());
+  if(featured!==null) front.splice(front.length>1?1:front.length,0,featured);
+  const showcaseCount=Math.min(ranks.length,Math.max(2,frontCount-1));
+  for(let i=0;i<showcaseCount;i++)showcase.push(ranks.shift());
+  // Protect the front two rows from crowding. All additional troops go into rear rows.
+  const rear=[...ranks,...foot], rearRows=Math.max(1,Math.min(5,Math.ceil(rear.length/9)));
+  const rows=[];
+  for(let r=0,i=0;r<rearRows;r++){
+    const k=Math.floor(rear.length/rearRows)+(r<rear.length%rearRows?1:0);
+    if(k){rows.push(rowOrder(rear.slice(i,i+k),r));i+=k;}
   }
-  // User-approved: preserve original sprite size even when the crowd is full.
-  // Density comes from overlapping bodies, never shrinking individual soldiers.
-  const scale = 1;
-  const ck = c.join(',');
-  return { crowd:true, comp:ck, count, cap, scale, rows, sizes, key:'crowd:'+ck+'|'+sizes.join('.'), cost:0 };
+  if(showcase.length)rows.push(rowOrder(showcase,rows.length));
+  if(front.length)rows.push(front);
+  const sizes=rows.map(row=>row.length),ck=c.join(',');
+  return {crowd:true,comp:ck,count,cap,scale:1,rows,sizes,frontCount:front.length,
+    showcaseCount:showcase.length,key:'crowd:'+ck+'|'+rows.map(row=>row.join('.')).join('/'),cost:0};
 }
 function crowdPositions(arr,g,out) {
-  const m=arr.rows.length;
+  const m=arr.rows.length, hasShow=arr.showcaseCount>0;
+  const rearCount=m-1-(hasShow?1:0);
   let n=0;
+  // Reserve the near depth for readable rows rather than dividing it equally.
+  // Ground anchors stay inside the legacy collision footprint.
   for(let r=0;r<m;r++){
-    const row=arr.rows[r], k=row.length;
-    const y=m>1 ? g.S*r/(m-1)-g.D*g.vf : 0;
-    const z=m<=1?0:r===0?g.D:r===m-1?-g.D:y<=0?-y/g.vf:-y/g.vb;
+    const row=arr.rows[r], k=row.length, isFront=r===m-1, isShow=hasShow&&r===m-2;
+    const u=isFront?1:isShow?.53:rearCount<=1?0:(r/(rearCount-1))*(hasShow?.30:.50);
+    const y=g.S*u-g.D*g.vf;
+    const z=m<=1?0:r===0?g.D:isFront?-g.D:y<=0?-y/g.vf:-y/g.vb;
     const pr=g.D>0?1/(1/g.ppm+(z/-g.D)*(1/g.pb-1/g.ppm)):g.ppm;
-    // Evenly spaced anchors, rather than subtracting sprite widths until gaps
-    // can become negative. Outer sprites meet the envelope where they fit;
-    // alternating interior offsets uncover heads between successive rows.
     const left=-Math.max(0,g.R-TIER[row[0]].halfL/pr);
     const right=Math.max(0,g.R-TIER[row[k-1]].halfR/pr);
     const step=k>1?(right-left)/(k-1):0;
     for(let j=0;j<k;j++){
       const p=out[n]||(out[n]={t:0,x:0,z:0,r:0,j:0,scale:1});
-      const stagger=k>2?(r%2?1:-1)*step*.30*Math.sin(Math.PI*j/(k-1)):0;
-      p.t=row[j];p.x=k>1?left+step*j+stagger:0;p.z=z;p.r=r;p.j=j;p.scale=1;
+      // Dense rows stagger; front row remains evenly spaced. A lone showcased rank
+      // uses a side lane rather than hiding directly behind the featured center rank.
+      const stagger=!isFront&&k>2?(r%2?1:-1)*step*.30*Math.sin(Math.PI*j/(k-1)):0;
+      const solo=isShow?Math.max(0,g.R-TIER[row[j]].halfR/pr)*.85:0;
+      p.t=row[j];p.x=k>1?left+step*j+stagger:solo;p.z=z;p.r=r;p.j=j;p.scale=1;
       n++;
     }
   }

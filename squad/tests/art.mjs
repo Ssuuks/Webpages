@@ -1389,7 +1389,7 @@ test('BT-S06-A: lower framing preserves pre-change lens and formation scale', ()
 });
 
 
-test('BT-S06-A crowd: fill first, then promote without losing visible soldiers', async () => {
+test('BT-S06-A crowd: grow slots and preserve them through early rank cues and saturation', async () => {
   const {crowdArrange,formPositions}=await import('../assets/render.js');
   for(const R of [1.4,2.4]) {
     const g=formGeom(R,17.55,8,9,18.5);
@@ -1397,8 +1397,8 @@ test('BT-S06-A crowd: fill first, then promote without losing visible soldiers',
     for(let n=13;n<=9999;n++){
       const a=crowdArrange(n,g),c=a.comp.split(',').map(Number);
       assert.ok(a.count>=last && a.count<=n && a.count<=43);
-      assert.equal(compCount(c),a.count);assert.ok(compSum(c)<=n);
-      if(a.count<a.cap)assert.deepEqual(c,[a.count,0,0,0]);else{if(!full)full=a.count;assert.equal(a.count,full);}
+      assert.equal(compCount(c),a.count); // display slots are silhouettes, not troop accounting
+      if(a.count===a.cap){if(!full)full=a.count;assert.equal(a.count,full);}
       assert.ok(c[0]>=Math.ceil(a.count*.44));
       last=a.count;
       if([13,50,100,205,500,2000,9999].includes(n)){
@@ -1428,6 +1428,27 @@ test('BT-S06-A crowd: full-size sprites, ordered staggered anchors even at high 
         assert.ok(Math.abs(u.x)<=R+1e-8 && Math.abs(u.z)<=g.D+1e-8);
         if(i>0&&u.r===p[i-1].r) assert.ok(u.x>=p[i-1].x-1e-8);
       }
+    }
+  }
+});
+
+
+test('BT-S06-A crowd: main rank cues and readable near row; dense rear preserves headcount', async () => {
+  const {crowdArrange,formPositions}=await import('../assets/render.js');
+  for(const R of [1.1,1.4,2.4])for(const ppm of [12,14.4,17.55,20]){
+    const g=formGeom(R,ppm,ppm*.45,ppm*.50,ppm*1.08);
+    for(const n of [13,25,50,100,205,500,2000,9999]){
+      const a=crowdArrange(n,g),c=a.comp.split(',').map(Number),p=formPositions(a,g,[]);
+      const expected=Math.min(n,Math.min(43,Math.max(12,12+Math.floor(R*13))),12+Math.ceil((n-12)*.45));
+      assert.equal(p.length,expected);assert.equal(a.scale,1);
+      const front=p.filter(u=>u.r===a.rows.length-1),rear=p.filter(u=>u.r<a.rows.length-1);
+      assert.ok(front.some(u=>u.t===0),'front infantry');
+      const rank=Math.max(...p.map(u=>u.t));assert.ok(front.some(u=>u.t===rank),'highest rank exposed in front row');
+      assert.ok(front.length<=5 && front.length<rear.length);
+      assert.ok(front.every(u=>u.z===-g.D && u.scale===1));
+      if(a.showcaseCount)assert.ok(p.filter(u=>u.r===a.rows.length-2).every(u=>u.t>0));
+      if(n===50)assert.ok(c[1]>=5,'main-like squad leader silhouette at 50');
+      if(n===205)assert.ok(c[2]>=2,'heavy silhouette at 205');
     }
   }
 });
