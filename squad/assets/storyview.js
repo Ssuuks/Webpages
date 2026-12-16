@@ -1,11 +1,11 @@
 /* 이야기 화면(STORY.md 3.4 · 6.4 — PLAN.md 단계 2): 대화 상자 · 장 끝 보상 띠 · 본부의 '지난 이야기' · '주민 명부'.
-   셈은 chronicle.js(DOM 없음), 글은 story.js. 여기는 DOM만 — main.js는 createStoryView에 그리기 도구(얼굴 · 효과음 · 화면 전환)를 넘기고 아래 몇 군데에서 부른다:
+   셈은 chronicle.js(DOM 없음), 장면 원고는 narrative-product.js. 여기는 DOM만 — main.js는 createStoryView에 그리기 도구(얼굴 · 효과음 · 화면 전환)를 넘기고 아래 몇 군데에서 부른다:
    첫 실행(playFirst) · 레벨 카드 앞(playCard) · 결과 화면 뒤(playAfter) · 엔딩 앞(playEnding) · 레벨 카드 한 줄(cardLine) · 본부 버튼(openPast · openRoll).
    판 안(캔버스)에는 글이 없다 — 대화는 판 밖의 DOM 상자에서만 뜬다. */
 import {poseVisual, resolvePoseArt, VN_STILLS} from './vn-pose.js';
 import { WHO } from './story.js';
 import { MATES, BIOMES } from './roster.js';
-import { dueScenes, linesOf, sceneById, tapeNoisy, graveChOf, gravesOf, gravesListed, gravesTotal, lastLine, bandOf, cardLine, pastList, rollList, STORY_CYCLES, isSeen } from './chronicle.js';
+import { gravesListed, gravesTotal, lastLine, bandOf, cardLine, rollList, STORY_CYCLES } from './chronicle.js';
 import { maxCycle } from './store.js';
 import { SCENE_ART, SCENE_CUTS, sceneBackground } from './settlementart.js';
 import { worldOf } from './c1.js';
@@ -204,13 +204,8 @@ export function createStoryView(ctx) {
     const d = D();
     const a = !replay && sessionId ? ctx.scene.active() : null;
     const frozenFrames = a?.sessionId === sessionId && Array.isArray(a?.frames) ? a.frames : null;
-    let lines = frozenFrames ?? (sc.kind === 'band' ? [] : linesOf(sc, d));
-    const ch = graveChOf(sc);
-    if (!frozenFrames && ch && sc.kind !== 'band') {
-      const names = gravesOf(sc.when.cycle, ch);
-      if (names.length) lines = lines.concat([{ who: 'sys', text: `명부에 적혔어요 — ${names.map((g) => g.name || g.note).join(' · ')}`, grave: true }]);
-    }
-    cur = { sc, lines, i: Math.min(at, Math.max(0, lines.length - 1)), replay, sessionId, choice:sc.choice??null, read: false, noise: sc.kind === 'tape' && tapeNoisy(d, sc.tape) };
+    let lines = frozenFrames ?? (sc.catalogVisual || sc.excerpt ? sc.lines : []);
+    cur = { sc, lines, i: Math.min(at, Math.max(0, lines.length - 1)), replay, sessionId, choice:sc.choice??null, read: false, noise: false };
     if (!replay && sc.id === 'prologue' && sc.recall) firstRecall = true;
     const art = $('storyIllustration');
     const scene = Object.hasOwn(SCENE_ART, sc.id) ? SCENE_ART[sc.id] : '';
@@ -321,7 +316,7 @@ export function createStoryView(ctx) {
         const st = await ctx.scene.start(id);
         if(generation!==viewGeneration)return;
         if (!st.ok) { showRetry(() => nextScene()); return; }
-        const sc = ctx.scene.definition?.(id) ?? sceneById(id);
+        const sc = ctx.scene.definition?.(id);
         if (!sc) { missing = { id, sessionId: st.sessionId }; continue; }
         startScene(sc, false, st.sessionId);
         return;
@@ -383,9 +378,9 @@ export function createStoryView(ctx) {
     nextScene(false);
   }
 
-  /* scenes: SCENES의 항목 목록. done: 다 끝난 뒤. opt.replay: 지난 이야기에서 다시 보기(본 것으로 다시 적지 않는다). 보여 줄 것이 없으면 false */
+  /* scenes: narrative-product catalog의 장면 목록. done: 다 끝난 뒤. opt.replay: 지난 이야기에서 다시 보기(본 것으로 다시 적지 않는다). 보여 줄 것이 없으면 false */
   function play(scenes, done, opt = {}) {
-    if (!scenes.length) return false;
+    if (!scenes.length || scenes.some(sc=>!sc.catalogVisual&&!sc.excerpt)) return false;
     if (isOpen()) return false;
     queue = scenes.map((sc) => ({ sc }));
     queue.replay = !!opt.replay;
@@ -419,7 +414,7 @@ export function createStoryView(ctx) {
     finally{if(generation===viewGeneration)pumping=false;}
     if(cur!==view||generation!==viewGeneration||!result?.ok)return {ok:false};
     view.choice.done=result;
-    view.lines=[{who:view.lines[0].who,text:result.text}];
+    view.lines=[{who:result.who||view.lines[0].who,text:result.text,visual:view.lines[0].visual}];
     view.i=0;
     renderLine();
     return {ok:true};
@@ -430,7 +425,7 @@ export function createStoryView(ctx) {
     if (isOpen()) return false;
     // 새로고침 · 재접속으로 확정된 진행 중 장면이 남아 있으면 그 장면부터 다시 연다(N01은 진행 중 장면이 있으면 다음 장면을 주지 않는다)
     if (resume(done)) return true;
-    const fresh = dueScenes(D(), where).length > 0 || ctx.scene.upcoming?.(where) === true;
+    const fresh = ctx.scene.upcoming?.(where) === true;
     if (!fresh && !ctx.scene.next()) return false;
     queue = []; queue.replay = false;
     after = done || null;
@@ -441,7 +436,7 @@ export function createStoryView(ctx) {
   function resume(done) {
     const a = ctx.scene.active();
     if (!a || a.replay || isOpen()) return false;
-    const sc = ctx.scene.definition?.(a.occurrenceId) ?? sceneById(a.occurrenceId);
+    const sc = ctx.scene.definition?.(a.occurrenceId);
     if (!sc) return false;
     queue = []; queue.replay = false;
     after = done || null;
@@ -461,29 +456,15 @@ export function createStoryView(ctx) {
     const d = D();
     const box = $('pastList');
     box.textContent = '';
-    const list = pastList(d).filter(({sc})=>!ctx.scene.definition?.(sc.id)?.catalogVisual);
-    let last = '';
-    let hidden = 0;
-    for (const { sc, open } of list) {
-      if (!open) { hidden++; continue; }
-      if (sc.grp !== last) { last = sc.grp; const h = document.createElement('h3'); h.textContent = sc.grp; box.appendChild(h); }
-      const b = document.createElement('button');
-      b.className = 'btn past-row';
-      b.type = 'button'; b.dataset.unread = String(!isSeen(d, sc.id));
-      const noisy = sc.kind === 'tape' && tapeNoisy(d, sc.tape);
-      b.textContent = `${sc.title}${noisy ? ' — 잡음뿐이에요' : ''}${isSeen(d, sc.id) ? '' : ' · 새 이야기'}`;
-      b.addEventListener('click', () => { ctx.sfx.click(); play([sc], () => {}, { replay: true }); });
-      box.appendChild(b);
-    }
     const catalogPast=ctx.scene.catalogPast?.() ?? [];
     for(const entry of catalogPast){
       const sc=ctx.scene.definition?.(entry.id);
       if(!sc?.lines?.length)continue;
-      const b=document.createElement('button'); b.type='button'; b.className='btn past-row'; b.textContent=sc.title;
+      const b=document.createElement('button'); b.type='button'; b.className='btn past-row'; b.dataset.unread=String(!entry.seen); b.textContent=sc.title+(entry.seen?'':' · 새 이야기');
       b.addEventListener('click',()=>play([sc],()=>{},{replay:true})); box.appendChild(b);
     }
-    $('pastMeta').textContent = hidden ? `아직 모르는 이야기가 ${hidden}개 남았어요` : '지금까지의 이야기를 모두 봤어요';
-    if (!catalogPast.length && !list.some((x) => x.open)) box.textContent = '아직 들려줄 이야기가 없어요.';
+    $('pastMeta').textContent = catalogPast.length ? '지금까지의 이야기' : '아직 들려줄 이야기가 없어요.';
+    if (!catalogPast.length) box.textContent = '아직 들려줄 이야기가 없어요.';
   }
   function openPast() { ctx.sfx.click(); renderPast(); ctx.open('past', 'scrPast'); }
 
@@ -557,6 +538,6 @@ export function createStoryView(ctx) {
     playAfter: (done, safeVillage = false) => playWhere({ kind: 'after', ...(safeVillage ? { safeVillage: true } : {}) }, done),
     playEnding: (cycle, done) => playWhere({ kind: 'ending', cycle }, done),
     cardLine,
-    hasDue: (where) => dueScenes(D(), where).length > 0,
+    hasDue: (where) => ctx.scene.upcoming?.(where) === true,
   };
 }

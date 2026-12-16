@@ -1,6 +1,6 @@
 """UX-R review: actual product boot and touch navigation in isolated Chromium contexts.
 
-Fixture: one previous campaign victory via the existing A01 owners. No product
+Fixtures: one previous victory and first settlement via existing A01 owners. No product
 test hooks, fake DOM, or persistent user saves. Screenshots go to UX_REVIEW_DIR.
 """
 import os
@@ -11,25 +11,30 @@ base = os.getenv("UX_PRODUCT_URL", "http://127.0.0.1:8024/squad/")
 out = Path(os.getenv("UX_REVIEW_DIR", "ux-r-review"))
 out.mkdir(parents=True, exist_ok=True)
 
-prime = """async () => {
+prime = """async (last=1) => {
   const {bootProductApp}=await import('/squad/assets/app/product.js');
   const {sceneNow}=await import('/squad/assets/app/commands.js');
   const {pendingAcquisitions}=await import('/squad/assets/br.js');
   const {campaignFacts,campaignCtx,battleActive}=await import('/squad/tests/ar-a01/fixtures.mjs');
   const app=await bootProductApp({locks:null,Channel:null});
   const ok=r=>{if(!r.ok)throw Error(JSON.stringify(r));};
-  const runId='ux-review-l1';
-  ok(await app.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',
-    active:battleActive(runId),day:{expectedDay:app.game().village.town.day}}));
-  ok(await app.settle({runId,source:'campaign',payload:{type:'campaign',facts:campaignFacts(runId,{L:1}),ctx:campaignCtx}}));
+  for(let L=1;L<=last;L++){
+    const runId='ux-review-l'+L;
+    ok(await app.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',
+      active:battleActive(runId),day:{expectedDay:app.game().village.town.day}}));
+    ok(await app.settle({runId,source:'campaign',payload:{type:'campaign',facts:campaignFacts(runId,{L}),ctx:campaignCtx}}));
+  }
   ok(await app.dispatch({type:'scene.enqueue',where:{kind:'after'}}));
-  for(let i=0;i<20;i++){
+  for(let i=0;i<200;i++){
     const id=sceneNow(app.catalog,app.game()).nextId;
     if(!id)break;
     const sessionId='ux-review-prime-'+i;
     ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
     ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}));
+    const route=app.game().app.sceneRoute;
+    if(route)ok(await app.dispatch({type:'scene.route.ack',id:route.id}));
   }
+  if(last>=15&&!app.game().scene.history.dawn1_1?.skipped)throw Error('settlement missing');
   const continuation=app.game().app.sceneRoute;
   if(continuation)ok(await app.dispatch({type:'scene.route.ack',id:continuation.id}));
   for(const {token} of pendingAcquisitions(app.view()))
@@ -49,7 +54,7 @@ with sync_playwright() as pw:
         errors=[]
         page.on("pageerror",lambda exc:errors.append(str(exc)))
         page.goto(base+"dev/ux-r/test-prime")
-        page.evaluate(prime)
+        page.evaluate(prime,1)
         page.goto(base,wait_until="domcontentloaded")
         page.wait_for_function("window.__squad?.mode === 'title'")
         expect(page.locator("#scrTown[data-presettle]")).to_be_visible()
@@ -117,4 +122,50 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(f"{width}x{height}: actual title/menu/settings/back, existing owner fixture, no page errors")
         context.close()
+    # Functional village smoke: existing owners settle the first 15 stages and
+    # finish the authored scene; the real product renders the unlocked menus.
+    context = browser.new_context(viewport={"width":360,"height":640},
+                                  device_scale_factor=2,is_mobile=True,has_touch=True,
+                                  service_workers="block",reduced_motion="reduce")
+    page = context.new_page()
+    page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+    page.route(base+"dev/ux-r/test-prime",lambda r:r.fulfill(body="<html></html>",content_type="text/html"))
+    errors=[]
+    page.on("pageerror",lambda exc:errors.append(str(exc)))
+    page.goto(base+"dev/ux-r/test-prime")
+    page.evaluate(prime,15)
+    page.goto(base,wait_until="domcontentloaded")
+    page.wait_for_function("window.__squad?.mode === 'title'")
+    expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
+    expect(page.locator("#townWorld")).to_be_visible()
+    assert page.evaluate("window.__squad.data.maxL")==16
+    assert page.locator("#townFacilityList button").evaluate_all("els=>els.map(el=>el.dataset.group)")==["operations","training","social","administration"]
+    expect(page.locator("#townOverview")).to_have_count(0)
+    tap('[data-group="training"]', "village")
+    expect(page.locator("#scrHero")).to_be_visible()
+    tap('#scrHero [data-village-tab="upg"]')
+    expect(page.locator("#scrUpg")).to_be_visible()
+    tap('#scrUpg [data-village-tab="ammo"]')
+    expect(page.locator("#upgAmmoBox")).to_be_visible()
+    expect(page.locator("#upgList")).to_be_hidden()
+    tap("#upgBack")
+    expect(page.locator("#townFacilityList")).to_be_visible()
+    tap('[data-group="social"]')
+    expect(page.locator("#scrSocial")).to_be_visible()
+    tap('#scrSocial [data-village-tab="daily"]')
+    expect(page.locator('#scrSocial [data-village-tab="daily"]')).to_have_attribute("aria-current","page")
+    tap('#scrSocial [data-back="title"]')
+    tap('[data-group="administration"]')
+    expect(page.locator("#scrDeco")).to_be_visible()
+    expect(page.locator('#scrDeco [data-village-tab="guard"]')).to_have_count(0)
+    expect(page.locator('#scrDeco [data-village-tab="pet"]')).to_have_count(0)
+    expect(page.locator("#decoSlots")).to_have_count(0)
+    tap('#scrDeco [data-back="title"]')
+    tap('[data-group="operations"]')
+    expect(page.locator("#scrLevels")).to_be_visible()
+    tap('#scrLevels [data-village-tab="past"]')
+    expect(page.locator("#scrPast")).to_be_visible()
+    assert not errors, errors
+    print("360x640: real settled village, menu unlock and training/collection navigation")
+    context.close()
     browser.close()

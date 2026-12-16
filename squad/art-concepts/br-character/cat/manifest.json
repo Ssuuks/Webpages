@@ -193,5 +193,119 @@
     "productApplied": false,
     "review": "V14 유지; V03 기본초상 채택. V02 노트/손 결합 오류 수정. V15 전신 비교 미채택.",
     "technical": "PNG/WebP RGB 디코딩, 크기, SHA-256 및 Git blob 일치; 제품 표시 미검증, REQUESTED 유지."
+  },
+  "motionPilot": {
+    "date": "2026-12-15",
+    "character": "cat",
+    "status": "REFERENCE_ONLY",
+    "productApplied": false,
+    "generator": "Google Gemini",
+    "publicGuard": "원본 등록만. C1-P03의 기존 쪽지 공개·합류 및 인연 조건은 변경하지 않음. 제품 공개 앵커 및 인연 성급 미지정.",
+    "source": {
+      "file": "cat-fullbody-v14-transparent.png",
+      "path": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+      "ref": "d069a597e59a91938b5212649d06af3fe4347380",
+      "sha256": "3756277986852f92f61ca6cfc0c6a3ed17c3f903735eb40d04a2851de1da82cb",
+      "gitBlobSha": "9e4ee3743ad664f280b532505678af64c5f98f53"
+    },
+    "review": {
+      "provenance": "Gemini 다운로드 원본. 재인코딩, 크롭, 제품 파생 없음.",
+      "approval": "2026-12-15 14:41 KST 사용자가 v05를 지정해 PR 등록 승인. 다른 후보는 제외. 2026-12-16 KST 사용자가 전신 v01을 별도 채택; 보고서 v05 유지.",
+      "production": "NOT_TESTED"
+    },
+    "images": [
+      {
+        "assetId": "br_a1_cat_report_v05",
+        "path": "squad/art-concepts/br-character/cat/jjokji-report-v05.gif",
+        "role": "background-character-report-motion-source",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "userAdopted": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": false,
+        "sha256": "147dea128ba1062d733dee405eeaaa07ebdd9e6cdb9ffc8f0659ddf26d6325e1",
+        "bytes": 3651095,
+        "gitBlobSha": "23f790fbb4a3355b0d3683cfc0a37a649a96586c",
+        "observedMotion": "쪽지가 창가 책상에서 보고서를 쓰다가 한 장을 들어 보인다. 카메라가 가까워지며 시선을 들고 부드럽게 미소 짓는다. 1회 연출 후보; 루프 경계에서 클로즈업이 중간 숏으로 돌아온다.",
+        "framing": {
+          "kind": "mid-shot to close-up",
+          "camera": "종이를 들어 보일 때 짧게 전진",
+          "background": "무너진 도시 본사 창가 책상"
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            273,
+            550,
+            326,
+            622
+          ],
+          "method": "30프레임 우하단 비교로 겹치거나 이동하는 표시 포함. 원본 좌상단 기준 검토 영역이며 픽셀 마스크 아님.",
+          "sourceModified": false
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "NO",
+          "note": "하단 책상/소품과 마크가 겹치는 구간 있음. 파생본 필요 시 별도로 검수."
+        }
+      },
+      {
+        "assetId": "br_a1_cat_front_v01",
+        "path": "squad/art-concepts/br-character/cat/jjokji-front-v01.gif",
+        "role": "fullbody-chroma-key-source",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "userAdopted": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": false,
+        "sha256": "e0a2f807f3092f3b7b5ca0fcee463cfe423d356f6089a4e22eda1a234255fe7c",
+        "bytes": 2001817,
+        "gitBlobSha": "3df64739dad170e1908bd7cd5363e09468b34f4f",
+        "observedMotion": "노란 서류철을 든 쪽지가 손을 움직이고 시선을 조정한다. 청록 단색 배경, 발끝까지 보이는 불투명 정면 전신.",
+        "framing": {
+          "kind": "fullbody",
+          "camera": "고정 카메라",
+          "background": "청록 단색"
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            280,
+            556,
+            318,
+            601
+          ],
+          "method": "우하단 표시 검토 영역, 원본 좌상단 기준, 마스크 아님.",
+          "sourceModified": false
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "NO",
+          "note": "투명 파생·게임 연결 별도."
+        }
+      }
+    ]
   }
 }

@@ -43,13 +43,13 @@ const SKILL_FACE_SOURCE = Object.freeze({
   "puppy": "./art-concepts/br-character/puppy/puppy-vn-serious-v01.webp"
 });
 import { upgState, heroLimitOf, townPop, townStageInfo, townDots, anyDot } from './town.js';
-import { createTownView } from './townview.js';
+import { createTownView, villageMenus, villageGroups } from './townview.js';
 import { createDecoView } from './decoview.js';
 import { canSup, supLv, deckIds, resForRun, campaignParts, runSig, lapPick, sigLine, joinByProgress, leadStar, joined as mateJoined } from './mates.js';
 import { createMatesView } from './matesview.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
-import { firstSortie, recallDue, settleDue, chiefSceneDue, bossBand, patName, arenaLine } from './chronicle.js';
+import { firstSortie, recallDue, chiefSceneDue, bossBand, patName, arenaLine } from './chronicle.js';
 import { raidRecord } from './guard.js';
 import { FACS, facOn, facLv } from './defense.js';
 import { newsLeft, newsText, labOpt, bonusCoins } from './village.js';
@@ -140,6 +140,7 @@ function onAppChange(why) {
     if (mode === 'title') renderTitle();
     else if (mode === 'set') renderSet();
     else if (mode === 'upg') renderUpg();
+    else if (mode === 'social') { if(presettled())goTitle(true);else { if(!villageMenus(data,townFlags()).some(t=>t.id===socialTab))socialTab='bond';renderSocial();renderVillageTabs('scrSocial',true); } }
   }
 }
 const storageText = (code) => code === 'quota' ? '저장 공간이 가득 찼어요. 백업 코드를 만들어 두고 공간을 비운 뒤 다시 시도하세요.'
@@ -167,6 +168,9 @@ async function act(cmd) {
   return r;
 }
 const ownerAct = (owner, command) => act({ type: 'owner', owner, command });
+const narrativeData = id => app.catalog.get('narrative-scene', 'narrative-scene:' + id)?.data ?? null;
+const narrativeEventScenes = event => app.catalog.list('narrative-scene').filter(def =>
+  def.data.trigger === 'event' && def.data.condition?.children?.some(x => x.metric?.kind === 'trigger-event' && x.value === event));
 /* 명령이 돌려준 마을 소식(M05 · N02 VillageNotice) */
 const newsOf = (r) => (r?.events || []).filter((x) => x.event?.type === 'VillageNotice').map((x) => x.event.item);
 const randomSeed = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch { return Math.floor(Math.random() * 0x100000000) >>> 0; } };
@@ -449,9 +453,9 @@ function notice(title, text, buttons) {
 }
 
 /* ---------- 화면 전환 ---------- */
-const SCREENS = ['scrTown', 'scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn'];
+const SCREENS = ['scrTown', 'scrSocial', 'scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn'];
 // 시설과 하위 화면은 진입한 장소를 유지한다. 실제 출격/전투/정산은 마을 배경을 끊는다.
-const TOWN_SUBSCREENS = new Set(['scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrEnding', 'scrPet', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn']);
+const TOWN_SUBSCREENS = new Set(['scrSocial', 'scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrEnding', 'scrPet', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn']);
 let townSceneVisible = false;
 function show(id) {
   // 의뢰 출격 카드에서 게시판으로 돌아올 때도 마을로 복귀한다.
@@ -464,7 +468,8 @@ function show(id) {
   // display:none은 렌더러의 캔버스 크기 계약에 영향을 줄 수 있으므로 visibility만 바꾼다.
   $('cv').style.visibility = townSceneVisible ? 'hidden' : '';
   if (mode !== 'play') { clearTimeout(arenaSpeechT); $('arenaSpeech').hidden = true; }   // 9-U2: 판 화면을 떠나면 경기장 말풍선을 거둔다
-  townView.setActive(id === 'scrTown');   // 시설 뒤의 마을은 현재 카메라 위치에서 정지
+  townView.setActive(id === 'scrTown');
+  renderVillageTabs(id, townSceneVisible);
   $('hud').dataset.battle = s?.mode === 'raid' ? 'raid' : '';
   $('hud').hidden = townSceneVisible || !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
   const touch = mode === 'play';
@@ -546,6 +551,7 @@ async function discardUnusable() {
 function firstVillageUnlocked() {
   return firstSettlementComplete(data.maxL, app.game().scene);
 }
+const settlementPending = () => settledBy(data.maxL) && !firstVillageUnlocked();
 
 function renderTitle() {
   $('tVer').textContent = PATCH.ver;   // 패치 노트 버전(새 코드가 불러와졌는지)
@@ -569,13 +575,15 @@ function renderTitle() {
   $('storeChip').hidden = storageMode() === 'ok';
   $('storeChip').textContent = storageMode() === 'full' ? '저장 공간이 가득 찼어요' : '저장 꺼짐 · 눌러서 확인';
   // 무한모드·무전탑(펫): 엔딩 뒤(또는 시험용 주소 ?endless=1)에 열린다
-  $('endRow').hidden = !endlessMapOpen();
+  $('endRow').hidden = true; // 원정은 작전본부 내부 탭으로만 진입
   raidView.renderBand();   // 밤 행렬 비상(raidview.js — 단계 5)
   townView.render(data, townFlags());   // 마을: 건물 · 주민 수 · 마을 단계 · 새 일 점(town.js · townview.js)
   // BT-C: 모래 고개(P01 L15)를 되찾기 전(1회차)에는 마을이 없다 — 출격 · 메뉴만(마을 그림 · 시설 · 동료 · 수비대는 정착 뒤)
   const presettle = presettled();
   $('scrTown').toggleAttribute('data-presettle', presettle);
   if (presettle) $('townNext').textContent = settledBy(data.maxL) ? '새벽 이야기를 마치면 첫 마을이 열려요' : `모래 고개의 대왕을 물리치면(레벨 ${P01_END}) 마을이 생겨요 · 지금 ${Math.min(P01_END, curProg().cur)}/${P01_END}`;
+  $('btnPlay').querySelector('b').textContent = settlementPending() ? '정착 이야기' : '출격';
+  $('sortieLevel').hidden = settlementPending();
   const eb = endlessBest();
   $('tEndless').textContent = eb.runs ? `최고 기록 · 보스 ${eb.best}` : '죽을 때까지 이어지는 한 판';
   const r = pendingRun();
@@ -613,10 +621,12 @@ function startAttract() {
 }
 
 /* ---------- 마을(town.js · townview.js) — 건물은 지금 화면을 그대로 연다 ---------- */
-const townFlags = () => ({ firstCamp: firstVillageUnlocked() && data.maxL <= levelAt(2, 10), petOpen: endlessOpen(), newHero: newlyEarned().length > 0, guardOpen: !!data.guard, guardDot: raidView.dot(data), fortDot: fortView.dot(data) });
+const townFlags = () => ({ settled: !presettled(), endlessMapOpen: endlessMapOpen(), petOpen: endlessOpen(), newHero: newlyEarned().length > 0,
+  guardOpen: !!data.guard, guardDot: raidView.dot(data), fortDot: fortView.dot(data) });
 let upgOnly = '';   // 강화 화면이 보여 줄 칸: '' 모두 · start 훈련소 · fire 대장간 · coin 보급창 · ammo 무기고
 const UPG_TITLE = { '': '강화', start: '훈련소', fire: '대장간', coin: '보급창', ammo: '무기고' };
 function openCamp() {
+  if (presettled()) { sfx.deny(); toast('첫 마을 정착 뒤에 이용할 수 있어요'); return; }
   sfx.click();
   const info = campInfo(data);
   if (!info.due) {
@@ -625,17 +635,21 @@ function openCamp() {
   }
   const id = info.id, name = MATES[id] ? MATES[id].name : '동료';
   const shown = { id, name, day: data.town.day | 0, index: peekBond(data, id).q | 0 };
+  const manuscript = narrativeData(`br_${id}_camp_0${shown.index + 1}`);
+  if (!manuscript?.camp?.choices?.length || !manuscript.frames?.length) { toast('이 모닥불 장면을 불러오지 못했어요', 1800); return; }
   if(modalOpen())return;
-  if(story.playChoice(`${name} · 모닥불`,{who:id,text:info.q},
-    info.a.map((text,i)=>({id:String(i),text})),
+  if(story.playChoice(`${name} · 모닥불`,manuscript.frames[0],
+    manuscript.camp.choices.map((choice,i)=>({id:String(i),text:choice.choice})),
     async option=>{
-      const result=await answerCampNow(Number(option),shown,{inline:true});
-      return result.ok ? {...result,text:campReplyText(result)} : result;
-    }, result=>{if(result.news?.length)showTownNews();}))armHistory();
+      const index=Number(option),result=await answerCampNow(index,shown,{inline:true});
+      if(!result.ok)return result;
+      const reply=manuscript.camp.choices[index]?.reply||'';
+      return {...result,text:reply+(result.gain>0?`\n인연 +${result.gain}`:'')};
+    }, result=>{if(mode==='social')renderSocial();if(result.news?.length)showTownNews();}))armHistory();
 }
 /* 모닥불 대답은 N02가 확정한다. 질문 번호는 지금 보이는 질문(낡은 대답은 거절) */
 let campBusy = false;
-const campReplyText = result => (result.reply || '') + (result.gain > 0 ? `\n인연 +${result.gain}` : '');
+const campReplyText = result => result.gain > 0 ? `인연 +${result.gain}` : '대답을 나눴어요.';
 async function answerCampNow(i, shown = null, {inline=false} = {}) {
   if (campBusy) return { ok: false, why: 'busy' };
   const info = campInfo(data);
@@ -652,7 +666,7 @@ async function answerCampNow(i, shown = null, {inline=false} = {}) {
   if(!inline) notice(`${name}의 대답`,campReplyText(result),[{label:'좋아요!',primary:true,fn:()=>{if(news.length)showTownNews();}}]);
   return { ok: true, ...result, news };
 }
-const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding, onVisit: talkToVisitor, onCamp: openCamp, onNewsClose: dismissTownNews });
+const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding, onNewsClose: dismissTownNews });
 const fieldView = createFieldView({
   data: () => data, village: (c) => ownerAct('M05', c), sfx, toast,
   open: (name, id) => { mode = name; show(id); armHistory(); },
@@ -677,12 +691,13 @@ async function talkToVisitor(id) {
   if (!r.ok) return { ok: false, why: r.storage ? '' : (r.why || '지금은 이야기할 수 없어요') };
   sfx.click(); renderTitle();
   const news = newsOf(r);
-  if (news.length) showTownNews();
-  return { ok: true, ...(r.value?.outcome || {}), news };
+  const opened=story.playWhere({kind:'event',event:'daily:'+id},()=>{if(mode==='social')renderSocial();if(news.length)showTownNews();});
+  if(!opened&&news.length)showTownNews();
+  return { ok: true, line:'오늘 이야기를 나눴어요.', skipSpeak:opened, ...(r.value?.outcome || {}), news };
 }
 function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; renderLevels(); show('scrLevels'); armHistory(); }
 function openHero() { sfx.click(); mode = 'hero'; heroPickFromCard = false; matesView.setView(data.deck.lead); renderHero(); show('scrHero'); armHistory(); }
-function openUpg(only = '') { sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
+function openUpg(only = '') { if (presettled()) { sfx.deny(); toast('첫 마을 정착 뒤에 강화할 수 있어요'); return; } sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
 function openPet() { sfx.click(); mode = 'pet'; renderPet(); show('scrPet'); armHistory(); }
 /* BT-C: 첫 정착(P01 L15) 전에는 마을이 없다 — 레벨 선택 · 영웅 편성만 연다(꾸미기 · 시설 · 수비대 등은 정착 뒤) */
 function presettled() { return topCycle() <= 1 && !firstVillageUnlocked(); }
@@ -690,8 +705,77 @@ const PRESETTLE_OPENS = ['levels', 'hero'];
 for (const button of document.querySelectorAll('.camp-roster')) {
   button.addEventListener('click', () => openBuilding({ opens: 'hero' }));
 }
+// Reuse existing screens as feature tabs. Only the active social tab is local UI state.
+let socialTab='bond';
+function currentVillageTab(id) {
+  if(id==='scrSocial')return socialTab;
+  if(id==='scrUpg')return upgOnly==='ammo'?'ammo':'upg';
+  return villageMenus(data,townFlags()).find(t=>t.screen===id)?.id;
+}
+function renderVillageTabs(id,inTown) {
+  if(!id||id==='scrTown')return;
+  const screen=$(id),sheet=screen?.querySelector('.sheet');
+  if(!sheet)return;
+  let nav=sheet.querySelector('.village-tabs');
+  if(nav)nav.hidden=true;
+  if(!inTown||presettled()||(id==='scrHero'&&heroPickFromCard))return;
+  if(id==='scrLog'&&$('scrLog').querySelector('[data-back]').dataset.back==='set')return;
+  if(id==='scrGuard'&&$('gdBack').dataset.back!=='title')return;
+  if(id==='scrUpg'&&$('upgBack').dataset.back!=='title')return;
+  const active=currentVillageTab(id),group=villageGroups(data,townFlags()).find(g=>g.tabs.some(t=>t.id===active));
+  if(!group)return;
+  if(!nav){nav=document.createElement('nav');nav.className='village-tabs';sheet.prepend(nav);}
+  nav.hidden=false;nav.setAttribute('aria-label',group.name+' 기능');nav.replaceChildren();
+  const label=document.createElement('b');label.textContent=group.name;nav.append(label);
+  const tabs=document.createElement('div');tabs.className='village-tab-list';
+  for(const tab of group.tabs){
+    const btn=document.createElement('button');btn.type='button';btn.className='btn small';
+    btn.dataset.villageTab=tab.id;btn.textContent=tab.name;
+    btn.setAttribute('aria-current',tab.id===active?'page':'false');
+    btn.addEventListener('click',()=>openBuilding(tab));tabs.append(btn);
+  }
+  nav.append(tabs);
+  const home=document.createElement('button');home.type='button';home.className='btn small';home.textContent='마을 HOME';
+  home.addEventListener('click',()=>goTitle(true));nav.append(home);
+}
+function renderSocial(){
+  const list=$('socialBody');list.replaceChildren();
+  const p=text=>{const e=document.createElement('p');e.textContent=text;return e;};
+  const button=(text,fn,disabled=false)=>{const b=document.createElement('button');b.type='button';b.className='btn small';b.textContent=text;b.disabled=disabled;b.addEventListener('click',fn);return b;};
+  if(socialTab==='bond'){
+    for(const id of Object.keys(MATES).filter(id=>mateJoined(data,id))){
+      const heading=document.createElement('h3');heading.textContent=MATES[id].name;list.append(heading);
+      const bond=matesView.renderBond(data,id);if(bond)list.append(bond);
+    }
+    if(!list.childElementCount)list.append(p('아직 합류한 동료가 없어요.'));
+    const pair=pairLine(data,deckIds(data));
+    if(pair&&narrativeEventScenes('pair:'+pair.ids.slice().sort().join(':')).length)list.append(button('동료 이야기',showPairScene));
+  }else if(socialTab==='daily'){
+    const who=plazaInfo(data).who;
+    if(!who.length)list.append(p('오늘 대화할 동료가 없어요.'));
+    for(const v of who)list.append(button(MATES[v.id].name+(v.tapped?' · 대화 완료':' · 대화'),async()=>{
+      let result;
+      try{result=await talkToVisitor(v.id);}catch{result={ok:false,why:'대화를 처리하지 못했어요.'};}
+      if(!result.ok)toast(result.why||'지금은 이야기할 수 없어요');
+      else if(!result.skipSpeak)toast(result.line||'오늘 이야기를 나눴어요.');
+      if(mode==='social')renderSocial();
+    },v.tapped));
+  }else{
+    const info=campInfo(data);
+    list.append(p(info.due?'동료가 기다리고 있어요.':info.left?'특별 대화까지 출격 '+info.left+'번':'오늘 들을 특별 대화가 없어요.'));
+    if(info.due)list.append(button(MATES[info.id].name+'와 이야기하기',openCamp));
+  }
+}
+function openSocial(tab){socialTab=tab;mode='social';renderSocial();show('scrSocial');armHistory();}
 function openBuilding(b) {
+  if(modalOpen())return;
+  if(b.group){
+    const group=villageGroups(data,townFlags()).find(g=>g.id===b.group);
+    if(!group)return;
+    b=group.tabs[0];
+  }
   if (presettled() && !PRESETTLE_OPENS.includes(b.opens)) { sfx.deny(); toast(`모래 고개의 대왕을 물리치면(레벨 ${P01_END}) 마을이 생겨요`); return; }
+  if (!presettled() && !villageMenus(data, townFlags()).some(entry => entry.opens === b.opens)) { sfx.deny(); toast('아직 열리지 않은 메뉴예요'); return; }
   if (b.opens === 'levels') openLevels();
   else if (b.opens === 'hero') openHero();
   else if (b.opens === 'pet') openPet();
@@ -700,7 +784,12 @@ function openBuilding(b) {
   else if (b.opens === 'quests') fieldView.openBoard();
   else if (b.opens === 'lab') fieldView.openLab();
   else if (b.opens === 'deco') decoView.open();
-  else openUpg(b.only);
+  else if (['bond','daily','campfire'].includes(b.opens)) openSocial(b.opens);
+  else if (b.opens === 'past') story.openPast();
+  else if (b.opens === 'roll') story.openRoll();
+  else if (b.opens === 'dawn') fieldView.openDawn();
+  else if (b.opens === 'log') { $('scrLog').querySelector('[data-back]').dataset.back='title';mode='log';logVer=PATCH.ver;renderLog();show('scrLog');armHistory(); }
+  else if (b.opens === 'upg') openUpg(b.only);
 }
 /* 결과 화면의 '마을로' — 마을에 새 일이 있으면 점만 찍는다 */
 const markTownDot = () => { $('resDot').hidden = !anyDot(townDots(data, townFlags())); };
@@ -760,28 +849,46 @@ const TAG_LINE = {
 };
 
 /* 동료 숙소 · 무전탑(matesview.js — 단계 3): 그리기 도구만 넘긴다 */
+function showPairScene() {
+    if (modalOpen() || !['hero','social'].includes(mode)) return false;
+    const pair = pairLine(data, deckIds(data));
+    if (!pair) return false;
+    const event='pair:'+pair.ids.slice().sort().join(':');
+    const matches=narrativeEventScenes(event);
+    if(!matches.length)return false;
+    let opened=story.playWhere({kind:'event',event});
+    if(!opened){
+      const replay=matches.map(def=>({id:def.id,title:def.data.title,lines:def.data.frames,catalogVisual:true}));
+      opened=story.play(replay,()=>{},{replay:true});
+    }
+    if (opened) { sfx.click(); armHistory(); }
+    return opened;
+
+}
+function bondEpisode(id,lv) {
+    const manuscript=narrativeData(`br_${id}_bond_0${lv}`),bond=bondInfo(data,id);
+    return manuscript&&bond?.lv>=lv?{lines:manuscript.frames}:null;
+
+}
+function showBondScene(id,lv) {
+    if (modalOpen() || !['hero','social'].includes(mode)) return false;
+    const idOf=`br_${id}_bond_0${lv}`,manuscript=narrativeData(idOf),bond=bondInfo(data,id);
+    if (!mateJoined(data,id) || !manuscript?.frames?.length || !bond || bond.lv<lv) return false;
+    const saved=app.game().scene,seen=saved?.seen?.includes(idOf)||Object.hasOwn(saved?.history??{},idOf);
+    const opened=seen?story.play([{id:idOf,title:manuscript.title,lines:manuscript.frames,catalogVisual:true}],()=>{},{replay:true}):story.playWhere({kind:'event',event:`bond:${id}:${lv}`});
+    if (opened) armHistory();
+    return opened;
+
+}
 const matesView = createMatesView({
   data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
   petOpen: () => petOpen(), pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
-  showPair: () => {
-    if (modalOpen() || mode !== 'hero') return false;
-    // Use the original current-deck and both released bond-stage requirements.
-    const pair = pairLine(data, deckIds(data));
-    if (!pair) return false;
-    const opened = story.playExcerpt('동료 이야기', pair.lines.map(([who,text]) => ({who,text})), 'town-hq');
-    if (opened) { sfx.click(); armHistory(); }
-    return opened;
-  },
-  bondEpisode: (id,lv) => BR.bondEpisode(data,id,lv),
-  showBondEpisode: (id,lv) => {
-    if (modalOpen() || mode !== 'hero') return false;
-    const episode = BR.bondEpisode(data,id,lv);
-    if (!episode?.lines?.length) return false;
-    const opened=story.playExcerpt(`${MATES[id].name} · 인연 ${lv}`, episode.lines);
-    if (opened) armHistory();
-    return opened;
-  },
+  pairAvailable: pair => narrativeEventScenes('pair:'+pair.ids.slice().sort().join(':')).length>0,
+  showPair: showPairScene,
+  bondEpisode,
+  showBondEpisode: showBondScene,
+  showBondInHouse: () => presettled(),
 });
 /* 이야기(storyview.js — 단계 2): 대화 상자 · 지난 이야기 · 주민 명부. 장면은 story.js, 셈은 chronicle.js */
 const story = createStoryView({
@@ -969,9 +1076,9 @@ function nextJoinNotice(deferOptional = false) {
   const again = () => { renderTitle(); setTimeout(() => nextJoinNotice(deferOptional), 300); };
   // Reopening the menu doesn't replace the user's decision to take a sortie.
   // Restore active VN and the actual first village/safe-defense transition.
-  const resumeOrRequired = !!app.game().app.sceneSession || settleDue(data)
+  const resumeOrRequired = !!app.game().app.sceneSession || settlementPending()
     || (!data.story?.seen?.includes('br_p02_chief') && chiefSceneDue(data,{safeVillage:true}));
-  if (story.playFirst(again) || ((!deferOptional || resumeOrRequired) && story.playAfter(again, true))) return;
+  if ((firstSortie(data) && story.playFirst(again)) || ((!deferOptional || resumeOrRequired) && story.playAfter(again, true))) return;
   const id = deferOptional ? null : newlyEarned()[0];
   if (!id) { if (!pendingEnding() && !showStoryNote() && !showBalanceNote() && !showEndgameNote() && !showTownNews()) maybeNudge(); return; }
   openJoin(id);
@@ -1057,7 +1164,7 @@ function openJoin(id) {
   return true;
 }
 async function confirmJoin() {
-  const el = $('scrJoin'), token = el.dataset.receipt;
+  const el = $('scrJoin'), token = el.dataset.receipt, joinedId=el.dataset.id;
   if (el.hidden || joinWritePending || joinPresentation?.playing) return;
   joinWritePending = true;
   const buttons = [$('joinConfirm'), $('joinInspect')];
@@ -1083,9 +1190,9 @@ async function confirmJoin() {
   $('joinDetails').replaceChildren();
   const after = joinAfter;
   joinAfter = null;
-  if (after) { after(); return; }
-  renderTitle();
-  setTimeout(nextJoinNotice, 300);
+  const continueFlow=()=>{if(after){after();return;}renderTitle();setTimeout(nextJoinNotice,300);};
+  if(story.playWhere({kind:'event',event:'join:'+joinedId},continueFlow)){armHistory();return;}
+  continueFlow();
 }
 
 /* ---------- 지원(단계 3 — 덱의 지원 칸, 판에는 지금 펫 자리로: 성 s = 펫 Lv 2s) ---------- */
@@ -1267,12 +1374,6 @@ function renderLevels() {
     }
     const b = document.createElement('button');
     b.className = 'lv';
-    if (isWorldStart(L) && $('scrTown').hasAttribute('data-camp')) {
-      const region = document.createElement('strong');
-      region.className = 'camp-region';
-      region.textContent = biomeOf(L).name;
-      grid.append(region);
-    }
     const open = L <= P.maxL;
     b.disabled = !open;
     const st = P.stars[L] | 0;
@@ -1360,7 +1461,7 @@ function renderUpg() {
 /* 강화 · 최종 강화 구매는 M02 명령. 화면이 보여 준 단계가 아직 맞을 때만 보낸다 */
 let upgBusy = false;
 async function buyUpgrade(type, id, stillShown) {
-  if (upgBusy) return;
+  if (upgBusy || presettled()) return;
   if (!stillShown()) { sfx.deny(); renderUpg(); return; }
   upgBusy = true;
   let r;
@@ -4140,7 +4241,7 @@ async function finishNow(onWriteFailure) {
   // 회차의 마지막 레벨(L60)을 깼으면: 엔딩(처음 한 번) → 다음 회차
   const lastWin = won && L >= cycLevels(runCycle);   // BT-C: 1회차 끝 = L115(2회차부터 L60)
   const firstRecall = won && recallDue(data);
-  const firstSettle = won && settleDue(data);   // BT-C: P01 L15 — 새벽 · 정착을 보고 최초 마을로
+  const firstSettle = won && settlementPending();   // BT-C: P01 L15 — 새벽 · 정착을 보고 최초 마을로
   $('resPrimary').textContent = firstSettle ? '마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : C2_OPEN ? `${cycName(cyc + 1)}로` : '마을로') : won ? '다음 레벨' : '다시 도전';
   // 별을 다 못 받은 승리: 바로 다시 해서 별을 채울 수 있게(다음 별까지 몇 명 더 — 지원 판은 지원 없이 다시)
   const replay = won && stars < 3 && !firstRecall;
@@ -4602,7 +4703,7 @@ function releaseWake() {
 
 /* ---------- 버튼 ---------- */
 function on(id, fn) { $(id).addEventListener('click', (e) => { unlock(); fn(e); }); }
-on('btnPlay', () => tryStart(curProg().cur));
+on('btnPlay', () => { if (settlementPending()) { if (!modalOpen()) afterStory(goTitle); return; } tryStart(curProg().cur); });
 on('cycPrev', () => { sfx.click(); levelsCycle--; renderLevels(); });
 on('cycNext', () => { sfx.click(); levelsCycle++; renderLevels(); });
 on('btnEndless', () => { if (!modalOpen() && endlessMapOpen()) fieldView.openDawn(); });
@@ -4614,7 +4715,7 @@ on('infoOk', () => { sfx.click(); closeInfo(); });
 $('infoPop').addEventListener('click', (e) => { if (e.target === $('infoPop')) closeInfo(); });
 $('tTag').textContent = LORE.title;   // 93절: 타이틀 한 줄(세계관)
 on('setStory', () => { sfx.click(); notice('숫자부대 이야기', LORE.prologue, [{ label: '닫기', primary: true }]); });   // 93절
-on('setLog', () => { sfx.click(); mode = 'log'; logVer = PATCH.ver; renderLog(); show('scrLog'); armHistory(); });
+on('setLog', () => { sfx.click(); $('scrLog').querySelector('[data-back]').dataset.back='set'; mode = 'log'; logVer = PATCH.ver; renderLog(); show('scrLog'); armHistory(); });
 on('logAll', () => { sfx.click(); logVer = logVer ? '' : PATCH.ver; renderLog(); });
 on('logCopy', () => {
   const txt = JSON.stringify(loadLog(), null, 1);
@@ -4701,12 +4802,20 @@ on('pSaveQuit', () => {
 const afterStory = (fn) => {
   if(continueSceneRoute())return;
   // BT-C(2026-12-14): 첫 승리의 회상 프롤로그는 보고 다음 판으로 — 마을은 P01 L15(대왕 우락이)를 깨고 정착한 뒤 처음 연다
-  if (settleDue(data)) fn = () => { goTitle(true); townView.showFirstReturn(); };
+  if (settlementPending()) {
+    const finishSettlement = () => {
+      goTitle(true);
+      if (firstVillageUnlocked()) townView.showFirstReturn();
+      else toast('정착 이야기를 먼저 마쳐 주세요.');
+    };
+    if (!story.playAfter(finishSettlement)) finishSettlement();
+    return;
+  }
   if (!story.playAfter(fn)) fn();
 };
 /* 일반 메뉴는 곧바로 이동한다. 첫 마을이 실제로 열리는 L15만 정착 장면을 끝낸다. */
 function resultToTown() {
-  if (s?.phase === 'won' && settleDue(data)) { afterStory(() => goTitle(true)); return; }
+  if (s?.phase === 'won' && settlementPending()) { afterStory(() => goTitle(true)); return; }
   goTitle(true);
 }
 on('resPrimary', () => {
@@ -4737,7 +4846,7 @@ on('resReplay', () => {
   });
 });
 on('resHelp', () => afterStory(() => tryStart(lv.L, { support: Number($('resHelp').dataset.n) || 0, quick: true, cycle: runCycle })));
-on('resUpg', () => { sfx.click(); mode = 'upg'; upgOnly = ''; renderUpg(); show('scrUpg'); $('upgBack').dataset.back = 'result'; });
+on('resUpg', () => { if (presettled()) return; sfx.click(); mode = 'upg'; upgOnly = ''; renderUpg(); show('scrUpg'); $('upgBack').dataset.back = 'result'; });
 on('resMenu', () => { sfx.click(); resultToTown(); });
 on('resBackup', () => { sfx.click(); $('bkBack').dataset.back = 'result'; openBackup('make'); });
 on('resumeGo', () => { sfx.click(); resumeRun(); });
@@ -4861,8 +4970,6 @@ window.__squad = {
   prepBiome: (id) => renderer.prepBiome(id),   // 그 지역 그림을 쉬는 틈에 굽는다(오래 안 간 지역은 비운다 — 시험용)
   // 시험 표면도 같은 명령 경로를 쓴다(직접 상태 변경 없음 — 돌려주는 것은 명령 결과 Promise)
   deco: { info: () => decoInfo(data), joy: () => joyInfo(data), map: () => dawnMap(data),
-    place: (b, id) => ownerAct('M05', { type: 'place-decor', building: b, id }),
-    unplace: (b, i) => ownerAct('M05', { type: 'unplace-decor', building: b, index: i, expectedId: (data.town.place?.[b] || [])[i] }),
     buy: (id) => ownerAct('M05', { type: 'buy-decor', id, expectedCount: decoInfo(data).shop.items.find((x) => x.id === id)?.n ?? 0 }) },
   village: { plaza: () => plazaInfo(data), tap: talkToVisitor, tapPlaza: (id) => ownerAct('N02', { type: 'tap-plaza', id: 'mate:' + id, day: data.town.day | 0 }), bond: (id) => bondInfo(data, id), camp: () => campInfo(data),
     answer: (i) => answerCampNow(i), send: () => sendInfo(data), dispatch: (id, to) => ownerAct('M05', { type: 'dispatch', id: 'mate:' + id, to }), quest: (c, L) => questInfo(data, c, L), notes: () => notesInfo(data), lab: () => labInfo(data),

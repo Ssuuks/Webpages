@@ -1,8 +1,7 @@
 // N01: occurrence queue and active scene checkpoint candidate. A01 owns actual
 // active admission, storage, continuation and command/receipt replay.
 import * as C from '../chronicle.js';
-import {SCENES} from '../story.js';
-import {endedCycles,maxCycle,sceneReached,cycLevels} from '../store.js';
+import {endedCycles,maxCycle,cycLevels} from '../store.js';
 import {reject,count,positive} from './progress.js';
 import {accepted,copy,frozen,record,token,narrativeProjection,own} from './narrative-context.js';
 import {eligible,conditionValue,narrativeFacts} from './narrative-condition.js';
@@ -18,8 +17,7 @@ export function narrativeSceneId(def){
 const catalogEntry=(id,catalog)=>catalogEntries(catalog).find(x=>narrativeSceneId(x)===id);
 function definition(id,catalog){
   const current=catalogEntry(id,catalog);
-  if(current)return current.data;
-  const sc=C.sceneById(id);return sc?{id,legacy:sc}:null;
+  return current?.data??null;
 }
 export function catalogScenePresentation(id,catalog){
   const def=catalogEntry(id,catalog);
@@ -27,9 +25,7 @@ export function catalogScenePresentation(id,catalog){
   return {id,title:def.data.title,lines:def.data.frames,catalogVisual:true};
 }
 export function scenePresentationList(catalog){
-  const current=catalogEntries(catalog).map(x=>catalogScenePresentation(narrativeSceneId(x),catalog));
-  const ids=new Set(current.map(x=>x.id));
-  return [...SCENES.filter(sc=>!ids.has(sc.id)),...current];
+  return catalogEntries(catalog).map(x=>catalogScenePresentation(narrativeSceneId(x),catalog));
 }
 function whereValid(w,d){
   if(!record(w))return false;
@@ -43,37 +39,25 @@ function whereValid(w,d){
 }
 const read=(d,w,catalog)=>{
   const defs=catalogEntries(catalog), aliases=new Map(defs.map(x=>[x.id,narrativeSceneId(x)]));
-  const facts=narrativeFacts(d,{...w,knownScenes:new Set(aliases.values())});
+  const facts=narrativeFacts(d,{...w,cycle:w.cycle??((w.kind==='after'||w.kind==='first')?d.cycle:undefined),knownScenes:new Set(aliases.values())});
   return (type,f)=>facts(type,type==='fact'&&f?.kind==='scene-seen'&&aliases.has(f.id)?{...f,id:aliases.get(f.id)}:f);
 };
 function entry(id,where,priority=0){return {id,sceneId:id,where:copy(where),priority,recall:false};}
 function pending(d,s,where,catalog){
-  const defs=catalogEntries(catalog), owned=new Set(defs.map(narrativeSceneId));
-  const out=C.dueScenes(d,where).flatMap((sc,i)=>owned.has(sc.id)?[]:[entry(sc.id,where,i)]);
+  const defs=catalogEntries(catalog);
+  const out=[];
   for(const def of defs){
     const id=narrativeSceneId(def);
     if(def.data.trigger===where.kind&&!s.seen.includes(id)&&!own(s.history,id)&&eligible(def.data.condition,read(d,where,catalog)))
       out.push(entry(id,where,def.data.priority));
   }
-  // Stable source order for equal priority. Legacy source order is unchanged.
+  // Stable source order for equal priority follows the catalog order.
   return out.sort((a,b)=>a.priority-b.priority);
 }
-function legacyFrames(sc,d){
-  const lines=sc.kind==='band'?[]:C.linesOf(sc,d);
-  const ch=C.graveChOf(sc);
-  if(ch&&sc.kind!=='band'){
-    const names=C.gravesOf(sc.when.cycle,ch);
-    if(names.length)lines.push({who:'sys',text:'명부에 적혔어요 — '+names.map(g=>g.name||g.note).join(' · '),grave:true});
-  }
-  return lines;
-}
-function frames(def,d,recall){
-  return def.legacy?legacyFrames(def.legacy,d):copy(recall?def.recallFrames:def.frames);
-}
+function frames(def,d,recall){return copy(recall?def.recallFrames??def.frames:def.frames);}
 function openPast(d,s,id,catalog){
   const def=definition(id,catalog);
   if(!def)return false;
-  if(def.legacy)return def.legacy.kind!=='band'&&(C.isSeen(d,id)||sceneReached(d,def.legacy.when));
   return own(s.history,id)&&!s.history[id].omitted;
 }
 function validContinuation(c,d){
@@ -82,12 +66,6 @@ function validContinuation(c,d){
 const sameWhere=(a,b)=>a.kind===b.kind&&a.cycle===b.cycle&&a.L===b.L&&a.event===b.event;
 function policy(e,def,d,currentWhere,catalog){
   if(!def)return 'omit';
-  if(def.legacy){
-    if(e.where.kind==='card'&&currentWhere&&!sameWhere(e.where,currentWhere))return 'omit';
-    if(C.isSeen(d,e.sceneId))return 'omit';
-    if(def.legacy.when.firstDefenseSafe&&!C.chiefSceneDue(d,e.where))return 'defer';
-    return 'ready';
-  }
   if(def.stale){
     const stale=conditionValue(def.stale,read(d,e.where,catalog));
     if(stale===undefined)return 'defer';
@@ -133,8 +111,7 @@ export function sceneHasUpcoming(s,ctx,catalog,where){
 export function sceneQuery(s,ctx,catalog=null){
   const d=narrativeProjection({...ctx,scene:s}),a=ctx.active;
   const others=catalogEntries(catalog), owned=new Set(others.map(narrativeSceneId));
-  const past=C.pastList(d).filter(({sc})=>!owned.has(sc.id));
-  const visible=past.filter(x=>x.open).map(({sc})=>({id:sc.id,title:sc.title,group:sc.grp,seen:C.isSeen(d,sc.id),noise:sc.kind==='tape'&&C.tapeNoisy(d,sc.tape)}));
+  const visible=[];
   for(const def of others){
     const id=narrativeSceneId(def);
     if(openPast(d,s,id,catalog))visible.push({id,title:def.data.title,seen:s.seen.includes(id),catalog:true});
@@ -142,7 +119,7 @@ export function sceneQuery(s,ctx,catalog=null){
   const queue=s.queue.map(e=>({id:e.id,sceneId:e.sceneId,recall:e.recall,status:queuePolicy(e,d,catalog)}));
   return frozen({firstSortie:C.firstSortie(d),recallDue:C.recallDue(d),queue,
     nextId:queue.find(e=>runnable(e.status))?.id??null,
-    past:visible,lockedPast:past.length+others.length-visible.length,
+    past:visible,lockedPast:Math.max(0,others.length-visible.length),
     active:activeValid(a)?{occurrenceId:a.occurrenceId,sessionId:a.sessionId,cursor:a.cursor,length:a.frames.length,replay:a.replay,
       title:a.title,recall:a.recall,noise:a.noise,band:a.band,frame:a.frames[a.cursor]??null,
       recordedChoice:a.choices[String(a.cursor)]??null}:null,
@@ -190,20 +167,17 @@ export function reduceScene(state,ctx,cmd,catalog=null){
       if(replay&&(!openPast(d,s,cmd.id,catalog)||first||pendingRoute(s)))return reject('LOCKED');
       const def=definition(cmd.id,catalog);
       if(!def)return reject('INVALID_SCENE');
-      let recall=!!(e?.recall||s.history[cmd.id]?.recall||def.legacy?.recall);
+      let recall=!!(e?.recall||s.history[cmd.id]?.recall);
       if(e){
         const p=policy(e,def,d,undefined,catalog);
         if(p==='omit'||p==='defer')return reject(p==='omit'?'STALE_OCCURRENCE':'LOCKED');
         if(p==='recall')recall=true;
       }
-      const fs=frames(def,d,recall&&!def.legacy);
+      const fs=frames(def,d,recall);
       if(!Array.isArray(fs))return reject('INVALID_VARIANT');
-      const band=def.legacy?.kind==='band'?C.bandOf(def.legacy):null;
       active={kind:'scene',occurrenceId:cmd.id,sessionId:cmd.sessionId,cursor:0,frames:fs,replay,recall,
-        title:def.legacy?.title??def.title,noise:def.legacy?.kind==='tape'&&C.tapeNoisy(d,def.legacy.tape),band,
+        title:def.title,noise:false,band:null,
         choices:replay?copy(s.history[cmd.id]?.choices??{}):{},followups:[],continuation:replay?null:pendingRoute(s)};
-      // Legacy marks seen when shown, not on completion. Reread is non-authoritative.
-      if(!replay&&def.legacy&&!s.seen.includes(cmd.id)){s.seen.push(cmd.id);events.push({type:'SceneSeen',id:cmd.id});}
       return done();
     }
   }

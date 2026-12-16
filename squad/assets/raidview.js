@@ -367,6 +367,7 @@ export function createRaidView(ctx) {
     ctx.open('guard', 'scrGuard');
     $('gdTitle').closest('.sheet').scrollTop = 0;
   }
+  let barracksBusy = false;
   function card(parent, title, eff, btn, onBuy, off = false, cls = '') {
     const c = document.createElement('div');
     c.className = 'upg' + (off ? ' locked' : '') + (cls ? ' ' + cls : '');
@@ -384,7 +385,7 @@ export function createRaidView(ctx) {
       bt.className = 'buy';
       bt.textContent = btn.label;
       if (btn.sub) { const sm = document.createElement('small'); sm.textContent = btn.sub; bt.appendChild(sm); }
-      bt.disabled = !!btn.disabled;
+      bt.disabled = barracksBusy || !!btn.disabled;
       bt.setAttribute('aria-label', `${title} — ${btn.label}${btn.sub ? ' ' + btn.sub : ''}`);
       bt.addEventListener('click', onBuy);
       c.appendChild(bt);
@@ -397,14 +398,30 @@ export function createRaidView(ctx) {
   const can = (d, c) => d.coins >= c.coin && (d.parts | 0) >= (c.parts | 0);
   /* AR-I-A01: 막사 구매 · 훈련은 M03 명령으로만 — 확정된 뒤에만 성공을 보인다. okText는 확정 뒤 값으로 만든다 */
   async function act(command, okText) {
-    const res = await ctx.defense(command);
-    const d = D();
-    if (!res.ok) { if (!res.storage) ctx.sfx.deny(); if (res.why) ctx.toast(res.why, 2200); return; }
-    ctx.sfx.coin();
-    const text = typeof okText === 'function' ? okText(res.value?.outcome || {}, d) : okText;
-    if (text) ctx.toast(text, 1600);
-    renderBarracks();
-    if (barracksFrom === 'raid' && cur && d.guard) fillSheet(cur);
+    if (barracksBusy) return;
+    barracksBusy = true;
+    try {
+      renderBarracks();
+      const res = await ctx.defense(command);
+      if (!res.ok) {
+        if (!res.storage) {
+          ctx.sfx.deny();
+          ctx.toast(res.why || '수비대 상태가 바뀌었어요. 다시 확인해 주세요.', 2200);
+        }
+        return;
+      }
+      ctx.sfx.coin();
+      const text = typeof okText === 'function' ? okText(res.value?.outcome || {}, D()) : okText;
+      if (text) ctx.toast(text, 1600);
+    } catch (error) {
+      console.warn('barracks command failed', error);
+      ctx.sfx.deny();
+      ctx.toast('처리하지 못했어요. 다시 시도해 주세요.', 2200);
+    } finally {
+      barracksBusy = false;
+      renderBarracks();
+      if (barracksFrom === 'raid' && cur && D().guard) fillSheet(cur);
+    }
   }
   function sec(body, title) {
     const s = document.createElement('div');
@@ -473,7 +490,7 @@ export function createRaidView(ctx) {
       tb.type = 'button';
       const tWhy = trainedToday(d) ? '오늘 훈련함' : u.hurt > 0 ? '쉬는 중' : unitLv(u) >= lvMax ? '레벨 상한' : '';
       tb.textContent = tWhy ? `훈련 — ${tWhy}` : `훈련 ${tc.coin.toLocaleString('ko')}코인 · 경험치 +${tc.xp}`;
-      tb.disabled = !!tWhy || d.coins < tc.coin;
+      tb.disabled = barracksBusy || !!tWhy || d.coins < tc.coin;
       tb.addEventListener('click', () => act({ type: 'train', uid: u.id }, (o) => `${C.name} 훈련 — Lv${o.lv}`));
       ex.appendChild(tb);
       for (const K of KITS) {
@@ -481,6 +498,7 @@ export function createRaidView(ctx) {
         if (u.kit !== K.id && !own) continue;
         const kb = document.createElement('button');
         kb.type = 'button';
+        kb.disabled = barracksBusy;
         kb.className = u.kit === K.id ? 'on' : '';
         kb.textContent = u.kit === K.id ? `${K.name} 떼기` : `${K.name} 달기(${own})`;
         kb.addEventListener('click', () => act({ type: 'equip-kit', uid: u.id, id: u.kit === K.id ? '' : K.id }));

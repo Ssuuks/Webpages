@@ -55,7 +55,7 @@ export function createFortView(ctx) {
       bt.className = 'buy';
       bt.textContent = btn.label;
       if (btn.sub) { const sm = document.createElement('small'); sm.textContent = btn.sub; bt.appendChild(sm); }
-      bt.disabled = !!btn.disabled;
+      bt.disabled = purchasing || !!btn.disabled;
       bt.setAttribute('aria-label', `${title} — ${btn.label}${btn.sub ? ' ' + btn.sub : ''}`);
       bt.addEventListener('click', onBuy);
       c.appendChild(bt);
@@ -67,20 +67,33 @@ export function createFortView(ctx) {
   async function purchase(id,lv,name){
     if(purchasing)return;
     purchasing=true;
-    render();
     try{
+      render();
       const res=await ctx.purchaseFacility(id,lv);
       if(res.ok){ctx.sfx.coin();ctx.toast(name+' '+res.lv+'단계!',1800);}
-      else{ctx.sfx.deny();if(res.why)ctx.toast(res.why,2200);}
+      else if(!res.storage){ctx.sfx.deny();ctx.toast(res.why||'시설 상태가 바뀌었어요. 다시 확인해 주세요.',2200);}
     }catch(error){ctx.sfx.deny();ctx.toast('저장 상태를 확인한 뒤 다시 시도해 주세요.',2200);console.error('facility purchase',error);}
     finally{purchasing=false;render();}
   }
   /* AR-I-A01: 수리 비용 · 결과는 M03 명령이 확정한 뒤에만 보인다 */
-  function act(res, okText) {
-    if (!res.ok) { if (!res.storage) ctx.sfx.deny(); if (res.why) ctx.toast(res.why, 2200); return; }
-    ctx.sfx.coin();
-    if (okText) ctx.toast(okText, 1800);
-    render();
+  async function repair(command) {
+    if (purchasing) return;
+    purchasing = true;
+    try {
+      render();
+      const res = await ctx.defense(command);
+      if (res.ok) {
+        ctx.sfx.coin();
+        ctx.toast(fixedText(res.value?.outcome || {}), 1800);
+      } else if (!res.storage) {
+        ctx.sfx.deny();
+        ctx.toast(res.why || '복구 상태가 바뀌었어요. 다시 확인해 주세요.', 2200);
+      }
+    } catch (error) {
+      console.warn('repair command failed', error);
+      ctx.sfx.deny();
+      ctx.toast('처리하지 못했어요. 다시 시도해 주세요.', 2200);
+    } finally { purchasing = false; render(); }
   }
 
   function open(from = 'title') {
@@ -123,17 +136,14 @@ export function createFortView(ctx) {
       quote.textContent = cost(rc.coin, rc.parts);
       pay.append(quote);
       const short = missing(d, rc);
-      pay.disabled = !!short;
+      pay.disabled = purchasing || !!short;
       pay.addEventListener('click', () => {
-        const f = D().fort;
-        ctx.defense({ type: 'repair-pay', scar: f.scar[0] ?? '', sleep: f.sleep }).then((res) => {
-          const r = res.ok ? { ok: true, ...(res.value?.outcome || {}) } : res;
-          act(r, r.ok ? fixedText(r) : '');
-        });
+        void repair({ type: 'repair-pay', scar: fort.scar[0] ?? '', sleep: fort.sleep });
       });
       const run = document.createElement('button');
       run.className = 'btn';
       run.textContent = '복구 의뢰 · 무료';
+      run.disabled = purchasing;
       run.addEventListener('click', () => { ctx.sfx.click(); runFix(); });
       row.append(pay, run);
       s0.appendChild(row);
@@ -195,6 +205,7 @@ export function createFortView(ctx) {
 
   /* 복구 의뢰 판 */
   function runFix() {
+    if (purchasing) return;
     const d = D();
     if (!needRepair(d)) { open(); return; }
     const r = repairRun(d);

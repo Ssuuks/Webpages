@@ -829,7 +829,20 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <link rel="stylesheet" href="./assets/settlement.css">
 <link rel="stylesheet" href="./assets/vn-surfaces.css">
 <link rel="stylesheet" href="./assets/ux-r.css">
-<link rel="stylesheet" href="./assets/firstcamp.css">
+<style>
+/* Functional village: static illustration and one responsive menu list. */
+#scrTown[data-static-village] #townWorld { background: url('./assets/town/v1.webp') center / cover no-repeat; overflow: hidden; pointer-events: none; }
+#scrTown[data-static-village] .town-strip { max-height: 55dvh; overflow-y: auto; touch-action: pan-y; }
+#scrTown[data-static-village] #townFacilities { position: static; width: 100%; max-height: none; overflow: visible; padding: 4px; }
+#scrTown[data-static-village] #townFacilityList { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+#scrTown[data-static-village] .town-service-button { min-height: 44px; font: 600 14px var(--body); }
+#scrTown[data-static-village] .town-service-heading { font: 600 14px var(--body); margin: 4px 0; }
+.village-tabs { display: grid; gap: 6px; margin-bottom: 12px; flex: none; }
+.village-tab-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.village-tab-list button { flex: 1 1 90px; min-height: 44px; }
+.village-tab-list button[aria-current="page"] { outline: 2px solid var(--amber); outline-offset: -3px; }
+#scrSocial #socialBody { display: grid; gap: 8px; }
+</style>
 </head>
 <body>
 <canvas id="cv" aria-label="게임 화면"></canvas>
@@ -874,23 +887,17 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <p class="tag" id="tTag" hidden></p>
     <p class="town-next" id="townNext"></p>
     <button id="raidBand" class="raid-band" hidden><i aria-hidden="true">!</i><span><b id="raidBandT">밤 행렬</b><small id="raidBandS"></small></span><i aria-hidden="true">›</i></button>
-    <div id="townVisitList" class="town-visit-list" role="group" aria-label="오늘 찾아온 동료" hidden></div>
+    
     <aside id="townNews" class="town-news" aria-label="마을 소식" hidden>
       <div><b>마을 소식</b><p id="townNewsText" role="status"></p></div>
       <button id="townNewsClose" type="button" aria-label="마을 소식 닫기">×</button>
     </aside>
   </header>
-  <div class="first-camp" hidden>
-    <div class="camp-light" aria-hidden="true"></div>
-    <div class="camp-workshop" aria-hidden="true"></div>
-    <output></output>
-  </div>
-  <div class="town-world" id="townWorld" aria-label="마을 둘러보기"></div>
+  <div class="town-world" id="townWorld" aria-hidden="true" hidden></div>
   <div class="ux-lobby-scene" aria-hidden="true">
     <img class="ux-lobby-backdrop" src="./assets/ux-r-art/ux-r-lobby-v01.webp" alt="" decoding="async">
     <img class="ux-lobby-portrait" src="./art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png" alt="" decoding="async">
   </div>
-  <button id="townOverview" type="button" class="town-overview" aria-pressed="false">전체 보기</button>
   <div class="menu town-strip">
     <p id="townFirstReturn" class="town-first-return" role="status" hidden>작전본부에서 다음 지역을 고르고 훈련·정비에서 부대를 강화해요.</p>
     <button id="storeChip" hidden>저장 꺼짐 · 눌러서 확인</button>
@@ -904,7 +911,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       </div>
     </div>
     <div class="town-facilities" id="townFacilities" hidden>
-      <div class="town-facilities-head"><h2>마을 시설</h2><button id="townFacilitiesClose" type="button" aria-label="시설 목록 닫기">×</button></div>
+      <h2 class="town-service-heading">마을 메뉴</h2>
       <div id="townFacilityList" class="town-facility-list"></div>
     </div>
     <div class="town-facilities" id="townMenu" hidden>
@@ -912,7 +919,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <div id="endRow" hidden>
         <button id="btnEndless" class="town-menu-action" type="button"><b>원정 지도</b><small id="tEndless"></small></button>
       </div>
-      <button id="btnTownDecor" class="town-menu-action" type="button"><b>꾸미기</b><small>건물 · 광장 · 생활 시설</small></button>
+      <button id="btnTownDecor" class="town-menu-action" type="button"><b>생활 시설</b><small>만족도 · 수집 보상</small></button>
       <button id="btnSet" class="town-menu-action" type="button"><b>설정</b></button>
       <button id="btnNotes" class="town-menu-action" type="button"><b>패치 노트</b><small>v<span id="tVer"></span></small></button>
     </div>
@@ -929,10 +936,17 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
+<section id="scrSocial" class="screen dim" aria-labelledby="socialTitle" hidden>
+  <div class="sheet">
+    <h2 id="socialTitle">모닥불 <button class="back" data-back="title" data-focus>닫기</button></h2>
+    <div id="socialBody" class="stack"></div>
+  </div>
+</section>
+
 <section id="scrDeco" class="screen dim field-screen" aria-labelledby="decoTitle" hidden>
   <div class="sheet field-sheet">
     <header class="field-head">
-      <div><i class="hud-art hud-parts" aria-hidden="true"></i><h2 id="decoTitle">꾸미기 · 생활 시설</h2></div>
+      <div><i class="hud-art hud-parts" aria-hidden="true"></i><h2 id="decoTitle">생활 시설 · 수집 보상</h2></div>
       <button class="btn small" data-back="title" data-focus>닫기</button>
     </header>
     <div id="decoBody" class="field-body">
@@ -941,19 +955,12 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
         <p id="decoJoyDetail"></p>
         <div id="decoLife" class="deco-life-list" aria-label="선 생활 시설" hidden></div>
       </div>
-      <div class="deco-tabs" role="group" aria-label="꾸미기 화면">
-        <button class="btn small" id="decoPlaceTab" type="button" aria-pressed="true">놓기</button>
-        <button class="btn small" id="decoShopTab" type="button" aria-pressed="false">상점</button>
-      </div>
-      <section id="decoPlacePanel" aria-labelledby="decoPlaceTitle">
-        <h3>놓을 곳</h3>
-        <div id="decoTargets" class="deco-targets" role="group" aria-label="건물과 광장"></div>
-        <h3 id="decoPlaceTitle"></h3>
-        <div id="decoSlots" class="deco-slots" aria-label="꾸미기 칸"></div>
-        <h3>가진 꾸미기</h3>
-        <div id="decoInventory" class="deco-inventory" aria-label="가진 꾸미기"></div>
+      <section aria-label="수집 보상">
+        <h3>수집 보상</h3>
+        <div id="decoInventory" class="deco-inventory"></div>
       </section>
-      <section id="decoShopPanel" aria-label="꾸미기 상점" hidden>
+      <section id="decoShopPanel" aria-label="수집품 상점">
+        <h3>수집품 상점</h3>
         <p id="decoShopWhy" class="field-notice" role="status" hidden></p>
         <div id="decoShopItems" class="deco-shop-list"></div>
       </section>
