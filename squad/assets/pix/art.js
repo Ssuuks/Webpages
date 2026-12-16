@@ -945,6 +945,10 @@ export const C1_BOSS_ATLAS = Object.freeze(Object.fromEntries(Array.from({length
   return [c1BossDef(L), C1_BOSS_REGIONS[worldOf(L)]];
 })));
 // Geometry is available to the existing generator and Test Lab even before approval.
+export function c1BossPreviewTarget(def) {
+  const bid = C1_BOSS_ATLAS[def];
+  return bid ? skinOf(def.startsWith('bboss:mid-') ? 'brute' : 'boss', bid) : null;
+}
 export function c1BossAtlasSheet(def) {
   if (!Object.hasOwn(C1_BOSS_ATLAS, def)) return null;
   return { ...BOSS_SHEETS[BOSS_SKIN[C1_BOSS_ATLAS[def]]], alts: {}, flash: true };
