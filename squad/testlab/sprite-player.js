@@ -1,10 +1,47 @@
-'use strict';
+import {FOES} from './encounter.js';
+import {ANIM, OUT, SHEETS} from '../assets/pix/art.js';
+import {frameRaster, outline} from '../assets/pix/raster.js';
+import {mkCanvas, rasterCanvas, sourceRaster} from '../assets/pix/atlas.js';
 
 const get = id => document.getElementById(id);
 const canvas = get('preview');
 const ctx = canvas.getContext('2d');
 let serial = 0, shape = 'grid', phases = 3, battleCanvas, drag;
 const sides = {ally:{count:8,x:.5,y:.73}, enemy:{count:8,x:.5,y:.27}};
+const presetSelect = get('enemyPreset');
+// Use only the established product silhouettes, not candidate Test Lab art.
+const presets = FOES.filter(({id,available})=>available && ['grunt','runner','brute'].includes(id) && SHEETS[id] && ANIM[id]?.walk);
+const presetCache = new Map();
+for(const {id,label} of presets) presetSelect.add(new Option(label,id));
+const customEnemy = new Option('내가 올린 PNG','custom');
+customEnemy.disabled=true;
+presetSelect.add(customEnemy);
+if(presets.some(p=>p.id==='grunt')) presetSelect.value='grunt';
+function currentPreset(){
+  const record=presets.find(({id})=>id===presetSelect.value);
+  if(!record)return;
+  if(!presetCache.has(record.id)){
+    const {id}=record, art=SHEETS[id], anim=ANIM[id].walk, pal=art.pal;
+    const frames=anim.f.map(i=>rasterCanvas(outline(sourceRaster(id,i,frameRaster(art.frames[i],pal),pal,pal),OUT)));
+    const w=Math.max(...frames.map(c=>c.width)),h=Math.max(...frames.map(c=>c.height));
+    const img=mkCanvas(w*frames.length,h),g=img.getContext('2d');
+    frames.forEach((c,i)=>g.drawImage(c,i*w+Math.floor((w-c.width)/2),h-c.height));
+    presetCache.set(id,{img,frames:frames.length,fps:anim.fps});
+  }
+  return presetCache.get(record.id);
+}
+function announceEnemy(prefix=''){
+  get('enemyStatus').textContent=prefix+(presetSelect.selectedOptions[0]?.textContent??'');
+}
+presetSelect.onchange=()=>announceEnemy();
+get('enemyRandom').onclick=()=>{
+  const pool=presets.filter(p=>p.id!==presetSelect.value);
+  if(!pool.length)return;
+  presetSelect.value=pool[Math.floor(Math.random()*pool.length)].id;
+  announceEnemy('랜덤 선택: ');
+};
+get('enemyRandom').disabled=presets.length<2;
+announceEnemy();
 function updateCount(id,n) {
   sides[id].count=n;
   get(id+'Count').value=n;
@@ -83,6 +120,11 @@ async function load(file) {
     }
     side.sheet?.close();
     side.sheet = candidate;
+    if(side===sides.enemy){
+      customEnemy.disabled=false;
+      presetSelect.value='custom';
+      announceEnemy();
+    }
     get('status').textContent = `8프레임 · 한 칸 ${candidate.width / 8}×${candidate.height}px`;
   } catch (error) {
     if (token === serial) get('status').textContent = error.message;
@@ -147,10 +189,12 @@ function draw(time) {
     ctx.drawImage(battleCanvas,(battleCanvas.width-sw)/2,(battleCanvas.height-sh)/2,sw,sh,0,0,width,height);
   }
   for(const [id,side] of Object.entries(sides)) {
-    const sheet=side.sheet??Object.values(sides).find(s=>s.sheet)?.sheet;
+    const preset=id==='enemy'?currentPreset():null;
+    const sheet=preset?.img??side.sheet??(id==='ally'?sides.enemy.sheet:sides.ally.sheet);
+    const frames=preset?.frames??8, fps=preset?.fps??8;
     if(!sheet || !side.count)continue;
 
-    const sw=sheet.width/8,sh=sheet.height;
+    const sw=sheet.width/frames,sh=sheet.height;
     const step=Number(get('spacing').value)/100;
     if(side.layout?.shape!==shape || side.layout?.count!==side.count){
       const points=positions(side.count);
@@ -164,7 +208,7 @@ function draw(time) {
     const scale=base*Number(get('zoom').value)/100;
     const dw=sw*scale,dh=sh*scale;
     for (const {x,y,i} of points) {
-      const frame=(Math.floor(time/125)+Math.floor((i%phases)*8/phases))%8;
+      const frame=(Math.floor(time*fps/1000)+Math.floor((i%phases)*frames/phases))%frames;
       ctx.drawImage(sheet,frame*sw,0,sw,sh,Math.round(width*side.x+x*dw*step-dw/2),Math.round(height*side.y+y*dh*step-dh/2),dw,dh);
     }
   }
