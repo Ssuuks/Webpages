@@ -7,7 +7,7 @@ import { raidDue, guardOn } from './guard.js';
 import { scarred } from './defense.js';
 import { QUEST, questInfo } from './quest.js';
 import { labOpen } from './lab.js';
-import { decoOwned, freeOf } from './deco.js';
+import { decoOwned } from './deco.js';
 import { peekBond, lineOpen, plazaInfo } from './bond.js';
 import { BOND_LINES } from './story.js';
 import { isSeen } from './chronicle.js';
@@ -102,9 +102,7 @@ export function newsAction(d) {
     case 'deco': {
       const owned=decoOwned(d);
       if(typeof n.id!=='string'||!Object.hasOwn(owned,n.id)||!owned[n.id])return info(n.k,t,'missing');
-      if(!freeOf(d,n.id,owned))return info(n.k,t,'already-placed');
-      // Placement tab exists before the shop unlocks; no purchase or auto-place.
-      return route(n.k,t,'deco',n.id,'꾸미기 보기');
+      return route(n.k,t,'deco',n.id,'수집 보상 보기');
     }
     case 'joy': return route(n.k,t,'town',null,'마을 보기');
     case 'mig': case 'fest': return info(n.k,t);
