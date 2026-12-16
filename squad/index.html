@@ -837,7 +837,11 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 #scrTown[data-static-village] #townFacilityList { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
 #scrTown[data-static-village] .town-service-button { min-height: 44px; font: 600 14px var(--body); }
 #scrTown[data-static-village] .town-service-heading { font: 600 14px var(--body); margin: 4px 0; }
-#townVisitReply:not(:empty) { display: block; max-width: 95%; background: var(--panel); padding: 6px; font-size: 13px; }
+.village-tabs { display: grid; gap: 6px; margin-bottom: 12px; flex: none; }
+.village-tab-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.village-tab-list button { flex: 1 1 90px; min-height: 44px; }
+.village-tab-list button[aria-current="page"] { outline: 2px solid var(--amber); outline-offset: -3px; }
+#scrSocial #socialBody { display: grid; gap: 8px; }
 </style>
 </head>
 <body>
@@ -883,7 +887,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <p class="tag" id="tTag" hidden></p>
     <p class="town-next" id="townNext"></p>
     <button id="raidBand" class="raid-band" hidden><i aria-hidden="true">!</i><span><b id="raidBandT">밤 행렬</b><small id="raidBandS"></small></span><i aria-hidden="true">›</i></button>
-    <div id="townVisitList" class="town-visit-list" role="group" aria-label="오늘 찾아온 동료" hidden></div><output id="townVisitReply" role="status"></output>
+    
     <aside id="townNews" class="town-news" aria-label="마을 소식" hidden>
       <div><b>마을 소식</b><p id="townNewsText" role="status"></p></div>
       <button id="townNewsClose" type="button" aria-label="마을 소식 닫기">×</button>
@@ -929,6 +933,13 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
         <button id="btnTownMenu" class="town-shortcut" type="button" aria-expanded="false" aria-controls="townMenu"><i class="hud-art hud-menu" aria-hidden="true"></i>메뉴</button>
       </nav>
     </div>
+  </div>
+</section>
+
+<section id="scrSocial" class="screen dim" aria-labelledby="socialTitle" hidden>
+  <div class="sheet">
+    <h2 id="socialTitle">모닥불 <button class="back" data-back="title" data-focus>닫기</button></h2>
+    <div id="socialBody" class="stack"></div>
   </div>
 </section>
 
