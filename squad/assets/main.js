@@ -30,6 +30,18 @@ import {campaignLaunchOptions} from './mode/campaign.js';
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {makeEndlessProduct} from './battle/endless-product.js';
 import { paintedPortrait } from './settlementart.js';
+// Battle-skill source expressions: #436 backup, serious slot only (not VN binding).
+const SKILL_FACE_SOURCE = Object.freeze({
+  "mungchi": "./art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp",
+  "bori": "./art-concepts/br-character/bori/bori-vn-serious-v01.webp",
+  "nabi": "./art-concepts/br-character/nabi/nabi-vn-serious-v01.webp",
+  "fox": "./art-concepts/br-character/moru-sol/fox-vn-serious-v01.webp",
+  "penguin": "./art-concepts/br-character/penguin/penguin-vn-serious-v01.webp",
+  "cat": "./art-concepts/br-character/cat/cat-vn-serious-v01.webp",
+  "sprite": "./art-concepts/br-character/sprite/sprite-vn-serious-v01.webp",
+  "newt": "./art-concepts/br-character/newt/newt-vn-serious-v01.webp",
+  "puppy": "./art-concepts/br-character/puppy/puppy-vn-serious-v01.webp"
+});
 import { upgState, heroLimitOf, townPop, townStageInfo, townDots, anyDot } from './town.js';
 import { createTownView } from './townview.js';
 import { createDecoView } from './decoview.js';
@@ -4204,7 +4216,49 @@ function setSkillFace() {
   face.textContent = '';
   skillState = '';   // 다음 갱신에서 글자·모양을 다시 맞춘다
   if (s && s.hero) {
-    face.appendChild(faceEl(s.hero.id, 2));
+    const fallback = faceEl(s.hero.id, 2);
+    face.appendChild(fallback);
+    const heroId = s.hero.id;
+    const src = SKILL_FACE_SOURCE[heroId];
+    if (src) {
+      const image = new Image(); image.decoding = 'async';
+      image.onload = () => {
+        if (!fallback.isConnected || !image.naturalWidth || !image.naturalHeight) return;
+        try {
+          // Mungchi's raised scarf is not part of the face bounds. Explicit crop measured
+          // on #436 serious source (1024×1536), normalized for proportional source sizes.
+          if (heroId === 'mungchi') {
+            const c = document.createElement('canvas'); c.width = c.height = 128;
+            const cg = c.getContext('2d'); cg.imageSmoothingQuality = 'high';
+            const k = image.naturalWidth / 1024;
+            if (Math.abs(image.naturalHeight / image.naturalWidth - 1.5) < 0.001) {
+              cg.drawImage(image, 345*k, 120*k, 320*k, 320*k, 0, 0, 128, 128);
+              fallback.replaceWith(c);
+              return;
+            }
+          }
+          // Crop the upper silhouette from the face-edited #436 full-body source; keep fallback on failure.
+          const sample = document.createElement('canvas'); sample.width = 96; sample.height = Math.round(96 * image.naturalHeight / image.naturalWidth);
+          const g = sample.getContext('2d', {willReadFrequently:true}); g.drawImage(image,0,0,sample.width,sample.height);
+          const {data} = g.getImageData(0,0,sample.width,sample.height);
+          let top=sample.height, bottom=0;
+          for(let y=0;y<sample.height;y++) for(let x=0;x<sample.width;x++) if(data[(y*sample.width+x)*4+3]>200){top=Math.min(top,y);bottom=Math.max(bottom,y);}
+          if(bottom<=top)return;
+          const edge=Math.min(sample.height-1, Math.round(top+(bottom-top)*0.24));
+          let left=sample.width,right=0;
+          for(let y=top;y<=edge;y++)for(let x=0;x<sample.width;x++)if(data[(y*sample.width+x)*4+3]>200){left=Math.min(left,x);right=Math.max(right,x);}
+          if(right<=left)return;
+          const span=Math.min(sample.width,Math.max(edge-top+1,(right-left+1)*0.88));
+          const sx=Math.max(0,Math.min(sample.width-span,(left+right-span)/2));
+          const sy=Math.max(0,Math.min(sample.height-span,top-2));
+          const c=document.createElement('canvas'); c.width=c.height=128;
+          const cg=c.getContext('2d'); cg.imageSmoothingQuality='high'; const k=image.naturalWidth/sample.width;
+          cg.drawImage(image,sx*k,sy*k,span*k,span*k,0,0,128,128);
+          fallback.replaceWith(c);
+        } catch { /* old portrait remains */ }
+      };
+      image.src=src;
+    }
     $('skillLbl').textContent = HEROES[s.hero.id].skill.name;
   }
 }
