@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {firstSettlementComplete,settledBy,P01_END} from '../../assets/c1.js';
+import {firstSettlementComplete,settledBy,P01_END,c1VillageStage} from '../../assets/c1.js';
 const source=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
 function segment(from,to){
  const start=source.indexOf(from),end=source.indexOf(to,start+from.length);
@@ -54,4 +54,16 @@ test('normal progression and existing persisted scene route are preserved',()=>{
  const g=fixture(P01_END+1,{dawn1_1:{skipped:true}});g.disableStory();g.api.afterStory(()=>g.calls.push(['nextBattle']));
  assert.deepEqual(g.calls,[['story'],['nextBattle']]);
  const h=fixture(P01_END+1);h.setRoute();h.api.afterStory(()=>h.calls.push(['nextBattle']));assert.deepEqual(h.calls,[]);
+});
+
+test('village expansion uses completed P01 settlement and approved C1 boundaries',()=>{
+ const scene={history:{dawn1_1:{read:true}}};
+ assert.equal(c1VillageStage(15,scene),0);
+ assert.equal(c1VillageStage(16,{history:{}}),0);
+ assert.equal(c1VillageStage(16,scene),1);
+ assert.equal(c1VillageStage(45,scene),1);
+ assert.equal(c1VillageStage(46,scene),2);
+ assert.equal(c1VillageStage(95,scene),2);
+ assert.equal(c1VillageStage(96,scene),3);
+ assert.equal(c1VillageStage(116,scene),3);
 });
