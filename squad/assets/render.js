@@ -7,7 +7,7 @@ import { TRAP3, shutOpen, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, p
 import { HEROES, PETS, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './roster.js';
 import {isMidBossDef} from './c1.js';
 import { gateAlts } from './insight.js';
-import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets } from './pix/art.js';
+import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets, C1_BOSS_ATLAS } from './pix/art.js';
 import { PARADE_BOSS, bossLookOf, paradeFrame } from './pix/bosses.js';
 import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas, sourceRaster, combatIconRaster } from './pix/atlas.js';
 import { createHDSource } from './pix/hd.js';
@@ -3283,9 +3283,17 @@ export function createRenderer(cvs, opt = {}) {
     if (b.clash) return B.stomp[((time * 6) | 0) & 1];
     return B.walk[((time * 4 * (b.enraged ? 1.25 : 1)) | 0) & 3];
   }
-  function bossBody(s, base) {
-    const look = bossLookOf(s, curBid);
-    return look && atlas.has(look) ? look : base;
+  // The same object-based resolution is used by the body, hit silhouette and cut-in.
+  // Until an approved sheet is actually baked, keep the existing product fallback.
+  function bossSprite(s, b) {
+    const def = b?.def;
+    const mid = isMidBossDef(def);
+    const base0 = skinOf(mid ? 'brute' : 'boss', curBid);
+    const base = atlas.has(base0) ? base0 : (mid ? 'brute' : 'boss');
+    const objectArt = atlas.hdOn && Object.hasOwn(C1_BOSS_ATLAS, def) && atlas.isHD(def);
+    const look = mid ? '' : bossLookOf(s, curBid);
+    const body = objectArt ? def : (look && atlas.has(look) ? look : base);
+    return { mid, base, body, objectArt, parade: body === PARADE_BOSS };
   }
   function drawBoss(s, b, lag, bio) {
     const walking = b.hp > 0 && !b.clash && !(b.stun > 0) && !b.dash;   // 넉백으로 비틀거리는 동안 · 돌진(겨누기 · 들이받기 — 93절) 중에는 걸음으로 앞당겨 그리지 않는다
@@ -3306,11 +3314,7 @@ export function createRenderer(cvs, opt = {}) {
         ctx.fillRect(Math.round(cx + Math.cos(a) * rx - d / 2), Math.round(cy + Math.sin(a) * ry - d / 2), d, d);
       }
     }
-    // Interim distinct animated body; final six midboss sheets belong to BT-S.
-    const mid = isMidBossDef(b.def);
-    const bs0 = skinOf(mid?'brute':'boss', curBid), bs = atlas.has(bs0) ? bs0 : (mid?'brute':'boss');
-    const body = mid ? bs : bossBody(s, bs);
-    const parade = body === PARADE_BOSS;
+    const { mid, base: bs, body, objectArt, parade } = bossSprite(s, b);
     const sh = atlas.sheet(body);
     const want = (P.s * (mid?5.2:6.4)) / (sh.frames[0][0].h - 2);
     const st = pickStep(Math.min(1, want), lodBoss, STEPS4);
@@ -3345,18 +3349,18 @@ export function createRenderer(cvs, opt = {}) {
     const fr = bossFrame(s, b);
     // 피격: 흰 실루엣을 반투명(50%)으로 덧칠, 0.5초에 한 번(V9). 쓰러질 때의 두 번 번쩍임도 움직임 줄이기면 끈다(T10)
     const dt0 = bossDeath ? time - bossDeath.t0 : 9;
-    const spriteFrame = mid ? (fr < 4 ? fr : 1) : parade ? paradeFrame(fr, b.hp / b.max, dt0) : fr;
+    const spriteFrame = mid && !objectArt ? (fr < 4 ? fr : 1) : parade ? paradeFrame(fr, b.hp / b.max, dt0) : fr;
     const white = b.hp > 0 ? flashBoss.on(-1, b.hitT, s.t, time, reduce) : !reduce && !!bossDeath && (dt0 < 0.05 || (dt0 > 0.4 && dt0 < 0.45));
     const scale = projectedScale(want);
     atlas.draw(ctx, body, spriteFrame, px, py, 0, body === bs && b.enraged ? 'rage' : '', scale);
     if (white) {
       const ga = ctx.globalAlpha;
       ctx.globalAlpha = ga * 0.5;
-      atlas.draw(ctx, parade ? body : bs, spriteFrame, px, py, 0, 'white', scale);
+      atlas.draw(ctx, objectArt || parade ? body : bs, spriteFrame, px, py, 0, 'white', scale);
       ctx.globalAlpha = ga;
     }
     // 정예(5의 배수)·대왕(10의 배수): 머리에 왕관(자세마다 자리, 줄인 단계면 그 배율로) + 기운 반짝이 — 그림만
-    const tier = parade || mid ? null : BOSS_TIER[bossTag];
+    const tier = objectArt || parade || mid ? null : BOSS_TIER[bossTag];
     if (tier) {
       const c = BOSS_CROWN[bs] && BOSS_CROWN[bs][fr];
       if (c && atlas.has(tier.crown)) atlas.draw(ctx, tier.crown, c[2], px + c[0] * scale, py + c[1] * scale, 0, bossTag === 'hard' ? curBid : '', scale);
@@ -5013,10 +5017,8 @@ export function createRenderer(cvs, opt = {}) {
       const xx = BW + 30 - (((i * 53 + time * 420) % (BW + 60)));
       ctx.fillRect(Math.round(xx) + slide, yy, 14 + (i % 3) * 8, 1);
     }
-    const mid = isMidBossDef(s.boss?.def);
-    const bs0 = skinOf(mid?'brute':'boss', curBid), bs = atlas.has(bs0) ? bs0 : (mid?'brute':'boss');
-    const body = mid ? bs : bossBody(s, bs);
-    const pose = mid ? 1 : FR.boss.roar[((time * 8) | 0) & 1];
+    const { mid, body, objectArt } = bossSprite(s, s.boss);
+    const pose = mid && !objectArt ? 1 : FR.boss.roar[((time * 8) | 0) & 1];
     const fr = atlas.get(body, body === PARADE_BOSS ? paradeFrame(pose) : pose, 3);
     const bx = slide + BW - 8 - fr.w, by = y0 + hh - 3 - fr.h;
     ctx.drawImage(fr.img, fr.sx, fr.sy, fr.w, fr.h, bx, Math.max(y0 + 1, by), fr.w, fr.h);
