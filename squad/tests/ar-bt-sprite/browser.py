@@ -35,7 +35,7 @@ PRODUCT_LANE_HASH = """() => {
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
     mode = os.getenv('BT_SPRITE_REVIEW_MODE', 'all')
-    if mode != 'legacy':
+    if mode in ('all', 'boss'):
         # #461: exercise the actual atlas with all held candidates, without activating them.
         page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
         page.on("pageerror", lambda e: errors.append(f"boss candidate pageerror: {e}"))
@@ -80,12 +80,14 @@ with sync_playwright() as pw:
             print("BT-D candidate atlas", name, "11 frames HD+low PASS", flush=True)
         page.close()
 
-        # Preview all 18 identities through the same battle renderer, still with HOLD bindings.
+    if mode in ('all', 'product'):
+        # With the generated registry, test actual product resolution (no candidate injection).
+        preview = 'bossArt=1&' if mode == 'all' else ''
         page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
         page.on("pageerror", lambda e: errors.append(f"boss battle pageerror: {e}"))
         page.on("console", lambda m: errors.append(f"boss battle console.{m.type}: {m.text}") if m.type == "error" else None)
         page.route("https://fonts.googleapis.com/**", lambda route: route.fulfill(status=200, content_type="text/css", body=""))
-        page.goto(base + "/testlab/index.html?bossArt=1&scenario=boss&level=1&troops=50&hdArt=1&auto=1")
+        page.goto(base + f"/testlab/index.html?{preview}scenario=boss&level=1&troops=50&hdArt=1&auto=1")
         page.wait_for_function("window.__bossReview && document.getElementById('status').textContent.startsWith('실행')", timeout=40000)
         reps = page.evaluate("""async () => {
           const { c1BossDef, C1_LEVELS } = await import('./assets/c1.js');
@@ -116,7 +118,7 @@ with sync_playwright() as pw:
         page.on("console", lambda m: errors.append(f"P01 console.{m.type}: {m.text}") if m.type == "error" else None)
         page.route("https://fonts.googleapis.com/**", lambda route: route.fulfill(status=200, content_type="text/css", body=""))
         for level in (1,5,10,14,15):
-            page.goto(f"{base}/testlab/index.html?bossArt=1&scenario=stage&level={level}&troops=11&fire=0&weapon=rifle&hdArt=1&auto=1&speed=4")
+            page.goto(f"{base}/testlab/index.html?{preview}scenario=stage&level={level}&troops=11&fire=0&weapon=rifle&hdArt=1&auto=1&speed=4")
             page.wait_for_function("window.__bossReview && document.getElementById('status').textContent.startsWith('실행')", timeout=40000)
             page.wait_for_function("window.__bossReview().phase==='arena'||window.__bossReview().phase==='won'||window.__bossReview().phase==='lost'", timeout=90000)
             state=page.evaluate("window.__bossReview()")
@@ -129,7 +131,7 @@ with sync_playwright() as pw:
             print("BT-D P01 actual stage",level,state["def"],state["phase"],"settlement",state["settlement"],flush=True)
         page.close()
 
-    if mode != 'boss':
+    if mode in ('all', 'legacy'):
         for label, opts in [("mobile", dict(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)),
                             ("desktop", dict(viewport={"width": 1280, "height": 900}, device_scale_factor=1))]:
             page = browser.new_page(**opts)
