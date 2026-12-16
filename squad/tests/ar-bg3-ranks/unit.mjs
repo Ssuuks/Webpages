@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {bg3RankNames,bg3RankSources} from '../../testlab/bg3-ranks.js';
 import {createBG3PilotSource,createBG3CodeSource} from '../../testlab/bg3.js';
+import {hdSheetSource} from '../../assets/pix/atlas.js';
 import {TIER} from '../../assets/render.js';
 import {readFileSync} from 'node:fs';
 
@@ -21,13 +22,14 @@ test('BG3-03 uses 8 full unique HD3 poses and engine-compatible bottom-center an
   for(const tier of TIER.slice(1)){
     const source=bg3RankSources()[tier.sheet];
     assert.equal(source.s,3);
+    assert.equal(hdSheetSource(tier.sheet,source),source,'legacy atlas must accept the candidate; no silent fallback');
     assert.equal(source.frames.length,8);
     assert.deepEqual(source.animation,{mode:'advance-fire',fps:tier.fps,idle:0,phaseGroups:4});
     const {w,h,data}=source.px;
     const signatures=new Set();
     for(const [x,y,fw,fh,ax,ay] of source.frames){
       assert.ok(fw*8<=w&&fh<=h&&y===0);
-      assert.equal(ay/3,tier.h-1+(tier.h===22?1:0));
+      assert.equal(ay/3,tier.h-1);
       assert.equal(ax/3,tier.w/2);
       const box=[fw,fh,0,0],bytes=[];
       for(let j=0;j<fh;j++)for(let i=0;i<fw;i++){
