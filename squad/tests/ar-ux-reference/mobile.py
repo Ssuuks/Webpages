@@ -17,7 +17,10 @@ with sync_playwright() as pw:
             target = "village" if state == "village-guard" else state
             query = "?guard=1" if state == "village-guard" else ""
             page.goto(base + "/testlab/ux-reference.html" + query + "#" + target)
+            page.reload()
             page.wait_for_selector(".ux445[data-ready=true]")
+            page.wait_for_selector('#'+target, state='attached')
+            assert page.locator('#'+target).get_attribute('hidden') is None
             page.evaluate("document.fonts.ready")
             page.wait_for_function("""() => [...document.images].every(i=>i.complete && i.naturalWidth>0)""")
             assert not errors, errors
