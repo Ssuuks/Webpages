@@ -65,8 +65,8 @@ UX-E02~04는 화면별 수직 슬라이스로 연속 수행 가능하며 모든 
 | 공통/메인 | assets/main.js: show/goTitle/openBuilding/act/ownerAct; app/product.js의 읽기 projection 및 dispatch | 공통 UX와 Adapter 이미 존재; 재작성 금지. 열린 PR 조정 후 실제 P01 navigation 확인 |
 | 월드/출전/정산 | main.js: renderLevels/tryStart/beginOwned/finishNow/resultToTown | 제품 경로 존재; P01 15판과 115판 통합 조작 미실행 |
 | 마을 | townview.js/vd04map.js, #411/#447 | 지도 렌더러 머지, 정착·성장 후보 미머지. VD owner 선행; 별도 복제 금지 |
-| 시설/방어 | fortview.js/raidview.js → M03, 출격 및 정산 | 기존 화면·명령 확인; 실제 unlock/구매/복귀 조작 검증 잔여 |
-| 파견/연구/의뢰 | matesview.js/fieldview.js → M02/M05 | 기존 화면·명령 확인; 실제 unlock/선택/보상 검증 잔여; 새 콘텐츠 해금 규칙 변경 금지 |
+| 시설/방어 | fortview.js/raidview.js → M03, 출격 및 정산 | 기존 M03 화면/명령 재사용; 시설 건설·복구, 막사 관리 pending/거절/확정 후 재조회 보완. 실제 전투·정산 검증 잔여 |
+| 파견/연구/의뢰 | matesview.js/fieldview.js → M02/M05 | 연구 선택 pending/거절/확정 후 재조회 보완. 실제 파견·의뢰·보상 검증 잔여; 새 해금 규칙 변경 금지 |
 | 영웅/편성 | matesview.js/main.js → M02 | 기존 명령 연결 확인, #423 편집 중; 중복 금지. 실제 성장·편성 검증 잔여 |
 | 인벤토리/상점 | decoview.js → M05; main.js 기존 판내 아이템/보급 | 이번 E02~04 부분 개선: 구매 잠금/잔액 표시, pending 중 중복 입력 방지, 실패·확정 후 projection 다시 읽기. 일반 인벤토리 신규 기능은 승인 범위 확인 필요 |
 | VN/인연/모닥불 | storyview.js/main.js/bond.js → N01~03; #396 merged, #449 open | 신규 데이터 반영 대기; 대화/선택/스킵/복귀 및 신규 원고 E05 미검증 |
@@ -79,3 +79,11 @@ UX-E02~04는 화면별 수직 슬라이스로 연속 수행 가능하며 모든 
 - E02~04: `assets/decoview.js` 제품 모듈 수정. 기존 `ctx.data()` / `ctx.village()` 유지, 게임 규칙/지급/저장 수정 없음. 실제 M05의 기존 명령(type, expectedCount/expectedId)을 그대로 사용. `tests/ux-e/deco-ui.mjs` 격리 DOM/port 시험은 실제 변경 소스와 동일 시험 로직을 JS 환경에서 실행해 PASS(잠금, 잔액, 중복 클릭, 구매·배치·제거, 거절 후 갱신). fixture는 시험 전용. Node 전체 실행/브라우저/실제 M05 transaction은 미실행.
 - E05: HOLD — P01 신규 시작→출격→전투→정산→VN→정착→성장→재출격 실제 브라우저 증거가 아직 없음. #411/#447/#449/#423 담당과 공통 main/index 변경을 조정하고, P01 슬라이스부터 실기 검수. 이후 승인 C1/P0/P1 확대. 디자인 QA-08 및 구 저장 호환은 범위 외.
 - 신규 프레임워크, 별도 UX 원장, 어셋 변경 없음. 다음 구현은 독립 시설/연구 및 공통 흐름 결손의 실제 원인을 확인한 뒤 기존 owner에서 최소 수정. UX-P에는 현재 DOM/command 경계 및 이 작업판을 인계.
+
+### UX-E02~04 후속 — 시설·수비대·연구
+
+- `fortview.js`: 건설/강화와 재화 복구가 동일 화면 pending을 공유. 복구 명령에는 표시 당시 scar/sleep을 보내고 실행 중에는 무료 복구 출격도 차단. 성공/거절/예외 후 기존 권위 projection 재조회. 기존 M03 및 출격 호출은 유지.
+- `raidview.js`: 막사 모집·장비·승급·훈련·장착·제작 명령의 화면 내 중복 실행 차단, 기존 결과를 바탕으로 재화·병력 갱신. 실패 시 안내 및 재조회. 방어 브리핑 출격/정산 로직은 이번 변경에서 제외.
+- `fieldview.js`: 연구 선택의 동시 입력 및 동일 선택 재전송 방지. 완료/실패 후 실제 projection 재조회, 기존 무료 연구 갈래 변경 및 M05 계약 유지.
+- `tests/ux-e/service-ui.mjs`: 실제 변경 모듈의 격리 DOM/port 시험 3/3 PASS(연구·시설·막사). 기존 꾸미기 시험과 같은 수준. JS 실행 환경에서 시험 로직 수행, Node CI/브라우저 및 실제 M03/M05 transaction 미실행. fixture에 필요한 structuredClone/RAID를 보충하여 재검증함.
+- 기준 main 변화 없음. #451 동일 Draft에 누적. #411/#447/#423은 mergeable=false, #449는 mergeable=true이나 모두 open. 해당 PR의 main/index/공유 화면 변경은 미수정. P01 통합 E05는 여전히 HOLD.
