@@ -76,6 +76,7 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
   const boardList = $('fieldQuestList');
   const labRows = $('fieldLabRows');
   let region = 0;
+  let researchBusy = false;
 
   const tabs = BIOMES.map((_, i) => {
     const button = el('button', 'field-region-button');
@@ -146,20 +147,12 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
         const picked = row.pick === option.id;
         const button = el('button', 'field-choice');
         button.type = 'button';
-        button.disabled = !row.can;
+        button.disabled = researchBusy || !row.can || picked;
         button.setAttribute('aria-pressed', String(picked));
         button.append(el('b', '', option.name), el('span', 'field-effect', option.text));
         if (picked) button.append(el('small', 'field-state', '✓ 선택됨'));
         button.addEventListener('click', () => {
-          village({ type: 'choose-research', row: row.n, id: option.id }).then((result) => {
-            if (!result.ok) {
-              if (!result.storage) sfx.deny();
-              if (result.why) toast(result.why);
-              return;
-            }
-            sfx.click();
-            renderLab(option.id);
-          });
+          if (!picked && row.can) void chooseResearch(row.n, option.id);
         });
         choices.append(button);
         if (option.id === focusId) focus = button;
@@ -168,6 +161,27 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
       labRows.append(item);
     }
     focus?.focus({ preventScroll: true });
+  }
+
+  async function chooseResearch(row, id) {
+    if (researchBusy) return;
+    researchBusy = true;
+    try {
+      renderLab();
+      const result = await village({ type: 'choose-research', row, id });
+      if (result.ok) sfx.click();
+      else if (!result.storage) {
+        sfx.deny();
+        toast(result.why || '연구 상태가 바뀌었어요. 다시 확인해 주세요.');
+      }
+    } catch (error) {
+      console.warn('research command failed', error);
+      sfx.deny();
+      toast('처리하지 못했어요. 다시 시도해 주세요.');
+    } finally {
+      researchBusy = false;
+      renderLab();
+    }
   }
 
   function renderDawn() {
