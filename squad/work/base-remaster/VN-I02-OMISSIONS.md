@@ -1,0 +1,103 @@
+# VN-I02 content handoff
+
+## Delivered
+
+- Compiled 285 playable scene definitions (43 C1 main scenario scenes and 242 cast scenes: 14 lifecycle/join, 43 bond, 159 daily, 26 camp).
+- Scenario sources are exact blocks from SCENARIO.md; cast scene prose is read from owner Markdown. C1 cast selection records the user's VN-I02 approval in the intake while leaving owner Markdown unchanged. Dialogue remains verbatim; authoring directions are filtered from narration, and inline named speech is assigned to its source speaker.
+- Runtime trigger conditions are derived from the source anchors and existing game facts. Each output frame has a Manifest region, background, actor slots and one of the five supported expressions.
+- Scene totals by Manifest region: C1-P01: 83, C1-P02: 59, C1-P03: 30, C1-P04: 41, C1-P05: 36, C1-P06: 36. TestLab and the product scene engine read the same generated catalog.
+- The shipped backgrounds match Manifest regionId P01–P06; town states use town-plaza, town-night, town-lit and town-campfire.
+
+## Excluded source blocks
+
+- Reference-only lifecycle blocks and C2-gated scripts remain unpublished. Pair manuscripts are separate from the requested join/bond/daily/camp scope.
+- Three Penguin camp records contain prompts without authored answer/reply text; they use neutral numbered choices without invented dialogue.
+- Eutteum daily manuscripts require a plaza visitor/settlement route that is not present in C1 product state. They remain listed below instead of adding a new feature.
+- Full-body fallback voices: urak → mungchi, p01Elder → fox, resident → fox, chief → fox, bcast → fox, bogeul → sprite, hareuruk → newt; the mapped replacement emotion assets are present.
+
+- br_mungchi_discover — reference-only; C1-P01 EP1 reference
+- br_mungchi_daily_15 — C2-gated; C2-P01
+- br_mungchi_pair_penguin_01 — after_settle_next_phase
+- br_mungchi_pair_penguin_02 — later_context
+- br_fox_daily_17 — C2-gated; C2-P01
+- br_fox_pair_bori_01 — both_eligible_present
+- br_fox_pair_bori_02 — C2-gated; C2-P01
+- br_fox_pair_nabi_01 — after_settle_next_phase
+- br_fox_pair_nabi_02 — C1-P04
+- br_bori_daily_13 — C2-gated; C2-P01
+- br_bori_daily_16 — C2-gated; C2-P04
+- br_bori_pair_puppy_01 — after_both_eligible_and_existing_guard
+- br_nabi_bond_04 — C2-gated; joined(nabi) AND 기존 단계 p>=60 및 syncBond 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료
+- br_nabi_bond_05 — C2-gated; joined(nabi) AND 기존 단계 p>=100 및 syncBond 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료
+- br_nabi_camp_03 — C2-gated; joined(nabi) AND 기존 campWho/campInfo/q 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료
+- br_nabi_daily_10 — C2-gated; C2-P01
+- br_nabi_daily_17 — C2-gated; C2-P04
+- br_nabi_daily_20 — C2-gated; C2-P04
+- br_nabi_pair_sprite_01 — C2-gated; C2-P01
+- br_penguin_daily_20 — C2-gated; C2-P01
+- br_penguin_pair_nabi_01 — C1-P02 L15 이후 두 인물 정착
+- br_penguin_pair_nabi_02 — C1-P02 L15 이후 충분한 생활 진척; EP 세부 HOLD
+- br_penguin_pair_nabi_03 — after_both_eligible_and_existing_guard
+- br_penguin_pair_cat_01 — after_settle_next_phase
+- br_penguin_pair_cat_02 — C1-P04
+- br_cat_daily_10 — C2-gated; C2-P01
+- br_cat_daily_11 — C2-gated; C2-P01
+- br_cat_daily_13 — C2-gated; C2-P04
+- br_cat_daily_19 — C2-gated; C2-P04
+- br_cat_pair_newt_01 — C1-P05 after newt join and existing guard
+- br_cat_pair_newt_02 — after_both_eligible_and_existing_guard
+- br_sprite_daily_12 — C2-gated; C2-P01
+- br_sprite_daily_15 — C2-gated; C2-P01
+- br_sprite_daily_18 — C2-gated; C2-P04
+- br_sprite_pair_bori_01 — C1-P04_L11_19_after_settle
+- br_sprite_pair_bori_02 — C2-gated; C2-P01
+- br_sprite_pair_cat_01 — actual_pairLine_first_match_both_public_s3
+- br_sprite_pair_newt_01 — C1-P05 L11~19
+- br_newt_discover — reference-only; C1-P05 L5 join_newt reference
+- br_newt_daily_11 — C2-gated; C2-P01
+- br_newt_pair_fox_01 — after_settle_next_phase
+- br_newt_pair_fox_02 — C2-gated; C2-P01
+- join_puppy — C2-gated; C2-P01
+- br_puppy_daily_16 — C2-gated; C2-P01
+- br_puppy_pair_mungchi_01 — both_eligible_present
+- br_puppy_pair_mungchi_02 — after_settle_next_phase
+- br_puppy_pair_mungchi_03 — after_both_eligible_and_existing_guard
+- br_eutteum_discover — C1-END
+- br_eutteum_join — C2-gated; C2-END
+- br_eutteum_bond_01 — C2-gated; joined(eutteum) AND syncBond 순서 p>=0 AND C2 엔딩 완료
+- br_eutteum_bond_02 — C2-gated; joined(eutteum) AND syncBond 순서 p>=10 AND C2 엔딩 완료
+- br_eutteum_bond_03 — C2-gated; joined(eutteum) AND syncBond 순서 p>=30 AND C2 엔딩 완료
+- br_eutteum_bond_04 — C2-gated; joined(eutteum) AND syncBond 순서 p>=60 AND C2 엔딩 완료
+- br_eutteum_bond_05 — C2-gated; joined(eutteum) AND syncBond 순서 p>=100 AND C2 엔딩 완료
+- br_eutteum_camp_01 — joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=0
+- br_eutteum_camp_02 — joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=1
+- br_eutteum_camp_03 — joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=2
+- br_eutteum_daily_01 — C1-END
+- br_eutteum_daily_02 — C1-END
+- br_eutteum_daily_03 — C1-END
+- br_eutteum_daily_04 — after_settle_next_phase
+- br_eutteum_daily_05 — C1-END
+- br_eutteum_daily_06 — after_settle_next_phase
+- br_eutteum_daily_07 — after_settle_next_phase
+- br_eutteum_daily_08 — later_context
+- br_eutteum_daily_09 — C1-END
+- br_eutteum_daily_10 — C1-END
+- br_eutteum_daily_11 — later_context
+- br_eutteum_daily_12 — after_settle_next_phase
+- br_eutteum_daily_13 — after_settle_next_phase
+- br_eutteum_daily_14 — after_settle_and_existing_guard
+- br_eutteum_daily_15 — after_settle_next_phase
+- br_eutteum_daily_16 — C2-gated; C2-P01
+- br_eutteum_daily_17 — after_settle_next_phase
+- br_eutteum_daily_18 — later_context
+- br_eutteum_daily_19 — after_settle_and_existing_guard
+- br_eutteum_pair_mungchi_01 — both_eligible_present
+- br_eutteum_pair_fox_01 — after_settle_next_phase
+- br_eutteum_pair_bori_01 — later_context
+- br_eutteum_pair_newt_01 — after_settle_next_phase
+- br_eutteum_pair_cat_01 — after_settle_next_phase
+- br_eutteum_pair_nabi_01 — C2-gated; C2-P01
+- br_eutteum_pair_penguin_01 — after_settle_next_phase
+- br_eutteum_pair_sprite_01 — later_context
+- br_eutteum_pair_puppy_01 — C1-P04
+- br_eutteum_pair_click_01 — C2-gated; later_context
