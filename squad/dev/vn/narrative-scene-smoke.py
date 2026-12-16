@@ -72,10 +72,18 @@ for name, scene, who, background in boss_links:
          "form": "general", "file": boss_files[(who, "general")]},
     ]})
 for name, scene, who, background, text in finals:
-    cases.append({"name": name, "scene": scene, "sizes": wide, "steps": [
-        {"text": text, "background": background, "actor": who,
-         "form": "king", "file": boss_files[(who, "king")]},
-    ]})
+    steps = [{"text": text, "background": background, "actor": who,
+              "form": "king", "file": boss_files[(who, "king")], "count": 1}]
+    if name == "king-p05":
+        steps = [
+            {"text": "화르륵이 넘쳐흐르는", "background": background, "actor": who,
+             "form": "king", "count": 1},
+            *steps,
+            {"text": "뭘 만들려고 돌리는 겐가?", "background": background, "actor": "newt", "count": 2},
+            {"text": "뭐든! 돌리다 보면", "background": background, "actor": who,
+             "form": "king", "count": 1},
+        ]
+    cases.append({"name": name, "scene": scene, "sizes": all_sizes if name == "king-p05" else wide, "steps": steps})
 
 server = None
 base = os.environ.get("VN_SCENE_BASE_URL")
@@ -163,8 +171,12 @@ try:
                         assert box and box["y"] >= -1 and box["x"] < width and box["x"] + box["width"] > 0, (case["name"], width, box)
                         if actors.count() == 1:
                             assert box["x"] >= -1 and box["x"] + box["width"] <= width + 1, (case["name"], width, box)
+                    if step.get("count") is not None:
+                        expect(actors).to_have_count(step["count"])
                     if step.get("form"):
-                        expect(page.locator(f'#storyVN .vn-boss[data-actor="{expected_actor}"]')).to_be_visible()
+                        expect(page.locator(f'#storyVN .vn-boss.vn-center[data-actor="{expected_actor}"]')).to_be_visible()
+                        expect(actors).to_have_count(1)
+                        expect(page.locator("#storyVN")).to_have_attribute("data-cast", "1")
                     if step["background"] != "black":
                         bg_filter = bg.evaluate("e=>getComputedStyle(e).filter")
                         if actors.count():
