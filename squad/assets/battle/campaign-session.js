@@ -4,6 +4,7 @@ import {createBattle, restoreBattle} from './runtime.js';
 import {questFactsFromBattle} from './campaign-quest-facts.js';
 import {productRequiredAhead, projectWeaponModifiers,CAMPAIGN_CRATE_RANK,supportCoinMultiplier,bossGrade,bodyWeaponId} from './product.js';
 import {nice} from '../kernel/math.js';
+import {c1BossDef} from '../c1.js';
 import {LANES} from './terrain.js';
 import {MAX_N, ROAD} from './geometry.js';
 import {MAX_MAGNITUDE, MAX_RATE} from './l2/engine.js';
@@ -123,7 +124,8 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
   if (!kinds.has(kind)||!Number.isFinite(bossGap)||bossGap<=0||!Number.isSafeInteger(fire)||fire<0)
     throw new TypeError('Invalid campaign launch metadata');
   const {stage,rewards}=projectCampaignStage(content,level);
-  const boss=get(content,'bboss','bboss:'+biome).id;
+  const selected=kind==='campaign' ? c1BossDef(level.L,level.cycle??1) : null;
+  const boss=get(content,'bboss',selected??'bboss:'+biome).id;
   const mode={win:'boss',kind,level:level.L,cycle:level.cycle??1,tag:level.tag,grade:bossGrade(level.tag),
     arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp,speed:level.params.bossWalk}};
   validateArena(content,mode);
