@@ -596,7 +596,7 @@ test('Boss warning and judgement use widened catalog attack geometry',async()=>{
 test('BT-C: real C1 campaign launches the selected bosses; non-campaign modes retain their selection',()=>{
   const cases=[[1,'mid-lost-giant'],[5,'desert'],[10,'desert'],[14,'mid-lost-giant'],[15,'desert'],
     [16,'mid-yeti'],[20,'snow'],[25,'snow'],[30,'snow'],[35,'snow'],
-    [40,'mid-demolition'],[55,'city'],[70,'mid-mycelium'],[75,'forest'],
+    [40,'mid-demolition'],[45,'city'],[46,'mid-demolition'],[55,'city'],[70,'mid-mycelium'],[71,'forest'],[72,'mid-mycelium'],[75,'forest'],
     [90,'mid-coal'],[91,'lava'],[94,'mid-coal'],[95,'lava'],[105,'mid-conductor'],[106,'park'],[115,'park']];
   for(const [L,id] of cases){
     const b=launch(L,1,{kind:'campaign'});
