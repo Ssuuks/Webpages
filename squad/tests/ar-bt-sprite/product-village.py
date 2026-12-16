@@ -56,7 +56,7 @@ with sync_playwright() as pw:
     def shot(name):
         page.screenshot(path=str(out/f"product-l15-{name}.png"),animations="disabled")
     allowed={"난이도가 새로 맞춰졌어요":"알겠어요","마을과 이야기가 생겼어요":"알겠어요","1회차 엔딩":"확인","진행을 지키는 방법":"다음에"}
-    def advance_until(selector):
+    def advance_until(selector, *, accept_play=False):
         for _ in range(240):
             if page.locator("#scrNotice").is_visible():
                 title=page.locator("#noticeTitle").inner_text()
@@ -83,20 +83,27 @@ with sync_playwright() as pw:
                     if loc.is_visible() and loc.is_enabled():
                         loc.tap(timeout=2000)
                         break
+            elif accept_play and page.evaluate("window.__squad?.mode === 'play'"):
+                return "play"
             elif page.locator(selector).is_visible():
-                return
+                return "selector"
             page.wait_for_timeout(250)
         raise AssertionError(("route did not reach",selector,page.evaluate("window.__squad?.mode")))
     advance_until("#landingPlay")
     page.locator("#landingPlay").tap()
     advance_until("#levelGrid .lv.cur")
     shot("pre-village")
-    page.locator("#levelGrid .lv.cur").tap()
-    advance_until("#cardGo")
-    expect(page.locator("#cardL")).to_have_text("15")
+    # Enable the existing BR bot before the sortie: normal cards without a
+    # quest auto-launch, while quest cards require a ready button tap.
     page.evaluate("window.__squad.auto=true")
-    page.wait_for_function("!document.getElementById('cardGo').classList.contains('off')",timeout=60000)
-    page.locator("#cardGo").tap()
+    page.locator("#levelGrid .lv.cur").tap()
+    route = advance_until("#scrCard #cardGo:not(.off)", accept_play=True)
+    if route == "selector":
+        expect(page.locator("#cardL")).to_have_text("15")
+        page.locator("#cardGo").tap()
+    page.wait_for_function("window.__squad?.mode === 'play'", timeout=60000)
+    expect(page.locator("#hudL")).to_have_text("15")
+    print(f"BT-D L15 actual sortie via {route}", flush=True)
     page.wait_for_function("window.__squad.state?.boss?.def==='bboss:desert-king' && window.__squad.hd.baked.includes('bboss:desert-king')",timeout=180000)
     shot("king")
     expect(page.locator("#scrResult")).to_be_visible(timeout=240000)
