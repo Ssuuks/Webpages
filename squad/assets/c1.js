@@ -26,7 +26,29 @@ export const isWorldEnd = (L) => localOf(L) === worldSize(worldOf(L));
 export const isWorldStart = (L) => localOf(L) === 1;
 /* 지역 w(0부터)의 전역 레벨 */
 export const levelAt = (w, local) => worldStart(w) + local - 1;
-/* 1회차 P01을 깼다(정착 · 최초 마을) — 1회차 진행 maxL로 */
+// Campaign encounter identity is independent of level difficulty. C1 only.
+const C1_BOSS_ROWS = Object.freeze([
+  ['desert','mid-lost-giant','길 잃은 거인'],
+  ['snow','mid-yeti','설인'],
+  ['city','mid-demolition','철거 작업자'],
+  ['forest','mid-mycelium','균사 거인'],
+  ['lava','mid-coal','석탄 노동 거인'],
+  ['park','mid-conductor','악단 지휘자'],
+]);
+// Explicit story encounters: P01 L5/L10 approved; P02 existing named encounters;
+// P05 EP4 rescue confrontation (last stage of L16~19); P06 EP4 entry (L11).
+// P03/P04: the named boss only fights at the finale in the current story.
+const C1_NAMED_ENCOUNTERS = new Set([5,10,20,25,30,94,106]);
+export function c1BossDef(L, cycle=1) {
+  if (cycle !== 1 || !Number.isInteger(L) || L < 1 || L > C1_LEVELS) return null;
+  const [named,mid] = C1_BOSS_ROWS[worldOf(L)];
+  return 'bboss:' + (isWorldEnd(L) || C1_NAMED_ENCOUNTERS.has(L) ? named : mid);
+}
+export const isMidBossDef = def => typeof def === 'string' && def.startsWith('bboss:mid-');
+export function midBossLabel(def) {
+  return C1_BOSS_ROWS.find(row => 'bboss:'+row[1] === def)?.[2] ?? null;
+}
+ /* 1회차 P01을 깼다(정착 · 최초 마을) — 1회차 진행 maxL로 */
 export const P01_END = C1_WORLDS[0];
 export const settledBy = (maxL) => (maxL | 0) > P01_END;
 /* 1회차 방어 행렬 k(1~12)의 경보가 오는 레벨: 이 레벨을 처음 깨면(첫 경보 = P02 L5 승리 뒤). 마지막(대왕 행렬)은 P06 L15 */
