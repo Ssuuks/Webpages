@@ -10,13 +10,16 @@ import {infantrySource} from './bg3-infantry.js';
 export function createBG3CodeSource(){
   return createHDSource({}, {enabled:false});
 }
-export function createBG3PilotSource(sheets={}){
-  const sources={soldier:infantrySource(),...Object.fromEntries(Object.entries(sheets).map(([key,art])=>[key,matrixHDSource(art)]))};
-  const names=Object.keys(sources);
-  return {enabled:true,get:n=>Object.hasOwn(sources,n)?sources[n]:null,names:()=>[...names],boot:()=>[...names],regionOf:()=>'',load:async requested=>requested.filter(n=>Object.hasOwn(sources,n)),loadEnv:async()=>null,hasEnv:()=>false,loaded:[...names],failed:[]};
+export function createBG3PilotSource({heroWalkSources=null,...extra} = {}){
+  const sources=new Map([['soldier',infantrySource()]]);
+  for(const [id,source] of [...Object.entries(extra), ...(heroWalkSources??[])]) {
+    sources.set(id,source?.px ? source : matrixHDSource(source));
+  }
+  const names=()=>[...sources.keys()];
+  return {enabled:true,get:n=>sources.get(n)??null,names,boot:names,regionOf:()=>'',load:async ns=>ns.filter(n=>sources.has(n)),loadEnv:async()=>null,hasEnv:()=>false,loaded:names(),failed:[]};
 }
-export function createBG3Renderer(canvas,pilot=false,sheets={}){
-  if(pilot)return createRenderer(canvas,{hdSource:createBG3PilotSource(sheets),bg3Pilot:true,bg3CommonEnemies:Object.keys(sheets)});
+export function createBG3Renderer(canvas,pilot=false,{sheets={},previewBoss={},previewFoeKeys=[],decorateSource=source=>source,gateRail}={}){
+  if(pilot)return createRenderer(canvas,{hdSource:decorateSource(createBG3PilotSource(sheets)),bg3Pilot:true,gateRail,previewBoss,bg3CommonEnemies:previewFoeKeys});
   const renderer=createRenderer(canvas,{hdSource:createBG3CodeSource()});
   // Also turn off the painted P01 far-ground override, which is gated on hdOn.
   renderer.setHD(false);
