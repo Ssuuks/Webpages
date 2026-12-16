@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           # 대표판의 기대 강화(EXPECT, core.expectAt) — 실제 코인으로 그만큼 사 보고 오른 단계를 기록한다
-          export BT_PLAY_EXPECT="$(node --experimental-default-type=module -e "
+          export BT_PLAY_EXPECT="$(node --input-type=module -e "
             const c=await import('./squad/assets/core.js');
             const o={};for(const L of (process.env.BT_PLAY_REP||'0').split(',').map(Number))o[L]=c.expectAt(L,1);
             console.log(JSON.stringify(o));")"

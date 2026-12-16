@@ -163,9 +163,9 @@ PRIME = """async ({last, up}) => {
   for(const id of ['start','fire','coin']){
     for(let i=0;i<(up[id]|0);i++){const r=await app.dispatch({type:'owner',owner:'M02',command:{type:'raise-upgrade',id}});if(!r.ok)break;}
   }
-  for(let i=0;i<(up.heroLv|0);i++){const r=await app.dispatch({type:'owner',owner:'M02',command:{type:'raise-lead',id:'mate:mungchi'}});if(!r.ok)break;}
+  for(let i=0;i<(up.heroLv|0)-1;i++){const r=await app.dispatch({type:'owner',owner:'M02',command:{type:'raise-lead',id:'mate:mungchi'}});if(!r.ok)break;}
   const g=app.game();
-  return {upgrades:g.roster?.upgrades??null, coins:g.wallet?.coin??g.wallet?.coins??null};
+  return {upgrades:g.roster?.upgrades??null, lead:(g.roster?.members?.["mate:mungchi"]?.level)??null};
 }"""
 
 
@@ -254,7 +254,12 @@ def drive(page, rec_levels, want_shots, stop, budget, tag):
                     if st["phase"] == "arena" and rec.get("arenaN") is None:
                         rec["arenaN"] = st["n"]; rec["bossMax"] = st["boss"]["max"]
                     if "boss" in want_shots.get(cur, ()) and not shots.get((cur, "boss")) and st["phase"] == "arena":
-                        page.wait_for_timeout(2500)
+                        page.wait_for_timeout(1200)
+                        for _ in range(6):  # 보스 첫 안내(판이 멈춘다)를 닫고 실제 보스전 화면을 찍는다
+                            if not advance(page):
+                                break
+                            page.wait_for_timeout(400)
+                        page.wait_for_timeout(2200)
                         shot(page, f"{tag}-L{cur:03d}-boss", log=True, width=390, near=(0.04, 0.10, 0.96, 0.70))
                         shots[(cur, "boss")] = 1
                 if "gate" in want_shots.get(cur, ()) and not shots.get((cur, "gate")) and (st["t"] or 0) > 6:
@@ -274,11 +279,12 @@ def drive(page, rec_levels, want_shots, stop, budget, tag):
             continue
         if mode == "result" or "scrResult" in st["screens"]:
             title = page.inner_text("#resTitle")
-            stars = page.locator("#resStars").inner_text() if page.evaluate(VISIBLE, "resStars") else ""
+            page.wait_for_timeout(1400)  # 별은 350ms+300ms 간격으로 하나씩 켜진다
+            stars = page.locator("#resStars span.on").count() if page.evaluate(VISIBLE, "resStars") else 0
             prim = page.inner_text("#resPrimary")
             rec = rec_levels.get(cur, {"L": cur})
             if not rec.get("done"):
-                rec.update(done=True, title=title, stars=stars.count("★") if "★" in stars else stars.strip(), primary=prim,
+                rec.update(done=True, title=title, stars=stars, primary=prim,
                            endN=st["n"], maxL=st["maxL"], coins=st["coins"], secs=round(time.time() - t0))
                 rec["bosses"] = sorted(rec.get("bosses", set()))
                 report("level", {"tag": tag, **rec})
