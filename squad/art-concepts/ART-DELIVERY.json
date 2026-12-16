@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "34c5e2bdebf6b0ec0c223d8fd298399f9f18c4d0",
+  "sourceCommit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4",
   "demands": [
     {
       "demandId": "demand.fullbody.bori.vn.pose.happy",
@@ -5082,6 +5082,234 @@
       "owner": "A1",
       "status": "READY",
       "notes": "기본 VN 전신 원화 확보 및 등록. 이 demand는 아트 파일 준비 상태만 기록하며 런타임 연결은 별도 작업 범위다."
+    },
+    {
+      "demandId": "demand.fullbody.urak.vn.general",
+      "assetKey": "fullbody.urak.vn.general",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "urak",
+      "refs": [
+        "actor:urak",
+        "battle-object:bboss:desert",
+        "source:squad/art-concepts/br-character/ap-boss-vn-manifest.json",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md#2.1",
+        "source:squad/art-concepts/br-boss/urak/DESIGN.md"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "P01 우락이 일반형 VN 전신. 서사 화자 ID urak를 유지하고 bboss:desert 형태를 기존 장면 art 경로에서 명시적으로 고른다. 일반형/진보스형은 별도 artKey이며 감정 표현과 혼용하지 않는다. 런타임 연결은 별도 작업."
+    },
+    {
+      "demandId": "demand.fullbody.urak.vn.king",
+      "assetKey": "fullbody.urak.vn.king",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "urak",
+      "refs": [
+        "actor:urak",
+        "battle-object:bboss:desert-king",
+        "source:squad/art-concepts/br-character/ap-boss-vn-manifest.json",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md#2.1",
+        "source:squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "P01 우락이 진보스형 VN 전신. 서사 화자 ID urak를 유지하고 bboss:desert-king 형태를 기존 장면 art 경로에서 명시적으로 고른다. 일반형/진보스형은 별도 artKey이며 감정 표현과 혼용하지 않는다. 런타임 연결은 별도 작업."
+    },
+    {
+      "demandId": "demand.fullbody.bingsu.vn.general",
+      "assetKey": "fullbody.bingsu.vn.general",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "bingsu",
+      "refs": [
+        "actor:bingsu",
+        "battle-object:bboss:snow",
+        "source:squad/art-concepts/br-character/ap-boss-vn-manifest.json",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md#2.1",
+        "source:squad/art-concepts/br-boss/bingsu/DESIGN.md"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "P02 빙수 일반형 VN 전신. 서사 화자 ID bingsu를 유지하고 bboss:snow 형태를 기존 장면 art 경로에서 명시적으로 고른다. 일반형/진보스형은 별도 artKey이며 감정 표현과 혼용하지 않는다. 런타임 연결은 별도 작업."
+    },
+    {
+      "demandId": "demand.fullbody.bingsu.vn.king",
+      "assetKey": "fullbody.bingsu.vn.king",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "bingsu",
+      "refs": [
+        "actor:bingsu",
+        "battle-object:bboss:snow-king",
+        "source:squad/art-concepts/br-character/ap-boss-vn-manifest.json",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md#2.1",
+        "source:squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "P02 빙수 진보스형 VN 전신. 서사 화자 ID bingsu를 유지하고 bboss:snow-king 형태를 기존 장면 art 경로에서 명시적으로 고른다. 일반형/진보스형은 별도 artKey이며 감정 표현과 혼용하지 않는다. 런타임 연결은 별도 작업."
+    },
+    {
+      "demandId": "demand.fullbody.jangchang.vn.general",
+      "assetKey": "fullbody.jangchang.vn.general",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "jangchang",
+      "refs": [
+        "actor:jangchang",
+        "battle-object:bboss:city",
+        "source:squad/art-concepts/br-character/ap-boss-vn-manifest.json",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md#2.1",
+        "source:squad/art-concepts/br-boss/jangchang/DESIGN.md"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "P03 와장창 일반형 VN 전신. 서사 화자 ID jangchang를 유지하고 bboss:city 형태를 기존 장면 art 경로에서 명시적으로 고른다. 일반형/진보스형은 별도 artKey이며 감정 표현과 혼용하지 않는다. 런타임 연결은 별도 작업."
+    },
+    {
+      "demandId": "demand.fullbody.jangchang.vn.king",
+      "assetKey": "fullbody.jangchang.vn.king",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "jangchang",
+      "refs": [
+        "actor:jangchang",
+        "battle-object:bboss:city-king",
+        "source:squad/art-concepts/br-character/ap-boss-vn-manifest.json",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md#2.1",
+        "source:squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "P03 와장창 진보스형 VN 전신. 서사 화자 ID jangchang를 유지하고 bboss:city-king 형태를 기존 장면 art 경로에서 명시적으로 고른다. 일반형/진보스형은 별도 artKey이며 감정 표현과 혼용하지 않는다. 런타임 연결은 별도 작업."
+    },
+    {
+      "demandId": "demand.fullbody.bogeul.vn.general",
+      "assetKey": "fullbody.bogeul.vn.general",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "bogeul",
+      "refs": [
+        "actor:bogeul",
+        "battle-object:bboss:forest",
+        "source:squad/art-concepts/br-character/ap-boss-vn-manifest.json",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md#2.1",
+        "source:squad/art-concepts/br-boss/bogeul/DESIGN.md"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "P04 뽀글이 일반형 VN 전신. 서사 화자 ID bogeul를 유지하고 bboss:forest 형태를 기존 장면 art 경로에서 명시적으로 고른다. 일반형/진보스형은 별도 artKey이며 감정 표현과 혼용하지 않는다. 런타임 연결은 별도 작업."
+    },
+    {
+      "demandId": "demand.fullbody.bogeul.vn.king",
+      "assetKey": "fullbody.bogeul.vn.king",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "bogeul",
+      "refs": [
+        "actor:bogeul",
+        "battle-object:bboss:forest-king",
+        "source:squad/art-concepts/br-character/ap-boss-vn-manifest.json",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md#2.1",
+        "source:squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "P04 뽀글이 진보스형 VN 전신. 서사 화자 ID bogeul를 유지하고 bboss:forest-king 형태를 기존 장면 art 경로에서 명시적으로 고른다. 일반형/진보스형은 별도 artKey이며 감정 표현과 혼용하지 않는다. 런타임 연결은 별도 작업."
+    },
+    {
+      "demandId": "demand.fullbody.hareuruk.vn.general",
+      "assetKey": "fullbody.hareuruk.vn.general",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "hareuruk",
+      "refs": [
+        "actor:hareuruk",
+        "battle-object:bboss:lava",
+        "source:squad/art-concepts/br-character/ap-boss-vn-manifest.json",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md#2.1",
+        "source:squad/art-concepts/br-boss/hareuruk/DESIGN.md"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "P05 화르륵 일반형 VN 전신. 서사 화자 ID hareuruk를 유지하고 bboss:lava 형태를 기존 장면 art 경로에서 명시적으로 고른다. 일반형/진보스형은 별도 artKey이며 감정 표현과 혼용하지 않는다. 런타임 연결은 별도 작업."
+    },
+    {
+      "demandId": "demand.fullbody.hareuruk.vn.king",
+      "assetKey": "fullbody.hareuruk.vn.king",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "hareuruk",
+      "refs": [
+        "actor:hareuruk",
+        "battle-object:bboss:lava-king",
+        "source:squad/art-concepts/br-character/ap-boss-vn-manifest.json",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md#2.1",
+        "source:squad/art-concepts/br-boss/hareuruk/hareuruk-boss-king-v01.webp"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "P05 화르륵 진보스형 VN 전신. 서사 화자 ID hareuruk를 유지하고 bboss:lava-king 형태를 기존 장면 art 경로에서 명시적으로 고른다. 일반형/진보스형은 별도 artKey이며 감정 표현과 혼용하지 않는다. 런타임 연결은 별도 작업."
+    },
+    {
+      "demandId": "demand.fullbody.gomgom.vn.general",
+      "assetKey": "fullbody.gomgom.vn.general",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "gomgom",
+      "refs": [
+        "actor:gomgom",
+        "battle-object:bboss:park",
+        "source:squad/art-concepts/br-character/ap-boss-vn-manifest.json",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md#2.1",
+        "source:squad/art-concepts/br-boss/gomgom/gomgom-boss-general-v02.webp"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "P06 곰곰이 일반형 VN 전신. 서사 화자 ID gomgom를 유지하고 bboss:park 형태를 기존 장면 art 경로에서 명시적으로 고른다. 일반형/진보스형은 별도 artKey이며 감정 표현과 혼용하지 않는다. 런타임 연결은 별도 작업."
+    },
+    {
+      "demandId": "demand.fullbody.gomgom.vn.king",
+      "assetKey": "fullbody.gomgom.vn.king",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "gomgom",
+      "refs": [
+        "actor:gomgom",
+        "battle-object:bboss:park-king",
+        "source:squad/art-concepts/br-character/ap-boss-vn-manifest.json",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md#2.1",
+        "source:squad/art-concepts/br-boss/gomgom/gomgom-boss-king-v02.webp"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "P06 곰곰이 진보스형 VN 전신. 서사 화자 ID gomgom를 유지하고 bboss:park-king 형태를 기존 장면 art 경로에서 명시적으로 고른다. 일반형/진보스형은 별도 artKey이며 감정 표현과 혼용하지 않는다. 런타임 연결은 별도 작업."
     },
     {
       "demandId": "demand.battle.boss.desert.general",
@@ -24566,6 +24794,690 @@
       }
     },
     {
+      "assetId": "fullbody.urak.vn.general.eeb35c6aabbf",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/ap-npc-manifest.json",
+        "recordId": "urak",
+        "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/urak/urak-fullbody-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2895271,
+        "sha256": "eeb35c6aabbf1efc6a834522893f504f775e3c70a05e78a6cf5688863a64e16a",
+        "gitBlobSha": "5bdd40cb3dff32108a96b79955d8a16b4e1bd127",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "urak",
+        "actorId": "urak",
+        "variant": "vn-boss-general",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-boss/urak/DESIGN.md",
+          "squad/art-concepts/br-character/urak/urak-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/urak/DESIGN.md",
+            "recordId": "general fullbody source",
+            "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.urak.vn.king.87768ff22ba6",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp",
+        "recordId": "adopted king design",
+        "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/urak/urak-fullbody-king-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2936663,
+        "sha256": "87768ff22ba62f0b4b60f6ee22162bb73cbbedd41549a661c3fd35abe877cfbd",
+        "gitBlobSha": "1ce4adce1c55d21656854d0715146aa6faa9f492",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "urak",
+        "actorId": "urak",
+        "variant": "vn-boss-king",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp",
+          "squad/art-concepts/br-character/urak/urak-fullbody-king-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp",
+            "recordId": "king fullbody source",
+            "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.bingsu.vn.general.4701548176ae",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/ap-npc-manifest.json",
+        "recordId": "bingsu",
+        "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/bingsu/bingsu-fullbody-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2356335,
+        "sha256": "4701548176ae3298fc9db9495f086cf8b159bc18e2d80f7e18dea7d9c43dce89",
+        "gitBlobSha": "07001e0846802e460536e12f4aaf2dba6ed34435",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "bingsu",
+        "actorId": "bingsu",
+        "variant": "vn-boss-general",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-boss/bingsu/DESIGN.md",
+          "squad/art-concepts/br-character/bingsu/bingsu-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/bingsu/DESIGN.md",
+            "recordId": "general fullbody source",
+            "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.bingsu.vn.king.2a2febdaac50",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp",
+        "recordId": "adopted king design",
+        "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/bingsu/bingsu-fullbody-king-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2432392,
+        "sha256": "2a2febdaac500bc52fdf2d47631f2558f8dee09b23b6c90680825546a68055f2",
+        "gitBlobSha": "a8fa4fdbf80618ef4db11dabe71d9a15e02cf2fe",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "bingsu",
+        "actorId": "bingsu",
+        "variant": "vn-boss-king",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp",
+          "squad/art-concepts/br-character/bingsu/bingsu-fullbody-king-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp",
+            "recordId": "king fullbody source",
+            "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.jangchang.vn.general.a4114137f60f",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/ap-npc-manifest.json",
+        "recordId": "jangchang",
+        "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/jangchang/jangchang-fullbody-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2518934,
+        "sha256": "a4114137f60f7403f612e954c0040239f92ff96e37ca27649e6a077bb9a454fb",
+        "gitBlobSha": "cda71f185873659cf56d7a3d812fd1c867741840",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "jangchang",
+        "actorId": "jangchang",
+        "variant": "vn-boss-general",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-boss/jangchang/DESIGN.md",
+          "squad/art-concepts/br-character/jangchang/jangchang-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/jangchang/DESIGN.md",
+            "recordId": "general fullbody source",
+            "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.jangchang.vn.king.27df4b47fde1",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
+        "recordId": "adopted king design",
+        "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/jangchang/jangchang-fullbody-king-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2523950,
+        "sha256": "27df4b47fde140cdfd7e69e63df1b2277fec4fdebad270fd2b2a8a1083586931",
+        "gitBlobSha": "58cf7609d6030a79056ff16fb28c6b143e90cce5",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "jangchang",
+        "actorId": "jangchang",
+        "variant": "vn-boss-king",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
+          "squad/art-concepts/br-character/jangchang/jangchang-fullbody-king-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
+            "recordId": "king fullbody source",
+            "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.bogeul.vn.general.3afb823c07df",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/ap-npc-manifest.json",
+        "recordId": "bogeul",
+        "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2461865,
+        "sha256": "3afb823c07df1f494165139111a794732ed4380638d9f6d227da598c6d5403d0",
+        "gitBlobSha": "767b37e8a7297bd021d95e584f9934325bb43737",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "bogeul",
+        "actorId": "bogeul",
+        "variant": "vn-boss-general",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-boss/bogeul/DESIGN.md",
+          "squad/art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/bogeul/DESIGN.md",
+            "recordId": "general fullbody source",
+            "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.bogeul.vn.king.1fe0934b2824",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp",
+        "recordId": "adopted king design",
+        "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-king-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2556062,
+        "sha256": "1fe0934b2824a84e61c11fbe71531ea28aef7d1519d507415da080eeddc7ae3f",
+        "gitBlobSha": "6a750a78d87352ec81b21c9d31e90aec7a6f2707",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "bogeul",
+        "actorId": "bogeul",
+        "variant": "vn-boss-king",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp",
+          "squad/art-concepts/br-character/bogeul/bogeul-fullbody-king-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp",
+            "recordId": "king fullbody source",
+            "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.hareuruk.vn.general.08028d196a05",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/ap-npc-manifest.json",
+        "recordId": "hareuruk",
+        "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/hareuruk/hareuruk-fullbody-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2682835,
+        "sha256": "08028d196a056ada29ae3bd15f79c01fe778d04466de9b5b9586710006c6ebe4",
+        "gitBlobSha": "58c57b1b24797c75e1ceb7d0a4ce3f11392742ba",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "hareuruk",
+        "actorId": "hareuruk",
+        "variant": "vn-boss-general",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-boss/hareuruk/DESIGN.md",
+          "squad/art-concepts/br-character/hareuruk/hareuruk-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/hareuruk/DESIGN.md",
+            "recordId": "general fullbody source",
+            "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.hareuruk.vn.king.a62c255a021b",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-boss/hareuruk/hareuruk-boss-king-v01.webp",
+        "recordId": "adopted king design",
+        "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/hareuruk/hareuruk-fullbody-king-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2948199,
+        "sha256": "a62c255a021b603e188205e4b6f66c0e852b141e0bf709645fff9788d9eb9cc0",
+        "gitBlobSha": "104a124ec349850be387f25f4019974b5c75bb9c",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "hareuruk",
+        "actorId": "hareuruk",
+        "variant": "vn-boss-king",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-boss/hareuruk/hareuruk-boss-king-v01.webp",
+          "squad/art-concepts/br-character/hareuruk/hareuruk-fullbody-king-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/hareuruk/hareuruk-boss-king-v01.webp",
+            "recordId": "king fullbody source",
+            "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.gomgom.vn.general.45a3be01e325",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-boss/gomgom/gomgom-boss-general-v02.webp",
+        "recordId": "adopted general design",
+        "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/gomgom/gomgom-fullbody-general-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2829432,
+        "sha256": "45a3be01e325775359322a3ec712eefe0923ff549eddff1aaada5acd07fb576e",
+        "gitBlobSha": "f4c6c7a3e5fb95fec0efc1050689710fb0fd1528",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "gomgom",
+        "actorId": "gomgom",
+        "variant": "vn-boss-general",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-boss/gomgom/gomgom-boss-general-v02.webp",
+          "squad/art-concepts/br-character/gomgom/gomgom-fullbody-general-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/gomgom/gomgom-boss-general-v02.webp",
+            "recordId": "general fullbody source",
+            "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.gomgom.vn.king.ad4c89951936",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-boss/gomgom/gomgom-boss-king-v02.webp",
+        "recordId": "adopted king design",
+        "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/gomgom/gomgom-fullbody-king-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2571486,
+        "sha256": "ad4c89951936ce620d0a981ab38821aa326e41d03c53520f08ac234456f915fe",
+        "gitBlobSha": "5da310eafcfaa01b26df9993d32e7cb1ac06815c",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "gomgom",
+        "actorId": "gomgom",
+        "variant": "vn-boss-king",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-boss/gomgom/gomgom-boss-king-v02.webp",
+          "squad/art-concepts/br-character/gomgom/gomgom-fullbody-king-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/gomgom/gomgom-boss-king-v02.webp",
+            "recordId": "king fullbody source",
+            "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
       "assetId": "ap-bt.battle.boss.desert.general.5b087194fd41",
       "category": "sprite",
       "owner": "combat",
@@ -31200,6 +32112,102 @@
       "visibilityRef": "actor:urak",
       "assetId": "fullbody.urak.vn.base.eeb35c6aabbf",
       "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.urak.vn.general",
+      "assetKey": "fullbody.urak.vn.general",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:urak",
+      "assetId": "fullbody.urak.vn.general.eeb35c6aabbf",
+      "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.urak.vn.king",
+      "assetKey": "fullbody.urak.vn.king",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:urak",
+      "assetId": "fullbody.urak.vn.king.87768ff22ba6",
+      "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.bingsu.vn.general",
+      "assetKey": "fullbody.bingsu.vn.general",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:bingsu",
+      "assetId": "fullbody.bingsu.vn.general.4701548176ae",
+      "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.bingsu.vn.king",
+      "assetKey": "fullbody.bingsu.vn.king",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:bingsu",
+      "assetId": "fullbody.bingsu.vn.king.2a2febdaac50",
+      "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.jangchang.vn.general",
+      "assetKey": "fullbody.jangchang.vn.general",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:jangchang",
+      "assetId": "fullbody.jangchang.vn.general.a4114137f60f",
+      "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.jangchang.vn.king",
+      "assetKey": "fullbody.jangchang.vn.king",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:jangchang",
+      "assetId": "fullbody.jangchang.vn.king.27df4b47fde1",
+      "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.bogeul.vn.general",
+      "assetKey": "fullbody.bogeul.vn.general",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:bogeul",
+      "assetId": "fullbody.bogeul.vn.general.3afb823c07df",
+      "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.bogeul.vn.king",
+      "assetKey": "fullbody.bogeul.vn.king",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:bogeul",
+      "assetId": "fullbody.bogeul.vn.king.1fe0934b2824",
+      "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.hareuruk.vn.general",
+      "assetKey": "fullbody.hareuruk.vn.general",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:hareuruk",
+      "assetId": "fullbody.hareuruk.vn.general.08028d196a05",
+      "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.hareuruk.vn.king",
+      "assetKey": "fullbody.hareuruk.vn.king",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:hareuruk",
+      "assetId": "fullbody.hareuruk.vn.king.a62c255a021b",
+      "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.gomgom.vn.general",
+      "assetKey": "fullbody.gomgom.vn.general",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:gomgom",
+      "assetId": "fullbody.gomgom.vn.general.45a3be01e325",
+      "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.gomgom.vn.king",
+      "assetKey": "fullbody.gomgom.vn.king",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:gomgom",
+      "assetId": "fullbody.gomgom.vn.king.ad4c89951936",
+      "approvalRef": "squad/art-concepts/br-character/AP-BOSS-VN-FULLBODY.md#검수-적용-상태"
     },
     {
       "demandId": "demand.battle.boss.desert.general",
