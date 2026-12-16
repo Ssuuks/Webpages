@@ -5,7 +5,7 @@
 import {matrixHDSource} from '../assets/pix/matrix.js';
 export const ENGINE=42, FRAMES=8;
 export const INFANTRY_ANIMATION={mode:'advance-fire',fps:10,idle:0,phaseGroups:4};
-export const INFANTRY_MATRIX={size:ENGINE,scale:3,anchor:[21,39],animation:INFANTRY_ANIMATION,
+const RAW_INFANTRY_MATRIX={size:ENGINE,scale:3,anchor:[21,39],animation:INFANTRY_ANIMATION,
 palette:{"0":"#fbeec7","1":"#f5d299","2":"#efc383","3":"#e3b270","4":"#dea151","5":"#c6a278","6":"#de8c30","7":"#b48b6a","8":"#be7743","9":"#9b7c64","A":"#947056","B":"#926851","C":"#93604a","D":"#8a5d4d","E":"#845a49","F":"#7b5a5d","G":"#7b5840","H":"#785042","I":"#6e554f","J":"#6d4f54","K":"#6b4d4f","L":"#6c493c","M":"#60474b","N":"#66412f","O":"#5e4036","P":"#564148","Q":"#573c35","R":"#4f3d46","S":"#4e3b45","T":"#4b3b3e","U":"#553728","V":"#4c3736","W":"#46373f","X":"#42333b","Y":"#4b3125","Z":"#413137","a":"#442a22","b":"#3a2c30","c":"#382725","d":"#322322","e":"#2e1e1b","f":"#261b1c","g":"#261715","h":"#2e120c","i":"#1e1415","j":"#181112","k":"#130d0d","l":"#0d0808"},
 frames:[
   [
@@ -361,4 +361,103 @@ frames:[
     ".........................................."
   ]
 ]};
+
+// User-approved B walk cycle, lower-body pixels only (rows 33–39).
+// Four-frame left/right phase difference; preserve upper body and foot height.
+const GAIT_B_LEGS = [
+  [
+    "...............gVQVcicV95Aj...............",
+    "...............jB98Df9333H................",
+    "................bDBLjG335Y................",
+    "................kZXbjRPTZj................",
+    "................kZXbjSPRXl................",
+    ".................kfiliffl.................",
+    ".........................................."
+  ],
+  [
+    "...............gVQVcicV95Aj...............",
+    "...............jB98Df9333H................",
+    ".................bDBLG335Y................",
+    ".................kZXbG335Y................",
+    "..................kfiRPTZj................",
+    ".....................SPRXl................",
+    ".....................iffl................."
+  ],
+  [
+    "...............gVQVcicV95Aj...............",
+    "...............jB98Df9333H................",
+    ".................kZXbG335Y................",
+    "..................kfiG335Y................",
+    ".....................RPTZj................",
+    ".....................SPRXl................",
+    ".....................iffl................."
+  ],
+  [
+    "...............gVQVcicV95Aj...............",
+    "...............jB98Df9333H................",
+    ".................bDBLG335Y................",
+    ".................kZXbRPTZj................",
+    "..................kfiSPRXl................",
+    ".....................iffl.................",
+    ".........................................."
+  ],
+  [
+    "...............gVQVcicV95Aj...............",
+    "...............jB98Df9333H................",
+    "................bDBLjG335Y................",
+    "................kZXbjRPTZj................",
+    "................kZXbjSPRXl................",
+    ".................kfiliffl.................",
+    ".........................................."
+  ],
+  [
+    "...............gVQVcicV95Aj...............",
+    "...............jB98Df9333H................",
+    "................bDBLj335Y.................",
+    "................bDBLjPTZj.................",
+    "................kZXbjffl..................",
+    "................kZXbj.....................",
+    ".................kfil....................."
+  ],
+  [
+    "...............gVQVcicV95Aj...............",
+    "...............jB98Df9333H................",
+    "................bDBLjPTZj.................",
+    "................bDBLjffl..................",
+    "................kZXbj.....................",
+    "................kZXbj.....................",
+    ".................kfil....................."
+  ],
+  [
+    "...............gVQVcicV95Aj...............",
+    "...............jB98Df9333H................",
+    "................bDBLj335Y.................",
+    "................kZXbjPTZj.................",
+    "................kZXbjffl..................",
+    ".................kfil.....................",
+    ".........................................."
+  ]
+];
+// Art-space widening, performed once when the matrix is built, never per draw.
+// Hip row moves 1px outward, below it 2px outward on each side.
+function widenGaitRow(row, y) {
+  const shift = y === 33 ? 1 : 2;
+  const out = Array(ENGINE).fill('.');
+  for (let x=0;x<ENGINE;x++) {
+    if (row[x] === '.') continue;
+    const target = x < 21 ? x-shift : x+shift;
+    if (target < 0 || target >= ENGINE) throw new Error('gait pixel outside frame');
+    out[target] = row[x];
+  }
+  return out.join('');
+}
+export const INFANTRY_MATRIX = {
+  ...RAW_INFANTRY_MATRIX,
+  frames: RAW_INFANTRY_MATRIX.frames.map((frame,i)=>[
+    ...frame.slice(0,33),
+    ...GAIT_B_LEGS[i].map((row,j)=>widenGaitRow(row,j+33)),
+    ...frame.slice(40)
+  ])
+};
+
 export function infantrySource(){return matrixHDSource(INFANTRY_MATRIX);}
