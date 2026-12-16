@@ -829,7 +829,16 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <link rel="stylesheet" href="./assets/settlement.css">
 <link rel="stylesheet" href="./assets/vn-surfaces.css">
 <link rel="stylesheet" href="./assets/ux-r.css">
-<link rel="stylesheet" href="./assets/firstcamp.css">
+<style>
+/* Functional village: static illustration and one responsive menu list. */
+#scrTown[data-static-village] #townWorld { background: url('./assets/town/v1.webp') center / cover no-repeat; overflow: hidden; pointer-events: none; }
+#scrTown[data-static-village] .town-strip { max-height: 55dvh; overflow-y: auto; touch-action: pan-y; }
+#scrTown[data-static-village] #townFacilities { position: static; width: 100%; max-height: none; overflow: visible; padding: 4px; }
+#scrTown[data-static-village] #townFacilityList { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+#scrTown[data-static-village] .town-service-button { min-height: 44px; font: 600 14px var(--body); }
+#scrTown[data-static-village] .town-service-heading { font: 600 14px var(--body); margin: 4px 0; }
+#townVisitReply:not(:empty) { display: block; max-width: 95%; background: var(--panel); padding: 6px; font-size: 13px; }
+</style>
 </head>
 <body>
 <canvas id="cv" aria-label="게임 화면"></canvas>
@@ -874,23 +883,17 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <p class="tag" id="tTag" hidden></p>
     <p class="town-next" id="townNext"></p>
     <button id="raidBand" class="raid-band" hidden><i aria-hidden="true">!</i><span><b id="raidBandT">밤 행렬</b><small id="raidBandS"></small></span><i aria-hidden="true">›</i></button>
-    <div id="townVisitList" class="town-visit-list" role="group" aria-label="오늘 찾아온 동료" hidden></div>
+    <div id="townVisitList" class="town-visit-list" role="group" aria-label="오늘 찾아온 동료" hidden></div><output id="townVisitReply" role="status"></output>
     <aside id="townNews" class="town-news" aria-label="마을 소식" hidden>
       <div><b>마을 소식</b><p id="townNewsText" role="status"></p></div>
       <button id="townNewsClose" type="button" aria-label="마을 소식 닫기">×</button>
     </aside>
   </header>
-  <div class="first-camp" hidden>
-    <div class="camp-light" aria-hidden="true"></div>
-    <div class="camp-workshop" aria-hidden="true"></div>
-    <output></output>
-  </div>
-  <div class="town-world" id="townWorld" aria-label="마을 둘러보기"></div>
+  <div class="town-world" id="townWorld" aria-hidden="true" hidden></div>
   <div class="ux-lobby-scene" aria-hidden="true">
     <img class="ux-lobby-backdrop" src="./assets/ux-r-art/ux-r-lobby-v01.webp" alt="" decoding="async">
     <img class="ux-lobby-portrait" src="./art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png" alt="" decoding="async">
   </div>
-  <button id="townOverview" type="button" class="town-overview" aria-pressed="false">전체 보기</button>
   <div class="menu town-strip">
     <p id="townFirstReturn" class="town-first-return" role="status" hidden>작전본부에서 다음 지역을 고르고 훈련·정비에서 부대를 강화해요.</p>
     <button id="storeChip" hidden>저장 꺼짐 · 눌러서 확인</button>
@@ -904,7 +907,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       </div>
     </div>
     <div class="town-facilities" id="townFacilities" hidden>
-      <div class="town-facilities-head"><h2>마을 시설</h2><button id="townFacilitiesClose" type="button" aria-label="시설 목록 닫기">×</button></div>
+      <h2 class="town-service-heading">마을 메뉴</h2>
       <div id="townFacilityList" class="town-facility-list"></div>
     </div>
     <div class="town-facilities" id="townMenu" hidden>
