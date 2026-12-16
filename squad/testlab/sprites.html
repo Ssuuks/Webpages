@@ -25,8 +25,7 @@
    재생 줄은 제품 아틀라스 코드(pix/atlas.js의 HD 경로 hdSheetSource·alignHD·외곽선)를 그대로 거쳐 그린다 — 엔진이 실제로 쓰는 픽셀. */
 import { createAtlas } from './assets/pix/atlas.js';
 import { createHDSource } from './assets/pix/hd.js';
-import { loadStandard, STD_BASE } from './testlab/sprite-std.js';
-import { SHEETS, C1_BOSS_ATLAS, c1BossAtlasSheet, c1BossPreviewTarget } from './assets/pix/art.js';
+import { loadStandard, loadBossCandidates, STD_BASE } from './testlab/sprite-std.js';
 const $ = (id) => document.getElementById(id);
 const P = new URLSearchParams(location.search);
 let std, stdAtlas, old, cur, img = new Map();
@@ -34,24 +33,7 @@ const bossReview = P.get('boss') === '1';
 let S, clip, target, zoom = 5, q = 'high', rate = 1, playing = true, t0 = performance.now(), step = 0;
 try {
   if (bossReview) {
-    // Preview only: read the delivery batch directly, never promote a HOLD binding.
-    const response = await fetch('./art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json');
-    if (!response.ok) throw new Error('BT-S-BOSS-18 manifest ' + response.status);
-    const batch = await response.json();
-    const fc = batch.frameContract;
-    const own = {};
-    const sheets = batch.objects.map(o => {
-      const id = o.objectId, region = C1_BOSS_ATLAS[id];
-      if (!region || !c1BossAtlasSheet(id)) throw new Error('unknown boss ' + id);
-      SHEETS[id] = c1BossAtlasSheet(id);
-      const src = './' + o.productSprite.path.replace(/^squad\//, '');
-      const frames = fc.frames.map(f => [...f.rect, ...f.anchor]);
-      own[id] = { src, w: o.productSprite.width, h: o.productSprite.height, s: 1, frames };
-      return { sheet: id, family: o.tier, targets: [c1BossPreviewTarget(id)],
-        clips: fc.clips, frames: fc.frames, size: fc.productSize, s: 1, lift: fc.productFrameSize[1] - fc.anchor[1],
-        facing: 'front', appliesTo: id, motions: fc.clips.map(c => c.id), previewSrc: src };
-    });
-    std = { own, manifest: { sheets, pitchDeg: '제품', bones: [] } };
+    std = await loadBossCandidates();
     document.querySelector('h1').textContent = '보스 18종 실제 아틀라스 검수 (HOLD)';
   } else std = await loadStandard();
   const stdSrc = createHDSource(std.own, { env: {} }); await stdSrc.load(stdSrc.names());
