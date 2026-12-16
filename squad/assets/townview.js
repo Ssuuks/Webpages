@@ -196,6 +196,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     if (!visit) return;
     const say = (reply) => {
       if (!visit.tapped && !reply?.ok) return;
+      if (reply?.skipSpeak) return;
       const line = reply.line || '오늘 이야기를 나눴어요.';
       const reward = !visit.tapped && reply.gain > 0 ? `\n인연 +${reply.gain}` : '';
       const text = `${MATES[id].name}\n${line}${reward}`;

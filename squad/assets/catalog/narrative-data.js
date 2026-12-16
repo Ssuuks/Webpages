@@ -14,10 +14,12 @@ const actor={type:'object',fields:{who:str,slot:enumOf(['left','center','right']
 const visual={type:'object',fields:{background:optional(assetKey),cg:optional(assetKey),
   actors:optional({type:'array',max:2,items:actor})}};
 const frame={type:'object',fields:{who:str,text:str,expression:optional(expression),options:optional({type:'array',min:1,items:choice}),visual:optional(visual)}};
+const campChoice={type:'object',fields:{choice:str,reply:optional(str),big:optional({type:'boolean'}),gain:optional(integer)}};
 export const narrativeContracts={
   schemas:{'narrative-scene':{fields:{
     title:str,trigger:enumOf(['first','card','after','ending','event','followup']),
     condition,priority:integer,frames:{type:'array',min:1,items:frame},
+    camp:optional({type:'object',fields:{choices:{type:'array',min:2,max:2,items:campChoice}}}),
     stale:optional(condition),late:optional(enumOf(['defer','recall','omit'])),
     recallFrames:optional({type:'array',min:1,items:frame}),
   },semantic(d,{get,fail}){
@@ -40,6 +42,7 @@ export const narrativeContracts={
       'member-present':{fields:{id:ref('mate')}},
       'no-alarm':{fields:{}},
       'guard-formed':{fields:{}},
+      'first-raid-safe-return':{fields:{}},
     },
     metric:{
       'max-cleared-level':{fields:{cycle:optional({...integer,min:1})},value:integer},

@@ -167,6 +167,9 @@ async function act(cmd) {
   return r;
 }
 const ownerAct = (owner, command) => act({ type: 'owner', owner, command });
+const narrativeData = id => app.catalog.get('narrative-scene', 'narrative-scene:' + id)?.data ?? null;
+const narrativeEventScenes = event => app.catalog.list('narrative-scene').filter(def =>
+  def.data.trigger === 'event' && def.data.condition?.children?.some(x => x.metric?.kind === 'trigger-event' && x.value === event));
 /* 명령이 돌려준 마을 소식(M05 · N02 VillageNotice) */
 const newsOf = (r) => (r?.events || []).filter((x) => x.event?.type === 'VillageNotice').map((x) => x.event.item);
 const randomSeed = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch { return Math.floor(Math.random() * 0x100000000) >>> 0; } };
@@ -625,17 +628,21 @@ function openCamp() {
   }
   const id = info.id, name = MATES[id] ? MATES[id].name : '동료';
   const shown = { id, name, day: data.town.day | 0, index: peekBond(data, id).q | 0 };
+  const manuscript = narrativeData(`br_${id}_camp_0${shown.index + 1}`);
+  if (!manuscript?.camp?.choices?.length || !manuscript.frames?.length) { toast('이 모닥불 장면을 불러오지 못했어요', 1800); return; }
   if(modalOpen())return;
-  if(story.playChoice(`${name} · 모닥불`,{who:id,text:info.q},
-    info.a.map((text,i)=>({id:String(i),text})),
+  if(story.playChoice(`${name} · 모닥불`,manuscript.frames[0],
+    manuscript.camp.choices.map((choice,i)=>({id:String(i),text:choice.choice})),
     async option=>{
-      const result=await answerCampNow(Number(option),shown,{inline:true});
-      return result.ok ? {...result,text:campReplyText(result)} : result;
+      const index=Number(option),result=await answerCampNow(index,shown,{inline:true});
+      if(!result.ok)return result;
+      const reply=manuscript.camp.choices[index]?.reply||'';
+      return {...result,text:reply+(result.gain>0?`\n인연 +${result.gain}`:'')};
     }, result=>{if(result.news?.length)showTownNews();}))armHistory();
 }
 /* 모닥불 대답은 N02가 확정한다. 질문 번호는 지금 보이는 질문(낡은 대답은 거절) */
 let campBusy = false;
-const campReplyText = result => (result.reply || '') + (result.gain > 0 ? `\n인연 +${result.gain}` : '');
+const campReplyText = result => result.gain > 0 ? `인연 +${result.gain}` : '대답을 나눴어요.';
 async function answerCampNow(i, shown = null, {inline=false} = {}) {
   if (campBusy) return { ok: false, why: 'busy' };
   const info = campInfo(data);
@@ -677,8 +684,9 @@ async function talkToVisitor(id) {
   if (!r.ok) return { ok: false, why: r.storage ? '' : (r.why || '지금은 이야기할 수 없어요') };
   sfx.click(); renderTitle();
   const news = newsOf(r);
-  if (news.length) showTownNews();
-  return { ok: true, ...(r.value?.outcome || {}), news };
+  const opened=story.playWhere({kind:'event',event:'daily:'+id},()=>{if(news.length)showTownNews();});
+  if(!opened&&news.length)showTownNews();
+  return { ok: true, line:'오늘 이야기를 나눴어요.', skipSpeak:opened, ...(r.value?.outcome || {}), news };
 }
 function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; renderLevels(); show('scrLevels'); armHistory(); }
 function openHero() { sfx.click(); mode = 'hero'; heroPickFromCard = false; matesView.setView(data.deck.lead); renderHero(); show('scrHero'); armHistory(); }
@@ -766,19 +774,29 @@ const matesView = createMatesView({
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
   showPair: () => {
     if (modalOpen() || mode !== 'hero') return false;
-    // Use the original current-deck and both released bond-stage requirements.
     const pair = pairLine(data, deckIds(data));
     if (!pair) return false;
-    const opened = story.playExcerpt('동료 이야기', pair.lines.map(([who,text]) => ({who,text})), 'town-hq');
+    const event='pair:'+pair.ids.slice().sort().join(':');
+    const matches=narrativeEventScenes(event);
+    if(!matches.length)return false;
+    let opened=story.playWhere({kind:'event',event});
+    if(!opened){
+      const replay=matches.map(def=>({id:def.id,title:def.data.title,lines:def.data.frames,catalogVisual:true}));
+      opened=story.play(replay,()=>{},{replay:true});
+    }
     if (opened) { sfx.click(); armHistory(); }
     return opened;
   },
-  bondEpisode: (id,lv) => BR.bondEpisode(data,id,lv),
+  bondEpisode: (id,lv) => {
+    const manuscript=narrativeData(`br_${id}_bond_0${lv}`),bond=BR.bondInfo(data,id);
+    return manuscript&&bond?.lv>=lv?{lines:manuscript.frames}:null;
+  },
   showBondEpisode: (id,lv) => {
     if (modalOpen() || mode !== 'hero') return false;
-    const episode = BR.bondEpisode(data,id,lv);
-    if (!episode?.lines?.length) return false;
-    const opened=story.playExcerpt(`${MATES[id].name} · 인연 ${lv}`, episode.lines);
+    const idOf=`br_${id}_bond_0${lv}`,manuscript=narrativeData(idOf),bond=BR.bondInfo(data,id);
+    if (!manuscript?.frames?.length || bond?.lv<lv) return false;
+    const saved=app.game().app.scene,seen=saved?.seen?.includes(idOf)||Object.hasOwn(saved?.history??{},idOf);
+    const opened=seen?story.playExcerpt(manuscript.title,manuscript.frames):story.playWhere({kind:'event',event:`bond:${id}:${lv}`});
     if (opened) armHistory();
     return opened;
   },
@@ -971,7 +989,7 @@ function nextJoinNotice(deferOptional = false) {
   // Restore active VN and the actual first village/safe-defense transition.
   const resumeOrRequired = !!app.game().app.sceneSession || settleDue(data)
     || (!data.story?.seen?.includes('br_p02_chief') && chiefSceneDue(data,{safeVillage:true}));
-  if (story.playFirst(again) || ((!deferOptional || resumeOrRequired) && story.playAfter(again, true))) return;
+  if ((firstSortie(data) && story.playFirst(again)) || ((!deferOptional || resumeOrRequired) && story.playAfter(again, true))) return;
   const id = deferOptional ? null : newlyEarned()[0];
   if (!id) { if (!pendingEnding() && !showStoryNote() && !showBalanceNote() && !showEndgameNote() && !showTownNews()) maybeNudge(); return; }
   openJoin(id);
@@ -1057,7 +1075,7 @@ function openJoin(id) {
   return true;
 }
 async function confirmJoin() {
-  const el = $('scrJoin'), token = el.dataset.receipt;
+  const el = $('scrJoin'), token = el.dataset.receipt, joinedId=el.dataset.id;
   if (el.hidden || joinWritePending || joinPresentation?.playing) return;
   joinWritePending = true;
   const buttons = [$('joinConfirm'), $('joinInspect')];
@@ -1083,9 +1101,9 @@ async function confirmJoin() {
   $('joinDetails').replaceChildren();
   const after = joinAfter;
   joinAfter = null;
-  if (after) { after(); return; }
-  renderTitle();
-  setTimeout(nextJoinNotice, 300);
+  const continueFlow=()=>{if(after){after();return;}renderTitle();setTimeout(nextJoinNotice,300);};
+  if(story.playWhere({kind:'event',event:'join:'+joinedId},continueFlow)){armHistory();return;}
+  continueFlow();
 }
 
 /* ---------- 지원(단계 3 — 덱의 지원 칸, 판에는 지금 펫 자리로: 성 s = 펫 Lv 2s) ---------- */

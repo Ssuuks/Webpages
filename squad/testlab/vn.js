@@ -25,7 +25,14 @@ try{
   const view=createStoryView({data:()=>data,scene:{},sfx:{click(){}},faceEl:face,petFaceEl:(id,scale)=>r.petFace(id,scale),
     pop:()=>0,open(){throw new Error('Test Lab only supports replay');}});
   const done=()=>{delete $('labToolbar').dataset.playing;$('status').textContent='장면 종료 · 저장 없음';};
-  $('play').onclick=()=>{view.resetView();const sc=SCENES.find(s=>s.id===$('scene').value);if(!sc)return;share();$('labToolbar').dataset.playing='true';$('status').textContent='재생 중 · '+sc.id;view.play([sc],done,{replay:true});};
+  $('play').onclick=()=>{
+    view.resetView();const sc=SCENES.find(s=>s.id===$('scene').value);if(!sc)return;
+    share();$('labToolbar').dataset.playing='true';$('status').textContent='재생 중 · '+sc.id;
+    const data=appCatalog.get('narrative-scene','narrative-scene:'+sc.id)?.data;
+    if(data?.camp?.choices?.length){
+      view.playChoice(sc.title,sc.lines[0],data.camp.choices.map((x,i)=>({id:String(i),text:x.choice||`${i+1}번째 답변`})),async id=>({ok:true,text:data.camp.choices[Number(id)]?.reply||'검수 미리보기 선택 · 저장 및 점수 변경 없음'}),done);
+    }else view.play([sc],done,{replay:true});
+  };
   $('stop').onclick=()=>{view.resetView();done();};$('play').disabled=$('stop').disabled=false;$('status').textContent='준비 완료 · 제품 storyview 재생 (저장 없음)';
   if(query.has('scene'))$('play').click();
 }catch(e){$('status').textContent='오류: '+e.message;$('status').classList.add('error');console.error(e);}

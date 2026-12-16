@@ -34,49 +34,26 @@ function relation(c,cmd){
 }
 const entry=(owner,event)=>({owner,event});
 function notice(s,c,cmd){const x=reduceNotice(s,c,cmd);assert.equal(x.ok,true,JSON.stringify(x));return x;}
-test('F26-01/02/03: legacy queue order, recall, immutable input, stale session and replay',()=>{
+test('F26-01/02/03: no catalog-less legacy dialogue queue; state stays immutable',()=>{
   const fresh=context(1,0,[]);
   assert.equal(sceneQuery(fresh.scene,fresh).firstSortie,C.firstSortie(narrativeProjection(fresh)));
   const c=context(2,1,['mungchi']);
-  const expected=C.dueScenes(narrativeProjection(c),{kind:'after'}).map(s=>s.id);
-  assert.ok(expected.length);
   const old=c.scene;
   scene(c,{type:'enqueue-scenes',where:{kind:'after'},continuation:{kind:'hub'}});
-  assert.deepEqual(c.scene.queue.map(e=>e.sceneId),expected);
+  assert.deepEqual(c.scene.queue,[]);
   assert.deepEqual(old,createScene());
   assert.equal(reduceScene(c.scene,c,{type:'start-scene',id:'missing',sessionId:'s0'}).ok,false);
-  for(let i=0;i<expected.length;i++){
-    scene(c,{type:'start-scene',id:expected[i],sessionId:'s'+i});
-    assert.ok(c.scene.seen.includes(expected[i]));
-    const before=JSON.stringify(c.scene);
-    assert.equal(reduceScene(c.scene,c,activeCmd(c,'skip-scene',{sessionId:'stale'})).ok,false);
-    assert.equal(JSON.stringify(c.scene),before);
-    const out=scene(c,activeCmd(c,'skip-scene'));
-    if(i===expected.length-1)assert.deepEqual(out.continuation,{kind:'hub'});
-  }
-  const id=sceneQuery(c.scene,c).past.find(p=>p.seen)?.id;
-  assert.ok(id);const before=c.scene;
-  scene(c,{type:'replay-scene',id,sessionId:'replay'});
-  const out=scene(c,activeCmd(c,'skip-scene'));
-  assert.deepEqual(c.scene,before);assert.deepEqual(out.steps,[]);assert.deepEqual(out.events,[]);
+  assert.deepEqual(c.scene,old);
 });
-test('F26-04/05/06: recording, ending continuation, records and graves match legacy queries',()=>{
+test('F26-04/05/06: recording text is retired while records and graves stay queryable',()=>{
   const c=context(116,8);
   c.progress.cyc[2]={maxL:11,cur:11,stars:{},best:{},fails:{},roll:{}};
   const d=narrativeProjection(c),q=sceneQuery(c.scene,c);
   assert.deepEqual(q.records.map(x=>x.roll),q.records.map(x=>C.rollList(d,x.cycle)));
   assert.deepEqual(q.records.map(x=>x.graves),q.records.map(x=>C.gravesListed(d,x.cycle)));
-  for(const {sc,open} of C.pastList(d))if(open&&sc.kind==='tape')
-    assert.equal(q.past.find(x=>x.id===sc.id)?.noise,C.tapeNoisy(d,sc.tape));
+  assert.equal(C.tapeNoisy(d,1),false);
   scene(c,{type:'enqueue-scenes',where:{kind:'ending',cycle:1}});
-  const expected=C.dueScenes(d,{kind:'ending',cycle:1}).map(s=>s.id);
-  assert.deepEqual(c.scene.queue.map(e=>e.id),expected);
-  for(const id of expected){
-    scene(c,{type:'start-scene',id,sessionId:'ending-'+id});
-    const out=scene(c,activeCmd(c,'skip-scene'));
-    assert.ok(out.steps.every(x=>x.owner!=='M04'));
-    if(!c.scene.queue.length)assert.deepEqual(out.continuation,{kind:'ending-ack',cycle:1});
-  }
+  assert.deepEqual(c.scene.queue,[]);
 });
 test('C01: unknown condition fails closed and cleared-level uses maxL minus one',()=>{
   const c=context(11,0),read=narrativeFacts(narrativeProjection(c),{});
