@@ -1,8 +1,6 @@
 """BG3-01: same real BR session and exact ticks, product versus code atlas.
 No product boot or saved-game writes. Screenshots are evidence, not visual approval."""
 import os
-import time
-import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -38,6 +36,7 @@ with sync_playwright() as pw:
                     assert start["hd"]["enabled"] and start["hd"]["on"],start["hd"]
                     assert start["hd"]["loaded"]==["soldier"] and start["hd"]["baked"]==["soldier"],start["hd"]
                     assert start["info"]["pixelScale"]==3,start["info"]
+                    assert start["info"]["bg3Frames"]==8 and start["info"]["bg3Loop"]["mode"]=="advance-fire",start["info"]
                 else:
                     assert start["hd"]["enabled"] and start["hd"]["on"],start["hd"]
                 page.locator("#cv").screenshot(path=str(out/f"{w}x{h}-{mode}-n{count}-tick0.png"))
@@ -57,6 +56,8 @@ with sync_playwright() as pw:
                 print(w,h,mode,count,"tick",end["view"]["tick"],"camera",end["info"]["camera"],"colors",ink,"step+draw ms",round(step_ms,2),"buffer",end["info"]["bufferW"],end["info"]["bufferH"],"atlas pages",end["info"]["pages"])
                 if mode=="bg3-pilot":
                     assert end["hd"]["baked"]==["soldier"],end["hd"]
+                    assert end["info"]["bg3Frames"]==8,end["info"]
+                    assert end["info"]["lateBakes"]==start["info"]["lateBakes"],end["info"]
                     page.locator("#pause").click()
                     raf=page.evaluate("""()=>new Promise(resolve=>{const dt=[];let last=0;function f(t){if(last)dt.push(t-last);last=t;if(dt.length===60){resolve(dt);return;}requestAnimationFrame(f);}requestAnimationFrame(f);})""")
                     print("LIVE RAF",w,h,count,"mean_ms",round(sum(raf)/len(raf),2),"p95_ms",round(sorted(raf)[56],2))
@@ -65,7 +66,7 @@ with sync_playwright() as pw:
             assert page.evaluate("sessionStorage.length")==0
             assert page.evaluate("async()=> (await indexedDB.databases()).length")==0
             context.close()
-        for count in [11,205]:
+        for count in [11,50,100,205]:
             assert snapshots[count,"product"]==snapshots[count,"bg3-code"]==snapshots[count,"bg3-pilot"],(w,h,count,"BR projection mismatch")
     browser.close()
 assert not errors,errors
