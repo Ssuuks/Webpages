@@ -118,8 +118,24 @@ def scenario(browser, base, width, height, css=None):
         tap("#landingSet")
         page.locator("#scrSet").wait_for(state="visible")
         shot("settings", "#scrSet")
+        tap("#setLog")
+        page.locator("#scrLog").wait_for(state="visible")
+        shot("log", "#scrLog")
+        tap('#scrLog [data-back="set"]')
+        tap("#bkEnter")
+        page.locator("#scrBackup").wait_for(state="visible")
+        shot("backup", "#scrBackup")
+        tap("#bkBack")
+        page.locator("#scrSet").wait_for(state="visible")
         tap("#setBack")
     step("settings", settings)
+
+    def save_management():
+        tap("#landingSave")
+        page.locator("#scrSet[data-save-only]").wait_for(state="visible")
+        shot("save", "#scrSet")
+        tap("#setBack")
+    step("save", save_management)
 
     def levels():
         tap("#landingPlay")
@@ -135,7 +151,8 @@ def scenario(browser, base, width, height, css=None):
             mode = page.evaluate("window.__squad?.mode")
             if mode == "play":
                 break
-            if visible("#scrCard") and visible("#cardGo:not(.off)"):
+            if visible("#scrCard"):
+                page.wait_for_selector("#cardGo:not(.off)", timeout=6000)
                 if "card" not in shots:
                     shot("card", "#scrCard")
                 tap("#cardGo")
@@ -162,6 +179,18 @@ def scenario(browser, base, width, height, css=None):
         shot("resume-drop", "#resumeCard")
         tap("#resumeDropNo")
     step("battle", battle)
+
+    def result():
+        if width != 390:
+            return
+        tap("#resumeGo")
+        page.wait_for_function("window.__squad?.mode === 'pause'", timeout=8000)
+        tap("#pResume")
+        page.wait_for_function("window.__squad?.mode === 'result'", timeout=180000, polling=1000)
+        page.locator("#scrResult").wait_for(state="visible")
+        page.wait_for_timeout(1500)
+        shot("result", "#scrResult")
+    step("result", result)
 
     def second_tab():
         nonlocal page
@@ -218,7 +247,7 @@ with sync_playwright() as pw:
             composite(browser, width, height, [(label, shots.get(name)) for label, shots, _ in runs], name)
         if width == 390:
             for label, _, metrics in runs:
-                for screen in ("pause", "tab-notice", "resume"):
+                for screen in ("pause", "tab-notice", "resume", "result", "card", "settings"):
                     if screen in metrics:
                         log("notice", f"{label} {screen} {json.dumps(metrics[screen], ensure_ascii=False)[:900]}")
         print(f"{width}x{height}: {len(names)} screens, columns={[r[0] for r in runs]}")
