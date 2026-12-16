@@ -63,7 +63,7 @@ import { createFieldView } from './fieldview.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
 import { SRC_NAME, LOSS_NAME } from './playlog.js';
-import { levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, c1VillageStage, P01_END } from './c1.js';
+import { levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
   FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, LEARN, learnAtLevel, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
@@ -619,11 +619,8 @@ function startAttract() {
 }
 
 /* ---------- 마을(town.js · townview.js) — 건물은 지금 화면을 그대로 연다 ---------- */
-const townFlags = () => {
-  const villageStage = topCycle() <= 1 ? c1VillageStage(data.maxL, app.game().scene) : undefined;
-  return { villageStage, settled: !presettled(), petOpen: endlessOpen(), newHero: newlyEarned().length > 0,
-    guardOpen: !!data.guard, guardDot: raidView.dot(data), fortDot: fortView.dot(data) };
-};
+const townFlags = () => ({ settled: !presettled(), petOpen: endlessOpen(), newHero: newlyEarned().length > 0,
+  guardOpen: !!data.guard, guardDot: raidView.dot(data), fortDot: fortView.dot(data) });
 let upgOnly = '';   // 강화 화면이 보여 줄 칸: '' 모두 · start 훈련소 · fire 대장간 · coin 보급창 · ammo 무기고
 const UPG_TITLE = { '': '강화', start: '훈련소', fire: '대장간', coin: '보급창', ammo: '무기고' };
 function openCamp() {
