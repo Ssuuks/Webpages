@@ -64,7 +64,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          tests=(squad/tests/ar-*/unit.mjs)
+          tests=(squad/tests/ar-*/unit.mjs squad/tests/ux-e/*.mjs)
           if ((${#tests[@]} == 0)); then
             echo 'No AR package unit entry points on this ref; package verification not run.' >> "$GITHUB_STEP_SUMMARY"
           else

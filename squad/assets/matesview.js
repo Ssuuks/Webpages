@@ -17,6 +17,7 @@ const ko = (n) => (n | 0).toLocaleString('ko');
 export function createMatesView(ctx) {
   let view = '';      // 숙소에서 보는 동료
   let radioView = ''; // 무전탑에서 보는 동료
+  let busy = false; // M02/M05 명령이 확정될 때까지 동료 화면의 변경 입력 차단
   const D = () => ctx.data();
   const face = (id, scale) => (HEROES[id] ? ctx.faceEl(id, scale) : el('span', 'fallback', '?'));   // 단계 4: 아홉 모두 30×30 얼굴
   const slots = () => (ctx.petOpen() ? D().pets.slots : 0);
@@ -24,10 +25,26 @@ export function createMatesView(ctx) {
   const mate = (id) => 'mate:' + id;
   const legacyId = (x) => (typeof x === 'string' && x.startsWith('mate:') ? x.slice(5) : x);
   /* 명령 하나를 보내고, 거절이면 deny. 저장 문제 알림은 ctx 쪽(act)이 맡는다 */
-  async function send(port, command) {
-    const r = await port(command);
-    if (!r.ok && !r.storage) ctx.sfx.deny();
-    return r;
+  async function send(port, command, render) {
+    if (busy) return { ok: false };
+    busy = true;
+    try {
+      render();
+      const r = await port(command);
+      if (!r.ok && !r.storage) {
+        ctx.sfx.deny();
+        ctx.toast(r.why || '동료 상태가 바뀌었어요. 다시 확인해 주세요.');
+      }
+      return r;
+    } catch (error) {
+      console.warn('mate command failed', error);
+      ctx.sfx.deny();
+      ctx.toast('처리하지 못했어요. 다시 시도해 주세요.');
+      return { ok: false };
+    } finally {
+      busy = false;
+      render();
+    }
   }
 
   /* 성 · 공명이 오를 때 한 줄(5성 — 공명이 열림) */
@@ -146,7 +163,7 @@ export function createMatesView(ctx) {
       if (id) s.appendChild(face(id, 1));
       s.appendChild(el('span', '', id ? MATES[id].name : '＋'));
       s.appendChild(el('small', '', label));
-      if (onClick) s.addEventListener('click', onClick); else s.disabled = !id;
+      if (onClick) { s.disabled = busy; s.addEventListener('click', onClick); } else s.disabled = !id;
       if (id) s.addEventListener('click', () => { ctx.sfx.click(); view = id; renderHouse(); });
       return s;
     };
@@ -160,15 +177,16 @@ export function createMatesView(ctx) {
         const cost = PET_SLOTS[i];
         deck.appendChild(slot('', `칸 열기 ${ko(cost)}`, () => {
           if (d.coins < cost) { ctx.sfx.deny(); ctx.toast(`코인 ${ko(cost)}이 있으면 지원 칸이 하나 더 열려요`); return; }
-          send(ctx.roster, { type: 'buy-slot' }).then((r) => { if (!r.ok) return; ctx.sfx.buy(); done(); renderHouse(); });
+          send(ctx.roster, { type: 'buy-slot' }, renderHouse).then((r) => { if (!r.ok) return; ctx.sfx.buy(); done(); renderHouse(); });
         }));
       } else deck.appendChild(slot('', '잠김'));
     }
     const pairBox = document.getElementById('heroPair');
     pairBox.replaceChildren();
     const pair = pairLine(d, deckIds(d));
-    pairBox.hidden = !pair;
-    if (pair) {
+    const pairOpen = (ctx.showBondInHouse?.() ?? true) && !!pair && (ctx.pairAvailable?.(pair) ?? true);
+    pairBox.hidden = !pairOpen;
+    if (pairOpen) {
       const read = el('button', 'btn', `${pair.ids.map(id => MATES[id].name).join(' · ')} 대화 보기`);
       read.type = 'button';
       read.addEventListener('click', () => ctx.showPair());
@@ -191,7 +209,7 @@ export function createMatesView(ctx) {
     info.appendChild(el('p', 'hero-line mate-shout-detail', `스킬 외침 · “${shoutOf(d, id) || currentShout}”`));
     top.append(pf, info);
     box.appendChild(top);
-    const bond = bondProgress(d, id);
+    const bond = (ctx.showBondInHouse?.() ?? true) ? bondProgress(d, id) : null;
     if (bond) box.append(bond);
 
     const act = el('div', 'stack');
@@ -207,24 +225,24 @@ export function createMatesView(ctx) {
           const cost = heroCost(lvH);
           const up = el('button', 'btn');
           up.innerHTML = `대장 Lv${lvH} → Lv${lvH + 1} · <span class="coinchip">${ko(cost)}</span>`;
-          up.disabled = d.coins < cost;
+          up.disabled = busy || d.coins < cost;
           up.addEventListener('click', () => {
             if (d.coins < cost) { ctx.sfx.deny(); return; }
-            send(ctx.roster, { type: 'raise-lead', id: mate(id) }).then((r) => { if (!r.ok) return; ctx.sfx.buy(); done(); renderHouse(); });
+            send(ctx.roster, { type: 'raise-lead', id: mate(id) }, renderHouse).then((r) => { if (!r.ok) return; ctx.sfx.buy(); done(); renderHouse(); });
           });
           act.appendChild(up);
         }
         const isLead = d.deck.lead === id;
         const sel = el('button', 'btn primary', isAway(d, id) ? '파견 중 · 대장으로 편성 불가' : isLead && !ctx.pickingForCard() ? '대장으로 출격 중' : '대장으로 출격');
-        sel.disabled = isAway(d, id) || (isLead && !ctx.pickingForCard());
-        sel.addEventListener('click', () => { if (!canLead(d, id) || isAway(d, id)) { ctx.sfx.deny(); return; } send(ctx.roster, { type: 'set-lead', id: mate(id) }).then((r) => { if (!r.ok) return; ctx.sfx.click(); if (ctx.pickForCard()) return; ctx.renderTitle(); renderHouse(); }); });
+        sel.disabled = busy || isAway(d, id) || (isLead && !ctx.pickingForCard());
+        sel.addEventListener('click', () => { if (!canLead(d, id) || isAway(d, id)) { ctx.sfx.deny(); return; } send(ctx.roster, { type: 'set-lead', id: mate(id) }, renderHouse).then((r) => { if (!r.ok) return; ctx.sfx.click(); if (ctx.pickForCard()) return; ctx.renderTitle(); renderHouse(); }); });
         act.appendChild(sel);
       }
       if (canSup(d, id)) {
         const inDeck = d.deck.sup.includes(id), n = slots();
-        const b = el('button', 'btn', inDeck ? '지원에서 빼기' : isAway(d, id) ? '파견 중 · 지원으로 편성 불가' : !n ? '지원 칸은 1회차 엔딩에 열려요' : d.deck.sup.length >= n ? `지원 칸이 찼어요 (${d.deck.sup.length}/${n})` : `지원으로 함께 (${d.deck.sup.length}/${n})`);
-        b.disabled = !inDeck && (isAway(d, id) || !n || d.deck.sup.length >= n);
-        b.addEventListener('click', () => { send(ctx.roster, { type: 'toggle-support', id: mate(id) }).then((r) => { if (!r.ok) return; ctx.sfx.click(); done(); renderHouse(); }); });
+        const b = el('button', 'btn', id === d.deck.lead ? '대장으로 편성 중 · 지원 불가' : inDeck ? '지원에서 빼기' : isAway(d, id) ? '파견 중 · 지원으로 편성 불가' : !n ? '지원 칸은 1회차 엔딩에 열려요' : d.deck.sup.length >= n ? `지원 칸이 찼어요 (${d.deck.sup.length}/${n})` : `지원으로 함께 (${d.deck.sup.length}/${n})`);
+        b.disabled = busy || id === d.deck.lead || (!inDeck && (isAway(d, id) || !n || d.deck.sup.length >= n));
+        b.addEventListener('click', () => { send(ctx.roster, { type: 'toggle-support', id: mate(id) }, renderHouse).then((r) => { if (!r.ok) return; ctx.sfx.click(); done(); renderHouse(); }); });
         act.appendChild(b);
       }
       if (ctx.petOpen()) act.appendChild(el('p', 'muted', `신호 ${m.sig}${sigLeft(m) ? ` · 다음 ${nextStep(m).k === 'star' ? `${nextStep(m).to}성` : `공명 ${nextStep(m).to}`}까지 ${sigLeft(m)}` : ' · 무전탑에서 올릴 수 있어요'}`));
@@ -266,14 +284,15 @@ export function createMatesView(ctx) {
       const up = el('button', 'btn' + (left ? '' : ' glow'));
       up.innerHTML = s.k === 'star' ? `<span>${s.to}성 올리기</span><small>신호 ${m.sig}/${s.cost}</small>` : `<span>공명 ${s.to} 올리기</span><small>신호 ${m.sig}/${s.cost} · 원정에서만 힘이 돼요</small>`;
       up.classList.add('pet-up');
-      up.disabled = left > 0;
-      up.addEventListener('click', () => { send(ctx.roster, { type: 'raise-star', id: mate(id) }).then((r) => { if (!r.ok) return; const o = r.value?.outcome || {}; done(); renderRadio(); afterStep(id, { k: o.kind, to: o.to, star5: !!o.star5 }); }); });
+      up.disabled = busy || left > 0;
+      up.addEventListener('click', () => { send(ctx.roster, { type: 'raise-star', id: mate(id) }, renderRadio).then((r) => { if (!r.ok) return; const o = r.value?.outcome || {}; done(); renderRadio(); afterStep(id, { k: o.kind, to: o.to, star5: !!o.star5 }); }); });
       act.appendChild(up);
       if (d.call.pick > 0) {
         const g = el('button', 'btn glow');
         g.textContent = `고르는 신호 ${d.call.pick}개를 ${M.name}에게`;
+        g.disabled = busy;
         g.addEventListener('click', () => {
-          send(ctx.roster, { type: 'give-pick', id: mate(id) }).then((res) => {
+          send(ctx.roster, { type: 'give-pick', id: mate(id) }, renderRadio).then((res) => {
           if (!res.ok) return;
           const r = res.value?.outcome || { n: 0, first: false };
           ctx.sfx.join(); done(); renderRadio();
@@ -297,11 +316,11 @@ export function createMatesView(ctx) {
     const row = el('div', 'row');
     const one = el('button', 'btn' + (d.parts >= CALL.parts ? ' glow' : ''));
     one.innerHTML = `호출하기 · 부품 ${CALL.parts}`;
-    one.disabled = d.parts < CALL.parts;
+    one.disabled = busy || d.parts < CALL.parts;
     one.addEventListener('click', () => doCall(1));
     const ten = el('button', 'btn');
     ten.innerHTML = `10번 호출 · 부품 ${CALL.parts * 10}`;
-    ten.disabled = d.parts < CALL.parts * 10;
+    ten.disabled = busy || d.parts < CALL.parts * 10;
     ten.addEventListener('click', () => doCall(10));
     row.append(one, ten);
     call.appendChild(row);
@@ -309,13 +328,13 @@ export function createMatesView(ctx) {
     pk.style.cssText = 'width:100%;margin-top:8px';
     const pl = packLeft(d);
     pk.innerHTML = `부품 꾸러미 +${CALL.pack.parts} · <span class="coinchip">${ko(CALL.pack.coins)}</span> <small>(이번 출격 ${pl}/${CALL.pack.per})</small>`;
-    pk.disabled = pl <= 0 || d.coins < CALL.pack.coins;
-    pk.addEventListener('click', () => { send(ctx.roster, { type: 'buy-pack' }).then((r) => { if (!r.ok) return; ctx.sfx.buy(); done(); renderRadio(); }); });
+    pk.disabled = busy || pl <= 0 || d.coins < CALL.pack.coins;
+    pk.addEventListener('click', () => { send(ctx.roster, { type: 'buy-pack' }, renderRadio).then((r) => { if (!r.ok) return; ctx.sfx.buy(); done(); renderRadio(); }); });
     call.appendChild(pk);
     const odds = el('p', 'muted');
     const pct = (callOdds() * 100).toFixed(1);
     const pity = pityOf(d);
-    odds.textContent = `호출 하나: 동료 아홉 가운데 하나(각 ${pct}%)의 신호 ${CALL.sig}. ${pity}번째 호출마다 원하는 동료에게 줄 '고르는 신호' ${CALL.pick} — 지금 ${d.call.pity}/${pity}. ` +
+    odds.textContent = `호출 하나: 동료 ${MATE_IDS.length}명 가운데 하나(각 ${pct}%)의 신호 ${CALL.sig}. ${pity}번째 호출마다 원하는 동료에게 줄 '고르는 신호' ${CALL.pick} — 지금 ${d.call.pity}/${pity}. ` +
       `5성이 된 동료의 신호는 공명으로 가요. 신호는 원정에서 더 많이 와요(보스마다 덱 동료 하나 · 대왕마다 덱 전원 · 처음 닿는 바퀴마다 고르는 신호 ${CALL.pick}). 부품은 원정 보스 · 2회차 대왕 첫 격파에서도 얻어요.`;
     call.appendChild(odds);
     renderSend();
@@ -358,14 +377,14 @@ export function createMatesView(ctx) {
     for (const land of info.lands) {
       const button = el('button', 'send-land');
       button.type = 'button';
-      button.disabled = info.out.length >= info.slots;
+      button.disabled = busy || info.out.length >= info.slots;
       button.append(el('b', '', `${land.name} · 새벽 ${land.loops}바퀴`));
       button.append(el('small', '', `코인 +${land.coin} · 신호 +${land.sig}`));
       button.append(el('small', '', `부품 ${Math.round(land.parts * 100)}% · 꾸미기 ${Math.round(land.deco * 100)}% · 아직 없는 꾸미기 ${land.left}종`));
       button.addEventListener('click', () => {
         const who = sendMate;
-        send(ctx.village, { type: 'dispatch', id: mate(who), to: land.to }).then((result) => {
-          if (!result.ok) { if (result.why) ctx.toast(result.why); return; }
+        send(ctx.village, { type: 'dispatch', id: mate(who), to: land.to }, renderRadio).then((result) => {
+          if (!result.ok) return;
           ctx.sfx.click(); renderRadio(); ctx.toast(`${MATES[who].name}을 ${land.name}에 보냈어요`, 1600);
         });
       });
@@ -374,12 +393,10 @@ export function createMatesView(ctx) {
     board.append(lands);
   }
 
-  let calling = false;
   async function doCall(n) {
-    if (calling) return;
-    calling = true;
+    if (busy) return;
     /* K01 시드는 여기서 한 번 고르고 명령과 함께 간다 — 재시도해도 같은 결과(같은 명령 ID) */
-    const res = await send(ctx.roster, { type: 'summon', count: n, seed: ctx.seed() }).finally(() => { calling = false; });
+    const res = await send(ctx.roster, { type: 'summon', count: n, seed: ctx.seed() }, renderRadio);
     if (!res.ok) return;
     const o = res.value?.outcome || {};
     const sig = {};
@@ -397,5 +414,5 @@ export function createMatesView(ctx) {
     if (r.first.length) body.push(firstLines(r.first));
     ctx.notice(r.n > 1 ? `호출 ${r.n}번 — 응답했어요!` : `${MATES[ids[0]].name}${ctx.ga ? ctx.ga(MATES[ids[0]].name) : '이'} 응답했어요!`, body.join('\n'), [{ label: '좋아요!', primary: true }]);
   }
-  return { renderHouse, renderRadio, renderJoinDetails, setView: (id) => { view = id; }, setRadio: (id) => { radioView = id; } };
+  return { renderBond: bondProgress, renderHouse, renderRadio, renderJoinDetails, setView: (id) => { view = id; }, setRadio: (id) => { radioView = id; } };
 }
