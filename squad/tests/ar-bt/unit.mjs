@@ -200,3 +200,20 @@ test('drag handoff, cancel and clear cannot jump or replay stale input', () => {
   d.down(4,200);d.move(4,250);d.discard();
   assert.equal(d.take(),0);
 });
+
+// BT-C follow-up: explicit encounters, not a difficulty-tag heuristic.
+test('C1 boss identity follows story exceptions, every other stage uses regional midboss', () => {
+  const names=['desert','snow','city','forest','lava','park'];
+  const mids=['mid-lost-giant','mid-yeti','mid-demolition','mid-mycelium','mid-coal','mid-conductor'];
+  const encounters=new Set([5,10,20,25,30,94,106,15,35,55,75,95,115]);
+  for(let L=1;L<=W.C1_LEVELS;L++){
+    const w=W.worldOf(L), named=encounters.has(L);
+    assert.equal(W.c1BossDef(L),'bboss:'+(named?names[w]:mids[w]),'L'+L);
+    assert.equal(W.isMidBossDef(W.c1BossDef(L)),!named);
+    assert.equal(Boolean(W.midBossLabel(W.c1BossDef(L))),!named);
+  }
+  assert.equal(W.c1BossDef(1,2),null);
+  assert.equal(W.c1BossDef(116),null);
+  assert.equal(W.c1BossDef(0),null);
+  assert.equal(W.c1BossDef(1.5),null);
+});
