@@ -50,7 +50,10 @@ with sync_playwright() as pw:
             check_hits("#scrTown .camp-pin:visible")
             assert page.locator("#townWorld").is_hidden()
             assert page.locator("#btnTownGuard").is_hidden()
-            assert page.locator("#btnPlay").evaluate("e=>getComputedStyle(e.querySelector('span')).backgroundImage.includes('button-primary-gold.png')")
+            assert page.locator("#btnPlay").evaluate("e=>getComputedStyle(e).backgroundImage.includes('button-primary-gold.png')"), "missing sortie artwork"
+            assert page.locator("#btnPlay").evaluate("e=>getComputedStyle(e).borderTopWidth==='0px'"), "extra artwork frame"
+            assert page.locator("#btnPlay b").evaluate("e=>getComputedStyle(e).fontFamily.includes('Gogae Jua')"), "inconsistent UI font"
+            assert page.evaluate("document.fonts.check('16px \"Gogae Jua\"', '출격')"), "local font unavailable"
             assert page.locator("#btnPlay").get_by_text("출격",exact=True).is_visible()
             assert page.locator("#townStage").is_visible()
             assert page.locator("#townPop").is_visible()
@@ -120,7 +123,8 @@ with sync_playwright() as pw:
             print(f"{w}x{h}: real V1/menu/levels/growth/upgrade persisted/sortie capture")
         except Exception as exc:
             shot("failure")
-            failures.append(f"{w}x{h}: {exc}")
+            import traceback
+            failures.append(f"{w}x{h}: {traceback.format_exc()}")
         finally:
             context.close()
     browser.close()

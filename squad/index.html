@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
 <style>
-/* 도트 게임판 위에 뜨는 동글동글한 판. 제목·버튼은 Jua, 본문은 IBM Plex Sans KR.
+/* 도트 게임판 위에 뜨는 동글동글한 판. 공통 UI는 로컬 Jua 계열.
    판은 두꺼운 테두리 + 아래 그림자로 장난감 같은 느낌 */
 :root {
   --ink: #1B1530;
@@ -38,8 +38,10 @@
   --pink: #FF8FB8;
   --red: #FF5D5D;
   --green: #9BE15D;
-  --display: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", "Gogae Jua", sans-serif;
-  --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Gogae Jua", sans-serif;
+  /* UI: bundled Jua, matching the settings toggle typography. */
+  --ui-font: "Gogae Jua", "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --display: var(--ui-font);
+  --body: var(--ui-font);
   color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }

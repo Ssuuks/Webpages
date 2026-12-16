@@ -475,3 +475,42 @@
   #scrTown[data-camp] .town-dock #btnPlay>span,#scrTown[data-camp] ~ #scrLevels .vd-level-go {background:ButtonFace;border:1px solid ButtonText}
   #scrTown[data-camp] .town-dock #btnPlay b,#scrTown[data-camp] ~ #scrLevels .vd-level-go {color:ButtonText}
 }
+
+/* User direction: artwork is the visible control, not a CSS-framed tile.
+   Preserve semantic panels, touch geometry and accessible keyboard focus. */
+#scrTown[data-camp] .town-dock #btnPlay {
+  width:min(100%,280px);min-height:64px;aspect-ratio:auto;
+  background:var(--vd-gold) center/contain no-repeat;color:#30200f;
+  grid-template-columns:minmax(0,1fr);
+}
+#scrTown[data-camp] .town-dock #btnPlay>span {
+  position:static;inset:auto;width:62.15%;height:auto;aspect-ratio:auto;
+  display:grid;place-items:center;background:none;overflow:visible;
+}
+#scrTown[data-camp] .town-dock #btnPlay b {
+  position:static;width:100%;height:auto;display:block;text-align:center;
+  font:700 18px/1.1 var(--body);color:#30200f;text-shadow:none;
+}
+#scrTown[data-camp] :is(.town-dock .town-shortcut,.town-dock .town-shortcut i,.town-facility-icon,.town-res i.hud-art,.camp-pin span) {
+  border:0;border-radius:0;box-shadow:none;
+}
+#scrTown[data-camp] .town-shortcuts {border:0;border-radius:0;box-shadow:none}
+#scrTown[data-camp] .town-dock .town-shortcut:is([aria-expanded=true],:active) {background:#edcd9118;color:var(--amber)}
+#scrTown[data-camp] ~ #scrLevels .lv.stage,
+#scrTown[data-camp] ~ #scrLevels .lv.stage[aria-pressed=true] {border:0;border-radius:0;background:transparent;box-shadow:none}
+#scrTown[data-camp] ~ #scrLevels .lv.stage[aria-pressed=true] {color:var(--amber)}
+#scrTown[data-camp] ~ #scrLevels .lv.stage[aria-pressed=true]::before {filter:drop-shadow(0 0 4px #edcd91)}
+#scrTown[data-camp] ~ #scrLevels .lv.stage[aria-pressed=true]::after {content:"선택";position:absolute;left:0;top:0;font:400 10px/1.2 var(--ui-font);color:var(--amber)}
+#scrTown[data-camp] ~ :is(#scrLevels,#scrUpg,#scrCard,#scrLoad) :is(.buy,.vd-level-go,#cardGo,#ldOk) {
+  border:0;border-radius:0;box-shadow:none;background-color:transparent;
+}
+#scrTown[data-camp] ~ :is(#scrLevels,#scrUpg,#scrCard,#scrLoad) button:focus-visible,
+#scrTown[data-camp] button:focus-visible {outline:2px solid var(--amber);outline-offset:2px}
+@media(max-height:650px){
+  #scrTown[data-camp] .town-dock #btnPlay {width:min(100%,248px);min-height:56px}
+  #scrTown[data-camp] .town-dock {gap:8px}
+}
+@media(forced-colors:active){
+  #scrTown[data-camp] .town-dock #btnPlay,#scrTown[data-camp] ~ #scrLevels .vd-level-go {background:ButtonFace;color:ButtonText;border:1px solid ButtonText}
+  #scrTown[data-camp] .town-dock #btnPlay b {color:ButtonText}
+}
