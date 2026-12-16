@@ -303,7 +303,8 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     root.querySelector('#btnTownMenu').classList.toggle('novel', hasDecor);
     root.querySelector('#btnTownMenu').setAttribute('aria-label', hasDecor ? '메뉴 · 놓을 꾸미기가 있어요' : '메뉴');
     root.querySelector('#btnFacilities').classList.toggle('novel', anyDot(dots));
-    guard.hidden = first;
+    // The V1 painting remains active beyond the first defense unlock.
+    guard.hidden = !flags.guardOpen;
     guard.disabled = !flags.guardOpen;
     guard.title = flags.guardOpen ? '수비대 막사' : '첫 밤 행렬에 열려요';
     const lockedById = {
