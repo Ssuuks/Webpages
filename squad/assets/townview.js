@@ -236,6 +236,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
   for (const building of FACILITIES) {
     const button = document.createElement('button');
     button.type = 'button';
+    button.dataset.vdFacility = building.id;
     const artBox = document.createElement('span');
     artBox.className = 'town-facility-icon';
     artBox.setAttribute('aria-hidden', 'true');
