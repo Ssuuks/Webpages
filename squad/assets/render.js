@@ -804,7 +804,9 @@ export function createRenderer(cvs, opt = {}) {
   const hdParam = (() => { try { return typeof location !== 'undefined' ? new URLSearchParams(location.search).get('hd') : null; } catch { return null; } })();
   // opt.hdSource: 개발 검수(Test Lab ?std=1 — BT-S03 표준 스프라이트를 실제 전투에 겹쳐 본다)만 쓴다. 제품은 넘기지 않아 늘 아래 기본 원본
   const hdSrc = opt.hdSource || createHDSource(undefined, { enabled: hdParam !== '0' });
-  const atlas = createAtlas({ groupOf: biomeGroup, hd: hdSrc });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
+  const previewBoss = opt.bg3Pilot ? opt.previewBoss || {} : {};
+  const previewAliases = Object.fromEntries(Object.values(previewBoss).map(({sheet,base})=>[sheet,base]));
+  const atlas = createAtlas({ groupOf: biomeGroup, hd: hdSrc, previewAliases });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
   // Optional Test Lab skin only; cached once, never changes gate geometry or labels.
   const gateRail = opt.gateRail ? atlas.rasterRec('lab:gate-rail',opt.gateRail,true) : null;
   const labFacilities = opt.labFacilityRasters ? new Map(Object.entries(opt.labFacilityRasters()).map(([key,raster]) =>
@@ -880,6 +882,7 @@ export function createRenderer(cvs, opt = {}) {
       () => { for (const k of Object.keys(ICONS)) atlas.icon(k); },
       ...first,
       ...Object.keys(SHEETS).filter((n) => !first.includes(n) && !BIOME_ONLY.has(n)),
+      ...Object.keys(previewAliases),
     ];
     // HD 원본(작은 PNG 몇 장, 오프라인 캐시)을 먼저 받아 처음부터 HD로 굽는다 — 늦으면(HD_WAIT) 예전 도트로 굽고, 다 오면 그 시트만 쉬는 틈에 다시 굽는다
     const hdBoot = hdSrc.load(hdSrc.boot());
@@ -954,6 +957,7 @@ export function createRenderer(cvs, opt = {}) {
   let flameT = -9;     // 화염병이 병을 던진 때(core 'flame' 이벤트 — 던지기 자세)
   const fireTileBuf = [];   // 불 지대 바닥 타일(fireTiles, 재사용)
   let healSum = 0, healShown = -9, groundMs = 0, putMs = 0, drawMs = 0, hurtSeed = 0;
+  let previewBossFrame = null;
   let cut = null;        // 컷인 { t, id }
   /* BT-B 고화질 컷인: 채택 Clean 원화의 상반신 파생(assets/battle-art/cutin-<id>.webp, tools/bt-cutins.py)을 덧캔버스에 기기 해상도로.
      그 판 대장의 것만 판이 시작될 때 불러 둔다. 못 불렀거나 아직이면 예전 도트/초상 얼굴 그대로(판정·시간·입력 무관) */
@@ -3385,6 +3389,23 @@ export function createRenderer(cvs, opt = {}) {
     const look = bossLookOf(s, curBid);
     return look && atlas.has(look) ? look : base;
   }
+  function previewBodyOf(def) {
+    const cand = Object.hasOwn(previewBoss,def) ? previewBoss[def] : null;
+    return cand && atlas.isHD(cand.sheet) ? cand : null;
+  }
+  function previewBossPose(s,b,roles) {
+    const P = FR.boss;
+    if (b.hp <= 0) return P.dead[0];
+    // These are already the authoritative display snapshot's warning/fired states.
+    // Only art follows them; no new hit, timing or damage event is fired.
+    const releases = r=>r==='slam'||r==='double';
+    if (roles.some((r,i)=>releases(r) && s.bossPatternFired?.[i] > s.t)) return P.slam[0];
+    const warnings = (s.newTelegraphs || []).filter(t=>t.source==='boss' && t.at>s.t);
+    if (warnings.some(t=>releases(roles[t.pat]))) return P.windup[0];
+    if (warnings.some(t=>t.kind==='summon'||t.kind==='charge')) return P.roar[(s.t*8|0)&1];
+    if (b.stun > 0) return P.walk[0];
+    return P.walk[(s.t*4|0)&3];
+  }
   function drawBoss(s, b, lag, bio) {
     const walking = b.hp > 0 && !b.clash && !(b.stun > 0) && !b.dash;   // 넉백으로 비틀거리는 동안 · 돌진(겨누기 · 들이받기 — 93절) 중에는 걸음으로 앞당겨 그리지 않는다
     let z = walking ? b.z + b.walk * (b.enraged ? 1.25 : 1) * lag : b.z;
@@ -3407,7 +3428,8 @@ export function createRenderer(cvs, opt = {}) {
     // Interim distinct animated body; final six midboss sheets belong to BT-S.
     const mid = isMidBossDef(b.def);
     const bs0 = skinOf(mid?'brute':'boss', curBid), bs = atlas.has(bs0) ? bs0 : (mid?'brute':'boss');
-    const body = mid ? bs : bossBody(s, bs);
+    const candidate = previewBodyOf(b.def);
+    const body = candidate?.sheet || (mid ? bs : bossBody(s, bs));
     const parade = body === PARADE_BOSS;
     const sh = atlas.sheet(body);
     const want = (P.s * (mid?5.2:6.4)) / (sh.frames[0][0].h - 2);
@@ -3440,24 +3462,25 @@ export function createRenderer(cvs, opt = {}) {
       rays(px, py - 3 * P.s, 10, 1.2 * P.s, (2.5 + 9 * k) * P.s, time * 0.9, '#FFF4B0', 0.35 + 0.5 * k);
       glow(px, py - 3 * P.s, (2.5 + 3 * k) * P.s, (2.5 + 3 * k) * P.s, '#FFFFFF', 0.3 + 0.5 * k);
     }
-    const fr = bossFrame(s, b);
+    const fr = candidate && !mid ? previewBossPose(s,b,candidate.roles) : bossFrame(s,b);
     // 피격: 흰 실루엣을 반투명(50%)으로 덧칠, 0.5초에 한 번(V9). 쓰러질 때의 두 번 번쩍임도 움직임 줄이기면 끈다(T10)
     const dt0 = bossDeath ? time - bossDeath.t0 : 9;
     const spriteFrame = mid ? (fr < 4 ? fr : 1) : parade ? paradeFrame(fr, b.hp / b.max, dt0) : fr;
+    if (opt.bg3Pilot && candidate) previewBossFrame = {def:b.def,sheet:body,frame:spriteFrame};
     const white = b.hp > 0 ? flashBoss.on(-1, b.hitT, s.t, time, reduce) : !reduce && !!bossDeath && (dt0 < 0.05 || (dt0 > 0.4 && dt0 < 0.45));
     const scale = projectedScale(want);
     atlas.draw(ctx, body, spriteFrame, px, py, 0, body === bs && b.enraged ? 'rage' : '', scale);
     if (white) {
       const ga = ctx.globalAlpha;
       ctx.globalAlpha = ga * 0.5;
-      atlas.draw(ctx, parade ? body : bs, spriteFrame, px, py, 0, 'white', scale);
+      atlas.draw(ctx, parade || candidate ? body : bs, spriteFrame, px, py, 0, 'white', scale);
       ctx.globalAlpha = ga;
     }
     // 정예(5의 배수)·대왕(10의 배수): 머리에 왕관(자세마다 자리, 줄인 단계면 그 배율로) + 기운 반짝이 — 그림만
     const tier = parade || mid ? null : BOSS_TIER[bossTag];
     if (tier) {
       const c = BOSS_CROWN[bs] && BOSS_CROWN[bs][fr];
-      if (c && atlas.has(tier.crown)) atlas.draw(ctx, tier.crown, c[2], px + c[0] * scale, py + c[1] * scale, 0, bossTag === 'hard' ? curBid : '', scale);
+      if (!candidate && c && atlas.has(tier.crown)) atlas.draw(ctx, tier.crown, c[2], px + c[0] * scale, py + c[1] * scale, 0, bossTag === 'hard' ? curBid : '', scale);
       if (b.hp > 0) {
         const sc = tier.sparkCol || bfx().spark;
         for (let k = beats(tier.sparks); k > 0; k--) part(b.x + (Math.random() - 0.5) * 3.4, 1 + Math.random() * 5, z, (Math.random() - 0.5) * 0.4, 0.8 + Math.random(), 0, 0.7, sc[k & 1], 1, -1);
@@ -5125,7 +5148,7 @@ export function createRenderer(cvs, opt = {}) {
     }
     const mid = isMidBossDef(s.boss?.def);
     const bs0 = skinOf(mid?'brute':'boss', curBid), bs = atlas.has(bs0) ? bs0 : (mid?'brute':'boss');
-    const body = mid ? bs : bossBody(s, bs);
+    const body = previewBodyOf(s.boss?.def)?.sheet || (mid ? bs : bossBody(s, bs));
     const pose = mid ? 1 : FR.boss.roar[((time * 8) | 0) & 1];
     const fr = atlas.get(body, body === PARADE_BOSS ? paradeFrame(pose) : pose, 3);
     const bx = slide + BW - 8 - fr.w, by = y0 + hh - 3 - fr.h;
@@ -5623,7 +5646,7 @@ export function createRenderer(cvs, opt = {}) {
         lateBakes: atlas.lateBakes, sealed: atlas.sealed, biomes: atlas.groups(), parts: nLive, hitbox: hitboxOn,
         hd: { on: atlas.hdOn, loaded: hdSrc.loaded, baked: hdSrc.names().filter((n) => atlas.isHD(n)) },
         ...(opt.bg3Pilot && bg3HeroFire.id ? {bg3HeroAim:{id:bg3HeroFire.id,shots:bg3HeroFire.shots,visible:bg3HeroFire.visible,shotTick:Number.isFinite(bg3HeroFire.shotTick)?bg3HeroFire.shotTick:null}} : {}),
-        ...(opt.bg3Pilot ? {bg3Loop: atlas.animation('soldier'), bg3Frames: atlas.has('soldier') ? atlas.sheet('soldier').n : 0, bg3Formation: fArr?.loose ? {kind:'square-loose',columns:fArr.columns,R:fGeo.R,D:fGeo.D,slots:units.map(u=>({id:u.id,t:u.t,slot:u.slot,x:u.x,z:u.z,scale:u.scale}))} : null} : {}),
+        ...(opt.bg3Pilot ? {previewBossFrame,bg3Loop: atlas.animation('soldier'), bg3Frames: atlas.has('soldier') ? atlas.sheet('soldier').n : 0, bg3Formation: fArr?.loose ? {kind:'square-loose',columns:fArr.columns,R:fGeo.R,D:fGeo.D,slots:units.map(u=>({id:u.id,t:u.t,slot:u.slot,x:u.x,z:u.z,scale:u.scale}))} : null} : {}),
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
         raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn], states: facilityStates.map(f=>({...f})), ownedDrawn:[...facilityOwnedDrawn], events: facilityEvents, eventTypes:{...facilityEventTypes} },
         squad: { units: units.length, fading: fading.length, comp: fComp ? fComp.join(',') : '', displayComp:fArr?.comp ?? '', displayCapacity:fArr?.cap ?? null, displayScale:fArr?.scale ?? 1, rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },

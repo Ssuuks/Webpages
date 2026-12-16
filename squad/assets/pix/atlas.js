@@ -660,7 +660,10 @@ export function createAtlas(opt = {}) {
 
   /* 시트 하나 굽기 — 프레임·단계마다 쉬어 갈 수 있게 생성기로 */
   function* bakeSteps(name) {
-    const sh = SHEETS[name];
+    const previewBase = opt.previewAliases && Object.hasOwn(opt.previewAliases,name) ? SHEETS[opt.previewAliases[name]] : null;
+    // The isolated BG3 art already owns its palette; bake one gameplay LOD and one cut-in LOD.
+    // Gameplay white masks remain. Legacy rage/biome swatches are not copied into this candidate.
+    const sh = SHEETS[name] || (previewBase && {...previewBase,alts:null,lod:[1,0.33]});
     if (!sh) throw new Error('no sheet ' + name);
     const pk = packerOf(name);
     const pal = resolvePal(sh.pal);
