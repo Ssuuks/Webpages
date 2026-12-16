@@ -7,13 +7,14 @@ import {createBG3Renderer} from './bg3.js';
 import {campaignBotInput,syncCampaignView} from '../assets/battle/campaign-view.js';
 import {FOES,HERO_LIST,SUPPORT_LIST,SPECIAL_LIST,WEAPONS,AMMO_LIST,normalizeConfig,launchLab,labContent} from './encounter.js';
 const $=id=>document.getElementById(id);
-const fields=['level','scenario','troops','fire','weapon','ammo','hero','support','heroLevel','special','specialLevel','foe','foeCount','speed','auto','hitbox','charged','hdArt','lowq','std','bg3','hold'];
+const fields=['level','scenario','troops','fire','weapon','ammo','hero','support','heroLevel','special','specialLevel','foe','foeCount','speed','auto','hitbox','charged','hdArt','lowq','std','bg3','pilot','hold'];
 const options=(id,list,empty)=>{const el=$(id);if(empty)el.add(new Option(empty,''));for(const x of list){const opt=new Option(x.label+(x.available===false?' · '+x.reason:''),x.id);opt.disabled=x.available===false;el.add(opt);}};
 options('level',Array.from({length:C1_LEVELS},(_,i)=>({id:String(i+1),label:'L'+(i+1)+' · '+biomeOf(i+1).name+' '+localOf(i+1)})));
 options('weapon',WEAPONS);options('ammo',AMMO_LIST,'없음');options('hero',HERO_LIST,'없음');options('support',SUPPORT_LIST,'없음');options('special',SPECIAL_LIST,'없음');options('foe',FOES);
 const query=new URLSearchParams(location.search);
 for(const id of fields){const el=$(id);if(!query.has(id))continue;if(el.type==='checkbox')el.checked=query.get(id)==='1';else if(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===query.get(id)&&!o.disabled))el.value=query.get(id);}
-const bg3Mode=$('bg3').checked;
+const pilotMode=$('pilot').checked;
+const bg3Mode=$('bg3').checked||pilotMode;
 if(bg3Mode){$('std').checked=false;$('std').disabled=true;$('hdArt').disabled=true;}
 const read=()=>Object.fromEntries(fields.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));
 function writeQuery(){const url=new URL(location.href);url.search='';for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));history.replaceState(null,'',url);return url.href;}
@@ -46,7 +47,8 @@ $('skill').onclick=()=>{skill=true;};
 $('hitbox').onchange=()=>renderer?.setHitbox($('hitbox').checked);
 /* BT-HD04: 실제 전투에서 예전/고해상도 도트, 고화질(2×)/저사양(1×) 즉시 비교 */
 const artView=()=>{if(!renderer)return;if(!bg3Mode)renderer.setHD($('hdArt').checked);renderer.setQuality($('lowq').checked?'low':'high');};
-$('bg3').onchange=()=>{writeQuery();location.reload();};
+$('bg3').onchange=()=>{if($('bg3').checked)$('pilot').checked=false;writeQuery();location.reload();};
+$('pilot').onchange=()=>{if($('pilot').checked)$('bg3').checked=false;writeQuery();location.reload();};
 $('std').onchange=()=>{writeQuery();location.reload();};$('hdArt').onchange=artView;$('lowq').onchange=artView;
 $('copy').onclick=async()=>{const url=writeQuery();try{await navigator.clipboard.writeText(url);$('status').textContent='조건 URL 복사 완료';}catch{$('status').textContent='주소창에 조건을 기록했습니다.';}};
 for(const [id,x] of [['left',-4],['center',0],['right',4]])$(id).onclick=()=>{target=x;};
@@ -61,7 +63,7 @@ try{
   // BT-S03 ?std=1: 표준 스프라이트(art-concepts/battle/sprite-standard)를 같은 종류 제품 시트 대신 HD 경로로 굽는다(검수 전용, 제품 저장·바인딩 불변)
   let hdSource;
   if(!bg3Mode&&query.get('std')==='1'){const [{loadStandard},{createHDSource},{HD_SHEETS,HD_ENV}]=await Promise.all([import('./sprite-std.js'),import('../assets/pix/hd.js'),import('../assets/pix/hd-sheets.js')]);hdSource=createHDSource({...HD_SHEETS,...(await loadStandard()).swap},{env:HD_ENV});}
-  renderer=bg3Mode?createBG3Renderer(cv):createRenderer(cv,{hdSource});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
+  renderer=bg3Mode?createBG3Renderer(cv,pilotMode):createRenderer(cv,{hdSource});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
   // Readiness can take longer on a phone. Keep the status and recovery link
   // visible rather than leaving an apparently broken disabled launch button.
   readyTimer=setTimeout(()=>{$('status').textContent='도트 준비가 지연되고 있습니다. 기본 도트로 다시 열 수 있습니다.';$('bootHelp').hidden=false;},10000);
@@ -69,7 +71,7 @@ try{
   clearTimeout(readyTimer);
   $('run').disabled=false;$('status').textContent='준비 완료 · 실행을 누르세요';$('bootHelp').hidden=true;last=performance.now();requestAnimationFrame(frame);
   // Detached, read-only inspection of the same real BR session in either mode.
-  window.__bg3Lab=()=>run?{mode:bg3Mode?'bg3-code':'product',paused,view:structuredClone(run.session.view()),display:{tick:run.screen.tick,n:run.screen.squad.n},hd:renderer.hd,info:renderer.info}:null;
+  window.__bg3Lab=()=>run?{mode:pilotMode?'bg3-pilot':bg3Mode?'bg3-code':'product',paused,view:structuredClone(run.session.view()),display:{tick:run.screen.tick,n:run.screen.squad.n},hd:renderer.hd,info:renderer.info}:null;
   // First visit opens a live encounter as well as shared condition URLs.
   start();
 }catch(e){clearTimeout(readyTimer);showError(e);}

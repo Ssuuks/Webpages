@@ -538,11 +538,16 @@ function alignHD(C, ax, ay, s) {
 export function hdSheetSource(name, src, sh = SHEETS[name]) {
   if (!src || !sh || !src.px || !src.frames) return null;
   const s = src.s | 0, pal = resolvePal(sh.pal);
-  if (s < 1 || src.frames.length !== sh.frames.length) return null;   // s = 1: 원본이 1배 도트(보스 등) — 저화질에서도 그 칸을 쓴다
-  for (let i = 0; i < sh.frames.length; i++) {
-    const f = src.frames[i], base = frameRaster(sh.frames[i], pal);
+  const loop = src.animation;
+  const matrixLoop = src.preoutlined === true && loop?.mode === 'advance-fire';
+  if (loop && !matrixLoop) return null;
+  if (matrixLoop && (src.frames.length !== 8 || !Number.isFinite(loop.fps) || loop.fps <= 0 || (loop.phaseGroups !== 3 && loop.phaseGroups !== 4) || !Number.isInteger(loop.idle) || loop.idle < 0 || loop.idle >= 8)) return null;
+  if (s < 1 || (!matrixLoop && src.frames.length !== sh.frames.length)) return null;   // s = 1: 원본이 1배 도트(보스 등) — 저화질에서도 그 칸을 쓴다
+  for (let i = 0; i < src.frames.length; i++) {
+    const f = src.frames[i], base = frameRaster(sh.frames[matrixLoop ? 0 : i], pal);
     if (!f || f.length < 6) return null;
-    const [x, y, w, h] = f;
+    const [x, y, w, h, ax, ay] = f;
+    if (matrixLoop && (![x,y,w,h,ax,ay].every(Number.isInteger) || ax < 0 || ay < 0 || ax >= w || ay >= h || ax % s || ay % s || ax !== src.frames[0][4] || ay !== src.frames[0][5])) return null;
     if (w !== s * (base.w + 2) || h !== s * (base.h + 2)) return null;
     if (x < 0 || y < 0 || x + w > src.px.w || y + h > src.px.h) return null;
   }
@@ -661,7 +666,7 @@ export function createAtlas(opt = {}) {
     const pal = resolvePal(sh.pal);
     const lods = sh.lod || [1];
     const detail = new Set((sh.detail || ['K', 'W']).map((c) => pal[c]).filter(Boolean));
-    const outOf = (i, o) => (sh.outFrames ? sh.outFrames[i] : o !== undefined ? o : sh.out === undefined ? OUT : sh.out);
+    const outOf = (i, o) => (sh.outFrames ? sh.outFrames[i % sh.outFrames.length] : o !== undefined ? o : sh.out === undefined ? OUT : sh.out);
     const rec = { lods, frames: [], white: [], alts: {}, n: sh.frames.length, muzzle: sh.muzzle || null, live: false, pk };
     const variants = [['', pal, undefined]];
     if (sh.alts) {
@@ -672,11 +677,11 @@ export function createAtlas(opt = {}) {
       }
     }
     const hd = hdSrc && hdOn ? hdSheetSource(name, hdSrc.get(name), sh) : null;   // 개발용 끄개: 끄면 예전 도트로 굽는다
-    if (hd) rec.hd = true;
+    if (hd) { rec.hd = true; rec.n = hd.frames.length; rec.animation = hd.animation || null; }
     for (const [vn, vp, vo] of variants) {
       const list = [];
       const shift = hd ? paletteShift(pal, vp) : null;
-      for (let i = 0; i < sh.frames.length; i++) {
+      for (let i = 0; i < rec.n; i++) {
         if (hd) {
           list.push(yield* hdSteps(hd, sh, i, lods, detail, outOf(i, vo), shift, !vn && sh.flash ? rec.white : null, pk));
           if (pk.dead) return;
@@ -720,12 +725,15 @@ export function createAtlas(opt = {}) {
         ax = (ax - C0.w / 2) * k + C.w / 2;
         ay = (ay - C0.h) * k + C.h;
       }
-      if (sh.frames[i].dither) C = ditherOut(C);
+      if (!hd.preoutlined && sh.frames[i]?.dither) C = ditherOut(C);
       const A = alignHD(C, ax, ay, s);
-      const Hr = outline(A.R, out), Lr = s === 1 ? Hr : outline(downscale(A.R, 1 / s, detail), out);
+      const border = hd.preoutlined ? 0 : 1;
+      const Hr = border ? outline(A.R, out) : A.R;
+      const reduced = s === 1 ? A.R : downscale(A.R, 1 / s, detail);
+      const Lr = s === 1 ? Hr : border ? outline(reduced, out) : reduced;
       const lo = put(Lr, pk), hi = s === 1 ? lo : put(Hr, pk);   // s=1(1배 원본): HD 칸과 저화질 칸이 같다 — 한 번만 굽는다
-      lo.ax = A.ax / s + 1; lo.ay = A.ay / s + 1;
-      lo.hd = { img: hi.img, sx: hi.sx, sy: hi.sy, w: hi.w, h: hi.h, ax: A.ax + 1, ay: A.ay + 1, s };
+      lo.ax = A.ax / s + border; lo.ay = A.ay / s + border;
+      lo.hd = { img: hi.img, sx: hi.sx, sy: hi.sy, w: hi.w, h: hi.h, ax: A.ax + border, ay: A.ay + border, s };
       const lw = k >= 1 ? bw : Math.max(1, Math.round(bw * k)), lh = k >= 1 ? bh : Math.max(1, Math.round(bh * k));
       lo.mx = (lw + 2) >> 1; lo.my = lh + 1;
       per.push(lo);
@@ -853,6 +861,7 @@ export function createAtlas(opt = {}) {
   return {
     get, draw, blit, sheet, has: (n) => sheets.has(n), bake: sheet, bakeIdle, rasterRec, icon, flush, pages, evict, refresh,
     isHD: (n) => !!(sheets.get(n) && sheets.get(n).hd),
+    animation: (n) => hdOn ? sheets.get(n)?.animation || null : null,
     fill,
     setDensity(d) { density = d > 0 ? d : 1; }, get density() { return density; },
     /* 개발용 비교 끄개: 끄면 HD가 있는 시트를 예전 도트로, 켜면 다시 HD로 쉬는 틈에 굽는다(구운 시트만). 제품은 늘 켬 */

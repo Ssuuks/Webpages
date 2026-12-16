@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'squad/testlab/bg3.js'
+      - 'squad/testlab/bg3-infantry.js'
       - 'squad/testlab/combat.js'
       - 'squad/testlab/index.html'
       - 'squad/assets/render.js'

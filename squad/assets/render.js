@@ -151,6 +151,14 @@ export function pickBuffer(w, h, ratio) {
 }
 
 /* 화면 해상도만 분리한다. 카메라·대형·조작·atlas anchor는 기존 논리 px 그대로. */
+// Render-only, deterministic phase; no new product module or save dependency.
+export function advanceFireFrame(animation,stride,id,moving) {
+  if (!moving) return animation.idle;
+  const groups = animation.phaseGroups === 3 ? 3 : 4;
+  const group = ((id % groups) + groups) % groups;
+  const phase = Math.round(group * 8 / groups);
+  return ((Math.floor(stride*animation.fps)+phase)%8+8)%8;
+}
 export function battlePixelScale(quality) { return quality === 'low' ? 1 : 2; }
 export function groundPixelView(view, scale, out = {}) {
   Object.assign(out, view);
@@ -825,7 +833,7 @@ export function createRenderer(cvs, opt = {}) {
   const envAsked = new Set(), envReady = new Map();
   let farPilot = null, farPilotAsked = false;
   function wantFarPilot(b) {
-    if (b.terrainArt !== 'sand-pass' || farPilotAsked || typeof Image !== 'function') return;
+    if (opt.bg3Pilot || b.terrainArt !== 'sand-pass' || farPilotAsked || typeof Image !== 'function') return;
     farPilotAsked = true;
     const img = new Image(); img.decoding = 'async';
     img.onload = () => { farPilot = img; dirty = true; };
@@ -1022,7 +1030,7 @@ export function createRenderer(cvs, opt = {}) {
     dirty = true;
   }
   function resizeSurface() {
-    pixelScale = battlePixelScale(quality);
+    pixelScale = opt.bg3Pilot && quality !== 'low' ? 3 : battlePixelScale(quality);
     cvs.width = BW * pixelScale;
     cvs.height = BH * pixelScale;
     ctx.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
@@ -3677,11 +3685,12 @@ export function createRenderer(cvs, opt = {}) {
     }
     const T = TIER[u.t], sheet = T.sheet;
     const moving = q.vz > 0.5 && !won;
-    const fr = moving ? FR.tier.walk[((runStride * T.fps + ph) | 0) & 3] : FR.tier.idle[((time * T.idleFps + u.id * 0.31) | 0) & 1];
+    const loop = atlas.animation(sheet);
+    const fr = loop ? advanceFireFrame(loop, runStride, u.id, moving && !gh) : moving ? FR.tier.walk[((runStride * T.fps + ph) | 0) & 3] : FR.tier.idle[((time * T.idleFps + u.id * 0.31) | 0) & 1];
     if (!gh && moving && !reduce && !lowFx() && u.t === 0 && u.id % 7 === 0 && beats(3) > 0) part(wx, 0.03, wz - 0.18, 0, 0.25, 0, 0.24, '#CBB99E', 1, 0, 'dust');
     const hurt = !gh && time - hurtAt < 0.15 && (u.hr + hurtSeed) % hurtMod === 0;
     // 총구 불꽃은 60Hz 시계로(120Hz 화면에서 두 배로 번쩍이지 않게, T8)
-    const fire = !gh && !won && q.n > 0 && s.t > 0 && u.fire && muzzleOn(f60, u.ph, firePeriod, quality === 'low');
+    const fire = !loop && !gh && !won && q.n > 0 && s.t > 0 && u.fire && muzzleOn(f60, u.ph, firePeriod, quality === 'low');
     const scale = u.scale ?? 1;
     const r = atlas.draw(ctx, sheet, fr, px, y + (fire ? 1 : 0), 0, hurt ? 'hurt' : '', scale);
     if (fire) {
@@ -5508,6 +5517,7 @@ export function createRenderer(cvs, opt = {}) {
         groundMs: +groundMs.toFixed(2), putMs: +putMs.toFixed(2), drawMs: +drawMs.toFixed(2),
         lateBakes: atlas.lateBakes, sealed: atlas.sealed, biomes: atlas.groups(), parts: nLive, hitbox: hitboxOn,
         hd: { on: atlas.hdOn, loaded: hdSrc.loaded, baked: hdSrc.names().filter((n) => atlas.isHD(n)) },
+        ...(opt.bg3Pilot ? {bg3Loop: atlas.animation('soldier'), bg3Frames: atlas.has('soldier') ? atlas.sheet('soldier').n : 0} : {}),
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
         raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn], states: facilityStates.map(f=>({...f})), ownedDrawn:[...facilityOwnedDrawn], events: facilityEvents, eventTypes:{...facilityEventTypes} },
         squad: { units: units.length, fading: fading.length, comp: fComp ? fComp.join(',') : '', displayComp:fArr?.comp ?? '', displayCapacity:fArr?.cap ?? null, displayScale:fArr?.scale ?? 1, rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
