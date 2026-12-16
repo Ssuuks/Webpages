@@ -16,6 +16,29 @@ export function createDecoView(ctx) {
   const targets = [...BUILDINGS.map(({ id, name }) => ({ id, name })), { id: 'plaza', name: '광장' }];
   let target = 'plaza';
   let selected = '';
+  let pending = false;
+  // One UI action at a time. The M05 command remains the sole authority;
+  // render the committed projection again even when the command is rejected.
+  async function submit(command, onSuccess) {
+    if (pending) return;
+    pending = true;
+    try {
+      render();
+      const result = await ctx.village(command);
+      if (result.ok) onSuccess();
+      else if (!result.storage) {
+        ctx.sfx.deny();
+        ctx.toast(result.why || '처리하지 못했어요. 상태를 확인하고 다시 시도하세요.');
+      }
+    } catch (error) {
+      console.warn('deco command failed', error);
+      ctx.sfx.deny();
+      ctx.toast('처리하지 못했어요. 상태를 확인하고 다시 시도하세요.');
+    } finally {
+      pending = false;
+      render();
+    }
+  }
   const previews = new Map();
   function preview(id) {
     if (!previews.has(id)) {
@@ -64,6 +87,7 @@ export function createDecoView(ctx) {
     for (const item of openTargets) {
       const button = el('button', 'btn small deco-target' + (target === item.id ? ' selected' : ''), item.name);
       button.type = 'button';
+      button.disabled = pending;
       button.setAttribute('aria-pressed', String(target === item.id));
       button.addEventListener('click', () => { target = item.id; selected = ''; render(); });
       targetList.append(button);
@@ -85,13 +109,13 @@ export function createDecoView(ctx) {
       rawStart = rawIndex + 1;
       const button = el('button', 'deco-slot occupied', item ? item.name + ' · 빼기' : '꾸미기 · 빼기');
       button.type = 'button';
+      button.disabled = pending;
       button.setAttribute('aria-label', (item ? item.name : '꾸미기') + ' 칸에서 빼기');
       button.prepend(preview(id));
       button.addEventListener('click', () => {
-        ctx.village({ type: 'unplace-decor', building: target, index: rawIndex, expectedId: id }).then((result) => {
-          if (!result.ok) { if (!result.storage) ctx.sfx.deny(); return; }
+        void submit({ type: 'unplace-decor', building: target, index: rawIndex, expectedId: id }, () => {
           selected = '';
-          ctx.sfx.click(); render();
+          ctx.sfx.click();
         });
       });
       slots.append(button);
@@ -101,12 +125,11 @@ export function createDecoView(ctx) {
       const available = free ? Math.max(0, free.n - free.placed) : 0;
       const button = el('button', 'deco-slot empty', free && available ? free.name + ' 놓기' : '빈 칸');
       button.type = 'button';
-      button.disabled = !free || available <= 0;
+      button.disabled = pending || !free || available <= 0;
       button.addEventListener('click', () => {
-        ctx.village({ type: 'place-decor', building: target, id: selected }).then((result) => {
-          if (!result.ok) { if (!result.storage) ctx.sfx.deny(); if (result.why) ctx.toast(result.why); return; }
+        void submit({ type: 'place-decor', building: target, id: selected }, () => {
           selected = '';
-          ctx.sfx.click(); render();
+          ctx.sfx.click();
         });
       });
       slots.append(button);
@@ -119,7 +142,7 @@ export function createDecoView(ctx) {
       const available = Math.max(0, item.n - item.placed);
       const button = el('button', 'deco-item' + (selected === item.id ? ' selected' : ''));
       button.type = 'button';
-      button.disabled = available <= 0;
+      button.disabled = pending || available <= 0;
       button.setAttribute('aria-pressed', String(selected === item.id));
       const copy=el('span','deco-preview-copy');
       copy.append(el('b', '', item.name), el('small', '', item.from + ' · 가진 ' + item.n + ' · 놓음 ' + item.placed + ' · 남음 ' + available));
@@ -139,14 +162,15 @@ export function createDecoView(ctx) {
       const row = el('article', 'deco-shop-item');
       const detail = el('div');
       detail.append(el('b', '', item.name), el('small', '', num(item.price) + '코인 · ' + item.n + '/' + item.max + '개'));
-      const button = el('button', 'btn small', item.n >= item.max ? '다 샀어요' : '사기');
+      const unavailable = !shop.open || !!shop.why;
+      const short = d.coins < item.price;
+      const button = el('button', 'btn small', item.n >= item.max ? '다 샀어요' : unavailable ? '구매 불가' : short ? '코인 부족' : '사기');
       button.type = 'button';
-      button.disabled = !shop.open || item.n >= item.max;
+      button.disabled = pending || unavailable || item.n >= item.max || short;
       button.addEventListener('click', () => {
         /* 재고(가진 개수)를 함께 보내 두 번 눌러도 한 번만 산다 */
-        ctx.village({ type: 'buy-decor', id: item.id, expectedCount: item.n }).then((result) => {
-          if (!result.ok) { if (!result.storage) ctx.sfx.deny(); if (result.why) ctx.toast(result.why); return; }
-          ctx.sfx.buy(); ctx.toast(item.name + '을 샀어요'); render();
+        void submit({ type: 'buy-decor', id: item.id, expectedCount: item.n }, () => {
+          ctx.sfx.buy(); ctx.toast(item.name + '을 샀어요');
         });
       });
       row.append(preview(item.id), detail, button);
