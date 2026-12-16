@@ -49,7 +49,7 @@ import { canSup, supLv, deckIds, resForRun, campaignParts, runSig, lapPick, sigL
 import { createMatesView } from './matesview.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
-import { firstSortie, recallDue, settleDue, chiefSceneDue, bossBand, patName, arenaLine } from './chronicle.js';
+import { firstSortie, recallDue, chiefSceneDue, bossBand, patName, arenaLine } from './chronicle.js';
 import { raidRecord } from './guard.js';
 import { FACS, facOn, facLv } from './defense.js';
 import { newsLeft, newsText, labOpt, bonusCoins } from './village.js';
@@ -546,6 +546,7 @@ async function discardUnusable() {
 function firstVillageUnlocked() {
   return firstSettlementComplete(data.maxL, app.game().scene);
 }
+const settlementPending = () => settledBy(data.maxL) && !firstVillageUnlocked();
 
 function renderTitle() {
   $('tVer').textContent = PATCH.ver;   // 패치 노트 버전(새 코드가 불러와졌는지)
@@ -576,6 +577,8 @@ function renderTitle() {
   const presettle = presettled();
   $('scrTown').toggleAttribute('data-presettle', presettle);
   if (presettle) $('townNext').textContent = settledBy(data.maxL) ? '새벽 이야기를 마치면 첫 마을이 열려요' : `모래 고개의 대왕을 물리치면(레벨 ${P01_END}) 마을이 생겨요 · 지금 ${Math.min(P01_END, curProg().cur)}/${P01_END}`;
+  $('btnPlay').querySelector('b').textContent = settlementPending() ? '정착 이야기' : '출격';
+  $('sortieLevel').hidden = settlementPending();
   const eb = endlessBest();
   $('tEndless').textContent = eb.runs ? `최고 기록 · 보스 ${eb.best}` : '죽을 때까지 이어지는 한 판';
   const r = pendingRun();
@@ -617,6 +620,7 @@ const townFlags = () => ({ firstCamp: firstVillageUnlocked() && data.maxL <= lev
 let upgOnly = '';   // 강화 화면이 보여 줄 칸: '' 모두 · start 훈련소 · fire 대장간 · coin 보급창 · ammo 무기고
 const UPG_TITLE = { '': '강화', start: '훈련소', fire: '대장간', coin: '보급창', ammo: '무기고' };
 function openCamp() {
+  if (presettled()) { sfx.deny(); toast('첫 마을 정착 뒤에 이용할 수 있어요'); return; }
   sfx.click();
   const info = campInfo(data);
   if (!info.due) {
@@ -682,7 +686,7 @@ async function talkToVisitor(id) {
 }
 function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; renderLevels(); show('scrLevels'); armHistory(); }
 function openHero() { sfx.click(); mode = 'hero'; heroPickFromCard = false; matesView.setView(data.deck.lead); renderHero(); show('scrHero'); armHistory(); }
-function openUpg(only = '') { sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
+function openUpg(only = '') { if (presettled()) { sfx.deny(); toast('첫 마을 정착 뒤에 강화할 수 있어요'); return; } sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
 function openPet() { sfx.click(); mode = 'pet'; renderPet(); show('scrPet'); armHistory(); }
 /* BT-C: 첫 정착(P01 L15) 전에는 마을이 없다 — 레벨 선택 · 영웅 편성만 연다(꾸미기 · 시설 · 수비대 등은 정착 뒤) */
 function presettled() { return topCycle() <= 1 && !firstVillageUnlocked(); }
@@ -969,7 +973,7 @@ function nextJoinNotice(deferOptional = false) {
   const again = () => { renderTitle(); setTimeout(() => nextJoinNotice(deferOptional), 300); };
   // Reopening the menu doesn't replace the user's decision to take a sortie.
   // Restore active VN and the actual first village/safe-defense transition.
-  const resumeOrRequired = !!app.game().app.sceneSession || settleDue(data)
+  const resumeOrRequired = !!app.game().app.sceneSession || settlementPending()
     || (!data.story?.seen?.includes('br_p02_chief') && chiefSceneDue(data,{safeVillage:true}));
   if (story.playFirst(again) || ((!deferOptional || resumeOrRequired) && story.playAfter(again, true))) return;
   const id = deferOptional ? null : newlyEarned()[0];
@@ -1360,7 +1364,7 @@ function renderUpg() {
 /* 강화 · 최종 강화 구매는 M02 명령. 화면이 보여 준 단계가 아직 맞을 때만 보낸다 */
 let upgBusy = false;
 async function buyUpgrade(type, id, stillShown) {
-  if (upgBusy) return;
+  if (upgBusy || presettled()) return;
   if (!stillShown()) { sfx.deny(); renderUpg(); return; }
   upgBusy = true;
   let r;
@@ -4140,7 +4144,7 @@ async function finishNow(onWriteFailure) {
   // 회차의 마지막 레벨(L60)을 깼으면: 엔딩(처음 한 번) → 다음 회차
   const lastWin = won && L >= cycLevels(runCycle);   // BT-C: 1회차 끝 = L115(2회차부터 L60)
   const firstRecall = won && recallDue(data);
-  const firstSettle = won && settleDue(data);   // BT-C: P01 L15 — 새벽 · 정착을 보고 최초 마을로
+  const firstSettle = won && settlementPending();   // BT-C: P01 L15 — 새벽 · 정착을 보고 최초 마을로
   $('resPrimary').textContent = firstSettle ? '마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : C2_OPEN ? `${cycName(cyc + 1)}로` : '마을로') : won ? '다음 레벨' : '다시 도전';
   // 별을 다 못 받은 승리: 바로 다시 해서 별을 채울 수 있게(다음 별까지 몇 명 더 — 지원 판은 지원 없이 다시)
   const replay = won && stars < 3 && !firstRecall;
@@ -4602,7 +4606,7 @@ function releaseWake() {
 
 /* ---------- 버튼 ---------- */
 function on(id, fn) { $(id).addEventListener('click', (e) => { unlock(); fn(e); }); }
-on('btnPlay', () => tryStart(curProg().cur));
+on('btnPlay', () => { if (settlementPending()) { if (!modalOpen()) afterStory(goTitle); return; } tryStart(curProg().cur); });
 on('cycPrev', () => { sfx.click(); levelsCycle--; renderLevels(); });
 on('cycNext', () => { sfx.click(); levelsCycle++; renderLevels(); });
 on('btnEndless', () => { if (!modalOpen() && endlessMapOpen()) fieldView.openDawn(); });
@@ -4701,12 +4705,20 @@ on('pSaveQuit', () => {
 const afterStory = (fn) => {
   if(continueSceneRoute())return;
   // BT-C(2026-12-14): 첫 승리의 회상 프롤로그는 보고 다음 판으로 — 마을은 P01 L15(대왕 우락이)를 깨고 정착한 뒤 처음 연다
-  if (settleDue(data)) fn = () => { goTitle(true); townView.showFirstReturn(); };
+  if (settlementPending()) {
+    const finishSettlement = () => {
+      goTitle(true);
+      if (firstVillageUnlocked()) townView.showFirstReturn();
+      else toast('정착 이야기를 먼저 마쳐 주세요.');
+    };
+    if (!story.playAfter(finishSettlement)) finishSettlement();
+    return;
+  }
   if (!story.playAfter(fn)) fn();
 };
 /* 일반 메뉴는 곧바로 이동한다. 첫 마을이 실제로 열리는 L15만 정착 장면을 끝낸다. */
 function resultToTown() {
-  if (s?.phase === 'won' && settleDue(data)) { afterStory(() => goTitle(true)); return; }
+  if (s?.phase === 'won' && settlementPending()) { afterStory(() => goTitle(true)); return; }
   goTitle(true);
 }
 on('resPrimary', () => {
@@ -4737,7 +4749,7 @@ on('resReplay', () => {
   });
 });
 on('resHelp', () => afterStory(() => tryStart(lv.L, { support: Number($('resHelp').dataset.n) || 0, quick: true, cycle: runCycle })));
-on('resUpg', () => { sfx.click(); mode = 'upg'; upgOnly = ''; renderUpg(); show('scrUpg'); $('upgBack').dataset.back = 'result'; });
+on('resUpg', () => { if (presettled()) return; sfx.click(); mode = 'upg'; upgOnly = ''; renderUpg(); show('scrUpg'); $('upgBack').dataset.back = 'result'; });
 on('resMenu', () => { sfx.click(); resultToTown(); });
 on('resBackup', () => { sfx.click(); $('bkBack').dataset.back = 'result'; openBackup('make'); });
 on('resumeGo', () => { sfx.click(); resumeRun(); });
