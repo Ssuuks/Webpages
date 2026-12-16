@@ -777,6 +777,16 @@ export function slotPos(q, i, R, qx) {
   if (i === 3) return { x: qx + side, z: back - 0.75 };   // 넷째 자리(무한모드 유물 — 화염병이 있는 판에서만 찬다): 셋째의 오른쪽
   return { x: qx - side, z: back - 0.75 };
 }
+// BG3 helper consumes only a newly projected real basic projectile from the lead hero.
+export function bg3NewHeroShots(bullets, heroId, priorIds) {
+  const ids=new Set(); let fired=0;
+  for(const b of bullets){
+    if(b.source!=='hero'||b.ability!=='l2ability:ally-basic-'+heroId)continue;
+    ids.add(b.id);
+    if(!priorIds.has(b.id))fired++;
+  }
+  return {ids,fired};
+}
 export const heroZ = (q, R) => q.z - R - 0.7;
 /* 총구 불꽃 차례(순수 함수): 차례 ph(0, 1, 2…)인 그림이 60Hz 프레임 f60에 쏘는가 — 주기 period마다 한 번, 차례가 이어진 그림들은
    서로 다른 프레임에 쏜다(한 프레임에 많아야 ⌈쏘는 수/주기⌉). 낮은 품질(low)은 짝수 프레임만, 그림마다 주기 두 배로 한 번(모두 쏜다) */
@@ -797,6 +807,10 @@ export function createRenderer(cvs, opt = {}) {
   const previewBoss = opt.bg3Pilot ? opt.previewBoss || {} : {};
   const previewAliases = Object.fromEntries(Object.values(previewBoss).map(({sheet,base})=>[sheet,base]));
   const atlas = createAtlas({ groupOf: biomeGroup, hd: hdSrc, previewAliases });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
+  // Optional Test Lab skin only; cached once, never changes gate geometry or labels.
+  const gateRail = opt.gateRail ? atlas.rasterRec('lab:gate-rail',opt.gateRail,true) : null;
+  const labFacilities = opt.labFacilityRasters ? new Map(Object.entries(opt.labFacilityRasters()).map(([key,raster]) =>
+    [key,atlas.rasterRec('lab:facility:'+key,()=>raster,true)])) : null;
   const facilityArt = new Map();
   for(const id of FACILITY_ART_IDS) for(let lv=1;lv<=3;lv++){
     const key=id+':'+lv;
@@ -938,6 +952,7 @@ export function createRenderer(cvs, opt = {}) {
   let surgeT = -9;   // 몰이 알림(core 'surge' 이벤트): 화면 양옆에서 안쪽을 가리키는 붉은 화살표가 잠깐 깜박인다
   let stompT = -9;     // 보스 짓밟기(길 전체 땅 흔들림 표시)
   let hitboxOn = false; // 충돌 크기 보기(?hitbox=1, __squad.hitbox)
+  let bg3HeroFire = {id:null,ids:new Set(),shotTick:-Infinity,shots:0,visible:false};
   let castT = -9, castId = '', castRun = false, castArena = false, healT = -9, rocketT = -9, snipeT = -9, readyT = -9;
   let flameT = -9;     // 화염병이 병을 던진 때(core 'flame' 이벤트 — 던지기 자세)
   const fireTileBuf = [];   // 불 지대 바닥 타일(fireTiles, 재사용)
@@ -1165,6 +1180,7 @@ export function createRenderer(cvs, opt = {}) {
     trauma = 0; flashA = 0; camX = 0; units.length = 0; fading.length = 0; fComp = null; fArr = null; fGeo = null; fN = -1; formS = null; pendingLoss = 0; lastN = -1; countTint = 0; countPop = 0; shownN = 0; pillA = 1;
     dolly = 0; raidLens = false; runStride = 0; layout();   // 보스전 렌즈를 되돌린다(R1)
     hurtAt = -9; bossImpactT = -9; roarT = -9; bossIntroT = -9; bossDeath = null; enrageT = -9; surgeT = -9; stompT = -9;
+    bg3HeroFire = {id:null,ids:new Set(),shotTick:-Infinity,shots:0,visible:false};
     castT = -9; castRun = false; castArena = false; healT = -9; rocketT = -9; snipeT = -9; readyT = -9; healSum = 0; healShown = -9; flameT = -9;
     cut = null; bossCut = null; supportAt.clear(); clearOverlay();
     lodScen.clear(); lodFoe.clear(); lodSaw.clear(); lodCage.clear(); lodBoss = undefined;
@@ -1487,6 +1503,12 @@ export function createRenderer(cvs, opt = {}) {
 
   /* ---------- 시뮬레이션 이벤트 → 효과 ---------- */
   function events(s, ev) {
+    if(opt.bg3Pilot && s.hero?.id && hdSrc.get(HERO_ART[s.hero.id]?.back)?.aimMuzzles){
+      const id=s.hero.id, same=bg3HeroFire.id===id;
+      const {ids,fired}=bg3NewHeroShots(s.bullets,id,same?bg3HeroFire.ids:new Set());
+      bg3HeroFire={id,ids,shotTick:fired?s.tick:same?bg3HeroFire.shotTick:-Infinity,
+        shots:(same?bg3HeroFire.shots:0)+fired,visible:false};
+    }
     const q = s.squad;
     const R = radius(Math.max(1, q.n));
     const sp = q.sp || [];
@@ -2285,6 +2307,17 @@ export function createRenderer(cvs, opt = {}) {
     trap(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy);
     const barH = face.ay - face.dy;
     if (barH >= 2) {
+      if (gateRail && curBid === 'desert' && !lowFx() && barH >= 3) {
+        const x = Math.min(face.ax,face.dx), w = Math.max(face.bx,face.cx) - x;
+        if (w > 0) {
+          // Only the existing beam interior is painted. All indicators stay in front.
+          ctx.save();
+          ctx.beginPath(); ctx.moveTo(face.ax,face.ay); ctx.lineTo(face.bx,face.ay);
+          ctx.lineTo(face.cx,face.dy); ctx.lineTo(face.dx,face.dy); ctx.closePath(); ctx.clip();
+          ctx.drawImage(gateRail.img,gateRail.sx,gateRail.sy,gateRail.w,gateRail.h,x,face.dy,w,barH);
+          ctx.restore();
+        }
+      }
       const n = Math.max(2, Math.floor((face.bx - face.ax) / 4));
       const yb = Math.round((face.ay + face.dy) / 2) - 1;
       for (let i = 0; i < n; i++) {
@@ -3872,9 +3905,14 @@ export function createRenderer(cvs, opt = {}) {
     const won = s.phase === 'won';
     let fr;
     const HF = FR.hero;
+    const aim = opt.bg3Pilot && atlas.isHD(art.back) ? hdSrc.get(art.back) : null;
+    const walking = q.vz > 0.5 && !lost && !won && !(h.act > 0 || time - castT < 0.22);
     if (lost) fr = HF.ko[0];
     else if (h.act > 0 || time - castT < 0.22) fr = HF.cast[((time * 6) | 0) & 1];
-    else if (q.vz > 0.5 && !won) fr = HF.walk[(((time * 9) | 0) & 3) + 4 * (((time * 4 + 0.5) | 0) & 1)];
+    else if (walking) {
+      const walkFPS = aim?.walkFPS;
+      fr = walkFPS ? HF.walk[((time * walkFPS) | 0) & 7] : HF.walk[(((time * 9) | 0) & 3) + 4 * (((time * 4 + 0.5) | 0) & 1)];
+    }
     else {
       fr = HF.idle[((time * 2) | 0) & 1];
       // 가끔 뒤돌아보며 눈을 깜빡인다
@@ -3886,7 +3924,12 @@ export function createRenderer(cvs, opt = {}) {
     if (won) py -= Math.round(Math.abs(Math.sin(time * 7)) * 3);
     ctx.fillStyle = 'rgba(43,29,46,.28)';
     ellipse(P.x, P.y, 0.6 * P.s, 0.22 * P.s);
-    const r = atlas.draw(ctx, art.back, fr, P.x, py);
+    const muzzle = walking ? aim?.aimMuzzles?.[fr] : null;
+    const age=s.tick-bg3HeroFire.shotTick;
+    const flash=!!(muzzle && bg3HeroFire.id===h.id && age>=0 && age<4 && !reduce);
+    if(opt.bg3Pilot && aim?.aimMuzzles)bg3HeroFire.visible=flash;
+    const r = atlas.draw(ctx, art.back, fr, P.x, py+(flash&&age<2?1:0));
+    if(flash) atlas.draw(ctx, 'flash', age < 2 ? 0 : 1, P.x + muzzle[0]/3, py + muzzle[1]/3);
     const topY = Math.round(py) - r.ay;
     if (lost) {
       // 기절: 머리 위 어지러운 별
@@ -5263,15 +5306,19 @@ export function createRenderer(cvs, opt = {}) {
       for(const f of [...s.raid.facilities].sort((a,b)=>b.z-a.z)){
         const art=facilityArt.get(f.id+':'+f.level); if(!art)continue;
         const btFac=f.level===1&&atlas.isHD('bt_fac_'+f.id)?'bt_fac_'+f.id:'';   // AP-BT 시설 1단계 그림(없으면 예전 그림)
+        const broken=f.state==='BROKEN', inactive=f.state==='INACTIVE'||!f.active;
+        const labArt = labFacilities?.get(f.id+':'+f.level+':'+(broken?'broken':f.maxHp>0&&f.hp<=f.maxHp*.5?'damaged':'intact'));
         for(const [dx,dz] of f.parts||[[0,0]]){
           if(!project(view,f.x+dx,0,f.z+dz))continue;
           const w=Math.max(3,Math.round((f.id==='barricade'?2.8:1.65)*P.s)),h=Math.max(3,Math.round(btFac?w:w*art.h/art.w));
           const x=Math.round(P.x-w/2),y=Math.round(P.y-h);
           if(x+w<0||x>=BW||y>=BH||y+h<0)continue;
           ctx.save();
-          const broken=f.state==='BROKEN', inactive=f.state==='INACTIVE'||!f.active;
           ctx.globalAlpha=broken?.43:inactive?.55:1;
-          if(!btFac||!atlas.fill(ctx,btFac,0,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h))ctx.drawImage(art.img,art.sx,art.sy,art.w,art.h,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h);
+          if(labArt){
+            // Square 3× atlas frame replaces only the lower, existing footprint.
+            ctx.drawImage(labArt.img,labArt.sx,labArt.sy,labArt.w,labArt.h,x,P.y-w,w,w);
+          }else if(!btFac||!atlas.fill(ctx,btFac,0,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h))ctx.drawImage(art.img,art.sx,art.sy,art.w,art.h,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h);
           ctx.globalAlpha=1;
           if(!inactive&&!broken){
             ctx.fillStyle='#241A2C';ctx.fillRect(x,y-3,w,2);
@@ -5598,6 +5645,7 @@ export function createRenderer(cvs, opt = {}) {
         groundMs: +groundMs.toFixed(2), putMs: +putMs.toFixed(2), drawMs: +drawMs.toFixed(2),
         lateBakes: atlas.lateBakes, sealed: atlas.sealed, biomes: atlas.groups(), parts: nLive, hitbox: hitboxOn,
         hd: { on: atlas.hdOn, loaded: hdSrc.loaded, baked: hdSrc.names().filter((n) => atlas.isHD(n)) },
+        ...(opt.bg3Pilot && bg3HeroFire.id ? {bg3HeroAim:{id:bg3HeroFire.id,shots:bg3HeroFire.shots,visible:bg3HeroFire.visible,shotTick:Number.isFinite(bg3HeroFire.shotTick)?bg3HeroFire.shotTick:null}} : {}),
         ...(opt.bg3Pilot ? {previewBossFrame,bg3Loop: atlas.animation('soldier'), bg3Frames: atlas.has('soldier') ? atlas.sheet('soldier').n : 0, bg3Formation: fArr?.loose ? {kind:'square-loose',columns:fArr.columns,R:fGeo.R,D:fGeo.D,slots:units.map(u=>({id:u.id,t:u.t,slot:u.slot,x:u.x,z:u.z,scale:u.scale}))} : null} : {}),
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
         raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn], states: facilityStates.map(f=>({...f})), ownedDrawn:[...facilityOwnedDrawn], events: facilityEvents, eventTypes:{...facilityEventTypes} },

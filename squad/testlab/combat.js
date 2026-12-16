@@ -14,12 +14,15 @@ options('weapon',WEAPONS);options('ammo',AMMO_LIST,'없음');options('hero',HERO
 const query=new URLSearchParams(location.search);
 for(const id of fields){const el=$(id);if(!query.has(id))continue;if(el.type==='checkbox')el.checked=query.get(id)==='1';else if(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===query.get(id)&&!o.disabled))el.value=query.get(id);}
 const pilotMode=$('pilot').checked;
+const heroesMode=pilotMode&&query.get('bg3Heroes')==='1';
+const ranksMode=pilotMode&&query.get('bg3Ranks')==='1';
+const bg3Field=pilotMode&&query.get('bg3Field')==='1';
 const bg3Boss=pilotMode&&query.get('bg3boss')==='1';
 const selectedBoss=c1BossDef(Number($('level').value));
 const bg3Mode=$('bg3').checked||pilotMode;
 if(bg3Mode){$('std').checked=false;$('std').disabled=true;$('hdArt').disabled=true;}
 const read=()=>Object.fromEntries(fields.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));
-function writeQuery(){const url=new URL(location.href);url.search='';if(bg3Boss)url.searchParams.set('bg3boss','1');for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));history.replaceState(null,'',url);return url.href;}
+function writeQuery(){const url=new URL(location.href);url.search='';for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));if(bg3Field)url.searchParams.set('bg3Field','1');if(ranksMode&&$('pilot').checked)url.searchParams.set('bg3Ranks','1');if(heroesMode&&$('pilot').checked)url.searchParams.set('bg3Heroes','1');if(bg3Boss&&$('pilot').checked)url.searchParams.set('bg3boss','1');history.replaceState(null,'',url);return url.href;}
 function showError(e){$('status').textContent='전투 오류: '+(e?.message||String(e));$('status').classList.add('error');$('bootHelp').hidden=false;console.error(e);}
 let content,renderer,run=null,paused=true,acc=0,last=0,prevZ=0,skill=false,target=0,drag=null,keys=new Set();
 function resize(){if(!renderer)return;const r=$('frame').getBoundingClientRect();if(r.width&&r.height)renderer.resize(r.width,r.height,devicePixelRatio||1);}
@@ -67,6 +70,10 @@ try{
   // BT-S03 ?std=1: 표준 스프라이트(art-concepts/battle/sprite-standard)를 같은 종류 제품 시트 대신 HD 경로로 굽는다(검수 전용, 제품 저장·바인딩 불변)
   let hdSource;
   if(!bg3Mode&&query.get('std')==='1'){const [{loadStandard},{createHDSource},{HD_SHEETS,HD_ENV}]=await Promise.all([import('./sprite-std.js'),import('../assets/pix/hd.js'),import('../assets/pix/hd-sheets.js')]);hdSource=createHDSource({...HD_SHEETS,...(await loadStandard()).swap},{env:HD_ENV});}
+  const field=bg3Field?await import('./bg3-field.js'):null;
+  const rankSources=ranksMode?(await import('./bg3-ranks.js')).bg3RankSources():undefined;
+  const heroModule=heroesMode?await import('./bg3-hero-walk.js'):null;
+  const heroSources=heroModule?Object.fromEntries(heroModule.BG3_HERO_WALK_NAMES.map(name=>[name,heroModule.heroWalkSource(name)])):undefined;
   const bossCandidates={
     'bboss:desert-king':{sheet:'bg3_desert_king',base:'boss',load:()=>import('./bg3-candidates/p01-desert-king.mjs')},
     'bboss:desert':{sheet:'bg3_desert_normal',base:'boss',load:()=>import('./bg3-candidates/p01-urak-normal.mjs')},
@@ -82,7 +89,7 @@ try{
     sheets:{[pilotBoss.sheet]:art},
     previewBoss:{[selectedBoss]:{sheet:pilotBoss.sheet,base:pilotBoss.base,roles}},
   }:{};
-  renderer=bg3Mode?createBG3Renderer(cv,pilotMode,opts):createRenderer(cv,{hdSource});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
+  renderer=bg3Mode?createBG3Renderer(cv,pilotMode,{...opts,sheets:{...rankSources,...heroSources,...opts.sheets},decorateSource:field?.withBG3Field,gateRail:field?.fieldGateRail}):createRenderer(cv,{hdSource});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
   // Readiness can take longer on a phone. Keep the status and recovery link
   // visible rather than leaving an apparently broken disabled launch button.
   readyTimer=setTimeout(()=>{$('status').textContent='도트 준비가 지연되고 있습니다. 기본 도트로 다시 열 수 있습니다.';$('bootHelp').hidden=false;},10000);
