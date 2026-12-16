@@ -129,3 +129,5 @@ test('BG3-02 square loose formation covers small and dense squads without scalin
     for(let i=p.length-1;i>=0;i--)assert.deepEqual(bg3LooseTarget(p[i],g,i+1),q[i]);
   }
 });
+
+import './hero-unit.mjs';

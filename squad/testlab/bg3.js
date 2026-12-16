@@ -2,6 +2,7 @@
  // draw order, animation, procedural atlas and BR projection consumer.
 import {createRenderer} from '../assets/render.js';
 import {createHDSource} from '../assets/pix/hd.js';
+import {matrixHDSource} from '../assets/pix/matrix.js';
 import {infantrySource} from './bg3-infantry.js';
 
 // No approved PNG sheet/environment bindings are admitted into the BG3 baseline.
@@ -9,8 +10,11 @@ import {infantrySource} from './bg3-infantry.js';
 export function createBG3CodeSource(){
   return createHDSource({}, {enabled:false});
 }
-export function createBG3PilotSource(extra = {}){
-  const sources=new Map([['soldier',infantrySource()], ...Object.entries(extra)]);
+export function createBG3PilotSource({heroWalkSources=null,...extra} = {}){
+  const sources=new Map([['soldier',infantrySource()]]);
+  for(const [id,source] of [...Object.entries(extra), ...(heroWalkSources??[])]) {
+    sources.set(id,source?.px ? source : matrixHDSource(source));
+  }
   const names=()=>[...sources.keys()];
   return {enabled:true,get:n=>sources.get(n)??null,names,boot:names,regionOf:()=>'',load:async ns=>ns.filter(n=>sources.has(n)),loadEnv:async()=>null,hasEnv:()=>false,loaded:names(),failed:[]};
 }
