@@ -109,16 +109,16 @@
 @media(max-width:350px){#scrLevels #levelGrid{gap:4px}#scrLevels .lv b{font-size:18px}#scrHero .hero-list{gap:4px}#scrHero .deck-row{gap:4px}#scrHero .deck-slot small{font-size:10px}}
 
 /* UX-R-ART-01: generated raster decoration; gameplay labels remain real DOM. */
-:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn.primary:not(.small),
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrNotice,#scrRaid,#scrRaidRes) .btn.primary:not(.small),
 #scrTown[data-presettle] #btnPlay{
   background:#d3ad6c url("./ux-r-art/ux-r-buttons-v01.webp") center 50%/100% 300% no-repeat;
   border-color:transparent;color:#30200f;box-shadow:none;
 }
-:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn:not(.primary):not(.small):not(.ux-bond-stage):not(.buy):not(:disabled){
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrNotice,#scrRaid,#scrRaidRes) .btn:not(.primary):not(.small):not(.ux-bond-stage):not(.buy):not(:disabled){
   background:#14243c url("./ux-r-art/ux-r-buttons-v01.webp") center top/100% 300% no-repeat;
   border-color:transparent;box-shadow:none;
 }
-:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn.primary:disabled{
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrNotice,#scrRaid,#scrRaidRes) .btn.primary:disabled{
   background:#49505d url("./ux-r-art/ux-r-buttons-v01.webp") center bottom/100% 300% no-repeat;color:#fff4db;
 }
 #scrTown[data-presettle] #btnSet::before,#scrLevels #btnPast::before,#scrLevels #btnRoll::before{
@@ -324,13 +324,13 @@
 :is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog):not(.field-screen)>.sheet{
  background:linear-gradient(180deg,#172842c2,#101e34f2 40%,#101d32f9);border-color:#c7ac7d70
 }
-:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn:not(.small):not(.ux-bond-stage):not(.buy),
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrNotice,#scrRaid,#scrRaidRes) .btn:not(.small):not(.ux-bond-stage):not(.buy),
 #scrCard .card-go {
  background:transparent url("./ux-r-art/ux-r-compact-buttons-v01.webp") center top/100% 300% no-repeat;border:0;border-radius:0;box-shadow:none;color:#fff4db;padding-inline:13px
 }
-:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn.primary:not(.small),
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrNotice,#scrRaid,#scrRaidRes) .btn.primary:not(.small),
 #scrCard .card-go{background-position:center 50%;color:#30200f}
-:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn.primary:disabled{background-position:center bottom;color:#fff4db}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrNotice,#scrRaid,#scrRaidRes) .btn.primary:disabled{background-position:center bottom;color:#fff4db}
 #scrHero #heroDetail .portrait{height:clamp(132px,25dvh,220px);background:radial-gradient(ellipse at 50% 22%,#7188a730,#14243c50 78%),url("./ux-r-art/ux-r-lobby-v01.webp") center 45%/cover}
 #scrHero #heroDetail .hero-top{grid-template-columns:minmax(88px,43%) minmax(0,1fr)}
 #scrHero .ux-bond-stage{border:9px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch;background:none;padding:4px 6px;min-height:50px;box-shadow:none}
@@ -421,3 +421,20 @@
   background:#14243cf5; border:1px solid #b49a6988; border-image:none;
   border-radius:8px; padding:10px; box-shadow:0 8px 24px #07132366;
 }
+
+/* UX-P02 일시정지 평면 시안: 금색 이미지는 계속하기 하나에만 쓰고, 나머지 버튼과 패널은 얇은 테두리의 평면 CSS로 통일한다.
+   이 화면 하나만 비교하기 위한 범위다. 다른 화면은 기존 표현 그대로다. */
+#scrPause:not(.field-screen)>.sheet{width:min(360px,calc(100% - 24px));padding:16px;gap:12px;border-radius:12px;
+  background:#132036f2;border:1px solid #b49a6973;box-shadow:0 12px 32px #060c1bb0;
+  font-family:system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#scrPause:not(.field-screen)>.sheet>h2{margin:0;padding-bottom:8px;font:700 22px/1.3 system-ui,"Noto Sans KR",sans-serif;color:#ffe5b0}
+#scrPause:not(.field-screen) .btn{min-height:48px;margin:0;padding:6px 8px;border:1px solid #8f7f6280;border-radius:8px;
+  background:#1d2e4a;box-shadow:none;transform:none;color:#f3ead8;font:600 16px/1.2 system-ui,"Noto Sans KR",sans-serif;
+  letter-spacing:-.2px;white-space:nowrap}
+#scrPause:not(.field-screen) .btn:active{background:#16253d}
+#scrPause #pResume{width:100%;max-width:300px;aspect-ratio:354/79;height:auto;min-height:0;align-self:center;
+  padding:0 18% 2px;border:0;border-radius:0;background:url("./ui/buttons/button-primary-gold.png") center/100% 100% no-repeat;
+  color:#2a1b08;font:800 18px/1 system-ui,"Noto Sans KR",sans-serif}
+#scrPause #pResume:active{filter:brightness(.92)}
+#scrPause .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#scrPause:not(.field-screen) .row>.btn{min-width:0}
