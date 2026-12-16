@@ -596,8 +596,10 @@ test('Boss warning and judgement use widened catalog attack geometry',async()=>{
 test('BT-C: real C1 campaign launches the selected bosses; non-campaign modes retain their selection',()=>{
   const cases=[[1,'mid-lost-giant'],[5,'desert'],[10,'desert'],[14,'mid-lost-giant'],[15,'desert'],
     [16,'mid-yeti'],[20,'snow'],[25,'snow'],[30,'snow'],[35,'snow'],
-    [40,'mid-demolition'],[45,'city'],[46,'mid-demolition'],[55,'city'],[70,'mid-mycelium'],[71,'forest'],[72,'mid-mycelium'],[75,'forest'],
-    [90,'mid-coal'],[91,'lava'],[94,'mid-coal'],[95,'lava'],[105,'mid-conductor'],[106,'park'],[115,'park']];
+    [39,'mid-demolition'],[40,'city'],[45,'city'],[46,'mid-demolition'],[50,'city'],[55,'city'],
+    [59,'mid-mycelium'],[60,'forest'],[65,'forest'],[70,'mid-mycelium'],[71,'forest'],[72,'mid-mycelium'],[75,'forest'],
+    [79,'mid-coal'],[80,'lava'],[85,'lava'],[90,'mid-coal'],[91,'lava'],[94,'mid-coal'],[95,'lava'],
+    [99,'mid-conductor'],[100,'park'],[105,'mid-conductor'],[106,'park'],[109,'mid-conductor'],[110,'park'],[115,'park']];
   for(const [L,id] of cases){
     const b=launch(L,1,{kind:'campaign'});
     assert.equal(b.checkpoint().battle.config.mode.arena.boss,'bboss:'+id,'L'+L);
