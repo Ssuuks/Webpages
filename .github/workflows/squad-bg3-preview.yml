@@ -1,0 +1,48 @@
+name: squad-bg3-preview
+on:
+  pull_request:
+    paths:
+      - 'squad/testlab/bg3.js'
+      - 'squad/testlab/combat.js'
+      - 'squad/testlab/index.html'
+      - 'squad/assets/render.js'
+      - 'squad/assets/pix/**'
+      - 'squad/tests/ar-bg3/**'
+      - '.github/workflows/squad-bg3-preview.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install chromium --with-deps
+      - name: Compare product and BG3 at exact BR ticks
+        env:
+          BG3_REVIEW_DIR: ${{ runner.temp }}/bg3-review
+        run: |
+          set -euo pipefail
+          python -m http.server 8060 --bind 127.0.0.1 > "$RUNNER_TEMP/bg3-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8060/squad/ >/dev/null; then break; fi
+            sleep 1
+          done
+          python squad/tests/ar-bg3/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bg3-mobile-comparison
+          path: ${{ runner.temp }}/bg3-review/*.png
+          if-no-files-found: warn
+          retention-days: 7
