@@ -632,7 +632,8 @@ test('BT-C: non-final named wins omit death animation/audio; midboss and final w
       deathEvents+=screen.ev.filter(e=>e.t==='bossDead').length;
     }
     assert.equal(b.result()?.outcome,'won','L'+L+' '+kind);
-    if(L===15&&cycle===1&&kind==='campaign')assert.equal(b.view().boss?.def,'bboss:desert-king');
+    // The terminal runtime removes the defeated entity; the presentation retains its identity.
+    if(L===15&&cycle===1&&kind==='campaign')assert.equal(screen.boss?.def,'bboss:desert-king');
     assert.equal(b.settlementFacts()?.outcome,'won','settlement L'+L);
     assert.equal(deathEvents,death?1:0,'presentation L'+L+' '+kind);
     assert.equal(screen.phase,'won');
