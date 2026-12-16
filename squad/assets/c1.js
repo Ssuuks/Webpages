@@ -37,3 +37,10 @@ export function firstSettlementComplete(maxL, scene) {
   const h = scene?.history?.dawn1_1;
   return settledBy(maxL) && !!h && !h.omitted && (h.read === true || h.skipped === true);
 }
+
+/* VD05 visual/product village stages. Not the economic capStage or facility slot authority. */
+export const VILLAGE_V2_AT = levelAt(2, 10), VILLAGE_V3_AT = worldEnd(4);
+export function c1VillageStage(maxL, scene) {
+  if (!firstSettlementComplete(maxL, scene)) return 0;
+  return maxL > VILLAGE_V3_AT ? 3 : maxL > VILLAGE_V2_AT ? 2 : 1;
+}
