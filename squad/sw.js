@@ -156,6 +156,7 @@ const TOWN_PLATES = new Set([
   './assets/town/vd06.webp', './assets/town/vd07.webp', './assets/town/v1.webp', './assets/town/camp-tabs.png', './assets/town/camp-dock-frame-v06.webp', './assets/town/camp-nav-icons-v06.webp', './assets/town/camp-panel-v06.webp', './assets/town/camp-plaque-v06.webp', './assets/town/camp-sortie-v06.webp',
   './assets/town/scene-tent.webp', './assets/town/scene-wood.webp',
   './assets/town/scene-stone.webp', './assets/town/scene-steel.webp',
+  './assets/town/story-moru-first-meeting-v10.webp', // On demand after the join scene unlocks.
 ].map((path) => new URL(path, self.registration.scope).href));
 const DEV_VN = new URL('./dev/vn', self.registration.scope).pathname;
 const SHELL_PATHS = new Set(SHELL.map((path) => new URL(path, self.registration.scope).pathname));

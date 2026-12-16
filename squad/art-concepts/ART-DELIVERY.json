@@ -4904,6 +4904,22 @@
       "owner": "A3",
       "status": "READY",
       "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.scene.c1-p01.join.fox.cg.motion",
+      "assetKey": "scene.c1-p01.join.fox.cg.motion",
+      "scope": "V1",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "join_fox",
+      "refs": [
+        "scene:join_fox",
+        "source:squad/lore/SCENARIO.md#C1-P01"
+      ],
+      "owner": "VN",
+      "status": "READY",
+      "notes": "L5 승리 후 join_fox의 좀비를 밀어내는 두 번째 지문 전용. 고정 화면 360×640 / 30프레임 / 3초 / 1회, 무크롭 및 생성 표시 보존. 미해금, 저사양 및 로드 실패 시 기존 정적 VN만 표시."
     }
   ],
   "assets": [
@@ -14466,6 +14482,56 @@
         ],
         "approvalRef": "squad/work/village-design/VD06.md#v1-배경-교체"
       }
+    },
+    {
+      "assetId": "ap-vn.cg.moru-first-meeting-v10",
+      "category": "cg",
+      "owner": "VN",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+        "recordId": "br_a1_fox_first_meeting_v10",
+        "commit": "20c7f79ee7a5a2258a23455619992fa4c051916e"
+      },
+      "file": {
+        "path": "squad/assets/town/story-moru-first-meeting-v10.webp",
+        "mime": "image/webp",
+        "bytes": 1529318,
+        "sha256": "a5fec2b9f654a78f9d373be3c645439efb920733286c4b6d795783a7e2280d5f",
+        "gitBlobSha": "3fd1bf10acd3a17b67b37ac6f2fd0115481fb691",
+        "width": 360,
+        "height": 640
+      },
+      "semantic": {
+        "subjectId": "join_fox",
+        "actorId": "fox",
+        "regionId": "C1-P01",
+        "sceneId": "join_fox",
+        "variant": "first-meeting-v10-webp-once"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/dev/vn/moru-motion-smoke.py"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_first_meeting_v10",
+            "commit": "20c7f79ee7a5a2258a23455619992fa4c051916e"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/415"
+      }
     }
   ],
   "bindings": [
@@ -16064,6 +16130,14 @@
       "visibilityRef": "public",
       "assetId": "ap-vn.bg.town-plaza.fe2477176cde",
       "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.scene.c1-p01.join.fox.cg.motion",
+      "assetKey": "scene.c1-p01.join.fox.cg.motion",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:join_fox",
+      "assetId": "ap-vn.cg.moru-first-meeting-v10",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/415"
     }
   ]
 }
