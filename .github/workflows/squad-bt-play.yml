@@ -1,0 +1,77 @@
+name: squad-bt-play
+on:
+  pull_request:
+    paths:
+      - 'squad/assets/render.js'
+      - 'squad/assets/pix/**'
+      - 'squad/assets/battle/**'
+      - 'squad/assets/main.js'
+      - 'squad/assets/core.js'
+      - 'squad/assets/c1.js'
+      - 'squad/assets/catalog/**'
+      - 'squad/assets/battle-art/**'
+      - 'squad/tests/bt-play/**'
+      - '.github/workflows/squad-bt-play.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: 'flow,views,motion'
+            rep: ''
+          - part: 'rep'
+            rep: '16,20,35,36,40,55'
+          - part: 'rep'
+            rep: '56,60,70,75,76,80'
+          - part: 'rep'
+            rep: '95,96,110,115'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser
+        run: |
+          python -m pip install playwright pillow
+          python -m playwright install chromium --with-deps
+      - name: Play the product and capture battle views (${{ matrix.part }})
+        env:
+          BT_PLAY_DIR: ${{ runner.temp }}/bt-play
+          BT_PLAY_LOG_IMAGES: '1'
+          BT_PLAY_ONLY: ${{ matrix.part }}
+          BT_PLAY_REP: ${{ matrix.rep }}
+        run: |
+          set -euo pipefail
+          # 대표판의 기대 강화(EXPECT, core.expectAt) — 실제 코인으로 그만큼 사 보고 오른 단계를 기록한다
+          export BT_PLAY_EXPECT="$(node --input-type=module -e "
+            const c=await import('./squad/assets/core.js');
+            const o={};for(const L of (process.env.BT_PLAY_REP||'0').split(',').map(Number))o[L]=c.expectAt(L,1);
+            console.log(JSON.stringify(o));")"
+          echo "expect: $BT_PLAY_EXPECT"
+          python -m http.server 8070 --bind 127.0.0.1 > "$RUNNER_TEMP/bt-play-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8070/squad/ >/dev/null; then break; fi
+            sleep 1
+          done
+          python squad/tests/bt-play/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bt-play-review-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/bt-play/*.png
+          if-no-files-found: warn
+          retention-days: 7

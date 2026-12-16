@@ -3287,8 +3287,10 @@ function foeLeftover(foes, x, R, span, D, vz, qz, sk = 1) {
 const prepareCalibrated=createCampaignGenerator({buildLevel,getCal:()=>CALT,getCycles:()=>CYCT,sim:SIM});
 /* BT-C(2026-12-14): 보정 도구(tools/caltable.mjs)는 보관된 옛 엔진을 써서 다시 돌릴 수 없다. 보정 행(배치 · 대왕 체력)은 그대로 쓰고,
    제품 엔진 봇(기대 강화)으로 졌던 판만 대왕 체력을 줄인다 — L17: ÷ 첫 판이 L8에서 옮겨 와 적게 모인 채 닿는다.
-   L35 · L75: 지역 끝이 대왕 등급이 되며(levelTag) 보정 때(정예)보다 대왕전이 길어졌다 */
-const BT_BOSS_HP = { 17: 0.46, 35: 0.75, 75: 0.6 };
+   L35 · L75: 지역 끝이 대왕 등급이 되며(levelTag) 보정 때(정예)보다 대왕전이 길어졌다.
+   L110(BT-V03, 2026-12-16): 둘째 게이트 줄이 ÷2 · −25뿐이라 제품 엔진에서는 보정 도착(261명)의 3분의 1도 모이지 않는다.
+   기대 강화로 상자 · 철창을 쏘고 예고를 피해도 곰곰이에게 밀려 졌다(강화 +3도 짐). 같은 지역 정예 L100과 같은 결(주의 깊게 하면 이김, 대충 하면 3패 지원)로 맞춘다 */
+const BT_BOSS_HP = { 17: 0.46, 35: 0.75, 75: 0.6, 110: 0.3 };
 const btScaled = new WeakSet();
 export function prepareLevel(L, cycle = 1) {
   const lv = prepareCalibrated(L, cycle);

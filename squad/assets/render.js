@@ -628,74 +628,68 @@ export function formPositions(arr, g, out = []) {
     }
   }
   out.length = n;
+  out.back = 0;
   return out;
 }
-/* Runner crowd presentation: keep the visual slot count independent of camera/quality.
-   The legacy weighted composition remains authoritative for bullet appearance.
-   Crowd slots are silhouettes, NOT additive troop values: ordinary escorts can
-   coexist with a main-sized rank even when the visual sum exceeds n. HUD remains exact.
-   Rows are ordered far (screen top) to near (screen bottom); the near row is the
-   readable front, the penultimate row is a rank showcase, the rear packs densely. */
+/* 달리기 무리(13명부터): 오와 열을 맞춘 대열 — 줄(앞뒤)마다 머리와 어깨가 보이게 줄 간격을 화면 px로 벌리고, 열(좌우)은 줄마다 같은 자리.
+   그림 칸 수 = 열 수(분대 폭) × 줄 수(CROWD.ranks)에서 멈추고, 그 뒤 병력은 단계 그림(10·100·1000)으로 보인다(머리 위 숫자가 정확한 수).
+   열 수·단계는 고정 기준 배율(CROWD.ref px/m)로 정해 보스 카메라가 움직여도 바뀌지 않는다. 자리만 실제 배율을 쓴다.
+   맨 먼 줄은 분대 몸 앞 끝(+D, 적이 오는 쪽)에 그대로 서고, 줄 간격이 몸 깊이보다 길면 영웅 쪽으로만 늘어난다(out.back m — 영웅·특수병은 그만큼 뒤로).
+   맨 가까운 줄 = 보병 + 가장 높은 단계(가운데), 그 앞 줄 = 단계 그림, 나머지 = 뒤쪽 줄. */
+export const CROWD = { ref: 11, step: 9, ranks: 4, gap: 6, minCols: 3, maxCols: 6 };
+export const crowdCols = (R) => Math.max(CROWD.minCols, Math.min(CROWD.maxCols, 1 + Math.floor((2 * R * CROWD.ref) / CROWD.step)));
 export function crowdArrange(n, g) {
   n = Math.max(0, Math.floor(n));
-  const cap = Math.min(43, Math.max(12, 12 + Math.floor(g.R * 13)));
-  const count = Math.min(n, cap, 12 + Math.ceil(Math.max(0, n - 12) * .45));
-  // Restore main-like growth cues BEFORE the crowd fills. Slot count stays unchanged.
+  const cols = crowdCols(g.R), cap = cols * CROWD.ranks;
+  const count = Math.min(n, cap);
   const c = [count, 0, 0, 0];
-  for (const [t, cost, fraction] of [[3,1000,.07],[2,100,.17],[1,10,.32]]) {
-    c[t] = Math.min(Math.floor(count * fraction), Math.floor(n / cost));
+  for (const [t, cost, fraction] of [[3, 1000, .07], [2, 100, .17], [1, 10, .32]]) {
+    c[t] = Math.min(Math.max(n >= cost ? 1 : 0, Math.floor(count * fraction)), Math.floor(n / cost));
     c[0] -= c[t];
   }
-  const ranks=seqOf([0,c[1],c[2],c[3]]);
-  const foot=Array(c[0]).fill(0), front=[], showcase=[];
-  // Use a fixed reference width (320px phone logical projection) for row roles.
-  // Count, tier, and row topology do not fluctuate as the boss lens moves.
-  const frontCount=Math.min(count,Math.max(2,Math.min(5,Math.floor((2*g.R*14.4+2)/14))));
-  const featured=ranks.length?ranks.shift():null;
-  const footCount=Math.min(foot.length,frontCount-(featured===null?0:1));
-  for(let i=0;i<footCount;i++)front.push(foot.pop());
-  if(featured!==null) front.splice(front.length>1?1:front.length,0,featured);
-  const showcaseCount=Math.min(ranks.length,Math.max(2,frontCount-1));
-  for(let i=0;i<showcaseCount;i++)showcase.push(ranks.shift());
-  // Protect the front two rows from crowding. All additional troops go into rear rows.
-  const rear=[...ranks,...foot], rearRows=Math.max(1,Math.min(5,Math.ceil(rear.length/9)));
-  const rows=[];
-  for(let r=0,i=0;r<rearRows;r++){
-    const k=Math.floor(rear.length/rearRows)+(r<rear.length%rearRows?1:0);
-    if(k){rows.push(rowOrder(rear.slice(i,i+k),r));i+=k;}
+  const ranks = seqOf([0, c[1], c[2], c[3]]);
+  const foot = Array(c[0]).fill(0), front = [];
+  const featured = ranks.length ? ranks.shift() : null;
+  const frontCount = Math.min(count, cols);
+  const footCount = Math.min(foot.length, frontCount - (featured === null ? 0 : 1));
+  for (let i = 0; i < footCount; i++) front.push(foot.pop());
+  if (featured !== null) front.splice(Math.floor(front.length / 2), 0, featured);
+  // 뒤쪽 줄(가까운 쪽부터): 단계 그림을 한 칸 건너 엇갈려(바둑판) 세운다 — 한 줄에 몰려 띠로 보이지 않게. 맨 먼 줄만 덜 찰 수 있다
+  const rest = ranks.length + foot.length, nr = Math.ceil(rest / cols), grid = [];
+  for (let r = 0; r < nr; r++) grid.push(Array(r === 0 ? rest - (nr - 1) * cols : cols).fill(null));
+  for (const pass of [1, 0]) for (let r = nr - 1; r >= 0 && ranks.length; r--) {
+    const row = grid[r], d = nr - 1 - r;
+    for (let j = 0; j < row.length && ranks.length; j++) if ((j + d) % 2 === pass && row[j] === null) row[j] = ranks.shift();
   }
-  if(showcase.length)rows.push(rowOrder(showcase,rows.length));
-  if(front.length)rows.push(front);
-  const sizes=rows.map(row=>row.length),ck=c.join(',');
-  return {crowd:true,comp:ck,count,cap,scale:1,rows,sizes,frontCount:front.length,
-    showcaseCount:showcase.length,key:'crowd:'+ck+'|'+rows.map(row=>row.join('.')).join('/'),cost:0};
+  for (const row of grid) for (let j = 0; j < row.length; j++) if (row[j] === null) row[j] = foot.pop();
+  const rows = grid;
+  const showcaseCount = nr ? grid[nr - 1].filter((t) => t > 0).length : 0;
+  if (front.length) rows.push(front);
+  const sizes = rows.map((row) => row.length), ck = c.join(',');
+  return { crowd: true, comp: ck, count, cap, cols, scale: 1, rows, sizes, frontCount: front.length,
+    showcaseCount, key: 'crowd:' + ck + '|' + rows.map((row) => row.join('.')).join('/'), cost: 0 };
 }
-function crowdPositions(arr,g,out) {
-  const m=arr.rows.length, hasShow=arr.showcaseCount>0;
-  const rearCount=m-1-(hasShow?1:0);
-  let n=0;
-  // Reserve the near depth for readable rows rather than dividing it equally.
-  // Ground anchors stay inside the legacy collision footprint.
-  for(let r=0;r<m;r++){
-    const row=arr.rows[r], k=row.length, isFront=r===m-1, isShow=hasShow&&r===m-2;
-    const u=isFront?1:isShow?.53:rearCount<=1?0:(r/(rearCount-1))*(hasShow?.30:.50);
-    const y=g.S*u-g.D*g.vf;
-    const z=m<=1?0:r===0?g.D:isFront?-g.D:y<=0?-y/g.vf:-y/g.vb;
-    const pr=g.D>0?1/(1/g.ppm+(z/-g.D)*(1/g.pb-1/g.ppm)):g.ppm;
-    const left=-Math.max(0,g.R-TIER[row[0]].halfL/pr);
-    const right=Math.max(0,g.R-TIER[row[k-1]].halfR/pr);
-    const step=k>1?(right-left)/(k-1):0;
-    for(let j=0;j<k;j++){
-      const p=out[n]||(out[n]={t:0,x:0,z:0,r:0,j:0,scale:1});
-      // Dense rows stagger; front row remains evenly spaced. A lone showcased rank
-      // uses a side lane rather than hiding directly behind the featured center rank.
-      const stagger=!isFront&&k>2?(r%2?1:-1)*step*.30*Math.sin(Math.PI*j/(k-1)):0;
-      const solo=isShow?Math.max(0,g.R-TIER[row[j]].halfR/pr)*.85:0;
-      p.t=row[j];p.x=k>1?left+step*j+stagger:solo;p.z=z;p.r=r;p.j=j;p.scale=1;
+function crowdPositions(arr, g, out) {
+  const m = arr.rows.length, cols = arr.cols || 1;
+  // 열 자리(m): 분대 가운데 깊이에서 양 끝 병사 그림이 몸 폭 안에 들게. 줄마다 같은 x — 원근으로 화면에서만 벌어진다
+  const half = Math.max(0, g.R - TIER[0].halfL / g.ppm);
+  const dy = m > 1 ? Math.max(CROWD.gap, g.S / (m - 1)) : 0;
+  let n = 0, zMin = 0;
+  for (let r = 0; r < m; r++) {
+    const row = arr.rows[r], k = row.length;
+    const y = m > 1 ? -g.D * g.vf + r * dy : 0;   // 분대 가운데 기준 화면 아래쪽(+), 맨 먼 줄 = 몸 앞 끝
+    const z = m <= 1 ? 0 : r === 0 ? g.D : y <= 0 ? -y / g.vf : -y / g.vb;
+    if (z < zMin) zMin = z;
+    for (let j = 0; j < k; j++) {
+      const p = out[n] || (out[n] = { t: 0, x: 0, z: 0, r: 0, j: 0, scale: 1 });
+      const file = k >= cols ? j : k === 1 ? (cols - 1) / 2 : Math.round((j * (cols - 1)) / (k - 1));
+      p.t = row[j]; p.x = cols > 1 ? -half + (2 * half * file) / (cols - 1) : 0; p.z = z; p.r = r; p.j = j; p.scale = 1;
       n++;
     }
   }
-  out.length=n;return out;
+  out.length = n;
+  out.back = Math.max(0, -zMin - g.D);
+  return out;
 }
 /* 한 번에: 병력 n, 분대 반지름 R, 배율 → { comp, arr, g, units: [{ t, x, z, r, j }] } (테스트·처음 그릴 때) */
 export function formationPlan(n, R, ppm, vf, vb, pb) {
@@ -705,15 +699,15 @@ export function formationPlan(n, R, ppm, vf, vb, pb) {
   return { comp, arr, g, units: formPositions(arr, g) };
 }
 /* 특수병 자리: 무리 맨 뒤 바로 뒤 양쪽(분대 폭 안), 셋째는 왼쪽 자리 한 줄 뒤(영웅과 안 겹치게). 영웅은 그 뒤 가운데 */
-export function slotPos(q, i, R, qx) {
-  const back = q.z - SQUAD_DEPTH * R - 0.35;
+export function slotPos(q, i, R, qx, extra = 0) {
+  const back = q.z - SQUAD_DEPTH * R - 0.35 - extra;   // extra = 달리기 대열이 영웅 쪽으로 늘어난 깊이(crowdPositions out.back)
   const side = 0.55 * R + 0.4;
   if (i === 0) return { x: qx - side, z: back };
   if (i === 1) return { x: qx + side, z: back };
   if (i === 3) return { x: qx + side, z: back - 0.75 };   // 넷째 자리(무한모드 유물 — 화염병이 있는 판에서만 찬다): 셋째의 오른쪽
   return { x: qx - side, z: back - 0.75 };
 }
-export const heroZ = (q, R) => q.z - R - 0.7;
+export const heroZ = (q, R, extra = 0) => q.z - R - 0.7 - extra;
 /* 총구 불꽃 차례(순수 함수): 차례 ph(0, 1, 2…)인 그림이 60Hz 프레임 f60에 쏘는가 — 주기 period마다 한 번, 차례가 이어진 그림들은
    서로 다른 프레임에 쏜다(한 프레임에 많아야 ⌈쏘는 수/주기⌉). 낮은 품질(low)은 짝수 프레임만, 그림마다 주기 두 배로 한 번(모두 쏜다) */
 export function muzzleOn(f60, ph, period, low) {
@@ -961,6 +955,7 @@ export function createRenderer(cvs, opt = {}) {
   const units = [];
   const fading = [];     // 사라지는 중인 그림(합쳐지며 빨려 감 'merge' / 나뉘기 직전 'split')
   const fPos = [];       // 이번 프레임 자리(formPositions, 재사용)
+  let formBack = 0;      // 달리기 대열이 영웅 쪽으로 늘어난 깊이(m, 부드럽게) — 영웅·특수병이 그만큼 뒤에 선다
   let fComp = null, fArr = null, fGeo = null, fN = -1, formS = null, unitId = 0, pendingLoss = 0, formPlans = 0;
   let firePeriod = 5, hurtMod = 11;
   /* 총알 모양을 나누는 몫: 합친 병사 단계(병사 · 분대장 · 중장갑 · 전차)가 병력에서 차지하는 누적 몫 — shotCum[t] 아래면 단계 t의 모양.
@@ -1768,7 +1763,7 @@ export function createRenderer(cvs, opt = {}) {
           spUpAt.set(e.id, time); spBig.set(e.id, 1);
           float(e.x ?? q.x, 2.4, e.z ?? q.z, 'Lv' + e.lv, '#FFF09A', { icon: e.k, out: PANEL.unit.out, life: 1.3 });
           const i = sp.findIndex((m) => m.id === e.id);
-          if (i >= 0) { const pos = slotPos(q, i, R, q.x); burst(pos.x, 1.1, pos.z, 16, FX_COL.gold, 3, 4); ring(pos.x, pos.z, 0.2, 1.4, 0.35, '#FFD84A'); fx('glow', pos.x, 1, pos.z, 0.4, { col: '#FFD84A', r: 1.8 }); }
+          if (i >= 0) { const pos = slotPos(q, i, R, q.x, formBack); burst(pos.x, 1.1, pos.z, 16, FX_COL.gold, 3, 4); ring(pos.x, pos.z, 0.2, 1.4, 0.35, '#FFD84A'); fx('glow', pos.x, 1, pos.z, 0.4, { col: '#FFD84A', r: 1.8 }); }
           screenFlash(0.12, '255,220,120');
           break;
         }
@@ -1788,7 +1783,7 @@ export function createRenderer(cvs, opt = {}) {
           break;
         case 'spLose': {
           const i = Math.min(2, sp.length);
-          const pos = slotPos(q, i, R, q.x);
+          const pos = slotPos(q, i, R, q.x, formBack);
           if (e.cause === 'escort') fx('spRun', pos.x, 0, pos.z, 1.5, { k: e.k, vx: pos.x < q.x ? -2.2 : 2.2, vz: -3 });
           else { fx('spHit', pos.x, 0, pos.z, 0.75, { k: e.k }); burst(pos.x, 0.8, pos.z, 6, FX_COL.gold, 2, 3); }
           break;
@@ -1796,7 +1791,7 @@ export function createRenderer(cvs, opt = {}) {
         case 'snipe': {
           snipeT = time;
           let x0 = q.x, z0 = q.z, y0 = 1.1;
-          if (e.src === 'hero') { x0 = q.x + 0.22; z0 = heroZ(q, R); y0 = 1.25; }   // 나비 총구(스킬 장: 머리 오른쪽 위 총열 끝)
+          if (e.src === 'hero') { x0 = q.x + 0.22; z0 = heroZ(q, R, formBack); y0 = 1.25; }   // 나비 총구(스킬 장: 머리 오른쪽 위 총열 끝)
           let lv = 1, big = 0;
           // 꿰뚫는 저격(관통 + 저격수 시너지): 첫 표적에서 일직선 뒤 표적까지 이어진 선 — 총구 반짝임·굵은 첫 발은 앞 발이 이미 냈다
           if (e.thru) {
@@ -1808,7 +1803,7 @@ export function createRenderer(cvs, opt = {}) {
           }
           if (e.src !== 'hero') {
             const i = sp.findIndex((m) => m.k === 'sniper');
-            if (i >= 0) { const p = slotPos(q, i, R, q.x); x0 = p.x; z0 = p.z; y0 = 1.2; lv = sp[i].lv || 1; if (spBig.get(sp[i].id)) { spBig.delete(sp[i].id); big = 1; } }
+            if (i >= 0) { const p = slotPos(q, i, R, q.x, formBack); x0 = p.x; z0 = p.z; y0 = 1.2; lv = sp[i].lv || 1; if (spBig.get(sp[i].id)) { spBig.delete(sp[i].id); big = 1; } }
           }
           // 저격수 레벨: Lv1 가는 선 → Lv2 굵은 선(흰 심)·착탄 고리 → Lv3 레일 빔(청록, 오래 남는다)·관통 파편. 나비가 짝이면 나비 색이 섞인다
           const pair = e.src !== 'hero' && s.hero && s.hero.id === 'nabi';
@@ -1826,7 +1821,7 @@ export function createRenderer(cvs, opt = {}) {
         case 'rocket': {
           rocketT = time;
           const i = sp.findIndex((m) => m.k === 'rocket');
-          const p = i >= 0 ? slotPos(q, i, R, q.x) : { x: q.x, z: q.z };
+          const p = i >= 0 ? slotPos(q, i, R, q.x, formBack) : { x: q.x, z: q.z };
           if (i >= 0 && (sp[i].lv || 1) >= 2) for (let k = 0; k < 5; k++) part(p.x + (Math.random() - 0.5) * 0.3, 0.9, p.z - 0.3, (Math.random() - 0.5) * 1.2, 0.5 + Math.random(), -2 - Math.random() * 2, 0.3, k & 1 ? '#FFB347' : '#FF7A3C', 1, 0);
           for (let k = 0; k < 6; k++) part(p.x + (Math.random() - 0.5) * 0.4, 0.9, p.z - 0.3, (Math.random() - 0.5) * 1.5, 0.8 + Math.random(), -1.5 - Math.random() * 1.5, 0.5, '#C9CED6', 1, 0, 'smoke');
           break;
@@ -1836,7 +1831,7 @@ export function createRenderer(cvs, opt = {}) {
           // 바닥 네모(타는 범위)는 이 틱부터 그리고(drawFire), 병이 닿을 때까지 불꽃이 차오른다
           flameT = time;
           const i = sp.findIndex((m) => m.k === 'flame');
-          const p = i >= 0 ? slotPos(q, i, R, q.x) : { x: e.x0, z: e.z0 };
+          const p = i >= 0 ? slotPos(q, i, R, q.x, formBack) : { x: e.x0, z: e.z0 };
           fx('bottle', p.x + 0.3, 1.5, p.z, FIRE_IGNITE, { tx: e.x, tz: e.z });
           break;
         }
@@ -1906,7 +1901,7 @@ export function createRenderer(cvs, opt = {}) {
           const mi = sp.findIndex((u) => u.k === 'medic');
           const mlv = mi >= 0 ? sp[mi].lv || 1 : 0;
           if (mlv >= 2) {
-            const mp = slotPos(q, mi, R, q.x), T = 0.4;
+            const mp = slotPos(q, mi, R, q.x, formBack), T = 0.4;
             for (let i = 0; i < (mlv >= 3 ? 5 : 3); i++) {
               const tx = q.x + (Math.random() - 0.5) * R * 1.6, tz = q.z + (Math.random() - 0.3) * R;
               part(mp.x, 1.2, mp.z, (tx - mp.x) / T, 9 * T * 0.5 + 0.6, (tz - mp.z) / T + (q.vz || 0), T, '#7CE07A', 1, 9, 'plus');
@@ -1956,7 +1951,7 @@ export function createRenderer(cvs, opt = {}) {
         // 사기 충전(저격수 희귀 강화): 저격으로 잡은 자리에서 별빛이 영웅에게 날아간다
         case 'morale': {
           if (lowFx()) break;
-          const hz = heroZ(q, R), T = 0.45, n = 3 + 2 * Math.max(0, (e.k | 0) - 1);
+          const hz = heroZ(q, R, formBack), T = 0.45, n = 3 + 2 * Math.max(0, (e.k | 0) - 1);
           for (let i = 0; i < n; i++) part(e.x + (Math.random() - 0.5) * 0.4, 1.2, e.z, (q.x - e.x) / T, 9 * T * 0.5 + 0.8, (hz - e.z) / T + (q.vz || 0), T, i & 1 ? '#7FF0E2' : GOLD_BULLET, 1, 9, 'star');
           break;
         }
@@ -1987,7 +1982,7 @@ export function createRenderer(cvs, opt = {}) {
           castT = time; castId = e.id;
           const arena = !!s.boss;
           if (!castRun || (arena && !castArena)) { cut = { t: 0, id: e.id }; castRun = true; if (arena) castArena = true; }
-          const hz = heroZ(q, R);
+          const hz = heroZ(q, R, formBack);
           powerSurge(SKILL_LINE[e.id] || '#FFFFFF', true);
           ring(q.x, q.z, 0.4, R + 2.2, 0.5, SKILL_LINE[e.id] || '#FFFFFF', { follow: 'sq', thick: 2 });
           if (e.id === 'bori') for (let i = 0; i < 10; i++) part(q.x + (Math.random() - 0.5) * 2 * R, 0.8 + Math.random(), q.z + (Math.random() - 0.5) * R, (Math.random() - 0.5) * 2, 2 + Math.random() * 2, 0, 1.1, '#FF6FA0', 1, 0, 'heart');
@@ -3417,7 +3412,7 @@ export function createRenderer(cvs, opt = {}) {
   function updateFormation(s, dt, qx) {
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
     const R = s.battleRadius ?? radius(Math.max(1, q.n));
-    if (s !== formS) { units.length = 0; fading.length = 0; fComp = null; fArr = null; fGeo = null; fN = -1; formS = s; }
+    if (s !== formS) { units.length = 0; fading.length = 0; fComp = null; fArr = null; fGeo = null; fN = -1; formS = s; formBack = 0; }
     // 배율: 분대 자리의 m당 px(옆)와, 앞뒤 끝까지의 화면 높이(원근 — 앞·뒤 따로)
     let ppm = 17, vf = 10, vb = 10, pb = 0;
     const D = Math.max(0.05, SQUAD_DEPTH * R - FORM_IN);
@@ -3450,6 +3445,7 @@ export function createRenderer(cvs, opt = {}) {
     }
     formPositions(arr, g, fPos);
     const k = 1 - Math.exp(-dt * 15);
+    formBack += ((fPos.back || 0) - formBack) * k;
     for (const u of units) {
       const p = fPos[u.slot];
       if (!p) continue;
@@ -3716,7 +3712,7 @@ export function createRenderer(cvs, opt = {}) {
   }
   function drawSpecial(s, m, i, qx, R) {
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
-    const slot = slotPos(q, i, R, qx);
+    const slot = slotPos(q, i, R, qx, formBack);
     let x = slot.x, z = slot.z, y = 0;
     let seen = spSeen.get(m.id);
     if (!seen) {
@@ -3787,7 +3783,7 @@ export function createRenderer(cvs, opt = {}) {
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
     const art = HERO_ART[h.id];
     if (!art) return;
-    const z = heroZ(q, R);
+    const z = heroZ(q, R, formBack);
     if (!project(view, qx, 0, z)) return;
     const lost = s.phase === 'lost';
     const won = s.phase === 'won';
@@ -4071,7 +4067,7 @@ export function createRenderer(cvs, opt = {}) {
     // 로켓병 자리에서 날아오르게(시뮬은 분대 가운데서 쏜다)
     const q = sq;
     const i = (q.sp || []).findIndex((m) => m.k === 'rocket');
-    const sl = i >= 0 ? slotPos(q, i, R, qx) : null;
+    const sl = i >= 0 ? slotPos(q, i, R, qx, formBack) : null;
     const ox = sl ? sl.x - qx : 0, oz = sl ? sl.z - q.z : 0;
     const puffs = beats(30);   // 연기 꼬리: 초당 30번(주사율과 상관없이, T8)
     const rlv = i >= 0 ? q.sp[i].lv || 1 : 1;   // 로켓병 레벨: Lv2 불꽃 꼬리, Lv3 두 줄로 꼬이는 꼬리 + 밝은 머리
@@ -4441,7 +4437,7 @@ export function createRenderer(cvs, opt = {}) {
     }
     for (const r of rings) {
       if (!r.on) continue;
-      if (!project(view, r.follow ? qx : r.x, 0.03, r.follow === 'sq' ? q.z : r.follow ? heroZ(q, radius(Math.max(1, q.n))) : r.z)) continue;
+      if (!project(view, r.follow ? qx : r.x, 0.03, r.follow === 'sq' ? q.z : r.follow ? heroZ(q, radius(Math.max(1, q.n)), formBack) : r.z)) continue;
       const u = r.t / r.dur;
       const rr = r.r0 + (r.r1 - r.r0) * Math.sqrt(u);
       ctx.fillStyle = r.c;
@@ -5351,8 +5347,8 @@ export function createRenderer(cvs, opt = {}) {
     // 깃발은 맨 앞줄 바로 뒤(먼 쪽)에 꽂아 앞줄 그림이 깃대 아래를 덮는다(가운데 대장 그림을 가리지 않게)
     for (let i = 0; i < flagsN; i++) push(sq.z + Math.max(0, SQUAD_DEPTH * R - FORM_IN) + 0.06 + 0.01 * i, 9, null, i);
     const sp = sq.sp;
-    if (q.n > 0) for (let i = 0; i < sp.length; i++) push(slotPos(sq, i, R, qx).z, 7, sp[i], i);
-    if (s.hero && (q.n > 0 || s.phase === 'lost')) push(heroZ(sq, R), 8, s.hero);
+    if (q.n > 0) for (let i = 0; i < sp.length; i++) push(slotPos(sq, i, R, qx, formBack).z, 7, sp[i], i);
+    if (s.hero && (q.n > 0 || s.phase === 'lost')) push(heroZ(sq, R, formBack), 8, s.hero);
     const nOrd = sortItems();
     // 길가 소품은 먼저(가까운 나무가 게이트 숫자를 가리지 않게)
     for (let j = 0; j < nOrd; j++) { const it = items[sortKeys[j] & 1023]; if (it.k === 10) drawScenery(it.o, it.i, it.x, it.z); }

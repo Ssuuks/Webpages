@@ -1389,65 +1389,69 @@ test('BT-S06-A: lower framing preserves pre-change lens and formation scale', ()
 });
 
 
-test('BT-S06-A crowd: grow slots and preserve them through early rank cues and saturation', async () => {
-  const {crowdArrange,formPositions}=await import('../assets/render.js');
-  for(const R of [1.4,2.4]) {
+test('BT-V crowd: slots grow with squad width up to files × ranks, then rank sprites carry the count', async () => {
+  const {crowdArrange,crowdCols,CROWD,formPositions}=await import('../assets/render.js');
+  for(const R of [1.0,1.4,2.4]) {
     const g=formGeom(R,17.55,8,9,18.5);
-    let last=0,full=0;
+    let last=0;
     for(let n=13;n<=9999;n++){
       const a=crowdArrange(n,g),c=a.comp.split(',').map(Number);
-      assert.ok(a.count>=last && a.count<=n && a.count<=43);
+      assert.equal(a.count,Math.min(n,crowdCols(R)*CROWD.ranks));
+      assert.ok(a.count>=last);
       assert.equal(compCount(c),a.count); // display slots are silhouettes, not troop accounting
-      if(a.count===a.cap){if(!full)full=a.count;assert.equal(a.count,full);}
       assert.ok(c[0]>=Math.ceil(a.count*.44));
       last=a.count;
-      if([13,50,100,205,500,2000,9999].includes(n)){
-        const p=formPositions(a,g,[]);
-        assert.equal(p.length,a.count);
-        for(const u of p){assert.ok(Math.abs(u.x)<=R+1e-8);assert.ok(Math.abs(u.z)<=g.D+1e-8);assert.equal(u.scale,1);}
-      }
     }
     const a=crowdArrange(205,g),b=crowdArrange(9999,g);
-    assert.ok(a.count>=30);assert.equal(a.count,b.count);
+    assert.equal(a.count,b.count);
     assert.ok(b.comp.split(',').map(Number)[3]>0);
     const zoom=crowdArrange(205,formGeom(R,12,5,6,13));assert.equal(zoom.comp,a.comp);assert.equal(zoom.count,a.count);
   }
+  assert.ok(crowdArrange(205,formGeom(2.4,17.55,8,9,18.5)).count>=20);
 });
 
 
-test('BT-S06-A crowd: full-size sprites, ordered staggered anchors even at high overlap', async () => {
-  const {crowdArrange,formPositions}=await import('../assets/render.js');
-  for(const R of [1.1,1.4,2.4]) for(const ppm of [12,14.4,17.55,20]) {
+test('BT-V crowd: aligned files and ranks — same x per file in every rank, each rank one screen gap behind the next', async () => {
+  const {crowdArrange,formPositions,CROWD}=await import('../assets/render.js');
+  for(const R of [1.0,1.4,2.4]) for(const ppm of [10.5,12,14.4,17.55,20]) {
     const g=formGeom(R,ppm,ppm*.45,ppm*.50,ppm*1.08);
     for(const n of [13,25,50,100,205,500,2000,9999]){
       const a=crowdArrange(n,g),p=formPositions(a,g,[]);
-      assert.equal(a.scale,1);
-      assert.equal(p.length,a.count);
+      assert.equal(a.scale,1);assert.equal(p.length,a.count);
+      const files=new Set();
       for(let i=0;i<p.length;i++){
         const u=p[i];assert.equal(u.scale,1);assert.ok(Number.isFinite(u.x)&&Number.isFinite(u.z));
-        assert.ok(Math.abs(u.x)<=R+1e-8 && Math.abs(u.z)<=g.D+1e-8);
-        if(i>0&&u.r===p[i-1].r) assert.ok(u.x>=p[i-1].x-1e-8);
+        assert.ok(Math.abs(u.x)<=R+1e-8,'inside body width');
+        assert.ok(u.z<=g.D+1e-8 && u.z>=-(g.D+p.back)-1e-8,'far rank on the body front edge, extension only toward the hero');
+        if(i>0&&u.r===p[i-1].r) assert.ok(u.x>p[i-1].x-1e-8);
+        files.add(u.x.toFixed(6));
       }
+      assert.ok(files.size<=a.cols+1,'files line up across ranks (a lone sprite stands in the middle)');
+      const zs=[...new Set(p.map(u=>u.z))].sort((x,y)=>y-x);
+      assert.equal(zs[0],g.D);
+      const sy=(z)=>z>=0?-z*g.vf:-z*g.vb;
+      for(let r=1;r<zs.length;r++) assert.ok(sy(zs[r])-sy(zs[r-1])>=CROWD.gap-1e-6,'ranks at least one gap apart on screen');
+      assert.ok(p.back>=0 && Math.abs(p.back-Math.max(0,-zs[zs.length-1]-g.D))<1e-9);
     }
   }
 });
 
 
-test('BT-S06-A crowd: main rank cues and readable near row; dense rear preserves headcount', async () => {
+test('BT-V crowd: main rank cues — near rank holds infantry and the highest rank, rank sprites spread checkerboard', async () => {
   const {crowdArrange,formPositions}=await import('../assets/render.js');
-  for(const R of [1.1,1.4,2.4])for(const ppm of [12,14.4,17.55,20]){
+  for(const R of [1.0,1.4,2.4])for(const ppm of [12,14.4,17.55,20]){
     const g=formGeom(R,ppm,ppm*.45,ppm*.50,ppm*1.08);
     for(const n of [13,25,50,100,205,500,2000,9999]){
       const a=crowdArrange(n,g),c=a.comp.split(',').map(Number),p=formPositions(a,g,[]);
-      const expected=Math.min(n,Math.min(43,Math.max(12,12+Math.floor(R*13))),12+Math.ceil((n-12)*.45));
-      assert.equal(p.length,expected);assert.equal(a.scale,1);
-      const front=p.filter(u=>u.r===a.rows.length-1),rear=p.filter(u=>u.r<a.rows.length-1);
+      const m=a.rows.length,front=p.filter(u=>u.r===m-1),rear=p.filter(u=>u.r<m-1);
       assert.ok(front.some(u=>u.t===0),'front infantry');
       const rank=Math.max(...p.map(u=>u.t));assert.ok(front.some(u=>u.t===rank),'highest rank exposed in front row');
-      assert.ok(front.length<=5 && front.length<rear.length);
-      assert.ok(front.every(u=>u.z===-g.D && u.scale===1));
-      if(a.showcaseCount)assert.ok(p.filter(u=>u.r===a.rows.length-2).every(u=>u.t>0));
-      if(n===50)assert.ok(c[1]>=5,'main-like squad leader silhouette at 50');
+      assert.ok(front.length<=a.cols && front.length<=rear.length);
+      const zMin=Math.min(...p.map(u=>u.z));assert.ok(front.every(u=>u.z===zMin));
+      const back=a.rows.slice(0,-1),nr=back.length,nRank=back.flat().filter(t=>t>0).length;
+      const checker=back.reduce((s,row,r)=>s+row.filter((_,j)=>(j+nr-1-r)%2===1).length,0);
+      if(nRank<=checker) for(const row of back) for(let j=1;j<row.length;j++) assert.ok(!(row[j]>0&&row[j-1]>0),'rank sprites never side by side while checker slots remain');
+      if(n===50&&R>=1.4)assert.ok(c[1]>=5,'main-like squad leader silhouette at 50 (its real body is R≈1.6)');
       if(n===205)assert.ok(c[2]>=2,'heavy silhouette at 205');
     }
   }
