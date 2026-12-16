@@ -439,9 +439,9 @@ const GAIT_B_LEGS = [
   ]
 ];
 // Art-space widening, performed once when the matrix is built, never per draw.
-// Hip row moves 1px outward, below it 2px outward on each side.
+// Hip stays attached to the torso; each lower leg moves only 1px outward.
 function widenGaitRow(row, y) {
-  const shift = y === 33 ? 1 : 2;
+  const shift = y === 33 ? 0 : 1;
   const out = Array(ENGINE).fill('.');
   for (let x=0;x<ENGINE;x++) {
     if (row[x] === '.') continue;
