@@ -43,7 +43,7 @@ const SKILL_FACE_SOURCE = Object.freeze({
   "puppy": "./art-concepts/br-character/puppy/puppy-vn-serious-v01.webp"
 });
 import { upgState, heroLimitOf, townPop, townStageInfo, townDots, anyDot } from './town.js';
-import { createTownView } from './townview.js';
+import { createTownView, villageMenus } from './townview.js';
 import { createDecoView } from './decoview.js';
 import { canSup, supLv, deckIds, resForRun, campaignParts, runSig, lapPick, sigLine, joinByProgress, leadStar, joined as mateJoined } from './mates.js';
 import { createMatesView } from './matesview.js';
@@ -708,6 +708,7 @@ for (const button of document.querySelectorAll('.camp-roster')) {
 }
 function openBuilding(b) {
   if (presettled() && !PRESETTLE_OPENS.includes(b.opens)) { sfx.deny(); toast(`모래 고개의 대왕을 물리치면(레벨 ${P01_END}) 마을이 생겨요`); return; }
+  if (!presettled() && !villageMenus(data, townFlags()).some(entry => entry.opens === b.opens)) { sfx.deny(); toast('아직 열리지 않은 메뉴예요'); return; }
   if (b.opens === 'levels') openLevels();
   else if (b.opens === 'hero') openHero();
   else if (b.opens === 'pet') openPet();
@@ -717,7 +718,7 @@ function openBuilding(b) {
   else if (b.opens === 'lab') fieldView.openLab();
   else if (b.opens === 'deco') decoView.open();
   else if (b.opens === 'campfire') openCamp();
-  else openUpg(b.only);
+  else if (b.opens === 'upg') openUpg(b.only);
 }
 /* 결과 화면의 '마을로' — 마을에 새 일이 있으면 점만 찍는다 */
 const markTownDot = () => { $('resDot').hidden = !anyDot(townDots(data, townFlags())); };
@@ -1295,12 +1296,6 @@ function renderLevels() {
     }
     const b = document.createElement('button');
     b.className = 'lv';
-    if (isWorldStart(L) && $('scrTown').hasAttribute('data-camp')) {
-      const region = document.createElement('strong');
-      region.className = 'camp-region';
-      region.textContent = biomeOf(L).name;
-      grid.append(region);
-    }
     const open = L <= P.maxL;
     b.disabled = !open;
     const st = P.stars[L] | 0;
