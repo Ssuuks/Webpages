@@ -37,8 +37,8 @@ const C1_BOSS_ROWS = Object.freeze([
 ]);
 // Explicit story encounters: P01 L5/L10 approved; P02 existing named encounters;
 // P05 EP4 rescue confrontation (actual VN card L16); P06 EP4 entry (L11).
-// P03/P04: the named boss only fights at the finale in the current story.
-const C1_NAMED_ENCOUNTERS = new Set([5,10,20,25,30,91,106]);
+// P03 L10 material operation: first Wajangchang clash; P04 L16: EP5 memorial confrontation.
+const C1_NAMED_ENCOUNTERS = new Set([5,10,20,25,30,45,71,91,106]);
 export function c1BossDef(L, cycle=1) {
   if (cycle !== 1 || !Number.isInteger(L) || L < 1 || L > C1_LEVELS) return null;
   const [named,mid] = C1_BOSS_ROWS[worldOf(L)];
