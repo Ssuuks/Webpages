@@ -50,7 +50,7 @@ with sync_playwright() as pw:
             check_hits("#scrTown .camp-pin:visible")
             assert page.locator("#townWorld").is_hidden()
             assert page.locator("#btnTownGuard").is_hidden()
-            assert page.locator("#btnPlay").evaluate("e=>getComputedStyle(e).backgroundImage.includes('button-sortie-clean-v01.png')")
+            assert page.locator("#btnPlay").evaluate("e=>getComputedStyle(e.querySelector('span')).backgroundImage.includes('button-primary-gold.png')")
             assert page.locator("#btnPlay").get_by_text("출격",exact=True).is_visible()
             assert page.locator("#townStage").is_visible()
             assert page.locator("#townPop").is_visible()
@@ -88,13 +88,18 @@ with sync_playwright() as pw:
             shot("levels")
             assert page.locator("#levelGrid .lv").first.evaluate("e=>getComputedStyle(e,'::before').backgroundImage.includes('stage-medal')")
             assert page.locator("#levelGrid .lv").first.bounding_box()["width"]>=48
+            assert page.locator(".vd-level-go").is_visible()
+            assert page.locator(".vd-chapter").is_visible()
+            page.locator("#levelGrid .lv:enabled").first.tap()
+            assert page.locator("#levelGrid .lv[aria-pressed=true]").count()==1
             page.locator("#scrLevels .back").tap()
             page.locator(".camp-pin[data-camp-id=camp]").tap()
             expect(page.locator("#scrUpg")).to_be_visible()
             shot("growth")
-            assert page.locator("#upgList .upg[data-vd-upgrade]").count()>0
+            assert page.locator("#upgList .upg[data-vd-upgrade]:visible").count()==1
+            assert page.locator(".vd-upg-choices .stat[aria-pressed=true]").count()==1
             balance=page.locator("#uCoins").inner_text()
-            page.locator("#upgList button:enabled").first.tap()
+            page.locator("#upgList .buy:enabled:visible").first.tap()
             page.wait_for_function("balance => document.querySelector('#uCoins').innerText !== balance",arg=balance)
             page.reload()
             page.wait_for_selector(".camp-workshop:visible")

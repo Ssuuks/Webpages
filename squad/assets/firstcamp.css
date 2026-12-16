@@ -1,3 +1,5 @@
+@import url('./ui/ux-reference-kit.css');
+
 #scrTown[data-camp] {
   --safe-t:env(safe-area-inset-top,0px);
   --safe-b:env(safe-area-inset-bottom,0px);
@@ -48,7 +50,7 @@
    resolved against UI manifest IDs; candidates are for Draft visual review.
    No unverified 9-slice or nonuniform image scaling. */
 :is(#scrTown[data-camp],#scrTown[data-camp] ~ :is(#scrLevels,#scrUpg,#scrCard,#scrLoad)) {
-  --panel:#15233c; --panel2:#20324d; --edge:#0b1527; --line:#b49a6966;
+  --panel:#15233c; --panel2:#20324d; --edge:#0b1527; --line:#394a62;
   --text:#fff4db; --muted:#c3cde0; --amber:#edcd91; --amber-ink:#30200f;
   --vd-rim:#c5a7759c; --vd-gap:8px;
   --vd-sortie:url('./ui/buttons/button-sortie-clean-v01.png'); /* button.sortie.clean · fixed-ratio */
@@ -62,13 +64,10 @@
   --vd-hq:url('./ui/icons/icon-site-headquarters-v01.png'); /* icon.site.headquarters · icon */
   --vd-training:url('./ui/icons/icon-site-training-v01.png'); /* icon.site.training · icon */
   --vd-maintenance:url('./ui/icons/icon-site-maintenance-v01.png'); /* icon.site.maintenance · icon */
-  --vd-warehouse:url('./ui/icons/icon-site-warehouse-v01.png'); /* icon.site.warehouse · icon */
-  --vd-shop:url('./ui/icons/icon-site-shop-v01.png'); /* icon.site.shop · icon */
   --vd-growth:url('./ui/icons/icon-growth-progress-v01.png'); /* icon.growth.progress · icon */
   --vd-records:url('./ui/icons/icon-menu-records.png'); /* icon.menu.records · icon */
   --vd-map:url('./ui/icons/icon-menu-map.png'); /* icon.menu.map · icon */
   --vd-back:url('./ui/icons/icon-control-back.png'); /* icon.control.back · icon */
-  --vd-close:url('./ui/icons/icon-control-close.png'); /* icon.control.close · icon */
   --vd-coin:url('./ui/icons/icon-wallet-coins-v01.png'); /* icon.wallet.coins · icon */
   --vd-parts:url('./ui/icons/icon-wallet-parts-v01.png'); /* icon.wallet.parts · icon */
   --vd-star:url('./ui/icons/icon-status-star-v01.png'); /* icon.status.star · icon */
@@ -344,7 +343,7 @@
 #scrTown[data-camp] ~ #scrUpg .pips {grid-column:2;gap:3px;flex-wrap:wrap}
 #scrTown[data-camp] ~ #scrUpg .pips i {width:8px;height:8px;border-radius:2px}
 #scrTown[data-camp] ~ #scrUpg :is(.upg-eff,.upg-cap) {font:600 14px/1.5 var(--body);color:var(--muted);overflow-wrap:anywhere}
-#scrTown[data-camp] ~ #scrUpg .upg-eff em {color:#b9efc5;font-weight:700}
+#scrTown[data-camp] ~ #scrUpg .upg-eff em {color:#8ed6aa;font-weight:700}
 #scrTown[data-camp] ~ #scrUpg .buy {
   grid-column:1;grid-row:auto;justify-self:end;width:min(100%,220px);min-height:50px;
   border:0;border-radius:0;box-shadow:none;background:var(--vd-gold) center/contain no-repeat;
@@ -396,4 +395,83 @@
   #scrTown[data-camp] ~ :is(#scrUpg,#scrCard,#scrLoad) :is(.buy,#cardGo,#ldOk) {
     background:ButtonFace;color:ButtonText;border:1px solid ButtonText;text-shadow:none;
   }
+}
+
+/* #448 production adoption: shared kit, real content in the product screen.
+   Reference fixture JS is never imported. The map viewport isolates the
+   accepted painting from the header and dock without moving its anchors. */
+.first-camp-viewport {display:none}
+#scrTown[data-camp] {
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
+  align-items:stretch;justify-items:stretch;gap:0;background:#0b1527;
+}
+#scrTown[data-camp]::before {content:none}
+#scrTown[data-camp] .town-head {grid-row:1;background:#15233c;border-bottom:1px solid #394a62;padding-bottom:8px}
+#scrTown[data-camp] .first-camp-viewport {
+  grid-row:2;display:block;position:relative;min-width:0;min-height:0;overflow:hidden;background:#172b36;pointer-events:auto;
+}
+#scrTown[data-camp] .first-camp {width:min(100%,460px);height:auto;aspect-ratio:941/1672;left:50%;top:50%;transform:translate(-50%,-50%)}
+#scrTown[data-camp] .camp-pin {height:56px}
+#scrTown[data-camp] .town-strip {grid-row:3;align-self:end}
+#scrTown[data-camp] .town-dock #btnPlay {
+  width:100%;min-height:64px;aspect-ratio:auto;background:none;color:#30200f;
+}
+#scrTown[data-camp] .town-dock #btnPlay>span {
+  position:relative;inset:auto;width:min(100%,280px);height:auto;aspect-ratio:354/79;
+  display:block;background:var(--vd-gold) center/contain no-repeat;
+}
+#scrTown[data-camp] .town-dock #btnPlay b {
+  position:absolute;left:18.36%;top:15.19%;width:62.15%;height:63.29%;display:grid;place-items:center;
+  font:700 18px/1.1 var(--body);color:#30200f;text-shadow:none;
+}
+#scrTown[data-camp] .town-shortcuts {background:#0c1729;border-color:#394a62}
+#scrTown[data-camp] ~ #scrLevels #levelGrid {grid-template-columns:repeat(5,minmax(48px,1fr))}
+#scrTown[data-camp] ~ #scrLevels #levelGrid > :is(.vd-chapter,.vd-level-section,.vd-level-detail,.vd-level-legend,.vd-level-foot) {grid-column:1/-1}
+#scrTown[data-camp] ~ #scrLevels .vd-chapter {margin:0;padding:12px}
+#scrTown[data-camp] ~ #scrLevels .vd-chapter .region {align-items:center}
+#scrTown[data-camp] ~ #scrLevels .vd-chapter .region h2 {font:700 22px/1.2 var(--body);color:var(--text)}
+#scrTown[data-camp] ~ #scrLevels .vd-completed {display:grid;gap:3px;white-space:nowrap;text-align:right}
+#scrTown[data-camp] ~ #scrLevels .vd-completed strong {font:700 20px/1.2 var(--body);font-variant-numeric:tabular-nums}
+#scrTown[data-camp] ~ #scrLevels .vd-chapter-nav {display:flex;gap:8px;margin-top:8px}
+#scrTown[data-camp] ~ #scrLevels .vd-chapter-nav button {flex:1;min-height:48px;border:1px solid var(--line);border-radius:6px;background:#0b1527;color:var(--text);font-size:13px}
+#scrTown[data-camp] ~ #scrLevels .vd-level-section {margin:4px 0 0}
+#scrTown[data-camp] ~ #scrLevels .lv.stage {min-height:72px;gap:1px;padding:2px 0;border-color:transparent;background:transparent}
+#scrTown[data-camp] ~ #scrLevels .lv.stage::before {width:36px;height:36px}
+#scrTown[data-camp] ~ #scrLevels .lv.stage > b {position:static;transform:none;font-size:14px;text-shadow:none}
+#scrTown[data-camp] ~ #scrLevels .lv.stage[data-vd-state=cleared]::before {background-image:var(--vd-stageCleared)}
+#scrTown[data-camp] ~ #scrLevels .lv.stage[data-vd-state=locked]::before {background-image:var(--vd-stageLocked)}
+#scrTown[data-camp] ~ #scrLevels .lv.stage[aria-pressed=true] {border:1px solid var(--amber);background:#edcd9118}
+#scrTown[data-camp] ~ #scrLevels .vd-level-legend {gap:12px;margin:4px 0 8px}
+#scrTown[data-camp] ~ #scrLevels .vd-level-legend span::before {content:'';display:block;width:18px;height:18px;background:var(--vd-stageAvailable) center/contain no-repeat}
+#scrTown[data-camp] ~ #scrLevels :is(.vd-level-legend span,.vd-selected-medal)[data-state=cleared]::before {background-image:var(--vd-stageCleared)}
+#scrTown[data-camp] ~ #scrLevels :is(.vd-level-legend span,.vd-selected-medal)[data-state=locked]::before {background-image:var(--vd-stageLocked)}
+#scrTown[data-camp] ~ #scrLevels .vd-level-detail {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:12px}
+#scrTown[data-camp] ~ #scrLevels .vd-level-detail strong {font:700 18px/1.2 var(--body)}
+#scrTown[data-camp] ~ #scrLevels .vd-level-detail p {font:400 13px/1.4 var(--body);margin:4px 0 0}
+#scrTown[data-camp] ~ #scrLevels .vd-selected-medal::before {content:'';display:block;width:44px;height:44px;background:var(--vd-stageAvailable) center/contain no-repeat}
+#scrTown[data-camp] ~ #scrLevels .vd-level-foot {position:sticky;bottom:0;z-index:4;display:grid;justify-items:center;padding:6px 0 4px;border-top:1px solid #394a62}
+#scrTown[data-camp] ~ #scrLevels .vd-level-go {
+  width:min(100%,260px);height:58px;min-height:56px;background:var(--vd-gold) center/contain no-repeat;
+  border:0;box-shadow:none;font:700 18px/1.2 var(--body);color:#30200f;
+}
+#scrTown[data-camp] ~ #scrLevels .vd-level-go:disabled {background-image:var(--vd-disabled);color:#fff4db}
+#scrTown[data-camp] ~ #scrUpg .vd-upg-intro {margin:0}
+#scrTown[data-camp] ~ #scrUpg .vd-upg-intro::before {content:'';width:56px;height:56px;flex:none;background:var(--vd-roster) center/contain no-repeat}
+#scrTown[data-camp] ~ #scrUpg .vd-upg-choices .stat {min-height:48px;padding:10px 12px;gap:8px}
+#scrTown[data-camp] ~ #scrUpg .vd-upg-choices .stat span {text-align:right;font-size:13px}
+#scrTown[data-camp] ~ #scrUpg #upgList .section {margin:4px 0 0}
+#scrTown[data-camp] ~ #scrUpg .vd-upg-cost span::before {content:'';width:24px;height:24px;background:var(--vd-coin) center/contain no-repeat}
+#scrTown[data-camp] ~ #scrUpg .vd-upg-balance {margin:0;text-align:right}
+#scrTown[data-camp] ~ #scrUpg .upg-eff {font-size:16px}
+#scrTown[data-camp] ~ #scrUpg #ammoList .buy {background:var(--vd-navy) center/contain no-repeat;color:var(--text)}
+#scrTown[data-camp] ~ #scrUpg #ammoList .buy:disabled {background:var(--vd-disabled) center/contain no-repeat}
+#scrTown[data-camp] ~ #scrCard .card {pointer-events:auto;touch-action:pan-y}
+@media(max-height:620px){
+  #scrTown[data-camp] .town-dock #btnPlay {width:100%;min-height:56px}
+  #scrTown[data-camp] .town-dock #btnPlay>span {width:min(100%,248px)}
+  #scrTown[data-camp] .town-dock {gap:4px}
+}
+@media(forced-colors:active){
+  #scrTown[data-camp] .town-dock #btnPlay>span,#scrTown[data-camp] ~ #scrLevels .vd-level-go {background:ButtonFace;border:1px solid ButtonText}
+  #scrTown[data-camp] .town-dock #btnPlay b,#scrTown[data-camp] ~ #scrLevels .vd-level-go {color:ButtonText}
 }
