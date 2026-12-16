@@ -6,35 +6,48 @@ import {createRenderer} from '../../assets/render.js';
 import {syncCampaignView} from '../../assets/battle/campaign-view.js';
 import {createRaidSession} from '../../assets/battle/raid-session.js';
 import {labContent} from '../encounter.js';
+import {createHDSource} from '../../assets/pix/hd.js';
+import {HD_SHEETS} from '../../assets/pix/hd-sheets.js';
 import {createBG3PilotSource} from '../bg3.js';
 import {candidateFacilityRasters} from './defense-art.js';
 
-const $=id=>document.getElementById(id), base=new URLSearchParams(location.search).get('base')==='1';
-const compare=new URL(location.href);compare.search=base?'':'?base=1';$('comparison').href=compare.href;
+const $=id=>document.getElementById(id), params=new URLSearchParams(location.search), base=params.get('base')==='1', trio=params.get('case')==='trio';
+const names=trio?['tower','infirmary','bell']:['barricade'];
+const scenario=new URL(location.href);if(trio)scenario.searchParams.delete('case');else scenario.searchParams.set('case','trio');$('scenario').href=scenario.href;
+if(trio)$('scenario').textContent='바리케이드';
+const compare=new URL(location.href);if(base)compare.searchParams.delete('base');else compare.searchParams.set('base','1');$('comparison').href=compare.href;
 if(base)$('comparison').textContent='후보판 비교';
-const renderer=createRenderer($('cv'),{bg3Pilot:true,hdSource:createBG3PilotSource(),
-  labFacilityRasters:base?undefined:candidateFacilityRasters});
+const pilot=createBG3PilotSource(), prodFacility=names.map(id=>'bt_fac_'+id);
+const prodSource=createHDSource(Object.fromEntries(prodFacility.map(id=>[id,HD_SHEETS[id]])));
+const mix=trio?{...pilot,names:()=>[...pilot.names(),...prodFacility],boot:()=>[...pilot.boot(),...prodFacility],
+  get:id=>pilot.get(id)??prodSource.get(id),
+  async load(names){return [...await pilot.load(names),...await prodSource.load(names)];},
+  get loaded(){return [...pilot.loaded,...prodSource.loaded];},
+  get failed(){return prodSource.failed;}}:pilot;
+const renderer=createRenderer($('cv'),{bg3Pilot:true,hdSource:mix,
+  labFacilityRasters:base?undefined:()=>candidateFacilityRasters(names)});
 const resize=()=>{const box=$('canvasBox').getBoundingClientRect();renderer.resize(box.width,box.height,devicePixelRatio||1);};
 new ResizeObserver(resize).observe($('canvasBox'));
 resize();
 
 let screen,session,running=false,acc=0,prev=0;
 function update(){
-  const f=screen.raid.facilities[0];
-  $('status').textContent=(base?'기존판':'후보판')+' · '+screen.tick+'틱 · '+f.hp+'/'+f.maxHp+(f.state==='BROKEN'?' · 파손':'');
+  const labels={barricade:'벽',tower:'감시탑',bell:'종',infirmary:'의무실'};
+  const text=screen.raid.facilities.map(f=>labels[f.id]+' '+f.hp+'/'+f.maxHp+(f.state==='BROKEN'?' 파손':'')).join(' · ');
+  $('status').textContent=(base?'기존판':'후보판')+' · '+screen.tick+'틱 · '+text;
 }
 function reset(){
   running=false;acc=0;$('play').textContent='재생';
-  const k=8,c=1,level=buildRaid(k,c),opts={k,c,n:30,gun:1,fixedFront:true,facilities:[{id:'barricade',level:1,active:true}]};
+  const k=trio?12:8,c=1,level=buildRaid(k,c),opts={k,c,n:trio?70:30,gun:1,fixedFront:true,facilities:names.map(id=>({id,level:1,active:true}))};
   screen=newRaid(opts);
   session=createRaidSession({content:labContent,level,screen,runId:'bg3-defense-review',biome:biomeOf(level.L).id,bossGap:BOSS_GAP,armorPerLevel:RAID.armor});
   syncCampaignView(screen,session);
-  renderer.reset();renderer.setRaidGate(0,{barricade:true});renderer.prepBiome(biomeOf(level.L).id);
+  renderer.reset();renderer.setRaidGate(0,Object.fromEntries(names.map(id=>[id,true])));renderer.prepBiome(biomeOf(level.L).id);
   renderer.setFrozen(true);update();
 }
 function step(){
   if(!session||['won','lost'].includes(screen.phase))return;
-  session.step({tx:0});
+  session.step({tx:trio?3.8:0});
   syncCampaignView(screen,session,{events:true});
   renderer.events(screen,screen.ev);
 }
@@ -52,5 +65,5 @@ $('step').onclick=()=>{running=false;$('play').textContent='재생';step();updat
 $('reset').onclick=reset;
 await renderer.ready;
 reset(); for(const id of ['play','step','reset'])$(id).disabled=false;
-window.__bg3DefenseLab=()=>({view:structuredClone(session.view()),facility:structuredClone(screen.raid.facilities[0]),info:renderer.info});
+window.__bg3DefenseLab=()=>({view:structuredClone(session.view()),facility:structuredClone(screen.raid.facilities[0]),facilities:structuredClone(screen.raid.facilities),info:renderer.info});
 requestAnimationFrame(frame);
