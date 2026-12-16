@@ -35,7 +35,7 @@ with sync_playwright() as pw:
       const id=sceneNow(app.catalog,app.game()).nextId;if(!id)break;
       const sessionId='vn-bond-prime-scene-'+i;
       ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
-      ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}));
+      ok(await app.dispatch({type:'scene.finish',id,sessionId,read:['dawn1_1','narrative-scene:dawn1_1'].includes(id)}));
     }
     const route=app.game().app.sceneRoute;if(route)ok(await app.dispatch({type:'scene.route.ack',id:route.id}));
     for(let i=0;i<6;i++){
@@ -60,16 +60,19 @@ with sync_playwright() as pw:
   camp=page.locator('#btnTownCamp')
   before=page.evaluate("JSON.stringify(window.__squad.app.game().relationship)")
   assert page.evaluate("window.__squad.village.camp().due")
-  camp.tap()
+  assert not camp.is_visible()  # The legacy shortcut is intentionally hidden; use the settled social screen.
+  page.evaluate("window.__squad.screen('campfire')")
+  page.locator('#socialBody button').tap()
   expect(player()).to_be_visible()
   assert page.locator('#storyVN .vn-options button').count()==2
   expect(page.get_by_role('button',name='나중에',exact=True)).to_be_visible()
   page.get_by_role('button',name='나중에',exact=True).tap()
   expect(player()).to_be_hidden()
   assert page.evaluate("JSON.stringify(window.__squad.app.game().relationship)")==before
-  choice=page.evaluate("window.__squad.village.camp()")
-  camp.tap()
-  page.get_by_role('button',name=choice['a'][0],exact=True).tap()
+  page.evaluate("window.__squad.screen('campfire')")
+  page.locator('#socialBody button').tap()
+  # campInfo intentionally exposes no authored answer text; the VN catalog owns the visible options.
+  page.locator('#storyVN .vn-options button').nth(0).tap()
   page.wait_for_function("!window.__squad.village.camp().due")
   expect(page.locator('#storyVN .vn-text')).to_contain_text('인연 +')
   after=page.evaluate("JSON.stringify(window.__squad.app.game().relationship)")

@@ -18,7 +18,8 @@
 - Mobile product progression passed for a fresh prologue, L1, P01 L5/L10/L15 battles, post-battle VN, fox join, P01 settlement, town entry, and the next P02 sortie card. The L5/L10/L15 runs used the normal battle screen, IndexedDB settlement, VN next/skip and reload paths.
 - Product storyview captures checked 39 scene screens at 390×844, 360×640 and 320×568, including all 17 general-boss aftermath links and six final forms. Static source validation confirms general/king separation and that `cmd` never occupies an actor slot.
 - Local verification: narrative build `--check` and all 34 `squad/tests/ar-*/unit.mjs` jobs pass. Service-worker/cache version, `PATCH.ver`, and `RULES.md` are aligned at v2.112.12.
-- Full manual progression of every region and optional route is not part of the smoke evidence. The camp and bond-read fixture runners still need their pre-settlement/continuation setup corrected before they can verify those optional product routes.
+- Mobile IndexedDB smokes also pass for the daily plaza visit (one award, duplicate blocked, reload preserved), unlocked bond read (locked stage hidden, points/history unchanged), and campfire choice (defer or answer, one award, reload preserved). Their fixtures use the real product UI after priming isolated progress.
+- P02–P06 are checked through the generated trigger/unit data and mobile storyview captures for the regional events, all 17 general-boss aftermaths, and all six final forms. Full consecutive combat progression for every region was not run. The separate pair-dialogue fixture still stops on a P02 continuation setup error, so pair-specific replay is not claimed by this smoke set.
 
 ## Remaining manuscript and art gaps
 

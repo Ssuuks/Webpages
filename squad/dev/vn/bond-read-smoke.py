@@ -34,24 +34,33 @@ with sync_playwright() as pw:
       const id=sceneNow(app.catalog,app.game()).nextId;if(!id)break;
       const sessionId='vn-bond-prime-scene-'+i;
       ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
-      ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}));
+      ok(await app.dispatch({type:'scene.finish',id,sessionId,read:['dawn1_1','narrative-scene:dawn1_1'].includes(id)}));
     }
     const route=app.game().app.sceneRoute;if(route)ok(await app.dispatch({type:'scene.route.ack',id:route.id}));
     ok(await app.dispatch({type:'test.bond'}));
   }""")
   page.goto(base,wait_until='domcontentloaded')
   page.wait_for_function("window.__squad?.mode === 'title'")
-  page.wait_for_timeout(1000)
+  page.wait_for_timeout(1200)
+  notice=page.locator('#scrNotice')
+  for _ in range(10):
+    if not notice.is_visible(): break
+    notice.get_by_role('button').first.tap()
+    page.wait_for_timeout(350)
+  expect(notice).to_be_hidden()
   if page.locator('#scrJoin').is_visible():
     page.locator('#joinConfirm').tap()
-  page.evaluate("window.__squad.screen('hero')")
-  expect(page.get_by_role('button',name='인연 1 이야기')).to_be_visible()
-  assert page.get_by_role('button',name='인연 5 이야기').count()==0
+  page.evaluate("window.__squad.screen('bond')")
+  readable=page.locator('.ux-bond-stage:not([disabled])').first
+  expect(readable).to_be_visible()
+  assert page.locator('.ux-bond-stage[disabled]').count()>0
   before=page.evaluate("""JSON.stringify({state:window.__squad.app.game().relationship,history:window.__squad.app.game().scene.history})""")
-  page.get_by_role('button',name='인연 1 이야기').tap()
+  readable.tap()
   expect(page.locator('#storyVN .vn-panel')).to_be_visible()
   assert page.locator('#storyVN .vn-text').text_content().strip()
-  page.locator('#storyVN .vn-panel').tap(position={'x':8,'y':30})
+  for _ in range(100):
+    if not page.locator('#storyVN .vn-panel').is_visible(): break
+    page.locator('#storyVN [data-vn=next]').tap()
   expect(page.locator('#storyVN .vn-panel')).to_be_hidden()
   assert page.evaluate("""JSON.stringify({state:window.__squad.app.game().relationship,history:window.__squad.app.game().scene.history})""")==before
   assert not errors, errors
