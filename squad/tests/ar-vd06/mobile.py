@@ -40,7 +40,7 @@ with sync_playwright() as pw:
     page.goto(base + "/")
     page.wait_for_selector(".camp-pin")
     page.evaluate("document.fonts.ready")
-    for w, h, top, bottom in [(390,844,0,0), (390,844,47,34), (360,640,44,34), (360,640,0,0)]:
+    for w, h, top, bottom in [(390,844,0,0), (390,844,47,34), (360,640,44,34), (360,640,0,0), (320,568,0,0), (320,568,24,24)]:
         page.set_viewport_size({"width":w, "height":h})
         page.evaluate("""([t,b]) => {
           const style = document.querySelector('#scrTown').style;
@@ -49,7 +49,7 @@ with sync_playwright() as pw:
         }""", [top,bottom])
         for button in page.locator(".town-visit-list button:visible,.camp-pin,.town-dock button:visible").all():
             box = button.bounding_box()
-            assert min(box["width"], box["height"]) >= 44, box
+            assert min(box["width"], box["height"]) >= 48, box
             assert box["x"] >= 0 and box["x"] + box["width"] <= w + .1, box
             assert box["y"] >= top and box["y"] + box["height"] <= h - bottom, box
         assert page.locator(".town-chips > #townPop").is_visible()
@@ -63,7 +63,7 @@ with sync_playwright() as pw:
         assert badge.is_visible() and "레벨" in badge.inner_text()
         play = page.locator("#btnPlay")
         assert badge.bounding_box()["y"] + badge.bounding_box()["height"] < page.locator(".camp-pin").first.bounding_box()["y"]
-        assert play.bounding_box()["height"] >= 44
+        assert play.bounding_box()["height"] >= 56
         assert play.evaluate("e => getComputedStyle(e).backgroundImage.includes('camp-sortie-v06.webp')")
         assert play.bounding_box()["width"] >= 88
         assert play.evaluate("e => getComputedStyle(e).backgroundSize === 'contain'")
@@ -72,8 +72,10 @@ with sync_playwright() as pw:
         assert page.get_by_role("button", name="출격", exact=False).count() >= 1
         assert page.locator(".camp-pin[data-camp-id]").count() == 2
         assert page.locator(".town-dock button:visible").evaluate_all("""buttons => {
-          const boxes = buttons.map(e => e.getBoundingClientRect()).sort((a,b) => a.x-b.x);
-          return boxes.every((r,i) => !i || Math.abs(r.left-boxes[i-1].right) <= 1);
+          const boxes = buttons.map(e => e.getBoundingClientRect());
+          return boxes.every((a,i) => boxes.slice(i+1).every(b =>
+            Math.max(b.left-a.right,a.left-b.right,b.top-a.bottom,a.top-b.bottom) >= 7.5));
+        
         }""")
         assert page.locator(".camp-pin span").first.evaluate(
           "e => getComputedStyle(e).backgroundImage.includes('camp-plaque-v06.webp')")
@@ -90,6 +92,13 @@ with sync_playwright() as pw:
             page.screenshot(path=str(out / f'{w}x{h}-safe{top}.png'))
         print(w, top, values)
         assert len(values) >= 6 and all(float(ratio) >= 4.5 for _, ratio in values)
+    page.set_viewport_size({"width":390,"height":844})
+    page.evaluate("""() => { const s=document.querySelector("#scrTown").style;s.setProperty("--safe-t","0px");s.setProperty("--safe-b","0px"); }""")
+    assert page.locator("#btnTownGuard").is_hidden()
+    page.locator("#btnFacilities").tap()
+    assert page.locator("#townFacilitiesClose").bounding_box()["height"] >= 48
+    assert page.locator("#townFacilitiesClose").bounding_box()["width"] >= 48
+    page.locator("#townFacilitiesClose").tap()
     page.locator(".camp-pin").first.tap()
     page.locator("#scrLevels .back").tap()
     assert page.locator(".camp-workshop").is_hidden()
