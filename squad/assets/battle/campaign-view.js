@@ -82,7 +82,8 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   }
   // Keep the dead boss position during the existing result animation.
   screen.boss=p.boss?{id:p.boss.id,def:p.boss.def,x:p.boss.x,z:p.boss.z,hp:p.boss.hp,max:p.boss.maxHp,dead:p.boss.down,
-    r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,hitT:-9}:
+    r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,
+    hitT:oldBoss?.id===p.boss.id?(p.boss.hp<oldBoss.hp?p.t:oldBoss.hitT??-9):-9}:
     p.phase==='won'&&oldBoss?{...oldBoss,hp:0,dead:true}:null;
   screen.newTelegraphs=p.telegraphs;
   if (!p.boss || p.boss.down || oldBoss?.id!==p.boss.id || oldPhase!=='arena' || p.tick<oldTick) screen.bossPatternFired=[];
