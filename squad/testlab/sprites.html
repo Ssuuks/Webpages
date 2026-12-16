@@ -26,7 +26,7 @@
 import { createAtlas } from './assets/pix/atlas.js';
 import { createHDSource } from './assets/pix/hd.js';
 import { loadStandard, STD_BASE } from './testlab/sprite-std.js';
-import { SHEETS, C1_BOSS_ATLAS, c1BossAtlasSheet, skinOf } from './assets/pix/art.js';
+import { SHEETS, C1_BOSS_ATLAS, c1BossAtlasSheet, c1BossPreviewTarget } from './assets/pix/art.js';
 const $ = (id) => document.getElementById(id);
 const P = new URLSearchParams(location.search);
 let std, stdAtlas, old, cur, img = new Map();
@@ -47,7 +47,7 @@ try {
       const src = './' + o.productSprite.path.replace(/^squad\//, '');
       const frames = fc.frames.map(f => [...f.rect, ...f.anchor]);
       own[id] = { src, w: o.productSprite.width, h: o.productSprite.height, s: 1, frames };
-      return { sheet: id, family: o.tier, targets: [skinOf(o.tier === 'midboss' ? 'brute' : 'boss', region)],
+      return { sheet: id, family: o.tier, targets: [c1BossPreviewTarget(id)],
         clips: fc.clips, frames: fc.frames, size: fc.productSize, s: 1, lift: fc.productFrameSize[1] - fc.anchor[1],
         facing: 'front', appliesTo: id, motions: fc.clips.map(c => c.id), previewSrc: src };
     });
@@ -59,7 +59,7 @@ try {
   stdAtlas = createAtlas({ hd: stdSrc }); old = createAtlas(); cur = createAtlas({ hd: curSrc });
   for (const s of std.manifest.sheets) $('sheet').add(new Option(`${s.sheet} · ${s.family}`, s.sheet));
   const fail = stdSrc.failed;
-  $('status').textContent = `${bossReview ? '보스 후보(HOLD)' : '표준'} ${std.manifest.sheets.length}시트 · 카메라 ${std.manifest.pitchDeg}° · ${fail.length ? '못 불러옴: ' + fail.join(', ') : '이미지 로드 완료 — 선택 시 실제 아틀라스 재생'}`;
+  $('status').textContent = `${bossReview ? '보스 후보(HOLD)' : '표준'} ${std.manifest.sheets.length}시트 · 카메라 ${std.manifest.pitchDeg}° · ${fail.length ? '못 불러옴: ' + fail.join(', ') : (bossReview ? '이미지 로드 완료 — 선택 시 실제 아틀라스 재생' : '모두 HD 경로로 구움')}`;
 } catch (e) { $('status').textContent = '불러오기 실패: ' + (e?.message || e); throw e; }
 const loadImg = (s) => img.get(s.sheet) || (img.set(s.sheet, new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => { $('status').textContent = '원본 이미지 로드 실패: ' + s.sheet; }; im.src = s.previewSrc || STD_BASE + s.files.png; })), img.get(s.sheet));
 function pick(name) {
@@ -138,5 +138,5 @@ document.addEventListener('click', (e) => {
 });
 pick(P.get('sheet') || std.manifest.sheets[0].sheet);
 requestAnimationFrame(loop);
-window.__sprites = () => ({ sheet: S?.sheet, target, targets: S?.targets, clips: S?.clips, clip: clip?.id, rate, productHD: !!target && cur.isHD(target), playing, step });   // 검수 스크립트(browser.py)가 상태를 읽는 곳 — 화면에는 영향 없음
+window.__sprites = () => ({ sheet: S?.sheet, target, targets: S?.targets, clips: S?.clips, clip: clip?.id, rate, productHD: !!target && cur.isHD(target), candidateHD: !!S && stdAtlas.isHD(S.sheet), candidateFrames: S?.frames.length, playing, step });   // 검수 스크립트(browser.py)가 상태를 읽는 곳 — 화면에는 영향 없음
 </script></body></html>
