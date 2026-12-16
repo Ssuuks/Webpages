@@ -205,7 +205,7 @@ test('drag handoff, cancel and clear cannot jump or replay stale input', () => {
 test('C1 boss identity follows story exceptions, every other stage uses regional midboss', () => {
   const names=['desert','snow','city','forest','lava','park'];
   const mids=['mid-lost-giant','mid-yeti','mid-demolition','mid-mycelium','mid-coal','mid-conductor'];
-  const encounters=new Set([5,10,20,25,30,91,106,15,35,55,75,95,115]);
+  const encounters=new Set([5,10,20,25,30,45,71,91,106,15,35,55,75,95,115]);
   for(let L=1;L<=W.C1_LEVELS;L++){
     const w=W.worldOf(L), named=encounters.has(L);
     assert.equal(W.c1BossDef(L),'bboss:'+(named?names[w]:mids[w]),'L'+L);
