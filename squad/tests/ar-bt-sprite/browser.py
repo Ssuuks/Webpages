@@ -41,7 +41,7 @@ with sync_playwright() as pw:
         page.on("pageerror", lambda e: errors.append(f"boss candidate pageerror: {e}"))
         page.on("console", lambda m: errors.append(f"boss candidate console.{m.type}: {m.text}") if m.type == "error" else None)
         page.route("https://fonts.googleapis.com/**", lambda route: route.fulfill(status=200, content_type="text/css", body=""))
-        page.goto(base + "/testlab/sprites.html?boss=1")
+        page.goto(base + "/testlab/sprites.html?bossArt=1")
         page.wait_for_function("window.__sprites && window.__sprites().candidateHD", timeout=30000)
         ids = page.eval_on_selector_all("#sheet option", "o => o.map(x => x.value)")
         assert len(ids) == len(set(ids)) == 18, ids
