@@ -825,7 +825,7 @@ export function createRenderer(cvs, opt = {}) {
   const envAsked = new Set(), envReady = new Map();
   let farPilot = null, farPilotAsked = false;
   function wantFarPilot(b) {
-    if (b.terrainArt !== 'sand-pass' || farPilotAsked || typeof Image !== 'function') return;
+    if (opt.bg3Pilot || b.terrainArt !== 'sand-pass' || farPilotAsked || typeof Image !== 'function') return;
     farPilotAsked = true;
     const img = new Image(); img.decoding = 'async';
     img.onload = () => { farPilot = img; dirty = true; };
@@ -1022,7 +1022,7 @@ export function createRenderer(cvs, opt = {}) {
     dirty = true;
   }
   function resizeSurface() {
-    pixelScale = battlePixelScale(quality);
+    pixelScale = opt.bg3Pilot && quality !== 'low' ? 3 : battlePixelScale(quality);
     cvs.width = BW * pixelScale;
     cvs.height = BH * pixelScale;
     ctx.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
@@ -3687,7 +3687,7 @@ export function createRenderer(cvs, opt = {}) {
     if (fire) {
       // 총구 끝 칸(프레임마다 — 걸음에 따라 솟는다, art.js muzzles) 위 외곽선 한 칸 위에 불꽃. ox·oy = 반동으로 1px 내린 그림의 왼쪽 위
       // HD 칸(r.mx·my)은 예전 논리 칸의 기준점 — 접지점에서 예전과 같은 자리
-      const m = SHEETS[sheet].muzzles[fr], ox = px - (r.mx == null ? r.ax : r.mx * scale), oy = y + 1 - (r.my == null ? r.ay : r.my * scale);
+      const m = (sheet === 'soldier' && opt.bg3InfantryMuzzles ? opt.bg3InfantryMuzzles : SHEETS[sheet].muzzles)[fr], ox = px - (r.mx == null ? r.ax : r.mx * scale), oy = y + 1 - (r.my == null ? r.ay : r.my * scale);
       atlas.draw(ctx, 'flash', (f60 + u.id) & 1, ox + (m[0] + 1) * scale, oy + (m[1] - 1) * scale, 0, '', scale);
       // 탄피: 중장갑·전차 옆으로 한 점
       if (u.t >= 2 && quality !== 'low') part(wx + 0.3, 0.7, wz, 1.5 + Math.random(), 2 + Math.random(), q.vz - 1, 0.35, '#E8C36A', 1, 12);
