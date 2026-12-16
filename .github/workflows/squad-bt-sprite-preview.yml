@@ -13,7 +13,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,7 +38,8 @@ jobs:
             if curl -fsS http://127.0.0.1:8060/squad/ >/dev/null; then break; fi
             sleep 1
           done
-          python squad/tests/ar-bt-sprite/browser.py
+          BT_SPRITE_REVIEW_MODE=boss python -u squad/tests/ar-bt-sprite/browser.py
+          BT_SPRITE_REVIEW_MODE=legacy python -u squad/tests/ar-bt-sprite/browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
