@@ -3365,10 +3365,10 @@ export function createRenderer(cvs, opt = {}) {
     if (b.hp <= 0) return P.dead[0];
     // These are already the authoritative display snapshot's warning/fired states.
     // Only art follows them; no new hit, timing or damage event is fired.
-    const slam = roles.indexOf('slam');
-    if (slam >= 0 && s.bossPatternFired?.[slam] > s.t) return P.slam[0];
+    const releases = r=>r==='slam'||r==='double';
+    if (roles.some((r,i)=>releases(r) && s.bossPatternFired?.[i] > s.t)) return P.slam[0];
     const warnings = (s.newTelegraphs || []).filter(t=>t.source==='boss' && t.at>s.t);
-    if (warnings.some(t=>t.pat===slam)) return P.windup[0];
+    if (warnings.some(t=>releases(roles[t.pat]))) return P.windup[0];
     if (warnings.some(t=>t.kind==='summon'||t.kind==='charge')) return P.roar[(s.t*8|0)&1];
     if (b.stun > 0) return P.walk[0];
     return P.walk[(s.t*4|0)&3];

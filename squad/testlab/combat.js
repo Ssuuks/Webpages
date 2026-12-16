@@ -67,13 +67,15 @@ try{
   // BT-S03 ?std=1: 표준 스프라이트(art-concepts/battle/sprite-standard)를 같은 종류 제품 시트 대신 HD 경로로 굽는다(검수 전용, 제품 저장·바인딩 불변)
   let hdSource;
   if(!bg3Mode&&query.get('std')==='1'){const [{loadStandard},{createHDSource},{HD_SHEETS,HD_ENV}]=await Promise.all([import('./sprite-std.js'),import('../assets/pix/hd.js'),import('../assets/pix/hd-sheets.js')]);hdSource=createHDSource({...HD_SHEETS,...(await loadStandard()).swap},{env:HD_ENV});}
-  const p01BossCandidates={
+  const bossCandidates={
     'bboss:desert-king':{sheet:'bg3_desert_king',base:'boss',load:()=>import('./bg3-candidates/p01-desert-king.mjs')},
     'bboss:desert':{sheet:'bg3_desert_normal',base:'boss',load:()=>import('./bg3-candidates/p01-urak-normal.mjs')},
     'bboss:mid-lost-giant':{sheet:'bg3_mid_lost_giant',base:'brute',load:()=>import('./bg3-candidates/p01-lost-giant.mjs')},
+    'bboss:mid-yeti':{sheet:'bg3_mid_yeti',base:'brute_snow',load:()=>import('./bg3-candidates/p02-yeti.mjs')},
+    'bboss:snow-king':{sheet:'bg3_snow_king',base:'boss_snow',load:()=>import('./bg3-candidates/p02-bingsu-king.mjs')},
   };
   // Only the configured encounter's candidate matrix is decoded and cached.
-  const pilotBoss=bg3Boss&&p01BossCandidates[selectedBoss];
+  const pilotBoss=bg3Boss&&bossCandidates[selectedBoss];
   const art=pilotBoss?(await pilotBoss.load()).default:null;
   const roles=pilotBoss?labContent.battle.require('bboss',selectedBoss).data.patterns.map(p=>p.role):[];
   const opts=art?{

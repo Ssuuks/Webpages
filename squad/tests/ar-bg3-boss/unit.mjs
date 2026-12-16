@@ -7,6 +7,8 @@ import {createBG3PilotSource} from '../../testlab/bg3.js';
 import king from '../../testlab/bg3-candidates/p01-desert-king.mjs';
 import normal from '../../testlab/bg3-candidates/p01-urak-normal.mjs';
 import mid from '../../testlab/bg3-candidates/p01-lost-giant.mjs';
+import yeti from '../../testlab/bg3-candidates/p02-yeti.mjs';
+import snowKing from '../../testlab/bg3-candidates/p02-bingsu-king.mjs';
 test('BG3-06 king uses the original boss walk, anticipation, slam, roar, stomp and collapse index contract', () => {
   const source=matrixHDSource(king);
   assert.equal(hdSheetSource('bg3_desert_king',source,SHEETS.boss),source);
@@ -23,7 +25,7 @@ test('BG3-06 remains isolated from default gameplay and baseline Test Lab source
 });
 
 test('BG3-06 ordinary Urak and Lost Giant have distinct, existing atlas contracts', () => {
-  for(const [name,data,base,params] of [['bg3_desert_normal',normal,'boss',[11,330,318,165,312]],['bg3_mid_lost_giant',mid,'brute',[4,90,99,45,96]]]) {
+  for(const [name,data,base,params] of [['bg3_desert_normal',normal,'boss',[11,330,318,165,312]],['bg3_mid_lost_giant',mid,'brute',[4,90,99,45,96]],['bg3_mid_yeti',yeti,'brute_snow',[4,90,99,45,96]],['bg3_snow_king',snowKing,'boss_snow',[11,330,318,165,312]]]) {
     const source=matrixHDSource(data);
     assert.equal(hdSheetSource(name,source,SHEETS[base]),source);
     assert.equal(source.s,3);
