@@ -213,60 +213,6 @@ def scenario(browser, base, width, height, css=None):
     return shots, metrics
 
 
-TERMINAL = """async () => {
-  const [{prepareLevel,BOSS_GAP,SIM},{createProductBattleContent},{createCampaignSession},{campaignBotInput,newCampaignDisplay,syncCampaignView}]=
-    await Promise.all(['core','battle/product','battle/campaign-session','battle/campaign-view'].map(p=>import('/squad/assets/'+p+'.js')));
-  const content=await createProductBattleContent();
-  const lv=prepareLevel(1,1),runId='uxp-terminal';
-  const br=createCampaignSession({content,level:lv,runId,biome:'desert',bossGap:BOSS_GAP,start:300,fire:6});
-  const v=newCampaignDisplay(lv);
-  for(let i=0;i<4800&&!br.result();i++){syncCampaignView(v,br);br.step(campaignBotInput(v));}
-  if(br.result()?.outcome!=='won')throw Error('terminal fixture failed');
-  localStorage.setItem('squad.run.v1',JSON.stringify({v:2,sim:SIM,id:runId,at:Date.now(),L:1,cycle:1,attempt:lv.attempt,bare:!!lv.bare,
-    start:300,fire:6,support:0,hero:null,pets:[],ammo:'',state:br.checkpoint()}));
-}"""
-
-
-def result_shot(browser, base, width, height):
-    """Win result via the existing A01 owner prime plus the AR-CD-E07 terminal campaign fixture."""
-    context = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=2,
-                                  is_mobile=True, has_touch=True, service_workers="block", reduced_motion="reduce")
-    page = context.new_page()
-    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
-    page.route(base + "dev/ux-r/test-prime", lambda r: r.fulfill(body="<html></html>", content_type="text/html"))
-    png, metrics = None, None
-    try:
-        page.goto(base + "dev/ux-r/test-prime")
-        page.evaluate(PRIME, 1)
-        page.evaluate(TERMINAL)
-        page.goto(base, wait_until="domcontentloaded")
-        page.wait_for_function("window.__squad?.mode === 'landing'")
-        page.locator("#landingPlay").tap()
-        page.wait_for_function("window.__squad?.mode === 'title'")
-        for _ in range(8):
-            if page.locator("#scrNotice").is_visible():
-                title = page.locator("#noticeTitle").inner_text()
-                if title in ALLOWED_NOTICES:
-                    page.locator("#scrNotice").get_by_role("button", name=ALLOWED_NOTICES[title], exact=True).tap()
-                    page.wait_for_timeout(250)
-                    continue
-            if page.evaluate("window.__squad?.mode") == "result":
-                break
-            if page.locator("#resumeGo").is_visible():
-                page.locator("#resumeGo").tap(timeout=4000)
-            page.wait_for_timeout(600)
-        page.wait_for_function("window.__squad?.mode === 'result'", timeout=8000)
-        page.locator("#scrResult").wait_for(state="visible")
-        page.evaluate("document.fonts.ready")
-        page.wait_for_timeout(1800)
-        png = page.screenshot(animations="disabled")
-        metrics = page.evaluate(METRICS_JS, "#scrResult")
-    except Exception as exc:
-        log("warning", f"{width}x{height} {base} result: {type(exc).__name__}: {str(exc).splitlines()[0][:200]}")
-    context.close()
-    return png, metrics
-
-
 def composite(browser, width, height, columns, name):
     cells = "".join(
         f'<figure><figcaption>{label}</figcaption>'
@@ -289,10 +235,6 @@ with sync_playwright() as pw:
     for width, height in [(390, 844), (360, 640), (320, 568)]:
         runs = [("변경 전", *scenario(browser, before_url, width, height)),
                 ("변경 후", *scenario(browser, after_url, width, height))]
-        for (_, shots, metrics), url in zip(runs, (before_url, after_url)):
-            png, m = result_shot(browser, url, width, height)
-            if png:
-                shots["result"], metrics["result"] = png, m
         for path in (variants if width != 360 else []):
             runs.append((path.stem, *scenario(browser, after_url, width, height, path.read_text(encoding="utf-8"))))
         names = []
@@ -302,7 +244,7 @@ with sync_playwright() as pw:
             composite(browser, width, height, [(label, shots.get(name)) for label, shots, _ in runs], name)
         if width == 390:
             for label, _, metrics in runs:
-                for screen in ("pause", "tab-notice", "resume", "result", "card", "settings"):
+                for screen in ("pause", "tab-notice", "resume", "card", "settings"):
                     if screen in metrics:
                         log("notice", f"{label} {screen} {json.dumps(metrics[screen], ensure_ascii=False)[:900]}")
         print(f"{width}x{height}: {len(names)} screens, columns={[r[0] for r in runs]}")
