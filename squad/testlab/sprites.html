@@ -34,14 +34,14 @@ let S, clip, target, zoom = 5, q = 'high', rate = 1, playing = true, t0 = perfor
 try {
   if (bossReview) {
     std = await loadBossCandidates();
-    document.querySelector('h1').textContent = '보스 18종 실제 아틀라스 검수 (HOLD)';
+    document.querySelector('h1').textContent = '보스 18종 원본 아틀라스 검수';
   } else std = await loadStandard();
   const stdSrc = createHDSource(std.own, { env: {} }); await stdSrc.load(stdSrc.names());
   const curSrc = createHDSource(); await curSrc.load(curSrc.names());
   stdAtlas = createAtlas({ hd: stdSrc }); old = createAtlas(); cur = createAtlas({ hd: curSrc });
   for (const s of std.manifest.sheets) $('sheet').add(new Option(`${s.sheet} · ${s.family}`, s.sheet));
   const fail = stdSrc.failed;
-  $('status').textContent = `${bossReview ? '보스 후보(HOLD)' : '표준'} ${std.manifest.sheets.length}시트 · 카메라 ${std.manifest.pitchDeg}° · ${fail.length ? '못 불러옴: ' + fail.join(', ') : (bossReview ? '이미지 로드 완료 — 선택 시 실제 아틀라스 재생' : '모두 HD 경로로 구움')}`;
+  $('status').textContent = `${bossReview ? '보스 원본' : '표준'} ${std.manifest.sheets.length}시트 · 카메라 ${std.manifest.pitchDeg}° · ${fail.length ? '못 불러옴: ' + fail.join(', ') : (bossReview ? '이미지 로드 완료 — 선택 시 실제 아틀라스 재생' : '모두 HD 경로로 구움')}`;
 } catch (e) { $('status').textContent = '불러오기 실패: ' + (e?.message || e); throw e; }
 const loadImg = (s) => img.get(s.sheet) || (img.set(s.sheet, new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => { $('status').textContent = '원본 이미지 로드 실패: ' + s.sheet; }; im.src = s.previewSrc || STD_BASE + s.files.png; })), img.get(s.sheet));
 function pick(name) {

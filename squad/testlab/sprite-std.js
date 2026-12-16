@@ -12,7 +12,7 @@ export async function loadStandard(base = STD_BASE) {
   return { manifest, own, swap };
 }
 
-// #461 delivery review only. The production registry is not changed.
+// #461 source review; the production registry is generated separately.
 export async function loadBossCandidates() {
   const { SHEETS, C1_BOSS_ATLAS, c1BossAtlasSheet, c1BossPreviewTarget } = await import('../assets/pix/art.js');
   const response = await fetch('./art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json', { cache: 'no-cache' });

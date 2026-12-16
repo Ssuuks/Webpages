@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'squad/art-concepts/battle/sprite-standard/**'
+      - 'squad/art-concepts/ART-DELIVERY.json'
+      - 'squad/assets/pix/hd-sheets.js'
+      - 'squad/assets/render.js'
+      - 'squad/assets/main.js'
       - 'squad/testlab/sprites.html'
       - 'squad/testlab/sprite-std.js'
       - 'squad/testlab/combat.js'
@@ -39,39 +43,15 @@ jobs:
             sleep 1
           done
           BT_SPRITE_REVIEW_MODE=boss python -u squad/tests/ar-bt-sprite/browser.py
-          # Only after actual candidate atlas playback passes: exercise activation
-          # in this disposable checkout, without committing or publishing approvals.
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          const path = 'squad/art-concepts/ART-DELIVERY.json';
-          const d = JSON.parse(fs.readFileSync(path));
-          const m = JSON.parse(fs.readFileSync('squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json'));
-          const ids = new Set(m.objects.map(o => o.downstreamBinding.assetId));
-          if (ids.size !== 18) throw Error('expected 18 canonical boss renditions');
-          let n = 0;
-          for (const b of d.bindings) if (ids.has(b.assetId)) {
-            if (b.status !== 'HOLD' && b.status !== 'APPROVED_ASSET') throw Error(b.assetKey);
-            const a = d.assets.find(a => a.assetId === b.assetId);
-            if (a?.review.artReview !== 'PASS' || a?.review.adoption !== 'APPROVED') throw Error(b.assetKey);
-            b.status = 'APPROVED_ASSET';
-            b.visibilityRef = 'public';
-            b.approvalRef = 'squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md';
-            n++;
-          }
-          if (n !== 18) throw Error('expected 18 bindings');
-          fs.writeFileSync(path, JSON.stringify(d, null, 2) + '\n');
-          JS
-          node squad/tools/battle-hd.mjs
           node squad/tools/battle-hd.mjs --check
           node --input-type=module <<'JS'
           import { HD_SHEETS } from './squad/assets/pix/hd-sheets.js';
           const ids = Object.keys(HD_SHEETS).filter(k => k.startsWith('bboss:'));
           if (ids.length !== 18 || ids.some(id => HD_SHEETS[id].frames.length !== 11)) throw Error('canonical registry incomplete');
-          console.log('BT-D generated product registry:', ids.join(', '));
+          console.log('BT-D committed product registry:', ids.join(', '));
           JS
           BT_SPRITE_REVIEW_MODE=product python -u squad/tests/ar-bt-sprite/browser.py
           cp squad/assets/pix/hd-sheets.js "$BT_SPRITE_REVIEW_DIR/generated-hd-sheets.js"
-          git restore -- squad/art-concepts/ART-DELIVERY.json squad/assets/pix/hd-sheets.js
           BT_SPRITE_REVIEW_MODE=legacy python -u squad/tests/ar-bt-sprite/browser.py
       - uses: actions/upload-artifact@v4
         if: always()

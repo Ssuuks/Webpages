@@ -56,21 +56,25 @@ with sync_playwright() as pw:
         page.goto(base+"dev/ux-r/test-prime")
         page.evaluate(prime,1)
         page.goto(base,wait_until="domcontentloaded")
-        page.wait_for_function("window.__squad?.mode === 'title'")
-        expect(page.locator("#scrTown[data-presettle]")).to_be_visible()
-        expect(page.locator("#btnPlay")).to_be_visible()
+        page.wait_for_function("window.__squad?.mode === 'landing'")
+        expect(page.locator("#scrLanding")).to_be_visible()
+        expect(page.locator("#scrLanding h1")).to_have_count(0)
+        expect(page.locator("#landingPlay")).to_be_visible()
         assert page.evaluate("window.__squad.data.maxL")==2
-        assert page.evaluate("document.querySelector('#tLeaderFace').dataset.id")=="mungchi"
         page.wait_for_function("Array.from(document.styleSheets).some(s=>s.href?.endsWith('/assets/ux-r.css'))")
         page.evaluate("document.fonts.ready")
-        # Prove the exact runtime image layers are loaded, not merely that a CSS URL exists.
-        expect(page.locator(".ux-lobby-scene")).to_be_visible()
-        expect(page.locator(".ux-lobby-portrait")).to_be_visible()
-        page.wait_for_function("""() => {
-          const bg=document.querySelector('.ux-lobby-backdrop'), hero=document.querySelector('.ux-lobby-portrait');
-          return bg.complete && bg.naturalWidth>0 && hero.complete && hero.naturalWidth>0 &&
-            getComputedStyle(bg).objectFit==='cover' && getComputedStyle(hero).display!=='none';
+        # The landing art includes the logo; its entire aspect ratio must fit.
+        assert page.evaluate("""async () => {
+          const el=document.querySelector('#scrLanding'), css=getComputedStyle(el);
+          const url=css.backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1];
+          if(!url || !url.endsWith('/ux-r-title-mungchi-v01.webp'))return false;
+          const img=new Image(); img.src=url; await img.decode();
+          const scale=Math.min(el.clientWidth/img.naturalWidth,el.clientHeight/img.naturalHeight);
+          return css.backgroundSize.split(',').at(-1).trim()==='contain' &&
+            img.naturalWidth===864 && img.naturalHeight===1536 &&
+            img.naturalWidth*scale<=el.clientWidth && img.naturalHeight*scale<=el.clientHeight;
         }""")
+        expect(page.locator("#scrTown")).to_be_hidden()
         expect(page.locator("#townWorld")).to_be_hidden()
         def shot(name):
             page.screenshot(path=str(out/f"{width}x{height}-{name}.png"),animations="disabled")
@@ -101,16 +105,24 @@ with sync_playwright() as pw:
                     if not notice.is_visible():
                         raise
             raise AssertionError("Boot notices never settled: " + selector)
-        tap("#btnTownMenu", "title")
-        expect(page.locator("#townMenu")).to_be_visible()
-        tap("#btnSet", "menu")
+        tap("#landingSet", "title")
         expect(page.locator("#scrSet")).to_be_visible()
         tap("#setBack", "settings")
-        expect(page.locator("#btnPlay")).to_be_visible()
-        shot("return")
+        expect(page.locator("#scrLanding")).to_be_visible()
+        tap("#landingSave")
+        expect(page.locator("#scrSet[data-save-only]")).to_be_visible()
+        tap("#setBack", "save-management")
+        expect(page.locator("#scrLanding")).to_be_visible()
+        tap("#landingPlay")
+        page.wait_for_function("window.__squad?.mode === 'title'")
+        expect(page.locator("#scrLevels[data-root]")).to_be_visible()
+        expect(page.locator("#scrTown")).to_be_hidden()
+        expect(page.locator("#btnPast")).to_be_hidden()
+        expect(page.locator("#btnRoll")).to_be_hidden()
         assert page.evaluate("window.__squad.data.maxL")==2
+        expect(page.locator("#levelGrid .lv")).to_have_count(2)
         # Exercise the real sortie entry; an authored VN/join may precede the card.
-        tap("#btnPlay")
+        tap("#levelGrid .lv.cur", "sortie")
         page.wait_for_function("['scrCard','scrStory','scrJoin'].some(id=>!document.getElementById(id).hidden)")
         if page.locator("#scrCard").is_visible():
             expect(page.locator("#cardL")).to_have_text("2")
@@ -120,11 +132,12 @@ with sync_playwright() as pw:
         else:
             shot("sortie-join")
         assert not errors, errors
-        print(f"{width}x{height}: actual title/menu/settings/back, existing owner fixture, no page errors")
+        print(f"{width}x{height}: actual landing/settings/save management/sortie, existing owner fixture, no page errors")
         context.close()
     # Functional village smoke: existing owners settle the first 15 stages and
     # finish the authored scene; the real product renders the unlocked menus.
-    context = browser.new_context(viewport={"width":360,"height":640},
+    width,height=360,640
+    context = browser.new_context(viewport={"width":width,"height":height},
                                   device_scale_factor=2,is_mobile=True,has_touch=True,
                                   service_workers="block",reduced_motion="reduce")
     page = context.new_page()
@@ -135,6 +148,9 @@ with sync_playwright() as pw:
     page.goto(base+"dev/ux-r/test-prime")
     page.evaluate(prime,15)
     page.goto(base,wait_until="domcontentloaded")
+    page.wait_for_function("window.__squad?.mode === 'landing'")
+    notice = page.locator("#scrNotice")
+    tap("#landingPlay")
     page.wait_for_function("window.__squad?.mode === 'title'")
     expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
     expect(page.locator("#townWorld")).to_be_visible()
