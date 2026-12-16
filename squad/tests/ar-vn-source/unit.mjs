@@ -1,15 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {buildProduct,sourceBlock,parseSource,fingerprint,makeDefinitions} from '../../tools/build-narrative.mjs';
+import {buildProduct,sourceBlock,parseSource,fingerprint,makeDefinitions,preserveReviewedVisuals} from '../../tools/build-narrative.mjs';
 import {productNarrativeDefinitions} from '../../assets/catalog/narrative-product.js';
+import {VN_STILLS} from '../../assets/vn-pose.js';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const manifest=JSON.parse(read('work/base-remaster/narrative-intake.json'));
 test('runtime definitions match approved sources + staged visuals',()=>{
  assert.equal(buildProduct(),read('assets/catalog/narrative-product.js'));
  const defs=productNarrativeDefinitions();
  assert.equal(defs.length,manifest.entries.length);
- assert.equal(defs.length,285);
+ assert.equal(defs.length,302);
  assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>e.source.approval==='VN-I02-user-approved-C1'));
  for(const d of defs){
   assert.equal(d.namespace,'narrative-scene');
@@ -21,9 +22,10 @@ test('runtime definitions match approved sources + staged visuals',()=>{
   assert.ok(defs.some(d=>d.id==='narrative-scene:'+id),id);
  for(const id of ['br_mungchi_discover','br_newt_discover','br_nabi_bond_04','br_nabi_bond_05','br_nabi_camp_03','br_eutteum_discover'])
   assert.ok(!defs.some(d=>d.id==='narrative-scene:'+id),id);
- const first=manifest.entries[0],rows=parseSource(sourceBlock(read(first.source.path),first),first,manifest.voices);
- assert.deepEqual(defs[0].data.frames.map(({who,text})=>({who,text})),rows);
- assert.deepEqual(defs[0].data.condition,{kind:'all',children:[
+ const first=manifest.entries.find(e=>e.id==='prologue'),firstDef=defs.find(d=>d.id==='narrative-scene:prologue');
+ const rows=parseSource(sourceBlock(read(first.source.path),first),first,manifest.voices);
+ assert.deepEqual(firstDef.data.frames.map(({who,text})=>({who,text})),rows);
+ assert.deepEqual(firstDef.data.condition,{kind:'all',children:[
   {kind:'compare',metric:{kind:'max-cleared-level'},op:'eq',value:0},
   {kind:'compare',metric:{kind:'trigger-cycle'},op:'eq',value:1},
  ]});
@@ -35,6 +37,92 @@ test('source edits and duplicate or misaligned stage IDs fail closed',()=>{
  assert.throws(()=>makeDefinitions(duplicate,read,()=>36,()=>{}),/duplicate ID/);
  const bad=structuredClone(manifest);bad.entries[0].visuals.pop();
  assert.throws(()=>makeDefinitions(bad,read,()=>36,()=>{}),/Frame\/visual count mismatch/);
+});
+test('all 302 scenes use authored VN-I03 direction data in the product catalog',()=>{
+ const defs=productNarrativeDefinitions();
+ assert.equal(manifest.entries.length,302);
+ assert.ok(manifest.entries.every(e=>e.visualDirection==='VN-I03'),manifest.entries.filter(e=>e.visualDirection!=='VN-I03').map(e=>e.id).join(', '));
+ for(const e of manifest.entries){
+  const def=defs.find(d=>d.id==='narrative-scene:'+e.id);
+  assert.ok(def,e.id);
+  assert.deepEqual(def.data.frames.map(f=>f.visual),e.visuals,e.id);
+ }
+});
+test('approved spoken lines survive parsing and cmd never receives a portrait slot',()=>{
+ const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
+ const has=(who,text)=>assert.ok(frames.some(f=>f.who===who&&f.text.includes(text)),who+': '+text);
+ assert.ok(frames.some(f=>f.who==='resident'&&f.text.includes('우선 길목에 바리케이드를 놓을 자리부터 봐 둘게요.')));
+ has('mungchi','오늘 안내를 맡은…');
+ has('fox','안내한다며.');
+ assert.ok(frames.every(f=>!f.visual.actors.some(a=>a.who==='cmd')));
+ for(const f of frames)if(f.who!=='cmd'&&Object.hasOwn(VN_STILLS,f.who))assert.ok(f.visual.actors.some(a=>a.who===f.who),f.who+': '+f.text);
+});
+test('scenario production notes stay out of runtime dialogue while neighboring narration remains',()=>{
+ const frameText=id=>productNarrativeDefinitions().find(d=>d.id==='narrative-scene:'+id).data.frames.map(f=>f.text).join('\n');
+ const cases=[
+  ['p01_ep3','보리와 현장 의료 인력·환자는 부대와 함께 길을 떠난다.'],
+  ['dawn1_2','대왕 빙수가 근무 자리를 지킨다.'],
+  ['c1p03_ep7','이번엔 먹을 거 찾으러 가자!'],
+  ['c1p04_ep6','이슬이 잠깐 멈칫한다.'],
+  ['c1p04_ep8','이슬이 모루 옆에 붙어 걸어간다. 뒤로 깨끗해진 추모비.'],
+ ];
+ const text=cases.map(([id,neighbor])=>{const content=frameText(id);assert.ok(content.includes(neighbor),id+' neighboring prose');return content;}).join('\n');
+ for(const note of ['정확한 구조 인원은 판 결과와 독립적으로 단정하지 않음','판 안 대사 없음','미현장 시 생략','과거 가족 대체/입양/연애 아님','P04 인수·중복 금지'])assert.ok(!text.includes(note),note);
+});
+test('the 17 named-boss aftermath links use general forms and six regional conclusions use king forms',()=>{
+ const defs=productNarrativeDefinitions(),entries=manifest.entries;
+ const expected=[
+  ['boss_p01_l05','urak',5],['boss_p01_l10','urak',10],
+  ['boss_p02_l05','bingsu',20],['boss_p02_l10','bingsu',25],['boss_p02_l15','bingsu',30],
+  ['boss_p03_l05','jangchang',40],['boss_p03_l10','jangchang',45],['boss_p03_l15','jangchang',50],
+  ['boss_p04_l05','bogeul',60],['boss_p04_l10','bogeul',65],['boss_p04_l16','bogeul',71],
+  ['boss_p05_l05','hareuruk',80],['boss_p05_l10','hareuruk',85],['boss_p05_l16','hareuruk',91],
+  ['boss_p06_l05','gomgom',100],['boss_p06_l11','gomgom',106],['boss_p06_l15','gomgom',110],
+ ];
+ const links=entries.filter(e=>e.id.startsWith('boss_p'));
+ assert.equal(links.length,17);
+ for(const [id,who,level] of expected){
+  const entry=entries.find(e=>e.id===id),def=defs.find(d=>d.id==='narrative-scene:'+id);
+  assert.ok(entry&&def,id);
+  assert.equal(entry.runtime.trigger,'after',id);
+  assert.equal(def.data.condition.children.find(x=>x.metric?.kind==='max-cleared-level')?.value,level,id);
+  const actors=def.data.frames.flatMap(f=>f.visual.actors??[]).filter(a=>a.who===who);
+  assert.ok(actors.length,id+' portrait');
+  assert.ok(def.data.frames[0].visual.actors.some(a=>a.who===who),id+' first encounter frame portrait');
+  assert.ok(actors.every(a=>a.art==='fullbody.'+who+'.vn.general'),id+' general form');
+  assert.ok(!actors.some(a=>a.art==='fullbody.'+who+'.vn.king'),id+' must not reveal king form');
+ }
+ const conclusions=[['p01_boss','urak'],['dawn1_2','bingsu'],['c1p03_ep4','jangchang'],['c1p04_ep6','bogeul'],['c1p05_ep5','hareuruk'],['br_p06_empty_costume','gomgom']];
+ for(const [id,who] of conclusions){
+  const def=defs.find(d=>d.id==='narrative-scene:'+id),actors=def?.data.frames.flatMap(f=>f.visual.actors??[]).filter(a=>a.who===who)??[];
+  assert.ok(actors.length,id+' final portrait');
+  assert.ok(actors.every(a=>a.art==='fullbody.'+who+'.vn.king'),id+' final form');
+ }
+});
+test('VN-I03 visuals follow unique speaker/text matches when frames move or change',()=>{
+ const first={background:'p01-pass',actors:[{who:'mungchi',slot:'center',art:'clean:mungchi',expression:'happy'}]};
+ const second={background:'p01-rest-stop',actors:[{who:'fox',slot:'center',art:'clean:fox',expression:'serious'}]};
+ const prior={id:'a',source:{fingerprint:'0123456789abcdef'},visualDirection:'VN-I03',visuals:[first,second]};
+ const oldDef={id:'narrative-scene:a',source:'lore/SCENARIO.md:1 #0123456789abcdef',data:{frames:[
+  {who:'mungchi',text:'first line',visual:first},{who:'fox',text:'second line',visual:second},
+ ]}};
+ const fresh={id:'a',source:{fingerprint:'changed'},visuals:[{background:'auto-a',actors:[]},{background:'auto-inserted',actors:[]},{background:'auto-b',actors:[]}],visualRows:[
+  {who:'fox',text:'second line'},{who:'mungchi',text:'edited line'},{who:'mungchi',text:'first line'},
+ ]};
+ const result=preserveReviewedVisuals([fresh],[prior],[oldDef])[0];
+ assert.equal(result.visuals[0].background,'p01-rest-stop');
+ assert.equal(result.visuals[1].background,'auto-inserted');
+ assert.equal(result.visuals[2].background,'p01-pass');
+ assert.equal(result.visualRows.length,3);
+});
+test('ambiguous repeated frames do not inherit the wrong authored visual',()=>{
+ const visualA={background:'p01-pass',actors:[]},visualB={background:'p01-rest-stop',actors:[]};
+ const prior={id:'a',source:{fingerprint:'0123456789abcdef'},visualDirection:'VN-I03',visuals:[visualA,visualB]};
+ const oldDef={id:'narrative-scene:a',source:'lore/SCENARIO.md:1 #0123456789abcdef',data:{frames:[
+  {who:'mungchi',text:'repeat',visual:visualA},{who:'mungchi',text:'repeat',visual:visualB},
+ ]}};
+ const fresh={id:'a',visuals:[{background:'fresh',actors:[]}],visualRows:[{who:'mungchi',text:'repeat'}]};
+ assert.equal(preserveReviewedVisuals([fresh],[prior],[oldDef])[0].visuals[0].background,'fresh');
 });
 test('real cast YAML parses approved original lines and rejects reference-only',()=>{
  const path='work/base-remaster/cast/mungchi.md',raw=read(path);

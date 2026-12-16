@@ -1,0 +1,184 @@
+"""Exercise authored C1 beats in the product storyview at mobile sizes."""
+import json
+import os
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+from shutil import which
+from urllib.error import URLError
+from urllib.parse import quote, urlsplit
+from urllib.request import urlopen
+
+from playwright.sync_api import expect, sync_playwright
+
+root = Path(__file__).resolve().parents[2]
+out = Path(os.environ.get("VN_SCENE_ARTIFACT_DIR", "/tmp/vn-i03-scenes"))
+out.mkdir(parents=True, exist_ok=True)
+boss_manifest = json.loads((root / "art-concepts/br-character/ap-boss-vn-manifest.json").read_text())
+boss_files = {(item["actorId"], item["form"]): Path(item["path"]).name for item in boss_manifest["mapping"]}
+
+all_sizes = [(390, 844), (360, 640), (320, 568)]
+wide = [(390, 844)]
+boss_links = [
+    ("boss-p01-l05", "boss_p01_l05", "urak", "p01-rest-stop"),
+    ("boss-p01-l10", "boss_p01_l10", "urak", "p01-infirmary"),
+    ("boss-p02-l05", "boss_p02_l05", "bingsu", "p02-watchtower"),
+    ("boss-p02-l10", "boss_p02_l10", "bingsu", "p02-watchtower"),
+    ("boss-p02-l15", "boss_p02_l15", "bingsu", "p02-comms"),
+    ("boss-p03-l05", "boss_p03_l05", "jangchang", "p03-street"),
+    ("boss-p03-l10", "boss_p03_l10", "jangchang", "p03-home"),
+    ("boss-p03-l15", "boss_p03_l15", "jangchang", "p03-street"),
+    ("boss-p04-l05", "boss_p04_l05", "bogeul", "p04-forest"),
+    ("boss-p04-l10", "boss_p04_l10", "bogeul", "p04-forest"),
+    ("boss-p04-l16", "boss_p04_l16", "bogeul", "p04-memorial"),
+    ("boss-p05-l05", "boss_p05_l05", "hareuruk", "p05-workshop"),
+    ("boss-p05-l10", "boss_p05_l10", "hareuruk", "p05-plant"),
+    ("boss-p05-l16", "boss_p05_l16", "hareuruk", "p05-plant"),
+    ("boss-p06-l05", "boss_p06_l05", "gomgom", "p06-entrance"),
+    ("boss-p06-l11", "boss_p06_l11", "gomgom", "p06-plaza"),
+    ("boss-p06-l15", "boss_p06_l15", "gomgom", "p06-plaza"),
+]
+finals = [
+    ("king-p01", "narrative-scene:p01_boss", "urak", "p01-shuttle", "금관을 쓴"),
+    ("king-p02", "dawn1_2", "bingsu", "p02-watchtower", "빙수가 근무 자리를"),
+    ("king-p03", "narrative-scene:c1p03_ep4", "jangchang", "p03-office", "원래 벽이 있던 자리"),
+    ("king-p04", "narrative-scene:c1p04_ep6", "bogeul", "p04-memorial", "금관 파괴 뒤"),
+    ("king-p05", "narrative-scene:c1p05_ep5", "hareuruk", "p05-plant", "저기 멈춘 거"),
+    ("king-p06", "br_p06_empty_costume", "gomgom", "p06-entrance", "곰곰이가 허리를"),
+]
+cases = [
+    {"name": "prologue", "scene": "prologue", "sizes": all_sizes, "steps": [
+        {"text": "검은 화면", "background": "black", "actors": []},
+        {"text": "눈을 뜨자", "background": "camp", "actor": "mungchi"},
+    ]},
+    {"name": "raid-form", "scene": "raid_form", "sizes": all_sizes, "steps": [
+        {"text": "바리케이드를 놓을 자리", "background": "town-plaza", "actor": "resident"},
+    ]},
+    {"name": "park-guide", "scene": "narrative-scene:c1p06_ep1", "sizes": all_sizes, "steps": [
+        {"text": "오늘 안내를 맡은", "background": "p06-entrance", "actor": "mungchi"},
+    ]},
+    {"name": "city-map", "scene": "narrative-scene:br_p03_city_entry", "sizes": wide, "steps": [
+        {"text": "기지 지도 펼침", "background": "p03-street", "actor": "penguin"},
+    ]},
+    {"name": "power-return", "scene": "dawn1_5", "sizes": all_sizes, "steps": [
+        {"text": "불빛이 하나씩 들어온다", "background": "town-lit", "actor": None},
+    ]},
+]
+for name, scene, who, background in boss_links:
+    cases.append({"name": name, "scene": "narrative-scene:" + scene, "sizes": wide, "steps": [
+        {"text": "", "background": background, "actor": who,
+         "form": "general", "file": boss_files[(who, "general")]},
+    ]})
+for name, scene, who, background, text in finals:
+    cases.append({"name": name, "scene": scene, "sizes": wide, "steps": [
+        {"text": text, "background": background, "actor": who,
+         "form": "king", "file": boss_files[(who, "king")]},
+    ]})
+
+server = None
+base = os.environ.get("VN_SCENE_BASE_URL")
+if not base:
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+    server = subprocess.Popen(
+        [sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1", "--directory", str(root)],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    base = f"http://127.0.0.1:{port}"
+screens = 0
+try:
+    for _ in range(50):
+        try:
+            with urlopen(base + "/testlab/vn.html", timeout=1):
+                break
+        except (URLError, TimeoutError) as error:
+            if server and server.poll() is not None:
+                raise RuntimeError(f"TestLab HTTP server exited ({server.returncode}): {error}") from error
+            time.sleep(0.1)
+    else:
+        raise RuntimeError("TestLab HTTP server did not become ready")
+
+    with sync_playwright() as pw:
+        chromium = which("chromium") or which("chromium-browser")
+        browser = pw.chromium.launch(executable_path=chromium, args=["--no-sandbox"])
+        for case in cases:
+            for width, height in case["sizes"]:
+                context = browser.new_context(
+                    viewport={"width": width, "height": height},
+                    is_mobile=True,
+                    has_touch=True,
+                    device_scale_factor=2,
+                )
+                page = context.new_page()
+                errors = []
+                remotes = []
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                page.on("request", lambda request: remotes.append((request.url, request.resource_type))
+                        if request.url.startswith(("http://", "https://")) and "127.0.0.1" not in request.url else None)
+                page.goto(f"{base}/testlab/vn.html?scene={quote(case['scene'], safe='')}", wait_until="networkidle")
+                expect(page.locator("#scene")).to_have_value(case["scene"])
+                expect(page.locator("#storyVN")).to_be_visible()
+                expect(page.locator("#storyVN .vn-panel")).to_be_visible()
+                for index, step in enumerate(case["steps"]):
+                    for _ in range(80):
+                        if step["text"] in (page.locator("#storyVN .vn-text").text_content() or ""):
+                            break
+                        next_button = page.locator('#storyVN [data-vn="next"]')
+                        expect(next_button).to_be_visible()
+                        next_button.click()
+                        page.wait_for_timeout(25)
+                    else:
+                        raise AssertionError(f"{case['name']} missing dialogue {step['text']!r}")
+
+                    stage = page.locator("#storyVN .vn-stage")
+                    if step["background"] == "black":
+                        assert "vn-black" in (stage.get_attribute("class") or ""), case["name"]
+                        assert page.locator("#storyVN .vn-bg").count() == 0
+                    else:
+                        bg = page.locator("#storyVN .vn-bg")
+                        expect(bg).to_be_visible()
+                        expect(bg).to_have_js_property("complete", True)
+                        assert f"story-{step['background']}.webp" in (bg.get_attribute("src") or ""), case["name"]
+
+                    actors = page.locator("#storyVN .vn-stage .vn-actor")
+                    expected_actor = step.get("actor")
+                    if expected_actor:
+                        actor = page.locator(f'#storyVN .vn-actor[data-actor="{expected_actor}"]')
+                        expect(actor).to_be_visible()
+                        expect(actor).to_have_js_property("complete", True)
+                        assert actor.evaluate("img => img.naturalWidth > 0"), case["name"]
+                        if step.get("file"):
+                            assert step["file"] in (actor.get_attribute("src") or ""), case["name"]
+                        assert actor.evaluate("img => getComputedStyle(img).objectFit") == "contain", case["name"]
+                    else:
+                        assert actors.count() == 0, case["name"]
+                    assert page.locator('#storyVN .vn-actor[data-actor="cmd"]').count() == 0
+                    assert actors.count() <= 2
+                    for actor in actors.all():
+                        box = actor.bounding_box()
+                        assert box and box["x"] >= -1 and box["x"] + box["width"] <= width + 1, (case["name"], width, box)
+
+                    panel = page.locator("#storyVN .vn-panel").bounding_box()
+                    assert panel and panel["y"] >= 0 and panel["y"] + panel["height"] <= height, (case["name"], width, panel)
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width, (case["name"], width)
+                    page.locator("#storyVN").screenshot(path=str(out / f"vn-i03-{case['name']}-{index}-{width}x{height}.png"))
+                    screens += 1
+                page.locator("#stop").click()
+                expect(page.locator("#storyVN")).to_be_hidden()
+                assert not errors, (case["name"], errors)
+                unexpected = [(url, kind) for url, kind in remotes
+                              if urlsplit(url).hostname not in {"fonts.googleapis.com", "fonts.gstatic.com"}
+                              or kind not in {"stylesheet", "font"}]
+                assert not unexpected, (case["name"], unexpected)
+                context.close()
+        browser.close()
+finally:
+    if server:
+        server.terminate()
+        server.wait(timeout=5)
+
+print(f"PASS: {screens} product storyview screens across 390×844, 360×640 and 320×568; all 17 general encounters and 6 final forms checked; {out}")

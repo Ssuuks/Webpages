@@ -15,7 +15,7 @@ const defs = productNarrativeDefinitions();
 const sw = readFileSync(root+'sw.js','utf8');
 
 test('all C1 catalog frames resolve a cached WebP background and five-state expressions', () => {
-  assert.equal(scenes.length,285);
+  assert.equal(scenes.length,302);
   assert.equal(scenes.length,defs.length);
   const expressions=new Set(['normal','happy','sad','serious','signature']);
   for (const scene of scenes) {
@@ -25,6 +25,7 @@ test('all C1 catalog frames resolve a cached WebP background and five-state expr
       const visual=line.visual;
       assert.ok(visual?.background||visual?.cg,scene.id);
       for(const key of [visual.background,visual.cg].filter(Boolean)){
+        if(key==='black'){assert.equal(visual.background,'black');continue;}
         const path='./assets/town/story-'+key+'.webp';
         assert.ok(existsSync(root+path),scene.id+' '+path);
         assert.ok(sw.includes("'"+path+"'"),scene.id+' cache '+path);

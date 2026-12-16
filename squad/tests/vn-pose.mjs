@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
-import {VN_POSE_ART} from '../assets/vn-pose-registry.js';
+import {VN_POSE_ART,VN_FULLBODY_ART,VN_BOSS_FORM_ART} from '../assets/vn-pose-registry.js';
 import {poseVisual,resolvePoseArt,VN_STILLS} from '../assets/vn-pose.js';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 const read=p=>readFileSync(resolve(root,p));
@@ -57,7 +57,8 @@ test('poses follow the speaker and preserve explicit art, motion and CG',()=>{
 });
 
 test('every normal and emotional art key resolves through the product resolver',()=>{
-  assert.equal(Object.keys(VN_STILLS).length,11);
+  assert.ok(Object.keys(VN_STILLS).length>11);
+  assert.ok(!Object.hasOwn(VN_STILLS,'cmd'));
   for(const [who,still] of Object.entries(VN_STILLS)){
     assert.equal(resolvePoseArt('clean:'+who),still);
     assert.equal(resolvePoseArt('fullbody.'+who+'.vn.normal'),still);
@@ -65,8 +66,43 @@ test('every normal and emotional art key resolves through the product resolver',
     for(const expression of ['happy','sad','serious','signature']){
       const key='fullbody.'+who+'.vn.pose.'+expression;
       const v=poseVisual({actors:[{who,art:key}]},{who});
-      assert.equal(resolvePoseArt(v.actors[0].art),VN_POSE_ART[who][expression]);
-      assert.equal(resolvePoseArt(v.actors[0].fallbackArt),still);
+      if(VN_POSE_ART[who]?.[expression]){
+        assert.equal(resolvePoseArt(v.actors[0].art),VN_POSE_ART[who][expression]);
+        assert.equal(resolvePoseArt(v.actors[0].fallbackArt),still);
+      }else assert.equal(resolvePoseArt(v.actors[0].art),still);
     }
   }
+});
+
+test('approved NPC and boss portraits resolve, ship, and keep form separate from emotion',()=>{
+ const npc=JSON.parse(read('squad/art-concepts/br-character/ap-npc-manifest.json'));
+ const bosses=JSON.parse(read('squad/art-concepts/br-character/ap-boss-vn-manifest.json'));
+ const bindings=new Map(delivery.bindings.map(x=>[x.assetKey,x]));
+ const shipped=read('squad/sw.js').toString('utf8');
+ for(const item of npc.assets){
+  if(item.characterId==='cmd')continue;
+  const key='fullbody.'+item.characterId+'.vn.base',path='./'+item.path.replace(/^squad\//,'');
+  const binding=bindings.get(key),asset=delivery.assets.find(x=>x.assetId===binding?.assetId),bytes=read(item.path);
+  assert.equal(binding?.status,'APPROVED_ASSET');assert.equal(asset?.file.path,item.path);
+  assert.equal(VN_FULLBODY_ART[item.characterId],path);assert.equal(sha(bytes),item.sha256);
+  assert.ok(shipped.includes("'"+path+"'"),item.characterId+' offline shell');
+ }
+ assert.ok(!Object.hasOwn(VN_FULLBODY_ART,'cmd'));
+ assert.ok(!shipped.includes("'./"+npc.assets.find(x=>x.characterId==='cmd').path.replace(/^squad\//,'')+"'"));
+ assert.equal(bosses.mapping.length,12);
+ for(const item of bosses.mapping){
+  const path='./'+item.path.replace(/^squad\//,''),record=bosses.assets.find(x=>x.artKey===item.artKey),binding=bindings.get(item.artKey);
+  const asset=delivery.assets.find(x=>x.assetId===binding?.assetId),bytes=read(item.path);
+  assert.ok(record,item.artKey);assert.equal(record.path,item.path);assert.equal(record.actorId,item.actorId);
+  assert.equal(binding?.status,'APPROVED_ASSET');assert.equal(asset?.file.path,item.path);
+  assert.equal(sha(bytes),record.sha256);assert.ok(shipped.includes("'"+path+"'"),item.artKey+' offline shell');
+  assert.equal(resolvePoseArt(item.artKey),VN_BOSS_FORM_ART[item.actorId][item.form]);
+ }
+ for(const [actor,forms] of Object.entries(VN_BOSS_FORM_ART)){
+  assert.equal(resolvePoseArt('fullbody.'+actor+'.vn.general'),forms.general);
+  assert.equal(resolvePoseArt('fullbody.'+actor+'.vn.king'),forms.king);
+  assert.equal(VN_STILLS[actor],forms.general);
+  const final=poseVisual({actors:[{who:actor,art:'fullbody.'+actor+'.vn.king'}]},{who:actor,expression:'happy'});
+  assert.equal(final.actors[0].art,'fullbody.'+actor+'.vn.king');
+ }
 });

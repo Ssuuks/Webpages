@@ -4,18 +4,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {C1_LEVELS,levelAt,worldSize} from '../assets/c1.js';
 import {VN_STILLS} from '../assets/vn-pose.js';
-import {cleanScenarioNarration,scenarioNarrationRows} from './build-narrative.mjs';
+import {productNarrativeDefinitions} from '../assets/catalog/narrative-product.js';
+import {cleanScenarioNarration,scenarioNarrationRows,preserveReviewedVisuals} from './build-narrative.mjs';
 const root=path.resolve('squad');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const write=(p,s)=>fs.writeFileSync(path.join(root,p),s);
+const previousManifest=JSON.parse(read('work/base-remaster/narrative-intake.json'));
 const artDelivery=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
 const fp=s=>{let h=14695981039346656037n;for(let i=0;i<s.length;i++)h=BigInt.asUintN(64,(h^BigInt(s.charCodeAt(i)))*1099511628211n);return h.toString(16).padStart(16,'0');};
 const voices={
  '촌장':'chief','모루':'fox','방울':'penguin','뭉치':'mungchi','보리':'bori','쪽지':'cat','이슬':'sprite','영차':'newt','나비':'nabi','짤랑':'puppy','딸깍':'click','으뜸':'eutteum','하루':'haru','밤 방송':'bcast','무전':'radio','의료 인력':'medic','주민':'resident','다른 주민':'resident','할머니':'p01Elder','우락이':'urak','빙수':'bingsu','와장창':'jangchang','뽀글이':'bogeul','화르륵':'hareuruk','곰곰이':'gomgom','꼬마 도깨비':'goblin','안전모':'helmet','지휘관':'cmd'
 };
-const actorIds=['mungchi','fox','bori','nabi','penguin','cat','sprite','newt','puppy','eutteum','click'];
+const actorIds=Object.keys(VN_STILLS).filter(id=>id!=='cmd');
 const fullbodyFallbacks=new Map();
-const koreanNames={mungchi:'뭉치',fox:'모루',bori:'보리',nabi:'나비',penguin:'방울',cat:'쪽지',sprite:'이슬',newt:'영차',puppy:'짤랑',eutteum:'으뜸',click:'딸깍',urak:'우락이',bingsu:'빙수',jangchang:'와장창',bogeul:'뽀글이',hareuruk:'화르륵',gomgom:'곰곰이',chief:'촌장',p01Elder:'할머니'};
+const koreanNames={mungchi:'뭉치',fox:'모루',bori:'보리',nabi:'나비',penguin:'방울',cat:'쪽지',sprite:'이슬',newt:'영차',puppy:'짤랑',eutteum:'으뜸',click:'딸깍',bcast:'밤 방송',bingsu:'빙수',bogeul:'뽀글이',chief:'촌장',hareuruk:'화르륵',jangchang:'와장창',medic:'의료 인력',p01Elder:'할머니',resident:'주민',urak:'우락이',gomgom:'곰곰이'};
 const ranges=[
  ['prologue','**prologue — L1 첫 출격 전 / MAIN.**','**EP1 — L1 승리 뒤.**',0,1,'first',0],
  ['p01_ep2','**EP2 — L5 휴게소 탈환.**','**EP3 — L10 보건소 구조.**',0,5,'card',0],
@@ -29,7 +31,8 @@ const marker=prefix=>{const hit=scenario.find(x=>x.startsWith(prefix));if(!hit)t
 const headingIndices=new Map();for(let i=0;i<scenario.length;i++)headingIndices.set(scenario[i],(headingIndices.get(scenario[i])||[]).concat(i));
 const idx=s=>{const a=headingIndices.get(s)||[];if(a.length!==1)throw Error('scenario marker count '+a.length+' '+s);return a[0];};
 function scenarioBlock(entry){const a=idx(entry.source.heading),b=idx(entry.source.until);return {text:scenario.slice(a,b).join('\n').trimEnd(),line:a+1,body:scenario.slice(a,b)};}
-const isEditorial=line=>/^(?:\[.*\]|#{1,6} |\||```|\s*$)/.test(line)||/^\*\*/.test(line)||!cleanScenarioNarration(line);
+const explicitSpeakerLine=line=>{const m=/^[-*] ([^:：（(]+?)(?:\([^)]+\))?[：:]\s*(.+)$/.exec(line);return !!m&&Object.hasOwn(voices,m[1])&&!!m[2].trim();};
+const isEditorial=line=>/^(?:\[.*\]|#{1,6} |\||```|\s*$)/.test(line)||/^\*\*/.test(line)||(!explicitSpeakerLine(line)&&!cleanScenarioNarration(line));
 function parseScenario(entry,forceIncludeHeadings=[]){
  const b=scenarioBlock(entry),exclude=[...(entry.source.excludeLines??[])],sourceExcluded=new Set(entry.source.excludeLines??[]),inlineHeadings=new Set(entry.source.inlineHeadings??[]),forced=new Set(forceIncludeHeadings);let optional=false;
  for(const line of b.body.slice(1)){
@@ -56,7 +59,7 @@ function parseScenario(entry,forceIncludeHeadings=[]){
    if(excluded.has(line)||!line.trim())continue;
    if(/^[-*] /.test(line)){
      const m=/^[-*] ([^:：（(]+?)(?:\(([^)]+)\))?[：:：]\s*(.+)$/.exec(line);
-     if(m){if(m[2])rows.push({who:'narr',text:m[2]});rows.push({who:voices[m[1]],text:m[3]});}
+     if(m){const aside=cleanScenarioNarration(m[2]??'');if(aside&&/[\p{L}\p{N}]/u.test(aside))rows.push({who:'narr',text:aside});rows.push({who:voices[m[1]],text:m[3]});}
    }else if(!/^#|^\||^\s*```/.test(line)&&!/^\*\*/.test(line)){rows.push(...scenarioNarrationRows(line,voices));}
  }
  return {block:{...b,text:b.body.filter(line=>!excluded.has(line)).join('\n').trimEnd(),rawText:b.text},exclude:[...excluded],inlineHeadings:[...inlineHeadings],rows};
@@ -75,22 +78,24 @@ function toCondition(fields,kind){
 }
 const assetByWorld={1:'p01-dawn',2:'p02-dawn',3:'p03-street',4:'p04-forest',5:'p05-valley',6:'p06-entrance'};
 const backgroundRegion=new Map(artDelivery.assets.filter(a=>a.category==='background'&&a.semantic?.regionId).map(a=>[a.semantic.subjectId,a.semantic.regionId]));
-function background(world,text,kind='story',anchor=''){
+function background(world,text,kind='story',anchor='',local=1){
  const finish=bg=>{const region=backgroundRegion.get(bg);if(region&&region!==`C1-P${String(world).padStart(2,'0')}`)throw Error(`Background region mismatch ${anchor}: ${bg} ${region} expected C1-P${String(world).padStart(2,'0')}`);return bg;};
  if(kind==='camp')return finish('town-campfire');
  const t=text||'';
+ if(anchor==='prologue')return finish(/검은 화면|서른아홉|마흔/.test(t)?'black':'camp');
  const expected=`C1-P${String(world).padStart(2,'0')}`;
  const map=[
+  [/지도|무너진 도시|도시 진입/, 'p03-street'],
   [/의무병|보건소|의료/, 'p01-infirmary'],[/휴게소|국밥|솥/, 'p01-rest-stop'],[/정류장|셔틀|표지판/, 'p01-shuttle'],
   [/통신실|무전탑|무전기|기록/, 'p02-comms'],[/경계탑|초소|경계등/, 'p02-watchtower'],
-  [/경위서|문서|기록/, 'p03-archive'],[/사무실|본사/, 'p03-office'],[/집|지붕|건축/, 'p03-home'],[/거리|골목|도로/, 'p03-street'],
+  [/경위서|문서|기록/, 'p03-archive'],[/사무실|본사/, 'p03-office'],[/(?:^|[\s(])(?:집|주택|지붕|건축)/, 'p03-home'],[/거리|골목|도로/, 'p03-street'],
   [/추모비|이름/, 'p04-memorial'],[/터널|깊은 숲|버섯/, 'p04-deep'],[/숲|나무|약초/, 'p04-forest'],
   [/발전소|전력/, 'p05-plant'],[/작업장|공구/, 'p05-workshop'],[/제어실/, 'p05-control'],[/용암|협곡|갱도/, 'p05-valley'],
   [/매표소|입구|간판/, 'p06-entrance'],[/공연|객석|광장|탈|대관람차/, 'p06-plaza'],[/불빛|조명|켜졌/, 'p06-reopened']
  ];
  for(const [re,bg] of map)if(re.test(t)&&backgroundRegion.get(bg)===expected)return finish(bg);
  if(/마을|주민|식탁|귀환|마을 밖|광장/.test(t)){
-   const restored=world>=6||world===5&&/(?:dawn1_5|c1p06|ending1|confession|empty_costume)/.test(anchor);
+   const restored=world>=6||world===5&&local>=20&&/(?:dawn1_5|c1p06|ending1|confession|empty_costume)/.test(anchor);
    return finish(restored?'town-lit':world>=5?'town-night':'town-plaza');
  }
  if(kind==='daily'||kind==='bond')return finish(world>=6||world===5&&/(?:dawn1_5|c1p06|ending1|confession)/.test(anchor)?'town-lit':world>=5?'town-night':'town-hq');
@@ -105,25 +110,28 @@ function expression(text,who){
  return 'normal';
 }
 const speakerIds=Object.fromEntries(Object.entries(voices).map(([name,id])=>[name,id]));
-function visuals(rows,world,kind,anchor,cast=[],location=''){
+const bossActorIds=new Set(['urak','bingsu','jangchang','bogeul','hareuruk','gomgom']);
+const regionalBossIds=['urak','bingsu','jangchang','bogeul','hareuruk','gomgom'];
+const heroActorIds=new Set(['mungchi','fox','bori','nabi','penguin','cat','sprite','newt','puppy','eutteum','click']);
+function actorArt(id,world,local){
+ if(bossActorIds.has(id)){const finalLevel=[15,20,20,20,20,20][world-1];return 'fullbody.'+id+'.vn.'+(local>=finalLevel?'king':'general');}
+ return heroActorIds.has(id)?'clean:'+id:'fullbody.'+id+'.vn.base';
+}
+function actionSubject(row){
+ if(row?.who!=='narr')return null;
+ const text=row.text||'',actions=[...text.matchAll(/가리키|손짓|들어 올리|들고|잡아|걷|걸어|걸음|달려|다가|멈추|돌아보|앉|서 있|나타나|나타난|등장|밀어|건네|놓는다|바라보|가져오|떠나|향한다|인사|숙이|객석|관객|반복|되풀이|손을 흔들|손을 내밀|기다리|대치|조우|마주|막|근무|지키|쌓|드러내|드러낸|드러나|보탠|재촉/g)].map(x=>x.index);
+ if(!actions.length)return null;
+ const candidates=actorIds.map(id=>({id,index:koreanNames[id]?text.indexOf(koreanNames[id]):-1})).filter(x=>x.index>=0);
+ return candidates.sort((a,b)=>Math.min(...actions.map(i=>Math.abs(a.index-i)))-Math.min(...actions.map(i=>Math.abs(b.index-i)))||b.index-a.index)[0]?.id??null;
+}
+function visuals(rows,world,kind,anchor,cast=[],location='',local=1){
  const present=[],emotion={};
- const castIds=cast.map(x=>speakerIds[x]||x).filter(id=>actorIds.includes(id)&&VN_STILLS[id]);
- const slots=ids=>ids.length===1?['center']:['left','right'];
  return rows.map(row=>{
-   const actor=row.who,mentioned=actorIds.filter(id=>VN_STILLS[id]&&(row.text||'').includes(koreanNames[id]));
-   const active=actorIds.includes(actor)&&VN_STILLS[actor]?actor:null;
-   for(const id of mentioned)if(!present.includes(id))present.push(id);
-   if(active&&!present.includes(active))present.push(active);
-   if(active)emotion[active]=expression(row.text,active);
+   const actor=row.who,active=actorIds.includes(actor)?actor:actionSubject(row);
+   if(active){const at=present.indexOf(active);if(at>=0)present.splice(at,1);present.push(active);emotion[active]=expression(row.text,active);}
    const names=present.slice(-2);
-   const actors=names.map((id,i)=>({who:id,slot:slots(names)[i],art:'clean:'+id,expression:emotion[id]||'normal'}));
-   if(!actors.length&&actor!=='narr'&&actor!=='cmd'&&actor!=='sys'&&actor!=='sfx'){
-     const castFallback=castIds.find(id=>id!==actor)||rows.map(x=>x.who).find(id=>actorIds.includes(id)&&id!==actor);
-     const fallback=castFallback||(world===1?'mungchi':world===2?'bori':world===3?'penguin':world===4?'sprite':world===5?'newt':'mungchi');
-     if(!VN_STILLS[actor])fullbodyFallbacks.set(actor,fallback);
-     actors.push({who:fallback,slot:'center',art:'clean:'+fallback,expression:'serious'});
-   }
-   const bg=background(world,[location,row.text].filter(Boolean).join(' '),kind,anchor);
+   const actors=names.map((id,i)=>({who:id,slot:names.length===1?'center':i?'right':'left',art:actorArt(id,world,local),expression:emotion[id]||'normal'}));
+   const bg=background(world,[location,row.text].filter(Boolean).join(' '),kind,anchor,local);
    const exits=actorIds.filter(id=>row.text?.includes(koreanNames[id])&&/(?:떠난다|돌아간다|나간다|사라진다|이동한다|출격한다|밖으로 향|자리를 뜬다)/.test(row.text));
    for(const id of exits){const at=present.indexOf(id);if(at>=0)present.splice(at,1);delete emotion[id];}
    return {background:bg,actors};
@@ -159,9 +167,9 @@ for(const raw of scenarioSpecs){
  const {block,exclude,inlineHeadings,rows}=parseScenario(raw);if(!rows.length)continue;
  const level=levelAt(raw.world-1,raw.local);
  const runtime=runtimeFor({title:raw.title},raw.world,raw.local,raw.trigger,raw.priority);
- const visualsList=visuals(rows,raw.world,'story',raw.id);
+ const visualsList=visuals(rows,raw.world,'story',raw.id,[], '',raw.local);
  const source={...raw.source,regionId:`C1-P${String(raw.world).padStart(2,'0')}`,fingerprint:fp(block.rawText),...(exclude.length?{excludeLines:exclude}:{}),...(inlineHeadings.length?{inlineHeadings}:{})};
- entries.push({id:raw.id,publish:true,source,runtime,visuals:visualsList});
+ entries.push({id:raw.id,publish:true,source,runtime,visuals:visualsList,visualRows:rows,visualContext:{world:raw.world,local:raw.local,anchor:raw.id}});
 }
 // Six C1 world episode blocks, each exact EP heading to the next episode.
 for(const x of ranges.slice(6)){} // scenarioSpecs already filled from world headers below
@@ -171,7 +179,7 @@ function addScenarioEntry({id,world,local,trigger,priority=0,title=id,baseSource
  source.regionId=`C1-P${String(world).padStart(2,'0')}`;source.fingerprint=fp(parsed.block.rawText);source.excludeLines=parsed.exclude;
  if(parsed.inlineHeadings.length)source.inlineHeadings=parsed.inlineHeadings;
  const runtime=runtimeFor({title},world,local,trigger,priority);if(condition)runtime.condition=condition;
- entries.push({id,publish:true,source,runtime,visuals:visuals(parsed.rows,world,'story',id)});
+ entries.push({id,publish:true,source,runtime,visuals:visuals(parsed.rows,world,'story',id,[], '',local),visualRows:parsed.rows,visualContext:{world,local,anchor:id}});
 }
 const metric=(kind,op,value)=>({kind:'compare',metric:{kind},op,value});
 const sceneSeen=id=>({kind:'fact',fact:{kind:'scene-seen',id}});
@@ -240,8 +248,36 @@ for(let world=2;world<=6;world++){
    addScenarioEntry({id:eid,world,local,trigger,priority,title,baseSource,excludeLines:baseExcludes});
  }
 }
-// The VN-I02 user approval covers all C1 join, bond, daily and camp manuscripts
-// for playable C1 cast. C2 gates and explicit reference-only duplicate scenes stay out.
+// Approved short aftermath links for the 17 non-final named-boss battles.
+// These fire after their exact local win and precede any same-level main beat.
+const bossLinks=[
+ ['boss_p01_l05',1,5,'AP-BOSS-P01-L05','AP-BOSS-P01-L10','휴게소'],
+ ['boss_p01_l10',1,10,'AP-BOSS-P01-L10','AP-BOSS-P02-L05','보건소'],
+ ['boss_p02_l05',2,5,'AP-BOSS-P02-L05','AP-BOSS-P02-L10','경계탑'],
+ ['boss_p02_l10',2,10,'AP-BOSS-P02-L10','AP-BOSS-P02-L15','경계탑'],
+ ['boss_p02_l15',2,15,'AP-BOSS-P02-L15','AP-BOSS-P03-L05','통신실'],
+ ['boss_p03_l05',3,5,'AP-BOSS-P03-L05','AP-BOSS-P03-L10','도시 거리'],
+ ['boss_p03_l10',3,10,'AP-BOSS-P03-L10','AP-BOSS-P03-L15','도시 집'],
+ ['boss_p03_l15',3,15,'AP-BOSS-P03-L15','AP-BOSS-P04-L05','도시 거리'],
+ ['boss_p04_l05',4,5,'AP-BOSS-P04-L05','AP-BOSS-P04-L10','숲길'],
+ ['boss_p04_l10',4,10,'AP-BOSS-P04-L10','AP-BOSS-P04-L16','숲길'],
+ ['boss_p04_l16',4,16,'AP-BOSS-P04-L16','AP-BOSS-P05-L05','추모비'],
+ ['boss_p05_l05',5,5,'AP-BOSS-P05-L05','AP-BOSS-P05-L10','작업장'],
+ ['boss_p05_l10',5,10,'AP-BOSS-P05-L10','AP-BOSS-P05-L16','발전소'],
+ ['boss_p05_l16',5,16,'AP-BOSS-P05-L16','AP-BOSS-P06-L05','발전소'],
+ ['boss_p06_l05',6,5,'AP-BOSS-P06-L05','AP-BOSS-P06-L11','매표소 입구'],
+ ['boss_p06_l11',6,11,'AP-BOSS-P06-L11','AP-BOSS-P06-L15','공연 객석'],
+ ['boss_p06_l15',6,15,'AP-BOSS-P06-L15','## 후반 메인 시나리오 — 확정 구조와 기존 핵심 대사','공연 객석'],
+];
+for(const [id,world,local,start,end,location] of bossLinks){
+ const heading=marker('##### '+start),until=marker(end.startsWith('##')?end:'##### '+end),baseSource={kind:'scenario',path:'lore/SCENARIO.md',heading,until};
+ const parsed=parseScenario({id,source:baseSource});if(!parsed.rows.length)throw Error('Empty approved boss aftermath '+id);
+ const source={...baseSource,regionId:`C1-P${String(world).padStart(2,'0')}`,fingerprint:fp(parsed.block.rawText)};
+ const runtime=runtimeFor({title:`${source.regionId} 네임드 조우 뒤`},world,local,'after',0);
+ entries.push({id,publish:true,source,runtime,visuals:visuals(parsed.rows,world,'story',id,[],location,local),visualRows:parsed.rows,visualContext:{world,local,anchor:id,location}});
+}
+// VN-I02 approved all C1 join, bond, daily and camp manuscripts for playable C1 cast.
+// VN-I03 owns their hand-authored presentation; C2/reference-only scenes stay out.
 const owners=['mungchi','fox','bori','nabi','penguin','cat','sprite','newt','puppy','eutteum'];
 const playable=new Set(['mungchi','fox','bori','nabi','penguin','cat','sprite','newt','puppy']);
 const skipped=[];
@@ -314,33 +350,74 @@ for(const owner of owners){
    const runtime=runtimeFor(runtimeEntry,worldForScene,localForScene,trigger,entries.length,owner,catType,extraCondition);
    const block={text:sourceText,line:i+1};
    const stamp=fp(block.text);
-   const castVisuals=visuals(meta.lines,worldForScene,catType,anchor,meta.cast,meta.location||'');
+   const castVisuals=visuals(meta.lines,worldForScene,catType,anchor,meta.cast,meta.location||'',localForScene);
    const manifestSource={kind:'cast',path:p,regionId:`C1-P${String(worldForScene).padStart(2,'0')}`,fingerprint:stamp,approval:'VN-I02-user-approved-C1'};
-   entries.push({id,publish:true,source:manifestSource,runtime,visuals:castVisuals});
+   entries.push({id,publish:true,source:manifestSource,runtime,visuals:castVisuals,visualRows:meta.lines,visualContext:{world:worldForScene,local:localForScene,anchor}});
  }
 }
+const bossLinkIds=new Set(bossLinks.map(([id])=>id)),bossAfter=entries.filter(e=>bossLinkIds.has(e.id)),otherEntries=entries.filter(e=>!bossLinkIds.has(e.id));
+entries.splice(0,entries.length,...bossAfter,...otherEntries);
 const unique=new Set();for(const e of entries){if(unique.has(e.id))throw Error('duplicate scene id '+e.id);unique.add(e.id);}
+preserveReviewedVisuals(entries,previousManifest.entries,productNarrativeDefinitions());
+for(const entry of entries){
+ const {world,local,anchor,location=''}=entry.visualContext;
+ entry.visuals=entry.visuals.map((visual,index)=>{
+   const row=entry.visualRows[index],wanted=actorIds.includes(row?.who)?row.who:actionSubject(row);
+   const fresh=visuals([row],world,entry.source.kind==='cast'&&entry.id.includes('_camp_')?'camp': 'story',anchor,[],location,local)[0];
+   let actors=(visual.actors??[]).filter(a=>a.who!=='cmd'&&actorIds.includes(a.who)).map(a=>({...a,art:actorArt(a.who,world,local)}));
+   if(wanted){
+     let current=actors.find(a=>a.who===wanted);
+     if(!current)current={who:wanted,art:actorArt(wanted,world,local),expression:heroActorIds.has(wanted)?expression(row.text,wanted):'normal'};
+     else current={...current,expression:heroActorIds.has(wanted)?expression(row.text,wanted):(current.expression||'normal')};
+     actors=[...actors.filter(a=>a.who!==wanted).slice(-1),current];
+   }
+   if(index===0&&bossLinkIds.has(entry.id)){
+     const boss=regionalBossIds[world-1];
+     if(boss&&row.text?.includes(koreanNames[boss])&&!actors.some(a=>a.who===boss))
+       actors=[...actors.slice(-1),{who:boss,art:actorArt(boss,world,local),expression:'normal'}];
+   }
+   actors=actors.slice(-2).map((a,i,array)=>({...a,slot:array.length===1?'center':i===array.length-1?'right':'left'}));
+   let background=visual.background;
+   const worldId=entry.source.regionId;
+   if(bossLinkIds.has(entry.id))background=fresh.background;
+   if(anchor==='prologue')background=fresh.background;
+   if(entry.id==='br_p03_city_entry')background='p03-street';
+   if(anchor==='dawn1_5'){
+     if(/마을로 귀환|귀환한다|어둑했던 마을|불빛이 하나씩/.test(row?.text||''))background='town-lit';
+     else if(/설비|발전소|강제 가동|불길/.test(row?.text||''))background='p05-plant';
+     else if(/무전탑|가게 문|밥 먹/.test(row?.text||''))background='town-lit';
+   }
+   if(worldId==='C1-P05'&&background==='town-lit'&&!/(?:dawn1_5|c1p06|ending1|confession|empty_costume)/.test(anchor))background=fresh.background;
+   return {...visual,background,actors};
+ });
+ entry.visualDirection='VN-I03';
+ delete entry.visualRows;delete entry.visualContext;
+}
 const output={version:1,voices,entries};write('work/base-remaster/narrative-intake.json',JSON.stringify(output,null,2)+'\n');
 const scenarioCount=entries.filter(e=>e.source.kind==='scenario').length,castEntries=entries.filter(e=>e.source.kind==='cast');
+const frameCount=entries.reduce((n,e)=>n+e.visuals.length,0);
 const castCounts={lifecycle:0,bond:0,daily:0,camp:0};
 for(const e of castEntries){const m=e.id.match(/_(bond|camp|daily)_\d+/);if(m)castCounts[m[1]]++;else castCounts.lifecycle++;}
 const regions=[1,2,3,4,5,6].map(n=>{const id=`C1-P${String(n).padStart(2,'0')}`;return `${id}: ${entries.filter(e=>e.source.regionId===id).length}`;}).join(', ');
-write('work/base-remaster/VN-I02-OMISSIONS.md',`# VN-I02 content handoff
+write('work/base-remaster/VN-I02-OMISSIONS.md',`# VN-I03 C1 narrative handoff
 
 ## Delivered
 
 - Compiled ${entries.length} playable scene definitions (${scenarioCount} C1 main scenario scenes and ${castEntries.length} cast scenes: ${castCounts.lifecycle} lifecycle/join, ${castCounts.bond} bond, ${castCounts.daily} daily, ${castCounts.camp} camp).
 - Scenario sources are exact blocks from SCENARIO.md; cast scene prose is read from owner Markdown. C1 cast selection records the user's VN-I02 approval in the intake while leaving owner Markdown unchanged. Dialogue remains verbatim; authoring directions are filtered from narration, and inline named speech is assigned to its source speaker.
+- VN-I03 visual direction covers all ${entries.length} scenes and ${frameCount} dialogue frames. Refreshes retain authored visuals by unique speaker-and-text matches; ambiguous or changed frames are regenerated without shifting adjacent reviewed direction.
 - Runtime trigger conditions are derived from the source anchors and existing game facts. Each output frame has a Manifest region, background, actor slots and one of the five supported expressions.
 - Scene totals by Manifest region: ${regions}. TestLab and the product scene engine read the same generated catalog.
 - The shipped backgrounds match Manifest regionId P01–P06; town states use town-plaza, town-night, town-lit and town-campfire.
+- All nine playable C1 cast members have adopted full-body expression art. Ten NPC/support portraits and all 12 #458 general/king boss forms are linked from approved manifests. Boss form stays separate from expression. Commander art remains in its art manifest only; \`cmd\` is excluded from every VN actor slot.
+- Seventeen post-battle scenes now bridge the scheduled non-final named-boss encounters; each uses the general form. The six approved regional endings use king form and retain their authored outcomes.
 
-## Excluded source blocks
+## Remaining manuscript and art gaps
 
 - Reference-only lifecycle blocks and C2-gated scripts remain unpublished. Pair manuscripts are separate from the requested join/bond/daily/camp scope.
 - Three Penguin camp records contain prompts without authored answer/reply text; they use neutral numbered choices without invented dialogue.
 - Eutteum daily manuscripts require a plaza visitor/settlement route that is not present in C1 product state. They remain listed below instead of adding a new feature.
-- Full-body fallback voices: ${fullbodyFallbacks.size?[...fullbodyFallbacks].map(([voice,id])=>`${voice} → ${id}`).join(', '):'none'}; the mapped replacement emotion assets are present.
+- Support portraits use their approved base image because no support expression variants are part of these deliveries. The three camp prompts without authored replies, reference-only lifecycle blocks, C2-gated scripts and Eutteum routes without a current C1 visitor state remain unmodified.
 
 ${skipped.map(x=>'- '+x).join('\n')}
 `);
