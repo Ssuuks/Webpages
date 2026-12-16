@@ -184,8 +184,9 @@ export function createMatesView(ctx) {
     const pairBox = document.getElementById('heroPair');
     pairBox.replaceChildren();
     const pair = pairLine(d, deckIds(d));
-    pairBox.hidden = !pair;
-    if (pair) {
+    const pairOpen = !!pair && (ctx.pairAvailable?.(pair) ?? true);
+    pairBox.hidden = !pairOpen;
+    if (pairOpen) {
       const read = el('button', 'btn', `${pair.ids.map(id => MATES[id].name).join(' · ')} 대화 보기`);
       read.type = 'button';
       read.addEventListener('click', () => ctx.showPair());

@@ -5,12 +5,28 @@ import {buildProduct,sourceBlock,parseSource,fingerprint,makeDefinitions} from '
 import {productNarrativeDefinitions} from '../../assets/catalog/narrative-product.js';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const manifest=JSON.parse(read('work/base-remaster/narrative-intake.json'));
-test('runtime definitions exactly match approved MD + staged visuals',()=>{
+test('runtime definitions match approved sources + staged visuals',()=>{
  assert.equal(buildProduct(),read('assets/catalog/narrative-product.js'));
  const defs=productNarrativeDefinitions();
  assert.equal(defs.length,manifest.entries.length);
- for(const d of defs)assert.ok(d.data.frames.every(f=>f.visual.background||f.visual.cg));
- assert.ok(defs[0].data.frames.some(f=>f.text==='저도 식당을 좀 넓히고 싶어요. 서서 국밥 드시는 분들이 생겼거든요.'));
+ assert.equal(defs.length,285);
+ assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>e.source.approval==='VN-I02-user-approved-C1'));
+ for(const d of defs){
+  assert.equal(d.namespace,'narrative-scene');
+  assert.ok(d.data.frames.every(f=>f.visual.background||f.visual.cg));
+ }
+ for(const id of ['narrative-scene:prologue','narrative-scene:c1p02_ep0','narrative-scene:br_p03_city_entry','narrative-scene:br_p04_forest_entry','narrative-scene:br_p05_volcano_entry','narrative-scene:c1p06_ep1'])
+  assert.ok(defs.some(d=>d.id===id),id);
+ for(const id of ['br_cat_discover','br_sprite_discover','br_puppy_discover'])
+  assert.ok(defs.some(d=>d.id==='narrative-scene:'+id),id);
+ for(const id of ['br_mungchi_discover','br_newt_discover','br_nabi_bond_04','br_nabi_bond_05','br_nabi_camp_03','br_eutteum_discover'])
+  assert.ok(!defs.some(d=>d.id==='narrative-scene:'+id),id);
+ const first=manifest.entries[0],rows=parseSource(sourceBlock(read(first.source.path),first),first,manifest.voices);
+ assert.deepEqual(defs[0].data.frames.map(({who,text})=>({who,text})),rows);
+ assert.deepEqual(defs[0].data.condition,{kind:'all',children:[
+  {kind:'compare',metric:{kind:'max-cleared-level'},op:'eq',value:0},
+  {kind:'compare',metric:{kind:'trigger-cycle'},op:'eq',value:1},
+ ]});
 });
 test('source edits and duplicate or misaligned stage IDs fail closed',()=>{
  const readChanged=p=>read(p).replace('저도 식당을 좀 넓히고 싶어요.','수정된 대사.');

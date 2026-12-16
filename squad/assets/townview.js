@@ -196,6 +196,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     if (!visit) return;
     const say = (reply) => {
       if (!visit.tapped && !reply?.ok) return;
+      if (reply?.skipSpeak) return;
       const line = reply.line || '오늘 이야기를 나눴어요.';
       const reward = !visit.tapped && reply.gain > 0 ? `\n인연 +${reply.gain}` : '';
       const text = `${MATES[id].name}\n${line}${reward}`;
@@ -303,7 +304,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     root.querySelector('#btnTownMenu').classList.toggle('novel', hasDecor);
     root.querySelector('#btnTownMenu').setAttribute('aria-label', hasDecor ? '메뉴 · 놓을 꾸미기가 있어요' : '메뉴');
     root.querySelector('#btnFacilities').classList.toggle('novel', anyDot(dots));
-    guard.hidden = first;
+    guard.hidden = !flags.guardOpen;
     guard.disabled = !flags.guardOpen;
     guard.title = flags.guardOpen ? '수비대 막사' : '첫 밤 행렬에 열려요';
     const lockedById = {
