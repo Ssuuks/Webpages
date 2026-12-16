@@ -53,13 +53,25 @@ def log_image(name, png_bytes, width=360, quality=62):
     logged.add(name)
 
 
-def shot(page, name, log=False, locator=None, width=360):
+def shot(page, name, log=False, locator=None, width=360, near=None):
     path = OUT / f"{name}.png"
     target = locator if locator is not None else page
     png = target.screenshot(path=str(path))
     if log:
         log_image(name, png, width=width)
+        if near and Image:
+            log_image(name + "-near", crop_png(png, near), width=640, quality=72)
     return png
+
+
+def crop_png(png, box):
+    """box = (x0, y0, x1, y1) 비율. 잘라 PNG 바이트로."""
+    im = Image.open(io.BytesIO(png))
+    w, h = im.size
+    c = im.crop((round(box[0] * w), round(box[1] * h), round(box[2] * w), round(box[3] * h)))
+    buf = io.BytesIO()
+    c.save(buf, "PNG")
+    return buf.getvalue()
 
 
 def montage(name, pngs, cols=4, width=1200):
@@ -121,9 +133,17 @@ def advance_overlays(page, st):
     """VN·합류·알림·안내를 넘긴다. 넘긴 것이 있으면 이름을 돌려준다."""
     scr = st["screens"]
     if "scrStory" in scr:
-        if not click(page, "#storySkip"):
-            click(page, "#storyNext")
-        return "story"
+        for sel in ("[data-vn=skip]", ".vn-options button", "[data-vn=next]", "#storySkip", "#storyNext", "[data-vn=exit]"):
+            loc = page.locator(sel)
+            for i in range(loc.count()):
+                el = loc.nth(i)
+                try:
+                    if el.is_visible() and el.is_enabled():
+                        el.click(timeout=1500, force=True)
+                        return "story:" + sel
+                except Exception:
+                    pass
+        return None
     if "scrJoin" in scr:
         for sel in ("#joinMotionContinue", "#joinSkip", "#joinConfirm"):
             if page.evaluate(VISIBLE, sel[1:]) and click(page, sel):
@@ -187,7 +207,7 @@ def flow(browser):
                 levels.setdefault(L, {"L": L, "startN": st["n"], "bosses": set(), "minN": st["n"], "maxN": st["n"]})
                 if "start" in want_shots.get(L, ()):
                     page.wait_for_timeout(1200)
-                    shot(page, f"flow-L{L:02d}-start", log=True)
+                    shot(page, f"flow-L{L:02d}-start", log=True, width=390, near=(0.04, 0.40, 0.96, 0.98))
             rec = levels.get(cur)
             if rec:
                 if st["n"] is not None:
@@ -196,10 +216,10 @@ def flow(browser):
                     rec["bosses"].add((st["boss"]["def"], st["boss"]["name"]))
                     if "boss" in want_shots.get(cur, ()) and not shots.get((cur, "boss")) and st["phase"] == "arena":
                         page.wait_for_timeout(2500)
-                        shot(page, f"flow-L{cur:02d}-boss", log=True)
+                        shot(page, f"flow-L{cur:02d}-boss", log=True, width=390, near=(0.04, 0.10, 0.96, 0.70))
                         shots[(cur, "boss")] = 1
                 if "gate" in want_shots.get(cur, ()) and not shots.get((cur, "gate")) and (st["t"] or 0) > 6:
-                    shot(page, f"flow-L{cur:02d}-gate", log=True)
+                    shot(page, f"flow-L{cur:02d}-gate", log=True, width=390, near=(0.04, 0.40, 0.96, 0.98))
                     shots[(cur, "gate")] = 1
             ov = advance_overlays(page, st)
             page.wait_for_timeout(250 if not ov else 300)
@@ -284,7 +304,9 @@ def views(browser):
         page.wait_for_timeout(wait)
         name = f"view-{w}x{h}-{sc}-L{L}-n{n}"
         log = (w == 390) or (w == 320 and n in (50, 205)) or (sc == "boss" and w == 360)
-        shot(page, name, log=log, locator=page.locator("#cv"), width=300)
+        png = shot(page, name, log=log, locator=page.locator("#cv"), width=390)
+        if Image and (w == 390 or (w == 320 and n in (11, 205))):
+            log_image(name + "-near", crop_png(png, (0.08, 0.50, 0.92, 0.95)), width=640, quality=72)
         info = page.evaluate("() => { const m = document.getElementById('meter').textContent; return m; }")
         report("view", {"name": name, "meter": info})
         ctx.close()
@@ -295,13 +317,10 @@ def motion(browser):
         ctx, page = lab(browser, 390, 844, f"level={L}&scenario={sc}&troops={n}&auto=1&speed=1&hdArt=1&lowq=0&hero=mungchi", "motion")
         page.wait_for_timeout(wait)
         cv = page.locator("#cv")
-        box = cv.bounding_box()
-        # 병력 주변(화면 아래쪽 가운데)만 잘라 8장
-        clip = {"x": box["x"] + box["width"] * 0.18, "y": box["y"] + box["height"] * 0.55, "width": box["width"] * 0.64, "height": box["height"] * 0.38}
         frames = []
         for i in range(8):
-            frames.append(page.screenshot(clip=clip))
-            page.wait_for_timeout(70)
+            frames.append(crop_png(cv.screenshot(), (0.22, 0.62, 0.78, 0.92)))
+            page.wait_for_timeout(40)
         montage(f"motion-{tag}", frames, cols=4, width=1100)
         ctx.close()
 
