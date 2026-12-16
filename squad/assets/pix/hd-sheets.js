@@ -2,6 +2,114 @@
    시트 이름 → 전투 HD 원본: 제품 파일(src)·크기·배율 s·프레임 [x, y, w, h, 접지 ax, ay](HD px, 시트 프레임 순서)·region(있으면 그 지역에 갈 때 불러온다).
    여기에 없는 시트는 예전 도트 그대로 그린다(pix/atlas.js, pix/hd.js). */
 export const HD_SHEETS = {
+  "bboss:city": {
+    key: "battle.boss.city.general", src: "./assets/battle-art/hd/battle.boss.city.general.png",
+    sha256: "ace3113e3616ff96fabd989ea6f9efed3cb816c70f3ca2784dadb0b2887f75b2", w: 1210, h: 106, s: 1, region: "city",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.city.general", asset: "ap-bt.battle.boss.city.general.ace3113e3616",
+  },
+  "bboss:city-king": {
+    key: "battle.boss.city.king", src: "./assets/battle-art/hd/battle.boss.city.king.png",
+    sha256: "2038ecfa6bf84213120859e2acb0df83e967733d02138bee68e6d66275ecd642", w: 1210, h: 106, s: 1, region: "city",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.city.king", asset: "ap-bt.battle.boss.city.king.2038ecfa6bf8",
+  },
+  "bboss:desert": {
+    key: "battle.boss.desert.general", src: "./assets/battle-art/hd/battle.boss.desert.general.png",
+    sha256: "5b087194fd41b3d64a200e194774181f5515fff837eb402b810fb673d194b999", w: 1210, h: 106, s: 1, region: "desert",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.desert.general", asset: "ap-bt.battle.boss.desert.general.5b087194fd41",
+  },
+  "bboss:desert-king": {
+    key: "battle.boss.desert.king", src: "./assets/battle-art/hd/battle.boss.desert.king.png",
+    sha256: "6260f38087450f01110b5e55584bba042676bc39824b179c4b6927b365542c2a", w: 1210, h: 106, s: 1, region: "desert",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.desert.king", asset: "ap-bt.battle.boss.desert.king.6260f3808745",
+  },
+  "bboss:forest": {
+    key: "battle.boss.forest.general", src: "./assets/battle-art/hd/battle.boss.forest.general.png",
+    sha256: "0549f76c02916a3198e212d2ba0bd0b5067575a11caa63c54d5d50de60c8ad56", w: 1210, h: 106, s: 1, region: "forest",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.forest.general", asset: "ap-bt.battle.boss.forest.general.0549f76c0291",
+  },
+  "bboss:forest-king": {
+    key: "battle.boss.forest.king", src: "./assets/battle-art/hd/battle.boss.forest.king.png",
+    sha256: "0bea4a8320e0a9588569cab3ffef880212397b79d8b0690e90919ec57688113b", w: 1210, h: 106, s: 1, region: "forest",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.forest.king", asset: "ap-bt.battle.boss.forest.king.0bea4a8320e0",
+  },
+  "bboss:lava": {
+    key: "battle.boss.lava.general", src: "./assets/battle-art/hd/battle.boss.lava.general.png",
+    sha256: "6f0b74fdfc9b2402e655450da471b45d5ec0113de4c40f4af44a1a26721dee57", w: 1210, h: 106, s: 1, region: "lava",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.lava.general", asset: "ap-bt.battle.boss.lava.general.6f0b74fdfc9b",
+  },
+  "bboss:lava-king": {
+    key: "battle.boss.lava.king", src: "./assets/battle-art/hd/battle.boss.lava.king.png",
+    sha256: "845196927a99dc0f36e734f46570fbf822606acbf021f4d6ffa418a9d8a7b215", w: 1210, h: 106, s: 1, region: "lava",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.lava.king", asset: "ap-bt.battle.boss.lava.king.845196927a99",
+  },
+  "bboss:mid-coal": {
+    key: "battle.boss.mid-coal", src: "./assets/battle-art/hd/battle.boss.mid-coal.png",
+    sha256: "9e566252e02e068af199018097f20a8fc65a5c7c573f21b67492f59750388a88", w: 1210, h: 106, s: 1, region: "lava",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.mid-coal", asset: "ap-bt.battle.boss.mid-coal.9e566252e02e",
+  },
+  "bboss:mid-conductor": {
+    key: "battle.boss.mid-conductor", src: "./assets/battle-art/hd/battle.boss.mid-conductor.png",
+    sha256: "91f260d494156198899314ca1cdc04a695401d50ead7ce0c16af55d24bef6264", w: 1210, h: 106, s: 1, region: "park",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.mid-conductor", asset: "ap-bt.battle.boss.mid-conductor.91f260d49415",
+  },
+  "bboss:mid-demolition": {
+    key: "battle.boss.mid-demolition", src: "./assets/battle-art/hd/battle.boss.mid-demolition.png",
+    sha256: "317ee6d684ab0f7e4f8b9098b40dcd42212ef3a1083c0f66033156984bf22d01", w: 1210, h: 106, s: 1, region: "city",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.mid-demolition", asset: "ap-bt.battle.boss.mid-demolition.317ee6d684ab",
+  },
+  "bboss:mid-lost-giant": {
+    key: "battle.boss.mid-lost-giant", src: "./assets/battle-art/hd/battle.boss.mid-lost-giant.png",
+    sha256: "ff6e05c75f3a99be1d2e21bae375973b162c4ad2027e6222e39e5ea913e095fc", w: 1210, h: 106, s: 1, region: "desert",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.mid-lost-giant", asset: "ap-bt.battle.boss.mid-lost-giant.ff6e05c75f3a",
+  },
+  "bboss:mid-mycelium": {
+    key: "battle.boss.mid-mycelium", src: "./assets/battle-art/hd/battle.boss.mid-mycelium.png",
+    sha256: "f5269d946e650692e85fed4bc328fd90108a03027071a9da2e5cebf86d2dc959", w: 1210, h: 106, s: 1, region: "forest",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.mid-mycelium", asset: "ap-bt.battle.boss.mid-mycelium.f5269d946e65",
+  },
+  "bboss:mid-yeti": {
+    key: "battle.boss.mid-yeti", src: "./assets/battle-art/hd/battle.boss.mid-yeti.png",
+    sha256: "7d37f9f170b78b2c58f08919dbc720ad0910f5b5ade8d9a83cb6d4f22355da2d", w: 1210, h: 106, s: 1, region: "snow",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.mid-yeti", asset: "ap-bt.battle.boss.mid-yeti.7d37f9f170b7",
+  },
+  "bboss:park": {
+    key: "battle.boss.park.general", src: "./assets/battle-art/hd/battle.boss.park.general.png",
+    sha256: "3256b1b509477b7bdf6c606a9d555f7985ce6eca98f7da45f33fa9bf6b355586", w: 1210, h: 106, s: 1, region: "park",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.park.general", asset: "ap-bt.battle.boss.park.general.3256b1b50947",
+  },
+  "bboss:park-king": {
+    key: "battle.boss.park.king", src: "./assets/battle-art/hd/battle.boss.park.king.png",
+    sha256: "0405e59b21f23cc7b6df0f397aac21c7ac06825f212751ec0acfd89fa97e45a5", w: 1210, h: 106, s: 1, region: "park",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.park.king", asset: "ap-bt.battle.boss.park.king.0405e59b21f2",
+  },
+  "bboss:snow": {
+    key: "battle.boss.snow.general", src: "./assets/battle-art/hd/battle.boss.snow.general.png",
+    sha256: "58cb55bc1fc82e41c99b6d408da48d1ac92afc4ffb0ddc5977f929428c9bd5a3", w: 1210, h: 106, s: 1, region: "snow",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.snow.general", asset: "ap-bt.battle.boss.snow.general.58cb55bc1fc8",
+  },
+  "bboss:snow-king": {
+    key: "battle.boss.snow.king", src: "./assets/battle-art/hd/battle.boss.snow.king.png",
+    sha256: "1d094787332299c049c7cbf09aa1ffbb54e449b963634afd5629f224c7d8c2f9", w: 1210, h: 106, s: 1, region: "snow",
+    frames: [[0, 0, 110, 106, 55, 93], [110, 0, 110, 106, 55, 93], [220, 0, 110, 106, 55, 93], [330, 0, 110, 106, 55, 93], [440, 0, 110, 106, 55, 93], [550, 0, 110, 106, 55, 93], [660, 0, 110, 106, 55, 93], [770, 0, 110, 106, 55, 93], [880, 0, 110, 106, 55, 93], [990, 0, 110, 106, 55, 93], [1100, 0, 110, 106, 55, 93]],
+    demand: "demand.battle.boss.snow.king", asset: "ap-bt.battle.boss.snow.king.1d0947873322",
+  },
   "boss": {
     key: "battle.boss.uragi.normal", src: "./assets/battle-art/hd/battle.boss.uragi.normal.png",
     sha256: "6260f38087450f01110b5e55584bba042676bc39824b179c4b6927b365542c2a", w: 1210, h: 106, s: 1, region: "",
