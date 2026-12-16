@@ -819,7 +819,7 @@ export function createRenderer(cvs, opt = {}) {
      가장 오래 안 쓴 지역(지금 그리는 지역은 빼고)을 통째로 비운다(createBiomeCache — 페이지 ≤ 공용 3장 + BIOME_KEEP장, 예전에는 다 돌면 8장).
      셋: 지금 지역 + 미리 굽는 다음 지역 + 하나 더(이어하기가 다음·지금 지역을 차례로 부를 때 아직 앞 판 지역을 그리고 있어도 다음 지역이 밀려나지 않게) */
   const BIOME_KEEP = 3;
-  const biomeCache = createBiomeCache(atlas, BIOME_KEEP, { ready, sheetsOf: biomeSheets, groupOf: biomeGroup, now: () => curBid, before: (names) => Promise.race([hdSrc.load(names), new Promise((r) => setTimeout(r, 1500))]) });   // 원본이 멈춰도 지역 굽기를 막지 않는다
+  const biomeCache = createBiomeCache(atlas, BIOME_KEEP, { ready, sheetsOf: (bid) => [...new Set([...biomeSheets(bid), ...hdSrc.names().filter(n => C1_BOSS_ATLAS[n] === bid)])], groupOf: biomeGroup, now: () => curBid, before: (names) => Promise.race([hdSrc.load(names), new Promise((r) => setTimeout(r, 1500))]) });   // 원본이 멈춰도 지역 굽기를 막지 않는다
   let touchedBid = '';
   /* 지역 원경·중경·도로 판(AP-BT P02~P06): 그 지역을 처음 준비하거나 그릴 때 한 번 받아 땅에 건넨다. 오기 전·못 받으면 예전 지형 */
   const envAsked = new Set(), envReady = new Map();
