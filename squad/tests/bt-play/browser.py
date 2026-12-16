@@ -254,12 +254,17 @@ def drive(page, rec_levels, want_shots, stop, budget, tag):
                     if st["phase"] == "arena" and rec.get("arenaN") is None:
                         rec["arenaN"] = st["n"]; rec["bossMax"] = st["boss"]["max"]
                     if "boss" in want_shots.get(cur, ()) and not shots.get((cur, "boss")) and st["phase"] == "arena":
-                        page.wait_for_timeout(1200)
-                        for _ in range(6):  # 보스 첫 안내(판이 멈춘다)를 닫고 실제 보스전 화면을 찍는다
-                            if not advance(page):
+                        # 보스 첫 안내(판이 멈춘다)는 보스전 시작 뒤 조금 있다 뜬다. 뜰 때까지(최대 6초) 기다려 닫고 실제 보스전 화면을 찍는다
+                        seen = False
+                        for _ in range(30):
+                            if page.evaluate(VISIBLE, "guide"):
+                                seen = True
+                                page.wait_for_timeout(400)
+                                advance(page)
+                            elif seen:
                                 break
-                            page.wait_for_timeout(400)
-                        page.wait_for_timeout(2200)
+                            page.wait_for_timeout(200)
+                        page.wait_for_timeout(1800)
                         shot(page, f"{tag}-L{cur:03d}-boss", log=True, width=390, near=(0.04, 0.10, 0.96, 0.70))
                         shots[(cur, "boss")] = 1
                 if "gate" in want_shots.get(cur, ()) and not shots.get((cur, "gate")) and (st["t"] or 0) > 6:
