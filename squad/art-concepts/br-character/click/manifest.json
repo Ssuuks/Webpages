@@ -174,5 +174,106 @@
     "candidateDisposition": "ADOPTED_EXPRESSION_REFERENCE_ONLY",
     "userDecision": "오키 다만 v16은 조형 완성도가 높아서 표정으로 써먹을수있을듯 그거까진 저장하고 완료",
     "reason": "사용자 승인 윙크 표정 파생 제작용 전신 참조. 조형 완성도가 높으므로 보존하되 v15 대표 전신/기본 초상 대체 금지. 실제 표정 초상 제작·납품·binding은 후속 별도 승인."
+  },
+  "motionPilot": {
+    "date": "2026-12-16",
+    "character": "click",
+    "status": "REFERENCE_ONLY",
+    "productApplied": false,
+    "generator": "Google Gemini",
+    "publicGuard": "배경 컷은 br_click_join 연출 참고. 승인된 전투 합류 조건 및 실제 해금 이전 제품 노출 금지. 편성용 파생·제품 표시·binding 별도 승인.",
+    "review": {
+      "provenance": "Gemini 다운로드 원본 2편, 생성 표시 및 메타데이터 보존.",
+      "approval": "2026-12-16 KST: 전신 브이 v03과 현대 피난 캠프 전투 합류 v03을 각각 사용자 채택.",
+      "production": "NOT_TESTED"
+    },
+    "images": [
+      {
+        "assetId": "ddalkkak_front_peace_v03",
+        "path": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03.gif",
+        "role": "fullbody-chroma-key-source",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "userAdopted": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": 0,
+        "alpha": false,
+        "bytes": 2418910,
+        "sha256": "ba7e2db5ce4b53c774fcba43e4d3bca8731d5f7e44a6d9f0324d76e7e1dcd592",
+        "gitBlobSha": "5d77b26b331c3036647b4c682876e6924b4cff0c",
+        "source": {
+          "approvedReference": {
+            "path": "squad/art-concepts/br-character/click/click-fullbody-v15-transparent.png",
+            "gitBlobSha": "0dd0a6c28ca87dd2c100c6de4360ffb656fd501e",
+            "sha256": "f128e0f5cc8eeb41660df0ec0a48a796007e7e3216cf93cbf51a220a2b049407",
+            "ref": "0d0f589089d301670f37ada50562022b0dd66c88"
+          }
+        },
+        "observed": "정면 전신과 초록 배경. 얼굴 옆 검지·중지 브이 모양 유지, 고개를 기울이며 미소. 미합성 원본.",
+        "generatorMark": {
+          "bounds": [
+            282,
+            558,
+            318,
+            601
+          ],
+          "coordinateSystem": "top-left XYXY exclusive; padded observed mark region, not crop",
+          "overlap": false
+        },
+        "cropStatus": "HOLD_NOT_SET"
+      },
+      {
+        "assetId": "ddalkkak_combat_join_v03",
+        "path": "squad/art-concepts/br-character/click/ddalkkak-combat-join-v03.gif",
+        "role": "background-combat-join-motion-source",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "userAdopted": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": 0,
+        "alpha": false,
+        "bytes": 3265308,
+        "sha256": "48992005ff5b22eb4ee56b77ef1176e0a3a61cfb68efc21a0ef17424d4eca2f3",
+        "gitBlobSha": "19fc2efe35d8eeed696452756d816e1e9459e003",
+        "source": {
+          "approvedReference": {
+            "path": "squad/art-concepts/br-character/click/click-fullbody-v15-transparent.png",
+            "gitBlobSha": "0dd0a6c28ca87dd2c100c6de4360ffb656fd501e",
+            "sha256": "f128e0f5cc8eeb41660df0ec0a48a796007e7e3216cf93cbf51a220a2b049407",
+            "ref": "0d0f589089d301670f37ada50562022b0dd66c88"
+          }
+        },
+        "observed": "현대 피난 캠프의 보급 상자 옆에서 걸어 들어온 뒤 분홍 확성기를 들고 동료에게 손을 흔듦. 소유권 지급·게임 화면 미연결.",
+        "generatorMark": {
+          "bounds": [
+            282,
+            558,
+            318,
+            601
+          ],
+          "coordinateSystem": "top-left XYXY exclusive; padded observed mark region, not crop",
+          "overlap": false
+        },
+        "cropStatus": "HOLD_NOT_SET"
+      }
+    ]
   }
 }

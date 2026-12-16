@@ -339,5 +339,106 @@
       "rgbaPixelEqual": true
     },
     "productApplied": false
+  },
+  "motionPilot": {
+    "date": "2026-12-16",
+    "character": "newt",
+    "status": "REFERENCE_ONLY",
+    "productApplied": false,
+    "generator": "Google Gemini",
+    "publicGuard": "작업대 컷은 C1 용암 협곡 P05 5번째 승리 이후 join_newt 장면 참고. 기존 합류 조건·노출 계약 유지. 제품 연결과 편성용 파생 별도 승인.",
+    "review": {
+      "provenance": "Gemini 다운로드 원본 GIF 2편. 생성 표시 및 메타데이터 보존.",
+      "approval": "전신 v08 명시 확정 및 작업대 첫 만남 GIF로 영차 제작 마무리 사용자 승인.",
+      "production": "NOT_TESTED"
+    },
+    "images": [
+      {
+        "assetId": "yeongcha_front_v08",
+        "path": "squad/art-concepts/br-character/newt/yeongcha-front-v08.gif",
+        "role": "fullbody-chroma-key-source",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "userAdopted": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": 0,
+        "alpha": false,
+        "bytes": 2643636,
+        "sha256": "c05f5308ce0770c19ec5fc71a1fb8ed98c1a7512077ea5b66b8ffb80785ab65c",
+        "gitBlobSha": "76b3738f10bb0adf6d374107e95fdf0bd6c42566",
+        "source": {
+          "approvedReference": {
+            "path": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+            "gitBlobSha": "5eb7cf1a28fa26ef505f66d931c42d7d02d06476",
+            "sha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72",
+            "ref": "2b91e1f6948442648ae1321e7820bbe295c41cea"
+          }
+        },
+        "observed": "민트 단색 전신. 렌치를 들어 다시 어깨에 두고 호탕하게 웃음. 투명 파생은 별도.",
+        "generatorMark": {
+          "bounds": [
+            282,
+            558,
+            318,
+            601
+          ],
+          "coordinateSystem": "top-left XYXY exclusive; padded mark area; not crop",
+          "overlap": false
+        },
+        "cropStatus": "HOLD_NOT_SET"
+      },
+      {
+        "assetId": "yeongcha_first_encounter_v01",
+        "path": "squad/art-concepts/br-character/newt/yeongcha-first-encounter-motion-v01.gif",
+        "role": "background-first-encounter-motion-source",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "userAdopted": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": 0,
+        "alpha": false,
+        "bytes": 3956418,
+        "sha256": "d91646bd6f6848bf67899610ff0501cd0c817db7b6f3d73b2e2f8133377e70ed",
+        "gitBlobSha": "a5742b57642fa060a4523e364bcf73ae55a422ab",
+        "source": {
+          "approvedReference": {
+            "path": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+            "gitBlobSha": "5eb7cf1a28fa26ef505f66d931c42d7d02d06476",
+            "sha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72",
+            "ref": "2b91e1f6948442648ae1321e7820bbe295c41cea"
+          }
+        },
+        "observed": "작업대에서 공구를 쓰다가 시선을 듦. 작업대가 프레임 하단에 남으며 제품 크롭 미검증.",
+        "generatorMark": {
+          "bounds": [
+            282,
+            558,
+            318,
+            601
+          ],
+          "coordinateSystem": "top-left XYXY exclusive; padded mark area; not crop",
+          "overlap": null
+        },
+        "cropStatus": "HOLD_NOT_SET"
+      }
+    ]
   }
 }

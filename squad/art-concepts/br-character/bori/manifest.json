@@ -124,12 +124,12 @@
       }
     },
     "review": {
-      "scope": "사용자 승인 범위의 전신 수첩 v04 원본 참고 등록. 배경 의무실 v08은 구도 HOLD로 정식 브랜치 미포함. 제품 적용·변환 승인 아님.",
+      "scope": "전신 수첩 v04 및 2026-12-16 사용자 채택 의무실 줌아웃 v13 원본 참고 등록. v08은 구도 보류·미포함. 제품 적용·변환 승인 아님.",
       "provenance": "Gemini 다운로드 원본, 재인코딩·편집 없음. 생성 마크 및 원본 메타데이터 그대로 보존. 내장 서명 진위는 별도 검증하지 않음.",
       "latestFramingCheck": {
-        "date": "2026-12-14",
-        "result": "HOLD_PENDING_FRAMING_REVIEW",
-        "note": "배경 의무실 v08은 원본 무릎 구도 조건 미충족으로 정식 브랜치에서 제외. 전신 v04만 참고 원본으로 유지."
+        "date": "2026-12-16",
+        "result": "REFERENCE_ONLY_ADOPTED",
+        "note": "v13은 얼굴에서 손·하트 밴드·구급가방과 허벅지 부근까지 드러나는 줌아웃. 제품 무릎 구도·최종 크롭은 미검수. v08 구도 보류 유지."
       }
     },
     "images": [
@@ -185,6 +185,54 @@
           "subjectOverlap": false,
           "sourceModified": false,
           "note": "단색 녹색 배경 위. 인물·소품과 겹치지 않음. 하단 일괄 크롭은 발을 자르므로 적용 금지."
+        }
+      },
+      {
+        "assetId": "br_a1_bori_infirmary_bandage_zoom_v13",
+        "path": "squad/art-concepts/br-character/bori/bori-heart-bandage-zoom-v13.gif",
+        "role": "background-infirmary-motion-source",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "userAdopted": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": false,
+        "sha256": "21d00f07656d571f7ea2b0af79acc10ccc111007d8f0842f0adbd40077db94d9",
+        "bytes": 4137991,
+        "gitBlobSha": "b2c57bf4c7b7c2d8a48487d3dd7ac1989dc22adc",
+        "observedMotion": "보리의 눈 감은 미소에서 카메라가 빠지며 눈을 뜬 보리와 두 손, 하트 모양 밴드, 구급가방이 드러난다.",
+        "framing": {
+          "kind": "close-up to thigh framing",
+          "camera": "줌아웃",
+          "background": "의무실"
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            280,
+            558,
+            320,
+            604
+          ],
+          "method": "우하단 표시 검토 영역, 원본 좌상단 기준, 픽셀 마스크 아님.",
+          "subjectOverlap": true,
+          "sourceModified": false,
+          "note": "줌아웃 전 일부 프레임에서 복장과 겹침."
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "NO",
+          "note": "최종 제품 크롭 및 실제 노출 조건은 별도 검증."
         }
       }
     ],

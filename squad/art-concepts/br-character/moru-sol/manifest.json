@@ -1600,5 +1600,119 @@
     "review": "전신 및 동일 원본 크롭 직접 시각 검수, WebP 디코딩 및 Git blob 해시 확인. 제품 크롭/표정/alpha/anchor/모바일 미검증.",
     "cleanRevision": "v07",
     "cleanDecision": "2026-12-15 사용자 채택: 과도한 남성형 근육 표현 억제, 성숙한 여성 복서 얼굴 및 운동선수 체형; 직전 시안보다 근육 소폭 보강. V06 배경 포함 디자인 원본 및 기존 제품 자산 보존."
+  },
+  "motionPilot": {
+    "date": "2026-12-15",
+    "character": "moru",
+    "status": "REFERENCE_ONLY",
+    "productApplied": false,
+    "generator": "Google Gemini",
+    "publicGuard": "C1-P01 무너진 휴게소 첫 만남 이후, 기존 서사 공개·합류 조건은 그대로. 본 PR은 원본 등록만.",
+    "source": {
+      "file": "moru-fullbody-sol-v07-transparent.png",
+      "sha256": "35173ad3182f65210d200a2e5e7841c0a0a15d924c2aaae59814720617575359",
+      "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+      "ref": "f5569d96ff6f26e9e7bd7c14c9f91cc2323a9b52",
+      "gitBlobSha": "271302a638df4031c103fef1573e013c99bbbbde"
+    },
+    "review": {
+      "provenance": "Gemini에서 다운로드한 원본 바이트. 재인코딩·제품 변환 없음.",
+      "approval": "12/15 KST 11:46 첫 만남 v10 채택, 11:48 전면 v11 등록 승인.",
+      "production": "NOT_TESTED"
+    },
+    "images": [
+      {
+        "assetId": "br_a1_fox_first_meeting_v10",
+        "path": "squad/art-concepts/br-character/moru-sol/moru-first-meeting-v10.gif",
+        "role": "background-story-first-meeting-motion-source",
+        "status": "REFERENCE_ONLY",
+        "userAdopted": true,
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": false,
+        "sha256": "3045017ce1e780bd494abfa9743ff62b0b1807f8682d21ac141082dc9f34ceca",
+        "bytes": 3785970,
+        "gitBlobSha": "b7a029778db17276b112c1f80fa81cd2bbe9fdf6",
+        "observedMotion": "무너진 휴게소에서 접근한 좀비를 한 번 쳐 오른쪽 화면 밖으로 보낸 뒤 모루가 웃는다. 채택 기본 좀비 대표 원화의 실물을 글로 묘사했으며 적 참조 이미지는 업로드하지 않았다.",
+        "framing": {
+          "kind": "full-body",
+          "camera": "짧은 이동과 타격시 화면 강조; 마지막 모루 전신",
+          "background": "무너진 휴게소 바깥"
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            283,
+            560,
+            319,
+            599
+          ],
+          "method": "원본 우하단 시작·중간·끝 대표 프레임에서 확인한 검토 영역(픽셀 마스크 아님)",
+          "sourceModified": false
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "NO",
+          "note": "제품 파생은 별도 검수; 전신 발 보존."
+        }
+      },
+      {
+        "assetId": "br_a1_fox_front_v11",
+        "path": "squad/art-concepts/br-character/moru-sol/moru-front-v11.gif",
+        "role": "key-background-fullbody-motion-source",
+        "status": "REFERENCE_ONLY",
+        "userAdopted": true,
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": false,
+        "sha256": "27d1b1d30c36f685392ca4da6d55429effa71390f37b871396b44c1efbfd707a",
+        "bytes": 1808961,
+        "gitBlobSha": "3b4e45b621ce0e65935c2773acb6df32a3fb00b7",
+        "observedMotion": "단색 배경 위 정면 전신, 글러브를 들어 흔들며 웃고 손을 내림. 글러브가 원화와 반대 화면 방향에 있음. 루프 경계에서 표정 차이가 있음.",
+        "framing": {
+          "kind": "full-body",
+          "camera": "고정; 머리띠·양 부츠 포함",
+          "background": "불투명 청록 단색; 투명 파생 미생성"
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            283,
+            560,
+            319,
+            599
+          ],
+          "method": "원본 우하단 시작·중간·끝 대표 프레임에서 확인한 검토 영역(픽셀 마스크 아님)",
+          "sourceModified": false
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "NO",
+          "note": "제품 파생은 별도 검수; 전신 발 보존."
+        }
+      }
+    ]
   }
 }
