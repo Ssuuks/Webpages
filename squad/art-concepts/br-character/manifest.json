@@ -3591,7 +3591,8 @@
       "source": {
         "gitBlobSha": "3a1824aa5bf964e44486b30e628684ef802a3ef0",
         "onMain": false,
-        "importedToCanonicalPath": "squad/art-concepts/br-character/bcast/bcast-fullbody-v01-transparent.png"
+        "importedToCanonicalPath": "squad/art-concepts/br-character/bcast/bcast-fullbody-v01-transparent.png",
+        "headSha": "399cd4a146d2c1496d1fee414bd5405398211c49"
       },
       "byteSize": 1598597,
       "dimensions": [
@@ -3617,7 +3618,8 @@
       "source": {
         "gitBlobSha": "07001e0846802e460536e12f4aaf2dba6ed34435",
         "onMain": false,
-        "importedToCanonicalPath": "squad/art-concepts/br-character/bingsu/bingsu-fullbody-v01-transparent.png"
+        "importedToCanonicalPath": "squad/art-concepts/br-character/bingsu/bingsu-fullbody-v01-transparent.png",
+        "headSha": "399cd4a146d2c1496d1fee414bd5405398211c49"
       },
       "byteSize": 2356335,
       "dimensions": [
@@ -3643,7 +3645,8 @@
       "source": {
         "gitBlobSha": "767b37e8a7297bd021d95e584f9934325bb43737",
         "onMain": false,
-        "importedToCanonicalPath": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png"
+        "importedToCanonicalPath": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png",
+        "headSha": "399cd4a146d2c1496d1fee414bd5405398211c49"
       },
       "byteSize": 2461865,
       "dimensions": [
@@ -3669,7 +3672,8 @@
       "source": {
         "gitBlobSha": "954013f9b76340bb4c9b5c1a918abac325963140",
         "onMain": false,
-        "importedToCanonicalPath": "squad/art-concepts/br-character/chief/chief-fullbody-v01-transparent.png"
+        "importedToCanonicalPath": "squad/art-concepts/br-character/chief/chief-fullbody-v01-transparent.png",
+        "headSha": "399cd4a146d2c1496d1fee414bd5405398211c49"
       },
       "byteSize": 2000124,
       "dimensions": [
@@ -3695,7 +3699,8 @@
       "source": {
         "gitBlobSha": "44e4320b99bba647577d0288a30d3ef419c02325",
         "onMain": false,
-        "importedToCanonicalPath": "squad/art-concepts/br-character/cmd/cmd-fullbody-v01-transparent.png"
+        "importedToCanonicalPath": "squad/art-concepts/br-character/cmd/cmd-fullbody-v01-transparent.png",
+        "headSha": "399cd4a146d2c1496d1fee414bd5405398211c49"
       },
       "byteSize": 1395635,
       "dimensions": [
@@ -3721,7 +3726,8 @@
       "source": {
         "gitBlobSha": "58c57b1b24797c75e1ceb7d0a4ce3f11392742ba",
         "onMain": false,
-        "importedToCanonicalPath": "squad/art-concepts/br-character/hareuruk/hareuruk-fullbody-v01-transparent.png"
+        "importedToCanonicalPath": "squad/art-concepts/br-character/hareuruk/hareuruk-fullbody-v01-transparent.png",
+        "headSha": "399cd4a146d2c1496d1fee414bd5405398211c49"
       },
       "byteSize": 2682835,
       "dimensions": [
@@ -3747,7 +3753,8 @@
       "source": {
         "gitBlobSha": "cda71f185873659cf56d7a3d812fd1c867741840",
         "onMain": false,
-        "importedToCanonicalPath": "squad/art-concepts/br-character/jangchang/jangchang-fullbody-v01-transparent.png"
+        "importedToCanonicalPath": "squad/art-concepts/br-character/jangchang/jangchang-fullbody-v01-transparent.png",
+        "headSha": "399cd4a146d2c1496d1fee414bd5405398211c49"
       },
       "byteSize": 2518934,
       "dimensions": [
@@ -3773,7 +3780,8 @@
       "source": {
         "gitBlobSha": "41913b7befe2d0681bf9f83fa851b952c6191741",
         "onMain": false,
-        "importedToCanonicalPath": "squad/art-concepts/br-character/medic/medic-fullbody-v01-transparent.png"
+        "importedToCanonicalPath": "squad/art-concepts/br-character/medic/medic-fullbody-v01-transparent.png",
+        "headSha": "399cd4a146d2c1496d1fee414bd5405398211c49"
       },
       "byteSize": 1773567,
       "dimensions": [
@@ -3799,7 +3807,8 @@
       "source": {
         "gitBlobSha": "889e3012751a6d88a7a91b8c04d6471ce9851067",
         "onMain": false,
-        "importedToCanonicalPath": "squad/art-concepts/br-character/p01Elder/p01Elder-fullbody-v01-transparent.png"
+        "importedToCanonicalPath": "squad/art-concepts/br-character/p01Elder/p01Elder-fullbody-v01-transparent.png",
+        "headSha": "399cd4a146d2c1496d1fee414bd5405398211c49"
       },
       "byteSize": 1984020,
       "dimensions": [
@@ -3825,7 +3834,8 @@
       "source": {
         "gitBlobSha": "b8467d95190ae08e53f9de492a1d7598f40807eb",
         "onMain": false,
-        "importedToCanonicalPath": "squad/art-concepts/br-character/resident/resident-fullbody-v01-transparent.png"
+        "importedToCanonicalPath": "squad/art-concepts/br-character/resident/resident-fullbody-v01-transparent.png",
+        "headSha": "399cd4a146d2c1496d1fee414bd5405398211c49"
       },
       "byteSize": 1581214,
       "dimensions": [
@@ -3851,7 +3861,8 @@
       "source": {
         "gitBlobSha": "5bdd40cb3dff32108a96b79955d8a16b4e1bd127",
         "onMain": false,
-        "importedToCanonicalPath": "squad/art-concepts/br-character/urak/urak-fullbody-v01-transparent.png"
+        "importedToCanonicalPath": "squad/art-concepts/br-character/urak/urak-fullbody-v01-transparent.png",
+        "headSha": "399cd4a146d2c1496d1fee414bd5405398211c49"
       },
       "byteSize": 2895271,
       "dimensions": [

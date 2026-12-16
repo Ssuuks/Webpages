@@ -9,23 +9,19 @@
   "sourcePRs": [
     {
       "number": 449,
-      "title": "[VN-I02] C1 최신 승인 서사 전면 적용",
-      "state": "merged"
+      "relationship": "latest approved C1 narrative and product data"
     },
     {
       "number": 452,
-      "title": "[VN-I03] C1 장면 연출 및 모바일 화면 완성",
-      "state": "open"
+      "relationship": "VN direction data and missing-art inventory"
     },
     {
       "number": 365,
-      "title": "Adopted fullbody art style reference",
-      "state": "reference"
+      "relationship": "adopted fullbody art style reference"
     },
     {
       "number": 439,
-      "title": "VN fullbody expression art and registration reference",
-      "state": "reference"
+      "relationship": "fullbody expression art and registration reference"
     }
   ],
   "specifications": {
