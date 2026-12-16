@@ -3272,9 +3272,16 @@ export function createRenderer(cvs, opt = {}) {
   }
 
   /* ---------- 보스 ---------- */
-  function bossFrame(s, b) {
+  function bossFrame(s, b, objectArt = false) {
     const B = FR.boss;
     if (b.hp <= 0) return B.dead[0];
+    // BR projection already exposes actual warnings and successful casts. Use them
+    // for the existing boss pose contract; never synthesize an attack or alter BR.
+    if (objectArt) {
+      if ((s.bossPatternFired ?? []).some(at => at > s.t)) return B.slam[0];
+      const warning = (s.newTelegraphs ?? []).find(t => t.source === 'boss' && t.at >= s.t);
+      if (warning) return warning.kind === 'summon' ? B.roar[((time * 8) | 0) & 1] : B.windup[0];
+    }
     if (time - bossImpactT < 0.28) return B.slam[0];
     if (b.slam) return B.windup[0];
     if (b.dash && !b.dash.go) return B.roar[((time * 8) | 0) & 1];   // 93절: 돌진을 겨누는 동안 씩씩거린다
@@ -3346,7 +3353,7 @@ export function createRenderer(cvs, opt = {}) {
       rays(px, py - 3 * P.s, 10, 1.2 * P.s, (2.5 + 9 * k) * P.s, time * 0.9, '#FFF4B0', 0.35 + 0.5 * k);
       glow(px, py - 3 * P.s, (2.5 + 3 * k) * P.s, (2.5 + 3 * k) * P.s, '#FFFFFF', 0.3 + 0.5 * k);
     }
-    const fr = bossFrame(s, b);
+    const fr = bossFrame(s, b, objectArt);
     // 피격: 흰 실루엣을 반투명(50%)으로 덧칠, 0.5초에 한 번(V9). 쓰러질 때의 두 번 번쩍임도 움직임 줄이기면 끈다(T10)
     const dt0 = bossDeath ? time - bossDeath.t0 : 9;
     const spriteFrame = mid && !objectArt ? (fr < 4 ? fr : 1) : parade ? paradeFrame(fr, b.hp / b.max, dt0) : fr;
