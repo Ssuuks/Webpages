@@ -24,11 +24,14 @@ with sync_playwright() as pw:
             for count in [11,50,100,205]:
                 page.locator("#troops").fill(str(count))
                 page.locator("#run").click()
-                # The paused BR session exists before the next RAF populates formation data.
                 if mode=="bg3-pilot":
-                    page.wait_for_function(
-                        "n=>{const a=window.__bg3Lab();return a?.paused && a.view.n===n && a.view.tick===0 && a.display.tick===0 && Boolean(a.info?.bg3Formation);}",
-                        arg=count,timeout=30000)
+                    # Reset clears presentation until the next RAF; wait for the
+                    # newly launched run's first paint, not a fixed sleep.
+                    page.wait_for_function("""count=>{
+                        const run=window.__bg3Lab?.();
+                        return run?.paused && run.display.tick===0 &&
+                            run.display.n===count && run.info.bg3Formation != null;
+                    }""",arg=count,timeout=15000)
                 start=page.evaluate("window.__bg3Lab()")
                 assert start["mode"]==mode and start["paused"],start
                 assert start["view"]["n"]==count,start
