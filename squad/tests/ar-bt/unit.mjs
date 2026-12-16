@@ -208,7 +208,8 @@ test('C1 boss identity follows story exceptions, every other stage uses regional
   const encounters=new Set([5,10,20,25,30,40,45,50,60,65,71,80,85,91,100,106,110,15,35,55,75,95,115]);
   for(let L=1;L<=W.C1_LEVELS;L++){
     const w=W.worldOf(L), named=encounters.has(L);
-    assert.equal(W.c1BossDef(L),'bboss:'+(named?names[w]:mids[w]),'L'+L);
+    assert.equal(W.c1BossDef(L),'bboss:'+(W.isWorldEnd(L)?names[w]+'-king':named?names[w]:mids[w]),'L'+L);
+    assert.equal(W.isKingBossDef(W.c1BossDef(L)),W.isWorldEnd(L));
     assert.equal(W.isMidBossDef(W.c1BossDef(L)),!named);
     assert.equal(Boolean(W.midBossLabel(W.c1BossDef(L))),!named);
   }
