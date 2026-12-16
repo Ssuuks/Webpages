@@ -169,6 +169,36 @@ with sync_playwright() as pw:
         print("BT-D candidate atlas", name, "11 frames HD+low PASS", flush=True)
     page.close()
 
+    # Preview all 18 identities through the same battle renderer, still with HOLD bindings.
+    page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
+    page.on("pageerror", lambda e: errors.append(f"boss battle pageerror: {e}"))
+    page.on("console", lambda m: errors.append(f"boss battle console.{m.type}: {m.text}") if m.type == "error" else None)
+    page.route("https://fonts.googleapis.com/**", lambda route: route.fulfill(status=200, content_type="text/css", body=""))
+    page.goto(base + "/testlab/index.html?bossArt=1&scenario=boss&level=1&troops=50&hdArt=1&auto=1")
+    page.wait_for_function("window.__bossReview && document.getElementById('status').textContent.startsWith('실행')", timeout=40000)
+    reps = page.evaluate("""async () => {
+      const { c1BossDef, C1_LEVELS } = await import('./assets/c1.js');
+      const seen = new Map();
+      for (let L = 1; L <= C1_LEVELS; L++) if (!seen.has(c1BossDef(L))) seen.set(c1BossDef(L), L);
+      return [...seen.entries()];
+    }""")
+    assert len(reps) == 18, reps
+    for name, level in reps:
+        page.select_option("#level", str(level))
+        page.select_option("#scenario", "boss")
+        page.select_option("#speed", "1")
+        page.locator("#run").click()
+        page.wait_for_function("(id) => {const r=window.__bossReview();return r.def===id && r.hd.baked.includes(id);}", arg=name, timeout=30000)
+        for low in (False, True):
+            page.locator("#lowq").set_checked(low)
+            page.wait_for_timeout(200)
+            state = page.evaluate("window.__bossReview()")
+            assert state["def"] == name and name in state["hd"]["baked"], state
+            suffix = "low" if low else "high"
+            page.locator("#frame").screenshot(path=str(out / f"boss-battle-l{level}-{suffix}.png"))
+        print("BT-D battle candidate", level, name, "HD+low atlas PASS", flush=True)
+    page.close()
+
     # Integrated #443 + #446 product playback sweep. Current Test Lab supports
     # campaign, boss, foe and gate fixtures; it has no fixed-defense session adapter.
     for w, h in [(320, 568), (360, 640), (390, 844)]:
