@@ -100,6 +100,11 @@ with sync_playwright() as pw:
         expect(page.locator("#townMenu")).to_be_visible()
         tap("#btnSet", "menu")
         expect(page.locator("#scrSet")).to_be_visible()
+        page.evaluate("document.fonts.ready")
+        for selector in ("#scrSet .set-row b", "#scrSet .set-row small", "#scrSet #setBack", "#scrSet #bkMake"):
+            element = page.locator(selector).first
+            assert element.evaluate("e=>getComputedStyle(e).fontFamily.includes('Gogae Jua')"), selector
+        assert page.locator("#setBack").evaluate("e=>getComputedStyle(e).borderTopWidth==='0px'"), "duplicate artwork border"
         tap("#setBack", "settings")
         expect(page.locator("#btnPlay")).to_be_visible()
         shot("return")
