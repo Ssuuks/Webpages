@@ -21,7 +21,7 @@
    Never resize or move an actor when the speaker changes. */
 .vn[data-cast="2"] .vn-actor{max-width:min(85%,38rem)}
 .vn[data-cast="2"] .vn-actor.vn-boss{max-width:min(95%,38rem)}
-.vn-stage:has(.vn-boss) .vn-bg{filter:brightness(.75) blur(1.2px);transform:scale(1.015)}
+.vn-stage:has(.vn-actor) .vn-bg{filter:brightness(.75) blur(1.2px);transform:scale(1.015)}
 .vn-center{left:50%}
 .vn-left{left:30%}
 .vn-right{left:70%;--vn-face-direction:-1}
