@@ -37,6 +37,8 @@ with sync_playwright() as pw:
                     assert start["hd"]["loaded"]==["soldier"] and start["hd"]["baked"]==["soldier"],start["hd"]
                     assert start["info"]["pixelScale"]==3,start["info"]
                     assert start["info"]["bg3Frames"]==8 and start["info"]["bg3Loop"]["mode"]=="advance-fire",start["info"]
+                    assert start["info"]["bg3Loop"]["phaseGroups"]==4,start["info"]
+                    assert start["info"]["squad"]["displayScale"]==1,start["info"]
                 else:
                     assert start["hd"]["enabled"] and start["hd"]["on"],start["hd"]
                 page.locator("#cv").screenshot(path=str(out/f"{w}x{h}-{mode}-n{count}-tick0.png"))
@@ -57,6 +59,7 @@ with sync_playwright() as pw:
                 if mode=="bg3-pilot":
                     assert end["hd"]["baked"]==["soldier"],end["hd"]
                     assert end["info"]["bg3Frames"]==8,end["info"]
+                    assert end["info"]["squad"]["displayScale"]==1,end["info"]
                     assert end["info"]["lateBakes"]==start["info"]["lateBakes"],end["info"]
                     page.locator("#pause").click()
                     raf=page.evaluate("""()=>new Promise(resolve=>{const dt=[];let last=0;function f(t){if(last)dt.push(t-last);last=t;if(dt.length===60){resolve(dt);return;}requestAnimationFrame(f);}requestAnimationFrame(f);})""")
