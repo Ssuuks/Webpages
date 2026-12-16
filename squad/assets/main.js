@@ -621,7 +621,7 @@ function startAttract() {
 /* ---------- 마을(town.js · townview.js) — 건물은 지금 화면을 그대로 연다 ---------- */
 const townFlags = () => {
   const villageStage = topCycle() <= 1 ? c1VillageStage(data.maxL, app.game().scene) : undefined;
-  return { villageStage, firstCamp: villageStage === 1, petOpen: endlessOpen(), newHero: newlyEarned().length > 0,
+  return { villageStage, settled: !presettled(), petOpen: endlessOpen(), newHero: newlyEarned().length > 0,
     guardOpen: !!data.guard, guardDot: raidView.dot(data), fortDot: fortView.dot(data) };
 };
 let upgOnly = '';   // 강화 화면이 보여 줄 칸: '' 모두 · start 훈련소 · fire 대장간 · coin 보급창 · ammo 무기고
@@ -716,6 +716,7 @@ function openBuilding(b) {
   else if (b.opens === 'quests') fieldView.openBoard();
   else if (b.opens === 'lab') fieldView.openLab();
   else if (b.opens === 'deco') decoView.open();
+  else if (b.opens === 'campfire') openCamp();
   else openUpg(b.only);
 }
 /* 결과 화면의 '마을로' — 마을에 새 일이 있으면 점만 찍는다 */
