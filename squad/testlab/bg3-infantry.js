@@ -4,7 +4,7 @@
 // Artwork visually accepted in Sites troop preview; actual battle integration gate separate. No PNG dependency or runtime geometric drawing.
 import {matrixHDSource} from '../assets/pix/matrix.js';
 export const ENGINE=42, FRAMES=8;
-export const INFANTRY_ANIMATION={mode:'advance-fire',fps:14,idle:0,phaseGroups:4};
+export const INFANTRY_ANIMATION={mode:'advance-fire',fps:10,idle:0,phaseGroups:4};
 export const INFANTRY_MATRIX={size:ENGINE,scale:3,anchor:[21,39],animation:INFANTRY_ANIMATION,
 palette:{"0":"#fbeec7","1":"#f5d299","2":"#efc383","3":"#e3b270","4":"#dea151","5":"#c6a278","6":"#de8c30","7":"#b48b6a","8":"#be7743","9":"#9b7c64","A":"#947056","B":"#926851","C":"#93604a","D":"#8a5d4d","E":"#845a49","F":"#7b5a5d","G":"#7b5840","H":"#785042","I":"#6e554f","J":"#6d4f54","K":"#6b4d4f","L":"#6c493c","M":"#60474b","N":"#66412f","O":"#5e4036","P":"#564148","Q":"#573c35","R":"#4f3d46","S":"#4e3b45","T":"#4b3b3e","U":"#553728","V":"#4c3736","W":"#46373f","X":"#42333b","Y":"#4b3125","Z":"#413137","a":"#442a22","b":"#3a2c30","c":"#382725","d":"#322322","e":"#2e1e1b","f":"#261b1c","g":"#261715","h":"#2e120c","i":"#1e1415","j":"#181112","k":"#130d0d","l":"#0d0808"},
 frames:[
