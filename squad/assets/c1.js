@@ -44,8 +44,9 @@ export const isC1NamedEncounter = (L, cycle=1) => cycle === 1 && C1_NAMED_ENCOUN
 export function c1BossDef(L, cycle=1) {
   if (cycle !== 1 || !Number.isInteger(L) || L < 1 || L > C1_LEVELS) return null;
   const [named,mid] = C1_BOSS_ROWS[worldOf(L)];
-  return 'bboss:' + (isWorldEnd(L) || C1_NAMED_ENCOUNTERS.has(L) ? named : mid);
+  return 'bboss:' + (isWorldEnd(L) ? named+'-king' : C1_NAMED_ENCOUNTERS.has(L) ? named : mid);
 }
+export const isKingBossDef = def => typeof def === 'string' && C1_BOSS_ROWS.some(([named])=>def==='bboss:'+named+'-king');
 export const isMidBossDef = def => typeof def === 'string' && def.startsWith('bboss:mid-');
 export function midBossLabel(def) {
   return C1_BOSS_ROWS.find(row => 'bboss:'+row[1] === def)?.[2] ?? null;
