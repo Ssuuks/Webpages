@@ -16,7 +16,7 @@ export const UI_OWNER_COMMANDS=Object.freeze({
     'set-lead','toggle-support','buy-slot','set-ammo','set-gun']),
   M03:Object.freeze(['recruit','gear','hire-unit','promote','train','craft-kit','equip-kit','build-facility',
     'repair-pay','auto','hire','direct-cons','sync-defense']),
-  M05:Object.freeze(['buy-decor','place-decor','unplace-decor','dispatch','choose-research']),
+  M05:Object.freeze(['buy-decor','dispatch','choose-research']),
   N01:Object.freeze(['start-scene','replay-scene','advance-scene','choose-scene','skip-scene','complete-scene']),
   N02:Object.freeze(['tap-plaza','answer-camp']),
   N03:Object.freeze(['ack-acquisition','ack-settlement','ack-news','ack-result','ack-defense-news']),
