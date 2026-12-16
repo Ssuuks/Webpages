@@ -390,7 +390,7 @@
 |---|---|---|---|---|---|---|---|---|
 | soldier | LR ·R LR L· | L· L· LR L· | L· ·R ·R L· | 1/0/1/0 | 3/2/3/2 | 3/1/3/1 | 0~1 | 0 |
 | sq10 | LR ·R LR L· | ·R L· ·R L· | L· ·R ·R L· | 1/0/1/0 | 1/0/1/0 | 3/1/3/1 | 0~1 | 0 |
-| sq100 | LR LR LR L· | L· L· L· L· | LR LR LR LR | 1/0/1/0 | 3/2/3/2 | 4/2/4/2 | 0~0 | 0 |
+| sq100 | LR LR LR L· | LR LR LR LR | LR LR LR LR | 1/0/1/0 | 13/13/13/13 | 4/2/4/2 | 1~1 | 0 |
 | sq1000 | LR LR LR LR | LR LR LR LR | LR LR LR LR | 1/0/1/0 | 5/5/5/5 | 3/1/3/1 | 1~1 | 0 |
 | rocket | LR ·R LR L· | LR LR LR LR | L· ·R ·R L· | 1/0/1/0 | 1/1/2/1 | 2/1/2/1 | 0~2 | 0 |
 | flame | LR ·R LR L· | LR L· LR L· | L· ·R ·R L· | 1/0/1/0 | 2/1/2/1 | 2/1/2/1 | 0~2 | 0 |

@@ -3448,7 +3448,7 @@
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "2026-12-16 BT-S05: 채택 디자인+sprite-standard/sq100 ImageGen 참조; 기존 제품 프레임·FPS 및 바인딩 유지. S05 고해상도 원본/파생 제품 시트 등록. 2026-12-16 BT-V: S05 시트가 44px에서 바퀴가 뭉쳐 전차처럼 보여 6륜 차체·바퀴가 보이는 도트로 다시 그림(BT-V/sq100)."
+      "notes": "2026-12-16 BT-S05: 채택 디자인+sprite-standard/sq100 ImageGen 참조; 기존 제품 프레임·FPS 및 바인딩 유지. S05 고해상도 원본/파생 제품 시트 등록."
     },
     {
       "demandId": "demand.battle.ally.sq1000.default",
@@ -15809,169 +15809,6 @@
           }
         ],
         "approvalRef": "user-task:BT-S05 continuous production and product application"
-      },
-      "render": {
-        "fit": "contain",
-        "anchor": [
-          0.5,
-          1
-        ],
-        "filter": "nearest",
-        "worldSize": {
-          "width": 22,
-          "height": 22,
-          "unit": "css-px"
-        }
-      },
-      "animation": {
-        "frames": [
-          {
-            "id": "wheel_0",
-            "rect": [
-              0,
-              0,
-              44,
-              44
-            ],
-            "anchor": [
-              0.5,
-              1
-            ],
-            "durationMs": 125
-          },
-          {
-            "id": "wheel_1",
-            "rect": [
-              44,
-              0,
-              44,
-              44
-            ],
-            "anchor": [
-              0.5,
-              1
-            ],
-            "durationMs": 125
-          },
-          {
-            "id": "wheel_2",
-            "rect": [
-              88,
-              0,
-              44,
-              44
-            ],
-            "anchor": [
-              0.5,
-              1
-            ],
-            "durationMs": 125
-          },
-          {
-            "id": "wheel_3",
-            "rect": [
-              132,
-              0,
-              44,
-              44
-            ],
-            "anchor": [
-              0.5,
-              1
-            ],
-            "durationMs": 125
-          },
-          {
-            "id": "idle_0",
-            "rect": [
-              176,
-              0,
-              44,
-              44
-            ],
-            "anchor": [
-              0.5,
-              1
-            ],
-            "durationMs": 500
-          },
-          {
-            "id": "idle_1",
-            "rect": [
-              220,
-              0,
-              44,
-              44
-            ],
-            "anchor": [
-              0.5,
-              1
-            ],
-            "durationMs": 500
-          }
-        ],
-        "clips": [
-          {
-            "id": "tier.walk",
-            "sequence": [
-              "wheel_0",
-              "wheel_1",
-              "wheel_2",
-              "wheel_3"
-            ],
-            "loop": true
-          },
-          {
-            "id": "tier.idle",
-            "sequence": [
-              "idle_0",
-              "idle_1"
-            ],
-            "loop": true
-          }
-        ]
-      }
-    },
-    {
-      "assetId": "ap-bt.battle.ally.sq100.default.bdb4643a64e7",
-      "category": "sprite",
-      "owner": "combat",
-      "sourceRef": {
-        "path": "squad/art-concepts/remaster/v13/allies/sq100/ap2-representative-v01.png",
-        "recordId": "ap2Representative",
-        "commit": "424a6c3f504386955b8a98efa967abf06eaf4920"
-      },
-      "file": {
-        "path": "squad/art-concepts/remaster/batches/BT-V/sq100/sq100-btv-hd2-r02.png",
-        "mime": "image/png",
-        "bytes": 2021,
-        "sha256": "bdb4643a64e773cb93611946e90fe6e4cddeb48533edf117a439b4934eed85e6",
-        "gitBlobSha": "7435df4e44deb103fe86bc2d18252cfd01dc3539",
-        "width": 264,
-        "height": 44
-      },
-      "semantic": {
-        "subjectId": "sq100",
-        "variant": "default",
-        "facing": "back",
-        "tier": "rear-vehicle-wheeled"
-      },
-      "review": {
-        "artReview": "PASS",
-        "adoption": "APPROVED",
-        "evidenceRefs": [
-          "user-task:BT-V 6륜 장갑차 실루엣 수정(2026-12-16, 실기에서 sq100이 예전 전차처럼 보인다는 지적)",
-          "squad/art-concepts/remaster/batches/BT-V/sq100/make-sq100-apc.py",
-          "squad/art-concepts/remaster/batches/BT-V/sq100/sq100-btv-compare.png"
-        ],
-        "reviewedSourceRefs": [
-          {
-            "path": "squad/art-concepts/remaster/v13/allies/sq100/ap2-representative-v01.png",
-            "recordId": "ap2Representative",
-            "commit": "424a6c3f504386955b8a98efa967abf06eaf4920"
-          }
-        ],
-        "approvalRef": "user-task:BT-V sq100 sprite fix in battle product PR #460"
       },
       "render": {
         "fit": "contain",
@@ -31213,8 +31050,8 @@
       "assetKey": "battle.ally.sq100.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.ally.sq100.default.bdb4643a64e7",
-      "approvalRef": "user-task:BT-V sq100 sprite fix in battle product PR #460"
+      "assetId": "ap-bt.battle.ally.sq100.default.84f852e6fb12",
+      "approvalRef": "user-task:BT-S05-A continuous production and product application"
     },
     {
       "demandId": "demand.battle.ally.sq1000.default",

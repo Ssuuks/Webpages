@@ -544,9 +544,9 @@ export const HD_SHEETS = {
   },
   "sq100": {
     key: "battle.ally.sq100.default", src: "./assets/battle-art/hd/battle.ally.sq100.default.png",
-    sha256: "bdb4643a64e773cb93611946e90fe6e4cddeb48533edf117a439b4934eed85e6", w: 264, h: 44, s: 2, region: "",
+    sha256: "84f852e6fb12cfbe7155c456040029ba440ff251585304b7aa9c716aee05fc6a", w: 264, h: 44, s: 2, region: "",
     frames: [[0, 0, 44, 44, 22, 44], [44, 0, 44, 44, 22, 44], [88, 0, 44, 44, 22, 44], [132, 0, 44, 44, 22, 44], [176, 0, 44, 44, 22, 44], [220, 0, 44, 44, 22, 44]],
-    demand: "demand.battle.ally.sq100.default", asset: "ap-bt.battle.ally.sq100.default.bdb4643a64e7",
+    demand: "demand.battle.ally.sq100.default", asset: "ap-bt.battle.ally.sq100.default.84f852e6fb12",
   },
   "sq1000": {
     key: "battle.ally.sq1000.default", src: "./assets/battle-art/hd/battle.ally.sq1000.default.png",
