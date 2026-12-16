@@ -221,5 +221,114 @@
   "review": {
     "visual": "V04 기존 외형·귀여운 표정 유지, 동전과 입장권을 가슴 가까이 모으는 자세로 밝은 수집욕 표현. V08 폐장한 매표소의 환한 미소, 보라색 홍채와 약한 광택으로 침식 상태 연출. 기존 V02 초상은 동일 모자·리본·갈색 웨이브·기본 복장/성격에 정합하여 재사용. V01은 백업.",
     "technical": "WebP 3개 및 기존 초상 디코딩·차원·SHA-256·Git blob SHA 확인. 제품 표시 규격·모바일 축소/alpha/crop/anchor 미검증."
+  },
+  "motionPilot": {
+    "date": "2026-12-16",
+    "character": "puppy",
+    "status": "REFERENCE_ONLY",
+    "productApplied": false,
+    "generator": "Google Gemini",
+    "publicGuard": "C1-P06 L5 실제 발견 이전 노출 금지. 매표소 컷은 첫 만남 참고이며 합류·정착·전투 지급과 무관. 전신은 편성용 파생 참고; 실제 소유/표시 승인 별도.",
+    "review": {
+      "provenance": "Gemini 다운로드 원본 그대로. 생성 표시·메타데이터 보존.",
+      "approval": "2026-12-16 KST: 전신 v01 체크 후 두 GIF 확정. 매표소 첫 만남 v02와 전신 크로마키 v01만 등록.",
+      "production": "NOT_TESTED"
+    },
+    "images": [
+      {
+        "assetId": "jjallang_front_keygreen_v01",
+        "path": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01.gif",
+        "role": "fullbody-chroma-key-source",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "userAdopted": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": 0,
+        "alpha": false,
+        "bytes": 2237470,
+        "sha256": "21c6e4f30d76c7ef41ede5964a8fea189f04b3572c14a438f84f2b3b3d38ba5a",
+        "gitBlobSha": "8cd7b0474fb53f1d39d221e9fef95db83e2a902b",
+        "source": {
+          "approvedReference": {
+            "path": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+            "gitBlobSha": "007b30b3cc586e740497aa440171d32ef739a924",
+            "sha256": "f3a4edb4a9a872ace078b7ee16849c0490557007ad56d12fab377368a3321672",
+            "ref": "e997cca57425359114bccb648750e4a3ca6ef033"
+          },
+          "uploadedDerivative": {
+            "file": "jjallang-v04-keygreen-source.png",
+            "sha256": "aa219ffb9aff2de2dc82fe493e839ab4e0f5199fc0d174af4444161a8d483005"
+          }
+        },
+        "observed": "정면 고정, 발끝 보임. 동전을 들어 보이고 눈을 깜박인 뒤 첫 자세로 돌아감. 단색 녹색이며 아직 투명 아님.",
+        "generatorMark": {
+          "bounds": [
+            282,
+            558,
+            318,
+            601
+          ],
+          "coordinateSystem": "top-left XYXY exclusive; padded union across 30 frames; not crop",
+          "overlap": false
+        },
+        "cropStatus": "HOLD_NOT_SET"
+      },
+      {
+        "assetId": "jjallang_first_encounter_motion_v02",
+        "path": "squad/art-concepts/br-character/puppy/jjallang-first-encounter-motion-v02.gif",
+        "role": "background-first-encounter-motion-source",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "userAdopted": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": 0,
+        "alpha": false,
+        "bytes": 3890606,
+        "sha256": "9ad217105d965573c3bb715999e44e04dc8d30eafc803e096f978d9ca04538b9",
+        "gitBlobSha": "40aeb4490508f7c429be70205c8495526790ba8a",
+        "source": {
+          "approvedReference": {
+            "path": "squad/art-concepts/br-character/puppy/puppy-discovery-v08.webp",
+            "gitBlobSha": "560ac9a9b96deb159b83a5c83ae324ea5dcce90f",
+            "sha256": "98b0abe8c95edd48d2edb36765e8837c84f5614666c664263920405a9f27dbc3",
+            "ref": "e997cca57425359114bccb648750e4a3ca6ef033"
+          },
+          "uploadedStill": {
+            "file": "jjallang-ticket-booth-first-encounter-v01.png",
+            "sha256": "522de798c9a4e42ad2abd051c90aa2983056aa010adddf9c9001d72a32b6b9b8"
+          }
+        },
+        "observed": "매표소에서 카운터 너머로 몸을 기울이며 휘어진 고철 조각을 내밀고 돌아옴. 보라색 눈과 복장 유지, 머리카락이 따라 움직임. 제품 내 실제 크롭 미검증.",
+        "generatorMark": {
+          "bounds": [
+            282,
+            558,
+            318,
+            601
+          ],
+          "coordinateSystem": "top-left XYXY exclusive; padded union across 30 frames; not crop",
+          "overlap": false
+        },
+        "cropStatus": "HOLD_NOT_SET"
+      }
+    ]
   }
 }
