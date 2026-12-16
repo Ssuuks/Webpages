@@ -3,7 +3,7 @@
   "batch": "BT-ART-03",
   "category": "common-foes",
   "baseMain": "c5f5f772ec99f2c5ca00a13e3be0149fc172f4b0",
-  "status": "CANDIDATE_NOT_READY",
+  "status": "SUPERSEDED_BY_S05",
   "candidateCount": 4,
   "runtimeReady": false,
   "productApplied": false,
@@ -566,5 +566,7 @@
     "1x": "squad/art-concepts/remaster/batches/BT-ART-03/common/comparison-v02-1x.png",
     "2x": "squad/art-concepts/remaster/batches/BT-ART-03/common/comparison-v02-2x.png"
   },
-  "review": "Minimum 1x/2x raster preview only. No runtime binding or gameplay effects."
+  "review": "Minimum 1x/2x raster preview only. No runtime binding or gameplay effects.",
+  "supersededBy": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/manifest.json",
+  "s05Note": "The old four common candidate sheets remain preserved. Current product bindings were replaced by the explicit BT-S05 derivatives; no original files were deleted."
 }
