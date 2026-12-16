@@ -259,7 +259,7 @@
     },
     "review": {
       "provenance": "Gemini 원본 GIF 바이트. 재인코딩·크롭·제품 파생 없음.",
-      "approval": "2026-12-15 15:46 KST 사용자가 v08을 메인 연출로 채택. v05 숲길은 보존 후보로 유지.",
+      "approval": "2026-12-15 15:46 KST 사용자가 v08을 메인 연출로 채택. v05 숲길은 보존 후보로 유지. 2026-12-16 KST 사용자가 전신 v09를 별도 채택. 배경 메인 v08은 유지.",
       "production": "NOT_TESTED"
     },
     "images": [
@@ -307,6 +307,52 @@
           "sourceUnchanged": true,
           "bottomCrop": "NO",
           "note": "원본 유지. 재생이나 제품 파생 별도 검수."
+        }
+      },
+      {
+        "assetId": "br_a1_sprite_walk_cutout_v09",
+        "path": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09.gif",
+        "role": "fullbody-chroma-key-source",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "userAdopted": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": false,
+        "sha256": "34886aae180921231335a6ec52886203995983539806e5c49c82ca59b1ec4248",
+        "gitBlobSha": "ae75d79a9b8280ea13327ba00537a5fa9521e2a5",
+        "bytes": 2846697,
+        "observedMotion": "숲길 v05 동작을 기준으로 제작한 민트 단색 배경 원본. 부츠까지 보이는 전신 보행, 원본은 불투명.",
+        "framing": {
+          "kind": "fullbody",
+          "camera": "고정 전신",
+          "background": "민트 단색"
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            280,
+            559,
+            318,
+            601
+          ],
+          "method": "우하단 표시 검토 영역, 원본 좌상단 기준. 마스크 아님.",
+          "sourceModified": false
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "NO",
+          "note": "투명 파생 및 제품 적용 별도."
         }
       }
     ]
