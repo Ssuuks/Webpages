@@ -4,6 +4,7 @@ Fixtures: one previous victory and first settlement via existing A01 owners. No 
 test hooks, fake DOM, or persistent user saves. Screenshots go to UX_REVIEW_DIR.
 """
 import os
+import re
 from pathlib import Path
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, expect, sync_playwright
 
@@ -77,7 +78,8 @@ with sync_playwright() as pw:
         expect(page.locator("#scrTown")).to_be_hidden()
         expect(page.locator("#townWorld")).to_be_hidden()
         def shot(name):
-            page.screenshot(path=str(out/f"{width}x{height}-{name}.png"),animations="disabled")
+            safe_name = re.sub(r"[^A-Za-z0-9._-]+", "-", name).strip("-")
+            page.screenshot(path=str(out/f"{width}x{height}-{safe_name}.png"),animations="disabled")
         # A progressed fixture may show a normal existing boot notice. Use its
         # real button, not forced clicks or mutation of the product DOM.
         allowed_notices = {
