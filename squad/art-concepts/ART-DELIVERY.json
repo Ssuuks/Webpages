@@ -2700,11 +2700,12 @@
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
         "feature:VN02",
         "feature:AS01",
-        "source:squad/art-concepts/common-emblem/manifest.json"
+        "source:squad/art-concepts/common-emblem/manifest.json",
+        "source:squad/assets/ui/manifest.json"
       ],
       "owner": "UX",
       "status": "READY",
-      "notes": "출격/재시도/다음/닫기/탭/스킵 등 최소 허브·장면·결과의 공용 버튼 표현. 텍스트 DOM은 가능하나 버튼 조작은 UX 책임; 신규 독립 이미지 묶음 의무 아님. 구 코드 추출/표현 비교 후보: squad/assets/view.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: 기존 코드 기반 DOM 텍스트/도형 버튼; 기능 및 접근성 실제 검수 별도.\n2026-12-15 현행화: [별도 디자인 정본] 2026-12-15 정식/약식 부대 문장 채택. 기존 UI fallback 승인 유지; 공통 문장 자체의 제품 슬롯/크롭/가독성 검수는 별도."
+      "notes": "출격/재시도/다음/닫기/탭/스킵 등 최소 허브·장면·결과의 공용 버튼 표현. 텍스트 DOM은 가능하나 버튼 조작은 UX 책임; 신규 독립 이미지 묶음 의무 아님. 구 코드 추출/표현 비교 후보: squad/assets/view.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: 기존 코드 기반 DOM 텍스트/도형 버튼; 기능 및 접근성 실제 검수 별도.\n2026-12-15 현행화: [별도 디자인 정본] 2026-12-15 정식/약식 부대 문장 채택. 기존 UI fallback 승인 유지; 공통 문장 자체의 제품 슬롯/크롭/가독성 검수는 별도.\n2026-12-15 UX-A: 공통 UI 후보 라이브러리 squad/assets/ui/manifest.json 및 독립 Gallery 연결. 후보 제작/사용자 채택/제품 적용 상태는 분리; 기존 READY 및 runtime binding 변경 없음."
     },
     {
       "demandId": "demand.battle.foe.runner.default",
@@ -4298,11 +4299,12 @@
       "refs": [
         "world:C1-P01",
         "source:squad/art-concepts/remaster/batches/A58/manifest.json",
-        "source:squad/work/village-design/VD06.md#v1"
+        "source:squad/work/village-design/VD06.md#v1",
+        "source:squad/art-concepts/remaster/batches/A60/manifest.json"
       ],
       "owner": "VD",
       "status": "READY",
-      "notes": "정착 장면 완료 후 V1 한 화면. 고정 시설과 경계 포함."
+      "notes": "정착 장면 완료 후 V1 한 화면. 사용자 채택 원경 수정본과 고정 시설 포함."
     },
     {
       "demandId": "demand.ui.town.v1.camp-icons",
@@ -14417,6 +14419,53 @@
         ],
         "approvalRef": "squad/work/product-design/AP-VN-BG.md"
       }
+    },
+    {
+      "assetId": "product.background.town.v1.1154e80dbabd",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A60/manifest.json",
+        "recordId": "v1NoArch",
+        "commit": "175aa25db9a4f02994dd7427c9cfc74437177202"
+      },
+      "file": {
+        "path": "squad/assets/town/v1.webp",
+        "mime": "image/webp",
+        "bytes": 692426,
+        "sha256": "4cc67fcb838f33d9d3e26b7b9c1461514f97bcdfbadf70380d82f7e6b9dcfc7c",
+        "gitBlobSha": "1154e80dbabdcc40d77146a97ee8eaef5be65edb",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-v1",
+        "variant": "V1-no-arch-v01"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/village-design/VD06.md#v1-배경-교체"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/remaster/batches/A60/manifest.json",
+            "recordId": "v1NoArch",
+            "commit": "175aa25db9a4f02994dd7427c9cfc74437177202"
+          }
+        ],
+        "approvalRef": "squad/work/village-design/VD06.md#v1-배경-교체"
+      }
     }
   ],
   "bindings": [
@@ -15721,8 +15770,8 @@
       "assetKey": "background.town.v1",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "product.background.town.v1.a4f95da28bd5",
-      "approvalRef": "squad/work/village-design/VD06.md#v1"
+      "assetId": "product.background.town.v1.1154e80dbabd",
+      "approvalRef": "squad/work/village-design/VD06.md#v1-배경-교체"
     },
     {
       "demandId": "demand.ui.town.v1.camp-icons",

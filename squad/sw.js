@@ -1,17 +1,17 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.112.8';
+const VERSION = 'squad-v2.112.9';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   // BT-S06-A: #436 serious expressions; only the skill UI consumes these sources.
-  './art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp',
   './art-concepts/br-character/bori/bori-vn-serious-v01.webp',
-  './art-concepts/br-character/nabi/nabi-vn-serious-v01.webp',
-  './art-concepts/br-character/moru-sol/fox-vn-serious-v01.webp',
-  './art-concepts/br-character/penguin/penguin-vn-serious-v01.webp',
   './art-concepts/br-character/cat/cat-vn-serious-v01.webp',
-  './art-concepts/br-character/sprite/sprite-vn-serious-v01.webp',
+  './art-concepts/br-character/moru-sol/fox-vn-serious-v01.webp',
+  './art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp',
+  './art-concepts/br-character/nabi/nabi-vn-serious-v01.webp',
   './art-concepts/br-character/newt/newt-vn-serious-v01.webp',
+  './art-concepts/br-character/penguin/penguin-vn-serious-v01.webp',
   './art-concepts/br-character/puppy/puppy-vn-serious-v01.webp',
+  './art-concepts/br-character/sprite/sprite-vn-serious-v01.webp',
   './assets/vn-pose.js', './assets/vn-pose-registry.js',
   // AP-VN-POSE: all approved full-body expressions in the product export and offline shell.
   './art-concepts/br-character/bori/bori-vn-pose-happy-v01.webp',
@@ -153,7 +153,7 @@ const SHELL = [
 ];
 // 큰 원화는 해당 단계 마을을 열 때 오프라인 캐시에 담는다.
 const TOWN_PLATES = new Set([
-  './assets/town/vd06.webp', './assets/town/vd07.webp', './assets/town/camp-tabs.png', './assets/town/camp-dock-frame-v06.webp', './assets/town/camp-nav-icons-v06.webp', './assets/town/camp-panel-v06.webp', './assets/town/camp-plaque-v06.webp', './assets/town/camp-sortie-v06.webp',
+  './assets/town/vd06.webp', './assets/town/vd07.webp', './assets/town/v1.webp', './assets/town/camp-tabs.png', './assets/town/camp-dock-frame-v06.webp', './assets/town/camp-nav-icons-v06.webp', './assets/town/camp-panel-v06.webp', './assets/town/camp-plaque-v06.webp', './assets/town/camp-sortie-v06.webp',
   './assets/town/scene-tent.webp', './assets/town/scene-wood.webp',
   './assets/town/scene-stone.webp', './assets/town/scene-steel.webp',
 ].map((path) => new URL(path, self.registration.scope).href));
