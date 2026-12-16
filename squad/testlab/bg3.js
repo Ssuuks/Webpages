@@ -2,6 +2,7 @@
  // draw order, animation, procedural atlas and BR projection consumer.
 import {createRenderer} from '../assets/render.js';
 import {createHDSource} from '../assets/pix/hd.js';
+import {matrixHDSource} from '../assets/pix/matrix.js';
 import {infantrySource} from './bg3-infantry.js';
 
 // No approved PNG sheet/environment bindings are admitted into the BG3 baseline.
@@ -9,14 +10,16 @@ import {infantrySource} from './bg3-infantry.js';
 export function createBG3CodeSource(){
   return createHDSource({}, {enabled:false});
 }
-export function createBG3PilotSource({heroWalkSources=null}={}){
-  const entries=new Map([['soldier',infantrySource()]]);
-  if(heroWalkSources)for(const [name,source] of heroWalkSources)entries.set(name,source);
-  const names=()=>[...entries.keys()];
-  return {enabled:true,get:n=>entries.get(n)||null,names,boot:names,regionOf:()=>'',load:async names=>names.filter(n=>entries.has(n)),loadEnv:async()=>null,hasEnv:()=>false,loaded:names(),failed:[]};
+export function createBG3PilotSource({heroWalkSources=null,...extra} = {}){
+  const sources=new Map([['soldier',infantrySource()]]);
+  for(const [id,source] of [...Object.entries(extra), ...(heroWalkSources??[])]) {
+    sources.set(id,source?.px ? source : matrixHDSource(source));
+  }
+  const names=()=>[...sources.keys()];
+  return {enabled:true,get:n=>sources.get(n)??null,names,boot:names,regionOf:()=>'',load:async ns=>ns.filter(n=>sources.has(n)),loadEnv:async()=>null,hasEnv:()=>false,loaded:names(),failed:[]};
 }
-export function createBG3Renderer(canvas,pilot=false,{heroWalkSources=null}={}){
-  if(pilot)return createRenderer(canvas,{hdSource:createBG3PilotSource({heroWalkSources}),bg3Pilot:true});
+export function createBG3Renderer(canvas,pilot=false,decorateSource=source=>source,gateRail,extra){
+  if(pilot)return createRenderer(canvas,{hdSource:decorateSource(createBG3PilotSource(extra)),bg3Pilot:true,gateRail});
   const renderer=createRenderer(canvas,{hdSource:createBG3CodeSource()});
   // Also turn off the painted P01 far-ground override, which is gated on hdOn.
   renderer.setHD(false);

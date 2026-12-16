@@ -805,6 +805,10 @@ export function createRenderer(cvs, opt = {}) {
   // opt.hdSource: 개발 검수(Test Lab ?std=1 — BT-S03 표준 스프라이트를 실제 전투에 겹쳐 본다)만 쓴다. 제품은 넘기지 않아 늘 아래 기본 원본
   const hdSrc = opt.hdSource || createHDSource(undefined, { enabled: hdParam !== '0' });
   const atlas = createAtlas({ groupOf: biomeGroup, hd: hdSrc });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
+  // Optional Test Lab skin only; cached once, never changes gate geometry or labels.
+  const gateRail = opt.gateRail ? atlas.rasterRec('lab:gate-rail',opt.gateRail,true) : null;
+  const labFacilities = opt.labFacilityRasters ? new Map(Object.entries(opt.labFacilityRasters()).map(([key,raster]) =>
+    [key,atlas.rasterRec('lab:facility:'+key,()=>raster,true)])) : null;
   const facilityArt = new Map();
   for(const id of FACILITY_ART_IDS) for(let lv=1;lv<=3;lv++){
     const key=id+':'+lv;
@@ -2299,6 +2303,17 @@ export function createRenderer(cvs, opt = {}) {
     trap(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy);
     const barH = face.ay - face.dy;
     if (barH >= 2) {
+      if (gateRail && curBid === 'desert' && !lowFx() && barH >= 3) {
+        const x = Math.min(face.ax,face.dx), w = Math.max(face.bx,face.cx) - x;
+        if (w > 0) {
+          // Only the existing beam interior is painted. All indicators stay in front.
+          ctx.save();
+          ctx.beginPath(); ctx.moveTo(face.ax,face.ay); ctx.lineTo(face.bx,face.ay);
+          ctx.lineTo(face.cx,face.dy); ctx.lineTo(face.dx,face.dy); ctx.closePath(); ctx.clip();
+          ctx.drawImage(gateRail.img,gateRail.sx,gateRail.sy,gateRail.w,gateRail.h,x,face.dy,w,barH);
+          ctx.restore();
+        }
+      }
       const n = Math.max(2, Math.floor((face.bx - face.ax) / 4));
       const yb = Math.round((face.ay + face.dy) / 2) - 1;
       for (let i = 0; i < n; i++) {
@@ -5268,15 +5283,19 @@ export function createRenderer(cvs, opt = {}) {
       for(const f of [...s.raid.facilities].sort((a,b)=>b.z-a.z)){
         const art=facilityArt.get(f.id+':'+f.level); if(!art)continue;
         const btFac=f.level===1&&atlas.isHD('bt_fac_'+f.id)?'bt_fac_'+f.id:'';   // AP-BT 시설 1단계 그림(없으면 예전 그림)
+        const broken=f.state==='BROKEN', inactive=f.state==='INACTIVE'||!f.active;
+        const labArt = labFacilities?.get(f.id+':'+f.level+':'+(broken?'broken':f.maxHp>0&&f.hp<=f.maxHp*.5?'damaged':'intact'));
         for(const [dx,dz] of f.parts||[[0,0]]){
           if(!project(view,f.x+dx,0,f.z+dz))continue;
           const w=Math.max(3,Math.round((f.id==='barricade'?2.8:1.65)*P.s)),h=Math.max(3,Math.round(btFac?w:w*art.h/art.w));
           const x=Math.round(P.x-w/2),y=Math.round(P.y-h);
           if(x+w<0||x>=BW||y>=BH||y+h<0)continue;
           ctx.save();
-          const broken=f.state==='BROKEN', inactive=f.state==='INACTIVE'||!f.active;
           ctx.globalAlpha=broken?.43:inactive?.55:1;
-          if(!btFac||!atlas.fill(ctx,btFac,0,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h))ctx.drawImage(art.img,art.sx,art.sy,art.w,art.h,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h);
+          if(labArt){
+            // Square 3× atlas frame replaces only the lower, existing footprint.
+            ctx.drawImage(labArt.img,labArt.sx,labArt.sy,labArt.w,labArt.h,x,P.y-w,w,w);
+          }else if(!btFac||!atlas.fill(ctx,btFac,0,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h))ctx.drawImage(art.img,art.sx,art.sy,art.w,art.h,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h);
           ctx.globalAlpha=1;
           if(!inactive&&!broken){
             ctx.fillStyle='#241A2C';ctx.fillRect(x,y-3,w,2);

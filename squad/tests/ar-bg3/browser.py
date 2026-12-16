@@ -25,12 +25,13 @@ with sync_playwright() as pw:
                 page.locator("#troops").fill(str(count))
                 page.locator("#run").click()
                 if mode=="bg3-pilot":
-                    page.wait_for_function("""count => {
-                        const lab = window.__bg3Lab?.();
-                        return lab?.paused && lab.view.tick === 0 && lab.display.tick === 0
-                            && lab.view.n === count && lab.display.n === count
-                            && !!lab.info.bg3Formation;
-                    }""",arg=count)
+                    # Reset clears presentation until the next RAF; wait for the
+                    # newly launched run's first paint, not a fixed sleep.
+                    page.wait_for_function("""count=>{
+                        const run=window.__bg3Lab?.();
+                        return run?.paused && run.display.tick===0 &&
+                            run.display.n===count && run.info.bg3Formation != null;
+                    }""",arg=count,timeout=15000)
                 start=page.evaluate("window.__bg3Lab()")
                 assert start["mode"]==mode and start["paused"],start
                 assert start["view"]["n"]==count,start
