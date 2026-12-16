@@ -1,0 +1,59 @@
+"""BG3-01: same real BR session and exact ticks, product versus code atlas.
+No product boot or saved-game writes. Screenshots are evidence, not visual approval."""
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+out=Path(os.environ.get("BG3_REVIEW_DIR","bg3-review"))
+out.mkdir(parents=True,exist_ok=True)
+base=os.environ.get("SQUAD_URL","http://127.0.0.1:8060/squad/").rstrip("/")
+errors=[]
+with sync_playwright() as pw:
+    browser=pw.chromium.launch()
+    for w,h in [(320,568),(360,640),(390,844)]:
+        snapshots={}
+        for mode in ["product","bg3-code"]:
+            context=browser.new_context(viewport={"width":w,"height":h},
+                is_mobile=True,has_touch=True,device_scale_factor=2,service_workers="block")
+            page=context.new_page()
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            page.route("https://fonts.googleapis.com/**",lambda route:route.fulfill(
+                status=200,content_type="text/css",body=""))
+            page.goto(f"{base}/testlab/index.html?scenario=stage&level=1&troops=11&weapon=rifle&auto=0&hdArt=1&hold=1&bg3={int(mode=='bg3-code')}")
+            page.wait_for_function("window.__bg3Lab?.()?.paused && document.getElementById('status').textContent.startsWith('실행')",timeout=60000)
+            for count in [11,205]:
+                page.locator("#troops").fill(str(count))
+                page.locator("#run").click()
+                start=page.evaluate("window.__bg3Lab()")
+                assert start["mode"]==mode and start["paused"],start
+                assert start["view"]["n"]==count,start
+                assert start["display"]["n"]==count,start
+                if mode=="bg3-code":
+                    assert not start["hd"]["enabled"] and not start["hd"]["on"],start["hd"]
+                    assert not start["hd"]["sheets"] and not start["hd"]["loaded"],start["hd"]
+                    assert page.locator("#std").is_disabled() and page.locator("#hdArt").is_disabled()
+                else:
+                    assert start["hd"]["enabled"] and start["hd"]["on"],start["hd"]
+                page.evaluate("() => {for(let i=0;i<60;i++)document.getElementById('step').click();}")
+                end=page.evaluate("window.__bg3Lab()")
+                assert end["paused"] and end["view"]["tick"]==start["view"]["tick"]+60,end
+                assert end["display"]["tick"]==end["view"]["tick"],end
+                ink=page.locator("#cv").evaluate("""c=>{
+                    const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+                    const colors=new Set(); for(let i=0;i<d.length;i+=64)
+                    colors.add(d[i]+','+d[i+1]+','+d[i+2]); return colors.size;
+                }""")
+                assert ink>8,(w,h,mode,count,ink)
+                page.locator("#cv").screenshot(path=str(out/f"{w}x{h}-{mode}-n{count}-tick60.png"))
+                key=(count,mode)
+                snapshots[key]=(start["view"],end["view"])
+                print(w,h,mode,count,"tick",end["view"]["tick"],"camera",end["info"]["camera"],"colors",ink)
+            assert page.evaluate("localStorage.length")==0
+            assert page.evaluate("sessionStorage.length")==0
+            assert page.evaluate("async()=> (await indexedDB.databases()).length")==0
+            context.close()
+        for count in [11,205]:
+            assert snapshots[count,"product"]==snapshots[count,"bg3-code"],(w,h,count,"BR projection mismatch")
+    browser.close()
+assert not errors,errors
+print("BG3-01 same-tick projection parity + canvas + storage isolation PASS")
