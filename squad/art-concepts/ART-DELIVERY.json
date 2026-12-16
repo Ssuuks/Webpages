@@ -2700,11 +2700,12 @@
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
         "feature:VN02",
         "feature:AS01",
-        "source:squad/art-concepts/common-emblem/manifest.json"
+        "source:squad/art-concepts/common-emblem/manifest.json",
+        "source:squad/assets/ui/manifest.json"
       ],
       "owner": "UX",
       "status": "READY",
-      "notes": "출격/재시도/다음/닫기/탭/스킵 등 최소 허브·장면·결과의 공용 버튼 표현. 텍스트 DOM은 가능하나 버튼 조작은 UX 책임; 신규 독립 이미지 묶음 의무 아님. 구 코드 추출/표현 비교 후보: squad/assets/view.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: 기존 코드 기반 DOM 텍스트/도형 버튼; 기능 및 접근성 실제 검수 별도.\n2026-12-15 현행화: [별도 디자인 정본] 2026-12-15 정식/약식 부대 문장 채택. 기존 UI fallback 승인 유지; 공통 문장 자체의 제품 슬롯/크롭/가독성 검수는 별도."
+      "notes": "출격/재시도/다음/닫기/탭/스킵 등 최소 허브·장면·결과의 공용 버튼 표현. 텍스트 DOM은 가능하나 버튼 조작은 UX 책임; 신규 독립 이미지 묶음 의무 아님. 구 코드 추출/표현 비교 후보: squad/assets/view.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: 기존 코드 기반 DOM 텍스트/도형 버튼; 기능 및 접근성 실제 검수 별도.\n2026-12-15 현행화: [별도 디자인 정본] 2026-12-15 정식/약식 부대 문장 채택. 기존 UI fallback 승인 유지; 공통 문장 자체의 제품 슬롯/크롭/가독성 검수는 별도.\n2026-12-15 UX-A: 공통 UI 후보 라이브러리 squad/assets/ui/manifest.json 및 독립 Gallery 연결. 후보 제작/사용자 채택/제품 적용 상태는 분리; 기존 READY 및 runtime binding 변경 없음."
     },
     {
       "demandId": "demand.battle.foe.runner.default",
@@ -4304,11 +4305,12 @@
       "refs": [
         "world:C1-P01",
         "source:squad/art-concepts/remaster/batches/A58/manifest.json",
-        "source:squad/work/village-design/VD06.md#v1"
+        "source:squad/work/village-design/VD06.md#v1",
+        "source:squad/art-concepts/remaster/batches/A60/manifest.json"
       ],
       "owner": "VD",
       "status": "READY",
-      "notes": "정착 장면 완료 후 V1 한 화면. 고정 시설과 경계 포함."
+      "notes": "정착 장면 완료 후 V1 한 화면. 사용자 채택 원경 수정본과 고정 시설 포함."
     },
     {
       "demandId": "demand.ui.town.v1.camp-icons",
@@ -14425,6 +14427,53 @@
       }
     },
     {
+      "assetId": "product.background.town.v1.1154e80dbabd",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A60/manifest.json",
+        "recordId": "v1NoArch",
+        "commit": "175aa25db9a4f02994dd7427c9cfc74437177202"
+      },
+      "file": {
+        "path": "squad/assets/town/v1.webp",
+        "mime": "image/webp",
+        "bytes": 692426,
+        "sha256": "4cc67fcb838f33d9d3e26b7b9c1461514f97bcdfbadf70380d82f7e6b9dcfc7c",
+        "gitBlobSha": "1154e80dbabdcc40d77146a97ee8eaef5be65edb",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-v1",
+        "variant": "V1-no-arch-v01"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/village-design/VD06.md#v1-배경-교체"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/remaster/batches/A60/manifest.json",
+            "recordId": "v1NoArch",
+            "commit": "175aa25db9a4f02994dd7427c9cfc74437177202"
+          }
+        ],
+        "approvalRef": "squad/work/village-design/VD06.md#v1-배경-교체"
+      }
+    },
+    {
       "assetId": "ap-bt.battle.ally.soldier.default.69e556275985",
       "category": "sprite",
       "owner": "combat",
@@ -19612,6 +19661,3942 @@
           }
         ]
       }
+    },
+    {
+      "assetId": "ap-bt.battle.boss.uragi.normal.6260f3808745",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp",
+        "recordId": "br_bv_urak_boss_tier_board_final",
+        "commit": "e83be182cb79b2480b5c744bf5b17971da1c764a"
+      },
+      "file": {
+        "path": "squad/assets/battle-art/hd/battle.boss.uragi.normal.png",
+        "mime": "image/png",
+        "bytes": 178256,
+        "sha256": "6260f38087450f01110b5e55584bba042676bc39824b179c4b6927b365542c2a",
+        "gitBlobSha": "0d450231586ef7ec3bc28f9f53256146e3b8b223",
+        "width": 1210,
+        "height": 106
+      },
+      "semantic": {
+        "subjectId": "boss"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-04/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/boss.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp",
+            "recordId": "br_bv_urak_boss_tier_board_final",
+            "commit": "e83be182cb79b2480b5c744bf5b17971da1c764a"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
+            "recordId": "boss",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.8773584905660378
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 6.6415,
+          "height": 6.4,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 1,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              110,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              220,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              330,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "windup",
+            "rect": [
+              440,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "slam",
+            "rect": [
+              550,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "roar_0",
+            "rect": [
+              660,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 125
+          },
+          {
+            "id": "roar_1",
+            "rect": [
+              770,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 125
+          },
+          {
+            "id": "stomp_up",
+            "rect": [
+              880,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 167
+          },
+          {
+            "id": "stomp_down",
+            "rect": [
+              990,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 167
+          },
+          {
+            "id": "dead",
+            "rect": [
+              1100,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          }
+        ],
+        "clips": [
+          {
+            "id": "boss.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.windup",
+            "sequence": [
+              "windup"
+            ],
+            "loop": false,
+            "facing": "front"
+          },
+          {
+            "id": "boss.slam",
+            "sequence": [
+              "slam"
+            ],
+            "loop": false,
+            "facing": "front"
+          },
+          {
+            "id": "boss.roar",
+            "sequence": [
+              "roar_0",
+              "roar_1"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.stomp",
+            "sequence": [
+              "stomp_up",
+              "stomp_down"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.dead",
+            "sequence": [
+              "dead"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.boss.bingsu.normal.1d0947873322",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp",
+        "recordId": "br_bv_bingsu_boss_tier_board_v05",
+        "commit": "93c7399141e22b08ab55477a45aa2a0ee1ed7fb7"
+      },
+      "file": {
+        "path": "squad/assets/battle-art/hd/battle.boss.bingsu.normal.png",
+        "mime": "image/png",
+        "bytes": 121740,
+        "sha256": "1d094787332299c049c7cbf09aa1ffbb54e449b963634afd5629f224c7d8c2f9",
+        "gitBlobSha": "5f37be58fbe25591f4533245a92a3aad32c01b17",
+        "width": 1210,
+        "height": 106
+      },
+      "semantic": {
+        "subjectId": "boss_snow"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-04/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/boss.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp",
+            "recordId": "br_bv_bingsu_boss_tier_board_v05",
+            "commit": "93c7399141e22b08ab55477a45aa2a0ee1ed7fb7"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
+            "recordId": "boss",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.8773584905660378
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 6.6415,
+          "height": 6.4,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 1,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              110,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              220,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              330,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "windup",
+            "rect": [
+              440,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "slam",
+            "rect": [
+              550,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "roar_0",
+            "rect": [
+              660,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 125
+          },
+          {
+            "id": "roar_1",
+            "rect": [
+              770,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 125
+          },
+          {
+            "id": "stomp_up",
+            "rect": [
+              880,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 167
+          },
+          {
+            "id": "stomp_down",
+            "rect": [
+              990,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 167
+          },
+          {
+            "id": "dead",
+            "rect": [
+              1100,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          }
+        ],
+        "clips": [
+          {
+            "id": "boss.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.windup",
+            "sequence": [
+              "windup"
+            ],
+            "loop": false,
+            "facing": "front"
+          },
+          {
+            "id": "boss.slam",
+            "sequence": [
+              "slam"
+            ],
+            "loop": false,
+            "facing": "front"
+          },
+          {
+            "id": "boss.roar",
+            "sequence": [
+              "roar_0",
+              "roar_1"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.stomp",
+            "sequence": [
+              "stomp_up",
+              "stomp_down"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.dead",
+            "sequence": [
+              "dead"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.boss.wajangchang.normal.2038ecfa6bf8",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
+        "recordId": "br_bv_jangchang_boss_tier_board_final",
+        "commit": "e32856e1668acdcd2a2b8d8084ba4e956060600c"
+      },
+      "file": {
+        "path": "squad/assets/battle-art/hd/battle.boss.wajangchang.normal.png",
+        "mime": "image/png",
+        "bytes": 167239,
+        "sha256": "2038ecfa6bf84213120859e2acb0df83e967733d02138bee68e6d66275ecd642",
+        "gitBlobSha": "434a44af0cc18ebe8f8e6f3c4f3bbc275f5e3ea0",
+        "width": 1210,
+        "height": 106
+      },
+      "semantic": {
+        "subjectId": "boss_city"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-04/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/boss.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
+            "recordId": "br_bv_jangchang_boss_tier_board_final",
+            "commit": "e32856e1668acdcd2a2b8d8084ba4e956060600c"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
+            "recordId": "boss",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.8773584905660378
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 6.6415,
+          "height": 6.4,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 1,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              110,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              220,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              330,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "windup",
+            "rect": [
+              440,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "slam",
+            "rect": [
+              550,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "roar_0",
+            "rect": [
+              660,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 125
+          },
+          {
+            "id": "roar_1",
+            "rect": [
+              770,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 125
+          },
+          {
+            "id": "stomp_up",
+            "rect": [
+              880,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 167
+          },
+          {
+            "id": "stomp_down",
+            "rect": [
+              990,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 167
+          },
+          {
+            "id": "dead",
+            "rect": [
+              1100,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          }
+        ],
+        "clips": [
+          {
+            "id": "boss.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.windup",
+            "sequence": [
+              "windup"
+            ],
+            "loop": false,
+            "facing": "front"
+          },
+          {
+            "id": "boss.slam",
+            "sequence": [
+              "slam"
+            ],
+            "loop": false,
+            "facing": "front"
+          },
+          {
+            "id": "boss.roar",
+            "sequence": [
+              "roar_0",
+              "roar_1"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.stomp",
+            "sequence": [
+              "stomp_up",
+              "stomp_down"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.dead",
+            "sequence": [
+              "dead"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.boss.ppogeuli.normal.0bea4a8320e0",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp",
+        "recordId": "br_bv_bogeul_boss_tier_board_v05",
+        "commit": "ee4238c1294368221dccf0d0cafc3d13eae81a3d"
+      },
+      "file": {
+        "path": "squad/assets/battle-art/hd/battle.boss.ppogeuli.normal.png",
+        "mime": "image/png",
+        "bytes": 188463,
+        "sha256": "0bea4a8320e0a9588569cab3ffef880212397b79d8b0690e90919ec57688113b",
+        "gitBlobSha": "d0ca79216472bf314092ee9014b0acbec20d75c8",
+        "width": 1210,
+        "height": 106
+      },
+      "semantic": {
+        "subjectId": "boss_forest"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-04/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/boss.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp",
+            "recordId": "br_bv_bogeul_boss_tier_board_v05",
+            "commit": "ee4238c1294368221dccf0d0cafc3d13eae81a3d"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
+            "recordId": "boss",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.8773584905660378
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 6.6415,
+          "height": 6.4,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 1,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              110,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              220,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              330,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "windup",
+            "rect": [
+              440,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "slam",
+            "rect": [
+              550,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "roar_0",
+            "rect": [
+              660,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 125
+          },
+          {
+            "id": "roar_1",
+            "rect": [
+              770,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 125
+          },
+          {
+            "id": "stomp_up",
+            "rect": [
+              880,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 167
+          },
+          {
+            "id": "stomp_down",
+            "rect": [
+              990,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 167
+          },
+          {
+            "id": "dead",
+            "rect": [
+              1100,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          }
+        ],
+        "clips": [
+          {
+            "id": "boss.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.windup",
+            "sequence": [
+              "windup"
+            ],
+            "loop": false,
+            "facing": "front"
+          },
+          {
+            "id": "boss.slam",
+            "sequence": [
+              "slam"
+            ],
+            "loop": false,
+            "facing": "front"
+          },
+          {
+            "id": "boss.roar",
+            "sequence": [
+              "roar_0",
+              "roar_1"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.stomp",
+            "sequence": [
+              "stomp_up",
+              "stomp_down"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.dead",
+            "sequence": [
+              "dead"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.boss.hareuruk.normal.845196927a99",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-boss/hareuruk/hareuruk-boss-king-v01.webp",
+        "recordId": "br_bv_hareuruk_boss_king_v01",
+        "commit": "5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0"
+      },
+      "file": {
+        "path": "squad/assets/battle-art/hd/battle.boss.hareuruk.normal.png",
+        "mime": "image/png",
+        "bytes": 172477,
+        "sha256": "845196927a99dc0f36e734f46570fbf822606acbf021f4d6ffa418a9d8a7b215",
+        "gitBlobSha": "ae79b270f6cffcb6793909fd11fc6f85ea123807",
+        "width": 1210,
+        "height": 106
+      },
+      "semantic": {
+        "subjectId": "boss_lava"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-04/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/boss.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/hareuruk/hareuruk-boss-king-v01.webp",
+            "recordId": "br_bv_hareuruk_boss_king_v01",
+            "commit": "5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
+            "recordId": "boss",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.8773584905660378
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 6.6415,
+          "height": 6.4,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 1,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              110,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              220,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              330,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "windup",
+            "rect": [
+              440,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "slam",
+            "rect": [
+              550,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "roar_0",
+            "rect": [
+              660,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 125
+          },
+          {
+            "id": "roar_1",
+            "rect": [
+              770,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 125
+          },
+          {
+            "id": "stomp_up",
+            "rect": [
+              880,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 167
+          },
+          {
+            "id": "stomp_down",
+            "rect": [
+              990,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 167
+          },
+          {
+            "id": "dead",
+            "rect": [
+              1100,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          }
+        ],
+        "clips": [
+          {
+            "id": "boss.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.windup",
+            "sequence": [
+              "windup"
+            ],
+            "loop": false,
+            "facing": "front"
+          },
+          {
+            "id": "boss.slam",
+            "sequence": [
+              "slam"
+            ],
+            "loop": false,
+            "facing": "front"
+          },
+          {
+            "id": "boss.roar",
+            "sequence": [
+              "roar_0",
+              "roar_1"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.stomp",
+            "sequence": [
+              "stomp_up",
+              "stomp_down"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.dead",
+            "sequence": [
+              "dead"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.boss.gomgom.normal.0405e59b21f2",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-boss/gomgom/gomgom-boss-king-v02.webp",
+        "recordId": "br_bv_gomgom_boss_king_v02",
+        "commit": "5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0"
+      },
+      "file": {
+        "path": "squad/assets/battle-art/hd/battle.boss.gomgom.normal.png",
+        "mime": "image/png",
+        "bytes": 160635,
+        "sha256": "0405e59b21f23cc7b6df0f397aac21c7ac06825f212751ec0acfd89fa97e45a5",
+        "gitBlobSha": "76c77c7c43d9a972126c6039463098e29aafd3b4",
+        "width": 1210,
+        "height": 106
+      },
+      "semantic": {
+        "subjectId": "boss_park"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-04/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/bosses-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/boss.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-boss/gomgom/gomgom-boss-king-v02.webp",
+            "recordId": "br_bv_gomgom_boss_king_v02",
+            "commit": "5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
+            "recordId": "boss",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.8773584905660378
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 6.6415,
+          "height": 6.4,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 1,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              110,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              220,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              330,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 250
+          },
+          {
+            "id": "windup",
+            "rect": [
+              440,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "slam",
+            "rect": [
+              550,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "roar_0",
+            "rect": [
+              660,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 125
+          },
+          {
+            "id": "roar_1",
+            "rect": [
+              770,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 125
+          },
+          {
+            "id": "stomp_up",
+            "rect": [
+              880,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 167
+          },
+          {
+            "id": "stomp_down",
+            "rect": [
+              990,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 167
+          },
+          {
+            "id": "dead",
+            "rect": [
+              1100,
+              0,
+              110,
+              106
+            ],
+            "anchor": [
+              0.5,
+              0.8773584905660378
+            ],
+            "durationMs": 100
+          }
+        ],
+        "clips": [
+          {
+            "id": "boss.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.windup",
+            "sequence": [
+              "windup"
+            ],
+            "loop": false,
+            "facing": "front"
+          },
+          {
+            "id": "boss.slam",
+            "sequence": [
+              "slam"
+            ],
+            "loop": false,
+            "facing": "front"
+          },
+          {
+            "id": "boss.roar",
+            "sequence": [
+              "roar_0",
+              "roar_1"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.stomp",
+            "sequence": [
+              "stomp_up",
+              "stomp_down"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "boss.dead",
+            "sequence": [
+              "dead"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.shield.default.7d5205f08d8d",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p02/shield-concept-v01.png",
+        "recordId": "shield-concept-v01",
+        "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-shield-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 4479,
+        "sha256": "7d5205f08d8d3b033b20bcd5749e32aee26df8e3b89c2d0cf928b4cc2df1c8ca",
+        "gitBlobSha": "7cb2995d8ca96925aab4eb7fbd022eccc21830b5",
+        "width": 168,
+        "height": 30
+      },
+      "semantic": {
+        "subjectId": "bt_foe_shield"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/grunt.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p02/shield-concept-v01.png",
+            "recordId": "shield-concept-v01",
+            "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+            "recordId": "grunt",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 1.092,
+          "height": 1.17,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 2,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              28,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              56,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              84,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "lunge_crouch",
+            "rect": [
+              112,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "lunge_leap",
+            "rect": [
+              140,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          }
+        ],
+        "clips": [
+          {
+            "id": "foe.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.idle",
+            "sequence": [
+              "walk_contactL",
+              "walk_contactR"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.lunge",
+            "sequence": [
+              "lunge_crouch",
+              "lunge_leap"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.ice.default.bfda0d69901a",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p02/ice-concept-v02.png",
+        "recordId": "ice-concept-v02",
+        "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-ice-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 4385,
+        "sha256": "bfda0d69901a48002f9c0519f9798b2474a43f4f3dbd2c84ace3c7a9ddbc301b",
+        "gitBlobSha": "5691d31556ed70a53b7cf5f4b556cf7d587b6a10",
+        "width": 168,
+        "height": 30
+      },
+      "semantic": {
+        "subjectId": "bt_foe_ice"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/grunt.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p02/ice-concept-v02.png",
+            "recordId": "ice-concept-v02",
+            "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+            "recordId": "grunt",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 1.092,
+          "height": 1.17,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 2,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              28,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              56,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              84,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "lunge_crouch",
+            "rect": [
+              112,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "lunge_leap",
+            "rect": [
+              140,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          }
+        ],
+        "clips": [
+          {
+            "id": "foe.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.idle",
+            "sequence": [
+              "walk_contactL",
+              "walk_contactR"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.lunge",
+            "sequence": [
+              "lunge_crouch",
+              "lunge_leap"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.healer.default.358b68b051f6",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p02/medic-concept-v01.png",
+        "recordId": "medic-concept-v01",
+        "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-healer-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 4880,
+        "sha256": "358b68b051f6a9f6160e8a9c5f58d04e740222dbdfb96a87975b13e357cba1c0",
+        "gitBlobSha": "8cf5e9a3c2b43c126a3b9069a1699432caac0da2",
+        "width": 168,
+        "height": 30
+      },
+      "semantic": {
+        "subjectId": "bt_foe_healer"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/grunt.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p02/medic-concept-v01.png",
+            "recordId": "medic-concept-v01",
+            "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+            "recordId": "grunt",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 1.092,
+          "height": 1.17,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 2,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              28,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              56,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              84,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "lunge_crouch",
+            "rect": [
+              112,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "lunge_leap",
+            "rect": [
+              140,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          }
+        ],
+        "clips": [
+          {
+            "id": "foe.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.idle",
+            "sequence": [
+              "walk_contactL",
+              "walk_contactR"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.lunge",
+            "sequence": [
+              "lunge_crouch",
+              "lunge_leap"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.officer.default.6358ef0585e1",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p02/officer-concept-v01.png",
+        "recordId": "officer-concept-v01",
+        "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-officer-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 3880,
+        "sha256": "6358ef0585e1fbe95483cd5af42233747ce60c3855357a23c9627ddbce6b2cea",
+        "gitBlobSha": "9ee1f212a9cde05b45c75ee8cd9ea2c52b7a9d2c",
+        "width": 168,
+        "height": 30
+      },
+      "semantic": {
+        "subjectId": "bt_foe_officer"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/grunt.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p02/officer-concept-v01.png",
+            "recordId": "officer-concept-v01",
+            "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+            "recordId": "grunt",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 1.092,
+          "height": 1.17,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 2,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              28,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              56,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              84,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "lunge_crouch",
+            "rect": [
+              112,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "lunge_leap",
+            "rect": [
+              140,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          }
+        ],
+        "clips": [
+          {
+            "id": "foe.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.idle",
+            "sequence": [
+              "walk_contactL",
+              "walk_contactR"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.lunge",
+            "sequence": [
+              "lunge_crouch",
+              "lunge_leap"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.cannon.default.80e9f0740bab",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p02/mortar-concept-v01.png",
+        "recordId": "mortar-concept-v01",
+        "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-cannon-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 7072,
+        "sha256": "80e9f0740babf1688a8add50d7ce59a5f7d05be887352e4644a310774f0b1fac",
+        "gitBlobSha": "d3de7a7036630d624cfdee24a86c29f51c3751fa",
+        "width": 168,
+        "height": 30
+      },
+      "semantic": {
+        "subjectId": "bt_foe_cannon"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/spit.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p02/mortar-concept-v01.png",
+            "recordId": "mortar-concept-v01",
+            "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/spit.png",
+            "recordId": "spit",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 1.092,
+          "height": 1.17,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 2,
+        "frames": [
+          {
+            "id": "idle_up",
+            "rect": [
+              0,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9333333333333333
+            ],
+            "durationMs": 333
+          },
+          {
+            "id": "idle_down",
+            "rect": [
+              28,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9333333333333333
+            ],
+            "durationMs": 333
+          },
+          {
+            "id": "tell_lean",
+            "rect": [
+              56,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9333333333333333
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "tell_puff",
+            "rect": [
+              84,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9333333333333333
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "tell_spit",
+            "rect": [
+              112,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9333333333333333
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "unused_compat",
+            "rect": [
+              140,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          }
+        ],
+        "clips": [
+          {
+            "id": "spit.idle",
+            "sequence": [
+              "idle_up",
+              "idle_down"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "spit.tell",
+            "sequence": [
+              "tell_lean",
+              "tell_puff",
+              "tell_spit"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.suicide.default.5a3b462e2bed",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p03/city-suicide-v02.webp",
+        "recordId": "br_ap34_p03_city_suicide_v02",
+        "commit": "65b880329af5bcf9e96c3cca98bbb2b92476179b"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-bomb-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 4833,
+        "sha256": "5a3b462e2bed1da6e38febb7ca09923b834f0a1c96fa87a8fc21f0efdf58afe6",
+        "gitBlobSha": "f37684813ee5fe99c230e5f9018810115a09c17c",
+        "width": 168,
+        "height": 30
+      },
+      "semantic": {
+        "subjectId": "bt_foe_bomb"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/grunt.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p03/city-suicide-v02.webp",
+            "recordId": "br_ap34_p03_city_suicide_v02",
+            "commit": "65b880329af5bcf9e96c3cca98bbb2b92476179b"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+            "recordId": "grunt",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 1.092,
+          "height": 1.17,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 2,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              28,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              56,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              84,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "lunge_crouch",
+            "rect": [
+              112,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "lunge_leap",
+            "rect": [
+              140,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          }
+        ],
+        "clips": [
+          {
+            "id": "foe.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.idle",
+            "sequence": [
+              "walk_contactL",
+              "walk_contactR"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.lunge",
+            "sequence": [
+              "lunge_crouch",
+              "lunge_leap"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.cart.default.2fd78dafa425",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p03/city-cart-v02.webp",
+        "recordId": "br_ap34_p03_city_cart_v02",
+        "commit": "65b880329af5bcf9e96c3cca98bbb2b92476179b"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-cart-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 3543,
+        "sha256": "2fd78dafa425be2675cd50eb251f2d19eb7b05b4f57270a6e9baec4f9ba8e955",
+        "gitBlobSha": "84567666d064b3d65bfb16f2cfebe0976d35531e",
+        "width": 168,
+        "height": 30
+      },
+      "semantic": {
+        "subjectId": "bt_foe_cart"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/grunt.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p03/city-cart-v02.webp",
+            "recordId": "br_ap34_p03_city_cart_v02",
+            "commit": "65b880329af5bcf9e96c3cca98bbb2b92476179b"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+            "recordId": "grunt",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 1.092,
+          "height": 1.17,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 2,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              28,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              56,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              84,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "lunge_crouch",
+            "rect": [
+              112,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "lunge_leap",
+            "rect": [
+              140,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          }
+        ],
+        "clips": [
+          {
+            "id": "foe.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.idle",
+            "sequence": [
+              "walk_contactL",
+              "walk_contactR"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.lunge",
+            "sequence": [
+              "lunge_crouch",
+              "lunge_leap"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.contaminated.default.dec6f44dac76",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p04/toxic-concept-v01.png",
+        "recordId": "toxic-concept-v01",
+        "commit": "d2b99263fd181db82e89e56bfb2896396548ea26"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-toxic-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 3931,
+        "sha256": "dec6f44dac768928186a18fb89d7ffe22728f219c07d9c4762051e986b152c13",
+        "gitBlobSha": "1846ae5333c7864fd5696c32df715e76b467dea0",
+        "width": 168,
+        "height": 30
+      },
+      "semantic": {
+        "subjectId": "bt_foe_toxic"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/grunt.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p04/toxic-concept-v01.png",
+            "recordId": "toxic-concept-v01",
+            "commit": "d2b99263fd181db82e89e56bfb2896396548ea26"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+            "recordId": "grunt",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 1.092,
+          "height": 1.17,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 2,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              28,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              56,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              84,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "lunge_crouch",
+            "rect": [
+              112,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "lunge_leap",
+            "rect": [
+              140,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          }
+        ],
+        "clips": [
+          {
+            "id": "foe.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.idle",
+            "sequence": [
+              "walk_contactL",
+              "walk_contactR"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.lunge",
+            "sequence": [
+              "lunge_crouch",
+              "lunge_leap"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.split.default.6365e7b913cd",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p04/split-concept-v01.png",
+        "recordId": "split-concept-v01",
+        "commit": "d2b99263fd181db82e89e56bfb2896396548ea26"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-split-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 4472,
+        "sha256": "6365e7b913cd0d5755011849883dc96b0aa28433f1cc07af2ff50faa67318e91",
+        "gitBlobSha": "0f7c98a8c5d53b9109de296d2bd6b525c52368c9",
+        "width": 168,
+        "height": 30
+      },
+      "semantic": {
+        "subjectId": "bt_foe_split"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/grunt.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p04/split-concept-v01.png",
+            "recordId": "split-concept-v01",
+            "commit": "d2b99263fd181db82e89e56bfb2896396548ea26"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+            "recordId": "grunt",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 1.092,
+          "height": 1.17,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 2,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              28,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              56,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              84,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "lunge_crouch",
+            "rect": [
+              112,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "lunge_leap",
+            "rect": [
+              140,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          }
+        ],
+        "clips": [
+          {
+            "id": "foe.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.idle",
+            "sequence": [
+              "walk_contactL",
+              "walk_contactR"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.lunge",
+            "sequence": [
+              "lunge_crouch",
+              "lunge_leap"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.mycelium.default.878b8cf57bd5",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p04/mycelium-concept-v01.png",
+        "recordId": "mycelium-concept-v01",
+        "commit": "d2b99263fd181db82e89e56bfb2896396548ea26"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-mycelium-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 5351,
+        "sha256": "878b8cf57bd574c760d28feba785eb0251452d1dec48f7999e8de58bed026e55",
+        "gitBlobSha": "02f03cb902b1c5e8a2aad3d0455b4b4ad57970dc",
+        "width": 168,
+        "height": 30
+      },
+      "semantic": {
+        "subjectId": "bt_foe_mycelium"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/grunt.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p04/mycelium-concept-v01.png",
+            "recordId": "mycelium-concept-v01",
+            "commit": "d2b99263fd181db82e89e56bfb2896396548ea26"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+            "recordId": "grunt",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 1.092,
+          "height": 1.17,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 2,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              28,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              56,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              84,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "lunge_crouch",
+            "rect": [
+              112,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "lunge_leap",
+            "rect": [
+              140,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          }
+        ],
+        "clips": [
+          {
+            "id": "foe.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.idle",
+            "sequence": [
+              "walk_contactL",
+              "walk_contactR"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.lunge",
+            "sequence": [
+              "lunge_crouch",
+              "lunge_leap"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.fire.default.f5e31d89cf30",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p05/firez-concept-v04.webp",
+        "recordId": "firez-concept-v04",
+        "commit": "a300c2f6247f47f7b5e41a8701d6115fc43f9bcd"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-firez-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 4432,
+        "sha256": "f5e31d89cf301e33fcce062d80f1a72eb86f6378aefb126d38698cb46fd5e737",
+        "gitBlobSha": "9c6ff5d1f39b6fbce62c47ad0cbb74fc39c20f09",
+        "width": 168,
+        "height": 30
+      },
+      "semantic": {
+        "subjectId": "bt_foe_firez"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/grunt.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p05/firez-concept-v04.webp",
+            "recordId": "firez-concept-v04",
+            "commit": "a300c2f6247f47f7b5e41a8701d6115fc43f9bcd"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+            "recordId": "grunt",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 1.092,
+          "height": 1.17,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 2,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              28,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              56,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              84,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "lunge_crouch",
+            "rect": [
+              112,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "lunge_leap",
+            "rect": [
+              140,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          }
+        ],
+        "clips": [
+          {
+            "id": "foe.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.idle",
+            "sequence": [
+              "walk_contactL",
+              "walk_contactR"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.lunge",
+            "sequence": [
+              "lunge_crouch",
+              "lunge_leap"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.mole.default.dd657ee4773a",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p05/mole-concept-v03.webp",
+        "recordId": "mole-concept-v03",
+        "commit": "a300c2f6247f47f7b5e41a8701d6115fc43f9bcd"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-mole-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 6823,
+        "sha256": "dd657ee4773a0d98774b9e363ebd86f8d3f146217a250ce6765c9ba957579343",
+        "gitBlobSha": "5e816598e7306452019840cce198767d035b192d",
+        "width": 168,
+        "height": 30
+      },
+      "semantic": {
+        "subjectId": "bt_foe_mole"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/grunt.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p05/mole-concept-v03.webp",
+            "recordId": "mole-concept-v03",
+            "commit": "a300c2f6247f47f7b5e41a8701d6115fc43f9bcd"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+            "recordId": "grunt",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 1.092,
+          "height": 1.17,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 2,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              28,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              56,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              84,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "lunge_crouch",
+            "rect": [
+              112,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "lunge_leap",
+            "rect": [
+              140,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          }
+        ],
+        "clips": [
+          {
+            "id": "foe.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.idle",
+            "sequence": [
+              "walk_contactL",
+              "walk_contactR"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.lunge",
+            "sequence": [
+              "lunge_crouch",
+              "lunge_leap"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-bt.battle.foe.thief.default.cbefac07bba4",
+      "category": "sprite",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-world/c1-p06/thief-concept-v01.webp",
+        "recordId": "thief-concept-v01",
+        "commit": "9d926451077acb64c3234c78fb5d74e49284e8ee"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-thief-s05-hd2-r01.png",
+        "mime": "image/png",
+        "bytes": 4460,
+        "sha256": "cbefac07bba4a0e6b2e2734a875c4f10af72085dd1f5c65001785a3b4c7ca09c",
+        "gitBlobSha": "eec1982c29362f282649f600039425b249d399a5",
+        "width": 168,
+        "height": 30
+      },
+      "semantic": {
+        "subjectId": "bt_foe_thief"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/remaster/batches/BT-ART-03/special/manifest.json",
+          "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/special-processing-report.json",
+          "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "squad/art-concepts/battle/sprite-standard/grunt.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-world/c1-p06/thief-concept-v01.webp",
+            "recordId": "thief-concept-v01",
+            "commit": "9d926451077acb64c3234c78fb5d74e49284e8ee"
+          },
+          {
+            "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+            "recordId": "grunt",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa"
+          }
+        ],
+        "approvalRef": "squad/work/product-design/BT-SPRITE-SPEC.md"
+      },
+      "render": {
+        "fit": "contain",
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "filter": "nearest",
+        "worldSize": {
+          "width": 1.092,
+          "height": 1.17,
+          "unit": "world-m"
+        }
+      },
+      "animation": {
+        "scale": 2,
+        "frames": [
+          {
+            "id": "walk_contactL",
+            "rect": [
+              0,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passR",
+            "rect": [
+              28,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "walk_contactR",
+            "rect": [
+              56,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 100
+          },
+          {
+            "id": "walk_passL",
+            "rect": [
+              84,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 143
+          },
+          {
+            "id": "lunge_crouch",
+            "rect": [
+              112,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          },
+          {
+            "id": "lunge_leap",
+            "rect": [
+              140,
+              0,
+              28,
+              30
+            ],
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "durationMs": 83
+          }
+        ],
+        "clips": [
+          {
+            "id": "foe.walk",
+            "sequence": [
+              "walk_contactL",
+              "walk_passR",
+              "walk_contactR",
+              "walk_passL"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.idle",
+            "sequence": [
+              "walk_contactL",
+              "walk_contactR"
+            ],
+            "loop": true,
+            "facing": "front"
+          },
+          {
+            "id": "foe.lunge",
+            "sequence": [
+              "lunge_crouch",
+              "lunge_leap"
+            ],
+            "loop": false,
+            "facing": "front"
+          }
+        ]
+      }
     }
   ],
   "bindings": [
@@ -20372,7 +24357,7 @@
       "assetKey": "battle.foe.shield.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.shield.default.93adfcbd6f26",
+      "assetId": "ap-bt.battle.foe.shield.default.7d5205f08d8d",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20380,7 +24365,7 @@
       "assetKey": "battle.foe.ice.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.ice.default.c7ad0298f849",
+      "assetId": "ap-bt.battle.foe.ice.default.bfda0d69901a",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20388,7 +24373,7 @@
       "assetKey": "battle.foe.healer.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.healer.default.a3d6b5b62004",
+      "assetId": "ap-bt.battle.foe.healer.default.358b68b051f6",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20396,7 +24381,7 @@
       "assetKey": "battle.foe.officer.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.officer.default.954094df219c",
+      "assetId": "ap-bt.battle.foe.officer.default.6358ef0585e1",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20404,7 +24389,7 @@
       "assetKey": "battle.foe.cannon.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.cannon.default.eecd8fb64ec2",
+      "assetId": "ap-bt.battle.foe.cannon.default.80e9f0740bab",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20412,7 +24397,7 @@
       "assetKey": "battle.foe.suicide.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.suicide.default.14974936e698",
+      "assetId": "ap-bt.battle.foe.suicide.default.5a3b462e2bed",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20420,7 +24405,7 @@
       "assetKey": "battle.foe.cart.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.cart.default.5b330f20acc2",
+      "assetId": "ap-bt.battle.foe.cart.default.2fd78dafa425",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20428,7 +24413,7 @@
       "assetKey": "battle.foe.contaminated.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.contaminated.default.f47bffb9b78f",
+      "assetId": "ap-bt.battle.foe.contaminated.default.dec6f44dac76",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20436,7 +24421,7 @@
       "assetKey": "battle.foe.split.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.split.default.4210a5474e7a",
+      "assetId": "ap-bt.battle.foe.split.default.6365e7b913cd",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20444,7 +24429,7 @@
       "assetKey": "battle.foe.mycelium.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.mycelium.default.939145008166",
+      "assetId": "ap-bt.battle.foe.mycelium.default.878b8cf57bd5",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20452,7 +24437,7 @@
       "assetKey": "battle.foe.fire.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.fire.default.efe62120bc25",
+      "assetId": "ap-bt.battle.foe.fire.default.f5e31d89cf30",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20460,7 +24445,7 @@
       "assetKey": "battle.foe.mole.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.mole.default.08fdd81e2170",
+      "assetId": "ap-bt.battle.foe.mole.default.dd657ee4773a",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20468,7 +24453,7 @@
       "assetKey": "battle.foe.thief.default",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.foe.thief.default.d17c346f341d",
+      "assetId": "ap-bt.battle.foe.thief.default.cbefac07bba4",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20476,7 +24461,7 @@
       "assetKey": "battle.boss.ppogeuli.normal",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.boss.ppogeuli.normal.c9902abcc7cd",
+      "assetId": "ap-bt.battle.boss.ppogeuli.normal.0bea4a8320e0",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20484,7 +24469,7 @@
       "assetKey": "battle.boss.bingsu.normal",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.boss.bingsu.normal.bbc8677c4aa9",
+      "assetId": "ap-bt.battle.boss.bingsu.normal.1d0947873322",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20492,7 +24477,7 @@
       "assetKey": "battle.boss.uragi.normal",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.boss.uragi.normal.b262837396b4",
+      "assetId": "ap-bt.battle.boss.uragi.normal.6260f3808745",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20500,7 +24485,7 @@
       "assetKey": "battle.boss.wajangchang.normal",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.boss.wajangchang.normal.c74140c6d84f",
+      "assetId": "ap-bt.battle.boss.wajangchang.normal.2038ecfa6bf8",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20508,7 +24493,7 @@
       "assetKey": "battle.boss.hareuruk.normal",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.boss.hareuruk.normal.c534cbac1afd",
+      "assetId": "ap-bt.battle.boss.hareuruk.normal.845196927a99",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20516,7 +24501,7 @@
       "assetKey": "battle.boss.gomgom.normal",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-bt.battle.boss.gomgom.normal.2eb892e34a80",
+      "assetId": "ap-bt.battle.boss.gomgom.normal.0405e59b21f2",
       "approvalRef": "squad/work/base-remaster/AP-BT-PRODUCT-INTAKE.md"
     },
     {
@@ -20916,8 +24901,8 @@
       "assetKey": "background.town.v1",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "product.background.town.v1.a4f95da28bd5",
-      "approvalRef": "squad/work/village-design/VD06.md#v1"
+      "assetId": "product.background.town.v1.1154e80dbabd",
+      "approvalRef": "squad/work/village-design/VD06.md#v1-배경-교체"
     },
     {
       "demandId": "demand.ui.town.v1.camp-icons",

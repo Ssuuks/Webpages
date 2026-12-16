@@ -4,9 +4,9 @@
   "sourceMain": "c5f5f772ec99f2c5ca00a13e3be0149fc172f4b0",
   "sourceCatalog": "squad/assets/catalog/battle-foes.js",
   "catalogSourceSha": "a3aefe44ac223607c0902f59ce024e45ecb71382",
-  "status": "CANDIDATE_NOT_READY",
-  "runtimeAdoption": false,
-  "frameContract": "0-3 walk, 4 idle, 5 a single role pose; pose does not include projectiles, hitboxes, range, ground effects or damage zones. 28x30 per HD2 frame; center-bottom anchor.",
+  "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PENDING",
+  "runtimeAdoption": true,
+  "frameContract": "#437 grunt standard: 6 frames (4 front walk, crouched lunge, leaping lunge) for special infantry; cannon exception uses the 5-frame spit standard and retains an unused sixth engine atlas cell as a duplicate for intake; cart keeps front grunt poses and visibly rotates its wheel. 28x30 rects, explicit #437 anchors; no engine or attack-rule changes.",
   "produced": [
     {
       "catalogId": "bfoe:shield",
@@ -19,7 +19,7 @@
       "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-a-v01.png",
       "generatedAtlasSHA256": "1af5e43207e57031bdf5498f1203164892b5deafcf2dda1c875a612f80caf31f",
       "generatedAtlasBytes": 2081387,
-      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/shield-hd2.png",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-shield-s05-hd2-r01.png",
       "cell": [
         28,
         30
@@ -31,76 +31,371 @@
       "frameRects": [
         {
           "index": 0,
-          "name": "walk-0",
+          "name": "walk_contactL",
           "rect": [
             0,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 1,
-          "name": "walk-1",
+          "name": "walk_passR",
           "rect": [
             28,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 2,
-          "name": "walk-2",
+          "name": "walk_contactR",
           "rect": [
             56,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 3,
-          "name": "walk-3",
+          "name": "walk_passL",
           "rect": [
             84,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 4,
-          "name": "idle",
+          "name": "lunge_crouch",
           "rect": [
             112,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 5,
-          "name": "brace",
+          "name": "lunge_leap",
           "rect": [
             140,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         }
       ],
       "anchor": {
         "x": 14,
-        "y": 30,
-        "description": "center-bottom; per-row body scale shared across all six frames"
+        "y": 27,
+        "description": "explicit #437 standard frame anchor"
       },
       "sha256": "93adfcbd6f26fc2cda180fa91120e75d3eee37ae66b5021c27e3565254834027",
       "bytes": 6883,
       "rolePose": "brace",
-      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
-      "productApplied": false,
-      "runtimeReady": false
+      "reviewStatus": "S05_STATIC_PASS_PLAYBACK_PENDING",
+      "productApplied": true,
+      "runtimeReady": true,
+      "s05Production": {
+        "workId": "BT-S05-F",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "designReference": {
+          "path": "squad/art-concepts/br-world/c1-p02/shield-concept-v01.png",
+          "recordId": "shield-concept-v01",
+          "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+          "recordId": "grunt",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": "5f26ca582b6f0b150e06ca232ce97e3030147066e8092c26aefe42f964cd8ebe"
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/special-shield-s05-master-r01.png",
+          "role": "high-resolution ImageGen source using the adopted design and #437 motion sheet as two actual image references",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 1949606,
+          "sha256": "7fcb6ec5230808251f67e40f19515b90376b2e97387fe46ea9b1e5aee5114034",
+          "gitBlobSha": "cffc19437712c6e3c0fdf42300f588a9bf7a7833"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-shield-s05-hd2-r01.png",
+          "dimensions": [
+            168,
+            30
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit #437 rects and anchors, largest alpha-connected subject retained, per-unit scale, 0/255 alpha, transparent RGB cleared",
+          "standardSheet": "grunt",
+          "frameRects": [
+            {
+              "index": 0,
+              "id": "walk_contactL",
+              "sourceFrameIndex": 0,
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                123,
+                14,
+                262,
+                479
+              ],
+              "standardRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0494118,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 1,
+              "id": "walk_passR",
+              "sourceFrameIndex": 1,
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                631,
+                14,
+                256,
+                481
+              ],
+              "standardRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0494118,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 2,
+              "id": "walk_contactR",
+              "sourceFrameIndex": 2,
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1131,
+                13,
+                260,
+                483
+              ],
+              "standardRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0494118,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 3,
+              "id": "walk_passL",
+              "sourceFrameIndex": 3,
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                136,
+                525,
+                251,
+                483
+              ],
+              "standardRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0494118,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 4,
+              "id": "lunge_crouch",
+              "sourceFrameIndex": 4,
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                596,
+                586,
+                329,
+                422
+              ],
+              "standardRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0494118,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 5,
+              "id": "lunge_leap",
+              "sourceFrameIndex": 5,
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1082,
+                530,
+                323,
+                425
+              ],
+              "standardRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0494118,
+              "groundOffsetPx": -5,
+              "usedByRuntime": true
+            }
+          ],
+          "exception": null
+        },
+        "fileAudit": {
+          "bytes": 4479,
+          "sha256": "7d5205f08d8d3b033b20bcd5749e32aee26df8e3b89c2d0cf928b4cc2df1c8ca",
+          "gitBlobSha": "7cb2995d8ca96925aab4eb7fbd022eccc21830b5"
+        },
+        "binding": {
+          "demandId": "demand.battle.foe.shield.default",
+          "assetKey": "battle.foe.shield.default",
+          "assetId": "ap-bt.battle.foe.shield.default.7d5205f08d8d"
+        },
+        "playbackReview": {
+          "status": "PENDING",
+          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+        }
+      }
     },
     {
       "catalogId": "bfoe:ice",
@@ -113,7 +408,7 @@
       "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-a-v01.png",
       "generatedAtlasSHA256": "1af5e43207e57031bdf5498f1203164892b5deafcf2dda1c875a612f80caf31f",
       "generatedAtlasBytes": 2081387,
-      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/ice-hd2.png",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-ice-s05-hd2-r01.png",
       "cell": [
         28,
         30
@@ -125,76 +420,371 @@
       "frameRects": [
         {
           "index": 0,
-          "name": "walk-0",
+          "name": "walk_contactL",
           "rect": [
             0,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 1,
-          "name": "walk-1",
+          "name": "walk_passR",
           "rect": [
             28,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 2,
-          "name": "walk-2",
+          "name": "walk_contactR",
           "rect": [
             56,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 3,
-          "name": "walk-3",
+          "name": "walk_passL",
           "rect": [
             84,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 4,
-          "name": "idle",
+          "name": "lunge_crouch",
           "rect": [
             112,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 5,
-          "name": "cold-stance",
+          "name": "lunge_leap",
           "rect": [
             140,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         }
       ],
       "anchor": {
         "x": 14,
-        "y": 30,
-        "description": "center-bottom; per-row body scale shared across all six frames"
+        "y": 27,
+        "description": "explicit #437 standard frame anchor"
       },
       "sha256": "c7ad0298f849041816037bff5750d4c64e349d131575a8ecb09d2908dba5fcec",
       "bytes": 5667,
       "rolePose": "cold-stance",
-      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
-      "productApplied": false,
-      "runtimeReady": false
+      "reviewStatus": "S05_STATIC_PASS_PLAYBACK_PENDING",
+      "productApplied": true,
+      "runtimeReady": true,
+      "s05Production": {
+        "workId": "BT-S05-F",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "designReference": {
+          "path": "squad/art-concepts/br-world/c1-p02/ice-concept-v02.png",
+          "recordId": "ice-concept-v02",
+          "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+          "recordId": "grunt",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": "5f26ca582b6f0b150e06ca232ce97e3030147066e8092c26aefe42f964cd8ebe"
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/special-ice-s05-master-r01.png",
+          "role": "high-resolution ImageGen source using the adopted design and #437 motion sheet as two actual image references",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 2232809,
+          "sha256": "3cc4b7e0e9c610e062b1a687fa237cdfac7c583501ba585a6bea59a45bbefdc7",
+          "gitBlobSha": "cc4b80ce614043b52a4c5a30b64a90d8e7b1890e"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-ice-s05-hd2-r01.png",
+          "dimensions": [
+            168,
+            30
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit #437 rects and anchors, largest alpha-connected subject retained, per-unit scale, 0/255 alpha, transparent RGB cleared",
+          "standardSheet": "grunt",
+          "frameRects": [
+            {
+              "index": 0,
+              "id": "walk_contactL",
+              "sourceFrameIndex": 0,
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                163,
+                8,
+                218,
+                495
+              ],
+              "standardRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0498812,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 1,
+              "id": "walk_passR",
+              "sourceFrameIndex": 1,
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                644,
+                9,
+                232,
+                494
+              ],
+              "standardRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0498812,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 2,
+              "id": "walk_contactR",
+              "sourceFrameIndex": 2,
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1127,
+                12,
+                234,
+                491
+              ],
+              "standardRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0498812,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 3,
+              "id": "walk_passL",
+              "sourceFrameIndex": 3,
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                165,
+                523,
+                230,
+                488
+              ],
+              "standardRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0498812,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 4,
+              "id": "lunge_crouch",
+              "sourceFrameIndex": 4,
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                578,
+                574,
+                373,
+                441
+              ],
+              "standardRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0498812,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 5,
+              "id": "lunge_leap",
+              "sourceFrameIndex": 5,
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1061,
+                512,
+                421,
+                421
+              ],
+              "standardRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0498812,
+              "groundOffsetPx": -5,
+              "usedByRuntime": true
+            }
+          ],
+          "exception": null
+        },
+        "fileAudit": {
+          "bytes": 4385,
+          "sha256": "bfda0d69901a48002f9c0519f9798b2474a43f4f3dbd2c84ace3c7a9ddbc301b",
+          "gitBlobSha": "5691d31556ed70a53b7cf5f4b556cf7d587b6a10"
+        },
+        "binding": {
+          "demandId": "demand.battle.foe.ice.default",
+          "assetKey": "battle.foe.ice.default",
+          "assetId": "ap-bt.battle.foe.ice.default.bfda0d69901a"
+        },
+        "playbackReview": {
+          "status": "PENDING",
+          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+        }
+      }
     },
     {
       "catalogId": "bfoe:healer",
@@ -207,7 +797,7 @@
       "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-a-v01.png",
       "generatedAtlasSHA256": "1af5e43207e57031bdf5498f1203164892b5deafcf2dda1c875a612f80caf31f",
       "generatedAtlasBytes": 2081387,
-      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/healer-hd2.png",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-healer-s05-hd2-r01.png",
       "cell": [
         28,
         30
@@ -219,76 +809,371 @@
       "frameRects": [
         {
           "index": 0,
-          "name": "walk-0",
+          "name": "walk_contactL",
           "rect": [
             0,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 1,
-          "name": "walk-1",
+          "name": "walk_passR",
           "rect": [
             28,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 2,
-          "name": "walk-2",
+          "name": "walk_contactR",
           "rect": [
             56,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 3,
-          "name": "walk-3",
+          "name": "walk_passL",
           "rect": [
             84,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 4,
-          "name": "idle",
+          "name": "lunge_crouch",
           "rect": [
             112,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 5,
-          "name": "support-gesture",
+          "name": "lunge_leap",
           "rect": [
             140,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         }
       ],
       "anchor": {
         "x": 14,
-        "y": 30,
-        "description": "center-bottom; per-row body scale shared across all six frames"
+        "y": 27,
+        "description": "explicit #437 standard frame anchor"
       },
       "sha256": "a3d6b5b62004c1547bf4415c27ad4fc31901de59a28709a14f46816116304531",
       "bytes": 7734,
       "rolePose": "support-gesture",
-      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
-      "productApplied": false,
-      "runtimeReady": false
+      "reviewStatus": "S05_STATIC_PASS_PLAYBACK_PENDING",
+      "productApplied": true,
+      "runtimeReady": true,
+      "s05Production": {
+        "workId": "BT-S05-F",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "designReference": {
+          "path": "squad/art-concepts/br-world/c1-p02/medic-concept-v01.png",
+          "recordId": "medic-concept-v01",
+          "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+          "recordId": "grunt",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": "5f26ca582b6f0b150e06ca232ce97e3030147066e8092c26aefe42f964cd8ebe"
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/special-healer-s05-master-r01.png",
+          "role": "high-resolution ImageGen source using the adopted design and #437 motion sheet as two actual image references",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 2182529,
+          "sha256": "e4f16731a502821e008f0250cf6b32448cc2a05c529506b677dc62bdd4bdf338",
+          "gitBlobSha": "005694becfcd214b1c227a93d440e304874a7f4e"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-healer-s05-hd2-r01.png",
+          "dimensions": [
+            168,
+            30
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit #437 rects and anchors, largest alpha-connected subject retained, per-unit scale, 0/255 alpha, transparent RGB cleared",
+          "standardSheet": "grunt",
+          "frameRects": [
+            {
+              "index": 0,
+              "id": "walk_contactL",
+              "sourceFrameIndex": 0,
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                149,
+                10,
+                248,
+                488
+              ],
+              "standardRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0490654,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 1,
+              "id": "walk_passR",
+              "sourceFrameIndex": 1,
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                643,
+                11,
+                252,
+                489
+              ],
+              "standardRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0490654,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 2,
+              "id": "walk_contactR",
+              "sourceFrameIndex": 2,
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1141,
+                11,
+                241,
+                486
+              ],
+              "standardRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0490654,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 3,
+              "id": "walk_passL",
+              "sourceFrameIndex": 3,
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                147,
+                522,
+                242,
+                492
+              ],
+              "standardRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0490654,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 4,
+              "id": "lunge_crouch",
+              "sourceFrameIndex": 4,
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                592,
+                571,
+                342,
+                436
+              ],
+              "standardRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0490654,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 5,
+              "id": "lunge_leap",
+              "sourceFrameIndex": 5,
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1096,
+                516,
+                367,
+                428
+              ],
+              "standardRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0490654,
+              "groundOffsetPx": -5,
+              "usedByRuntime": true
+            }
+          ],
+          "exception": null
+        },
+        "fileAudit": {
+          "bytes": 4880,
+          "sha256": "358b68b051f6a9f6160e8a9c5f58d04e740222dbdfb96a87975b13e357cba1c0",
+          "gitBlobSha": "8cf5e9a3c2b43c126a3b9069a1699432caac0da2"
+        },
+        "binding": {
+          "demandId": "demand.battle.foe.healer.default",
+          "assetKey": "battle.foe.healer.default",
+          "assetId": "ap-bt.battle.foe.healer.default.358b68b051f6"
+        },
+        "playbackReview": {
+          "status": "PENDING",
+          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+        }
+      }
     },
     {
       "catalogId": "bfoe:officer",
@@ -301,7 +1186,7 @@
       "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-a-v01.png",
       "generatedAtlasSHA256": "1af5e43207e57031bdf5498f1203164892b5deafcf2dda1c875a612f80caf31f",
       "generatedAtlasBytes": 2081387,
-      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/officer-hd2.png",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-officer-s05-hd2-r01.png",
       "cell": [
         28,
         30
@@ -313,76 +1198,371 @@
       "frameRects": [
         {
           "index": 0,
-          "name": "walk-0",
+          "name": "walk_contactL",
           "rect": [
             0,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 1,
-          "name": "walk-1",
+          "name": "walk_passR",
           "rect": [
             28,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 2,
-          "name": "walk-2",
+          "name": "walk_contactR",
           "rect": [
             56,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 3,
-          "name": "walk-3",
+          "name": "walk_passL",
           "rect": [
             84,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 4,
-          "name": "idle",
+          "name": "lunge_crouch",
           "rect": [
             112,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 5,
-          "name": "command-point",
+          "name": "lunge_leap",
           "rect": [
             140,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         }
       ],
       "anchor": {
         "x": 14,
-        "y": 30,
-        "description": "center-bottom; per-row body scale shared across all six frames"
+        "y": 27,
+        "description": "explicit #437 standard frame anchor"
       },
       "sha256": "954094df219c85a32b17cb406db13821aca53f12d49d6a9fc6df14c4688a353d",
       "bytes": 5826,
       "rolePose": "command-point",
-      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
-      "productApplied": false,
-      "runtimeReady": false
+      "reviewStatus": "S05_STATIC_PASS_PLAYBACK_PENDING",
+      "productApplied": true,
+      "runtimeReady": true,
+      "s05Production": {
+        "workId": "BT-S05-F",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "designReference": {
+          "path": "squad/art-concepts/br-world/c1-p02/officer-concept-v01.png",
+          "recordId": "officer-concept-v01",
+          "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+          "recordId": "grunt",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": "5f26ca582b6f0b150e06ca232ce97e3030147066e8092c26aefe42f964cd8ebe"
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/special-officer-s05-master-r01.png",
+          "role": "high-resolution ImageGen source using the adopted design and #437 motion sheet as two actual image references",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 1815071,
+          "sha256": "daee7e68ce34b8fcd26c9465e9de6a065ae68cdc9d0cfa52d8eda245db927b61",
+          "gitBlobSha": "32cb0e15b76a359e606a9910695e6ddcbedb7d48"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-officer-s05-hd2-r01.png",
+          "dimensions": [
+            168,
+            30
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit #437 rects and anchors, largest alpha-connected subject retained, per-unit scale, 0/255 alpha, transparent RGB cleared",
+          "standardSheet": "grunt",
+          "frameRects": [
+            {
+              "index": 0,
+              "id": "walk_contactL",
+              "sourceFrameIndex": 0,
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                147,
+                13,
+                218,
+                472
+              ],
+              "standardRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0495283,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 1,
+              "id": "walk_passR",
+              "sourceFrameIndex": 1,
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                661,
+                13,
+                214,
+                472
+              ],
+              "standardRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0495283,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 2,
+              "id": "walk_contactR",
+              "sourceFrameIndex": 2,
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1172,
+                13,
+                215,
+                472
+              ],
+              "standardRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0495283,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 3,
+              "id": "walk_passL",
+              "sourceFrameIndex": 3,
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                150,
+                526,
+                214,
+                470
+              ],
+              "standardRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0495283,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 4,
+              "id": "lunge_crouch",
+              "sourceFrameIndex": 4,
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                597,
+                638,
+                321,
+                358
+              ],
+              "standardRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0495283,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 5,
+              "id": "lunge_leap",
+              "sourceFrameIndex": 5,
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1117,
+                557,
+                335,
+                424
+              ],
+              "standardRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0495283,
+              "groundOffsetPx": -5,
+              "usedByRuntime": true
+            }
+          ],
+          "exception": null
+        },
+        "fileAudit": {
+          "bytes": 3880,
+          "sha256": "6358ef0585e1fbe95483cd5af42233747ce60c3855357a23c9627ddbce6b2cea",
+          "gitBlobSha": "9ee1f212a9cde05b45c75ee8cd9ea2c52b7a9d2c"
+        },
+        "binding": {
+          "demandId": "demand.battle.foe.officer.default",
+          "assetKey": "battle.foe.officer.default",
+          "assetId": "ap-bt.battle.foe.officer.default.6358ef0585e1"
+        },
+        "playbackReview": {
+          "status": "PENDING",
+          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+        }
+      }
     },
     {
       "catalogId": "bfoe:cannon",
@@ -395,7 +1575,7 @@
       "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-a-v01.png",
       "generatedAtlasSHA256": "1af5e43207e57031bdf5498f1203164892b5deafcf2dda1c875a612f80caf31f",
       "generatedAtlasBytes": 2081387,
-      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/cannon-hd2.png",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-cannon-s05-hd2-r01.png",
       "cell": [
         28,
         30
@@ -407,89 +1587,384 @@
       "frameRects": [
         {
           "index": 0,
-          "name": "walk-0",
+          "name": "idle_up",
           "rect": [
             0,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 28
+          }
         },
         {
           "index": 1,
-          "name": "walk-1",
+          "name": "idle_down",
           "rect": [
             28,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 28
+          }
         },
         {
           "index": 2,
-          "name": "walk-2",
+          "name": "tell_lean",
           "rect": [
             56,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 28
+          }
         },
         {
           "index": 3,
-          "name": "walk-3",
+          "name": "tell_puff",
           "rect": [
             84,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 28
+          }
         },
         {
           "index": 4,
-          "name": "idle",
+          "name": "tell_spit",
           "rect": [
             112,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 28
+          }
         },
         {
           "index": 5,
-          "name": "aim-mortar",
+          "name": "unused_compat",
           "rect": [
             140,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 28
+          }
         }
       ],
       "anchor": {
         "x": 14,
-        "y": 30,
-        "description": "center-bottom; per-row body scale shared across all six frames"
+        "y": 28,
+        "description": "explicit #437 standard frame anchor"
       },
       "sha256": "eecd8fb64ec21a2048572acfe8c7b6077a581efeb5b4ea60dee8715480203d80",
       "bytes": 8753,
       "rolePose": "aim-mortar",
-      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
-      "productApplied": false,
-      "runtimeReady": false
+      "reviewStatus": "S05_STATIC_PASS_PLAYBACK_PENDING",
+      "productApplied": true,
+      "runtimeReady": true,
+      "s05Production": {
+        "workId": "BT-S05-F",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "designReference": {
+          "path": "squad/art-concepts/br-world/c1-p02/mortar-concept-v01.png",
+          "recordId": "mortar-concept-v01",
+          "commit": "5a7c142dc63fdbd4d92c486c65563933e189bef8"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/spit.png",
+          "recordId": "spit",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": "ca7541f6f5405684fc0bc3e758fa0ac8ca721b4cf8d6d44b41f3140966f42028"
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/special-cannon-s05-master-r01.png",
+          "role": "high-resolution ImageGen source using the adopted design and #437 motion sheet as two actual image references",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 2108464,
+          "sha256": "adc20e240bdd22c0094b6cd01b0cbe7e49ec84b90a166cad8f1e3f87e02d3805",
+          "gitBlobSha": "62bd7404c8fc123c49ecbd181ec5f7e588afd964"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-cannon-s05-hd2-r01.png",
+          "dimensions": [
+            168,
+            30
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit #437 rects and anchors, largest alpha-connected subject retained, per-unit scale, 0/255 alpha, transparent RGB cleared",
+          "standardSheet": "spit",
+          "frameRects": [
+            {
+              "index": 0,
+              "id": "idle_up",
+              "sourceFrameIndex": 0,
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                70,
+                20,
+                398,
+                466
+              ],
+              "standardRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "uniformScale": 0.0573951,
+              "groundOffsetPx": 0,
+              "usedByRuntime": true
+            },
+            {
+              "index": 1,
+              "id": "idle_down",
+              "sourceFrameIndex": 1,
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                573,
+                36,
+                407,
+                450
+              ],
+              "standardRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "uniformScale": 0.0573951,
+              "groundOffsetPx": 0,
+              "usedByRuntime": true
+            },
+            {
+              "index": 2,
+              "id": "tell_lean",
+              "sourceFrameIndex": 2,
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1078,
+                53,
+                414,
+                433
+              ],
+              "standardRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "uniformScale": 0.0573951,
+              "groundOffsetPx": 0,
+              "usedByRuntime": true
+            },
+            {
+              "index": 3,
+              "id": "tell_puff",
+              "sourceFrameIndex": 3,
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                44,
+                589,
+                424,
+                410
+              ],
+              "standardRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "uniformScale": 0.0573951,
+              "groundOffsetPx": 0,
+              "usedByRuntime": true
+            },
+            {
+              "index": 4,
+              "id": "tell_spit",
+              "sourceFrameIndex": 4,
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                527,
+                543,
+                453,
+                456
+              ],
+              "standardRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "uniformScale": 0.0573951,
+              "groundOffsetPx": 0,
+              "usedByRuntime": true
+            },
+            {
+              "index": 5,
+              "id": "unused_compat",
+              "sourceFrameIndex": 4,
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                527,
+                543,
+                453,
+                456
+              ],
+              "standardRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                28
+              ],
+              "uniformScale": 0.0573951,
+              "groundOffsetPx": 0,
+              "usedByRuntime": false
+            }
+          ],
+          "exception": "sixth cannon cell duplicates final consumed spit pose for intake geometry; renderer consumes only standard spit frames 0-4"
+        },
+        "fileAudit": {
+          "bytes": 7072,
+          "sha256": "80e9f0740babf1688a8add50d7ce59a5f7d05be887352e4644a310774f0b1fac",
+          "gitBlobSha": "d3de7a7036630d624cfdee24a86c29f51c3751fa"
+        },
+        "binding": {
+          "demandId": "demand.battle.foe.cannon.default",
+          "assetKey": "battle.foe.cannon.default",
+          "assetId": "ap-bt.battle.foe.cannon.default.80e9f0740bab"
+        },
+        "playbackReview": {
+          "status": "PENDING",
+          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+        }
+      }
     },
     {
       "catalogId": "bfoe:bomb",
       "name": "bomb",
       "sourceDesignAssetId": "br_ap34_p03_city_suicide_v02",
       "sourceDesignPath": "squad/art-concepts/br-world/c1-p03/city-suicide-v02.webp",
-      "sourceManifest": "squad/art-concepts/br-world/c1-p03-and-c1-p04/manifest.json",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p03/manifest.json",
       "sourceDesignVersion": "v02",
       "sourceManifestBase": "65b880329af5bcf9e96c3cca98bbb2b92476179b",
       "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-b-v01.png",
       "generatedAtlasSHA256": "b0d24fd121c9bef34c47b9eea1ccc7a2d4e8aeed8071e3cc6fa83d8f8cd98bc4",
       "generatedAtlasBytes": 2174537,
-      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/bomb-hd2.png",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-bomb-s05-hd2-r01.png",
       "cell": [
         28,
         30
@@ -501,89 +1976,384 @@
       "frameRects": [
         {
           "index": 0,
-          "name": "walk-0",
+          "name": "walk_contactL",
           "rect": [
             0,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 1,
-          "name": "walk-1",
+          "name": "walk_passR",
           "rect": [
             28,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 2,
-          "name": "walk-2",
+          "name": "walk_contactR",
           "rect": [
             56,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 3,
-          "name": "walk-3",
+          "name": "walk_passL",
           "rect": [
             84,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 4,
-          "name": "idle",
+          "name": "lunge_crouch",
           "rect": [
             112,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 5,
-          "name": "compress",
+          "name": "lunge_leap",
           "rect": [
             140,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         }
       ],
       "anchor": {
         "x": 14,
-        "y": 30,
-        "description": "center-bottom; per-row body scale shared across all six frames"
+        "y": 27,
+        "description": "explicit #437 standard frame anchor"
       },
       "sha256": "14974936e698c1179df80c15dfd0bedf48724600d63b48adf82c33bca44f0c99",
       "bytes": 6846,
       "rolePose": "compress",
-      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
-      "productApplied": false,
-      "runtimeReady": false
+      "reviewStatus": "S05_STATIC_PASS_PLAYBACK_PENDING",
+      "productApplied": true,
+      "runtimeReady": true,
+      "s05Production": {
+        "workId": "BT-S05-F",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "designReference": {
+          "path": "squad/art-concepts/br-world/c1-p03/city-suicide-v02.webp",
+          "recordId": "br_ap34_p03_city_suicide_v02",
+          "commit": "65b880329af5bcf9e96c3cca98bbb2b92476179b"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+          "recordId": "grunt",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": "5f26ca582b6f0b150e06ca232ce97e3030147066e8092c26aefe42f964cd8ebe"
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/special-bomb-s05-master-r01.png",
+          "role": "high-resolution ImageGen source using the adopted design and #437 motion sheet as two actual image references",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 2298861,
+          "sha256": "96bd70a3cc35a0ad18a6b46bf5c9aa1d5e78f32af363a9ee09576b4c9b484b5e",
+          "gitBlobSha": "c404551ce6178268b43ac25cacb41176e7a6b1a8"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-bomb-s05-hd2-r01.png",
+          "dimensions": [
+            168,
+            30
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit #437 rects and anchors, largest alpha-connected subject retained, per-unit scale, 0/255 alpha, transparent RGB cleared",
+          "standardSheet": "grunt",
+          "frameRects": [
+            {
+              "index": 0,
+              "id": "walk_contactL",
+              "sourceFrameIndex": 0,
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                93,
+                7,
+                340,
+                479
+              ],
+              "standardRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0470852,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 1,
+              "id": "walk_passR",
+              "sourceFrameIndex": 1,
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                604,
+                8,
+                340,
+                469
+              ],
+              "standardRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0470852,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 2,
+              "id": "walk_contactR",
+              "sourceFrameIndex": 2,
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1113,
+                4,
+                338,
+                481
+              ],
+              "standardRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0470852,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 3,
+              "id": "walk_passL",
+              "sourceFrameIndex": 3,
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                91,
+                519,
+                334,
+                478
+              ],
+              "standardRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0470852,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 4,
+              "id": "lunge_crouch",
+              "sourceFrameIndex": 4,
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                541,
+                557,
+                453,
+                436
+              ],
+              "standardRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0470852,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 5,
+              "id": "lunge_leap",
+              "sourceFrameIndex": 5,
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1048,
+                518,
+                464,
+                446
+              ],
+              "standardRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0470852,
+              "groundOffsetPx": -5,
+              "usedByRuntime": true
+            }
+          ],
+          "exception": null
+        },
+        "fileAudit": {
+          "bytes": 4833,
+          "sha256": "5a3b462e2bed1da6e38febb7ca09923b834f0a1c96fa87a8fc21f0efdf58afe6",
+          "gitBlobSha": "f37684813ee5fe99c230e5f9018810115a09c17c"
+        },
+        "binding": {
+          "demandId": "demand.battle.foe.suicide.default",
+          "assetKey": "battle.foe.suicide.default",
+          "assetId": "ap-bt.battle.foe.suicide.default.5a3b462e2bed"
+        },
+        "playbackReview": {
+          "status": "PENDING",
+          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+        }
+      }
     },
     {
       "catalogId": "bfoe:cart",
       "name": "cart",
       "sourceDesignAssetId": "br_ap34_p03_city_cart_v02",
       "sourceDesignPath": "squad/art-concepts/br-world/c1-p03/city-cart-v02.webp",
-      "sourceManifest": "squad/art-concepts/br-world/c1-p03-and-c1-p04/manifest.json",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p03/manifest.json",
       "sourceDesignVersion": "v02",
       "sourceManifestBase": "65b880329af5bcf9e96c3cca98bbb2b92476179b",
       "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-b-v01.png",
       "generatedAtlasSHA256": "b0d24fd121c9bef34c47b9eea1ccc7a2d4e8aeed8071e3cc6fa83d8f8cd98bc4",
       "generatedAtlasBytes": 2174537,
-      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/cart-hd2.png",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-cart-s05-hd2-r01.png",
       "cell": [
         28,
         30
@@ -595,89 +2365,384 @@
       "frameRects": [
         {
           "index": 0,
-          "name": "walk-0",
+          "name": "walk_contactL",
           "rect": [
             0,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 1,
-          "name": "walk-1",
+          "name": "walk_passR",
           "rect": [
             28,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 2,
-          "name": "walk-2",
+          "name": "walk_contactR",
           "rect": [
             56,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 3,
-          "name": "walk-3",
+          "name": "walk_passL",
           "rect": [
             84,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 4,
-          "name": "idle",
+          "name": "lunge_crouch",
           "rect": [
             112,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 5,
-          "name": "push",
+          "name": "lunge_leap",
           "rect": [
             140,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         }
       ],
       "anchor": {
         "x": 14,
-        "y": 30,
-        "description": "center-bottom; per-row body scale shared across all six frames"
+        "y": 27,
+        "description": "explicit #437 standard frame anchor"
       },
       "sha256": "5b330f20acc283769b2b0b363f800421a2b8bf4a73f671e7edaa08a9d97e65d7",
       "bytes": 5902,
       "rolePose": "push",
-      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
-      "productApplied": false,
-      "runtimeReady": false
+      "reviewStatus": "S05_STATIC_PASS_PLAYBACK_PENDING",
+      "productApplied": true,
+      "runtimeReady": true,
+      "s05Production": {
+        "workId": "BT-S05-F",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "designReference": {
+          "path": "squad/art-concepts/br-world/c1-p03/city-cart-v02.webp",
+          "recordId": "br_ap34_p03_city_cart_v02",
+          "commit": "65b880329af5bcf9e96c3cca98bbb2b92476179b"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+          "recordId": "grunt",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": "5f26ca582b6f0b150e06ca232ce97e3030147066e8092c26aefe42f964cd8ebe"
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/special-cart-s05-master-r01.png",
+          "role": "high-resolution ImageGen source using the adopted design and #437 motion sheet as two actual image references",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 1979774,
+          "sha256": "3d0889783a6b529a32a6eef86fd3290f14280160ef1063be48c9834bc12d6ee5",
+          "gitBlobSha": "cb3d994b74024a47f26027e71503c6b36394749e"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-cart-s05-hd2-r01.png",
+          "dimensions": [
+            168,
+            30
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit #437 rects and anchors, largest alpha-connected subject retained, per-unit scale, 0/255 alpha, transparent RGB cleared",
+          "standardSheet": "grunt",
+          "frameRects": [
+            {
+              "index": 0,
+              "id": "walk_contactL",
+              "sourceFrameIndex": 0,
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                134,
+                9,
+                217,
+                493
+              ],
+              "standardRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0451613,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 1,
+              "id": "walk_passR",
+              "sourceFrameIndex": 1,
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                646,
+                9,
+                220,
+                493
+              ],
+              "standardRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0451613,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 2,
+              "id": "walk_contactR",
+              "sourceFrameIndex": 2,
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1157,
+                15,
+                221,
+                488
+              ],
+              "standardRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0451613,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 3,
+              "id": "walk_passL",
+              "sourceFrameIndex": 3,
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                134,
+                523,
+                226,
+                491
+              ],
+              "standardRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0451613,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 4,
+              "id": "lunge_crouch",
+              "sourceFrameIndex": 4,
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                606,
+                569,
+                316,
+                449
+              ],
+              "standardRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0451613,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 5,
+              "id": "lunge_leap",
+              "sourceFrameIndex": 5,
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1085,
+                553,
+                323,
+                465
+              ],
+              "standardRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0451613,
+              "groundOffsetPx": -5,
+              "usedByRuntime": true
+            }
+          ],
+          "exception": null
+        },
+        "fileAudit": {
+          "bytes": 3543,
+          "sha256": "2fd78dafa425be2675cd50eb251f2d19eb7b05b4f57270a6e9baec4f9ba8e955",
+          "gitBlobSha": "84567666d064b3d65bfb16f2cfebe0976d35531e"
+        },
+        "binding": {
+          "demandId": "demand.battle.foe.cart.default",
+          "assetKey": "battle.foe.cart.default",
+          "assetId": "ap-bt.battle.foe.cart.default.2fd78dafa425"
+        },
+        "playbackReview": {
+          "status": "PENDING",
+          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+        }
+      }
     },
     {
       "catalogId": "bfoe:toxic",
       "name": "toxic",
       "sourceDesignAssetId": "toxic-concept-v01",
       "sourceDesignPath": "squad/art-concepts/br-world/c1-p04/toxic-concept-v01.png",
-      "sourceManifest": "squad/art-concepts/br-world/c1-p03-and-c1-p04/manifest.json",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p04/manifest.json",
       "sourceDesignVersion": "toxic-concept-v01",
       "sourceManifestBase": "d2b99263fd181db82e89e56bfb2896396548ea26",
       "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-b-v01.png",
       "generatedAtlasSHA256": "b0d24fd121c9bef34c47b9eea1ccc7a2d4e8aeed8071e3cc6fa83d8f8cd98bc4",
       "generatedAtlasBytes": 2174537,
-      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/toxic-hd2.png",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-toxic-s05-hd2-r01.png",
       "cell": [
         28,
         30
@@ -689,89 +2754,384 @@
       "frameRects": [
         {
           "index": 0,
-          "name": "walk-0",
+          "name": "walk_contactL",
           "rect": [
             0,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 1,
-          "name": "walk-1",
+          "name": "walk_passR",
           "rect": [
             28,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 2,
-          "name": "walk-2",
+          "name": "walk_contactR",
           "rect": [
             56,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 3,
-          "name": "walk-3",
+          "name": "walk_passL",
           "rect": [
             84,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 4,
-          "name": "idle",
+          "name": "lunge_crouch",
           "rect": [
             112,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 5,
-          "name": "lunge",
+          "name": "lunge_leap",
           "rect": [
             140,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         }
       ],
       "anchor": {
         "x": 14,
-        "y": 30,
-        "description": "center-bottom; per-row body scale shared across all six frames"
+        "y": 27,
+        "description": "explicit #437 standard frame anchor"
       },
       "sha256": "f47bffb9b78f4a0a9e08668ddb81cdce2885d3c301feb472f4f3102b7da33316",
       "bytes": 4632,
       "rolePose": "lunge",
-      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
-      "productApplied": false,
-      "runtimeReady": false
+      "reviewStatus": "S05_STATIC_PASS_PLAYBACK_PENDING",
+      "productApplied": true,
+      "runtimeReady": true,
+      "s05Production": {
+        "workId": "BT-S05-F",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "designReference": {
+          "path": "squad/art-concepts/br-world/c1-p04/toxic-concept-v01.png",
+          "recordId": "toxic-concept-v01",
+          "commit": "d2b99263fd181db82e89e56bfb2896396548ea26"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+          "recordId": "grunt",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": "5f26ca582b6f0b150e06ca232ce97e3030147066e8092c26aefe42f964cd8ebe"
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/special-toxic-s05-master-r01.png",
+          "role": "high-resolution ImageGen source using the adopted design and #437 motion sheet as two actual image references",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 1957406,
+          "sha256": "f09399d3e9caf784d1f67631f07dd4dca2f3d0d5a7db5d723d726920b5c13ce8",
+          "gitBlobSha": "3a1f8c275546b75782ac24630eb0ea90c1c6f443"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-toxic-s05-hd2-r01.png",
+          "dimensions": [
+            168,
+            30
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit #437 rects and anchors, largest alpha-connected subject retained, per-unit scale, 0/255 alpha, transparent RGB cleared",
+          "standardSheet": "grunt",
+          "frameRects": [
+            {
+              "index": 0,
+              "id": "walk_contactL",
+              "sourceFrameIndex": 0,
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                158,
+                8,
+                214,
+                467
+              ],
+              "standardRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0510949,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 1,
+              "id": "walk_passR",
+              "sourceFrameIndex": 1,
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                669,
+                10,
+                202,
+                470
+              ],
+              "standardRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0510949,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 2,
+              "id": "walk_contactR",
+              "sourceFrameIndex": 2,
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1180,
+                9,
+                207,
+                467
+              ],
+              "standardRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0510949,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 3,
+              "id": "walk_passL",
+              "sourceFrameIndex": 3,
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                159,
+                523,
+                207,
+                464
+              ],
+              "standardRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0510949,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 4,
+              "id": "lunge_crouch",
+              "sourceFrameIndex": 4,
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                593,
+                596,
+                332,
+                392
+              ],
+              "standardRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0510949,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 5,
+              "id": "lunge_leap",
+              "sourceFrameIndex": 5,
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1086,
+                549,
+                388,
+                411
+              ],
+              "standardRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0510949,
+              "groundOffsetPx": -5,
+              "usedByRuntime": true
+            }
+          ],
+          "exception": null
+        },
+        "fileAudit": {
+          "bytes": 3931,
+          "sha256": "dec6f44dac768928186a18fb89d7ffe22728f219c07d9c4762051e986b152c13",
+          "gitBlobSha": "1846ae5333c7864fd5696c32df715e76b467dea0"
+        },
+        "binding": {
+          "demandId": "demand.battle.foe.contaminated.default",
+          "assetKey": "battle.foe.contaminated.default",
+          "assetId": "ap-bt.battle.foe.contaminated.default.dec6f44dac76"
+        },
+        "playbackReview": {
+          "status": "PENDING",
+          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+        }
+      }
     },
     {
       "catalogId": "bfoe:split",
       "name": "split",
       "sourceDesignAssetId": "split-concept-v01",
       "sourceDesignPath": "squad/art-concepts/br-world/c1-p04/split-concept-v01.png",
-      "sourceManifest": "squad/art-concepts/br-world/c1-p03-and-c1-p04/manifest.json",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p04/manifest.json",
       "sourceDesignVersion": "split-concept-v01",
       "sourceManifestBase": "d2b99263fd181db82e89e56bfb2896396548ea26",
       "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-b-v01.png",
       "generatedAtlasSHA256": "b0d24fd121c9bef34c47b9eea1ccc7a2d4e8aeed8071e3cc6fa83d8f8cd98bc4",
       "generatedAtlasBytes": 2174537,
-      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/split-hd2.png",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-split-s05-hd2-r01.png",
       "cell": [
         28,
         30
@@ -783,89 +3143,384 @@
       "frameRects": [
         {
           "index": 0,
-          "name": "walk-0",
+          "name": "walk_contactL",
           "rect": [
             0,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 1,
-          "name": "walk-1",
+          "name": "walk_passR",
           "rect": [
             28,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 2,
-          "name": "walk-2",
+          "name": "walk_contactR",
           "rect": [
             56,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 3,
-          "name": "walk-3",
+          "name": "walk_passL",
           "rect": [
             84,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 4,
-          "name": "idle",
+          "name": "lunge_crouch",
           "rect": [
             112,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 5,
-          "name": "lunge",
+          "name": "lunge_leap",
           "rect": [
             140,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         }
       ],
       "anchor": {
         "x": 14,
-        "y": 30,
-        "description": "center-bottom; per-row body scale shared across all six frames"
+        "y": 27,
+        "description": "explicit #437 standard frame anchor"
       },
       "sha256": "4210a5474e7afd51121dc8e48e534ba64a591016ba4dd97bcc7b1ccfc7835097",
       "bytes": 6644,
       "rolePose": "lunge",
-      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
-      "productApplied": false,
-      "runtimeReady": false
+      "reviewStatus": "S05_STATIC_PASS_PLAYBACK_PENDING",
+      "productApplied": true,
+      "runtimeReady": true,
+      "s05Production": {
+        "workId": "BT-S05-F",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "designReference": {
+          "path": "squad/art-concepts/br-world/c1-p04/split-concept-v01.png",
+          "recordId": "split-concept-v01",
+          "commit": "d2b99263fd181db82e89e56bfb2896396548ea26"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+          "recordId": "grunt",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": "5f26ca582b6f0b150e06ca232ce97e3030147066e8092c26aefe42f964cd8ebe"
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/special-split-s05-master-r01.png",
+          "role": "high-resolution ImageGen source using the adopted design and #437 motion sheet as two actual image references",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 2221141,
+          "sha256": "738800e4c7cf66fe4d56d9e9b1773224096a263b01bdaf36e65051a5388f234c",
+          "gitBlobSha": "2292c344fea1759a434397a80e93f3547598ee5a"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-split-s05-hd2-r01.png",
+          "dimensions": [
+            168,
+            30
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit #437 rects and anchors, largest alpha-connected subject retained, per-unit scale, 0/255 alpha, transparent RGB cleared",
+          "standardSheet": "grunt",
+          "frameRects": [
+            {
+              "index": 0,
+              "id": "walk_contactL",
+              "sourceFrameIndex": 0,
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                100,
+                10,
+                325,
+                493
+              ],
+              "standardRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0466667,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 1,
+              "id": "walk_passR",
+              "sourceFrameIndex": 1,
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                622,
+                10,
+                301,
+                490
+              ],
+              "standardRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0466667,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 2,
+              "id": "walk_contactR",
+              "sourceFrameIndex": 2,
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1120,
+                10,
+                318,
+                493
+              ],
+              "standardRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0466667,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 3,
+              "id": "walk_passL",
+              "sourceFrameIndex": 3,
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                107,
+                522,
+                307,
+                488
+              ],
+              "standardRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0466667,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 4,
+              "id": "lunge_crouch",
+              "sourceFrameIndex": 4,
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                546,
+                583,
+                449,
+                430
+              ],
+              "standardRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0466667,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 5,
+              "id": "lunge_leap",
+              "sourceFrameIndex": 5,
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1079,
+                519,
+                421,
+                450
+              ],
+              "standardRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0466667,
+              "groundOffsetPx": -5,
+              "usedByRuntime": true
+            }
+          ],
+          "exception": null
+        },
+        "fileAudit": {
+          "bytes": 4472,
+          "sha256": "6365e7b913cd0d5755011849883dc96b0aa28433f1cc07af2ff50faa67318e91",
+          "gitBlobSha": "0f7c98a8c5d53b9109de296d2bd6b525c52368c9"
+        },
+        "binding": {
+          "demandId": "demand.battle.foe.split.default",
+          "assetKey": "battle.foe.split.default",
+          "assetId": "ap-bt.battle.foe.split.default.6365e7b913cd"
+        },
+        "playbackReview": {
+          "status": "PENDING",
+          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+        }
+      }
     },
     {
       "catalogId": "bfoe:mycelium",
       "name": "mycelium",
       "sourceDesignAssetId": "mycelium-concept-v01",
       "sourceDesignPath": "squad/art-concepts/br-world/c1-p04/mycelium-concept-v01.png",
-      "sourceManifest": "squad/art-concepts/br-world/c1-p03-and-c1-p04/manifest.json",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p04/manifest.json",
       "sourceDesignVersion": "mycelium-concept-v01",
       "sourceManifestBase": "d2b99263fd181db82e89e56bfb2896396548ea26",
       "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-b-v01.png",
       "generatedAtlasSHA256": "b0d24fd121c9bef34c47b9eea1ccc7a2d4e8aeed8071e3cc6fa83d8f8cd98bc4",
       "generatedAtlasBytes": 2174537,
-      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/mycelium-hd2.png",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-mycelium-s05-hd2-r01.png",
       "cell": [
         28,
         30
@@ -877,89 +3532,384 @@
       "frameRects": [
         {
           "index": 0,
-          "name": "walk-0",
+          "name": "walk_contactL",
           "rect": [
             0,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 1,
-          "name": "walk-1",
+          "name": "walk_passR",
           "rect": [
             28,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 2,
-          "name": "walk-2",
+          "name": "walk_contactR",
           "rect": [
             56,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 3,
-          "name": "walk-3",
+          "name": "walk_passL",
           "rect": [
             84,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 4,
-          "name": "idle",
+          "name": "lunge_crouch",
           "rect": [
             112,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 5,
-          "name": "reach",
+          "name": "lunge_leap",
           "rect": [
             140,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         }
       ],
       "anchor": {
         "x": 14,
-        "y": 30,
-        "description": "center-bottom; per-row body scale shared across all six frames"
+        "y": 27,
+        "description": "explicit #437 standard frame anchor"
       },
       "sha256": "939145008166873158c1d92ab730e6b752effe8c1e2fa9ef4f9d27dca74b8b36",
       "bytes": 6333,
       "rolePose": "reach",
-      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
-      "productApplied": false,
-      "runtimeReady": false
+      "reviewStatus": "S05_STATIC_PASS_PLAYBACK_PENDING",
+      "productApplied": true,
+      "runtimeReady": true,
+      "s05Production": {
+        "workId": "BT-S05-F",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "designReference": {
+          "path": "squad/art-concepts/br-world/c1-p04/mycelium-concept-v01.png",
+          "recordId": "mycelium-concept-v01",
+          "commit": "d2b99263fd181db82e89e56bfb2896396548ea26"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+          "recordId": "grunt",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": "5f26ca582b6f0b150e06ca232ce97e3030147066e8092c26aefe42f964cd8ebe"
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/special-mycelium-s05-master-r01.png",
+          "role": "high-resolution ImageGen source using the adopted design and #437 motion sheet as two actual image references",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 2276981,
+          "sha256": "d74fa1274af2c95212600f6a591415c91a1945a6162c1893557b4b9334f164dd",
+          "gitBlobSha": "6e4f21445c789097e8ad008570b8da527bd8a4e5"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-mycelium-s05-hd2-r01.png",
+          "dimensions": [
+            168,
+            30
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit #437 rects and anchors, largest alpha-connected subject retained, per-unit scale, 0/255 alpha, transparent RGB cleared",
+          "standardSheet": "grunt",
+          "frameRects": [
+            {
+              "index": 0,
+              "id": "walk_contactL",
+              "sourceFrameIndex": 0,
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                59,
+                10,
+                397,
+                485
+              ],
+              "standardRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0521921,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 1,
+              "id": "walk_passR",
+              "sourceFrameIndex": 1,
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                570,
+                10,
+                389,
+                479
+              ],
+              "standardRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0521921,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 2,
+              "id": "walk_contactR",
+              "sourceFrameIndex": 2,
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1084,
+                16,
+                385,
+                480
+              ],
+              "standardRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0521921,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 3,
+              "id": "walk_passL",
+              "sourceFrameIndex": 3,
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                51,
+                526,
+                385,
+                479
+              ],
+              "standardRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0521921,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 4,
+              "id": "lunge_crouch",
+              "sourceFrameIndex": 4,
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                555,
+                598,
+                420,
+                384
+              ],
+              "standardRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0521921,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 5,
+              "id": "lunge_leap",
+              "sourceFrameIndex": 5,
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1034,
+                519,
+                483,
+                388
+              ],
+              "standardRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0521921,
+              "groundOffsetPx": -5,
+              "usedByRuntime": true
+            }
+          ],
+          "exception": null
+        },
+        "fileAudit": {
+          "bytes": 5351,
+          "sha256": "878b8cf57bd574c760d28feba785eb0251452d1dec48f7999e8de58bed026e55",
+          "gitBlobSha": "02f03cb902b1c5e8a2aad3d0455b4b4ad57970dc"
+        },
+        "binding": {
+          "demandId": "demand.battle.foe.mycelium.default",
+          "assetKey": "battle.foe.mycelium.default",
+          "assetId": "ap-bt.battle.foe.mycelium.default.878b8cf57bd5"
+        },
+        "playbackReview": {
+          "status": "PENDING",
+          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+        }
+      }
     },
     {
       "catalogId": "bfoe:firez",
       "name": "firez",
       "sourceDesignAssetId": "firez-concept-v04",
       "sourceDesignPath": "squad/art-concepts/br-world/c1-p05/firez-concept-v04.webp",
-      "sourceManifest": "squad/art-concepts/br-world/c1-p05-and-c1-p06/manifest.json",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p05/manifest.json",
       "sourceDesignVersion": "firez-concept-v04",
       "sourceManifestBase": "a300c2f6247f47f7b5e41a8701d6115fc43f9bcd",
       "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-c-v01.png",
       "generatedAtlasSHA256": "3d218cbc64c7145a15fe9113d09936029ac6ccc5301f35e26a3b6cb2e0f25da1",
       "generatedAtlasBytes": 2083488,
-      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/firez-hd2.png",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-firez-s05-hd2-r01.png",
       "cell": [
         28,
         30
@@ -971,89 +3921,384 @@
       "frameRects": [
         {
           "index": 0,
-          "name": "walk-0",
+          "name": "walk_contactL",
           "rect": [
             0,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 1,
-          "name": "walk-1",
+          "name": "walk_passR",
           "rect": [
             28,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 2,
-          "name": "walk-2",
+          "name": "walk_contactR",
           "rect": [
             56,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 3,
-          "name": "walk-3",
+          "name": "walk_passL",
           "rect": [
             84,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 4,
-          "name": "idle",
+          "name": "lunge_crouch",
           "rect": [
             112,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 5,
-          "name": "fire-stance",
+          "name": "lunge_leap",
           "rect": [
             140,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         }
       ],
       "anchor": {
         "x": 14,
-        "y": 30,
-        "description": "center-bottom; per-row body scale shared across all six frames"
+        "y": 27,
+        "description": "explicit #437 standard frame anchor"
       },
       "sha256": "efe62120bc251ba810503cdd601242eee37116f585c516760eeb52530003c350",
       "bytes": 6563,
       "rolePose": "fire-stance",
-      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
-      "productApplied": false,
-      "runtimeReady": false
+      "reviewStatus": "S05_STATIC_PASS_PLAYBACK_PENDING",
+      "productApplied": true,
+      "runtimeReady": true,
+      "s05Production": {
+        "workId": "BT-S05-F",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "designReference": {
+          "path": "squad/art-concepts/br-world/c1-p05/firez-concept-v04.webp",
+          "recordId": "firez-concept-v04",
+          "commit": "a300c2f6247f47f7b5e41a8701d6115fc43f9bcd"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+          "recordId": "grunt",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": "5f26ca582b6f0b150e06ca232ce97e3030147066e8092c26aefe42f964cd8ebe"
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/special-firez-s05-master-r01.png",
+          "role": "high-resolution ImageGen source using the adopted design and #437 motion sheet as two actual image references",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 2135023,
+          "sha256": "f40845f2e58f4713c710045428896b0242bd891a0f44438a986d48ee44c32225",
+          "gitBlobSha": "6ba3966ef226e48c43a2b01fbac82e8fefeed6d9"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-firez-s05-hd2-r01.png",
+          "dimensions": [
+            168,
+            30
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit #437 rects and anchors, largest alpha-connected subject retained, per-unit scale, 0/255 alpha, transparent RGB cleared",
+          "standardSheet": "grunt",
+          "frameRects": [
+            {
+              "index": 0,
+              "id": "walk_contactL",
+              "sourceFrameIndex": 0,
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                142,
+                12,
+                230,
+                483
+              ],
+              "standardRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0524109,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 1,
+              "id": "walk_passR",
+              "sourceFrameIndex": 1,
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                650,
+                13,
+                231,
+                474
+              ],
+              "standardRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0524109,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 2,
+              "id": "walk_contactR",
+              "sourceFrameIndex": 2,
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1163,
+                13,
+                227,
+                483
+              ],
+              "standardRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0524109,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 3,
+              "id": "walk_passL",
+              "sourceFrameIndex": 3,
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                137,
+                524,
+                236,
+                477
+              ],
+              "standardRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0524109,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 4,
+              "id": "lunge_crouch",
+              "sourceFrameIndex": 4,
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                587,
+                572,
+                352,
+                434
+              ],
+              "standardRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0524109,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 5,
+              "id": "lunge_leap",
+              "sourceFrameIndex": 5,
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1115,
+                522,
+                330,
+                380
+              ],
+              "standardRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0524109,
+              "groundOffsetPx": -5,
+              "usedByRuntime": true
+            }
+          ],
+          "exception": null
+        },
+        "fileAudit": {
+          "bytes": 4432,
+          "sha256": "f5e31d89cf301e33fcce062d80f1a72eb86f6378aefb126d38698cb46fd5e737",
+          "gitBlobSha": "9c6ff5d1f39b6fbce62c47ad0cbb74fc39c20f09"
+        },
+        "binding": {
+          "demandId": "demand.battle.foe.fire.default",
+          "assetKey": "battle.foe.fire.default",
+          "assetId": "ap-bt.battle.foe.fire.default.f5e31d89cf30"
+        },
+        "playbackReview": {
+          "status": "PENDING",
+          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+        }
+      }
     },
     {
       "catalogId": "bfoe:mole",
       "name": "mole",
       "sourceDesignAssetId": "mole-concept-v03",
       "sourceDesignPath": "squad/art-concepts/br-world/c1-p05/mole-concept-v03.webp",
-      "sourceManifest": "squad/art-concepts/br-world/c1-p05-and-c1-p06/manifest.json",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p05/manifest.json",
       "sourceDesignVersion": "mole-concept-v03",
       "sourceManifestBase": "a300c2f6247f47f7b5e41a8701d6115fc43f9bcd",
       "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-c-v01.png",
       "generatedAtlasSHA256": "3d218cbc64c7145a15fe9113d09936029ac6ccc5301f35e26a3b6cb2e0f25da1",
       "generatedAtlasBytes": 2083488,
-      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/mole-hd2.png",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-mole-s05-hd2-r01.png",
       "cell": [
         28,
         30
@@ -1065,89 +4310,384 @@
       "frameRects": [
         {
           "index": 0,
-          "name": "walk-0",
+          "name": "walk_contactL",
           "rect": [
             0,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 1,
-          "name": "walk-1",
+          "name": "walk_passR",
           "rect": [
             28,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 2,
-          "name": "walk-2",
+          "name": "walk_contactR",
           "rect": [
             56,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 3,
-          "name": "walk-3",
+          "name": "walk_passL",
           "rect": [
             84,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 4,
-          "name": "idle",
+          "name": "lunge_crouch",
           "rect": [
             112,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 5,
-          "name": "digging-crouch",
+          "name": "lunge_leap",
           "rect": [
             140,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         }
       ],
       "anchor": {
         "x": 14,
-        "y": 30,
-        "description": "center-bottom; per-row body scale shared across all six frames"
+        "y": 27,
+        "description": "explicit #437 standard frame anchor"
       },
       "sha256": "08fdd81e2170d6cfe84b62e1a1fa253b88763bbbd7055a6e7fa8273441aa3320",
       "bytes": 7361,
       "rolePose": "digging-crouch",
-      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
-      "productApplied": false,
-      "runtimeReady": false
+      "reviewStatus": "S05_STATIC_PASS_PLAYBACK_PENDING",
+      "productApplied": true,
+      "runtimeReady": true,
+      "s05Production": {
+        "workId": "BT-S05-F",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "designReference": {
+          "path": "squad/art-concepts/br-world/c1-p05/mole-concept-v03.webp",
+          "recordId": "mole-concept-v03",
+          "commit": "a300c2f6247f47f7b5e41a8701d6115fc43f9bcd"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+          "recordId": "grunt",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": "5f26ca582b6f0b150e06ca232ce97e3030147066e8092c26aefe42f964cd8ebe"
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/special-mole-s05-master-r01.png",
+          "role": "high-resolution ImageGen source using the adopted design and #437 motion sheet as two actual image references",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 2297476,
+          "sha256": "33c1b7664f54368e4e4f679df9572cadb049678e1f4f2de44f59ff6eb59589e8",
+          "gitBlobSha": "0fb63b825d1778426b7085aa8eb4f19d31425370"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-mole-s05-hd2-r01.png",
+          "dimensions": [
+            168,
+            30
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit #437 rects and anchors, largest alpha-connected subject retained, per-unit scale, 0/255 alpha, transparent RGB cleared",
+          "standardSheet": "grunt",
+          "frameRects": [
+            {
+              "index": 0,
+              "id": "walk_contactL",
+              "sourceFrameIndex": 0,
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                78,
+                33,
+                358,
+                442
+              ],
+              "standardRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0563063,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 1,
+              "id": "walk_passR",
+              "sourceFrameIndex": 1,
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                593,
+                33,
+                337,
+                440
+              ],
+              "standardRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0563063,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 2,
+              "id": "walk_contactR",
+              "sourceFrameIndex": 2,
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1103,
+                33,
+                365,
+                442
+              ],
+              "standardRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0563063,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 3,
+              "id": "walk_passL",
+              "sourceFrameIndex": 3,
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                78,
+                549,
+                340,
+                444
+              ],
+              "standardRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0563063,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 4,
+              "id": "lunge_crouch",
+              "sourceFrameIndex": 4,
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                549,
+                622,
+                439,
+                365
+              ],
+              "standardRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0563063,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 5,
+              "id": "lunge_leap",
+              "sourceFrameIndex": 5,
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1058,
+                545,
+                447,
+                362
+              ],
+              "standardRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0563063,
+              "groundOffsetPx": -5,
+              "usedByRuntime": true
+            }
+          ],
+          "exception": null
+        },
+        "fileAudit": {
+          "bytes": 6823,
+          "sha256": "dd657ee4773a0d98774b9e363ebd86f8d3f146217a250ce6765c9ba957579343",
+          "gitBlobSha": "5e816598e7306452019840cce198767d035b192d"
+        },
+        "binding": {
+          "demandId": "demand.battle.foe.mole.default",
+          "assetKey": "battle.foe.mole.default",
+          "assetId": "ap-bt.battle.foe.mole.default.dd657ee4773a"
+        },
+        "playbackReview": {
+          "status": "PENDING",
+          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+        }
+      }
     },
     {
       "catalogId": "bfoe:thief",
       "name": "thief",
       "sourceDesignAssetId": "thief-concept-v01",
       "sourceDesignPath": "squad/art-concepts/br-world/c1-p06/thief-concept-v01.webp",
-      "sourceManifest": "squad/art-concepts/br-world/c1-p05-and-c1-p06/manifest.json",
+      "sourceManifest": "squad/art-concepts/br-world/c1-p06/manifest.json",
       "sourceDesignVersion": "thief-concept-v01",
       "sourceManifestBase": "9d926451077acb64c3234c78fb5d74e49284e8ee",
       "generatedAtlasPath": "squad/art-concepts/remaster/batches/BT-ART-03/special/sources/special-atlas-c-v01.png",
       "generatedAtlasSHA256": "3d218cbc64c7145a15fe9113d09936029ac6ccc5301f35e26a3b6cb2e0f25da1",
       "generatedAtlasBytes": 2083488,
-      "path": "squad/art-concepts/remaster/batches/BT-ART-03/special/thief-hd2.png",
+      "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-thief-s05-hd2-r01.png",
       "cell": [
         28,
         30
@@ -1159,76 +4699,371 @@
       "frameRects": [
         {
           "index": 0,
-          "name": "walk-0",
+          "name": "walk_contactL",
           "rect": [
             0,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 1,
-          "name": "walk-1",
+          "name": "walk_passR",
           "rect": [
             28,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 2,
-          "name": "walk-2",
+          "name": "walk_contactR",
           "rect": [
             56,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 3,
-          "name": "walk-3",
+          "name": "walk_passL",
           "rect": [
             84,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 4,
-          "name": "idle",
+          "name": "lunge_crouch",
           "rect": [
             112,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         },
         {
           "index": 5,
-          "name": "reach-gate",
+          "name": "lunge_leap",
           "rect": [
             140,
             0,
             28,
             30
-          ]
+          ],
+          "anchor": {
+            "x": 14,
+            "y": 27
+          }
         }
       ],
       "anchor": {
         "x": 14,
-        "y": 30,
-        "description": "center-bottom; per-row body scale shared across all six frames"
+        "y": 27,
+        "description": "explicit #437 standard frame anchor"
       },
       "sha256": "d17c346f341db814180d1dc28238b39afde639eb32ca60b476ff98323f57b550",
       "bytes": 7673,
       "rolePose": "reach-gate",
-      "reviewStatus": "CANDIDATE_MINIMUM_RASTER_REVIEW",
-      "productApplied": false,
-      "runtimeReady": false
+      "reviewStatus": "S05_STATIC_PASS_PLAYBACK_PENDING",
+      "productApplied": true,
+      "runtimeReady": true,
+      "s05Production": {
+        "workId": "BT-S05-F",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "designReference": {
+          "path": "squad/art-concepts/br-world/c1-p06/thief-concept-v01.webp",
+          "recordId": "thief-concept-v01",
+          "commit": "9d926451077acb64c3234c78fb5d74e49284e8ee"
+        },
+        "motionReference": {
+          "path": "squad/art-concepts/battle/sprite-standard/grunt.png",
+          "recordId": "grunt",
+          "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+          "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+          "sha256": "5f26ca582b6f0b150e06ca232ce97e3030147066e8092c26aefe42f964cd8ebe"
+        },
+        "generatedMaster": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/special-thief-s05-master-r01.png",
+          "role": "high-resolution ImageGen source using the adopted design and #437 motion sheet as two actual image references",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "RGBA PNG",
+          "bytes": 2308353,
+          "sha256": "69aa5c24b86ced43021e626ff0b255caf7f3a93b70b78330ae393f48d287ba6c",
+          "gitBlobSha": "c280f7e94c2ea4fd3c1ca76fce2b9ffb4aa31504"
+        },
+        "productDerivative": {
+          "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/special-thief-s05-hd2-r01.png",
+          "dimensions": [
+            168,
+            30
+          ],
+          "format": "RGBA PNG",
+          "scale": "explicit #437 rects and anchors, largest alpha-connected subject retained, per-unit scale, 0/255 alpha, transparent RGB cleared",
+          "standardSheet": "grunt",
+          "frameRects": [
+            {
+              "index": 0,
+              "id": "walk_contactL",
+              "sourceFrameIndex": 0,
+              "sourceCellRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                47,
+                10,
+                395,
+                474
+              ],
+              "standardRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                0,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0461538,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 1,
+              "id": "walk_passR",
+              "sourceFrameIndex": 1,
+              "sourceCellRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                556,
+                11,
+                383,
+                456
+              ],
+              "standardRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                28,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0461538,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 2,
+              "id": "walk_contactR",
+              "sourceFrameIndex": 2,
+              "sourceCellRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1068,
+                13,
+                376,
+                463
+              ],
+              "standardRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                56,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0461538,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 3,
+              "id": "walk_passL",
+              "sourceFrameIndex": 3,
+              "sourceCellRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                53,
+                522,
+                374,
+                465
+              ],
+              "standardRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                84,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0461538,
+              "groundOffsetPx": -1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 4,
+              "id": "lunge_crouch",
+              "sourceFrameIndex": 4,
+              "sourceCellRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                554,
+                606,
+                395,
+                385
+              ],
+              "standardRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                112,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0461538,
+              "groundOffsetPx": 1,
+              "usedByRuntime": true
+            },
+            {
+              "index": 5,
+              "id": "lunge_leap",
+              "sourceFrameIndex": 5,
+              "sourceCellRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceContentRect": [
+                1070,
+                522,
+                424,
+                455
+              ],
+              "standardRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "productRect": [
+                140,
+                0,
+                28,
+                30
+              ],
+              "anchor": [
+                14,
+                27
+              ],
+              "uniformScale": 0.0461538,
+              "groundOffsetPx": -5,
+              "usedByRuntime": true
+            }
+          ],
+          "exception": null
+        },
+        "fileAudit": {
+          "bytes": 4460,
+          "sha256": "cbefac07bba4a0e6b2e2734a875c4f10af72085dd1f5c65001785a3b4c7ca09c",
+          "gitBlobSha": "eec1982c29362f282649f600039425b249d399a5"
+        },
+        "binding": {
+          "demandId": "demand.battle.foe.thief.default",
+          "assetKey": "battle.foe.thief.default",
+          "assetId": "ap-bt.battle.foe.thief.default.cbefac07bba4"
+        },
+        "playbackReview": {
+          "status": "PENDING",
+          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+        }
+      }
     }
   ],
   "notProduced": [
@@ -1237,5 +5072,10 @@
       "reason": "FOE-BOARD marks the approved design as missing/unadopted; no design was invented in this pass."
     }
   ],
-  "limits": "13 adopted regional designs converted into candidate sheets. Role poses are visual poses only; no hit/death frames were created. Catalog IDs and mechanics were not changed. All outputs remain unbound candidates."
+  "limits": "13 adopted regional designs converted into candidate sheets. Role poses are visual poses only; no hit/death frames were created. Catalog IDs and mechanics were not changed. All outputs remain unbound candidates.",
+  "s05Review": {
+    "staticContactSheet": "PASS",
+    "testLabPlayback": "PENDING",
+    "note": "13 current special-foe bindings replaced with explicit #437 motion-derived products. Cannon renderer consumes spit standard frames 0-4; compatibility cell 5 is not referenced by its clips."
+  }
 }

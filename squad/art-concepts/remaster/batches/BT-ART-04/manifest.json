@@ -3,24 +3,24 @@
   "batch": "BT-ART-04",
   "category": "world-king-bosses",
   "baseMain": "c5f5f772ec99f2c5ca00a13e3be0149fc172f4b0",
-  "status": "CANDIDATE_NOT_READY",
+  "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PENDING",
   "candidateCount": 6,
-  "runtimeReady": false,
-  "productApplied": false,
-  "frameContract": "Current bosses.js BOSS_POSE_NAMES: walk0-3, windup, slam, roar0-1, stomp0-1, dead. Uses current BOSS_W/H 108x104, not a new rendering contract.",
+  "runtimeReady": true,
+  "productApplied": true,
+  "frameContract": "#437 boss standard: 11 frames, explicit 110x106 rects at s=1, anchor [55,93]; 1210x106 strip. Existing 108x104 logical cell retains its 1px outline inset; gameplay engine geometry unchanged.",
   "assets": [
     {
       "catalogId": "bboss:forest",
       "boss": "bogeul",
       "region": "P04 mushroom forest",
-      "status": "CANDIDATE_NOT_READY",
+      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PENDING",
       "logicalCell": [
         108,
         104
       ],
       "hd2Cell": [
-        108,
-        104
+        110,
+        106
       ],
       "sourceReference": {
         "assetId": "br_bv_bogeul_boss_tier_board_v05",
@@ -44,172 +44,549 @@
         }
       },
       "production": {
-        "file": "squad/art-concepts/remaster/batches/BT-ART-04/bosses/bogeul-king-hd2.png",
+        "file": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/boss-bogeul-s05-hd1-r01.png",
         "imageSize": [
-          1188,
-          104
+          1210,
+          106
         ],
         "frameCount": 11,
         "frameOrder": [
           {
             "index": 0,
-            "name": "walk0",
+            "name": "walk_contactL",
             "rect": {
               "x": 0,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 1,
-            "name": "walk1",
+            "name": "walk_passR",
             "rect": {
-              "x": 108,
+              "x": 110,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 2,
-            "name": "walk2",
+            "name": "walk_contactR",
             "rect": {
-              "x": 216,
+              "x": 220,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 3,
-            "name": "walk3",
+            "name": "walk_passL",
             "rect": {
-              "x": 324,
+              "x": 330,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 4,
             "name": "windup",
             "rect": {
-              "x": 432,
+              "x": 440,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 5,
             "name": "slam",
             "rect": {
-              "x": 540,
+              "x": 550,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 6,
-            "name": "roar0",
+            "name": "roar_0",
             "rect": {
-              "x": 648,
+              "x": 660,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 7,
-            "name": "roar1",
+            "name": "roar_1",
             "rect": {
-              "x": 756,
+              "x": 770,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 8,
-            "name": "stomp0",
+            "name": "stomp_up",
             "rect": {
-              "x": 864,
+              "x": 880,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 9,
-            "name": "stomp1",
+            "name": "stomp_down",
             "rect": {
-              "x": 972,
+              "x": 990,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 10,
             "name": "dead",
             "rect": {
-              "x": 1080,
+              "x": 1100,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           }
         ],
-        "cellAnchor": "boss center-bottom [54,101] matching BOSS_W/H contract",
-        "pixelSource": "generated from accepted boss design, segmented from 4x3 pose atlas, background cleanup, proportional raster downscale and 64-color pixel quantization",
-        "productApplied": false,
-        "runtimeReady": false
+        "cellAnchor": "BT-S05/#437 explicit center-bottom [55,93] in each 110x106 product rect",
+        "pixelSource": "S05 ImageGen master from adopted boss concept + #437 boss.png motion reference; first 11 row-major cells from a 4x3 storyboard; largest alpha-connected character retained per frame, uniform per-boss scale, binary alpha and explicit standard rect/anchor; 12th cell ignored.",
+        "productApplied": true,
+        "runtimeReady": true,
+        "s05Production": {
+          "workId": "BT-S05-E",
+          "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+          "designReference": {
+            "assetId": "br_bv_bogeul_boss_tier_board_v05",
+            "path": "squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp",
+            "designSourceCommit": "ee4238c1294368221dccf0d0cafc3d13eae81a3d",
+            "fetchedFromMain": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+            "sha256": "0396923c66f5c19189452bf067f46a7590168e537b8302c2d34f8f772e8262eb",
+            "bytes": 414612,
+            "adoption": "user-adopted current king/monster design"
+          },
+          "motionReference": {
+            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
+            "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+            "recordId": "boss",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+            "sha256": "c71c6646a58f67ba133faa396e76095bd9e75c7c3d2e3e308e976aba525dbd8e"
+          },
+          "generatedMaster": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/boss-bogeul-s05-master-r01.png",
+            "role": "high-resolution ImageGen master created with the accepted design and boss standard sheet as separate references",
+            "dimensions": [
+              1448,
+              1086
+            ],
+            "format": "RGBA PNG",
+            "bytes": 3378977,
+            "sha256": "3e4d1a2f0d9811e974672a19c31b43d0745e94e22398e4e93796cd61381ee5be",
+            "gitBlobSha": "0e0a294af13b3a15f169cf652ff87f7d8501b57f"
+          },
+          "productDerivative": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/boss-bogeul-s05-hd1-r01.png",
+            "dimensions": [
+              1210,
+              106
+            ],
+            "format": "RGBA PNG",
+            "scale": "uniform per-boss fit to #437 110x106 rect and [55,93] ground anchor; first 11 row-major source cells; true alpha reduced to binary; largest character component retained",
+            "frameRects": [
+              {
+                "index": 0,
+                "id": "walk_contactL",
+                "sourceCellRect": [
+                  0,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  21,
+                  23,
+                  326,
+                  312
+                ],
+                "productRect": [
+                  0,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2884013,
+                "groundOffsetPx": 0,
+                "durationMs": 250
+              },
+              {
+                "index": 1,
+                "id": "walk_passR",
+                "sourceCellRect": [
+                  362,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  378,
+                  28,
+                  330,
+                  299
+                ],
+                "productRect": [
+                  110,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2884013,
+                "groundOffsetPx": -1,
+                "durationMs": 250
+              },
+              {
+                "index": 2,
+                "id": "walk_contactR",
+                "sourceCellRect": [
+                  724,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  738,
+                  28,
+                  330,
+                  311
+                ],
+                "productRect": [
+                  220,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2884013,
+                "groundOffsetPx": 0,
+                "durationMs": 250
+              },
+              {
+                "index": 3,
+                "id": "walk_passL",
+                "sourceCellRect": [
+                  1086,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  1100,
+                  23,
+                  331,
+                  306
+                ],
+                "productRect": [
+                  330,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2884013,
+                "groundOffsetPx": -1,
+                "durationMs": 250
+              },
+              {
+                "index": 4,
+                "id": "windup",
+                "sourceCellRect": [
+                  0,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  16,
+                  378,
+                  338,
+                  303
+                ],
+                "productRect": [
+                  440,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2884013,
+                "groundOffsetPx": -1,
+                "durationMs": 100
+              },
+              {
+                "index": 5,
+                "id": "slam",
+                "sourceCellRect": [
+                  362,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  366,
+                  432,
+                  356,
+                  261
+                ],
+                "productRect": [
+                  550,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2884013,
+                "groundOffsetPx": 0,
+                "durationMs": 100
+              },
+              {
+                "index": 6,
+                "id": "roar_0",
+                "sourceCellRect": [
+                  724,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  737,
+                  372,
+                  334,
+                  317
+                ],
+                "productRect": [
+                  660,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2884013,
+                "groundOffsetPx": -1,
+                "durationMs": 125
+              },
+              {
+                "index": 7,
+                "id": "roar_1",
+                "sourceCellRect": [
+                  1086,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  1091,
+                  369,
+                  348,
+                  319
+                ],
+                "productRect": [
+                  770,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2884013,
+                "groundOffsetPx": -1,
+                "durationMs": 125
+              },
+              {
+                "index": 8,
+                "id": "stomp_up",
+                "sourceCellRect": [
+                  0,
+                  724,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  19,
+                  733,
+                  326,
+                  313
+                ],
+                "productRect": [
+                  880,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2884013,
+                "groundOffsetPx": -1,
+                "durationMs": 167
+              },
+              {
+                "index": 9,
+                "id": "stomp_down",
+                "sourceCellRect": [
+                  362,
+                  724,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  364,
+                  777,
+                  359,
+                  275
+                ],
+                "productRect": [
+                  990,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2884013,
+                "groundOffsetPx": 0,
+                "durationMs": 167
+              },
+              {
+                "index": 10,
+                "id": "dead",
+                "sourceCellRect": [
+                  724,
+                  724,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  725,
+                  844,
+                  359,
+                  202
+                ],
+                "productRect": [
+                  1100,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2884013,
+                "groundOffsetPx": 0,
+                "durationMs": 100
+              }
+            ]
+          },
+          "fileAudit": {
+            "bytes": 188463,
+            "sha256": "0bea4a8320e0a9588569cab3ffef880212397b79d8b0690e90919ec57688113b",
+            "gitBlobSha": "d0ca79216472bf314092ee9014b0acbec20d75c8"
+          },
+          "playbackReview": {
+            "status": "PENDING",
+            "scope": "Product connected and checked by static contact sheet; direct Test Lab normal and reduced-speed playback pending."
+          },
+          "binding": {
+            "demandId": "demand.battle.boss.ppogeuli.normal",
+            "assetKey": "battle.boss.ppogeuli.normal",
+            "assetId": "ap-bt.battle.boss.ppogeuli.normal.0bea4a8320e0",
+            "semanticSubject": "boss_forest"
+          }
+        }
       },
       "sha256": "c9902abcc7cd3ce6e9682f8055daad00288a54737ce2a079bf429b47b7b4e890",
       "bytes": 235189
@@ -218,14 +595,14 @@
       "catalogId": "bboss:snow",
       "boss": "bingsu",
       "region": "P02 snow base",
-      "status": "CANDIDATE_NOT_READY",
+      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PENDING",
       "logicalCell": [
         108,
         104
       ],
       "hd2Cell": [
-        108,
-        104
+        110,
+        106
       ],
       "sourceReference": {
         "assetId": "br_bv_bingsu_boss_tier_board_v05",
@@ -249,172 +626,549 @@
         }
       },
       "production": {
-        "file": "squad/art-concepts/remaster/batches/BT-ART-04/bosses/bingsu-king-hd2.png",
+        "file": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/boss-bingsu-s05-hd1-r01.png",
         "imageSize": [
-          1188,
-          104
+          1210,
+          106
         ],
         "frameCount": 11,
         "frameOrder": [
           {
             "index": 0,
-            "name": "walk0",
+            "name": "walk_contactL",
             "rect": {
               "x": 0,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 1,
-            "name": "walk1",
+            "name": "walk_passR",
             "rect": {
-              "x": 108,
+              "x": 110,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 2,
-            "name": "walk2",
+            "name": "walk_contactR",
             "rect": {
-              "x": 216,
+              "x": 220,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 3,
-            "name": "walk3",
+            "name": "walk_passL",
             "rect": {
-              "x": 324,
+              "x": 330,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 4,
             "name": "windup",
             "rect": {
-              "x": 432,
+              "x": 440,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 5,
             "name": "slam",
             "rect": {
-              "x": 540,
+              "x": 550,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 6,
-            "name": "roar0",
+            "name": "roar_0",
             "rect": {
-              "x": 648,
+              "x": 660,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 7,
-            "name": "roar1",
+            "name": "roar_1",
             "rect": {
-              "x": 756,
+              "x": 770,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 8,
-            "name": "stomp0",
+            "name": "stomp_up",
             "rect": {
-              "x": 864,
+              "x": 880,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 9,
-            "name": "stomp1",
+            "name": "stomp_down",
             "rect": {
-              "x": 972,
+              "x": 990,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 10,
             "name": "dead",
             "rect": {
-              "x": 1080,
+              "x": 1100,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           }
         ],
-        "cellAnchor": "boss center-bottom [54,101] matching BOSS_W/H contract",
-        "pixelSource": "generated from accepted boss design, segmented from 4x3 pose atlas, background cleanup, proportional raster downscale and 64-color pixel quantization",
-        "productApplied": false,
-        "runtimeReady": false
+        "cellAnchor": "BT-S05/#437 explicit center-bottom [55,93] in each 110x106 product rect",
+        "pixelSource": "S05 ImageGen master from adopted boss concept + #437 boss.png motion reference; first 11 row-major cells from a 4x3 storyboard; largest alpha-connected character retained per frame, uniform per-boss scale, binary alpha and explicit standard rect/anchor; 12th cell ignored.",
+        "productApplied": true,
+        "runtimeReady": true,
+        "s05Production": {
+          "workId": "BT-S05-E",
+          "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+          "designReference": {
+            "assetId": "br_bv_bingsu_boss_tier_board_v05",
+            "path": "squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp",
+            "designSourceCommit": "93c7399141e22b08ab55477a45aa2a0ee1ed7fb7",
+            "fetchedFromMain": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+            "sha256": "02c793cfeeb3667e03be3be927749dcf459dbdac6e0a3510e135f5845cc59dc3",
+            "bytes": 491518,
+            "adoption": "user-adopted current king/monster design"
+          },
+          "motionReference": {
+            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
+            "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+            "recordId": "boss",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+            "sha256": "c71c6646a58f67ba133faa396e76095bd9e75c7c3d2e3e308e976aba525dbd8e"
+          },
+          "generatedMaster": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/boss-bingsu-s05-master-r01.png",
+            "role": "high-resolution ImageGen master created with the accepted design and boss standard sheet as separate references",
+            "dimensions": [
+              1448,
+              1086
+            ],
+            "format": "RGBA PNG",
+            "bytes": 2240754,
+            "sha256": "a25c4c274e53eccfa89c754fa41990f55de6c553e73d97b0434a4bd35580b687",
+            "gitBlobSha": "75d8299636d6db16e2b27f3971fc79b128474266"
+          },
+          "productDerivative": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/boss-bingsu-s05-hd1-r01.png",
+            "dimensions": [
+              1210,
+              106
+            ],
+            "format": "RGBA PNG",
+            "scale": "uniform per-boss fit to #437 110x106 rect and [55,93] ground anchor; first 11 row-major source cells; true alpha reduced to binary; largest character component retained",
+            "frameRects": [
+              {
+                "index": 0,
+                "id": "walk_contactL",
+                "sourceCellRect": [
+                  0,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  44,
+                  19,
+                  275,
+                  316
+                ],
+                "productRect": [
+                  0,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2779456,
+                "groundOffsetPx": 0,
+                "durationMs": 250
+              },
+              {
+                "index": 1,
+                "id": "walk_passR",
+                "sourceCellRect": [
+                  362,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  425,
+                  17,
+                  252,
+                  319
+                ],
+                "productRect": [
+                  110,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2779456,
+                "groundOffsetPx": -1,
+                "durationMs": 250
+              },
+              {
+                "index": 2,
+                "id": "walk_contactR",
+                "sourceCellRect": [
+                  724,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  785,
+                  18,
+                  259,
+                  317
+                ],
+                "productRect": [
+                  220,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2779456,
+                "groundOffsetPx": 0,
+                "durationMs": 250
+              },
+              {
+                "index": 3,
+                "id": "walk_passL",
+                "sourceCellRect": [
+                  1086,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  1145,
+                  18,
+                  243,
+                  318
+                ],
+                "productRect": [
+                  330,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2779456,
+                "groundOffsetPx": -1,
+                "durationMs": 250
+              },
+              {
+                "index": 4,
+                "id": "windup",
+                "sourceCellRect": [
+                  0,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  25,
+                  375,
+                  313,
+                  327
+                ],
+                "productRect": [
+                  440,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2779456,
+                "groundOffsetPx": -1,
+                "durationMs": 100
+              },
+              {
+                "index": 5,
+                "id": "slam",
+                "sourceCellRect": [
+                  362,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  375,
+                  444,
+                  343,
+                  258
+                ],
+                "productRect": [
+                  550,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2779456,
+                "groundOffsetPx": 0,
+                "durationMs": 100
+              },
+              {
+                "index": 6,
+                "id": "roar_0",
+                "sourceCellRect": [
+                  724,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  747,
+                  372,
+                  324,
+                  331
+                ],
+                "productRect": [
+                  660,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2779456,
+                "groundOffsetPx": -1,
+                "durationMs": 125
+              },
+              {
+                "index": 7,
+                "id": "roar_1",
+                "sourceCellRect": [
+                  1086,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  1102,
+                  373,
+                  331,
+                  327
+                ],
+                "productRect": [
+                  770,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2779456,
+                "groundOffsetPx": -1,
+                "durationMs": 125
+              },
+              {
+                "index": 8,
+                "id": "stomp_up",
+                "sourceCellRect": [
+                  0,
+                  724,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  36,
+                  732,
+                  281,
+                  327
+                ],
+                "productRect": [
+                  880,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2779456,
+                "groundOffsetPx": -1,
+                "durationMs": 167
+              },
+              {
+                "index": 9,
+                "id": "stomp_down",
+                "sourceCellRect": [
+                  362,
+                  724,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  394,
+                  759,
+                  303,
+                  299
+                ],
+                "productRect": [
+                  990,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2779456,
+                "groundOffsetPx": 0,
+                "durationMs": 167
+              },
+              {
+                "index": 10,
+                "id": "dead",
+                "sourceCellRect": [
+                  724,
+                  724,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  739,
+                  890,
+                  335,
+                  171
+                ],
+                "productRect": [
+                  1100,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2779456,
+                "groundOffsetPx": 0,
+                "durationMs": 100
+              }
+            ]
+          },
+          "fileAudit": {
+            "bytes": 121740,
+            "sha256": "1d094787332299c049c7cbf09aa1ffbb54e449b963634afd5629f224c7d8c2f9",
+            "gitBlobSha": "5f37be58fbe25591f4533245a92a3aad32c01b17"
+          },
+          "playbackReview": {
+            "status": "PENDING",
+            "scope": "Product connected and checked by static contact sheet; direct Test Lab normal and reduced-speed playback pending."
+          },
+          "binding": {
+            "demandId": "demand.battle.boss.bingsu.normal",
+            "assetKey": "battle.boss.bingsu.normal",
+            "assetId": "ap-bt.battle.boss.bingsu.normal.1d0947873322",
+            "semanticSubject": "boss_snow"
+          }
+        }
       },
       "sha256": "bbc8677c4aa9ff2f95f7b2f509eacb8acc6d1189462ed210d259ddfcb0b64374",
       "bytes": 242622
@@ -423,14 +1177,14 @@
       "catalogId": "bboss:desert",
       "boss": "urak",
       "region": "P01 sand ridge",
-      "status": "CANDIDATE_NOT_READY",
+      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PENDING",
       "logicalCell": [
         108,
         104
       ],
       "hd2Cell": [
-        108,
-        104
+        110,
+        106
       ],
       "sourceReference": {
         "assetId": "br_bv_urak_boss_tier_board_final",
@@ -454,172 +1208,549 @@
         }
       },
       "production": {
-        "file": "squad/art-concepts/remaster/batches/BT-ART-04/bosses/urak-king-hd2.png",
+        "file": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/boss-urak-s05-hd1-r01.png",
         "imageSize": [
-          1188,
-          104
+          1210,
+          106
         ],
         "frameCount": 11,
         "frameOrder": [
           {
             "index": 0,
-            "name": "walk0",
+            "name": "walk_contactL",
             "rect": {
               "x": 0,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 1,
-            "name": "walk1",
+            "name": "walk_passR",
             "rect": {
-              "x": 108,
+              "x": 110,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 2,
-            "name": "walk2",
+            "name": "walk_contactR",
             "rect": {
-              "x": 216,
+              "x": 220,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 3,
-            "name": "walk3",
+            "name": "walk_passL",
             "rect": {
-              "x": 324,
+              "x": 330,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 4,
             "name": "windup",
             "rect": {
-              "x": 432,
+              "x": 440,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 5,
             "name": "slam",
             "rect": {
-              "x": 540,
+              "x": 550,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 6,
-            "name": "roar0",
+            "name": "roar_0",
             "rect": {
-              "x": 648,
+              "x": 660,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 7,
-            "name": "roar1",
+            "name": "roar_1",
             "rect": {
-              "x": 756,
+              "x": 770,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 8,
-            "name": "stomp0",
+            "name": "stomp_up",
             "rect": {
-              "x": 864,
+              "x": 880,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 9,
-            "name": "stomp1",
+            "name": "stomp_down",
             "rect": {
-              "x": 972,
+              "x": 990,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 10,
             "name": "dead",
             "rect": {
-              "x": 1080,
+              "x": 1100,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           }
         ],
-        "cellAnchor": "boss center-bottom [54,101] matching BOSS_W/H contract",
-        "pixelSource": "generated from accepted boss design, segmented from 4x3 pose atlas, background cleanup, proportional raster downscale and 64-color pixel quantization",
-        "productApplied": false,
-        "runtimeReady": false
+        "cellAnchor": "BT-S05/#437 explicit center-bottom [55,93] in each 110x106 product rect",
+        "pixelSource": "S05 ImageGen master from adopted boss concept + #437 boss.png motion reference; first 11 row-major cells from a 4x3 storyboard; largest alpha-connected character retained per frame, uniform per-boss scale, binary alpha and explicit standard rect/anchor; 12th cell ignored.",
+        "productApplied": true,
+        "runtimeReady": true,
+        "s05Production": {
+          "workId": "BT-S05-E",
+          "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+          "designReference": {
+            "assetId": "br_bv_urak_boss_tier_board_final",
+            "path": "squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp",
+            "designSourceCommit": "e83be182cb79b2480b5c744bf5b17971da1c764a",
+            "fetchedFromMain": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+            "sha256": "ff473843fe01b5d308edd15fe13729802792b9b95eddef1cfa37e5c9f2cc8ac9",
+            "bytes": 372338,
+            "adoption": "user-adopted current king/monster design"
+          },
+          "motionReference": {
+            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
+            "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+            "recordId": "boss",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+            "sha256": "c71c6646a58f67ba133faa396e76095bd9e75c7c3d2e3e308e976aba525dbd8e"
+          },
+          "generatedMaster": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/boss-urak-s05-master-r01.png",
+            "role": "high-resolution ImageGen master created with the accepted design and boss standard sheet as separate references",
+            "dimensions": [
+              1341,
+              1173
+            ],
+            "format": "RGBA PNG",
+            "bytes": 2875085,
+            "sha256": "6f0d7893609e639688169a93f45f5376f238e200c684c6750061db13ecd09ece",
+            "gitBlobSha": "6bebb541d600066bfc990cded49c0bc35c18f6e9"
+          },
+          "productDerivative": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/boss-urak-s05-hd1-r01.png",
+            "dimensions": [
+              1210,
+              106
+            ],
+            "format": "RGBA PNG",
+            "scale": "uniform per-boss fit to #437 110x106 rect and [55,93] ground anchor; first 11 row-major source cells; true alpha reduced to binary; largest character component retained",
+            "frameRects": [
+              {
+                "index": 0,
+                "id": "walk_contactL",
+                "sourceCellRect": [
+                  0,
+                  0,
+                  335,
+                  391
+                ],
+                "sourceContentRect": [
+                  7,
+                  36,
+                  320,
+                  327
+                ],
+                "productRect": [
+                  0,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2690058,
+                "groundOffsetPx": 0,
+                "durationMs": 250
+              },
+              {
+                "index": 1,
+                "id": "walk_passR",
+                "sourceCellRect": [
+                  335,
+                  0,
+                  335,
+                  391
+                ],
+                "sourceContentRect": [
+                  345,
+                  36,
+                  317,
+                  326
+                ],
+                "productRect": [
+                  110,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2690058,
+                "groundOffsetPx": -1,
+                "durationMs": 250
+              },
+              {
+                "index": 2,
+                "id": "walk_contactR",
+                "sourceCellRect": [
+                  670,
+                  0,
+                  336,
+                  391
+                ],
+                "sourceContentRect": [
+                  679,
+                  37,
+                  317,
+                  325
+                ],
+                "productRect": [
+                  220,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2690058,
+                "groundOffsetPx": 0,
+                "durationMs": 250
+              },
+              {
+                "index": 3,
+                "id": "walk_passL",
+                "sourceCellRect": [
+                  1006,
+                  0,
+                  335,
+                  391
+                ],
+                "sourceContentRect": [
+                  1015,
+                  37,
+                  317,
+                  325
+                ],
+                "productRect": [
+                  330,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2690058,
+                "groundOffsetPx": -1,
+                "durationMs": 250
+              },
+              {
+                "index": 4,
+                "id": "windup",
+                "sourceCellRect": [
+                  0,
+                  391,
+                  335,
+                  391
+                ],
+                "sourceContentRect": [
+                  9,
+                  420,
+                  317,
+                  333
+                ],
+                "productRect": [
+                  440,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2690058,
+                "groundOffsetPx": -1,
+                "durationMs": 100
+              },
+              {
+                "index": 5,
+                "id": "slam",
+                "sourceCellRect": [
+                  335,
+                  391,
+                  335,
+                  391
+                ],
+                "sourceContentRect": [
+                  336,
+                  441,
+                  331,
+                  314
+                ],
+                "productRect": [
+                  550,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2690058,
+                "groundOffsetPx": 0,
+                "durationMs": 100
+              },
+              {
+                "index": 6,
+                "id": "roar_0",
+                "sourceCellRect": [
+                  670,
+                  391,
+                  336,
+                  391
+                ],
+                "sourceContentRect": [
+                  672,
+                  432,
+                  332,
+                  321
+                ],
+                "productRect": [
+                  660,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2690058,
+                "groundOffsetPx": -1,
+                "durationMs": 125
+              },
+              {
+                "index": 7,
+                "id": "roar_1",
+                "sourceCellRect": [
+                  1006,
+                  391,
+                  335,
+                  391
+                ],
+                "sourceContentRect": [
+                  1010,
+                  419,
+                  323,
+                  334
+                ],
+                "productRect": [
+                  770,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2690058,
+                "groundOffsetPx": -1,
+                "durationMs": 125
+              },
+              {
+                "index": 8,
+                "id": "stomp_up",
+                "sourceCellRect": [
+                  0,
+                  782,
+                  335,
+                  391
+                ],
+                "sourceContentRect": [
+                  16,
+                  801,
+                  315,
+                  342
+                ],
+                "productRect": [
+                  880,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2690058,
+                "groundOffsetPx": -1,
+                "durationMs": 167
+              },
+              {
+                "index": 9,
+                "id": "stomp_down",
+                "sourceCellRect": [
+                  335,
+                  782,
+                  335,
+                  391
+                ],
+                "sourceContentRect": [
+                  336,
+                  817,
+                  334,
+                  329
+                ],
+                "productRect": [
+                  990,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2690058,
+                "groundOffsetPx": 0,
+                "durationMs": 167
+              },
+              {
+                "index": 10,
+                "id": "dead",
+                "sourceCellRect": [
+                  670,
+                  782,
+                  336,
+                  391
+                ],
+                "sourceContentRect": [
+                  670,
+                  901,
+                  336,
+                  237
+                ],
+                "productRect": [
+                  1100,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2690058,
+                "groundOffsetPx": 0,
+                "durationMs": 100
+              }
+            ]
+          },
+          "fileAudit": {
+            "bytes": 178256,
+            "sha256": "6260f38087450f01110b5e55584bba042676bc39824b179c4b6927b365542c2a",
+            "gitBlobSha": "0d450231586ef7ec3bc28f9f53256146e3b8b223"
+          },
+          "playbackReview": {
+            "status": "PENDING",
+            "scope": "Product connected and checked by static contact sheet; direct Test Lab normal and reduced-speed playback pending."
+          },
+          "binding": {
+            "demandId": "demand.battle.boss.uragi.normal",
+            "assetKey": "battle.boss.uragi.normal",
+            "assetId": "ap-bt.battle.boss.uragi.normal.6260f3808745",
+            "semanticSubject": "boss"
+          }
+        }
       },
       "sha256": "b262837396b44b36fcf319876bb02c3c5a76fdea9a3ac1bed3b1158c434d1546",
       "bytes": 258431
@@ -628,14 +1759,14 @@
       "catalogId": "bboss:city",
       "boss": "jangchang",
       "region": "P03 ruined city",
-      "status": "CANDIDATE_NOT_READY",
+      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PENDING",
       "logicalCell": [
         108,
         104
       ],
       "hd2Cell": [
-        108,
-        104
+        110,
+        106
       ],
       "sourceReference": {
         "assetId": "br_bv_jangchang_boss_tier_board_final",
@@ -659,172 +1790,549 @@
         }
       },
       "production": {
-        "file": "squad/art-concepts/remaster/batches/BT-ART-04/bosses/jangchang-king-hd2.png",
+        "file": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/boss-jangchang-s05-hd1-r01.png",
         "imageSize": [
-          1188,
-          104
+          1210,
+          106
         ],
         "frameCount": 11,
         "frameOrder": [
           {
             "index": 0,
-            "name": "walk0",
+            "name": "walk_contactL",
             "rect": {
               "x": 0,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 1,
-            "name": "walk1",
+            "name": "walk_passR",
             "rect": {
-              "x": 108,
+              "x": 110,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 2,
-            "name": "walk2",
+            "name": "walk_contactR",
             "rect": {
-              "x": 216,
+              "x": 220,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 3,
-            "name": "walk3",
+            "name": "walk_passL",
             "rect": {
-              "x": 324,
+              "x": 330,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 4,
             "name": "windup",
             "rect": {
-              "x": 432,
+              "x": 440,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 5,
             "name": "slam",
             "rect": {
-              "x": 540,
+              "x": 550,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 6,
-            "name": "roar0",
+            "name": "roar_0",
             "rect": {
-              "x": 648,
+              "x": 660,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 7,
-            "name": "roar1",
+            "name": "roar_1",
             "rect": {
-              "x": 756,
+              "x": 770,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 8,
-            "name": "stomp0",
+            "name": "stomp_up",
             "rect": {
-              "x": 864,
+              "x": 880,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 9,
-            "name": "stomp1",
+            "name": "stomp_down",
             "rect": {
-              "x": 972,
+              "x": 990,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 10,
             "name": "dead",
             "rect": {
-              "x": 1080,
+              "x": 1100,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           }
         ],
-        "cellAnchor": "boss center-bottom [54,101] matching BOSS_W/H contract",
-        "pixelSource": "generated from accepted boss design, segmented from 4x3 pose atlas, background cleanup, proportional raster downscale and 64-color pixel quantization",
-        "productApplied": false,
-        "runtimeReady": false
+        "cellAnchor": "BT-S05/#437 explicit center-bottom [55,93] in each 110x106 product rect",
+        "pixelSource": "S05 ImageGen master from adopted boss concept + #437 boss.png motion reference; first 11 row-major cells from a 4x3 storyboard; largest alpha-connected character retained per frame, uniform per-boss scale, binary alpha and explicit standard rect/anchor; 12th cell ignored.",
+        "productApplied": true,
+        "runtimeReady": true,
+        "s05Production": {
+          "workId": "BT-S05-E",
+          "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+          "designReference": {
+            "assetId": "br_bv_jangchang_boss_tier_board_final",
+            "path": "squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
+            "designSourceCommit": "e32856e1668acdcd2a2b8d8084ba4e956060600c",
+            "fetchedFromMain": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+            "sha256": "f7b4f9e4133af1fcf011f55eabd209d5297fc586b2048d8dc835c87484d6ab24",
+            "bytes": 486720,
+            "adoption": "user-adopted current king/monster design"
+          },
+          "motionReference": {
+            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
+            "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+            "recordId": "boss",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+            "sha256": "c71c6646a58f67ba133faa396e76095bd9e75c7c3d2e3e308e976aba525dbd8e"
+          },
+          "generatedMaster": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/boss-jangchang-s05-master-r01.png",
+            "role": "high-resolution ImageGen master created with the accepted design and boss standard sheet as separate references",
+            "dimensions": [
+              1448,
+              1086
+            ],
+            "format": "RGBA PNG",
+            "bytes": 2815332,
+            "sha256": "4a5622dbe2e7e392409a9742548c96e55af79fdff4a7024e8feed4c26b09ed7d",
+            "gitBlobSha": "e459aa30d9c35160a1920a0736987f9ca1f3304f"
+          },
+          "productDerivative": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/boss-jangchang-s05-hd1-r01.png",
+            "dimensions": [
+              1210,
+              106
+            ],
+            "format": "RGBA PNG",
+            "scale": "uniform per-boss fit to #437 110x106 rect and [55,93] ground anchor; first 11 row-major source cells; true alpha reduced to binary; largest character component retained",
+            "frameRects": [
+              {
+                "index": 0,
+                "id": "walk_contactL",
+                "sourceCellRect": [
+                  0,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  5,
+                  23,
+                  355,
+                  308
+                ],
+                "productRect": [
+                  0,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2839506,
+                "groundOffsetPx": 0,
+                "durationMs": 250
+              },
+              {
+                "index": 1,
+                "id": "walk_passR",
+                "sourceCellRect": [
+                  362,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  369,
+                  20,
+                  351,
+                  301
+                ],
+                "productRect": [
+                  110,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2839506,
+                "groundOffsetPx": -1,
+                "durationMs": 250
+              },
+              {
+                "index": 2,
+                "id": "walk_contactR",
+                "sourceCellRect": [
+                  724,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  736,
+                  15,
+                  345,
+                  309
+                ],
+                "productRect": [
+                  220,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2839506,
+                "groundOffsetPx": 0,
+                "durationMs": 250
+              },
+              {
+                "index": 3,
+                "id": "walk_passL",
+                "sourceCellRect": [
+                  1086,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  1095,
+                  25,
+                  349,
+                  307
+                ],
+                "productRect": [
+                  330,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2839506,
+                "groundOffsetPx": -1,
+                "durationMs": 250
+              },
+              {
+                "index": 4,
+                "id": "windup",
+                "sourceCellRect": [
+                  0,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  17,
+                  367,
+                  343,
+                  313
+                ],
+                "productRect": [
+                  440,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2839506,
+                "groundOffsetPx": -1,
+                "durationMs": 100
+              },
+              {
+                "index": 5,
+                "id": "slam",
+                "sourceCellRect": [
+                  362,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  364,
+                  452,
+                  359,
+                  256
+                ],
+                "productRect": [
+                  550,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2839506,
+                "groundOffsetPx": 0,
+                "durationMs": 100
+              },
+              {
+                "index": 6,
+                "id": "roar_0",
+                "sourceCellRect": [
+                  724,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  729,
+                  379,
+                  353,
+                  305
+                ],
+                "productRect": [
+                  660,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2839506,
+                "groundOffsetPx": -1,
+                "durationMs": 125
+              },
+              {
+                "index": 7,
+                "id": "roar_1",
+                "sourceCellRect": [
+                  1086,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  1094,
+                  366,
+                  350,
+                  314
+                ],
+                "productRect": [
+                  770,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2839506,
+                "groundOffsetPx": -1,
+                "durationMs": 125
+              },
+              {
+                "index": 8,
+                "id": "stomp_up",
+                "sourceCellRect": [
+                  0,
+                  724,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  17,
+                  733,
+                  344,
+                  324
+                ],
+                "productRect": [
+                  880,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2839506,
+                "groundOffsetPx": -1,
+                "durationMs": 167
+              },
+              {
+                "index": 9,
+                "id": "stomp_down",
+                "sourceCellRect": [
+                  362,
+                  724,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  365,
+                  754,
+                  357,
+                  303
+                ],
+                "productRect": [
+                  990,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2839506,
+                "groundOffsetPx": 0,
+                "durationMs": 167
+              },
+              {
+                "index": 10,
+                "id": "dead",
+                "sourceCellRect": [
+                  724,
+                  724,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  729,
+                  844,
+                  355,
+                  212
+                ],
+                "productRect": [
+                  1100,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2839506,
+                "groundOffsetPx": 0,
+                "durationMs": 100
+              }
+            ]
+          },
+          "fileAudit": {
+            "bytes": 167239,
+            "sha256": "2038ecfa6bf84213120859e2acb0df83e967733d02138bee68e6d66275ecd642",
+            "gitBlobSha": "434a44af0cc18ebe8f8e6f3c4f3bbc275f5e3ea0"
+          },
+          "playbackReview": {
+            "status": "PENDING",
+            "scope": "Product connected and checked by static contact sheet; direct Test Lab normal and reduced-speed playback pending."
+          },
+          "binding": {
+            "demandId": "demand.battle.boss.wajangchang.normal",
+            "assetKey": "battle.boss.wajangchang.normal",
+            "assetId": "ap-bt.battle.boss.wajangchang.normal.2038ecfa6bf8",
+            "semanticSubject": "boss_city"
+          }
+        }
       },
       "sha256": "c74140c6d84f126e862ebe64ce8ea918aef41d6a0c10489241e05da060d1f153",
       "bytes": 228376
@@ -833,14 +2341,14 @@
       "catalogId": "bboss:lava",
       "boss": "hareuruk",
       "region": "P05 lava gorge",
-      "status": "CANDIDATE_NOT_READY",
+      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PENDING",
       "logicalCell": [
         108,
         104
       ],
       "hd2Cell": [
-        108,
-        104
+        110,
+        106
       ],
       "sourceReference": {
         "assetId": "br_bv_hareuruk_boss_king_v01",
@@ -864,172 +2372,549 @@
         }
       },
       "production": {
-        "file": "squad/art-concepts/remaster/batches/BT-ART-04/bosses/hareuruk-king-hd2.png",
+        "file": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/boss-hareuruk-s05-hd1-r01.png",
         "imageSize": [
-          1188,
-          104
+          1210,
+          106
         ],
         "frameCount": 11,
         "frameOrder": [
           {
             "index": 0,
-            "name": "walk0",
+            "name": "walk_contactL",
             "rect": {
               "x": 0,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 1,
-            "name": "walk1",
+            "name": "walk_passR",
             "rect": {
-              "x": 108,
+              "x": 110,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 2,
-            "name": "walk2",
+            "name": "walk_contactR",
             "rect": {
-              "x": 216,
+              "x": 220,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 3,
-            "name": "walk3",
+            "name": "walk_passL",
             "rect": {
-              "x": 324,
+              "x": 330,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 4,
             "name": "windup",
             "rect": {
-              "x": 432,
+              "x": 440,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 5,
             "name": "slam",
             "rect": {
-              "x": 540,
+              "x": 550,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 6,
-            "name": "roar0",
+            "name": "roar_0",
             "rect": {
-              "x": 648,
+              "x": 660,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 7,
-            "name": "roar1",
+            "name": "roar_1",
             "rect": {
-              "x": 756,
+              "x": 770,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 8,
-            "name": "stomp0",
+            "name": "stomp_up",
             "rect": {
-              "x": 864,
+              "x": 880,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 9,
-            "name": "stomp1",
+            "name": "stomp_down",
             "rect": {
-              "x": 972,
+              "x": 990,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 10,
             "name": "dead",
             "rect": {
-              "x": 1080,
+              "x": 1100,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           }
         ],
-        "cellAnchor": "boss center-bottom [54,101] matching BOSS_W/H contract",
-        "pixelSource": "generated from accepted boss design, segmented from 4x3 pose atlas, background cleanup, proportional raster downscale and 64-color pixel quantization",
-        "productApplied": false,
-        "runtimeReady": false
+        "cellAnchor": "BT-S05/#437 explicit center-bottom [55,93] in each 110x106 product rect",
+        "pixelSource": "S05 ImageGen master from adopted boss concept + #437 boss.png motion reference; first 11 row-major cells from a 4x3 storyboard; largest alpha-connected character retained per frame, uniform per-boss scale, binary alpha and explicit standard rect/anchor; 12th cell ignored.",
+        "productApplied": true,
+        "runtimeReady": true,
+        "s05Production": {
+          "workId": "BT-S05-E",
+          "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+          "designReference": {
+            "assetId": "br_bv_hareuruk_boss_king_v01",
+            "path": "squad/art-concepts/br-boss/hareuruk/hareuruk-boss-king-v01.webp",
+            "designSourceCommit": "5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0",
+            "fetchedFromMain": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+            "sha256": "d6edd5f030491a1a7e1591ee075d8a6ff7cc92f19b51d01858789e17f78b232e",
+            "bytes": 373482,
+            "adoption": "user-adopted current king/monster design"
+          },
+          "motionReference": {
+            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
+            "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+            "recordId": "boss",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+            "sha256": "c71c6646a58f67ba133faa396e76095bd9e75c7c3d2e3e308e976aba525dbd8e"
+          },
+          "generatedMaster": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/boss-hareuruk-s05-master-r01.png",
+            "role": "high-resolution ImageGen master created with the accepted design and boss standard sheet as separate references",
+            "dimensions": [
+              1448,
+              1086
+            ],
+            "format": "RGBA PNG",
+            "bytes": 2778774,
+            "sha256": "09a9f674df9fbac95580be18b852296accc79df82221897ad0b0016235bef954",
+            "gitBlobSha": "157e35050aea948a75d7e076f7da063d48e123c5"
+          },
+          "productDerivative": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/boss-hareuruk-s05-hd1-r01.png",
+            "dimensions": [
+              1210,
+              106
+            ],
+            "format": "RGBA PNG",
+            "scale": "uniform per-boss fit to #437 110x106 rect and [55,93] ground anchor; first 11 row-major source cells; true alpha reduced to binary; largest character component retained",
+            "frameRects": [
+              {
+                "index": 0,
+                "id": "walk_contactL",
+                "sourceCellRect": [
+                  0,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  16,
+                  16,
+                  331,
+                  330
+                ],
+                "productRect": [
+                  0,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2787879,
+                "groundOffsetPx": 0,
+                "durationMs": 250
+              },
+              {
+                "index": 1,
+                "id": "walk_passR",
+                "sourceCellRect": [
+                  362,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  386,
+                  15,
+                  313,
+                  329
+                ],
+                "productRect": [
+                  110,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2787879,
+                "groundOffsetPx": -1,
+                "durationMs": 250
+              },
+              {
+                "index": 2,
+                "id": "walk_contactR",
+                "sourceCellRect": [
+                  724,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  754,
+                  16,
+                  306,
+                  328
+                ],
+                "productRect": [
+                  220,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2787879,
+                "groundOffsetPx": 0,
+                "durationMs": 250
+              },
+              {
+                "index": 3,
+                "id": "walk_passL",
+                "sourceCellRect": [
+                  1086,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  1111,
+                  16,
+                  325,
+                  330
+                ],
+                "productRect": [
+                  330,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2787879,
+                "groundOffsetPx": -1,
+                "durationMs": 250
+              },
+              {
+                "index": 4,
+                "id": "windup",
+                "sourceCellRect": [
+                  0,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  16,
+                  380,
+                  335,
+                  323
+                ],
+                "productRect": [
+                  440,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2787879,
+                "groundOffsetPx": -1,
+                "durationMs": 100
+              },
+              {
+                "index": 5,
+                "id": "slam",
+                "sourceCellRect": [
+                  362,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  376,
+                  396,
+                  341,
+                  303
+                ],
+                "productRect": [
+                  550,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2787879,
+                "groundOffsetPx": 0,
+                "durationMs": 100
+              },
+              {
+                "index": 6,
+                "id": "roar_0",
+                "sourceCellRect": [
+                  724,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  730,
+                  382,
+                  350,
+                  319
+                ],
+                "productRect": [
+                  660,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2787879,
+                "groundOffsetPx": -1,
+                "durationMs": 125
+              },
+              {
+                "index": 7,
+                "id": "roar_1",
+                "sourceCellRect": [
+                  1086,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  1092,
+                  379,
+                  352,
+                  322
+                ],
+                "productRect": [
+                  770,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2787879,
+                "groundOffsetPx": -1,
+                "durationMs": 125
+              },
+              {
+                "index": 8,
+                "id": "stomp_up",
+                "sourceCellRect": [
+                  0,
+                  724,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  8,
+                  742,
+                  339,
+                  321
+                ],
+                "productRect": [
+                  880,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2787879,
+                "groundOffsetPx": -1,
+                "durationMs": 167
+              },
+              {
+                "index": 9,
+                "id": "stomp_down",
+                "sourceCellRect": [
+                  362,
+                  724,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  370,
+                  748,
+                  346,
+                  314
+                ],
+                "productRect": [
+                  990,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2787879,
+                "groundOffsetPx": 0,
+                "durationMs": 167
+              },
+              {
+                "index": 10,
+                "id": "dead",
+                "sourceCellRect": [
+                  724,
+                  724,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  729,
+                  838,
+                  350,
+                  219
+                ],
+                "productRect": [
+                  1100,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2787879,
+                "groundOffsetPx": 0,
+                "durationMs": 100
+              }
+            ]
+          },
+          "fileAudit": {
+            "bytes": 172477,
+            "sha256": "845196927a99dc0f36e734f46570fbf822606acbf021f4d6ffa418a9d8a7b215",
+            "gitBlobSha": "ae79b270f6cffcb6793909fd11fc6f85ea123807"
+          },
+          "playbackReview": {
+            "status": "PENDING",
+            "scope": "Product connected and checked by static contact sheet; direct Test Lab normal and reduced-speed playback pending."
+          },
+          "binding": {
+            "demandId": "demand.battle.boss.hareuruk.normal",
+            "assetKey": "battle.boss.hareuruk.normal",
+            "assetId": "ap-bt.battle.boss.hareuruk.normal.845196927a99",
+            "semanticSubject": "boss_lava"
+          }
+        }
       },
       "sha256": "c534cbac1afd931e7b60996c0260c93fce987f75a201f0fcfe20f628d94a3c6d",
       "bytes": 228954
@@ -1038,14 +2923,14 @@
       "catalogId": "bboss:park",
       "boss": "gomgom",
       "region": "P06 amusement park",
-      "status": "CANDIDATE_NOT_READY",
+      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PENDING",
       "logicalCell": [
         108,
         104
       ],
       "hd2Cell": [
-        108,
-        104
+        110,
+        106
       ],
       "sourceReference": {
         "assetId": "br_bv_gomgom_boss_king_v02",
@@ -1069,172 +2954,549 @@
         }
       },
       "production": {
-        "file": "squad/art-concepts/remaster/batches/BT-ART-04/bosses/gomgom-king-hd2.png",
+        "file": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/boss-gomgom-s05-hd1-r01.png",
         "imageSize": [
-          1188,
-          104
+          1210,
+          106
         ],
         "frameCount": 11,
         "frameOrder": [
           {
             "index": 0,
-            "name": "walk0",
+            "name": "walk_contactL",
             "rect": {
               "x": 0,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 1,
-            "name": "walk1",
+            "name": "walk_passR",
             "rect": {
-              "x": 108,
+              "x": 110,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 2,
-            "name": "walk2",
+            "name": "walk_contactR",
             "rect": {
-              "x": 216,
+              "x": 220,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 3,
-            "name": "walk3",
+            "name": "walk_passL",
             "rect": {
-              "x": 324,
+              "x": 330,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 4,
             "name": "windup",
             "rect": {
-              "x": 432,
+              "x": 440,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 5,
             "name": "slam",
             "rect": {
-              "x": 540,
+              "x": 550,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 6,
-            "name": "roar0",
+            "name": "roar_0",
             "rect": {
-              "x": 648,
+              "x": 660,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 7,
-            "name": "roar1",
+            "name": "roar_1",
             "rect": {
-              "x": 756,
+              "x": 770,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 8,
-            "name": "stomp0",
+            "name": "stomp_up",
             "rect": {
-              "x": 864,
+              "x": 880,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 9,
-            "name": "stomp1",
+            "name": "stomp_down",
             "rect": {
-              "x": 972,
+              "x": 990,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           },
           {
             "index": 10,
             "name": "dead",
             "rect": {
-              "x": 1080,
+              "x": 1100,
               "y": 0,
-              "w": 108,
-              "h": 104
+              "w": 110,
+              "h": 106
             },
             "anchor": {
-              "x": 54,
-              "y": 101
+              "x": 55,
+              "y": 93
             }
           }
         ],
-        "cellAnchor": "boss center-bottom [54,101] matching BOSS_W/H contract",
-        "pixelSource": "generated from accepted boss design, segmented from 4x3 pose atlas, background cleanup, proportional raster downscale and 64-color pixel quantization",
-        "productApplied": false,
-        "runtimeReady": false
+        "cellAnchor": "BT-S05/#437 explicit center-bottom [55,93] in each 110x106 product rect",
+        "pixelSource": "S05 ImageGen master from adopted boss concept + #437 boss.png motion reference; first 11 row-major cells from a 4x3 storyboard; largest alpha-connected character retained per frame, uniform per-boss scale, binary alpha and explicit standard rect/anchor; 12th cell ignored.",
+        "productApplied": true,
+        "runtimeReady": true,
+        "s05Production": {
+          "workId": "BT-S05-E",
+          "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+          "designReference": {
+            "assetId": "br_bv_gomgom_boss_king_v02",
+            "path": "squad/art-concepts/br-boss/gomgom/gomgom-boss-king-v02.webp",
+            "designSourceCommit": "5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0",
+            "fetchedFromMain": "5d9a47625195aa4a0ab877f88ffd6b90dd50c557",
+            "sha256": "0e47ab8959eed6ad284e6ce65365af732ff8565477c3ccef8c0467d5903979c2",
+            "bytes": 590416,
+            "adoption": "user-adopted current king/monster design"
+          },
+          "motionReference": {
+            "path": "squad/art-concepts/battle/sprite-standard/boss.png",
+            "manifestPath": "squad/art-concepts/battle/sprite-standard/manifest.json",
+            "recordId": "boss",
+            "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+            "sha256": "c71c6646a58f67ba133faa396e76095bd9e75c7c3d2e3e308e976aba525dbd8e"
+          },
+          "generatedMaster": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/source/boss-gomgom-s05-master-r01.png",
+            "role": "high-resolution ImageGen master created with the accepted design and boss standard sheet as separate references",
+            "dimensions": [
+              1448,
+              1086
+            ],
+            "format": "RGBA PNG",
+            "bytes": 2104915,
+            "sha256": "9e63bad3ef428747cdd37d2c7df0ce58230bf506a9ce015591446386325a9d4c",
+            "gitBlobSha": "60880e239861964252a506be7001bfa39f640f71"
+          },
+          "productDerivative": {
+            "path": "squad/art-concepts/remaster/batches/BT-ART-01/ap2/s05/product/boss-gomgom-s05-hd1-r01.png",
+            "dimensions": [
+              1210,
+              106
+            ],
+            "format": "RGBA PNG",
+            "scale": "uniform per-boss fit to #437 110x106 rect and [55,93] ground anchor; first 11 row-major source cells; true alpha reduced to binary; largest character component retained",
+            "frameRects": [
+              {
+                "index": 0,
+                "id": "walk_contactL",
+                "sourceCellRect": [
+                  0,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  49,
+                  61,
+                  283,
+                  273
+                ],
+                "productRect": [
+                  0,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2929936,
+                "groundOffsetPx": 0,
+                "durationMs": 250
+              },
+              {
+                "index": 1,
+                "id": "walk_passR",
+                "sourceCellRect": [
+                  362,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  404,
+                  53,
+                  283,
+                  275
+                ],
+                "productRect": [
+                  110,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2929936,
+                "groundOffsetPx": -1,
+                "durationMs": 250
+              },
+              {
+                "index": 2,
+                "id": "walk_contactR",
+                "sourceCellRect": [
+                  724,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  763,
+                  61,
+                  284,
+                  273
+                ],
+                "productRect": [
+                  220,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2929936,
+                "groundOffsetPx": 0,
+                "durationMs": 250
+              },
+              {
+                "index": 3,
+                "id": "walk_passL",
+                "sourceCellRect": [
+                  1086,
+                  0,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  1123,
+                  55,
+                  290,
+                  273
+                ],
+                "productRect": [
+                  330,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2929936,
+                "groundOffsetPx": -1,
+                "durationMs": 250
+              },
+              {
+                "index": 4,
+                "id": "windup",
+                "sourceCellRect": [
+                  0,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  43,
+                  380,
+                  290,
+                  314
+                ],
+                "productRect": [
+                  440,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2929936,
+                "groundOffsetPx": -1,
+                "durationMs": 100
+              },
+              {
+                "index": 5,
+                "id": "slam",
+                "sourceCellRect": [
+                  362,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  380,
+                  443,
+                  326,
+                  254
+                ],
+                "productRect": [
+                  550,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2929936,
+                "groundOffsetPx": 0,
+                "durationMs": 100
+              },
+              {
+                "index": 6,
+                "id": "roar_0",
+                "sourceCellRect": [
+                  724,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  741,
+                  394,
+                  325,
+                  299
+                ],
+                "productRect": [
+                  660,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2929936,
+                "groundOffsetPx": -1,
+                "durationMs": 125
+              },
+              {
+                "index": 7,
+                "id": "roar_1",
+                "sourceCellRect": [
+                  1086,
+                  362,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  1108,
+                  381,
+                  328,
+                  312
+                ],
+                "productRect": [
+                  770,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2929936,
+                "groundOffsetPx": -1,
+                "durationMs": 125
+              },
+              {
+                "index": 8,
+                "id": "stomp_up",
+                "sourceCellRect": [
+                  0,
+                  724,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  36,
+                  753,
+                  312,
+                  300
+                ],
+                "productRect": [
+                  880,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2929936,
+                "groundOffsetPx": -1,
+                "durationMs": 167
+              },
+              {
+                "index": 9,
+                "id": "stomp_down",
+                "sourceCellRect": [
+                  362,
+                  724,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  379,
+                  782,
+                  328,
+                  274
+                ],
+                "productRect": [
+                  990,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2929936,
+                "groundOffsetPx": 0,
+                "durationMs": 167
+              },
+              {
+                "index": 10,
+                "id": "dead",
+                "sourceCellRect": [
+                  724,
+                  724,
+                  362,
+                  362
+                ],
+                "sourceContentRect": [
+                  726,
+                  859,
+                  360,
+                  196
+                ],
+                "productRect": [
+                  1100,
+                  0,
+                  110,
+                  106
+                ],
+                "anchor": [
+                  55,
+                  93
+                ],
+                "uniformScale": 0.2929936,
+                "groundOffsetPx": 0,
+                "durationMs": 100
+              }
+            ]
+          },
+          "fileAudit": {
+            "bytes": 160635,
+            "sha256": "0405e59b21f23cc7b6df0f397aac21c7ac06825f212751ec0acfd89fa97e45a5",
+            "gitBlobSha": "76c77c7c43d9a972126c6039463098e29aafd3b4"
+          },
+          "playbackReview": {
+            "status": "PENDING",
+            "scope": "Product connected and checked by static contact sheet; direct Test Lab normal and reduced-speed playback pending."
+          },
+          "binding": {
+            "demandId": "demand.battle.boss.gomgom.normal",
+            "assetKey": "battle.boss.gomgom.normal",
+            "assetId": "ap-bt.battle.boss.gomgom.normal.0405e59b21f2",
+            "semanticSubject": "boss_park"
+          }
+        }
       },
       "sha256": "2eb892e34a800a3b4fdae0e6bb4ee948b2b15e651f15b7119f4ad7fb9a96f499",
       "bytes": 209893
@@ -1244,5 +3506,17 @@
     "1x": "squad/art-concepts/remaster/batches/BT-ART-04/comparison-1x.png",
     "2x": "squad/art-concepts/remaster/batches/BT-ART-04/comparison-2x.png"
   },
-  "review": "One cell per named existing boss pose; minimum raster review. Not bound to runtime. No ranges, telegraphs, or effects included."
+  "review": "Static contact sheet reviewed for all six 11-frame products. Product wiring and explicit #437 rect/anchor contracts pass intake. Direct normal and reduced-speed Test Lab playback remains pending.",
+  "s05Review": {
+    "standard": {
+      "path": "squad/art-concepts/battle/sprite-standard/manifest.json",
+      "sheet": "boss",
+      "commit": "d66d05400478a22d9a4b9f3e88112f517dc0e5fa",
+      "png": "squad/art-concepts/battle/sprite-standard/boss.png",
+      "pngSha256": "c71c6646a58f67ba133faa396e76095bd9e75c7c3d2e3e308e976aba525dbd8e"
+    },
+    "staticContactSheet": "PASS",
+    "testLabPlayback": "PENDING",
+    "scope": "All six products use adopted current boss design refs plus the #437 boss motion standard. Runtime linkage is complete; normal and reduced-speed Test Lab playback still needs direct review."
+  }
 }

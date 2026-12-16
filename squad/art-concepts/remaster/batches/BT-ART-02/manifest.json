@@ -3,10 +3,10 @@
   "batch": "BT-ART-02",
   "category": "heroes",
   "baseMain": "c5f5f772ec99f2c5ca00a13e3be0149fc172f4b0",
-  "status": "CANDIDATE_NOT_READY",
+  "status": "S05_CONSUMED_HEROES_APPLIED",
   "candidateCount": 11,
-  "runtimeReady": false,
-  "productApplied": false,
+  "runtimeReady": true,
+  "productApplied": true,
   "frameContract": "Current 15-frame heroine contract: walk 0-7, idle 8-9, knockdown 10, role-action 11-12, look 13-14. Eutteum and Click have no heroine-specific sprite frame definition in current art source; only adopted-source walk/idle 10 frames are supplied, with other poses intentionally omitted.",
   "assets": [
     {
@@ -8057,5 +8057,14 @@
     "1x": "squad/art-concepts/remaster/batches/BT-ART-02/comparison-1x.png",
     "2x": "squad/art-concepts/remaster/batches/BT-ART-02/comparison-2x.png"
   },
-  "review": "Minimum raster review at 1x and 2x; candidates only, no runtime atlas/catalog binding."
+  "review": "Minimum raster review at 1x and 2x; candidates only, no runtime atlas/catalog binding.",
+  "s05Review": {
+    "consumedSlotsApplied": 9,
+    "playback": "Hero product atlas and normal/reduced-speed comparison reviewed; all 9 sheets statically compared.",
+    "unconsumedCandidates": [
+      "eutteum",
+      "click"
+    ],
+    "note": "Only current hero slots were bound; no new engine slots were added."
+  }
 }

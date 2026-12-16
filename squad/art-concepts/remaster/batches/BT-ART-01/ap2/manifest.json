@@ -6,8 +6,8 @@
     "squad/assets/pix/art.js": "2b8a1a48c2910c38ee617721ed20a7e5ae990aba",
     "squad/assets/catalog/battle-allies.js": "ad64cfc3463e8795273560ea5bcb0ec2fbfba5b8"
   },
-  "status": "CANDIDATE_NOT_READY",
-  "runtimeAdoption": false,
+  "status": "S05_PRODUCT_APPLIED_PARTIAL_PLAYBACK_PENDING",
+  "runtimeAdoption": true,
   "units": [
     {
       "id": "bsquad:main",
@@ -420,6 +420,17 @@
               ]
             }
           ]
+        },
+        "productTargetMapping": {
+          "standardSheet": "soldier",
+          "standardTargets": [
+            "medic",
+            "sniper",
+            "soldier"
+          ],
+          "productTargets": [],
+          "unboundRegionalTargets": [],
+          "note": "Only existing bound product slots were updated; unbound regional aliases retain their current fallback."
         }
       }
     },
@@ -835,6 +846,15 @@
               ]
             }
           ]
+        },
+        "productTargetMapping": {
+          "standardSheet": "sq10",
+          "standardTargets": [
+            "sq10"
+          ],
+          "productTargets": [],
+          "unboundRegionalTargets": [],
+          "note": "Only existing bound product slots were updated; unbound regional aliases retain their current fallback."
         }
       }
     },
@@ -1250,6 +1270,15 @@
               ]
             }
           ]
+        },
+        "productTargetMapping": {
+          "standardSheet": "sq100",
+          "standardTargets": [
+            "sq100"
+          ],
+          "productTargets": [],
+          "unboundRegionalTargets": [],
+          "note": "Only existing bound product slots were updated; unbound regional aliases retain their current fallback."
         }
       }
     },
@@ -1665,6 +1694,15 @@
               ]
             }
           ]
+        },
+        "productTargetMapping": {
+          "standardSheet": "sq1000",
+          "standardTargets": [
+            "sq1000"
+          ],
+          "productTargets": [],
+          "unboundRegionalTargets": [],
+          "note": "Only existing bound product slots were updated; unbound regional aliases retain their current fallback."
         }
       }
     },
@@ -2079,6 +2117,17 @@
               ]
             }
           ]
+        },
+        "productTargetMapping": {
+          "standardSheet": "soldier",
+          "standardTargets": [
+            "medic",
+            "sniper",
+            "soldier"
+          ],
+          "productTargets": [],
+          "unboundRegionalTargets": [],
+          "note": "Only existing bound product slots were updated; unbound regional aliases retain their current fallback."
         }
       }
     },
@@ -2494,6 +2543,17 @@
               ]
             }
           ]
+        },
+        "productTargetMapping": {
+          "standardSheet": "soldier",
+          "standardTargets": [
+            "medic",
+            "sniper",
+            "soldier"
+          ],
+          "productTargets": [],
+          "unboundRegionalTargets": [],
+          "note": "Only existing bound product slots were updated; unbound regional aliases retain their current fallback."
         }
       }
     },
@@ -2935,6 +2995,15 @@
         "playbackReview": {
           "status": "PASS",
           "scope": "Test Lab standard comparison at normal and reduced playback speeds; product frame order, direction, grounding, weapon pose, and attack transition reviewed"
+        },
+        "productTargetMapping": {
+          "standardSheet": "rocket",
+          "standardTargets": [
+            "rocket"
+          ],
+          "productTargets": [],
+          "unboundRegionalTargets": [],
+          "note": "Only existing bound product slots were updated; unbound regional aliases retain their current fallback."
         }
       }
     },
@@ -3375,6 +3444,15 @@
         "playbackReview": {
           "status": "PASS",
           "scope": "Test Lab standard comparison at normal and reduced playback speeds; product frame order, direction, grounding, weapon pose, and attack transition reviewed"
+        },
+        "productTargetMapping": {
+          "standardSheet": "flame",
+          "standardTargets": [
+            "flame"
+          ],
+          "productTargets": [],
+          "unboundRegionalTargets": [],
+          "note": "Only existing bound product slots were updated; unbound regional aliases retain their current fallback."
         }
       }
     },
@@ -3790,6 +3868,49 @@
         "playbackReview": {
           "status": "PENDING",
           "scope": "Static contact sheet reviewed; Test Lab actual-product normal and reduced-speed playback remains pending."
+        },
+        "productTargetMapping": {
+          "standardSheet": "grunt",
+          "standardTargets": [
+            "bt_foe_bomb",
+            "bt_foe_firez",
+            "bt_foe_healer",
+            "bt_foe_ice",
+            "bt_foe_mole",
+            "bt_foe_mycelium",
+            "bt_foe_officer",
+            "bt_foe_shield",
+            "bt_foe_split",
+            "bt_foe_thief",
+            "bt_foe_toxic",
+            "grunt",
+            "grunt_city",
+            "grunt_forest",
+            "grunt_lava",
+            "grunt_park",
+            "grunt_snow"
+          ],
+          "productTargets": [
+            "bt_foe_bomb",
+            "bt_foe_firez",
+            "bt_foe_healer",
+            "bt_foe_ice",
+            "bt_foe_mole",
+            "bt_foe_mycelium",
+            "bt_foe_officer",
+            "bt_foe_shield",
+            "bt_foe_split",
+            "bt_foe_thief",
+            "bt_foe_toxic"
+          ],
+          "unboundRegionalTargets": [
+            "grunt_city",
+            "grunt_forest",
+            "grunt_lava",
+            "grunt_park",
+            "grunt_snow"
+          ],
+          "note": "Only existing bound product slots were updated; unbound regional aliases retain their current fallback."
         }
       }
     },
@@ -4205,6 +4326,26 @@
         "playbackReview": {
           "status": "PENDING",
           "scope": "Static contact sheet reviewed; Test Lab actual-product normal and reduced-speed playback remains pending."
+        },
+        "productTargetMapping": {
+          "standardSheet": "runner",
+          "standardTargets": [
+            "runner",
+            "runner_city",
+            "runner_forest",
+            "runner_lava",
+            "runner_park",
+            "runner_snow"
+          ],
+          "productTargets": [],
+          "unboundRegionalTargets": [
+            "runner_city",
+            "runner_forest",
+            "runner_lava",
+            "runner_park",
+            "runner_snow"
+          ],
+          "note": "Only existing bound product slots were updated; unbound regional aliases retain their current fallback."
         }
       }
     },
@@ -4563,6 +4704,26 @@
         "playbackReview": {
           "status": "PENDING",
           "scope": "Static contact sheet reviewed; Test Lab actual-product normal and reduced-speed playback remains pending."
+        },
+        "productTargetMapping": {
+          "standardSheet": "spit",
+          "standardTargets": [
+            "spit",
+            "spit_city",
+            "spit_forest",
+            "spit_lava",
+            "spit_park",
+            "spit_snow"
+          ],
+          "productTargets": [],
+          "unboundRegionalTargets": [
+            "spit_city",
+            "spit_forest",
+            "spit_lava",
+            "spit_park",
+            "spit_snow"
+          ],
+          "note": "Only existing bound product slots were updated; unbound regional aliases retain their current fallback."
         }
       }
     },
@@ -4873,6 +5034,26 @@
         "playbackReview": {
           "status": "PENDING",
           "scope": "Static contact sheet reviewed; Test Lab actual-product normal and reduced-speed playback remains pending."
+        },
+        "productTargetMapping": {
+          "standardSheet": "brute",
+          "standardTargets": [
+            "brute",
+            "brute_city",
+            "brute_forest",
+            "brute_lava",
+            "brute_park",
+            "brute_snow"
+          ],
+          "productTargets": [],
+          "unboundRegionalTargets": [
+            "brute_city",
+            "brute_forest",
+            "brute_lava",
+            "brute_park",
+            "brute_snow"
+          ],
+          "note": "Only existing bound product slots were updated; unbound regional aliases retain their current fallback."
         }
       }
     }
@@ -4882,5 +5063,16 @@
     "squad/art-concepts/remaster/batches/BT-ART-01/ap2/comparison-2x.png"
   ],
   "frameContract": "Frames 0-3 walk, 4-5 idle. Rocket 6-7 crouch/fire; flame 6-7 wind-up/throw. Existing logical display and product atlas are unchanged.",
-  "anchorRule": "center-bottom anchor, provisional. Keep feet/vehicle contact on the cell bottom line."
+  "anchorRule": "center-bottom anchor, provisional. Keep feet/vehicle contact on the cell bottom line.",
+  "runtimeReady": true,
+  "productApplied": true,
+  "s05Review": {
+    "completedWork": [
+      "S05-A",
+      "S05-B",
+      "S05-D"
+    ],
+    "playback": "A/B PASS; D static contact sheet reviewed, direct Test Lab playback pending",
+    "regionalMapping": "No new region-specific engine slots were added. Regional grunt/runner/spit/brute sheet names keep their existing fallback unless an existing ART-DELIVERY binding is present."
+  }
 }
