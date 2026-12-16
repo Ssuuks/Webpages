@@ -68,6 +68,7 @@ try{
   let hdSource;
   if(!bg3Mode&&query.get('std')==='1'){const [{loadStandard},{createHDSource},{HD_SHEETS,HD_ENV}]=await Promise.all([import('./sprite-std.js'),import('../assets/pix/hd.js'),import('../assets/pix/hd-sheets.js')]);hdSource=createHDSource({...HD_SHEETS,...(await loadStandard()).swap},{env:HD_ENV});}
   const bossCandidates={
+    'bboss:snow':{sheet:'bg3_bingsu_normal',base:'boss_snow',load:()=>import('./bg3-candidates/p02-bingsu-normal.mjs')},
     'bboss:desert-king':{sheet:'bg3_desert_king',base:'boss',load:()=>import('./bg3-candidates/p01-desert-king.mjs')},
     'bboss:desert':{sheet:'bg3_desert_normal',base:'boss',load:()=>import('./bg3-candidates/p01-urak-normal.mjs')},
     'bboss:mid-lost-giant':{sheet:'bg3_mid_lost_giant',base:'brute',load:()=>import('./bg3-candidates/p01-lost-giant.mjs')},
