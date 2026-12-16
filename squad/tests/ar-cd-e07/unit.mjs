@@ -594,12 +594,12 @@ test('Boss warning and judgement use widened catalog attack geometry',async()=>{
 
 // Actual runtime config and projection, not only the C1 lookup table.
 test('BT-C: real C1 campaign launches the selected bosses; non-campaign modes retain their selection',()=>{
-  const cases=[[1,'mid-lost-giant'],[5,'desert'],[10,'desert'],[14,'mid-lost-giant'],[15,'desert'],
-    [16,'mid-yeti'],[20,'snow'],[25,'snow'],[30,'snow'],[35,'snow'],
-    [39,'mid-demolition'],[40,'city'],[45,'city'],[46,'mid-demolition'],[50,'city'],[55,'city'],
-    [59,'mid-mycelium'],[60,'forest'],[65,'forest'],[70,'mid-mycelium'],[71,'forest'],[72,'mid-mycelium'],[75,'forest'],
-    [79,'mid-coal'],[80,'lava'],[85,'lava'],[90,'mid-coal'],[91,'lava'],[94,'mid-coal'],[95,'lava'],
-    [99,'mid-conductor'],[100,'park'],[105,'mid-conductor'],[106,'park'],[109,'mid-conductor'],[110,'park'],[115,'park']];
+  const cases=[[1,'mid-lost-giant'],[5,'desert'],[10,'desert'],[14,'mid-lost-giant'],[15,'desert-king'],
+    [16,'mid-yeti'],[20,'snow'],[25,'snow'],[30,'snow'],[35,'snow-king'],
+    [39,'mid-demolition'],[40,'city'],[45,'city'],[46,'mid-demolition'],[50,'city'],[55,'city-king'],
+    [59,'mid-mycelium'],[60,'forest'],[65,'forest'],[70,'mid-mycelium'],[71,'forest'],[72,'mid-mycelium'],[75,'forest-king'],
+    [79,'mid-coal'],[80,'lava'],[85,'lava'],[90,'mid-coal'],[91,'lava'],[94,'mid-coal'],[95,'lava-king'],
+    [99,'mid-conductor'],[100,'park'],[105,'mid-conductor'],[106,'park'],[109,'mid-conductor'],[110,'park'],[115,'park-king']];
   for(const [L,id] of cases){
     const b=launch(L,1,{kind:'campaign'});
     assert.equal(b.checkpoint().battle.config.mode.arena.boss,'bboss:'+id,'L'+L);
@@ -632,6 +632,7 @@ test('BT-C: non-final named wins omit death animation/audio; midboss and final w
       deathEvents+=screen.ev.filter(e=>e.t==='bossDead').length;
     }
     assert.equal(b.result()?.outcome,'won','L'+L+' '+kind);
+    if(L===15&&cycle===1&&kind==='campaign')assert.equal(b.view().boss?.def,'bboss:desert-king');
     assert.equal(b.settlementFacts()?.outcome,'won','settlement L'+L);
     assert.equal(deathEvents,death?1:0,'presentation L'+L+' '+kind);
     assert.equal(screen.phase,'won');
