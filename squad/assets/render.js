@@ -3148,12 +3148,14 @@ export function createRenderer(cvs, opt = {}) {
     if (!a) return;
     const sk = skinOf(f.kind, curBid);
     // AP-BT: 정예는 제 그림(bt_foe_<정예>), 졸개·러너는 새 그림이 있으면 지역 옷보다 새 그림. 그 지역 시트를 아직 굽지 않았으면 기본(그리는 중에는 굽지 않는다)
-    const special = f.elite && f.kind !== 'brute' && atlas.isHD('bt_foe_' + f.elite) ? 'bt_foe_' + f.elite : '';   // 거구는 몸이 커서 예전 그림(대포 정예 = 침 좀비 자리, FR.spit 칸 0~4를 그대로 쓴다)
+    const specialKey = f.elite ? 'bt_foe_' + f.elite : '';
+    const previewSpecial = opt.bg3CommonEnemies?.includes(specialKey);
+    const special = specialKey && f.kind !== 'brute' && (!previewSpecial || curBid === 'snow') && atlas.isHD(specialKey) ? specialKey : '';   // 거구는 몸이 커서 별도 길이 시트를 유지한다
     const sharedCandidate = opt.bg3CommonEnemies?.includes(f.kind);
     const useDefaultHD = (!sharedCandidate || curBid === 'desert') && atlas.isHD(f.kind);
     // BR intentionally does not project legacy `awake`. Only candidate pose clocks use BR speed;
     // coordinates, hit timing, warning rings and existing VFX are unchanged.
-    const candidateAdvance = sharedCandidate && useDefaultHD && !f.elite && f.spd > 0 &&
+    const candidateAdvance = ((sharedCandidate && useDefaultHD && !f.elite) || (previewSpecial && special)) && f.spd > 0 &&
       (s.phase === 'run' || s.phase === 'arena') && z > s.squad.z + f.r;
     const sheet = special || (useDefaultHD ? f.kind : atlas.has(sk) ? sk : f.kind);
     const sh = atlas.sheet(sheet);

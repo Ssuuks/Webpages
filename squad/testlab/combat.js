@@ -64,7 +64,7 @@ try{
   // BT-S03 ?std=1: 표준 스프라이트(art-concepts/battle/sprite-standard)를 같은 종류 제품 시트 대신 HD 경로로 굽는다(검수 전용, 제품 저장·바인딩 불변)
   let hdSource;
   if(!bg3Mode&&query.get('std')==='1'){const [{loadStandard},{createHDSource},{HD_SHEETS,HD_ENV}]=await Promise.all([import('./sprite-std.js'),import('../assets/pix/hd.js'),import('../assets/pix/hd-sheets.js')]);hdSource=createHDSource({...HD_SHEETS,...(await loadStandard()).swap},{env:HD_ENV});}
-  const candidateSheets=bg3Foe?{grunt:(await import('./bg3-candidates/p01-grunt.mjs')).default,runner:(await import('./bg3-candidates/p01-runner.mjs')).default,brute:(await import('./bg3-candidates/p01-brute.mjs')).default}:{};
+  const candidateSheets=bg3Foe?{grunt:(await import('./bg3-candidates/p01-grunt.mjs')).default,runner:(await import('./bg3-candidates/p01-runner.mjs')).default,brute:(await import('./bg3-candidates/p01-brute.mjs')).default,bt_foe_shield:(await import('./bg3-candidates/p02-shield.mjs')).default,bt_foe_ice:(await import('./bg3-candidates/p02-ice.mjs')).default}:{};
   renderer=bg3Mode?createBG3Renderer(cv,pilotMode,candidateSheets):createRenderer(cv,{hdSource});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
   // Readiness can take longer on a phone. Keep the status and recovery link
   // visible rather than leaving an apparently broken disabled launch button.
