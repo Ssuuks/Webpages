@@ -944,9 +944,13 @@ export const C1_BOSS_ATLAS = Object.freeze(Object.fromEntries(Array.from({length
   const L = i + 1;
   return [c1BossDef(L), C1_BOSS_REGIONS[worldOf(L)]];
 })));
-for (const [def, bid] of Object.entries(C1_BOSS_ATLAS)) {
-  // Existing boss geometry is the same 11-frame contract. Never bake these aliases at boot.
-  SHEETS[def] = { ...BOSS_SHEETS[BOSS_SKIN[bid]], alts: {}, flash: true };
+// Geometry is available to the existing generator and Test Lab even before approval.
+export function c1BossAtlasSheet(def) {
+  if (!Object.hasOwn(C1_BOSS_ATLAS, def)) return null;
+  return { ...BOSS_SHEETS[BOSS_SKIN[C1_BOSS_ATLAS[def]]], alts: {}, flash: true };
+}
+for (const def of Object.keys(C1_BOSS_ATLAS)) {
+  if (Object.hasOwn(HD_SHEETS, def)) SHEETS[def] = c1BossAtlasSheet(def);
 }
 const DESERT_SHEETS = biomeSheets('desert');
 export const BIOME_ONLY = new Set(Object.keys(BIOME).filter((b) => b !== 'desert').flatMap((b) => biomeSheets(b)).filter((n) => !DESERT_SHEETS.includes(n)));
