@@ -64,7 +64,7 @@ with sync_playwright() as pw:
         expect(p.locator('#storyVN[data-cast="1"]')).to_be_visible()
         p.wait_for_function("document.querySelector('.vn-center')?.naturalWidth>0")
         solo=actor_slots()
-        assert len(solo)==1 and abs(solo[0][0]-duo[0][0])<=.5,(solo,duo)
+        assert len(solo)==1 and len(duo)==2 and all(abs(actor[0]*2-solo[0][0])<=.5 for actor in duo),(solo,duo)
         p.screenshot(path=str(out/f'vn-solo-{w}x{h}.png'))
         p.locator('[data-vn=exit]').tap()
         for surface,selector in [('camp','#storyVN'),('bond','#storyVN'),('past','#scrPast'),('roll','#scrRoll'),('band','#scrStory'),('ending','#scrEnding'),('retry','#scrStory')]:

@@ -188,6 +188,9 @@ test('연계: ART-DELIVERY는 표준을 refs로만 가리킨다(승인·binding�
   assert.ok(want.length >= 16);
   for (const s of want) { const x = rows.get(s.demand); assert.ok(x, s.demand); assert.ok(x.refs.includes(R1) && x.refs.includes(R2), s.demand); }
   assert.deepEqual(d.demands.filter((x) => x.refs.includes(R1)).map((x) => x.demandId).sort(), want.map((s) => s.demand).sort(), '다른 행은 건드리지 않는다');
-  const txt = JSON.stringify([d.assets, d.bindings]);
+  // Review evidence may cite a standard for comparison; only active asset
+  // rows and bindings represent product wiring.
+  const productAssets = d.assets.map(({ review, ...asset }) => asset);
+  const txt = JSON.stringify([productAssets, d.bindings]);
   assert.ok(!txt.includes('sprite-standard'), '표준은 제품 asset·binding이 아니다');
 });

@@ -90,7 +90,8 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = 'ë
       stage.replaceChildren();
       visualKey=code;
       const bg=v?.background, cg=v?.cg;
-      picture('vn-bg',bg);
+      stage.classList.toggle('vn-black',bg==='black'&&!cg);
+      if(bg!=='black')picture('vn-bg',bg);
       if(cg) picture('vn-cg',cg);
       else {
         let motionUsed=false;

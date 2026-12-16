@@ -4,6 +4,7 @@ Fixtures: one previous victory and first settlement via existing A01 owners. No 
 test hooks, fake DOM, or persistent user saves. Screenshots go to UX_REVIEW_DIR.
 """
 import os
+import re
 from pathlib import Path
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, expect, sync_playwright
 
@@ -77,7 +78,8 @@ with sync_playwright() as pw:
         expect(page.locator("#scrTown")).to_be_hidden()
         expect(page.locator("#townWorld")).to_be_hidden()
         def shot(name):
-            page.screenshot(path=str(out/f"{width}x{height}-{name}.png"),animations="disabled")
+            safe_name = re.sub(r"[^A-Za-z0-9._-]+", "-", name).strip("-")
+            page.screenshot(path=str(out/f"{width}x{height}-{safe_name}.png"),animations="disabled")
         # A progressed fixture may show a normal existing boot notice. Use its
         # real button, not forced clicks or mutation of the product DOM.
         allowed_notices = {
@@ -179,6 +181,24 @@ with sync_playwright() as pw:
     expect(page.locator('#scrDeco [data-village-tab="pet"]')).to_have_count(0)
     expect(page.locator("#decoSlots")).to_have_count(0)
     tap('#scrDeco [data-back="title"]')
+    # Returning to town replays the skipped after-scene from the fixture.
+    # The open VN is expected over the town screen; finish it with the real
+    # next button before entering the operations center.
+    vn = page.locator("#storyVN")
+    try:
+        vn.wait_for(state="visible", timeout=1600)
+    except PlaywrightTimeoutError:
+        pass
+    if vn.is_visible():
+        assert "주민 둘이 남은 목재를 어디에 쓸지 실랑이한다." in vn.inner_text()
+        expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
+        expect(page.locator("#scrLevels")).to_be_hidden()
+        for _ in range(80):
+            if not vn.is_visible():
+                break
+            page.locator('#storyVN [data-vn="next"]').tap()
+        expect(vn).to_be_hidden()
+        page.wait_for_function("window.__squad?.mode === 'title'")
     tap('[data-group="operations"]')
     expect(page.locator("#scrLevels")).to_be_visible()
     tap('#scrLevels [data-village-tab="past"]')
