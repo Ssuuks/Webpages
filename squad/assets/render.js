@@ -608,6 +608,7 @@ const edgeAt = (g, z, t) => g.R * ppmAt(g, Math.min(0, z + TIER[t].h / (4 * g.vb
    가운데보다 뒤(가까운 쪽) 줄은 원근으로 화면에서 넓어지는데, 키 큰 그림(중장갑·전차)은 머리가 가운데 깊이까지 솟는다 — 그 줄의 옆 끝은 그림 키 1/4 높이의
    깊이에서 잰 몸 끝(R·그 깊이의 배율)에 맞춘다: 옆 한가운데서 무는 좀비가 그림 머리에 너무 깊이 파묻히지 않고(5px 안), 뒤 모서리도 비지 않게(tests/art.mjs) */
 export function formPositions(arr, g, out = []) {
+  if (arr.loose) return bg3LoosePositions(arr, g, out);
   if (arr.crowd) return crowdPositions(arr, g, out);
   const rows = arr.rows, m = rows.length, xs = FORM_XS, ys = rowYs(rows, g.S);
   let n = 0;
@@ -704,6 +705,61 @@ function crowdPositions(arr,g,out) {
     }
   }
   out.length=n;return out;
+}
+/* BG3 pilot: Sites-style rectangular loose grid inside the existing battle footprint.
+   Keep visual count/tier policy; make the near rows foot-readable by placing higher tiers farther away.
+   Square grid topology is projected with the existing camera, not a fixed screen-space square. */
+export function bg3LooseArrange(n,g,comp) {
+  const crowd=n>12?crowdArrange(n,g):null;
+  const c=crowd?crowd.comp.split(',').map(Number):comp;
+  const ts=seqOf(c),count=ts.length,columns=Math.max(1,Math.ceil(Math.sqrt(count))),rows=[];
+  // Redistribute the short final row so a lone soldier never forms a tail.
+  const depth=Math.ceil(count/columns);
+  for(let r=0,i=0;r<depth;r++){
+    const k=Math.floor(count/depth)+(r<count%depth?1:0);
+    rows.push(rowOrder(ts.slice(i,i+k),r));i+=k;
+  }
+  const ck=c.join(',');
+  return {crowd:true,loose:true,comp:ck,count,cap:crowd?crowd.cap:count,scale:1,columns,rows,
+    sizes:rows.map(r=>r.length),key:'bg3-loose:'+ck+'|'+rows.map(r=>r.join('.')).join('/'),cost:0};
+}
+function bg3LoosePositions(arr,g,out) {
+  const m=arr.rows.length,columns=arr.columns,stepY=m>1?g.S/(m-1):g.S;
+  let n=0;
+  for(let r=0;r<m;r++){
+    const row=arr.rows[r],k=row.length;
+    const y=m>1?r*stepY:g.D*g.vf;
+    const z=y<=g.D*g.vf?(g.D*g.vf-y)/g.vf:(g.D*g.vf-y)/g.vb;
+    const pr=bg3PPM(g,z);
+    let half=0;
+    for(const t of row)half=Math.max(half,TIER[t].halfL,TIER[t].halfR);
+    half/=pr;
+    const span=Math.max(0,g.R-half);
+    const stepX=columns>1?2*span/(columns-1):0;
+    for(let j=0;j<k;j++){
+      const p=out[n]||(out[n]={});
+      p.t=row[j];p.x=(j-(k-1)/2)*stepX;p.z=z;p.r=r;p.j=j;p.scale=1;
+      p.stepX=stepX;p.stepY=stepY;p.solo=arr.count<=1;
+      n++;
+    }
+  }
+  out.length=n;return out;
+}
+function bg3PPM(g,z) {
+  return g.D>0?1/(1/g.ppm+(z/-g.D)*(1/g.pb-1/g.ppm)):g.ppm;
+}
+/* Fixed per-unit noise: +/- 0.23 of one grid step, independent of depth-sort order.
+   Clamp the ground anchor and the sprite side edges to the existing footprint.
+   Jitter uses no RNG state, timer, or camera-dependent hash. */
+export function bg3LooseTarget(p,g,id,out={}) {
+  if(p.solo){out.x=p.x;out.z=p.z;return out;}
+  const nx=(hashInt(id*2+17)/4294967296-.5)*.46;
+  const ny=(hashInt(id*2+18)/4294967296-.5)*.46;
+  const y0=g.D*g.vf-p.z*(p.z>=0?g.vf:g.vb);
+  const y=clamp(y0+ny*p.stepY,0,g.S),d=g.D*g.vf-y;
+  const z=d>=0?d/g.vf:d/g.vb,pr=bg3PPM(g,z);
+  const left=-Math.max(0,g.R-TIER[p.t].halfL/pr),right=Math.max(0,g.R-TIER[p.t].halfR/pr);
+  out.x=clamp(p.x+nx*p.stepX,left,right);out.z=z;return out;
 }
 /* 한 번에: 병력 n, 분대 반지름 R, 배율 → { comp, arr, g, units: [{ t, x, z, r, j }] } (테스트·처음 그릴 때) */
 export function formationPlan(n, R, ppm, vf, vb, pb) {
@@ -968,6 +1024,7 @@ export function createRenderer(cvs, opt = {}) {
   /* 분대 그림 단위(합친 병사 포함): { id, t 단계, slot 자리 번호, x·z 분대 기준 m, born 떨어져 내림, pop 합쳐져 나타남, hop 나뉘어 튀어나옴 } */
   const units = [];
   const fading = [];     // 사라지는 중인 그림(합쳐지며 빨려 감 'merge' / 나뉘기 직전 'split')
+  const fTarget = {};
   const fPos = [];       // 이번 프레임 자리(formPositions, 재사용)
   let fComp = null, fArr = null, fGeo = null, fN = -1, formS = null, unitId = 0, pendingLoss = 0, formPlans = 0;
   let firePeriod = 5, hurtMod = 11;
@@ -3431,7 +3488,7 @@ export function createRenderer(cvs, opt = {}) {
       formPlans++;
       const comp = n <= 0 ? EMPTY_COMP : fComp ? nextComp(fComp, fN, n, g) : composeSquad(n, g);
       const same = fComp && fArr && !fArr.crowd && comp.join(',') === fArr.comp;
-      const arr = s.mode !== 'raid' && n > 12 ? crowdArrange(n,g) : formArrange(comp,g,same?fArr:null);
+      const arr = opt.bg3Pilot && s.mode !== 'raid' ? bg3LooseArrange(n,g,comp) : s.mode !== 'raid' && n > 12 ? crowdArrange(n,g) : formArrange(comp,g,same?fArr:null);
       if (!fArr || arr.key !== fArr.key) {
         const first=!fComp||!units.length, dir=n>fN?1:n<fN?-1:0;
         if(arr.crowd||fArr?.crowd) remapCrowd(arr,g,first,dir);
@@ -3450,8 +3507,9 @@ export function createRenderer(cvs, opt = {}) {
     for (const u of units) {
       const p = fPos[u.slot];
       if (!p) continue;
-      u.x += (p.x - u.x) * k;
-      u.z += (p.z - u.z) * k;
+      const target = arr.loose ? bg3LooseTarget(p,g,u.id,fTarget) : p;
+      u.x += (target.x - u.x) * k;
+      u.z += (target.z - u.z) * k;
       u.scale = (u.scale ?? p.scale) + (p.scale - (u.scale ?? p.scale)) * k;
     }
     // 합쳐지는 것: 새 그림 자리로 빨려 들어가고, 다 가면 사라진다 / 나뉘는 것: 잠깐 부풀었다 펑
@@ -3478,7 +3536,7 @@ export function createRenderer(cvs, opt = {}) {
     const pos=formPositions(arr,g,[]);
     if(first){
       units.length=0;fading.length=0;
-      for(let i=0;i<pos.length;i++){const p=pos[i],u=newUnit(p.t,i,p.x,p.z,-9);u.scale=p.scale;units.push(u);}
+      for(let i=0;i<pos.length;i++){const p=pos[i],u=newUnit(p.t,i,p.x,p.z,-9);u.scale=p.scale;if(arr.loose){const t=bg3LooseTarget(p,g,u.id,fTarget);u.x=t.x;u.z=t.z;}units.push(u);}
       rankUnits(pos);return;
     }
     const used=new Set(), claimed=new Set(), next=[];
@@ -3502,7 +3560,7 @@ export function createRenderer(cvs, opt = {}) {
     }
     match(true);match(false);
     for(let i=0;i<pos.length;i++)if(!claimed.has(i)){
-      const p=pos[i],u=newUnit(p.t,i,p.x,p.z,reduce?-9:time);u.scale=p.scale;next.push(u);
+      const p=pos[i],u=newUnit(p.t,i,p.x,p.z,reduce?-9:time);u.scale=p.scale;if(arr.loose){const t=bg3LooseTarget(p,g,u.id,fTarget);u.x=t.x;u.z=t.z;}next.push(u);
     }
     let removed=0;
     for(const u of units)if(!used.has(u)&&dir<0&&removed++<6)lossFx(sq.x+u.x,sq.z+u.z,u.t);
@@ -5517,7 +5575,7 @@ export function createRenderer(cvs, opt = {}) {
         groundMs: +groundMs.toFixed(2), putMs: +putMs.toFixed(2), drawMs: +drawMs.toFixed(2),
         lateBakes: atlas.lateBakes, sealed: atlas.sealed, biomes: atlas.groups(), parts: nLive, hitbox: hitboxOn,
         hd: { on: atlas.hdOn, loaded: hdSrc.loaded, baked: hdSrc.names().filter((n) => atlas.isHD(n)) },
-        ...(opt.bg3Pilot ? {bg3Loop: atlas.animation('soldier'), bg3Frames: atlas.has('soldier') ? atlas.sheet('soldier').n : 0} : {}),
+        ...(opt.bg3Pilot ? {bg3Loop: atlas.animation('soldier'), bg3Frames: atlas.has('soldier') ? atlas.sheet('soldier').n : 0, bg3Formation: fArr?.loose ? {kind:'square-loose',columns:fArr.columns,R:fGeo.R,D:fGeo.D,slots:units.map(u=>({id:u.id,t:u.t,slot:u.slot,x:u.x,z:u.z,scale:u.scale}))} : null} : {}),
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
         raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn], states: facilityStates.map(f=>({...f})), ownedDrawn:[...facilityOwnedDrawn], events: facilityEvents, eventTypes:{...facilityEventTypes} },
         squad: { units: units.length, fading: fading.length, comp: fComp ? fComp.join(',') : '', displayComp:fArr?.comp ?? '', displayCapacity:fArr?.cap ?? null, displayScale:fArr?.scale ?? 1, rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
