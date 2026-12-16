@@ -375,13 +375,13 @@
  content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,#0b152799,transparent 28%,transparent 66%,#0b1527d9 100%);pointer-events:none
 }
 #scrTown[data-presettle] .town-head,#scrTown[data-presettle] .town-strip{z-index:2}
-#scrTown[data-presettle] .town-next{max-width:min(100%,400px);font:600 12px/1.45 system-ui,"Noto Sans KR","Malgun Gothic",sans-serif;background:#101c32d9}
+#scrTown[data-presettle] .town-next{max-width:min(100%,400px);font:600 12px/1.45 var(--ui-font);background:#101c32d9}
 #scrTown[data-presettle] #btnTownMenu{
  border:0;border-radius:0;background:transparent url("./ux-r-art/ux-r-compact-buttons-v01.webp") center top/100% 300% no-repeat;
- box-shadow:none;min-height:48px;width:auto;min-width:112px;padding:6px 14px;font:700 14px/1.2 system-ui,"Noto Sans KR","Malgun Gothic",sans-serif
+ box-shadow:none;min-height:48px;width:auto;min-width:112px;padding:6px 14px;font:700 14px/1.2 var(--ui-font)
 }
 :is(#scrTown[data-presettle],#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrResult,#scrNotice,#scrPause,#scrCard,#scrPick,#scrNotes,#scrLog){
- --body:system-ui,"Noto Sans KR","Malgun Gothic",sans-serif
+ --body:var(--ui-font)
 }
 @media(max-height:620px){#scrTown[data-presettle] .ux-lobby-portrait{top:23%;height:65%}}
 /* B02: extracted category artwork behind the actual per-option game icon. */
@@ -420,4 +420,50 @@
 #scrTown[data-presettle] #townMenu:not([hidden]) {
   background:#14243cf5; border:1px solid #b49a6988; border-image:none;
   border-radius:8px; padding:10px; box-shadow:0 8px 24px #07132366;
+}
+
+/* User direction: no second CSS frame on self-framed artwork. */
+:is(#scrTown,#scrSet,#scrBackup,#scrUpg,#scrLevels,#scrHero,#scrLoad,#scrCard,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) {
+  --body:var(--ui-font);--display:var(--ui-font);font-family:var(--ui-font);
+}
+#scrSet :is(.set-row,.set-row b,.set-row small,.sheet h2,.sheet h3,.btn,.muted) {font-family:var(--ui-font)}
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn:not(.small):not(.ux-bond-stage):not(.buy),
+#scrCard .card-go {background-color:transparent;border:0;border-radius:0;box-shadow:none}
+#scrHero #heroDetail .portrait img {border:0;outline:0;box-shadow:none}
+
+/* Notice pilot: #430 manifest candidates, original PNGs; no physical slicing.
+   Source panel 448x186: 27px insets, drawn at half scale.
+   Source compact button 101x47: 12px left/right, full height preserved.
+   The pseudo-element is the only button artwork. The DOM hit target is separate. */
+#scrNotice > .sheet {
+  background:none; border:14px solid transparent;
+  border-image:url('./ui/panels/panel-plain-navy.png') 27 fill stretch;
+  border-radius:0; padding:12px;
+}
+#scrNotice > .sheet:focus {outline:none}
+#scrNotice #noticeBtns {gap:8px}
+#scrNotice #noticeBtns > .btn {
+  position:relative; isolation:isolate; min-height:56px; min-width:48px;
+  padding:10px 16px; background:none; border:0; border-radius:0; box-shadow:none;
+  color:#fff4db; font-family:var(--ui-font); text-shadow:none;
+}
+#scrNotice #noticeBtns > .btn::before {
+  content:''; position:absolute; z-index:-1; pointer-events:none;
+  top:50%; left:0; right:0; height:47px; transform:translateY(-50%);
+  box-sizing:border-box; border-style:solid; border-color:transparent; border-width:0 12px;
+  border-image:url('./ui/buttons/button-compact-navy.png') 0 12 fill stretch;
+}
+#scrNotice #noticeBtns > .btn.primary {color:#30200f}
+#scrNotice #noticeBtns > .btn.primary::before {
+  border-image-source:url('./ui/buttons/button-compact-ivory.png');
+}
+#scrNotice #noticeBtns > .btn:disabled {color:#fff4db}
+#scrNotice #noticeBtns > .btn:disabled::before {
+  border-image-source:url('./ui/buttons/button-compact-disabled.png');
+}
+#scrNotice #noticeBtns > .btn:focus-visible {outline:2px solid var(--amber);outline-offset:2px}
+@media(forced-colors:active) {
+  #scrNotice > .sheet {background:Canvas;border:1px solid CanvasText}
+  #scrNotice #noticeBtns > .btn {background:ButtonFace;color:ButtonText;border:1px solid ButtonText}
+  #scrNotice #noticeBtns > .btn::before {display:none}
 }

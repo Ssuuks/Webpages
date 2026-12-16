@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'squad/assets/ux-r.css'
+      - 'squad/assets/firstcamp.css'
+      - 'squad/assets/townview.js'
+      - 'squad/tests/ar-vd06/mobile.py'
       - 'squad/assets/ux-r-art/**'
       - 'squad/assets/main.js'
       - 'squad/assets/matesview.js'
@@ -18,7 +21,7 @@ concurrency:
 jobs:
   mobile:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,6 +37,9 @@ jobs:
       - name: Actual product mobile captures
         env:
           UX_REVIEW_DIR: ${{ runner.temp }}/ux-r-review
+          UX_REFERENCE_REVIEW_DIR: ${{ runner.temp }}/ux-reference-review
+          VD07_REVIEW_DIR: ${{ runner.temp }}/ux-r-review
+          SQUAD_URL: http://127.0.0.1:8024/squad/
         run: |
           set -euo pipefail
           git rev-parse HEAD | tee -a "$GITHUB_STEP_SUMMARY"
@@ -44,7 +50,18 @@ jobs:
             if curl -fsS http://127.0.0.1:8024/squad/ >/dev/null; then break; fi
             sleep 1
           done
-          python squad/dev/ux-r/mobile-review.py
+          status=0
+          python squad/tests/ar-vd06/mobile.py || status=1
+          python squad/dev/ux-r/mobile-review.py || status=1
+          python squad/tests/ar-ux-reference/mobile.py || status=1
+          for f in "$UX_REFERENCE_REVIEW_DIR"/*.png; do
+            [ -f "$f" ] || continue
+            name=$(basename "$f" .png)
+            size=${name##*-}
+            state=${name%-*}
+            cp "$f" "$UX_REVIEW_DIR/$size-ref-$state.png"
+          done
+          exit "$status"
       - name: Upload product screenshots
         if: always()
         uses: actions/upload-artifact@v4

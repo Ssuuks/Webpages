@@ -1,6 +1,7 @@
+@font-face{font-family:"Gogae Jua";src:url("../fonts/jua.woff") format("woff");font-weight:400;font-display:swap}
 /* UX-445 visual reference kit. Scope every selector to .ux445; no product global reset.
    Extracted layout/design from the approved independent #445 demo, using manifest assets. */
-.ux445{--bg:#0b1527;--surface:#15233c;--text:#fff4db;--muted:#c3cde0;--gold:#edcd91;--line:#394a62;--good:#8ed6aa;--p:16px;--touch:48px;--gap:8px;box-sizing:border-box;color:var(--text);font:16px/1.4 Arial,'NanumSquare','UnDotum',sans-serif}
+.ux445{--bg:#0b1527;--surface:#15233c;--text:#fff4db;--muted:#c3cde0;--gold:#edcd91;--line:#394a62;--good:#8ed6aa;--p:16px;--touch:48px;--gap:8px;box-sizing:border-box;color:var(--text);--ui-font:"Gogae Jua","Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font:16px/1.4 var(--ui-font)}
 .ux445 *, .ux445 *::before,.ux445 *::after{box-sizing:border-box}
 .ux445 button{font:inherit;color:inherit;cursor:pointer;min-height:48px;min-width:48px;background:none;border:0}
 .ux445 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -31,7 +32,10 @@
 .ux445 .stage{position:relative;aspect-ratio:1/1;min-height:52px;border:1px solid transparent;border-radius:8px;display:grid;place-items:center;padding:2px}
 .ux445 .stage img{width:100%;height:100%;object-fit:contain;max-width:55px;max-height:55px}
 .ux445 .stage b{position:absolute;font-size:14px;text-shadow:0 1px 3px black,0 0 4px black;top:50%;left:50%;transform:translate(-50%,-47%)}
-.ux445 .stage[aria-pressed=true],.ux445 .stat[aria-pressed=true]{border:1px solid #edcd91;background:#edcd9118}
+.ux445 .stage[aria-pressed=true]{border:0;background:transparent;color:var(--gold)}
+.ux445 .stage[aria-pressed=true] img{filter:drop-shadow(0 0 4px #edcd91)}
+.ux445 .stage[aria-pressed=true]::after{content:"선택";position:absolute;top:0;left:0;font-size:10px;color:var(--gold)}
+.ux445 .stat[aria-pressed=true]{border:1px solid #edcd91;background:#edcd9118}
 .ux445 .stage:disabled b{color:#c3cde0}
 .ux445 .legend{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--muted);margin:10px 0 0}
 .ux445 .legend span{display:flex;align-items:center;gap:4px}

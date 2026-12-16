@@ -445,7 +445,19 @@ function notice(title, text, buttons) {
     box.appendChild(el);
   }
   $('scrNotice').hidden = false;
-  setTimeout(() => { const f = box.querySelector('.primary') || box.firstChild; if (f) f.focus({ preventScroll: true }); }, 30);
+  // On touch devices focus the dialog, not its artwork button. Keyboard users
+  // can still Tab into the real buttons and receive the normal focus ring.
+  const dialog = $('scrNotice').querySelector('.sheet');
+  dialog.tabIndex = -1;
+  dialog.setAttribute('role','dialog');
+  dialog.setAttribute('aria-labelledby','noticeTitle');
+  dialog.setAttribute('aria-describedby','noticeText');
+  setTimeout(() => {
+    if ($('scrNotice').hidden) return;
+    const touch = globalThis.matchMedia?.('(pointer: coarse)').matches;
+    const f = touch ? dialog : box.querySelector('.primary') || box.firstChild;
+    if (f) f.focus({ preventScroll: true });
+  }, 30);
 }
 
 /* ---------- 화면 전환 ---------- */
@@ -572,6 +584,9 @@ function renderTitle() {
   $('endRow').hidden = !endlessMapOpen();
   raidView.renderBand();   // 밤 행렬 비상(raidview.js — 단계 5)
   townView.render(data, townFlags());   // 마을: 건물 · 주민 수 · 마을 단계 · 새 일 점(town.js · townview.js)
+  // #448 shared visual primitives are scoped to the actual V1 presentation.
+  const vdReference = $('scrTown').hasAttribute('data-camp');
+  for (const id of ['scrTown','scrLevels','scrUpg','scrCard','scrLoad']) $(id).classList.toggle('ux445', vdReference);
   // BT-C: 모래 고개(P01 L15)를 되찾기 전(1회차)에는 마을이 없다 — 출격 · 메뉴만(마을 그림 · 시설 · 동료 · 수비대는 정착 뒤)
   const presettle = presettled();
   $('scrTown').toggleAttribute('data-presettle', presettle);
@@ -680,7 +695,7 @@ async function talkToVisitor(id) {
   if (news.length) showTownNews();
   return { ok: true, ...(r.value?.outcome || {}), news };
 }
-function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; renderLevels(); show('scrLevels'); armHistory(); }
+function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; vdLevelWorld = null; renderLevels(); show('scrLevels'); armHistory(); }
 function openHero() { sfx.click(); mode = 'hero'; heroPickFromCard = false; matesView.setView(data.deck.lead); renderHero(); show('scrHero'); armHistory(); }
 function openUpg(only = '') { sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
 function openPet() { sfx.click(); mode = 'pet'; renderPet(); show('scrPet'); armHistory(); }
@@ -1244,6 +1259,7 @@ function maybeNudge() {
 
 /* ---------- 레벨 선택 ---------- */
 let levelsCycle = 1;   // 레벨 화면이 보여 주는 회차(지난 회차의 별 채우기)
+let vdLevelWorld = null, vdLevelCycle = null, vdLevelSelected = 0; // UI selection only
 function renderLevels() {
   const grid = $('levelGrid');
   grid.textContent = '';
@@ -1257,6 +1273,7 @@ function renderLevels() {
   $('cycNext').disabled = levelsCycle >= tc;
   // 한 회차는 L1~60(예전에 L61+를 연 저장도 60까지만 보인다 — 받은 별·기록은 그대로 남는다)
   const top = Math.min(cycLevels(levelsCycle), Math.max(30, Math.ceil((P.maxL + 2) / 5) * 5));
+  if ($('scrTown').hasAttribute('data-camp')) { renderCampLevels(grid, P, top); return; }
   for (let L = 1; L <= top; L++) {
     if (isWorldStart(L)) {
       const head = document.createElement('h3');
@@ -1267,12 +1284,6 @@ function renderLevels() {
     }
     const b = document.createElement('button');
     b.className = 'lv';
-    if (isWorldStart(L) && $('scrTown').hasAttribute('data-camp')) {
-      const region = document.createElement('strong');
-      region.className = 'camp-region';
-      region.textContent = biomeOf(L).name;
-      grid.append(region);
-    }
     const open = L <= P.maxL;
     b.disabled = !open;
     const st = P.stars[L] | 0;
@@ -1293,15 +1304,101 @@ function renderLevels() {
   }
 }
 
+
+/* V1 operation selection follows #448's chapter panel, five-column medals,
+   current selection and one sortie CTA. Only presentation selection is local.
+   Existing progress, availability, stars and tryStart remain authoritative. */
+function renderCampLevels(grid, P, top) {
+  const cyc = levelsCycle;
+  const lastWorld = worldOf(top);
+  if (vdLevelWorld === null || vdLevelCycle !== cyc) {
+    vdLevelCycle = cyc;
+    vdLevelWorld = Math.min(lastWorld, worldOf(Math.max(1, P.cur)));
+    vdLevelSelected = P.cur;
+  }
+  vdLevelWorld = Math.max(0, Math.min(lastWorld, vdLevelWorld));
+  const first = levelAt(vdLevelWorld, 1), last = Math.min(top, worldEnd(vdLevelWorld));
+  const done = Math.max(0, Math.min(worldSize(vdLevelWorld), P.maxL - first));
+  const selectedOpen = L => Number.isInteger(L) && L >= first && L <= last && L <= P.maxL;
+  if (!selectedOpen(vdLevelSelected)) vdLevelSelected = selectedOpen(P.cur) ? P.cur : selectedOpen(first) ? Math.min(P.maxL,last) : 0;
+  const summary = document.createElement('section');
+  summary.className = 'panel vd-chapter';
+  const eyebrow = document.createElement('div'); eyebrow.className = 'eyebrow'; eyebrow.textContent = 'CHAPTER ' + String(vdLevelWorld+1).padStart(2,'0');
+  const row = document.createElement('div'); row.className = 'region';
+  const title = document.createElement('h2'); title.textContent = biomeOf(first).name;
+  const count = document.createElement('div'); count.className = 'vd-completed';
+  const tally = document.createElement('strong'); tally.textContent = done + ' / ' + worldSize(vdLevelWorld);
+  const caption = document.createElement('small'); caption.className = 'small'; caption.textContent = '완료한 작전';
+  count.append(tally,caption); row.append(title,count);
+  const progress = document.createElement('div'); progress.className = 'progress';
+  progress.setAttribute('role','progressbar'); progress.setAttribute('aria-label','지역 완료 작전');
+  progress.setAttribute('aria-valuemin','0'); progress.setAttribute('aria-valuemax',String(worldSize(vdLevelWorld))); progress.setAttribute('aria-valuenow',String(done));
+  const fill = document.createElement('span'); fill.style.width = (100*done/worldSize(vdLevelWorld)) + '%'; progress.append(fill);
+  const nav = document.createElement('div'); nav.className = 'vd-chapter-nav';
+  for (const [delta,label] of [[-1,'이전 지역'],[1,'다음 지역']]) {
+    const b = document.createElement('button'); b.type='button'; b.textContent=label; b.disabled=vdLevelWorld+delta<0||vdLevelWorld+delta>lastWorld;
+    b.addEventListener('click',()=>{sfx.click();vdLevelWorld+=delta;vdLevelSelected=0;renderLevels()}); nav.append(b);
+  }
+  summary.append(eyebrow,row,progress,nav);grid.append(summary);
+  const heading = document.createElement('div'); heading.className='section vd-level-section';
+  const label = document.createElement('strong'); label.textContent='스테이지';
+  const detailLabel = document.createElement('span'); detailLabel.className='small';detailLabel.textContent=worldSize(vdLevelWorld)+'개 작전';
+  heading.append(label,detailLabel); grid.append(heading);
+  const buttons=[];
+  const detail=document.createElement('section');detail.className='panel vd-level-detail';
+  const selectedTitle=document.createElement('strong');const selectedText=document.createElement('p');selectedText.className='muted';
+  const selectedBadge=document.createElement('span');selectedBadge.className='vd-selected-medal';selectedBadge.setAttribute('aria-hidden','true');
+  const selectedCopy=document.createElement('div');selectedCopy.append(selectedTitle,selectedText);detail.append(selectedCopy,selectedBadge);
+  const foot=document.createElement('div');foot.className='foot vd-level-foot';
+  const nextInfo=document.createElement('p');
+  const go=document.createElement('button');go.type='button';go.className='vd-level-go';go.textContent='출격';
+  go.addEventListener('click',()=>{if(selectedOpen(vdLevelSelected)){sfx.click();tryStart(vdLevelSelected,{cycle:cyc,back:'levels'})}});
+  foot.append(nextInfo,go);
+  function updateSelection(){
+    for(const [L,b] of buttons){b.classList.toggle('cur',L===vdLevelSelected);b.setAttribute('aria-pressed',String(L===vdLevelSelected))}
+    const L=vdLevelSelected, ok=selectedOpen(L);
+    go.disabled=!ok;
+    if(!ok){selectedTitle.textContent='아직 잠긴 지역';selectedText.textContent='이전 작전을 완료하면 열려요.';selectedBadge.dataset.state='locked';nextInfo.textContent='잠긴 작전';go.textContent='출격';return}
+    const stars=P.stars[L]|0;
+    selectedTitle.textContent='P'+String(vdLevelWorld+1).padStart(2,'0')+' · '+String(localOf(L)).padStart(2,'0');
+    const tag=tagOf(L);
+    selectedText.textContent='레벨 '+L+' · '+(L<P.maxL?'완료한 작전 · 재도전 가능':'다음 작전 · 출격 가능')+(tag.label?' · '+tag.label:'')+' · 별 '+stars+'개';
+    selectedBadge.dataset.state=L<P.maxL?'cleared':'available';
+    nextInfo.textContent=biomeOf(L).name+' · '+localOf(L)+'번째 작전';
+    go.textContent=L<P.maxL?'재도전':'출격';
+  }
+  for(let L=first;L<=last;L++){
+    const b=document.createElement('button');b.type='button';b.className='lv stage';b.disabled=L>P.maxL;
+    const stars=P.stars[L]|0;const state=b.disabled?'locked':L<P.maxL?'cleared':'available';
+    b.dataset.vdState=state;b.dataset.vdStars=String(stars);
+    const number=document.createElement('b');number.textContent=String(L);
+    const star=document.createElement('span');star.className='st';star.textContent='★'.repeat(stars)+'☆'.repeat(3-stars);star.setAttribute('aria-hidden','true');
+    b.append(number,star);
+    const tag=tagOf(L);
+    if(tag.tag){b.classList.add('tag-'+tag.tag);b.appendChild(tagBadge(tag,false,1))}
+    b.setAttribute('aria-label','레벨 '+L+(tag.label?' '+tag.label:'')+(b.disabled?' 잠김':', 별 '+stars+'개'));
+    b.addEventListener('click',()=>{sfx.click();vdLevelSelected=L;updateSelection()});
+    buttons.push([L,b]);grid.append(b);
+  }
+  const legend=document.createElement('div');legend.className='legend vd-level-legend';
+  for(const [state,txt] of [['cleared','완료'],['available','출격 가능'],['locked','잠금']]){
+    const item=document.createElement('span');item.dataset.state=state;item.textContent=txt;legend.append(item)
+  }
+  grid.append(legend,detail,foot);updateSelection();
+}
+
 /* ---------- 강화 ---------- */
+let vdUpgradeSelected = ''; // display selection, not stored progression
 function renderUpg() {
   renderAmmo();
   $('uCoins').textContent = compact(data.coins);
-  $('upgTitle').textContent = UPG_TITLE[upgOnly] || '강화';
+  const vd = $('scrTown').hasAttribute('data-camp') && !upgOnly;
+  $('upgTitle').textContent = vd ? '본대 성장' : UPG_TITLE[upgOnly] || '강화';
   $('upgList').hidden = upgOnly === 'ammo';
   $('upgAmmoBox').hidden = !!upgOnly && upgOnly !== 'ammo';
   const list = $('upgList');
   list.textContent = '';
+  const vdCards = [];
   for (const u of UPGRADES) {
     if (upgOnly && upgOnly !== u.id) continue;
     // 진행에 따른 상한은 새로 사는 것만 막는다 — 이미 산 단계(상한보다 높아도)는 그대로 둔다
@@ -1312,6 +1409,8 @@ function renderUpg() {
     const cost = upgCost(lvU);
     const card = document.createElement('div');
     card.className = 'upg' + (locked || maxed ? ' locked' : '');
+    card.dataset.vdUpgrade = u.id;
+    if (vd) vdCards.push({u,card,lvU,maxed,locked});
     // 점 열 개는 지금 올리는 열 단계(1~10, 11~20, 21~30) — 57절 상한 단계마다 +10단계가 풀린다
     const dec = Math.floor(Math.min(lvU, st.max - 1) / 10) * 10;
     const pip = (i) => (dec + i < lvU ? 'on' : dec + i >= Math.max(st.cap, lvU) ? 'cap' : '');
@@ -1350,10 +1449,36 @@ function renderUpg() {
     btn.className = 'buy';
     btn.textContent = maxed ? '최대' : locked ? '상한' : `${cost.toLocaleString('ko')} 코인`;
     btn.disabled = maxed || locked || data.coins < cost;
+    if (vd && !locked && !maxed) {
+      const price = document.createElement('div'); price.className='cost vd-upg-cost';
+      const what = document.createElement('span'); what.textContent='소모 코인';
+      const amount = document.createElement('b'); amount.textContent=cost.toLocaleString('ko');price.append(what,amount);
+      const balance=document.createElement('p');balance.className='small vd-upg-balance';
+      balance.textContent=data.coins>=cost?'보유 '+data.coins.toLocaleString('ko')+' · 강화 후 '+(data.coins-cost).toLocaleString('ko'):'코인이 부족합니다';
+      card.append(price,balance);btn.textContent='강화';btn.setAttribute('aria-label',u.name+' 강화 · '+cost.toLocaleString('ko')+' 코인');
+    }
     if (locked || maxed) btn.setAttribute('aria-label', `${u.name} 상한 — ${capText}`);
     btn.addEventListener('click', () => buyUpgrade('raise-upgrade', u.id, () => { const cur = upgInfo(u); return cur.lv === lvU && cur.canBuy; }));
     card.appendChild(btn);
     list.appendChild(card);
+  }
+  if (vd && vdCards.length) {
+    // #448 stat selector is a view of these same live upgrade cards.
+    if (!vdCards.some(x=>x.u.id===vdUpgradeSelected)) vdUpgradeSelected=(vdCards.find(x=>!x.locked&&!x.maxed)||vdCards[0]).u.id;
+    const intro=document.createElement('div');intro.className='panel hero vd-upg-intro';
+    const copy=document.createElement('div'); const eyebrow=document.createElement('div');eyebrow.className='eyebrow';eyebrow.textContent='SQUAD TRAINING';
+    const name=document.createElement('h2');name.textContent='본대 강화';const prompt=document.createElement('p');prompt.textContent='강화할 능력을 선택하세요.';copy.append(eyebrow,name,prompt);intro.append(copy);
+    const section=document.createElement('div');section.className='section';section.textContent='강화 항목';
+    const choices=document.createElement('div');choices.className='stats vd-upg-choices';
+    const heading=document.createElement('div');heading.className='section';heading.textContent='강화 결과 미리보기';
+    const rows=[];
+    function select(id){vdUpgradeSelected=id;for(const [key,b,card] of rows){const active=key===id;b.setAttribute('aria-pressed',String(active));card.hidden=!active;}}
+    for(const {u,card,lvU,maxed,locked} of vdCards){const b=document.createElement('button');b.type='button';b.className='stat';
+      const name=document.createElement('strong');name.textContent=u.name;
+      const value=document.createElement('span');value.textContent=u.effect(lvU);
+      if(!maxed&&!locked){const next=document.createElement('b');next.className='next';next.textContent=' → '+u.effect(lvU+1);value.append(next)}
+      b.append(name,value);b.addEventListener('click',()=>{sfx.click();select(u.id)});choices.append(b);rows.push([u.id,b,card]);}
+    list.prepend(intro,section,choices,heading);select(vdUpgradeSelected);
   }
 }
 

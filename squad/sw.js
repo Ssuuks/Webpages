@@ -2,6 +2,10 @@
 const VERSION = 'squad-v2.112.9';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
+  // UX notice pilot: original manifest slice candidates.
+  './assets/ui/panels/panel-plain-navy.png', './assets/ui/buttons/button-compact-navy.png', './assets/ui/buttons/button-compact-ivory.png', './assets/ui/buttons/button-compact-disabled.png',
+  // VD V1: only the UI Kit and images actually used by the product.
+  './assets/ui/ux-reference-kit.css', './assets/ui/buttons/button-sortie-clean-v01.png', './assets/ui/buttons/button-primary-gold.png', './assets/ui/buttons/button-secondary-navy.png', './assets/ui/buttons/button-disabled-gray.png', './assets/ui/icons/icon-menu-facility.png', './assets/ui/icons/icon-menu-campfire.png', './assets/ui/icons/icon-menu-roster.png', './assets/ui/icons/icon-menu-settings.png', './assets/ui/icons/icon-site-headquarters-v01.png', './assets/ui/icons/icon-site-training-v01.png', './assets/ui/icons/icon-site-maintenance-v01.png', './assets/ui/icons/icon-growth-progress-v01.png', './assets/ui/icons/icon-menu-records.png', './assets/ui/icons/icon-menu-map.png', './assets/ui/icons/icon-control-back.png', './assets/ui/icons/icon-wallet-coins-v01.png', './assets/ui/icons/icon-wallet-parts-v01.png', './assets/ui/icons/icon-status-star-v01.png', './assets/ui/cards/stage-medal-locked-v01.png', './assets/ui/cards/stage-medal-available-v01.png', './assets/ui/cards/stage-medal-cleared-v01.png', './assets/ui/cards/stage-medal-star-one-v01.png', './assets/ui/cards/stage-medal-star-two-v01.png', './assets/ui/cards/stage-medal-star-three-v01.png', './assets/ui/icons/icon-action-defense.png',
   // BT-S06-A: #436 serious expressions; only the skill UI consumes these sources.
   './art-concepts/br-character/bori/bori-vn-serious-v01.webp',
   './art-concepts/br-character/cat/cat-vn-serious-v01.webp',

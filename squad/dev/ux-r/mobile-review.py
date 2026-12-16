@@ -83,6 +83,13 @@ with sync_playwright() as pw:
                 if notice.is_visible():
                     title = page.locator("#noticeTitle").inner_text()
                     assert title in allowed_notices, f"Unexpected boot notice: {title}"
+                    # Let the real dialog focus settle before visual capture.
+                    page.wait_for_function("document.activeElement === document.querySelector('#scrNotice .sheet')")
+                    button = notice.get_by_role("button", name=allowed_notices[title], exact=True)
+                    assert button.evaluate("e=>getComputedStyle(e).borderTopWidth==='0px' && getComputedStyle(e).outlineStyle==='none'")
+                    assert button.evaluate("e=>getComputedStyle(e,'::before').borderImageSource.includes('button-compact-')")
+                    assert button.evaluate("e=>e.getBoundingClientRect().height>=48")
+                    assert notice.locator(".sheet").evaluate("e=>getComputedStyle(e).borderImageSource.includes('panel-plain-navy.png')")
                     shot(f"boot-notice-{selector.lstrip('#')}-{i}")
                     notice.get_by_role("button", name=allowed_notices[title], exact=True).tap()
                     expect(notice).to_be_hidden()
@@ -100,6 +107,11 @@ with sync_playwright() as pw:
         expect(page.locator("#townMenu")).to_be_visible()
         tap("#btnSet", "menu")
         expect(page.locator("#scrSet")).to_be_visible()
+        page.evaluate("document.fonts.ready")
+        for selector in ("#scrSet .set-row b", "#scrSet .set-row small", "#scrSet #setBack", "#scrSet #bkMake"):
+            element = page.locator(selector).first
+            assert element.evaluate("e=>getComputedStyle(e).fontFamily.includes('Gogae Jua')"), selector
+        assert page.locator("#setBack").evaluate("e=>getComputedStyle(e).borderTopWidth==='0px'"), "duplicate artwork border"
         tap("#setBack", "settings")
         expect(page.locator("#btnPlay")).to_be_visible()
         shot("return")
