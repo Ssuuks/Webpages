@@ -25,9 +25,3 @@ export function matrixHDSource({size,scale,anchor,palette,frames,animation}){
   });
   return {s:scale,px:{w,h,data},frames:rects,preoutlined:true,animation:animation?{...animation}:null};
 }
-// Stable per-unit phase; no RNG or battle state mutation.
-export function advanceFireFrame(animation,stride,id,moving){
-  if(!moving)return animation.idle;
-  const phase=(Math.imul(id|0,0x9e3779b1)>>>0)&7;
-  return ((Math.floor(stride*animation.fps)+phase)%8+8)%8;
-}
