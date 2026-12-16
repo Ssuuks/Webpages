@@ -126,6 +126,7 @@ jobs:
         run: python squad/dev/vn/dialogue-check-smoke.py
       - name: Detect C1 storyview changes
         id: vn_scenes
+        if: always()
         shell: bash
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -135,12 +136,12 @@ jobs:
             echo 'created=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Install C1 scene capture browser
-        if: steps.vn_scenes.outputs.created == 'true' && steps.vn_review.outputs.created != 'true'
+        if: always() && steps.vn_scenes.outputs.created == 'true' && steps.vn_review.outputs.created != 'true'
         run: |
           python -m pip install playwright
           python -m playwright install chromium --with-deps
       - name: Capture actual C1 scenes on mobile
-        if: steps.vn_scenes.outputs.created == 'true'
+        if: always() && steps.vn_scenes.outputs.created == 'true'
         env:
           VN_SCENE_ARTIFACT_DIR: ${{ runner.temp }}/vn-i03-scenes
         run: python squad/dev/vn/narrative-scene-smoke.py
