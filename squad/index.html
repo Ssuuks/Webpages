@@ -912,7 +912,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <div id="endRow" hidden>
         <button id="btnEndless" class="town-menu-action" type="button"><b>원정 지도</b><small id="tEndless"></small></button>
       </div>
-      <button id="btnTownDecor" class="town-menu-action" type="button"><b>꾸미기</b><small>건물 · 광장 · 생활 시설</small></button>
+      <button id="btnTownDecor" class="town-menu-action" type="button"><b>생활 시설</b><small>만족도 · 수집 보상</small></button>
       <button id="btnSet" class="town-menu-action" type="button"><b>설정</b></button>
       <button id="btnNotes" class="town-menu-action" type="button"><b>패치 노트</b><small>v<span id="tVer"></span></small></button>
     </div>
@@ -932,7 +932,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <section id="scrDeco" class="screen dim field-screen" aria-labelledby="decoTitle" hidden>
   <div class="sheet field-sheet">
     <header class="field-head">
-      <div><i class="hud-art hud-parts" aria-hidden="true"></i><h2 id="decoTitle">꾸미기 · 생활 시설</h2></div>
+      <div><i class="hud-art hud-parts" aria-hidden="true"></i><h2 id="decoTitle">생활 시설 · 수집 보상</h2></div>
       <button class="btn small" data-back="title" data-focus>닫기</button>
     </header>
     <div id="decoBody" class="field-body">
@@ -941,19 +941,12 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
         <p id="decoJoyDetail"></p>
         <div id="decoLife" class="deco-life-list" aria-label="선 생활 시설" hidden></div>
       </div>
-      <div class="deco-tabs" role="group" aria-label="꾸미기 화면">
-        <button class="btn small" id="decoPlaceTab" type="button" aria-pressed="true">놓기</button>
-        <button class="btn small" id="decoShopTab" type="button" aria-pressed="false">상점</button>
-      </div>
-      <section id="decoPlacePanel" aria-labelledby="decoPlaceTitle">
-        <h3>놓을 곳</h3>
-        <div id="decoTargets" class="deco-targets" role="group" aria-label="건물과 광장"></div>
-        <h3 id="decoPlaceTitle"></h3>
-        <div id="decoSlots" class="deco-slots" aria-label="꾸미기 칸"></div>
-        <h3>가진 꾸미기</h3>
-        <div id="decoInventory" class="deco-inventory" aria-label="가진 꾸미기"></div>
+      <section aria-label="수집 보상">
+        <h3>수집 보상</h3>
+        <div id="decoInventory" class="deco-inventory"></div>
       </section>
-      <section id="decoShopPanel" aria-label="꾸미기 상점" hidden>
+      <section id="decoShopPanel" aria-label="수집품 상점">
+        <h3>수집품 상점</h3>
         <p id="decoShopWhy" class="field-notice" role="status" hidden></p>
         <div id="decoShopItems" class="deco-shop-list"></div>
       </section>
