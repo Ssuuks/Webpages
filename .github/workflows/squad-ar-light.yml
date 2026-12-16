@@ -124,13 +124,28 @@ jobs:
           VN_REVIEW_HTML: ${{ runner.temp }}/vn-review/index.html
           VN_ARTIFACT_DIR: ${{ runner.temp }}/vn-shots
         run: python squad/dev/vn/dialogue-check-smoke.py
+      - name: Detect C1 storyview changes
+        id: vn_scenes
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$BASE_SHA" ]] || git diff --name-only "$BASE_SHA...HEAD" | grep -E '^squad/(lore/SCENARIO\.md|work/base-remaster/narrative-intake\.json|assets/catalog/narrative-product\.js|assets/vn-player\.|assets/vn-pose\.js|assets/vn-pose-registry\.js|dev/vn/narrative-scene-smoke\.py|tools/(build-narrative|prepare-vn-i02)\.mjs)' >/dev/null; then
+            echo 'created=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install C1 scene capture browser
+        if: steps.vn_scenes.outputs.created == 'true' && steps.vn_review.outputs.created != 'true'
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium --with-deps
       - name: Capture actual C1 scenes on mobile
-        if: steps.vn_review.outputs.created == 'true'
+        if: steps.vn_scenes.outputs.created == 'true'
         env:
           VN_SCENE_ARTIFACT_DIR: ${{ runner.temp }}/vn-i03-scenes
         run: python squad/dev/vn/narrative-scene-smoke.py
       - name: Upload actual C1 scene captures
-        if: always() && steps.vn_review.outputs.created == 'true'
+        if: always() && steps.vn_scenes.outputs.created == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: vn-i03-scene-captures

@@ -157,6 +157,21 @@ with sync_playwright() as pw:
     assert page.evaluate("window.__squad.data.maxL")==16
     assert page.locator("#townFacilityList button").evaluate_all("els=>els.map(el=>el.dataset.group)")==["operations","training","social","administration"]
     expect(page.locator("#townOverview")).to_have_count(0)
+    # The fixture leaves one after-scene skipped. On town return, wait for its
+    # normal VN and finish it with the real next button before testing menus.
+    vn = page.locator("#storyVN")
+    try:
+        vn.wait_for(state="visible", timeout=1600)
+    except PlaywrightTimeoutError:
+        pass
+    if vn.is_visible():
+        assert "주민 둘이 남은 목재를 어디에 쓸지 실랑이한다." in vn.inner_text()
+        for _ in range(80):
+            if not vn.is_visible():
+                break
+            page.locator('#storyVN [data-vn="next"]').tap()
+        expect(vn).to_be_hidden()
+        page.wait_for_function("window.__squad?.mode === 'title'")
     # The village smoke uses a new page/context after closing the title fixtures.
     notice = page.locator("#scrNotice")
     tap('[data-group="training"]', "village")
