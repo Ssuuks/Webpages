@@ -591,3 +591,24 @@ test('Boss warning and judgement use widened catalog attack geometry',async()=>{
     assert.ok(Math.abs(Math.max(...poly.map(p=>p[0]))-Math.min(...poly.map(p=>p[0]))-width)<1e-9);
   }
 });
+
+// Actual runtime config and projection, not only the C1 lookup table.
+test('BT-C: real C1 campaign launches the selected bosses; non-campaign modes retain their selection',()=>{
+  const cases=[[1,'mid-lost-giant'],[5,'desert'],[10,'desert'],[14,'mid-lost-giant'],[15,'desert'],
+    [16,'mid-yeti'],[20,'snow'],[25,'snow'],[30,'snow'],[35,'snow'],
+    [40,'mid-demolition'],[55,'city'],[70,'mid-mycelium'],[75,'forest'],
+    [90,'mid-coal'],[91,'lava'],[94,'mid-coal'],[95,'lava'],[105,'mid-conductor'],[106,'park'],[115,'park']];
+  for(const [L,id] of cases){
+    const b=launch(L,1,{kind:'campaign'});
+    assert.equal(b.checkpoint().battle.config.mode.arena.boss,'bboss:'+id,'L'+L);
+    assert.equal(b.checkpoint().battle.config.mode.arena.hp,prepareLevel(L,1).bossHp);
+  }
+  assert.equal(launch(1,1,{kind:'attract'}).checkpoint().battle.config.mode.arena.boss,'bboss:desert');
+  assert.equal(launch(1,2,{kind:'learning'}).checkpoint().battle.config.mode.arena.boss,'bboss:desert');
+  assert.equal(launch(1,3,{kind:'patrol'}).checkpoint().battle.config.mode.arena.boss,'bboss:desert');
+  const lv=prepareLevel(1,1);
+  const b=createCampaignSession({content,runId:'midboss-projection',level:{...lv,arenaZ:0,rows:[],foes:[],props:[],saws:[],rocks:[],mines:[],divs:[],lanes:[],pads:[],winds:[],fires:[]},
+    biome:'desert',bossGap:BOSS_GAP,start:80});
+  for(let i=0;i<120&&!b.view().boss&&!b.result();i++)b.step({tx:0});
+  assert.equal(b.view().boss?.def,'bboss:mid-lost-giant');
+});
