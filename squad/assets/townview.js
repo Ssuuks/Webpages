@@ -2,7 +2,7 @@
    object placement, camera, geometry or new progress state. */
 import { MATES } from './roster.js';
 import { prog } from './store.js';
-import { BUILDINGS, TOWN_STAGES, townPopInfo, townStageInfo, townDay, townDots, anyDot, nextStage, rescueOf, rescueTarget, dayPhase } from './town.js';
+import { BUILDINGS, townPopInfo, townDay, townDots, anyDot, nextStage, rescueOf, rescueTarget, dayPhase } from './town.js';
 import { campInfo, plazaInfo } from './bond.js';
 import { sendDot } from './send.js';
 import { labOpen } from './lab.js';
@@ -88,17 +88,16 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     settled=!!flags.settled;
     host.hidden=!settled;
     root.toggleAttribute('data-static-village',settled);
-    const info=TOWN_STAGES[flags.villageStage]||townStageInfo(d);
-    root.dataset.tier=info.tier;root.dataset.phase=dayPhase(d).id;
-    $('townStage').textContent=settled?(flags.villageStage===1?'임시 정착지':info.name):'정착 전';
+    root.dataset.phase=dayPhase(d).id;
+    $('townStage').textContent=settled?'마을':'정착 전';
     $('townPop').textContent='주민 '+townPopInfo(d).total+'명';
     $('townDay').textContent=(townDay(d)+1)+'일째 · '+dayPhase(d).name;
-    $('townNext').textContent=flags.villageStage===1?'다음 확장 · 무너진 도시 10판':flags.villageStage===2?'다음 확장 · 용암 협곡 마지막 판':flags.villageStage===3?'C1 마을 확장 완료':nextText(d);
     const dots=townDots(d,flags);
     dots.camp=!!(dots.camp||dots.forge||dots.depot||dots.armory);
     dots.radio=!!(dots.radio||(flags.petOpen&&sendDot(d)));
     dots.campfire=settled&&campInfo(d).due;
     const entries=villageMenus(d,flags);
+    $('townNext').textContent=settled?'이용 가능한 메뉴 '+entries.length+'개':'';
     const key=entries.map(b=>b.id+':'+!!dots[b.id]).join('|');
     if(key!==menuKey){
       menuKey=key;list.replaceChildren();
