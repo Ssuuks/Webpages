@@ -11,15 +11,17 @@ import {HD_SHEETS} from '../../assets/pix/hd-sheets.js';
 import {createBG3PilotSource} from '../bg3.js';
 import {candidateFacilityRasters} from './defense-art.js';
 
-const $=id=>document.getElementById(id), params=new URLSearchParams(location.search), base=params.get('base')==='1', trio=params.get('case')==='trio';
-const names=trio?['tower','infirmary','bell']:['barricade'];
+const $=id=>document.getElementById(id), params=new URLSearchParams(location.search), base=params.get('base')==='1', trio=params.get('case')==='trio', quartet=params.get('case')==='quartet';
+const names=trio?['tower','infirmary','bell']:quartet?['lamp','magazine','mg_tower','mortar']:['barricade'];
 const scenario=new URL(location.href);if(trio)scenario.searchParams.delete('case');else scenario.searchParams.set('case','trio');$('scenario').href=scenario.href;
 if(trio)$('scenario').textContent='바리케이드';
+const scenario2=new URL(location.href);if(quartet)scenario2.searchParams.delete('case');else scenario2.searchParams.set('case','quartet');$('scenario2').href=scenario2.href;
+if(quartet)$('scenario2').textContent='바리케이드';
 const compare=new URL(location.href);if(base)compare.searchParams.delete('base');else compare.searchParams.set('base','1');$('comparison').href=compare.href;
 if(base)$('comparison').textContent='후보판 비교';
 const pilot=createBG3PilotSource(), prodFacility=names.map(id=>'bt_fac_'+id);
 const prodSource=createHDSource(Object.fromEntries(prodFacility.map(id=>[id,HD_SHEETS[id]])));
-const mix=trio?{...pilot,names:()=>[...pilot.names(),...prodFacility],boot:()=>[...pilot.boot(),...prodFacility],
+const mix=trio||quartet?{...pilot,names:()=>[...pilot.names(),...prodFacility],boot:()=>[...pilot.boot(),...prodFacility],
   get:id=>pilot.get(id)??prodSource.get(id),
   async load(names){return [...await pilot.load(names),...await prodSource.load(names)];},
   get loaded(){return [...pilot.loaded,...prodSource.loaded];},
@@ -32,13 +34,13 @@ resize();
 
 let screen,session,running=false,acc=0,prev=0;
 function update(){
-  const labels={barricade:'벽',tower:'감시탑',bell:'종',infirmary:'의무실'};
+  const labels={barricade:'벽',tower:'감시탑',bell:'종',infirmary:'의무실',lamp:'조명',magazine:'탄약',mg_tower:'기관총',mortar:'박격포'};
   const text=screen.raid.facilities.map(f=>labels[f.id]+' '+f.hp+'/'+f.maxHp+(f.state==='BROKEN'?' 파손':'')).join(' · ');
   $('status').textContent=(base?'기존판':'후보판')+' · '+screen.tick+'틱 · '+text;
 }
 function reset(){
   running=false;acc=0;$('play').textContent='재생';
-  const k=trio?12:8,c=1,level=buildRaid(k,c),opts={k,c,n:trio?70:30,gun:1,fixedFront:true,facilities:names.map(id=>({id,level:1,active:true}))};
+  const k=trio?12:8,c=1,level=buildRaid(k,c),opts={k,c,n:trio?70:quartet?40:30,gun:1,fixedFront:true,facilities:names.map(id=>({id,level:1,active:true}))};
   screen=newRaid(opts);
   session=createRaidSession({content:labContent,level,screen,runId:'bg3-defense-review',biome:biomeOf(level.L).id,bossGap:BOSS_GAP,armorPerLevel:RAID.armor});
   syncCampaignView(screen,session);
