@@ -64,6 +64,7 @@ export function compileAssets(delivery, { schema, scope, deliveryPath, repoRoot 
       const animation = r.animation ? {
         frames: r.animation.frames.map(x => ({ id: x.id, rect: x.rect, anchor: x.anchor, durationMs: x.durationMs })),
         clips: r.animation.clips.map(c => ({ id: c.id, sequence: c.sequence, loop: c.loop, facing: c.facing ?? null, pose: c.pose ?? null })),
+        scale: r.animation.scale ?? null,
       } : null;
       if (animation && f.width !== null) for (const x of animation.frames) if (!rectInside(x.rect, f.width, f.height)) throw new CompileError(`${where}: frame ${x.id} outside image`);
       const uri = `assets/${b.assetKey}.${extOf(r.file.mime)}`;

@@ -3,7 +3,7 @@
   "track": "BR-A1 character art integration",
   "sourceMain": {
     "ref": "main",
-    "commit": "7f74073a05c64cd9fac6b0c1a045d76c1a117867"
+    "commit": "34c5e2bdebf6b0ec0c223d8fd298399f9f18c4d0"
   },
   "authority": {
     "sceneAndAppearance": "latest 11 cast files listed in characters",
@@ -4789,7 +4789,7 @@
     "duplicatePolicy": "Each image path occurs once in assets. Shared reference sheets are cataloged once and are not counted as character CGs.",
     "collisionResolution": "Bori #194/#198 share README.md and manifest.json paths. Their source docs are not both imported; one new canonical character page is generated and image binaries are retained once.",
     "fileMovement": "Existing #189/#212 assets stay at their merged paths; the manifest connects them to canonical scene decisions instead of moving binaries.",
-    "latestBaseline": "AP-NPC intake is based on main 7f74073a05c64cd9fac6b0c1a045d76c1a117867 after #449; #452 was open and not modified.",
+    "latestBaseline": "AP-NPC intake updated against main 34c5e2bdebf6b0ec0c223d8fd298399f9f18c4d0, including merged #446; #449 is in the baseline and open #452 was not modified.",
     "locallyDecodedWebpFiles": 69,
     "locallyDecodedPngFiles": 12,
     "driveHolds": [
