@@ -1,8 +1,8 @@
 #scrTown[data-camp] {
   --safe-t:env(safe-area-inset-top,0px);
   --safe-b:env(safe-area-inset-bottom,0px);
-  --safe-l:max(10px,env(safe-area-inset-left,0px));
-  --safe-r:max(10px,env(safe-area-inset-right,0px));
+  --safe-l:max(16px,env(safe-area-inset-left,0px));
+  --safe-r:max(16px,env(safe-area-inset-right,0px));
   --camp-panel:#15233c;
   --camp-text:#fff4db;
   --camp-rim:1px solid #b49a69a0;
@@ -195,7 +195,7 @@
 }
 #scrTown[data-camp] .town-dock #btnTownCamp i:first-child {background-image:var(--vd-campfire)}
 #scrTown[data-camp] .town-dock #btnTownMates i:first-child {background-image:var(--vd-roster)}
-#scrTown[data-camp] .town-dock #btnTownGuard i:first-child {background-image:url('./ux-r-art/painted/badge-guard-v01.webp')}
+#scrTown[data-camp] .town-dock #btnTownGuard i:first-child {background-image:url('./ui/icons/icon-action-defense.png')}
 #scrTown[data-camp] .town-dock #btnTownMenu i:first-child {background-image:var(--vd-settings)}
 #scrTown[data-camp] .town-shortcut:disabled i {filter:grayscale(1);opacity:.55}
 #scrTown[data-camp] button:focus-visible {outline:2px solid #fff4db;outline-offset:1px}
@@ -232,7 +232,7 @@
 #scrTown[data-camp] [data-vd-facility=hq] .town-facility-icon {background-image:var(--vd-hq)}
 #scrTown[data-camp] [data-vd-facility=camp] .town-facility-icon {background-image:var(--vd-training)}
 #scrTown[data-camp] [data-vd-facility=lodge] .town-facility-icon {background-image:var(--vd-roster)}
-#scrTown[data-camp] [data-vd-facility=guard] .town-facility-icon {background-image:url('./ux-r-art/painted/badge-guard-v01.webp')}
+#scrTown[data-camp] [data-vd-facility=guard] .town-facility-icon {background-image:url('./ui/icons/icon-action-defense.png')}
 #scrTown[data-camp] .town-facility-copy {min-width:0;display:grid;gap:4px}
 #scrTown[data-camp] :is(.town-facility-list b,.town-menu-action b) {font:700 16px/1.25 var(--body);color:var(--text)}
 #scrTown[data-camp] :is(.town-facility-list small,.town-menu-action small) {font:400 12px/1.4 var(--body);color:var(--muted)}
@@ -378,7 +378,7 @@
   font:700 20px/1 var(--body);color:var(--text);text-shadow:0 2px 3px #071323;
 }
 @media(max-width:350px) {
-  #scrTown[data-camp] {--safe-l:max(8px,env(safe-area-inset-left));--safe-r:max(8px,env(safe-area-inset-right))}
+  #scrTown[data-camp] {--safe-l:max(12px,env(safe-area-inset-left));--safe-r:max(12px,env(safe-area-inset-right))}
   #scrTown[data-camp] #townStage {font-size:18px}
   #scrTown[data-camp] .town-res > span {font-size:12px}
   #scrTown[data-camp] .town-shortcuts {padding:4px}
