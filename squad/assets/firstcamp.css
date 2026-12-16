@@ -138,7 +138,7 @@
 .btn.camp-roster { display:none }
 #scrTown[data-camp]:not([hidden]) ~ :is(#scrLevels,#scrUpg) .camp-roster { display:block; margin:8px 0; width:100%; min-height:44px }
 #scrTown[data-camp]:not([hidden]) ~ :is(#scrLevels,#scrUpg) .sheet {
-  background:linear-gradient(#101f38a3,#101e35 132px),center 32% / cover url('./town/vd07.webp');
+  background:linear-gradient(#101f38a3,#101e35 132px),center 32% / cover url('./town/v1.webp');
   border:1px solid #bda575; box-shadow:none; color:#fff5df; border-radius:6px;
 }
 #scrTown[data-camp] ~ :is(#scrLevels,#scrUpg) h2 { text-shadow:none; color:#ffdfa1 }
@@ -164,7 +164,7 @@
   bottom:calc(100% + var(--camp-gap)); padding:var(--camp-pad);
 }
 #scrTown[data-camp] .town-facility-list button {
-  grid-template-columns:1fr; min-height:44px; padding:var(--camp-pad);
+  grid-template-columns:1fr; min-height:48px; padding:var(--camp-pad);
   background:#182b47; border:var(--camp-rim); border-radius:var(--camp-radius);
 }
 #scrTown[data-camp] .town-menu-action { box-shadow:none; background:var(--camp-panel); border:var(--camp-rim) }
@@ -191,7 +191,7 @@
   pointer-events:auto; scrollbar-width:none;
 }
 [data-camp] .town-visit-list button {
-  flex:none; min-height:44px; font:700 13px/1.2 var(--body);
+  flex:none; min-height:48px; min-width:48px; font:700 13px/1.2 var(--body);
 }
 [data-camp] .town-visit-list button::before { color:#ffda8c }
 #scrTown[data-camp] .town-visit-list button.tapped { filter:saturate(.5) }
@@ -246,7 +246,7 @@
 
 /* Art from the VD08 UI sheet frames the shared navigation dock. */
 #scrTown[data-camp] .town-dock {
-  display:flex; flex-direction:row; align-items:stretch; gap:0;
+  display:flex; flex-direction:row; flex-wrap:wrap; align-items:stretch; gap:8px;
   width:min(500px,calc(100% - var(--safe-l) - var(--safe-r)));
   margin:0 auto calc(8px + var(--safe-b)); padding:0;
   border:6px solid transparent;
@@ -254,12 +254,17 @@
   border-radius:0; background:none; box-shadow:none;
 }
 #scrTown[data-camp] .town-dock .town-shortcuts {
-  order:0; display:flex; flex:1 1 0%; min-width:0; padding:0; gap:0;
+  /* Three permanent actions; the other two are revealed by existing unlocks. */
+  --nav-min:160px;
+  order:0; display:flex; flex:3 1 var(--nav-min); min-width:min(100%,var(--nav-min)); padding:0; gap:8px;
   border:0; border-radius:0; background:none; box-shadow:none; backdrop-filter:none;
 }
+#scrTown[data-camp] .town-dock .town-shortcuts:has(#btnTownCamp:not([hidden])),
+#scrTown[data-camp] .town-dock .town-shortcuts:has(#btnTownGuard:not([hidden])) { --nav-min:216px }
+#scrTown[data-camp] .town-dock .town-shortcuts:has(#btnTownCamp:not([hidden])):has(#btnTownGuard:not([hidden])) { --nav-min:272px }
 #scrTown[data-camp] .town-dock .town-shortcut {
   display:flex; flex:1 1 0%; flex-direction:column; align-items:center; justify-content:center;
-  min-width:44px; min-height:50px; width:auto; padding:1px 0; gap:1px;
+  min-width:48px; min-height:50px; width:auto; padding:1px 0; gap:1px;
   border:0; border-radius:4px; background:none; box-shadow:none;
   color:#f5e7cd; text-shadow:0 1px 2px #081323;
   font:600 12px/1.15 var(--body); letter-spacing:0;
@@ -282,8 +287,8 @@
   mask:url('./town/camp-tabs.png') 33.3333% center / 400% 100% no-repeat;
 }
 #scrTown[data-camp] .town-dock #btnPlay {
-  position:relative; order:1; flex:0 0 clamp(88px,32vw,150px);
-  width:clamp(88px,32vw,150px); height:auto; min-height:50px; padding:0;
+  position:relative; order:1; flex:1 0 clamp(88px,32vw,150px);
+  width:auto; min-width:88px; height:auto; min-height:56px; padding:0;
   border:0; border-radius:0; box-shadow:none; overflow:hidden;
   background:transparent url('./town/camp-sortie-v06.webp') center / contain no-repeat;
 }
@@ -322,14 +327,14 @@
 #scrTown[data-camp] #btnNotes { --tile:100% }
 #scrTown[data-camp] .town-menu-action small { margin-left:auto }
 @media (max-width:380px) {
-  #scrTown[data-camp] .town-dock #btnPlay { flex-basis:100px; width:100px }
+  #scrTown[data-camp] .town-dock #btnPlay { flex-basis:100px }
 }
 @media (max-width:350px) {
   #scrTown[data-camp] .town-dock {
-    width:calc(100% - 4px); border-width:4px;
+    width:calc(100% - var(--safe-l) - var(--safe-r)); border-width:4px;
     border-image-width:4px;
   }
-  #scrTown[data-camp] .town-dock #btnPlay { flex-basis:88px; width:88px }
+  #scrTown[data-camp] .town-dock #btnPlay { flex-basis:88px }
   #scrTown[data-camp] .town-dock .town-shortcut i:first-child { width:28px; height:28px }
   #scrTown[data-camp] .town-dock .town-shortcut { font-size:11px }
 }
@@ -341,3 +346,9 @@
   }
   #scrTown[data-camp] .camp-pin span { background:ButtonFace; color:ButtonText; border:1px solid ButtonText; text-shadow:none }
 }
+
+/* UX-02: visual artwork and independent hit rectangles remain separate. */
+#scrTown[data-camp] :is(#townNewsClose,#townFacilitiesClose,#townMenuClose,.town-menu-action,#raidBand) {
+  min-width:48px; min-height:48px;
+}
+#scrTown[data-camp] :is(.town-facility-list,.town-visit-list) { gap:8px }
