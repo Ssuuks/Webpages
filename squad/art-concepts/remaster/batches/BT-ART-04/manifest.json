@@ -3,7 +3,7 @@
   "batch": "BT-ART-04",
   "category": "world-king-bosses",
   "baseMain": "c5f5f772ec99f2c5ca00a13e3be0149fc172f4b0",
-  "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PENDING",
+  "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PASS",
   "candidateCount": 6,
   "runtimeReady": true,
   "productApplied": true,
@@ -13,7 +13,7 @@
       "catalogId": "bboss:forest",
       "boss": "bogeul",
       "region": "P04 mushroom forest",
-      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PENDING",
+      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PASS",
       "logicalCell": [
         108,
         104
@@ -212,7 +212,7 @@
         "runtimeReady": true,
         "s05Production": {
           "workId": "BT-S05-E",
-          "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+          "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
           "designReference": {
             "assetId": "br_bv_bogeul_boss_tier_board_v05",
             "path": "squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp",
@@ -577,8 +577,8 @@
             "gitBlobSha": "d0ca79216472bf314092ee9014b0acbec20d75c8"
           },
           "playbackReview": {
-            "status": "PENDING",
-            "scope": "Product connected and checked by static contact sheet; direct Test Lab normal and reduced-speed playback pending."
+            "status": "PASS",
+            "scope": "Run 49704373924: actual product atlas Test Lab normal and x0.25 playback; all six regional campaign arenas and boss HP were captured and visually reviewed. Boss attack warning/impact sequence captured. See 212-screen artifact."
           },
           "binding": {
             "demandId": "demand.battle.boss.ppogeuli.normal",
@@ -595,7 +595,7 @@
       "catalogId": "bboss:snow",
       "boss": "bingsu",
       "region": "P02 snow base",
-      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PENDING",
+      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PASS",
       "logicalCell": [
         108,
         104
@@ -794,7 +794,7 @@
         "runtimeReady": true,
         "s05Production": {
           "workId": "BT-S05-E",
-          "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+          "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
           "designReference": {
             "assetId": "br_bv_bingsu_boss_tier_board_v05",
             "path": "squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp",
@@ -1159,8 +1159,8 @@
             "gitBlobSha": "5f37be58fbe25591f4533245a92a3aad32c01b17"
           },
           "playbackReview": {
-            "status": "PENDING",
-            "scope": "Product connected and checked by static contact sheet; direct Test Lab normal and reduced-speed playback pending."
+            "status": "PASS",
+            "scope": "Run 49704373924: actual product atlas Test Lab normal and x0.25 playback; all six regional campaign arenas and boss HP were captured and visually reviewed. Boss attack warning/impact sequence captured. See 212-screen artifact."
           },
           "binding": {
             "demandId": "demand.battle.boss.bingsu.normal",
@@ -1177,7 +1177,7 @@
       "catalogId": "bboss:desert",
       "boss": "urak",
       "region": "P01 sand ridge",
-      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PENDING",
+      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PASS",
       "logicalCell": [
         108,
         104
@@ -1376,7 +1376,7 @@
         "runtimeReady": true,
         "s05Production": {
           "workId": "BT-S05-E",
-          "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+          "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
           "designReference": {
             "assetId": "br_bv_urak_boss_tier_board_final",
             "path": "squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp",
@@ -1741,8 +1741,8 @@
             "gitBlobSha": "0d450231586ef7ec3bc28f9f53256146e3b8b223"
           },
           "playbackReview": {
-            "status": "PENDING",
-            "scope": "Product connected and checked by static contact sheet; direct Test Lab normal and reduced-speed playback pending."
+            "status": "PASS",
+            "scope": "Run 49704373924: actual product atlas Test Lab normal and x0.25 playback; all six regional campaign arenas and boss HP were captured and visually reviewed. Boss attack warning/impact sequence captured. See 212-screen artifact."
           },
           "binding": {
             "demandId": "demand.battle.boss.uragi.normal",
@@ -1759,7 +1759,7 @@
       "catalogId": "bboss:city",
       "boss": "jangchang",
       "region": "P03 ruined city",
-      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PENDING",
+      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PASS",
       "logicalCell": [
         108,
         104
@@ -1958,7 +1958,7 @@
         "runtimeReady": true,
         "s05Production": {
           "workId": "BT-S05-E",
-          "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+          "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
           "designReference": {
             "assetId": "br_bv_jangchang_boss_tier_board_final",
             "path": "squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
@@ -2323,8 +2323,8 @@
             "gitBlobSha": "434a44af0cc18ebe8f8e6f3c4f3bbc275f5e3ea0"
           },
           "playbackReview": {
-            "status": "PENDING",
-            "scope": "Product connected and checked by static contact sheet; direct Test Lab normal and reduced-speed playback pending."
+            "status": "PASS",
+            "scope": "Run 49704373924: actual product atlas Test Lab normal and x0.25 playback; all six regional campaign arenas and boss HP were captured and visually reviewed. Boss attack warning/impact sequence captured. See 212-screen artifact."
           },
           "binding": {
             "demandId": "demand.battle.boss.wajangchang.normal",
@@ -2341,7 +2341,7 @@
       "catalogId": "bboss:lava",
       "boss": "hareuruk",
       "region": "P05 lava gorge",
-      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PENDING",
+      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PASS",
       "logicalCell": [
         108,
         104
@@ -2540,7 +2540,7 @@
         "runtimeReady": true,
         "s05Production": {
           "workId": "BT-S05-E",
-          "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+          "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
           "designReference": {
             "assetId": "br_bv_hareuruk_boss_king_v01",
             "path": "squad/art-concepts/br-boss/hareuruk/hareuruk-boss-king-v01.webp",
@@ -2905,8 +2905,8 @@
             "gitBlobSha": "ae79b270f6cffcb6793909fd11fc6f85ea123807"
           },
           "playbackReview": {
-            "status": "PENDING",
-            "scope": "Product connected and checked by static contact sheet; direct Test Lab normal and reduced-speed playback pending."
+            "status": "PASS",
+            "scope": "Run 49704373924: actual product atlas Test Lab normal and x0.25 playback; all six regional campaign arenas and boss HP were captured and visually reviewed. Boss attack warning/impact sequence captured. See 212-screen artifact."
           },
           "binding": {
             "demandId": "demand.battle.boss.hareuruk.normal",
@@ -2923,7 +2923,7 @@
       "catalogId": "bboss:park",
       "boss": "gomgom",
       "region": "P06 amusement park",
-      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PENDING",
+      "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PASS",
       "logicalCell": [
         108,
         104
@@ -3122,7 +3122,7 @@
         "runtimeReady": true,
         "s05Production": {
           "workId": "BT-S05-E",
-          "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+          "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
           "designReference": {
             "assetId": "br_bv_gomgom_boss_king_v02",
             "path": "squad/art-concepts/br-boss/gomgom/gomgom-boss-king-v02.webp",
@@ -3487,8 +3487,8 @@
             "gitBlobSha": "76c77c7c43d9a972126c6039463098e29aafd3b4"
           },
           "playbackReview": {
-            "status": "PENDING",
-            "scope": "Product connected and checked by static contact sheet; direct Test Lab normal and reduced-speed playback pending."
+            "status": "PASS",
+            "scope": "Run 49704373924: actual product atlas Test Lab normal and x0.25 playback; all six regional campaign arenas and boss HP were captured and visually reviewed. Boss attack warning/impact sequence captured. See 212-screen artifact."
           },
           "binding": {
             "demandId": "demand.battle.boss.gomgom.normal",
@@ -3506,7 +3506,7 @@
     "1x": "squad/art-concepts/remaster/batches/BT-ART-04/comparison-1x.png",
     "2x": "squad/art-concepts/remaster/batches/BT-ART-04/comparison-2x.png"
   },
-  "review": "Static contact sheet reviewed for all six 11-frame products. Product wiring and explicit #437 rect/anchor contracts pass intake. Direct normal and reduced-speed Test Lab playback remains pending.",
+  "review": "Static contact sheets and actual normal/reduced-speed product playback PASS. All six regional arena renders, boss HP, and Urak warning/impact sequence were visually reviewed in run 49704373924.",
   "s05Review": {
     "standard": {
       "path": "squad/art-concepts/battle/sprite-standard/manifest.json",
@@ -3516,7 +3516,8 @@
       "pngSha256": "c71c6646a58f67ba133faa396e76095bd9e75c7c3d2e3e308e976aba525dbd8e"
     },
     "staticContactSheet": "PASS",
-    "testLabPlayback": "PENDING",
-    "scope": "All six products use adopted current boss design refs plus the #437 boss motion standard. Runtime linkage is complete; normal and reduced-speed Test Lab playback still needs direct review."
+    "testLabPlayback": "PASS — six boss products actual atlas normal/x0.25; all six regional campaign arenas and attack telegraph/impact reviewed in run 49704373924.",
+    "scope": "All six runtime product bosses use the adopted design and #437 motion contract. Arena/HP and warning/impact captures confirm their regional product renders.",
+    "evidence": "212 PNG captures: https://github.com/Ssuuks/Webpages/actions/runs/49704373924"
   }
 }

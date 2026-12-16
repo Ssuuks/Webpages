@@ -196,8 +196,10 @@ CI run `49690352689`의 세 실패는 테스트 기대값이 아니라 데이터
 - #437 brute 표준: 표준 기준 배율 1을 제품 brute 배율 2와 분리한다. 제품 배율 변경이 동결된 참조 시트의 이미지·manifest·규격서를 바꾸지 않는다.
 - ART-DELIVERY: 표준 refs는 표준 Manifest의 16개 demand 행에만 기록한다. 제품 asset/binding과 의무병·저격병 demand에는 표준 참조를 섞지 않는다. 채택 원화/모션의 상세 추적은 S05 제작 Manifest에 보존한다.
 
-현재까지 `node squad/tools/bt-sprite.mjs --check`, `node squad/tools/battle-hd.mjs --check`, `node squad/tests/ar-bt-hd/unit.mjs`, `node squad/tests/ar-bt-sprite/unit.mjs` 및 브라우저 스크립트 문법 검증을 통과했다. 실제 화면 재생은 기존 #437 Actions 경로로 실행한다. 표준 21대상은 제품 atlas를 정속/×0.25로 비교하고, #437 공통 표준 대상에서 제외된 수레·대포 예외는 실제 전투 적 시나리오에서 따로 확인한다.
+`node squad/tools/bt-sprite.mjs --check`, `node squad/tools/battle-hd.mjs --check`, `node squad/tests/ar-bt-hd/unit.mjs`(8/8), `node squad/tests/ar-bt-sprite/unit.mjs`(7/7), 브라우저 스크립트 문법 검증을 통과했다. `squad-ar-light` Actions run [49704373688](https://github.com/Ssuuks/Webpages/actions/runs/49704373688)은 610/610 PASS다. #437 Test Lab 브라우저 검수 run [49704373924](https://github.com/Ssuuks/Webpages/actions/runs/49704373924)도 성공했으며 [212개 PNG 캡처 artifact](https://github.com/Ssuuks/Webpages/actions/runs/49704373924)를 보존했다.
 
-S06-B 브라우저 sweep은 320×568/360×640/390×844, 11/50/100/205/500명, stage/foe/boss/gate, HD/저사양을 다룬다. 기본 적 4종·특수 적 13종은 실제 전투 Test Lab 적 목록으로, 월드 보스 6종은 지역 레벨로 재생한다. 현재 Test Lab은 campaign/foe/gate만 노출하고 raid/fixed-defense 세션 adapter가 없어 고정 방어전의 실재생은 완료로 기록하지 않는다. 실제 스크린샷·프레임 측정 확인 뒤에만 해당 결과를 PASS로 올린다.
+D–F 23종 제품 애니메이션은 실제 atlas Test Lab에서 정속과 저속으로 재생했다. #437 표준 매핑 21종은 정속/×0.25, 예외인 수레·대포 2종은 실제 전투 적 renderer에서 정속/×0.5를 확인했다. 적 17종도 실제 전투 화면에서 정속/×0.5로 재생했고, 여섯 지역 보스는 각 기존 campaign 레벨에서 arena와 HP UI까지 확인했다. 프레임 정합이나 방향 문제가 확인된 어셋은 없어 수정하지 않았다.
 
-총구·탄환·특수병·영웅·보스 효과 및 지역 아트는 기존 소비 경로의 화면 증거를 먼저 확인한다. 해당 화면에서 결함이 확인되지 않은 효과/배경은 재생성하지 않는다. VFX/월드별 미해결은 검수 결과와 함께 아래 후속 상태로 갱신한다.
+통합 제품 화면은 320×568, 360×640, 390×844에서 stage/foe/boss/gate × 병력 11/50/100/205/500 × HD/저사양의 120조합을 확인했다. 모두 실제 병력 표시와 RAF 60–61을 유지했고, 승인된 병사 크기를 바꾸지 않았다. 실제 캡처에서 앞줄 몸통, 뒤쪽 밀집과 승격 실루엣, 사격/총알, 지역 배경, 보스 공격 경고를 확인했다. 소총·저격·로켓·화염병 및 보스 예고/타격에는 기존 renderer/어셋을 재사용했고, 시각적 결함이 확인되지 않아 VFX나 배경을 재생성하지 않았다.
+
+검수 한계: Test Lab은 campaign/boss/foe/gate만 제공하며 raid/fixed-defense fixture가 없다. 따라서 고정 방어전의 화면 재생은 HOLD다. 이번 캡처는 이동·사격·보스 예고/타격과 병력 규모/품질 조합을 다루지만 피격·사망·승격을 각각 의도적으로 발생시킨 전용 화면 재생 증거는 없다. 해당 세 동작은 완료로 기록하지 않는다. 전투 판정 unit 검증은 통과했지만 시각 재생 검수를 대체하지 않는다.

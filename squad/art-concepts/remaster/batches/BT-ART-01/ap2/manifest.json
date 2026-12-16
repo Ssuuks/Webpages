@@ -6,7 +6,7 @@
     "squad/assets/pix/art.js": "2b8a1a48c2910c38ee617721ed20a7e5ae990aba",
     "squad/assets/catalog/battle-allies.js": "ad64cfc3463e8795273560ea5bcb0ec2fbfba5b8"
   },
-  "status": "S05_PRODUCT_APPLIED_PARTIAL_PLAYBACK_PENDING",
+  "status": "S05_PRODUCT_APPLIED_PLAYBACK_PASS",
   "runtimeAdoption": true,
   "units": [
     {
@@ -3866,8 +3866,8 @@
           ]
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet reviewed; Test Lab actual-product normal and reduced-speed playback remains pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         },
         "productTargetMapping": {
           "standardSheet": "grunt",
@@ -4324,8 +4324,8 @@
           ]
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet reviewed; Test Lab actual-product normal and reduced-speed playback remains pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         },
         "productTargetMapping": {
           "standardSheet": "runner",
@@ -4702,8 +4702,8 @@
           ]
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet reviewed; Test Lab actual-product normal and reduced-speed playback remains pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         },
         "productTargetMapping": {
           "standardSheet": "spit",
@@ -5032,8 +5032,8 @@
           ]
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet reviewed; Test Lab actual-product normal and reduced-speed playback remains pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         },
         "productTargetMapping": {
           "standardSheet": "brute",
@@ -5072,7 +5072,7 @@
       "S05-B",
       "S05-D"
     ],
-    "playback": "A/B PASS; D static contact sheet reviewed, direct Test Lab playback pending",
+    "playback": "A/B/D PASS; D actual product atlas playback at normal and x0.25 in run 49704373924; see 212-screen artifact.",
     "regionalMapping": "No new region-specific engine slots were added. Regional grunt/runner/spit/brute sheet names keep their existing fallback unless an existing ART-DELIVERY binding is present."
   }
 }

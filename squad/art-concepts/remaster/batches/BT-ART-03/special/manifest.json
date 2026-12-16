@@ -4,7 +4,7 @@
   "sourceMain": "c5f5f772ec99f2c5ca00a13e3be0149fc172f4b0",
   "sourceCatalog": "squad/assets/catalog/battle-foes.js",
   "catalogSourceSha": "a3aefe44ac223607c0902f59ce024e45ecb71382",
-  "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PENDING",
+  "status": "S05_PRODUCT_CONNECTED_PLAYBACK_PASS",
   "runtimeAdoption": true,
   "frameContract": "#437 grunt standard: 6 frames (4 front walk, crouched lunge, leaping lunge) for special infantry; cannon exception uses the 5-frame spit standard and retains an unused sixth engine atlas cell as a duplicate for intake; cart keeps front grunt poses and visibly rotates its wheel. 28x30 rects, explicit #437 anchors; no engine or attack-rule changes.",
   "produced": [
@@ -127,7 +127,7 @@
       "runtimeReady": true,
       "s05Production": {
         "workId": "BT-S05-F",
-        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
         "designReference": {
           "path": "squad/art-concepts/br-world/c1-p02/shield-concept-v01.png",
           "recordId": "shield-concept-v01",
@@ -392,8 +392,8 @@
           "assetId": "ap-bt.battle.foe.shield.default.7d5205f08d8d"
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         }
       }
     },
@@ -516,7 +516,7 @@
       "runtimeReady": true,
       "s05Production": {
         "workId": "BT-S05-F",
-        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
         "designReference": {
           "path": "squad/art-concepts/br-world/c1-p02/ice-concept-v02.png",
           "recordId": "ice-concept-v02",
@@ -781,8 +781,8 @@
           "assetId": "ap-bt.battle.foe.ice.default.bfda0d69901a"
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         }
       }
     },
@@ -905,7 +905,7 @@
       "runtimeReady": true,
       "s05Production": {
         "workId": "BT-S05-F",
-        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
         "designReference": {
           "path": "squad/art-concepts/br-world/c1-p02/medic-concept-v01.png",
           "recordId": "medic-concept-v01",
@@ -1170,8 +1170,8 @@
           "assetId": "ap-bt.battle.foe.healer.default.358b68b051f6"
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         }
       }
     },
@@ -1294,7 +1294,7 @@
       "runtimeReady": true,
       "s05Production": {
         "workId": "BT-S05-F",
-        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
         "designReference": {
           "path": "squad/art-concepts/br-world/c1-p02/officer-concept-v01.png",
           "recordId": "officer-concept-v01",
@@ -1559,8 +1559,8 @@
           "assetId": "ap-bt.battle.foe.officer.default.6358ef0585e1"
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         }
       }
     },
@@ -1683,7 +1683,7 @@
       "runtimeReady": true,
       "s05Production": {
         "workId": "BT-S05-F",
-        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
         "designReference": {
           "path": "squad/art-concepts/br-world/c1-p02/mortar-concept-v01.png",
           "recordId": "mortar-concept-v01",
@@ -1948,8 +1948,8 @@
           "assetId": "ap-bt.battle.foe.cannon.default.80e9f0740bab"
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         }
       }
     },
@@ -2072,7 +2072,7 @@
       "runtimeReady": true,
       "s05Production": {
         "workId": "BT-S05-F",
-        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
         "designReference": {
           "path": "squad/art-concepts/br-world/c1-p03/city-suicide-v02.webp",
           "recordId": "br_ap34_p03_city_suicide_v02",
@@ -2337,8 +2337,8 @@
           "assetId": "ap-bt.battle.foe.suicide.default.5a3b462e2bed"
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         }
       }
     },
@@ -2461,7 +2461,7 @@
       "runtimeReady": true,
       "s05Production": {
         "workId": "BT-S05-F",
-        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
         "designReference": {
           "path": "squad/art-concepts/br-world/c1-p03/city-cart-v02.webp",
           "recordId": "br_ap34_p03_city_cart_v02",
@@ -2726,8 +2726,8 @@
           "assetId": "ap-bt.battle.foe.cart.default.2fd78dafa425"
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         }
       }
     },
@@ -2850,7 +2850,7 @@
       "runtimeReady": true,
       "s05Production": {
         "workId": "BT-S05-F",
-        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
         "designReference": {
           "path": "squad/art-concepts/br-world/c1-p04/toxic-concept-v01.png",
           "recordId": "toxic-concept-v01",
@@ -3115,8 +3115,8 @@
           "assetId": "ap-bt.battle.foe.contaminated.default.dec6f44dac76"
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         }
       }
     },
@@ -3239,7 +3239,7 @@
       "runtimeReady": true,
       "s05Production": {
         "workId": "BT-S05-F",
-        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
         "designReference": {
           "path": "squad/art-concepts/br-world/c1-p04/split-concept-v01.png",
           "recordId": "split-concept-v01",
@@ -3504,8 +3504,8 @@
           "assetId": "ap-bt.battle.foe.split.default.6365e7b913cd"
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         }
       }
     },
@@ -3628,7 +3628,7 @@
       "runtimeReady": true,
       "s05Production": {
         "workId": "BT-S05-F",
-        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
         "designReference": {
           "path": "squad/art-concepts/br-world/c1-p04/mycelium-concept-v01.png",
           "recordId": "mycelium-concept-v01",
@@ -3893,8 +3893,8 @@
           "assetId": "ap-bt.battle.foe.mycelium.default.878b8cf57bd5"
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         }
       }
     },
@@ -4017,7 +4017,7 @@
       "runtimeReady": true,
       "s05Production": {
         "workId": "BT-S05-F",
-        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
         "designReference": {
           "path": "squad/art-concepts/br-world/c1-p05/firez-concept-v04.webp",
           "recordId": "firez-concept-v04",
@@ -4282,8 +4282,8 @@
           "assetId": "ap-bt.battle.foe.fire.default.f5e31d89cf30"
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         }
       }
     },
@@ -4406,7 +4406,7 @@
       "runtimeReady": true,
       "s05Production": {
         "workId": "BT-S05-F",
-        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
         "designReference": {
           "path": "squad/art-concepts/br-world/c1-p05/mole-concept-v03.webp",
           "recordId": "mole-concept-v03",
@@ -4671,8 +4671,8 @@
           "assetId": "ap-bt.battle.foe.mole.default.dd657ee4773a"
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         }
       }
     },
@@ -4795,7 +4795,7 @@
       "runtimeReady": true,
       "s05Production": {
         "workId": "BT-S05-F",
-        "status": "PRODUCT_CONNECTED_PLAYBACK_PENDING",
+        "status": "PRODUCT_CONNECTED_PLAYBACK_PASS",
         "designReference": {
           "path": "squad/art-concepts/br-world/c1-p06/thief-concept-v01.webp",
           "recordId": "thief-concept-v01",
@@ -5060,8 +5060,8 @@
           "assetId": "ap-bt.battle.foe.thief.default.cbefac07bba4"
         },
         "playbackReview": {
-          "status": "PENDING",
-          "scope": "Static contact sheet checked; actual Test Lab normal/reduced-speed playback pending."
+          "status": "PASS",
+          "scope": "Run 49704373924: actual product atlas Test Lab, normal and x0.25 playback; 4 common targets and 11 standard-mapped special targets. Cannon/cart exceptions were played in the product battle renderer at normal and x0.5. 212-screen review artifact."
         }
       }
     }
@@ -5075,7 +5075,8 @@
   "limits": "13 adopted regional designs converted into candidate sheets. Role poses are visual poses only; no hit/death frames were created. Catalog IDs and mechanics were not changed. All outputs remain unbound candidates.",
   "s05Review": {
     "staticContactSheet": "PASS",
-    "testLabPlayback": "PENDING",
-    "note": "13 current special-foe bindings replaced with explicit #437 motion-derived products. Cannon renderer consumes spit standard frames 0-4; compatibility cell 5 is not referenced by its clips."
+    "testLabPlayback": "PASS — 11 standard-mapped targets normal/x0.25; cannon and cart exceptions actual product battle normal/x0.5; run 49704373924.",
+    "note": "13 current special-foe bindings replaced with explicit #437 motion-derived products. Cannon renderer consumes spit standard frames 0-4; compatibility cell 5 is not referenced by its clips.",
+    "evidence": "212 PNG captures: https://github.com/Ssuuks/Webpages/actions/runs/49704373924"
   }
 }
