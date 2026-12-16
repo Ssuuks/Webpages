@@ -1,0 +1,717 @@
+{
+  "schemaVersion": 1,
+  "batch": "AP-BOSS-VN",
+  "title": "C1 boss general/king fullbody VN portrait intake",
+  "sourceMain": {
+    "ref": "main",
+    "commit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4"
+  },
+  "sourcePRs": [
+    {
+      "number": 454,
+      "relationship": "18 separate combat boss objects and C1 final-boss IDs"
+    },
+    {
+      "number": 456,
+      "relationship": "five accepted general-form fullbody portraits reused without overwriting"
+    },
+    {
+      "number": 439,
+      "relationship": "VN fullbody registration convention"
+    }
+  ],
+  "specifications": {
+    "width": 1024,
+    "height": 1536,
+    "format": "image/png",
+    "colorMode": "RGBA",
+    "alpha": "transparent",
+    "scope": "art and catalog only; no story, VN engine, or combat engine edits",
+    "formKeys": [
+      "general",
+      "king"
+    ]
+  },
+  "mapping": [
+    {
+      "world": "P01",
+      "characterId": "urak",
+      "name": "우락이",
+      "actorId": "urak",
+      "form": "general",
+      "battleObjectId": "bboss:desert",
+      "artKey": "fullbody.urak.vn.general",
+      "path": "squad/art-concepts/br-character/urak/urak-fullbody-v01-transparent.png",
+      "source": {
+        "type": "reuse",
+        "pr": 456,
+        "approvedDesignRef": "squad/art-concepts/br-boss/urak/DESIGN.md",
+        "fullbodySource": "squad/art-concepts/br-character/urak/urak-fullbody-v01-transparent.png"
+      }
+    },
+    {
+      "world": "P01",
+      "characterId": "urak",
+      "name": "우락이",
+      "actorId": "urak",
+      "form": "king",
+      "battleObjectId": "bboss:desert-king",
+      "artKey": "fullbody.urak.vn.king",
+      "path": "squad/art-concepts/br-character/urak/urak-fullbody-king-v01-transparent.png",
+      "source": {
+        "type": "imagegen",
+        "generator": "built-in image_gen",
+        "approvedDesignRef": "squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp",
+        "designDoc": "squad/art-concepts/br-boss/urak/DESIGN.md",
+        "styleReference": "squad/art-concepts/br-character/urak/urak-fullbody-v01-transparent.png",
+        "promptSummary": "King side of the adopted tier board: ochre stone ogre, purple eyes and localized erosion cracks, small back-mounted bus-stop mark; no human identity or conventional crown."
+      }
+    },
+    {
+      "world": "P02",
+      "characterId": "bingsu",
+      "name": "빙수",
+      "actorId": "bingsu",
+      "form": "general",
+      "battleObjectId": "bboss:snow",
+      "artKey": "fullbody.bingsu.vn.general",
+      "path": "squad/art-concepts/br-character/bingsu/bingsu-fullbody-v01-transparent.png",
+      "source": {
+        "type": "reuse",
+        "pr": 456,
+        "approvedDesignRef": "squad/art-concepts/br-boss/bingsu/DESIGN.md",
+        "fullbodySource": "squad/art-concepts/br-character/bingsu/bingsu-fullbody-v01-transparent.png"
+      }
+    },
+    {
+      "world": "P02",
+      "characterId": "bingsu",
+      "name": "빙수",
+      "actorId": "bingsu",
+      "form": "king",
+      "battleObjectId": "bboss:snow-king",
+      "artKey": "fullbody.bingsu.vn.king",
+      "path": "squad/art-concepts/br-character/bingsu/bingsu-fullbody-king-v01-transparent.png",
+      "source": {
+        "type": "imagegen",
+        "generator": "built-in image_gen",
+        "approvedDesignRef": "squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp",
+        "designDoc": "squad/art-concepts/br-boss/bingsu/DESIGN.md",
+        "styleReference": "squad/art-concepts/br-character/bingsu/bingsu-fullbody-v01-transparent.png",
+        "promptSummary": "Adopted nonhuman ice wraith: small crown-sized ice crest, localized violet corruption; no oversized halo, soldiers, or human form."
+      }
+    },
+    {
+      "world": "P03",
+      "characterId": "jangchang",
+      "name": "와장창",
+      "actorId": "jangchang",
+      "form": "general",
+      "battleObjectId": "bboss:city",
+      "artKey": "fullbody.jangchang.vn.general",
+      "path": "squad/art-concepts/br-character/jangchang/jangchang-fullbody-v01-transparent.png",
+      "source": {
+        "type": "reuse",
+        "pr": 456,
+        "approvedDesignRef": "squad/art-concepts/br-boss/jangchang/DESIGN.md",
+        "fullbodySource": "squad/art-concepts/br-character/jangchang/jangchang-fullbody-v01-transparent.png"
+      }
+    },
+    {
+      "world": "P03",
+      "characterId": "jangchang",
+      "name": "와장창",
+      "actorId": "jangchang",
+      "form": "king",
+      "battleObjectId": "bboss:city-king",
+      "artKey": "fullbody.jangchang.vn.king",
+      "path": "squad/art-concepts/br-character/jangchang/jangchang-fullbody-king-v01-transparent.png",
+      "source": {
+        "type": "imagegen",
+        "generator": "built-in image_gen",
+        "approvedDesignRef": "squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
+        "designDoc": "squad/art-concepts/br-boss/jangchang/DESIGN.md",
+        "styleReference": "squad/art-concepts/br-character/jangchang/jangchang-fullbody-v01-transparent.png",
+        "promptSummary": "Adopted many-legged city ruin: violet eyes, small upper repair beacon, localized cracks; no human panel or human identity."
+      }
+    },
+    {
+      "world": "P04",
+      "characterId": "bogeul",
+      "name": "뽀글이",
+      "actorId": "bogeul",
+      "form": "general",
+      "battleObjectId": "bboss:forest",
+      "artKey": "fullbody.bogeul.vn.general",
+      "path": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png",
+      "source": {
+        "type": "reuse",
+        "pr": 456,
+        "approvedDesignRef": "squad/art-concepts/br-boss/bogeul/DESIGN.md",
+        "fullbodySource": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png"
+      }
+    },
+    {
+      "world": "P04",
+      "characterId": "bogeul",
+      "name": "뽀글이",
+      "actorId": "bogeul",
+      "form": "king",
+      "battleObjectId": "bboss:forest-king",
+      "artKey": "fullbody.bogeul.vn.king",
+      "path": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-king-v01-transparent.png",
+      "source": {
+        "type": "imagegen",
+        "generator": "built-in image_gen",
+        "approvedDesignRef": "squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp",
+        "designDoc": "squad/art-concepts/br-boss/bogeul/DESIGN.md",
+        "styleReference": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png",
+        "promptSummary": "Adopted mushroom/mycelium creature: gold fungal crown, violet eyes and localized root corruption."
+      }
+    },
+    {
+      "world": "P05",
+      "characterId": "hareuruk",
+      "name": "화르륵",
+      "actorId": "hareuruk",
+      "form": "general",
+      "battleObjectId": "bboss:lava",
+      "artKey": "fullbody.hareuruk.vn.general",
+      "path": "squad/art-concepts/br-character/hareuruk/hareuruk-fullbody-v01-transparent.png",
+      "source": {
+        "type": "reuse",
+        "pr": 456,
+        "approvedDesignRef": "squad/art-concepts/br-boss/hareuruk/DESIGN.md",
+        "fullbodySource": "squad/art-concepts/br-character/hareuruk/hareuruk-fullbody-v01-transparent.png"
+      }
+    },
+    {
+      "world": "P05",
+      "characterId": "hareuruk",
+      "name": "화르륵",
+      "actorId": "hareuruk",
+      "form": "king",
+      "battleObjectId": "bboss:lava-king",
+      "artKey": "fullbody.hareuruk.vn.king",
+      "path": "squad/art-concepts/br-character/hareuruk/hareuruk-fullbody-king-v01-transparent.png",
+      "source": {
+        "type": "imagegen",
+        "generator": "built-in image_gen",
+        "approvedDesignRef": "squad/art-concepts/br-boss/hareuruk/hareuruk-boss-king-v01.webp",
+        "designDoc": "squad/art-concepts/br-boss/hareuruk/DESIGN.md",
+        "styleReference": "squad/art-concepts/br-character/hareuruk/hareuruk-fullbody-v01-transparent.png",
+        "promptSummary": "Adopted King v01: fused hard-hat shell, orange safety band, coal furnace body and localized violet cracks; no gem."
+      }
+    },
+    {
+      "world": "P06",
+      "characterId": "gomgom",
+      "name": "곰곰이",
+      "actorId": "gomgom",
+      "form": "general",
+      "battleObjectId": "bboss:park",
+      "artKey": "fullbody.gomgom.vn.general",
+      "path": "squad/art-concepts/br-character/gomgom/gomgom-fullbody-general-v01-transparent.png",
+      "source": {
+        "type": "imagegen",
+        "generator": "built-in image_gen",
+        "approvedDesignRef": "squad/art-concepts/br-boss/gomgom/gomgom-boss-general-v02.webp",
+        "designDoc": "squad/art-concepts/br-boss/gomgom/DESIGN.md",
+        "styleReference": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png",
+        "promptSummary": "Adopted General v02: closed caramel plush bear, fixed stitched smile, matte buttons, heart patch and compact waving pose."
+      }
+    },
+    {
+      "world": "P06",
+      "characterId": "gomgom",
+      "name": "곰곰이",
+      "actorId": "gomgom",
+      "form": "king",
+      "battleObjectId": "bboss:park-king",
+      "artKey": "fullbody.gomgom.vn.king",
+      "path": "squad/art-concepts/br-character/gomgom/gomgom-fullbody-king-v01-transparent.png",
+      "source": {
+        "type": "imagegen",
+        "generator": "built-in image_gen",
+        "approvedDesignRef": "squad/art-concepts/br-boss/gomgom/gomgom-boss-king-v02.webp",
+        "designDoc": "squad/art-concepts/br-boss/gomgom/DESIGN.md",
+        "styleReference": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png",
+        "promptSummary": "Adopted King v02: oversized collapsed plush silhouette, long padded arm, felt star rosette, opaque closed costume; no human interior."
+      }
+    }
+  ],
+  "assets": [
+    {
+      "world": "P01",
+      "characterId": "urak",
+      "name": "우락이",
+      "actorId": "urak",
+      "form": "general",
+      "battleObjectId": "bboss:desert",
+      "artKey": "fullbody.urak.vn.general",
+      "path": "squad/art-concepts/br-character/urak/urak-fullbody-v01-transparent.png",
+      "fileName": "urak-fullbody-v01-transparent.png",
+      "category": "fullbody",
+      "variant": "boss-general",
+      "format": "image/png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 2895271,
+      "sha256": "eeb35c6aabbf1efc6a834522893f504f775e3c70a05e78a6cf5688863a64e16a",
+      "gitBlobSha": "5bdd40cb3dff32108a96b79955d8a16b4e1bd127",
+      "alpha": {
+        "rgba": true,
+        "hasFullyTransparentPixels": true,
+        "alphaExtrema": [
+          0,
+          254
+        ]
+      },
+      "source": {
+        "type": "reuse",
+        "pr": 456,
+        "approvedDesignRef": "squad/art-concepts/br-boss/urak/DESIGN.md",
+        "fullbodySource": "squad/art-concepts/br-character/urak/urak-fullbody-v01-transparent.png"
+      },
+      "acceptance": "BATCH_ACCEPTED",
+      "decision": "#456에서 검수·등록된 일반형 전신을 수정 없이 재사용한다. 새 artKey는 진보스형과 분리한다."
+    },
+    {
+      "world": "P01",
+      "characterId": "urak",
+      "name": "우락이",
+      "actorId": "urak",
+      "form": "king",
+      "battleObjectId": "bboss:desert-king",
+      "artKey": "fullbody.urak.vn.king",
+      "path": "squad/art-concepts/br-character/urak/urak-fullbody-king-v01-transparent.png",
+      "fileName": "urak-fullbody-king-v01-transparent.png",
+      "category": "fullbody",
+      "variant": "boss-king",
+      "format": "image/png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 2936663,
+      "sha256": "87768ff22ba62f0b4b60f6ee22162bb73cbbedd41549a661c3fd35abe877cfbd",
+      "gitBlobSha": "1ce4adce1c55d21656854d0715146aa6faa9f492",
+      "alpha": {
+        "rgba": true,
+        "hasFullyTransparentPixels": true,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 524236
+      },
+      "source": {
+        "type": "imagegen",
+        "generator": "built-in image_gen",
+        "approvedDesignRef": "squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp",
+        "designDoc": "squad/art-concepts/br-boss/urak/DESIGN.md",
+        "styleReference": "squad/art-concepts/br-character/urak/urak-fullbody-v01-transparent.png",
+        "promptSummary": "King side of the adopted tier board: ochre stone ogre, purple eyes and localized erosion cracks, small back-mounted bus-stop mark; no human identity or conventional crown."
+      },
+      "acceptance": "BATCH_ACCEPTED",
+      "decision": "승인된 진보스 디자인을 VN 전신으로 파생했다. King side of the adopted tier board: ochre stone ogre, purple eyes and localized erosion cracks, small back-mounted bus-stop mark; no human identity or conventional crown."
+    },
+    {
+      "world": "P02",
+      "characterId": "bingsu",
+      "name": "빙수",
+      "actorId": "bingsu",
+      "form": "general",
+      "battleObjectId": "bboss:snow",
+      "artKey": "fullbody.bingsu.vn.general",
+      "path": "squad/art-concepts/br-character/bingsu/bingsu-fullbody-v01-transparent.png",
+      "fileName": "bingsu-fullbody-v01-transparent.png",
+      "category": "fullbody",
+      "variant": "boss-general",
+      "format": "image/png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 2356335,
+      "sha256": "4701548176ae3298fc9db9495f086cf8b159bc18e2d80f7e18dea7d9c43dce89",
+      "gitBlobSha": "07001e0846802e460536e12f4aaf2dba6ed34435",
+      "alpha": {
+        "rgba": true,
+        "hasFullyTransparentPixels": true,
+        "alphaExtrema": [
+          0,
+          254
+        ]
+      },
+      "source": {
+        "type": "reuse",
+        "pr": 456,
+        "approvedDesignRef": "squad/art-concepts/br-boss/bingsu/DESIGN.md",
+        "fullbodySource": "squad/art-concepts/br-character/bingsu/bingsu-fullbody-v01-transparent.png"
+      },
+      "acceptance": "BATCH_ACCEPTED",
+      "decision": "#456에서 검수·등록된 일반형 전신을 수정 없이 재사용한다. 새 artKey는 진보스형과 분리한다."
+    },
+    {
+      "world": "P02",
+      "characterId": "bingsu",
+      "name": "빙수",
+      "actorId": "bingsu",
+      "form": "king",
+      "battleObjectId": "bboss:snow-king",
+      "artKey": "fullbody.bingsu.vn.king",
+      "path": "squad/art-concepts/br-character/bingsu/bingsu-fullbody-king-v01-transparent.png",
+      "fileName": "bingsu-fullbody-king-v01-transparent.png",
+      "category": "fullbody",
+      "variant": "boss-king",
+      "format": "image/png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 2432392,
+      "sha256": "2a2febdaac500bc52fdf2d47631f2558f8dee09b23b6c90680825546a68055f2",
+      "gitBlobSha": "a8fa4fdbf80618ef4db11dabe71d9a15e02cf2fe",
+      "alpha": {
+        "rgba": true,
+        "hasFullyTransparentPixels": true,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 742445
+      },
+      "source": {
+        "type": "imagegen",
+        "generator": "built-in image_gen",
+        "approvedDesignRef": "squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp",
+        "designDoc": "squad/art-concepts/br-boss/bingsu/DESIGN.md",
+        "styleReference": "squad/art-concepts/br-character/bingsu/bingsu-fullbody-v01-transparent.png",
+        "promptSummary": "Adopted nonhuman ice wraith: small crown-sized ice crest, localized violet corruption; no oversized halo, soldiers, or human form."
+      },
+      "acceptance": "BATCH_ACCEPTED",
+      "decision": "승인된 진보스 디자인을 VN 전신으로 파생했다. Adopted nonhuman ice wraith: small crown-sized ice crest, localized violet corruption; no oversized halo, soldiers, or human form."
+    },
+    {
+      "world": "P03",
+      "characterId": "jangchang",
+      "name": "와장창",
+      "actorId": "jangchang",
+      "form": "general",
+      "battleObjectId": "bboss:city",
+      "artKey": "fullbody.jangchang.vn.general",
+      "path": "squad/art-concepts/br-character/jangchang/jangchang-fullbody-v01-transparent.png",
+      "fileName": "jangchang-fullbody-v01-transparent.png",
+      "category": "fullbody",
+      "variant": "boss-general",
+      "format": "image/png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 2518934,
+      "sha256": "a4114137f60f7403f612e954c0040239f92ff96e37ca27649e6a077bb9a454fb",
+      "gitBlobSha": "cda71f185873659cf56d7a3d812fd1c867741840",
+      "alpha": {
+        "rgba": true,
+        "hasFullyTransparentPixels": true,
+        "alphaExtrema": [
+          0,
+          254
+        ]
+      },
+      "source": {
+        "type": "reuse",
+        "pr": 456,
+        "approvedDesignRef": "squad/art-concepts/br-boss/jangchang/DESIGN.md",
+        "fullbodySource": "squad/art-concepts/br-character/jangchang/jangchang-fullbody-v01-transparent.png"
+      },
+      "acceptance": "BATCH_ACCEPTED",
+      "decision": "#456에서 검수·등록된 일반형 전신을 수정 없이 재사용한다. 새 artKey는 진보스형과 분리한다."
+    },
+    {
+      "world": "P03",
+      "characterId": "jangchang",
+      "name": "와장창",
+      "actorId": "jangchang",
+      "form": "king",
+      "battleObjectId": "bboss:city-king",
+      "artKey": "fullbody.jangchang.vn.king",
+      "path": "squad/art-concepts/br-character/jangchang/jangchang-fullbody-king-v01-transparent.png",
+      "fileName": "jangchang-fullbody-king-v01-transparent.png",
+      "category": "fullbody",
+      "variant": "boss-king",
+      "format": "image/png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 2523950,
+      "sha256": "27df4b47fde140cdfd7e69e63df1b2277fec4fdebad270fd2b2a8a1083586931",
+      "gitBlobSha": "58cf7609d6030a79056ff16fb28c6b143e90cce5",
+      "alpha": {
+        "rgba": true,
+        "hasFullyTransparentPixels": true,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 808882
+      },
+      "source": {
+        "type": "imagegen",
+        "generator": "built-in image_gen",
+        "approvedDesignRef": "squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
+        "designDoc": "squad/art-concepts/br-boss/jangchang/DESIGN.md",
+        "styleReference": "squad/art-concepts/br-character/jangchang/jangchang-fullbody-v01-transparent.png",
+        "promptSummary": "Adopted many-legged city ruin: violet eyes, small upper repair beacon, localized cracks; no human panel or human identity."
+      },
+      "acceptance": "BATCH_ACCEPTED",
+      "decision": "승인된 진보스 디자인을 VN 전신으로 파생했다. Adopted many-legged city ruin: violet eyes, small upper repair beacon, localized cracks; no human panel or human identity."
+    },
+    {
+      "world": "P04",
+      "characterId": "bogeul",
+      "name": "뽀글이",
+      "actorId": "bogeul",
+      "form": "general",
+      "battleObjectId": "bboss:forest",
+      "artKey": "fullbody.bogeul.vn.general",
+      "path": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png",
+      "fileName": "bogeul-fullbody-v01-transparent.png",
+      "category": "fullbody",
+      "variant": "boss-general",
+      "format": "image/png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 2461865,
+      "sha256": "3afb823c07df1f494165139111a794732ed4380638d9f6d227da598c6d5403d0",
+      "gitBlobSha": "767b37e8a7297bd021d95e584f9934325bb43737",
+      "alpha": {
+        "rgba": true,
+        "hasFullyTransparentPixels": true,
+        "alphaExtrema": [
+          0,
+          254
+        ]
+      },
+      "source": {
+        "type": "reuse",
+        "pr": 456,
+        "approvedDesignRef": "squad/art-concepts/br-boss/bogeul/DESIGN.md",
+        "fullbodySource": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png"
+      },
+      "acceptance": "BATCH_ACCEPTED",
+      "decision": "#456에서 검수·등록된 일반형 전신을 수정 없이 재사용한다. 새 artKey는 진보스형과 분리한다."
+    },
+    {
+      "world": "P04",
+      "characterId": "bogeul",
+      "name": "뽀글이",
+      "actorId": "bogeul",
+      "form": "king",
+      "battleObjectId": "bboss:forest-king",
+      "artKey": "fullbody.bogeul.vn.king",
+      "path": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-king-v01-transparent.png",
+      "fileName": "bogeul-fullbody-king-v01-transparent.png",
+      "category": "fullbody",
+      "variant": "boss-king",
+      "format": "image/png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 2556062,
+      "sha256": "1fe0934b2824a84e61c11fbe71531ea28aef7d1519d507415da080eeddc7ae3f",
+      "gitBlobSha": "6a750a78d87352ec81b21c9d31e90aec7a6f2707",
+      "alpha": {
+        "rgba": true,
+        "hasFullyTransparentPixels": true,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 791416
+      },
+      "source": {
+        "type": "imagegen",
+        "generator": "built-in image_gen",
+        "approvedDesignRef": "squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp",
+        "designDoc": "squad/art-concepts/br-boss/bogeul/DESIGN.md",
+        "styleReference": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png",
+        "promptSummary": "Adopted mushroom/mycelium creature: gold fungal crown, violet eyes and localized root corruption."
+      },
+      "acceptance": "BATCH_ACCEPTED",
+      "decision": "승인된 진보스 디자인을 VN 전신으로 파생했다. Adopted mushroom/mycelium creature: gold fungal crown, violet eyes and localized root corruption."
+    },
+    {
+      "world": "P05",
+      "characterId": "hareuruk",
+      "name": "화르륵",
+      "actorId": "hareuruk",
+      "form": "general",
+      "battleObjectId": "bboss:lava",
+      "artKey": "fullbody.hareuruk.vn.general",
+      "path": "squad/art-concepts/br-character/hareuruk/hareuruk-fullbody-v01-transparent.png",
+      "fileName": "hareuruk-fullbody-v01-transparent.png",
+      "category": "fullbody",
+      "variant": "boss-general",
+      "format": "image/png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 2682835,
+      "sha256": "08028d196a056ada29ae3bd15f79c01fe778d04466de9b5b9586710006c6ebe4",
+      "gitBlobSha": "58c57b1b24797c75e1ceb7d0a4ce3f11392742ba",
+      "alpha": {
+        "rgba": true,
+        "hasFullyTransparentPixels": true,
+        "alphaExtrema": [
+          0,
+          254
+        ]
+      },
+      "source": {
+        "type": "reuse",
+        "pr": 456,
+        "approvedDesignRef": "squad/art-concepts/br-boss/hareuruk/DESIGN.md",
+        "fullbodySource": "squad/art-concepts/br-character/hareuruk/hareuruk-fullbody-v01-transparent.png"
+      },
+      "acceptance": "BATCH_ACCEPTED",
+      "decision": "#456에서 검수·등록된 일반형 전신을 수정 없이 재사용한다. 새 artKey는 진보스형과 분리한다."
+    },
+    {
+      "world": "P05",
+      "characterId": "hareuruk",
+      "name": "화르륵",
+      "actorId": "hareuruk",
+      "form": "king",
+      "battleObjectId": "bboss:lava-king",
+      "artKey": "fullbody.hareuruk.vn.king",
+      "path": "squad/art-concepts/br-character/hareuruk/hareuruk-fullbody-king-v01-transparent.png",
+      "fileName": "hareuruk-fullbody-king-v01-transparent.png",
+      "category": "fullbody",
+      "variant": "boss-king",
+      "format": "image/png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 2948199,
+      "sha256": "a62c255a021b603e188205e4b6f66c0e852b141e0bf709645fff9788d9eb9cc0",
+      "gitBlobSha": "104a124ec349850be387f25f4019974b5c75bb9c",
+      "alpha": {
+        "rgba": true,
+        "hasFullyTransparentPixels": true,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 485152
+      },
+      "source": {
+        "type": "imagegen",
+        "generator": "built-in image_gen",
+        "approvedDesignRef": "squad/art-concepts/br-boss/hareuruk/hareuruk-boss-king-v01.webp",
+        "designDoc": "squad/art-concepts/br-boss/hareuruk/DESIGN.md",
+        "styleReference": "squad/art-concepts/br-character/hareuruk/hareuruk-fullbody-v01-transparent.png",
+        "promptSummary": "Adopted King v01: fused hard-hat shell, orange safety band, coal furnace body and localized violet cracks; no gem."
+      },
+      "acceptance": "BATCH_ACCEPTED",
+      "decision": "승인된 진보스 디자인을 VN 전신으로 파생했다. Adopted King v01: fused hard-hat shell, orange safety band, coal furnace body and localized violet cracks; no gem."
+    },
+    {
+      "world": "P06",
+      "characterId": "gomgom",
+      "name": "곰곰이",
+      "actorId": "gomgom",
+      "form": "general",
+      "battleObjectId": "bboss:park",
+      "artKey": "fullbody.gomgom.vn.general",
+      "path": "squad/art-concepts/br-character/gomgom/gomgom-fullbody-general-v01-transparent.png",
+      "fileName": "gomgom-fullbody-general-v01-transparent.png",
+      "category": "fullbody",
+      "variant": "boss-general",
+      "format": "image/png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 2829432,
+      "sha256": "45a3be01e325775359322a3ec712eefe0923ff549eddff1aaada5acd07fb576e",
+      "gitBlobSha": "f4c6c7a3e5fb95fec0efc1050689710fb0fd1528",
+      "alpha": {
+        "rgba": true,
+        "hasFullyTransparentPixels": true,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 634687
+      },
+      "source": {
+        "type": "imagegen",
+        "generator": "built-in image_gen",
+        "approvedDesignRef": "squad/art-concepts/br-boss/gomgom/gomgom-boss-general-v02.webp",
+        "designDoc": "squad/art-concepts/br-boss/gomgom/DESIGN.md",
+        "styleReference": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png",
+        "promptSummary": "Adopted General v02: closed caramel plush bear, fixed stitched smile, matte buttons, heart patch and compact waving pose."
+      },
+      "acceptance": "BATCH_ACCEPTED",
+      "decision": "승인된 일반형 디자인을 VN 전신으로 파생했다. Adopted General v02: closed caramel plush bear, fixed stitched smile, matte buttons, heart patch and compact waving pose."
+    },
+    {
+      "world": "P06",
+      "characterId": "gomgom",
+      "name": "곰곰이",
+      "actorId": "gomgom",
+      "form": "king",
+      "battleObjectId": "bboss:park-king",
+      "artKey": "fullbody.gomgom.vn.king",
+      "path": "squad/art-concepts/br-character/gomgom/gomgom-fullbody-king-v01-transparent.png",
+      "fileName": "gomgom-fullbody-king-v01-transparent.png",
+      "category": "fullbody",
+      "variant": "boss-king",
+      "format": "image/png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 2571486,
+      "sha256": "ad4c89951936ce620d0a981ab38821aa326e41d03c53520f08ac234456f915fe",
+      "gitBlobSha": "5da310eafcfaa01b26df9993d32e7cb1ac06815c",
+      "alpha": {
+        "rgba": true,
+        "hasFullyTransparentPixels": true,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 739170
+      },
+      "source": {
+        "type": "imagegen",
+        "generator": "built-in image_gen",
+        "approvedDesignRef": "squad/art-concepts/br-boss/gomgom/gomgom-boss-king-v02.webp",
+        "designDoc": "squad/art-concepts/br-boss/gomgom/DESIGN.md",
+        "styleReference": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png",
+        "promptSummary": "Adopted King v02: oversized collapsed plush silhouette, long padded arm, felt star rosette, opaque closed costume; no human interior."
+      },
+      "acceptance": "BATCH_ACCEPTED",
+      "decision": "승인된 진보스 디자인을 VN 전신으로 파생했다. Adopted King v02: oversized collapsed plush silhouette, long padded arm, felt star rosette, opaque closed costume; no human interior."
+    }
+  ],
+  "review": {
+    "newImages": 7,
+    "reusedImages": 5,
+    "totalPortraitSlots": 12,
+    "visualReview": "PASS",
+    "decodedNewImages": "7/7 PNG RGBA 1024×1536; each has fully transparent alpha pixels; fullbody visually reviewed."
+  }
+}

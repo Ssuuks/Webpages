@@ -5,6 +5,7 @@
 <nav><a href="./testlab/index.html">전투</a><a href="./testlab/town.html">마을</a><a href="./testlab/vn.html">서사</a><a href="./testlab/art.html">어셋</a><a href="./testlab/hd.html">전투 도트</a><a aria-current="page" href="./testlab/sprites.html">스프라이트 표준</a></nav></header>
 <main><section class="panel"><div id="bar">
 <label>표준 시트<select id="sheet"></select></label>
+<label>재생 대상<select id="target"></select></label>
 <label>동작<select id="clip"></select></label>
 <button id="play" class="on">재생</button><button id="prev">◀ 한 프레임</button><button id="next">한 프레임 ▶</button>
 <button data-z="3">확대 3</button><button data-z="5" class="on">확대 5</button><button data-z="8">확대 8</button>
@@ -12,6 +13,7 @@
 </div><div id="bar2">
 <label><input type="checkbox" id="gRect" checked> 칸(rect)</label><label><input type="checkbox" id="gGround" checked> 접지선·anchor</label><label><input type="checkbox" id="gMuzzle" checked> 총구</label><label><input type="checkbox" id="gBones" checked> 관절·뼈대(파랑 = 왼쪽, 주황 = 오른쪽)</label>
 <button data-q="high" class="on">고화질 2×</button><button data-q="low">저사양 1×</button>
+<button data-speed="1" class="on">정속 재생</button><button data-speed="0.25">저속 ×0.25</button>
 </div>
 <p id="status" role="status">불러오는 중…</p><div id="meta"></div>
 <h2>프레임 전부(표준 PNG 그대로, HD px)</h2><div class="scroll"><canvas id="frames"></canvas></div>
@@ -27,7 +29,7 @@ import { loadStandard, STD_BASE } from './testlab/sprite-std.js';
 const $ = (id) => document.getElementById(id);
 const P = new URLSearchParams(location.search);
 let std, stdAtlas, old, cur, img = new Map();
-let S, clip, zoom = 5, q = 'high', playing = true, t0 = performance.now(), step = 0;
+let S, clip, target, zoom = 5, q = 'high', rate = 1, playing = true, t0 = performance.now(), step = 0;
 try {
   std = await loadStandard();
   const stdSrc = createHDSource(std.own, { env: {} }); await stdSrc.load(stdSrc.names());
@@ -41,12 +43,15 @@ const loadImg = (s) => img.get(s.sheet) || (img.set(s.sheet, new Promise((res) =
 function pick(name) {
   S = std.manifest.sheets.find((s) => s.sheet === name) || std.manifest.sheets[0];
   $('sheet').value = S.sheet;
+  $('target').replaceChildren(...S.targets.map((n) => new Option(n, n)));
+  target = S.targets.includes(P.get('target')) ? P.get('target') : (S.targets.includes(S.sheet) ? S.sheet : S.targets[0]);
+  $('target').value = target;
   $('clip').length = 0;
   for (const c of S.clips) $('clip').add(new Option(`${c.id} [${c.frames.join(',')}] ${c.fps ? c.fps + 'fps' : '상태로 고름'}`, c.id));
   $('clip').add(new Option(`전부 [0-${S.frames.length - 1}]`, '*'));
   const want = P.get('clip'); if (want && [...$('clip').options].some((o) => o.value === want)) $('clip').value = want;
   setClip();
-  $('meta').innerHTML = `<b>${S.sheet}</b> · ${S.facing === 'rear' ? '후면(아군, 화면 위로 전진)' : S.facing === 'front' ? '정면(적, 화면 아래로 다가옴)' : '정면 평면(오브젝트·VFX)'} · s=${S.s} · 시트 ${S.size.join('×')} HD px · 접지 들림 ${S.lift} HD px<br>대신 그려지는 제품 시트(전투 ?std=1): ${S.targets.join(', ')}<br>적용: ${S.appliesTo} · 동작: ${S.motions.join(', ')}`;
+  $('meta').innerHTML = `<b>${S.sheet}</b> · 재생 제품 대상 <b>${target}</b> · ${S.facing === 'rear' ? '후면(아군, 화면 위로 전진)' : S.facing === 'front' ? '정면(적, 화면 아래로 다가옴)' : '정면 평면(오브젝트·VFX)'} · s=${S.s} · 시트 ${S.size.join('×')} HD px · 접지 들림 ${S.lift} HD px<br>대신 그려지는 제품 시트(전투 ?std=1): ${S.targets.join(', ')}<br>적용: ${S.appliesTo} · 동작: ${S.motions.join(', ')}`;
   loadImg(S).then(drawFrames);
 }
 function setClip() { const v = $('clip').value; clip = v === '*' ? { id: '*', frames: S.frames.map((_, i) => i), fps: 4 } : S.clips.find((c) => c.id === v); step = 0; t0 = performance.now(); }
@@ -77,15 +82,15 @@ function drawAnim(now) {
   c.setTransform(ps, 0, 0, ps, 0, 0); c.imageSmoothingEnabled = false; c.clearRect(0, 0, LW, LH);
   for (const a of [old, cur, stdAtlas]) a.setDensity(ps);
   const el = Math.max(0, now - t0) / 1000,   /* rAF 시각은 setClip의 performance.now()보다 앞설 수 있다 — 음수면 프레임 번호가 빈다 */ fps = clip.fps || 4, n = clip.frames.length;
-  const idx = (slow) => playing ? Math.floor(el * fps * (slow ? 0.25 : 1)) % n : step % n;
+  const idx = (slow, product) => playing ? Math.floor(el * fps * (slow ? 0.25 : (product ? rate : 1))) % n : step % n;
   const gy = LH - 4;
   c.font = '5px sans-serif';
-  [['예전 도트', old, 0], ['지금 제품', cur, 0], [`표준 ${fps}fps`, stdAtlas, 0], ['표준 ×0.25', stdAtlas, 1]].forEach(([label, a, slow], k) => {
-    const x = 5 + lw * k + lw / 2, fr = clip.frames[idx(slow)];
+  [['예전 도트', old, 0, target], ['지금 제품', cur, 0, target], [`표준 ${fps}fps`, stdAtlas, 0, S.sheet], ['표준 ×0.25', stdAtlas, 1, S.sheet]].forEach(([label, a, slow, name], k) => {
+    const x = 5 + lw * k + lw / 2, fr = clip.frames[idx(slow, k < 2)];
     c.fillStyle = document.body.classList.contains('dark') ? '#ddd' : '#222'; c.fillText(`${label} · ${fr}`, 5 + lw * k, 6);
-    let r; try { r = a.get(S.sheet, fr, 0, ''); } catch { return; }
+    let r; try { r = a.get(name, fr, 0, ''); } catch { return; }
     c.fillStyle = 'rgba(255,60,60,.8)'; c.fillRect(x - r.ax - 1, gy, r.w + 2, 1 / ps);
-    a.draw(c, S.sheet, fr, x, gy, 0, '');
+    a.draw(c, name, fr, x, gy, 0, '');
     if (a === stdAtlas && $('gMuzzle').checked && S.frames[fr].muzzle) {   // 엔진과 같은 식: 칸 왼쪽 위 + (총구 + 1)
       const m = S.frames[fr].muzzle, f = S.frames[fr];
       c.fillStyle = 'rgba(255,0,0,.85)'; c.fillRect(x - f.anchor[0] / S.s + (m[0] - f.rect[0]) / S.s, gy - f.anchor[1] / S.s + (m[1] - f.rect[1]) / S.s, 1 / S.s, 1 / S.s);
@@ -94,6 +99,7 @@ function drawAnim(now) {
 }
 function loop(now) { try { if (S) drawAnim(now); } finally { requestAnimationFrame(loop); } }   // 한 번 실패해도 재생이 멈추지 않게(오류는 그대로 콘솔에)
 $('sheet').onchange = () => pick($('sheet').value);
+$('target').onchange = () => { target = $('target').value; $('meta').innerHTML = $('meta').innerHTML.replace(/재생 제품 대상 <b>.*?<\/b>/, `재생 제품 대상 <b>${target}</b>`); };
 $('clip').onchange = setClip;
 for (const id of ['gRect', 'gGround', 'gMuzzle', 'gBones']) $(id).onchange = drawFrames;
 $('play').onclick = () => { playing = !playing; $('play').classList.toggle('on', playing); };
@@ -104,9 +110,10 @@ document.addEventListener('click', (e) => {
   if (b.dataset.z) { zoom = +b.dataset.z; drawFrames(); }
   if (b.dataset.bg) { document.body.className = b.dataset.bg; drawFrames(); }
   if (b.dataset.q) q = b.dataset.q;
-  for (const x of document.querySelectorAll('button[data-z],button[data-bg],button[data-q]')) x.classList.toggle('on', (x.dataset.z && +x.dataset.z === zoom) || (x.dataset.bg && document.body.className === x.dataset.bg) || (x.dataset.q && x.dataset.q === q));
+  if (b.dataset.speed) { rate = +b.dataset.speed; t0 = performance.now(); step = 0; }
+  for (const x of document.querySelectorAll('button[data-z],button[data-bg],button[data-q],button[data-speed]')) x.classList.toggle('on', (x.dataset.z && +x.dataset.z === zoom) || (x.dataset.bg && document.body.className === x.dataset.bg) || (x.dataset.q && x.dataset.q === q) || (x.dataset.speed && +x.dataset.speed === rate));
 });
 pick(P.get('sheet') || std.manifest.sheets[0].sheet);
 requestAnimationFrame(loop);
-window.__sprites = () => ({ sheet: S?.sheet, clip: clip?.id, playing, step });   // 검수 스크립트(browser.py)가 상태를 읽는 곳 — 화면에는 영향 없음
+window.__sprites = () => ({ sheet: S?.sheet, target, targets: S?.targets, clips: S?.clips, clip: clip?.id, rate, productHD: !!target && cur.isHD(target), playing, step });   // 검수 스크립트(browser.py)가 상태를 읽는 곳 — 화면에는 영향 없음
 </script></body></html>

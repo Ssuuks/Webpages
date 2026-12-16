@@ -233,9 +233,10 @@ export async function build() {
     let e;
     if (a.use.animation) {
       // 프레임 계약(rect·anchor)까지 납품된 원본: 검수해 그대로 복사
-      const r = intake(sheet, geo, decodePNG(buf), a.use.animation);
+      const scale = a.use.animation.scale ?? HD_SCALE;
+      const r = intake(sheet, geo, decodePNG(buf), a.use.animation, scale);
       if (r.error) { errors.push(r.error); continue; }
-      e = { s: HD_SCALE, frames: r.frames, w: a.use.file.width, h: a.use.file.height, sha256: out(file, buf) };
+      e = { s: scale, frames: r.frames, w: a.use.file.width, h: a.use.file.height, sha256: out(file, buf) };
     } else {
       // 원본 그림만 납품(BT-ART 묶음): 자동 가공해 계약 칸으로
       const d = deriveSheet(decodePNG(buf), geo);

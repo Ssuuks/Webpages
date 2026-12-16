@@ -113,7 +113,14 @@ export const battle = [
   boss('forest', { tier: 5, targetPriority: 88, tags: ['tank', 'ranged', 'summon'] }, '뽀글이', 1000, 6, ['volley','line','double']),
   boss('lava', { tier: 5, targetPriority: 91, tags: ['tank', 'area', 'ranged'] }, '화르륵', 1200, 8, ['slam','wide','firespray']),
   boss('park', { tier: 5, targetPriority: 90, tags: ['tank', 'melee', 'summon'] }, '곰곰이', 1150, 7, ['charge','double','line']),
-  // New candidates are registered, not selected/placed by this module.
+  // C1 final forms: separate definitions, initially same combat kit as each named boss.
+  boss('desert-king', { tier: 5, targetPriority: 93, tags: ['tank', 'melee', 'summon'] }, '우락이', 850, 6, ['slam','line','charge'], { stagger: { damage: 90, time: 1.3, push: 2, contactOnly: true } }),
+  boss('snow-king', { tier: 5, targetPriority: 94, tags: ['tank', 'melee', 'summon'] }, '빙수', 950, 6, ['slam','line','double']),
+  boss('city-king', { tier: 5, targetPriority: 96, tags: ['tank', 'melee', 'area', 'summon'] }, '와장창', 1100, 7, ['slam','wide','drumroll']),
+  boss('forest-king', { tier: 5, targetPriority: 97, tags: ['tank', 'ranged', 'summon'] }, '뽀글이', 1000, 6, ['volley','line','double']),
+  boss('lava-king', { tier: 5, targetPriority: 99, tags: ['tank', 'area', 'ranged'] }, '화르륵', 1200, 8, ['slam','wide','firespray']),
+  boss('park-king', { tier: 5, targetPriority: 98, tags: ['tank', 'melee', 'summon'] }, '곰곰이', 1150, 7, ['charge','double','line']),
+  // Regional midbosses.
   boss('mid-lost-giant', { tier: 4, targetPriority: 77, tags: ['tank', 'melee'] }, '길 잃은 거인', 400, 4, ['slam','charge']),
   boss('mid-yeti', { tier: 4, targetPriority: 78, tags: ['tank', 'melee'] }, '설인', 460, 4, ['slam','double']),
   boss('mid-demolition', { tier: 4, targetPriority: 79, tags: ['tank', 'area', 'summon'] }, '철거 작업자', 480, 5, ['wide','drumroll']),
@@ -134,6 +141,7 @@ export const bindings = {
   ...bind('foe', ['grunt','runner','brute','spit'], 'bfoe:'),
   ...bind('elite', ['toxic','split','shield','bomb','cart','leap','healer','thief','firez','mole','cannon','ice','officer','mycelium'], 'bfoe:'),
   ...bind('boss', ['desert','snow','city','forest','lava','park'], 'bboss:'),
+  ...bind('kingboss', ['desert-king','snow-king','city-king','forest-king','lava-king','park-king'], 'bboss:'),
   ...bind('midboss', ['mid-lost-giant','mid-yeti','mid-demolition','mid-mycelium','mid-coal','mid-conductor'], 'bboss:'),
   ...bind('pattern', ['slam','volley','line','charge','wide','double','drumroll','firespray'], 'l2ability:c-'),
 };

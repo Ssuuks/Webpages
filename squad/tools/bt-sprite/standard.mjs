@@ -438,7 +438,7 @@ export const STANDARD = [
     appliesTo: 'runner + 지역 스킨', motions: ['run', 'idle(0,2)', 'lunge'] },
   { sheet: 'spit', family: 'front-ranged-tell', facing: FRONT, make: () => spitter({ torso: 'u', legL: 'l', legR: 'U', hips: 'l', armL: 'G', armR: 'g', hand: 'g', skin: 'g', head: 'g', foot: 'f', eye: 'K', mouth: 'm', venom: 'V' }),
     appliesTo: 'spit + 지역 스킨 + bt_foe_cannon(0-4)', motions: ['idle', 'tell(원거리 예고)'] },
-  { sheet: 'brute', family: 'front-large', facing: FRONT, make: () => brute({ torso: 'u', legL: 'l', legR: 'U', hips: 'l', armL: 'G', armR: 'g', hand: 'G', skin: 'g', head: 'g', foot: 'f', eye: 'K', mouth: 'K' }),
+  { sheet: 'brute', family: 'front-large', facing: FRONT, scale: 1, make: () => brute({ torso: 'u', legL: 'l', legR: 'U', hips: 'l', armL: 'G', armR: 'g', hand: 'G', skin: 'g', head: 'g', foot: 'f', eye: 'K', mouth: 'K' }),
     appliesTo: 'brute + 지역 스킨', motions: ['walk', 'lunge(1)'] },
   { sheet: 'boss', family: 'front-boss', facing: FRONT, make: () => boss({ torso: 'm', legL: 'M', legR: 'v', hips: 'M', armL: 'S', armR: 'n', hand: 'S', skin: 's', head: 's', foot: 'f', eye: 'K', mouth: 'f' }),
     appliesTo: '지역 보스 6종(BOSS_SKIN)', motions: ['walk', 'windup', 'slam', 'roar', 'stomp', 'dead'] },

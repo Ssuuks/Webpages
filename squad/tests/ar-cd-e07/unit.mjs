@@ -591,3 +591,51 @@ test('Boss warning and judgement use widened catalog attack geometry',async()=>{
     assert.ok(Math.abs(Math.max(...poly.map(p=>p[0]))-Math.min(...poly.map(p=>p[0]))-width)<1e-9);
   }
 });
+
+// Actual runtime config and projection, not only the C1 lookup table.
+test('BT-C: real C1 campaign launches the selected bosses; non-campaign modes retain their selection',()=>{
+  const cases=[[1,'mid-lost-giant'],[5,'desert'],[10,'desert'],[14,'mid-lost-giant'],[15,'desert-king'],
+    [16,'mid-yeti'],[20,'snow'],[25,'snow'],[30,'snow'],[35,'snow-king'],
+    [39,'mid-demolition'],[40,'city'],[45,'city'],[46,'mid-demolition'],[50,'city'],[55,'city-king'],
+    [59,'mid-mycelium'],[60,'forest'],[65,'forest'],[70,'mid-mycelium'],[71,'forest'],[72,'mid-mycelium'],[75,'forest-king'],
+    [79,'mid-coal'],[80,'lava'],[85,'lava'],[90,'mid-coal'],[91,'lava'],[94,'mid-coal'],[95,'lava-king'],
+    [99,'mid-conductor'],[100,'park'],[105,'mid-conductor'],[106,'park'],[109,'mid-conductor'],[110,'park'],[115,'park-king']];
+  for(const [L,id] of cases){
+    const b=launch(L,1,{kind:'campaign'});
+    assert.equal(b.checkpoint().battle.config.mode.arena.boss,'bboss:'+id,'L'+L);
+    assert.equal(b.checkpoint().battle.config.mode.arena.hp,prepareLevel(L,1).bossHp);
+  }
+  assert.equal(launch(1,1,{kind:'attract'}).checkpoint().battle.config.mode.arena.boss,'bboss:desert');
+  assert.equal(launch(1,2,{kind:'learning'}).checkpoint().battle.config.mode.arena.boss,'bboss:desert');
+  assert.equal(launch(1,3,{kind:'patrol'}).checkpoint().battle.config.mode.arena.boss,'bboss:desert');
+  const lv=prepareLevel(1,1);
+  const b=createCampaignSession({content,runId:'midboss-projection',level:{...lv,arenaZ:0,rows:[],foes:[],props:[],saws:[],rocks:[],mines:[],divs:[],lanes:[],pads:[],winds:[],fires:[]},
+    biome:'desert',bossGap:BOSS_GAP,start:80});
+  for(let i=0;i<120&&!b.view().boss&&!b.result();i++)b.step({tx:0});
+  assert.equal(b.view().boss?.def,'bboss:mid-lost-giant');
+});
+
+// Suppress only the presentation event, not terminal battle or settlement facts.
+test('BT-C: non-final named wins omit death animation/audio; midboss and final wins keep it',async()=>{
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  const cases=[[1,1,'campaign',true],[5,1,'campaign',false],[10,1,'campaign',false],[15,1,'campaign',true],
+    [71,1,'campaign',false],[106,1,'campaign',false],[5,1,'attract',true],[5,2,'learning',true]];
+  for(const [L,cycle,kind,death] of cases){
+    const base=prepareLevel(L,cycle);
+    const level={...base,arenaZ:0,bossHp:1,rows:[],foes:[],props:[],saws:[],rocks:[],mines:[],divs:[],lanes:[],pads:[],winds:[],fires:[]};
+    const b=createCampaignSession({content,runId:'boss-ending:'+L+':'+cycle+':'+kind,level,kind,biome:biomeOf(L).id,bossGap:6,start:300});
+    const screen=newCampaignDisplay(level);
+    syncCampaignView(screen,b);
+    let deathEvents=0;
+    for(let i=0;i<1200&&!b.result();i++){
+      b.step({tx:0});syncCampaignView(screen,b,{events:true});
+      deathEvents+=screen.ev.filter(e=>e.t==='bossDead').length;
+    }
+    assert.equal(b.result()?.outcome,'won','L'+L+' '+kind);
+    // The terminal runtime removes the defeated entity; the presentation retains its identity.
+    if(L===15&&cycle===1&&kind==='campaign')assert.equal(screen.boss?.def,'bboss:desert-king');
+    assert.equal(b.settlementFacts()?.outcome,'won','settlement L'+L);
+    assert.equal(deathEvents,death?1:0,'presentation L'+L+' '+kind);
+    assert.equal(screen.phase,'won');
+  }
+});
