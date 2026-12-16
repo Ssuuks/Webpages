@@ -2,6 +2,7 @@
  // draw order, animation, procedural atlas and BR projection consumer.
 import {createRenderer} from '../assets/render.js';
 import {createHDSource} from '../assets/pix/hd.js';
+import {matrixHDSource} from '../assets/pix/matrix.js';
 import {infantrySource} from './bg3-infantry.js';
 
 // No approved PNG sheet/environment bindings are admitted into the BG3 baseline.
@@ -9,12 +10,13 @@ import {infantrySource} from './bg3-infantry.js';
 export function createBG3CodeSource(){
   return createHDSource({}, {enabled:false});
 }
-export function createBG3PilotSource(){
-  const src=infantrySource();
-  return {enabled:true,get:n=>n==='soldier'?src:null,names:()=>['soldier'],boot:()=>['soldier'],regionOf:()=>'',load:async names=>names.filter(n=>n==='soldier'),loadEnv:async()=>null,hasEnv:()=>false,loaded:['soldier'],failed:[]};
+export function createBG3PilotSource(sheets={}){
+  const sources={soldier:infantrySource(),...Object.fromEntries(Object.entries(sheets).map(([key,art])=>[key,matrixHDSource(art)]))};
+  const names=Object.keys(sources);
+  return {enabled:true,get:n=>Object.hasOwn(sources,n)?sources[n]:null,names:()=>[...names],boot:()=>[...names],regionOf:()=>'',load:async requested=>requested.filter(n=>Object.hasOwn(sources,n)),loadEnv:async()=>null,hasEnv:()=>false,loaded:[...names],failed:[]};
 }
-export function createBG3Renderer(canvas,pilot=false){
-  if(pilot)return createRenderer(canvas,{hdSource:createBG3PilotSource(),bg3Pilot:true});
+export function createBG3Renderer(canvas,pilot=false,sheets={}){
+  if(pilot)return createRenderer(canvas,{hdSource:createBG3PilotSource(sheets),bg3Pilot:true,bg3CommonEnemies:Object.keys(sheets)});
   const renderer=createRenderer(canvas,{hdSource:createBG3CodeSource()});
   // Also turn off the painted P01 far-ground override, which is gated on hdOn.
   renderer.setHD(false);

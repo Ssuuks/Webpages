@@ -1,7 +1,7 @@
 // Decode a fixed-size, preoutlined palette matrix once into the existing HD atlas source.
-export function matrixHDSource({size,scale,anchor,palette,frames,animation}){
-  if(!Number.isInteger(size)||size<1||!Number.isInteger(scale)||scale<1||size%scale||
-     !Array.isArray(anchor)||anchor.length!==2||anchor.some(v=>!Number.isInteger(v)||v<0||v>=size||v%scale)||
+export function matrixHDSource({size,height=size,scale,anchor,palette,frames,animation}){
+  if(!Number.isInteger(size)||size<1||!Number.isInteger(scale)||scale<1||size%scale||!Number.isInteger(height)||height<1||height%scale||
+     !Array.isArray(anchor)||anchor.length!==2||anchor.some((v,i)=>!Number.isInteger(v)||v<0||v>=(i===0?size:height)||v%scale)||
      !Array.isArray(frames)||!frames.length||!palette||typeof palette!=='object') throw new Error('matrix dimensions/anchor');
   const colors=new Map();
   for(const [key,hex] of Object.entries(palette)){
@@ -10,9 +10,9 @@ export function matrixHDSource({size,scale,anchor,palette,frames,animation}){
   }
   if(animation&&(animation.mode!=='advance-fire'||frames.length!==8||!Number.isFinite(animation.fps)||animation.fps<=0||
      (animation.phaseGroups!==3&&animation.phaseGroups!==4)||!Number.isInteger(animation.idle)||animation.idle<0||animation.idle>=frames.length))throw new Error('matrix animation');
-  const w=size*frames.length,h=size,data=new Uint8ClampedArray(w*h*4);
+  const w=size*frames.length,h=height,data=new Uint8ClampedArray(w*h*4);
   const rects=frames.map((rows,i)=>{
-    if(!Array.isArray(rows)||rows.length!==size)throw new Error('matrix height');
+    if(!Array.isArray(rows)||rows.length!==height)throw new Error('matrix height');
     rows.forEach((row,y)=>{
       if(typeof row!=='string'||row.length!==size)throw new Error('matrix width');
       for(let x=0;x<size;x++){
@@ -21,7 +21,7 @@ export function matrixHDSource({size,scale,anchor,palette,frames,animation}){
         data.set(c,(y*w+i*size+x)*4);
       }
     });
-    return [i*size,0,size,size,...anchor];
+    return [i*size,0,size,height,...anchor];
   });
   return {s:scale,px:{w,h,data},frames:rects,preoutlined:true,animation:animation?{...animation}:null};
 }
