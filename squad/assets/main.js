@@ -1264,6 +1264,7 @@ function renderLevels() {
     const open = L <= P.maxL;
     b.disabled = !open;
     const st = P.stars[L] | 0;
+    b.dataset.vdStars = String(st);
     b.innerHTML = `<b>${L}</b><span class="st" aria-label="별 ${st}개">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</span>`;
     // 어려움·매우 어려움·쉼 배지(잠긴 레벨에도 — 벽이 어디 있는지 미리 보이게)
     const tg = tagOf(L);
@@ -1300,6 +1301,7 @@ function renderUpg() {
     const cost = upgCost(lvU);
     const card = document.createElement('div');
     card.className = 'upg' + (locked || maxed ? ' locked' : '');
+    card.dataset.vdUpgrade = u.id;
     // 점 열 개는 지금 올리는 열 단계(1~10, 11~20, 21~30) — 57절 상한 단계마다 +10단계가 풀린다
     const dec = Math.floor(Math.min(lvU, st.max - 1) / 10) * 10;
     const pip = (i) => (dec + i < lvU ? 'on' : dec + i >= Math.max(st.cap, lvU) ? 'cap' : '');
