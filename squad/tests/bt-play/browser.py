@@ -382,7 +382,11 @@ def rep(browser):
                            "startN": rec.get("startN"), "arenaN": rec.get("arenaN"), "endN": rec.get("endN"), "bossLeft": rec.get("bossLeft"), "bossMax": rec.get("bossMax")})
             if r != "stop" or "승리" in (rec.get("title") or "") or "다시" not in (rec.get("primary") or ""):
                 break
-            click(page, "#resPrimary")
+            if page.evaluate(VISIBLE, "resHelp"):  # 3패 뒤 결과 화면의 '지원 +N명 받고 다시'
+                report("rep-help", {"L": L, "attempt": attempt, "text": page.inner_text("#resHelp")})
+                click(page, "#resHelp")
+            else:
+                click(page, "#resPrimary")
             page.wait_for_timeout(800)
         ctx.close()
 
