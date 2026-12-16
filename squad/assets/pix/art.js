@@ -10,6 +10,8 @@ import { buildFoeSkins, FOE_ALTS, FOE_SKIN, FOE_BURST } from './foes.js';
 import { BIOME_EXTRA, BIOME_PATCH, PROP_SHEETS, PROP_WORLD_H } from './biomes.js';
 import { BOSS_SHEETS, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TEXT, BOSS_TIER, BOSS_LOOKS } from './bosses.js';
 import { OBST_SHEETS, OBST_WORLD_H } from './obstacles.js';
+import { C1_LEVELS, c1BossDef, worldOf } from '../c1.js';
+import { HD_SHEETS } from './hd-sheets.js';
 
 export const OUT = '#2B1D2E';
 
@@ -902,6 +904,8 @@ export const skinOf = (kind, bid) => (SKIN[bid] && SKIN[bid][kind]) || kind;
 export function biomeSheets(bid) {
   if (Object.hasOwn(BOSS_LOOKS, bid)) return [bid];
   const out = Object.values(SKIN[bid] || {});
+  // Only approved/generated C1 sheets join the regional bake queue. HOLD rows are not runtime assets.
+  for (const [def, region] of Object.entries(C1_BOSS_ATLAS)) if (region === bid && Object.hasOwn(HD_SHEETS, def)) out.push(def);
   for (const p of (BIOME[bid] && BIOME[bid].props) || []) out.push(p);
   for (const p of (BIOME[bid] && BIOME[bid].btProps) || []) out.push(p);
   return out.filter((n, i) => SHEETS[n] && out.indexOf(n) === i);
@@ -933,6 +937,17 @@ for (const region of ['snow', 'city', 'forest', 'lava', 'park']) {
   });
 }
 
+// Object IDs are the atlas slots used by ART-DELIVERY semantic.subjectId.
+// Derive the set from the existing C1 encounter contract (no second encounter table).
+const C1_BOSS_REGIONS = ['desert', 'snow', 'city', 'forest', 'lava', 'park'];
+export const C1_BOSS_ATLAS = Object.freeze(Object.fromEntries(Array.from({length: C1_LEVELS}, (_, i) => {
+  const L = i + 1;
+  return [c1BossDef(L), C1_BOSS_REGIONS[worldOf(L)]];
+})));
+for (const [def, bid] of Object.entries(C1_BOSS_ATLAS)) {
+  // Existing boss geometry is the same 11-frame contract. Never bake these aliases at boot.
+  SHEETS[def] = { ...BOSS_SHEETS[BOSS_SKIN[bid]], alts: {}, flash: true };
+}
 const DESERT_SHEETS = biomeSheets('desert');
 export const BIOME_ONLY = new Set(Object.keys(BIOME).filter((b) => b !== 'desert').flatMap((b) => biomeSheets(b)).filter((n) => !DESERT_SHEETS.includes(n)));
 /* 지역 시트 → 그 지역(아틀라스 묶음 — 오래 안 간 지역을 비울 때 그 지역 그림만 빠지게, createBiomeCache). 시트 하나는 한 지역에만 쓴다(tests/art.mjs) */
@@ -941,6 +956,10 @@ for (const b of Object.keys(BIOME)) if (b !== 'desert') for (const n of biomeShe
 for (const name of Object.keys(BOSS_LOOKS)) {
   BIOME_ONLY.add(name);
   BIOME_GROUP.set(name, name);
+}
+for (const [def, bid] of Object.entries(C1_BOSS_ATLAS)) {
+  BIOME_ONLY.add(def);
+  BIOME_GROUP.set(def, bid);
 }
 export { BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TEXT, BOSS_TIER, PET_ART };
 
