@@ -519,6 +519,7 @@ function goTitle(deferStory = false, deferOptionalOnBoot = false) {
   $('heroBack').dataset.back = 'title';
   releaseWake();
   renderTitle();
+  show(presettled() ? 'scrLevels' : 'scrTown');
   if (!presettled()) startAttract(); else attract = false;
   if(!showPendingRaid()&&!showPendingSettlement()&&deferStory!==true)setTimeout(() => nextJoinNotice(deferOptionalOnBoot), 600);
 }
@@ -625,7 +626,7 @@ function renderTitle() {
       levelsCycle = data.cycle;
       renderLevels();
     }
-    if ($(target).hidden) show(target);
+    if ($(target).hidden || $(target).inert) show(target);
   }
 }
 /* 저장된 판의 이름: '레벨 12' 또는 '무한모드 3구간' */
