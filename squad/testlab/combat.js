@@ -1,5 +1,5 @@
 import {DT,ROAD} from '../assets/core.js';
-import {C1_LEVELS,localOf} from '../assets/c1.js';
+import {C1_LEVELS,localOf,c1BossDef} from '../assets/c1.js';
 import {biomeOf} from '../assets/roster.js';
 import {bossBand} from '../assets/chronicle.js';
 import {createRenderer} from '../assets/render.js';
@@ -15,6 +15,7 @@ const query=new URLSearchParams(location.search);
 for(const id of fields){const el=$(id);if(!query.has(id))continue;if(el.type==='checkbox')el.checked=query.get(id)==='1';else if(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===query.get(id)&&!o.disabled))el.value=query.get(id);}
 const pilotMode=$('pilot').checked;
 const bg3Boss=pilotMode&&query.get('bg3boss')==='1';
+const selectedBoss=c1BossDef(Number($('level').value));
 const bg3Mode=$('bg3').checked||pilotMode;
 if(bg3Mode){$('std').checked=false;$('std').disabled=true;$('hdArt').disabled=true;}
 const read=()=>Object.fromEntries(fields.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));
@@ -25,7 +26,9 @@ function resize(){if(!renderer)return;const r=$('frame').getBoundingClientRect()
 function setPause(v){paused=v;acc=0;renderer?.setFrozen(v);$('pause').textContent=v?'계속':'일시정지';}
 function metrics(){if(!run)return;const s=run.screen;$('meter').textContent='병력 '+s.squad.n+' · '+s.phase+' · '+s.t.toFixed(1)+'초 · 적 '+s.foes.length+(s.boss?' · 보스 HP '+Math.ceil(s.boss.hp):'')+(s.hero?' · 스킬 '+Math.round(s.hero.charge*100)+'%':'');}
 function start(){try{
-  if(!content)return;const next=launchLab(content,read());run=next;target=0;drag=null;keys.clear();skill=false;prevZ=run.screen.squad.z;
+  if(!content)return;
+  if(bg3Boss && c1BossDef(Number($('level').value))!==selectedBoss){writeQuery();location.reload();return;}
+  const next=launchLab(content,read());run=next;target=0;drag=null;keys.clear();skill=false;prevZ=run.screen.squad.z;
   renderer.reset();renderer.setHitbox($('hitbox').checked);renderer.prepBiome(biomeOf(run.level.L).id);
   setPause($('hold').checked);for(const id of ['pause','step','skill'])$(id).disabled=false;
   $('bootHelp').hidden=true;$('status').classList.remove('error');$('status').textContent='실행: L'+run.level.L+' · '+run.config.scenario+' · 게임 저장 없음';
@@ -64,8 +67,19 @@ try{
   // BT-S03 ?std=1: 표준 스프라이트(art-concepts/battle/sprite-standard)를 같은 종류 제품 시트 대신 HD 경로로 굽는다(검수 전용, 제품 저장·바인딩 불변)
   let hdSource;
   if(!bg3Mode&&query.get('std')==='1'){const [{loadStandard},{createHDSource},{HD_SHEETS,HD_ENV}]=await Promise.all([import('./sprite-std.js'),import('../assets/pix/hd.js'),import('../assets/pix/hd-sheets.js')]);hdSource=createHDSource({...HD_SHEETS,...(await loadStandard()).swap},{env:HD_ENV});}
-  const art=bg3Boss?(await import('./bg3-candidates/p01-desert-king.mjs')).default:null;
-  const opts=art?{sheets:{bg3_desert_king:art},previewBoss:{'bboss:desert-king':{sheet:'bg3_desert_king',base:'boss',roles:labContent.battle.require('bboss','bboss:desert-king').data.patterns.map(p=>p.role)}}}:{};
+  const p01BossCandidates={
+    'bboss:desert-king':{sheet:'bg3_desert_king',base:'boss',load:()=>import('./bg3-candidates/p01-desert-king.mjs')},
+    'bboss:desert':{sheet:'bg3_desert_normal',base:'boss',load:()=>import('./bg3-candidates/p01-urak-normal.mjs')},
+    'bboss:mid-lost-giant':{sheet:'bg3_mid_lost_giant',base:'brute',load:()=>import('./bg3-candidates/p01-lost-giant.mjs')},
+  };
+  // Only the configured encounter's candidate matrix is decoded and cached.
+  const pilotBoss=bg3Boss&&p01BossCandidates[selectedBoss];
+  const art=pilotBoss?(await pilotBoss.load()).default:null;
+  const roles=pilotBoss?labContent.battle.require('bboss',selectedBoss).data.patterns.map(p=>p.role):[];
+  const opts=art?{
+    sheets:{[pilotBoss.sheet]:art},
+    previewBoss:{[selectedBoss]:{sheet:pilotBoss.sheet,base:pilotBoss.base,roles}},
+  }:{};
   renderer=bg3Mode?createBG3Renderer(cv,pilotMode,opts):createRenderer(cv,{hdSource});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
   // Readiness can take longer on a phone. Keep the status and recovery link
   // visible rather than leaving an apparently broken disabled launch button.
