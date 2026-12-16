@@ -18,7 +18,7 @@ import {createBG3PilotSource} from '../../testlab/bg3.js';
 import {ENGINE,FRAMES,INFANTRY_MATRIX,INFANTRY_ANIMATION,infantrySource} from '../../testlab/bg3-infantry.js';
 import {matrixHDSource} from '../../assets/pix/matrix.js';
 import {hdSheetSource} from '../../assets/pix/atlas.js';
-import {advanceFireFrame,formGeom,crowdArrange,formPositions,TIER} from '../../assets/render.js';
+import {advanceFireFrame,formGeom,crowdArrange,formPositions,TIER,bg3LooseArrange,bg3LooseTarget} from '../../assets/render.js';
 test('BG3-02 preoutlined eight-frame matrix is accepted at native HD3 size',()=>{
   assert.deepEqual([ENGINE,FRAMES],[42,8]);
   const src=infantrySource();
@@ -87,16 +87,16 @@ test('BG3-02 existing crowd keeps sprite size and compresses slots in a fixed fo
   assert.ok(dense[2]<dense[1] && dense[3]<=dense[2]);
 });
 
-test('BG3-02 wide gait keeps four transparent center pixels and shoulder-width stance',()=>{
+test('BG3-02 natural gait keeps two transparent center pixels and modest stance',()=>{
   const {frames,animation}=INFANTRY_MATRIX;
   assert.equal(animation.fps,10);
   assert.equal(animation.phaseGroups,4);
   for(const f of frames){
-    assert.ok(f.slice(34).every(r=>r.slice(19,23)==='....'));
+    assert.ok(f.slice(34).every(r=>r.slice(20,22)==='..'));
     const xs=f.slice(34).flatMap(r=>[...r].flatMap((k,x)=>k==='.'?[]:[x]));
-    assert.equal(Math.max(...xs)-Math.min(...xs)+1,15);
+    assert.equal(Math.max(...xs)-Math.min(...xs)+1,13);
   }
-  const footY=(frame,side)=>Math.max(...frame.flatMap((r,y)=>y<34?[]:[...r.slice(side?23:0,side?42:19)].some(k=>k!=='.')?[y]:[]));
+  const footY=(frame,side)=>Math.max(...frame.flatMap((r,y)=>y<34?[]:[...r.slice(side?22:0,side?42:20)].some(k=>k!=='.')?[y]:[]));
   for(let i=0;i<4;i++){
     assert.equal(footY(frames[i],false),footY(frames[i+4],true));
     assert.equal(footY(frames[i],true),footY(frames[i+4],false));
@@ -104,5 +104,28 @@ test('BG3-02 wide gait keeps four transparent center pixels and shoulder-width s
   const src=infantrySource();
   let hash=2166136261>>>0;
   for(const b of src.px.data)hash=Math.imul(hash^b,16777619)>>>0;
-  assert.equal(hash,0x4658d812);
+  assert.equal(hash,0xdb560182);
+});
+
+test('BG3-02 square loose formation covers small and dense squads without scaling or unstable XY noise',()=>{
+  for(const n of [0,1,2,11,50,100,205,500]){
+    const R=Math.min(2.4,.35+.18*Math.sqrt(Math.max(n,1)));
+    const g=formGeom(R,16,10,11,17),a=bg3LooseArrange(n,g,[n,0,0,0]);
+    const p=formPositions(a,g),q=p.map((v,i)=>bg3LooseTarget(v,g,i+1));
+    assert.equal(p.length,a.count);
+    assert.equal(a.count,n>12?crowdArrange(n,g).count:n);
+    assert.equal(a.comp,n>12?crowdArrange(n,g).comp:[n,0,0,0].join(','));
+    assert.equal(a.columns,Math.max(1,Math.ceil(Math.sqrt(a.count))));
+    assert.ok(a.sizes.every(k=>k>0&&k<=a.columns));
+    if(a.sizes.length)assert.ok(Math.max(...a.sizes)-Math.min(...a.sizes)<=1);
+    assert.ok(p.every(v=>v.scale===1));
+    assert.ok(q.every(v=>Number.isFinite(v.x)&&Number.isFinite(v.z)&&Math.abs(v.x)<=g.R+1e-8&&Math.abs(v.z)<=g.D+1e-8));
+    if(n===1)assert.deepEqual(q[0],{x:0,z:0});
+    if(n>=11){
+      assert.ok(q.some((v,i)=>Math.abs(v.x-p[i].x)>1e-6));
+      assert.ok(q.some((v,i)=>Math.abs(v.z-p[i].z)>1e-6));
+      assert.ok(new Set(q.map(v=>v.z.toFixed(5))).size>a.sizes.length);
+    }
+    for(let i=p.length-1;i>=0;i--)assert.deepEqual(bg3LooseTarget(p[i],g,i+1),q[i]);
+  }
 });
