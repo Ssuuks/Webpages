@@ -47,3 +47,14 @@ test('BG3-06 P03 demolition candidate is the first city encounter and keeps the 
   assert.ok(art.frames.every(f=>f.slice(96).every(row=>/^\.+$/.test(row))&&/[^.]/.test(f[95])));
   assert.equal(createBG3PilotSource().get(key),null);
 });
+
+test('BG3-06 P03 L40 ordinary Wajang uses eleven unique native HD3 poses without replacing king or demolition',async()=>{
+  const {default:art}=await import('../../testlab/bg3-candidates/p03-wajang-normal.mjs');
+  const {c1BossDef}=await import('../../assets/c1.js');
+  assert.deepEqual([36,40,55].map(l=>c1BossDef(l)),['bboss:mid-demolition','bboss:city','bboss:city-king']);
+  const key='bg3_wajang_normal',src=matrixHDSource(art);
+  assert.equal(hdSheetSource(key,src,SHEETS.boss_city),src);
+  assert.deepEqual([src.s,src.frames.length,...src.frames[0].slice(2)],[3,11,330,318,165,312]);
+  assert.equal(new Set(art.frames.map(frame=>frame.join(''))).size,11);
+  assert.equal(createBG3PilotSource().get(key),null);
+});
