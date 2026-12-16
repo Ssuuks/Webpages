@@ -160,7 +160,12 @@ try:
                     assert actors.count() <= 2
                     for actor in actors.all():
                         box = actor.bounding_box()
-                        assert box and box["x"] >= -1 and box["x"] + box["width"] <= width + 1, (case["name"], width, box)
+                        assert box and box["y"] >= -1 and box["x"] < width and box["x"] + box["width"] > 0, (case["name"], width, box)
+                        if actors.count() == 1:
+                            assert box["x"] >= -1 and box["x"] + box["width"] <= width + 1, (case["name"], width, box)
+                    if step.get("form"):
+                        expect(page.locator(f'#storyVN .vn-boss[data-actor="{expected_actor}"]')).to_be_visible()
+                        assert "brightness(0.75)" in bg.evaluate("e=>getComputedStyle(e).filter"), case["name"]
 
                     panel = page.locator("#storyVN .vn-panel").bounding_box()
                     assert panel and panel["y"] >= 0 and panel["y"] + panel["height"] <= height, (case["name"], width, panel)

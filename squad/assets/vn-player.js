@@ -97,14 +97,18 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = 'ë
         let motionUsed=false;
         for(const a of v?.actors??[]){
           const motion=!motionUsed && a.motion;
-          const img=picture('vn-actor vn-'+a.slot,a.art,motion,a.fallbackArt);
+          // Boss form keys come from the existing approved art contract, not scene IDs.
+          const boss=/^fullbody\.[^.]+\.vn\.(?:general|king)$/.test(a.art??'');
+          const img=picture('vn-actor vn-'+a.slot+(boss?' vn-boss':''),a.art,motion,a.fallbackArt);
           if(img){ img.dataset.actor=a.who; motionUsed ||= !!motion; }
         }
       }
     }
-    for(const img of stage.querySelectorAll('[data-actor]')){
-      img.classList.toggle('vn-speaking',img.dataset.actor===frame?.who);
-      img.classList.toggle('vn-listening',!!safeName(frame?.who)&&img.dataset.actor!==frame?.who);
+    const actors=Array.from(stage.querySelectorAll('[data-actor]'));
+    const speaker=actors.find(img=>img.dataset.actor===frame?.who&&frame?.who!=='narr');
+    for(const img of actors){
+      img.classList.toggle('vn-speaking',img===speaker);
+      img.classList.toggle('vn-listening',actors.length===2&&!!speaker&&img!==speaker);
     }
   }
   function render() {
