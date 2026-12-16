@@ -54,3 +54,28 @@ UX-E02~04는 화면별 수직 슬라이스로 연속 수행 가능하며 모든 
 - #447 등의 기존 UX 변경에서 기능 개선은 인수하되 디자인 재작업은 후순위. 열린 PR의 close/revert/merge는 이 문서가 승인하지 않는다.
 - VD/VN/BT의 실제 기능 및 콘텐츠 연결 작업은 기능 우선으로 계속한다. 시각 전용 작업은 후속 UX-P로 이관, 이미 채택한 자산/결과는 유지한다.
 - 착수 시 AGENTS.md, PLAN.md, 본 문서, 해당 owner 정본과 관련 PR만 확인한다. UX-E01에서 정확한 파일/인터페이스와 현재 기능 상태를 기록하며 장기 재설계/무관한 조사 금지.
+
+
+## 6. UX-E 실행 작업판 — 2026-12-16
+
+기준 main: `a74e381f553e10f89d1456aa755da130af750794` (#450). #363/#396/#407/#437 merged; #411/#447/#449 open. #423도 main/index/matesview/storyview를 편집 중, #446은 전투 아트, #428/#438은 VN 표현 작업. 공통 main/index 및 해당 소유 화면의 중복 편집을 피하고 독립 화면부터 진행한다. 진행 PR의 머지/종료는 사용자 결정.
+
+| 화면 | main 소스 및 기존 연결 | E01 판단 / 다음 조치 |
+|---|---|---|
+| 공통/메인 | assets/main.js: show/goTitle/openBuilding/act/ownerAct; app/product.js의 읽기 projection 및 dispatch | 공통 UX와 Adapter 이미 존재; 재작성 금지. 열린 PR 조정 후 실제 P01 navigation 확인 |
+| 월드/출전/정산 | main.js: renderLevels/tryStart/beginOwned/finishNow/resultToTown | 제품 경로 존재; P01 15판과 115판 통합 조작 미실행 |
+| 마을 | townview.js/vd04map.js, #411/#447 | 지도 렌더러 머지, 정착·성장 후보 미머지. VD owner 선행; 별도 복제 금지 |
+| 시설/방어 | fortview.js/raidview.js → M03, 출격 및 정산 | 기존 화면·명령 확인; 실제 unlock/구매/복귀 조작 검증 잔여 |
+| 파견/연구/의뢰 | matesview.js/fieldview.js → M02/M05 | 기존 화면·명령 확인; 실제 unlock/선택/보상 검증 잔여; 새 콘텐츠 해금 규칙 변경 금지 |
+| 영웅/편성 | matesview.js/main.js → M02 | 기존 명령 연결 확인, #423 편집 중; 중복 금지. 실제 성장·편성 검증 잔여 |
+| 인벤토리/상점 | decoview.js → M05; main.js 기존 판내 아이템/보급 | 이번 E02~04 부분 개선: 구매 잠금/잔액 표시, pending 중 중복 입력 방지, 실패·확정 후 projection 다시 읽기. 일반 인벤토리 신규 기능은 승인 범위 확인 필요 |
+| VN/인연/모닥불 | storyview.js/main.js/bond.js → N01~03; #396 merged, #449 open | 신규 데이터 반영 대기; 대화/선택/스킵/복귀 및 신규 원고 E05 미검증 |
+| 전투 HUD | main.js/battle/* 기존 모드 및 입력 | 엔진 유지; 실제 입출력 및 정산 E05 잔여 |
+| 설정 | main.js: renderSet/applySettings → app.settings | 기존 실제 명령 경로 존재, 새 공통 프레임워크 불필요; 조작·반영 검증 잔여 |
+
+### 현재 실행 증거 및 다음 게이트
+
+- E01: 위 표는 소스/PR 기반 1차 인수이며 화면별 승인 범위 및 런타임 완결성 확정은 아님.
+- E02~04: `assets/decoview.js` 제품 모듈 수정. 기존 `ctx.data()` / `ctx.village()` 유지, 게임 규칙/지급/저장 수정 없음. 실제 M05의 기존 명령(type, expectedCount/expectedId)을 그대로 사용. `tests/ux-e/deco-ui.mjs` 격리 DOM/port 시험은 실제 변경 소스와 동일 시험 로직을 JS 환경에서 실행해 PASS(잠금, 잔액, 중복 클릭, 구매·배치·제거, 거절 후 갱신). fixture는 시험 전용. Node 전체 실행/브라우저/실제 M05 transaction은 미실행.
+- E05: HOLD — P01 신규 시작→출격→전투→정산→VN→정착→성장→재출격 실제 브라우저 증거가 아직 없음. #411/#447/#449/#423 담당과 공통 main/index 변경을 조정하고, P01 슬라이스부터 실기 검수. 이후 승인 C1/P0/P1 확대. 디자인 QA-08 및 구 저장 호환은 범위 외.
+- 신규 프레임워크, 별도 UX 원장, 어셋 변경 없음. 다음 구현은 독립 시설/연구 및 공통 흐름 결손의 실제 원인을 확인한 뒤 기존 owner에서 최소 수정. UX-P에는 현재 DOM/command 경계 및 이 작업판을 인계.
