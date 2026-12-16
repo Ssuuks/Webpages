@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "b77f0d7cfa30488ad97c295986528059497d0368",
+  "sourceCommit": "34c5e2bdebf6b0ec0c223d8fd298399f9f18c4d0",
   "demands": [
     {
       "demandId": "demand.fullbody.bori.vn.pose.happy",
@@ -4906,6 +4906,182 @@
       "owner": "A3",
       "status": "READY",
       "notes": "C1 서사 전용. 장면 연결은 AP-VN-BG 작업표와 SCENE_ART를 따른다."
+    },
+    {
+      "demandId": "demand.fullbody.bcast.vn.base",
+      "assetKey": "fullbody.bcast.vn.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "bcast",
+      "refs": [
+        "actor:bcast",
+        "source:squad/art-concepts/br-character/ap-npc-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "기본 VN 전신 원화 확보 및 등록. 이 demand는 아트 파일 준비 상태만 기록하며 런타임 연결은 별도 작업 범위다."
+    },
+    {
+      "demandId": "demand.fullbody.bingsu.vn.base",
+      "assetKey": "fullbody.bingsu.vn.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "bingsu",
+      "refs": [
+        "actor:bingsu",
+        "source:squad/art-concepts/br-character/ap-npc-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "기본 VN 전신 원화 확보 및 등록. 이 demand는 아트 파일 준비 상태만 기록하며 런타임 연결은 별도 작업 범위다."
+    },
+    {
+      "demandId": "demand.fullbody.bogeul.vn.base",
+      "assetKey": "fullbody.bogeul.vn.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "bogeul",
+      "refs": [
+        "actor:bogeul",
+        "source:squad/art-concepts/br-character/ap-npc-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "기본 VN 전신 원화 확보 및 등록. 이 demand는 아트 파일 준비 상태만 기록하며 런타임 연결은 별도 작업 범위다."
+    },
+    {
+      "demandId": "demand.fullbody.chief.vn.base",
+      "assetKey": "fullbody.chief.vn.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "chief",
+      "refs": [
+        "actor:chief",
+        "source:squad/art-concepts/br-character/ap-npc-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "기본 VN 전신 원화 확보 및 등록. 이 demand는 아트 파일 준비 상태만 기록하며 런타임 연결은 별도 작업 범위다."
+    },
+    {
+      "demandId": "demand.fullbody.cmd.vn.base",
+      "assetKey": "fullbody.cmd.vn.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "cmd",
+      "refs": [
+        "actor:cmd",
+        "source:squad/art-concepts/br-character/ap-npc-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "기본 VN 전신 원화 확보 및 등록. 이 demand는 아트 파일 준비 상태만 기록하며 런타임 연결은 별도 작업 범위다."
+    },
+    {
+      "demandId": "demand.fullbody.hareuruk.vn.base",
+      "assetKey": "fullbody.hareuruk.vn.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "hareuruk",
+      "refs": [
+        "actor:hareuruk",
+        "source:squad/art-concepts/br-character/ap-npc-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "기본 VN 전신 원화 확보 및 등록. 이 demand는 아트 파일 준비 상태만 기록하며 런타임 연결은 별도 작업 범위다."
+    },
+    {
+      "demandId": "demand.fullbody.jangchang.vn.base",
+      "assetKey": "fullbody.jangchang.vn.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "jangchang",
+      "refs": [
+        "actor:jangchang",
+        "source:squad/art-concepts/br-character/ap-npc-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "기본 VN 전신 원화 확보 및 등록. 이 demand는 아트 파일 준비 상태만 기록하며 런타임 연결은 별도 작업 범위다."
+    },
+    {
+      "demandId": "demand.fullbody.medic.vn.base",
+      "assetKey": "fullbody.medic.vn.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "medic",
+      "refs": [
+        "actor:medic",
+        "source:squad/art-concepts/br-character/ap-npc-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "기본 VN 전신 원화 확보 및 등록. 이 demand는 아트 파일 준비 상태만 기록하며 런타임 연결은 별도 작업 범위다."
+    },
+    {
+      "demandId": "demand.fullbody.p01Elder.vn.base",
+      "assetKey": "fullbody.p01Elder.vn.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "p01Elder",
+      "refs": [
+        "actor:p01Elder",
+        "source:squad/art-concepts/br-character/ap-npc-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "기본 VN 전신 원화 확보 및 등록. 이 demand는 아트 파일 준비 상태만 기록하며 런타임 연결은 별도 작업 범위다."
+    },
+    {
+      "demandId": "demand.fullbody.resident.vn.base",
+      "assetKey": "fullbody.resident.vn.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "resident",
+      "refs": [
+        "actor:resident",
+        "source:squad/art-concepts/br-character/ap-npc-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "기본 VN 전신 원화 확보 및 등록. 이 demand는 아트 파일 준비 상태만 기록하며 런타임 연결은 별도 작업 범위다."
+    },
+    {
+      "demandId": "demand.fullbody.urak.vn.base",
+      "assetKey": "fullbody.urak.vn.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "urak",
+      "refs": [
+        "actor:urak",
+        "source:squad/art-concepts/br-character/ap-npc-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "기본 VN 전신 원화 확보 및 등록. 이 demand는 아트 파일 준비 상태만 기록하며 런타임 연결은 별도 작업 범위다."
     }
   ],
   "assets": [
@@ -23328,6 +23504,658 @@
           }
         ]
       }
+    },
+    {
+      "assetId": "fullbody.bcast.vn.base.3f2b55d903e9",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/ap-npc-manifest.json",
+        "recordId": "bcast",
+        "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/bcast/bcast-fullbody-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 1598597,
+        "sha256": "3f2b55d903e9cc6fa8a4a0ecb31bf7ca1f4ba2ead158181561b44baadcfe409b",
+        "gitBlobSha": "3a1824aa5bf964e44486b30e628684ef802a3ef0",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "bcast",
+        "actorId": "bcast",
+        "variant": "vn-base",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/ap-npc-manifest.json",
+          "squad/art-concepts/br-character/bcast/bcast-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md",
+            "recordId": "bcast",
+            "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.bingsu.vn.base.4701548176ae",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/ap-npc-manifest.json",
+        "recordId": "bingsu",
+        "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/bingsu/bingsu-fullbody-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2356335,
+        "sha256": "4701548176ae3298fc9db9495f086cf8b159bc18e2d80f7e18dea7d9c43dce89",
+        "gitBlobSha": "07001e0846802e460536e12f4aaf2dba6ed34435",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "bingsu",
+        "actorId": "bingsu",
+        "variant": "vn-base",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/ap-npc-manifest.json",
+          "squad/art-concepts/br-character/bingsu/bingsu-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md",
+            "recordId": "bingsu",
+            "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+          },
+          {
+            "path": "squad/art-concepts/br-boss/bingsu/DESIGN.md",
+            "recordId": "standard C1 boss form",
+            "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.bogeul.vn.base.3afb823c07df",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/ap-npc-manifest.json",
+        "recordId": "bogeul",
+        "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2461865,
+        "sha256": "3afb823c07df1f494165139111a794732ed4380638d9f6d227da598c6d5403d0",
+        "gitBlobSha": "767b37e8a7297bd021d95e584f9934325bb43737",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "bogeul",
+        "actorId": "bogeul",
+        "variant": "vn-base",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/ap-npc-manifest.json",
+          "squad/art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md",
+            "recordId": "bogeul",
+            "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+          },
+          {
+            "path": "squad/art-concepts/br-boss/bogeul/DESIGN.md",
+            "recordId": "standard C1 boss form",
+            "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.chief.vn.base.253c88b45ca2",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/ap-npc-manifest.json",
+        "recordId": "chief",
+        "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/chief/chief-fullbody-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2000124,
+        "sha256": "253c88b45ca241fa7023c2aa4eb574029fb9d0725d9af4ca0b2f3da71149553b",
+        "gitBlobSha": "954013f9b76340bb4c9b5c1a918abac325963140",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "chief",
+        "actorId": "chief",
+        "variant": "vn-base",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/ap-npc-manifest.json",
+          "squad/art-concepts/br-character/chief/chief-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md",
+            "recordId": "chief",
+            "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.cmd.vn.base.7f80bbeeb479",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/ap-npc-manifest.json",
+        "recordId": "cmd",
+        "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/cmd/cmd-fullbody-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 1395635,
+        "sha256": "7f80bbeeb4790d6f80d1a25435538934b31d67b9aeadef1a1c043b0954aea12b",
+        "gitBlobSha": "44e4320b99bba647577d0288a30d3ef419c02325",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "cmd",
+        "actorId": "cmd",
+        "variant": "vn-base",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/ap-npc-manifest.json",
+          "squad/art-concepts/br-character/cmd/cmd-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md",
+            "recordId": "cmd",
+            "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.hareuruk.vn.base.08028d196a05",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/ap-npc-manifest.json",
+        "recordId": "hareuruk",
+        "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/hareuruk/hareuruk-fullbody-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2682835,
+        "sha256": "08028d196a056ada29ae3bd15f79c01fe778d04466de9b5b9586710006c6ebe4",
+        "gitBlobSha": "58c57b1b24797c75e1ceb7d0a4ce3f11392742ba",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "hareuruk",
+        "actorId": "hareuruk",
+        "variant": "vn-base",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/ap-npc-manifest.json",
+          "squad/art-concepts/br-character/hareuruk/hareuruk-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md",
+            "recordId": "hareuruk",
+            "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+          },
+          {
+            "path": "squad/art-concepts/br-boss/hareuruk/DESIGN.md",
+            "recordId": "standard C1 boss form",
+            "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.jangchang.vn.base.a4114137f60f",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/ap-npc-manifest.json",
+        "recordId": "jangchang",
+        "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/jangchang/jangchang-fullbody-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2518934,
+        "sha256": "a4114137f60f7403f612e954c0040239f92ff96e37ca27649e6a077bb9a454fb",
+        "gitBlobSha": "cda71f185873659cf56d7a3d812fd1c867741840",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "jangchang",
+        "actorId": "jangchang",
+        "variant": "vn-base",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/ap-npc-manifest.json",
+          "squad/art-concepts/br-character/jangchang/jangchang-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md",
+            "recordId": "jangchang",
+            "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+          },
+          {
+            "path": "squad/art-concepts/br-boss/jangchang/DESIGN.md",
+            "recordId": "standard C1 boss form",
+            "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.medic.vn.base.e0de8e6d19e6",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/ap-npc-manifest.json",
+        "recordId": "medic",
+        "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/medic/medic-fullbody-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 1773567,
+        "sha256": "e0de8e6d19e646f3c82bf94a41cdfe01e490c8b79897e4b6510aae2e13ab29f0",
+        "gitBlobSha": "41913b7befe2d0681bf9f83fa851b952c6191741",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "medic",
+        "actorId": "medic",
+        "variant": "vn-base",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/ap-npc-manifest.json",
+          "squad/art-concepts/br-character/medic/medic-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md",
+            "recordId": "medic",
+            "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.p01Elder.vn.base.3271a7045908",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/ap-npc-manifest.json",
+        "recordId": "p01Elder",
+        "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/p01Elder/p01Elder-fullbody-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 1984020,
+        "sha256": "3271a70459089705b2ec42e8b8a3a66c30fe9373ee222219146ef8810b592529",
+        "gitBlobSha": "889e3012751a6d88a7a91b8c04d6471ce9851067",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "p01Elder",
+        "actorId": "p01Elder",
+        "variant": "vn-base",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/ap-npc-manifest.json",
+          "squad/art-concepts/br-character/p01Elder/p01Elder-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md",
+            "recordId": "p01Elder",
+            "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.resident.vn.base.83a10fcbda64",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/ap-npc-manifest.json",
+        "recordId": "resident",
+        "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/resident/resident-fullbody-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 1581214,
+        "sha256": "83a10fcbda64c941102ad51f3ccc497cc763e0b34f15b3f0b78308500ca3b31c",
+        "gitBlobSha": "b8467d95190ae08e53f9de492a1d7598f40807eb",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "resident",
+        "actorId": "resident",
+        "variant": "vn-base",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/ap-npc-manifest.json",
+          "squad/art-concepts/br-character/resident/resident-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md",
+            "recordId": "resident",
+            "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+      }
+    },
+    {
+      "assetId": "fullbody.urak.vn.base.eeb35c6aabbf",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/ap-npc-manifest.json",
+        "recordId": "urak",
+        "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/urak/urak-fullbody-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 2895271,
+        "sha256": "eeb35c6aabbf1efc6a834522893f504f775e3c70a05e78a6cf5688863a64e16a",
+        "gitBlobSha": "5bdd40cb3dff32108a96b79955d8a16b4e1bd127",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "urak",
+        "actorId": "urak",
+        "variant": "vn-base",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/ap-npc-manifest.json",
+          "squad/art-concepts/br-character/urak/urak-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md",
+            "recordId": "urak",
+            "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+          },
+          {
+            "path": "squad/art-concepts/br-boss/urak/DESIGN.md",
+            "recordId": "standard C1 boss form",
+            "commit": "399cd4a146d2c1496d1fee414bd5405398211c49"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+      }
     }
   ],
   "bindings": [
@@ -24926,6 +25754,94 @@
       "visibilityRef": "public",
       "assetId": "ap-vn.bg.town-plaza.fe2477176cde",
       "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+    },
+    {
+      "demandId": "demand.fullbody.bcast.vn.base",
+      "assetKey": "fullbody.bcast.vn.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:bcast",
+      "assetId": "fullbody.bcast.vn.base.3f2b55d903e9",
+      "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.bingsu.vn.base",
+      "assetKey": "fullbody.bingsu.vn.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:bingsu",
+      "assetId": "fullbody.bingsu.vn.base.4701548176ae",
+      "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.bogeul.vn.base",
+      "assetKey": "fullbody.bogeul.vn.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:bogeul",
+      "assetId": "fullbody.bogeul.vn.base.3afb823c07df",
+      "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.chief.vn.base",
+      "assetKey": "fullbody.chief.vn.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:chief",
+      "assetId": "fullbody.chief.vn.base.253c88b45ca2",
+      "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.cmd.vn.base",
+      "assetKey": "fullbody.cmd.vn.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:cmd",
+      "assetId": "fullbody.cmd.vn.base.7f80bbeeb479",
+      "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.hareuruk.vn.base",
+      "assetKey": "fullbody.hareuruk.vn.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:hareuruk",
+      "assetId": "fullbody.hareuruk.vn.base.08028d196a05",
+      "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.jangchang.vn.base",
+      "assetKey": "fullbody.jangchang.vn.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:jangchang",
+      "assetId": "fullbody.jangchang.vn.base.a4114137f60f",
+      "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.medic.vn.base",
+      "assetKey": "fullbody.medic.vn.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:medic",
+      "assetId": "fullbody.medic.vn.base.e0de8e6d19e6",
+      "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.p01Elder.vn.base",
+      "assetKey": "fullbody.p01Elder.vn.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:p01Elder",
+      "assetId": "fullbody.p01Elder.vn.base.3271a7045908",
+      "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.resident.vn.base",
+      "assetKey": "fullbody.resident.vn.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:resident",
+      "assetId": "fullbody.resident.vn.base.83a10fcbda64",
+      "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
+    },
+    {
+      "demandId": "demand.fullbody.urak.vn.base",
+      "assetKey": "fullbody.urak.vn.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:urak",
+      "assetId": "fullbody.urak.vn.base.eeb35c6aabbf",
+      "approvalRef": "squad/art-concepts/br-character/AP-NPC-FULLBODY.md#검수-적용-상태"
     }
   ]
 }
