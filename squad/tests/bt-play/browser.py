@@ -6,7 +6,7 @@ A. 제품 경로: 새 저장으로 /squad/ 를 열고 첫 화면 → 시작 → 
 R. 지역 대표판(BT_PLAY_REP): L-1까지 기존 owner fixture로 정착시키고(강화는 실제 코인으로 EXPECT까지 구매 시도)
    L을 실제 화면·제품 봇으로 1판 진행한다. 결과 화면 이후로는 가지 않는다.
 B. 화면 조합: Test Lab 전투(같은 렌더러·제품 콘텐츠)를 휴대폰 크기 캔버스로 키워
-   해상도(390×844 · 360×640 · 320×568) × 병력(11 · 50 · 205 · 1000) × 장면(진행 · 보스)을 찍는다.
+   해상도(390×844 · 360×640 · 320×568) × 병력(50 · 100 · 200 · 1000, 390은 저화질도) × 장면(진행 · 보스)을 찍는다.
 C. 움직임: 같은 장면을 짧은 간격으로 여러 장 찍어 이어 붙인다(발 위치·흔들림 확인용).
 
 화면 파일은 BT_PLAY_DIR에 남긴다. BT_PLAY_LOG_IMAGES=1이면 고른 화면을 작은 JPEG base64로 로그에 남긴다
@@ -403,21 +403,23 @@ def lab(browser, w, h, q, label):
 
 
 def views(browser):
+    # 아군 4종(병사 1 · 장교 10 · 장갑차 100 · 전차 1000)이 대형에 섞여 보이는 병력 50 · 100 · 200 · 1000을 고화질·저화질로 찍는다
     cases = []
     for (w, h) in ((390, 844), (360, 640), (320, 568)):
-        for n in (11, 50, 205, 1000):
-            cases.append((w, h, n, "stage", 1, 4500))
-        cases.append((w, h, 205, "boss", 15, 5500))
-        cases.append((w, h, 50, "boss", 5, 5000))
-    for w, h, n, sc, L, wait in cases:
-        q = f"level={L}&scenario={sc}&troops={n}&auto=1&speed=1&hdArt=1&lowq=0&hero=mungchi"
+        for n in (50, 100, 200, 1000):
+            for lq in ((0, 1) if w == 390 else (0,)):
+                cases.append((w, h, n, "stage", 1, 4500, lq))
+        cases.append((w, h, 205, "boss", 15, 5500, 0))
+        cases.append((w, h, 50, "boss", 5, 5000, 0))
+    for w, h, n, sc, L, wait, lq in cases:
+        q = f"level={L}&scenario={sc}&troops={n}&auto=1&speed=1&hdArt=1&lowq={lq}&hero=mungchi"
         ctx, page = lab(browser, w, h, q, f"lab{w}")
         page.wait_for_timeout(wait)
-        name = f"view-{w}x{h}-{sc}-L{L}-n{n}"
-        log = (w == 390) or (w == 320 and n in (50, 205)) or (sc == "boss" and w == 360)
+        name = f"view-{w}x{h}-{sc}-L{L}-n{n}" + ("-low" if lq else "")
+        log = (w == 390) or (w == 320 and n in (100, 200)) or (sc == "boss" and w == 360)
         png = shot(page, name, log=log, locator=page.locator("#cv"), width=390)
-        if Image and (w == 390 or (w == 320 and n in (11, 205))):
-            log_image(name + "-near", crop_png(png, (0.08, 0.50, 0.92, 0.95)), width=640, quality=72)
+        if Image and sc == "stage" and (w == 390 or (w == 320 and n in (100, 200))):
+            log_image(name + "-near", crop_png(png, (0.08, 0.50, 0.92, 0.95)), width=640, quality=78)
         info = page.evaluate("() => { const m = document.getElementById('meter').textContent; return m; }")
         report("view", {"name": name, "meter": info})
         ctx.close()
