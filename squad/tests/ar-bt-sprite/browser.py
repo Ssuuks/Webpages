@@ -180,7 +180,7 @@ with sync_playwright() as pw:
         page.select_option("#scenario", "foe")
         page.select_option("#foe", foe)
         page.locator("#troops").fill("50")
-        for speed, suffix in (("1", "normal"), ("0.5", "slow")):
+        for speed, suffix in (("1", "normal"), (".5", "slow")):
             page.select_option("#speed", speed)
             page.locator("#run").click()
             page.wait_for_function("document.getElementById('status').textContent.startsWith('실행')", timeout=10000)
