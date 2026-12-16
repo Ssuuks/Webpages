@@ -540,6 +540,7 @@ export function hdSheetSource(name, src, sh = SHEETS[name]) {
   const s = src.s | 0, pal = resolvePal(sh.pal);
   const loop = src.animation;
   const matrixLoop = src.preoutlined === true && loop?.mode === 'advance-fire';
+  if (loop && !matrixLoop) return null;
   if (matrixLoop && (src.frames.length !== 8 || !Number.isFinite(loop.fps) || loop.fps <= 0 || !Number.isInteger(loop.idle) || loop.idle < 0 || loop.idle >= 8)) return null;
   if (s < 1 || (!matrixLoop && src.frames.length !== sh.frames.length)) return null;   // s = 1: 원본이 1배 도트(보스 등) — 저화질에서도 그 칸을 쓴다
   for (let i = 0; i < src.frames.length; i++) {
@@ -665,7 +666,7 @@ export function createAtlas(opt = {}) {
     const pal = resolvePal(sh.pal);
     const lods = sh.lod || [1];
     const detail = new Set((sh.detail || ['K', 'W']).map((c) => pal[c]).filter(Boolean));
-    const outOf = (i, o) => (sh.outFrames ? sh.outFrames[i] : o !== undefined ? o : sh.out === undefined ? OUT : sh.out);
+    const outOf = (i, o) => (sh.outFrames ? sh.outFrames[i % sh.outFrames.length] : o !== undefined ? o : sh.out === undefined ? OUT : sh.out);
     const rec = { lods, frames: [], white: [], alts: {}, n: sh.frames.length, muzzle: sh.muzzle || null, live: false, pk };
     const variants = [['', pal, undefined]];
     if (sh.alts) {
