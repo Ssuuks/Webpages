@@ -1,6 +1,10 @@
 # UX-R — 전체 제품 UI 품질 개선 계획 (2026-12-15 KST)
 
-상태: **설계·참조본 승인 요청 / 제품 변경 없음**. 사용자 결정: 시안 양산 종료, 시안 포함 계획 수립. 기준 main `4e23e990053de4ea5698e84e4a30a9c0c560c4f0`; #396 HEAD `5f2b1452e12eab0a85aee5eaeb970849f1b4ae58` (Draft/open, exact CI 49445935896 success), #411 VD05 open, #415 모루 아트 open. 각 구현 시작 때 최신 main과 해당 PR의 실제 머지/인수 여부를 다시 확인한다.
+상태: **디자인 후속 단계로 이관 — UX-E05 기능 완료 후 UX-P 실행**.
+
+최신 2026-12-16 사용자 결정: [UX-E/UX-P 기능 우선 실행 계획](UX-FUNCTION-FIRST-PLAN.md)이 개발 순서와 단계별 합격 기준의 정본이다. 이 문서는 UX-P의 기존 디자인 실행 자료로 보존한다. 아래 R01~07과 디자인 P0/QA-08은 UX-P에서 적용하며, UX-E의 기능 목업·실제 엔진 연결·기능 검수에 시각 품질이나 디자인 캡처를 요구하지 않는다. 정상 동작하는 기능 및 기존 자산은 유지하고 디자인 재작업을 뒤로 이관한다. 기존 소유권/엔진 권위 유지.
+
+이전 설계 기록: 사용자 결정: 시안 양산 종료, 시안 포함 계획 수립. 기준 main `4e23e990053de4ea5698e84e4a30a9c0c560c4f0`; #396 HEAD `5f2b1452e12eab0a85aee5eaeb970849f1b4ae58` (Draft/open, exact CI 49445935896 success), #411 VD05 open, #415 모루 아트 open. 각 구현 시작 때 최신 main과 해당 PR의 실제 머지/인수 여부를 다시 확인한다.
 
 정본 연결: [전체 시안 31개·5개 검토 보드](ux-references/README.md) / [3제품 트랙](PRODUCT-TRACKS.md) / [기존 UX 통합](../UX-INTEGRATION.md) / [ART 운영](../base-remaster/ART-PIPELINE.md) / [공식 문장](../../art-concepts/common-emblem/README.md) / [ART-DELIVERY](../../art-concepts/ART-DELIVERY.json). UX-R은 공통 표현 품질 개선을 관리하는 작업 라벨이며 4번째 제품 트랙이나 새 엔진/SSOT를 만들지 않는다.
 
