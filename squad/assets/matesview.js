@@ -184,7 +184,7 @@ export function createMatesView(ctx) {
     const pairBox = document.getElementById('heroPair');
     pairBox.replaceChildren();
     const pair = pairLine(d, deckIds(d));
-    const pairOpen = !!pair && (ctx.pairAvailable?.(pair) ?? true);
+    const pairOpen = (ctx.showBondInHouse?.() ?? true) && !!pair && (ctx.pairAvailable?.(pair) ?? true);
     pairBox.hidden = !pairOpen;
     if (pairOpen) {
       const read = el('button', 'btn', `${pair.ids.map(id => MATES[id].name).join(' · ')} 대화 보기`);
@@ -209,7 +209,7 @@ export function createMatesView(ctx) {
     info.appendChild(el('p', 'hero-line mate-shout-detail', `스킬 외침 · “${shoutOf(d, id) || currentShout}”`));
     top.append(pf, info);
     box.appendChild(top);
-    const bond = bondProgress(d, id);
+    const bond = (ctx.showBondInHouse?.() ?? true) ? bondProgress(d, id) : null;
     if (bond) box.append(bond);
 
     const act = el('div', 'stack');
@@ -414,5 +414,5 @@ export function createMatesView(ctx) {
     if (r.first.length) body.push(firstLines(r.first));
     ctx.notice(r.n > 1 ? `호출 ${r.n}번 — 응답했어요!` : `${MATES[ids[0]].name}${ctx.ga ? ctx.ga(MATES[ids[0]].name) : '이'} 응답했어요!`, body.join('\n'), [{ label: '좋아요!', primary: true }]);
   }
-  return { renderHouse, renderRadio, renderJoinDetails, setView: (id) => { view = id; }, setRadio: (id) => { radioView = id; } };
+  return { renderBond: bondProgress, renderHouse, renderRadio, renderJoinDetails, setView: (id) => { view = id; }, setRadio: (id) => { radioView = id; } };
 }
