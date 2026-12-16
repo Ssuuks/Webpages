@@ -1,7 +1,7 @@
 // Decode a fixed-size, preoutlined palette matrix once into the existing HD atlas source.
 export function matrixHDSource({size,height=size,scale,anchor,palette,frames,animation}){
   if(!Number.isInteger(size)||size<1||!Number.isInteger(scale)||scale<1||size%scale||!Number.isInteger(height)||height<1||height%scale||
-     !Array.isArray(anchor)||anchor.length!==2||anchor.some((v,i)=>!Number.isInteger(v)||v<0||v>=(i===0?size:height)||v%scale)||
+     !Array.isArray(anchor)||anchor.length!==2||anchor.some((v,i)=>!Number.isInteger(v)||v<0||v>=(i?height:size)||v%scale)||
      !Array.isArray(frames)||!frames.length||!palette||typeof palette!=='object') throw new Error('matrix dimensions/anchor');
   const colors=new Map();
   for(const [key,hex] of Object.entries(palette)){
