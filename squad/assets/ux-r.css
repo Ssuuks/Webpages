@@ -430,3 +430,40 @@
 :is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrResult,#scrPause,#scrNotice,#scrRaid,#scrRaidRes) .btn:not(.small):not(.ux-bond-stage):not(.buy),
 #scrCard .card-go {background-color:transparent;border:0;border-radius:0;box-shadow:none}
 #scrHero #heroDetail .portrait img {border:0;outline:0;box-shadow:none}
+
+/* Notice pilot: #430 manifest candidates, original PNGs; no physical slicing.
+   Source panel 448x186: 27px insets, drawn at half scale.
+   Source compact button 101x47: 12px left/right, full height preserved.
+   The pseudo-element is the only button artwork. The DOM hit target is separate. */
+#scrNotice > .sheet {
+  background:none; border:14px solid transparent;
+  border-image:url('./ui/panels/panel-plain-navy.png') 27 fill stretch;
+  border-radius:0; padding:12px;
+}
+#scrNotice > .sheet:focus {outline:none}
+#scrNotice #noticeBtns {gap:8px}
+#scrNotice #noticeBtns > .btn {
+  position:relative; isolation:isolate; min-height:56px; min-width:48px;
+  padding:10px 16px; background:none; border:0; border-radius:0; box-shadow:none;
+  color:#fff4db; font-family:var(--ui-font); text-shadow:none;
+}
+#scrNotice #noticeBtns > .btn::before {
+  content:''; position:absolute; z-index:-1; pointer-events:none;
+  top:50%; left:0; right:0; height:47px; transform:translateY(-50%);
+  box-sizing:border-box; border-style:solid; border-color:transparent; border-width:0 12px;
+  border-image:url('./ui/buttons/button-compact-navy.png') 0 12 fill stretch;
+}
+#scrNotice #noticeBtns > .btn.primary {color:#30200f}
+#scrNotice #noticeBtns > .btn.primary::before {
+  border-image-source:url('./ui/buttons/button-compact-ivory.png');
+}
+#scrNotice #noticeBtns > .btn:disabled {color:#fff4db}
+#scrNotice #noticeBtns > .btn:disabled::before {
+  border-image-source:url('./ui/buttons/button-compact-disabled.png');
+}
+#scrNotice #noticeBtns > .btn:focus-visible {outline:2px solid var(--amber);outline-offset:2px}
+@media(forced-colors:active) {
+  #scrNotice > .sheet {background:Canvas;border:1px solid CanvasText}
+  #scrNotice #noticeBtns > .btn {background:ButtonFace;color:ButtonText;border:1px solid ButtonText}
+  #scrNotice #noticeBtns > .btn::before {display:none}
+}

@@ -445,7 +445,19 @@ function notice(title, text, buttons) {
     box.appendChild(el);
   }
   $('scrNotice').hidden = false;
-  setTimeout(() => { const f = box.querySelector('.primary') || box.firstChild; if (f) f.focus({ preventScroll: true }); }, 30);
+  // On touch devices focus the dialog, not its artwork button. Keyboard users
+  // can still Tab into the real buttons and receive the normal focus ring.
+  const dialog = $('scrNotice').querySelector('.sheet');
+  dialog.tabIndex = -1;
+  dialog.setAttribute('role','dialog');
+  dialog.setAttribute('aria-labelledby','noticeTitle');
+  dialog.setAttribute('aria-describedby','noticeText');
+  setTimeout(() => {
+    if ($('scrNotice').hidden) return;
+    const touch = globalThis.matchMedia?.('(pointer: coarse)').matches;
+    const f = touch ? dialog : box.querySelector('.primary') || box.firstChild;
+    if (f) f.focus({ preventScroll: true });
+  }, 30);
 }
 
 /* ---------- 화면 전환 ---------- */
