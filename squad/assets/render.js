@@ -822,14 +822,17 @@ export function createRenderer(cvs, opt = {}) {
   const biomeCache = createBiomeCache(atlas, BIOME_KEEP, { ready, sheetsOf: biomeSheets, groupOf: biomeGroup, now: () => curBid, before: (names) => Promise.race([hdSrc.load(names), new Promise((r) => setTimeout(r, 1500))]) });   // 원본이 멈춰도 지역 굽기를 막지 않는다
   let touchedBid = '';
   /* 지역 원경·중경·도로 판(AP-BT P02~P06): 그 지역을 처음 준비하거나 그릴 때 한 번 받아 땅에 건넨다. 오기 전·못 받으면 예전 지형 */
-  const envAsked = new Set(), envReady = new Map();
-  let farPilot = null, farPilotAsked = false;
+  const envAsked = new Map(), envReady = new Map();
+  let farPilot = null, farPilotTask = null;
   function wantFarPilot(b) {
-    if (b.terrainArt !== 'sand-pass' || farPilotAsked || typeof Image !== 'function') return;
-    farPilotAsked = true;
-    const img = new Image(); img.decoding = 'async';
-    img.onload = () => { farPilot = img; dirty = true; };
-    img.src = './assets/town/story-p01-pass.webp';
+    if (b.terrainArt !== 'sand-pass' || typeof Image !== 'function') return;
+    if (!farPilotTask) farPilotTask = new Promise(resolve => {
+      const img = new Image(); img.decoding = 'async';
+      img.onload = () => { farPilot = img; dirty = true; resolve(true); };
+      img.onerror = () => resolve(false);
+      img.src = './assets/town/story-p01-pass.webp';
+    });
+    return farPilotTask;
   }
   function drawFarPilot(b) {
     if (!farPilot || b.terrainArt !== 'sand-pass' || !atlas.hdOn || quality === 'low') return;
@@ -846,9 +849,12 @@ export function createRenderer(cvs, opt = {}) {
   }
   function wantEnv(b) {
     const k = b && b.terrainArt;
-    if (!k || envAsked.has(k) || !hdSrc.hasEnv(k)) return;
-    envAsked.add(k);
-    hdSrc.loadEnv(k).then((env) => { if (!env) return; envReady.set(k, env); if (atlas.hdOn) ground.setEnv(k, env); dirty = true; });
+    if (!k || !hdSrc.hasEnv(k)) return;
+    if (!envAsked.has(k)) envAsked.set(k, hdSrc.loadEnv(k).then((env) => {
+      if (!env) return;
+      envReady.set(k, env); if (atlas.hdOn) ground.setEnv(k, env); dirty = true;
+    }));
+    return envAsked.get(k);
   }
   const prepBiome = (bid) => { wantEnv(BIOME[bid]); return biomeCache.prep(bid); };
   const prepBoss = (bid, sortie) => {
@@ -892,6 +898,24 @@ export function createRenderer(cvs, opt = {}) {
       cutArt.set(id, r);
     }
     return r.ok ? r.img : null;
+  }
+  // Wait for the actual renderer-owned image/atlas work, not a second asset registry.
+  function prepareEntryArt(s) {
+    const bid = biomeOf(s.L || 1).id;
+    const bio = BIOME[bid] || BIOME.desert;
+    const tasks = [ready, prepBiome(bid), prepBoss(bid, s)];
+    if (s.mode !== 'raid') tasks.push(wantEnv(bio), wantFarPilot(bio));
+    if (s.hero?.id) {
+      cutImage(s.hero.id);
+      const img = cutArt.get(s.hero.id)?.img;
+      if (img?.decode) tasks.push(img.decode());
+    }
+    if (s.mode === 'raid') {
+      for (const img of [raidAtlas, raidSky, paintedGates]) {
+        if (img?.decode) tasks.push(img.decode());
+      }
+    }
+    return Promise.allSettled(tasks);
   }
   let bossCut = null;    // 보스 등장 띠 { t }
   let tagL = -1, tagCycle = 1, bossTag = '', shownBossDef = null, bossBandOf = null, bossTitle = null, bossTitleKey = '';   // 이 레벨의 보스 등급과 미리 그린 이름 띠
@@ -5501,7 +5525,7 @@ export function createRenderer(cvs, opt = {}) {
     get hitbox() { return hitboxOn; },
     get hd() { return { on: atlas.hdOn, density: atlas.density, enabled: hdSrc.enabled, sheets: hdSrc.names(), loaded: hdSrc.loaded, failed: hdSrc.failed, baked: hdSrc.names().filter((n) => atlas.isHD(n)) }; },
     get bossIntroActive() { return bossCut !== null; },
-    portrait, petFace, icon, ready, prepBiome, prepBoss, burst: burstCompat, float: floatCompat,
+    portrait, petFace, icon, ready, prepBiome, prepBoss, prepareEntryArt, burst: burstCompat, float: floatCompat,
     get info() {
       return {
         BW, BH, K, dpr, cssPer, pixelScale, bufferW: BW * pixelScale, bufferH: BH * pixelScale, quality, frozen: frozenSet || stillFor > 0.25, reduce, pages: atlas.pages.length,
