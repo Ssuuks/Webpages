@@ -10,7 +10,7 @@ test('runtime definitions match approved sources + staged visuals',()=>{
  assert.equal(buildProduct(),read('assets/catalog/narrative-product.js'));
  const defs=productNarrativeDefinitions();
  assert.equal(defs.length,manifest.entries.length);
- assert.equal(defs.length,302);
+ assert.equal(defs.length,304);
  assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>e.source.approval==='VN-I02-user-approved-C1'));
  for(const d of defs){
   assert.equal(d.namespace,'narrative-scene');
@@ -38,9 +38,9 @@ test('source edits and duplicate or misaligned stage IDs fail closed',()=>{
  const bad=structuredClone(manifest);bad.entries[0].visuals.pop();
  assert.throws(()=>makeDefinitions(bad,read,()=>36,()=>{}),/Frame\/visual count mismatch/);
 });
-test('all 302 scenes use authored VN-I03 direction data in the product catalog',()=>{
+test('all 304 scenes use authored VN-I03 direction data in the product catalog',()=>{
  const defs=productNarrativeDefinitions();
- assert.equal(manifest.entries.length,302);
+ assert.equal(manifest.entries.length,304);
  assert.ok(manifest.entries.every(e=>e.visualDirection==='VN-I03'),manifest.entries.filter(e=>e.visualDirection!=='VN-I03').map(e=>e.id).join(', '));
  for(const e of manifest.entries){
   const def=defs.find(d=>d.id==='narrative-scene:'+e.id);
@@ -60,7 +60,6 @@ test('approved spoken lines survive parsing and cmd never receives a portrait sl
 test('scenario production notes stay out of runtime dialogue while neighboring narration remains',()=>{
  const frameText=id=>productNarrativeDefinitions().find(d=>d.id==='narrative-scene:'+id).data.frames.map(f=>f.text).join('\n');
  const cases=[
-  ['p01_ep3','보리와 현장 의료 인력·환자는 부대와 함께 길을 떠난다.'],
   ['dawn1_2','대왕 빙수가 근무 자리를 지킨다.'],
   ['c1p03_ep7','이번엔 먹을 거 찾으러 가자!'],
   ['c1p04_ep6','이슬이 잠깐 멈칫한다.'],
@@ -68,6 +67,47 @@ test('scenario production notes stay out of runtime dialogue while neighboring n
  ];
  const text=cases.map(([id,neighbor])=>{const content=frameText(id);assert.ok(content.includes(neighbor),id+' neighboring prose');return content;}).join('\n');
  for(const note of ['정확한 구조 인원은 판 결과와 독립적으로 단정하지 않음','판 안 대사 없음','미현장 시 생략','과거 가족 대체/입양/연애 아님','P04 인수·중복 금지'])assert.ok(!text.includes(note),note);
+});
+test('C1 arrival and finale scenes run only in their authored phase',()=>{
+ const defs=productNarrativeDefinitions(),scene=id=>defs.find(d=>d.id==='narrative-scene:'+id).data;
+ const max=(id)=>scene(id).condition.children.find(x=>x.metric?.kind==='max-cleared-level')?.value;
+ const text=id=>scene(id).frames.map(f=>f.text).join('\n');
+ assert.equal(scene('p01_ep2').trigger,'card');
+ assert.equal(scene('p01_ep2').frames.length,5);
+ assert.ok(!text('p01_ep2').includes('자발적으로 동행'));
+ assert.ok(!text('p01_ep2').includes('다음엔 네가 앞장서'));
+ assert.equal(scene('join_fox').trigger,'event');
+ assert.ok(scene('join_fox').condition.children.some(x=>x.metric?.kind==='trigger-event'&&x.value==='join:fox'));
+ assert.ok(text('join_fox').includes('다음엔 네가 앞장서'));
+ assert.equal(scene('p01_ep3').trigger,'card');
+ assert.ok(text('p01_ep3').includes('길 좀 열어 주세요'));
+ assert.ok(!text('p01_ep3').includes('부대는 고개 보건소'));
+ assert.equal(scene('br_bori_discover').trigger,'after');
+ assert.equal(max('br_bori_discover'),10);
+ assert.equal(scene('c1p02_ep2').frames.length,2);
+ assert.ok(!text('c1p02_ep2').includes('승리 뒤'));
+ assert.equal(scene('c1p02_ep2_after').trigger,'after');
+ assert.equal(max('c1p02_ep2_after'),25);
+ assert.ok(scene('join_nabi').condition.children.some(x=>x.metric?.kind==='trigger-event'&&x.value==='join:nabi'));
+ assert.equal(scene('c1p03_ep4').trigger,'card');
+ assert.ok(!text('c1p03_ep4').includes('금관 파괴'));
+ assert.equal(scene('c1p03_ep4_after').trigger,'after');
+ assert.equal(max('c1p03_ep4_after'),55);
+ for(const [id,L] of [['c1p04_ep6',75],['c1p05_ep6',95]]){
+  assert.equal(scene(id).trigger,'after',id);
+  assert.equal(max(id),L,id);
+ }
+});
+test('all generated frame text is free of authored production instructions',()=>{
+ const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
+ assert.equal(frames.length,1310);
+ const blocked=[
+  '미편성·미보유 시에도 목격 내용을 전달받아 성립하는 대안 적용',
+  '정확한 구조 인원은 판 결과와 독립적으로 단정하지 않음',
+  '실제 판 결과와 독립 구조 인원 단정 금지',
+  'HOLD','집필 지침','runtimeMapping','sceneID','VN-I03','C1-P01','C2 공개 가드',
+ ];
+ for(const note of blocked)assert.ok(!frames.some(f=>f.text.includes(note)),note);
 });
 test('the 17 named-boss aftermath links use general forms and six regional conclusions use king forms',()=>{
  const defs=productNarrativeDefinitions(),entries=manifest.entries;

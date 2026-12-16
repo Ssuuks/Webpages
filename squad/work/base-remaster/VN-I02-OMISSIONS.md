@@ -2,14 +2,23 @@
 
 ## Delivered
 
-- Compiled 302 playable scene definitions (60 C1 main scenario scenes and 242 cast scenes: 14 lifecycle/join, 43 bond, 159 daily, 26 camp).
+- Compiled 304 playable scene definitions (62 C1 main scenario scenes and 242 cast scenes: 14 lifecycle/join, 43 bond, 159 daily, 26 camp).
 - Scenario sources are exact blocks from SCENARIO.md; cast scene prose is read from owner Markdown. C1 cast selection records the user's VN-I02 approval in the intake while leaving owner Markdown unchanged. Dialogue remains verbatim; authoring directions are filtered from narration, and inline named speech is assigned to its source speaker.
-- VN-I03 visual direction covers all 302 scenes and 1312 dialogue frames. Refreshes retain authored visuals by unique speaker-and-text matches; ambiguous or changed frames are regenerated without shifting adjacent reviewed direction.
+- VN-I03 visual direction covers all 304 scenes and 1310 dialogue frames. Refreshes retain authored visuals by unique speaker-and-text matches; ambiguous or changed frames are regenerated without shifting adjacent reviewed direction.
 - Runtime trigger conditions are derived from the source anchors and existing game facts. Each output frame has a Manifest region, background, actor slots and one of the five supported expressions.
 - Scene totals by Manifest region: C1-P01: 85, C1-P02: 62, C1-P03: 33, C1-P04: 44, C1-P05: 39, C1-P06: 39. TestLab and the product scene engine read the same generated catalog.
 - The shipped backgrounds match Manifest regionId P01–P06; town states use town-plaza, town-night, town-lit and town-campfire.
 - All nine playable C1 cast members have adopted full-body expression art. Ten NPC/support portraits and all 12 #458 general/king boss forms are linked from approved manifests. Boss form stays separate from expression. Commander art remains in its art manifest only; `cmd` is excluded from every VN actor slot.
 - Seventeen post-battle scenes now bridge the scheduled non-final named-boss encounters; each uses the general form. The six approved regional endings use king form and retain their authored outcomes.
+
+## Independent review follow-up
+
+- The L5/L10 P01 card scenes, L5/L10 aftermath scenes, P02 L10 aftermath, and P03 L20 aftermath are phase-separated. P04/P05 final scenes remain post-clear. Scene trigger tests cover these and the full product frame set.
+- Removed the authoring note from `dawn1_1`; regression checks scan all 1310 product frames for that note and other known production directions while preserving approved dialogue.
+- Mobile product progression passed for a fresh prologue, L1, P01 L5/L10/L15 battles, post-battle VN, fox join, P01 settlement, town entry, and the next P02 sortie card. The L5/L10/L15 runs used the normal battle screen, IndexedDB settlement, VN next/skip and reload paths.
+- Product storyview captures checked 39 scene screens at 390×844, 360×640 and 320×568, including all 17 general-boss aftermath links and six final forms. Static source validation confirms general/king separation and that `cmd` never occupies an actor slot.
+- Local verification: narrative build `--check` and all 34 `squad/tests/ar-*/unit.mjs` jobs pass. Service-worker/cache version, `PATCH.ver`, and `RULES.md` are aligned at v2.112.12.
+- Full manual progression of every region and optional route is not part of the smoke evidence. The camp and bond-read fixture runners still need their pre-settlement/continuation setup corrected before they can verify those optional product routes.
 
 ## Remaining manuscript and art gaps
 
