@@ -131,3 +131,78 @@ test('BG3-02 square loose formation covers small and dense squads without scalin
 });
 
 import './hero-unit.mjs';
+
+import {createSquad,periodicHeal,periodicHealRate} from '../../assets/battle/squad.js';
+import {hudStatusModel,bossHudModel,mountLiveStatus} from '../../assets/battle/hud-status.js';
+import {syncCampaignView} from '../../assets/battle/campaign-view.js';
+test('BG3 HUD periodic recovery reads the actual pipeline without spending the pool',()=>{
+  const def={start:30,nMax:100},sq=createSquad(def);
+  sq.recoveryByCause={contact:36};sq.pool=36;
+  const pipe={at:k=>k==='heal.periodic'?[{v:1.2},{v:.3}]:k==='heal.mul'?[{v:2}]:[]};
+  const before=structuredClone(sq);
+  assert.equal(periodicHealRate(sq,def,pipe),3);
+  assert.deepEqual(sq,before);
+  assert.equal(periodicHeal(sq,def,pipe,1),3);
+  assert.deepEqual([sq.pool,sq.n],[33,33]);
+  assert.equal(periodicHealRate({...sq,pool:0},def,pipe),0);
+  assert.equal(periodicHealRate({...sq,n:100},def,pipe),0);
+  assert.equal(periodicHealRate({...sq,wiped:true},def,pipe),0);
+  assert.equal(periodicHealRate(sq,def,{at:()=>[]}),0);
+});
+test('BG3 HUD timed effects use real remaining duration and source targets',()=>{
+  const mod={mod:'bmod:test',owner:'skill',src:'bhero:mungchi',left:3.21,effects:[
+    {kind:'attack.mul',src:['body','special']},{kind:'attack.speed',src:['special'],targetIds:['bspecial:sniper']}]};
+  const s={phase:'run',squad:{pool:33,recoveryRate:3},timedMods:[mod,{...mod,left:null}]};
+  const v=hudStatusModel(s);
+  assert.deepEqual([v.pool,v.rate,v.effects.length],[33,3,2]);
+  assert.equal(v.effects[0].label,'본대·특수병 화력 강화');
+  assert.match(v.effects[1].label,/저격|특수병/);
+  assert.equal(v.effects[0].left,3.3);
+  assert.equal(hudStatusModel({...s,squad:{pool:0,recoveryRate:3}}).rate,0);
+  assert.deepEqual(hudStatusModel({...s,timedMods:[{...mod,left:0}]}).effects,[]);
+  assert.equal(hudStatusModel({...s,timedMods:[{...mod,left:5}]}).effects[0].left,5);
+  assert.deepEqual(hudStatusModel({...s,phase:'won'}).effects,[]);
+});
+test('BG3 HUD boss warning, firing, cancel, stagger and death consume actual projection',()=>{
+  const s={L:15,phase:'arena',t:10,boss:{hp:100,patternRoles:['slam','charge']},
+    newTelegraphs:[{source:'boss',pat:0}],bossPatternFired:[-1,10.35]};
+  assert.deepEqual(bossHudModel(s).map(e=>e.state),['warn','fire']);
+  assert.deepEqual(bossHudModel({...s,boss:{...s.boss,stun:1}}).map(e=>e.state),['stun']);
+  assert.deepEqual(bossHudModel({...s,newTelegraphs:[],bossPatternFired:[]}),[]);
+  assert.deepEqual(bossHudModel({...s,boss:{...s.boss,dead:true}}),[]);
+});
+test('BG3 HUD repeated read-only projection does not change the actual BR run',async()=>{
+  const {labContent,launchLab}=await import('../../testlab/encounter.js');
+  const config={level:1,scenario:'empty',troops:50,hero:'bori',charged:true};
+  const a=launchLab(labContent,config),b=launchLab(labContent,config);
+  let seen=false;
+  for(let i=0;i<90;i++){
+    const input={dir:0,skill:i===0};
+    a.session.step(input);b.session.step(input);
+    syncCampaignView(a.screen,a.session,{events:true});
+    const v=hudStatusModel(a.screen);bossHudModel(a.screen);
+    if(v.effects.some(e=>e.label.includes('피해 감소')))seen=true;
+  }
+  assert.ok(seen,'Bori timed skill reached HUD from BR');
+  assert.deepEqual(a.session.view(),b.session.view());
+  assert.deepEqual(a.session.checkpoint(),b.session.checkpoint());
+});
+
+test('BG3 HUD suppresses only live status during skill cut-in and restores current values',()=>{
+  const make=()=>({children:[],dataset:{},hidden:false,textContent:'',classList:{
+    values:new Set(),add(k){this.values.add(k);},toggle(k,v){if(v)this.values.add(k);else this.values.delete(k);},contains(k){return this.values.has(k);}
+  },append(...items){this.children.push(...items);},replaceChildren(...items){this.children=items;},
+  get lastElementChild(){return this.children.at(-1);}});
+  const old=globalThis.document;globalThis.document={createElement:make};
+  try{
+    const root=make(),update=mountLiveStatus(root);
+    const s={phase:'run',squad:{pool:36,recoveryRate:1.5},timedMods:[]};
+    update(s);assert.equal(root.hidden,false);assert.equal(root.classList.contains('live-hud-skill-intro'),false);
+    update(s,true);assert.equal(root.classList.contains('live-hud-skill-intro'),true);
+    update({...s,squad:{pool:31,recoveryRate:1.5}},true);
+    assert.equal(root.children[0].children[0].textContent,'회복 가능 31명');
+    update({...s,squad:{pool:31,recoveryRate:1.5}},false);
+    assert.equal(root.classList.contains('live-hud-skill-intro'),false);
+    update({...s,phase:'won'});assert.equal(root.hidden,true);
+  }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
+});

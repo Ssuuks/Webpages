@@ -829,6 +829,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <link rel="stylesheet" href="./assets/settlement.css">
 <link rel="stylesheet" href="./assets/vn-surfaces.css">
 <link rel="stylesheet" href="./assets/ux-r.css">
+<link rel="stylesheet" href="./assets/battle/hud-status.css">
 <style>
 /* Functional village: static illustration and one responsive menu list. */
 #scrLanding { justify-content: space-between; align-items: center; padding: 48px 16px 20px; background: linear-gradient(transparent 48%, rgba(9,18,34,.92)), url('./assets/ux-r-art/ux-r-title-mungchi-v01.webp') center top / contain no-repeat #20191a; }
@@ -854,16 +855,14 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <body>
 <canvas id="cv" aria-label="게임 화면"></canvas>
 
-<div id="hud" hidden>
-  <div class="hud-top">
-    <div class="hud-lvl"><span id="hudLbl">레벨</span> <span id="hudL">1</span> <span id="hudTime" hidden role="timer"></span></div>
+<div id="hud" class="live-hud-product" hidden>
+  <div class="hud-top"><div class="hud-goal">
     <div class="prog" aria-hidden="true"><i id="hudBar"></i></div>
-    <span class="skull" aria-hidden="true">☠</span>
-    <span class="hud-coins coinchip" id="hudCoins" role="img" aria-label="코인 0">0</span>
-    <button id="btnPause" aria-label="일시정지" title="일시정지 (Esc)"></button>
-  </div>
-  <div id="bossBar" hidden><span id="bossName">보스</span><span id="bossPats" class="boss-pats" aria-label="보스 패턴"></span><div class="bar"><b id="bossGhost"></b><i id="bossFill"></i></div><span id="bossEta" hidden role="timer"><span id="bossEtaT"></span></span></div>
-  <div id="spChips" aria-label="함께하는 특수병"></div>
+    <div id="bossBar" hidden><span id="bossName">보스</span><span id="bossPats" class="boss-pats" aria-label="보스 패턴"></span><div class="bar"><b id="bossGhost"></b><i id="bossFill"></i></div><span id="bossEta" hidden role="timer"><span id="bossEtaT"></span></span></div>
+  </div><button id="btnPause" aria-label="일시정지" title="일시정지 (Esc)"></button></div>
+  <div id="hudLiveStatus" hidden></div>
+  <div id="hudBossNear" hidden></div>
+  <div class="hud-bottom"><div class="hud-basic"><div class="hud-lvl"><span id="hudLbl">레벨</span> <span id="hudL">1</span> <span id="hudTime" hidden role="timer"></span></div><span id="hudRegion"></span><span class="hud-coins coinchip" id="hudCoins" role="img" aria-label="코인 0">0</span></div><div id="spChips" aria-label="함께하는 특수병"></div></div>
 </div>
 <button id="skillBtn" hidden aria-label="대장 스킬"><span class="face" id="skillFace"></span><span class="lbl" id="skillLbl">스킬</span></button>
 <div id="tut" hidden><div class="hands"><span class="hand"></span><span class="hand"></span></div><p id="tutText">화면을 누른 채 옆으로 끌어 이동</p></div>

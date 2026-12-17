@@ -833,6 +833,8 @@ export function createRenderer(cvs, opt = {}) {
   const font = createFont(atlas);
   const ground = createGround();
   let BW = 0, BH = 0, VW = 0, VH = 0, K = 1, dpr = 1, cssPer = 1, cssW = 0, cssH = 0;
+  let liveHud=false,bossHudAnchor=null;
+  function setLiveHud(on){const next=!!on;if(next!==liveHud){liveHud=next;bossHudAnchor=null;dirty=true;}}
   let img = null, u32 = null, pixelScale = 1;
   const groundView = makeView();
   let quality = 'high';
@@ -1180,6 +1182,7 @@ export function createRenderer(cvs, opt = {}) {
   }
 
   function reset() {
+    bossHudAnchor=null;
     vfxBinding?.reset();bg3Anchors.clear();
     raidEntry = null;
     raidFacilities = {}; raidFacilityDrawn = []; facilityFx=[]; facilityEvents=0; facilityStates=[]; facilityOwnedDrawn=[]; facilityEventTypes={};
@@ -3493,6 +3496,10 @@ export function createRenderer(cvs, opt = {}) {
     const white = b.hp > 0 ? flashBoss.on(-1, b.hitT, s.t, time, reduce) : !reduce && !!bossDeath && (dt0 < 0.05 || (dt0 > 0.4 && dt0 < 0.45));
     const scale = projectedScale(want);
     atlas.draw(ctx, body, spriteFrame, px, py, 0, body === bs && b.enraged ? 'rage' : '', scale);
+    // Read-only screen anchor from the exact interpolated boss draw (including shake).
+    if(liveHud&&b.hp>0&&!b.dead){const x=px*cssPer,y=py*cssPer;
+      if(x>=0&&x<=cssW&&y>=0&&y<=cssH)bossHudAnchor={x:Math.round(clamp(x,Math.min(90,cssW/2),Math.max(cssW-90,cssW/2))),y:Math.round(clamp(y+8,0,Math.max(0,cssH-54)))};
+    }
     if (white) {
       const ga = ctx.globalAlpha;
       ctx.globalAlpha = ga * 0.5;
@@ -4053,7 +4060,7 @@ export function createRenderer(cvs, opt = {}) {
     fOpt.size = 'big'; fOpt.scale = 2; fOpt.fill = '#FFFFFF'; fOpt.out = OUT;
     font.draw(ctx, text, P.x, y + h / 2, fOpt);
     // 94절 치료 중: 의무병·보리가 되살릴 병사(회복 풀)가 있으면 숫자 오른쪽에 초록 십자 + '+N' — 돌아올 만큼, 돌아올수록 준다(되살아나는 중이면 반짝)
-    if (q.pool >= 1) {
+    if (!liveHud && q.pool >= 1) {
       const pt = '+' + shortN(Math.floor(q.pool)), pw = font.measure(pt, 'small') + 11, ph = 11, px = x + w + 2, py = Math.round(y + h / 2 - ph / 2);
       ctx.fillStyle = '#1E5A2E'; ctx.fillRect(px + 1, py, pw - 2, ph); ctx.fillRect(px, py + 1, pw, ph - 2);
       ctx.fillStyle = time - healT < 0.25 ? '#3FA65A' : '#2E7A42'; ctx.fillRect(px + 1, py + 1, pw - 2, ph - 2);
@@ -5472,7 +5479,7 @@ export function createRenderer(cvs, opt = {}) {
     if (frozen && !dirty) return;
     dirty = false;
     const rdt = frozen ? 0 : Math.min(0.1, Math.max(0, dt));
-    bg3Muzzles=0;productVfxCost=0;bg3Anchors.clear();
+    bg3Muzzles=0;productVfxCost=0;bg3Anchors.clear();bossHudAnchor=null;
     selectVfx(s);
     if(productVfx)bg3Fx?.consume(s,[],time);
     prevTime = time;
@@ -5730,6 +5737,8 @@ export function createRenderer(cvs, opt = {}) {
     get hitbox() { return hitboxOn; },
     get hd() { return { on: atlas.hdOn, density: atlas.density, enabled: hdSrc.enabled, sheets: hdSrc.names(), loaded: hdSrc.loaded, failed: hdSrc.failed, baked: hdSrc.names().filter((n) => atlas.isHD(n)) }; },
     get bossIntroActive() { return bossCut !== null; },
+    get skillIntroActive() { return cut !== null; },
+    setLiveHud,get bossHudAnchor(){return bossHudAnchor?{...bossHudAnchor}:null;},
     portrait, petFace, icon, ready, prepBiome, prepBoss, burst: burstCompat, float: floatCompat,
     get info() {
       return {

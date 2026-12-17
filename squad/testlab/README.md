@@ -64,3 +64,12 @@
 - 독립 시각 fixture이며 실제 BR 세션/제품 저장/보상과 연결하지 않는다. 시연 탄속·사격 간격·병력별 수량은 제품 규칙이 아니다. 특히 단독 샷건 1발은 시각 승인 예외이며 기존 본대의 실제 N발 규칙을 변경하지 않았다. Test Lab 실제 전투 및 제품 화면에서의 VFX 전환은 미완료. #485의 동일 파일 작업을 피하기 위해 현 PR에서 index.html 메뉴는 변경하지 않는다.
 - 후속 BG3-08 실제 연결: projection의 ability/source/좌표를 사용하고 발사 주체별 총구와 실제 피해/착탄/회복/영역 이벤트를 연결한다. 전투엔진이 N·탄속·충돌·수치를 소유하고 VFX는 좌표·정규화 시간·크기·방향·색상만 소비한다. 시연용 산포·가속·교차 경로를 계산에 이식하지 않는다. 보병 스프라이트에 이미 포함된 화염·탄피·반동은 중복 렌더하지 않는다. 실제 Test Lab의 공통 경로에서 검증하고 BG3-11 승인 전에 제품 기본 렌더러를 전환하지 않는다.
 - 검증: 승인 단일 HTML 및 동일 모듈을 data URL로 불러온 ESM 재생기에서 Chromium 320×568 / 360×640 / 390×844, 31개 효과/8개 총기, 샷건 1명 1발/100명 12발, 소총·중기관총·정밀소총 전환, JS 오류 없음 확인. 파일 URL과 임의 테스트 도메인 탐색은 실행환경 정책으로 차단되어 GitHub Pages 상대경로 실배포는 미검증. 실제 제품 A/B·FPS·Galaxy·독립검수 별도.
+
+## BG3-09 — 본편/검수 공통 실시간 HUD (2026-12-17 사용자 지시)
+- 기준 main `9e01611`, #487 `3d6563f`의 승인 배치·스킬 크기·도트 표현을 선별 인수. 본 PR이 #487을 대체하므로 중복 머지하지 않는다. #460/#490/#491과 병행: 특히 main.js/render.js/testlab/combat.js/runtime.js는 병행 작업 머지 시 재정합화 필요.
+- [P01 통합 HUD 검수](index.html?pilot=1&bg3ux=1&bg3Ranks=1&bg3Heroes=1&bg3foe=1&bg3boss=1&bg3Field=1&level=15&hero=bori&special=medic&troops=50&hold=1), `bg3ux=0` 대조. 실제 본편 `squad/index.html`과 동일한 status 표시 모듈을 사용한다. 그래픽 엔진의 BG3-11 전체 전환은 별개.
+- 회복 가능 병력: 기존 `squad.pool` → projection → campaign-view. 자동 회복속도: squad.js의 periodicRate/healAmount 공용 계산, runtime.view → projection.squad.recoveryRate. 읽기만 하며 applyHeal을 호출하지 않는다. 풀 0/상한/전멸/비활성 phase에서 0. 즉발 회복·시설의 별도 복귀·증원과 누적량은 합산하지 않는다.
+- 시간제 효과: state.mods 중 left>0의 기존 catalog effect.kind/src/targetIds 및 left를 projection으로 전달. HUD는 효과명/대상/남은 시간만 표시. 영구 패시브 제외. 신규 수치/저장/상태 원장 없음.
+- 보스: 실제 telegraph/pattern fired/staggerUntil을 활용한다. 렌더러의 실제 보스 발 위치/카메라에서 CSS anchor를 얻어 도트+이름을 표시한다. 기존 컷인 상태를 따른다. 확대 없는 발광과 일시정지, 보스 격파·취소 시 제거. 기존 본대 풀 표시 및 상단 보스 패턴 표시 중복 제거. 상단 보스 체력은 유지.
+- 제외: main 및 #490에서 b.acc는 일반 경직 누적량이며 돌진 저지 전용 판정/진행률이 확인되지 않아 별도 게이지를 만들지 않았다. 기존 경직 별 연출은 유지. 효과 배율은 임의 계산하지 않는다.
+- 검증: 저장소 readback 기반 실제 함수 본문 단독 실행 17개 확인 통과(회복/조회 무변경/만료/재발동/대상/예고·발동·취소·경직·격파). `node --test squad/tests/ar-bg3/unit.mjs`에 실제 BR 동일 입력/반복 조회 체크포인트 일치 포함 회귀시험을 추가했다. 전체 ESM·실제 Chromium 320/360/390, 본편 캡처, 실기 및 CI는 미실행/미확인. 머지 전 독립검증 HOLD.

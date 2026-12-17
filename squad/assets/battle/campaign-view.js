@@ -52,7 +52,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   const p=session.view(), q=screen.squad, lastZ=q.z, oldPhase=screen.phase, oldTick=screen.tick;
   const oldSp=q.sp, oldBoss=screen.boss, oldBullets=screen.bullets;
   screen.t=p.t;screen.tick=p.tick;screen.phase=p.phase;screen.endT=p.endT;screen.cause=p.cause??'';
-  Object.assign(q,{n:p.n,peak:p.peak,x:p.squad.x,z:p.squad.z,vx:p.squad.vx,pool:p.squad.pool,
+  Object.assign(q,{n:p.n,peak:p.peak,x:p.squad.x,z:p.squad.z,vx:p.squad.vx,pool:p.squad.pool,recoveryRate:p.squad.recoveryRate,
     vz:oldTick+1===p.tick?(p.squad.z-lastZ)/DT:p.phase==='run'?screen.speed:0,
     // Shot tier tracks troop count; only actual weapon crate upgrades drive this chip.
     tier:Math.max(0,Math.min(3,p.squad.weaponRank??0)),
@@ -82,8 +82,9 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   }
   // Keep the dead boss position during the existing result animation.
   screen.boss=p.boss?{id:p.boss.id,def:p.boss.def,x:p.boss.x,z:p.boss.z,hp:p.boss.hp,max:p.boss.maxHp,dead:p.boss.down,
-    r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,hitT:-9}:
+    r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,patternRoles:p.boss.patternRoles,hitT:-9}:
     p.phase==='won'&&oldBoss?{...oldBoss,hp:0,dead:true}:null;
+  screen.timedMods=p.timedMods;
   screen.newTelegraphs=p.telegraphs;
   if (!p.boss || p.boss.down || oldBoss?.id!==p.boss.id || oldPhase!=='arena' || p.tick<oldTick) screen.bossPatternFired=[];
   screen.bossPatternFired??=[];

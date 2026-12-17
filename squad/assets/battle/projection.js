@@ -26,7 +26,7 @@ function fieldTelegraphs(st, ctxDef) {
   for (const p of st.field.props) if (p.trig) out.push({ source: 'hazard', kind: 'trigger', x: p.trig.x, z: p.trig.z, ox: p.trig.x, oz: p.trig.z, at: p.trig.at, ability: ctxDef(p.def).trigger.ability });
   return out;
 }
-export function buildView(st, l2, content, start) {
+export function buildView(st, l2, content, start, recoveryRate = 0) {
   const bodies = [], byId=new Map();
   const b = st.foes.boss, moving=new Set(st.foes.active.map(f=>f.l2));
   if(b)moving.add(b.l2);
@@ -52,7 +52,7 @@ export function buildView(st, l2, content, start) {
   return deepFreeze({
     phase: st.clock.phase, tick: st.clock.tick, t: st.clock.t, n: sq.n, peak: sq.peak,
     endT: st.clock.endT, cause: st.clock.cause,
-    squad: { x:sq.x,z:sq.z,vx:sq.vx,pool:sq.pool,radius:radiusOf(sq.n),
+    squad: { x:sq.x,z:sq.z,vx:sq.vx,pool:sq.pool,recoveryRate,radius:radiusOf(sq.n),
       shots:st.forces.body?.tier??0, weapon:st.forces.body?.weapon??null,
       weaponRank:st.mods.find(m=>m.mod==='bmod:campaign-crate-rank'&&m.owner==='cmd'&&m.src==='campaign:crate-rank')?.lv??0,
       specials:sq.sp.map(x=>({...x})) },
@@ -72,12 +72,14 @@ export function buildView(st, l2, content, start) {
     ledger:{lost:sq.ledger.lost,healed:sq.ledger.healed,gained:sq.ledger.gained},
     rewards:(st.stats.rewards??[]).map(x=>({...x})),
     bodies,
+    timedMods: ['run','arena','offer'].includes(st.clock.phase) ? st.mods.filter(m=>m.left!==null&&m.left>0).map(m=>({mod:m.mod,owner:m.owner,src:m.src,lv:m.lv,left:m.left,uses:m.uses,
+      effects:def(m.mod).effects.map(e=>({kind:e.kind,src:e.src?[...e.src]:[],targetIds:e.targetIds?[...e.targetIds]:[]}))})) : [],
     telegraphs: [...(b ? b.tele.map(t => telegraphShape(content, t)) : []), ...fieldTelegraphs(st, def).map(t => telegraphShape(content, t))],
     facilities: st.raidFac.list.map((f, index) => ({ index, def: f.def, x: f.x, z: f.z, state: f.state, dur: f.dur, durMax:f.durMax,level:f.lv,contribution:{damage:f.c.damage,absorbed:f.c.absorbed,returned:f.c.healed,activations:f.c.acts} })),
     gates: st.field.gates.map(g => ({ id: g.id, row: g.row, cell: g.cell, value: g.v })),
     // Thief drain per add cell ('row:cell' -> drained amount; the cell applies floor(value - drained)).
     drain: { ...st.field.drain },
-    boss: be ? {depth:def(b.def).phases[b.phase-1]?.depth??def(b.def).depth,def:b.def,id:b.id,x:be.x,z:be.z,hp:be.hp,maxHp:be.maxHp,speed:be.moveSpeed,down:b.down, phase:b.phase, staggerUntil:b.stun > st.clock.t ? b.stun : null } : null,
+    boss: be ? {depth:def(b.def).phases[b.phase-1]?.depth??def(b.def).depth,def:b.def,id:b.id,x:be.x,z:be.z,hp:be.hp,maxHp:be.maxHp,speed:be.moveSpeed,down:b.down, phase:b.phase, patternRoles:def(b.def).patterns.map(p=>p.role), staggerUntil:b.stun > st.clock.t ? b.stun : null } : null,
     projectiles:l2.projectiles().map(p=>{
       const src=st.registry[p.src]??st.tombstones[p.src];
       const team=byId.get(p.src)?.team??(['foe','boss','prop','zone'].includes(src?.kind)?'enemy':'ally');

@@ -25,6 +25,7 @@ import {createProductBattleContent,productCombos,productContentDescriptions} fro
 import {createCampaignSession,restoreCampaignSession} from './battle/campaign-session.js';
 import {campaignBotInput,newCampaignDisplay,syncCampaignView,bossPatternStates} from './battle/campaign-view.js';
 import {createDragInput} from './battle/drag-input.js';
+import {mountLiveStatus,mountBossStatus} from './battle/hud-status.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
@@ -93,6 +94,9 @@ const $ = (id) => document.getElementById(id);
 const cvs = $('cv');
 const renderer = createRenderer(cvs,{productVfx:true});
 renderer.setBossBand(bossBand);
+renderer.setLiveHud(true);
+const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale));
+const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale));
 /* 조작 계산은 CSS 픽셀 기준(렌더러 버퍼 크기와 무관) */
 const scr = () => renderer.screen || renderer.view;
 
@@ -473,6 +477,7 @@ function show(id) {
   renderVillageTabs(id, townSceneVisible);
   $('hud').dataset.battle = s?.mode === 'raid' ? 'raid' : '';
   $('hud').hidden = townSceneVisible || !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
+  if(!['play','pause','pick'].includes(mode)){$('hudBossNear').hidden=true;$('hudLiveStatus').hidden=true;}
   const touch = mode === 'play';
   $('skillBtn').hidden = !(touch && s && s.hero);
   if (!touch) $('tip').hidden = true;
@@ -4661,7 +4666,14 @@ function showHudCoins(amount) {
   $('hudCoins').setAttribute('aria-label', `코인 ${amount.toLocaleString('ko')}`);
 }
 function updateHud() {
-  $('hud').classList.toggle('boss-intro', renderer.bossIntroActive);
+  const intro=renderer.bossIntroActive;
+  $('hud').classList.toggle('boss-intro',intro);
+  $('hud').classList.toggle('live-hud-paused',mode!=='play'||guideHold);
+  $('hud').classList.toggle('live-hud-boss-active',!$('bossBar').hidden);
+  const region=s.raid?'':biomeOf(s.L).name;
+  if($('hudRegion').textContent!==region)$('hudRegion').textContent=region;
+  updateLiveStatus(s,renderer.skillIntroActive);
+  updateNearBoss(s,renderer.bossHudAnchor,intro);
   updateBossPatternUi();
   const p = s.boss ? 1 : progress(s);
   $('hudBar').style.transform = `scaleX(${p})`;
