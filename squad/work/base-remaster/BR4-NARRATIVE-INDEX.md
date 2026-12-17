@@ -27,3 +27,7 @@ BR-N4A/B(#237/#239), BR-N4I(#241), C1-P05(#232), C1-P01~04 해금 대사(#246)�
 
 ## 아트 요구사항 수동 인계
 시각 자산 요구 등록은 [수동 인계 계약](BR4-ART-REQUIREMENTS.md)을 따른다. [공용 authoring manifest](../../art-concepts/ART-DELIVERY.json)의 demands를 담당자가 직접 갱신한다. #242 납품 규격 및 실제 assets/bindings는 아트 총괄 소유.
+
+## BG3 영웅 SD 무기·공구 원화
+
+[7종 장비 제작 참조](../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 각 cast의 도트 제작용 장비 외형 링크와 연결한다. 서사·공개·기능 계약과 별도다.
