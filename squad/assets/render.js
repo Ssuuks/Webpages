@@ -1,4 +1,5 @@
 import {telegraphOutline} from './battle/telegraph-view.js';
+import {PRODUCT_VFX_API,productVfxActive,productProjectileVfxAllowed} from './pix/bg3-vfx-binding.js';
 /* 화면 그리기(도트) — 시뮬레이션 상태를 읽기만 한다(상태에 아무것도 쓰지 않는다).
    가로 약 190px의 논리 좌표를 유지하고 일반 품질은 2배 실제 버퍼에, 저사양은 1배 버퍼에 그린다.
    이펙트(파편·떠오르는 숫자·흔들림)와 렌더러 전용 상태(축소 단계·번쩍임 제한)는 모두 여기서만 산다. */
@@ -797,8 +798,16 @@ export function muzzleOn(f60, ph, period, low) {
 
 export function createRenderer(cvs, opt = {}) {
   const ctx = cvs.getContext('2d', { alpha: false });
-  const bg3Fx=opt.bg3Pilot&&opt.bg3Vfx?opt.bg3Vfx.createVfxBinding():null;
-  let bg3Muzzles=0;
+  const productVfx=opt.productVfx===true&&!opt.bg3Pilot;
+  const vfxApi=opt.bg3Vfx??(productVfx?PRODUCT_VFX_API:null);
+  const vfxBinding=vfxApi?.createVfxBinding()??null;
+  let bg3Fx=opt.bg3Pilot?vfxBinding:null;
+  let bg3Muzzles=0,productVfxCost=0;
+  function selectVfx(s){
+    if(!productVfx)return;
+    const active=productVfxActive(s,quality)?vfxBinding:null;
+    if(active!==bg3Fx){vfxBinding?.reset();bg3Fx=active;}
+  }
   const bg3Anchors=new Map();
   const view = makeView();
   const screen = { w: 0, h: 0, col: 0 };
@@ -1174,7 +1183,7 @@ export function createRenderer(cvs, opt = {}) {
 
   function reset() {
     bossHudAnchor=null;
-    bg3Fx?.reset();bg3Anchors.clear();
+    vfxBinding?.reset();bg3Anchors.clear();
     raidEntry = null;
     raidFacilities = {}; raidFacilityDrawn = []; facilityFx=[]; facilityEvents=0; facilityStates=[]; facilityOwnedDrawn=[]; facilityEventTypes={};
     for (const p of parts) p.on = false;
@@ -1511,7 +1520,7 @@ export function createRenderer(cvs, opt = {}) {
 
   /* ---------- 시뮬레이션 이벤트 → 효과 ---------- */
   function events(s, ev) {
-    bg3Fx?.consume(s,ev,time);
+    selectVfx(s);bg3Fx?.consume(s,ev,time);
     if(opt.bg3Pilot && s.hero?.id && hdSrc.get(HERO_ART[s.hero.id]?.back)?.aimMuzzles){
       const id=s.hero.id, same=bg3HeroFire.id===id;
       const {ids,fired}=bg3NewHeroShots(s.bullets,id,same?bg3HeroFire.ids:new Set());
@@ -3846,15 +3855,15 @@ export function createRenderer(cvs, opt = {}) {
     if(bg3Fx && shotgun && !gh && !won && s.phase!=='lost' && u.fire && bg3Muzzles<16){
       const age=bg3Fx.bodyShotAge(time)-(u.ph%4)*.018;
       const source=atlas.isHD(drawSheet)?hdSrc.get(drawSheet):null;
-      const m=opt.bg3Vfx.spriteMuzzleOffset(sheet,fr,r,source,SHEETS[sheet],scale);
+      const m=vfxApi.spriteMuzzleOffset(sheet,fr,r,source,SHEETS[sheet],scale);
       if(m&&age>=0&&age<.48){
         bg3Muzzles++;
-        opt.bg3Vfx.gunMuzzle(ctx,'pellet',px+m.x,y+(fire?1:0)+m.y,age,bg3Fx.bodyOptions('pellet',{scale:.36*scale,seed:u.id,casing:!lowFx()}));
+        vfxApi.gunMuzzle(ctx,'pellet',px+m.x,y+(fire?1:0)+m.y,age,bg3Fx.bodyOptions('pellet',{scale:.36*scale,seed:u.id,casing:!lowFx()}));
       }
     }else if(bg3Fx && !loop && !gh && !won && u.bg3Shot && time-u.bg3Shot.at<1.25 && bg3Muzzles<16){
       bg3Muzzles++;
       const k=u.bg3Shot.key??bodyKey??'rifle';
-      opt.bg3Vfx.gunMuzzle(ctx,k,px+u.bg3Shot.x,y+u.bg3Shot.y,time-u.bg3Shot.at,bg3Fx.bodyOptions(k,{scale:.28*scale,seed:u.id,casing:!lowFx()}));
+      vfxApi.gunMuzzle(ctx,k,px+u.bg3Shot.x,y+u.bg3Shot.y,time-u.bg3Shot.at,bg3Fx.bodyOptions(k,{scale:.28*scale,seed:u.id,casing:!lowFx()}));
     }
   }
   function drawFlag(s, i, qx, R, z) {
@@ -3905,7 +3914,7 @@ export function createRenderer(cvs, opt = {}) {
     const r = atlas.draw(ctx, sheet, fr, P.x, py, 0, variant);
     if(bg3Fx&&!won&&s.phase!=='lost'){
       const source=atlas.isHD(sheet)?hdSrc.get(sheet):null;
-      const anchor=m.k==='medic'?{x:0,y:0}:opt.bg3Vfx.spriteMuzzleOffset(sheet,fr,r,source,SHEETS[sheet]);
+      const anchor=m.k==='medic'?{x:0,y:0}:vfxApi.spriteMuzzleOffset(sheet,fr,r,source,SHEETS[sheet]);
       if(anchor){
         const point={x:Math.round(P.x)+anchor.x,y:Math.round(py)+anchor.y};
         bg3Anchors.set('sp:'+m.id,point);
@@ -3982,7 +3991,8 @@ export function createRenderer(cvs, opt = {}) {
     const r = atlas.draw(ctx, art.back, fr, P.x, py+(flash&&age<2?1:0));
     if(flash&&!bg3Fx) atlas.draw(ctx, 'flash', age < 2 ? 0 : 1, P.x + muzzle[0]/3, py + muzzle[1]/3);
     if(bg3Fx&&!lost&&!won){
-      const anchor=opt.bg3Vfx.spriteMuzzleOffset(art.back,fr,r,aim,SHEETS[art.back]);
+      const muzzleSource=productVfx&&atlas.isHD(art.back)?hdSrc.get(art.back):aim;
+      const anchor=vfxApi.spriteMuzzleOffset(art.back,fr,r,muzzleSource,SHEETS[art.back]);
       if(anchor){
         const point={x:Math.round(P.x)+anchor.x,y:Math.round(py+(flash&&age<2?1:0))+anchor.y};
         bg3Anchors.set('hero',point);
@@ -4101,15 +4111,20 @@ export function createRenderer(cvs, opt = {}) {
     let nLit = 0;
     for (const b of s.bullets) {
       if ((b.z + ext > plane) !== behind) continue;
-      const ownLaunch=bg3Fx&&(b.source==='hero'||b.source==='special');
+      const vfxAllowed=bg3Fx&&(!productVfx||productProjectileVfxAllowed(b,{ammo,gold}));
+      const ownLaunch=vfxAllowed&&(b.source==='hero'||b.source==='special');
       if (!ownLaunch && b.z - (b.g === 'm' ? 5 : b.g === 's' ? 0 : 2.6) < muzzleZ) continue;   // 꼬리가 아직 분대 몸 안
       if (!project(view, b.x, 0.75, b.z + ext)) continue;
       let hx = Math.round(P.x), hy = Math.round(P.y);
-      if(bg3Fx){
+      if(vfxAllowed){
         if(b.source==='hero'&&(b.sourceDef?.endsWith(':fox')||b.ability?.endsWith('-fox')))continue;
         const u=(Math.abs(b.x)*37.73)%1, shape=u<shotCum[0]?0:u<shotCum[1]?1:u<shotCum[2]?2:3;
-        const key=opt.bg3Vfx.projectileLook(b,shape);
-        if(key){
+        const key=vfxApi.projectileLook(b,shape);
+        // Expensive pixel effects have a frame budget on the live renderer.
+        // Overflow uses the pre-existing projectile renderer rather than disappearing.
+        const cost=key==='pellet'?4:key==='shell'?3:key==='rocket'||key==='heavy'?2:1;
+        if(key&&(!productVfx||productVfxCost+cost<=64)){
+          if(productVfx)productVfxCost+=cost;
           // Brief visual-only launch blend from the owning sprite to the authoritative trajectory.
           // No displacement at impact; BR projectile coordinates and collision are untouched.
           if(ownLaunch){
@@ -4120,8 +4135,8 @@ export function createRenderer(cvs, opt = {}) {
             }
           }
           const angle=Math.atan2(b.dx||0,Math.abs(b.dz||1));
-          const scale=key==='pellet'?.20:key==='shell'?.30:.28;
-          opt.bg3Vfx.draw(ctx,key,hx,hy,key==='pellet'?.23:(time*9+(b.id||0)*.13)%1,bg3Fx.options(b,key,{scale,angle,seed:b.id||0}));
+          const scale=key==='pellet'?.20:key==='shell'?.30:productVfx&&(key==='pistol'||key==='rifle')?.50:.28;
+          vfxApi.draw(ctx,key,hx,hy,key==='pellet'?.23:(time*9+(b.id||0)*.13)%1,bg3Fx.options(b,key,{scale,angle,seed:b.id||0}));
           continue;
         }
       }
@@ -5464,7 +5479,9 @@ export function createRenderer(cvs, opt = {}) {
     if (frozen && !dirty) return;
     dirty = false;
     const rdt = frozen ? 0 : Math.min(0.1, Math.max(0, dt));
-    bg3Muzzles=0;bg3Anchors.clear();bossHudAnchor=null;
+    bg3Muzzles=0;productVfxCost=0;bg3Anchors.clear();bossHudAnchor=null;
+    selectVfx(s);
+    if(productVfx)bg3Fx?.consume(s,[],time);
     prevTime = time;
     time += rdt;
     f60 = (time * 60) | 0;      // 60Hz 시계(깜빡임·박자는 프레임 수가 아니라 이것으로, T8)
@@ -5728,7 +5745,7 @@ export function createRenderer(cvs, opt = {}) {
         groundMs: +groundMs.toFixed(2), putMs: +putMs.toFixed(2), drawMs: +drawMs.toFixed(2),
         lateBakes: atlas.lateBakes, sealed: atlas.sealed, biomes: atlas.groups(), parts: nLive, hitbox: hitboxOn,
         hd: { on: atlas.hdOn, loaded: hdSrc.loaded, baked: hdSrc.names().filter((n) => atlas.isHD(n)) },
-        ...(opt.bg3Pilot?{bg3Vfx:bg3Fx?{enabled:true,bodyKey:bg3Fx.bodyLook(0),muzzles:bg3Muzzles,anchors:[...bg3Anchors].map(([owner,point])=>({owner,...point}))}:{enabled:false}}:{}),
+        ...(opt.bg3Pilot||productVfx?{bg3Vfx:bg3Fx?{enabled:true,bodyKey:bg3Fx.bodyLook(0),muzzles:bg3Muzzles,anchors:[...bg3Anchors].map(([owner,point])=>({owner,...point}))}:{enabled:false}}:{}),
         ...(opt.bg3Pilot && bg3HeroFire.id ? {bg3HeroAim:{id:bg3HeroFire.id,shots:bg3HeroFire.shots,visible:bg3HeroFire.visible,shotTick:Number.isFinite(bg3HeroFire.shotTick)?bg3HeroFire.shotTick:null}} : {}),
         ...(opt.bg3Pilot ? {previewBossFrame,bg3Loop: atlas.animation('soldier'), bg3Frames: atlas.has('soldier') ? atlas.sheet('soldier').n : 0, bg3Formation: fArr?.loose ? {kind:'square-loose',columns:fArr.columns,R:fGeo.R,D:fGeo.D,slots:units.map(u=>({id:u.id,t:u.t,slot:u.slot,x:u.x,z:u.z,scale:u.scale}))} : null} : {}),
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },

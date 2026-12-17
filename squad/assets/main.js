@@ -92,7 +92,7 @@ function endlessScreen({screen,runId,checkpoint}){
 const campaignOpts = (r,pets=r.pets??[]) => ({start:r.start,fire:r.fire,hero:r.hero,pets,ammo:r.ammo});
 const $ = (id) => document.getElementById(id);
 const cvs = $('cv');
-const renderer = createRenderer(cvs);
+const renderer = createRenderer(cvs,{productVfx:true});
 renderer.setBossBand(bossBand);
 renderer.setLiveHud(true);
 const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale));
