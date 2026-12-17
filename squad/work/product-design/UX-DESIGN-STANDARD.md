@@ -58,7 +58,7 @@ CSS 논리 px. 기존 공통 스타일을 먼저 조사하여 동일 의미 토�
 | gauge-frame | 2 | 원본 비율·내부 안전 영역 유지. |
 | gauge-fill | 3 | 실제 상태 비율에 맞춰 clip/mask. 프레임과 정렬. |
 
-확장 후보는 정확히 다음 6개뿐이다.
+확장 후보는 정확히 다음 6개뿐이다. (2026-12-18 사용자 결정으로 button.primary.gold 3-slice가 추가되어 7개, §9 참조.)
 - panel.plain.navy / panel.plain.ivory: 9-slice, 상하좌우 27 source px.
 - button.compact.navy / button.compact.ivory / button.compact.disabled: horizontal-expand, L/R 12, T/B 10 source px.
 - control.slider.track: horizontal-expand, L/R 22, T/B 9 source px.
@@ -71,7 +71,7 @@ contentSafeArea는 원본 픽셀의 [x,y,width,height], null은 텍스트 오버
 | 역할 | 대표 ID | 배치·제약 |
 |---|---|---|
 | 출격 CTA | button.sortie.clean / button.sortie.blank | 중앙 하단, 원본 비율, DOM 문구. V06 글자 포함 원본은 보존; 실제 화면 외곽/텍스트 검수 후 하나 선택. |
-| 주요 행동 | button.primary.gold | 강화·다음·확인; 화면에 지배적 CTA 하나, fixed-ratio |
+| 주요 행동 | button.primary.gold | 강화·다음·확인; 화면에 지배적 CTA 하나, 3-slice L/R 64 (§9, 2026-12-18 사용자 결정) |
 | 보조 행동 | button.secondary.navy / button.secondary.ivory / button.decorated.navy | 보조 위계; 장식 과다 금지 |
 | 작은 버튼 | button.compact.navy / button.compact.ivory / button.compact.disabled | 가로 확장 검증 전 기존 비율; hit 영역 별도 |
 | 일반 패널 | panel.plain.navy / panel.plain.ivory | 9-slice 후보; 긴 본문/동적 내용. |
@@ -143,3 +143,20 @@ P0 미충족은 HOLD(사전 승인 예외 제외), P1은 해결 또는 명시적
 - [CSS border-image-slice](https://developer.mozilla.org/en-US/docs/Web/CSS/border-image-slice)
 - [NN/g recognition rather than recall](https://www.nngroup.com/articles/recognition-and-recall/)
 기존 문서와 사용자 제공 연구를 통합한 승인 표준. 48px 기본(44px 승인 예외), §2 수치 기본값과 §4 어셋 선택 정책을 적용한다. 색상 최종값·폰트 패밀리 및 개별 후보 제품 채택은 실제 화면 대조 후 기존 승인 절차로 확정한다. 코드 기반 초벌 시안 수용은 전체 제품/개별 이미지/9-slice/게이지 검증 통과를 뜻하지 않는다. 실제 이미지 전수 육안 검토, 제품의 현재 토큰/사용 매핑/실기/9-slice/게이지 검증은 후속 작업. 신규 어셋, 런타임, 저장, manifest 승인 상태 변경 없음.
+
+## 9. UI-STD 규격표 (2026-12-18 사용자 결정)
+사용자 지시: "양식을 지켜서 표준화가 핵심", "필요하면 양식을 고쳐도 좋아", "폰트 크기의 일관성, 디자인 맥락이 한 게임으로 이어지게… 3 slices 기법 등 상식적인 선 준수, 특별한 의미가 없는 한 같은 크기나 패턴". 미적 판단이 아니라 아래 표를 기계적으로 따른다. 구현: `assets/ux-r.css` 끝의 UI-STD 블록.
+
+| 요소 | 규격 |
+|---|---|
+| 글자 단계 | 12 캡션 · 14 라벨/보조문 · 16 본문/보조 버튼 · 18 주 버튼/소제목 · 24 제목. 한 글꼴(system-ui, Noto Sans KR). 큰 레벨 숫자 등 의미 있는 표시만 예외 |
+| 주 버튼 | button.primary.gold, 3-slice `0 64 fill / 0 45px`, 높이 56 고정, 18/800, 글자 #2a1b08, 맥락당 하나, 부모 너비 꽉. 비활성은 같은 에셋 회색조 |
+| 보조 버튼 | button.compact.navy, `10 12 fill / 10px 12px`, 높이 48(두 줄일 때만 늘어남), 16/700. 비활성 button.compact.disabled. 위험 행동은 같은 버튼, 글자색 #ffb4a6만 |
+| 머리글 행동(닫기) | 보조 버튼과 같은 에셋, 높이 44 · 14 (UX-02 예외) |
+| 줄 배치 | 나란한 버튼은 `repeat(auto-fit,minmax(144px,1fr))` 같은 너비, 간격 8. 안 들어가면 아래로. 주 버튼이 든 줄은 한 칸씩. 한 줄짜리 보조 버튼은 가로 꽉 |
+| 정렬 | 버튼 글자 가로·세로 가운데. 버튼 안 아이콘 20 |
+| 패널 | 최상위 면은 panel.plain.navy 9-slice `27 fill / 16px`, 안쪽 여백 4. 그림자는 drop-shadow(상자 그림자 금지). 안쪽 묶음은 테두리 그림 없이 #0b1527a6 · 1px 선 · 반경 8 |
+| 제목 | 팝업(일시정지·안내·백업)은 가운데 24. 쪽 화면은 왼쪽 24 + 오른쪽 끝 행동, 아래 section-divider 하나 |
+| 알림 | 메뉴 화면에서는 화면 아래, panel.plain.navy 9-slice 12px, 14/600 |
+
+적용 범위: 첫 화면, 지역 선택(이어하기 카드), 출격 카드, 일시정지, 안내, 설정·세이브 관리, 백업, 함께 출격, 패치 노트, 플레이 기록, 동료 숙소의 버튼·제목·패널. 제외: 결과·습격·마을 첫 화면(캡처 경로 없음), VN, 전투 HUD, 현장 화면(VD), 레벨 타일, 인연 단계 행, 동료 숙소 상세 내부 배치.

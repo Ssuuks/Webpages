@@ -119,6 +119,12 @@ def scenario(browser, base, width, height, css=None):
     page.goto(base, wait_until="domcontentloaded")
     page.wait_for_function("window.__squad?.mode === 'landing'")
 
+    def landing():
+        page.locator("#scrLanding").wait_for(state="visible")
+        clear_notices()
+        shot("landing", "#scrLanding")
+    step("landing", landing)
+
     def settings():
         tap("#landingSet")
         page.locator("#scrSet").wait_for(state="visible")
@@ -188,6 +194,14 @@ def scenario(browser, base, width, height, css=None):
         tap("#resumeDropNo")
     step("battle", battle)
 
+    def hero():
+        clear_notices()
+        tap("#scrLevels .camp-roster")
+        page.locator("#scrHero").wait_for(state="visible")
+        page.wait_for_timeout(400)
+        shot("hero", "#scrHero")
+    step("hero", hero)
+
 
     def second_tab():
         nonlocal page
@@ -244,7 +258,7 @@ with sync_playwright() as pw:
             composite(browser, width, height, [(label, shots.get(name)) for label, shots, _ in runs], name)
         if width == 390:
             for label, _, metrics in runs:
-                for screen in ("pause", "tab-notice", "resume", "card", "settings"):
+                for screen in ("pause", "tab-notice", "resume", "card", "settings", "landing", "hero"):
                     if screen in metrics:
                         log("notice", f"{label} {screen} {json.dumps(metrics[screen], ensure_ascii=False)[:900]}")
         print(f"{width}x{height}: {len(names)} screens, columns={[r[0] for r in runs]}")

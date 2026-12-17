@@ -83,7 +83,7 @@
         175,
         38
       ],
-      "renderMode": "fixed-ratio",
+      "renderMode": "horizontal-expand",
       "contentSafeArea": [
         65,
         12,
@@ -96,6 +96,14 @@
         "review": "candidate",
         "userAccepted": false,
         "productLinked": false
+      },
+      "slice": {
+        "left": 64,
+        "right": 64,
+        "top": 0,
+        "bottom": 0,
+        "unit": "px",
+        "basis": "2px transparent margin + laurel ends at source x=61/293; fixed height, horizontal expansion only (2026-12-18 user decision, UX-DESIGN-STANDARD §9)"
       }
     },
     {
