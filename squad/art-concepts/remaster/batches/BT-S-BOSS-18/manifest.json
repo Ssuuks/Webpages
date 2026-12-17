@@ -10,9 +10,9 @@
     446,
     454
   ],
-  "status": "PRODUCT_SHEETS_REGISTERED_REPLAY_CHECK_PENDING",
-  "runtimeReady": false,
-  "productApplied": false,
+  "status": "PRODUCT_SHEETS_APPLIED",
+  "runtimeReady": true,
+  "productApplied": true,
   "frameContract": {
     "standardSheet": "boss",
     "standardManifest": "squad/art-concepts/battle/sprite-standard/manifest.json",
@@ -747,7 +747,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.desert.general",
         "assetId": "ap-bt.battle.boss.desert.general.5b087194fd41",
         "legacyBindingKey": null
@@ -1250,7 +1250,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.mid-lost-giant",
         "assetId": "ap-bt.battle.boss.mid-lost-giant.ff6e05c75f3a",
         "legacyBindingKey": null
@@ -1699,7 +1699,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.desert.king",
         "assetId": "ap-bt.battle.boss.desert.king.6260f3808745",
         "legacyBindingKey": "battle.boss.uragi.normal"
@@ -2207,7 +2207,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.snow.general",
         "assetId": "ap-bt.battle.boss.snow.general.58cb55bc1fc8",
         "legacyBindingKey": null
@@ -2710,7 +2710,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.mid-yeti",
         "assetId": "ap-bt.battle.boss.mid-yeti.7d37f9f170b7",
         "legacyBindingKey": null
@@ -3159,7 +3159,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.snow.king",
         "assetId": "ap-bt.battle.boss.snow.king.1d0947873322",
         "legacyBindingKey": "battle.boss.bingsu.normal"
@@ -3667,7 +3667,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.city.general",
         "assetId": "ap-bt.battle.boss.city.general.ace3113e3616",
         "legacyBindingKey": null
@@ -4170,7 +4170,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.mid-demolition",
         "assetId": "ap-bt.battle.boss.mid-demolition.317ee6d684ab",
         "legacyBindingKey": null
@@ -4619,7 +4619,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.city.king",
         "assetId": "ap-bt.battle.boss.city.king.2038ecfa6bf8",
         "legacyBindingKey": "battle.boss.wajangchang.normal"
@@ -5127,7 +5127,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.forest.general",
         "assetId": "ap-bt.battle.boss.forest.general.0549f76c0291",
         "legacyBindingKey": null
@@ -5630,7 +5630,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.mid-mycelium",
         "assetId": "ap-bt.battle.boss.mid-mycelium.f5269d946e65",
         "legacyBindingKey": null
@@ -6079,7 +6079,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.forest.king",
         "assetId": "ap-bt.battle.boss.forest.king.0bea4a8320e0",
         "legacyBindingKey": "battle.boss.ppogeuli.normal"
@@ -6587,7 +6587,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.lava.general",
         "assetId": "ap-bt.battle.boss.lava.general.6f0b74fdfc9b",
         "legacyBindingKey": null
@@ -7090,7 +7090,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.mid-coal",
         "assetId": "ap-bt.battle.boss.mid-coal.9e566252e02e",
         "legacyBindingKey": null
@@ -7539,7 +7539,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.lava.king",
         "assetId": "ap-bt.battle.boss.lava.king.845196927a99",
         "legacyBindingKey": "battle.boss.hareuruk.normal"
@@ -8042,7 +8042,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.park.general",
         "assetId": "ap-bt.battle.boss.park.general.3256b1b50947",
         "legacyBindingKey": null
@@ -8545,7 +8545,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.mid-conductor",
         "assetId": "ap-bt.battle.boss.mid-conductor.91f260d49415",
         "legacyBindingKey": null
@@ -8994,7 +8994,7 @@
         ]
       },
       "downstreamBinding": {
-        "status": "HOLD",
+        "status": "APPROVED_ASSET",
         "bindingKey": "battle.boss.park.king",
         "assetId": "ap-bt.battle.boss.park.king.0405e59b21f2",
         "legacyBindingKey": "battle.boss.gomgom.normal"
@@ -9013,7 +9013,7 @@
         "newAssetKey": "battle.boss.desert.king",
         "newAssetId": "ap-bt.battle.boss.desert.king.6260f3808745",
         "productPath": "squad/assets/battle-art/hd/battle.boss.uragi.normal.png",
-        "bindingChange": "none; canonical target binding HOLD"
+        "bindingChange": "canonical king binding APPROVED_ASSET; legacy binding retained for non-canonical encounters"
       },
       {
         "oldAssetKey": "battle.boss.bingsu.normal",
@@ -9024,7 +9024,7 @@
         "newAssetKey": "battle.boss.snow.king",
         "newAssetId": "ap-bt.battle.boss.snow.king.1d0947873322",
         "productPath": "squad/assets/battle-art/hd/battle.boss.bingsu.normal.png",
-        "bindingChange": "none; canonical target binding HOLD"
+        "bindingChange": "canonical king binding APPROVED_ASSET; legacy binding retained for non-canonical encounters"
       },
       {
         "oldAssetKey": "battle.boss.wajangchang.normal",
@@ -9035,7 +9035,7 @@
         "newAssetKey": "battle.boss.city.king",
         "newAssetId": "ap-bt.battle.boss.city.king.2038ecfa6bf8",
         "productPath": "squad/assets/battle-art/hd/battle.boss.wajangchang.normal.png",
-        "bindingChange": "none; canonical target binding HOLD"
+        "bindingChange": "canonical king binding APPROVED_ASSET; legacy binding retained for non-canonical encounters"
       },
       {
         "oldAssetKey": "battle.boss.ppogeuli.normal",
@@ -9046,7 +9046,7 @@
         "newAssetKey": "battle.boss.forest.king",
         "newAssetId": "ap-bt.battle.boss.forest.king.0bea4a8320e0",
         "productPath": "squad/assets/battle-art/hd/battle.boss.ppogeuli.normal.png",
-        "bindingChange": "none; canonical target binding HOLD"
+        "bindingChange": "canonical king binding APPROVED_ASSET; legacy binding retained for non-canonical encounters"
       },
       {
         "oldAssetKey": "battle.boss.hareuruk.normal",
@@ -9057,7 +9057,7 @@
         "newAssetKey": "battle.boss.lava.king",
         "newAssetId": "ap-bt.battle.boss.lava.king.845196927a99",
         "productPath": "squad/assets/battle-art/hd/battle.boss.hareuruk.normal.png",
-        "bindingChange": "none; canonical target binding HOLD"
+        "bindingChange": "canonical king binding APPROVED_ASSET; legacy binding retained for non-canonical encounters"
       },
       {
         "oldAssetKey": "battle.boss.gomgom.normal",
@@ -9068,18 +9068,19 @@
         "newAssetKey": "battle.boss.park.king",
         "newAssetId": "ap-bt.battle.boss.park.king.0405e59b21f2",
         "productPath": "squad/assets/battle-art/hd/battle.boss.gomgom.normal.png",
-        "bindingChange": "none; canonical target binding HOLD"
+        "bindingChange": "canonical king binding APPROVED_ASSET; legacy binding retained for non-canonical encounters"
       }
     ],
-    "mappingStatus": "new canonical king keys recorded as HOLD; six preexisting normal-labeled bindings/files remain unchanged"
+    "mappingStatus": "18 canonical object bindings approved; six legacy paths retained"
   },
   "registration": {
     "delivery": "squad/art-concepts/ART-DELIVERY.json",
     "newDemands": 18,
     "newAssets": 18,
-    "newHoldBindings": 18,
-    "runtimeRegistryChanged": false,
-    "hdSheetsChanged": false
+    "newHoldBindings": 0,
+    "runtimeRegistryChanged": true,
+    "hdSheetsChanged": true,
+    "newApprovedBindings": 18
   },
   "review": {
     "sourceDesignsViewed": true,
@@ -9090,11 +9091,13 @@
     ],
     "staticChecks": "PASS: 18 object records; 12 new masters/products; all product sheets have 11 nonempty 110x106 cells, explicit rects and anchor [55,93], binary alpha {0,255}; lava general master was regenerated after an opaque background was found.",
     "actualPlayback": {
-      "status": "BLOCKED",
-      "completed": false,
-      "details": "The requested local browser replay check could not run: Cloud Browser URL policy rejected file:// local review pages and sandbox denied a local HTTP listener. Keep runtimeReady false until approved atlas playback is verified."
+      "status": "PASS",
+      "completed": true,
+      "details": "18/18 candidate atlas high/low and generated registry actual battle high/low; P01 L1/5/10/14/15 victory settlement.",
+      "evidence": "https://github.com/Ssuuks/Webpages/actions/runs/49751186428",
+      "verifiedCommit": "a7adde581991d0a273b1375f15d74379f4256dbb"
     },
-    "nextOwnerAction": "Run the registered HOLD mappings through the approved battle atlas/render path and switch combat binding only in the renderer integration task."
+    "nextOwnerAction": "Verify committed product registry on latest main and first settlement village route before merge."
   },
   "protectedSystems": [
     "battle renderer",

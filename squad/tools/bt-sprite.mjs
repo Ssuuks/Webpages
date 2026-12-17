@@ -57,7 +57,7 @@ export const SELECT = [
 const FAMILY_OF = (name) => (
   /^(soldier|sq10|sq100)$/.test(name) ? '후면 인간형(분대)' : name === 'sq1000' ? '후면 차량(분대 1000)' :
   /^(medic|sniper|rocket|flame)$/.test(name) ? '후면 인간형(특수병)' : /^hero_/.test(name) ? '후면 인간형(영웅)' :
-  /^captive_/.test(name) ? '정면 인간형(포로)' : /^boss/.test(name) ? '정면 보스' : /^brute/.test(name) ? '정면 대형' :
+  /^captive_/.test(name) ? '정면 인간형(포로)' : /^(boss|bboss:)/.test(name) ? '정면 보스' : /^brute/.test(name) ? '정면 대형' :
   /^spit/.test(name) ? '정면 원거리 예고' : /^(grunt|runner)/.test(name) ? '정면 인간형(좀비)' : /^bt_foe_/.test(name) ? '정면 인간형(정예)' :
   /^(saw|drum|drumRoll|landmine)$/.test(name) ? '오브젝트 상태' : null);
 
@@ -72,6 +72,7 @@ export function asisMarkdown(E) {
     for (const n of list) groupOf.set(n, [...(groupOf.get(n) || []), g]);
   }
   for (const n of Object.keys(SHEETS)) if (/^bt_foe_/.test(n) && !groupOf.has(n)) groupOf.set(n, [n === 'bt_foe_cannon' ? 'spit(대포 정예)' : 'foe(정예)']);
+  for (const n of Object.keys(SHEETS)) if (n.startsWith('bboss:')) groupOf.set(n, ['boss']);
   L.push('### A. 프레임 묶음(render.js FRAMES — 엔진이 시트 프레임 번호를 고르는 약속)', '');
   L.push('| 묶음 | 시트 | 동작 → 프레임 번호 |', '|---|---|---|');
   for (const [g, v] of Object.entries(FRAMES)) {

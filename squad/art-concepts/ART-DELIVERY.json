@@ -32212,128 +32212,146 @@
     {
       "demandId": "demand.battle.boss.desert.general",
       "assetKey": "battle.boss.desert.general",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.desert.general.5b087194fd41"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.desert.general.5b087194fd41",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.mid-lost-giant",
       "assetKey": "battle.boss.mid-lost-giant",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.mid-lost-giant.ff6e05c75f3a"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.mid-lost-giant.ff6e05c75f3a",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.desert.king",
       "assetKey": "battle.boss.desert.king",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.desert.king.6260f3808745"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.desert.king.6260f3808745",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.snow.general",
       "assetKey": "battle.boss.snow.general",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.snow.general.58cb55bc1fc8"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.snow.general.58cb55bc1fc8",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.mid-yeti",
       "assetKey": "battle.boss.mid-yeti",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.mid-yeti.7d37f9f170b7"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.mid-yeti.7d37f9f170b7",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.snow.king",
       "assetKey": "battle.boss.snow.king",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.snow.king.1d0947873322"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.snow.king.1d0947873322",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.city.general",
       "assetKey": "battle.boss.city.general",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.city.general.ace3113e3616"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.city.general.ace3113e3616",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.mid-demolition",
       "assetKey": "battle.boss.mid-demolition",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.mid-demolition.317ee6d684ab"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.mid-demolition.317ee6d684ab",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.city.king",
       "assetKey": "battle.boss.city.king",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.city.king.2038ecfa6bf8"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.city.king.2038ecfa6bf8",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.forest.general",
       "assetKey": "battle.boss.forest.general",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.forest.general.0549f76c0291"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.forest.general.0549f76c0291",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.mid-mycelium",
       "assetKey": "battle.boss.mid-mycelium",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.mid-mycelium.f5269d946e65"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.mid-mycelium.f5269d946e65",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.forest.king",
       "assetKey": "battle.boss.forest.king",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.forest.king.0bea4a8320e0"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.forest.king.0bea4a8320e0",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.lava.general",
       "assetKey": "battle.boss.lava.general",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.lava.general.6f0b74fdfc9b"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.lava.general.6f0b74fdfc9b",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.mid-coal",
       "assetKey": "battle.boss.mid-coal",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.mid-coal.9e566252e02e"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.mid-coal.9e566252e02e",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.lava.king",
       "assetKey": "battle.boss.lava.king",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.lava.king.845196927a99"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.lava.king.845196927a99",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.park.general",
       "assetKey": "battle.boss.park.general",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.park.general.3256b1b50947"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.park.general.3256b1b50947",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.mid-conductor",
       "assetKey": "battle.boss.mid-conductor",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.mid-conductor.91f260d49415"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.mid-conductor.91f260d49415",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     },
     {
       "demandId": "demand.battle.boss.park.king",
       "assetKey": "battle.boss.park.king",
-      "status": "HOLD",
-      "visibilityRef": null,
-      "assetId": "ap-bt.battle.boss.park.king.0405e59b21f2"
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-bt.battle.boss.park.king.0405e59b21f2",
+      "approvalRef": "squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
     }
   ]
 }

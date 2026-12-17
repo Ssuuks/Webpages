@@ -27,7 +27,7 @@ const read=()=>Object.fromEntries(fields.map(id=>[id,$(id).type==='checkbox'?$(i
 const pilotVfx=pilotMode&&query.get('bg3Vfx')!=='0';
 const preparedWeapon=normalizeConfig(read()).weapon;
 const preparedShotgun=needsShotgunSource(preparedWeapon,pilotVfx);
-function writeQuery(){const url=new URL(location.href);url.search='';for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));if(bg3Field)url.searchParams.set('bg3Field','1');if(ranksMode&&$('pilot').checked)url.searchParams.set('bg3Ranks','1');if(heroesMode&&$('pilot').checked)url.searchParams.set('bg3Heroes','1');if(bg3Foe&&$('pilot').checked)url.searchParams.set('bg3foe','1');if(bg3Boss&&$('pilot').checked)url.searchParams.set('bg3boss','1');if(query.has('bg3Vfx'))url.searchParams.set('bg3Vfx',query.get('bg3Vfx'));if(uxMode&&$('pilot').checked)url.searchParams.set('bg3ux','1');history.replaceState(null,'',url);return url.href;}
+function writeQuery(){const url=new URL(location.href);url.search='';if(query.get('bossArt')==='1')url.searchParams.set('bossArt','1');for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));if(bg3Field)url.searchParams.set('bg3Field','1');if(ranksMode&&$('pilot').checked)url.searchParams.set('bg3Ranks','1');if(heroesMode&&$('pilot').checked)url.searchParams.set('bg3Heroes','1');if(bg3Foe&&$('pilot').checked)url.searchParams.set('bg3foe','1');if(bg3Boss&&$('pilot').checked)url.searchParams.set('bg3boss','1');if(query.has('bg3Vfx'))url.searchParams.set('bg3Vfx',query.get('bg3Vfx'));if(uxMode&&$('pilot').checked)url.searchParams.set('bg3ux','1');history.replaceState(null,'',url);return url.href;}
 function showError(e){$('status').textContent='전투 오류: '+(e?.message||String(e));$('status').classList.add('error');$('bootHelp').hidden=false;console.error(e);}
 let content,renderer,run=null,paused=true,acc=0,last=0,prevZ=0,skill=false,target=0,drag=null,keys=new Set(),hud=null;
 function resize(){if(!renderer)return;const r=$('frame').getBoundingClientRect();if(r.width&&r.height)renderer.resize(r.width,r.height,devicePixelRatio||1);}
@@ -100,11 +100,13 @@ try{
     sheets:{[pilotBoss.sheet]:art},
     previewBoss:{[selectedBoss]:{sheet:pilotBoss.sheet,base:pilotBoss.base,roles}},
   }:{};
+  if(!bg3Mode&&query.get('bossArt')==='1'){const [{loadBossCandidates},{createHDSource},{HD_SHEETS,HD_ENV}]=await Promise.all([import('./sprite-std.js'),import('../assets/pix/hd.js'),import('../assets/pix/hd-sheets.js')]);hdSource=createHDSource({...HD_SHEETS,...(await loadBossCandidates()).own},{env:HD_ENV});}
   renderer=bg3Mode?createBG3Renderer(cv,pilotMode,{...opts,weapon:preparedWeapon,sheets:{...rankSources,...heroSources,...opts.sheets,...foeSources},previewFoeKeys:Object.keys(foeSources),decorateSource:field?.withBG3Field,gateRail:field?.fieldGateRail}):createRenderer(cv,{hdSource,productVfx:query.get('std')!=='1'&&query.get('bg3Vfx')!=='0'});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
   // Readiness can take longer on a phone. Keep the status and recovery link
   // visible rather than leaving an apparently broken disabled launch button.
   readyTimer=setTimeout(()=>{$('status').textContent='도트 준비가 지연되고 있습니다. 기본 도트로 다시 열 수 있습니다.';$('bootHelp').hidden=false;},10000);
   await renderer.ready;
+  window.__bossReview=()=>({def:run?.screen.boss?.def??null,phase:run?.screen.phase,hd:renderer.hd,stats:run?.screen.stats,events:run?.screen.ev?.map(e=>e.t),result:run?.session.result(),settlement:run?.session.settlementFacts()});
   clearTimeout(readyTimer);
   $('run').disabled=false;$('status').textContent='준비 완료 · 실행을 누르세요';$('bootHelp').hidden=true;last=performance.now();requestAnimationFrame(frame);
   // Detached, read-only inspection of the same real BR session in either mode.
