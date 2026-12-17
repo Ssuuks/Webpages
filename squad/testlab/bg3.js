@@ -4,7 +4,7 @@ import {createRenderer} from '../assets/render.js';
 import {createHDSource} from '../assets/pix/hd.js';
 import {matrixHDSource} from '../assets/pix/matrix.js';
 import {infantrySource} from './bg3-infantry.js';
-import {createVfxBinding,projectileLook} from '../assets/pix/bg3-vfx-binding.js';
+import {createVfxBinding,projectileLook,spriteMuzzleOffset} from '../assets/pix/bg3-vfx-binding.js';
 import {draw,gunMuzzle} from '../assets/pix/bg3-vfx.js';
 
 // No approved PNG sheet/environment bindings are admitted into the BG3 baseline.
@@ -21,7 +21,7 @@ export function createBG3PilotSource({heroWalkSources=null,...extra} = {}){
   return {enabled:true,get:n=>sources.get(n)??null,names,boot:names,regionOf:()=>'',load:async ns=>ns.filter(n=>sources.has(n)),loadEnv:async()=>null,hasEnv:()=>false,loaded:names(),failed:[]};
 }
 export function createBG3Renderer(canvas,pilot=false,{sheets={},previewBoss={},previewFoeKeys=[],decorateSource=source=>source,gateRail}={}){
-  if(pilot)return createRenderer(canvas,{hdSource:decorateSource(createBG3PilotSource(sheets)),bg3Pilot:true,bg3Vfx:new URLSearchParams(globalThis.location?.search??'').get('bg3Vfx')==='0'?null:{createVfxBinding,projectileLook,draw,gunMuzzle},gateRail,previewBoss,bg3CommonEnemies:previewFoeKeys});
+  if(pilot)return createRenderer(canvas,{hdSource:decorateSource(createBG3PilotSource(sheets)),bg3Pilot:true,bg3Vfx:new URLSearchParams(globalThis.location?.search??'').get('bg3Vfx')==='0'?null:{createVfxBinding,projectileLook,spriteMuzzleOffset,draw,gunMuzzle},gateRail,previewBoss,bg3CommonEnemies:previewFoeKeys});
   const renderer=createRenderer(canvas,{hdSource:createBG3CodeSource()});
   // Also turn off the painted P01 far-ground override, which is gated on hdOn.
   renderer.setHD(false);
