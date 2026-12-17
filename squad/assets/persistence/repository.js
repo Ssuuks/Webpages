@@ -1,5 +1,5 @@
 import { SAVE_SCHEMA_VERSION, COMMAND_RECEIPT_LIMIT, SaveError, check, canonical, copy, id, record, receiptKey,
-  validActive, seal, verify, verifyRecoveryFloor, backupChecksum, sameRaw } from './envelope.js';
+  validActive, seal, verify, verifySealed, verifyRecoveryFloor, backupChecksum, sameRaw } from './envelope.js';
 
 const keyOf = x => receiptKey(x.runId, x.source);
 export const saveToken = save => Object.freeze({
@@ -46,7 +46,7 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
       commands: current?.commands ?? [], ...fields,
     });
     const next = await seal(body);
-    await verify(next, identity);
+    await verifySealed(next, identity);
     const result = await adapter.compareAndSwap(current, next, { signal, preservePrevious, preserveQuarantine, rawMatch: preserveQuarantine });
     if (!result.applied) {
       if (result.current !== undefined) await verify(result.current, identity);

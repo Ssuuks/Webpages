@@ -20,22 +20,49 @@ export function check(ok, code = 'invalid-input', message) {
 }
 
 // Canonical JSON; reject values that would silently change on export or restore.
+// Same output and the same rejections (SaveError 'invalid-input') as the reference form kept in the AR-P01 tests:
+// one pass per node, values read from their own data descriptors (accessors are never invoked), no per-node arrays.
+// Save data repeats a small set of property names, so their quoted form is cached (bounded; pure function of the key).
+const keyJson = new Map();
+const quoteKey = k => {
+  let q = keyJson.get(k);
+  if (q === undefined) { q = JSON.stringify(k) + ':'; if (keyJson.size < 4096) keyJson.set(k, q); }
+  return q;
+};
 export function canonical(value, seen = new Set()) {
-  if (value === null || typeof value === 'string' || typeof value === 'boolean') return JSON.stringify(value);
-  if (typeof value === 'number') {
+  if (value === null) return 'null';
+  const t = typeof value;
+  if (t === 'string') return JSON.stringify(value);
+  if (t === 'boolean') return value ? 'true' : 'false';
+  if (t === 'number') {
     check(Number.isFinite(value) && !Object.is(value, -0));
     return JSON.stringify(value);
   }
-  check((Array.isArray(value) || record(value)) && !seen.has(value));
+  const array = Array.isArray(value);
+  check((array || record(value)) && !seen.has(value));
   seen.add(value);
-  check(Reflect.ownKeys(value).length === Object.keys(value).length + (Array.isArray(value) ? 1 : 0));
-  for (const key of Object.keys(value)) check(own(Object.getOwnPropertyDescriptor(value, key), 'value'));
+  const keys = Object.keys(value);
+  check(Reflect.ownKeys(value).length === keys.length + (array ? 1 : 0));
   let out;
-  if (Array.isArray(value)) {
-    check(Object.keys(value).length === value.length);
-    out = '[' + Array.from(value, (v, i) => { check(own(value, i)); return canonical(v, seen); }).join(',') + ']';
+  if (array) {
+    const n = value.length;
+    check(keys.length === n);
+    out = '[';
+    for (let i = 0; i < n; i++) {
+      const d = Object.getOwnPropertyDescriptor(value, i);
+      check(d !== undefined && own(d, 'value'));
+      out += (i ? ',' : '') + canonical(d.value, seen);
+    }
+    out += ']';
   } else {
-    out = '{' + Object.keys(value).sort().map(k => JSON.stringify(k) + ':' + canonical(value[k], seen)).join(',') + '}';
+    keys.sort();
+    out = '{';
+    for (let i = 0; i < keys.length; i++) {
+      const d = Object.getOwnPropertyDescriptor(value, keys[i]);
+      check(own(d, 'value'));
+      out += (i ? ',' : '') + quoteKey(keys[i]) + canonical(d.value, seen);
+    }
+    out += '}';
   }
   seen.delete(value);
   return out;
@@ -91,6 +118,11 @@ export async function seal(body) {
 }
 
 export async function verifyRecoveryFloor(raw, identity) {
+  const floor = recoveryFloorShape(raw, identity);
+  check(raw.recoveryIntegrity === await guardDigest(floor), 'unverified-receipts');
+  return raw;
+}
+function recoveryFloorShape(raw, identity) {
   check(record(raw) && raw.schemaVersion === SAVE_SCHEMA_VERSION &&
     raw.rulesVersion === identity.rulesVersion && raw.catalogHash === identity.catalogHash &&
     raw.catalogDigest === identity.catalogDigest, 'unverified-receipts');
@@ -100,8 +132,7 @@ export async function verifyRecoveryFloor(raw, identity) {
     floor.receipts.every(x => record(x) && id(x.runId) && id(x.source) && id(x.cmdId) &&
       int(x.revision) && x.revision <= floor.revision) &&
     new Set(floor.receipts.map(keyOf)).size === floor.receipts.length, 'unverified-receipts');
-  check(raw.recoveryIntegrity === await guardDigest(floor), 'unverified-receipts');
-  return raw;
+  return floor;
 }
 const keyOf = o => receiptKey(o.runId, o.source);
 
@@ -129,7 +160,12 @@ export function validCommands(commands, revision) {
   }
 }
 
-export async function verify(envelope, identity) {
+export const verify = (envelope, identity) => verifyEnvelope(envelope, identity, true);
+/** Structural verify of an envelope this writer just produced with seal(): same checks as verify() except the two
+ * digests, which seal() computed from this exact body a moment earlier (recomputing them only repeats the same
+ * canonical + SHA-256). Never use it for anything read back from storage, a backup or another writer. */
+export const verifySealed = (envelope, identity) => verifyEnvelope(envelope, identity, false);
+async function verifyEnvelope(envelope, identity, digests) {
   check(record(envelope), 'corrupt');
   const { integrity, ...body } = envelope;
   check(body.schemaVersion === SAVE_SCHEMA_VERSION, 'incompatible-schema');
@@ -148,8 +184,10 @@ export async function verify(envelope, identity) {
     }
     check(!body.active || !keys.has(keyOf(body.active)), 'corrupt');
     validCommands(body.commands, body.revision);
-    await verifyRecoveryFloor(envelope, identity);
-    check(integrity === await envelopeChecksum(body), 'corrupt');
+    if (digests) {
+      await verifyRecoveryFloor(envelope, identity);
+      check(integrity === await envelopeChecksum(body), 'corrupt');
+    } else { recoveryFloorShape(envelope, identity); check(hex.test(envelope.recoveryIntegrity), 'corrupt'); }
   } catch (err) {
     if (err instanceof SaveError && err.code === 'unavailable') throw err;
     throw new SaveError('corrupt');

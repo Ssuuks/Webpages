@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canonical, productIdentity, sameRaw } from '../../assets/persistence/envelope.js';
+import { canonical, productIdentity, sameRaw, seal, verify, verifySealed, SaveError, SAVE_SCHEMA_VERSION } from '../../assets/persistence/envelope.js';
 import { createRepository } from '../../assets/persistence/repository.js';
 import { compileCatalog } from '../../assets/catalog/compile.js';
 import { restoreRng, rand } from '../../assets/kernel/rng.js';
@@ -290,4 +290,80 @@ test('direct defense/repair receipts survive the bounded command window and reje
   code(await repo.settleDirect(r.token,{...direct,lineage:'wrong'}),'stale-writer');
   code(await repo.restoreBackup(old,r.token),'receipt-regression');
   assert.equal((await repo.read()).envelope.receipts.length,2);
+});
+
+// OPT-04: canonical() was rewritten for speed. This is the previous implementation, kept as the reference: the new one
+// must return the identical string for every accepted value and throw SaveError('invalid-input') for every rejected one.
+function canonicalReference(value, seen = new Set()) {
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const record = x => x !== null && typeof x === 'object' && [Object.prototype, null].includes(Object.getPrototypeOf(x));
+  const ok = c => { if (!c) throw new SaveError('invalid-input'); };
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return JSON.stringify(value);
+  if (typeof value === 'number') { ok(Number.isFinite(value) && !Object.is(value, -0)); return JSON.stringify(value); }
+  ok((Array.isArray(value) || record(value)) && !seen.has(value));
+  seen.add(value);
+  ok(Reflect.ownKeys(value).length === Object.keys(value).length + (Array.isArray(value) ? 1 : 0));
+  for (const key of Object.keys(value)) ok(own(Object.getOwnPropertyDescriptor(value, key), 'value'));
+  let out;
+  if (Array.isArray(value)) {
+    ok(Object.keys(value).length === value.length);
+    out = '[' + Array.from(value, (v, i) => { ok(own(value, i)); return canonicalReference(v, seen); }).join(',') + ']';
+  } else out = '{' + Object.keys(value).sort().map(k => JSON.stringify(k) + ':' + canonicalReference(value[k], seen)).join(',') + '}';
+  seen.delete(value);
+  return out;
+}
+const outcome = f => { try { return ['ok', f()]; } catch (e) { return ['throw', e instanceof SaveError ? e.code : String(e)]; } };
+test('OPT-04 canonical matches the reference serializer on accepted and rejected values', () => {
+  const shared = { s: 1 }, cyc = { a: 1 }; cyc.self = cyc;
+  const getter = {}; let read = 0; Object.defineProperty(getter, 'g', { enumerable: true, get: () => { read++; return 1; } });
+  const hidden = { a: 1 }; Object.defineProperty(hidden, 'h', { value: 2, enumerable: false });
+  const sym = { a: 1, [Symbol('k')]: 2 };
+  const extra = [1, 2]; extra.x = 3;
+  const arrGetter = [1]; Object.defineProperty(arrGetter, 0, { enumerable: true, get: () => 9 });
+  const bare = Object.create(null); bare.z = 1; bare.a = [bare.z];
+  const cases = [null, true, false, 0, 1.5, -2, 1e21, 5e-324, '', 'a"\\\n\u2028', '\ud800', 'é한글😀',
+    [], {}, [[]], [{}], { b: 1, a: 2, A: 3, _: 4, '10': 5, '9': 6, 'é': 7, '😀': 8, '': 9, 'a"b': 10 },
+    { x: [shared, shared], y: { z: shared } }, bare, { deep: [[[{ q: [null, false, 'v'] }]]] },
+    -0, NaN, Infinity, -Infinity, undefined, () => 1, Symbol('x'), 10n, [, 1], [1, undefined], { u: undefined },
+    { n: -0 }, cyc, [cyc], getter, hidden, sym, extra, arrGetter, new Date(0), new Map(), new (class K {})(),
+    Object.freeze({ f: [1, 2] }), new Array(3), [1, [2, [3, NaN]]]];
+  // Deterministic generated JSON-shaped data with occasional invalid leaves.
+  let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) >>> 0) / 2 ** 32;
+  const gen = (d, bad) => {
+    const r = rnd();
+    if (d > 4 || r < 0.35) { const leaves = [0, 1, -1, 0.1, 1e-7, 123456789.125, 'k', 'ü', '', true, false, null]; if (bad && rnd() < 0.05) return [-0, NaN, undefined, Infinity][Math.floor(rnd() * 4)]; return leaves[Math.floor(rnd() * leaves.length)]; }
+    if (r < 0.65) return Array.from({ length: Math.floor(rnd() * 5) }, () => gen(d + 1, bad));
+    const o = {}; for (let i = Math.floor(rnd() * 6); i > 0; i--) o[['id', 'x', 'z', 'hp', 'b', 'aa', '0', 'ä', 'Z'][Math.floor(rnd() * 9)] + (rnd() < 0.3 ? i : '')] = gen(d + 1, bad);
+    return o;
+  };
+  for (let i = 0; i < 400; i++) cases.push(gen(0, i % 2 === 1));
+  for (const v of cases) assert.deepEqual(outcome(() => canonical(v)), outcome(() => canonicalReference(v)));
+  assert.equal(read, 0, 'accessors are never invoked');
+  assert.equal(outcome(() => canonical(cyc))[1], 'invalid-input');
+});
+test('OPT-04 verifySealed keeps every structural check of verify and is only skipped digest work', async () => {
+  const body = { schemaVersion: SAVE_SCHEMA_VERSION, ...identity, revision: 3, writerEpoch: 0, writerId: 'one', lineage: 'l-1',
+    game: { coins: 1 }, active: battle, receipts: [], commands: [] };
+  const sealed = await seal(structuredClone(body));
+  assert.equal(await verifySealed(sealed, identity), sealed);
+  assert.equal(await verify(sealed, identity), sealed);
+  const bad = async (mut, codeWanted) => {
+    const e = structuredClone(sealed); mut(e);
+    await assert.rejects(verifySealed(e, identity), err => err instanceof SaveError && err.code === codeWanted);
+    await assert.rejects(verify(e, identity), err => err instanceof SaveError && err.code === codeWanted);
+  };
+  await bad(e => { e.schemaVersion = 99; }, 'incompatible-schema');
+  await bad(e => { e.rulesVersion = 99; }, 'incompatible-rules');
+  await bad(e => { e.catalogDigest = 'f'.repeat(64); }, 'incompatible-catalog');
+  await bad(e => { e.revision = -1; }, 'corrupt');
+  await bad(e => { e.game = null; }, 'corrupt');
+  await bad(e => { e.integrity = 'x'; }, 'corrupt');
+  await bad(e => { e.active = { ...e.active, rng: {} }; }, 'corrupt');
+  await bad(e => { e.receipts = [{ runId: 'r', source: 's', cmdId: 'c', revision: 9 }]; }, 'corrupt');
+  await bad(e => { e.commands = null; }, 'corrupt');
+  await bad(e => { e.recoveryIntegrity = 7; }, 'corrupt');
+  // Only the digest equality is skipped: a well-formed but wrong digest is caught by verify (every storage read).
+  const tampered = structuredClone(sealed); tampered.game.coins = 2;
+  assert.equal(await verifySealed(tampered, identity), tampered);
+  await assert.rejects(verify(tampered, identity), err => err.code === 'corrupt');
 });
