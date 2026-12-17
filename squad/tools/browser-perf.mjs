@@ -9,6 +9,7 @@
 //           long task 수와 합, 프레임당 메인 스레드 시간(스크립트·태스크·스타일·레이아웃), 전후 JS 힙(GC 뒤), renderer.info
 //           --profile이면 후보 첫 회차 전투 동안 CPU 프로파일을 떠서 함수별 자기 시간 상위 25개를 요약에 넣는다.
 //           --cpu N이면 전투 동안 CPU를 N배 느리게(모바일 근사). 헤드리스는 60fps에 묶이므로 비교는 프레임당 시간으로 한다.
+//           --net 4g|3g면 페이지 로딩과 진입을 그 망 속도로 늦춘다(서비스 워커 없는 첫 실행 근사).
 //   sw      트리마다: 서비스 워커를 설치한 뒤 sw.js의 VERSION에만 '-perf'를 붙여(새 버전, 다른 파일은 그대로) 업데이트.
 //           설치·업데이트 때 받은 본문 바이트·304 수, 새 캐시 항목 수, 오프라인 새로고침 성공 여부
 //
@@ -29,6 +30,9 @@ const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i
 const HERE = fileURLToPath(new URL('../../', import.meta.url)).replace(/\/$/, '');
 const BASE = opt('base') ? resolve(opt('base')) : null;
 const ROUNDS = +opt('rounds', 3), SECS = +opt('secs', 20), LEVEL = +opt('level', 9), CPU = +opt('cpu', 1);
+// --net 4g|3g: 첫 접속 망 근사(내려받기/올리기 Mbps, 왕복 지연 ms). 서비스 워커 캐시가 없는 첫 실행의 대기를 본다.
+const NETS = { '4g': { down: 9, up: 1.5, rtt: 60 }, '3g': { down: 1.6, up: 0.75, rtt: 150 } };
+const NET = NETS[opt('net', 'none')] ?? null;
 const OUT = opt('out');
 const PROFILE = args.includes('--profile');
 
@@ -89,6 +93,7 @@ async function bootPage(root) {
   page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)));
   const cdp = await ctx.newCDPSession(page);
   await cdp.send('Performance.enable');
+  if (NET) { await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: NET.rtt, downloadThroughput: NET.down * 125000, uploadThroughput: NET.up * 125000 }); }
   const t0 = Date.now();
   await page.goto(ORIGIN + '/squad/', { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => window.__squad && window.__squad.mode, null, { timeout: 120000 });
@@ -205,7 +210,7 @@ async function swUpdate(root) {
   } finally { await ctx.close(); }
 }
 
-const env = { browser: browser.version(), node: process.version, platform: process.platform, viewport: '412x915@2 mobile', level: LEVEL, secs: SECS, rounds: ROUNDS, cpuThrottle: CPU };
+const env = { net: NET, browser: browser.version(), node: process.version, platform: process.platform, viewport: '412x915@2 mobile', level: LEVEL, secs: SECS, rounds: ROUNDS, cpuThrottle: CPU };
 const runs = { candidate: [], base: [] };
 try {
   for (let i = 0; i < ROUNDS; i++) {
