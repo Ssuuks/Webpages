@@ -1,0 +1,190 @@
+// 브라우저 성능 기준선 (OPT-01 / LOAD-01·05) — 실제 Chromium에서 잰다.
+//
+//   node squad/tools/browser-perf.mjs [--base DIR] [--rounds 3] [--secs 20] [--level 9] [--out FILE]
+//
+// 이 저장소(지금 트리)를 "candidate", --base로 준 다른 체크아웃을 "base"로 놓고 같은 기계에서 번갈아 잰다.
+// 재는 것:
+//   load    새 컨텍스트로 /squad/ 첫 실행: DOMContentLoaded·load·window.__squad 준비까지 시간, 받은 바이트, JS 힙
+//   battle  startLevel(L) + 자동 진행으로 S초 동안 rAF 간격(p50/p95/p99/최대, 33ms·50ms 넘은 프레임 수),
+//           long task 수와 합, 전후 JS 힙(GC 뒤), renderer.info
+//   sw      트리마다: 서비스 워커를 설치한 뒤 sw.js의 VERSION에만 '-perf'를 붙여(새 버전, 다른 파일은 그대로) 업데이트.
+//           설치·업데이트 때 받은 본문 바이트·304 수, 새 캐시 항목 수, 오프라인 새로고침 성공 여부
+//
+// 정적 서버는 GitHub Pages처럼 강한 ETag(내용 sha1)와 If-None-Match → 304를 준다. 실제 Pages의 ETag가
+// 같은 방식인지는 여기서 확인하지 않는다.
+//
+// 의존성: playwright-core(또는 playwright). P01_BROWSER_DEPS에 그 node_modules가 있는 디렉터리를,
+// CHROMIUM_PATH에 브라우저 경로를 줄 수 있다(없으면 playwright 기본 브라우저).
+import { createServer } from 'node:http';
+import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { resolve, sep, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const args = process.argv.slice(2);
+const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
+const HERE = fileURLToPath(new URL('../../', import.meta.url)).replace(/\/$/, '');
+const BASE = opt('base') ? resolve(opt('base')) : null;
+const ROUNDS = +opt('rounds', 3), SECS = +opt('secs', 20), LEVEL = +opt('level', 9);
+const OUT = opt('out');
+
+const deps = process.env.P01_BROWSER_DEPS ?? process.cwd();
+const req = createRequire(resolve(deps, 'package.json'));
+let chromium;
+try { ({ chromium } = req('playwright-core')); } catch { ({ chromium } = req('playwright')); }
+
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json',
+  '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.webmanifest': 'application/manifest+json', '.md': 'text/markdown' };
+
+/* 정적 서버: root를 바꿀 수 있고 바이트·상태를 센다 */
+function staticServer() {
+  const etags = new Map();
+  const st = { root: HERE, swTail: '', bytes: 0, bodies: 0, notModified: 0, requests: 0, missing: 0 };
+  const server = createServer(async (rq, rs) => {
+    st.requests++;
+    const path = decodeURIComponent(new URL(rq.url, 'http://x').pathname);
+    let name = resolve(st.root, '.' + path);
+    if (!name.startsWith(st.root + sep)) { rs.writeHead(404).end(); return; }
+    if (path.endsWith('/')) name = resolve(name, 'index.html');
+    let body;
+    try { body = await readFile(name); } catch { st.missing++; rs.writeHead(404).end(); return; }
+    if (st.swTail && path.endsWith('/sw.js')) body = Buffer.from(String(body).replace(/const VERSION = '([^']+)'/, (m, v) => `const VERSION = '${v}${st.swTail}'`));
+    const key = st.root + '\0' + st.swTail + '\0' + name;
+    let tag = etags.get(key);
+    if (!tag) { tag = '"' + createHash('sha1').update(body).digest('hex') + '"'; etags.set(key, tag); }
+    const head = { 'Content-Type': TYPES[extname(name)] || 'application/octet-stream', ETag: tag, 'Cache-Control': 'max-age=600' };
+    if (rq.headers['if-none-match'] === tag) { st.notModified++; rs.writeHead(304, head).end(); return; }
+    st.bodies++; st.bytes += body.length;
+    rs.writeHead(200, { ...head, 'Content-Length': body.length }).end(body);
+  });
+  return { server, st, reset() { st.bytes = st.bodies = st.notModified = st.requests = st.missing = 0; }, use(root, swTail = '') { st.root = root; st.swTail = swTail; } };
+}
+
+const srv = staticServer();
+await new Promise((r) => srv.server.listen(0, '127.0.0.1', r));
+const ORIGIN = 'http://127.0.0.1:' + srv.server.address().port;
+const MB = (b) => +(b / 1048576).toFixed(2);
+const q = (a, p) => { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y); return +s[Math.min(s.length - 1, Math.floor(p * s.length))].toFixed(2); };
+
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, headless: true,
+  args: ['--no-sandbox', '--disable-dev-shm-usage', '--enable-precise-memory-info', '--js-flags=--expose-gc'] });
+
+async function heap(cdp) {
+  await cdp.send('HeapProfiler.collectGarbage');
+  const { metrics } = await cdp.send('Performance.getMetrics');
+  const m = Object.fromEntries(metrics.map((x) => [x.name, x.value]));
+  return { usedMB: MB(m.JSHeapUsedSize), totalMB: MB(m.JSHeapTotalSize), nodes: m.Nodes, listeners: m.JSEventListeners };
+}
+
+async function bootPage(root) {
+  srv.use(root); srv.reset();
+  const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)));
+  const cdp = await ctx.newCDPSession(page);
+  await cdp.send('Performance.enable');
+  const t0 = Date.now();
+  await page.goto(ORIGIN + '/squad/', { waitUntil: 'load', timeout: 120000 });
+  await page.waitForFunction(() => window.__squad && window.__squad.mode, null, { timeout: 120000 });
+  const ready = Date.now() - t0;
+  const nav = await page.evaluate(() => { const n = performance.getEntriesByType('navigation')[0];
+    return { dcl: Math.round(n.domContentLoadedEventEnd), load: Math.round(n.loadEventEnd), resources: performance.getEntriesByType('resource').length }; });
+  await page.waitForTimeout(1500);
+  const load = { readyMs: ready, ...nav, requests: srv.st.requests, bodies: srv.st.bodies, MB: MB(srv.st.bytes), heap: await heap(cdp), mode: await page.evaluate(() => window.__squad.mode) };
+  return { ctx, page, cdp, load, errors };
+}
+
+async function battle(page, cdp) {
+  const before = await heap(cdp);
+  await page.evaluate((L) => {
+    window.__perf = { frames: [], long: [], last: 0, on: false };
+    try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (window.__perf.on) window.__perf.long.push(e.duration); }).observe({ type: 'longtask', buffered: false }); } catch {}
+    const tick = (t) => { const p = window.__perf; if (p.on && p.last) p.frames.push(t - p.last); p.last = t; requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    window.__squad.auto = true;
+    window.__squad.startLevel(L);
+  }, LEVEL);
+  const started = await page.waitForFunction(() => window.__squad.mode === 'play', null, { timeout: 30000 }).then(() => true, () => false);
+  await page.evaluate(() => { window.__perf.on = true; window.__perf.last = 0; });
+  const end = Date.now() + SECS * 1000;
+  while (Date.now() < end) {
+    await page.waitForTimeout(500);
+    await page.evaluate(() => { const g = document.getElementById('guideOk'); if (g && !document.getElementById('guide').hidden) g.click(); });
+  }
+  const r = await page.evaluate(() => { const p = window.__perf; p.on = false; let info = null;
+    try { info = JSON.parse(JSON.stringify(window.__squad.info ?? null)); } catch {}
+    return { frames: p.frames, long: p.long, mode: window.__squad.mode, info }; });
+  const after = await heap(cdp);
+  const f = r.frames;
+  return { started, endMode: r.mode, frames: f.length, fps: f.length ? +(1000 / (f.reduce((a, b) => a + b, 0) / f.length)).toFixed(1) : 0,
+    p50: q(f, 0.5), p95: q(f, 0.95), p99: q(f, 0.99), max: q(f, 1), over33: f.filter((x) => x > 33.4).length, over50: f.filter((x) => x > 50).length,
+    longTasks: r.long.length, longMs: Math.round(r.long.reduce((a, b) => a + b, 0)), heapBefore: before, heapAfter: after, info: r.info };
+}
+
+async function measure(root) {
+  const b = await bootPage(root);
+  try { return { load: b.load, battle: await battle(b.page, b.cdp), errors: b.errors }; }
+  finally { await b.ctx.close(); }
+}
+
+/* 서비스 워커: root 트리로 설치 → sw.js만 바뀐 새 버전으로 업데이트 */
+async function swUpdate(root) {
+  srv.use(root); srv.reset();
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  try {
+    await page.goto(ORIGIN + '/squad/', { waitUntil: 'load', timeout: 120000 });
+    const t0 = Date.now();
+    const v1 = await page.evaluate(async () => { const reg = await navigator.serviceWorker.register('/squad/sw.js', { scope: '/squad/' });
+      await navigator.serviceWorker.ready; return (await caches.keys()).filter((k) => k.startsWith('squad-')); });
+    const first = { ms: Date.now() - t0, caches: v1, bodies: srv.st.bodies, notModified: srv.st.notModified, MB: MB(srv.st.bytes) };
+    srv.use(root, '-perf'); srv.reset();
+    const t1 = Date.now();
+    const out = await page.evaluate(async () => {
+      const reg = await navigator.serviceWorker.getRegistration('/squad/');
+      const done = new Promise((res, rej) => {
+        reg.addEventListener('updatefound', () => { const w = reg.installing;
+          w.addEventListener('statechange', () => { if (w.state === 'activated') res('activated'); if (w.state === 'redundant') res('redundant'); }); });
+        setTimeout(() => res('timeout'), 180000);
+      });
+      await reg.update();
+      const state = await done;
+      return { state, caches: (await caches.keys()).filter((k) => k.startsWith('squad-')) };
+    });
+    const update = { ms: Date.now() - t1, ...out, bodies: srv.st.bodies, notModified: srv.st.notModified, MB: MB(srv.st.bytes), requests: srv.st.requests };
+    const newest = out.caches.at(-1);
+    const shell = await page.evaluate(async (name) => (await (await caches.open(name)).keys()).length, newest);
+    await ctx.setOffline(true);
+    let offline = false;
+    try { await page.reload({ waitUntil: 'load', timeout: 60000 }); offline = await page.waitForFunction(() => window.__squad && window.__squad.mode, null, { timeout: 60000 }).then(() => true, () => false); } catch {}
+    await ctx.setOffline(false);
+    return { first, update: { ...update, cachedEntries: shell }, offlineReload: offline };
+  } finally { await ctx.close(); }
+}
+
+const env = { browser: browser.version(), node: process.version, platform: process.platform, viewport: '412x915@2 mobile', level: LEVEL, secs: SECS, rounds: ROUNDS };
+const runs = { candidate: [], base: [] };
+try {
+  for (let i = 0; i < ROUNDS; i++) {
+    const order = BASE ? (i % 2 ? ['base', 'candidate'] : ['candidate', 'base']) : ['candidate'];
+    for (const who of order) { const r = await measure(who === 'base' ? BASE : HERE); runs[who].push(r); console.error(who, i, JSON.stringify({ load: r.load.readyMs, fps: r.battle.fps, p95: r.battle.p95, heap: r.battle.heapAfter.usedMB })); }
+  }
+  const sw = { candidate: await swUpdate(HERE), base: BASE ? await swUpdate(BASE) : null };
+  const med = (list, f) => q(list.map(f), 0.5);
+  const sum = (list) => list.length ? {
+    readyMs: med(list, (r) => r.load.readyMs), loadMs: med(list, (r) => r.load.load), loadMB: list[0].load.MB, bootHeapMB: med(list, (r) => r.load.heap.usedMB),
+    fps: med(list, (r) => r.battle.fps), p50: med(list, (r) => r.battle.p50), p95: med(list, (r) => r.battle.p95), p99: med(list, (r) => r.battle.p99),
+    over33: med(list, (r) => r.battle.over33), longMs: med(list, (r) => r.battle.longMs), heapAfterMB: med(list, (r) => r.battle.heapAfter.usedMB),
+    heapGrowMB: med(list, (r) => r.battle.heapAfter.usedMB - r.battle.heapBefore.usedMB), started: list.every((r) => r.battle.started), errors: list.flatMap((r) => r.errors).slice(0, 5),
+  } : null;
+  const report = { env, summary: { candidate: sum(runs.candidate), base: sum(runs.base) }, sw, runs };
+  const text = JSON.stringify(report, null, 1);
+  if (OUT) await writeFile(OUT, text);
+  console.log(JSON.stringify({ env, summary: report.summary, sw }, null, 1));
+} finally {
+  await browser.close();
+  srv.server.close();
+}

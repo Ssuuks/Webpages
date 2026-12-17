@@ -1,0 +1,65 @@
+name: squad-browser-perf
+# 실제 Chromium에서 첫 실행 로딩·전투 프레임·힙·서비스 워커 업데이트를 잰다(squad/tools/browser-perf.mjs).
+# PR에서는 측정 도구가 바뀔 때만 돌고, 그 밖에는 Actions 화면에서 수동으로 돌린다.
+on:
+  pull_request:
+    paths:
+      - 'squad/tools/browser-perf.mjs'
+      - '.github/workflows/squad-browser-perf.yml'
+  workflow_dispatch:
+    inputs:
+      base:
+        description: '비교할 기준 커밋(비우면 PR 기준 또는 HEAD~1)'
+        required: false
+      level:
+        description: '전투 레벨'
+        required: false
+        default: '9'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  perf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Base tree
+        shell: bash
+        env:
+          INPUT_BASE: ${{ github.event.inputs.base }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          base="${INPUT_BASE:-${PR_BASE:-$(git rev-parse HEAD~1)}}"
+          git worktree add --detach "$RUNNER_TEMP/base" "$base"
+          printf 'candidate: %s\nbase: %s\n' "$(git rev-parse HEAD)" "$(git -C "$RUNNER_TEMP/base" rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Browser (test-only dependency, outside the product)
+        run: |
+          mkdir -p "$RUNNER_TEMP/deps" && cd "$RUNNER_TEMP/deps"
+          npm init -y >/dev/null
+          npm i playwright@1
+          npx playwright install --with-deps chromium
+      - name: Measure
+        env:
+          P01_BROWSER_DEPS: ${{ runner.temp }}/deps
+          LEVEL: ${{ github.event.inputs.level || '9' }}
+        run: |
+          node squad/tools/browser-perf.mjs --base "$RUNNER_TEMP/base" --rounds 3 --secs 20 --level "$LEVEL" --out "$RUNNER_TEMP/browser-perf.json" | tee "$RUNNER_TEMP/summary.json"
+          { echo '```json'; cat "$RUNNER_TEMP/summary.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-perf
+          path: ${{ runner.temp }}/browser-perf.json
+          retention-days: 14
+          if-no-files-found: warn
