@@ -35,6 +35,8 @@ export function mountBattleHud(frame,{onPause,onSkill,onExit,portrait,icon,bossP
   function update(s,paused,loadout={}){
     if(!active||!s)return;
     root.classList.toggle('bg3-hud-paused',paused);
+    // The renderer owns the cut-in lifetime, including pause and restart.
+    root.classList.toggle('bg3-hud-boss-intro',!!loadout.bossIntro);
     setText(h.level,'L'+s.L);setText(h.region,biomeOf(s.L).name);const p=progress(s);setMeter(h.progress,p);setText(h.progressPercent,Math.floor(clamp(p)*100)+'%');
     h.pause.classList.toggle('paused',paused);h.pause.setAttribute('aria-label',paused?'계속하기':'일시정지');h.exit.hidden=!paused;
     const b=s.boss,live=s.phase==='arena'&&b&&!b.dead;
