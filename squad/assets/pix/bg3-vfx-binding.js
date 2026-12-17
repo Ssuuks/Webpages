@@ -42,6 +42,25 @@ export function projectileLook(b,shape=0){
   if(b.source==='facility')return /mortar/.test(def)?'shell':/mg|machine/.test(def)?'heavy':null;
   return null;
 }
+// Sprite-local muzzle offsets. HD candidates declare native pixel offsets from their
+// ground pivot; legacy gun markers are read from the actual frame, not a body-size estimate.
+export function spriteMuzzleOffset(sheet,frame,record,source,spec,scale=1){
+  if(source){
+    const m=source.aimMuzzles?.[frame];
+    return m&&Number.isFinite(m[0])&&Number.isFinite(m[1])?{x:m[0]/source.s*scale,y:m[1]/source.s*scale}:null;
+  }
+  const rows=spec?.frames?.[frame];if(!rows)return null;
+  let m=spec.muzzles?.[frame]??null;
+  if(sheet==='sniper'||sheet==='rocket'||sheet==='hero_nabi'){
+    const symbol=sheet==='rocket'?(frame===7?'F':'E'):'G';
+    for(let y=0;y<rows.length;y++){
+      const xs=[...rows[y]].map((c,x)=>c===symbol&&x>=(sheet==='hero_nabi'?11:9)?x:-1).filter(x=>x>=0);
+      if(xs.length){m=[(xs[0]+xs.at(-1))/2,y];break;}
+    }
+  }else if(sheet==='flame'&&frame===7)m=[9,0]; // thrown bottle at release pose
+  if(!m)return null;
+  return {x:(m[0]+1)*scale-record.ax,y:m[1]*scale-record.ay};
+}
 export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
   const options=(source,key,base)=>ownerVfxOptions(source,key,base,profiles);
   let seen=new Set(), born=new Map(), shots=new Map(), fx=[], hp=new Map(), lastHeal=null, lastGain=null, tick=-1;
@@ -104,5 +123,5 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
     fx=fx.filter(o=>now-o.at<=o.duration);
     for(const o of fx){const pt=projectPoint(o.x,o.y,o.z);if(pt)draw(g,o.key,pt.x,pt.y,Math.max(0,(now-o.at)/o.duration),o.opt);}
   }
-  return {consume,muzzle,world,reset,options,bodyOptions:(key,base)=>options(shots.get('body')?.source??{source:'body'},key,base),launchBlend:(id,now)=>born.has(id)?Math.max(0,Math.min(1,1-(now-born.get(id))/.20)):0};
+  return {consume,muzzle,world,reset,options,bodyLook:shape=>projectileLook(shots.get('body')?.source??{source:'body'},shape),bodyShotAge:now=>shots.has('body')?now-shots.get('body').at:Infinity,bodyOptions:(key,base)=>options(shots.get('body')?.source??{source:'body'},key,base),launchBlend:(id,now)=>born.has(id)?Math.max(0,Math.min(1,1-(now-born.get(id))/.20)):0};
 }
