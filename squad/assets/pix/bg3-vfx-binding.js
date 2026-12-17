@@ -84,5 +84,5 @@ export function createVfxBinding(){
     fx=fx.filter(o=>now-o.at<=defs[o.key][2]);
     for(const o of fx){const pt=projectPoint(o.x,o.y,o.z);if(pt)draw(g,o.key,pt.x,pt.y,Math.max(0,(now-o.at)/defs[o.key][2]),{scale:o.scale,seed:Math.round(o.x*19+o.z*11)});}
   }
-  return {consume,muzzle,world,reset,launchBlend:(id,now)=>Math.max(0,1-(now-(born.get(id)??now))/.20)};
+  return {consume,muzzle,world,reset,launchBlend:(id,now)=>born.has(id)?Math.max(0,Math.min(1,1-(now-born.get(id))/.20)):0};
 }
