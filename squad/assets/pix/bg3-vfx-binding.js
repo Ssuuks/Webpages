@@ -2,7 +2,7 @@
 import {defs,draw,gunMuzzle,effectDuration} from './bg3-vfx.js';
 const tail=x=>typeof x==='string'?x.split(':').at(-1):'';
 // Single presentation-only override table. Omitted fields inherit the R11 effect defaults.
- // Colors below are provisional examples, not approved character palettes.
+// Colors below are provisional examples, not approved character palettes.
 export const VFX_OWNER_OVERRIDES=Object.freeze({
   'hero:mungchi':Object.freeze({color:'#8fceff',coreColor:'#effaff',trailColor:'#387cc4'}),
 });
@@ -12,7 +12,7 @@ export function ownerVfxOptions(source,key,base={},profiles=VFX_OWNER_OVERRIDES)
   const common=profiles[kind]??{}, owner=profiles[kind+':'+id]??{};
   const {effects:groupEffects,...group}=common;
   const {effects:ownerEffects,...specific}=owner;
-  const override={...group,...groupEffects?.[key],...specific,...ownerEffects?.[key]};
+  const override={...profiles.effects?.[key],...group,...groupEffects?.[key],...specific,...ownerEffects?.[key]};
   return {...base,...override,scale:(base.scale??1)*(override.scale??1),
     alpha:(base.alpha??1)*(override.alpha??1),
     angle:(base.angle??0)+(override.angle??0),
@@ -46,10 +46,11 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
   const options=(source,key,base)=>ownerVfxOptions(source,key,base,profiles);
   let seen=new Set(), born=new Map(), shots=new Map(), fx=[], hp=new Map(), lastHeal=null, lastGain=null, tick=-1;
   const cap=48;
-  function push(key,x,z,at,scale=.35,y=.65){
+  function push(key,x,z,at,scale=.35,y=.65,source=null){
     if(!defs[key]||!Number.isFinite(x)||!Number.isFinite(z))return;
     if(fx.length>=cap)fx.shift();
-    fx.push({key,x,z,at,scale,y});
+    const opt=options(source,key,{scale,seed:Math.round(x*19+z*11)});
+    fx.push({key,x,z,at,y,opt,duration:effectDuration(key,opt)});
   }
   function reset(){seen.clear();born.clear();shots.clear();fx=[];hp.clear();lastHeal=lastGain=null;tick=-1;}
   function consume(s,events,now){
@@ -84,7 +85,7 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
       if(e.t==='kill')push('death',e.x,e.z,now,.4);
       if(e.t==='bossDead')push('explosion',e.x,e.z,now,.65);
       if(e.t==='boom'||e.t==='blast')push('explosion',e.x,e.z,now,.45);
-      if(e.t==='heroCast')push('buff',s.squad.x,s.squad.z,now,.45,.1);
+      if(e.t==='heroCast')push('buff',s.squad.x,s.squad.z,now,.45,.1,{source:'hero',sourceDef:e.id});
     }
     const healed=s.stats?.healed??0,gained=s.stats?.gained??0;
     if(lastHeal!=null&&healed>lastHeal&&!fx.some(o=>o.key==='heal'&&now-o.at<.35))push('heal',s.squad.x,s.squad.z,now,.45,.1);
@@ -100,8 +101,8 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
     gunMuzzle(g,shot.key,x,y,age,resolved);return true;
   }
   function world(g,projectPoint,now){
-    fx=fx.filter(o=>now-o.at<=defs[o.key][2]);
-    for(const o of fx){const pt=projectPoint(o.x,o.y,o.z);if(pt)draw(g,o.key,pt.x,pt.y,Math.max(0,(now-o.at)/defs[o.key][2]),{scale:o.scale,seed:Math.round(o.x*19+o.z*11)});}
+    fx=fx.filter(o=>now-o.at<=o.duration);
+    for(const o of fx){const pt=projectPoint(o.x,o.y,o.z);if(pt)draw(g,o.key,pt.x,pt.y,Math.max(0,(now-o.at)/o.duration),o.opt);}
   }
   return {consume,muzzle,world,reset,options,bodyOptions:(key,base)=>options(shots.get('body')?.source??{source:'body'},key,base),launchBlend:(id,now)=>born.has(id)?Math.max(0,Math.min(1,1-(now-born.get(id))/.20)):0};
 }
