@@ -88,7 +88,8 @@ export function buildView(st, l2, content, start, recoveryRate = 0) {
       return {id:p.id,act:p.act,x:p.x,z:p.z,dx:p.dx,dz:p.dz,team,ability:p.ab,source:src?.kind??null,
         sourceId:src?.id??null,sourceDef:src?.def??null,sourceOrder:sourceOrder??null};
     }),
-    hero: hero ? {def:hero.def,charge:hero.charge,cd:hero.cd,act:hero.act,uses:hero.uses} : null,
+    hero: hero ? {def:hero.def,charge:hero.charge,cd:hero.cd,act:hero.act,uses:hero.uses,
+      x:byId.get(hero.l2).x,z:byId.get(hero.l2).z} : null,
     offer: st.mode.offer ? { id: st.mode.offer.id, choices: st.mode.offer.choices.length } : null,
   });
 }
