@@ -2,7 +2,15 @@ import {radiusOf} from './squad.js';
 // CD-E04 BP (minimal) — read-only projection: bodies (world sub-circles from L2 queries), telegraphs (the same ability
 // data the resolution uses), projectiles, squad, hero button and tick cues (CD-E03 §6.12-9). Derived every call,
 // never saved, never written back, no RNG. Formation tiers/shot looks/muzzle timing are E07 (§6.15-4/5).
-const deepFreeze = v => { if (v && typeof v === 'object' && !Object.isFrozen(v)) { Object.freeze(v); for (const x of Object.values(v)) deepFreeze(x); } return v; };
+// Same result as freezing every own enumerable value recursively (Object.values), without the per-node array
+// allocation: arrays walk indices, other objects their Object.keys. Already-frozen shared nodes are not re-walked.
+const deepFreeze = v => {
+  if (v === null || typeof v !== 'object' || Object.isFrozen(v)) return v;
+  Object.freeze(v);
+  if (Array.isArray(v)) { for (let i = 0; i < v.length; i++) { const x = v[i]; if (x !== null && typeof x === 'object') deepFreeze(x); } }
+  else { const ks = Object.keys(v); for (let i = 0; i < ks.length; i++) { const x = v[ks[i]]; if (x !== null && typeof x === 'object') deepFreeze(x); } }
+  return v;
+};
 
 const len = q => (q ? q.value : undefined);
 /** A telegraph draws the judgement shape of the ability it will fire (same data the resolution reads, CD-E03 §6.10).
