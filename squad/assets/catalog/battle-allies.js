@@ -137,7 +137,7 @@ const aimedBasic = ['bori','nabi','penguin','cat','sprite','puppy','eutteum','cl
 const visual = ['voicewave','boxingWave','syringeDart','longRifle','radioShell','paperPlane','toxinDart','spannerWave','coinShot','experimentShot','broadcastShot'];
 const heroKeys = ['mungchi','fox','bori','nabi','penguin','cat','sprite','newt','puppy','eutteum','click'];
 const captain = (id,label,cd,base,troopInfluence,actions,mods,{duration,basicAim,defense}={}) => {
-  const shared={label,...gauge(cd),power:{attackScale:curve(base,base*0.09),troopInfluence},
+  const shared={label,...gauge(cd),formation:['mungchi','fox','newt'].includes(id)?'front':'rear',power:{attackScale:curve(base,base*0.09),troopInfluence},
     basic:{ability:A('basic-'+id),visualKey:visual[heroKeys.indexOf(id)],...(aimedBasic.includes(id)?{aim:basicAim??'nearest'}:{})}};
   const variant=(effects,pass,dur)=>({...shared,actions:effects,...passives(pass),...(dur===undefined?{}:{duration:dur})});
   return def('bhero',id,{...variant(actions,mods,duration),...(defense?{defense:variant(defense.actions,defense.mods,defense.duration)}:{})},'CD-HR');
