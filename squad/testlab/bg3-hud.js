@@ -1,0 +1,56 @@
+// BG3-09 layout pilot. Presentation only: the existing lab owns the run and inputs.
+import {progress} from '../assets/core.js';
+import {HEROES,UNITS,biomeOf,bossNameOf} from '../assets/roster.js';
+import {midBossLabel,isKingBossDef} from '../assets/c1.js';
+import {bossPatternStates} from '../assets/battle/campaign-view.js';
+
+const clamp=n=>Math.min(1,Math.max(0,Number.isFinite(n)?n:0));
+const setText=(el,value)=>{const text=String(value);if(el.textContent!==text)el.textContent=text;};
+const setMeter=(el,value)=>{const n=Math.round(clamp(value)*100);el.style.setProperty('--fill',n+'%');el.setAttribute('aria-valuenow',String(n));};
+
+export function mountBattleHud(frame,{onPause,onSkill,onExit,portrait,bossPatterns}){
+  const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./bg3-hud.css',import.meta.url).href;document.head.append(link);
+  const root=document.createElement('div');root.className='bg3-hud';root.hidden=true;
+  root.innerHTML=`<div class="bg3-hud-top">
+    <div class="bg3-hud-heading"><div class="bg3-hud-stage"><strong data-h="level"></strong><span data-h="region"></span><div class="bg3-hud-meter" data-h="progress" role="progressbar" aria-label="전투 진행률" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
+      <button type="button" class="bg3-hud-pause" data-h="pause" aria-label="일시정지"></button></div>
+    <div class="bg3-hud-boss" data-h="boss" hidden><div class="bg3-hud-bossline"><strong data-h="bossName"></strong><span data-h="bossPercent"></span></div><div class="bg3-hud-meter bg3-hud-hp" data-h="bossHP" role="progressbar" aria-label="보스 체력" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="bg3-hud-patterns" data-h="patterns"></div></div>
+  </div>
+  <button type="button" class="bg3-hud-skill" data-h="skill" hidden aria-label="영웅 스킬"><span class="bg3-hud-face" data-h="face"></span><span class="bg3-hud-skill-label" data-h="skillLabel"></span></button>
+  <div class="bg3-hud-bottom"><span data-h="coins"></span><span data-h="kills"></span><span data-h="time"></span><div class="bg3-hud-specials" data-h="specials"></div></div>
+  <button type="button" class="bg3-hud-exit" data-h="exit" hidden>검수 설정으로</button>`;
+  frame.append(root);
+  const h=Object.fromEntries([...root.querySelectorAll('[data-h]')].map(el=>[el.dataset.h,el]));
+  h.pause.onclick=onPause;h.skill.onclick=onSkill;h.exit.onclick=onExit;
+  let active=false,heroId=null,spKey=null,patternKey=null;
+  const show=()=>{active=true;root.hidden=false;frame.classList.add('bg3-hud-full');};
+  const hide=()=>{active=false;root.hidden=true;frame.classList.remove('bg3-hud-full');};
+  function update(s,paused){
+    if(!active||!s)return;
+    setText(h.level,'L'+s.L);setText(h.region,biomeOf(s.L).name);setMeter(h.progress,progress(s));
+    h.pause.classList.toggle('paused',paused);h.pause.setAttribute('aria-label',paused?'계속하기':'일시정지');h.exit.hidden=!paused;
+    const b=s.boss,live=s.phase==='arena'&&b&&!b.dead;
+    h.boss.hidden=!live;
+    if(live){
+      const hp=clamp(b.max>0?b.hp/b.max:0);
+      setText(h.bossName,midBossLabel(b.def)??bossNameOf(s.L,isKingBossDef(b.def)?'super':''));setText(h.bossPercent,Math.ceil(hp*100)+'%');setMeter(h.bossHP,hp);
+      const patterns=bossPatterns?.(b.def)??[],states=bossPatternStates(s,patterns.length),key=String(b.def)+':'+states.join(',');
+      if(key!==patternKey){patternKey=key;h.patterns.replaceChildren(...states.map((state,i)=>{const el=document.createElement('span');el.dataset.state=state;el.textContent=String(i+1);el.setAttribute('aria-label','보스 패턴 '+(i+1)+(state==='warn'?' 예고':state==='fire'?' 발동':''));return el;}));}
+    }else patternKey=null;
+    const hero=s.hero,liveHero=hero&&!['won','lost'].includes(s.phase);
+    h.skill.hidden=!liveHero;
+    if(liveHero){
+      const def=HEROES[hero.id];const ready=hero.charge>=1,using=hero.act>0;
+      if(heroId!==hero.id){heroId=hero.id;h.face.replaceChildren();let face;try{face=portrait?.(hero.id);}catch{}if(face instanceof Node)h.face.append(face);else setText(h.face,def?.name?.[0]??'?');}
+      h.skill.style.setProperty('--charge',(clamp(hero.charge)*100)+'%');
+      h.skill.classList.toggle('ready',ready&&!using);h.skill.classList.toggle('using',using);
+      h.skill.disabled=paused;setText(h.skillLabel,using?'발동 중':ready?'준비!':Math.floor(clamp(hero.charge)*100)+'%');
+      h.skill.setAttribute('aria-label',(def?.skill?.name??'영웅 스킬')+' '+h.skillLabel.textContent);
+    }else heroId=null;
+    setText(h.coins,'획득 '+(s.stats?.coins??0));setText(h.kills,'격파 '+(s.stats?.kills??0));
+    const seconds=Math.max(0,Math.floor(s.t));setText(h.time,Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'));
+    const specials=s.squad.sp??[],key=specials.map(x=>x.k+':'+x.lv).join('|')+';'+s.squad.tier;
+    if(key!==spKey){spKey=key;const labels=specials.map(x=>(UNITS[x.k]?.name??x.k)+' Lv.'+x.lv);if(s.squad.tier>0)labels.unshift('무기 +'+s.squad.tier);h.specials.replaceChildren(...labels.map(label=>{const el=document.createElement('span');el.textContent=label;return el;}));}
+  }
+  return {show,hide,update,get active(){return active;}};
+}
