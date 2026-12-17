@@ -37,7 +37,7 @@ export function mountBattleHud(frame,{onPause,onSkill,onExit,portrait,icon,bossP
     setText(h.level,'L'+s.L);setText(h.region,biomeOf(s.L).name);const p=progress(s);setMeter(h.progress,p);setText(h.progressPercent,Math.floor(clamp(p)*100)+'%');
     h.pause.classList.toggle('paused',paused);h.pause.setAttribute('aria-label',paused?'계속하기':'일시정지');h.exit.hidden=!paused;
     const b=s.boss,live=s.phase==='arena'&&b&&!b.dead;
-    h.boss.hidden=!live;h.stage.hidden=!!live;h.patternRow.hidden=!live;
+    h.boss.hidden=!live;h.stage.hidden=!!live;if(!live)h.patternRow.hidden=true;
     if(live){
       const hp=clamp(b.max>0?b.hp/b.max:0);
       setText(h.bossName,midBossLabel(b.def)??bossNameOf(s.L,isKingBossDef(b.def)?'super':''));setText(h.bossPercent,Math.ceil(hp*100)+'%');setMeter(h.bossHP,hp);
