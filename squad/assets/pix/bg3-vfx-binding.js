@@ -1,0 +1,80 @@
+// BG3-08 provisional presentation mapping. Not a combat/ability definition.
+import {defs,draw,gunMuzzle} from './bg3-vfx.js';
+const tail=x=>typeof x==='string'?x.split(':').at(-1):'';
+export function projectileLook(b,shape=0){
+  const def=tail(b.sourceDef), ability=tail(b.ability);
+  if(b.source==='body'){
+    if(def==='shotgun')return 'pellet';
+    if(def==='marksman')return 'sniper';
+    return ['rifle','heavy','heavy','shell'][shape]??'rifle';
+  }
+  if(b.source==='hero'){
+    if(def==='fox'||ability.endsWith('-fox'))return null; // current melee visual decision; leave engine trajectory intact
+    if(def==='mungchi'||ability.endsWith('-mungchi'))return 'pistol';
+    if(def==='nabi'||ability.endsWith('-nabi'))return 'sniper';
+    if(def==='penguin'||ability.endsWith('-penguin'))return 'shell';
+    return 'rifle'; // provisional, not new hero design approval
+  }
+  if(b.source==='special'){
+    if(def==='rocket')return 'rocket';
+    if(def==='sniper'||def==='marksman')return 'sniper';
+    if(def==='flame')return 'grenade';
+    if(def==='medic')return 'heal';
+    return 'rifle';
+  }
+  if(b.source==='facility')return /mortar/.test(def)?'shell':/mg|machine/.test(def)?'heavy':null;
+  return null;
+}
+export function createVfxBinding(){
+  let seen=new Set(), shots=new Map(), fx=[], hp=new Map(), lastHeal=null, lastGain=null, tick=-1;
+  const cap=48;
+  function push(key,x,z,at,scale=.35,y=.65){
+    if(!defs[key]||!Number.isFinite(x)||!Number.isFinite(z))return;
+    if(fx.length>=cap)fx.shift();
+    fx.push({key,x,z,at,scale,y});
+  }
+  function reset(){seen.clear();shots.clear();fx=[];hp.clear();lastHeal=lastGain=null;tick=-1;}
+  function consume(s,events,now){
+    if(s.tick<tick)reset();
+    if(s.tick===tick)return;
+    tick=s.tick;
+    const next=new Set();
+    for(const b of s.bullets??[]){
+      next.add(b.id);
+      if(seen.has(b.id)||!b.sourceId)continue;
+      const k=projectileLook(b);
+      if(k&&b.source==='hero')shots.set('hero',{at:now,key:k,seed:b.id});
+      if(k&&b.source==='special'&&b.sourceOrder!=null)shots.set('sp:'+b.sourceOrder,{at:now,key:k,seed:b.id});
+      if(k&&b.source==='body')shots.set('body',{at:now,key:k,seed:b.id});
+    }
+    seen=next;
+    const nextHp=new Map();
+    for(const o of [...(s.foes??[]),...(s.boss?[s.boss]:[])]){
+      nextHp.set(o.id,o.hp);
+      if(hp.has(o.id)&&hp.get(o.id)>o.hp&&o.hp>0)push(o.elite==='shield'?'armorHit':o===s.boss?'heavyHit':'hit',o.x,o.z,now,.30);
+    }
+    hp=nextHp;
+    for(const e of events??[]){
+      if(e.t==='kill')push('death',e.x,e.z,now,.4);
+      if(e.t==='bossDead')push('explosion',e.x,e.z,now,.65);
+      if(e.t==='boom'||e.t==='blast')push('explosion',e.x,e.z,now,.45);
+      if(e.t==='heroCast')push('buff',s.squad.x,s.squad.z,now,.45,.1);
+    }
+    const healed=s.stats?.healed??0,gained=s.stats?.gained??0;
+    if(lastHeal!=null&&healed>lastHeal&&!fx.some(o=>o.key==='heal'&&now-o.at<.35))push('heal',s.squad.x,s.squad.z,now,.45,.1);
+    if(lastGain!=null&&gained>lastGain&&!fx.some(o=>o.key==='reinforce'&&now-o.at<.35))push('reinforce',s.squad.x,s.squad.z,now,.4,.1);
+    lastHeal=healed;lastGain=gained;
+  }
+  function muzzle(g,owner,x,y,now,scale=.35,opt={}){
+    const shot=shots.get(owner);if(!shot)return false;
+    const age=now-shot.at;
+    if(age<0||age>1.25)return false;
+    if(shot.key==='heal'){draw(g,'heal',x,y,Math.min(1,age/.8),{scale,seed:shot.seed});return true;}
+    gunMuzzle(g,shot.key,x,y,age,{scale,seed:shot.seed,...opt});return true;
+  }
+  function world(g,projectPoint,now){
+    fx=fx.filter(o=>now-o.at<=defs[o.key][2]);
+    for(const o of fx){const pt=projectPoint(o.x,o.y,o.z);if(pt)draw(g,o.key,pt.x,pt.y,Math.max(0,(now-o.at)/defs[o.key][2]),{scale:o.scale,seed:Math.round(o.x*19+o.z*11)});}
+  }
+  return {consume,muzzle,world,reset};
+}
