@@ -61,7 +61,9 @@ export const l2 = [
 const contact = (ability = 'bite', events) => ({ ability: A(ability), reach: 1.2, ...(events ? { events } : {}) });
 const deathEvent = (ability, attack, team = 'enemy') => ({ kind: 'event', ability: A(ability), attack, team });
 const contactEvent = (ability, attack, team) => ({ ability: A(ability), attack, team });
-const foe = (key, data) => d('bfoe', key, { targetLabel: 'foe', label: key, defense: 'human', hp: 30, r: 0.42, speed: 3.2, attack: 3, contact: contact(), move: { kind: 'walk' }, ...data });
+// BT-AI balance pilot: slow ordinary enemy movement (including encounter overrides) by 20%.
+const FOE_MOVE_SCALE = 0.8;
+const foe = (key, data) => d('bfoe', key, { targetLabel: 'foe', label: key, defense: 'human', hp: 30, r: 0.42, speed: 3.2, moveScale: FOE_MOVE_SCALE, attack: 3, contact: contact(), move: { kind: 'walk' }, ...data });
 const blast = key => [
   contactEvent(key + '-hostile', 4, 'enemy'),
   contactEvent(key + '-collateral', 6, 'ally'),
@@ -108,7 +110,7 @@ export const battle = [
   foe('officer', { tier: 3, targetPriority: 95, tags: ['support'], hp: 45, speed: 1.5, attack: 3, abilities: [A('officer')] }),
   foe('mycelium', { tier: 2, targetPriority: 49, tags: ['melee', 'control'], hp: 38, speed: 3, attack: 5, contact: contact('mycelium-bite') }),
   // Boss summon can spawn only bfoe. A shot-destructible large rolling object uses the same body/contact/event contract.
-  foe('rolling-drum', { targetLabel: 'prop', tier: 2, targetPriority: 55, tags: ['fast', 'explosive', 'obstacle'], label: '굴러오는 드럼통', defense: 'building', hp: 24, r: 0.48, speed: 5, attack: 4,
+  foe('rolling-drum', { targetLabel: 'prop', moveScale: 1, tier: 2, targetPriority: 55, tags: ['fast', 'explosive', 'obstacle'], label: '굴러오는 드럼통', defense: 'building', hp: 24, r: 0.48, speed: 5, attack: 4,
     contact: drumContact, death: drumDeaths }),
   boss('desert', { tier: 5, targetPriority: 85, tags: ['tank', 'melee', 'summon'] }, '우락이', 850, 6, ['slam','line','charge'], { stagger: { damage: 90, time: 1.3, push: 2, contactOnly: true } }),
   boss('snow', { tier: 5, targetPriority: 86, tags: ['tank', 'melee', 'summon'] }, '빙수', 950, 6, ['slam','line','double']),

@@ -81,7 +81,10 @@ export function buildView(st, l2, content, start) {
     projectiles:l2.projectiles().map(p=>{
       const src=st.registry[p.src]??st.tombstones[p.src];
       const team=byId.get(p.src)?.team??(['foe','boss','prop','zone'].includes(src?.kind)?'enemy':'ally');
-      return {id:p.id,act:p.act,x:p.x,z:p.z,dx:p.dx,dz:p.dz,team,ability:p.ab,source:src?.kind??null};
+      // Presentation identity only: match the actual firing object's roster slot, not a guessed projectile owner.
+      const sourceOrder=src?.kind==='special'?st.forces.sources.find(s=>s.id===src.id)?.order:null;
+      return {id:p.id,act:p.act,x:p.x,z:p.z,dx:p.dx,dz:p.dz,team,ability:p.ab,source:src?.kind??null,
+        sourceId:src?.id??null,sourceDef:src?.def??null,sourceOrder:sourceOrder??null};
     }),
     hero: hero ? {def:hero.def,charge:hero.charge,cd:hero.cd,act:hero.act,uses:hero.uses} : null,
     offer: st.mode.offer ? { id: st.mode.offer.id, choices: st.mode.offer.choices.length } : null,

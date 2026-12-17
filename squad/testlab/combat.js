@@ -3,7 +3,7 @@ import {C1_LEVELS,localOf,c1BossDef} from '../assets/c1.js';
 import {biomeOf} from '../assets/roster.js';
 import {bossBand} from '../assets/chronicle.js';
 import {createRenderer} from '../assets/render.js';
-import {createBG3Renderer} from './bg3.js';
+import {createBG3Renderer,needsShotgunSource} from './bg3.js';
 import {campaignBotInput,syncCampaignView} from '../assets/battle/campaign-view.js';
 import {FOES,HERO_LIST,SUPPORT_LIST,SPECIAL_LIST,WEAPONS,AMMO_LIST,normalizeConfig,launchLab,labContent} from './encounter.js';
 const $=id=>document.getElementById(id);
@@ -23,7 +23,10 @@ const selectedBoss=c1BossDef(Number($('level').value));
 const bg3Mode=$('bg3').checked||pilotMode;
 if(bg3Mode){$('std').checked=false;$('std').disabled=true;$('hdArt').disabled=true;}
 const read=()=>Object.fromEntries(fields.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));
-function writeQuery(){const url=new URL(location.href);url.search='';for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));if(bg3Field)url.searchParams.set('bg3Field','1');if(ranksMode&&$('pilot').checked)url.searchParams.set('bg3Ranks','1');if(heroesMode&&$('pilot').checked)url.searchParams.set('bg3Heroes','1');if(bg3Foe&&$('pilot').checked)url.searchParams.set('bg3foe','1');if(bg3Boss&&$('pilot').checked)url.searchParams.set('bg3boss','1');history.replaceState(null,'',url);return url.href;}
+const pilotVfx=pilotMode&&query.get('bg3Vfx')!=='0';
+const preparedWeapon=normalizeConfig(read()).weapon;
+const preparedShotgun=needsShotgunSource(preparedWeapon,pilotVfx);
+function writeQuery(){const url=new URL(location.href);url.search='';for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));if(bg3Field)url.searchParams.set('bg3Field','1');if(ranksMode&&$('pilot').checked)url.searchParams.set('bg3Ranks','1');if(heroesMode&&$('pilot').checked)url.searchParams.set('bg3Heroes','1');if(bg3Foe&&$('pilot').checked)url.searchParams.set('bg3foe','1');if(bg3Boss&&$('pilot').checked)url.searchParams.set('bg3boss','1');if(query.has('bg3Vfx'))url.searchParams.set('bg3Vfx',query.get('bg3Vfx'));history.replaceState(null,'',url);return url.href;}
 function showError(e){$('status').textContent='전투 오류: '+(e?.message||String(e));$('status').classList.add('error');$('bootHelp').hidden=false;console.error(e);}
 let content,renderer,run=null,paused=true,acc=0,last=0,prevZ=0,skill=false,target=0,drag=null,keys=new Set();
 function resize(){if(!renderer)return;const r=$('frame').getBoundingClientRect();if(r.width&&r.height)renderer.resize(r.width,r.height,devicePixelRatio||1);}
@@ -31,7 +34,8 @@ function setPause(v){paused=v;acc=0;renderer?.setFrozen(v);$('pause').textConten
 function metrics(){if(!run)return;const s=run.screen;$('meter').textContent='병력 '+s.squad.n+' · '+s.phase+' · '+s.t.toFixed(1)+'초 · 적 '+s.foes.length+(s.boss?' · 보스 HP '+Math.ceil(s.boss.hp):'')+(s.hero?' · 스킬 '+Math.round(s.hero.charge*100)+'%':'');}
 function start(){try{
   if(!content)return;
-  if(bg3Boss && c1BossDef(Number($('level').value))!==selectedBoss){writeQuery();location.reload();return;}
+  // A different atlas requirement uses the same explicit reload seam as boss candidates.
+  if((bg3Boss && c1BossDef(Number($('level').value))!==selectedBoss)||needsShotgunSource(normalizeConfig(read()).weapon,pilotVfx)!==preparedShotgun){writeQuery();location.reload();return;}
   const next=launchLab(content,read());run=next;target=0;drag=null;keys.clear();skill=false;prevZ=run.screen.squad.z;
   renderer.reset();renderer.setHitbox($('hitbox').checked);renderer.prepBiome(biomeOf(run.level.L).id);
   setPause($('hold').checked);for(const id of ['pause','step','skill'])$(id).disabled=false;
@@ -94,7 +98,7 @@ try{
     sheets:{[pilotBoss.sheet]:art},
     previewBoss:{[selectedBoss]:{sheet:pilotBoss.sheet,base:pilotBoss.base,roles}},
   }:{};
-  renderer=bg3Mode?createBG3Renderer(cv,pilotMode,{...opts,sheets:{...rankSources,...heroSources,...opts.sheets,...foeSources},previewFoeKeys:Object.keys(foeSources),decorateSource:field?.withBG3Field,gateRail:field?.fieldGateRail}):createRenderer(cv,{hdSource});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
+  renderer=bg3Mode?createBG3Renderer(cv,pilotMode,{...opts,weapon:preparedWeapon,sheets:{...rankSources,...heroSources,...opts.sheets,...foeSources},previewFoeKeys:Object.keys(foeSources),decorateSource:field?.withBG3Field,gateRail:field?.fieldGateRail}):createRenderer(cv,{hdSource,productVfx:query.get('std')!=='1'&&query.get('bg3Vfx')!=='0'});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
   // Readiness can take longer on a phone. Keep the status and recovery link
   // visible rather than leaving an apparently broken disabled launch button.
   readyTimer=setTimeout(()=>{$('status').textContent='도트 준비가 지연되고 있습니다. 기본 도트로 다시 열 수 있습니다.';$('bootHelp').hidden=false;},10000);

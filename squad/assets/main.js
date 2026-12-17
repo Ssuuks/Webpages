@@ -91,7 +91,7 @@ function endlessScreen({screen,runId,checkpoint}){
 const campaignOpts = (r,pets=r.pets??[]) => ({start:r.start,fire:r.fire,hero:r.hero,pets,ammo:r.ammo});
 const $ = (id) => document.getElementById(id);
 const cvs = $('cv');
-const renderer = createRenderer(cvs);
+const renderer = createRenderer(cvs,{productVfx:true});
 renderer.setBossBand(bossBand);
 /* 조작 계산은 CSS 픽셀 기준(렌더러 버퍼 크기와 무관) */
 const scr = () => renderer.screen || renderer.view;

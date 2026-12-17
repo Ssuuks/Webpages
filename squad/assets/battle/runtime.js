@@ -596,8 +596,7 @@ function runtime(cfg, content, st0, l20, ports) {
     followups.push(...BF.moveProps(ctx));
     // R4 foes: window, move, boss phase/telegraphs, contact detection (BE + BF).
     BE.spawnWindow(ctx);
-    // BT-AI-01 rollout: campaign only until P01 difficulty and other modes are independently validated.
-    for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z), cfg.mode.kind === 'campaign')) cues.push(k);
+    for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z))) cues.push(k);
     for (const f of BE.drainers(ctx)) BF.drainNear(ctx, f.x, f.z, f.reach, f.frac);
     const bossContact = BE.bossUpdate(ctx);
     const contacts = [...BE.detectContacts(ctx, R), ...BF.detectContacts(ctx, R), ...(bossContact ? [bossContact] : [])];
@@ -625,7 +624,13 @@ function runtime(cfg, content, st0, l20, ports) {
     })) return end();
     BA.sync(ctx); // R9'
     // R6b allied: facilities -> skill -> targeted (C1 results re-filtered inside; refusals spend nothing).
-    for (const r of [...BD.runFacilities(ctx, fq), ...BA.runAllied(ctx, aq)]) cues.push({ kind: 'allied', what: r.kind, ok: r.ok, reason: r.reason, ability: r.ability });
+    for (const r of [...BD.runFacilities(ctx, fq), ...BA.runAllied(ctx, aq)]) {
+      const special=st.forces.sources.find(s=>s.id===r.src);
+      const hero=st.forces.hero?.id===r.src?st.forces.hero:null;
+      const source=special?'special':hero?'hero':null;
+      cues.push({ kind: 'allied', what: r.kind, ok: r.ok, reason: r.reason, ability: r.ability,
+        ...(source?{source,sourceId:r.src,sourceDef:(special??hero).def,sourceOrder:special?.order??null}:{}) });
+    }
     if (barrier()) return end(); // C1b
     // R7 l2: exactly one step per live tick.
     const t0 = S.l2.tick;
