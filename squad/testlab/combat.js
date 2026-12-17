@@ -21,17 +21,19 @@ const bg3Foe=pilotMode&&query.get('bg3foe')==='1';
 const bg3Boss=pilotMode&&query.get('bg3boss')==='1';
 const selectedBoss=c1BossDef(Number($('level').value));
 const bg3Mode=$('bg3').checked||pilotMode;
+const uxMode=pilotMode&&query.get('bg3ux')==='1';
 if(bg3Mode){$('std').checked=false;$('std').disabled=true;$('hdArt').disabled=true;}
 const read=()=>Object.fromEntries(fields.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));
 const pilotVfx=pilotMode&&query.get('bg3Vfx')!=='0';
 const preparedWeapon=normalizeConfig(read()).weapon;
 const preparedShotgun=needsShotgunSource(preparedWeapon,pilotVfx);
-function writeQuery(){const url=new URL(location.href);url.search='';for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));if(bg3Field)url.searchParams.set('bg3Field','1');if(ranksMode&&$('pilot').checked)url.searchParams.set('bg3Ranks','1');if(heroesMode&&$('pilot').checked)url.searchParams.set('bg3Heroes','1');if(bg3Foe&&$('pilot').checked)url.searchParams.set('bg3foe','1');if(bg3Boss&&$('pilot').checked)url.searchParams.set('bg3boss','1');if(query.has('bg3Vfx'))url.searchParams.set('bg3Vfx',query.get('bg3Vfx'));history.replaceState(null,'',url);return url.href;}
+function writeQuery(){const url=new URL(location.href);url.search='';for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));if(bg3Field)url.searchParams.set('bg3Field','1');if(ranksMode&&$('pilot').checked)url.searchParams.set('bg3Ranks','1');if(heroesMode&&$('pilot').checked)url.searchParams.set('bg3Heroes','1');if(bg3Foe&&$('pilot').checked)url.searchParams.set('bg3foe','1');if(bg3Boss&&$('pilot').checked)url.searchParams.set('bg3boss','1');if(query.has('bg3Vfx'))url.searchParams.set('bg3Vfx',query.get('bg3Vfx'));if(uxMode&&$('pilot').checked)url.searchParams.set('bg3ux','1');history.replaceState(null,'',url);return url.href;}
 function showError(e){$('status').textContent='전투 오류: '+(e?.message||String(e));$('status').classList.add('error');$('bootHelp').hidden=false;console.error(e);}
-let content,renderer,run=null,paused=true,acc=0,last=0,prevZ=0,skill=false,target=0,drag=null,keys=new Set();
+let content,renderer,run=null,paused=true,acc=0,last=0,prevZ=0,skill=false,target=0,drag=null,keys=new Set(),hud=null;
 function resize(){if(!renderer)return;const r=$('frame').getBoundingClientRect();if(r.width&&r.height)renderer.resize(r.width,r.height,devicePixelRatio||1);}
-function setPause(v){paused=v;acc=0;renderer?.setFrozen(v);$('pause').textContent=v?'계속':'일시정지';}
-function metrics(){if(!run)return;const s=run.screen;$('meter').textContent='병력 '+s.squad.n+' · '+s.phase+' · '+s.t.toFixed(1)+'초 · 적 '+s.foes.length+(s.boss?' · 보스 HP '+Math.ceil(s.boss.hp):'')+(s.hero?' · 스킬 '+Math.round(s.hero.charge*100)+'%':'');}
+function setPause(v){paused=v;acc=0;renderer?.setFrozen(v);$('pause').textContent=v?'계속':'일시정지';hud?.update(run?.screen,paused,hudLoadout());}
+function hudLoadout(){const c=run?.config;return {weapon:WEAPONS.find(x=>x.id===c?.weapon)?.label,ammo:AMMO_LIST.find(x=>x.id===c?.ammo)?.label,ammoId:c?.ammo,bossIntro:!!renderer?.bossIntroActive,bossAnchor:renderer?.bossHudAnchor};}
+function metrics(){if(!run)return;const s=run.screen;hud?.update(s,paused,hudLoadout());$('meter').textContent='병력 '+s.squad.n+' · '+s.phase+' · '+s.t.toFixed(1)+'초 · 적 '+s.foes.length+(s.boss?' · 보스 HP '+Math.ceil(s.boss.hp):'')+(s.hero?' · 스킬 '+Math.round(s.hero.charge*100)+'%':'');}
 function start(){try{
   if(!content)return;
   // A different atlas requirement uses the same explicit reload seam as boss candidates.
@@ -109,4 +111,15 @@ try{
   window.__bg3Lab=()=>run?{mode:pilotMode?'bg3-pilot':bg3Mode?'bg3-code':'product',paused,view:structuredClone(run.session.view()),display:{tick:run.screen.tick,n:run.screen.squad.n},hd:renderer.hd,info:renderer.info}:null;
   // First visit opens a live encounter as well as shared condition URLs.
   start();
+  if(uxMode){
+    const {mountBattleHud}=await import('./bg3-hud.js');
+    hud=mountBattleHud($('frame'),{
+      onPause:()=>setPause(!paused),onSkill:()=>{if(!paused)skill=true;},
+      onExit:()=>{setPause(true);hud.hide();renderer.setLiveHud(false);resize();},
+      portrait:id=>renderer.portrait?.(id,3),icon:(id,scale)=>renderer.icon?.(id,scale)
+    });
+    const open=()=>{if(!run)return;hud.show();renderer.setLiveHud(true);resize();hud.update(run.screen,paused,hudLoadout());};
+    const button=document.createElement('button');button.type='button';button.textContent='BG3 HUD 검수';button.onclick=open;$('run').parentElement.append(button);
+    open();
+  }
 }catch(e){clearTimeout(readyTimer);showError(e);}
