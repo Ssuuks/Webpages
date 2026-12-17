@@ -63,7 +63,7 @@ test('HR2 central hero formation follows real L2 coordinates, radius and drag; s
   }
 });
 test('HR2 actual front hero attack reaches ahead from formation position, not squad center',()=>{
-  const b=make({stage:{foes:[{...post,z:4.8}]},loadout:{hero:'bhero:fox'}});
+  const b=make({stage:{foes:[{...post,z:3.8}]},loadout:{hero:'bhero:fox'}});
   run(b,60);
   const h=b.state().forces.hero;
   const damage=b.l2view().ledger()[h.l2].byAbility['l2ability:ally-basic-fox']?.damage??0;
