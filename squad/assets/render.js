@@ -3832,7 +3832,7 @@ export function createRenderer(cvs, opt = {}) {
     if(bg3Fx && !loop && !gh && !won && u.bg3Shot && time-u.bg3Shot.at<1.25 && bg3Muzzles<16){
       bg3Muzzles++;
       const k=['rifle','heavy','heavy','shell'][u.t]??'rifle';
-      opt.bg3Vfx.gunMuzzle(ctx,k,px+u.bg3Shot.x,y+u.bg3Shot.y,time-u.bg3Shot.at,{scale:.28*scale,seed:u.id,casing:!lowFx()});
+      opt.bg3Vfx.gunMuzzle(ctx,k,px+u.bg3Shot.x,y+u.bg3Shot.y,time-u.bg3Shot.at,bg3Fx.bodyOptions(k,{scale:.28*scale,seed:u.id,casing:!lowFx()}));
     }
   }
   function drawFlag(s, i, qx, R, z) {
@@ -4084,7 +4084,7 @@ export function createRenderer(cvs, opt = {}) {
           }
           const angle=Math.atan2(b.dx||0,Math.abs(b.dz||1));
           const scale=key==='pellet'?.20:key==='shell'?.30:.28;
-          opt.bg3Vfx.draw(ctx,key,hx,hy,key==='pellet'?.23:(time*9+(b.id||0)*.13)%1,{scale,angle,seed:b.id||0});
+          opt.bg3Vfx.draw(ctx,key,hx,hy,key==='pellet'?.23:(time*9+(b.id||0)*.13)%1,bg3Fx.options(b,key,{scale,angle,seed:b.id||0}));
           continue;
         }
       }
