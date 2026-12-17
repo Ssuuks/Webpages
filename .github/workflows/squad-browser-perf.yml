@@ -41,11 +41,10 @@ jobs:
         shell: bash
         env:
           INPUT_BASE: ${{ github.event.inputs.base }}
-          TEMP_BASE: 81d9364e38e4
           PR_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
-          base="${INPUT_BASE:-${TEMP_BASE:-${PR_BASE:-$(git rev-parse HEAD~1)}}}"
+          base="${INPUT_BASE:-${PR_BASE:-$(git rev-parse HEAD~1)}}"
           git worktree add --detach "$RUNNER_TEMP/base" "$base"
           printf 'candidate: %s\nbase: %s\n' "$(git rev-parse HEAD)" "$(git -C "$RUNNER_TEMP/base" rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Browser (test-only dependency, outside the product)
