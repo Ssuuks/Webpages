@@ -797,6 +797,7 @@ export function muzzleOn(f60, ph, period, low) {
 
 export function createRenderer(cvs, opt = {}) {
   const ctx = cvs.getContext('2d', { alpha: false });
+  const bg3Fx=opt.bg3Pilot&&opt.bg3Vfx?opt.bg3Vfx.createVfxBinding():null;
   const view = makeView();
   const screen = { w: 0, h: 0, col: 0 };
   /* BT-HD01 전투 HD 원본(pix/hd-sheets.js — 납품 SSOT의 승인 binding에서 생성): 고화질에서 2배 원본을 줄이지 않고 논리 크기로 찍는다.
@@ -1167,6 +1168,7 @@ export function createRenderer(cvs, opt = {}) {
   }
 
   function reset() {
+    bg3Fx?.reset();
     raidEntry = null;
     raidFacilities = {}; raidFacilityDrawn = []; facilityFx=[]; facilityEvents=0; facilityStates=[]; facilityOwnedDrawn=[]; facilityEventTypes={};
     for (const p of parts) p.on = false;
@@ -1503,6 +1505,7 @@ export function createRenderer(cvs, opt = {}) {
 
   /* ---------- 시뮬레이션 이벤트 → 효과 ---------- */
   function events(s, ev) {
+    bg3Fx?.consume(s,ev,time);
     if(opt.bg3Pilot && s.hero?.id && hdSrc.get(HERO_ART[s.hero.id]?.back)?.aimMuzzles){
       const id=s.hero.id, same=bg3HeroFire.id===id;
       const {ids,fired}=bg3NewHeroShots(s.bullets,id,same?bg3HeroFire.ids:new Set());
@@ -3819,9 +3822,15 @@ export function createRenderer(cvs, opt = {}) {
       // 총구 끝 칸(프레임마다 — 걸음에 따라 솟는다, art.js muzzles) 위 외곽선 한 칸 위에 불꽃. ox·oy = 반동으로 1px 내린 그림의 왼쪽 위
       // HD 칸(r.mx·my)은 예전 논리 칸의 기준점 — 접지점에서 예전과 같은 자리
       const m = SHEETS[sheet].muzzles[fr], ox = px - (r.mx == null ? r.ax : r.mx * scale), oy = y + 1 - (r.my == null ? r.ay : r.my * scale);
-      atlas.draw(ctx, 'flash', (f60 + u.id) & 1, ox + (m[0] + 1) * scale, oy + (m[1] - 1) * scale, 0, '', scale);
+      if(!bg3Fx) atlas.draw(ctx, 'flash', (f60 + u.id) & 1, ox + (m[0] + 1) * scale, oy + (m[1] - 1) * scale, 0, '', scale);
+      else u.bg3Shot={at:time,x:(m[0]+1)*scale-(px-ox),y:(m[1]-1)*scale-(y-oy)};
       // 탄피: 중장갑·전차 옆으로 한 점
-      if (u.t >= 2 && quality !== 'low') part(wx + 0.3, 0.7, wz, 1.5 + Math.random(), 2 + Math.random(), q.vz - 1, 0.35, '#E8C36A', 1, 12);
+      if (!bg3Fx && u.t >= 2 && quality !== 'low') part(wx + 0.3, 0.7, wz, 1.5 + Math.random(), 2 + Math.random(), q.vz - 1, 0.35, '#E8C36A', 1, 12);
+    }
+    // Embedded infantry animation already includes muzzle and casing; never overlay it.
+    if(bg3Fx && !loop && !gh && !won && u.bg3Shot && time-u.bg3Shot.at<1.25){
+      const k=['rifle','heavy','heavy','shell'][u.t]??'rifle';
+      opt.bg3Vfx.gunMuzzle(ctx,k,px+u.bg3Shot.x,y+u.bg3Shot.y,time-u.bg3Shot.at,{scale:.28*scale,seed:u.id,casing:!lowFx()});
     }
   }
   function drawFlag(s, i, qx, R, z) {
@@ -3869,6 +3878,7 @@ export function createRenderer(cvs, opt = {}) {
     let py = P.y;
     if (won) py -= Math.round(Math.abs(Math.sin(time * 9 + i)) * 2);
     const r = atlas.draw(ctx, sheet, fr, P.x, py, 0, variant);
+    if(bg3Fx&&!won)bg3Fx.muzzle(ctx,'sp:'+m.id,P.x+Math.max(1,r.ax*.3),py-r.ay*.65,time,.32,{casing:!lowFx()});
     // 레벨(SIM 9): Lv2·Lv3은 머리 위 별
     const lv = m.lv || 1;
     if (lv > 1) lvStars(P.x, Math.round(py) - r.ay - 3, lv, time - (spUpAt.get(m.id) ?? -9) < 0.8);
@@ -3937,7 +3947,8 @@ export function createRenderer(cvs, opt = {}) {
     const flash=!!(muzzle && bg3HeroFire.id===h.id && age>=0 && age<4 && !reduce);
     if(opt.bg3Pilot && aim?.aimMuzzles)bg3HeroFire.visible=flash;
     const r = atlas.draw(ctx, art.back, fr, P.x, py+(flash&&age<2?1:0));
-    if(flash) atlas.draw(ctx, 'flash', age < 2 ? 0 : 1, P.x + muzzle[0]/3, py + muzzle[1]/3);
+    if(flash&&!bg3Fx) atlas.draw(ctx, 'flash', age < 2 ? 0 : 1, P.x + muzzle[0]/3, py + muzzle[1]/3);
+    if(bg3Fx&&!lost&&!won)bg3Fx.muzzle(ctx,'hero',P.x+(muzzle?muzzle[0]/3:r.ax*.35),py+(muzzle?muzzle[1]/3:-r.ay*.72),time,.34,{casing:!lowFx()});
     const topY = Math.round(py) - r.ay;
     if (lost) {
       // 기절: 머리 위 어지러운 별
@@ -4053,6 +4064,17 @@ export function createRenderer(cvs, opt = {}) {
       if (b.z - (b.g === 'm' ? 5 : b.g === 's' ? 0 : 2.6) < muzzleZ) continue;   // 꼬리가 아직 분대 몸 안
       if (!project(view, b.x, 0.75, b.z + ext)) continue;
       const hx = Math.round(P.x), hy = Math.round(P.y);
+      if(bg3Fx){
+        if(b.source==='hero'&&(b.sourceDef?.endsWith(':fox')||b.ability?.endsWith('-fox')))continue;
+        const u=(Math.abs(b.x)*37.73)%1, shape=u<shotCum[0]?0:u<shotCum[1]?1:u<shotCum[2]?2:3;
+        const key=opt.bg3Vfx.projectileLook(b,shape);
+        if(key){
+          const angle=Math.atan2(b.dx||0,Math.abs(b.dz||1));
+          const scale=key==='pellet'?.20:key==='shell'?.30:.28;
+          opt.bg3Vfx.draw(ctx,key,hx,hy,key==='pellet'?.23:(time*9+(b.id||0)*.13)%1,{scale,angle,seed:b.id||0});
+          continue;
+        }
+      }
       if (lit && nLit < 48) {
         // 작은 십자 빛(더하기 합성 두 칸) — 계단 타원은 이 크기에서 네모로 보인다
         nLit++;
@@ -5536,6 +5558,7 @@ export function createRenderer(cvs, opt = {}) {
     for (const r of rings) if (r.on) { r.t += rdt; if (r.t >= r.dur) r.on = false; }
     for (const c of scorches) if (c.on) { c.t += rdt; if (c.t >= c.T) c.on = false; }
     drawFx(s, rdt, qx);
+    if(bg3Fx)bg3Fx.world(ctx,(x,y,z)=>project(view,x,y,z)?{x:P.x,y:P.y}:null,time);
     drawSurges(rdt, R);
     drawParts(rdt);
     if (hitboxOn) drawHitbox(s, qx, lag);
