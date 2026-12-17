@@ -272,6 +272,8 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
    병력이 많으면 10·100·1000명을 한 장으로 합쳐 그린다(TIER) — 205명 = 100 한 장 + 10 열 장 + 병사 다섯(셀 수 있게).
    큰 단계가 앞줄(먼 쪽, 화면 위)에, 작은 단계가 뒷줄(영웅 쪽)에 — 단체 사진처럼 큰 그림이 작은 그림 뒤에 가리지 않는다.
    모두 순수 함수(병력·화면 배율만으로 정해진다 — tests/art.mjs가 검사한다). 그리기 상태(합치기·나누기 움직임)는 렌더러 안에 있다. */
+// BG3 user-approved visual scale; never feed this into battleRadius or squad counts.
+export const TROOP_ART_SCALE = 1.5;
 export const FORM_P = 8;            // 그림자(둥근 네모) 지수
 export const FORM_IN = 0.08;
 /* 합친 병사 단계 — 그림 크기(외곽선 포함 px)는 art.js 시트와의 약속(tests/art.mjs가 spriteBox로 검사한다). 닻은 아래 가운데 */
@@ -646,10 +648,11 @@ export function formPositions(arr, g, out = []) {
    coexist with a main-sized rank even when the visual sum exceeds n. HUD remains exact.
    Rows are ordered far (screen top) to near (screen bottom); the near row is the
    readable front, the penultimate row is a rank showcase, the rear packs densely. */
-export function crowdArrange(n, g) {
+export function crowdArrange(n, g, artScale = 1) {
   n = Math.max(0, Math.floor(n));
-  const cap = Math.min(43, Math.max(12, 12 + Math.floor(g.R * 13)));
-  const count = Math.min(n, cap, 12 + Math.ceil(Math.max(0, n - 12) * .45));
+  const baseCap = Math.min(43, Math.max(12, 12 + Math.floor(g.R * 13)));
+  const cap = Math.max(12, Math.floor(baseCap / artScale));
+  const count = Math.min(n, cap, 12 + Math.ceil(Math.max(0, n - 12) * .45 / artScale));
   // Restore main-like growth cues BEFORE the crowd fills. Slot count stays unchanged.
   const c = [count, 0, 0, 0];
   for (const [t, cost, fraction] of [[3,1000,.07],[2,100,.17],[1,10,.32]]) {
@@ -660,7 +663,7 @@ export function crowdArrange(n, g) {
   const foot=Array(c[0]).fill(0), front=[], showcase=[];
   // Use a fixed reference width (320px phone logical projection) for row roles.
   // Count, tier, and row topology do not fluctuate as the boss lens moves.
-  const frontCount=Math.min(count,Math.max(2,Math.min(5,Math.floor((2*g.R*14.4+2)/14))));
+  const frontCount=Math.min(count,Math.max(2,Math.min(5,Math.floor((2*g.R*14.4+2)/(14*artScale)))));
   const featured=ranks.length?ranks.shift():null;
   const footCount=Math.min(foot.length,frontCount-(featured===null?0:1));
   for(let i=0;i<footCount;i++)front.push(foot.pop());
@@ -668,7 +671,7 @@ export function crowdArrange(n, g) {
   const showcaseCount=Math.min(ranks.length,Math.max(2,frontCount-1));
   for(let i=0;i<showcaseCount;i++)showcase.push(ranks.shift());
   // Protect the front two rows from crowding. All additional troops go into rear rows.
-  const rear=[...ranks,...foot], rearRows=Math.max(1,Math.min(5,Math.ceil(rear.length/9)));
+  const rear=[...ranks,...foot], rearRows=Math.max(1,Math.min(5,Math.ceil(rear.length/Math.max(1,Math.floor(9/artScale)))));
   const rows=[];
   for(let r=0,i=0;r<rearRows;r++){
     const k=Math.floor(rear.length/rearRows)+(r<rear.length%rearRows?1:0);
@@ -677,11 +680,11 @@ export function crowdArrange(n, g) {
   if(showcase.length)rows.push(rowOrder(showcase,rows.length));
   if(front.length)rows.push(front);
   const sizes=rows.map(row=>row.length),ck=c.join(',');
-  return {crowd:true,comp:ck,count,cap,scale:1,rows,sizes,frontCount:front.length,
+  return {crowd:true,comp:ck,count,cap,scale:1,artScale,rows,sizes,frontCount:front.length,
     showcaseCount:showcase.length,key:'crowd:'+ck+'|'+rows.map(row=>row.join('.')).join('/'),cost:0};
 }
 function crowdPositions(arr,g,out) {
-  const m=arr.rows.length, hasShow=arr.showcaseCount>0;
+  const m=arr.rows.length, hasShow=arr.showcaseCount>0, artScale=arr.artScale??1;
   const rearCount=m-1-(hasShow?1:0);
   let n=0;
   // Reserve the near depth for readable rows rather than dividing it equally.
@@ -692,15 +695,15 @@ function crowdPositions(arr,g,out) {
     const y=g.S*u-g.D*g.vf;
     const z=m<=1?0:r===0?g.D:isFront?-g.D:y<=0?-y/g.vf:-y/g.vb;
     const pr=g.D>0?1/(1/g.ppm+(z/-g.D)*(1/g.pb-1/g.ppm)):g.ppm;
-    const left=-Math.max(0,g.R-TIER[row[0]].halfL/pr);
-    const right=Math.max(0,g.R-TIER[row[k-1]].halfR/pr);
+    const left=-Math.max(0,g.R-TIER[row[0]].halfL*artScale/pr);
+    const right=Math.max(0,g.R-TIER[row[k-1]].halfR*artScale/pr);
     const step=k>1?(right-left)/(k-1):0;
     for(let j=0;j<k;j++){
       const p=out[n]||(out[n]={t:0,x:0,z:0,r:0,j:0,scale:1});
       // Dense rows stagger; front row remains evenly spaced. A lone showcased rank
       // uses a side lane rather than hiding directly behind the featured center rank.
       const stagger=!isFront&&k>2?(r%2?1:-1)*step*.30*Math.sin(Math.PI*j/(k-1)):0;
-      const solo=isShow?Math.max(0,g.R-TIER[row[j]].halfR/pr)*.85:0;
+      const solo=isShow?Math.max(0,g.R-TIER[row[j]].halfR*artScale/pr)*.85:0;
       p.t=row[j];p.x=k>1?left+step*j+stagger:solo;p.z=z;p.r=r;p.j=j;p.scale=1;
       n++;
     }
@@ -710,8 +713,8 @@ function crowdPositions(arr,g,out) {
 /* BG3 pilot: Sites-style rectangular loose grid inside the existing battle footprint.
    Keep visual count/tier policy; make the near rows foot-readable by placing higher tiers farther away.
    Square grid topology is projected with the existing camera, not a fixed screen-space square. */
-export function bg3LooseArrange(n,g,comp) {
-  const crowd=n>12?crowdArrange(n,g):null;
+export function bg3LooseArrange(n,g,comp,artScale=1) {
+  const crowd=n>12?crowdArrange(n,g,artScale):null;
   const c=crowd?crowd.comp.split(',').map(Number):comp;
   const ts=seqOf(c),count=ts.length,columns=Math.max(1,Math.ceil(Math.sqrt(count))),rows=[];
   // Redistribute the short final row so a lone soldier never forms a tail.
@@ -721,7 +724,7 @@ export function bg3LooseArrange(n,g,comp) {
     rows.push(rowOrder(ts.slice(i,i+k),r));i+=k;
   }
   const ck=c.join(',');
-  return {crowd:true,loose:true,comp:ck,count,cap:crowd?crowd.cap:count,scale:1,columns,rows,
+  return {crowd:true,loose:true,comp:ck,count,cap:crowd?crowd.cap:count,scale:1,artScale,columns,rows,
     sizes:rows.map(r=>r.length),key:'bg3-loose:'+ck+'|'+rows.map(r=>r.join('.')).join('/'),cost:0};
 }
 function bg3LoosePositions(arr,g,out) {
@@ -734,13 +737,13 @@ function bg3LoosePositions(arr,g,out) {
     const pr=bg3PPM(g,z);
     let half=0;
     for(const t of row)half=Math.max(half,TIER[t].halfL,TIER[t].halfR);
-    half/=pr;
+    half*= (arr.artScale??1)/pr;
     const span=Math.max(0,g.R-half);
     const stepX=columns>1?2*span/(columns-1):0;
     for(let j=0;j<k;j++){
       const p=out[n]||(out[n]={});
       p.t=row[j];p.x=(j-(k-1)/2)*stepX;p.z=z;p.r=r;p.j=j;p.scale=1;
-      p.stepX=stepX;p.stepY=stepY;p.solo=arr.count<=1;
+      p.stepX=stepX;p.stepY=stepY;p.solo=arr.count<=1;p.artScale=arr.artScale??1;
       n++;
     }
   }
@@ -759,7 +762,8 @@ export function bg3LooseTarget(p,g,id,out={}) {
   const y0=g.D*g.vf-p.z*(p.z>=0?g.vf:g.vb);
   const y=clamp(y0+ny*p.stepY,0,g.S),d=g.D*g.vf-y;
   const z=d>=0?d/g.vf:d/g.vb,pr=bg3PPM(g,z);
-  const left=-Math.max(0,g.R-TIER[p.t].halfL/pr),right=Math.max(0,g.R-TIER[p.t].halfR/pr);
+  const artScale=p.artScale??1;
+  const left=-Math.max(0,g.R-TIER[p.t].halfL*artScale/pr),right=Math.max(0,g.R-TIER[p.t].halfR*artScale/pr);
   out.x=clamp(p.x+nx*p.stepX,left,right);out.z=z;return out;
 }
 /* 한 번에: 병력 n, 분대 반지름 R, 배율 → { comp, arr, g, units: [{ t, x, z, r, j }] } (테스트·처음 그릴 때) */
@@ -3574,7 +3578,7 @@ export function createRenderer(cvs, opt = {}) {
       formPlans++;
       const comp = n <= 0 ? EMPTY_COMP : fComp ? nextComp(fComp, fN, n, g) : composeSquad(n, g);
       const same = fComp && fArr && !fArr.crowd && comp.join(',') === fArr.comp;
-      const arr = opt.bg3Pilot && s.mode !== 'raid' ? bg3LooseArrange(n,g,comp) : s.mode !== 'raid' && n > 12 ? crowdArrange(n,g) : formArrange(comp,g,same?fArr:null);
+      const arr = opt.bg3Pilot && s.mode !== 'raid' ? bg3LooseArrange(n,g,comp,TROOP_ART_SCALE) : s.mode !== 'raid' && n > 12 ? crowdArrange(n,g,TROOP_ART_SCALE) : formArrange(comp,g,same?fArr:null);
       if (!fArr || arr.key !== fArr.key) {
         const first=!fComp||!units.length, dir=n>fN?1:n<fN?-1:0;
         if(arr.crowd||fArr?.crowd) remapCrowd(arr,g,first,dir);
@@ -3838,7 +3842,7 @@ export function createRenderer(cvs, opt = {}) {
     const hurt = !gh && time - hurtAt < 0.15 && (u.hr + hurtSeed) % hurtMod === 0;
     // 총구 불꽃은 60Hz 시계로(120Hz 화면에서 두 배로 번쩍이지 않게, T8)
     const fire = !loop && !gh && !won && q.n > 0 && s.t > 0 && u.fire && muzzleOn(f60, u.ph, firePeriod, quality === 'low');
-    const scale = u.scale ?? 1;
+    const scale = (u.scale ?? 1) * TROOP_ART_SCALE;
     const r = atlas.draw(ctx, drawSheet, fr, px, y + (fire ? 1 : 0), 0, hurt ? 'hurt' : '', scale);
     if (fire) {
       // 총구 끝 칸(프레임마다 — 걸음에 따라 솟는다, art.js muzzles) 위 외곽선 한 칸 위에 불꽃. ox·oy = 반동으로 1px 내린 그림의 왼쪽 위
@@ -3872,7 +3876,7 @@ export function createRenderer(cvs, opt = {}) {
     // 맨 앞줄에서 가장 키 큰 그림 위로 천이 보이게
     let hf = 14;
     if (fArr && fArr.rows.length) for (const t of fArr.rows[0]) hf = Math.max(hf, TIER[t].h);
-    let y = P.y - Math.max(12, hf - 4);
+    let y = P.y - Math.max(12, hf * TROOP_ART_SCALE - 4);
     if (s.phase === 'won') y -= Math.round(Math.abs(Math.sin(time * 9 + i)) * 2);
     atlas.draw(ctx, 'flag', ((time * 3 + i * 0.5) | 0) & 1, P.x + 3, y);
   }
@@ -4327,7 +4331,7 @@ export function createRenderer(cvs, opt = {}) {
      as drawMember. No collision-radius blob: its size can differ from battleRadius and art. */
   function appendContactShadow(qx, qz, u) {
     if (!project(view, qx + u.x, 0, qz + u.z)) return;
-    const w = TIER[u.t].w * (u.scale ?? 1);
+    const w = TIER[u.t].w * (u.scale ?? 1) * TROOP_ART_SCALE;
     ellipse(P.x, P.y, w * (u.t === 3 ? 0.43 : 0.34), Math.max(1, w * 0.12), true);
   }
   function squadContactShadows(bio, qx) {
@@ -5751,7 +5755,7 @@ export function createRenderer(cvs, opt = {}) {
         ...(opt.bg3Pilot ? {previewBossFrame,bg3Loop: atlas.animation('soldier'), bg3Frames: atlas.has('soldier') ? atlas.sheet('soldier').n : 0, bg3Formation: fArr?.loose ? {kind:'square-loose',columns:fArr.columns,R:fGeo.R,D:fGeo.D,slots:units.map(u=>({id:u.id,t:u.t,slot:u.slot,x:u.x,z:u.z,scale:u.scale}))} : null} : {}),
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
         raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn], states: facilityStates.map(f=>({...f})), ownedDrawn:[...facilityOwnedDrawn], events: facilityEvents, eventTypes:{...facilityEventTypes} },
-        squad: { units: units.length, fading: fading.length, comp: fComp ? fComp.join(',') : '', displayComp:fArr?.comp ?? '', displayCapacity:fArr?.cap ?? null, displayScale:fArr?.scale ?? 1, rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
+        squad: { units: units.length, fading: fading.length, comp: fComp ? fComp.join(',') : '', displayComp:fArr?.comp ?? '', displayCapacity:fArr?.cap ?? null, displayScale:(fArr?.scale ?? 1)*TROOP_ART_SCALE, rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
       };
     },
   };
