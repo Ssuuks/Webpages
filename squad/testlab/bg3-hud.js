@@ -29,11 +29,12 @@ export function mountBattleHud(frame,{onPause,onSkill,onExit,portrait,icon,bossP
   h.pause.onclick=onPause;h.skill.onclick=onSkill;h.exit.onclick=onExit;
   const makeIcon=(name,scale=3)=>{if(!Object.hasOwn(ICONS,name))return null;try{const el=icon?.(name,scale);if(el instanceof Node){el.setAttribute('aria-hidden','true');el.classList.add('bg3-dot');return el;}}catch{}return null;};
   for(const el of root.querySelectorAll('[data-icon]')){const dot=makeIcon(el.dataset.icon);if(dot)el.prepend(dot);}
-  let active=false,heroId=null,spKey=null,patternKey=null;
+  let active=false,heroId=null,spKey=null,patternKey=null,patternStates=[],patternTick=-1;
   const show=()=>{active=true;root.hidden=false;frame.classList.add('bg3-hud-full');};
   const hide=()=>{active=false;root.hidden=true;frame.classList.remove('bg3-hud-full');};
   function update(s,paused,loadout={}){
     if(!active||!s)return;
+    root.classList.toggle('bg3-hud-paused',paused);
     setText(h.level,'L'+s.L);setText(h.region,biomeOf(s.L).name);const p=progress(s);setMeter(h.progress,p);setText(h.progressPercent,Math.floor(clamp(p)*100)+'%');
     h.pause.classList.toggle('paused',paused);h.pause.setAttribute('aria-label',paused?'계속하기':'일시정지');h.exit.hidden=!paused;
     const b=s.boss,live=s.phase==='arena'&&b&&!b.dead;
@@ -41,9 +42,34 @@ export function mountBattleHud(frame,{onPause,onSkill,onExit,portrait,icon,bossP
     if(live){
       const hp=clamp(b.max>0?b.hp/b.max:0);
       setText(h.bossName,midBossLabel(b.def)??bossNameOf(s.L,isKingBossDef(b.def)?'super':''));setText(h.bossPercent,Math.ceil(hp*100)+'%');setMeter(h.bossHP,hp);
-      const patterns=bossPatterns?.(b.def)??[],states=bossPatternStates(s,patterns.length),key=String(b.def)+':'+states.join(',');
-      if(key!==patternKey){patternKey=key;const activeNames=[];h.patterns.replaceChildren(...states.map((state,i)=>{const el=document.createElement('span'),role=patterns[i]?.role,name=role?patName(1,s.L,role):'공격 '+(i+1);const suffix=state==='warn'?' 예고':state==='fire'?' 발동':'';el.dataset.state=state;const dot=makeIcon('pat_'+(role==='double'?'slam':role));if(dot)el.append(dot);else{el.classList.add('text-pattern');el.textContent=name;}el.title=name+suffix;el.setAttribute('aria-label',name+suffix);if(suffix)activeNames.push(name+suffix);return el;}));setText(h.patternName,activeNames.join(' · '));h.patternName.hidden=!activeNames.length;h.patternRow.hidden=!states.length;}
-    }else patternKey=null;
+      const patterns=bossPatterns?.(b.def)??[],states=bossPatternStates(s,patterns.length);
+      const key=JSON.stringify([s.L,b.id,b.def,patterns.map(p=>p.role)]);
+      // Keep DOM identity for each pattern: a different icon's transition must
+      // never restart an active warning animation.
+      if(key!==patternKey||s.tick<patternTick){
+        patternKey=key;patternStates=[];
+        h.patterns.replaceChildren(...patterns.map((pattern,i)=>{
+          const el=document.createElement('span'),role=pattern?.role,name=role?patName(1,s.L,role):'공격 '+(i+1);
+          const dot=makeIcon('pat_'+(role==='double'?'slam':role));
+          if(dot)el.append(dot);else{el.classList.add('text-pattern');el.textContent=name;}
+          el.title=name;el.setAttribute('aria-label',name);
+          return el;
+        }));
+      }
+      patternTick=s.tick;
+      if(states.some((state,i)=>state!==patternStates[i])||states.length!==patternStates.length){
+        const activeNames=[];
+        states.forEach((state,i)=>{
+          const el=h.patterns.children[i],role=patterns[i]?.role,name=role?patName(1,s.L,role):'공격 '+(i+1);
+          const suffix=state==='warn'?' 예고':state==='fire'?' 발동':'';
+          if(patternStates[i]!==state){el.dataset.state=state;el.title=name+suffix;el.setAttribute('aria-label',name+suffix);}
+          if(suffix)activeNames.push(name+suffix);
+        });
+        patternStates=states.slice();
+        setText(h.patternName,activeNames.join(' · '));h.patternName.hidden=!activeNames.length;
+      }
+      h.patternRow.hidden=!states.length;
+    }else{patternKey=null;patternStates=[];patternTick=-1;h.patternName.hidden=true;}
     const hero=s.hero,liveHero=hero&&!['won','lost'].includes(s.phase);
     h.skill.hidden=!liveHero;
     if(liveHero){
