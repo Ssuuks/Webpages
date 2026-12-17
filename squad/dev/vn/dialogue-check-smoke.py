@@ -45,6 +45,14 @@ with sync_playwright() as pw:
             assert 'brightness' not in speaking.evaluate("e=>getComputedStyle(e).filter")
             assert actor_slots()==duo
         check_speaker('mungchi')
+        assert p.locator('.vn-panel footer').evaluate("e=>getComputedStyle(e,'::before').content==='none'")
+        next_button=p.locator('[data-vn=next]')
+        next_button.focus()
+        # Force keyboard modality before testing focus-visible on touch contexts.
+        p.keyboard.press('Tab')
+        next_button.focus()
+        assert next_button.evaluate("e=>getComputedStyle(e).outlineStyle==='none'&&getComputedStyle(e).textDecorationLine.includes('underline')")
+        next_button.blur()
         p.screenshot(path=str(out/f'vn-duo-{w}x{h}.png'))
         p.locator('[data-vn=auto]').tap()
         expect(p.locator('[data-vn=auto]')).to_have_attribute('aria-pressed','true')
