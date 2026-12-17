@@ -1,5 +1,7 @@
 # BT-SPRITE-SPEC — 전투 스프라이트 제작 규격 (BT-S01~03)
 
+> **2026-12-18 HD3 제작 원본 기준:** [BG3 2단계 도트 제작 표준](BG3-SPRITE-PRODUCTION-STANDARD.md)을 신규 작화에 우선 적용한다. §3.1의 기존 프레임 수 및 §4/부록 A 생성 표는 당시 소비 계약이며, 신규 8프레임 원본 제작을 제한하지 않는다. 실제 엔진 매핑과 납품은 최신 소비 계약을 확인한다. 생성 표와 엔진은 본 결정으로 수정하지 않는다.
+
 - 작업: BT-S01(현행 소비 규격) · BT-S02(최종 제작 규격) · BT-S03(표준 스프라이트 실물). 계획: [BT-COMBAT-PRODUCT-PLAN §4](BT-COMBAT-PRODUCT-PLAN.md#4-bt-s--전투-스프라이트-표준-선행-및-비주얼-완성-2026-12-15-kst)
 - 기준 main `4e62c7a6f54beb9e3f9e35952ac08f7c6ff2ba82`(#435 머지)
 - 이 문서는 [ART-TECH-SPEC](../base-remaster/ART-TECH-SPEC.md)(HD2·알파·성능)과 [ART-DELIVERY.json](../../art-concepts/ART-DELIVERY.json)(납품·승인·binding 유일 SSOT)을 **대체하지 않는다.** 전투 동작형 시트를 어떻게 그려 납품하는지(프레임·자세·접지·총구)만 정한다.
