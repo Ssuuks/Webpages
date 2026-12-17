@@ -384,3 +384,7 @@
 | boss | ·R LR L· LR | LR ·R LR ·R | ·R ·R L· L· | 0/0/0/0 | 7/6/8/7 | 13/12/13/12 | 13~14 | 0 |
 | saw | LR ·R L· L· | LR LR LR LR | LR L· LR ·R | 1/0/0/0 | 8/8/9/8 | 2/1/2/1 | 0~0 | 0 |
 <!-- BT-SPRITE:ASIS:END -->
+
+## BG3 영웅 SD 무기·공구 원화
+
+[7종 장비 제작 참조](../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 영웅 도트 착수 때 캐릭터 원화와 함께 소품 윤곽을 확인한다. 기존 동작·앵커·실사용 규격은 본문을 우선한다.

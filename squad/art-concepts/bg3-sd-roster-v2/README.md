@@ -45,3 +45,7 @@
 ## v5 · 영웅 SD 정면 마무리 검수
 
 [영웅 11인 원화](revision-v5/hero-front-v5-review.png) · [42px 전후](revision-v5/hero-42px-v4-v5.png) · [원본과 기준](revision-v5/README.md). 적은 v4 개선판을 유지한다. 도트화·본편 반영은 하지 않았다.
+
+## BG3 영웅 SD 무기·공구 원화
+
+[7종 장비 제작 참조](weapons/README.md). 영웅 외형 원화와 분리한 도트 제작용 장비 참조. 개별 PNG와 비교판을 제공한다.

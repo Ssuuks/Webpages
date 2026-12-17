@@ -366,3 +366,7 @@ AP1~4의 대표 디자인 및 §0/§7.6의 원본 보존형 투명 파생 준비
 - #160 BR8의 GitHub 등록 자료 21개를 원래 `art-concepts/br-representative/` 경로에 원본 blob 그대로 보존한다. 구형 마을의 건축/소품 atlas, 3인 행동 overlay, 비교 SVG 및 제작 manifest는 **Historical / reference-only / HOLD**. 현재 마을 지도 VD04(#407 머지)와 VD05(#411 진행)가 우선이며, 이 자료의 자동 제품 적용·READY·신규 제작 지시는 없다. 당시 로컬에만 있던 고해상도 생성 원본은 인수 대상에 존재하지 않아 확보했다고 주장하지 않는다.
 - #258의 AP0 검수 기록은 [ART-V0-INTAKE-REVIEW](ART-V0-INTAKE-REVIEW.md)의 역사 증거로 인수한다. 기존 네 어셋 재사용 근거와 당시 일반 보스 후보 방향은 보존하지만 현행 요구/규격을 덮어쓰지 않는다. #394 설계는 최신 [BT 작업판](../product-design/BT-COMBAT-PRODUCT-PLAN.md)에서 이미 대체되었다.
 - #381 승인 GIF 10개 및 #409 원장 최신화, #410 기술 규격 승계는 main 인수 완료. #390은 종료. 제품 적용과 신규 납품 검수는 계속 각 담당이 소유한다. 새 SSOT·제품 변경 없음.
+
+## BG3 영웅 SD 무기·공구 원화
+
+[7종 장비 제작 참조](../../art-concepts/bg3-sd-roster-v2/weapons/README.md). BG3 영웅 SD 장비의 외관·색·윤곽을 찾는 진입점. 제품 납품·승인 바인딩 정본은 ART-DELIVERY를 유지한다.
