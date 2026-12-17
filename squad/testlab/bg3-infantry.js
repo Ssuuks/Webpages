@@ -461,3 +461,22 @@ export const INFANTRY_MATRIX = {
 };
 
 export function infantrySource(){return matrixHDSource(INFANTRY_MATRIX);}
+
+// BG3-08 shotgun-only presentation derivative. Keep all eight gait frames and the
+// accepted rifle source intact. In frames 1/2/4/5 the right-hand muzzle fire region
+// is replaced by a clean barrel from the same sprite; detached casing pixels are
+// outside x=31 on rows >=10. Neither torso nor gait is resampled.
+export function shotgunInfantrySource(){
+  const firing=new Set([1,2,4,5]), donor={1:0,2:3,4:6,5:7};
+  const frames=INFANTRY_MATRIX.frames.map((frame,i)=>frame.map((row,y)=>{
+    if(!firing.has(i))return row;
+    if(y<10)return row.slice(0,21)+INFANTRY_MATRIX.frames[donor[i]][y].slice(21);
+    return row.slice(0,31)+'.'.repeat(ENGINE-31);
+  }));
+  return {...matrixHDSource({...INFANTRY_MATRIX,frames}),
+    aimMuzzles:[[7,-33],[7,-33],[7,-33],[7,-33],[7,-33],[7,-33],[7,-33],[7,-33]]};
+}
+
+// Test Lab selects its atlas before boot; do not allocate a shotgun matrix for other weapons.
+export function needsShotgunSource(weapon,vfx=true){return vfx&&weapon==='shotgun';}
+export function shotgunPilotSheets(weapon,vfx=true){return needsShotgunSource(weapon,vfx)?{bg3_shotgun_soldier:shotgunInfantrySource()}:{};}
