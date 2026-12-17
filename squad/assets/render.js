@@ -5737,6 +5737,7 @@ export function createRenderer(cvs, opt = {}) {
     get hitbox() { return hitboxOn; },
     get hd() { return { on: atlas.hdOn, density: atlas.density, enabled: hdSrc.enabled, sheets: hdSrc.names(), loaded: hdSrc.loaded, failed: hdSrc.failed, baked: hdSrc.names().filter((n) => atlas.isHD(n)) }; },
     get bossIntroActive() { return bossCut !== null; },
+    get skillIntroActive() { return cut !== null; },
     setLiveHud,get bossHudAnchor(){return bossHudAnchor?{...bossHudAnchor}:null;},
     portrait, petFace, icon, ready, prepBiome, prepBoss, burst: burstCompat, float: floatCompat,
     get info() {

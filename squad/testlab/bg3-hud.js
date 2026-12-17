@@ -45,7 +45,7 @@ export function mountBattleHud(frame,{onPause,onSkill,onExit,portrait,icon}){
       const hp=clamp(b.max>0?b.hp/b.max:0);
       setText(h.bossName,midBossLabel(b.def)??bossNameOf(s.L,isKingBossDef(b.def)?'super':''));setText(h.bossPercent,Math.ceil(hp*100)+'%');setMeter(h.bossHP,hp);
     }
-    updateLive(s);
+    updateLive(s,!!loadout.skillIntro);
     updateBoss(s,loadout.bossAnchor,!!loadout.bossIntro);
     const hero=s.hero,liveHero=hero&&!['won','lost'].includes(s.phase);
     h.skill.hidden=!liveHero;

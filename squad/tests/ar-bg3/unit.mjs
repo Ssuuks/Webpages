@@ -133,7 +133,7 @@ test('BG3-02 square loose formation covers small and dense squads without scalin
 import './hero-unit.mjs';
 
 import {createSquad,periodicHeal,periodicHealRate} from '../../assets/battle/squad.js';
-import {hudStatusModel,bossHudModel} from '../../assets/battle/hud-status.js';
+import {hudStatusModel,bossHudModel,mountLiveStatus} from '../../assets/battle/hud-status.js';
 import {syncCampaignView} from '../../assets/battle/campaign-view.js';
 test('BG3 HUD periodic recovery reads the actual pipeline without spending the pool',()=>{
   const def={start:30,nMax:100},sq=createSquad(def);
@@ -186,4 +186,23 @@ test('BG3 HUD repeated read-only projection does not change the actual BR run',a
   assert.ok(seen,'Bori timed skill reached HUD from BR');
   assert.deepEqual(a.session.view(),b.session.view());
   assert.deepEqual(a.session.checkpoint(),b.session.checkpoint());
+});
+
+test('BG3 HUD suppresses only live status during skill cut-in and restores current values',()=>{
+  const make=()=>({children:[],dataset:{},hidden:false,textContent:'',classList:{
+    values:new Set(),add(k){this.values.add(k);},toggle(k,v){if(v)this.values.add(k);else this.values.delete(k);},contains(k){return this.values.has(k);}
+  },append(...items){this.children.push(...items);},replaceChildren(...items){this.children=items;},
+  get lastElementChild(){return this.children.at(-1);}});
+  const old=globalThis.document;globalThis.document={createElement:make};
+  try{
+    const root=make(),update=mountLiveStatus(root);
+    const s={phase:'run',squad:{pool:36,recoveryRate:1.5},timedMods:[]};
+    update(s);assert.equal(root.hidden,false);assert.equal(root.classList.contains('live-hud-skill-intro'),false);
+    update(s,true);assert.equal(root.classList.contains('live-hud-skill-intro'),true);
+    update({...s,squad:{pool:31,recoveryRate:1.5}},true);
+    assert.equal(root.children[0].children[0].textContent,'회복 가능 31명');
+    update({...s,squad:{pool:31,recoveryRate:1.5}},false);
+    assert.equal(root.classList.contains('live-hud-skill-intro'),false);
+    update({...s,phase:'won'});assert.equal(root.hidden,true);
+  }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });

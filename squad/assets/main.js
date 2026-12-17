@@ -4672,7 +4672,7 @@ function updateHud() {
   $('hud').classList.toggle('live-hud-boss-active',!$('bossBar').hidden);
   const region=s.raid?'':biomeOf(s.L).name;
   if($('hudRegion').textContent!==region)$('hudRegion').textContent=region;
-  updateLiveStatus(s);
+  updateLiveStatus(s,renderer.skillIntroActive);
   updateNearBoss(s,renderer.bossHudAnchor,intro);
   updateBossPatternUi();
   const p = s.boss ? 1 : progress(s);

@@ -48,8 +48,11 @@ export function mountLiveStatus(root,icon){
   const effects=document.createElement('div');effects.className='live-hud-effects';effects.dataset.liveHud='effects';
   root.replaceChildren(recovery,effects);
   let key='';
-  return s=>{
+  return (s,skillIntro=false)=>{
     const v=hudStatusModel(s);root.hidden=!v.active;
+    // Hide only this row while the renderer actually displays a skill cut-in.
+    // Keep updating the model so the latest values reappear on the first frame after it.
+    root.classList.toggle('live-hud-skill-intro',!!skillIntro);
     setText(pool,'회복 가능 '+number(v.pool)+'명');setText(rate,rateText(v.rate));rate.classList.toggle('inactive',!(v.rate>0));
     effects.hidden=!v.effects.length;
     const next=JSON.stringify(v.effects);if(key===next)return;key=next;

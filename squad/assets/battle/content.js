@@ -265,6 +265,8 @@ export const battleContracts = Object.freeze({
     // (absent = walk). evade: periodic sidestep (ai stream). death: payload/children at the L2 kill point.
     bfoe: { fields: { ...targetFields, targetLabel: opt(enm(['foe', 'prop'])), label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), r: pos(8), speed: pos(100), attack: pos(MAX_MAGNITUDE),
       contact: obj({ ability: str, reach: pos(8), events: opt(arr(obj({ ability: str, attack: pos(MAX_MAGNITUDE), team: enm(['ally', 'enemy']) }), 1, 4)) }), abilities: opt(arr(str, 0, 4)), move: opt(rule('bfoeMove')),
+      moveScale: opt(pos(1)), // base ordinary movement scale, including encounter speed overrides
+      steer: opt(obj({ speed: pos(100), distance: pos(60) })),
       evade: opt(obj({ every: num({ min: 0.1, max: 60 }), dx: pos(4) })), death: opt(arr(rule('bdeath'), 1, 4)),
       // drain (thief): the nearest add cell of an uncrossed gate row within reach loses frac x |base value| per second.
       drain: opt(obj({ reach: pos(30), frac: num({ min: 0, max: 10 }) })) }, semantic: semanticTarget },

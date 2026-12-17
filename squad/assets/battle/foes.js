@@ -19,7 +19,7 @@ const moveMul = ctx => finiteProduct(ctx.at('foe.move').map(c => c.v), 10);
 export function spawnFoe(ctx, defId, x, z, instance = {}) {
   const d = ctx.def(defId);
   const l2 = ctx.l2.spawn({ label: d.targetLabel ?? 'foe', targetMeta: { definitionId: defId, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: instance.hp ?? d.hp, maxHp: instance.hp ?? d.hp, x, z, r: d.r,
-    attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: instance.speed ?? d.speed, killable: true, displaceable: true, hittable: true, guidance: 'full',
+    attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: (instance.speed ?? d.speed) * (d.moveScale ?? 1), killable: true, displaceable: true, hittable: true, guidance: 'full',
     abilities: [{ ability: d.contact.ability, auto: false }, ...(d.move?.ability !== undefined ? [{ ability: d.move.ability, auto: false }] : []),
       ...(d.abilities ?? []).map(ability => ({ ability, auto: true }))], reactions: [] });
   const id = ctx.newId();
@@ -63,13 +63,38 @@ export function drainers(ctx) {
   return out;
 }
 
-/** R4 movement intent. walk: straight -z at the L2 effective move speed (stunned/rooted read 0), holding at stopAt.
+/** Bound ordinary lateral pursuit without adding a second position/velocity owner.
+ *  Check the segment at each divider, so steering cannot cut through a closed lane.
+ *  Wind and special movement retain their existing contracts. */
+function steerX(ctx, e, d, z, mul) {
+  const p = d.steer, sq = ctx.st.squad;
+  const ahead = e.z - sq.z;
+  if (!p || d.speed <= 0 || ahead <= 0 || Math.hypot(sq.x - e.x, ahead) > p.distance) return e.x;
+  const dx = sq.x - e.x;
+  // Same effective-speed factor as forward motion; never faster than the configured steering cap at base speed.
+  // Proportional near the target, bounded for large displacements; no overshoot or RNG.
+  const cap = p.speed * (e.moveSpeed / d.speed) * mul;
+  const step = Math.sign(dx) * Math.min(Math.abs(dx), Math.min(cap, Math.abs(dx) * 2) * DT);
+  let x = clampX(e.x + step);
+  for (const wall of ctx.stage?.walls ?? []) {
+    if ((e.x < wall.x && x >= wall.x) || (e.x > wall.x && x <= wall.x)) {
+      const at = (wall.x - e.x) / (x - e.x);
+      const crossingZ = e.z + (z - e.z) * at;
+      if (crossingZ >= wall.z0 && crossingZ <= wall.z1)
+        x = e.x < wall.x ? Math.max(e.x, wall.x - 0.01) : Math.min(e.x, wall.x + 0.01);
+    }
+  }
+  return x;
+}
+
+/** R4 movement intent. walk: -z at the L2 effective move speed (stunned/rooted read 0), holding at stopAt.
+ *  Optional bounded lateral pursuit is data-driven, only while ordinarily walking ahead of the squad.
  *  charge: at `trigger` distance the direction is fixed (telegraph) for `warn`, then a dash of `length` along it.
  *  leap: the landing point (squad position) is fixed at the telegraph start; after `warn` the foe lands there (place)
  *  and fires its self ability; a foe that cannot move when the warn ends loses the leap.
  *  burrow: S8 'building' while underground (still hittable), the original class back on emerge (+ optional ability).
  *  evade: every `every` s a sidestep of dx to a side drawn from the ai stream. windAt(z): lateral push (BF data). */
-export function moveFoes(ctx, windAt = () => 0) {
+export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
   const t = ctx.st.clock.t, sq = ctx.st.squad, mul = moveMul(ctx), out = [];
   for (const f of ctx.st.foes.active) {
     const e = ctx.l2.body(f.l2,true);
@@ -115,7 +140,10 @@ export function moveFoes(ctx, windAt = () => 0) {
       out.push({ kind: 'foeAct', act: mv.kind, ok: true });
       continue;
     }
-    if (canMove && !(mv?.kind === 'walk' && mv.stopAt !== undefined && dist <= mv.stopAt)) z -= e.moveSpeed * mul * DT;
+    if (canMove && !(mv?.kind === 'walk' && mv.stopAt !== undefined && dist <= mv.stopAt)) {
+      z -= e.moveSpeed * mul * DT;
+      if (pursuit) x = steerX(ctx, e, d, z, mul);
+    }
     if (d.evade && t + 1e-9 >= f.ev) { f.ev = t + d.evade.every; x += (rand(ctx.st.rng.ai) < 0.5 ? -1 : 1) * d.evade.dx; }
     x = clampX(x + windAt(z) * DT);
     if (x !== e.x || z !== e.z) ctx.l2.move(f.l2, x, z);
