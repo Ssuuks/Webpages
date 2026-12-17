@@ -850,9 +850,24 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 .village-tab-list button { flex: 1 1 90px; min-height: 44px; }
 .village-tab-list button[aria-current="page"] { outline: 2px solid var(--amber); outline-offset: -3px; }
 #scrSocial #socialBody { display: grid; gap: 8px; }
+/* Entry image loader: no new art, font or network dependency. */
+#entryImageLoading{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:24px;border:0;background:transparent;color:#fff4db;box-sizing:border-box}
+#entryImageLoading::backdrop{background:transparent}
+#entryImageLoading:not([open]){display:none}
+#entryImageLoading[open]{display:grid;place-items:center}
+#entryImageLoading .entry-image-content{visibility:hidden;text-align:center;width:min(240px,80vw);font:600 16px/1.5 system-ui,sans-serif}
+#entryImageLoading[data-visible]{background:#0b1527}
+#entryImageLoading[data-visible] .entry-image-content{visibility:visible}
+#entryImageLoading progress{display:block;width:100%;height:8px;margin:16px auto 0;accent-color:#d3ad6c}
 </style>
 </head>
 <body>
+<dialog id="entryImageLoading" aria-labelledby="entryImageLabel">
+  <div class="entry-image-content" role="status">
+    <span id="entryImageLabel">이미지 불러오는 중…</span>
+    <progress aria-label="이미지 준비 중"></progress>
+  </div>
+</dialog>
 <canvas id="cv" aria-label="게임 화면"></canvas>
 
 <div id="hud" class="live-hud-product" hidden>
