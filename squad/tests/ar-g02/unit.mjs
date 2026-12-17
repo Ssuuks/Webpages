@@ -8,8 +8,9 @@ import {endlessOptionsFromRoster} from '../../assets/mode/endless.js';
 import {recordEndlessBoss,creditEndlessBoss,endlessSettlementFacts} from '../../assets/battle/endless-ledger.js';
 const content=await createProductBattleContent();
 const clone=x=>JSON.parse(JSON.stringify(x));
+// Realistic first admission build for the offer/restore contract; advanced-stage policy tests below remain.
 function expedition(seed=531,runId='g02-test'){
-  return makeEndlessProduct({content,runId,screen:newEndless({seed,start:200,fire:12,build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost'],supply:{revive:true}})});
+  return makeEndlessProduct({content,runId,screen:newEndless({seed,start:32,fire:10,hero:{id:'mungchi',lv:5},build:2,unl:1,gun:'rifle',ammoOpen:['pierce','rapid','frost'],supply:{revive:true}})});
 }
 function firstOffer(p){for(let i=0;i<5000&&p.facts().phase!=='offer'&&!p.session.result();i++)p.step(campaignBotInput(p.screen));assert.equal(p.facts().phase,'offer');}
 test('G02 multi-seed deterministic generation and deferred relic rights',()=>{
@@ -40,7 +41,7 @@ test('G02 kill-time credit ledger: base, bonus, trim, parts and immutable termin
 });
 test('G02 actual offer pause, stale reroll/choose, restore and one run-only supply stamp',()=>{
   let p=expedition();for(let i=0;i<5000&&p.facts().phase==='run';i++)p.step(campaignBotInput(p.screen));
-  assert.equal(p.facts().phase,'arena');const arena=p.checkpoint();assert.equal(arena.mode.segment,1);assert.equal(arena.battle.squad.segmentStart,200);assert.equal(arena.battle.config.stage.recoveryFloor,undefined);
+  assert.equal(p.facts().phase,'arena');const arena=p.checkpoint();assert.equal(arena.mode.segment,1);assert.equal(arena.battle.squad.segmentStart,32);assert.equal(arena.battle.config.stage.recoveryFloor,undefined);
   const restoredArena=makeEndlessProduct({content,checkpoint:clone(arena),runId:'g02-test'});
   assert.deepEqual(restoredArena.checkpoint(),arena);assert.equal(restoredArena.checkpoint().mode.issued['supply:revive'],0);
   p=restoredArena;firstOffer(p);const before=p.checkpoint(),token=p.offerToken(),tick=p.facts().tick;
