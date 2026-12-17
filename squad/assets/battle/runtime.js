@@ -596,7 +596,8 @@ function runtime(cfg, content, st0, l20, ports) {
     followups.push(...BF.moveProps(ctx));
     // R4 foes: window, move, boss phase/telegraphs, contact detection (BE + BF).
     BE.spawnWindow(ctx);
-    for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z))) cues.push(k);
+    // BT-AI-01 rollout: campaign only until P01 difficulty and other modes are independently validated.
+    for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z), cfg.mode.kind === 'campaign')) cues.push(k);
     for (const f of BE.drainers(ctx)) BF.drainNear(ctx, f.x, f.z, f.reach, f.frac);
     const bossContact = BE.bossUpdate(ctx);
     const contacts = [...BE.detectContacts(ctx, R), ...BF.detectContacts(ctx, R), ...(bossContact ? [bossContact] : [])];

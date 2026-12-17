@@ -5,7 +5,7 @@ import { battle } from '../../assets/catalog/battle-foes.js';
 import { DT } from '../../assets/kernel/contracts.js';
 
 const defs = new Map(battle.filter(d => d.namespace === 'bfoe').map(d => [d.id, d.data]));
-function fixture(key, {x=-3,z=12,squadX=3,squadZ=0,speed,canMove=true,walls=[],mul=1}={}) {
+function fixture(key, {x=-3,z=12,squadX=3,squadZ=0,speed,canMove=true,walls=[],mul=1,pursuit=true}={}) {
   const id = 'bfoe:'+key, d=defs.get(id);
   const body={x,z,r:d.r,alive:true,moveSpeed:speed??d.speed,canMove};
   const ctx={
@@ -13,7 +13,7 @@ function fixture(key, {x=-3,z=12,squadX=3,squadZ=0,speed,canMove=true,walls=[],m
     def:()=>d, at:()=>[{v:mul}],
     l2:{body:()=>({...body}),move:(_id,x,z)=>Object.assign(body,{x,z})}
   };
-  return {body,ctx,step(n=1){for(let i=0;i<n;i++){ctx.st.clock.t+=DT;moveFoes(ctx);}}};
+  return {body,ctx,step(n=1){for(let i=0;i<n;i++){ctx.st.clock.t+=DT;moveFoes(ctx, undefined, pursuit);}}};
 }
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
 test('BT-AI-01 production profiles: grunt, runner, brute and bomb turn at distinct capped rates',()=>{
@@ -38,4 +38,12 @@ test('BT-AI-01 bounded pursuit never overshoots target or crosses a closed divid
   const close=fixture('runner',{x:2.99});close.step(30);assert.ok(close.body.x>=2.99&&close.body.x<=3);
   const wall=fixture('runner',{x:-.02,walls:[{x:0,z0:0,z1:20}]});wall.step();assert.ok(wall.body.x<0);
   const open=fixture('runner',{x:-.02,walls:[{x:0,z0:20,z1:30}]});open.step();assert.ok(open.body.x>0);
+});
+
+
+test('BT-AI-01 disabled rollout preserves longitudinal motion even for configured pursuit profiles',()=>{
+  for(const key of ['grunt','runner','brute','bomb']){
+    const f=fixture(key,{pursuit:false});f.step(30);
+    near(f.body.x,-3);near(f.body.z,12-defs.get('bfoe:'+key).speed*.5);
+  }
 });

@@ -94,7 +94,7 @@ function steerX(ctx, e, d, z, mul) {
  *  and fires its self ability; a foe that cannot move when the warn ends loses the leap.
  *  burrow: S8 'building' while underground (still hittable), the original class back on emerge (+ optional ability).
  *  evade: every `every` s a sidestep of dx to a side drawn from the ai stream. windAt(z): lateral push (BF data). */
-export function moveFoes(ctx, windAt = () => 0) {
+export function moveFoes(ctx, windAt = () => 0, pursuit = false) {
   const t = ctx.st.clock.t, sq = ctx.st.squad, mul = moveMul(ctx), out = [];
   for (const f of ctx.st.foes.active) {
     const e = ctx.l2.body(f.l2,true);
@@ -142,7 +142,7 @@ export function moveFoes(ctx, windAt = () => 0) {
     }
     if (canMove && !(mv?.kind === 'walk' && mv.stopAt !== undefined && dist <= mv.stopAt)) {
       z -= e.moveSpeed * mul * DT;
-      x = steerX(ctx, e, d, z, mul);
+      if (pursuit) x = steerX(ctx, e, d, z, mul);
     }
     if (d.evade && t + 1e-9 >= f.ev) { f.ev = t + d.evade.every; x += (rand(ctx.st.rng.ai) < 0.5 ? -1 : 1) * d.evade.dx; }
     x = clampX(x + windAt(z) * DT);
