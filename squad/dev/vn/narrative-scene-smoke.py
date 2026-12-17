@@ -60,7 +60,7 @@ cases = [
         {"text": "오늘 안내를 맡은", "background": "p06-entrance", "actor": "mungchi"},
     ]},
     {"name": "city-map", "scene": "narrative-scene:br_p03_city_entry", "sizes": wide, "steps": [
-        {"text": "기지 지도 펼침", "background": "p03-street", "actor": "penguin"},
+        {"text": "기지 지도 펼침", "background": "town-plaza", "actor": "penguin"},
     ]},
     {"name": "power-return", "scene": "dawn1_5", "sizes": all_sizes, "steps": [
         {"text": "불빛이 하나씩 들어온다", "background": "town-lit", "actor": None},

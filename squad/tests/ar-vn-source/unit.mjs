@@ -10,7 +10,7 @@ test('runtime definitions match approved sources + staged visuals',()=>{
  assert.equal(buildProduct(),read('assets/catalog/narrative-product.js'));
  const defs=productNarrativeDefinitions();
  assert.equal(defs.length,manifest.entries.length);
- assert.equal(defs.length,304);
+ assert.equal(defs.length,305);
  assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>e.source.approval==='VN-I02-user-approved-C1'));
  for(const d of defs){
   assert.equal(d.namespace,'narrative-scene');
@@ -38,9 +38,9 @@ test('source edits and duplicate or misaligned stage IDs fail closed',()=>{
  const bad=structuredClone(manifest);bad.entries[0].visuals.pop();
  assert.throws(()=>makeDefinitions(bad,read,()=>36,()=>{}),/Frame\/visual count mismatch/);
 });
-test('all 304 scenes use authored VN-I03 direction data in the product catalog',()=>{
+test('all 305 scenes use authored VN-I03 direction data in the product catalog',()=>{
  const defs=productNarrativeDefinitions();
- assert.equal(manifest.entries.length,304);
+ assert.equal(manifest.entries.length,305);
  assert.ok(manifest.entries.every(e=>e.visualDirection==='VN-I03'),manifest.entries.filter(e=>e.visualDirection!=='VN-I03').map(e=>e.id).join(', '));
  for(const e of manifest.entries){
   const def=defs.find(d=>d.id==='narrative-scene:'+e.id);
@@ -100,7 +100,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,1310);
+ assert.equal(frames.length,1309);
  const blocked=[
   '미편성·미보유 시에도 목격 내용을 전달받아 성립하는 대안 적용',
   '정확한 구조 인원은 판 결과와 독립적으로 단정하지 않음',
@@ -175,4 +175,16 @@ test('real cast YAML parses approved original lines and rejects reference-only',
  const entry={...e,publish:true,source:{...e.source,fingerprint:fingerprint(block.text)},runtime:{title:'fixture',trigger:'after',priority:0,condition:{kind:'always'}},visuals:rows.map(()=>({background:'camp',actors:[]}))};
  const defs=makeDefinitions({...manifest,entries:[entry]},read,()=>1,()=>{});
  assert.deepEqual(defs[0].data.frames.map(({who,text})=>({who,text})),rows);
+});
+
+test('P03 city entry and L45 transport follow the actual sortie and join order',()=>{
+ const scenes=productNarrativeDefinitions(),get=id=>scenes.find(x=>x.id==='narrative-scene:'+id).data;
+ assert.ok(get('br_p03_city_entry').frames.every(f=>f.visual.background==='town-plaza'));
+ const pre=get('br_cat_sortie'),join=get('join_cat'),home=get('c1p03_ep2');
+ assert.equal(pre.trigger,'card');assert.equal(pre.condition.children.find(x=>x.metric.kind==='trigger-level').value,45);
+ assert.equal(pre.frames.length,8);assert.equal(join.trigger,'event');assert.equal(join.frames.length,8);
+ assert.ok(join.frames[0].text.includes('수송 작전을 마친 뒤'));
+ assert.equal(home.trigger,'event');assert.deepEqual(home.condition,join.condition);assert.ok(home.priority>join.priority);
+ assert.ok(home.frames[0].text.includes('귀환 후'));
+ assert.ok(!home.frames.some(f=>f.text==='방어 장비 자재 확보.'));
 });
