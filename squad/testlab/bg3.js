@@ -3,7 +3,8 @@
 import {createRenderer} from '../assets/render.js';
 import {createHDSource} from '../assets/pix/hd.js';
 import {matrixHDSource} from '../assets/pix/matrix.js';
-import {infantrySource,shotgunInfantrySource} from './bg3-infantry.js';
+import {infantrySource,shotgunPilotSheets} from './bg3-infantry.js';
+export {needsShotgunSource} from './bg3-infantry.js';
 import {createVfxBinding,projectileLook,spriteMuzzleOffset} from '../assets/pix/bg3-vfx-binding.js';
 import {draw,gunMuzzle} from '../assets/pix/bg3-vfx.js';
 
@@ -20,11 +21,10 @@ export function createBG3PilotSource({heroWalkSources=null,...extra} = {}){
   const names=()=>[...sources.keys()];
   return {enabled:true,get:n=>sources.get(n)??null,names,boot:names,regionOf:()=>'',load:async ns=>ns.filter(n=>sources.has(n)),loadEnv:async()=>null,hasEnv:()=>false,loaded:names(),failed:[]};
 }
-export function needsShotgunSource(weapon,vfx=true){return vfx&&weapon==='shotgun';}
 export function createBG3Renderer(canvas,pilot=false,{sheets={},previewBoss={},previewFoeKeys=[],decorateSource=source=>source,gateRail,weapon='rifle'}={}){
   if(pilot){
     const vfx=new URLSearchParams(globalThis.location?.search??'').get('bg3Vfx')!=='0';
-    const source=createBG3PilotSource({...sheets,...(needsShotgunSource(weapon,vfx)?{bg3_shotgun_soldier:shotgunInfantrySource()}: {})});
+    const source=createBG3PilotSource({...sheets,...shotgunPilotSheets(weapon,vfx)});
     return createRenderer(canvas,{hdSource:decorateSource(source),bg3Pilot:true,bg3Vfx:vfx?{createVfxBinding,projectileLook,spriteMuzzleOffset,draw,gunMuzzle}:null,gateRail,previewBoss,bg3CommonEnemies:previewFoeKeys});
   }
   const renderer=createRenderer(canvas,{hdSource:createBG3CodeSource()});
