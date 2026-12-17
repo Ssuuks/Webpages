@@ -243,7 +243,7 @@ function gunCasing(g,key,x,y,age,opt={}){
 }
 function tankMuzzle(g,x,y,age,opt={}){
   if(age<0||age>=1.25)return;const seed=opt.seed??0,k=opt.scale??1;
-  g.save();g.translate(x,y);g.scale(k,k);
+  g.save();g.translate(x,y);if(opt.angle)g.rotate(opt.angle);g.scale(k,k);
   // Ground dust expands sideways from the blast, then disperses; gas stays at the muzzle in world space.
   for(let i=0;i<19;i++){
     const n=rand(seed*17+i*11), side=i%2?1:-1, delay=.025+n*.11, life=.72+n*.39, t=(age-delay)/life;
@@ -267,7 +267,11 @@ function tankMuzzle(g,x,y,age,opt={}){
 }
 function gunMuzzle(g,key,x,y,age,opt={}){let [flash,smoke,size]=gunProfiles[key]??gunProfiles.rifle;let seed=opt.seed??0,k=opt.scale??1,rot=opt.angle??0;
   x+=opt.offsetX??0;y+=opt.offsetY??0;
-  if(Number.isFinite(opt.duration)&&opt.duration>0)age*=((key==='shell'?1.25:Math.max(smoke,.88+(key==='sniper'?.16:.045))))/opt.duration;
+  if(Number.isFinite(opt.duration)&&opt.duration>0){
+    const hasCasing=opt.casing!==false&&['pistol','rifle','heavy','pellet','sniper'].includes(key);
+    const cycle=key==='shell'?1.25:Math.max(smoke,hasCasing?.88+(key==='sniper'?.16:.045):0);
+    age*=cycle/opt.duration;
+  }
   g.save();g.globalAlpha*=opt.alpha??1;
   if(key==='shell'){tankMuzzle(g,x,y,age,opt);g.restore();return;}
   g.save();g.translate(x,y);g.rotate(rot);g.scale(k,k);
