@@ -23,17 +23,21 @@
 .bg3-hud-pattern-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;margin-top:7px}.bg3-hud-patterns{display:flex;flex-wrap:wrap;gap:6px}.bg3-hud-patterns:empty{display:none}
 .bg3-hud-patterns span{min-width:30px;min-height:30px;display:grid;place-items:center;border-radius:6px;color:#eee8e2;background:#0e0a1ab3;border:1px solid #ffffff55;font-size:13px;opacity:.72}
 .bg3-hud-patterns .text-pattern{padding:3px 5px}.bg3-hud-patterns .bg3-dot{width:24px!important;height:24px!important}.bg3-hud-pattern-name{font-size:14px;font-weight:700;color:#ffe29a}
-/* Restore the product HUD's warning / firing cue timings; scale only the
-   visual icon, never the layout or the input target. */
-.bg3-hud-patterns>span{position:relative;transform-origin:center bottom}
-.bg3-hud-patterns>span:first-child{transform-origin:left bottom}
-.bg3-hud-patterns>span[data-state=warn]{z-index:1;opacity:1;border-color:#ffc93c;box-shadow:0 0 0 2px #ffc93c,0 0 8px #ffc93c;animation:bg3-pat-warn-in .5s ease-out both,bg3-pat-warn .65s .5s ease-in-out infinite alternate}
-.bg3-hud-patterns>span[data-state=fire]{z-index:2;opacity:1;border-color:#fff1de;box-shadow:0 0 0 2px #fff1de,0 0 12px #ffc93c;animation:bg3-pat-fire .35s ease-out both}
-@keyframes bg3-pat-warn-in{from{transform:scale(2.05)}to{transform:scale(1)}}
-@keyframes bg3-pat-warn{from{opacity:.75}to{opacity:1}}
-@keyframes bg3-pat-fire{from{transform:scale(2.05)}to{transform:scale(1)}}
+/* The renderer's boss cut-in gets the top area to itself.
+   Keep pause available, retain layout, and continue updating live values. */
+.bg3-hud-boss-intro .bg3-hud-top{background:none}
+.bg3-hud-boss-intro .bg3-hud-objective,
+.bg3-hud-boss-intro .bg3-hud-combat,
+.bg3-hud-boss-intro .bg3-hud-pattern-row{visibility:hidden}
+/* Warning and firing accents stay inside the original icon footprint. */
+.bg3-hud-patterns>span{position:relative;overflow:hidden}
+.bg3-hud-patterns>span[data-state=warn]{opacity:1;border-color:#ffc93c;background:#403015;box-shadow:inset 0 0 0 1px #ffc93c,inset 0 0 7px #ffc93c88;animation:bg3-pat-warn-in .5s ease-out both,bg3-pat-warn .65s .5s ease-in-out infinite alternate}
+.bg3-hud-patterns>span[data-state=fire]{opacity:1;border-color:#fff1de;background:#704326;box-shadow:inset 0 0 0 1px #fff1de,inset 0 0 9px #ffc93c;animation:bg3-pat-fire .35s ease-out both}
+@keyframes bg3-pat-warn-in{from{background:#906322;box-shadow:inset 0 0 0 2px #fff0b3,inset 0 0 12px #ffc93c}to{background:#403015;box-shadow:inset 0 0 0 1px #ffc93c,inset 0 0 7px #ffc93c88}}
+@keyframes bg3-pat-warn{from{background:#403015;box-shadow:inset 0 0 0 1px #ffc93c,inset 0 0 4px #ffc93c66}to{background:#70501b;box-shadow:inset 0 0 0 2px #ffc93c,inset 0 0 9px #ffc93caa}}
+@keyframes bg3-pat-fire{from{background:#b37839;box-shadow:inset 0 0 0 2px #fff1de,inset 0 0 14px #fff1de}to{background:#704326;box-shadow:inset 0 0 0 1px #fff1de,inset 0 0 9px #ffc93c}}
 .bg3-hud-paused .bg3-hud-patterns>span{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.bg3-hud-patterns>span[data-state=warn],.bg3-hud-patterns>span[data-state=fire]{animation:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.bg3-hud-patterns>span[data-state=warn],.bg3-hud-patterns>span[data-state=fire]{animation:none}}
 .bg3-hud .bg3-hud-skill{position:absolute;right:max(10px,env(safe-area-inset-right));top:63%;width:80px;height:80px;transform:translateY(-50%);border:3px solid var(--hud-edge);border-radius:50%;padding:5px;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;background:conic-gradient(#ffc93c var(--charge,0%),#0e0a1abf 0);box-shadow:0 4px 0 var(--hud-edge)}
 .bg3-hud-skill.ready{box-shadow:0 0 0 2px #ffe299,0 3px 7px #0e1716a8}.bg3-hud-skill.using{background:#61a585}
 .bg3-hud-skill:disabled{opacity:.8}
