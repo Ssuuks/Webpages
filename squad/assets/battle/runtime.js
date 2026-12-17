@@ -58,7 +58,15 @@ function assertFinite(v, path) {
   if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) assertFinite(x, path + '.' + k);
 }
 const clone = v => JSON.parse(JSON.stringify(v));
-const deepFreeze = v => { if (v && typeof v === 'object' && !Object.isFrozen(v)) { Object.freeze(v); for (const x of Object.values(v)) deepFreeze(x); } return v; };
+// Same result as freezing every own enumerable value recursively (Object.values), without the per-node array
+// allocation: arrays walk indices, other objects their Object.keys. Already-frozen shared nodes are not re-walked.
+const deepFreeze = v => {
+  if (v === null || typeof v !== 'object' || Object.isFrozen(v)) return v;
+  Object.freeze(v);
+  if (Array.isArray(v)) { for (let i = 0; i < v.length; i++) { const x = v[i]; if (x !== null && typeof x === 'object') deepFreeze(x); } }
+  else { const ks = Object.keys(v); for (let i = 0; i < ks.length; i++) { const x = v[ks[i]]; if (x !== null && typeof x === 'object') deepFreeze(x); } }
+  return v;
+};
 
 // ---------------- config admission ----------------
 function defOf(content, id, ns) {
