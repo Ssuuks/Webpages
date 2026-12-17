@@ -1,0 +1,92 @@
+// Shared read-only HUD presentation; never queries or advances the battle session.
+import {HEROES,UNITS,PETS} from '../roster.js';
+import {patName} from '../chronicle.js';
+import {ICONS} from '../pix/art.js';
+import {bossPatternStates} from './campaign-view.js';
+
+const EFFECTS={
+  'attack.mul':['화력 강화','gun'],'attack.speed':['공격속도 강화','fx_rapid'],
+  'heal.periodic':['지속 회복','medic'],'heal.mul':['회복량 강화','heart'],
+  'loss.reduce':['피해 감소','shield'],'loss.contact':['접촉 피해 감소','shield'],
+  'loss.evade':['피해 회피','shield'],'loss.revive':['병력 복귀','medic'],
+  'death.guard':['특수병 보호','shield'],'gain.mul':['증원 강화','men'],
+  'gate.reduce':['게이트 손실 감소','shield'],'gate.bonus':['게이트 보너스','men'],
+  'attack.rider':['추가 타격 효과','gun'],'attack.profile':['공격 변경','gun'],
+  'facility.attack':['시설 화력 강화','gun'],'facility.dur':['시설 내구 강화','shield'],
+  'kit.charge':['스킬 충전 강화','star'],'kit.duration':['스킬 지속 강화','star'],
+  'support.amp':['지원 효과 강화','star'],'field.cross':['통과 효과','star'],
+  'foe.move':['적 이동 효과','star'],'boss.rate':['보스 공격 주기 효과','star']
+};
+const ROLES={body:'본대',special:'특수병',hero:'영웅',support:'지원'};
+const TARGETS=id=>{const k=id.slice(id.indexOf(':')+1);return id.startsWith('bspecial:')?UNITS[k]?.name:id.startsWith('bhero:')?HEROES[k]?.name:id.startsWith('bsupport:')?PETS[k]?.name:undefined;};
+const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
+const number=n=>Math.max(0,n).toLocaleString('ko-KR',{maximumFractionDigits:0});
+const rateText=n=>n>0?(n<.1?'+0.1 미만 명/s':'+'+n.toLocaleString('ko-KR',{maximumFractionDigits:1,minimumFractionDigits:1})+'명/s'):'자동 회복 —';
+const live=s=>s&&['run','arena','offer'].includes(s.phase);
+export function hudStatusModel(s){
+  const active=live(s),pool=active&&Number.isFinite(s.squad?.pool)?s.squad.pool:0;
+  const rate=pool>0&&Number.isFinite(s.squad.recoveryRate)?Math.max(0,s.squad.recoveryRate):0;
+  const effects=[];
+  if(active)for(const m of s.timedMods??[]){
+    if(!(m.left>0)||!Number.isFinite(m.left))continue;
+    for(const [i,e] of (m.effects??[]).entries()){
+      const def=EFFECTS[e.kind];if(!def)continue;
+      const names=e.targetIds?.length?e.targetIds.map(id=>TARGETS(id)??ROLES[e.src?.[0]]??''): (e.src??[]).map(k=>ROLES[k]??'');
+      const target=[...new Set(names.filter(Boolean))].join('·');
+      effects.push({key:JSON.stringify([m.mod,m.owner,m.src,i]),label:(target?target+' ':'')+def[0],icon:def[1],left:Math.ceil(m.left*10)/10});
+    }
+  }
+  return {active,pool,rate,effects};
+}
+function dot(name,icon){if(!Object.hasOwn(ICONS,name))return null;try{const el=icon?.(name,3);if(el){el.classList.add('live-hud-dot');el.setAttribute('aria-hidden','true');return el;}}catch{}return null;}
+export function mountLiveStatus(root,icon){
+  root.classList.add('live-hud-status');
+  const recovery=document.createElement('div');recovery.className='live-hud-recovery';
+  const medical=dot('medic',icon);if(medical)recovery.append(medical);
+  const pool=document.createElement('strong'),rate=document.createElement('span');pool.dataset.liveHud='pool';rate.dataset.liveHud='rate';
+  recovery.append(pool,rate);
+  const effects=document.createElement('div');effects.className='live-hud-effects';effects.dataset.liveHud='effects';
+  root.replaceChildren(recovery,effects);
+  let key='';
+  return s=>{
+    const v=hudStatusModel(s);root.hidden=!v.active;
+    setText(pool,'회복 가능 '+number(v.pool)+'명');setText(rate,rateText(v.rate));rate.classList.toggle('inactive',!(v.rate>0));
+    effects.hidden=!v.effects.length;
+    const next=JSON.stringify(v.effects);if(key===next)return;key=next;
+    const existing=new Map([...effects.children].map(el=>[el.dataset.key,el]));
+    const children=v.effects.map(e=>{
+      let el=existing.get(e.key);if(!el){el=document.createElement('span');el.className='live-hud-effect';el.dataset.key=e.key;const img=dot(e.icon,icon);if(img)el.append(img);const label=document.createElement('span');el.append(label);}
+      setText(el.lastElementChild,e.label+' · '+e.left.toFixed(1)+'초');return el;
+    });
+    if(children.length!==effects.children.length||children.some((el,i)=>effects.children[i]!==el))effects.replaceChildren(...children);
+  };
+}
+export function bossHudModel(s){
+  const b=s?.boss;if(s?.phase!=='arena'||!b||b.dead||b.hp<=0)return [];
+  const roles=b.patternRoles??[],states=bossPatternStates(s,roles.length),out=[];
+  // Stagger already cancels pending attacks in the engine. No inferred interrupt gauge.
+  if(b.stun>0)return [{key:'stun',label:'경직',icon:'star',state:'stun'}];
+  for(let i=0;i<roles.length;i++){
+    const state=states[i];if(state==='idle')continue;
+    const role=roles[i];out.push({key:String(i),label:patName(s.cyc??1,s.L,role)+(state==='warn'?' 예고':' 발동'),icon:'pat_'+(role==='double'?'slam':role),state});
+  }
+  return out;
+}
+export function mountBossStatus(root,icon){
+  root.classList.add('live-hud-boss-near');let key='';
+  return (s,anchor,intro=false)=>{
+    const list=bossHudModel(s);
+    const show=!!anchor&&!intro&&list.length>0;root.hidden=!show;
+    if(!show)return;
+    // Anchor is already in renderer CSS coordinates, including camera and shake.
+    root.style.left=anchor.x+'px';root.style.top=anchor.y+'px';
+    const next=JSON.stringify(list);if(next===key)return;key=next;
+    const prior=new Map([...root.children].map(el=>[el.dataset.key,el]));
+    const children=list.map(e=>{
+      let el=prior.get(e.key);if(!el){el=document.createElement('span');el.dataset.key=e.key;const img=dot(e.icon,icon);if(img)el.append(img);el.append(document.createElement('b'));}
+      if(el.dataset.state!==e.state)el.dataset.state=e.state;
+      setText(el.lastElementChild,e.label);return el;
+    });
+    if(children.length!==root.children.length||children.some((el,i)=>root.children[i]!==el))root.replaceChildren(...children);
+  };
+}
