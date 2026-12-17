@@ -476,3 +476,7 @@ export function shotgunInfantrySource(){
   return {...matrixHDSource({...INFANTRY_MATRIX,frames}),
     aimMuzzles:[[7,-33],[7,-33],[7,-33],[7,-33],[7,-33],[7,-33],[7,-33],[7,-33]]};
 }
+
+// Test Lab selects its atlas before boot; do not allocate a shotgun matrix for other weapons.
+export function needsShotgunSource(weapon,vfx=true){return vfx&&weapon==='shotgun';}
+export function shotgunPilotSheets(weapon,vfx=true){return needsShotgunSource(weapon,vfx)?{bg3_shotgun_soldier:shotgunInfantrySource()}:{};}
