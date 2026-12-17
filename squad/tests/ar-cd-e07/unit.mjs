@@ -222,7 +222,9 @@ test('E07 product: real G02 generated road, boss, exact existing offer, reload a
   const {newEndless}=await import('../../assets/core.js');
   const {makeEndlessProduct}=await import('../../assets/battle/endless-product.js');
   const {campaignBotInput}=await import('../../assets/battle/campaign-view.js');
-  const screen=newEndless({seed:531,start:200,fire:12,build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost']});
+  // First admission after C1 L115: trained leader + permanent upgrades; stage 1 offers.
+  // This exercises offer/restore/choose, not winning with a hero-less stage 3 stress build.
+  const screen=newEndless({seed:531,start:32,fire:10,hero:{id:'mungchi',lv:5},build:2,unl:1,gun:'rifle',ammoOpen:['pierce','rapid','frost']});
   const p=makeEndlessProduct({content,screen,runId:'real-g02'});
   // #375: basic SMG now has large ×1.0 rather than rifle ×1.2. This is a
   // bounded offer/reload integration test, not the old time-to-kill benchmark.
