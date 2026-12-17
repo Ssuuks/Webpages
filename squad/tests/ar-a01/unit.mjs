@@ -933,3 +933,22 @@ test('product ships no unapproved C2 scene, recording, or epilogue text',async()
     assert.deepEqual(app.game().scene.queue,[]);
   }
 });
+
+
+test('product: first sortie waits for prologue completion, skip and resumed cursor even on immediate level taps',async t=>{
+  const {execFileSync}=await import('node:child_process');
+  const {mkdtempSync,rmSync}=await import('node:fs');
+  const {tmpdir}=await import('node:os');
+  const {join}=await import('node:path');
+  const dir=mkdtempSync(join(tmpdir(),'a01-first-sortie-'));
+  try{
+    for(const mode of ['rapid','normal','reload']){
+      const out=execFileSync(process.execPath,[new URL('./first-sortie-phase.mjs',import.meta.url).pathname,mode,join(dir,mode)],
+        {encoding:'utf8',timeout:30000});
+      assert.match(out,new RegExp('PASS '+mode));
+    }
+  }catch(error){
+    if(error.code==='EPERM')t.skip('sandbox blocks child-process spawning; CI runner executes this check');
+    else throw error;
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
