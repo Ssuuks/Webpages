@@ -272,10 +272,22 @@ with sync_playwright() as pw:
             no_battle()
         if scenario=="normal":
             for _ in range(150):
+                # N01 may hide the shell while committing the last beat.
+                # Wait for the actual completion or a clickable next beat,
+                # not an element that has already been destroyed.
+                page.wait_for_function("""() => {
+                  if(window.__squad.app.game().scene.history.prologue)return true;
+                  const b=document.querySelector('#storyVN [data-vn=next]');
+                  return !!b && !b.disabled && b.getClientRects().length>0;
+                }""")
                 if page.evaluate("!!window.__squad.app.game().scene.history.prologue"):
                     break
                 no_battle()
-                vn.locator('[data-vn="next"]').tap()
+                try:
+                    vn.locator('[data-vn="next"]').tap(timeout=3000)
+                except PlaywrightTimeoutError:
+                    if not page.evaluate("!!window.__squad.app.game().scene.history.prologue"):
+                        raise
             else:
                 raise AssertionError("prologue did not finish")
         else:
