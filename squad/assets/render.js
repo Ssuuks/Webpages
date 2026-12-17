@@ -798,6 +798,7 @@ export function muzzleOn(f60, ph, period, low) {
 export function createRenderer(cvs, opt = {}) {
   const ctx = cvs.getContext('2d', { alpha: false });
   const bg3Fx=opt.bg3Pilot&&opt.bg3Vfx?opt.bg3Vfx.createVfxBinding():null;
+  let bg3Muzzles=0;
   const view = makeView();
   const screen = { w: 0, h: 0, col: 0 };
   /* BT-HD01 전투 HD 원본(pix/hd-sheets.js — 납품 SSOT의 승인 binding에서 생성): 고화질에서 2배 원본을 줄이지 않고 논리 크기로 찍는다.
@@ -3828,7 +3829,8 @@ export function createRenderer(cvs, opt = {}) {
       if (!bg3Fx && u.t >= 2 && quality !== 'low') part(wx + 0.3, 0.7, wz, 1.5 + Math.random(), 2 + Math.random(), q.vz - 1, 0.35, '#E8C36A', 1, 12);
     }
     // Embedded infantry animation already includes muzzle and casing; never overlay it.
-    if(bg3Fx && !loop && !gh && !won && u.bg3Shot && time-u.bg3Shot.at<1.25){
+    if(bg3Fx && !loop && !gh && !won && u.bg3Shot && time-u.bg3Shot.at<1.25 && bg3Muzzles<16){
+      bg3Muzzles++;
       const k=['rifle','heavy','heavy','shell'][u.t]??'rifle';
       opt.bg3Vfx.gunMuzzle(ctx,k,px+u.bg3Shot.x,y+u.bg3Shot.y,time-u.bg3Shot.at,{scale:.28*scale,seed:u.id,casing:!lowFx()});
     }
@@ -4061,14 +4063,25 @@ export function createRenderer(cvs, opt = {}) {
     let nLit = 0;
     for (const b of s.bullets) {
       if ((b.z + ext > plane) !== behind) continue;
-      if (b.z - (b.g === 'm' ? 5 : b.g === 's' ? 0 : 2.6) < muzzleZ) continue;   // 꼬리가 아직 분대 몸 안
+      const ownLaunch=bg3Fx&&(b.source==='hero'||b.source==='special');
+      if (!ownLaunch && b.z - (b.g === 'm' ? 5 : b.g === 's' ? 0 : 2.6) < muzzleZ) continue;   // 꼬리가 아직 분대 몸 안
       if (!project(view, b.x, 0.75, b.z + ext)) continue;
-      const hx = Math.round(P.x), hy = Math.round(P.y);
+      let hx = Math.round(P.x), hy = Math.round(P.y);
       if(bg3Fx){
         if(b.source==='hero'&&(b.sourceDef?.endsWith(':fox')||b.ability?.endsWith('-fox')))continue;
         const u=(Math.abs(b.x)*37.73)%1, shape=u<shotCum[0]?0:u<shotCum[1]?1:u<shotCum[2]?2:3;
         const key=opt.bg3Vfx.projectileLook(b,shape);
         if(key){
+          // Brief visual-only launch blend from the owning sprite to the authoritative trajectory.
+          // No displacement at impact; BR projectile coordinates and collision are untouched.
+          if(ownLaunch){
+            const blend=bg3Fx.launchBlend(b.id,time), R=s.battleRadius??radius(sq.n);
+            const i=b.source==='special'?sq.sp.findIndex(m=>m.id===b.sourceOrder):-1;
+            const anchor=b.source==='hero'?{x:sq.x,z:heroZ(sq,R)}:i>=0?slotPos(sq,i,R,sq.x):null;
+            if(blend>0&&anchor&&project(view,anchor.x,0,anchor.z)){
+              hx=Math.round(hx+(P.x+3-hx)*blend);hy=Math.round(hy+(P.y-12-hy)*blend);
+            }
+          }
           const angle=Math.atan2(b.dx||0,Math.abs(b.dz||1));
           const scale=key==='pellet'?.20:key==='shell'?.30:.28;
           opt.bg3Vfx.draw(ctx,key,hx,hy,key==='pellet'?.23:(time*9+(b.id||0)*.13)%1,{scale,angle,seed:b.id||0});
@@ -5414,6 +5427,7 @@ export function createRenderer(cvs, opt = {}) {
     if (frozen && !dirty) return;
     dirty = false;
     const rdt = frozen ? 0 : Math.min(0.1, Math.max(0, dt));
+    bg3Muzzles=0;
     prevTime = time;
     time += rdt;
     f60 = (time * 60) | 0;      // 60Hz 시계(깜빡임·박자는 프레임 수가 아니라 이것으로, T8)
