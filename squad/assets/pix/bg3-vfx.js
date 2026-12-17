@@ -1,6 +1,6 @@
 /* BG3 common VFX visual-only primitives. Coordinates are logical pixels; p is normalized age.
  * Does not own simulation, damage, projectile movement, scheduling or RNG. */
-const C={ink:'#24221e',white:'#fff9d5',yellow:'#ffdc68',orange:'#f59a37',red:'#d34b29',rust:'#923c2a',smoke:'#77756a',dark:'#44463e',green:'#84e28d',cyan:'#9ce6f2'};
+const DEFAULT_COLORS={ink:'#24221e',white:'#fff9d5',yellow:'#ffdc68',orange:'#f59a37',red:'#d34b29',rust:'#923c2a',smoke:'#77756a',dark:'#44463e',green:'#84e28d',cyan:'#9ce6f2'};
 const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 const rand=n=>{const v=Math.sin(n*91.173+17.23)*43758.5453;return v-Math.floor(v)};
 const defs={
@@ -10,7 +10,29 @@ const defs={
  flame:['화염 분사','지속',.7],fireArea:['화염 지대','지속',1.5],poison:['독성 구름','지속',1.5],electric:['전격','지속',.28],frost:['냉기','지속',.55],
  heal:['회복','지원',.8],buff:['강화','지원',.7],shield:['보호막','지원',1],reinforce:['증원','지원',.65],execute:['처형 발동','지원',.35]
 };
-function draw(g,key,x,y,p=0,opt={}){if(!defs[key]||p<0||p>1)return;let k=opt.scale??1,seed=opt.seed??0;g.save();g.translate(Math.round(x),Math.round(y));g.rotate(opt.angle??0);g.scale(k,k);g.globalAlpha*=opt.alpha??1;
+// Semantic overrides, not a canvas tint. Smoke, casing, dust and metal keep their material palette.
+const hex=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)?c:null;
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+function colorOptions(opt){return {color:hex(opt.color),coreColor:hex(opt.coreColor),trailColor:hex(opt.trailColor)};}
+function semanticColors(opt){
+  const {color,coreColor,trailColor}=colorOptions(opt);
+  if(!color&&!coreColor&&!trailColor)return DEFAULT_COLORS;
+  const trail=trailColor??(color?mix(color,'#171717',.33):null);
+  return {...DEFAULT_COLORS,white:coreColor??DEFAULT_COLORS.white,yellow:color??DEFAULT_COLORS.yellow,
+    green:color??DEFAULT_COLORS.green,cyan:color??DEFAULT_COLORS.cyan,
+    orange:trail??DEFAULT_COLORS.orange,red:trail??DEFAULT_COLORS.red,
+    rust:trail?mix(trail,'#171717',.33):DEFAULT_COLORS.rust};
+}
+function tintRamp(base,opt){
+  const {color,coreColor,trailColor}=colorOptions(opt);
+  if(!color&&!coreColor&&!trailColor)return base;
+  const main=color??base[Math.round((base.length-1)*.60)];
+  const dark=trailColor??(color?mix(color,'#171717',.60):base[0]);
+  const core=coreColor??base.at(-1);
+  return base.map((c,i)=>{const t=i/(base.length-1);return t<=.6?mix(dark,main,t/.6):mix(main,core,(t-.6)/.4);});
+}
+function effectDuration(key,opt={}){return Number.isFinite(opt.duration)&&opt.duration>0?opt.duration:defs[key]?.[2]??0;}
+function draw(g,key,x,y,p=0,opt={}){if(!defs[key]||p<0||p>1)return;const C=semanticColors(opt);let k=opt.scale??1,seed=opt.seed??0;g.save();g.translate(Math.round(x+(opt.offsetX??0)),Math.round(y+(opt.offsetY??0)));g.rotate(opt.angle??0);g.scale(k,k);g.globalAlpha*=opt.alpha??1;
 const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))};
 const poly=(points,c)=>{g.fillStyle=c;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(Math.round(x),Math.round(y)):g.moveTo(Math.round(x),Math.round(y)));g.closePath();g.fill()};
 // scanline disks keep the stepped pixel silhouette at native resolution
@@ -24,11 +46,11 @@ const bullet=(w,l,body=C.yellow,tail=C.orange)=>{poly([[-w/2,-l/2+2],[0,-l/2-1],
 const fire=(x,y,r,age)=>{disk(x,y,r+1,age<.65?C.rust:C.dark,.8);disk(x,y,r,age<.4?C.red:age<.7?C.orange:C.smoke,.8);if(age<.75){disk(x-1,y-1,r*.75,age<.35?C.yellow:C.orange,.8);disk(x-1,y-2,r*.4,age<.4?C.white:C.yellow,.8)}};
 const puff=(x,y,r,age)=>{disk(x,y,r+1,C.dark,.75);disk(x,y,r,age<.45?'#9c9a87':C.smoke,.75);disk(x-1,y-2,r*.55,age<.45?'#c1bb9d':'#8e8b79',.7)};
 switch(key){
-case'pistol':rect(-1,-1,2,2,opt.color??C.yellow);rect(0,-1,1,1,C.white);break;
-case'rifle':rect(-1,-1,3,3,opt.color??C.yellow);rect(-1,-1,2,2,C.white);break;
+case'pistol':rect(-1,-1,2,2,C.yellow);rect(0,-1,1,1,C.white);break;
+case'rifle':rect(-1,-1,3,3,C.yellow);rect(-1,-1,2,2,C.white);break;
 case'heavy':{ // Arcade tracer: bright rounded head, perfectly straight tail.
   const L=opt.length??24, w=opt.width??5;
-  const palette=['#9c451f','#d06d2c','#f39d42','#ffd06c','#fff0b7','#fffce6'];
+  const palette=tintRamp(['#9c451f','#d06d2c','#f39d42','#ffd06c','#fff0b7','#fffce6'],opt);
   for(let yy=-3;yy<=L;yy++){
     let half=yy<0?Math.max(0,w/2-(Math.abs(yy)-1)*.65):yy<6?w/2:Math.max(.15,w/2*(1-(yy-6)/(L-5)));
     for(let xx=-Math.floor(half);xx<=Math.floor(half);xx++){
@@ -40,7 +62,7 @@ case'heavy':{ // Arcade tracer: bright rounded head, perfectly straight tail.
   break;
 }
 case'pellet':{ // Upward blast. Narrow root at (0,0), rounded broad leading cap toward -Y.
-  const a=clamp(p), hot=['#96341b','#ce551c','#f58c23','#ffc248','#ffe783','#fff4b9','#fffde9'];
+  const a=clamp(p), hot=tintRamp(['#96341b','#ce551c','#f58c23','#ffc248','#ffe783','#fff4b9','#fffde9'],opt);
   const ash=['#34342d','#4b493d','#646152','#817d69','#a19a81','#c2b89a'];
   const grow=Math.min(1,a/.19), fade=clamp((a-.35)/.31), L=(8+47*Math.sin(grow*Math.PI/2))*(1-.12*fade), W=(4+18*grow)*(1+.10*fade);
   // Dense turbulent smoke, left and right of the muzzle and behind the hot front.
@@ -67,13 +89,13 @@ case'pellet':{ // Upward blast. Narrow root at (0,0), rounded broad leading cap 
   }
   break;
 }
-case'sniper':{let l=opt.length??34;for(let i=l;i>=-3;i--){let w=i<3?3:i<l*.65?2:1;let xx=i>3?Math.sin(i*.14+p*7+seed)*Math.min(.9,i*.04):0;rect(xx-w/2,i,w,1,i<8?C.white:i<l*.55?(opt.color??C.yellow):i<l*.85?C.orange:C.rust);}rect(-1,-4,2,3,C.white);break}
+case'sniper':{let l=opt.length??34;for(let i=l;i>=-3;i--){let w=i<3?3:i<l*.65?2:1;let xx=i>3?Math.sin(i*.14+p*7+seed)*Math.min(.9,i*.04):0;rect(xx-w/2,i,w,1,i<8?C.white:i<l*.55?(C.yellow):i<l*.85?C.orange:C.rust);}rect(-1,-4,2,3,C.white);break}
 
 case'rocket':{ // Nose stays forward; visible fin and body highlights roll around the axis.
   const roll=p*6.283*2.2+seed*.7, fin=2+4*Math.abs(Math.cos(roll)), shine=Math.sin(roll)*1.8;
   if(opt.trail!==false)for(let i=5;i>0;i--)puff(Math.sin(i*1.9+seed+p*8)*i*.55,7+i*4,2+i*.65,i/6);
   poly([[0,-12],[4,-5],[4,6],[fin+2,10],[2,8],[-2,8],[-fin-2,10],[-4,6],[-4,-5]],C.ink);
-  rect(-3,-4,7,12,'#777e65');rect(shine-1,-6,2,12,'#c3c6a3');rect(-3,-4,7,3,C.red);
+  rect(-3,-4,7,12,'#777e65');rect(shine-1,-6,2,12,'#c3c6a3');rect(-3,-4,7,3,hex(opt.color)??C.red);
   rect(-fin,6,Math.max(1,fin-2),3,'#a6ab89');rect(3,6,Math.max(1,fin-2),3,'#6b745c');
   let l=8+Math.min(12,p*22)+rand(seed+Math.floor(p*31))*4;
   poly([[-3,8],[Math.sin(roll)*1.6,8+l],[3,8]],C.red);poly([[-2,8],[0,8+l*.8],[2,8]],C.orange);rect(-1,8,3,Math.max(3,l*.45),C.white);break;
@@ -104,12 +126,12 @@ case'shell':{ // Dynamic schlieren-inspired pressure field; forward is -Y.
   // Dense metal body, no rocket exhaust. A small optical highlight shifts, not the trajectory.
   poly([[0,-12],[4,-8],[5,3],[3,7],[-3,7],[-5,3],[-4,-8]],C.ink);
   poly([[0,-10],[3,-7],[3,4],[-3,4],[-3,-7]],'#baa673');
-  rect(-2+Math.sin(phase)*.6,-7,2,10,'#f6deb0');rect(-4,4,8,2,'#976539');rect(-2,5,4,1,'#d7b06a');
+  rect(-2+Math.sin(phase)*.6,-7,2,10,'#f6deb0');rect(-4,4,8,2,'#976539');rect(-2,5,4,1,hex(opt.color)??'#d7b06a');
   break;
 }
 case'muzzle':case'shotgunFlash':case'heavyFlash':{
   if(opt.tank){ // Evolving propellant gas: bright transverse sheet, forward jet, torn lobes, embers.
-    const a=clamp(p), hot=['#923b25','#d65a2c','#f78c38','#ffbd63','#ffe3a3','#fff6d7','#fffef2'];
+    const a=clamp(p), hot=tintRamp(['#923b25','#d65a2c','#f78c38','#ffbd63','#ffe3a3','#fff6d7','#fffef2'],opt);
     const expand=1-Math.exp(-a*13), burn=clamp((a-.30)/.52), width=3+30*expand, depth=3+13*expand, center=-2-19*a;
     // Continuous growth and breakup with persistent lobe identities, not independently randomized frames.
     if(a<.82){
@@ -139,7 +161,7 @@ case'muzzle':case'shotgunFlash':case'heavyFlash':{
   const wide=key==='shotgunFlash', heavy=key==='heavyFlash';
   const m=wide?1.55:heavy?1.45:1, spread=wide?1.38:heavy?.88:.72;
   const phase=Math.min(5,Math.floor(p*6)), R=(wide?17:heavy?22:15);
-  const pal=['#a53b20','#ed6724','#ffa234','#ffe05e','#fff3b0','#fffef1'];
+  const pal=tintRamp(['#a53b20','#ed6724','#ffa234','#ffe05e','#fff3b0','#fffef1'],opt);
   const paths=[];
   const count=wide?8:heavy?7:5;
   for(let i=0;i<count;i++){
@@ -196,19 +218,19 @@ case'casing':{ // Eject from receiver; tumble, bounce once, then lie on the grou
   else{rect(-2,-4,5,8,C.ink);rect(-1,-3,3,6,'#b88835');rect(-1,-3,1,5,'#ffe49a');rect(-2,2,5,1,'#e9b957');}break;}
 case'thrust':poly([[-3,0],[0,10+6*rand(seed+Math.floor(p*30))],[3,0]],C.red);poly([[-2,0],[0,10],[2,0]],C.yellow);rect(-1,0,2,5,C.white);break;
 case'smoke':for(let i=0;i<6;i++){let a=rand(seed+i)*6.28,r=2+p*(8+rand(i)*6);puff(Math.cos(a)*r*.8,Math.sin(a)*r*.5+p*8,3+p*4,p)}break;
-case'hit':case'armorHit':case'heavyHit':{let R=key==='hit'?8:key==='armorHit'?11:16;let cc=key==='armorHit'?'#f8eac5':C.yellow; if(p<.65){star(0,0,R*(.55+.45*Math.sin(p*Math.PI)),key==='armorHit'?C.orange:C.red,.18,6);star(0,0,R*.72,cc,.22,7);star(0,0,R*.35,C.white,.25,6)}sparks(key==='hit'?4:8,R*2,cc,key==='heavyHit'?2:1,3);break}
+case'hit':case'armorHit':case'heavyHit':{let R=key==='hit'?8:key==='armorHit'?11:16;let cc=hex(opt.color)??(key==='armorHit'?'#f8eac5':C.yellow); if(p<.65){star(0,0,R*(.55+.45*Math.sin(p*Math.PI)),key==='armorHit'?C.orange:C.red,.18,6);star(0,0,R*.72,cc,.22,7);star(0,0,R*.35,C.white,.25,6)}sparks(key==='hit'?4:8,R*2,cc,key==='heavyHit'?2:1,3);break}
 case'dustHit':case'death':{let R=key==='death'?19:13;for(let i=0;i<7;i++){let a=rand(i+seed)*6.28;let r=R*p*(.45+rand(i+1)*.55);disk(Math.cos(a)*r,Math.sin(a)*r*.55,2+p*3,'#6e6651',.7);disk(Math.cos(a)*r-1,Math.sin(a)*r*.55-1,2+p*2,'#b8a17b',.7)}sparks(7,R*1.5,'#c4ad86',2,10);break}
 case'explosion':{let R=5+25*Math.sin(Math.PI*Math.min(.96,p*.85+.12));if(p<.22){star(0,0,R*1.4,C.orange,.33,10);star(0,0,R,C.white,.45,9)}for(let i=0;i<11;i++){let a=i*2.39996+seed,rr=R*(.25+.48*rand(i+seed));let x=Math.cos(a)*rr,y=Math.sin(a)*rr*.7;let r=R*(.28+.16*rand(i+5));if(p<.62)fire(x,y,r,p);else puff(x,y+(p-.6)*4,r,p)}if(p<.3)disk(0,0,R*.4,C.white,.8);if(p<.65)sparks(10,R*1.6,C.yellow,2,8);break}
 case'shockwave':{let R=6+p*32;for(let i=0;i<40;i++){let a=-2.8+i*2.45/39;rect(Math.cos(a)*R,Math.sin(a)*R,2,2,p<.5?C.white:C.orange);if(p<.75)rect(Math.cos(a)*(R-4),Math.sin(a)*(R-4),1,2,C.yellow)}break}
 case'flame':for(let i=15;i>=0;i--){let u=(p*2+i/16)%1;let xx=Math.sin(i*4.31+seed)*(2+u*12),yy=-u*55;fire(xx,yy,2+u*6,u)}break;
 case'fireArea':for(let i=0;i<11;i++){let a=i*2.39996,rr=18*(.3+rand(i+seed)*.7),u=(p*3+i*.17)%1;fire(Math.cos(a)*rr,Math.sin(a)*rr*.52-u*9,3+u*4,u)}break;
-case'poison':for(let i=0;i<10;i++){let a=i*2.4+seed,rr=(8+p*15)*(.3+rand(i)*.7);disk(Math.cos(a)*rr,Math.sin(a)*rr*.6,4+p*3,'#414d2c',.8);disk(Math.cos(a)*rr-1,Math.sin(a)*rr*.6-1,3+p*2,'#78964a',.7);rect(Math.cos(a)*rr,Math.sin(a)*rr*.6-p*8,2,2,'#c1e579')}break;
-case'electric':{let xx=0,yy=0;for(let i=1;i<=6;i++){let x=(rand(i+seed+Math.floor(p*8))- .5)*25,y=-i*6;line(xx,yy,x,y,'#438dbb',3);line(xx,yy,x,y,C.white,1);xx=x;yy=y}sparks(6,19,C.cyan);break}
-case'frost':{for(let i=0;i<8;i++){let a=i*.785,rr=4+p*19;let x=Math.cos(a)*rr,y=Math.sin(a)*rr;line(x,y,x+Math.cos(a)*5,y+Math.sin(a)*5,'#8dc7df',2);line(x,y,x+Math.cos(a)*3,y+Math.sin(a)*3,'#e6fbff',1)}break}
+case'poison':for(let i=0;i<10;i++){let a=i*2.4+seed,rr=(8+p*15)*(.3+rand(i)*.7);disk(Math.cos(a)*rr,Math.sin(a)*rr*.6,4+p*3,hex(opt.trailColor)??(hex(opt.color)?mix(opt.color,'#171717',.55):'#414d2c'),.8);disk(Math.cos(a)*rr-1,Math.sin(a)*rr*.6-1,3+p*2,hex(opt.color)??'#78964a',.7);rect(Math.cos(a)*rr,Math.sin(a)*rr*.6-p*8,2,2,hex(opt.coreColor)??'#c1e579')}break;
+case'electric':{let xx=0,yy=0;for(let i=1;i<=6;i++){let x=(rand(i+seed+Math.floor(p*8))- .5)*25,y=-i*6;line(xx,yy,x,y,hex(opt.trailColor)??hex(opt.color)??'#438dbb',3);line(xx,yy,x,y,C.white,1);xx=x;yy=y}sparks(6,19,C.cyan);break}
+case'frost':{for(let i=0;i<8;i++){let a=i*.785,rr=4+p*19;let x=Math.cos(a)*rr,y=Math.sin(a)*rr;line(x,y,x+Math.cos(a)*5,y+Math.sin(a)*5,hex(opt.trailColor)??hex(opt.color)??'#8dc7df',2);line(x,y,x+Math.cos(a)*3,y+Math.sin(a)*3,hex(opt.coreColor)??'#e6fbff',1)}break}
 case'heal':case'buff':{let c=key==='heal'?C.green:C.yellow;ring(8+p*22,c,.5,1);for(let i=0;i<5;i++){let a=i*2.4+seed,xx=Math.cos(a)*16,yy=Math.sin(a)*8-p*20;if(key==='heal')plus(xx,yy,c);else{line(xx-3,yy+2,xx,yy-2,c,2);line(xx,yy-2,xx+3,yy+2,c,2)}}break}
-case'shield':ring(23,'#6fbcb5',.72,2);ring(21,'#b7ede3',.72,1);for(let i=0;i<4;i++){let a=p*6.28+i*1.57;plus(Math.cos(a)*23,Math.sin(a)*16,'#d9fff0',.5)}break;
+case'shield':ring(23,hex(opt.trailColor)??hex(opt.color)??'#6fbcb5',.72,2);ring(21,hex(opt.color)??'#b7ede3',.72,1);for(let i=0;i<4;i++){let a=p*6.28+i*1.57;plus(Math.cos(a)*23,Math.sin(a)*16,hex(opt.coreColor)??'#d9fff0',.5)}break;
 case'reinforce':ring(5+p*25,C.yellow,.5,1);for(let i=0;i<5;i++)puff((i-2)*7,5,2+p*3,p);if(p<.5)star(0,-5,10*(1-p),C.white,.3,6);break;
-case'execute':star(0,0,18*(1-p*.5),C.red,.23,7);star(0,0,10*(1-p*.5),C.white,.2,6);sparks(7,28,C.red,2);break;
+case'execute':star(0,0,18*(1-p*.5),hex(opt.color)??C.red,.23,7);star(0,0,10*(1-p*.5),C.white,.2,6);sparks(7,28,hex(opt.color)??C.red,2);break;
 }g.restore();}
 // Presentation-only shot cycle: muzzle flash, recoil offset, drifting residual smoke, optional casing.
 const gunProfiles={pistol:[.090,.30,.74,.9],rifle:[.083,.25,.68,.8],heavy:[.105,.39,1.05,1.35],pellet:[.12,.48,1.3,1.5],sniper:[.10,.42,.98,1.3],rocket:[.12,.55,1.2,1.6],grenade:[.10,.34,.9,1.1],shell:[.23,1.25,1.45,1.8]};
@@ -239,15 +261,18 @@ function tankMuzzle(g,x,y,age,opt={}){
   }
   // Brief blast front runs away from the muzzle. Not attached to the projectile.
   if(age<.32){let u=age/.32,r=5+43*(1-Math.exp(-u*4));g.save();g.globalAlpha*=.56*(1-u);for(let i=0;i<54;i++){let theta=i*6.283/54;if(rand(i*11+seed)<u*.65)continue;let x1=Math.cos(theta)*r,y1=Math.sin(theta)*r*.48-5;g.fillStyle='#e3d6b5';g.fillRect(Math.round(x1),Math.round(y1),1,1);}g.restore();}
-  if(age<.23)draw(g,'heavyFlash',0,0,age/.23,{tank:true,seed,scale:1});
+  if(age<.23)draw(g,'heavyFlash',0,0,age/.23,{...colorOptions(opt),tank:true,seed,scale:1});
   g.restore();
   function puffDust(x,y,r,s){draw(g,'smoke',x,y,.25,{scale:r/10,seed:s});}
 }
 function gunMuzzle(g,key,x,y,age,opt={}){let [flash,smoke,size]=gunProfiles[key]??gunProfiles.rifle;let seed=opt.seed??0,k=opt.scale??1,rot=opt.angle??0;
-  if(key==='shell'){tankMuzzle(g,x,y,age,opt);return;}
+  x+=opt.offsetX??0;y+=opt.offsetY??0;
+  if(Number.isFinite(opt.duration)&&opt.duration>0)age*=((key==='shell'?1.25:Math.max(smoke,.88+(key==='sniper'?.16:.045))))/opt.duration;
+  g.save();g.globalAlpha*=opt.alpha??1;
+  if(key==='shell'){tankMuzzle(g,x,y,age,opt);g.restore();return;}
   g.save();g.translate(x,y);g.rotate(rot);g.scale(k,k);
   if(age>=.035&&age<smoke){let a=(age-.035)/(smoke-.035);for(let j=0;j<3;j++){let u=clamp(a-j*.085);if(a<j*.085)continue;let sway=(rand(seed*9+j*17)-.5)*10*u+Math.sin(seed*2+u*7+j)*u*2;draw(g,'smoke',sway,-3-u*(9+j*3),u,{scale:size*(.17+j*.06),alpha:(1-u)*(1-u)*.60,seed:seed*7+j});}}
-  if(age>=0&&age<flash)draw(g,key==='pellet'?'shotgunFlash':key==='heavy'||key==='shell'||key==='rocket'?'heavyFlash':'muzzle',0,0,age/flash,{scale:size*(key==='pellet'?.42:.74),seed,angle:Math.sin(seed+age*22)*.08});
+  if(age>=0&&age<flash)draw(g,key==='pellet'?'shotgunFlash':key==='heavy'||key==='shell'||key==='rocket'?'heavyFlash':'muzzle',0,0,age/flash,{...colorOptions(opt),scale:size*(key==='pellet'?.42:.74),seed,angle:Math.sin(seed+age*22)*.08});
   g.restore();
-  if(opt.casing!==false)gunCasing(g,key,opt.receiverX??x,opt.receiverY??(y+9*k),age,opt);}
-export {defs,draw,gunMuzzle,gunCasing,tankMuzzle,recoil};
+  if(opt.casing!==false)gunCasing(g,key,opt.receiverX??x,opt.receiverY??(y+9*k),age,opt);g.restore();}
+export {defs,draw,gunMuzzle,gunCasing,tankMuzzle,recoil,effectDuration};
