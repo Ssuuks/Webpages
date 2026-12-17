@@ -29,7 +29,7 @@ function showError(e){$('status').textContent='전투 오류: '+(e?.message||Str
 let content,renderer,run=null,paused=true,acc=0,last=0,prevZ=0,skill=false,target=0,drag=null,keys=new Set(),hud=null;
 function resize(){if(!renderer)return;const r=$('frame').getBoundingClientRect();if(r.width&&r.height)renderer.resize(r.width,r.height,devicePixelRatio||1);}
 function setPause(v){paused=v;acc=0;renderer?.setFrozen(v);$('pause').textContent=v?'계속':'일시정지';hud?.update(run?.screen,paused,hudLoadout());}
-function hudLoadout(){const c=run?.config;return {weapon:WEAPONS.find(x=>x.id===c?.weapon)?.label,ammo:AMMO_LIST.find(x=>x.id===c?.ammo)?.label};}
+function hudLoadout(){const c=run?.config;return {weapon:WEAPONS.find(x=>x.id===c?.weapon)?.label,ammo:AMMO_LIST.find(x=>x.id===c?.ammo)?.label,ammoId:c?.ammo};}
 function metrics(){if(!run)return;const s=run.screen;hud?.update(s,paused,hudLoadout());$('meter').textContent='병력 '+s.squad.n+' · '+s.phase+' · '+s.t.toFixed(1)+'초 · 적 '+s.foes.length+(s.boss?' · 보스 HP '+Math.ceil(s.boss.hp):'')+(s.hero?' · 스킬 '+Math.round(s.hero.charge*100)+'%':'');}
 function start(){try{
   if(!content)return;
@@ -114,6 +114,7 @@ try{
       onSkill:()=>{if(!paused)skill=true;},
       onExit:()=>{setPause(true);hud.hide();resize();},
       portrait:id=>renderer.portrait?.(id,3),
+      icon:(id,scale)=>renderer.icon?.(id,scale),
       bossPatterns:def=>{try{return content.battle.require('bboss',def).data.patterns;}catch{return [];}}
     });
     const open=()=>{if(!run)return;hud.show();resize();hud.update(run.screen,paused,hudLoadout());};
