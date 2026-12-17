@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {appCatalog} from '../../assets/app/catalog.js';
 import {C1_LEVELS,RAID_AT,worldOf} from '../../assets/c1.js';
-import {timeline,newEntry,changed,status,preview,emptyDraft,mergeDraft,validateDraft,clone} from '../../testlab/vn-editor-model.js';
+import {timeline,newEntry,changed,status,preview,emptyDraft,mergeDraft,validateDraft,clone,placementOf,proposedDefinition} from '../../testlab/vn-editor-model.js';
 const defs=appCatalog.list('narrative-scene');
 const rows=timeline(defs,appCatalog.list('mate'),{lastLevel:C1_LEVELS,raidAt:RAID_AT,worldOf});
 test('discover every product scene once, fixed progression and current roster anchors',()=>{
@@ -26,9 +26,16 @@ test('draft never changes frozen catalog; conflict detected and preview isolated
 test('frame identities survive reorder and deletion, import merge rejects conflicting entries',()=>{
   const def=defs.find(d=>d.data.frames.length>=2),e=newEntry(def,{product:'test',catalogHash:'abc'});
   const key=e.frames[0].key;e.frames.reverse();assert.equal(e.frames.at(-1).key,key);
-  e.frames.push({key:'new',frame:clone(e.frames[0].frame)});
+  e.frames.push({key:'nnew',frame:clone(e.frames[0].frame)});
   const a=emptyDraft();a.entries.push(e);
   const b=validateDraft(JSON.parse(JSON.stringify(a)));assert.deepEqual(mergeDraft(a,b),a);
   b.entries[0].frames[0].frame.text='conflicting';assert.throws(()=>mergeDraft(a,b),/충돌/);
   assert.throws(()=>validateDraft({...a,entries:[{...e,frames:[]}]}));
+});
+
+test('placement edit is a proposal only; invalid imported frame key is rejected',()=>{
+  const def=defs[0],e=newEntry(def,{product:'test',catalogHash:'abc'}),draft=emptyDraft();draft.entries.push(e);
+  e.placement={...placementOf(def.data),priority:def.data.priority+1};assert.equal(changed(e),true);assert.equal(proposedDefinition(e).priority,def.data.priority+1);assert.equal(status(e,def),'pending');
+  const invalid=clone(draft);invalid.entries[0].frames[0].key='b999999';assert.throws(()=>validateDraft(invalid));
+  assert.deepEqual(validateDraft(draft),draft);
 });

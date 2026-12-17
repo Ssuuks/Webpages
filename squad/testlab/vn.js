@@ -8,7 +8,11 @@ import {paintedPortrait} from '../assets/settlementart.js';
 import {createRenderer} from '../assets/render.js';
 import {C1_LEVELS,RAID_AT,worldOf} from '../assets/c1.js';
 import {PATCH} from '../assets/patch.js';
-import {DRAFT_KEY,clone,equal,timeline,emptyDraft,newEntry,changed,status,preview,mergeDraft,validateDraft,baseFrames} from './vn-editor-model.js';
+import {compileCatalog} from '../assets/catalog/compile.js';
+import {walletSchemas} from '../assets/catalog/wallet-data.js';
+import {rosterSchemas} from '../assets/catalog/roster-data.js';
+import {narrativeContracts} from '../assets/catalog/narrative-data.js';
+import {DRAFT_KEY,clone,equal,timeline,emptyDraft,newEntry,changed,status,preview,mergeDraft,validateDraft,baseFrames,placementOf,proposedDefinition} from './vn-editor-model.js';
 const $=id=>document.getElementById(id);
 const defs=appCatalog.list('narrative-scene');
 const rows=timeline(defs,appCatalog.list('mate'),{lastLevel:C1_LEVELS,raidAt:RAID_AT,worldOf});
@@ -19,10 +23,11 @@ const version={product:PATCH.ver,catalogHash:appCatalog.contentHash};
 const worlds=['모래 고개','눈보라 기지','무너진 도시','버섯 숲','용암 협곡','한밤 놀이공원'];
 const name=id=>WHO[id]?.name||appCatalog.get('mate','mate:'+id)?.data?.name||id;
 const speakers=new Set(Object.keys(WHO));
-const backgrounds=new Set(),art=new Map(),actorIdentities=new Set();
+const backgrounds=new Set(),cgs=new Set(),art=new Map(),actorIdentities=new Set();
 for(const d of defs)for(const f of [...d.data.frames,...(d.data.recallFrames||[])]){
   speakers.add(f.who);
   if(f.visual?.background)backgrounds.add(f.visual.background);
+  if(f.visual?.cg)cgs.add(f.visual.cg);
   for(const a of f.visual?.actors||[]){
     actorIdentities.add(a.who);speakers.add(a.who);
     const k=JSON.stringify([a.who,a.expression||'normal',a.art,a.motion||'',a.fallbackArt||'']);
@@ -33,9 +38,18 @@ const opt=(label,value)=>new Option(label,value);
 const setOptions=(el,options,value)=>{el.replaceChildren(...options.map(([v,t])=>opt(t,v)));if(options.some(([v])=>v===value))el.value=value;};
 setOptions($('speaker'),[...speakers].map(x=>[x,name(x)]));
 setOptions($('background'),[['','기본 배경'],...[...backgrounds].sort().map(x=>[x,x])]);
+function validateAgainstCatalog(d){
+  const entries=new Map(d.entries.filter(e=>status(e,byId.get(e.id)?.def)==='pending'&&changed(e)).map(e=>[e.id,e]));
+  if(!entries.size)return;
+  for(const e of entries.values())for(const {frame:f} of e.frames){
+    if(!speakers.has(f.who)||f.options||f.visual?.background&&!backgrounds.has(f.visual.background)||f.visual?.cg&&!cgs.has(f.visual.cg)||f.visual?.actors?.some(a=>!art.has(actorKey(a))))throw Error('미등록 화자/연출: '+e.id);
+  }
+  compileCatalog({schemaVersion:appCatalog.schemaVersion,rulesVersion:appCatalog.rulesVersion,profile:appCatalog.profile,definitions:appCatalog.definitions.map(d=>entries.has(d.id)?{...d,data:proposedDefinition(entries.get(d.id))}:d)},
+    {schemas:{...walletSchemas,...rosterSchemas,...narrativeContracts.schemas},variables:narrativeContracts.variables});
+}
 let draft=emptyDraft(),lastSaved=null,storageOK=true;
 const warn=msg=>{$('storageStatus').textContent=msg;$('storageStatus').classList.toggle('error',!!msg);};
-try{lastSaved=localStorage.getItem(DRAFT_KEY);if(lastSaved)draft=validateDraft(JSON.parse(lastSaved));}
+try{lastSaved=localStorage.getItem(DRAFT_KEY);if(lastSaved){const loaded=validateDraft(JSON.parse(lastSaved));validateAgainstCatalog(loaded);draft=loaded;}}
 catch(e){storageOK=false;warn('자동 저장 읽기 실패 · 기존 데이터 덮어쓰기 금지. 현재 작업은 JSON으로 내보내세요. '+e.message);}
 function save(){
   try{
@@ -69,7 +83,7 @@ function refreshList(prefer=activeRow?.id){
 }
 function showScene(id,beat){
   const r=byId.get(id);if(!r)return;
-  $('group').value=r.group;setFilter();$('filter').value='';refreshList(id);
+  if(visible.some(x=>x.id===id)){$('scene').value=id;selectScene(id);}else{$('group').value=r.group;setFilter();$('filter').value='';refreshList(id);}
   if(beat&&activeFrames().some(f=>f.key===beat)){activeBeat=beat;drawBeat();}
 }
 function selectScene(id){
@@ -78,7 +92,7 @@ function selectScene(id){
   $('condition').textContent=activeRow?JSON.stringify({trigger:activeRow.def.data.trigger,priority:activeRow.def.data.priority,condition:activeRow.def.data.condition,stale:activeRow.def.data.stale,late:activeRow.def.data.late},null,2):'';
   const i=visible.findIndex(r=>r.id===id);$('previous').disabled=i<=0;$('next').disabled=i<0||i>=visible.length-1;
   $('play').disabled=$('sequence').disabled=!view||!activeRow;
-  drawBeat();drawTarget();
+  drawBeat();drawTarget();drawPlacement();
 }
 function step(delta){const i=visible.findIndex(r=>r.id===activeRow?.id);if(visible[i+delta]){$('scene').value=visible[i+delta].id;selectScene(visible[i+delta].id);}}
 $('group').onchange=()=>{setFilter();refreshList();};$('filter').onchange=()=>refreshList();$('scene').onchange=()=>selectScene($('scene').value);
@@ -138,6 +152,14 @@ function drawCamp(){
     }
   });
 }
+function drawPlacement(){
+  const d=current(),e=d&&entryFor(d.id),p=d?(e&&status(e,d)==='pending'?e.placement??placementOf(d.data):placementOf(d.data)):null;
+  $('trigger').value=p?.trigger??'';$('priority').value=p?.priority??'';$('conditionEdit').value=p?JSON.stringify(p.condition,null,2):'';
+  for(const k of ['trigger','priority','conditionEdit','savePlacement','restorePlacement'])$(k).disabled=!editable();
+}
+$('savePlacement').onclick=()=>{try{if(!editable())return;const placement={trigger:$('trigger').value,priority:Number($('priority').value),condition:JSON.parse($('conditionEdit').value)};const d=current(),candidate=clone(draft),old=candidate.entries.find(x=>x.id===d.id);const e=old??newEntry(d,version);e.placement=placement;if(!old)candidate.entries.push(e);const valid=validateDraft(candidate);validateAgainstCatalog(valid);draft=valid;save();drawPlacement();$('status').textContent='발생 조건 변경안 저장 · 제품 실행 미변경';}catch(e){$('status').textContent='조건 저장 실패 · '+e.message;}};
+$('restorePlacement').onclick=()=>{if(!editable())return;currentEntry().placement=placementOf(current().data);save();drawPlacement();};
+function drawDeleted(){const root=$('deletedBeats');root.replaceChildren();const d=current(),e=d&&entryFor(d.id);if(!e||!editable())return;for(let i=0;i<e.original.frames.length;i++)if(!e.frames.some(x=>x.key==='b'+i)){const b=button((i+1)+'번 삭제 대사 복원',()=>{e.frames.splice(Math.min(i,e.frames.length),0,{key:'b'+i,frame:clone(e.original.frames[i])});activeBeat='b'+i;save();drawBeat();});root.append(b);}}
 function drawBeat(){
   const frames=activeFrames(),d=current();if(!frames.some(f=>f.key===activeBeat))activeBeat=frames[0]?.key??null;
   setOptions($('beat'),frames.map((x,i)=>[x.key,(i+1)+' · '+name(x.frame.who)+' · '+x.frame.text.slice(0,35)]),activeBeat);
@@ -151,7 +173,7 @@ function drawBeat(){
   $('upBeat').disabled=!edit||camp||i<=0;$('downBeat').disabled=!edit||camp||i>=frames.length-1;
   $('restoreBeat').disabled=!edit||!activeBeat?.startsWith('b');
   $('previewBeat').disabled=!view||!frame;
-  drawOriginal();drawActors(frame);drawCamp();
+  drawOriginal();drawActors(frame);drawCamp();drawDeleted();
 }
 $('beat').onchange=()=>{activeBeat=$('beat').value;drawBeat();};
 $('speaker').onchange=()=>updateFrame(f=>{f.who=$('speaker').value;});
@@ -191,8 +213,9 @@ function drawChanges(){
     for(let i=0;i<before.length;i++)if(!after.some(x=>x.key==='b'+i))diff.push('삭제: '+before[i].text);
     if(!equal(after.filter(x=>x.key.startsWith('b')).map(x=>x.key),before.map((_,i)=>'b'+i).filter(k=>after.some(x=>x.key===k))))diff.push('대사 순서 변경');
     if(!equal(e.original.camp??null,e.camp))diff.push('모닥불 선택지 / 응답 변경');
+    if(!equal(placementOf(e.original),e.placement??placementOf(e.original)))diff.push('발생 조건 / 우선순위 변경: '+JSON.stringify(e.placement));
     row((r?rowLabel(r):e.id)+' · '+({pending:'미반영',conflict:'원본 충돌',reflected:'반영 후보',missing:'제품 장면 없음'}[s]),diff.join('\n'),
-      [button('열기',()=>showScene(e.id)),button(s==='reflected'?'반영 확인 후 제거':'이 장면 수정 취소',()=>{if(confirm(s==='reflected'?'PR 반영을 확인했습니까?':'이 장면의 직접 수정 전체를 취소합니까?')){draft.entries=draft.entries.filter(x=>x.id!==e.id);save();drawBeat();}})]);
+      [button('열기',()=>showScene(e.id)),button(s==='reflected'?'반영 확인 후 제거':'이 장면 수정 취소',()=>{if(confirm(s==='reflected'?'PR 반영을 확인했습니까?':'이 장면의 직접 수정 전체를 취소합니까?')){draft.entries=draft.entries.filter(x=>x.id!==e.id);save();drawBeat();drawPlacement();}})]);
   }
   for(const n of draft.notes){
     row('수정 지시 · '+n.scope+' · '+(n.target.sceneId||n.target.character||n.target.world||'전체'),n.text,[button('수정',()=>{const t=prompt('수정 지시',n.text);if(t?.trim()){n.text=t.trim();save();}}),button('삭제 / 반영 확인',()=>{if(confirm('지시를 목록에서 제거합니까?')){draft.notes=draft.notes.filter(x=>x.id!==n.id);save();}}),...(n.target.sceneId?[button('대상 열기',()=>showScene(n.target.sceneId,n.target.frameKey))]:[])]);
@@ -203,7 +226,7 @@ function payload(){return JSON.stringify({...draft,entries:draft.entries.filter(
 $('download').onclick=()=>{const url=URL.createObjectURL(new Blob([payload()],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='squad-vn-review-'+version.product+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(payload());$('status').textContent='변경사항 JSON 복사 완료';}catch{$('status').textContent='복사 실패 · JSON 내보내기를 사용하세요.';}};
 $('import').onclick=()=>$('importFile').click();
-$('importFile').onchange=async()=>{const file=$('importFile').files[0];$('importFile').value='';if(!file)return;try{if(file.size>5*1024*1024)throw Error('5MB 초과');const incoming=validateDraft(JSON.parse(await file.text()));draft=mergeDraft(draft,incoming);save();drawBeat();$('status').textContent='변경사항 병합 완료 · 충돌 장면은 편집 잠금';}catch(e){$('status').textContent='불러오기 실패 · 기존 데이터 유지: '+e.message;}};
+$('importFile').onchange=async()=>{const file=$('importFile').files[0];$('importFile').value='';if(!file)return;try{if(file.size>5*1024*1024)throw Error('5MB 초과');const incoming=validateDraft(JSON.parse(await file.text()));const candidate=mergeDraft({...draft,entries:draft.entries.filter(changed)},incoming);validateAgainstCatalog(candidate);draft=candidate;save();drawBeat();drawPlacement();$('status').textContent='변경사항 병합 완료 · 충돌 장면은 편집 잠금';}catch(e){$('status').textContent='불러오기 실패 · 기존 데이터 유지: '+e.message;}};
 const query=new URLSearchParams(location.search);
 const share=()=>{const u=new URL(location.href);if(activeRow)u.searchParams.set('scene',narrativeSceneId(activeRow.def));history.replaceState(null,'',u);return u.href;};
 $('share').onclick=async()=>{const u=share();try{await navigator.clipboard.writeText(u);$('status').textContent='조건 URL 복사 완료 (수정안 미포함)';}catch{$('status').textContent='주소창에 조건을 기록했습니다.';}};
