@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {shotgunInfantrySource,infantrySource} from '../../testlab/bg3-infantry.js';
 import {draw,gunMuzzle,effectDuration} from '../../assets/pix/bg3-vfx.js';
-import {projectileLook,createVfxBinding,ownerVfxOptions} from '../../assets/pix/bg3-vfx-binding.js';
+import {projectileLook,createVfxBinding,ownerVfxOptions,spriteMuzzleOffset} from '../../assets/pix/bg3-vfx-binding.js';
 test('R11 provisional looks use projected owner and weapon',()=>{
   assert.equal(projectileLook({source:'hero',sourceDef:'bhero:mungchi'}),'pistol');
   assert.equal(projectileLook({source:'hero',sourceDef:'bhero:fox'}),null);
@@ -54,4 +55,41 @@ test('per-owner and per-effect overrides inherit defaults and multiply display s
     {scale:.6,angle:.2,offsetX:5,color:'#123456',alpha:.5,coreColor:'#ffffff',offsetY:0});
   assert.equal(ownerVfxOptions({source:'special',sourceDef:'bspecial:rocket'},'rocket',{}).color,undefined);
   assert.equal(ownerVfxOptions(src,'pistol',{}).color,'#8fceff');
+});
+
+test('frame-local anchors have no fabricated upper-body fallback',()=>{
+  const record={ax:7,ay:13};
+  const source={s:3,aimMuzzles:[[17,-48],null]};
+  assert.deepEqual(spriteMuzzleOffset('hero_bori',0,record,source,null),{x:17/3,y:-16});
+  assert.equal(spriteMuzzleOffset('hero_bori',1,record,source,null),null);
+  assert.equal(spriteMuzzleOffset('hero_mungchi',0,record,null,{frames:[['...']]}),null);
+  const sniper={frames:[['............','...........G','...........g']]};
+  assert.deepEqual(spriteMuzzleOffset('sniper',0,record,null,sniper),{x:5,y:-12});
+});
+test('shotgun derivative retains eight frames, gait pixels, and an original clean barrel',()=>{
+  const normal=infantrySource(), shotgun=shotgunInfantrySource();
+  assert.deepEqual(shotgun.frames,normal.frames);
+  assert.deepEqual(shotgun.animation,normal.animation);
+  assert.equal(shotgun.aimMuzzles.length,8);
+  assert.equal(shotgun.px.w,normal.px.w);assert.equal(shotgun.px.h,normal.px.h);
+  for(const [x0,y0,w,h] of normal.frames){
+    for(let y=33;y<h;y++)for(let x=0;x<w;x++){
+      const j=((y0+y)*normal.px.w+x0+x)*4;
+      assert.deepEqual(shotgun.px.data.slice(j,j+4),normal.px.data.slice(j,j+4));
+    }
+  }
+  assert.notDeepEqual(shotgun.px.data,normal.px.data);
+  // Default clean frame is byte-identical; firing frame has a separate muzzle anchor.
+  const [x0,y0,w,h]=normal.frames[0];
+  for(let y=0;y<h;y++){
+    const j=((y0+y)*normal.px.w+x0)*4;
+    assert.deepEqual(shotgun.px.data.slice(j,j+w*4),normal.px.data.slice(j,j+w*4));
+  }
+});
+test('body shotgun flash uses observed volley age and does not become a rifle',()=>{
+  const binding=createVfxBinding();
+  binding.consume({tick:1,bullets:[{id:12,source:'body',sourceId:3,sourceDef:'bweapon:shotgun'}],squad:{x:0,z:0}},[],2);
+  assert.equal(binding.bodyLook(0),'pellet');assert.equal(binding.bodyLook(3),'pellet');
+  assert.ok(Math.abs(binding.bodyShotAge(2.05)-.05)<1e-8);
+  binding.reset();assert.equal(binding.bodyShotAge(2),Infinity);
 });
