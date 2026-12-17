@@ -1,6 +1,7 @@
 // CD-E06-C production enemy definitions. Numbers are provisional until CD-BAL.
 // Legacy IDs are bindings, not runtime branches. No asset or encounter activation here.
 import { drumExplosion, drumContact } from './battle-field.js';
+import { FOE_BASE, FOE2 } from './combat-tuning.js';
 const source = 'catalog/battle-foes.js';
 const d = (namespace, key, data, origin = key) => ({ namespace, id: namespace + ':' + key, source: source + '#' + origin, data });
 const S = value => ({ value, unit: 'Sec' }), M = value => ({ value, unit: 'M' });
@@ -85,15 +86,17 @@ const boss = (key, classification, label, hp, attack, roles, extra = {}) => {
     patterns: roles.map(role => pattern[role]), ...extra });
 };
 const policy = (key, lossUnit, threat, cause) => d('bpolicy', 'c-' + key, { ability: A(key), lossUnit, threat, cause });
+// BT-AI P0: reuse the original pursuit tuning rather than a parallel balance table.
+const steer = (speed, distance) => ({ speed, distance });
 export const battle = [
-  foe('grunt', { tier: 1, targetPriority: 10, tags: ['melee'] }),
-  foe('runner', { tier: 2, targetPriority: 34, tags: ['melee', 'fast'], hp: 22, speed: 6.2, r: 0.36, attack: 3 }),
-  foe('brute', { tier: 3, targetPriority: 76, tags: ['melee', 'tank'], defense: 'large', hp: 90, speed: 1.6, r: 0.95, attack: 8 }),
+  foe('grunt', { tier: 1, targetPriority: 10, tags: ['melee'], steer: steer(FOE_BASE.grunt.home, FOE_BASE.grunt.homeDist) }),
+  foe('runner', { tier: 2, targetPriority: 34, tags: ['melee', 'fast'], hp: 22, speed: 6.2, r: 0.36, attack: 3, steer: steer(FOE_BASE.runner.home, FOE_BASE.runner.homeDist) }),
+  foe('brute', { tier: 3, targetPriority: 76, tags: ['melee', 'tank'], defense: 'large', hp: 90, speed: 1.6, r: 0.95, attack: 8, steer: steer(FOE_BASE.brute.home, FOE_BASE.brute.homeDist) }),
   foe('spit', { tier: 2, targetPriority: 60, tags: ['ranged', 'area'], speed: 0, r: 0.5, hp: 24, attack: 4, abilities: [A('spit')] }),
   foe('toxic', { tier: 2, targetPriority: 37, tags: ['melee', 'area'], hp: 35, death: [deathEvent('toxic-pool', 4)] }),
   foe('split', { tier: 2, targetPriority: 42, tags: ['melee', 'summon'], hp: 45, death: [{ kind: 'spawn', foe: F('runner'), count: 2, spread: 1 }] }),
   foe('shield', { tier: 3, targetPriority: 66, tags: ['melee', 'tank'], defense: 'shield', hp: 55, speed: 2.4 }),
-  foe('bomb', { tier: 2, targetPriority: 83, tags: ['fast', 'explosive'], hp: 36, speed: 4.4, r: 0.55, contact: contact('bite', blast('bomb')), death: bombDeath }),
+  foe('bomb', { tier: 2, targetPriority: 83, tags: ['fast', 'explosive'], hp: 36, speed: 4.4, r: 0.55, steer: steer(FOE2.bomb.home, FOE_BASE.runner.homeDist), contact: contact('bite', blast('bomb')), death: bombDeath }),
   foe('cart', { tier: 2, targetPriority: 81, tags: ['melee', 'explosive'], hp: 48, speed: 2.8, r: 0.55, attack: 4, contact: drumContact, death: drumDeaths }),
   foe('leap', { tier: 2, targetPriority: 71, tags: ['fast', 'area'], hp: 45, attack: 5, move: { kind: 'leap', trigger: 8, warn: 1.1, ability: A('leap') } }),
   foe('healer', { tier: 3, targetPriority: 89, tags: ['support'], hp: 42, speed: 2, attack: 4, abilities: [A('heal')] }),
