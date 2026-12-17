@@ -1,7 +1,8 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.112.12';
+const VERSION = 'squad-v2.112.13';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
+  './assets/battle/hud-status.js', './assets/battle/hud-status.css',
   // BT-S06-A: #436 serious expressions; only the skill UI consumes these sources.
   './art-concepts/br-character/bori/bori-vn-serious-v01.webp',
   './art-concepts/br-character/cat/cat-vn-serious-v01.webp',
