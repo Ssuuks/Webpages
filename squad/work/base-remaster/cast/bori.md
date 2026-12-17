@@ -1604,3 +1604,7 @@ originalLine: "밤. 진짜 불꽃놀이. 보리가 명부를 덮고 지휘관 �
 ## BG3 도트 제작용 장비 외형 참조
 
 [보리 장비 SD 원화](../../../art-concepts/bg3-sd-roster-v2/weapons/02-bori.png) · [공통 장비 참조표](../../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 산호색과 상아색 몸체, 앞쪽 아래 사각 탄창이 보이는 v2. 서사 원문·기존 공개 조건·[CD-HR2](../../combat-design/CD-HR2-HERO-REWORK.md) 전투 규칙을 변경하지 않는다.
+
+## BG3 도트 제작용 캐릭터 SD 원화
+
+[보리 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#bori) · [그룹 1의 보리(흰 간호모·붉은 하트 가방)](../../../art-concepts/bg3-sd-roster-v2/revision-v5/hero-front-1-v5.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.
