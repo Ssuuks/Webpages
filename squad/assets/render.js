@@ -762,6 +762,22 @@ export function bg3LooseTarget(p,g,id,out={}) {
   const left=-Math.max(0,g.R-TIER[p.t].halfL/pr),right=Math.max(0,g.R-TIER[p.t].halfR/pr);
   out.x=clamp(p.x+nx*p.stepX,left,right);out.z=z;return out;
 }
+// Reserve one presentation-only slot directly behind a forward hero in dense formations.
+export function heroClearSlot(positions, n, hero) {
+  if (n < 50 || !(hero?.offsetZ > 0) || !positions.length) return -1;
+  let front = -Infinity;
+  for (const p of positions) front = Math.max(front, p.z);
+  let best = -1, center = Infinity;
+  for (let i = 0; i < positions.length; i++) {
+    const p = positions[i];
+    if (p.z < front - 1e-7) continue;
+    const d = Math.abs(p.x);
+    if (d < center - 1e-7 || (Math.abs(d-center) <= 1e-7 && best >= 0 && p.t < positions[best].t)) {
+      best = i; center = d;
+    }
+  }
+  return best;
+}
 /* 한 번에: 병력 n, 분대 반지름 R, 배율 → { comp, arr, g, units: [{ t, x, z, r, j }] } (테스트·처음 그릴 때) */
 export function formationPlan(n, R, ppm, vf, vb, pb) {
   const g = formGeom(R, ppm, vf, vb, pb);
@@ -1061,6 +1077,7 @@ export function createRenderer(cvs, opt = {}) {
   const fading = [];     // 사라지는 중인 그림(합쳐지며 빨려 감 'merge' / 나뉘기 직전 'split')
   const fTarget = {};
   const fPos = [];       // 이번 프레임 자리(formPositions, 재사용)
+  let clearHeroSlot = -1; // visual vacancy only; no battle or formation state changes
   let fComp = null, fArr = null, fGeo = null, fN = -1, formS = null, unitId = 0, pendingLoss = 0, formPlans = 0;
   let firePeriod = 5, hurtMod = 11;
   /* 총알 모양을 나누는 몫: 합친 병사 단계(병사 · 분대장 · 중장갑 · 전차)가 병력에서 차지하는 누적 몫 — shotCum[t] 아래면 단계 t의 모양.
@@ -3590,6 +3607,7 @@ export function createRenderer(cvs, opt = {}) {
       pendingLoss = 0;
     }
     formPositions(arr, g, fPos);
+    clearHeroSlot = heroClearSlot(fPos, n, s.hero);
     const k = 1 - Math.exp(-dt * 15);
     for (const u of units) {
       const p = fPos[u.slot];
@@ -4338,7 +4356,7 @@ export function createRenderer(cvs, opt = {}) {
     // One nonzero fill: touching footprints don't stack opacity into a dark patch.
     ctx.beginPath();
     for (const u of units) {
-      if (time < u.pop || (u.hop > 0 && time < u.hop)) continue;
+      if (u.slot === clearHeroSlot || time < u.pop || (u.hop > 0 && time < u.hop)) continue;
       appendContactShadow(qx, qz, u);
     }
     for (const gh of fading) appendContactShadow(qx, qz, gh);
@@ -5571,7 +5589,7 @@ export function createRenderer(cvs, opt = {}) {
       firePeriod = Math.max(6, Math.round(NU / 2.2));
       hurtMod = clamp(Math.ceil(NU / 3), 1, 11);
       const bias = 0.03 / Math.max(0.5, R);
-      if (q.n > 0) for (const u of units) push(sq.z + u.z + Math.abs(u.x) * bias, 6, u);
+      if (q.n > 0) for (const u of units) if (u.slot !== clearHeroSlot) push(sq.z + u.z + Math.abs(u.x) * bias, 6, u);
       for (const gh of fading) push(sq.z + gh.z + Math.abs(gh.x) * bias, 12, gh);
     }
     const flagsN = q.n >= 1000 ? 3 : q.n >= 500 ? 2 : q.n >= 200 ? 1 : 0;
@@ -5752,7 +5770,7 @@ export function createRenderer(cvs, opt = {}) {
         ...(opt.bg3Pilot ? {previewBossFrame,bg3Loop: atlas.animation('soldier'), bg3Frames: atlas.has('soldier') ? atlas.sheet('soldier').n : 0, bg3Formation: fArr?.loose ? {kind:'square-loose',columns:fArr.columns,R:fGeo.R,D:fGeo.D,slots:units.map(u=>({id:u.id,t:u.t,slot:u.slot,x:u.x,z:u.z,scale:u.scale}))} : null} : {}),
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
         raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn], states: facilityStates.map(f=>({...f})), ownedDrawn:[...facilityOwnedDrawn], events: facilityEvents, eventTypes:{...facilityEventTypes} },
-        squad: { units: units.length, fading: fading.length, comp: fComp ? fComp.join(',') : '', displayComp:fArr?.comp ?? '', displayCapacity:fArr?.cap ?? null, displayScale:fArr?.scale ?? 1, rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
+        squad: { units: units.length, visibleUnits:units.filter(u=>u.slot!==clearHeroSlot).length, heroClearSlot:clearHeroSlot, fading: fading.length, comp: fComp ? fComp.join(',') : '', displayComp:fArr?.comp ?? '', displayCapacity:fArr?.cap ?? null, displayScale:fArr?.scale ?? 1, rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
       };
     },
   };
