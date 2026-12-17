@@ -327,3 +327,69 @@ test('body guns are exactly SMG, shotgun, rifle; special sniper remains separate
   assert.equal(bodyWeaponId('marksman'),'bweapon:rifle');
   assert.equal(C.l2.require('l2ability','l2ability:ally-special-sniper').data.attackType,'l2attack:sniper');
 });
+
+
+/* CD-HR2: production abilities, not fixture-only effects. */
+const hr2spec=(label,team,x,z,extra={})=>({label,team,defense:'human',vitals:'hp',hp:100,maxHp:100,x,z,r:0.3,attack:2,attackSpeed:1,moveSpeed:0,killable:true,displaceable:true,hittable:true,guidance:'none',abilities:[],reactions:[],...extra});
+const hr2session=key=>{
+  const s=createL2Session({catalog:C.l2,affinity:AFFINITY_ID,seed:7}),ab='l2ability:ally-basic-'+key;
+  const src=s.spawn(hr2spec('hero','ally',0,0,{abilities:[{ability:ab,auto:false}]}));
+  return {s,ab,src};
+};
+const hr2step=(s,n)=>{for(let i=0;i<n;i++)s.step();};
+test('HR2 crossbow is one projectile that pierces three aligned targets, never grants body ammo',()=>{
+  const {s,ab,src}=hr2session('cat');
+  const ids=[4,8,12,16].map(z=>s.spawn(hr2spec('foe','enemy',0,z)));
+  assert.ok(s.activate(src,ab,{targetId:ids[0]}).ok);
+  hr2step(s,120);
+  const hp=ids.map(id=>s.entity(id).hp);
+  assert.ok(hp[0]<hp[1]&&hp[1]<hp[2]&&hp[2]<100,JSON.stringify(hp));
+  assert.equal(hp[3],100);
+  assert.equal(C.battle.require('bhero','bhero:cat').data.passive[0].mod,'bmod:ally-cat-passive');
+});
+test('HR2 root snare damages and restricts movement, not attacks or bosses; expires',()=>{
+  const {s,ab,src}=hr2session('sprite');
+  const target=s.spawn(hr2spec('foe','enemy',0,8,{moveSpeed:3}));
+  const boss=s.spawn(hr2spec('boss','enemy',0.6,8,{moveSpeed:3}));
+  assert.ok(s.activate(src,ab,{x:0,z:8}).ok);
+  assert.ok(s.entity(target).hp<100);
+  assert.equal(s.entity(target).canMove,false);
+  assert.equal(s.entity(target).canAttack,true);
+  assert.equal(s.entity(boss).canMove,true);
+  hr2step(s,60);
+  assert.equal(s.entity(target).canMove,true);
+  assert.equal(s.projectiles().length,0);
+});
+test('HR2 fixed erosion area pulls toward area center, clamps, respects immunity, replays pending pulses',()=>{
+  const {s,ab,src}=hr2session('puppy');
+  const a=s.spawn(hr2spec('foe','enemy',2,8)),b=s.spawn(hr2spec('foe','enemy',-0.2,8));
+  const c=s.spawn(hr2spec('foe','enemy',0,8)),imm=s.spawn(hr2spec('foe','enemy',-1.8,8,{displaceable:false}));
+  const boss=s.spawn(hr2spec('boss','enemy',1,8));
+  const ally=s.spawn(hr2spec('friend','ally',0.5,8));
+  assert.ok(s.activate(src,ab,{x:0,z:8}).ok);
+  assert.ok(s.pending().length>0);
+  const copy=restoreL2Session({catalog:C.l2,snapshot:s.snapshot()});
+  s.drainEvents();copy.drainEvents();
+  for(let i=0;i<90;i++){s.step();copy.step();assert.equal(s.digest(),copy.digest());assert.deepEqual(s.drainEvents(),copy.drainEvents());}
+  assert.ok(Math.abs(s.entity(a).x)<1e-8);assert.ok(Math.abs(s.entity(b).x)<1e-8);
+  assert.equal(s.entity(c).x,0);assert.equal(s.entity(a).z,8);
+  assert.equal(s.entity(imm).x,-1.8);assert.equal(s.entity(boss).x,1);assert.equal(s.entity(ally).x,0.5);
+  assert.ok(s.entity(a).hp<100);assert.equal(s.entity(boss).hp,100);
+  assert.equal(s.pending().length,0);
+});
+test('HR2 personal impact does not mutate shared 10% rider; newt and click use forward area knockback',()=>{
+  const personal=C.l2.require('l2effect','l2effect:ally-personal-impact').data;
+  const shared=C.l2.require('l2effect','l2effect:ally-knockback').data;
+  assert.equal(personal.chance,undefined);assert.equal(shared.chance,0.1);
+  const {s,ab,src}=hr2session('eutteum'),foe=s.spawn(hr2spec('foe','enemy',0,8));
+  assert.ok(s.activate(src,ab,{targetId:foe}).ok);hr2step(s,60);
+  assert.ok(s.entity(foe).z>8);assert.ok(s.entity(foe).hp<100);
+  for(const key of ['newt','click']){
+    const {s,ab,src}=hr2session(key);
+    const a=s.spawn(hr2spec('foe','enemy',0,3)),b=s.spawn(hr2spec('foe','enemy',1,3));
+    const boss=s.spawn(hr2spec('boss','enemy',-1,3));
+    assert.ok(s.activate(src,ab).ok);
+    assert.ok(s.entity(a).z>3&&s.entity(b).z>3);assert.equal(s.entity(boss).z,3);
+    assert.equal(s.projectiles().length,0);
+  }
+});
