@@ -26,14 +26,14 @@ export function projectileLook(b,shape=0){
   return null;
 }
 export function createVfxBinding(){
-  let seen=new Set(), shots=new Map(), fx=[], hp=new Map(), lastHeal=null, lastGain=null, tick=-1;
+  let seen=new Set(), born=new Map(), shots=new Map(), fx=[], hp=new Map(), lastHeal=null, lastGain=null, tick=-1;
   const cap=48;
   function push(key,x,z,at,scale=.35,y=.65){
     if(!defs[key]||!Number.isFinite(x)||!Number.isFinite(z))return;
     if(fx.length>=cap)fx.shift();
     fx.push({key,x,z,at,scale,y});
   }
-  function reset(){seen.clear();shots.clear();fx=[];hp.clear();lastHeal=lastGain=null;tick=-1;}
+  function reset(){seen.clear();born.clear();shots.clear();fx=[];hp.clear();lastHeal=lastGain=null;tick=-1;}
   function consume(s,events,now){
     if(s.tick<tick)reset();
     if(s.tick===tick)return;
@@ -41,13 +41,16 @@ export function createVfxBinding(){
     const next=new Set();
     for(const b of s.bullets??[]){
       next.add(b.id);
-      if(seen.has(b.id)||!b.sourceId)continue;
+      if(seen.has(b.id))continue;
+      born.set(b.id,now);
+      if(b.sourceId==null)continue;
       const k=projectileLook(b);
       if(k&&b.source==='hero')shots.set('hero',{at:now,key:k,seed:b.id});
       if(k&&b.source==='special'&&b.sourceOrder!=null)shots.set('sp:'+b.sourceOrder,{at:now,key:k,seed:b.id});
       if(k&&b.source==='body')shots.set('body',{at:now,key:k,seed:b.id});
     }
     seen=next;
+    for(const id of born.keys())if(!next.has(id))born.delete(id);
     const nextHp=new Map();
     for(const o of [...(s.foes??[]),...(s.boss?[s.boss]:[])]){
       nextHp.set(o.id,o.hp);
@@ -55,6 +58,11 @@ export function createVfxBinding(){
     }
     hp=nextHp;
     for(const e of events??[]){
+      if(e.t==='vfxCast'){
+        const key=projectileLook(e);
+        if(key&&e.source==='hero')shots.set('hero',{at:now,key,seed:e.sourceId??0});
+        if(key&&e.source==='special'&&e.sourceOrder!=null)shots.set('sp:'+e.sourceOrder,{at:now,key,seed:e.sourceId??0});
+      }
       if(e.t==='kill')push('death',e.x,e.z,now,.4);
       if(e.t==='bossDead')push('explosion',e.x,e.z,now,.65);
       if(e.t==='boom'||e.t==='blast')push('explosion',e.x,e.z,now,.45);
@@ -69,12 +77,12 @@ export function createVfxBinding(){
     const shot=shots.get(owner);if(!shot)return false;
     const age=now-shot.at;
     if(age<0||age>1.25)return false;
-    if(shot.key==='heal'){draw(g,'heal',x,y,Math.min(1,age/.8),{scale,seed:shot.seed});return true;}
+    if(shot.key==='heal'){if(age>=.8)return false;draw(g,'heal',x,y,age/.8,{scale,seed:shot.seed});return true;}
     gunMuzzle(g,shot.key,x,y,age,{scale,seed:shot.seed,...opt});return true;
   }
   function world(g,projectPoint,now){
     fx=fx.filter(o=>now-o.at<=defs[o.key][2]);
     for(const o of fx){const pt=projectPoint(o.x,o.y,o.z);if(pt)draw(g,o.key,pt.x,pt.y,Math.max(0,(now-o.at)/defs[o.key][2]),{scale:o.scale,seed:Math.round(o.x*19+o.z*11)});}
   }
-  return {consume,muzzle,world,reset};
+  return {consume,muzzle,world,reset,launchBlend:(id,now)=>Math.max(0,1-(now-(born.get(id)??now))/.20)};
 }
