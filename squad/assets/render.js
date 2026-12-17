@@ -3811,23 +3811,23 @@ export function createRenderer(cvs, opt = {}) {
       const a = time - waveT - Math.max(0, waveFront - u.z) * 0.06;
       if (a > 0 && a < 0.24) y -= Math.round(Math.sin((a / 0.24) * Math.PI) * 3);
     }
-    const T = TIER[u.t];
+    const T = TIER[u.t], sheet = T.sheet; // logical art/muzzle contract
     const bodyKey=bg3Fx?.bodyLook(u.t);
     const shotgun=bodyKey==='pellet';
-    const sheet=shotgun&&u.t===0&&atlas.has('bg3_shotgun_soldier')?'bg3_shotgun_soldier':T.sheet;
+    const drawSheet=shotgun&&u.t===0&&atlas.has('bg3_shotgun_soldier')?'bg3_shotgun_soldier':sheet;
     const moving = q.vz > 0.5 && !won;
-    const loop = atlas.animation(sheet);
+    const loop = atlas.animation(drawSheet);
     const fr = loop ? advanceFireFrame(loop, runStride, u.id, moving && !gh) : moving ? FR.tier.walk[((runStride * T.fps + ph) | 0) & 3] : FR.tier.idle[((time * T.idleFps + u.id * 0.31) | 0) & 1];
     if (!gh && moving && !reduce && !lowFx() && u.t === 0 && u.id % 7 === 0 && beats(3) > 0) part(wx, 0.03, wz - 0.18, 0, 0.25, 0, 0.24, '#CBB99E', 1, 0, 'dust');
     const hurt = !gh && time - hurtAt < 0.15 && (u.hr + hurtSeed) % hurtMod === 0;
     // 총구 불꽃은 60Hz 시계로(120Hz 화면에서 두 배로 번쩍이지 않게, T8)
     const fire = !loop && !gh && !won && q.n > 0 && s.t > 0 && u.fire && muzzleOn(f60, u.ph, firePeriod, quality === 'low');
     const scale = u.scale ?? 1;
-    const r = atlas.draw(ctx, sheet, fr, px, y + (fire ? 1 : 0), 0, hurt ? 'hurt' : '', scale);
+    const r = atlas.draw(ctx, drawSheet, fr, px, y + (fire ? 1 : 0), 0, hurt ? 'hurt' : '', scale);
     if (fire) {
       // 총구 끝 칸(프레임마다 — 걸음에 따라 솟는다, art.js muzzles) 위 외곽선 한 칸 위에 불꽃. ox·oy = 반동으로 1px 내린 그림의 왼쪽 위
       // HD 칸(r.mx·my)은 예전 논리 칸의 기준점 — 접지점에서 예전과 같은 자리
-      const m = SHEETS[T.sheet].muzzles[fr], ox = px - (r.mx == null ? r.ax : r.mx * scale), oy = y + 1 - (r.my == null ? r.ay : r.my * scale);
+      const m = SHEETS[sheet].muzzles[fr], ox = px - (r.mx == null ? r.ax : r.mx * scale), oy = y + 1 - (r.my == null ? r.ay : r.my * scale);
       if(!bg3Fx) atlas.draw(ctx, 'flash', (f60 + u.id) & 1, ox + (m[0] + 1) * scale, oy + (m[1] - 1) * scale, 0, '', scale);
       else if(!shotgun)u.bg3Shot={at:time,x:(m[0]+1)*scale-(px-ox),y:(m[1]-1)*scale-(y-oy),key:bodyKey};
       // 탄피: 중장갑·전차 옆으로 한 점
@@ -3838,8 +3838,8 @@ export function createRenderer(cvs, opt = {}) {
     // sheet is pre-baked once; shot age is observed from the authoritative body projectile.
     if(bg3Fx && shotgun && !gh && !won && s.phase!=='lost' && u.fire && bg3Muzzles<16){
       const age=bg3Fx.bodyShotAge(time)-(u.ph%4)*.018;
-      const source=atlas.isHD(sheet)?hdSrc.get(sheet):null;
-      const m=opt.bg3Vfx.spriteMuzzleOffset(T.sheet,fr,r,source,SHEETS[T.sheet],scale);
+      const source=atlas.isHD(drawSheet)?hdSrc.get(drawSheet):null;
+      const m=opt.bg3Vfx.spriteMuzzleOffset(sheet,fr,r,source,SHEETS[sheet],scale);
       if(m&&age>=0&&age<.48){
         bg3Muzzles++;
         opt.bg3Vfx.gunMuzzle(ctx,'pellet',px+m.x,y+(fire?1:0)+m.y,age,bg3Fx.bodyOptions('pellet',{scale:.36*scale,seed:u.id,casing:!lowFx()}));
