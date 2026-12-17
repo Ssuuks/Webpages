@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {shotgunInfantrySource,infantrySource} from '../../testlab/bg3-infantry.js';
+import {shotgunInfantrySource,infantrySource,needsShotgunSource,shotgunPilotSheets} from '../../testlab/bg3-infantry.js';
 import {draw,gunMuzzle,effectDuration} from '../../assets/pix/bg3-vfx.js';
 import {projectileLook,createVfxBinding,ownerVfxOptions,spriteMuzzleOffset} from '../../assets/pix/bg3-vfx-binding.js';
 test('R11 provisional looks use projected owner and weapon',()=>{
@@ -92,4 +92,16 @@ test('body shotgun flash uses observed volley age and does not become a rifle',(
   assert.equal(binding.bodyLook(0),'pellet');assert.equal(binding.bodyLook(3),'pellet');
   assert.ok(Math.abs(binding.bodyShotAge(2.05)-.05)<1e-8);
   binding.reset();assert.equal(binding.bodyShotAge(2),Infinity);
+});
+
+test('shotgun source is prepared only for selected shotgun with VFX enabled',()=>{
+  for(const weapon of ['rifle','marksman','shotgun'])for(const enabled of [true,false]){
+    const expected=weapon==='shotgun'&&enabled;
+    assert.equal(needsShotgunSource(weapon,enabled),expected);
+    const sheets=shotgunPilotSheets(weapon,enabled);
+    assert.deepEqual(Object.keys(sheets),expected?['bg3_shotgun_soldier']:[]);
+    if(expected)assert.equal(sheets.bg3_shotgun_soldier.frames.length,8);
+  }
+  assert.equal(needsShotgunSource('rifle'),false);
+  assert.equal(needsShotgunSource('shotgun'),true);
 });
