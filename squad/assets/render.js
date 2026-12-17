@@ -3888,9 +3888,10 @@ export function createRenderer(cvs, opt = {}) {
     const sheet = UNIT_ART[m.k] || 'soldier';
     let fr = moving ? FR.special.walk[((time * 10 + i * 0.5) | 0) & 3] : FR.special.idle[((time * 2 + i) | 0) & 1];
     let variant = '';
-    if (m.k === 'rocket') { const t = time - rocketT; if (t < 0.36) fr = t < 0.12 ? FR.rocket.fire[0] : t < 0.24 ? FR.rocket.fire[1] : FR.special.walk[0]; }
-    if (m.k === 'flame') { const t = time - flameT; if (t < 0.3) fr = t < 0.1 ? FR.flame.throw[0] : t < 0.22 ? FR.flame.throw[1] : FR.special.walk[0]; }
-    if (m.k === 'medic' && time - healT < 0.25) variant = 'glow';
+    const ownerShotAge=bg3Fx?.shotAge('sp:'+m.id,time)??Infinity;
+    if (m.k === 'rocket') { const t = bg3Fx?ownerShotAge:time-rocketT; if (t < 0.36) fr = t < 0.12 ? FR.rocket.fire[0] : t < 0.24 ? FR.rocket.fire[1] : FR.special.walk[0]; }
+    if (m.k === 'flame') { const t = bg3Fx?ownerShotAge:time-flameT; if (t < 0.3) fr = t < 0.1 ? FR.flame.throw[0] : t < 0.22 ? FR.flame.throw[1] : FR.special.walk[0]; }
+    if (m.k === 'medic' && (bg3Fx?Math.min(ownerShotAge,time-healT):time-healT) < 0.25) variant = 'glow';
     if (time - breathT < 0.2) variant = 'white';   // 숨 돌리기: 특수병이 다 같이 반짝
     let py = P.y;
     if (won) py -= Math.round(Math.abs(Math.sin(time * 9 + i)) * 2);
@@ -5719,7 +5720,7 @@ export function createRenderer(cvs, opt = {}) {
         groundMs: +groundMs.toFixed(2), putMs: +putMs.toFixed(2), drawMs: +drawMs.toFixed(2),
         lateBakes: atlas.lateBakes, sealed: atlas.sealed, biomes: atlas.groups(), parts: nLive, hitbox: hitboxOn,
         hd: { on: atlas.hdOn, loaded: hdSrc.loaded, baked: hdSrc.names().filter((n) => atlas.isHD(n)) },
-        ...(bg3Fx?{bg3Vfx:{enabled:true,bodyKey:bg3Fx.bodyLook(0),muzzles:bg3Muzzles,anchors:[...bg3Anchors].map(([owner,point])=>({owner,...point}))}}:{}),
+        ...(opt.bg3Pilot?{bg3Vfx:bg3Fx?{enabled:true,bodyKey:bg3Fx.bodyLook(0),muzzles:bg3Muzzles,anchors:[...bg3Anchors].map(([owner,point])=>({owner,...point}))}:{enabled:false}}:{}),
         ...(opt.bg3Pilot && bg3HeroFire.id ? {bg3HeroAim:{id:bg3HeroFire.id,shots:bg3HeroFire.shots,visible:bg3HeroFire.visible,shotTick:Number.isFinite(bg3HeroFire.shotTick)?bg3HeroFire.shotTick:null}} : {}),
         ...(opt.bg3Pilot ? {previewBossFrame,bg3Loop: atlas.animation('soldier'), bg3Frames: atlas.has('soldier') ? atlas.sheet('soldier').n : 0, bg3Formation: fArr?.loose ? {kind:'square-loose',columns:fArr.columns,R:fGeo.R,D:fGeo.D,slots:units.map(u=>({id:u.id,t:u.t,slot:u.slot,x:u.x,z:u.z,scale:u.scale}))} : null} : {}),
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
