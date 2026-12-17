@@ -915,7 +915,8 @@ function runtime(cfg, content, st0, l20, ports) {
       return transact([cmd], 'command');
     }),
     activeModifiers:()=>deepFreeze(clone(S.st.mods)),
-    view: () => buildView(S.st, S.l2, content, sqDef.start),
+    view: () => buildView(S.st, S.l2, content, sqDef.start,
+      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0),
     cues: () => freezeCues(cues),
     facts: () => facts_(),
     result: () => (TERMINAL.has(S.st.clock.phase) ? (result ??= buildResult()) : null),
