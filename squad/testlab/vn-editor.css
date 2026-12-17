@@ -1,0 +1,20 @@
+/* Lab-only editor; the product VN UI retains its own layout. */
+#labToolbar{position:fixed;z-index:10000;inset:0;overflow:auto;max-width:700px;margin:auto;padding:12px;background:#172333;color:#eef5ff}
+#labToolbar h1{font:700 18px system-ui;margin:0 0 8px}
+#labToolbar [hidden]{display:none!important}
+#labToolbar nav,#labToolbar .actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#labToolbar button,#labToolbar a,#labToolbar select,#labToolbar textarea{font:14px system-ui;min-height:48px;padding:8px;box-sizing:border-box}
+#labToolbar button,#labToolbar a{background:#283a50;color:#eff6ff;border:1px solid #455e7a;border-radius:6px;text-decoration:none}
+#labToolbar #play,#labToolbar #sequence,#labToolbar #addNote{background:#d2e6ff;color:#162538;font-weight:700}
+#labToolbar label{display:flex;flex-direction:column;gap:4px;margin:6px 0;color:#eef5ff;font-size:12px}
+#labToolbar select,#labToolbar textarea{display:block;width:100%;max-width:100%;background:#101923;color:#f2f5fc;border:1px solid #4b5f77;border-radius:6px}
+#labToolbar textarea{resize:vertical;min-height:76px}
+#labToolbar .panel{margin:10px 0;padding:12px;background:#1d2938;border:1px solid #364960;border-radius:8px}
+#labToolbar p,#labToolbar pre{font:12px/1.5 system-ui;color:#b8c4d5;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+#labToolbar .change{border-top:1px solid #455e7a;padding:8px 0;overflow-wrap:anywhere}
+#labToolbar .change button{margin:4px 8px 4px 0}
+#labToolbar .error{color:#ffb7b7}
+#labToolbar[data-playing]{inset:max(.5rem,env(safe-area-inset-top)) auto auto .5rem;width:max-content;max-width:calc(100% - 1rem);max-height:none;overflow:visible;margin:0;padding:0;background:none}
+#labToolbar[data-playing] :is(h1,nav,#labControls){display:none!important}
+#labToolbar[data-playing] #playControls{margin:0;gap:6px}
+#labToolbar[data-playing] button{min-height:44px;font-size:12px;background:#172333ed}
