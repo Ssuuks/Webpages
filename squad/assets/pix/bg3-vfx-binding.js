@@ -52,12 +52,15 @@ export function spriteMuzzleOffset(sheet,frame,record,source,spec,scale=1){
   const rows=spec?.frames?.[frame];if(!rows)return null;
   let m=spec.muzzles?.[frame]??null;
   if(sheet==='sniper'||sheet==='rocket'||sheet==='hero_nabi'){
-    const symbol=sheet==='rocket'?(frame===7?'F':'E'):'G';
+    const symbol=sheet==='rocket'?(frame===7?'T':'E'):'G';
     for(let y=0;y<rows.length;y++){
       const xs=[...rows[y]].map((c,x)=>c===symbol&&x>=(sheet==='hero_nabi'?11:9)?x:-1).filter(x=>x>=0);
       if(xs.length){m=[(xs[0]+xs.at(-1))/2,y];break;}
     }
-  }else if(sheet==='flame'&&frame===7)m=[9,0]; // thrown bottle at release pose
+  }else if(sheet==='flame'){
+    // The bottle/flame is on the right hand, not a gun. Use its actual sprite marker.
+    for(let y=0;y<rows.length&&!m;y++){const xs=[...rows[y]].map((c,x)=>x>=9&&/[fFY]/.test(c)?x:-1).filter(x=>x>=0);if(xs.length)m=[(xs[0]+xs.at(-1))/2,y];}
+  }
   if(!m)return null;
   return {x:(m[0]+1)*scale-record.ax,y:m[1]*scale-record.ay};
 }
@@ -123,5 +126,5 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
     fx=fx.filter(o=>now-o.at<=o.duration);
     for(const o of fx){const pt=projectPoint(o.x,o.y,o.z);if(pt)draw(g,o.key,pt.x,pt.y,Math.max(0,(now-o.at)/o.duration),o.opt);}
   }
-  return {consume,muzzle,world,reset,options,bodyLook:shape=>projectileLook(shots.get('body')?.source??{source:'body'},shape),bodyShotAge:now=>shots.has('body')?now-shots.get('body').at:Infinity,bodyOptions:(key,base)=>options(shots.get('body')?.source??{source:'body'},key,base),launchBlend:(id,now)=>born.has(id)?Math.max(0,Math.min(1,1-(now-born.get(id))/.20)):0};
+  return {consume,muzzle,world,reset,options,bodyLook:shape=>projectileLook(shots.get('body')?.source??{source:'body'},shape),shotAge:(owner,now)=>shots.has(owner)?now-shots.get(owner).at:Infinity,bodyShotAge:now=>shots.has('body')?now-shots.get('body').at:Infinity,bodyOptions:(key,base)=>options(shots.get('body')?.source??{source:'body'},key,base),launchBlend:(id,now)=>born.has(id)?Math.max(0,Math.min(1,1-(now-born.get(id))/.20)):0};
 }
