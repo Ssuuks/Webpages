@@ -294,6 +294,7 @@ const SKILL = (e) => e.key === ' ' || e.key === 'ArrowUp' || e.code === 'KeyW' |
 /* 마우스·키보드 기기면 안내에 글쇠도 적는다 */
 const FINE = typeof matchMedia === 'function' && matchMedia('(hover: hover) and (pointer: fine)').matches;
 window.addEventListener('keydown', (e) => {
+  if (entryBusy) { e.preventDefault(); return; }
   unlock();
   if (guideHold && mode === 'play') { if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space' || e.key === 'Escape') { e.preventDefault(); closeGuide(); } return; }   // 안내 멈춤: 확인으로만 넘어간다
   if (mode === 'pick') { pickKey(e); return; }
@@ -355,6 +356,7 @@ function armHistory() {
 }
 window.addEventListener('popstate', () => {
   historyArmed = false;
+  if (entryBusy) { armHistory(); return; }
   if (story.isOpen()) { story.skip(); armHistory(); return; }   // 이야기 상자: 뒤로 가기 = 건너뛰기
   if (!$('scrJoin').hidden) { if (joinPresentation?.playing) joinPresentation.skip(); else if (!$('joinDetails').hidden) setJoinDetails(false); else confirmJoin(); armHistory(); return; }
   if (!$('infoPop').hidden) { closeInfo(); armHistory(); return; }   // 설명 팝업(38절)
@@ -462,7 +464,74 @@ const SCREENS = ['scrLanding', 'scrTown', 'scrSocial', 'scrDeco', 'scrLevels', '
 // 시설과 하위 화면은 진입한 장소를 유지한다. 실제 출격/전투/정산은 마을 배경을 끊는다.
 const TOWN_SUBSCREENS = new Set(['scrSocial', 'scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrEnding', 'scrPet', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn']);
 let townSceneVisible = false;
+// Image-only entry gate. Reuse the renderer's atlas and the existing village illustration.
+let entryBusy = 0, townEntry = null, townEntrySerial = 0, battleEntryPending = false;
+const entryImages = new Map();
+function loadEntryImage(src) {
+  if (!src) return Promise.resolve(null);
+  if (entryImages.has(src)) return entryImages.get(src);
+  const image = new Image();
+  image.decoding = 'async';
+  const task = new Promise(resolve => {
+    image.onload = async () => {
+      try { if (image.decode) await image.decode(); resolve(image.naturalWidth ? image : null); }
+      catch { resolve(null); }
+    };
+    image.onerror = () => resolve(null);
+    image.src = src;
+  });
+  entryImages.set(src, task);
+  task.then(value => { if (!value && entryImages.get(src) === task) entryImages.delete(src); });
+  return task;
+}
+async function waitEntryArt(label, tasks) {
+  const overlay = $('entryImageLoading');
+  const first = entryBusy++ === 0;
+  if (first) {
+    $('entryImageLabel').textContent = label;
+    overlay.removeAttribute('data-visible');
+    overlay.showModal();
+  }
+  const reveal = setTimeout(() => overlay.setAttribute('data-visible', ''), 200);
+  let deadline;
+  try {
+    await Promise.race([
+      Promise.allSettled(tasks),
+      new Promise(resolve => { deadline = setTimeout(() => {
+        console.warn('Entry image preparation timed out; using existing visual fallbacks');
+        resolve();
+      }, 6000); }),
+    ]);
+  } finally {
+    clearTimeout(reveal);
+    clearTimeout(deadline);
+    if (--entryBusy === 0) { overlay.close(); overlay.removeAttribute('data-visible'); }
+  }
+}
+$('entryImageLoading').addEventListener('cancel', e => e.preventDefault());
+function prepareBattleEntry(screen) {
+  return waitEntryArt('출격 준비 중…', [
+    renderer.prepareEntryArt(screen),
+    loadEntryImage(SKILL_FACE_SOURCE[screen?.hero?.id]),
+  ]);
+}
 function show(id) {
+  if (id === 'scrTown' && !townSceneVisible && !presettled()) {
+    if (townEntry) return;
+    const serial = ++townEntrySerial;
+    const expectedMode = mode;
+    townEntry = waitEntryArt('마을로 이동 중…', [
+      loadEntryImage('./assets/town/v1.webp'),
+      loadEntryImage('./assets/town/hud-icons.webp'),
+    ]).then(() => {
+      if (serial === townEntrySerial && mode === expectedMode) showNow(id);
+    }).finally(() => { if (serial === townEntrySerial) townEntry = null; });
+    return;
+  }
+  if (townEntry) { ++townEntrySerial; townEntry = null; }
+  showNow(id);
+}
+function showNow(id) {
   // 의뢰 출격 카드에서 게시판으로 돌아올 때도 마을로 복귀한다.
   townSceneVisible = id === 'scrTown' || id === 'scrQuests' || (townSceneVisible && TOWN_SUBSCREENS.has(id));
   const townUnderlay = townSceneVisible && id !== 'scrTown';
@@ -1962,6 +2031,7 @@ function startLevel(L, opts = {}) {
 /* 밤 행렬 방어전(단계 5 — raidview.js가 판을 만들어 넘긴다): 카드 없이 바로. 별 · 진행 · 이어 하기는 없다 */
 function startRaid(level, st, meta) {
   attract = false;
+  mode = 'card'; // keep the previous surface, but do not simulate before art is ready
   support = 0;
   tutorial = false;
   heroPickFromCard = false;
@@ -3197,8 +3267,13 @@ function begin(L) {
    방어전 · 복구전은 이어하기가 없는 기존 정책 그대로(종료 사실만 defense.terminal로) */
 let launching=false;
 async function beginOwned(L) {
-  if(launching)return;
-  const raid=isRaid(), record=run;
+  if(launching || battleEntryPending)return;
+  const raid=isRaid(), record=run, screen=s, token=startToken, entryMode=mode;
+  if (!record || !screen) return;
+  battleEntryPending = true;
+  try { await prepareBattleEntry(screen); }
+  finally { battleEntryPending = false; }
+  if (record!==run || screen!==s || token!==startToken || mode!==entryMode || app.readOnly) return;
   if(!raid){
     const rec=runRecord();
     if(!rec){rejectLaunch();return;}
@@ -3613,6 +3688,11 @@ async function resumeOwned() {
     return;
   }
   if(pendingRun()?.id!==r.id){renderTitle();return;}
+  if (!['won','lost'].includes(st.phase)) {
+    const entryMode = mode;
+    await prepareBattleEntry(st);
+    if (pendingRun()?.id!==r.id || app.readOnly || mode!==entryMode) return;
+  }
   ownedRunId = r.id;
   attract = false;
   s = st;
