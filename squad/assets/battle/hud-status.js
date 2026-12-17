@@ -20,8 +20,10 @@ const EFFECTS={
 const ROLES={body:'본대',special:'특수병',hero:'영웅',support:'지원'};
 const TARGETS=id=>{const k=id.slice(id.indexOf(':')+1);return id.startsWith('bspecial:')?UNITS[k]?.name:id.startsWith('bhero:')?HEROES[k]?.name:id.startsWith('bsupport:')?PETS[k]?.name:undefined;};
 const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
-const number=n=>Math.max(0,n).toLocaleString('ko-KR',{maximumFractionDigits:0});
-const rateText=n=>n>0?(n<.1?'+0.1 미만 명/s':'+'+n.toLocaleString('ko-KR',{maximumFractionDigits:1,minimumFractionDigits:1})+'명/s'):'자동 회복 —';
+const integerFormat=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
+const recoveryRateFormat=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1,minimumFractionDigits:1});
+const number=n=>integerFormat.format(Math.max(0,n));
+const rateText=n=>n>0?(n<.1?'+0.1 미만 명/s':'+'+recoveryRateFormat.format(n)+'명/s'):'자동 회복 —';
 const live=s=>s&&['run','arena','offer'].includes(s.phase);
 export function hudStatusModel(s){
   const active=live(s),pool=active&&Number.isFinite(s.squad?.pool)?s.squad.pool:0;
