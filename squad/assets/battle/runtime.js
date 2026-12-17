@@ -624,7 +624,13 @@ function runtime(cfg, content, st0, l20, ports) {
     })) return end();
     BA.sync(ctx); // R9'
     // R6b allied: facilities -> skill -> targeted (C1 results re-filtered inside; refusals spend nothing).
-    for (const r of [...BD.runFacilities(ctx, fq), ...BA.runAllied(ctx, aq)]) cues.push({ kind: 'allied', what: r.kind, ok: r.ok, reason: r.reason, ability: r.ability });
+    for (const r of [...BD.runFacilities(ctx, fq), ...BA.runAllied(ctx, aq)]) {
+      const special=st.forces.sources.find(s=>s.id===r.src);
+      const hero=st.forces.hero?.id===r.src?st.forces.hero:null;
+      const source=special?'special':hero?'hero':null;
+      cues.push({ kind: 'allied', what: r.kind, ok: r.ok, reason: r.reason, ability: r.ability,
+        ...(source?{source,sourceId:r.src,sourceDef:(special??hero).def,sourceOrder:special?.order??null}:{}) });
+    }
     if (barrier()) return end(); // C1b
     // R7 l2: exactly one step per live tick.
     const t0 = S.l2.tick;
