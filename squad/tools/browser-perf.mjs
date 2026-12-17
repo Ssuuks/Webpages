@@ -7,6 +7,7 @@
 //   load    새 컨텍스트로 /squad/ 첫 실행: DOMContentLoaded·load·window.__squad 준비까지 시간, 받은 바이트, JS 힙
 //   battle  startLevel(L) + 자동 진행으로 S초 동안 rAF 간격(p50/p95/p99/최대, 33ms·50ms 넘은 프레임 수),
 //           long task 수와 합, 프레임당 메인 스레드 시간(스크립트·태스크·스타일·레이아웃), 전후 JS 힙(GC 뒤), renderer.info
+//           --profile이면 후보 첫 회차 전투 동안 CPU 프로파일을 떠서 함수별 자기 시간 상위 25개를 요약에 넣는다.
 //           --cpu N이면 전투 동안 CPU를 N배 느리게(모바일 근사). 헤드리스는 60fps에 묶이므로 비교는 프레임당 시간으로 한다.
 //   sw      트리마다: 서비스 워커를 설치한 뒤 sw.js의 VERSION에만 '-perf'를 붙여(새 버전, 다른 파일은 그대로) 업데이트.
 //           설치·업데이트 때 받은 본문 바이트·304 수, 새 캐시 항목 수, 오프라인 새로고침 성공 여부
@@ -29,6 +30,7 @@ const HERE = fileURLToPath(new URL('../../', import.meta.url)).replace(/\/$/, ''
 const BASE = opt('base') ? resolve(opt('base')) : null;
 const ROUNDS = +opt('rounds', 3), SECS = +opt('secs', 20), LEVEL = +opt('level', 9), CPU = +opt('cpu', 1);
 const OUT = opt('out');
+const PROFILE = args.includes('--profile');
 
 const deps = process.env.P01_BROWSER_DEPS ?? process.cwd();
 const req = createRequire(resolve(deps, 'package.json'));
@@ -104,7 +106,7 @@ async function times(cdp) {
   return { script: m.ScriptDuration, task: m.TaskDuration, style: m.RecalcStyleDuration, layout: m.LayoutDuration };
 }
 
-async function battle(page, cdp) {
+async function battle(page, cdp, profile = false) {
   const before = await heap(cdp);
   if (CPU > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
   await page.evaluate((L) => {
@@ -118,6 +120,7 @@ async function battle(page, cdp) {
   const started = await page.waitForFunction(() => window.__squad.mode === 'play', null, { timeout: 30000 }).then(() => true, () => false);
   await page.evaluate(() => { window.__perf.on = true; window.__perf.last = 0; });
   const t0 = await times(cdp);
+  if (profile) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 200 }); await cdp.send('Profiler.start'); }
   const end = Date.now() + SECS * 1000;
   while (Date.now() < end) {
     await page.waitForTimeout(500);
@@ -127,6 +130,7 @@ async function battle(page, cdp) {
     try { info = JSON.parse(JSON.stringify(window.__squad.info ?? null)); } catch {}
     return { frames: p.frames, long: p.long, mode: window.__squad.mode, info }; });
   const t1 = await times(cdp);
+  const top = profile ? topSelf((await cdp.send('Profiler.stop')).profile) : undefined;
   if (CPU > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   const after = await heap(cdp);
   const per = (k) => r.frames.length ? +((t1[k] - t0[k]) * 1000 / r.frames.length).toFixed(3) : 0;
@@ -134,12 +138,32 @@ async function battle(page, cdp) {
   return { started, endMode: r.mode, frames: f.length, fps: f.length ? +(1000 / (f.reduce((a, b) => a + b, 0) / f.length)).toFixed(1) : 0,
     p50: q(f, 0.5), p95: q(f, 0.95), p99: q(f, 0.99), max: q(f, 1), over33: f.filter((x) => x > 33.4).length, over50: f.filter((x) => x > 50).length,
     msPerFrame: { script: per('script'), task: per('task'), style: per('style'), layout: per('layout') },
+    top,
     longTasks: r.long.length, longMs: Math.round(r.long.reduce((a, b) => a + b, 0)), heapBefore: before, heapAfter: after, info: r.info };
 }
 
-async function measure(root) {
+/* CPU 프로파일 → 함수별 자기 시간(ms, 전체 대비 %) 상위 25 */
+function topSelf(profile) {
+  const byId = new Map(profile.nodes.map((n) => [n.id, n]));
+  const dt = profile.timeDeltas, self = new Map();
+  for (let i = 0; i < profile.samples.length; i++) self.set(profile.samples[i], (self.get(profile.samples[i]) || 0) + (dt[i] || 0));
+  const agg = new Map();
+  let total = 0;
+  for (const [id, us] of self) {
+    const f = byId.get(id).callFrame;
+    const url = f.url ? f.url.replace(/^.*\/squad\//, '') : '';
+    const key = (f.functionName || '(anonymous)') + (url ? ' ' + url + ':' + (f.lineNumber + 1) : '');
+    agg.set(key, (agg.get(key) || 0) + us); total += us;
+  }
+  const idle = ['(idle)', '(program)', '(garbage collector)'];
+  const busy = [...agg].filter(([k]) => !idle.includes(k)).reduce((a, [, v]) => a + v, 0);
+  return { busyMs: Math.round(busy / 1000), gcMs: Math.round((agg.get('(garbage collector)') || 0) / 1000), programMs: Math.round((agg.get('(program)') || 0) / 1000),
+    top: [...agg].filter(([k]) => !idle.includes(k)).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, v]) => ({ fn: k, ms: Math.round(v / 1000), pct: +(100 * v / busy).toFixed(1) })) };
+}
+
+async function measure(root, profile = false) {
   const b = await bootPage(root);
-  try { return { load: b.load, battle: await battle(b.page, b.cdp), errors: b.errors }; }
+  try { return { load: b.load, battle: await battle(b.page, b.cdp, profile), errors: b.errors }; }
   finally { await b.ctx.close(); }
 }
 
@@ -183,7 +207,7 @@ const runs = { candidate: [], base: [] };
 try {
   for (let i = 0; i < ROUNDS; i++) {
     const order = BASE ? (i % 2 ? ['base', 'candidate'] : ['candidate', 'base']) : ['candidate'];
-    for (const who of order) { const r = await measure(who === 'base' ? BASE : HERE); runs[who].push(r); console.error(who, i, JSON.stringify({ load: r.load.readyMs, fps: r.battle.fps, p95: r.battle.p95, perFrame: r.battle.msPerFrame, heap: r.battle.heapAfter.usedMB })); }
+    for (const who of order) { const r = await measure(who === 'base' ? BASE : HERE, PROFILE && who === 'candidate' && i === 0); runs[who].push(r); console.error(who, i, JSON.stringify({ load: r.load.readyMs, fps: r.battle.fps, p95: r.battle.p95, perFrame: r.battle.msPerFrame, heap: r.battle.heapAfter.usedMB })); }
   }
   const sw = { candidate: await swUpdate(HERE), base: BASE ? await swUpdate(BASE) : null };
   const med = (list, f) => q(list.map(f), 0.5);
@@ -196,7 +220,7 @@ try {
   const report = { env, summary: { candidate: sum(runs.candidate), base: sum(runs.base) }, sw, runs };
   const text = JSON.stringify(report, null, 1);
   if (OUT) await writeFile(OUT, text);
-  console.log(JSON.stringify({ env, summary: report.summary, sw }, null, 1));
+  console.log(JSON.stringify({ env, summary: report.summary, sw, profile: runs.candidate[0]?.battle.top }, null, 1));
 } finally {
   await browser.close();
   srv.server.close();

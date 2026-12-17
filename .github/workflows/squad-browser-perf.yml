@@ -59,7 +59,7 @@ jobs:
           LEVEL: ${{ github.event.inputs.level || '9' }}
           CPU: ${{ github.event.inputs.cpu || '4' }}
         run: |
-          node squad/tools/browser-perf.mjs --base "$RUNNER_TEMP/base" --rounds 3 --secs 20 --level "$LEVEL" --cpu "$CPU" --out "$RUNNER_TEMP/browser-perf.json" | tee "$RUNNER_TEMP/summary.json"
+          node squad/tools/browser-perf.mjs --base "$RUNNER_TEMP/base" --rounds 3 --secs 20 --level "$LEVEL" --cpu "$CPU" --profile --out "$RUNNER_TEMP/browser-perf.json" | tee "$RUNNER_TEMP/summary.json"
           { echo '```json'; cat "$RUNNER_TEMP/summary.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
