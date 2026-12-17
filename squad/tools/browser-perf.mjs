@@ -6,7 +6,8 @@
 // 재는 것:
 //   load    새 컨텍스트로 /squad/ 첫 실행: DOMContentLoaded·load·window.__squad 준비까지 시간, 받은 바이트, JS 힙
 //   battle  startLevel(L) + 자동 진행으로 S초 동안 rAF 간격(p50/p95/p99/최대, 33ms·50ms 넘은 프레임 수),
-//           long task 수와 합, 전후 JS 힙(GC 뒤), renderer.info
+//           long task 수와 합, 프레임당 메인 스레드 시간(스크립트·태스크·스타일·레이아웃), 전후 JS 힙(GC 뒤), renderer.info
+//           --cpu N이면 전투 동안 CPU를 N배 느리게(모바일 근사). 헤드리스는 60fps에 묶이므로 비교는 프레임당 시간으로 한다.
 //   sw      트리마다: 서비스 워커를 설치한 뒤 sw.js의 VERSION에만 '-perf'를 붙여(새 버전, 다른 파일은 그대로) 업데이트.
 //           설치·업데이트 때 받은 본문 바이트·304 수, 새 캐시 항목 수, 오프라인 새로고침 성공 여부
 //
@@ -26,7 +27,7 @@ const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
 const HERE = fileURLToPath(new URL('../../', import.meta.url)).replace(/\/$/, '');
 const BASE = opt('base') ? resolve(opt('base')) : null;
-const ROUNDS = +opt('rounds', 3), SECS = +opt('secs', 20), LEVEL = +opt('level', 9);
+const ROUNDS = +opt('rounds', 3), SECS = +opt('secs', 20), LEVEL = +opt('level', 9), CPU = +opt('cpu', 1);
 const OUT = opt('out');
 
 const deps = process.env.P01_BROWSER_DEPS ?? process.cwd();
@@ -97,8 +98,15 @@ async function bootPage(root) {
   return { ctx, page, cdp, load, errors };
 }
 
+async function times(cdp) {
+  const { metrics } = await cdp.send('Performance.getMetrics');
+  const m = Object.fromEntries(metrics.map((x) => [x.name, x.value]));
+  return { script: m.ScriptDuration, task: m.TaskDuration, style: m.RecalcStyleDuration, layout: m.LayoutDuration };
+}
+
 async function battle(page, cdp) {
   const before = await heap(cdp);
+  if (CPU > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
   await page.evaluate((L) => {
     window.__perf = { frames: [], long: [], last: 0, on: false };
     try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (window.__perf.on) window.__perf.long.push(e.duration); }).observe({ type: 'longtask', buffered: false }); } catch {}
@@ -109,6 +117,7 @@ async function battle(page, cdp) {
   }, LEVEL);
   const started = await page.waitForFunction(() => window.__squad.mode === 'play', null, { timeout: 30000 }).then(() => true, () => false);
   await page.evaluate(() => { window.__perf.on = true; window.__perf.last = 0; });
+  const t0 = await times(cdp);
   const end = Date.now() + SECS * 1000;
   while (Date.now() < end) {
     await page.waitForTimeout(500);
@@ -117,10 +126,14 @@ async function battle(page, cdp) {
   const r = await page.evaluate(() => { const p = window.__perf; p.on = false; let info = null;
     try { info = JSON.parse(JSON.stringify(window.__squad.info ?? null)); } catch {}
     return { frames: p.frames, long: p.long, mode: window.__squad.mode, info }; });
+  const t1 = await times(cdp);
+  if (CPU > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   const after = await heap(cdp);
+  const per = (k) => r.frames.length ? +((t1[k] - t0[k]) * 1000 / r.frames.length).toFixed(3) : 0;
   const f = r.frames;
   return { started, endMode: r.mode, frames: f.length, fps: f.length ? +(1000 / (f.reduce((a, b) => a + b, 0) / f.length)).toFixed(1) : 0,
     p50: q(f, 0.5), p95: q(f, 0.95), p99: q(f, 0.99), max: q(f, 1), over33: f.filter((x) => x > 33.4).length, over50: f.filter((x) => x > 50).length,
+    msPerFrame: { script: per('script'), task: per('task'), style: per('style'), layout: per('layout') },
     longTasks: r.long.length, longMs: Math.round(r.long.reduce((a, b) => a + b, 0)), heapBefore: before, heapAfter: after, info: r.info };
 }
 
@@ -165,19 +178,19 @@ async function swUpdate(root) {
   } finally { await ctx.close(); }
 }
 
-const env = { browser: browser.version(), node: process.version, platform: process.platform, viewport: '412x915@2 mobile', level: LEVEL, secs: SECS, rounds: ROUNDS };
+const env = { browser: browser.version(), node: process.version, platform: process.platform, viewport: '412x915@2 mobile', level: LEVEL, secs: SECS, rounds: ROUNDS, cpuThrottle: CPU };
 const runs = { candidate: [], base: [] };
 try {
   for (let i = 0; i < ROUNDS; i++) {
     const order = BASE ? (i % 2 ? ['base', 'candidate'] : ['candidate', 'base']) : ['candidate'];
-    for (const who of order) { const r = await measure(who === 'base' ? BASE : HERE); runs[who].push(r); console.error(who, i, JSON.stringify({ load: r.load.readyMs, fps: r.battle.fps, p95: r.battle.p95, heap: r.battle.heapAfter.usedMB })); }
+    for (const who of order) { const r = await measure(who === 'base' ? BASE : HERE); runs[who].push(r); console.error(who, i, JSON.stringify({ load: r.load.readyMs, fps: r.battle.fps, p95: r.battle.p95, perFrame: r.battle.msPerFrame, heap: r.battle.heapAfter.usedMB })); }
   }
   const sw = { candidate: await swUpdate(HERE), base: BASE ? await swUpdate(BASE) : null };
   const med = (list, f) => q(list.map(f), 0.5);
   const sum = (list) => list.length ? {
     readyMs: med(list, (r) => r.load.readyMs), loadMs: med(list, (r) => r.load.load), loadMB: list[0].load.MB, bootHeapMB: med(list, (r) => r.load.heap.usedMB),
     fps: med(list, (r) => r.battle.fps), p50: med(list, (r) => r.battle.p50), p95: med(list, (r) => r.battle.p95), p99: med(list, (r) => r.battle.p99),
-    over33: med(list, (r) => r.battle.over33), longMs: med(list, (r) => r.battle.longMs), heapAfterMB: med(list, (r) => r.battle.heapAfter.usedMB),
+    over33: med(list, (r) => r.battle.over33), scriptMsPerFrame: med(list, (r) => r.battle.msPerFrame.script), taskMsPerFrame: med(list, (r) => r.battle.msPerFrame.task), longMs: med(list, (r) => r.battle.longMs), heapAfterMB: med(list, (r) => r.battle.heapAfter.usedMB),
     heapGrowMB: med(list, (r) => r.battle.heapAfter.usedMB - r.battle.heapBefore.usedMB), started: list.every((r) => r.battle.started), errors: list.flatMap((r) => r.errors).slice(0, 5),
   } : null;
   const report = { env, summary: { candidate: sum(runs.candidate), base: sum(runs.base) }, sw, runs };
