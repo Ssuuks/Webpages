@@ -448,9 +448,14 @@ function runtime(catalog, plans, state) {
       case 'stat': case 'restrict': addStatus(rec, f, ctx, 0); break;
       case 'displace': {
         if (!rec.displaceable) break;
-        const [ux, uz] = unit(rec.x - ctx.ox, rec.z - ctx.oz, ctx.dx, ctx.dz);
-        rec.x = rec.px = Math.max(-COORD_LIMIT, Math.min(COORD_LIMIT, rec.x + ux * op.distance));
-        rec.z = rec.pz = Math.max(-COORD_LIMIT, Math.min(COORD_LIMIT, rec.z + uz * op.distance)); gridDirty = true;
+        const rx = rec.x - ctx.ox, rz = rec.z - ctx.oz;
+        const [ux, uz] = unit(rx, rz, ctx.dx, ctx.dz);
+        // Pull is relative to the actual hit/area origin, never past its center.
+        const pull = op.direction === 'pull', dist = pull ? Math.hypot(rx, rz) : op.distance;
+        if (pull && dist <= EPS) break;
+        const delta = pull ? -Math.min(dist, op.distance) : op.distance;
+        rec.x = rec.px = Math.max(-COORD_LIMIT, Math.min(COORD_LIMIT, rec.x + ux * delta));
+        rec.z = rec.pz = Math.max(-COORD_LIMIT, Math.min(COORD_LIMIT, rec.z + uz * delta)); gridDirty = true;
         emit({ type: 'displace', tgt: rec.id, src: ctx.src, ab: ctx.ab, x: rec.x, z: rec.z });
         break;
       }

@@ -8,10 +8,10 @@ import { ValidationError } from '../kernel/contracts.js';
 import { productIdentity } from '../persistence/envelope.js';
 import { compileL2Catalog, DEFENSE_TYPES, MAX_LENGTH } from './l2/contracts.js';
 import { MAX_MAGNITUDE, createL2Session } from './l2/engine.js';
-import { ROAD, EDGE, fairWarn, hitHalf, SQUAD_DEPTH } from './geometry.js';
+import { ROAD, EDGE, fairWarn, hitHalf, SQUAD_DEPTH, heroDepthOffset } from './geometry.js';
 
-export const BATTLE_RULES_VERSION = 11;
-export const BATTLE_SCHEMA_VERSION = 6;
+export const BATTLE_RULES_VERSION = 12;
+export const BATTLE_SCHEMA_VERSION = 7;
 /** Body shot-count tiers (CD-E03 §6.15-1): at most 12 tiers per profile, at most 12 shots per tier. */
 export const MAX_SHOT_TIERS = 12;
 export const MAX_SHOTS = 12;
@@ -199,6 +199,7 @@ function semanticKit(k, { fail }) {
   }
 }
 const kitFields = { label: str, ability: opt(str), chargeMax: pos(1e6), chargePerSec: pos(1e6), cost: pos(1e6), cd: pos(600),
+  formation: opt(enm(['front','rear'])),
   basic: opt(obj({ ability: str, aim: opt(enm(TARGET_POLICIES)), visualKey: opt(str) })),
   power: opt(obj({ attackScale: arr(num({ min: 0, max: 1e6 }), 1, 10), troopInfluence: num({ min: 0, max: 1 }) })),
   actions: opt(arr(rule('bkitAction'), 1, 4)), duration: opt(num({ min: 0, max: 600 })), uses: opt(count1),
@@ -567,7 +568,10 @@ export function requiredAhead(content, stage, loadout, squadZ = 0) {
   const reach = id => abilityReach(content.l2, id), def = (ns, id) => content.battle.require(ns, id).data;
   let need = Math.max(...weaponAbilities(def('bweapon', loadout.weapon)).map(reach));
   for (const k of loadout.specials) for (const a of specialAbilities(def('bspecial', k))) need = Math.max(need, reach(a));
-  if (loadout.hero !== undefined) for (const a of kitVariants(def('bhero', loadout.hero)).flatMap(kitAbilities)) need = Math.max(need, reach(a));
+  if (loadout.hero !== undefined) for (const k of kitVariants(def('bhero', loadout.hero))) {
+    const lead = Math.max(0, heroDepthOffset(k.formation, SQUAD_R_CAP));
+    for (const a of kitAbilities(k)) need = Math.max(need, lead + reach(a));
+  }
   for (const k of loadout.supports ?? []) for (const a of kitVariants(def('bsupport', k)).flatMap(kitAbilities)) need = Math.max(need, reach(a));
   // Barricade / restore facilities have no L2 source (no ability): nothing of theirs reaches ahead (E05-C).
   for (const f of loadout.facilities) { const a = def('bfacility', f.def).ability; if (a !== undefined) need = Math.max(need, f.z - squadZ + reach(a)); }
