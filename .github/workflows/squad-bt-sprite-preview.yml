@@ -3,17 +3,22 @@ on:
   pull_request:
     paths:
       - 'squad/art-concepts/battle/sprite-standard/**'
+      - 'squad/art-concepts/ART-DELIVERY.json'
+      - 'squad/assets/pix/hd-sheets.js'
+      - 'squad/assets/render.js'
+      - 'squad/assets/main.js'
       - 'squad/testlab/sprites.html'
       - 'squad/testlab/sprite-std.js'
       - 'squad/testlab/combat.js'
       - 'squad/tests/ar-bt-sprite/browser.py'
+      - 'squad/tests/ar-bt-sprite/product-village.py'
       - '.github/workflows/squad-bt-sprite-preview.yml'
 permissions:
   contents: read
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,11 +43,24 @@ jobs:
             if curl -fsS http://127.0.0.1:8060/squad/ >/dev/null; then break; fi
             sleep 1
           done
-          python squad/tests/ar-bt-sprite/browser.py
+          BT_SPRITE_REVIEW_MODE=boss python -u squad/tests/ar-bt-sprite/browser.py
+          node squad/tools/battle-hd.mjs --check
+          node --input-type=module <<'JS'
+          import { HD_SHEETS } from './squad/assets/pix/hd-sheets.js';
+          const ids = Object.keys(HD_SHEETS).filter(k => k.startsWith('bboss:'));
+          if (ids.length !== 18 || ids.some(id => HD_SHEETS[id].frames.length !== 11)) throw Error('canonical registry incomplete');
+          console.log('BT-D committed product registry:', ids.join(', '));
+          JS
+          python -u squad/tests/ar-bt-sprite/product-village.py
+          BT_SPRITE_REVIEW_MODE=product python -u squad/tests/ar-bt-sprite/browser.py
+          cp squad/assets/pix/hd-sheets.js "$BT_SPRITE_REVIEW_DIR/generated-hd-sheets.js"
+          BT_SPRITE_REVIEW_MODE=legacy python -u squad/tests/ar-bt-sprite/browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: bt-sprite-browser-review
-          path: ${{ runner.temp }}/bt-sprite-review/*.png
+          path: |
+            ${{ runner.temp }}/bt-sprite-review/*.png
+            ${{ runner.temp }}/bt-sprite-review/generated-hd-sheets.js
           if-no-files-found: warn
           retention-days: 7

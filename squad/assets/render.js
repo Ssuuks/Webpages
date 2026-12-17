@@ -8,7 +8,7 @@ import { TRAP3, shutOpen, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, p
 import { HEROES, PETS, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './roster.js';
 import {isMidBossDef} from './c1.js';
 import { gateAlts } from './insight.js';
-import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets } from './pix/art.js';
+import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets, C1_BOSS_ATLAS } from './pix/art.js';
 import { PARADE_BOSS, bossLookOf, paradeFrame } from './pix/bosses.js';
 import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas, sourceRaster, combatIconRaster } from './pix/atlas.js';
 import { createHDSource } from './pix/hd.js';
@@ -919,7 +919,7 @@ export function createRenderer(cvs, opt = {}) {
      가장 오래 안 쓴 지역(지금 그리는 지역은 빼고)을 통째로 비운다(createBiomeCache — 페이지 ≤ 공용 3장 + BIOME_KEEP장, 예전에는 다 돌면 8장).
      셋: 지금 지역 + 미리 굽는 다음 지역 + 하나 더(이어하기가 다음·지금 지역을 차례로 부를 때 아직 앞 판 지역을 그리고 있어도 다음 지역이 밀려나지 않게) */
   const BIOME_KEEP = 3;
-  const biomeCache = createBiomeCache(atlas, BIOME_KEEP, { ready, sheetsOf: biomeSheets, groupOf: biomeGroup, now: () => curBid, before: (names) => Promise.race([hdSrc.load(names), new Promise((r) => setTimeout(r, 1500))]) });   // 원본이 멈춰도 지역 굽기를 막지 않는다
+  const biomeCache = createBiomeCache(atlas, BIOME_KEEP, { ready, sheetsOf: (bid) => [...new Set([...biomeSheets(bid), ...hdSrc.names().filter(n => C1_BOSS_ATLAS[n] === bid)])], groupOf: biomeGroup, now: () => curBid, before: (names) => Promise.race([hdSrc.load(names), new Promise((r) => setTimeout(r, 1500))]) });   // 원본이 멈춰도 지역 굽기를 막지 않는다
   let touchedBid = '';
   /* 지역 원경·중경·도로 판(AP-BT P02~P06): 그 지역을 처음 준비하거나 그릴 때 한 번 받아 땅에 건넨다. 오기 전·못 받으면 예전 지형 */
   const envAsked = new Set(), envReady = new Map();
@@ -3404,9 +3404,14 @@ export function createRenderer(cvs, opt = {}) {
   }
 
   /* ---------- 보스 ---------- */
-  function bossFrame(s, b) {
+  function bossFrame(s, b, objectArt = false) {
     const B = FR.boss;
     if (b.hp <= 0) return B.dead[0];
+    if (objectArt) {
+      if ((s.bossPatternFired ?? []).some(at => at > s.t)) return B.slam[0];
+      const warning = (s.newTelegraphs ?? []).find(t => t.source === 'boss' && t.at >= s.t);
+      if (warning) return warning.kind === 'summon' ? B.roar[((time * 8) | 0) & 1] : B.windup[0];
+    }
     if (time - bossImpactT < 0.28) return B.slam[0];
     if (b.slam) return B.windup[0];
     if (b.dash && !b.dash.go) return B.roar[((time * 8) | 0) & 1];   // 93절: 돌진을 겨누는 동안 씩씩거린다
@@ -3436,6 +3441,15 @@ export function createRenderer(cvs, opt = {}) {
     if (b.stun > 0) return P.walk[0];
     return P.walk[(s.t*4|0)&3];
   }
+  // Product object binding and isolated BG3 previews share the same fallback.
+  function bossSprite(s,b) {
+    const def=b?.def,mid=isMidBossDef(def);
+    const bs0=skinOf(mid?'brute':'boss',curBid),base=atlas.has(bs0)?bs0:(mid?'brute':'boss');
+    const candidate=previewBodyOf(def);
+    const objectArt=!candidate&&atlas.hdOn&&Object.hasOwn(C1_BOSS_ATLAS,def)&&atlas.isHD(def);
+    const body=candidate?.sheet||(objectArt?def:(mid?base:bossBody(s,base)));
+    return {mid,base,body,candidate,objectArt,parade:body===PARADE_BOSS};
+  }
   function drawBoss(s, b, lag, bio) {
     const walking = b.hp > 0 && !b.clash && !(b.stun > 0) && !b.dash;   // 넉백으로 비틀거리는 동안 · 돌진(겨누기 · 들이받기 — 93절) 중에는 걸음으로 앞당겨 그리지 않는다
     let z = walking ? b.z + b.walk * (b.enraged ? 1.25 : 1) * lag : b.z;
@@ -3455,12 +3469,7 @@ export function createRenderer(cvs, opt = {}) {
         ctx.fillRect(Math.round(cx + Math.cos(a) * rx - d / 2), Math.round(cy + Math.sin(a) * ry - d / 2), d, d);
       }
     }
-    // Interim distinct animated body; final six midboss sheets belong to BT-S.
-    const mid = isMidBossDef(b.def);
-    const bs0 = skinOf(mid?'brute':'boss', curBid), bs = atlas.has(bs0) ? bs0 : (mid?'brute':'boss');
-    const candidate = previewBodyOf(b.def);
-    const body = candidate?.sheet || (mid ? bs : bossBody(s, bs));
-    const parade = body === PARADE_BOSS;
+    const {mid,base:bs,candidate,body,objectArt,parade}=bossSprite(s,b);
     const sh = atlas.sheet(body);
     const want = (P.s * (mid?5.2:6.4)) / (sh.frames[0][0].h - 2);
     const st = pickStep(Math.min(1, want), lodBoss, STEPS4);
@@ -3492,10 +3501,10 @@ export function createRenderer(cvs, opt = {}) {
       rays(px, py - 3 * P.s, 10, 1.2 * P.s, (2.5 + 9 * k) * P.s, time * 0.9, '#FFF4B0', 0.35 + 0.5 * k);
       glow(px, py - 3 * P.s, (2.5 + 3 * k) * P.s, (2.5 + 3 * k) * P.s, '#FFFFFF', 0.3 + 0.5 * k);
     }
-    const fr = candidate && !mid ? previewBossPose(s,b,candidate.roles) : bossFrame(s,b);
+    const fr = candidate && !mid ? previewBossPose(s,b,candidate.roles) : bossFrame(s,b,objectArt);
     // 피격: 흰 실루엣을 반투명(50%)으로 덧칠, 0.5초에 한 번(V9). 쓰러질 때의 두 번 번쩍임도 움직임 줄이기면 끈다(T10)
     const dt0 = bossDeath ? time - bossDeath.t0 : 9;
-    const spriteFrame = mid ? (fr < 4 ? fr : 1) : parade ? paradeFrame(fr, b.hp / b.max, dt0) : fr;
+    const spriteFrame = mid && !objectArt ? (fr < 4 ? fr : 1) : parade ? paradeFrame(fr, b.hp / b.max, dt0) : fr;
     if (opt.bg3Pilot && candidate) previewBossFrame = {def:b.def,sheet:body,frame:spriteFrame};
     const white = b.hp > 0 ? flashBoss.on(-1, b.hitT, s.t, time, reduce) : !reduce && !!bossDeath && (dt0 < 0.05 || (dt0 > 0.4 && dt0 < 0.45));
     const scale = projectedScale(want);
@@ -3507,11 +3516,11 @@ export function createRenderer(cvs, opt = {}) {
     if (white) {
       const ga = ctx.globalAlpha;
       ctx.globalAlpha = ga * 0.5;
-      atlas.draw(ctx, parade || candidate ? body : bs, spriteFrame, px, py, 0, 'white', scale);
+      atlas.draw(ctx, objectArt || parade || candidate ? body : bs, spriteFrame, px, py, 0, 'white', scale);
       ctx.globalAlpha = ga;
     }
     // 정예(5의 배수)·대왕(10의 배수): 머리에 왕관(자세마다 자리, 줄인 단계면 그 배율로) + 기운 반짝이 — 그림만
-    const tier = parade || mid ? null : BOSS_TIER[bossTag];
+    const tier = objectArt || parade || mid ? null : BOSS_TIER[bossTag];
     if (tier) {
       const c = BOSS_CROWN[bs] && BOSS_CROWN[bs][fr];
       if (!candidate && c && atlas.has(tier.crown)) atlas.draw(ctx, tier.crown, c[2], px + c[0] * scale, py + c[1] * scale, 0, bossTag === 'hard' ? curBid : '', scale);
@@ -5245,10 +5254,8 @@ export function createRenderer(cvs, opt = {}) {
       const xx = BW + 30 - (((i * 53 + time * 420) % (BW + 60)));
       ctx.fillRect(Math.round(xx) + slide, yy, 14 + (i % 3) * 8, 1);
     }
-    const mid = isMidBossDef(s.boss?.def);
-    const bs0 = skinOf(mid?'brute':'boss', curBid), bs = atlas.has(bs0) ? bs0 : (mid?'brute':'boss');
-    const body = previewBodyOf(s.boss?.def)?.sheet || (mid ? bs : bossBody(s, bs));
-    const pose = mid ? 1 : FR.boss.roar[((time * 8) | 0) & 1];
+    const {mid,body,objectArt}=bossSprite(s,s.boss);
+    const pose = mid && !objectArt ? 1 : FR.boss.roar[((time * 8) | 0) & 1];
     const fr = atlas.get(body, body === PARADE_BOSS ? paradeFrame(pose) : pose, 3);
     const bx = slide + BW - 8 - fr.w, by = y0 + hh - 3 - fr.h;
     ctx.drawImage(fr.img, fr.sx, fr.sy, fr.w, fr.h, bx, Math.max(y0 + 1, by), fr.w, fr.h);
