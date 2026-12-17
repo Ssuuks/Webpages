@@ -18,7 +18,7 @@ import {createBG3PilotSource} from '../../testlab/bg3.js';
 import {ENGINE,FRAMES,INFANTRY_MATRIX,INFANTRY_ANIMATION,infantrySource} from '../../testlab/bg3-infantry.js';
 import {matrixHDSource} from '../../assets/pix/matrix.js';
 import {hdSheetSource} from '../../assets/pix/atlas.js';
-import {advanceFireFrame,formGeom,crowdArrange,formPositions,TIER,bg3LooseArrange,bg3LooseTarget} from '../../assets/render.js';
+import {advanceFireFrame,formGeom,crowdArrange,formPositions,TIER,TROOP_ART_SCALE,bg3LooseArrange,bg3LooseTarget} from '../../assets/render.js';
 test('BG3-02 preoutlined eight-frame matrix is accepted at native HD3 size',()=>{
   assert.deepEqual([ENGINE,FRAMES],[42,8]);
   const src=infantrySource();
@@ -85,6 +85,31 @@ test('BG3-02 existing crowd keeps sprite size and compresses slots in a fixed fo
   }
   // Row topology changes at different counts; minimum gap is not monotonic.
   assert.ok(dense[2]<dense[1] && dense[3]<=dense[2]);
+});
+
+test('BG3 150% allied art keeps fixed scale and reduces only dense visual slots',()=>{
+  assert.equal(TROOP_ART_SCALE,1.5);
+  for(const ppm of [12,16,20]){
+    for(const n of [1,10,11,13,50,100,205,500,1000]){
+      const R=Math.min(2.4,.35+.18*Math.sqrt(n));
+      const g=formGeom(R,ppm,10,11,ppm+1),comp=[n,0,0,0];
+      for(const arrange of [s=>crowdArrange(n,g,s),s=>bg3LooseArrange(n,g,comp,s)]){
+        const base=arrange(1),large=arrange(TROOP_ART_SCALE),pos=formPositions(large,g);
+        assert.equal(large.artScale,TROOP_ART_SCALE);
+        assert.equal(pos.length,large.count);
+        assert.ok(large.count<=base.count && large.count<=n);
+        if(n<=12)assert.equal(large.count,n);
+        if(n>=50)assert.ok(large.count<base.count);
+        assert.equal(pos.reduce((sum,p)=>sum+1,0),large.count);
+        assert.ok(pos.every(p=>p.scale===1 && Number.isFinite(p.x) && Number.isFinite(p.z) && Math.abs(p.x)<=g.R+1e-8 && Math.abs(p.z)<=g.D+1e-8));
+        if(large.loose)for(const [i,p] of pos.entries()){
+          const q=bg3LooseTarget(p,g,i+1);
+          assert.ok(Math.abs(q.x)<=g.R+1e-8 && Math.abs(q.z)<=g.D+1e-8);
+          assert.deepEqual(bg3LooseTarget(p,g,i+1),q);
+        }
+      }
+    }
+  }
 });
 
 test('BG3-02 natural gait keeps two transparent center pixels and modest stance',()=>{
