@@ -128,3 +128,15 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
   }
   return {consume,muzzle,world,reset,options,bodyLook:shape=>projectileLook(shots.get('body')?.source??{source:'body'},shape),shotAge:(owner,now)=>shots.has(owner)?now-shots.get(owner).at:Infinity,bodyShotAge:now=>shots.has('body')?now-shots.get('body').at:Infinity,bodyOptions:(key,base)=>options(shots.get('body')?.source??{source:'body'},key,base),launchBlend:(id,now)=>born.has(id)?Math.max(0,Math.min(1,1-(now-born.get(id))/.20)):0};
 }
+
+// Product only: projected BR screens own source IDs and weapon definitions.
+// The older visual-only screens (title, legacy bridge before projection) keep their renderer.
+export function productVfxActive(screen,quality='high'){
+  return quality!=='low'&&Number.isInteger(screen?.tick)&&Array.isArray(screen?.battleHostileShots);
+}
+// Preserve existing distinctive body ammunition/hero gold/critical visuals until their
+// individual R11 mappings have been accepted. Never substitute a generic tracer for them.
+export function productProjectileVfxAllowed(b,{ammo,gold}={}){
+  return !b?.c&&!(b?.source==='body'&&(ammo||gold));
+}
+export const PRODUCT_VFX_API=Object.freeze({createVfxBinding,projectileLook,spriteMuzzleOffset,draw,gunMuzzle});

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {shotgunInfantrySource,infantrySource,needsShotgunSource,shotgunPilotSheets} from '../../testlab/bg3-infantry.js';
 import {draw,gunMuzzle,effectDuration} from '../../assets/pix/bg3-vfx.js';
-import {projectileLook,createVfxBinding,ownerVfxOptions,spriteMuzzleOffset} from '../../assets/pix/bg3-vfx-binding.js';
+import {projectileLook,createVfxBinding,ownerVfxOptions,spriteMuzzleOffset,productVfxActive,productProjectileVfxAllowed,PRODUCT_VFX_API} from '../../assets/pix/bg3-vfx-binding.js';
 test('R11 provisional looks use projected owner and weapon',()=>{
   assert.equal(projectileLook({source:'hero',sourceDef:'bhero:mungchi'}),'pistol');
   assert.equal(projectileLook({source:'hero',sourceDef:'bhero:fox'}),null);
@@ -104,4 +104,21 @@ test('shotgun source is prepared only for selected shotgun with VFX enabled',()=
   }
   assert.equal(needsShotgunSource('rifle'),false);
   assert.equal(needsShotgunSource('shotgun'),true);
+});
+
+test('production VFX uses BR projections, preserving legacy screens and low quality',()=>{
+  const projected={tick:0,battleHostileShots:[]};
+  assert.equal(productVfxActive(projected),true);
+  assert.equal(productVfxActive(projected,'low'),false);
+  assert.equal(productVfxActive({tick:0}),false);
+  assert.equal(productVfxActive({battleHostileShots:[]}),false);
+  assert.equal(productVfxActive(null),false);
+  const body={source:'body'}, hero={source:'hero'};
+  assert.equal(productProjectileVfxAllowed(body),true);
+  assert.equal(productProjectileVfxAllowed(body,{ammo:'shock'}),false);
+  assert.equal(productProjectileVfxAllowed(body,{gold:true}),false);
+  assert.equal(productProjectileVfxAllowed(hero,{ammo:'shock',gold:true}),true);
+  assert.equal(productProjectileVfxAllowed({...hero,c:true}),false);
+  assert.equal(PRODUCT_VFX_API.createVfxBinding,createVfxBinding);
+  assert.equal(PRODUCT_VFX_API.projectileLook,projectileLook);
 });
