@@ -38,6 +38,47 @@ function run(bt, n, input) { const cues=[]; for(let i=0;i<n && !bt.result();i++)
 const mod = (bt, ...keys) => bt.command({kind:'setMods',add:keys.map(k=>({mod:'bmod:ally-' + k,src:'test:' + k}))});
 const post = { z:15, x:0, def:'bfoe:ab-target' };
 
+test('HR2 central hero formation follows real L2 coordinates, radius and drag; supports stay at center',()=>{
+  for(const h of heroes){
+    const id='bhero:'+h, front=['mungchi','fox','newt'].includes(h), sign=front?1:-1;
+    const b=make({loadout:{hero:id,supports:['bsupport:bori'],...(h==='click'?{referenceTroops:10}:{})}});
+    const check=()=>{
+      const v=b.view(), st=b.state(), p=b.l2view().entity(st.forces.hero.l2);
+      assert.equal(v.hero.x,p.x);assert.equal(v.hero.z,p.z);
+      assert.equal(p.x,st.squad.x);
+      assert.ok(Math.abs(p.z-st.squad.z-sign*(0.55*radiusOf(st.squad.shapeN)+0.8))<1e-9);
+      assert.equal(p.hittable,false);
+      const support=b.l2view().entity(st.forces.supports[0].l2);
+      assert.equal(support.x,st.squad.x);assert.equal(support.z,st.squad.z);
+    };
+    check();
+    for(const n of [50,200]){
+      assert.ok(b.command({kind:'grantTroops',n:n-b.state().squad.n}).ok);
+      run(b,2,{tx:2});check();
+    }
+    const copy=restoreBattle({content:C,checkpoint:structuredClone(b.checkpoint())});
+    assert.deepEqual(copy.view().hero,b.view().hero);
+    for(let i=0;i<12;i++){b.step({tx:-2});copy.step({tx:-2});assert.equal(b.digest(),copy.digest());}
+    check();
+  }
+});
+test('HR2 actual front hero attack reaches ahead from formation position, not squad center',()=>{
+  const b=make({stage:{foes:[{...post,z:4.8}]},loadout:{hero:'bhero:fox'}});
+  run(b,60);
+  const h=b.state().forces.hero;
+  const damage=b.l2view().ledger()[h.l2].byAbility['l2ability:ally-basic-fox']?.damage??0;
+  assert.ok(damage>0,'front offset must make the enemy reachable by the actual basic attack');
+});
+test('HR2 rear Bori retains self-centered heal overlap with squad at capped formation radius',()=>{
+  const b=make({loadout:{hero:'bhero:bori'}});
+  assert.ok(b.command({kind:'grantTroops',n:190}).ok);run(b,2);
+  const v=b.view(),h=b.state().forces.hero;
+  assert.ok(v.hero.z<v.squad.z);
+  const ab=C.l2.require('l2ability','l2ability:ally-hero-bori').data;
+  assert.ok(Math.abs(v.hero.z-v.squad.z)<ab.shape.radius.value);
+  assert.equal(b.l2view().entity(h.l2).hittable,false);
+});
+
 test('AB01 production compile and 35 battle bindings; Click retention remains external', () => {
   assert.equal(Object.keys(bindings).length,35);
   assert.equal(bindings['support:click'],undefined);
