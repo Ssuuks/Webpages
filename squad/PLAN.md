@@ -113,6 +113,14 @@
 
 - [ ] **BT-AI-FUTURE — 전투 AI·근접 교전 개선 아이디어** (2026-12-17 사용자 결정, 보류): 횡추적·이동속도 조정(#490)의 후속 후보인 가감속·선회·간격 유지·유형별 전술 이동과 일반 적 지속 근접전을 [BT 작업판 §5](work/product-design/BT-COMBAT-PRODUCT-PLAN.md#5-bt-ai-future--전투-개선-아이디어-백로그)에 보존한다. #489의 기존 확대 일정은 폐기하고 별도 착수 승인 전 구현하지 않는다. 현재 P01 제품 완성, BG3 및 #490 검증의 선행/종료 조건이 아니다. 담당: 전투 설계/엔진/테스트.
 
+- [ ] **X-E7/X-E8 — 쪽지 능력 후속·딸깍 연구자 방향** (기존 비활성): [#165](https://github.com/Ssuuks/Webpages/pull/165)의 일반/원정 함정 해체·고정 방어 시설 활용 강화, [#171](https://github.com/Ssuuks/Webpages/pull/171)의 딸깍 공학 캐릭터성 보강 대 별도 과학자 비교를 [기존 계획 아카이브](PLAN-ARCHIVE-20261211.md#0-작업판)와 원본 PR에 보존한다. 기존 설정·수치·출시 범위 변경 없음. 담당: 서사/전투 설계.
+
+- [ ] **BG3-09 HUD 비교 이력** (보관): Test Lab 배치 초안 [#487](https://github.com/Ssuuks/Webpages/pull/487)은 본편 HUD가 머지된 [#492](https://github.com/Ssuuks/Webpages/pull/492)로 대체. 하단 정보와 가독성 비교가 필요할 때만 [#487](https://github.com/Ssuuks/Webpages/pull/487)을 참고하며 옛 파일럿을 제품에 재적용하지 않는다. 담당: 전투 UX.
+
+- [ ] **QA-LEGACY-REUSE — 과거 독립 시험 원본** (재사용 후보): [#139](https://github.com/Ssuuks/Webpages/pull/139)의 [모바일 마을 배경·입력 차단·출격 시험](https://github.com/Ssuuks/Webpages/blob/a5ec9aa9f6fdffde13c169e4c1701fe179fe7552/squad/tests/town-flow.mjs)은 제품 [#138](https://github.com/Ssuuks/Webpages/pull/138) 머지와 별개. [#373](https://github.com/Ssuuks/Webpages/pull/373)의 [S9 잔여 25 ID 시험](https://github.com/Ssuuks/Webpages/blob/04e2d893fba50f059e0589f20335188fce8a4d14/squad/tests/ar-s9-residual/unit.mjs) 및 [모바일 증거 스크립트](https://github.com/Ssuuks/Webpages/blob/04e2d893fba50f059e0589f20335188fce8a4d14/squad/tests/ar-s9-residual/mobile.py)는 제품 [#366](https://github.com/Ssuuks/Webpages/pull/366) 머지와 별개다. 반쪽 톱날 F04-25와 실제 화면 범위 등은 현행 계약으로 필요시 검증한다. 이관·통과를 뜻하지 않음. 담당: QA/엔진.
+
+- **CD01/CD-E03 분석 참고** (보관): [#295](https://github.com/Ssuuks/Webpages/pull/295)의 [AS-IS 70항목 목록](https://github.com/Ssuuks/Webpages/blob/e19dd0fe07553035610945bfa664dd2a9b4237c8/squad/work/combat-design/ASIS-COMBAT-INVENTORY.md)·[전투 규칙 분석](https://github.com/Ssuuks/Webpages/blob/e19dd0fe07553035610945bfa664dd2a9b4237c8/squad/work/combat-design/ASIS-COMBAT.md), [#302](https://github.com/Ssuuks/Webpages/pull/302)의 [E03 인수 색인](https://github.com/Ssuuks/Webpages/blob/e1808e37aee521498abcf3c546594cb3d9ccf6bb/squad/work/combat-design/CD-E03-INPUT.md)을 보존한다. 과거 분석 시점의 참고이며 최신 구현 기준이나 실행 검증으로 간주하지 않는다. 담당: 전투 설계.
+
 ## 1. 지키는 것
 
 | 약속 | 어떻게 지키나 |
