@@ -28,3 +28,9 @@
 - 기존 초상, 제품 납품 상태, 공개 조건 및 runtime binding은 변경하지 않는다. 제품용 crop/anchor/압축/실표시는 별도 검증한다.
 
 - **애니메이션 후처리:** [공통 아트 제작 지침](../../../work/base-remaster/ART-PIPELINE.md#애니메이션-제작용-후처리--2026-12-14-사용자-결정) 및 [animated-webp-cleaner Skill](../../../../.agents/skills/animated-webp-cleaner/SKILL.md) 적용. 승인 Clean 기반 모션의 원본 크기·프레임·시간 유지; 제품 규격·납품 승격은 U02 이후 별도.
+
+## BG3 HD3 도트 원화 — 사용자 지정 (2026-12-18)
+
+- **채택 원본**: [4방향 원본](../../bg3-sd-roster-v2/engine-pilots/nabi/four-direction-source.png) · [전진 걷기 8프레임 원본](../../bg3-sd-roster-v2/engine-pilots/nabi/forward-walk-source.png). 두 파일은 도트 원화 원본이며 제품 에셋으로 직접 바인딩하지 않는다.
+- **HD3 Test Lab 파일럿**: [파일럿 기록](../../bg3-sd-roster-v2/engine-pilots/nabi/README.md) · [후보 데이터](../../../testlab/bg3-nabi-pilot.js). V23 팔레트 파생 전진 걷기 8프레임만 `hero_nabi` 걷기 슬롯에 연결한다. 4방향 시트는 참조용이며 나머지 행동 7프레임과 제품 바인딩은 유지한다.
+- 원본·파생 SHA, 상태와 엔진 매핑은 [제작 manifest](manifest.json)의 `entries` 및 `bg3EnginePilot`에 기록한다.
