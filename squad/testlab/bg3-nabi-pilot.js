@@ -12,7 +12,15 @@ export function nabiHero64Source() {
   const base=hero64PaddingPilot('hero_nabi');
   const walk=hero64MatrixSource({frames:WALK_FRAMES,palette:WALK_PALETTE});
   if(!base||walk.frames.length!==8||base.frames.length!==15)throw new Error('Nabi frame contract mismatch');
-  const data=base.px.data.slice(), bytesPerCell=66*66*4;
-  for(let i=0;i<8;i++)data.set(walk.px.data.subarray(i*bytesPerCell,(i+1)*bytesPerCell),i*bytesPerCell);
+  const data=base.px.data.slice(), frameWidth=66, frameRowBytes=frameWidth*4;
+  if(walk.px.w!==walk.frames.length*frameWidth||walk.px.h!==frameWidth||
+     base.px.w!==base.frames.length*frameWidth||base.px.h!==frameWidth)throw new Error('Nabi matrix dimensions mismatch');
+  // Matrix frames share a horizontal atlas row. Copy each frame row into the
+  // matching destination row; a linear per-frame byte slice crosses rows.
+  for(let i=0;i<walk.frames.length;i++)for(let y=0;y<frameWidth;y++){
+    const from=(y*walk.px.w+i*frameWidth)*4;
+    const to=(y*base.px.w+i*frameWidth)*4;
+    data.set(walk.px.data.subarray(from,from+frameRowBytes),to);
+  }
   return {...base,px:{...base.px,data},frames:base.frames,walkFPS:10,normalizedFromSha256:NABI_WALK_SOURCE_SHA256};
 }
