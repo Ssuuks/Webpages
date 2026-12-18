@@ -171,6 +171,9 @@ def scenario(browser, base, width, height, css=None):
                 else:
                     page.wait_for_timeout(250)
             elif visible('#storyVN [data-vn="next"]'):
+                if "vn" not in shots:
+                    page.wait_for_timeout(600)
+                    shot("vn", "#storyVN")
                 page.locator('#storyVN [data-vn="next"]').first.tap(timeout=3000)
             elif visible("#storySkip"):
                 tap("#storySkip")
@@ -180,6 +183,7 @@ def scenario(browser, base, width, height, css=None):
                 page.wait_for_timeout(250)
         page.wait_for_function("window.__squad?.mode === 'play'", timeout=5000)
         page.wait_for_timeout(1500)
+        shot("battle", "#hud")
         tap("#btnPause")
         page.locator("#scrPause").wait_for(state="visible")
         shot("pause", "#scrPause")
@@ -202,6 +206,31 @@ def scenario(browser, base, width, height, css=None):
         shot("hero", "#scrHero")
     step("hero", hero)
 
+    def result():
+        # Finish the saved L2 run with the existing verification bot (window.__squad.auto,
+        # already used by tests/town-flow.mjs) to reach the real result screen.
+        clear_notices()
+        if visible("#scrHero"):
+            tap("#heroBack")
+        page.locator("#resumeGo").wait_for(state="visible", timeout=4000)
+        tap("#resumeGo")
+        page.wait_for_function("window.__squad?.mode === 'pause'", timeout=8000)
+        page.evaluate("window.__squad.auto = true")
+        tap("#pResume")
+        for _ in range(900):
+            if visible("#scrResult"):
+                break
+            if visible("#scrPick") and "pick" not in shots:
+                shot("pick", "#scrPick")
+            if visible("#guide"):
+                page.wait_for_timeout(350)
+                page.locator("#guideOk").tap(timeout=3000)
+            page.wait_for_timeout(200)
+        page.locator("#scrResult").wait_for(state="visible", timeout=2000)
+        page.wait_for_timeout(1200)
+        shot("result", "#scrResult")
+    step("result", result)
+
 
     def second_tab():
         nonlocal page
@@ -223,6 +252,52 @@ def scenario(browser, base, width, height, css=None):
 
     if errors:
         log("warning", f"{width}x{height} {base} page errors: {errors[:3]}")
+    context.close()
+
+    # Settled village (existing owner fixture through L15, as in dev/ux-r/mobile-review.py).
+    context = browser.new_context(viewport={"width": width, "height": height},
+                                  device_scale_factor=2, is_mobile=True, has_touch=True,
+                                  service_workers="block", reduced_motion="reduce")
+    page = new_page()
+
+    def village():
+        page.goto(base + "dev/ux-r/test-prime")
+        page.evaluate(PRIME, 15)
+        page.goto(base, wait_until="domcontentloaded")
+        page.wait_for_function("window.__squad?.mode === 'landing'")
+        tap("#landingPlay")
+        page.wait_for_function("window.__squad?.mode === 'title'")
+        clear_notices()
+        page.locator("#scrTown[data-static-village]").wait_for(state="visible")
+        page.wait_for_timeout(600)
+        shot("village", "#scrTown")
+        if visible("#raidBand"):
+            tap("#raidBand")
+            page.locator("#scrRaid").wait_for(state="visible")
+            shot("raid", "#scrRaid")
+            tap("#scrRaid [data-back]")
+        for group, name, sel in (("social", "social", "#scrSocial"), ("administration", "admin", "#scrDeco")):
+            tap(f'[data-group="{group}"]')
+            page.locator(sel).wait_for(state="visible")
+            page.wait_for_timeout(300)
+            shot(name, sel)
+            tap(f'{sel} [data-back="title"]')
+        vn = page.locator("#storyVN")
+        try:
+            vn.wait_for(state="visible", timeout=1600)
+        except PWTimeout:
+            pass
+        if vn.is_visible():
+            page.wait_for_timeout(600)
+            shot("vn-town", "#storyVN")
+            for _ in range(80):
+                if not vn.is_visible():
+                    break
+                page.locator('#storyVN [data-vn="next"]').tap()
+        tap('[data-group="operations"]')
+        page.locator("#scrLevels").wait_for(state="visible")
+        shot("operations", "#scrLevels")
+    step("village", village)
     context.close()
     return shots, metrics
 
@@ -258,7 +333,7 @@ with sync_playwright() as pw:
             composite(browser, width, height, [(label, shots.get(name)) for label, shots, _ in runs], name)
         if width == 390:
             for label, _, metrics in runs:
-                for screen in ("pause", "tab-notice", "resume", "card", "settings", "landing", "hero"):
+                for screen in ("pause", "tab-notice", "resume", "card", "settings", "landing", "hero", "result", "vn", "battle", "village"):
                     if screen in metrics:
                         log("notice", f"{label} {screen} {json.dumps(metrics[screen], ensure_ascii=False)[:900]}")
         print(f"{width}x{height}: {len(names)} screens, columns={[r[0] for r in runs]}")
