@@ -2246,11 +2246,13 @@ export function createRenderer(cvs, opt = {}) {
   const face = { ax: 0, ay: 0, bx: 0, by: 0, cx: 0, cy: 0, dx: 0, dy: 0, s: 0, d: 0 };
   /* AP-BT 필드 그림(벽·문·셔터·철창·상자·보상 상자): 기존 투영 범위(윗면 꼭대기 ~ 앞면 바닥)에 맞춰 그린다. 판정·크기는 그대로. 그림이 없으면 false.
      그림은 바탕 면 대신이다 — 금·자국·숫자·포로는 그 위에 그린다. 맞는 순간은 앞면을 밝게 덮는다(예전 그림의 밝아지는 면과 같은 뜻) */
-  const fieldSprite = (key, top, hit) => {
+  const fieldSprite = (key, top, hit, silhouette = false) => {
     const x = Math.round(face.ax), y = Math.round(top.ty), w = Math.max(1, Math.round(face.bx - face.ax)), h = Math.max(1, Math.round(face.ay - top.ty));
-    if (!(fieldArt.fill(ctx,key,x,y,w,h) || atlas.fill(ctx, 'bt_field_' + (key === 'lucky' ? 'reward_crate' : key), 0, x, y, w, h))) return false;
-    if (hit) { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(x, Math.round(face.dy), w, Math.max(1, Math.round(face.ay - face.dy))); }
-    return true;
+    if (hit && silhouette) { ctx.save(); ctx.filter = 'brightness(1.5)'; }
+    const drawn = fieldArt.fill(ctx,key,x,y,w,h) || atlas.fill(ctx, 'bt_field_' + (key === 'lucky' ? 'reward_crate' : key), 0, x, y, w, h);
+    if (hit && silhouette) ctx.restore();
+    if (drawn && hit && !silhouette) { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(x, Math.round(face.dy), w, Math.max(1, Math.round(face.ay - face.dy))); }
+    return drawn;
   };
   function vface(x0, x1, y0, y1, z) {
     if (!project(view, x0, y0, z)) return false;
@@ -2883,13 +2885,14 @@ export function createRenderer(cvs, opt = {}) {
     const hit = s.t - p.hitT < 0.1;
     const jit = hit && !reduce ? ((f60 & 2) ? 1 : -1) : 0;   // 맞는 동안 1px 흔들린다
     if (jit) ctx.translate(jit, 0);
-    ctx.fillStyle = '#F0C27E';
-    trap(face.dx, face.cx, face.dy, top.tL, top.tR, top.ty);
-    ctx.fillStyle = hit ? '#DDA066' : '#C98A4E';
-    trap(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy);
     const w = face.bx - face.ax, h = face.ay - face.dy;
     const skin = p.reward?.type === 'lucky' ? 'lucky' : p.reward?.type && p.reward.type !== 'men' ? 'reward_crate' : 'crate';
-    if (!fieldSprite(skin, top, hit)) {
+    // Transparent sprite corners (also during hit flash) must show the road, not the legacy box.
+    if (!fieldSprite(skin, top, hit, true)) {
+      ctx.fillStyle = '#F0C27E';
+      trap(face.dx, face.cx, face.dy, top.tL, top.tR, top.ty);
+      ctx.fillStyle = hit ? '#DDA066' : '#C98A4E';
+      trap(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy);
       ctx.fillStyle = '#8E5A30';
       for (let i = 1; i < 4; i++) ctx.fillRect(Math.round(face.ax), Math.round(face.ay - (h * i) / 4), Math.round(w), 1);
       ctx.fillStyle = '#FFE08A';
