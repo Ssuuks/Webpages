@@ -200,6 +200,8 @@ let resultShown = false;
 let terminalRetry = null;  // 확정하지 못한 종료 결과(이 탭이 들고 있다 · 같은 명령 ID로 다시 저장)
 let frameTimes = [];
 let autoLow = false;
+let lowWatch = false, lowGrace = 0;          // 자동 저사양: 이어지는 플레이 프레임만 보고, 들어온 직후(준비·로딩)는 뺀다
+const lowSorted = new Float64Array(120);
 let wake = null;
 let par = 0;            // 이번 판 별 기준(강화·영웅 반영)
 let run = null;         // 이번 판 정보 { id, L, start, fire, support, hero, mode? } — mode 'endless'면 무한모드(L은 그 구간의 가상 레벨)
@@ -1559,7 +1561,7 @@ function renderSet() {
     input.addEventListener('change', async () => {
       const checked = input.checked;
       const r = await act({ type: 'app.settings', key: it.id, value: checked });
-      if (r.ok && it.id === 'low' && !checked) { autoLow = false; frameTimes = []; }
+      if (r.ok && it.id === 'low' && !checked) { autoLow = false; frameTimes = []; lowWatch = false; }
       applySettings();
       if (mode === 'set') renderSet();
       if (r.ok) sfx.click(); else if (!r.storage) sfx.deny();
@@ -4655,15 +4657,21 @@ function frame(now) {
     renderer.draw(idleState, 0, dtReal, 0);
   }
   updateTips(now);
-  // 프레임이 계속 느리면 저사양으로
+  // 프레임이 계속 느리면 저사양으로. 판에 들어오거나 멈췄다 돌아온 뒤 1초(준비·이미지 로딩 끊김)는 세지 않고,
+  // 이어지는 플레이 프레임 120개의 중앙값으로 본다 — 몇 번 끊긴 프레임만으로는 바뀌지 않고, 계속 느릴 때만 바뀐다
   if (mode === 'play' && !data.set.low && !autoLow) {
-    frameTimes.push(dtReal);
-    if (frameTimes.length > 120) {
-      frameTimes.shift();
-      const avg = frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length;
-      if (avg > 0.024) { autoLow = true; applySettings(); toast('느려서 저사양 모드로 바꿨어요 · 설정에서 끌 수 있어요', 3000); }
+    if (!lowWatch) { lowWatch = true; lowGrace = 1; frameTimes = []; }
+    else if (lowGrace > 0) lowGrace -= dtReal;
+    else {
+      frameTimes.push(dtReal);
+      if (frameTimes.length > 120) {
+        frameTimes.shift();
+        lowSorted.set(frameTimes); lowSorted.sort();
+        const med = (lowSorted[59] + lowSorted[60]) / 2;
+        if (med > 0.024) { autoLow = true; applySettings(); toast('느려서 저사양 모드로 바꿨어요 · 설정에서 끌 수 있어요', 3000); }
+      }
     }
-  }
+  } else lowWatch = false;
 }
 
 /* 상태가 아직 없을 때 그릴 빈 길 */
