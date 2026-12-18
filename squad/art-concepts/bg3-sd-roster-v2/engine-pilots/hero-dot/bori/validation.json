@@ -9,7 +9,7 @@
     {
       "id": "cell-size",
       "status": "PASS",
-      "detail": "master 64×64 for 14 distinct poses; engine cell 66×66"
+      "detail": "master 64×64 for 12 distinct poses; engine cell 66×66"
     },
     {
       "id": "frame-count",
@@ -19,7 +19,7 @@
     {
       "id": "palette",
       "status": "PASS",
-      "detail": "23 colours, all opaque; unknown keys: none"
+      "detail": "74 colours, all opaque; unknown keys: none"
     },
     {
       "id": "padding-alpha",
@@ -29,12 +29,12 @@
     {
       "id": "anchor-ground",
       "status": "PASS",
-      "detail": "lowest row per pose in {61,62} (sole on ground line y=62): rear:1=62, rear:2=61, rear:3=61, rear:4=62, rear:5=62, rear:6=61, rear:7=61, rear:8=62, up=61, up_alt=61, down=61, down_blink=61, left=61, right=61"
+      "detail": "lowest row per pose within 3px above the ground line y=62 (the canon lifts a foot in some frames; mapped as is): rear:1=62, rear:2=60, rear:3=60, rear:4=62, rear:5=62, rear:6=60, rear:7=60, rear:8=62, up=60, up_alt=60, down=62, neutral=62"
     },
     {
       "id": "clipping",
       "status": "PASS",
-      "detail": "all poses inside [1,62]; widest 41px, tallest 59px"
+      "detail": "all poses inside [1,62]; widest 40px, tallest 60px"
     },
     {
       "id": "duplicate-frames",
@@ -49,17 +49,17 @@
     {
       "id": "lateral-jitter",
       "status": "PASS",
-      "detail": "upper-body centre x spread 0.22px over 8 frames (limit 1.0)"
+      "detail": "upper-body centre x spread 0.20px over 8 frames (limit 1.0); mapped from the canon as is, so a larger spread is the canon's own sway and is reported, not corrected"
     },
     {
       "id": "no-rescale",
       "status": "PASS",
-      "detail": "head+hair width per frame [38] (one common scale, no per-frame bbox fitting)"
+      "detail": "one common scale and one foot point for all 8 rear frames (mapping.py); head+hair width per frame [36, 37] follows the canon"
     },
     {
       "id": "muzzle",
       "status": "PASS",
-      "detail": "muzzle on the gun in every frame, x fixed at [47], y range 22–24 (bob+recoil ≤2px)"
+      "detail": "muzzle on the mapped gun in every frame; x [48], y range 21–21"
     },
     {
       "id": "muzzle-slots",

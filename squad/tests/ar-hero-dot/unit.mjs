@@ -42,7 +42,7 @@ test('cells keep 1px transparent padding, binary alpha and the sole on the groun
       if(a&&(x===0||y===0||x===cw-1||y===ch-1))assert.fail(`frame ${i} paints padding at ${x},${y}`);
       if(a)low=Math.max(low,y);
     }
-    assert.ok(low===62||low===63,`frame ${i} lowest row ${low}`);   // master 61/62 + 1px padding
+    assert.ok(low>=60&&low<=63,`frame ${i} lowest row ${low}`);   // master 59–62 + 1px padding (canon mapped as is)
   });
 });
 
@@ -51,7 +51,7 @@ test('walk slots are the 8 approved rear frames in manifest playbackOrder, all d
   assert.deepEqual(HERO64.slots.slice(0,8),order.map(n=>`rear:${n}`));
   const walk=HERO64.slots.slice(0,8).map(n=>HERO64.art[n].join('\n'));
   assert.equal(new Set(walk).size,8);
-  assert.deepEqual(HERO64.slots.slice(13),['down','down_blink']);
+  assert.deepEqual(HERO64.slots.slice(13),['down','down']);   // no blink frame in the canon: front reused
 });
 
 test('per-frame muzzle coordinates match metadata and stay on the gun',()=>{
@@ -65,8 +65,6 @@ test('per-frame muzzle coordinates match metadata and stay on the gun',()=>{
     assert.notEqual(rows[my][mx],'.',`F${f.frame} muzzle off the sprite`);
     assert.deepEqual(f.muzzleCell,[mx+1-33,my+1-63]);
   });
-  const xs=new Set(src.aimMuzzles.slice(0,8).map(m=>m[0]));
-  assert.equal(xs.size,1);   // no lateral muzzle jitter across the advance cycle
 });
 
 test('product sheets add only hero_bori; other heroes keep their procedural sheets',async()=>{

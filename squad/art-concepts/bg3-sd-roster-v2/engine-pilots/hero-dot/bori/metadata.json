@@ -102,89 +102,89 @@
       {
         "frame": 1,
         "muzzleMaster": [
-          47,
-          24
+          48,
+          21
         ],
         "muzzleCell": [
-          15,
-          -38
+          16,
+          -41
         ]
       },
       {
         "frame": 2,
         "muzzleMaster": [
-          47,
-          22
+          48,
+          21
         ],
         "muzzleCell": [
-          15,
-          -40
+          16,
+          -41
         ]
       },
       {
         "frame": 3,
         "muzzleMaster": [
-          47,
-          22
+          48,
+          21
         ],
         "muzzleCell": [
-          15,
-          -40
+          16,
+          -41
         ]
       },
       {
         "frame": 4,
         "muzzleMaster": [
-          47,
-          23
+          48,
+          21
         ],
         "muzzleCell": [
-          15,
-          -39
+          16,
+          -41
         ]
       },
       {
         "frame": 5,
         "muzzleMaster": [
-          47,
-          24
+          48,
+          21
         ],
         "muzzleCell": [
-          15,
-          -38
+          16,
+          -41
         ]
       },
       {
         "frame": 6,
         "muzzleMaster": [
-          47,
-          22
+          48,
+          21
         ],
         "muzzleCell": [
-          15,
-          -40
+          16,
+          -41
         ]
       },
       {
         "frame": 7,
         "muzzleMaster": [
-          47,
-          22
+          48,
+          21
         ],
         "muzzleCell": [
-          15,
-          -40
+          16,
+          -41
         ]
       },
       {
         "frame": 8,
         "muzzleMaster": [
-          47,
-          23
+          48,
+          21
         ],
         "muzzleCell": [
-          15,
-          -39
+          16,
+          -41
         ]
       }
     ]
@@ -192,52 +192,90 @@
   "views": {
     "down": {
       "muzzleMaster": [
-        44.5,
-        32.5
-      ],
-      "muzzleCell": [
-        12.5,
-        -29.5
-      ],
-      "canon": "frontAction",
-      "note": "정면 공격 원화(front-action)에서 추출"
-    },
-    "up": {
-      "muzzleMaster": [
         47,
-        22
+        32
       ],
       "muzzleCell": [
         15,
-        -40
+        -30
+      ],
+      "canon": "frontAction",
+      "note": "정면 공격 원화(front-action)를 그대로 매핑"
+    },
+    "up": {
+      "muzzleMaster": [
+        48,
+        21
+      ],
+      "muzzleCell": [
+        16,
+        -41
       ],
       "canon": "rearAdvance",
       "frame": 3,
-      "note": "후면 전진 원화 F3(두 발 모음)에서 추출"
+      "note": "후면 전진 원화 F3(두 발 모음)을 그대로 매핑"
     },
-    "left": {
-      "muzzleMaster": [
-        13.0,
-        32.5
-      ],
-      "muzzleCell": [
-        -19.0,
-        -29.5
-      ],
-      "canon": null,
-      "note": "추론: 원화 없음. 정면·후면의 비례·장비로 추론, 단순 반전 아님"
+    "neutral": {
+      "muzzleMaster": null,
+      "muzzleCell": null,
+      "canon": "frontNeutral",
+      "note": "정면 기본 원화를 그대로 매핑(정체성 기준, 런타임 슬롯에는 안 씀)"
+    }
+  },
+  "missingViews": {
+    "left": "정본 없음: 만들지 않음(손으로 그리지 않는다)",
+    "right": "정본 없음: 만들지 않음(손으로 그리지 않는다)"
+  },
+  "mapping": {
+    "down": {
+      "specksRemoved": 0,
+      "holesFilled": 1,
+      "opaque": 1378
     },
-    "right": {
-      "muzzleMaster": [
-        51.0,
-        32.5
-      ],
-      "muzzleCell": [
-        19.0,
-        -29.5
-      ],
-      "canon": null,
-      "note": "추론: 원화 없음. 정면·후면의 비례·장비로 추론, 단순 반전 아님"
+    "neutral": {
+      "specksRemoved": 0,
+      "holesFilled": 2,
+      "opaque": 1479
+    },
+    "rear:1": {
+      "specksRemoved": 0,
+      "holesFilled": 1,
+      "opaque": 1328
+    },
+    "rear:2": {
+      "specksRemoved": 0,
+      "holesFilled": 0,
+      "opaque": 1312
+    },
+    "rear:3": {
+      "specksRemoved": 0,
+      "holesFilled": 0,
+      "opaque": 1348
+    },
+    "rear:4": {
+      "specksRemoved": 0,
+      "holesFilled": 0,
+      "opaque": 1347
+    },
+    "rear:5": {
+      "specksRemoved": 0,
+      "holesFilled": 1,
+      "opaque": 1332
+    },
+    "rear:6": {
+      "specksRemoved": 0,
+      "holesFilled": 0,
+      "opaque": 1328
+    },
+    "rear:7": {
+      "specksRemoved": 0,
+      "holesFilled": 0,
+      "opaque": 1341
+    },
+    "rear:8": {
+      "specksRemoved": 0,
+      "holesFilled": 0,
+      "opaque": 1333
     }
   },
   "slots": [
@@ -246,8 +284,8 @@
       "slot": "walk",
       "art": "rear:1",
       "aimMuzzle": [
-        15,
-        -38
+        16,
+        -41
       ]
     },
     {
@@ -255,8 +293,8 @@
       "slot": "walk",
       "art": "rear:2",
       "aimMuzzle": [
-        15,
-        -40
+        16,
+        -41
       ]
     },
     {
@@ -264,8 +302,8 @@
       "slot": "walk",
       "art": "rear:3",
       "aimMuzzle": [
-        15,
-        -40
+        16,
+        -41
       ]
     },
     {
@@ -273,8 +311,8 @@
       "slot": "walk",
       "art": "rear:4",
       "aimMuzzle": [
-        15,
-        -39
+        16,
+        -41
       ]
     },
     {
@@ -282,8 +320,8 @@
       "slot": "walk",
       "art": "rear:5",
       "aimMuzzle": [
-        15,
-        -38
+        16,
+        -41
       ]
     },
     {
@@ -291,8 +329,8 @@
       "slot": "walk",
       "art": "rear:6",
       "aimMuzzle": [
-        15,
-        -40
+        16,
+        -41
       ]
     },
     {
@@ -300,8 +338,8 @@
       "slot": "walk",
       "art": "rear:7",
       "aimMuzzle": [
-        15,
-        -40
+        16,
+        -41
       ]
     },
     {
@@ -309,8 +347,8 @@
       "slot": "walk",
       "art": "rear:8",
       "aimMuzzle": [
-        15,
-        -39
+        16,
+        -41
       ]
     },
     {
@@ -318,8 +356,8 @@
       "slot": "idle",
       "art": "up",
       "aimMuzzle": [
-        15,
-        -40
+        16,
+        -41
       ]
     },
     {
@@ -327,8 +365,8 @@
       "slot": "idle",
       "art": "up_alt",
       "aimMuzzle": [
-        15,
-        -40
+        16,
+        -41
       ]
     },
     {
@@ -342,8 +380,8 @@
       "slot": "cast",
       "art": "rear:3",
       "aimMuzzle": [
-        15,
-        -40
+        16,
+        -41
       ]
     },
     {
@@ -351,8 +389,8 @@
       "slot": "cast",
       "art": "rear:7",
       "aimMuzzle": [
-        15,
-        -40
+        16,
+        -41
       ]
     },
     {
@@ -360,24 +398,25 @@
       "slot": "look",
       "art": "down",
       "aimMuzzle": [
-        12.5,
-        -29.5
+        15,
+        -30
       ]
     },
     {
       "index": 14,
       "slot": "blink",
-      "art": "down_blink",
+      "art": "down",
       "aimMuzzle": [
-        12.5,
-        -29.5
+        15,
+        -30
       ]
     }
   ],
   "slotNotes": {
-    "ko": "원화 없음 — 후면 정지 포즈 재사용(대체). 승인 원화가 생기면 교체",
-    "cast": "원화 없음 — 후면 전진 F3/F7 재사용. 회복 스킬 하트 VFX는 엔진 기존 효과 그대로",
-    "blink": "정면 DOWN에서 눈만 감은 파생(수작업 3픽셀×2)"
+    "idle": "후면 F3·F7 정지 포즈 교대",
+    "ko": "원화 없음: 후면 정지 포즈 재사용(대체). 승인 원화가 생기면 교체",
+    "cast": "원화 없음: 후면 전진 F3/F7 재사용. 회복 스킬 하트 VFX는 엔진 기존 효과 그대로",
+    "blink": "원화 없음: 정면 DOWN 그대로(눈 감은 프레임을 그리지 않음)"
   },
   "fireNote": "원화·manifest에 발사 프레임 지정이 없다. 총구 좌표는 8프레임 모두 기록하고 엔진의 실제 발사 이벤트가 효과를 낸다."
 }
