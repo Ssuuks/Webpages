@@ -205,7 +205,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = 'ë
         clearTimeout(loadingTimer);loadingTimer=0;root.classList.remove('vn-loading');
         stopMotion();
         stage.classList.toggle('vn-black',bg==='black'&&!cg);
-        dropClip();
+        dropClip();stage.classList.remove('vn-clip-on');
         stage.replaceChildren(next);
         for(const start of starts)start();
         // Optional one-shot clip over the CG, bottom band cropped. The ordinary visual
@@ -240,10 +240,10 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = 'ë
       try{crop=clipCrop(img.naturalWidth,img.naturalHeight,cut);}catch{box.remove();return;}
       box.style.setProperty('--clip-ratio',String(crop.width/crop.height));
       box.style.setProperty('--clip-full',String(100*img.naturalHeight/crop.height)+'%');
-      box.hidden=false;
+      box.hidden=false;stage.classList.add('vn-clip-on');
     };
     img.onload=show;
-    img.onerror=()=>{box.remove();dropClip();};
+    img.onerror=()=>{box.remove();stage.classList.remove('vn-clip-on');dropClip();};
     void warmClip(src).then(blob=>{
       if(destroyed||visualKey!==code||!box.isConnected)return;
       // A fresh blob URL starts the native WebP animation at its first frame.
