@@ -150,13 +150,15 @@ function admitSlots(abilities, reactions, plans, guided, prefix, allowFrom) {
   const seen = new Set();
   const slots = abilities.map((a, i) => {
     const f = prefix + 'abilities.' + i;
-    if (!a || Object.keys(a).some(k => k !== 'ability' && k !== 'auto' && k !== 'riders' && !(allowFrom && k === 'from'))) bad(f, allowFrom ? 'ability/auto/from/riders only' : 'ability/auto/riders only');
+    if (!a || Object.keys(a).some(k => k !== 'ability' && k !== 'auto' && k !== 'riders' && k !== 'combatDamageMul' && !(allowFrom && k === 'from'))) bad(f, allowFrom ? 'ability/auto/from/riders only' : 'ability/auto/riders only');
     const p = plans.abilities.get(a.ability);
     if (!p) bad(f, 'unknown ability ' + a.ability);
     if (seen.has(a.ability)) bad(f, 'duplicate ability slot');
     guided([a.ability], f);
     seen.add(a.ability);
-    return { ab: a.ability, auto: bool(a.auto, f + '.auto'), next: 0, rd: admitRiders(a.riders, p, plans, guided, f + '.riders'), from: a.from };
+    const dm=a.combatDamageMul??1;
+    if(!Number.isFinite(dm)||dm<.1||dm>128)bad(f+'.combatDamageMul','finite damage multiplier in [.1,128]');
+    return { ab: a.ability, auto: bool(a.auto, f + '.auto'), next: 0, rd: admitRiders(a.riders, p, plans, guided, f + '.riders'), from: a.from, ...(dm===1?{}:{dm}) };
   });
   const reacts = reactions.map((a, i) => {
     if (!a || Object.keys(a).some(k => k !== 'on' && k !== 'ability')) bad(prefix + 'reactions.' + i, 'on/ability only');
@@ -237,7 +239,7 @@ export function restoreL2Session({ catalog, snapshot }) {
     if (!DEFENSE_TYPES.includes(e.defense)) bad(f + '.defense', 'unknown defense type');
     admitTargetMeta(e.targetMeta, f + '.targetMeta');
     const guided = guidanceCheck(plans, e.guidance, f + '.');
-    admitSlots(e.slots.map(x => ({ ability: x.ab, auto: x.auto, riders: x.rd })), e.reactions.map(r => ({ on: r.on, ability: r.ab })), plans, guided, f + '.', false);
+    admitSlots(e.slots.map(x => ({ ability: x.ab, auto: x.auto, riders: x.rd, combatDamageMul:x.dm })), e.reactions.map(r => ({ on: r.on, ability: r.ab })), plans, guided, f + '.', false);
     for (const s of e.st) if (!plans.effects.has(s.e)) bad('snapshot.status', 'unknown effect ' + s.e);
   }
   if (shapeTotal > MAX_SHAPE_CIRCLES) bad('snapshot.shape', 'shape budget exceeded');
@@ -246,6 +248,7 @@ export function restoreL2Session({ catalog, snapshot }) {
     if (!p) bad('snapshot.act', 'unknown ability ' + a.ab);
     if (!Number.isSafeInteger(a.root) || a.root < 1) bad('snapshot.act.root', 'root act id required');
     admitRiders(a.rd, p, plans, () => {}, 'snapshot.act.' + a.id + '.rd');
+    if(a.dm!==undefined&&(!Number.isFinite(a.dm)||a.dm<.1||a.dm>128))bad('snapshot.act.'+a.id+'.dm','damage multiplier out of range');
   }
   return runtime(catalog, plans, state);
 }
@@ -439,6 +442,9 @@ function runtime(catalog, plans, state) {
     switch (op.kind) {
       case 'hp': {
         let v = amountOf(f, ctx);
+        // The slot factor is fixed when launched and applies to ordinary enemy damage only.
+        // Never change gate shots, loot/wall HP, healing, derived procs, or skills.
+        if(op.mode==='damage'&&f.id==='l2effect:direct'&&(rec.label==='foe'||rec.label==='boss'))v*=ctx.act?.dm??1;
         // S7: a port body spawned with portAffinity 'none' takes the pre-affinity value everywhere (direct, DoT snapshot,
         // strongest/refresh, events, ledger). hp bodies (pa null) and 'l2' ports keep the #297 affinity arithmetic.
         if (op.mode === 'damage' && rec.pa !== 'none') v *= AFF.get(ctx.at)[rec.defense];
@@ -592,7 +598,7 @@ function runtime(catalog, plans, state) {
     if (p.mode === 'point') return { x: best.x, z: best.z };
     return {};
   }
-  function activate(src, p, aim, depth, rd = []) {
+  function activate(src, p, aim, depth, rd = [], dm = 1) {
     const st = stats(src), fz = facing(src);
     let dx = 0, dz = fz, px = src.x, pz = src.z, tgt = null;
     if (p.mode === 'target') { const e = index.get(aim.targetId); tgt = e.id; px = e.x; pz = e.z; [dx, dz] = unit(px - src.x, pz - src.z, 0, fz); }
@@ -601,7 +607,7 @@ function runtime(catalog, plans, state) {
     if (!Number.isFinite(unitAmount)) bad('activation', 'non-finite damage'); // unreachable: bounded admission + saturation
     const id = state.nextId++;
     // S7 root: a fresh activation is its own root; S3: the slot riders are snapshotted on the act (act.rd).
-    const act = { id, root: id, src: src.id, ab: p.id, team: src.team, at: p.attackType, atk: st.attack, unit: unitAmount, dx, dz, px, pz, tgt, cnt: {}, live: 1, halt: false, depth, rd: [...rd] };
+    const act = { id, root: id, src: src.id, ab: p.id, team: src.team, at: p.attackType, atk: st.attack, unit: unitAmount, dx, dz, px, pz, tgt, cnt: {}, live: 1, halt: false, depth, rd: [...rd], ...(dm===1?{}:{dm}) };
     p = actPlan(act);
     state.acts[act.id] = act;
     state.work += p.work;
@@ -864,7 +870,7 @@ function runtime(catalog, plans, state) {
         if (!st.canAttack) break;
         const p = plan(slot.ab), aim = autoAim(e, p);
         if (!aim || saturated(e, p)) continue;
-        activate(e, p, aim, 0, slot.rd);
+        activate(e, p, aim, 0, slot.rd, slot.dm);
         markFired(e, slot.ab);
         const period = periodOf(p, st);
         slot.next = slot.next + period > state.t ? slot.next + period : state.t + period;
@@ -979,9 +985,9 @@ function runtime(catalog, plans, state) {
       const fired = {};
       e.slots = slots.map(sl => {
         const was = old.get(sl.ab);
-        if (was) { if (own(e.fired, sl.ab)) fired[sl.ab] = e.fired[sl.ab]; return { ab: sl.ab, auto: sl.auto, next: was.next, rd: sl.rd }; }
-        if (sl.from !== undefined) return { ab: sl.ab, auto: sl.auto, next: old.get(sl.from).next, rd: sl.rd };
-        return { ab: sl.ab, auto: sl.auto, next: state.t, rd: sl.rd };
+        if (was) { if (own(e.fired, sl.ab)) fired[sl.ab] = e.fired[sl.ab]; return { ab: sl.ab, auto: sl.auto, next: was.next, rd: sl.rd, ...(sl.dm===undefined?{}:{dm:sl.dm}) }; }
+        if (sl.from !== undefined) return { ab: sl.ab, auto: sl.auto, next: old.get(sl.from).next, rd: sl.rd, ...(sl.dm===undefined?{}:{dm:sl.dm}) };
+        return { ab: sl.ab, auto: sl.auto, next: state.t, rd: sl.rd, ...(sl.dm===undefined?{}:{dm:sl.dm}) };
       });
       e.fired = fired;
       e.reactions = reactions;
@@ -1021,7 +1027,7 @@ function runtime(catalog, plans, state) {
         a = { x: aim.x, z: aim.z };
       } else if (aim !== undefined && aim !== null) return { ok: false, reason: 'invalid-aim' };
       if (saturated(e, p)) return { ok: false, reason: 'saturated' };
-      const act = activate(e, p, a, 0, slot.rd);
+      const act = activate(e, p, a, 0, slot.rd, slot.dm);
       markFired(e, abilityId);
       slot.next = state.t + periodOf(p, st);
       return { ok: true, act };
@@ -1066,7 +1072,7 @@ function runtime(catalog, plans, state) {
     },
     projectiles() { return state.projectiles.map(p => Object.freeze({ id: p.id, ab: p.ab, act: p.act, src: p.src, x: p.x, z: p.z, dx: p.dx, dz: p.dz, dmg: p.dmg })); },
     /** S4-like read-only slot view (CD-E03 §6.11 S4 is conditional; E04 tests and BA read slots through this). */
-    slots(id) { const e = index.get(id); return e ? e.slots.map(x => Object.freeze({ ability: x.ab, auto: x.auto, next: x.next, riders: Object.freeze([...x.rd]) })) : undefined; },
+    slots(id) { const e = index.get(id); return e ? e.slots.map(x => Object.freeze({ ability: x.ab, auto: x.auto, next: x.next, riders: Object.freeze([...x.rd]), ...(x.dm===undefined?{}:{combatDamageMul:x.dm}) })) : undefined; },
     pending() { return state.queue.map(q => Object.freeze({ at: q.at, kind: q.kind, act: q.act, ab: state.acts[q.act].ab, remaining: q.kind === 'pulse' ? q.n - q.k : 1 })); },
     /** Scheduled work counted against MAX_PENDING: queued records + live projectiles + shots not yet fired. */
     load() { return state.work; },
