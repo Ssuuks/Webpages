@@ -508,6 +508,13 @@ function goLanding() {
 function enterGame() {
   if (modalOpen() || app.status === 'damaged' || app.status === 'incompatible') return;
   const stale = !app.readOnly && app.active();
+  // A clean first launch goes straight to L1 through the existing story and save gates.
+  // A saved route, read-only session, or in-progress battle still belongs to the hub.
+  if (!app.readOnly && !stale && !app.game().app.sceneRoute && firstSortie(data)) {
+    armHistory();
+    tryStart(curProg().cur, {quick:true});
+    return;
+  }
   if (stale && stale.kind === 'battle' && !usableRun(stale)) discardUnusable().then(() => { if (mode === 'title') renderTitle(); });
   goTitle(false, true);
   armHistory();
@@ -889,7 +896,7 @@ const TAG_LINE = {
 
 /* 동료 숙소 · 무전탑(matesview.js — 단계 3): 그리기 도구만 넘긴다 */
 function showPairScene() {
-    if (modalOpen() || !['hero','social'].includes(mode)) return false;
+    if (modalOpen() || mode !== 'social') return false;
     const pair = pairLine(data, deckIds(data));
     if (!pair) return false;
     const event='pair:'+pair.ids.slice().sort().join(':');
@@ -910,7 +917,7 @@ function bondEpisode(id,lv) {
 
 }
 function showBondScene(id,lv) {
-    if (modalOpen() || !['hero','social'].includes(mode)) return false;
+    if (modalOpen() || mode !== 'social') return false;
     const idOf=`br_${id}_bond_0${lv}`,manuscript=narrativeData(idOf),bond=bondInfo(data,id);
     if (!mateJoined(data,id) || !manuscript?.frames?.length || !bond || bond.lv<lv) return false;
     const saved=app.game().scene,seen=saved?.seen?.includes(idOf)||Object.hasOwn(saved?.history??{},idOf);
@@ -923,11 +930,8 @@ const matesView = createMatesView({
   data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
   petOpen: () => petOpen(), pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
-  pairAvailable: pair => narrativeEventScenes('pair:'+pair.ids.slice().sort().join(':')).length>0,
-  showPair: showPairScene,
   bondEpisode,
   showBondEpisode: showBondScene,
-  showBondInHouse: () => presettled(),
 });
 /* 이야기(storyview.js — 단계 2): 대화 상자 · 지난 이야기 · 주민 명부. 장면은 story.js, 셈은 chronicle.js */
 const story = createStoryView({
@@ -1076,12 +1080,14 @@ function continueSceneRoute(fallback) {
   if(renderingSceneRoute)return true;
   if(app.readOnly){offerTakeover();return true;}
   const {route,id}=pending;
+  const directCard = route.kind === 'card' && fallback?.sceneCard?.direct &&
+    fallback.sceneCard.cycle === route.cycle && fallback.sceneCard.L === route.L;
   renderingSceneRoute=true;
   (async()=>{
     // An ack retry only clears the persisted marker; it never presents the
     // card again or runs ending settlement again. A reload can present it anew.
     if(presentedSceneRouteId!==id){
-      if(route.kind==='card'){
+      if(route.kind==='card' && !directCard){
         if(fallback?.sceneCard?.cycle===route.cycle&&fallback.sceneCard.L===route.L)fallback();
         else tryStart(route.L,{cycle:route.cycle,sceneRoute:true});
         if(mode!=='card' && $('scrNotice').hidden)return;
@@ -1098,6 +1104,8 @@ function continueSceneRoute(fallback) {
     }
     if(sceneRouteRetryId===id){sceneRouteRetryId=null;$('scrNotice').hidden=true;}
     if(presentedSceneRouteId===id)presentedSceneRouteId=null;
+    // A quick continuation must not launch until the authored route is durably acknowledged.
+    if(directCard){fallback();return;}
     // A hub is the boot fallback. Finish its saved marker before entering
     // another story (for example, an ending after the result screen).
     if(route.kind==='hub'){
@@ -1179,10 +1187,6 @@ function openJoin(id) {
   if (!receipt || !el.hidden || !HEROES[id]) return false;
   const H = HEROES[id];
   $('joinName').textContent = MATES[id]?.name || H.name;
-  $('joinRole').textContent = H.role;
-  const stars = Math.max(1, Math.min(5, data.mates[id]?.star | 0));
-  $('joinStars').textContent = '★'.repeat(stars);
-  $('joinStars').setAttribute('aria-label', `${stars}성`);
   $('joinSummary').textContent = `“${H.line}”`;
   $('joinStatus').textContent = '';
   el.dataset.id = id;
@@ -1755,7 +1759,7 @@ function tryStart(L, opts = {}) {
     const id = newlyEarned()[0];
     if (id && openJoin(id)) { joinAfter = () => tryStart(L, {...opts, afterStoryDone:true}); return; }
   }
-  const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true}),{sceneCard:{cycle:cyc,L}});
+  const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true}),{sceneCard:{cycle:cyc,L,direct:!!opts.direct}});
   if (!opts.quick && !opts.sceneRoute && story.playCard(cyc, L, afterCard)) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
   if (!r) { startLevel(L, opts); return; }
   if (r.mode === 'endless') {
@@ -1937,7 +1941,7 @@ function startLevel(L, opts = {}) {
   hudCache = '';
   drag.clear();
   const token = ++startToken;
-  if (opts.quick) {
+  if (opts.quick || opts.direct) {
     const first = L === 1 && runCycle === 1 && firstSortie(data);
     sfx.click();
     prepareRun(L);
@@ -2655,6 +2659,9 @@ async function finishEndless(onWriteFailure) {
   $('resPrimary').textContent = '다시 하기';
   $('resReplay').hidden = true;
   $('resHelp').hidden = true;
+  $('resMenu').hidden = false;
+  $('resUpg').hidden = false;
+  $('resMenu').firstChild.textContent = '마을로';
   $('resBackup').hidden = storageMode() === 'ok';
   $('resUpg').classList.toggle('glow', canAffordUpg());
   $('hudCoins').textContent = compact(data.coins);
@@ -4298,10 +4305,11 @@ async function finishNow(onWriteFailure) {
   // 회차의 마지막 레벨(L60)을 깼으면: 엔딩(처음 한 번) → 다음 회차
   const lastWin = won && L >= cycLevels(runCycle);   // BT-C: 1회차 끝 = L115(2회차부터 L60)
   const firstRecall = won && recallDue(data);
+  const beforeVillage = presettled();
   const firstSettle = won && settlementPending();   // BT-C: P01 L15 — 새벽 · 정착을 보고 최초 마을로
   $('resPrimary').textContent = firstSettle ? '마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : C2_OPEN ? `${cycName(cyc + 1)}로` : '마을로') : won ? '다음 레벨' : '다시 도전';
   // 별을 다 못 받은 승리: 바로 다시 해서 별을 채울 수 있게(다음 별까지 몇 명 더 — 지원 판은 지원 없이 다시)
-  const replay = won && stars < 3 && !firstRecall;
+  const replay = !beforeVillage && won && stars < 3 && !firstRecall;
   $('resReplay').hidden = !replay;
   if (replay) {
     const goal = stars >= 2 ? g.three : g.two;
@@ -4309,14 +4317,15 @@ async function finishNow(onWriteFailure) {
       : `다시 하기 · ${'★'.repeat(stars + 1)}까지 ${Math.max(1, goal - n)}명 더`;
   }
   const helpN = supportSize(lv, ownLoadout());
-  const offerHelp = !won && (P.fails[L] | 0) >= 3;
+  const offerHelp = !beforeVillage && !won && (P.fails[L] | 0) >= 3;
   $('resHelp').hidden = !offerHelp;
   $('resHelp').textContent = `지원 +${helpN}명 받고 다시 (별 1개까지)`;
   $('resHelp').dataset.n = helpN;
   $('resBackup').hidden = storageMode() === 'ok';
   $('resUpg').classList.toggle('glow', affordable);
-  $('resUpg').hidden = presettled();   // BT-C: 첫 정착 전에는 영구 성장(강화)이 없다
-  $('resMenu').firstChild.textContent = presettled() ? '출격 화면으로' : '마을로';
+  $('resUpg').hidden = beforeVillage; // 첫 정착 전에는 결과에서 다음 진행만 제안한다.
+  $('resMenu').hidden = beforeVillage;
+  $('resMenu').firstChild.textContent = '마을로';
   showHudCoins(data.coins);
   hudCache = '';
   markTownDot();
@@ -4887,7 +4896,8 @@ on('pSaveQuit', () => {
 });
 /* 결과 화면을 나갈 때: 못 본 이야기 장면(합류 · 깬 직후 · 장 끝)이 있으면 먼저 보여 주고 이어서 한다(story.playAfter — 단계 2) */
 const afterStory = (fn) => {
-  if(continueSceneRoute())return;
+  const route = app.game().app?.sceneRoute?.route;
+  if(continueSceneRoute(route?.kind === 'hub' ? () => afterStory(fn) : undefined))return;
   // BT-C(2026-12-14): 첫 승리의 회상 프롤로그는 보고 다음 판으로 — 마을은 P01 L15(대왕 우락이)를 깨고 정착한 뒤 처음 연다
   if (settlementPending()) {
     const finishSettlement = () => {
@@ -4903,6 +4913,7 @@ const afterStory = (fn) => {
 /* 일반 메뉴는 곧바로 이동한다. 첫 마을이 실제로 열리는 L15만 정착 장면을 끝낸다. */
 function resultToTown() {
   if (s?.phase === 'won' && settlementPending()) { afterStory(() => goTitle(true)); return; }
+  if (presettled()) { goLanding(); return; } // 명시적인 뒤로 가기는 지역 선택이 아니라 타이틀
   goTitle(true);
 }
 on('resPrimary', () => {
@@ -4916,7 +4927,7 @@ on('resPrimary', () => {
   }
   const next = won ? lv.L + 1 : lv.L;
   // 다시 도전은 카드 없이 바로 달린다(카드 내용은 짧은 알림으로)
-  const opts = won ? { cycle: runCycle } : { quick: true, cycle: runCycle };
+  const opts = won ? { cycle: runCycle, direct: presettled() } : { quick: true, cycle: runCycle };
   afterStory(() => {
     const id = newlyEarned()[0];
     if (id) { sfx.click(); joinAfter = () => tryStart(next, opts); openJoin(id); return; }
@@ -4934,7 +4945,7 @@ on('resReplay', () => {
 });
 on('resHelp', () => afterStory(() => tryStart(lv.L, { support: Number($('resHelp').dataset.n) || 0, quick: true, cycle: runCycle })));
 on('resUpg', () => { if (presettled()) return; sfx.click(); mode = 'upg'; upgOnly = ''; renderUpg(); show('scrUpg'); $('upgBack').dataset.back = 'result'; });
-on('resMenu', () => { sfx.click(); resultToTown(); });
+on('resMenu', () => { if ($('resMenu').hidden) return; sfx.click(); resultToTown(); });
 on('resBackup', () => { sfx.click(); $('bkBack').dataset.back = 'result'; openBackup('make'); });
 on('resumeGo', () => { sfx.click(); resumeRun(); });
 on('resumeDrop', () => { sfx.click(); $('resumeConfirm').hidden = false; });
