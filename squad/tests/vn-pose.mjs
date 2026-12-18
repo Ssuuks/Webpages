@@ -66,10 +66,7 @@ test('every normal and emotional art key resolves through the product resolver',
     for(const expression of ['happy','sad','serious','signature']){
       const key='fullbody.'+who+'.vn.pose.'+expression;
       const v=poseVisual({actors:[{who,art:key}]},{who});
-      if(who==='fox'){
-        assert.equal(v.actors[0].art,'clean:fox');
-        assert.equal(resolvePoseArt(v.actors[0].art),still);
-      }else if(VN_POSE_ART[who]?.[expression]){
+      if(VN_POSE_ART[who]?.[expression]){
         assert.equal(resolvePoseArt(v.actors[0].art),VN_POSE_ART[who][expression]);
         assert.equal(resolvePoseArt(v.actors[0].fallbackArt),still);
       }else assert.equal(resolvePoseArt(v.actors[0].art),still);
@@ -108,4 +105,20 @@ test('approved NPC and boss portraits resolve, ship, and keep form separate from
   const final=poseVisual({actors:[{who:actor,art:'fullbody.'+actor+'.vn.king'}]},{who:actor,expression:'happy'});
   assert.equal(final.actors[0].art,'fullbody.'+actor+'.vn.king');
  }
+});
+
+test('Moru V07 is the join and VN neutral, mood fallback, and combat face family', async()=>{
+  const {JOIN_ART}=await import('../assets/join-art.js');
+  const still=JOIN_ART.fox.still;
+  assert.match(still,/moru-fullbody-sol-v07-transparent\.png$/);
+  assert.equal(VN_STILLS.fox,still);
+  const sw=read('squad/sw.js').toString('utf8');
+  assert.ok(sw.includes("'"+still+"'"),'V07 neutral is available offline');
+  const pose=poseVisual({actors:[{who:'fox',art:'pose:fox:serious'}]}, {}).actors[0];
+  assert.equal(resolvePoseArt(pose.art),VN_POSE_ART.fox.serious);
+  assert.equal(resolvePoseArt(pose.fallbackArt),still);
+  assert.ok(read('squad/assets/main.js').toString('utf8').includes(VN_POSE_ART.fox.serious));
+  assert.ok(read('squad/tools/bt-cutins.py').toString('utf8').includes(still.split('/').pop()));
+  const cutin=delivery.assets.find(x=>x.assetId.startsWith('product.battle.cutin.fox.'));
+  assert.equal(sha(read(cutin.file.path)),cutin.file.sha256);
 });

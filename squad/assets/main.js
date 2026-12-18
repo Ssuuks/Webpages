@@ -32,12 +32,12 @@ import {campaignLaunchOptions} from './mode/campaign.js';
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {makeEndlessProduct} from './battle/endless-product.js';
 import { paintedPortrait } from './settlementart.js';
-// Battle-skill source expressions: #436 backup, serious slot only (not VN binding).
+// Battle-skill source expressions: serious slot only. Moru shares the V07 VN family.
 const SKILL_FACE_SOURCE = Object.freeze({
   "mungchi": "./art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp",
   "bori": "./art-concepts/br-character/bori/bori-vn-serious-v01.webp",
   "nabi": "./art-concepts/br-character/nabi/nabi-vn-serious-v01.webp",
-  "fox": "./art-concepts/br-character/moru-sol/fox-vn-serious-v01.webp",
+  "fox": "./art-concepts/br-character/moru-sol/moru-sol-vn-pose-serious-v01.webp",
   "penguin": "./art-concepts/br-character/penguin/penguin-vn-serious-v01.webp",
   "cat": "./art-concepts/br-character/cat/cat-vn-serious-v01.webp",
   "sprite": "./art-concepts/br-character/sprite/sprite-vn-serious-v01.webp",
