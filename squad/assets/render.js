@@ -841,9 +841,19 @@ export function createRenderer(cvs, opt = {}) {
   // opt.hdSource: 개발 검수(Test Lab ?std=1 — BT-S03 표준 스프라이트를 실제 전투에 겹쳐 본다)만 쓴다. 제품은 넘기지 않아 늘 아래 기본 원본
   const hdSrc = opt.hdSource || createHDSource(undefined, { enabled: hdParam !== '0' });
   const previewBoss = opt.bg3Pilot ? opt.previewBoss || {} : {};
+  const pixelGrid = opt.pixelGrid || null;
+  const actorArtScale = pixelGrid ? 1 : TROOP_ART_SCALE;
+  const pixelShown = new Set();
+  const pixelReady = (name) => name && atlas.isHD(name) ? name : null;
+  const notePixel = (name) => { if (name) pixelShown.add(name); };
   const previewAliases = Object.fromEntries(Object.values(previewBoss).map(({sheet,base})=>[sheet,base]));
   if((bg3Fx||productVfx)&&hdSrc.get('bg3_shotgun_soldier'))previewAliases.bg3_shotgun_soldier='soldier';
-  const atlas = createAtlas({ groupOf: biomeGroup, hd: hdSrc, previewAliases });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
+  const nativeGrid=Object.fromEntries(Object.entries(pixelGrid?.sheets||{}).map(([name,src])=>{
+    const p=src.frames[0],w=p[2]/src.s-2,h=p[3]/src.s-2;
+    const logical=Array.from({length:h},(_,y)=>y===h-1?'x'+'.'.repeat(w-1):'.'.repeat(w));
+    return [name,{pal:{x:'#241d24'},frames:Array.from({length:src.frames.length},()=>logical),flash:true}];
+  }));
+  const atlas = createAtlas({ groupOf: biomeGroup, hd: hdSrc, previewAliases, nativeGrid });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
   // Optional Test Lab skin only; cached once, never changes gate geometry or labels.
   const gateRail = opt.gateRail ? atlas.rasterRec('lab:gate-rail',opt.gateRail,true) : null;
   const labFacilities = opt.labFacilityRasters ? new Map(Object.entries(opt.labFacilityRasters()).map(([key,raster]) =>
@@ -925,6 +935,7 @@ export function createRenderer(cvs, opt = {}) {
       ...first,
       ...Object.keys(SHEETS).filter((n) => !first.includes(n) && !BIOME_ONLY.has(n)),
       ...Object.keys(previewAliases),
+      ...Object.keys(nativeGrid),
     ];
     // HD 원본(작은 PNG 몇 장, 오프라인 캐시)을 먼저 받아 처음부터 HD로 굽는다 — 늦으면(HD_WAIT) 예전 도트로 굽고, 다 오면 그 시트만 쉬는 틈에 다시 굽는다
     const hdBoot = hdSrc.load(hdSrc.boot());
@@ -3328,7 +3339,10 @@ export function createRenderer(cvs, opt = {}) {
       ?fieldArt.sprite(ctx,'rolling-drum',pxs,pys,Math.max(2,f.r*2.5*ps),Math.max(2,ps),white)
         || atlas.draw(ctx,'drumRoll',Math.abs((f.z*10)|0)%4,pxs,pys,0,white?'white':'',projectedScale(want,0.5))
       :null;
-    const rr = rollingArt || atlas.draw(ctx, sheet, fr, pxs, pys, 0, white ? 'white' : ALT3[f.seed % 3], scale);
+    const pxFoe = !isRollingDrum && !tell && !f.lp && pixelReady(pixelGrid?.foes[f.elite||f.kind]);
+    notePixel(pxFoe);
+    const rr = rollingArt || (pxFoe ? atlas.draw(ctx,pxFoe,f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0,pxs,pys,0,white?'white':'',scale)
+      : atlas.draw(ctx, sheet, fr, pxs, pys, 0, white ? 'white' : ALT3[f.seed % 3], scale));
     if (burning && st < 2) {
       // 타는 좀비: 몸 아래쪽에 불꽃 혀 두 개가 엇갈려 일렁인다(가까운 단계만 — 먼 것은 바닥 불꽃으로 충분하다)
       const ph = ((time * 8 + f.seed) | 0) & 1, hh = Math.round(rr.h * 0.35);
@@ -3338,7 +3352,7 @@ export function createRenderer(cvs, opt = {}) {
     if (f.elite === 'shield') {
       // 방패: 몸 앞(카메라 쪽)에 든 철판 — 눈·볼은 방패 위로 보인다. 걸음에 맞춰 몸과 함께 1px 흔들리고(shieldAt), 막힌 총알은 방패에서 하얀 불똥으로 튄다
       // 방패 정예 새 그림은 방패를 이미 들고 있다 — 철판은 겹쳐 그리지 않고 불똥만
-      if (!special) {
+      if (!special && !pxFoe) {
         const at = shieldAt(fr, scale);
         atlas.draw(ctx, 'riotShield', 0, pxs + at.dx, pys + at.dy, 0, shieldWhite ? 'white' : '', scale);
       }
@@ -3568,7 +3582,11 @@ export function createRenderer(cvs, opt = {}) {
     if (opt.bg3Pilot && candidate) previewBossFrame = {def:b.def,sheet:body,frame:spriteFrame};
     const white = b.hp > 0 ? flashBoss.on(-1, b.hitT, s.t, time, reduce) : !reduce && !!bossDeath && (dt0 < 0.05 || (dt0 > 0.4 && dt0 < 0.45));
     const scale = projectedScale(want);
-    atlas.draw(ctx, body, spriteFrame, px, py, 0, body === bs && b.enraged ? 'rage' : '', scale);
+    // Old special poses remain authoritative until this subject has dedicated compatible frames.
+    const pxBoss=walking&&spriteFrame<4&&pixelReady(pixelGrid?.bosses[b.def]);
+    notePixel(pxBoss);
+    if(pxBoss) atlas.draw(ctx,pxBoss,((s.t*8)|0)&7,px,py,0,'',scale);
+    else atlas.draw(ctx, body, spriteFrame, px, py, 0, body === bs && b.enraged ? 'rage' : '', scale);
     // Read-only screen anchor from the exact interpolated boss draw (including shake).
     if(liveHud&&b.hp>0&&!b.dead){const x=px*cssPer,y=py*cssPer;
       if(x>=0&&x<=cssW&&y>=0&&y<=cssH)bossHudAnchor={x:Math.round(clamp(x,Math.min(90,cssW/2),Math.max(cssW-90,cssW/2))),y:Math.round(clamp(y+8,0,Math.max(0,cssH-54)))};
@@ -3576,7 +3594,7 @@ export function createRenderer(cvs, opt = {}) {
     if (white) {
       const ga = ctx.globalAlpha;
       ctx.globalAlpha = ga * 0.5;
-      atlas.draw(ctx, parade || candidate ? body : bs, spriteFrame, px, py, 0, 'white', scale);
+      atlas.draw(ctx, pxBoss || (parade || candidate ? body : bs), pxBoss ? ((s.t*8)|0)&7 : spriteFrame, px, py, 0, 'white', scale);
       ctx.globalAlpha = ga;
     }
     // 정예(5의 배수)·대왕(10의 배수): 머리에 왕관(자세마다 자리, 줄인 단계면 그 배율로) + 기운 반짝이 — 그림만
@@ -3647,7 +3665,7 @@ export function createRenderer(cvs, opt = {}) {
       formPlans++;
       const comp = n <= 0 ? EMPTY_COMP : fComp ? nextComp(fComp, fN, n, g) : composeSquad(n, g);
       const same = fComp && fArr && !fArr.crowd && comp.join(',') === fArr.comp;
-      const arr = nativeHD3 && s.mode !== 'raid' ? bg3LooseArrange(n,g,comp,TROOP_ART_SCALE) : s.mode !== 'raid' && n > 12 ? crowdArrange(n,g,TROOP_ART_SCALE) : formArrange(comp,g,same?fArr:null);
+      const arr = nativeHD3 && s.mode !== 'raid' ? bg3LooseArrange(n,g,comp,actorArtScale) : s.mode !== 'raid' && n > 12 ? crowdArrange(n,g,actorArtScale) : formArrange(comp,g,same?fArr:null);
       if (!fArr || arr.key !== fArr.key) {
         const first=!fComp||!units.length, dir=n>fN?1:n<fN?-1:0;
         if(arr.crowd||fArr?.crowd) remapCrowd(arr,g,first,dir);
@@ -3904,6 +3922,7 @@ export function createRenderer(cvs, opt = {}) {
     const T = TIER[u.t], sheet = T.sheet; // logical art/muzzle contract
     const bodyKey=bg3Fx?.bodyLook(u.t);
     const shotgun=bodyKey==='pellet';
+    const pxRank=pixelReady(pixelGrid?.army[['infantry','machine-gunner','tractor','tank'][u.t]]);
     const drawSheet=shotgun&&u.t===0&&atlas.has('bg3_shotgun_soldier')?'bg3_shotgun_soldier':sheet;
     const moving = q.vz > 0.5 && !won;
     const loop = atlas.animation(drawSheet);
@@ -3912,8 +3931,10 @@ export function createRenderer(cvs, opt = {}) {
     const hurt = !gh && time - hurtAt < 0.15 && (u.hr + hurtSeed) % hurtMod === 0;
     // 총구 불꽃은 60Hz 시계로(120Hz 화면에서 두 배로 번쩍이지 않게, T8)
     const fire = !loop && !gh && !won && q.n > 0 && s.t > 0 && u.fire && muzzleOn(f60, u.ph, firePeriod, quality === 'low');
-    const scale = (u.scale ?? 1) * TROOP_ART_SCALE;
-    const r = atlas.draw(ctx, drawSheet, fr, px, y + (fire ? 1 : 0), 0, hurt ? 'hurt' : '', scale);
+    const scale = (u.scale ?? 1) * actorArtScale;
+    if (!shotgun) notePixel(pxRank);
+    const r = pxRank&&!shotgun ? atlas.draw(ctx,pxRank,moving?((runStride*10+ph)|0)&7:0,px,y,0,'',1)
+      : atlas.draw(ctx, drawSheet, fr, px, y + (fire ? 1 : 0), 0, hurt ? 'hurt' : '', scale);
     if (fire) {
       // 총구 끝 칸(프레임마다 — 걸음에 따라 솟는다, art.js muzzles) 위 외곽선 한 칸 위에 불꽃. ox·oy = 반동으로 1px 내린 그림의 왼쪽 위
       // HD 칸(r.mx·my)은 예전 논리 칸의 기준점 — 접지점에서 예전과 같은 자리
@@ -3946,7 +3967,7 @@ export function createRenderer(cvs, opt = {}) {
     // 맨 앞줄에서 가장 키 큰 그림 위로 천이 보이게
     let hf = 14;
     if (fArr && fArr.rows.length) for (const t of fArr.rows[0]) hf = Math.max(hf, TIER[t].h);
-    let y = P.y - Math.max(12, hf * TROOP_ART_SCALE - 4);
+    let y = P.y - Math.max(12, hf * actorArtScale - 4);
     if (s.phase === 'won') y -= Math.round(Math.abs(Math.sin(time * 9 + i)) * 2);
     atlas.draw(ctx, 'flag', ((time * 3 + i * 0.5) | 0) & 1, P.x + 3, y);
   }
@@ -3985,7 +4006,11 @@ export function createRenderer(cvs, opt = {}) {
     if (time - breathT < 0.2) variant = 'white';   // 숨 돌리기: 특수병이 다 같이 반짝
     let py = P.y;
     if (won) py -= Math.round(Math.abs(Math.sin(time * 9 + i)) * 2);
-    const r = atlas.draw(ctx, sheet, fr, P.x, py, 0, variant);
+    const pxSpecial=pixelReady(pixelGrid?.army[{sniper:'marksman',medic:'medic',flame:'flame',rocket:'rocket',mg:'machine-gunner'}[m.k]]);
+    const plainPose=!variant&&(!bg3Fx||ownerShotAge>=.36);
+    if (plainPose) notePixel(pxSpecial);
+    const r=pxSpecial&&plainPose ? atlas.draw(ctx,pxSpecial,moving?((time*10+i)|0)&7:0,P.x,py,0,'',1)
+      : atlas.draw(ctx, sheet, fr, P.x, py, 0, variant);
     if(bg3Fx&&!won&&s.phase!=='lost'){
       const source=atlas.isHD(sheet)?hdSrc.get(sheet):null;
       const anchor=m.k==='medic'?{x:0,y:0}:vfxApi.spriteMuzzleOffset(sheet,fr,r,source,SHEETS[sheet]);
@@ -4411,7 +4436,7 @@ export function createRenderer(cvs, opt = {}) {
      as drawMember. No collision-radius blob: its size can differ from battleRadius and art. */
   function appendContactShadow(qx, qz, u) {
     if (!project(view, qx + u.x, 0, qz + u.z)) return;
-    const w = TIER[u.t].w * (u.scale ?? 1) * TROOP_ART_SCALE;
+    const w = TIER[u.t].w * (u.scale ?? 1) * actorArtScale;
     ellipse(P.x, P.y, w * (u.t === 3 ? 0.43 : 0.34), Math.max(1, w * 0.12), true);
   }
   function squadContactShadows(bio, qx) {
@@ -5891,6 +5916,7 @@ export function createRenderer(cvs, opt = {}) {
     portrait, petFace, icon, ready, prepBiome, prepBoss, burst: burstCompat, float: floatCompat,
     get info() {
       return {
+        pixelGridDrawn:[...pixelShown],
         graphics: opt.bg3Pilot ? 'hd3-preview' : nativeHD3 ? 'hd3' : 'legacy',
         fieldArt: fieldArt.info,
         BW, BH, K, dpr, cssPer, pixelScale, bufferW: BW * pixelScale, bufferH: BH * pixelScale, quality, frozen: frozenSet || stillFor > 0.25, reduce, pages: atlas.pages.length,
@@ -5904,7 +5930,7 @@ export function createRenderer(cvs, opt = {}) {
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
         fieldScenery: { scenery:[...fieldSceneDrawn], facilities:[...fieldFacilityDrawn] },
         raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn], states: facilityStates.map(f=>({...f})), ownedDrawn:[...facilityOwnedDrawn], events: facilityEvents, eventTypes:{...facilityEventTypes} },
-        squad: { units: units.length, visibleUnits:units.filter(u=>u.slot!==clearHeroSlot).length, heroClearSlot:clearHeroSlot, fading: fading.length, comp: fComp ? fComp.join(',') : '', displayComp:fArr?.comp ?? '', displayCapacity:fArr?.cap ?? null, displayScale:(fArr?.scale ?? 1)*TROOP_ART_SCALE, rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
+        squad: { units: units.length, visibleUnits:units.filter(u=>u.slot!==clearHeroSlot).length, heroClearSlot:clearHeroSlot, fading: fading.length, comp: fComp ? fComp.join(',') : '', displayComp:fArr?.comp ?? '', displayCapacity:fArr?.cap ?? null, displayScale:(fArr?.scale ?? 1)*actorArtScale, rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
       };
     },
   };
