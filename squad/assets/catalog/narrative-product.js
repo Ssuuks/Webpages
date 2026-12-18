@@ -4303,7 +4303,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "눈보라 기지에서 돌아온 마을. 국밥집에는 줄, 보건소에는 천막 아래 대기하는 주민들. 촌장이 늘어진 천막 줄을 묶는다.",
           "visual": {
-            "background": "p03-street",
+            "background": "town-plaza",
             "actors": [
               {
                 "who": "chief",
@@ -4318,7 +4318,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "chief",
           "text": "이젠 천막 말고 제대로 된 집을 좀 지어야겠구나.",
           "visual": {
-            "background": "p03-street",
+            "background": "town-plaza",
             "actors": [
               {
                 "who": "chief",
@@ -4333,7 +4333,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "저도 식당을 좀 넓히고 싶어요. 서서 국밥 드시는 분들이 생겼거든요.",
           "visual": {
-            "background": "p03-street",
+            "background": "town-plaza",
             "actors": [
               {
                 "who": "fox",
@@ -4348,7 +4348,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "기지 지도 펼침",
           "visual": {
-            "background": "p03-street",
+            "background": "town-plaza",
             "actors": [
               {
                 "who": "penguin",
@@ -4369,7 +4369,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "여기 보세요! 도시 쪽에 자재 창고가 표시되어 있어요!",
           "visual": {
-            "background": "p03-street",
+            "background": "town-plaza",
             "actors": [
               {
                 "who": "mungchi",
@@ -4390,7 +4390,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "좋아! 이번엔 우리 집을 지으러 가는 거야!",
           "visual": {
-            "background": "p03-street",
+            "background": "town-plaza",
             "actors": [
               {
                 "who": "penguin",
@@ -4411,7 +4411,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "모루가 확보한 산탄총을 들어 보인다.",
           "visual": {
-            "background": "p03-street",
+            "background": "town-plaza",
             "actors": [
               {
                 "who": "fox",
@@ -4432,7 +4432,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "도시 골목은 좁잖아요. 가까이 몰려오는 녀석들한텐 이 총도 써 봐요.",
           "visual": {
-            "background": "p03-street",
+            "background": "town-plaza",
             "actors": [
               {
                 "who": "mungchi",
@@ -4457,35 +4457,26 @@ export const productNarrativeDefinitions=()=>([
     "id": "narrative-scene:c1p03_ep2",
     "source": "lore/SCENARIO.md:485 #bb47c9fbb83abb7c",
     "data": {
-      "title": "L10 제가 직접 가겠습니다",
-      "trigger": "card",
-      "priority": 0,
+      "title": "L10 건축 물자 완료",
+      "trigger": "event",
+      "priority": 194,
       "condition": {
         "kind": "all",
         "children": [
           {
             "kind": "compare",
             "metric": {
-              "kind": "trigger-cycle"
+              "kind": "trigger-event"
             },
             "op": "eq",
-            "value": 1
+            "value": "join:cat"
           },
           {
-            "kind": "compare",
-            "metric": {
-              "kind": "trigger-level"
-            },
-            "op": "eq",
-            "value": 45
-          },
-          {
-            "kind": "compare",
-            "metric": {
-              "kind": "max-cleared-level"
-            },
-            "op": "eq",
-            "value": 44
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:cat"
+            }
           }
         ]
       },
@@ -4628,27 +4619,6 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "right",
                 "art": "clean:fox",
                 "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "방어 장비 자재 확보.",
-          "visual": {
-            "background": "p03-home",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              },
-              {
-                "who": "fox",
-                "slot": "right",
-                "art": "clean:fox",
-                "expression": "happy"
               }
             ]
           }
@@ -26807,29 +26777,38 @@ export const productNarrativeDefinitions=()=>([
   },
   {
     "namespace": "narrative-scene",
-    "id": "narrative-scene:join_cat",
-    "source": "work/base-remaster/cast/cat.md:69 #fbb9321bc01d1182",
+    "id": "narrative-scene:br_cat_sortie",
+    "source": "work/base-remaster/cast/cat.md:1508 #f7a9dc1def19d9f7",
     "data": {
-      "title": "join_cat",
-      "trigger": "event",
-      "priority": 193,
+      "title": "제가 직접 가겠습니다",
+      "trigger": "card",
+      "priority": 0,
       "condition": {
         "kind": "all",
         "children": [
           {
             "kind": "compare",
             "metric": {
-              "kind": "trigger-event"
+              "kind": "trigger-cycle"
             },
             "op": "eq",
-            "value": "join:cat"
+            "value": 1
           },
           {
-            "kind": "fact",
-            "fact": {
-              "kind": "member-owned",
-              "id": "mate:cat"
-            }
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-level"
+            },
+            "op": "eq",
+            "value": 45
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level"
+            },
+            "op": "eq",
+            "value": 44
           }
         ]
       },
@@ -27001,7 +26980,39 @@ export const productNarrativeDefinitions=()=>([
               }
             ]
           }
-        },
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:join_cat",
+    "source": "work/base-remaster/cast/cat.md:69 #cf1b31211d0c4f5e",
+    "data": {
+      "title": "join_cat",
+      "trigger": "event",
+      "priority": 193,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "join:cat"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:cat"
+            }
+          }
+        ]
+      },
+      "frames": [
         {
           "who": "narr",
           "text": "수송 작전을 마친 뒤, 자재를 가득 실은 트럭을 보고 뭉치가 놀란다.",
