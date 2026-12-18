@@ -187,6 +187,80 @@
       ],
       "generatedOriginalSha256": "5dd88730469303ea5932636ce2a7e404b515db03b491f705411f991430b81256",
       "defaultGenerationReference": true
+    },
+    {
+      "subjectId": "nabi",
+      "role": "bg3-dot-original-four-direction",
+      "file": "../../bg3-sd-roster-v2/engine-pilots/nabi/four-direction-source.png",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1282,
+        1227
+      ],
+      "mode": "RGBA",
+      "bytes": 944277,
+      "sha256": "93cce42d80c322fd658742e77fdfe1b907450d1c8e31d0ee1b9e6ae1fbe7bbc4",
+      "gitBlobSha": "a2d35194bb49e4ae4b59c12aee88e488a6125dfb",
+      "productApplied": false,
+      "userSelection": "ADOPTED_AS_DOT_ORIGINAL"
+    },
+    {
+      "subjectId": "nabi",
+      "role": "bg3-dot-original-forward-walk-8f",
+      "file": "../../bg3-sd-roster-v2/engine-pilots/nabi/forward-walk-source.png",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1774,
+        887
+      ],
+      "mode": "RGBA",
+      "bytes": 1037982,
+      "sha256": "d727047534dc890da7c98436da6efd7945d23438619633b58507773b3bb411c7",
+      "gitBlobSha": "d281c0ea2a93c4f49fa380d6ff6c237717f04bc2",
+      "productApplied": false,
+      "userSelection": "ADOPTED_AS_DOT_ORIGINAL"
+    },
+    {
+      "subjectId": "nabi",
+      "role": "bg3-hd3-four-direction-v23-palette-derivative",
+      "file": "../../bg3-sd-roster-v2/engine-pilots/nabi/four-direction-v23-palette.png",
+      "status": "CANDIDATE",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1282,
+        1227
+      ],
+      "mode": "RGBA",
+      "bytes": 932697,
+      "sha256": "942a3e9d8e1b21a9d7ef6b1fe75873559813c401546ae6b1b8ab918227ebfb05",
+      "gitBlobSha": "4593e88b55e5f6ce8d34529071495ac462705dfa",
+      "productApplied": false,
+      "derivedFrom": "../../bg3-sd-roster-v2/engine-pilots/nabi/four-direction-source.png",
+      "source": "Palette matched to approved Nabi V23 transparent Clean"
+    },
+    {
+      "subjectId": "nabi",
+      "role": "bg3-hd3-forward-walk-v23-palette-derivative",
+      "file": "../../bg3-sd-roster-v2/engine-pilots/nabi/forward-walk-v23-palette.png",
+      "status": "CANDIDATE",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1774,
+        887
+      ],
+      "mode": "RGBA",
+      "bytes": 1059286,
+      "sha256": "9c8a610ce3f897a8d073ffc4b296061905e8b71feeae3c84c64f82220e27b75c",
+      "gitBlobSha": "0e4b694448f11188174d08cb7cf3f182e8da74f9",
+      "productApplied": false,
+      "derivedFrom": "../../bg3-sd-roster-v2/engine-pilots/nabi/forward-walk-source.png",
+      "source": "Palette matched to approved Nabi V23 transparent Clean"
     }
   ],
   "review": {
@@ -420,5 +494,36 @@
         }
       }
     ]
+  },
+  "bg3EnginePilot": {
+    "date": "2026-12-18",
+    "status": "TEST_LAB_CANDIDATE",
+    "productApplied": false,
+    "enginePath": "squad/testlab/bg3-nabi-pilot.js",
+    "normalizerPath": "squad/tools/bg3-hero-normalize.py",
+    "originalRoles": [
+      "bg3-dot-original-four-direction",
+      "bg3-dot-original-forward-walk-8f"
+    ],
+    "derivativeRoles": [
+      "bg3-hd3-four-direction-v23-palette-derivative",
+      "bg3-hd3-forward-walk-v23-palette-derivative"
+    ],
+    "consumedInput": "../../bg3-sd-roster-v2/engine-pilots/nabi/forward-walk-v23-palette.png",
+    "consumedInputSha256": "9c8a610ce3f897a8d073ffc4b296061905e8b71feeae3c84c64f82220e27b75c",
+    "runtimeSpriteId": "hero_nabi",
+    "animation": "forward-walk",
+    "frameCount": 8,
+    "frameSize": [
+      54,
+      66
+    ],
+    "anchor": [
+      27,
+      63
+    ],
+    "fps": 10,
+    "actionFramesPreserved": 7,
+    "fourDirectionUsage": "reference-only"
   }
 }
