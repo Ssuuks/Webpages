@@ -57,7 +57,8 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     // Shot tier tracks troop count; only actual weapon crate upgrades drive this chip.
     tier:Math.max(0,Math.min(3,p.squad.weaponRank??0)),
     sp:p.squad.specials.map(o=>({id:o.order,k:tail(o.kind),lv:o.lv,cd:0}))});
-  if(screen.hero&&p.hero) Object.assign(screen.hero,{charge:p.hero.charge/100,cd:p.hero.cd,act:p.hero.act});
+  if(screen.hero&&p.hero) Object.assign(screen.hero,{charge:p.hero.charge/100,cd:p.hero.cd,act:p.hero.act,
+    x:p.hero.x,z:p.hero.z,offsetZ:Number.isFinite(p.hero.z)?p.hero.z-p.squad.z:undefined});
   // Only the active shot-gate projection writes cell values; the old
   // implementation scanned every cell and constructed keys on every tick.
   screen.rows.forEach((row,ri)=>{row.done=ri<p.field.row||p.phase!=='run';});
@@ -131,7 +132,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
       } else if(c.kind==='loss'&&c.amount){
         ev.push({t:'loss',cause:c.cause,n:c.amount,x:q.x,z:q.z});
         if(!q.n)screen.cause=c.cause;
-      } else if(c.kind==='allied'&&c.what==='skill'&&c.ok&&screen.hero)ev.push({t:'heroCast',id:screen.hero.id,x:q.x,z:q.z});
+      } else if(c.kind==='allied'&&c.what==='skill'&&c.ok&&screen.hero)ev.push({t:'heroCast',id:screen.hero.id,x:screen.hero.x??q.x,z:screen.hero.z??q.z});
       else if(c.kind==='allied'&&c.ok&&c.source&&(c.what==='basic'||c.what==='targeted'))ev.push({t:'vfxCast',source:c.source,sourceId:c.sourceId,sourceDef:c.sourceDef,sourceOrder:c.sourceOrder,ability:c.ability});
     }
     for(const x of q.sp){

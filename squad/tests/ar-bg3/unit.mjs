@@ -18,7 +18,7 @@ import {createBG3PilotSource} from '../../testlab/bg3.js';
 import {ENGINE,FRAMES,INFANTRY_MATRIX,INFANTRY_ANIMATION,infantrySource} from '../../testlab/bg3-infantry.js';
 import {matrixHDSource} from '../../assets/pix/matrix.js';
 import {hdSheetSource} from '../../assets/pix/atlas.js';
-import {advanceFireFrame,formGeom,crowdArrange,formPositions,TIER,TROOP_ART_SCALE,bg3LooseArrange,bg3LooseTarget} from '../../assets/render.js';
+import {advanceFireFrame,formGeom,crowdArrange,formPositions,TIER,TROOP_ART_SCALE,bg3LooseArrange,bg3LooseTarget,heroClearSlot} from '../../assets/render.js';
 test('BG3-02 preoutlined eight-frame matrix is accepted at native HD3 size',()=>{
   assert.deepEqual([ENGINE,FRAMES],[42,8]);
   const src=infantrySource();
@@ -230,4 +230,26 @@ test('BG3 HUD suppresses only live status during skill cut-in and restores curre
     assert.equal(root.classList.contains('live-hud-skill-intro'),false);
     update({...s,phase:'won'});assert.equal(root.hidden,true);
   }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
+});
+
+test('HR2 only reserves one front-center visual slot, with or without enlarged troop art',()=>{
+  for(const n of [11,49,50,100,205,1000])for(const ppm of [12,16,20]){
+    const g=formGeom(Math.min(1.4,.35+.18*Math.sqrt(n)),ppm,10,11,ppm+1);
+    for(const scale of [1,1.5])for(const arr of [crowdArrange(n,g,scale),bg3LooseArrange(n,g,[n,0,0,0],scale)]){
+      const pos=formPositions(arr,g), before=structuredClone(pos);
+      const slot=heroClearSlot(pos,n,{offsetZ:1.5});
+      assert.equal(heroClearSlot(pos,n,{offsetZ:-1.5}),-1);
+      assert.equal(heroClearSlot(pos,n,null),-1);
+      if(n<50)assert.equal(slot,-1);
+      else {
+        assert.ok(slot>=0&&slot<pos.length);
+        const front=Math.max(...pos.map(p=>p.z));
+        assert.ok(Math.abs(pos[slot].z-front)<1e-7);
+        assert.ok(pos.filter(p=>Math.abs(p.z-front)<1e-7).every(p=>Math.abs(p.x)>=Math.abs(pos[slot].x)-1e-7));
+        assert.equal(pos.filter((p,i)=>i!==slot).length,pos.length-1);
+        assert.equal(heroClearSlot(pos,n,{offsetZ:1.5}),slot);
+      }
+      assert.deepEqual(pos,before);
+    }
+  }
 });

@@ -38,6 +38,47 @@ function run(bt, n, input) { const cues=[]; for(let i=0;i<n && !bt.result();i++)
 const mod = (bt, ...keys) => bt.command({kind:'setMods',add:keys.map(k=>({mod:'bmod:ally-' + k,src:'test:' + k}))});
 const post = { z:15, x:0, def:'bfoe:ab-target' };
 
+test('HR2 central hero formation follows real L2 coordinates, radius and drag; supports stay at center',()=>{
+  for(const h of heroes){
+    const id='bhero:'+h, front=['mungchi','fox','newt'].includes(h), sign=front?1:-1;
+    const b=make({loadout:{hero:id,supports:['bsupport:bori'],...(h==='click'?{referenceTroops:10}:{})}});
+    const check=()=>{
+      const v=b.view(), st=b.state(), p=b.l2view().entity(st.forces.hero.l2);
+      assert.equal(v.hero.x,p.x);assert.equal(v.hero.z,p.z);
+      assert.equal(p.x,st.squad.x);
+      assert.ok(Math.abs(p.z-st.squad.z-sign*(0.55*radiusOf(st.squad.shapeN)+0.8))<1e-9);
+      assert.equal(p.hittable,false);
+      const support=b.l2view().entity(st.forces.supports[0].l2);
+      assert.equal(support.x,st.squad.x);assert.equal(support.z,st.squad.z);
+    };
+    check();
+    for(const n of [50,200]){
+      assert.ok(b.command({kind:'grantTroops',n:n-b.state().squad.n}).ok);
+      run(b,2,{tx:2});check();
+    }
+    const copy=restoreBattle({content:C,checkpoint:structuredClone(b.checkpoint())});
+    assert.deepEqual(copy.view().hero,b.view().hero);
+    for(let i=0;i<12;i++){b.step({tx:-2});copy.step({tx:-2});assert.equal(b.digest(),copy.digest());}
+    check();
+  }
+});
+test('HR2 actual front hero attack reaches ahead from formation position, not squad center',()=>{
+  const b=make({stage:{foes:[{...post,z:3.8}]},loadout:{hero:'bhero:fox'}});
+  run(b,60);
+  const h=b.state().forces.hero;
+  const damage=b.l2view().ledger()[h.l2].byAbility['l2ability:ally-basic-fox']?.damage??0;
+  assert.ok(damage>0,'front offset must make the enemy reachable by the actual basic attack');
+});
+test('HR2 rear Bori retains self-centered heal overlap with squad at capped formation radius',()=>{
+  const b=make({loadout:{hero:'bhero:bori'}});
+  assert.ok(b.command({kind:'grantTroops',n:190}).ok);run(b,2);
+  const v=b.view(),h=b.state().forces.hero;
+  assert.ok(v.hero.z<v.squad.z);
+  const ab=C.l2.require('l2ability','l2ability:ally-hero-bori').data;
+  assert.ok(Math.abs(v.hero.z-v.squad.z)<ab.shape.radius.value);
+  assert.equal(b.l2view().entity(h.l2).hittable,false);
+});
+
 test('AB01 production compile and 35 battle bindings; Click retention remains external', () => {
   assert.equal(Object.keys(bindings).length,35);
   assert.equal(bindings['support:click'],undefined);
@@ -326,4 +367,70 @@ test('body guns are exactly SMG, shotgun, rifle; special sniper remains separate
   assert.equal(bodyWeaponId('rifle'),'bweapon:smg');
   assert.equal(bodyWeaponId('marksman'),'bweapon:rifle');
   assert.equal(C.l2.require('l2ability','l2ability:ally-special-sniper').data.attackType,'l2attack:sniper');
+});
+
+
+/* CD-HR2: production abilities, not fixture-only effects. */
+const hr2spec=(label,team,x,z,extra={})=>({label,team,defense:'human',vitals:'hp',hp:100,maxHp:100,x,z,r:0.3,attack:2,attackSpeed:1,moveSpeed:0,killable:true,displaceable:true,hittable:true,guidance:'none',abilities:[],reactions:[],...extra});
+const hr2session=key=>{
+  const s=createL2Session({catalog:C.l2,affinity:AFFINITY_ID,seed:7}),ab='l2ability:ally-basic-'+key;
+  const src=s.spawn(hr2spec('hero','ally',0,0,{abilities:[{ability:ab,auto:false}]}));
+  return {s,ab,src};
+};
+const hr2step=(s,n)=>{for(let i=0;i<n;i++)s.step();};
+test('HR2 crossbow is one projectile that pierces three aligned targets, never grants body ammo',()=>{
+  const {s,ab,src}=hr2session('cat');
+  const ids=[4,8,12,16].map(z=>s.spawn(hr2spec('foe','enemy',0,z)));
+  assert.ok(s.activate(src,ab,{targetId:ids[0]}).ok);
+  hr2step(s,120);
+  const hp=ids.map(id=>s.entity(id).hp);
+  assert.ok(hp[0]<hp[1]&&hp[1]<hp[2]&&hp[2]<100,JSON.stringify(hp));
+  assert.equal(hp[3],100);
+  assert.equal(C.battle.require('bhero','bhero:cat').data.passive[0].mod,'bmod:ally-cat-passive');
+});
+test('HR2 root snare damages and restricts movement, not attacks or bosses; expires',()=>{
+  const {s,ab,src}=hr2session('sprite');
+  const target=s.spawn(hr2spec('foe','enemy',0,8,{moveSpeed:3}));
+  const boss=s.spawn(hr2spec('boss','enemy',0.6,8,{moveSpeed:3}));
+  assert.ok(s.activate(src,ab,{x:0,z:8}).ok);
+  assert.ok(s.entity(target).hp<100);
+  assert.equal(s.entity(target).canMove,false);
+  assert.equal(s.entity(target).canAttack,true);
+  assert.equal(s.entity(boss).canMove,true);
+  hr2step(s,60);
+  assert.equal(s.entity(target).canMove,true);
+  assert.equal(s.projectiles().length,0);
+});
+test('HR2 fixed erosion area pulls toward area center, clamps, respects immunity, replays pending pulses',()=>{
+  const {s,ab,src}=hr2session('puppy');
+  const a=s.spawn(hr2spec('foe','enemy',2,8)),b=s.spawn(hr2spec('foe','enemy',-0.2,8));
+  const c=s.spawn(hr2spec('foe','enemy',0,8)),imm=s.spawn(hr2spec('foe','enemy',-1.8,8,{displaceable:false}));
+  const boss=s.spawn(hr2spec('boss','enemy',1,8));
+  const ally=s.spawn(hr2spec('friend','ally',0.5,8));
+  assert.ok(s.activate(src,ab,{x:0,z:8}).ok);
+  assert.ok(s.pending().length>0);
+  const copy=restoreL2Session({catalog:C.l2,snapshot:s.snapshot()});
+  s.drainEvents();copy.drainEvents();
+  for(let i=0;i<90;i++){s.step();copy.step();assert.equal(s.digest(),copy.digest());assert.deepEqual(s.drainEvents(),copy.drainEvents());}
+  assert.ok(Math.abs(s.entity(a).x)<1e-8);assert.ok(Math.abs(s.entity(b).x)<1e-8);
+  assert.equal(s.entity(c).x,0);assert.equal(s.entity(a).z,8);
+  assert.equal(s.entity(imm).x,-1.8);assert.equal(s.entity(boss).x,1);assert.equal(s.entity(ally).x,0.5);
+  assert.ok(s.entity(a).hp<100);assert.equal(s.entity(boss).hp,100);
+  assert.equal(s.pending().length,0);
+});
+test('HR2 personal impact does not mutate shared 10% rider; newt and click use forward area knockback',()=>{
+  const personal=C.l2.require('l2effect','l2effect:ally-personal-impact').data;
+  const shared=C.l2.require('l2effect','l2effect:ally-knockback').data;
+  assert.equal(personal.chance,undefined);assert.equal(shared.chance,0.1);
+  const {s,ab,src}=hr2session('eutteum'),foe=s.spawn(hr2spec('foe','enemy',0,8));
+  assert.ok(s.activate(src,ab,{targetId:foe}).ok);hr2step(s,60);
+  assert.ok(s.entity(foe).z>8);assert.ok(s.entity(foe).hp<100);
+  for(const key of ['newt','click']){
+    const {s,ab,src}=hr2session(key);
+    const a=s.spawn(hr2spec('foe','enemy',0,3)),b=s.spawn(hr2spec('foe','enemy',1,3));
+    const boss=s.spawn(hr2spec('boss','enemy',-1,3));
+    assert.ok(s.activate(src,ab).ok);
+    assert.ok(s.entity(a).z>3&&s.entity(b).z>3);assert.equal(s.entity(boss).z,3);
+    assert.equal(s.projectiles().length,0);
+  }
 });
