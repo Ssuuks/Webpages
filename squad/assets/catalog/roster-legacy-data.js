@@ -11,7 +11,7 @@ export const MATES_DATA = [
   {"key":"puppy","name":"짤랑","order":8,"joinKind":"clear","joinAt":115,"lead":true,"support":true,"weight":1,"stats":[{"key":"deal","atOne":0.2,"atFive":0.3,"scaled":true},{"key":"sale","atOne":0.08,"atFive":0.12,"scaled":true},{"key":"ahead","atOne":22,"atFive":22,"scaled":false}],"skillCd":16,"skillDuration":0.5,"variantPassive":false,"variantSkill":false,"supportEffect":"coin","supportChance":[0.05,0.25],"supportParams":[]}
 ];
 export const AMMO_DATA = [
-  {"key":"pierce","order":0,"stars":20,"endlessOnly":false,"chapter":0},
+  {"key":"pierce","order":0,"stars":0,"endlessOnly":false,"chapter":0},
   {"key":"burst","order":1,"stars":40,"endlessOnly":false,"chapter":0},
   {"key":"rapid","order":2,"stars":70,"endlessOnly":false,"chapter":0},
   {"key":"frost","order":3,"stars":100,"endlessOnly":false,"chapter":0},

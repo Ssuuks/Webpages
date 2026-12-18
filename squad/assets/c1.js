@@ -4,6 +4,11 @@
    115 뒤(무한 · 시험용 레벨 번호)는 20판 지역이 이어진다고 본다. 다른 모듈을 가져오지 않는다(순환 import 방지). */
 export const C1_WORLDS = Object.freeze([15, 20, 20, 20, 20, 20]);
 export const C1_LEVELS = C1_WORLDS.reduce((a, b) => a + b, 0);   // 115
+
+/* BR4: 관통탄은 C2-P01 진입부터. C1 엔딩만으로는 열리지 않는다. */
+export const PIERCE_AMMO = 'pierce';
+export const pierceAmmoUnlocked = ({endedCycles, currentCycle = 1, cycle2MaxLevel = 0}) =>
+  endedCycles >= 1 && (currentCycle >= 2 || cycle2MaxLevel > 1);
 const START = [];
 { let s = 1; for (const n of C1_WORLDS) { START.push(s); s += n; } }
 const TAIL = 20;

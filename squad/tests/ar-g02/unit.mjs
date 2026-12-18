@@ -112,3 +112,17 @@ test('G02 typed recovery basis, threshold, target/add/deficit, cap and ledger',a
   // No new gate revival rule: a lethal arithmetic gate bypasses combat loss pipeline as before.
   applyGate(sq,'add',-1000,def,pipe);assert.equal(sq.wiped,true);
 });
+
+test('expedition admission excludes locked pierce from new runs even when requested',()=>{
+  const base={mode:'endless',start:100,fire:10,supports:[],ammo:'roster-ammo:pierce',ammoAvailable:['roster-ammo:burst']};
+  const admitted={seed:17,unl:3,ammoOpen:['pierce','rapid','burst']};
+  const start=s=>newEndless(endlessOptionsFromRoster(s,admitted));
+  const locked=start(base);
+  assert.deepEqual(locked.endless.ammo,['rapid','burst']);
+  assert.equal(locked.ammo??'','');
+  assert.ok(!Object.hasOwn(locked.endless.fx,'pierce'));
+  const unlocked=start({...base,ammoAvailable:[...base.ammoAvailable,'roster-ammo:pierce']});
+  assert.ok(unlocked.endless.ammo.includes('pierce'));
+  assert.equal(unlocked.ammo,'pierce');
+  assert.ok(unlocked.endless.fx.pierce>0);
+});

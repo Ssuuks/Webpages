@@ -21,7 +21,7 @@ export class StepError extends Error{
 /** M02 progress/village facts derived from the provisional candidate. */
 export function rosterFactsOf(game){
   const pf=progressFacts(game.progress),vf=villageFacts(game.village);
-  return {maxLevel:pf.maxLevel,cycle2MaxLevel:pf.cycle2MaxLevel,endedCycles:pf.endedCycles,stars:pf.stars,
+  return {maxLevel:pf.maxLevel,cycle2MaxLevel:pf.cycle2MaxLevel,currentCycle:game.progress.cycle,endedCycles:pf.endedCycles,stars:pf.stars,
     perfectCycle:pf.perfectCycle,firstSettlementComplete:firstSettlementComplete(pf.maxLevel,game.scene),day:vf.day,radioDecor:vf.radioDecor,away:[...vf.away]};
 }
 export const narrativeCtx=(catalog,g,extra={})=>({progress:g.progress,roster:g.roster,defense:g.defense,village:g.village,
