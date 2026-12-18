@@ -34,7 +34,7 @@ function fieldTelegraphs(st, ctxDef) {
   for (const p of st.field.props) if (p.trig) out.push({ source: 'hazard', kind: 'trigger', x: p.trig.x, z: p.trig.z, ox: p.trig.x, oz: p.trig.z, at: p.trig.at, ability: ctxDef(p.def).trigger.ability });
   return out;
 }
-export function buildView(st, l2, content, start, recoveryRate = 0) {
+export function buildView(st, l2, content, start, recoveryRate = 0, kitForView) {
   const bodies = [], byId=new Map();
   const b = st.foes.boss, moving=new Set(st.foes.active.map(f=>f.l2));
   if(b)moving.add(b.l2);
@@ -49,6 +49,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0) {
   }
   const be=b&&byId.get(b.l2), def = id => content.battle.require(id.slice(0, id.indexOf(':')), id).data;
   const sq = st.squad, hero = st.forces.hero;
+  const heroBasic = hero && (kitForView ? kitForView(hero.def) : def(hero.def)).basic;
   const kb={};
   let kills=0;
   for(const [role,defs] of Object.entries(st.stats.kills)){
@@ -94,9 +95,11 @@ export function buildView(st, l2, content, start, recoveryRate = 0) {
       // Presentation identity only: match the actual firing object's roster slot, not a guessed projectile owner.
       const sourceOrder=src?.kind==='special'?st.forces.sources.find(s=>s.id===src.id)?.order:null;
       return {id:p.id,act:p.act,x:p.x,z:p.z,dx:p.dx,dz:p.dz,team,ability:p.ab,source:src?.kind??null,
-        sourceId:src?.id??null,sourceDef:src?.def??null,sourceOrder:sourceOrder??null};
+        sourceId:src?.id??null,sourceDef:src?.def??null,sourceOrder:sourceOrder??null,
+        ...(src?.kind==='hero' && p.ab===heroBasic?.ability && heroBasic.visualKey ? {visualKey:heroBasic.visualKey} : {})};
     }),
-    hero: hero ? {def:hero.def,charge:hero.charge,cd:hero.cd,act:hero.act,uses:hero.uses} : null,
+    hero: hero ? {def:hero.def,charge:hero.charge,cd:hero.cd,act:hero.act,uses:hero.uses,
+      x:byId.get(hero.l2).x,z:byId.get(hero.l2).z} : null,
     offer: st.mode.offer ? { id: st.mode.offer.id, choices: st.mode.offer.choices.length } : null,
   });
 }
