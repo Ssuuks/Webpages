@@ -415,7 +415,7 @@
 /* ===== UI-STD v1 규격표(양식) — UX-DESIGN-STANDARD §9 =====
    한 역할에 에셋 하나, 같은 역할은 같은 크기. 에셋은 그리지 않고 기존 PNG를 3/9-slice로만 늘린다.
    글자: 12 캡션 · 14 라벨/보조문 · 16 본문/보조 버튼 · 18 주 버튼/소제목 · 24 제목.
-   간격: 4/8/12/16/24. 범위: 아래 화면 + 결과 · 모닥불 · 마을 기능 탭(현장 화면 · 습격 · VN · 전투 캔버스는 각자 디자인 유지). */
+   간격: 4/8/12/16/24. 범위: 아래 화면 + 결과 · 모닥불 · 마을 기능 탭 · VN 글자/단추 크기(현장 화면 · 습격 · VN 그림 · 전투 캔버스는 각자 디자인 유지). */
 :is(#scrLanding,#scrLevels,#scrCard,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrHero,#scrResult,#scrSocial):not(.field-screen){
   --std-gold:url("./ui/buttons/button-primary-gold.png");
   --std-navy:url("./ui/buttons/button-compact-navy.png");
@@ -564,3 +564,16 @@ body:has(:is(#scrLanding,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLo
 .village-tab-list button{white-space:nowrap;flex:1 1 auto;min-width:max-content}
 #scrLevels>.sheet>h2{word-break:keep-all}
 #scrLevels>.sheet>h2>.back{flex:none;white-space:nowrap}
+
+/* 6. VN 대화 화면(UI-STD §9 VN 행): VN 전용 그림(assets/vn-ui의 대화창·이름판·조작 단추)은 그대로 두고,
+   글자 단계(12/14/16/18/24)·한 글꼴·터치 높이·가운데 정렬·같은 역할 같은 너비만 맞춘다. */
+.vn{font-family:system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.vn .vn-toolbar button,.vn .vn-log header button{display:inline-flex;align-items:center;justify-content:center;min-width:70px;min-height:44px;padding:0 6px;font-size:14px;font-weight:700;line-height:1}
+.vn .vn-who{font-size:18px;font-weight:800}
+.vn .vn-text{font-size:16px}
+.vn .vn-status{font-size:12px}
+.vn .vn-panel [data-vn=next]{font-size:20px}
+.vn .vn-options button{display:flex;align-items:center;justify-content:center;min-height:48px;font-size:16px;font-weight:700;text-align:center}
+.vn .vn-log header>strong{font-family:inherit;font-size:24px}
+.vn .vn-log-list p{font-size:16px}
+.vn .vn-log-list strong{font-size:14px}
