@@ -646,6 +646,8 @@ export const SHEETS = {
 
   /* 영웅(미소녀): 뒷모습 16×20 · 얼굴 30×30 [0 미소, 1 외침] — pix/heroines.js */
   ...HEROINE_SHEETS,
+  /* BG3-04 Mungchi: hero64 candidate sheet uses the same fallback palette/template. */
+  hero_mungchi_hero64: HEROINE_SHEETS.hero_mungchi,
   /* 펫(뒷모습 두 장 · 얼굴 한 장 · 알) — pix/pets.js */
   ...PET_SHEETS,
 

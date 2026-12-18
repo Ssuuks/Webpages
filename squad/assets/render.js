@@ -1526,7 +1526,8 @@ export function createRenderer(cvs, opt = {}) {
   /* ---------- 시뮬레이션 이벤트 → 효과 ---------- */
   function events(s, ev) {
     selectVfx(s);bg3Fx?.consume(s,ev,time);
-    if(opt.bg3Pilot && s.hero?.id && hdSrc.get(HERO_ART[s.hero.id]?.back)?.aimMuzzles){
+    const shotSource=s.hero?.id==='mungchi'&&opt.mungchiHero64?hdSrc.get('hero_mungchi_hero64'):hdSrc.get(HERO_ART[s.hero?.id]?.back);
+    if((opt.bg3Pilot||opt.mungchiHero64) && s.hero?.id && shotSource?.aimMuzzles){
       const id=s.hero.id, same=bg3HeroFire.id===id;
       const {ids,fired}=bg3NewHeroShots(s.bullets,id,same?bg3HeroFire.ids:new Set());
       bg3HeroFire={id,ids,shotTick:fired?s.tick:same?bg3HeroFire.shotTick:-Infinity,
@@ -3974,8 +3975,12 @@ export function createRenderer(cvs, opt = {}) {
     const won = s.phase === 'won';
     let fr;
     const HF = FR.hero;
-    const aim = opt.bg3Pilot && atlas.isHD(art.back) ? hdSrc.get(art.back) : null;
     const walking = q.vz > 0.5 && !lost && !won && !(h.act > 0 || time - castT < 0.22);
+    const hero64Sheet = 'hero_mungchi_hero64';
+    const useMungchiHero64 = h.id === 'mungchi' && atlas.isHD(hero64Sheet) &&
+      (opt.mungchiHero64 || (opt.bg3Pilot && hdSrc.get(hero64Sheet)));
+    const aim = useMungchiHero64 ? hdSrc.get(hero64Sheet) :
+      opt.bg3Pilot && atlas.isHD(art.back) ? hdSrc.get(art.back) : null;
     if (lost) fr = HF.ko[0];
     else if (h.act > 0 || time - castT < 0.22) fr = HF.cast[((time * 6) | 0) & 1];
     else if (walking) {
@@ -3993,15 +3998,16 @@ export function createRenderer(cvs, opt = {}) {
     if (won) py -= Math.round(Math.abs(Math.sin(time * 7)) * 3);
     ctx.fillStyle = 'rgba(43,29,46,.28)';
     ellipse(P.x, P.y, 0.6 * P.s, 0.22 * P.s);
+    const frameSheet = walking && useMungchiHero64 ? hero64Sheet : art.back;
     const muzzle = walking ? aim?.aimMuzzles?.[fr] : null;
     const age=s.tick-bg3HeroFire.shotTick;
     const flash=!!(muzzle && bg3HeroFire.id===h.id && age>=0 && age<4 && !reduce);
-    if(opt.bg3Pilot && aim?.aimMuzzles)bg3HeroFire.visible=flash;
-    const r = atlas.draw(ctx, art.back, fr, P.x, py+(flash&&age<2?1:0));
+    if((opt.bg3Pilot||opt.mungchiHero64) && aim?.aimMuzzles)bg3HeroFire.visible=flash;
+    const r = atlas.draw(ctx, frameSheet, fr, P.x, py+(flash&&age<2?1:0));
     if(flash&&!bg3Fx) atlas.draw(ctx, 'flash', age < 2 ? 0 : 1, P.x + muzzle[0]/3, py + muzzle[1]/3);
     if(bg3Fx&&!lost&&!won){
-      const muzzleSource=productVfx&&atlas.isHD(art.back)?hdSrc.get(art.back):aim;
-      const anchor=vfxApi.spriteMuzzleOffset(art.back,fr,r,muzzleSource,SHEETS[art.back]);
+      const muzzleSource=productVfx&&atlas.isHD(frameSheet)?hdSrc.get(frameSheet):aim;
+      const anchor=vfxApi.spriteMuzzleOffset(frameSheet,fr,r,muzzleSource,SHEETS[frameSheet]);
       if(anchor){
         const point={x:Math.round(P.x)+anchor.x,y:Math.round(py+(flash&&age<2?1:0))+anchor.y};
         bg3Anchors.set('hero',point);

@@ -16,11 +16,11 @@ export function createBG3CodeSource(){
 export function createBG3PilotSource({heroWalkSources=null,...extra} = {}){
   return createBG3MatrixSource({...extra,...Object.fromEntries(heroWalkSources??[])});
 }
-export function createBG3Renderer(canvas,pilot=false,{sheets={},previewBoss={},previewFoeKeys=[],decorateSource=source=>source,gateRail,weapon='rifle'}={}){
+export function createBG3Renderer(canvas,pilot=false,{sheets={},previewBoss={},previewFoeKeys=[],decorateSource=source=>source,gateRail,weapon='rifle',mungchiHero64=false}={}){
   if(pilot){
     const vfx=new URLSearchParams(globalThis.location?.search??'').get('bg3Vfx')!=='0';
     const source=createBG3PilotSource({...sheets,...shotgunPilotSheets(weapon,vfx)});
-    return createRenderer(canvas,{hdSource:decorateSource(source),bg3Pilot:true,bg3Vfx:vfx?{createVfxBinding,projectileLook,spriteMuzzleOffset,draw,gunMuzzle}:null,gateRail,previewBoss,bg3CommonEnemies:previewFoeKeys});
+    return createRenderer(canvas,{hdSource:decorateSource(source),bg3Pilot:true,mungchiHero64,bg3Vfx:vfx?{createVfxBinding,projectileLook,spriteMuzzleOffset,draw,gunMuzzle}:null,gateRail,previewBoss,bg3CommonEnemies:previewFoeKeys});
   }
   const renderer=createRenderer(canvas,{hdSource:createBG3CodeSource()});
   // Also turn off the painted P01 far-ground override, which is gated on hdOn.

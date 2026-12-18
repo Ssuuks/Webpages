@@ -545,7 +545,7 @@ export function hdSheetSource(name, src, sh = SHEETS[name]) {
   const matrixLoop = src.preoutlined === true && loop?.mode === 'advance-fire';
   if (loop && !matrixLoop) return null;
   if (matrixLoop && (src.frames.length !== 8 || !Number.isFinite(loop.fps) || loop.fps <= 0 || (loop.phaseGroups !== 3 && loop.phaseGroups !== 4) || !Number.isInteger(loop.idle) || loop.idle < 0 || loop.idle >= 8)) return null;
-  if (s < 1 || (!matrixLoop && src.frames.length !== sh.frames.length)) return null;   // s = 1: 원본이 1배 도트(보스 등) — 저화질에서도 그 칸을 쓴다
+  if (s < 1 || (hero64 ? src.frames.length !== 8 : !matrixLoop && src.frames.length !== sh.frames.length)) return null;   // hero64는 8프레임 걷기 시트, s = 1은 원본 1배 도트
   for (let i = 0; i < src.frames.length; i++) {
     const f = src.frames[i], base = frameRaster(sh.frames[matrixLoop ? 0 : i], pal);
     if (!f || f.length < 6) return null;

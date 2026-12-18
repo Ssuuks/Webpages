@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "heroId": "mungchi",
+  "workId": "BG3-04-MUNGCHI-HERO64-PILOT",
+  "status": "CANDIDATE_REQUIRES_VISUAL_APPROVAL",
+  "productApplied": true,
+  "sources": {
+    "frontNeutral": {
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/mungchi/front-neutral.png",
+      "status": "APPROVED_SD_PIXELIZATION_INPUT",
+      "sourceNativeSize": [
+        627,
+        627
+      ],
+      "bytes": 256059,
+      "sha256": "db02e10ee09478247574a579135223c83a6ba5568b9198a297a84b7a6391ac65",
+      "gitBlobSha": "90b077fcdbc73d164033f6a93c7b320aaae937da",
+      "verifiedPath": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/mungchi/front-neutral.png"
+    },
+    "frontAction": {
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/mungchi/front-action.png",
+      "status": "APPROVED_SD_PIXELIZATION_INPUT",
+      "sourceNativeSize": [
+        1254,
+        1254
+      ],
+      "bytes": 770993,
+      "sha256": "17c2f84f0adf014baff7c13d426b54f0ed6c2bfb37d28e64b65424494d096443",
+      "gitBlobSha": "cc312b7d22e9803d7bdcd901d18b0e94e01d8bde",
+      "verifiedPath": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/mungchi/front-action.png"
+    },
+    "rearAdvance": {
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/mungchi/rear-advance-4x2.png",
+      "status": "APPROVED_SD_PIXELIZATION_INPUT",
+      "sourceNativeSize": [
+        1774,
+        887
+      ],
+      "bytes": 1132971,
+      "sha256": "8d33d6f789e567ae9212ccd0c3c2a9aae514d290618f0465109b55f705d2bcc9",
+      "gitBlobSha": "ffbc2bfa0bfa7e602df88651b945784f6a53026d",
+      "verifiedPath": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/mungchi/rear-advance-4x2.png"
+    }
+  },
+  "generatorDrafts": {
+    "rearAdvance": {
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/mungchi-hero64-pilot/sources/rear-advance-draft.png",
+      "sha256": "274697e9c42bbdf077414d18b9da9b63e15eb4acf592661953477696473b17db"
+    },
+    "sideViews": {
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/mungchi-hero64-pilot/sources/side-views-draft.png",
+      "sha256": "7ee8998bb78b267879e5a7b5c66c41af5c107c95a30c0095f7a563037688adf1"
+    },
+    "frontAction": {
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/mungchi-hero64-pilot/sources/front-action-draft.png",
+      "sha256": "0da8617bc16be1b9000d6993c2c6e8342001666e6771e8aed00db722073cea8a"
+    }
+  },
+  "spec": {
+    "masterCellPx": [
+      64,
+      64
+    ],
+    "masterFootAnchorPx": [
+      32,
+      62
+    ],
+    "engineCellPx": [
+      66,
+      66
+    ],
+    "engineFootAnchorPx": [
+      33,
+      63
+    ],
+    "transparentPaddingPx": 1,
+    "hdScale": 3,
+    "hdFilter": "nearest-neighbor",
+    "alphaValues": [
+      0,
+      255
+    ],
+    "rearFrameCount": 8,
+    "rearPlaybackFps": 10,
+    "comparisonSizesPx": [
+      48,
+      64,
+      192
+    ]
+  },
+  "rearFrames": {
+    "rectsPxHalfOpen": [
+      [
+        0,
+        0,
+        443,
+        443
+      ],
+      [
+        443,
+        0,
+        887,
+        443
+      ],
+      [
+        887,
+        0,
+        1330,
+        443
+      ],
+      [
+        1330,
+        0,
+        1774,
+        443
+      ],
+      [
+        0,
+        443,
+        443,
+        887
+      ],
+      [
+        443,
+        443,
+        887,
+        887
+      ],
+      [
+        887,
+        443,
+        1330,
+        887
+      ],
+      [
+        1330,
+        443,
+        1774,
+        887
+      ]
+    ],
+    "playbackOrder": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      6,
+      7,
+      5
+    ],
+    "fps": 10,
+    "sourceOrder": "4x2 row-major, 1-based",
+    "embeddedEffects": false
+  },
+  "muzzlesMasterCellPx": [
+    [
+      42,
+      21
+    ],
+    [
+      42,
+      21
+    ],
+    [
+      42,
+      21
+    ],
+    [
+      42,
+      21
+    ],
+    [
+      42,
+      21
+    ],
+    [
+      42,
+      21
+    ],
+    [
+      42,
+      21
+    ],
+    [
+      42,
+      21
+    ]
+  ],
+  "muzzlesRelativeToAnchorPx": [
+    [
+      10,
+      -41
+    ],
+    [
+      10,
+      -41
+    ],
+    [
+      10,
+      -41
+    ],
+    [
+      10,
+      -41
+    ],
+    [
+      10,
+      -41
+    ],
+    [
+      10,
+      -41
+    ],
+    [
+      10,
+      -41
+    ],
+    [
+      10,
+      -41
+    ]
+  ],
+  "checks": {
+    "sourceSha256": "PASS",
+    "frameCount": 8,
+    "frameHashesUnique": true,
+    "manualTouchups": [
+      "Added one hand-selected muzzle-tip highlight pixel per rear frame and the static UP pose."
+    ]
+  }
+}

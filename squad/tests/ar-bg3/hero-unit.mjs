@@ -4,6 +4,8 @@ import {createBG3PilotSource} from '../../testlab/bg3.js';
 import {BG3_HERO_WALK_NAMES,heroWalkSource} from '../../testlab/bg3-hero-walk.js';
 import {hdSheetSource} from '../../assets/pix/atlas.js';
 import {HERO_ART} from '../../assets/pix/art.js';
+import {MUNGCHI_HERO_HD3} from '../../assets/pix/bg3-hero-mungchi.js';
+import {createBG3MatrixSource} from '../../assets/pix/bg3-source.js';
 
 test('BG3-04 opt-in maps existing heroes to native 3x source; default pilot stays infantry-only',()=>{
   assert.deepEqual(createBG3PilotSource().names(),['soldier']);
@@ -38,6 +40,23 @@ test('BG3-04 opt-in maps existing heroes to native 3x source; default pilot stay
     assert.equal(candidates.size,8,n+': walking poses must differ in native pixels');
   }
   assert.equal(source.get('eutteum'),null);
+});
+
+test('BG3-04 Mungchi hero64 candidate uses eight anchored 66px cells and verified muzzle offsets',()=>{
+  const src=MUNGCHI_HERO_HD3;
+  assert.equal(src.format,'bg3-hero64');
+  assert.equal(src.s,3);
+  assert.equal(src.px.w,66*8);
+  assert.equal(src.px.h,66);
+  assert.equal(src.frames.length,8);
+  assert.equal(src.walkFPS,10);
+  assert.deepEqual(src.aimMuzzles,Array.from({length:8},()=>[10,-41]));
+  assert.ok(src.frames.every(([x,y,w,h,ax,ay])=>w===66&&h===66&&ax===33&&ay===63&&x%66===0&&y===0));
+  for(let p=3;p<src.px.data.length;p+=4)assert.ok(src.px.data[p]===0||src.px.data[p]===255);
+  assert.equal(hdSheetSource('hero_mungchi_hero64',src),src);
+  const pilot=createBG3MatrixSource({hero_mungchi_hero64:src});
+  assert.equal(pilot.get('hero_mungchi_hero64'),src);
+  assert.deepEqual(pilot.names(),['soldier','hero_mungchi_hero64']);
 });
 
 import {bg3NewHeroShots} from '../../assets/render.js';

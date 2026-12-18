@@ -1,6 +1,7 @@
 import {createRenderer} from '../render.js';
 import {matrixHDSource} from './matrix.js';
 import {infantrySource,shotgunInfantrySource} from './bg3-infantry.js';
+import {MUNGCHI_HERO_HD3} from './bg3-hero-mungchi.js';
 
 // Product and preview share a matrix source. Only the Lab supplies optional
 // candidate overrides. Missing entries use the procedural atlas, not HD2 PNGs.
@@ -22,6 +23,9 @@ export function createBG3MatrixSource(sheets={}) {
 }
 export function createProductBattleRenderer(canvas,{legacy=false,productVfx=true}={}) {
   if(legacy)return createRenderer(canvas,{productVfx});
-  const hdSource=createBG3MatrixSource(productVfx?{bg3_shotgun_soldier:shotgunInfantrySource()}:{});
-  return createRenderer(canvas,{hdSource,bg3Native:true,productVfx});
+  const hdSource=createBG3MatrixSource({
+    ...(productVfx?{bg3_shotgun_soldier:shotgunInfantrySource()}:{}),
+    hero_mungchi_hero64:MUNGCHI_HERO_HD3,
+  });
+  return createRenderer(canvas,{hdSource,bg3Native:true,productVfx,mungchiHero64:true});
 }
