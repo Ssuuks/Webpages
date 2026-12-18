@@ -1600,3 +1600,11 @@ originalLine: "밤. 진짜 불꽃놀이. 보리가 명부를 덮고 지휘관 �
 - 총괄 요청: CANON, CHARACTERS, WRITING-GUIDE, BR4 scene manifest 및 context의 31세/첫 환자/인연 방향/정착과 소유 조건/국소 친밀감 예외/아트 보드 갱신. 해당 파일들은 이 독립 작가 PR에서 직접 수정하지 않는다. 기존 38 메인 ID의 C1 인간 정체 노출과 C1 엔딩 무전 분리는 월드 총괄 담당.
 - 실제 개인 인연 소유 조건 및 인연2~3 dawn1_1 가드의 구 저장 이행, 공통 인연 연동 대화/실제 열람 조건 구현은 HOLD. 35별 후보 미확정. 기존 제품 기술·수치·해시·저장·정산 불변.
 - 이 PR은 문서 납품이며 제품 적용·브라우저·전투 회귀 PASS가 아니다. 실제 에셋 생성 없음. 독립 검토 및 필수 CI 후 사용자 머지.
+
+## BG3 도트 제작용 장비 외형 참조
+
+[보리 장비 SD 원화](../../../art-concepts/bg3-sd-roster-v2/weapons/02-bori.png) · [공통 장비 참조표](../../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 산호색과 상아색 몸체, 앞쪽 아래 사각 탄창이 보이는 v2. 서사 원문·기존 공개 조건·[CD-HR2](../../combat-design/CD-HR2-HERO-REWORK.md) 전투 규칙을 변경하지 않는다.
+
+## BG3 도트 제작용 캐릭터 SD 원화
+
+[보리 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#bori) · [그룹 1의 보리(흰 간호모·붉은 하트 가방)](../../../art-concepts/bg3-sd-roster-v2/revision-v5/hero-front-1-v5.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.

@@ -1621,3 +1621,11 @@ A1 후보 경로 art-concepts/br-character/eutteum/ (제품 ID 확정 전 독립
 - 제품·시험·버전·경제·저장·해시 변경 없음. 실제 게임 시험/독립 CI/브라우저 미실행, 제품 PASS 아님. 문서 후보에서 스키마 필드·ID 중복·화자·범위 검사만 수행. 사용자 원고 승인 및 PR 검토 후 사용자만 머지.
 
 자동 문서 검사: 57개 신규 후보 블록, 고유 ID 57, 필수 필드 20개/블록, 화자 허용 집합 및 원고 내부 참조 검사 PASS. 실제 manifest 등록/런타임 검증 아님.
+
+## BG3 도트 제작용 장비 외형 참조
+
+[으뜸 장비 SD 원화](../../../art-concepts/bg3-sd-roster-v2/weapons/04-eutteum.png) · [공통 장비 참조표](../../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 자주색 몸체에 호박색 면이 있는 충격탄 장비 외형. 서사 원문·기존 공개 조건·[CD-HR2](../../combat-design/CD-HR2-HERO-REWORK.md) 전투 규칙을 변경하지 않는다.
+
+## BG3 도트 제작용 캐릭터 SD 원화
+
+[으뜸 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#eutteum) · [개별 양손 파지 보정 v5b](../../../art-concepts/bg3-sd-roster-v2/revision-v5/hero-eutteum-front-v5b.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.

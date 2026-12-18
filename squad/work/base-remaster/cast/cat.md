@@ -1539,3 +1539,11 @@ canonRefs: ["SCENARIO.md","assets/story.js"]
 - BR4 통합: 확장/compact 중 하나, 같은 종이비행기/배식/소풍/회의 개그 연속 노출 방지. 인연2/5 수첩의 회수, 인연3/5 회의의 의미 변화, 4의 소풍·비행기 병합을 우선. 인연1과 일상/전투/FIRE_LINES 등 다른 블록 유지. 개인 소품/표정/공동 컷은 BR5/7/10 UX·엔진 HOLD; 실물 재화/신규 시설/일정 기능 아님. 기존 인연·점수·정산·보상·세계관·버전 유지.
 ## E. 자체 문서 검수
 기계 검사: sceneID 고유, owner cat, 공개 가드 필수 블록, 지휘관 새 발화 없음, 두 답과 big 유지, 인연 fallback/originalLine 보유, 외부 계정 멘션 없음. 수동 편집 검수: 각 인연의 사건/행동/관계 변화, 개그와 실전 분리, 배경 설명, 타 캐릭터 소유권과 현행 능력 불일치 방지. 독립 통합 검수 및 실제 UI/전투는 미실행(HOLD); 이 문서는 제품 구현/출시 승인 아님.
+
+## BG3 도트 제작용 장비 외형 참조
+
+[쪽지 장비 SD 원화](../../../art-concepts/bg3-sd-roster-v2/weapons/06-jjokji.png) · [공통 장비 참조표](../../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 장식 없는 나무 석궁. 서사 원문·기존 공개 조건·[CD-HR2](../../combat-design/CD-HR2-HERO-REWORK.md) 전투 규칙을 변경하지 않는다.
+
+## BG3 도트 제작용 캐릭터 SD 원화
+
+[쪽지 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#cat) · [그룹 2의 쪽지(나무 석궁)](../../../art-concepts/bg3-sd-roster-v2/revision-v5/hero-front-2-v5.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.

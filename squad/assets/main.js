@@ -1742,6 +1742,9 @@ function tryStart(L, opts = {}) {
   opts = { ...opts, cycle: cyc };
   const r = pendingRun();
   if (terminalSavedRun(r)) { resumeRun(); return; }
+  // The hub's delayed first-story prompt is presentation only. A fast L1 tap
+  // must wait for the N01 first scene to finish/skip and its route to be saved.
+  if (firstSortie(data) && !opts.sceneRoute && story.playFirst(() => tryStart(L, opts))) return;
   // Menu exit never auto-opens a story; defer unseen after-scenes to the next deliberate sortie.
   if (['title','levels','quests'].includes(mode) && !opts.sceneRoute && !opts.afterStoryDone && story.playAfter(() => tryStart(L,{...opts,afterStoryDone:true}))) return;
   if (['title','levels','quests'].includes(mode) && !opts.sceneRoute) {

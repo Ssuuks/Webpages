@@ -1,0 +1,229 @@
+[
+  {
+    "sheet": "facility-a-v2.png",
+    "label": "시설 A",
+    "layout": "2×2",
+    "expectedCells": [
+      "barricade",
+      "tower",
+      "lamp",
+      "bell"
+    ],
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "sha256": "85efc76482e4f78b6999c1d102c80c51bf3d0f655fb7ada156a18c1a20456bc3",
+    "appliedToGame": false
+  },
+  {
+    "sheet": "facility-b-v2.png",
+    "label": "시설 B",
+    "layout": "2×2",
+    "expectedCells": [
+      "magazine",
+      "infirmary",
+      "mg_tower",
+      "mortar"
+    ],
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "sha256": "5a5fcf78955e299f2138ac7f739fdf9ed4cc5ebfb31d0e387e8c2a8862d4d1b8",
+    "appliedToGame": false
+  },
+  {
+    "sheet": "objects-a-v2.png",
+    "label": "장애물 A",
+    "layout": "4×2",
+    "expectedCells": [
+      "wall",
+      "door",
+      "drum",
+      "roll",
+      "saw",
+      "rock",
+      "mine",
+      "shutter"
+    ],
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "sha256": "f3f9b6bd58de1fa3e26fb292a77b59ce0329cf579d75315433478a2078801dcd",
+    "appliedToGame": false
+  },
+  {
+    "sheet": "objects-b-v2.png",
+    "label": "장애물 B",
+    "layout": "4×2",
+    "expectedCells": [
+      "crate",
+      "reward-crate",
+      "cage",
+      "lucky-good",
+      "lucky-blank",
+      "lucky-empty",
+      "rolling-drum",
+      "gate-rail"
+    ],
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "sha256": "a13e255d310fdaa6073168c80ee236709e663b0527bff407b69300bcccff105d",
+    "appliedToGame": false,
+    "approvedUseNotes": {
+      "lucky-good": "master:0-based cell 3",
+      "lucky-blank": "alias:lucky-good",
+      "lucky-empty": "alias:lucky-good",
+      "gridCells4and5": "illustrated comparisons only; do not ship separately"
+    }
+  },
+  {
+    "sheet": "gate-presentations-v2.png",
+    "label": "게이트 상태 6종",
+    "layout": "3×2",
+    "expectedCells": [
+      "good",
+      "bad",
+      "zero",
+      "unit",
+      "pumped",
+      "flipped"
+    ],
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "sha256": "c6c2fbeb24b6fd69de0c4b0a3987f4c4b73dd6f692d8b98865fc70d3c8826aaf",
+    "appliedToGame": false
+  },
+  {
+    "sheet": "gates-zones-v2.png",
+    "label": "문틀 대안과 지역 구역",
+    "layout": "3×2",
+    "expectedCells": [
+      "add",
+      "subtract",
+      "multiply",
+      "divide",
+      "zone-fire",
+      "zone-poison"
+    ],
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "sha256": "e586571cd262fdedade2f2e213ad2a616b7b6a6128c795784b317a67a968c2d6",
+    "appliedToGame": false
+  },
+  {
+    "sheet": "scenery-p01-p02-v2.png",
+    "label": "모래 고개 · 눈보라 기지",
+    "layout": "5×2",
+    "expectedCells": [
+      "p01-cactus",
+      "p01-rock",
+      "p01-barrel",
+      "p01-sign",
+      "p01-bush",
+      "snow-0",
+      "snow-1",
+      "snow-2",
+      "snow-pine",
+      "snow-drift"
+    ],
+    "imageSize": [
+      1983,
+      793
+    ],
+    "sha256": "175f5c6fbb7d99b663c79e541f6aa59234b9ed9f24b133b0122e7b269003813b",
+    "appliedToGame": false
+  },
+  {
+    "sheet": "scenery-p03-p04-v2.png",
+    "label": "무너진 도시 · 버섯 숲",
+    "layout": "5×2",
+    "expectedCells": [
+      "city-0",
+      "city-1",
+      "city-2",
+      "city-cone",
+      "city-bin",
+      "forest-0",
+      "forest-1",
+      "forest-2",
+      "forest-log",
+      "forest-stump"
+    ],
+    "imageSize": [
+      1983,
+      793
+    ],
+    "sha256": "a1121c090d184ff6b18e5639e3d769fa95102db952cecdaa2e035501934c089e",
+    "appliedToGame": false
+  },
+  {
+    "sheet": "scenery-p05-p06-v2.png",
+    "label": "용암 협곡 · 놀이공원",
+    "layout": "5×2",
+    "expectedCells": [
+      "lava-0",
+      "lava-1",
+      "lava-2",
+      "lava-pool",
+      "lava-deadtree",
+      "park-0",
+      "park-1",
+      "park-2",
+      "park-popcorn",
+      "park-lamp"
+    ],
+    "imageSize": [
+      1983,
+      793
+    ],
+    "sha256": "b1cd61bf18c3bf9c20bc1daa28a10f3eb199e5e44e3980feee612e2a19f58db4",
+    "appliedToGame": false
+  },
+  {
+    "sheet": "terrain-p01-p03-v2.png",
+    "label": "P01–P03 지형",
+    "layout": "3×2",
+    "expectedCells": [
+      "p01-terrain",
+      "p02-terrain",
+      "p03-terrain",
+      "p01-silhouette",
+      "p02-silhouette",
+      "p03-silhouette"
+    ],
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "sha256": "8c263e7635a7081034a460e1a35681979328f0510ef2d0fe6edd27dac96dd767",
+    "appliedToGame": false
+  },
+  {
+    "sheet": "terrain-p04-p06-v2.png",
+    "label": "P04–P06 지형",
+    "layout": "3×2",
+    "expectedCells": [
+      "p04-terrain",
+      "p05-terrain",
+      "p06-terrain",
+      "p04-silhouette",
+      "p05-silhouette",
+      "p06-silhouette"
+    ],
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "sha256": "afaeb1cc00cd66518fe8ebfcb128b6c0c75b527de7b3b02f112305b3d83bf18f",
+    "appliedToGame": false
+  }
+]
