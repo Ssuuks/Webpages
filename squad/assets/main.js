@@ -1181,10 +1181,6 @@ function openJoin(id) {
   if (!receipt || !el.hidden || !HEROES[id]) return false;
   const H = HEROES[id];
   $('joinName').textContent = MATES[id]?.name || H.name;
-  $('joinRole').textContent = H.role;
-  const stars = Math.max(1, Math.min(5, data.mates[id]?.star | 0));
-  $('joinStars').textContent = '★'.repeat(stars);
-  $('joinStars').setAttribute('aria-label', `${stars}성`);
   $('joinSummary').textContent = `“${H.line}”`;
   $('joinStatus').textContent = '';
   el.dataset.id = id;

@@ -681,9 +681,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 .join-sparkles{position:absolute;inset:19% 0 0;z-index:1;pointer-events:none;background:url("./assets/join-ui/sparkles.svg") center / 100% 100% no-repeat;opacity:.72}
 .join-identity{grid-row:3;position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:end;gap:.15rem .35rem;min-width:0;text-shadow:0 2px 8px #0a1222}
 .join-nameplate{min-width:0;padding:.3rem .35rem .45rem .55rem;background:url("./assets/join-ui/identity-plaque.svg") left bottom / 100% 100% no-repeat}
-#joinRole{display:block;font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(.72rem,3.2vw,1rem);font-weight:700;color:#f5d48e}
 #joinName{margin:0;font-family:Georgia,"Noto Serif KR","Batang",serif;font-size:clamp(1.8rem,9vw,3.2rem);font-weight:900;line-height:1.08;color:#fff4db;white-space:nowrap}
-#joinStars{display:block;color:#ffe09a;letter-spacing:.08em;font-size:clamp(1rem,4.6vw,1.55rem);line-height:1.2;text-shadow:0 1px #a56627,0 0 7px #ffbf58a8}
 #joinReplay,#joinSkip{min-height:44px;padding:.3rem .65rem;border:1px solid #e9cb83;border-radius:2rem;background:linear-gradient(#304363e8,#101d35eb);color:#fff1cd;font-size:clamp(.68rem,3vw,.85rem);font-weight:700;box-shadow:0 0 9px #e5b75f40;white-space:nowrap}
 #joinReplay{align-self:end;margin-bottom:.4rem}
 #joinSummary{grid-row:4;z-index:2;position:relative;margin:0;min-height:clamp(3.4rem,8.5dvh,5.3rem);display:grid;place-items:center;padding:.65rem 8%;background:url("./assets/join-ui/quote-frame.svg") center / 100% 100% no-repeat;color:#fff7df;font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(.83rem,3.9vw,1.1rem);text-align:center;line-height:1.42;white-space:pre-line;filter:drop-shadow(0 2px 4px #08101e80)}
@@ -1381,7 +1379,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <header class="join-header"><div class="join-brand">숫자부대 돌격</div><div class="join-mark-space" aria-hidden="true"></div><div class="join-heading"><div id="joinTitle">새로운 동료 합류!</div><p class="join-en">NEW ALLY JOINED</p></div></header>
     <div class="join-art" id="joinFace" aria-hidden="true"></div><div class="join-sparkles" aria-hidden="true"></div>
     <div id="joinDetails" class="join-details" aria-label="동료 능력 상세" tabindex="0" hidden></div>
-    <div class="join-identity"><div class="join-nameplate"><span id="joinRole"></span><h2 id="joinName"></h2><span id="joinStars"></span></div><button id="joinReplay" type="button" hidden>▶ 모션 재생</button></div>
+    <div class="join-identity"><div class="join-nameplate"><h2 id="joinName"></h2></div><button id="joinReplay" type="button" hidden>▶ 모션 재생</button></div>
     <p id="joinSummary"></p><p id="joinStatus" role="status"></p>
     <footer><button id="joinInspect" class="btn" type="button" aria-controls="joinDetails" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span id="joinInspectLabel">자세히 보기</span></button><button id="joinConfirm" class="btn primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>확인</button></footer>
     <div id="joinMotion" class="join-motion-overlay" hidden>

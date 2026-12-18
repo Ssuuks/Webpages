@@ -20,8 +20,8 @@ try{
     $('joinInspectLabel').textContent='자세히 보기';$('joinInspect').setAttribute('aria-expanded','false');
     const id=select.value,H=HEROES[id];
     root.querySelector('.join-sheet').style.setProperty('--join-backdrop',`url("${JOIN_BACKDROP}")`);
-    $('joinName').textContent=MATES[id]?.name??H.name;$('joinRole').textContent=H.role;
-    $('joinStars').textContent='★';$('joinStars').setAttribute('aria-label','검수용 1성');
+    $('joinName').textContent=MATES[id]?.name??H.name;
+
     $('joinSummary').textContent=`“${H.line}”`;
     presentJoinArt($('joinFace'),id,()=>document.createTextNode('원화 로드 실패'));
     view=createJoinPresentation(root,{id,stillOnly:still});view.start();
