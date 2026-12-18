@@ -1,4 +1,5 @@
 import {createRenderer} from '../render.js';
+import {createNativePixelGrid} from './bg3-native-roster.js';
 import {hero64Source as mungchiHero64} from './hero64/mungchi.js';
 import {hero64Source as boriHero64} from './hero64/bori.js';
 import {hero64Source as nabiHero64} from './hero64/nabi.js';
@@ -22,21 +23,21 @@ export const BG3_TERRAIN = Object.fromEntries(['sand-pass','snow','city','forest
 
 // Product and preview share a matrix source. Only the Lab supplies optional
 // candidate overrides. Missing entries use the procedural atlas, not HD2 PNGs.
-export function createBG3MatrixSource(sheets={}, {loadTerrainImage,fieldArt=false}={}) {
+export function createBG3MatrixSource(sheets={}, {loadTerrainImage,fieldArt=false,pixelGrid=null}={}) {
   const terrain = createHDSource({}, {env:BG3_TERRAIN, loadImage:loadTerrainImage, enabled:fieldArt});
   const sources=new Map([['soldier',infantrySource()]]);
   for(const [name,source] of Object.entries(sheets))
     sources.set(name,source?.px ? source : matrixHDSource(source));
-  const names=()=>[...sources.keys()];
+  const names=()=>[...sources.keys(),...(pixelGrid?.names()??[])];
   return {
     enabled:true,
-    get:name=>sources.get(name)??null,
-    names, boot:names, regionOf:()=>'',
-    load:async wanted=>wanted.filter(name=>sources.has(name)),
+    get:name=>sources.get(name)??pixelGrid?.get(name)??null,
+    names, boot:()=>[...sources.keys(),...(pixelGrid?.boot()??[])], regionOf:name=>pixelGrid?.regionOf(name)??'',
+    load:async wanted=>[...wanted.filter(name=>sources.has(name)),...(await pixelGrid?.load(wanted)??[])],
     loadEnv:key=>terrain.loadEnv(key).then(plates=>plates ? {...plates, shoulder:true} : null),
     hasEnv:terrain.hasEnv,
-    get loaded(){return names();},
-    failed:[],
+    get loaded(){return [...sources.keys(),...(pixelGrid?.loaded??[])];},
+    get failed(){return pixelGrid?.failed??[];},
   };
 }
 // Product matrix overrides. BG3 hero dots (hero64, #531 canon mapped onto the grid):
@@ -47,8 +48,9 @@ export const HERO64_BATTLE_IDS=Object.freeze(Object.keys(HERO64_SOURCES));
 export function productBattleSheets({productVfx=true,heroDot=true}={}) {
   return {...(productVfx?{bg3_shotgun_soldier:shotgunInfantrySource()}:{}),...(heroDot?Object.fromEntries(HERO64_BATTLE_IDS.map(id=>[`hero_${id}`,HERO64_SOURCES[id]()])):{})};
 }
-export function createProductBattleRenderer(canvas,{legacy=false,productVfx=true,heroDot=true,pixelGrid=null}={}) {
+export function createProductBattleRenderer(canvas,{legacy=false,productVfx=true,heroDot=true,pixelGrid=undefined}={}) {
   if(legacy)return createRenderer(canvas,{productVfx});
-  const hdSource=createBG3MatrixSource({...productBattleSheets({productVfx,heroDot}),...pixelGrid?.sheets}, {fieldArt:true});
-  return createRenderer(canvas,{hdSource,bg3Native:true,productVfx,pixelGrid});
+  const roster=pixelGrid===undefined?createNativePixelGrid():pixelGrid;
+  const hdSource=createBG3MatrixSource({...productBattleSheets({productVfx,heroDot}),...roster?.sheets}, {fieldArt:true,pixelGrid:roster?.lazy?roster:null});
+  return createRenderer(canvas,{hdSource,bg3Native:true,productVfx,pixelGrid:roster});
 }

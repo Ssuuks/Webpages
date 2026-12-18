@@ -843,17 +843,19 @@ export function createRenderer(cvs, opt = {}) {
   const previewBoss = opt.bg3Pilot ? opt.previewBoss || {} : {};
   const pixelGrid = opt.pixelGrid || null;
   const actorArtScale = pixelGrid ? 1 : TROOP_ART_SCALE;
+  const nativeGroup = name => pixelGrid?.regionOf?.(name) || biomeGroup(name);
   const pixelShown = new Set();
   const pixelReady = (name) => name && atlas.isHD(name) ? name : null;
   const notePixel = (name) => { if (name) pixelShown.add(name); };
   const previewAliases = Object.fromEntries(Object.values(previewBoss).map(({sheet,base})=>[sheet,base]));
   if((bg3Fx||productVfx)&&hdSrc.get('bg3_shotgun_soldier'))previewAliases.bg3_shotgun_soldier='soldier';
-  const nativeGrid=Object.fromEntries(Object.entries(pixelGrid?.sheets||{}).map(([name,src])=>{
-    const p=src.frames[0],w=p[2]/src.s-2,h=p[3]/src.s-2;
+  const shape=pixelGrid?.layout??Object.fromEntries(Object.entries(pixelGrid?.sheets||{}).map(([name,s])=>[name,{cell:s.frames[0][2],n:s.frames.length,s:s.s}]));
+  const nativeGrid=Object.fromEntries(Object.entries(shape).map(([name,src])=>{
+    const w=src.cell/src.s-2,h=w;
     const logical=Array.from({length:h},(_,y)=>y===h-1?'x'+'.'.repeat(w-1):'.'.repeat(w));
-    return [name,{pal:{x:'#241d24'},frames:Array.from({length:src.frames.length},()=>logical),flash:true}];
+    return [name,{pal:{x:'#241d24'},frames:Array.from({length:src.n},()=>logical),flash:true}];
   }));
-  const atlas = createAtlas({ groupOf: biomeGroup, hd: hdSrc, previewAliases, nativeGrid });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
+  const atlas = createAtlas({ groupOf: nativeGroup, hd: hdSrc, previewAliases, nativeGrid });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
   // Optional Test Lab skin only; cached once, never changes gate geometry or labels.
   const gateRail = opt.gateRail ? atlas.rasterRec('lab:gate-rail',opt.gateRail,true) : null;
   const labFacilities = opt.labFacilityRasters ? new Map(Object.entries(opt.labFacilityRasters()).map(([key,raster]) =>
@@ -935,7 +937,7 @@ export function createRenderer(cvs, opt = {}) {
       ...first,
       ...Object.keys(SHEETS).filter((n) => !first.includes(n) && !BIOME_ONLY.has(n)),
       ...Object.keys(previewAliases),
-      ...Object.keys(nativeGrid),
+      ...(pixelGrid?.lazy ? pixelGrid.boot() : Object.keys(nativeGrid)),
     ];
     // HD 원본(작은 PNG 몇 장, 오프라인 캐시)을 먼저 받아 처음부터 HD로 굽는다 — 늦으면(HD_WAIT) 예전 도트로 굽고, 다 오면 그 시트만 쉬는 틈에 다시 굽는다
     const hdBoot = hdSrc.load(hdSrc.boot());
@@ -953,7 +955,7 @@ export function createRenderer(cvs, opt = {}) {
      가장 오래 안 쓴 지역(지금 그리는 지역은 빼고)을 통째로 비운다(createBiomeCache — 페이지 ≤ 공용 3장 + BIOME_KEEP장, 예전에는 다 돌면 8장).
      셋: 지금 지역 + 미리 굽는 다음 지역 + 하나 더(이어하기가 다음·지금 지역을 차례로 부를 때 아직 앞 판 지역을 그리고 있어도 다음 지역이 밀려나지 않게) */
   const BIOME_KEEP = 3;
-  const biomeCache = createBiomeCache(atlas, BIOME_KEEP, { ready, sheetsOf: biomeSheets, groupOf: biomeGroup, now: () => curBid, before: (names) => Promise.race([hdSrc.load(names), new Promise((r) => setTimeout(r, 1500))]) });   // 원본이 멈춰도 지역 굽기를 막지 않는다
+  const biomeCache = createBiomeCache(atlas, BIOME_KEEP, { ready, sheetsOf: bid=>[...biomeSheets(bid),...(pixelGrid?.byBiome?.(bid)??[])], groupOf: nativeGroup, now: () => curBid, before: (names) => Promise.race([hdSrc.load(names), new Promise((r) => setTimeout(r, 1500))]) });   // 원본이 멈춰도 지역 굽기를 막지 않는다
   let touchedBid = '';
   /* 지역 원경·중경·도로 판(AP-BT P02~P06): 그 지역을 처음 준비하거나 그릴 때 한 번 받아 땅에 건넨다. 오기 전·못 받으면 예전 지형 */
   const envAsked = new Set(), envReady = new Map();
@@ -984,7 +986,19 @@ export function createRenderer(cvs, opt = {}) {
     envAsked.add(k);
     hdSrc.loadEnv(k).then((env) => { if (!env) return; envReady.set(k, env); if (atlas.hdOn) ground.setEnv(k, env); dirty = true; });
   }
-  const prepBiome = (bid) => { wantEnv(BIOME[bid]); return biomeCache.prep(bid); };
+  let nativeCommon=null;
+  const prepBiome = (bid) => {
+    wantEnv(BIOME[bid]);
+    if(pixelGrid?.lazy&&!nativeCommon)nativeCommon=Promise.all([ready,hdSrc.load(pixelGrid.common())])
+      .then(([,names])=>{if(names.length)atlas.bakeIdle(names,()=>{dirty=true;},true);});
+    const prepared=biomeCache.prep(bid);
+    // A slow first request may pass the biome deadline. Once its scoped atlas
+    // exists, refresh the fallback cells without baking other regions again.
+    const pendingNative=pixelGrid?.byBiome?.(bid);
+    if(pendingNative?.length)Promise.all([prepared,hdSrc.load(pendingNative)])
+      .then(([,names])=>{if(names.length&&atlas.groups().includes(bid))atlas.refresh(names,()=>{dirty=true});});
+    return prepared;
+  };
   const prepBoss = (bid, sortie) => {
     const look = bossLookOf(sortie, bid);
     if (look) return biomeCache.prep(look);
@@ -3932,10 +3946,12 @@ export function createRenderer(cvs, opt = {}) {
     // 총구 불꽃은 60Hz 시계로(120Hz 화면에서 두 배로 번쩍이지 않게, T8)
     const fire = !loop && !gh && !won && q.n > 0 && s.t > 0 && u.fire && muzzleOn(f60, u.ph, firePeriod, quality === 'low');
     const scale = (u.scale ?? 1) * actorArtScale;
-    if (!shotgun) notePixel(pxRank);
-    const r = pxRank&&!shotgun ? atlas.draw(ctx,pxRank,moving?((runStride*10+ph)|0)&7:0,px,y,0,'',1)
+    const nativeRank=pxRank&&!(shotgun&&u.t===0)?pxRank:null;
+    const nf=moving?((runStride*10+ph)|0)&7:0;
+    notePixel(nativeRank);
+    const r = nativeRank ? atlas.draw(ctx,nativeRank,nf,px,y,0,hurt?'white':'',1)
       : atlas.draw(ctx, drawSheet, fr, px, y + (fire ? 1 : 0), 0, hurt ? 'hurt' : '', scale);
-    if (fire) {
+    if (fire&&!nativeRank) {
       // 총구 끝 칸(프레임마다 — 걸음에 따라 솟는다, art.js muzzles) 위 외곽선 한 칸 위에 불꽃. ox·oy = 반동으로 1px 내린 그림의 왼쪽 위
       // HD 칸(r.mx·my)은 예전 논리 칸의 기준점 — 접지점에서 예전과 같은 자리
       const m = SHEETS[sheet].muzzles[fr], ox = px - (r.mx == null ? r.ax : r.mx * scale), oy = y + 1 - (r.my == null ? r.ay : r.my * scale);
@@ -3947,7 +3963,18 @@ export function createRenderer(cvs, opt = {}) {
     // Shotgun uses its own muzzle effect even on HD3 gait loops. Ordinary rifle infantry
     // retains the approved embedded animation. The alternate rifle-flash-free shotgun
     // sheet is pre-baked once; shot age is observed from the authoritative body projectile.
-    if(bg3Fx && shotgun && !gh && !won && s.phase!=='lost' && u.fire && bg3Muzzles<16){
+    if(nativeRank && !gh && !won && s.phase!=='lost' && u.fire && bg3Muzzles<16){
+      const m=hdSrc.get(nativeRank)?.aimMuzzles?.[nf];
+      const age=bg3Fx ? bg3Fx.bodyShotAge(time)-(u.ph%4)*.018 : Infinity;
+      if(m&&age>=0&&age<.28){
+        const k=bodyKey??'rifle';
+        bg3Muzzles++;
+        vfxApi.gunMuzzle(ctx,k,px+m[0]/3,y+m[1]/3,age,bg3Fx.bodyOptions(k,{scale:.28,seed:u.id,casing:!lowFx()}));
+      }else if(m&&!bg3Fx&&(fire||loop&&muzzleOn(f60,u.ph,firePeriod,quality==='low'))){
+        bg3Muzzles++;
+        atlas.draw(ctx,'flash',(f60+u.id)&1,px+m[0]/3,y+m[1]/3);
+      }
+    }else if(!nativeRank && bg3Fx && shotgun && !gh && !won && s.phase!=='lost' && u.fire && bg3Muzzles<16){
       const age=bg3Fx.bodyShotAge(time)-(u.ph%4)*.018;
       const source=atlas.isHD(drawSheet)?hdSrc.get(drawSheet):null;
       const m=vfxApi.spriteMuzzleOffset(sheet,fr,r,source,SHEETS[sheet],scale);
@@ -3955,7 +3982,7 @@ export function createRenderer(cvs, opt = {}) {
         bg3Muzzles++;
         vfxApi.gunMuzzle(ctx,'pellet',px+m.x,y+(fire?1:0)+m.y,age,bg3Fx.bodyOptions('pellet',{scale:.36*scale,seed:u.id,casing:!lowFx()}));
       }
-    }else if(bg3Fx && !loop && !gh && !won && u.bg3Shot && time-u.bg3Shot.at<1.25 && bg3Muzzles<16){
+    }else if(!nativeRank && bg3Fx && !loop && !gh && !won && u.bg3Shot && time-u.bg3Shot.at<1.25 && bg3Muzzles<16){
       bg3Muzzles++;
       const k=u.bg3Shot.key??bodyKey??'rifle';
       vfxApi.gunMuzzle(ctx,k,px+u.bg3Shot.x,y+u.bg3Shot.y,time-u.bg3Shot.at,bg3Fx.bodyOptions(k,{scale:.28*scale,seed:u.id,casing:!lowFx()}));
@@ -4009,11 +4036,13 @@ export function createRenderer(cvs, opt = {}) {
     const pxSpecial=pixelReady(pixelGrid?.army[{sniper:'marksman',medic:'medic',flame:'flame',rocket:'rocket',mg:'machine-gunner'}[m.k]]);
     const plainPose=!variant&&(!bg3Fx||ownerShotAge>=.36);
     if (plainPose) notePixel(pxSpecial);
-    const r=pxSpecial&&plainPose ? atlas.draw(ctx,pxSpecial,moving?((time*10+i)|0)&7:0,P.x,py,0,'',1)
+    const nativeSpecial=pxSpecial&&plainPose?pxSpecial:null;
+    const nf=moving?((time*10+i)|0)&7:0;
+    const r=nativeSpecial ? atlas.draw(ctx,nativeSpecial,nf,P.x,py,0,'',1)
       : atlas.draw(ctx, sheet, fr, P.x, py, 0, variant);
     if(bg3Fx&&!won&&s.phase!=='lost'){
-      const source=atlas.isHD(sheet)?hdSrc.get(sheet):null;
-      const anchor=m.k==='medic'?{x:0,y:0}:vfxApi.spriteMuzzleOffset(sheet,fr,r,source,SHEETS[sheet]);
+      const source=nativeSpecial?hdSrc.get(nativeSpecial):atlas.isHD(sheet)?hdSrc.get(sheet):null;
+      const anchor=m.k==='medic'?{x:0,y:0}:vfxApi.spriteMuzzleOffset(sheet,nativeSpecial?nf:fr,r,source,SHEETS[sheet]);
       if(anchor){
         const point={x:Math.round(P.x)+anchor.x,y:Math.round(py)+anchor.y};
         bg3Anchors.set('sp:'+m.id,point);

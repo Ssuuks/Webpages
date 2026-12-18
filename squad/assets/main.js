@@ -94,7 +94,7 @@ const campaignOpts = (r,pets=r.pets??[]) => ({start:r.start,fire:r.fire,hero:r.h
 const $ = (id) => document.getElementById(id);
 const cvs = $('cv');
 const graphicsQuery = new URLSearchParams(location.search);
-const renderer = createProductBattleRenderer(cvs,{legacy:graphicsQuery.get('battleArt')==='legacy'||graphicsQuery.get('hd')==='0'});
+const renderer = createProductBattleRenderer(cvs,{legacy:graphicsQuery.get('battleArt')==='legacy'||graphicsQuery.get('hd')==='0',pixelGrid:graphicsQuery.get('pixelGrid')==='0'?null:undefined});
 renderer.setBossBand(bossBand);
 renderer.setLiveHud(true);
 const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale));
