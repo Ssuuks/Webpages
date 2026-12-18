@@ -41,7 +41,7 @@ export function villageGroups(d, flags = {}) {
   if(flags.endlessMapOpen)ops.tabs.push(tab('dawn','원정','scrDawn'));
   if(labOpen(d))training.tabs.push(tab('lab','연구','scrLab'));
   if(campInfo(d).open)social.tabs.push(tab('campfire','특별 대화','scrSocial'));
-  if(flags.guardOpen)admin.tabs.push(tab('guard','수비대','scrGuard'),tab('fort','방어시설','scrFort'));
+  if(flags.guardOpen)admin.tabs.push(tab('guard','수비대','scrGuard'),tab('fort','방어 시설','scrFort'));
   if(flags.petOpen)admin.tabs.push(tab('pet','호출·파견','scrPet'));
   return groups;
 }

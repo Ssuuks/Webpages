@@ -1538,4 +1538,4 @@ originalLine: "### 후보 C — 영차: 견습공 (P05 이후)\n영차가 안전
 
 ## BG3 도트 제작용 캐릭터 SD 원화
 
-[이슬 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#sprite) · [그룹 2의 이슬(녹색 외투·어깨 짐)](../../../art-concepts/bg3-sd-roster-v2/revision-v5/hero-front-2-v5.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.
+[이슬 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#sprite) · [승인 투명 원화](../../../art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/sprite/basic-v05-facefit.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.

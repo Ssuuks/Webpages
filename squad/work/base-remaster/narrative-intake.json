@@ -3872,7 +3872,7 @@
       },
       "visuals": [
         {
-          "background": "p03-street",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "chief",
@@ -3883,7 +3883,7 @@
           ]
         },
         {
-          "background": "p03-street",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "chief",
@@ -3894,7 +3894,7 @@
           ]
         },
         {
-          "background": "p03-street",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "fox",
@@ -3905,7 +3905,7 @@
           ]
         },
         {
-          "background": "p03-street",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "penguin",
@@ -3922,7 +3922,7 @@
           ]
         },
         {
-          "background": "p03-street",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "mungchi",
@@ -3939,7 +3939,7 @@
           ]
         },
         {
-          "background": "p03-street",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "penguin",
@@ -3956,7 +3956,7 @@
           ]
         },
         {
-          "background": "p03-street",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "fox",
@@ -3973,7 +3973,7 @@
           ]
         },
         {
-          "background": "p03-street",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "mungchi",
@@ -4001,18 +4001,35 @@
         "heading": "#### EP2 — L10 제가 직접 가겠습니다 / 건축 물자 완료",
         "until": "#### EP3 — L15 마을 행정부",
         "excludeLines": [
-          ""
+          "",
+          "목조 주택 외형 발전. 실제 town 외형 단계/시설 티어 매핑 HOLD. L11~14 주민 증가로 배식·수비대 교대·시설 관리가 복잡해짐; 방어 장비 자재 확보. 행정부·종탑은 아직 미개방."
         ],
         "regionId": "C1-P03",
         "fingerprint": "bb47c9fbb83abb7c"
       },
       "runtime": {
-        "title": "L10 제가 직접 가겠습니다",
-        "trigger": "card",
-        "priority": 0,
-        "card": {
-          "world": 3,
-          "local": 10
+        "title": "L10 건축 물자 완료",
+        "trigger": "event",
+        "priority": 194,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "join:cat"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:cat"
+              }
+            }
+          ]
         }
       },
       "visuals": [
@@ -4123,23 +4140,6 @@
               "slot": "right",
               "art": "clean:fox",
               "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p03-home",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "happy"
             }
           ]
         }
@@ -23876,38 +23876,22 @@
       "visualDirection": "VN-I03"
     },
     {
-      "id": "join_cat",
+      "id": "br_cat_sortie",
       "publish": true,
       "source": {
         "kind": "cast",
         "path": "work/base-remaster/cast/cat.md",
         "regionId": "C1-P03",
-        "fingerprint": "fbb9321bc01d1182",
+        "fingerprint": "f7a9dc1def19d9f7",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "join_cat",
-        "trigger": "event",
-        "priority": 193,
-        "condition": {
-          "kind": "all",
-          "children": [
-            {
-              "kind": "compare",
-              "metric": {
-                "kind": "trigger-event"
-              },
-              "op": "eq",
-              "value": "join:cat"
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "member-owned",
-                "id": "mate:cat"
-              }
-            }
-          ]
+        "title": "제가 직접 가겠습니다",
+        "trigger": "card",
+        "priority": 0,
+        "card": {
+          "world": 3,
+          "local": 10
         }
       },
       "visuals": [
@@ -24046,7 +24030,46 @@
               "expression": "normal"
             }
           ]
-        },
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "join_cat",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/cat.md",
+        "regionId": "C1-P03",
+        "fingerprint": "cf1b31211d0c4f5e",
+        "approval": "VN-I02-user-approved-C1"
+      },
+      "runtime": {
+        "title": "join_cat",
+        "trigger": "event",
+        "priority": 193,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "join:cat"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:cat"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
         {
           "background": "p03-street",
           "actors": [

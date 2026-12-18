@@ -1,6 +1,6 @@
 # BR3 영차(newt) — 일할 땐 반장, 쉴 땐 영차
 
-> **2026-12-17 사용자 승인 — 전투 기본 공격 리워크(설계 정본, 제품 구현 전):** 기본 공격은 보유 공구인 빠루를 느리고 묵직하게 내리치는 근거리 범위 타격과 강한 넉백. 투사체 없음. 기존 스패너·현장 공구 관련 일상 소품/대사는 유지하고 전투용 장비 표현은 빠루를 우선한다. 모루와 달리 단발 강타. 특수병 보호·화력 강화 유지. [CD-HR2 전투 스펙](../../combat-design/CD-HR2-HERO-REWORK.md)이 아래 과거 기본 공격 기술 및 전투 아트 요구와 충돌할 경우 우선한다. 인물의 과거·인연·대사·해금은 변경하지 않는다.
+> **2026-12-17 사용자 승인 — 전투 기본 공격 리워크(설계 정본, 제품 구현 전):** 기본 공격은 보유 공구인 몽키스패너를 느리고 묵직하게 내리치는 근거리 범위 타격과 강한 넉백. 투사체 없음. 2026-12-18 사용자 정정: 기존 빠루 표기는 부정확한 명칭이며 일상 소품과 전투용 장비 모두 몽키스패너를 사용한다. 기존 현장 공구 관련 일상 소품/대사는 유지한다. 모루와 달리 단발 강타. 특수병 보호·화력 강화 유지. [CD-HR2 전투 스펙](../../combat-design/CD-HR2-HERO-REWORK.md)이 아래 과거 기본 공격 기술 및 전투 아트 요구와 충돌할 경우 우선한다. 인물의 과거·인연·대사·해금은 변경하지 않는다.
 
 **#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 39/당시 36세. 점검 연기 도장·비번 뒤 발전소 정상 근무 및 안전 점검. 대침식 뒤 설비·인원 보호. 사고 전체 C2-P05 공개(기존 tape5 ID 이행 검증), 쉬지 못한 과거 기존 가드. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 
@@ -1478,8 +1478,8 @@ originalLine: "밤. 진짜 불꽃놀이. 영차가 노래를 멈추고 지휘관
 
 ## BG3 도트 제작용 장비 외형 참조
 
-[영차 장비 SD 원화](../../../art-concepts/bg3-sd-roster-v2/weapons/07-yeongcha.png) · [공통 장비 참조표](../../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 승인 투명 원화의 몽키스패너. 현행 CD-HR2의 기본 공격 빠루와 구분하며 대체하지 않는다. 서사 원문·기존 공개 조건·[CD-HR2](../../combat-design/CD-HR2-HERO-REWORK.md) 전투 규칙을 변경하지 않는다.
+[영차 장비 SD 원화](../../../art-concepts/bg3-sd-roster-v2/weapons/07-yeongcha.png) · [공통 장비 참조표](../../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 승인 투명 원화의 몽키스패너. CD-HR2 기본 공격에도 같은 공구를 사용한다. 서사 원문·기존 공개 조건·[CD-HR2](../../combat-design/CD-HR2-HERO-REWORK.md) 전투 규칙을 변경하지 않는다.
 
 ## BG3 도트 제작용 캐릭터 SD 원화
 
-[영차 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#newt) · [몽키스패너를 든 개별 보정 v5](../../../art-concepts/bg3-sd-roster-v2/revision-v5/hero-yeongcha-front-v5.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.
+[영차 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#newt) · [승인 투명 원화](../../../art-concepts/br-character/newt/newt-fullbody-v08-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/newt/basic-v05.png) · [전용 장비](../../../art-concepts/bg3-sd-roster-v2/weapons/07-yeongcha.png) · [전투형](../../../art-concepts/bg3-sd-roster-v2/heroes/newt/combat-v05-canon.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.

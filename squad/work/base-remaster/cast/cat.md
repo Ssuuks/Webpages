@@ -83,7 +83,7 @@ location: "마을 트럭 앞 및 도시 수송 완료"
 cast: ["narr","cat","mungchi"]
 purpose: "합류 — 제가 하고 싶은 일"
 conflictActionDecision: ["원복으로 지도 수정","현장 동행 결심","물자 회수 완료·자발적 전투 합류"]
-lines: [{"who":"narr","text":"출격 준비 중인 부대 앞에 쪽지가 두꺼운 서류철을 들고 나타난다."},{"who":"cat","text":"오늘은 저도 함께 가겠습니다!"},{"who":"mungchi","text":"어? 오늘은 마을에 안 있어도 돼?"},{"who":"cat","text":"어제도 지도를 세 번이나 수정했거든요. 제가 직접 가서 길을 안내하는 게 빠르겠습니다."},{"who":"cat","text":"오늘 가져올 물자와 이동 경로도 정리해 뒀습니다. 가면서 설명드릴게요."},{"who":"mungchi","text":"몇 장인데?"},{"who":"cat","text":"열두 장밖에 안 됩니다!"},{"who":"mungchi","text":"……출발할 때까지 다 읽을 수 있을까?"},{"who":"narr","text":"수송 작전을 마친 뒤, 자재를 가득 실은 트럭을 보고 뭉치가 놀란다."},{"who":"mungchi","text":"어? 오늘은 창고를 세 군데나 돌았는데 벌써 끝났어?"},{"who":"cat","text":"돌아오는 길에 들르도록 순서를 바꿨거든요. 빈 트럭으로 다니는 구간도 줄였고요!"},{"who":"narr","text":"쪽지가 물자 목록의 마지막 칸에 표시한다."},{"who":"mungchi","text":"너 진짜 잘한다! 앞으로도 같이 가자!"},{"who":"cat","text":"좋습니다! 그러면 내일부터는 정식 작전 계획서를 작성하겠습니다!"},{"who":"mungchi","text":"……한 장으로 부탁해."},{"who":"cat","text":"네?"}]
+lines: [{"who":"narr","text":"수송 작전을 마친 뒤, 자재를 가득 실은 트럭을 보고 뭉치가 놀란다."},{"who":"mungchi","text":"어? 오늘은 창고를 세 군데나 돌았는데 벌써 끝났어?"},{"who":"cat","text":"돌아오는 길에 들르도록 순서를 바꿨거든요. 빈 트럭으로 다니는 구간도 줄였고요!"},{"who":"narr","text":"쪽지가 물자 목록의 마지막 칸에 표시한다."},{"who":"mungchi","text":"너 진짜 잘한다! 앞으로도 같이 가자!"},{"who":"cat","text":"좋습니다! 그러면 내일부터는 정식 작전 계획서를 작성하겠습니다!"},{"who":"mungchi","text":"……한 장으로 부탁해."},{"who":"cat","text":"네?"}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
 estimatedReadingSeconds: 42
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -1505,6 +1505,30 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "밤. 진짜 불꽃놀이. 쪽지가 메모장을 덮는다. 「오늘 할 일: 불꽃 보기.」 지휘관 옆에서 끝까지 본다."
 ```
 
+### br_cat_sortie — L45 출격 전 — 제가 직접 가겠습니다
+
+```yaml
+sceneID: "br_cat_sortie"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P03 L10 출격 전","notes":["Existing join_cat preparation beats separated from victory; ownership stays at L10 victory."],"flowCandidate":"M"}
+owner: "cat"
+status: "proposed"
+runtimeMapping: "L45 card; no ownership or reward"
+event: "sortie"
+condition: "C1-P03 L10 출격 전; 전투 소유 독립"
+requiredJoins: []
+requiredSeen: []
+cycleLStars: "C1-P03 L10 출격 전"
+location: "마을 트럭 앞"
+cast: ["narr","cat","mungchi"]
+purpose: "L45 수송 작전 출격 준비"
+lines: [{"who":"narr","text":"출격 준비 중인 부대 앞에 쪽지가 두꺼운 서류철을 들고 나타난다."},{"who":"cat","text":"오늘은 저도 함께 가겠습니다!"},{"who":"mungchi","text":"어? 오늘은 마을에 안 있어도 돼?"},{"who":"cat","text":"어제도 지도를 세 번이나 수정했거든요. 제가 직접 가서 길을 안내하는 게 빠르겠습니다."},{"who":"cat","text":"오늘 가져올 물자와 이동 경로도 정리해 뒀습니다. 가면서 설명드릴게요."},{"who":"mungchi","text":"몇 장인데?"},{"who":"cat","text":"열두 장밖에 안 됩니다!"},{"who":"mungchi","text":"……출발할 때까지 다 읽을 수 있을까?"}]
+cue: "기존 join_cat 출격 전 연출 유지"
+estimatedReadingSeconds: 21
+skipReplay: "스킵 허용; 읽기 독립; 소유·보상 없음"
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["SCENARIO.md","assets/story.js"]
+```
+
 ## D. 교차 검수 및 선별
 - 방울 소유 br_penguin_pair_cat_01: 공개 점심 항목 오해, 쪽지의 깍듯한 설명과 항목 보완이 자연스럽다. PASS(쪽지 관점); 사적 엿보기 원문은 채택 제외.
 - 방울 소유 br_penguin_pair_cat_02: 날짜·핵심 정보를 먼저 전달하는 공지 개선, 쪽지가 방울의 전달 능력을 인정하는 장면. PASS(쪽지 관점), 둘 다 합류·현장·공동 station 조건. 원고 수정/중복 없음.
@@ -1522,4 +1546,4 @@ originalLine: "밤. 진짜 불꽃놀이. 쪽지가 메모장을 덮는다. 「�
 
 ## BG3 도트 제작용 캐릭터 SD 원화
 
-[쪽지 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#cat) · [그룹 2의 쪽지(나무 석궁)](../../../art-concepts/bg3-sd-roster-v2/revision-v5/hero-front-2-v5.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.
+[쪽지 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#cat) · [승인 투명 원화](../../../art-concepts/br-character/cat/cat-fullbody-v14-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/cat/basic-v05-facefit.png) · [전용 장비](../../../art-concepts/bg3-sd-roster-v2/heroes/cat/gear-crossbow-v05.png) · [전투형](../../../art-concepts/bg3-sd-roster-v2/heroes/cat/combat-v05-facefit.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.
