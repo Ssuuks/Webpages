@@ -1,8 +1,14 @@
 # BG3 · 전종 SD 원화 검수판 v2
 
+> **후속 도트 제작 표준(2026-12-18 사용자 채택):** [4방향 정지 도트 V3 → 전진 사격 8프레임 V1](../../work/product-design/BG3-SPRITE-PRODUCTION-STANDARD.md). 아래 원화 승인 게이트를 통과한 참조에서 시작한다. 원화 자체의 승인과 도트 납품/제품 적용은 구분한다.
+
 숫자부대 돌격의 전투용 SD **원화 제작 후보**다. 기존 원화를 비율 변경 없이 작게 줄인 파일이 아니다. 원 캐릭터·장비·게임 ID를 참고해, SD 비율과 전투 시점에 맞춰 다시 그렸다. [#503 승인 기준·원화](https://github.com/Ssuuks/Webpages/pull/503)와 기존 Master/Clean은 교체하지 않는다.
 
-[영웅 11인 개별 SD 및 원화 정본](revision-v5/README.md#영웅별-원화-입력과-승인-범위)
+## 영웅 11인 제작 참조 경로
+
+[#503에서 확정한 개별 원화 경로 및 승인 범위](revision-v5/README.md#영웅별-원화-입력과-승인-범위)에서 해당 영웅 ID를 찾는다. 눈매·홍채·머리·의복 색은 승인 투명 Clean이 정본, 정면 비율은 개별 SD 원화가 입력이다. 그룹 v2~v5b는 이력이며 최종 개별 파일을 대신하지 않는다.
+
+기본형, 전용 무기·공구 단독, 장비를 든 전투형은 각각 버전별로 보존한다. 물리 장비가 없으면 억지로 추가하지 않는다. 신규 후보 등록은 4방향 도트 양산이나 제품 적용 승인이 아니다. 기존 Master/Clean과 [ART-DELIVERY](../ART-DELIVERY.json) 제품 승인·binding을 변경하지 않는다.
 
 ## 원화 → 도트 전환 게이트
 
@@ -18,7 +24,7 @@
 | 범위 | 검수판 | 원본·ID |
 |---|---|---|
 | 아군 병과·차량 | [앞·뒤 검수판](allies/BG3-SD-아군-검수판.jpg) | [범위와 ID](allies/INDEX.md) |
-| 영웅 | [비교 1](heroes/heroes-v2-review-1.jpg) · [비교 2](heroes/heroes-v2-review-2.jpg) | [나머지 7인 후보](heroes/index.md), [승인 4인 #503](https://github.com/Ssuuks/Webpages/pull/503) |
+| 영웅 | [비교 1](heroes/heroes-v2-review-1.jpg) · [비교 2](heroes/heroes-v2-review-2.jpg) | [11인별 최신 참조 경로](#영웅-11인-제작-참조-경로) |
 | 일반·특수 적 18종 | [5분류 전후 비교](enemies/BG3-05-enemies-before-after-v2.jpg) | [원본과 ID](enemies/README.md) |
 | C1 보스 18형태 | [P01–P03](bosses/review-1.jpg) · [P04–P06](bosses/review-2.jpg) | [원본과 ID](bosses/README.md) · [ID 매핑](bosses/manifest.json) |
 | 시설·오브젝트·게이트·지역 | [시설/장애물](field/BG3-07-review-1.jpg) · [게이트/판정 표현](field/BG3-07-review-2.jpg) · [지역 소품](field/BG3-07-review-3.jpg) · [지형](field/BG3-07-review-4.jpg) | [11개 원본 시트](field/README.md) · [ID 매핑](field/sheet-index.json) |
