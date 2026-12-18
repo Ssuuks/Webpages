@@ -1519,3 +1519,7 @@ originalLine: "밤. 진짜 불꽃놀이. 쪽지가 메모장을 덮는다. 「�
 ## BG3 도트 제작용 장비 외형 참조
 
 [쪽지 장비 SD 원화](../../../art-concepts/bg3-sd-roster-v2/weapons/06-jjokji.png) · [공통 장비 참조표](../../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 장식 없는 나무 석궁. 서사 원문·기존 공개 조건·[CD-HR2](../../combat-design/CD-HR2-HERO-REWORK.md) 전투 규칙을 변경하지 않는다.
+
+## BG3 도트 제작용 캐릭터 SD 원화
+
+[쪽지 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#cat) · [그룹 2의 쪽지(나무 석궁)](../../../art-concepts/bg3-sd-roster-v2/revision-v5/hero-front-2-v5.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.

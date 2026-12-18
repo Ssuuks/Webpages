@@ -372,3 +372,7 @@ AP1~4의 대표 디자인 및 §0/§7.6의 원본 보존형 투명 파생 준비
 ## BG3 영웅 SD 무기·공구 원화
 
 [7종 장비 제작 참조](../../art-concepts/bg3-sd-roster-v2/weapons/README.md). BG3 영웅 SD 장비의 외관·색·윤곽을 찾는 진입점. 제품 납품·승인 바인딩 정본은 ART-DELIVERY를 유지한다.
+
+## BG3 영웅별 SD 캐릭터 원화
+
+[영웅 11인 원화 입력·승인 상태](../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#영웅별-도트-제작-입력과-승인-상태)에서 개인별 참조와 시트 안 위치를 먼저 확인한다. 장비 외형, 정면 SD 후보, 기존 Master/Clean, 제품 스프라이트와 바인딩은 별개다.

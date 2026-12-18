@@ -1,6 +1,45 @@
 # BG3 영웅 SD 정면 원화 v5
 2026-12-18 · #507 정면 마무리 검수안. [11인 원화 비교판](hero-front-v5-review.png) · [42px v4 → v5](hero-42px-v4-v5.png)
 
+## 영웅별 도트 제작 입력과 승인 상태
+
+정면·후면·좌우 도트 제작 전에 아래에서 **해당 영웅의 행만** 확인한다. **사용자 지정**은 지정한 이미지의 원화 입력, **승인 시각 참조**는 캐릭터 외형·비율 참고, **검수 후보**는 내부 테스트 제작에만 쓸 수 있는 후보를 뜻한다. 어느 것도 4방향 도트나 제품 적용 승인으로 보지 않는다. 후보인 7명은 기존 채택 Master/Clean으로 얼굴과 복장의 정체성을 확인하고, 정정면 SD가 개별 확정되기 전에는 후보를 최종 제작 정본으로 넘기지 않는다.
+
+[#503](https://github.com/Ssuuks/Webpages/pull/503)의 이미지 3인분(방울·짤랑·딸깍)은 사용자 승인 범위가 기록되어 있지만 **main 미머지**이므로 검증한 커밋에 직접 연결한다. #507 머지는 아카이브 등록이며 v5/v5b 전원 승인이나 채택을 뜻하지 않는다. 그룹판 전체, 42px 비교판, 기존 v2–v4 또는 여러 각도의 예전 이미지는 개별 원화 입력으로 자동 대체하지 않는다. 장비는 [별도 장비 참조](../weapons/README.md), 4방향 제작과 제품 적용은 [스프라이트 규격](../../../work/product-design/BT-SPRITE-SPEC.md) 및 ART-DELIVERY를 따른다.
+
+### mungchi
+[뭉치 설정](../../../work/base-remaster/cast/mungchi.md) · **검수 후보 · 개별 확정 전** · [그룹 1의 뭉치(노란 목도리·확성기)](hero-front-1-v5.png).
+
+### fox
+[모루 설정](../../../work/base-remaster/cast/fox.md) · **검수 후보 · 개별 확정 전** · [그룹 2의 모루(붉은 글러브)](hero-front-2-v5.png).
+
+### bori
+[보리 설정](../../../work/base-remaster/cast/bori.md) · **검수 후보 · 개별 확정 전** · [그룹 1의 보리(흰 간호모·붉은 하트 가방)](hero-front-1-v5.png).
+
+### nabi
+[나비 설정](../../../work/base-remaster/cast/nabi.md) · **사용자 지정 원화 입력** · [사용자가 따로 지정한 검수판 2장](README.md#나비-전투-도트-참조-고정). 그룹 1, 개별 장비 보정 v5b, #503의 이전 나비는 현재 인물 입력에서 제외.
+
+### penguin
+[방울 설정](../../../work/base-remaster/cast/penguin.md) · **승인된 3/4 시각 참조 (#503 미머지)** · [아래쪽 방울의 정면·후면 3/4](https://github.com/Ssuuks/Webpages/blob/a748d7322ff949b26eed9091787697e21864283e/squad/art-concepts/bg3-sd/penguin-v2.png). 위쪽 나비는 비교용. 종합 v5가 이 참조를 대체하지 않는다.
+
+### cat
+[쪽지 설정](../../../work/base-remaster/cast/cat.md) · **검수 후보 · 개별 확정 전** · [그룹 2의 쪽지(나무 석궁)](hero-front-2-v5.png).
+
+### sprite
+[이슬 설정](../../../work/base-remaster/cast/sprite.md) · **검수 후보 · 개별 확정 전** · [그룹 2의 이슬(녹색 외투·어깨 짐)](hero-front-2-v5.png).
+
+### newt
+[영차 설정](../../../work/base-remaster/cast/newt.md) · **검수 후보 · 개별 확정 전** · [몽키스패너를 든 개별 보정 v5](hero-yeongcha-front-v5.png). 그룹 3의 빠루 시안은 외형 입력 대신 이력으로 보존. 전투 판정은 별도.
+
+### puppy
+[짤랑 설정](../../../work/base-remaster/cast/puppy.md) · **승인된 3/4 시각 참조 (#503 미머지)** · [위쪽 짤랑의 정면·후면 3/4](https://github.com/Ssuuks/Webpages/blob/a748d7322ff949b26eed9091787697e21864283e/squad/art-concepts/bg3-sd/puppy-click-v2.png). 종합 v5가 이 참조를 대체하지 않는다.
+
+### eutteum
+[으뜸 설정](../../../work/base-remaster/cast/eutteum.md) · **검수 후보 · 개별 확정 전** · [개별 양손 파지 보정 v5b](hero-eutteum-front-v5b.png). 이전 개별 v5 및 그룹 1 컷은 비교 이력.
+
+### click
+[딸깍 설정](../../../work/base-remaster/cast/click.md) · **승인된 3/4 시각 참조 (#503 미머지)** · [아래쪽 딸깍의 정면·후면 3/4](https://github.com/Ssuuks/Webpages/blob/a748d7322ff949b26eed9091787697e21864283e/squad/art-concepts/bg3-sd/puppy-click-v2.png). 종합 v5가 이 참조를 대체하지 않는다.
+
 ## 원본과 배열
 - [그룹 1](hero-front-1-v5.png): 뭉치, 보리, 나비, 으뜸. 비교판에는 아래에 지정한 나비 검수판과 [으뜸 양손 파지 보정](hero-eutteum-front-v5b.png)을 사용한다. [으뜸 이전 보정안](hero-eutteum-front-v5.png)은 보존.
 - [그룹 2](hero-front-2-v5.png): 모루, 방울, 쪽지, 이슬.

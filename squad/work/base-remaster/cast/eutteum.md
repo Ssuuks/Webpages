@@ -1625,3 +1625,7 @@ A1 후보 경로 art-concepts/br-character/eutteum/ (제품 ID 확정 전 독립
 ## BG3 도트 제작용 장비 외형 참조
 
 [으뜸 장비 SD 원화](../../../art-concepts/bg3-sd-roster-v2/weapons/04-eutteum.png) · [공통 장비 참조표](../../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 자주색 몸체에 호박색 면이 있는 충격탄 장비 외형. 서사 원문·기존 공개 조건·[CD-HR2](../../combat-design/CD-HR2-HERO-REWORK.md) 전투 규칙을 변경하지 않는다.
+
+## BG3 도트 제작용 캐릭터 SD 원화
+
+[으뜸 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#eutteum) · [개별 양손 파지 보정 v5b](../../../art-concepts/bg3-sd-roster-v2/revision-v5/hero-eutteum-front-v5b.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.
