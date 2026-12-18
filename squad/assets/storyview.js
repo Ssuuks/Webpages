@@ -17,7 +17,7 @@ const $ = (id) => document.getElementById(id);
 // Adopted full-body portraits and existing product illustrations only.
 // Occurrence, text, rewards and return routes remain with chronicle/N01/A01.
 const VN_PILOTS = {
-  prologue: { background: 'camp', portraits: ['mungchi'], endLabel: '탭해서 출격' },
+  prologue: { background: 'p01-dawn', portraits: ['mungchi'], endLabel: '탭해서 출격' },
   join_mungchi: { background: 'p01-pass', portraits: ['mungchi'] },
 };
 const VN_ART = {
