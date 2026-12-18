@@ -279,12 +279,8 @@ def scenario(browser, base, width, height, css=None):
         clear_notices()
         page.locator("#scrTown[data-static-village]").wait_for(state="visible")
         page.wait_for_timeout(600)
+        clear_notices()
         shot("village", "#scrTown")
-        if visible("#raidBand"):
-            tap("#raidBand")
-            page.locator("#scrRaid").wait_for(state="visible")
-            shot("raid", "#scrRaid")
-            tap("#scrRaid [data-back]")
         for group, name, sel in (("social", "social", "#scrSocial"), ("administration", "admin", "#scrDeco")):
             tap(f'[data-group="{group}"]')
             page.locator(sel).wait_for(state="visible")
@@ -307,6 +303,38 @@ def scenario(browser, base, width, height, css=None):
         page.locator("#scrLevels").wait_for(state="visible")
         shot("operations", "#scrLevels")
     step("village", village)
+    context.close()
+
+    # Night raid: the first raid alert opens once L21 is reached (RAID_AT[0]+1), with the
+    # guard formed by the same sync. Same owner fixture, settled one region further.
+    context = browser.new_context(viewport={"width": width, "height": height},
+                                  device_scale_factor=2, is_mobile=True, has_touch=True,
+                                  service_workers="block", reduced_motion="reduce")
+    page = new_page()
+
+    def raid():
+        page.goto(base + "dev/ux-r/test-prime")
+        page.evaluate(PRIME, 21)
+        page.goto(base, wait_until="domcontentloaded")
+        page.wait_for_function("window.__squad?.mode === 'landing'")
+        tap("#landingPlay")
+        page.locator("#scrTown[data-static-village]").wait_for(state="visible")
+        page.wait_for_timeout(600)
+        clear_notices()
+        page.locator("#raidBand").wait_for(state="visible", timeout=3000)
+        tap("#raidBand")
+        for _ in range(120):
+            if visible("#scrRaid"):
+                break
+            if visible('#storyVN [data-vn="next"]'):
+                page.locator('#storyVN [data-vn="next"]').first.tap(timeout=3000)
+            else:
+                clear_notices()
+                page.wait_for_timeout(250)
+        page.locator("#scrRaid").wait_for(state="visible", timeout=3000)
+        page.wait_for_timeout(400)
+        shot("raid", "#scrRaid")
+    step("raid", raid)
     context.close()
     return shots, metrics
 
