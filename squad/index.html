@@ -62,7 +62,9 @@ button {
   font: inherit; color: inherit; border: 0; background: none; cursor: pointer;
   touch-action: manipulation;
 }
-button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+/* A focus indicator is required; a second border outside a painted asset is not. */
+button:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
+input:focus-visible, textarea:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 
 /* 공통 판 */
 .screen {
@@ -334,7 +336,7 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 .st-grid b { text-align: right; color: #FFE38A; }
 .sp-list .inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; background: none; padding: 0; }
 .inv-cell { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px 5px; border-radius: 10px; border: 2px solid transparent; background: rgba(14, 10, 26, 0.55); color: inherit; font: inherit; font-size: 11px; line-height: 1.2; cursor: pointer; }
-.inv-cell.on { outline: 2px solid #FFFFFF; outline-offset: 1px; background: rgba(60, 40, 90, 0.7); }
+.inv-cell.on { outline: 2px solid #FFFFFF; outline-offset: -3px; background: rgba(60, 40, 90, 0.7); }
 /* 일시정지 칸 셋(23.7): 테두리 = 등급(일반 1px 회색 · 희귀 2px 파랑 · 전설 3px 주황 + 빛) · 흐린 칸(쓰러짐·모자란 짝) · 유물 빈칸(점선) */
 .inv-cell.g1 { border: 1px solid var(--g-common); padding: 7px 5px 6px; }
 .inv-cell.g2 { border: 2px solid var(--g-rare); }
@@ -693,7 +695,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 .join-sheet footer button.primary{background-image:url("./assets/join-ui/button-gold.svg");color:#31220e;text-shadow:0 1px #ffe8ad;filter:drop-shadow(0 0 5px #dba64d85)}
 .join-sheet footer button svg{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .join-sheet footer button:active{filter:brightness(.86)}
-.join-sheet button:focus-visible{outline:2px solid #fff4bf;outline-offset:2px}
+.join-sheet button:focus-visible{outline-color:#fff4bf;outline-offset:-4px}
 .join-details{grid-row:2;z-index:2;min-height:0;overflow:auto;text-align:left;align-self:center;max-height:100%;background:#111f3af2;padding:.65rem .75rem;border:1px solid #cfa962;border-radius:.3rem}
 .join-inspecting #joinReplay{visibility:hidden}
 .join-playing .join-art,.join-playing .join-sparkles,.join-playing .join-identity,.join-playing #joinSummary,.join-playing .join-sheet footer,.join-playing #joinStatus{visibility:hidden}
