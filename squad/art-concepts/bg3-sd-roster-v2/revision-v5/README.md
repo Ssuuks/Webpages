@@ -36,7 +36,7 @@
 ### cat
 [쪽지 설정](../../../work/base-remaster/cast/cat.md) · [승인 투명 원화](../../br-character/cat/cat-fullbody-v14-transparent.png) · 신규 검수 후보 · 나무 석궁 외형
 
-- [기본형](../heroes/cat/basic-v05.png) · [전용 장비 단독](../heroes/cat/gear-crossbow-v05.png) · [장비를 든 전투형](../heroes/cat/combat-v05.png)
+- [기본형](../heroes/cat/basic-v05-facefit.png) · [전용 장비 단독](../heroes/cat/gear-crossbow-v05.png) · [장비를 든 전투형](../heroes/cat/combat-v05-facefit.png)
 
 ### sprite
 [이슬 설정](../../../work/base-remaster/cast/sprite.md) · [승인 투명 원화](../../br-character/sprite/sprite-fullbody-v08-transparent.png) · 신규 검수 후보 · 원화 소품 유지, 뿌리·침식은 능력 연출
@@ -66,6 +66,10 @@
 ## 나비·이슬 얼굴 폭 미세 보정
 
 [같은 전신 높이의 보정 전후](nabi-iseul-facefit-review.jpg). 나비 기본형/전투형과 이슬 기본형의 볼·턱 윤곽만 가볍게 좁힌 v5 파생본을 우선 검수한다. 눈매, 머리색, 복장과 장비 원칙은 기존 정본을 유지한다. 머리 외곽을 비율 맞추기용으로 확대하거나 줄이지 않았다. 이전 [나비 기본형](../heroes/nabi/basic-v05-canon.png)·[전투형](../heroes/nabi/combat-v05-canon.png)·[이슬 기본형](../heroes/sprite/basic-v05.png)은 이력으로 보존한다.
+
+## 쪽지 얼굴 폭 미세 보정
+
+[기본형·전투형의 보정 전후](jjokji-facefit-review.jpg). 볼과 턱 쪽 윤곽만 좁힌 v5 파생본을 우선 검수한다. 짙은 갈색 단발, 둥근 안경, 눈매·눈동자색, 복장과 원래 나무 석궁의 외형은 유지한다. 이전 [기본형](../heroes/cat/basic-v05.png)과 [전투형](../heroes/cat/combat-v05.png)은 이력으로 보존한다.
 
 ## 비교 이력: 그룹 v5 배열
 - [그룹 1](hero-front-1-v5.png): 뭉치, 보리, 나비, 으뜸. 비교판에는 아래에 지정한 나비 검수판과 [으뜸 양손 파지 보정](hero-eutteum-front-v5b.png)을 사용한다. [으뜸 이전 보정안](hero-eutteum-front-v5.png)은 보존.
