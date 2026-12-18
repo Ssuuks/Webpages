@@ -55,9 +55,16 @@ with sync_playwright() as pw:
             break
         if vn.is_visible() and vn.locator('[data-vn=next]').is_visible():
             if '여기 자리 있어' in vn.locator('.vn-text').inner_text():
-                motion=vn.locator('.vn-cg')
+                motion=vn.locator('.vn-motion-window')
                 expect(p.locator('#scrJoin')).to_be_hidden()
                 expect(motion).to_be_visible()
+                expect(vn.locator('.vn-bg')).to_be_visible()
+                expect(vn.locator('.vn-actor[data-actor=mungchi]')).to_be_visible()
+                box=motion.bounding_box()
+                panel=vn.locator('.vn-who').bounding_box()
+                toolbar=vn.locator('.vn-toolbar').bounding_box()
+                assert 150<=box['width']<=175 and abs(box['height']/box['width']-16/9)<.03, box
+                assert toolbar['y']+toolbar['height']<box['y'] and box['y']+box['height']<panel['y'], (toolbar,box,panel)
                 assert 'story-mungchi-join-motion.webp' in motion.get_attribute('src')
                 found_motion=True
             vn.locator('[data-vn=next]').tap()

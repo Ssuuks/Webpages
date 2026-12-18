@@ -227,4 +227,5 @@ test('the Mungchi WebP is staged once, on the matching acquisition story line',(
  assert.equal(frames[0][1].who,'mungchi');
  assert.match(frames[0][1].text,/여기 자리 있어/);
  assert.equal(frames[0][1].visual.actors[0].art,'clean:mungchi');
+ assert.equal(frames[0][1].visual.cgMotionPresentation,'inset');
 });

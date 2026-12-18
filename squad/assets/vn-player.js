@@ -15,6 +15,7 @@ export function selectVNVisual(visual, who, previousActor) {
 export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true, transformVisual = visual => visual}) {
   root.classList.add('vn');
   root.innerHTML = `<div class="vn-stage" aria-hidden="true"></div>
+    <div class="vn-motion-area" aria-hidden="true" hidden></div>
     <header class="vn-toolbar"><small class="vn-tag" hidden></small>
       <button type="button" data-vn="auto" aria-pressed="false">▷ AUTO</button>
       <button type="button" data-vn="log" aria-expanded="false">로그</button>
@@ -28,6 +29,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     <section class="vn-log" aria-label="현재 대화 기록" hidden><header><strong>대화 기록</strong><button type="button" data-vn="log-close">닫기</button></header><div class="vn-log-list"></div></section>`;
   const $ = s => root.querySelector(s);
   const dialogue=$('.vn-text'), stage=$('.vn-stage'), options=$('.vn-options'), status=$('.vn-status'), next=$('[data-vn=next]'), skip=$('[data-vn=skip]');
+  const motionArea=$('.vn-motion-area');
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
   let pending=false, destroyed=false, visualKey=null, motionTimer=0, dialogueKey=null;
   let castScope=null, previousActor=null;
@@ -108,6 +110,8 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     if(code!==visualKey){
       stopMotion();
       stage.replaceChildren();
+      motionArea.replaceChildren();
+      motionArea.hidden=true;
       visualKey=code;
       const bg=v?.background, cg=v?.cg;
       stage.classList.toggle('vn-black',bg==='black'&&!cg);
@@ -129,17 +133,26 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
         const src = resolve(v.cgMotion);
         if (src) {
           const img = document.createElement('img');
-          img.className = 'vn-cg';
+          // Opt-in per beat; existing motion beats keep their full-stage layout.
+          const inset = v.cgMotionPresentation==='inset';
+          const holder = inset ? motionArea : stage;
+          img.className = inset ? 'vn-motion-window' : 'vn-cg';
           img.alt = '';
           img.decoding = 'async';
-          img.style.zIndex = '1';
+          if (!inset) img.style.zIndex = '1';
           img.onload = () => {
             if (!destroyed && visualKey === code && allowMotion()
-                && stage.lastElementChild === img) img.hidden = false;
+                && img.parentNode === holder) {
+              img.hidden = false;
+              if (inset) motionArea.hidden = false;
+            }
           };
-          img.onerror = () => img.remove();
+          img.onerror = () => {
+            if (inset && img.parentNode === holder) motionArea.hidden = true;
+            img.remove();
+          };
           img.hidden = true;
-          stage.append(img);
+          holder.append(img);
           img.src = src;
         }
       }

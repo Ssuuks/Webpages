@@ -12334,7 +12334,8 @@ export const productNarrativeDefinitions=()=>([
                 "expression": "normal"
               }
             ],
-            "cgMotion": "mungchi-join-motion"
+            "cgMotion": "mungchi-join-motion",
+            "cgMotionPresentation": "inset"
           }
         },
         {
