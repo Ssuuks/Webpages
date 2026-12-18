@@ -109,9 +109,10 @@ with sync_playwright() as pw:
                                         'heroMuzzleAnchor': anchors[0] if anchors else None})
             ctx.close()
         box = hero_box(shots[(10, 'new')], shots[(10, 'old')])
+        box50 = hero_box(shots[(50, 'new')], shots[(50, 'old')]) or box   # the hero stands elsewhere in a bigger squad
         assert box, f'{hero}: new and old runs look the same'
         crops.append(labelled([crop(shots[(10, 'old')], box), crop(shots[(10, 'new')], box),
-                               crop(shots[(50, 'old')], box), crop(shots[(50, 'new')], box)],
+                               crop(shots[(50, 'old')], box50), crop(shots[(50, 'new')], box50)],
                               [f'{NAMES[hero]} 기존 n10', '새 도트 n10', '기존 n50', '새 도트 n50']))
         print(hero, 'box', box)
     # mobile widths: every hero at n50 for 320/360 (390 above)

@@ -1,0 +1,445 @@
+{
+  "runs": [
+    {
+      "hero": "mungchi",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "new",
+      "tick": 90,
+      "heroSheetBaked": true,
+      "heroMuzzleAnchor": {
+        "owner": "hero",
+        "x": 112.33333333333333,
+        "y": 273.3333333333333
+      }
+    },
+    {
+      "hero": "mungchi",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "new",
+      "tick": 90,
+      "heroSheetBaked": true,
+      "heroMuzzleAnchor": {
+        "owner": "hero",
+        "x": 112.33333333333333,
+        "y": 271.3333333333333
+      }
+    },
+    {
+      "hero": "mungchi",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "old",
+      "tick": 90,
+      "heroSheetBaked": false,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "mungchi",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "old",
+      "tick": 90,
+      "heroSheetBaked": false,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "fox",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "new",
+      "tick": 90,
+      "heroSheetBaked": true,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "fox",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "new",
+      "tick": 90,
+      "heroSheetBaked": true,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "fox",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "old",
+      "tick": 90,
+      "heroSheetBaked": false,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "fox",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "old",
+      "tick": 90,
+      "heroSheetBaked": false,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "nabi",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "new",
+      "tick": 90,
+      "heroSheetBaked": true,
+      "heroMuzzleAnchor": {
+        "owner": "hero",
+        "x": 111,
+        "y": 290.3333333333333
+      }
+    },
+    {
+      "hero": "nabi",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "new",
+      "tick": 90,
+      "heroSheetBaked": true,
+      "heroMuzzleAnchor": {
+        "owner": "hero",
+        "x": 111,
+        "y": 293.3333333333333
+      }
+    },
+    {
+      "hero": "nabi",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "old",
+      "tick": 90,
+      "heroSheetBaked": false,
+      "heroMuzzleAnchor": {
+        "owner": "hero",
+        "x": 113,
+        "y": 290
+      }
+    },
+    {
+      "hero": "nabi",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "old",
+      "tick": 90,
+      "heroSheetBaked": false,
+      "heroMuzzleAnchor": {
+        "owner": "hero",
+        "x": 113,
+        "y": 293
+      }
+    },
+    {
+      "hero": "penguin",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "new",
+      "tick": 90,
+      "heroSheetBaked": true,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "penguin",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "new",
+      "tick": 90,
+      "heroSheetBaked": true,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "penguin",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "old",
+      "tick": 90,
+      "heroSheetBaked": false,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "penguin",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "old",
+      "tick": 90,
+      "heroSheetBaked": false,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "cat",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "new",
+      "tick": 90,
+      "heroSheetBaked": true,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "cat",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "new",
+      "tick": 90,
+      "heroSheetBaked": true,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "cat",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "old",
+      "tick": 90,
+      "heroSheetBaked": false,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "cat",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "old",
+      "tick": 90,
+      "heroSheetBaked": false,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "sprite",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "new",
+      "tick": 90,
+      "heroSheetBaked": true,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "sprite",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "new",
+      "tick": 90,
+      "heroSheetBaked": true,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "sprite",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "old",
+      "tick": 90,
+      "heroSheetBaked": false,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "sprite",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "old",
+      "tick": 90,
+      "heroSheetBaked": false,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "newt",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "new",
+      "tick": 90,
+      "heroSheetBaked": true,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "newt",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "new",
+      "tick": 90,
+      "heroSheetBaked": true,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "newt",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "old",
+      "tick": 90,
+      "heroSheetBaked": false,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "newt",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "old",
+      "tick": 90,
+      "heroSheetBaked": false,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "puppy",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "new",
+      "tick": 90,
+      "heroSheetBaked": true,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "puppy",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "new",
+      "tick": 90,
+      "heroSheetBaked": true,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "puppy",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "old",
+      "tick": 90,
+      "heroSheetBaked": false,
+      "heroMuzzleAnchor": null
+    },
+    {
+      "hero": "puppy",
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "old",
+      "tick": 90,
+      "heroSheetBaked": false,
+      "heroMuzzleAnchor": null
+    }
+  ],
+  "game": {
+    "hd": {
+      "on": true,
+      "loaded": [
+        "soldier",
+        "bg3_shotgun_soldier",
+        "hero_mungchi",
+        "hero_bori",
+        "hero_nabi",
+        "hero_fox",
+        "hero_penguin",
+        "hero_cat",
+        "hero_sprite",
+        "hero_newt",
+        "hero_puppy"
+      ],
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier",
+        "hero_mungchi",
+        "hero_bori",
+        "hero_nabi",
+        "hero_fox",
+        "hero_penguin",
+        "hero_cat",
+        "hero_sprite",
+        "hero_newt",
+        "hero_puppy"
+      ]
+    },
+    "heroSheetsNotLoadedAtBoot": []
+  },
+  "errors": []
+}
