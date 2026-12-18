@@ -1568,3 +1568,7 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 - 보존: 합류 trigger, FIRE_LINES, MATE_LINES, HEROES/PETS 줄, PAIR[0], 모닥불 3번 원문·답/need, 메인 연락처/방송/경비. 교정 후보: join 농담에서 마지막 표 표현 삭제(고백과 분리), BOND 1~5, CAMP1/2 대꾸, PLAZA 사진 조건/구매 표현, WIN 전원 귀가 삭제. 신규: 선택 생활/진행/실패/발동 결과 후보. 폐기: 기존 성숙 누님 연기/할인으로 착해지는 교훈, 실제 청구/감시/소유권·전원 생존 보장 및 근거 없는 새 능력. 원문은 각 블록/실제 소스에서 확인 가능.
 - BR4: 공개 조건(특히 ending2 후 늦은 인연4/캠프3, 기존 1~5 점수/순서), 고인연 일상 신규 guard, 사진 mate 가드, 공동 station·실제 참여 가능, 대사 짧은 fallback/확장 하나만 표시, 기존 replay/seen/receipt/큐를 manifest에 정합. 사용자 제공 숫자 횟수는 이야기 연출이지 방문 추적/기록 기능 아님. 인연5의 사진·일기 반전은 정상적인 성장 대사와 과잉 수집의 대비로 전달하며 직접 독점 선언/공포 효과 금지. daily_21/22는 인연5 실제 열람 뒤만 선택(guard 미지원 시 HOLD). 지휘관 외형 확정 금지, 신규 실내/촬영/로그/거래 기능 금지. 마지막 FIRE 원문 우선 보존.
 - BR4 총괄: CANON/TIMELINE/RELATIONSHIPS/context/roster look의 이전 성숙형·분홍 머리 설명과 현재 사용자 외형 및 성격 정합, 이슬/영차 기존 승인 반영, 9인 관계·공개 시점·그래픽 통합 및 #165 누적 능력 후보 별도 검토. 능력 후보 수치 채택은 별도 승인/Test B. 제품 구현 HOLD, 제품 테스트/CI 독립 판정은 이 문서 검수와 분리. 기존 제품 코드, 경제, 저장, 결정론, 점수·보상, 두 엔딩 변경 없음.
+
+## BG3 도트 제작용 캐릭터 SD 원화
+
+[짤랑 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#puppy) · [위쪽 짤랑의 정면·후면 3/4](https://github.com/Ssuuks/Webpages/blob/a748d7322ff949b26eed9091787697e21864283e/squad/art-concepts/bg3-sd/puppy-click-v2.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.

@@ -1479,3 +1479,7 @@ originalLine: "밤. 진짜 불꽃놀이. 영차가 노래를 멈추고 지휘관
 ## BG3 도트 제작용 장비 외형 참조
 
 [영차 장비 SD 원화](../../../art-concepts/bg3-sd-roster-v2/weapons/07-yeongcha.png) · [공통 장비 참조표](../../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 승인 투명 원화의 몽키스패너. 현행 CD-HR2의 기본 공격 빠루와 구분하며 대체하지 않는다. 서사 원문·기존 공개 조건·[CD-HR2](../../combat-design/CD-HR2-HERO-REWORK.md) 전투 규칙을 변경하지 않는다.
+
+## BG3 도트 제작용 캐릭터 SD 원화
+
+[영차 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#newt) · [몽키스패너를 든 개별 보정 v5](../../../art-concepts/bg3-sd-roster-v2/revision-v5/hero-yeongcha-front-v5.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.

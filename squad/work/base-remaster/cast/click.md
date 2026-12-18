@@ -1907,3 +1907,7 @@ A2 총괄: 놀이공원 발견/별도 P03 운영 책임의 단서, 촌장·뭉�
 - 메인 deulkkak/tape2~6/lastline/chief56/ending2 원문·41명+하루/지휘관/두 엔딩 보존. '다들, 잘 가요'는 총괄 검토 후보이며 기존 엔딩을 대체하지 않음. C1 딸깍 신원·음성·전투/미러 확증 금지. 지휘관 새 발화/외형, 하루 새 대사·얼굴 없음. 사용자 승인 범위의 인연5 데이트·설렘은 허용, 직접 고백·공식 연인 관계·노골적인 성적 표현/실존 가사·밈 복제 없음. CANON/WRITING-GUIDE의 우정·신뢰 제한과 해당 국소 예외를 N3 총괄이 정합하고 다른 캐릭터의 기존 승인 관계는 변경하지 않음.
 - 실제 정적 근거: AGENTS.md, PLAN.md, WRITING-GUIDE, CANON, BR4-CONTENT-DIRECTORS, BR4-SCENARIO-PLAN, BR4-CONTENT-PROGRESSION (당시 작업 지시·계획은 archive 이력), ART-PIPELINE, STORY, CHARACTERS, SCENARIO, cast 9인 및 eutteum; story.js/roster.js/mates.js/lab.js/town.js/store.js/core.js/bond.js/ENDGAME.md와 위 이미지 조회. 승인 cast 10인 관계·역할 중심 확인이지 전체 485+ 블록 문장 재감사 아님. 새 원고의 상대 대사는 교차 검수 요청.
 - 문서 스키마/ID/발화/공개·조건 검토만. 실제 전투/모바일/CI 실행 미수행; 제품 PASS 아님. 사용자 최종 인연 방향 및 집필 종결 승인(2026-12-10)에 따라 N3 총괄 정합으로 인계. 이후 아트/BR4 및 엔진 구현. 공통 정본 예외·NPC 인연 자격·카메라/생얼 공개 조건·세부 수치와 모드별 지원은 총괄 검토 대상이며 이 PR 범위에서 확정하지 않음. 직접 머지 금지.
+
+## BG3 도트 제작용 캐릭터 SD 원화
+
+[딸깍 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#click) · [아래쪽 딸깍의 정면·후면 3/4](https://github.com/Ssuuks/Webpages/blob/a748d7322ff949b26eed9091787697e21864283e/squad/art-concepts/bg3-sd/puppy-click-v2.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.
