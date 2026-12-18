@@ -6,6 +6,21 @@ import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, callOdds, pa
 import { MATE_LINES, RES_OPEN } from './story.js';
 import { bondInfo, shoutOf } from './bond.js';
 import { sendInfo } from './send.js';
+import { battle as alliedBattle, l2 as alliedL2 } from './catalog/battle-allies.js';
+
+// Show the battle catalog's neutral, per-hit value, not live damage after
+// troop scaling, damage affinity, armor, or temporary attack modifiers.
+const heroKits = new Map(alliedBattle.filter(row => row.namespace === 'bhero').map(row => [row.id, row.data]));
+const alliedAbilities = new Map(alliedL2.filter(row => row.namespace === 'l2ability').map(row => [row.id, row.data]));
+export function heroBasicStats(id, level) {
+  const kit = heroKits.get('bhero:' + id), attack = alliedAbilities.get(kit?.basic?.ability);
+  if (!attack || attack.filter !== 'hostile' || !attack.attackType || !(attack.period.value > 0)) return null;
+  const curve = kit.power?.attackScale;
+  const i = Math.min(Math.max(1, Math.trunc(level) || 1), curve?.length ?? 1) - 1;
+  return { power: attack.coefficient * (curve?.[i] ?? 1), period: attack.period.value, range: attack.range.value };
+}
+const statFormat = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
+
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const dia = (n) => '◆'.repeat(n) + '◇'.repeat(Math.max(0, STAR_MAX - n));
@@ -88,7 +103,26 @@ export function createMatesView(ctx) {
   function renderJoinDetails(box, id) {
     const d = D(), m = mateOf(d, id);
     if (!m || !MATES[id]) return false;
-    box.replaceChildren(el('h3','join-detail-title','동료 능력 상세'), roleBoxes(id, m, {showProgression:false}));
+    box.replaceChildren(el('h3','join-detail-title','동료 능력 상세'));
+    const lv = Math.max(1, heroLvOf(d, id));
+    const stats = heroBasicStats(id, lv);
+    if (stats) {
+      const summary = el('section', 'join-combat');
+      summary.append(el('h4', '', `대장 기본 공격 · Lv${lv}`));
+      const list = el('dl', 'join-combat-stats');
+      for (const [label, value] of [
+        ['공격력', statFormat.format(stats.power)],
+        ['공격속도', statFormat.format(stats.period) + '초마다'],
+        ['사거리', statFormat.format(stats.range) + 'm']
+      ]) {
+        const item = el('div');
+        item.append(el('dt', '', label), el('dd', '', value));
+        list.append(item);
+      }
+      summary.append(list, el('p', 'muted', '공격력은 1타 기준. 병력·상성·일시 효과에 따라 달라져요.'));
+      box.append(summary);
+    }
+    box.append(roleBoxes(id, m, {showProgression:false}));
     return true;
   }
   function addRoleDetails(box, id, mate, open) {

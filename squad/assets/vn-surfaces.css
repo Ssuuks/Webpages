@@ -52,12 +52,23 @@
 #scrStory .story-band li{padding:.55rem .9rem;background:url("./vn-ui/record-card.svg") center / 100% 100% no-repeat;line-height:1.4}
 #scrStory .story-band li b{font-family:inherit;font-weight:750;font-size:.95rem;color:#fff0c7}
 #scrStory .story-band li span{color:#c6d1e5;font-size:.82rem}
-#scrJoin .join-details{padding:.75rem .95rem;border:0;border-radius:0;background:url("./vn-ui/dialogue-frame.svg") center / 100% 100% no-repeat}
-#scrJoin .join-details .join-detail-title{font-family:Georgia,"Noto Serif KR",serif;text-align:center;color:#ffdfa2;font-weight:800;font-size:1.1rem;padding:.15rem 0 .65rem;background:url("./vn-ui/divider.svg") center bottom / 95% 5px no-repeat}
+/* Battle keeps its drag controls; only the open details allow native vertical panning. */
+body:has(#scrJoin.join-inspecting:not([hidden])){touch-action:pan-y}
+#scrJoin.join-inspecting .join-mark-space{display:none}
+#scrJoin .join-details{align-self:stretch;min-height:0;min-width:0;max-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;overflow-wrap:anywhere;padding:.75rem .95rem;border:1px solid #cfa962;border-radius:.4rem;background:#111f3af7}
+#scrJoin .join-details .join-detail-title{font-family:Georgia,"Noto Serif KR",serif;text-align:center;color:#ffdfa2;font-weight:800;font-size:1.1rem;padding:.15rem 0 .65rem;border-bottom:1px solid #cfa96259}
 #scrJoin .join-details .muted{margin:.5rem 0;color:#d5dfef;line-height:1.4;font-size:.82rem}
-#scrJoin .join-details .skill-box{border:0;border-radius:0;padding:.7rem .9rem;margin:.5rem 0;background:url("./vn-ui/record-card.svg") center / 100% 100% no-repeat;color:#f2eddf;font-size:.82rem;line-height:1.6}
+#scrJoin .join-details .skill-box{border:1px solid #cfa96245;border-radius:.35rem;padding:.7rem .9rem;margin:.5rem 0;background:#192943;color:#f2eddf;font-size:.82rem;line-height:1.6}
 #scrJoin .join-details .skill-box>b:first-child{font-family:inherit;font-weight:800;color:#ffe0a6;font-size:.98rem;margin-bottom:.35rem}
 #scrJoin .join-details .skill-box small{color:#c7d5eb;font-size:.76rem}
 #scrJoin .join-details .skill-box em{color:#bde3cc}
 #scrJoin.join-inspecting #joinInspect{font-size:clamp(.78rem,3.5vw,1rem)}
 @media(max-height:620px){#scrEnding .ending{justify-content:safe start;gap:.45rem}#scrEnding .ending:before{height:clamp(4.5rem,14dvh,6rem)}#scrEnding #endStats>div{min-height:55px;padding:.4rem .75rem}#scrEnding #endNextInfo,#scrEnding #endEndlessInfo{font-size:.77rem;padding:.35rem .5rem}}
+
+/* Recruit-only basic attack readout. */
+#scrJoin .join-combat{padding:.7rem 0 .15rem}
+#scrJoin .join-combat h4{font-size:.88rem;color:#ffe0a6;margin-bottom:.45rem}
+#scrJoin .join-combat-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
+#scrJoin .join-combat-stats div{padding:.4rem .2rem;text-align:center;background:#192943;border-radius:.3rem}
+#scrJoin .join-combat-stats dt{font-size:.74rem;color:#c7d5eb}
+#scrJoin .join-combat-stats dd{margin:.15rem 0 0;font-size:.88rem;font-weight:700;color:#fff4db}
