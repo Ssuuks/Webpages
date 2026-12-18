@@ -422,7 +422,8 @@
   --std-navy-off:url("./ui/buttons/button-compact-disabled.png");
   --std-panel:url("./ui/panels/panel-plain-navy.png");
   --std-text:#fff4db;--std-muted:#c3cde0;--std-title:#ffe5b0;--std-gold-ink:#2a1b08;--std-danger:#ffb4a6;
-  --body:system-ui,"Noto Sans KR","Malgun Gothic",sans-serif;--display:var(--body);
+  --body:system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--display:var(--body);
+  font-family:var(--body);
 }
 
 /* 1. 패널: 최상위 면은 panel.plain.navy 9-slice 하나(테두리만, 가운데는 같은 색 단색 — 긴 화면에서 결이 세로로 늘어나지 않게).
@@ -507,6 +508,7 @@ body :is(#resumeCard,#scrSet,#scrLog) :is(#resumeDrop,#resumeDropYes,#resetAsk,#
 :is(#scrLanding,#scrLevels,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLog,#scrHero) .row>*,#resumeCard .row>*{min-width:0;width:100%}
 /* 두 칸 줄에서 홀수 마지막 버튼은 줄 전체(반쪽 버튼 방지) */
 :is(#scrLanding,#scrLevels,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLog,#scrHero) .row>:last-child:nth-child(odd):not(:first-child){grid-column:1/-1}
+#scrLanding .row{grid-template-columns:1fr 1fr} /* 첫 화면: 짧은 보조 2개는 한 줄(로고 가림 방지) */
 :is(#scrPause,#scrNotice,#scrBackup)>.sheet.stack,#scrLanding .landing-actions,#resumeConfirm,#scrSet .danger .stack{gap:8px}
 #scrLevels .story-row{margin:0 0 8px;gap:8px}
 #scrLevels .camp-roster{width:100%;margin:0 0 8px}
@@ -523,7 +525,7 @@ body:has(:is(#scrLanding,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLo
   top:max(12px,env(safe-area-inset-top));
   background:none;border:12px solid transparent;border-radius:0;border-image:var(--std-panel,url("./ui/panels/panel-plain-navy.png")) 27 fill / 12px stretch;
   box-shadow:none;filter:drop-shadow(0 4px 10px #050b17a6);padding:0 4px;
-  font:600 14px/1.4 system-ui,"Noto Sans KR","Malgun Gothic",sans-serif;color:#fff4db;
+  font:600 14px/1.4 system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#fff4db;
 }
 /* 이전 규칙의 ID 우선순위가 높아 남는 높이를 규격으로 되돌림 */
 #scrHero #heroBack,#scrHero #heroDetail .stack>.btn:not(.primary){min-height:48px}
