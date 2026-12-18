@@ -275,3 +275,22 @@ test('Nabi width migration preserves every pixel relative to the anchor in all 1
   }
   for(let i=0;i<a.frames.length;i++)assert.deepEqual(anchored(a,i),anchored(b,i));
 });
+
+
+test('Nabi HD3 candidate copies horizontal atlas rows and preserves all seven action frames pixel-for-pixel',async()=>{
+  const {nabiHero64Source}=await import('../../testlab/bg3-nabi-pilot.js');
+  const {hero64PaddingPilot}=await import('../../testlab/bg3-hero-walk.js');
+  const base=hero64PaddingPilot('hero_nabi'), candidate=nabiHero64Source();
+  assert.equal(candidate.frames.length,15);
+  assert.equal(candidate.px.w,base.px.w);
+  assert.equal(candidate.px.h,base.px.h);
+  const rowBytes=66*4;
+  for(let frame=8;frame<15;frame++)for(let y=0;y<66;y++){
+    const offset=(y*base.px.w+frame*66)*4;
+    assert.deepEqual(
+      candidate.px.data.subarray(offset,offset+rowBytes),
+      base.px.data.subarray(offset,offset+rowBytes),
+      `action frame ${frame-8}, row ${y} changed`
+    );
+  }
+});
