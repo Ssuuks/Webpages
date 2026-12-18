@@ -1,5 +1,7 @@
 # BR4 쪽지(cat) — 독립 시나리오 원고 (사용자 승인 리워크)
 
+> **2026-12-17 사용자 승인 — 전투 기본 공격 리워크(설계 정본, 제품 구현 전):** 기본 공격은 몸집에 비해 큰 석궁의 관통 화살. 느리고 묵직한 볼트가 일직선의 여러 적을 타격한다. 참모라는 직업을 마법에 억지 연결하지 않는다. 종이비행기는 공격에서 폐기하지만 소풍·인연·취미 원문은 그대로 보존. 기존 게이트/시설/전술 지원 유지. [CD-HR2 전투 스펙](../../combat-design/CD-HR2-HERO-REWORK.md)이 아래 과거 기본 공격 기술 및 전투 아트 요구와 충돌할 경우 우선한다. 인물의 과거·인연·대사·해금은 변경하지 않는다.
+
 **#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 32/당시 29세. 당시 기획팀 대리, 상부 지시에 허위 경위서 타이핑, 실종 정황은 알았으나 사고 전체·결재권 없음. 이후 2년 반 본사 근무, 폐쇄 행정 업무 후보. 대침식 뒤 본사 피난민 배급·명부·대피. 업무/회의를 좋아하는 성격 및 공동 기획자 인연 유지; 죄책감 과잉 금지. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 
 **P03 승인 생애주기:** 반년 전 대확산 이후 본사 피난민들과 공동생활하며 배급/명부/대피 계획 관리. L5 구조·NPC 정착, L6~9 수송 계획, L10 전투 소유, L15 행정부 결성. 기존 인연·캠프 전투 소유 유지. 전역 L23은 레거시. 실제 조건 구현 HOLD.
@@ -81,7 +83,7 @@ location: "마을 트럭 앞 및 도시 수송 완료"
 cast: ["narr","cat","mungchi"]
 purpose: "합류 — 제가 하고 싶은 일"
 conflictActionDecision: ["원복으로 지도 수정","현장 동행 결심","물자 회수 완료·자발적 전투 합류"]
-lines: [{"who":"narr","text":"출격 준비 중인 부대 앞에 쪽지가 두꺼운 서류철을 들고 나타난다."},{"who":"cat","text":"오늘은 저도 함께 가겠습니다!"},{"who":"mungchi","text":"어? 오늘은 마을에 안 있어도 돼?"},{"who":"cat","text":"어제도 지도를 세 번이나 수정했거든요. 제가 직접 가서 길을 안내하는 게 빠르겠습니다."},{"who":"cat","text":"오늘 가져올 물자와 이동 경로도 정리해 뒀습니다. 가면서 설명드릴게요."},{"who":"mungchi","text":"몇 장인데?"},{"who":"cat","text":"열두 장밖에 안 됩니다!"},{"who":"mungchi","text":"……출발할 때까지 다 읽을 수 있을까?"},{"who":"narr","text":"수송 작전을 마친 뒤, 자재를 가득 실은 트럭을 보고 뭉치가 놀란다."},{"who":"mungchi","text":"어? 오늘은 창고를 세 군데나 돌았는데 벌써 끝났어?"},{"who":"cat","text":"돌아오는 길에 들르도록 순서를 바꿨거든요. 빈 트럭으로 다니는 구간도 줄였고요!"},{"who":"narr","text":"쪽지가 물자 목록의 마지막 칸에 표시한다."},{"who":"mungchi","text":"너 진짜 잘한다! 앞으로도 같이 가자!"},{"who":"cat","text":"좋습니다! 그러면 내일부터는 정식 작전 계획서를 작성하겠습니다!"},{"who":"mungchi","text":"……한 장으로 부탁해."},{"who":"cat","text":"네?"}]
+lines: [{"who":"narr","text":"수송 작전을 마친 뒤, 자재를 가득 실은 트럭을 보고 뭉치가 놀란다."},{"who":"mungchi","text":"어? 오늘은 창고를 세 군데나 돌았는데 벌써 끝났어?"},{"who":"cat","text":"돌아오는 길에 들르도록 순서를 바꿨거든요. 빈 트럭으로 다니는 구간도 줄였고요!"},{"who":"narr","text":"쪽지가 물자 목록의 마지막 칸에 표시한다."},{"who":"mungchi","text":"너 진짜 잘한다! 앞으로도 같이 가자!"},{"who":"cat","text":"좋습니다! 그러면 내일부터는 정식 작전 계획서를 작성하겠습니다!"},{"who":"mungchi","text":"……한 장으로 부탁해."},{"who":"cat","text":"네?"}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
 estimatedReadingSeconds: 42
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -1503,6 +1505,30 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "밤. 진짜 불꽃놀이. 쪽지가 메모장을 덮는다. 「오늘 할 일: 불꽃 보기.」 지휘관 옆에서 끝까지 본다."
 ```
 
+### br_cat_sortie — L45 출격 전 — 제가 직접 가겠습니다
+
+```yaml
+sceneID: "br_cat_sortie"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P03 L10 출격 전","notes":["Existing join_cat preparation beats separated from victory; ownership stays at L10 victory."],"flowCandidate":"M"}
+owner: "cat"
+status: "proposed"
+runtimeMapping: "L45 card; no ownership or reward"
+event: "sortie"
+condition: "C1-P03 L10 출격 전; 전투 소유 독립"
+requiredJoins: []
+requiredSeen: []
+cycleLStars: "C1-P03 L10 출격 전"
+location: "마을 트럭 앞"
+cast: ["narr","cat","mungchi"]
+purpose: "L45 수송 작전 출격 준비"
+lines: [{"who":"narr","text":"출격 준비 중인 부대 앞에 쪽지가 두꺼운 서류철을 들고 나타난다."},{"who":"cat","text":"오늘은 저도 함께 가겠습니다!"},{"who":"mungchi","text":"어? 오늘은 마을에 안 있어도 돼?"},{"who":"cat","text":"어제도 지도를 세 번이나 수정했거든요. 제가 직접 가서 길을 안내하는 게 빠르겠습니다."},{"who":"cat","text":"오늘 가져올 물자와 이동 경로도 정리해 뒀습니다. 가면서 설명드릴게요."},{"who":"mungchi","text":"몇 장인데?"},{"who":"cat","text":"열두 장밖에 안 됩니다!"},{"who":"mungchi","text":"……출발할 때까지 다 읽을 수 있을까?"}]
+cue: "기존 join_cat 출격 전 연출 유지"
+estimatedReadingSeconds: 21
+skipReplay: "스킵 허용; 읽기 독립; 소유·보상 없음"
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["SCENARIO.md","assets/story.js"]
+```
+
 ## D. 교차 검수 및 선별
 - 방울 소유 br_penguin_pair_cat_01: 공개 점심 항목 오해, 쪽지의 깍듯한 설명과 항목 보완이 자연스럽다. PASS(쪽지 관점); 사적 엿보기 원문은 채택 제외.
 - 방울 소유 br_penguin_pair_cat_02: 날짜·핵심 정보를 먼저 전달하는 공지 개선, 쪽지가 방울의 전달 능력을 인정하는 장면. PASS(쪽지 관점), 둘 다 합류·현장·공동 station 조건. 원고 수정/중복 없음.
@@ -1513,3 +1539,11 @@ originalLine: "밤. 진짜 불꽃놀이. 쪽지가 메모장을 덮는다. 「�
 - BR4 통합: 확장/compact 중 하나, 같은 종이비행기/배식/소풍/회의 개그 연속 노출 방지. 인연2/5 수첩의 회수, 인연3/5 회의의 의미 변화, 4의 소풍·비행기 병합을 우선. 인연1과 일상/전투/FIRE_LINES 등 다른 블록 유지. 개인 소품/표정/공동 컷은 BR5/7/10 UX·엔진 HOLD; 실물 재화/신규 시설/일정 기능 아님. 기존 인연·점수·정산·보상·세계관·버전 유지.
 ## E. 자체 문서 검수
 기계 검사: sceneID 고유, owner cat, 공개 가드 필수 블록, 지휘관 새 발화 없음, 두 답과 big 유지, 인연 fallback/originalLine 보유, 외부 계정 멘션 없음. 수동 편집 검수: 각 인연의 사건/행동/관계 변화, 개그와 실전 분리, 배경 설명, 타 캐릭터 소유권과 현행 능력 불일치 방지. 독립 통합 검수 및 실제 UI/전투는 미실행(HOLD); 이 문서는 제품 구현/출시 승인 아님.
+
+## BG3 도트 제작용 장비 외형 참조
+
+[쪽지 장비 SD 원화](../../../art-concepts/bg3-sd-roster-v2/weapons/06-jjokji.png) · [공통 장비 참조표](../../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 장식 없는 나무 석궁. 서사 원문·기존 공개 조건·[CD-HR2](../../combat-design/CD-HR2-HERO-REWORK.md) 전투 규칙을 변경하지 않는다.
+
+## BG3 도트 제작용 캐릭터 SD 원화
+
+[쪽지 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#cat) · [승인 투명 원화](../../../art-concepts/br-character/cat/cat-fullbody-v14-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/cat/basic-v05-facefit.png) · [전용 장비](../../../art-concepts/bg3-sd-roster-v2/heroes/cat/gear-crossbow-v05.png) · [전투형](../../../art-concepts/bg3-sd-roster-v2/heroes/cat/combat-v05-facefit.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.

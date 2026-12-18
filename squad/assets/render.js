@@ -2312,6 +2312,9 @@ export function createRenderer(cvs, opt = {}) {
     const g = cellGood(c);
     return g > 0 ? PANEL.good : g < 0 ? PANEL.bad : PANEL.zero;
   }
+  // Keep only the nearest upcoming row's label pass above projectile VFX.
+  let foregroundGate=null;
+  const gateLabels=[];
   function drawRow(s, row) {
     const q = s.squad;
     const dz = row.z - q.z;
@@ -2408,7 +2411,8 @@ export function createRenderer(cvs, opt = {}) {
       ctx.fillStyle = sel ? '#FFFFFF' : pumped ? (s.hero && s.hero.id === 'mungchi' && s.hero.act > 0 && c.op === 'add' && !(s.endless && s.endless.bld) ? GOLD_BULLET : '#FFFFFF') : st.line;
       trapLine(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy, sel ? 2 : 1);
       const mx = (face.ax + face.bx) / 2, my = (face.ay + face.dy) / 2 - bump;
-      cellLabel(c, st, mx, my, pw, ph, sel);   // 74절: 게이트 숫자는 늘 보인다(밤길도 — 71절 v2.69.0의 '?'를 되돌림)
+      if(row===foregroundGate)gateLabels.push({c,st,mx,my,pw,ph,sel,a});
+      else cellLabel(c, st, mx, my, pw, ph, sel);
       // 파고들기(SIM 9)의 'MAX+끝' 표는 그리지 않는다(사용자 판단: 너무 노골적 — 어느 빨간 칸이 빨리 오르는지는 쏴 보고 알아낸다). 규칙은 그대로
       void maxTag; void beamY;
       if (preview && c.op && dz < 40 && dz > 0 && ph > 16) {
@@ -4020,6 +4024,8 @@ export function createRenderer(cvs, opt = {}) {
 
   /* ---------- 분대 숫자 말풍선(분대 위, 가까운 게이트가 있으면 흐리게) ---------- */
   let countText = '', countTextN = -1;
+  let skillAvoidCss=null;
+  function setSkillAvoidRect(rect){skillAvoidCss=rect;dirty=true;}
   const fOpt = { size: 'big', scale: 1, fill: '#FFFFFF', out: OUT };   // 글자 옵션(재사용)
   function drawCount(s, dt, qx) {
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
@@ -4042,7 +4048,14 @@ export function createRenderer(cvs, opt = {}) {
     const pop = countPop > 0.5 ? 1 : 0;
     const tw = font.measure(text, 'big', 2);
     const w = tw + 8 + pop * 2, h = 20 + pop * 2;
-    const x = Math.round(P.x - w / 2), y = Math.round(P.y - 20 - h / 2);
+    let x = Math.round(P.x - w / 2);
+    const y = Math.round(P.y - 20 - h / 2);
+    // Keep the pill clear of the actual right-hand skill control (including its animation/label).
+    if(skillAvoidCss&&cssPer>0){
+      const gap=10/cssPer,left=skillAvoidCss.left/cssPer-gap,top=skillAvoidCss.top/cssPer-gap,bottom=skillAvoidCss.bottom/cssPer+gap;
+      if(x+w>left&&y+h+3>top&&y-5<bottom)x=Math.max(2,Math.floor(left-w));
+    }
+    const countCx=x+w/2, pointerX=Math.round(clamp(P.x,x+3,x+w-3));
     const tierN = clamp(q.tier | 0, 0, WTIER.length - 1);   // 과부하 코일(유물)이면 4칸
     const top = tierN ? y - 5 : y;
     // 게이트 앞에서는 살짝 흐리게, 고른 칸 숫자와 겹치면 비켜 준다.
@@ -4060,9 +4073,9 @@ export function createRenderer(cvs, opt = {}) {
     ctx.fillStyle = 'rgba(255,255,255,.22)';
     ctx.fillRect(x + 3, y + 2, w - 6, 1);
     ctx.fillStyle = OUT;
-    ctx.fillRect(Math.round(P.x) - 2, y + h - 1, 5, 2); ctx.fillRect(Math.round(P.x) - 1, y + h + 1, 3, 1);
+    ctx.fillRect(pointerX - 2, y + h - 1, 5, 2); ctx.fillRect(pointerX - 1, y + h + 1, 3, 1);
     fOpt.size = 'big'; fOpt.scale = 2; fOpt.fill = '#FFFFFF'; fOpt.out = OUT;
-    font.draw(ctx, text, P.x, y + h / 2, fOpt);
+    font.draw(ctx, text, countCx, y + h / 2, fOpt);
     // 94절 치료 중: 의무병·보리가 되살릴 병사(회복 풀)가 있으면 숫자 오른쪽에 초록 십자 + '+N' — 돌아올 만큼, 돌아올수록 준다(되살아나는 중이면 반짝)
     if (!liveHud && q.pool >= 1) {
       const pt = '+' + shortN(Math.floor(q.pool)), pw = font.measure(pt, 'small') + 11, ph = 11, px = x + w + 2, py = Math.round(y + h / 2 - ph / 2);
@@ -4074,7 +4087,7 @@ export function createRenderer(cvs, opt = {}) {
     }
     // 무기 단계 표시: 단계가 있을 때만, 찬 칸만(V15)
     if (tierN) {
-      const x0 = Math.round(P.x) - ((tierN * 6 - 1) >> 1);
+      const x0 = Math.round(countCx) - ((tierN * 6 - 1) >> 1);
       for (let i = 0; i < tierN; i++) {
         ctx.fillStyle = OUT; ctx.fillRect(x0 + i * 6, y - 5, 5, 4);
         ctx.fillStyle = WTIER[Math.min(WTIER.length - 1, i + 1)];
@@ -5552,7 +5565,11 @@ export function createRenderer(cvs, opt = {}) {
     nItems = 0;
     if (s.mode !== 'raid') scenery(bio);
     const zMax = view.camZ + view.zFar;
-    for (const row of s.rows) if (!row.done && row.z < zMax) push(row.z, 1, row);
+    foregroundGate=null;gateLabels.length=0;
+    for (const row of s.rows) if (!row.done && row.z < zMax) {
+      push(row.z,1,row);
+      if(row.z>q.z&&(!foregroundGate||row.z<foregroundGate.z))foregroundGate=row;
+    }
     for (const p of s.props) if (p.alive && p.z < zMax && p.z > view.camZ + 1.5) push(p.z - 0.35, 2, p);
     for (const w of wrecks) if (w.on) { if (w.z < view.camZ + 1.5) w.on = false; else if (w.z < zMax) push(w.z - 0.3, 14, w); }
     for (const w of s.saws) if (w.z < zMax && w.z > view.camZ + 2) push(w.z, 3, w);
@@ -5634,6 +5651,8 @@ export function createRenderer(cvs, opt = {}) {
     drawSurges(rdt, R);
     drawParts(rdt);
     if (hitboxOn) drawHitbox(s, qx, lag);
+    for(const l of gateLabels){ctx.globalAlpha=l.a;cellLabel(l.c,l.st,l.mx,l.my,l.pw,l.ph,l.sel);}
+    ctx.globalAlpha=1;
     drawCount(s, rdt, qx);
     drawFloats(rdt, !cardOn && s.t > 0);   // 게이트 숫자는 말풍선 위에(R3·V4), 출발 전에는 안 그린다(V6)
     drawFlips(rdt, !cardOn);
@@ -5742,7 +5761,7 @@ export function createRenderer(cvs, opt = {}) {
     get hd() { return { on: atlas.hdOn, density: atlas.density, enabled: hdSrc.enabled, sheets: hdSrc.names(), loaded: hdSrc.loaded, failed: hdSrc.failed, baked: hdSrc.names().filter((n) => atlas.isHD(n)) }; },
     get bossIntroActive() { return bossCut !== null; },
     get skillIntroActive() { return cut !== null; },
-    setLiveHud,get bossHudAnchor(){return bossHudAnchor?{...bossHudAnchor}:null;},
+    setLiveHud,setSkillAvoidRect,get bossHudAnchor(){return bossHudAnchor?{...bossHudAnchor}:null;},
     portrait, petFace, icon, ready, prepBiome, prepBoss, burst: burstCompat, float: floatCompat,
     get info() {
       return {

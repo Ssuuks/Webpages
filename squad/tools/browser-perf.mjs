@@ -5,10 +5,11 @@
 // 이 저장소(지금 트리)를 "candidate", --base로 준 다른 체크아웃을 "base"로 놓고 같은 기계에서 번갈아 잰다.
 // 재는 것:
 //   load    새 컨텍스트로 /squad/ 첫 실행: DOMContentLoaded·load·window.__squad 준비까지 시간, 받은 바이트, JS 힙
-//   battle  startLevel(L) + 자동 진행으로 S초 동안 rAF 간격(p50/p95/p99/최대, 33ms·50ms 넘은 프레임 수),
+//   battle  startLevel(L)부터 play까지 걸린 시간(entryMs, 진입 로딩 대기 포함) + 자동 진행으로 S초 동안 rAF 간격(p50/p95/p99/최대, 33ms·50ms 넘은 프레임 수),
 //           long task 수와 합, 프레임당 메인 스레드 시간(스크립트·태스크·스타일·레이아웃), 전후 JS 힙(GC 뒤), renderer.info
 //           --profile이면 후보 첫 회차 전투 동안 CPU 프로파일을 떠서 함수별 자기 시간 상위 25개를 요약에 넣는다.
 //           --cpu N이면 전투 동안 CPU를 N배 느리게(모바일 근사). 헤드리스는 60fps에 묶이므로 비교는 프레임당 시간으로 한다.
+//           --net 4g|3g면 페이지 로딩과 진입을 그 망 속도로 늦춘다(서비스 워커 없는 첫 실행 근사).
 //   sw      트리마다: 서비스 워커를 설치한 뒤 sw.js의 VERSION에만 '-perf'를 붙여(새 버전, 다른 파일은 그대로) 업데이트.
 //           설치·업데이트 때 받은 본문 바이트·304 수, 새 캐시 항목 수, 오프라인 새로고침 성공 여부
 //
@@ -29,6 +30,9 @@ const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i
 const HERE = fileURLToPath(new URL('../../', import.meta.url)).replace(/\/$/, '');
 const BASE = opt('base') ? resolve(opt('base')) : null;
 const ROUNDS = +opt('rounds', 3), SECS = +opt('secs', 20), LEVEL = +opt('level', 9), CPU = +opt('cpu', 1);
+// --net 4g|3g: 첫 접속 망 근사(내려받기/올리기 Mbps, 왕복 지연 ms). 서비스 워커 캐시가 없는 첫 실행의 대기를 본다.
+const NETS = { '4g': { down: 9, up: 1.5, rtt: 60 }, '3g': { down: 1.6, up: 0.75, rtt: 150 } };
+const NET = NETS[opt('net', 'none')] ?? null;
 const OUT = opt('out');
 const PROFILE = args.includes('--profile');
 
@@ -89,6 +93,7 @@ async function bootPage(root) {
   page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)));
   const cdp = await ctx.newCDPSession(page);
   await cdp.send('Performance.enable');
+  if (NET) { await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: NET.rtt, downloadThroughput: NET.down * 125000, uploadThroughput: NET.up * 125000 }); }
   const t0 = Date.now();
   await page.goto(ORIGIN + '/squad/', { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => window.__squad && window.__squad.mode, null, { timeout: 120000 });
@@ -115,9 +120,12 @@ async function battle(page, cdp, profile = false) {
     const tick = (t) => { const p = window.__perf; if (p.on && p.last) p.frames.push(t - p.last); p.last = t; requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
     window.__squad.auto = true;
+    window.__perf.entry0 = performance.now();
     window.__squad.startLevel(L);
   }, LEVEL);
   const started = await page.waitForFunction(() => window.__squad.mode === 'play', null, { timeout: 30000 }).then(() => true, () => false);
+  // 출격 요청부터 실제 전투(play)까지 걸린 시간 — 진입 로딩 대기 포함
+  const entryMs = Math.round(await page.evaluate(() => performance.now() - window.__perf.entry0));
   await page.evaluate(() => { window.__perf.on = true; window.__perf.last = 0; });
   const t0 = await times(cdp);
   if (profile) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 200 }); await cdp.send('Profiler.start'); }
@@ -135,7 +143,7 @@ async function battle(page, cdp, profile = false) {
   const after = await heap(cdp);
   const per = (k) => r.frames.length ? +((t1[k] - t0[k]) * 1000 / r.frames.length).toFixed(3) : 0;
   const f = r.frames;
-  return { started, endMode: r.mode, frames: f.length, fps: f.length ? +(1000 / (f.reduce((a, b) => a + b, 0) / f.length)).toFixed(1) : 0,
+  return { started, entryMs, endMode: r.mode, frames: f.length, fps: f.length ? +(1000 / (f.reduce((a, b) => a + b, 0) / f.length)).toFixed(1) : 0,
     p50: q(f, 0.5), p95: q(f, 0.95), p99: q(f, 0.99), max: q(f, 1), over33: f.filter((x) => x > 33.4).length, over50: f.filter((x) => x > 50).length,
     msPerFrame: { script: per('script'), task: per('task'), style: per('style'), layout: per('layout') },
     top,
@@ -202,18 +210,18 @@ async function swUpdate(root) {
   } finally { await ctx.close(); }
 }
 
-const env = { browser: browser.version(), node: process.version, platform: process.platform, viewport: '412x915@2 mobile', level: LEVEL, secs: SECS, rounds: ROUNDS, cpuThrottle: CPU };
+const env = { net: NET, browser: browser.version(), node: process.version, platform: process.platform, viewport: '412x915@2 mobile', level: LEVEL, secs: SECS, rounds: ROUNDS, cpuThrottle: CPU };
 const runs = { candidate: [], base: [] };
 try {
   for (let i = 0; i < ROUNDS; i++) {
     const order = BASE ? (i % 2 ? ['base', 'candidate'] : ['candidate', 'base']) : ['candidate'];
-    for (const who of order) { const r = await measure(who === 'base' ? BASE : HERE, PROFILE && who === 'candidate' && i === 0); runs[who].push(r); console.error(who, i, JSON.stringify({ load: r.load.readyMs, fps: r.battle.fps, p95: r.battle.p95, perFrame: r.battle.msPerFrame, heap: r.battle.heapAfter.usedMB })); }
+    for (const who of order) { const r = await measure(who === 'base' ? BASE : HERE, PROFILE && who === 'candidate' && i === 0); runs[who].push(r); console.error(who, i, JSON.stringify({ load: r.load.readyMs, entry: r.battle.entryMs, fps: r.battle.fps, p95: r.battle.p95, perFrame: r.battle.msPerFrame, heap: r.battle.heapAfter.usedMB })); }
   }
   const sw = { candidate: await swUpdate(HERE), base: BASE ? await swUpdate(BASE) : null };
   const med = (list, f) => q(list.map(f), 0.5);
   const sum = (list) => list.length ? {
     readyMs: med(list, (r) => r.load.readyMs), loadMs: med(list, (r) => r.load.load), loadMB: list[0].load.MB, bootHeapMB: med(list, (r) => r.load.heap.usedMB),
-    fps: med(list, (r) => r.battle.fps), p50: med(list, (r) => r.battle.p50), p95: med(list, (r) => r.battle.p95), p99: med(list, (r) => r.battle.p99),
+    entryMs: med(list, (r) => r.battle.entryMs), fps: med(list, (r) => r.battle.fps), p50: med(list, (r) => r.battle.p50), p95: med(list, (r) => r.battle.p95), p99: med(list, (r) => r.battle.p99),
     over33: med(list, (r) => r.battle.over33), scriptMsPerFrame: med(list, (r) => r.battle.msPerFrame.script), taskMsPerFrame: med(list, (r) => r.battle.msPerFrame.task), longMs: med(list, (r) => r.battle.longMs), heapAfterMB: med(list, (r) => r.battle.heapAfter.usedMB),
     heapGrowMB: med(list, (r) => r.battle.heapAfter.usedMB - r.battle.heapBefore.usedMB), started: list.every((r) => r.battle.started), errors: list.flatMap((r) => r.errors).slice(0, 5),
   } : null;

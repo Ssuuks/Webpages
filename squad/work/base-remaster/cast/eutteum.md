@@ -1,5 +1,7 @@
 # BR-N1 으뜸(eutteum, ID 후보) — PROJECT SALUS
 
+> **2026-12-17 사용자 승인 — 전투 기본 공격 리워크(설계 정본, 제품 구현 전):** 기본 공격은 실험용 전용 충격탄 투사체. 낮은 피해와 원거리 넉백/제어가 핵심. 레이저포 후보 미채택. 본대·공격 특수병·저격수에 충격탄을 제공하는 기존 패시브·필살기·지원 효과 유지. 개인 탄과 공유 충격탄 효과를 분리한다. [CD-HR2 전투 스펙](../../combat-design/CD-HR2-HERO-REWORK.md)이 아래 과거 기본 공격 기술 및 전투 아트 요구와 충돌할 경우 우선한다. 인물의 과거·인연·대사·해금은 변경하지 않는다.
+
 **#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 22/당시 19세. 사고 무렵 공학 연구, 초기 침식 시기 친구 실종(정확한 시점/연관 HOLD). 대침식 이후 침식 대응·PROJECT SALUS 연구 방향. 영재학교/조기졸업·학위/기관 후보, 현행 나이 유지. C1-P06 NPC 이전 미공개. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 
 2026-12-09 사용자 승인 방향에 따른 독립 검토 원고. #184 머지 확인(head 065e2aab), 최신 main의 AGENTS/PLAN/WRITING-GUIDE/CANON/BR4-CONTENT-DIRECTORS/BR4-SCENARIO-PLAN/BR4-CONTENT-PROGRESSION/ART-PIPELINE (당시 작업 지시·계획은 archive 이력) 및 승인 cast 9인(485블록) 조회. **방향 승인 ≠ 본 원고 최종 승인 ≠ 구현 승인.** 공용 정본과 기존 원고를 수정하지 않는다. eutteum은 이 원고의 네임스페이스 제안이며 제품 ID 등록은 N3 승인까지 HOLD.
@@ -1619,3 +1621,11 @@ A1 후보 경로 art-concepts/br-character/eutteum/ (제품 ID 확정 전 독립
 - 제품·시험·버전·경제·저장·해시 변경 없음. 실제 게임 시험/독립 CI/브라우저 미실행, 제품 PASS 아님. 문서 후보에서 스키마 필드·ID 중복·화자·범위 검사만 수행. 사용자 원고 승인 및 PR 검토 후 사용자만 머지.
 
 자동 문서 검사: 57개 신규 후보 블록, 고유 ID 57, 필수 필드 20개/블록, 화자 허용 집합 및 원고 내부 참조 검사 PASS. 실제 manifest 등록/런타임 검증 아님.
+
+## BG3 도트 제작용 장비 외형 참조
+
+[으뜸 장비 SD 원화](../../../art-concepts/bg3-sd-roster-v2/weapons/04-eutteum.png) · [공통 장비 참조표](../../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 자주색 몸체에 호박색 면이 있는 충격탄 장비 외형. 서사 원문·기존 공개 조건·[CD-HR2](../../combat-design/CD-HR2-HERO-REWORK.md) 전투 규칙을 변경하지 않는다.
+
+## BG3 도트 제작용 캐릭터 SD 원화
+
+[으뜸 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#eutteum) · [승인 투명 원화](../../../art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/eutteum/basic-v05.png) · [전용 장비](../../../art-concepts/bg3-sd-roster-v2/weapons/04-eutteum.png) · [전투형](../../../art-concepts/bg3-sd-roster-v2/heroes/eutteum/combat-v05.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.

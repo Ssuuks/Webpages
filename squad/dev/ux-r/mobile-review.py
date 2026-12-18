@@ -206,4 +206,103 @@ with sync_playwright() as pw:
     assert not errors, errors
     print("360x640: real settled village, menu unlock and training/collection navigation")
     context.close()
+    # Fresh profiles, not the pre-cleared fixture above. Reproduce the P1
+    # race on the actual browser UI in one event turn, then use real touch
+    # on the VN controls. Reload uses the same browser IndexedDB.
+    for width,height,scenario in [(390,844,"rapid"),(360,640,"normal"),(320,568,"reload")]:
+        context = browser.new_context(viewport={"width":width,"height":height},
+                                      device_scale_factor=2,is_mobile=True,has_touch=True,
+                                      service_workers="block",reduced_motion="reduce")
+        page = context.new_page()
+        page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+        errors=[]
+        page.on("pageerror",lambda exc:errors.append(str(exc)))
+        page.goto(base,wait_until="domcontentloaded")
+        page.wait_for_function("window.__squad?.mode === 'landing'",timeout=60000)
+        assert page.evaluate("window.__squad.data.maxL") == 1
+
+        def no_battle():
+            assert page.evaluate("""() => {
+              const s=window.__squad;
+              return !s.app.active() && !['card','play'].includes(s.mode);
+            }"""), "battle/card before prologue completion"
+
+        def fast_entry():
+            # Synchronous click dispatch, deliberately earlier than the 600ms
+            # prompt. Real DOM listeners, not a debug startLevel call.
+            assert page.evaluate("""() => {
+              document.querySelector('#landingPlay').click();
+              const lv=document.querySelector('#levelGrid .lv.cur');
+              if(!lv)return false;
+              for(let i=0;i<5;i++){
+                lv.click();
+                const s=window.__squad;
+                if(s.app.active()||['card','play'].includes(s.mode))return false;
+              }
+              return true;
+            }"""), "immediate L1 tap bypassed the prologue"
+
+        if scenario=="normal":
+            page.locator("#landingPlay").tap()
+        else:
+            fast_entry()
+        page.wait_for_function("window.__squad.app.game().app.sceneSession?.occurrenceId==='prologue'")
+        vn=page.locator("#storyVN")
+        expect(vn).to_be_visible(timeout=15000)
+        no_battle()
+        page.screenshot(path=str(out/f"{width}x{height}-first-prologue.png"),animations="disabled")
+        if scenario=="reload":
+            for _ in range(5):
+                vn.locator('[data-vn="next"]').tap()
+                if page.evaluate("window.__squad.app.game().app.sceneSession?.cursor > 0"):
+                    break
+            page.wait_for_function("window.__squad.app.game().app.sceneSession?.cursor > 0")
+            saved=page.evaluate("""() => {
+              const a=window.__squad.app.game().app.sceneSession;
+              return {sessionId:a.sessionId,cursor:a.cursor};
+            }""")
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_function("window.__squad?.mode === 'landing'",timeout=60000)
+            fast_entry()
+            expect(vn).to_be_visible(timeout=15000)
+            assert page.evaluate("""() => {
+              const a=window.__squad.app.game().app.sceneSession;
+              return {sessionId:a.sessionId,cursor:a.cursor};
+            }""")==saved
+            no_battle()
+        if scenario=="normal":
+            for _ in range(150):
+                # N01 may hide the shell while committing the last beat.
+                # Wait for the actual completion or a clickable next beat,
+                # not an element that has already been destroyed.
+                page.wait_for_function("""() => {
+                  if(window.__squad.app.game().scene.history.prologue)return true;
+                  const b=document.querySelector('#storyVN [data-vn=next]');
+                  return !!b && !b.disabled && b.getClientRects().length>0;
+                }""")
+                if page.evaluate("!!window.__squad.app.game().scene.history.prologue"):
+                    break
+                no_battle()
+                try:
+                    vn.locator('[data-vn="next"]').tap(timeout=3000)
+                except PlaywrightTimeoutError:
+                    if not page.evaluate("!!window.__squad.app.game().scene.history.prologue"):
+                        raise
+            else:
+                raise AssertionError("prologue did not finish")
+        else:
+            vn.locator('[data-vn="skip"]').tap()
+        page.wait_for_function("""() => {
+          const g=window.__squad.app.game();
+          return !!g.scene.history.prologue && !g.app.sceneSession && !g.app.sceneRoute;
+        }""",timeout=30000)
+        result=page.evaluate("window.__squad.app.game().scene.history.prologue")
+        assert result["read"]==(scenario=="normal") and result["skipped"]==(scenario!="normal")
+        if scenario=="normal":
+            page.locator("#levelGrid .lv.cur").tap()
+        page.wait_for_function("window.__squad.mode==='play' && window.__squad.app.active()?.kind==='battle'",timeout=60000)
+        assert page.evaluate("window.__squad.data.town.day")==1
+        assert not errors,errors
+        print(f"{width}x{height}: fresh first sortie {scenario} PASS; durable prologue before L1")
+        context.close()
     browser.close()

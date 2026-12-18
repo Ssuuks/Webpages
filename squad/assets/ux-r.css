@@ -128,7 +128,7 @@
   --ux-banner-y:0%;min-height:62px;display:flex;align-items:flex-end;padding:9px;
   color:#fff4db;text-shadow:0 1px 4px #000,0 1px 8px #000;border:1px solid #b49a6980;border-radius:6px;
   background-image:linear-gradient(180deg,#0b152710,#0b1527c9),var(--ux-banner-image,url("./ux-r-art/ux-r-regions-p01-p03-v01.webp"));
-  background-position:center,var(--ux-banner-y);background-size:100% 100%,100% 300%;background-repeat:no-repeat;
+  background-position:center,center var(--ux-banner-y);background-size:100% 100%,100% 300%;background-repeat:no-repeat;
 }
 #scrLevels .ux-region[data-ux-region="1"]{--ux-banner-y:50%}
 #scrLevels .ux-region[data-ux-region="2"]{--ux-banner-y:100%}
@@ -230,7 +230,7 @@
   display:grid;justify-items:center;align-content:center;gap:3px;width:100%;min-height:clamp(112px,23vh,180px);
   padding:9px;border:1px solid #b49a697d;border-radius:8px;
   background-image:linear-gradient(180deg,#0b152738,#0b1527d1),var(--ux-banner-image);
-  background-size:100% 100%,100% 300%;background-position:center,var(--ux-banner-y);background-repeat:no-repeat;
+  background-size:100% 100%,100% 300%;background-position:center,center var(--ux-banner-y);background-repeat:no-repeat;
 }
 #scrCard[data-ux-region="1"] .ux-card-banner,#scrCard[data-ux-region="4"] .ux-card-banner{--ux-banner-y:50%}
 #scrCard[data-ux-region="2"] .ux-card-banner,#scrCard[data-ux-region="5"] .ux-card-banner{--ux-banner-y:100%}
@@ -558,3 +558,9 @@ body:has(:is(#scrLanding,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLo
 }
 #scrTown[data-static-village] #townFacilityList .town-service-button:disabled{border-image-source:url("./ui/buttons/button-compact-disabled.png");color:#c3cde0;opacity:1}
 #scrTown[data-static-village] #townFacilityList{gap:8px}
+
+/* Preserve whole Korean navigation labels; wrap tabs, never split their words. */
+.village-tabs>b,.village-tab-list button,#townFacilityList .town-service-button{word-break:keep-all}
+.village-tab-list button{white-space:nowrap;flex:1 1 auto;min-width:max-content}
+#scrLevels>.sheet>h2{word-break:keep-all}
+#scrLevels>.sheet>h2>.back{flex:none;white-space:nowrap}

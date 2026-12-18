@@ -1,4 +1,5 @@
 """Exercise authored C1 beats in the product storyview at mobile sizes."""
+import re
 import json
 import os
 import socket
@@ -60,7 +61,7 @@ cases = [
         {"text": "오늘 안내를 맡은", "background": "p06-entrance", "actor": "mungchi"},
     ]},
     {"name": "city-map", "scene": "narrative-scene:br_p03_city_entry", "sizes": wide, "steps": [
-        {"text": "기지 지도 펼침", "background": "p03-street", "actor": "penguin"},
+        {"text": "기지 지도 펼침", "background": "town-plaza", "actor": "penguin"},
     ]},
     {"name": "power-return", "scene": "dawn1_5", "sizes": all_sizes, "steps": [
         {"text": "불빛이 하나씩 들어온다", "background": "town-lit", "actor": None},
@@ -128,7 +129,8 @@ try:
                 page.on("request", lambda request: remotes.append((request.url, request.resource_type))
                         if request.url.startswith(("http://", "https://")) and "127.0.0.1" not in request.url else None)
                 page.goto(f"{base}/testlab/vn.html?scene={quote(case['scene'], safe='')}", wait_until="networkidle")
-                expect(page.locator("#scene")).to_have_value(case["scene"])
+                # Test Lab selects the canonical catalog ID (e.g. "prologue" -> "narrative-scene:prologue").
+                expect(page.locator("#scene")).to_have_value(re.compile(r"^(narrative-scene:)?" + re.escape(case["scene"].removeprefix("narrative-scene:")) + "$"))
                 expect(page.locator("#storyVN")).to_be_visible()
                 expect(page.locator("#storyVN .vn-panel")).to_be_visible()
                 for index, step in enumerate(case["steps"]):

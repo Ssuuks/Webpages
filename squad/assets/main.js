@@ -480,6 +480,7 @@ function show(id) {
   if(!['play','pause','pick'].includes(mode)){$('hudBossNear').hidden=true;$('hudLiveStatus').hidden=true;}
   const touch = mode === 'play';
   $('skillBtn').hidden = !(touch && s && s.hero);
+  syncSkillAvoidRect();
   if (!touch) $('tip').hidden = true;
   // 3택 1도 일시정지처럼 멈춘 그림으로: 판이 멈춰 시뮬레이션 시간이 안 가니 렌더러도 0.25초 뒤 스스로 멈춘다 — 바로 멈춰 같은 그림을 다시 그리지 않는다
   if (renderer.setFrozen) renderer.setFrozen(townSceneVisible || ['pause', 'result', 'pick', 'title', 'landing', 'quests', 'lab', 'dawn', 'deco'].includes(mode));
@@ -1438,11 +1439,11 @@ function renderLevels() {
 
 /* ---------- 강화 ---------- */
 function renderUpg() {
-  renderAmmo();
+  if(upgOnly==='ammo') renderAmmo();
   $('uCoins').textContent = compact(data.coins);
   $('upgTitle').textContent = UPG_TITLE[upgOnly] || '강화';
   $('upgList').hidden = upgOnly === 'ammo';
-  $('upgAmmoBox').hidden = !!upgOnly && upgOnly !== 'ammo';
+  $('upgAmmoBox').hidden = upgOnly !== 'ammo';
   const list = $('upgList');
   list.textContent = '';
   for (const u of UPGRADES) {
@@ -1741,6 +1742,9 @@ function tryStart(L, opts = {}) {
   opts = { ...opts, cycle: cyc };
   const r = pendingRun();
   if (terminalSavedRun(r)) { resumeRun(); return; }
+  // The hub's delayed first-story prompt is presentation only. A fast L1 tap
+  // must wait for the N01 first scene to finish/skip and its route to be saved.
+  if (firstSortie(data) && !opts.sceneRoute && story.playFirst(() => tryStart(L, opts))) return;
   // Menu exit never auto-opens a story; defer unseen after-scenes to the next deliberate sortie.
   if (['title','levels','quests'].includes(mode) && !opts.sceneRoute && !opts.afterStoryDone && story.playAfter(() => tryStart(L,{...opts,afterStoryDone:true}))) return;
   if (['title','levels','quests'].includes(mode) && !opts.sceneRoute) {
@@ -1966,7 +1970,7 @@ function startRaid(level, st, meta) {
   tutorial = false;
   heroPickFromCard = false;
   $('tut').hidden = true;
-  $('hudLbl').textContent = meta.fix ? '복구 의뢰' : st.raid?.front ? '고정 방어' : '행렬';
+  $('hudLbl').textContent = meta.fix ? '복구 의뢰' : '직접 방어';
   $('hudL').textContent = meta.fix ? '' : meta.k;
   $('hudTime').hidden = true;
   $('bossBar').hidden = true;
@@ -2161,7 +2165,10 @@ function fillResDmg(endless) {
   if (sp) el.appendChild(sp);
 }
 const lossName = (k) => { const arena = k.endsWith('@boss'); const b = arena ? k.slice(0, -5) : k; return (LOSS_NAME[b] || LOSS_NAME[b.split(':')[0]] || b) + (arena && !b.startsWith('boss') ? ' (보스전)' : ''); };
-const srcName = (k) => SRC_NAME[k] || (AMMO[k] ? AMMO[k].name : UNITS[k] ? UNITS[k].name : k);
+const srcName = (k) => {
+  if (k.startsWith('hero:')) { const id=k.slice(5); return HEROES[id]?.name || MATES[id]?.name || id || SRC_NAME.hero; }
+  return SRC_NAME[k] || (AMMO[k] ? AMMO[k].name : UNITS[k] ? UNITS[k].name : k);
+};
 function renderLog() {
   const q = diag ? diag.query() : { runs: [], parts: [] };
   const log = q.runs;
@@ -4721,10 +4728,17 @@ function hideEta() {
 }
 
 /* ---------- 화면 크기 ---------- */
+function syncSkillAvoidRect() {
+  const button=$('skillBtn');
+  if(button.hidden){renderer.setSkillAvoidRect(null);return;}
+  const r=button.getBoundingClientRect(),c=cvs.getBoundingClientRect();
+  renderer.setSkillAvoidRect({left:r.left-c.left,top:r.top-c.top,right:r.right-c.left,bottom:r.bottom-c.top});
+}
 function resize() {
   const w = window.innerWidth;
   const h = window.innerHeight;
   renderer.resize(w, h, window.devicePixelRatio || 1);
+  syncSkillAvoidRect();
   // '세로로 돌려 주세요'가 떠 있는 동안 판은 멈춘다
   if (mode === 'play' && getComputedStyle($('rotate')).display !== 'none') pause();
   if (renderer.setHudTarget) {

@@ -15,7 +15,7 @@ const defs = productNarrativeDefinitions();
 const sw = readFileSync(root+'sw.js','utf8');
 
 test('all C1 catalog frames resolve a cached WebP background and five-state expressions', () => {
-  assert.equal(scenes.length,304);
+  assert.equal(scenes.length,305);
   assert.equal(scenes.length,defs.length);
   const expressions=new Set(['normal','happy','sad','serious','signature']);
   for (const scene of scenes) {

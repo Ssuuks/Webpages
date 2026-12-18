@@ -1,5 +1,7 @@
 # BR 아트 제작 운영 — 아트 총괄 및 전담 세션 (2026-12-09)
 
+> **2026-12-18 사용자 채택 — 전투 도트 제작:** [BG3 2단계 제작 표준](../product-design/BG3-SPRITE-PRODUCTION-STANDARD.md)의 4방향 정지 스프라이트 V3 → 확정 후면 전진 사격 8프레임 V1을 신규 전투 도트의 제작 순서로 적용한다. 승인 원화·장비 참조, 적/비인간형 예외, 기술 납품 및 실제 전투 검수 경계를 따른다.
+
 > **무기 아이콘·총기 아트(#375):** 본대 무기 표준은 SMG(기관단총), Shotgun(산탄총), Rifle(소총) 3종이다. 본대용 지정사수/저격총 아이콘을 별도 요구로 등록하지 않는다. 전용 저격수·중화기 특수병, 영웅 무기는 유지. 저장 키 `rifle`/`shotgun`/`marksman`과 전투 ID `bweapon:smg`/`bweapon:shotgun`/`bweapon:rifle`을 구분하며 제품 납품 demand는 현행 전투 계약과 U02 확정 규격을 확인한다. [복구 계약](../combat-design/CD-BODY-WEAPON-RESTORE.md). 이 메모는 신규 아트 생성/납품 완료를 의미하지 않는다.
 
 [콘텐츠 총괄 운영](BR4-CONTENT-DIRECTORS.md)의 아트 실행 계약. 이 문서는 아트 운영·소유권·공급 기준이며 세계관/레벨/합류/능력/런타임 변경 승인이 아니다. 최신 승인 cast, [현재 시나리오](../../lore/SCENARIO.md) 및 승인된 페이즈 명세가 콘텐츠 기준이다. 30→80, P0/P1 우선, P2 이연. G1은 실제 마을 적용/확대, G2는 출시 승인으로 유지한다.
@@ -366,3 +368,11 @@ AP1~4의 대표 디자인 및 §0/§7.6의 원본 보존형 투명 파생 준비
 - #160 BR8의 GitHub 등록 자료 21개를 원래 `art-concepts/br-representative/` 경로에 원본 blob 그대로 보존한다. 구형 마을의 건축/소품 atlas, 3인 행동 overlay, 비교 SVG 및 제작 manifest는 **Historical / reference-only / HOLD**. 현재 마을 지도 VD04(#407 머지)와 VD05(#411 진행)가 우선이며, 이 자료의 자동 제품 적용·READY·신규 제작 지시는 없다. 당시 로컬에만 있던 고해상도 생성 원본은 인수 대상에 존재하지 않아 확보했다고 주장하지 않는다.
 - #258의 AP0 검수 기록은 [ART-V0-INTAKE-REVIEW](ART-V0-INTAKE-REVIEW.md)의 역사 증거로 인수한다. 기존 네 어셋 재사용 근거와 당시 일반 보스 후보 방향은 보존하지만 현행 요구/규격을 덮어쓰지 않는다. #394 설계는 최신 [BT 작업판](../product-design/BT-COMBAT-PRODUCT-PLAN.md)에서 이미 대체되었다.
 - #381 승인 GIF 10개 및 #409 원장 최신화, #410 기술 규격 승계는 main 인수 완료. #390은 종료. 제품 적용과 신규 납품 검수는 계속 각 담당이 소유한다. 새 SSOT·제품 변경 없음.
+
+## BG3 영웅 SD 무기·공구 원화
+
+[7종 장비 제작 참조](../../art-concepts/bg3-sd-roster-v2/weapons/README.md). BG3 영웅 SD 장비의 외관·색·윤곽을 찾는 진입점. 제품 납품·승인 바인딩 정본은 ART-DELIVERY를 유지한다.
+
+## BG3 영웅별 SD 캐릭터 원화
+
+[영웅 11인 원화 입력·승인 상태](../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#영웅별-도트-제작-입력과-승인-상태)에서 개인별 참조와 시트 안 위치를 먼저 확인한다. 장비 외형, 정면 SD 후보, 기존 Master/Clean, 제품 스프라이트와 바인딩은 별개다.

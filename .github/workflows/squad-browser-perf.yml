@@ -19,6 +19,10 @@ on:
         description: '전투 중 CPU 감속 배수(모바일 근사)'
         required: false
         default: '4'
+      net:
+        description: '첫 접속 망 근사(none, 4g, 3g)'
+        required: false
+        default: 'none'
 permissions:
   contents: read
 concurrency:
@@ -58,8 +62,9 @@ jobs:
           P01_BROWSER_DEPS: ${{ runner.temp }}/deps
           LEVEL: ${{ github.event.inputs.level || '9' }}
           CPU: ${{ github.event.inputs.cpu || '4' }}
+          NET: ${{ github.event.inputs.net || 'none' }}
         run: |
-          node squad/tools/browser-perf.mjs --base "$RUNNER_TEMP/base" --rounds 3 --secs 20 --level "$LEVEL" --cpu "$CPU" --profile --out "$RUNNER_TEMP/browser-perf.json" | tee "$RUNNER_TEMP/summary.json"
+          node squad/tools/browser-perf.mjs --base "$RUNNER_TEMP/base" --rounds 3 --secs 20 --level "$LEVEL" --cpu "$CPU" --net "$NET" --profile --out "$RUNNER_TEMP/browser-perf.json" | tee "$RUNNER_TEMP/summary.json"
           { echo '```json'; cat "$RUNNER_TEMP/summary.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
