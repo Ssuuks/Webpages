@@ -117,7 +117,8 @@ try{
     sheets:{[pilotBoss.sheet]:art},
     previewBoss:{[selectedBoss]:{sheet:pilotBoss.sheet,base:pilotBoss.base,roles}},
   }:{};
-  renderer=bg3Mode?createBG3Renderer(cv,pilotMode,{...opts,weapon:preparedWeapon,sheets:{...rankSources,...heroSources,...opts.sheets,...foeSources},previewFoeKeys:Object.keys(foeSources),decorateSource:field?.withBG3Field,gateRail:field?.fieldGateRail}):hdSource?createRenderer(cv,{hdSource}):createProductBattleRenderer(cv,{legacy:legacyProduct,productVfx:query.get('bg3Vfx')!=='0',heroDot:!heroDotOff});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
+  const pixelGrid=!bg3Mode&&!legacyProduct&&query.get('pixelGrid')==='1'?await (await import('./pixel-grid/adapter.js')).loadPixelGrid():null;
+  renderer=bg3Mode?createBG3Renderer(cv,pilotMode,{...opts,weapon:preparedWeapon,sheets:{...rankSources,...heroSources,...opts.sheets,...foeSources},previewFoeKeys:Object.keys(foeSources),decorateSource:field?.withBG3Field,gateRail:field?.fieldGateRail}):hdSource?createRenderer(cv,{hdSource}):createProductBattleRenderer(cv,{legacy:legacyProduct,productVfx:query.get('bg3Vfx')!=='0',heroDot:!heroDotOff,pixelGrid});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
   // Readiness can take longer on a phone. Keep the status and recovery link
   // visible rather than leaving an apparently broken disabled launch button.
   readyTimer=setTimeout(()=>{$('status').textContent='도트 준비가 지연되고 있습니다. 기본 도트로 다시 열 수 있습니다.';$('bootHelp').hidden=false;},10000);

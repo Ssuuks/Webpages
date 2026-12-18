@@ -47,8 +47,8 @@ export const HERO64_BATTLE_IDS=Object.freeze(Object.keys(HERO64_SOURCES));
 export function productBattleSheets({productVfx=true,heroDot=true}={}) {
   return {...(productVfx?{bg3_shotgun_soldier:shotgunInfantrySource()}:{}),...(heroDot?Object.fromEntries(HERO64_BATTLE_IDS.map(id=>[`hero_${id}`,HERO64_SOURCES[id]()])):{})};
 }
-export function createProductBattleRenderer(canvas,{legacy=false,productVfx=true,heroDot=true}={}) {
+export function createProductBattleRenderer(canvas,{legacy=false,productVfx=true,heroDot=true,pixelGrid=null}={}) {
   if(legacy)return createRenderer(canvas,{productVfx});
-  const hdSource=createBG3MatrixSource(productBattleSheets({productVfx,heroDot}), {fieldArt:true});
-  return createRenderer(canvas,{hdSource,bg3Native:true,productVfx});
+  const hdSource=createBG3MatrixSource({...productBattleSheets({productVfx,heroDot}),...pixelGrid?.sheets}, {fieldArt:true});
+  return createRenderer(canvas,{hdSource,bg3Native:true,productVfx,pixelGrid});
 }
