@@ -158,13 +158,14 @@ export function buildProduct(){
  const defs=makeDefinitions(manifest,read,(w,l)=>{if(!Number.isInteger(w)||w<0||w>=6||!Number.isInteger(l)||l<1||l>worldSize(w))throw Error('Invalid card anchor');return levelAt(w,l);},(f,e,i)=>{
   const label=e.id+':'+i,v=f.visual;
   if(!Object.hasOwn(WHO,f.who))throw Error('Unknown speaker: '+label+' '+f.who);
-  for(const key of [v.background,v.cg].filter(Boolean)){
+  for(const key of [v.background,v.cg,v.cgMotion].filter(Boolean)){
    if(!/^[a-z0-9-]+$/.test(key))throw Error('Invalid background key '+key);
    if(key==='black')continue; // Solid-color opening beat; no image asset is required.
    const region=backgroundRegion.get(key);
    if(region&&e.source.regionId&&region!==e.source.regionId)throw Error('Background regionId mismatch '+label+' '+key+' '+region+' != '+e.source.regionId);
    checkArt('./assets/town/story-'+key+'.webp',sw,label);
   }
+  if(v.cgMotion==='black')throw Error('Invalid motion CG '+label);
   for(const a of v.actors??[]){
   if(a.who==='cmd'||!Object.hasOwn(VN_STILLS,a.who)||!validExpr.has(a.expression??'normal'))throw Error('Unknown or prohibited actor/expression '+label+' '+a.who);
    if(a.motion)throw Error('Motion requires explicit delivery support '+label);

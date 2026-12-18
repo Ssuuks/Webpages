@@ -218,3 +218,13 @@ test('P03 L15 stages the approved encounter before the battle and outcome before
  assert.match(returnScene.frames[0].text,/방어 장비와 자재를 확보하고 귀환/);
  assert.ok(outcome.priority<returnScene.priority);
 });
+
+test('the Mungchi WebP is staged once, on the matching acquisition story line',()=>{
+ const defs=productNarrativeDefinitions();
+ const frames=defs.flatMap(d=>d.data.frames.filter(f=>f.visual?.cgMotion==='mungchi-join-motion').map(f=>[d.id,f]));
+ assert.equal(frames.length,1);
+ assert.equal(frames[0][0],'narrative-scene:join_mungchi');
+ assert.equal(frames[0][1].who,'mungchi');
+ assert.match(frames[0][1].text,/여기 자리 있어/);
+ assert.equal(frames[0][1].visual.actors[0].art,'clean:mungchi');
+});

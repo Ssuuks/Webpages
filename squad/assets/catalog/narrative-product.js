@@ -12333,7 +12333,8 @@ export const productNarrativeDefinitions=()=>([
                 "art": "clean:mungchi",
                 "expression": "normal"
               }
-            ]
+            ],
+            "cgMotion": "mungchi-join-motion"
           }
         },
         {

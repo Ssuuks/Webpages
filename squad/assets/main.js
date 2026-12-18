@@ -1180,9 +1180,13 @@ function setJoinDetails(show, focus = true) {
   $('joinInspectLabel').textContent = show ? '소개로 돌아가기' : '자세히 보기';
   if (focus) button.focus({ preventScroll: true });
 }
-function openJoin(id) {
+function openJoin(id, {storyReady=false} = {}) {
   const el = $('scrJoin'), receipt = BR.pendingAcquisitions(data).find(x => x.id === id);
   if (!receipt || !el.hidden || !HEROES[id]) return false;
+  // Mungchi's clip belongs to the authored VN, not the receipt UI.
+  // The ordinary card continues to own acknowledgement.
+  if (id==='mungchi' && !storyReady &&
+      story.playWhere({kind:'event',event:'join:'+id},()=>openJoin(id,{storyReady:true}))) return true;
   const H = HEROES[id];
   $('joinName').textContent = MATES[id]?.name || H.name;
   $('joinSummary').textContent = `“${H.line}”`;

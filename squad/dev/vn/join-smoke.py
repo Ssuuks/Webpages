@@ -47,10 +47,23 @@ with sync_playwright() as pw:
         }
     }""")
     p.locator('#resPrimary').tap()
-    p.clock.run_for(800)
-    if p.locator('#storyVN').is_visible():
-        p.locator('#storyVN [data-vn=skip]').tap()
+    vn=p.locator('#storyVN')
+    found_motion=False
+    for _ in range(55):
+        p.clock.run_for(180)
+        if p.locator('#scrJoin').is_visible():
+            break
+        if vn.is_visible() and vn.locator('[data-vn=next]').is_visible():
+            if '여기 자리 있어' in vn.locator('.vn-text').inner_text():
+                motion=vn.locator('.vn-cg')
+                expect(p.locator('#scrJoin')).to_be_hidden()
+                expect(motion).to_be_visible()
+                assert 'story-mungchi-join-motion.webp' in motion.get_attribute('src')
+                found_motion=True
+            vn.locator('[data-vn=next]').tap()
+    assert found_motion, 'Mungchi motion did not play in the story before the acquisition card'
     expect(p.locator('#scrJoin')).to_be_visible()
+    expect(p.locator('#joinMotion')).to_be_hidden()
     expect(p.locator('#joinName')).to_have_text('뭉치')
     p.wait_for_function("document.querySelector('#joinFace img')?.naturalWidth===1024")
     old=p.evaluate('window.__squad.br.acquisitions()[0].token')

@@ -11,7 +11,7 @@ const enumOf=values=>({type:'enum',values});
 const assetKey={type:'string',minLength:1,maxLength:160};
 const expression=enumOf(['normal','happy','sad','serious','signature']);
 const actor={type:'object',fields:{who:str,slot:enumOf(['left','center','right']),art:assetKey,motion:optional(assetKey),expression:optional(expression),fallbackArt:optional(assetKey)}};
-const visual={type:'object',fields:{background:optional(assetKey),cg:optional(assetKey),
+const visual={type:'object',fields:{background:optional(assetKey),cg:optional(assetKey),cgMotion:optional(assetKey),
   actors:optional({type:'array',max:2,items:actor})}};
 const frame={type:'object',fields:{who:str,text:str,expression:optional(expression),options:optional({type:'array',min:1,items:choice}),visual:optional(visual)}};
 const campChoice={type:'object',fields:{choice:str,reply:optional(str),big:optional({type:'boolean'}),gain:optional(integer)}};
