@@ -9,7 +9,7 @@ export const MAX_N = 9999;
 export const CONTACT_GRACE = 0.12;
 export const SQUAD_DEPTH = 0.55;
 /** Main hero follows the squad center, just outside its front/rear edge. No extra collision body. */
-export const heroDepthOffset = (formation, R) => formation === 'front' ? SQUAD_DEPTH * R + 0.8 : formation === 'rear' ? -(SQUAD_DEPTH * R + 0.8) : 0;
+export const heroDepthOffset = (formation, R) => formation === 'front' ? SQUAD_DEPTH * R + 1.5 : formation === 'rear' ? -(SQUAD_DEPTH * R + 0.8) : 0;
 /* 병사 한 명(R = radius(1) = 0.53)은 그림 한 장이 전부라 그 그림의 반폭(가장 작게 그리는 화면에서 0.35m)까지만 — 셋 이하일 때만 걸린다 */
 export const SOLO_HALF = 0.34;
 export const hitHalf = (R) => Math.min(R - CONTACT_GRACE, SOLO_HALF + 1.5 * (R - 0.53));

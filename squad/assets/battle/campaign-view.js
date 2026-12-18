@@ -48,9 +48,32 @@ export function bossPatternStates(screen, count) {
   return states;
 }
 
+// Read-only animation derived from a successful engine resolution and its
+// prior telegraph. Never infer a charge from a coordinate jump alone.
+export function chargeMotionForCue(cue, telegraphs, oldBoss, boss, now) {
+  if (cue?.kind !== 'pattern' || !cue.ok || !oldBoss || !boss ||
+      boss.id !== oldBoss.id || boss.dead || boss.hp <= 0) return null;
+  const warning = telegraphs?.find(t => t.source === 'boss' && t.kind === 'charge' && t.pat === cue.pat);
+  if (!warning || Math.hypot(boss.x - oldBoss.x, boss.z - oldBoss.z) < .12) return null;
+  return { pat:cue.pat, fromX:oldBoss.x, fromZ:oldBoss.z, toX:boss.x, toZ:boss.z, at:now };
+}
+export const CHARGE_SLIDE = .26, CHARGE_SETTLE = .26;
+export function bossChargePose(motion, boss, now) {
+  if (!motion || !boss || boss.hp <= 0 || boss.dead) return null;
+  const age = Math.max(0, now - motion.at);
+  if (age >= CHARGE_SLIDE + CHARGE_SETTLE) return null;
+  const t = Math.min(1, age / CHARGE_SLIDE), progress = t*t*(3-2*t);
+  const settle = Math.max(0, (age-CHARGE_SLIDE)/CHARGE_SETTLE);
+  return {x:motion.fromX + (boss.x-motion.fromX)*progress,
+    z:motion.fromZ + (boss.z-motion.fromZ)*progress, progress, settle,
+    travelling:t < 1,
+    lift:t < 1 ? .34*Math.sin(Math.PI*t) : Math.max(0, Math.sin(Math.PI*2*settle)) * .42 * (1-settle),
+    squash:t < 1 ? 1 : 1 - .14*Math.max(0, 1-4*settle)};
+}
+
 export function syncCampaignView(screen, session, {events=false}={}) {
   const p=session.view(), q=screen.squad, lastZ=q.z, oldPhase=screen.phase, oldTick=screen.tick;
-  const oldSp=q.sp, oldBoss=screen.boss, oldBullets=screen.bullets;
+  const oldSp=q.sp, oldBoss=screen.boss, oldBullets=screen.bullets, oldTelegraphs=screen.newTelegraphs;
   screen.t=p.t;screen.tick=p.tick;screen.phase=p.phase;screen.endT=p.endT;screen.cause=p.cause??'';
   Object.assign(q,{n:p.n,peak:p.peak,x:p.squad.x,z:p.squad.z,vx:p.squad.vx,pool:p.squad.pool,recoveryRate:p.squad.recoveryRate,
     vz:oldTick+1===p.tick?(p.squad.z-lastZ)/DT:p.phase==='run'?screen.speed:0,
@@ -90,6 +113,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   screen.newTelegraphs=p.telegraphs;
   if (!p.boss || p.boss.down || oldBoss?.id!==p.boss.id || oldPhase!=='arena' || p.tick<oldTick) screen.bossPatternFired=[];
   screen.bossPatternFired??=[];
+  if (!screen.boss || screen.boss.dead || oldBoss?.id!==screen.boss.id || oldPhase!=='arena' || p.tick<oldTick || (screen.bossCharge && p.t-screen.bossCharge.at > CHARGE_SLIDE+CHARGE_SETTLE+DT)) screen.bossCharge=null;
   screen.battleBodies=p.bodies;
   screen.battleRadius=p.squad.radius;
   screen.battlePhase=p.boss?.phase??null;
@@ -119,6 +143,8 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     for(const c of session.cues()) {
       if(c.kind==='pattern'&&c.ok&&Number.isInteger(c.pat)&&c.pat>=0&&p.boss&&!p.boss.down){
         screen.bossPatternFired[c.pat]=p.t+0.35;
+        const charge=chargeMotionForCue(c,oldTelegraphs,oldBoss,screen.boss,p.t);
+        if(charge) screen.bossCharge=charge;
       } else if(c.kind==='gate'){
         const row=screen.rows[c.row], cell=row?.cells[c.cell];
         if(cell)ev.push({t:'gate',row:row.id,cell:c.cell,op:c.op,v:c.value,before:c.before,after:c.n,

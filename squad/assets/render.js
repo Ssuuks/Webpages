@@ -1,3 +1,4 @@
+import {bossChargePose} from './battle/campaign-view.js';
 import {telegraphOutline} from './battle/telegraph-view.js';
 import {PRODUCT_VFX_API,productVfxActive,productProjectileVfxAllowed} from './pix/bg3-vfx-binding.js';
 /* 화면 그리기(도트) — 시뮬레이션 상태를 읽기만 한다(상태에 아무것도 쓰지 않는다).
@@ -1025,6 +1026,7 @@ export function createRenderer(cvs, opt = {}) {
   let flashA = 0, flashRGB = '255,255,255', flashCss = 'rgb(255,255,255)';
   let shownN = 0, countPop = 0, countTint = 0, lastN = -1, pillA = 1;
   let lastS = null, lastT = -1, stillFor = 0;
+  let dashLanded = null;
   let hurtAt = -9, bossImpactT = -9, roarT = -9, bossIntroT = -9, bossDeath = null, enrageT = -9;
   // 지원 솜씨의 표시 상태만 보관한다. fx는 roster에서 동료 id와 일대일 대응한다.
   const supportByFx = new Map(Object.entries(PETS).map(([id, p]) => [p.fx, id]));
@@ -1263,6 +1265,7 @@ export function createRenderer(cvs, opt = {}) {
     for (const r of rings) r.on = false;
     trauma = 0; flashA = 0; camX = 0; units.length = 0; fading.length = 0; fComp = null; fArr = null; fGeo = null; fN = -1; formS = null; pendingLoss = 0; lastN = -1; countTint = 0; countPop = 0; shownN = 0; pillA = 1;
     dolly = 0; raidLens = false; runStride = 0; layout();   // 보스전 렌즈를 되돌린다(R1)
+    dashLanded = null;
     hurtAt = -9; bossImpactT = -9; roarT = -9; bossIntroT = -9; bossDeath = null; enrageT = -9; surgeT = -9; stompT = -9;
     bg3HeroFire = {id:null,ids:new Set(),shotTick:-Infinity,shots:0,visible:false};
     castT = -9; castRun = false; castArena = false; healT = -9; rocketT = -9; snipeT = -9; readyT = -9; healSum = 0; healShown = -9; flameT = -9;
@@ -3545,10 +3548,30 @@ export function createRenderer(cvs, opt = {}) {
     if (b.stun > 0) return P.walk[0];
     return P.walk[(s.t*4|0)&3];
   }
-  function drawBoss(s, b, lag, bio) {
+  function drawBoss(s, b, lag, bio, chargePose) {
     const walking = b.hp > 0 && !b.clash && !(b.stun > 0) && !b.dash;   // 넉백으로 비틀거리는 동안 · 돌진(겨누기 · 들이받기 — 93절) 중에는 걸음으로 앞당겨 그리지 않는다
     let z = walking ? b.z + b.walk * (b.enraged ? 1.25 : 1) * lag : b.z;
     let x = b.x;
+    if (chargePose) {
+      const m=s.bossCharge;
+      x=chargePose.x; z=chargePose.z;
+      // A restrained skid trail over actual world-space samples, not a new danger lane.
+      if (!lowFx()) {
+        ctx.save();
+        for (let i=1; i<=5; i++) {
+          const t=chargePose.progress-i*.1;
+          if(t<0 || !project(view,m.fromX+(m.toX-m.fromX)*t,0.02,m.fromZ+(m.toZ-m.fromZ)*t)) continue;
+          ctx.fillStyle='#DEC092';ctx.globalAlpha=(.32-i*.035)*(1-chargePose.settle);
+          ellipse(P.x,P.y,Math.max(2,P.s*(.7+i*.15)),Math.max(1,P.s*.25));
+        }
+        ctx.restore();
+      }
+      if (!chargePose.travelling && dashLanded !== m) {
+        dashLanded=m;
+        ring(m.toX,m.toZ,.35,3.8,.27,bfx().dust[0],{thick:1});
+        if (!lowFx()) burst(m.toX,.1,m.toZ,9,bfx().dust,3,2,.33);
+      }
+    }
     if (bossDeath) {
       const t = time - bossDeath.t0;
       if (t > 1.15) return;
@@ -3576,6 +3599,7 @@ export function createRenderer(cvs, opt = {}) {
     lodBoss = st;
     const px = P.x;
     let py = P.y;
+    if (chargePose) py -= Math.round(chargePose.lift * P.s);
     const it = time - bossIntroT;
     if (it >= 0 && it < 0.35) py -= Math.round((1 - it / 0.35) ** 2 * 60);
     else if (it >= 0.35 && it < 0.4 && bossIntroT > 0) {
@@ -3601,7 +3625,8 @@ export function createRenderer(cvs, opt = {}) {
       rays(px, py - 3 * P.s, 10, 1.2 * P.s, (2.5 + 9 * k) * P.s, time * 0.9, '#FFF4B0', 0.35 + 0.5 * k);
       glow(px, py - 3 * P.s, (2.5 + 3 * k) * P.s, (2.5 + 3 * k) * P.s, '#FFFFFF', 0.3 + 0.5 * k);
     }
-    const fr = candidate && !mid ? previewBossPose(s,b,candidate.roles) : bossFrame(s,b);
+    const fr = chargePose?.travelling ? FR.boss.walk[((s.t*20)|0)&3] : chargePose ? FR.boss.slam[0]
+      : candidate && !mid ? previewBossPose(s,b,candidate.roles) : bossFrame(s,b);
     // 피격: 흰 실루엣을 반투명(50%)으로 덧칠, 0.5초에 한 번(V9). 쓰러질 때의 두 번 번쩍임도 움직임 줄이기면 끈다(T10)
     const dt0 = bossDeath ? time - bossDeath.t0 : 9;
     const spriteFrame = mid ? (fr < 4 ? fr : 1) : parade ? paradeFrame(fr, b.hp / b.max, dt0) : fr;
@@ -3614,13 +3639,13 @@ export function createRenderer(cvs, opt = {}) {
     const pxBoss=!candidate&&pixelReady(pixelGrid?.bosses[b.def]);
     notePixel(pxBoss);
     const heldBoss = fr>=4 || !walking || b.slam;
-    const nativeBossFrame = b.hp<=0 ? 0 : b.dash?.go ? ((s.t*16)|0)&7
+    const nativeBossFrame = b.hp<=0 ? 0 : chargePose?.travelling ? ((s.t*20)|0)&7 : chargePose ? 0 : b.dash?.go ? ((s.t*16)|0)&7
       : heldBoss ? (fr===5?4:fr===4?2:0) : ((s.t*8)|0)&7;
     const bossSource=pxBoss?hdSrc.get(pxBoss):null;
     const nativeBossScale = scale * (sh.frames[0][0].h-2) / Math.max(1,bossSource?.inkHeight??(sh.frames[0][0].h-2));
     const footOffset = bossSource?.inkBottom?.[nativeBossFrame] ?? 0;
     const nativeBossY = py - footOffset*nativeBossScale;
-    const collapse = !reduce&&b.hp<=0&&bossDeath ? Math.max(.36,1-Math.max(0,(dt0-.16)/.85)*.64) : 1;
+    const collapse = !reduce&&b.hp<=0&&bossDeath ? Math.max(.36,1-Math.max(0,(dt0-.16)/.85)*.64) : (chargePose?.squash ?? 1);
     const paintNativeBoss = variant => {
       if(collapse!==1){
         ctx.save();ctx.translate(0,Math.round(py));ctx.scale(1,collapse);ctx.translate(0,-Math.round(py));
@@ -4278,7 +4303,7 @@ export function createRenderer(cvs, opt = {}) {
       if ((b.z + ext > plane) !== behind) continue;
       const vfxAllowed=bg3Fx&&(!productVfx||productProjectileVfxAllowed(b,{ammo,gold}));
       const ownLaunch=vfxAllowed&&(b.source==='hero'||b.source==='special');
-      if (!ownLaunch && b.z - (b.g === 'm' ? 5 : b.g === 's' ? 0 : 2.6) < muzzleZ) continue;   // 꼬리가 아직 분대 몸 안
+      if (b.source!=='hero' && !ownLaunch && b.z - (b.g === 'm' ? 5 : b.g === 's' ? 0 : 2.6) < muzzleZ) continue;   // 꼬리가 아직 분대 몸 안
       if (!project(view, b.x, 0.75, b.z + ext)) continue;
       let hx = Math.round(P.x), hy = Math.round(P.y);
       if(vfxAllowed){
@@ -4296,14 +4321,23 @@ export function createRenderer(cvs, opt = {}) {
             const blend=bg3Fx.launchBlend(b.id,time);
             const anchor=bg3Anchors.get(b.source==='hero'?'hero':'sp:'+b.sourceOrder);
             if(blend>0&&anchor){
-              hx=Math.round(hx+(anchor.x-hx)*blend);hy=Math.round(hy+(anchor.y-hy)*blend);
+              const a=b.source==='hero'?blend*.55:blend;
+              hx=Math.round(hx+(anchor.x-hx)*a);hy=Math.round(hy+(anchor.y-hy)*a);
             }
           }
           const angle=Math.atan2(b.dx||0,Math.abs(b.dz||1));
-          const scale=key==='pellet'?.20:key==='shell'?.30:productVfx&&['pistol','rifle','bolt','impactBolt'].includes(key)?.50:.28;
+          const scale=key==='pellet'?.20:key==='shell'?.30:b.source==='hero'&&key==='pistol'?.65:productVfx&&['pistol','rifle','bolt','impactBolt'].includes(key)?.50:.28;
           vfxApi.draw(ctx,key,hx,hy,key==='pellet'?.23:(time*9+(b.id||0)*.13)%1,bg3Fx.options(b,key,{scale,angle,seed:b.id||0}));
           continue;
         }
+      }
+      // Essential readability is not optional VFX. Use a small distinct tracer
+      // even on low or when the costly-pixel budget runs out, for real shots only.
+      if(b.source==='hero'){
+        ctx.fillStyle=OUT; ctx.fillRect(hx-1,hy-1,4,6);
+        ctx.fillStyle='#79C7FF'; ctx.fillRect(hx,hy,2,4);
+        ctx.fillStyle='#EFFAFF'; ctx.fillRect(hx,hy,2,1);
+        continue;
       }
       if (lit && nLit < 48) {
         // 작은 십자 빛(더하기 합성 두 칸) — 계단 타원은 이 크기에서 네모로 보인다
@@ -5781,7 +5815,8 @@ export function createRenderer(cvs, opt = {}) {
     for (const w of wrecks) if (w.on) { if (w.z < view.camZ + 1.5) w.on = false; else if (w.z < zMax) push(w.z - 0.3, 14, w); }
     for (const w of s.saws) if (w.z < zMax && w.z > view.camZ + 2) push(w.z, 3, w);
     for (const f of s.foes) if (f.alive && f.z < zMax && f.z > view.camZ + 2) push(f.z, 4, f);
-    if (s.boss && (s.boss.hp > 0 || bossDeath)) { push(s.boss.z, 5, s.boss); push(s.boss.z + 0.05, 11, null); }
+    const chargePose=reduce?null:bossChargePose(s.bossCharge,s.boss,s.t-lag);
+    if (s.boss && (s.boss.hp > 0 || bossDeath)) { const z=chargePose?.z??s.boss.z; push(z, 5, s.boss); push(z + 0.05, 11, null); }
     {
       // 총알 모양 몫(합친 병사 구성) · 물결의 맨 앞줄
       const c = fComp || EMPTY_COMP;
@@ -5827,7 +5862,7 @@ export function createRenderer(cvs, opt = {}) {
         case 14: drawWreck(it.o); break;
         case 3: drawSaw(s, it.o, lag); break;
         case 4: drawFoe(s, it.o, lag, bio); break;
-        case 5: drawBoss(s, it.o, lag, bio); break;
+        case 5: drawBoss(s, it.o, lag, bio, chargePose); break;
         case 6: drawMember(s, it.o, qx, false); break;
         case 12: drawMember(s, it.o, qx, true); break;
         case 7: drawSpecial(s, it.o, it.i, qx, R); break;
