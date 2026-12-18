@@ -1025,6 +1025,35 @@ const brActions = {
 let joinWritePending = false;
 const modalOpen = () => joinWritePending || !$('scrJoin').hidden || !$('scrNotice').hidden || story.isOpen();
 let joinAfter = null;   // 결과 화면에서 띄웠을 때: 닫은 뒤 이어서 할 일
+// Result callbacks are transient. Keep the explicit first-recruitment choice
+// across a same-tab reload, keyed to this save's unique, unacknowledged receipt.
+const MUNGCHI_JOIN_RESUME_KEY = 'squad:join-mungchi:sortie';
+function rememberMungchiSortie(L, opts) {
+  const r = BR.pendingAcquisitions(data).find(x => x.id === 'mungchi' && x.source === 'progress');
+  if (!r || !presettled() || app.readOnly || opts.cycle !== 1 ||
+      !Number.isSafeInteger(L) || L < 2 || L > P01_END || curProg().cur !== L) return;
+  try {
+    sessionStorage.setItem(MUNGCHI_JOIN_RESUME_KEY, JSON.stringify({
+      token: r.token, L, cycle: opts.cycle, direct: opts.direct === true, holdCard: opts.holdCard === true,
+    }));
+  } catch {} // A blocked UI cache must not prevent confirmation or change saved progress.
+}
+function forgetMungchiSortie() {
+  try { sessionStorage.removeItem(MUNGCHI_JOIN_RESUME_KEY); } catch {}
+}
+function restoreMungchiSortie(receipt) {
+  try {
+    const raw = sessionStorage.getItem(MUNGCHI_JOIN_RESUME_KEY);
+    if (!raw) return null;
+    const r = JSON.parse(raw);
+    if (r && receipt && r.token === receipt.token && receipt.source === 'progress' &&
+        !app.readOnly && !app.active() && presettled() && r.cycle === 1 &&
+        Number.isSafeInteger(r.L) && r.L >= 2 && r.L <= P01_END && curProg().cur === r.L &&
+        typeof r.direct === 'boolean' && typeof r.holdCard === 'boolean' && !(r.direct && r.holdCard)) return r;
+    forgetMungchiSortie();
+  } catch { forgetMungchiSortie(); }
+  return null;
+}
 let balanceNote = false;   // 난이도 개편 뒤 처음: 기존 플레이어에게 한 번
 /* 마을 소식은 FIFO. 화면을 떠나더라도 확인하지 않은 소식은 큐에 남는다.
    저장 변경은 기존 엔진 townNews() 호출로만 한다. */
@@ -1127,6 +1156,19 @@ function nextJoinNotice(deferOptional = false) {
   const resumeOrRequired = !!app.game().app.sceneSession || settlementPending()
     || (!data.story?.seen?.includes('br_p02_chief') && chiefSceneDue(data,{safeVillage:true}));
   if ((firstSortie(data) && story.playFirst(again)) || ((!deferOptional || resumeOrRequired) && story.playAfter(again, true))) return;
+  const recruit = presettled() && !app.readOnly && !app.active()
+    ? BR.pendingAcquisitions(data).find(x => x.id === 'mungchi') : null;
+  const resumeSortie = restoreMungchiSortie(recruit);
+  // Existing saves without a remembered choice can still finish confirmation,
+  // but do not launch a battle from an assumption about the lost callback.
+  if (recruit && (resumeSortie || data.story?.seen?.includes('join_mungchi'))) {
+    if (resumeSortie) joinAfter = () => tryStart(resumeSortie.L, {
+      cycle: resumeSortie.cycle, direct: resumeSortie.direct,
+      holdCard: resumeSortie.holdCard, afterStoryDone: true,
+    });
+    if (openJoin(recruit.id)) return;
+    if (resumeSortie) joinAfter = null;
+  }
   const id = deferOptional ? null : newlyEarned()[0];
   if (!id) { if (!pendingEnding() && !showStoryNote() && !showBalanceNote() && !showEndgameNote() && !showTownNews()) maybeNudge(); return; }
   openJoin(id);
@@ -1183,9 +1225,13 @@ function setJoinDetails(show, focus = true) {
   $('joinInspectLabel').textContent = show ? '소개로 돌아가기' : '자세히 보기';
   if (focus) button.focus({ preventScroll: true });
 }
-function openJoin(id) {
+function openJoin(id, {storyReady=false} = {}) {
   const el = $('scrJoin'), receipt = BR.pendingAcquisitions(data).find(x => x.id === id);
   if (!receipt || !el.hidden || !HEROES[id]) return false;
+  // Mungchi's clip belongs to the authored VN, not the receipt UI.
+  // The ordinary card continues to own acknowledgement.
+  if (id==='mungchi' && !storyReady &&
+      story.playWhere({kind:'event',event:'join:'+id},()=>openJoin(id,{storyReady:true}))) return true;
   const H = HEROES[id];
   $('joinName').textContent = MATES[id]?.name || H.name;
   $('joinSummary').textContent = `“${H.line}”`;
@@ -1234,6 +1280,7 @@ async function confirmJoin() {
   $('joinDetails').replaceChildren();
   const after = joinAfter;
   joinAfter = null;
+  if (joinedId === 'mungchi') forgetMungchiSortie();
   const continueFlow=()=>{if(after){after();return;}renderTitle();setTimeout(nextJoinNotice,300);};
   if(story.playWhere({kind:'event',event:'join:'+joinedId},continueFlow)){armHistory();return;}
   continueFlow();
@@ -4929,6 +4976,7 @@ on('resPrimary', () => {
   const next = won ? lv.L + 1 : lv.L;
   // 다시 도전은 카드 없이 바로 달린다(카드 내용은 짧은 알림으로)
   const opts = won ? { cycle: runCycle, direct: presettled() } : { quick: true, cycle: runCycle };
+  if (won) rememberMungchiSortie(next, opts);
   afterStory(() => {
     const id = newlyEarned()[0];
     if (id) { sfx.click(); joinAfter = () => tryStart(next, opts); openJoin(id); return; }

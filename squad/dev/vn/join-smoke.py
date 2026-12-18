@@ -36,23 +36,78 @@ with sync_playwright() as pw:
     expect(p.locator('#resPrimary')).to_have_text('다음 레벨')
     for selector in ('#resMenu','#resReplay','#resHelp','#resUpg'):
         expect(p.locator(selector)).to_be_hidden()
-    p.evaluate("""() => {
+    track_screens = """() => {
         window.__sortieScreensShown=[];
         for(const id of ['scrLevels','scrCard']) {
           const screen=document.getElementById(id);
           if(!screen.hidden) window.__sortieScreensShown.push(id);
           new MutationObserver(records=>{
-            if(!screen.hidden || records.some(r=>r.oldValue===null)) window.__sortieScreensShown.push(id);
+            // Distinguish opening from hiding the map mounted behind a rebooted modal.
+            if(records.some((r,i)=>r.oldValue!==null && (
+              i+1<records.length ? records[i+1].oldValue===null : !screen.hidden
+            ))) window.__sortieScreensShown.push(id);
           }).observe(screen,{attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
         }
-    }""")
+    }"""
+    p.evaluate(track_screens)
+    refresh = os.getenv('VN_JOIN_REFRESH','')
+    def reopen_game():
+        p.reload(wait_until='domcontentloaded')
+        p.wait_for_function("window.__squad?.mode==='landing'")
+        p.locator('#landingPlay').tap()
     p.locator('#resPrimary').tap()
-    p.clock.run_for(800)
-    if p.locator('#storyVN').is_visible():
-        p.locator('#storyVN [data-vn=skip]').tap()
+    vn=p.locator('#storyVN')
+    found_motion=False
+    for _ in range(55):
+        p.clock.run_for(180)
+        if p.locator('#scrJoin').is_visible():
+            break
+        if vn.is_visible() and vn.locator('[data-vn=next]').is_visible():
+            if '여기 자리 있어' in vn.locator('.vn-text').inner_text():
+                motion=vn.locator('.vn-motion-window')
+                expect(p.locator('#scrJoin')).to_be_hidden()
+                expect(motion).to_be_visible()
+                expect(vn.locator('.vn-bg')).to_be_visible()
+                actor=vn.locator('.vn-actor[data-actor=mungchi]')
+                expect(actor).to_have_count(1)
+                expect(actor).to_be_hidden()
+                box=motion.bounding_box()
+                panel=vn.locator('.vn-who').bounding_box()
+                toolbar=vn.locator('.vn-toolbar').bounding_box()
+                assert 150<=box['width']<=175 and abs(box['height']/box['width']-4/3)<.03, box
+                p.wait_for_function("document.querySelector('.vn-motion-window')?.naturalWidth===270 && document.querySelector('.vn-motion-window')?.naturalHeight===480")
+                style=motion.evaluate("img=>{const s=getComputedStyle(img);return [s.objectFit,s.objectPosition]}")
+                assert style == ['cover','50% 0%'], style
+                assert toolbar['y']+toolbar['height']<box['y'] and box['y']+box['height']<panel['y'], (toolbar,box,panel)
+                assert 'story-mungchi-join-motion.webp' in (motion.get_attribute('data-clip-src') or motion.get_attribute('src'))
+                found_motion=True
+                if refresh in ('motion-finish','motion-skip'):
+                    choice=refresh
+                    refresh=None
+                    session=p.evaluate('window.__squad.app.game().app.sceneSession')
+                    reopen_game()
+                    expect(vn.locator('.vn-text')).to_contain_text('여기 자리 있어')
+                    assert p.evaluate('window.__squad.app.game().app.sceneSession.sessionId')==session['sessionId']
+                    assert p.evaluate('window.__squad.app.game().app.sceneSession.cursor')==session['cursor']
+                    if choice=='motion-skip':
+                        vn.locator('[data-vn=skip]').tap()
+                        break
+            vn.locator('[data-vn=next]').tap()
+    assert found_motion, 'Mungchi motion did not play in the story before the acquisition card'
     expect(p.locator('#scrJoin')).to_be_visible()
+    expect(p.locator('#joinMotion')).to_be_hidden()
     expect(p.locator('#joinName')).to_have_text('뭉치')
     p.wait_for_function("document.querySelector('#joinFace img')?.naturalWidth===1024")
+    if refresh=='card':
+        reopen_game()
+        expect(p.locator('#scrJoin')).to_be_visible()
+        expect(p.locator('#joinName')).to_have_text('뭉치')
+        expect(p.locator('#storyVN')).to_be_hidden()
+    if os.getenv('VN_JOIN_REFRESH'):
+        # The title level list can be mounted behind the restored modal; it
+        # must not require input or be selected to continue after confirmation.
+        p.evaluate(track_screens)
+        p.evaluate("window.__sortieScreensShown.length=0")
     old=p.evaluate('window.__squad.br.acquisitions()[0].token')
     p.locator('#joinInspect').tap()
     expect(p.locator('#joinDetails')).to_contain_text('패시브')

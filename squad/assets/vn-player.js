@@ -92,6 +92,7 @@ const SWAP_WAIT = 1200, MOTION_WAIT = 2500, LOADING_AFTER = 150, LOADING_OVER = 
 export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true, transformVisual = visual => visual, peek = null}) {
   root.classList.add('vn');
   root.innerHTML = `<div class="vn-stage" aria-hidden="true"></div>
+    <div class="vn-motion-area" aria-hidden="true" hidden></div>
     <header class="vn-toolbar"><small class="vn-tag" hidden></small>
       <button type="button" data-vn="auto" aria-pressed="false">▷ AUTO</button>
       <button type="button" data-vn="log" aria-expanded="false">로그</button>
@@ -105,6 +106,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     <section class="vn-log" aria-label="현재 대화 기록" hidden><header><strong>대화 기록</strong><button type="button" data-vn="log-close">닫기</button></header><div class="vn-log-list"></div></section>`;
   const $ = s => root.querySelector(s);
   const dialogue=$('.vn-text'), stage=$('.vn-stage'), options=$('.vn-options'), status=$('.vn-status'), next=$('[data-vn=next]'), skip=$('[data-vn=skip]');
+  const motionArea=$('.vn-motion-area');
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
   let pending=false, destroyed=false, visualKey=null, motionTimer=0, dialogueKey=null, loadingTimer=0, speakFrame=null;
   let castScope=null, previousActor=null, motionScope=null, clipURL=null;
@@ -187,6 +189,8 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     if(code!==visualKey){
       visualKey=code;
       // The previous still may stay while decoding, but a motion belongs only to its own beat.
+      motionArea.replaceChildren();
+      motionArea.hidden=true;
       stage.querySelector('.vn-clip')?.remove();
       stage.classList.remove('vn-clip-on');
       dropClip();
@@ -214,7 +218,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
         for(const start of starts)start();
         // Optional one-shot clip over the CG, bottom band cropped. The ordinary visual
         // remains visible while loading, on error, and when motion is disabled.
-        if (clip && allowMotion()) playClip(clip, code);
+        if (clip && allowMotion()) playClip(clip, code, v.cgMotionPresentation==='inset');
         markSpeaker();
       };
       const imgs=Array.from(next.querySelectorAll('img'));
@@ -231,7 +235,8 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     }
     markSpeaker();
   }
-  function playClip(clip, code) {
+  function playClip(clip, code, inset=false) {
+    if (inset) { playInsetClip(clip, code); return; }
     const src=clipSrc(clip), cut=typeof clip?.cut==='number'?clip.cut:0;
     if(!src)return;
     const box=document.createElement('div'), img=document.createElement('img');
@@ -254,6 +259,28 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     void warmClip(src).then(blob=>{
       if(destroyed||visualKey!==code||!box.isConnected)return;
       // A fresh blob URL starts the native WebP animation at its first frame.
+      if(blob&&typeof URL?.createObjectURL==='function'){dropClip();clipURL=URL.createObjectURL(blob);img.src=clipURL;}
+      else img.src=src;
+    });
+  }
+  function playInsetClip(clip, code) {
+    const src=clipSrc(clip);
+    if(!src)return;
+    const img=document.createElement('img');
+    img.className='vn-motion-window';
+    img.alt='';img.decoding='async';img.hidden=true;img.dataset.clipSrc=src;
+    const active=()=>!destroyed&&visualKey===code&&img.parentNode===motionArea;
+    img.onload=()=>{
+      if(!active()||!allowMotion())return;
+      img.hidden=false;motionArea.hidden=false;
+    };
+    img.onerror=()=>{
+      if(!active())return;
+      img.remove();motionArea.hidden=true;dropClip();
+    };
+    motionArea.append(img);
+    void warmClip(src).then(blob=>{
+      if(!active()||!allowMotion())return;
       if(blob&&typeof URL?.createObjectURL==='function'){dropClip();clipURL=URL.createObjectURL(blob);img.src=clipURL;}
       else img.src=src;
     });
