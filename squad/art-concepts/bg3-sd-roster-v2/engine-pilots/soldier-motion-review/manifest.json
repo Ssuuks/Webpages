@@ -17,7 +17,7 @@
     {
       "id": "infantry",
       "name": "기본 보병",
-      "motion": "소총 조준",
+      "motion": "전방 조준·짧은 반동",
       "designSource": "approved-soldier-sd.png",
       "state": "REVIEW_REQUIRED",
       "assets": {
@@ -43,9 +43,9 @@
         },
         "rearAdvance": {
           "path": "infantry/rear-advance-4x2.png",
-          "bytes": 1047814,
-          "sha256": "47fe9f7b87fbdd09cdbd544da778ba12d0f2257aa6d9366d6bd457e70c75c611",
-          "gitBlobSha": "a49e85aca653d663d8954c49500395046dc2fd0a",
+          "bytes": 1123311,
+          "sha256": "e87ea1f3ea8d81a4a2377f29789e9b652671c87b8e0efcd2727729e2a1efb3d6",
+          "gitBlobSha": "2b1c8f9857ca35323bef4e14c23dd73f5bf2e5b0",
           "size": [
             1774,
             887
@@ -128,21 +128,23 @@
       "minVisibleMarginPx": 7,
       "frontMinVisibleMarginPx": 13,
       "roughHeelDifferencePxGeneratedOrder": [
-        16.0,
+        14.0,
         40.0,
-        9.0,
-        -11.0,
+        6.0,
+        -6.0,
         -12.0,
         -26.0,
-        -0.7,
-        19.0
+        0.0,
+        13.4
       ],
-      "runtimeApplied": false
+      "runtimeApplied": false,
+      "rearActionSourceFrame1Based": 4,
+      "rearAction": "recoil"
     },
     {
       "id": "machine-gunner",
       "name": "기관총병",
-      "motion": "중화기 조준",
+      "motion": "전방 조준·연속 반동",
       "designSource": "approved-soldier-sd.png",
       "state": "REVIEW_REQUIRED",
       "assets": {
@@ -168,9 +170,9 @@
         },
         "rearAdvance": {
           "path": "machine-gunner/rear-advance-4x2.png",
-          "bytes": 1175198,
-          "sha256": "1f127ed04c4438920b9015c82725ea5b951639117dbce454e609387b27fafe99",
-          "gitBlobSha": "50543bec27705d4d38eaffb0efee2942af7bac86",
+          "bytes": 1133071,
+          "sha256": "19ba4cd86e274ea749c323a4352c26b7c7bcda635389c0dae7bee06748ca3c11",
+          "gitBlobSha": "cf429fe544e960abd6f47a1e00d4dbb3d6c80ce8",
           "size": [
             1774,
             887
@@ -250,24 +252,26 @@
       "frameCount": 8,
       "previewFps": 10,
       "distinctFrameCount": 8,
-      "minVisibleMarginPx": 12,
+      "minVisibleMarginPx": 10,
       "frontMinVisibleMarginPx": 15,
       "roughHeelDifferencePxGeneratedOrder": [
-        48.0,
-        37.0,
-        1.0,
-        -50.0,
-        -53.0,
-        -28.2,
+        50.0,
+        35.0,
         0.0,
-        51.0
+        -50.0,
+        -52.5,
+        -27.0,
+        0.0,
+        50.0
       ],
-      "runtimeApplied": false
+      "runtimeApplied": false,
+      "rearActionSourceFrame1Based": 4,
+      "rearAction": "recoil"
     },
     {
       "id": "marksman",
       "name": "저격수",
-      "motion": "낮은 조준",
+      "motion": "정위쪽 조준·한 번 반동",
       "designSource": "approved-soldier-sd.png",
       "state": "REVIEW_REQUIRED",
       "assets": {
@@ -293,9 +297,9 @@
         },
         "rearAdvance": {
           "path": "marksman/rear-advance-4x2.png",
-          "bytes": 1242030,
-          "sha256": "d22046741d76c1856b84bbe98adf14f4134ed89dd164b747022c1c6b7f6ce582",
-          "gitBlobSha": "86ec5dc486ecfc5d77d0dcd4968a5554aa7fc531",
+          "bytes": 1206578,
+          "sha256": "5203030bba38e6086a3299d1cc4574e7c84ee87fa6ce395b27f736dcd7097d2b",
+          "gitBlobSha": "3ca157623b68e54599db109734c2d75db1dc562f",
           "size": [
             1774,
             887
@@ -375,24 +379,26 @@
       "frameCount": 8,
       "previewFps": 10,
       "distinctFrameCount": 8,
-      "minVisibleMarginPx": 8,
+      "minVisibleMarginPx": 6,
       "frontMinVisibleMarginPx": 15,
       "roughHeelDifferencePxGeneratedOrder": [
-        57.0,
-        37.0,
-        3.0,
+        56.0,
+        33.0,
+        2.0,
+        -47.0,
         -52.0,
-        -56.0,
         -22.0,
-        -1.0,
-        56.6
+        0.0,
+        54.0
       ],
-      "runtimeApplied": false
+      "runtimeApplied": false,
+      "rearActionSourceFrame1Based": 4,
+      "rearAction": "recoil"
     },
     {
       "id": "flame",
       "name": "화염병병",
-      "motion": "병 투척 동작",
+      "motion": "전방 투척",
       "designSource": "approved-soldier-sd.png",
       "state": "REVIEW_REQUIRED",
       "assets": {
@@ -418,9 +424,9 @@
         },
         "rearAdvance": {
           "path": "flame/rear-advance-4x2.png",
-          "bytes": 1211698,
-          "sha256": "d27e19f871594a25df1175ea86742c8b5df537ce5009f414acb02f0e5eb91921",
-          "gitBlobSha": "86a89df3aeed475d46868cfcf5feab803f9cacd0",
+          "bytes": 1193665,
+          "sha256": "1500e915c8c29c2319add7e8519c184d09bdb2b142299c9bdaa4830d5a005a99",
+          "gitBlobSha": "76f2958e13f9499e5572d3fd4213a8a9a270f5b7",
           "size": [
             1774,
             887
@@ -500,24 +506,26 @@
       "frameCount": 8,
       "previewFps": 10,
       "distinctFrameCount": 8,
-      "minVisibleMarginPx": 8,
+      "minVisibleMarginPx": 9,
       "frontMinVisibleMarginPx": 13,
       "roughHeelDifferencePxGeneratedOrder": [
-        17.4,
-        8.0,
+        18.0,
+        9.0,
         1.0,
-        -57.0,
-        -62.0,
-        -12.0,
-        0.0,
-        58.0
+        -56.0,
+        -59.0,
+        -13.0,
+        1.0,
+        57.9
       ],
-      "runtimeApplied": false
+      "runtimeApplied": false,
+      "rearActionSourceFrame1Based": 5,
+      "rearAction": "release"
     },
     {
       "id": "medic",
       "name": "의무병",
-      "motion": "붕대 지원",
+      "motion": "전방 붕대 지원",
       "designSource": "approved-soldier-sd.png",
       "state": "REVIEW_REQUIRED",
       "assets": {
@@ -543,9 +551,9 @@
         },
         "rearAdvance": {
           "path": "medic/rear-advance-4x2.png",
-          "bytes": 1327335,
-          "sha256": "f7ac2f8655183cf7a056dc346fed8ad9586b21fb24cff4435e5d7347385391e2",
-          "gitBlobSha": "5f03fcd76e6cba2fee32c4be7db98132503433b6",
+          "bytes": 1104526,
+          "sha256": "0bc87cfeab0c86c7be1b8f05a1a56e22df26456ff7ffc9b55b17ff52000ec73a",
+          "gitBlobSha": "48d0aa27b3355e6e88d618b5587d6149c11cf58c",
           "size": [
             1774,
             887
@@ -618,8 +626,8 @@
         3,
         4,
         5,
-        7,
         6,
+        7,
         8
       ],
       "frameCount": 8,
@@ -629,20 +637,22 @@
       "frontMinVisibleMarginPx": 13,
       "roughHeelDifferencePxGeneratedOrder": [
         47.0,
-        25.0,
+        22.0,
         3.0,
-        -54.0,
-        -23.6,
+        -40.8,
+        -26.0,
         28.0,
         3.0,
         46.0
       ],
-      "runtimeApplied": false
+      "runtimeApplied": false,
+      "rearActionSourceFrame1Based": 4,
+      "rearAction": "offer"
     },
     {
       "id": "rocket",
       "name": "로켓병",
-      "motion": "어깨 장비 준비",
+      "motion": "전방 조준·자세 고정",
       "designSource": "approved-soldier-sd.png",
       "state": "REVIEW_REQUIRED",
       "assets": {
@@ -668,9 +678,9 @@
         },
         "rearAdvance": {
           "path": "rocket/rear-advance-4x2.png",
-          "bytes": 1157705,
-          "sha256": "ac6d7141600ddfd10282d8b67c103382a2a3cb54e1c9e67eb0be638e596a5e10",
-          "gitBlobSha": "a3653c49d02830d95efeda59404bdbb9b88033c4",
+          "bytes": 1089140,
+          "sha256": "af624ee0a03877d0396a3b51e9e6812f48b21bda2fdc0aacc509980a7a52b795",
+          "gitBlobSha": "8bea3d0388182a7dac140490e29d7f9452cbb8c8",
           "size": [
             1774,
             887
@@ -741,28 +751,31 @@
         1,
         2,
         3,
+        4,
         5,
         6,
         7,
-        4,
         8
       ],
       "frameCount": 8,
       "previewFps": 10,
       "distinctFrameCount": 8,
-      "minVisibleMarginPx": 10,
+      "minVisibleMarginPx": 8,
       "frontMinVisibleMarginPx": 13,
       "roughHeelDifferencePxGeneratedOrder": [
-        48.8,
+        40.9,
         18.0,
-        0.0,
-        44.0,
+        -1.0,
+        43.0,
+        -4.0,
         -6.0,
-        -3.0,
         0.0,
         44.0
       ],
-      "runtimeApplied": false
+      "runtimeApplied": false,
+      "rearActionSourceFrame1Based": 4,
+      "rearAction": "brace"
     }
-  ]
+  ],
+  "rearRevision": "v2-north-and-recoil"
 }
