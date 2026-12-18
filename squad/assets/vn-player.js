@@ -1,3 +1,30 @@
+/* 그림 미리 받기 · 디코딩: 화면에 붙이기 전에 준비해 두면 이야기 배경·마을 원화가 늦게 뜨지 않는다.
+   같은 주소는 한 번만 받고, 최근 KEEP장만 붙잡아 둔다(오래된 것은 브라우저가 알아서 놓는다).
+   실패한 주소는 기억하지 않는다 — 다음에 다시 시도한다. 엔진·저장과 무관한 표현 계층 도우미.
+   vn-player.js는 검수용 단독 HTML에 그대로 들어가므로(import 없음) 여기에 둔다. 마을(main.js)도 같은 것을 쓴다. */
+const KEEP = 16;
+const held = new Map();
+
+export function warmImage(src) {
+  if (!src || typeof src !== 'string' || typeof Image !== 'function') return Promise.resolve(false);
+  const hit = held.get(src);
+  if (hit) { held.delete(src); held.set(src, hit); return hit.ready; }
+  const img = new Image();
+  img.decoding = 'async';
+  const loaded = new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; });
+  img.src = src;
+  const ready = (typeof img.decode === 'function' ? img.decode().catch(() => loaded) : loaded)
+    .then(() => true, () => { if (held.get(src)?.img === img) held.delete(src); return false; });
+  held.set(src, { img, ready });
+  while (held.size > KEEP) held.delete(held.keys().next().value);
+  return ready;
+}
+
+export const warmImages = (srcs) => Promise.all([...new Set((srcs || []).filter(Boolean))].map(warmImage));
+
+/* 기다려도 ms를 넘기지 않는다 — 느린 망에서도 화면은 멈추지 않는다 */
+const within = (promise, ms) => Promise.race([promise, new Promise((r) => setTimeout(r, ms, false))]);
+
 // Shared VN presentation. The caller owns commands, persistence and asset visibility.
 // The authored general/king form keys identify bosses independently of scene IDs.
 const isVNBoss = actor => /^fullbody\.[^.]+\.vn\.(?:general|king)$/.test(actor?.art??'');
@@ -12,7 +39,17 @@ export function selectVNVisual(visual, who, previousActor) {
     ??boss;
   return {...visual,actors:[{...chosen,slot:'center'}]};
 }
-export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true, transformVisual = visual => visual}) {
+// Every image a visual may show: background, CG and each actor with its fallback (motion renditions stay lazy).
+export function visualImages(visual, resolve) {
+  if (!visual) return [];
+  const keys = [visual.background !== 'black' && visual.background, visual.cg,
+    ...(visual.cg ? [] : (visual.actors ?? []).flatMap(a => [a.art, a.fallbackArt]))];
+  return [...new Set(keys.filter(Boolean).map(k => resolve(k)).filter(src => typeof src === 'string'))];
+}
+// A new visual is decoded off-stage and swapped in whole, so the stage never flashes empty between beats.
+// Waiting is capped; a slow image then appears on its own as before.
+const SWAP_WAIT = 1200, LOADING_AFTER = 150, PEEK_AHEAD = 3;
+export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true, transformVisual = visual => visual, peek = null}) {
   root.classList.add('vn');
   root.innerHTML = `<div class="vn-stage" aria-hidden="true"></div>
     <header class="vn-toolbar"><small class="vn-tag" hidden></small>
@@ -29,7 +66,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
   const $ = s => root.querySelector(s);
   const dialogue=$('.vn-text'), stage=$('.vn-stage'), options=$('.vn-options'), status=$('.vn-status'), next=$('[data-vn=next]'), skip=$('[data-vn=skip]');
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let pending=false, destroyed=false, visualKey=null, motionTimer=0, dialogueKey=null;
+  let pending=false, destroyed=false, visualKey=null, motionTimer=0, dialogueKey=null, loadingTimer=0, speakFrame=null;
   let castScope=null, previousActor=null;
   let auto=false, autoTimer=0, logScope=null;
   const seen=new Map(), autoButton=$('[data-vn=auto]'), logButton=$('[data-vn=log]'), log=$('.vn-log');
@@ -47,7 +84,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
   const allowMotion=()=>!document.hidden&&!lowMotion()&&(!respectReducedMotion||!media.matches);
   function stopMotion(){clearTimeout(motionTimer);motionTimer=0;}
   const safeName = id => id==='narr' ? '' : name(id) || '';
-  function picture(className, key, motionKey, fallbackKey) {
+  function picture(className, key, motionKey, fallbackKey, parent=stage, starts=null) {
     const fallback = fallbackKey && resolve(fallbackKey);
     const src = (key && resolve(key)) || fallback;
     if (!src) return;
@@ -92,8 +129,8 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
       img.remove();
     };
     img.src=(sheet?src:motion) || src;
-    stage.append(img);
-    if(sheet)startSheet();
+    parent.append(img);
+    if(sheet){if(starts)starts.push(startSheet);else startSheet();}
     return img;
   }
   function renderVisual(frame, scope) {
@@ -105,45 +142,65 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
       ??null;
     const code=JSON.stringify([v,allowMotion()]);
     root.dataset.cast=v?.cg?'cg':String(Math.min(2,v?.actors?.length??0));
+    speakFrame=frame;
     if(code!==visualKey){
-      stopMotion();
-      stage.replaceChildren();
       visualKey=code;
       const bg=v?.background, cg=v?.cg;
-      stage.classList.toggle('vn-black',bg==='black'&&!cg);
-      if(bg!=='black')picture('vn-bg',bg);
-      if(cg) picture('vn-cg',cg);
+      const next=document.createDocumentFragment(), starts=[];
+      if(bg!=='black')picture('vn-bg',bg,null,null,next,starts);
+      if(cg) picture('vn-cg',cg,null,null,next,starts);
       else {
         let motionUsed=false;
         for(const a of v?.actors??[]){
           const motion=!motionUsed && a.motion;
           // Boss form keys come from the existing approved art contract, not scene IDs.
           const boss=isVNBoss(a);
-          const img=picture('vn-actor vn-'+a.slot+(boss?' vn-boss':''),a.art,motion,a.fallbackArt);
+          const img=picture('vn-actor vn-'+a.slot+(boss?' vn-boss':''),a.art,motion,a.fallbackArt,next,starts);
           if(img){ img.dataset.actor=a.who; motionUsed ||= !!motion; }
         }
       }
-      // Optional native one-shot CG. The ordinary visual remains visible
-      // while loading, on error, and when motion is disabled.
-      if (v?.cgMotion && allowMotion()) {
-        const src = resolve(v.cgMotion);
-        if (src) {
-          const img = document.createElement('img');
-          img.className = 'vn-cg';
-          img.alt = '';
-          img.decoding = 'async';
-          img.style.zIndex = '1';
-          img.onload = () => {
-            if (!destroyed && visualKey === code && allowMotion()
-                && stage.lastElementChild === img) img.hidden = false;
-          };
-          img.onerror = () => img.remove();
-          img.hidden = true;
-          stage.append(img);
-          img.src = src;
+      const swap=()=>{
+        if(destroyed||visualKey!==code)return;
+        clearTimeout(loadingTimer);loadingTimer=0;root.classList.remove('vn-loading');
+        stopMotion();
+        stage.classList.toggle('vn-black',bg==='black'&&!cg);
+        stage.replaceChildren(next);
+        for(const start of starts)start();
+        // Optional native one-shot CG. The ordinary visual remains visible
+        // while loading, on error, and when motion is disabled.
+        if (v?.cgMotion && allowMotion()) {
+          const src = resolve(v.cgMotion);
+          if (src) {
+            const img = document.createElement('img');
+            img.className = 'vn-cg';
+            img.alt = '';
+            img.decoding = 'async';
+            img.style.zIndex = '1';
+            img.onload = () => {
+              if (!destroyed && visualKey === code && allowMotion()
+                  && stage.lastElementChild === img) img.hidden = false;
+            };
+            img.onerror = () => img.remove();
+            img.hidden = true;
+            stage.append(img);
+            img.src = src;
+          }
         }
+        markSpeaker();
+      };
+      const imgs=Array.from(next.querySelectorAll('img'));
+      if(imgs.every(img=>img.complete&&img.naturalWidth>0))swap();
+      else {
+        // The previous beat stays on screen meanwhile; an empty stage shows a short loading note.
+        clearTimeout(loadingTimer);
+        if(!stage.childElementCount)loadingTimer=setTimeout(()=>{if(!destroyed&&visualKey===code)root.classList.add('vn-loading');},LOADING_AFTER);
+        within(Promise.all(imgs.map(img=>typeof img.decode==='function'?img.decode().catch(()=>{}):null)),SWAP_WAIT).then(swap);
       }
     }
+    markSpeaker();
+  }
+  function markSpeaker() {
+    const frame=speakFrame;
     const actors=Array.from(stage.querySelectorAll('[data-actor]'));
     const speaker=actors.find(img=>img.dataset.actor===frame?.who&&frame?.who!=='narr');
     for(const img of actors){
@@ -151,9 +208,19 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
       img.classList.toggle('vn-listening',actors.length===2&&!!speaker&&img!==speaker);
     }
   }
+  // Warm the next few beats so a background or portrait change is already decoded when the player taps.
+  function prefetch() {
+    if(!peek||destroyed)return;
+    for(let k=1;k<=PEEK_AHEAD;k++){
+      const f=peek(k);
+      if(!f)break;
+      warmImages(visualImages(transformVisual(f.visual,f),resolve));
+    }
+  }
   function render() {
     const a=read(), frame=a?.frame;
     renderVisual(frame,JSON.stringify([a?.occurrenceId,a?.sessionId]));
+    prefetch();
     $('.vn-tag').textContent=a ? `${a.title} · ${Math.min(a.cursor+1,a.length)}/${a.length}` : '장면 끝';
     const speaker=$('.vn-who'), speakerName=safeName(frame?.who);
     speaker.textContent=speakerName;
@@ -243,5 +310,5 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
   media.addEventListener?.('change',render);
   document.addEventListener('visibilitychange',render);
   render();
-  return {render,advance(){if(!log.hidden||pending||next.hidden)return;nextBeat(read());},escape(){if(!log.hidden){toggleLog(false);return true;}return false;},destroy(){destroyed=true;stopAuto();stopMotion();root.removeEventListener('click',click);root.removeEventListener('keydown',keydown);media.removeEventListener?.('change',render);document.removeEventListener('visibilitychange',render);root.classList.remove('vn');root.replaceChildren();}};
+  return {render,advance(){if(!log.hidden||pending||next.hidden)return;nextBeat(read());},escape(){if(!log.hidden){toggleLog(false);return true;}return false;},destroy(){destroyed=true;stopAuto();stopMotion();clearTimeout(loadingTimer);root.classList.remove('vn-loading');root.removeEventListener('click',click);root.removeEventListener('keydown',keydown);media.removeEventListener?.('change',render);document.removeEventListener('visibilitychange',render);root.classList.remove('vn');root.replaceChildren();}};
 }

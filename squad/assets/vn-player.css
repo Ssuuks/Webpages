@@ -72,3 +72,5 @@
 .vn-log header>strong{display:flex;align-items:center;gap:.55rem;font-family:Georgia,"Noto Serif KR",serif;font-size:1.25rem;color:#ffe0a4}
 .vn-log header>strong:before{content:"";width:2.5rem;height:2.5rem;background:url("./vn-ui/archive-seal.svg") center / contain no-repeat}
 .vn-log-list p{margin:.4rem 0;padding:.7rem 1rem;background:url("./vn-ui/record-card.svg") center / 100% 100% no-repeat;border:0}
+/* Shown only while the first picture of a scene is still decoding (vn-player LOADING_AFTER). */
+.vn.vn-loading .vn-stage:before{content:"불러오는 중…";position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:3;color:#fff9ebcc;font-size:.95rem;letter-spacing:.02em}
