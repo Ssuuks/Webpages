@@ -206,13 +206,6 @@
 [data-camp] .town-camp-shortcut .nudge {
   box-shadow:none; top:3px; right:4px; background:#fa7753; border:1px solid #ffe2a3;
 }
-[data-camp] button:focus-visible { outline:2px solid #fff1be; outline-offset:-2px }
-#scrTown[data-camp] #btnPlay:focus-visible {
-  outline:none; filter:drop-shadow(0 1px 0 #fff5ce) drop-shadow(0 -1px 0 #fff5ce);
-}
-@media (forced-colors:active) {
-  #scrTown[data-camp] #btnPlay:focus-visible { outline:2px solid Highlight }
-}
 @media (max-height:700px) {
 
   [data-camp] .town-res > span { font-size:12px; min-height:22px; padding:1px 4px }
@@ -291,9 +284,6 @@
   position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
 }
 #scrTown[data-camp] .town-dock #btnPlay .hud-art { display:none }
-#scrTown[data-camp] .town-dock :is(button:focus-visible) {
-  outline:2px solid #fff0c6; outline-offset:-2px; filter:none;
-}
 #scrTown[data-camp] .camp-pin span {
   display:flex; align-items:center; justify-content:center;
   width:112px; min-width:112px; height:29px; padding:0 12px;

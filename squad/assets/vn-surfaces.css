@@ -60,5 +60,4 @@
 #scrJoin .join-details .skill-box small{color:#c7d5eb;font-size:.76rem}
 #scrJoin .join-details .skill-box em{color:#bde3cc}
 #scrJoin.join-inspecting #joinInspect{font-size:clamp(.78rem,3.5vw,1rem)}
-:is(#scrPast,#scrRoll,#scrEnding) button:focus-visible,#scrJoin .join-details:focus-visible{outline:2px solid #ffe4ac;outline-offset:2px}
 @media(max-height:620px){#scrEnding .ending{justify-content:safe start;gap:.45rem}#scrEnding .ending:before{height:clamp(4.5rem,14dvh,6rem)}#scrEnding #endStats>div{min-height:55px;padding:.4rem .75rem}#scrEnding #endNextInfo,#scrEnding #endEndlessInfo{font-size:.77rem;padding:.35rem .5rem}}
