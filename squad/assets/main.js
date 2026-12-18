@@ -4271,7 +4271,10 @@ async function finishNow(onWriteFailure) {
   if (egg) lines.push(['부품', `+${v.parts} (대왕 첫 격파)`]);
   if (joined2.length) lines.push(['새 대장 합류', joined2.map((id) => HEROES[id].name).join(', ')]);
   if (newMates.length) lines.push(['새 동료 합류', `${newMates.map((id) => MATES[id].name).join(', ')} — 동료 숙소에서 만나요`]);
-  if (newAmmo.length) lines.push(['새 탄종 열림', newAmmo.map(ammoName).join(', ') + ' — 강화 화면에서 골라요']);
+  const newCampaignAmmo = newAmmo.filter(id => !AMMO[id].b2);
+  const newExpeditionAmmo = newAmmo.filter(id => AMMO[id].b2);
+  if (newCampaignAmmo.length) lines.push(['새 탄종 열림', newCampaignAmmo.map(ammoName).join(', ') + ' — 강화 화면에서 골라요']);
+  if (newExpeditionAmmo.length) lines.push(['새 탄종 열림', newExpeditionAmmo.map(ammoName).join(', ') + ' — 무한모드 편성에서 골라요']);
   if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' — 강화 화면에서 골라요(무한모드)']);
   const leadId = s.hero && s.hero.id;
   if (leadId && MATES[leadId]) {

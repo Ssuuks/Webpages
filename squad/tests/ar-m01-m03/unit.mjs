@@ -40,6 +40,20 @@ test('M01 campaign reward vectors equal legacy star, coin, first-part and joy po
   assert.ok(order.indexOf('M03:sync-defense')<order.indexOf('M05:campaign-finished'));
  }
 });
+test('corrosion notification skips the C1 160-star milestone and fires once when C2-P04 opens',()=>{
+ const c1=level(1,54);
+ c1.stars=Object.fromEntries(Array.from({length:53},(_,i)=>[i+1,3]));
+ c1.ammoSeen=159;
+ const before=must(planCampaignSettlement(c1,campaign(1,54),{...terms,support:true}));
+ assert.ok(!before.result.newAmmo.includes('acid'));
+ const c2=level(2,30);
+ const fail=must(planCampaignSettlement(c2,campaign(2,30,'lost'),terms));
+ assert.ok(!fail.result.newAmmo.includes('acid'));
+ const win=must(planCampaignSettlement(c2,campaign(2,30),terms));
+ assert.ok(win.result.newAmmo.includes('acid'));
+ const replay=must(planCampaignSettlement(win.progress,{...campaign(2,30),runId:'c2-p03-repeat'},terms));
+ assert.ok(!replay.result.newAmmo.includes('acid'));
+});
 test('M01 campaign first clear, replay, loss, quit and receipt',()=>{
  const p=level(2,10),f=campaign(2,10),a=must(planCampaignSettlement(p,f,terms));
  assert.equal(a.result.parts,CALL.egg);assert.equal(a.progress.cyc[2].maxL,11);
