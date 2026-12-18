@@ -189,6 +189,7 @@ export function buildSheets(E) {
     schema: 'bt-sprite-standard/1', role: 'STANDARD_REFERENCE',
     note: '제작 표준 참조 스프라이트(막대·단순 몸). 제품 binding·READY·APPROVED_ASSET 아님. 규격: squad/work/product-design/BT-SPRITE-SPEC.md, 생성: node squad/tools/bt-sprite.mjs',
     pitchDeg: PITCH, bones: BONES, spec: SPEC, generator: 'squad/tools/bt-sprite.mjs',
+    candidateReview: 'grid11/frames.json',
     sheets: manifest,
   };
   out.set(`${STD_DIR}/manifest.json`, Buffer.from(JSON.stringify(m, null, 1) + '\n'));

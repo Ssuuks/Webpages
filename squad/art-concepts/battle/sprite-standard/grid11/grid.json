@@ -1,0 +1,9 @@
+{
+ "candidate":true,"cell":[18,22],"scale":3,"anchor":[27,63],
+ "axis":9,"H":18,"crown":3,"chin":9,"waistGuide":12,"pelvis":14,"knee":17,"ankle":19,"sole":21,
+ "skull":[5,3,8,6],"cheeks":6,"eyeY":7,"shoulders":8,"ankleWidth":2,
+ "hairMax":{"short":[10,9],"long":[14,14]},"decorationTop":2,
+ "skullRows":"..oooo../.ohhhho./ohhhhhho/ohhhhhho/ohhhhhho/.ohhhho.",
+ "faceRows":".ssss./ssssss/ssssss/.suus.",
+ "legRows":"otttto/otkoto/obbobo/oBbobo/.boob./oBoobo/ooo.oo"
+}

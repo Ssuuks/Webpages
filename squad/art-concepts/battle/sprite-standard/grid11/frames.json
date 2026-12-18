@@ -1,0 +1,3028 @@
+{
+ "grid": {
+  "candidate": true,
+  "cell": [
+   18,
+   22
+  ],
+  "scale": 3,
+  "anchor": [
+   27,
+   63
+  ],
+  "axis": 9,
+  "H": 18,
+  "crown": 3,
+  "chin": 9,
+  "waistGuide": 12,
+  "pelvis": 14,
+  "knee": 17,
+  "ankle": 19,
+  "sole": 21,
+  "skull": [
+   5,
+   3,
+   8,
+   6
+  ],
+  "cheeks": 6,
+  "eyeY": 7,
+  "shoulders": 8,
+  "ankleWidth": 2,
+  "hairMax": {
+   "short": [
+    10,
+    9
+   ],
+   "long": [
+    14,
+    14
+   ]
+  },
+  "decorationTop": 2,
+  "skullRows": "..oooo../.ohhhho./ohhhhhho/ohhhhhho/ohhhhhho/.ohhhho.",
+  "faceRows": ".ssss./ssssss/ssssss/.suus.",
+  "legRows": "otttto/otkoto/obbobo/oBbobo/.boob./oBoobo/ooo.oo"
+ },
+ "sources": {
+  "mungchi": [
+   "art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/mungchi/basic-v05.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/mungchi/gear-v05.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/mungchi/combat-v05.png"
+  ],
+  "fox": [
+   "art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/fox/basic-v06.png",
+   "art-concepts/bg3-sd-roster-v2/weapons/05-moru.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/fox/combat-v06.png"
+  ],
+  "bori": [
+   "art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/bori/basic-v01.png",
+   "art-concepts/bg3-sd-roster-v2/weapons/02-bori.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/bori/combat-v02.png"
+  ],
+  "nabi": [
+   "art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/nabi/basic-v05-headfit.png",
+   "art-concepts/bg3-sd-roster-v2/weapons/03-nabi.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/nabi/combat-v05-headfit.png"
+  ],
+  "penguin": [
+   "art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/penguin/basic-v05.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/penguin/gear-radio-v05.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/penguin/combat-v05.png"
+  ],
+  "cat": [
+   "art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/cat/basic-v05-facefit.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/cat/gear-crossbow-v05.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/cat/combat-v05-facefit.png"
+  ],
+  "sprite": [
+   "art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/sprite/basic-v05.png"
+  ],
+  "newt": [
+   "art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/newt/basic-v05.png",
+   "art-concepts/bg3-sd-roster-v2/weapons/07-yeongcha.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/newt/combat-v05-canon.png"
+  ],
+  "puppy": [
+   "art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/puppy/basic-v05.png"
+  ],
+  "eutteum": [
+   "art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/eutteum/basic-v05.png",
+   "art-concepts/bg3-sd-roster-v2/weapons/04-eutteum.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/eutteum/combat-v05.png"
+  ],
+  "click": [
+   "art-concepts/br-character/click/click-fullbody-v15-transparent.png",
+   "art-concepts/bg3-sd-roster-v2/heroes/click/basic-v05.png"
+  ]
+ },
+ "matrices": "pixels.py",
+ "generator": "build.py",
+ "heroes": {
+  "mungchi": {
+   "hair": "short",
+   "backMaskSize": [
+    10,
+    7
+   ],
+   "baseBounds": [
+    4,
+    2,
+    17,
+    21
+   ],
+   "views": {
+    "file": "mungchi-views.png",
+    "frames": [
+     {
+      "name": "base",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "DOWN",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "UP",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "LEFT",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "RIGHT",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "walk": {
+    "file": "mungchi-walk.png",
+    "frames": [
+     {
+      "name": "walk1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "attack": {
+    "file": "mungchi-attack.png",
+    "frames": [
+     {
+      "name": "attack1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": [
+       14,
+       6
+      ],
+      "effect": null
+     },
+     {
+      "name": "attack4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": [
+       14,
+       6
+      ],
+      "effect": null
+     },
+     {
+      "name": "attack7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   }
+  },
+  "fox": {
+   "hair": "long",
+   "backMaskSize": [
+    12,
+    8
+   ],
+   "baseBounds": [
+    2,
+    3,
+    15,
+    21
+   ],
+   "views": {
+    "file": "fox-views.png",
+    "frames": [
+     {
+      "name": "base",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "DOWN",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "UP",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "LEFT",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "RIGHT",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "walk": {
+    "file": "fox-walk.png",
+    "frames": [
+     {
+      "name": "walk1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "attack": {
+    "file": "fox-attack.png",
+    "frames": [
+     {
+      "name": "attack1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": [
+       3,
+       5
+      ]
+     },
+     {
+      "name": "attack4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": [
+       13,
+       5
+      ]
+     },
+     {
+      "name": "attack7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   }
+  },
+  "bori": {
+   "hair": "long",
+   "backMaskSize": [
+    14,
+    10
+   ],
+   "baseBounds": [
+    2,
+    2,
+    16,
+    21
+   ],
+   "views": {
+    "file": "bori-views.png",
+    "frames": [
+     {
+      "name": "base",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "DOWN",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "UP",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "LEFT",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "RIGHT",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "walk": {
+    "file": "bori-walk.png",
+    "frames": [
+     {
+      "name": "walk1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "attack": {
+    "file": "bori-attack.png",
+    "frames": [
+     {
+      "name": "attack1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": [
+       13,
+       5
+      ],
+      "effect": null
+     },
+     {
+      "name": "attack4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": [
+       13,
+       5
+      ],
+      "effect": null
+     },
+     {
+      "name": "attack7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   }
+  },
+  "nabi": {
+   "hair": "long",
+   "backMaskSize": [
+    12,
+    12
+   ],
+   "baseBounds": [
+    3,
+    3,
+    15,
+    21
+   ],
+   "views": {
+    "file": "nabi-views.png",
+    "frames": [
+     {
+      "name": "base",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "DOWN",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "UP",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "LEFT",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "RIGHT",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "walk": {
+    "file": "nabi-walk.png",
+    "frames": [
+     {
+      "name": "walk1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "attack": {
+    "file": "nabi-attack.png",
+    "frames": [
+     {
+      "name": "attack1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": [
+       15,
+       1
+      ],
+      "effect": null
+     },
+     {
+      "name": "attack4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": [
+       15,
+       1
+      ],
+      "effect": null
+     },
+     {
+      "name": "attack7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   }
+  },
+  "penguin": {
+   "hair": "short",
+   "backMaskSize": [
+    10,
+    8
+   ],
+   "baseBounds": [
+    3,
+    2,
+    15,
+    21
+   ],
+   "views": {
+    "file": "penguin-views.png",
+    "frames": [
+     {
+      "name": "base",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "DOWN",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "UP",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "LEFT",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "RIGHT",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "walk": {
+    "file": "penguin-walk.png",
+    "frames": [
+     {
+      "name": "walk1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "attack": {
+    "file": "penguin-attack.png",
+    "frames": [
+     {
+      "name": "attack1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": [
+       4,
+       7
+      ]
+     },
+     {
+      "name": "attack4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": [
+       4,
+       7
+      ]
+     },
+     {
+      "name": "attack7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   }
+  },
+  "cat": {
+   "hair": "short",
+   "backMaskSize": [
+    10,
+    8
+   ],
+   "baseBounds": [
+    4,
+    3,
+    14,
+    21
+   ],
+   "views": {
+    "file": "cat-views.png",
+    "frames": [
+     {
+      "name": "base",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "DOWN",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "UP",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "LEFT",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "RIGHT",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "walk": {
+    "file": "cat-walk.png",
+    "frames": [
+     {
+      "name": "walk1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "attack": {
+    "file": "cat-attack.png",
+    "frames": [
+     {
+      "name": "attack1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": [
+       12,
+       4
+      ],
+      "effect": null
+     },
+     {
+      "name": "attack4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": [
+       12,
+       4
+      ],
+      "effect": null
+     },
+     {
+      "name": "attack7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   }
+  },
+  "sprite": {
+   "hair": "long",
+   "backMaskSize": [
+    12,
+    11
+   ],
+   "baseBounds": [
+    3,
+    3,
+    15,
+    21
+   ],
+   "views": {
+    "file": "sprite-views.png",
+    "frames": [
+     {
+      "name": "base",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "DOWN",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "UP",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "LEFT",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "RIGHT",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "walk": {
+    "file": "sprite-walk.png",
+    "frames": [
+     {
+      "name": "walk1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "attack": {
+    "file": "sprite-attack.png",
+    "frames": [
+     {
+      "name": "attack1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": [
+       13,
+       7
+      ]
+     },
+     {
+      "name": "attack4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": [
+       13,
+       7
+      ]
+     },
+     {
+      "name": "attack7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   }
+  },
+  "newt": {
+   "hair": "short",
+   "backMaskSize": [
+    10,
+    8
+   ],
+   "baseBounds": [
+    3,
+    2,
+    15,
+    21
+   ],
+   "views": {
+    "file": "newt-views.png",
+    "frames": [
+     {
+      "name": "base",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "DOWN",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "UP",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "LEFT",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "RIGHT",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "walk": {
+    "file": "newt-walk.png",
+    "frames": [
+     {
+      "name": "walk1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "attack": {
+    "file": "newt-attack.png",
+    "frames": [
+     {
+      "name": "attack1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": [
+       13,
+       8
+      ]
+     },
+     {
+      "name": "attack4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": [
+       13,
+       8
+      ]
+     },
+     {
+      "name": "attack7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   }
+  },
+  "puppy": {
+   "hair": "long",
+   "backMaskSize": [
+    14,
+    10
+   ],
+   "baseBounds": [
+    2,
+    2,
+    16,
+    21
+   ],
+   "views": {
+    "file": "puppy-views.png",
+    "frames": [
+     {
+      "name": "base",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "DOWN",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "UP",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "LEFT",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "RIGHT",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "walk": {
+    "file": "puppy-walk.png",
+    "frames": [
+     {
+      "name": "walk1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "attack": {
+    "file": "puppy-attack.png",
+    "frames": [
+     {
+      "name": "attack1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": [
+       13,
+       7
+      ]
+     },
+     {
+      "name": "attack4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": [
+       13,
+       7
+      ]
+     },
+     {
+      "name": "attack7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   }
+  },
+  "eutteum": {
+   "hair": "long",
+   "backMaskSize": [
+    13,
+    9
+   ],
+   "baseBounds": [
+    4,
+    2,
+    16,
+    21
+   ],
+   "views": {
+    "file": "eutteum-views.png",
+    "frames": [
+     {
+      "name": "base",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "DOWN",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "UP",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "LEFT",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "RIGHT",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "walk": {
+    "file": "eutteum-walk.png",
+    "frames": [
+     {
+      "name": "walk1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "attack": {
+    "file": "eutteum-attack.png",
+    "frames": [
+     {
+      "name": "attack1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": [
+       12,
+       5
+      ],
+      "effect": null
+     },
+     {
+      "name": "attack4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": [
+       12,
+       5
+      ],
+      "effect": null
+     },
+     {
+      "name": "attack7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   }
+  },
+  "click": {
+   "hair": "short",
+   "backMaskSize": [
+    10,
+    8
+   ],
+   "baseBounds": [
+    4,
+    3,
+    14,
+    21
+   ],
+   "views": {
+    "file": "click-views.png",
+    "frames": [
+     {
+      "name": "base",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "DOWN",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "UP",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "LEFT",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "RIGHT",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "walk": {
+    "file": "click-walk.png",
+    "frames": [
+     {
+      "name": "walk1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "walk8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   },
+   "attack": {
+    "file": "click-attack.png",
+    "frames": [
+     {
+      "name": "attack1",
+      "rect": [
+       0,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack2",
+      "rect": [
+       54,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack3",
+      "rect": [
+       108,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": [
+       13,
+       7
+      ]
+     },
+     {
+      "name": "attack4",
+      "rect": [
+       162,
+       0,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack5",
+      "rect": [
+       0,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack6",
+      "rect": [
+       54,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": [
+       13,
+       7
+      ]
+     },
+     {
+      "name": "attack7",
+      "rect": [
+       108,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     },
+     {
+      "name": "attack8",
+      "rect": [
+       162,
+       66,
+       54,
+       66
+      ],
+      "muzzle": null,
+      "effect": null
+     }
+    ]
+   }
+  }
+ }
+}

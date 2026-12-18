@@ -63,6 +63,7 @@
  ],
  "spec": "squad/work/product-design/BT-SPRITE-SPEC.md",
  "generator": "squad/tools/bt-sprite.mjs",
+ "candidateReview": "grid11/frames.json",
  "sheets": [
   {
    "sheet": "soldier",

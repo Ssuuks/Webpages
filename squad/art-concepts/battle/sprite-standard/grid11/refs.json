@@ -1,0 +1,62 @@
+{
+  "mungchi": [
+    "art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/mungchi/basic-v05.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/mungchi/gear-v05.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/mungchi/combat-v05.png"
+  ],
+  "fox": [
+    "art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/fox/basic-v06.png",
+    "art-concepts/bg3-sd-roster-v2/weapons/05-moru.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/fox/combat-v06.png"
+  ],
+  "bori": [
+    "art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/bori/basic-v01.png",
+    "art-concepts/bg3-sd-roster-v2/weapons/02-bori.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/bori/combat-v02.png"
+  ],
+  "nabi": [
+    "art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/nabi/basic-v05-headfit.png",
+    "art-concepts/bg3-sd-roster-v2/weapons/03-nabi.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/nabi/combat-v05-headfit.png"
+  ],
+  "penguin": [
+    "art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/penguin/basic-v05.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/penguin/gear-radio-v05.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/penguin/combat-v05.png"
+  ],
+  "cat": [
+    "art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/cat/basic-v05-facefit.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/cat/gear-crossbow-v05.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/cat/combat-v05-facefit.png"
+  ],
+  "sprite": [
+    "art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/sprite/basic-v05.png"
+  ],
+  "newt": [
+    "art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/newt/basic-v05.png",
+    "art-concepts/bg3-sd-roster-v2/weapons/07-yeongcha.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/newt/combat-v05-canon.png"
+  ],
+  "puppy": [
+    "art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/puppy/basic-v05.png"
+  ],
+  "eutteum": [
+    "art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/eutteum/basic-v05.png",
+    "art-concepts/bg3-sd-roster-v2/weapons/04-eutteum.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/eutteum/combat-v05.png"
+  ],
+  "click": [
+    "art-concepts/br-character/click/click-fullbody-v15-transparent.png",
+    "art-concepts/bg3-sd-roster-v2/heroes/click/basic-v05.png"
+  ]
+}
