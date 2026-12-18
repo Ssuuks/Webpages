@@ -51,8 +51,9 @@ finals = [
 ]
 cases = [
     {"name": "prologue", "scene": "prologue", "sizes": all_sizes, "steps": [
-        {"text": "검은 화면", "background": "black", "actors": []},
+        {"text": "서른아홉", "background": "black", "actors": [], "first": True},
         {"text": "눈을 뜨자", "background": "camp", "actor": "mungchi"},
+        {"text": "사람들이 환호하며 달려 나간다", "background": "camp", "count": 0},
     ]},
     {"name": "raid-form", "scene": "raid_form", "sizes": all_sizes, "steps": [
         {"text": "바리케이드를 놓을 자리", "background": "town-plaza", "actor": "resident"},
@@ -134,6 +135,8 @@ try:
                 expect(page.locator("#storyVN")).to_be_visible()
                 expect(page.locator("#storyVN .vn-panel")).to_be_visible()
                 for index, step in enumerate(case["steps"]):
+                    if step.get("first"):
+                        expect(page.locator("#storyVN .vn-text")).to_contain_text(step["text"])
                     for _ in range(80):
                         if step["text"] in (page.locator("#storyVN .vn-text").text_content() or ""):
                             break
