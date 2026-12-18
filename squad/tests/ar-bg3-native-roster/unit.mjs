@@ -8,7 +8,7 @@ test('production avoids eagerly decoding unselected bosses and does not enable h
  const a=createNativePixelGrid();
  assert.equal(a.names().length,43);
  assert.equal(a.boot().length,8);
- assert.equal(a.common().length,16);
+ assert.equal(a.common().length,17);
  assert.deepEqual(a.loaded,[]);
  for(const b of BIOMES){
    assert.equal(a.byBiome(b).length,3);
