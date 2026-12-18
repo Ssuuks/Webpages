@@ -1,5 +1,13 @@
 import {createRenderer} from '../render.js';
-import {hero64Source as boriHero64Source} from './hero64/bori.js';
+import {hero64Source as mungchiHero64} from './hero64/mungchi.js';
+import {hero64Source as boriHero64} from './hero64/bori.js';
+import {hero64Source as nabiHero64} from './hero64/nabi.js';
+import {hero64Source as foxHero64} from './hero64/fox.js';
+import {hero64Source as penguinHero64} from './hero64/penguin.js';
+import {hero64Source as catHero64} from './hero64/cat.js';
+import {hero64Source as spriteHero64} from './hero64/sprite.js';
+import {hero64Source as newtHero64} from './hero64/newt.js';
+import {hero64Source as puppyHero64} from './hero64/puppy.js';
 import {matrixHDSource} from './matrix.js';
 import {createHDSource} from './hd.js';
 import {infantrySource,shotgunInfantrySource} from './bg3-infantry.js';
@@ -31,10 +39,13 @@ export function createBG3MatrixSource(sheets={}, {loadTerrainImage,fieldArt=fals
     failed:[],
   };
 }
-// Product matrix overrides. BG3 hero dot pilot: Bori only (hero64, #531 canon).
+// Product matrix overrides. BG3 hero dots (hero64, #531 canon mapped onto the grid):
+// the nine battle heroes. 으뜸·딸깍 have dots (assets/pix/hero64) but are not in HERO_ART yet.
+const HERO64_SOURCES={mungchi:mungchiHero64,bori:boriHero64,nabi:nabiHero64,fox:foxHero64,penguin:penguinHero64,cat:catHero64,sprite:spriteHero64,newt:newtHero64,puppy:puppyHero64};
+export const HERO64_BATTLE_IDS=Object.freeze(Object.keys(HERO64_SOURCES));
 // heroDot=false keeps the procedural hero sheets (Test Lab old/new comparison only).
 export function productBattleSheets({productVfx=true,heroDot=true}={}) {
-  return {...(productVfx?{bg3_shotgun_soldier:shotgunInfantrySource()}:{}),...(heroDot?{hero_bori:boriHero64Source()}:{})};
+  return {...(productVfx?{bg3_shotgun_soldier:shotgunInfantrySource()}:{}),...(heroDot?Object.fromEntries(HERO64_BATTLE_IDS.map(id=>[`hero_${id}`,HERO64_SOURCES[id]()])):{})};
 }
 export function createProductBattleRenderer(canvas,{legacy=false,productVfx=true,heroDot=true}={}) {
   if(legacy)return createRenderer(canvas,{productVfx});

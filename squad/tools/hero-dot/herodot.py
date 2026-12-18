@@ -136,7 +136,7 @@ def cmd_build(hero_id):
         'engine': {'format': 'bg3-hero64', 'cell': CELL, 'anchor': list(CELL_ANCHOR), 'scale': SCALE,
                    'module': cfg['engineModule']},
         'rear': {'rectsPxHalfOpen': rf['rectsPxHalfOpen'], 'playbackOrder': rf['playbackOrder'], 'fps': rf['fps'],
-                 'frames': [{'frame': i + 1, 'muzzleMaster': list(named[f'rear:{i + 1}']['muzzle']),
+                 'frames': [{'frame': i + 1, 'muzzleMaster': named[f'rear:{i + 1}']['muzzle'] and list(named[f'rear:{i + 1}']['muzzle']),
                              'muzzleCell': cell_muzzle(named[f'rear:{i + 1}']['muzzle'])}
                             for i in range(len(rf['rectsPxHalfOpen']))]},
         'views': {k: {'muzzleMaster': named[k]['muzzle'] and list(named[k]['muzzle']), 'muzzleCell': cell_muzzle(named[k]['muzzle']),

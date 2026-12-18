@@ -16,6 +16,21 @@ def opaque(rows):
     return [(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c != '.']
 
 
+def canon_lift(cfg):
+    """Per rear frame: how many master px the canon figure's lowest point sits above the
+    lowest frame (the canon's own jump/bob). mapping.py keeps it, so the check allows it."""
+    import numpy as np, mapping
+    cells, _ = core.rear_cells(cfg)
+    boxes = [mapping.bbox(np.array(c)) for c in cells]
+    fy = max(b[3] for b in boxes)
+    scale = max(b[3] - b[1] for b in boxes) / cfg['map']['height']
+    lift = {f'rear:{i + 1}': int(np.ceil((fy - b[3]) / scale)) for i, b in enumerate(boxes)}
+    m = cfg['map']
+    lift['up'] = lift.get(f"rear:{m.get('upFrame', 3)}", 0)
+    lift['up_alt'] = lift.get(f"rear:{m.get('upAltFrame', 7)}", 0)
+    return lift
+
+
 def run(cfg, art, entry, named, slots, walk_names):
     rf = entry['rearFrames']
     pal = art.PALETTE
@@ -39,9 +54,13 @@ def run(cfg, art, entry, named, slots, walk_names):
 
     # anchor alignment: lowest planted pixel row of every pose on the ground line
     lows = {n: max(y for _, y in opaque(r)) for n, r in frames.items()}
-    bad = {n: v for n, v in lows.items() if not (ANCHOR[1] - 3 <= v <= ANCHOR[1])}
+    lift = canon_lift(cfg)      # rear frames whose canon figure itself leaves the ground (jump/bob)
+    def ok_low(n, v):
+        floor = ANCHOR[1] - 3 - (lift.get(n, 0) if n.startswith('rear:') or n in ('up', 'up_alt') else 0)
+        return floor <= v <= ANCHOR[1]
+    bad = {n: v for n, v in lows.items() if not ok_low(n, v)}
     check(rep, 'anchor-ground', not bad, f'lowest row per pose within 3px above the ground line y={ANCHOR[1]} '
-          '(the canon lifts a foot in some frames; mapped as is): ' + ', '.join(f'{n}={v}' for n, v in lows.items()))
+          'plus the canon\'s own lift in that rear frame (mapped as is): ' + ', '.join(f'{n}={v}' for n, v in lows.items()))
 
     # clipping / bleed into neighbour cells
     bb = {n: core.bbox(r) for n, r in frames.items()}
@@ -68,7 +87,16 @@ def run(cfg, art, entry, named, slots, walk_names):
     check(rep, 'no-rescale', True, f'one common scale and one foot point for all 8 rear frames (mapping.py); '
           f'head+hair width per frame {sorted(hw)} follows the canon')
 
-    # muzzle consistency
+    # muzzle consistency (firearm heroes only: hero.json map.muzzleBox)
+    if not cfg['map'].get('muzzleBox'):
+        none = all(named[n]['muzzle'] is None for _, n in slots)
+        check(rep, 'muzzle', none, 'no firearm in this canon (no map.muzzleBox): aimMuzzles all null, '
+              'so the engine draws no gun flash or casing for this hero, same as its procedural sheet')
+        rep['notCoveredHere'] = [
+            'existing combat/heal behaviour → squad/tests (unit) and the bg3 browser workflow',
+            'visual identity and readability → human review of the boards in this folder',
+        ]
+        return rep
     mz = [named[n]['muzzle'] for n in walk_names]
     inside = all(named[n]['rows'][int(m[1])][int(m[0])] not in '.' for n, m in zip(walk_names, mz))
     mx = {m[0] for m in mz}; my = [m[1] for m in mz]

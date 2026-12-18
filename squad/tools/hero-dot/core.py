@@ -32,6 +32,9 @@ def load_config(hero_id):
 
 def load_art(hero_id):
     path = hero_dir(hero_id) / 'art.py'
+    if not path.exists():               # default: name the mapped poses, no hand art (poses.py)
+        import poses
+        return poses.Art(hero_dir(hero_id))
     spec = importlib.util.spec_from_file_location(f'herodot_art_{hero_id}', path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

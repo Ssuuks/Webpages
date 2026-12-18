@@ -29,7 +29,7 @@
     {
       "id": "anchor-ground",
       "status": "PASS",
-      "detail": "lowest row per pose within 3px above the ground line y=62 (the canon lifts a foot in some frames; mapped as is): rear:1=62, rear:2=60, rear:3=60, rear:4=62, rear:5=62, rear:6=60, rear:7=60, rear:8=62, up=60, up_alt=60, down=62, neutral=62"
+      "detail": "lowest row per pose within 3px above the ground line y=62 plus the canon's own lift in that rear frame (mapped as is): rear:1=62, rear:2=60, rear:3=60, rear:4=62, rear:5=62, rear:6=60, rear:7=60, rear:8=62, up=60, up_alt=60, down=62, neutral=62"
     },
     {
       "id": "clipping",

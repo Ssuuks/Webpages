@@ -40,20 +40,36 @@ def foot_x(a, box):
     return x0 + (xs[sel].min() + xs[sel].max() + 1) / 2
 
 
-def map_image(a, scale, fx, fy):
-    """Box-average the canon onto 64×64 with source point (fx, fy) at the master foot line."""
+def map_image(a, scale, fx, fy, head=None):
+    """Box-average the canon onto 64×64 with source point (fx, fy) at the master foot line.
+
+    head=(neck_y, head_cx, k): optional head balance. Source rows above neck_y are sampled
+    with blocks k times larger, centred on head_cx and joined at the neck, so the head comes
+    out 1/k of its canon size. Still a mapping of the canon (nothing is drawn by hand).
+    """
     ax, ay = core.ANCHOR
     out = np.zeros((core.SIZE, core.SIZE, 4))
     H, W = a.shape[:2]
     al = a[..., 3] / 255.0
     pm = a[..., :3].astype(float) * al[..., None]
     ink = (rgb2lab(a[..., :3].astype(float))[..., 0] < INK_L) & (al > 0.5)
+    tn = None
+    if head:
+        neck_y, hcx, hscale = head
+        tn = ay + 1 + (neck_y - fy) / scale            # master row of the neck (float)
+        tn_i = int(np.floor(tn))
+        hcx_t = ax + (hcx - fx) / scale                # master column of the head centre
     for ty in range(core.SIZE):
         for tx in range(core.SIZE):
+            bs = scale
             sx0 = (tx - ax) * scale + fx
             sy0 = (ty - ay - 1) * scale + fy
-            x0, x1 = max(int(round(sx0)), 0), min(int(round(sx0 + scale)), W)
-            y0, y1 = max(int(round(sy0)), 0), min(int(round(sy0 + scale)), H)
+            if tn is not None and ty < tn_i:
+                bs = scale * hscale
+                sx0 = (tx - hcx_t) * bs + hcx
+                sy0 = neck_y - (tn_i - ty) * bs
+            x0, x1 = max(int(round(sx0)), 0), min(int(round(sx0 + bs)), W)
+            y0, y1 = max(int(round(sy0)), 0), min(int(round(sy0 + bs)), H)
             if x1 <= x0 or y1 <= y0:
                 continue
             A = al[y0:y1, x0:x1]
@@ -109,14 +125,27 @@ def cleanup(grid):
     return g, removed, filled
 
 
+def head_arg(a, box, frac, k):
+    """(neck_y, head_cx, k) for map_image: neck at frac of the figure height from its top."""
+    if not k:
+        return None
+    x0, y0, x1, y1 = box
+    neck = y0 + (y1 - y0) * frac
+    xs = np.where(a[int(y0):int(neck), :, 3] > 128)[1]
+    return (neck, (xs.min() + xs.max() + 1) / 2, 1 / k)
+
+
 def run(cfg):
     m = cfg['map']
     H = m['height']
+    hb = m.get('headBalance') or {}
+    hk = hb.get('headScale')
     imgs = {}
     for key, name in (('frontAction', 'down'), ('frontNeutral', 'neutral')):
         a = np.array(core.canon_image(cfg, key)).astype(np.int32)
         b = bbox(a)
-        imgs[name] = map_image(a, (b[3] - b[1]) / H, foot_x(a, b), b[3])
+        imgs[name] = map_image(a, (b[3] - b[1]) / H, foot_x(a, b), b[3],
+                               head_arg(a, b, hb.get('neckFront', 0), hk))
     cells, rf = core.rear_cells(cfg)
     arrs = [np.array(c).astype(np.int32) for c in cells]
     boxes = [bbox(a) for a in arrs]
@@ -125,7 +154,9 @@ def run(cfg):
     fy = max(b[3] for b in boxes)
     scale = max(b[3] - b[1] for b in boxes) / H
     for i, a in enumerate(arrs):
-        imgs[f'rear:{i + 1}'] = map_image(a, scale, fx, fy)
+        b = boxes[i]
+        imgs[f'rear:{i + 1}'] = map_image(a, scale, fx, fy,
+                                          head_arg(a, (b[0], b[1], b[2], fy), hb.get('neckRear', 0), hk))
     allpx = np.concatenate([v[v[..., 3] > 0][:, :3] for v in imgs.values()])
     pal = kmeans_palette(allpx, m['paletteSize'])
     lab_p = rgb2lab(pal.astype(float))

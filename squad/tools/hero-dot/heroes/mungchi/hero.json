@@ -1,0 +1,87 @@
+{
+  "heroId": "mungchi",
+  "name": "뭉치",
+  "sheet": "hero_mungchi",
+  "canonManifest": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json",
+  "engineModule": "squad/assets/pix/hero64/mungchi.js",
+  "reviewDir": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-dot/mungchi",
+  "action": "권총 + 확성기",
+  "views": {
+    "down": {
+      "canon": "frontAction",
+      "note": "정면 공격 원화(front-action)를 그대로 매핑"
+    },
+    "up": {
+      "canon": "rearAdvance",
+      "frame": 1,
+      "note": "후면 전진 원화 F1을 그대로 매핑"
+    },
+    "neutral": {
+      "canon": "frontNeutral",
+      "note": "정면 기본 원화를 그대로 매핑(정체성 기준, 런타임 슬롯에는 안 씀)"
+    },
+    "left": {
+      "canon": null,
+      "note": "정본 없음: 만들지 않음(손으로 그리지 않는다)"
+    },
+    "right": {
+      "canon": null,
+      "note": "정본 없음: 만들지 않음(손으로 그리지 않는다)"
+    }
+  },
+  "slots": {
+    "walk": "rear",
+    "idle": [
+      "up",
+      "up_alt"
+    ],
+    "ko": [
+      "up"
+    ],
+    "cast": [
+      "rear:3",
+      "rear:7"
+    ],
+    "look": [
+      "down"
+    ],
+    "blink": [
+      "down"
+    ]
+  },
+  "slotNotes": {
+    "idle": "후면 F1·F5 정지 포즈 교대",
+    "ko": "원화 없음: 후면 정지 포즈 재사용(대체)",
+    "cast": "원화 없음: 후면 전진 3/7컷 재사용. 스킬 VFX는 엔진 기존 효과 그대로",
+    "blink": "원화 없음: 정면 DOWN 그대로(눈 감은 프레임을 그리지 않음)"
+  },
+  "fireNote": "원화·manifest에 발사 프레임 지정이 없다. 총구 좌표는 8프레임 모두 기록하고 엔진의 실제 발사 이벤트가 효과를 낸다.",
+  "map": {
+    "note": "보리와 같은 방식(#535 승인): 원화마다 인물 높이를 같은 px로, 발을 앵커에, 칸마다 원화 평균색",
+    "height": 60,
+    "paletteSize": 74,
+    "rearFootFrame": 1,
+    "upFrame": 1,
+    "upAltFrame": 5,
+    "muzzleBox": {
+      "front": [
+        12,
+        25,
+        22,
+        33
+      ],
+      "rear": [
+        48,
+        12,
+        56,
+        26
+      ]
+    },
+    "muzzleNote": "총구 = 매핑된 총 위의 점. 후면은 box 안 총의 맨 윗줄 가운데, 정면은 box 안 총의 가운데. 총기 영웅(뭉치·나비)만"
+  },
+  "reviewBoards": [
+    "02",
+    "04",
+    "06"
+  ]
+}

@@ -1,0 +1,422 @@
+{
+  "heroId": "mungchi",
+  "sheet": "hero_mungchi",
+  "generatedBy": "squad/tools/hero-dot/herodot.py build",
+  "canon": [
+    {
+      "key": "frontNeutral",
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/mungchi/front-neutral.png",
+      "sha256": "db02e10ee09478247574a579135223c83a6ba5568b9198a297a84b7a6391ac65"
+    },
+    {
+      "key": "frontAction",
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/mungchi/front-action.png",
+      "sha256": "17c2f84f0adf014baff7c13d426b54f0ed6c2bfb37d28e64b65424494d096443"
+    },
+    {
+      "key": "rearAdvance",
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/mungchi/rear-advance-4x2.png",
+      "sha256": "8d33d6f789e567ae9212ccd0c3c2a9aae514d290618f0465109b55f705d2bcc9"
+    }
+  ],
+  "master": {
+    "size": 64,
+    "anchor": [
+      32,
+      62
+    ]
+  },
+  "engine": {
+    "format": "bg3-hero64",
+    "cell": 66,
+    "anchor": [
+      33,
+      63
+    ],
+    "scale": 3,
+    "module": "squad/assets/pix/hero64/mungchi.js"
+  },
+  "rear": {
+    "rectsPxHalfOpen": [
+      [
+        0,
+        0,
+        443,
+        443
+      ],
+      [
+        443,
+        0,
+        887,
+        443
+      ],
+      [
+        887,
+        0,
+        1330,
+        443
+      ],
+      [
+        1330,
+        0,
+        1774,
+        443
+      ],
+      [
+        0,
+        443,
+        443,
+        887
+      ],
+      [
+        443,
+        443,
+        887,
+        887
+      ],
+      [
+        887,
+        443,
+        1330,
+        887
+      ],
+      [
+        1330,
+        443,
+        1774,
+        887
+      ]
+    ],
+    "playbackOrder": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      6,
+      7,
+      5
+    ],
+    "fps": 10,
+    "frames": [
+      {
+        "frame": 1,
+        "muzzleMaster": [
+          48,
+          18
+        ],
+        "muzzleCell": [
+          16,
+          -44
+        ]
+      },
+      {
+        "frame": 2,
+        "muzzleMaster": [
+          48,
+          18
+        ],
+        "muzzleCell": [
+          16,
+          -44
+        ]
+      },
+      {
+        "frame": 3,
+        "muzzleMaster": [
+          48,
+          20
+        ],
+        "muzzleCell": [
+          16,
+          -42
+        ]
+      },
+      {
+        "frame": 4,
+        "muzzleMaster": [
+          48,
+          18
+        ],
+        "muzzleCell": [
+          16,
+          -44
+        ]
+      },
+      {
+        "frame": 5,
+        "muzzleMaster": [
+          48,
+          18
+        ],
+        "muzzleCell": [
+          16,
+          -44
+        ]
+      },
+      {
+        "frame": 6,
+        "muzzleMaster": [
+          48,
+          18
+        ],
+        "muzzleCell": [
+          16,
+          -44
+        ]
+      },
+      {
+        "frame": 7,
+        "muzzleMaster": [
+          48,
+          20
+        ],
+        "muzzleCell": [
+          16,
+          -42
+        ]
+      },
+      {
+        "frame": 8,
+        "muzzleMaster": [
+          48,
+          18
+        ],
+        "muzzleCell": [
+          16,
+          -44
+        ]
+      }
+    ]
+  },
+  "views": {
+    "down": {
+      "muzzleMaster": [
+        18,
+        28
+      ],
+      "muzzleCell": [
+        -14,
+        -34
+      ],
+      "canon": "frontAction",
+      "note": "정면 공격 원화(front-action)를 그대로 매핑"
+    },
+    "up": {
+      "muzzleMaster": [
+        48,
+        18
+      ],
+      "muzzleCell": [
+        16,
+        -44
+      ],
+      "canon": "rearAdvance",
+      "frame": 1,
+      "note": "후면 전진 원화 F1을 그대로 매핑"
+    },
+    "neutral": {
+      "muzzleMaster": null,
+      "muzzleCell": null,
+      "canon": "frontNeutral",
+      "note": "정면 기본 원화를 그대로 매핑(정체성 기준, 런타임 슬롯에는 안 씀)"
+    }
+  },
+  "missingViews": {
+    "left": "정본 없음: 만들지 않음(손으로 그리지 않는다)",
+    "right": "정본 없음: 만들지 않음(손으로 그리지 않는다)"
+  },
+  "mapping": {
+    "down": {
+      "specksRemoved": 0,
+      "holesFilled": 2,
+      "opaque": 1203
+    },
+    "neutral": {
+      "specksRemoved": 0,
+      "holesFilled": 1,
+      "opaque": 1232
+    },
+    "rear:1": {
+      "specksRemoved": 0,
+      "holesFilled": 1,
+      "opaque": 1217
+    },
+    "rear:2": {
+      "specksRemoved": 0,
+      "holesFilled": 2,
+      "opaque": 1218
+    },
+    "rear:3": {
+      "specksRemoved": 0,
+      "holesFilled": 0,
+      "opaque": 1203
+    },
+    "rear:4": {
+      "specksRemoved": 0,
+      "holesFilled": 2,
+      "opaque": 1189
+    },
+    "rear:5": {
+      "specksRemoved": 0,
+      "holesFilled": 2,
+      "opaque": 1197
+    },
+    "rear:6": {
+      "specksRemoved": 0,
+      "holesFilled": 0,
+      "opaque": 1203
+    },
+    "rear:7": {
+      "specksRemoved": 0,
+      "holesFilled": 1,
+      "opaque": 1206
+    },
+    "rear:8": {
+      "specksRemoved": 0,
+      "holesFilled": 0,
+      "opaque": 1186
+    }
+  },
+  "slots": [
+    {
+      "index": 0,
+      "slot": "walk",
+      "art": "rear:1",
+      "aimMuzzle": [
+        16,
+        -44
+      ]
+    },
+    {
+      "index": 1,
+      "slot": "walk",
+      "art": "rear:2",
+      "aimMuzzle": [
+        16,
+        -44
+      ]
+    },
+    {
+      "index": 2,
+      "slot": "walk",
+      "art": "rear:3",
+      "aimMuzzle": [
+        16,
+        -42
+      ]
+    },
+    {
+      "index": 3,
+      "slot": "walk",
+      "art": "rear:4",
+      "aimMuzzle": [
+        16,
+        -44
+      ]
+    },
+    {
+      "index": 4,
+      "slot": "walk",
+      "art": "rear:8",
+      "aimMuzzle": [
+        16,
+        -44
+      ]
+    },
+    {
+      "index": 5,
+      "slot": "walk",
+      "art": "rear:6",
+      "aimMuzzle": [
+        16,
+        -44
+      ]
+    },
+    {
+      "index": 6,
+      "slot": "walk",
+      "art": "rear:7",
+      "aimMuzzle": [
+        16,
+        -42
+      ]
+    },
+    {
+      "index": 7,
+      "slot": "walk",
+      "art": "rear:5",
+      "aimMuzzle": [
+        16,
+        -44
+      ]
+    },
+    {
+      "index": 8,
+      "slot": "idle",
+      "art": "up",
+      "aimMuzzle": [
+        16,
+        -44
+      ]
+    },
+    {
+      "index": 9,
+      "slot": "idle",
+      "art": "up_alt",
+      "aimMuzzle": [
+        16,
+        -44
+      ]
+    },
+    {
+      "index": 10,
+      "slot": "ko",
+      "art": "up",
+      "aimMuzzle": null
+    },
+    {
+      "index": 11,
+      "slot": "cast",
+      "art": "rear:3",
+      "aimMuzzle": [
+        16,
+        -42
+      ]
+    },
+    {
+      "index": 12,
+      "slot": "cast",
+      "art": "rear:7",
+      "aimMuzzle": [
+        16,
+        -42
+      ]
+    },
+    {
+      "index": 13,
+      "slot": "look",
+      "art": "down",
+      "aimMuzzle": [
+        -14,
+        -34
+      ]
+    },
+    {
+      "index": 14,
+      "slot": "blink",
+      "art": "down",
+      "aimMuzzle": [
+        -14,
+        -34
+      ]
+    }
+  ],
+  "slotNotes": {
+    "idle": "후면 F1·F5 정지 포즈 교대",
+    "ko": "원화 없음: 후면 정지 포즈 재사용(대체)",
+    "cast": "원화 없음: 후면 전진 3/7컷 재사용. 스킬 VFX는 엔진 기존 효과 그대로",
+    "blink": "원화 없음: 정면 DOWN 그대로(눈 감은 프레임을 그리지 않음)"
+  },
+  "fireNote": "원화·manifest에 발사 프레임 지정이 없다. 총구 좌표는 8프레임 모두 기록하고 엔진의 실제 발사 이벤트가 효과를 낸다."
+}

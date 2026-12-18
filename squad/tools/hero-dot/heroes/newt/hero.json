@@ -1,0 +1,72 @@
+{
+  "heroId": "newt",
+  "name": "영차",
+  "sheet": "hero_newt",
+  "canonManifest": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json",
+  "engineModule": "squad/assets/pix/hero64/newt.js",
+  "reviewDir": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-dot/newt",
+  "action": "몽키스패너",
+  "views": {
+    "down": {
+      "canon": "frontAction",
+      "note": "정면 공격 원화(front-action)를 그대로 매핑"
+    },
+    "up": {
+      "canon": "rearAdvance",
+      "frame": 1,
+      "note": "후면 전진 원화 F1을 그대로 매핑"
+    },
+    "neutral": {
+      "canon": "frontNeutral",
+      "note": "정면 기본 원화를 그대로 매핑(정체성 기준, 런타임 슬롯에는 안 씀)"
+    },
+    "left": {
+      "canon": null,
+      "note": "정본 없음: 만들지 않음(손으로 그리지 않는다)"
+    },
+    "right": {
+      "canon": null,
+      "note": "정본 없음: 만들지 않음(손으로 그리지 않는다)"
+    }
+  },
+  "slots": {
+    "walk": "rear",
+    "idle": [
+      "up",
+      "up_alt"
+    ],
+    "ko": [
+      "up"
+    ],
+    "cast": [
+      "rear:4",
+      "rear:5"
+    ],
+    "look": [
+      "down"
+    ],
+    "blink": [
+      "down"
+    ]
+  },
+  "slotNotes": {
+    "idle": "후면 F1·F7 정지 포즈 교대",
+    "ko": "원화 없음: 후면 정지 포즈 재사용(대체)",
+    "cast": "원화 없음: 후면 전진 4/5컷 재사용. 스킬 VFX는 엔진 기존 효과 그대로",
+    "blink": "원화 없음: 정면 DOWN 그대로(눈 감은 프레임을 그리지 않음)"
+  },
+  "fireNote": "원화·manifest에 발사 프레임 지정이 없다. 공격 효과는 엔진의 실제 공격 이벤트가 낸다.",
+  "map": {
+    "note": "보리와 같은 방식(#535 승인): 원화마다 인물 높이를 같은 px로, 발을 앵커에, 칸마다 원화 평균색",
+    "height": 60,
+    "paletteSize": 74,
+    "rearFootFrame": 1,
+    "upFrame": 1,
+    "upAltFrame": 7
+  },
+  "reviewBoards": [
+    "02",
+    "04",
+    "06"
+  ]
+}

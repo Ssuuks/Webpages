@@ -6,6 +6,7 @@ on:
       - 'squad/assets/pix/hero64/**'
       - 'squad/assets/pix/bg3-source.js'
       - 'squad/assets/render.js'
+      - 'squad/sw.js'
       - 'squad/testlab/combat.js'
       - 'squad/tests/hero-dot/**'
       - 'squad/tests/ar-hero-dot/**'
@@ -20,7 +21,7 @@ concurrency:
 jobs:
   hero-dot:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,15 +35,18 @@ jobs:
           python -m pip install numpy pillow playwright
           python -m playwright install chromium --with-deps
           sudo apt-get install -y fonts-wqy-zenhei >/dev/null
-      - name: Canon SHA-256, rebuild and automatic checks (Bori)
+      - name: Canon SHA-256, rebuild and automatic checks (all hero64 heroes)
         run: |
           set -euo pipefail
-          python squad/tools/hero-dot/herodot.py verify bori
-          python squad/tools/hero-dot/herodot.py build bori
-          python squad/tools/hero-dot/herodot.py validate bori
-          # generated engine data must match the committed hand art
-          git diff --exit-code -- squad/assets/pix/hero64 squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-dot/bori/metadata.json squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-dot/bori/validation.json
-      - name: Real renderer captures (Test Lab product mode, old vs new, 320/360/390)
+          for h in bori mungchi fox nabi penguin cat sprite newt puppy eutteum click; do
+            python squad/tools/hero-dot/herodot.py verify $h
+            python squad/tools/hero-dot/herodot.py build $h
+            python squad/tools/hero-dot/herodot.py validate $h
+          done
+          # generated engine data must match the committed mapped pixels
+          git diff --exit-code -- squad/assets/pix/hero64 ':(glob)squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-dot/*/metadata.json' ':(glob)squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-dot/*/validation.json'
+          node --test squad/tests/ar-hero-dot/unit.mjs
+      - name: Real renderer captures (Test Lab product mode, old vs new, 320/360/390, battle heroes)
         env:
           HERO_DOT_REVIEW_DIR: ${{ runner.temp }}/hero-dot-review
         run: |
@@ -54,7 +58,7 @@ jobs:
             if curl -fsS http://127.0.0.1:8060/squad/ >/dev/null; then break; fi
             sleep 1
           done
-          python squad/tests/hero-dot/browser.py
+          python squad/tests/hero-dot/roster_browser.py
       - name: Print captures as base64 (for review sessions that cannot download artifacts)
         if: always()
         run: |
@@ -68,7 +72,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: hero-dot-bori-review
+          name: hero-dot-roster-review
           path: ${{ runner.temp }}/hero-dot-review/
           if-no-files-found: warn
           retention-days: 14
