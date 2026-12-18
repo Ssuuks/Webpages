@@ -459,3 +459,5 @@ test('HR2 fixed erosion chooses clear ground ahead, not a nearer target inside t
   const closeOnly=make({stage:{foes:[near]},loadout:{hero:'bhero:puppy'}});
   assert.ok(!run(closeOnly,80).some(c=>c.kind==='heroBasicVfx'&&c.phase==='pulse'));
 });
+
+import './allied-balance.mjs';

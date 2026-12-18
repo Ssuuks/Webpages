@@ -11,6 +11,7 @@ import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specia
 import { MAX_RIDERS } from './l2/contracts.js';
 import { MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
 import { pickTarget, targetMetadata } from './targeting.js';
+import { C1_ALLIED_BALANCE, bodyDirectMul, captainDirectMul, specialDirectMul } from './damage-balance.js';
 
 const companion = { team: 'ally', defense: 'human', vitals: 'port', portAffinity: 'none', attackSpeed: 1, moveSpeed: 0,
   killable: false, displaceable: false, guidance: 'none', reactions: [] };
@@ -35,7 +36,7 @@ function base(atk, spd, slots) {
   for (const s of slots) delete s.over;
   return { slots, atk: Math.min(atk, LIMIT.atk), spd: Math.min(spd, LIMIT.spd), sat };
 }
-const slot = (ctx, kind, ability, auto, defId) => { const all = ridersFor(ctx, kind, ability, defId); return { ability, auto, riders: all.slice(0, MAX_RIDERS), over: all.length > MAX_RIDERS }; };
+const slot = (ctx, kind, ability, auto, defId, combatDamageMul=1) => { const all = ridersFor(ctx, kind, ability, defId); return { ability, auto, riders: all.slice(0, MAX_RIDERS), over: all.length > MAX_RIDERS, ...(combatDamageMul===1?{}:{combatDamageMul}) }; };
 /** attack.profile: the first contribution in declaration order whose key the weapon has (else the base template). */
 export function profileKey(ctx, weapon) {
   for (const c of ctx.at('attack.profile')) if (weapon.profiles?.some(p => p.key === c.e.key)) return c.e.key;
@@ -102,28 +103,34 @@ export function dropSpecial(ctx, order) {
 export function desired(ctx, n = ctx.st.squad.n) {
   const f = ctx.st.forces, sq = ctx.st.squad, w = ctx.def(f.body.weapon), shotAtk = shotAttackOf(w, n) * (ctx.cfg.initial?.attackMul ?? 1);
   const key = profileKey(ctx, w), tier = shotTierOf(w, n), ability = bodyAbility(w, n, key);
-  const out = { body: { tier, key, ...base(mul(ctx, 'attack.mul', 'body', shotAtk, f.body.weapon), mul(ctx, 'attack.speed', 'body', 1, f.body.weapon), [slot(ctx, 'body', ability, w.aim === undefined, f.body.weapon)]) }, sources: [], kits: [] };
+  const tuning=ctx.cfg.mode.alliedBalance===C1_ALLIED_BALANCE, level=ctx.cfg.mode.level;
+  const lookup=a=>ctx.content.l2.require('l2ability',a).data;
+  const bodyMul=tuning?bodyDirectMul({weapon:w,ability:lookup(w.template),n,level}):1;
+  const out = { body: { tier, key, ...base(mul(ctx, 'attack.mul', 'body', shotAtk, f.body.weapon), mul(ctx, 'attack.speed', 'body', 1, f.body.weapon), [slot(ctx, 'body', ability, w.aim === undefined, f.body.weapon,bodyMul)]) }, sources: [], kits: [] };
   for (const s of f.sources) {
     const d = ctx.def(s.def), L = specialLevel(d, sq.sp.find(x => x.order === s.order).lv);
-    out.sources.push(base(mul(ctx, 'attack.mul', 'special', L.attackScale * shotAtk, s.def), mul(ctx, 'attack.speed', 'special', 1, s.def), [slot(ctx, 'special', L.ability, d.policy === 'auto', s.def)]));
+    const first=tuning?specialLevel(d,1):null;
+    const specialMul=tuning?specialDirectMul({def:s.def,weapon:w,ability:lookup(L.ability),reference:{scale:first.attackScale,ability:lookup(first.ability)},level}):1;
+    out.sources.push(base(mul(ctx, 'attack.mul', 'special', L.attackScale * shotAtk, s.def), mul(ctx, 'attack.speed', 'special', 1, s.def), [slot(ctx, 'special', L.ability, d.policy === 'auto', s.def,specialMul)]));
   }
   for (const [k, kind] of kitsOf(f)) {
     const d = ctx.kit(k.def);
-    out.kits.push(base(mul(ctx, 'attack.mul', kind, kitPower(ctx, d, k, shotAtk), k.def), mul(ctx, 'attack.speed', kind, 1, k.def), kitAbilities(d).map(a => slot(ctx, kind, a, basicAuto(ctx, d, a), k.def))));
+    const heroMul=tuning&&kind==='hero'&&d.basic?captainDirectMul({kit:d,def:k.def,weapon:w,ability:lookup(d.basic.ability),level}):1;
+    out.kits.push(base(mul(ctx, 'attack.mul', kind, kitPower(ctx, d, k, shotAtk), k.def), mul(ctx, 'attack.speed', kind, 1, k.def), kitAbilities(d).map(a => slot(ctx, kind, a, basicAuto(ctx, d, a), k.def,a===d.basic?.ability?heroMul:1))));
   }
   return out;
 }
 export const kitsOf = f => [...(f.hero ? [[f.hero, 'hero']] : []), ...f.supports.map(s => [s, 'support'])];
 const sameRiders = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 /** Installed slots equal the desired ones (ability, auto policy and riders). */
-export const sameSlots = (cur, want) => cur.length === want.length && cur.every((c, i) => c.ability === want[i].ability && c.auto === want[i].auto && sameRiders(c.riders, want[i].riders));
+export const sameSlots = (cur, want) => cur.length === want.length && cur.every((c, i) => c.ability === want[i].ability && c.auto === want[i].auto && (c.combatDamageMul??1)===(want[i].combatDamageMul??1) && sameRiders(c.riders, want[i].riders));
 /** Write the desired slots of one source: a changed single-slot ability swaps with `from` (cooldown kept); riders or
  *  auto policy only -> same abilities rewritten. */
 function writeSlots(ctx, l2, want, roleOf) {
   const cur = ctx.l2.slots(l2);
   if (sameSlots(cur, want)) return false;
   const next = want.map((x, i) => {
-    const s = { ability: x.ability, auto: x.auto, riders: x.riders };
+    const s = { ability: x.ability, auto: x.auto, riders: x.riders, ...(x.combatDamageMul===undefined?{}:{combatDamageMul:x.combatDamageMul}) };
     if (want.length === 1 && cur.length === 1 && cur[0].ability !== x.ability) s.from = cur[0].ability;
     return s;
   });

@@ -57,7 +57,7 @@ export function launchLab(content,raw){
   const hero=c.hero?{id:c.hero,lv:c.heroLevel,charge:c.charged?100:35}:undefined;
   const supports=c.support&&c.support!==c.hero?[{id:c.support,lv:c.heroLevel}]:[];
   const specials=c.special?[{id:c.special,lv:c.specialLevel}]:[];
-  const session=createCampaignSession({content,level,runId:'testlab-run',kind:'campaign',biome:biomeOf(level.L).id,bossGap:BOSS_GAP,
+  const session=createCampaignSession({content,level,runId:'testlab-run',kind:'campaign',biome:biomeOf(level.L).id,bossGap:BOSS_GAP,alliedBalance:true,
     start:c.troops,fire:c.fire,weapon:c.weapon,ammo:c.ammo?[{id:c.ammo}]:[],hero,supports,specials});
   const screen=newCampaignDisplay(level,{fire:c.fire,hero,pets:supports,ammo:c.ammo||undefined});
   syncCampaignView(screen,session);

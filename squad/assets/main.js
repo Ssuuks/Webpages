@@ -80,7 +80,7 @@ function campaignScreen(level,opt,{id,cycle=1,kind,checkpoint}={}) {
   const screen=newCampaignDisplay(level,opt);
   const br=checkpoint?restoreCampaignSession({content:battleContent,checkpoint}):
     createCampaignSession({content:battleContent,level,runId:id,
-      biome:biomeOf(level.L).id,bossGap:BOSS_GAP,...campaignLaunchOptions(opt,{cycle,kind})});
+      biome:biomeOf(level.L).id,bossGap:BOSS_GAP,alliedBalance:true,...campaignLaunchOptions(opt,{cycle,kind})});
   brByScreen.set(screen,br);
   return syncCampaignView(screen,br);
 }
