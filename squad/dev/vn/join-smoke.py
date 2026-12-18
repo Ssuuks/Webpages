@@ -65,7 +65,10 @@ with sync_playwright() as pw:
                 box=motion.bounding_box()
                 panel=vn.locator('.vn-who').bounding_box()
                 toolbar=vn.locator('.vn-toolbar').bounding_box()
-                assert 150<=box['width']<=175 and abs(box['height']/box['width']-16/9)<.03, box
+                assert 150<=box['width']<=175 and abs(box['height']/box['width']-4/3)<.03, box
+                p.wait_for_function("document.querySelector('.vn-motion-window')?.naturalWidth===270 && document.querySelector('.vn-motion-window')?.naturalHeight===480")
+                style=motion.evaluate("img=>{const s=getComputedStyle(img);return [s.objectFit,s.objectPosition]}")
+                assert style == ['cover','50% 0%'], style
                 assert toolbar['y']+toolbar['height']<box['y'] and box['y']+box['height']<panel['y'], (toolbar,box,panel)
                 assert 'story-mungchi-join-motion.webp' in motion.get_attribute('src')
                 found_motion=True
