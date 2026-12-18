@@ -32,6 +32,7 @@ const SHELL = [
   './assets/pix/native-actors/boss-named-snow-8x1.png',
   './assets/pix/native-actors/boss-named-snow-king-8x1.png',
   './assets/pix/native-actors/enemy-brute-8x1.png',
+  './assets/pix/native-actors/enemy-grunt-8x1.png',
   './assets/pix/native-actors/enemy-ice-8x1.png',
   './assets/pix/native-actors/enemy-officer-8x1.png',
   './assets/pix/native-actors/enemy-runner-8x1.png',

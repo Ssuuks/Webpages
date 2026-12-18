@@ -4888,7 +4888,7 @@ on('pSaveQuit', () => {
 });
 /* 결과 화면을 나갈 때: 못 본 이야기 장면(합류 · 깬 직후 · 장 끝)이 있으면 먼저 보여 주고 이어서 한다(story.playAfter — 단계 2) */
 const afterStory = (fn) => {
-  const route = app.game().app.sceneRoute?.route;
+  const route = app.game().app?.sceneRoute?.route;
   if(continueSceneRoute(route?.kind === 'hub' ? () => afterStory(fn) : undefined))return;
   // BT-C(2026-12-14): 첫 승리의 회상 프롤로그는 보고 다음 판으로 — 마을은 P01 L15(대왕 우락이)를 깨고 정착한 뒤 처음 연다
   if (settlementPending()) {
