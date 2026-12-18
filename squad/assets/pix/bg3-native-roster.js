@@ -37,7 +37,7 @@ const NATIVE_ACTORS = [{"id":"infantry","group":"soldier","file":"soldier-infant
 export const NATIVE_MUZZLES=Object.freeze({"infantry":[[42,12],[42,12],[42,12],[42,22],[42,13],[42,12],[42,12],[42,13]],"machine-gunner":[[41,13],[41,15],[41,13],[41,19],[41,18],[41,13],[41,12],[41,12]],"tractor":[[24,28],[24,28],[24,27],[24,29],[24,29],[22,28],[23,28],[24,27]],"tank":[[47,20],[46,20],[46,20],[47,25],[46,22],[46,20],[46,20],[46,20]],"marksman":[[42,10],[42,11],[42,12],[42,17],[42,11],[42,10],[42,11],[42,11]],"rocket":[[40,10],[40,10],[40,10],[40,11],[40,11],[40,10],[40,11],[40,10]]});
 async function pixels(entry){
   const img = new Image();
-  img.src = new URL('../../testlab/pixel-grid/'+entry.file, import.meta.url);
+  img.src = new URL('./native-actors/'+entry.file, import.meta.url);
   await img.decode();
   const c = entry.cell;
   if (img.naturalWidth !== c*8 || img.naturalHeight !== c) throw new Error('Invalid native pixel sheet: '+entry.id);

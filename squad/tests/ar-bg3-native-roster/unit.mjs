@@ -21,7 +21,10 @@ test('all admitted source PNGs and the runtime loader are included in the offlin
  const a=createNativePixelGrid();
  for(const row of rows){
    const key='bg3_px_'+row.group.replaceAll('-','_')+'_'+row.id.replaceAll('-','_');
-   if(a.names().includes(key))assert(sw.includes('./testlab/pixel-grid/'+row.file));
+   if(a.names().includes(key)){
+     assert(sw.includes('./assets/pix/native-actors/'+row.file));
+     assert.deepEqual(readFileSync(new URL('../../assets/pix/native-actors/'+row.file,import.meta.url)), readFileSync(new URL('../../testlab/pixel-grid/'+row.file,import.meta.url)));
+   }
  }
 });
 test('unavailable decode preserves fallback without repeated asset calls',async()=>{
