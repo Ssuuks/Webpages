@@ -1,6 +1,9 @@
 const PORTRAIT_SLOTS = ['mungchi', 'bori', 'nabi', 'fox', 'penguin', 'cat', 'sprite', 'newt', 'puppy'];
 export const PORTRAITS_SRC = './assets/town/portraits.webp';
 export const TOWN_CAST = './assets/town/town-cast.webp';
+// Settled village home and its panels (firstcamp.css). Warmed on the title screen so the village paints at once.
+export const VILLAGE_ART = Object.freeze(['v1.webp', 'vd07.webp', 'camp-tabs.png', 'camp-sortie-v06.webp', 'camp-panel-v06.webp',
+  'camp-dock-frame-v06.webp', 'camp-nav-icons-v06.webp', 'camp-plaque-v06.webp'].map((f) => './assets/town/' + f));
 export function townCastTile(id) {
   const slot = PORTRAIT_SLOTS.indexOf(id);
   return slot < 0 ? null : [(slot % 3) * 72, Math.floor(slot / 3) * 96, 72, 96];

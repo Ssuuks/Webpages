@@ -26,7 +26,7 @@ const VN_ART = {
     'camp', 'prologue-awakening', 'mask', 'town-plaza', 'town-hq', 'town-campfire', 'procession', 'campfire', 'festival', 'dawn',
   ])].map(key => [key, `./assets/town/story-${key}.webp`])),
   mungchi: JOIN_ART.mungchi.still,
-  'scene.c1-p01.join.fox.cg.motion': './assets/town/story-moru-first-meeting-v10.webp',
+  'scene.c1-p01.join.fox.cg.motion': Object.freeze({clip:'./assets/town/story-moru-first-meeting-v10.webp',cut:120/640}),
 };
 
 // Ordinary C1 story beats share the VN screen; tapes, rewards and C2 retain
@@ -48,6 +48,10 @@ function defaultVisual(sc, lines, i) {
     : [who,other].sort().map((id,k)=>({who:id,slot:k?'right':'left',art:'clean:'+id}));
   return {background,actors};
 }
+const lineVisual = (sc, lines, i) => {
+  const line = lines[i];
+  return line.visual ? { ...(line.visual.cg || (sc.catalogVisual&&!sc.id.startsWith('narrative-scene:')) ? {} : {background:sceneBackground(sc, line)}), ...line.visual } : defaultVisual(sc, lines, i);
+};
 const usesVN = sc => !!sc && (sc.excerpt || sc.catalogVisual || Object.hasOwn(VN_PILOTS, sc.id)
   || (!sc.kind && (sc.when?.cycle === 1 || sc.when?.join || sc.when?.guard || sc.when?.firstDefenseSafe)));
 const hasVNShell = () => typeof HTMLElement !== 'undefined' && $('storyVN') instanceof HTMLElement;
@@ -89,7 +93,7 @@ export function createStoryView(ctx) {
         const posed = poseVisual(visual, frame);
         // Approved L5 fight beat in the join story, not the acquisition notice.
         if (['join_fox', 'narrative-scene:join_fox'].includes(cur?.sc.id)
-            && cur.i === 1 && frame?.who === 'narr' && frame.text.includes('좀비가 나가떨어진다.')) {
+            && (frame?.cursor ?? cur.i) === 1 && frame?.who === 'narr' && frame.text.includes('좀비가 나가떨어진다.')) {
           return {...posed, cgMotion:'scene.c1-p01.join.fox.cg.motion'};
         }
         return posed;
@@ -102,7 +106,12 @@ export function createStoryView(ctx) {
         return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay, skippable:!cur.choice,
           title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
           actionLabel: i === lines.length - 1 && !replay ? pilot?.endLabel : undefined,
-          frame: { who:line.who, text:line.text, expression:line.expression, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:line.visual ? { ...(line.visual.cg || (sc.catalogVisual&&!sc.id.startsWith('narrative-scene:')) ? {} : {background:sceneBackground(sc, line)}), ...line.visual } : defaultVisual(sc, lines, i) } };
+          frame: { cursor:i, who:line.who, text:line.text, expression:line.expression, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:lineVisual(sc, lines, i) } };
+      },
+      // Upcoming beats of the same scene, for image warm-up only (no state, no options).
+      peek: k => {
+        const line = cur?.lines[cur.i + k];
+        return line ? { cursor:cur.i + k, who:line.who, text:line.text, expression:line.expression, visual:lineVisual(cur.sc, cur.lines, cur.i + k) } : null;
       },
       send: cmd => {
         if(cur?.choice){

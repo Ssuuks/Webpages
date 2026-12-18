@@ -31,7 +31,8 @@ import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {makeEndlessProduct} from './battle/endless-product.js';
-import { paintedPortrait } from './settlementart.js';
+import { paintedPortrait, VILLAGE_ART } from './settlementart.js';
+import { warmImages } from './vn-player.js';
 // Battle-skill source expressions: #436 backup, serious slot only (not VN binding).
 const SKILL_FACE_SOURCE = Object.freeze({
   "mungchi": "./art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp",
@@ -5011,6 +5012,11 @@ function start() {
   resize();
   prepBiome(curProg().cur, data.cycle);   // 이어 할 레벨의 지역(첫 화면이 떠 있는 동안)
   goLanding();
+  if (!presettled() && !navigator.connection?.saveData) {
+    const warmVillage = () => { if (mode === 'landing') void warmImages(VILLAGE_ART); };
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(warmVillage, {timeout:1500});
+    else setTimeout(warmVillage, 400);
+  }
   const ready = app.status === 'ready' && !app.readOnly;
   // Never start a story or a battle before the player chooses Game Start.
   if (ready && hasTags() && (data.seenSim | 0) < SIM) {
