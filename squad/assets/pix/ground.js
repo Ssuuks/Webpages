@@ -105,6 +105,7 @@ function ridgePixel(layer, x, y, hz) {
 const tileAt = (tile,x,z) => tile[((z & 15) << 4) | (x & 15)];
 const ridgeAt = (ridge,x) => ridge[((x % ridge.length) + ridge.length) % ridge.length];
 const R = Math.round;
+const FAR_ROAD_FOG = 0.60, FAR_ROAD_TRANSITION = 0.55; // Let the road silhouette survive fog without revealing game objects.
 /* 안개가 시작하는 깊이(안개 끝 far에 대한 비율) */
 const FOG0 = 0.61;
 
@@ -146,7 +147,12 @@ export function createGround() {
       for (let i = 0; i < road.length; i++) { const c = road[i]; let k = lookup.get(c); if (k === undefined) { k = list.length; lookup.set(c, k); list.push(c); } indices[i] = k; }
       const colors = new Uint32Array(list.length * 5);
       list.forEach((c, i) => { const base = c ? lerpU32(p.road, c, 0.45) : p.road; for (let f = 0; f < 5; f++) colors[i * 5 + f] = f ? lerpU32(base, p.fog, f / 4) : base; });
-      p.btRoad = { indices, colors, w: env.road.w, h: env.road.h };
+      const shoulderColors = env.shoulder ? new Uint32Array(list.length * 5) : null;
+      if (shoulderColors) list.forEach((c, i) => {
+        const b = c ? lerpU32(p.g1, c, 0.24) : p.g1;
+        for (let f = 0; f < 5; f++) shoulderColors[i * 5 + f] = f ? lerpU32(b, p.fog, f / 4) : b;
+      });
+      p.btRoad = { indices, colors, shoulderColors, w: env.road.w, h: env.road.h };
     }
     p.roadMix = lerpU32(p.road, p.road2, 0.5);
     p.curbMix = lerpU32(p.curbA, p.curbB, 0.5);
@@ -159,6 +165,22 @@ export function createGround() {
     cols[CRACK] = p.crack; cols[CURBA] = p.curbA; cols[CURBB] = p.curbB; cols[CURBMIX] = p.curbMix; cols[LINE] = p.line; cols[LINEDIM] = p.lineDim;
     const fogT = new Int32Array(NC * 5);
     for (let c = 0; c < NC; c++) for (let st = 0; st <= 4; st++) fogT[c * 5 + st] = st ? lerpU32(cols[c], p.fog, st / 4) : cols[c];
+    if (env?.shoulder) {
+      // Near/far at the visibility limit must have exactly the same color.
+      p.farRoad = lerpU32(p.roadMix, p.fog, FAR_ROAD_FOG);
+      p.farRoadRamp = Uint32Array.from({length:33}, (_, i) => {
+        const t = i / 32;
+        return lerpU32(p.fog, p.farRoad, t * t * (3 - 2 * t));
+      });
+      p.farRoadApproach = Uint32Array.from({length:33}, (_, i) =>
+        lerpU32(p.roadMix, p.fog, FAR_ROAD_FOG * (FAR_ROAD_TRANSITION + (1 - FAR_ROAD_TRANSITION) * i / 32)));
+      for (const c of [ROAD1, ROAD2, ROADMIX]) {
+        for (let st = 0; st <= 4; st++) {
+          const from = lerpU32(cols[c], p.roadMix, Math.max(0, st - 2) * 0.5);
+          fogT[c * 5 + st] = lerpU32(from, p.fog, st * (FAR_ROAD_FOG / 4));
+        }
+      }
+    }
     p.cols = cols; p.fogT = fogT; p.fogI = p.fog | 0;
     pals.set(b, p);
     return p;
@@ -405,7 +427,18 @@ export function createGround() {
       const wz = camZ + dz;
       const row = y * BW;
       // 완전히 안개 속인 줄(지평선 근처)은 바로 채운다
-      if (d >= far) { u32.fill(fogC, row, row + BW); continue; }
+      if (d >= far) {
+        u32.fill(fogC, row, row + BW);
+        if (p.farRoadRamp) {
+          // Scenery only beyond the play/view distance; identical projected edges,
+          // no extension of camera, collisions, enemy visibility, or lane markings.
+          const a = Math.max(0, Math.min(BW, R(cx + (-ROAD - vx) * s)));
+          const b = Math.max(0, Math.min(BW, R(cx + (ROAD - vx) * s)));
+          const shade = Math.min(32, R(32 * far / d));
+          if (shade && b > a) u32.fill(p.farRoadRamp[shade], row + a, row + b);
+        }
+        continue;
+      }
       // 이 줄의 안개: 이웃한 두 단계(s0·s1)를 가로 4칸 베이어 무늬(mask)로 섞는다
       const fogK = (d - fog0) / fogSpan;
       let mask = 0;
@@ -422,6 +455,28 @@ export function createGround() {
       }
       // 모래(땅)
       fillPat(u32, row, 0, BW, G1, mask);
+      // BG3: restrain roadside texture to near rows, sampled at half the road rate.
+      // Road, curbs, warnings and game geometry are painted/handled afterwards.
+      const shoulder = p.btRoad?.shoulderColors;
+      if (shoulder && hiQ && s > 5 && span < 1.15) {
+        const { indices, w: tw, h: th } = p.btRoad;
+        const rate = tw / (4 * ROAD), dx = rate / s;
+        const left = Math.max(0, Math.min(BW, R(cx + (-ROAD - 0.45 - vx) * s)));
+        const right = Math.max(0, Math.min(BW, R(cx + (ROAD + 0.45 - vx) * s)));
+        const tileRow = (Math.floor((wz * th) / (4 * ROAD)) & (th - 1)) * tw;
+        const fog = Math.max(0, Math.min(4, Math.round(fogK * 4)));
+        const begin = (vx + (0.5 - cx) / s + ROAD) * rate;
+        const step = pixelScale;
+        for (let edge = 0; edge < 2; edge++) {
+          const a = edge ? right : 0, b = edge ? BW : left;
+          let fx = begin + a * dx;
+          for (let x = a; x < b; x += step, fx += dx * step) {
+            const tx = Math.floor(fx) & (tw - 1); // BG3 shoulder texture is 64×64.
+            const color = shoulder[indices[tileRow + tx] * 5 + fog];
+            for (let i = x; i < Math.min(b, x + step); i++) u32[row + i] = color;
+          }
+        }
+      }
       // 길가 자갈: 월드 칸 경계를 지나는 줄에만 짧은 점(칸에 고정)
       if (hiQ && s > 3) {
         const zc = Math.floor(wz * 1.5), zn = Math.floor((camZ + dzA) * 1.5);
@@ -439,9 +494,16 @@ export function createGround() {
       }
       // 도로 + 속도감 띠(4u)
       const xRL = cx + (-ROAD - vx) * s, xRR = cx + (ROAD - vx) * s;
-      seg(u32, row, BW, R(xRL), R(xRR), span < 1.6 ? ((Math.floor(wz / 4) & 1) ? ROAD2 : ROAD1) : ROADMIX, mask);
+      const roadHaze = p.farRoadApproach && fogK >= FAR_ROAD_TRANSITION;
+      if (roadHaze) {
+        const x0 = Math.max(0, Math.min(BW, R(xRL))), x1 = Math.max(0, Math.min(BW, R(xRR)));
+        const shade = Math.max(0, Math.min(32, R(32 * (fogK - FAR_ROAD_TRANSITION) / (1 - FAR_ROAD_TRANSITION))));
+        if (x1 > x0) u32.fill(p.farRoadApproach[shade], row + x0, row + x1);
+      } else {
+        seg(u32, row, BW, R(xRL), R(xRR), span < 1.6 ? ((Math.floor(wz / 4) & 1) ? ROAD2 : ROAD1) : ROADMIX, mask);
+      }
       // AP-BT 반복 도로: 월드 좌표로 찍는다(먼 줄은 기존 단색 — 픽셀보다 잘게 떨리지 않게)
-      if (p.btRoad && s > 5 && span < (2 * ROAD / p.btRoad.h) * 2) {
+      if (p.btRoad && !roadHaze && s > 5 && span < (2 * ROAD / p.btRoad.h) * 2) {
         const { indices, colors, w: tw, h: th } = p.btRoad;
         const ty = ((Math.floor((wz * th) / (2 * ROAD)) % th) + th) % th;
         const fog = Math.max(0, Math.min(4, Math.round(fogK * 4)));
