@@ -1078,12 +1078,14 @@ function continueSceneRoute(fallback) {
   if(renderingSceneRoute)return true;
   if(app.readOnly){offerTakeover();return true;}
   const {route,id}=pending;
+  const directCard = route.kind === 'card' && fallback?.sceneCard?.direct &&
+    fallback.sceneCard.cycle === route.cycle && fallback.sceneCard.L === route.L;
   renderingSceneRoute=true;
   (async()=>{
     // An ack retry only clears the persisted marker; it never presents the
     // card again or runs ending settlement again. A reload can present it anew.
     if(presentedSceneRouteId!==id){
-      if(route.kind==='card'){
+      if(route.kind==='card' && !directCard){
         if(fallback?.sceneCard?.cycle===route.cycle&&fallback.sceneCard.L===route.L)fallback();
         else tryStart(route.L,{cycle:route.cycle,sceneRoute:true});
         if(mode!=='card' && $('scrNotice').hidden)return;
@@ -1100,6 +1102,8 @@ function continueSceneRoute(fallback) {
     }
     if(sceneRouteRetryId===id){sceneRouteRetryId=null;$('scrNotice').hidden=true;}
     if(presentedSceneRouteId===id)presentedSceneRouteId=null;
+    // A quick continuation must not launch until the authored route is durably acknowledged.
+    if(directCard){fallback();return;}
     // A hub is the boot fallback. Finish its saved marker before entering
     // another story (for example, an ending after the result screen).
     if(route.kind==='hub'){
@@ -1753,7 +1757,7 @@ function tryStart(L, opts = {}) {
     const id = newlyEarned()[0];
     if (id && openJoin(id)) { joinAfter = () => tryStart(L, {...opts, afterStoryDone:true}); return; }
   }
-  const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true}),{sceneCard:{cycle:cyc,L}});
+  const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true}),{sceneCard:{cycle:cyc,L,direct:!!opts.direct}});
   if (!opts.quick && !opts.sceneRoute && story.playCard(cyc, L, afterCard)) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
   if (!r) { startLevel(L, opts); return; }
   if (r.mode === 'endless') {
@@ -1935,7 +1939,7 @@ function startLevel(L, opts = {}) {
   hudCache = '';
   drag.clear();
   const token = ++startToken;
-  if (opts.quick) {
+  if (opts.quick || opts.direct) {
     const first = L === 1 && runCycle === 1 && firstSortie(data);
     sfx.click();
     prepareRun(L);
@@ -4884,7 +4888,8 @@ on('pSaveQuit', () => {
 });
 /* 결과 화면을 나갈 때: 못 본 이야기 장면(합류 · 깬 직후 · 장 끝)이 있으면 먼저 보여 주고 이어서 한다(story.playAfter — 단계 2) */
 const afterStory = (fn) => {
-  if(continueSceneRoute())return;
+  const route = app.game().app.sceneRoute?.route;
+  if(continueSceneRoute(route?.kind === 'hub' ? () => afterStory(fn) : undefined))return;
   // BT-C(2026-12-14): 첫 승리의 회상 프롤로그는 보고 다음 판으로 — 마을은 P01 L15(대왕 우락이)를 깨고 정착한 뒤 처음 연다
   if (settlementPending()) {
     const finishSettlement = () => {
@@ -4914,7 +4919,7 @@ on('resPrimary', () => {
   }
   const next = won ? lv.L + 1 : lv.L;
   // 다시 도전은 카드 없이 바로 달린다(카드 내용은 짧은 알림으로)
-  const opts = won ? { cycle: runCycle } : { quick: true, cycle: runCycle };
+  const opts = won ? { cycle: runCycle, direct: presettled() } : { quick: true, cycle: runCycle };
   afterStory(() => {
     const id = newlyEarned()[0];
     if (id) { sfx.click(); joinAfter = () => tryStart(next, opts); openJoin(id); return; }

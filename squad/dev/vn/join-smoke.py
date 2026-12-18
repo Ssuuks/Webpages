@@ -37,11 +37,14 @@ with sync_playwright() as pw:
     for selector in ('#resMenu','#resReplay','#resHelp','#resUpg'):
         expect(p.locator(selector)).to_be_hidden()
     p.evaluate("""() => {
-        const map=document.querySelector('#scrLevels');
-        window.__mapShown=!map.hidden;
-        new MutationObserver(records=>{
-          if(!map.hidden || records.some(r=>r.oldValue===null)) window.__mapShown=true;
-        }).observe(map,{attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
+        window.__sortieScreensShown=[];
+        for(const id of ['scrLevels','scrCard']) {
+          const screen=document.getElementById(id);
+          if(!screen.hidden) window.__sortieScreensShown.push(id);
+          new MutationObserver(records=>{
+            if(!screen.hidden || records.some(r=>r.oldValue===null)) window.__sortieScreensShown.push(id);
+          }).observe(screen,{attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
+        }
     }""")
     p.locator('#resPrimary').tap()
     p.clock.run_for(800)
@@ -66,7 +69,7 @@ with sync_playwright() as pw:
             p.locator('#storyVN [data-vn=skip]').tap()
         if p.evaluate("window.__squad.mode==='play'"):break
     p.wait_for_function("window.__squad.mode==='play' && window.__squad.app.active()?.payload?.L===2")
-    assert p.evaluate("window.__mapShown") is False
+    assert p.evaluate("window.__sortieScreensShown") == []
     p.reload(wait_until='domcontentloaded')
     p.wait_for_function("window.__squad?.mode==='landing'")
     p.clock.run_for(900)
