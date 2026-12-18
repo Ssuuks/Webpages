@@ -21,6 +21,39 @@ import { facilityRaster, FACILITY_ART_IDS, FACILITY_ART_LABEL } from './pix/town
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
 import { RAID_BACKDROP, RAID_GATES, raidGateTile, PORTRAITS_SRC } from './settlementart.js';
 
+// Some canvas engines have no drawing filter. Tint in a fresh transparent
+// scratch buffer at native buffer density so the road never enters the mask.
+export function drawCrateHit(ctx, paint, x, y, w, h, density, scratch) {
+  if (typeof ctx.filter === 'string') {
+    ctx.save();
+    try {
+      ctx.filter = 'brightness(1.5)';
+      if (ctx.filter === 'brightness(1.5)') return paint(ctx, x, y);
+    } finally { ctx.restore(); }
+  }
+  const c=scratch(), pw=w*density, ph=h*density;
+  if (c.width !== pw) c.width=pw;
+  if (c.height !== ph) c.height=ph;
+  const g=c.getContext('2d',{willReadFrequently:true});
+  g.setTransform(density,0,0,density,0,0);
+  g.clearRect(0,0,w,h);
+  g.imageSmoothingEnabled=false;
+  if (!paint(g,0,0)) return false;
+  try {
+    const img=g.getImageData(0,0,pw,ph), a=img.data;
+    for (let i=0;i<a.length;i+=4) if (a[i+3]) {
+      a[i]*=1.5; a[i+1]*=1.5; a[i+2]*=1.5;
+    }
+    g.putImageData(img,0,0);
+  } catch {
+    // Keep a visible, alpha-masked flash if readback is blocked.
+    g.save(); g.globalCompositeOperation='source-atop';
+    g.fillStyle='rgba(255,255,255,.35)'; g.fillRect(0,0,w,h); g.restore();
+  }
+  ctx.drawImage(c,x,y,w,h);
+  return true;
+}
+
 /* 화면 배치: 분대는 화면 높이 약 77~80%, 짧은 화면/보스/방어전은 별도 안전 배치. 영웅과 하단 버튼 간격은 실제 제품 검수.
    카메라는 분대 24m 뒤(망원) — 분대를 아래에 두고 앞을 멀리·크게 본다(390×844에서 40m 앞 게이트 폭 25px), 분대 자리의 도트 크기는 그대로.
    far = 그리는 끝(카메라 깊이 m): 분대 앞 160m쯤까지 — 도로가 화면 17~18% 높이(지평선 바로 아래)까지 이어지고, 그 끝의 배율(px/m)은 예전 카메라의 끝(115)과 비슷하다.
@@ -2246,11 +2279,11 @@ export function createRenderer(cvs, opt = {}) {
   const face = { ax: 0, ay: 0, bx: 0, by: 0, cx: 0, cy: 0, dx: 0, dy: 0, s: 0, d: 0 };
   /* AP-BT 필드 그림(벽·문·셔터·철창·상자·보상 상자): 기존 투영 범위(윗면 꼭대기 ~ 앞면 바닥)에 맞춰 그린다. 판정·크기는 그대로. 그림이 없으면 false.
      그림은 바탕 면 대신이다 — 금·자국·숫자·포로는 그 위에 그린다. 맞는 순간은 앞면을 밝게 덮는다(예전 그림의 밝아지는 면과 같은 뜻) */
+  let crateHitScratch;
+  const paintFieldSprite = (dst,key,dx,dy,w,h) => fieldArt.fill(dst,key,dx,dy,w,h) || atlas.fill(dst, 'bt_field_' + (key === 'lucky' ? 'reward_crate' : key), 0, dx, dy, w, h);
   const fieldSprite = (key, top, hit, silhouette = false) => {
     const x = Math.round(face.ax), y = Math.round(top.ty), w = Math.max(1, Math.round(face.bx - face.ax)), h = Math.max(1, Math.round(face.ay - top.ty));
-    if (hit && silhouette) { ctx.save(); ctx.filter = 'brightness(1.5)'; }
-    const drawn = fieldArt.fill(ctx,key,x,y,w,h) || atlas.fill(ctx, 'bt_field_' + (key === 'lucky' ? 'reward_crate' : key), 0, x, y, w, h);
-    if (hit && silhouette) ctx.restore();
+    const drawn = hit && silhouette ? drawCrateHit(ctx,(dst,dx,dy)=>paintFieldSprite(dst,key,dx,dy,w,h),x,y,w,h,pixelScale,()=>crateHitScratch??=mkCanvas(1,1)) : paintFieldSprite(ctx,key,x,y,w,h);
     if (drawn && hit && !silhouette) { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(x, Math.round(face.dy), w, Math.max(1, Math.round(face.ay - face.dy))); }
     return drawn;
   };
