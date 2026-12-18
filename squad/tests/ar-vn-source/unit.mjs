@@ -54,8 +54,9 @@ test('approved spoken lines survive parsing and cmd never receives a portrait sl
  assert.ok(frames.some(f=>f.who==='resident'&&f.text.includes('우선 길목에 바리케이드를 놓을 자리부터 봐 둘게요.')));
  has('mungchi','오늘 안내를 맡은…');
  has('fox','안내한다며.');
- assert.ok(frames.every(f=>!f.visual.actors.some(a=>a.who==='cmd')));
- for(const f of frames)if(f.who!=='cmd'&&Object.hasOwn(VN_STILLS,f.who))assert.ok(f.visual.actors.some(a=>a.who===f.who),f.who+': '+f.text);
+ assert.ok(frames.every(f=>!(f.visual.actors??[]).some(a=>a.who==='cmd')));
+ assert.deepEqual(frames.filter(f=>f.visual.cg==='prologue-awakening'&&Object.hasOwn(VN_STILLS,f.who)).map(f=>f.who),['mungchi']);
+ for(const f of frames)if(f.who!=='cmd'&&Object.hasOwn(VN_STILLS,f.who)&&f.visual.cg!=='prologue-awakening')assert.ok(f.visual.actors.some(a=>a.who===f.who),f.who+': '+f.text);
 });
 test('scenario production notes stay out of runtime dialogue while neighboring narration remains',()=>{
  const frameText=id=>productNarrativeDefinitions().find(d=>d.id==='narrative-scene:'+id).data.frames.map(f=>f.text).join('\n');
