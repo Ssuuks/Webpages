@@ -1257,8 +1257,8 @@ const setGun = (id) => ownerAct('M02', { type: 'set-gun', id: 'roster-gun:' + id
 const setLeadNow = (id) => (data.deck.lead === id ? { ok: true } : ownerAct('M02', { type: 'set-lead', id: 'mate:' + id }));
 /* 탄종(ARSENAL.md 3절): 고른 탄종이 지금 모은 별로 열려 있으면 그 id, 아니면 ''(보통탄) */
 /* 캠페인(data.ammo.sel)과 무한모드(data.ammo.selE)는 따로 고른다 — 무한모드 전용 탄(24절)은 무한모드 준비 화면에만 나온다 */
-const ammoLockLabel = (id, A) => ammoUnlockRegion(id) ? `${ammoUnlockRegion(id)}에서 해금` : `★ ${A.stars}개`;
-const ammoLockHint = (id, A, stars) => ammoUnlockRegion(id) ? `${ammoUnlockRegion(id)}에 들어가면 열려요` : `별 ${A.stars}개를 모으면 열려요${stars === undefined ? '' : `(지금 ${stars}개)`}`;
+const ammoLockLabel = (id, A) => ammoUnlockRegion(id) ? `이후 진행에서 해금` : `★ ${A.stars}개`;
+const ammoLockHint = (id, A, stars) => ammoUnlockRegion(id) ? `이후 진행에서 열려요` : `별 ${A.stars}개를 모으면 열려요${stars === undefined ? '' : `(지금 ${stars}개)`}`;
 function ammoForRun(endless = false) {
   const id = data.ammo && (endless ? data.ammo.selE : data.ammo.sel);
   return id && ammoOpenOf(data, id) && (endless || !AMMO[id].b2) ? id : '';
