@@ -1,7 +1,37 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.113.15';
+const VERSION = 'squad-v2.113.17';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
+  // BG3 C1 field surfaces: small static art, without changing projection, gameplay or saves.
+  './assets/pix/bg3-field-art.js',
+  './assets/pix/bg3-field-scenery.js',
+  './assets/battle-art/env-v2/battle.terrain.sand-pass.far.png',
+  './assets/battle-art/env-v2/battle.terrain.sand-pass.mid.png',
+  './assets/battle-art/env-v2/battle.terrain.sand-pass.road.png',
+  './assets/battle-art/env-v2/battle.terrain.snow.far.png',
+  './assets/battle-art/env-v2/battle.terrain.snow.mid.png',
+  './assets/battle-art/env-v2/battle.terrain.snow.road.png',
+  './assets/battle-art/env-v2/battle.terrain.city.far.png',
+  './assets/battle-art/env-v2/battle.terrain.city.mid.png',
+  './assets/battle-art/env-v2/battle.terrain.city.road.png',
+  './assets/battle-art/env-v2/battle.terrain.forest.far.png',
+  './assets/battle-art/env-v2/battle.terrain.forest.mid.png',
+  './assets/battle-art/env-v2/battle.terrain.forest.road.png',
+  './assets/battle-art/env-v2/battle.terrain.lava.far.png',
+  './assets/battle-art/env-v2/battle.terrain.lava.mid.png',
+  './assets/battle-art/env-v2/battle.terrain.lava.road.png',
+  './assets/battle-art/env-v2/battle.terrain.park.far.png',
+  './assets/battle-art/env-v2/battle.terrain.park.mid.png',
+  './assets/battle-art/env-v2/battle.terrain.park.road.png',
+  './assets/battle-art/env/bg3-obstacles.png',
+  './assets/battle-art/env/bg3-supplies.png',
+  './assets/battle-art/env/bg3-gates.png',
+  './assets/battle-art/env/bg3-hazards.png',
+  './assets/battle-art/env/bg3-scenery-p01-p02.png',
+  './assets/battle-art/env/bg3-scenery-p03-p04.png',
+  './assets/battle-art/env/bg3-scenery-p05-p06.png',
+  './assets/battle-art/env/bg3-facility-a.png',
+  './assets/battle-art/env/bg3-facility-b.png',
   './assets/pix/bg3-source.js', './assets/pix/bg3-infantry.js', './assets/pix/matrix.js',
   // BT-S06-A: #436 serious expressions; only the skill UI consumes these sources.
   './art-concepts/br-character/bori/bori-vn-serious-v01.webp',

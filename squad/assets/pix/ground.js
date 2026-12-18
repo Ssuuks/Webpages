@@ -146,7 +146,12 @@ export function createGround() {
       for (let i = 0; i < road.length; i++) { const c = road[i]; let k = lookup.get(c); if (k === undefined) { k = list.length; lookup.set(c, k); list.push(c); } indices[i] = k; }
       const colors = new Uint32Array(list.length * 5);
       list.forEach((c, i) => { const base = c ? lerpU32(p.road, c, 0.45) : p.road; for (let f = 0; f < 5; f++) colors[i * 5 + f] = f ? lerpU32(base, p.fog, f / 4) : base; });
-      p.btRoad = { indices, colors, w: env.road.w, h: env.road.h };
+      const shoulderColors = env.shoulder ? new Uint32Array(list.length * 5) : null;
+      if (shoulderColors) list.forEach((c, i) => {
+        const b = c ? lerpU32(p.g1, c, 0.24) : p.g1;
+        for (let f = 0; f < 5; f++) shoulderColors[i * 5 + f] = f ? lerpU32(b, p.fog, f / 4) : b;
+      });
+      p.btRoad = { indices, colors, shoulderColors, w: env.road.w, h: env.road.h };
     }
     p.roadMix = lerpU32(p.road, p.road2, 0.5);
     p.curbMix = lerpU32(p.curbA, p.curbB, 0.5);
@@ -422,6 +427,28 @@ export function createGround() {
       }
       // 모래(땅)
       fillPat(u32, row, 0, BW, G1, mask);
+      // BG3: restrain roadside texture to near rows, sampled at half the road rate.
+      // Road, curbs, warnings and game geometry are painted/handled afterwards.
+      const shoulder = p.btRoad?.shoulderColors;
+      if (shoulder && hiQ && s > 5 && span < 1.15) {
+        const { indices, w: tw, h: th } = p.btRoad;
+        const rate = tw / (4 * ROAD), dx = rate / s;
+        const left = Math.max(0, Math.min(BW, R(cx + (-ROAD - 0.45 - vx) * s)));
+        const right = Math.max(0, Math.min(BW, R(cx + (ROAD + 0.45 - vx) * s)));
+        const tileRow = (Math.floor((wz * th) / (4 * ROAD)) & (th - 1)) * tw;
+        const fog = Math.max(0, Math.min(4, Math.round(fogK * 4)));
+        const begin = (vx + (0.5 - cx) / s + ROAD) * rate;
+        const step = pixelScale;
+        for (let edge = 0; edge < 2; edge++) {
+          const a = edge ? right : 0, b = edge ? BW : left;
+          let fx = begin + a * dx;
+          for (let x = a; x < b; x += step, fx += dx * step) {
+            const tx = Math.floor(fx) & (tw - 1); // BG3 shoulder texture is 64×64.
+            const color = shoulder[indices[tileRow + tx] * 5 + fog];
+            for (let i = x; i < Math.min(b, x + step); i++) u32[row + i] = color;
+          }
+        }
+      }
       // 길가 자갈: 월드 칸 경계를 지나는 줄에만 짧은 점(칸에 고정)
       if (hiQ && s > 3) {
         const zc = Math.floor(wz * 1.5), zn = Math.floor((camZ + dzA) * 1.5);

@@ -1,0 +1,245 @@
+{
+  "env/bg3-obstacles.png": {
+    "source": "obstacles.png",
+    "sourceSHA256": "fbbf3a7ae09d10bf14501f5140caf7838dc4a1aa88fae561958920fdb9bcb252",
+    "size": [
+      384,
+      192
+    ],
+    "pngSHA256": "27814223aac124ff4a8cae67a1c6ae6207a91939634cc216b83ccaedfcfd6c4b"
+  },
+  "env/bg3-supplies.png": {
+    "source": "supplies.png",
+    "sourceSHA256": "57ecb4b4e0d396b7116d02e0ac9dccdfc928fd94273836e4692e629fc3503596",
+    "size": [
+      384,
+      192
+    ],
+    "pngSHA256": "b6e2743c94d8f8a528de1fa52d8761b7c3552560662ef7d5d5978020d0828b3d"
+  },
+  "env/bg3-gates.png": {
+    "source": "gates.png",
+    "sourceSHA256": "d7197097963d767b6c79941fa0e5d04f43328593fad15d4ac29af25fb896690a",
+    "size": [
+      960,
+      208
+    ],
+    "pngSHA256": "65caa1f1b97435f343f52c24cb7c538b94a588b1a22d381ed14af0eb53e5f975"
+  },
+  "env/bg3-hazards.png": {
+    "source": "hazards.png",
+    "sourceSHA256": "af3036e4889957186e5c1496816a567f35112adc23482ad033f1b4918c8a276b",
+    "size": [
+      384,
+      128
+    ],
+    "pngSHA256": "3d8f316b63ca30a9e2b4617577479fa4217a8bb00fdf8f3bc20875289ffa2df7"
+  },
+  "env/bg3-scenery-p01-p02.png": {
+    "source": "scenery-12.png",
+    "sourceSHA256": "d30f33db1f7fb8baff0c4ef0041a4515b84117da7b4b9d1bf3e26b3b67d7b0c6",
+    "size": [
+      480,
+      192
+    ],
+    "pngSHA256": "81fb84a668055364ed475ffd5661e60f1db6fba92b4bd938d7408c4a8e28ed5b"
+  },
+  "env/bg3-scenery-p03-p04.png": {
+    "source": "scenery-34.png",
+    "sourceSHA256": "37291a17b9de51c5367db176e0a16e5ef7ce27ef412f0c8c966dd73e3589603f",
+    "size": [
+      480,
+      192
+    ],
+    "pngSHA256": "b0b75c9886873663ad4e8fc68622def9d8338b5c11ae4ee74ff69c3a4c18609d"
+  },
+  "env/bg3-scenery-p05-p06.png": {
+    "source": "scenery-56.png",
+    "sourceSHA256": "03371473188dfea586af1034d0d68fea50de598696e1c5c23918ee6c5eacf53b",
+    "size": [
+      480,
+      192
+    ],
+    "pngSHA256": "12500ac1f1507a90c4e446f3d9b0723f285b3350295e450c5e2f9b2f17c3f99a"
+  },
+  "env/bg3-facility-a.png": {
+    "source": "facility-a.png",
+    "sourceSHA256": "f0af4c17d548b9b45f053176e496d0d8376dc7b4affb5c3d74a9f1c5c76ac65a",
+    "size": [
+      256,
+      256
+    ],
+    "pngSHA256": "262fb4cf804dfc8a941c52002fb5467bc423cb28eb6a9935f83788a228e3b877"
+  },
+  "env/bg3-facility-b.png": {
+    "source": "facility-b.png",
+    "sourceSHA256": "bb8dffb4a95f9d19e18f85cdddab34574877a9893a107d9c643a495fb5456695",
+    "size": [
+      256,
+      256
+    ],
+    "pngSHA256": "354c8f03b245672a9f0464518c4bc7c6566f1c2802b2d8c6a766e4d070778903"
+  },
+  "env-v2/battle.terrain.sand-pass.far.png": {
+    "source": "sand-pass.png",
+    "sourceSHA256": "8f2383a686b91aff5834ebb2af99b90c71ad99d189f81a16b733dba683d0c514",
+    "size": [
+      96,
+      64
+    ],
+    "pngSHA256": "88584798a0aba615df00a11175f15eecf4f24851f72f18c07c60a4a0be6409b9"
+  },
+  "env-v2/battle.terrain.snow.far.png": {
+    "source": "snow.png",
+    "sourceSHA256": "1d166c58ece5fa7509f75d08d7c48a7147ff0ef63075682be233a88428c09196",
+    "size": [
+      96,
+      64
+    ],
+    "pngSHA256": "faf2c9cc0ac4d75f4b7c68acdf1b4a6e036ac0e589d368a3ccbfc36fa8558e18"
+  },
+  "env-v2/battle.terrain.city.far.png": {
+    "source": "city.png",
+    "sourceSHA256": "3912b75794d81fe8df8d7e8d360f756fc6018626e4309223283080b0f3ef16ac",
+    "size": [
+      96,
+      64
+    ],
+    "pngSHA256": "5eac1a9fe14d57f22fbdd620c751d3f3016a848374ca3a06c36b30d0a8548c6c"
+  },
+  "env-v2/battle.terrain.forest.far.png": {
+    "source": "forest.png",
+    "sourceSHA256": "34b1ba1105215bed410afa47c70d61b6953e74cb483922cb576de23d74dfbe74",
+    "size": [
+      96,
+      64
+    ],
+    "pngSHA256": "6981f9584a236bc27a77afa69d222941744915d909a99c276e21aa7430e2418d"
+  },
+  "env-v2/battle.terrain.lava.far.png": {
+    "source": "lava.png",
+    "sourceSHA256": "b343cafbbb8a999dba5cd2c5024b78f722a7ec6b351d555b1e236ccb7e370b57",
+    "size": [
+      96,
+      64
+    ],
+    "pngSHA256": "d0e0b09c341d31397a66d1dbe8b2e7baf69e478b191255b448e6400f551f421f"
+  },
+  "env-v2/battle.terrain.park.far.png": {
+    "source": "park.png",
+    "sourceSHA256": "4d0c1d657f787170672a67db1046631370c4b90869163f6bfb39fbf8dbb36fd5",
+    "size": [
+      96,
+      64
+    ],
+    "pngSHA256": "afeedd92be4a25525846555290ac079c220354cfb615d560e606675db6bb9922"
+  },
+  "env-v2/battle.terrain.sand-pass.mid.png": {
+    "source": "mid-ridges.png",
+    "sourceSHA256": "bcd07882ddde2baf004c60f8e5455ec809960f306fb5f0bdec44791fcf467db5",
+    "size": [
+      96,
+      32
+    ],
+    "pngSHA256": "66eb868695d7945398c226aeb5cb14e5b2ef01e0e36614eef7cf10f5da45e83d"
+  },
+  "env-v2/battle.terrain.snow.mid.png": {
+    "source": "mid-ridges.png",
+    "sourceSHA256": "bcd07882ddde2baf004c60f8e5455ec809960f306fb5f0bdec44791fcf467db5",
+    "size": [
+      96,
+      32
+    ],
+    "pngSHA256": "918b664383d238aeb414ce78f8c3f98ced8b1b7fefdd41af25743d3fc9ce5aa6"
+  },
+  "env-v2/battle.terrain.city.mid.png": {
+    "source": "mid-ridges.png",
+    "sourceSHA256": "bcd07882ddde2baf004c60f8e5455ec809960f306fb5f0bdec44791fcf467db5",
+    "size": [
+      96,
+      32
+    ],
+    "pngSHA256": "e93066f18e022fc89c49125bb1b1c1fa99dfc109a5542f857cd95d392220fd09"
+  },
+  "env-v2/battle.terrain.forest.mid.png": {
+    "source": "mid-ridges.png",
+    "sourceSHA256": "bcd07882ddde2baf004c60f8e5455ec809960f306fb5f0bdec44791fcf467db5",
+    "size": [
+      96,
+      32
+    ],
+    "pngSHA256": "11fb14ec132e8a6c692dec8b7520a477e100700aed261b4b4d604ee90f71e4e7"
+  },
+  "env-v2/battle.terrain.lava.mid.png": {
+    "source": "mid-ridges.png",
+    "sourceSHA256": "bcd07882ddde2baf004c60f8e5455ec809960f306fb5f0bdec44791fcf467db5",
+    "size": [
+      96,
+      32
+    ],
+    "pngSHA256": "4c8df3da5ca7674e9b22e00eaf5158184f1798cfd6e2f1bb066629c17df20a3b"
+  },
+  "env-v2/battle.terrain.park.mid.png": {
+    "source": "mid-ridges.png",
+    "sourceSHA256": "bcd07882ddde2baf004c60f8e5455ec809960f306fb5f0bdec44791fcf467db5",
+    "size": [
+      96,
+      32
+    ],
+    "pngSHA256": "580904bfa9ae1b27e3f74bb0e0933bba7301afb977db35ec2da2337d716d395c"
+  },
+  "env-v2/battle.terrain.sand-pass.road.png": {
+    "source": "road-tiles.png",
+    "sourceSHA256": "04b2b8785b0314864ca5bdf54e81ebe1c2e052990679de674421fb2ea1a955ca",
+    "size": [
+      64,
+      64
+    ],
+    "pngSHA256": "73b6ab03413ebf7d31a0766de17159b073389bc228c3579e4aa001b5972c6501"
+  },
+  "env-v2/battle.terrain.snow.road.png": {
+    "source": "road-tiles.png",
+    "sourceSHA256": "04b2b8785b0314864ca5bdf54e81ebe1c2e052990679de674421fb2ea1a955ca",
+    "size": [
+      64,
+      64
+    ],
+    "pngSHA256": "7855d62215e200ef65d3823a7f7354d2f73ef8248bd7574413c975b9b2a60bc8"
+  },
+  "env-v2/battle.terrain.city.road.png": {
+    "source": "road-tiles.png",
+    "sourceSHA256": "04b2b8785b0314864ca5bdf54e81ebe1c2e052990679de674421fb2ea1a955ca",
+    "size": [
+      64,
+      64
+    ],
+    "pngSHA256": "8f7cbcb2f5b1190f570b107b11556e039219ec37399aca55fd13b6d7b24b6240"
+  },
+  "env-v2/battle.terrain.forest.road.png": {
+    "source": "road-tiles.png",
+    "sourceSHA256": "04b2b8785b0314864ca5bdf54e81ebe1c2e052990679de674421fb2ea1a955ca",
+    "size": [
+      64,
+      64
+    ],
+    "pngSHA256": "8e2f1f5a62d5330c66d74b5b5acea0d2e39331f7a4d6563b1b779c87484def98"
+  },
+  "env-v2/battle.terrain.lava.road.png": {
+    "source": "road-tiles.png",
+    "sourceSHA256": "04b2b8785b0314864ca5bdf54e81ebe1c2e052990679de674421fb2ea1a955ca",
+    "size": [
+      64,
+      64
+    ],
+    "pngSHA256": "14d554ceeffc2716fc524e24113bc71aee6536f606ea9fc00d9d8eee1f4367b7"
+  },
+  "env-v2/battle.terrain.park.road.png": {
+    "source": "road-tiles.png",
+    "sourceSHA256": "04b2b8785b0314864ca5bdf54e81ebe1c2e052990679de674421fb2ea1a955ca",
+    "size": [
+      64,
+      64
+    ],
+    "pngSHA256": "40c0d7cf4ca8ce013fa2a39957615df96e94b036726a4d7c13a74d259018a5b5"
+  }
+}
