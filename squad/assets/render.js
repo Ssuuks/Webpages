@@ -162,6 +162,13 @@ export function advanceFireFrame(animation,stride,id,moving) {
   const phase = Math.round(group * 8 / groups);
   return ((Math.floor(stride*animation.fps)+phase)%8+8)%8;
 }
+/* 걷기(사용자 요청 2026-12-19): 본대 걷는 병사는 총구 불꽃처럼 4묶음으로 걸음 위상을 나누고(같은 묶음은 같은 칸),
+   걷는 동안 병사·특수병·영웅이 들썩인다. 8칸 걷기 한 바퀴(두 걸음)에서 발이 닿는 칸(0·4)은 그대로, 다리를 가장 든 칸(2·6)이 가장 높다.
+   높이 단위 = HD3 도트(실제 픽셀, 논리 1/3칸). 접지 그림자는 땅에 그대로 둔다. 표시 전용 — 판정·대형·저장 무관 */
+export const BODY_WALK = Object.freeze({ fps: 10, phaseGroups: 4, idle: 0 });
+export const WALK_BOB_DOTS = 2;
+const WALK_BOB = [0, 0.5, 1, 0.5, 0, 0.5, 1, 0.5];
+export function walkBobDots(frame, amp = WALK_BOB_DOTS) { return Math.round(WALK_BOB[((frame % 8) + 8) % 8] * amp); }
 export function battlePixelScale(quality) { return quality === 'low' ? 1 : 2; }
 export function groundPixelView(view, scale, out = {}) {
   Object.assign(out, view);
@@ -1173,6 +1180,8 @@ export function createRenderer(cvs, opt = {}) {
     if (ov) { sizeOverlay(); idle(renderTitles); }
     dirty = true;
   }
+  /* 들썩임 도트 → 논리 px(위로 음수). 3배 화면은 도트 그대로, 그보다 거친 화면은 가장 가까운 실제 픽셀로 */
+  function bobY(dots) { return dots ? -Math.round(dots * pixelScale / 3) / pixelScale : 0; }
   function resizeSurface() {
     pixelScale = nativeHD3 && quality !== 'low' ? 3 : battlePixelScale(quality);
     cvs.width = BW * pixelScale;
@@ -3947,15 +3956,17 @@ export function createRenderer(cvs, opt = {}) {
     const fire = !loop && !gh && !won && q.n > 0 && s.t > 0 && u.fire && muzzleOn(f60, u.ph, firePeriod, quality === 'low');
     const scale = (u.scale ?? 1) * actorArtScale;
     const nativeRank=pxRank&&!(shotgun&&u.t===0)?pxRank:null;
-    const nf=moving?((runStride*10+ph)|0)&7:0;
+    const walker = u.t < 2;   // 보병·기관총병만 걷는다(트랙터·전차는 예전 그대로)
+    const nf=moving?(walker?advanceFireFrame(BODY_WALK,runStride,u.id,true):((runStride*10+ph)|0)&7):0;
+    const by = walker && moving && !gh ? bobY(walkBobDots(nativeRank ? nf : loop ? fr : (((runStride * T.fps + ph) | 0) & 3) * 2)) : 0;
     notePixel(nativeRank);
-    const r = nativeRank ? atlas.draw(ctx,nativeRank,nf,px,y,0,hurt?'white':'',1)
-      : atlas.draw(ctx, drawSheet, fr, px, y + (fire ? 1 : 0), 0, hurt ? 'hurt' : '', scale);
+    const r = nativeRank ? atlas.draw(ctx,nativeRank,nf,px,y,0,hurt?'white':'',1,by)
+      : atlas.draw(ctx, drawSheet, fr, px, y + (fire ? 1 : 0), 0, hurt ? 'hurt' : '', scale, by);
     if (fire&&!nativeRank) {
       // 총구 끝 칸(프레임마다 — 걸음에 따라 솟는다, art.js muzzles) 위 외곽선 한 칸 위에 불꽃. ox·oy = 반동으로 1px 내린 그림의 왼쪽 위
       // HD 칸(r.mx·my)은 예전 논리 칸의 기준점 — 접지점에서 예전과 같은 자리
       const m = SHEETS[sheet].muzzles[fr], ox = px - (r.mx == null ? r.ax : r.mx * scale), oy = y + 1 - (r.my == null ? r.ay : r.my * scale);
-      if(!bg3Fx) atlas.draw(ctx, 'flash', (f60 + u.id) & 1, ox + (m[0] + 1) * scale, oy + (m[1] - 1) * scale, 0, '', scale);
+      if(!bg3Fx) atlas.draw(ctx, 'flash', (f60 + u.id) & 1, ox + (m[0] + 1) * scale, oy + (m[1] - 1) * scale + by, 0, '', scale);
       else if(!shotgun)u.bg3Shot={at:time,x:(m[0]+1)*scale-(px-ox),y:(m[1]-1)*scale-(y-oy),key:bodyKey};
       // 탄피: 중장갑·전차 옆으로 한 점
       if (!bg3Fx && u.t >= 2 && quality !== 'low') part(wx + 0.3, 0.7, wz, 1.5 + Math.random(), 2 + Math.random(), q.vz - 1, 0.35, '#E8C36A', 1, 12);
@@ -3969,10 +3980,10 @@ export function createRenderer(cvs, opt = {}) {
       if(m&&age>=0&&age<.28){
         const k=bodyKey??'rifle';
         bg3Muzzles++;
-        vfxApi.gunMuzzle(ctx,k,px+m[0]/3,y+m[1]/3,age,bg3Fx.bodyOptions(k,{scale:.28,seed:u.id,casing:!lowFx()}));
+        vfxApi.gunMuzzle(ctx,k,px+m[0]/3,y+m[1]/3+by,age,bg3Fx.bodyOptions(k,{scale:.28,seed:u.id,casing:!lowFx()}));
       }else if(m&&!bg3Fx&&(fire||loop&&muzzleOn(f60,u.ph,firePeriod,quality==='low'))){
         bg3Muzzles++;
-        atlas.draw(ctx,'flash',(f60+u.id)&1,px+m[0]/3,y+m[1]/3);
+        atlas.draw(ctx,'flash',(f60+u.id)&1,px+m[0]/3,y+m[1]/3+by);
       }
     }else if(!nativeRank && bg3Fx && shotgun && !gh && !won && s.phase!=='lost' && u.fire && bg3Muzzles<16){
       const age=bg3Fx.bodyShotAge(time)-(u.ph%4)*.018;
@@ -3980,12 +3991,12 @@ export function createRenderer(cvs, opt = {}) {
       const m=vfxApi.spriteMuzzleOffset(sheet,fr,r,source,SHEETS[sheet],scale);
       if(m&&age>=0&&age<.48){
         bg3Muzzles++;
-        vfxApi.gunMuzzle(ctx,'pellet',px+m.x,y+(fire?1:0)+m.y,age,bg3Fx.bodyOptions('pellet',{scale:.36*scale,seed:u.id,casing:!lowFx()}));
+        vfxApi.gunMuzzle(ctx,'pellet',px+m.x,y+(fire?1:0)+m.y+by,age,bg3Fx.bodyOptions('pellet',{scale:.36*scale,seed:u.id,casing:!lowFx()}));
       }
     }else if(!nativeRank && bg3Fx && !loop && !gh && !won && u.bg3Shot && time-u.bg3Shot.at<1.25 && bg3Muzzles<16){
       bg3Muzzles++;
       const k=u.bg3Shot.key??bodyKey??'rifle';
-      vfxApi.gunMuzzle(ctx,k,px+u.bg3Shot.x,y+u.bg3Shot.y,time-u.bg3Shot.at,bg3Fx.bodyOptions(k,{scale:.28*scale,seed:u.id,casing:!lowFx()}));
+      vfxApi.gunMuzzle(ctx,k,px+u.bg3Shot.x,y+u.bg3Shot.y+by,time-u.bg3Shot.at,bg3Fx.bodyOptions(k,{scale:.28*scale,seed:u.id,casing:!lowFx()}));
     }
   }
   function drawFlag(s, i, qx, R, z) {
@@ -4038,22 +4049,23 @@ export function createRenderer(cvs, opt = {}) {
     if (plainPose) notePixel(pxSpecial);
     const nativeSpecial=pxSpecial&&plainPose?pxSpecial:null;
     const nf=moving?((time*10+i)|0)&7:0;
-    const r=nativeSpecial ? atlas.draw(ctx,nativeSpecial,nf,P.x,py,0,'',1)
-      : atlas.draw(ctx, sheet, fr, P.x, py, 0, variant);
+    const sb = moving && plainPose ? bobY(walkBobDots(nativeSpecial ? nf : (((time * 10 + i * 0.5) | 0) & 3) * 2)) : 0;   // 쏘는·던지는 자세는 들썩이지 않는다
+    const r=nativeSpecial ? atlas.draw(ctx,nativeSpecial,nf,P.x,py,0,'',1,sb)
+      : atlas.draw(ctx, sheet, fr, P.x, py, 0, variant, 1, sb);
     if(bg3Fx&&!won&&s.phase!=='lost'){
       const source=nativeSpecial?hdSrc.get(nativeSpecial):atlas.isHD(sheet)?hdSrc.get(sheet):null;
       const anchor=m.k==='medic'?{x:0,y:0}:vfxApi.spriteMuzzleOffset(sheet,nativeSpecial?nf:fr,r,source,SHEETS[sheet]);
       if(anchor){
-        const point={x:Math.round(P.x)+anchor.x,y:Math.round(py)+anchor.y};
+        const point={x:Math.round(P.x)+anchor.x,y:Math.round(py)+anchor.y+sb};
         bg3Anchors.set('sp:'+m.id,point);
         if(m.k!=='flame')bg3Fx.muzzle(ctx,'sp:'+m.id,point.x,point.y,time,.32,{casing:!lowFx()});
       }
     }
     // 레벨(SIM 9): Lv2·Lv3은 머리 위 별
     const lv = m.lv || 1;
-    if (lv > 1) lvStars(P.x, Math.round(py) - r.ay - 3, lv, time - (spUpAt.get(m.id) ?? -9) < 0.8);
+    if (lv > 1) lvStars(P.x, Math.round(py) - r.ay - 3 + sb, lv, time - (spUpAt.get(m.id) ?? -9) < 0.8);
     // 저격수 조준 반짝임(쿨이 거의 다 찼을 때)
-    if (m.k === 'sniper' && typeof m.cd === 'number' && m.cd < 0.18 && m.cd > 0 && (f60 & 2)) atlas.draw(ctx, 'glint', 0, P.x + 6, py - 14);
+    if (m.k === 'sniper' && typeof m.cd === 'number' && m.cd < 0.18 && m.cd > 0 && (f60 & 2)) atlas.draw(ctx, 'glint', 0, P.x + 6, py - 14, 0, '', 1, sb);
   }
   /* 지원 동료는 전장에 서지 않는다. 발동한 얼굴만 HUD 아래 왼쪽에 짧게 표시.
      동시 발동은 서로 다른 칸, 같은 동료의 연속 발동은 기존 칸을 갱신한다.
@@ -4095,11 +4107,13 @@ export function createRenderer(cvs, opt = {}) {
     const HF = FR.hero;
     const aim = nativeHD3 && atlas.isHD(art.back) ? hdSrc.get(art.back) : null;
     const walking = q.vz > 0.5 && !lost && !won && !(h.act > 0 || time - castT < 0.22);
+    let hb = 0;   // 걷기 들썩임(병사와 같은 8칸 표)
     if (lost) fr = HF.ko[0];
     else if (h.act > 0 || time - castT < 0.22) fr = HF.cast[((time * 6) | 0) & 1];
     else if (walking) {
       const walkFPS = aim?.walkFPS;
       fr = walkFPS ? HF.walk[((time * walkFPS) | 0) & 7] : HF.walk[(((time * 9) | 0) & 3) + 4 * (((time * 4 + 0.5) | 0) & 1)];
+      hb = bobY(walkBobDots(walkFPS ? ((time * walkFPS) | 0) & 7 : (((time * 9) | 0) & 3) * 2));
     }
     else {
       fr = HF.idle[((time * 2) | 0) & 1];
@@ -4117,13 +4131,13 @@ export function createRenderer(cvs, opt = {}) {
     const proceduralNabi = productVfx && nativeHD3 && bg3Fx && !atlas.isHD(art.back) && art.back==='hero_nabi' && walking;
     const flash=!!((muzzle||proceduralNabi) && bg3HeroFire.id===h.id && age>=0 && age<4 && !reduce);
     if(opt.bg3Pilot && aim?.aimMuzzles)bg3HeroFire.visible=flash;
-    const r = atlas.draw(ctx, art.back, fr, P.x, py+(flash&&age<2?1:0));
-    if(flash&&!bg3Fx&&muzzle) atlas.draw(ctx, 'flash', age < 2 ? 0 : 1, P.x + muzzle[0]/3, py + muzzle[1]/3);
+    const r = atlas.draw(ctx, art.back, fr, P.x, py+(flash&&age<2?1:0), 0, '', 1, hb);
+    if(flash&&!bg3Fx&&muzzle) atlas.draw(ctx, 'flash', age < 2 ? 0 : 1, P.x + muzzle[0]/3, py + muzzle[1]/3 + hb);
     if(bg3Fx&&!lost&&!won){
       const muzzleSource=productVfx&&atlas.isHD(art.back)?hdSrc.get(art.back):aim;
       const anchor=vfxApi.spriteMuzzleOffset(art.back,fr,r,muzzleSource,SHEETS[art.back]);
       if(anchor){
-        const point={x:Math.round(P.x)+anchor.x,y:Math.round(py+(flash&&age<2?1:0))+anchor.y};
+        const point={x:Math.round(P.x)+anchor.x,y:Math.round(py+(flash&&age<2?1:0))+anchor.y+hb};
         bg3Anchors.set('hero',point);
         bg3Fx.muzzle(ctx,'hero',point.x,point.y,time,.34,{casing:!lowFx()});
       }
