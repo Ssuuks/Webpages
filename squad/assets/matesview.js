@@ -65,21 +65,21 @@ export function createMatesView(ctx) {
     return `<small>성 특성 · ${st >= F.star ? `<b>${a}</b>` : a} · ${st >= Q.star ? `<b>${b}</b>` : b}</small>`;
   };
   /* '대장일 때' · '지원일 때' 두 칸 */
-  function roleBoxes(id, m) {
+  function roleBoxes(id, m, {showProgression=true} = {}) {
     const box = el('div', 'mate-roles');
     const lead = el('div', 'skill-box');
     const H = HEROES[id], P = PETS[id], M = MATES[id];
     const shout = shoutOf(D(), id);
-    const rp = m && m.res ? resPct(m.res) : null;
+    const rp = showProgression && m && m.res ? resPct(m.res) : null;
     if (M.lead && H) {
       const lv = Math.max(1, heroLvOf(D(), id));
       lead.innerHTML = `<b>대장일 때 · Lv${lv}</b>스킬 · ${H.skill.name}: ${H.skill.text(lv)}<br>패시브 · ${H.passive.name}: ${H.passive.text(lv)}` +
-        `<br><small>스킬 외침 · “${shout || H.line}”</small>` + (H.skillB ? `<br><small>원정에서는 ${H.passiveB.name}: ${H.passiveB.text(lv)}</small>` : '') + `<br>${traitLine(m ? m.star : 1)}` + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
+        `<br><small>스킬 외침 · “${shout || H.line}”</small>` + (H.skillB ? `<br><small>원정에서는 ${H.passiveB.name}: ${H.passiveB.text(lv)}</small>` : '')  + (showProgression ? `<br>${traitLine(m ? m.star : 1)}` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
     } else lead.innerHTML = '<b>대장일 때</b>—';
     const sup = el('div', 'skill-box');
     if (M.sup && P) {
       const lv = supLv(D(), id), st = m ? m.star : 1;
-      sup.innerHTML = `<b>지원일 때 · ${dia(st)}</b>${P.fxName}: ${P.text(lv)}` + (st < STAR_MAX ? `<br><em>${st + 1}성: ${P.text(lv + 2)}</em>` : '') +
+      sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>${P.fxName}: ${P.text(lv)}` + (showProgression && st < STAR_MAX ? `<br><em>${st + 1}성: ${P.text(lv + 2)}</em>` : '') +
         `<br><small>스킬 외침 · “${shout || P.line}” — 솜씨가 터지면 얼굴이 반짝여요</small>` + (rp ? `<br><em>공명 ${m.res}: 원정에서 솜씨 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
     } else sup.innerHTML = '<b>지원일 때</b>—';
     box.append(lead, sup);
@@ -88,8 +88,7 @@ export function createMatesView(ctx) {
   function renderJoinDetails(box, id) {
     const d = D(), m = mateOf(d, id);
     if (!m || !MATES[id]) return false;
-    const stats = el('p', 'muted', `대장 Lv${Math.max(1,heroLvOf(d,id))} · ${m.star}성 · ${MATES[id].kind}`);
-    box.replaceChildren(el('h3','join-detail-title','동료 능력 상세'), stats, roleBoxes(id, m));
+    box.replaceChildren(el('h3','join-detail-title','동료 능력 상세'), roleBoxes(id, m, {showProgression:false}));
     return true;
   }
   function addRoleDetails(box, id, mate, open) {
