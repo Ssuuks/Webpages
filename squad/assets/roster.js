@@ -124,7 +124,7 @@ export const HEROES = {
     unlock: { type: 'clear', L: 5, text: '레벨 5를 깨면 합류' },
     num: { near: [1.3, 1.5], reach: 8, push: 3.5, stun: 1.2, boss: 0.8 },
     passive: { name: '원투', text: (lv) => `앞 ${HEROES.fox.num.reach}m 안의 적에게 총알 피해 ×${hv('fox', 'near', lv).toFixed(2)}` },
-    skill: { name: '카운터', cd: 15, dur: 3, text: () => `3초 동안 닿는 좀비를 ${HEROES.fox.num.push}m 튕겨 내고 ${HEROES.fox.num.stun}초 멈춰요(병사를 안 잃어요 · 자폭 좀비는 그 자리에서 터져요). 보스는 ${HEROES.fox.num.boss}초 비틀` },
+    skill: { name: '카운터', shout: '들어와 봐. 카운터 간다!', cd: 15, dur: 3, text: () => `3초 동안 닿는 좀비를 ${HEROES.fox.num.push}m 튕겨 내고 ${HEROES.fox.num.stun}초 멈춰요(병사를 안 잃어요 · 자폭 좀비는 그 자리에서 터져요). 보스는 ${HEROES.fox.num.boss}초 비틀` },
   },
   penguin: {
     name: '방울', role: '공격', color: '#8FD3FF',
@@ -151,7 +151,7 @@ export const HEROES = {
     unlock: { type: 'clear', L: 65, text: '레벨 65를 깨면 합류' },
     num: { rope: [0.42, 0.5], pull: [0.5, 0.6] },
     passive: { name: '밧줄', text: (lv) => `길의 것(톱날 · 벽 · 상자 · 독침 · 웅덩이 · 독안개 · 낙석 · 지뢰 · 불)에 잃는 병사 −${pc(hv('sprite', 'rope', lv))}%` },
-    skill: { name: '끌어올려', cd: 16, dur: 2, text: (lv) => `방금 잃은 병사의 ${pc(hv('sprite', 'pull', lv))}%를 바로 되돌리고, 2초 동안 길의 것에 잃는 병사가 없어요` },
+    skill: { name: '끌어올려', shout: '저기다. 뿌리야, 솟아라!', cd: 16, dur: 2, text: (lv) => `방금 잃은 병사의 ${pc(hv('sprite', 'pull', lv))}%를 바로 되돌리고, 2초 동안 길의 것에 잃는 병사가 없어요` },
   },
   newt: {
     name: '영차', role: '방어', color: '#FF8A3C',

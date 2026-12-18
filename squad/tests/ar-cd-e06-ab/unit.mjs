@@ -459,3 +459,29 @@ test('HR2 fixed erosion chooses clear ground ahead, not a nearer target inside t
   const closeOnly=make({stage:{foes:[near]},loadout:{hero:'bhero:puppy'}});
   assert.ok(!run(closeOnly,80).some(c=>c.kind==='heroBasicVfx'&&c.phase==='pulse'));
 });
+
+test('Join basic stats come from the current combat catalog, for all eleven heroes', async () => {
+  const {heroBasicStats} = await import('../../assets/matesview.js');
+  for (const key of heroes) {
+    const kit = battle.find(d => d.id === 'bhero:' + key).data;
+    const a = l2.find(d => d.id === kit.basic.ability).data;
+    for (const level of [1, 4, 10]) {
+      assert.deepEqual(heroBasicStats(key, level), {
+        power: kit.power.attackScale[level - 1] * a.coefficient, period: a.period.value, range: a.range.value
+      });
+    }
+  }
+  assert.equal(heroBasicStats('not-a-captain', 1), null);
+  assert.deepEqual(heroBasicStats('mungchi', 1), {power: 1.75, period: 1.1, range: 22});
+});
+
+test('Iseul and Jjallang join notes match their current sortie skills', async () => {
+  const {joinCombatNotes} = await import('../../assets/matesview.js');
+  const iseul = joinCombatNotes('sprite', 1);
+  assert.match(iseul.skill, /범위 피해를 7회.*20m.*3\.3m.*18초/);
+  assert.match(iseul.passive, /26% 감소/);
+  assert.match(joinCombatNotes('puppy', 1).skill, /병력 5명이 즉시/);
+  assert.match(joinCombatNotes('puppy', 10).skill, /병력 14명이 즉시/);
+  assert.match(joinCombatNotes('puppy', 1).passive, /20% 증가/);
+  assert.equal(joinCombatNotes('fox', 1), null);
+});
