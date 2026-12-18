@@ -1,7 +1,8 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.113.17';
+const VERSION = 'squad-v2.113.18';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
+  './assets/pix/hero64/bori.js',
   // BG3 C1 field surfaces: small static art, without changing projection, gameplay or saves.
   './assets/pix/bg3-field-art.js',
   './assets/pix/bg3-field-scenery.js',
