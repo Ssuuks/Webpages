@@ -1911,3 +1911,7 @@ A2 총괄: 놀이공원 발견/별도 P03 운영 책임의 단서, 촌장·뭉�
 ## BG3 도트 제작용 캐릭터 SD 원화
 
 [딸깍 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#click) · [승인 투명 원화](../../../art-concepts/br-character/click/click-fullbody-v15-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/click/basic-v05.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.
+
+## BG3 전투 도트 제작 참조
+
+[딸깍의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-click). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 한 손은 헤드폰, 다른 손은 화면 전방으로 음공 동작. 공용 무기 없음. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.

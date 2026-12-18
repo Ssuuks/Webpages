@@ -307,5 +307,15 @@
         }
       }
     ]
+  },
+  "bg3DotProductionReference": {
+    "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json",
+    "recordId": "cat",
+    "approvedFront": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/front-action.png",
+    "neutralDerivative": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/front-neutral.png",
+    "adoption": "APPROVED_SD_PIXELIZATION_INPUT",
+    "approvedDate": "2026-12-18",
+    "productApplied": false,
+    "note": "석궁 전투 정면의 얼굴·머리통이 도트 정본. 후면 8프레임을 포함한 최신 3종 SD 세트가 도트화 입력. 기존 투명 Master/Clean의 다른 용도 및 제품 연결은 유지."
   }
 }

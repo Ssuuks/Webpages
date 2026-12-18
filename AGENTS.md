@@ -1,5 +1,8 @@
 # AGENTS — 숫자부대 돌격 공통 작업 지침
 
+> **BG3 영웅 도트화 입력 잠금 (2026-12-18 사용자 확정):** [영웅 11인 최종 SD 정본과 도트화 인수](squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md)의 manifest에 승인된 기본 정면·공격 정면·후면 8프레임만 제작 입력으로 사용한다. 명시 경로 및 SHA-256이 맞지 않으면 해당 작업을 HOLD하고, 기존 v5·투명 원화·지난 PR/Library 비교·2×2 방향 연구·구 도트로 대체하지 않는다. 기존 Clean 기본 입력 규칙에 대한 **BG3-04 도트화 한정 예외**이며 제품·VN·서사 정본은 유지한다.
+
+
 > **게임 CI 로고:** [4종 디자인 정본](squad/art-concepts/game-ci/README.md) 및 manifest 우선 참조. 최초 타이틀에는 인물 없는 CI 사용을 권장하며 미공개 영웅 노출 금지. 부대 문장과 게임 브랜드는 별개. 원본 임의 재생성/제품 자동 적용 금지.
 
 > **공통 부대 문장:** [디자인 정본](squad/art-concepts/common-emblem/README.md) 적용. 문장이 필요한 신규/수정 아트는 정식·약식 용도 및 원본 참조 규칙을 따른다. 기존 채택/제품 상태는 변경하지 않는다.

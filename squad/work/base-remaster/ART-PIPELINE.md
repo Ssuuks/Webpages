@@ -1,5 +1,8 @@
 # BR 아트 제작 운영 — 아트 총괄 및 전담 세션 (2026-12-09)
 
+> **BG3 영웅 도트화 입력 잠금 (2026-12-18 사용자 확정):** [영웅 11인 최종 SD 정본과 도트화 인수](../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md)의 manifest에 승인된 기본 정면·공격 정면·후면 8프레임만 제작 입력으로 사용한다. 명시 경로 및 SHA-256이 맞지 않으면 해당 작업을 HOLD하고, 기존 v5·투명 원화·지난 PR/Library 비교·2×2 방향 연구·구 도트로 대체하지 않는다. 기존 Clean 기본 입력 규칙에 대한 **BG3-04 도트화 한정 예외**이며 제품·VN·서사 정본은 유지한다.
+
+
 > **2026-12-18 사용자 채택 — 전투 도트 제작:** [BG3 2단계 제작 표준](../product-design/BG3-SPRITE-PRODUCTION-STANDARD.md)의 4방향 정지 스프라이트 V3 → 확정 후면 전진 사격 8프레임 V1을 신규 전투 도트의 제작 순서로 적용한다. 승인 원화·장비 참조, 적/비인간형 예외, 기술 납품 및 실제 전투 검수 경계를 따른다.
 
 > **무기 아이콘·총기 아트(#375):** 본대 무기 표준은 SMG(기관단총), Shotgun(산탄총), Rifle(소총) 3종이다. 본대용 지정사수/저격총 아이콘을 별도 요구로 등록하지 않는다. 전용 저격수·중화기 특수병, 영웅 무기는 유지. 저장 키 `rifle`/`shotgun`/`marksman`과 전투 ID `bweapon:smg`/`bweapon:shotgun`/`bweapon:rifle`을 구분하며 제품 납품 demand는 현행 전투 계약과 U02 확정 규격을 확인한다. [복구 계약](../combat-design/CD-BODY-WEAPON-RESTORE.md). 이 메모는 신규 아트 생성/납품 완료를 의미하지 않는다.
@@ -376,3 +379,7 @@ AP1~4의 대표 디자인 및 §0/§7.6의 원본 보존형 투명 파생 준비
 ## BG3 영웅별 SD 캐릭터 원화
 
 [영웅 11인 원화 입력·승인 상태](../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#영웅별-도트-제작-입력과-승인-상태)에서 개인별 참조와 시트 안 위치를 먼저 확인한다. 장비 외형, 정면 SD 후보, 기존 Master/Clean, 제품 스프라이트와 바인딩은 별개다.
+
+## BG3 영웅 전투 도트 원본 인계
+
+[BG3-04 영웅 11인 제작 원본과 판정](../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md). 개별 cast/SD 참조와 정면·공격·후면 8프레임을 연결한다. 디자인 채택과 엔진 납품/바인딩은 구분하며, 생성 바이트 및 프레임 순서를 manifest에 보존한다.
