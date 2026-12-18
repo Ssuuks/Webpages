@@ -1,0 +1,411 @@
+{
+  "runs": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "troops": 10,
+      "variant": "new",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier",
+        "hero_bori"
+      ],
+      "heroMuzzleAnchor": {
+        "owner": "hero",
+        "x": 98.33333333333333,
+        "y": 253.33333333333334
+      },
+      "squad": {
+        "tick": 90,
+        "n": 10
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "troops": 50,
+      "variant": "new",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier",
+        "hero_bori"
+      ],
+      "heroMuzzleAnchor": {
+        "owner": "hero",
+        "x": 98.33333333333333,
+        "y": 257.3333333333333
+      },
+      "squad": {
+        "tick": 90,
+        "n": 50
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "troops": 200,
+      "variant": "new",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier",
+        "hero_bori"
+      ],
+      "heroMuzzleAnchor": {
+        "owner": "hero",
+        "x": 98.33333333333333,
+        "y": 257.3333333333333
+      },
+      "squad": {
+        "tick": 90,
+        "n": 200
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "troops": 10,
+      "variant": "old",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier"
+      ],
+      "heroMuzzleAnchor": null,
+      "squad": {
+        "tick": 90,
+        "n": 10
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "troops": 50,
+      "variant": "old",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier"
+      ],
+      "heroMuzzleAnchor": null,
+      "squad": {
+        "tick": 90,
+        "n": 50
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "troops": 200,
+      "variant": "old",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier"
+      ],
+      "heroMuzzleAnchor": null,
+      "squad": {
+        "tick": 90,
+        "n": 200
+      }
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "troops": 10,
+      "variant": "new",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier",
+        "hero_bori"
+      ],
+      "heroMuzzleAnchor": {
+        "owner": "hero",
+        "x": 111.33333333333333,
+        "y": 297.3333333333333
+      },
+      "squad": {
+        "tick": 90,
+        "n": 10
+      }
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "troops": 50,
+      "variant": "new",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier",
+        "hero_bori"
+      ],
+      "heroMuzzleAnchor": {
+        "owner": "hero",
+        "x": 111.33333333333333,
+        "y": 302.3333333333333
+      },
+      "squad": {
+        "tick": 90,
+        "n": 50
+      }
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "troops": 200,
+      "variant": "new",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier",
+        "hero_bori"
+      ],
+      "heroMuzzleAnchor": {
+        "owner": "hero",
+        "x": 111.33333333333333,
+        "y": 302.3333333333333
+      },
+      "squad": {
+        "tick": 90,
+        "n": 200
+      }
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "troops": 10,
+      "variant": "old",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier"
+      ],
+      "heroMuzzleAnchor": null,
+      "squad": {
+        "tick": 90,
+        "n": 10
+      }
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "troops": 50,
+      "variant": "old",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier"
+      ],
+      "heroMuzzleAnchor": null,
+      "squad": {
+        "tick": 90,
+        "n": 50
+      }
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "troops": 200,
+      "variant": "old",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier"
+      ],
+      "heroMuzzleAnchor": null,
+      "squad": {
+        "tick": 90,
+        "n": 200
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "new",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier",
+        "hero_bori"
+      ],
+      "heroMuzzleAnchor": {
+        "owner": "hero",
+        "x": 112.33333333333333,
+        "y": 299.3333333333333
+      },
+      "squad": {
+        "tick": 90,
+        "n": 10
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "new",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier",
+        "hero_bori"
+      ],
+      "heroMuzzleAnchor": {
+        "owner": "hero",
+        "x": 112.33333333333333,
+        "y": 304.3333333333333
+      },
+      "squad": {
+        "tick": 90,
+        "n": 50
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 200,
+      "variant": "new",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier",
+        "hero_bori"
+      ],
+      "heroMuzzleAnchor": {
+        "owner": "hero",
+        "x": 112.33333333333333,
+        "y": 304.3333333333333
+      },
+      "squad": {
+        "tick": 90,
+        "n": 200
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 10,
+      "variant": "old",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier"
+      ],
+      "heroMuzzleAnchor": null,
+      "squad": {
+        "tick": 90,
+        "n": 10
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 50,
+      "variant": "old",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier"
+      ],
+      "heroMuzzleAnchor": null,
+      "squad": {
+        "tick": 90,
+        "n": 50
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "troops": 200,
+      "variant": "old",
+      "tick": 90,
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier"
+      ],
+      "heroMuzzleAnchor": null,
+      "squad": {
+        "tick": 90,
+        "n": 200
+      }
+    }
+  ],
+  "live": {
+    "new": {
+      "frames": 36,
+      "distinct": 36,
+      "clip": [
+        202,
+        732,
+        442,
+        972
+      ]
+    },
+    "old": {
+      "frames": 36,
+      "distinct": 36,
+      "clip": [
+        202,
+        732,
+        442,
+        972
+      ]
+    }
+  },
+  "game": {
+    "hd": {
+      "on": true,
+      "loaded": [
+        "soldier",
+        "bg3_shotgun_soldier",
+        "hero_bori"
+      ],
+      "baked": [
+        "soldier",
+        "bg3_shotgun_soldier",
+        "hero_bori"
+      ]
+    }
+  },
+  "errors": []
+}

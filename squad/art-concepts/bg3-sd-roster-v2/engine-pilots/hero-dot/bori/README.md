@@ -27,3 +27,8 @@
 4. **총구.** 매핑된 총 위의 점: 후면 8F 모두 (48,21), 정면 (47,32). 정본·manifest에 발사 프레임 지정이 없어 효과는 엔진의 실제 발사 이벤트에서만 난다.
 5. **정본이 없는 것.** 좌우 측면은 만들지 않았다(엔진 슬롯이 쓰지 않음). 깜빡임은 정면 DOWN 그대로, KO는 후면 정지 포즈, 스킬은 후면 F3/F7 재사용(`hero.json` `slotNotes`). 회복 스킬의 하트 효과는 엔진 기존 효과 그대로다.
 6. 실제 갤럭시 기기 확인은 하지 못했다(CI Chromium 모바일 에뮬레이션만).
+
+## CI 캡처(capture/)
+
+- 출처: GitHub Actions `squad-hero-dot-preview` 실행 50284509492(커밋 f74f76a, 매핑 도트), Chromium. 원본 18장(`{폭}x{높이}-n{병력}-{old|new}.png`), 스킬 2장, 실제 재생 GIF(`live-old.gif`, `live-new.gif`), 본편 부팅 화면(`game-boot-390.png`), `capture.json`.
+- 페이지 오류 0. 새 도트일 때만 `hero_bori` 시트가 구워지고, 본편 부팅에서도 `hero_bori`가 실린다. 실제 재생 36장이 모두 서로 다른 화면이다.
