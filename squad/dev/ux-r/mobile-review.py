@@ -136,6 +136,44 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(f"{width}x{height}: actual landing/settings/save management/sortie, existing owner fixture, no page errors")
         context.close()
+    # Clean saves: the same Play tap opens the first VN, then starts L1.
+    # Observe DOM mutations so even a one-frame map flash fails this check.
+    for width,height in [(390,844),(360,640),(320,568)]:
+        context = browser.new_context(viewport={"width":width,"height":height},
+                                      is_mobile=True,has_touch=True,service_workers="block")
+        page = context.new_page()
+        page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+        errors = []
+        page.on("pageerror",lambda exc:errors.append(str(exc)))
+        page.goto(base,wait_until="domcontentloaded")
+        page.wait_for_function("window.__squad?.mode === 'landing'")
+        page.evaluate("""() => {
+          const map = document.getElementById('scrLevels');
+          window.__mapShown = !map.hidden;
+          new MutationObserver(records => {
+            if (!map.hidden || records.some(r => r.oldValue === null)) window.__mapShown = true;
+          }).observe(map,{attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
+        }""")
+        page.locator("#landingPlay").tap()
+        vn = page.locator("#storyVN")
+        expect(vn).to_be_visible()
+        expect(vn).to_contain_text("서른아홉")
+        if width == 320:
+            for _ in range(24):
+                if not vn.is_visible():
+                    break
+                vn.locator('[data-vn="next"]').tap()
+        else:
+            vn.locator('[data-vn="skip"]').tap()
+        expect(vn).to_be_hidden()
+        page.wait_for_function("window.__squad?.mode === 'play'")
+        assert page.evaluate("window.__squad.app.active()?.payload?.L") == 1
+        assert page.evaluate("window.__mapShown") is False
+        assert not errors, errors
+        page.screenshot(path=str(out/f"{width}x{height}-fresh-l1.png"),animations="disabled")
+        context.close()
+        print(f"{width}x{height}: start → first story → L1, no map flash")
+
     # Functional village smoke: existing owners settle the first 15 stages and
     # finish the authored scene; the real product renders the unlocked menus.
     width,height=360,640

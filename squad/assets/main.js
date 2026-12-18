@@ -506,6 +506,13 @@ function goLanding() {
 function enterGame() {
   if (modalOpen() || app.status === 'damaged' || app.status === 'incompatible') return;
   const stale = !app.readOnly && app.active();
+  // A clean first launch goes straight to L1 through the existing story and save gates.
+  // A saved route, read-only session, or in-progress battle still belongs to the hub.
+  if (!app.readOnly && !stale && !app.game().app.sceneRoute && firstSortie(data)) {
+    armHistory();
+    tryStart(curProg().cur, {quick:true});
+    return;
+  }
   if (stale && stale.kind === 'battle' && !usableRun(stale)) discardUnusable().then(() => { if (mode === 'title') renderTitle(); });
   goTitle(false, true);
   armHistory();
