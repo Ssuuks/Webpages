@@ -1259,30 +1259,14 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "확성기 잡음. 눈을 뜨자 뭉치가 지휘관을 내려다보고 있고 뒤에는 사람들이 모여 있다.",
           "visual": {
-            "background": "camp",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "prologue-awakening"
           }
         },
         {
           "who": "mungchi",
           "text": "“일어나! 일어나라고!”",
           "visual": {
-            "background": "camp",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "prologue-awakening"
           }
         },
         {
