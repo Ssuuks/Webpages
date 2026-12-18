@@ -34,7 +34,9 @@ with sync_playwright() as pw:
     snapshot=p.evaluate("""()=>{const g=window.__squad.app.game();return {members:g.roster.members,deck:g.roster.deck,coins:window.__squad.data.coins}}""")
     assert p.evaluate("!!window.__squad.data.mates.mungchi")
     expect(p.locator('#resPrimary')).to_have_text('다음 레벨')
-    for selector in ('#resMenu','#resReplay','#resHelp','#resUpg'):
+    expect(p.locator('#resMenu')).to_have_text('출격 화면으로')
+    prepare=os.getenv('VN_JOIN_PREPARE')=='1'
+    for selector in ('#resReplay','#resHelp','#resUpg'):
         expect(p.locator(selector)).to_be_hidden()
     track_screens = """() => {
         window.__sortieScreensShown=[];
@@ -55,7 +57,7 @@ with sync_playwright() as pw:
         p.reload(wait_until='domcontentloaded')
         p.wait_for_function("window.__squad?.mode==='landing'")
         p.locator('#landingPlay').tap()
-    p.locator('#resPrimary').tap()
+    p.locator('#resMenu' if prepare else '#resPrimary').tap()
     vn=p.locator('#storyVN')
     found_motion=False
     for _ in range(55):
@@ -122,9 +124,20 @@ with sync_playwright() as pw:
         p.clock.run_for(250)
         if p.locator('#storyVN').is_visible():
             p.locator('#storyVN [data-vn=skip]').tap()
-        if p.evaluate("window.__squad.mode==='play'"):break
+        if p.evaluate("['play','card'].includes(window.__squad.mode)"):break
+    if prepare:
+        expect(p.locator('#scrCard')).to_be_visible()
+        expect(p.locator('#cardHero')).to_be_visible()
+        p.clock.run_for(4000)
+        expect(p.locator('#scrCard')).to_be_visible()
+        p.locator('#cardHero').tap()
+        expect(p.locator('#scrLoad')).to_be_visible()
+        expect(p.locator('#ldHero')).to_contain_text('뭉치')
+        p.locator('#ldOk').tap()
+        expect(p.locator('#scrCard')).to_be_visible()
+        p.locator('#cardGo').tap()
     p.wait_for_function("window.__squad.mode==='play' && window.__squad.app.active()?.payload?.L===2")
-    assert p.evaluate("window.__sortieScreensShown") == []
+    assert set(p.evaluate("window.__sortieScreensShown")) == ({'scrCard'} if prepare else set())
     p.reload(wait_until='domcontentloaded')
     p.wait_for_function("window.__squad?.mode==='landing'")
     p.clock.run_for(900)
