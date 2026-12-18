@@ -105,6 +105,8 @@ test('all generated frame text is free of authored production instructions',()=>
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
  assert.equal(opening[0].visual.background,'black');
+ assert.deepEqual(opening.slice(1,3).map(frame=>frame.visual),[{cg:'prologue-awakening'},{cg:'prologue-awakening'}]);
+ assert.equal(opening[3].visual.background,'camp');
  assert.deepEqual(opening.at(-1).visual.actors,[]);
  const blocked=[
   '미편성·미보유 시에도 목격 내용을 전달받아 성립하는 대안 적용',

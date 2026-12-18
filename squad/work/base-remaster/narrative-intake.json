@@ -1258,26 +1258,10 @@
           "actors": []
         },
         {
-          "background": "camp",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "prologue-awakening"
         },
         {
-          "background": "camp",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "prologue-awakening"
         },
         {
           "background": "camp",
