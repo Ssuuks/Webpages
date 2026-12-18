@@ -1,3 +1,4 @@
+import {BG3_HERO_FORMAT} from './matrix.js';
 /* 아틀라스 — art.js 그림을 텍스처 페이지(캔버스)에 한 번 굽는다.
    단계(1·0.75·0.5·0.33)마다 따로 줄여 구워 두고, 그릴 때는 항상 1:1로 정수 좌표에 찍는다(반짝임 없음).
    - 굽기는 쉬는 틈에(bakeIdle) 조금씩 한다. 시트 하나도 (변형, 프레임, 단계)마다 쉬어 갈 수 있게 생성기로 나눈다.
@@ -539,6 +540,8 @@ export function hdSheetSource(name, src, sh = SHEETS[name]) {
   if (!src || !sh || !src.px || !src.frames) return null;
   const s = src.s | 0, pal = resolvePal(sh.pal);
   const loop = src.animation;
+  const hero64 = src.format === BG3_HERO_FORMAT.id;
+  if (hero64 && (!name.startsWith('hero_') || s !== BG3_HERO_FORMAT.scale || !src.preoutlined || loop)) return null;
   const matrixLoop = src.preoutlined === true && loop?.mode === 'advance-fire';
   if (loop && !matrixLoop) return null;
   if (matrixLoop && (src.frames.length !== 8 || !Number.isFinite(loop.fps) || loop.fps <= 0 || (loop.phaseGroups !== 3 && loop.phaseGroups !== 4) || !Number.isInteger(loop.idle) || loop.idle < 0 || loop.idle >= 8)) return null;
@@ -548,7 +551,8 @@ export function hdSheetSource(name, src, sh = SHEETS[name]) {
     if (!f || f.length < 6) return null;
     const [x, y, w, h, ax, ay] = f;
     if (matrixLoop && (![x,y,w,h,ax,ay].every(Number.isInteger) || ax < 0 || ay < 0 || ax >= w || ay >= h || ax % s || ay % s || ax !== src.frames[0][4] || ay !== src.frames[0][5])) return null;
-    if (w !== s * (base.w + 2) || h !== s * (base.h + 2)) return null;
+    if (hero64 ? (w !== BG3_HERO_FORMAT.cell || h !== BG3_HERO_FORMAT.cell || ax !== BG3_HERO_FORMAT.anchor[0] || ay !== BG3_HERO_FORMAT.anchor[1] || ![x,y].every(Number.isInteger)) :
+        (w !== s * (base.w + 2) || h !== s * (base.h + 2))) return null;
     if (x < 0 || y < 0 || x + w > src.px.w || y + h > src.px.h) return null;
   }
   return src;
@@ -719,7 +723,9 @@ export function createAtlas(opt = {}) {
   function* hdSteps(hd, sh, i, lods, detail, out, shift, white, pk) {
     const s = hd.s, f = hd.frames[i];
     const C0 = hdFrameRaster(hd.px, f, shift);
-    const bw = f[2] / s - 2, bh = f[3] / s - 2;   // 예전 논리 그림(외곽선 전) 크기
+    // Hero64 padding is not part of the old logical grid used by muzzle FX.
+    const baseHero = hd.format === BG3_HERO_FORMAT.id ? frameRaster(sh.frames[i], resolvePal(sh.pal)) : null;
+    const bw = baseHero?.w ?? f[2] / s - 2, bh = baseHero?.h ?? f[3] / s - 2;
     const per = [];
     for (const k of lods) {
       let C = C0, ax = f[4], ay = f[5];

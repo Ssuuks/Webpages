@@ -24,3 +24,22 @@ export function heroWalkSource(name) {
   return {s,px:{w:W,h:H,data:png},frames:rects,preoutlined:true,walkFPS:10,aimMuzzles:w.aimMuzzles};
 }
 export const BG3_HERO_WALK_NAMES = Object.freeze(Object.keys(WALK_DATA));
+
+// Migration-only proof: repack a known hero with no resampling, recolour or
+// size changes. A freshly authored 64px asset must use hero64MatrixSource.
+export function hero64PaddingPilot(name='hero_nabi') {
+  const src=heroWalkSource(name);
+  if(!src)return null;
+  const size=66, anchor=[33,63], w=size*src.frames.length;
+  const data=new Uint8ClampedArray(w*size*4);
+  const frames=src.frames.map(([x,y,sw,sh,ax,ay],i)=>{
+    const left=anchor[0]-ax,top=anchor[1]-ay;
+    if(left<0||top<0||left+sw>size||top+sh>size)throw new Error('hero64 pilot would clip the input');
+    for(let j=0;j<sh;j++){
+      const from=((y+j)*src.px.w+x)*4, to=((top+j)*w+i*size+left)*4;
+      data.set(src.px.data.subarray(from,from+sw*4),to);
+    }
+    return [i*size,0,size,size,...anchor];
+  });
+  return {...src,format:'bg3-hero64',px:{w,h:size,data},frames};
+}

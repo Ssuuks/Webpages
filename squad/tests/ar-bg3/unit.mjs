@@ -242,3 +242,36 @@ test('HD3 product source contains only registered matrices; no PNG or environmen
   assert.equal(source.hasEnv('sand-pass'),false);
   assert.equal(await source.loadEnv('sand-pass'),null);
 });
+
+test('BG3 64px hero art is padded 1:1 into a 66px cell at the same logical ground anchor',async()=>{
+  const {hero64MatrixSource}=await import('../../assets/pix/matrix.js');
+  const {hdSheetSource}=await import('../../assets/pix/atlas.js');
+  const {SHEETS}=await import('../../assets/pix/art.js');
+  const rows=Array(64).fill('.'.repeat(64));
+  rows[61]='.'.repeat(32)+'A'+'.'.repeat(31);
+  const source=hero64MatrixSource({frames:SHEETS.hero_nabi.frames.map(()=>rows),palette:{A:'#123456'}});
+  assert.equal(hdSheetSource('hero_nabi',source),source);
+  assert.deepEqual(source.frames[0],[0,0,66,66,33,63]);
+  assert.deepEqual([...source.px.data.slice((62*source.px.w+33)*4,(62*source.px.w+34)*4)],[18,52,86,255]);
+  assert.equal(hdSheetSource('soldier',source),null);
+  assert.equal(hdSheetSource('hero_nabi',{...source,format:undefined}),null);
+  assert.equal(hdSheetSource('hero_nabi',{...source,frames:[[0,0,66,66,30,63],...source.frames.slice(1)]}),null);
+  assert.throws(()=>hero64MatrixSource({frames:[rows.slice(1)],palette:{A:'#123456'}}),/hero64 art dimensions/);
+});
+
+test('Nabi width migration preserves every pixel relative to the anchor in all 15 frames',async()=>{
+  const {heroWalkSource,hero64PaddingPilot}=await import('../../testlab/bg3-hero-walk.js');
+  const {hdSheetSource}=await import('../../assets/pix/atlas.js');
+  const a=heroWalkSource('hero_nabi'), b=hero64PaddingPilot();
+  assert.equal(hdSheetSource('hero_nabi',a),a);
+  assert.equal(hdSheetSource('hero_nabi',b),b);
+  function anchored(src,i){
+    const [x,y,w,h,ax,ay]=src.frames[i], out=[];
+    for(let j=0;j<h;j++)for(let k=0;k<w;k++){
+      const p=((y+j)*src.px.w+x+k)*4;
+      if(src.px.data[p+3])out.push([k-ax,j-ay,...src.px.data.slice(p,p+4)]);
+    }
+    return out;
+  }
+  for(let i=0;i<a.frames.length;i++)assert.deepEqual(anchored(a,i),anchored(b,i));
+});
