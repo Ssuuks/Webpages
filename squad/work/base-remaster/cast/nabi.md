@@ -1394,4 +1394,4 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 
 ## BG3 도트 제작용 캐릭터 SD 원화
 
-[나비 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#nabi) · [사용자가 따로 지정한 검수판 2장](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#나비-전투-도트-참조-고정). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.
+[나비 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#nabi) · [승인 투명 원화](../../../art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/nabi/basic-v05-canon.png) · [전용 장비](../../../art-concepts/bg3-sd-roster-v2/weapons/03-nabi.png) · [전투형](../../../art-concepts/bg3-sd-roster-v2/heroes/nabi/combat-v05-canon.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.

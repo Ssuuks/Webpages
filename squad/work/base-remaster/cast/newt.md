@@ -1482,4 +1482,4 @@ originalLine: "밤. 진짜 불꽃놀이. 영차가 노래를 멈추고 지휘관
 
 ## BG3 도트 제작용 캐릭터 SD 원화
 
-[영차 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#newt) · [몽키스패너를 든 개별 보정 v5](../../../art-concepts/bg3-sd-roster-v2/revision-v5/hero-yeongcha-front-v5.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.
+[영차 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#newt) · [승인 투명 원화](../../../art-concepts/br-character/newt/newt-fullbody-v08-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/newt/basic-v05.png) · [전용 장비](../../../art-concepts/bg3-sd-roster-v2/weapons/07-yeongcha.png) · [전투형](../../../art-concepts/bg3-sd-roster-v2/heroes/newt/combat-v05-canon.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.

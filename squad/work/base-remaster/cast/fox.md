@@ -1454,4 +1454,4 @@ originalLine: "밤. 진짜 불꽃놀이. 모루가 국 두 그릇을 들고 와 
 
 ## BG3 도트 제작용 캐릭터 SD 원화
 
-[모루 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#fox) · [그룹 2의 모루(붉은 글러브)](../../../art-concepts/bg3-sd-roster-v2/revision-v5/hero-front-2-v5.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.
+[모루 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#fox) · [승인 투명 원화](../../../art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/fox/basic-v06.png) · [전용 장비](../../../art-concepts/bg3-sd-roster-v2/weapons/05-moru.png) · [전투형](../../../art-concepts/bg3-sd-roster-v2/heroes/fox/combat-v06.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.
