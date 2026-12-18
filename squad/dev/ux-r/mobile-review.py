@@ -123,6 +123,17 @@ with sync_playwright() as pw:
         expect(page.locator("#btnRoll")).to_be_hidden()
         assert page.evaluate("window.__squad.data.maxL")==2
         expect(page.locator("#levelGrid .lv")).to_have_count(2)
+        # The sortie roster exposes recruited teammates only, without story links.
+        tap("#scrLevels .camp-roster")
+        expect(page.locator("#scrHero")).to_be_visible()
+        expect(page.locator("#heroList .hero-pick")).to_have_count(1)
+        expect(page.locator("#heroList .hero-pick")).to_contain_text("뭉치")
+        expect(page.locator("#heroDetail .mate-bond")).to_have_count(0)
+        pic = page.locator("#heroDetail .painted-face img")
+        expect(pic).to_be_visible()
+        assert pic.evaluate("(im) => Math.abs(im.getBoundingClientRect().width - 3 * im.parentElement.getBoundingClientRect().width) < 1")
+        tap("#heroBack")
+        expect(page.locator("#scrLevels")).to_be_visible()
         # Exercise the real sortie entry; an authored VN/join may precede the card.
         tap("#levelGrid .lv.cur", "sortie")
         page.wait_for_function("['scrCard','scrStory','scrJoin'].some(id=>!document.getElementById(id).hidden)")
@@ -136,6 +147,44 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(f"{width}x{height}: actual landing/settings/save management/sortie, existing owner fixture, no page errors")
         context.close()
+    # Clean saves: the same Play tap opens the first VN, then starts L1.
+    # Observe DOM mutations so even a one-frame map flash fails this check.
+    for width,height in [(390,844),(360,640),(320,568)]:
+        context = browser.new_context(viewport={"width":width,"height":height},
+                                      is_mobile=True,has_touch=True,service_workers="block")
+        page = context.new_page()
+        page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+        errors = []
+        page.on("pageerror",lambda exc:errors.append(str(exc)))
+        page.goto(base,wait_until="domcontentloaded")
+        page.wait_for_function("window.__squad?.mode === 'landing'")
+        page.evaluate("""() => {
+          const map = document.getElementById('scrLevels');
+          window.__mapShown = !map.hidden;
+          new MutationObserver(records => {
+            if (!map.hidden || records.some(r => r.oldValue === null)) window.__mapShown = true;
+          }).observe(map,{attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
+        }""")
+        page.locator("#landingPlay").tap()
+        vn = page.locator("#storyVN")
+        expect(vn).to_be_visible()
+        expect(vn).to_contain_text("서른아홉")
+        if width == 320:
+            for _ in range(24):
+                if not vn.is_visible():
+                    break
+                vn.locator('[data-vn="next"]').tap()
+        else:
+            vn.locator('[data-vn="skip"]').tap()
+        expect(vn).to_be_hidden()
+        page.wait_for_function("window.__squad?.mode === 'play'")
+        assert page.evaluate("window.__squad.app.active()?.payload?.L") == 1
+        assert page.evaluate("window.__mapShown") is False
+        assert not errors, errors
+        page.screenshot(path=str(out/f"{width}x{height}-fresh-l1.png"),animations="disabled")
+        context.close()
+        print(f"{width}x{height}: start → first story → L1, no map flash")
+
     # Functional village smoke: existing owners settle the first 15 stages and
     # finish the authored scene; the real product renders the unlocked menus.
     width,height=360,640
@@ -231,16 +280,14 @@ with sync_playwright() as pw:
             # Synchronous click dispatch, deliberately earlier than the 600ms
             # prompt. Real DOM listeners, not a debug startLevel call.
             assert page.evaluate("""() => {
-              document.querySelector('#landingPlay').click();
-              const lv=document.querySelector('#levelGrid .lv.cur');
-              if(!lv)return false;
-              for(let i=0;i<5;i++){
-                lv.click();
+              const start=document.querySelector('#landingPlay');
+              for(let i=0;i<6;i++){
+                start.click();
                 const s=window.__squad;
-                if(s.app.active()||['card','play'].includes(s.mode))return false;
+                if(!document.querySelector('#scrLevels').hidden || s.app.active() || ['card','play'].includes(s.mode))return false;
               }
               return true;
-            }"""), "immediate L1 tap bypassed the prologue"
+            }"""), "repeated Start activated the map or battle before the prologue"
 
         if scenario=="normal":
             page.locator("#landingPlay").tap()
@@ -298,10 +345,10 @@ with sync_playwright() as pw:
         }""",timeout=30000)
         result=page.evaluate("window.__squad.app.game().scene.history.prologue")
         assert result["read"]==(scenario=="normal") and result["skipped"]==(scenario!="normal")
-        if scenario=="normal":
-            page.locator("#levelGrid .lv.cur").tap()
         page.wait_for_function("window.__squad.mode==='play' && window.__squad.app.active()?.kind==='battle'",timeout=60000)
         assert page.evaluate("window.__squad.data.town.day")==1
+        assert page.evaluate("window.__squad.app.active()?.payload?.L")==1
+        expect(page.locator("#scrLevels")).to_be_hidden()
         assert not errors,errors
         print(f"{width}x{height}: fresh first sortie {scenario} PASS; durable prologue before L1")
         context.close()

@@ -118,12 +118,22 @@ export const WALL_H = 1.45, DOOR_H = 1.75, DOOR_D = 0.5;
 const PANEL = {
   good: { hex: '#3E8BEA', line: '#BFE2FF', out: '#1D3F8A', arrow: '#DDF3FF' },
   bad: { hex: '#E8384F', line: '#FFC2B3', out: '#6E1A33', arrow: '#FFD0C4' },
+  mul: { hex: '#259957', line: '#B7F4CA', out: '#154A2D', arrow: '#D3FFE1', skin: 'gate-mul' },
+  div: { hex: '#E1BE32', line: '#FFF2A1', out: '#624B13', arrow: '#FFF2A1', skin: 'gate-div' },
   zero: { hex: '#9696AF', line: '#E0E0EA', out: '#3A3550', arrow: null },
   unit: { hex: '#FFC43C', line: '#FFF09A', out: '#6E4208', arrow: null, hi: '#FFE9A0' },
 };
+// Arithmetic colors match the title mark. Evaluation and warnings still use cellGood.
+export function gatePanelStyle(c) {
+  if (c.op === 'unit') return PANEL.unit;
+  if (c.op === 'mul') return PANEL.mul;
+  if (c.op === 'div') return PANEL.div;
+  const g = cellGood(c);
+  return g > 0 ? PANEL.good : g < 0 ? PANEL.bad : PANEL.zero;
+}
 /* 화면에 쓰는 글자 색 조합 전부(쉬는 틈에 미리 굽는다 — 그리는 중에 아틀라스에 굽지 않게, T1) */
 export const GLYPH_PAIRS = [
-  ['#FFFFFF', OUT], ['#FFFFFF', PANEL.good.out], ['#FFFFFF', PANEL.bad.out], ['#FFFFFF', PANEL.zero.out], ['#FFFFFF', PANEL.unit.out],
+  ['#FFFFFF', OUT], ['#FFFFFF', PANEL.good.out], ['#FFFFFF', PANEL.bad.out], ['#FFFFFF', PANEL.zero.out], ['#FFFFFF', PANEL.unit.out], ['#FFFFFF', PANEL.mul.out], ['#FFFFFF', PANEL.div.out],
   ['#FFF09A', PANEL.unit.out], ['#FFF09A', OUT], ['#DDF3FF', PANEL.good.out], ['#FFD0C4', PANEL.bad.out], ['#FFC2B3', PANEL.bad.out],
   ['#C9F5B8', '#1E5A2E'], ['#FFE38A', OUT], ['#FFE08A', OUT], ['#FFFFFF', '', ['tight']], [PANEL.unit.out, '', ['tight']],
   ['#FFE4EF', '#B03C70'],   // 치료탄(24절) 합류 숫자
@@ -2366,11 +2376,6 @@ export function createRenderer(cvs, opt = {}) {
   }
 
   /* ---------- 게이트 ---------- */
-  function cellStyle(c) {
-    if (c.op === 'unit') return PANEL.unit;
-    const g = cellGood(c);
-    return g > 0 ? PANEL.good : g < 0 ? PANEL.bad : PANEL.zero;
-  }
   // Keep only the nearest upcoming row's label pass above projectile VFX.
   let foregroundGate=null;
   const gateLabels=[];
@@ -2419,7 +2424,7 @@ export function createRenderer(cvs, opt = {}) {
     const bump = time - (tickAt.get(row.id) ?? -9) < 0.06 ? 1 : 0;
     for (let i = 0; i < row.cells.length; i++) {
       const c = row.cells[i];
-      const st = cellStyle(c);
+      const st = gatePanelStyle(c);
       const unit = st === PANEL.unit;
       const sel = near && i === idx;
       const dim = near && i !== idx;
@@ -2433,7 +2438,7 @@ export function createRenderer(cvs, opt = {}) {
       trap(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy);
       const pw = face.bx - face.ax, ph = face.ay - face.dy;
       const flipArt=flipOf(row.id,c);
-      const gateArtKey=unit?'gate-unit':st===PANEL.bad?'gate-bad':st===PANEL.good?'gate-good':'gate-zero';
+      const gateArtKey=st.skin || (unit?'gate-unit':st===PANEL.bad?'gate-bad':st===PANEL.good?'gate-good':'gate-zero');
       if(pw>11&&ph>9&&fieldArt.has(gateArtKey)){
         const x=Math.min(face.ax,face.dx), gw=Math.max(face.bx,face.cx)-x;
         ctx.save();ctx.beginPath();ctx.moveTo(face.ax,face.ay);ctx.lineTo(face.bx,face.ay);
@@ -2462,7 +2467,7 @@ export function createRenderer(cvs, opt = {}) {
         }
       }
       ctx.globalAlpha = a;
-      if (st === PANEL.bad) {
+      if (!unit && cellGood(c) < 0) {
         if (mtx) { mtx.e = Math.round(face.dx); mtx.f = Math.round(face.dy); stripe.setTransform(mtx); }
         ctx.fillStyle = stripe;
         trap(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy);
@@ -2645,13 +2650,13 @@ export function createRenderer(cvs, opt = {}) {
       const lw = font.measure(t, size, scale), lh = font.height(size, scale);
       // BT-B (2026-12-14 사용자 결정): 큰 숫자 뒤의 별도 사각 배경은 그리지 않는다 — 판 색·글자 외곽선만
       font.draw(ctx, t, mx, my, { size, scale, fill: '#FFFFFF', out: st.out });
-      const arw = st.arrow && (size === 'big' || size === 'slim') && ph > 22;
-      if (arw) arrow(mx, my - (scale === 2 ? 14 : 9), st === PANEL.good);
+      const arw = st.arrow && cellGood(c) !== 0 && (size === 'big' || size === 'slim') && ph > 22;
+      if (arw) arrow(mx, my - (scale === 2 ? 14 : 9), cellGood(c) > 0);
       markSel(sel, mx - lw / 2, my - lh / 2 - (arw ? 6 : 0), mx + lw / 2, my + lh / 2);
       return;
     }
     // 마지막 수단: 판이 비지 않게 ▲/▼(회색 판은 '=')
-    if (st.arrow && pw >= 4) arrowMark(mx, my, st === PANEL.good, pw >= 7);
+    if (st.arrow && cellGood(c) !== 0 && pw >= 4) arrowMark(mx, my, cellGood(c) > 0, pw >= 7);
     else if (pw >= 4) font.draw(ctx, '=', mx, my, { size: 'tight', fill: '#FFFFFF' });
   }
   /* 외곽선 두른 5×3 화살표(아주 좁으면 외곽선 없이) */

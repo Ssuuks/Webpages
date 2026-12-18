@@ -82,9 +82,10 @@ with sync_playwright() as pw:
     assert after!=old
     person.tap()
     assert snap()==after
-    page.locator('#btnTownMates').tap()
-    pair=page.locator('#heroPair button')
-    expect(pair).to_have_text('나비 · 방울 대화 보기')
+    page.locator('#townFacilityList [data-group="social"]').tap()
+    expect(page.locator('#scrSocial')).to_be_visible()
+    pair=page.locator('#socialBody').get_by_role('button',name='동료 이야기',exact=True)
+    expect(pair).to_be_visible()
     vn=page.locator('#storyVN')
     pair.tap()
     expect(vn.locator('.vn-text')).to_contain_text('표적 좌표')
