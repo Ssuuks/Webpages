@@ -18,15 +18,15 @@
 :is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg,#scrRaid,#scrRaidRes):not(.field-screen)>.sheet>h2{
   color:#ffe5b0;font:750 clamp(20px,5.5vw,26px)/1.3 var(--body);border-bottom:1px solid #b49a6966;padding-bottom:8px;flex-wrap:wrap;gap:6px;
 }
-:is(#scrHero,#scrResult,#scrUpg,#scrRaid,#scrRaidRes,#scrTown[data-presettle],#scrPick,#infoPop,#guide):not(.field-screen) .btn{
+:is(#scrResult,#scrUpg,#scrRaid,#scrRaidRes,#scrTown[data-presettle],#scrPick,#infoPop,#guide):not(.field-screen) .btn{
   min-height:44px;border:1px solid #aa916775;border-radius:8px;background:linear-gradient(180deg,#293c59,#14243c);color:#fff4db;
   box-shadow:0 2px 0 #080f1d70;font:700 15px/1.25 var(--body);padding:8px 12px;
 }
-:is(#scrHero,#scrResult,#scrUpg,#scrRaid,#scrRaidRes,#scrTown[data-presettle],#scrPick,#infoPop,#guide):not(.field-screen) .btn.primary{
+:is(#scrResult,#scrUpg,#scrRaid,#scrRaidRes,#scrTown[data-presettle],#scrPick,#infoPop,#guide):not(.field-screen) .btn.primary{
   background:linear-gradient(180deg,#ffe6ae,#d3ad6c);border-color:#f9e1ad;color:#30200f;font-size:18px;box-shadow:0 2px 0 #896538;
 }
-:is(#scrHero,#scrResult,#scrUpg,#scrRaid,#scrRaidRes,#scrTown[data-presettle],#scrPick,#infoPop,#guide) .btn:active{transform:translateY(1px)}
-:is(#scrHero,#scrResult,#scrUpg,#scrRaid,#scrRaidRes,#scrTown[data-presettle],#scrPick,#infoPop,#guide) .btn:disabled{opacity:.48;cursor:default}
+:is(#scrResult,#scrUpg,#scrRaid,#scrRaidRes,#scrTown[data-presettle],#scrPick,#infoPop,#guide) .btn:active{transform:translateY(1px)}
+:is(#scrResult,#scrUpg,#scrRaid,#scrRaidRes,#scrTown[data-presettle],#scrPick,#infoPop,#guide) .btn:disabled{opacity:.48;cursor:default}
 :is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrUpg,#scrResult,#scrRaid,#scrRaidRes) .muted{font-size:13px;line-height:1.55}
 #scrLevels .back{font:700 14px var(--body);color:#edcd91}
 #scrTown[data-presettle]{pointer-events:auto;isolation:isolate;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;justify-content:space-between;
@@ -106,16 +106,16 @@
 @media(max-width:350px){#scrLevels #levelGrid{gap:4px}#scrLevels .lv b{font-size:18px}#scrHero .hero-list{gap:4px}#scrHero .deck-row{gap:4px}#scrHero .deck-slot small{font-size:10px}}
 
 /* UX-R-ART-01: generated raster decoration; gameplay labels remain real DOM. */
-:is(#scrHero,#scrResult,#scrRaid,#scrRaidRes) .btn.primary:not(.small),
+:is(#scrRaid,#scrRaidRes) .btn.primary:not(.small),
 #scrTown[data-presettle] #btnPlay{
   background:#d3ad6c url("./ux-r-art/ux-r-buttons-v01.webp") center 50%/100% 300% no-repeat;
   border-color:transparent;color:#30200f;box-shadow:none;
 }
-:is(#scrHero,#scrResult,#scrRaid,#scrRaidRes) .btn:not(.primary):not(.small):not(.ux-bond-stage):not(.buy):not(:disabled){
+:is(#scrRaid,#scrRaidRes) .btn:not(.primary):not(.small):not(.ux-bond-stage):not(.buy):not(:disabled){
   background:#14243c url("./ux-r-art/ux-r-buttons-v01.webp") center top/100% 300% no-repeat;
   border-color:transparent;box-shadow:none;
 }
-:is(#scrHero,#scrResult,#scrRaid,#scrRaidRes) .btn.primary:disabled{
+:is(#scrRaid,#scrRaidRes) .btn.primary:disabled{
   background:#49505d url("./ux-r-art/ux-r-buttons-v01.webp") center bottom/100% 300% no-repeat;color:#fff4db;
 }
 #scrTown[data-presettle] #btnSet::before,#scrLevels #btnPast::before,#scrLevels #btnRoll::before{
@@ -320,11 +320,11 @@
 :is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog):not(.field-screen)>.sheet{
  background:linear-gradient(180deg,#172842c2,#101e34f2 40%,#101d32f9);border-color:#c7ac7d70
 }
-:is(#scrHero,#scrResult,#scrRaid,#scrRaidRes) .btn:not(.small):not(.ux-bond-stage):not(.buy) {
+:is(#scrRaid,#scrRaidRes) .btn:not(.small):not(.ux-bond-stage):not(.buy) {
  background:transparent url("./ux-r-art/ux-r-compact-buttons-v01.webp") center top/100% 300% no-repeat;border:0;border-radius:0;box-shadow:none;color:#fff4db;padding-inline:13px
 }
-:is(#scrHero,#scrResult,#scrRaid,#scrRaidRes) .btn.primary:not(.small){background-position:center 50%;color:#30200f}
-:is(#scrHero,#scrResult,#scrRaid,#scrRaidRes) .btn.primary:disabled{background-position:center bottom;color:#fff4db}
+:is(#scrRaid,#scrRaidRes) .btn.primary:not(.small){background-position:center 50%;color:#30200f}
+:is(#scrRaid,#scrRaidRes) .btn.primary:disabled{background-position:center bottom;color:#fff4db}
 #scrHero #heroDetail .portrait{height:clamp(132px,25dvh,220px);background:radial-gradient(ellipse at 50% 22%,#7188a730,#14243c50 78%),url("./ux-r-art/ux-r-lobby-v01.webp") center 45%/cover}
 #scrHero #heroDetail .hero-top{grid-template-columns:minmax(88px,43%) minmax(0,1fr)}
 #scrHero .ux-bond-stage{border:9px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch;background:none;padding:4px 6px;min-height:50px;box-shadow:none}
@@ -411,67 +411,169 @@
   border-radius:8px; padding:10px; box-shadow:0 8px 24px #07132366;
 }
 
-/* ===== UX-P01 공통 표현 계층 =====
-   UX-DESIGN-STANDARD 토큰(글자 12/14/16/18/24/28, 간격 4px 배수, 터치 48)과
-   assets/ui/manifest.json renderMode를 따른다. 적용: 팝업(일시정지·안내·다른 탭) · 출격·지역 선택(이어하기 카드) · 출격 카드 · 설정·세이브 관리·백업·기록.
-   마을 시설·VD 필드 화면·VN·전투 HUD와 실제 렌더링을 확인하지 못한 화면(결과·동료·강화·방어전·카드 선택)은 제외.
-   주요 행동 = button.primary.gold(fixed-ratio, 늘이지 않음, 한 줄 단독),
-   보조 행동 = button.compact.navy(horizontal-expand 3-slice), 위험 = 보조 틀 + 경고 글자색. */
-:root{
-  --uxp-font:system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --uxp-text:#fff4db;--uxp-sub:#c3cde0;--uxp-gold:#edcd91;--uxp-title:#ffe5b0;--uxp-danger:#ffb4a6;--uxp-line:#b49a6966;
-}
-:is(#scrPause,#scrNotice,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard):not(.field-screen){--body:var(--uxp-font);--display:var(--uxp-font);font-family:var(--uxp-font)}
 
-/* 팝업 표면: panel.plain.navy 9-slice(원본 27px 모서리를 18px로 균일 축소, 모서리·테두리 보존) */
-:is(#scrPause,#scrNotice)>.sheet{
-  width:min(400px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;
-  padding:6px 8px;gap:12px;border:18px solid transparent;border-radius:0;
-  border-image:url("./ui/panels/panel-plain-navy.png") 27 fill / 18px stretch;
-  background:none;box-shadow:0 12px 32px #060c1bb0;
-  scrollbar-width:thin;overscroll-behavior:contain;
+/* ===== UI-STD v1 규격표(양식) — UX-DESIGN-STANDARD §9 =====
+   한 역할에 에셋 하나, 같은 역할은 같은 크기. 에셋은 그리지 않고 기존 PNG를 3/9-slice로만 늘린다.
+   글자: 12 캡션 · 14 라벨/보조문 · 16 본문/보조 버튼 · 18 주 버튼/소제목 · 24 제목.
+   간격: 4/8/12/16/24. 범위: 아래 화면 + 결과 · 모닥불 · 마을 기능 탭 · VN 글자/단추 크기(현장 화면 · 습격 · VN 그림 · 전투 캔버스는 각자 디자인 유지). */
+:is(#scrLanding,#scrLevels,#scrCard,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrHero,#scrResult,#scrSocial):not(.field-screen){
+  --std-gold:url("./ui/buttons/button-primary-gold.png");
+  --std-navy:url("./ui/buttons/button-compact-navy.png");
+  --std-navy-off:url("./ui/buttons/button-compact-disabled.png");
+  --std-panel:url("./ui/panels/panel-plain-navy.png");
+  --std-text:#fff4db;--std-muted:#c3cde0;--std-title:#ffe5b0;--std-gold-ink:#2a1b08;--std-danger:#ffb4a6;
+  --body:system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--display:var(--body);
+  font-family:var(--body);
 }
-:is(#scrPause,#scrNotice)>.sheet>h2{
-  margin:0;padding-bottom:8px;border-bottom:1px solid var(--uxp-line);
-  color:var(--uxp-title);font:700 24px/1.3 var(--uxp-font);text-shadow:none;text-align:center;justify-content:center;
-}
-:is(#scrPause,#scrNotice,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard):not(.field-screen) .muted{color:var(--uxp-sub);font:400 14px/1.5 var(--uxp-font)}
-:is(#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog):not(.field-screen)>.sheet>h2{font:700 24px/1.3 var(--uxp-font);color:var(--uxp-title);text-shadow:none}
-:is(#scrPause,#scrNotice,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard):not(.field-screen) h3{font:600 18px/1.35 var(--uxp-font);color:var(--uxp-gold)}
-#scrNotice #noticeText{font-size:16px;line-height:1.5;text-align:center}
-#resumeCard{gap:12px;padding:16px}
-#resumeCard>b{font:700 18px/1.35 var(--uxp-font);color:var(--uxp-title)}
 
-/* 버튼 공통: 실제 DOM 글자, 시각 크기와 터치 영역(48px 이상) 분리 */
-:is(#scrPause,#scrNotice,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard):not(.field-screen) .btn{
-  display:flex;align-items:center;justify-content:center;text-align:center;
-  min-width:0;min-height:48px;margin:0;padding:4px 2px;
-  border-style:solid;border-color:transparent;border-width:10px 12px;border-radius:0;
-  border-image:url("./ui/buttons/button-compact-navy.png") 10 12 fill / 10px 12px stretch;
+/* 1. 패널: 최상위 면은 panel.plain.navy 9-slice 하나(테두리만, 가운데는 같은 색 단색 — 긴 화면에서 결이 세로로 늘어나지 않게).
+   상자 그림자 대신 모양을 따르는 그림자. */
+:is(#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrLevels,#scrHero,#scrResult,#scrSocial):not(.field-screen)>.sheet,
+#scrCard .card{
+  background:#1a263c padding-box;border:16px solid transparent;border-radius:0;
+  border-image:var(--std-panel) 27 / 16px stretch;
+  box-shadow:none;padding:4px;color:var(--std-text);
+}
+:is(#scrPause,#scrNotice)>.sheet,#scrCard .card{filter:drop-shadow(0 8px 16px #050b17a6)}
+:is(#scrPause,#scrNotice)>.sheet{width:min(100%,380px)}
+/* 안쪽 묶음(이어하기 카드·데이터 상자)은 테두리 그림 없이 평평한 안쪽 면. */
+#resumeCard,#scrSet .data-box{
+  background:#0b1527a6;border:1px solid #a9b6cd38;border-radius:8px;box-shadow:none;border-image:none;padding:12px;gap:8px;
+}
+
+/* 2. 글자 단계 */
+:is(#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrLevels,#scrHero,#scrSocial):not(.field-screen)>.sheet>h2{
+  font:800 24px/1.3 var(--body);color:var(--std-title);margin:0 0 12px;
+  justify-content:flex-start;gap:8px;flex-wrap:nowrap;
+}
+:is(#scrPause,#scrNotice):not(.field-screen)>.sheet>h2{justify-content:center;text-align:center;border-bottom:0;padding-bottom:0}
+/* 쪽 제목은 모두 같은 구분선 하나(기존 section-divider, 고정 크기) */
+:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrSocial):not(.field-screen)>.sheet>h2{
+  border-bottom:0;background:url("./ux-r-art/ux-r-section-divider-v01.webp") center bottom/min(100%,250px) 16px no-repeat;padding-bottom:16px;
+}
+:is(#scrLevels,#scrHero,#scrLoad):not(.field-screen)>.sheet>h2{top:-4px;padding-top:4px;background-color:#1b273d}
+:is(#scrLevels,#scrHero,#scrSet,#scrLoad,#scrNotes,#scrLog,#scrPause,#scrNotice,#scrBackup,#scrSocial)>.sheet h3{font:750 18px/1.35 var(--body);color:var(--std-title);margin:16px 0 8px}
+:is(#scrLevels,#scrHero,#scrSet,#scrLoad,#scrNotes,#scrLog,#scrPause,#scrNotice,#scrBackup,#scrResult,#scrSocial) :is(.muted,.notes-meta,.warn){font-size:14px;line-height:1.5}
+:is(#scrLevels,#scrHero,#scrSet,#scrLoad,#scrNotes,#scrLog,#scrPause,#scrNotice,#scrBackup) small.muted{font-size:12px}
+#noticeText,#scrPause .restart-note{text-align:center}
+#scrNotice #noticeText{white-space:pre-line;font-size:16px;color:var(--std-text)}
+#resumeCard>b{font:800 18px/1.3 var(--body);color:var(--std-title)}
+#resumeCard .warn{text-align:center}
+/* 제목 오른쪽 행동(닫기·코인)은 끝으로 */
+:is(#scrLevels,#scrHero,#scrSet,#scrLoad,#scrNotes,#scrLog,#scrSocial)>.sheet>h2>:is(#levelsBack,#heroBack,#setBack,.back,.coinchip){margin-left:auto}
+:is(#scrLevels,#scrHero,#scrSet,#scrLoad,#scrNotes,#scrLog,#scrPause,#scrNotice,#scrBackup,#scrCard,#scrLanding) :is(#levelsBack,#heroBack,#setBack,#cardGo)::before{width:20px;height:20px;margin-right:0}
+#scrSet>.sheet>h2::before{width:24px;height:24px;margin-right:0}
+
+/* 3. 버튼: 보조 = button.compact.navy 9-slice, 높이 48, 16/700 */
+:is(#scrLanding,#scrLevels,#scrCard,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrHero,#scrResult,#scrSocial):not(.field-screen) :is(.btn,.back,.card-hero):not(.primary):not(.lv):not(.ux-bond-stage):not(.ld-opt):not(.hero-pick):not(.deck-slot),
+#resumeCard .btn:not(.primary){
+  display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;
+  min-height:48px;height:auto;padding:4px 8px;margin:0;
+  border:solid transparent;border-width:10px 12px;border-radius:0;
+  border-image:var(--std-navy) 10 12 fill / 10px 12px stretch;
   background:none;box-shadow:none;transform:none;
-  color:var(--uxp-text);font:700 16px/1.25 var(--uxp-font);white-space:normal;overflow-wrap:anywhere;
+  font:700 16px/1.25 var(--body);color:var(--std-text);white-space:normal;
 }
-:is(#scrPause,#scrNotice,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard):not(.field-screen) .btn:active{filter:brightness(.88)}
-:is(#scrPause,#scrNotice,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard):not(.field-screen) .btn:disabled{border-image-source:url("./ui/buttons/button-compact-disabled.png");color:#d6d0c2;opacity:1}
-/* 위험: 같은 틀, 경고 글자 */
-:is(#scrPause,#scrNotice,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard):not(.field-screen) .btn:is(#resumeDrop,#resumeDropYes,#resetAsk,#resetYes,#logClear){color:var(--uxp-danger)}
-/* 주요: 금색 원본 비율 그대로(354:79), 글자는 contentSafeArea 안. 폭은 같은 묶음 보조 버튼과 맞춤(최대 300) */
-:is(#scrPause,#scrNotice,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard):not(.field-screen) .btn.primary{
-  width:min(100%,300px);max-width:300px;aspect-ratio:354/79;height:auto;min-height:0;flex:0 0 auto;align-self:center;margin-inline:auto;
-  padding:3.4% 19.5% 4.8% 18.4%;border:0;border-image:none;
-  background:url("./ui/buttons/button-primary-gold.png") center/100% 100% no-repeat;
-  color:#2a1b08;font:800 18px/1.2 var(--uxp-font);
+:is(#scrLanding,#scrLevels,#scrCard,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrHero,#scrResult,#scrSocial):not(.field-screen) :is(.btn,.back,.card-hero):not(.primary):not(.lv):not(.ux-bond-stage):not(.ld-opt):not(.hero-pick):not(.deck-slot):disabled,#resumeCard .btn:not(.primary):disabled{border-image-source:var(--std-navy-off);color:#c3cde0;opacity:1}
+/* 제목 줄 행동(닫기)은 버튼 틀 없이 아이콘+글자, 터치 44 · 글자 14 (머리글 예외, 제목이 한 줄에 들어가게) */
+#scrLevels #levelsBack,#scrSocial #socialTitle>.back{
+  min-height:44px;padding:0 4px;border:0;border-image:none;gap:4px;font:700 14px/1.2 var(--body);color:var(--amber,#edcd91);flex:none;width:auto;
 }
-:is(#scrPause,#scrNotice,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard):not(.field-screen) .btn.primary:disabled{filter:grayscale(1) brightness(.75)}
-/* 묶음: 같은 줄 버튼은 같은 높이, 주요는 자기 줄 */
-:is(#scrPause,#scrNotice,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard):not(.field-screen) .row{gap:8px;flex-wrap:wrap;align-items:stretch}
-:is(#scrPause,#scrNotice,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard):not(.field-screen) .row>.btn{flex:1 1 auto}
-:is(#scrPause,#scrNotice,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrCard):not(.field-screen) .row>.btn.primary{flex:0 0 100%;max-width:300px}
-#resumeConfirm{gap:8px}
-#pRestartNote{margin-top:-4px;text-align:center}
+@media(max-width:340px){:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog):not(.field-screen)>.sheet>h2{font-size:20px}}
+/* 위험 행동은 같은 버튼, 글자색만 */
+body :is(#resumeCard,#scrSet,#scrLog) :is(#resumeDrop,#resumeDropYes,#resetAsk,#resetYes,#logClear){color:#ffb4a6}
+/* 출격 카드의 '함께 출격'도 같은 보조 버튼(알약 모양 대신) */
+#scrCard .card-hero{width:100%;max-width:none;margin-top:4px;padding:4px 16px;justify-content:center}
+#scrCard .card-hero :is(canvas,.fallback){flex:0 0 28px;width:28px;height:28px}
+/* 동료·지원·탄 이름이 이어 붙는 버튼: 글자 길이가 정해져 있지 않아 두 줄을 허용하되 줄 길이를 고르게(▸ 혼자 남지 않게) */
+#scrCard #cardHero{text-align:center;text-wrap:balance}
+
+/* 주 버튼 = button.primary.gold 3-slice(좌우 월계수 고정), 높이 56, 18/800, 맥락당 하나·가로 꽉 */
+:is(#scrLanding,#scrLevels,#scrCard,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrHero,#scrResult,#scrSocial):not(.field-screen) .btn.primary,
+#resumeCard .btn.primary{
+  display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;
+  width:100%;min-height:56px;height:56px;padding:0 4px;margin:0;
+  border:solid transparent;border-width:0 45px;border-radius:0;
+  border-image:var(--std-gold) 0 64 fill / 0 45px stretch;
+  background:none;box-shadow:none;transform:none;filter:none;
+  font:800 18px/1.2 var(--body);color:var(--std-gold-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+:is(#scrLanding,#scrLevels,#scrCard,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrHero,#scrResult,#scrSocial) .btn.primary:disabled,#resumeCard .btn.primary:disabled{filter:grayscale(1) brightness(.8);opacity:1}
+:is(#scrLanding,#scrLevels,#scrCard,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrHero,#scrResult,#scrSocial) :is(.btn,.back,.card-hero):active,#resumeCard .btn:active{transform:translateY(1px)}
+#scrCard .card-go.off{visibility:hidden}
+
+/* 4. 줄 배치: 나란한 버튼은 같은 너비, 안 들어가면 아래로. 주 버튼이 든 줄은 한 칸씩. */
+:is(#scrLanding,#scrLevels,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLog,#scrHero,#scrResult) .row,#resumeCard .row{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:8px;
+}
+:is(#scrLanding,#scrLevels,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLog,#scrHero,#scrResult) .row:has(.primary),#resumeCard .row:has(.primary){grid-template-columns:1fr}
+:is(#scrLanding,#scrLevels,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLog,#scrHero,#scrResult) .row>*,#resumeCard .row>*{min-width:0;width:100%}
+/* 두 칸 줄에서 홀수 마지막 버튼은 줄 전체(반쪽 버튼 방지) */
+:is(#scrLanding,#scrLevels,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLog,#scrHero,#scrResult) .row>:last-child:nth-child(odd):not(:first-child){grid-column:1/-1}
+#scrLanding .row{grid-template-columns:1fr 1fr} /* 첫 화면: 짧은 보조 2개는 한 줄(로고 가림 방지) */
+:is(#scrPause,#scrNotice,#scrBackup)>.sheet.stack,#scrLanding .landing-actions,#resumeConfirm,#scrSet .danger .stack{gap:8px}
+#scrLevels .story-row{margin:0 0 8px;gap:8px}
+#scrLevels .camp-roster{width:100%;margin:0 0 8px}
+/* 한 줄짜리 보조 버튼은 가로 꽉(같은 크기) */
+:is(#setLog,#setStory,#bkUndo,#bkCheck,#resetAsk,#pRestart,#pHelp,#cardQuestBack){width:100%}
+#setStory{margin-top:8px}
+#scrSet .danger{margin-top:16px}
+:is(#setBack,#heroBack,#ldOk,#scrNotes .sheet>.btn:last-child,#scrLog .sheet>.btn:last-child){width:100%;margin-top:16px}
+#setLog small{display:block;font:600 12px/1.3 var(--body);color:var(--std-muted)}
+#setLog{flex-direction:column;gap:2px}
+
+/* 5. 알림: 메뉴 화면에서는 맨 위(이어하기 카드·버튼을 가리지 않게), 같은 패널 */
+body:has(:is(#scrLanding,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrHero):not([hidden])) #toast{
+  top:max(12px,env(safe-area-inset-top));
+  background:none;border:12px solid transparent;border-radius:0;border-image:var(--std-panel,url("./ui/panels/panel-plain-navy.png")) 27 fill / 12px stretch;
+  box-shadow:none;filter:drop-shadow(0 4px 10px #050b17a6);padding:0 4px;
+  font:600 14px/1.4 system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#fff4db;
+}
+/* 이전 규칙의 ID 우선순위가 높아 남는 높이를 규격으로 되돌림 */
+#scrHero #heroBack,#scrHero #heroDetail .stack>.btn:not(.primary){min-height:48px}
+
+/* 5. 나머지 화면 */
+/* 결과: 승리/패배 그림 · 별 · 코인 보상 칸은 의미가 있는 장식이라 유지. 바탕은 같은 패널 하나, 아래 행동 칸은 구분선만. */
+#scrResult .result-actions{background:none;border-top:1px solid #b49a6966;padding:8px 0 0;gap:8px}
+#scrResult #resScroll{padding:8px 8px 4px}
+#scrResult #resStats div{font-size:14px;line-height:1.4;align-items:baseline}
+#scrResult #resStats b{font-size:16px}
+#scrResult #resStats .res-reward b{font-size:18px}
+/* 마을 기능 탭(작전본부 · 훈련소 · 모닥불 · 행정부 안 어디서나 같은 모양): 묶음 이름은 캡션, 탭은 같은 보조 버튼에 라벨 14 · 한 줄 */
+.village-tabs>b{font:700 14px/1.3 system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif;color:#c3cde0}
+/* (선택자가 길어 보이는 건 위 보조 버튼 규칙보다 앞서기 위해서 — 같은 버튼, 글자 크기·줄만 다름) */
+:is(#scrLevels,#scrHero,#scrSocial,#scrLog,#scrSet,#scrNotes):not(.field-screen)>.sheet>.village-tabs>.village-tab-list>.btn.small[type]{font-size:14px;white-space:nowrap;padding-inline:4px}
+/* 출격 화면의 지난 이야기 · 주민 명부: 아이콘은 머리글과 같은 20, 글자는 한 줄 */
+#scrLevels:not(.field-screen)>.sheet>.story-row>:is(#btnPast,#btnRoll).btn.small{white-space:nowrap;padding-inline:4px}
+#scrLevels .story-row .btn::before{width:20px;height:20px;margin-right:0}
+/* 모닥불의 인연 단계는 동료 화면과 같은 칸 */
+#scrSocial .ux-bond-stage{border:9px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch;background:none;padding:4px 6px;min-height:50px;box-shadow:none;color:var(--std-text);font:700 14px/1.3 var(--body)}
+/* 마을 첫 화면의 기능 묶음 4개(작전본부 · 훈련소 · 모닥불 · 행정부): 같은 보조 버튼(48 · 16/700 · 가운데 · 한 줄).
+   아이콘 칸(40px)이 비어 글자가 좁은 첫 칸에 들어가 '작전본/부'로 꺾이던 것도 함께 해소. 출격 · 메뉴는 그대로. */
+#scrTown[data-static-village] #townFacilityList .town-service-button{
+  display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;
+  min-height:48px;padding:4px 8px;border:solid transparent;border-width:10px 12px;border-radius:0;
+  border-image:url("./ui/buttons/button-compact-navy.png") 10 12 fill / 10px 12px stretch;background:none;box-shadow:none;
+  font:700 16px/1.25 system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif;color:#fff4db;white-space:nowrap;
+}
+#scrTown[data-static-village] #townFacilityList .town-service-button:disabled{border-image-source:url("./ui/buttons/button-compact-disabled.png");color:#c3cde0;opacity:1}
+#scrTown[data-static-village] #townFacilityList{gap:8px}
 
 /* Preserve whole Korean navigation labels; wrap tabs, never split their words. */
 .village-tabs>b,.village-tab-list button,#townFacilityList .town-service-button{word-break:keep-all}
 .village-tab-list button{white-space:nowrap;flex:1 1 auto;min-width:max-content}
 #scrLevels>.sheet>h2{word-break:keep-all}
 #scrLevels>.sheet>h2>.back{flex:none;white-space:nowrap}
+
+/* 6. VN 대화 화면(UI-STD §9 VN 행): VN 전용 그림(assets/vn-ui의 대화창·이름판·조작 단추)은 그대로 두고,
+   글자 단계(12/14/16/18/24)·한 글꼴·터치 높이·가운데 정렬·같은 역할 같은 너비만 맞춘다. */
+.vn{font-family:system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.vn .vn-toolbar button,.vn .vn-log header button{display:inline-flex;align-items:center;justify-content:center;min-width:70px;min-height:44px;padding:0 6px;font-size:14px;font-weight:700;line-height:1}
+.vn .vn-who{font-size:18px;font-weight:800}
+.vn .vn-text{font-size:16px}
+.vn .vn-status{font-size:12px}
+.vn .vn-panel [data-vn=next]{font-size:20px}
+.vn .vn-options button{display:flex;align-items:center;justify-content:center;min-height:48px;font-size:16px;font-weight:700;text-align:center}
+.vn .vn-log header>strong{font-family:inherit;font-size:24px}
+.vn .vn-log-list p{font-size:16px}
+.vn .vn-log-list strong{font-size:14px}

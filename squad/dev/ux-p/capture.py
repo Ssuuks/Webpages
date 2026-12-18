@@ -22,9 +22,22 @@ out = Path(os.getenv("UX_REVIEW_DIR", "ux-p-review"))
 out.mkdir(parents=True, exist_ok=True)
 variant_dir = Path(os.getenv("UXP_VARIANT_DIR", "squad/dev/ux-p/variants"))
 variants = sorted(variant_dir.glob("*.css")) if variant_dir.is_dir() else []
+# The review gallery publishes at most 60 PNGs (mobile-review.py already writes 16), so a capture
+# round writes one screen group: 3 sizes x 14 screens fits. Earlier groups stay in their own galleries.
+SCREEN_GROUPS = {
+    "menus": ("landing", "settings", "log", "backup", "save", "levels", "card", "pause",
+              "resume", "resume-drop", "hero", "tab-notice"),
+    "rest": ("landing", "settings", "levels", "vn", "battle", "pick", "result",
+             "village", "raid", "social", "admin", "vn-town", "operations"),
+}
+FOCUS = SCREEN_GROUPS[os.getenv("UXP_GROUP", "rest")]
 
 PRIME = Path(__file__).resolve().parent.parent.joinpath("ux-r", "mobile-review.py").read_text(encoding="utf-8")
 PRIME = re.search(r'prime = """(.*?)"""', PRIME, re.S).group(1)
+# Same fixture, continuing from an already settled save (no settlement re-check): levels first..last.
+PRIME_MORE = (PRIME.replace("async (last=1) =>", "async ([first,last]) =>", 1)
+              .replace("for(let L=1;", "for(let L=first;", 1)
+              .replace("if(last>=15&&", "if(first===1&&last>=15&&", 1))
 
 ALLOWED_NOTICES = {
     "난이도가 새로 맞춰졌어요": "알겠어요",
@@ -119,6 +132,12 @@ def scenario(browser, base, width, height, css=None):
     page.goto(base, wait_until="domcontentloaded")
     page.wait_for_function("window.__squad?.mode === 'landing'")
 
+    def landing():
+        page.locator("#scrLanding").wait_for(state="visible")
+        clear_notices()
+        shot("landing", "#scrLanding")
+    step("landing", landing)
+
     def settings():
         tap("#landingSet")
         page.locator("#scrSet").wait_for(state="visible")
@@ -165,6 +184,9 @@ def scenario(browser, base, width, height, css=None):
                 else:
                     page.wait_for_timeout(250)
             elif visible('#storyVN [data-vn="next"]'):
+                if "vn" not in shots:
+                    page.wait_for_timeout(600)
+                    shot("vn", "#storyVN")
                 page.locator('#storyVN [data-vn="next"]').first.tap(timeout=3000)
             elif visible("#storySkip"):
                 tap("#storySkip")
@@ -174,6 +196,7 @@ def scenario(browser, base, width, height, css=None):
                 page.wait_for_timeout(250)
         page.wait_for_function("window.__squad?.mode === 'play'", timeout=5000)
         page.wait_for_timeout(1500)
+        shot("battle", "#hud")
         tap("#btnPause")
         page.locator("#scrPause").wait_for(state="visible")
         shot("pause", "#scrPause")
@@ -187,6 +210,39 @@ def scenario(browser, base, width, height, css=None):
         shot("resume-drop", "#resumeCard")
         tap("#resumeDropNo")
     step("battle", battle)
+
+    def hero():
+        clear_notices()
+        tap("#scrLevels .camp-roster")
+        page.locator("#scrHero").wait_for(state="visible")
+        page.wait_for_timeout(400)
+        shot("hero", "#scrHero")
+    step("hero", hero)
+
+    def result():
+        # Finish the saved L2 run with the existing verification bot (window.__squad.auto,
+        # already used by tests/town-flow.mjs) to reach the real result screen.
+        clear_notices()
+        if visible("#scrHero"):
+            tap("#heroBack")
+        page.locator("#resumeGo").wait_for(state="visible", timeout=4000)
+        tap("#resumeGo")
+        page.wait_for_function("window.__squad?.mode === 'pause'", timeout=8000)
+        page.evaluate("window.__squad.auto = true")
+        tap("#pResume")
+        for _ in range(900):
+            if visible("#scrResult"):
+                break
+            if visible("#scrPick") and "pick" not in shots:
+                shot("pick", "#scrPick")
+            if visible("#guide"):
+                page.wait_for_timeout(350)
+                page.locator("#guideOk").tap(timeout=3000)
+            page.wait_for_timeout(200)
+        page.locator("#scrResult").wait_for(state="visible", timeout=2000)
+        page.wait_for_timeout(1200)
+        shot("result", "#scrResult")
+    step("result", result)
 
 
     def second_tab():
@@ -209,6 +265,81 @@ def scenario(browser, base, width, height, css=None):
 
     if errors:
         log("warning", f"{width}x{height} {base} page errors: {errors[:3]}")
+    context.close()
+
+    # Settled village (existing owner fixture through L15, as in dev/ux-r/mobile-review.py).
+    context = browser.new_context(viewport={"width": width, "height": height},
+                                  device_scale_factor=2, is_mobile=True, has_touch=True,
+                                  service_workers="block", reduced_motion="reduce")
+    page = new_page()
+
+    def village():
+        page.goto(base + "dev/ux-r/test-prime")
+        page.evaluate(PRIME, 15)
+        page.goto(base, wait_until="domcontentloaded")
+        page.wait_for_function("window.__squad?.mode === 'landing'")
+        tap("#landingPlay")
+        page.wait_for_function("window.__squad?.mode === 'title'")
+        clear_notices()
+        page.locator("#scrTown[data-static-village]").wait_for(state="visible")
+        page.wait_for_timeout(600)
+        clear_notices()
+        shot("village", "#scrTown")
+        for group, name, sel in (("social", "social", "#scrSocial"), ("administration", "admin", "#scrDeco")):
+            tap(f'[data-group="{group}"]')
+            page.locator(sel).wait_for(state="visible")
+            page.wait_for_timeout(300)
+            shot(name, sel)
+            tap(f'{sel} [data-back="title"]')
+        vn = page.locator("#storyVN")
+        try:
+            vn.wait_for(state="visible", timeout=1600)
+        except PWTimeout:
+            pass
+        if vn.is_visible():
+            page.wait_for_timeout(600)
+            shot("vn-town", "#storyVN")
+            for _ in range(80):
+                if not vn.is_visible():
+                    break
+                page.locator('#storyVN [data-vn="next"]').tap()
+        tap('[data-group="operations"]')
+        page.locator("#scrLevels").wait_for(state="visible")
+        shot("operations", "#scrLevels")
+    step("village", village)
+    context.close()
+
+    # Night raid: the first raid alert opens once L21 is reached (RAID_AT[0]+1), with the
+    # guard formed by the same sync. Same owner fixture, settled one region further.
+    context = browser.new_context(viewport={"width": width, "height": height},
+                                  device_scale_factor=2, is_mobile=True, has_touch=True,
+                                  service_workers="block", reduced_motion="reduce")
+    page = new_page()
+
+    def raid():
+        page.goto(base + "dev/ux-r/test-prime")
+        page.evaluate(PRIME, 15)
+        page.evaluate(PRIME_MORE, [16, 21])
+        page.goto(base, wait_until="domcontentloaded")
+        page.wait_for_function("window.__squad?.mode === 'landing'")
+        tap("#landingPlay")
+        page.locator("#scrTown[data-static-village]").wait_for(state="visible")
+        page.wait_for_timeout(600)
+        clear_notices()
+        page.locator("#raidBand").wait_for(state="visible", timeout=3000)
+        tap("#raidBand")
+        for _ in range(120):
+            if visible("#scrRaid"):
+                break
+            if visible('#storyVN [data-vn="next"]'):
+                page.locator('#storyVN [data-vn="next"]').first.tap(timeout=3000)
+            else:
+                clear_notices()
+                page.wait_for_timeout(250)
+        page.locator("#scrRaid").wait_for(state="visible", timeout=3000)
+        page.wait_for_timeout(400)
+        shot("raid", "#scrRaid")
+    step("raid", raid)
     context.close()
     return shots, metrics
 
@@ -239,13 +370,13 @@ with sync_playwright() as pw:
             runs.append((path.stem, *scenario(browser, after_url, width, height, path.read_text(encoding="utf-8"))))
         names = []
         for _, shots, _ in runs:
-            names += [n for n in shots if n not in names]
+            names += [n for n in shots if n not in names and n in FOCUS]
         for name in names:
             composite(browser, width, height, [(label, shots.get(name)) for label, shots, _ in runs], name)
         if width == 390:
             for label, _, metrics in runs:
-                for screen in ("pause", "tab-notice", "resume", "card", "settings"):
+                for screen in ("pause", "tab-notice", "resume", "card", "settings", "landing", "hero", "result", "vn", "battle", "village", "pick", "raid", "social", "admin", "operations", "vn-town"):
                     if screen in metrics:
                         log("notice", f"{label} {screen} {json.dumps(metrics[screen], ensure_ascii=False)[:900]}")
-        print(f"{width}x{height}: {len(names)} screens, columns={[r[0] for r in runs]}")
+        print(f"{width}x{height}: {len(names)} screens {names}, columns={[r[0] for r in runs]}")
     browser.close()
