@@ -1,0 +1,121 @@
+{
+  "id": "desert",
+  "subjectId": "bboss:desert",
+  "name": "우락이",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/bosses/01-urak-v2.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 185339,
+      "sha256": "2547c18b31bb50964789c70ead086aad4a22333285d41a3f84a4e31a31e6a2d9",
+      "gitBlobSha": "d6e311a6d429e51f9371d7ddf7466429aac717fa",
+      "size": [
+        363,
+        364
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 198601,
+      "sha256": "f1d5d81a07dd2ed3758c91e825647db16ea6b52f98b401917b1faf05b3151dae",
+      "gitBlobSha": "e13fc30fdf07db2cffa697c87ba344add4ac5c0f",
+      "size": [
+        379,
+        364
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 2339973,
+      "sha256": "e9d0f2b1f07b2f95b62c1db49977359d1cc35c80e27c923c36acc4622ea578aa",
+      "gitBlobSha": "f3e31e375afd96bb2ca3e590a57e5745a15ef655",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      367,
+      352
+    ],
+    [
+      367,
+      0,
+      724,
+      352
+    ],
+    [
+      724,
+      0,
+      1087,
+      352
+    ],
+    [
+      1087,
+      0,
+      1448,
+      352
+    ],
+    [
+      0,
+      352,
+      369,
+      722
+    ],
+    [
+      369,
+      352,
+      728,
+      722
+    ],
+    [
+      728,
+      352,
+      1090,
+      722
+    ],
+    [
+      1090,
+      352,
+      1448,
+      722
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 16,
+  "reviewNote": null,
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

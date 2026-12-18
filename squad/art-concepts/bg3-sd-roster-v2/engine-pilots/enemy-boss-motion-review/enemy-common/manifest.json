@@ -1,0 +1,46 @@
+{
+  "scope": "일반 적",
+  "roster": [
+    {
+      "id": "grunt",
+      "name": "기본 좀비",
+      "link": "grunt/manifest.json"
+    },
+    {
+      "id": "runner",
+      "name": "질주 좀비",
+      "link": "runner/manifest.json"
+    },
+    {
+      "id": "brute",
+      "name": "거구 좀비",
+      "link": "brute/manifest.json"
+    },
+    {
+      "id": "spit",
+      "name": "침뱉이",
+      "link": "spit/manifest.json"
+    },
+    {
+      "id": "shield",
+      "name": "방패병",
+      "link": "shield/manifest.json"
+    },
+    {
+      "id": "ice",
+      "name": "빙결병",
+      "link": "ice/manifest.json"
+    },
+    {
+      "id": "healer",
+      "name": "치유형",
+      "link": "healer/manifest.json"
+    },
+    {
+      "id": "officer",
+      "name": "장교형",
+      "link": "officer/manifest.json"
+    }
+  ],
+  "runtimeApplied": false
+}

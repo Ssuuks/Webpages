@@ -5,6 +5,7 @@ const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 const rand=n=>{const v=Math.sin(n*91.173+17.23)*43758.5453;return v-Math.floor(v)};
 const defs={
  pistol:['권총탄','투사체',.45],rifle:['소총탄','투사체',.38],heavy:['중기관총탄','투사체',.4],pellet:['샷건 화염구','투사체',.60],sniper:['저격 예광탄','투사체',.22],rocket:['로켓','투사체',.8],grenade:['유탄','투사체',.75],shell:['전차·박격포탄','투사체',.65],
+ bolt:['석궁 볼트','투사체',.38],impactBolt:['충격탄','투사체',.38],roots:['가시 뿌리','지속',.48],trapRing:['침식 트랩','지속',.4],
  muzzle:['총구 폭발','발사',.105],shotgunFlash:['샷건 발사 폭발','발사',.16],heavyFlash:['중화기 발사 폭발','발사',.15],casing:['탄피 배출','발사',.55],thrust:['추진 화염','발사',.15],smoke:['추진·잔류 연기','발사',.8],
  hit:['일반 피격','피격',.18],armorHit:['장갑 피격','피격',.25],heavyHit:['중화기 피격','피격',.3],dustHit:['지형 피격','피격',.5],explosion:['폭발','피격',.75],death:['적 사망 먼지','피격',.6],shockwave:['충격파','피격',.42],
  flame:['화염 분사','지속',.7],fireArea:['화염 지대','지속',1.5],poison:['독성 구름','지속',1.5],electric:['전격','지속',.28],frost:['냉기','지속',.55],
@@ -48,6 +49,11 @@ const puff=(x,y,r,age)=>{disk(x,y,r+1,C.dark,.75);disk(x,y,r,age<.45?'#9c9a87':C
 switch(key){
 case'pistol':rect(-1,-1,2,2,C.yellow);rect(0,-1,1,1,C.white);break;
 case'rifle':rect(-1,-1,3,3,C.yellow);rect(-1,-1,2,2,C.white);break;
+case'bolt':line(0,-8,0,8,'#ad7749',2);poly([[-3,-4],[0,-9],[3,-4]],'#ddd0a5');rect(-2,4,4,3,'#826e56');break;
+case'impactBolt':rect(-2,-3,4,7,'#784bb1');rect(-1,-4,2,5,'#fff1bd');rect(0,4,1,5,'#e89cff');break;
+case'roots':for(let i=-2;i<=2;i++){const x=i*6,h=Math.max(1,Math.sin(p*Math.PI)*(15-Math.abs(i)*3));line(x,4,x+i*2,-h,'#565a2b',2);poly([[x+i*2-3,-h+3],[x+i*2,-h-4],[x+i*2+2,-h+2]],'#a6b75c');}break;
+case'trapRing':{const r=19-p*12;ring(r,'#554271',.55,1);ring(r-3,'#a989dc',.55,1);
+ for(let i=0;i<6;i++){const a=i*Math.PI/3+seed;line(Math.cos(a)*r,Math.sin(a)*r*.55,Math.cos(a)*(r-5),Math.sin(a)*(r-5)*.55,'#c4acdb',1);}break;}
 case'heavy':{ // Arcade tracer: bright rounded head, perfectly straight tail.
   const L=opt.length??24, w=opt.width??5;
   const palette=tintRamp(['#9c451f','#d06d2c','#f39d42','#ffd06c','#fff0b7','#fffce6'],opt);

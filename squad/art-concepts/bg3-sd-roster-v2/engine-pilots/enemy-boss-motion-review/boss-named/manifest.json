@@ -1,0 +1,66 @@
+{
+  "scope": "네임드 보스",
+  "roster": [
+    {
+      "id": "desert",
+      "name": "우락이",
+      "link": "desert/manifest.json"
+    },
+    {
+      "id": "desert-king",
+      "name": "대왕 우락이",
+      "link": "desert-king/manifest.json"
+    },
+    {
+      "id": "snow",
+      "name": "빙수",
+      "link": "snow/manifest.json"
+    },
+    {
+      "id": "snow-king",
+      "name": "진 빙수",
+      "link": "snow-king/manifest.json"
+    },
+    {
+      "id": "city",
+      "name": "와장창",
+      "link": "city/manifest.json"
+    },
+    {
+      "id": "city-king",
+      "name": "진 와장창",
+      "link": "city-king/manifest.json"
+    },
+    {
+      "id": "forest",
+      "name": "뽀글이",
+      "link": "forest/manifest.json"
+    },
+    {
+      "id": "forest-king",
+      "name": "진 뽀글이",
+      "link": "forest-king/manifest.json"
+    },
+    {
+      "id": "lava",
+      "name": "화르륵",
+      "link": "lava/manifest.json"
+    },
+    {
+      "id": "lava-king",
+      "name": "진 화르륵",
+      "link": "lava-king/manifest.json"
+    },
+    {
+      "id": "park",
+      "name": "곰곰이",
+      "link": "park/manifest.json"
+    },
+    {
+      "id": "park-king",
+      "name": "진 곰곰이",
+      "link": "park-king/manifest.json"
+    }
+  ],
+  "runtimeApplied": false
+}

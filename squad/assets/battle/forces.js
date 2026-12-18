@@ -6,7 +6,8 @@
 // shots keep their activation snapshot). BR calls it once at R9' and R9 and after a command, so a body tier swaps at
 // most once per point. Queue items name a ROLE slot, resolved at R6b (v4.3). No content-ID branches.
 import { DT } from '../kernel/contracts.js';
-import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct, attackSourceMatches } from './content.js';
+import { heroDepthOffset, radiusWithCap } from './geometry.js';
+import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct, attackSourceMatches, SQUAD_R_CAP } from './content.js';
 import { MAX_RIDERS } from './l2/contracts.js';
 import { MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
 import { pickTarget, targetMetadata } from './targeting.js';
@@ -70,9 +71,12 @@ export function spawnSpecial(ctx, order, kind) {
   return id;
 }
 /** Hero (kind 'hero') or support (kind 'support') kit body: one slot per kit ability, all domain-driven (grade C). */
+function kitZ(sq, d, kind) {
+  return sq.z + (kind === 'hero' ? heroDepthOffset(d.formation, radiusWithCap(sq.shapeN, SQUAD_R_CAP)) : 0);
+}
 function spawnKit(ctx, def, kind) {
   const d = ctx.kit(def), sq = ctx.st.squad;
-  const l2 = ctx.l2.spawn({ label: kind, targetMeta: { definitionId: def }, ...companion, hittable: false, x: sq.x, z: sq.z, r: 0.3, attack: 1, abilities: kitAbilities(d).map(ability => ({ ability, auto: basicAuto(ctx, d, ability) })) });
+  const l2 = ctx.l2.spawn({ label: kind, targetMeta: { definitionId: def }, ...companion, hittable: false, x: sq.x, z: kitZ(sq,d,kind), r: 0.3, attack: 1, abilities: kitAbilities(d).map(ability => ({ ability, auto: basicAuto(ctx, d, ability) })) });
   const id = ctx.newId();
   ctx.link(l2, { role: kind + ':' + d.label, def, kind, id });
   return { id, l2, def, charge: 0, cd: 0, act: 0, uses: 0, atk: 1, spd: 1 };
@@ -81,8 +85,9 @@ export function spawnHero(ctx, def) { ctx.st.forces.hero = spawnKit(ctx, def, 'h
 export function spawnSupport(ctx, def) { ctx.st.forces.supports.push(spawnKit(ctx, def, 'support')); }
 /** R2: companions follow the squad (BS is the position owner; one-way move). */
 export function followSquad(ctx) {
-  const { x, z } = ctx.st.squad, f = ctx.st.forces;
-  for (const s of [f.body, f.hero, ...f.supports, ...f.sources]) if (s) ctx.l2.move(s.l2, x, z);
+  const sq = ctx.st.squad, { x, z } = sq, f = ctx.st.forces;
+  for (const s of [f.body, ...f.supports, ...f.sources]) if (s) ctx.l2.move(s.l2, x, z);
+  if (f.hero) ctx.l2.move(f.hero.l2, x, kitZ(sq,ctx.kit(f.hero.def),'hero'));
 }
 /** Special died/left: remove its source in the same barrier (tombstone keeps attribution, §6.5). */
 export function dropSpecial(ctx, order) {
@@ -183,9 +188,16 @@ const candidates = (ctx, ability, foes) => {
 };
 /** Aim of one kit activation: null when the ability needs a target and none is eligible; {} for self/forward. */
 function aimOf(ctx, k, a, foes) {
-  const mode = abilityOf(ctx, a.ability).targeting.mode;
+  const ability = abilityOf(ctx, a.ability), mode = ability.targeting.mode;
   if (mode !== 'target' && mode !== 'point') return {};
-  const t = pickTarget(ctx.l2.body(k.l2), candidates(ctx, a.ability, typeof foes==='function'?foes():foes), rangeOf(ctx, a.ability), a.aim ?? 'nearest', id => targetMetadata(ctx, id), mode);
+  let pool = candidates(ctx, a.ability, typeof foes==='function'?foes():foes);
+  if (a.clearFront) {
+    // A fixed trap's rear edge must clear the live squad shape at placement.
+    const body = ctx.l2.body(ctx.st.forces.body.l2);
+    const front = body.z + (body.circles?.length ? Math.max(...body.circles.map(c=>c.z+c.r)) : body.r);
+    pool = pool.filter(e=>e.z - ability.shape.radius.value >= front);
+  }
+  const t = pickTarget(ctx.l2.body(k.l2), pool, ability.range.value, a.aim ?? 'nearest', id => targetMetadata(ctx, id), mode);
   return !t ? null : mode === 'target' ? { targetId: t.id } : { x: t.x, z: t.z };
 }
 /** Activation condition of a kit (§6.9 grade C): resource ready, then the auto condition. */

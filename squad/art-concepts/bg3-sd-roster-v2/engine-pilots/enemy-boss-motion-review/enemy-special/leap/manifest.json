@@ -1,0 +1,131 @@
+{
+  "id": "leap",
+  "subjectId": "bfoe:leap",
+  "name": "도약형",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/revision-v4/enemy/05-front-v4.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 174034,
+      "sha256": "f2eb61b7f796a79567ef84a919a0e10b3ff09407fe239afe19b600619eff8407",
+      "gitBlobSha": "7f39773ce0f5ee098d2ece0937cc9284eaa82295",
+      "size": [
+        444,
+        444
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 167615,
+      "sha256": "9b5c5fa0316a04154878b7e4e924d1003857f227fce09fe4b38fcd02a8c6e6c5",
+      "gitBlobSha": "c2ce5b0cbd99b67a8230e8e3cbcb57634169cbc9",
+      "size": [
+        444,
+        444
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 1375294,
+      "sha256": "5980bb8fcce8e0578e621ef86c77d45449daf6e31706923c6e1110ad9beaaf0e",
+      "gitBlobSha": "f013b8eb670dd7a3ec12177ac703cec1f01f305b",
+      "size": [
+        3552,
+        444
+      ]
+    },
+    "generatedOriginal": {
+      "path": "generated-layout-original.png",
+      "bytes": 1540992,
+      "sha256": "c70706819d645922790a05c20683f67a46a0bf2127a8e46afd4f968ddcf4ceaf",
+      "gitBlobSha": "1d4b3237b0d8e6cae1c876a148ece9a46a2ead39",
+      "size": [
+        1774,
+        887
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    8,
+    1
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      444,
+      444
+    ],
+    [
+      444,
+      0,
+      888,
+      444
+    ],
+    [
+      888,
+      0,
+      1332,
+      444
+    ],
+    [
+      1332,
+      0,
+      1776,
+      444
+    ],
+    [
+      1776,
+      0,
+      2220,
+      444
+    ],
+    [
+      2220,
+      0,
+      2664,
+      444
+    ],
+    [
+      2664,
+      0,
+      3108,
+      444
+    ],
+    [
+      3108,
+      0,
+      3552,
+      444
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": null,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 1,
+  "reviewNote": "웅크림 → 이륙 → 착지. F4 안전 여백이 1px이므로 엔진용 변환 전 다시 여백 확인.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

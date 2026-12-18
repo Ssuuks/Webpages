@@ -1,0 +1,121 @@
+{
+  "id": "city",
+  "subjectId": "bboss:city",
+  "name": "와장창",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/bosses/03-jangchang-v2.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 191228,
+      "sha256": "54a4c4df602764dacc920c1e15860b8b122b5ba1ff764e2556076218237e925d",
+      "gitBlobSha": "5fe112f726010a90f6baacfc20da6d5e33794e64",
+      "size": [
+        363,
+        369
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 202415,
+      "sha256": "2373e9b35e0b1861346dc920a1812a483b06c0e321d88c9459ffdf3fe0b41b86",
+      "gitBlobSha": "bcdeaef297066328f6e69b0f64d70ec90f1cf5da",
+      "size": [
+        365,
+        369
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 2761806,
+      "sha256": "06c5175f1d5d17669b769dd7e5adf06741a96ba9e01037baeeb3e943c8178777",
+      "gitBlobSha": "13cbfd76aeb744876a33ad823b37d136341dcc69",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      359,
+      351
+    ],
+    [
+      359,
+      0,
+      726,
+      351
+    ],
+    [
+      726,
+      0,
+      1085,
+      351
+    ],
+    [
+      1085,
+      0,
+      1448,
+      351
+    ],
+    [
+      0,
+      351,
+      363,
+      717
+    ],
+    [
+      363,
+      351,
+      722,
+      717
+    ],
+    [
+      722,
+      351,
+      1084,
+      717
+    ],
+    [
+      1084,
+      351,
+      1448,
+      717
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 22,
+  "reviewNote": "예고 뒤 앞쪽 받침을 내딛는 프레임. 사용자의 보스 모션 검수 대기.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}
