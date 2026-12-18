@@ -22,6 +22,15 @@ out = Path(os.getenv("UX_REVIEW_DIR", "ux-p-review"))
 out.mkdir(parents=True, exist_ok=True)
 variant_dir = Path(os.getenv("UXP_VARIANT_DIR", "squad/dev/ux-p/variants"))
 variants = sorted(variant_dir.glob("*.css")) if variant_dir.is_dir() else []
+# The review gallery publishes at most 60 PNGs (mobile-review.py already writes 16), so a capture
+# round writes one screen group: 3 sizes x 14 screens fits. Earlier groups stay in their own galleries.
+SCREEN_GROUPS = {
+    "menus": ("landing", "settings", "log", "backup", "save", "levels", "card", "pause",
+              "resume", "resume-drop", "hero", "tab-notice"),
+    "rest": ("landing", "settings", "levels", "vn", "battle", "pick", "result",
+             "village", "raid", "social", "admin", "vn-town", "operations"),
+}
+FOCUS = SCREEN_GROUPS[os.getenv("UXP_GROUP", "rest")]
 
 PRIME = Path(__file__).resolve().parent.parent.joinpath("ux-r", "mobile-review.py").read_text(encoding="utf-8")
 PRIME = re.search(r'prime = """(.*?)"""', PRIME, re.S).group(1)
@@ -328,13 +337,13 @@ with sync_playwright() as pw:
             runs.append((path.stem, *scenario(browser, after_url, width, height, path.read_text(encoding="utf-8"))))
         names = []
         for _, shots, _ in runs:
-            names += [n for n in shots if n not in names]
+            names += [n for n in shots if n not in names and n in FOCUS]
         for name in names:
             composite(browser, width, height, [(label, shots.get(name)) for label, shots, _ in runs], name)
         if width == 390:
             for label, _, metrics in runs:
-                for screen in ("pause", "tab-notice", "resume", "card", "settings", "landing", "hero", "result", "vn", "battle", "village"):
+                for screen in ("pause", "tab-notice", "resume", "card", "settings", "landing", "hero", "result", "vn", "battle", "village", "pick", "raid", "social", "admin", "operations", "vn-town"):
                     if screen in metrics:
                         log("notice", f"{label} {screen} {json.dumps(metrics[screen], ensure_ascii=False)[:900]}")
-        print(f"{width}x{height}: {len(names)} screens, columns={[r[0] for r in runs]}")
+        print(f"{width}x{height}: {len(names)} screens {names}, columns={[r[0] for r in runs]}")
     browser.close()
