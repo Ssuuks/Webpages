@@ -26,7 +26,7 @@
 ### nabi
 [나비 설정](../../../work/base-remaster/cast/nabi.md) · [승인 투명 원화](../../br-character/nabi/nabi-fullbody-v23-transparent.png) · 개별 v5 · V23 투명 원화색 보정 · 옛 검수판은 비율 이력
 
-- [기본형](../heroes/nabi/basic-v05-facefit.png) · [전용 장비 단독](../weapons/03-nabi.png) · [장비를 든 전투형](../heroes/nabi/combat-v05-facefit.png)
+- [기본형](../heroes/nabi/basic-v05-headfit.png) · [전용 장비 단독](../weapons/03-nabi.png) · [장비를 든 전투형](../heroes/nabi/combat-v05-headfit.png)
 
 ### penguin
 [방울 설정](../../../work/base-remaster/cast/penguin.md) · [승인 투명 원화](../../br-character/penguin/penguin-fullbody-v07-transparent.png) · 신규 검수 후보 · 무전기/송수화기만, 신규 총기 없음
@@ -66,6 +66,10 @@
 ## 나비·이슬 얼굴 폭 미세 보정
 
 [같은 전신 높이의 보정 전후](nabi-iseul-facefit-review.jpg). 나비 기본형/전투형과 이슬 기본형의 볼·턱 윤곽만 가볍게 좁힌 v5 파생본을 우선 검수한다. 눈매, 머리색, 복장과 장비 원칙은 기존 정본을 유지한다. 머리 외곽을 비율 맞추기용으로 확대하거나 줄이지 않았다. 이전 [나비 기본형](../heroes/nabi/basic-v05-canon.png)·[전투형](../heroes/nabi/combat-v05-canon.png)·[이슬 기본형](../heroes/sprite/basic-v05.png)은 이력으로 보존한다.
+
+## 나비 머리 크기 최종 보정
+
+[기본형·전투형의 같은 키 비교](nabi-headfit-review.jpg). 볼만 좁힌 뒤에도 머리가 커 보인다는 검수 의견을 반영했다. 정수리~턱을 같은 발끝 기준 전신 높이로 비교하면 기존 약 31%에서 기본형 약 27.5%, 전투형 약 26.4%다(이미지 외곽과 보이는 턱의 근사 측정, 해부학적 치수 아님). 기존 회녹색 긴 머리, 나비핀, 눈매, 복장과 전용 장비는 유지한다. 이전 볼·턱 보정 [기본형](../heroes/nabi/basic-v05-facefit.png)·[전투형](../heroes/nabi/combat-v05-facefit.png)은 보존한다. 이 마지막 변경에는 다른 캐릭터 원화와 도트·제품 코드가 포함되지 않는다.
 
 ## 쪽지 얼굴 폭 미세 보정
 
