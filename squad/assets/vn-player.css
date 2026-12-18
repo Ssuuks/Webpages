@@ -80,3 +80,11 @@
 .vn-log header>strong{display:flex;align-items:center;gap:.55rem;font-family:Georgia,"Noto Serif KR",serif;font-size:1.25rem;color:#ffe0a4}
 .vn-log header>strong:before{content:"";width:2.5rem;height:2.5rem;background:url("./vn-ui/archive-seal.svg") center / contain no-repeat}
 .vn-log-list p{margin:.4rem 0;padding:.7rem 1rem;background:url("./vn-ui/record-card.svg") center / 100% 100% no-repeat;border:0}
+/* Shown only while the first picture of a scene is still decoding (vn-player LOADING_AFTER). */
+.vn.vn-loading .vn-stage:before{content:"불러오는 중…";position:absolute;left:50%;top:calc(var(--vn-actor-top) + .5rem);transform:translateX(-50%);z-index:3;padding:.35rem .9rem;border-radius:999px;background:#0b1320c7;color:#fff9eb;font-size:.875rem;letter-spacing:.02em;pointer-events:none}
+/* One-shot motion clip: the bottom band of the source is cropped; top-anchored under the
+   top controls, sized to the stage without distortion. The dialogue panel overlays it as for actors. */
+.vn-stage{container-type:size}
+.vn-clip{position:absolute;z-index:1;left:50%;top:var(--vn-actor-top);overflow:hidden;transform:translateX(-50%);aspect-ratio:var(--clip-ratio,.6923);width:min(100cqw,calc((100cqh - var(--vn-actor-top)) * var(--clip-ratio,.6923)));background:#0b1320;box-shadow:0 .4rem 1.6rem #0009}
+.vn-stage.vn-clip-on .vn-actor,.vn-stage.vn-clip-on .vn-cg{visibility:hidden}
+.vn-clip img{position:absolute;top:0;left:0;display:block;width:100%;height:var(--clip-full,123.0769%);object-fit:fill}

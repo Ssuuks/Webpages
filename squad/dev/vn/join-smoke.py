@@ -79,7 +79,7 @@ with sync_playwright() as pw:
                 style=motion.evaluate("img=>{const s=getComputedStyle(img);return [s.objectFit,s.objectPosition]}")
                 assert style == ['cover','50% 0%'], style
                 assert toolbar['y']+toolbar['height']<box['y'] and box['y']+box['height']<panel['y'], (toolbar,box,panel)
-                assert 'story-mungchi-join-motion.webp' in motion.get_attribute('src')
+                assert 'story-mungchi-join-motion.webp' in (motion.get_attribute('data-clip-src') or motion.get_attribute('src'))
                 found_motion=True
                 if refresh in ('motion-finish','motion-skip'):
                     choice=refresh
