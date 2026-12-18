@@ -211,7 +211,7 @@ for(let world=2;world<=6;world++){
    const baseSource={kind:'scenario',path:'lore/SCENARIO.md',heading,until:scenario[end]};
    const whole={id:eid,source:baseSource},allBlock=scenarioBlock(whole),body=allBlock.body;
    let baseExcludes=[];
-   let priority=0;if(world===6&&/EP9/.test(name))priority=1;if(world===6&&/EP10/.test(name))priority=2;
+   let priority=0;if(eid==='c1p03_ep3'){trigger='after';priority=10;}if(world===6&&/EP9/.test(name))priority=1;if(world===6&&/EP10/.test(name))priority=2;
    const title=(name.match(/—\s*(.*?)\s*\//)||[])[1]||name;
    if(world===2&&eid==='c1p02_ep0'){
      const roof=body.findIndex(x=>x.startsWith('**마을 생활 선택 컷 — 지붕 한 칸'));
@@ -271,6 +271,14 @@ const bossLinks=[
 ];
 for(const [id,world,local,start,end,location] of bossLinks){
  const heading=marker('##### '+start),until=marker(end.startsWith('##')?end:'##### '+end),baseSource={kind:'scenario',path:'lore/SCENARIO.md',heading,until};
+ if(id==='boss_p03_l15'){
+   // The approved block contains both the encounter and its outcome.
+   const body=scenarioBlock({source:baseSource}).body.slice(1).filter(line=>line.trim());
+   const outcome=body.findIndex(line=>line.startsWith('통로와 방어 장비는 확보했지만'));
+   if(outcome<1)throw Error('Missing approved P03 L15 outcome');
+   addScenarioEntry({id:'p03_l15_boss_encounter',world,local,trigger:'card',title:'와장창과 다시 맞서다',baseSource:{...baseSource,excludeLines:body.slice(outcome)}});
+   baseSource.excludeLines=body.slice(0,outcome);
+ }
  const parsed=parseScenario({id,source:baseSource});if(!parsed.rows.length)throw Error('Empty approved boss aftermath '+id);
  const source={...baseSource,regionId:`C1-P${String(world).padStart(2,'0')}`,fingerprint:fp(parsed.block.rawText)};
  const runtime=runtimeFor({title:`${source.regionId} 네임드 조우 뒤`},world,local,'after',0);
@@ -355,7 +363,7 @@ for(const owner of owners){
    entries.push({id,publish:true,source:manifestSource,runtime,visuals:castVisuals,visualRows:meta.lines,visualContext:{world:worldForScene,local:localForScene,anchor}});
  }
 }
-const bossLinkIds=new Set(bossLinks.map(([id])=>id)),bossAfter=entries.filter(e=>bossLinkIds.has(e.id)),otherEntries=entries.filter(e=>!bossLinkIds.has(e.id));
+const bossLinkIds=new Set([...bossLinks.map(([id])=>id),'p03_l15_boss_encounter']),bossAfter=entries.filter(e=>bossLinkIds.has(e.id)),otherEntries=entries.filter(e=>!bossLinkIds.has(e.id));
 entries.splice(0,entries.length,...bossAfter,...otherEntries);
 const unique=new Set();for(const e of entries){if(unique.has(e.id))throw Error('duplicate scene id '+e.id);unique.add(e.id);}
 preserveReviewedVisuals(entries,previousManifest.entries,productNarrativeDefinitions());
