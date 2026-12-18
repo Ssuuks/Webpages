@@ -1539,3 +1539,7 @@ originalLine: "### 후보 C — 영차: 견습공 (P05 이후)\n영차가 안전
 ## BG3 도트 제작용 캐릭터 SD 원화
 
 [이슬 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#sprite) · [승인 투명 원화](../../../art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/sprite/basic-v05-facefit.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.
+
+## BG3 전투 도트 제작 참조
+
+[이슬의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-sprite). 땅을 향해 손을 뻗는 능력 동작. 공용 무기 없음. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.

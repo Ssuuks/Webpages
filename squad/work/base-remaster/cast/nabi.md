@@ -1395,3 +1395,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ## BG3 도트 제작용 캐릭터 SD 원화
 
 [나비 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#nabi) · [승인 투명 원화](../../../art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/nabi/basic-v05-headfit.png) · [전용 장비](../../../art-concepts/bg3-sd-roster-v2/weapons/03-nabi.png) · [전투형](../../../art-concepts/bg3-sd-roster-v2/heroes/nabi/combat-v05-headfit.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.
+
+## BG3 전투 도트 제작 참조
+
+[나비의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-nabi). 나무 몸체 저격총. 회녹색 머리, 후면 기준 나비핀과 낮은 조준 실루엣 유지. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.

@@ -1,0 +1,1981 @@
+{
+  "schemaVersion": 1,
+  "workId": "BG3-04",
+  "kind": "art-production-manifest",
+  "baseMain": "e4c087ed829a76b0cf8b668f1899878f58235efc",
+  "authoringApprovalNotProductApproval": true,
+  "productApplied": false,
+  "roster": [
+    {
+      "id": "mungchi",
+      "name": "뭉치",
+      "designAndSourceRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#mungchi",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "castPath": "squad/work/base-remaster/cast/mungchi.md",
+      "action": "권총 + 확성기",
+      "actionDirection": "남색·금색 권총 / 왼손 빨간 확성기",
+      "sourceType": "review artwork, not executable",
+      "productApplied": false,
+      "assets": {
+        "frontNeutral": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/mungchi/front-neutral.png",
+          "status": "CURRENT_REVIEW_BASELINE",
+          "sourceNativeSize": [
+            627,
+            627
+          ],
+          "bytes": 256059,
+          "sha256": "db02e10ee09478247574a579135223c83a6ba5568b9198a297a84b7a6391ac65",
+          "gitBlobSha": "90b077fcdbc73d164033f6a93c7b320aaae937da"
+        },
+        "frontAction": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/mungchi/front-action.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1254,
+            1254
+          ],
+          "bytes": 770993,
+          "sha256": "17c2f84f0adf014baff7c13d426b54f0ed6c2bfb37d28e64b65424494d096443",
+          "gitBlobSha": "cc312b7d22e9803d7bdcd901d18b0e94e01d8bde"
+        },
+        "rearAdvance": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/mungchi/rear-advance-4x2.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1774,
+            887
+          ],
+          "bytes": 1132971,
+          "sha256": "8d33d6f789e567ae9212ccd0c3c2a9aae514d290618f0465109b55f705d2bcc9",
+          "gitBlobSha": "ffbc2bfa0bfa7e602df88651b945784f6a53026d"
+        }
+      },
+      "rearFrames": {
+        "sourceOrder": "4x2 row-major, 1-based",
+        "rectsPxHalfOpen": [
+          [
+            0,
+            0,
+            443,
+            443
+          ],
+          [
+            443,
+            0,
+            887,
+            443
+          ],
+          [
+            887,
+            0,
+            1330,
+            443
+          ],
+          [
+            1330,
+            0,
+            1774,
+            443
+          ],
+          [
+            0,
+            443,
+            443,
+            887
+          ],
+          [
+            443,
+            443,
+            887,
+            887
+          ],
+          [
+            887,
+            443,
+            1330,
+            887
+          ],
+          [
+            1330,
+            443,
+            1774,
+            887
+          ]
+        ],
+        "visibleBoundsAlphaGt48": [
+          [
+            105,
+            13,
+            339,
+            429
+          ],
+          [
+            106,
+            13,
+            339,
+            422
+          ],
+          [
+            106,
+            20,
+            341,
+            417
+          ],
+          [
+            106,
+            13,
+            340,
+            424
+          ],
+          [
+            105,
+            16,
+            339,
+            428
+          ],
+          [
+            106,
+            16,
+            339,
+            414
+          ],
+          [
+            106,
+            23,
+            341,
+            417
+          ],
+          [
+            106,
+            16,
+            340,
+            423
+          ]
+        ],
+        "playbackOrder": [
+          1,
+          2,
+          3,
+          4,
+          8,
+          6,
+          7,
+          5
+        ],
+        "fps": 10,
+        "distinctFrames": 8,
+        "minimumVisibleMarginPx": 13,
+        "revision": "11인 기본 전진 공격 보존",
+        "embeddedEffects": false
+      },
+      "gearRef": "squad/art-concepts/bg3-sd-roster-v2/heroes/mungchi/gear-v05.png",
+      "priorDirectionSource": {
+        "ref": "1d768ac736d1fadaed607dfa19bda121ce9e46e9",
+        "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-rollout/mungchi/stage1-source.png",
+        "status": "HISTORICAL_REFERENCE"
+      }
+    },
+    {
+      "id": "fox",
+      "name": "모루",
+      "designAndSourceRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#fox",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "castPath": "squad/work/base-remaster/cast/fox.md",
+      "action": "권투 글러브",
+      "actionDirection": "붉은 글러브 가드와 양팔 전방 타격. 총기·투사체 없음.",
+      "sourceType": "review artwork, not executable",
+      "productApplied": false,
+      "assets": {
+        "frontNeutral": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/fox/front-neutral.png",
+          "status": "CURRENT_REVIEW_BASELINE",
+          "sourceNativeSize": [
+            631,
+            623
+          ],
+          "bytes": 252582,
+          "sha256": "c2028278cb6ac270ba382a02f03b88cde574af74663611b4a3289c0e296cd457",
+          "gitBlobSha": "8fd50e5e1baed165ddc08c2e160f4872dd576dff"
+        },
+        "frontAction": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/fox/front-action.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1254,
+            1254
+          ],
+          "bytes": 666828,
+          "sha256": "97e3b57173dfe9b13dd406087b470b7c50e761998fef59bbf8bd780461f757bf",
+          "gitBlobSha": "a3273d93a4da8253b52a5a483847ef35cf296298"
+        },
+        "rearAdvance": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/fox/rear-advance-4x2.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1774,
+            887
+          ],
+          "bytes": 1023173,
+          "sha256": "082ec14b8ab8f4284a015dcd9e3faee999979950b8396e2eb4da283f80bac932",
+          "gitBlobSha": "0390e9a769d6b762565bbcaaea20e68ecba0f60f"
+        }
+      },
+      "rearFrames": {
+        "sourceOrder": "4x2 row-major, 1-based",
+        "rectsPxHalfOpen": [
+          [
+            0,
+            0,
+            443,
+            443
+          ],
+          [
+            443,
+            0,
+            887,
+            443
+          ],
+          [
+            887,
+            0,
+            1330,
+            443
+          ],
+          [
+            1330,
+            0,
+            1774,
+            443
+          ],
+          [
+            0,
+            443,
+            443,
+            887
+          ],
+          [
+            443,
+            443,
+            887,
+            887
+          ],
+          [
+            887,
+            443,
+            1330,
+            887
+          ],
+          [
+            1330,
+            443,
+            1774,
+            887
+          ]
+        ],
+        "visibleBoundsAlphaGt48": [
+          [
+            133,
+            7,
+            341,
+            428
+          ],
+          [
+            134,
+            8,
+            341,
+            413
+          ],
+          [
+            134,
+            7,
+            340,
+            409
+          ],
+          [
+            134,
+            7,
+            341,
+            404
+          ],
+          [
+            133,
+            9,
+            341,
+            428
+          ],
+          [
+            125,
+            9,
+            341,
+            410
+          ],
+          [
+            120,
+            9,
+            340,
+            410
+          ],
+          [
+            134,
+            9,
+            341,
+            413
+          ]
+        ],
+        "playbackOrder": [
+          1,
+          2,
+          3,
+          8,
+          5,
+          6,
+          7,
+          4
+        ],
+        "fps": 10,
+        "distinctFrames": 8,
+        "minimumVisibleMarginPx": 7,
+        "revision": "11인 기본 전진 공격 보존",
+        "embeddedEffects": false
+      },
+      "gearRef": "squad/art-concepts/bg3-sd-roster-v2/weapons/05-moru.png",
+      "priorDirectionSource": {
+        "ref": "1d768ac736d1fadaed607dfa19bda121ce9e46e9",
+        "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-rollout/fox/stage1-source.png",
+        "status": "HISTORICAL_REFERENCE"
+      }
+    },
+    {
+      "id": "bori",
+      "name": "보리",
+      "designAndSourceRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#bori",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "castPath": "squad/work/base-remaster/cast/bori.md",
+      "action": "기관단총",
+      "actionDirection": "산호색·상아색 기관단총을 양손으로 잡고 정후면에서 화면 위를 향함.",
+      "sourceType": "review artwork, not executable",
+      "productApplied": false,
+      "assets": {
+        "frontNeutral": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/bori/front-neutral.png",
+          "status": "CURRENT_REVIEW_BASELINE",
+          "sourceNativeSize": [
+            631,
+            623
+          ],
+          "bytes": 263169,
+          "sha256": "672870cdb6cf1c00bbe1032f689114c9db4d12c4fc18375ac4cd490896e4c1d6",
+          "gitBlobSha": "4663b2ac2c6318524e096451b045143e1836e446"
+        },
+        "frontAction": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/bori/front-action.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1199,
+            1312
+          ],
+          "bytes": 814432,
+          "sha256": "c595980bb4b1769b57d14ebd50f97900276379669c4755112ca865889eb67b07",
+          "gitBlobSha": "a5f3b5d096836776e5b2f030b1ec042908a15d73"
+        },
+        "rearAdvance": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/bori/rear-advance-4x2.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1774,
+            887
+          ],
+          "bytes": 1196412,
+          "sha256": "7200b3beb793ed8c552431efcec87aed65ec78e3716e8a697cc9fe0ed7a475ab",
+          "gitBlobSha": "b64aac8d360fb83b5c63ce0ef373ef44b7a3ee5b"
+        }
+      },
+      "rearFrames": {
+        "sourceOrder": "4x2 row-major, 1-based",
+        "rectsPxHalfOpen": [
+          [
+            0,
+            0,
+            443,
+            443
+          ],
+          [
+            443,
+            0,
+            887,
+            443
+          ],
+          [
+            887,
+            0,
+            1330,
+            443
+          ],
+          [
+            1330,
+            0,
+            1774,
+            443
+          ],
+          [
+            0,
+            443,
+            443,
+            887
+          ],
+          [
+            443,
+            443,
+            887,
+            887
+          ],
+          [
+            887,
+            443,
+            1330,
+            887
+          ],
+          [
+            1330,
+            443,
+            1774,
+            887
+          ]
+        ],
+        "visibleBoundsAlphaGt48": [
+          [
+            93,
+            12,
+            357,
+            433
+          ],
+          [
+            93,
+            12,
+            358,
+            419
+          ],
+          [
+            93,
+            12,
+            358,
+            420
+          ],
+          [
+            94,
+            12,
+            359,
+            433
+          ],
+          [
+            93,
+            13,
+            357,
+            432
+          ],
+          [
+            93,
+            13,
+            358,
+            417
+          ],
+          [
+            93,
+            13,
+            358,
+            417
+          ],
+          [
+            94,
+            13,
+            359,
+            431
+          ]
+        ],
+        "playbackOrder": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "fps": 10,
+        "distinctFrames": 8,
+        "minimumVisibleMarginPx": 10,
+        "revision": "양손 전방 자세 v2",
+        "embeddedEffects": false
+      },
+      "gearRef": "squad/art-concepts/bg3-sd-roster-v2/weapons/02-bori.png",
+      "priorDirectionSource": {
+        "ref": "1d768ac736d1fadaed607dfa19bda121ce9e46e9",
+        "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-rollout/bori/stage1-source.png",
+        "status": "HISTORICAL_REFERENCE"
+      }
+    },
+    {
+      "id": "nabi",
+      "name": "나비",
+      "designAndSourceRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#nabi",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "castPath": "squad/work/base-remaster/cast/nabi.md",
+      "action": "저격총",
+      "actionDirection": "나무 몸체 저격총. 회녹색 머리, 후면 기준 나비핀과 낮은 조준 실루엣 유지.",
+      "sourceType": "review artwork, not executable",
+      "productApplied": false,
+      "assets": {
+        "frontNeutral": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/nabi/front-neutral.png",
+          "status": "CURRENT_REVIEW_BASELINE",
+          "sourceNativeSize": [
+            641,
+            613
+          ],
+          "bytes": 263597,
+          "sha256": "6f5535edd281e22717fa36b91794874eccf9d32a46358968819ac0379b2d0b12",
+          "gitBlobSha": "0cdfb5646e61c7c1ef6e51ca39fe63667b4e24e1"
+        },
+        "frontAction": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/nabi/front-action.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1199,
+            1312
+          ],
+          "bytes": 1097751,
+          "sha256": "45dfcbc1adc5c4cf49b350220a06711b7606979f378dc6dd400919eb6b8427f2",
+          "gitBlobSha": "658d4b802032601ad4e23759377b347e3f1981e6"
+        },
+        "rearAdvance": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/nabi/rear-advance-4x2.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1774,
+            887
+          ],
+          "bytes": 1131817,
+          "sha256": "fa858f389c7ddc5eda6718ab3ee3fb2520871fcdba3bd6bf89e0234d21480d02",
+          "gitBlobSha": "5c7b01858f2148320b432224f0c06522fe1eba1d"
+        }
+      },
+      "rearFrames": {
+        "sourceOrder": "4x2 row-major, 1-based",
+        "rectsPxHalfOpen": [
+          [
+            0,
+            0,
+            443,
+            443
+          ],
+          [
+            443,
+            0,
+            887,
+            443
+          ],
+          [
+            887,
+            0,
+            1330,
+            443
+          ],
+          [
+            1330,
+            0,
+            1774,
+            443
+          ],
+          [
+            0,
+            443,
+            443,
+            887
+          ],
+          [
+            443,
+            443,
+            887,
+            887
+          ],
+          [
+            887,
+            443,
+            1330,
+            887
+          ],
+          [
+            1330,
+            443,
+            1774,
+            887
+          ]
+        ],
+        "visibleBoundsAlphaGt48": [
+          [
+            132,
+            24,
+            348,
+            414
+          ],
+          [
+            133,
+            24,
+            348,
+            408
+          ],
+          [
+            130,
+            24,
+            348,
+            402
+          ],
+          [
+            126,
+            34,
+            355,
+            408
+          ],
+          [
+            130,
+            27,
+            348,
+            413
+          ],
+          [
+            130,
+            27,
+            348,
+            413
+          ],
+          [
+            130,
+            27,
+            348,
+            408
+          ],
+          [
+            131,
+            27,
+            349,
+            416
+          ]
+        ],
+        "playbackOrder": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          5,
+          8
+        ],
+        "fps": 10,
+        "distinctFrames": 8,
+        "minimumVisibleMarginPx": 24,
+        "revision": "11인 기본 전진 공격 보존",
+        "embeddedEffects": false
+      },
+      "gearRef": "squad/art-concepts/bg3-sd-roster-v2/weapons/03-nabi.png",
+      "priorDirectionSource": {
+        "ref": "1d768ac736d1fadaed607dfa19bda121ce9e46e9",
+        "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-rollout/nabi/stage1-source.png",
+        "status": "HISTORICAL_REFERENCE"
+      }
+    },
+    {
+      "id": "penguin",
+      "name": "방울",
+      "designAndSourceRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#penguin",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "castPath": "squad/work/base-remaster/cast/penguin.md",
+      "action": "무전기·송수화기",
+      "actionDirection": "걸으면서 송수화기에 대고 말함. 직접 사격하지 않음.",
+      "sourceType": "review artwork, not executable",
+      "productApplied": false,
+      "assets": {
+        "frontNeutral": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/penguin/front-neutral.png",
+          "status": "CURRENT_REVIEW_BASELINE",
+          "sourceNativeSize": [
+            631,
+            623
+          ],
+          "bytes": 225606,
+          "sha256": "d24cd02e02b95c108d72b6192970737693495c1fa3ff4a0ebd8f77413865a122",
+          "gitBlobSha": "b40f6f2eae450e77d8d24c2f865b4511cf3f065d"
+        },
+        "frontAction": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/penguin/front-action.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1254,
+            1254
+          ],
+          "bytes": 760756,
+          "sha256": "4da2438a095c3c0252e1c611969d00790d4b983efe5f82469e97c2ead48c632f",
+          "gitBlobSha": "6f154d35286414e29c8d86d5172b853117476842"
+        },
+        "rearAdvance": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/penguin/rear-advance-4x2.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1774,
+            887
+          ],
+          "bytes": 1098084,
+          "sha256": "0d9ae97ac4f366621c53d7cfdbbc30ca21f45f4c3d60cc818b7c6efff6a156ed",
+          "gitBlobSha": "ee5ce2f24ae1e9897a0801174cebc301d7bd1759"
+        },
+        "directionStudy": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/penguin/direction-study-2x2.png",
+          "status": "HISTORICAL_DIRECTION_STUDY",
+          "sourceNativeSize": [
+            1262,
+            1246
+          ],
+          "bytes": 802569,
+          "sha256": "9bcc8819451f9566e2f1e69a989945af095c93b602dffa55bdf4d10f27e3dfed",
+          "gitBlobSha": "037343476e49bdb6699417ef8d63dc2c14fd381d"
+        }
+      },
+      "rearFrames": {
+        "sourceOrder": "4x2 row-major, 1-based",
+        "rectsPxHalfOpen": [
+          [
+            0,
+            0,
+            443,
+            443
+          ],
+          [
+            443,
+            0,
+            887,
+            443
+          ],
+          [
+            887,
+            0,
+            1330,
+            443
+          ],
+          [
+            1330,
+            0,
+            1774,
+            443
+          ],
+          [
+            0,
+            443,
+            443,
+            887
+          ],
+          [
+            443,
+            443,
+            887,
+            887
+          ],
+          [
+            887,
+            443,
+            1330,
+            887
+          ],
+          [
+            1330,
+            443,
+            1774,
+            887
+          ]
+        ],
+        "visibleBoundsAlphaGt48": [
+          [
+            150,
+            15,
+            326,
+            428
+          ],
+          [
+            149,
+            21,
+            326,
+            421
+          ],
+          [
+            151,
+            35,
+            326,
+            421
+          ],
+          [
+            151,
+            43,
+            326,
+            423
+          ],
+          [
+            151,
+            26,
+            327,
+            423
+          ],
+          [
+            149,
+            20,
+            326,
+            412
+          ],
+          [
+            150,
+            18,
+            326,
+            412
+          ],
+          [
+            150,
+            13,
+            326,
+            429
+          ]
+        ],
+        "playbackOrder": [
+          1,
+          2,
+          3,
+          8,
+          5,
+          6,
+          7,
+          4
+        ],
+        "fps": 10,
+        "distinctFrames": 8,
+        "minimumVisibleMarginPx": 13,
+        "revision": "11인 기본 전진 공격 보존",
+        "embeddedEffects": false
+      },
+      "gearRef": "squad/art-concepts/bg3-sd-roster-v2/heroes/penguin/gear-radio-v05.png"
+    },
+    {
+      "id": "cat",
+      "name": "쪽지",
+      "designAndSourceRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#cat",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "castPath": "squad/work/base-remaster/cast/cat.md",
+      "action": "나무 석궁",
+      "actionDirection": "활대가 양어깨 바깥으로 보이게 올린다. 발사 이펙트나 화살은 원본에 굽지 않는다.",
+      "sourceType": "review artwork, not executable",
+      "productApplied": false,
+      "assets": {
+        "frontNeutral": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/front-neutral.png",
+          "status": "COMBAT_CANON_DERIVATIVE",
+          "sourceNativeSize": [
+            1247,
+            1261
+          ],
+          "bytes": 698391,
+          "sha256": "2f8cdc371b8616f45c93ef6fd24f709f154c124b63e341be765cc1a3922481c5",
+          "gitBlobSha": "19e25c9b997c32b75deed8a7adb720b389757bbe"
+        },
+        "frontAction": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/front-action.png",
+          "status": "APPROVED_FRONT_DESIGN_CANON",
+          "sourceNativeSize": [
+            1247,
+            1261
+          ],
+          "bytes": 724500,
+          "sha256": "c876c625b9c493a61091797b3a3e219ccce8bb87a0f342a0b4513ba899ff2f54",
+          "gitBlobSha": "727ad13013842d3e3e4154ae813970cb6f350146"
+        },
+        "rearAdvance": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/rear-advance-4x2.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1774,
+            887
+          ],
+          "bytes": 1020562,
+          "sha256": "bbf9243e62e064dd4277035feb1d85f7eb4f69994251980d4d3aed2c7f872fbd",
+          "gitBlobSha": "d7017565168f86015b88f7764fc4b526c544e3bc"
+        },
+        "directionStudy": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/direction-study-2x2.png",
+          "status": "HISTORICAL_DIRECTION_STUDY",
+          "sourceNativeSize": [
+            1262,
+            1246
+          ],
+          "bytes": 812527,
+          "sha256": "e9bb70d2e4eedc3f6640e42149790505b5670087ea9c039776ad692b2b9a81d5",
+          "gitBlobSha": "cd36c3ab22d17dc4107a8459b782e21bed8aeda0"
+        }
+      },
+      "rearFrames": {
+        "sourceOrder": "4x2 row-major, 1-based",
+        "rectsPxHalfOpen": [
+          [
+            0,
+            0,
+            443,
+            443
+          ],
+          [
+            443,
+            0,
+            887,
+            443
+          ],
+          [
+            887,
+            0,
+            1330,
+            443
+          ],
+          [
+            1330,
+            0,
+            1774,
+            443
+          ],
+          [
+            0,
+            443,
+            443,
+            887
+          ],
+          [
+            443,
+            443,
+            887,
+            887
+          ],
+          [
+            887,
+            443,
+            1330,
+            887
+          ],
+          [
+            1330,
+            443,
+            1774,
+            887
+          ]
+        ],
+        "visibleBoundsAlphaGt48": [
+          [
+            98,
+            14,
+            335,
+            422
+          ],
+          [
+            84,
+            14,
+            345,
+            420
+          ],
+          [
+            76,
+            14,
+            350,
+            410
+          ],
+          [
+            73,
+            15,
+            358,
+            423
+          ],
+          [
+            76,
+            15,
+            353,
+            422
+          ],
+          [
+            80,
+            15,
+            350,
+            423
+          ],
+          [
+            85,
+            15,
+            344,
+            422
+          ],
+          [
+            92,
+            15,
+            340,
+            422
+          ]
+        ],
+        "playbackOrder": [
+          1,
+          2,
+          3,
+          4,
+          8,
+          6,
+          7,
+          5
+        ],
+        "fps": 10,
+        "distinctFrames": 8,
+        "minimumVisibleMarginPx": 14,
+        "revision": "활대 가독성 보강 및 정면 비례 분리",
+        "embeddedEffects": false
+      },
+      "gearRef": "squad/art-concepts/bg3-sd-roster-v2/heroes/cat/gear-crossbow-v05.png",
+      "approvedDecision": "2026-12-18 18:17 KST: 석궁을 든 정면으로 도트 얼굴·머리 정본을 교체. 이전 기본형 보존. 무기 없는 기본형은 새 정면 기준에서 파생; 후면/서사 Master/제품 binding 미교체."
+    },
+    {
+      "id": "sprite",
+      "name": "이슬",
+      "designAndSourceRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#sprite",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "castPath": "squad/work/base-remaster/cast/sprite.md",
+      "action": "가시뿌리",
+      "actionDirection": "땅을 향해 손을 뻗는 능력 동작. 공용 무기 없음.",
+      "sourceType": "review artwork, not executable",
+      "productApplied": false,
+      "assets": {
+        "frontNeutral": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/sprite/front-neutral.png",
+          "status": "CURRENT_REVIEW_BASELINE",
+          "sourceNativeSize": [
+            631,
+            623
+          ],
+          "bytes": 293256,
+          "sha256": "77401be8755b8d5c8d073f7767c53729ce4b0c6300fbbc6ae186231ce924cc39",
+          "gitBlobSha": "47541f9fe429d60648e31cc45017fa426d56db3f"
+        },
+        "frontAction": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/sprite/front-action.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1254,
+            1254
+          ],
+          "bytes": 885159,
+          "sha256": "627718a43044cda2e69cdfe10a7a4ef65ae1c087015c1b136214594ca90769cf",
+          "gitBlobSha": "d42e61810147c6b37fa28985edd6c72004380f7f"
+        },
+        "rearAdvance": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/sprite/rear-advance-4x2.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1774,
+            887
+          ],
+          "bytes": 1075935,
+          "sha256": "72effa91347241eef84ea9aa414ed61788bd8ebe3dc8ca6c3c54e4e55a23fbb4",
+          "gitBlobSha": "77b7dc96eaa4b55d6e42ad38390a29c2b9a2ac5e"
+        },
+        "directionStudy": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/sprite/direction-study-2x2.png",
+          "status": "HISTORICAL_DIRECTION_STUDY",
+          "sourceNativeSize": [
+            1262,
+            1246
+          ],
+          "bytes": 1057391,
+          "sha256": "3de2f4d5a9c66a0d99dff5ed08d615bdaf3776beca405307317dc1d17d36d9c1",
+          "gitBlobSha": "eb2e8b22d24abfc17bd8a6c8872a2f0076bfc806"
+        }
+      },
+      "rearFrames": {
+        "sourceOrder": "4x2 row-major, 1-based",
+        "rectsPxHalfOpen": [
+          [
+            0,
+            0,
+            443,
+            443
+          ],
+          [
+            443,
+            0,
+            887,
+            443
+          ],
+          [
+            887,
+            0,
+            1330,
+            443
+          ],
+          [
+            1330,
+            0,
+            1774,
+            443
+          ],
+          [
+            0,
+            443,
+            443,
+            887
+          ],
+          [
+            443,
+            443,
+            887,
+            887
+          ],
+          [
+            887,
+            443,
+            1330,
+            887
+          ],
+          [
+            1330,
+            443,
+            1774,
+            887
+          ]
+        ],
+        "visibleBoundsAlphaGt48": [
+          [
+            130,
+            13,
+            318,
+            419
+          ],
+          [
+            123,
+            13,
+            343,
+            403
+          ],
+          [
+            122,
+            13,
+            345,
+            389
+          ],
+          [
+            125,
+            13,
+            324,
+            403
+          ],
+          [
+            126,
+            13,
+            322,
+            421
+          ],
+          [
+            127,
+            13,
+            321,
+            412
+          ],
+          [
+            131,
+            13,
+            317,
+            409
+          ],
+          [
+            132,
+            13,
+            317,
+            418
+          ]
+        ],
+        "playbackOrder": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "fps": 10,
+        "distinctFrames": 8,
+        "minimumVisibleMarginPx": 13,
+        "revision": "11인 기본 전진 공격 보존",
+        "embeddedEffects": false
+      },
+      "gearRef": null
+    },
+    {
+      "id": "newt",
+      "name": "영차",
+      "designAndSourceRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#newt",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "castPath": "squad/work/base-remaster/cast/newt.md",
+      "action": "몽키스패너",
+      "actionDirection": "세 번째 컷 들기 → 네·다섯 번째 컷 전방 휘두르기 → 회수. 빠루·발사체 없음.",
+      "sourceType": "review artwork, not executable",
+      "productApplied": false,
+      "assets": {
+        "frontNeutral": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/newt/front-neutral.png",
+          "status": "CURRENT_REVIEW_BASELINE",
+          "sourceNativeSize": [
+            631,
+            623
+          ],
+          "bytes": 282020,
+          "sha256": "bc33ae182d6bc59c89c51fdd9a89904cd07340df9a3809f4c21ac24a6f642647",
+          "gitBlobSha": "64f7bb165fbe3a43350f3458cea87c944f82bfe0"
+        },
+        "frontAction": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/newt/front-action.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1024,
+            1536
+          ],
+          "bytes": 1975967,
+          "sha256": "da5543c7d9fc1942460a99f33cfb89472dc18dbd551ef63a3a5dd70b2242aa38",
+          "gitBlobSha": "283ede1a2ef1159213e70f8d51d07eef4dc8f96f"
+        },
+        "rearAdvance": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/newt/rear-advance-4x2.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1774,
+            887
+          ],
+          "bytes": 1072693,
+          "sha256": "60f7ee1663792cfb1f026d68c8f74773a37cda2504f59b7acea638b853a32469",
+          "gitBlobSha": "236c0f079eebb40bb2ca434e43e23ecad4be3fdf"
+        },
+        "directionStudy": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/newt/direction-study-2x2.png",
+          "status": "HISTORICAL_DIRECTION_STUDY",
+          "sourceNativeSize": [
+            1261,
+            1247
+          ],
+          "bytes": 998524,
+          "sha256": "c9e79d6d140ddfc09251c62c0afe08430129871b868254b0ed708d75db1096b3",
+          "gitBlobSha": "e7110c22eaa7168d059eeb62022a707443814c85"
+        }
+      },
+      "rearFrames": {
+        "sourceOrder": "4x2 row-major, 1-based",
+        "rectsPxHalfOpen": [
+          [
+            0,
+            0,
+            443,
+            443
+          ],
+          [
+            443,
+            0,
+            887,
+            443
+          ],
+          [
+            887,
+            0,
+            1330,
+            443
+          ],
+          [
+            1330,
+            0,
+            1774,
+            443
+          ],
+          [
+            0,
+            443,
+            443,
+            887
+          ],
+          [
+            443,
+            443,
+            887,
+            887
+          ],
+          [
+            887,
+            443,
+            1330,
+            887
+          ],
+          [
+            1330,
+            443,
+            1774,
+            887
+          ]
+        ],
+        "visibleBoundsAlphaGt48": [
+          [
+            131,
+            18,
+            333,
+            425
+          ],
+          [
+            129,
+            19,
+            354,
+            407
+          ],
+          [
+            124,
+            19,
+            361,
+            400
+          ],
+          [
+            136,
+            19,
+            355,
+            417
+          ],
+          [
+            130,
+            19,
+            339,
+            410
+          ],
+          [
+            129,
+            19,
+            348,
+            410
+          ],
+          [
+            127,
+            19,
+            337,
+            404
+          ],
+          [
+            127,
+            19,
+            336,
+            423
+          ]
+        ],
+        "playbackOrder": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "fps": 10,
+        "distinctFrames": 8,
+        "minimumVisibleMarginPx": 18,
+        "revision": "전방 휘두르기 v2",
+        "embeddedEffects": false
+      },
+      "gearRef": "squad/art-concepts/bg3-sd-roster-v2/weapons/07-yeongcha.png"
+    },
+    {
+      "id": "puppy",
+      "name": "짤랑",
+      "designAndSourceRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#puppy",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "castPath": "squad/work/base-remaster/cast/puppy.md",
+      "action": "침식 트랩",
+      "actionDirection": "손으로 트랩 지점을 끌어당기는 능력 동작. 공용 무기 없음.",
+      "sourceType": "review artwork, not executable",
+      "productApplied": false,
+      "assets": {
+        "frontNeutral": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/puppy/front-neutral.png",
+          "status": "CURRENT_REVIEW_BASELINE",
+          "sourceNativeSize": [
+            631,
+            623
+          ],
+          "bytes": 300277,
+          "sha256": "eb1c754bd768afa90a65cd79ecf0c2226a346190d124096df18d3a95f0d6d87d",
+          "gitBlobSha": "218e2386b2c0977c3a70985224a0dded6ab660e4"
+        },
+        "frontAction": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/puppy/front-action.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1254,
+            1254
+          ],
+          "bytes": 1079311,
+          "sha256": "5f740c11d60bbdae34a152ba17ba4cdb14ea65687e131eb556f3da9794d8445c",
+          "gitBlobSha": "d20a916534722da8b4db4499cb72d4458df4ce69"
+        },
+        "rearAdvance": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/puppy/rear-advance-4x2.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1774,
+            887
+          ],
+          "bytes": 1710915,
+          "sha256": "50049320cdcc03b49f53f27197c58d8d315f46dc883a1d177c9943747ca435ba",
+          "gitBlobSha": "47d111f4d134c1397203577ca416081a392533a1"
+        },
+        "directionStudy": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/puppy/direction-study-2x2.png",
+          "status": "HISTORICAL_DIRECTION_STUDY",
+          "sourceNativeSize": [
+            1262,
+            1246
+          ],
+          "bytes": 992970,
+          "sha256": "c49560695780854aa9f08cedf339302e2f8be719b1b2ee4943c18bde9b02af4f",
+          "gitBlobSha": "37b844c61e5a537f697ac192641094e6353d3a9f"
+        }
+      },
+      "rearFrames": {
+        "sourceOrder": "4x2 row-major, 1-based",
+        "rectsPxHalfOpen": [
+          [
+            0,
+            0,
+            443,
+            443
+          ],
+          [
+            443,
+            0,
+            887,
+            443
+          ],
+          [
+            887,
+            0,
+            1330,
+            443
+          ],
+          [
+            1330,
+            0,
+            1774,
+            443
+          ],
+          [
+            0,
+            443,
+            443,
+            887
+          ],
+          [
+            443,
+            443,
+            887,
+            887
+          ],
+          [
+            887,
+            443,
+            1330,
+            887
+          ],
+          [
+            1330,
+            443,
+            1774,
+            887
+          ]
+        ],
+        "visibleBoundsAlphaGt48": [
+          [
+            98,
+            14,
+            346,
+            426
+          ],
+          [
+            99,
+            14,
+            346,
+            421
+          ],
+          [
+            98,
+            14,
+            345,
+            405
+          ],
+          [
+            99,
+            14,
+            346,
+            406
+          ],
+          [
+            99,
+            15,
+            346,
+            417
+          ],
+          [
+            98,
+            16,
+            346,
+            408
+          ],
+          [
+            98,
+            16,
+            346,
+            411
+          ],
+          [
+            99,
+            16,
+            346,
+            420
+          ]
+        ],
+        "playbackOrder": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "fps": 10,
+        "distinctFrames": 8,
+        "minimumVisibleMarginPx": 14,
+        "revision": "11인 기본 전진 공격 보존",
+        "embeddedEffects": false
+      },
+      "gearRef": null
+    },
+    {
+      "id": "eutteum",
+      "name": "으뜸",
+      "designAndSourceRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#eutteum",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "castPath": "squad/work/base-remaster/cast/eutteum.md",
+      "action": "전용 충격탄 장비",
+      "actionDirection": "세 번째 컷에 자주·금색 장비와 팔이 짧게 뒤로 밀렸다가 돌아옴.",
+      "sourceType": "review artwork, not executable",
+      "productApplied": false,
+      "assets": {
+        "frontNeutral": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/eutteum/front-neutral.png",
+          "status": "APPROVED_HEAD_PROPORTION_REFERENCE",
+          "sourceNativeSize": [
+            631,
+            623
+          ],
+          "bytes": 272543,
+          "sha256": "0c3fa6c6f5440cc40dea70017ae23179b9937ffa8e3b6ca0200fe8441e1df16f",
+          "gitBlobSha": "9733efb5f6b1dba12ece4d59f952487295c6ce78"
+        },
+        "frontAction": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/eutteum/front-action.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1024,
+            1536
+          ],
+          "bytes": 1736467,
+          "sha256": "9037e4302fd92d2c12f4c02a8e28fddf669b7b7a305117f8d531b0f4f5ff7953",
+          "gitBlobSha": "6b4254b344ac2c86a8a26f38c2ccc300f9f1acd3"
+        },
+        "rearAdvance": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/eutteum/rear-advance-4x2.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1774,
+            887
+          ],
+          "bytes": 1172335,
+          "sha256": "bc3cd68fdaec6f55401ac7cf34158023a8f0d6d3d495654f03e37be299622fd5",
+          "gitBlobSha": "33fc0b5feac8944651127df49d676236a6a0e8ca"
+        },
+        "directionStudy": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/eutteum/direction-study-2x2.png",
+          "status": "HISTORICAL_DIRECTION_STUDY",
+          "sourceNativeSize": [
+            1261,
+            1247
+          ],
+          "bytes": 982909,
+          "sha256": "7141c46d5604f0e342dc319ee409bf8aa75124f97b23d1c1dcd452cdfe38fa88",
+          "gitBlobSha": "b057d41736c84d801048e9cee83beb7230376211"
+        }
+      },
+      "rearFrames": {
+        "sourceOrder": "4x2 row-major, 1-based",
+        "rectsPxHalfOpen": [
+          [
+            0,
+            0,
+            443,
+            443
+          ],
+          [
+            443,
+            0,
+            887,
+            443
+          ],
+          [
+            887,
+            0,
+            1330,
+            443
+          ],
+          [
+            1330,
+            0,
+            1774,
+            443
+          ],
+          [
+            0,
+            443,
+            443,
+            887
+          ],
+          [
+            443,
+            443,
+            887,
+            887
+          ],
+          [
+            887,
+            443,
+            1330,
+            887
+          ],
+          [
+            1330,
+            443,
+            1774,
+            887
+          ]
+        ],
+        "visibleBoundsAlphaGt48": [
+          [
+            130,
+            15,
+            346,
+            430
+          ],
+          [
+            130,
+            15,
+            347,
+            418
+          ],
+          [
+            126,
+            19,
+            350,
+            416
+          ],
+          [
+            131,
+            15,
+            345,
+            421
+          ],
+          [
+            130,
+            16,
+            346,
+            426
+          ],
+          [
+            131,
+            16,
+            347,
+            415
+          ],
+          [
+            130,
+            16,
+            346,
+            416
+          ],
+          [
+            131,
+            16,
+            348,
+            430
+          ]
+        ],
+        "playbackOrder": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "fps": 10,
+        "distinctFrames": 8,
+        "minimumVisibleMarginPx": 13,
+        "revision": "반동·복귀 v1",
+        "embeddedEffects": false
+      },
+      "gearRef": "squad/art-concepts/bg3-sd-roster-v2/weapons/04-eutteum.png",
+      "approvedDecision": "2026-12-18 18:08 KST: 포니테일을 키우지 않고 얼굴·머리통을 보정한 기본 정면 참고를 채택. 공격·후면 승인은 별개."
+    },
+    {
+      "id": "click",
+      "name": "딸깍",
+      "designAndSourceRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#click",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "castPath": "squad/work/base-remaster/cast/click.md",
+      "action": "음공",
+      "actionDirection": "한 손은 헤드폰, 다른 손은 화면 전방으로 음공 동작. 공용 무기 없음.",
+      "sourceType": "review artwork, not executable",
+      "productApplied": false,
+      "assets": {
+        "frontNeutral": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/click/front-neutral.png",
+          "status": "CURRENT_REVIEW_BASELINE",
+          "sourceNativeSize": [
+            631,
+            623
+          ],
+          "bytes": 236928,
+          "sha256": "600eceabcaac478ee43f9ec293032e5afc22550722d4d98382b745d07b4603ee",
+          "gitBlobSha": "a2b4f802f552d4f8d8afd7d827246f1b0df105f5"
+        },
+        "frontAction": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/click/front-action.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1254,
+            1254
+          ],
+          "bytes": 746257,
+          "sha256": "e752b53e5bc308f27e0ec53f421496e994c9fb8a7a9d6a5a8fa3c48d389925d9",
+          "gitBlobSha": "58d63f8f9a12ac8eaa0428ba558a8fe24603d4cd"
+        },
+        "rearAdvance": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/click/rear-advance-4x2.png",
+          "status": "REVIEW_CANDIDATE",
+          "sourceNativeSize": [
+            1774,
+            887
+          ],
+          "bytes": 1053679,
+          "sha256": "0a7a58d717d6484689b29aede919f89aafdaac478ec800f8192f6815459279c7",
+          "gitBlobSha": "edbd4c1dfc039df92610b9edbd084cda7be17e71"
+        },
+        "directionStudy": {
+          "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/click/direction-study-2x2.png",
+          "status": "HISTORICAL_DIRECTION_STUDY",
+          "sourceNativeSize": [
+            1262,
+            1246
+          ],
+          "bytes": 822583,
+          "sha256": "8851e180cacbda6cd69620449b921e240617e0acb964284491b8a703f6747052",
+          "gitBlobSha": "435d06cc713c46368d7fea0f7f80eb6d22343ef2"
+        }
+      },
+      "rearFrames": {
+        "sourceOrder": "4x2 row-major, 1-based",
+        "rectsPxHalfOpen": [
+          [
+            0,
+            0,
+            443,
+            443
+          ],
+          [
+            443,
+            0,
+            887,
+            443
+          ],
+          [
+            887,
+            0,
+            1330,
+            443
+          ],
+          [
+            1330,
+            0,
+            1774,
+            443
+          ],
+          [
+            0,
+            443,
+            443,
+            887
+          ],
+          [
+            443,
+            443,
+            887,
+            887
+          ],
+          [
+            887,
+            443,
+            1330,
+            887
+          ],
+          [
+            1330,
+            443,
+            1774,
+            887
+          ]
+        ],
+        "visibleBoundsAlphaGt48": [
+          [
+            135,
+            12,
+            324,
+            427
+          ],
+          [
+            135,
+            12,
+            325,
+            421
+          ],
+          [
+            135,
+            12,
+            341,
+            421
+          ],
+          [
+            136,
+            12,
+            351,
+            421
+          ],
+          [
+            134,
+            13,
+            335,
+            432
+          ],
+          [
+            136,
+            13,
+            325,
+            427
+          ],
+          [
+            135,
+            13,
+            325,
+            417
+          ],
+          [
+            136,
+            13,
+            325,
+            431
+          ]
+        ],
+        "playbackOrder": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "fps": 10,
+        "distinctFrames": 8,
+        "minimumVisibleMarginPx": 12,
+        "revision": "발 교대 v3",
+        "embeddedEffects": false
+      },
+      "gearRef": null
+    }
+  ],
+  "gallery": [
+    {
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/hero-motion-review.png",
+      "status": "REVIEW_GALLERY",
+      "sourceNativeSize": [
+        1580,
+        2102
+      ],
+      "bytes": 1531436,
+      "sha256": "8d1e71f59e99ac696a9ddb0665991c7f03e31e734ec894b231f3197b09fa405a",
+      "gitBlobSha": "d539a2f06cc420ef4bb1f4c5d7b6dc80f7cccd95"
+    },
+    {
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/hero-motion-review.gif",
+      "status": "REVIEW_GALLERY",
+      "sourceNativeSize": [
+        970,
+        1290
+      ],
+      "bytes": 2319587,
+      "sha256": "2c4e83cd6355058433acbfeecc14af6153443d703edc4d77f1ba5d0b34404d0f",
+      "gitBlobSha": "b940c3538ee9ac5c71f73d1d355a290ce85e003d"
+    },
+    {
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat-front-review.png",
+      "status": "REVIEW_GALLERY",
+      "sourceNativeSize": [
+        1465,
+        840
+      ],
+      "bytes": 539911,
+      "sha256": "5e6534db1ce252aa017b97a9aed5df9e38e5c43259b01abf488622834e5dac61",
+      "gitBlobSha": "4cf8c32482ab9e3db1e5b47c10d8855d0b0e1532"
+    }
+  ]
+}

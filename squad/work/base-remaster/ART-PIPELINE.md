@@ -376,3 +376,7 @@ AP1~4의 대표 디자인 및 §0/§7.6의 원본 보존형 투명 파생 준비
 ## BG3 영웅별 SD 캐릭터 원화
 
 [영웅 11인 원화 입력·승인 상태](../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#영웅별-도트-제작-입력과-승인-상태)에서 개인별 참조와 시트 안 위치를 먼저 확인한다. 장비 외형, 정면 SD 후보, 기존 Master/Clean, 제품 스프라이트와 바인딩은 별개다.
+
+## BG3 영웅 전투 도트 원본 인계
+
+[BG3-04 영웅 11인 제작 원본과 판정](../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md). 개별 cast/SD 참조와 정면·공격·후면 8프레임을 연결한다. 디자인 채택과 엔진 납품/바인딩은 구분하며, 생성 바이트 및 프레임 순서를 manifest에 보존한다.

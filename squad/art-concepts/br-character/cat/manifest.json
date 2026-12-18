@@ -307,5 +307,15 @@
         }
       }
     ]
+  },
+  "bg3DotProductionReference": {
+    "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json",
+    "recordId": "cat",
+    "approvedFront": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/front-action.png",
+    "neutralDerivative": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/front-neutral.png",
+    "adoption": "APPROVED_FRONT_DOT_DESIGN_ONLY",
+    "approvedDate": "2026-12-18",
+    "productApplied": false,
+    "note": "석궁 전투 정면의 얼굴·머리통이 도트 정본. 기존 승인 투명 Master/Clean·SD, 제품 적용 및 후면 후보는 별도."
   }
 }

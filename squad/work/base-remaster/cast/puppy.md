@@ -1572,3 +1572,7 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ## BG3 도트 제작용 캐릭터 SD 원화
 
 [짤랑 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#puppy) · [승인 투명 원화](../../../art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/puppy/basic-v05.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.
+
+## BG3 전투 도트 제작 참조
+
+[짤랑의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-puppy). 손으로 트랩 지점을 끌어당기는 능력 동작. 공용 무기 없음. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
