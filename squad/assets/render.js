@@ -856,6 +856,9 @@ export function createRenderer(cvs, opt = {}) {
   const nativeGroup = name => pixelGrid?.regionOf?.(name) || biomeGroup(name);
   const pixelShown = new Set();
   const pixelReady = (name) => name && atlas.isHD(name) ? name : null;
+  const specialPixel = (kind) => pixelReady(pixelGrid?.army[
+    {sniper:'marksman',medic:'medic',flame:'flame',rocket:'rocket',mg:'machine-gunner'}[kind]]);
+  const foePixel = (kind) => pixelReady(pixelGrid?.foes[kind]);
   const notePixel = (name) => { if (name) pixelShown.add(name); };
   const previewAliases = Object.fromEntries(Object.values(previewBoss).map(({sheet,base})=>[sheet,base]));
   if((bg3Fx||productVfx)&&hdSrc.get('bg3_shotgun_soldier'))previewAliases.bg3_shotgun_soldier='soldier';
@@ -1666,9 +1669,9 @@ export function createRenderer(cvs, opt = {}) {
           const fk = e.kind === 'runner' ? 'runner' : e.kind === 'brute' ? 'brute' : 'grunt';
           const sk = skinOf(fk, curBid);
           // 문 좀비의 무리 변형(a·b)을 이어 쓴다 — 방금 죽은 그 좀비(같은 종류·자리)를 찾는다, 없으면 기본 색
-          let alt = '', shield = false;
-          for (const g of s.foes) if (g.kind === e.kind && g.x === e.x && g.z === e.z) { alt = ALT3[g.seed % 3]; shield = g.elite === 'shield'; break; }
-          fx('lunge', e.x, 0, e.z, 0.14, { sheet: atlas.has(sk) ? sk : fk, foe: fk, alt, shield });
+          let alt = '', shield = false, nativeFoe = e.elite || fk;
+          for (const g of s.foes) if (g.kind === e.kind && g.x === e.x && g.z === e.z) { alt = ALT3[g.seed % 3]; shield = g.elite === 'shield'; nativeFoe = g.elite || fk; break; }
+          fx('lunge', e.x, 0, e.z, 0.14, { sheet: atlas.has(sk) ? sk : fk, foe: fk, nativeFoe, alt, shield });
           burst(e.x, 0.7, e.z, 5, FX_COL.blood, 2, 2.5);
           break;
         }
@@ -3132,6 +3135,7 @@ export function createRenderer(cvs, opt = {}) {
     const top = boxFaces(f, H, DOOR_D);
     if (!top) return;
     ctx.globalAlpha = 1 - u * 0.5;
+    if(fieldSprite('door',top,false)){ctx.globalAlpha=1;return;}
     ctx.fillStyle = '#8A93A6'; trap(face.dx, face.cx, face.dy, top.tL, top.tR, top.ty);
     ctx.fillStyle = '#596277'; trap(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy);
     const mx = (face.ax + face.bx) / 2;
@@ -3358,9 +3362,12 @@ export function createRenderer(cvs, opt = {}) {
       ?fieldArt.sprite(ctx,'rolling-drum',pxs,pys,Math.max(2,f.r*2.5*ps),Math.max(2,ps),white)
         || atlas.draw(ctx,'drumRoll',Math.abs((f.z*10)|0)%4,pxs,pys,0,white?'white':'',projectedScale(want,0.5))
       :null;
-    const pxFoe = !isRollingDrum && !tell && !f.lp && pixelReady(pixelGrid?.foes[f.elite||f.kind]);
+    const pxFoe = !isRollingDrum && foePixel(f.elite||f.kind);
     notePixel(pxFoe);
-    const rr = rollingArt || (pxFoe ? atlas.draw(ctx,pxFoe,f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0,pxs,pys,0,white?'white':'',scale)
+    // Keep the authored body through the attack. The existing tell and jump arc stay authoritative.
+    const nativeFoeFrame = tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
+      : f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0;
+    const rr = rollingArt || (pxFoe ? atlas.draw(ctx,pxFoe,nativeFoeFrame,pxs,pys,0,white?'white':'',scale)
       : atlas.draw(ctx, sheet, fr, pxs, pys, 0, white ? 'white' : ALT3[f.seed % 3], scale));
     if (burning && st < 2) {
       // 타는 좀비: 몸 아래쪽에 불꽃 혀 두 개가 엇갈려 일렁인다(가까운 단계만 — 먼 것은 바닥 불꽃으로 충분하다)
@@ -3601,10 +3608,26 @@ export function createRenderer(cvs, opt = {}) {
     if (opt.bg3Pilot && candidate) previewBossFrame = {def:b.def,sheet:body,frame:spriteFrame};
     const white = b.hp > 0 ? flashBoss.on(-1, b.hitT, s.t, time, reduce) : !reduce && !!bossDeath && (dt0 < 0.05 || (dt0 > 0.4 && dt0 < 0.45));
     const scale = projectedScale(want);
-    // Old special poses remain authoritative until this subject has dedicated compatible frames.
-    const pxBoss=walking&&spriteFrame<4&&pixelReady(pixelGrid?.bosses[b.def]);
+    // A loaded HD3 boss keeps its identity in every state. Until authored
+    // action poses arrive, use planted/held frames and collapse the same
+    // body around its foot anchor; all telegraphs and combat events stay intact.
+    const pxBoss=!candidate&&pixelReady(pixelGrid?.bosses[b.def]);
     notePixel(pxBoss);
-    if(pxBoss) atlas.draw(ctx,pxBoss,((s.t*8)|0)&7,px,py,0,'',scale);
+    const heldBoss = fr>=4 || !walking || b.slam;
+    const nativeBossFrame = b.hp<=0 ? 0 : b.dash?.go ? ((s.t*16)|0)&7
+      : heldBoss ? (fr===5?4:fr===4?2:0) : ((s.t*8)|0)&7;
+    const bossSource=pxBoss?hdSrc.get(pxBoss):null;
+    const nativeBossScale = scale * (sh.frames[0][0].h-2) / Math.max(1,bossSource?.inkHeight??(sh.frames[0][0].h-2));
+    const footOffset = bossSource?.inkBottom?.[nativeBossFrame] ?? 0;
+    const nativeBossY = py - footOffset*nativeBossScale;
+    const collapse = !reduce&&b.hp<=0&&bossDeath ? Math.max(.36,1-Math.max(0,(dt0-.16)/.85)*.64) : 1;
+    const paintNativeBoss = variant => {
+      if(collapse!==1){
+        ctx.save();ctx.translate(0,Math.round(py));ctx.scale(1,collapse);ctx.translate(0,-Math.round(py));
+        atlas.draw(ctx,pxBoss,nativeBossFrame,px,nativeBossY,0,variant,nativeBossScale);ctx.restore();
+      } else atlas.draw(ctx,pxBoss,nativeBossFrame,px,nativeBossY,0,variant,nativeBossScale);
+    };
+    if(pxBoss) paintNativeBoss('');
     else atlas.draw(ctx, body, spriteFrame, px, py, 0, body === bs && b.enraged ? 'rage' : '', scale);
     // Read-only screen anchor from the exact interpolated boss draw (including shake).
     if(liveHud&&b.hp>0&&!b.dead){const x=px*cssPer,y=py*cssPer;
@@ -3613,14 +3636,19 @@ export function createRenderer(cvs, opt = {}) {
     if (white) {
       const ga = ctx.globalAlpha;
       ctx.globalAlpha = ga * 0.5;
-      atlas.draw(ctx, pxBoss || (parade || candidate ? body : bs), pxBoss ? ((s.t*8)|0)&7 : spriteFrame, px, py, 0, 'white', scale);
+      if(pxBoss) paintNativeBoss('white');
+      else atlas.draw(ctx, (parade || candidate ? body : bs), spriteFrame, px, py, 0, 'white', scale);
       ctx.globalAlpha = ga;
     }
     // 정예(5의 배수)·대왕(10의 배수): 머리에 왕관(자세마다 자리, 줄인 단계면 그 배율로) + 기운 반짝이 — 그림만
     const tier = parade || mid ? null : BOSS_TIER[bossTag];
     if (tier) {
       const c = BOSS_CROWN[bs] && BOSS_CROWN[bs][fr];
-      if (!candidate && c && atlas.has(tier.crown)) atlas.draw(ctx, tier.crown, c[2], px + c[0] * scale, py + c[1] * scale, 0, bossTag === 'hard' ? curBid : '', scale);
+      if (!candidate && c && atlas.has(tier.crown)) {
+        const lip=bossSource?.inkTop?.[nativeBossFrame];
+        if(Number.isFinite(lip)) atlas.draw(ctx,tier.crown,c[2],px,py+(lip-footOffset)*nativeBossScale*collapse+2,0,bossTag==='hard'?curBid:'',scale);
+        else atlas.draw(ctx,tier.crown,c[2],px+c[0]*scale,py+c[1]*scale,0,bossTag==='hard'?curBid:'',scale);
+      }
       if (b.hp > 0) {
         const sc = tier.sparkCol || bfx().spark;
         for (let k = beats(tier.sparks); k > 0; k--) part(b.x + (Math.random() - 0.5) * 3.4, 1 + Math.random() * 5, z, (Math.random() - 0.5) * 0.4, 0.8 + Math.random(), 0, 0.7, sc[k & 1], 1, -1);
@@ -4038,12 +4066,12 @@ export function createRenderer(cvs, opt = {}) {
     if (time - breathT < 0.2) variant = 'white';   // 숨 돌리기: 특수병이 다 같이 반짝
     let py = P.y;
     if (won) py -= Math.round(Math.abs(Math.sin(time * 9 + i)) * 2);
-    const pxSpecial=pixelReady(pixelGrid?.army[{sniper:'marksman',medic:'medic',flame:'flame',rocket:'rocket',mg:'machine-gunner'}[m.k]]);
-    const plainPose=!variant&&(!bg3Fx||ownerShotAge>=.36);
-    if (plainPose) notePixel(pxSpecial);
-    const nativeSpecial=pxSpecial&&plainPose?pxSpecial:null;
-    const nf=moving?((time*10+i)|0)&7:0;
-    const r=nativeSpecial ? atlas.draw(ctx,nativeSpecial,nf,P.x,py,0,'',1)
+    const nativeSpecial=specialPixel(m.k);
+    notePixel(nativeSpecial);
+    const action = ownerShotAge<.36 || (m.k==='rocket'&&time-rocketT<.36) || (m.k==='flame'&&time-flameT<.3);
+    const nf=action ? (ownerShotAge<.12?4:0) : moving?((time*10+i)|0)&7:0;
+    if(nativeSpecial&&variant==='glow') glow(P.x,py-7,8,6,'#95FFD0',.35);
+    const r=nativeSpecial ? atlas.draw(ctx,nativeSpecial,nf,P.x,py,0,variant==='white'?'white':'',1)
       : atlas.draw(ctx, sheet, fr, P.x, py, 0, variant);
     if(bg3Fx&&!won&&s.phase!=='lost'){
       const source=nativeSpecial?hdSrc.get(nativeSpecial):atlas.isHD(sheet)?hdSrc.get(sheet):null;
@@ -5152,8 +5180,10 @@ export function createRenderer(cvs, opt = {}) {
           if (!project(view, f.x, 0, f.z - 0.3)) break;
           const sh = atlas.has(f.sheet) ? f.sheet : f.foe;   // 지역 그림을 아틀라스에서 비웠으면(오래 안 간 지역) 기본 — 그리는 중 굽기 0
           const fr = f.foe === 'brute' ? FR.brute.lunge[0] : FR.foe.lunge[u > 0.5 ? 1 : 0];
-          atlas.draw(ctx, sh, fr, P.x, P.y, 0, f.alt || '');
-          if (f.shield) { const at = shieldAt(fr); atlas.draw(ctx, 'riotShield', 0, P.x + at.dx, P.y + at.dy); }   // 방패 정예가 물었다
+          const px=foePixel(f.nativeFoe);
+          notePixel(px);
+          atlas.draw(ctx, px || sh, px ? (u>.5?4:2) : fr, P.x, P.y, 0, px?'':f.alt||'');
+          if (f.shield && !px) { const at = shieldAt(fr); atlas.draw(ctx, 'riotShield', 0, P.x + at.dx, P.y + at.dy); }   // 방패 정예가 물었다
           break;
         }
         case 'doorDrop': doorDrop(f, u); break;
@@ -5168,7 +5198,9 @@ export function createRenderer(cvs, opt = {}) {
           if (!project(view, f.x, 0, f.z)) break;
           const sh = UNIT_ART[f.k] || 'soldier';
           if (u < 0.75) {
-            const r = atlas.draw(ctx, sh, FR.special.hit[0], P.x + ((f60 & 2) ? 1 : -1), P.y);
+            const px=specialPixel(f.k);
+            notePixel(px);
+            const r = atlas.draw(ctx, px || sh, px?0:FR.special.hit[0], P.x + ((f60 & 2) ? 1 : -1), P.y,0,px?'white':'');
             for (let i = 0; i < 3; i++) { const a = f.t * 9 + i * 2.1; atlas.draw(ctx, 'star', 1, P.x + Math.cos(a) * 7, Math.round(P.y) - r.ay + Math.sin(a) * 2); }
           } else if (!f.n) { f.n = 1; fx('puff', f.x, 0.5, f.z, 0.3, { step: 1 }); }
           break;

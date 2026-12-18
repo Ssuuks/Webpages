@@ -56,13 +56,28 @@ async function pixels(entry){
   }
   const {data}=g.getImageData(0,0,w*8,w);
   for(let i=3;i<data.length;i+=4)if(data[i]!==0&&data[i]!==255)throw new Error('Nonbinary sprite alpha: '+entry.id);
+  // Record ink, not transparent cell dimensions. Boss projection is defined
+  // by the body silhouette; normalizing once keeps every pose the same scale.
+  let inkHeight, inkTop, inkBottom;
+  if(entry.group.startsWith('boss-')){
+    inkHeight=0;inkTop=[];inkBottom=[];
+    for(let frame=0;frame<8;frame++){
+      let first=w,last=-1;
+      for(let y=0;y<w;y++)for(let x=0;x<w;x++)if(data[(y*w*8+frame*w+x)*4+3]){
+        first=Math.min(first,y);last=y;
+      }
+      inkHeight=Math.max(inkHeight,(last-first+1)/3);
+      inkTop.push((first-ay)/3);
+      inkBottom.push((last+1-ay)/3);
+    }
+  }
   const positions=NATIVE_MUZZLES[entry.id];
   const aimMuzzles=positions?.map(([x,y],i)=>{
     if(!data[(w*8*(dy+y)+i*w+dx+x)*4+3])throw new Error('Muzzle does not touch the authored silhouette: '+entry.id);
     return [x-Math.floor(c/2),y-entry.foot];
   });
   cv.width=cv.height=0;
-  return {s:3,px:{w:w*8,h:w,data},preoutlined:true,frames,aimMuzzles};
+  return {s:3,px:{w:w*8,h:w,data},preoutlined:true,frames,aimMuzzles,inkHeight,inkTop,inkBottom};
 }
 
 // The same authored pixels are used in Test Lab and in the product. Off-region
