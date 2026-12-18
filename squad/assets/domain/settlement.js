@@ -4,7 +4,7 @@
 import {CARD,MILESTONE,starsFor,coinsFor,endlessCoins} from '../core.js';
 import {campaignParts,bossSig,lapPick,KING_EVERY} from '../mates.js';
 import {CALL,MATES,AMMO,AMMO_IDS2,GUNS,GUN_IDS} from '../roster.js';
-import {PIERCE_AMMO} from '../c1.js';
+import {ammoUnlockRegion} from '../c1.js';
 import {ammoOpenOf,chapterUnlocks,endedCycles,endlessUnlocks,totalStars,allStars,cycLevels} from '../store.js';
 import {WALLET_IDS as W} from '../catalog/wallet-data.js';
 import {deepFreeze} from './roster.js';
@@ -81,7 +81,7 @@ export function planCampaignSettlement(progress,f,ctx){
   }else{P.fails[L]=(P.fails[L]??0)+1;if(!count(P.fails[L]))return reject('OVERFLOW');}
   addStats(p,f,ctx.activity,won?1:0,won);
   const seen=p.ammoSeen,starsNow=totalStars(p),chapterAmmo=chapterUnlocks(p).ammo;
-  const newAmmo=AMMO_IDS2.filter(id=>id===PIERCE_AMMO
+  const newAmmo=AMMO_IDS2.filter(id=>ammoUnlockRegion(id)
     ?!ammoOpenOf(progress,id)&&ammoOpenOf(p,id)
     :AMMO[id].stars>seen&&starsNow>=AMMO[id].stars&&!chapterAmmo.includes(id));
   const newGun=GUN_IDS.filter(id=>GUNS[id].stars>0&&GUNS[id].stars>seen&&starsNow>=GUNS[id].stars);

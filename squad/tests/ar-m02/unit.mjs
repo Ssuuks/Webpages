@@ -237,6 +237,26 @@ test('review: P01 CAS retry reuses draws; committed summon rejected after replen
   assert.equal((await repo.read()).envelope.game.wallet.balances[parts],100);
 });
 
+test('acid ignores C1 stars and stays endless-only after C2-P04 entry',()=>{
+  const id='roster-ammo:acid', d=defaults(), s=structuredClone(createRoster());
+  s.gear.endless=id; d.ammo.selE='acid';
+  d.stars=Object.fromEntries(Array.from({length:115},(_,i)=>[i+1,3]));
+  function check(want) {
+    const f=facts({maxLevel:d.maxL, stars:345, endedCycles:d.maxL>115?1:0, currentCycle:d.cycle, cycle2MaxLevel:d.cyc?.[2]?.maxL??0});
+    assert.equal(ammoOpenOf(d,'acid'),want);
+    const p=projectLoadout(catalog,s,f,{mode:'endless'});
+    assert.equal(p.ammo,want?id:null);
+    assert.equal(p.ammoAvailable.includes(id),want);
+    assert.equal(doIt(s,f,mk('set-ammo',id,{mode:'endless'})).ok,want);
+    assert.equal(doIt(s,f,mk('set-ammo',id,{mode:'campaign'})).ok,false);
+  }
+  check(false);
+  d.maxL=116; check(false);
+  d.cycle=2; d.cyc[2]={maxL:30,stars:{}}; check(false);
+  d.cyc[2].maxL=31; check(true);
+  d.cycle=1; check(true);
+});
+
 test('pierce waits for C2-P01 in store, roster commands and stale loadout selections',()=>{
   const id='roster-ammo:pierce', d=defaults(), s=structuredClone(createRoster());
   s.gear.campaign=id;s.gear.endless=id;

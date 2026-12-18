@@ -65,7 +65,7 @@ import { createFieldView } from './fieldview.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
 import { SRC_NAME, LOSS_NAME } from './playlog.js';
-import { levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, PIERCE_AMMO } from './c1.js';
+import { levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
   FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, LEARN, learnAtLevel, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
@@ -1257,8 +1257,8 @@ const setGun = (id) => ownerAct('M02', { type: 'set-gun', id: 'roster-gun:' + id
 const setLeadNow = (id) => (data.deck.lead === id ? { ok: true } : ownerAct('M02', { type: 'set-lead', id: 'mate:' + id }));
 /* 탄종(ARSENAL.md 3절): 고른 탄종이 지금 모은 별로 열려 있으면 그 id, 아니면 ''(보통탄) */
 /* 캠페인(data.ammo.sel)과 무한모드(data.ammo.selE)는 따로 고른다 — 무한모드 전용 탄(24절)은 무한모드 준비 화면에만 나온다 */
-const ammoLockLabel = (id, A) => id === PIERCE_AMMO ? 'C2-P01에서 해금' : `★ ${A.stars}개`;
-const ammoLockHint = (id, A, stars) => id === PIERCE_AMMO ? 'C2-P01에 들어가면 열려요' : `별 ${A.stars}개를 모으면 열려요${stars === undefined ? '' : `(지금 ${stars}개)`}`;
+const ammoLockLabel = (id, A) => ammoUnlockRegion(id) ? `${ammoUnlockRegion(id)}에서 해금` : `★ ${A.stars}개`;
+const ammoLockHint = (id, A, stars) => ammoUnlockRegion(id) ? `${ammoUnlockRegion(id)}에 들어가면 열려요` : `별 ${A.stars}개를 모으면 열려요${stars === undefined ? '' : `(지금 ${stars}개)`}`;
 function ammoForRun(endless = false) {
   const id = data.ammo && (endless ? data.ammo.selE : data.ammo.sel);
   return id && ammoOpenOf(data, id) && (endless || !AMMO[id].b2) ? id : '';
@@ -2555,7 +2555,7 @@ function prepareEndless() {
   // 그 단계가 아닌 값은 newEndless가 버린다(1단계 판은 예전 그대로). 이어하기는 모두 스냅숏에서 온다
   const U = endlessUnlocksNow();
   const ammoList = AMMO_IDS2.filter((id) => ammoOpenOf(data, id));   // 개편 판: 탄 일곱(24절) — ★로 연 것(출격 탄)
-  // 관통탄은 C2-P01 전에는 상자·카드에도 넣지 않는다. 나머지 탄의 기존 카드 확률은 유지한다.
+  // 지역 해금형 탄종은 해당 지역에 진입하기 전에는 상자·카드에도 넣지 않는다. 나머지 탄의 기존 카드 확률은 유지한다.
   run.gun = gunForRun();
   // 출격 보급품(27절): 살 수 있는 것만(코인이 모자라면 안 든다) — 코인은 출격하는 순간(begin) 낸다
   const sup = supplyNow(U);
@@ -2569,7 +2569,7 @@ function prepareEndless() {
   restInfo = null; restAck = 0;   // 93절: 지난 판의 정비 보고를 들고 오지 않는다
   const res = resForRun(data, [...(hero ? [hero.id] : []), ...petsForRun().map((p) => p.id)]);   // 단계 3: 공명(원정 판에만 — 없으면 필드도 없다)
   const lab = labOpt(data);   // 연구소(village → lab.js — 8-E3): 고른 갈래 가운데 판 안의 것
-  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), ...(res ? { res } : {}), build: 2, ...(lab.length ? { lab } : {}), ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.filter((id) => id !== PIERCE_AMMO || ammoList.includes(id)), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(learn ? { learn } : {}), ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
+  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), ...(res ? { res } : {}), build: 2, ...(lab.length ? { lab } : {}), ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.filter((id) => !ammoUnlockRegion(id) || ammoList.includes(id)), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(learn ? { learn } : {}), ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
   s=endlessScreen({screen:s,runId:run.id});
   lv = levelOfSeg();
   run.L = s.L;

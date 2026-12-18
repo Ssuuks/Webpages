@@ -16,7 +16,7 @@ export const AMMO_DATA = [
   {"key":"rapid","order":2,"stars":70,"endlessOnly":false,"chapter":0},
   {"key":"frost","order":3,"stars":100,"endlessOnly":false,"chapter":0},
   {"key":"shock","order":4,"stars":130,"endlessOnly":true,"chapter":2},
-  {"key":"acid","order":5,"stars":160,"endlessOnly":true,"chapter":4},
+  {"key":"acid","order":5,"stars":0,"endlessOnly":true,"chapter":4},
   {"key":"cure","order":6,"stars":190,"endlessOnly":true,"chapter":5}
 ];
 export const GUN_DATA = [

@@ -2,7 +2,7 @@ import { ValidationError, requireCount, requireUint32 } from '../kernel/contract
 import { createRng, rand, snapshotRng, restoreRng } from '../kernel/rng.js';
 
 import { BASIC_UPGRADE_PRICE } from '../catalog/roster-legacy-data.js';
-import { worldOf, settledBy, PIERCE_AMMO, pierceAmmoUnlocked } from '../c1.js';
+import { worldOf, settledBy, ammoUnlockRegion, regionAmmoUnlocked } from '../c1.js';
 
 const coin='currency:coins', parts='currency:parts', pick='currency:pick-signal';
 const owns=(o,k)=>Object.hasOwn(o,k);
@@ -79,8 +79,9 @@ export function summonOdds(c) {
 }
 export function ammoUnlocked(c,id,f,endless=false) {
   const a=stable(id,'roster-ammo')?c.get('roster-ammo',id)?.data:null;
-  return !!a&&(endless||!a.endlessOnly)&&(id==='roster-ammo:'+PIERCE_AMMO
-    ?pierceAmmoUnlocked(f):f.stars>=a.stars||a.chapter>0&&chapter(f)>=a.chapter);
+  if (!a || (!endless && a.endlessOnly)) return false;
+  const key=id.slice('roster-ammo:'.length);
+  return ammoUnlockRegion(key) ? regionAmmoUnlocked(key,f) : f.stars>=a.stars||a.chapter>0&&chapter(f)>=a.chapter;
 }
 export function gunUnlocked(c,id,f) {
   const g=stable(id,'roster-gun')?c.get('roster-gun',id)?.data:null;

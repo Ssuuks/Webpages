@@ -113,6 +113,20 @@ test('G02 typed recovery basis, threshold, target/add/deficit, cap and ledger',a
   applyGate(sq,'add',-1000,def,pipe);assert.equal(sq.wiped,true);
 });
 
+test('acid is absent from new expedition offers and slots until C2-P04',()=>{
+  const id='roster-ammo:acid';
+  const snapshot={mode:'endless',start:100,fire:10,supports:[],ammo:id,ammoAvailable:['roster-ammo:burst']};
+  const start=s=>newEndless(endlessOptionsFromRoster(s,{seed:17,unl:3,ammoOpen:['acid','rapid','burst']}));
+  const locked=start(snapshot);
+  assert.deepEqual(locked.endless.ammo,['rapid','burst']);
+  assert.equal(locked.ammo??'','');
+  assert.ok(!Object.hasOwn(locked.endless.fx,'acid'));
+  const unlocked=start({...snapshot,ammoAvailable:[...snapshot.ammoAvailable,id]});
+  assert.ok(unlocked.endless.ammo.includes('acid'));
+  assert.equal(unlocked.ammo,'acid');
+  assert.ok(unlocked.endless.fx.acid>0);
+});
+
 test('expedition admission excludes locked pierce from new runs even when requested',()=>{
   const base={mode:'endless',start:100,fire:10,supports:[],ammo:'roster-ammo:pierce',ammoAvailable:['roster-ammo:burst']};
   const admitted={seed:17,unl:3,ammoOpen:['pierce','rapid','burst']};
