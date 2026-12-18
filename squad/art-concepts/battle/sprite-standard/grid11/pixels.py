@@ -275,4 +275,3 @@ def draw(name,view='base',step=None,act=None):
         else:
             put(11,10,['co','oC','ss','Cs','so','os','cs','cc'][act])
     return im,muzzle,effect
-
