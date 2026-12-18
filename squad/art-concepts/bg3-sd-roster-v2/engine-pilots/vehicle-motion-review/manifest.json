@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "workId": "BG3-03-vehicles-motion",
+  "purpose": "vehicle art review, no runtime binding",
+  "approvedBaseSheet": {
+    "path": "approved-vehicle-front.png",
+    "bytes": 1589166,
+    "sha256": "109025645118699e70da4210b327128222b2a417da18c18b0242bdef9f2a2166",
+    "gitBlobSha": "eef5c05879ffd9e4caa7c7d195c9c5228ab0c5eb",
+    "size": [
+      1774,
+      887
+    ]
+  },
+  "runtimeApplied": false,
+  "roster": [
+    {
+      "id": "tank",
+      "name": "전차 01",
+      "motion": "궤도 전진 · 차체 반동",
+      "designSource": "approved-vehicle-front.png",
+      "state": "REVIEW_REQUIRED",
+      "assets": {
+        "frontNeutral": {
+          "path": "tank/front-neutral.png",
+          "bytes": 640344,
+          "sha256": "17e29e87c9ab8b6afa4dd3be242c2a0add9fe5db8b726cc0582925b0bb73d90f",
+          "gitBlobSha": "a48f2348e067f4859e87748ca2baf215cb18148c",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "frontAction": {
+          "path": "tank/front-action.png",
+          "bytes": 617009,
+          "sha256": "fbe43990c5b165d2ece901821dbf0bfcf10672db84c95779c672b9e12ade38c6",
+          "gitBlobSha": "abdef5624d9531be973eeba35e3405e3ee80327b",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "rearAdvance": {
+          "path": "tank/rear-advance-4x2.png",
+          "bytes": 1652852,
+          "sha256": "c540abbad24cf2d55615b1fd68cd92565f4277f26db7cf8a1572396d17b3cb98",
+          "gitBlobSha": "b6576b287f4f7f536407efdd6ed36e1c4bccd19b",
+          "size": [
+            1774,
+            887
+          ]
+        }
+      },
+      "frontPairOriginal": {
+        "path": "tank/front-pair-source.png",
+        "bytes": 1308066,
+        "sha256": "24be7961a943e12b4cd4edfb3de8a94ce01c09406e794109492ac376494993af",
+        "gitBlobSha": "8429b3bd037f6637d75931f1d6d942d187734e4d",
+        "size": [
+          1774,
+          887
+        ]
+      },
+      "rearSourceCellRectsPx": [
+        [
+          0,
+          0,
+          443,
+          443
+        ],
+        [
+          443,
+          0,
+          887,
+          443
+        ],
+        [
+          887,
+          0,
+          1330,
+          443
+        ],
+        [
+          1330,
+          0,
+          1774,
+          443
+        ],
+        [
+          0,
+          443,
+          443,
+          887
+        ],
+        [
+          443,
+          443,
+          887,
+          887
+        ],
+        [
+          887,
+          443,
+          1330,
+          887
+        ],
+        [
+          1330,
+          443,
+          1774,
+          887
+        ]
+      ],
+      "rearPlaybackOrder1Based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frameCount": 8,
+      "previewFps": 10,
+      "distinctFrameCount": 8,
+      "minVisibleMarginPx": 15,
+      "frontMinVisibleMarginPx": 44,
+      "runtimeApplied": false,
+      "actionSourceFrame1Based": 4
+    },
+    {
+      "id": "tractor",
+      "name": "트랙터 12",
+      "motion": "바퀴 전진 · 거치 장비 반동",
+      "designSource": "approved-vehicle-front.png",
+      "state": "REVIEW_REQUIRED",
+      "assets": {
+        "frontNeutral": {
+          "path": "tractor/front-neutral.png",
+          "bytes": 672130,
+          "sha256": "f91adee2116888cf6c23aad3a48b8a1f7c4d18cf1ef795113e00c75f542130da",
+          "gitBlobSha": "9f0e1067da7f1f1dfee31b8cb1d46bf5316e3e4b",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "frontAction": {
+          "path": "tractor/front-action.png",
+          "bytes": 677561,
+          "sha256": "9b7ada514be60e952c72f4f4b3dad9c6a069fee222ff26ef171a0fe4e05950b5",
+          "gitBlobSha": "811c7422df9ee9882fdbf11184b54c74645a1073",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "rearAdvance": {
+          "path": "tractor/rear-advance-4x2.png",
+          "bytes": 1540016,
+          "sha256": "bc7e5ef0ed3f91b1f6a455f0de574168865aaf6babc00b8b1a16628ec1e14f8d",
+          "gitBlobSha": "76af325e78830bf133c806fb9064ac0c873ac6ea",
+          "size": [
+            1774,
+            887
+          ]
+        }
+      },
+      "frontPairOriginal": {
+        "path": "tractor/front-pair-source.png",
+        "bytes": 1395803,
+        "sha256": "658798d64c4d2c7b5bb8d07df35eea2c9bb86f3a4b8d8aab0a9be13f4d103f9d",
+        "gitBlobSha": "dd54f4e1acd4011146011687dae1325a79cec28b",
+        "size": [
+          1774,
+          887
+        ]
+      },
+      "rearSourceCellRectsPx": [
+        [
+          0,
+          0,
+          443,
+          443
+        ],
+        [
+          443,
+          0,
+          887,
+          443
+        ],
+        [
+          887,
+          0,
+          1330,
+          443
+        ],
+        [
+          1330,
+          0,
+          1774,
+          443
+        ],
+        [
+          0,
+          443,
+          443,
+          887
+        ],
+        [
+          443,
+          443,
+          887,
+          887
+        ],
+        [
+          887,
+          443,
+          1330,
+          887
+        ],
+        [
+          1330,
+          443,
+          1774,
+          887
+        ]
+      ],
+      "rearPlaybackOrder1Based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frameCount": 8,
+      "previewFps": 10,
+      "distinctFrameCount": 8,
+      "minVisibleMarginPx": 18,
+      "frontMinVisibleMarginPx": 36,
+      "runtimeApplied": false,
+      "actionSourceFrame1Based": 4
+    },
+    {
+      "id": "walker",
+      "name": "워커 33",
+      "motion": "좌우 보행 · 어깨 장비 자세",
+      "designSource": "approved-vehicle-front.png",
+      "state": "REVIEW_REQUIRED",
+      "assets": {
+        "frontNeutral": {
+          "path": "walker/front-neutral.png",
+          "bytes": 617679,
+          "sha256": "a21bf16b48ed9f6582dc21759c3be8e8eb2eff5fde54b01c2fe64a0f952611ad",
+          "gitBlobSha": "acc44980a384ad7b11996ae7613d5c9d6ace22fa",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "frontAction": {
+          "path": "walker/front-action.png",
+          "bytes": 630207,
+          "sha256": "de7105e2de6ab6f7fba46fca98c7eb58173f27b14e44101bd899b42df735720b",
+          "gitBlobSha": "5d664e9d04f6e8304d63be4de7c80e2f69b9fc82",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "rearAdvance": {
+          "path": "walker/rear-advance-4x2.png",
+          "bytes": 1185441,
+          "sha256": "7b5bb4226aae81c311c6df12dca133c1f1b5418f2c860c3a9c87ec0ce2da6fdd",
+          "gitBlobSha": "2ba58942930d5f85d8707244f4614bd2138a275e",
+          "size": [
+            1774,
+            887
+          ]
+        }
+      },
+      "frontPairOriginal": {
+        "path": "walker/front-pair-source.png",
+        "bytes": 1298835,
+        "sha256": "312738709662b2b7eecc10e830657832cef406868e24b3f6e00299ceb43dd5a4",
+        "gitBlobSha": "65472e2305ff78a717320a07e7c06b4ac4f2bada",
+        "size": [
+          1774,
+          887
+        ]
+      },
+      "rearSourceCellRectsPx": [
+        [
+          0,
+          0,
+          443,
+          443
+        ],
+        [
+          443,
+          0,
+          887,
+          443
+        ],
+        [
+          887,
+          0,
+          1330,
+          443
+        ],
+        [
+          1330,
+          0,
+          1774,
+          443
+        ],
+        [
+          0,
+          443,
+          443,
+          887
+        ],
+        [
+          443,
+          443,
+          887,
+          887
+        ],
+        [
+          887,
+          443,
+          1330,
+          887
+        ],
+        [
+          1330,
+          443,
+          1774,
+          887
+        ]
+      ],
+      "rearPlaybackOrder1Based": [
+        7,
+        1,
+        8,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "frameCount": 8,
+      "previewFps": 10,
+      "distinctFrameCount": 8,
+      "minVisibleMarginPx": 23,
+      "frontMinVisibleMarginPx": 25,
+      "roughLeftRightGroundingPxGeneratedOrder": [
+        -46.0,
+        -24.0,
+        43.0,
+        60.0,
+        53.0,
+        14.0,
+        -49.0,
+        -23.0
+      ],
+      "runtimeApplied": false,
+      "actionSourceFrame1Based": 4
+    }
+  ],
+  "sourcePR": 530,
+  "sourceCommit": "1658b1d7ce0defc9e085f284e75822f10edc8931",
+  "productionBinding": null
+}

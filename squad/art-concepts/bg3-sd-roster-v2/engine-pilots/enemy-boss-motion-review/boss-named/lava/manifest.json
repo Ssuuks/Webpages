@@ -1,0 +1,121 @@
+{
+  "id": "lava",
+  "subjectId": "bboss:lava",
+  "name": "화르륵",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/bosses/05-hareuruk-v2.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 171094,
+      "sha256": "9c7b81a17d2285ef1f1473396092ccb4fc0a0fe64eecb323c141e311f0655def",
+      "gitBlobSha": "1847fd9faf5353f9b48050cbd7be063dc4edd507",
+      "size": [
+        363,
+        372
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 164684,
+      "sha256": "39fcfa9522c7373f7d8392395ac74ad9f83f23b01ca4cc216ccd35d12c63772b",
+      "gitBlobSha": "25747ad5035018260810bbfccf804b1ef2bd2f4a",
+      "size": [
+        360,
+        372
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 2045303,
+      "sha256": "dc51c19d6907a2794c2a079216702d2c6059f41bd243fddeda6408d7b9f4bfac",
+      "gitBlobSha": "9438dac73f30077796b62289c083a291360f1c50",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      373,
+      358
+    ],
+    [
+      373,
+      0,
+      727,
+      358
+    ],
+    [
+      727,
+      0,
+      1071,
+      358
+    ],
+    [
+      1071,
+      0,
+      1448,
+      358
+    ],
+    [
+      0,
+      358,
+      373,
+      714
+    ],
+    [
+      373,
+      358,
+      725,
+      714
+    ],
+    [
+      725,
+      358,
+      1076,
+      714
+    ],
+    [
+      1076,
+      358,
+      1448,
+      714
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 20,
+  "reviewNote": null,
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

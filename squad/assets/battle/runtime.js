@@ -442,6 +442,7 @@ function runtime(cfg, content, st0, l20, ports) {
     const abOf = new Map(), roles = [];
     // Pass 1: attribution in event order (registry, else tombstone) and the local act -> ability map.
     for (const ev of evs) {
+      if (ev.type === 'shapeFx') { roles.push(null); continue; } // presentation only; never attribute a rule event from this cue
       if (ev.act != null && ev.ab) abOf.set(ev.act, ev.ab);
       roles.push(ATTRIBUTED.has(ev.type) ? roleRec(ev.src) : null);
     }
@@ -480,6 +481,13 @@ function runtime(cfg, content, st0, l20, ports) {
     if (!sq.wiped) for (const o of BS.escortCheck(sq, sqDef)) drop(o,'specialLeft');
     evs.forEach((ev, i) => {
       const who = roles[i];
+      if (st.forces.hero?.l2 === ev.src && (ev.type === 'shapeFx' || ev.type === 'hit')) {
+        const basic = ctx.kit(st.forces.hero.def).basic;
+        if (basic?.visualKey && basic.ability === ev.ab)
+          cues.push({kind:'heroBasicVfx', visualKey:basic.visualKey, phase:ev.phase??'hit',
+            source:'hero', sourceDef:st.forces.hero.def, ability:ev.ab, act:ev.act,
+            x:ev.x, z:ev.z, dx:ev.dx, dz:ev.dz, pulse:ev.pulse});
+      }
       if (ev.type === 'port' && ev.mode === 'heal' && body && ev.tgt === body.l2) { if (!sq.wiped) BS.applyHeal(sq, ev.amount, sqDef, pipe()); }
       else if (ev.type === 'port' && ev.mode === 'damage' && (!body || ev.tgt !== body.l2)) BF.onPort(ctx, ev);
       else if (ev.type === 'damage') {
@@ -924,7 +932,7 @@ function runtime(cfg, content, st0, l20, ports) {
     }),
     activeModifiers:()=>deepFreeze(clone(S.st.mods)),
     view: () => buildView(S.st, S.l2, content, sqDef.start,
-      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0),
+      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0, ctx.kit),
     cues: () => freezeCues(cues),
     facts: () => facts_(),
     result: () => (TERMINAL.has(S.st.clock.phase) ? (result ??= buildResult()) : null),

@@ -1,0 +1,121 @@
+{
+  "id": "mid-coal",
+  "subjectId": "bboss:mid-coal",
+  "name": "석탄 노동 거인",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/bosses/05-hareuruk-v2.png (정면 중간보스 왼쪽)",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 159112,
+      "sha256": "9afdbbb93d0dba43aeda3168e9026a1549015038cc19dbcd33832e1311856e04",
+      "gitBlobSha": "a23f29c63dfb9afbdeed9d3db751fe8d6ad9ffb4",
+      "size": [
+        361,
+        360
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 142238,
+      "sha256": "1d660d96a51b03d0ccd31e3ff367128a17563464a409c7a80fcbcde60fb0d9c7",
+      "gitBlobSha": "2e67a06124b9d42202f0c35256a36a520dd8790a",
+      "size": [
+        350,
+        360
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 1810534,
+      "sha256": "c06c72400caa37984263024b509737fe5cbe2baa8c69455776a97fc13bddabcd",
+      "gitBlobSha": "e087b11bf6144b7e954f48d7db78bff64eecd011",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      356,
+      346
+    ],
+    [
+      356,
+      0,
+      723,
+      346
+    ],
+    [
+      723,
+      0,
+      1090,
+      346
+    ],
+    [
+      1090,
+      0,
+      1448,
+      346
+    ],
+    [
+      0,
+      346,
+      375,
+      726
+    ],
+    [
+      375,
+      346,
+      747,
+      726
+    ],
+    [
+      747,
+      346,
+      1089,
+      726
+    ],
+    [
+      1089,
+      346,
+      1448,
+      726
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 12,
+  "reviewNote": "정면 모션 후보. 실제 판정·타격 시점·게임 내 크기는 미연동.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

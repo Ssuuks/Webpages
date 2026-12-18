@@ -18,6 +18,15 @@ export function ownerVfxOptions(source,key,base={},profiles=VFX_OWNER_OVERRIDES)
     angle:(base.angle??0)+(override.angle??0),
     offsetX:(base.offsetX??0)+(override.offsetX??0),offsetY:(base.offsetY??0)+(override.offsetY??0)};
 }
+const HERO_PROJECTILE = Object.freeze({pistolShot:'pistol', smgBurst:'rifle', longRifle:'sniper', crossbowBolt:'bolt', impactShot:'impactBolt'});
+// Rule events provide the actual impact/area center; absence of a cue never invents a shot.
+export function heroBasicEffect(e) {
+  const v=e.visualKey, phase=e.phase;
+  if(phase==='pulse')return v==='radioBarrage'?'explosion':v==='erosionTrap'?'trapRing':null;
+  if(phase==='instant')return v==='rootSnare'?'roots':v==='spannerSlam'?'dustHit':v==='sonicWave'?'shockwave':null;
+  if(phase==='hit')return v==='boxingHit'?'heavyHit':v==='impactShot'?'electric':null;
+  return null;
+}
 export function projectileLook(b,shape=0){
   const def=tail(b.sourceDef), ability=tail(b.ability);
   if(b.source==='body'){
@@ -26,6 +35,7 @@ export function projectileLook(b,shape=0){
     return ['rifle','heavy','heavy','shell'][shape]??'rifle';
   }
   if(b.source==='hero'){
+    if(b.visualKey)return HERO_PROJECTILE[b.visualKey]??null;
     if(def==='fox'||ability.endsWith('-fox'))return null; // current melee visual decision; leave engine trajectory intact
     if(def==='mungchi'||ability.endsWith('-mungchi'))return 'pistol';
     if(def==='nabi'||ability.endsWith('-nabi'))return 'sniper';
@@ -86,7 +96,7 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
       born.set(b.id,now);
       if(b.sourceId==null)continue;
       const k=projectileLook(b);
-      if(k&&b.source==='hero')shots.set('hero',{at:now,key:k,seed:b.id,source:b});
+      if(k&&k!=='bolt'&&k!=='impactBolt'&&b.source==='hero')shots.set('hero',{at:now,key:k,seed:b.id,source:b});
       if(k&&b.source==='special'&&b.sourceOrder!=null)shots.set('sp:'+b.sourceOrder,{at:now,key:k,seed:b.id,source:b});
       if(k&&b.source==='body')shots.set('body',{at:now,key:k,seed:b.id,source:b});
     }
@@ -99,9 +109,12 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
     }
     hp=nextHp;
     for(const e of events??[]){
+      if(e.t==='heroBasicVfx'){
+        const key=heroBasicEffect(e);
+        if(key)push(key,e.x,e.z,now,key==='heavyHit'?.25:.42,key==='heavyHit'?.85:.08,e);
+      }
       if(e.t==='vfxCast'){
         const key=projectileLook(e);
-        if(key&&e.source==='hero')shots.set('hero',{at:now,key,seed:e.sourceId??0,source:e});
         if(key&&e.source==='special'&&e.sourceOrder!=null)shots.set('sp:'+e.sourceOrder,{at:now,key,seed:e.sourceId??0,source:e});
       }
       if(e.t==='kill')push('death',e.x,e.z,now,.4);
