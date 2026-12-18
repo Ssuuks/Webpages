@@ -70,9 +70,12 @@ with sync_playwright() as pw:
         loading = [shot(vn, f'{out}/loading-07.png')]
         page.wait_for_timeout(2300)
         loading.append(shot(vn, f'{out}/loading-30.png'))
-        page.unroute('**/' + clip_name)
         for route in held:
-            route.continue_()
+            try:
+                route.continue_()
+            except Exception:
+                pass
+        page.unroute('**/' + clip_name)
         page.wait_for_timeout(1500)
         loading.append(shot(vn, f'{out}/loading-45.png'))
         print('held clip requests:', len(held))
