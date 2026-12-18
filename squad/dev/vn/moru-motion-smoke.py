@@ -48,7 +48,7 @@ with sync_playwright() as pw:
         expect(line).to_contain_text('좀비 하나가 달려든다')
         assert not requests
         player = page.locator('#storyVN')
-        clip = player.locator(f'.vn-cg[src$="{clip_name}"]')
+        clip = player.locator('.vn-clip')
         player.locator('[data-vn=next]').tap()
         expect(line).to_contain_text('좀비가 나가떨어진다.')
         expect(player.locator('.vn-actor')).to_be_visible()
@@ -62,7 +62,9 @@ with sync_playwright() as pw:
         page.unroute(pattern)
         page.reload(wait_until='domcontentloaded')
         expect(clip).to_be_visible()
-        assert clip.evaluate('img => [img.naturalWidth,img.naturalHeight,getComputedStyle(img).objectFit]') == [360,640,'contain']
+        # Bottom 120/640 band is cropped: the box shows the top 360x520 of the 360x640 source.
+        size = clip.evaluate('box => {const img=box.querySelector("img"),r=box.getBoundingClientRect(),i=img.getBoundingClientRect();return [img.naturalWidth,img.naturalHeight,Math.round(1000*r.width/r.height),Math.round(1000*r.height/i.height),i.top===r.top]}')
+        assert size[:2] == [360,640] and abs(size[2]-692) <= 3 and abs(size[3]-812) <= 3 and size[4], size
         if width==390:
             start = clip.screenshot(animations='allow')
             # The timing itself is the contract: native WebP plays once, then holds.
@@ -80,6 +82,6 @@ with sync_playwright() as pw:
         page.wait_for_function("window.__squad?.app.game().app.sceneSession?.occurrenceId !== "+repr(outcome))
         assert page.evaluate('!!window.__squad.data.mates.fox')
         assert not errors, errors
-        print(f'PASS {width}x{height}: L5 join via real saved occurrence, lazy request, reduced motion, failed-load fallback, reload, tap and skip.')
+        print(f'PASS {width}x{height}: L5 join via real saved occurrence, scene-start preload, bottom-cropped clip, reduced motion, failed-load fallback, reload, tap and skip.')
         page.close()
     browser.close()

@@ -27,6 +27,32 @@ export const warmImages = (srcs) => Promise.all([...new Set((srcs || []).filter(
 /* 기다려도 ms를 넘기지 않는다 — 느린 망에서도 화면은 멈추지 않는다 */
 const within = (promise, ms) => Promise.race([promise, new Promise((r) => setTimeout(r, ms, false))]);
 
+/* 움직이는 컷(animated WebP) 재생기: 생성 영상 하단의 쓸 수 없는 띠(원본 640px당 120px)를 잘라 보여 준다.
+   파일을 Blob으로 미리 받아 두고(최근 CLIP_KEEP개), 보여 줄 때마다 새 blob 주소로 붙여 첫 프레임부터 재생한다.
+   Blob을 못 받으면(로컬 파일 등) 원래 주소로 그대로 재생한다. 합류 연출 joinCrop(join-art.js)과 같은 규칙 —
+   두 파일 모두 단독 HTML에 그대로 들어가 서로 import할 수 없다. */
+export const CLIP_CUT = 120 / 640;
+export function clipCrop(width, height, cut = CLIP_CUT) {
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) throw new RangeError('Invalid clip dimensions');
+  const bottom = Math.round(height * cut);
+  return { width, height: height - bottom, bottom };
+}
+const CLIP_KEEP = 4;
+const clips = new Map();
+export function warmClip(src) {
+  if (!src || typeof src !== 'string') return Promise.resolve(null);
+  const hit = clips.get(src);
+  if (hit) { clips.delete(src); clips.set(src, hit); return hit.ready; }
+  const entry = { ready: null, done: false };
+  entry.ready = (typeof fetch === 'function' ? fetch(src).then((r) => (r.ok ? r.blob() : null)) : Promise.resolve(null))
+    .catch(() => null)
+    .then((blob) => { entry.done = true; if (!blob && clips.get(src) === entry) clips.delete(src); return blob; });
+  clips.set(src, entry);
+  while (clips.size > CLIP_KEEP) clips.delete(clips.keys().next().value);
+  return entry.ready;
+}
+const clipSrc = (r) => (typeof r === 'string' ? r : r?.clip) || null;
+
 // Shared VN presentation. The caller owns commands, persistence and asset visibility.
 // The authored general/king form keys identify bosses independently of scene IDs.
 const isVNBoss = actor => /^fullbody\.[^.]+\.vn\.(?:general|king)$/.test(actor?.art??'');
@@ -52,13 +78,14 @@ export function visualImages(visual, resolve) {
 export function visualMotions(visual, resolve) {
   if (!visual) return [];
   const out = [];
-  if (visual.cgMotion) out.push(resolve(visual.cgMotion));
   if (!visual.cg) for (const a of visual.actors ?? []) {
     const r = a.motion && resolve(a.motion);
     out.push(typeof r === 'string' ? r : r?.animated || r?.sheet);
   }
   return [...new Set(out.filter(src => typeof src === 'string' && src))];
 }
+// The one-shot clip a visual plays over its CG, if any (a path, or {clip, cut}).
+export const visualClip = (visual, resolve) => (visual?.cgMotion ? resolve(visual.cgMotion) : null) || null;
 // A new visual is decoded off-stage and swapped in whole, so the stage never flashes empty between beats.
 // Waiting is capped; a slow image then appears on its own as before.
 const SWAP_WAIT = 1200, MOTION_WAIT = 2500, LOADING_AFTER = 150, LOADING_OVER = 400, PEEK_AHEAD = 3, MOTION_SCAN = 80;
@@ -80,7 +107,8 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
   const dialogue=$('.vn-text'), stage=$('.vn-stage'), options=$('.vn-options'), status=$('.vn-status'), next=$('[data-vn=next]'), skip=$('[data-vn=skip]');
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
   let pending=false, destroyed=false, visualKey=null, motionTimer=0, dialogueKey=null, loadingTimer=0, speakFrame=null;
-  let castScope=null, previousActor=null, motionScope=null;
+  let castScope=null, previousActor=null, motionScope=null, clipURL=null;
+  function dropClip(){if(clipURL){URL.revokeObjectURL(clipURL);clipURL=null;}}
   let auto=false, autoTimer=0, logScope=null;
   const seen=new Map(), autoButton=$('[data-vn=auto]'), logButton=$('[data-vn=log]'), log=$('.vn-log');
   function stopAuto(){clearTimeout(autoTimer);autoTimer=0;auto=false;autoButton.setAttribute('aria-pressed','false');autoButton.textContent='▷ AUTO';}
@@ -177,36 +205,19 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
         clearTimeout(loadingTimer);loadingTimer=0;root.classList.remove('vn-loading');
         stopMotion();
         stage.classList.toggle('vn-black',bg==='black'&&!cg);
+        dropClip();
         stage.replaceChildren(next);
         for(const start of starts)start();
-        // Optional native one-shot CG. The ordinary visual remains visible
-        // while loading, on error, and when motion is disabled.
-        if (v?.cgMotion && allowMotion()) {
-          const src = resolve(v.cgMotion);
-          if (src) {
-            const img = document.createElement('img');
-            img.className = 'vn-cg';
-            img.alt = '';
-            img.decoding = 'async';
-            img.style.zIndex = '1';
-            img.onload = () => {
-              if (!destroyed && visualKey === code && allowMotion()
-                  && stage.lastElementChild === img) img.hidden = false;
-            };
-            img.onerror = () => img.remove();
-            img.hidden = true;
-            stage.append(img);
-            img.src = src;
-          }
-        }
+        // Optional one-shot clip over the CG, bottom band cropped. The ordinary visual
+        // remains visible while loading, on error, and when motion is disabled.
+        if (clip && allowMotion()) playClip(clip, code);
         markSpeaker();
       };
       const imgs=Array.from(next.querySelectorAll('img'));
       // A one-shot CG motion is waited for too, so it plays on its own beat instead of being skipped.
-      const cgSrc=v?.cgMotion&&allowMotion()?resolve(v.cgMotion):null;
-      const cgReady=typeof cgSrc==='string'&&cgSrc?warmImage(cgSrc):null;
-      const settled=src=>held.get(src)?.done;
-      if(imgs.every(img=>img.complete&&img.naturalWidth>0)&&(!cgReady||settled(cgSrc)))swap();
+      const clip=allowMotion()?visualClip(v,resolve):null, cgSrc=clipSrc(clip);
+      const cgReady=cgSrc?warmClip(cgSrc):null;
+      if(imgs.every(img=>img.complete&&img.naturalWidth>0)&&(!cgReady||clips.get(cgSrc)?.done!==false))swap();
       else {
         // The previous beat stays on screen meanwhile; a loading note shows if the wait runs on.
         clearTimeout(loadingTimer);
@@ -215,6 +226,30 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
       }
     }
     markSpeaker();
+  }
+  function playClip(clip, code) {
+    const src=clipSrc(clip), cut=typeof clip?.cut==='number'?clip.cut:CLIP_CUT;
+    if(!src)return;
+    const box=document.createElement('div'), img=document.createElement('img');
+    box.className='vn-clip';box.hidden=true;box.setAttribute('aria-hidden','true');
+    img.alt='';img.decoding='async';
+    box.append(img);stage.append(box);
+    const show=()=>{
+      if(destroyed||visualKey!==code||!allowMotion()||!box.isConnected)return;
+      let crop;
+      try{crop=clipCrop(img.naturalWidth,img.naturalHeight,cut);}catch{box.remove();return;}
+      box.style.setProperty('--clip-ratio',String(crop.width/crop.height));
+      box.style.setProperty('--clip-full',String(100*img.naturalHeight/crop.height)+'%');
+      box.hidden=false;
+    };
+    img.onload=show;
+    img.onerror=()=>{box.remove();dropClip();};
+    void warmClip(src).then(blob=>{
+      if(destroyed||visualKey!==code||!box.isConnected)return;
+      // A fresh blob URL starts the native WebP animation at its first frame.
+      if(blob&&typeof URL?.createObjectURL==='function'){dropClip();clipURL=URL.createObjectURL(blob);img.src=clipURL;}
+      else img.src=src;
+    });
   }
   function markSpeaker() {
     const frame=speakFrame;
@@ -240,7 +275,10 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     for(let k=1;k<=MOTION_SCAN;k++){
       const f=peek(k);
       if(!f)break;
-      motions.push(...visualMotions(transformVisual(f.visual,f),resolve));
+      const fv=transformVisual(f.visual,f);
+      motions.push(...visualMotions(fv,resolve));
+      const c=clipSrc(visualClip(fv,resolve));
+      if(c)void warmClip(c);
     }
     warmImages(motions);
   }
@@ -338,5 +376,5 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
   media.addEventListener?.('change',render);
   document.addEventListener('visibilitychange',render);
   render();
-  return {render,advance(){if(!log.hidden||pending||next.hidden)return;nextBeat(read());},escape(){if(!log.hidden){toggleLog(false);return true;}return false;},destroy(){destroyed=true;stopAuto();stopMotion();clearTimeout(loadingTimer);root.classList.remove('vn-loading');root.removeEventListener('click',click);root.removeEventListener('keydown',keydown);media.removeEventListener?.('change',render);document.removeEventListener('visibilitychange',render);root.classList.remove('vn');root.replaceChildren();}};
+  return {render,advance(){if(!log.hidden||pending||next.hidden)return;nextBeat(read());},escape(){if(!log.hidden){toggleLog(false);return true;}return false;},destroy(){destroyed=true;stopAuto();stopMotion();dropClip();clearTimeout(loadingTimer);root.classList.remove('vn-loading');root.removeEventListener('click',click);root.removeEventListener('keydown',keydown);media.removeEventListener?.('change',render);document.removeEventListener('visibilitychange',render);root.classList.remove('vn');root.replaceChildren();}};
 }
