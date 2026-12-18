@@ -10,7 +10,7 @@ test('runtime definitions match approved sources + staged visuals',()=>{
  assert.equal(buildProduct(),read('assets/catalog/narrative-product.js'));
  const defs=productNarrativeDefinitions();
  assert.equal(defs.length,manifest.entries.length);
- assert.equal(defs.length,305);
+ assert.equal(defs.length,306);
  assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>e.source.approval==='VN-I02-user-approved-C1'));
  for(const d of defs){
   assert.equal(d.namespace,'narrative-scene');
@@ -38,9 +38,9 @@ test('source edits and duplicate or misaligned stage IDs fail closed',()=>{
  const bad=structuredClone(manifest);bad.entries[0].visuals.pop();
  assert.throws(()=>makeDefinitions(bad,read,()=>36,()=>{}),/Frame\/visual count mismatch/);
 });
-test('all 305 scenes use authored VN-I03 direction data in the product catalog',()=>{
+test('all 306 scenes use authored VN-I03 direction data in the product catalog',()=>{
  const defs=productNarrativeDefinitions();
- assert.equal(manifest.entries.length,305);
+ assert.equal(manifest.entries.length,306);
  assert.ok(manifest.entries.every(e=>e.visualDirection==='VN-I03'),manifest.entries.filter(e=>e.visualDirection!=='VN-I03').map(e=>e.id).join(', '));
  for(const e of manifest.entries){
   const def=defs.find(d=>d.id==='narrative-scene:'+e.id);
@@ -187,4 +187,26 @@ test('P03 city entry and L45 transport follow the actual sortie and join order',
  assert.equal(home.trigger,'event');assert.deepEqual(home.condition,join.condition);assert.ok(home.priority>join.priority);
  assert.ok(home.frames[0].text.includes('귀환 후'));
  assert.ok(!home.frames.some(f=>f.text==='방어 장비 자재 확보.'));
+});
+
+test('P03 L15 stages the approved encounter before the battle and outcome before the return',()=>{
+ const defs=productNarrativeDefinitions();
+ const get=id=>defs.find(def=>def.id==='narrative-scene:'+id).data;
+ const encounter=get('p03_l15_boss_encounter'),outcome=get('boss_p03_l15'),returnScene=get('c1p03_ep3');
+ const eq=(kind,value)=>({kind:'compare',metric:{kind},op:'eq',value});
+ const condition=(...children)=>({kind:'all',children});
+ assert.equal(encounter.trigger,'card');
+ assert.deepEqual(encounter.condition,condition(eq('trigger-cycle',1),eq('trigger-level',50),eq('max-cleared-level',49)));
+ assert.deepEqual(encounter.frames.map(f=>f.text),[
+  '주민들이 마련한 방어 장비를 확보하려는 부대 앞에 와장창이 또 나타난다. 새로 놓인 표지판을 보고도 예전 자리를 고집한다.',
+  '공사 중! 싹 다 밀어 버린다!',
+ ]);
+ assert.ok(encounter.frames.every(f=>f.visual.actors.some(a=>a.art==='fullbody.jangchang.vn.general')));
+ for(const post of [outcome,returnScene]){
+  assert.equal(post.trigger,'after');
+  assert.deepEqual(post.condition,condition(eq('trigger-cycle',1),eq('max-cleared-level',50)));
+ }
+ assert.deepEqual(outcome.frames.map(f=>f.text),['통로와 방어 장비는 확보했지만 도시는 아직 폐허 속에 있다. 금관 파괴와 최종 결착은 일어나지 않았다.']);
+ assert.match(returnScene.frames[0].text,/방어 장비와 자재를 확보하고 귀환/);
+ assert.ok(outcome.priority<returnScene.priority);
 });
