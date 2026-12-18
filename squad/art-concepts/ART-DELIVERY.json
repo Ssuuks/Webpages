@@ -3,6 +3,22 @@
   "sourceCommit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4",
   "demands": [
     {
+      "demandId": "demand.scene.c1-p01.prologue.cg.awakening",
+      "assetKey": "scene.c1-p01.prologue.cg.awakening",
+      "scope": "V1",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "prologue",
+      "refs": [
+        "scene:prologue",
+        "source:squad/work/base-remaster/narrative-intake.json"
+      ],
+      "owner": "VN",
+      "status": "READY",
+      "notes": "뭉치가 지휘관을 깨우는 첫 출격 프롤로그(C1-P01). #544에서 기존 승인 삽화를 각성 지문과 첫 ‘일어나라고!’ 대사에 연결. #561의 컷 연장은 별도 검토이며 이 등록은 재생·가드·캐시를 변경하지 않음."
+    },
+    {
       "demandId": "demand.fullbody.bori.vn.pose.happy",
       "assetKey": "fullbody.bori.vn.pose.happy",
       "scope": "V0",
@@ -5746,6 +5762,61 @@
     }
   ],
   "assets": [
+    {
+      "assetId": "ap-vn.cg.prologue-awakening",
+      "category": "cg",
+      "owner": "VN",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "prologue / prologue-awakening",
+        "commit": "b9a605d9c0c41684d956744bdfbaf6dc58e535fd"
+      },
+      "file": {
+        "path": "squad/assets/town/story-prologue-awakening.webp",
+        "mime": "image/webp",
+        "bytes": 199766,
+        "sha256": "f25842a79c95630e05a5328ae48dd761a75d4a890a324e684b016bc4d0a3f00b",
+        "gitBlobSha": "a0d84cc4f719e869e4d005d6580f125753a6ba1b",
+        "width": 810,
+        "height": 1440
+      },
+      "semantic": {
+        "subjectId": "prologue",
+        "actorId": "mungchi",
+        "regionId": "C1-P01",
+        "sceneId": "prologue",
+        "variant": "prologue-awakening"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/544"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "prologue / prologue-awakening",
+            "commit": "b9a605d9c0c41684d956744bdfbaf6dc58e535fd"
+          },
+          {
+            "path": "squad/assets/town/story-prologue-awakening.webp",
+            "recordId": "approved still; exact bytes",
+            "commit": "b9a605d9c0c41684d956744bdfbaf6dc58e535fd"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/544"
+      }
+    },
     {
       "assetId": "fullbody.bori.vn.pose.happy.3627405f324b",
       "category": "fullbody",
@@ -30504,6 +30575,14 @@
     }
   ],
   "bindings": [
+    {
+      "demandId": "demand.scene.c1-p01.prologue.cg.awakening",
+      "assetKey": "scene.c1-p01.prologue.cg.awakening",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:prologue",
+      "assetId": "ap-vn.cg.prologue-awakening",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/544"
+    },
     {
       "demandId": "demand.fullbody.bori.vn.pose.happy",
       "assetKey": "fullbody.bori.vn.pose.happy",
