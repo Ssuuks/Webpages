@@ -20,6 +20,9 @@
 /* Keep the solo scale as the reference; the stage may crop the outer shoulders.
    Never resize or move an actor when the speaker changes. */
 .vn[data-cast="2"] .vn-actor{max-width:min(85%,38rem)}
+/* The megaphone and scarf make Mungchi's source wider than its body. */
+.vn[data-cast="2"] .vn-left[data-actor="mungchi"]{left:32%;transform:translateX(-50%) scaleX(var(--vn-face-direction,1)) scale(1.09);transform-origin:center bottom}
+.vn[data-cast="2"] .vn-right[data-actor="mungchi"]{left:68%;transform:translateX(-50%) scaleX(var(--vn-face-direction,1)) scale(1.09);transform-origin:center bottom}
 .vn-stage:has(.vn-actor) .vn-bg{filter:brightness(.75) blur(1.2px);transform:scale(1.015)}
 .vn-center{left:50%}
 .vn-left{left:30%}

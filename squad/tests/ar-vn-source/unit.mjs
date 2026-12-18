@@ -54,8 +54,9 @@ test('approved spoken lines survive parsing and cmd never receives a portrait sl
  assert.ok(frames.some(f=>f.who==='resident'&&f.text.includes('우선 길목에 바리케이드를 놓을 자리부터 봐 둘게요.')));
  has('mungchi','오늘 안내를 맡은…');
  has('fox','안내한다며.');
- assert.ok(frames.every(f=>!f.visual.actors.some(a=>a.who==='cmd')));
- for(const f of frames)if(f.who!=='cmd'&&Object.hasOwn(VN_STILLS,f.who))assert.ok(f.visual.actors.some(a=>a.who===f.who),f.who+': '+f.text);
+ assert.ok(frames.every(f=>!(f.visual.actors??[]).some(a=>a.who==='cmd')));
+ assert.deepEqual(frames.filter(f=>f.visual.cg==='prologue-awakening'&&Object.hasOwn(VN_STILLS,f.who)).map(f=>f.who),['mungchi']);
+ for(const f of frames)if(f.who!=='cmd'&&Object.hasOwn(VN_STILLS,f.who)&&f.visual.cg!=='prologue-awakening')assert.ok(f.visual.actors.some(a=>a.who===f.who),f.who+': '+f.text);
 });
 test('scenario production notes stay out of runtime dialogue while neighboring narration remains',()=>{
  const frameText=id=>productNarrativeDefinitions().find(d=>d.id==='narrative-scene:'+id).data.frames.map(f=>f.text).join('\n');
@@ -100,12 +101,19 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,1309);
+ assert.equal(frames.length,1308);
+ const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
+ assert.equal(opening.length,9);
+ assert.match(opening[0].text,/서른아홉/);
+ assert.equal(opening[0].visual.background,'black');
+ assert.deepEqual(opening.slice(1,3).map(frame=>frame.visual),[{cg:'prologue-awakening'},{cg:'prologue-awakening'}]);
+ assert.equal(opening[3].visual.background,'camp');
+ assert.deepEqual(opening.at(-1).visual.actors,[]);
  const blocked=[
   '미편성·미보유 시에도 목격 내용을 전달받아 성립하는 대안 적용',
   '정확한 구조 인원은 판 결과와 독립적으로 단정하지 않음',
   '실제 판 결과와 독립 구조 인원 단정 금지',
-  'HOLD','집필 지침','runtimeMapping','sceneID','VN-I03','C1-P01','C2 공개 가드',
+  '선택 미열람은 본편 진실 공개와 무관','2회차 회수는 총괄','HOLD','집필 지침','runtimeMapping','sceneID','VN-I03','C1-P01','C2 공개 가드',
  ];
  for(const note of blocked)assert.ok(!frames.some(f=>f.text.includes(note)),note);
 });

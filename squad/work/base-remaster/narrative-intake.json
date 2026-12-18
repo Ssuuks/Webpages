@@ -1217,11 +1217,11 @@
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "**prologue — L1 첫 출격 전 / MAIN.** 검은 화면. “…서른아홉, 마흔, 마흔하나. …하나, 둘, 셋…….” 확성기 잡음. 눈을 뜨자 뭉치가 지휘관을 내려다보고 있고 뒤에는 사람들이 모여 있다.",
+        "heading": "**prologue — L1 첫 출격 전 / MAIN.** “…서른아홉, 마흔, 마흔하나. …하나, 둘, 셋…….” 확성기 잡음. 눈을 뜨자 뭉치가 지휘관을 내려다보고 있고 뒤에는 사람들이 모여 있다.",
         "until": "**EP1 — L1 승리 뒤.** 고갯길에서 흩어진 사람들을 모으고 보스를 격파한다. 뭉치가 뒤처진 사람을 부르고 지휘관이 센다. 실제 대사/지문은 cast/mungchi.md의 join_mungchi만 사용한다. 기존 br_mungchi_discover는 합류와 중복되는 선택 컷이므로 참고 원고로 보존하되 별도 재생하지 않는다. 뭉치 획득과 영웅 스킬 안내 후 L2~4 전투에 집중. 합류 원문 직후 최초 스킬 안내에 뭉치: “힘들 땐 나한테 맡겨! 나도 한몫할 수 있거든!” 기존 키트의 실제 사용법은 짧은 UI 안내로 분리한다. 아직 마을/시설/영구 강화는 없다. L1~4의 배경에서 알아보기 쉬운 오래된 표지판을 기존 소품으로 반복한다(같은 형태/기울기, 표지판 글자는 L15까지 강조하지 않음). 추가 팝업/대사 없이 전투에 집중.",
         "headingProsePrefix": "**prologue — L1 첫 출격 전 / MAIN.**",
         "regionId": "C1-P01",
-        "fingerprint": "4bf9566bdd41d9b9",
+        "fingerprint": "778f4d2642d0df8d",
         "excludeLines": [
           ""
         ]
@@ -1258,30 +1258,10 @@
           "actors": []
         },
         {
-          "background": "black",
-          "actors": []
+          "cg": "prologue-awakening"
         },
         {
-          "background": "camp",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "camp",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "prologue-awakening"
         },
         {
           "background": "camp",
@@ -1340,14 +1320,7 @@
         },
         {
           "background": "camp",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "happy"
-            }
-          ]
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"

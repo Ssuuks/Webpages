@@ -51,8 +51,11 @@ finals = [
 ]
 cases = [
     {"name": "prologue", "scene": "prologue", "sizes": all_sizes, "steps": [
-        {"text": "검은 화면", "background": "black", "actors": []},
-        {"text": "눈을 뜨자", "background": "camp", "actor": "mungchi"},
+        {"text": "서른아홉", "background": "black", "actors": [], "first": True},
+        {"text": "눈을 뜨자", "cg": "prologue-awakening", "count": 0},
+        {"text": "일어나라고", "cg": "prologue-awakening", "count": 0},
+        {"text": "방금 숫자 셌어", "background": "camp", "actor": "mungchi"},
+        {"text": "사람들이 환호하며 달려 나간다", "background": "camp", "count": 0},
     ]},
     {"name": "raid-form", "scene": "raid_form", "sizes": all_sizes, "steps": [
         {"text": "바리케이드를 놓을 자리", "background": "town-plaza", "actor": "resident"},
@@ -134,6 +137,8 @@ try:
                 expect(page.locator("#storyVN")).to_be_visible()
                 expect(page.locator("#storyVN .vn-panel")).to_be_visible()
                 for index, step in enumerate(case["steps"]):
+                    if step.get("first"):
+                        expect(page.locator("#storyVN .vn-text")).to_contain_text(step["text"])
                     for _ in range(80):
                         if step["text"] in (page.locator("#storyVN .vn-text").text_content() or ""):
                             break
@@ -145,7 +150,14 @@ try:
                         raise AssertionError(f"{case['name']} missing dialogue {step['text']!r}")
 
                     stage = page.locator("#storyVN .vn-stage")
-                    if step["background"] == "black":
+                    if step.get("cg"):
+                        cg = page.locator("#storyVN .vn-cg")
+                        expect(cg).to_be_visible()
+                        expect(cg).to_have_js_property("complete", True)
+                        assert cg.evaluate("img => img.naturalWidth > 0")
+                        assert f"story-{step['cg']}.webp" in (cg.get_attribute("src") or "")
+                        expect(page.locator("#storyVN .vn-bg")).to_have_count(0)
+                    elif step["background"] == "black":
                         assert "vn-black" in (stage.get_attribute("class") or ""), case["name"]
                         assert page.locator("#storyVN .vn-bg").count() == 0
                     else:
@@ -179,7 +191,7 @@ try:
                         expect(page.locator(f'#storyVN .vn-boss.vn-center[data-actor="{expected_actor}"]')).to_be_visible()
                         expect(actors).to_have_count(1)
                         expect(page.locator("#storyVN")).to_have_attribute("data-cast", "1")
-                    if step["background"] != "black":
+                    if not step.get("cg") and step["background"] != "black":
                         bg_filter = bg.evaluate("e=>getComputedStyle(e).filter")
                         if actors.count():
                             assert "brightness(0.75)" in bg_filter and "blur(1.2px)" in bg_filter, case["name"]

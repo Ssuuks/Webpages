@@ -1220,7 +1220,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:prologue",
-    "source": "lore/SCENARIO.md:105 #4bf9566bdd41d9b9",
+    "source": "lore/SCENARIO.md:105 #778f4d2642d0df8d",
     "data": {
       "title": "prologue",
       "trigger": "first",
@@ -1249,14 +1249,6 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "검은 화면.",
-          "visual": {
-            "background": "black",
-            "actors": []
-          }
-        },
-        {
-          "who": "narr",
           "text": "“…서른아홉, 마흔, 마흔하나. …하나, 둘, 셋…….”",
           "visual": {
             "background": "black",
@@ -1267,30 +1259,14 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "확성기 잡음. 눈을 뜨자 뭉치가 지휘관을 내려다보고 있고 뒤에는 사람들이 모여 있다.",
           "visual": {
-            "background": "camp",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "prologue-awakening"
           }
         },
         {
           "who": "mungchi",
           "text": "“일어나! 일어나라고!”",
           "visual": {
-            "background": "camp",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "prologue-awakening"
           }
         },
         {
@@ -1373,14 +1349,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "사람들이 환호하며 달려 나간다.",
           "visual": {
             "background": "camp",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "happy"
-              }
-            ]
+            "actors": []
           }
         }
       ]
@@ -2871,7 +2840,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "촌장이 짐을 내려놓을 곳을 알려 준다. 촌장의 낯익음은 불완전한 기억의 인상이다. 선택 미열람은 본편 진실 공개와 무관; 2회차 회수는 총괄이 본편 자체로 완결한다.",
+          "text": "촌장이 짐을 내려놓을 곳을 알려 준다.",
           "visual": {
             "background": "town-plaza",
             "actors": []
