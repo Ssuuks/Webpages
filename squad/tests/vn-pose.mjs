@@ -66,7 +66,10 @@ test('every normal and emotional art key resolves through the product resolver',
     for(const expression of ['happy','sad','serious','signature']){
       const key='fullbody.'+who+'.vn.pose.'+expression;
       const v=poseVisual({actors:[{who,art:key}]},{who});
-      if(VN_POSE_ART[who]?.[expression]){
+      if(who==='fox'){
+        assert.equal(v.actors[0].art,'clean:fox');
+        assert.equal(resolvePoseArt(v.actors[0].art),still);
+      }else if(VN_POSE_ART[who]?.[expression]){
         assert.equal(resolvePoseArt(v.actors[0].art),VN_POSE_ART[who][expression]);
         assert.equal(resolvePoseArt(v.actors[0].fallbackArt),still);
       }else assert.equal(resolvePoseArt(v.actors[0].art),still);
