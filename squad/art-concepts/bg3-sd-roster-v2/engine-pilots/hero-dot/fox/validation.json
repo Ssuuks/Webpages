@@ -1,0 +1,69 @@
+{
+  "heroId": "fox",
+  "checks": [
+    {
+      "id": "canon-sha256",
+      "status": "PASS",
+      "detail": "frontNeutral=ok, frontAction=ok, rearAdvance=ok"
+    },
+    {
+      "id": "cell-size",
+      "status": "PASS",
+      "detail": "master 64×64 for 12 distinct poses; engine cell 66×66"
+    },
+    {
+      "id": "frame-count",
+      "status": "PASS",
+      "detail": "15 runtime slots (hero sheet 15), rear advance 8 frames"
+    },
+    {
+      "id": "palette",
+      "status": "PASS",
+      "detail": "74 colours, all opaque; unknown keys: none"
+    },
+    {
+      "id": "padding-alpha",
+      "status": "PASS",
+      "detail": "no pixel on the master border, so the 1px engine padding stays transparent; alpha is 0/255 only (palette has no alpha)"
+    },
+    {
+      "id": "anchor-ground",
+      "status": "PASS",
+      "detail": "lowest row per pose within 3px above the ground line y=62 plus the canon's own lift in that rear frame (mapped as is): rear:1=62, rear:2=60, rear:3=59, rear:8=60, rear:5=62, rear:6=60, rear:7=60, rear:4=59, up=62, up_alt=62, down=62, neutral=62"
+    },
+    {
+      "id": "clipping",
+      "status": "PASS",
+      "detail": "all poses inside [1,62]; widest 36px, tallest 60px"
+    },
+    {
+      "id": "duplicate-frames",
+      "status": "PASS",
+      "detail": "rear advance frames all distinct; duplicates: none"
+    },
+    {
+      "id": "playback-order",
+      "status": "PASS",
+      "detail": "walk slots = rear frames [1, 2, 3, 8, 5, 6, 7, 4] at 10fps (manifest)"
+    },
+    {
+      "id": "lateral-jitter",
+      "status": "PASS",
+      "detail": "upper-body centre x spread 0.28px over 8 frames (limit 1.0); mapped from the canon as is, so a larger spread is the canon's own sway and is reported, not corrected"
+    },
+    {
+      "id": "no-rescale",
+      "status": "PASS",
+      "detail": "one common scale and one foot point for all 8 rear frames (mapping.py); head+hair width per frame [29, 30, 31] follows the canon"
+    },
+    {
+      "id": "muzzle",
+      "status": "PASS",
+      "detail": "no firearm in this canon (no map.muzzleBox): aimMuzzles all null, so the engine draws no gun flash or casing for this hero, same as its procedural sheet"
+    }
+  ],
+  "notCoveredHere": [
+    "existing combat/heal behaviour → squad/tests (unit) and the bg3 browser workflow",
+    "visual identity and readability → human review of the boards in this folder"
+  ]
+}

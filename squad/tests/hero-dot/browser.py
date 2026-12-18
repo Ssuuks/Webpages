@@ -92,7 +92,6 @@ with sync_playwright() as pw:
                 baked = info['hd']['baked']
                 assert info['info']['graphics'] == 'hd3', info['info']['graphics']
                 assert ('hero_bori' in baked) == hero_dot, (tag, baked)
-                assert not any(b.startswith('hero_') and b != 'hero_bori' for b in baked), baked
                 anchors = [a for a in info['info'].get('bg3Vfx', {}).get('anchors', []) if a['owner'] == 'hero']
                 im = shot(page)
                 shots[(w, n, tag)] = im

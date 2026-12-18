@@ -3,7 +3,7 @@ import {C1_LEVELS,localOf,c1BossDef} from '../assets/c1.js';
 import {biomeOf} from '../assets/roster.js';
 import {bossBand} from '../assets/chronicle.js';
 import {createRenderer} from '../assets/render.js';
-import {createProductBattleRenderer} from '../assets/pix/bg3-source.js';
+import {createProductBattleRenderer,productBattleSheets} from '../assets/pix/bg3-source.js';
 import {createBG3Renderer,needsShotgunSource} from './bg3.js';
 import {campaignBotInput,syncCampaignView} from '../assets/battle/campaign-view.js';
 import {FOES,HERO_LIST,SUPPORT_LIST,SPECIAL_LIST,WEAPONS,AMMO_LIST,normalizeConfig,launchLab,labContent} from './encounter.js';
@@ -18,7 +18,7 @@ const pilotMode=$('pilot').checked;
 const legacyProduct=query.get('battleArt')==='legacy';
 const heroesMode=pilotMode&&query.get('bg3Heroes')==='1';
 const hero64Mode=pilotMode&&query.get('bg3Hero64')==='1';
-const heroDotOff=query.get('heroDot')==='0';   // 영웅 도트 파일럿(보리) 끄기: 예전 도트와 비교
+const heroDotOff=query.get('heroDot')==='0';   // 영웅 도트(전투 영웅 9명) 끄기: 예전 도트와 비교
 const heroDotPilot=pilotMode&&query.get('heroDot')==='1';
 const ranksMode=pilotMode&&query.get('bg3Ranks')==='1';
 const bg3Field=pilotMode&&query.get('bg3Field')==='1';
@@ -97,7 +97,7 @@ try{
   const heroModule=heroesMode||hero64Mode?await import('./bg3-hero-walk.js'):null;
   const heroSources=heroesMode?Object.fromEntries(heroModule.BG3_HERO_WALK_NAMES.map(name=>[name,heroModule.heroWalkSource(name)])):{};
   if(hero64Mode)heroSources.hero_nabi=heroModule.hero64PaddingPilot();
-  if(heroDotPilot)heroSources.hero_bori=(await import('../assets/pix/hero64/bori.js')).hero64Source();
+  if(heroDotPilot)Object.assign(heroSources,Object.fromEntries(Object.entries(productBattleSheets({productVfx:false})).filter(([k])=>k.startsWith('hero_'))));
   const foeSources=bg3Foe?{runner:(await import('./bg3-candidates/p01-runner.mjs')).default,brute:(await import('./bg3-candidates/p01-brute.mjs')).default,bt_foe_shield:(await import('./bg3-candidates/p02-shield.mjs')).default,bt_foe_ice:(await import('./bg3-candidates/p02-ice.mjs')).default}:{};
   const bossCandidates={
     'bboss:snow':{sheet:'bg3_bingsu_normal',base:'boss_snow',load:()=>import('./bg3-candidates/p02-bingsu-normal.mjs')},

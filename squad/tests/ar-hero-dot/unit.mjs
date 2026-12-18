@@ -1,4 +1,4 @@
-// BG3 hero dot pilot (Bori): generated hero64 data, engine admission and product wiring.
+// BG3 hero dots (Bori pilot + roster): generated hero64 data, engine admission and product wiring.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -67,15 +67,17 @@ test('per-frame muzzle coordinates match metadata and stay on the gun',()=>{
   });
 });
 
-test('product sheets add only hero_bori; other heroes keep their procedural sheets',async()=>{
-  const {productBattleSheets,createBG3MatrixSource}=await import('../../assets/pix/bg3-source.js');
+test('product sheets carry hero64 for the nine battle heroes only',async()=>{
+  const {productBattleSheets,createBG3MatrixSource,HERO64_BATTLE_IDS}=await import('../../assets/pix/bg3-source.js');
+  const {HERO_ART}=await import('../../assets/pix/art.js');
+  assert.deepEqual([...HERO64_BATTLE_IDS].sort(),Object.keys(HERO_ART).sort());
   const on=productBattleSheets(), off=productBattleSheets({heroDot:false});
-  assert.deepEqual(Object.keys(on).filter(k=>k.startsWith('hero_')),['hero_bori']);
+  assert.deepEqual(Object.keys(on).filter(k=>k.startsWith('hero_')).sort(),HERO64_BATTLE_IDS.map(id=>`hero_${id}`).sort());
   assert.deepEqual(Object.keys(off).filter(k=>k.startsWith('hero_')),[]);
   const source=createBG3MatrixSource(on);
-  assert.deepEqual(await source.load(['hero_bori','hero_nabi','hero_mungchi']),['hero_bori']);
-  assert.equal(source.get('hero_nabi'),null);
-  assert.ok(readFileSync(new URL('../../sw.js',import.meta.url),'utf8').includes("'./assets/pix/hero64/bori.js'"));
+  assert.deepEqual(await source.load(['hero_bori','hero_nabi','hero_eutteum']),['hero_bori','hero_nabi']);
+  const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
+  for(const id of HERO64_BATTLE_IDS)assert.ok(sw.includes(`'./assets/pix/hero64/${id}.js'`),id);
 });
 
 test('heroes use a sheet walkFPS whenever the sheet is native HD3, not only in the pilot',()=>{
@@ -83,3 +85,41 @@ test('heroes use a sheet walkFPS whenever the sheet is native HD3, not only in t
   assert.match(src,/const aim = nativeHD3 && atlas\.isHD\(art\.back\) \? hdSrc\.get\(art\.back\) : null;/);
   assert.match(src,/const walkFPS = aim\?\.walkFPS;/);
 });
+
+// Roster heroes (#535 method, same canon-mapping as Bori). 으뜸·딸깍 are data only (not in HERO_ART).
+const ROSTER=['mungchi','fox','nabi','penguin','cat','sprite','newt','puppy','eutteum','click'];
+const GUNS=new Set(['mungchi','nabi']);   // muzzle flash only where the canon holds a firearm
+for(const id of ROSTER){
+  test(`${id}: canon SHA-256, 15-frame admission, padding, playbackOrder, muzzles`,async()=>{
+    const {HERO64,hero64Source}=await import(`../../assets/pix/hero64/${id}.js`);
+    const hero=manifest.roster.find(h=>h.id===id);
+    const meta=JSON.parse(read(`squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-dot/${id}/metadata.json`));
+    for(const key of manifest.approvedInputs){
+      const a=hero.assets[key];
+      assert.equal(createHash('sha256').update(read(a.path)).digest('hex'),a.sha256,key);
+      assert.equal(HERO64.canon[key],a.sha256,key);
+    }
+    const src=hero64Source();
+    assert.equal(src.format,'bg3-hero64');
+    if(SHEETS[`hero_${id}`])assert.ok(hdSheetSource(`hero_${id}`,src)===src,'atlas admits the hero64 sheet');   // 으뜸·딸깍: no battle sheet yet
+    assert.equal(src.frames.length,15);
+    for(const f of src.frames)assert.deepEqual([f[2],f[3],f[4],f[5]],[66,66,33,63]);
+    assert.equal(src.walkFPS,hero.rearFrames.fps);
+    const {w,data}=src.px;
+    src.frames.forEach(([x0,y0,cw,ch],i)=>{
+      for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){
+        const a=data[((y0+y)*w+x0+x)*4+3];
+        assert.ok(a===0||a===255,`frame ${i} alpha ${a}`);
+        if(a&&(x===0||y===0||x===cw-1||y===ch-1))assert.fail(`frame ${i} paints padding at ${x},${y}`);
+      }
+    });
+    assert.deepEqual(HERO64.slots.slice(0,8),hero.rearFrames.playbackOrder.map(n=>`rear:${n}`));
+    assert.equal(new Set(HERO64.slots.slice(0,8).map(n=>HERO64.art[n].join('\n'))).size,8);
+    if(GUNS.has(id)){
+      assert.equal(src.aimMuzzles.length,15);
+      meta.slots.forEach(s=>assert.deepEqual(src.aimMuzzles[s.index],s.aimMuzzle));
+      meta.rear.frames.forEach(f=>{const [mx,my]=f.muzzleMaster;assert.notEqual(HERO64.art[`rear:${f.frame}`][my][mx],'.',`F${f.frame} muzzle off the sprite`);});
+    }else assert.ok(!src.aimMuzzles||src.aimMuzzles.every(m=>m==null),'no gun flash for a non-firearm hero');
+    assert.ok(JSON.parse(read(`squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-dot/${id}/validation.json`)).checks.every(c=>c.status==='PASS'));
+  });
+}

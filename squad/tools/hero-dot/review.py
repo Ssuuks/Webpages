@@ -114,11 +114,12 @@ def board_rear8(cfg, named, pal, out, s=6):
         f = named[f'rear:{i + 1}']
         d = dot(f['rows'], pal, s, BG)
         guides(d, s, f['rows'])
-        mx, my = f['muzzle']
-        ImageDraw.Draw(d).rectangle([mx * s, my * s, mx * s + s - 1, my * s + s - 1], outline=(255, 255, 0, 255), width=2)
+        if f['muzzle']:
+            mx, my = f['muzzle']
+            ImageDraw.Draw(d).rectangle([mx * s, my * s, mx * s + s - 1, my * s + s - 1], outline=(255, 255, 0, 255), width=2)
         b.alpha_composite(d, (x, W + 72))
-        label(b, f'도트 F{i + 1}  총구 {mx},{my}', (x, W + 46))
-    label(b, f"재생 순서 {rf['playbackOrder']} · {rf['fps']}fps · 노란 사각형 = 프레임별 총구 좌표(마스터 px)", (8, W * 2 + 100), 16)
+        label(b, f'도트 F{i + 1}' + (f"  총구 {f['muzzle'][0]},{f['muzzle'][1]}" if f['muzzle'] else ''), (x, W + 46))
+    label(b, f"재생 순서 {rf['playbackOrder']} · {rf['fps']}fps" + (' · 노란 사각형 = 프레임별 총구 좌표(마스터 px)' if cfg['map'].get('muzzleBox') else ' · 총기 없음: 총구 좌표 없음'), (8, W * 2 + 100), 16)
     b.save(out)
 
 
@@ -161,10 +162,16 @@ def run(cfg, art, entry, named, slots, walk_names):
     out = core.REPO / cfg['reviewDir']
     out.mkdir(parents=True, exist_ok=True)
     pal = art.PALETTE
-    board_sd_vs_dot(cfg, named, pal, out / '01-sd-vs-dot.png')
-    board_four_dir(named, pal, out / '02-four-direction.png')
-    board_rear8(cfg, named, pal, out / '03-rear-8f-sheet.png')
-    gif_rear(cfg, named, walk_names, pal, out / '04-rear-advance-10fps.gif', 10)
-    gif_rear(cfg, named, walk_names, pal, out / '05-rear-advance-5fps.gif', 5)
-    board_sizes(named, walk_names, pal, out / '06-size-48-64-192.png')
+    boards = {
+        '01': lambda: board_sd_vs_dot(cfg, named, pal, out / '01-sd-vs-dot.png'),
+        '02': lambda: board_four_dir(named, pal, out / '02-four-direction.png'),
+        '03': lambda: board_rear8(cfg, named, pal, out / '03-rear-8f-sheet.png'),
+        '04': lambda: gif_rear(cfg, named, walk_names, pal, out / '04-rear-advance-10fps.gif', 10),
+        '05': lambda: gif_rear(cfg, named, walk_names, pal, out / '05-rear-advance-5fps.gif', 5),
+        '06': lambda: board_sizes(named, walk_names, pal, out / '06-size-48-64-192.png'),
+    }
+    # hero.json reviewBoards picks a subset (roster heroes keep the repo light; the
+    # canon-vs-dot comparison for them is the shared roster board, roster.py)
+    for k in cfg.get('reviewBoards', sorted(boards)):
+        boards[k]()
     print(f'review -> {out.relative_to(core.REPO)}')

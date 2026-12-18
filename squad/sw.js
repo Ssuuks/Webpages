@@ -3,6 +3,14 @@ const VERSION = 'squad-v2.113.18';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/pix/hero64/bori.js',
+  './assets/pix/hero64/mungchi.js',
+  './assets/pix/hero64/nabi.js',
+  './assets/pix/hero64/fox.js',
+  './assets/pix/hero64/penguin.js',
+  './assets/pix/hero64/cat.js',
+  './assets/pix/hero64/sprite.js',
+  './assets/pix/hero64/newt.js',
+  './assets/pix/hero64/puppy.js',
   // BG3 C1 field surfaces: small static art, without changing projection, gameplay or saves.
   './assets/pix/bg3-field-art.js',
   './assets/pix/bg3-field-scenery.js',
