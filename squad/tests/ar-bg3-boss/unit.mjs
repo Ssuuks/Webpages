@@ -86,3 +86,12 @@ test('Front depth goes further forward without moving rear slots', async()=>{
   assert.equal(heroDepthOffset('rear',2),-(2*SQUAD_DEPTH+.8));
   assert.equal(heroDepthOffset(null,2),0);
 });
+
+test('Boss HUD shows genuine charge progress and does not label ordinary stun as a stop', async()=>{
+  const {bossHudModel}=await import('../../assets/battle/hud-status.js');
+  const boss={hp:450,patternRoles:['charge'],chargeInterrupt:{need:60,damage:19.6}};
+  const screen={L:1,t:2,phase:'arena',boss,newTelegraphs:[{source:'boss',pat:0}]};
+  assert.equal(bossHudModel(screen)[0].label,'돌진 저지 · 41 남음');
+  assert.equal(bossHudModel({...screen,boss:{...boss,stun:1},bossChargeBlockedUntil:2.5})[0].label,'돌진 저지!');
+  assert.equal(bossHudModel({...screen,boss:{...boss,stun:1}})[0].label,'경직');
+});

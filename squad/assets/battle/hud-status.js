@@ -67,11 +67,14 @@ export function mountLiveStatus(root,icon){
 export function bossHudModel(s){
   const b=s?.boss;if(s?.phase!=='arena'||!b||b.dead||b.hp<=0)return [];
   const roles=b.patternRoles??[],states=bossPatternStates(s,roles.length),out=[];
-  // Stagger already cancels pending attacks in the engine. No inferred interrupt gauge.
-  if(b.stun>0)return [{key:'stun',label:'경직',icon:'star',state:'stun'}];
+  // Read the authoritative telegraph progress; HP outside its window is irrelevant.
+  if(b.stun>0)return [{key:'stun',label:s.bossChargeBlockedUntil>s.t?'돌진 저지!':'경직',icon:'star',state:'stun'}];
   for(let i=0;i<roles.length;i++){
     const state=states[i];if(state==='idle')continue;
-    const role=roles[i];out.push({key:String(i),label:patName(s.cyc??1,s.L,role)+(state==='warn'?' 예고':' 발동'),icon:'pat_'+(role==='double'?'slam':role),state});
+    const role=roles[i], gauge=state==='warn'&&role==='charge'?b.chargeInterrupt:null;
+    const label=gauge?.need>0?'돌진 저지 · '+number(Math.max(0,Math.ceil(gauge.need-gauge.damage)))+' 남음'
+      :patName(s.cyc??1,s.L,role)+(state==='warn'?' 예고':' 발동');
+    out.push({key:String(i),label,icon:'pat_'+(role==='double'?'slam':role),state});
   }
   return out;
 }

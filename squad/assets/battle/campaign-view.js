@@ -107,11 +107,11 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   }
   // Keep the dead boss position during the existing result animation.
   screen.boss=p.boss?{id:p.boss.id,def:p.boss.def,x:p.boss.x,z:p.boss.z,hp:p.boss.hp,max:p.boss.maxHp,dead:p.boss.down,
-    r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,patternRoles:p.boss.patternRoles,hitT:-9}:
+    r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,patternRoles:p.boss.patternRoles,chargeInterrupt:p.boss.chargeInterrupt,hitT:-9}:
     p.phase==='won'&&oldBoss?{...oldBoss,hp:0,dead:true}:null;
   screen.timedMods=p.timedMods;
   screen.newTelegraphs=p.telegraphs;
-  if (!p.boss || p.boss.down || oldBoss?.id!==p.boss.id || oldPhase!=='arena' || p.tick<oldTick) screen.bossPatternFired=[];
+  if (!p.boss || p.boss.down || oldBoss?.id!==p.boss.id || oldPhase!=='arena' || p.tick<oldTick) { screen.bossPatternFired=[]; screen.bossChargeBlockedUntil=0; }
   screen.bossPatternFired??=[];
   if (!screen.boss || screen.boss.dead || oldBoss?.id!==screen.boss.id || oldPhase!=='arena' || p.tick<oldTick || (screen.bossCharge && p.t-screen.bossCharge.at > CHARGE_SLIDE+CHARGE_SETTLE+DT)) screen.bossCharge=null;
   screen.battleBodies=p.bodies;
@@ -145,6 +145,9 @@ export function syncCampaignView(screen, session, {events=false}={}) {
         screen.bossPatternFired[c.pat]=p.t+0.35;
         const charge=chargeMotionForCue(c,oldTelegraphs,oldBoss,screen.boss,p.t);
         if(charge) screen.bossCharge=charge;
+      } else if(c.kind==='bossStagger'&&c.charge&&screen.boss&&!screen.boss.dead){
+        screen.bossChargeBlockedUntil=Math.min(c.until,p.t+.9);
+        ev.push({t:'bossBlock',x:screen.boss.x,z:screen.boss.z});
       } else if(c.kind==='gate'){
         const row=screen.rows[c.row], cell=row?.cells[c.cell];
         if(cell)ev.push({t:'gate',row:row.id,cell:c.cell,op:c.op,v:c.value,before:c.before,after:c.n,

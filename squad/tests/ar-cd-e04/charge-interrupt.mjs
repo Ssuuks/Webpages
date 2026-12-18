@@ -1,0 +1,81 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { bossUpdate, chargeInterruptNeed, onBossDamage, resolvePatterns } from '../../assets/battle/foes.js';
+import { battle } from '../../assets/catalog/battle-foes.js';
+
+function setup(key, kind='charge') {
+  const d=battle.find(x=>x.id==='bboss:'+key).data;
+  const i=d.patterns.findIndex(x=>x.kind===kind);
+  const b={l2:1,def:key,stun:0,acc:0,tele:[{at:11,kind,ability:1,pat:i,ox:0,oz:28,dx:0,dz:-1}],
+    phase:0,rep:null,slots:{[d.clash]:2},pats:d.patterns.map(()=>Infinity)};
+  const e={alive:true,hp:d.hp,maxHp:d.hp,x:0,z:28};
+  const cues=[];
+  const ctx={st:{foes:{boss:b},clock:{t:10},squad:{x:0,z:0,n:20}},def:()=>d,
+    l2:{body:()=>e,move:(_,x,z)=>Object.assign(e,{x,z}),slots:()=>[],activate:()=>({ok:true})},
+    content:{l2:{require:()=>({data:{shape:{length:{value:12}}}})}},cue:x=>cues.push(x)};
+  return {ctx,b,e,cues,need:chargeInterruptNeed(d), contactNeed:d.stagger.damage};
+}
+for(const key of ['mid-lost-giant','desert','desert-king']) {
+  test(key+' charge accumulates across ticks; a threshold hit prevents activation',()=>{
+    const {ctx,b,e,cues,need}=setup(key);
+    onBossDamage(ctx,need-1);
+    bossUpdate(ctx);
+    assert.equal(b.acc,need-1);
+    ctx.st.clock.t=10.5;
+    onBossDamage(ctx,1);
+    assert.equal(b.acc,0);
+    assert.equal(b.stun,11.8);
+    assert.deepEqual(cues,[{kind:'bossStagger',until:11.8,cancelled:1,charge:true}]);
+    ctx.st.clock.t=11;
+    assert.deepEqual(resolvePatterns(ctx).results,[]);
+    assert.equal(e.z,30);
+  });
+  test(key+' low damage expires, and regular warnings cannot be interrupted from range',()=>{
+    const {ctx,b,e,need}=setup(key);
+    onBossDamage(ctx,need-1);
+    ctx.st.clock.t=11;
+    assert.equal(resolvePatterns(ctx).results[0].ok,true);
+    assert.equal(e.z,16);
+    assert.equal(b.acc,0);
+    const regular=setup(key,'strike');
+    onBossDamage(regular.ctx,need+1);
+    assert.equal(regular.b.acc,0);
+    assert.equal(regular.cues.length,0);
+    regular.e.z=0;
+    regular.b.tele=[];
+    onBossDamage(regular.ctx,regular.contactNeed);
+    assert.deepEqual(regular.cues,[{kind:'bossStagger',until:11.3,cancelled:0}]);
+  });
+}
+
+test('product BR: ordinary early loadouts can break each P01 charge, without a skill or attack boost',async()=>{
+  const { createBattle } = await import('../../assets/battle/runtime.js');
+  const { createProductBattleContent } = await import('../../assets/battle/product.js');
+  const content=await createProductBattleContent();
+  for (const [boss,troops,need] of [
+    ['bboss:mid-lost-giant',10,21],['bboss:desert',40,32],['bboss:desert-king',40,32],
+  ]) {
+    const config={runId:'charge',seed:7,squad:'bsquad:main',
+      stage:{speed:6,rows:[],foes:[],props:[],window:{ahead:96,back:4}},
+      mode:{win:'boss'},initial:{troops},
+      loadout:{specials:[],facilities:[],specialCap:4}};
+    const bt=createBattle({config,content});
+    bt.command({kind:'enterArena',boss,dz:28});
+    let progress=false, blocked=false;
+    for(let i=0;i<900&&!bt.result()&&!blocked;i++){
+      bt.step({tx:0});
+      const window=bt.view().boss?.chargeInterrupt;
+      if(window){
+        assert.equal(window.need,need);
+        assert.ok(window.damage>=0&&window.damage<need);
+        if(window.damage>0) progress=true;
+      }
+      if(bt.cues().some(c=>c.kind==='bossStagger'&&c.charge)){
+        assert.equal(bt.view().boss.chargeInterrupt,null);
+        blocked=true;
+      }
+    }
+    assert.ok(progress,boss+' should show damage progress');
+    assert.ok(blocked,boss+' should be interrupted');
+  }
+});

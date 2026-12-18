@@ -3578,8 +3578,9 @@ export function createRenderer(cvs, opt = {}) {
       if (t < 0.8 && (f60 & 2)) x += 0.12;
     }
     if (!project(view, x, 0, z)) return;
-    if (b.dash && !b.dash.go && b.dash.need > 0) {   // 42절: 돌진 숨 고르기 — 막기까지 깎은 몫을 발밑 고리로(가득 차면 막는다)
-      const u = Math.max(0, Math.min(1, (b.dash.hp0 - b.hp) / b.dash.need));
+    const interrupt = b.chargeInterrupt ?? (b.dash && !b.dash.go ? {need:b.dash.need,damage:b.dash.hp0-b.hp} : null);
+    if (interrupt?.need > 0) {   // Draw only the available charge interrupt window.
+      const u = clamp(interrupt.damage / interrupt.need,0,1);
       const N = 28, d = Math.max(2, Math.round(P.s * 0.22)), cx = P.x, cy = P.y, rx = P.s * 2.4, ry = P.s * 0.8;   // 도트 고리(그림 결에 맞게 사각 점)
       for (let i = 0; i < N; i++) {
         const a = -Math.PI / 2 + (Math.PI * 2 * i) / N;
@@ -5015,6 +5016,8 @@ export function createRenderer(cvs, opt = {}) {
       const t = rec.tele;
       const mark = t.kind === 'summon' || t.shape === 'marker' || t.shape === 'single';
       if (mark || now < t.at - 2 * DT) continue;
+      // For a boss charge only the actual engine success cue may flash the warning as a hit.
+      if (t.source==='boss' && t.kind==='charge' && !(s.bossPatternFired?.[t.pat]>now)) continue;
       const poly = telegraphOutline(t);
       if (poly.length < 3) continue;
       teleHits.push({ poly, at: Math.max(t.at, t.judgeAt ?? t.at), done: false });
