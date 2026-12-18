@@ -79,3 +79,25 @@ test('product BR: ordinary early loadouts can break each P01 charge, without a s
     assert.ok(blocked,boss+' should be interrupted');
   }
 });
+
+test('Charge requirement grows with the fixed level target, not the live force', async()=>{
+  const {chargeInterruptNeed}=await import('../../assets/battle/foes.js');
+  const d=key=>battle.find(x=>x.id==='bboss:'+key).data;
+  const giant=d('mid-lost-giant'), urak=d('desert');
+  assert.equal(chargeInterruptNeed(giant,277),45);
+  assert.equal(chargeInterruptNeed(urak,74),35);
+  assert.equal(chargeInterruptNeed(urak,130),47);
+  assert.equal(chargeInterruptNeed(d('desert-king'),41),32);
+  const { createBattle, restoreBattle } = await import('../../assets/battle/runtime.js');
+  const { createProductBattleContent } = await import('../../assets/battle/product.js');
+  const content=await createProductBattleContent();
+  const config={runId:'tier-snapshot',seed:7,squad:'bsquad:main',
+    stage:{speed:6,rows:[],foes:[],props:[],window:{ahead:96,back:4},star3Troops:277},
+    mode:{win:'boss'},initial:{troops:10},loadout:{specials:[],facilities:[],specialCap:4}};
+  const session=createBattle({config,content});
+  session.command({kind:'enterArena',boss:'bboss:mid-lost-giant',dz:28});
+  for(let i=0;i<900&&!session.view().boss?.chargeInterrupt&&!session.result();i++)session.step({tx:0});
+  const first=session.view().boss?.chargeInterrupt;
+  assert.equal(first?.need,45);
+  assert.deepEqual(restoreBattle({content,checkpoint:session.checkpoint()}).view().boss?.chargeInterrupt,first);
+});

@@ -211,7 +211,9 @@ export function enterArena(ctx, def, x, z, instance = {}) {
  *  squad. Contact-only bosses also expose a separate buildup window during a charge warning. Called by BR for every L2 damage event on the boss (C2/C3 order). */
 const chargePending = b => b.tele.some(x => x.kind === 'charge');
 // Charge has a 1.8 s opportunity, unlike open-ended clash damage. Keep separate thresholds.
-export const chargeInterruptNeed = d => d.stagger?.contactOnly ? Math.ceil(d.stagger.damage * 0.35) : null;
+// Early minimum plus a sublinear rise from the stage's fixed three-star target.
+export const chargeInterruptNeed = (d,star3Troops) => d.stagger?.contactOnly
+  ? Math.ceil(d.stagger.damage * Math.max(.35, .45 * Math.sqrt((star3Troops ?? 0) / 100))) : null;
 export function onBossDamage(ctx, amount) {
   const b = ctx.st.foes.boss;
   if (!b || b.down) return;
@@ -223,7 +225,7 @@ export function onBossDamage(ctx, amount) {
   if (!d.stagger || t + 1e-9 < b.stun) return;
   if (d.stagger.contactOnly && !chargePending(b) && !atClash(ctx, d, b, e)) { b.acc = 0; return; }
   b.acc += amount;
-  const need = (chargePending(b) && chargeInterruptNeed(d)) || d.stagger.damage;
+  const need = (chargePending(b) && chargeInterruptNeed(d,ctx.stage?.star3Troops)) || d.stagger.damage;
   if (b.acc + 1e-9 < need) return;
   b.acc = 0; b.stun = t + d.stagger.time;
   const cancelled = b.tele.length, charge = chargePending(b); b.tele = []; b.rep = null;
