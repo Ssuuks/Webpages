@@ -121,6 +121,8 @@
 
 - **CD01/CD-E03 분석 참고** (보관): [#295](https://github.com/Ssuuks/Webpages/pull/295)의 [AS-IS 70항목 목록](https://github.com/Ssuuks/Webpages/blob/e19dd0fe07553035610945bfa664dd2a9b4237c8/squad/work/combat-design/ASIS-COMBAT-INVENTORY.md)·[전투 규칙 분석](https://github.com/Ssuuks/Webpages/blob/e19dd0fe07553035610945bfa664dd2a9b4237c8/squad/work/combat-design/ASIS-COMBAT.md), [#302](https://github.com/Ssuuks/Webpages/pull/302)의 [E03 인수 색인](https://github.com/Ssuuks/Webpages/blob/e1808e37aee521498abcf3c546594cb3d9ccf6bb/squad/work/combat-design/CD-E03-INPUT.md)을 보존한다. 과거 분석 시점의 참고이며 최신 구현 기준이나 실행 검증으로 간주하지 않는다. 담당: 전투 설계.
 
+- **BR-C 재개발 설계·정산 초안** (비활성/참고): [#274](https://github.com/Ssuuks/Webpages/pull/274)의 [엔진·서사 요구 연결표](https://github.com/Ssuuks/Webpages/blob/9dfeb6030bb1eb3f350f4553bb713c4b9134a193/squad/work/base-remaster/BR-C-ENGINE-PRESERVATION.md)와 [#262](https://github.com/Ssuuks/Webpages/pull/262)의 [정산 코드](https://github.com/Ssuuks/Webpages/blob/0b967e59d137f2aa24bc44d83307ebc95befc867/squad-next/src/domain/settlement.ts)·[시험](https://github.com/Ssuuks/Webpages/blob/0b967e59d137f2aa24bc44d83307ebc95befc867/squad-next/tests/settlement.test.mjs)을 고정 참조로 보존한다. `squad-next/`는 동결된 선택적 재사용 자산, 활성 제품은 `main/squad/`. 정산 적용이나 설계 채택을 의미하지 않으며 필요시 현행 제품 계약에 맞게 별도 검토한다.
+
 ## 1. 지키는 것
 
 | 약속 | 어떻게 지키나 |
