@@ -119,7 +119,7 @@ export function createMatesView(ctx) {
     if (M.sup && P) {
       const lv = supLv(D(), id), st = m ? m.star : 1;
       sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>${P.fxName}: ${notes?.support ?? P.text(lv)}` + (showProgression && st < STAR_MAX ? `<br><em>${st + 1}성: ${P.text(lv + 2)}</em>` : '') +
-        `<br><small>스킬 외침 · “${shout || P.line}” — 솜씨가 터지면 얼굴이 반짝여요</small>` + (rp ? `<br><em>공명 ${m.res}: 원정에서 솜씨 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
+        (notes ? '' : `<br><small>스킬 외침 · “${shout || P.line}” — 솜씨가 터지면 얼굴이 반짝여요</small>`) + (rp ? `<br><em>공명 ${m.res}: 원정에서 솜씨 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
     } else sup.innerHTML = '<b>지원일 때</b>—';
     box.append(lead, sup);
     return box;
