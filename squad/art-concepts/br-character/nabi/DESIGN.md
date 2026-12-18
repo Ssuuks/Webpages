@@ -28,3 +28,10 @@
 - 기존 초상, 제품 납품 상태, 공개 조건 및 runtime binding은 변경하지 않는다. 제품용 crop/anchor/압축/실표시는 별도 검증한다.
 
 - **애니메이션 후처리:** [공통 아트 제작 지침](../../../work/base-remaster/ART-PIPELINE.md#애니메이션-제작용-후처리--2026-12-14-사용자-결정) 및 [animated-webp-cleaner Skill](../../../../.agents/skills/animated-webp-cleaner/SKILL.md) 적용. 승인 Clean 기반 모션의 원본 크기·프레임·시간 유지; 제품 규격·납품 승격은 U02 이후 별도.
+
+## BG3 HD3 도트 원화 — 사용자 지정 (2026-12-18)
+
+- **채택 원본**: [4방향 원본](../../bg3-sd-roster-v2/engine-pilots/nabi/four-direction-source.png) · [전진 걷기 8프레임 원본](../../bg3-sd-roster-v2/engine-pilots/nabi/forward-walk-source.png). 두 파일은 사용자가 업로드한 도트 원화 원본이며 원본 PNG를 보존한다.
+- **HD3 Test Lab 후보**: [파일럿 기록](../../bg3-sd-roster-v2/engine-pilots/nabi/README.md) · [후보 데이터](../../../testlab/bg3-nabi-pilot.js). 팔레트 보정 전진 8프레임을 64×64 원화 셀, 기준점 (32,62)로 정규화한 뒤 HD3 66×66 엔진 셀, 기준점 (33,63)에 패딩해 `hero_nabi` 걷기 슬롯에 연결한다. 엔진 스케일은 3×다.
+- 4방향 시트는 참조용이다. 파일럿은 걷기 8프레임을 교체하고 기존 행동 프레임 7개를 보존한다. 제품 바인딩은 변경하지 않는다.
+- 원본·파생 SHA, 채택 상태와 엔진 매핑은 [제작 manifest](manifest.json)의 `entries` 및 `bg3EnginePilot`에서 관리한다.
