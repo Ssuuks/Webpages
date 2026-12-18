@@ -4,6 +4,35 @@
 
 숫자부대 돌격의 전투용 SD **원화 제작 후보**다. 기존 원화를 비율 변경 없이 작게 줄인 파일이 아니다. 원 캐릭터·장비·게임 ID를 참고해, SD 비율과 전투 시점에 맞춰 다시 그렸다. [#503 승인 기준·원화](https://github.com/Ssuuks/Webpages/pull/503)와 기존 Master/Clean은 교체하지 않는다.
 
+## 영웅 11인 제작 참조 경로
+
+2026-12-18 · BG3 도트 제작 담당은 이 표로 해당 영웅 ID의 실제 입력을 찾는다. 새 제품 에셋맵이나 승인 원장이 아니다. 기존 개별 제작 manifest의 Master/Clean 채택과 [ART-DELIVERY](../ART-DELIVERY.json) 제품 승인/납품/binding을 변경하지 않는다.
+
+- **승인 Clean**: 개별 manifest의 `ADOPTED` + `defaultGenerationReference: true` 파일. 11인 모두 기존 일반 디자인의 제작 입력이며, SD 승인과 별개다.
+- **채택 SD / 지정 입력**: 사용자가 승인하거나 지정한 해당 이미지·영역만 참조한다. #503의 채택 3/4는 비율·스타일 참조이지 정정면/전투 자세 승인이 아니다. #503이 아직 미머지이므로 해당 이미지들은 검증된 고정 commit 링크로 연결한다. 나비는 최신 지정 두 장이 우선한다.
+- **후보**: v5 정면과 무기 개별 시안의 실제 위치를 고정하되, 최신 파일이라는 이유로 승인으로 승격하지 않는다. 정면 자세 승인 전 4방향/8프레임 양산 및 제품 적용은 HOLD. 기존 합격 에셋은 재제작하지 않는다.
+- **미등록**: 파일/승인 증거가 아직 확정되지 않은 상태. 일반 Clean을 SD 승인본으로 부르거나 후보를 자동 채택하지 않는다. 장비 파일 없음/해당 없음은 구분한다.
+
+| 영웅 / 게임 ID | 승인 Clean (일반 디자인) | 채택 SD / 지정 입력 | 정면 SD 후보 (검수용) | 전용 무기·장비 원화 |
+|---|---|---|---|---|
+| 뭉치 / `mungchi` | [Clean](../br-character/mungchi/mungchi-hero-v07-transparent.png) · [manifest](../br-character/mungchi/manifest.json) | 별도 승인 SD 경로 미등록 | [그룹 1](revision-v5/hero-front-1-v5.png) 1번째 | [권총](weapons/01-mungchi.png) · 후보/외형 참조; 확성기는 Clean 소품 |
+| 모루 / `fox` | [Clean](../br-character/moru-sol/moru-fullbody-sol-v07-transparent.png) · [manifest](../br-character/moru-sol/manifest.json) | 별도 승인 SD 경로 미등록 | [그룹 2](revision-v5/hero-front-2-v5.png) 1번째 | [붉은 글러브](weapons/05-moru.png) · 후보/외형 참조 |
+| 보리 / `bori` | [Clean](../br-character/bori/bori-rework-fullbody-v06-transparent.png) · [manifest](../br-character/bori/manifest.json) | 기존 짧은 다리 채택 시트 기록 있음([기존 기록](heroes/index.md)); 정확한 파일 경로 미확인 | [그룹 1](revision-v5/hero-front-1-v5.png) 2번째 | [소형 기관단총](weapons/02-bori.png) · 후보/외형 참조 |
+| 나비 / `nabi` | [Clean](../br-character/nabi/nabi-fullbody-v23-transparent.png) · [manifest](../br-character/nabi/manifest.json) | **지정 입력** [주 참조](revision-v5/nabi-reference-proportions-correction.jpg) 최하단 오른쪽 + [보조 참조](revision-v5/nabi-reference-turnaround.jpg) 두 번째 줄 왼쪽; 이 두 장만 SD 인물 입력 | 그룹 1 및 v5b 나비는 이력/사용 제외; [이전 승인 3/4 상단](https://github.com/Ssuuks/Webpages/blob/a748d7322ff949b26eed9091787697e21864283e/squad/art-concepts/bg3-sd/nabi-v2.png)은 이력 | [저격총](weapons/03-nabi.png) · 후보/외형 참조 |
+| 방울 / `penguin` | [Clean](../br-character/penguin/penguin-fullbody-v07-transparent.png) · [manifest](../br-character/penguin/manifest.json) | [채택 3/4 하단 방울](https://github.com/Ssuuks/Webpages/blob/a748d7322ff949b26eed9091787697e21864283e/squad/art-concepts/bg3-sd/penguin-v2.png) (#503, 미머지) | [그룹 2](revision-v5/hero-front-2-v5.png) 2번째 | 별도 무기 파일 없음 · Clean의 무전기/포격 호출 |
+| 쪽지 / `cat` | [Clean](../br-character/cat/cat-fullbody-v14-transparent.png) · [manifest](../br-character/cat/manifest.json) | 별도 승인 SD 경로 미등록 | [그룹 2](revision-v5/hero-front-2-v5.png) 3번째 | [나무 석궁](weapons/06-jjokji.png) · 후보/외형 참조 |
+| 이슬 / `sprite` | [Clean](../br-character/sprite/sprite-fullbody-v08-transparent.png) · [manifest](../br-character/sprite/manifest.json) | 별도 승인 SD 경로 미등록 | [그룹 2](revision-v5/hero-front-2-v5.png) 4번째 | 해당 없음 · 뿌리 기술, 총기 추가 금지 |
+| 영차 / `newt` | [Clean](../br-character/newt/newt-fullbody-v08-transparent.png) · [manifest](../br-character/newt/manifest.json) | 몽키스패너 외형/공격 장비 사용자 확정; SD 전신 별도 승인 미확인 | [단독 몽키스패너 보정안](revision-v5/hero-yeongcha-front-v5.png); 그룹 3의 빠루 안 사용 금지 | [몽키스패너](weapons/07-yeongcha.png) · 확정 외형 참조 |
+| 짤랑 / `puppy` | [Clean](../br-character/puppy/puppy-fullbody-v04-transparent.png) · [manifest](../br-character/puppy/manifest.json) | [채택 3/4 상단 짤랑](https://github.com/Ssuuks/Webpages/blob/a748d7322ff949b26eed9091787697e21864283e/squad/art-concepts/bg3-sd/puppy-click-v2.png) (#503, 미머지) | [그룹 3](revision-v5/hero-front-3-v5.png) 2번째 | 해당 없음 · 침식 트랩, 총기 추가 금지 |
+| 으뜸 / `eutteum` | [Clean](../br-character/eutteum/eutteum-fullbody-v07-transparent.png) · [manifest](../br-character/eutteum/manifest.json) | 별도 승인 SD 경로 미등록 | [단독 v5b 양손 보정안](revision-v5/hero-eutteum-front-v5b.png); 그룹 1 및 v5a는 이력 | [충격탄 장비](weapons/04-eutteum.png) · 후보/외형 참조 |
+| 딸깍 / `click` | [Clean](../br-character/click/click-fullbody-v15-transparent.png) · [manifest](../br-character/click/manifest.json) | [채택 3/4 하단 딸깍](https://github.com/Ssuuks/Webpages/blob/a748d7322ff949b26eed9091787697e21864283e/squad/art-concepts/bg3-sd/puppy-click-v2.png) (#503, 미머지) | [그룹 3](revision-v5/hero-front-3-v5.png) 3번째 | 해당 없음 · 음공, 총기/확성기 추가 금지 |
+
+### 신규 SD 원화 3종의 등록 방법
+
+- 기본형(캐릭터 SD), 전용 무기/공구 단독, 전용 무기를 든 전투형(SD)은 별도 결과물로 유지한다. 전투형은 4방향 도트와 구분한다. 별도 물리 무기가 없는 영웅은 무기 파일을 억지로 생성하지 않으며 전투형은 실제 기술 표현을 따른다.
+- 신규 개별 원본은 이 폴더의 `heroes/<게임 ID>/basic-vNN.png`, `heroes/<게임 ID>/weapon-vNN.png`, `heroes/<게임 ID>/combat-vNN.png`에 버전별로 보존하는 경로를 사용한다. 이는 향후 등록 규칙이며 현재 존재/승인한 파일이 아니다. 기존 `revision-v5/` 그룹과 `weapons/` 원본은 이동·복제하지 않는다.
+- 등록 시 이 표에서 기본형/무기/전투형의 실제 파일 링크, 승인 여부 및 근거를 갱신하고 승인/후보 링크를 분리한다. 미등록은 그대로 표시한다. 승인된 파일을 새로운 후보로 덮어쓰지 않는다. 4방향 V3 및 전진 사격 8프레임 V1은 [제작 표준](../../work/product-design/BG3-SPRITE-PRODUCTION-STANDARD.md)을 따른다.
+
 ## 원화 → 도트 전환 게이트
 
 1. 일반 원화에서 얼굴·헤어·복식·장비·식별 실루엣을 참조한다. **N:1 축소본은 SD 원화 납품으로 보지 않는다.**
@@ -18,7 +47,7 @@
 | 범위 | 검수판 | 원본·ID |
 |---|---|---|
 | 아군 병과·차량 | [앞·뒤 검수판](allies/BG3-SD-아군-검수판.jpg) | [범위와 ID](allies/INDEX.md) |
-| 영웅 | [비교 1](heroes/heroes-v2-review-1.jpg) · [비교 2](heroes/heroes-v2-review-2.jpg) | [나머지 7인 후보](heroes/index.md), [승인 4인 #503](https://github.com/Ssuuks/Webpages/pull/503) |
+| 영웅 | [비교 1](heroes/heroes-v2-review-1.jpg) · [비교 2](heroes/heroes-v2-review-2.jpg) | [나머지 7인 후보](heroes/index.md), [채택 4인 #503](https://github.com/Ssuuks/Webpages/pull/503) · [11인별 참조 경로](#영웅-11인-제작-참조-경로) |
 | 일반·특수 적 18종 | [5분류 전후 비교](enemies/BG3-05-enemies-before-after-v2.jpg) | [원본과 ID](enemies/README.md) |
 | C1 보스 18형태 | [P01–P03](bosses/review-1.jpg) · [P04–P06](bosses/review-2.jpg) | [원본과 ID](bosses/README.md) · [ID 매핑](bosses/manifest.json) |
 | 시설·오브젝트·게이트·지역 | [시설/장애물](field/BG3-07-review-1.jpg) · [게이트/판정 표현](field/BG3-07-review-2.jpg) · [지역 소품](field/BG3-07-review-3.jpg) · [지형](field/BG3-07-review-4.jpg) | [11개 원본 시트](field/README.md) · [ID 매핑](field/sheet-index.json) |
