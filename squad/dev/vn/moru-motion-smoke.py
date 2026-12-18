@@ -44,6 +44,9 @@ with sync_playwright() as pw:
         }""")
         assert outcome.endswith('join_fox')
         page.goto(base, wait_until='domcontentloaded')
+        start = page.get_by_role('button', name='게임 시작', exact=True)
+        page.wait_for_function("window.__squad?.mode === 'landing'")
+        if start.is_visible(): start.tap()
         line = page.locator('#storyVN .vn-text')
         expect(line).to_contain_text('좀비 하나가 달려든다')
         assert not requests
@@ -61,6 +64,8 @@ with sync_playwright() as pw:
         expect(player.locator('.vn-actor')).to_be_visible()
         page.unroute(pattern)
         page.reload(wait_until='domcontentloaded')
+        page.wait_for_function("window.__squad?.mode === 'landing'")
+        if start.is_visible(): start.tap()
         expect(clip).to_be_visible()
         # Bottom 120/640 band is cropped: the box shows the top 360x520 of the 360x640 source.
         size = clip.evaluate('box => {const img=box.querySelector("img"),r=box.getBoundingClientRect(),i=img.getBoundingClientRect();return [img.naturalWidth,img.naturalHeight,Math.round(1000*r.width/r.height),Math.round(1000*r.height/i.height),i.top===r.top]}')

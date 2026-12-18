@@ -26,7 +26,7 @@ const VN_ART = {
     'camp', 'prologue-awakening', 'mask', 'town-plaza', 'town-hq', 'town-campfire', 'procession', 'campfire', 'festival', 'dawn',
   ])].map(key => [key, `./assets/town/story-${key}.webp`])),
   mungchi: JOIN_ART.mungchi.still,
-  'scene.c1-p01.join.fox.cg.motion': './assets/town/story-moru-first-meeting-v10.webp',
+  'scene.c1-p01.join.fox.cg.motion': Object.freeze({clip:'./assets/town/story-moru-first-meeting-v10.webp',cut:120/640}),
 };
 
 // Ordinary C1 story beats share the VN screen; tapes, rewards and C2 retain

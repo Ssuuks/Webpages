@@ -23,8 +23,7 @@ if(mode==='reload'){
 const el=id=>document.getElementById(id);
 const grid=[];
 el('levelGrid').appendChild=b=>{grid.push(b);return b;};
-const level=()=>{const b=grid.findLast(b=>b.className==='lv');assert.ok(b,'actual level button');return b;};
-const clickLevel=()=>level().__fire('click');
+const clickStart=()=>el('landingPlay').__fire('click');
 const tapStory=(skip=false)=>el('scrStory').__fire('click',{target:{closest:q=>skip&&q==='#storySkip'?{}:null}});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let frames=0;
@@ -41,10 +40,10 @@ const sq=globalThis.__squad;
 const game=()=>sq.app.game();
 const noBattle=()=>{assert.equal(sq.app.active(),null);assert.notEqual(sq.mode,'card');assert.notEqual(sq.mode,'play');};
 await wait(()=>sq.mode==='landing','landing');
-el('landingPlay').__fire('click');
+clickStart();
 if(mode!=='normal'){
   // Dispatch immediately in the same turn; also simulate rapid repeat input.
-  for(let i=0;i<5;i++){clickLevel();noBattle();}
+  for(let i=0;i<5;i++){clickStart();noBattle();}
 }
 await wait(()=>game().app.sceneSession?.occurrenceId==='prologue'&&!el('scrStory').hidden,'prologue visible');
 noBattle();
@@ -52,19 +51,19 @@ if(mode==='reload'){
   assert.equal(game().app.sceneSession.sessionId,'reload-prologue');
   assert.equal(game().app.sceneSession.cursor,1);
 }
-for(let i=0;i<5;i++){clickLevel();noBattle();}
+for(let i=0;i<5;i++){clickStart();noBattle();}
 if(mode==='normal'){
   for(let i=0;i<300&&!game().scene.history.prologue;i++){
-    tapStory();await sleep(10);noBattle();
+    tapStory();await sleep(10);if(!game().scene.history.prologue)noBattle();
   }
 }else tapStory(true);
 await wait(()=>game().scene.history.prologue&&!game().app.sceneSession&&!game().app.sceneRoute,'durable completion');
 assert.equal(game().scene.history.prologue.read,mode==='normal');
 assert.equal(game().scene.history.prologue.skipped,mode!=='normal');
-if(sq.mode==='title')clickLevel();
-await wait(()=>sq.mode==='card'||sq.mode==='play','sortie after VN');
 await wait(()=>sq.mode==='play','first battle');
 assert.equal(sq.app.active()?.kind,'battle');
+assert.equal(sq.app.active()?.payload?.L,1);
+assert.equal(grid.length,0,'fresh entry must never render the map');
 assert.equal(sq.data.town.day,1);
 assert.equal(game().app.sceneSession,null);
 assert.equal(game().app.sceneRoute,null);

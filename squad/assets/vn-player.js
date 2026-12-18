@@ -11,10 +11,10 @@ export function warmImage(src) {
   if (hit) { held.delete(src); held.set(src, hit); return hit.ready; }
   const img = new Image();
   img.decoding = 'async';
-  const loaded = new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; });
+  const loaded = new Promise((resolve) => { img.onload = () => resolve(true); img.onerror = () => resolve(false); });
   img.src = src;
-  const ready = (typeof img.decode === 'function' ? img.decode().catch(() => loaded) : loaded)
-    .then(() => true, () => { if (held.get(src)?.img === img) held.delete(src); return false; });
+  const ready = (typeof img.decode === 'function' ? img.decode().then(() => true, () => loaded) : loaded)
+    .then(ok => { if (!ok && held.get(src)?.img === img) held.delete(src); return ok; });
   const entry = { img, ready, done: false };
   ready.then(() => { entry.done = true; });
   held.set(src, entry);
@@ -186,6 +186,10 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = 'ë
     speakFrame=frame;
     if(code!==visualKey){
       visualKey=code;
+      // The previous still may stay while decoding, but a motion belongs only to its own beat.
+      stage.querySelector('.vn-clip')?.remove();
+      stage.classList.remove('vn-clip-on');
+      dropClip();
       const bg=v?.background, cg=v?.cg;
       const next=document.createDocumentFragment(), starts=[];
       if(bg!=='black')picture('vn-bg',bg,null,null,next,starts);
@@ -228,7 +232,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = 'ë
     markSpeaker();
   }
   function playClip(clip, code) {
-    const src=clipSrc(clip), cut=typeof clip?.cut==='number'?clip.cut:CLIP_CUT;
+    const src=clipSrc(clip), cut=typeof clip?.cut==='number'?clip.cut:0;
     if(!src)return;
     const box=document.createElement('div'), img=document.createElement('img');
     box.className='vn-clip';box.hidden=true;box.setAttribute('aria-hidden','true');
@@ -243,7 +247,10 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = 'ë
       box.hidden=false;stage.classList.add('vn-clip-on');
     };
     img.onload=show;
-    img.onerror=()=>{box.remove();stage.classList.remove('vn-clip-on');dropClip();};
+    img.onerror=()=>{
+      if(destroyed||visualKey!==code||!box.isConnected)return;
+      box.remove();stage.classList.remove('vn-clip-on');dropClip();
+    };
     void warmClip(src).then(blob=>{
       if(destroyed||visualKey!==code||!box.isConnected)return;
       // A fresh blob URL starts the native WebP animation at its first frame.

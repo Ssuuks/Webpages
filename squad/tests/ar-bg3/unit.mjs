@@ -297,3 +297,16 @@ test('HR2 only reserves one front-center visual slot, with or without enlarged t
     }
   }
 });
+
+test('arithmetic gate panels match the title mark while gameplay valence stays separate',async()=>{
+  const {gatePanelStyle}=await import('../../assets/render.js');
+  const {cellGood}=await import('../../assets/core.js');
+  const tone=(op,v)=>gatePanelStyle({op,v}).hex;
+  assert.deepEqual([tone('add',3),tone('add',-3),tone('div',2),tone('mul',2)],
+    ['#3E8BEA','#E8384F','#E1BE32','#259957']);
+  assert.equal(tone('add',0),'#9696AF');
+  assert.equal(tone('mul',1),tone('mul',2));
+  assert.notEqual(tone('div',2),tone('unit',1));
+  assert.equal(cellGood({op:'div',v:2}),-1);
+  assert.equal(cellGood({op:'mul',v:1}),0);
+});
