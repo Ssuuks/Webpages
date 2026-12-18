@@ -1,0 +1,121 @@
+{
+  "id": "mid-conductor",
+  "subjectId": "bboss:mid-conductor",
+  "name": "악단 지휘자",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/bosses/06-gomgom-v2.png (정면 중간보스 왼쪽)",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 130211,
+      "sha256": "f93227b1f54ece98d6736cbd0e43c494ca03bd7aaf542982da0ae32aedc8dd3d",
+      "gitBlobSha": "62562620829fc3501e491e2ce9cb2154348ef392",
+      "size": [
+        361,
+        369
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 152706,
+      "sha256": "010fb7a977becff090dfee74dc56f5bf98bae874c13653a343b8cf378872e49e",
+      "gitBlobSha": "850e5ebf26182242c500be51a8d02026660798e9",
+      "size": [
+        376,
+        369
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 1709584,
+      "sha256": "6c293745181acfe8d774b277d63fc0f96b58e704d3c6c3513b1c5089bd01ed80",
+      "gitBlobSha": "43a510e775a363b22dd994e6012257638870e355",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      362,
+      351
+    ],
+    [
+      362,
+      0,
+      723,
+      351
+    ],
+    [
+      723,
+      0,
+      1085,
+      351
+    ],
+    [
+      1085,
+      0,
+      1448,
+      351
+    ],
+    [
+      0,
+      351,
+      366,
+      717
+    ],
+    [
+      366,
+      351,
+      726,
+      717
+    ],
+    [
+      726,
+      351,
+      1087,
+      717
+    ],
+    [
+      1087,
+      351,
+      1448,
+      717
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 19,
+  "reviewNote": "정면 모션 후보. 실제 판정·타격 시점·게임 내 크기는 미연동.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

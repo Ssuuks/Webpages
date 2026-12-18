@@ -1,0 +1,121 @@
+{
+  "id": "park",
+  "subjectId": "bboss:park",
+  "name": "곰곰이",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/bosses/06-gomgom-v2.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 129214,
+      "sha256": "3cbe20f1a973de097336ac4f5c7df6a5b3ddea7e6e385c08710d4f0d7ff1d68b",
+      "gitBlobSha": "c0b0489db6cb80544ae59176c3756dc95ac1b62b",
+      "size": [
+        378,
+        381
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 125962,
+      "sha256": "c7422a0e11c95c22c1f8540518cd8f0adfd34193e8ce222a4e9fbb0cb17a4d04",
+      "gitBlobSha": "e2875e9179e28abc7da7cef7ed946fc24149b42b",
+      "size": [
+        342,
+        381
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 1581793,
+      "sha256": "b72adeeefec0f506fdc01d7f3209dd3cbb0aa05fb9e8298ca6dd8a83a063c75e",
+      "gitBlobSha": "fd99c96211d2d5f14e0292b4fb6b0e624e4dbb40",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      374,
+      351
+    ],
+    [
+      374,
+      0,
+      712,
+      351
+    ],
+    [
+      712,
+      0,
+      1058,
+      351
+    ],
+    [
+      1058,
+      0,
+      1448,
+      351
+    ],
+    [
+      0,
+      351,
+      386,
+      705
+    ],
+    [
+      386,
+      351,
+      710,
+      705
+    ],
+    [
+      710,
+      351,
+      1055,
+      705
+    ],
+    [
+      1055,
+      351,
+      1448,
+      705
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 18,
+  "reviewNote": null,
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

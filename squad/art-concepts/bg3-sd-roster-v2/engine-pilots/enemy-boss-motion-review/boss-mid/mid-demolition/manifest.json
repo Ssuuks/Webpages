@@ -1,0 +1,121 @@
+{
+  "id": "mid-demolition",
+  "subjectId": "bboss:mid-demolition",
+  "name": "철거 작업자",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/bosses/03-jangchang-v2.png (정면 중간보스 왼쪽)",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 150993,
+      "sha256": "dc58f8a8373e47ce4e7c1188ef0ce34f502d1ce82267653bb635778d66c25b23",
+      "gitBlobSha": "c98a0ba2eeb83b03c13ee83257595eb66b4f200d",
+      "size": [
+        353,
+        386
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 150085,
+      "sha256": "ec5982144ff689d4a2db1413e80a00a4807752cdd0fe6aa5752b67ec8b69cc16",
+      "gitBlobSha": "e8dfb79a546068bd74a63bf5540d7f0bb1ba40c0",
+      "size": [
+        362,
+        386
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 1888356,
+      "sha256": "e13a2601e5ba207cb5edaa4f69dea5ca3599704f1e10cc13988ced4c54b9e0ef",
+      "gitBlobSha": "71c2fb9e0d5ce52f19227012a8d3399e742bdbe7",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      360,
+      329
+    ],
+    [
+      360,
+      0,
+      717,
+      329
+    ],
+    [
+      717,
+      0,
+      1077,
+      329
+    ],
+    [
+      1077,
+      0,
+      1448,
+      329
+    ],
+    [
+      0,
+      329,
+      381,
+      700
+    ],
+    [
+      381,
+      329,
+      736,
+      716
+    ],
+    [
+      736,
+      329,
+      1090,
+      700
+    ],
+    [
+      1090,
+      329,
+      1448,
+      700
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 13,
+  "reviewNote": "정면 모션 후보. 실제 판정·타격 시점·게임 내 크기는 미연동.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

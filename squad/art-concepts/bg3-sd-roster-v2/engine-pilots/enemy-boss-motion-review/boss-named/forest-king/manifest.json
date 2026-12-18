@@ -1,0 +1,121 @@
+{
+  "id": "forest-king",
+  "subjectId": "bboss:forest-king",
+  "name": "진 뽀글이",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/bosses/04-bogeul-v2.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 203538,
+      "sha256": "af008eb98a69997279d781ba60c96e812b94d4878392d26b93aa3c88a6a6ddd9",
+      "gitBlobSha": "4151ca5f56d7ed298af4d7ae77e21961034a01b1",
+      "size": [
+        379,
+        364
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 228885,
+      "sha256": "d4dd8ad21700fadd36d212d167bdbb299eb44ad2ad7547cb4d9ac2ba819e1d55",
+      "gitBlobSha": "11f807291ce2533b10962c3323f5432d8fe49e9c",
+      "size": [
+        375,
+        364
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 2624322,
+      "sha256": "be005c97c534d6889817c898a0bb9741281243977ff3a16f6b5e13fd550b662e",
+      "gitBlobSha": "f487d42feed05bbd5b3f2f4a86d3416df7980715",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      375,
+      371
+    ],
+    [
+      375,
+      0,
+      716,
+      371
+    ],
+    [
+      716,
+      0,
+      1084,
+      371
+    ],
+    [
+      1084,
+      0,
+      1448,
+      371
+    ],
+    [
+      0,
+      371,
+      382,
+      722
+    ],
+    [
+      382,
+      371,
+      725,
+      722
+    ],
+    [
+      725,
+      371,
+      1060,
+      722
+    ],
+    [
+      1060,
+      371,
+      1448,
+      722
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 11,
+  "reviewNote": null,
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

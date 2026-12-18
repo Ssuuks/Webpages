@@ -1,0 +1,121 @@
+{
+  "id": "city-king",
+  "subjectId": "bboss:city-king",
+  "name": "진 와장창",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/bosses/03-jangchang-v2.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 236819,
+      "sha256": "b869c60f4d782d9ad74923d12fe73453ed66880891bea158ad702ae0c25afcb4",
+      "gitBlobSha": "dfa687318ca611a384b920979105f3a910f2a7b6",
+      "size": [
+        443,
+        443
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 234465,
+      "sha256": "6890acad4614ec6ca3ed518cf65f462e826bbdb22b02d61579a894ff6684ce4b",
+      "gitBlobSha": "a7a2b029d381798cd24e881209adcd5be1bc0525",
+      "size": [
+        443,
+        444
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 1940554,
+      "sha256": "dc68eec8b620684ab6ddcd13c9a400d20c332c36473e67ccd1cb17e3e803df68",
+      "gitBlobSha": "762a21473901ea123cce86fe1423a19c2da7e3a7",
+      "size": [
+        1774,
+        887
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    2
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      443,
+      443
+    ],
+    [
+      443,
+      0,
+      887,
+      443
+    ],
+    [
+      887,
+      0,
+      1330,
+      443
+    ],
+    [
+      1330,
+      0,
+      1774,
+      443
+    ],
+    [
+      0,
+      443,
+      443,
+      887
+    ],
+    [
+      443,
+      443,
+      887,
+      887
+    ],
+    [
+      887,
+      443,
+      1330,
+      887
+    ],
+    [
+      1330,
+      443,
+      1774,
+      887
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": null,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 20,
+  "reviewNote": "보라 비콘과 현수막 유지, 중앙 받침 접지 확인.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}
