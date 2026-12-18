@@ -403,7 +403,8 @@ export function createGround() {
         const src = Math.max(0, Math.min(skyRows - 1, Math.floor((y - sy) / pixelScale)));
         const row = y * BW;
         if (src === lastSrc) { u32.copyWithin(row, row - BW, row); continue; }
-        for (let x = 0; x < BW; x++) u32[row + x] = sky[src * skyW + Math.floor(x / pixelScale)];
+        // 원본 한 칸 = 실제 pixelScale칸(정수 배율) — 칸마다 나눗셈 없이 같은 값을 펼친다
+        for (let x = 0, i = src * skyW; x < BW; i++) { const c = sky[i], e = x + pixelScale < BW ? x + pixelScale : BW; while (x < e) u32[row + x++] = c; }
         lastSrc = src;
       }
     }
@@ -459,12 +460,13 @@ export function createGround() {
       } else {
         for (let c = 0; c < NC; c++) { rA[c] = cols[c]; rB[c] = cols[c]; }
       }
-      // 모래(땅)
-      fillPat(u32, row, 0, BW, G1, mask);
       // BG3: restrain roadside texture to near rows, sampled at half the road rate.
       // Road, curbs, warnings and game geometry are painted/handled afterwards.
       const shoulder = p.btRoad?.shoulderColors;
-      if (shoulder && hiQ && s > 5 && span < 1.15) {
+      const shoulderRow = !!shoulder && hiQ && s > 5 && span < 1.15;
+      // 모래(땅). 길가 판을 까는 줄은 [0,left)·[right,BW)를 길가 판이, [left,right)를 연석·도로가 빈틈없이 덮으므로 건너뛴다
+      if (!shoulderRow) fillPat(u32, row, 0, BW, G1, mask);
+      if (shoulderRow) {
         const { indices, w: tw, h: th } = p.btRoad;
         const rate = tw / (4 * ROAD), dx = rate / s;
         const left = Math.max(0, Math.min(BW, R(cx + (-ROAD - 0.45 - vx) * s)));
@@ -476,10 +478,12 @@ export function createGround() {
         for (let edge = 0; edge < 2; edge++) {
           const a = edge ? right : 0, b = edge ? BW : left;
           let fx = begin + a * dx;
+          let ptx = -1, color = 0;
           for (let x = a; x < b; x += step, fx += dx * step) {
             const tx = Math.floor(fx) & (tw - 1); // BG3 shoulder texture is 64×64.
-            const color = shoulder[indices[tileRow + tx] * 5 + fog];
-            for (let i = x; i < Math.min(b, x + step); i++) u32[row + i] = color;
+            if (tx !== ptx) { ptx = tx; color = shoulder[indices[tileRow + tx] * 5 + fog] | 0; }
+            const e = x + step < b ? x + step : b;
+            for (let i = x; i < e; i++) u32[row + i] = color;
           }
         }
       }
@@ -501,23 +505,27 @@ export function createGround() {
       // 도로 + 속도감 띠(4u)
       const xRL = cx + (-ROAD - vx) * s, xRR = cx + (ROAD - vx) * s;
       const roadHaze = p.farRoadApproach && fogK >= p.roadHazeStart;
+      // AP-BT 반복 도로(아래)가 찍히는 줄은 단색 도로 [x0,x1)를 그대로 다시 덮으므로 단색 칠하기를 건너뛴다
+      const btRow = !!p.btRoad && !roadHaze && s > 5 && span < (2 * ROAD / p.btRoad.h) * 2;
       if (roadHaze) {
         const x0 = Math.max(0, Math.min(BW, R(xRL))), x1 = Math.max(0, Math.min(BW, R(xRR)));
         const shade = Math.max(0, Math.min(32, R(32 * (fogK - p.roadHazeStart) / (1 - p.roadHazeStart))));
         if (x1 > x0) u32.fill(p.farRoadApproach[shade], row + x0, row + x1);
-      } else {
+      } else if (!btRow || Math.min(BW, R(xRR)) <= Math.max(0, R(xRL))) {
         seg(u32, row, BW, R(xRL), R(xRR), span < 1.6 ? ((Math.floor(wz / 4) & 1) ? ROAD2 : ROAD1) : ROADMIX, mask);
       }
       // AP-BT 반복 도로: 월드 좌표로 찍는다(먼 줄은 기존 단색 — 픽셀보다 잘게 떨리지 않게)
-      if (p.btRoad && !roadHaze && s > 5 && span < (2 * ROAD / p.btRoad.h) * 2) {
+      if (btRow) {
         const { indices, colors, w: tw, h: th } = p.btRoad;
         const ty = ((Math.floor((wz * th) / (2 * ROAD)) % th) + th) % th;
         const fog = Math.max(0, Math.min(4, Math.round(fogK * 4)));
         const x0 = Math.max(0, R(xRL)), x1 = Math.min(BW, R(xRR)), k = tw / (2 * ROAD * s), base = ty * tw;
         let fx = (vx + (x0 + 0.5 - cx) / s + ROAD) * (tw / (2 * ROAD));   // 줄마다 한 번 — 칸 좌표는 x에 대해 1차라 더해 가기만 한다
+        let ptx = -1, color = 0;   // 가까운 줄은 한 칸이 여러 픽셀 — 칸이 바뀔 때만 색을 찾는다
         for (let x = x0; x < x1; x++, fx += k) {
           const tx = fx < 0 ? 0 : fx >= tw ? tw - 1 : fx | 0;
-          u32[row + x] = colors[indices[base + tx] * 5 + fog];
+          if (tx !== ptx) { ptx = tx; color = colors[indices[base + tx] * 5 + fog] | 0; }   // Int32(작은 정수) — 불투명 색이라 상자에 담기지 않는다
+          u32[row + x] = color;
         }
       }
       // 지역 후보의 어두운 입자만 월드 격자에 찍는다. 기존 도로색·연석·점선·안개 유지.

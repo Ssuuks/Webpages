@@ -7,6 +7,11 @@
 .vn-stage.vn-black:after{background:none}
 .vn-bg,.vn-cg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .vn-cg{object-fit:contain;background:#0b1320}
+/* The inset fits the space between the controls and the speaker nameplate. */
+.vn-motion-area{position:relative;grid-row:1;z-index:3;display:grid;place-items:center;min-height:0;margin:calc(var(--vn-actor-top) + .3rem) .65rem 2rem;container-type:size;pointer-events:none}
+.vn:has(.vn-motion-area:not([hidden])) .vn-actor.vn-speaking{visibility:hidden}
+/* 270×480 source: display top 270×360; do not rescale the clip to fill the stage. */
+.vn-motion-window{display:block;width:min(43vw,10.6rem,56.25cqh);aspect-ratio:3/4;box-sizing:border-box;object-fit:cover;object-position:center top;border:1px solid #d8bb7a;border-radius:.35rem;background:#091321;box-shadow:0 4px 12px #091321a8}
 .vn-stage:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,#081020eb 0%,#0a14257a 20%,transparent 47%,transparent 88%,#10182b55 100%);pointer-events:none}
 /* Full original portraits share one size envelope, independent of cast count.
    The dialogue panel overlays the lower body instead of clipping the artwork. */
@@ -75,3 +80,11 @@
 .vn-log header>strong{display:flex;align-items:center;gap:.55rem;font-family:Georgia,"Noto Serif KR",serif;font-size:1.25rem;color:#ffe0a4}
 .vn-log header>strong:before{content:"";width:2.5rem;height:2.5rem;background:url("./vn-ui/archive-seal.svg") center / contain no-repeat}
 .vn-log-list p{margin:.4rem 0;padding:.7rem 1rem;background:url("./vn-ui/record-card.svg") center / 100% 100% no-repeat;border:0}
+/* Shown only while the first picture of a scene is still decoding (vn-player LOADING_AFTER). */
+.vn.vn-loading .vn-stage:before{content:"불러오는 중…";position:absolute;left:50%;top:calc(var(--vn-actor-top) + .5rem);transform:translateX(-50%);z-index:3;padding:.35rem .9rem;border-radius:999px;background:#0b1320c7;color:#fff9eb;font-size:.875rem;letter-spacing:.02em;pointer-events:none}
+/* One-shot motion clip: the bottom band of the source is cropped; top-anchored under the
+   top controls, sized to the stage without distortion. The dialogue panel overlays it as for actors. */
+.vn-stage{container-type:size}
+.vn-clip{position:absolute;z-index:1;left:50%;top:var(--vn-actor-top);overflow:hidden;transform:translateX(-50%);aspect-ratio:var(--clip-ratio,.6923);width:min(100cqw,calc((100cqh - var(--vn-actor-top)) * var(--clip-ratio,.6923)));background:#0b1320;box-shadow:0 .4rem 1.6rem #0009}
+.vn-stage.vn-clip-on .vn-actor,.vn-stage.vn-clip-on .vn-cg{visibility:hidden}
+.vn-clip img{position:absolute;top:0;left:0;display:block;width:100%;height:var(--clip-full,123.0769%);object-fit:fill}

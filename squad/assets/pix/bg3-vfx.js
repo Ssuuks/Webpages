@@ -33,8 +33,26 @@ function tintRamp(base,opt){
   return base.map((c,i)=>{const t=i/(base.length-1);return t<=.6?mix(dark,main,t/.6):mix(main,core,(t-.6)/.4);});
 }
 function effectDuration(key,opt={}){return Number.isFinite(opt.duration)&&opt.duration>0?opt.duration:defs[key]?.[2]??0;}
+/* Muzzle-flash shape cache (performance only). The non-tank flash body and embers depend only on
+ * (key, phase, seed, palette), not on continuous age, so the per-pixel lobe search runs once per shape and
+ * later frames replay the very same fillRect calls (same integers, colours and order) under the live transform.
+ * Continuous parts (residual puffs, rotation, position, alpha) are still drawn every frame. */
+const FLASH_SHAPES=new Map(), FLASH_SHAPES_MAX=384;
+function flashShape(id,pal,build){
+  let e=FLASH_SHAPES.get(id);
+  if(e){FLASH_SHAPES.delete(id);FLASH_SHAPES.set(id,e);return e;}
+  const xy=[],ci=[];let ok=true;
+  build((x,y,w,h,c)=>{const i=pal.indexOf(c);if(i<0)ok=false;xy.push(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));ci.push(i);});
+  if(!ok)return null;
+  e={xy:Int16Array.from(xy),ci:Uint8Array.from(ci)};
+  if(FLASH_SHAPES.size>=FLASH_SHAPES_MAX)FLASH_SHAPES.delete(FLASH_SHAPES.keys().next().value);
+  FLASH_SHAPES.set(id,e);
+  return e;
+}
+function replayShape(g,e,pal){const {xy,ci}=e;let last=-1;for(let i=0,j=0;j<ci.length;i+=4,j++){const c=ci[j];if(c!==last){g.fillStyle=pal[c];last=c;}g.fillRect(xy[i],xy[i+1],xy[i+2],xy[i+3]);}}
 function draw(g,key,x,y,p=0,opt={}){if(!defs[key]||p<0||p>1)return;const C=semanticColors(opt);let k=opt.scale??1,seed=opt.seed??0;g.save();g.translate(Math.round(x+(opt.offsetX??0)),Math.round(y+(opt.offsetY??0)));g.rotate(opt.angle??0);g.scale(k,k);g.globalAlpha*=opt.alpha??1;
-const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))};
+let sink=null;
+const rect=(x,y,w,h,c)=>{if(sink){sink(x,y,w,h,c);return;}g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))};
 const poly=(points,c)=>{g.fillStyle=c;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(Math.round(x),Math.round(y)):g.moveTo(Math.round(x),Math.round(y)));g.closePath();g.fill()};
 // scanline disks keep the stepped pixel silhouette at native resolution
 const disk=(x,y,r,c,sy=1)=>{r=Math.max(1,Math.round(r));for(let j=-r;j<=r;j++){let w=Math.floor(Math.sqrt(r*r-j*j));rect(x-w,y+j*sy,2*w+1,Math.max(1,sy),c)}};
@@ -168,6 +186,7 @@ case'muzzle':case'shotgunFlash':case'heavyFlash':{
   const m=wide?1.55:heavy?1.45:1, spread=wide?1.38:heavy?.88:.72;
   const phase=Math.min(5,Math.floor(p*6)), R=(wide?17:heavy?22:15);
   const pal=tintRamp(['#a53b20','#ed6724','#ffa234','#ffe05e','#fff3b0','#fffef1'],opt);
+  const body=()=>{
   const paths=[];
   const count=wide?8:heavy?7:5;
   for(let i=0;i<count;i++){
@@ -209,6 +228,9 @@ case'muzzle':case'shotgunFlash':case'heavyFlash':{
     let col=pal[Math.max(0,Math.min(5,5-phase+Math.floor(rand(i*21+seed)*2)))];
     line(xx,yy,xx-Math.sin(a)*(phase<4?3:1),yy+Math.cos(a)*(phase<4?3:1),col,1);
   }}
+  };
+  const shape=flashShape(key+'|'+phase+'|'+seed+'|'+pal.join(),pal,emit=>{sink=emit;try{body();}finally{sink=null;}});
+  if(shape)replayShape(g,shape,pal);else body();
   // Torn gas front leaves small dark puffs, which continue in gunMuzzle's residual smoke.
   if(phase>=3){for(let i=0;i<4;i++){
     let a=(rand(seed*11+i*13)-.5)*2, d=R*(.22+rand(i*7+seed)*.5)*p;
