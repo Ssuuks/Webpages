@@ -485,6 +485,8 @@ body :is(#resumeCard,#scrSet,#scrLog) :is(#resumeDrop,#resumeDropYes,#resetAsk,#
 /* 출격 카드의 '함께 출격'도 같은 보조 버튼(알약 모양 대신) */
 #scrCard .card-hero{width:100%;max-width:none;margin-top:4px;padding:4px 16px;justify-content:center}
 #scrCard .card-hero :is(canvas,.fallback){flex:0 0 28px;width:28px;height:28px}
+/* 예외: 동료 이름이 들어가는 긴 버튼 — 320에서 한 줄이 되도록 15px·좌우 여백 4 */
+#scrCard #cardHero{font-size:15px;padding:4px;gap:6px}
 
 /* 주 버튼 = button.primary.gold 3-slice(좌우 월계수 고정), 높이 56, 18/800, 맥락당 하나·가로 꽉 */
 :is(#scrLanding,#scrLevels,#scrCard,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrHero):not(.field-screen) .btn.primary,
