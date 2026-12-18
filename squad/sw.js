@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.113.4';
+const VERSION = 'squad-v2.113.9';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   // BT-S06-A: #436 serious expressions; only the skill UI consumes these sources.
@@ -79,6 +79,7 @@ const SHELL = [
   './art-concepts/br-character/gomgom/gomgom-fullbody-king-v01-transparent.png',
   './', './index.html', './manifest.webmanifest',
   './assets/vn-player.js', './assets/join-art.js', './assets/vn-surfaces.css', './assets/ux-r.css',
+  './assets/ui/buttons/button-primary-gold.png', './assets/ui/buttons/button-compact-navy.png', './assets/ui/buttons/button-compact-disabled.png', './assets/ui/panels/panel-plain-navy.png',
   './assets/ux-r-art/ux-r-tactical-category-v01.webp',
   './assets/ux-r-art/ux-r-lobby-v01.webp', './assets/ux-r-art/ux-r-compact-buttons-v01.webp', './assets/ux-r-art/ux-r-navy-panel-v01.webp', './assets/ux-r-art/ux-r-tactical-panel-v01.webp',
   './assets/ux-r-art/ux-r-buttons-v01.webp', './assets/ux-r-art/ux-r-menu-icons-v01.webp', './assets/ux-r-art/ux-r-results-v01.webp', './assets/ux-r-art/ux-r-regions-p01-p03-v01.webp', './assets/ux-r-art/ux-r-regions-p04-p06-v01.webp', './assets/ux-r-art/ux-r-pause-v01.webp', './assets/ux-r-art/ux-r-section-divider-v01.webp', './assets/ux-r-art/ux-r-management-frame-v01.webp', './assets/ux-r-art/ux-r-management-nav-v01.webp',
@@ -182,13 +183,49 @@ const SHELL_PATHS = new Set(SHELL.map((path) => new URL(path, self.registration.
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const plateLoads = new Map();
 self.addEventListener('install', (e) => {
-  // Bypass the HTTP cache while warming a coherent shell. A previously
-  // installed worker can have older ESM files that are still HTTP-fresh.
-  const shell = SHELL.map((path) => new Request(path, { cache: 'reload' }));
-  e.waitUntil(caches.open(VERSION)
-    .then((cache) => cache.addAll(shell))
-    .then(() => self.skipWaiting()));
+  e.waitUntil(warmShell().then(() => self.skipWaiting()));
 });
+// LOAD-05: a new version re-checks every shell file with the server but downloads only what changed. A file the
+// previous version cached is asked for with its own validator (ETag / Last-Modified); 304 keeps the cached copy,
+// anything else takes the new body. Files with no previous copy bypass the HTTP cache, as before, so an older
+// HTTP-fresh ESM never mixes into the new shell. All-or-nothing like cache.addAll: a failure drops the new cache.
+const WARM_LIMIT = 8;
+async function warmShell() {
+  const previous = (await caches.keys()).filter((k) => k.startsWith('squad-') && k !== VERSION);
+  const cache = await caches.open(VERSION);
+  const paths = [...SHELL, ...[...TOWN_PLATES].map((href) => ({ href, optional: true }))];
+  let next = 0;
+  const worker = async () => {
+    while (next < paths.length) {
+      const entry = paths[next++], optional = typeof entry !== 'string';
+      const request = new Request(optional ? entry.href : entry);
+      const kept = await previousCopy(previous, request);
+      if (optional && !kept) continue; // town plates are cached when their town opens, not at install
+      const response = await revalidate(request, kept);
+      if (!response.ok) {
+        if (optional) continue;
+        throw new TypeError('shell file failed: ' + request.url + ' ' + response.status);
+      }
+      await cache.put(request, response);
+    }
+  };
+  try { await Promise.all(Array.from({ length: WARM_LIMIT }, worker)); }
+  catch (err) { await caches.delete(VERSION); throw err; }
+}
+async function previousCopy(names, request) {
+  for (const name of names) {
+    const hit = await (await caches.open(name)).match(request);
+    if (hit && hit.ok) return hit;
+  }
+  return undefined;
+}
+async function revalidate(request, kept) {
+  const etag = kept?.headers.get('ETag'), modified = kept?.headers.get('Last-Modified');
+  if (!etag && !modified) return fetch(request, { cache: 'reload' });
+  const headers = new Headers(etag ? { 'If-None-Match': etag } : { 'If-Modified-Since': modified });
+  const response = await fetch(request.url, { headers, cache: 'no-store' });
+  return response.status === 304 ? kept : response;
+}
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
     .then((ks) => Promise.all(ks.filter((k) => k.startsWith('squad-') && k !== VERSION).map((k) => caches.delete(k))))

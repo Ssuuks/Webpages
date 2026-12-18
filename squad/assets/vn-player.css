@@ -17,12 +17,17 @@
   --vn-actor-top:max(3.25rem,calc(env(safe-area-inset-top) + 2.75rem));
 }
 .vn-actor{position:absolute;bottom:0;width:auto;height:auto;max-width:min(100%,38rem);max-height:max(0px,calc(100% - var(--vn-actor-top)));object-fit:contain;object-position:center bottom;transform:translateX(-50%) scaleX(var(--vn-face-direction,1));filter:drop-shadow(0 5px 10px #07121e44)}
-.vn[data-cast="2"] .vn-actor{max-width:50%}
+/* Keep the solo scale as the reference; the stage may crop the outer shoulders.
+   Never resize or move an actor when the speaker changes. */
+.vn[data-cast="2"] .vn-actor{max-width:min(85%,38rem)}
+.vn-stage:has(.vn-actor) .vn-bg{filter:brightness(.75) blur(1.2px);transform:scale(1.015)}
 .vn-center{left:50%}
 .vn-left{left:30%}
 .vn-right{left:70%;--vn-face-direction:-1}
-.vn-listening{filter:brightness(.68) saturate(.8) drop-shadow(0 5px 10px #07121e44)}
-.vn-speaking{z-index:1}
+.vn-actor{z-index:0;transition:filter 160ms ease}
+.vn-actor.vn-listening{filter:brightness(.82) drop-shadow(0 5px 10px #07121e44)}
+.vn-actor.vn-speaking{z-index:1}
+@media(prefers-reduced-motion:reduce){.vn-actor{transition:none}}
 .vn-toolbar{position:absolute;z-index:5;inset:max(.5rem,env(safe-area-inset-top)) clamp(.5rem,3vw,.8rem) auto;display:flex;justify-content:flex-end;gap:.3rem;align-items:center;pointer-events:none}
 .vn-toolbar:before{content:"";flex:1;min-width:0;height:1px;background:linear-gradient(90deg,transparent,#d4b77caa)}
 .vn button{min-height:44px;font:inherit;color:inherit;cursor:pointer}
@@ -40,6 +45,7 @@
 .vn-panel footer{grid-row:3;display:flex;align-items:center;justify-content:space-between;gap:.25rem;position:relative}
 .vn-status{font-size:.74rem;color:#ffd49e;margin:0;flex:1}
 .vn-panel [data-vn=next]{min-width:44px;min-height:44px;position:relative;border:0;padding:0 .35rem;background:none;color:#ffe0a4;font-size:1.15rem;line-height:1;white-space:nowrap}
+.vn-panel [data-vn=next]:focus-visible{outline:none;text-decoration:underline;text-underline-offset:.2em}
 .vn-panel:has([data-vn=next]:not([hidden])){cursor:pointer}
 .vn-options:empty{display:none}
 .vn-options:not(:empty){position:absolute;inset:auto 0 calc(100% + 1.6rem);display:grid;gap:.35rem;max-height:36dvh;overflow:auto;overscroll-behavior:contain;padding:.5rem;background:#0e192de8;border:1px solid #cfaa70}

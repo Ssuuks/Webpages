@@ -70,3 +70,7 @@
 
 - [penguin-before-after.jpg](penguin-before-after.jpg): SHA-256 `289d9f0843591b6596cd67cd3eef7ade457368a5453d5a42c3840971cd2b0fdb`
 - [penguin-v2.png](penguin-v2.png): SHA-256 `350faecf52b565b619189511b017c885bfe054936c1ae5592e716431363e5e71`
+
+## 보리 SD 원화: 기본형·전용 무기·전투형
+
+2026-12-18 검수 반영. [기본형](../bg3-sd-roster-v2/heroes/bori/basic-v01.png), [전용 무기 단독 v2](../bg3-sd-roster-v2/weapons/02-bori.png), [전투형 v2](../bg3-sd-roster-v2/heroes/bori/combat-v02.png)를 각각 참조한다. 기본형은 무기 없이 하트 가방을 유지하고, 전투형은 바깥으로 든 전용 무기의 앞 탄창과 상아색 옆판을 보존한다. 공용 무기 시안은 포함하지 않는다. OpenAI ImageGen 기반 검수 원화이며 도트, 애니메이션, 제품 바인딩·READY에는 영향 없다.

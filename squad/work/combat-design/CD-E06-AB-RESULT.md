@@ -1,5 +1,7 @@
 # CD-E06-AB — 아군 콘텐츠 등록·인수
 
+> **2026-12-17 후속 사용자 승인:** 11인 메인 영웅 기본 공격의 최신 목표 스펙은 [CD-HR2](CD-HR2-HERO-REWORK.md)로 대체한다. 아래 등록 결과 및 수치는 기존 코드의 구현 이력이며 신규 스펙 적용 완료 증거가 아니다. 패시브·필살기·지원 계약 원칙적으로 유지. 인력(pull) 공통 규칙, 데이터·제품 설명·VFX 통합 및 검증 별도 필요.
+
 > **2026-12-14 사용자 재결정(#375, 검증 중):** 본대는 SMG·Shotgun·Rifle 3종이며 모두 전방 직진, 무유도·자동조준 없음. #303 D-E03-1 중 본대 저격총 제한 조준 정책을 대체한다. 전용 저격총/중화기·5×4 상성·공통 L2 규칙은 유지한다. 저장/공급 키 `rifle` / `shotgun` / `marksman` → 전투 ID `bweapon:smg` / `bweapon:shotgun` / `bweapon:rifle`; 이전 구현/증거의 문자열은 역사적 ID로 해석한다. 정본: [CD-BODY-WEAPON-RESTORE](CD-BODY-WEAPON-RESTORE.md).
 
 기준 main 4885514e29a1d60292a60fe4405f63cba227f7da (#326 머지). 범위: A14+B18=32. catalog/battle-allies.js의 l2/battle/bindings를 T가 공통 정의와 조립한다. 서사/로스터/제품 연결/엔진/PLAN/타 담당 파일 변경 없음. 기존 해금은 G/M/E07 소유이며 아래 표는 이행 비교용 레거시 값, 신규 서사 앵커를 덮어쓰지 않는다. cast 9인 최신 승인 원본을 확인했으며 특히 짤랑 C1 전투 소유 금지를 준수한다. 모든 수치는 provisional, CD-BAL에서 조정한다.
