@@ -93,7 +93,7 @@ export function createStoryView(ctx) {
         const posed = poseVisual(visual, frame);
         // Approved L5 fight beat in the join story, not the acquisition notice.
         if (['join_fox', 'narrative-scene:join_fox'].includes(cur?.sc.id)
-            && cur.i === 1 && frame?.who === 'narr' && frame.text.includes('좀비가 나가떨어진다.')) {
+            && (frame?.cursor ?? cur.i) === 1 && frame?.who === 'narr' && frame.text.includes('좀비가 나가떨어진다.')) {
           return {...posed, cgMotion:'scene.c1-p01.join.fox.cg.motion'};
         }
         return posed;
@@ -106,12 +106,12 @@ export function createStoryView(ctx) {
         return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay, skippable:!cur.choice,
           title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
           actionLabel: i === lines.length - 1 && !replay ? pilot?.endLabel : undefined,
-          frame: { who:line.who, text:line.text, expression:line.expression, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:lineVisual(sc, lines, i) } };
+          frame: { cursor:i, who:line.who, text:line.text, expression:line.expression, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:lineVisual(sc, lines, i) } };
       },
       // Upcoming beats of the same scene, for image warm-up only (no state, no options).
       peek: k => {
         const line = cur?.lines[cur.i + k];
-        return line ? { who:line.who, text:line.text, expression:line.expression, visual:lineVisual(cur.sc, cur.lines, cur.i + k) } : null;
+        return line ? { cursor:cur.i + k, who:line.who, text:line.text, expression:line.expression, visual:lineVisual(cur.sc, cur.lines, cur.i + k) } : null;
       },
       send: cmd => {
         if(cur?.choice){

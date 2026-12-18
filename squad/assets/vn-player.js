@@ -15,7 +15,9 @@ export function warmImage(src) {
   img.src = src;
   const ready = (typeof img.decode === 'function' ? img.decode().catch(() => loaded) : loaded)
     .then(() => true, () => { if (held.get(src)?.img === img) held.delete(src); return false; });
-  held.set(src, { img, ready });
+  const entry = { img, ready, done: false };
+  ready.then(() => { entry.done = true; });
+  held.set(src, entry);
   while (held.size > KEEP) held.delete(held.keys().next().value);
   return ready;
 }
@@ -46,9 +48,20 @@ export function visualImages(visual, resolve) {
     ...(visual.cg ? [] : (visual.actors ?? []).flatMap(a => [a.art, a.fallbackArt]))];
   return [...new Set(keys.filter(Boolean).map(k => resolve(k)).filter(src => typeof src === 'string'))];
 }
+// Animated renditions a visual may play: the one-shot CG motion and actor motions (animated WebP or sheet).
+export function visualMotions(visual, resolve) {
+  if (!visual) return [];
+  const out = [];
+  if (visual.cgMotion) out.push(resolve(visual.cgMotion));
+  if (!visual.cg) for (const a of visual.actors ?? []) {
+    const r = a.motion && resolve(a.motion);
+    out.push(typeof r === 'string' ? r : r?.animated || r?.sheet);
+  }
+  return [...new Set(out.filter(src => typeof src === 'string' && src))];
+}
 // A new visual is decoded off-stage and swapped in whole, so the stage never flashes empty between beats.
 // Waiting is capped; a slow image then appears on its own as before.
-const SWAP_WAIT = 1200, LOADING_AFTER = 150, PEEK_AHEAD = 3;
+const SWAP_WAIT = 1200, MOTION_WAIT = 2500, LOADING_AFTER = 150, LOADING_OVER = 400, PEEK_AHEAD = 3, MOTION_SCAN = 80;
 export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true, transformVisual = visual => visual, peek = null}) {
   root.classList.add('vn');
   root.innerHTML = `<div class="vn-stage" aria-hidden="true"></div>
@@ -67,7 +80,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
   const dialogue=$('.vn-text'), stage=$('.vn-stage'), options=$('.vn-options'), status=$('.vn-status'), next=$('[data-vn=next]'), skip=$('[data-vn=skip]');
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
   let pending=false, destroyed=false, visualKey=null, motionTimer=0, dialogueKey=null, loadingTimer=0, speakFrame=null;
-  let castScope=null, previousActor=null;
+  let castScope=null, previousActor=null, motionScope=null;
   let auto=false, autoTimer=0, logScope=null;
   const seen=new Map(), autoButton=$('[data-vn=auto]'), logButton=$('[data-vn=log]'), log=$('.vn-log');
   function stopAuto(){clearTimeout(autoTimer);autoTimer=0;auto=false;autoButton.setAttribute('aria-pressed','false');autoButton.textContent='▷ AUTO';}
@@ -189,12 +202,16 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
         markSpeaker();
       };
       const imgs=Array.from(next.querySelectorAll('img'));
-      if(imgs.every(img=>img.complete&&img.naturalWidth>0))swap();
+      // A one-shot CG motion is waited for too, so it plays on its own beat instead of being skipped.
+      const cgSrc=v?.cgMotion&&allowMotion()?resolve(v.cgMotion):null;
+      const cgReady=typeof cgSrc==='string'&&cgSrc?warmImage(cgSrc):null;
+      const settled=src=>held.get(src)?.done;
+      if(imgs.every(img=>img.complete&&img.naturalWidth>0)&&(!cgReady||settled(cgSrc)))swap();
       else {
-        // The previous beat stays on screen meanwhile; an empty stage shows a short loading note.
+        // The previous beat stays on screen meanwhile; a loading note shows if the wait runs on.
         clearTimeout(loadingTimer);
-        if(!stage.childElementCount)loadingTimer=setTimeout(()=>{if(!destroyed&&visualKey===code)root.classList.add('vn-loading');},LOADING_AFTER);
-        within(Promise.all(imgs.map(img=>typeof img.decode==='function'?img.decode().catch(()=>{}):null)),SWAP_WAIT).then(swap);
+        loadingTimer=setTimeout(()=>{if(!destroyed&&visualKey===code)root.classList.add('vn-loading');},stage.childElementCount?LOADING_OVER:LOADING_AFTER);
+        within(Promise.all([...imgs.map(img=>typeof img.decode==='function'?img.decode().catch(()=>{}):null),cgReady]),cgReady?MOTION_WAIT:SWAP_WAIT).then(swap);
       }
     }
     markSpeaker();
@@ -209,18 +226,29 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     }
   }
   // Warm the next few beats so a background or portrait change is already decoded when the player taps.
-  function prefetch() {
+  // Animated motions are larger, so a scene's motions start loading once, as soon as the scene opens.
+  function prefetch(scope) {
     if(!peek||destroyed)return;
     for(let k=1;k<=PEEK_AHEAD;k++){
       const f=peek(k);
       if(!f)break;
       warmImages(visualImages(transformVisual(f.visual,f),resolve));
     }
+    if(scope===motionScope||!allowMotion())return;
+    motionScope=scope;
+    const motions=[];
+    for(let k=1;k<=MOTION_SCAN;k++){
+      const f=peek(k);
+      if(!f)break;
+      motions.push(...visualMotions(transformVisual(f.visual,f),resolve));
+    }
+    warmImages(motions);
   }
   function render() {
     const a=read(), frame=a?.frame;
-    renderVisual(frame,JSON.stringify([a?.occurrenceId,a?.sessionId]));
-    prefetch();
+    const visualScope=JSON.stringify([a?.occurrenceId,a?.sessionId]);
+    renderVisual(frame,visualScope);
+    prefetch(visualScope);
     $('.vn-tag').textContent=a ? `${a.title} · ${Math.min(a.cursor+1,a.length)}/${a.length}` : '장면 끝';
     const speaker=$('.vn-who'), speakerName=safeName(frame?.who);
     speaker.textContent=speakerName;
