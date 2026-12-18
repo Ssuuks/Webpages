@@ -1,0 +1,768 @@
+{
+  "schemaVersion": 1,
+  "workId": "BG3-02/03",
+  "purpose": "production artwork, source artwork only",
+  "approvedBaseSheet": {
+    "path": "approved-soldier-sd.png",
+    "bytes": 1848400,
+    "sha256": "4032e33b7221dbb711449e8b89b644c6511508d23bc02a7c8fa07b8cfb835f96",
+    "gitBlobSha": "a17284258968d07d28122ed6650ecfa1e9ca3ffc",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "runtimeApplied": false,
+  "roster": [
+    {
+      "id": "infantry",
+      "name": "기본 보병",
+      "motion": "소총 조준",
+      "designSource": "approved-soldier-sd.png",
+      "state": "REVIEW_REQUIRED",
+      "assets": {
+        "frontNeutral": {
+          "path": "infantry/front-neutral.png",
+          "bytes": 489371,
+          "sha256": "d029b3e94c27fe18657e76589926cba0b0ed9b82291a23c46c1a2665242c835b",
+          "gitBlobSha": "538d63e7075f3cdf0160702973e11d48fcb85339",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "frontAction": {
+          "path": "infantry/front-action.png",
+          "bytes": 474169,
+          "sha256": "9b926af04c5ebd5db29ac833659ba1e2cead1d7cf5bdb0cae8829d6c456f62e7",
+          "gitBlobSha": "663983d782f2a47f2ccde3119201aed561f0dddb",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "rearAdvance": {
+          "path": "infantry/rear-advance-4x2.png",
+          "bytes": 1047814,
+          "sha256": "47fe9f7b87fbdd09cdbd544da778ba12d0f2257aa6d9366d6bd457e70c75c611",
+          "gitBlobSha": "a49e85aca653d663d8954c49500395046dc2fd0a",
+          "size": [
+            1774,
+            887
+          ]
+        }
+      },
+      "frontPairOriginal": {
+        "path": "infantry/front-pair-source.png",
+        "bytes": 988932,
+        "sha256": "a006507b22613aa3cb5f6ec3571518f6351abc8c29ee9a07b03519a0b0c752af",
+        "gitBlobSha": "b0c7385d28a28bb3742ea1c5958d0d57d4a2517d",
+        "size": [
+          1774,
+          887
+        ]
+      },
+      "rearSourceCellRectsPx": [
+        [
+          0,
+          0,
+          443,
+          443
+        ],
+        [
+          443,
+          0,
+          887,
+          443
+        ],
+        [
+          887,
+          0,
+          1330,
+          443
+        ],
+        [
+          1330,
+          0,
+          1774,
+          443
+        ],
+        [
+          0,
+          443,
+          443,
+          887
+        ],
+        [
+          443,
+          443,
+          887,
+          887
+        ],
+        [
+          887,
+          443,
+          1330,
+          887
+        ],
+        [
+          1330,
+          443,
+          1774,
+          887
+        ]
+      ],
+      "rearPlaybackOrder1Based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frameCount": 8,
+      "previewFps": 10,
+      "distinctFrameCount": 8,
+      "minVisibleMarginPx": 7,
+      "frontMinVisibleMarginPx": 13,
+      "roughHeelDifferencePxGeneratedOrder": [
+        16.0,
+        40.0,
+        9.0,
+        -11.0,
+        -12.0,
+        -26.0,
+        -0.7,
+        19.0
+      ],
+      "runtimeApplied": false
+    },
+    {
+      "id": "machine-gunner",
+      "name": "기관총병",
+      "motion": "중화기 조준",
+      "designSource": "approved-soldier-sd.png",
+      "state": "REVIEW_REQUIRED",
+      "assets": {
+        "frontNeutral": {
+          "path": "machine-gunner/front-neutral.png",
+          "bytes": 624164,
+          "sha256": "bc08b4e7a60a415eb8cdf7f2e77786da398e60d244cb8c415372ef2cb3dbbddc",
+          "gitBlobSha": "44e2f64abe2c04b4518daa422671f30e6d52e92c",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "frontAction": {
+          "path": "machine-gunner/front-action.png",
+          "bytes": 546812,
+          "sha256": "54b81c4cb307fbb9620ce25cbd2fc1d9eb8a4ef42f56d8866b8dc7e321e0c35c",
+          "gitBlobSha": "1728fd71382760c99632a2c38b069d5e76ce477e",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "rearAdvance": {
+          "path": "machine-gunner/rear-advance-4x2.png",
+          "bytes": 1175198,
+          "sha256": "1f127ed04c4438920b9015c82725ea5b951639117dbce454e609387b27fafe99",
+          "gitBlobSha": "50543bec27705d4d38eaffb0efee2942af7bac86",
+          "size": [
+            1774,
+            887
+          ]
+        }
+      },
+      "frontPairOriginal": {
+        "path": "machine-gunner/front-pair-source.png",
+        "bytes": 1200707,
+        "sha256": "c0c4d17d7025995a4b5473b0cc5759b626a83ec4334ed5974b44adb5299ea104",
+        "gitBlobSha": "2e24dad4cb9215973ea747420bb7655d15f1cef6",
+        "size": [
+          1774,
+          887
+        ]
+      },
+      "rearSourceCellRectsPx": [
+        [
+          0,
+          0,
+          443,
+          443
+        ],
+        [
+          443,
+          0,
+          887,
+          443
+        ],
+        [
+          887,
+          0,
+          1330,
+          443
+        ],
+        [
+          1330,
+          0,
+          1774,
+          443
+        ],
+        [
+          0,
+          443,
+          443,
+          887
+        ],
+        [
+          443,
+          443,
+          887,
+          887
+        ],
+        [
+          887,
+          443,
+          1330,
+          887
+        ],
+        [
+          1330,
+          443,
+          1774,
+          887
+        ]
+      ],
+      "rearPlaybackOrder1Based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frameCount": 8,
+      "previewFps": 10,
+      "distinctFrameCount": 8,
+      "minVisibleMarginPx": 12,
+      "frontMinVisibleMarginPx": 15,
+      "roughHeelDifferencePxGeneratedOrder": [
+        48.0,
+        37.0,
+        1.0,
+        -50.0,
+        -53.0,
+        -28.2,
+        0.0,
+        51.0
+      ],
+      "runtimeApplied": false
+    },
+    {
+      "id": "marksman",
+      "name": "저격수",
+      "motion": "낮은 조준",
+      "designSource": "approved-soldier-sd.png",
+      "state": "REVIEW_REQUIRED",
+      "assets": {
+        "frontNeutral": {
+          "path": "marksman/front-neutral.png",
+          "bytes": 627641,
+          "sha256": "64647721615fe911ddea1a43e13a9c7e6239e47ffb0c6640bd127d459742b786",
+          "gitBlobSha": "fee6d23aff2ba51f9d179fcfeedbf8f6f153c286",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "frontAction": {
+          "path": "marksman/front-action.png",
+          "bytes": 615564,
+          "sha256": "b4b4374b431e129120baff72a701d9f8efc700c4878fbd562acce9e5937a1c8b",
+          "gitBlobSha": "cf951d32909d33cbcd24dc91becd5db82e37149f",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "rearAdvance": {
+          "path": "marksman/rear-advance-4x2.png",
+          "bytes": 1242030,
+          "sha256": "d22046741d76c1856b84bbe98adf14f4134ed89dd164b747022c1c6b7f6ce582",
+          "gitBlobSha": "86ec5dc486ecfc5d77d0dcd4968a5554aa7fc531",
+          "size": [
+            1774,
+            887
+          ]
+        }
+      },
+      "frontPairOriginal": {
+        "path": "marksman/front-pair-source.png",
+        "bytes": 1275421,
+        "sha256": "22038bf48eaa6d1241d8e964662e202656bb64bf7a5216184993a60818a6b103",
+        "gitBlobSha": "4d043c7386785ed94d24820c0892177c826b0e8c",
+        "size": [
+          1774,
+          887
+        ]
+      },
+      "rearSourceCellRectsPx": [
+        [
+          0,
+          0,
+          443,
+          443
+        ],
+        [
+          443,
+          0,
+          887,
+          443
+        ],
+        [
+          887,
+          0,
+          1330,
+          443
+        ],
+        [
+          1330,
+          0,
+          1774,
+          443
+        ],
+        [
+          0,
+          443,
+          443,
+          887
+        ],
+        [
+          443,
+          443,
+          887,
+          887
+        ],
+        [
+          887,
+          443,
+          1330,
+          887
+        ],
+        [
+          1330,
+          443,
+          1774,
+          887
+        ]
+      ],
+      "rearPlaybackOrder1Based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frameCount": 8,
+      "previewFps": 10,
+      "distinctFrameCount": 8,
+      "minVisibleMarginPx": 8,
+      "frontMinVisibleMarginPx": 15,
+      "roughHeelDifferencePxGeneratedOrder": [
+        57.0,
+        37.0,
+        3.0,
+        -52.0,
+        -56.0,
+        -22.0,
+        -1.0,
+        56.6
+      ],
+      "runtimeApplied": false
+    },
+    {
+      "id": "flame",
+      "name": "화염병병",
+      "motion": "병 투척 동작",
+      "designSource": "approved-soldier-sd.png",
+      "state": "REVIEW_REQUIRED",
+      "assets": {
+        "frontNeutral": {
+          "path": "flame/front-neutral.png",
+          "bytes": 525630,
+          "sha256": "5d7b8016835cbd9863d0a663ab0daa809f482a462148e919e654065e7215a008",
+          "gitBlobSha": "13f44522defbb9ef85509e6be71ebd6c26fbafea",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "frontAction": {
+          "path": "flame/front-action.png",
+          "bytes": 559077,
+          "sha256": "9d2bd78c5de5ea5529b63338b35258bb7f57f0bfce463847a48c38117056ad82",
+          "gitBlobSha": "3d3f2777a3680f6d5dd4b267ce37cc79e5b39921",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "rearAdvance": {
+          "path": "flame/rear-advance-4x2.png",
+          "bytes": 1211698,
+          "sha256": "d27e19f871594a25df1175ea86742c8b5df537ce5009f414acb02f0e5eb91921",
+          "gitBlobSha": "86a89df3aeed475d46868cfcf5feab803f9cacd0",
+          "size": [
+            1774,
+            887
+          ]
+        }
+      },
+      "frontPairOriginal": {
+        "path": "flame/front-pair-source.png",
+        "bytes": 1101097,
+        "sha256": "13d1304fc5f185a88274bc226e0972bcbb5ac5f8d91e93888a448f13ea884cc8",
+        "gitBlobSha": "4469d2bd5977b3b35343035cc750f858cc6cc18f",
+        "size": [
+          1774,
+          887
+        ]
+      },
+      "rearSourceCellRectsPx": [
+        [
+          0,
+          0,
+          443,
+          443
+        ],
+        [
+          443,
+          0,
+          887,
+          443
+        ],
+        [
+          887,
+          0,
+          1330,
+          443
+        ],
+        [
+          1330,
+          0,
+          1774,
+          443
+        ],
+        [
+          0,
+          443,
+          443,
+          887
+        ],
+        [
+          443,
+          443,
+          887,
+          887
+        ],
+        [
+          887,
+          443,
+          1330,
+          887
+        ],
+        [
+          1330,
+          443,
+          1774,
+          887
+        ]
+      ],
+      "rearPlaybackOrder1Based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frameCount": 8,
+      "previewFps": 10,
+      "distinctFrameCount": 8,
+      "minVisibleMarginPx": 8,
+      "frontMinVisibleMarginPx": 13,
+      "roughHeelDifferencePxGeneratedOrder": [
+        17.4,
+        8.0,
+        1.0,
+        -57.0,
+        -62.0,
+        -12.0,
+        0.0,
+        58.0
+      ],
+      "runtimeApplied": false
+    },
+    {
+      "id": "medic",
+      "name": "의무병",
+      "motion": "붕대 지원",
+      "designSource": "approved-soldier-sd.png",
+      "state": "REVIEW_REQUIRED",
+      "assets": {
+        "frontNeutral": {
+          "path": "medic/front-neutral.png",
+          "bytes": 518301,
+          "sha256": "57f61cff5dc6cf17a18b822e4083bee6a22bbe443fa698f9b91d48512061e464",
+          "gitBlobSha": "90f9c4f442d249dd584cbd3cfe0f8494b112c913",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "frontAction": {
+          "path": "medic/front-action.png",
+          "bytes": 525116,
+          "sha256": "5a73b67ef1d648f7784f71c7f1fb208f10b456f6ad7a77a815a7e27ccf3e41ae",
+          "gitBlobSha": "c56be0472e2111b1a66c5a7b1092e078c29d0377",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "rearAdvance": {
+          "path": "medic/rear-advance-4x2.png",
+          "bytes": 1327335,
+          "sha256": "f7ac2f8655183cf7a056dc346fed8ad9586b21fb24cff4435e5d7347385391e2",
+          "gitBlobSha": "5f03fcd76e6cba2fee32c4be7db98132503433b6",
+          "size": [
+            1774,
+            887
+          ]
+        }
+      },
+      "frontPairOriginal": {
+        "path": "medic/front-pair-source.png",
+        "bytes": 1074270,
+        "sha256": "80985ad8a75aea6e0a2a7d8938e5cab52a978d7bb16881f53a8be08da292d3f3",
+        "gitBlobSha": "6c469b733fc0d4d1a9954d98d376795b2d505647",
+        "size": [
+          1774,
+          887
+        ]
+      },
+      "rearSourceCellRectsPx": [
+        [
+          0,
+          0,
+          443,
+          443
+        ],
+        [
+          443,
+          0,
+          887,
+          443
+        ],
+        [
+          887,
+          0,
+          1330,
+          443
+        ],
+        [
+          1330,
+          0,
+          1774,
+          443
+        ],
+        [
+          0,
+          443,
+          443,
+          887
+        ],
+        [
+          443,
+          443,
+          887,
+          887
+        ],
+        [
+          887,
+          443,
+          1330,
+          887
+        ],
+        [
+          1330,
+          443,
+          1774,
+          887
+        ]
+      ],
+      "rearPlaybackOrder1Based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        6,
+        8
+      ],
+      "frameCount": 8,
+      "previewFps": 10,
+      "distinctFrameCount": 8,
+      "minVisibleMarginPx": 14,
+      "frontMinVisibleMarginPx": 13,
+      "roughHeelDifferencePxGeneratedOrder": [
+        47.0,
+        25.0,
+        3.0,
+        -54.0,
+        -23.6,
+        28.0,
+        3.0,
+        46.0
+      ],
+      "runtimeApplied": false
+    },
+    {
+      "id": "rocket",
+      "name": "로켓병",
+      "motion": "어깨 장비 준비",
+      "designSource": "approved-soldier-sd.png",
+      "state": "REVIEW_REQUIRED",
+      "assets": {
+        "frontNeutral": {
+          "path": "rocket/front-neutral.png",
+          "bytes": 577249,
+          "sha256": "f66a66d2b0bcd7b9eeb9d2de8e4067da5b3dcffa897e828288e655591d57c334",
+          "gitBlobSha": "e9ef1c99140c7cf06dc3b363d0c6bc8b6f80bf7f",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "frontAction": {
+          "path": "rocket/front-action.png",
+          "bytes": 565274,
+          "sha256": "54e84aed364996b0eba2ed875c949d208c4a82e211ca8e272f72fc0d64f89526",
+          "gitBlobSha": "33f223ff0542f66c76568ca053e1120a523c0de3",
+          "size": [
+            887,
+            887
+          ]
+        },
+        "rearAdvance": {
+          "path": "rocket/rear-advance-4x2.png",
+          "bytes": 1157705,
+          "sha256": "ac6d7141600ddfd10282d8b67c103382a2a3cb54e1c9e67eb0be638e596a5e10",
+          "gitBlobSha": "a3653c49d02830d95efeda59404bdbb9b88033c4",
+          "size": [
+            1774,
+            887
+          ]
+        }
+      },
+      "frontPairOriginal": {
+        "path": "rocket/front-pair-source.png",
+        "bytes": 1168315,
+        "sha256": "991dbd8194154d395d9d25395aee79d6fd52458dc87e95c3107f2b74361c17b4",
+        "gitBlobSha": "3c950765adb1cfa5e5126887095e8432bfd6592a",
+        "size": [
+          1774,
+          887
+        ]
+      },
+      "rearSourceCellRectsPx": [
+        [
+          0,
+          0,
+          443,
+          443
+        ],
+        [
+          443,
+          0,
+          887,
+          443
+        ],
+        [
+          887,
+          0,
+          1330,
+          443
+        ],
+        [
+          1330,
+          0,
+          1774,
+          443
+        ],
+        [
+          0,
+          443,
+          443,
+          887
+        ],
+        [
+          443,
+          443,
+          887,
+          887
+        ],
+        [
+          887,
+          443,
+          1330,
+          887
+        ],
+        [
+          1330,
+          443,
+          1774,
+          887
+        ]
+      ],
+      "rearPlaybackOrder1Based": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        4,
+        8
+      ],
+      "frameCount": 8,
+      "previewFps": 10,
+      "distinctFrameCount": 8,
+      "minVisibleMarginPx": 10,
+      "frontMinVisibleMarginPx": 13,
+      "roughHeelDifferencePxGeneratedOrder": [
+        48.8,
+        18.0,
+        0.0,
+        44.0,
+        -6.0,
+        -3.0,
+        0.0,
+        44.0
+      ],
+      "runtimeApplied": false
+    }
+  ]
+}
