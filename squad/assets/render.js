@@ -802,6 +802,7 @@ export function muzzleOn(f60, ph, period, low) {
 
 export function createRenderer(cvs, opt = {}) {
   const ctx = cvs.getContext('2d', { alpha: false });
+  const nativeHD3=opt.bg3Native===true||opt.bg3Pilot===true;
   const productVfx=opt.productVfx===true&&!opt.bg3Pilot;
   const vfxApi=opt.bg3Vfx??(productVfx?PRODUCT_VFX_API:null);
   const vfxBinding=vfxApi?.createVfxBinding()??null;
@@ -822,7 +823,7 @@ export function createRenderer(cvs, opt = {}) {
   const hdSrc = opt.hdSource || createHDSource(undefined, { enabled: hdParam !== '0' });
   const previewBoss = opt.bg3Pilot ? opt.previewBoss || {} : {};
   const previewAliases = Object.fromEntries(Object.values(previewBoss).map(({sheet,base})=>[sheet,base]));
-  if(bg3Fx&&hdSrc.get('bg3_shotgun_soldier'))previewAliases.bg3_shotgun_soldier='soldier';
+  if((bg3Fx||productVfx)&&hdSrc.get('bg3_shotgun_soldier'))previewAliases.bg3_shotgun_soldier='soldier';
   const atlas = createAtlas({ groupOf: biomeGroup, hd: hdSrc, previewAliases });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
   // Optional Test Lab skin only; cached once, never changes gate geometry or labels.
   const gateRail = opt.gateRail ? atlas.rasterRec('lab:gate-rail',opt.gateRail,true) : null;
@@ -925,7 +926,7 @@ export function createRenderer(cvs, opt = {}) {
   const envAsked = new Set(), envReady = new Map();
   let farPilot = null, farPilotAsked = false;
   function wantFarPilot(b) {
-    if (opt.bg3Pilot || b.terrainArt !== 'sand-pass' || farPilotAsked || typeof Image !== 'function') return;
+    if (nativeHD3 || b.terrainArt !== 'sand-pass' || farPilotAsked || typeof Image !== 'function') return;
     farPilotAsked = true;
     const img = new Image(); img.decoding = 'async';
     img.onload = () => { farPilot = img; dirty = true; };
@@ -1125,7 +1126,7 @@ export function createRenderer(cvs, opt = {}) {
     dirty = true;
   }
   function resizeSurface() {
-    pixelScale = opt.bg3Pilot && quality !== 'low' ? 3 : battlePixelScale(quality);
+    pixelScale = nativeHD3 && quality !== 'low' ? 3 : battlePixelScale(quality);
     cvs.width = BW * pixelScale;
     cvs.height = BH * pixelScale;
     ctx.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
@@ -3582,7 +3583,7 @@ export function createRenderer(cvs, opt = {}) {
       formPlans++;
       const comp = n <= 0 ? EMPTY_COMP : fComp ? nextComp(fComp, fN, n, g) : composeSquad(n, g);
       const same = fComp && fArr && !fArr.crowd && comp.join(',') === fArr.comp;
-      const arr = opt.bg3Pilot && s.mode !== 'raid' ? bg3LooseArrange(n,g,comp,TROOP_ART_SCALE) : s.mode !== 'raid' && n > 12 ? crowdArrange(n,g,TROOP_ART_SCALE) : formArrange(comp,g,same?fArr:null);
+      const arr = nativeHD3 && s.mode !== 'raid' ? bg3LooseArrange(n,g,comp,TROOP_ART_SCALE) : s.mode !== 'raid' && n > 12 ? crowdArrange(n,g,TROOP_ART_SCALE) : formArrange(comp,g,same?fArr:null);
       if (!fArr || arr.key !== fArr.key) {
         const first=!fComp||!units.length, dir=n>fN?1:n<fN?-1:0;
         if(arr.crowd||fArr?.crowd) remapCrowd(arr,g,first,dir);
@@ -5765,6 +5766,7 @@ export function createRenderer(cvs, opt = {}) {
     portrait, petFace, icon, ready, prepBiome, prepBoss, burst: burstCompat, float: floatCompat,
     get info() {
       return {
+        graphics: opt.bg3Pilot ? 'hd3-preview' : nativeHD3 ? 'hd3' : 'legacy',
         BW, BH, K, dpr, cssPer, pixelScale, bufferW: BW * pixelScale, bufferH: BH * pixelScale, quality, frozen: frozenSet || stillFor > 0.25, reduce, pages: atlas.pages.length,
         groundMs: +groundMs.toFixed(2), putMs: +putMs.toFixed(2), drawMs: +drawMs.toFixed(2),
         lateBakes: atlas.lateBakes, sealed: atlas.sealed, biomes: atlas.groups(), parts: nLive, hitbox: hitboxOn,
