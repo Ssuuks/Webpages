@@ -8,7 +8,7 @@ import { TRAP3, shutOpen, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, p
 import { HEROES, PETS, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './roster.js';
 import {isMidBossDef} from './c1.js';
 import { gateAlts } from './insight.js';
-import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets } from './pix/art.js';
+import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets } from './pix/art.js';
 import { PARADE_BOSS, bossLookOf, paradeFrame } from './pix/bosses.js';
 import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas, sourceRaster, combatIconRaster } from './pix/atlas.js';
 import { createHDSource } from './pix/hd.js';
@@ -3640,15 +3640,9 @@ export function createRenderer(cvs, opt = {}) {
       else atlas.draw(ctx, (parade || candidate ? body : bs), spriteFrame, px, py, 0, 'white', scale);
       ctx.globalAlpha = ga;
     }
-    // 정예(5의 배수)·대왕(10의 배수): 머리에 왕관(자세마다 자리, 줄인 단계면 그 배율로) + 기운 반짝이 — 그림만
+    // 정예·대왕은 왕관 없이 기운 반짝이만 유지한다.
     const tier = parade || mid ? null : BOSS_TIER[bossTag];
     if (tier) {
-      const c = BOSS_CROWN[bs] && BOSS_CROWN[bs][fr];
-      if (!candidate && c && atlas.has(tier.crown)) {
-        const lip=bossSource?.inkTop?.[nativeBossFrame];
-        if(Number.isFinite(lip)) atlas.draw(ctx,tier.crown,c[2],px,py+(lip-footOffset)*nativeBossScale*collapse+2,0,bossTag==='hard'?curBid:'',scale);
-        else atlas.draw(ctx,tier.crown,c[2],px+c[0]*scale,py+c[1]*scale,0,bossTag==='hard'?curBid:'',scale);
-      }
       if (b.hp > 0) {
         const sc = tier.sparkCol || bfx().spark;
         for (let k = beats(tier.sparks); k > 0; k--) part(b.x + (Math.random() - 0.5) * 3.4, 1 + Math.random() * 5, z, (Math.random() - 0.5) * 0.4, 0.8 + Math.random(), 0, 0.7, sc[k & 1], 1, -1);
