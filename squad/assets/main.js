@@ -1959,7 +1959,7 @@ function startLevel(L, opts = {}) {
   setTimeout(() => {
     if (token !== startToken || mode !== 'card') return;
     prepareRun(L);
-    if (hasQuest) {
+    if (hasQuest || opts.holdCard) {
       $('cardGo').classList.remove('off');
       $('cardGo').focus({ preventScroll: true });
       return;
@@ -4321,9 +4321,10 @@ async function finishNow(onWriteFailure) {
   $('resHelp').dataset.n = helpN;
   $('resBackup').hidden = storageMode() === 'ok';
   $('resUpg').classList.toggle('glow', affordable);
-  $('resUpg').hidden = beforeVillage; // 첫 정착 전에는 결과에서 다음 진행만 제안한다.
-  $('resMenu').hidden = beforeVillage;
-  $('resMenu').firstChild.textContent = '마을로';
+  $('resUpg').hidden = beforeVillage;
+  // Restore the existing result action, distinct from the immediate next-level action.
+  $('resMenu').hidden = beforeVillage && (firstSettle || lastWin);
+  $('resMenu').firstChild.textContent = beforeVillage ? '출격 화면으로' : '마을로';
   showHudCoins(data.coins);
   hudCache = '';
   markTownDot();
@@ -4908,6 +4909,13 @@ function resultToTown() {
   if (presettled()) { goLanding(); return; } // 명시적인 뒤로 가기는 지역 선택이 아니라 타이틀
   goTitle(true);
 }
+function continueResultLevel(L, opts) {
+  afterStory(() => {
+    const id = newlyEarned()[0];
+    if (id) { sfx.click(); joinAfter = () => tryStart(L, opts); openJoin(id); return; }
+    tryStart(L, opts);
+  });
+}
 on('resPrimary', () => {
   if (isEndless()) { startEndless({ quick: true }); return; }
   const won = s.phase === 'won';
@@ -4920,11 +4928,7 @@ on('resPrimary', () => {
   const next = won ? lv.L + 1 : lv.L;
   // 다시 도전은 카드 없이 바로 달린다(카드 내용은 짧은 알림으로)
   const opts = won ? { cycle: runCycle, direct: presettled() } : { quick: true, cycle: runCycle };
-  afterStory(() => {
-    const id = newlyEarned()[0];
-    if (id) { sfx.click(); joinAfter = () => tryStart(next, opts); openJoin(id); return; }
-    tryStart(next, opts);
-  });
+  continueResultLevel(next, opts);
 });
 on('resReplay', () => {
   // 별 채우기: 같은 레벨을 카드 없이 바로(새 영웅이 합류했으면 소개부터)
@@ -4937,7 +4941,16 @@ on('resReplay', () => {
 });
 on('resHelp', () => afterStory(() => tryStart(lv.L, { support: Number($('resHelp').dataset.n) || 0, quick: true, cycle: runCycle })));
 on('resUpg', () => { if (presettled()) return; sfx.click(); mode = 'upg'; upgOnly = ''; renderUpg(); show('scrUpg'); $('upgBack').dataset.back = 'result'; });
-on('resMenu', () => { if ($('resMenu').hidden) return; sfx.click(); resultToTown(); });
+on('resMenu', () => {
+  if ($('resMenu').hidden) return;
+  sfx.click();
+  if (!isEndless() && presettled() && !settlementPending() && s && lv) {
+    const L = lv.L + (s.phase === 'won' ? 1 : 0);
+    continueResultLevel(L, { cycle: runCycle, holdCard: true });
+    return;
+  }
+  resultToTown();
+});
 on('resBackup', () => { sfx.click(); $('bkBack').dataset.back = 'result'; openBackup('make'); });
 on('resumeGo', () => { sfx.click(); resumeRun(); });
 on('resumeDrop', () => { sfx.click(); $('resumeConfirm').hidden = false; });
