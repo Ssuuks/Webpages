@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { upgCost } from '../../assets/store.js';
+import { upgCost, defaults, ammoOpenOf } from '../../assets/store.js';
 import { createRoster, validateRoster, reduceRoster, prepareSummon, rosterFacts, summonTarget, summonOdds,
   pityLimit, packLeft, growthQuery, growthLimit, supportSlotCount, upgradePrice } from '../../assets/domain/roster.js';
 import { projectLoadout, ammoSlotDecision, previewAmmoSwap } from '../../assets/domain/loadout.js';
@@ -235,4 +235,48 @@ test('review: P01 CAS retry reuses draws; committed summon rejected after replen
   assert.equal(apply(replenished,command).code,'STALE_DRAW_PLAN');
   assert.equal(doIt(again.envelope.game.roster,{...late,radioDecor:2},command,again.envelope.game.wallet,again.token.revision).code,'STALE_DRAW_PLAN');
   assert.equal((await repo.read()).envelope.game.wallet.balances[parts],100);
+});
+
+test('acid ignores C1 stars and stays endless-only after C2-P04 entry',()=>{
+  const id='roster-ammo:acid', d=defaults(), s=structuredClone(createRoster());
+  s.gear.endless=id; d.ammo.selE='acid';
+  d.stars=Object.fromEntries(Array.from({length:115},(_,i)=>[i+1,3]));
+  function check(want) {
+    const f=facts({maxLevel:d.maxL, stars:345, endedCycles:d.maxL>115?1:0, currentCycle:d.cycle, cycle2MaxLevel:d.cyc?.[2]?.maxL??0});
+    assert.equal(ammoOpenOf(d,'acid'),want);
+    const p=projectLoadout(catalog,s,f,{mode:'endless'});
+    assert.equal(p.ammo,want?id:null);
+    assert.equal(p.ammoAvailable.includes(id),want);
+    assert.equal(doIt(s,f,mk('set-ammo',id,{mode:'endless'})).ok,want);
+    assert.equal(doIt(s,f,mk('set-ammo',id,{mode:'campaign'})).ok,false);
+  }
+  check(false);
+  d.maxL=116; check(false);
+  d.cycle=2; d.cyc[2]={maxL:30,stars:{}}; check(false);
+  d.cyc[2].maxL=31; check(true);
+  d.cycle=1; check(true);
+});
+
+test('pierce waits for C2-P01 in store, roster commands and stale loadout selections',()=>{
+  const id='roster-ammo:pierce', d=defaults(), s=structuredClone(createRoster());
+  s.gear.campaign=id;s.gear.endless=id;
+  d.ammo.sel='pierce';d.ammo.selE='pierce';
+  d.stars=Object.fromEntries(Array.from({length:115},(_,i)=>[i+1,3]));
+  function check(want,f){
+    assert.equal(ammoOpenOf(d,'pierce'),want);
+    assert.equal(ammoOpenOf(d,'burst'),true);
+    for(const mode of ['campaign','endless']){
+      const p=projectLoadout(catalog,s,f,{mode});
+      assert.equal(p.ammo,want?id:null);
+      assert.equal(p.ammoAvailable.includes(id),want);
+      assert.equal(doIt(s,f,mk('set-ammo',id,{mode})).ok,want);
+    }
+  }
+  check(false,facts({stars:345}));
+  d.maxL=116;
+  check(false,facts({maxLevel:116,endedCycles:1,stars:345}));
+  d.cycle=2;
+  check(true,facts({maxLevel:116,endedCycles:1,currentCycle:2,stars:0}));
+  d.cycle=1;d.cyc[2]={maxL:2,stars:{1:1}};
+  check(true,facts({maxLevel:116,endedCycles:1,cycle2MaxLevel:2,stars:0}));
 });

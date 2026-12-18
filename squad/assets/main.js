@@ -66,7 +66,7 @@ import { createFieldView } from './fieldview.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
 import { SRC_NAME, LOSS_NAME } from './playlog.js';
-import { levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END } from './c1.js';
+import { levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
   FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, LEARN, learnAtLevel, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
@@ -1307,6 +1307,8 @@ const setGun = (id) => ownerAct('M02', { type: 'set-gun', id: 'roster-gun:' + id
 const setLeadNow = (id) => (data.deck.lead === id ? { ok: true } : ownerAct('M02', { type: 'set-lead', id: 'mate:' + id }));
 /* 탄종(ARSENAL.md 3절): 고른 탄종이 지금 모은 별로 열려 있으면 그 id, 아니면 ''(보통탄) */
 /* 캠페인(data.ammo.sel)과 무한모드(data.ammo.selE)는 따로 고른다 — 무한모드 전용 탄(24절)은 무한모드 준비 화면에만 나온다 */
+const ammoLockLabel = (id, A) => ammoUnlockRegion(id) ? `이후 진행에서 해금` : `★ ${A.stars}개`;
+const ammoLockHint = (id, A, stars) => ammoUnlockRegion(id) ? `이후 진행에서 열려요` : `별 ${A.stars}개를 모으면 열려요${stars === undefined ? '' : `(지금 ${stars}개)`}`;
 function ammoForRun(endless = false) {
   const id = data.ammo && (endless ? data.ammo.selE : data.ammo.sel);
   return id && ammoOpenOf(data, id) && (endless || !AMMO[id].b2) ? id : '';
@@ -1336,9 +1338,9 @@ function renderAmmo() {
     card.appendChild(eff);
     const btn = document.createElement('button');
     btn.className = 'buy';
-    btn.textContent = !open ? `★ ${A.stars}개` : id === cur ? '사용 중' : '고르기';
+    btn.textContent = !open ? ammoLockLabel(id, A) : id === cur ? '사용 중' : '고르기';
     btn.disabled = !open || id === cur;
-    if (!open) btn.setAttribute('aria-label', `${A.name} — 별 ${A.stars}개를 모으면 열려요(지금 ${stars}개)`);
+    if (!open) btn.setAttribute('aria-label', `${A.name} — ${ammoLockHint(id, A, stars)}`);
     btn.addEventListener('click', async () => { sfx.click(); const r = await setAmmo(false, id); if (!r.ok && !r.storage) { sfx.deny(); if (r.why) toast(r.why); } renderAmmo(); });
     card.appendChild(btn);
     list.appendChild(card);
@@ -2323,7 +2325,7 @@ function renderLoad() {
     const A = { ...(AMMO[id] ?? { color:'#C9CED6' }), name:ammoName(id) };
     const open = !id || ammoOpenOf(data, id);
     const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = A.color || '#fff';
-    al.appendChild(ldOpt(id === curA, open ? A.name : `${A.name} ★${A.stars}`, dot, () => setAmmo(endless, id), !open, open ? '' : `${A.name} — 별 ${A.stars}개를 모으면 열려요`));
+    al.appendChild(ldOpt(id === curA, open ? A.name : `${A.name} · ${ammoLockLabel(id, A)}`, dot, () => setAmmo(endless, id), !open, open ? '' : `${A.name} — ${ammoLockHint(id, A)}`));
   }
   const at = battleAmmoText(curA);
   $('ldAmmoInfo').textContent = (at.bad ? `${at.good} · 대신 ${at.bad}` : at.good).replace('(무한모드 전용)', '');
@@ -2603,7 +2605,7 @@ function prepareEndless() {
   // 그 단계가 아닌 값은 newEndless가 버린다(1단계 판은 예전 그대로). 이어하기는 모두 스냅숏에서 온다
   const U = endlessUnlocksNow();
   const ammoList = AMMO_IDS2.filter((id) => ammoOpenOf(data, id));   // 개편 판: 탄 일곱(24절) — ★로 연 것(출격 탄)
-  // 39.7: 판 안의 탄 효과 카드는 일곱 다(★ 문턱은 출격 때 고르는 탄에만) — 안 연 탄은 무게 BUILD.fxLocked
+  // 지역 해금형 탄종은 해당 지역에 진입하기 전에는 상자·카드에도 넣지 않는다. 나머지 탄의 기존 카드 확률은 유지한다.
   run.gun = gunForRun();
   // 출격 보급품(27절): 살 수 있는 것만(코인이 모자라면 안 든다) — 코인은 출격하는 순간(begin) 낸다
   const sup = supplyNow(U);
@@ -2617,7 +2619,7 @@ function prepareEndless() {
   restInfo = null; restAck = 0;   // 93절: 지난 판의 정비 보고를 들고 오지 않는다
   const res = resForRun(data, [...(hero ? [hero.id] : []), ...petsForRun().map((p) => p.id)]);   // 단계 3: 공명(원정 판에만 — 없으면 필드도 없다)
   const lab = labOpt(data);   // 연구소(village → lab.js — 8-E3): 고른 갈래 가운데 판 안의 것
-  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), ...(res ? { res } : {}), build: 2, ...(lab.length ? { lab } : {}), ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.slice(), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(learn ? { learn } : {}), ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
+  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), ...(res ? { res } : {}), build: 2, ...(lab.length ? { lab } : {}), ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.filter((id) => !ammoUnlockRegion(id) || ammoList.includes(id)), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(learn ? { learn } : {}), ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
   s=endlessScreen({screen:s,runId:run.id});
   lv = levelOfSeg();
   run.L = s.L;
@@ -2851,14 +2853,14 @@ function cardText(c) {
     const evo = c.n && c.to < BUILD.evo ? ` · Lv${LV(BUILD.evo)}에 진화` : '';
     const delta = deltaOf('fx', c.a, c.from || 0, c.to);
     if (bldOf(s) && c.full) {   // 44절: 칸이 찼다 — 고르면 가진 효과 하나와 바꾼다
-      const E = s.endless, locked = E && E.ammoStar && !E.ammoStar.includes(c.a) && AMMO[c.a] ? `출격 탄으로는 ★${AMMO[c.a].stars}에 열려요` : '';
+      const E = s.endless, locked = E && E.ammoStar && !E.ammoStar.includes(c.a) && AMMO[c.a] ? `출격 탄: ${ammoLockHint(c.a, AMMO[c.a])}` : '';
       const L2 = bldCardLines('', fxT(c.a, c.to), c, [`칸이 차 있어요 — 고르면 가진 효과 하나와 바꿔요(버린 효과 Lv의 절반 + 1)`, locked]);
       const tos = (c.drops || []).map((d) => d.to), hi = tos.length ? Math.max(...tos) : c.to;   // 52절: 레벨은 버리는 효과에 따라 — 'Lv2~4'(글은 가장 낮은 레벨)
       return { kind: '탄 효과 바꾸기', lead: '새 효과:', from: '', to: `${nm} Lv${LV(c.to)}${hi > c.to ? `~${LV(hi)}` : ''}`, det: L2.det, delta: L2.delta, col, icon: 'fx_' + c.a, n: c.n };
     }
     if (bldOf(s)) {   // 39.2
       const fx0 = fxOf(s) || {}, used0 = AMMO_IDS2.filter((a) => fx0[a]).length;
-      const E = s.endless, locked = E && E.ammoStar && !E.ammoStar.includes(c.a) && AMMO[c.a] ? `출격 탄으로는 ★${AMMO[c.a].stars}에 열려요` : '';
+      const E = s.endless, locked = E && E.ammoStar && !E.ammoStar.includes(c.a) && AMMO[c.a] ? `출격 탄: ${ammoLockHint(c.a, AMMO[c.a])}` : '';
       const L2 = bldCardLines(c.from ? fxT(c.a, c.from) : '', fxT(c.a, c.to), c, [c.from ? '' : `칸 ${used0 + 1}/${fxSlots(s)}`, evo.replace(/^ · /, ''), locked]);
       return c.from ? { kind: '탄 효과', lead: `${nm} 효과`, from: `Lv${LV(c.from)}`, to: `Lv${LV(c.to)}`, det: L2.det, delta: L2.delta, col, icon: 'fx_' + c.a, n: c.n }
         : { kind: '탄 효과', lead: '새 효과:', from: '', to: c.to > 1 ? `${nm} Lv${LV(c.to)}` : nm, det: L2.det, delta: L2.delta, col, icon: 'fx_' + c.a, n: c.n };
@@ -4319,7 +4321,10 @@ async function finishNow(onWriteFailure) {
   if (egg) lines.push(['부품', `+${v.parts} (대왕 첫 격파)`]);
   if (joined2.length) lines.push(['새 대장 합류', joined2.map((id) => HEROES[id].name).join(', ')]);
   if (newMates.length) lines.push(['새 동료 합류', `${newMates.map((id) => MATES[id].name).join(', ')} — 동료 숙소에서 만나요`]);
-  if (newAmmo.length) lines.push(['새 탄종 열림', newAmmo.map(ammoName).join(', ') + ' — 강화 화면에서 골라요']);
+  const newCampaignAmmo = newAmmo.filter(id => !AMMO[id].b2);
+  const newExpeditionAmmo = newAmmo.filter(id => AMMO[id].b2);
+  if (newCampaignAmmo.length) lines.push(['새 탄종 열림', newCampaignAmmo.map(ammoName).join(', ') + ' — 강화 화면에서 골라요']);
+  if (newExpeditionAmmo.length) lines.push(['새 탄종 열림', newExpeditionAmmo.map(ammoName).join(', ') + ' — 무한모드 편성에서 골라요']);
   if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' — 강화 화면에서 골라요(무한모드)']);
   const leadId = s.hero && s.hero.id;
   if (leadId && MATES[leadId]) {
