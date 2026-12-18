@@ -990,8 +990,14 @@ export function createRenderer(cvs, opt = {}) {
   const prepBiome = (bid) => {
     wantEnv(BIOME[bid]);
     if(pixelGrid?.lazy&&!nativeCommon)nativeCommon=Promise.all([ready,hdSrc.load(pixelGrid.common())])
-      .then(([,names])=>{if(names.length)atlas.refresh(names,()=>{dirty=true});});
-    return biomeCache.prep(bid);
+      .then(([,names])=>{if(names.length)atlas.bakeIdle(names,()=>{dirty=true;},true);});
+    const prepared=biomeCache.prep(bid);
+    // A slow first request may pass the biome deadline. Once its scoped atlas
+    // exists, refresh the fallback cells without baking other regions again.
+    const pendingNative=pixelGrid?.byBiome?.(bid);
+    if(pendingNative?.length)Promise.all([prepared,hdSrc.load(pendingNative)])
+      .then(([,names])=>{if(names.length&&atlas.groups().includes(bid))atlas.refresh(names,()=>{dirty=true});});
+    return prepared;
   };
   const prepBoss = (bid, sortie) => {
     const look = bossLookOf(sortie, bid);
