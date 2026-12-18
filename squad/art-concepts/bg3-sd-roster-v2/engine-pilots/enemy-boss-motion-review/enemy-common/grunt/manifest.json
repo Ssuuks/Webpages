@@ -1,0 +1,121 @@
+{
+  "id": "grunt",
+  "subjectId": "bfoe:grunt",
+  "name": "기본 좀비",
+  "designRef": "https://github.com/Ssuuks/Webpages/blob/1658b1d7ce0defc9e085f284e75822f10edc8931/squad/art-concepts/bg3-sd-roster-v2/front-review/enemy-common-front-v2.png",
+  "designRefCommit": "1658b1d7ce0defc9e085f284e75822f10edc8931",
+  "state": "HOLD_GAIT",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 115639,
+      "sha256": "ac24098c62d392d5991ed6883a3fd7b5db097e510175178ca736e97709bd04e5",
+      "gitBlobSha": "01d4724c85e3ad9789a569e24d0a098d3a455f3c",
+      "size": [
+        361,
+        365
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 132781,
+      "sha256": "1d0fc981d76e7581ed44df16b6b1e75f1fcbbefdd2861ea833eb7168b2b66509",
+      "gitBlobSha": "9e96cb4c435c8a836fc46e9d3c82b24f59972448",
+      "size": [
+        371,
+        365
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 1600350,
+      "sha256": "62a4597fef41eb829401fe719e66e6c8cbc31508783ffa35a4a92aded558de08",
+      "gitBlobSha": "9127f8dca8d27dee6b76d0ce3f5a60a016b8ee43",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      361,
+      360
+    ],
+    [
+      361,
+      0,
+      723,
+      360
+    ],
+    [
+      723,
+      0,
+      1085,
+      360
+    ],
+    [
+      1085,
+      0,
+      1448,
+      360
+    ],
+    [
+      0,
+      360,
+      375,
+      721
+    ],
+    [
+      375,
+      360,
+      723,
+      721
+    ],
+    [
+      723,
+      360,
+      1085,
+      721
+    ],
+    [
+      1085,
+      360,
+      1448,
+      721
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 13,
+  "reviewNote": "양손을 내미는 공격 실루엣을 다시 그렸지만, 루프 연결에서 좌우 보행 추가 정리 필요.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

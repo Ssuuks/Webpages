@@ -1,0 +1,121 @@
+{
+  "id": "cart",
+  "subjectId": "bfoe:cart",
+  "name": "운반차",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/revision-v4/enemy/03-front-v4.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 110517,
+      "sha256": "faad9e8f9c41b98a0daede258a174647446e7af1056b2e065084249a62db07ea",
+      "gitBlobSha": "5d179fc9b5feb62a8e369d0aca6507336712fbed",
+      "size": [
+        365,
+        376
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 110691,
+      "sha256": "4c28790802c0a94202863594b31cd627fdae9d5b3cf85a2fe26fd9873cc97db8",
+      "gitBlobSha": "0227d9ecefb366950ec1ab98b9711aae3b16ee93",
+      "size": [
+        366,
+        376
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 1345902,
+      "sha256": "f1f445b19827abc10c4b38263ea046de65cd2ecda1e92723620f98f9e7c93d6e",
+      "gitBlobSha": "d54c3d831e46f95ee69f8b2807ebe2b207d91caa",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      366,
+      352
+    ],
+    [
+      366,
+      0,
+      724,
+      352
+    ],
+    [
+      724,
+      0,
+      1084,
+      352
+    ],
+    [
+      1084,
+      0,
+      1448,
+      352
+    ],
+    [
+      0,
+      352,
+      364,
+      710
+    ],
+    [
+      364,
+      352,
+      724,
+      710
+    ],
+    [
+      724,
+      352,
+      1085,
+      710
+    ],
+    [
+      1085,
+      352,
+      1448,
+      710
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 6,
+  "reviewNote": "정면 배치 유지, 좌우 차체 기울기와 밀기 동작 구분. 작은 크기에서 바퀴 회전 별도 확인.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

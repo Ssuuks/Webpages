@@ -2397,7 +2397,8 @@
         "source:squad/art-concepts/br-character/mungchi/manifest.json",
         "source:squad/work/base-remaster/ART-TECH-SPEC.md",
         "source:squad/art-concepts/battle/sprite-standard/manifest.json",
-        "source:squad/work/product-design/BT-SPRITE-SPEC.md"
+        "source:squad/work/product-design/BT-SPRITE-SPEC.md",
+        "source:squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json"
       ],
       "owner": "combat",
       "status": "READY",
@@ -3540,7 +3541,8 @@
       "kind": "sprite",
       "subjectId": "hero_fox",
       "refs": [
-        "source:squad/art-concepts/remaster/batches/BT-ART-02/manifest.json"
+        "source:squad/art-concepts/remaster/batches/BT-ART-02/manifest.json",
+        "source:squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json"
       ],
       "owner": "combat",
       "status": "READY"
@@ -3554,7 +3556,8 @@
       "kind": "sprite",
       "subjectId": "hero_bori",
       "refs": [
-        "source:squad/art-concepts/remaster/batches/BT-ART-02/manifest.json"
+        "source:squad/art-concepts/remaster/batches/BT-ART-02/manifest.json",
+        "source:squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json"
       ],
       "owner": "combat",
       "status": "READY"
@@ -3568,7 +3571,8 @@
       "kind": "sprite",
       "subjectId": "hero_nabi",
       "refs": [
-        "source:squad/art-concepts/remaster/batches/BT-ART-02/manifest.json"
+        "source:squad/art-concepts/remaster/batches/BT-ART-02/manifest.json",
+        "source:squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json"
       ],
       "owner": "combat",
       "status": "READY"
@@ -3582,7 +3586,8 @@
       "kind": "sprite",
       "subjectId": "hero_penguin",
       "refs": [
-        "source:squad/art-concepts/remaster/batches/BT-ART-02/manifest.json"
+        "source:squad/art-concepts/remaster/batches/BT-ART-02/manifest.json",
+        "source:squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json"
       ],
       "owner": "combat",
       "status": "READY"
@@ -3596,7 +3601,8 @@
       "kind": "sprite",
       "subjectId": "hero_cat",
       "refs": [
-        "source:squad/art-concepts/remaster/batches/BT-ART-02/manifest.json"
+        "source:squad/art-concepts/remaster/batches/BT-ART-02/manifest.json",
+        "source:squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json"
       ],
       "owner": "combat",
       "status": "READY"
@@ -3610,7 +3616,8 @@
       "kind": "sprite",
       "subjectId": "hero_sprite",
       "refs": [
-        "source:squad/art-concepts/remaster/batches/BT-ART-02/manifest.json"
+        "source:squad/art-concepts/remaster/batches/BT-ART-02/manifest.json",
+        "source:squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json"
       ],
       "owner": "combat",
       "status": "READY"
@@ -3624,7 +3631,8 @@
       "kind": "sprite",
       "subjectId": "hero_newt",
       "refs": [
-        "source:squad/art-concepts/remaster/batches/BT-ART-02/manifest.json"
+        "source:squad/art-concepts/remaster/batches/BT-ART-02/manifest.json",
+        "source:squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json"
       ],
       "owner": "combat",
       "status": "READY"
@@ -3638,7 +3646,8 @@
       "kind": "sprite",
       "subjectId": "hero_puppy",
       "refs": [
-        "source:squad/art-concepts/remaster/batches/BT-ART-02/manifest.json"
+        "source:squad/art-concepts/remaster/batches/BT-ART-02/manifest.json",
+        "source:squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json"
       ],
       "owner": "combat",
       "status": "READY"

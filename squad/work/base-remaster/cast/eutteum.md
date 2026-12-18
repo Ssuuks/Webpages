@@ -1629,3 +1629,7 @@ A1 후보 경로 art-concepts/br-character/eutteum/ (제품 ID 확정 전 독립
 ## BG3 도트 제작용 캐릭터 SD 원화
 
 [으뜸 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#eutteum) · [승인 투명 원화](../../../art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/eutteum/basic-v05.png) · [전용 장비](../../../art-concepts/bg3-sd-roster-v2/weapons/04-eutteum.png) · [전투형](../../../art-concepts/bg3-sd-roster-v2/heroes/eutteum/combat-v05.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.
+
+## BG3 전투 도트 제작 참조
+
+[으뜸의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-eutteum). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 세 번째 컷에 자주·금색 장비와 팔이 짧게 뒤로 밀렸다가 돌아옴. 포니테일은 유지하고 얼굴·머리통을 보정한 정면 참고를 우선한다. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.

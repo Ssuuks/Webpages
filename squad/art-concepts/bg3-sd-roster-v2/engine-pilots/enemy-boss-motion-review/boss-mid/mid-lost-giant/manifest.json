@@ -1,0 +1,121 @@
+{
+  "id": "mid-lost-giant",
+  "subjectId": "bboss:mid-lost-giant",
+  "name": "길 잃은 거인",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/bosses/01-urak-v2.png (정면 중간보스 왼쪽)",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 170419,
+      "sha256": "af5265325e15d1177928e27c9a744c3e465a0d95ca6b3e6598853a0e8c49b093",
+      "gitBlobSha": "8dbf52d7066903aa1346d97635c2f27c15159851",
+      "size": [
+        368,
+        369
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 160115,
+      "sha256": "a14c27778033ee95a9a4894cdbf4dea07daadf4fd3519b4c034e4f56183ce8b2",
+      "gitBlobSha": "542fce330f3e3686c69e9484e48dcc51ce5aa694",
+      "size": [
+        352,
+        369
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 2047450,
+      "sha256": "c3d1fa335d9aa84688d5a7fa5c394c4d75495c81ced77ea7d67ff44b5b526bfc",
+      "gitBlobSha": "87ce3dbb711f555ef21cd7b7aff0518929e1cc7a",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      375,
+      353
+    ],
+    [
+      375,
+      0,
+      724,
+      353
+    ],
+    [
+      724,
+      0,
+      1078,
+      353
+    ],
+    [
+      1078,
+      0,
+      1448,
+      353
+    ],
+    [
+      0,
+      353,
+      369,
+      717
+    ],
+    [
+      369,
+      353,
+      717,
+      717
+    ],
+    [
+      717,
+      353,
+      1082,
+      717
+    ],
+    [
+      1082,
+      353,
+      1448,
+      717
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 17,
+  "reviewNote": "정면 모션 후보. 실제 판정·타격 시점·게임 내 크기는 미연동.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

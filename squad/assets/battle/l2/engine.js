@@ -448,9 +448,14 @@ function runtime(catalog, plans, state) {
       case 'stat': case 'restrict': addStatus(rec, f, ctx, 0); break;
       case 'displace': {
         if (!rec.displaceable) break;
-        const [ux, uz] = unit(rec.x - ctx.ox, rec.z - ctx.oz, ctx.dx, ctx.dz);
-        rec.x = rec.px = Math.max(-COORD_LIMIT, Math.min(COORD_LIMIT, rec.x + ux * op.distance));
-        rec.z = rec.pz = Math.max(-COORD_LIMIT, Math.min(COORD_LIMIT, rec.z + uz * op.distance)); gridDirty = true;
+        const rx = rec.x - ctx.ox, rz = rec.z - ctx.oz;
+        const [ux, uz] = unit(rx, rz, ctx.dx, ctx.dz);
+        // Pull is relative to the actual hit/area origin, never past its center.
+        const pull = op.direction === 'pull', dist = pull ? Math.hypot(rx, rz) : op.distance;
+        if (pull && dist <= EPS) break;
+        const delta = pull ? -Math.min(dist, op.distance) : op.distance;
+        rec.x = rec.px = Math.max(-COORD_LIMIT, Math.min(COORD_LIMIT, rec.x + ux * delta));
+        rec.z = rec.pz = Math.max(-COORD_LIMIT, Math.min(COORD_LIMIT, rec.z + uz * delta)); gridDirty = true;
         emit({ type: 'displace', tgt: rec.id, src: ctx.src, ab: ctx.ab, x: rec.x, z: rec.z });
         break;
       }
@@ -650,6 +655,7 @@ function runtime(catalog, plans, state) {
         for (const f of p.onProjectile) applyEffect(ctx, f, src);
       } else if (d.kind === 'instant') {
         const [ox, oz] = shapeOrigin(act, p, src);
+        if (p.shape.kind !== 'single') emit({ type: 'shapeFx', phase: 'instant', src: act.src, ab: act.ab, act: act.id, x: ox, z: oz, dx, dz });
         applyShape(act, p, ox, oz, dx, dz, act.unit);
       } else {
         // One compressed record per area: pulse k fires at t0 + k*interval (E02-V3-01: records per area = 1, not pulses).
@@ -670,6 +676,7 @@ function runtime(catalog, plans, state) {
         if (act.halt || !src || !src.alive || !stats(src).canAttack) { state.work--; haltAct(act); release(act); return; }
         [ox, oz] = shapeOrigin(act, p, src);
       }
+      emit({ type: 'shapeFx', phase: 'pulse', src: act.src, ab: act.ab, act: act.id, x: ox, z: oz, dx: item.dx, dz: item.dz, pulse: item.k });
       applyShape(act, p, ox, oz, item.dx, item.dz, act.unit);
       item.k++;
       item.at = item.t0 + item.k * p.delivery.interval; // same schedule as uncompressed pulses: (t + delay) + k*interval
@@ -703,7 +710,7 @@ function runtime(catalog, plans, state) {
     const hostile = p.filter === 'hostile';
     credit(act.src, act.ab, 'hits', 1);
     const hitId = ++state.hitSeq; // S7: own counter, never nextId (entity/act/projectile ids unchanged)
-    if (hostile) emit({ type: 'hit', tgt: e.id, src: act.src, ab: act.ab, act: act.id, root: act.root, hitId, amount });
+    if (hostile) emit({ type: 'hit', tgt: e.id, src: act.src, ab: act.ab, act: act.id, root: act.root, hitId, amount, x: e.x, z: e.z });
     const ctx = ctxOf(act, p, amount, ox, oz, dx, dz);
     ctx.hitId = hitId;
     ctx.hitTarget = e;

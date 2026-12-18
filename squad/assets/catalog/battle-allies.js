@@ -82,28 +82,31 @@ export const l2 = [
   ability('hero-sprite', { ...atk('heavy'), coefficient: 0.85, range: M(20), targeting: near('point'), delivery: area(0.35, 7, 0.55), shape: circle(3.3, 12) }, 'HEROES'),
   ability('hero-sprite-defense', { ...atk('heavy'), coefficient: 0.8, range: M(20), targeting: near('point'), delivery: area(0.35, 7, 0.55),
     shape: circle(3.3, 12), effects: ['l2effect:direct', E('frost')] }, 'HEROES'),
-  ...[
-    ['mungchi','shotgun',1.25,1.1,6,4,90],
-    ['fox','shotgun',1.2,0.65,4,2.8,80],
-    ['newt','heavy',1.4,0.95,5,3.5,100],
-  ].map(([key,type,coefficient,period,range,len,angleDeg])=>ability('basic-'+key,{
-    ...atk(type),coefficient,period:S(period),range:M(range),
-    shape:{kind:'cone',radius:M(len),angleDeg,maxTargets:8},
-  },'HEROES')),
-  ...[
-    ['bori','light',0.7,0.9,22,55],['nabi','sniper',4,2.3,40,125],
-    ['penguin','heavy',1.7,1.6,30,24],['cat','light',0.65,0.9,24,40],
-    ['sprite','rifle',0.85,1.1,26,48],['puppy','light',0.55,0.65,24,54],
-    ['eutteum','rifle',1.65,0.8,32,64],['click','rifle',1.15,1,28,52],
-  ].map(([key,type,coefficient,period,range,speed])=>{
-    const spread=key==='cat'?18:key==='puppy'?10:0;
-    return aimed('basic-'+key,type,coefficient,period,range,{
-      delivery:projectile(speed,range),
-      ...(spread?{volley:{count:key==='cat'?3:2,spreadDeg:spread}}:{}),
-      ...(key==='penguin'?{shape:circle(1.55,5)}:{}),
-      ...(key==='sprite'?{effects:['l2effect:direct',E('acid')]}:{})
-    },'HEROES');
-  }),
+  // CD-HR2 main-hero basics. Existing passive/active/support kits remain intact.
+  effect('root-snare', { targetLabels:['foe'], op:{kind:'restrict',move:true,attack:false}, ...status(0.5) }, 'HEROES'),
+  effect('spanner-push', { targetLabels:['foe'], op:{kind:'displace',distance:M(2)} }, 'HEROES'),
+  effect('trap-pull', { targetLabels:['foe'], op:{kind:'displace',distance:M(0.7),direction:'pull'} }, 'HEROES'),
+  effect('personal-impact', { targetLabels:['foe'], op:{kind:'displace',distance:M(1)} }, 'HEROES'),
+  effect('sonic-push', { targetLabels:['foe'], op:{kind:'displace',distance:M(0.8)} }, 'HEROES'),
+  aimed('basic-mungchi','light',1.25,1.1,22,{delivery:projectile(55,22)},'HEROES'),
+  ability('basic-fox',{...atk('shotgun'),coefficient:0.6,period:S(0.32),range:M(4),
+    shape:{kind:'cone',radius:M(4),angleDeg:80,maxTargets:8}},'HEROES'),
+  aimed('basic-bori','light',0.28,0.36,22,{delivery:projectile(55,22)},'HEROES'),
+  aimed('basic-nabi','sniper',4,2.3,40,{delivery:projectile(125,40)},'HEROES'),
+  ability('basic-penguin',{...atk('heavy'),coefficient:1.7,period:S(1.6),range:M(30),
+    targeting:near('point'),delivery:area(0.45,1,0),shape:circle(1.55,5)},'HEROES'),
+  aimed('basic-cat','rifle',1.2,1.4,28,{delivery:projectile(40,28,3,0.6)},'HEROES'),
+  ability('basic-sprite',{...atk('rifle'),coefficient:0.75,period:S(1.3),range:M(26),
+    targeting:near('point'),shape:circle(1.2,4),effects:['l2effect:direct',E('acid'),E('root-snare')]},'HEROES'),
+  ability('basic-newt',{...atk('heavy'),coefficient:2.1,period:S(1.6),range:M(5),
+    shape:{kind:'cone',radius:M(5),angleDeg:100,maxTargets:8},effects:['l2effect:direct',E('spanner-push')]},'HEROES'),
+  ability('basic-puppy',{...atk('light'),coefficient:0.35,period:S(2.5),range:M(24),
+    targeting:near('point'),targetLabels:['foe'],delivery:area(0.2,3,0.4),shape:circle(2.5,8),
+    effects:['l2effect:direct',E('trap-pull')]},'HEROES'),
+  aimed('basic-eutteum','rifle',0.6,1,32,{delivery:projectile(64,32),
+    effects:['l2effect:direct',E('personal-impact')]},'HEROES'),
+  ability('basic-click',{...atk('rifle'),coefficient:1.2,period:S(1.5),range:M(18),
+    shape:{kind:'cone',radius:M(18),angleDeg:100,maxTargets:12},effects:['l2effect:direct',E('sonic-push')]},'HEROES'),
 ];
 const shotTable = [1,4,9,16,25,36,49,64,81,100].map((from, i) => ({ from, shots: i + 3 }));
 const shotAttack = [{ n: 1, value: 1 }, { n: 100, value: 2 }, { n: 1000, value: 4 }, { n: 9999, value: 8 }];
@@ -133,12 +136,12 @@ const hmod = (key, effects) => mod(key,effects,'CD-HR',{
 const scaled = (key,duration) => ({...timed(key,duration),scaleWithLevel:true});
 const passives = mods => mods.length ? {passive:mods.map(key=>({mod:B(key),scaleWithLevel:true}))} : {};
 const gauge = cd => ({chargeMax:100,chargePerSec:100/cd,cost:100,cd});
-const aimedBasic = ['bori','nabi','penguin','cat','sprite','puppy','eutteum','click'];
-const visual = ['voicewave','boxingWave','syringeDart','longRifle','radioShell','paperPlane','toxinDart','spannerWave','coinShot','experimentShot','broadcastShot'];
+const aimedBasic = ['mungchi','bori','nabi','penguin','cat','sprite','puppy','eutteum'];
+const visual = ['pistolShot','boxingHit','smgBurst','longRifle','radioBarrage','crossbowBolt','rootSnare','spannerSlam','erosionTrap','impactShot','sonicWave'];
 const heroKeys = ['mungchi','fox','bori','nabi','penguin','cat','sprite','newt','puppy','eutteum','click'];
 const captain = (id,label,cd,base,troopInfluence,actions,mods,{duration,basicAim,defense}={}) => {
-  const shared={label,...gauge(cd),power:{attackScale:curve(base,base*0.09),troopInfluence},
-    basic:{ability:A('basic-'+id),visualKey:visual[heroKeys.indexOf(id)],...(aimedBasic.includes(id)?{aim:basicAim??'nearest'}:{})}};
+  const shared={label,...gauge(cd),formation:['mungchi','fox','newt'].includes(id)?'front':'rear',power:{attackScale:curve(base,base*0.09),troopInfluence},
+    basic:{ability:A('basic-'+id),visualKey:visual[heroKeys.indexOf(id)],...(id==='puppy'?{clearFront:true}:{}),...(aimedBasic.includes(id)?{aim:basicAim??'nearest'}:{})}};
   const variant=(effects,pass,dur)=>({...shared,actions:effects,...passives(pass),...(dur===undefined?{}:{duration:dur})});
   return def('bhero',id,{...variant(actions,mods,duration),...(defense?{defense:variant(defense.actions,defense.mods,defense.duration)}:{})},'CD-HR');
 };

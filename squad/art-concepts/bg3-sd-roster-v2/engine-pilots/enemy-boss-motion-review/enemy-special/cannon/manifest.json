@@ -1,0 +1,121 @@
+{
+  "id": "cannon",
+  "subjectId": "bfoe:cannon",
+  "name": "포격형",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/revision-v4/enemy/03-front-v4.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 144432,
+      "sha256": "68f582f3c5c04309978f86375dbbd8a4070d8a3c41c9c694206b5dc091d8c817",
+      "gitBlobSha": "60960f63acff1433b9942d695be2a109b8161197",
+      "size": [
+        359,
+        368
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 121365,
+      "sha256": "bb56466d015c089212f8ee4087fd14704730f5b4fd226b163b2f138e72e3105f",
+      "gitBlobSha": "5a1415277065f192cd51d6b24c3581050b7e536d",
+      "size": [
+        351,
+        368
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 2056592,
+      "sha256": "0bb3877ba0a6a0819204ccf5fad50572f6ad09b3d988e5a4a8336b566ea10f1b",
+      "gitBlobSha": "d33b469c9e6241aaa26d75f9a31bfff994304926",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      373,
+      357
+    ],
+    [
+      373,
+      0,
+      732,
+      357
+    ],
+    [
+      732,
+      0,
+      1084,
+      357
+    ],
+    [
+      1084,
+      0,
+      1448,
+      357
+    ],
+    [
+      0,
+      357,
+      357,
+      718
+    ],
+    [
+      357,
+      357,
+      730,
+      718
+    ],
+    [
+      730,
+      357,
+      1095,
+      718
+    ],
+    [
+      1095,
+      357,
+      1448,
+      718
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 19,
+  "reviewNote": "포격 자세의 몸 낮추기는 읽힘. 짧은 반동은 파생 도트에서 확인 필요.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

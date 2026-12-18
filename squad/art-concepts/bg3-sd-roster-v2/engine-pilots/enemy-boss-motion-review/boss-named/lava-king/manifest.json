@@ -1,0 +1,121 @@
+{
+  "id": "lava-king",
+  "subjectId": "bboss:lava-king",
+  "name": "진 화르륵",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/bosses/05-hareuruk-v2.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 188011,
+      "sha256": "5a28105facb3735d0149a3a77ab5d348e718ee24da0ee7073ff10938fe0370e7",
+      "gitBlobSha": "9247bc73a86cbd39d8fce5a53d34fcccaa9b4dc9",
+      "size": [
+        364,
+        386
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 188922,
+      "sha256": "a6e32d0294afd6f72eed8a8896c75f815e31f3923d5bc28d809ac377866e68b6",
+      "gitBlobSha": "4829567cff689de2c5d3a5272190e40fcb2275ca",
+      "size": [
+        365,
+        386
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 2250408,
+      "sha256": "8ce1e70b612b2dd0683fdd9dd4aa0226a7482877d60af76615880f2030f4c1c7",
+      "gitBlobSha": "c0384b4faebebdecfd9d3fe428299b376f39acb8",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      368,
+      351
+    ],
+    [
+      368,
+      0,
+      721,
+      351
+    ],
+    [
+      721,
+      0,
+      1077,
+      351
+    ],
+    [
+      1077,
+      0,
+      1448,
+      351
+    ],
+    [
+      0,
+      351,
+      374,
+      700
+    ],
+    [
+      374,
+      351,
+      734,
+      700
+    ],
+    [
+      734,
+      351,
+      1082,
+      700
+    ],
+    [
+      1082,
+      351,
+      1448,
+      700
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 15,
+  "reviewNote": null,
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

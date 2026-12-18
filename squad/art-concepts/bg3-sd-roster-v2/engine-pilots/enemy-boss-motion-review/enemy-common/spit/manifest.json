@@ -1,0 +1,121 @@
+{
+  "id": "spit",
+  "subjectId": "bfoe:spit",
+  "name": "침뱉이",
+  "designRef": "https://github.com/Ssuuks/Webpages/blob/1658b1d7ce0defc9e085f284e75822f10edc8931/squad/art-concepts/bg3-sd-roster-v2/front-review/enemy-common-front-v2.png",
+  "designRefCommit": "1658b1d7ce0defc9e085f284e75822f10edc8931",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 106438,
+      "sha256": "f3ed7a05b9806a49c15d77f4675d9417f85f362745731532d67de377a2465c22",
+      "gitBlobSha": "3cce4108ce97f1f0da544d7cad527165895b881c",
+      "size": [
+        362,
+        368
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 105084,
+      "sha256": "25285ce65afc26c6036060651be45fa5ddf17b94243a860d904684ea935abd94",
+      "gitBlobSha": "e61f71347be535debd7d3a85f24e06cda4a8e38d",
+      "size": [
+        362,
+        368
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 1349812,
+      "sha256": "c501edff416fe7bd6e9248348ebd8616a2c02ab070dd448859588c1960f27aa1",
+      "gitBlobSha": "7011195c0e51b61c604cbdaf93bec2bf687e7004",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      361,
+      368
+    ],
+    [
+      361,
+      0,
+      723,
+      368
+    ],
+    [
+      723,
+      0,
+      1083,
+      368
+    ],
+    [
+      1083,
+      0,
+      1448,
+      368
+    ],
+    [
+      0,
+      368,
+      370,
+      718
+    ],
+    [
+      370,
+      368,
+      724,
+      718
+    ],
+    [
+      724,
+      368,
+      1085,
+      718
+    ],
+    [
+      1085,
+      368,
+      1448,
+      718
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 22,
+  "reviewNote": "공격 준비 → 고개를 앞으로 내밀어 방출 → 복귀. 투사체는 그리지 않음. 작은 화면에서 방출 타이밍 확인 필요.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

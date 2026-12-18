@@ -1,0 +1,121 @@
+{
+  "id": "runner",
+  "subjectId": "bfoe:runner",
+  "name": "질주 좀비",
+  "designRef": "https://github.com/Ssuuks/Webpages/blob/1658b1d7ce0defc9e085f284e75822f10edc8931/squad/art-concepts/bg3-sd-roster-v2/front-review/enemy-common-front-v2.png",
+  "designRefCommit": "1658b1d7ce0defc9e085f284e75822f10edc8931",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 158537,
+      "sha256": "b3c77ca3dae4afef80fedc224ee5de898db1a6837f5a247460d642b4e9fe5495",
+      "gitBlobSha": "9e0ff9837ad77e6607de5f2337c6309ca91fcb72",
+      "size": [
+        357,
+        357
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 165566,
+      "sha256": "196f0515f8542c3b6e83c6283defb2c48dae62d7587e6d86cdb03a5820e67513",
+      "gitBlobSha": "675c8b8eeb822cb37e73ea3dbcef4625baf96c8c",
+      "size": [
+        385,
+        357
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 2241475,
+      "sha256": "e4ac0b353f6079e6d674f9433bf83355b925f31b6df3e1e953b4893497ad75ec",
+      "gitBlobSha": "8667f38cd149e2c34e70240e04f4e008ef8412d4",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      358,
+      361
+    ],
+    [
+      358,
+      0,
+      721,
+      361
+    ],
+    [
+      721,
+      0,
+      1082,
+      361
+    ],
+    [
+      357,
+      729,
+      708,
+      1086
+    ],
+    [
+      708,
+      729,
+      1093,
+      1086
+    ],
+    [
+      1093,
+      729,
+      1448,
+      1086
+    ],
+    [
+      722,
+      361,
+      1082,
+      729
+    ],
+    [
+      1082,
+      361,
+      1448,
+      729
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 9,
+  "reviewNote": "전진 컷 사이에 준비·행동·복귀 컷을 삽입. 실제 효과·판정 미연동.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

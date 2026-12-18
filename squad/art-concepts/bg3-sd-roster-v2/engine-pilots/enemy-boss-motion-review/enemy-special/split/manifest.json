@@ -1,0 +1,121 @@
+{
+  "id": "split",
+  "subjectId": "bfoe:split",
+  "name": "분열형",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/revision-v4/enemy/04-front-v4.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 127221,
+      "sha256": "9781d15efdaa9a25c5688a2851f475483abec2328ec20de5c497a9eaaca92c39",
+      "gitBlobSha": "8ded07da658607499db0d2837d5e76ce63bda45c",
+      "size": [
+        393,
+        371
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 114526,
+      "sha256": "1fa5cbd68eb8dc436fa5c5b0bbd80558d3a80d7c69b0e4d841ee7537e2bcb055",
+      "gitBlobSha": "edc077e8ab48cd005096acf2492a3f54f8bd4e79",
+      "size": [
+        335,
+        371
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 1563722,
+      "sha256": "f479807fbb70f0293bcf8c5de566027140861e67f191c5444551a758c2b5a9cc",
+      "gitBlobSha": "284cdc400eb8f7d58f905e00e3f2e1919cb08e24",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      391,
+      356
+    ],
+    [
+      391,
+      0,
+      727,
+      356
+    ],
+    [
+      727,
+      0,
+      1063,
+      356
+    ],
+    [
+      1063,
+      0,
+      1448,
+      356
+    ],
+    [
+      0,
+      356,
+      384,
+      715
+    ],
+    [
+      384,
+      356,
+      726,
+      715
+    ],
+    [
+      726,
+      356,
+      1063,
+      715
+    ],
+    [
+      1063,
+      356,
+      1448,
+      715
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 21,
+  "reviewNote": null,
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}
