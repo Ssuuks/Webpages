@@ -1,0 +1,121 @@
+{
+  "id": "snow-king",
+  "subjectId": "bboss:snow-king",
+  "name": "진 빙수",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/bosses/02-bingsu-v2.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 268037,
+      "sha256": "3eb96af852ee6a3cfb46305dc9297127deef62aaa3006d18351f39a309058c7f",
+      "gitBlobSha": "c6c47c0bc19c3e5292680d406a0eea3edb3a3421",
+      "size": [
+        443,
+        443
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 310162,
+      "sha256": "aca7b73ee7f1bd68265605cd0a04d8173a35a1284d6cd1e5312b0e378e9b6037",
+      "gitBlobSha": "7009bddbec88ed60472214b3372d9bcd57af6d42",
+      "size": [
+        443,
+        444
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 2621233,
+      "sha256": "29398ca0461bfd5702b34823eac701bd3bb77e2cee6593c9ef5329b704fcb6df",
+      "gitBlobSha": "74feed21f3de94f1137e84fc8d1cc14dcd465bcd",
+      "size": [
+        1774,
+        887
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    2
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      443,
+      443
+    ],
+    [
+      443,
+      0,
+      887,
+      443
+    ],
+    [
+      887,
+      0,
+      1330,
+      443
+    ],
+    [
+      1330,
+      0,
+      1774,
+      443
+    ],
+    [
+      0,
+      443,
+      443,
+      887
+    ],
+    [
+      443,
+      443,
+      887,
+      887
+    ],
+    [
+      887,
+      443,
+      1330,
+      887
+    ],
+    [
+      1330,
+      443,
+      1774,
+      887
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": null,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 10,
+  "reviewNote": "바깥 윤곽의 좌우 흔들림이 커서 작은 화면에서는 중심 재확인.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

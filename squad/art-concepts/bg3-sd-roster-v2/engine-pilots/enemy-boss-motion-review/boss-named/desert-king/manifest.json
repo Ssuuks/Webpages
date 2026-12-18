@@ -1,0 +1,121 @@
+{
+  "id": "desert-king",
+  "subjectId": "bboss:desert-king",
+  "name": "대왕 우락이",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/bosses/01-urak-v2.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 188663,
+      "sha256": "64d4f2c52014eff71214870d10363ae2c48b7685f716323b677144f2c0f7cc65",
+      "gitBlobSha": "e44ed7cb05bd0f418e26d6502ee82b0946430fc5",
+      "size": [
+        369,
+        384
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 196499,
+      "sha256": "98b1c99ef9c77727f2535da647644c716ac3b6bc9b904838fca1ecf3c7ff2b27",
+      "gitBlobSha": "63855efd68ad347c04be658b3e9240ca8eddb480",
+      "size": [
+        365,
+        384
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 2374307,
+      "sha256": "f0a7a185a6bfdd6be248b77364c002fd0def78b9ec9981b38f5e58025bb09488",
+      "gitBlobSha": "e5b80585c08e679e978cfcb17184597591d880b7",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      369,
+      331
+    ],
+    [
+      369,
+      0,
+      723,
+      331
+    ],
+    [
+      723,
+      0,
+      1079,
+      331
+    ],
+    [
+      1079,
+      0,
+      1448,
+      331
+    ],
+    [
+      0,
+      331,
+      357,
+      702
+    ],
+    [
+      357,
+      331,
+      721,
+      716
+    ],
+    [
+      721,
+      331,
+      1083,
+      702
+    ],
+    [
+      1083,
+      331,
+      1448,
+      702
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 4,
+  "reviewNote": "정면 모션 후보. 실제 판정·타격 시점·게임 내 크기는 미연동.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

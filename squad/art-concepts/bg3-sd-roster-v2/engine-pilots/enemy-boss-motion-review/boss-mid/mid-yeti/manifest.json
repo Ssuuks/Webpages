@@ -1,0 +1,121 @@
+{
+  "id": "mid-yeti",
+  "subjectId": "bboss:mid-yeti",
+  "name": "설인",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/bosses/02-bingsu-v2.png (정면 중간보스 왼쪽)",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 177966,
+      "sha256": "a4551f4371c8e38bdba278945e9d2234aea4d943d8b93aa1a4ee012a550fdfe4",
+      "gitBlobSha": "f3a7b017942b97e4dfa86ee8953237c565ad975e",
+      "size": [
+        369,
+        359
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 184759,
+      "sha256": "14d025bd65f3741e525ae682855043ee1d480fd5c29a3747f09c48dc730bcc15",
+      "gitBlobSha": "590f8a19eea6c6b830f948a63a7eca1c8c4cc310",
+      "size": [
+        373,
+        359
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 2170031,
+      "sha256": "9fc36d301195b699262f58bec327085f42f9b202690c50a205c89e9fdc022cb2",
+      "gitBlobSha": "1d98371f7ddea8dc6944929ea43fa3aee70fa1b2",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      378,
+      349
+    ],
+    [
+      378,
+      0,
+      736,
+      349
+    ],
+    [
+      736,
+      0,
+      1081,
+      349
+    ],
+    [
+      1081,
+      0,
+      1448,
+      349
+    ],
+    [
+      0,
+      349,
+      384,
+      727
+    ],
+    [
+      384,
+      349,
+      740,
+      727
+    ],
+    [
+      740,
+      349,
+      1100,
+      727
+    ],
+    [
+      1100,
+      349,
+      1448,
+      727
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 8,
+  "reviewNote": "정면 모션 후보. 실제 판정·타격 시점·게임 내 크기는 미연동.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}
