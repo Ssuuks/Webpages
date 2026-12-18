@@ -1,4 +1,5 @@
 """Exercise authored C1 beats in the product storyview at mobile sizes."""
+import re
 import json
 import os
 import socket
@@ -128,7 +129,8 @@ try:
                 page.on("request", lambda request: remotes.append((request.url, request.resource_type))
                         if request.url.startswith(("http://", "https://")) and "127.0.0.1" not in request.url else None)
                 page.goto(f"{base}/testlab/vn.html?scene={quote(case['scene'], safe='')}", wait_until="networkidle")
-                expect(page.locator("#scene")).to_have_value(case["scene"])
+                # Test Lab selects the canonical catalog ID (e.g. "prologue" -> "narrative-scene:prologue").
+                expect(page.locator("#scene")).to_have_value(re.compile(r"^(narrative-scene:)?" + re.escape(case["scene"].removeprefix("narrative-scene:")) + "$"))
                 expect(page.locator("#storyVN")).to_be_visible()
                 expect(page.locator("#storyVN .vn-panel")).to_be_visible()
                 for index, step in enumerate(case["steps"]):
