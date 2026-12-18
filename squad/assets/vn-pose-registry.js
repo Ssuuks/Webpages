@@ -67,3 +67,41 @@ export const VN_POSE_ART = {
     "signature": "./art-concepts/br-character/sprite/sprite-vn-pose-signature-v01.webp"
   }
 };
+export const VN_FULLBODY_ART = {
+  "bcast": "./art-concepts/br-character/bcast/bcast-fullbody-v01-transparent.png",
+  "bingsu": "./art-concepts/br-character/bingsu/bingsu-fullbody-v01-transparent.png",
+  "bogeul": "./art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png",
+  "chief": "./art-concepts/br-character/chief/chief-fullbody-v01-transparent.png",
+  "hareuruk": "./art-concepts/br-character/hareuruk/hareuruk-fullbody-v01-transparent.png",
+  "jangchang": "./art-concepts/br-character/jangchang/jangchang-fullbody-v01-transparent.png",
+  "medic": "./art-concepts/br-character/medic/medic-fullbody-v01-transparent.png",
+  "p01Elder": "./art-concepts/br-character/p01Elder/p01Elder-fullbody-v01-transparent.png",
+  "resident": "./art-concepts/br-character/resident/resident-fullbody-v01-transparent.png",
+  "urak": "./art-concepts/br-character/urak/urak-fullbody-v01-transparent.png"
+};
+export const VN_BOSS_FORM_ART = {
+  "urak": {
+    "general": "./art-concepts/br-character/urak/urak-fullbody-v01-transparent.png",
+    "king": "./art-concepts/br-character/urak/urak-fullbody-king-v01-transparent.png"
+  },
+  "bingsu": {
+    "general": "./art-concepts/br-character/bingsu/bingsu-fullbody-v01-transparent.png",
+    "king": "./art-concepts/br-character/bingsu/bingsu-fullbody-king-v01-transparent.png"
+  },
+  "jangchang": {
+    "general": "./art-concepts/br-character/jangchang/jangchang-fullbody-v01-transparent.png",
+    "king": "./art-concepts/br-character/jangchang/jangchang-fullbody-king-v01-transparent.png"
+  },
+  "bogeul": {
+    "general": "./art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png",
+    "king": "./art-concepts/br-character/bogeul/bogeul-fullbody-king-v01-transparent.png"
+  },
+  "hareuruk": {
+    "general": "./art-concepts/br-character/hareuruk/hareuruk-fullbody-v01-transparent.png",
+    "king": "./art-concepts/br-character/hareuruk/hareuruk-fullbody-king-v01-transparent.png"
+  },
+  "gomgom": {
+    "general": "./art-concepts/br-character/gomgom/gomgom-fullbody-general-v01-transparent.png",
+    "king": "./art-concepts/br-character/gomgom/gomgom-fullbody-king-v01-transparent.png"
+  }
+};

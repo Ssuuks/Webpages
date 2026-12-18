@@ -33,12 +33,32 @@ with sync_playwright() as pw:
             return [(b['width'],b['height']) for b in boxes]
         duo=actor_slots()
         assert len(duo)==2,duo
+        def check_speaker(who):
+            speaking=p.locator('.vn-speaking')
+            listening=p.locator('.vn-listening')
+            expect(speaking).to_have_attribute('data-actor',who)
+            expect(listening).to_have_count(1)
+            p.clock.run_for(200)
+            assert speaking.evaluate("e=>getComputedStyle(e).zIndex")=='1'
+            assert listening.evaluate("e=>getComputedStyle(e).zIndex")=='0'
+            assert 'brightness(0.82)' in listening.evaluate("e=>getComputedStyle(e).filter")
+            assert 'brightness' not in speaking.evaluate("e=>getComputedStyle(e).filter")
+            assert actor_slots()==duo
+        check_speaker('mungchi')
+        assert p.locator('.vn-panel footer').evaluate("e=>getComputedStyle(e,'::before').content==='none'")
+        next_button=p.locator('[data-vn=next]')
+        next_button.focus()
+        # Force keyboard modality before testing focus-visible on touch contexts.
+        p.keyboard.press('Tab')
+        next_button.focus()
+        assert next_button.evaluate("e=>getComputedStyle(e).outlineStyle==='none'&&getComputedStyle(e).textDecorationLine.includes('underline')")
+        next_button.blur()
         p.screenshot(path=str(out/f'vn-duo-{w}x{h}.png'))
         p.locator('[data-vn=auto]').tap()
         expect(p.locator('[data-vn=auto]')).to_have_attribute('aria-pressed','true')
         delay=p.locator('.vn-text').evaluate("e=>Math.max(1800,Math.min(5500,800+e.textContent.length*65))")
         p.clock.run_for(delay+30)
-        expect(p.locator('.vn-speaking')).to_have_attribute('data-actor','fox')
+        check_speaker('fox')
         p.locator('[data-vn=auto]').tap()
         expect(p.locator('[data-vn=auto]')).to_have_attribute('aria-pressed','false')
         p.locator('[data-vn=log]').tap()
@@ -46,6 +66,9 @@ with sync_playwright() as pw:
         p.locator('[data-vn=log-close]').tap()
         expect(p.locator('.vn-log')).to_be_hidden()
         p.locator('[data-vn=next]').tap()
+        expect(p.locator('.vn-speaking')).to_have_count(0)
+        expect(p.locator('.vn-listening')).to_have_count(0)
+        assert actor_slots()==duo
         p.locator('[data-vn=next]').tap()
         expect(p.locator('.vn-text')).to_contain_text('내일은 어떤 일을')
         long=p.locator('.vn-text')
@@ -64,7 +87,7 @@ with sync_playwright() as pw:
         expect(p.locator('#storyVN[data-cast="1"]')).to_be_visible()
         p.wait_for_function("document.querySelector('.vn-center')?.naturalWidth>0")
         solo=actor_slots()
-        assert len(solo)==1 and abs(solo[0][0]-duo[0][0])<=.5,(solo,duo)
+        assert len(solo)==1 and len(duo)==2 and .84<=duo[0][0]/solo[0][0]<=1.01 and .84<=duo[0][1]/solo[0][1]<=1.01,(solo,duo)
         p.screenshot(path=str(out/f'vn-solo-{w}x{h}.png'))
         p.locator('[data-vn=exit]').tap()
         for surface,selector in [('camp','#storyVN'),('bond','#storyVN'),('past','#scrPast'),('roll','#scrRoll'),('band','#scrStory'),('ending','#scrEnding'),('retry','#scrStory')]:

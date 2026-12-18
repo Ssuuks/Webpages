@@ -58,7 +58,15 @@ function assertFinite(v, path) {
   if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) assertFinite(x, path + '.' + k);
 }
 const clone = v => JSON.parse(JSON.stringify(v));
-const deepFreeze = v => { if (v && typeof v === 'object' && !Object.isFrozen(v)) { Object.freeze(v); for (const x of Object.values(v)) deepFreeze(x); } return v; };
+// Same result as freezing every own enumerable value recursively (Object.values), without the per-node array
+// allocation: arrays walk indices, other objects their Object.keys. Already-frozen shared nodes are not re-walked.
+const deepFreeze = v => {
+  if (v === null || typeof v !== 'object' || Object.isFrozen(v)) return v;
+  Object.freeze(v);
+  if (Array.isArray(v)) { for (let i = 0; i < v.length; i++) { const x = v[i]; if (x !== null && typeof x === 'object') deepFreeze(x); } }
+  else { const ks = Object.keys(v); for (let i = 0; i < ks.length; i++) { const x = v[ks[i]]; if (x !== null && typeof x === 'object') deepFreeze(x); } }
+  return v;
+};
 
 // ---------------- config admission ----------------
 function defOf(content, id, ns) {
@@ -624,7 +632,13 @@ function runtime(cfg, content, st0, l20, ports) {
     })) return end();
     BA.sync(ctx); // R9'
     // R6b allied: facilities -> skill -> targeted (C1 results re-filtered inside; refusals spend nothing).
-    for (const r of [...BD.runFacilities(ctx, fq), ...BA.runAllied(ctx, aq)]) cues.push({ kind: 'allied', what: r.kind, ok: r.ok, reason: r.reason, ability: r.ability });
+    for (const r of [...BD.runFacilities(ctx, fq), ...BA.runAllied(ctx, aq)]) {
+      const special=st.forces.sources.find(s=>s.id===r.src);
+      const hero=st.forces.hero?.id===r.src?st.forces.hero:null;
+      const source=special?'special':hero?'hero':null;
+      cues.push({ kind: 'allied', what: r.kind, ok: r.ok, reason: r.reason, ability: r.ability,
+        ...(source?{source,sourceId:r.src,sourceDef:(special??hero).def,sourceOrder:special?.order??null}:{}) });
+    }
     if (barrier()) return end(); // C1b
     // R7 l2: exactly one step per live tick.
     const t0 = S.l2.tick;
@@ -909,7 +923,8 @@ function runtime(cfg, content, st0, l20, ports) {
       return transact([cmd], 'command');
     }),
     activeModifiers:()=>deepFreeze(clone(S.st.mods)),
-    view: () => buildView(S.st, S.l2, content, sqDef.start),
+    view: () => buildView(S.st, S.l2, content, sqDef.start,
+      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0),
     cues: () => freezeCues(cues),
     facts: () => facts_(),
     result: () => (TERMINAL.has(S.st.clock.phase) ? (result ??= buildResult()) : null),

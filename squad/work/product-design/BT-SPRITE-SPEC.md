@@ -249,7 +249,7 @@
 | boss_snow | 정면 보스 | boss | 11 | 108×104 | 6.4 | rage, lod 1/0.75/0.5/0.33, 피격 흰빛 |  | s=1 110×106 |
 | boss_snow_night | 정면 보스 | — | 11 | 108×104 | 6.4 | lod 1/0.75/0.5/0.33 |  | 없음(예전 도트) |
 | bottle | VFX | fx2 | 2 | 3×6(0) 6×4(1) |  |  |  | 없음(예전 도트) |
-| brute | 정면 대형 | brute | 4 | 28×31 | 2.1 | a, b, lod 1/0.75/0.5, 피격 흰빛 |  | s=1 30×33 |
+| brute | 정면 대형 | brute | 4 | 28×31 | 2.1 | a, b, lod 1/0.75/0.5, 피격 흰빛 |  | s=2 60×66 |
 | brute_city | 정면 대형 | brute | 4 | 28×31 | 2.1 | a, b, lod 1/0.75/0.5, 피격 흰빛 |  | 없음(예전 도트) |
 | brute_forest | 정면 대형 | brute | 4 | 28×31 | 2.1 | a, b, lod 1/0.75/0.5, 피격 흰빛 |  | 없음(예전 도트) |
 | brute_lava | 정면 대형 | brute | 4 | 28×31 | 2.1 | a, b, lod 1/0.75/0.5, 피격 흰빛 |  | 없음(예전 도트) |
@@ -370,17 +370,25 @@
 
 | 시트 | 걷기 0-3 바닥 줄에 닿은 쪽(도트) | 같은 값(HD) | 같은 값(표준) | 걷기 0-3 윤곽 맨 위 줄(도트, 논리 px) | 같은 값(HD, HD px) | 같은 값(표준, HD px) | HD 그림 아래 빈 줄(px) | HD 앞 프레임과 똑같은 프레임 수 |
 |---|---|---|---|---|---|---|---|---|
-| soldier | LR ·R LR L· | LR LR LR LR | L· ·R ·R L· | 1/0/1/0 | 2/2/2/2 | 3/1/3/1 | 0~1 | 0 |
-| sq10 | LR ·R LR L· | LR LR LR LR | L· ·R ·R L· | 1/0/1/0 | 2/2/2/2 | 3/1/3/1 | 0~1 | 0 |
-| sq100 | LR LR LR L· | LR LR LR LR | LR LR LR LR | 1/0/1/0 | 20/20/20/20 | 4/2/4/2 | 0~1 | 0 |
-| sq1000 | LR LR LR LR | LR LR LR LR | LR LR LR LR | 1/0/1/0 | 5/5/5/5 | 3/1/3/1 | 0~1 | 0 |
-| rocket | LR ·R LR L· | LR LR L· L· | L· ·R ·R L· | 1/0/1/0 | 4/4/4/4 | 2/1/2/1 | 0~0 | 0 |
-| flame | LR ·R LR L· | LR LR LR LR | L· ·R ·R L· | 1/0/1/0 | 2/2/3/3 | 2/1/2/1 | 0~0 | 0 |
-| hero_mungchi | LR ·R LR L· | L· L· L· L· | L· ·R ·R L· | 1/1/1/1 | 12/12/13/13 | 5/3/5/3 | 0~0 | 0 |
-| grunt | LR ·R LR L· | LR LR LR LR | ·R ·R L· L· | 1/0/1/0 | 4/4/4/4 | 2/1/2/1 | 0~0 | 0 |
-| runner | LR ·R LR L· | LR LR LR LR | ·R ·R L· L· | 1/0/1/0 | 13/13/13/14 | 2/1/2/1 | 0~0 | 0 |
-| spit | LR LR LR LR | LR LR LR LR | LR LR LR LR | 0/0/0/0 | 7/6/5/5 | 2/4/1/2 | 0~0 | 0 |
-| brute | LR ·R LR L· | LR LR LR LR | ·R ·R L· L· | 1/2/1/2 | 9/9/8/9 | 3/1/3/4 | 0~0 | 0 |
-| boss | ·R LR L· LR | L· L· ·R ·R | ·R ·R L· L· | 0/0/0/0 | 8/8/7/8 | 13/12/13/12 | 0~0 | 0 |
+| soldier | LR ·R LR L· | L· L· LR L· | L· ·R ·R L· | 1/0/1/0 | 3/2/3/2 | 3/1/3/1 | 0~1 | 0 |
+| sq10 | LR ·R LR L· | ·R L· ·R L· | L· ·R ·R L· | 1/0/1/0 | 1/0/1/0 | 3/1/3/1 | 0~1 | 0 |
+| sq100 | LR LR LR L· | LR LR LR LR | LR LR LR LR | 1/0/1/0 | 13/13/13/13 | 4/2/4/2 | 1~1 | 0 |
+| sq1000 | LR LR LR LR | LR LR LR LR | LR LR LR LR | 1/0/1/0 | 5/5/5/5 | 3/1/3/1 | 1~1 | 0 |
+| rocket | LR ·R LR L· | LR LR LR LR | L· ·R ·R L· | 1/0/1/0 | 1/1/2/1 | 2/1/2/1 | 0~2 | 0 |
+| flame | LR ·R LR L· | LR L· LR L· | L· ·R ·R L· | 1/0/1/0 | 2/1/2/1 | 2/1/2/1 | 0~2 | 0 |
+| hero_mungchi | LR ·R LR L· | ·R LR LR L· | L· ·R ·R L· | 1/1/1/1 | 9/9/9/9 | 5/3/5/3 | 1~2 | 0 |
+| grunt | LR ·R LR L· | LR LR LR ·R | ·R ·R L· L· | 1/0/1/0 | 4/1/5/1 | 2/1/2/1 | 1~7 | 0 |
+| runner | LR ·R LR L· | LR ·R ·R ·R | ·R ·R L· L· | 1/0/1/0 | 4/1/5/4 | 2/1/2/1 | 1~8 | 0 |
+| spit | LR LR LR LR | LR LR LR LR | LR LR LR LR | 0/0/0/0 | 2/4/2/5 | 2/4/1/2 | 1~1 | 0 |
+| brute | LR ·R LR L· | L· L· ·R L· | ·R ·R L· L· | 1/2/1/2 | 9/1/10/11 | 3/1/3/4 | 4~6 | 0 |
+| boss | ·R LR L· LR | LR ·R LR ·R | ·R ·R L· L· | 0/0/0/0 | 7/6/8/7 | 13/12/13/12 | 13~14 | 0 |
 | saw | LR ·R L· L· | LR LR LR LR | LR L· LR ·R | 1/0/0/0 | 8/8/9/8 | 2/1/2/1 | 0~0 | 0 |
 <!-- BT-SPRITE:ASIS:END -->
+
+## BG3 영웅 SD 무기·공구 원화
+
+[7종 장비 제작 참조](../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 영웅 도트 착수 때 캐릭터 원화와 함께 소품 윤곽을 확인한다. 기존 동작·앵커·실사용 규격은 본문을 우선한다.
+
+## BG3 영웅별 SD 캐릭터 원화
+
+[영웅 11인 원화 입력·승인 상태](../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#영웅별-도트-제작-입력과-승인-상태)에서 개인별 참조와 시트 안 위치를 먼저 확인한다. 장비 외형, 정면 SD 후보, 기존 Master/Clean, 제품 스프라이트와 바인딩은 별개다.

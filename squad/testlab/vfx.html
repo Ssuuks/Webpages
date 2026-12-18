@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>숫자부대 돌격 · BG3 VFX Lab</title><style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#191e1b;color:#e8e7d9;font:14px system-ui,sans-serif}main{max-width:920px;margin:auto;padding:18px}h1{font-size:23px;margin:0 0 5px;letter-spacing:-.8px}h2{font-size:15px;margin:18px 0 8px;color:#d6d7bd}p{margin:5px 0 12px;color:#a6af9f;font-size:12px;line-height:1.5}header{border-bottom:1px solid #424b3c;padding-bottom:10px}button,select{font:inherit;color:#e6e7d6;background:#303a30;border:1px solid #59634f;border-radius:6px;padding:8px 11px}button{cursor:pointer}button:hover{background:#485341}button.active{background:#a5b17f;color:#1d271d;border-color:#a5b17f}label{display:flex;align-items:center;gap:6px;font-size:12px;color:#b3bca9}input{accent-color:#a5b17f;max-width:120px}nav,.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.tile{overflow:hidden;background:#272f27;border:1px solid #414c3c;border-radius:7px}.tile canvas{width:100%;display:block;image-rendering:pixelated;background:#414b39}.label{padding:7px 8px;font-weight:650;font-size:12px;white-space:nowrap}.label small{font-weight:400;color:#a1ac94;display:block;font-size:10px;margin-top:2px}.battle{max-width:420px;display:block;width:100%;image-rendering:pixelated;border:1px solid #59634f;border-radius:8px}.battle-wrap{display:flex;gap:16px;align-items:flex-start}.settings{flex:1;min-width:180px}.note{font-size:11px;color:#a6af9f}section[hidden]{display:none}@media(max-width:650px){main{padding:12px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.battle-wrap{display:block}.settings{margin-top:10px}}
+</style></head><body><main><header><h1>숫자부대 돌격 · BG3 VFX LAB</h1><p>공통 픽셀 효과 라이브러리 / 31종 · R11 · 탄피 연결·전차 전방 소닉붐 제거 · 독립 시연 · 실제 전투 판정 미연결</p></header><nav><button id="showAll" class="active">전체 효과</button><button id="showGuns">총기 비교</button><button id="showBattle">집단 사격 테스트</button><button id="pause">일시정지</button><label>재생 배율 <select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><button id="reset">처음부터</button></nav><div class="controls"><label><input id="paletteEnabled" type="checkbox">색상 변경</label><label>주색 <input id="vfxColor" type="color" value="#8fceff"></label><label>중심 <input id="vfxCore" type="color" value="#effaff"></label><label>잔상 <input id="vfxTrail" type="color" value="#387cc4"></label></div><p class="note">색상 미선택 시 R11 정본 유지. 연기·탄피·먼지 등 물질 색은 보존합니다.</p><section id="gallery"></section><section id="gunsSection" hidden><h2>총기별 발사·비행·반동 비교 — 전차 전방 소닉붐 제거</h2><div id="gunsGrid" class="gallery"></div></section><section id="battleSection" hidden><h2>동일 VFX × N — 본대 발사 검수 (샷건도 N발)</h2><div class="battle-wrap"><canvas id="battle" class="battle" width="180" height="300"></canvas><div class="settings"><div class="controls"><label>병력 <select id="troops"><option>1</option><option>4</option><option>9</option><option selected>25</option><option>49</option><option>100</option><option>300</option></select></label><label>본대 무장 <select id="weapon"><option value="rifle">소총</option><option value="pellet">샷건</option><option value="sniper">정밀소총</option><option value="heavy">기관총 (시각 후보)</option></select></label><label><input id="specials" type="checkbox" checked>특수병 효과</label><label><input id="impact" type="checkbox" checked>피격 효과</label></div><p id="count"></p><p>본대 기본 3~12발은 현재 카탈로그 기준이며, 샷건 단독 1발은 승인된 시각 시연 예외입니다. 무장별 실제 발사 간격과 탄속을 시연용으로 축약했습니다. 샷건은 1인당 1발만 발사하고, 여러 명일 때만 교차 사격합니다. 기관총은 직선 잔상을 유지하되 흔들림 폭을 낮췄습니다. 로켓 가속·회전과 전차포의 고속 비행은 시연용입니다. 기관총은 후보이며 현재 제품 무기 선택지로 추가된 것은 아닙니다.</p><p class="note">특수병은 별도 저격·로켓·화염·회복을 시연합니다. 실제 엔진의 충돌 및 영역 판정 대신 고정된 테스트 표적을 사용합니다.</p></div></div></section><p>VFX는 좌표·방향·크기·정규화된 재생 시간만 소비합니다. 제품에서는 실제 전투 이벤트가 발사·충돌·효과 종료를 결정해야 합니다.</p></main><script type="module">
+import {defs,draw as rawDraw,gunMuzzle as rawMuzzle,gunCasing,tankMuzzle as rawTankMuzzle,recoil} from "../assets/pix/bg3-vfx.js";
+let previewPalette={};
+const paletteInputs=['paletteEnabled','vfxColor','vfxCore','vfxTrail'].map(id=>document.getElementById(id));
+function updatePalette(){const [enabled,main,core,trail]=paletteInputs;previewPalette=enabled.checked?{color:main.value,coreColor:core.value,trailColor:trail.value}:{};}
+for(const el of paletteInputs)el.addEventListener('input',updatePalette);
+function draw(g,k,x,y,p,opt={}){rawDraw(g,k,x,y,p,{...opt,...previewPalette});}
+function gunMuzzle(g,k,x,y,age,opt={}){rawMuzzle(g,k,x,y,age,{...opt,...previewPalette});}
+function tankMuzzle(g,x,y,age,opt={}){rawTankMuzzle(g,x,y,age,{...opt,...previewPalette});}
+const gallery=document.querySelector('#gallery');const groups=['투사체','발사','피격','지속','지원'];let tiles=[];for(const group of groups){let h=document.createElement('h2');h.textContent=group;gallery.append(h);let grid=document.createElement('div');grid.className='gallery';gallery.append(grid);Object.entries(defs).filter(([k,v])=>v[1]===group).forEach(([k,v])=>{let tile=document.createElement('div');tile.className='tile';let c=document.createElement('canvas');c.width=112;c.height=80;let l=document.createElement('div');l.className='label';l.textContent=v[0];let sm=document.createElement('small');sm.textContent=k; l.append(sm);tile.append(c,l);grid.append(tile);tiles.push({k,v,c,g:c.getContext('2d')})})}
+function rect(g,x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}function terrain(g,w,h){rect(g,0,0,w,h,'#444e3b');for(let i=0;i<55;i++)rect(g,(i*43+11)%w,(i*19+7)%h,2+i%3,1,i%3?'#515a43':'#626a50');for(let x of [3,w-5])rect(g,x,0,2,h,'#777d5e')}
+function soldier(g,x,y,t,kind='rifle'){let s=Math.floor(t*8)%2;rect(g,x-7,y+5,15,3,'#353c31');rect(g,x-5,y+1+s,4,7,'#2d3028');rect(g,x+1,y+2-s,4,7,'#2d3028');rect(g,x-7,y-6,14,11,'#292e25');rect(g,x-6,y-5,12,9,'#af9d75');rect(g,x-4,y-4,8,8,'#656a4e');rect(g,x-7,y-12,14,8,'#272d25');rect(g,x-5,y-13,10,10,'#879568');rect(g,x-4,y-12,8,2,'#aeb287');rect(g,x-6,y-5,12,2,'#484f3c');if(kind==='medic'){rect(g,x-4,y-3,8,6,'#e6e6d0');rect(g,x-1,y-3,2,6,'#ac493d');rect(g,x-3,y-1,6,2,'#ac493d')}else{let w=kind==='rocket'?6:kind==='heavy'?5:3,h=kind==='sniper'?20:kind==='rocket'?17:14;rect(g,x+5,y-h,w,h,'#232722');rect(g,x+6,y-h+1,w-2,h-2,'#737d6b')}}
+function enemy(g,x,y,hit=false){rect(g,x-8,y+5,16,3,'#353b30');rect(g,x-6,y-3,12,10,hit?'#fff3bd':'#72584a');rect(g,x-7,y-10,14,9,'#323c2a');rect(g,x-6,y-9,12,7,hit?'#fff8db':'#89966b');rect(g,x-3,y-2,2,2,'#c05d4c');rect(g,x+2,y-2,2,2,'#c05d4c')}
+// Preview only. Product integration must supply actual engine positions and flight times.
+function travel(k,u){u=Math.max(0,Math.min(1,u));return k==='rocket'?.22*u+.78*u*u:u;}
+// Stable per-shot spread; each tracer remains straight and aligned with its own trajectory.
+function heavyOffset(seed){return Math.sin(seed*2.39996)*8+Math.sin(seed*4.13)*3;}
+function shotgunAngle(j,count,seq){if(count<=1)return 0;const lane=j-(count-1)/2;return (j%2===seq%2?1:-1)*.15-lane*.025;}
+
+function demoProjectile(g,k,x,y,age,flight,distance,opt={}){
+  const u=age/flight;if(u<0||u>=1)return;const seed=opt.seed??0,scale=opt.scale??1;
+  if(k==='rocket'){
+    for(let i=6;i>=1;i--){let old=age-i*.045;if(old<0)continue;let q=old/flight,drift=Math.sin(seed+i*.81)*i*.55;draw(g,'smoke',x+drift,y-distance*travel(k,q)+5*scale,Math.min(.95,i*.13),{scale:scale*(.18+i*.045),alpha:1-i*.11,seed:seed+i});}
+  }
+  const spread=k==='heavy'?heavyOffset(seed):0;
+  const angle=k==='heavy'?Math.atan2(spread,distance):k==='rocket'?Math.sin(u*12+seed)*.065:opt.angle;
+  draw(g,k,x+spread*u,y-distance*travel(k,u),u,{...opt,trail:k==='rocket'?false:opt.trail,angle});
+}
+function demoShotgun(g,x,y,age,seed,scale=1,angle=0){if(age<0||age>=.60)return;gunMuzzle(g,'pellet',x,y,age,{scale:scale*.85,seed,angle,casing:false});draw(g,'pellet',x,y,age/.60,{scale,seed,angle});}
+function tileFrame(t){for(let {k,v,c,g} of tiles){g.imageSmoothingEnabled=false;terrain(g,c.width,c.height);let p=(t%(v[2]+.35))/v[2];if(p>1)continue;if(v[1]==='투사체'){if(k==='pellet'){draw(g,k,56,72,p,{scale:1});}else demoProjectile(g,k,56,62,p,1,42,{scale:k==='rocket'?.85:1.15})}else{let y=k==='flame'||k==='shockwave'?63:k==='electric'?52:40;draw(g,k,56,y,p,{scale:k==='explosion'?.85:1})}}}
+function battleFrame(t){let g=document.querySelector('#battle').getContext('2d');terrain(g,180,300);let n=+document.querySelector('#troops').value,k=document.querySelector('#weapon').value,imp=document.querySelector('#impact').checked,spec=document.querySelector('#specials').checked;let count=Math.min(12,Math.floor(Math.sqrt(Math.min(100,n)))+2);let shotCount=(k==='pellet'&&n===1)?1:count;document.querySelector('#count').textContent=`${n}명 · 1회 ${shotCount}발 (시각 시연)`;for(let j=0;j<7;j++)enemy(g,22+j*23,47+(j%2)*12,false);let m=Math.min(n,24);let columns=Math.min(7,Math.max(1,Math.ceil(Math.sqrt(m)*1.35)));for(let i=0;i<m;i++){let x=90+(i%columns-(columns-1)/2)*20,y=228+Math.floor(i/columns)*17;soldier(g,x,y,t,k)}let period=k==='pellet'?.52:k==='sniper'?.42:k==='heavy'?.13:.17;let flight=k==='sniper'?.48:k==='pellet'?.85:k==='heavy'?.65:1.05;let flash=k==='pellet'?'shotgunFlash':k==='heavy'?'heavyFlash':'muzzle';if(k==='pellet'){
+ let seq=Math.floor(t/period),shooters=shotCount;
+ for(let volley=seq;volley>=Math.max(0,seq-2);volley--){
+  for(let j=0;j<shooters;j++){const lane=shooters<=1?0:j-(shooters-1)/2, cross=shooters>1, x=90+lane*Math.min(21,142/Math.max(1,shooters-1))+(cross?(volley%2?3:-3):0),delay=(j%3)*.018,age=t-volley*period-delay,scale=shooters<=1?1.04:Math.max(.70,Math.min(1.12,6.1/shooters)),angle=cross?shotgunAngle(j,shooters,volley):0;demoShotgun(g,x,208+(j%2)*3,age,volley*31+j,scale,angle);gunCasing(g,k,x,218+(j%2)*3,age,{scale:.72,seed:volley*31+j});if(imp&&age>=.12&&age<.30)draw(g,'heavyHit',x+Math.sin(angle)*48*scale,208-48*scale,(age-.12)/.18,{scale:.42,seed:j});}
+ }
+ }else for(let j=0;j<count;j++){
+ let x=90+(j-(count-1)/2)*(n===1?2:Math.min(16,125/count)),elapsed=t+j*.015,seq=Math.floor(elapsed/period),f=elapsed%period;
+ gunMuzzle(g,k,x,208,f,{scale:.7,seed:j+seq,casing:false});
+ for(let age=f,q=0;age<.93&&seq-q>=0;age+=period,q++)gunCasing(g,k,x,216,age,{scale:.72,seed:(seq-q)*17+j});
+ for(let age=f,q=0;age<flight&&seq-q>=0;age+=period,q++){let seed=(seq-q)*17+j;demoProjectile(g,k,x,205,age,flight,149,{scale:.75,seed});}
+ let hitSeq=Math.floor((elapsed-flight)/period),h=elapsed-flight-hitSeq*period;if(imp&&hitSeq>=0&&h<.1)draw(g,k==='heavy'?'heavyHit':'hit',x+(k==='heavy'?heavyOffset(hitSeq*17+j):0),56,h/.1,{scale:.6,seed:j});
+ }if(spec){for(let [i,kk] of ['sniper','rocket','flame','medic'].entries()){let x=39+i*34;soldier(g,x,201,t,kk);let d=[1.2,2.4,3,1][i],a=(t+i*.18)%d;if(kk==='sniper'){gunCasing(g,'sniper',x+6,192,a,{scale:.8,seed:i+Math.floor(t/d)});if(a<.15){draw(g,'sniper',x+5,58+a*30,a/.15);if(imp)draw(g,'heavyHit',x+5,55,a/.15)}}if(kk==='rocket'){if(a<1.25)demoProjectile(g,'rocket',x+5,180,a,1.25,125,{scale:.8,seed:i});else if(imp&&a<1.95)draw(g,'explosion',x+5,55,(a-1.25)/.7)}if(kk==='flame'&&a<1.8){draw(g,'flame',x+5,185,a/1.8);draw(g,'fireArea',x+5,130,a/1.8)}if(kk==='medic'&&a<.8)draw(g,'heal',x,221,a/.8)}}}
+const gunKeys=['pistol','rifle','heavy','pellet','sniper','rocket','grenade','shell'];const gunTiles=[];
+for(const k of gunKeys){let el=document.createElement('div');el.className='tile';let c=document.createElement('canvas');c.width=112;c.height=168;let l=document.createElement('div');l.className='label';l.textContent=defs[k][0];el.append(c,l);document.querySelector('#gunsGrid').append(el);gunTiles.push({k,c,g:c.getContext('2d')});}
+function tankDemo(g,x,y,a,seq){
+ const back=a<.035?6*a/.035:a<.30?6*Math.pow(1-(a-.035)/.265,2):0;
+ const hull=a<.26?Math.round(2*Math.sin(Math.min(1,a/.045)*Math.PI/2)*Math.exp(-a*10)):0;
+ const Y=y+hull;rect(g,x-20,Y-12,40,31,'#31362d');
+ for(let s of [-1,1]){let X=x+s*15;rect(g,X-5,Y-16,10,33,'#242922');rect(g,X-4,Y-14,8,29,'#54594a');for(let j=0;j<7;j++)rect(g,X-4,Y-13+j*4,8,1,'#292e28');}
+ rect(g,x-11,Y-15,22,30,'#282f26');rect(g,x-10,Y-14,20,28,'#7c8963');rect(g,x-9,Y+7,18,5,'#535d47');
+ rect(g,x-9,Y-10,18,18,'#31382b');rect(g,x-8,Y-9,16,16,'#a0a47a');rect(g,x-6,Y-7,12,12,'#767f5e');rect(g,x+3,Y+1,4,4,'#4d5945');
+ rect(g,x-3,Y-34+back,7,27,'#232b22');rect(g,x-2,Y-33+back,5,26,'#858d6d');rect(g,x-2,Y-33+back,1,24,'#b7bd8e');rect(g,x-4,Y-34+back,9,4,'#444e3d');
+ // Effects originate at the muzzle at the instant of firing; recoil is purely visual.
+}
+function tankFrame(g,t,w,h){terrain(g,w,h);const period=1.40,flight=.13,a=t%period,seq=Math.floor(t/period),x=w/2,y=h-21,my=y-34,dist=66;
+ tankDemo(g,x,y,a,seq);
+ // Wake knots remain behind at their flight positions and drift away even after impact.
+ for(let i=0;i<12;i++){
+   const born=flight*(i+.5)/12,age=a-born,life=.27+(i%3)*.035;if(age<0||age>=life)continue;
+   const u=age/life,yy=my-dist*(i+.5)/12;g.save();g.globalAlpha*=.55*(1-u);
+   for(let side of [-1,1])for(let j=0;j<5;j++){
+     const xx=x+side*(1+u*(4+j*1.9))+Math.sin(j*2.3+i+u*5)*u*2;
+     rect(g,xx,yy+Math.cos(i+j+u*6)*u*3,1,1,j%2?'#a7b0a0':'#d1dacc');
+   }g.restore();
+ }
+ if(a<1.25)tankMuzzle(g,x,my,a,{scale:.95,seed:seq});
+ if(a<flight)draw(g,'shell',x,my-dist*a/flight,a/flight,{scale:.82,seed:seq,seconds:a});
+ if(a>=flight&&a<flight+.55)draw(g,'explosion',x,my-dist,(a-flight)/.55,{scale:.73,seed:seq});
+}
+function gunFrame(g,k,t,w=112,h=134){if(k==='shell'){tankFrame(g,t,w,h);return;}terrain(g,w,h);let period={pistol:.45,rifle:.14,heavy:.11,pellet:.52,sniper:.80,rocket:1.45,grenade:1.15,shell:1.15}[k];let flight={pistol:.4,rifle:.48,heavy:.56,sniper:.25,rocket:.90,grenade:.65,shell:.13}[k]??.6;
+ let a=t%period,seq=Math.floor(t/period),cx=w/2-3,sy=h-15,rx=recoil(k,a,seq);let model=k==='pellet'?'heavy':k==='shell'?'rocket':k;
+ soldier(g,cx+rx.x,sy+rx.y,0,model);let mx=cx+(model==='rocket'?8:model==='heavy'?7:6),my=sy-(model==='sniper'?20:model==='rocket'?17:14);
+ for(let f=a,j=0;f<.93;f+=period,j++){if(seq-j<0)break;if(k!=='pellet')gunMuzzle(g,k,mx,my,f,{seed:seq-j,scale:.85,casing:false});gunCasing(g,k,cx+7,sy-9,f,{scale:1.08,seed:seq-j});}
+ if(k==='pellet'){for(let f=a,j=0;f<.66;f+=period,j++){if(seq-j<0)break;const q=seq-j;demoShotgun(g,mx,my,f,q,1.36,0);}}
+ else for(let f=a,j=0;f<flight;f+=period,j++){if(seq-j<0)break;demoProjectile(g,k,mx,my,f,flight,76,{scale:k==='rocket'?.78:1,seed:seq-j});}
+ if((k==='rocket'||k==='shell')&&a>=flight&&a<flight+.43)draw(g,'explosion',mx,my-76,(a-flight)/.43,{scale:k==='shell'?.75:.65,seed:seq});
+}
+function gunsFrame(t){for(const {k,g,c} of gunTiles)gunFrame(g,k,t,c.width,c.height);}
+let time=0,last=performance.now(),paused=false,mode='guns';function frame(now){if(!paused)time+=Math.min(.1,(now-last)/1000)*+document.querySelector('#speed').value;last=now;if(mode==='gallery')tileFrame(time);else if(mode==='guns')gunsFrame(time);else battleFrame(time);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'재생':'일시정지'};document.querySelector('#reset').onclick=()=>time=0;function setMode(m){mode=m;gallery.hidden=m!=='gallery';document.querySelector('#battleSection').hidden=m!=='battle';document.querySelector('#gunsSection').hidden=m!=='guns';document.querySelector('#showGuns').classList.toggle('active',m==='guns');document.querySelector('#showAll').classList.toggle('active',m==='gallery');document.querySelector('#showBattle').classList.toggle('active',m==='battle')};document.querySelector('#showGuns').onclick=()=>setMode('guns');document.querySelector('#showAll').onclick=()=>setMode('gallery');document.querySelector('#showBattle').onclick=()=>setMode('battle');window.vfxTest={freeze:()=>paused=true,drawAt:t=>{time=t;mode==='gallery'?tileFrame(t):mode==='guns'?gunsFrame(t):battleFrame(t)},setMode,tankAt:t=>{const tile=gunTiles.find(x=>x.k==='shell');tankFrame(tile.g,t,tile.c.width,tile.c.height);return tile.c.toDataURL();},gunAt:(k,t)=>{const tile=gunTiles.find(x=>x.k===k);gunFrame(tile.g,k,t,tile.c.width,tile.c.height);return tile.c.toDataURL();}};setMode('guns');
+</script></body></html>

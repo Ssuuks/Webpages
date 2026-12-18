@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.112.9';
+const VERSION = 'squad-v2.113.9';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   // BT-S06-A: #436 serious expressions; only the skill UI consumes these sources.
@@ -59,8 +59,27 @@ const SHELL = [
   './art-concepts/br-character/sprite/sprite-vn-pose-serious-v01.webp',
   './art-concepts/br-character/sprite/sprite-vn-pose-signature-v01.webp',
   './art-concepts/br-character/click/click-fullbody-v15-transparent.png', './art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png',
+  // AP-NPC/AP-BOSS-VN: approved supporting cast and boss-form VN portraits.
+  './art-concepts/br-character/bcast/bcast-fullbody-v01-transparent.png',
+  './art-concepts/br-character/bingsu/bingsu-fullbody-v01-transparent.png',
+  './art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png',
+  './art-concepts/br-character/chief/chief-fullbody-v01-transparent.png',
+  './art-concepts/br-character/hareuruk/hareuruk-fullbody-v01-transparent.png',
+  './art-concepts/br-character/jangchang/jangchang-fullbody-v01-transparent.png',
+  './art-concepts/br-character/medic/medic-fullbody-v01-transparent.png',
+  './art-concepts/br-character/p01Elder/p01Elder-fullbody-v01-transparent.png',
+  './art-concepts/br-character/resident/resident-fullbody-v01-transparent.png',
+  './art-concepts/br-character/urak/urak-fullbody-v01-transparent.png',
+  './art-concepts/br-character/urak/urak-fullbody-king-v01-transparent.png',
+  './art-concepts/br-character/bingsu/bingsu-fullbody-king-v01-transparent.png',
+  './art-concepts/br-character/jangchang/jangchang-fullbody-king-v01-transparent.png',
+  './art-concepts/br-character/bogeul/bogeul-fullbody-king-v01-transparent.png',
+  './art-concepts/br-character/hareuruk/hareuruk-fullbody-king-v01-transparent.png',
+  './art-concepts/br-character/gomgom/gomgom-fullbody-general-v01-transparent.png',
+  './art-concepts/br-character/gomgom/gomgom-fullbody-king-v01-transparent.png',
   './', './index.html', './manifest.webmanifest',
   './assets/vn-player.js', './assets/join-art.js', './assets/vn-surfaces.css', './assets/ux-r.css',
+  './assets/ui/buttons/button-primary-gold.png', './assets/ui/buttons/button-compact-navy.png', './assets/ui/buttons/button-compact-disabled.png', './assets/ui/panels/panel-plain-navy.png',
   './assets/ux-r-art/ux-r-tactical-category-v01.webp',
   './assets/ux-r-art/ux-r-lobby-v01.webp', './assets/ux-r-art/ux-r-compact-buttons-v01.webp', './assets/ux-r-art/ux-r-navy-panel-v01.webp', './assets/ux-r-art/ux-r-tactical-panel-v01.webp',
   './assets/ux-r-art/ux-r-buttons-v01.webp', './assets/ux-r-art/ux-r-menu-icons-v01.webp', './assets/ux-r-art/ux-r-results-v01.webp', './assets/ux-r-art/ux-r-regions-p01-p03-v01.webp', './assets/ux-r-art/ux-r-regions-p04-p06-v01.webp', './assets/ux-r-art/ux-r-pause-v01.webp', './assets/ux-r-art/ux-r-section-divider-v01.webp', './assets/ux-r-art/ux-r-management-frame-v01.webp', './assets/ux-r-art/ux-r-management-nav-v01.webp',
@@ -105,9 +124,11 @@ const SHELL = [
   './assets/app/app.js', './assets/app/backup.js', './assets/app/catalog.js', './assets/app/commands.js', './assets/app/game.js',
   './assets/app/memory.js', './assets/app/owners.js', './assets/app/product.js', './assets/app/writer.js',
   './assets/kernel/hash.js', './assets/kernel/rng.js', './assets/kernel/math.js', './assets/kernel/contracts.js',
+  './assets/battle/hud-status.js', './assets/battle/hud-status.css',
   './assets/battle/geometry.js', './assets/battle/terrain.js', './assets/battle/motion.js',
   './assets/battle/gate.js',
   './assets/catalog/combat-tuning.js',
+  './assets/pix/bg3-vfx.js', './assets/pix/bg3-vfx-binding.js',
   './assets/pix/art.js', './assets/pix/raster.js', './assets/pix/atlas.js', './assets/pix/hd.js', './assets/pix/hd-sheets.js', './assets/pix/font.js', './assets/pix/ground.js',
   './assets/pix/heroines.js', './assets/pix/foes.js', './assets/pix/biomes.js', './assets/pix/bosses.js', './assets/pix/boss-direct.js', './assets/pix/pets.js', './assets/pix/obstacles.js', './assets/pix/town.js',
   './assets/audio.js', './assets/music.js', './assets/store.js', './assets/brstate.js', './assets/br.js', './assets/save.js', './assets/roster.js', './assets/c1.js', './assets/caltable.js', './assets/cyctable.js', './assets/insight.js', './assets/patch.js', './assets/playlog.js', './assets/town.js', './assets/townview.js', './assets/firstcamp.js', './assets/firstcamp.css', './assets/vd04map.js', './assets/vd04/layout.js', './assets/decoview.js', './assets/townworld.js', './assets/townart.js', './assets/pix/townprops.js', './assets/mates.js', './assets/matesview.js', './assets/story.js', './assets/chronicle.js', './assets/storyview.js', './assets/guard.js', './assets/raidview.js', './assets/raidtable.js', './assets/defense.js', './assets/facilities.js', './assets/fortview.js', './assets/village.js', './assets/bond.js', './assets/deco.js', './assets/send.js', './assets/town/atlas.webp',
@@ -163,13 +184,49 @@ const SHELL_PATHS = new Set(SHELL.map((path) => new URL(path, self.registration.
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const plateLoads = new Map();
 self.addEventListener('install', (e) => {
-  // Bypass the HTTP cache while warming a coherent shell. A previously
-  // installed worker can have older ESM files that are still HTTP-fresh.
-  const shell = SHELL.map((path) => new Request(path, { cache: 'reload' }));
-  e.waitUntil(caches.open(VERSION)
-    .then((cache) => cache.addAll(shell))
-    .then(() => self.skipWaiting()));
+  e.waitUntil(warmShell().then(() => self.skipWaiting()));
 });
+// LOAD-05: a new version re-checks every shell file with the server but downloads only what changed. A file the
+// previous version cached is asked for with its own validator (ETag / Last-Modified); 304 keeps the cached copy,
+// anything else takes the new body. Files with no previous copy bypass the HTTP cache, as before, so an older
+// HTTP-fresh ESM never mixes into the new shell. All-or-nothing like cache.addAll: a failure drops the new cache.
+const WARM_LIMIT = 8;
+async function warmShell() {
+  const previous = (await caches.keys()).filter((k) => k.startsWith('squad-') && k !== VERSION);
+  const cache = await caches.open(VERSION);
+  const paths = [...SHELL, ...[...TOWN_PLATES].map((href) => ({ href, optional: true }))];
+  let next = 0;
+  const worker = async () => {
+    while (next < paths.length) {
+      const entry = paths[next++], optional = typeof entry !== 'string';
+      const request = new Request(optional ? entry.href : entry);
+      const kept = await previousCopy(previous, request);
+      if (optional && !kept) continue; // town plates are cached when their town opens, not at install
+      const response = await revalidate(request, kept);
+      if (!response.ok) {
+        if (optional) continue;
+        throw new TypeError('shell file failed: ' + request.url + ' ' + response.status);
+      }
+      await cache.put(request, response);
+    }
+  };
+  try { await Promise.all(Array.from({ length: WARM_LIMIT }, worker)); }
+  catch (err) { await caches.delete(VERSION); throw err; }
+}
+async function previousCopy(names, request) {
+  for (const name of names) {
+    const hit = await (await caches.open(name)).match(request);
+    if (hit && hit.ok) return hit;
+  }
+  return undefined;
+}
+async function revalidate(request, kept) {
+  const etag = kept?.headers.get('ETag'), modified = kept?.headers.get('Last-Modified');
+  if (!etag && !modified) return fetch(request, { cache: 'reload' });
+  const headers = new Headers(etag ? { 'If-None-Match': etag } : { 'If-Modified-Since': modified });
+  const response = await fetch(request.url, { headers, cache: 'no-store' });
+  return response.status === 304 ? kept : response;
+}
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
     .then((ks) => Promise.all(ks.filter((k) => k.startsWith('squad-') && k !== VERSION).map((k) => caches.delete(k))))

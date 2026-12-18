@@ -49,16 +49,18 @@ const make = (stage,strong=false) => createBattle({config:cfg(stage,strong),cont
 function run(bt,n,input,each) {const cues=[]; for(let i=0;i<n&&!bt.result();i++){bt.step(typeof input==='function'?input(i):input);cues.push(...bt.cues());each?.(bt);}return cues;}
 const rec=(bt,def)=>bt.state().foes.active.filter(f=>f.def===def);
 const ent=(bt,r)=>bt.l2view().entity(r.l2);
+// Status contracts test the effective catalog baseline, not a superseded balance constant.
+const baseMove=id=>{const d=C.battle.require('bfoe',id).data;return d.speed*(d.moveScale??1);};
 const kind=(c,k)=>c.filter(x=>x.kind===k);
-test('C inventory: 47 bound rows, wind is StageSpec-only, eight new IDs; every binding resolves',()=>{
+test('C inventory: 47 bound rows, wind is StageSpec-only, 14 added IDs including six C1 final forms; every binding resolves',()=>{
   const bindings={...foes.bindings,...field.bindings};
-  const old=Object.keys(bindings).filter(k=>!k.startsWith('midboss:')&&!['elite:officer','elite:mycelium'].includes(k));
+  const old=Object.keys(bindings).filter(k=>!k.startsWith('midboss:')&&!k.startsWith('kingboss:')&&!['elite:officer','elite:mycelium'].includes(k));
   assert.equal(old.length,47);
-  assert.equal(Object.keys(bindings).length,55);
+  assert.equal(Object.keys(bindings).length,61);
   for(const ids of Object.values(bindings)) for(const id of ids) {
     const ns=id.split(':')[0]; assert.ok((ns.startsWith('l2')?C.l2:C.battle).get(ns,id),id);
   }
-  assert.equal(C.battle.list('bboss').length,12);
+  assert.equal(C.battle.list('bboss').length,18);
   assert.equal(C.battle.list('bfoe').length,19);
   const affinity=C.l2.require('l2affinity',AFFINITY_ID).data.rows;
   assert.equal(affinity.length,5);
@@ -78,7 +80,7 @@ test('C officer: same source group strongest, nearby foe only, expiry and restor
   const bt=make({foes:[{z:40,x:-1,def:'bfoe:officer'},{z:40,x:1,def:'bfoe:officer'},{z:40,x:0,def:'bfoe:runner'},{z:40,x:4.3,def:'bfoe:grunt'}],props:[{z:40,x:0,def:'bprop:crate'}]});
   run(bt,20);
   const r=rec(bt,'bfoe:runner')[0], e=ent(bt,r), p=bt.l2view().entity(bt.state().field.props[0].l2);
-  assert.ok(Math.abs(e.moveSpeed-6.2*1.25)<1e-7); assert.ok(!p.statuses.some(s=>s.effect==='l2effect:c-officer'));
+  assert.ok(Math.abs(e.moveSpeed-baseMove('bfoe:runner')*1.25)<1e-7); assert.ok(!p.statuses.some(s=>s.effect==='l2effect:c-officer'));
   const copy=restoreBattle({checkpoint:bt.checkpoint(),content:C});
   run(bt,180); run(copy,180); assert.equal(copy.digest(),bt.digest());
   assert.ok(!ent(bt,r).statuses.some(s=>s.effect==='l2effect:c-officer'));
@@ -143,7 +145,7 @@ test('C officer: separate source type multiplies with officer group, not entity 
   const bt=createBattle({config:cfg({foes:[{z:40,x:-1,def:'bfoe:officer'},{z:40,x:1,def:'bfoe:officer'},
     {z:40,x:0,def:'bfoe:runner'},{z:40,x:0.5,def:'bfoe:c-test-other'}]}),content});
   run(bt,20);
-  assert.ok(Math.abs(ent(bt,rec(bt,'bfoe:runner')[0]).moveSpeed-6.2*1.25*1.1)<1e-7);
+  assert.ok(Math.abs(ent(bt,rec(bt,'bfoe:runner')[0]).moveSpeed-baseMove('bfoe:runner')*1.25*1.1)<1e-7);
 });
 
 test('C drum, roll, cart and boss drum share blast contract; near shot collateral only for drums',()=>{
@@ -174,7 +176,7 @@ test('C ice death slows surviving enemies, not the squad',()=>{
   run(b,2);
   const e=rec(b,'bfoe:brute')[0];
   assert.ok(e&&ent(b,e).statuses.some(s=>s.effect==='l2effect:c-ice-death'));
-  assert.ok(Math.abs(ent(b,e).moveSpeed-1.6*0.6)<1e-8);
+  assert.ok(Math.abs(ent(b,e).moveSpeed-baseMove('bfoe:brute')*0.6)<1e-8);
 });
 
 test('C production boss approaches, strikes en route, then clashes without ranged pattern starts; restore matches',()=>{
@@ -239,9 +241,9 @@ test('C production boss stagger is contact-only and pushes away before reapproac
   const copy=restoreBattle({checkpoint:near.checkpoint(),content:C});assert.equal(near.digest(),copy.digest());
 });
 
-test('TARGET01 all 31 production enemy types classified, hittable props and enemy scores unique',()=>{
+test('TARGET01 all 37 production enemy types classified, hittable props and enemy scores unique',()=>{
   const ds=[...C.battle.list('bfoe'),...C.battle.list('bboss')];
-  assert.equal(ds.length,31);
+  assert.equal(ds.length,37);
   for(const {data:d} of ds){
     assert.ok(Number.isInteger(d.tier)&&d.tier>=1&&d.tier<=5);
     assert.ok(Number.isInteger(d.targetPriority)&&d.targetPriority>=0&&d.targetPriority<=100);
@@ -250,7 +252,7 @@ test('TARGET01 all 31 production enemy types classified, hittable props and enem
   const props=C.battle.list('bprop').filter(x=>x.data.hittable!==false);
   assert.equal(props.length,11);
   const scores=[...ds,...props].map(x=>x.data.targetPriority);
-  assert.equal(new Set(scores).size,42);
+  assert.equal(new Set(scores).size,48);
   assert.ok(C.battle.require('bfoe','bfoe:officer').data.targetPriority>C.battle.require('bboss','bboss:lava').data.targetPriority);
 });
 test('TARGET02 catalog rejects invalid tier, fractional priority, unknown/duplicate tag and partial metadata',()=>{
@@ -434,4 +436,13 @@ test('B4 pad entry and exit preserve fixed lateral speed, including restore',()=
   const b=make({speed:1,pads:[{z0:0.21,z1:2,mul:1.5}]});
   run(b,12,{dir:1});assert.ok(Math.abs(b.state().squad.vx-VMAX)<1e-8);
   run(b,5,{dir:1});assert.ok(Math.abs(b.state().squad.vx-VMAX)<1e-8);
+});
+
+test('C1 final forms have independent IDs and preserve the initial named combat kit',()=>{
+  for(const k of ['desert','snow','city','forest','lava','park']){
+    const normal=C.battle.require('bboss','bboss:'+k), king=C.battle.require('bboss','bboss:'+k+'-king');
+    assert.notEqual(normal.id,king.id);
+    const {targetPriority:n,...a}=normal.data,{targetPriority:f,...b}=king.data;
+    assert.deepEqual(a,b,k);assert.ok(f>n,k);
+  }
 });

@@ -1,4 +1,17 @@
 // Shared VN presentation. The caller owns commands, persistence and asset visibility.
+// The authored general/king form keys identify bosses independently of scene IDs.
+const isVNBoss = actor => /^fullbody\.[^.]+\.vn\.(?:general|king)$/.test(actor?.art??'');
+export function selectVNVisual(visual, who, previousActor) {
+  if(visual?.cg || !visual?.actors?.some(isVNBoss))return visual;
+  const actors=visual.actors;
+  const boss=actors.find(isVNBoss);
+  // Narration defaults to the boss; off-screen speakers retain the last
+  // visible actor if still present in this beat, otherwise show the boss.
+  const chosen=(who==='narr'?null:actors.find(a=>a.who===who))
+    ??(who==='cmd'?actors.find(a=>a.who===previousActor):null)
+    ??boss;
+  return {...visual,actors:[{...chosen,slot:'center'}]};
+}
 export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true, transformVisual = visual => visual}) {
   root.classList.add('vn');
   root.innerHTML = `<div class="vn-stage" aria-hidden="true"></div>
@@ -17,6 +30,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
   const dialogue=$('.vn-text'), stage=$('.vn-stage'), options=$('.vn-options'), status=$('.vn-status'), next=$('[data-vn=next]'), skip=$('[data-vn=skip]');
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
   let pending=false, destroyed=false, visualKey=null, motionTimer=0, dialogueKey=null;
+  let castScope=null, previousActor=null;
   let auto=false, autoTimer=0, logScope=null;
   const seen=new Map(), autoButton=$('[data-vn=auto]'), logButton=$('[data-vn=log]'), log=$('.vn-log');
   function stopAuto(){clearTimeout(autoTimer);autoTimer=0;auto=false;autoButton.setAttribute('aria-pressed','false');autoButton.textContent='▷ AUTO';}
@@ -82,21 +96,30 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     if(sheet)startSheet();
     return img;
   }
-  function renderVisual(frame) {
-    const v=transformVisual(frame?.visual,frame), code=JSON.stringify([v,allowMotion()]);
+  function renderVisual(frame, scope) {
+    if(scope!==castScope){castScope=scope;previousActor=null;}
+    const v=selectVNVisual(transformVisual(frame?.visual,frame),frame?.who,previousActor);
+    const cast=v?.cg?[]:(v?.actors??[]);
+    previousActor=cast.find(a=>a.who===frame?.who)?.who
+      ??(cast.length===1?cast[0].who:cast.find(a=>a.who===previousActor)?.who)
+      ??null;
+    const code=JSON.stringify([v,allowMotion()]);
     root.dataset.cast=v?.cg?'cg':String(Math.min(2,v?.actors?.length??0));
     if(code!==visualKey){
       stopMotion();
       stage.replaceChildren();
       visualKey=code;
       const bg=v?.background, cg=v?.cg;
-      picture('vn-bg',bg);
+      stage.classList.toggle('vn-black',bg==='black'&&!cg);
+      if(bg!=='black')picture('vn-bg',bg);
       if(cg) picture('vn-cg',cg);
       else {
         let motionUsed=false;
         for(const a of v?.actors??[]){
           const motion=!motionUsed && a.motion;
-          const img=picture('vn-actor vn-'+a.slot,a.art,motion,a.fallbackArt);
+          // Boss form keys come from the existing approved art contract, not scene IDs.
+          const boss=isVNBoss(a);
+          const img=picture('vn-actor vn-'+a.slot+(boss?' vn-boss':''),a.art,motion,a.fallbackArt);
           if(img){ img.dataset.actor=a.who; motionUsed ||= !!motion; }
         }
       }
@@ -121,14 +144,16 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
         }
       }
     }
-    for(const img of stage.querySelectorAll('[data-actor]')){
-      img.classList.toggle('vn-speaking',img.dataset.actor===frame?.who);
-      img.classList.toggle('vn-listening',!!safeName(frame?.who)&&img.dataset.actor!==frame?.who);
+    const actors=Array.from(stage.querySelectorAll('[data-actor]'));
+    const speaker=actors.find(img=>img.dataset.actor===frame?.who&&frame?.who!=='narr');
+    for(const img of actors){
+      img.classList.toggle('vn-speaking',img===speaker);
+      img.classList.toggle('vn-listening',actors.length===2&&!!speaker&&img!==speaker);
     }
   }
   function render() {
     const a=read(), frame=a?.frame;
-    renderVisual(frame);
+    renderVisual(frame,JSON.stringify([a?.occurrenceId,a?.sessionId]));
     $('.vn-tag').textContent=a ? `${a.title} · ${Math.min(a.cursor+1,a.length)}/${a.length}` : '장면 끝';
     const speaker=$('.vn-who'), speakerName=safeName(frame?.who);
     speaker.textContent=speakerName;

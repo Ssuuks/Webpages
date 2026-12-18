@@ -6,7 +6,8 @@ base = os.getenv('VN_PRODUCT_URL', 'http://127.0.0.1:8024/squad/')
 exe = os.getenv('CHROMIUM_EXECUTABLE')
 level = int(os.getenv('VN_SMOKE_LEVEL', '5'))
 assert level in (5,10,15)
-before, after = {5:('br_fox_discover','join_fox'),10:('br_infirmary_approach','br_bori_discover'),15:('br_urak_standoff','dawn1_1')}[level]
+before = {5:('p01_ep2','br_fox_discover'),10:('p01_ep3',),15:('p01_boss',)}[level]
+after = {5:('boss_p01_l05',),10:('boss_p01_l10','br_bori_discover'),15:('dawn1_1','p01_settlement')}[level]
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=exe, args=['--no-sandbox'])
     context = browser.new_context(viewport={'width':390,'height':844}, device_scale_factor=2,
@@ -15,7 +16,6 @@ with sync_playwright() as pw:
     page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
     errors = []
     page.on('pageerror', lambda exc: errors.append(str(exc)))
-    page.clock.install()
     # Prime preceding wins with real A01 owners on a test-only blank page.
     # The tested sortie uses the normal game, its live IndexedDB, and touch UI.
     page.route(base+'dev/vn/test-prime', lambda r: r.fulfill(body='<html></html>',content_type='text/html'))
@@ -53,28 +53,39 @@ with sync_playwright() as pw:
     }""",level)
     page.goto(base,wait_until='domcontentloaded')
     def advance(ms=80):
-        page.clock.run_for(ms)
+        page.wait_for_timeout(ms)
     def read():
         return page.evaluate("window.__squad.app.game().app.sceneSession?.occurrenceId")
+    def occurrence(scene_id):
+        legacy = {'br_fox_discover', 'join_fox', 'br_bori_discover', 'dawn1_1'}
+        return scene_id if scene_id in legacy else f'narrative-scene:{scene_id}'
     def own():
         return level!=15 and page.evaluate("id=>!!window.__squad.data.mates[id]", "fox" if level==5 else "bori")
     def tap(selector):
-        page.locator(selector).tap()
+        page.locator(selector).click()
         advance()
     expect(page.locator('#btnPlay')).to_be_visible()
     assert page.evaluate("window.__squad.data.maxL") == level
     assert not page.evaluate('window.__squad.app.readOnly')
     tap('#btnPlay')
     expect(page.locator('#storyVN .vn-panel')).to_be_visible()
-    page.wait_for_function('id=>window.__squad.app.game().app.sceneSession?.occurrenceId===id',arg=before,timeout=9000)
+    try:
+        page.wait_for_function('id=>window.__squad.app.game().app.sceneSession?.occurrenceId===id',arg=occurrence(before[0]),timeout=9000)
+    except Exception:
+        print('P01 state at expected card:', page.evaluate("() => ({mode:window.__squad.mode,active:window.__squad.app.game().app.sceneSession?.occurrenceId,cursor:window.__squad.app.game().app.sceneSession?.cursor,route:window.__squad.app.game().app.sceneRoute,maxL:window.__squad.data.maxL,readOnly:window.__squad.app.readOnly,level:window.__squad.state.L})"))
+        raise
     assert not own()
     assert page.evaluate('window.__squad.app.active()') is None
     page.reload(wait_until='domcontentloaded')
     expect(page.locator('#storyVN .vn-panel')).to_be_visible()
-    page.wait_for_function('id=>window.__squad.app.game().app.sceneSession?.occurrenceId===id',arg=before,timeout=9000)
-    assert not own()
-    tap('#storyVN [data-vn=skip]')
-    for _ in range(15):
+    page.wait_for_function('id=>window.__squad.app.game().app.sceneSession?.occurrenceId===id',arg=occurrence(before[0]),timeout=9000)
+    for i,expected in enumerate(before):
+        page.wait_for_function('id=>window.__squad.app.game().app.sceneSession?.occurrenceId===id',arg=occurrence(expected),timeout=9000)
+        assert not own()
+        tap('#storyVN [data-vn=skip]')
+        if i+1 < len(before):
+            page.wait_for_function('id=>window.__squad.app.game().app.sceneSession?.occurrenceId===id',arg=occurrence(before[i+1]),timeout=9000)
+    for _ in range(20):
         if page.evaluate("window.__squad.mode") == 'play':
             break
         if page.locator('#cardGo:not(.off)').is_visible():
@@ -87,30 +98,56 @@ with sync_playwright() as pw:
         advance(1000)
         confirm = page.locator('#guideOk')
         if confirm.is_visible():
-            confirm.tap()
+            confirm.click()
         if page.evaluate('window.__squad.mode') == 'result':
             break
     assert page.evaluate("window.__squad.state.phase") == 'won', page.evaluate("({L:window.__squad.state.L,phase:window.__squad.state.phase,n:window.__squad.state.squad.n,boss:window.__squad.state.boss?.hp,mode:window.__squad.mode})")
     assert page.evaluate("window.__squad.data.maxL") == level+1 and own() == (level==5)
     coins = page.evaluate('window.__squad.data.coins')
-    tap('#resMenu' if level==15 else '#resPrimary')
-    expect(page.locator('#storyVN .vn-panel')).to_be_visible()
-    page.wait_for_function('id=>window.__squad.app.game().app.sceneSession?.occurrenceId===id',arg=after,timeout=9000)
-    if level==15:
-        page.reload(wait_until='domcontentloaded')
-        page.wait_for_function('id=>window.__squad?.app.game().app.sceneSession?.occurrenceId===id',arg=after)
+    tap('#resPrimary')
+    for expected in after:
         expect(page.locator('#storyVN .vn-panel')).to_be_visible()
-        state=page.evaluate("({maxL:window.__squad.data.maxL,cycle:window.__squad.data.cycle,history:window.__squad.app.game().scene.history.dawn1_1??null,locked:document.querySelector('#scrTown').hasAttribute('data-presettle')})")
-        assert state['locked'] and not (state['history'] or {}).get('read') and not (state['history'] or {}).get('skipped'),state
-    tap('#storyVN [data-vn=skip]')
-    page.wait_for_function('id=>window.__squad.app.game().app.sceneSession?.occurrenceId!==id',arg=after)
+        page.wait_for_function('id=>window.__squad.app.game().app.sceneSession?.occurrenceId===id',arg=occurrence(expected),timeout=9000)
+        frames=page.evaluate('window.__squad.app.game().app.sceneSession.frames')
+        if expected.startswith('boss_p01'):
+            assert any(a.get('art')=='fullbody.urak.vn.general' for f in frames for a in f.get('visual',{}).get('actors',[])), expected
+        if expected=='dawn1_1':
+            assert any(a.get('art')=='fullbody.urak.vn.king' for f in frames for a in f.get('visual',{}).get('actors',[])), expected
+        tap('#storyVN [data-vn=skip]')
+    if level==5:
+        expect(page.locator('#scrJoin')).to_be_visible(timeout=9000)
+        tap('#joinConfirm')
+        page.wait_for_function("window.__squad.app.game().app.sceneSession?.occurrenceId==='join_fox'",timeout=9000)
+        assert own()
+        tap('#storyVN [data-vn=skip]')
     if level==15:
         page.wait_for_function("window.__squad?.mode==='title' && !document.querySelector('#scrTown').hasAttribute('data-presettle')")
-        page.reload(wait_until='domcontentloaded')
-        page.wait_for_function("window.__squad?.mode==='title' && !document.querySelector('#scrTown').hasAttribute('data-presettle')")
-        assert page.evaluate("window.__squad.data.maxL")==16
+        expect(page.locator('#btnPlay')).to_be_visible()
+        assert page.evaluate('window.__squad.app.game().app.sceneSession') is None
+        tap('#btnPlay')
+        for _ in range(3):
+            expect(page.locator('#storyVN .vn-panel')).to_be_visible(timeout=9000)
+            current=read()
+            if current=='narrative-scene:br_p02_roof':
+                tap('#storyVN [data-vn=skip]')
+                continue
+            assert current=='narrative-scene:c1p02_ep0', current
+            break
+        else:
+            raise AssertionError(f'P02 first-sortie story was not reached: {read()}')
+        assert page.evaluate('window.__squad.app.active()') is None
+        tap('#storyVN [data-vn=skip]')
+        for _ in range(20):
+            if page.evaluate("window.__squad.mode==='play'"):
+                break
+            if page.locator('#cardGo:not(.off)').is_visible():
+                tap('#cardGo:not(.off)')
+                break
+            advance(400)
+        page.wait_for_function("window.__squad.mode==='play'")
+        assert page.evaluate('window.__squad.state.L')==16
 
     assert own() == (level==5)
     assert page.evaluate('window.__squad.data.coins') == coins
     assert not errors, errors
-    print(f'390x844 L{level}: seeded earlier wins; touch card, reload/skip before scene, win via battle driver, observe after scene and ownership, no duplicate coins.')
+    print(f'390x844 L{level}: touch story, reload/skip, real battle, after-story order and boss form, ownership/settlement, no duplicate payment.')

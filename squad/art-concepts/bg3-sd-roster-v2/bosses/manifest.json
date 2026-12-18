@@ -1,0 +1,326 @@
+[
+  {
+    "game_id": "bboss:mid-lost-giant",
+    "name": "길 잃은 거인",
+    "world": "01",
+    "file": "01-urak-v2.png",
+    "column": 1,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "머리 없는 형태",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "bd923473db94881a98b22471c2c83eacc3aae6af572e70e3d34cdc253d1dc7be",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:desert",
+    "name": "우락이",
+    "world": "01",
+    "file": "01-urak-v2.png",
+    "column": 2,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "비인간형 돌거인",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "bd923473db94881a98b22471c2c83eacc3aae6af572e70e3d34cdc253d1dc7be",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:desert-king",
+    "name": "대왕 우락이",
+    "world": "01",
+    "file": "01-urak-v2.png",
+    "column": 3,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "비인간형 돌거인",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "bd923473db94881a98b22471c2c83eacc3aae6af572e70e3d34cdc253d1dc7be",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:mid-yeti",
+    "name": "설인",
+    "world": "02",
+    "file": "02-bingsu-v2.png",
+    "column": 1,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "비인간형 웅크린 짐승",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "7afff713c2d76cf04262771211fc09cd42c7946a00a41dfc0b8c0f42ac8eaaa1",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:snow",
+    "name": "빙수",
+    "world": "02",
+    "file": "02-bingsu-v2.png",
+    "column": 2,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "비인간형 부유체",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "7afff713c2d76cf04262771211fc09cd42c7946a00a41dfc0b8c0f42ac8eaaa1",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:snow-king",
+    "name": "대왕 빙수",
+    "world": "02",
+    "file": "02-bingsu-v2.png",
+    "column": 3,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "비인간형 부유체",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "7afff713c2d76cf04262771211fc09cd42c7946a00a41dfc0b8c0f42ac8eaaa1",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:mid-demolition",
+    "name": "철거 작업자",
+    "world": "03",
+    "file": "03-jangchang-v2.png",
+    "column": 1,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "인간형; 안전모 아래 정수리 미확인",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "11f2182dec78abc605c22bc98309e632515f401a5be0cdb39a018d5a2dddc162",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:city",
+    "name": "와장창",
+    "world": "03",
+    "file": "03-jangchang-v2.png",
+    "column": 2,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "비인간형 구조물",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "11f2182dec78abc605c22bc98309e632515f401a5be0cdb39a018d5a2dddc162",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:city-king",
+    "name": "대왕 와장창",
+    "world": "03",
+    "file": "03-jangchang-v2.png",
+    "column": 3,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "비인간형 구조물",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "11f2182dec78abc605c22bc98309e632515f401a5be0cdb39a018d5a2dddc162",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:mid-mycelium",
+    "name": "균사 거인",
+    "world": "04",
+    "file": "04-bogeul-v2.png",
+    "column": 1,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "비인간형 균사괴물",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "4b77e77d967de282586cabde12a493121ddce0150ac87237c0f6f572e09f5bd7",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:forest",
+    "name": "뽀글이",
+    "world": "04",
+    "file": "04-bogeul-v2.png",
+    "column": 2,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "비인간형 뿌리",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "4b77e77d967de282586cabde12a493121ddce0150ac87237c0f6f572e09f5bd7",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:forest-king",
+    "name": "대왕 뽀글이",
+    "world": "04",
+    "file": "04-bogeul-v2.png",
+    "column": 3,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "비인간형 뿌리",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "4b77e77d967de282586cabde12a493121ddce0150ac87237c0f6f572e09f5bd7",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:mid-coal",
+    "name": "석탄 노동 거인",
+    "world": "05",
+    "file": "05-hareuruk-v2.png",
+    "column": 1,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "기형 인간형; 헬멧 아래 정수리 미확인",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "82c2242e906839d8e7128ae587c3d3632131b629feacaaaca229b0ffb9ae5bbf",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:lava",
+    "name": "화르륵",
+    "world": "05",
+    "file": "05-hareuruk-v2.png",
+    "column": 2,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "비인간형 용광로",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "82c2242e906839d8e7128ae587c3d3632131b629feacaaaca229b0ffb9ae5bbf",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:lava-king",
+    "name": "대왕 화르륵",
+    "world": "05",
+    "file": "05-hareuruk-v2.png",
+    "column": 3,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "비인간형 용광로",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "82c2242e906839d8e7128ae587c3d3632131b629feacaaaca229b0ffb9ae5bbf",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:mid-conductor",
+    "name": "악단 지휘자",
+    "world": "06",
+    "file": "06-gomgom-v2.png",
+    "column": 1,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "인간형; 모자 아래 정수리 미확인",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "d0b57e6565cf17ac14dc99206d13228ea25ef2c86ad55fdce328f2a8616b14f8",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:park",
+    "name": "곰곰이",
+    "world": "06",
+    "file": "06-gomgom-v2.png",
+    "column": 2,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "비인간형 봉제 곰",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "d0b57e6565cf17ac14dc99206d13228ea25ef2c86ad55fdce328f2a8616b14f8",
+    "product_ready": false
+  },
+  {
+    "game_id": "bboss:park-king",
+    "name": "대왕 곰곰이",
+    "world": "06",
+    "file": "06-gomgom-v2.png",
+    "column": 3,
+    "views": [
+      "front-3q",
+      "rear-3q"
+    ],
+    "anatomy_check": "비인간형 봉제 괴물",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "sha256": "d0b57e6565cf17ac14dc99206d13228ea25ef2c86ad55fdce328f2a8616b14f8",
+    "product_ready": false
+  }
+]

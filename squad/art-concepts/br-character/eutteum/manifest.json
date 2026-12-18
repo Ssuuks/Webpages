@@ -194,8 +194,8 @@
     "generator": "Google Gemini",
     "publicGuard": "배경 컷은 기존 C2 엔딩 이후 전투 합류 연출용 참조 원본. 정착·실제 소유·제품 공개 조건은 변경 없음.",
     "review": {
-      "provenance": "Gemini 다운로드 원본; 재인코딩·크롭 없음.",
-      "approval": "사용자 채택 전신 v02 유지. 2026-12-16 PR 완본 요청 기준으로 배경 합류 v08을 기준본으로 등록. v04·v10 및 후속 연출 후보는 제외.",
+      "provenance": "전신 v02 및 이전 배경 v08은 기존 파일 보존. 채택 배경 v11은 Gemini 원본을 3초 루프로 정리.",
+      "approval": "사용자 채택 전신 v02 유지. 2026-12-16 사용자 최종 선택으로 배경 합류 v11 채택. 기존 v08은 비교 이력으로만 보존.",
       "production": "NOT_TESTED"
     },
     "images": [
@@ -248,7 +248,7 @@
         "role": "background-combat-join-motion-source",
         "status": "REFERENCE_ONLY",
         "referenceOnly": true,
-        "userAdopted": true,
+        "userAdopted": false,
         "productApplied": false,
         "assetKeys": [],
         "format": "GIF",
@@ -287,6 +287,71 @@
           ],
           "coordinateSystem": "top-left XYXY exclusive; padded mark region, not crop"
         },
+        "cropStatus": "HOLD_NOT_SET",
+        "supersededBy": "eutteum_combat_join_v11"
+      },
+      {
+        "assetId": "eutteum_combat_join_v11",
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-combat-join-v11.gif",
+        "role": "background-combat-join-motion-source",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "userAdopted": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 24,
+        "frameDurationsMs": [
+          200,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          600
+        ],
+        "durationMs": 3000,
+        "loop": 0,
+        "alpha": false,
+        "bytes": 3055792,
+        "sha256": "22184db7c2e13ccc02f4deb5f4d1adc9eeec991d83cb37d219736d237273b115",
+        "gitBlobSha": "64bf4b297661e5a3cf66d2376aa7372453d21b22",
+        "source": {
+          "approvedReference": {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+            "gitBlobSha": "025c97f72736b90ddd5a76912889d2a91a1d0ab9",
+            "sha256": "fde18455c6481910c964fd10460794d0bd622082395bab8e314e9756bf912772",
+            "ref": "4ad76066a5c6f28197b0ae6edb1231002cbc5442"
+          },
+          "derivedFromStill": {
+            "name": "eutteum-workbench-completion-still.png",
+            "sha256": "385cf506aaa33db41a1395344f5ca320ce2c435e796a36739b3a118e7b135e2a",
+            "storedInThisPR": false
+          },
+          "postprocess": "Gemini 생성 GIF의 선두 6프레임 제거 및 3초 루프 타이밍 조정; 리사이즈 및 크롭 없음."
+        },
+        "observed": "가로 캡슐에 스포이트 한 방울이 떨어진다. 액체만 보라색에서 청록색으로 바뀌고, 으뜸의 양쪽 눈에 큰 금빛 +가 표시된다.",
         "cropStatus": "HOLD_NOT_SET"
       }
     ]

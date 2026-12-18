@@ -1,0 +1,50 @@
+/* Shared product/Test Lab HUD: approved information hierarchy, existing dot art. */
+.live-hud-status[hidden],.live-hud-status [hidden],.live-hud-boss-near[hidden]{display:none!important}
+.live-hud-status{font:600 14px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none;color:#e6f7df;text-shadow:0 1px 3px #101713;margin-top:6px}
+.live-hud-status.live-hud-skill-intro{visibility:hidden}
+.live-hud-recovery{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.live-hud-recovery strong{font-weight:700;min-width:110px;color:#a8deab;white-space:nowrap}
+.live-hud-recovery [data-live-hud=rate]{font-size:13px;color:#a8deab;white-space:nowrap}.live-hud-recovery [data-live-hud=rate].inactive{color:#c9cbbb;opacity:.7}
+.live-hud-dot{display:block;width:22px!important;height:22px!important;flex:none;object-fit:contain;image-rendering:pixelated}
+.live-hud-effects{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:4px}
+.live-hud-effect{display:inline-flex;gap:4px;align-items:center;font-size:13px;color:#ffe29a;white-space:nowrap}
+.live-hud-effect .live-hud-dot{width:18px!important;height:18px!important}
+.live-hud-boss-near{position:absolute;z-index:3;transform:translate(-50%,0);display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:calc(100% - 16px);width:max-content;pointer-events:none;font:700 13px/1.2 system-ui,sans-serif;color:#fff1de;text-shadow:0 1px 2px #120d22}
+.live-hud-boss-near>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:#181325d9;border:1px solid #ffc93c;border-radius:5px;padding:2px 5px;box-shadow:inset 0 0 5px #ffc93c88}
+.live-hud-boss-near>span[data-state=warn]{animation:live-boss-warn .65s ease-in-out infinite alternate}
+.live-hud-boss-near>span[data-state=fire]{border-color:#fff1de;animation:live-boss-fire .35s ease-out both}
+.live-hud-boss-near>span[data-state=stun]{border-color:#ffe27a;color:#ffe27a}
+@keyframes live-boss-warn{from{background:#181325d9}to{background:#60421be6;box-shadow:inset 0 0 7px #ffc93c}}
+@keyframes live-boss-fire{from{background:#9b6d35;box-shadow:inset 0 0 10px #fff1de}to{background:#382319dd}}
+.live-hud-paused .live-hud-boss-near>span,.bg3-hud-paused .live-hud-boss-near>span{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.live-hud-boss-near>span{animation:none!important}}
+
+/* Product: preserve existing control IDs, skill/coin behavior and product CSS tokens. */
+#hud.live-hud-product{padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
+#hud.live-hud-product .hud-top{gap:10px;align-items:center}
+#hud.live-hud-product .hud-goal{flex:1;min-width:0}
+#hud.live-hud-product .hud-goal>.prog{height:12px}
+#hud.live-hud-product #btnPause{width:48px;height:48px;flex:0 0 48px}
+#hud.live-hud-product #bossBar{width:100%;margin:0;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px 6px;font-size:18px}
+#hud.live-hud-product #bossBar[hidden]{display:none!important}
+#hud.live-hud-product #bossName{grid-column:1/-1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#hud.live-hud-product #bossPats{display:none!important}
+#hud.live-hud-product #bossBar .bar{grid-column:1;height:16px}
+#hud.live-hud-product #bossBar #bossEta{grid-column:2;font-size:12px;padding:1px 5px}
+#hud.live-hud-product.live-hud-boss-active .hud-goal>.prog{display:none}
+#hud.live-hud-product.boss-intro .hud-goal,#hud.live-hud-product.boss-intro #hudLiveStatus,#hud.live-hud-product.boss-intro #hudBossNear{visibility:hidden}
+#hud.live-hud-product.boss-intro #spChips{visibility:visible}
+#hud.live-hud-product .hud-bottom{position:fixed;left:0;right:0;bottom:0;padding:10px max(10px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:linear-gradient(transparent,#0e0a1ab3);pointer-events:none}
+#hud.live-hud-product .hud-basic{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:14px}
+#hud.live-hud-product .hud-lvl{font-size:18px}
+#hud.live-hud-product #hudCoins{margin-left:auto}
+#hud.live-hud-product #spChips{margin-top:5px;gap:5px}
+#skillBtn{left:auto;right:max(10px,env(safe-area-inset-right));bottom:auto;top:63%;transform:translateY(-50%);width:80px;height:80px;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+#skillBtn .face{position:relative;min-width:0;min-height:0}
+#skillBtn .face canvas,#skillBtn .face img{position:absolute;inset:0;margin:auto;width:86%!important;height:86%!important;max-width:100%;max-height:100%;object-fit:contain}
+#skillBtn.ready{animation:live-skill-ready .6s ease-in-out infinite}
+#skillBtn.nope{animation:live-skill-nope .32s ease-in-out}
+@keyframes live-skill-ready{50%{transform:translateY(calc(-50% - 4px))}}
+@keyframes live-skill-nope{25%{transform:translate(-4px,-50%)}75%{transform:translate(4px,-50%)}}
+@media(max-height:600px){#skillBtn{top:61%;width:76px;height:76px}}
+@media(prefers-reduced-motion:reduce){#skillBtn.ready,#skillBtn.nope{animation:none}}

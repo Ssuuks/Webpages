@@ -154,7 +154,8 @@ export function buildSheets(E) {
   const { art, hd } = E, out = new Map(), manifest = [];
   for (const def of STANDARD) {
     const sh = art.SHEETS[def.sheet], pal = E.palOf(sh), geo = E.geo(def.sheet);
-    const s = hd.HD_SHEETS[def.sheet]?.s ?? E.bhd.HD_SCALE;
+    // Keep #437 reference scale independent of product bindings (e.g. brute).
+    const s = def.scale ?? hd.HD_SHEETS[def.sheet]?.s ?? E.bhd.HD_SCALE;
     const fr = buildStandard(def, geo, pal, { s, muzzles: sh.muzzles });
     const maxH = Math.max(...fr.map((f) => f.h));
     let x = 0;

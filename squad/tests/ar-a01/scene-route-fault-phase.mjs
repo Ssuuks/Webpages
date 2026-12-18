@@ -54,6 +54,9 @@ const wait=async check=>{
 armed=true;
 await import('../../assets/main.js');
 const sq=globalThis.__squad;
+await wait(()=>sq.mode==='landing');
+assert.equal(sq.app.game().app.sceneRoute?.id,routeId,'landing must not consume the pending route');
+click('landingPlay');
 await wait(()=>el('noticeTitle').textContent==='이야기 진행을 아직 저장하지 못했어요'&&!el('scrNotice').hidden);
 assert.equal(failures,1);
 assert.equal(sq.mode,mode);

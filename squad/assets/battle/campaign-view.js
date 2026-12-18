@@ -1,6 +1,7 @@
 // Temporary presentation boundary for the reused renderer and progression screens.
 // BR is the only battle writer. These presentation/record fields never travel back to it.
 import {DT} from '../kernel/contracts.js';
+import {isC1NamedEncounter} from '../c1.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
 
@@ -51,7 +52,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   const p=session.view(), q=screen.squad, lastZ=q.z, oldPhase=screen.phase, oldTick=screen.tick;
   const oldSp=q.sp, oldBoss=screen.boss, oldBullets=screen.bullets;
   screen.t=p.t;screen.tick=p.tick;screen.phase=p.phase;screen.endT=p.endT;screen.cause=p.cause??'';
-  Object.assign(q,{n:p.n,peak:p.peak,x:p.squad.x,z:p.squad.z,vx:p.squad.vx,pool:p.squad.pool,
+  Object.assign(q,{n:p.n,peak:p.peak,x:p.squad.x,z:p.squad.z,vx:p.squad.vx,pool:p.squad.pool,recoveryRate:p.squad.recoveryRate,
     vz:oldTick+1===p.tick?(p.squad.z-lastZ)/DT:p.phase==='run'?screen.speed:0,
     // Shot tier tracks troop count; only actual weapon crate upgrades drive this chip.
     tier:Math.max(0,Math.min(3,p.squad.weaponRank??0)),
@@ -81,8 +82,9 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   }
   // Keep the dead boss position during the existing result animation.
   screen.boss=p.boss?{id:p.boss.id,def:p.boss.def,x:p.boss.x,z:p.boss.z,hp:p.boss.hp,max:p.boss.maxHp,dead:p.boss.down,
-    r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,hitT:-9}:
+    r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,patternRoles:p.boss.patternRoles,hitT:-9}:
     p.phase==='won'&&oldBoss?{...oldBoss,hp:0,dead:true}:null;
+  screen.timedMods=p.timedMods;
   screen.newTelegraphs=p.telegraphs;
   if (!p.boss || p.boss.down || oldBoss?.id!==p.boss.id || oldPhase!=='arena' || p.tick<oldTick) screen.bossPatternFired=[];
   screen.bossPatternFired??=[];
@@ -102,10 +104,13 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   screen.stats.lostBy=p.losses;
   screen.stats.coins=p.rewards.reduce((n,r)=>{const x=session.rewardInfo(r.key);return n+(x?.type==='coin'?x.v:x?.type==='lucky'&&x.size===1&&r.claimed?13:0);},0);
   if(p.hero)screen.stats.heroUses=p.hero.uses;
+  const end=session.result();
+  // Non-final named encounters are still ordinary wins; only omit the death presentation.
+  const encounter=end?.mode?.kind==='campaign' && isC1NamedEncounter(end.mode.level,end.mode.cycle);
   const ev=[];
   if(events){
     if(oldPhase==='run'&&p.phase==='arena'&&screen.boss)ev.push({t:'boss',x:screen.boss.x,z:screen.boss.z});
-    if(!['won','lost'].includes(oldPhase)&&p.phase==='won'&&screen.boss)ev.push({t:'bossDead',x:screen.boss.x,z:screen.boss.z});
+    if(!['won','lost'].includes(oldPhase)&&p.phase==='won'&&screen.boss&&!encounter)ev.push({t:'bossDead',x:screen.boss.x,z:screen.boss.z});
     if(oldPhase!=='lost'&&p.phase==='lost')ev.push({t:'lose'});
     const seenShots=new Set(oldBullets.map(b=>b.id));
     if(screen.bullets.some(b=>!seenShots.has(b.id)))ev.push({t:'shot'});
@@ -127,6 +132,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
         ev.push({t:'loss',cause:c.cause,n:c.amount,x:q.x,z:q.z});
         if(!q.n)screen.cause=c.cause;
       } else if(c.kind==='allied'&&c.what==='skill'&&c.ok&&screen.hero)ev.push({t:'heroCast',id:screen.hero.id,x:q.x,z:q.z});
+      else if(c.kind==='allied'&&c.ok&&c.source&&(c.what==='basic'||c.what==='targeted'))ev.push({t:'vfxCast',source:c.source,sourceId:c.sourceId,sourceDef:c.sourceDef,sourceOrder:c.sourceOrder,ability:c.ability});
     }
     for(const x of q.sp){
       const old=oldSp.find(a=>a.id===x.id);
@@ -134,7 +140,6 @@ export function syncCampaignView(screen, session, {events=false}={}) {
       else if(old.lv<x.lv){ev.push({t:'spUp',k:x.k,lv:x.lv,x:q.x,z:q.z});}
     }
   }
-  const end=session.result();
   if(end) {
     const settle=session.settlementFacts();
     if(settle){

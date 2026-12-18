@@ -1,9 +1,10 @@
 """UX-R review: actual product boot and touch navigation in isolated Chromium contexts.
 
-Fixture: one previous campaign victory via the existing A01 owners. No product
+Fixtures: one previous victory and first settlement via existing A01 owners. No product
 test hooks, fake DOM, or persistent user saves. Screenshots go to UX_REVIEW_DIR.
 """
 import os
+import re
 from pathlib import Path
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, expect, sync_playwright
 
@@ -11,25 +12,30 @@ base = os.getenv("UX_PRODUCT_URL", "http://127.0.0.1:8024/squad/")
 out = Path(os.getenv("UX_REVIEW_DIR", "ux-r-review"))
 out.mkdir(parents=True, exist_ok=True)
 
-prime = """async () => {
+prime = """async (last=1) => {
   const {bootProductApp}=await import('/squad/assets/app/product.js');
   const {sceneNow}=await import('/squad/assets/app/commands.js');
   const {pendingAcquisitions}=await import('/squad/assets/br.js');
   const {campaignFacts,campaignCtx,battleActive}=await import('/squad/tests/ar-a01/fixtures.mjs');
   const app=await bootProductApp({locks:null,Channel:null});
   const ok=r=>{if(!r.ok)throw Error(JSON.stringify(r));};
-  const runId='ux-review-l1';
-  ok(await app.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',
-    active:battleActive(runId),day:{expectedDay:app.game().village.town.day}}));
-  ok(await app.settle({runId,source:'campaign',payload:{type:'campaign',facts:campaignFacts(runId,{L:1}),ctx:campaignCtx}}));
+  for(let L=1;L<=last;L++){
+    const runId='ux-review-l'+L;
+    ok(await app.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',
+      active:battleActive(runId),day:{expectedDay:app.game().village.town.day}}));
+    ok(await app.settle({runId,source:'campaign',payload:{type:'campaign',facts:campaignFacts(runId,{L}),ctx:campaignCtx}}));
+  }
   ok(await app.dispatch({type:'scene.enqueue',where:{kind:'after'}}));
-  for(let i=0;i<20;i++){
+  for(let i=0;i<200;i++){
     const id=sceneNow(app.catalog,app.game()).nextId;
     if(!id)break;
     const sessionId='ux-review-prime-'+i;
     ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
     ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}));
+    const route=app.game().app.sceneRoute;
+    if(route)ok(await app.dispatch({type:'scene.route.ack',id:route.id}));
   }
+  if(last>=15&&!app.game().scene.history.dawn1_1?.skipped)throw Error('settlement missing');
   const continuation=app.game().app.sceneRoute;
   if(continuation)ok(await app.dispatch({type:'scene.route.ack',id:continuation.id}));
   for(const {token} of pendingAcquisitions(app.view()))
@@ -49,26 +55,31 @@ with sync_playwright() as pw:
         errors=[]
         page.on("pageerror",lambda exc:errors.append(str(exc)))
         page.goto(base+"dev/ux-r/test-prime")
-        page.evaluate(prime)
+        page.evaluate(prime,1)
         page.goto(base,wait_until="domcontentloaded")
-        page.wait_for_function("window.__squad?.mode === 'title'")
-        expect(page.locator("#scrTown[data-presettle]")).to_be_visible()
-        expect(page.locator("#btnPlay")).to_be_visible()
+        page.wait_for_function("window.__squad?.mode === 'landing'")
+        expect(page.locator("#scrLanding")).to_be_visible()
+        expect(page.locator("#scrLanding h1")).to_have_count(0)
+        expect(page.locator("#landingPlay")).to_be_visible()
         assert page.evaluate("window.__squad.data.maxL")==2
-        assert page.evaluate("document.querySelector('#tLeaderFace').dataset.id")=="mungchi"
         page.wait_for_function("Array.from(document.styleSheets).some(s=>s.href?.endsWith('/assets/ux-r.css'))")
         page.evaluate("document.fonts.ready")
-        # Prove the exact runtime image layers are loaded, not merely that a CSS URL exists.
-        expect(page.locator(".ux-lobby-scene")).to_be_visible()
-        expect(page.locator(".ux-lobby-portrait")).to_be_visible()
-        page.wait_for_function("""() => {
-          const bg=document.querySelector('.ux-lobby-backdrop'), hero=document.querySelector('.ux-lobby-portrait');
-          return bg.complete && bg.naturalWidth>0 && hero.complete && hero.naturalWidth>0 &&
-            getComputedStyle(bg).objectFit==='cover' && getComputedStyle(hero).display!=='none';
+        # The landing art includes the logo; its entire aspect ratio must fit.
+        assert page.evaluate("""async () => {
+          const el=document.querySelector('#scrLanding'), css=getComputedStyle(el);
+          const url=css.backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1];
+          if(!url || !url.endsWith('/ux-r-title-mungchi-v01.webp'))return false;
+          const img=new Image(); img.src=url; await img.decode();
+          const scale=Math.min(el.clientWidth/img.naturalWidth,el.clientHeight/img.naturalHeight);
+          return css.backgroundSize.split(',').at(-1).trim()==='contain' &&
+            img.naturalWidth===864 && img.naturalHeight===1536 &&
+            img.naturalWidth*scale<=el.clientWidth && img.naturalHeight*scale<=el.clientHeight;
         }""")
+        expect(page.locator("#scrTown")).to_be_hidden()
         expect(page.locator("#townWorld")).to_be_hidden()
         def shot(name):
-            page.screenshot(path=str(out/f"{width}x{height}-{name}.png"),animations="disabled")
+            safe_name = re.sub(r"[^A-Za-z0-9._-]+", "-", name).strip("-")
+            page.screenshot(path=str(out/f"{width}x{height}-{safe_name}.png"),animations="disabled")
         # A progressed fixture may show a normal existing boot notice. Use its
         # real button, not forced clicks or mutation of the product DOM.
         allowed_notices = {
@@ -96,16 +107,24 @@ with sync_playwright() as pw:
                     if not notice.is_visible():
                         raise
             raise AssertionError("Boot notices never settled: " + selector)
-        tap("#btnTownMenu", "title")
-        expect(page.locator("#townMenu")).to_be_visible()
-        tap("#btnSet", "menu")
+        tap("#landingSet", "title")
         expect(page.locator("#scrSet")).to_be_visible()
         tap("#setBack", "settings")
-        expect(page.locator("#btnPlay")).to_be_visible()
-        shot("return")
+        expect(page.locator("#scrLanding")).to_be_visible()
+        tap("#landingSave")
+        expect(page.locator("#scrSet[data-save-only]")).to_be_visible()
+        tap("#setBack", "save-management")
+        expect(page.locator("#scrLanding")).to_be_visible()
+        tap("#landingPlay")
+        page.wait_for_function("window.__squad?.mode === 'title'")
+        expect(page.locator("#scrLevels[data-root]")).to_be_visible()
+        expect(page.locator("#scrTown")).to_be_hidden()
+        expect(page.locator("#btnPast")).to_be_hidden()
+        expect(page.locator("#btnRoll")).to_be_hidden()
         assert page.evaluate("window.__squad.data.maxL")==2
+        expect(page.locator("#levelGrid .lv")).to_have_count(2)
         # Exercise the real sortie entry; an authored VN/join may precede the card.
-        tap("#btnPlay")
+        tap("#levelGrid .lv.cur", "sortie")
         page.wait_for_function("['scrCard','scrStory','scrJoin'].some(id=>!document.getElementById(id).hidden)")
         if page.locator("#scrCard").is_visible():
             expect(page.locator("#cardL")).to_have_text("2")
@@ -115,6 +134,175 @@ with sync_playwright() as pw:
         else:
             shot("sortie-join")
         assert not errors, errors
-        print(f"{width}x{height}: actual title/menu/settings/back, existing owner fixture, no page errors")
+        print(f"{width}x{height}: actual landing/settings/save management/sortie, existing owner fixture, no page errors")
+        context.close()
+    # Functional village smoke: existing owners settle the first 15 stages and
+    # finish the authored scene; the real product renders the unlocked menus.
+    width,height=360,640
+    context = browser.new_context(viewport={"width":width,"height":height},
+                                  device_scale_factor=2,is_mobile=True,has_touch=True,
+                                  service_workers="block",reduced_motion="reduce")
+    page = context.new_page()
+    page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+    page.route(base+"dev/ux-r/test-prime",lambda r:r.fulfill(body="<html></html>",content_type="text/html"))
+    errors=[]
+    page.on("pageerror",lambda exc:errors.append(str(exc)))
+    page.goto(base+"dev/ux-r/test-prime")
+    page.evaluate(prime,15)
+    page.goto(base,wait_until="domcontentloaded")
+    page.wait_for_function("window.__squad?.mode === 'landing'")
+    notice = page.locator("#scrNotice")
+    tap("#landingPlay")
+    page.wait_for_function("window.__squad?.mode === 'title'")
+    expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
+    expect(page.locator("#townWorld")).to_be_visible()
+    assert page.evaluate("window.__squad.data.maxL")==16
+    assert page.locator("#townFacilityList button").evaluate_all("els=>els.map(el=>el.dataset.group)")==["operations","training","social","administration"]
+    expect(page.locator("#townOverview")).to_have_count(0)
+    # The village smoke uses a new page/context after closing the title fixtures.
+    notice = page.locator("#scrNotice")
+    tap('[data-group="training"]', "village")
+    expect(page.locator("#scrHero")).to_be_visible()
+    tap('#scrHero [data-village-tab="upg"]')
+    expect(page.locator("#scrUpg")).to_be_visible()
+    tap('#scrUpg [data-village-tab="ammo"]')
+    expect(page.locator("#upgAmmoBox")).to_be_visible()
+    expect(page.locator("#upgList")).to_be_hidden()
+    tap("#upgBack")
+    expect(page.locator("#townFacilityList")).to_be_visible()
+    tap('[data-group="social"]')
+    expect(page.locator("#scrSocial")).to_be_visible()
+    tap('#scrSocial [data-village-tab="daily"]')
+    expect(page.locator('#scrSocial [data-village-tab="daily"]')).to_have_attribute("aria-current","page")
+    tap('#scrSocial [data-back="title"]')
+    tap('[data-group="administration"]')
+    expect(page.locator("#scrDeco")).to_be_visible()
+    expect(page.locator('#scrDeco [data-village-tab="guard"]')).to_have_count(0)
+    expect(page.locator('#scrDeco [data-village-tab="pet"]')).to_have_count(0)
+    expect(page.locator("#decoSlots")).to_have_count(0)
+    tap('#scrDeco [data-back="title"]')
+    # Returning to town replays the skipped after-scene from the fixture.
+    # The open VN is expected over the town screen; finish it with the real
+    # next button before entering the operations center.
+    vn = page.locator("#storyVN")
+    try:
+        vn.wait_for(state="visible", timeout=1600)
+    except PlaywrightTimeoutError:
+        pass
+    if vn.is_visible():
+        assert "주민 둘이 남은 목재를 어디에 쓸지 실랑이한다." in vn.inner_text()
+        expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
+        expect(page.locator("#scrLevels")).to_be_hidden()
+        for _ in range(80):
+            if not vn.is_visible():
+                break
+            page.locator('#storyVN [data-vn="next"]').tap()
+        expect(vn).to_be_hidden()
+        page.wait_for_function("window.__squad?.mode === 'title'")
+    tap('[data-group="operations"]')
+    expect(page.locator("#scrLevels")).to_be_visible()
+    tap('#scrLevels [data-village-tab="past"]')
+    expect(page.locator("#scrPast")).to_be_visible()
+    assert not errors, errors
+    print("360x640: real settled village, menu unlock and training/collection navigation")
+    context.close()
+    # Fresh profiles, not the pre-cleared fixture above. Reproduce the P1
+    # race on the actual browser UI in one event turn, then use real touch
+    # on the VN controls. Reload uses the same browser IndexedDB.
+    for width,height,scenario in [(390,844,"rapid"),(360,640,"normal"),(320,568,"reload")]:
+        context = browser.new_context(viewport={"width":width,"height":height},
+                                      device_scale_factor=2,is_mobile=True,has_touch=True,
+                                      service_workers="block",reduced_motion="reduce")
+        page = context.new_page()
+        page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+        errors=[]
+        page.on("pageerror",lambda exc:errors.append(str(exc)))
+        page.goto(base,wait_until="domcontentloaded")
+        page.wait_for_function("window.__squad?.mode === 'landing'",timeout=60000)
+        assert page.evaluate("window.__squad.data.maxL") == 1
+
+        def no_battle():
+            assert page.evaluate("""() => {
+              const s=window.__squad;
+              return !s.app.active() && !['card','play'].includes(s.mode);
+            }"""), "battle/card before prologue completion"
+
+        def fast_entry():
+            # Synchronous click dispatch, deliberately earlier than the 600ms
+            # prompt. Real DOM listeners, not a debug startLevel call.
+            assert page.evaluate("""() => {
+              document.querySelector('#landingPlay').click();
+              const lv=document.querySelector('#levelGrid .lv.cur');
+              if(!lv)return false;
+              for(let i=0;i<5;i++){
+                lv.click();
+                const s=window.__squad;
+                if(s.app.active()||['card','play'].includes(s.mode))return false;
+              }
+              return true;
+            }"""), "immediate L1 tap bypassed the prologue"
+
+        if scenario=="normal":
+            page.locator("#landingPlay").tap()
+        else:
+            fast_entry()
+        page.wait_for_function("window.__squad.app.game().app.sceneSession?.occurrenceId==='prologue'")
+        vn=page.locator("#storyVN")
+        expect(vn).to_be_visible(timeout=15000)
+        no_battle()
+        page.screenshot(path=str(out/f"{width}x{height}-first-prologue.png"),animations="disabled")
+        if scenario=="reload":
+            for _ in range(5):
+                vn.locator('[data-vn="next"]').tap()
+                if page.evaluate("window.__squad.app.game().app.sceneSession?.cursor > 0"):
+                    break
+            page.wait_for_function("window.__squad.app.game().app.sceneSession?.cursor > 0")
+            saved=page.evaluate("""() => {
+              const a=window.__squad.app.game().app.sceneSession;
+              return {sessionId:a.sessionId,cursor:a.cursor};
+            }""")
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_function("window.__squad?.mode === 'landing'",timeout=60000)
+            fast_entry()
+            expect(vn).to_be_visible(timeout=15000)
+            assert page.evaluate("""() => {
+              const a=window.__squad.app.game().app.sceneSession;
+              return {sessionId:a.sessionId,cursor:a.cursor};
+            }""")==saved
+            no_battle()
+        if scenario=="normal":
+            for _ in range(150):
+                # N01 may hide the shell while committing the last beat.
+                # Wait for the actual completion or a clickable next beat,
+                # not an element that has already been destroyed.
+                page.wait_for_function("""() => {
+                  if(window.__squad.app.game().scene.history.prologue)return true;
+                  const b=document.querySelector('#storyVN [data-vn=next]');
+                  return !!b && !b.disabled && b.getClientRects().length>0;
+                }""")
+                if page.evaluate("!!window.__squad.app.game().scene.history.prologue"):
+                    break
+                no_battle()
+                try:
+                    vn.locator('[data-vn="next"]').tap(timeout=3000)
+                except PlaywrightTimeoutError:
+                    if not page.evaluate("!!window.__squad.app.game().scene.history.prologue"):
+                        raise
+            else:
+                raise AssertionError("prologue did not finish")
+        else:
+            vn.locator('[data-vn="skip"]').tap()
+        page.wait_for_function("""() => {
+          const g=window.__squad.app.game();
+          return !!g.scene.history.prologue && !g.app.sceneSession && !g.app.sceneRoute;
+        }""",timeout=30000)
+        result=page.evaluate("window.__squad.app.game().scene.history.prologue")
+        assert result["read"]==(scenario=="normal") and result["skipped"]==(scenario!="normal")
+        if scenario=="normal":
+            page.locator("#levelGrid .lv.cur").tap()
+        page.wait_for_function("window.__squad.mode==='play' && window.__squad.app.active()?.kind==='battle'",timeout=60000)
+        assert page.evaluate("window.__squad.data.town.day")==1
+        assert not errors,errors
+        print(f"{width}x{height}: fresh first sortie {scenario} PASS; durable prologue before L1")
         context.close()
     browser.close()

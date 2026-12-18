@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>스프라이트 재생기 · Test Lab</title>
+<link rel="stylesheet" href="./lab.css">
+<style>
+main{box-sizing:border-box;max-width:52rem;margin:auto;padding:1rem}
+#battle{position:fixed;left:-10000px;top:0;width:390px;height:844px;border:0;pointer-events:none}
+canvas{display:block;width:100%;height:min(54dvh,440px);background:#17232b;border:1px solid #617c8c;image-rendering:pixelated;touch-action:none}
+fieldset{margin:.75rem 0;padding:.5rem;min-width:0}
+label{display:block;margin:.45rem 0}input[type=range]{width:100%;margin:0}
+button{min-height:44px;min-width:44px;margin:.15rem}
+button[aria-pressed=true]{outline:2px solid #ffda8b;outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:.2rem;align-items:center}
+</style></head><body>
+<header><h1>스프라이트 재생기</h1><nav><a href="./index.html">테스트랩으로</a></nav></header>
+<main>
+<label for="zoom">미리보기 확대 <output id="zoomValue">200%</output></label><input id="zoom" type="range" min="100" max="500" step="10" value="200">
+<iframe id="battle" title="격리 전투 배경" tabindex="-1" aria-hidden="true"></iframe><canvas id="preview" aria-label="스프라이트 대형 미리보기"></canvas>
+<p id="status" role="status">가로 8칸 PNG를 올리거나 붙여넣으세요.</p>
+<label>편집 대상 <select id="side"><option value="ally">아군</option><option value="enemy">적군</option></select></label><div class="row"><label for="file">PNG 선택</label><input id="file" type="file" accept="image/png"><button id="paste" hidden>붙여넣기</button></div>
+<p>PC에서는 Ctrl+V 또는 ⌘V로 붙여넣을 수 있어요. 파일은 이 탭에서만 사용합니다.</p>
+<fieldset><legend>아군 수 <output id="allyValue">8</output></legend><div class="row" id="allyCounts"></div><input aria-label="아군 수 조정" id="allyCount" type="range" min="0" max="500" value="8"></fieldset><fieldset><legend>적군 종류</legend><div class="row"><label for="enemyPreset">표시할 적</label><select id="enemyPreset"></select><button type="button" id="enemyRandom">랜덤</button></div><p id="enemyStatus" role="status"></p></fieldset><fieldset><legend>적군 수 <output id="enemyValue">8</output></legend><div class="row" id="enemyCounts"></div><input aria-label="적군 수 조정" id="enemyCount" type="range" min="0" max="500" value="8"></fieldset><p>대형을 끌어 배치하세요. 배경의 원래 전투 병사는 그대로 보이며, 위에 놓은 병력 수는 실제 전투를 바꾸지 않아요.</p>
+<fieldset><legend>대형</legend><div class="row" id="shapes"></div></fieldset>
+<label for="spacing">대형 간격 <output id="spacingValue">45%</output> (낮출수록 겹침)</label><input id="spacing" type="range" min="0" max="180" value="45">
+<fieldset><legend>동작 위상 그룹</legend><div class="row" id="phases"></div></fieldset>
+</main><script type="module" src="./sprite-player.js"></script></body></html>

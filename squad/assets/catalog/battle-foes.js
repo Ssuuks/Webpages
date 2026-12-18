@@ -1,6 +1,7 @@
 // CD-E06-C production enemy definitions. Numbers are provisional until CD-BAL.
 // Legacy IDs are bindings, not runtime branches. No asset or encounter activation here.
 import { drumExplosion, drumContact } from './battle-field.js';
+import { FOE_BASE, FOE2 } from './combat-tuning.js';
 const source = 'catalog/battle-foes.js';
 const d = (namespace, key, data, origin = key) => ({ namespace, id: namespace + ':' + key, source: source + '#' + origin, data });
 const S = value => ({ value, unit: 'Sec' }), M = value => ({ value, unit: 'M' });
@@ -60,7 +61,9 @@ export const l2 = [
 const contact = (ability = 'bite', events) => ({ ability: A(ability), reach: 1.2, ...(events ? { events } : {}) });
 const deathEvent = (ability, attack, team = 'enemy') => ({ kind: 'event', ability: A(ability), attack, team });
 const contactEvent = (ability, attack, team) => ({ ability: A(ability), attack, team });
-const foe = (key, data) => d('bfoe', key, { targetLabel: 'foe', label: key, defense: 'human', hp: 30, r: 0.42, speed: 3.2, attack: 3, contact: contact(), move: { kind: 'walk' }, ...data });
+// BT-AI balance pilot: slow ordinary enemy movement (including encounter overrides) by 20%.
+const FOE_MOVE_SCALE = 0.8;
+const foe = (key, data) => d('bfoe', key, { targetLabel: 'foe', label: key, defense: 'human', hp: 30, r: 0.42, speed: 3.2, moveScale: FOE_MOVE_SCALE, attack: 3, contact: contact(), move: { kind: 'walk' }, ...data });
 const blast = key => [
   contactEvent(key + '-hostile', 4, 'enemy'),
   contactEvent(key + '-collateral', 6, 'ally'),
@@ -85,15 +88,17 @@ const boss = (key, classification, label, hp, attack, roles, extra = {}) => {
     patterns: roles.map(role => pattern[role]), ...extra });
 };
 const policy = (key, lossUnit, threat, cause) => d('bpolicy', 'c-' + key, { ability: A(key), lossUnit, threat, cause });
+// BT-AI P0: reuse the original pursuit tuning rather than a parallel balance table.
+const steer = (speed, distance) => ({ speed, distance });
 export const battle = [
-  foe('grunt', { tier: 1, targetPriority: 10, tags: ['melee'] }),
-  foe('runner', { tier: 2, targetPriority: 34, tags: ['melee', 'fast'], hp: 22, speed: 6.2, r: 0.36, attack: 3 }),
-  foe('brute', { tier: 3, targetPriority: 76, tags: ['melee', 'tank'], defense: 'large', hp: 90, speed: 1.6, r: 0.95, attack: 8 }),
+  foe('grunt', { tier: 1, targetPriority: 10, tags: ['melee'], steer: steer(FOE_BASE.grunt.home, FOE_BASE.grunt.homeDist) }),
+  foe('runner', { tier: 2, targetPriority: 34, tags: ['melee', 'fast'], hp: 22, speed: 6.2, r: 0.36, attack: 3, steer: steer(FOE_BASE.runner.home, FOE_BASE.runner.homeDist) }),
+  foe('brute', { tier: 3, targetPriority: 76, tags: ['melee', 'tank'], defense: 'large', hp: 90, speed: 1.6, r: 0.95, attack: 8, steer: steer(FOE_BASE.brute.home, FOE_BASE.brute.homeDist) }),
   foe('spit', { tier: 2, targetPriority: 60, tags: ['ranged', 'area'], speed: 0, r: 0.5, hp: 24, attack: 4, abilities: [A('spit')] }),
   foe('toxic', { tier: 2, targetPriority: 37, tags: ['melee', 'area'], hp: 35, death: [deathEvent('toxic-pool', 4)] }),
   foe('split', { tier: 2, targetPriority: 42, tags: ['melee', 'summon'], hp: 45, death: [{ kind: 'spawn', foe: F('runner'), count: 2, spread: 1 }] }),
   foe('shield', { tier: 3, targetPriority: 66, tags: ['melee', 'tank'], defense: 'shield', hp: 55, speed: 2.4 }),
-  foe('bomb', { tier: 2, targetPriority: 83, tags: ['fast', 'explosive'], hp: 36, speed: 4.4, r: 0.55, contact: contact('bite', blast('bomb')), death: bombDeath }),
+  foe('bomb', { tier: 2, targetPriority: 83, tags: ['fast', 'explosive'], hp: 36, speed: 4.4, r: 0.55, steer: steer(FOE2.bomb.home, FOE_BASE.runner.homeDist), contact: contact('bite', blast('bomb')), death: bombDeath }),
   foe('cart', { tier: 2, targetPriority: 81, tags: ['melee', 'explosive'], hp: 48, speed: 2.8, r: 0.55, attack: 4, contact: drumContact, death: drumDeaths }),
   foe('leap', { tier: 2, targetPriority: 71, tags: ['fast', 'area'], hp: 45, attack: 5, move: { kind: 'leap', trigger: 8, warn: 1.1, ability: A('leap') } }),
   foe('healer', { tier: 3, targetPriority: 89, tags: ['support'], hp: 42, speed: 2, attack: 4, abilities: [A('heal')] }),
@@ -105,7 +110,7 @@ export const battle = [
   foe('officer', { tier: 3, targetPriority: 95, tags: ['support'], hp: 45, speed: 1.5, attack: 3, abilities: [A('officer')] }),
   foe('mycelium', { tier: 2, targetPriority: 49, tags: ['melee', 'control'], hp: 38, speed: 3, attack: 5, contact: contact('mycelium-bite') }),
   // Boss summon can spawn only bfoe. A shot-destructible large rolling object uses the same body/contact/event contract.
-  foe('rolling-drum', { targetLabel: 'prop', tier: 2, targetPriority: 55, tags: ['fast', 'explosive', 'obstacle'], label: '굴러오는 드럼통', defense: 'building', hp: 24, r: 0.48, speed: 5, attack: 4,
+  foe('rolling-drum', { targetLabel: 'prop', moveScale: 1, tier: 2, targetPriority: 55, tags: ['fast', 'explosive', 'obstacle'], label: '굴러오는 드럼통', defense: 'building', hp: 24, r: 0.48, speed: 5, attack: 4,
     contact: drumContact, death: drumDeaths }),
   boss('desert', { tier: 5, targetPriority: 85, tags: ['tank', 'melee', 'summon'] }, '우락이', 850, 6, ['slam','line','charge'], { stagger: { damage: 90, time: 1.3, push: 2, contactOnly: true } }),
   boss('snow', { tier: 5, targetPriority: 86, tags: ['tank', 'melee', 'summon'] }, '빙수', 950, 6, ['slam','line','double']),
@@ -113,7 +118,14 @@ export const battle = [
   boss('forest', { tier: 5, targetPriority: 88, tags: ['tank', 'ranged', 'summon'] }, '뽀글이', 1000, 6, ['volley','line','double']),
   boss('lava', { tier: 5, targetPriority: 91, tags: ['tank', 'area', 'ranged'] }, '화르륵', 1200, 8, ['slam','wide','firespray']),
   boss('park', { tier: 5, targetPriority: 90, tags: ['tank', 'melee', 'summon'] }, '곰곰이', 1150, 7, ['charge','double','line']),
-  // New candidates are registered, not selected/placed by this module.
+  // C1 final forms: separate definitions, initially same combat kit as each named boss.
+  boss('desert-king', { tier: 5, targetPriority: 93, tags: ['tank', 'melee', 'summon'] }, '우락이', 850, 6, ['slam','line','charge'], { stagger: { damage: 90, time: 1.3, push: 2, contactOnly: true } }),
+  boss('snow-king', { tier: 5, targetPriority: 94, tags: ['tank', 'melee', 'summon'] }, '빙수', 950, 6, ['slam','line','double']),
+  boss('city-king', { tier: 5, targetPriority: 96, tags: ['tank', 'melee', 'area', 'summon'] }, '와장창', 1100, 7, ['slam','wide','drumroll']),
+  boss('forest-king', { tier: 5, targetPriority: 97, tags: ['tank', 'ranged', 'summon'] }, '뽀글이', 1000, 6, ['volley','line','double']),
+  boss('lava-king', { tier: 5, targetPriority: 99, tags: ['tank', 'area', 'ranged'] }, '화르륵', 1200, 8, ['slam','wide','firespray']),
+  boss('park-king', { tier: 5, targetPriority: 98, tags: ['tank', 'melee', 'summon'] }, '곰곰이', 1150, 7, ['charge','double','line']),
+  // Regional midbosses.
   boss('mid-lost-giant', { tier: 4, targetPriority: 77, tags: ['tank', 'melee'] }, '길 잃은 거인', 400, 4, ['slam','charge']),
   boss('mid-yeti', { tier: 4, targetPriority: 78, tags: ['tank', 'melee'] }, '설인', 460, 4, ['slam','double']),
   boss('mid-demolition', { tier: 4, targetPriority: 79, tags: ['tank', 'area', 'summon'] }, '철거 작업자', 480, 5, ['wide','drumroll']),
@@ -134,6 +146,7 @@ export const bindings = {
   ...bind('foe', ['grunt','runner','brute','spit'], 'bfoe:'),
   ...bind('elite', ['toxic','split','shield','bomb','cart','leap','healer','thief','firez','mole','cannon','ice','officer','mycelium'], 'bfoe:'),
   ...bind('boss', ['desert','snow','city','forest','lava','park'], 'bboss:'),
+  ...bind('kingboss', ['desert-king','snow-king','city-king','forest-king','lava-king','park-king'], 'bboss:'),
   ...bind('midboss', ['mid-lost-giant','mid-yeti','mid-demolition','mid-mycelium','mid-coal','mid-conductor'], 'bboss:'),
   ...bind('pattern', ['slam','volley','line','charge','wide','double','drumroll','firespray'], 'l2ability:c-'),
 };

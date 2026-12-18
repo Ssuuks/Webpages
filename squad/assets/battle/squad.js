@@ -198,10 +198,16 @@ export function applyGain(sq, amount, why, def, pipe) {
   bump(sq, why, 'gained', sq.n - before);
   return sq.n - before;
 }
+const healAmount = (amount, pipe) => finiteProduct([amount, ...(pipe?.at('heal.mul') ?? []).map(c => c.v)]);
+const periodicRate = pipe => { let rate = 0; for (const c of pipe.at('heal.periodic')) rate += c.v; return rate; };
+/** Read-only effective periodic recovery capacity per second. Never calls applyHeal. */
+export function periodicHealRate(sq, def, pipe) {
+  return sq.wiped || sq.pool <= 0 || sq.n >= def.nMax ? 0 : healAmount(periodicRate(pipe), pipe);
+}
 /** Port heal: fractional accumulator, returns at most the recovery pool (combat losses), cap nMax; after the
  *  barrier's losses and only when not wiped. An empty pool keeps no accumulator (no banked heal). */
 export function applyHeal(sq, amount, def, pipe) {
-  amount = finiteProduct([amount, ...(pipe?.at('heal.mul') ?? []).map(c => c.v)]);
+  amount = healAmount(amount, pipe);
   if (sq.wiped || !(amount > 0)) return 0;
   if (sq.pool <= 0) { sq.healAcc = 0; return 0; }
   const v = amount + sq.healAcc, whole = Math.min(Math.floor(v), sq.pool);
@@ -210,8 +216,7 @@ export function applyHeal(sq, amount, def, pipe) {
 }
 /** R5 periodic recovery (heal.periodic, soldiers per second): the same pool/accumulator as port heal. */
 export function periodicHeal(sq, def, pipe, dt) {
-  let rate = 0;
-  for (const c of pipe.at('heal.periodic')) rate += c.v;
+  const rate = periodicRate(pipe);
   return rate > 0 ? applyHeal(sq, rate * dt, def, pipe) : 0;
 }
 /** Number gate (BF -> BS 'gate' path): applyGateOperation semantics, no reduction/evade/special death/pool. Its own
