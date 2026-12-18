@@ -1548,7 +1548,7 @@
         "file": "moru-fullbody-sol-v07-transparent.png",
         "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
         "status": "ADOPTED",
-        "referenceOnly": true,
+        "referenceOnly": false,
         "assetKeys": [],
         "dimensions": [
           1024,
@@ -1571,7 +1571,7 @@
         },
         "generatedOriginalSha256": "413361bf3a88b5907b7b042925df05763dd468d798d7ce22b38dd6b1f24ff823",
         "generatedOriginalDriveUrl": "https://drive.google.com/file/d/1tQdIAdH1ux4Jwg7mU6auC4RNvvpJ4Yaw/view?usp=drivesdk",
-        "productApplied": false,
+        "productApplied": true,
         "defaultGenerationReference": true,
         "review": {
           "method": "사용자 채택 ImageGen 근육 보강 시안. 기존 Clean과 V07 얼굴/체형 방향을 기준으로 제작; alpha 0~5→0, 250~255→255 및 완전 투명 RGB 초기화. 리사이즈/형태 마스킹 없음.",
