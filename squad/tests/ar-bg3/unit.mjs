@@ -231,3 +231,14 @@ test('BG3 HUD suppresses only live status during skill cut-in and restores curre
     update({...s,phase:'won'});assert.equal(root.hidden,true);
   }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });
+
+test('HD3 product source contains only registered matrices; no PNG or environment fallback',async()=>{
+  const {createBG3MatrixSource}=await import('../../assets/pix/bg3-source.js');
+  const {shotgunInfantrySource}=await import('../../assets/pix/bg3-infantry.js');
+  const source=createBG3MatrixSource({bg3_shotgun_soldier:shotgunInfantrySource()});
+  assert.deepEqual(source.boot(),['soldier','bg3_shotgun_soldier']);
+  assert.deepEqual(await source.load(['soldier','boss','hero_nabi']),['soldier']);
+  assert.equal(source.get('hero_nabi'),null);
+  assert.equal(source.hasEnv('sand-pass'),false);
+  assert.equal(await source.loadEnv('sand-pass'),null);
+});

@@ -7,7 +7,8 @@ import {
   RELIC, relicsOf, mutLv, mutRaw, mutWard, enhN, tierMax, spMax, spEscort, fxCan, flameOn,
   nMax, fmtN, trimT, bldSpeed, MILESTONE, milestoneMul, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, rerollNext, relicMax, PET_TEAM_MAX, gunOf, dps, fxLv, comboParts, comboList, LANES, SAW2, segMood, segBk, petsOf,
 } from './core.js';
-import { createRenderer, RELIC_COL, WTIER } from './render.js';
+import { RELIC_COL, WTIER } from './render.js';
+import {createProductBattleRenderer} from './pix/bg3-source.js';
 import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
 import { createMusic } from './music.js';
 import {
@@ -92,7 +93,8 @@ function endlessScreen({screen,runId,checkpoint}){
 const campaignOpts = (r,pets=r.pets??[]) => ({start:r.start,fire:r.fire,hero:r.hero,pets,ammo:r.ammo});
 const $ = (id) => document.getElementById(id);
 const cvs = $('cv');
-const renderer = createRenderer(cvs,{productVfx:true});
+const graphicsQuery = new URLSearchParams(location.search);
+const renderer = createProductBattleRenderer(cvs,{legacy:graphicsQuery.get('battleArt')==='legacy'||graphicsQuery.get('hd')==='0'});
 renderer.setBossBand(bossBand);
 renderer.setLiveHud(true);
 const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale));

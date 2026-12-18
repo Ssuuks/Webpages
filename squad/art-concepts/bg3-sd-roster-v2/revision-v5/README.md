@@ -32,6 +32,7 @@
 [방울 설정](../../../work/base-remaster/cast/penguin.md) · [승인 투명 원화](../../br-character/penguin/penguin-fullbody-v07-transparent.png) · 신규 검수 후보 · 무전기/송수화기만, 신규 총기 없음
 
 - [기본형](../heroes/penguin/basic-v05.png) · [전용 장비 단독](../heroes/penguin/gear-radio-v05.png) · [장비를 든 전투형](../heroes/penguin/combat-v05.png)
+- [전투형 v06 비율 보정 후보](../heroes/penguin/combat-v06-proportion.png) · [기본형/기존/보정 비교](../heroes/penguin/combat-v06-proportion-review.jpg). 기본형의 머리통·재킷 밑단·발목과 부츠 비율을 참고하고, 무전기와 송수화기 동작을 유지했다. 개별 검수 후보이며 기존 v05, 승인 투명 원화, 도트 입력의 기본 참조와 본편 바인딩은 변경하지 않는다.
 
 ### cat
 [쪽지 설정](../../../work/base-remaster/cast/cat.md) · [승인 투명 원화](../../br-character/cat/cat-fullbody-v14-transparent.png) · 신규 검수 후보 · 나무 석궁 외형
