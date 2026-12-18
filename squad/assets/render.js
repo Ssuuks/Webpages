@@ -793,6 +793,20 @@ export function bg3NewHeroShots(bullets, heroId, priorIds) {
   return {ids,fired};
 }
 export const heroZ = (q, R) => q.z - R - 0.7;
+/* Screen-space infantry clearance. The camera, formation slots, and hit shapes do not move.
+   Taper by depth and lateral distance so only the infantry next to the hero fans out. */
+export function heroInfantryScreenX(x, y, hx, hy, side, width) {
+  const dy = y - hy;
+  const depth = Math.max(0, Math.min(1, (dy + 23) / 13, (25 - dy) / 14));
+  if (!depth) return x;
+  const dx = x - hx;
+  const offset = Math.max(0, 1 - Math.abs(dx) / 22) * 9 * depth;
+  if (!offset) return x;
+  const edge = side < 0 ? 11 : width - 12;
+  // Do not pull an already clipped unit farther off-screen or move it inward.
+  return side < 0 ? x - Math.min(offset, Math.max(0, x - edge)) :
+    x + Math.min(offset, Math.max(0, edge - x));
+}
 /* 총구 불꽃 차례(순수 함수): 차례 ph(0, 1, 2…)인 그림이 60Hz 프레임 f60에 쏘는가 — 주기 period마다 한 번, 차례가 이어진 그림들은
    서로 다른 프레임에 쏜다(한 프레임에 많아야 ⌈쏘는 수/주기⌉). 낮은 품질(low)은 짝수 프레임만, 그림마다 주기 두 배로 한 번(모두 쏜다) */
 export function muzzleOn(f60, ph, period, low) {
@@ -813,6 +827,7 @@ export function createRenderer(cvs, opt = {}) {
     if(active!==bg3Fx){vfxBinding?.reset();bg3Fx=active;}
   }
   const bg3Anchors=new Map();
+  const heroClearance = { active: false, x: 0, y: 0 };
   const view = makeView();
   const screen = { w: 0, h: 0, col: 0 };
   /* BT-HD01 전투 HD 원본(pix/hd-sheets.js — 납품 SSOT의 승인 binding에서 생성): 고화질에서 2배 원본을 줄이지 않고 논리 크기로 찍는다.
@@ -3804,7 +3819,14 @@ export function createRenderer(cvs, opt = {}) {
     if (!project(view, wx, 0, wz)) return;
     const won = s.phase === 'won';
     // 정수 좌표로 먼저 반올림(실수 인자가 상자에 담기지 않게)
-    const px = Math.round(P.x);
+    let drawX = P.x;
+    if (!gh && u.t < 2 && heroClearance.active) {
+      const dx = drawX - heroClearance.x;
+      // Hold the chosen side near center while a row jitters or is remapped.
+      if (Math.abs(dx) > 2 || !u.heroGapSide) u.heroGapSide = dx < -2 ? -1 : dx > 2 ? 1 : (u.id & 1) ? -1 : 1;
+      drawX = heroInfantryScreenX(drawX, P.y, heroClearance.x, heroClearance.y, u.heroGapSide, BW);
+    }
+    const px = Math.round(drawX);
     let y = Math.round(P.y);
     const ph = u.id * 0.37;
     if (!gh) {
@@ -5552,6 +5574,9 @@ export function createRenderer(cvs, opt = {}) {
     ctx.globalAlpha = 1;
     if (s.mode === 'raid') drawRaidApproach(s);
     const R = updateFormation(s, rdt, qx);
+    heroClearance.active = !!HERO_ART[s.hero?.id] && q.n > 0 &&
+      s.phase !== 'lost' && !!project(view, qx, 0, heroZ(sq, R));
+    if (heroClearance.active) { heroClearance.x = P.x; heroClearance.y = P.y; }
     drawDecals(s, bio, qx, lag, R);
     drawBattleTelegraphs(s);
     for(const p of s.battleHostileShots??[])if(project(view,p.x,0.55,p.z)){

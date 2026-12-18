@@ -1452,3 +1452,18 @@ test('BT-S06-A crowd: main rank cues and readable near row; dense rear preserves
     }
   }
 });
+
+test('hero clearance shifts close infantry outward only; it tapers and respects screen edges', async () => {
+  const { heroInfantryScreenX: x } = await import('../assets/render.js');
+  assert.equal(x(80, 100, 80, 100, -1, 160), 71);
+  assert.equal(x(80, 100, 80, 100, 1, 160), 89);
+  assert.ok(x(75, 100, 80, 100, -1, 160) < 75);
+  assert.ok(x(85, 100, 80, 100, 1, 160) > 85);
+  assert.ok(x(80, 80, 80, 100, 1, 160) < 89);
+  assert.equal(x(80, 77, 80, 100, 1, 160), 80);
+  assert.equal(x(80, 125, 80, 100, 1, 160), 80);
+  assert.equal(x(102, 100, 80, 100, 1, 160), 102);
+  assert.equal(x(12, 100, 12, 100, -1, 160), 11);
+  assert.equal(x(8, 100, 12, 100, -1, 160), 8);
+  assert.equal(x(147, 100, 147, 100, 1, 160), 148);
+});
