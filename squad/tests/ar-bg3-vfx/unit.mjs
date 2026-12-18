@@ -122,3 +122,26 @@ test('production VFX uses BR projections, preserving legacy screens and low qual
   assert.equal(PRODUCT_VFX_API.createVfxBinding,createVfxBinding);
   assert.equal(PRODUCT_VFX_API.projectileLook,projectileLook);
 });
+
+test('HD3 hero basics reuse real projectile / non-projectile categories',async()=>{
+  const {heroBasicEffect}=await import('../../assets/pix/bg3-vfx-binding.js');
+  for(const [visualKey,key] of Object.entries({pistolShot:'pistol',smgBurst:'rifle',longRifle:'sniper',crossbowBolt:'bolt',impactShot:'impactBolt'}))
+    assert.equal(projectileLook({source:'hero',visualKey}),key);
+  for(const visualKey of ['boxingHit','radioBarrage','rootSnare','spannerSlam','erosionTrap','sonicWave'])
+    assert.equal(projectileLook({source:'hero',visualKey}),null);
+  assert.equal(heroBasicEffect({visualKey:'radioBarrage',phase:'hit'}),null);
+  assert.equal(heroBasicEffect({visualKey:'radioBarrage',phase:'pulse'}),'explosion');
+  assert.equal(heroBasicEffect({visualKey:'rootSnare',phase:'instant'}),'roots');
+  const binding=createVfxBinding(),t={tick:1,squad:{x:0,z:0}};
+  binding.consume(t,[{t:'heroBasicVfx',visualKey:'erosionTrap',phase:'pulse',x:2,z:19}],2);
+  const rec=recordingContext(),coords=[];
+  binding.world(rec.g,(x,y,z)=>{coords.push([x,z]);return {x:10,y:11};},2.1);
+  assert.deepEqual(coords,[[2,19]]);
+  assert.ok(rec.colors.length>0);
+  assert.equal(binding.shotAge('hero',2.1),Infinity,'a target effect never becomes a muzzle');
+  binding.reset();
+  const crossbow={id:3,source:'hero',sourceId:2,visualKey:'crossbowBolt'};
+  binding.consume({...t,bullets:[crossbow]},[],3);
+  assert.equal(binding.shotAge('hero',3),Infinity,'a bow must not use powder muzzle/casing');
+  assert.equal(binding.launchBlend(3,3),1);
+});

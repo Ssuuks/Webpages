@@ -8,10 +8,10 @@ import { ValidationError } from '../kernel/contracts.js';
 import { productIdentity } from '../persistence/envelope.js';
 import { compileL2Catalog, DEFENSE_TYPES, MAX_LENGTH } from './l2/contracts.js';
 import { MAX_MAGNITUDE, createL2Session } from './l2/engine.js';
-import { ROAD, EDGE, fairWarn, hitHalf, SQUAD_DEPTH } from './geometry.js';
+import { ROAD, EDGE, fairWarn, hitHalf, SQUAD_DEPTH, heroDepthOffset } from './geometry.js';
 
-export const BATTLE_RULES_VERSION = 11;
-export const BATTLE_SCHEMA_VERSION = 6;
+export const BATTLE_RULES_VERSION = 12;
+export const BATTLE_SCHEMA_VERSION = 7;
 /** Body shot-count tiers (CD-E03 §6.15-1): at most 12 tiers per profile, at most 12 shots per tier. */
 export const MAX_SHOT_TIERS = 12;
 export const MAX_SHOTS = 12;
@@ -199,7 +199,8 @@ function semanticKit(k, { fail }) {
   }
 }
 const kitFields = { label: str, ability: opt(str), chargeMax: pos(1e6), chargePerSec: pos(1e6), cost: pos(1e6), cd: pos(600),
-  basic: opt(obj({ ability: str, aim: opt(enm(TARGET_POLICIES)), visualKey: opt(str) })),
+  formation: opt(enm(['front','rear'])),
+  basic: opt(obj({ ability: str, aim: opt(enm(TARGET_POLICIES)), visualKey: opt(str), clearFront: opt(bool) })),
   power: opt(obj({ attackScale: arr(num({ min: 0, max: 1e6 }), 1, 10), troopInfluence: num({ min: 0, max: 1 }) })),
   actions: opt(arr(rule('bkitAction'), 1, 4)), duration: opt(num({ min: 0, max: 600 })), uses: opt(count1),
   auto: opt(obj({ when: enm(['ready', 'target', 'troopsBelow']), frac: opt(num({ probability: true })) })),
@@ -476,6 +477,8 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
       const a = ab(ns, x.id, 'basic', d.basic.ability);
       if (ns !== 'bhero' || a.filter !== 'hostile' || !a.attackType) fail(ns, x.id, 'basic', 'only heroes may have hostile basic attack');
       if (['target','point'].includes(a.targeting.mode) && d.basic.aim === undefined) fail(ns, x.id, 'basic.aim', 'target/point requires aim policy');
+      if (d.basic.clearFront && !(a.targeting.mode === 'point' && a.shape.kind === 'circle' && a.delivery.kind === 'area' && a.delivery.anchor === 'fixed'))
+        fail(ns, x.id, 'basic.clearFront', 'requires a fixed point circle area');
     }
     for (const a of kitActions(d)) if (a.kind === 'timedModifier' && (a.lv ?? 1) > maxLv(a.mod)) fail(ns, x.id, 'actions', 'level above ' + a.mod + ' maxLv');
     for (const p of d.passive ?? []) if ((p.lv ?? 1) > maxLv(p.mod)) fail(ns, x.id, 'passive', 'level above ' + p.mod + ' maxLv');
@@ -567,7 +570,10 @@ export function requiredAhead(content, stage, loadout, squadZ = 0) {
   const reach = id => abilityReach(content.l2, id), def = (ns, id) => content.battle.require(ns, id).data;
   let need = Math.max(...weaponAbilities(def('bweapon', loadout.weapon)).map(reach));
   for (const k of loadout.specials) for (const a of specialAbilities(def('bspecial', k))) need = Math.max(need, reach(a));
-  if (loadout.hero !== undefined) for (const a of kitVariants(def('bhero', loadout.hero)).flatMap(kitAbilities)) need = Math.max(need, reach(a));
+  if (loadout.hero !== undefined) for (const k of kitVariants(def('bhero', loadout.hero))) {
+    const lead = Math.max(0, heroDepthOffset(k.formation, SQUAD_R_CAP));
+    for (const a of kitAbilities(k)) need = Math.max(need, lead + reach(a));
+  }
   for (const k of loadout.supports ?? []) for (const a of kitVariants(def('bsupport', k)).flatMap(kitAbilities)) need = Math.max(need, reach(a));
   // Barricade / restore facilities have no L2 source (no ability): nothing of theirs reaches ahead (E05-C).
   for (const f of loadout.facilities) { const a = def('bfacility', f.def).ability; if (a !== undefined) need = Math.max(need, f.z - squadZ + reach(a)); }
