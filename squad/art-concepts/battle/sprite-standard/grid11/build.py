@@ -21,13 +21,16 @@ for i,h in enumerate(refs):
     for group,poses in {
        'views':[(v,None,None) for v in ['base','DOWN','UP','LEFT','RIGHT']],
        'walk':[('UP',j,None) for j in range(8)],
-       'attack':[('UP',None,j) for j in range(8)]
+       'attack':[('UP',j,j) for j in range(8)]
     }.items():
         sheet=Image.new('RGBA',(72,44))
         frames=[]
         seen={}
         for j,pose in enumerate(poses):
             im,m,e=draw(h,*pose)
+            if group=="attack":
+                feet=(5,17,13,21)
+                assert im.crop(feet).tobytes()==draw(h,"UP",j)[0].crop(feet).tobytes()
             x,y=j%4*18,j//4*22
             assert set(im.getchannel('A').tobytes())=={0,255}
             assert im.getbbox()[3]==21

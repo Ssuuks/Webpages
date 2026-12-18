@@ -163,7 +163,7 @@ def draw(name,view='base',step=None,act=None):
             # x offset and lift for each foot, contact to passing to extension
             a,b,c,d=[(0,0,0,1),(0,1,0,0),(1,2,0,0),(0,2,0,0),
                      (0,1,0,0),(0,0,0,1),(0,0,-1,2),(0,0,0,2)][step or 0]
-            if act is not None:a,b,c,d=(0,0,0,0)
+            if step is None:a,b,c,d=(0,0,0,0)
             for k,(x,lift) in enumerate(((6+a,b),(9+c,d))):
                 rows=[r[k*3:k*3+3] for r in p['legs'].split('/')]
                 if lift:rows=rows[:4-lift]+rows[4:]
