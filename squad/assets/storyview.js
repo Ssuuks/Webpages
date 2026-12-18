@@ -26,6 +26,7 @@ const VN_ART = {
     'camp', 'mask', 'town-plaza', 'town-hq', 'town-campfire', 'procession', 'campfire', 'festival', 'dawn',
   ])].map(key => [key, `./assets/town/story-${key}.webp`])),
   mungchi: JOIN_ART.mungchi.still,
+  'scene.c1-p01.join.fox.cg.motion': './assets/town/story-moru-first-meeting-v10.webp',
 };
 
 // Ordinary C1 story beats share the VN screen; tapes, rewards and C2 retain
@@ -84,7 +85,15 @@ export function createStoryView(ctx) {
       resolve: key => Object.hasOwn(VN_ART, key) ? VN_ART[key] : resolvePoseArt(key),
       name: id => WHO[id]?.name ?? '',
       lowMotion: () => !!D().set.low,
-      transformVisual:poseVisual,
+      transformVisual: (visual, frame) => {
+        const posed = poseVisual(visual, frame);
+        // Approved L5 fight beat in the join story, not the acquisition notice.
+        if (['join_fox', 'narrative-scene:join_fox'].includes(cur?.sc.id)
+            && cur.i === 1 && frame?.who === 'narr' && frame.text.includes('좀비가 나가떨어진다.')) {
+          return {...posed, cgMotion:'scene.c1-p01.join.fox.cg.motion'};
+        }
+        return posed;
+      },
       ...(cur.choice ? {onExit:()=>{if(!pumping)close();},exitLabel:'나중에'} : {}),
       read: () => {
         if (!cur) return null;

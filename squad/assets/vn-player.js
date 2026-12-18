@@ -123,6 +123,26 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = 'ë
           if(img){ img.dataset.actor=a.who; motionUsed ||= !!motion; }
         }
       }
+      // Optional native one-shot CG. The ordinary visual remains visible
+      // while loading, on error, and when motion is disabled.
+      if (v?.cgMotion && allowMotion()) {
+        const src = resolve(v.cgMotion);
+        if (src) {
+          const img = document.createElement('img');
+          img.className = 'vn-cg';
+          img.alt = '';
+          img.decoding = 'async';
+          img.style.zIndex = '1';
+          img.onload = () => {
+            if (!destroyed && visualKey === code && allowMotion()
+                && stage.lastElementChild === img) img.hidden = false;
+          };
+          img.onerror = () => img.remove();
+          img.hidden = true;
+          stage.append(img);
+          img.src = src;
+        }
+      }
     }
     const actors=Array.from(stage.querySelectorAll('[data-actor]'));
     const speaker=actors.find(img=>img.dataset.actor===frame?.who&&frame?.who!=='narr');
