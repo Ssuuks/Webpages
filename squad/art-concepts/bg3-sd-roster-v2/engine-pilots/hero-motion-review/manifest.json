@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "workId": "BG3-04",
-  "kind": "art-production-manifest",
+  "kind": "approved-sd-pixelization-source",
   "baseMain": "e4c087ed829a76b0cf8b668f1899878f58235efc",
   "authoringApprovalNotProductApproval": true,
   "productApplied": false,
@@ -9,19 +9,15 @@
     {
       "id": "mungchi",
       "name": "뭉치",
-      "designAndSourceRef": {
-        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#mungchi",
-        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
-      },
       "castPath": "squad/work/base-remaster/cast/mungchi.md",
       "action": "권총 + 확성기",
       "actionDirection": "남색·금색 권총 / 왼손 빨간 확성기",
-      "sourceType": "review artwork, not executable",
+      "sourceType": "approved SD pixelization input; not runtime-ready",
       "productApplied": false,
       "assets": {
         "frontNeutral": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/mungchi/front-neutral.png",
-          "status": "CURRENT_REVIEW_BASELINE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             627,
             627
@@ -32,7 +28,7 @@
         },
         "frontAction": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/mungchi/front-action.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1254,
             1254
@@ -43,7 +39,7 @@
         },
         "rearAdvance": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/mungchi/rear-advance-4x2.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1774,
             887
@@ -176,24 +172,25 @@
         "ref": "1d768ac736d1fadaed607dfa19bda121ce9e46e9",
         "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-rollout/mungchi/stage1-source.png",
         "status": "HISTORICAL_REFERENCE"
-      }
+      },
+      "historicalArtRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#mungchi",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "currentVisualIdentitySource": "frontNeutral"
     },
     {
       "id": "fox",
       "name": "모루",
-      "designAndSourceRef": {
-        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#fox",
-        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
-      },
       "castPath": "squad/work/base-remaster/cast/fox.md",
       "action": "권투 글러브",
       "actionDirection": "붉은 글러브 가드와 양팔 전방 타격. 총기·투사체 없음.",
-      "sourceType": "review artwork, not executable",
+      "sourceType": "approved SD pixelization input; not runtime-ready",
       "productApplied": false,
       "assets": {
         "frontNeutral": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/fox/front-neutral.png",
-          "status": "CURRENT_REVIEW_BASELINE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             631,
             623
@@ -204,7 +201,7 @@
         },
         "frontAction": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/fox/front-action.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1254,
             1254
@@ -215,7 +212,7 @@
         },
         "rearAdvance": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/fox/rear-advance-4x2.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1774,
             887
@@ -348,24 +345,25 @@
         "ref": "1d768ac736d1fadaed607dfa19bda121ce9e46e9",
         "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-rollout/fox/stage1-source.png",
         "status": "HISTORICAL_REFERENCE"
-      }
+      },
+      "historicalArtRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#fox",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "currentVisualIdentitySource": "frontNeutral"
     },
     {
       "id": "bori",
       "name": "보리",
-      "designAndSourceRef": {
-        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#bori",
-        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
-      },
       "castPath": "squad/work/base-remaster/cast/bori.md",
       "action": "기관단총",
       "actionDirection": "산호색·상아색 기관단총을 양손으로 잡고 정후면에서 화면 위를 향함.",
-      "sourceType": "review artwork, not executable",
+      "sourceType": "approved SD pixelization input; not runtime-ready",
       "productApplied": false,
       "assets": {
         "frontNeutral": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/bori/front-neutral.png",
-          "status": "CURRENT_REVIEW_BASELINE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             631,
             623
@@ -376,7 +374,7 @@
         },
         "frontAction": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/bori/front-action.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1199,
             1312
@@ -387,7 +385,7 @@
         },
         "rearAdvance": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/bori/rear-advance-4x2.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1774,
             887
@@ -520,24 +518,25 @@
         "ref": "1d768ac736d1fadaed607dfa19bda121ce9e46e9",
         "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-rollout/bori/stage1-source.png",
         "status": "HISTORICAL_REFERENCE"
-      }
+      },
+      "historicalArtRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#bori",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "currentVisualIdentitySource": "frontNeutral"
     },
     {
       "id": "nabi",
       "name": "나비",
-      "designAndSourceRef": {
-        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#nabi",
-        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
-      },
       "castPath": "squad/work/base-remaster/cast/nabi.md",
       "action": "저격총",
       "actionDirection": "나무 몸체 저격총. 회녹색 머리, 후면 기준 나비핀과 낮은 조준 실루엣 유지.",
-      "sourceType": "review artwork, not executable",
+      "sourceType": "approved SD pixelization input; not runtime-ready",
       "productApplied": false,
       "assets": {
         "frontNeutral": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/nabi/front-neutral.png",
-          "status": "CURRENT_REVIEW_BASELINE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             641,
             613
@@ -548,7 +547,7 @@
         },
         "frontAction": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/nabi/front-action.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1199,
             1312
@@ -559,7 +558,7 @@
         },
         "rearAdvance": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/nabi/rear-advance-4x2.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1774,
             887
@@ -692,24 +691,25 @@
         "ref": "1d768ac736d1fadaed607dfa19bda121ce9e46e9",
         "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-rollout/nabi/stage1-source.png",
         "status": "HISTORICAL_REFERENCE"
-      }
+      },
+      "historicalArtRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#nabi",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "currentVisualIdentitySource": "frontNeutral"
     },
     {
       "id": "penguin",
       "name": "방울",
-      "designAndSourceRef": {
-        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#penguin",
-        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
-      },
       "castPath": "squad/work/base-remaster/cast/penguin.md",
       "action": "무전기·송수화기",
       "actionDirection": "걸으면서 송수화기에 대고 말함. 직접 사격하지 않음.",
-      "sourceType": "review artwork, not executable",
+      "sourceType": "approved SD pixelization input; not runtime-ready",
       "productApplied": false,
       "assets": {
         "frontNeutral": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/penguin/front-neutral.png",
-          "status": "CURRENT_REVIEW_BASELINE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             631,
             623
@@ -720,7 +720,7 @@
         },
         "frontAction": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/penguin/front-action.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1254,
             1254
@@ -731,7 +731,7 @@
         },
         "rearAdvance": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/penguin/rear-advance-4x2.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1774,
             887
@@ -870,24 +870,25 @@
         "revision": "11인 기본 전진 공격 보존",
         "embeddedEffects": false
       },
-      "gearRef": "squad/art-concepts/bg3-sd-roster-v2/heroes/penguin/gear-radio-v05.png"
+      "gearRef": "squad/art-concepts/bg3-sd-roster-v2/heroes/penguin/gear-radio-v05.png",
+      "historicalArtRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#penguin",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "currentVisualIdentitySource": "frontNeutral"
     },
     {
       "id": "cat",
       "name": "쪽지",
-      "designAndSourceRef": {
-        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#cat",
-        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
-      },
       "castPath": "squad/work/base-remaster/cast/cat.md",
       "action": "나무 석궁",
       "actionDirection": "활대가 양어깨 바깥으로 보이게 올린다. 발사 이펙트나 화살은 원본에 굽지 않는다.",
-      "sourceType": "review artwork, not executable",
+      "sourceType": "approved SD pixelization input; not runtime-ready",
       "productApplied": false,
       "assets": {
         "frontNeutral": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/front-neutral.png",
-          "status": "COMBAT_CANON_DERIVATIVE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1247,
             1261
@@ -898,7 +899,7 @@
         },
         "frontAction": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/front-action.png",
-          "status": "APPROVED_FRONT_DESIGN_CANON",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1247,
             1261
@@ -909,7 +910,7 @@
         },
         "rearAdvance": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/rear-advance-4x2.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1774,
             887
@@ -1049,24 +1050,25 @@
         "embeddedEffects": false
       },
       "gearRef": "squad/art-concepts/bg3-sd-roster-v2/heroes/cat/gear-crossbow-v05.png",
-      "approvedDecision": "2026-12-18 18:17 KST: 석궁을 든 정면으로 도트 얼굴·머리 정본을 교체. 이전 기본형 보존. 무기 없는 기본형은 새 정면 기준에서 파생; 후면/서사 Master/제품 binding 미교체."
+      "approvedDecision": "전투 정면의 얼굴·머리통이 쪽지 도트 외형 기준. 무기 없는 기본 정면은 그 파생이며, 이 셋의 최신본이 SD 도트화 입력 세트다.",
+      "historicalArtRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#cat",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "currentVisualIdentitySource": "frontAction"
     },
     {
       "id": "sprite",
       "name": "이슬",
-      "designAndSourceRef": {
-        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#sprite",
-        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
-      },
       "castPath": "squad/work/base-remaster/cast/sprite.md",
       "action": "가시뿌리",
       "actionDirection": "땅을 향해 손을 뻗는 능력 동작. 공용 무기 없음.",
-      "sourceType": "review artwork, not executable",
+      "sourceType": "approved SD pixelization input; not runtime-ready",
       "productApplied": false,
       "assets": {
         "frontNeutral": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/sprite/front-neutral.png",
-          "status": "CURRENT_REVIEW_BASELINE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             631,
             623
@@ -1077,7 +1079,7 @@
         },
         "frontAction": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/sprite/front-action.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1254,
             1254
@@ -1088,7 +1090,7 @@
         },
         "rearAdvance": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/sprite/rear-advance-4x2.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1774,
             887
@@ -1227,24 +1229,25 @@
         "revision": "11인 기본 전진 공격 보존",
         "embeddedEffects": false
       },
-      "gearRef": null
+      "gearRef": null,
+      "historicalArtRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#sprite",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "currentVisualIdentitySource": "frontNeutral"
     },
     {
       "id": "newt",
       "name": "영차",
-      "designAndSourceRef": {
-        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#newt",
-        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
-      },
       "castPath": "squad/work/base-remaster/cast/newt.md",
       "action": "몽키스패너",
       "actionDirection": "세 번째 컷 들기 → 네·다섯 번째 컷 전방 휘두르기 → 회수. 빠루·발사체 없음.",
-      "sourceType": "review artwork, not executable",
+      "sourceType": "approved SD pixelization input; not runtime-ready",
       "productApplied": false,
       "assets": {
         "frontNeutral": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/newt/front-neutral.png",
-          "status": "CURRENT_REVIEW_BASELINE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             631,
             623
@@ -1255,7 +1258,7 @@
         },
         "frontAction": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/newt/front-action.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1024,
             1536
@@ -1266,7 +1269,7 @@
         },
         "rearAdvance": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/newt/rear-advance-4x2.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1774,
             887
@@ -1405,24 +1408,25 @@
         "revision": "전방 휘두르기 v2",
         "embeddedEffects": false
       },
-      "gearRef": "squad/art-concepts/bg3-sd-roster-v2/weapons/07-yeongcha.png"
+      "gearRef": "squad/art-concepts/bg3-sd-roster-v2/weapons/07-yeongcha.png",
+      "historicalArtRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#newt",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "currentVisualIdentitySource": "frontNeutral"
     },
     {
       "id": "puppy",
       "name": "짤랑",
-      "designAndSourceRef": {
-        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#puppy",
-        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
-      },
       "castPath": "squad/work/base-remaster/cast/puppy.md",
       "action": "침식 트랩",
       "actionDirection": "손으로 트랩 지점을 끌어당기는 능력 동작. 공용 무기 없음.",
-      "sourceType": "review artwork, not executable",
+      "sourceType": "approved SD pixelization input; not runtime-ready",
       "productApplied": false,
       "assets": {
         "frontNeutral": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/puppy/front-neutral.png",
-          "status": "CURRENT_REVIEW_BASELINE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             631,
             623
@@ -1433,7 +1437,7 @@
         },
         "frontAction": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/puppy/front-action.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1254,
             1254
@@ -1444,7 +1448,7 @@
         },
         "rearAdvance": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/puppy/rear-advance-4x2.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1774,
             887
@@ -1583,24 +1587,25 @@
         "revision": "11인 기본 전진 공격 보존",
         "embeddedEffects": false
       },
-      "gearRef": null
+      "gearRef": null,
+      "historicalArtRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#puppy",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "currentVisualIdentitySource": "frontNeutral"
     },
     {
       "id": "eutteum",
       "name": "으뜸",
-      "designAndSourceRef": {
-        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#eutteum",
-        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
-      },
       "castPath": "squad/work/base-remaster/cast/eutteum.md",
       "action": "전용 충격탄 장비",
       "actionDirection": "세 번째 컷에 자주·금색 장비와 팔이 짧게 뒤로 밀렸다가 돌아옴.",
-      "sourceType": "review artwork, not executable",
+      "sourceType": "approved SD pixelization input; not runtime-ready",
       "productApplied": false,
       "assets": {
         "frontNeutral": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/eutteum/front-neutral.png",
-          "status": "APPROVED_HEAD_PROPORTION_REFERENCE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             631,
             623
@@ -1611,7 +1616,7 @@
         },
         "frontAction": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/eutteum/front-action.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1024,
             1536
@@ -1622,7 +1627,7 @@
         },
         "rearAdvance": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/eutteum/rear-advance-4x2.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1774,
             887
@@ -1762,24 +1767,25 @@
         "embeddedEffects": false
       },
       "gearRef": "squad/art-concepts/bg3-sd-roster-v2/weapons/04-eutteum.png",
-      "approvedDecision": "2026-12-18 18:08 KST: 포니테일을 키우지 않고 얼굴·머리통을 보정한 기본 정면 참고를 채택. 공격·후면 승인은 별개."
+      "approvedDecision": "포니테일 유지, 머리통/얼굴 보정이 반영된 최신 기본 정면과 공격·후면을 입력으로 쓴다.",
+      "historicalArtRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#eutteum",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "currentVisualIdentitySource": "frontNeutral"
     },
     {
       "id": "click",
       "name": "딸깍",
-      "designAndSourceRef": {
-        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#click",
-        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
-      },
       "castPath": "squad/work/base-remaster/cast/click.md",
       "action": "음공",
       "actionDirection": "한 손은 헤드폰, 다른 손은 화면 전방으로 음공 동작. 공용 무기 없음.",
-      "sourceType": "review artwork, not executable",
+      "sourceType": "approved SD pixelization input; not runtime-ready",
       "productApplied": false,
       "assets": {
         "frontNeutral": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/click/front-neutral.png",
-          "status": "CURRENT_REVIEW_BASELINE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             631,
             623
@@ -1790,7 +1796,7 @@
         },
         "frontAction": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/click/front-action.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1254,
             1254
@@ -1801,7 +1807,7 @@
         },
         "rearAdvance": {
           "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/click/rear-advance-4x2.png",
-          "status": "REVIEW_CANDIDATE",
+          "status": "APPROVED_SD_PIXELIZATION_INPUT",
           "sourceNativeSize": [
             1774,
             887
@@ -1940,7 +1946,12 @@
         "revision": "발 교대 v3",
         "embeddedEffects": false
       },
-      "gearRef": null
+      "gearRef": null,
+      "historicalArtRef": {
+        "path": "squad/art-concepts/bg3-sd-roster-v2/revision-v5/README.md#click",
+        "ref": "e4c087ed829a76b0cf8b668f1899878f58235efc"
+      },
+      "currentVisualIdentitySource": "frontNeutral"
     }
   ],
   "gallery": [
@@ -1977,5 +1988,15 @@
       "sha256": "5e6534db1ce252aa017b97a9aed5df9e38e5c43259b01abf488622834e5dac61",
       "gitBlobSha": "4cf8c32482ab9e3db1e5b47c10d8855d0b0e1532"
     }
-  ]
+  ],
+  "approvedDateKST": "2026-12-18",
+  "approvedScope": "ALL_11_HEROES_LATEST_SD_SET",
+  "fallbackAllowed": false,
+  "approvedInputs": [
+    "frontNeutral",
+    "frontAction",
+    "rearAdvance"
+  ],
+  "canonicalManifestPath": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json",
+  "engineAdmission": "NOT_SUBMITTED"
 }

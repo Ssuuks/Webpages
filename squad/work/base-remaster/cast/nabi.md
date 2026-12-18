@@ -1398,4 +1398,4 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 
 ## BG3 전투 도트 제작 참조
 
-[나비의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-nabi). 나무 몸체 저격총. 회녹색 머리, 후면 기준 나비핀과 낮은 조준 실루엣 유지. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
+[나비의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-nabi). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 나무 몸체 저격총. 회녹색 머리, 후면 기준 나비핀과 낮은 조준 실루엣 유지. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.

@@ -1486,4 +1486,4 @@ originalLine: "밤. 진짜 불꽃놀이. 영차가 노래를 멈추고 지휘관
 
 ## BG3 전투 도트 제작 참조
 
-[영차의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-newt). 세 번째 컷 들기 → 네·다섯 번째 컷 전방 휘두르기 → 회수. 빠루·발사체 없음. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
+[영차의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-newt). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 세 번째 컷 들기 → 네·다섯 번째 컷 전방 휘두르기 → 회수. 빠루·발사체 없음. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.

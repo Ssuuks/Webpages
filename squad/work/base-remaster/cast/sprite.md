@@ -1542,4 +1542,4 @@ originalLine: "### 후보 C — 영차: 견습공 (P05 이후)\n영차가 안전
 
 ## BG3 전투 도트 제작 참조
 
-[이슬의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-sprite). 땅을 향해 손을 뻗는 능력 동작. 공용 무기 없음. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
+[이슬의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-sprite). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 땅을 향해 손을 뻗는 능력 동작. 공용 무기 없음. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.

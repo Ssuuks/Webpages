@@ -1557,4 +1557,4 @@ originalLine: "밤. 진짜 불꽃놀이. 방울이 무전기를 끄고 지휘관
 
 ## BG3 전투 도트 제작 참조
 
-[방울의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-penguin). 걸으면서 송수화기에 대고 말함. 직접 사격하지 않음. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
+[방울의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-penguin). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 걸으면서 송수화기에 대고 말함. 직접 사격하지 않음. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.

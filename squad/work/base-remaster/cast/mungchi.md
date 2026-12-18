@@ -1513,4 +1513,4 @@ BR4 manifest 요청: 인연 확장형 5개는 공통 가이드 분량 예외 후
 
 ## BG3 전투 도트 제작 참조
 
-[뭉치의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-mungchi). 남색·금색 권총 / 왼손 빨간 확성기 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
+[뭉치의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-mungchi). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 남색·금색 권총 / 왼손 빨간 확성기 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.

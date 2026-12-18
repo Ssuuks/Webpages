@@ -1550,4 +1550,4 @@ canonRefs: ["SCENARIO.md","assets/story.js"]
 
 ## BG3 전투 도트 제작 참조
 
-[쪽지의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-cat). 활대가 양어깨 바깥으로 보이게 올린다. 발사 이펙트나 화살은 원본에 굽지 않는다. 석궁을 든 [정면 도트](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/front-action.png)의 머리·얼굴이 도트 외형 정본이다. SD 및 투명 원화 정본은 그대로다. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
+[쪽지의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-cat). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 활대가 양어깨 바깥으로 보이게 올린다. 발사 이펙트나 화살은 원본에 굽지 않는다. 석궁을 든 [정면 도트](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/front-action.png)의 머리·얼굴이 도트 외형 정본이다. SD 및 투명 원화 정본은 그대로다. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
