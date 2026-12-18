@@ -146,7 +146,7 @@
 | sq1000 | rear-vehicle | rear | sq1000 | 2 | 28×20 | 0 | 0 tread_0 · 1 tread_1 · 2 tread_2 · 3 tread_3 · 4 idle_0 · 5 idle_1 | tier.walk [0,1,2,3] 8fps<br>tier.idle [4,5] 3fps | 있음 |
 | rocket | rear-humanoid-special-fire | rear | rocket | 2 | 12×13 외 | 2 | 0 walk_contactR · 1 walk_passL · 2 walk_contactL · 3 walk_passR · 4 idle_up · 5 idle_down · 6 fire_brace · 7 fire_recoil | special.walk [0,1,2,3] 10fps<br>special.idle [4,5] 2fps<br>special.hit [4] 상태로 고름<br>rocket.fire [6,7] 9fps |  |
 | flame | rear-humanoid-special-throw | rear | flame | 2 | 12×13 외 | 2 | 0 walk_contactR · 1 walk_passL · 2 walk_contactL · 3 walk_passR · 4 idle_up · 5 idle_down · 6 throw_windup · 7 throw_release | special.walk [0,1,2,3] 10fps<br>special.idle [4,5] 2fps<br>special.hit [4] 상태로 고름<br>flame.throw [6,7] 9fps |  |
-| hero_mungchi | rear-hero | rear | hero_bori, hero_cat, hero_fox 외 6 | 2 | 16×20 외 | 2 | 0 walkA_contactR · 1 walkA_passL · 2 walkA_contactL · 3 walkA_passR · 4 walkB_contactR · 5 walkB_passL · 6 walkB_contactL · 7 walkB_passR · 8 idle_up · 9 idle_down · 10 ko_sit · 11 cast_raise · 12 cast_thrust · 13 look · 14 look_blink | hero.walk [0,1,2,3,4,5,6,7] 9fps<br>hero.idle [8,9] 2fps<br>hero.ko [10] 상태로 고름<br>hero.cast [11,12] 상태로 고름<br>hero.look [13] 상태로 고름<br>hero.blink [14] 상태로 고름 |  |
+| hero_mungchi | rear-hero | rear | hero_bori, hero_cat, hero_fox 외 7 | 2 | 16×20 외 | 2 | 0 walkA_contactR · 1 walkA_passL · 2 walkA_contactL · 3 walkA_passR · 4 walkB_contactR · 5 walkB_passL · 6 walkB_contactL · 7 walkB_passR · 8 idle_up · 9 idle_down · 10 ko_sit · 11 cast_raise · 12 cast_thrust · 13 look · 14 look_blink | hero.walk [0,1,2,3,4,5,6,7] 9fps<br>hero.idle [8,9] 2fps<br>hero.ko [10] 상태로 고름<br>hero.cast [11,12] 상태로 고름<br>hero.look [13] 상태로 고름<br>hero.blink [14] 상태로 고름 |  |
 | captive_medic | front-captive | front | captive_flame, captive_medic, captive_rocket 외 1 | 2 | 12×13 | 2 | 0 wave_left · 1 wave_right · 2 sad | captive.wave [0,1] 4fps<br>captive.sad [2] 상태로 고름 |  |
 | grunt | front-humanoid-walk | front | bt_foe_bomb, bt_foe_firez, bt_foe_healer 외 14 | 2 | 12×13 | 3 | 0 walk_contactL · 1 walk_passR · 2 walk_contactR · 3 walk_passL · 4 lunge_crouch · 5 lunge_leap | foe.walk [0,1,2,3] 7fps<br>foe.idle [0,2] 상태로 고름<br>foe.lunge [4,5] 12fps |  |
 | runner | front-humanoid-fast | front | runner, runner_city, runner_forest 외 3 | 2 | 12×13 | 4 | 0 walk_contactL · 1 walk_passR · 2 walk_contactR · 3 walk_passL · 4 lunge_crouch · 5 lunge_leap | foe.walk [0,1,2,3] 12fps<br>foe.idle [0,2] 상태로 고름<br>foe.lunge [4,5] 12fps |  |
@@ -237,7 +237,7 @@
 | 특수병 걷기 | `FR.special.walk[((time * 10 + i * 0.5) \| 0) & 3]` | 10fps |
 | 로켓 발사 | `t < 0.12 ? FR.rocket.fire[0] : t < 0.24 ? FR.rocket.fire[1]` | 발사 뒤 0~0.12초 6번, 0.12~0.24초 7번, 그 뒤 걷기 0번 |
 | 화염병 던짐 | `t < 0.1 ? FR.flame.throw[0] : t < 0.22 ? FR.flame.throw[1]` | 0~0.1초 6번, 0.1~0.22초 7번 |
-| 영웅 걷기 | `HF.walk[(((time * 9) \| 0) & 3) + 4 * (((time * 4 + 0.5) \| 0) & 1)]` | 발은 9fps 0→3, 0~3/4~7 묶음은 4fps로 번갈아(목도리·망토 2박) |
+| 영웅 걷기 | `walkFPS ? HF.walk[((time * walkFPS) \| 0) & 7] : HF.walk[(((time * 9) \| 0) & 3) + 4 * (((time * 4 + 0.5) \| 0) & 1)]` | walkFPS가 있으면 그 값을 쓰며, 없으면 발 9fps·목도리/망토 2박 4fps로 기존 시트를 재생 |
 | 좀비 걷기 속도 | `f.kind === 'runner' ? 12 : f.kind === 'brute' ? 5 : 7` | 달리기 12fps, 거구 5fps, 그 밖 7fps |
 | 독침 예고 | `f.cd < 0.12 ? T[2] : f.cd < 0.23 ? T[1] : T[0]` | 쏘기 0.35초 전부터 tell 0→1→2(시트 2→3→4) |
 | 좀비 달려듦 | `f.foe === 'brute' ? FR.brute.lunge[0] : FR.foe.lunge[u > 0.5 ? 1 : 0]` | 거구는 1번 하나, 그 밖은 4→5 |
@@ -327,6 +327,7 @@
 | hero_cat | 후면 인간형(영웅) | hero | 15 | 16×20(0,1,2,3,4,5,6,7,8,9,11,12,13,14) 16×14(10) |  |  |  | s=2 36×44 |
 | hero_fox | 후면 인간형(영웅) | hero | 15 | 16×20(0,1,2,3,4,5,6,7,8,9,11,12,13,14) 16×14(10) |  |  |  | s=2 36×44 |
 | hero_mungchi | 후면 인간형(영웅) | hero | 15 | 16×20(0,1,2,3,4,5,6,7,8,9,11,12,13,14) 16×14(10) |  |  |  | s=2 36×44 |
+| hero_mungchi_hero64 | 후면 인간형(영웅) | hero | 15 | 16×20(0,1,2,3,4,5,6,7,8,9,11,12,13,14) 16×14(10) |  |  |  | 없음(예전 도트) |
 | hero_nabi | 후면 인간형(영웅) | hero | 15 | 16×20(0,1,2,3,4,5,6,7,8,9,11,12,13,14) 16×14(10) |  |  |  | s=2 36×44 |
 | hero_newt | 후면 인간형(영웅) | hero | 15 | 16×20(0,1,2,3,4,5,6,7,8,9,11,12,13,14) 16×14(10) |  |  |  | s=2 36×44 |
 | hero_penguin | 후면 인간형(영웅) | hero | 15 | 16×20(0,1,2,3,4,5,6,7,8,9,11,12,13,14) 16×14(10) |  |  |  | s=2 36×44 |

@@ -41,7 +41,7 @@ export const SELECT = [
   ['특수병 걷기', 'FR.special.walk[((time * 10 + i * 0.5) | 0) & 3]', '10fps'],
   ['로켓 발사', 't < 0.12 ? FR.rocket.fire[0] : t < 0.24 ? FR.rocket.fire[1]', '발사 뒤 0~0.12초 6번, 0.12~0.24초 7번, 그 뒤 걷기 0번'],
   ['화염병 던짐', 't < 0.1 ? FR.flame.throw[0] : t < 0.22 ? FR.flame.throw[1]', '0~0.1초 6번, 0.1~0.22초 7번'],
-  ['영웅 걷기', 'HF.walk[(((time * 9) | 0) & 3) + 4 * (((time * 4 + 0.5) | 0) & 1)]', '발은 9fps 0→3, 0~3/4~7 묶음은 4fps로 번갈아(목도리·망토 2박)'],
+  ['영웅 걷기', 'walkFPS ? HF.walk[((time * walkFPS) | 0) & 7] : HF.walk[(((time * 9) | 0) & 3) + 4 * (((time * 4 + 0.5) | 0) & 1)]', 'walkFPS가 있으면 그 값을 쓰며, 없으면 발 9fps·목도리/망토 2박 4fps로 기존 시트를 재생'],
   ['좀비 걷기 속도', "f.kind === 'runner' ? 12 : f.kind === 'brute' ? 5 : 7", '달리기 12fps, 거구 5fps, 그 밖 7fps'],
   ['독침 예고', 'f.cd < 0.12 ? T[2] : f.cd < 0.23 ? T[1] : T[0]', '쏘기 0.35초 전부터 tell 0→1→2(시트 2→3→4)'],
   ['좀비 달려듦', "f.foe === 'brute' ? FR.brute.lunge[0] : FR.foe.lunge[u > 0.5 ? 1 : 0]", '거구는 1번 하나, 그 밖은 4→5'],
