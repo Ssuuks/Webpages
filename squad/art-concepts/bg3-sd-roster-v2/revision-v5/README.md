@@ -4,7 +4,7 @@
 
 - **색과 정체성은 각 영웅의 승인 투명 원화가 정본**이다. 눈매·눈동자색·머리색·헤어 형태·피부·복장 색과 장식을 고정한다. 기존 SD 검수판은 비율과 가독성 참고이며 색 정본을 대체하지 않는다.
 - 정정면 SD의 공통 기준은 [머리·몸통·다리 33/27/40 및 장식 별도](../../bg3-sd/README.md). 장식이나 의상에 가려진 해부학적 경계는 수치 검증 완료로 보지 않는다.
-- [11인 원본↔SD 비교 시트](hero-canon-review-v5.jpg)는 눈·머리·의상의 색이 흔들리지 않는지 확인하기 위한 검수용이다. 개별 파일을 제작 입력으로 쓰며, 그룹 v4/v5/v5b는 이력에 둔다.
+- [11인 원본↔SD 비교 시트(얼굴 폭 보정 전)](hero-canon-review-v5.jpg)는 눈·머리·의상의 색이 흔들리지 않는지 확인하기 위한 검수용이다. 개별 파일을 제작 입력으로 쓰며, 그룹 v4/v5/v5b는 이력에 둔다.
 - 전투형은 기본형과 같은 캐릭터 외형에 물리 장비만 더한다. '없음'은 누락이 아니다. 이슬·짤랑·딸깍의 능력 장면이나 추가 무기를 만들지 않는다. 방울의 무전기는 원화 소품이다.
 - 새 개별 컷은 사용자 지시에 따른 제작 후보이며 제품·도트 승인과 별개다. 기존 Master/Clean, 사용자 승인한 3/4 비교 자료, 캐릭터 설정, 제품 바인딩·READY, 전투 판정은 보존한다.
 
@@ -26,7 +26,7 @@
 ### nabi
 [나비 설정](../../../work/base-remaster/cast/nabi.md) · [승인 투명 원화](../../br-character/nabi/nabi-fullbody-v23-transparent.png) · 개별 v5 · V23 투명 원화색 보정 · 옛 검수판은 비율 이력
 
-- [기본형](../heroes/nabi/basic-v05-canon.png) · [전용 장비 단독](../weapons/03-nabi.png) · [장비를 든 전투형](../heroes/nabi/combat-v05-canon.png)
+- [기본형](../heroes/nabi/basic-v05-facefit.png) · [전용 장비 단독](../weapons/03-nabi.png) · [장비를 든 전투형](../heroes/nabi/combat-v05-facefit.png)
 
 ### penguin
 [방울 설정](../../../work/base-remaster/cast/penguin.md) · [승인 투명 원화](../../br-character/penguin/penguin-fullbody-v07-transparent.png) · 신규 검수 후보 · 무전기/송수화기만, 신규 총기 없음
@@ -41,7 +41,7 @@
 ### sprite
 [이슬 설정](../../../work/base-remaster/cast/sprite.md) · [승인 투명 원화](../../br-character/sprite/sprite-fullbody-v08-transparent.png) · 신규 검수 후보 · 원화 소품 유지, 뿌리·침식은 능력 연출
 
-- [기본형](../heroes/sprite/basic-v05.png) · 없음 · 없음
+- [기본형](../heroes/sprite/basic-v05-facefit.png) · 없음 · 없음
 
 ### newt
 [영차 설정](../../../work/base-remaster/cast/newt.md) · [승인 투명 원화](../../br-character/newt/newt-fullbody-v08-transparent.png) · 신규 검수 후보 · 원화의 몽키스패너, 빠루 시안 제외
@@ -62,6 +62,10 @@
 [딸깍 설정](../../../work/base-remaster/cast/click.md) · [승인 투명 원화](../../br-character/click/click-fullbody-v15-transparent.png) · 신규 검수 후보 · 기존 헤드폰, 그림자 기술 및 신규 무기 제외
 
 - [기본형](../heroes/click/basic-v05.png) · 없음 · 없음
+
+## 나비·이슬 얼굴 폭 미세 보정
+
+[같은 전신 높이의 보정 전후](nabi-iseul-facefit-review.jpg). 나비 기본형/전투형과 이슬 기본형의 볼·턱 윤곽만 가볍게 좁힌 v5 파생본을 우선 검수한다. 눈매, 머리색, 복장과 장비 원칙은 기존 정본을 유지한다. 머리 외곽을 비율 맞추기용으로 확대하거나 줄이지 않았다. 이전 [나비 기본형](../heroes/nabi/basic-v05-canon.png)·[전투형](../heroes/nabi/combat-v05-canon.png)·[이슬 기본형](../heroes/sprite/basic-v05.png)은 이력으로 보존한다.
 
 ## 비교 이력: 그룹 v5 배열
 - [그룹 1](hero-front-1-v5.png): 뭉치, 보리, 나비, 으뜸. 비교판에는 아래에 지정한 나비 검수판과 [으뜸 양손 파지 보정](hero-eutteum-front-v5b.png)을 사용한다. [으뜸 이전 보정안](hero-eutteum-front-v5.png)은 보존.
