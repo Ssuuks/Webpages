@@ -25,11 +25,15 @@ export function poseVisual(visual,frame,registry=VN_POSE_ART){
   if(!visual?.actors || visual.cg)return visual;
   return {...visual,actors:visual.actors.map(actor=>{
     if(actor.motion)return actor;
+    // Keep Moru on the approved base until the expression set matches it.
+    if(actor.who==='fox'&&/^(?:pose:fox:|fullbody\.fox\.vn\.(?:pose\.)?)(?:happy|sad|serious|signature)$/.test(actor.art??'')){
+      return {...actor,art:'clean:fox'};
+    }
     const match=/^fullbody\.([A-Za-z0-9]+)\.vn\.(?:pose\.)?(normal|happy|sad|serious|signature)$/.exec(actor.art??'');
     if(match && match[1]!==actor.who)return actor;
     if(!match && actor.art!=='clean:'+actor.who && actor.art!==actor.who)return actor;
     const expression=match?.[2] ?? actor.expression ?? (actor.who===frame?.who ? frame.expression : undefined);
-    if(!keys.has(expression)||!registry[actor.who]?.[expression])return actor;
+    if(actor.who==='fox'||!keys.has(expression)||!registry[actor.who]?.[expression])return actor;
     return {...actor,art:'pose:'+actor.who+':'+expression,fallbackArt:actor.fallbackArt??(match?'clean:'+actor.who:actor.art)};
   })};
 }
