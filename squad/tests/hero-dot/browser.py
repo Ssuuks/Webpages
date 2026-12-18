@@ -80,7 +80,8 @@ shots = {}
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     for (w, h) in VIEWPORTS:
-        for hero_dot in (False, True):
+        # new first: the old procedural Bori has other colours, so its crops reuse the new run's hero position
+        for hero_dot in (True, False):
             ctx, page = open_lab(browser, w, h, hero_dot)
             tag = 'new' if hero_dot else 'old'
             for n in TROOPS:
@@ -114,15 +115,17 @@ with sync_playwright() as pw:
                 box = hero_box(shots[(w, 10, 'new')]) if (w, 10, 'new') in shots else None
                 if box is None:
                     box = hero_box(shot(page))
-                el = page.locator('#cv').bounding_box()
                 frames = []
                 if box:
                     cx, cy = box
-                    clip = {'x': el['x'] + cx / 2 - 60, 'y': el['y'] + cy / 2 - 80, 'width': 120, 'height': 120}
+                    # crop from the canvas element shot (it scrolls the canvas into view; a page clip can fall
+                    # below the fold of the Test Lab page)
+                    clip = (cx - 120, cy - 160, cx + 120, cy + 80)
+                    page.locator('#cv').scroll_into_view_if_needed()
                     page.locator('#pause').click()
                     for _ in range(36):
-                        frames.append(Image.open(io.BytesIO(page.screenshot(clip=clip))).convert('RGB'))
-                        page.wait_for_timeout(40)
+                        frames.append(shot(page).convert('RGB').crop(clip))
+                        page.wait_for_timeout(20)
                     page.locator('#pause').click()
                     distinct = len({f.tobytes() for f in frames})
                     summary['live'][tag] = {'frames': len(frames), 'distinct': distinct, 'clip': clip}
@@ -161,8 +164,8 @@ def labelled(ims, titles, pad=12):
     return b
 
 
-def crop_hero(im, scale=3, half=70):
-    box = hero_box(im)
+def crop_hero(im, scale=3, half=70, box=None):
+    box = box or hero_box(im)
     if not box:
         return im
     cx, cy = box
@@ -176,17 +179,28 @@ labelled([shots[(390, n, 'new')] for n in TROOPS] + [crop_hero(shots[(390, n, 'n
          [f'새 도트 n{n}' for n in TROOPS] + [f'n{n} 보리 주변 확대' for n in TROOPS]).save(out / '08-readability-troops.png')
 labelled([shots[(w, 50, 'new')] for w, _ in VIEWPORTS], [f'{w}px n50' for w, _ in VIEWPORTS]).save(out / '11-mobile-320-360-390.png')
 if (390, 'skill', 'new') in shots:
+    run_box, skill_box = hero_box(shots[(390, 10, 'new')]), hero_box(shots[(390, 'skill', 'new')])
     labelled([crop_hero(shots[(390, 10, 'new')]), crop_hero(shots[(390, 'skill', 'new')]),
-              crop_hero(shots[(390, 10, 'old')]), crop_hero(shots[(390, 'skill', 'old')])],
+              crop_hero(shots[(390, 10, 'old')], box=run_box), crop_hero(shots[(390, 'skill', 'old')], box=skill_box)],
              ['새: 사격 전진', '새: 회복 스킬', '기존: 사격 전진', '기존: 회복 스킬']).save(out / '12-fire-vs-heal.png')
-if (out / 'live-new.gif').exists():
-    g = Image.open(out / 'live-new.gif')
-    fr = []
+def gif_frames(path):
+    g, fr = Image.open(path), []
     try:
         while True:
-            f = g.convert('RGB'); fr.append(f.resize((f.width * 2, f.height * 2), Image.NEAREST)); g.seek(g.tell() + 1)
+            fr.append(g.convert('RGB').copy()); g.seek(g.tell() + 1)
     except EOFError:
         pass
+    return fr
+
+
+if (out / 'live-new.gif').exists():
+    new_fr = gif_frames(out / 'live-new.gif')
+    old_fr = gif_frames(out / 'live-old.gif') if (out / 'live-old.gif').exists() else []
+    fr = []
+    for k, f in enumerate(new_fr):
+        parts = ([old_fr[k % len(old_fr)]] if old_fr else []) + [f]
+        fr.append(labelled([p.resize((p.width * 2, p.height * 2), Image.NEAREST) for p in parts],
+                           (['기존(절차형)'] if old_fr else []) + ['새 도트 (실제 재생)']))
     fr[0].save(out / '09-engine-playback.gif', save_all=True, append_images=fr[1:], duration=50, loop=0)
 
 summary['errors'] = errors
