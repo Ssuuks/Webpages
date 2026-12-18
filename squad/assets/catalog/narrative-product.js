@@ -521,11 +521,11 @@ export const productNarrativeDefinitions=()=>([
   },
   {
     "namespace": "narrative-scene",
-    "id": "narrative-scene:boss_p03_l15",
+    "id": "narrative-scene:p03_l15_boss_encounter",
     "source": "lore/SCENARIO.md:1111 #00fbe94ac460ac53",
     "data": {
-      "title": "C1-P03 네임드 조우 뒤",
-      "trigger": "after",
+      "title": "와장창과 다시 맞서다",
+      "trigger": "card",
       "priority": 0,
       "condition": {
         "kind": "all",
@@ -541,10 +541,18 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "compare",
             "metric": {
-              "kind": "max-cleared-level"
+              "kind": "trigger-level"
             },
             "op": "eq",
             "value": 50
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level"
+            },
+            "op": "eq",
+            "value": 49
           }
         ]
       },
@@ -578,7 +586,40 @@ export const productNarrativeDefinitions=()=>([
               }
             ]
           }
-        },
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:boss_p03_l15",
+    "source": "lore/SCENARIO.md:1111 #00fbe94ac460ac53",
+    "data": {
+      "title": "C1-P03 네임드 조우 뒤",
+      "trigger": "after",
+      "priority": 0,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-cycle"
+            },
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level"
+            },
+            "op": "eq",
+            "value": 50
+          }
+        ]
+      },
+      "frames": [
         {
           "who": "narr",
           "text": "통로와 방어 장비는 확보했지만 도시는 아직 폐허 속에 있다. 금관 파괴와 최종 결착은 일어나지 않았다.",
@@ -4632,8 +4673,8 @@ export const productNarrativeDefinitions=()=>([
     "source": "lore/SCENARIO.md:496 #886567f2dffa9c36",
     "data": {
       "title": "EP3 — L15 마을 행정부",
-      "trigger": "card",
-      "priority": 0,
+      "trigger": "after",
+      "priority": 10,
       "condition": {
         "kind": "all",
         "children": [
@@ -4648,18 +4689,10 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "compare",
             "metric": {
-              "kind": "trigger-level"
-            },
-            "op": "eq",
-            "value": 50
-          },
-          {
-            "kind": "compare",
-            "metric": {
               "kind": "max-cleared-level"
             },
             "op": "eq",
-            "value": 49
+            "value": 50
           }
         ]
       },

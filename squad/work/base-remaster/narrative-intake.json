@@ -528,6 +528,55 @@
       "visualDirection": "VN-I03"
     },
     {
+      "id": "p03_l15_boss_encounter",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "##### AP-BOSS-P03-L15",
+        "until": "##### AP-BOSS-P04-L05",
+        "regionId": "C1-P03",
+        "fingerprint": "00fbe94ac460ac53",
+        "excludeLines": [
+          "통로와 방어 장비는 확보했지만 도시는 아직 폐허 속에 있다. 금관 파괴와 최종 결착은 일어나지 않았다."
+        ]
+      },
+      "runtime": {
+        "title": "와장창과 다시 맞서다",
+        "trigger": "card",
+        "priority": 0,
+        "card": {
+          "world": 3,
+          "local": 15
+        }
+      },
+      "visuals": [
+        {
+          "background": "p03-street",
+          "actors": [
+            {
+              "who": "jangchang",
+              "art": "fullbody.jangchang.vn.general",
+              "expression": "normal",
+              "slot": "center"
+            }
+          ]
+        },
+        {
+          "background": "p03-street",
+          "actors": [
+            {
+              "who": "jangchang",
+              "slot": "center",
+              "art": "fullbody.jangchang.vn.general",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
       "id": "boss_p03_l15",
       "publish": true,
       "source": {
@@ -536,7 +585,11 @@
         "heading": "##### AP-BOSS-P03-L15",
         "until": "##### AP-BOSS-P04-L05",
         "regionId": "C1-P03",
-        "fingerprint": "00fbe94ac460ac53"
+        "fingerprint": "00fbe94ac460ac53",
+        "excludeLines": [
+          "주민들이 마련한 방어 장비를 확보하려는 부대 앞에 와장창이 또 나타난다. 새로 놓인 표지판을 보고도 예전 자리를 고집한다.",
+          "- 와장창: 공사 중! 싹 다 밀어 버린다!"
+        ]
       },
       "runtime": {
         "title": "C1-P03 네임드 조우 뒤",
@@ -565,28 +618,6 @@
         }
       },
       "visuals": [
-        {
-          "background": "p03-street",
-          "actors": [
-            {
-              "who": "jangchang",
-              "art": "fullbody.jangchang.vn.general",
-              "expression": "normal",
-              "slot": "center"
-            }
-          ]
-        },
-        {
-          "background": "p03-street",
-          "actors": [
-            {
-              "who": "jangchang",
-              "slot": "center",
-              "art": "fullbody.jangchang.vn.general",
-              "expression": "normal"
-            }
-          ]
-        },
         {
           "background": "p03-street",
           "actors": [
@@ -4166,11 +4197,28 @@
       },
       "runtime": {
         "title": "EP3 — L15 마을 행정부",
-        "trigger": "card",
-        "priority": 0,
-        "card": {
-          "world": 3,
-          "local": 15
+        "trigger": "after",
+        "priority": 10,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-cycle"
+              },
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level"
+              },
+              "op": "eq",
+              "value": 50
+            }
+          ]
         }
       },
       "visuals": [
