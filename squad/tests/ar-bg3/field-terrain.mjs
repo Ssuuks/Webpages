@@ -37,3 +37,36 @@ test('bad dimensions preserve existing HD3 procedural ground fallback', async()=
  assert.equal(await hd.loadEnv('snow'),null);assert.equal(await hd.loadEnv('snow'),null);
  assert.equal(hd.names()[0],'soldier');
 });
+
+import { createGround } from '../../assets/pix/ground.js';
+import { makeView, fitView, project, P } from '../../assets/view.js';
+import { lensOpt } from '../../assets/render.js';
+import { ROAD } from '../../assets/battle/geometry.js';
+
+test('road silhouette reaches into distant fog continuously without changing legacy visuals',()=>{
+ const plane=(w,h,alpha)=>({w,h,data:Uint8ClampedArray.from({length:w*h*4},(_,i)=>i%4===3?alpha:146)});
+ const plates={far:plane(96,64,255),mid:plane(96,32,0),road:plane(64,64,255)};
+ function diff(a,b) {
+  return [0,8,16].reduce((sum,n)=>sum+Math.abs(((a>>>n)&255)-((b>>>n)&255)),0);
+ }
+ for(const [width,height] of [[320,568],[360,640],[390,844]])for(const [key] of all){
+  const biome=Object.values(BIOME).find(b=>b.terrainArt===key);
+  const view=makeView(), W=width*3,H=height*3;
+  fitView(view,W,H,ROAD,0,lensOpt(width,height));
+  const g=createGround();
+  const sample=style=>{
+   g.setEnv(key,{...plates,shoulder:style});const buf=new Uint32Array(W*H);
+   g.draw(buf,W,H,view,biome,view.camX,'high',3);return buf;
+  };
+  const raw=sample(false), fresh=sample(true);
+  const yOf=d=>{project(view,0,0,view.camZ+(view.far*d-view.camH*view.sin)/view.cos);return Math.round(P.y);};
+  const mid=(b,d)=>b[yOf(d)*W+Math.round(view.cx+0.4*ROAD*view.F/(d*view.far))];
+  const edge=(b,d)=>b[yOf(d)*W+3];
+  assert.equal(mid(raw,1.45),edge(raw,1.45),key);
+  const farContrast=diff(mid(fresh,1.45),edge(fresh,1.45));
+  assert(farContrast>2,key);
+  assert(diff(mid(fresh,5),edge(fresh,5))<farContrast,key);
+  assert(diff(mid(fresh,.98),mid(fresh,1.02))<=24,JSON.stringify({key,width, seam:diff(mid(fresh,.98),mid(fresh,1.02)),colors:[mid(fresh,.98).toString(16),mid(fresh,1.02).toString(16)]}));
+  assert.equal(edge(raw,1.45),edge(fresh,1.45),key);
+ }
+});
