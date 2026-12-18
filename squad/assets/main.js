@@ -4273,7 +4273,7 @@ async function finishNow(onWriteFailure) {
   if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' — 강화 화면에서 골라요(무한모드)']);
   const leadId = s.hero && s.hero.id;
   if (leadId && MATES[leadId]) {
-    const oldShout = HEROES[leadId]?.line || PETS[leadId]?.line || MATE_LINES[leadId]?.call || '';
+    const oldShout = HEROES[leadId]?.skill?.shout || HEROES[leadId]?.line || PETS[leadId]?.line || MATE_LINES[leadId]?.call || '';
     const shout = shoutOf(data, leadId) || oldShout;
     if (shout) lines.push(['스킬 외침', `${MATES[leadId].name}: “${shout}”`]);
     if (won) {

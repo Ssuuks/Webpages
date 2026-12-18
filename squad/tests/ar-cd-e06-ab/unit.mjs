@@ -474,3 +474,14 @@ test('Join basic stats come from the current combat catalog, for all eleven hero
   assert.equal(heroBasicStats('not-a-captain', 1), null);
   assert.deepEqual(heroBasicStats('mungchi', 1), {power: 1.75, period: 1.1, range: 22});
 });
+
+test('Iseul and Jjallang join notes match their current sortie skills', async () => {
+  const {joinCombatNotes} = await import('../../assets/matesview.js');
+  const iseul = joinCombatNotes('sprite', 1);
+  assert.match(iseul.skill, /범위 피해를 7회.*20m.*3\.3m.*18초/);
+  assert.match(iseul.passive, /26% 감소/);
+  assert.match(joinCombatNotes('puppy', 1).skill, /병력 5명이 즉시/);
+  assert.match(joinCombatNotes('puppy', 10).skill, /병력 14명이 즉시/);
+  assert.match(joinCombatNotes('puppy', 1).passive, /20% 증가/);
+  assert.equal(joinCombatNotes('fox', 1), null);
+});
