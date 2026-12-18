@@ -949,4 +949,7 @@ export function rasterCanvas(R, scale = 1) {
   g.imageSmoothingEnabled = false;
   g.drawImage(tmp, 0, 0, R.w * scale, R.h * scale);
   c.style.imageRendering = 'pixelated';
-  c.style.width = R.w * 
+  c.style.width = R.w * scale + 'px';
+  c.style.height = R.h * scale + 'px';
+  return c;
+}
