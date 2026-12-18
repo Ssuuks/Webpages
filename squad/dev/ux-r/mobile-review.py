@@ -280,16 +280,14 @@ with sync_playwright() as pw:
             # Synchronous click dispatch, deliberately earlier than the 600ms
             # prompt. Real DOM listeners, not a debug startLevel call.
             assert page.evaluate("""() => {
-              document.querySelector('#landingPlay').click();
-              const lv=document.querySelector('#levelGrid .lv.cur');
-              if(!lv)return false;
-              for(let i=0;i<5;i++){
-                lv.click();
+              const start=document.querySelector('#landingPlay');
+              for(let i=0;i<6;i++){
+                start.click();
                 const s=window.__squad;
-                if(s.app.active()||['card','play'].includes(s.mode))return false;
+                if(!document.querySelector('#scrLevels').hidden || s.app.active() || ['card','play'].includes(s.mode))return false;
               }
               return true;
-            }"""), "immediate L1 tap bypassed the prologue"
+            }"""), "repeated Start activated the map or battle before the prologue"
 
         if scenario=="normal":
             page.locator("#landingPlay").tap()
@@ -347,10 +345,10 @@ with sync_playwright() as pw:
         }""",timeout=30000)
         result=page.evaluate("window.__squad.app.game().scene.history.prologue")
         assert result["read"]==(scenario=="normal") and result["skipped"]==(scenario!="normal")
-        if scenario=="normal":
-            page.locator("#levelGrid .lv.cur").tap()
         page.wait_for_function("window.__squad.mode==='play' && window.__squad.app.active()?.kind==='battle'",timeout=60000)
         assert page.evaluate("window.__squad.data.town.day")==1
+        assert page.evaluate("window.__squad.app.active()?.payload?.L")==1
+        expect(page.locator("#scrLevels")).to_be_hidden()
         assert not errors,errors
         print(f"{width}x{height}: fresh first sortie {scenario} PASS; durable prologue before L1")
         context.close()
