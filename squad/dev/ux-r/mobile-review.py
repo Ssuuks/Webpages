@@ -123,6 +123,17 @@ with sync_playwright() as pw:
         expect(page.locator("#btnRoll")).to_be_hidden()
         assert page.evaluate("window.__squad.data.maxL")==2
         expect(page.locator("#levelGrid .lv")).to_have_count(2)
+        # The sortie roster exposes recruited teammates only, without story links.
+        tap("#scrLevels .camp-roster")
+        expect(page.locator("#scrHero")).to_be_visible()
+        expect(page.locator("#heroList .hero-pick")).to_have_count(1)
+        expect(page.locator("#heroList .hero-pick")).to_contain_text("뭉치")
+        expect(page.locator("#heroDetail .mate-bond")).to_have_count(0)
+        pic = page.locator("#heroDetail .painted-face img")
+        expect(pic).to_be_visible()
+        assert pic.evaluate("(im) => Math.abs(im.getBoundingClientRect().width - 3 * im.parentElement.getBoundingClientRect().width) < 1")
+        tap("#heroBack")
+        expect(page.locator("#scrLevels")).to_be_visible()
         # Exercise the real sortie entry; an authored VN/join may precede the card.
         tap("#levelGrid .lv.cur", "sortie")
         page.wait_for_function("['scrCard','scrStory','scrJoin'].some(id=>!document.getElementById(id).hidden)")

@@ -257,7 +257,8 @@
 #scrHero #heroDetail:not(:empty){margin-top:6px;padding:9px}
 #scrHero #heroDetail .hero-top{grid-template-columns:minmax(88px,38%) minmax(0,1fr);gap:10px;align-items:center}
 #scrHero #heroDetail .portrait{width:100%;height:clamp(104px,19vh,160px);border:1px solid #b49a6970;border-radius:8px;background:radial-gradient(ellipse at 50% 25%,#546b83,#14243c 78%)}
-#scrHero #heroDetail .portrait img{max-width:100%;max-height:100%;object-fit:contain}
+#scrHero #heroDetail .portrait img:not(.painted-face img){max-width:100%;max-height:100%;object-fit:contain}
+#scrHero #heroDetail .portrait .painted-face{width:min(var(--portrait-size),100%);height:auto;aspect-ratio:1}
 #scrHero #heroDetail .hero-name{font:800 clamp(20px,6vw,27px)/1.2 var(--body);color:#ffe5b0;overflow-wrap:anywhere}
 #scrHero #heroDetail .hero-role{font-size:13px}
 #scrHero #heroDetail .hero-line{font-size:13px;line-height:1.4;overflow-wrap:anywhere}

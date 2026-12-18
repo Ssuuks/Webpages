@@ -894,7 +894,7 @@ const TAG_LINE = {
 
 /* 동료 숙소 · 무전탑(matesview.js — 단계 3): 그리기 도구만 넘긴다 */
 function showPairScene() {
-    if (modalOpen() || !['hero','social'].includes(mode)) return false;
+    if (modalOpen() || mode !== 'social') return false;
     const pair = pairLine(data, deckIds(data));
     if (!pair) return false;
     const event='pair:'+pair.ids.slice().sort().join(':');
@@ -915,7 +915,7 @@ function bondEpisode(id,lv) {
 
 }
 function showBondScene(id,lv) {
-    if (modalOpen() || !['hero','social'].includes(mode)) return false;
+    if (modalOpen() || mode !== 'social') return false;
     const idOf=`br_${id}_bond_0${lv}`,manuscript=narrativeData(idOf),bond=bondInfo(data,id);
     if (!mateJoined(data,id) || !manuscript?.frames?.length || !bond || bond.lv<lv) return false;
     const saved=app.game().scene,seen=saved?.seen?.includes(idOf)||Object.hasOwn(saved?.history??{},idOf);
@@ -928,11 +928,8 @@ const matesView = createMatesView({
   data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
   petOpen: () => petOpen(), pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
-  pairAvailable: pair => narrativeEventScenes('pair:'+pair.ids.slice().sort().join(':')).length>0,
-  showPair: showPairScene,
   bondEpisode,
   showBondEpisode: showBondScene,
-  showBondInHouse: () => presettled(),
 });
 /* 이야기(storyview.js — 단계 2): 대화 상자 · 지난 이야기 · 주민 명부. 장면은 story.js, 셈은 chronicle.js */
 const story = createStoryView({

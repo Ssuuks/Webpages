@@ -2,9 +2,9 @@
    main.js는 ctx로 그리기 도구(얼굴 · 소리 · 알림 · 저장)만 넘긴다 — main.js를 키우지 않는다 */
 import { MATES, MATE_IDS, HEROES, PETS, BIOMES, CAPS, STAR_MAX, STAR_TRAIT, CALL, PET_SLOTS, heroCost } from './roster.js';
 import { heroLvOf } from './store.js';
-import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, callOdds, packLeft, resPct, isAway, pityOf, deckIds } from './mates.js';
+import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, callOdds, packLeft, resPct, isAway, pityOf } from './mates.js';
 import { MATE_LINES, RES_OPEN } from './story.js';
-import { bondInfo, pairLine, shoutOf } from './bond.js';
+import { bondInfo, shoutOf } from './bond.js';
 import { sendInfo } from './send.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -154,7 +154,8 @@ export function createMatesView(ctx) {
   function renderHouse() {
     const d = D();
     document.getElementById('hCoins').textContent = ctx.compact(d.coins);
-    if (!view || !MATES[view]) view = d.deck.lead || MATE_IDS.find((x) => joined(d, x)) || MATE_IDS[0];
+    const available = MATE_IDS.filter(id => joined(d, id));
+    if (!available.includes(view)) view = available.includes(d.deck.lead) ? d.deck.lead : available[0];
     // 덱 줄
     const deck = document.getElementById('heroDeck');
     deck.textContent = '';
@@ -172,7 +173,7 @@ export function createMatesView(ctx) {
     for (let i = 0; i < PET_SLOTS.length; i++) {
       const id = d.deck.sup[i];
       if (i < n) deck.appendChild(slot(id || '', id ? `지원 ${i + 1}` : '빈 지원 칸'));
-      else if (!ctx.petOpen()) deck.appendChild(slot('', i === 0 ? '1회차 엔딩에 열려요' : '잠김'));
+      else if (!ctx.petOpen()) deck.appendChild(slot('', '잠김'));
       else if (i === n) {
         const cost = PET_SLOTS[i];
         deck.appendChild(slot('', `칸 열기 ${ko(cost)}`, () => {
@@ -181,20 +182,15 @@ export function createMatesView(ctx) {
         }));
       } else deck.appendChild(slot('', '잠김'));
     }
-    const pairBox = document.getElementById('heroPair');
-    pairBox.replaceChildren();
-    const pair = pairLine(d, deckIds(d));
-    const pairOpen = (ctx.showBondInHouse?.() ?? true) && !!pair && (ctx.pairAvailable?.(pair) ?? true);
-    pairBox.hidden = !pairOpen;
-    if (pairOpen) {
-      const read = el('button', 'btn', `${pair.ids.map(id => MATES[id].name).join(' · ')} 대화 보기`);
-      read.type = 'button';
-      read.addEventListener('click', () => ctx.showPair());
-      pairBox.append(read);
-    }
     // 고른 동료
     const id = view, M = MATES[id], m = mateOf(d, id);
     const box = document.getElementById('heroDetail');
+    if (!id) {
+      document.getElementById('heroList').replaceChildren();
+      box.replaceChildren(el('p','muted','아직 합류한 동료가 없어요.'));
+      delete box.dataset.mate;
+      return;
+    }
     const detailsOpen = box.dataset.mate === id && !!box.querySelector('details[open]');
     box.dataset.mate = id;
     box.textContent = '';
@@ -209,8 +205,6 @@ export function createMatesView(ctx) {
     info.appendChild(el('p', 'hero-line mate-shout-detail', `스킬 외침 · “${shoutOf(d, id) || currentShout}”`));
     top.append(pf, info);
     box.appendChild(top);
-    const bond = (ctx.showBondInHouse?.() ?? true) ? bondProgress(d, id) : null;
-    if (bond) box.append(bond);
 
     const act = el('div', 'stack');
     act.style.marginTop = '12px';
@@ -240,7 +234,7 @@ export function createMatesView(ctx) {
       }
       if (canSup(d, id)) {
         const inDeck = d.deck.sup.includes(id), n = slots();
-        const b = el('button', 'btn', id === d.deck.lead ? '대장으로 편성 중 · 지원 불가' : inDeck ? '지원에서 빼기' : isAway(d, id) ? '파견 중 · 지원으로 편성 불가' : !n ? '지원 칸은 1회차 엔딩에 열려요' : d.deck.sup.length >= n ? `지원 칸이 찼어요 (${d.deck.sup.length}/${n})` : `지원으로 함께 (${d.deck.sup.length}/${n})`);
+        const b = el('button', 'btn', id === d.deck.lead ? '대장으로 편성 중 · 지원 불가' : inDeck ? '지원에서 빼기' : isAway(d, id) ? '파견 중 · 지원으로 편성 불가' : !n ? '지원 칸 잠김' : d.deck.sup.length >= n ? `지원 칸이 찼어요 (${d.deck.sup.length}/${n})` : `지원으로 함께 (${d.deck.sup.length}/${n})`);
         b.disabled = busy || id === d.deck.lead || (!inDeck && (isAway(d, id) || !n || d.deck.sup.length >= n));
         b.addEventListener('click', () => { send(ctx.roster, { type: 'toggle-support', id: mate(id) }, renderHouse).then((r) => { if (!r.ok) return; ctx.sfx.click(); done(); renderHouse(); }); });
         act.appendChild(b);
@@ -252,7 +246,7 @@ export function createMatesView(ctx) {
     const list = document.getElementById('heroList');
     const offset = list.scrollLeft;
     list.textContent = '';
-    for (const x of MATE_IDS) list.appendChild(card(x, view, (v) => { view = v; renderHouse(); }, (i) => (d.deck.lead === i ? '대장' : d.deck.sup.includes(i) ? '지원' : MATES[i].kind)));
+    for (const x of available) list.appendChild(card(x, view, (v) => { view = v; renderHouse(); }, (i) => (d.deck.lead === i ? '대장' : d.deck.sup.includes(i) ? '지원' : MATES[i].kind)));
     list.scrollLeft = offset;
   }
 
