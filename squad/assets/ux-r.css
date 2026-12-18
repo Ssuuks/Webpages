@@ -577,16 +577,3 @@ body:has(:is(#scrLanding,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLo
 .vn .vn-log header>strong{font-family:inherit;font-size:24px}
 .vn .vn-log-list p{font-size:16px}
 .vn .vn-log-list strong{font-size:14px}
-
-
-/* Painted controls: distinguish keyboard focus without tracing a second frame. */
-:is(#scrLanding,#scrLevels,#scrCard,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrHero,#scrResult,#scrSocial):not(.field-screen)
-  :is(.btn,.back,.card-hero):not(.lv):not(.hero-pick):not(.deck-slot):focus-visible,
-#resumeCard .btn:focus-visible,
-#scrTown[data-static-village] #townFacilityList .town-service-button:focus-visible{
-  outline:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em
-}
-/* With forced colors painted art can be unavailable; keep an inner system focus marker. */
-@media (forced-colors:active){
-  body button:focus-visible{outline:2px solid Highlight!important;outline-offset:-4px!important}
-}

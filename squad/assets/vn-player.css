@@ -34,10 +34,6 @@
 .vn-toolbar button,.vn-log header button{pointer-events:auto;border:0;padding:.3rem .66rem;min-width:44px;background:transparent url("./vn-ui/control-button.svg") center / 100% 100% no-repeat;color:#fff1ce;font-size:clamp(.7rem,3vw,.86rem);font-weight:750;white-space:nowrap;text-shadow:0 1px 3px #071020}
 .vn-toolbar [aria-pressed=true]{color:#ffdc87;filter:drop-shadow(0 0 5px #e3ac56)}
 .vn button:disabled{opacity:.48;cursor:default}
-.vn button:focus-visible{outline:2px solid #ffe1a0;outline-offset:-4px}
-.vn :is(.vn-toolbar button,.vn-log header button,.vn-options button):focus-visible{
-  outline:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em
-}
 .vn-panel{grid-row:2;position:relative;z-index:3;align-self:end;min-width:0;display:grid;grid-template-rows:0 calc(3 * var(--vn-line-height)) 44px;gap:.25rem;margin:0 clamp(.45rem,2.6vw,.85rem) var(--vn-panel-bottom);padding:var(--vn-panel-top) clamp(.85rem,5vw,1.6rem) .5rem;background:url("./vn-ui/dialogue-frame.svg") center / 100% 100% no-repeat;filter:drop-shadow(0 4px 7px #060d1b70);overflow:visible}
 .vn-who{position:absolute;left:50%;top:-1.42rem;z-index:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:2.15rem;min-width:6.4rem;max-width:85%;padding:.2rem 1.25rem;transform:translateX(-50%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:url("./vn-ui/speaker-plate.svg") center / 100% 100% no-repeat;color:var(--vn-name,#ffe2a8);font-size:clamp(1rem,4.9vw,1.3rem);font-weight:800;text-shadow:0 1px 3px #080f21}
 .vn-who:is([data-who=mungchi],[data-who=cmd]){--vn-name:#ffe0a4}
@@ -48,7 +44,6 @@
 .vn-panel footer{grid-row:3;display:flex;align-items:center;justify-content:space-between;gap:.25rem;position:relative}
 .vn-status{font-size:.74rem;color:#ffd49e;margin:0;flex:1}
 .vn-panel [data-vn=next]{min-width:44px;min-height:44px;position:relative;border:0;padding:0 .35rem;background:none;color:#ffe0a4;font-size:1.15rem;line-height:1;white-space:nowrap}
-.vn-panel [data-vn=next]:focus-visible{outline:none;text-decoration:underline;text-underline-offset:.2em}
 .vn-panel:has([data-vn=next]:not([hidden])){cursor:pointer}
 .vn-options:empty{display:none}
 .vn-options:not(:empty){position:absolute;inset:auto 0 calc(100% + 1.6rem);display:grid;gap:.35rem;max-height:36dvh;overflow:auto;overscroll-behavior:contain;padding:.5rem;background:#0e192de8;border:1px solid #cfaa70}

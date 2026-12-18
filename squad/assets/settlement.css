@@ -439,7 +439,6 @@
 .raid-odds i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #b37ed9, #f2b5e2); }
 .raid-detail { margin-top: 6px; padding: 0 10px; border: 1px solid #9f82936b; border-radius: 8px; background: #1d1726a8; }
 .raid-detail summary { min-height: 44px; padding: 12px 0; cursor: pointer; color: #f7dbc5; font-size: 13px; font-weight: 700; }
-.raid-detail summary:focus-visible { outline: 3px solid var(--amber); outline-offset: -2px; border-radius: 4px; }
 .raid-detail summary span { float: right; color: #e8badd; font-size: 12px; font-variant-numeric: tabular-nums; }
 .raid-detail[open] { padding-bottom: 10px; }
 .raid-detail > p:not(.raid-line) { margin: 0 0 7px; color: #e1cbdc; font-size: 12px; line-height: 1.5; }
@@ -839,7 +838,6 @@
 }
 .tw-visitor.talked { color: #e0eae5; }
 .tw-visitor.talked::before { border-color: #a4c5ad99; }
-.tw-visitor:focus-visible { outline: 2px solid #ffdc8f; border-radius: 7px; }
 .tw-overview .tw-visitor { visibility: hidden; }
 .tw-visit-speech {
   max-width: min(225px, calc(100vw - 20px));
