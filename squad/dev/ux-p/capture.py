@@ -34,6 +34,10 @@ FOCUS = SCREEN_GROUPS[os.getenv("UXP_GROUP", "rest")]
 
 PRIME = Path(__file__).resolve().parent.parent.joinpath("ux-r", "mobile-review.py").read_text(encoding="utf-8")
 PRIME = re.search(r'prime = """(.*?)"""', PRIME, re.S).group(1)
+# Same fixture, continuing from an already settled save (no settlement re-check): levels first..last.
+PRIME_MORE = (PRIME.replace("async (last=1) =>", "async ([first,last]) =>", 1)
+              .replace("for(let L=1;", "for(let L=first;", 1)
+              .replace("if(last>=15&&", "if(first===1&&last>=15&&", 1))
 
 ALLOWED_NOTICES = {
     "난이도가 새로 맞춰졌어요": "알겠어요",
@@ -314,7 +318,8 @@ def scenario(browser, base, width, height, css=None):
 
     def raid():
         page.goto(base + "dev/ux-r/test-prime")
-        page.evaluate(PRIME, 21)
+        page.evaluate(PRIME, 15)
+        page.evaluate(PRIME_MORE, [16, 21])
         page.goto(base, wait_until="domcontentloaded")
         page.wait_for_function("window.__squad?.mode === 'landing'")
         tap("#landingPlay")
