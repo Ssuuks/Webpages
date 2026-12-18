@@ -1,0 +1,383 @@
+{
+  "heroId": "bori",
+  "sheet": "hero_bori",
+  "generatedBy": "squad/tools/hero-dot/herodot.py build",
+  "canon": [
+    {
+      "key": "frontNeutral",
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/bori/front-neutral.png",
+      "sha256": "672870cdb6cf1c00bbe1032f689114c9db4d12c4fc18375ac4cd490896e4c1d6"
+    },
+    {
+      "key": "frontAction",
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/bori/front-action.png",
+      "sha256": "c595980bb4b1769b57d14ebd50f97900276379669c4755112ca865889eb67b07"
+    },
+    {
+      "key": "rearAdvance",
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/bori/rear-advance-4x2.png",
+      "sha256": "7200b3beb793ed8c552431efcec87aed65ec78e3716e8a697cc9fe0ed7a475ab"
+    }
+  ],
+  "master": {
+    "size": 64,
+    "anchor": [
+      32,
+      62
+    ]
+  },
+  "engine": {
+    "format": "bg3-hero64",
+    "cell": 66,
+    "anchor": [
+      33,
+      63
+    ],
+    "scale": 3,
+    "module": "squad/assets/pix/hero64/bori.js"
+  },
+  "rear": {
+    "rectsPxHalfOpen": [
+      [
+        0,
+        0,
+        443,
+        443
+      ],
+      [
+        443,
+        0,
+        887,
+        443
+      ],
+      [
+        887,
+        0,
+        1330,
+        443
+      ],
+      [
+        1330,
+        0,
+        1774,
+        443
+      ],
+      [
+        0,
+        443,
+        443,
+        887
+      ],
+      [
+        443,
+        443,
+        887,
+        887
+      ],
+      [
+        887,
+        443,
+        1330,
+        887
+      ],
+      [
+        1330,
+        443,
+        1774,
+        887
+      ]
+    ],
+    "playbackOrder": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "fps": 10,
+    "frames": [
+      {
+        "frame": 1,
+        "muzzleMaster": [
+          47,
+          24
+        ],
+        "muzzleCell": [
+          15,
+          -38
+        ]
+      },
+      {
+        "frame": 2,
+        "muzzleMaster": [
+          47,
+          22
+        ],
+        "muzzleCell": [
+          15,
+          -40
+        ]
+      },
+      {
+        "frame": 3,
+        "muzzleMaster": [
+          47,
+          22
+        ],
+        "muzzleCell": [
+          15,
+          -40
+        ]
+      },
+      {
+        "frame": 4,
+        "muzzleMaster": [
+          47,
+          23
+        ],
+        "muzzleCell": [
+          15,
+          -39
+        ]
+      },
+      {
+        "frame": 5,
+        "muzzleMaster": [
+          47,
+          24
+        ],
+        "muzzleCell": [
+          15,
+          -38
+        ]
+      },
+      {
+        "frame": 6,
+        "muzzleMaster": [
+          47,
+          22
+        ],
+        "muzzleCell": [
+          15,
+          -40
+        ]
+      },
+      {
+        "frame": 7,
+        "muzzleMaster": [
+          47,
+          22
+        ],
+        "muzzleCell": [
+          15,
+          -40
+        ]
+      },
+      {
+        "frame": 8,
+        "muzzleMaster": [
+          47,
+          23
+        ],
+        "muzzleCell": [
+          15,
+          -39
+        ]
+      }
+    ]
+  },
+  "views": {
+    "down": {
+      "muzzleMaster": [
+        44.5,
+        32.5
+      ],
+      "muzzleCell": [
+        12.5,
+        -29.5
+      ],
+      "canon": "frontAction",
+      "note": "정면 공격 원화(front-action)에서 추출"
+    },
+    "up": {
+      "muzzleMaster": [
+        47,
+        22
+      ],
+      "muzzleCell": [
+        15,
+        -40
+      ],
+      "canon": "rearAdvance",
+      "frame": 3,
+      "note": "후면 전진 원화 F3(두 발 모음)에서 추출"
+    },
+    "left": {
+      "muzzleMaster": [
+        13.0,
+        32.5
+      ],
+      "muzzleCell": [
+        -19.0,
+        -29.5
+      ],
+      "canon": null,
+      "note": "추론: 원화 없음. 정면·후면의 비례·장비로 추론, 단순 반전 아님"
+    },
+    "right": {
+      "muzzleMaster": [
+        51.0,
+        32.5
+      ],
+      "muzzleCell": [
+        19.0,
+        -29.5
+      ],
+      "canon": null,
+      "note": "추론: 원화 없음. 정면·후면의 비례·장비로 추론, 단순 반전 아님"
+    }
+  },
+  "slots": [
+    {
+      "index": 0,
+      "slot": "walk",
+      "art": "rear:1",
+      "aimMuzzle": [
+        15,
+        -38
+      ]
+    },
+    {
+      "index": 1,
+      "slot": "walk",
+      "art": "rear:2",
+      "aimMuzzle": [
+        15,
+        -40
+      ]
+    },
+    {
+      "index": 2,
+      "slot": "walk",
+      "art": "rear:3",
+      "aimMuzzle": [
+        15,
+        -40
+      ]
+    },
+    {
+      "index": 3,
+      "slot": "walk",
+      "art": "rear:4",
+      "aimMuzzle": [
+        15,
+        -39
+      ]
+    },
+    {
+      "index": 4,
+      "slot": "walk",
+      "art": "rear:5",
+      "aimMuzzle": [
+        15,
+        -38
+      ]
+    },
+    {
+      "index": 5,
+      "slot": "walk",
+      "art": "rear:6",
+      "aimMuzzle": [
+        15,
+        -40
+      ]
+    },
+    {
+      "index": 6,
+      "slot": "walk",
+      "art": "rear:7",
+      "aimMuzzle": [
+        15,
+        -40
+      ]
+    },
+    {
+      "index": 7,
+      "slot": "walk",
+      "art": "rear:8",
+      "aimMuzzle": [
+        15,
+        -39
+      ]
+    },
+    {
+      "index": 8,
+      "slot": "idle",
+      "art": "up",
+      "aimMuzzle": [
+        15,
+        -40
+      ]
+    },
+    {
+      "index": 9,
+      "slot": "idle",
+      "art": "up_alt",
+      "aimMuzzle": [
+        15,
+        -40
+      ]
+    },
+    {
+      "index": 10,
+      "slot": "ko",
+      "art": "up",
+      "aimMuzzle": null
+    },
+    {
+      "index": 11,
+      "slot": "cast",
+      "art": "rear:3",
+      "aimMuzzle": [
+        15,
+        -40
+      ]
+    },
+    {
+      "index": 12,
+      "slot": "cast",
+      "art": "rear:7",
+      "aimMuzzle": [
+        15,
+        -40
+      ]
+    },
+    {
+      "index": 13,
+      "slot": "look",
+      "art": "down",
+      "aimMuzzle": [
+        12.5,
+        -29.5
+      ]
+    },
+    {
+      "index": 14,
+      "slot": "blink",
+      "art": "down_blink",
+      "aimMuzzle": [
+        12.5,
+        -29.5
+      ]
+    }
+  ],
+  "slotNotes": {
+    "ko": "원화 없음 — 후면 정지 포즈 재사용(대체). 승인 원화가 생기면 교체",
+    "cast": "원화 없음 — 후면 전진 F3/F7 재사용. 회복 스킬 하트 VFX는 엔진 기존 효과 그대로",
+    "blink": "정면 DOWN에서 눈만 감은 파생(수작업 3픽셀×2)"
+  },
+  "fireNote": "원화·manifest에 발사 프레임 지정이 없다. 총구 좌표는 8프레임 모두 기록하고 엔진의 실제 발사 이벤트가 효과를 낸다."
+}

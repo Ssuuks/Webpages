@@ -1,0 +1,74 @@
+{
+  "heroId": "bori",
+  "checks": [
+    {
+      "id": "canon-sha256",
+      "status": "PASS",
+      "detail": "frontNeutral=ok, frontAction=ok, rearAdvance=ok"
+    },
+    {
+      "id": "cell-size",
+      "status": "PASS",
+      "detail": "master 64×64 for 14 distinct poses; engine cell 66×66"
+    },
+    {
+      "id": "frame-count",
+      "status": "PASS",
+      "detail": "15 runtime slots (hero sheet 15), rear advance 8 frames"
+    },
+    {
+      "id": "palette",
+      "status": "PASS",
+      "detail": "23 colours, all opaque; unknown keys: none"
+    },
+    {
+      "id": "padding-alpha",
+      "status": "PASS",
+      "detail": "no pixel on the master border, so the 1px engine padding stays transparent; alpha is 0/255 only (palette has no alpha)"
+    },
+    {
+      "id": "anchor-ground",
+      "status": "PASS",
+      "detail": "lowest row per pose in {61,62} (sole on ground line y=62): rear:1=62, rear:2=61, rear:3=61, rear:4=62, rear:5=62, rear:6=61, rear:7=61, rear:8=62, up=61, up_alt=61, down=61, down_blink=61, left=61, right=61"
+    },
+    {
+      "id": "clipping",
+      "status": "PASS",
+      "detail": "all poses inside [1,62]; widest 41px, tallest 59px"
+    },
+    {
+      "id": "duplicate-frames",
+      "status": "PASS",
+      "detail": "rear advance frames all distinct; duplicates: none"
+    },
+    {
+      "id": "playback-order",
+      "status": "PASS",
+      "detail": "walk slots = rear frames [1, 2, 3, 4, 5, 6, 7, 8] at 10fps (manifest)"
+    },
+    {
+      "id": "lateral-jitter",
+      "status": "PASS",
+      "detail": "upper-body centre x spread 0.22px over 8 frames (limit 1.0)"
+    },
+    {
+      "id": "no-rescale",
+      "status": "PASS",
+      "detail": "head+hair width per frame [38] (one common scale, no per-frame bbox fitting)"
+    },
+    {
+      "id": "muzzle",
+      "status": "PASS",
+      "detail": "muzzle on the gun in every frame, x fixed at [47], y range 22–24 (bob+recoil ≤2px)"
+    },
+    {
+      "id": "muzzle-slots",
+      "status": "PASS",
+      "detail": "aimMuzzles for 14 of 15 slots (none for KO)"
+    }
+  ],
+  "notCoveredHere": [
+    "existing combat/heal behaviour → squad/tests (unit) and the bg3 browser workflow",
+    "visual identity and readability → human review of the boards in this folder"
+  ]
+}

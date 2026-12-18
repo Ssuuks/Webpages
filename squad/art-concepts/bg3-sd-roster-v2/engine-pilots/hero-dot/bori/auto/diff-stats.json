@@ -1,0 +1,18 @@
+{
+  "down": {
+    "changedPixels": 1289,
+    "finalOpaquePixels": 1638
+  },
+  "rear:1": {
+    "changedPixels": 1121,
+    "finalOpaquePixels": 1421
+  },
+  "rear:3": {
+    "changedPixels": 1163,
+    "finalOpaquePixels": 1460
+  },
+  "rear:5": {
+    "changedPixels": 1139,
+    "finalOpaquePixels": 1424
+  }
+}

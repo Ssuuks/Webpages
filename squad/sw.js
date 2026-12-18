@@ -2,7 +2,7 @@
 const VERSION = 'squad-v2.113.15';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
-  './assets/pix/bg3-source.js', './assets/pix/bg3-infantry.js', './assets/pix/matrix.js',
+  './assets/pix/bg3-source.js', './assets/pix/bg3-infantry.js', './assets/pix/matrix.js', './assets/pix/hero64/bori.js',
   // BT-S06-A: #436 serious expressions; only the skill UI consumes these sources.
   './art-concepts/br-character/bori/bori-vn-serious-v01.webp',
   './art-concepts/br-character/cat/cat-vn-serious-v01.webp',

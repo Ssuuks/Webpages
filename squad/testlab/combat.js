@@ -18,6 +18,8 @@ const pilotMode=$('pilot').checked;
 const legacyProduct=query.get('battleArt')==='legacy';
 const heroesMode=pilotMode&&query.get('bg3Heroes')==='1';
 const hero64Mode=pilotMode&&query.get('bg3Hero64')==='1';
+const heroDotOff=query.get('heroDot')==='0';   // 영웅 도트 파일럿(보리) 끄기: 예전 도트와 비교
+const heroDotPilot=pilotMode&&query.get('heroDot')==='1';
 const ranksMode=pilotMode&&query.get('bg3Ranks')==='1';
 const bg3Field=pilotMode&&query.get('bg3Field')==='1';
 const bg3Foe=pilotMode&&query.get('bg3foe')==='1';
@@ -30,7 +32,7 @@ const read=()=>Object.fromEntries(fields.map(id=>[id,$(id).type==='checkbox'?$(i
 const pilotVfx=pilotMode&&query.get('bg3Vfx')!=='0';
 const preparedWeapon=normalizeConfig(read()).weapon;
 const preparedShotgun=needsShotgunSource(preparedWeapon,pilotVfx);
-function writeQuery(){const url=new URL(location.href);url.search='';for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));if(legacyProduct)url.searchParams.set('battleArt','legacy');if(bg3Field)url.searchParams.set('bg3Field','1');if(ranksMode&&$('pilot').checked)url.searchParams.set('bg3Ranks','1');if(heroesMode&&$('pilot').checked)url.searchParams.set('bg3Heroes','1');if(hero64Mode&&$('pilot').checked)url.searchParams.set('bg3Hero64','1');if(bg3Foe&&$('pilot').checked)url.searchParams.set('bg3foe','1');if(bg3Boss&&$('pilot').checked)url.searchParams.set('bg3boss','1');if(query.has('bg3Vfx'))url.searchParams.set('bg3Vfx',query.get('bg3Vfx'));if(uxMode&&$('pilot').checked)url.searchParams.set('bg3ux','1');history.replaceState(null,'',url);return url.href;}
+function writeQuery(){const url=new URL(location.href);url.search='';for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));if(legacyProduct)url.searchParams.set('battleArt','legacy');if(bg3Field)url.searchParams.set('bg3Field','1');if(ranksMode&&$('pilot').checked)url.searchParams.set('bg3Ranks','1');if(heroesMode&&$('pilot').checked)url.searchParams.set('bg3Heroes','1');if(hero64Mode&&$('pilot').checked)url.searchParams.set('bg3Hero64','1');if(bg3Foe&&$('pilot').checked)url.searchParams.set('bg3foe','1');if(bg3Boss&&$('pilot').checked)url.searchParams.set('bg3boss','1');if(query.has('bg3Vfx'))url.searchParams.set('bg3Vfx',query.get('bg3Vfx'));if(query.has('heroDot'))url.searchParams.set('heroDot',query.get('heroDot'));if(uxMode&&$('pilot').checked)url.searchParams.set('bg3ux','1');history.replaceState(null,'',url);return url.href;}
 const compare=$('compareArt');
 if(legacyProduct)compare.textContent='HD3 코드 도트로 돌아가기';
 compare.onclick=e=>{
@@ -95,6 +97,7 @@ try{
   const heroModule=heroesMode||hero64Mode?await import('./bg3-hero-walk.js'):null;
   const heroSources=heroesMode?Object.fromEntries(heroModule.BG3_HERO_WALK_NAMES.map(name=>[name,heroModule.heroWalkSource(name)])):{};
   if(hero64Mode)heroSources.hero_nabi=heroModule.hero64PaddingPilot();
+  if(heroDotPilot)heroSources.hero_bori=(await import('../assets/pix/hero64/bori.js')).hero64Source();
   const foeSources=bg3Foe?{runner:(await import('./bg3-candidates/p01-runner.mjs')).default,brute:(await import('./bg3-candidates/p01-brute.mjs')).default,bt_foe_shield:(await import('./bg3-candidates/p02-shield.mjs')).default,bt_foe_ice:(await import('./bg3-candidates/p02-ice.mjs')).default}:{};
   const bossCandidates={
     'bboss:snow':{sheet:'bg3_bingsu_normal',base:'boss_snow',load:()=>import('./bg3-candidates/p02-bingsu-normal.mjs')},
@@ -114,7 +117,7 @@ try{
     sheets:{[pilotBoss.sheet]:art},
     previewBoss:{[selectedBoss]:{sheet:pilotBoss.sheet,base:pilotBoss.base,roles}},
   }:{};
-  renderer=bg3Mode?createBG3Renderer(cv,pilotMode,{...opts,weapon:preparedWeapon,sheets:{...rankSources,...heroSources,...opts.sheets,...foeSources},previewFoeKeys:Object.keys(foeSources),decorateSource:field?.withBG3Field,gateRail:field?.fieldGateRail}):hdSource?createRenderer(cv,{hdSource}):createProductBattleRenderer(cv,{legacy:legacyProduct,productVfx:query.get('bg3Vfx')!=='0'});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
+  renderer=bg3Mode?createBG3Renderer(cv,pilotMode,{...opts,weapon:preparedWeapon,sheets:{...rankSources,...heroSources,...opts.sheets,...foeSources},previewFoeKeys:Object.keys(foeSources),decorateSource:field?.withBG3Field,gateRail:field?.fieldGateRail}):hdSource?createRenderer(cv,{hdSource}):createProductBattleRenderer(cv,{legacy:legacyProduct,productVfx:query.get('bg3Vfx')!=='0',heroDot:!heroDotOff});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
   // Readiness can take longer on a phone. Keep the status and recovery link
   // visible rather than leaving an apparently broken disabled launch button.
   readyTimer=setTimeout(()=>{$('status').textContent='도트 준비가 지연되고 있습니다. 기본 도트로 다시 열 수 있습니다.';$('bootHelp').hidden=false;},10000);

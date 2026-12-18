@@ -3974,7 +3974,7 @@ export function createRenderer(cvs, opt = {}) {
     const won = s.phase === 'won';
     let fr;
     const HF = FR.hero;
-    const aim = opt.bg3Pilot && atlas.isHD(art.back) ? hdSrc.get(art.back) : null;
+    const aim = nativeHD3 && atlas.isHD(art.back) ? hdSrc.get(art.back) : null;
     const walking = q.vz > 0.5 && !lost && !won && !(h.act > 0 || time - castT < 0.22);
     if (lost) fr = HF.ko[0];
     else if (h.act > 0 || time - castT < 0.22) fr = HF.cast[((time * 6) | 0) & 1];
