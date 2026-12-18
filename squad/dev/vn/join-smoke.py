@@ -13,11 +13,13 @@ with sync_playwright() as pw:
     p.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
     p.clock.install()
     p.goto(base,wait_until='domcontentloaded')
+    p.locator('#landingPlay').tap()
     expect(p.locator('#storyVN')).to_be_visible()
     p.locator('#storyVN [data-vn=next]').tap()
     p.wait_for_function('window.__squad?.app.game().app.sceneSession?.cursor===1')
     line=p.locator('#storyVN .vn-text').text_content()
     p.reload(wait_until='domcontentloaded')
+    p.locator('#landingPlay').tap()
     expect(p.locator('#storyVN .vn-text')).to_have_text(line)
     p.locator('#storyVN [data-vn=skip]').tap()
     p.wait_for_function("window.__squad?.mode==='play'")
@@ -31,20 +33,20 @@ with sync_playwright() as pw:
     p.evaluate('window.__squad.auto=false')
     snapshot=p.evaluate("""()=>{const g=window.__squad.app.game();return {members:g.roster.members,deck:g.roster.deck,coins:window.__squad.data.coins}}""")
     assert p.evaluate("!!window.__squad.data.mates.mungchi")
-    p.locator('#resMenu').tap()
-    p.wait_for_function("window.__squad?.mode==='title'")
-    p.clock.run_for(900)
-    expect(p.locator('#scrStory')).to_be_hidden()
-    expect(p.locator('#scrJoin')).to_be_hidden()
-    # Reopening an ordinary result menu must not force an unstarted after-scene.
-    p.reload(wait_until='domcontentloaded')
-    p.wait_for_function("window.__squad?.mode==='title'")
-    p.clock.run_for(1500)
-    expect(p.locator('#scrStory')).to_be_hidden()
-    expect(p.locator('#scrJoin')).to_be_hidden()
-    p.locator('#btnPlay').tap()
-    expect(p.locator('#storyVN .vn-tag')).to_contain_text('뭉치 합류')
-    p.locator('#storyVN [data-vn=skip]').tap()
+    expect(p.locator('#resPrimary')).to_have_text('다음 레벨')
+    for selector in ('#resMenu','#resReplay','#resHelp','#resUpg'):
+        expect(p.locator(selector)).to_be_hidden()
+    p.evaluate("""() => {
+        const map=document.querySelector('#scrLevels');
+        window.__mapShown=!map.hidden;
+        new MutationObserver(records=>{
+          if(!map.hidden || records.some(r=>r.oldValue===null)) window.__mapShown=true;
+        }).observe(map,{attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
+    }""")
+    p.locator('#resPrimary').tap()
+    p.clock.run_for(800)
+    if p.locator('#storyVN').is_visible():
+        p.locator('#storyVN [data-vn=skip]').tap()
     expect(p.locator('#scrJoin')).to_be_visible()
     expect(p.locator('#joinName')).to_have_text('뭉치')
     p.wait_for_function("document.querySelector('#joinFace img')?.naturalWidth===1024")
@@ -58,10 +60,17 @@ with sync_playwright() as pw:
     expect(p.locator('#scrJoin')).to_be_hidden()
     p.wait_for_function("t=>!(window.__squad.br.acquisitions().some(a=>a.token===t && !a.acknowledged))",arg=old)
     assert p.evaluate("""()=>{const g=window.__squad.app.game();return {members:g.roster.members,deck:g.roster.deck,coins:window.__squad.data.coins}}""")==snapshot, (snapshot,p.evaluate("""()=>{const g=window.__squad.app.game();return {members:g.roster.members,deck:g.roster.deck,coins:window.__squad.data.coins}}"""))
+    for _ in range(24):
+        p.clock.run_for(250)
+        if p.locator('#storyVN').is_visible():
+            p.locator('#storyVN [data-vn=skip]').tap()
+        if p.evaluate("window.__squad.mode==='play'"):break
+    p.wait_for_function("window.__squad.mode==='play' && window.__squad.app.active()?.payload?.L===2")
+    assert p.evaluate("window.__mapShown") is False
     p.reload(wait_until='domcontentloaded')
-    p.wait_for_function("window.__squad?.mode==='title' || window.__squad?.mode==='play'")
+    p.wait_for_function("window.__squad?.mode==='landing'")
     p.clock.run_for(900)
     expect(p.locator('#scrJoin')).to_be_hidden()
     assert p.evaluate("""()=>{const g=window.__squad.app.game();return {members:g.roster.members,deck:g.roster.deck,coins:window.__squad.data.coins}}""")==snapshot, (snapshot,p.evaluate("""()=>{const g=window.__squad.app.game();return {members:g.roster.members,deck:g.roster.deck,coins:window.__squad.data.coins}}"""))
     assert not errors,errors
-    print('PASS: 390×844 DPR3. Prologue reload; real L1 win; plain menu; join at next sortie; art/details/ack; no duplicate or deck/coins change after reload.')
+    print('PASS: 390×844 DPR3. Prologue reload; real L1 win; next only; L2 without map; art/details/ack; no duplicate or deck/coins change after reload.')

@@ -2653,6 +2653,9 @@ async function finishEndless(onWriteFailure) {
   $('resPrimary').textContent = '다시 하기';
   $('resReplay').hidden = true;
   $('resHelp').hidden = true;
+  $('resMenu').hidden = false;
+  $('resUpg').hidden = false;
+  $('resMenu').firstChild.textContent = '마을로';
   $('resBackup').hidden = storageMode() === 'ok';
   $('resUpg').classList.toggle('glow', canAffordUpg());
   $('hudCoins').textContent = compact(data.coins);
@@ -4296,10 +4299,11 @@ async function finishNow(onWriteFailure) {
   // 회차의 마지막 레벨(L60)을 깼으면: 엔딩(처음 한 번) → 다음 회차
   const lastWin = won && L >= cycLevels(runCycle);   // BT-C: 1회차 끝 = L115(2회차부터 L60)
   const firstRecall = won && recallDue(data);
+  const beforeVillage = presettled();
   const firstSettle = won && settlementPending();   // BT-C: P01 L15 — 새벽 · 정착을 보고 최초 마을로
   $('resPrimary').textContent = firstSettle ? '마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : C2_OPEN ? `${cycName(cyc + 1)}로` : '마을로') : won ? '다음 레벨' : '다시 도전';
   // 별을 다 못 받은 승리: 바로 다시 해서 별을 채울 수 있게(다음 별까지 몇 명 더 — 지원 판은 지원 없이 다시)
-  const replay = won && stars < 3 && !firstRecall;
+  const replay = !beforeVillage && won && stars < 3 && !firstRecall;
   $('resReplay').hidden = !replay;
   if (replay) {
     const goal = stars >= 2 ? g.three : g.two;
@@ -4307,14 +4311,15 @@ async function finishNow(onWriteFailure) {
       : `다시 하기 · ${'★'.repeat(stars + 1)}까지 ${Math.max(1, goal - n)}명 더`;
   }
   const helpN = supportSize(lv, ownLoadout());
-  const offerHelp = !won && (P.fails[L] | 0) >= 3;
+  const offerHelp = !beforeVillage && !won && (P.fails[L] | 0) >= 3;
   $('resHelp').hidden = !offerHelp;
   $('resHelp').textContent = `지원 +${helpN}명 받고 다시 (별 1개까지)`;
   $('resHelp').dataset.n = helpN;
   $('resBackup').hidden = storageMode() === 'ok';
   $('resUpg').classList.toggle('glow', affordable);
-  $('resUpg').hidden = presettled();   // BT-C: 첫 정착 전에는 영구 성장(강화)이 없다
-  $('resMenu').firstChild.textContent = presettled() ? '출격 화면으로' : '마을로';
+  $('resUpg').hidden = beforeVillage; // 첫 정착 전에는 결과에서 다음 진행만 제안한다.
+  $('resMenu').hidden = beforeVillage;
+  $('resMenu').firstChild.textContent = '마을로';
   showHudCoins(data.coins);
   hudCache = '';
   markTownDot();
@@ -4895,6 +4900,7 @@ const afterStory = (fn) => {
 /* 일반 메뉴는 곧바로 이동한다. 첫 마을이 실제로 열리는 L15만 정착 장면을 끝낸다. */
 function resultToTown() {
   if (s?.phase === 'won' && settlementPending()) { afterStory(() => goTitle(true)); return; }
+  if (presettled()) { goLanding(); return; } // 명시적인 뒤로 가기는 지역 선택이 아니라 타이틀
   goTitle(true);
 }
 on('resPrimary', () => {
@@ -4926,7 +4932,7 @@ on('resReplay', () => {
 });
 on('resHelp', () => afterStory(() => tryStart(lv.L, { support: Number($('resHelp').dataset.n) || 0, quick: true, cycle: runCycle })));
 on('resUpg', () => { if (presettled()) return; sfx.click(); mode = 'upg'; upgOnly = ''; renderUpg(); show('scrUpg'); $('upgBack').dataset.back = 'result'; });
-on('resMenu', () => { sfx.click(); resultToTown(); });
+on('resMenu', () => { if ($('resMenu').hidden) return; sfx.click(); resultToTown(); });
 on('resBackup', () => { sfx.click(); $('bkBack').dataset.back = 'result'; openBackup('make'); });
 on('resumeGo', () => { sfx.click(); resumeRun(); });
 on('resumeDrop', () => { sfx.click(); $('resumeConfirm').hidden = false; });
