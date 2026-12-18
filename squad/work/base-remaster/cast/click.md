@@ -1910,4 +1910,4 @@ A2 총괄: 놀이공원 발견/별도 P03 운영 책임의 단서, 촌장·뭉�
 
 ## BG3 도트 제작용 캐릭터 SD 원화
 
-[딸깍 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#click) · [아래쪽 딸깍의 정면·후면 3/4](https://github.com/Ssuuks/Webpages/blob/a748d7322ff949b26eed9091787697e21864283e/squad/art-concepts/bg3-sd/puppy-click-v2.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.
+[딸깍 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#click) · [승인 투명 원화](../../../art-concepts/br-character/click/click-fullbody-v15-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/click/basic-v05.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.

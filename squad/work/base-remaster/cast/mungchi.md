@@ -1509,4 +1509,4 @@ BR4 manifest 요청: 인연 확장형 5개는 공통 가이드 분량 예외 후
 
 ## BG3 도트 제작용 캐릭터 SD 원화
 
-[뭉치 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#mungchi) · [그룹 1의 뭉치(노란 목도리·확성기)](../../../art-concepts/bg3-sd-roster-v2/revision-v5/hero-front-1-v5.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.
+[뭉치 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#mungchi) · [승인 투명 원화](../../../art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/mungchi/basic-v05.png) · [전용 장비](../../../art-concepts/bg3-sd-roster-v2/heroes/mungchi/gear-v05.png) · [전투형](../../../art-concepts/bg3-sd-roster-v2/heroes/mungchi/combat-v05.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.

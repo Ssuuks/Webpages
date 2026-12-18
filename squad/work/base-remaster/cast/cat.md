@@ -1522,4 +1522,4 @@ originalLine: "밤. 진짜 불꽃놀이. 쪽지가 메모장을 덮는다. 「�
 
 ## BG3 도트 제작용 캐릭터 SD 원화
 
-[쪽지 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#cat) · [그룹 2의 쪽지(나무 석궁)](../../../art-concepts/bg3-sd-roster-v2/revision-v5/hero-front-2-v5.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.
+[쪽지 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#cat) · [승인 투명 원화](../../../art-concepts/br-character/cat/cat-fullbody-v14-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/cat/basic-v05-facefit.png) · [전용 장비](../../../art-concepts/bg3-sd-roster-v2/heroes/cat/gear-crossbow-v05.png) · [전투형](../../../art-concepts/bg3-sd-roster-v2/heroes/cat/combat-v05-facefit.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.

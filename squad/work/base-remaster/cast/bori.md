@@ -1607,4 +1607,4 @@ originalLine: "밤. 진짜 불꽃놀이. 보리가 명부를 덮고 지휘관 �
 
 ## BG3 도트 제작용 캐릭터 SD 원화
 
-[보리 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#bori) · [그룹 1의 보리(흰 간호모·붉은 하트 가방)](../../../art-concepts/bg3-sd-roster-v2/revision-v5/hero-front-1-v5.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.
+[보리 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#bori) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/bori/basic-v01.png) · [전용 무기 전투형 v2](../../../art-concepts/bg3-sd-roster-v2/heroes/bori/combat-v02.png). 무기 단독본은 위의 기존 v2를 재사용한다. 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.

@@ -1571,4 +1571,4 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ## BG3 도트 제작용 캐릭터 SD 원화
 
-[짤랑 참조 위치와 승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#puppy) · [위쪽 짤랑의 정면·후면 3/4](https://github.com/Ssuuks/Webpages/blob/a748d7322ff949b26eed9091787697e21864283e/squad/art-concepts/bg3-sd/puppy-click-v2.png). 무기·공구 원화와 별개이며 기존 Master/Clean, 서사 및 제품 연결은 그대로 유지한다.
+[짤랑 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#puppy) · [승인 투명 원화](../../../art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/puppy/basic-v05.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.
