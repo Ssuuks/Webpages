@@ -17,7 +17,7 @@ Claude의 원고 독해와 GPT의 첫 플레이를 **서로 독립된 검수**�
 ### 근거
 
 - **Claude 1차:** [정적 원고 독해 보고서](https://github.com/Ssuuks/Webpages/blob/85a718148f4ee5f70d0b6c4f341dcc00c0f47d9c/squad/NARRATIVE-FIRST-READ.md). 검토 대상도 main `ddb2ac3`: C1 L1~115의 메인·발견·합류 78장면, 선택 장면 228개 제외. 브라우저 실행 없음. 화면은 대장의 연결 키만 확인했으며 이미지 자체는 보지 않음.
-- **GPT 1차:** [main `ddb2ac3`](https://github.com/Ssuuks/Webpages/commit/ddb2ac381c81bdacceaf2ce2a171bfac0f36bc00), v2.113.28, 새 저장 모바일 Chromium 390×844. 타이틀→프롤로그→L1~L5와 L6 진입을 관찰. 전투 일부는 진행 목적의 내장 조작 보조; 이를 수동 플레이 판정으로 세지 않음. **L6~15·첫 마을은 진행 중**, Galaxy 실기기 미확인.
+- **GPT 1차:** [main `ddb2ac3`](https://github.com/Ssuuks/Webpages/commit/ddb2ac381c81bdacceaf2ce2a171bfac0f36bc00), v2.113.28, 새 저장 모바일 Chromium 390×844. 타이틀→프롤로그→L1~L10과 L11 진입을 관찰. [GPT 첫 플레이 기록](reviews/gpt/NARRATIVE-FIRST-PLAY.md). 전투 일부는 진행 목적의 내장 조작 보조; 이를 수동 플레이 판정으로 세지 않음. **L11~15·첫 마을은 진행 중**, Galaxy 실기기 미확인.
 - **현재 정본:** [시나리오](../../lore/SCENARIO.md), [캐릭터 원고](cast/), [미연결 원고 목록](VN-I02-OMISSIONS.md), [공개 연결 대장](narrative-intake.json), [제품 장면 카탈로그](../../assets/catalog/narrative-product.js). 원고·대장·화면이 다르면 각각 기록하고 어느 하나로 다른 증거를 대체하지 않는다.
 
 ## 판단 대기열
