@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "workId": "BG3-02/03",
-  "purpose": "production artwork, source artwork only",
+  "purpose": "approved BG3-02/03 soldier pixelization input; no runtime approval",
   "approvedBaseSheet": {
     "path": "approved-soldier-sd.png",
     "bytes": 1848400,
@@ -19,7 +19,7 @@
       "name": "기본 보병",
       "motion": "전방 조준·짧은 반동",
       "designSource": "approved-soldier-sd.png",
-      "state": "REVIEW_REQUIRED",
+      "state": "APPROVED_PIXEL_INPUT",
       "assets": {
         "frontNeutral": {
           "path": "infantry/front-neutral.png",
@@ -128,14 +128,14 @@
       "minVisibleMarginPx": 7,
       "frontMinVisibleMarginPx": 13,
       "roughHeelDifferencePxGeneratedOrder": [
-        16.0,
-        40.0,
-        9.0,
-        -11.0,
-        -12.0,
-        -26.0,
+        16,
+        40,
+        9,
+        -11,
+        -12,
+        -26,
         -0.7,
-        19.0
+        19
       ],
       "runtimeApplied": false,
       "originalBaseGitBlobSha": "a49e85aca653d663d8954c49500395046dc2fd0a",
@@ -153,7 +153,7 @@
       "name": "기관총병",
       "motion": "전방 조준·연속 반동",
       "designSource": "approved-soldier-sd.png",
-      "state": "REVIEW_REQUIRED",
+      "state": "APPROVED_PIXEL_INPUT",
       "assets": {
         "frontNeutral": {
           "path": "machine-gunner/front-neutral.png",
@@ -262,14 +262,14 @@
       "minVisibleMarginPx": 10,
       "frontMinVisibleMarginPx": 15,
       "roughHeelDifferencePxGeneratedOrder": [
-        50.0,
-        35.0,
-        0.0,
-        -50.0,
+        50,
+        35,
+        0,
+        -50,
         -52.5,
-        -27.0,
-        0.0,
-        50.0
+        -27,
+        0,
+        50
       ],
       "runtimeApplied": false,
       "rearActionSourceFrame1Based": 4,
@@ -280,7 +280,7 @@
       "name": "저격수",
       "motion": "정위쪽 조준·한 번 반동",
       "designSource": "approved-soldier-sd.png",
-      "state": "REVIEW_REQUIRED",
+      "state": "APPROVED_PIXEL_INPUT",
       "assets": {
         "frontNeutral": {
           "path": "marksman/front-neutral.png",
@@ -389,14 +389,14 @@
       "minVisibleMarginPx": 6,
       "frontMinVisibleMarginPx": 15,
       "roughHeelDifferencePxGeneratedOrder": [
-        56.0,
-        33.0,
-        2.0,
-        -47.0,
-        -52.0,
-        -22.0,
-        0.0,
-        54.0
+        56,
+        33,
+        2,
+        -47,
+        -52,
+        -22,
+        0,
+        54
       ],
       "runtimeApplied": false,
       "rearActionSourceFrame1Based": 4,
@@ -407,7 +407,7 @@
       "name": "화염병병",
       "motion": "전방 투척",
       "designSource": "approved-soldier-sd.png",
-      "state": "REVIEW_REQUIRED",
+      "state": "APPROVED_PIXEL_INPUT",
       "assets": {
         "frontNeutral": {
           "path": "flame/front-neutral.png",
@@ -516,13 +516,13 @@
       "minVisibleMarginPx": 9,
       "frontMinVisibleMarginPx": 13,
       "roughHeelDifferencePxGeneratedOrder": [
-        18.0,
-        9.0,
-        1.0,
-        -56.0,
-        -59.0,
-        -13.0,
-        1.0,
+        18,
+        9,
+        1,
+        -56,
+        -59,
+        -13,
+        1,
         57.9
       ],
       "runtimeApplied": false,
@@ -534,7 +534,7 @@
       "name": "의무병",
       "motion": "전방 붕대 지원",
       "designSource": "approved-soldier-sd.png",
-      "state": "REVIEW_REQUIRED",
+      "state": "APPROVED_PIXEL_INPUT",
       "assets": {
         "frontNeutral": {
           "path": "medic/front-neutral.png",
@@ -643,14 +643,14 @@
       "minVisibleMarginPx": 14,
       "frontMinVisibleMarginPx": 13,
       "roughHeelDifferencePxGeneratedOrder": [
-        47.0,
-        22.0,
-        3.0,
+        47,
+        22,
+        3,
         -40.8,
-        -26.0,
-        28.0,
-        3.0,
-        46.0
+        -26,
+        28,
+        3,
+        46
       ],
       "runtimeApplied": false,
       "rearActionSourceFrame1Based": 4,
@@ -661,7 +661,7 @@
       "name": "로켓병",
       "motion": "전방 조준·자세 고정",
       "designSource": "approved-soldier-sd.png",
-      "state": "REVIEW_REQUIRED",
+      "state": "APPROVED_PIXEL_INPUT",
       "assets": {
         "frontNeutral": {
           "path": "rocket/front-neutral.png",
@@ -771,18 +771,35 @@
       "frontMinVisibleMarginPx": 13,
       "roughHeelDifferencePxGeneratedOrder": [
         40.9,
-        18.0,
-        -1.0,
-        43.0,
-        -4.0,
-        -6.0,
-        0.0,
-        44.0
+        18,
+        -1,
+        43,
+        -4,
+        -6,
+        0,
+        44
       ],
       "runtimeApplied": false,
       "rearActionSourceFrame1Based": 4,
       "rearAction": "brace"
     }
   ],
-  "rearRevision": "v3-original-infantry-gun-recoil-only"
+  "rearRevision": "v3-original-infantry-gun-recoil-only",
+  "inputApproval": {
+    "state": "APPROVED_PIXEL_INPUT",
+    "lockedAt": "2026-12-18",
+    "artCommit": "396a20b907c9e94179f579cfc9e0fbf018fae997",
+    "assetKeys": [
+      "frontNeutral",
+      "frontAction",
+      "rearAdvance"
+    ],
+    "fallback": "HOLD_ON_MISSING_OR_SHA256_MISMATCH",
+    "previewOnly": [
+      "approved-soldier-sd.png",
+      "front-pair-source.png",
+      "soldier-motion-review.png",
+      "soldier-motion-review.gif"
+    ]
+  }
 }
