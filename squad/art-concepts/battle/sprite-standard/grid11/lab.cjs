@@ -27,7 +27,7 @@ async function run(){
        for(const [j,n] of poses.entries()){
          const to=group==='walk'?j:11+j
          g.clearRect(to*54,0,54,66)
-         g.drawImage(img,...meta[id][group].frames[n].rect,to*54,0,54,66)
+         g.drawImage(img,...meta.heroes[id][group].frames[n].rect,to*54,0,54,66)
        }
      }
      src.px.data=g.getImageData(0,0,canvas.width,66).data
