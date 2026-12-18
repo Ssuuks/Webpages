@@ -55,6 +55,16 @@ jobs:
             sleep 1
           done
           python squad/tests/hero-dot/browser.py
+      - name: Print captures as base64 (for review sessions that cannot download artifacts)
+        if: always()
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/hero-dot-review"
+          [ -d "$dir" ] || exit 0
+          echo "HERO_DOT_CAPTURE_BEGIN"
+          tar -C "$dir" -czf - . | base64 -w 0 | fold -w 16000
+          echo
+          echo "HERO_DOT_CAPTURE_END"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
