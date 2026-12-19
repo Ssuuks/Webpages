@@ -10,7 +10,7 @@ test('runtime definitions match approved sources + staged visuals',()=>{
  assert.equal(buildProduct(),read('assets/catalog/narrative-product.js'));
  const defs=productNarrativeDefinitions();
  assert.equal(defs.length,manifest.entries.length);
- assert.equal(defs.length,306);
+ assert.equal(defs.length,314);
  assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>e.source.approval==='VN-I02-user-approved-C1'));
  for(const d of defs){
   assert.equal(d.namespace,'narrative-scene');
@@ -38,9 +38,9 @@ test('source edits and duplicate or misaligned stage IDs fail closed',()=>{
  const bad=structuredClone(manifest);bad.entries[0].visuals.pop();
  assert.throws(()=>makeDefinitions(bad,read,()=>36,()=>{}),/Frame\/visual count mismatch/);
 });
-test('all 306 scenes use authored VN-I03 direction data in the product catalog',()=>{
+test('all 314 scenes use authored VN-I03 direction data in the product catalog',()=>{
  const defs=productNarrativeDefinitions();
- assert.equal(manifest.entries.length,306);
+ assert.equal(manifest.entries.length,314);
  assert.ok(manifest.entries.every(e=>e.visualDirection==='VN-I03'),manifest.entries.filter(e=>e.visualDirection!=='VN-I03').map(e=>e.id).join(', '));
  for(const e of manifest.entries){
   const def=defs.find(d=>d.id==='narrative-scene:'+e.id);
@@ -61,7 +61,7 @@ test('approved spoken lines survive parsing and cmd never receives a portrait sl
 test('scenario production notes stay out of runtime dialogue while neighboring narration remains',()=>{
  const frameText=id=>productNarrativeDefinitions().find(d=>d.id==='narrative-scene:'+id).data.frames.map(f=>f.text).join('\n');
  const cases=[
-  ['dawn1_2','대왕 빙수가 근무 자리를 지킨다.'],
+  ['dawn1_2','빙수가 길을 비키고, 회전하던 레이더가 느려진다.'],
   ['c1p03_ep7','이번엔 먹을 거 찾으러 가자!'],
   ['c1p04_ep6','이슬이 잠깐 멈칫한다.'],
   ['c1p04_ep8','이슬이 모루 옆에 붙어 걸어간다. 뒤로 깨끗해진 추모비.'],
@@ -101,7 +101,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,1308);
+ assert.equal(frames.length,1309);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -214,7 +214,7 @@ test('P03 L15 stages the approved encounter before the battle and outcome before
   assert.equal(post.trigger,'after');
   assert.deepEqual(post.condition,condition(eq('trigger-cycle',1),eq('max-cleared-level',50)));
  }
- assert.deepEqual(outcome.frames.map(f=>f.text),['통로와 방어 장비는 확보했지만 도시는 아직 폐허 속에 있다. 금관 파괴와 최종 결착은 일어나지 않았다.']);
+ assert.deepEqual(outcome.frames.map(f=>f.text),['통로와 방어 장비는 확보했지만 도시는 아직 폐허 속에 있다. 도시 안쪽에는 아직 와장창이 남아 있다.']);
  assert.match(returnScene.frames[0].text,/방어 장비와 자재를 확보하고 귀환/);
  assert.ok(outcome.priority<returnScene.priority);
 });
@@ -228,4 +228,56 @@ test('the Mungchi WebP is staged once, on the matching acquisition story line',(
  assert.match(frames[0][1].text,/여기 자리 있어/);
  assert.equal(frames[0][1].visual.actors[0].art,'clean:mungchi');
  assert.equal(frames[0][1].visual.cgMotionPresentation,'inset');
+});
+
+test('C01 reveals, joins, and authored camp replies obey their revised boundaries',()=>{
+ const definitions=productNarrativeDefinitions();
+ const s=id=>definitions.find(d=>d.id==='narrative-scene:'+id).data;
+ const t=id=>s(id).frames.map(f=>f.text).join('\n');
+ const value=(id,key)=>s(id).condition.children.find(x=>x.metric?.kind===key)?.value;
+ const pairs=[
+  [35,'c1p02_bingsu_before','dawn1_2'],
+  [40,'c1p03_cat_before','br_cat_discover'],
+  [66,'c1p04_ep4','c1p04_infirmary_after'],
+  [71,'c1p04_ep5','c1p04_scout_after'],
+  [95,'c1p05_ep5','c1p05_ep6'],
+  [106,'c1p06_ep4','c1p06_theatre_after'],
+  [110,'c1p06_memory_before','confession'],
+ ];
+ for(const [L,pre,post] of pairs){
+  assert.equal(s(pre).trigger,'card',pre);
+  assert.equal(value(pre,'trigger-level'),L,pre);
+  assert.equal(s(post).trigger,'after',post);
+  assert.equal(value(post,'max-cleared-level'),L,post);
+ }
+ assert.doesNotMatch(t('br_p06_empty_costume'),/빈 탈|안은 비어|쓰러지고 탈/);
+ assert.match(t('c1p06_empty_costume_after'),/안은 비어 있다/);
+ assert.equal(value('c1p06_empty_costume_after','max-cleared-level'),115);
+ assert.ok(s('c1p06_empty_costume_after').priority<s('ending1').priority&&s('ending1').priority<s('c1p06_ep9').priority);
+ assert.doesNotMatch(t('dawn1_4'),/41|마흔한/);
+ assert.match(t('dawn1_4'),/이름들이 새겨져/);
+ assert.ok(definitions.every(d=>d.data.frames.every(f=>!f.text.includes('금관'))));
+ assert.ok(s('dawn1_1').frames[1].visual.actors.some(a=>a.who==='urak'));
+ assert.deepEqual(s('dawn1_1').frames[2].visual.actors,[]);
+ for(const [mate,join,follow] of [
+  ['nabi','join_nabi','c1p02_nabi_training'],
+  ['penguin','br_penguin_join','c1p02_ep3'],
+  ['sprite','join_sprite','c1p04_ep3'],
+ ]){
+  assert.equal(value(follow,'trigger-event'),'join:'+mate);
+  assert.deepEqual(s(follow).condition,s(join).condition);
+  assert.ok(s(join).priority<s(follow).priority);
+ }
+ const camp=(mate,n)=>s('br_'+mate+'_camp_0'+n).camp.choices;
+ for(let n=1;n<=3;n++){
+  const answers=camp('penguin',n);
+  assert.equal(answers.length,2);
+  assert.deepEqual(answers.map(x=>x.big),[true,false]);
+  assert.ok(answers.every(c=>c.reply&&!c.choice.includes('번째 답변')));
+ }
+ assert.equal(camp('penguin',3)[0].reply,'…약속이에요. 오버.');
+ assert.doesNotMatch(t('br_cat_bond_03'),/직접 쳤|경위서는 제가|사상자 없음/);
+ assert.ok(camp('cat',3).every(x=>!/경위서|사상자 없음/.test(x.reply)));
+ assert.match(t('join_fox'),/주민을 부축한다/);
+ assert.doesNotMatch(t('join_fox'),/배고프죠|국밥/);
 });

@@ -4379,7 +4379,7 @@ async function finishNow(onWriteFailure) {
   $('resUpg').hidden = beforeVillage;
   // Restore the existing result action, distinct from the immediate next-level action.
   $('resMenu').hidden = beforeVillage && (firstSettle || lastWin);
-  $('resMenu').firstChild.textContent = beforeVillage ? '출격 화면으로' : '마을로';
+  $('resMenu').firstChild.textContent = beforeVillage ? (won && L === 5 ? '출격 준비 · 대장 선택' : '출격 화면으로') : '마을로';
   showHudCoins(data.coins);
   hudCache = '';
   markTownDot();

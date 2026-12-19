@@ -39,6 +39,12 @@ with sync_playwright() as pw:
     return a.view().parts;
   }""")
   page.goto(base,wait_until='domcontentloaded')
+  phase="id=>window.__squad?.app.game().app.sceneSession?.occurrenceId===id"
+  empty='narrative-scene:c1p06_empty_costume_after'
+  page.wait_for_function(phase,arg=empty,timeout=18000)
+  expect(page.locator('#storyVN .vn-text')).to_contain_text('안은 비어 있다')
+  assert page.evaluate("window.__squad.data.parts")==parts
+  page.get_by_role('button',name='건너뛰기',exact=True).tap()
   get="window.__squad?.app.game().app.sceneSession?.occurrenceId==='ending1'"
   page.wait_for_function(get,timeout=18000)
   assert page.evaluate("window.__squad.data.parts")==parts
@@ -61,6 +67,8 @@ with sync_playwright() as pw:
           page.wait_for_function("i=>window.__squad?.app.game().app.sceneSession?.cursor===i",arg=i+1)
   else:
     page.get_by_role('button',name='건너뛰기',exact=True).tap()
+  page.wait_for_function(phase,arg='narrative-scene:c1p06_ep9',timeout=18000)
+  page.get_by_role('button',name='건너뛰기',exact=True).tap()
   expect(page.locator('#scrEnding')).to_be_visible()
   expect(page.locator('#endNextInfo')).to_contain_text('준비 중')
   expect(page.locator('#endNext')).to_have_text('마을로')
