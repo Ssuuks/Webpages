@@ -617,12 +617,12 @@ test('BT-C: real C1 campaign launches the selected bosses; non-campaign modes re
   assert.equal(b.view().boss?.def,'bboss:mid-lost-giant');
 });
 
-// Suppress only the presentation event, not terminal battle or settlement facts.
-test('BT-C: non-final named wins omit death animation/audio; midboss and final wins keep it',async()=>{
+// The approved boss burst is presentation-only; verify actual terminal and settlement facts too.
+test('BT-C: a real boss defeat emits one presentation cue including non-final named wins',async()=>{
   const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
-  const cases=[[1,1,'campaign',true],[5,1,'campaign',false],[10,1,'campaign',false],[15,1,'campaign',true],
-    [71,1,'campaign',false],[106,1,'campaign',false],[5,1,'attract',true],[5,2,'learning',true]];
-  for(const [L,cycle,kind,death] of cases){
+  const cases=[[1,1,'campaign'],[5,1,'campaign'],[10,1,'campaign'],[15,1,'campaign'],
+    [71,1,'campaign'],[106,1,'campaign'],[5,1,'attract'],[5,2,'learning']];
+  for(const [L,cycle,kind] of cases){
     const base=prepareLevel(L,cycle);
     const level={...base,arenaZ:0,bossHp:1,rows:[],foes:[],props:[],saws:[],rocks:[],mines:[],divs:[],lanes:[],pads:[],winds:[],fires:[]};
     const b=createCampaignSession({content,runId:'boss-ending:'+L+':'+cycle+':'+kind,level,kind,biome:biomeOf(L).id,bossGap:6,start:300});
@@ -637,7 +637,10 @@ test('BT-C: non-final named wins omit death animation/audio; midboss and final w
     // The terminal runtime removes the defeated entity; the presentation retains its identity.
     if(L===15&&cycle===1&&kind==='campaign')assert.equal(screen.boss?.def,'bboss:desert-king');
     assert.equal(b.settlementFacts()?.outcome,'won','settlement L'+L);
-    assert.equal(deathEvents,death?1:0,'presentation L'+L+' '+kind);
+    assert.equal(b.view().cause,'boss','terminal cause L'+L+' '+kind);
+    assert.equal(deathEvents,1,'presentation L'+L+' '+kind);
+    syncCampaignView(screen,b,{events:true});
+    assert.equal(screen.ev.filter(e=>e.t==='bossDead').length,0,'re-sync L'+L+' '+kind);
     assert.equal(screen.phase,'won');
   }
 });

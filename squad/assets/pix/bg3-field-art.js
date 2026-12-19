@@ -14,6 +14,13 @@ export function cageHeadBadge(cx, hpTop, iconW, iconH, cssPer, cssSize = 25) {
   // Two-dot outline and one-dot pointer leave a further two dots above hpTop.
   return {x, y: Math.floor(hpTop) - h - 5, w, h};
 }
+// Fits the full 40×64 front cell inside the cage's front plane, avoiding its right wall.
+export function cageCaptiveRect(x,y,w,h) {
+  if (w<3 || h<3) return null;
+  const bodyH=Math.min(h*.82,w*.64*64/40), bodyW=bodyH*40/64;
+  return [Math.round(x+w*.35-bodyW/2),Math.round(y+h*.90-bodyH),
+    Math.max(1,Math.round(bodyW)),Math.max(1,Math.round(bodyH))];
+}
 const loaded = new Map();
 // Bake once at atlas load: recolor only chroma, preserving shading, trim and alpha.
 const GATE_RECOLORS = {
