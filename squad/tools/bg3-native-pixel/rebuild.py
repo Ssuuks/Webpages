@@ -50,7 +50,7 @@ def profile(group,id):
  if group=='soldier': return (64,52)
  if group=='vehicle': return {'tractor':(76,56),'tank':(94,72),'walker':(94,78)}[id]
  if group=='enemy':
-  return (76,66) if id in ('brute','split','cannon','cart') else (64,52)
+  return (76,66) if id in ('brute','split','mole','bomb') else (64,52)
  if group=='boss-mid':return (94,76)
  if group=='boss-named':return (118,96) if id.endswith('-king') else (106,86)
  raise ValueError(group)

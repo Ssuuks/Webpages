@@ -3,6 +3,38 @@
 import {AMMO_IDS2} from '../roster.js';
 import {ammoUnlockRegion} from '../c1.js';
 
+import { heroGrowthRole } from '../battle/growth.js';
+
+const growthHero = s => heroGrowthRole(s.hero?.id ? 'bhero:'+s.hero.id : null);
+export const growthOfferCard = kind => kind === 'growth-body' || kind === 'growth-hero';
+export function growthOffer(s, legacy, count, maxSpecial) {
+  if (!s.endless.growthV3) return legacy;
+  // The original generator returns a dedicated relic-only offer, never a mixed pool.
+  // A stray relic record cannot replace a normal growth offer.
+  if (legacy.length && legacy.every(c=>c.k==='relic')) return legacy;
+  const retained=legacy.flatMap(c=>{
+    if (c.k==='men' || c.k==='relic' || growthOfferCard(c.k)) return [];
+    if (c.k!=='unit') return [c];
+    const existing=s.squad.sp.find(x=>x.k===c.u);
+    if (existing && existing.lv>=Math.min(10,maxSpecial)) return [];
+    return [{k:'unit',u:c.u,n:1}];
+  });
+  const body={k:'growth-body'};
+  const hero=growthHero(s) ? {k:'growth-hero'} : null;
+  // Always offer a body pick; give the special its own place before older bonuses.
+  const unit=retained.find(c=>c.k==='unit');
+  const old=retained.filter(c=>c!==unit);
+  // On alternating offers, keep an existing ammo/upgrade choice in rotation.
+  const secondary=[...(unit?[unit]:[]),...(hero?[hero]:[])];
+  if (count>=3 && old.length && secondary.length===2 && (s.endless.seg+(s.endless.bld?.rrn??0))%2===0)
+    secondary.splice(1,0,old.shift());
+  return [body,...secondary,...old].slice(0,count);
+}
+export function allowGrowthOfferCard(s,k) {
+  if (!s.endless.growthV3) return !growthOfferCard(k);
+  return k!=='men' && (k!=='growth-hero' || growthHero(s)!==null);
+}
+
 export function modeNewEndless(opt,{START_N,CARD,learnList,buildSegment,FLAME_ON,bldFe,newGame,AMMO,FX_BASE_LV,relicList,RELICS,BUILD,RELIC,newBld,GUNS,LAB_RUN,LAB,lvNext,tierMax,LV_SANE,finFireLv,relicSeg,resOf}) {
   const seed = (opt.seed >>> 0) || 1;
   const unl = Math.max(0, Math.min(CARD.stageMax, Math.floor(Number(opt.unl) || 0)));
@@ -207,6 +239,7 @@ export function modeRerollCards(s,{bldOf,makeOffer}) {
 export function modePickCardB(s,i,opt,{clamp,cardInfo,tierMax,addSpecial,enhAdd,manualPick,spLv,spLvMax,fxFull,fxDropOf,fxReplace,fxCan,fxAdd,relicCan,relicAdd,lvNext,pickName,emit,makeOffer,startSegmentB,BUILD}) {
   const e = s.endless, B = e.bld, q = s.squad;
   const c = e.offer[clamp(Math.floor(Number(i) || 0), 0, e.offer.length - 1)];
+  if (!allowGrowthOfferCard(s,c.k)) return false;
   if (e.sup && e.sup.legend > 0 && e.offer.some((o) => o.sup)) e.sup.legend--;   // 전설 보급은 그 카드를 띄운 묶음에서 쓴 것으로
   s.ev.length = 0;
   e.offer = null;
@@ -214,7 +247,10 @@ export function modePickCardB(s,i,opt,{clamp,cardInfo,tierMax,addSpecial,enhAdd,
   const n = Math.max(1, c.n | 0);
   let again = false;
   if (c.k === 'gun') q.tier = Math.min(tierMax(s), q.tier + n);   // 총 ★ +n(상한까지)
-  else if (c.k === 'unit') { addSpecial(s, c.u, 'card', q.x, q.z); enhAdd(B, c.u, n); manualPick(s, B, c.u, () => { if ((spLv(q, c.u) || 0) < spLvMax(s)) addSpecial(s, c.u, 'card', q.x, q.z); }); }   // 레벨 +1, 희귀·전설이면 강화(등급은 레벨 수가 아니라 강화)
+  else if (c.k === 'unit') {
+    addSpecial(s, c.u, 'card', q.x, q.z);
+    if (!e.growthV3) { enhAdd(B, c.u, n); manualPick(s, B, c.u, () => { if ((spLv(q, c.u) || 0) < spLvMax(s)) addSpecial(s, c.u, 'card', q.x, q.z); }); }
+  }   // 레벨 +1, 희귀·전설이면 강화(등급은 레벨 수가 아니라 강화)
   else if (c.k === 'fx') { if (fxFull(s, c.a)) { const d = fxDropOf(s, opt && opt.drop); if (d) fxReplace(s, d, c.a); }   // 44절: 칸이 찼으면 opt.drop(없으면 가장 낮은 레벨)과 바꾼다
     if (fxCan(s, c.a)) fxAdd(s, c.a, 'card', q.x, q.z); enhAdd(B, c.a, n); manualPick(s, B, c.a, () => { if (fxCan(s, c.a)) fxAdd(s, c.a, 'card', q.x, q.z); }); }
   else if (c.k === 'curse') { B.curse = BUILD.curse.mul; B.more += BUILD.curse.more; }

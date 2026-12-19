@@ -4,6 +4,7 @@ from playwright.sync_api import expect, sync_playwright
 
 base = os.getenv('VN_PRODUCT_URL', 'http://127.0.0.1:8098/squad/')
 clip_name = 'story-moru-first-meeting-v10.webp'
+backdrop_name = 'p01-rescue-cg-v01.webp'
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE'), args=['--no-sandbox'])
     for width, height in [(390, 844), (320, 568)]:
@@ -52,21 +53,39 @@ with sync_playwright() as pw:
         assert not requests
         player = page.locator('#storyVN')
         clip = player.locator('.vn-clip')
+        backdrop = player.locator('.vn-clip-backdrop')
+        expect(backdrop).to_have_count(0)
         player.locator('[data-vn=next]').tap()
         expect(line).to_contain_text('좀비가 나가떨어진다.')
         expect(player.locator('.vn-actor')).to_be_visible()
         assert not requests
+        expect(backdrop).to_have_count(0)
         pattern = '**/'+clip_name
         page.route(pattern, lambda route: route.abort())
         with page.expect_event('requestfailed', predicate=lambda r: r.url.endswith('/'+clip_name)):
             page.emulate_media(reduced_motion='no-preference')
         expect(clip).to_have_count(0)
+        expect(backdrop).to_have_count(0)
         expect(player.locator('.vn-actor')).to_be_visible()
         page.unroute(pattern)
+        if width == 390:
+            # A failed still must not stop v10 or leave the ordinary art obscured.
+            backdrop_pattern = '**/'+backdrop_name
+            page.route(backdrop_pattern, lambda route: route.abort())
+            page.reload(wait_until='domcontentloaded')
+            page.wait_for_function("window.__squad?.mode === 'landing'")
+            if start.is_visible(): start.tap()
+            expect(clip).to_be_visible()
+            expect(backdrop).to_have_count(0)
+            expect(player.locator('.vn-clip-framed')).to_have_count(0)
+            page.unroute(backdrop_pattern)
         page.reload(wait_until='domcontentloaded')
         page.wait_for_function("window.__squad?.mode === 'landing'")
         if start.is_visible(): start.tap()
         expect(clip).to_be_visible()
+        expect(backdrop).to_be_visible()
+        assert backdrop.evaluate('img => img.naturalWidth') == 768
+        assert clip.evaluate('el => el.getBoundingClientRect().width / el.parentElement.getBoundingClientRect().width') < 0.72
         # Bottom 120/640 band is cropped: the box shows the top 360x520 of the 360x640 source.
         size = clip.evaluate('box => {const img=box.querySelector("img"),r=box.getBoundingClientRect(),i=img.getBoundingClientRect();return [img.naturalWidth,img.naturalHeight,Math.round(1000*r.width/r.height),Math.round(1000*r.height/i.height),i.top===r.top]}')
         assert size[:2] == [360,640] and abs(size[2]-692) <= 3 and abs(size[3]-812) <= 3 and size[4], size
@@ -80,8 +99,9 @@ with sync_playwright() as pw:
             if os.getenv('VN_MORU_SCREENSHOT'):
                 page.screenshot(path=os.environ['VN_MORU_SCREENSHOT'])
         player.locator('[data-vn=next]').tap()
-        expect(line).to_contain_text('국밥')
+        expect(line).to_contain_text('주민을 부축한다')
         expect(clip).to_have_count(0)
+        expect(backdrop).to_have_count(0)
         # Skip still exits the normal story. The optional overlay owns no state.
         player.locator('[data-vn=skip]').tap()
         page.wait_for_function("window.__squad?.app.game().app.sceneSession?.occurrenceId !== "+repr(outcome))

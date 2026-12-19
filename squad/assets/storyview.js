@@ -10,7 +10,7 @@ import { maxCycle } from './store.js';
 import { SCENE_ART, SCENE_CUTS, sceneBackground } from './settlementart.js';
 import { worldOf } from './c1.js';
 import { mountVN } from './vn-player.js';
-import { JOIN_ART } from './join-art.js';
+import {JOIN_ART, JOIN_SCENE_MOTION} from './join-art.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -26,7 +26,9 @@ const VN_ART = {
     'camp', 'prologue-awakening', 'mungchi-join-motion', 'mask', 'town-plaza', 'town-hq', 'town-campfire', 'procession', 'campfire', 'festival', 'dawn',
   ])].map(key => [key, `./assets/town/story-${key}.webp`])),
   mungchi: JOIN_ART.mungchi.still,
-  'scene.c1-p01.join.fox.cg.motion': Object.freeze({clip:'./assets/town/story-moru-first-meeting-v10.webp',cut:120/640}),
+  'mungchi-join-motion': JOIN_SCENE_MOTION.mungchi.clip,
+  'scene.c1-p01.join.fox.cg.motion': JOIN_SCENE_MOTION.fox,
+  'scene.c1-p01.join.fox.cg.motion-backdrop': './art-concepts/br-character/moru-sol/p01-rescue-cg-v01.webp',
 };
 
 // Ordinary C1 story beats share the VN screen; tapes, rewards and C2 retain

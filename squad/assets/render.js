@@ -1099,7 +1099,7 @@ export function createRenderer(cvs, opt = {}) {
     return r.ok ? r.img : null;
   }
   let bossCut = null;    // 보스 등장 띠 { t }
-  let tagL = -1, tagCycle = 1, bossTag = '', shownBossDef = null, bossBandOf = null, bossTitle = null, bossTitleKey = '';   // 이 레벨의 보스 등급과 미리 그린 이름 띠
+  let tagL = -1, tagCycle = 1, tagOutsideCampaign = false, bossTag = '', shownBossDef = null, bossBandOf = null, bossTitle = null, bossTitleKey = '';   // 이 레벨의 보스 등급과 미리 그린 이름 띠
   let lookNext = 3;
   const SPAWN_CAP = 160;
   let spawnBudget = SPAWN_CAP;   // 그리기 한 번(+그 뒤 이벤트)에 새로 띄우는 파편 수 상한 — 폭발이 한꺼번에 터져도 프레임이 튀지 않게(V5)
@@ -3327,8 +3327,9 @@ export function createRenderer(cvs, opt = {}) {
     ctx.fillRect(Math.round(P.x) - 1, Math.round(P.y - P.s * 0.7), 2, Math.round(P.s * 0.7));
     if (a < 1) ctx.globalAlpha = a;
     const sawY=P.y-Math.round(P.s*0.15);
-    if(!fieldArt.sprite(ctx,'saw',P.x,sawY,Math.max(2,P.s*1.4),Math.max(2,P.s*1.6),false,reduce?0:time*10)){
-      atlas.draw(ctx, 'saw', ((time * 30) | 0) & 3, P.x, sawY, 0, '', projectedScale(want, 0.5));
+    if(!fieldArt.saw(ctx,P.x,sawY,Math.max(2,P.s*1.4),time,reduce)){
+      if (reduce) atlas.draw(ctx, 'saw', 0, P.x, sawY, 0, '', projectedScale(want, 0.5));
+      else atlas.draw(ctx, 'saw', ((time * 30) | 0) & 3, P.x, sawY, 0, '', projectedScale(want, 0.5));
     }
     ctx.globalAlpha = 1;
   }
@@ -3415,7 +3416,8 @@ export function createRenderer(cvs, opt = {}) {
     // Keep the authored body through the attack. The existing tell and jump arc stay authoritative.
     const nativeFoeFrame = tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
       : f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0;
-    const rr = rollingArt || (pxFoe ? atlas.draw(ctx,pxFoe,nativeFoeFrame,pxs,pys,0,white?'white':'',scale)
+    // Native HD3 is authored at display scale 1; legacy fallbacks keep their projected sizing.
+    const rr = rollingArt || (pxFoe ? atlas.draw(ctx,pxFoe,nativeFoeFrame,pxs,pys,0,white?'white':'',1)
       : atlas.draw(ctx, sheet, fr, pxs, pys, 0, white ? 'white' : ALT3[f.seed % 3], scale));
     if (burning && st < 2) {
       // 타는 좀비: 몸 아래쪽에 불꽃 혀 두 개가 엇갈려 일렁인다(가까운 단계만 — 먼 것은 바닥 불꽃으로 충분하다)
@@ -3688,7 +3690,8 @@ export function createRenderer(cvs, opt = {}) {
     const nativeBossFrame = b.hp<=0 ? 0 : chargePose?.travelling ? ((s.t*20)|0)&7 : chargePose ? 0 : b.dash?.go ? ((s.t*16)|0)&7
       : heldBoss ? (fr===5?4:fr===4?2:0) : ((s.t*8)|0)&7;
     const bossSource=pxBoss?hdSrc.get(pxBoss):null;
-    const nativeBossScale = scale * (sh.frames[0][0].h-2) / Math.max(1,bossSource?.inkHeight??(sh.frames[0][0].h-2));
+    // Do not normalize native art against legacy sheets or ink height. Preserve pose and planted feet.
+    const nativeBossScale = 1;
     const footOffset = bossSource?.inkBottom?.[nativeBossFrame] ?? 0;
     const nativeBossY = py - footOffset*nativeBossScale;
     const collapse = !reduce&&b.hp<=0&&bossDeath ? Math.max(.36,1-Math.max(0,(dt0-.16)/.85)*.64) : (chargePose?.squash ?? 1);
@@ -5087,19 +5090,21 @@ export function createRenderer(cvs, opt = {}) {
         teleEdge(poly);
         continue;
       }
-      // 바탕: 맞을 자리 전체(옅게)
-      ctx.fillStyle = '#FF4659'; ctx.globalAlpha = 0.14;
+      // Keep the charge warning distinguishable from a slam; the telegraph shape is unchanged.
+      const charge = t.source === 'boss' && t.kind === 'charge';
+      const warnColor = charge ? BAND_COL.charge.fill : '#FF4659';
+      ctx.fillStyle = warnColor; ctx.globalAlpha = 0.14;
       if (telePath(poly, 0.02)) ctx.fill();
       // 차오르는 채움: 원은 가운데에서, 선·부채꼴은 보스 쪽에서 바깥으로
       if (u > 0.02) {
         const grow = telegraphOutline({ ...t, radius: (t.radius ?? 0) * u, length: (t.length ?? 0) * u });
-        if (grow.length >= 3) { ctx.fillStyle = '#FF2E48'; ctx.globalAlpha = 0.2 + 0.25 * u; if (telePath(grow, 0.025)) ctx.fill(); }
+        if (grow.length >= 3) { ctx.fillStyle = charge ? warnColor : '#FF2E48'; ctx.globalAlpha = 0.2 + 0.25 * u; if (telePath(grow, 0.025)) ctx.fill(); }
       }
       ctx.restore();
       // 테두리: 남은 시간이 짧을수록 빨리 깜빡이고 마지막 0.25초는 흰빛으로 켜져 있다
       const per = left > 0.6 ? 0.36 : left > 0.25 ? 0.16 : 0;
       const on = per === 0 || ((now / per) | 0) % 2 === 0;
-      ctx.fillStyle = per === 0 ? '#FFF1F3' : on ? '#FF4659' : '#7A1E2A';
+      ctx.fillStyle = per === 0 ? (charge ? BAND_COL.charge.edge : '#FFF1F3') : on ? warnColor : charge ? BAND_COL.charge.arDark : '#7A1E2A';
       teleEdge(poly);
     }
     // 맞는 순간: 같은 모양이 흰빛으로 번쩍 → 빨강으로 사라진다(0.35초)
@@ -5457,14 +5462,14 @@ export function createRenderer(cvs, opt = {}) {
   /* bossBand의 이름·칭호·등장 대사를 쉬는 틈에 미리 그린다 */
   function renderBossTitle() {
     if (typeof document === 'undefined' || !cssW || tagL < 1) return;
-    const fromStory = bossBandOf ? bossBandOf(tagCycle, tagL, bossTag, shownBossDef) : null;
+    const fromStory = bossBandOf ? bossBandOf(tagCycle, tagL, bossTag, shownBossDef, tagOutsideCampaign) : null;
     const bio = biomeOf(tagL).boss;
     const band = fromStory
       ? { ...fromStory, line: tagCycle === 2 && tagL === 60 ? fromStory.line : (BOSS_TIER[bossTag]?.line || fromStory.line) }
       : bio ? { name: bossNameOf(tagL, bossTag), title: bio.title, line: BOSS_TIER[bossTag]?.line || bio.line } : null;
     if (!band) return;
     const { big, small } = titleFont();
-    const key = tagCycle + '|' + tagL + '|' + shownBossDef + '|' + big + '|' + dpr;
+    const key = tagCycle + '|' + tagL + '|' + tagOutsideCampaign + '|' + shownBossDef + '|' + big + '|' + dpr;
     if (key === bossTitleKey) return;
     bossTitleKey = key;
     const c = mkCanvas(1, 1);
@@ -5800,9 +5805,9 @@ export function createRenderer(cvs, opt = {}) {
     curBid = biomeOf(s.L || 1).id;
     if (curBid !== touchedBid) { touchedBid = curBid; biomeCache.touch(curBid); }   // 그리는 지역 = 가장 최근에 쓴 지역(비우기 차례)
     const cycle = s.cyc || 1;
-    const liveBossDef=s.boss?.def??null;
-    if ((s.L || 1) !== tagL || cycle !== tagCycle || liveBossDef !== shownBossDef) {
-      tagL = s.L || 1; tagCycle = cycle; shownBossDef=liveBossDef; bossTag = levelTag(tagL, cycle).tag;
+    const liveBossDef=s.boss?.def??null, outsideCampaign=!!s.endless||s.mode==='raid';
+    if ((s.L || 1) !== tagL || cycle !== tagCycle || outsideCampaign !== tagOutsideCampaign || liveBossDef !== shownBossDef) {
+      tagL = s.L || 1; tagCycle = cycle; tagOutsideCampaign = outsideCampaign; shownBossDef=liveBossDef; bossTag = levelTag(tagL, cycle).tag;
       if(liveBossDef) renderBossTitle(); else idle(renderBossTitle);
     }
     const bio = BIOME[curBid] || BIOME.desert;

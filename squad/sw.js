@@ -1,10 +1,11 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.113.40';
+const VERSION = 'squad-v2.114.2';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/town/story-prologue-awakening.webp',
   // Native HD3 base sprites and regional boss candidates, same offline paths.
   './assets/pix/bg3-native-roster.js',
+  './assets/pix/bg3-line-pass.js',
   './assets/pix/native-actors/soldier-infantry-8x1.png',
   './assets/pix/native-actors/soldier-machine-gunner-8x1.png',
   './assets/pix/native-actors/soldier-marksman-8x1.png',
@@ -190,12 +191,14 @@ const SHELL = [
   './assets/battle/product.js',
   './assets/mode/campaign.js', './assets/mode/defense.js', './assets/mode/endless.js',
   './assets/battle/campaign-session.js',
+  './assets/battle/stage-routes.js',
   './assets/battle/campaign-view.js', './assets/battle/drag-input.js',
   './assets/battle/raid-session.js',
   './assets/battle/endless-product.js', './assets/battle/endless-session.js',
   './assets/battle/endless-ledger.js', './assets/battle/endless-loadout.js',
   './assets/battle/telegraph-view.js',
   './assets/battle/runtime.js',
+  './assets/battle/growth.js',
   './assets/battle/squad.js',
   './assets/battle/forces.js',
   './assets/battle/foes.js',
@@ -265,6 +268,7 @@ const TOWN_PLATES = new Set([
   './assets/town/scene-tent.webp', './assets/town/scene-wood.webp',
   './assets/town/scene-stone.webp', './assets/town/scene-steel.webp',
   './assets/town/story-moru-first-meeting-v10.webp',
+  './art-concepts/br-character/moru-sol/p01-rescue-cg-v01.webp',
   './assets/town/story-mungchi-join-motion.webp', // On demand after the join scene unlocks.
 ].map((path) => new URL(path, self.registration.scope).href));
 const DEV_VN = new URL('./dev/vn', self.registration.scope).pathname;

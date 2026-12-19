@@ -40,6 +40,7 @@ jobs:
             sleep 1
           done
           python squad/tests/ar-bg3/browser.py
+          python squad/tests/ar-bg3/native-art-browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

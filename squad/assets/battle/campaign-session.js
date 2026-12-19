@@ -4,15 +4,67 @@ import {createBattle, restoreBattle} from './runtime.js';
 import {questFactsFromBattle} from './campaign-quest-facts.js';
 import {productRequiredAhead, projectWeaponModifiers,CAMPAIGN_CRATE_RANK,supportCoinMultiplier,bossGrade,bodyWeaponId} from './product.js';
 import {nice} from '../kernel/math.js';
-import {c1BossDef} from '../c1.js';
+import {c1BossDef, c1GrowthPilotOpening} from '../c1.js';
 import {LANES} from './terrain.js';
 import {MAX_N, ROAD} from './geometry.js';
 import {MAX_MAGNITUDE, MAX_RATE} from './l2/engine.js';
+import {hash} from '../kernel/hash.js';
+import {STAGE_ROUTES} from './stage-routes.js';
 
 export const CAMPAIGN_SESSION_VERSION = 2;
+
+/* Approved stage routes (generated data, see stage-routes.js). A route replaces only the road to the
+ * existing boss: geometry, foe placement, traps and gates. Stage ID, boss, narrative, joins and unlocks
+ * are not route fields. The fingerprint pins the generated base, so a re-generated base never takes a stale route. */
+export const STAGE_ROUTE_KEYS = Object.freeze(['arenaZ','stopZ','rows','foes','props','saws','rocks','mines','fires','pads','winds','divs','lanes','marks','flames','nextId']);
+const FINGERPRINT_KEYS = Object.freeze(['L','cycle','speed','par','learn',...STAGE_ROUTE_KEYS]);
+export const STAGE_ROUTE_SCOPES = Object.freeze(['growthV3','all']);
+export function stageRouteFingerprint(level) {
+  const o={};
+  for (const k of FINGERPRINT_KEYS) if (level[k]!==undefined) o[k]=level[k];
+  return hash(JSON.stringify(o)).toString(16).padStart(8,'0');
+}
+export const stageRouteKey = (L,cycle=1) => (cycle??1)+':'+L;
+/** Approval id: the routed level and the scope it is approved for. A scope change is a new candidate to approve. */
+export const stageRouteApprovalId = (routedFingerprint, scope) => hash(routedFingerprint+'|'+scope).toString(16).padStart(8,'0');
+/** Main-story level for a sortie: the approved route when this sortie reads it, otherwise the level unchanged.
+ *  The simulator passes its own `routes` table through this same function. */
+export function mainStoryLevel(level,{kind='campaign',growthV3=false,routes=STAGE_ROUTES}={}) {
+  if (kind!=='campaign') return level;
+  const route=routes[stageRouteKey(level.L,level.cycle)];
+  if (!route||typeof route!=='object'||!STAGE_ROUTE_SCOPES.includes(route.scope)||(route.scope==='growthV3'&&!growthV3)) return level;
+  if (!route.patch||typeof route.patch!=='object'||Array.isArray(route.patch)) return level; // damaged data is never read
+  if (stageRouteApprovalId(route.routed,route.scope)!==route.candidate) return level; // scope edited without re-approval
+  if (stageRouteFingerprint(level)!==route.base) return level; // custom/candidate or already-routed level
+  const out=structuredClone(level);
+  for (const k of Object.keys(route.patch)) {
+    if (!STAGE_ROUTE_KEYS.includes(k)) return level; // not a road field
+    out[k]=structuredClone(route.patch[k]);
+  }
+  // Final check: the road actually applied must be the approved road (data edited after approval is never read).
+  return stageRouteFingerprint(out)===route.routed ? out : level;
+}
 const kinds = new Set(['campaign','learning','patrol','attract']);
 const byZ = (a,b) => a.z-b.z;
 const byZ0 = (a,b) => a.z0-b.z0;
+function paceGrowthOpening(stage, p) {
+  if (!p) return;
+  const later=stage.foes.findIndex(f=>f.z>=p.before);
+  const count=later<0?stage.foes.length:later;
+  if (count === 0) return;
+  // Only the identified opening wave, never move a later wave into the arena/gate transition.
+  const end=p.start+Math.max(0,count-1)*p.spacing;
+  if (end >= Math.min(stage.arenaZ, stage.foes[later]?.z ?? Infinity)) return;
+  stage.foes=stage.foes.map((f,i)=>i<count?{...f,z:p.start+i*p.spacing}:f);
+  const first=stage.rows.find(r=>r.z<p.start && r.cells.some(c=>c.op==='add' && c.value>0));
+  const cell=first?.cells.find(c=>c.op==='add' && c.value>0);
+  if (cell) {
+    cell.value=Math.max(cell.value,p.supply);
+    if (cell.shot) cell.shot={...cell.shot,cap:Math.max(cell.shot.cap,p.supply)};
+  }
+
+}
+
 const props = new Set(['wall','door','drum','roll','saw','rock','mine','shutter']);
 const clampRoad = n => Math.max(-ROAD, Math.min(ROAD, n));
 function bandWalls(level) {
@@ -98,7 +150,8 @@ export function campaignSettlementFacts(result,rewards,activity={}) {
     troops:result.troops,kills,crateCoins,specials:result.specials.length,questFacts:questFactsFromBattle(result,key=>rewards[key],activity),unresolved:Object.freeze(unresolved)});
 }
 
-const portsFor = (mode, rewards) => ({
+const portsFor = (mode, rewards, traceFoes) => ({
+  traceFoes,
   onFact(f, live) {
     if (['won','lost','aborted'].includes(live.phase)) return [];
     if (f.kind==='segmentEnd') return [mode.arena];
@@ -119,17 +172,21 @@ const portsFor = (mode, rewards) => ({
   },
 });
 
-export function createCampaignSession({content,level,runId,kind='campaign',biome,bossGap,star3Troops,
-  start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N}) {
+export function createCampaignSession({content,level,runId,kind='campaign',biome,bossGap,star3Troops,growthV3=false,
+  start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N,traceFoes=false,stageRoutes=STAGE_ROUTES}) {
   if (!kinds.has(kind)||!Number.isFinite(bossGap)||bossGap<=0||!Number.isSafeInteger(fire)||fire<0)
     throw new TypeError('Invalid campaign launch metadata');
+  level=mainStoryLevel(level,{kind,growthV3,routes:stageRoutes});
   const {stage,rewards}=projectCampaignStage(content,level);
+  const pilot = growthV3 && kind==='campaign' ? c1GrowthPilotOpening(level.L,level.cycle??1) : undefined;
+  paceGrowthOpening(stage,pilot);
   // Fixed stage reference from the campaign's star target at launch, not live troops.
   if(kind==='campaign'&&star3Troops!==undefined) stage.star3Troops=star3Troops;
   const selected=kind==='campaign' ? c1BossDef(level.L,level.cycle??1) : null;
   const boss=get(content,'bboss',selected??'bboss:'+biome).id;
   const mode={win:'boss',kind,level:level.L,cycle:level.cycle??1,tag:level.tag,grade:bossGrade(level.tag),
-    arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp,speed:level.params.bossWalk}};
+    ...(growthV3 ? {growthV3:Math.max(1,Math.round(level.par))} : {}),
+    arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp*(pilot?.bossHpMul ?? 1),speed:level.params.bossWalk}};
   validateArena(content,mode);
   const kitLevels=Object.fromEntries([
     ...(hero?[[get(content,'bhero','bhero:'+hero.id).id,hero.lv]]:[]),
@@ -141,7 +198,7 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
     loadout:{kitMode:'attack',kitLevels,referenceTroops:start,facilities:[],specialCap,
       ...(hero?{hero:'bhero:'+hero.id}:{}),supports:supports.map(x=>'bsupport:'+x.id),
       specials:specials.map(x=>'bspecial:'+x.id),specialLevels:Object.fromEntries(specials.map(x=>['bspecial:'+x.id,x.lv]))}};
-  const battle=createBattle({content,config,ports:portsFor(mode,rewards)});
+  const battle=createBattle({content,config,ports:portsFor(mode,rewards,traceFoes)});
   const add=['bmod:ally-saw-special-guard',...projectWeaponModifiers({weapon,ammo})].map(mod=>({mod,src:'campaign:launch'}));
   if (add.length) {
     const applied=battle.command({kind:'setMods',add});
@@ -155,7 +212,7 @@ function sessionOf(battle,rewards,supports) {
   const config=battle.checkpoint().config;
   const rewardIndex=structuredClone(rewards);
   return Object.freeze({
-    step:battle.step, view:battle.view, cues:battle.cues, facts:battle.facts, result:battle.result,
+    step:battle.step, view:battle.view, cues:battle.cues, facts:battle.facts, growth:battle.growth, result:battle.result,
     rewardInfo:key=>rewardIndex[key]?Object.freeze({...rewardIndex[key]}):null,
     settlementFacts:()=>{const result=battle.result();return result?campaignSettlementFacts(result,rewardIndex,{heroUses:battle.view().hero?.uses??0}):null;},
     coinMultiplier:()=>supportCoinMultiplier({runId:config.runId,seed:config.seed,outcome:battle.facts().phase,supports:entries}),
@@ -164,7 +221,7 @@ function sessionOf(battle,rewards,supports) {
   });
 }
 
-export function restoreCampaignSession({content,checkpoint}) {
+export function restoreCampaignSession({content,checkpoint,traceFoes=false}) {
   const mode=checkpoint?.battle?.config?.mode;
   if (checkpoint?.v!==CAMPAIGN_SESSION_VERSION||!kinds.has(mode?.kind)||mode.win!=='boss'||
       mode.arena?.kind!=='enterArena'||!Array.isArray(checkpoint.coinSupports)||checkpoint.coinSupports.some(p=>typeof p?.id!=='string'||!Number.isSafeInteger(p.lv)||p.lv<1)||!checkpoint.rewards||Array.isArray(checkpoint.rewards))
@@ -182,6 +239,6 @@ export function restoreCampaignSession({content,checkpoint}) {
       default: return true;
     }
   })) throw new TypeError('Invalid campaign reward index');
-  const b=restoreBattle({content,checkpoint:checkpoint.battle,ports:portsFor(mode,rewards)});
+  const b=restoreBattle({content,checkpoint:checkpoint.battle,ports:portsFor(mode,rewards,traceFoes)});
   return sessionOf(b,rewards,checkpoint.coinSupports);
 }

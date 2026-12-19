@@ -23,7 +23,7 @@ import { sceneNow, sceneUpcoming } from './app/commands.js';
 import {catalogScenePresentation} from './domain/scene.js';
 import { PATCH } from './patch.js';
 import {createProductBattleContent,productCombos,productContentDescriptions} from './battle/product.js';
-import {createCampaignSession,restoreCampaignSession} from './battle/campaign-session.js';
+import {createCampaignSession,restoreCampaignSession,mainStoryLevel} from './battle/campaign-session.js';
 import {campaignBotInput,newCampaignDisplay,syncCampaignView,bossPatternStates} from './battle/campaign-view.js';
 import {createDragInput} from './battle/drag-input.js';
 import {mountLiveStatus,mountBossStatus} from './battle/hud-status.js';
@@ -31,7 +31,7 @@ import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {makeEndlessProduct} from './battle/endless-product.js';
-import { paintedPortrait, VILLAGE_ART } from './settlementart.js';
+import { formationPortrait, paintedPortrait, VILLAGE_ART } from './settlementart.js';
 import { warmImages } from './vn-player.js';
 // Battle-skill source expressions: serious slot only. Moru shares the V07 VN family.
 const SKILL_FACE_SOURCE = Object.freeze({
@@ -49,7 +49,7 @@ import { upgState, heroLimitOf, townPop, townStageInfo, townDots, anyDot } from 
 import { createTownView, villageMenus, villageGroups } from './townview.js';
 import { createDecoView } from './decoview.js';
 import { canSup, supLv, deckIds, resForRun, campaignParts, runSig, lapPick, sigLine, joinByProgress, leadStar, joined as mateJoined } from './mates.js';
-import { createMatesView } from './matesview.js';
+import { createMatesView, joinCardQuote } from './matesview.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { firstSortie, recallDue, chiefSceneDue, bossBand, patName, arenaLine } from './chronicle.js';
@@ -65,7 +65,7 @@ import { labInfo } from './lab.js';
 import { createFieldView } from './fieldview.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
-import { SRC_NAME, LOSS_NAME } from './playlog.js';
+import { SRC_NAME, LOSS_NAME, recentDamageShares } from './playlog.js';
 import { levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
@@ -78,10 +78,13 @@ const battleContent = await createProductBattleContent();
 const brByScreen = new WeakMap();
 const brFor = st => st && brByScreen.get(st);
 function campaignScreen(level,opt,{id,cycle=1,kind,checkpoint}={}) {
-  const screen=newCampaignDisplay(level,opt);
+  const launch=campaignLaunchOptions(opt,{cycle,kind});
+  // Display and battle read the same approved main-story route (stage-routes.js), when this sortie reads one.
+  const routed=mainStoryLevel(level,{kind:launch.kind});
+  const screen=newCampaignDisplay(routed,opt);
   const br=checkpoint?restoreCampaignSession({content:battleContent,checkpoint}):
-    createCampaignSession({content:battleContent,level,runId:id,
-      biome:biomeOf(level.L).id,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,...campaignLaunchOptions(opt,{cycle,kind})});
+    createCampaignSession({content:battleContent,level:routed,runId:id,
+      biome:biomeOf(level.L).id,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,...launch});
   brByScreen.set(screen,br);
   return syncCampaignView(screen,br);
 }
@@ -98,7 +101,7 @@ const graphicsQuery = new URLSearchParams(location.search);
 const renderer = createProductBattleRenderer(cvs,{legacy:graphicsQuery.get('battleArt')==='legacy'||graphicsQuery.get('hd')==='0',pixelGrid:graphicsQuery.get('pixelGrid')==='0'?null:undefined});
 renderer.setBossBand(bossBand);
 renderer.setLiveHud(true);
-const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale));
+const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale),$('skillFace'));
 const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale));
 /* 조작 계산은 CSS 픽셀 기준(렌더러 버퍼 크기와 무관) */
 const scr = () => renderer.screen || renderer.view;
@@ -223,7 +226,7 @@ const upgOf = (id) => upgLv(data, id);
 const finSum = () => finLv(data, 'start') + finLv(data, 'fire') + finLv(data, 'coin');
 /* 강화 · 영웅 상한의 상태(57절 상한 단계 — store.capStage)는 마을 점과 함께 읽으려고 town.js에 있다 */
 const upgInfo = (u) => upgState(data, u.id);
-const heroLimit = () => heroLimitOf(data);
+const heroLimit = () => presettled() ? { ...heroLimitOf(data), cap: 1, settlementLocked: true } : heroLimitOf(data);
 /* 다음 상한 단계를 여는 조건(강화·영웅 화면 한 줄 — kind: 'upg' · 'hero'). 단계 2: 최종은 2회차 엔딩 하나로, 올 별3은 중간 단계(57.7). 최종이면 '' */
 function nextCapText(stage, kind) {
   const unit = (v) => (kind === 'hero' ? `Lv${v}` : `${v}단계`);
@@ -481,6 +484,7 @@ function show(id) {
   townView.setActive(id === 'scrTown');
   renderVillageTabs(id, townSceneVisible);
   $('hud').dataset.battle = s?.mode === 'raid' ? 'raid' : '';
+  $('btnPause').hidden = mode !== 'play' && mode !== 'pick';
   $('hud').hidden = townSceneVisible || !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
   if(!['play','pause','pick'].includes(mode)){$('hudBossNear').hidden=true;$('hudLiveStatus').hidden=true;}
   const touch = mode === 'play';
@@ -517,7 +521,9 @@ function enterGame() {
     return;
   }
   if (stale && stale.kind === 'battle' && !usableRun(stale)) discardUnusable().then(() => { if (mode === 'title') renderTitle(); });
-  goTitle(false, true);
+  goTitle(true);
+  // Resume a saved VN before offering hub navigation; an incidental menu tap must not inherit its sortie callback.
+  nextJoinNotice(true);
   armHistory();
 }
 function goTitle(deferStory = false, deferOptionalOnBoot = false) {
@@ -862,6 +868,9 @@ function faceEl(id, scale, cls = 'fallback') {
   return sp;
 }
 const townFaceEl = (id, scale) => paintedPortrait(id, scale, faceEl(id, scale));
+const formationFaceEl = (id, scale, detail = false) => formationPortrait(id, scale, faceEl(id, scale), {
+  detail, motion:!data.set.low&&!autoLow, name:MATES[id]?.name??id,
+});
 function iconEl(k, scale) {
   try {
     const c = renderer.icon && renderer.icon(k, scale);
@@ -928,7 +937,7 @@ function showBondScene(id,lv) {
 
 }
 const matesView = createMatesView({
-  data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
+  data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, formationFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
   petOpen: () => petOpen(), pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
   bondEpisode,
@@ -1230,11 +1239,11 @@ function openJoin(id, {storyReady=false} = {}) {
   if (!receipt || !el.hidden || !HEROES[id]) return false;
   // Mungchi's clip belongs to the authored VN, not the receipt UI.
   // The ordinary card continues to own acknowledgement.
-  if (id==='mungchi' && !storyReady &&
+  if (!storyReady &&
       story.playWhere({kind:'event',event:'join:'+id},()=>openJoin(id,{storyReady:true}))) return true;
   const H = HEROES[id];
   $('joinName').textContent = MATES[id]?.name || H.name;
-  $('joinSummary').textContent = `“${H.line}”`;
+  $('joinSummary').textContent = `“${joinCardQuote(data, id)}”`;
   $('joinStatus').textContent = '';
   el.dataset.id = id;
   el.dataset.receipt = receipt.token;
@@ -1666,7 +1675,9 @@ async function checkImport() {
   $('bkCompare').hidden = true;
   pendingImport = null;
   try {
-    const text = await decodeBackupCode($('bkInput').value);
+    const code = $('bkInput').value.trim();
+    if (!code) throw new BackupCodeError('백업 코드를 입력해 주세요.', 'empty');
+    const text = await decodeBackupCode(code);
     const peek = peekBackup(text);
     if (!peek || !peek.game) throw new BackupCodeError('코드를 읽지 못했어요.', 'decode');
     let d;
@@ -1976,8 +1987,9 @@ function startLevel(L, opts = {}) {
   $('hudLbl').textContent = '레벨';
   const tg = fillCard(L);
   const hasQuest = fieldView.renderCard(data, runCycle, L);
-  $('cardQuestBack').hidden = !hasQuest;
+  $('cardQuestBack').hidden = !(hasQuest || opts.holdCard);
   $('cardQuestBack').dataset.back = opts.back || 'title';
+  $('cardQuestBack').textContent = hasQuest ? '돌아가기' : '지역 선택으로';
   $('cardGoal').textContent = '준비 중…';
   $('cardHero').hidden = true;
   $('cardGo').classList.add('off');
@@ -2244,9 +2256,10 @@ function renderLog() {
   const list = $('logList'); list.textContent = '';
   for (const x of log.slice(-15).reverse()) {
     const li = document.createElement('li');
-    const d = x.death ? `${lossName((x.death.sub ? `${x.death.cause}:${x.death.sub}` : x.death.cause) + (x.death.arena ? '@boss' : ''))} — ${x.mode === 'endless' ? `${x.death.seg}구간` : `레벨 ${x.L}`}` : x.won ? '승리' : x.quit ? '그만둠' : '-';
+    const d = x.death ? `${lossName((x.death.sub ? `${x.death.cause}:${x.death.sub}` : x.death.cause) + (x.death.arena ? '@boss' : ''))} — ${x.mode === 'endless' ? `${x.death.seg}구간` : `레벨 ${x.L}`}` : x.won ? '승리' : x.quit ? '그만둠' : x.outcome === 'lost' || x.won === false
+      ? (CAUSE[x.cause]?.[0] ?? '전멸 · 상세 원인 기록 없음') : '결과 기록 없음';
     const g = x.gun ? `${GUNS[x.gun.split(':')[0]] ? GUNS[x.gun.split(':')[0]].name : x.gun} ★${x.star}` : '';
-    const top = Object.entries(x.dmg || {}).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => `${srcName(k)} ${Math.round(v)}%`).join(' · ');
+    const top = recentDamageShares(x.dmg).map(([k,v]) => `${k === null ? '기타' : srcName(k)} ${v}%`).join(' · ');
     li.textContent = `v${x.v} · ${x.mode === 'endless' ? `무한 보스 ${x.bosses}` : `레벨 ${x.L}${x.won ? ' 승' : ' 패'}`}${g ? ` · ${g}` : ''}${top ? ` · ${top}` : ''} · ${d}`;
     list.appendChild(li);
   }
@@ -2308,13 +2321,13 @@ function renderLoad() {
   const heroOk = endless || runCycle > 1 || (run && run.L >= UNLOCK.hero);
   $('ldHeroWrap').hidden = !heroOk || !heroes.length;
   const hl = $('ldHero'); hl.textContent = '';
-  for (const id of heroes) hl.appendChild(ldOpt(data.deck.lead === id, `${HEROES[id].name} Lv${ownedHero(id)}`, faceEl(id, 1), () => setLeadNow(id)));
+  for (const id of heroes) hl.appendChild(ldOpt(data.deck.lead === id, `${HEROES[id].name} Lv${ownedHero(id)}`, formationFaceEl(id, 1), () => setLeadNow(id)));
   // 지원(열린 칸만큼) — 성 ◆
   const pets = petOpen() ? SUP_IDS.filter((id) => canSup(data, id) && id !== data.deck.lead) : [];
   $('ldPetWrap').hidden = !pets.length;
   $('ldPetN').textContent = `${data.deck.sup.length}/${data.pets.slots}`;
   const pl = $('ldPet'); pl.textContent = '';
-  for (const id of pets) pl.appendChild(ldOpt(data.deck.sup.includes(id), `${PETS[id].name} ${'◆'.repeat(data.mates[id].star)}`, faceEl(id, 1), async () => { const r = await togglePet(id); if (r.full) toast(`지원 칸은 ${data.pets.slots}칸이에요 — 하나를 빼고 넣어요`); return r.full ? null : r; }));
+  for (const id of pets) pl.appendChild(ldOpt(data.deck.sup.includes(id), `${PETS[id].name} ${'◆'.repeat(data.mates[id].star)}`, formationFaceEl(id, 1), async () => { const r = await togglePet(id); if (r.full) toast(`지원 칸은 ${data.pets.slots}칸이에요 — 하나를 빼고 넣어요`); return r.full ? null : r; }));
   // 탄종(캠페인 넷 · 무한모드 일곱)
   $('ldStars').textContent = `★ ${stars}`;
   const al = $('ldAmmo'); al.textContent = '';
@@ -2384,7 +2397,7 @@ function cardChip(hero, pet, heroOk) {
   const any = (heroOk && LEAD_IDS.some((id) => ownedHero(id))) || (petOpen() && SUP_IDS.some((id) => canSup(data, id))) || (endless ? AMMO_IDS2 : AMMO_IDS).some((id) => ammoOpenOf(data, id)) || endless;
   chip.hidden = !any;
   if (!any) return;
-  if (hero) chip.appendChild(faceEl(hero.id, 1));
+  if (hero) chip.appendChild(formationFaceEl(hero.id, 1));
   chip.append(parts.length ? ` 함께 출격: ${parts.join(' · ')} ▸` : '함께 출격 고르기 ▸');
 }
 function backToCard() {
@@ -2812,6 +2825,8 @@ const spDesc = (u) => (u === 'rocket' && bldOf(s) ? `${spUp('rocket', 1)}. 벽�
   : u === 'medic' && bldOf(s) ? `좀비·보스에게 잃은 병사의 ${pct(unitVal('medic', 'share', 1))}%가 몇 초 만에 다시 일어나 돌아와요 — 돌아올 병사는 분대 숫자 옆 초록 +N(벽·톱날·함정·독안개·웅덩이로 잃은 병사는 못 살려요)` : UNITS[u].desc);   // 55절 · 94절: 어디에 보이나
 const spRole = (u) => (u === 'medic' && bldOf(s) ? '좀비·보스에게 잃은 병사를 몇 초 만에 되살려요(숫자 옆 초록 +N)' : UNITS[u].role);
 function cardText(c) {
+  if(c.k==='growth-body')return {kind:'본대 강화',lead:'기본 화력',from:'',to:'+10%',det:'본대 기본 화력의 10%를 더해요. 같은 카드끼리는 합산해요.',col:'#6CC0FF',icon:'gun'};
+  if(c.k==='growth-hero')return {kind:'대장 강화',lead:'기본 공격',from:'',to:'+10%',det:s.growth?.role==='operations'?'현재 병력의 10%를 기본 공격에 더해요.':'구간 최고 병력의 10%를 기본 공격에 더한 뒤 성장 배율을 적용해요.',col:'#F8DC6B',icon:'star'};
   if (c.k === 'curse') return { kind: '위험한 계약', lead: '', from: '', to: `카드 ${c.more}장 더`, det: `지금 카드를 ${c.more}장 더 골라요`, cost: `다음 구간 위협 ×${c.mul}`, col: '#FF5E7A', icon: 'star', curse: true };
   if (c.k === 'men') return { kind: '증원', lead: '병력', from: fmtN(c.from), to: fmtN(c.to), det: `병사 ${fmtN(c.to - c.from)}명이 바로 합류해요 (×${CARD.men})`, col: '#6CC0FF', icon: 'men' };
   if (c.k === 'gunlv') {   // 총 Lv(21.9): 그 총의 능력
@@ -2886,6 +2901,8 @@ function enhText(c) {
 }
 /* 고른 뒤 알림의 앞부분: '병력 +43' · '무기 2단계' · '저격수 합류' · '관통탄 장전' */
 function cardDone(c) {
+  if(c.k==='growth-body')return '본대 기본 화력 +10%';
+  if(c.k==='growth-hero')return '대장 기본 공격 강화';
   if (c.k === 'curse') return `위험한 계약 — 카드 ${c.more}장 더`;
   if (c.k === 'men') return `병력 +${fmtN(c.to - c.from)}`;
   if (c.k === 'gun') return `무기 ${tierName(c.to)}`;
@@ -3704,7 +3721,7 @@ async function resumeOwned() {
   tutorial = false;
   lastSaveT = s.t;
   setHudLevel();
-  { const cyc = (run && run.cycle) || runCycle; const band = bossBand(cyc, lv.L, tagOf(lv.L).tag, s.boss?.def ?? null); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
+  { const cyc = (run && run.cycle) || runCycle; const band = bossBand(cyc, lv.L, tagOf(lv.L).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
   prepBiome(lv.L, s.cyc, s.mode);
   $('bossBar').hidden = !(s.boss && !s.boss.dead);   // 무한모드: 쓰러진 보스(다음 구간·3택 1을 기다리는 중)의 빈 막대는 띄우지 않는다
   $('bossBar').classList.toggle('rage', !!(s.boss && s.boss.enraged));
@@ -4008,7 +4025,7 @@ function handleEvents(ev) {
       case 'boss':
         sfx.bossIn(tagOf(lv.L).tag === 'super');
         bossQ = 4;
-        { const band = bossBand(cyc, lv.L, tagOf(lv.L).tag, s.boss?.def ?? null); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
+        { const band = bossBand(cyc, lv.L, tagOf(lv.L).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
         setBossPats();
         if (!s.endless) { const al = arenaLine(cyc, lv.L, tagOf(lv.L).tag); if (al) showArenaSpeech(al); }   // 9-U2: 2회차 경기장 — 작은 터줏대감 말풍선
         showBossBarLater();
@@ -4330,7 +4347,7 @@ async function finishNow(onWriteFailure) {
   if (leadId && MATES[leadId]) {
     const oldShout = HEROES[leadId]?.skill?.shout || HEROES[leadId]?.line || PETS[leadId]?.line || MATE_LINES[leadId]?.call || '';
     const shout = shoutOf(data, leadId) || oldShout;
-    if (shout) lines.push(['스킬 외침', `${MATES[leadId].name}: “${shout}”`]);
+    if (shout && (facts.heroUses ?? st.stats.heroUses) > 0) lines.push(['스킬 외침', `${MATES[leadId].name}: “${shout}”`]);
     if (won) {
       const line = winLine(data, leadId);
       if (line) lines.push(['인연', `${MATES[leadId].name}: ${line}`]);
@@ -4349,7 +4366,7 @@ async function finishNow(onWriteFailure) {
   // 레벨은 그 무렵 흔한 강화를 단 사람에 맞춰 두었다 — 강화가 모자라서 졌을 수 있으면 알려 준다
   const gg = won ? null : gearGap(L, cyc);
   const affordable = canAffordUpg();
-  if (gg && gg.below.length && affordable) {
+  if (gg && gg.below.length && affordable && !presettled()) {
     const tip = document.createElement('span');
     tip.className = 'gear-tip';
     tip.textContent = `${gg.below.join('·')} 강화가 이 레벨 권장보다 낮아요. 강화하고 다시 하면 훨씬 수월해요.`;
@@ -4379,7 +4396,7 @@ async function finishNow(onWriteFailure) {
   $('resUpg').hidden = beforeVillage;
   // Restore the existing result action, distinct from the immediate next-level action.
   $('resMenu').hidden = beforeVillage && (firstSettle || lastWin);
-  $('resMenu').firstChild.textContent = beforeVillage ? (won && L === 5 ? '출격 준비 · 대장 선택' : '출격 화면으로') : '마을로';
+  $('resMenu').firstChild.textContent = beforeVillage ? (won && L === 5 ? '출격 준비 · 대장 선택' : '출격 준비') : '마을로';
   showHudCoins(data.coins);
   hudCache = '';
   markTownDot();
@@ -4489,14 +4506,15 @@ function updateHeroUi() {
   const btn = $('skillBtn');
   const h = s && s.hero;
   if (!h || mode !== 'play') return;
-  const st = h.act > 0 ? 'active' : h.charge >= 1 ? 'ready' : 'charge';
+  const ready = brFor(s)?.facts().hero?.ready ?? (h.charge >= 1 && h.cd <= 0 && h.act <= 0);
+  const st = h.act > 0 ? 'active' : ready ? 'ready' : h.cd > 0 ? 'cooldown' : 'charge';
   const p = h.act > 0 ? h.act / (h.T || 1) : h.charge;
   btn.style.setProperty('--p', p.toFixed(3));
   if (st !== skillState) {
     skillState = st;
     btn.classList.toggle('ready', st === 'ready');
     btn.classList.toggle('active', st === 'active');
-    $('skillLbl').textContent = st === 'ready' ? '준비!' : st === 'active' ? '발동 중' : HEROES[h.id].skill.name;
+    $('skillLbl').textContent = st === 'ready' ? '준비!' : st === 'active' ? '발동 중' : st === 'cooldown' ? '재사용 대기' : HEROES[h.id].skill.name;
   }
 }
 function updateSpChips() {
@@ -4855,6 +4873,7 @@ on('infoOk', () => { sfx.click(); closeInfo(); });
 $('infoPop').addEventListener('click', (e) => { if (e.target === $('infoPop')) closeInfo(); });
 $('tTag').textContent = LORE.title;   // 93절: 타이틀 한 줄(세계관)
 on('setStory', () => { sfx.click(); notice('숫자부대 이야기', LORE.prologue, [{ label: '닫기', primary: true }]); });   // 93절
+on('logClose', () => $('scrLog').querySelector('[data-back]').click());
 on('setLog', () => { sfx.click(); $('scrLog').querySelector('[data-back]').dataset.back='set'; mode = 'log'; logVer = PATCH.ver; renderLog(); show('scrLog'); armHistory(); });
 on('logAll', () => { sfx.click(); logVer = logVer ? '' : PATCH.ver; renderLog(); });
 on('logCopy', () => {
@@ -4902,13 +4921,15 @@ on('skillBtn', () => pressSkill());
 function pressSkill() {
   if (mode !== 'play') return;
   const h = s && s.hero;
-  if (h && h.charge < 1 && h.act <= 0) {
+  if (!h || h.act > 0 || guideHold || modalOpen()) return;
+  const ready = brFor(s)?.facts().hero?.ready ?? (h.charge >= 1 && h.cd <= 0);
+  if (!ready) {
     sfx.deny();
     const btn = $('skillBtn');
     btn.classList.remove('nope');
     void btn.offsetWidth;
     btn.classList.add('nope');
-    tip('skillWait', '주황 고리가 다 차면 쓸 수 있어요');
+    tip('skillWait', h.cd > 0 ? '재사용 대기가 끝나면 쓸 수 있어요' : '스킬이 준비되면 쓸 수 있어요');
     return;
   }
   skillPressed = true;
@@ -4944,7 +4965,7 @@ on('pSaveQuit', () => {
   if (isRaid()) { toast(run.fix ? '복구 의뢰는 언제든 다시 할 수 있어요' : '행렬은 아직 마을 앞에 있어요', 2000); goTitle(); return; }
   const saved=saveRunNow();
   Promise.resolve(saved||{ok:false}).then((r)=>{
-    toast(r.ok && storageMode()==='ok' ? '저장했어요. 출격 화면 또는 마을에서 이어 할 수 있어요.' : '저장하지 못했어요. 마지막으로 저장된 자리부터 이어 할 수 있어요.',2600);
+    toast(r.ok && storageMode()==='ok' ? (presettled() ? '저장했어요. 출격 화면에서 이어 할 수 있어요.' : '저장했어요. 출격 화면 또는 마을에서 이어 할 수 있어요.') : '저장하지 못했어요. 마지막으로 저장된 자리부터 이어 할 수 있어요.',2600);
     goTitle();
   });
 });
