@@ -57,6 +57,7 @@ export function createMatesView(ctx) {
   let radioView = ''; // 무전탑에서 보는 동료
   let busy = false; // M02/M05 명령이 확정될 때까지 동료 화면의 변경 입력 차단
   const D = () => ctx.data();
+  const formationFace = (id, scale, detail=false) => ctx.formationFaceEl?.(id,scale,detail) ?? face(id,scale);
   const face = (id, scale) => (HEROES[id] ? ctx.faceEl(id, scale) : el('span', 'fallback', '?'));   // 단계 4: 아홉 모두 30×30 얼굴
   const slots = () => (ctx.petOpen() ? D().pets.slots : 0);
   const done = () => { ctx.renderTitle(); };
@@ -190,14 +191,14 @@ export function createMatesView(ctx) {
   }
 
   /* 동료 카드(아홉 칸) */
-  function card(id, cur, onPick, sub) {
+  function card(id, cur, onPick, sub, formation = false) {
     const d = D(), m = mateOf(d, id);
     const away = isAway(d, id);
     const currentShout = HEROES[id]?.skill?.shout || HEROES[id]?.line || PETS[id]?.line || MATE_LINES[id]?.call || '';
     const b = el('button', 'hero-pick' + (id === cur ? ' sel' : '') + (m ? '' : ' locked') + (away ? ' away' : ''));
     b.setAttribute('aria-pressed', String(id === cur));
     if (away) b.setAttribute('aria-label', `${MATES[id].name} · 파견 중`);
-    b.appendChild(face(id, 2));
+    b.appendChild(formation ? formationFace(id, 2) : face(id, 2));
     b.appendChild(el('span', '', MATES[id].name + (m && HEROES[id] ? ` Lv${heroLvOf(d, id)}` : '')));
     b.appendChild(el('small', 'mate-dia', m ? dia(m.star) + (m.res ? ` 공명 ${m.res}` : '') : MATES[id].joinText));
     if (m && sub) b.appendChild(el('small', '', sub(id, m)));
@@ -218,7 +219,7 @@ export function createMatesView(ctx) {
     deck.textContent = '';
     const slot = (id, label, onClick) => {
       const s = el('button', 'deck-slot' + (id ? '' : ' empty'));
-      if (id) s.appendChild(face(id, 1));
+      if (id) s.appendChild(formationFace(id, 1));
       s.appendChild(el('span', '', id ? MATES[id].name : '＋'));
       s.appendChild(el('small', '', label));
       if (onClick) { s.disabled = busy; s.addEventListener('click', onClick); } else s.disabled = !id;
@@ -253,7 +254,7 @@ export function createMatesView(ctx) {
     box.textContent = '';
     const top = el('div', 'hero-top');
     const pf = el('div', 'portrait');
-    pf.appendChild(face(id, 3));
+    pf.appendChild(formationFace(id, 3, true));
     const info = el('div');
     info.appendChild(el('div', 'hero-name', M.name + (m && HEROES[id] ? ` Lv${heroLvOf(d, id)}` : '')));
     info.appendChild(el('span', 'hero-role', M.kind));
@@ -304,7 +305,7 @@ export function createMatesView(ctx) {
     const list = document.getElementById('heroList');
     const offset = list.scrollLeft;
     list.textContent = '';
-    for (const x of available) list.appendChild(card(x, view, (v) => { view = v; renderHouse(); }, (i) => (d.deck.lead === i ? '대장' : d.deck.sup.includes(i) ? '지원' : MATES[i].kind)));
+    for (const x of available) list.appendChild(card(x, view, (v) => { view = v; renderHouse(); }, (i) => (d.deck.lead === i ? '대장' : d.deck.sup.includes(i) ? '지원' : MATES[i].kind), true));
     list.scrollLeft = offset;
   }
 

@@ -31,7 +31,7 @@ import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {makeEndlessProduct} from './battle/endless-product.js';
-import { paintedPortrait, VILLAGE_ART } from './settlementart.js';
+import { formationPortrait, paintedPortrait, VILLAGE_ART } from './settlementart.js';
 import { warmImages } from './vn-player.js';
 // Battle-skill source expressions: serious slot only. Moru shares the V07 VN family.
 const SKILL_FACE_SOURCE = Object.freeze({
@@ -865,6 +865,9 @@ function faceEl(id, scale, cls = 'fallback') {
   return sp;
 }
 const townFaceEl = (id, scale) => paintedPortrait(id, scale, faceEl(id, scale));
+const formationFaceEl = (id, scale, detail = false) => formationPortrait(id, scale, faceEl(id, scale), {
+  detail, motion:!data.set.low&&!autoLow, name:MATES[id]?.name??id,
+});
 function iconEl(k, scale) {
   try {
     const c = renderer.icon && renderer.icon(k, scale);
@@ -931,7 +934,7 @@ function showBondScene(id,lv) {
 
 }
 const matesView = createMatesView({
-  data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
+  data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, formationFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
   petOpen: () => petOpen(), pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
   bondEpisode,
@@ -2315,13 +2318,13 @@ function renderLoad() {
   const heroOk = endless || runCycle > 1 || (run && run.L >= UNLOCK.hero);
   $('ldHeroWrap').hidden = !heroOk || !heroes.length;
   const hl = $('ldHero'); hl.textContent = '';
-  for (const id of heroes) hl.appendChild(ldOpt(data.deck.lead === id, `${HEROES[id].name} Lv${ownedHero(id)}`, faceEl(id, 1), () => setLeadNow(id)));
+  for (const id of heroes) hl.appendChild(ldOpt(data.deck.lead === id, `${HEROES[id].name} Lv${ownedHero(id)}`, formationFaceEl(id, 1), () => setLeadNow(id)));
   // 지원(열린 칸만큼) — 성 ◆
   const pets = petOpen() ? SUP_IDS.filter((id) => canSup(data, id) && id !== data.deck.lead) : [];
   $('ldPetWrap').hidden = !pets.length;
   $('ldPetN').textContent = `${data.deck.sup.length}/${data.pets.slots}`;
   const pl = $('ldPet'); pl.textContent = '';
-  for (const id of pets) pl.appendChild(ldOpt(data.deck.sup.includes(id), `${PETS[id].name} ${'◆'.repeat(data.mates[id].star)}`, faceEl(id, 1), async () => { const r = await togglePet(id); if (r.full) toast(`지원 칸은 ${data.pets.slots}칸이에요 — 하나를 빼고 넣어요`); return r.full ? null : r; }));
+  for (const id of pets) pl.appendChild(ldOpt(data.deck.sup.includes(id), `${PETS[id].name} ${'◆'.repeat(data.mates[id].star)}`, formationFaceEl(id, 1), async () => { const r = await togglePet(id); if (r.full) toast(`지원 칸은 ${data.pets.slots}칸이에요 — 하나를 빼고 넣어요`); return r.full ? null : r; }));
   // 탄종(캠페인 넷 · 무한모드 일곱)
   $('ldStars').textContent = `★ ${stars}`;
   const al = $('ldAmmo'); al.textContent = '';
@@ -2391,7 +2394,7 @@ function cardChip(hero, pet, heroOk) {
   const any = (heroOk && LEAD_IDS.some((id) => ownedHero(id))) || (petOpen() && SUP_IDS.some((id) => canSup(data, id))) || (endless ? AMMO_IDS2 : AMMO_IDS).some((id) => ammoOpenOf(data, id)) || endless;
   chip.hidden = !any;
   if (!any) return;
-  if (hero) chip.appendChild(faceEl(hero.id, 1));
+  if (hero) chip.appendChild(formationFaceEl(hero.id, 1));
   chip.append(parts.length ? ` 함께 출격: ${parts.join(' · ')} ▸` : '함께 출격 고르기 ▸');
 }
 function backToCard() {

@@ -1,3 +1,5 @@
+import {VN_STILLS} from './vn-pose.js';
+import {JOIN_ART, JOIN_SCENE_MOTION, joinCrop} from './join-art.js';
 const PORTRAIT_SLOTS = ['mungchi', 'bori', 'nabi', 'fox', 'penguin', 'cat', 'sprite', 'newt', 'puppy'];
 export const PORTRAITS_SRC = './assets/town/portraits.webp';
 export const TOWN_CAST = './assets/town/town-cast.webp';
@@ -90,5 +92,75 @@ export function paintedPortrait(id, size, fallback) {
   picture.onload = () => { fallback.remove(); picture.hidden = false; };
   frame.append(fallback, picture);
   picture.src = PORTRAITS_SRC;
+  return frame;
+}
+
+let activeFormationMotion = null;
+function formationClip(id) {
+  const scene=JOIN_SCENE_MOTION[id];
+  if(scene)return scene;
+  const art=JOIN_ART[id];
+  if(!art?.motion)return null;
+  return {clip:art.motion,cut:joinCrop(art.motionWidth,art.motionHeight).bottom/art.motionHeight,durationMs:art.durationMs};
+}
+
+/** Same approved still for both formation screens; optional explicit play only in the detail pane. */
+export function formationPortrait(id, size, fallback, {detail=false,motion=true,name=id}={}) {
+  const src=Object.hasOwn(VN_STILLS,id)?VN_STILLS[id]:null;
+  if(!src)return fallback;
+  const clip=detail&&motion?formationClip(id):null;
+  const reduced=clip?window.matchMedia?.('(prefers-reduced-motion: reduce)'):null;
+  const playable=clip&&!reduced?.matches;
+  const frame=document.createElement(playable?'button':'span');
+  frame.className='formation-face'+(detail?' formation-face--detail':'');
+  frame.style.setProperty('--formation-size',size>1?'48px':'32px');
+  const still=document.createElement('img');
+  still.alt='';still.decoding='async';still.hidden=true;
+  still.onload=()=>{still.hidden=false;fallback.remove();};
+  frame.append(fallback,still);still.src=src;
+  if(!playable)return frame;
+  frame.type='button';
+  frame.classList.add('formation-face--playable');
+  const label=name+' 합류 영상 재생';
+  frame.setAttribute('aria-label',label);
+  const mark=document.createElement('span');
+  mark.className='formation-face-play';mark.setAttribute('aria-hidden','true');mark.textContent='▶';
+  frame.append(mark);
+  frame.addEventListener('click',async()=>{
+    if(reduced?.matches||document.hidden)return;
+    if(activeFormationMotion?.frame===frame){activeFormationMotion.stop();return;}
+    activeFormationMotion?.stop();
+    const shell=frame.closest('#scrHero'), controller=new AbortController();
+    let url=null,video=null,timer=null,disposed=false;
+    const observer=new MutationObserver(()=>{if(!frame.isConnected||shell?.hidden)stop();});
+    function stop(){
+      if(disposed)return;
+      disposed=true;controller.abort();clearTimeout(timer);observer.disconnect();
+      reduced?.removeEventListener?.('change',stop);
+      document.removeEventListener('visibilitychange',onVisibility);
+      video?.remove();if(url)URL.revokeObjectURL(url);
+      frame.classList.remove('formation-face--playing');frame.setAttribute('aria-label',label);
+      if(activeFormationMotion?.frame===frame)activeFormationMotion=null;
+    }
+    function onVisibility(){if(document.hidden)stop();}
+    activeFormationMotion={frame,stop};frame.classList.add('formation-face--playing');
+    frame.setAttribute('aria-label',name+' 합류 영상 정지');
+    if(shell)observer.observe(shell,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true});
+    reduced?.addEventListener?.('change',stop);
+    document.addEventListener('visibilitychange',onVisibility);
+    timer=setTimeout(stop,8000);
+    try {
+      const res=await fetch(clip.clip,{signal:controller.signal});
+      if(!res.ok)throw Error('motion load failed');
+      const blob=await res.blob();
+      if(disposed||!frame.isConnected||shell?.hidden||reduced?.matches){stop();return;}
+      url=URL.createObjectURL(blob);
+      video=document.createElement('img');video.alt='';video.className='formation-face-motion';video.hidden=true;
+      if(clip.cut)video.style.objectViewBox='inset(0 0 '+(100*clip.cut)+'% 0)';
+      video.onerror=stop;
+      video.onload=()=>{if(disposed)return;video.hidden=false;clearTimeout(timer);timer=setTimeout(stop,clip.durationMs);};
+      frame.append(video);video.src=url;
+    } catch {stop();}
+  });
   return frame;
 }
