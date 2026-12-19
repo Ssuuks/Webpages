@@ -18,7 +18,7 @@ import {createBG3PilotSource} from '../../testlab/bg3.js';
 import {ENGINE,FRAMES,INFANTRY_MATRIX,INFANTRY_ANIMATION,infantrySource} from '../../testlab/bg3-infantry.js';
 import {matrixHDSource} from '../../assets/pix/matrix.js';
 import {hdSheetSource} from '../../assets/pix/atlas.js';
-import {advanceFireFrame,formGeom,crowdArrange,formPositions,TIER,TROOP_ART_SCALE,bg3LooseArrange,bg3LooseTarget,heroClearSlot} from '../../assets/render.js';
+import {advanceFireFrame,arenaFootMarch,BODY_WALK,formGeom,crowdArrange,formPositions,TIER,TROOP_ART_SCALE,bg3LooseArrange,bg3LooseTarget,heroClearSlot} from '../../assets/render.js';
 test('BG3-02 preoutlined eight-frame matrix is accepted at native HD3 size',()=>{
   assert.deepEqual([ENGINE,FRAMES],[42,8]);
   const src=infantrySource();
@@ -309,4 +309,15 @@ test('arithmetic gate panels match the title mark while gameplay valence stays s
   assert.notEqual(tone('div',2),tone('unit',1));
   assert.equal(cellGood({op:'div',v:2}),-1);
   assert.equal(cellGood({op:'mul',v:1}),0);
+});
+
+test('living boss arena advances the infantry frames without forward speed',()=>{
+  assert.equal(arenaFootMarch('arena',100,20),true);
+  for(const phase of ['run','won','lost','offer']) assert.equal(arenaFootMarch(phase,100,20),false);
+  assert.equal(arenaFootMarch('arena',0,20),false);
+  assert.equal(arenaFootMarch('arena',100,0),false);
+  assert.equal(arenaFootMarch('arena',100,20,true),false);
+  assert.equal(arenaFootMarch('arena',100,20,false,true),false);
+  assert.equal(new Set(Array.from({length:8},(_,i)=>
+    advanceFireFrame(BODY_WALK,(i+.1)/BODY_WALK.fps,0,arenaFootMarch('arena',100,20)))).size,8);
 });

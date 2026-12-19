@@ -211,6 +211,10 @@ export function advanceFireFrame(animation,stride,id,moving) {
    높이 단위 = HD3 도트(실제 픽셀, 논리 1/3칸). 접지 그림자는 땅에 그대로 둔다. 표시 전용 — 판정·대형·저장 무관 */
 export const BODY_WALK = Object.freeze({ fps: 10, phaseGroups: 4, idle: 0 });
 export const WALK_BOB_DOTS = 2;
+// Presentation only: an active boss holds the world position, not the foot animation.
+export function arenaFootMarch(phase,bossHp,troops,fixedRaid=false,reduce=false) {
+  return phase==='arena' && bossHp>0 && troops>0 && !fixedRaid && !reduce;
+}
 const WALK_BOB = [0, 0.5, 1, 0.5, 0, 0.5, 1, 0.5];
 export function walkBobDots(frame, amp = WALK_BOB_DOTS) { return Math.round(WALK_BOB[((frame % 8) + 8) % 8] * amp); }
 export function battlePixelScale(quality) { return quality === 'low' ? 1 : 2; }
@@ -1062,7 +1066,7 @@ export function createRenderer(cvs, opt = {}) {
   const teleSeen = new Map(), teleHits = [];   // 예고 첫 본 시각 · 맞는 순간 번쩍임(drawBattleTelegraphs)
   let teleT = -1;
   let time = 0, prevTime = 0, f60 = 0, camX = 0, dolly = 0, fitted = -1, trauma = 0;
-  let raidLens = false, runStride = 0;
+  let raidLens = false, runStride = 0, arenaMarch = false;
   let flashA = 0, flashRGB = '255,255,255', flashCss = 'rgb(255,255,255)';
   let shownN = 0, countPop = 0, countTint = 0, lastN = -1, pillA = 1;
   let lastS = null, lastT = -1, stillFor = 0;
@@ -1306,7 +1310,7 @@ export function createRenderer(cvs, opt = {}) {
     for (const t of tracers) t.on = false;
     for (const r of rings) r.on = false;
     trauma = 0; flashA = 0; camX = 0; units.length = 0; fading.length = 0; fComp = null; fArr = null; fGeo = null; fN = -1; formS = null; pendingLoss = 0; lastN = -1; countTint = 0; countPop = 0; shownN = 0; pillA = 1;
-    dolly = 0; raidLens = false; runStride = 0; layout();   // 보스전 렌즈를 되돌린다(R1)
+    dolly = 0; raidLens = false; runStride = 0; arenaMarch = false; layout();   // 보스전 렌즈를 되돌린다(R1)
     dashLanded = null;
     hurtAt = -9; bossImpactT = -9; roarT = -9; bossIntroT = -9; bossDeath = null; enrageT = -9; surgeT = -9; stompT = -9;
     bg3HeroFire = {id:null,ids:new Set(),shotTick:-Infinity,shots:0,visible:false};
@@ -2881,12 +2885,14 @@ export function createRenderer(cvs, opt = {}) {
     ctx.globalAlpha = a;
     propSparks(p, p.id, s, WALL_H);
     const hit = s.t - p.hitT < 0.1;
-    ctx.fillStyle = '#C9CED6';
-    trap(face.dx, face.cx, face.dy, top.tL, top.tR, top.ty);
-    ctx.fillStyle = hit ? '#B7BEC9' : '#9AA2B0';
-    trap(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy);
     const w = face.bx - face.ax, h = face.ay - face.dy;
-    if (!fieldSprite('wall', top, hit)) {
+    // Keep the projected legacy box only as the missing-art fallback.
+    const hasArt = fieldSprite('wall', top, hit, true);
+    if (!hasArt) {
+      ctx.fillStyle = '#C9CED6';
+      trap(face.dx, face.cx, face.dy, top.tL, top.tR, top.ty);
+      ctx.fillStyle = hit ? '#B7BEC9' : '#9AA2B0';
+      trap(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy);
       if (mtx) { mtx.e = Math.round(face.ax); mtx.f = 0; hazard.setTransform(mtx); }
       ctx.fillStyle = hazard;
       const by = face.ay - h * 0.6, bh = Math.max(2, Math.round(h * 0.22));
@@ -2909,8 +2915,10 @@ export function createRenderer(cvs, opt = {}) {
       }
     }
     drawMarks(p, w, h);
-    ctx.fillStyle = OUT;
-    trapLine(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy, 1);
+    if (!hasArt) {
+      ctx.fillStyle = OUT;
+      trapLine(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy, 1);
+    }
     const mx = (face.ax + face.bx) / 2;
     const t = hideNum(s, p) ? '?' : String(Math.max(1, Math.ceil(p.hp)));
     const big = h > 14 && font.measure(t, 'big') <= w - 2;
@@ -4036,16 +4044,18 @@ export function createRenderer(cvs, opt = {}) {
     const shotgun=bodyKey==='pellet';
     const pxRank=pixelReady(pixelGrid?.army[['infantry','machine-gunner','tractor','tank'][u.t]]);
     const drawSheet=shotgun&&u.t===0&&atlas.has('bg3_shotgun_soldier')?'bg3_shotgun_soldier':sheet;
-    const moving = q.vz > 0.5 && !won;
+    const walkingRank = u.t < 2; // 전차·트랙터는 제자리에서 움직인 티를 내지 않는다.
+    const advancing = q.vz > 0.5 && !won;
+    const moving = advancing || (walkingRank && arenaMarch);
     const loop = atlas.animation(drawSheet);
     const fr = loop ? advanceFireFrame(loop, runStride, u.id, moving && !gh) : moving ? FR.tier.walk[((runStride * T.fps + ph) | 0) & 3] : FR.tier.idle[((time * T.idleFps + u.id * 0.31) | 0) & 1];
-    if (!gh && moving && !reduce && !lowFx() && u.t === 0 && u.id % 7 === 0 && beats(3) > 0) part(wx, 0.03, wz - 0.18, 0, 0.25, 0, 0.24, '#CBB99E', 1, 0, 'dust');
+    if (!gh && advancing && !reduce && !lowFx() && u.t === 0 && u.id % 7 === 0 && beats(3) > 0) part(wx, 0.03, wz - 0.18, 0, 0.25, 0, 0.24, '#CBB99E', 1, 0, 'dust');
     const hurt = !gh && time - hurtAt < 0.15 && (u.hr + hurtSeed) % hurtMod === 0;
     // 총구 불꽃은 60Hz 시계로(120Hz 화면에서 두 배로 번쩍이지 않게, T8)
     const fire = !loop && !gh && !won && q.n > 0 && s.t > 0 && u.fire && muzzleOn(f60, u.ph, firePeriod, quality === 'low');
     const scale = (u.scale ?? 1) * actorArtScale;
     const nativeRank=pxRank&&!(shotgun&&u.t===0)?pxRank:null;
-    const walker = u.t < 2;   // 보병·기관총병만 걷는다(트랙터·전차는 예전 그대로)
+    const walker = walkingRank;
     const nf=moving?(walker?advanceFireFrame(BODY_WALK,runStride,u.id,true):((runStride*10+ph)|0)&7):0;
     const by = walker && moving && !gh ? bobY(walkBobDots(nativeRank ? nf : loop ? fr : (((runStride * T.fps + ph) | 0) & 3) * 2)) : 0;
     notePixel(nativeRank);
@@ -4122,7 +4132,7 @@ export function createRenderer(cvs, opt = {}) {
     }
     if (!project(view, x, y, z)) return;
     const won = s.phase === 'won';
-    const moving = q.vz > 0.5 && !won;
+    const moving = (q.vz > 0.5 && !won) || arenaMarch;
     const sheet = UNIT_ART[m.k] || 'soldier';
     let fr = moving ? FR.special.walk[((time * 10 + i * 0.5) | 0) & 3] : FR.special.idle[((time * 2 + i) | 0) & 1];
     let variant = '';
@@ -4195,7 +4205,7 @@ export function createRenderer(cvs, opt = {}) {
     let fr;
     const HF = FR.hero;
     const aim = nativeHD3 && atlas.isHD(art.back) ? hdSrc.get(art.back) : null;
-    const walking = q.vz > 0.5 && !lost && !won && !(h.act > 0 || time - castT < 0.22);
+    const walking = (q.vz > 0.5 || arenaMarch) && !lost && !won && !(h.act > 0 || time - castT < 0.22);
     let hb = 0;   // 걷기 들썩임(병사와 같은 8칸 표)
     if (lost) fr = HF.ko[0];
     else if (h.act > 0 || time - castT < 0.22) fr = HF.cast[((time * 6) | 0) & 1];
@@ -5820,7 +5830,9 @@ export function createRenderer(cvs, opt = {}) {
     if (dolly !== fitted) layout();
     const qx = q.x - (q.vx || 0) * lag;
     sq.x = qx; sq.z = q.z - (q.vz || 0) * lag; sq.vz = q.vz || 0; sq.vx = q.vx || 0; sq.n = q.n; sq.tier = q.tier || 0; sq.sp = q.sp || []; sq.pool = q.pool || 0;
+    arenaMarch = arenaFootMarch(s.phase,s.boss?.hp,q.n,fixedRaid,reduce);
     if (sq.vz > 0.5) runStride += rdt * clamp(sq.vz / 8, 0.65, 1.35);
+    else if (arenaMarch) runStride += rdt;
     if (fixedRaid) camX = 0;
     else camX += (qx * 0.35 - camX) * Math.min(1, rdt * 8);
     view.camX = camX;
