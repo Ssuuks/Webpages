@@ -5352,11 +5352,13 @@
         "issue:#454",
         "source:squad/work/product-design/BT-SPRITE-SPEC.md",
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
-        "source:squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp"
+        "source:squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-named-desert-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:desert용 general 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:desert용 general 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:desert를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-named-desert-8x1.png로 불러온다. PNG 848×106, 8×1 셀 106px, foot 104px, 26623 bytes, Git blob 2aa589c1395297f921e88350ac6886a976b4a652. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.mid-lost-giant",
@@ -5376,11 +5378,13 @@
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
         "source:squad/art-concepts/br-world/c1-p01/sand-pass-midboss-v01.webp",
         "issue:#417",
-        "issue:#422"
+        "issue:#422",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-mid-mid-lost-giant-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:mid-lost-giant용 midboss 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:mid-lost-giant용 midboss 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:mid-lost-giant를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-mid-mid-lost-giant-8x1.png로 불러온다. PNG 752×94, 8×1 셀 94px, foot 92px, 19826 bytes, Git blob 5f538841b40b896764d06ebb43eed10bc4f12cee. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.desert.king",
@@ -5398,11 +5402,13 @@
         "issue:#454",
         "source:squad/work/product-design/BT-SPRITE-SPEC.md",
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
-        "source:squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp"
+        "source:squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-named-desert-king-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:desert-king용 king 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:desert-king용 king 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:desert-king를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-named-desert-king-8x1.png로 불러온다. PNG 944×118, 8×1 셀 118px, foot 116px, 27472 bytes, Git blob 04032b9cd7264e42146fe68687efc36c3e597682. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.snow.general",
@@ -5420,11 +5426,13 @@
         "issue:#454",
         "source:squad/work/product-design/BT-SPRITE-SPEC.md",
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
-        "source:squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp"
+        "source:squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-named-snow-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:snow용 general 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:snow용 general 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:snow를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-named-snow-8x1.png로 불러온다. PNG 848×106, 8×1 셀 106px, foot 104px, 23465 bytes, Git blob f5bd9c88a529f4a4efcdc8bde42ad6aa824b03f3. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.mid-yeti",
@@ -5444,11 +5452,13 @@
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
         "source:squad/art-concepts/br-world/c1-p02/yeti-concept-v01.png",
         "issue:#417",
-        "issue:#422"
+        "issue:#422",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-mid-mid-yeti-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:mid-yeti용 midboss 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:mid-yeti용 midboss 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:mid-yeti를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-mid-mid-yeti-8x1.png로 불러온다. PNG 752×94, 8×1 셀 94px, foot 92px, 21572 bytes, Git blob 409e62091cae7d51c59f9411c4d4d513a6311f66. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.snow.king",
@@ -5466,11 +5476,13 @@
         "issue:#454",
         "source:squad/work/product-design/BT-SPRITE-SPEC.md",
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
-        "source:squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp"
+        "source:squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-named-snow-king-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:snow-king용 king 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:snow-king용 king 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:snow-king를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-named-snow-king-8x1.png로 불러온다. PNG 944×118, 8×1 셀 118px, foot 116px, 26718 bytes, Git blob afee01412731e19724c6a96ed50e1dace7422f86. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.city.general",
@@ -5488,11 +5500,13 @@
         "issue:#454",
         "source:squad/work/product-design/BT-SPRITE-SPEC.md",
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
-        "source:squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp"
+        "source:squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-named-city-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:city용 general 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:city용 general 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:city를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-named-city-8x1.png로 불러온다. PNG 848×106, 8×1 셀 106px, foot 104px, 27633 bytes, Git blob a08703791af9de911a263b89cda932556ae40005. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.mid-demolition",
@@ -5512,11 +5526,13 @@
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
         "source:squad/art-concepts/br-world/c1-p03/city-midboss-v01.webp",
         "issue:#417",
-        "issue:#422"
+        "issue:#422",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-mid-mid-demolition-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:mid-demolition용 midboss 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:mid-demolition용 midboss 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:mid-demolition를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-mid-mid-demolition-8x1.png로 불러온다. PNG 752×94, 8×1 셀 94px, foot 92px, 15067 bytes, Git blob 5a53c686cdd65cb25213f6a15f44d24012e8ee10. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.city.king",
@@ -5534,11 +5550,13 @@
         "issue:#454",
         "source:squad/work/product-design/BT-SPRITE-SPEC.md",
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
-        "source:squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp"
+        "source:squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-named-city-king-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:city-king용 king 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:city-king용 king 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:city-king를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-named-city-king-8x1.png로 불러온다. PNG 944×118, 8×1 셀 118px, foot 116px, 31938 bytes, Git blob c76aed513dfb00c68bb3c41ea85ebe32ba6cae44. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.forest.general",
@@ -5556,11 +5574,13 @@
         "issue:#454",
         "source:squad/work/product-design/BT-SPRITE-SPEC.md",
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
-        "source:squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp"
+        "source:squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-named-forest-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:forest용 general 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:forest용 general 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:forest를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-named-forest-8x1.png로 불러온다. PNG 848×106, 8×1 셀 106px, foot 104px, 29850 bytes, Git blob 0e2cff0baad3d299d660dd86fbadf035c8fc4352. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.mid-mycelium",
@@ -5580,11 +5600,13 @@
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
         "source:squad/art-concepts/br-world/c1-p04/mycelium-giant-concept-v01.png",
         "issue:#417",
-        "issue:#422"
+        "issue:#422",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-mid-mid-mycelium-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:mid-mycelium용 midboss 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:mid-mycelium용 midboss 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:mid-mycelium를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-mid-mid-mycelium-8x1.png로 불러온다. PNG 752×94, 8×1 셀 94px, foot 92px, 21961 bytes, Git blob 5d3a93174056e84aff24ec34d9ea8ac22e16696c. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.forest.king",
@@ -5602,11 +5624,13 @@
         "issue:#454",
         "source:squad/work/product-design/BT-SPRITE-SPEC.md",
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
-        "source:squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp"
+        "source:squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-named-forest-king-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:forest-king용 king 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:forest-king용 king 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:forest-king를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-named-forest-king-8x1.png로 불러온다. PNG 944×118, 8×1 셀 118px, foot 116px, 32725 bytes, Git blob 94e972b0bb2a59d1b021f6a90ff20ac594f43331. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.lava.general",
@@ -5624,11 +5648,13 @@
         "issue:#454",
         "source:squad/work/product-design/BT-SPRITE-SPEC.md",
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
-        "source:squad/art-concepts/br-boss/hareuruk/hareuruk-boss-tier-board-final.webp"
+        "source:squad/art-concepts/br-boss/hareuruk/hareuruk-boss-tier-board-final.webp",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-named-lava-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:lava용 general 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:lava용 general 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:lava를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-named-lava-8x1.png로 불러온다. PNG 848×106, 8×1 셀 106px, foot 104px, 28974 bytes, Git blob 483bdd152dbe734deb0063255d8a9dc103e96351. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.mid-coal",
@@ -5648,11 +5674,13 @@
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
         "source:squad/art-concepts/br-world/c1-p05/coal-laborer-miniboss-v02.webp",
         "issue:#417",
-        "issue:#422"
+        "issue:#422",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-mid-mid-coal-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:mid-coal용 midboss 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:mid-coal용 midboss 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:mid-coal를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-mid-mid-coal-8x1.png로 불러온다. PNG 752×94, 8×1 셀 94px, foot 92px, 16222 bytes, Git blob d0440dde374e070164f2cd1ccf512373aa7e9d0e. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.lava.king",
@@ -5670,11 +5698,13 @@
         "issue:#454",
         "source:squad/work/product-design/BT-SPRITE-SPEC.md",
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
-        "source:squad/art-concepts/br-boss/hareuruk/hareuruk-boss-king-v01.webp"
+        "source:squad/art-concepts/br-boss/hareuruk/hareuruk-boss-king-v01.webp",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-named-lava-king-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:lava-king용 king 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:lava-king용 king 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:lava-king를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-named-lava-king-8x1.png로 불러온다. PNG 944×118, 8×1 셀 118px, foot 116px, 37582 bytes, Git blob 57331b7714a9967cfd9918f3328184eb7b2c37b7. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.park.general",
@@ -5692,11 +5722,13 @@
         "issue:#454",
         "source:squad/work/product-design/BT-SPRITE-SPEC.md",
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
-        "source:squad/art-concepts/br-boss/gomgom/gomgom-boss-general-v02.webp"
+        "source:squad/art-concepts/br-boss/gomgom/gomgom-boss-general-v02.webp",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-named-park-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:park용 general 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:park용 general 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:park를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-named-park-8x1.png로 불러온다. PNG 848×106, 8×1 셀 106px, foot 104px, 20110 bytes, Git blob 23438e0b3931544abd6586449907f9655cdd5e75. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.mid-conductor",
@@ -5716,11 +5748,13 @@
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
         "source:squad/art-concepts/br-world/c1-p06/conductor-miniboss-v01.webp",
         "issue:#417",
-        "issue:#422"
+        "issue:#422",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-mid-mid-conductor-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:mid-conductor용 midboss 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:mid-conductor용 midboss 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:mid-conductor를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-mid-mid-conductor-8x1.png로 불러온다. PNG 752×94, 8×1 셀 94px, foot 92px, 13298 bytes, Git blob 5d269d2cbc154a26a381c5fb546d67cdbf6256f0. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.battle.boss.park.king",
@@ -5738,11 +5772,13 @@
         "issue:#454",
         "source:squad/work/product-design/BT-SPRITE-SPEC.md",
         "source:squad/art-concepts/remaster/batches/BT-S-BOSS-18/manifest.json",
-        "source:squad/art-concepts/br-boss/gomgom/gomgom-boss-king-v02.webp"
+        "source:squad/art-concepts/br-boss/gomgom/gomgom-boss-king-v02.webp",
+        "source:squad/assets/pix/bg3-native-roster.js",
+        "source:squad/assets/pix/native-actors/boss-named-park-king-8x1.png"
       ],
       "owner": "combat",
       "status": "READY",
-      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:park-king용 king 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD."
+      "notes": "BT-S-BOSS-18: #454 확정 객체 bboss:park-king용 king 전투 스프라이트. 표준 #437 프레임/anchor 등록. 후속 전투 렌더러 통합까지 HOLD.\n2026-12-19 현행 제품 경로 대조 (9583bb9, #563 상태 연속성): 기본 HD3는 배치된 bboss:park-king를 네이티브 레지스트리에서 squad/assets/pix/native-actors/boss-named-park-king-8x1.png로 불러온다. PNG 944×118, 8×1 셀 118px, foot 116px, 40632 bytes, Git blob 6b7b41733566ab8220761d5dd914e1683e43cee4. 위 assetKey의 별도 납품 파일·승인·HOLD binding은 그대로이며 이 행은 현행 제품 직접 참조의 기록만 보완한다. 이미지 실화면 재검수 아님."
     },
     {
       "demandId": "demand.scene.c1-p01.join.fox.cg.motion",
