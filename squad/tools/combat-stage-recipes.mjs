@@ -7,7 +7,7 @@ import {START_N, expectAt, prepareLevel, upgCap} from '../assets/core.js';
 import {c1BossDef} from '../assets/c1.js';
 import {heroCap} from '../assets/roster.js';
 import {createProductBattleContent} from '../assets/battle/product.js';
-import {STAGE_ROUTE_KEYS, STAGE_ROUTE_SCOPES, stageRouteApprovalId, stageRouteFingerprint, stageRouteKey} from '../assets/battle/campaign-session.js';
+import {STAGE_ROUTE_KEYS, STAGE_ROUTE_SCOPES, mainStoryLevel, stageRouteApprovalId, stageRouteFingerprint, stageRouteKey} from '../assets/battle/campaign-session.js';
 import {STAGE_ROUTES} from '../assets/battle/stage-routes.js';
 import {compareTrial, makeCandidate, runTrial} from './combat-growth-sim.mjs';
 
@@ -238,8 +238,28 @@ export function matrixMarkdown(checks) {
 
 /* ---------- Export: approved candidates only, never a silent overwrite ---------- */
 const byStageKey = ([a],[b]) => { const [ca,la]=a.split(':').map(Number), [cb,lb]=b.split(':').map(Number); return ca-cb||la-lb; };
+/** Every route in a table must apply to the current base as exactly the approved road, with shared enemy stats. */
+export function routeTableProblems(routes) {
+  const out=[];
+  for (const [key,route] of Object.entries(routes)) {
+    const [cycle,L]=key.split(':').map(Number), base=prepareLevel(L,cycle), bad=m=>out.push(key+': '+m);
+    if (!STAGE_ROUTE_SCOPES.includes(route.scope)) { bad('unknown scope'); continue; }
+    if (stageRouteApprovalId(route.routed,route.scope)!==route.candidate) { bad('approval does not cover this road and scope'); continue; }
+    if (stageRouteFingerprint(base)!==route.base) { bad('generated base changed; regenerate and re-approve'); continue; }
+    if (Object.keys(route.patch).some(k=>!STAGE_ROUTE_KEYS.includes(k))) { bad('patch has a non-road field'); continue; }
+    const applied=mainStoryLevel(base,{growthV3:true,routes:{[key]:route}});
+    if (applied===base||stageRouteFingerprint(applied)!==route.routed) { bad('applied road differs from the approved road'); continue; }
+    if (route.patch.foes) {
+      const allowed=new Set(base.foes.map(foeStat));
+      if (route.patch.foes.some(f=>!allowed.has(foeStat(f)))) bad('foe stats differ from the shared enemy settings');
+    }
+  }
+  return out;
+}
 export function exportRoutes(batch, current=STAGE_ROUTES) {
   const next=structuredClone(current), written=[], seen=new Set();
+  const both=batch.rows.filter(r=>r.approved&&batch.retired.includes(r.stageId)).map(r=>r.stageId);
+  if (both.length) throw new RangeError('export: L'+[...new Set(both)].join(', L')+' is both retired and approved in one plan; retire and approve in separate exports, or use replace:true');
   for (const L of batch.retired) { const k=stageRouteKey(L); if (next[k]) { delete next[k]; written.push({stageId:L,retired:true}); } }
   for (const row of batch.rows) {
     if (!row.approved) continue;
@@ -254,6 +274,8 @@ export function exportRoutes(batch, current=STAGE_ROUTES) {
     next[k]=routeOf(row);
     written.push({stageId:row.stageId,id:row.id,candidate:row.candidateId});
   }
+  const problems=routeTableProblems(next);
+  if (problems.length) throw new RangeError('export refused, final check failed: '+problems.join('; '));
   return {routes:Object.fromEntries(Object.entries(next).sort(byStageKey)),written};
 }
 export function routesModule(routes) {

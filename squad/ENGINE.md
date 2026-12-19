@@ -263,7 +263,7 @@ V3의 승인 방향은 **서사 진행을 막지 않는 전투**다. 성장으�
 4. **승인**: 검수자가 결과를 본 뒤 계획 행에 `approved: "<candidateId>"`를 적는다. 다시 생성한 후보의 길이나 적용 범위가 다르면 내보내기가 거절되어 재승인이 필요하다.
 5. **내보내기** (`--export`, 미리보기 `--export-dry`): 승인 행만 [본편 경로 데이터](assets/battle/stage-routes.js)에 쓴다. 이미 승인된 판을 다른 후보로 바꾸려면 `replace: true`, 내리려면 `{stageId, retire: true}`. 승인하지 않은 행·미리보기 후보·적 수치가 바뀐 후보·보스 HP 변경은 쓰지 않는다. 이 파일은 생성물이라 직접 고치지 않는다.
 
-본편은 같은 함수로 읽는다. [캠페인 세션](assets/battle/campaign-session.js)의 `mainStoryLevel`은 1회차 캠페인 출격에서 판 지문(`base`)이 같을 때만 경로를 적용하고, 화면(main.js)과 전투가 같은 결과를 받는다. 생성 기준이 바뀌면 지문이 달라져 경로를 적용하지 않고 시험이 실패한다. 데이터의 `scope`만 고쳐 승인값과 맞지 않는 경로도 읽지 않는다. `scope: growthV3` 경로는 V3 출격에서만, `all`은 모든 1회차 본편 출격에서 읽는다. 현재 일반 출격은 V3를 켜지 않으므로 L10·L14 경로는 V3 검수 출격에만 적용된다. 기존 CG-04 L8·9·11 검수판 시작 보정은 별도 데이터로 그대로 두었다.
+본편은 같은 함수로 읽는다. [캠페인 세션](assets/battle/campaign-session.js)의 `mainStoryLevel`은 1회차 캠페인 출격에서 판 지문(`base`)이 같을 때만 경로를 적용하고, 화면(main.js)과 전투가 같은 결과를 받는다. 생성 기준이 바뀌면 지문이 달라져 경로를 적용하지 않고 시험이 실패한다. 데이터의 `scope`만 고쳐 승인값과 맞지 않는 경로도 읽지 않는다. 적용한 결과의 지문이 승인한 길(`routed`)과 다르면(승인 뒤 데이터 수정) 적용하지 않고, 내보내기도 최종 표 전체를 같은 방식으로 다시 확인해 거절한다. 한 계획에서 같은 판을 내리기와 승인으로 함께 넣으면 거절한다(교체는 `replace:true`). `scope: growthV3` 경로는 V3 출격에서만, `all`은 모든 1회차 본편 출격에서 읽는다. 현재 일반 출격은 V3를 켜지 않으므로 L10·L14 경로는 V3 검수 출격에만 적용된다. 기존 CG-04 L8·9·11 검수판 시작 보정은 별도 데이터로 그대로 두었다.
 
 - `node squad/tools/combat-stage-recipes.mjs squad/tools/stage-plans/p01.json --matrix`
 - `node squad/tools/combat-stage-recipes.mjs squad/tools/stage-plans/p01.json --export`

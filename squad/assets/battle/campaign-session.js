@@ -36,8 +36,12 @@ export function mainStoryLevel(level,{kind='campaign',growthV3=false,routes=STAG
   if (stageRouteApprovalId(route.routed,route.scope)!==route.candidate) return level; // scope edited without re-approval
   if (stageRouteFingerprint(level)!==route.base) return level; // custom/candidate or already-routed level
   const out=structuredClone(level);
-  for (const k of STAGE_ROUTE_KEYS) if (Object.hasOwn(route.patch,k)) out[k]=structuredClone(route.patch[k]);
-  return out;
+  for (const k of Object.keys(route.patch)) {
+    if (!STAGE_ROUTE_KEYS.includes(k)) return level; // not a road field
+    out[k]=structuredClone(route.patch[k]);
+  }
+  // Final check: the road actually applied must be the approved road (data edited after approval is never read).
+  return stageRouteFingerprint(out)===route.routed ? out : level;
 }
 const kinds = new Set(['campaign','learning','patrol','attract']);
 const byZ = (a,b) => a.z-b.z;

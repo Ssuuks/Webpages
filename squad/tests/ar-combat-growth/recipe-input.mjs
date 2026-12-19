@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {prepareLevel} from '../../assets/core.js';
 import {mainStoryLevel, stageRouteApprovalId, stageRouteFingerprint, STAGE_ROUTE_KEYS} from '../../assets/battle/campaign-session.js';
 import {STAGE_ROUTES} from '../../assets/battle/stage-routes.js';
-import {buildStageRecipes,checkStageRecipes,exportRoutes,routesModule,standardFormations,matrixMarkdown,ROUTES_FILE} from '../../tools/combat-stage-recipes.mjs';
+import {buildStageRecipes,checkStageRecipes,exportRoutes,routesModule,routeTableProblems,standardFormations,matrixMarkdown,ROUTES_FILE} from '../../tools/combat-stage-recipes.mjs';
 
 const row = (stageId,type='T0',variables={},extra={})=>({stageId,type,variables,difficulty:'original',storyGoal:'목적지까지 안전한 길을 연다',...extra});
 const plan = (...stages)=>({difficultyProfiles:{},stages});
@@ -140,4 +140,21 @@ test('check marks a candidate the run did not read (growthV3 road with V3 off) i
   const md=matrixMarkdown([all,v3]);
   assert.match(md,/후보 미적용\(growthV3 길, V3 끔\)/);
   assert.match(md,/\| T0 \| \d+\/\d+\/\d+\/\d+\/1 \|/);
+});
+test('final check: data changed after approval is neither exported nor read, and retire+approve of one stage is refused',()=>{
+  assert.deepEqual(routeTableProblems(STAGE_ROUTES),[]);
+  const base=prepareLevel(10), edited=structuredClone(STAGE_ROUTES);
+  edited['1:10'].patch.foes[0].hp=330; edited['1:10'].patch.foes[0].max=330;
+  assert.equal(mainStoryLevel(base,{growthV3:true,routes:edited}),base,'edited road is not applied');
+  assert.match(routeTableProblems(edited).join(),/1:10: applied road differs/);
+  assert.throws(()=>exportRoutes(buildStageRecipes(plan(row(4,'T4',{distanceM:155}))),edited),/final check failed/);
+  const nonRoad=structuredClone(STAGE_ROUTES); nonRoad['1:10'].patch.bossHp=1;
+  assert.equal(mainStoryLevel(base,{growthV3:true,routes:nonRoad}),base);
+  // A candidate whose patch was changed after its approval id was computed.
+  const batch=buildStageRecipes(p01Plan);
+  batch.rows.find(r=>r.id==='L10-opening-5m').patch.foes[0].hp=330;
+  assert.throws(()=>exportRoutes(batch,{}),/final check failed: 1:10: applied road differs/);
+  const id=buildStageRecipes(plan(row(14,'T0',{},{route:{firstSupply:{value:30}}}))).rows[0].candidateId;
+  assert.throws(()=>exportRoutes(buildStageRecipes(plan({stageId:14,retire:true},row(14,'T0',{},{route:{firstSupply:{value:30}},approved:id}))),STAGE_ROUTES),/both retired and approved/);
+  assert.equal(exportRoutes(buildStageRecipes(plan(row(14,'T0',{},{route:{firstSupply:{value:30}},approved:id,replace:true}))),STAGE_ROUTES).routes['1:14'].candidate,id);
 });
