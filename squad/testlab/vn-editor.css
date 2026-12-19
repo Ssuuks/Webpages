@@ -17,4 +17,25 @@
 #labToolbar[data-playing]{inset:max(.5rem,env(safe-area-inset-top)) auto auto .5rem;width:max-content;max-width:calc(100% - 1rem);max-height:none;overflow:visible;margin:0;padding:0;background:none}
 #labToolbar[data-playing] :is(h1,nav,#labControls){display:none!important}
 #labToolbar[data-playing] #playControls{margin:0;gap:6px}
-#labToolbar[data-playing] button{min-height:44px;font-size:12px;background:#172333ed}
+#labToolbar[data-playing] button{min-height:44px;font-size:12px;background:none;border:0;box-shadow:none;text-shadow:0 1px 4px black;color:white}
+#direction{min-width:0;margin:.5rem 0;border:1px solid #56718b}#direction .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:.6rem 0}#direction input{width:100%;box-sizing:border-box}
+#labToolbar[data-playing]{top:max(1rem,env(safe-area-inset-top))}
+#jsonEditor{margin:auto;box-sizing:border-box;width:min(96vw,720px);max-height:94dvh;padding:14px;background:#152233;color:white;border:1px solid #526684;border-radius:10px;overflow:auto}
+#jsonEditor::backdrop{background:#050c17cc}
+#labToolbar #jsonSource{height:45dvh;min-height:150px;font:14px/1.5 ui-monospace,monospace;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}
+#labToolbar #jsonEditor button{font-size:13px;min-height:44px}
+#labToolbar #jsonApply{background:#cae6ff;color:#12243b;font-weight:700}
+#labToolbar #jsonMessage.error{color:#ffb7b7}
+#batch summary,#historyPanel summary{cursor:pointer;line-height:2;font-weight:700}
+#batch .checklist{display:flex;flex-wrap:wrap;gap:0 12px;max-height:14rem;overflow:auto}
+#batch .checklist label,#batch label.check{flex-direction:row;align-items:center;min-height:32px;margin:0}
+#batch input[type=checkbox]{width:17px;height:17px}
+#batchRange{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}
+#batchRange input{min-width:0;width:100%;box-sizing:border-box;background:#101923;color:white;border:1px solid #526684;padding:8px}
+#batch #batchText{font:13px/1.45 monospace;white-space:pre;overflow:auto}
+#batch #batchLive,#historyPanel #liveCurrent{background:#c9eaff;color:#122236}
+#batch #batchCount{color:#94dcff;font-weight:700}
+#gitPanel summary{cursor:pointer;font-weight:700;line-height:2}
+#gitPanel input{padding:10px;background:#101923;color:white;border:1px solid #526684;min-width:0}
+#gitPanel a{display:inline-flex;align-items:center}
+body:has(#storyVN .vn-log:not([hidden])) #labToolbar[data-playing]{visibility:hidden}

@@ -27,7 +27,44 @@ export function createAppCatalog({narrative=true}={}){
   {schemas:{...ownerSchemas,...(narrative?narrativeContracts.schemas:{})},
     ...(narrative?{variables:narrativeContracts.variables}:{})});
 }
-export const appCatalog=createAppCatalog();
+// Only presentation data may cross the local editor boundary. Gameplay definitions,
+// camp gains and the permanent save identity stay in the shipped catalog.
+export const VN_LOCAL_KEY='numbers-squad:vn-local:v1';
+export function localVNProduct(base,record){
+  if(!record||record.catalog!==base.contentHash||!Array.isArray(record.history))return base;
+  const edits=new Map();
+  for(const batch of record.history)for(const row of batch.changes){
+    if(row.after===null)edits.delete(row.id);else edits.set(row.id,row.after);
+  }
+  if(!edits.size)return base;
+  const definitions=base.definitions.map(def=>{
+    if(def.namespace!=='narrative-scene'||!edits.has(def.id))return def;
+    const data=def.data,{frames,camp}=edits.get(def.id);
+    if(!Array.isArray(frames)||!frames.length||frames.some(f=>f.options))throw Error('잘못된 컷 · '+def.id);
+    const next={...data,frames};
+    if(data.camp){
+      if(frames.length!==data.frames.length||camp?.choices?.length!==data.camp.choices.length)throw Error('모닥불 형식 오류');
+      next.camp={choices:data.camp.choices.map((choice,i)=>{
+        const {choice:text,reply}=camp.choices[i];
+        return {...choice,choice:text,...(reply===undefined?{}:{reply})};
+      })};
+    }
+    edits.delete(def.id);
+    return {...def,data:next};
+  });
+  if(edits.size)throw Error('미등록 장면');
+  return compileCatalog({schemaVersion:base.schemaVersion,rulesVersion:base.rulesVersion,profile:base.profile,definitions},
+    {schemas:{...ownerSchemas,...narrativeContracts.schemas},variables:narrativeContracts.variables});
+}
+export const publishedCatalog=createAppCatalog();
+function loadLocalVN(){
+  try{
+    const raw=globalThis.localStorage?.getItem(VN_LOCAL_KEY);
+    return raw?localVNProduct(publishedCatalog,JSON.parse(raw)):publishedCatalog;
+  }catch{return publishedCatalog;}
+}
+export const appCatalog=loadLocalVN();
+
 let identity=null;
 /** Save identity: owner catalog + A01 state descriptor (async SHA-256). */
 export function appIdentity(){return identity??=productIdentity(createAppCatalog({narrative:false}),APP_DESCRIPTOR);}

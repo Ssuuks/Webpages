@@ -331,18 +331,6 @@
 #scrHero .ux-bond-stage:disabled{border-style:solid}
 #scrSet .set-row{border-bottom:1px solid #b49a6936;padding:7px 3px}
 #scrSet #setList{margin:0 0 10px}
-/* R03-R06: keep existing VN-specific rendering, replay handlers and record data. */
-:is(#scrPast,#scrRoll) .sheet:before{
- background:linear-gradient(180deg,#0b152740,#0e1a2e),url("./ux-r-art/ux-r-lobby-v01.webp") center 40%/cover;opacity:.78
-}
-#scrPast .past-row,#scrRoll .roll-card{
- border:10px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch;
- background:none;min-height:54px;padding:6px 12px
-}
-#scrPast .past-row{padding-right:26px}
-#scrRoll #rollGraves{padding:8px 10px;border:10px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch}
-#scrEnding #endStats>div{border:8px solid transparent;border-image:url("./ux-r-art/ux-r-tactical-panel-v01.webp") 28 fill stretch;background:none;padding:6px 7px}
-#scrEnding .ending{background:linear-gradient(180deg,#101c3460,#101b30ee 53%,#0a1425),url("./ux-r-art/ux-r-lobby-v01.webp") center/cover no-repeat}
 /* B02 / B04: actual generated tactical plate, existing rarity and choice rules preserved. */
 #scrPick:not(.relic) .pick-head{border:10px solid transparent;border-image:url("./ux-r-art/ux-r-tactical-panel-v01.webp") 28 fill stretch;background:none;padding:6px 9px;box-shadow:none;border-radius:0}
 #scrPick:not(.relic) .pick-head b{font:850 clamp(18px,5vw,24px)/1.25 var(--body);text-shadow:0 1px 4px #050b17;color:#ffe3a6}
@@ -588,18 +576,9 @@ body:has(:is(#scrLanding,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLo
 #scrRaidRes #rrBody li{font:400 16px/1.45 var(--body)}
 #scrRaidRes>.raid-sheet>:is(.raid-banner-art,.raid-line,.btn){flex:none}
 
-/* 6. VN 대화 화면(UI-STD §9 VN 행): VN 전용 그림(assets/vn-ui의 대화창·이름판·조작 단추)은 그대로 두고,
-   글자 단계(12/14/16/18/24)·한 글꼴·터치 높이·가운데 정렬·같은 역할 같은 너비만 맞춘다. */
-.vn{font-family:system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-.vn .vn-toolbar button,.vn .vn-log header button{display:inline-flex;align-items:center;justify-content:center;min-width:70px;min-height:44px;padding:0 6px;font-size:14px;font-weight:700;line-height:1}
-.vn .vn-who{font-size:18px;font-weight:800}
+/* SSD narrative surfaces own their text actions, safe areas and reading rhythm. */
 .vn .vn-text{font-size:16px}
 .vn .vn-status{font-size:12px}
-.vn .vn-panel [data-vn=next]{font-size:20px}
-.vn .vn-options button{display:flex;align-items:center;justify-content:center;min-height:48px;font-size:16px;font-weight:700;text-align:center}
-.vn .vn-log header>strong{font-family:inherit;font-size:24px}
-.vn .vn-log-list p{font-size:16px}
-.vn .vn-log-list strong{font-size:14px}
 
 /* Combat notices never sit over a boss warning; menu notices leave the heading visible. */
 #hud:not([hidden]):has(#bossBar:not([hidden])) ~ #toast:not([hidden]) {

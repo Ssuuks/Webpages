@@ -1218,11 +1218,11 @@
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "**prologue — L1 첫 출격 전 / MAIN.** “…서른아홉, 마흔, 마흔하나. …하나, 둘, 셋…….” 확성기 잡음. 눈을 뜨자 뭉치가 지휘관을 내려다보고 있고 뒤에는 사람들이 모여 있다.",
+        "heading": "**prologue — L1 첫 출격 전 / MAIN.** “…서른아홉, 마흔, 마흔하나. …하나, 둘, 셋…….” 치지직―!",
         "until": "**EP1 — L1 승리 뒤.** 고갯길에서 흩어진 사람들을 모으고 보스를 격파한다. 뭉치가 뒤처진 사람을 부르고 지휘관이 센다. 실제 대사/지문은 cast/mungchi.md의 join_mungchi만 사용한다. 기존 br_mungchi_discover는 합류와 중복되는 선택 컷이므로 참고 원고로 보존하되 별도 재생하지 않는다. 뭉치 획득과 영웅 스킬 안내 후 L2~4 전투에 집중. 합류 원문 직후 최초 스킬 안내에 뭉치: “힘들 땐 나한테 맡겨! 나도 한몫할 수 있거든!” 기존 키트의 실제 사용법은 짧은 UI 안내로 분리한다. 아직 마을/시설/영구 강화는 없다. L1~4의 배경에서 알아보기 쉬운 오래된 표지판을 기존 소품으로 반복한다(같은 형태/기울기, 표지판 글자는 L15까지 강조하지 않음). 추가 팝업/대사 없이 전투에 집중.",
         "headingProsePrefix": "**prologue — L1 첫 출격 전 / MAIN.**",
         "regionId": "C1-P01",
-        "fingerprint": "778f4d2642d0df8d",
+        "fingerprint": "76b18bae1f2921e7",
         "excludeLines": [
           ""
         ]
@@ -1316,7 +1316,34 @@
           "actors": []
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "0": {
+          "type": "center_text",
+          "blackout": true
+        },
+        "1": {
+          "type": "center_text",
+          "emphasis": true,
+          "blackout": true
+        },
+        "2": {
+          "effects": [
+            {
+              "type": "fade",
+              "target": "scene"
+            }
+          ]
+        },
+        "7": {
+          "effects": [
+            {
+              "type": "zoom",
+              "target": "speaker"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "p01_ep2",
@@ -1324,11 +1351,11 @@
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "**EP2 — L5 휴게소 탈환.** 휴게소에 다다르기 전, 뭉치가 길가의 낯익은 표지판을 가리킨다.",
+        "heading": "**EP2 — L5 휴게소 탈환.** 휴게소 앞, 기울어진 표지판.",
         "until": "**L5 승리 뒤 — 모루 실제 합류.**",
         "headingProsePrefix": "**EP2 — L5 휴게소 탈환.**",
         "regionId": "C1-P01",
-        "fingerprint": "aa450f756f65a64b",
+        "fingerprint": "fdaf211f03395416",
         "excludeLines": [
           ""
         ]
@@ -1388,6 +1415,9 @@
           ]
         },
         {
+          "background": "p01-rest-stop"
+        },
+        {
           "background": "p01-pass",
           "actors": [
             {
@@ -1399,7 +1429,14 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "4": {
+          "type": "center_text",
+          "emphasis": false,
+          "blackout": false
+        }
+      }
     },
     {
       "id": "p01_ep3",
@@ -1407,11 +1444,11 @@
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "**EP3 — L10 보건소 구조.** 보건소에 도착하기 직전 또 같은 표지판이 나타난다. 뭉치가 기둥을 확인한다. L5에서 남긴 표시가 그대로 있다.",
+        "heading": "**EP3 — L10 보건소 구조.** 보건소 앞에도 그 표지판이 있었다. L5에서 남긴 표시가 그대로 있다.",
         "until": "**L10 승리 뒤 — 보건소 구조 결과.**",
         "headingProsePrefix": "**EP3 — L10 보건소 구조.**",
         "regionId": "C1-P01",
-        "fingerprint": "fc07f87d2079057d",
+        "fingerprint": "2c12c3185f86554f",
         "excludeLines": [
           ""
         ]
@@ -1477,7 +1514,17 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "1": {
+          "effects": [
+            {
+              "type": "zoom",
+              "target": "speaker"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "p01_boss",
@@ -1485,11 +1532,11 @@
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "**L15 대왕전 — 기존 최종 출격 직전.** 표시가 남아 있는 표지판 옆의 오래된 셔틀 정류장. 이번에는 거대한 우락이가 방망이를 들고 길을 가로막는다.",
-        "until": "**dawn1_1 — L15 승리 뒤 / MAIN.** 우락이가 방망이를 내려놓고 텅 빈 길 너머를 한동안 바라본다.",
+        "heading": "**L15 대왕전 — 기존 최종 출격 직전.** 표시를 남긴 기둥 옆, 셔틀 정류장. 우락이가 길을 막았다.",
+        "until": "**dawn1_1 — L15 승리 뒤 / MAIN.** 우락이가 방망이를 내렸다. 한참 동안 빈 길만 바라봤다.",
         "headingProsePrefix": "**L15 대왕전 — 기존 최종 출격 직전.**",
         "regionId": "C1-P01",
-        "fingerprint": "16b5305d64f522f7",
+        "fingerprint": "46a4494905320d9f",
         "excludeLines": [
           "",
           "누구를 기다리는지 및 과거 인간 정체는 공개하거나 새로 확정하지 않는다.",
@@ -1581,6 +1628,17 @@
           "background": "p01-shuttle",
           "actors": [
             {
+              "who": "urak",
+              "slot": "center",
+              "art": "fullbody.urak.vn.king",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p01-shuttle",
+          "actors": [
+            {
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
@@ -1595,7 +1653,35 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "1": {
+          "effects": [
+            {
+              "type": "shake",
+              "target": "scene",
+              "intensity": "strong"
+            },
+            {
+              "type": "zoom",
+              "target": "speaker",
+              "scale": 1.15,
+              "intensity": "strong"
+            }
+          ]
+        },
+        "6": {
+          "type": "center_text",
+          "emphasis": true,
+          "effects": [
+            {
+              "type": "shake",
+              "target": "scene",
+              "intensity": "strong"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "dawn1_1",
@@ -1603,11 +1689,11 @@
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "**dawn1_1 — L15 승리 뒤 / MAIN.** 우락이가 방망이를 내려놓고 텅 빈 길 너머를 한동안 바라본다.",
-        "until": "**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.** 구조된 주민들 중 한 할머니가 어깨에 메고 있던 보따리를 내려놓는다. 허리를 펴고 주변을 둘러본다.",
+        "heading": "**dawn1_1 — L15 승리 뒤 / MAIN.** 우락이가 방망이를 내렸다. 한참 동안 빈 길만 바라봤다.",
+        "until": "**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.** 할머니가 보따리를 내려놓았다.",
         "headingProsePrefix": "**dawn1_1 — L15 승리 뒤 / MAIN.**",
         "regionId": "C1-P01",
-        "fingerprint": "ac7f62cff6711044",
+        "fingerprint": "f7e88af64868b629",
         "excludeLines": [
           ""
         ]
@@ -1688,7 +1774,20 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "2": {
+          "type": "center_text"
+        },
+        "3": {
+          "effects": [
+            {
+              "type": "fade",
+              "target": "scene"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "p01_settlement",
@@ -1696,11 +1795,11 @@
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.** 구조된 주민들 중 한 할머니가 어깨에 메고 있던 보따리를 내려놓는다. 허리를 펴고 주변을 둘러본다.",
+        "heading": "**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.** 할머니가 보따리를 내려놓았다.",
         "until": "**첫 기믹 안내 — 기존 출격 준비/결과 안내에만 삽입.** L2 ×: 뭉치 “오! 저쪽으로 가면 사람이 더 많이 늘겠는데?” L5 벽·사격 게이트: 뭉치 “앞이 막혔어! 총으로 길부터 열어 보자!” L5 질주 적: 모루(미발견이면 뭉치) “저 녀석은 발이 빠르네! 조심해!” L10 상자·철창/거구: 뭉치 “저기 갇힌 사람부터 구하자! 큰 녀석도 온다!” 실제 효과·숫자는 기존 UI에서 안내. 별도 메인 컷이나 판 안 대사·일반판 반복 팝업은 만들지 않는다.",
         "headingProsePrefix": "**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.**",
         "regionId": "C1-P01",
-        "fingerprint": "e108566e3b81bc66",
+        "fingerprint": "4b670b45e851da7d",
         "excludeLines": [
           "",
           "최초 마을·우물·국밥집·보건소·훈련/영구 강화 및 생활/인연 접근을 같은 정착 사건에서 이유와 함께 안내. 개별 강화 종류·가격·식사/진료 효과는 기존 계약 외에 약속하지 않는다. 종료 CG(처음으로 함께 살 곳을 얻은 세 동료의 기쁨, 기존 자산 우선). 화면 전환: ‘모래 고개 해방 — 고갯마을 개방’. 할머니는 아직 촌장이 아니다. 민간인 대표 역할을 하며 이후 주민의 신뢰를 얻어 촌장이 되는 시점은 C1-P02 이후 총괄 확정. 기존 “…자네, 어디서 본 얼굴인디.” 복선은 이후 자연스러운 대화로 이관(정확한 앵커 HOLD); 후반 사고 공개 역할과 정본 보존."
@@ -1969,7 +2068,17 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "10": {
+          "effects": [
+            {
+              "type": "zoom",
+              "target": "speaker"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "br_p02_roof",
@@ -10721,7 +10830,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/mungchi.md",
         "regionId": "C1-P01",
-        "fingerprint": "7bca8e0896d187a7",
+        "fingerprint": "9100e9f667bec1de",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -13849,7 +13958,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "508e54d9ed6033fb",
+        "fingerprint": "f1cecd8e467efbd0",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -13898,7 +14007,8 @@
               "art": "clean:fox",
               "expression": "normal"
             }
-          ]
+          ],
+          "cgMotion": "scene.c1-p01.join.fox.cg.motion"
         },
         {
           "background": "p01-rest-stop",
@@ -14017,7 +14127,26 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "1": {
+          "effects": [
+            {
+              "type": "shake",
+              "target": "scene",
+              "intensity": "medium"
+            },
+            {
+              "type": "move",
+              "target": "fox"
+            },
+            {
+              "type": "flash",
+              "target": "scene"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "br_fox_bond_01",
@@ -16296,7 +16425,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/bori.md",
         "regionId": "C1-P01",
-        "fingerprint": "72bd05bc8ec89c03",
+        "fingerprint": "5793da12beda2e9c",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -16582,7 +16711,17 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "5": {
+          "effects": [
+            {
+              "type": "zoom",
+              "target": "speaker"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "join_bori",
