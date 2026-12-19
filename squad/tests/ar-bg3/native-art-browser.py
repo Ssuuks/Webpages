@@ -62,7 +62,10 @@ with sync_playwright() as pw:
               }
               return false;
             }""",key)
-            assert seen, (width,id,page.evaluate("window.__bg3Lab()"))
+            assert seen, (width,id,page.evaluate("""()=>{const v=window.__bg3Lab();return {
+              tick:v.display.tick, foes:v.view.foes.map(f=>f.def), drawn:v.info.pixelGridDrawn,
+              failed:v.hd.failed};
+            }"""))
             info=page.evaluate("window.__bg3Lab().info")
             assert info['graphics']=='hd3' and info['squad']['displayScale']==1,info
             page.locator('#cv').screenshot(path=str(out/f'{width}px-product-{id}.png'))
