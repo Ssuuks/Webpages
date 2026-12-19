@@ -34,7 +34,7 @@ with sync_playwright() as pw:
     snapshot=p.evaluate("""()=>{const g=window.__squad.app.game();return {members:g.roster.members,deck:g.roster.deck,coins:window.__squad.data.coins}}""")
     assert p.evaluate("!!window.__squad.data.mates.mungchi")
     expect(p.locator('#resPrimary')).to_have_text('다음 레벨')
-    expect(p.locator('#resMenu')).to_have_text('출격 화면으로')
+    expect(p.locator('#resMenu')).to_have_text('출격 준비')
     prepare=os.getenv('VN_JOIN_PREPARE')=='1'
     for selector in ('#resReplay','#resHelp','#resUpg'):
         expect(p.locator(selector)).to_be_hidden()
