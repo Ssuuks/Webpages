@@ -203,7 +203,7 @@ function foeTraceSummary(authored, rows){
       min:heroDistances.length?q(Math.min(...heroDistances)):null,max:heroDistances.length?q(Math.max(...heroDistances)):null}};
 }
 
-export async function runTrial(spec, content=undefined){
+export async function runTrial(spec, content=undefined, preparedLevel=undefined){
   const stageId=integer(spec.stageId,1,15,'stageId');
   const {policy='greedy',maxTicks=9500,growthV3=true,loadout={},restoreTick=170,traceFoes=true}=spec;
   if(typeof traceFoes!=='boolean')throw new RangeError('traceFoes must be boolean');
@@ -214,7 +214,9 @@ export async function runTrial(spec, content=undefined){
   const standardHero=hero===null || (hero.lv===1 && (hero.id==='mungchi' && stageId>=2 || hero.id==='fox' && stageId>=6));
   if(!experimental&&(start!==12||fire!==0||!standardHero||supports.length||specials.length||weapon!=='rifle'))
     throw new RangeError('outside conservative P01 loadout: explicitly set loadout.experimental');
-  const level=makeCandidate(prepareLevel(stageId),spec);
+  if(preparedLevel!==undefined && (preparedLevel.L!==stageId||(preparedLevel.cycle??1)!==1))
+    throw new RangeError('prepared candidate must match the P01 stage');
+  const level=preparedLevel===undefined?makeCandidate(prepareLevel(stageId),spec):plainClone(preparedLevel);
   content??=await createProductBattleContent();
   let s=createCampaignSession({content,level,runId:`cg07:${stageId}:${level.seed}:${spec.variant??'base'}`,biome:biomeOf(stageId).id,
     bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon,growthV3,traceFoes,...(hero?{hero}:{}),supports,specials});
