@@ -64,6 +64,22 @@ C1-P01 10 · C1-P02 13 · C1-P03 14 · C1-P04 13 · C1-P05 11 · C1-P06 13 · �
 | [`c1p02_bingsu_before`](../../../assets/catalog/narrative-product.js#L4187) | [SCENARIO.md:359](../../../lore/SCENARIO.md#L359) | `card` `진입 35` · `클리어 34` | 8 | `p02-watchtower` | `clean:nabi` · `clean:penguin` · `clean:mungchi` · `fullbody.bingsu.vn.king` |
 | [`br_penguin_discover`](../../../assets/catalog/narrative-product.js#L23754) | [penguin.md:58](../../../work/base-remaster/cast/penguin.md#L58) | `card` `진입 30` · `클리어 29` | 11 | `p02-comms` | `clean:penguin` |
 
+
+## 본편 순서 검수 · P02–P06
+
+검수 기준: 제품 main `de8759c`의 생성 카탈로그와 실제 N01 `enqueue-scenes` / `start-scene`를 분리 저장 문맥에서 실행. 새 게임 브라우저 완주 검증은 아니다.
+
+- **P02 지붕 한 칸**: [원고](../../../lore/SCENARIO.md#L258-L265)는 P01 정착 뒤~P02 L4의 **안전 방문 선택 컷**으로 지정한다. 제품 `br_p02_roof`는 `after`에 묶여 1회차 전역 L15·16·19에서 `dawn1_1` 열람 이력만 있으면 `safeVillage:false`에서도 큐에 오른다. L20에서는 양쪽 모두 안 오른다. [결과 다음 레벨 경로](../../../assets/main.js#L5017-L5059)도 안전 방문이 아닌 `playAfter`를 실행하므로 탭해 선택한 마을 대화와 같은 조건이 아니다. 안전 방문 진입점과 선택을 따로 연결해야 한다.
+- **P03 행정부 현장 불가 대사**: [원고](../../../lore/SCENARIO.md#L501-L529)는 동료가 현장에 없으면 주민 의견이나 지문으로 대체하도록 정한다. 현재 `c1p03_ep3`는 L50에서 편성/보유 없이 큐에 오르고 [N01의 프레임 복사 경로](../../../assets/domain/scene.js#L158-L179)를 탄다. 동료 미보유 실험 저장 문맥에서도 25컷이 그대로 열리며 6번째 컷은 보리 대사다. 조건 분기가 없다는 증거이며, 이 문맥 그대로 신규 플레이에서 도달 가능한지는 미확인이다. 보리의 NPC 현장 여부와 플레이 가능 여부는 구분한다.
+- **P06 으뜸 첫 방문**: [본편 원고와 매핑](../../../lore/SCENARIO.md#L1068-L1084)은 축하 뒤 첫 방문 `br_eutteum_discover`와 선택 정착 `br_eutteum_settle`을 구분한다. 둘 다 실제 314장면 카탈로그 및 레거시 장면 목록에 없고, [테스트](../../../tests/ar-vn-source/unit.mjs#L10-L28)는 첫 방문의 미발행을 명시적으로 잠근다. 잘못된 조건이 아니라 **현재 발행 범위 차이**다. C1 후일담으로 연결할지, 정본의 발행 상태를 보류로 명시할지 별도 결정이 필요하다.
+
+| 첫 회차 전역 레벨·진입 | N01 큐 실측 순서 |
+|---|---|
+| L55 결과 이후 | 길과 표지판 → 오래된 경위서 → 송신탑의 불 → 이제 저희가 지키겠습니다 |
+| L75 결과 이후 | 뽀글이 → 사상자 없음 → 내일 또 오자 |
+| L95 결과 이후 | 발전소가 조용해졌다 → 오늘은 불을 켜고 밥을 먹자 |
+| L115 엔딩 진입 | 빈 탈 승리 뒤 → 우리가 해냈다 → 이제는 맡길 수 있다 |
+
 ## C1-P03 · 14개
 
 | 장면 ID → 제품 | 승인 원고 위치 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
@@ -151,4 +167,3 @@ C1-P01 10 · C1-P02 13 · C1-P03 14 · C1-P04 13 · C1-P05 11 · C1-P06 13 · �
 | [`join_cat`](../../../assets/catalog/narrative-product.js#L27336) | [cat.md:95](../../../work/base-remaster/cast/cat.md#L95) | `event` `join:cat` | 8 | `p03-street` | `clean:cat` · `clean:mungchi` |
 | [`join_sprite`](../../../assets/catalog/narrative-product.js#L30153) | [sprite.md:72](../../../work/base-remaster/cast/sprite.md#L72) | `event` `join:sprite` | 7 | `p04-memorial` | `clean:sprite` · `clean:mungchi` |
 | [`join_newt`](../../../assets/catalog/narrative-product.js#L32455) | [newt.md:72](../../../work/base-remaster/cast/newt.md#L72) | `event` `join:newt` | 11 | `p05-workshop` | `clean:newt` · `clean:mungchi` · `clean:penguin` |
-
