@@ -6,7 +6,7 @@ from PIL import Image
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 SRC = {  # 제품 영웅 ID -> 채택 Clean (art-concepts/br-character/*/manifest.json, defaultGenerationReference)
   'mungchi': 'mungchi/mungchi-hero-v07-transparent.png',
-  'fox': 'moru-sol/moru-fullbody-sol-v06-transparent.png',
+  'fox': 'moru-sol/moru-fullbody-sol-v07-transparent.png',
   'bori': 'bori/bori-rework-fullbody-v06-transparent.png',
   'penguin': 'penguin/penguin-fullbody-v07-transparent.png',
   'nabi': 'nabi/nabi-fullbody-v23-transparent.png',

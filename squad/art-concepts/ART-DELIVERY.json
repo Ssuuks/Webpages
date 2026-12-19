@@ -3,6 +3,22 @@
   "sourceCommit": "ceed6f0a75cdce7418e1238562bb7cf699036bf4",
   "demands": [
     {
+      "demandId": "demand.scene.c1-p01.prologue.cg.awakening",
+      "assetKey": "scene.c1-p01.prologue.cg.awakening",
+      "scope": "V1",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "prologue",
+      "refs": [
+        "scene:prologue",
+        "source:squad/work/base-remaster/narrative-intake.json"
+      ],
+      "owner": "VN",
+      "status": "READY",
+      "notes": "뭉치가 지휘관을 깨우는 첫 출격 프롤로그(C1-P01). #544에서 기존 승인 삽화를 각성 지문과 첫 ‘일어나라고!’ 대사에 연결. #561의 컷 연장은 별도 검토이며 이 등록은 재생·가드·캐시를 변경하지 않음."
+    },
+    {
       "demandId": "demand.fullbody.bori.vn.pose.happy",
       "assetKey": "fullbody.bori.vn.pose.happy",
       "scope": "V0",
@@ -868,7 +884,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지. AP1-C01 모루 V06 사용자 채택; 동일 원본 크롭은 디자인 참조만. REQUESTED 유지.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도.\n2026-12-15 현행화: [제작 정본] AP1 사용자 채택 Clean은 squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png (2026-12-15 교체; V06 Clean 이력 보존); 대표 Master 및 과거 후보는 소유 manifest에서 구분. Clean은 제작 입력용이며 초상 납품/교체 승인 아님. [납품 미결] 기존 초상 및 최신 디자인 정합 확인 후 실제 제품 초상 선택.\n2026-12-15 사용자 승인: 새 제작 입력만 V07로 갱신. 기존 제품 컷인 및 초상은 자동 교체하지 않음."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지. AP1-C01 모루 V06 사용자 채택; 동일 원본 크롭은 디자인 참조만. REQUESTED 유지.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도.\n2026-12-15 현행화: [제작 정본] AP1 사용자 채택 Clean은 squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png (2026-12-15 교체; V06 Clean 이력 보존); 대표 Master 및 과거 후보는 소유 manifest에서 구분. Clean은 제작 입력용이며 초상 납품/교체 승인 아님. [납품 미결] 기존 초상 및 최신 디자인 정합 확인 후 실제 제품 초상 선택.\n2026-12-15 사용자 승인: 새 제작 입력만 V07로 갱신. 기존 제품 컷인 및 초상은 자동 교체하지 않음.\n최신 사용자 결정: V07 Clean을 VN 중립 및 합류 정지 원화로 적용하고 V07 표정 4종, 첫 만남 v10, V07 전투 컷인을 한 계열로 통일. V06 원본/과거 CG 보존."
     },
     {
       "demandId": "demand.portrait.bori.default.neutral",
@@ -3282,7 +3298,7 @@
       ],
       "owner": "combat",
       "status": "HOLD",
-      "notes": "[현행 제품 파생] main에 존재하고 render.js가 파일명으로 직접 참조하는 BT-B 정적 컷인. 제작 입력 squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v06-transparent.png; 384×384 alpha WebP; 정확한 바이트 SHA256 및 Git blob 확인. 실제 시각·공개 가드·납품 승인·registry 연결은 미검증, 기존 동작 변경 없음. 원장 HOLD는 새 제품 승인/registry 승격 미결이며 현행 동작 차단 지시가 아님. 신규 제작 요구 아님. 검토 대상 assetId: product.battle.cutin.fox.f7a192725b76."
+      "notes": "[현행 제품 파생] main에 존재하고 render.js가 파일명으로 직접 참조하는 BT-B 정적 컷인. 제작 입력 squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png; 384×384 alpha WebP; 정확한 바이트 SHA256 및 Git blob 확인. 실제 시각·공개 가드·납품 승인·registry 연결은 미검증, 기존 동작 변경 없음. 원장 HOLD는 새 제품 승인/registry 승격 미결이며 현행 동작 차단 지시가 아님. 신규 제작 요구 아님. 검토 대상 assetId: product.battle.cutin.fox.80c5b86cf5a1.\n최신 사용자 결정으로 V07 현행 적용. V06 원화는 이력 보존; 노출 조건과 전투 동작은 변경하지 않음."
     },
     {
       "demandId": "demand.battle.hero.bori.cutin",
@@ -5746,6 +5762,61 @@
     }
   ],
   "assets": [
+    {
+      "assetId": "ap-vn.cg.prologue-awakening",
+      "category": "cg",
+      "owner": "VN",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "prologue / prologue-awakening",
+        "commit": "b9a605d9c0c41684d956744bdfbaf6dc58e535fd"
+      },
+      "file": {
+        "path": "squad/assets/town/story-prologue-awakening.webp",
+        "mime": "image/webp",
+        "bytes": 199766,
+        "sha256": "f25842a79c95630e05a5328ae48dd761a75d4a890a324e684b016bc4d0a3f00b",
+        "gitBlobSha": "a0d84cc4f719e869e4d005d6580f125753a6ba1b",
+        "width": 810,
+        "height": 1440
+      },
+      "semantic": {
+        "subjectId": "prologue",
+        "actorId": "mungchi",
+        "regionId": "C1-P01",
+        "sceneId": "prologue",
+        "variant": "prologue-awakening"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/544"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "prologue / prologue-awakening",
+            "commit": "b9a605d9c0c41684d956744bdfbaf6dc58e535fd"
+          },
+          {
+            "path": "squad/assets/town/story-prologue-awakening.webp",
+            "recordId": "approved still; exact bytes",
+            "commit": "b9a605d9c0c41684d956744bdfbaf6dc58e535fd"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/544"
+      }
+    },
     {
       "assetId": "fullbody.bori.vn.pose.happy.3627405f324b",
       "category": "fullbody",
@@ -8613,7 +8684,7 @@
       }
     },
     {
-      "assetId": "product.battle.cutin.fox.f7a192725b76",
+      "assetId": "product.battle.cutin.fox.80c5b86cf5a1",
       "category": "cutin",
       "owner": "combat",
       "sourceRef": {
@@ -8624,9 +8695,9 @@
       "file": {
         "path": "squad/assets/battle-art/cutin-fox.webp",
         "mime": "image/webp",
-        "bytes": 32710,
-        "gitBlobSha": "f7a192725b76fda756c88aaa0258ab0c157c5577",
-        "sha256": "ddec88f852de7a6a90faf190dbc7eb5671e3840e06f26db108a401029339d16d",
+        "bytes": 42632,
+        "gitBlobSha": "80c5b86cf5a11bed1583b62c8930641e0aa912fc",
+        "sha256": "8846f34f8b747ba0c6e650fc8ed49463cb2732356ba715392cc8ed9d0c5a1c74",
         "width": 384,
         "height": 384
       },
@@ -30504,6 +30575,14 @@
     }
   ],
   "bindings": [
+    {
+      "demandId": "demand.scene.c1-p01.prologue.cg.awakening",
+      "assetKey": "scene.c1-p01.prologue.cg.awakening",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:prologue",
+      "assetId": "ap-vn.cg.prologue-awakening",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/544"
+    },
     {
       "demandId": "demand.fullbody.bori.vn.pose.happy",
       "assetKey": "fullbody.bori.vn.pose.happy",

@@ -28,7 +28,8 @@
     "곰곰이": "gomgom",
     "꼬마 도깨비": "goblin",
     "안전모": "helmet",
-    "지휘관": "cmd"
+    "지휘관": "cmd",
+    "수비대원": "resident"
   },
   "entries": [
     {
@@ -40,7 +41,7 @@
         "heading": "##### AP-BOSS-P01-L05",
         "until": "##### AP-BOSS-P01-L10",
         "regionId": "C1-P01",
-        "fingerprint": "dc2c9255923c2851"
+        "fingerprint": "a0ae5a8b8ea5eff5"
       },
       "runtime": {
         "title": "C1-P01 네임드 조우 뒤",
@@ -114,7 +115,7 @@
         "heading": "##### AP-BOSS-P01-L10",
         "until": "##### AP-BOSS-P02-L05",
         "regionId": "C1-P01",
-        "fingerprint": "745ecd08dd376b7d"
+        "fingerprint": "66981ddbb77b1945"
       },
       "runtime": {
         "title": "C1-P01 네임드 조우 뒤",
@@ -188,7 +189,7 @@
         "heading": "##### AP-BOSS-P02-L05",
         "until": "##### AP-BOSS-P02-L10",
         "regionId": "C1-P02",
-        "fingerprint": "1820cf44dacdb812"
+        "fingerprint": "515670ba79fbaa0a"
       },
       "runtime": {
         "title": "C1-P02 네임드 조우 뒤",
@@ -388,7 +389,7 @@
         "heading": "##### AP-BOSS-P03-L05",
         "until": "##### AP-BOSS-P03-L10",
         "regionId": "C1-P03",
-        "fingerprint": "c9f9658038424e1d"
+        "fingerprint": "58edaf6ba8dae0be"
       },
       "runtime": {
         "title": "C1-P03 네임드 조우 뒤",
@@ -536,9 +537,9 @@
         "heading": "##### AP-BOSS-P03-L15",
         "until": "##### AP-BOSS-P04-L05",
         "regionId": "C1-P03",
-        "fingerprint": "00fbe94ac460ac53",
+        "fingerprint": "b6e77a20e3f410dd",
         "excludeLines": [
-          "통로와 방어 장비는 확보했지만 도시는 아직 폐허 속에 있다. 금관 파괴와 최종 결착은 일어나지 않았다."
+          "통로와 방어 장비는 확보했지만 도시는 아직 폐허 속에 있다. 도시 안쪽에는 아직 와장창이 남아 있다."
         ]
       },
       "runtime": {
@@ -585,7 +586,7 @@
         "heading": "##### AP-BOSS-P03-L15",
         "until": "##### AP-BOSS-P04-L05",
         "regionId": "C1-P03",
-        "fingerprint": "00fbe94ac460ac53",
+        "fingerprint": "b6e77a20e3f410dd",
         "excludeLines": [
           "주민들이 마련한 방어 장비를 확보하려는 부대 앞에 와장창이 또 나타난다. 새로 놓인 표지판을 보고도 예전 자리를 고집한다.",
           "- 와장창: 공사 중! 싹 다 밀어 버린다!"
@@ -704,7 +705,7 @@
         "heading": "##### AP-BOSS-P04-L10",
         "until": "##### AP-BOSS-P04-L16",
         "regionId": "C1-P04",
-        "fingerprint": "dcb9c7c0a1edac98"
+        "fingerprint": "0f9cb1d5e9f17df9"
       },
       "runtime": {
         "title": "C1-P04 네임드 조우 뒤",
@@ -841,7 +842,7 @@
         "heading": "##### AP-BOSS-P05-L05",
         "until": "##### AP-BOSS-P05-L10",
         "regionId": "C1-P05",
-        "fingerprint": "a4fb2466f66d069b"
+        "fingerprint": "9825cefffc1e0d1a"
       },
       "runtime": {
         "title": "C1-P05 네임드 조우 뒤",
@@ -1162,7 +1163,7 @@
         "heading": "##### AP-BOSS-P06-L15",
         "until": "## 후반 메인 시나리오 — 확정 구조와 기존 핵심 대사",
         "regionId": "C1-P06",
-        "fingerprint": "89a56e288f90fbbc"
+        "fingerprint": "d3fa08fdfb0e3782"
       },
       "runtime": {
         "title": "C1-P06 네임드 조우 뒤",
@@ -1264,18 +1265,10 @@
           "cg": "prologue-awakening"
         },
         {
-          "background": "camp",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "prologue-awakening"
         },
         {
-          "background": "camp",
+          "background": "p01-dawn",
           "actors": [
             {
               "who": "mungchi",
@@ -1286,7 +1279,7 @@
           ]
         },
         {
-          "background": "camp",
+          "background": "p01-dawn",
           "actors": [
             {
               "who": "mungchi",
@@ -1297,7 +1290,7 @@
           ]
         },
         {
-          "background": "camp",
+          "background": "p01-dawn",
           "actors": [
             {
               "who": "mungchi",
@@ -1308,7 +1301,7 @@
           ]
         },
         {
-          "background": "camp",
+          "background": "p01-dawn",
           "actors": [
             {
               "who": "mungchi",
@@ -1319,7 +1312,7 @@
           ]
         },
         {
-          "background": "camp",
+          "background": "p01-dawn",
           "actors": []
         }
       ],
@@ -1492,11 +1485,11 @@
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "**L15 대왕전 — 기존 최종 출격 직전.** 표시가 남아 있는 표지판 옆의 오래된 셔틀 정류장. 이번에는 금관을 쓴 거대한 우락이가 방망이를 들고 길을 가로막는다.",
-        "until": "**dawn1_1 — L15 승리 뒤 / MAIN.** 대왕을 쓰러뜨리자 금관이 깨진다. 우락이가 텅 빈 길 너머를 한동안 바라본다.",
+        "heading": "**L15 대왕전 — 기존 최종 출격 직전.** 표시가 남아 있는 표지판 옆의 오래된 셔틀 정류장. 이번에는 거대한 우락이가 방망이를 들고 길을 가로막는다.",
+        "until": "**dawn1_1 — L15 승리 뒤 / MAIN.** 우락이가 방망이를 내려놓고 텅 빈 길 너머를 한동안 바라본다.",
         "headingProsePrefix": "**L15 대왕전 — 기존 최종 출격 직전.**",
         "regionId": "C1-P01",
-        "fingerprint": "3c6ff93842f6f747",
+        "fingerprint": "16b5305d64f522f7",
         "excludeLines": [
           "",
           "누구를 기다리는지 및 과거 인간 정체는 공개하거나 새로 확정하지 않는다.",
@@ -1623,11 +1616,11 @@
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "**dawn1_1 — L15 승리 뒤 / MAIN.** 대왕을 쓰러뜨리자 금관이 깨진다. 우락이가 텅 빈 길 너머를 한동안 바라본다.",
+        "heading": "**dawn1_1 — L15 승리 뒤 / MAIN.** 우락이가 방망이를 내려놓고 텅 빈 길 너머를 한동안 바라본다.",
         "until": "**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.** 구조된 주민들 중 한 할머니가 어깨에 메고 있던 보따리를 내려놓는다. 허리를 펴고 주변을 둘러본다.",
         "headingProsePrefix": "**dawn1_1 — L15 승리 뒤 / MAIN.**",
         "regionId": "C1-P01",
-        "fingerprint": "c0d86cc86d451e94",
+        "fingerprint": "ac7f62cff6711044",
         "excludeLines": [
           ""
         ]
@@ -1661,7 +1654,14 @@
       "visuals": [
         {
           "background": "p01-shuttle",
-          "actors": []
+          "actors": [
+            {
+              "who": "urak",
+              "art": "fullbody.urak.vn.king",
+              "expression": "normal",
+              "slot": "center"
+            }
+          ]
         },
         {
           "background": "p01-shuttle",
@@ -1676,20 +1676,7 @@
         },
         {
           "background": "p01-dawn",
-          "actors": [
-            {
-              "who": "urak",
-              "art": "fullbody.urak.vn.king",
-              "expression": "normal",
-              "slot": "left"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "actors": []
         },
         {
           "background": "p01-dawn",
@@ -2996,7 +2983,7 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "**L10 승리 뒤 — 경계 초소.**",
-        "until": "#### EP3 — 통신실 / L15 전후",
+        "until": "**L10 합류 뒤 — 나비와 사격 훈련.**",
         "excludeLines": [
           "",
           "L6 방패 정예를 처음 만나 정면 사격이 잘 안 먹히는 경험. 소총·게이트·기존 스킬로 클리어 가능. L10 출격 직전 외곽. 부대 앞으로 강적 한 마리가 다가오자 멀리서 총성이 난다. 강적이 쓰러진다.",
@@ -3005,7 +2992,7 @@
           "저격총·저격수·저격조 접근과 나비 소유는 L10 승리 보상 묶음; 판 내 저격수 첫 체험 전에는 뭉치가 “멀리서 쏴 주는 사람도 있네! 저 철창 쪽을 봐!”라고 짧게 안내한다. 무기 선택·병과 고용/강화는 자율."
         ],
         "regionId": "C1-P02",
-        "fingerprint": "5c8b45601a4c367d"
+        "fingerprint": "a4925e0a423f41a4"
       },
       "runtime": {
         "title": "경계 초소에서 나비를 만나다",
@@ -3044,7 +3031,50 @@
               "expression": "normal"
             }
           ]
-        },
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "c1p02_nabi_training",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "**L10 합류 뒤 — 나비와 사격 훈련.**",
+        "until": "#### EP3 — 통신실 / L15 전후",
+        "regionId": "C1-P02",
+        "fingerprint": "5bf2270259a9d267",
+        "excludeLines": [
+          "저격총·저격수·저격조 접근과 나비 소유는 L10 승리 보상 묶음; 판 내 저격수 첫 체험 전에는 뭉치가 “멀리서 쏴 주는 사람도 있네! 저 철창 쪽을 봐!”라고 짧게 안내한다. 무기 선택·병과 고용/강화는 자율."
+        ]
+      },
+      "runtime": {
+        "title": "경계 초소에서 나비를 만나다",
+        "trigger": "event",
+        "priority": 141,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "join:nabi"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:nabi"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
         {
           "background": "p02-watchtower",
           "actors": [
@@ -3106,11 +3136,27 @@
       },
       "runtime": {
         "title": "통신실",
-        "trigger": "card",
-        "priority": 0,
-        "card": {
-          "world": 2,
-          "local": 15
+        "trigger": "event",
+        "priority": 165,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "join:penguin"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:penguin"
+              }
+            }
+          ]
         }
       },
       "visuals": [
@@ -3208,7 +3254,7 @@
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "#### EP4 — dawn1_2 / L20 대왕 빙수, 여명",
+        "heading": "#### EP4 후반 — dawn1_2 / 교대와 여명",
         "until": "#### 해금·정산·후속 의존성 계약",
         "excludeLines": [
           "",
@@ -3218,7 +3264,7 @@
           "**첫 기믹 안내 — 해당 출격 전/결과에서 짧게.** L2 ÷: 뭉치 “어? 저쪽은 사람이 줄어들겠어! 잘 보고 가자!” L6 방패 적: 뭉치 “앞이 단단하네! 다른 방법도 써 보자!” L11 얼음 적: 나비 “……얼어붙지 않게 조심해.” L12 3칸 게이트: 뭉치 “이번엔 길이 셋이야. 잘 골라!” L15 장갑문: 뭉치 “저 문, 정말 단단해 보여!” L17 갈림길: 방울 “길이 갈라져요! 어느 쪽으로 갈까요?” 현장/공개 조건이 맞지 않는 화자는 뭉치 또는 해당 현장의 주민으로 대체. 기존 튜토리얼 안내에 포함하며 신규 컷/기믹 규칙을 만들지 않는다."
         ],
         "regionId": "C1-P02",
-        "fingerprint": "61d878159b797646",
+        "fingerprint": "2bcde396587864f2",
         "inlineHeadings": [
           "**기록의 빈자리 — 승리 뒤 통신실, dawn1_2 연결.** 방울이 날짜별 무전 기록을 넘긴다. 여러 날짜에는 기록이 빼곡하지만 한 구간만 비어 있다. 앞뒤 기록을 다시 대조하고 손가락으로 빈 부분을 짚는다.",
           "**귀환 — 불이 켜지는 마을.** 방울이 가져온 장비와 마을의 높은 자리를 번갈아 살핀다."
@@ -3251,142 +3297,6 @@
         }
       },
       "visuals": [
-        {
-          "background": "p02-watchtower",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "penguin",
-              "art": "clean:penguin",
-              "expression": "normal",
-              "slot": "right"
-            }
-          ]
-        },
-        {
-          "background": "p02-watchtower",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p02-watchtower",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "bingsu",
-              "art": "fullbody.bingsu.vn.king",
-              "expression": "normal",
-              "slot": "right"
-            }
-          ]
-        },
-        {
-          "background": "p02-watchtower",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "bingsu",
-              "art": "fullbody.bingsu.vn.king",
-              "expression": "normal",
-              "slot": "right"
-            }
-          ]
-        },
-        {
-          "background": "p02-watchtower",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p02-watchtower",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "nabi",
-              "slot": "right",
-              "art": "clean:nabi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p02-watchtower",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "nabi",
-              "slot": "right",
-              "art": "clean:nabi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p02-watchtower",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "bingsu",
-              "art": "fullbody.bingsu.vn.king",
-              "expression": "normal",
-              "slot": "right"
-            }
-          ]
-        },
         {
           "background": "p02-watchtower",
           "actors": [
@@ -3843,6 +3753,169 @@
               "slot": "right",
               "art": "clean:nabi",
               "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "c1p02_bingsu_before",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "#### EP4 — dawn1_2 / L20 대왕 빙수, 여명",
+        "until": "#### EP4 후반 — dawn1_2 / 교대와 여명",
+        "regionId": "C1-P02",
+        "fingerprint": "dfabe3da544ff215",
+        "excludeLines": [
+          "L16~19 기존 요소를 충분히 조합하고 갈림길을 경험. 빈 초소와 같은 방향으로 돌아가는 레이더, 경계등, 교대 근무표가 지나간다(기존 배경/소품 재사용 우선; 신규 아트 후보). 마지막 출격 전 지휘 본부. 눈 쌓인 보초들이 얼어붙은 채 같은 방향을 바라본다. 방울이 비어 있는 근무표의 교대 표시란을 확인한다."
+        ]
+      },
+      "runtime": {
+        "title": "눈보라 속의 점호",
+        "trigger": "card",
+        "priority": 0,
+        "card": {
+          "world": 2,
+          "local": 20
+        }
+      },
+      "visuals": [
+        {
+          "background": "p02-watchtower",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "art": "clean:penguin",
+              "expression": "normal",
+              "slot": "right"
+            }
+          ]
+        },
+        {
+          "background": "p02-watchtower",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p02-watchtower",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "bingsu",
+              "art": "fullbody.bingsu.vn.king",
+              "expression": "normal",
+              "slot": "right"
+            }
+          ]
+        },
+        {
+          "background": "p02-watchtower",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "bingsu",
+              "art": "fullbody.bingsu.vn.king",
+              "expression": "normal",
+              "slot": "right"
+            }
+          ]
+        },
+        {
+          "background": "p02-watchtower",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p02-watchtower",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p02-watchtower",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p02-watchtower",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "bingsu",
+              "art": "fullbody.bingsu.vn.king",
+              "expression": "normal",
+              "slot": "right"
             }
           ]
         }
@@ -4159,14 +4232,13 @@
         "heading": "#### EP3 — L15 마을 행정부",
         "until": "#### EP4 — L20 와장창 / dawn1_3 전반",
         "excludeLines": [
-          "- 수비대원: 큰 녀석들이 몰려오면 저희도 버틸 화력이 필요합니다. 가져온 장비는 저희가 연습해 보겠습니다.",
           "행정부·종탑·중화기조 접근 안내는 이 회의에 묶는다. L15 로켓병 최초 체험 전에는 뭉치: “저기 무거운 장비를 든 사람들이 보여! 우리랑 같이 싸울 수 있게 길을 열어 주자!”라는 짧은 안내를 기존 출격 준비에 넣고, 귀환 회의에서는 실제 접근 상태에 맞춰 설명한다. 중화기조와 로켓병은 서로 다른 기능이며 실제 판 내 구조/영구 접근 및 방어 병과 고용/훈련을 혼동하지 않는다.",
           "실제 동료 현장 불가 시 발화는 주민 의견/지문으로 대체해 두 안건과 해결을 이해할 수 있게 한다. 보리 전투 소유 불필요. 회의 검토는 향후 '회의를 만드는 회의'와 동일 사건이 아님.",
           "행정부는 주민 자발적 모임/기존 게시판, 별도 UI·직책·경제 없음. 종탑·중화기조 기존 구매/모집 규칙 유지. L16~19: 남은 주민·안전한 왕래를 위해 침식 자체 해결. 새 마을을 만드는 사람들과 예전 모양만 복원하는 와장창 대비.",
           ""
         ],
         "regionId": "C1-P03",
-        "fingerprint": "886567f2dffa9c36"
+        "fingerprint": "0ba287877f06cda5"
       },
       "runtime": {
         "title": "EP3 — L15 마을 행정부",
@@ -4487,6 +4559,17 @@
           "background": "town-lit",
           "actors": [
             {
+              "who": "resident",
+              "slot": "center",
+              "art": "clean:resident",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
               "who": "fox",
               "slot": "left",
               "art": "clean:fox",
@@ -4602,7 +4685,7 @@
           ""
         ],
         "regionId": "C1-P03",
-        "fingerprint": "dfbc1857a18167ca"
+        "fingerprint": "6b534749c1f182ea"
       },
       "runtime": {
         "title": "L20 와장창",
@@ -4752,7 +4835,7 @@
           ""
         ],
         "regionId": "C1-P03",
-        "fingerprint": "1ba41a78e8751721"
+        "fingerprint": "b467f308aae8100e"
       },
       "runtime": {
         "title": "길과 표지판이 남았다",
@@ -4909,7 +4992,7 @@
           "필수 단서는 P03 경위서 자체이며, 거짓 문서임을 확증하는 대비는 P04 추모비에서 회수한다. P02의 무전 기록 누락은 반년 전 대침식의 기지 사건으로 독립시키며 3년 전 사고 날짜·군 구조 신호·응답과 연결하지 않는다. 동료 현장 부재 시 문서 열람 지문으로 대체. 개인 타이핑 고백은 기존 br_cat_bond_03에서만(공개 가드 dawn1_3); 필수 사고 단서는 후속 C2에서 선택 장면과 무관하게 전달. 피해자 수/지휘관 정체/보스 인간 정체 금지."
         ],
         "regionId": "C1-P03",
-        "fingerprint": "f3c5d4c8242983e4"
+        "fingerprint": "10524a3172d93f96"
       },
       "runtime": {
         "title": "오래된 경위서",
@@ -4947,15 +5030,7 @@
           "actors": []
         },
         {
-          "background": "p03-street",
-          "actors": []
-        },
-        {
           "background": "p03-archive",
-          "actors": []
-        },
-        {
-          "background": "p03-street",
           "actors": []
         },
         {
@@ -5142,8 +5217,6 @@
         "heading": "#### EP7 — 이제 저희가 지키겠습니다 / 귀환 후",
         "until": "#### 캐릭터 이벤트 매핑 / 원문은 cast 단일 소유",
         "excludeLines": [
-          "- 수비대원: 뭉치님! 저희도 이제 싸울 수 있습니다. 마을은 저희에게 맡겨 주세요!",
-          "- 수비대원: 감시탑에서 먼저 살피고, 행렬이 오면 준비한 대로 대응하겠습니다!",
           "감시탑 Lv1·자동 방어 안내. 직접 방어 선택은 유지하며 완전 위임/호출은 아직 잠금. L20 도시→귀환→다음 출격으로 연출 분리.",
           "**다음 준비 시**",
           "**P04 인수·중복 금지.**",
@@ -5212,6 +5285,17 @@
           "background": "town-lit",
           "actors": [
             {
+              "who": "resident",
+              "slot": "center",
+              "art": "clean:resident",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
@@ -5226,6 +5310,17 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "center",
+              "art": "clean:resident",
               "expression": "normal"
             }
           ]
@@ -5758,26 +5853,25 @@
       },
       "runtime": {
         "title": "새로운 단골",
-        "trigger": "after",
-        "priority": 0,
+        "trigger": "event",
+        "priority": 219,
         "condition": {
           "kind": "all",
           "children": [
             {
               "kind": "compare",
               "metric": {
-                "kind": "trigger-cycle"
+                "kind": "trigger-event"
               },
               "op": "eq",
-              "value": 1
+              "value": "join:sprite"
             },
             {
-              "kind": "compare",
-              "metric": {
-                "kind": "max-cleared-level"
-              },
-              "op": "eq",
-              "value": 65
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:sprite"
+              }
             }
           ]
         }
@@ -6082,13 +6176,13 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "#### EP4 — 자기 집을 잊은 사람 / L11~15",
-        "until": "#### EP5 — 사라지는 이름 / L16~19",
+        "until": "#### EP4 후반 — 보건소 앞 / 귀환",
         "excludeLines": [
           "기존 방어시설 의무실 접근 시 이 대사와 안내 연결. 보건소 서비스/의무조와 구분, 기존 L11~15 후보 범위 유지 및 정확 앵커는 후속 승인. 기억 일부와 흔적 매몰의 지역 악몽, 새 원인/영구 기억 삭제/인간 회복 확증 아님. 의무실로 기억을 치료한다고 약속하지 않으며 신규 치료 시스템 없음.",
           ""
         ],
         "regionId": "C1-P04",
-        "fingerprint": "303fa238ab9aacad"
+        "fingerprint": "a36d36b992eb9c56"
       },
       "runtime": {
         "title": "자기 집을 잊은 사람",
@@ -6245,6 +6339,58 @@
               "slot": "right"
             }
           ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "c1p04_infirmary_after",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "#### EP4 후반 — 보건소 앞 / 귀환",
+        "until": "#### EP5 — 사라지는 이름 / L16~19",
+        "regionId": "C1-P04",
+        "fingerprint": "f4ae5a54c52b0045"
+      },
+      "runtime": {
+        "title": "보건소 앞",
+        "trigger": "after",
+        "priority": 0,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-cycle"
+              },
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level"
+              },
+              "op": "eq",
+              "value": 66
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
         },
         {
           "background": "town-plaza",
@@ -6295,14 +6441,14 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "#### EP5 — 사라지는 이름 / L16~19",
-        "until": "#### EP6 — 뽀글이 / L20",
+        "until": "#### EP5 후반 — 숲길 지도 / 귀환",
         "excludeLines": [
           "정찰조 접근 안내. 기존 L16~19 후보 범위의 실제 해금에 연결하며, 이슬의 위험 지역 단독 정찰·신규 원정/정찰 시스템·비석 체력/호위 시스템 없음.",
           "",
           "**첫 적·기믹 안내 — 기존 출격 전/결과 안내에 포함.** L1~5 독침: 보리 “저 녀석이 뿜는 건 조심해야겠어요!” L6~10 독 웅덩이: 이슬 “저쪽 바닥 이상해! 밟지 말고 가자!” L11~15 오염 적: 보리 “가까이 가기 전에 조심해서 살펴봐요!” L16~19 분열 적: 뭉치 “어? 하나가 더 늘었어!” / 낙석: 이슬 “위에서 떨어진다! 조심해!” 실제 최초 체험/관찰 뒤 알 수 있는 정보만 해당 출격 전 또는 결과에서 사용하고 새 판 번호·기믹 효과는 확정하지 않는다."
         ],
         "regionId": "C1-P04",
-        "fingerprint": "da66b3e925cd255e"
+        "fingerprint": "7059701167821859"
       },
       "runtime": {
         "title": "사라지는 이름",
@@ -6573,21 +6719,10 @@
           "background": "p04-memorial",
           "actors": [
             {
-              "who": "sprite",
+              "who": "bogeul",
               "slot": "center",
-              "art": "clean:sprite",
+              "art": "fullbody.bogeul.vn.general",
               "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "serious"
             }
           ]
         },
@@ -6601,7 +6736,48 @@
               "expression": "normal"
             }
           ]
-        },
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "c1p04_scout_after",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "#### EP5 후반 — 숲길 지도 / 귀환",
+        "until": "#### EP6 — 뽀글이 / L20",
+        "regionId": "C1-P04",
+        "fingerprint": "a9f4ff9d479b3a8b"
+      },
+      "runtime": {
+        "title": "숲길 지도",
+        "trigger": "after",
+        "priority": 0,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-cycle"
+              },
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level"
+              },
+              "op": "eq",
+              "value": 71
+            }
+          ]
+        }
+      },
+      "visuals": [
         {
           "background": "town-lit",
           "actors": [
@@ -6685,7 +6861,7 @@
           ""
         ],
         "regionId": "C1-P04",
-        "fingerprint": "b68405d336c61c92"
+        "fingerprint": "91e1e9fbf8bd2a23"
       },
       "runtime": {
         "title": "뽀글이",
@@ -6800,7 +6976,7 @@
           ""
         ],
         "regionId": "C1-P04",
-        "fingerprint": "84b088d4449d0536"
+        "fingerprint": "cb500ec468021432"
       },
       "runtime": {
         "title": "사상자 없음",
@@ -7246,7 +7422,7 @@
           ""
         ],
         "regionId": "C1-P05",
-        "fingerprint": "25727c017122ce77"
+        "fingerprint": "86c8591ce3bb0897"
       },
       "runtime": {
         "title": "불이 모자란 마을",
@@ -7921,7 +8097,7 @@
           ""
         ],
         "regionId": "C1-P05",
-        "fingerprint": "fdb62511ec9dbac6"
+        "fingerprint": "92278d3867e7a754"
       },
       "runtime": {
         "title": "일보다 사람이 먼저",
@@ -8136,23 +8312,6 @@
               "expression": "serious"
             }
           ]
-        },
-        {
-          "background": "p05-plant",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "newt",
-              "slot": "right",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
         }
       ],
       "visualDirection": "VN-I03"
@@ -8166,10 +8325,11 @@
         "heading": "#### EP5 — 화르륵 / L20 전 및 보스",
         "until": "#### EP6 — 발전소가 조용해졌다 / dawn1_5 전반",
         "excludeLines": [
-          ""
+          "",
+          "전투: 화르륵과 맞선다."
         ],
         "regionId": "C1-P05",
-        "fingerprint": "51aa0fb0ef4f85f5"
+        "fingerprint": "585c26e0b528e9f5"
       },
       "runtime": {
         "title": "화르륵",
@@ -8333,23 +8493,6 @@
               "expression": "serious"
             }
           ]
-        },
-        {
-          "background": "p05-plant",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "newt",
-              "slot": "right",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
         }
       ],
       "visualDirection": "VN-I03"
@@ -8367,7 +8510,7 @@
           ""
         ],
         "regionId": "C1-P05",
-        "fingerprint": "86b388f294d5c028"
+        "fingerprint": "79e29cb0befbb952"
       },
       "runtime": {
         "title": "발전소가 조용해졌다",
@@ -8396,6 +8539,23 @@
         }
       },
       "visuals": [
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
         {
           "background": "p05-control",
           "actors": [
@@ -8937,7 +9097,7 @@
           ""
         ],
         "regionId": "C1-P06",
-        "fingerprint": "100e459523e9fe80"
+        "fingerprint": "6c18e1d471a4c93e"
       },
       "runtime": {
         "title": "다시 켜진 불빛",
@@ -9307,14 +9467,14 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "#### EP4 — 손님 어디 계세요? / L11~14 구간 진입",
-        "until": "#### EP5 — 둘만의 약속 / L15 승리 뒤 (confession)",
+        "until": "#### EP4 후반 — 공연장 통로 / L11 승리 뒤",
         "excludeLines": [
           "",
           "L15 기존 출격 준비 컷의 짧은 연결: 뭉치가 확성기를 든 채 빈 무대를 바라본다.",
           "L15 전투를 시작한다. 이름·약속·사고 구체 내용은 승리 후 confession까지 발화하지 않는다. 공원 동선→짤랑 재회→곰곰이의 공연 호흡→함께하던 사람의 기억을 판 사이에 나누어 배치한다. 별도 기억 팝업/선택 열람 필수화/회상 CG 없음. 기존 배경·보스 등장/대기/결과 cue와 지문 우선."
         ],
         "regionId": "C1-P06",
-        "fingerprint": "483d52b8b1604feb"
+        "fingerprint": "ad6b06603d07d8de"
       },
       "runtime": {
         "title": "손님 어디 계세요?",
@@ -9483,6 +9643,44 @@
               "expression": "serious"
             }
           ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "c1p06_memory_before",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "#### EP4 연결 — 함께 서 있던 사람 / L15 출격 직전",
+        "until": "#### EP5 — 둘만의 약속 / L15 승리 뒤 (confession)",
+        "regionId": "C1-P06",
+        "fingerprint": "d8f43493fd589ec6",
+        "excludeLines": [
+          "L15 전투를 시작한다. 이름·약속·사고 구체 내용은 승리 후 confession까지 발화하지 않는다. 공원 동선→짤랑 재회→곰곰이의 공연 호흡→함께하던 사람의 기억을 판 사이에 나누어 배치한다. 별도 기억 팝업/선택 열람 필수화/회상 CG 없음. 기존 배경·보스 등장/대기/결과 cue와 지문 우선."
+        ]
+      },
+      "runtime": {
+        "title": "함께 서 있던 사람",
+        "trigger": "card",
+        "priority": 0,
+        "card": {
+          "world": 6,
+          "local": 15
+        }
+      },
+      "visuals": [
+        {
+          "background": "p06-plaza",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
         },
         {
           "background": "p06-plaza",
@@ -9511,6 +9709,51 @@
               "slot": "right"
             }
           ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "c1p06_theatre_after",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "#### EP4 후반 — 공연장 통로 / L11 승리 뒤",
+        "until": "#### EP4 연결 — 함께 서 있던 사람 / L15 출격 직전",
+        "regionId": "C1-P06",
+        "fingerprint": "2e3439538d505688"
+      },
+      "runtime": {
+        "title": "공연장 통로",
+        "trigger": "after",
+        "priority": 0,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-cycle"
+              },
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level"
+              },
+              "op": "eq",
+              "value": 106
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "p06-plaza",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -9732,13 +9975,12 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "#### EP7 — 빈 탈 / L20",
-        "until": "#### EP8 — 우리가 해냈다 / ending1",
+        "until": "#### EP7 후반 — 빈 탈 / L20 승리 뒤",
         "excludeLines": [
-          "전투: 기존 대왕 곰곰이 외형/키트/금관. 부대의 안전을 지키면서 곰곰이를 멈추고 안을 확인하려는 결단이며 하루를 적으로 확정하지 않는다. 전투 중 새 공격·소환·무적·단계·대화 강제 없음.",
-          ""
+          "전투: 진보스 곰곰이와 맞선다. 하루를 적으로 단정하지 않는다."
         ],
         "regionId": "C1-P06",
-        "fingerprint": "ebcb243dbe75ec08"
+        "fingerprint": "7a008dd27575d419"
       },
       "runtime": {
         "title": "빈 탈",
@@ -9854,7 +10096,48 @@
               "expression": "signature"
             }
           ]
-        },
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "c1p06_empty_costume_after",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "#### EP7 후반 — 빈 탈 / L20 승리 뒤",
+        "until": "#### EP8 — 우리가 해냈다 / ending1",
+        "regionId": "C1-P06",
+        "fingerprint": "7d71e0d722214dee"
+      },
+      "runtime": {
+        "title": "빈 탈",
+        "trigger": "ending",
+        "priority": 0,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-cycle"
+              },
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level"
+              },
+              "op": "eq",
+              "value": 115
+            }
+          ]
+        }
+      },
+      "visuals": [
         {
           "background": "p06-plaza",
           "actors": [
@@ -9873,24 +10156,7 @@
           ]
         },
         {
-          "background": "p06-entrance",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "signature"
-            }
-          ]
-        },
-        {
-          "background": "p06-entrance",
+          "background": "p06-plaza",
           "actors": [
             {
               "who": "nabi",
@@ -9911,7 +10177,7 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:mungchi",
               "expression": "normal"
             },
@@ -9919,7 +10185,7 @@
               "who": "fox",
               "art": "clean:fox",
               "expression": "normal",
-              "slot": "right"
+              "slot": "left"
             }
           ]
         },
@@ -9941,7 +10207,7 @@
           ]
         },
         {
-          "background": "p06-entrance",
+          "background": "p06-plaza",
           "actors": [
             {
               "who": "nabi",
@@ -10012,7 +10278,7 @@
       "runtime": {
         "title": "우리가 해냈다",
         "trigger": "ending",
-        "priority": 0,
+        "priority": 1,
         "condition": {
           "kind": "all",
           "children": [
@@ -10341,7 +10607,7 @@
       "runtime": {
         "title": "이제는 맡길 수 있다",
         "trigger": "ending",
-        "priority": 1,
+        "priority": 2,
         "condition": {
           "kind": "all",
           "children": [
@@ -10741,7 +11007,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/mungchi.md",
         "regionId": "C1-P01",
-        "fingerprint": "4798f77001903a3c",
+        "fingerprint": "00eaa2e22b50c757",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -13624,7 +13890,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "87b7e76de852a990",
+        "fingerprint": "78a6140e0c28a5cb",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -16106,13 +16372,13 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:bori",
               "expression": "normal"
             }
@@ -16123,13 +16389,13 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:bori",
               "expression": "serious"
             }
@@ -16157,13 +16423,13 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:bori",
               "expression": "normal"
             }
@@ -16191,13 +16457,13 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:bori",
               "expression": "normal"
             }
@@ -16225,13 +16491,13 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:bori",
               "expression": "normal"
             }
@@ -16276,13 +16542,13 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:bori",
               "expression": "normal"
             }
@@ -16293,13 +16559,13 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:bori",
               "expression": "happy"
             }
@@ -16310,13 +16576,13 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:bori",
               "expression": "normal"
             }
@@ -16344,13 +16610,13 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:bori",
               "expression": "normal"
             }
@@ -23469,39 +23735,22 @@
       "visualDirection": "VN-I03"
     },
     {
-      "id": "br_cat_discover",
+      "id": "c1p03_cat_before",
       "publish": true,
       "source": {
         "kind": "cast",
         "path": "work/base-remaster/cast/cat.md",
         "regionId": "C1-P03",
-        "fingerprint": "12ffca2667a287bc",
+        "fingerprint": "9b5d7e96438530f4",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_cat_discover",
-        "trigger": "after",
-        "priority": 192,
-        "condition": {
-          "kind": "all",
-          "children": [
-            {
-              "kind": "compare",
-              "metric": {
-                "kind": "trigger-cycle"
-              },
-              "op": "eq",
-              "value": 1
-            },
-            {
-              "kind": "compare",
-              "metric": {
-                "kind": "max-cleared-level"
-              },
-              "op": "eq",
-              "value": 40
-            }
-          ]
+        "title": "본사 앞 대피 계획",
+        "trigger": "card",
+        "priority": 0,
+        "card": {
+          "world": 3,
+          "local": 5
         }
       },
       "visuals": [
@@ -23657,7 +23906,47 @@
               "expression": "normal"
             }
           ]
-        },
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_cat_discover",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/cat.md",
+        "regionId": "C1-P03",
+        "fingerprint": "e28ac85e1ef53892",
+        "approval": "VN-I02-user-approved-C1"
+      },
+      "runtime": {
+        "title": "br_cat_discover",
+        "trigger": "after",
+        "priority": 192,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-cycle"
+              },
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level"
+              },
+              "op": "eq",
+              "value": 40
+            }
+          ]
+        }
+      },
+      "visuals": [
         {
           "background": "p03-office",
           "actors": [
@@ -24506,7 +24795,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/cat.md",
         "regionId": "C1-P03",
-        "fingerprint": "e6e9156a06ed1b0e",
+        "fingerprint": "2216301fa29cdb39",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -25255,7 +25544,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/cat.md",
         "regionId": "C1-P03",
-        "fingerprint": "097b75b0a60ed91f",
+        "fingerprint": "551bb05a245d2b0c",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {

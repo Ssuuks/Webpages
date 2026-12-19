@@ -25,8 +25,11 @@ function castData(block,entry){
  const field=k=>{const hits=yaml.filter(x=>x.startsWith(k+': '));if(hits.length>1)throw Error('Duplicate '+k+' '+entry.id);return hits.length?JSON.parse(hits[0].slice(k.length+2)):null;};
  const camp=field('camp'),raw=field('choices')??field('answers')??(Array.isArray(camp?.a)?camp.a:null);
  const id=entry.id,match=/^br_(.+)_camp_(\d+)$/.exec(id),fallback=match?CAMP_LINES[match[1]]?.[Number(match[2])-1]:null;
- const big=field('big')??camp?.big??fallback?.big;
- let choices=Array.isArray(raw)?raw.map((x,i)=>{
+ // Only camp scenes may use the archived q/a object; explicit options still win.
+ const original=match?field('originalLine'):null;
+ const options=raw??(Array.isArray(original?.a)?original.a:null);
+ const big=field('big')??camp?.big??original?.big??fallback?.big;
+ let choices=Array.isArray(options)?options.map((x,i)=>{
   const answer=Array.isArray(x)?{choice:x[0],reply:x[1]}:{choice:x.choice??x.answer?.text??x.answer,reply:x.reply?.text??x.response??x.reply,big:x.big,gain:x.points??x.gain};
   const specifiedBig=answer.big??(Number.isInteger(big)?i===big:undefined);
   return {choice:answer.choice,...(typeof answer.reply==='string'&&answer.reply.trim()?{reply:answer.reply}:{}),...(specifiedBig!==undefined?{big:specifiedBig}:{}),...(answer.gain!==undefined?{gain:answer.gain}:{})};

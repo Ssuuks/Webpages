@@ -1,4 +1,5 @@
 import {radiusOf} from './squad.js';
+import {chargeInterruptNeed} from './foes.js';
 // CD-E04 BP (minimal) — read-only projection: bodies (world sub-circles from L2 queries), telegraphs (the same ability
 // data the resolution uses), projectiles, squad, hero button and tick cues (CD-E03 §6.12-9). Derived every call,
 // never saved, never written back, no RNG. Formation tiers/shot looks/muzzle timing are E07 (§6.15-4/5).
@@ -34,7 +35,7 @@ function fieldTelegraphs(st, ctxDef) {
   for (const p of st.field.props) if (p.trig) out.push({ source: 'hazard', kind: 'trigger', x: p.trig.x, z: p.trig.z, ox: p.trig.x, oz: p.trig.z, at: p.trig.at, ability: ctxDef(p.def).trigger.ability });
   return out;
 }
-export function buildView(st, l2, content, start, recoveryRate = 0, kitForView) {
+export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops) {
   const bodies = [], byId=new Map();
   const b = st.foes.boss, moving=new Set(st.foes.active.map(f=>f.l2));
   if(b)moving.add(b.l2);
@@ -88,7 +89,8 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView) 
     gates: st.field.gates.map(g => ({ id: g.id, row: g.row, cell: g.cell, value: g.v })),
     // Thief drain per add cell ('row:cell' -> drained amount; the cell applies floor(value - drained)).
     drain: { ...st.field.drain },
-    boss: be ? {depth:def(b.def).phases[b.phase-1]?.depth??def(b.def).depth,def:b.def,id:b.id,x:be.x,z:be.z,hp:be.hp,maxHp:be.maxHp,speed:be.moveSpeed,down:b.down, phase:b.phase, patternRoles:def(b.def).patterns.map(p=>p.role), staggerUntil:b.stun > st.clock.t ? b.stun : null } : null,
+    boss: be ? {depth:def(b.def).phases[b.phase-1]?.depth??def(b.def).depth,def:b.def,id:b.id,x:be.x,z:be.z,hp:be.hp,maxHp:be.maxHp,speed:be.moveSpeed,down:b.down, phase:b.phase, patternRoles:def(b.def).patterns.map(p=>p.role),
+      chargeInterrupt:!b.down&&def(b.def).stagger?.contactOnly&&b.tele.some(x=>x.kind==='charge')?{damage:b.acc,need:chargeInterruptNeed(def(b.def),star3Troops)}:null, staggerUntil:b.stun > st.clock.t ? b.stun : null } : null,
     projectiles:l2.projectiles().map(p=>{
       const src=st.registry[p.src]??st.tombstones[p.src];
       const team=byId.get(p.src)?.team??(['foe','boss','prop','zone'].includes(src?.kind)?'enemy':'ally');

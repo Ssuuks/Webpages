@@ -42,10 +42,10 @@ boss_links = [
     ("boss-p06-l15", "boss_p06_l15", "gomgom", "p06-plaza"),
 ]
 finals = [
-    ("king-p01", "narrative-scene:p01_boss", "urak", "p01-shuttle", "금관을 쓴"),
-    ("king-p02", "dawn1_2", "bingsu", "p02-watchtower", "빙수가 근무 자리를"),
+    ("king-p01", "narrative-scene:p01_boss", "urak", "p01-shuttle", "거대한 우락이"),
+    ("king-p02", "dawn1_2", "bingsu", "p02-watchtower", "빙수가 길을 비키고"),
     ("king-p03", "narrative-scene:c1p03_ep4", "jangchang", "p03-office", "원래 벽이 있던 자리"),
-    ("king-p04", "narrative-scene:c1p04_ep6", "bogeul", "p04-memorial", "금관 파괴 뒤"),
+    ("king-p04", "narrative-scene:c1p04_ep6", "bogeul", "p04-memorial", "뽀글이가 주저앉자"),
     ("king-p05", "narrative-scene:c1p05_ep5", "hareuruk", "p05-plant", "저기 멈춘 거"),
     ("king-p06", "br_p06_empty_costume", "gomgom", "p06-entrance", "곰곰이가 허리를"),
 ]
@@ -54,8 +54,9 @@ cases = [
         {"text": "서른아홉", "background": "black", "actors": [], "first": True},
         {"text": "눈을 뜨자", "cg": "prologue-awakening", "count": 0},
         {"text": "일어나라고", "cg": "prologue-awakening", "count": 0},
-        {"text": "방금 숫자 셌어", "background": "camp", "actor": "mungchi"},
-        {"text": "사람들이 환호하며 달려 나간다", "background": "camp", "count": 0},
+        {"text": "방금 숫자 셌어", "cg": "prologue-awakening", "count": 0},
+        {"text": "잘됐네", "background": "p01-dawn", "actor": "mungchi"},
+        {"text": "사람들이 환호하며 달려 나간다", "background": "p01-dawn", "count": 0},
     ]},
     {"name": "raid-form", "scene": "raid_form", "sizes": all_sizes, "steps": [
         {"text": "바리케이드를 놓을 자리", "background": "town-plaza", "actor": "resident"},

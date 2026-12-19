@@ -634,6 +634,7 @@ test('C1 P02 L15: discovery may be skipped, only L30 victory grants radio compan
   assert.equal(has(join),true);
   ok(await app.dispatch({type:'scene.enqueue',where:join}));
   await finishScene(app,'narrative-scene:br_penguin_join','radio-join',true);
+  await finishScene(app,'narrative-scene:c1p02_ep3','radio-training',true);
   assert.equal(has(join),false);
   const replay=ok(await earn(app,'radio-replay',{L}));
   assert.ok(!replay.events.some(e=>e.owner==='M02'&&e.event.type==='MemberAcquired'&&e.event.id===id));
@@ -659,7 +660,7 @@ test('P02 appointment waits for a settled first defense and safe town, never a s
 test('P02 boss aftermath: record gap is mandatory at L35 and absent speakers are replaced',async()=>{
   assert.equal(productScene('dawn1_2').data.trigger,'after');
   assert.equal(conditionFor('dawn1_2','max-cleared-level').value,35);
-  assert.ok(productFrames('dawn1_2').some(x=>x.who==='penguin'&&x.text.includes('이상해요. 교대한 표시가 하나도 없어요.')));
+  assert.ok(productFrames('c1p02_bingsu_before').some(x=>x.who==='penguin'&&x.text.includes('이상해요. 교대한 표시가 하나도 없어요.')));
   assert.ok(productFrames('dawn1_2').some(x=>x.who==='bingsu'));
   assert.ok(productFrames('dawn1_2').some(x=>x.who==='nabi'));
 });
@@ -737,6 +738,9 @@ test('C1 115 victory and original ending ID are the only owner path to the endin
   assert.equal((await app.dispatch({type:'campaign.ending',cycle:1})).code,'ENDING_SCENE_PENDING');
   assert.equal(app.view().parts,parts);
   ok(await app.dispatch({type:'scene.enqueue',where:ending}));
+  const empty='narrative-scene:c1p06_empty_costume_after';
+  assert.equal(sceneNow(app.catalog,app.game()).nextId,empty);
+  await finishScene(app,empty,'empty-after-victory',true);
   assert.equal(sceneNow(app.catalog,app.game()).nextId,'ending1');
   const id='ending1',sessionId='c1-real-ending';
   ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));

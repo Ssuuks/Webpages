@@ -58,3 +58,40 @@ test('BG3-06 P03 L40 ordinary Wajang uses eleven unique native HD3 poses without
   assert.equal(new Set(art.frames.map(frame=>frame.join(''))).size,11);
   assert.equal(createBG3PilotSource().get(key),null);
 });
+
+test('A real boss charge travels along its fired lane and settles at the authoritative landing', async () => {
+  const {chargeMotionForCue,bossChargePose,CHARGE_SLIDE,CHARGE_SETTLE}=await import('../../assets/battle/campaign-view.js');
+  const from={id:14,x:1,z:34,hp:100}, to={id:14,x:-2,z:23,hp:100};
+  const cue={kind:'pattern',pat:2,ok:true}, warning={source:'boss',kind:'charge',pat:2};
+  const m=chargeMotionForCue(cue,[warning],from,to,0);
+  assert.deepEqual(m,{pat:2,fromX:1,fromZ:34,toX:-2,toZ:23,at:0});
+  assert.equal(bossChargePose(m,to,0).z,34);
+  const middle=bossChargePose(m,to,CHARGE_SLIDE/2);
+  assert.equal(middle.z,28.5);
+  assert.equal(middle.x,-.5);
+  assert.ok(middle.lift>0);
+  const land=bossChargePose(m,to,CHARGE_SLIDE);
+  assert.equal(land.z,23);
+  assert.equal(land.travelling,false);
+  assert.ok(land.squash<1);
+  assert.equal(bossChargePose(m,to,CHARGE_SLIDE+CHARGE_SETTLE),null);
+  assert.equal(chargeMotionForCue({...cue,ok:false},[warning],from,to,0),null);
+  assert.equal(chargeMotionForCue(cue,[],from,to,0),null);
+  assert.equal(chargeMotionForCue(cue,[warning],from,{...to,id:15},0),null);
+  assert.equal(bossChargePose(m,{...to,hp:0},.1),null);
+});
+test('Front depth goes further forward without moving rear slots', async()=>{
+  const {heroDepthOffset,SQUAD_DEPTH}=await import('../../assets/battle/geometry.js');
+  assert.equal(heroDepthOffset('front',2),2*SQUAD_DEPTH+1.5);
+  assert.equal(heroDepthOffset('rear',2),-(2*SQUAD_DEPTH+.8));
+  assert.equal(heroDepthOffset(null,2),0);
+});
+
+test('Boss HUD shows genuine charge progress and does not label ordinary stun as a stop', async()=>{
+  const {bossHudModel}=await import('../../assets/battle/hud-status.js');
+  const boss={hp:450,patternRoles:['charge'],chargeInterrupt:{need:60,damage:19.6}};
+  const screen={L:1,t:2,phase:'arena',boss,newTelegraphs:[{source:'boss',pat:0}]};
+  assert.equal(bossHudModel(screen)[0].label,'돌진 저지 · 41 남음');
+  assert.equal(bossHudModel({...screen,boss:{...boss,stun:1},bossChargeBlockedUntil:2.5})[0].label,'돌진 저지!');
+  assert.equal(bossHudModel({...screen,boss:{...boss,stun:1}})[0].label,'경직');
+});
