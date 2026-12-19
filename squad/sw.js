@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.115.4';
+const VERSION = 'squad-v2.115.5';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/town/story-prologue-awakening.webp',
@@ -82,6 +82,7 @@ const SHELL = [
   './assets/battle-art/env-v2/battle.terrain.park.road.png',
   './assets/battle-art/env/bg3-obstacles.png',
   './assets/battle-art/env/bg3-cage-heads.png',
+  './assets/battle-art/env/bg3-captive-specials.png',
   './assets/pix/bg3-cage-heads.generated.js',
   './assets/battle-art/env/bg3-supplies.png',
   './assets/battle-art/env/bg3-gates.png',
