@@ -29,7 +29,7 @@
 | P06 | 100 · 106 · 110 | `bboss:park` | [boss-named-park-8x1.png](../../../assets/pix/native-actors/boss-named-park-8x1.png) | `battle.boss.park.general` · HOLD |
 | P06 | 115 | `bboss:park-king` | [boss-named-park-king-8x1.png](../../../assets/pix/native-actors/boss-named-park-king-8x1.png) | `battle.boss.park.king` · HOLD |
 
-**발견:** 18종 모두 기본 HD3 레지스트리에 들어 있지만, ART-DELIVERY의 보스 스프라이트 18종 바인딩은 별도 배포 경로로 전부 `HOLD`다. 예를 들어 L5/L10 우락이는 `boss-named-desert-8x1.png`가 기본 HD3 입력이며, 납품 대장의 `battle.boss.desert.general.png`와는 파일도 다르다. 대장의 HOLD를 제품 미적용으로 읽거나, 반대로 실제 기본 등록을 근거로 다른 파일을 자동 채택하지 않는다. [우락이 서사 초상과 교차 확인](urak.md).
+**발견:** 18종 모두 기본 HD3 레지스트리에 들어 있지만, ART-DELIVERY의 보스 스프라이트 18종 바인딩은 별도 배포 경로로 전부 `HOLD`다. 예를 들어 L5/L10 우락이는 `boss-named-desert-8x1.png`가 기본 HD3 입력이며, 납품 대장의 `battle.boss.desert.general.png`와는 파일도 다르다. 대장의 HOLD를 제품 미적용으로 읽거나, 반대로 실제 기본 등록을 근거로 다른 파일을 자동 채택하지 않는다. [우락이 서사 초상과 교차 확인](urak.md). 18종의 실사용 경로를 대장에 덧붙이는 변경은 [#569 아트 행정 PR](https://github.com/Ssuuks/Webpages/pull/569)에서 추적한다. 머지되기 전에는 이 스냅샷의 대장 기록이 main에서도 보완됐다고 해석하지 않는다.
 
 ## 본대·특수병·영웅·적·필드
 
