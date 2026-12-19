@@ -48,3 +48,10 @@
 @keyframes live-skill-nope{25%{transform:translate(-4px,-50%)}75%{transform:translate(4px,-50%)}}
 @media(max-height:600px){#skillBtn{top:61%;width:76px;height:76px}}
 @media(prefers-reduced-motion:reduce){#skillBtn.ready,#skillBtn.nope{animation:none}}
+
+/* CG-06 preview: reuse the existing status stack and preserve the full cut-in hide rule. */
+.live-hud-growth:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;column-gap:8px;row-gap:1px}
+.live-hud-growth{font-size:12px;line-height:1.25;margin-top:2px;color:#e8eddc}
+.live-hud-growth strong{color:#fff1a4}
+.live-hud-growth.growth-highlight strong,.live-hud-growth.growth-highlight span:last-child{color:#fff;background:#674e18;border-radius:3px}
+#skillFace.growth-highlight{outline:2px solid #f8dc6b;outline-offset:1px}

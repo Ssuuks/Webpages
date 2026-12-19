@@ -18,7 +18,7 @@ import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
 
-import { createGrowth, distanceMm, growthFacts, nextGrowthSegment } from './growth.js';
+import { createGrowth, distanceMm, growthFacts, heroGrowthRole, growthStep, nextGrowthSegment } from './growth.js';
 
 export const BATTLE_STATE_VERSION = 6;
 const PRE_GROWTH_STATE_VERSION = 5;
@@ -40,7 +40,7 @@ const COMMANDS = {
   raiseRank:['run','arena','offer'],trapLoss:['run','arena','offer'],
   retireTroops:['run','arena','offer'],setSpecialCap:['run','arena','offer'],
   beginSegment: ['run', 'offer', 'arena'], enterArena: ['run', 'offer'], abort: ['run', 'arena', 'offer'], openOffer: ['run', 'arena'],
-  setMods: ['run', 'arena', 'offer'], levelSpecial: ['run', 'arena', 'offer'], claimReward: ['run', 'arena', 'offer'],
+  growthCard: ['offer'], setMods: ['run', 'arena', 'offer'], levelSpecial: ['run', 'arena', 'offer'], claimReward: ['run', 'arena', 'offer'],
   // E05-B/C Runtime boundaries only (§8): setFront{hold} is the defence front input (G03 owns the defence policy);
   // reroll{offerId, choices} replaces the open offer's choices with the typed commands a mode policy returned (G02 owns
   // cards/economy); facility{index, active} switches a facility READY <-> INACTIVE (G03/M03 own repair/records).
@@ -239,10 +239,10 @@ function admitConfig(c, content) {
   if (l.kitLevels !== undefined && (!l.kitLevels || typeof l.kitLevels !== 'object' || Array.isArray(l.kitLevels) || Object.entries(l.kitLevels).some(([id, lv]) => !ids.includes(id) || !Number.isSafeInteger(lv) || lv < 1 || lv > 10))) bad('config.loadout.kitLevels', 'equipped kit IDs with level 1..10');
   if (l.referenceTroops !== undefined && (!Number.isSafeInteger(l.referenceTroops) || l.referenceTroops < 1 || l.referenceTroops > sq.nMax)) bad('config.loadout.referenceTroops', 'positive reference troops within nMax');
   if (l.referenceTroops === undefined && ids.some(id => kitActions(kitForMode(defOf(content, id, id.split(':')[0]), l.kitMode)).some(usesReferenceTroops))) bad('config.loadout.referenceTroops', 'required by ratio troop grant');
-  if (m.growthV3 !== undefined && (m.kind !== 'campaign' || m.win !== 'boss' || (m.cycle ?? 1) !== 1 ||
-    !Number.isSafeInteger(m.level) || m.level < 1 || m.level > P01_END ||
-    !Number.isSafeInteger(m.growthV3) || m.growthV3 < 1 || m.growthV3 > 1000000))
-    bad('config.mode.growthV3', 'P01 campaign and fixed stage reference required');
+  if (m.growthV3 !== undefined && (!Number.isSafeInteger(m.growthV3) || m.growthV3 < 1 || m.growthV3 > 1000000 ||
+    !(m.kind==='endless' && m.win==='none' ||
+      m.kind==='campaign' && m.win==='boss' && (m.cycle??1)===1 && Number.isSafeInteger(m.level) && m.level>=1 && m.level<=P01_END)))
+    bad('config.mode.growthV3', 'P01 campaign or endless pilot with fixed stage reference required');
   if (m.growthV3 !== undefined && l.hero) {
     const kit = kitForMode(defOf(content,l.hero,'bhero'),l.kitMode);
     if (!kit.basic || kitActions(kit).some(a => a.kind === 'l2Activate' && a.ability === kit.basic.ability))
@@ -268,7 +268,7 @@ export function createBattle({ config, content, ports = {} }) {
     clock: { tick: 0, t: 0, phase: 'run', endT: 0, cause: null, epoch: 0 },
     squad: BS.createSquad(sqDef, 0, 0), growth: createGrowth(),
     field: BF.createField(), foes: BE.createFoes(), forces: { body: null, hero: null, supports: [], sources: [] }, raidFac: BD.createRaidFac(),
-    mods: [], mode: { offer: null, reached: false, front: null, rerolls: 0, ...(cfg.loadout.startSpecialCap===undefined?{}:{specialCap:cfg.loadout.startSpecialCap}) }, stats: { damage: {}, kills: {}, healing: {}, events: 0, activity:{gates:0,flips:0,spGot:0,spUp:0,spLost:0,spPk:{},down:{}} },
+    mods: [], mode: { offer: null, reached: false, front: null, rerolls: 0, ...(cfg.mode.kind==='endless' && cfg.mode.growthV3!==undefined?{growthCards:{body:0,hero:0}}:{}), ...(cfg.loadout.startSpecialCap===undefined?{}:{specialCap:cfg.loadout.startSpecialCap}) }, stats: { damage: {}, kills: {}, healing: {}, events: 0, activity:{gates:0,flips:0,spGot:0,spUp:0,spLost:0,spPk:{},down:{}} },
     rng: { ai: rng('ai'), field: rng('field'), squad: rng('squad') }, nextId: 1, deferred: [], pendingFacts: [], registry: {}, tombstones: {},
     diagnostics: { droppedDeferred: 0, saturated: 0, ignoredTerminalCmds: 0, hookRejected: 0, rootFallback: 0 },
   };
@@ -829,6 +829,14 @@ function runtime(cfg, content, st0, l20, ports) {
         body.weapon = cmd.weapon;
         BA.sync(ctx); return;
       }
+      case 'growthCard': {
+        const gc=st.mode.growthCards, a=cmd.axis;
+        if (!gc || !['body','hero'].includes(a) || Object.keys(cmd).sort().join(',')!=='axis,kind' ||
+            (a==='hero' && !heroGrowthRole(st.forces.hero?.def)) || gc[a]>=Number.MAX_SAFE_INTEGER)
+          reject('growth-card');
+        gc[a]++;
+        return;
+      }
       case 'beginSegment': case 'enterArena': {
         // Epoch boundary (§4.3/§6.13): previous-epoch deferred dropped and counted; previous-segment bodies removed by
         // BF/BE in this transaction. beginSegment{stage} (required, V1-01) installs a new StageSpec admitted like
@@ -912,6 +920,9 @@ function runtime(cfg, content, st0, l20, ports) {
       cmds.forEach(c => { precheck(c); for (const x of expand(c)) flat.push(x); });
       for (index = 0; index < flat.length; index++) apply(flat[index]);
       barrier();
+      // Rest/offer rewards can raise segmentPeak without another tick before autosave.
+      // In V3, finalize the assembly after the full atomic batch, before a save/offer.
+      if (cfg.mode.growthV3!==undefined && !TERMINAL.has(S.st.clock.phase) && !S.st.squad.wiped) BA.sync(ctx);
       pushDeferred(followups);
       if (S.st.clock.phase !== 'aborted') S.st.pendingFacts.push(...pendingNew);
       followups = savedFollow; pendingNew = [];
@@ -951,17 +962,24 @@ function runtime(cfg, content, st0, l20, ports) {
     };
   }
   const api = Object.freeze({
-    step: guard(step),
+    step: guard(input=>{
+      if (cfg.mode.growthV3===undefined) return step(input);
+      const read=()=>{const st=S.st,g=st.growth,role=heroGrowthRole(st.forces.hero?.def);
+        return growthStep(role,g.eligibleKills,role==='defense'?distanceMm(g):0);};
+      const before=read(),result=step(input),after=read();
+      if(after>before)cues.push({kind:'growthStep',step:after});
+      return result;
+    }),
     command: guard(cmd => {
       if (S.l2.drainEvents().length) fault('events at a command boundary');
-      if (['openOffer','advanceOffer','closeOffer'].includes(cmd?.kind)) return { ok: false, reason: 'hook-only', index: 0 };
+      if (['openOffer','advanceOffer','closeOffer','growthCard'].includes(cmd?.kind)) return { ok: false, reason: 'hook-only', index: 0 };
       try { precheck(cmd); } catch (e) { if (e instanceof Reject) return { ok: false, reason: e.reason, index: 0 }; throw e; }
       cues = [];
       return transact([cmd], 'command');
     }),
     activeModifiers:()=>deepFreeze(clone(S.st.mods)),
     view: () => buildView(S.st, S.l2, content, sqDef.start,
-      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0, ctx.kit, ctx.stage.star3Troops, encounterHpScale),
+      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0, ctx.kit, ctx.stage.star3Troops, encounterHpScale, cfg.mode.growthV3!==undefined),
     cues: () => freezeCues(cues),
     facts: () => facts_(),
     growth: () => Object.freeze(growthFacts(S.st.growth, S.st.squad, S.st.forces.hero?.def)),
@@ -1080,6 +1098,12 @@ function runtime(cfg, content, st0, l20, ports) {
     need(typeof st.mode.reached === 'boolean', 'mode.reached', 'boolean');
     need(st.mode.front === null || (Object.keys(st.mode.front).join(',') === 'hold' && typeof st.mode.front.hold === 'boolean'), 'mode.front', 'null or {hold}');
     int(st.mode.rerolls, 0, Number.MAX_SAFE_INTEGER, 'mode.rerolls');
+    const cards=st.mode.growthCards;
+    if(cfg.mode.kind==='endless' && cfg.mode.growthV3!==undefined){
+      need(cards && Object.keys(cards).sort().join(',')==='body,hero','mode.growthCards','two card counters');
+      int(cards.body,0,Number.MAX_SAFE_INTEGER,'mode.growthCards.body');
+      int(cards.hero,0,heroGrowthRole(st.forces.hero?.def)?Number.MAX_SAFE_INTEGER:0,'mode.growthCards.hero');
+    }else need(cards===undefined,'mode.growthCards','only in an endless pilot');
     if (st.mode.offer) {
       const o = st.mode.offer;
       need(typeof o.id === 'string' && Array.isArray(o.choices) && o.choices.length > 0, 'mode.offer', 'id/choices');

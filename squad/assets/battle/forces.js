@@ -109,10 +109,10 @@ export function dropSpecial(ctx, order) {
 export function desired(ctx, n = ctx.st.squad.n) {
   const f = ctx.st.forces, sq = ctx.st.squad, w = ctx.def(f.body.weapon), shotAtk = shotAttackOf(w, n) * (ctx.cfg.initial?.attackMul ?? 1);
   const key = profileKey(ctx, w), tier = shotTierOf(w, n), ability = bodyAbility(w, n, key);
-  const growthOn = ctx.cfg.mode.growthV3 !== undefined;
+  const growthOn = ctx.cfg.mode.growthV3 !== undefined, cards=ctx.st.mode.growthCards;
   const abilityDef = id => ctx.content.l2.require('l2ability', id).data;
   // Normalize the ordinary tier, not the ammo profile: profile coefficient, pierce and riders retain their quirks.
-  const bodyAtk = growthOn ? attackForDps(bodyDps(n) * (ctx.cfg.initial?.attackMul ?? 1), abilityDef(bodyAbility(w,n))) : shotAtk;
+  const bodyAtk = growthOn ? attackForDps(bodyDps(n,(cards?.body??0)/10) * (ctx.cfg.initial?.attackMul ?? 1), abilityDef(bodyAbility(w,n))) : shotAtk;
   const out = { body: { tier, key, ...base(mul(ctx, 'attack.mul', 'body', bodyAtk, f.body.weapon), mul(ctx, 'attack.speed', 'body', 1, f.body.weapon), [slot(ctx, 'body', ability, w.aim === undefined, f.body.weapon)]) }, sources: [], kits: [] };
   for (const s of f.sources) {
     const d = ctx.def(s.def), level = sq.sp.find(x => x.order === s.order).lv, L = specialLevel(d, level);
@@ -127,7 +127,7 @@ export function desired(ctx, n = ctx.st.squad.n) {
       const lv = ctx.kitLevel(k.def), curve = d.power?.attackScale;
       // The existing permanent grade contributes once, relative to its Lv1 value. The active slot still uses kitPower.
       const grade = curve?.[0] > 0 ? curve[Math.min(lv,curve.length)-1] / curve[0] : 1;
-      const target = heroDps({n,peak:sq.segmentPeak,captain:k.def,kills:ctx.st.growth.eligibleKills,mm:distanceMm(ctx.st.growth)}) * grade;
+      const target = heroDps({n,peak:sq.segmentPeak,captain:k.def,kills:ctx.st.growth.eligibleKills,mm:distanceMm(ctx.st.growth),cards:cards?.hero??0}) * grade;
       const basic = slots.find(x => x.ability === d.basic.ability);
       const raw = mul(ctx,'attack.mul',kind,attackForDps(target,abilityDef(basic.ability)),k.def);
       basic.attack = Math.min(raw,LIMIT.atk);
@@ -180,9 +180,10 @@ export function sync(ctx) {
   // The modifier revision already represents deployed modifier/card changes.
   // Only whole growth steps enter the key, never the raw distance or kill count.
   const peak=st.squad.segmentPeak, g=st.growth, role=heroGrowthRole(f.hero?.def);
+  const bodyCards=st.mode.growthCards?.body,heroCards=st.mode.growthCards?.hero;
   const step=g ? growthStep(role,g.eligibleKills,role==='defense'?distanceMm(g):0) : 0;
   const prior=rev===undefined?null:syncedAssembly.get(ctx);
-  if(prior?.st===st&&prior.rev===rev&&prior.n===n&&prior.peak===peak&&prior.step===step&&prior.body===f.body&&prior.weapon===f.body.weapon&&
+  if(prior?.st===st&&prior.rev===rev&&prior.n===n&&prior.peak===peak&&prior.step===step&&prior.bodyCards===bodyCards&&prior.heroCards===heroCards&&prior.body===f.body&&prior.weapon===f.body.weapon&&
      prior.hero===f.hero&&prior.supports.length===f.supports.length&&prior.sources.length===f.sources.length&&
      prior.sp.length===sp.length&&prior.supports.every((x,i)=>x===f.supports[i])&&
      prior.sources.every((x,i)=>x===f.sources[i])&&prior.sp.every(([o,lv],i)=>o===sp[i].order&&lv===sp[i].lv)) return;
@@ -193,7 +194,7 @@ export function sync(ctx) {
   b.tier = d.body.tier; b.profile = d.body.key; b.n = ctx.st.squad.n;
   f.sources.forEach((s, i) => write(ctx, s, d.sources[i]));
   kitsOf(f).forEach(([k], i) => write(ctx, k, d.kits[i]));
-  if(rev!==undefined)syncedAssembly.set(ctx,{st,rev,n,peak,step,body:f.body,weapon:f.body.weapon,hero:f.hero,supports:[...f.supports],sources:[...f.sources],sp:sp.map(x=>[x.order,x.lv])});
+  if(rev!==undefined)syncedAssembly.set(ctx,{st,rev,n,peak,step,bodyCards,heroCards,body:f.body,weapon:f.body.weapon,hero:f.hero,supports:[...f.supports],sources:[...f.sources],sp:sp.map(x=>[x.order,x.lv])});
 }
 export const refreshPower = sync;
 

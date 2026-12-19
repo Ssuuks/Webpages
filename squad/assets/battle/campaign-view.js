@@ -75,6 +75,10 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   const p=session.view(), q=screen.squad, lastZ=q.z, oldPhase=screen.phase, oldTick=screen.tick;
   const oldSp=q.sp, oldBoss=screen.boss, oldBullets=screen.bullets, oldTelegraphs=screen.newTelegraphs;
   screen.t=p.t;screen.tick=p.tick;screen.phase=p.phase;screen.endT=p.endT;screen.cause=p.cause??'';
+  if(p.growth){
+    screen.growth=p.growth;
+    if(!events || p.tick<oldTick) screen.growthFlashUntil=0;
+  }else if(screen.growth){delete screen.growth;delete screen.growthFlashUntil;}
   Object.assign(q,{n:p.n,peak:p.peak,x:p.squad.x,z:p.squad.z,vx:p.squad.vx,pool:p.squad.pool,recoveryRate:p.squad.recoveryRate,
     vz:oldTick+1===p.tick?(p.squad.z-lastZ)/DT:p.phase==='run'?screen.speed:0,
     // Shot tier tracks troop count; only actual weapon crate upgrades drive this chip.
@@ -141,7 +145,9 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     const seenShots=new Set(oldBullets.map(b=>b.id));
     if(screen.bullets.some(b=>!seenShots.has(b.id)))ev.push({t:'shot'});
     for(const c of session.cues()) {
-      if(c.kind==='pattern'&&c.ok&&Number.isInteger(c.pat)&&c.pat>=0&&p.boss&&!p.boss.down){
+      if(c.kind==='growthStep'&&p.growth&&p.tick>oldTick){
+        screen.growthFlashUntil=p.t+0.8;
+      } else if(c.kind==='pattern'&&c.ok&&Number.isInteger(c.pat)&&c.pat>=0&&p.boss&&!p.boss.down){
         screen.bossPatternFired[c.pat]=p.t+0.35;
         const charge=chargeMotionForCue(c,oldTelegraphs,oldBoss,screen.boss,p.t);
         if(charge) screen.bossCharge=charge;
