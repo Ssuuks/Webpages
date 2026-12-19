@@ -1,7 +1,6 @@
 // CD-E06-C production enemy definitions. Numbers are provisional until CD-BAL.
 // Legacy IDs are bindings, not runtime branches. No asset or encounter activation here.
 import { drumExplosion, drumContact } from './battle-field.js';
-import { FOE_BASE, FOE2 } from './combat-tuning.js';
 const source = 'catalog/battle-foes.js';
 const d = (namespace, key, data, origin = key) => ({ namespace, id: namespace + ':' + key, source: source + '#' + origin, data });
 const S = value => ({ value, unit: 'Sec' }), M = value => ({ value, unit: 'M' });
@@ -88,27 +87,41 @@ const boss = (key, classification, label, hp, attack, roles, extra = {}) => {
     patterns: roles.map(role => pattern[role]), ...extra });
 };
 const policy = (key, lossUnit, threat, cause) => d('bpolicy', 'c-' + key, { ability: A(key), lossUnit, threat, cause });
-// BT-AI P0: reuse the original pursuit tuning rather than a parallel balance table.
-const steer = (speed, distance) => ({ speed, distance });
+// CD-BAL AI P0/P1 (CD-BAL-DESIGN §3.2): one shared pursuit table per behaviour class. Lateral caps stay well under the
+// squad's 16 m/s so a feint and reversal still dodges; react is the aim lag. Provisional until the same-seed comparison.
+const steer = (speed, distance, extra = {}) => ({ speed, distance, ...extra });
+const PURSUIT = Object.freeze({
+  walker: steer(1.4, 26, { react: 0.4, spread: 0.9 }),
+  flanker: steer(3.2, 30, { react: 0.25, flank: { dx: 1.5, until: 16 }, rush: { within: 5, mul: 1.2 } }),
+  heavy: steer(0.8, 30, { react: 0.6 }),
+  hunter: steer(2.6, 32, { react: 0.2, rush: { within: 8, mul: 1.25 } }),
+  front: steer(1.0, 26, { react: 0.5, spread: 0.9 }),
+  mixed: steer(1.2, 24, { react: 0.45, spread: 0.9 }),
+  slow: steer(0.8, 24, { react: 0.6 }),
+  escort: steer(1.2, 24, { react: 0.5, escort: { reach: 10, gap: 3 } }),
+});
+// Mode defaults (CD-BAL-DESIGN §2): one engine, separate difficulty defaults. The campaign keeps story progression
+// smooth for a player who does not dodge (P01 L14/L15 same-seed check), endless keeps the full profile.
+export const PURSUIT_MODE_SCALE = Object.freeze({ campaign: 0.7, endless: 0.7, raid: 1 });
 export const battle = [
-  foe('grunt', { tier: 1, targetPriority: 10, tags: ['melee'], steer: steer(FOE_BASE.grunt.home, FOE_BASE.grunt.homeDist) }),
-  foe('runner', { tier: 2, targetPriority: 34, tags: ['melee', 'fast'], hp: 22, speed: 6.2, r: 0.36, attack: 3, steer: steer(FOE_BASE.runner.home, FOE_BASE.runner.homeDist) }),
-  foe('brute', { tier: 3, targetPriority: 76, tags: ['melee', 'tank'], defense: 'large', hp: 90, speed: 1.6, r: 0.95, attack: 8, steer: steer(FOE_BASE.brute.home, FOE_BASE.brute.homeDist) }),
+  foe('grunt', { tier: 1, targetPriority: 10, tags: ['melee'], steer: PURSUIT.walker }),
+  foe('runner', { tier: 2, targetPriority: 34, tags: ['melee', 'fast'], hp: 22, speed: 6.2, r: 0.36, attack: 3, steer: PURSUIT.flanker }),
+  foe('brute', { tier: 3, targetPriority: 76, tags: ['melee', 'tank'], defense: 'large', hp: 90, speed: 1.6, r: 0.95, attack: 8, steer: PURSUIT.heavy }),
   foe('spit', { tier: 2, targetPriority: 60, tags: ['ranged', 'area'], speed: 0, r: 0.5, hp: 24, attack: 4, abilities: [A('spit')] }),
-  foe('toxic', { tier: 2, targetPriority: 37, tags: ['melee', 'area'], hp: 35, death: [deathEvent('toxic-pool', 4)] }),
-  foe('split', { tier: 2, targetPriority: 42, tags: ['melee', 'summon'], hp: 45, death: [{ kind: 'spawn', foe: F('runner'), count: 2, spread: 1 }] }),
-  foe('shield', { tier: 3, targetPriority: 66, tags: ['melee', 'tank'], defense: 'shield', hp: 55, speed: 2.4 }),
-  foe('bomb', { tier: 2, targetPriority: 83, tags: ['fast', 'explosive'], hp: 36, speed: 4.4, r: 0.55, steer: steer(FOE2.bomb.home, FOE_BASE.runner.homeDist), contact: contact('bite', blast('bomb')), death: bombDeath }),
-  foe('cart', { tier: 2, targetPriority: 81, tags: ['melee', 'explosive'], hp: 48, speed: 2.8, r: 0.55, attack: 4, contact: drumContact, death: drumDeaths }),
+  foe('toxic', { tier: 2, targetPriority: 37, tags: ['melee', 'area'], hp: 35, steer: PURSUIT.mixed, death: [deathEvent('toxic-pool', 4)] }),
+  foe('split', { tier: 2, targetPriority: 42, tags: ['melee', 'summon'], hp: 45, steer: PURSUIT.mixed, death: [{ kind: 'spawn', foe: F('runner'), count: 2, spread: 1 }] }),
+  foe('shield', { tier: 3, targetPriority: 66, tags: ['melee', 'tank'], defense: 'shield', hp: 55, speed: 2.4, steer: PURSUIT.front }),
+  foe('bomb', { tier: 2, targetPriority: 83, tags: ['fast', 'explosive'], hp: 36, speed: 4.4, r: 0.55, steer: PURSUIT.hunter, contact: contact('bite', blast('bomb')), death: bombDeath }),
+  foe('cart', { tier: 2, targetPriority: 81, tags: ['melee', 'explosive'], hp: 48, speed: 2.8, r: 0.55, attack: 4, steer: PURSUIT.slow, contact: drumContact, death: drumDeaths }),
   foe('leap', { tier: 2, targetPriority: 71, tags: ['fast', 'area'], hp: 45, attack: 5, move: { kind: 'leap', trigger: 8, warn: 1.1, ability: A('leap') } }),
-  foe('healer', { tier: 3, targetPriority: 89, tags: ['support'], hp: 42, speed: 2, attack: 4, abilities: [A('heal')] }),
+  foe('healer', { tier: 3, targetPriority: 89, tags: ['support'], hp: 42, speed: 2, attack: 4, steer: PURSUIT.escort, abilities: [A('heal')] }),
   foe('thief', { tier: 2, targetPriority: 53, tags: ['drain'], hp: 36, speed: 0, drain: { reach: 4, frac: 0.35 } }),
-  foe('firez', { tier: 2, targetPriority: 45, tags: ['melee', 'area'], hp: 48, speed: 2.8, attack: 4, abilities: [A('fire-trail')], death: [deathEvent('fire-death', 4)] }),
+  foe('firez', { tier: 2, targetPriority: 45, tags: ['melee', 'area'], hp: 48, speed: 2.8, attack: 4, steer: PURSUIT.mixed, abilities: [A('fire-trail')], death: [deathEvent('fire-death', 4)] }),
   foe('mole', { tier: 3, targetPriority: 73, tags: ['burrow', 'area'], hp: 70, speed: 3.2, attack: 5, move: { kind: 'burrow', trigger: 10, time: 1.1, ability: A('emerge') } }),
   foe('cannon', { tier: 3, targetPriority: 92, tags: ['ranged', 'area'], hp: 52, speed: 1.5, attack: 5, move: { kind: 'walk', stopAt: 20 }, abilities: [A('cannon')] }),
-  foe('ice', { tier: 2, targetPriority: 62, tags: ['tank', 'control'], defense: 'shield', hp: 48, speed: 2.2, death: [deathEvent('ice-death', 0)] }),
-  foe('officer', { tier: 3, targetPriority: 95, tags: ['support'], hp: 45, speed: 1.5, attack: 3, abilities: [A('officer')] }),
-  foe('mycelium', { tier: 2, targetPriority: 49, tags: ['melee', 'control'], hp: 38, speed: 3, attack: 5, contact: contact('mycelium-bite') }),
+  foe('ice', { tier: 2, targetPriority: 62, tags: ['tank', 'control'], defense: 'shield', hp: 48, speed: 2.2, steer: PURSUIT.mixed, death: [deathEvent('ice-death', 0)] }),
+  foe('officer', { tier: 3, targetPriority: 95, tags: ['support'], hp: 45, speed: 1.5, attack: 3, steer: PURSUIT.escort, abilities: [A('officer')] }),
+  foe('mycelium', { tier: 2, targetPriority: 49, tags: ['melee', 'control'], hp: 38, speed: 3, attack: 5, steer: PURSUIT.mixed, contact: contact('mycelium-bite') }),
   // Boss summon can spawn only bfoe. A shot-destructible large rolling object uses the same body/contact/event contract.
   foe('rolling-drum', { targetLabel: 'prop', moveScale: 1, tier: 2, targetPriority: 55, tags: ['fast', 'explosive', 'obstacle'], label: '굴러오는 드럼통', defense: 'building', hp: 24, r: 0.48, speed: 5, attack: 4,
     contact: drumContact, death: drumDeaths }),
