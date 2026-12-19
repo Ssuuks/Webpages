@@ -25,12 +25,15 @@ export function stageRouteFingerprint(level) {
   return hash(JSON.stringify(o)).toString(16).padStart(8,'0');
 }
 export const stageRouteKey = (L,cycle=1) => (cycle??1)+':'+L;
+/** Approval id: the routed level and the scope it is approved for. A scope change is a new candidate to approve. */
+export const stageRouteApprovalId = (routedFingerprint, scope) => hash(routedFingerprint+'|'+scope).toString(16).padStart(8,'0');
 /** Main-story level for a sortie: the approved route when this sortie reads it, otherwise the level unchanged.
  *  The simulator passes its own `routes` table through this same function. */
 export function mainStoryLevel(level,{kind='campaign',growthV3=false,routes=STAGE_ROUTES}={}) {
   if (kind!=='campaign') return level;
   const route=routes[stageRouteKey(level.L,level.cycle)];
-  if (!route||(route.scope==='growthV3'&&!growthV3)) return level;
+  if (!route||!STAGE_ROUTE_SCOPES.includes(route.scope)||(route.scope==='growthV3'&&!growthV3)) return level;
+  if (stageRouteApprovalId(route.routed,route.scope)!==route.candidate) return level; // scope edited without re-approval
   if (stageRouteFingerprint(level)!==route.base) return level; // custom/candidate or already-routed level
   const out=structuredClone(level);
   for (const k of STAGE_ROUTE_KEYS) if (Object.hasOwn(route.patch,k)) out[k]=structuredClone(route.patch[k]);

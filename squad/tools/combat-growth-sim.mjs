@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {BOSS_GAP, parFor, prepareLevel, starGoals, starsFor} from '../assets/core.js';
 import {biomeOf} from '../assets/roster.js';
 import {createProductBattleContent} from '../assets/battle/product.js';
-import {createCampaignSession, restoreCampaignSession, mainStoryLevel} from '../assets/battle/campaign-session.js';
+import {createCampaignSession, restoreCampaignSession, mainStoryLevel, stageRouteFingerprint} from '../assets/battle/campaign-session.js';
 import {WORLD_UNIT_MM} from '../assets/battle/growth.js';
 
 const bossAnchors = new Set([5,10,15]);
@@ -246,7 +246,7 @@ export async function runTrial(spec, content=undefined, preparedLevel=undefined,
   const foeTrace=traceFoes?foeTraceSummary(level.foes.length,traces):null;
   if(foeTrace && (foeTrace.authoredNotResolved<0 || sum(Object.values(foeTrace.creditedKillsByRole))!==g.eligibleKills))
     throw new Error('inconsistent foe trace accounting');
-  return {stageId,seed:level.seed,variant:spec.variant??'base',policy,growthV3,foeTrace,
+  return {stageId,seed:level.seed,variant:spec.variant??'base',policy,growthV3,levelFingerprint:stageRouteFingerprint(level),foeTrace,
     loadout:{start,fire,weapon,hero,supports,specials,experimental},distanceM:q(level.arenaZ*WORLD_UNIT_MM/1000),foeCount:level.foes.length,
     trapCount:trapCountOf(level),peakActive,outcome:result?.outcome??'timeout',
     stars:starsFor(parFor(level),v.n,won,level),

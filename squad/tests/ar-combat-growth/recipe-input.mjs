@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {prepareLevel} from '../../assets/core.js';
-import {mainStoryLevel, stageRouteFingerprint, STAGE_ROUTE_KEYS} from '../../assets/battle/campaign-session.js';
+import {mainStoryLevel, stageRouteApprovalId, stageRouteFingerprint, STAGE_ROUTE_KEYS} from '../../assets/battle/campaign-session.js';
 import {STAGE_ROUTES} from '../../assets/battle/stage-routes.js';
 import {buildStageRecipes,checkStageRecipes,exportRoutes,routesModule,standardFormations,matrixMarkdown,ROUTES_FILE} from '../../tools/combat-stage-recipes.mjs';
 
@@ -78,7 +78,8 @@ test('approved routes: committed data equals the plan export, bases are current 
       assert.equal(stageRouteFingerprint(base),route.base,`L${L}: generated base changed; re-run the plan`);
       assert.ok(Object.keys(route.patch).every(k=>STAGE_ROUTE_KEYS.includes(k)));
       const routed=mainStoryLevel(base,{growthV3:route.scope==='growthV3'});
-      assert.equal(stageRouteFingerprint(routed),route.candidate);
+      assert.equal(stageRouteFingerprint(routed),route.routed);
+      assert.equal(route.candidate,stageRouteApprovalId(route.routed,route.scope),'approval covers the road and its scope');
       assert.equal(mainStoryLevel(routed,{growthV3:true}),routed,'already routed level is not routed twice');
       assert.equal(mainStoryLevel(base,{kind:'learning',growthV3:true}),base);
       if(route.scope==='growthV3')assert.equal(mainStoryLevel(base,{growthV3:false}),base,'ordinary sorties stay on the base');
@@ -116,4 +117,27 @@ test('check compares original and candidate through the product route path under
   for(const c of routed.cells) assert.deepEqual(c.candidate,c.original);
   const md=matrixMarkdown([sample,routed]);
   assert.match(md,/\| T4 \|/);assert.match(md,/불리/);
+});
+test('approval covers the scope: a scope change needs re-approval, and a hand-edited scope is never read',()=>{
+  const [v3]=buildStageRecipes(p01Plan).rows.filter(r=>r.id==='L10-opening-5m');
+  const scoped=structuredClone(p01Plan);scoped.stages.find(r=>r.id==='L10-opening-5m').scope='all';
+  const [all]=buildStageRecipes(scoped).rows.filter(r=>r.id==='L10-opening-5m');
+  assert.equal(all.routed,v3.routed);assert.notEqual(all.candidateId,v3.candidateId);
+  assert.throws(()=>exportRoutes(buildStageRecipes(scoped),STAGE_ROUTES),/re-approve/);
+  scoped.stages.find(r=>r.id==='L10-opening-5m').approved=all.candidateId;
+  assert.throws(()=>exportRoutes(buildStageRecipes(scoped),STAGE_ROUTES),/already has an approved route/);
+  const base=prepareLevel(10), edited={...structuredClone(STAGE_ROUTES),'1:10':{...structuredClone(STAGE_ROUTES['1:10']),scope:'all'}};
+  assert.equal(mainStoryLevel(base,{growthV3:false,routes:edited}),base,'scope edited in the data without re-approval');
+  assert.equal(mainStoryLevel(base,{growthV3:true,routes:edited}),base);
+  const approvedAll={...structuredClone(STAGE_ROUTES),'1:10':{...structuredClone(STAGE_ROUTES['1:10']),scope:'all',candidate:all.candidateId}};
+  assert.equal(stageRouteFingerprint(mainStoryLevel(base,{growthV3:false,routes:approvedAll})),all.routed);
+});
+test('check marks a candidate the run did not read (growthV3 road with V3 off) instead of reporting it as a result',async()=>{
+  const off={...plan(row(10,'T0',{},{id:'v3',route:{opening:{before:150,start:100,spacing:6}}}),row(10,'T0',{},{id:'all',scope:'all',route:{opening:{before:150,start:100,spacing:6}}})),growthV3:false};
+  const [all,v3]=await checkStageRecipes(buildStageRecipes(off));
+  assert.ok(v3.cells.every(c=>c.applied===false&&c.checks===null));
+  assert.ok(all.cells.every(c=>c.applied===true));
+  const md=matrixMarkdown([all,v3]);
+  assert.match(md,/후보 미적용\(growthV3 길, V3 끔\)/);
+  assert.match(md,/\| T0 \| \d+\/\d+\/\d+\/\d+\/1 \|/);
 });

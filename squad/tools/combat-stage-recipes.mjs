@@ -7,7 +7,7 @@ import {START_N, expectAt, prepareLevel, upgCap} from '../assets/core.js';
 import {c1BossDef} from '../assets/c1.js';
 import {heroCap} from '../assets/roster.js';
 import {createProductBattleContent} from '../assets/battle/product.js';
-import {STAGE_ROUTE_KEYS, STAGE_ROUTE_SCOPES, stageRouteFingerprint, stageRouteKey} from '../assets/battle/campaign-session.js';
+import {STAGE_ROUTE_KEYS, STAGE_ROUTE_SCOPES, stageRouteApprovalId, stageRouteFingerprint, stageRouteKey} from '../assets/battle/campaign-session.js';
 import {STAGE_ROUTES} from '../assets/battle/stage-routes.js';
 import {compareTrial, makeCandidate, runTrial} from './combat-growth-sim.mjs';
 
@@ -142,7 +142,7 @@ export function buildStageRecipes(plan) {
     if (typeof storyGoal!=='string'||!storyGoal.trim()||storyGoal.length>200) fail('storyGoal: 1–200 characters');
     if (!isRecord(variables)) fail('variables must be an object');
     if (!STAGE_ROUTE_SCOPES.includes(scope)) fail('scope: '+STAGE_ROUTE_SCOPES.join(' | '));
-    if (approved!==undefined&&(typeof approved!=='string'||!/^[0-9a-f]{8}$/.test(approved))) fail('approved: the 8-character candidateId from the check output');
+    if (approved!==undefined&&(typeof approved!=='string'||!/^[0-9a-f]{8}$/.test(approved))) fail('approved: the 8-character candidateId from the check output (it covers the road and its scope)');
     if (typeof replace!=='boolean') fail('replace: boolean');
     const base=prepareLevel(stageId,1), locked=protectedStages.has(stageId);
     if (locked&&(type!=='T0'||difficulty!=='original'||Object.keys(variables).length||seed!==undefined))
@@ -162,7 +162,7 @@ export function buildStageRecipes(plan) {
     if (route!==undefined) applyRoute(level,route,fail);
     const patch=patchOf(base,level);
     const out={id, stageId, type, difficulty, storyGoal, locked, scope, bossId:c1BossDef(stageId,1),
-      input:{...recipe,seed:generationSeed,...(route?{route}:{})}, candidateId:stageRouteFingerprint(level),
+      input:{...recipe,seed:generationSeed,...(route?{route}:{})}, routed:stageRouteFingerprint(level), candidateId:stageRouteApprovalId(stageRouteFingerprint(level),scope),
       baseline:stats(base), candidate:stats(level), changed:Object.keys(patch), level, base, patch,
       ...(approved?{approved}:{}), ...(replace?{replace}:{})};
     out.exportProblem=exportProblem(out);
@@ -188,7 +188,7 @@ export function standardFormations(L) {
 }
 const brief = t => ({outcome:t.outcome,stars:t.stars,troops:t.current,lowest:t.lowestTroops,bossS:t.bossS,durationS:t.durationS,
   failure:t.failure,eligibleKills:t.eligibleKills,growthStep:t.heroGrowth.step});
-export const routeOf = row => ({scope:row.scope,base:stageRouteFingerprint(row.base),candidate:row.candidateId,patch:row.patch,
+export const routeOf = row => ({scope:row.scope,base:stageRouteFingerprint(row.base),routed:row.routed,candidate:row.candidateId,patch:row.patch,
   recipe:{id:row.id,type:row.type,difficulty:row.difficulty,storyGoal:row.storyGoal,input:row.input}});
 
 export async function checkStageRecipes(batch, content=undefined, current=STAGE_ROUTES) {
@@ -205,10 +205,12 @@ export async function checkStageRecipes(batch, content=undefined, current=STAGE_
       // preview-only candidates (difficulty profiles) run as a prepared level.
       const candidate=row.exportProblem===null?await runTrial(spec,content,undefined,{stageRoutes:{...current,[key]:routeOf(row)}}):
         await runTrial({...spec,variant:row.input.variant},content,row.level,{stageRoutes:{}});
-      cells.push({profile:f.profile,label:f.label,loadout:f.loadout,original:brief(original),candidate:brief(candidate),
-        checks:compareTrial(original,candidate)});
+      // Applied = the run actually read this candidate's road (a growthV3-scoped route is not read with V3 off).
+      const applied=candidate.levelFingerprint===row.routed;
+      cells.push({profile:f.profile,label:f.label,loadout:f.loadout,applied,original:brief(original),candidate:brief(candidate),
+        checks:applied?compareTrial(original,candidate):null});
     }
-    output.push({id:row.id,stageId:row.stageId,type:row.type,candidateId:row.candidateId,changed:row.changed,exportProblem:row.exportProblem,cells});
+    output.push({id:row.id,stageId:row.stageId,type:row.type,scope:row.scope,growthV3:batch.growthV3,candidateId:row.candidateId,changed:row.changed,exportProblem:row.exportProblem,cells});
   }
   return output;
 }
@@ -219,17 +221,18 @@ export function matrixMarkdown(checks) {
   const profiles=['favorable','average','unfavorable'], label={favorable:'유리',average:'평범',unfavorable:'불리'};
   const lines=['| 후보 | 판 | 유형 | '+profiles.map(p=>label[p]+' 원본→후보 (남은·최저 병력)').join(' | ')+' | 내보내기 |','| --- | --- | --- | '+profiles.map(()=>'---').join(' | ')+' | --- |'];
   for (const c of checks) {
-    const cell=p=>{const x=c.cells.find(y=>y.profile===p);return `${starText(x.original)} ${x.original.troops}(최저 ${x.original.lowest}) → ${starText(x.candidate)} ${x.candidate.troops}(최저 ${x.candidate.lowest})`;};
+    const cell=p=>{const x=c.cells.find(y=>y.profile===p);const o=`${starText(x.original)} ${x.original.troops}(최저 ${x.original.lowest})`;
+      return x.applied?`${o} → ${starText(x.candidate)} ${x.candidate.troops}(최저 ${x.candidate.lowest})`:`${o} → 후보 미적용(${c.scope} 길, V3 ${c.growthV3?'켬':'끔'})`;};
     lines.push(`| ${c.id} \`${c.candidateId}\` | L${c.stageId} | ${c.type} | ${profiles.map(cell).join(' | ')} | ${c.exportProblem?'불가: '+c.exportProblem:'가능'} |`);
   }
   const byType=new Map();
   for (const c of checks) for (const x of c.cells) {
-    const k=c.type+'|'+x.profile, s=byType.get(k)??{'★3':0,'★2':0,'★1':0,'패':0};
-    s[starText(x.candidate)]++; byType.set(k,s);
+    const k=c.type+'|'+x.profile, s=byType.get(k)??{'★3':0,'★2':0,'★1':0,'패':0,'미적용':0};
+    s[x.applied?starText(x.candidate):'미적용']++; byType.set(k,s);
   }
   const typeList=[...new Set(checks.map(c=>c.type))].sort();
-  lines.push('','| 맵 유형 | '+profiles.map(p=>label[p]+' 후보 ★3/★2/★1/패').join(' | ')+' |','| --- | '+profiles.map(()=>'---').join(' | ')+' |');
-  for (const t of typeList) lines.push(`| ${t} | ${profiles.map(p=>{const s=byType.get(t+'|'+p);return `${s['★3']}/${s['★2']}/${s['★1']}/${s['패']}`;}).join(' | ')} |`);
+  lines.push('','| 맵 유형 | '+profiles.map(p=>label[p]+' 후보 ★3/★2/★1/패/미적용').join(' | ')+' |','| --- | '+profiles.map(()=>'---').join(' | ')+' |');
+  for (const t of typeList) lines.push(`| ${t} | ${profiles.map(p=>{const s=byType.get(t+'|'+p);return `${s['★3']}/${s['★2']}/${s['★1']}/${s['패']}/${s['미적용']}`;}).join(' | ')} |`);
   return lines.join('\n');
 }
 
@@ -241,7 +244,7 @@ export function exportRoutes(batch, current=STAGE_ROUTES) {
   for (const row of batch.rows) {
     if (!row.approved) continue;
     const fail = reason=>{throw new RangeError('export '+row.id+': '+reason);};
-    if (row.approved!==row.candidateId) fail('approved '+row.approved+' does not match the regenerated candidate '+row.candidateId);
+    if (row.approved!==row.candidateId) fail('approved '+row.approved+' does not match the regenerated candidate '+row.candidateId+' (road or scope changed: re-approve)');
     if (row.exportProblem) fail(row.exportProblem);
     const k=stageRouteKey(row.stageId);
     if (seen.has(k)) fail('only one approved candidate per stage');
