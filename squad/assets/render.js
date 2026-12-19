@@ -794,6 +794,21 @@ export function bg3LooseArrange(n,g,comp,artScale=1) {
   return {crowd:true,loose:true,comp:ck,count,cap:crowd?crowd.cap:count,scale:1,artScale,columns,rows,
     sizes:rows.map(r=>r.length),key:'bg3-loose:'+ck+'|'+rows.map(r=>r.join('.')).join('/'),cost:0};
 }
+// Hold the leading row and widen only in screen depth. When the visible bottom
+// HUD covers part of the road, compress the expansion rather than existing depth.
+export function bg3FormationDepthScale(frontY, rearY, limitY) {
+  const depth = rearY - frontY;
+  return depth > 0 ? clamp((limitY - frontY) / depth, 1, 3.8) : 1;
+}
+// Taper only the added depth: first gaps are wider, rear gaps tighter, and the
+// front/rear endpoints stay at the uniform layout's positions.
+export function bg3FormationFootY(y, frontY, rearY, scale) {
+  if (scale === 1 || y <= frontY) return y;
+  const depth = rearY-frontY;
+  if (depth <= 0) return y;
+  const distance = y-frontY, t = clamp(distance/depth,0,1);
+  return y+(scale-1)*distance*(1+.45*(1-t));
+}
 function bg3LoosePositions(arr,g,out) {
   const m=arr.rows.length,columns=arr.columns,stepY=m>1?g.S/(m-1):g.S;
   let n=0;
@@ -1188,6 +1203,13 @@ export function createRenderer(cvs, opt = {}) {
   const fading = [];     // 사라지는 중인 그림(합쳐지며 빨려 감 'merge' / 나뉘기 직전 'split')
   const fTarget = {};
   const fPos = [];       // 이번 프레임 자리(formPositions, 재사용)
+  let depthFrontY = 0, depthRearY = 0, depthScale = 1, depthHudTop = null;
+  function setFormationHudTop(top) {
+    if (top !== depthHudTop) { depthHudTop = top; dirty = true; }
+  }
+  function bodyDrawY(y) {
+    return bg3FormationFootY(y,depthFrontY,depthRearY,depthScale);
+  }
   let clearHeroSlot = -1; // visual vacancy only; no battle or formation state changes
   let fComp = null, fArr = null, fGeo = null, fN = -1, formS = null, unitId = 0, pendingLoss = 0, formPlans = 0;
   let firePeriod = 5, hurtMod = 11;
@@ -4056,7 +4078,7 @@ export function createRenderer(cvs, opt = {}) {
     const won = s.phase === 'won';
     // 정수 좌표로 먼저 반올림(실수 인자가 상자에 담기지 않게)
     const px = Math.round(P.x);
-    let y = Math.round(P.y);
+    let y = Math.round(bodyDrawY(P.y));
     const ph = u.id * 0.37;
     if (!gh) {
       const age = time - u.born;
@@ -4644,7 +4666,7 @@ export function createRenderer(cvs, opt = {}) {
   function appendContactShadow(qx, qz, u) {
     if (!project(view, qx + u.x, 0, qz + u.z)) return;
     const w = TIER[u.t].w * (u.scale ?? 1) * actorArtScale;
-    ellipse(P.x, P.y, w * (u.t === 3 ? 0.43 : 0.34), Math.max(1, w * 0.12), true);
+    ellipse(P.x, bodyDrawY(P.y), w * (u.t === 3 ? 0.43 : 0.34), Math.max(1, w * 0.12), true);
   }
   function squadContactShadows(bio, qx) {
     const qz = sq.z;
@@ -5916,6 +5938,18 @@ export function createRenderer(cvs, opt = {}) {
     fieldSceneDrawn.clear(); fieldFacilityDrawn.clear();
     if (s.mode === 'raid') drawRaidApproach(s);
     const R = updateFormation(s, rdt, qx);
+    depthScale = 1;
+    // Fixed defense uses a different camera/guide. Only native marching rows grow.
+    // Lead/muzzle line, special/hero launch anchors and world positions stay put.
+    if (nativeHD3 && s.mode !== 'raid' && fArr?.rows.length > 1 && cssPer > 0 &&
+        project(view,qx,0,sq.z+fGeo.D)) {
+      depthFrontY = P.y;
+      if (project(view,qx,0,sq.z-fGeo.D)) {
+        depthRearY = P.y;
+        const limit = Math.min(BH,(depthHudTop ?? cssH)/cssPer) - 12/cssPer;
+        depthScale = bg3FormationDepthScale(depthFrontY,depthRearY,limit);
+      }
+    }
     drawDecals(s, bio, qx, lag, R);
     drawBattleTelegraphs(s);
     for(const p of s.battleHostileShots??[])if(project(view,p.x,0.55,p.z)){
@@ -6129,7 +6163,7 @@ export function createRenderer(cvs, opt = {}) {
     get hd() { return { on: atlas.hdOn, density: atlas.density, enabled: hdSrc.enabled, sheets: hdSrc.names(), loaded: hdSrc.loaded, failed: hdSrc.failed, baked: hdSrc.names().filter((n) => atlas.isHD(n)) }; },
     get bossIntroActive() { return bossCut !== null; },
     get skillIntroActive() { return cut !== null; },
-    setLiveHud,setSkillAvoidRect,get bossHudAnchor(){return bossHudAnchor?{...bossHudAnchor}:null;},
+    setLiveHud,setSkillAvoidRect,setFormationHudTop,get bossHudAnchor(){return bossHudAnchor?{...bossHudAnchor}:null;},
     portrait, petFace, icon, ready, prepBiome, prepBoss, burst: burstCompat, float: floatCompat,
     get info() {
       return {
