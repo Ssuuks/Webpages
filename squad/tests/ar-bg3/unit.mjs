@@ -18,7 +18,7 @@ import {createBG3PilotSource} from '../../testlab/bg3.js';
 import {ENGINE,FRAMES,INFANTRY_MATRIX,INFANTRY_ANIMATION,infantrySource} from '../../testlab/bg3-infantry.js';
 import {matrixHDSource} from '../../assets/pix/matrix.js';
 import {hdSheetSource} from '../../assets/pix/atlas.js';
-import {advanceFireFrame,arenaFootMarch,BODY_WALK,formGeom,crowdArrange,formPositions,TIER,TROOP_ART_SCALE,bg3LooseArrange,bg3LooseTarget,heroClearSlot} from '../../assets/render.js';
+import {advanceFireFrame,arenaFootMarch,BODY_WALK,isMungchiBasicProjectile,drawMungchiTracer,formGeom,crowdArrange,formPositions,TIER,TROOP_ART_SCALE,bg3LooseArrange,bg3LooseTarget,heroClearSlot} from '../../assets/render.js';
 test('BG3-02 preoutlined eight-frame matrix is accepted at native HD3 size',()=>{
   assert.deepEqual([ENGINE,FRAMES],[42,8]);
   const src=infantrySource();
@@ -320,4 +320,15 @@ test('living boss arena advances the infantry frames without forward speed',()=>
   assert.equal(arenaFootMarch('arena',100,20,false,true),false);
   assert.equal(new Set(Array.from({length:8},(_,i)=>
     advanceFireFrame(BODY_WALK,(i+.1)/BODY_WALK.fps,0,arenaFootMarch('arena',100,20)))).size,8);
+});
+
+test('Mungchi contrast tracer uses only the authoritative basic projectile, not body fire or actives',()=>{
+  assert.equal(isMungchiBasicProjectile({source:'hero',visualKey:'pistolShot'}),true);
+  assert.equal(isMungchiBasicProjectile({source:'hero',sourceDef:'bhero:mungchi',ability:'l2ability:basic-mungchi'}),true);
+  assert.equal(isMungchiBasicProjectile({source:'hero',sourceDef:'bhero:mungchi',ability:'l2ability:hero-mungchi'}),false);
+  assert.equal(isMungchiBasicProjectile({source:'body',visualKey:'pistolShot'}),false);
+  const marks=[],ctx={fillRect(...rect){marks.push([this.fillStyle,...rect]);}};
+  drawMungchiTracer(ctx,12,20);
+  assert.deepEqual(marks.map(x=>x.slice(1)),[[11,19,4,8],[12,20,2,6],[12,20,2,2]]);
+  assert.deepEqual(marks.slice(1).map(x=>x[0]),['#65D8FF','#F4FDFF']);
 });

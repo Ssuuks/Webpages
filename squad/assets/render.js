@@ -217,6 +217,15 @@ export function arenaFootMarch(phase,bossHp,troops,fixedRaid=false,reduce=false)
 }
 const WALK_BOB = [0, 0.5, 1, 0.5, 0, 0.5, 1, 0.5];
 export function walkBobDots(frame, amp = WALK_BOB_DOTS) { return Math.round(WALK_BOB[((frame % 8) + 8) % 8] * amp); }
+export function isMungchiBasicProjectile(shot) {
+  return shot.source==='hero' && (shot.visualKey==='pistolShot' ||
+    (!shot.visualKey && shot.sourceDef==='bhero:mungchi' && shot.ability?.endsWith(':basic-mungchi')));
+}
+export function drawMungchiTracer(ctx,x,y) {
+  ctx.fillStyle=OUT; ctx.fillRect(x-1,y-1,4,8);
+  ctx.fillStyle='#65D8FF'; ctx.fillRect(x,y,2,6);
+  ctx.fillStyle='#F4FDFF'; ctx.fillRect(x,y,2,2);
+}
 export function battlePixelScale(quality) { return quality === 'low' ? 1 : 2; }
 export function groundPixelView(view, scale, out = {}) {
   Object.assign(out, view);
@@ -4367,6 +4376,14 @@ export function createRenderer(cvs, opt = {}) {
       if (b.source!=='hero' && !ownLaunch && b.z - (b.g === 'm' ? 5 : b.g === 's' ? 0 : 2.6) < muzzleZ) continue;   // 꼬리가 아직 분대 몸 안
       if (!project(view, b.x, 0.75, b.z + ext)) continue;
       let hx = Math.round(P.x), hy = Math.round(P.y);
+      // The generic high-quality pistol dot is yellow like body bullets. Distinguish
+      // the existing captain projectile before the optional VFX/budget path.
+      if(isMungchiBasicProjectile(b)){
+        const anchor=bg3Anchors.get('hero'), blend=(bg3Fx?.launchBlend(b.id,time)??0)*.55;
+        if(anchor&&blend>0){hx=Math.round(hx+(anchor.x-hx)*blend);hy=Math.round(hy+(anchor.y-hy)*blend);}
+        drawMungchiTracer(ctx,hx,hy);
+        continue;
+      }
       if(vfxAllowed){
         if(b.source==='hero'&&(b.sourceDef?.endsWith(':fox')||b.ability?.endsWith('-fox')))continue;
         const u=(Math.abs(b.x)*37.73)%1, shape=u<shotCum[0]?0:u<shotCum[1]?1:u<shotCum[2]?2:3;
@@ -4387,7 +4404,7 @@ export function createRenderer(cvs, opt = {}) {
             }
           }
           const angle=Math.atan2(b.dx||0,Math.abs(b.dz||1));
-          const scale=key==='pellet'?.20:key==='shell'?.30:b.source==='hero'&&key==='pistol'?.65:productVfx&&['pistol','rifle','bolt','impactBolt'].includes(key)?.50:.28;
+          const scale=key==='pellet'?.20:key==='shell'?.30:productVfx&&['pistol','rifle','bolt','impactBolt'].includes(key)?.50:.28;
           vfxApi.draw(ctx,key,hx,hy,key==='pellet'?.23:(time*9+(b.id||0)*.13)%1,bg3Fx.options(b,key,{scale,angle,seed:b.id||0}));
           continue;
         }
