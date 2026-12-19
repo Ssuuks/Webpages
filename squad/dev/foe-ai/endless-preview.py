@@ -12,7 +12,7 @@ ROOT, OUT = sys.argv[1].rstrip('/') + '/', pathlib.Path(sys.argv[2])
 OUT.mkdir(parents=True, exist_ok=True)
 SIDES = (('before', '_base/squad/', '지금(main)'), ('after', 'squad/', 'PR 적용 후'))
 SEGS = (2, 4, 6)
-LIMIT_S = 420
+LIMIT_S = 480
 FONT = next((p for p in ['/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'] if pathlib.Path(p).exists()), None)
 font = ImageFont.truetype(FONT, 22) if FONT else ImageFont.load_default()
 INIT = """(()=>{let x=20261220>>>0;Math.random=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;};})();"""
@@ -55,6 +55,9 @@ def run_side(browser, prefix):
                 page.screenshot(path=str(path)); shots[seg] = (path, st)
         if len(log) == 15:
             page.screenshot(path=str(OUT / f'{tag}-t15.png'))
+        page.evaluate("()=>{const g=document.getElementById('guide');if(g&&!g.hidden){(g.querySelector('button')||g).click();}}")
+        if st.get('mode') == 'pause':
+            page.evaluate("()=>{window.dispatchEvent(new Event('focus'));const b=document.getElementById('pResume');if(b)b.click();}")
         if st.get('mode') in ('pick',):
             page.evaluate("()=>{const g=document.getElementById('guide');if(g&&!g.hidden)g.click();}")
         if st.get('mode') in ('title', 'result') and len(log) > 5:
