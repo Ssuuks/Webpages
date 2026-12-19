@@ -1273,22 +1273,14 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“오, 눈 떴다! 방금 숫자 셌어?”",
           "visual": {
-            "background": "camp",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "prologue-awakening"
           }
         },
         {
           "who": "mungchi",
           "text": "“잘됐네! 사람 모으러 갈 건데, 네가 숫자 좀 세 줘!”",
           "visual": {
-            "background": "camp",
+            "background": "p01-dawn",
             "actors": [
               {
                 "who": "mungchi",
@@ -1303,7 +1295,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“좋아, 너 오늘부터 지휘관!”",
           "visual": {
-            "background": "camp",
+            "background": "p01-dawn",
             "actors": [
               {
                 "who": "mungchi",
@@ -1318,7 +1310,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“총은 우리가 쏠 테니까, 사람 많이 모이는 쪽으로 이끌어 줘!”",
           "visual": {
-            "background": "camp",
+            "background": "p01-dawn",
             "actors": [
               {
                 "who": "mungchi",
@@ -1333,7 +1325,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“숫자부대, 돌격!”",
           "visual": {
-            "background": "camp",
+            "background": "p01-dawn",
             "actors": [
               {
                 "who": "mungchi",
@@ -1348,7 +1340,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "사람들이 환호하며 달려 나간다.",
           "visual": {
-            "background": "camp",
+            "background": "p01-dawn",
             "actors": []
           }
         }

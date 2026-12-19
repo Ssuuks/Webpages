@@ -54,8 +54,9 @@ cases = [
         {"text": "서른아홉", "background": "black", "actors": [], "first": True},
         {"text": "눈을 뜨자", "cg": "prologue-awakening", "count": 0},
         {"text": "일어나라고", "cg": "prologue-awakening", "count": 0},
-        {"text": "방금 숫자 셌어", "background": "camp", "actor": "mungchi"},
-        {"text": "사람들이 환호하며 달려 나간다", "background": "camp", "count": 0},
+        {"text": "방금 숫자 셌어", "cg": "prologue-awakening", "count": 0},
+        {"text": "잘됐네", "background": "p01-dawn", "actor": "mungchi"},
+        {"text": "사람들이 환호하며 달려 나간다", "background": "p01-dawn", "count": 0},
     ]},
     {"name": "raid-form", "scene": "raid_form", "sizes": all_sizes, "steps": [
         {"text": "바리케이드를 놓을 자리", "background": "town-plaza", "actor": "resident"},
