@@ -6,10 +6,10 @@ const SPECS = [
   ['bg3-hazards.png', 2, 1, ['zone-fire','zone-poison']],
 ];
 export const BG3_FIELD_FILENAMES = SPECS.map(([file])=>file);
-// Whole logical dots stay crisp, with the role head above the outlined HP.
-export function cageHeadBadge(cx, hpTop, iconW, iconH, cssPer) {
-  const scale = Math.max(1, Math.round(25 / (Math.max(iconW, iconH) * cssPer)));
-  const w = iconW * scale, h = iconH * scale;
+// Round badge coordinates to canvas pixels; keep the role head above the outlined HP.
+export function cageHeadBadge(cx, hpTop, iconW, iconH, cssPer, cssSize = 25) {
+  const scale = cssSize / (Math.max(iconW, iconH) * cssPer);
+  const w = Math.round(iconW * scale), h = Math.round(iconH * scale);
   const x = Math.round(cx - w / 2);
   // Two-dot outline and one-dot pointer leave a further two dots above hpTop.
   return {x, y: Math.floor(hpTop) - h - 5, w, h};

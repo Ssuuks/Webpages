@@ -332,3 +332,23 @@ test('Mungchi contrast tracer uses only the authoritative basic projectile, not 
   assert.deepEqual(marks.map(x=>x.slice(1)),[[11,19,4,8],[12,20,2,6],[12,20,2,2]]);
   assert.deepEqual(marks.slice(1).map(x=>x[0]),['#65D8FF','#F4FDFF']);
 });
+
+test('cage world overlay is bound to all four approved exact front faces and a tracked crop (not generic HUD)', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { createHash } = await import('node:crypto');
+  const { CAGE_HEADS, CAGE_HEAD_IMAGE, CAGE_HEAD_SHA256 } = await import('../../assets/pix/bg3-cage-heads.generated.js');
+  const read = file => readFile(new URL('../../' + file, import.meta.url));
+  const sum = data => createHash('sha256').update(data).digest('hex');
+  const dir = 'art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/';
+  const approved = JSON.parse(await read(dir+'manifest.json')).roster;
+  const expected = {medic:'medic',sniper:'marksman',rocket:'rocket',flame:'flame'};
+  assert.deepEqual(Object.keys(CAGE_HEADS),Object.keys(expected));
+  for (const [kind, sourceID] of Object.entries(expected)) {
+    const {state, assets:{frontNeutral: input}} = approved.find(row => row.id === sourceID);
+    assert.equal(state,'APPROVED_PIXEL_INPUT');
+    assert.equal(CAGE_HEADS[kind].source,dir+input.path);
+    assert.equal(CAGE_HEADS[kind].sha256,input.sha256);
+    assert.equal(sum(await read(CAGE_HEADS[kind].source)),input.sha256);
+  }
+  assert.equal(sum(await read('assets/battle-art/env/'+CAGE_HEAD_IMAGE)),CAGE_HEAD_SHA256);
+});

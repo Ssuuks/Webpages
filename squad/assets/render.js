@@ -17,6 +17,7 @@ import { createFont, opText, compactTexts, shortN } from './pix/font.js';
 import { createGround } from './pix/ground.js';
 import { createFieldScenery, drawFieldArt } from './pix/bg3-field-scenery.js';
 import { createFieldArt, cageHeadBadge } from './pix/bg3-field-art.js';
+import { CAGE_HEADS, CAGE_HEAD_CELL, CAGE_HEAD_IMAGE } from './pix/bg3-cage-heads.generated.js';
 import { frameRaster, outline } from './pix/raster.js';
 import { facilityRaster, FACILITY_ART_IDS, FACILITY_ART_LABEL } from './pix/townprops.js';
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
@@ -949,6 +950,13 @@ export function createRenderer(cvs, opt = {}) {
   let dirty = true;
   const fieldScenery = nativeHD3 ? createFieldScenery(() => { dirty = true; }) : null;
   const fieldSceneDrawn = new Set(), fieldFacilityDrawn = new Set();
+  // Cage portraits are a field overlay separate from the shared HUD atlas.
+  const cageHeadArt = typeof Image === 'function' ? new Image() : null;
+  if (cageHeadArt) {
+    cageHeadArt.decoding = 'async';
+    cageHeadArt.onload = () => { dirty = true; };
+    cageHeadArt.src = new URL('./battle-art/env/' + CAGE_HEAD_IMAGE, import.meta.url).href;
+  }
   const fieldArt = createFieldArt(nativeHD3 && hdParam !== '0' && opt.bg3FieldArt !== false, () => { dirty = true; });
   /* 움직임 줄이기: 켜고 끄는 것을 바로 따른다(T10) */
   let reduce = false;
@@ -3053,9 +3061,9 @@ export function createRenderer(cvs, opt = {}) {
     return y - 2;
   }
   function drawCageHead(kind, cx, hpTop) {
-    // Already adopted front-facing icons, shared with the HUD and gate slots.
-    const rec = atlas.icon(kind);
-    const {x, y, w, h} = cageHeadBadge(cx, hpTop, rec.w, rec.h, cssPer);
+    if (!Object.hasOwn(CAGE_HEADS, kind) || !cageHeadArt?.naturalWidth) return hpTop;
+    const rec = CAGE_HEADS[kind];
+    const {x, y, w, h} = cageHeadBadge(cx, hpTop, CAGE_HEAD_CELL, CAGE_HEAD_CELL, cssPer, 30);
     const middle = Math.round(cx);
     ctx.fillStyle = OUT;
     ctx.fillRect(x - 2, y - 2, w + 4, h + 4);
@@ -3064,7 +3072,10 @@ export function createRenderer(cvs, opt = {}) {
     ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
     ctx.fillStyle = '#20263B';
     ctx.fillRect(x, y, w, h);
-    ctx.drawImage(rec.img, rec.sx, rec.sy, rec.w, rec.h, x, y, w, h);
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(cageHeadArt, rec.x, 0, CAGE_HEAD_CELL, CAGE_HEAD_CELL, x, y, w, h);
+    ctx.restore();
     return y - 2;
   }
   function drawCage(s, p) {
@@ -3102,7 +3113,7 @@ export function createRenderer(cvs, opt = {}) {
       font.draw(ctx, String(Math.max(1, Math.ceil(p.hp))), cx, hpY, {size, fill: '#FFF09A'});
       let above = hpY - Math.ceil(font.height(size) / 2);
       const kind = p.reward?.k;
-      if (p.reward?.type === 'unit' && Object.hasOwn(CAPTIVE_ART, kind))
+      if (p.reward?.type === 'unit')
         above = drawCageHead(kind, cx, above);
       if (p.key === true) keyMark(cx, above, w, 'key');
     }

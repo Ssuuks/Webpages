@@ -326,8 +326,8 @@
 }
 #scrRaid .btn.primary:not(.small){background-position:center 50%;color:#30200f}
 #scrRaid .btn.primary:disabled{background-position:center bottom;color:#fff4db}
-#scrHero #heroDetail .portrait{height:clamp(132px,25dvh,220px);background:radial-gradient(ellipse at 50% 22%,#7188a730,#14243c50 78%),url("./ux-r-art/ux-r-lobby-v01.webp") center 45%/cover}
-#scrHero #heroDetail .hero-top{grid-template-columns:minmax(88px,43%) minmax(0,1fr)}
+#scrHero #heroDetail .portrait{height:clamp(104px,21.5dvh,168px);background:radial-gradient(ellipse at 50% 22%,#7188a730,#14243c50 78%),url("./ux-r-art/ux-r-lobby-v01.webp") center 45%/cover}
+#scrHero #heroDetail .hero-top{grid-template-columns:minmax(88px,43%) minmax(0,1fr);padding-block:5px}
 #scrHero .ux-bond-stage{border:9px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch;background:none;padding:4px 6px;min-height:50px;box-shadow:none}
 #scrHero .ux-bond-stage:disabled{border-style:solid}
 #scrSet .set-row{border-bottom:1px solid #b49a6936;padding:7px 3px}
