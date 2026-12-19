@@ -227,6 +227,40 @@ export function drawMungchiTracer(ctx,x,y) {
   ctx.fillStyle='#65D8FF'; ctx.fillRect(x,y,2,6);
   ctx.fillStyle='#F4FDFF'; ctx.fillRect(x,y,2,2);
 }
+// Logical pixels. Keep the pill beside the front ranks, not ahead of them.
+// Respect the HUD and selected gate label, with hysteresis when choosing sides.
+export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, cssPer, skill, gate) {
+  const gap = Math.ceil(8/cssPer), pad = Math.ceil(6/cssPer);
+  const bottom = Math.floor(floor) - pad, top = pad + tierH;
+  if (!Number.isFinite(bounds.front) || bottom - 3 - h < top) return false;
+  const y = clamp(Math.round(bounds.front - .70*h),top,bottom-h-3);
+  const l = Math.floor(bounds.left - gap - w), r = Math.ceil(bounds.right + gap);
+  const rowClear = (x, y, side, margin = 0) => {
+    const x0 = x - (side < 0 ? extra : 0), x1 = x + w + (side > 0 ? extra : 0);
+    return x0 >= pad + margin && x1 <= viewW-pad-margin &&
+      (!gate || x1+margin <= gate.x0 || x0-margin >= gate.x1 || y+h+3+margin <= gate.y0 || y-tierH-margin >= gate.y1) &&
+      (!skill || x1+gap+margin <= skill.left/cssPer || x0-gap-margin >= skill.right/cssPer ||
+       y+h+gap+3+margin <= skill.top/cssPer || y-tierH-gap-margin >= skill.bottom/cssPer);
+  };
+  const oldSide=out.side;
+  const left=rowClear(l,y,-1), right=rowClear(r,y,1);
+  const side=left && (oldSide!==1 || !right || rowClear(l,y,-1,pad)) ? -1 : right ? 1 : 0;
+  if (side) {
+    out.x=side<0?l:r; out.y=y; out.side=side;
+    return true;
+  }
+  // At tiny widths or unusually wide formations, keep the count attached below
+  // the back row if room remains, instead of obscuring it or moving into HUD.
+  const below = Math.ceil(bounds.rear + gap + tierH);
+  const center = Math.round((bounds.left+bounds.right-w)/2);
+  const x = clamp(center,pad,viewW-pad-w-extra);
+  if (below+h+3 <= bottom && rowClear(x,below,1)) {
+    out.x=x; out.y=below; out.side=0;
+    return true;
+  }
+  return false;
+}
+
 export function battlePixelScale(quality) { return quality === 'low' ? 1 : 2; }
 export function groundPixelView(view, scale, out = {}) {
   Object.assign(out, view);
@@ -1216,6 +1250,17 @@ export function createRenderer(cvs, opt = {}) {
   function setFormationHudTop(top) {
     if (top !== depthHudTop) { depthHudTop = top; dirty = true; }
   }
+  const badgeBody={left:Infinity,right:-Infinity,front:Infinity,rear:-Infinity};
+  const badgePos={x:0,y:0,side:0};
+  function noteBadgeActor(x, r, foot) {
+    const left = x - r.ax;
+    badgeBody.left = Math.min(badgeBody.left,left);
+    badgeBody.right = Math.max(badgeBody.right,left + r.w);
+    if (foot!==undefined) {
+      badgeBody.front = Math.min(badgeBody.front,foot);
+      badgeBody.rear = Math.max(badgeBody.rear,foot);
+    }
+  }
   function bodyDrawY(y) {
     return bg3FormationFootY(y,depthFrontY,depthRearY,depthScale);
   }
@@ -1357,7 +1402,7 @@ export function createRenderer(cvs, opt = {}) {
     for (const f of flies) f.on = false;
     for (const t of tracers) t.on = false;
     for (const r of rings) r.on = false;
-    trauma = 0; flashA = 0; camX = 0; units.length = 0; fading.length = 0; fComp = null; fArr = null; fGeo = null; fN = -1; formS = null; pendingLoss = 0; lastN = -1; countTint = 0; countPop = 0; shownN = 0; pillA = 1;
+    trauma = 0; flashA = 0; camX = 0; units.length = 0; fading.length = 0; fComp = null; fArr = null; fGeo = null; fN = -1; formS = null; pendingLoss = 0; lastN = -1; countTint = 0; countPop = 0; shownN = 0; pillA = 1; badgePos.side=0;
     dolly = 0; raidLens = false; runStride = 0; arenaMarch = false; layout();   // 보스전 렌즈를 되돌린다(R1)
     dashLanded = null;
     hurtAt = -9; bossImpactT = -9; roarT = -9; bossIntroT = -9; bossDeath = null; enrageT = -9; surgeT = -9; stompT = -9;
@@ -4114,7 +4159,8 @@ export function createRenderer(cvs, opt = {}) {
     const won = s.phase === 'won';
     // 정수 좌표로 먼저 반올림(실수 인자가 상자에 담기지 않게)
     const px = Math.round(P.x);
-    let y = Math.round(bodyDrawY(P.y));
+    const foot = Math.round(bodyDrawY(P.y));
+    let y = foot;
     const ph = u.id * 0.37;
     if (!gh) {
       const age = time - u.born;
@@ -4166,6 +4212,7 @@ export function createRenderer(cvs, opt = {}) {
     notePixel(nativeRank);
     const r = nativeRank ? atlas.draw(ctx,nativeRank,nf,px,y,0,hurt?'white':'',1,by)
       : atlas.draw(ctx, drawSheet, fr, px, y + (fire ? 1 : 0), 0, hurt ? 'hurt' : '', scale, by);
+    if (!gh) noteBadgeActor(px,r,foot);
     if (fire&&!nativeRank) {
       // 총구 끝 칸(프레임마다 — 걸음에 따라 솟는다, art.js muzzles) 위 외곽선 한 칸 위에 불꽃. ox·oy = 반동으로 1px 내린 그림의 왼쪽 위
       // HD 칸(r.mx·my)은 예전 논리 칸의 기준점 — 접지점에서 예전과 같은 자리
@@ -4256,6 +4303,8 @@ export function createRenderer(cvs, opt = {}) {
     const sb = moving && !action ? bobY(walkBobDots(nativeSpecial ? nf : (((time * 10 + i * 0.5) | 0) & 3) * 2)) : 0;   // 쏘는·던지는 자세는 들썩이지 않는다
     const r=nativeSpecial ? atlas.draw(ctx,nativeSpecial,nf,P.x,py,0,variant==='white'?'white':'',1,sb)
       : atlas.draw(ctx, sheet, fr, P.x, py, 0, variant, 1, sb);
+    // A just-rescued specialist is animated in from its cage, not part of the row yet.
+    if (!seen.hop || age >= 0.45) noteBadgeActor(Math.round(P.x),r);
     if(bg3Fx&&!won&&s.phase!=='lost'){
       const source=nativeSpecial?hdSrc.get(nativeSpecial):atlas.isHD(sheet)?hdSrc.get(sheet):null;
       const anchor=m.k==='medic'?{x:0,y:0}:vfxApi.spriteMuzzleOffset(sheet,nativeSpecial?nf:fr,r,source,SHEETS[sheet]);
@@ -4336,6 +4385,7 @@ export function createRenderer(cvs, opt = {}) {
     const flash=!!((muzzle||proceduralNabi) && bg3HeroFire.id===h.id && age>=0 && age<4 && !reduce);
     if(opt.bg3Pilot && aim?.aimMuzzles)bg3HeroFire.visible=flash;
     const r = atlas.draw(ctx, art.back, fr, P.x, py+(flash&&age<2?1:0), 0, '', 1, hb);
+    if (!lost) noteBadgeActor(Math.round(P.x),r);
     if(flash&&!bg3Fx&&muzzle) atlas.draw(ctx, 'flash', age < 2 ? 0 : 1, P.x + muzzle[0]/3, py + muzzle[1]/3 + hb);
     if(bg3Fx&&!lost&&!won){
       const muzzleSource=productVfx&&atlas.isHD(art.back)?hdSrc.get(art.back):aim;
@@ -4361,7 +4411,7 @@ export function createRenderer(cvs, opt = {}) {
     }
   }
 
-  /* ---------- 분대 숫자 말풍선(분대 위, 가까운 게이트가 있으면 흐리게) ---------- */
+  /* ---------- 분대 숫자 말풍선(분대 앞줄 옆, 가까운 게이트가 있으면 흐리게) ---------- */
   let countText = '', countTextN = -1;
   let skillAvoidCss=null;
   function setSkillAvoidRect(rect){skillAvoidCss=rect;dirty=true;}
@@ -4387,15 +4437,25 @@ export function createRenderer(cvs, opt = {}) {
     const pop = countPop > 0.5 ? 1 : 0;
     const tw = font.measure(text, 'big', 2);
     const w = tw + 8 + pop * 2, h = 20 + pop * 2;
-    let x = Math.round(P.x - w / 2);
-    const y = Math.round(P.y - 20 - h / 2);
-    // Keep the pill clear of the actual right-hand skill control (including its animation/label).
-    if(skillAvoidCss&&cssPer>0){
-      const gap=10/cssPer,left=skillAvoidCss.left/cssPer-gap,top=skillAvoidCss.top/cssPer-gap,bottom=skillAvoidCss.bottom/cssPer+gap;
-      if(x+w>left&&y+h+3>top&&y-5<bottom)x=Math.max(2,Math.floor(left-w));
+    const tierN = clamp(q.tier | 0, 0, WTIER.length - 1);   // 과부하 코일(유물)이면 4칸
+    const pt = !liveHud && q.pool >= 1 ? '+' + shortN(Math.floor(q.pool)) : '';
+    const pw = pt ? font.measure(pt, 'small') + 11 : 0;
+    const extra = pt ? pw+2 : 0;
+    let x = Math.round(P.x - w / 2), y = Math.round(P.y - 20 - h / 2), side = 0;
+    const floor = Math.min(BH,(depthHudTop ?? cssH)/cssPer);
+    if (cssPer>0 && squadCountBadge(badgePos,badgeBody,BW,floor,w,h,tierN?5:0,extra,cssPer,skillAvoidCss,gateNear&&selLbl.on?selLbl:null)) {
+      ({x,y,side}=badgePos);
+    } else {
+      // No body row yet (join/merge) or neither side nor below fits.
+      // Preserve the original readable count and keep it clear of the skill control.
+      badgePos.side=0;
+      x=clamp(x,2,Math.max(2,BW-w-extra-2));
+      if(skillAvoidCss&&cssPer>0){
+        const gap=10/cssPer,left=skillAvoidCss.left/cssPer-gap,top=skillAvoidCss.top/cssPer-gap,bottom=skillAvoidCss.bottom/cssPer+gap;
+        if(x+w+extra>left&&y+h+3>top&&y-5<bottom)x=Math.max(2,Math.floor(left-w-extra));
+      }
     }
     const countCx=x+w/2, pointerX=Math.round(clamp(P.x,x+3,x+w-3));
-    const tierN = clamp(q.tier | 0, 0, WTIER.length - 1);   // 과부하 코일(유물)이면 4칸
     const top = tierN ? y - 5 : y;
     // 게이트 앞에서는 살짝 흐리게, 고른 칸 숫자와 겹치면 비켜 준다.
     let target = 1;
@@ -4412,12 +4472,18 @@ export function createRenderer(cvs, opt = {}) {
     ctx.fillStyle = 'rgba(255,255,255,.22)';
     ctx.fillRect(x + 3, y + 2, w - 6, 1);
     ctx.fillStyle = OUT;
-    ctx.fillRect(pointerX - 2, y + h - 1, 5, 2); ctx.fillRect(pointerX - 1, y + h + 1, 3, 1);
+    if (side) {
+      const edge=side<0?x+w-1:x, py=y+(h>>1);
+      ctx.fillRect(edge-(side>0?1:0),py-2,2,5);
+      ctx.fillRect(edge+(side<0?2:-2),py-1,1,3);
+    } else {
+      ctx.fillRect(pointerX - 2, y + h - 1, 5, 2); ctx.fillRect(pointerX - 1, y + h + 1, 3, 1);
+    }
     fOpt.size = 'big'; fOpt.scale = 2; fOpt.fill = '#FFFFFF'; fOpt.out = OUT;
     font.draw(ctx, text, countCx, y + h / 2, fOpt);
     // 94절 치료 중: 의무병·보리가 되살릴 병사(회복 풀)가 있으면 숫자 오른쪽에 초록 십자 + '+N' — 돌아올 만큼, 돌아올수록 준다(되살아나는 중이면 반짝)
-    if (!liveHud && q.pool >= 1) {
-      const pt = '+' + shortN(Math.floor(q.pool)), pw = font.measure(pt, 'small') + 11, ph = 11, px = x + w + 2, py = Math.round(y + h / 2 - ph / 2);
+    if (pt) {
+      const ph = 11, px = side<0?x-extra:x+w+2, py = Math.round(y + h / 2 - ph / 2);
       ctx.fillStyle = '#1E5A2E'; ctx.fillRect(px + 1, py, pw - 2, ph); ctx.fillRect(px, py + 1, pw, ph - 2);
       ctx.fillStyle = time - healT < 0.25 ? '#3FA65A' : '#2E7A42'; ctx.fillRect(px + 1, py + 1, pw - 2, ph - 2);
       ctx.fillStyle = '#FFFFFF'; ctx.fillRect(px + 3, py + 2, 3, 7); ctx.fillRect(px + 1, py + 4, 7, 3);   // 하얀 의료 십자(가운데 맞춘 굵은 +)
@@ -6036,6 +6102,7 @@ export function createRenderer(cvs, opt = {}) {
     if (q.n > 0) for (let i = 0; i < sp.length; i++) push(slotPos(sq, i, R, qx).z, 7, sp[i], i);
     if (s.hero && (q.n > 0 || s.phase === 'lost')) push(heroZ(sq, R, s.hero), 8, s.hero);
     const nOrd = sortItems();
+    badgeBody.left=Infinity; badgeBody.right=-Infinity; badgeBody.front=Infinity; badgeBody.rear=-Infinity;
     // 길가 소품은 먼저(가까운 나무가 게이트 숫자를 가리지 않게)
     for (let j = 0; j < nOrd; j++) { const it = items[sortKeys[j] & 1023]; if (it.k === 10) drawScenery(it.o, it.i, it.x, it.z, bio.terrainArt); }
     for (let j = 0; j < nOrd; j++) {

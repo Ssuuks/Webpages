@@ -137,3 +137,36 @@ test('Non-C1 and endless labels still use the existing names',async()=>{
   assert.equal(bossBand(1,62,'',null,true).name,'뽀글이');
   assert.equal(bossBand(1,116,'super').name,'대왕 우락이');
 });
+
+test('All C1 boss victory forms share one burst; wipes, non-boss wins and restores never burst', async()=>{
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  const {c1BossDef}=await import('../../assets/c1.js');
+  const boss = level=>({id:7,def:c1BossDef(level),x:-1,z:32,hp:10,maxHp:10,down:false});
+  const snapshot=(phase,b,cause,tick=2)=>({phase,boss:b,cause,tick,t:tick/60,endT:0,n:20,peak:20,
+    squad:{x:0,z:12,vx:0,pool:0,specials:[]},field:{row:0,props:[]},gates:[],foes:[],
+    projectiles:[],bodies:[],telegraphs:[],facilities:[],timedMods:[],losses:{},activity:{spPk:{},kb:{}},
+    ledger:{lost:0,healed:0,gained:0},rewards:[]});
+  const start=level=>{
+    const screen=newCampaignDisplay({L:level,rows:[]});
+    let view=snapshot('arena',boss(level),null,1);
+    const session={view:()=>view,result:()=>view.phase==='won'?{mode:{kind:'campaign',level,cycle:1},contributions:{byRole:{}}}:null,
+      cues:()=>[],settlementFacts:()=>null};
+    syncCampaignView(screen,session);
+    return (next,events=true)=>{
+      view=next;
+      syncCampaignView(screen,session,{events});
+      return screen.ev.filter(e=>e.t==='bossDead');
+    };
+  };
+  for(let level=1;level<=115;level++) {
+    const step=start(level), terminal=snapshot('won',null,'boss');
+    assert.deepEqual(step(terminal),[{t:'bossDead',x:-1,z:32}],`L${level}`);
+    assert.deepEqual(step(terminal),[]);
+  }
+  assert.deepEqual(start(5)(snapshot('lost',{...boss(5),hp:0,down:true},'wipe')),[]);
+  assert.deepEqual(start(5)(snapshot('won',null,'distance')),[]);
+  assert.deepEqual(start(5)(snapshot('offer',null,null)),[]);
+  const restore=start(5), terminal=snapshot('won',null,'boss');
+  assert.deepEqual(restore(terminal,false),[]);
+  assert.deepEqual(restore(terminal,true),[]);
+});

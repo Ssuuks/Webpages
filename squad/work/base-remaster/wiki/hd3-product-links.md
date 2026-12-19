@@ -60,6 +60,10 @@
 | 적 | [적 생성과 해금](../../../assets/core.js#L618) → [`bfoe:` 세션 투영](../../../assets/battle/campaign-session.js#L44) → [기본/정예 렌더](../../../assets/render.js#L3413). 일반·회복형 좀비의 교체 근거는 [#550](https://github.com/Ssuuks/Webpages/pull/550). | 기본·정예 모두 로딩된 도트가 있으면 평상시와 공격 예고·도약·피격에 같은 시트를 사용한다. 굴러가는 드럼은 별도 오브젝트 렌더 경로. 카탈로그 18종이 C01 115판에 모두 자연 출현한다는 뜻은 아니다. |
 | 장애물·배경 | [판의 장애물·상자/포로상자](../../../assets/battle/campaign-session.js#L46) → [필드 표시](../../../assets/pix/bg3-field-art.js), 배경은 [HD3 지역 레이어](../../../assets/pix/bg3-source.js)와 [길·안개](../../../assets/pix/ground.js), [노변 아트](../../../assets/pix/bg3-field-scenery.js). | [상자 알파 합성·피격](../../../assets/render.js#L2299)은 충돌/보상 로직과 분리. [#554](https://github.com/Ssuuks/Webpages/pull/554)의 L4 화면 근거와 달리 피격 번쩍임은 별도 실화면 확인 대상. |
 
+## 전투 중 병력 숫자판
+
+현재 병력은 [전투 뷰 `squad.n`](../../../assets/battle/campaign-view.js)에서 읽어 [렌더러 `drawCount` / `squadCountBadge`](../../../assets/render.js)로 표시한다. 흔들림 없는 병사 발 위치와 그려진 대열 폭을 기준으로 앞쪽 병사 옆에 붙이고, 화면 가장자리·스킬 버튼·선택한 게이트 숫자가 막으면 반대쪽을 고려한다. 아래에는 별도 표시를 추가하지 않는다. 탄·병력·전투 판정에는 영향을 주지 않으며 상단 보스 체력판과는 별도다.
+
 ## 특수병과 철창·보급 상자
 
 [아트 진입점](art.md) · [승인 아트 대장](../../../art-concepts/ART-DELIVERY.json) · [병사 SD 제작 입력](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/README.md)
