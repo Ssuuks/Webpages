@@ -4,6 +4,13 @@
 
 기준: [main `de8759c`](https://github.com/Ssuuks/Webpages/commit/de8759c2a3121390b9c20934fc268f303e722fc4). [인덱스 사용법과 검증 범위](narrative-links.md). 조건에 따라 열리는 자료이며 이 표의 행 순서는 플레이 순서가 아니다.
 
+
+## 실행 검증 · 인연 재열람과 모닥불
+
+- **인연 재열람 불일치.** [마을 인연 버튼](../../../assets/matesview.js#L191-L205)은 공개된 글을 ‘다시 보기’로 표시한다. [인연 버튼의 재생 분기](../../../assets/main.js#L954-L966)는 `br_mungchi_bond_01`처럼 짧은 ID로 완료 이력을 확인한다. 하지만 [N01 저장](../../../assets/domain/scene.js#L184-L205)은 장면 발생 ID를 사용하고, 발행된 43개 인연은 모두 `narrative-scene:`이 붙는다. 본편 N01에 뭉치 인연1을 큐 등록 → 시작 → 9컷 진행 → 완료한 실험에서, 같은 인연 버튼 콜백은 재생 분기로 못 들어가고 새 장면 큐도 비어 `false`를 반환했다. 반면 ‘지난 이야기’ 목록에서는 읽은 장면으로 조회된다. 43개에서 동일한 ID 형식 차이를 확인했으며, 버튼 재현은 한 장면의 격리 실행이다. 일상 선행 ID 결함과는 호출 경로가 다르다.
+- **모닥불의 서사 조건은 별도 경로.** [모닥불 선택](../../../assets/main.js#L711-L750)은 첫 컷과 답변 두 개를 표시하고, 답변 날짜·순번·보상은 [N02](../../../assets/domain/relationship.js#L66-L81)에서 확정한다. 발행된 26개가 모두 1컷·답변 2개다. [기존 후보 선택](../../../assets/bond.js#L116-L159)은 원고 공개 조건도 확인한다. 실제 `campInfo` 실행에서 뭉치3은 고백, 쪽지3은 도시 새벽, 이슬3은 숲 새벽, 영차3은 협곡 새벽, 짤랑3은 엔딩 전에는 후보에서 빠지고 해당 장면 이력이 생긴 뒤에만 후보가 됐다. 출시 목록에 없는 나비3은 C01 현행 플레이 불가이며 앞선 두 문답과 구분한다.
+- **공동 대화는 현재 미발행.** [P02–P03 원고](../../../lore/SCENARIO.md#L415-L445)의 방울–나비·뭉치–방울 휴대 무전 등은 선택 배치안이다. [레거시 조합표](../../../assets/story.js#L1097-L1103) 5조합은 장면 본문이 비어 있고 발행 카탈로그에 `pair:` 이벤트가 0건이다. [모닥불 인연 화면](../../../assets/main.js#L824-L835)은 일치 이벤트가 없으면 ‘동료 이야기’ 버튼을 그리지 않는다. 이건 조건을 충족해도 숨겨진 루트가 아니라 현재 제품 발행 범위 차이다.
+
 ## 인연 · 43개
 
 | 장면 ID → 제품 | 승인 원고 위치 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
@@ -82,4 +89,3 @@
 | [`br_puppy_camp_01`](../../../assets/catalog/narrative-product.js#L36355) | [puppy.md:291](../../../work/base-remaster/cast/puppy.md#L291) | `event` `camp:puppy:0` | 1 | `town-campfire` | `clean:puppy` |
 | [`br_puppy_camp_02`](../../../assets/catalog/narrative-product.js#L36416) | [puppy.md:320](../../../work/base-remaster/cast/puppy.md#L320) | `event` `camp:puppy:1` | 1 | `town-campfire` | `clean:puppy` |
 | [`br_puppy_camp_03`](../../../assets/catalog/narrative-product.js#L36477) | [puppy.md:349](../../../work/base-remaster/cast/puppy.md#L349) | `event` `camp:puppy:2` | 1 | `town-campfire` | `clean:puppy` |
-
