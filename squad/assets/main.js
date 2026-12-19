@@ -45,7 +45,7 @@ const SKILL_FACE_SOURCE = Object.freeze({
   "newt": "./art-concepts/br-character/newt/newt-vn-serious-v01.webp",
   "puppy": "./art-concepts/br-character/puppy/puppy-vn-serious-v01.webp"
 });
-import { upgState, heroLimitOf, townPop, townStageInfo, townDots, anyDot } from './town.js';
+import { upgState, heroLimitOf, townPop, townStageInfo, resultTownDot } from './town.js';
 import { createTownView, villageMenus, villageGroups } from './townview.js';
 import { createDecoView } from './decoview.js';
 import { canSup, supLv, deckIds, resForRun, campaignParts, runSig, lapPick, sigLine, joinByProgress, leadStar, joined as mateJoined } from './mates.js';
@@ -845,7 +845,7 @@ function openBuilding(b) {
   else if (b.opens === 'upg') openUpg(b.only);
 }
 /* 결과 화면의 '마을로' — 마을에 새 일이 있으면 점만 찍는다 */
-const markTownDot = () => { $('resDot').hidden = !anyDot(townDots(data, townFlags())); };
+const markTownDot = () => { $('resDot').hidden = !resultTownDot(data, townFlags()); };
 
 /* ---------- 영웅 ---------- */
 function ownedHero(id) { return heroLvOf(data, id); }
@@ -1323,7 +1323,7 @@ function ammoForRun(endless = false) {
   return id && ammoOpenOf(data, id) && (endless || !AMMO[id].b2) ? id : '';
 }
 function renderAmmo() {
-  const endless = false;   // 강화 화면은 캠페인 탄 넷 — 무한모드 탄은 무한모드 출격 카드의 '함께 출격'에서
+  const endless = false;   // 강화 화면은 캠페인 탄 넷 — 무한모드 탄은 무한모드 출격 카드의 '전투 정비'에서
   const stars = totalStars(data);
   $('ammoStars').textContent = `★ ${stars}`;
   const list = $('ammoList');
@@ -2288,7 +2288,7 @@ function supplyNow(U = endlessUnlocksNow()) {
   o.cost = SUPPLY_IDS.reduce((a, k) => a + (o[k] ? SUPPLY[k].cost : 0), 0) + (o.relic && !o.relicFree ? SUPPLY.relic.cost : 0);
   return o.cost > data.coins ? { men: false, legend: false, revive: false, relic: '', cost: 0 } : o;
 }
-/* 함께 출격 시트: 출격 카드의 칩에서 영웅·펫·탄종(무한모드는 전용 탄까지)·총(무한모드)을 한 장에서 고른다.
+/* 전투 정비 시트: 출격 카드의 칩에서 영웅·펫·탄종(무한모드는 전용 탄까지)·총(무한모드)을 한 장에서 고른다.
    확인(또는 뒤로)이면 카드로 돌아가 고른 것으로 판을 다시 짠다(backToCard) */
 function openLoad() {
   mode = 'load';
@@ -2385,7 +2385,7 @@ function renderLoad() {
     $('ldTotal').style.whiteSpace = 'pre-line';
   }
 }
-/* 출격 카드의 '함께 출격' 칩: 고른 영웅·펫·탄종·총. 고를 것이 하나라도 있으면 칩을 띄운다(누르면 함께 출격 시트) */
+/* 출격 카드의 '전투 정비' 칩: 고른 영웅·펫·탄종·총. 고를 것이 하나라도 있으면 칩을 띄운다(누르면 전투 정비 시트) */
 function cardChip(hero, pet, heroOk) {
   const chip = $('cardHero');
   chip.textContent = '';
@@ -2398,7 +2398,7 @@ function cardChip(hero, pet, heroOk) {
   chip.hidden = !any;
   if (!any) return;
   if (hero) chip.appendChild(formationFaceEl(hero.id, 1));
-  chip.append(parts.length ? ` 함께 출격: ${parts.join(' · ')} ▸` : '함께 출격 고르기 ▸');
+  chip.append(parts.length ? ` 전투 정비: ${parts.join(' · ')} ▸` : '전투 정비 ▸');
 }
 function backToCard() {
   mode = 'card';
@@ -3270,7 +3270,7 @@ function begin(L) {
       const latest=supplyNow();
       if(['men','legend','revive','relic','relicFree','cost'].some(k=>latest[k]!==record.sup[k])){
         goTitle();
-        toast('다른 탭에서 보급품을 살 조건이 바뀌었어요. 함께 출격에서 다시 골라 주세요.',3200);
+        toast('다른 탭에서 보급품을 살 조건이 바뀌었어요. 전투 정비에서 다시 골라 주세요.',3200);
         return;
       }
     }

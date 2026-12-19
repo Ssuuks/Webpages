@@ -95,6 +95,21 @@ export function paintedPortrait(id, size, fallback) {
   return frame;
 }
 
+// Top/right/bottom/left insets on the current approved VN stills. Small icons only.
+const FORMATION_HEAD_INSETS = Object.freeze({
+  mungchi: '8.2% 33.9% 70.9% 34.7%',
+  fox: '0% 37.2% 78% 26.4%',
+  bori: '0% 29.8% 76.4% 26.4%',
+  nabi: '0% 27.5% 76.4% 29.4%',
+  penguin: '0% 34.7% 76.9% 30.6%',
+  cat: '0% 37.2% 79.7% 33.1%',
+  sprite: '0% 33.9% 76.9% 26.4%',
+  newt: '2.7% 31.4% 74.2% 33.9%',
+  puppy: '0% 28.9% 75.3% 27.3%',
+  eutteum: '1.6% 17.4% 69.8% 26.4%',
+  click: '2.2% 32.2% 74.2% 32.2%',
+});
+
 let activeFormationMotion = null;
 function formationClip(id) {
   const scene=JOIN_SCENE_MOTION[id];
@@ -115,6 +130,11 @@ export function formationPortrait(id, size, fallback, {detail=false,motion=true,
   frame.className='formation-face'+(detail?' formation-face--detail':'');
   frame.style.setProperty('--formation-size',size>1?'48px':'32px');
   const still=document.createElement('img');
+  const inset = detail ? null : FORMATION_HEAD_INSETS[id];
+  if (inset) {
+    still.className = 'formation-face-head';
+    still.style.objectViewBox = 'inset(' + inset + ')';
+  }
   still.alt='';still.decoding='async';still.hidden=true;
   still.onload=()=>{still.hidden=false;fallback.remove();};
   frame.append(fallback,still);still.src=src;
