@@ -68,3 +68,38 @@ export const narrativeContracts={
     },
   },
 };
+
+// Portable VN content. Scene IDs, triggers, rewards and review metadata stay with the host.
+export function vnSceneJSON({frames,camp}){
+  return JSON.stringify(camp?{frames,camp}:{frames},null,2);
+}
+export function parseVNJSON(source,{single=false,resolveSpeaker=x=>x}={}){
+  const value=JSON.parse(source);
+  const scene=single?{frames:[value]}:Array.isArray(value)?{frames:value}:value;
+  if(!Array.isArray(scene?.frames)||!scene.frames.length)throw Error('frames 배열에 최소 한 컷을 넣어 주세요.');
+  for(const k of Object.keys(scene))if(!['frames','camp'].includes(k))throw Error('알 수 없는 장면 필드 '+k);
+  for(const [i,f] of scene.frames.entries()){
+    const fail=msg=>{throw Error((i+1)+'번째 컷 · '+msg);};
+    if(!f||typeof f!=='object'||Array.isArray(f))fail('컷은 JSON 객체여야 합니다.');
+    if(Object.hasOwn(f,'speaker')){
+      if(Object.hasOwn(f,'who'))fail('who와 speaker 중 하나만 사용하세요.');
+      f.who=resolveSpeaker(f.speaker);delete f.speaker;
+    }
+    if(!Object.hasOwn(f,'who')&&['center_text','narration'].includes(f.type))f.who='narr';
+    if(typeof f.who!=='string'||!f.who.trim())fail('화자 who가 필요합니다.');
+    if(f.type==='dialogue'&&f.who==='narr')fail('대사에는 화자를 지정하세요.');
+    if(f.type==='narration'&&f.who!=='narr')fail('지문은 who를 narr로 지정하세요.');
+    if(typeof f.text!=='string')fail('text는 문자열이어야 합니다.');
+    for(const k of Object.keys(f))if(!Object.hasOwn(frame.fields,k)||k==='options')fail('편집할 수 없는 필드 '+k);
+    if(Object.hasOwn(f,'effects')){
+      if(!Array.isArray(f.effects)||f.effects.length>8)fail('effects는 최대 8개의 배열입니다.');
+      for(const x of f.effects){
+        if(!effect.fields.type.values.includes(x?.type))fail('알 수 없는 효과');
+        if(!x.target||typeof x.target!=='string')fail('효과 대상 target이 필요합니다.');
+        if(x.duration!==undefined&&(!Number.isInteger(x.duration)||x.duration<50||x.duration>3000))fail('duration은 50~3000ms 정수입니다.');
+        if(x.scale!==undefined&&(!Number.isFinite(x.scale)||x.scale<1||x.scale>1.3))fail('scale은 1~1.3입니다.');
+      }
+    }
+  }
+  return scene;
+}

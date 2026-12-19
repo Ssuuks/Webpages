@@ -39,3 +39,31 @@ test('placement edit is a proposal only; invalid imported frame key is rejected'
   const invalid=clone(draft);invalid.entries[0].frames[0].key='b999999';assert.throws(()=>validateDraft(invalid));
   assert.deepEqual(validateDraft(draft),draft);
 });
+
+import {parseVNJSON,vnSceneJSON} from '../../assets/catalog/narrative-data.js';
+import {replaceVNContent} from '../../testlab/vn-editor-model.js';
+
+test('all catalog VN content round-trips as JSON, separate from progression',()=>{
+  for(const def of defs){
+    const json=vnSceneJSON(def.data),scene=parseVNJSON(json);
+    assert.deepEqual(scene,JSON.parse(json));
+    assert.deepEqual(scene.frames,clone(def.data.frames));
+    assert.deepEqual(scene.camp??null,clone(def.data.camp??null));
+    assert.ok(!('condition' in scene));
+    const entry=newEntry(def,{});
+    assert.equal(changed(replaceVNContent(entry,scene,null,()=>assert.fail())),false);
+  }
+});
+test('JSON single cut and scene reorder retain row IDs and do not mutate the original',()=>{
+  const d=defs.find(x=>x.id.endsWith(':p01_boss')),e=newEntry(d,{});
+  const clip=parseVNJSON('{"speaker":"지휘관","text":"출발."}',{single:true,resolveSpeaker:x=>x==='지휘관'?'cmd':x});
+  const next=replaceVNContent(e,clip,'b1');
+  assert.equal(next.frames[1].frame.who,'cmd');
+  assert.equal(changed(e),false);
+  const frames=[d.data.frames[1],{who:'narr',text:'새 컷'},d.data.frames[0],...d.data.frames.slice(2)];
+  const moved=replaceVNContent(e,parseVNJSON(JSON.stringify(frames)),null,()=> 'new');
+  assert.deepEqual(moved.frames.slice(0,3).map(x=>x.key),['b1','nnew','b0']);
+});
+test('invalid JSON and execution metadata cannot replace VN cuts',()=>{
+  for(const s of ['{','[]','{"frames":[{"who":"cmd","text":"."}],"trigger":"after"}','[{"who":"cmd","text":"x","effects":[{"type":"invalid"}]}]','[{"type":"dialogue","who":"narr","text":"."}]'])assert.throws(()=>parseVNJSON(s));
+});

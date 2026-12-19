@@ -6,7 +6,15 @@
 <div class="actions"><button id="previous">이전</button><button id="play" disabled>재생</button><button id="sequence" disabled>연속 재생</button><button id="next">다음</button><button id="share">조건 URL 복사</button></div>
 <p id="status" role="status">제품 장면 UI 불러오는 중…</p>
 <p id="storageStatus" role="status"></p>
-<section id="labEditor" class="panel"><h2>직접 수정</h2><label>대사 / 프레임<select id="beat"></select></label><p id="originalText"></p><div class="fields"><label>화자<select id="speaker"></select></label><label>배경<select id="background"></select></label></div><label>대사 / 지문<textarea id="line" rows="3"></textarea></label>
+<section id="labEditor" class="panel"><h2>직접 수정</h2><div class="actions"><button id="sceneJSON">장면 JSON</button><button id="beatJSON">현재 컷 JSON</button></div><dialog id="jsonEditor" aria-labelledby="jsonTitle">
+<h2 id="jsonTitle"></h2>
+<p id="jsonHelp"></p>
+<div class="actions"><button id="jsonCopy">복사</button><button id="jsonPaste">붙여넣기</button><button id="jsonFormat">정렬</button><button id="jsonReset">다시 불러오기</button></div>
+<textarea id="jsonSource" aria-label="VN JSON 원문" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+<p id="jsonMessage" role="status"></p>
+<div class="actions"><button id="jsonCheck">검증</button><button id="jsonApply">초안 적용</button><button id="jsonPlay">적용 후 재생</button><button id="jsonClose">닫기</button></div>
+</dialog>
+<label>대사 / 프레임<select id="beat"></select></label><p id="originalText"></p><div class="fields"><label>화자<select id="speaker"></select></label><label>배경<select id="background"></select></label></div><label>대사 / 지문<textarea id="line" rows="3"></textarea></label>
 <fieldset id="direction" aria-label="컷 연출"></fieldset>
 <div id="actorFields"></div><div id="campFields"></div>
 <div class="actions"><button id="addBeat">대사 추가</button><button id="deleteBeat">삭제</button><button id="upBeat">위로</button><button id="downBeat">아래로</button><button id="restoreBeat">대사 원복</button><button id="previewBeat" disabled>이 대사부터 미리보기</button></div>

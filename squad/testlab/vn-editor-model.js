@@ -93,3 +93,30 @@ export function validateDraft(d){
   for(const n of d.notes)if(!['frame','scene','transition','world','character','all'].includes(n.scope)||!text(n.text)||!n.text.trim()||!object(n.target)||!object(n.base))throw Error('잘못된 수정 지시: '+n.id);
   return clone(d);
 }
+
+// Match identical rows before assigning changed rows, so reordering and inserting
+// a beat do not move existing review notes to a different line.
+export function replaceVNContent(entry,content,beatKey,makeId){
+  const next=clone(entry);
+  if(beatKey!=null){
+    const row=next.frames.find(x=>x.key===beatKey);
+    if(!row||content.frames.length!==1)throw Error('현재 컷 한 개만 입력하세요.');
+    row.frame=clone(content.frames[0]);
+    return next;
+  }
+  if(next.camp&&next.frames.length!==content.frames.length)throw Error('모닥불은 컷 수 변경 불가');
+  if(Object.hasOwn(content,'camp'))next.camp=clone(content.camp);
+  const unused=new Set(next.frames);
+  const matches=content.frames.map((frame,i)=>{
+    const same=x=>unused.has(x)&&equal(x.frame,frame);
+    const row=same(next.frames[i])?next.frames[i]:next.frames.find(same);
+    unused.delete(row);
+    return row;
+  });
+  next.frames=content.frames.map((frame,i)=>{
+    const row=matches[i]??(unused.has(next.frames[i])?next.frames[i]:unused.values().next().value);
+    unused.delete(row);
+    return {key:row?.key??'n'+makeId(),frame:clone(frame)};
+  });
+  return next;
+}

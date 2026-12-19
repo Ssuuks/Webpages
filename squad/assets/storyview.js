@@ -9,6 +9,7 @@ import { gravesListed, gravesTotal, lastLine, bandOf, cardLine, rollList, STORY_
 import { maxCycle } from './store.js';
 import { SCENE_ART, SCENE_CUTS, sceneBackground } from './settlementart.js';
 import { worldOf } from './c1.js';
+import { parseVNJSON } from './catalog/narrative-data.js';
 import { mountVN } from './vn-player.js';
 import {JOIN_ART, JOIN_SCENE_MOTION} from './join-art.js';
 
@@ -403,6 +404,19 @@ export function createStoryView(ctx) {
     return true;
   }
   /* N02 already validated access. A replay here has no scene/save/points command. */
+  // JSON replay never invokes progression, ownership or reward commands.
+  function playJSON(source, {id='vn-preview',title='',offset=0,onEnd}={}) {
+    const {frames,camp}=parseVNJSON(source);
+    if(camp){
+      if(!Array.isArray(camp.choices)||camp.choices.length!==2)return false;
+      const options=camp.choices.map((x,i)=>({id:String(i),text:x.choice||((i+1)+'번째 답변')}));
+      return playChoice(title,frames[0],options,async i=>({
+        ok:true,text:camp.choices[Number(i)]?.reply||'검수 선택 · 점수 및 저장 변경 없음'
+      }),onEnd);
+    }
+    if(!Number.isInteger(offset)||offset<0||offset>=frames.length)return false;
+    return play([{id,title,catalogVisual:true,lines:frames.slice(offset)}],onEnd,{replay:true});
+  }
   function playExcerpt(title, lines, background = 'town-plaza') {
     if (isOpen() || !Array.isArray(lines) || !lines.length || lines.some(x => typeof x?.who !== 'string' || typeof x?.text !== 'string')) return false;
     queue = [];
@@ -545,7 +559,7 @@ export function createStoryView(ctx) {
   $('rollTab2').addEventListener('click', () => { ctx.sfx.click(); rollCycle = 2; renderRoll(); });
 
   return {
-    isOpen, skip, openPast, openRoll, play, playExcerpt, playChoice, resume, playWhere, resetView,
+    isOpen, skip, openPast, openRoll, play, playJSON, playExcerpt, playChoice, resume, playWhere, resetView,
     playFirst: (done) => playWhere({ kind: 'first' }, done),
     playCard: (cycle, L, done) => playWhere({ kind: 'card', cycle, L }, done),
     playAfter: (done, safeVillage = false) => playWhere({ kind: 'after', ...(safeVillage ? { safeVillage: true } : {}) }, done),

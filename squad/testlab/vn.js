@@ -11,8 +11,8 @@ import {PATCH} from '../assets/patch.js';
 import {compileCatalog} from '../assets/catalog/compile.js';
 import {walletSchemas} from '../assets/catalog/wallet-data.js';
 import {rosterSchemas} from '../assets/catalog/roster-data.js';
-import {narrativeContracts} from '../assets/catalog/narrative-data.js';
-import {DRAFT_KEY,clone,equal,timeline,emptyDraft,newEntry,changed,status,preview,mergeDraft,validateDraft,baseFrames,placementOf,proposedDefinition} from './vn-editor-model.js';
+import {narrativeContracts,parseVNJSON,vnSceneJSON} from '../assets/catalog/narrative-data.js';
+import {replaceVNContent,DRAFT_KEY,clone,equal,timeline,emptyDraft,newEntry,changed,status,preview,mergeDraft,validateDraft,baseFrames,placementOf,proposedDefinition} from './vn-editor-model.js';
 const $=id=>document.getElementById(id);
 const defs=appCatalog.list('narrative-scene');
 const rows=timeline(defs,appCatalog.list('mate'),{lastLevel:C1_LEVELS,raidAt:RAID_AT,worldOf});
@@ -23,9 +23,10 @@ const version={product:PATCH.ver,catalogHash:appCatalog.contentHash};
 const worlds=['모래 고개','눈보라 기지','무너진 도시','버섯 숲','용암 협곡','한밤 놀이공원'];
 const name=id=>WHO[id]?.name||appCatalog.get('mate','mate:'+id)?.data?.name||id;
 const speakers=new Set(Object.keys(WHO));
-const backgrounds=new Set(),cgs=new Set(),art=new Map(),actorIdentities=new Set();
+const motionKeys=new Set(),backgrounds=new Set(),cgs=new Set(),art=new Map(),actorIdentities=new Set();
 for(const d of defs)for(const f of [...d.data.frames,...(d.data.recallFrames||[])]){
   speakers.add(f.who);
+  if(f.visual?.cgMotion)motionKeys.add(f.visual.cgMotion);
   if(f.visual?.background)backgrounds.add(f.visual.background);
   if(f.visual?.cg)cgs.add(f.visual.cg);
   for(const a of f.visual?.actors||[]){
@@ -208,6 +209,7 @@ function drawBeat(){
   setOptions($('beat'),frames.map((x,i)=>[x.key,(i+1)+' · '+name(x.frame.who)+' · '+x.frame.text.slice(0,35)]),activeBeat);
   const frame=currentBeat()?.frame;
   $('speaker').value=frame?.who??'';$('background').value=frame?.visual?.background??'';$('line').value=frame?.text??'';
+  $('sceneJSON').disabled=$('beatJSON').disabled=!frame;
   const edit=!!frame&&editable(),i=frames.findIndex(f=>f.key===activeBeat);
   for(const x of ['speaker','background','line','addBeat','deleteBeat','upBeat','downBeat','restoreBeat'])$(x).disabled=!edit;
   // Camp has its own choice replay contract: edit its prompt/answers but not frame count.
@@ -265,6 +267,78 @@ function drawChanges(){
   }
   if(!edits.length&&!draft.notes.length){const p=document.createElement('p');p.textContent='아직 변경사항 없음';root.append(p);}
 }
+// Raw editing is isolated until the same catalog and draft checks used on import pass.
+const jsonEditor=$('jsonEditor'),source=$('jsonSource');
+let jsonSession=null;
+function jsonMessage(message,error=false){
+  $('jsonMessage').textContent=message;
+  $('jsonMessage').classList.toggle('error',error);
+}
+function openJSON(single){
+  const d=current(),beat=currentBeat();
+  if(!d||!beat)return;
+  const original=single?JSON.stringify(beat.frame,null,2):vnSceneJSON(preview(d,entryFor(d.id)));
+  jsonSession={scene:d.id,beat:single?activeBeat:null,original};
+  $('jsonTitle').textContent=sceneTitle(activeRow)+' · '+(single?($('beat').selectedIndex+1)+'번째 컷':'장면 전체');
+  $('jsonHelp').textContent=(single?'컷 객체 하나를 입력하세요.':'frames 배열 순서대로 장면 전체를 교체합니다.')+' 적용하면 이 브라우저의 초안에 저장됩니다.';
+  source.value=original;source.readOnly=!editable();
+  for(const key of ['jsonApply','jsonCheck','jsonPaste','jsonFormat','jsonReset','jsonPlay'])$(key).disabled=!editable()||(key==='jsonPlay'&&!view);
+  jsonMessage(editable()?'복사 후 직접 수정하거나 다른 JSON을 붙여넣으세요.':'원본 충돌 · 읽기 전용');
+  jsonEditor.showModal();source.focus();source.setSelectionRange(0,0);source.scrollTop=0;
+}
+$('sceneJSON').onclick=()=>openJSON(false);
+$('beatJSON').onclick=()=>openJSON(true);
+source.oninput=()=>jsonMessage('미적용 · 검증 후 적용하세요.');
+function closeJSON(){
+  if(source.value!==jsonSession.original&&!confirm('적용하지 않은 JSON 수정을 버릴까요?'))return;
+  jsonEditor.close();
+}
+jsonEditor.oncancel=e=>{e.preventDefault();closeJSON();};
+$('jsonClose').onclick=closeJSON;
+$('jsonReset').onclick=()=>{if(source.value===jsonSession.original||confirm('입력 내용을 지우고 편집 전 초안으로 돌아갈까요?')){source.value=jsonSession.original;jsonMessage('편집 전 초안을 불러왔습니다.');}};
+$('jsonCopy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(source.value);jsonMessage('JSON을 복사했습니다.');}
+  catch{source.focus();source.select();jsonMessage('원문을 선택했습니다. 기기의 복사 기능을 사용하세요.');}
+};
+$('jsonPaste').onclick=async()=>{
+  const session=jsonSession,before=source.value;
+  try{
+    const value=await navigator.clipboard.readText();
+    if(session!==jsonSession||!jsonEditor.open||source.value!==before)return;
+    if(!value.trim())throw Error();
+    source.value=value;source.oninput();
+  }catch{source.focus();source.select();jsonMessage('원문을 선택했습니다. Ctrl+V 또는 기기의 붙여넣기를 사용하세요.');}
+};
+function resolveSpeaker(value){
+  if(speakers.has(value))return value;
+  const ids=[...speakers].filter(x=>name(x)===value);
+  return ids.length===1?ids[0]:value;
+}
+function processJSON(action){
+  try{
+    if(source.value.length>5*1024*1024)throw Error('5MB 초과');
+    if(action==='format'){source.value=JSON.stringify(JSON.parse(source.value),null,2);source.oninput();return;}
+    const d=current(),{scene,beat}=jsonSession;
+    if(!editable()||d.id!==scene)throw Error('장면 원본을 다시 확인하세요.');
+    const content=parseVNJSON(source.value,{single:beat!==null,resolveSpeaker});
+    for(const [i,f] of content.frames.entries()){
+      const bad=msg=>{throw Error((i+1)+'번째 컷 · '+msg);};
+      if(!speakers.has(f.who))bad('미등록 화자 '+f.who);
+      if(f.visual?.cgMotion&&!motionKeys.has(f.visual.cgMotion))bad('미등록 CG 모션');
+      for(const fx of f.effects??[]){
+        if(!['speaker','scene','background'].includes(fx.target)&&!f.visual?.actors?.some(a=>a.who===fx.target))bad('효과 대상 확인 · '+fx.target);
+      }
+    }
+    const entry=replaceVNContent(entryFor(scene)??newEntry(d,version),content,beat,id);
+    const candidate=validateDraft({...draft,entries:[...draft.entries.filter(x=>x.id!==scene),entry]});
+    validateAgainstCatalog(candidate);
+    if(action==='check'){jsonMessage('검증 통과 · '+content.frames.length+'컷 · 아직 적용 전입니다.');return;}
+    draft=candidate;save();drawBeat();drawPlacement();jsonEditor.close();
+    $('status').textContent='JSON 적용 완료 · '+content.frames.length+'컷';
+    if(action==='play'){sequence=null;playRow(activeRow,beat?entry.frames.findIndex(x=>x.key===beat):0);}
+  }catch(e){jsonMessage('초안 유지 · '+e.message,true);}
+}
+for(const action of ['Format','Check','Apply','Play'])$('json'+action).onclick=()=>processJSON(action.toLowerCase());
 function payload(){return JSON.stringify({...draft,entries:draft.entries.filter(changed)},null,2);}
 $('download').onclick=()=>{const url=URL.createObjectURL(new Blob([payload()],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='squad-vn-review-'+version.product+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(payload());$('status').textContent='변경사항 JSON 복사 완료';}catch{$('status').textContent='복사 실패 · JSON 내보내기를 사용하세요.';}};
@@ -290,10 +364,12 @@ function playRow(r,offset=0){
   $('labToolbar').dataset.playing='true';$('playControls').hidden=false;
   const sc=presentations.get(narrativeSceneId(r.def)),p=preview(r.def,entryFor(r.id));
   const done=()=>{if(sequence?.length){const next=sequence.shift();playRow(next);}else stopPlayback(true);};
-  if(p.camp?.choices?.length){
-    playingOffset=0;
-    view.playChoice(sc.title,p.frames[0],p.camp.choices.map((x,i)=>({id:String(i),text:x.choice||((i+1)+'번째 답변')})),async i=>({ok:true,text:p.camp.choices[Number(i)]?.reply||'검수 선택 · 점수 및 저장 변경 없음'}),done);
-  }else if(!view.play([{...sc,lines:p.frames.slice(offset)}],done,{replay:true}))stopPlayback();
+  if(p.camp)playingOffset=0;
+  try{
+    if(!view.playJSON(vnSceneJSON(p),{id:sc.id,title:sc.title,offset:playingOffset,onEnd:done}))stopPlayback();
+  }catch(e){
+    stopPlayback();$('status').textContent='재생 불가 · '+e.message;
+  }
 }
 $('play').onclick=()=>{share();sequence=null;playRow(activeRow);};
 $('previewBeat').onclick=()=>{sequence=null;playRow(activeRow,Math.max(0,activeFrames().findIndex(x=>x.key===activeBeat)));};
