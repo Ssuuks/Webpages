@@ -4,7 +4,7 @@
 
 [전체 분류](../directory-index.md) · [위키 홈](../index.md)
 
-엔진 구조, 데이터·전투 규칙, 성능과 인수 분석 · 원본 69개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
+엔진 구조, 데이터·전투 규칙, 성능과 인수 분석 · 원본 70개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
 
 - **squad/**
   - [ARSENAL.md](../../../../ARSENAL.md)
@@ -47,6 +47,7 @@
         - [TOBE-ARCHITECTURE.md](../../br-c-functional-analysis/TOBE-ARCHITECTURE.md)
     - **combat-design/**
       - [CD-AR-HANDOFF.md](../../../combat-design/CD-AR-HANDOFF.md)
+      - [CD-BAL-DESIGN.md](../../../combat-design/CD-BAL-DESIGN.md)
       - [CD-BODY-WEAPON-RESTORE.md](../../../combat-design/CD-BODY-WEAPON-RESTORE.md)
       - [CD-DIFF-LEDGER.md](../../../combat-design/CD-DIFF-LEDGER.md)
       - [CD-E01-HANDOFF.md](../../../combat-design/CD-E01-HANDOFF.md)

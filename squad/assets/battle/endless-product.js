@@ -8,6 +8,7 @@ import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
 import {planEndlessLoadout} from './endless-loadout.js';
 import {supportCoinMultiplier,bossGrade,bodyWeaponId} from './product.js';
 import {endlessSettlementFacts} from './endless-ledger.js';
+import {PURSUIT_MODE_SCALE} from '../catalog/battle-foes.js';
 import {createEndlessSession} from './endless-session.js';
 
 const copy=x=>structuredClone(x);
@@ -90,7 +91,7 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire,gro
     const kitLevels=Object.fromEntries([...(hero?[[`bhero:${hero.id}`,Math.min(10,hero.lv)]]:[]),
       ...support.map(p=>[`bsupport:${p.id}`,Math.min(10,p.lv)])]);
     const mods=planMods(content,initial,{issued:{}},[]);
-    initial={config:{runId,seed:e.seed,squad:'bsquad:main',mode:{win:'none',kind:'endless',...(growthV3?{growthV3:ENDLESS_PILOT_REFERENCE}:{})},stage:out.stage,
+    initial={config:{runId,seed:e.seed,squad:'bsquad:main',mode:{win:'none',kind:'endless',pursuit:PURSUIT_MODE_SCALE.endless,...(growthV3?{growthV3:ENDLESS_PILOT_REFERENCE}:{})},stage:out.stage,
       initial:{troops:start,cap:ENDLESS.maxN,attackMul:1+0.05*(initial.fireLv??baseFire??0),weapon:bodyWeaponId(weapon),
         ...(hero?{heroCharge:(hero.charge??0)*100}:{})},
       loadout:{specialCap:4,startSpecialCap:spMax(initial),specials:[],facilities:[],kitMode:'attack',kitLevels,referenceTroops:start,

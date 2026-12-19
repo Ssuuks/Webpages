@@ -210,6 +210,7 @@ function admitConfig(c, content) {
   admitInitialShapes(s,content,'config.stage',0);
   const m = c.mode;
   if (!m || !['boss', 'distance', 'none'].includes(m.win) || (m.win === 'distance' && !Number.isFinite(m.endZ))) bad('config.mode', 'win boss|distance(endZ)|none');
+  if (m.pursuit !== undefined && !(Number.isFinite(m.pursuit) && m.pursuit >= 0 && m.pursuit <= 1.5)) bad('config.mode.pursuit', 'lateral pursuit scale 0..1.5');
   const l = c.loadout;
   if (!l || !Array.isArray(l.specials) || !Array.isArray(l.facilities) || !Number.isSafeInteger(l.specialCap) || l.specialCap < 0) bad('config.loadout', 'specials/facilities/specialCap');
   if(l.startSpecialCap!==undefined&&(!Number.isSafeInteger(l.startSpecialCap)||l.startSpecialCap<l.specials.length||l.startSpecialCap>l.specialCap))bad('config.loadout.startSpecialCap','initial slot cap');
@@ -651,7 +652,7 @@ function runtime(cfg, content, st0, l20, ports) {
     followups.push(...BF.moveProps(ctx));
     // R4 foes: window, move, boss phase/telegraphs, contact detection (BE + BF).
     BE.spawnWindow(ctx);
-    for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z))) cues.push(k);
+    for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z), cfg.mode.pursuit ?? 1)) cues.push(k);
     for (const f of BE.drainers(ctx)) BF.drainNear(ctx, f.x, f.z, f.reach, f.frac);
     const bossContact = BE.bossUpdate(ctx);
     const contacts = [...BE.detectContacts(ctx, R), ...BF.detectContacts(ctx, R), ...(bossContact ? [bossContact] : [])];
