@@ -278,3 +278,10 @@ V3의 승인 방향은 **서사 진행을 막지 않는 전투**다. 성장으�
 - 모드 기본값: `config.mode.pursuit`(0~1.5)가 좌우 추적 배수다. 캠페인·학습·순찰과 무한 0.7, 방어/수리 1(`PURSUIT_MODE_SCALE`). 없으면 1. 무한 1은 첫 보스 전멸을 늘려(피하지 않는 봇 48판 중 7→13) 적 수치 단계까지 0.7로 둔다.
 - 보스 소환 줄(`origin: 'summon'`)은 빈칸으로 피하는 패턴이라 추적하지 않는다. 분열로 생긴 적은 추적한다.
 - 검증: [`tests/ar-bt-ai/unit.mjs`](tests/ar-bt-ai/unit.mjs). 같은 시드 전후 측정은 PR 본문과 설계 문서 §3.4.
+
+## 무한모드 적 공격력 성장: CD-BAL 3·4단계 (v2.116.0)
+
+- 첫 보스: `core.js` `ENDLESS.bossMul0` 0.85 → 0.7. 무한 추적 세기 `PURSUIT_MODE_SCALE.endless` 0.7 → 1.
+- 공격력: [`catalog/battle-foes.js`](assets/catalog/battle-foes.js) `ENDLESS_ATTACK_GROWTH`(`share`·`base`·`from`)와 `endlessAttackMul(seg, ref)`. [`battle/endless-product.js`](assets/battle/endless-product.js) `stageOf`가 구간 StageSpec의 적 줄마다 `attack = 카탈로그 공격력 × 배수`를 넣는다(BR `admitEncounter`가 받는 기존 필드). 기준 병력 `ref = min(구간 시작 병력, trimT(k))`. 새 저장 필드·새 BR 규칙 없음. 캠페인·방어 세션은 이 함수를 부르지 않는다.
+- 아직 카탈로그 값: 분열 자식·보스 소환·죽음 이벤트 피해.
+- 검증: [`tests/ar-cd-bal/unit.mjs`](tests/ar-cd-bal/unit.mjs). 같은 시드 측정은 [설계 문서](work/combat-design/CD-BAL-DESIGN.md) §3.5.

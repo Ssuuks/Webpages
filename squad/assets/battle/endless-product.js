@@ -1,14 +1,14 @@
 // Existing G02 generation and rules, applied to detached candidates. BR never steps
 // legacy state; the only commits are typed BR commands + the matching mode record.
 import {BOSS_GAP,ENDLESS,finishEndlessModePolicy,applyEndlessCratePolicy,
-  segInfo,segFloor,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf} from '../core.js';
+  segInfo,segFloor,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf,trimT} from '../core.js';
 import {biomeOf,CALL} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
 import {planEndlessLoadout} from './endless-loadout.js';
 import {supportCoinMultiplier,bossGrade,bodyWeaponId} from './product.js';
 import {endlessSettlementFacts} from './endless-ledger.js';
-import {PURSUIT_MODE_SCALE} from '../catalog/battle-foes.js';
+import {PURSUIT_MODE_SCALE,endlessAttackMul} from '../catalog/battle-foes.js';
 import {createEndlessSession} from './endless-session.js';
 
 const copy=x=>structuredClone(x);
@@ -27,6 +27,9 @@ function stageOf(content,s){
   const out=projectCampaignStage(content,source(s),{scope:'endless:'+s.endless.seg,endless:true});
   // Segment 1 has no generator floor; use the actual BR segment-start reference instead.
   const floor=segFloor(s.endless.seg);if(floor)out.stage.recoveryFloor=floor;
+  // CD-BAL 4: foe attack follows the segment reference B(k) like HP and count do (endless only).
+  const mul=endlessAttackMul(s.endless.seg,Math.min(Math.max(1,s.squad.n),trimT(s.endless.seg)));
+  if(mul>1)for(const f of out.stage.foes)f.attack=(f.attack??content.battle.require('bfoe',f.def).data.attack)*mul;
   return out;
 }
 function player(s,view){

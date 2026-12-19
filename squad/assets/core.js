@@ -1737,7 +1737,7 @@ export const ENDLESS = {
   threat: { hard: 1.15, super: 1.3 },   // 정예·대왕 구간의 판 중 위협 배수(캠페인 어려움 1.25·매우 어려움 1.5보다 낮다 — 이미 segMul이 곱해진다)
   wave: { hard: 1.1, super: 1.3 },
   mul0: 0.65, mulStep: 1.15,   // 판 중 위협 배수 segMul(k) = mul0 × mulStep^(k−1)
-  bossMul0: 0.85, bossStep: 1.06,   // 보스 체력 배수 = bossMul0 × bossStep^(k−1) — 달리기보다 높게 시작한다(가만히 서 있는 분대가 첫 보스를 못 넘게)
+  bossMul0: 0.7, bossStep: 1.06,   // CD-BAL 3단계 0.85→0.7(첫 보스 절벽 완화). 보스 체력 배수 = bossMul0 × bossStep^(k−1) — 달리기보다 높게 시작한다(가만히 서 있는 분대가 첫 보스를 못 넘게)
   bossM: { '': 0.7, hard: 0.7, super: 0.75 },   // 보스 체력 = 골든 도착 병력 × m의 화력 × bossKill초 × 보스 배수
   bossKill: { '': 12, hard: 13, super: 14 },
   bossC: 1.05,              // 보스가 닿기까지 c × bossKill초
