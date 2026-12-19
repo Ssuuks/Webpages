@@ -48,9 +48,21 @@ with sync_playwright() as pw:
         # source pixels by the native roster tests; here verify all four actually draw.
         for id in ('cannon','cart','mole','bomb'):
             launch_lab(page,f"scenario=foe&level=6&foe={id}&foeCount=4&troops=18")
+            # A configured enemy is a staged spawn; the paused tick-0 view can be empty.
+            # Wait for the authored sheet, then advance the real session while collecting
+            # actual draws rather than waiting on a paused simulation.
+            key='bg3_px_enemy_'+id
             page.wait_for_function(
-                "id=>window.__bg3Lab?.()?.info?.pixelGridDrawn.includes('bg3_px_enemy_'+id)",
-                arg=id,timeout=60000)
+                "key=>window.__bg3Lab?.()?.hd?.baked.includes(key)",
+                arg=key,timeout=45000)
+            seen=page.evaluate("""key=>{
+              for(let i=0;i<=180;i++){
+                if(window.__bg3Lab?.()?.info?.pixelGridDrawn.includes(key))return true;
+                document.getElementById('step').click();
+              }
+              return false;
+            }""",key)
+            assert seen, (width,id,page.evaluate("window.__bg3Lab()"))
             info=page.evaluate("window.__bg3Lab().info")
             assert info['graphics']=='hd3' and info['squad']['displayScale']==1,info
             page.locator('#cv').screenshot(path=str(out/f'{width}px-product-{id}.png'))
@@ -64,7 +76,7 @@ with sync_playwright() as pw:
         page.wait_for_function("window.__sawFrames?.length>=12",timeout=60000)
         frames=page.evaluate("window.__sawFrames")
         phases={f[0] for f in frames}
-        assert {round(f[1],2) for f in frames}.__len__()>1, 'left/right travel must still occur'
+        assert len({round(f[1],2) for f in frames})>1, 'left/right travel must still occur'
         if reduce=="reduce":
             assert phases=={0},phases
         else:
