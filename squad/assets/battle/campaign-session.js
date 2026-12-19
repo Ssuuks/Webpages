@@ -10,6 +10,7 @@ import {MAX_N, ROAD} from './geometry.js';
 import {MAX_MAGNITUDE, MAX_RATE} from './l2/engine.js';
 import {hash} from '../kernel/hash.js';
 import {STAGE_ROUTES} from './stage-routes.js';
+import {PURSUIT_MODE_SCALE} from '../catalog/battle-foes.js';
 
 export const CAMPAIGN_SESSION_VERSION = 2;
 
@@ -184,7 +185,7 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
   if(kind==='campaign'&&star3Troops!==undefined) stage.star3Troops=star3Troops;
   const selected=kind==='campaign' ? c1BossDef(level.L,level.cycle??1) : null;
   const boss=get(content,'bboss',selected??'bboss:'+biome).id;
-  const mode={win:'boss',kind,level:level.L,cycle:level.cycle??1,tag:level.tag,grade:bossGrade(level.tag),
+  const mode={win:'boss',kind,level:level.L,cycle:level.cycle??1,tag:level.tag,grade:bossGrade(level.tag),pursuit:PURSUIT_MODE_SCALE.campaign,
     ...(growthV3 ? {growthV3:Math.max(1,Math.round(level.par))} : {}),
     arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp*(pilot?.bossHpMul ?? 1),speed:level.params.bossWalk}};
   validateArena(content,mode);
