@@ -51,6 +51,23 @@
 
 재현: 저장소 루트에서 <code>node squad/tools/combat-stage-recipes.mjs squad/tools/stage-plans/p01.json --matrix</code>(표준 편성) 및 <code>node squad/tools/combat-stage-recipes.mjs squad/tools/stage-plans/p01.json --export-dry</code>(승인 출력만, 디스크 불변). 생성 파일 수동 수정 대신 계획 입력과 범위를 먼저 확인한다. 전체 실행 검수는 [위키 갱신과 검증](contribute.md)을 따른다.
 
+
+### 실제 전투 HUD: 엔진 값과 표시 위치
+
+기준: [main `de8759c`](https://github.com/Ssuuks/Webpages/commit/de8759c2a3121390b9c20934fc268f303e722fc4). 제품의 [HUD DOM](../../../index.html#L854-L863)과 [프레임 갱신](../../../assets/main.js#L4803-L4821), HD3의 Canvas를 분리한다. 공통 전투 화면을 쓴다고 모든 모드에 같은 상태가 있다는 뜻은 아니다.
+
+| 화면에서 읽는 것 | 실제 런타임 → 표시 | 언제 보이나 / 검증 |
+| --- | --- | --- |
+| **현재 병력** · Canvas 숫자판 | [투영의 `n`](../../../assets/battle/projection.js#L63-L70) → [`syncCampaignView`](../../../assets/battle/campaign-view.js#L73-L89)의 `squad.n` → [숫자판 배치](../../../assets/render.js#L4437-L4470). 같은 값에 부대 그림의 실제 좌우·앞·뒤 경계를 붙인다. | 본대 옆 우선, 여유 없으면 아래 또는 기존 자리. 스킬 DOM과 게이트 숫자를 피한다. 게이트에 가까우면 희미해질 수 있다. [숫자판 배치 단위](../../../tests/ar-bg3/squad-count-badge.mjs). |
+| **회복 가능 병력·자동 회복 속도** · 상단 DOM | [`runtime.view`](../../../assets/battle/runtime.js#L990-L999)의 주기 회복 계산 + 분대 `pool` → [보기 투영](../../../assets/battle/projection.js#L63-L70) → [`hudStatusModel`](../../../assets/battle/hud-status.js#L38-L72). | `run/arena/offer`에서 줄 사용. 자동 회복률은 엔진이 `run/arena`에 넘기고, 잔여 풀이 없으면 HUD는 대시. 의무병 수가 아니라 실제 초당 회복량이다. 제품은 [`setLiveHud(true)`](../../../assets/main.js#L103-L105)로 구형 Canvas 잔여 회복 뱃지를 중복 표시하지 않는다. |
+| **일시 강화·남은 시간** · 상단 DOM | [`timedMods`](../../../assets/battle/projection.js#L85-L89) → [대상 이름·시간 모델](../../../assets/battle/hud-status.js#L38-L51). 모드 ID·대상 및 초를 읽되 영구 효과, 만료 효과나 등록되지 않은 효과는 표시하지 않는다. | 실제 스킬 컷인 동안 상단 회복·강화 행만 가리고 최신 값은 계속 갱신한다. 진행 바와 보스 체력은 별도다. [회복·효과·컷인 회귀](../../../tests/ar-bg3/unit.mjs). |
+| **진행률·보스 체력** · 상단 DOM / **예고·발동·저지** · 보스 옆 DOM | [진행률·HP](../../../assets/main.js#L4810-L4817)는 진행 계산/보스 `hp/max`를 읽는다. 보스 옆은 [전투 보기에서 보스 상태](../../../assets/battle/campaign-view.js#L113-L122) → [Canvas에서 산출한 CSS 앵커](../../../assets/render.js#L3860-L3867) → [보스 패턴 DOM](../../../assets/battle/hud-status.js#L88-L117). | 예고·발동·경직·저지는 HP 자체가 아니라 패턴 상태와 실제 저지 누적치를 읽는다. 보스 옆은 살아 있는 아레나 보스·유효한 앵커·상태가 있어야 표시하며 등장 컷인 때 숨긴다. 상단 패턴은 [별도 DOM](../../../assets/main.js#L2138-L2149). [보스 표시 시험](../../../tests/ar-bg3-boss/unit.mjs)과 [실시간 패턴 시험](../../../tests/ar-bg3/unit.mjs). |
+| **영웅 스킬 준비** · 터치 HUD 버튼 | [세션 `facts().hero.ready`](../../../assets/main.js#L4542-L4555)를 우선 사용하고, 읽기 자료가 없으면 충전·재사용·발동 시간으로 판단한다. | 제품 전투에서 터치와 영웅이 있어야 [이 버튼](../../../assets/main.js#L510-L522)이 보인다. ‘준비!’/‘발동 중’/‘재사용 대기’는 버튼 표시 상태이며, PC 입력·원본 수치와 별개다. |
+| **전투 성장** · 상단 DOM | [V3의 `growth`만 투영](../../../assets/battle/projection.js#L63-L67) → [역할별 표시·문턱의 강조](../../../assets/battle/hud-status.js#L27-L36). | 일반 본편 표시가 아니다. 명시적 V3로 실행한 캔페인/무한 검수에서만 본다. [성장 HUD 시험](../../../tests/ar-combat-growth/cards-hud.mjs). |
+
+동작 줄이기와 저사양은 연출 설정이다. 위 수치를 새로 계산하는 경로로 해석하지 않는다. 컷인 때문에 숨기는 동작의 기준은 설정 명칭이 아니라 렌더러가 실제로 보고하는 컷인 상태다. 툴·소스·단위 시험 점검이며 모바일 화면 배치 전체를 새로 실측한 것은 아니다.
+
+
 ## 마을
 
 | 단계 | 어디서 확인하나 |

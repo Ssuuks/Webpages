@@ -77,6 +77,20 @@
 
 **다음 검수:** L5 의무병 철창에서 창살이 인물 앞에 있고, 구조 뒤 같은 병과가 전투 시트로 표시되는지 본다. 다른 병과도 같은 방식으로 보상과 정면 아트가 일치하는지 확인한다. 보급 상자는 구조용 아트를 쓰지 않는다.
 
+
+### 같은 병과 ID, 서로 다른 세 화면
+
+[본편 `de8759c`](https://github.com/Ssuuks/Webpages/commit/de8759c2a3121390b9c20934fc268f303e722fc4)의 보상 `reward.type=unit`·`reward.k` → [캠페인 세션의 보상 변환](../../../assets/battle/campaign-session.js#L96-L115) → [`bspecial:medic/sniper/rocket/flame`](../../../assets/catalog/battle-allies.js#L124-L130) 순으로 찾는다. 저격수의 보상·스킬 키는 `sniper`, 승인 입력·전투 도트 이름은 `marksman`이다.
+
+| 사용처 | ID를 따라 찾을 실제 입력 | 변경이 전파되는 범위 |
+| --- | --- | --- |
+| **철창 위 머리와 안쪽 인물** · Canvas | [승인 정면 manifest](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/manifest.json) → [자르기와 출처 해시](../../../assets/pix/bg3-cage-heads.generated.js) → [머리 뱃지·안쪽 인물 분기](../../../assets/render.js#L3139-L3197). 머리는 40px 셀이 원본이고 화면에서는 위치·크기를 계산한다. 안쪽은 별도 160×64 합성본을 조회한다. | [생성 검사](../../../tools/build-cage-heads.py#L28-L74)는 승인 원본 해시가 달라지면 자르기 재검토 없이 진행하지 않는다. 머리 이미지 로딩 실패 시 체력은 유지하고 머리 표시를 생략한다. 안쪽 그림도 정확 규격이 아니면 생략. **실사용과 ART-DELIVERY 승인 상태는 별개**다. |
+| **구조 뒤 특수병** · Canvas | [전투의 정식 병과/공격 키](../../../assets/catalog/battle-allies.js#L167-L173) → [보기의 병과와 레벨](../../../assets/battle/campaign-view.js#L81-L89) → [렌더러 병과 별칭](../../../assets/render.js#L961-L968) → [네이티브 시트 목록](../../../assets/pix/bg3-native-roster.js#L25-L40). | 네이티브 후면 전투 도트는 앞면 머리 합성본과 다른 납품 경로다. 전투 도트 변경만으로 철창이나 HUD 얼굴이 다시 생성되지 않는다. |
+| **하단 병과·회복 줄 아이콘** · DOM에 붙인 소형 Canvas | [병과 칩](../../../assets/main.js#L4616-L4624) 또는 [회복 HUD의 의무병 아이콘](../../../assets/battle/hud-status.js#L53-L59) → [`renderer.icon`](../../../assets/render.js#L6259-L6261) → [`combatIconRaster`](../../../assets/pix/atlas.js#L483-L500). 현재 4종 `captive_*` 구형 직접 래스터의 머리 부분을 9×9로 만들고 외곽선을 더한다. | **승인 SD 머리 시트에서 자동 파생되지 않는다.** 입력이 없으면 [`ICONS`](../../../assets/pix/art.js#L726-L733) 또는 별 폴백. 병과 코드와 해금은 공유하지만, 전투·철창·HUD 세 자산의 동기화까지 보장하는 단일 원천은 아직 없다. |
+
+의무병의 회복 효과나 특수병 해금은 그림으로 바뀌지 않는다. 승인 정면을 바꾸는 PR은 머리 시트 생성 검사와 철창 두 표시를 검토하고, 전투/소형 HUD가 같이 바뀌어야 한다면 해당 소비처를 **별도 확인**한다.
+
+
 ## 상태 전환 검수 경로
 
 - **보스 정지·이동·돌진·피격·죽음:** [돌진 큐를 화면 경로로 변환](../../../assets/battle/campaign-view.js#L52) → [네이티브 프레임과 접지·사망 눌림](../../../assets/render.js#L3682). 현재 여러 자세는 준비된 시트 프레임의 재사용·변형이며, 전용 동작 그림을 모두 납품했다는 뜻이 아니다. [저지 계약 테스트](../../../tests/ar-cd-e04/charge-interrupt.mjs)는 판정 검증이고, 실제 연출은 [#563 통합 검수](https://github.com/Ssuuks/Webpages/pull/563)에서 확인된 범위만 인정한다.
