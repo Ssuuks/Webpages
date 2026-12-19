@@ -24,3 +24,19 @@ test('repository proof and rollout state stay distinct in hero examples', () => 
   assert.match(click, /^hd3_status: "제품 HD3 (?:미)?등록"$/m);
   assert.match(click, /C01 제품 서사 근거/);
 });
+
+test('Combat wiki keeps production ID and native HD3 registration separate', () => {
+  const run = execFileSync(process.execPath, ['tools/build-obsidian-combat-wiki.mjs', '--check'], {cwd: squad, encoding: 'utf8'});
+  assert.match(run, /^CHECKED:/);
+  const king = readFileSync(new URL('encounters/bboss-desert-king.md', root), 'utf8');
+  const normal = readFileSync(new URL('encounters/bboss-desert.md', root), 'utf8');
+  assert.match(king, /^combat_group: "진보스"$/m);
+  assert.match(normal, /^combat_group: "네임드 보스"$/m);
+  const drum = readFileSync(new URL('encounters/bfoe-rolling-drum.md', root), 'utf8');
+  assert.match(drum, /^native_hd3_status: "별도 렌더 경로"$/m);
+});
+
+test('All tracked source Markdown remains discoverable in the directory tree', () => {
+  const run = execFileSync(process.execPath, ['tools/build-obsidian-directory.mjs', '--check'], {cwd: squad, encoding:'utf8'});
+  assert.match(run, /^CHECKED: \d+ Markdown originals across 8 branches/);
+});
