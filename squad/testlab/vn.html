@@ -6,11 +6,49 @@
 <div class="actions"><button id="previous">이전</button><button id="play" disabled>재생</button><button id="sequence" disabled>연속 재생</button><button id="next">다음</button><button id="share">조건 URL 복사</button></div>
 <p id="status" role="status">제품 장면 UI 불러오는 중…</p>
 <p id="storageStatus" role="status"></p>
-<section id="labEditor" class="panel"><h2>직접 수정</h2><label>대사 / 프레임<select id="beat"></select></label><p id="originalText"></p><div class="fields"><label>화자<select id="speaker"></select></label><label>배경<select id="background"></select></label></div><label>대사 / 지문<textarea id="line" rows="3"></textarea></label>
+<details id="batch" class="panel"><summary>서사 일괄 편집 · JSON</summary>
+<p>표준 예상 순서로 내보냅니다. 선택하지 않으면 전체입니다. 같은 항목 안에서는 하나만 일치해도 포함합니다.</p>
+<div id="batchGroups" class="checklist"></div>
+<details><summary>캐릭터 선택 · 화자와 등장 인물</summary><div id="batchCast" class="checklist"></div></details>
+<p>C 회차 · P 지역 · L 전역 레벨 (P01은 L1~15, P02는 L16~35)</p>
+<div id="batchRange"></div>
+<label class="check"><input id="includeLoose" type="checkbox">범위 지정 시 위치가 없는 장면도 포함</label>
+<p>조건부 장면은 조건의 레벨 범위 또는 최소 레벨을 사용합니다. 실제 발생 순서는 달라질 수 있습니다.</p>
+<p id="batchCount"></p>
+<div class="actions"><button id="batchReset">필터 초기화</button><button id="batchPrepare">선택분 출력</button><button id="batchDownload">파일 저장</button></div>
+<label>AI와 교환할 JSON · id와 revision은 유지하세요<textarea id="batchText" rows="8" spellcheck="false"></textarea></label>
+<div class="actions"><button id="batchCopy">복사</button><button id="batchPaste">붙여넣기</button><button id="batchOpen">파일 열기</button><input type="file" id="batchFile" accept=".json,application/json" hidden></div>
+<p>입력한 장면 ID만 교체합니다. 빠진 장면은 유지됩니다. 컷 수와 순서는 frames 배열을 따릅니다.</p>
+<div class="actions"><button id="batchCheck">오류 확인</button><button id="batchImport">초안에 넣기</button><button id="batchLive">이 브라우저에 적용 + 기록</button></div>
+<p id="batchNotice" role="status"></p>
+</details>
+<details class="panel" id="historyPanel"><summary>이 브라우저 본편 적용 · 변경 이력</summary>
+<p>본편을 새로 열면 이 브라우저에만 적용됩니다. GitHub에 자동으로 올라가지 않습니다. 진행 중 저장된 장면은 기존 컷을 유지합니다. 발생 조건과 보상은 바뀌지 않습니다.</p>
+<div class="actions"><button id="liveCurrent">현재 장면 적용</button><button id="liveAll">수정분 전체 적용</button><button id="liveHistory">전후 기록 저장</button><button id="archivePrevious" hidden>이전판 이력 보관 후 새로 시작</button><button id="liveUndo">직전 적용 되돌리기</button></div>
+<p id="liveStatus" role="status"></p><div id="liveLog"></div>
+</details>
+<details class="panel" id="gitPanel"><summary>GitHub에 변경 기록 저장</summary>
+<p>이 브라우저에 적용한 전체 전후 기록을 Ssuuks/Webpages의 vn-editor-history 브랜치에 새 JSON 파일로 커밋합니다. 저장소 공개 범위에 따라 다른 사람이 볼 수 있습니다. 미적용 초안, main, 배포본은 바뀌지 않습니다.</p>
+<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub 토큰 발급</a>
+<p>Only select repositories에서 Webpages만 선택하고 Contents에 Read and write를 지정하세요. 짧은 만료 기간을 권장합니다.</p>
+<label>Fine-grained 토큰 · 저장할 때마다 입력<input type="password" id="gitCredential" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label>
+<div class="actions"><button id="gitSave" type="button">GitHub에 직접 커밋</button></div>
+<p id="gitNotice" role="status"></p>
+</details>
+<section id="labEditor" class="panel"><h2>직접 수정</h2><div class="actions"><button id="sceneJSON">장면 JSON</button><button id="beatJSON">현재 컷 JSON</button></div><dialog id="jsonEditor" aria-labelledby="jsonTitle">
+<h2 id="jsonTitle"></h2>
+<p id="jsonHelp"></p>
+<div class="actions"><button id="jsonCopy">복사</button><button id="jsonPaste">붙여넣기</button><button id="jsonFormat">정렬</button><button id="jsonReset">다시 불러오기</button></div>
+<textarea id="jsonSource" aria-label="VN JSON 원문" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+<p id="jsonMessage" role="status"></p>
+<div class="actions"><button id="jsonCheck">검증</button><button id="jsonApply">초안 적용</button><button id="jsonPlay">적용 후 재생</button><button id="jsonClose">닫기</button></div>
+</dialog>
+<label>대사 / 프레임<select id="beat"></select></label><p id="originalText"></p><div class="fields"><label>화자<select id="speaker"></select></label><label>배경<select id="background"></select></label></div><label>대사 / 지문<textarea id="line" rows="3"></textarea></label>
+<fieldset id="direction" aria-label="컷 연출"></fieldset>
 <div id="actorFields"></div><div id="campFields"></div>
 <div class="actions"><button id="addBeat">대사 추가</button><button id="deleteBeat">삭제</button><button id="upBeat">위로</button><button id="downBeat">아래로</button><button id="restoreBeat">대사 원복</button><button id="previewBeat" disabled>이 대사부터 미리보기</button></div>
 <div id="deletedBeats"></div><details><summary>발생 조건 / 실행 순서 편집</summary><p>실제 제품 조건</p><pre id="condition"></pre><p>변경안 (검수 데이터에 누적되며 본편은 바뀌지 않음)</p><div class="fields"><label>발생 유형<select id="trigger"><option>first</option><option>card</option><option>after</option><option>ending</option><option>event</option><option>followup</option></select></label><label>우선순위<input id="priority" type="number" min="0" step="1"></label></div><label>조건 DSL (JSON)<textarea id="conditionEdit" rows="8"></textarea></label><div class="actions"><button id="savePlacement">조건 변경안 저장</button><button id="restorePlacement">조건 원복</button></div><p>카탈로그 스키마를 검사합니다. 재생 순서는 현재 제품 기준이며, 변경안의 실제 실행·해금은 담당 PR에서 검증합니다.</p></details></section>
 <section class="panel"><h2>AI 수정 지시</h2><div class="fields"><label>대상<select id="scope"><option value="frame">현재 대사</option><option value="scene">현재 장면</option><option value="transition">이 장면 다음 연결</option><option value="world">지역</option><option value="character">인물</option><option value="all">전체 서사</option></select></label><label id="targetLabel" hidden>세부 대상<select id="target"></select></label></div><label>수정 방향<textarea id="instruction" rows="3" placeholder="말투, 복선, 연출, 배치 조건 등"></textarea></label><button id="addNote">지시 누적</button></section>
 <section class="panel"><h2 id="changesTitle">변경사항</h2><div id="changes"></div><div class="actions"><button id="download">JSON 내보내기</button><button id="copy">JSON 복사</button><button id="import">JSON 불러오기</button><input id="importFile" type="file" accept=".json,application/json" hidden></div><p>같은 브라우저에 자동 저장. 기기 간 이동은 JSON 이용. 본편 저장 및 원고는 변경하지 않습니다.</p></section></div>
-<div id="playControls" class="actions" hidden><button id="stop" disabled>닫기</button><button id="editNow">이 대사 수정 / 지시</button><button id="playNext">다음 장면</button></div></header>
+<div id="playControls" class="actions" hidden><button id="stop" disabled>닫기</button><button id="editNow" title="이 대사 수정 / 지시">편집</button><button id="playNext">다음 장면</button></div></header>
 <script type="module" src="./testlab/vn.js"></script></body></html>

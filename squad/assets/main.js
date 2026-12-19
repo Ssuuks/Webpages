@@ -45,7 +45,7 @@ const SKILL_FACE_SOURCE = Object.freeze({
   "newt": "./art-concepts/br-character/newt/newt-vn-serious-v01.webp",
   "puppy": "./art-concepts/br-character/puppy/puppy-vn-serious-v01.webp"
 });
-import { upgState, heroLimitOf, townPop, townStageInfo, townDots, anyDot } from './town.js';
+import { upgState, heroLimitOf, townPop, townStageInfo, resultTownDot } from './town.js';
 import { createTownView, villageMenus, villageGroups } from './townview.js';
 import { createDecoView } from './decoview.js';
 import { canSup, supLv, deckIds, resForRun, campaignParts, runSig, lapPick, sigLine, joinByProgress, leadStar, joined as mateJoined } from './mates.js';
@@ -252,8 +252,18 @@ let anyInput = false;
 let blurred = false;
 const DRAG_M_PER_PX = () => 10 / (0.8 * scr().col);   // 화면 px → 길 m(길 폭에 맞춘 기존 비율)
 
+function liveBattleMouse(e) {
+  return e.pointerType === 'mouse' && e.target === cvs && mode === 'play'
+    && (s?.phase === 'run' || s?.phase === 'arena') && !guideHold && !modalOpen();
+}
+function onRightDown(e) {
+  if (e.button !== 2 || !(e.buttons & 2) || !liveBattleMouse(e)) return;
+  e.preventDefault();
+  pressSkill();
+}
 function onDown(e) {
   unlock();
+  if (e.pointerType === 'mouse' && e.button !== 0) { onRightDown(e); return; }
   if (mode !== 'play' && mode !== 'card') return;
   if (e.target.closest && e.target.closest('button')) return;
   e.preventDefault();
@@ -262,6 +272,20 @@ function onDown(e) {
   if (mode === 'play') markInput();
 }
 function onMove(e) {
+  // A mouse chord changes buttons on pointermove rather than another
+  // pointerdown/up. Right press must not reset an existing left drag.
+  if (e.pointerType === 'mouse' && e.button !== -1) {
+    if (e.button === 2) onRightDown(e);
+    if (e.button === 0) {
+      if (e.buttons & 1) {
+        if (e.target === cvs) onDown(e);
+      } else {
+        drag.up(e.pointerId, e.clientX);
+        if (mode !== 'play' && !drag.held) drag.discard();
+      }
+      return;
+    }
+  }
   const dx = drag.move(e.pointerId, e.clientX);
   if (mode === 'play' && dx !== null && Math.abs(dx) > 8 && !data.tips.dragged) markTip('dragged');
 }
@@ -292,7 +316,9 @@ cvs.addEventListener('pointerdown', onDown, { passive: false });
 window.addEventListener('pointermove', onMove);
 window.addEventListener('pointerup', onUp);
 window.addEventListener('pointercancel', onUp);
-cvs.addEventListener('contextmenu', (e) => e.preventDefault());
+cvs.addEventListener('contextmenu', (e) => {
+  if (e.button === 2 && liveBattleMouse(e)) e.preventDefault();
+});
 document.addEventListener('pointerdown', () => unlock(), { capture: true });
 
 /* 한글 입력 상태에서도 되도록 글쇠 위치(code)로 본다 */
@@ -470,7 +496,10 @@ const SCREENS = ['scrLanding', 'scrTown', 'scrSocial', 'scrDeco', 'scrLevels', '
 // 시설과 하위 화면은 진입한 장소를 유지한다. 실제 출격/전투/정산은 마을 배경을 끊는다.
 const TOWN_SUBSCREENS = new Set(['scrSocial', 'scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrEnding', 'scrPet', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn']);
 let townSceneVisible = false;
+let vnBattleReveal;
 function show(id) {
+  vnBattleReveal?.cancel();
+  vnBattleReveal = null;
   // 의뢰 출격 카드에서 게시판으로 돌아올 때도 마을로 복귀한다.
   townSceneVisible = id === 'scrTown' || id === 'scrQuests' || (townSceneVisible && TOWN_SUBSCREENS.has(id));
   const townUnderlay = townSceneVisible && id !== 'scrTown';
@@ -490,6 +519,7 @@ function show(id) {
   const touch = mode === 'play';
   $('skillBtn').hidden = !(touch && s && s.hero);
   syncSkillAvoidRect();
+  syncFormationHudTop();
   if (!touch) $('tip').hidden = true;
   // 3택 1도 일시정지처럼 멈춘 그림으로: 판이 멈춰 시뮬레이션 시간이 안 가니 렌더러도 0.25초 뒤 스스로 멈춘다 — 바로 멈춰 같은 그림을 다시 그리지 않는다
   if (renderer.setFrozen) renderer.setFrozen(townSceneVisible || ['pause', 'result', 'pick', 'title', 'landing', 'quests', 'lab', 'dawn', 'deco'].includes(mode));
@@ -845,7 +875,7 @@ function openBuilding(b) {
   else if (b.opens === 'upg') openUpg(b.only);
 }
 /* 결과 화면의 '마을로' — 마을에 새 일이 있으면 점만 찍는다 */
-const markTownDot = () => { $('resDot').hidden = !anyDot(townDots(data, townFlags())); };
+const markTownDot = () => { $('resDot').hidden = !resultTownDot(data, townFlags()); };
 
 /* ---------- 영웅 ---------- */
 function ownedHero(id) { return heroLvOf(data, id); }
@@ -1323,7 +1353,7 @@ function ammoForRun(endless = false) {
   return id && ammoOpenOf(data, id) && (endless || !AMMO[id].b2) ? id : '';
 }
 function renderAmmo() {
-  const endless = false;   // 강화 화면은 캠페인 탄 넷 — 무한모드 탄은 무한모드 출격 카드의 '함께 출격'에서
+  const endless = false;   // 강화 화면은 캠페인 탄 넷 — 무한모드 탄은 무한모드 출격 카드의 '전투 정비'에서
   const stars = totalStars(data);
   $('ammoStars').textContent = `★ ${stars}`;
   const list = $('ammoList');
@@ -1813,14 +1843,14 @@ function tryStart(L, opts = {}) {
   if (terminalSavedRun(r)) { resumeRun(); return; }
   // The hub's delayed first-story prompt is presentation only. A fast L1 tap
   // must wait for the N01 first scene to finish/skip and its route to be saved.
-  if (firstSortie(data) && !opts.sceneRoute && story.playFirst(() => tryStart(L, opts))) return;
+  if (firstSortie(data) && !opts.sceneRoute && story.playFirst(() => tryStart(L, {...opts,fromVN:true}))) return;
   // Menu exit never auto-opens a story; defer unseen after-scenes to the next deliberate sortie.
   if (['title','levels','quests'].includes(mode) && !opts.sceneRoute && !opts.afterStoryDone && story.playAfter(() => tryStart(L,{...opts,afterStoryDone:true}))) return;
   if (['title','levels','quests'].includes(mode) && !opts.sceneRoute) {
     const id = newlyEarned()[0];
     if (id && openJoin(id)) { joinAfter = () => tryStart(L, {...opts, afterStoryDone:true}); return; }
   }
-  const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true}),{sceneCard:{cycle:cyc,L,direct:!!opts.direct}});
+  const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true,fromVN:true}),{sceneCard:{cycle:cyc,L,direct:!!opts.direct}});
   if (!opts.quick && !opts.sceneRoute && story.playCard(cyc, L, afterCard)) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
   if (!r) { startLevel(L, opts); return; }
   if (r.mode === 'endless') {
@@ -2007,7 +2037,7 @@ function startLevel(L, opts = {}) {
     const first = L === 1 && runCycle === 1 && firstSortie(data);
     sfx.click();
     prepareRun(L);
-    begin(L);
+    begin(L, {fromVN: opts.fromVN === true});
     if (first) return;
     const g = starGoals(par, lv);
     const bits = [`레벨 ${L}`];
@@ -2288,7 +2318,7 @@ function supplyNow(U = endlessUnlocksNow()) {
   o.cost = SUPPLY_IDS.reduce((a, k) => a + (o[k] ? SUPPLY[k].cost : 0), 0) + (o.relic && !o.relicFree ? SUPPLY.relic.cost : 0);
   return o.cost > data.coins ? { men: false, legend: false, revive: false, relic: '', cost: 0 } : o;
 }
-/* 함께 출격 시트: 출격 카드의 칩에서 영웅·펫·탄종(무한모드는 전용 탄까지)·총(무한모드)을 한 장에서 고른다.
+/* 전투 정비 시트: 출격 카드의 칩에서 영웅·펫·탄종(무한모드는 전용 탄까지)·총(무한모드)을 한 장에서 고른다.
    확인(또는 뒤로)이면 카드로 돌아가 고른 것으로 판을 다시 짠다(backToCard) */
 function openLoad() {
   mode = 'load';
@@ -2385,7 +2415,7 @@ function renderLoad() {
     $('ldTotal').style.whiteSpace = 'pre-line';
   }
 }
-/* 출격 카드의 '함께 출격' 칩: 고른 영웅·펫·탄종·총. 고를 것이 하나라도 있으면 칩을 띄운다(누르면 함께 출격 시트) */
+/* 출격 카드의 '전투 정비' 칩: 고른 영웅·펫·탄종·총. 고를 것이 하나라도 있으면 칩을 띄운다(누르면 전투 정비 시트) */
 function cardChip(hero, pet, heroOk) {
   const chip = $('cardHero');
   chip.textContent = '';
@@ -2398,7 +2428,7 @@ function cardChip(hero, pet, heroOk) {
   chip.hidden = !any;
   if (!any) return;
   if (hero) chip.appendChild(formationFaceEl(hero.id, 1));
-  chip.append(parts.length ? ` 함께 출격: ${parts.join(' · ')} ▸` : '함께 출격 고르기 ▸');
+  chip.append(parts.length ? ` 전투 정비: ${parts.join(' · ')} ▸` : '전투 정비 ▸');
 }
 function backToCard() {
   mode = 'card';
@@ -3251,7 +3281,7 @@ function choosePick(i, drop, expected=brFor(s)?.offerToken()) {
   window.addEventListener('pointercancel', (e) => release(e, false));
 }
 
-function begin(L) {
+function begin(L, {fromVN=false}={}) {
   if(continueSceneRoute())return;
   const record=run,screen=s;
   if(record?.mode==='raid')record.lineage=app.lineage;
@@ -3270,18 +3300,18 @@ function begin(L) {
       const latest=supplyNow();
       if(['men','legend','revive','relic','relicFree','cost'].some(k=>latest[k]!==record.sup[k])){
         goTitle();
-        toast('다른 탭에서 보급품을 살 조건이 바뀌었어요. 함께 출격에서 다시 골라 주세요.',3200);
+        toast('다른 탭에서 보급품을 살 조건이 바뀌었어요. 전투 정비에서 다시 골라 주세요.',3200);
         return;
       }
     }
     if(record.mode==='raid'&&record.fix)record.repairTarget={scar:data.fort?.scar?.[0]??'',sleep:data.fort?.sleep??0};
-    await beginOwned(L);
+    await beginOwned(L, {fromVN});
   });
 }
 /* 출격 승인(A01): 보급품 값 · 마을 하루 · 첫 체크포인트를 run.launch 한 번으로 확정한 뒤에만 판을 움직인다.
    방어전 · 복구전은 이어하기가 없는 기존 정책 그대로(종료 사실만 defense.terminal로) */
 let launching=false;
-async function beginOwned(L) {
+async function beginOwned(L, {fromVN}) {
   if(launching)return;
   const raid=isRaid(), record=run;
   if(!raid){
@@ -3319,6 +3349,13 @@ async function beginOwned(L) {
   $('tip').hidden = true;
   setSkillFace();
   show(null);
+  // Presentation only: the committed first battle frame is revealed in place.
+  // No timer delays launch or consumes input; all other exits cancel the veil.
+  if (fromVN && !blurred && !document.hidden && !data.set.low && !autoLow &&
+      !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    vnBattleReveal = $('vnBattleVeil').animate?.([{opacity:.94},{opacity:0}],
+      {duration:280,easing:'ease-out'});
+  }
   // 카드가 떠 있을 때부터 누르고 있던 손가락은 그대로 이어서 쓴다
   drag.discard();   // pre-battle motion must not jump the squad on the first tick
   if (drag.held) markInput();
@@ -4394,9 +4431,9 @@ async function finishNow(onWriteFailure) {
   $('resBackup').hidden = storageMode() === 'ok';
   $('resUpg').classList.toggle('glow', affordable);
   $('resUpg').hidden = beforeVillage;
-  // Restore the existing result action, distinct from the immediate next-level action.
-  $('resMenu').hidden = beforeVillage && (firstSettle || lastWin);
-  $('resMenu').firstChild.textContent = beforeVillage ? (won && L === 5 ? '출격 준비 · 대장 선택' : '출격 준비') : '마을로';
+  // 정착 전 승리는 바로 다음 판으로. 패배에는 다시 도전 외에 타이틀 출구를 남긴다.
+  $('resMenu').hidden = beforeVillage && won;
+  $('resMenu').firstChild.textContent = beforeVillage ? '타이틀로' : '마을로';
   showHudCoins(data.coins);
   hudCache = '';
   markTownDot();
@@ -4825,11 +4862,17 @@ function syncSkillAvoidRect() {
   const r=button.getBoundingClientRect(),c=cvs.getBoundingClientRect();
   renderer.setSkillAvoidRect({left:r.left-c.left,top:r.top-c.top,right:r.right-c.left,bottom:r.bottom-c.top});
 }
+function syncFormationHudTop() {
+  const panel = document.querySelector('#hud .hud-bottom');
+  const hud = panel.getBoundingClientRect();
+  renderer.setFormationHudTop(hud.height ? hud.top - cvs.getBoundingClientRect().top : null);
+}
 function resize() {
   const w = window.innerWidth;
   const h = window.innerHeight;
   renderer.resize(w, h, window.devicePixelRatio || 1);
   syncSkillAvoidRect();
+  syncFormationHudTop();
   // '세로로 돌려 주세요'가 떠 있는 동안 판은 멈춘다
   if (mode === 'play' && getComputedStyle($('rotate')).display !== 'none') pause();
   if (renderer.setHudTarget) {
@@ -4838,6 +4881,8 @@ function resize() {
   }
 }
 window.addEventListener('resize', resize);
+if (typeof ResizeObserver !== 'undefined')
+  new ResizeObserver(syncFormationHudTop).observe(document.querySelector('#hud .hud-bottom'));
 (function watchDpr() {
   if (typeof matchMedia !== 'function') return;
   try {
@@ -5027,11 +5072,6 @@ on('resUpg', () => { if (presettled()) return; sfx.click(); mode = 'upg'; upgOnl
 on('resMenu', () => {
   if ($('resMenu').hidden) return;
   sfx.click();
-  if (!isEndless() && presettled() && !settlementPending() && s && lv) {
-    const L = lv.L + (s.phase === 'won' ? 1 : 0);
-    continueResultLevel(L, { cycle: runCycle, holdCard: true });
-    return;
-  }
   resultToTown();
 });
 on('resBackup', () => { sfx.click(); $('bkBack').dataset.back = 'result'; openBackup('make'); });

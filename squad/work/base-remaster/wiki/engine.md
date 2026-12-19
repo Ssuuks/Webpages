@@ -7,7 +7,7 @@
 - [공통 베이스](#공통-베이스): 진입·진행·저장·로딩
 - [전투](#전투): 스테이지·피해·스킬·HD3·HUD
 - [마을](#마을): 시설·경제·방어전·메뉴 · [마을·성장·정산 추적표](#마을성장정산-추적표)
-- [서사](#서사): 원고·발동 조건·재생·복귀
+- [서사](#서사): 원고·발동 조건·재생·복귀 · [본편 VN 실행 추적](#본편-vn-원고--실행-가능한-장면--저장--화면)
 - [변경을 따라가는 예시](#변경을-따라가는-예시): 연결 누락과 화면 문제를 구별하는 법
 
 ## 공통 베이스
@@ -72,6 +72,21 @@
 | 화면 | [storyview.js](../../../assets/storyview.js) → [VN 플레이어](../../../assets/vn-player.js). 표정·배우 그림은 [vn-pose.js](../../../assets/vn-pose.js), 배경 키는 [settlementart.js](../../../assets/settlementart.js), 합류 카드 아트는 [join-art.js](../../../assets/join-art.js). 카드 전 영상 재생과 카드 자체는 구분한다. |
 | 검수 | 서사 연결 검사, [Test Lab](../../../testlab/README.md)에서 장면별 표시, 새 저장 본편의 실제 장면 순서·새로고침·복귀를 각각 확인한다. |
 
+### 본편 VN: 원고 → 실행 가능한 장면 → 저장 → 화면
+
+기준 [main `de8759c`](https://github.com/Ssuuks/Webpages/commit/de8759c2a3121390b9c20934fc268f303e722fc4)에서 호출·데이터를 대조했다. 앞의 장면 인덱스는 별도 시점의 조회 자료이고, 장면의 최신 조건·프레임은 아래 제품 카탈로그가 기준이다.
+
+| 확인할 것 | 실제 연결·진단 |
+| --- | --- |
+| 승인 원고가 제품에 들어가는가 | [시나리오](../../../lore/SCENARIO.md)·[인물 원고](../BR4-NARRATIVE-INDEX.md) → [공개 연결 대장](../narrative-intake.json)의 `publish`, `source.fingerprint`, `runtime`, `visuals`, 컷별 `cues` → [생성기 `makeDefinitions`](../../../tools/build-narrative.mjs#L108-L129) → [생성 제품 카탈로그](../../../assets/catalog/narrative-product.js). 승인된 원고 블록·장면 ID·컷 수·대응 그림 및 실행 조건을 함께 검사한다. 파일에 원고가 있다고 활성 장면은 아니다. 생성 JS는 직접 고치지 않는다. |
+| 언제 큐에 들어가고 무엇을 읽는가 | [앱 N01 포트](../../../assets/main.js#L977-L992) → [`scene.enqueue`](../../../assets/app/commands.js#L128-L135) → [`pending`·`reconcile`](../../../assets/domain/scene.js#L30-L98). `first/card/after/ending/event` 컨텍스트, 우선순위와 재생 조건을 대조한다. [`narrativeFacts`](../../../assets/domain/narrative-condition.js#L31-L58)의 `max-cleared-level`은 다음 단계 번호 `maxL`에서 1을 뺀 값이며, `trigger-level`은 출격 카드를 여는 레벨이다. |
+| 읽음·건너뜀·새로고침 | [storyview `playWhere/resume`](../../../assets/storyview.js#L449-L477)는 남은 장면이 있다면 이미 저장된 세션을 우선한다. [`scene.advance/finish`](../../../assets/app/commands.js#L137-L163)는 세션 ID·커서를 맞춰 저장하고 N01은 `read`, `skipped`, `omitted`를 분리한다. [`continueSceneRoute`](../../../assets/main.js#L1146-L1184)는 저장된 후속 화면을 확인하고 `scene.route.ack`를 보낸다. 지난 이야기 다시보기는 본편 진행을 다시 지급하거나 확정하지 않는다. |
+| 출격·합류·정착은 서로 다른 기록 | L5 출격 카드에는 [`p01_ep2`](../../../assets/catalog/narrative-product.js#L1369)와 [`br_fox_discover`](../../../assets/catalog/narrative-product.js#L15973)가 1회차 L4 클리어 상태에서 걸린다. [`join_fox`](../../../assets/catalog/narrative-product.js#L16046)는 소유된 `mate:fox`와 `join:fox` 이벤트에 기대는 별도 컷이다. [우락이 L5](../../../assets/catalog/narrative-product.js#L8)·[L10](../../../assets/catalog/narrative-product.js#L86)은 각각 승리 뒤. L15의 [`dawn1_1`](../../../assets/catalog/narrative-product.js#L1802)과 [`p01_settlement`](../../../assets/catalog/narrative-product.js#L1910)은 별도 장면이다. [첫 마을 조건](../../../assets/c1.js#L67-L77)은 L15 승리와 `dawn1_1`의 정상 열람/스킵 기록을 사용한다. |
+| 컷의 그림·화자·화면 효과 | [`storyview.syncPilot`](../../../assets/storyview.js#L85-L133)가 현재 줄·화자·연출 필드를 [`mountVN`](../../../assets/vn-player.js#L92)으로 보낸다. [`selectVNVisual`](../../../assets/vn-player.js#L59-L69)의 배경·포즈/대화 무대와 [공통 CSS](../../../assets/vn-player.css#L21-L49)의 캐릭터 크기, 현재 화자 강조, 상단 AUTO·로그·건너뛰기는 표시 계층이다. 컷별 연출과 동작 줄이기는 저장 커서와 별개다. 참고 게임의 별도 원격 통신창·UI 숨기기·카메라 프리셋을 현재 제품에 있다고 간주하지 않는다. |
+| Test Lab 변경부터 배포까지 | [편집기 모델](../../../testlab/vn-editor-model.js#L99-L191)의 장면 JSON/배치와 [공개 카탈로그](../../../assets/app/catalog.js#L20-L29)는 별개다. [`localVNProduct`](../../../assets/app/catalog.js#L30-L70)는 같은 카탈로그를 기준으로 한 브라우저 내 표시 변경만 적용하고, 영구 저장 식별자·진행 조건·보상은 바꾸지 않는다. GitHub 기록은 [명시 저장](../../../testlab/vn-github.js#L12-L49)으로 별도 `vn-editor-history` 브랜치에 스냅샷을 남기는 경로다. main 공개 콘텐츠는 여전히 승인 원고/연결 대장 → 생성기 → 리뷰로 올린다. |
+
+**재검수:** [서사 원본·제품 계약 시험](../../../tests/ar-vn-source/unit.mjs), [편집·JSON 계약 시험](../../../tests/ar-vn-editor/unit.mjs), [본편 VN→전투 스모크](../../../dev/vn/battle-handoff-smoke.py)를 연결했다. 이 절의 연결은 코드 정적 대조이며 1회차 전체나 실기기 재생 완료를 뜻하지 않는다. 1인칭/간소화 UI 및 편집기 자체는 [#599](https://github.com/Ssuuks/Webpages/pull/599)로 이 기준에 포함됐지만 SSD의 다른 게임 화면 적용은 여기서 판정하지 않는다.
+
 ## 변경을 따라가는 예시
 
 - **우락이 퇴장 지문에서 초상이 남는다:** [우락이 교차 탐색](urak.md) → 해당 원고·장면 ID → 그 프레임의 배우 연결 → VN 플레이어의 실제 표시를 본다. VN 초상을 바꾸는 일이라면 전투 도트를 건드릴 이유가 없다.
@@ -89,7 +104,7 @@
 | [뭉치 합류](../cast/mungchi.md) | `join_mungchi`: `join:mungchi` 이벤트와 동료 보유 조건 | `p01-pass`, 기본 뭉치. VN 9프레임. 카드와 영상 표시 조건은 [합류 아트 연결](../../../assets/join-art.js)·[VN 플레이어](../../../assets/vn-player.js)에서 별도 확인. |
 | [우락이 초반 출현](urak.md) | `boss_p01_l05` / `boss_p01_l10`: C01 각 레벨 승리 뒤 | 휴게소 / 보건소 배경, 일반형 초상. 각각 3프레임. |
 | [우락이 진보스·퇴장](urak.md) | `p01_boss`: 첫 L15 진입, L14까지 클리어. `dawn1_1`: 첫 L15 승리 뒤 | 왕 형태 키의 초상과 셔틀/새벽 배경. 퇴장 지문 이후는 해당 프레임에서 배우가 제거되는지 확인하며, 전투용 도트는 별도 경로다. |
-| [첫 정착 에필로그](../../../lore/SCENARIO.md) | `p01_settlement`: C01 L15 승리 뒤, `dawn1_1`을 본 이후 | `town-plaza`에서 주민·할머니·모루·보리·뭉치가 나오는 17프레임. 정착 후 메뉴 해금은 위 마을 경로에서 별도 검수. |
+| [첫 정착 에필로그](../../../lore/SCENARIO.md) | `p01_settlement`: C01 L15 승리 뒤. `dawn1_1` 우선순위 0 → 에필로그 1로 큐의 순서를 정하며 별도 열람 조건은 없다 | `town-plaza`에서 주민·할머니·모루·보리·뭉치가 나오는 17프레임. 정착 후 메뉴 해금은 위 마을 경로에서 별도 검수. |
 
 ## 마을·성장·정산 추적표
 
@@ -125,6 +140,8 @@
 - **데이터 대조:** 위키 서사 314개 ID가 intake와 일치하고 중복이 없다. C01 보스 배치표는 L1–115를 중복 없이 덮는다. 영웅·전투·문서 생성기 `--check` 세 건과 위키 단위 테스트 4건 통과.
 - **앱 화면 증거:** Windows Obsidian 1.15.1에서 `7a09bef`의 기본 Bases 3개·보기 12개를 확인했다. 홈 → 개발 상태 지도 이동을 확인했다. 이 후속 변경은 Base 파일을 바꾸지 않는다. 전체 행 클릭·모바일 Obsidian 및 본편 L15 이후 실플레이는 이 검증 범위에 없다.
 - **독립검증 후속:** 상대 링크, C01 배치, 서사 ID 대조를 [위키 단위 검사](../../../tests/ar-obsidian-wiki/unit.mjs)에 추가했다. 데이터 불일치와 대사·설정 충돌은 별개다. [우락이의 구형 문구 잔존](urak.md)은 최신 C01 서사 반영과 분리해 기록했다.
+
+- **전장 HUD · 철창 구조 표식:** [보상 병과 → 승인 정면 원화 → 체력 위 얼굴 표시](art.md#철창-구조-병과-표식-전장-hud). 일반 HUD 병과 아이콘·보급 상자는 그대로다.
 
 ### 동료 편성과 함께 출격
 - 지역 선택에서 여는 **동료 편성**([상세·성장·대장·지원](../../../assets/matesview.js))과 출격 카드에서 여는 **함께 출격**([빠른 편성·탄종 등](../../../assets/main.js))은 서로 다른 화면이다. 대장과 지원은 같은 M02 저장 편성을 읽고 쓰며, 출격 카드는 그 값을 판 시작 시 반영한다. 이미 진행 중인 판의 편성을 즉시 바꾸는 기능은 아니다.

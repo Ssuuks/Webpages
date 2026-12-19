@@ -1067,6 +1067,20 @@ function runtime(catalog, plans, state) {
     projectiles() { return state.projectiles.map(p => Object.freeze({ id: p.id, ab: p.ab, act: p.act, src: p.src, x: p.x, z: p.z, dx: p.dx, dz: p.dz, dmg: p.dmg })); },
     /** S4-like read-only slot view (CD-E03 §6.11 S4 is conditional; E04 tests and BA read slots through this). */
     slots(id) { const e = index.get(id); return e ? e.slots.map(x => Object.freeze({ ability: x.ab, auto: x.auto, next: x.next, riders: Object.freeze([...x.rd]), ...(x.atk === undefined ? {} : { attack: x.atk }) })) : undefined; },
+    /** Read-only presentation of a fixed, already-fired area travelling to its first impact. */
+    pendingFixedImpacts(ability) {
+      const out = [];
+      for (const q of state.queue) {
+        if (q.kind !== 'pulse' || !q.fixed || q.k !== 0) continue;
+        const act = state.acts[q.act];
+        if (act.ab !== ability) continue;
+        const src = index.get(act.src);
+        const delay = actPlan(act).delivery.delay;
+        out.push({id:q.act, src:act.src, x:q.ox, z:q.oz, at:q.at, launchAt:q.at-delay,
+          ox:src?.x ?? null, oz:src?.z ?? null});
+      }
+      return out;
+    },
     pending() { return state.queue.map(q => Object.freeze({ at: q.at, kind: q.kind, act: q.act, ab: state.acts[q.act].ab, remaining: q.kind === 'pulse' ? q.n - q.k : 1 })); },
     /** Scheduled work counted against MAX_PENDING: queued records + live projectiles + shots not yet fired. */
     load() { return state.work; },

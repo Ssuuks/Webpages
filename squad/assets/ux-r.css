@@ -160,11 +160,10 @@
   background:url("./ux-r-art/ux-r-section-divider-v01.webp") center bottom/min(100%,250px) 16px no-repeat;
   padding-bottom:17px;
 }
-:is(#scrLevels .back,#heroBack,#upgBack,#setBack,#resMenu,#cardGo)::before{
+:is(#scrLevels .back,#heroBack,#upgBack,#setBack,#resMenu)::before{
   content:"";display:inline-block;flex:none;width:22px;height:22px;margin-right:5px;vertical-align:middle;
   background:url("./ux-r-art/ux-r-management-nav-v01.webp") 0 0/400% 100% no-repeat;pointer-events:none;
 }
-#cardGo::before{background-position:33.3333% 0}
 #resMenu::before{background-position:66.6667% 0}
 #scrSet>.sheet>h2::before{
   content:"";display:inline-block;flex:none;width:27px;height:27px;margin-right:5px;vertical-align:middle;
@@ -297,7 +296,7 @@
   text-shadow:0 1px 3px #080f1d;padding:7px 36px;filter:drop-shadow(0 3px 5px #0009)
 }
 #scrTown[data-presettle] #btnPlay .hud-art{display:none}
-#scrTown[data-presettle] #btnPlay b{font:850 clamp(24px,7vw,31px)/1.12 Georgia,"Batang",serif;color:#ffe9b0}
+#scrTown[data-presettle] #btnPlay b{font:700 clamp(24px,7vw,31px)/1.12 var(--ui-system-font);color:#ffe9b0}
 #scrTown[data-presettle] #btnPlay small{font:650 12px/1.15 var(--body);color:#fff4db}
 #scrTown[data-presettle] .town-shortcuts{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;width:100%}
 #scrTown[data-presettle] .town-shortcut{flex:1 1 76px;max-width:135px;min-height:48px;padding:5px 9px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:5px;border:0;border-radius:0;background:transparent url("./ux-r-art/ux-r-compact-buttons-v01.webp") center top/100% 300% no-repeat;color:#fff4db;box-shadow:none;font:700 13px/1.2 var(--body)}
@@ -332,18 +331,6 @@
 #scrHero .ux-bond-stage:disabled{border-style:solid}
 #scrSet .set-row{border-bottom:1px solid #b49a6936;padding:7px 3px}
 #scrSet #setList{margin:0 0 10px}
-/* R03-R06: keep existing VN-specific rendering, replay handlers and record data. */
-:is(#scrPast,#scrRoll) .sheet:before{
- background:linear-gradient(180deg,#0b152740,#0e1a2e),url("./ux-r-art/ux-r-lobby-v01.webp") center 40%/cover;opacity:.78
-}
-#scrPast .past-row,#scrRoll .roll-card{
- border:10px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch;
- background:none;min-height:54px;padding:6px 12px
-}
-#scrPast .past-row{padding-right:26px}
-#scrRoll #rollGraves{padding:8px 10px;border:10px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch}
-#scrEnding #endStats>div{border:8px solid transparent;border-image:url("./ux-r-art/ux-r-tactical-panel-v01.webp") 28 fill stretch;background:none;padding:6px 7px}
-#scrEnding .ending{background:linear-gradient(180deg,#101c3460,#101b30ee 53%,#0a1425),url("./ux-r-art/ux-r-lobby-v01.webp") center/cover no-repeat}
 /* B02 / B04: actual generated tactical plate, existing rarity and choice rules preserved. */
 #scrPick:not(.relic) .pick-head{border:10px solid transparent;border-image:url("./ux-r-art/ux-r-tactical-panel-v01.webp") 28 fill stretch;background:none;padding:6px 9px;box-shadow:none;border-radius:0}
 #scrPick:not(.relic) .pick-head b{font:850 clamp(18px,5vw,24px)/1.25 var(--body);text-shadow:0 1px 4px #050b17;color:#ffe3a6}
@@ -417,13 +404,14 @@
    한 역할에 에셋 하나, 같은 역할은 같은 크기. 에셋은 그리지 않고 기존 PNG를 3/9-slice로만 늘린다.
    글자: 12 캡션 · 14 라벨/보조문 · 16 본문/보조 버튼 · 18 주 버튼/소제목 · 24 제목.
    간격: 4/8/12/16/24. 범위: 아래 화면 + 결과 · 모닥불 · 마을 기능 탭 · VN 글자/단추 크기(방어전 정산 포함; 습격 브리핑 · 수비대 · 방어 시설 · VN 그림 · 전투 캔버스는 각자 디자인 유지). */
+:root{--ui-system-font:system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 :is(#scrLanding,#scrLevels,#scrCard,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrHero,#scrResult,#scrRaidRes,#scrSocial):not(.field-screen){
   --std-gold:url("./ui/buttons/button-primary-gold.png");
   --std-navy:url("./ui/buttons/button-compact-navy.png");
   --std-navy-off:url("./ui/buttons/button-compact-disabled.png");
   --std-panel:url("./ui/panels/panel-plain-navy.png");
   --std-text:#fff4db;--std-muted:#c3cde0;--std-title:#ffe5b0;--std-gold-ink:#2a1b08;--std-danger:#ffb4a6;
-  --body:system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--display:var(--body);
+  --body:var(--ui-system-font);--display:var(--body);
   font-family:var(--body);
 }
 
@@ -462,7 +450,7 @@
 #resumeCard .warn{text-align:center}
 /* 제목 오른쪽 행동(닫기·코인)은 끝으로 */
 :is(#scrLevels,#scrHero,#scrSet,#scrLoad,#scrNotes,#scrLog,#scrSocial)>.sheet>h2>:is(#levelsBack,#heroBack,#setBack,.back,.coinchip){margin-left:auto}
-:is(#scrLevels,#scrHero,#scrSet,#scrLoad,#scrNotes,#scrLog,#scrPause,#scrNotice,#scrBackup,#scrCard,#scrLanding) :is(#levelsBack,#heroBack,#setBack,#cardGo)::before{width:20px;height:20px;margin-right:0}
+:is(#scrLevels,#scrHero,#scrSet,#scrLoad,#scrNotes,#scrLog,#scrPause,#scrNotice,#scrBackup,#scrCard,#scrLanding) :is(#levelsBack,#heroBack,#setBack)::before{width:20px;height:20px;margin-right:0}
 #scrSet>.sheet>h2::before{width:24px;height:24px;margin-right:0}
 
 /* 3. 버튼: 보조 = button.compact.navy 9-slice, 높이 48, 16/700 */
@@ -484,7 +472,7 @@
 @media(max-width:340px){:is(#scrLevels,#scrHero,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog):not(.field-screen)>.sheet>h2{font-size:20px}}
 /* 위험 행동은 같은 버튼, 글자색만 */
 body :is(#resumeCard,#scrSet,#scrLog) :is(#resumeDrop,#resumeDropYes,#resetAsk,#resetYes,#logClear){color:#ffb4a6}
-/* 출격 카드의 '함께 출격'도 같은 보조 버튼(알약 모양 대신) */
+/* 출격 카드의 '전투 정비'도 같은 보조 버튼(알약 모양 대신) */
 #scrCard .card-hero{width:100%;max-width:none;margin-top:4px;padding:4px 16px;justify-content:center}
 #scrCard .card-hero :is(canvas,.fallback){flex:0 0 28px;width:28px;height:28px}
 /* 동료·지원·탄 이름이 이어 붙는 버튼: 글자 길이가 정해져 있지 않아 두 줄을 허용하되 줄 길이를 고르게(▸ 혼자 남지 않게) */
@@ -588,18 +576,9 @@ body:has(:is(#scrLanding,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLo
 #scrRaidRes #rrBody li{font:400 16px/1.45 var(--body)}
 #scrRaidRes>.raid-sheet>:is(.raid-banner-art,.raid-line,.btn){flex:none}
 
-/* 6. VN 대화 화면(UI-STD §9 VN 행): VN 전용 그림(assets/vn-ui의 대화창·이름판·조작 단추)은 그대로 두고,
-   글자 단계(12/14/16/18/24)·한 글꼴·터치 높이·가운데 정렬·같은 역할 같은 너비만 맞춘다. */
-.vn{font-family:system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-.vn .vn-toolbar button,.vn .vn-log header button{display:inline-flex;align-items:center;justify-content:center;min-width:70px;min-height:44px;padding:0 6px;font-size:14px;font-weight:700;line-height:1}
-.vn .vn-who{font-size:18px;font-weight:800}
+/* SSD narrative surfaces own their text actions, safe areas and reading rhythm. */
 .vn .vn-text{font-size:16px}
 .vn .vn-status{font-size:12px}
-.vn .vn-panel [data-vn=next]{font-size:20px}
-.vn .vn-options button{display:flex;align-items:center;justify-content:center;min-height:48px;font-size:16px;font-weight:700;text-align:center}
-.vn .vn-log header>strong{font-family:inherit;font-size:24px}
-.vn .vn-log-list p{font-size:16px}
-.vn .vn-log-list strong{font-size:14px}
 
 /* Combat notices never sit over a boss warning; menu notices leave the heading visible. */
 #hud:not([hidden]):has(#bossBar:not([hidden])) ~ #toast:not([hidden]) {
@@ -625,3 +604,7 @@ body:has(:is(#scrLevels,#scrHero):not([hidden])) #toast:not([hidden]) {
 :is(#scrLanding,#scrPause) .btn.primary, #resumeCard .btn.primary {
   background-color: #dfbb75; background-clip: padding-box;
 }
+
+/* 전투·정산 행동은 설정 메뉴와 같은 글꼴/굵기. 타이틀과 연출 문구는 제외. */
+#scrTown #btnPlay b{font-family:var(--ui-system-font);font-weight:700}
+:is(#scrCard,#scrPause,#scrResult,#scrRaidRes,#scrSet) :is(.btn.primary,#pRestart){font-family:var(--ui-system-font);font-weight:700}

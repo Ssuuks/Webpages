@@ -104,7 +104,7 @@ button {
 .btn.primary:active { box-shadow: 0 1px 0 var(--amber-dark), 0 3px 0 var(--edge); }
 .btn.glow { box-shadow: 0 0 0 3px var(--amber) inset, 0 4px 0 var(--edge); }
 .btn.small { min-height: 44px; font-size: 16px; padding: 0 12px; }
-/* 함께 출격 시트(출격 카드의 칩 → 영웅·펫·탄종·총을 한 장에서) */
+/* 전투 정비 시트(출격 카드의 칩 → 영웅·펫·탄종·총을 한 장에서) */
 .ld-grid { display: flex; flex-wrap: wrap; gap: 6px; }
 .ld-opt { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 10px; border-radius: 12px; background: var(--panel2); border: 3px solid var(--edge); color: var(--text); font: 600 14px var(--body); cursor: pointer; }
 .ld-opt.on { border-color: var(--amber); box-shadow: 0 0 0 2px var(--amber) inset; }
@@ -618,6 +618,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 .card .card-story { margin-top: 6px; max-width: 320px; font-size: 14px; line-height: 1.45; color: #E7DFFF; font-style: italic; text-align: center; text-shadow: 0 1px 2px #000; }
 .story-row { margin: 0 0 10px; }
 .story-row .btn { flex: 1; }
+#vnBattleVeil { position: fixed; inset: 0; z-index: 59; background: #0b1020; opacity: 0; pointer-events: none; }
 #scrStory { z-index: 60; justify-content: flex-end; background: rgba(14, 10, 26, 0.72); padding-bottom: max(24px, env(safe-area-inset-bottom)); cursor: pointer; }
 .story-box { position: relative; width: min(420px, 100%); background: var(--panel); border: 3px solid var(--edge); border-radius: 20px; padding: 50px 16px 12px; box-shadow: 0 6px 0 var(--edge), 0 18px 50px rgba(0, 0, 0, 0.5); }
 .story-skip { position: absolute; top: 8px; right: 8px; min-height: 32px; height: 36px; font-size: 13px; padding: 0 12px; }
@@ -1022,7 +1023,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <button class="btn camp-roster" type="button">영웅 성장 · 편성</button><div id="upgList" class="stack"></div>
     <div id="upgAmmoBox">
     <h3>탄종 <small id="ammoStars" class="muted"></small></h3>
-    <p class="muted" style="font-size:13px;margin:0 0 8px">캠페인에 들고 갈 탄종이에요. 별을 모으면 열려요. 별은 줄지 않아요. 좋은 점과 대신 잃는 점이 있어요. 출격 카드의 ‘함께 출격’에서도 고를 수 있어요(무한모드 탄종·총은 무한모드 출격 카드에서).</p>
+    <p class="muted" style="font-size:13px;margin:0 0 8px">캠페인에 들고 갈 탄종이에요. 별을 모으면 열려요. 별은 줄지 않아요. 좋은 점과 대신 잃는 점이 있어요. 출격 카드의 ‘전투 정비’에서도 고를 수 있어요(무한모드 탄종·총은 무한모드 출격 카드에서).</p>
     <div id="ammoList" class="stack"></div>
     </div>
     <button id="upgBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
@@ -1220,7 +1221,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrLoad" class="screen dim" hidden>
   <div class="sheet">
-    <h2>함께 출격</h2>
+    <h2>전투 정비</h2>
     <div id="ldHeroWrap"><h3>대장</h3><div id="ldHero" class="ld-grid"></div></div>
     <div id="ldPetWrap"><h3>지원 <small id="ldPetN" class="muted"></small></h3><div id="ldPet" class="ld-grid"></div></div>
     <div id="ldAmmoWrap"><h3>탄종 <small id="ldStars" class="muted"></small></h3><div id="ldAmmo" class="ld-grid"></div><p id="ldAmmoInfo" class="muted ld-info"></p></div>
@@ -1395,6 +1396,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
+<div id="vnBattleVeil" aria-hidden="true"></div>
 <section id="scrStory" class="screen story" hidden role="dialog" aria-live="polite" aria-label="이야기">
   <div id="storyVN" hidden></div>
   <img id="storyIllustration" class="story-illustration" alt="" decoding="async" hidden>
