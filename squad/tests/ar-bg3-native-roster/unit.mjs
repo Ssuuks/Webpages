@@ -36,3 +36,21 @@ test('unavailable decode preserves fallback without repeated asset calls',async(
  assert.deepEqual(a.failed,[key]);
  assert.equal(a.get(key),null);
 });
+
+test('native walk aliases add offline poses without adding foe types',()=>{
+ const a=createNativePixelGrid();
+ assert.deepEqual(Object.keys(a.foeWalks),['grunt','runner']);
+ assert.deepEqual(a.walks(),['bg3_px_enemy_grunt_walk','bg3_px_enemy_runner_walk']);
+ for(const k of ['grunt','runner']){
+   const name=a.foeWalks[k], rel='./assets/pix/native-actors/enemy-'+k+'-walk-8x1.png';
+   assert(!a.names().includes(name));
+   assert(!a.common().includes(name));
+   assert.equal(a.foes[k],'bg3_px_enemy_'+k);
+   assert.equal(a.foes[k+'-walk'],undefined);
+   assert.deepEqual(a.layout[name],{cell:66,n:8,s:3});
+   assert(sw.includes(rel));
+   const png=readFileSync(new URL('../../'+rel.slice(2),import.meta.url));
+   assert.equal(png.readUInt32BE(16),512);
+   assert.equal(png.readUInt32BE(20),64);
+ }
+});
