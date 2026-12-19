@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {inflateSync} from 'node:zlib';
-import {clearMyceliumMatte} from '../../assets/pix/bg3-native-roster.js';
+import {clearMyceliumMatte,finishMyceliumContour} from '../../assets/pix/bg3-native-roster.js';
 
 test('Mid Mycelium clears just the reviewed matte on all eight authored poses',()=>{
   const png=readFileSync(new URL('../../assets/pix/native-actors/boss-mid-mid-mycelium-8x1.png',import.meta.url));
@@ -48,6 +48,11 @@ test('Mid Mycelium clears just the reviewed matte on all eight authored poses',(
   }
   assert.deepEqual(perPose,[228,240,203,167,163,186,244,202]);
   assert.deepEqual(bounds(data),bounds(before));
+  const clean=data.slice(), stats=finishMyceliumContour(data,w,94,0,0);
+  assert.deepEqual(stats.map(s=>s.trim),[1,0,0,0,0,0,0,1]);
+  assert.ok(stats.every(s=>s.rim>0&&s.inside>0));
+  for(let i=0;i<data.length;i+=4)assert.ok(data[i+3]<=clean[i+3],'ink must not expand the contour');
+  assert.deepEqual(bounds(data),bounds(clean),'toe contact and all silhouette extents stay in place');
   const changed=before.slice();
   changed[(48*w+17)*4]=255; // Seed does not belong to the current matte.
   const copy=changed.slice();

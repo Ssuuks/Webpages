@@ -73,7 +73,9 @@ async function pixels(entry){
   const {data}=g.getImageData(0,0,w*8,w);
   for(let i=3;i<data.length;i+=4)if(data[i]!==0&&data[i]!==255)throw new Error('Nonbinary sprite alpha: '+entry.id);
   if (entry.group==='enemy' && entry.id==='grunt') contrastGrunt(data);
-  if (entry.group==='boss-mid' && entry.id==='mid-mycelium') clearMyceliumMatte(data,w*8,c,dx,dy);
+  if (entry.group==='boss-mid' && entry.id==='mid-mycelium' && clearMyceliumMatte(data,w*8,c,dx,dy)) {
+    finishMyceliumContour(data,w*8,c,dx,dy);
+  }
   // Record ink, not transparent cell dimensions. Boss projection is defined
   // by the body silhouette; normalizing once keeps every pose the same scale.
   let inkHeight, inkTop, inkBottom;
@@ -201,4 +203,60 @@ export function clearMyceliumMatte(data, stride, cell, dx, dy) {
   }
   for(const [i,r,g,b] of rim)data.set([r,g,b],i);
   return clear.length+fringe.length;
+}
+
+// Retouch the existing pose after matte cleanup. Ink never extends its alpha.
+export function finishMyceliumContour(data,stride,cell,dx,dy) {
+  if(cell!==94)return null;
+  const directions=[[1,0],[-1,0],[0,1],[0,-1]],stats=[];
+  for(let frame=0;frame<8;frame++){
+    const left=frame*(stride/8)+dx;
+    const index=(x,y)=>((dy+y)*stride+left+x)*4;
+    const solid=(x,y)=>x>=0&&x<cell&&y>=0&&y<cell&&data[index(x,y)+3]===255;
+    const hits=(x,y)=>directions.reduce((n,[u,v])=>n+Number(solid(x+u,y+v)),0);
+    const trim=[];
+    for(let y=1;y<cell-1;y++)for(let x=1;x<cell-1;x++){
+      if(!solid(x,y))continue;
+      const i=index(x,y),[r,g,b]=data.subarray(i,i+3);
+      const adjacent=hits(x,y);
+      if(adjacent>=3)continue;
+      let around=0;
+      for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++)around+=Number(solid(x+u,y+v));
+      if(adjacent===0&&around===1 || (y>=43&&b>=142&&r-b<=41&&around<=5))trim.push(i);
+    }
+    for(const i of trim)data.fill(0,i,i+4);
+    const light=(x,y)=>{
+      const i=index(x,y);return (54*data[i]+183*data[i+1]+19*data[i+2])/256;
+    };
+    const rim=[],seams=[];
+    for(let y=1;y<cell-1;y++)for(let x=1;x<cell-1;x++){
+      if(!solid(x,y))continue;
+      const n=hits(x,y), l=light(x,y), i=index(x,y);
+      if(n<4){
+        // Ink the actual exposed face, not the transparent gaps around it.
+        if(l>=80&&n>=2&&directions.some(([u,v])=>solid(x+u,y+v)&&hits(x+u,y+v)<4))
+          rim.push(i);
+        continue;
+      }
+      if(l<52||l>145)continue;
+      let strongest=0;
+      for(const [u,v] of directions){
+        const difference=light(x+u,y+v)-l;
+        if(difference<34||light(x-u,y-v)<l-14)continue;
+        const agrees=sign=>{
+          const ax=x-v*sign,ay=y+u*sign;
+          return solid(ax,ay)&&hits(ax,ay)===4&&light(ax+u,ay+v)-light(ax,ay)>=27;
+        };
+        if(agrees(-1)&&agrees(1))strongest=Math.max(strongest,difference);
+      }
+      if(strongest)seams.push([i,strongest]);
+    }
+    seams.sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+    const darken=(i,k)=>{for(let q=0;q<3;q++)data[i+q]=Math.round(data[i+q]*k);};
+    for(const i of rim)darken(i,.60);
+    const inside=Math.min(seams.length,60);
+    for(let j=0;j<inside;j++)darken(seams[j][0],.76);
+    stats.push({trim:trim.length,rim:rim.length,inside});
+  }
+  return stats;
 }
