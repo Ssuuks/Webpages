@@ -60,6 +60,22 @@
 | 적 | [적 생성과 해금](../../../assets/core.js#L618) → [`bfoe:` 세션 투영](../../../assets/battle/campaign-session.js#L44) → [기본/정예 렌더](../../../assets/render.js#L3413). 일반·회복형 좀비의 교체 근거는 [#550](https://github.com/Ssuuks/Webpages/pull/550). | 기본·정예 모두 로딩된 도트가 있으면 평상시와 공격 예고·도약·피격에 같은 시트를 사용한다. 굴러가는 드럼은 별도 오브젝트 렌더 경로. 카탈로그 18종이 C01 115판에 모두 자연 출현한다는 뜻은 아니다. |
 | 장애물·배경 | [판의 장애물·상자/포로상자](../../../assets/battle/campaign-session.js#L46) → [필드 표시](../../../assets/pix/bg3-field-art.js), 배경은 [HD3 지역 레이어](../../../assets/pix/bg3-source.js)와 [길·안개](../../../assets/pix/ground.js), [노변 아트](../../../assets/pix/bg3-field-scenery.js). | [상자 알파 합성·피격](../../../assets/render.js#L2299)은 충돌/보상 로직과 분리. [#554](https://github.com/Ssuuks/Webpages/pull/554)의 L4 화면 근거와 달리 피격 번쩍임은 별도 실화면 확인 대상. |
 
+
+## 편성·합류·VN·전투: 같은 영웅 키가 불러오는 다른 아트
+
+정본 키 사례: 모루 `fox` ↔ 저장·편성 `mate:fox` ↔ 전투 `bhero:fox` ↔ 뒤에서 그리는 시트 `hero_fox`. 파일을 바꿀 때 **키를 유지하는 것**과 **모든 표현이 한 파일에서 자동 갱신되는 것**은 다르다. [11인 승인 SD와 작업 산출물 색인](heroes-index.md)을 원장으로 유지한다.
+
+| 화면 | 실제 연결·대체 경로 |
+| --- | --- |
+| 훈련소 **영웅·편성**, 출격 카드 **전투 정비** | [숙소의 슬롯·목록·상세](../../../assets/matesview.js#L230-L327)와 [출격 정비 선택](../../../assets/main.js#L2346-L2360)은 같은 [`formationFaceEl`](../../../assets/main.js#L889-L903)을 쓴다. [출격 요약 칩](../../../assets/main.js#L2422-L2431)도 같은 경로다. 작은 슬롯·목록은 [`VN_STILLS`](../../../assets/vn-pose.js#L1-L10) 정본을 `FORMATION_HEAD_INSETS`로 머리 중심 크롭하고, 상세는 크롭하지 않는다. [브라우저의 크롭 지원 스타일](../../../assets/settlement.css#L1163-L1185), [로딩 중/실패 시 대체 얼굴](../../../assets/settlementart.js#L122-L140)은 별도다. |
+| 대장 선택과 실제 출격 | 두 메뉴는 화면이 달라도 [M02 `set-lead`/`toggle-support`](../../../assets/domain/roster.js#L291-L305)로 같은 덱을 바꾼다. 미보유·파견·지원 잠금/정원 제약이 있고 대장과 지원엔 중복 넣을 수 없다. [`heroForRun`](../../../assets/main.js#L881-L887)이 해금·레벨·성급을 확인한 뒤 [세션](../../../assets/battle/campaign-session.js#L193-L202)에 `bhero:`와 `bsupport:`로 전달한다. 이미지 크롭은 저장 또는 전투 능력에 영향이 없다. |
+| 편성 **상세의 합류 영상** | [`formationClip` 및 재생 버튼](../../../assets/settlementart.js#L113-L185)은 [`JOIN_SCENE_MOTION`](../../../assets/join-art.js#L15-L34)을 먼저, 없으면 `JOIN_ART.motion`을 쓴다. 실제 등록은 뭉치·모루·이슬·영차 4명. 모루는 640px 기준 아래 120px을 제외한다. 저사양·동작 줄이기·영상 없음에서는 정지 초상. 상세에서 눌러야 한 번 재생되며 화면을 닫거나 탭을 숨기거나 로딩이 실패하면 정지 상태로 돌아간다. |
+| **합류 알림 카드** | [`openJoin`/확인 경로](../../../assets/main.js#L1267-L1325): 합류 VN을 먼저 처리하고, [`presentJoinArt`](../../../assets/join-art.js#L36-L44)는 `JOIN_ART.still`을 읽는다. 카드 자체 자동 클립은 [`createJoinPresentation`](../../../assets/join-art.js#L47-L65)가 `JOIN_ART.motion`만 읽는다(이슬·영차). 뭉치·모루의 VN 영상 및 상세 재생과 같은 동작이 아니다. 모루의 소유는 전투 정산에서 부여되며, 카드 확인은 N03 수령 알림 확인이다. |
+| **VN의 정지 포즈·CG·화자** | [`poseVisual`](../../../assets/vn-pose.js#L24-L36)이 해당 장면의 표현을 적용하고, 명시 CG·모션·별도 배역은 보존한다. [제품 렌더러](../../../assets/vn-player.js#L241-L273)는 배경·CG/좌우 인물을 구분한다. [현재 2인 배치](../../../assets/vn-player.css#L29-L44)는 좌우 20/80%, 너비 상한 85%, 뭉치 1.09배. 발화자만 [앞 레이어·밝기 강조](../../../assets/vn-player.js#L367-L375), [이름 옆 색](../../../assets/vn-player.js#L416-L421)으로 구분한다. 색은 [이름 옆 3px 표식](../../../assets/vn-player.css#L58-L60)이며, 전용 통신창이나 카메라 이동 규칙을 뜻하지 않는다. |
+| **전투의 대장·지원 얼굴** | [11인 SD 입력 manifest](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json)와 실제 [제품 도트 9인 등록](../../../assets/pix/bg3-source.js#L43-L55)은 별개. [모루 도트](../../../assets/pix/hero64/fox.js)는 `hero_fox`로 등록돼 [`HERO_ART.fox.back`](../../../assets/pix/art.js#L796-L810) → [`drawHero`](../../../assets/render.js#L4354-L4394)가 이동/스킬/패배 등 프레임을 고른다. [지원 발동 얼굴](../../../assets/render.js#L4328-L4350)은 별개 아틀라스 얼굴로, 이미 준비됐을 때만 그린다. 으뜸·딸깍은 정지 초상과 도트 파일이 있으나 본편 기본 9인 등록에는 없다. [Lab 이전 비교 `heroDot=0`](../../../testlab/combat.js#L23-L24)은 [본편 `battleArt=legacy`/`hd=0`](../../../assets/main.js#L101)과 범위가 다르다. |
+
+검증 경계: 본편 레지스트리에서 정지 초상 11인, 합류 카드 정지 9인, 상세 영상 4인, 전투 도트 등록 9인을 확인했다. [편성 초상 단위 시험](../../../tests/ar-formation-art/unit.mjs)은 공통 정본·크롭·정지/재생 분기를 확인한다. 새 정본을 적용할 때 VN 정지/표정·합류 정지와 모션·후면 도트/지원 얼굴은 각각 어느 경로를 갱신할지 위 표에서 확인한다. 한 장을 교체해서 네 경로가 자동 갱신되는 구조는 아니다.
+
 ## 전투 중 병력 숫자판
 
 현재 병력은 [전투 뷰 `squad.n`](../../../assets/battle/campaign-view.js)에서 읽어 [렌더러 `drawCount` / `squadCountBadge`](../../../assets/render.js)로 표시한다. 흔들림 없는 병사 발 위치와 그려진 대열 폭을 기준으로 앞쪽 병사 옆에 붙이고, 화면 가장자리·스킬 버튼·선택한 게이트 숫자가 막으면 반대쪽을 고려한다. 아래에는 별도 표시를 추가하지 않는다. 탄·병력·전투 판정에는 영향을 주지 않으며 상단 보스 체력판과는 별도다.
