@@ -75,7 +75,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     }) },
     foes:st.foes.active.flatMap(f=>{
       const e=byId.get(f.l2);
-      return e?.alive?[{id:f.id,def:f.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,r:e.r,speed:e.moveSpeed}]:[];
+      return e?.alive?[{id:f.id,def:f.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,r:e.r,speed:e.moveSpeed,...(f.mv?.k==='burrow'?{burrowed:true}:{})}]:[];
     }),
     activity:{...st.stats.activity,spPk:{...st.stats.activity.spPk},down:{...st.stats.activity.down},spawned:start,
       kb},

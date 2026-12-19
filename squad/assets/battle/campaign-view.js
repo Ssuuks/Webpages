@@ -94,7 +94,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     if(c)c.v=Math.floor(g.value-(p.drain[g.row+':'+g.cell]??0)+1e-9);
   }
   screen.foes=p.foes.map(o=>{const id=tail(o.def);return {id:o.id,kind:normal.has(id)?id:'grunt',
-    ...(normal.has(id)?{}:{elite:id}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:-9,seed:o.id};});
+    ...(normal.has(id)?{}:{elite:id}),...(id==='mole'?{up:!o.burrowed}:{}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:-9,seed:o.id};});
   screen.saws=[];screen.props=[];
   for(const o of p.field.props){
     if(o.def==='bprop:saw'){screen.saws.push({id:o.id,x:o.x,z:o.z,w:o.halfX,spd:0,dir:1,xa:o.x,xb:o.x});continue;}

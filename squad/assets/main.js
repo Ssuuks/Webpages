@@ -65,7 +65,7 @@ import { labInfo } from './lab.js';
 import { createFieldView } from './fieldview.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
-import { SRC_NAME, LOSS_NAME } from './playlog.js';
+import { SRC_NAME, LOSS_NAME, recentDamageShares } from './playlog.js';
 import { levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
@@ -226,7 +226,7 @@ const upgOf = (id) => upgLv(data, id);
 const finSum = () => finLv(data, 'start') + finLv(data, 'fire') + finLv(data, 'coin');
 /* 강화 · 영웅 상한의 상태(57절 상한 단계 — store.capStage)는 마을 점과 함께 읽으려고 town.js에 있다 */
 const upgInfo = (u) => upgState(data, u.id);
-const heroLimit = () => heroLimitOf(data);
+const heroLimit = () => presettled() ? { ...heroLimitOf(data), cap: 1, settlementLocked: true } : heroLimitOf(data);
 /* 다음 상한 단계를 여는 조건(강화·영웅 화면 한 줄 — kind: 'upg' · 'hero'). 단계 2: 최종은 2회차 엔딩 하나로, 올 별3은 중간 단계(57.7). 최종이면 '' */
 function nextCapText(stage, kind) {
   const unit = (v) => (kind === 'hero' ? `Lv${v}` : `${v}단계`);
@@ -484,6 +484,7 @@ function show(id) {
   townView.setActive(id === 'scrTown');
   renderVillageTabs(id, townSceneVisible);
   $('hud').dataset.battle = s?.mode === 'raid' ? 'raid' : '';
+  $('btnPause').hidden = mode !== 'play' && mode !== 'pick';
   $('hud').hidden = townSceneVisible || !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
   if(!['play','pause','pick'].includes(mode)){$('hudBossNear').hidden=true;$('hudLiveStatus').hidden=true;}
   const touch = mode === 'play';
@@ -520,7 +521,9 @@ function enterGame() {
     return;
   }
   if (stale && stale.kind === 'battle' && !usableRun(stale)) discardUnusable().then(() => { if (mode === 'title') renderTitle(); });
-  goTitle(false, true);
+  goTitle(true);
+  // Resume a saved VN before offering hub navigation; an incidental menu tap must not inherit its sortie callback.
+  nextJoinNotice(true);
   armHistory();
 }
 function goTitle(deferStory = false, deferOptionalOnBoot = false) {
@@ -1233,7 +1236,7 @@ function openJoin(id, {storyReady=false} = {}) {
   if (!receipt || !el.hidden || !HEROES[id]) return false;
   // Mungchi's clip belongs to the authored VN, not the receipt UI.
   // The ordinary card continues to own acknowledgement.
-  if (id==='mungchi' && !storyReady &&
+  if (!storyReady &&
       story.playWhere({kind:'event',event:'join:'+id},()=>openJoin(id,{storyReady:true}))) return true;
   const H = HEROES[id];
   $('joinName').textContent = MATES[id]?.name || H.name;
@@ -1669,7 +1672,9 @@ async function checkImport() {
   $('bkCompare').hidden = true;
   pendingImport = null;
   try {
-    const text = await decodeBackupCode($('bkInput').value);
+    const code = $('bkInput').value.trim();
+    if (!code) throw new BackupCodeError('백업 코드를 입력해 주세요.', 'empty');
+    const text = await decodeBackupCode(code);
     const peek = peekBackup(text);
     if (!peek || !peek.game) throw new BackupCodeError('코드를 읽지 못했어요.', 'decode');
     let d;
@@ -1979,8 +1984,9 @@ function startLevel(L, opts = {}) {
   $('hudLbl').textContent = '레벨';
   const tg = fillCard(L);
   const hasQuest = fieldView.renderCard(data, runCycle, L);
-  $('cardQuestBack').hidden = !hasQuest;
+  $('cardQuestBack').hidden = !(hasQuest || opts.holdCard);
   $('cardQuestBack').dataset.back = opts.back || 'title';
+  $('cardQuestBack').textContent = hasQuest ? '돌아가기' : '지역 선택으로';
   $('cardGoal').textContent = '준비 중…';
   $('cardHero').hidden = true;
   $('cardGo').classList.add('off');
@@ -2247,9 +2253,10 @@ function renderLog() {
   const list = $('logList'); list.textContent = '';
   for (const x of log.slice(-15).reverse()) {
     const li = document.createElement('li');
-    const d = x.death ? `${lossName((x.death.sub ? `${x.death.cause}:${x.death.sub}` : x.death.cause) + (x.death.arena ? '@boss' : ''))} — ${x.mode === 'endless' ? `${x.death.seg}구간` : `레벨 ${x.L}`}` : x.won ? '승리' : x.quit ? '그만둠' : '-';
+    const d = x.death ? `${lossName((x.death.sub ? `${x.death.cause}:${x.death.sub}` : x.death.cause) + (x.death.arena ? '@boss' : ''))} — ${x.mode === 'endless' ? `${x.death.seg}구간` : `레벨 ${x.L}`}` : x.won ? '승리' : x.quit ? '그만둠' : x.outcome === 'lost' || x.won === false
+      ? (CAUSE[x.cause]?.[0] ?? '전멸 · 상세 원인 기록 없음') : '결과 기록 없음';
     const g = x.gun ? `${GUNS[x.gun.split(':')[0]] ? GUNS[x.gun.split(':')[0]].name : x.gun} ★${x.star}` : '';
-    const top = Object.entries(x.dmg || {}).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => `${srcName(k)} ${Math.round(v)}%`).join(' · ');
+    const top = recentDamageShares(x.dmg).map(([k,v]) => `${k === null ? '기타' : srcName(k)} ${v}%`).join(' · ');
     li.textContent = `v${x.v} · ${x.mode === 'endless' ? `무한 보스 ${x.bosses}` : `레벨 ${x.L}${x.won ? ' 승' : ' 패'}`}${g ? ` · ${g}` : ''}${top ? ` · ${top}` : ''} · ${d}`;
     list.appendChild(li);
   }
@@ -4337,7 +4344,7 @@ async function finishNow(onWriteFailure) {
   if (leadId && MATES[leadId]) {
     const oldShout = HEROES[leadId]?.skill?.shout || HEROES[leadId]?.line || PETS[leadId]?.line || MATE_LINES[leadId]?.call || '';
     const shout = shoutOf(data, leadId) || oldShout;
-    if (shout) lines.push(['스킬 외침', `${MATES[leadId].name}: “${shout}”`]);
+    if (shout && (facts.heroUses ?? st.stats.heroUses) > 0) lines.push(['스킬 외침', `${MATES[leadId].name}: “${shout}”`]);
     if (won) {
       const line = winLine(data, leadId);
       if (line) lines.push(['인연', `${MATES[leadId].name}: ${line}`]);
@@ -4356,7 +4363,7 @@ async function finishNow(onWriteFailure) {
   // 레벨은 그 무렵 흔한 강화를 단 사람에 맞춰 두었다 — 강화가 모자라서 졌을 수 있으면 알려 준다
   const gg = won ? null : gearGap(L, cyc);
   const affordable = canAffordUpg();
-  if (gg && gg.below.length && affordable) {
+  if (gg && gg.below.length && affordable && !presettled()) {
     const tip = document.createElement('span');
     tip.className = 'gear-tip';
     tip.textContent = `${gg.below.join('·')} 강화가 이 레벨 권장보다 낮아요. 강화하고 다시 하면 훨씬 수월해요.`;
@@ -4386,7 +4393,7 @@ async function finishNow(onWriteFailure) {
   $('resUpg').hidden = beforeVillage;
   // Restore the existing result action, distinct from the immediate next-level action.
   $('resMenu').hidden = beforeVillage && (firstSettle || lastWin);
-  $('resMenu').firstChild.textContent = beforeVillage ? (won && L === 5 ? '출격 준비 · 대장 선택' : '출격 화면으로') : '마을로';
+  $('resMenu').firstChild.textContent = beforeVillage ? (won && L === 5 ? '출격 준비 · 대장 선택' : '출격 준비') : '마을로';
   showHudCoins(data.coins);
   hudCache = '';
   markTownDot();
@@ -4496,14 +4503,15 @@ function updateHeroUi() {
   const btn = $('skillBtn');
   const h = s && s.hero;
   if (!h || mode !== 'play') return;
-  const st = h.act > 0 ? 'active' : h.charge >= 1 ? 'ready' : 'charge';
+  const ready = brFor(s)?.facts().hero?.ready ?? (h.charge >= 1 && h.cd <= 0 && h.act <= 0);
+  const st = h.act > 0 ? 'active' : ready ? 'ready' : h.cd > 0 ? 'cooldown' : 'charge';
   const p = h.act > 0 ? h.act / (h.T || 1) : h.charge;
   btn.style.setProperty('--p', p.toFixed(3));
   if (st !== skillState) {
     skillState = st;
     btn.classList.toggle('ready', st === 'ready');
     btn.classList.toggle('active', st === 'active');
-    $('skillLbl').textContent = st === 'ready' ? '준비!' : st === 'active' ? '발동 중' : HEROES[h.id].skill.name;
+    $('skillLbl').textContent = st === 'ready' ? '준비!' : st === 'active' ? '발동 중' : st === 'cooldown' ? '재사용 대기' : HEROES[h.id].skill.name;
   }
 }
 function updateSpChips() {
@@ -4862,6 +4870,7 @@ on('infoOk', () => { sfx.click(); closeInfo(); });
 $('infoPop').addEventListener('click', (e) => { if (e.target === $('infoPop')) closeInfo(); });
 $('tTag').textContent = LORE.title;   // 93절: 타이틀 한 줄(세계관)
 on('setStory', () => { sfx.click(); notice('숫자부대 이야기', LORE.prologue, [{ label: '닫기', primary: true }]); });   // 93절
+on('logClose', () => $('scrLog').querySelector('[data-back]').click());
 on('setLog', () => { sfx.click(); $('scrLog').querySelector('[data-back]').dataset.back='set'; mode = 'log'; logVer = PATCH.ver; renderLog(); show('scrLog'); armHistory(); });
 on('logAll', () => { sfx.click(); logVer = logVer ? '' : PATCH.ver; renderLog(); });
 on('logCopy', () => {
@@ -4909,13 +4918,15 @@ on('skillBtn', () => pressSkill());
 function pressSkill() {
   if (mode !== 'play') return;
   const h = s && s.hero;
-  if (h && h.charge < 1 && h.act <= 0) {
+  if (!h || h.act > 0 || guideHold || modalOpen()) return;
+  const ready = brFor(s)?.facts().hero?.ready ?? (h.charge >= 1 && h.cd <= 0);
+  if (!ready) {
     sfx.deny();
     const btn = $('skillBtn');
     btn.classList.remove('nope');
     void btn.offsetWidth;
     btn.classList.add('nope');
-    tip('skillWait', '주황 고리가 다 차면 쓸 수 있어요');
+    tip('skillWait', h.cd > 0 ? '재사용 대기가 끝나면 쓸 수 있어요' : '스킬이 준비되면 쓸 수 있어요');
     return;
   }
   skillPressed = true;
@@ -4951,7 +4962,7 @@ on('pSaveQuit', () => {
   if (isRaid()) { toast(run.fix ? '복구 의뢰는 언제든 다시 할 수 있어요' : '행렬은 아직 마을 앞에 있어요', 2000); goTitle(); return; }
   const saved=saveRunNow();
   Promise.resolve(saved||{ok:false}).then((r)=>{
-    toast(r.ok && storageMode()==='ok' ? '저장했어요. 출격 화면 또는 마을에서 이어 할 수 있어요.' : '저장하지 못했어요. 마지막으로 저장된 자리부터 이어 할 수 있어요.',2600);
+    toast(r.ok && storageMode()==='ok' ? (presettled() ? '저장했어요. 출격 화면에서 이어 할 수 있어요.' : '저장했어요. 출격 화면 또는 마을에서 이어 할 수 있어요.') : '저장하지 못했어요. 마지막으로 저장된 자리부터 이어 할 수 있어요.',2600);
     goTitle();
   });
 });

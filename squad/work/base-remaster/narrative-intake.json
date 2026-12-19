@@ -115,7 +115,7 @@
         "heading": "##### AP-BOSS-P01-L10",
         "until": "##### AP-BOSS-P02-L05",
         "regionId": "C1-P01",
-        "fingerprint": "66981ddbb77b1945"
+        "fingerprint": "a2d0143759f5cf19"
       },
       "runtime": {
         "title": "C1-P01 네임드 조우 뒤",
@@ -1328,7 +1328,7 @@
         "until": "**L5 승리 뒤 — 모루 실제 합류.**",
         "headingProsePrefix": "**EP2 — L5 휴게소 탈환.**",
         "regionId": "C1-P01",
-        "fingerprint": "e9441cf1a8eaabd6",
+        "fingerprint": "aa450f756f65a64b",
         "excludeLines": [
           ""
         ]
@@ -1508,18 +1508,33 @@
       "visuals": [
         {
           "background": "p01-shuttle",
+          "actors": []
+        },
+        {
+          "background": "p01-shuttle",
           "actors": [
             {
               "who": "mungchi",
               "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "urak",
+              "art": "fullbody.urak.vn.king",
+              "expression": "normal",
+              "slot": "right"
+            }
+          ]
+        },
+        {
+          "background": "p01-shuttle",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "serious"
-            },
-            {
-              "who": "urak",
-              "art": "fullbody.urak.vn.king",
-              "expression": "normal",
-              "slot": "right"
             }
           ]
         },
@@ -1547,45 +1562,17 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
         {
           "background": "p01-shuttle",
           "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
             {
               "who": "urak",
+              "slot": "center",
               "art": "fullbody.urak.vn.king",
-              "expression": "normal",
-              "slot": "right"
-            }
-          ]
-        },
-        {
-          "background": "p01-shuttle",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p01-shuttle",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -13838,47 +13825,19 @@
       "visuals": [
         {
           "background": "p01-rest-stop",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
+          "actors": []
         },
         {
           "background": "p01-rest-stop",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
+          "actors": []
         },
         {
           "background": "p01-rest-stop",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
+          "actors": []
         },
         {
           "background": "p01-rest-stop",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "serious"
-            }
-          ]
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -13926,7 +13885,7 @@
               "who": "fox",
               "slot": "center",
               "art": "clean:fox",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -16396,8 +16355,8 @@
             {
               "who": "bori",
               "slot": "left",
-              "art": "clean:bori",
-              "expression": "serious"
+              "art": "fullbody.bori.vn.base",
+              "expression": "normal"
             }
           ]
         },
@@ -16407,7 +16366,7 @@
             {
               "who": "bori",
               "slot": "left",
-              "art": "clean:bori",
+              "art": "fullbody.bori.vn.base",
               "expression": "normal"
             },
             {
@@ -16430,7 +16389,7 @@
             {
               "who": "bori",
               "slot": "left",
-              "art": "clean:bori",
+              "art": "fullbody.bori.vn.base",
               "expression": "normal"
             }
           ]
