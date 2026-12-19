@@ -98,7 +98,9 @@ export function bossBand(cycle, L, tag = '', def = c1BossDef(L,cycle)) {
   if(mid) return { name: (tag==='hard'?'정예 ':'')+mid, kind:'중간보스', title:'지역 수문장', line:'' };
   if (nightBoss(cycle, L)) return { name: NIGHT_BOSS.name, kind: NIGHT_BOSS.kind, title: NIGHT_BOSS.title, line: NIGHT_BOSS.line };
   const boss = biomeOf(L).boss;
-  return boss ? { name: bossNameOf(L, tag), kind: boss.kind, title: boss.title, line: boss.line } : null;
+  // P01's two early Urak encounters share the proper name. 'hard' still drives the battle.
+  const p01Urak=cycle===1&&(L===5||L===10)&&(!def||def==='bboss:desert');
+  return boss ? { name: p01Urak?boss.name:bossNameOf(L, tag), kind: boss.kind, title: boss.title, line: boss.line } : null;
 }
 export function patName(cycle, L, k) {
   if (nightBoss(cycle, L) && NIGHT_BOSS.pat[k]) return NIGHT_BOSS.pat[k];

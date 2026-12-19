@@ -95,3 +95,16 @@ test('Boss HUD shows genuine charge progress and does not label ordinary stun as
   assert.equal(bossHudModel({...screen,boss:{...boss,stun:1},bossChargeBlockedUntil:2.5})[0].label,'돌진 저지!');
   assert.equal(bossHudModel({...screen,boss:{...boss,stun:1}})[0].label,'경직');
 });
+
+test('C1 L5/L10 Urak uses a proper name; legacy tiers, C2 and the final boss stay intact',async()=>{
+  const {bossBand}=await import('../../assets/chronicle.js');
+  const {levelTag}=await import('../../assets/core.js');
+  for(const l of [5,10]){
+    assert.equal(levelTag(l,1).tag,'hard');
+    assert.equal(bossBand(1,l,'hard').name,'우락이');
+    assert.equal(bossBand(1,l,'hard',null).name,'우락이');
+    assert.equal(bossBand(2,l,'hard').name,'정예 우락이');
+  }
+  assert.equal(bossBand(1,15,'super').name,'대왕 우락이');
+  assert.equal(bossBand(1,20,'hard').name,'정예 빙수');
+});
