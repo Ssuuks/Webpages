@@ -16,6 +16,8 @@ const query=new URLSearchParams(location.search);
 for(const id of fields){const el=$(id);if(!query.has(id))continue;if(el.type==='checkbox')el.checked=query.get(id)==='1';else if(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===query.get(id)&&!o.disabled))el.value=query.get(id);}
 const pilotMode=$('pilot').checked;
 const legacyProduct=query.get('battleArt')==='legacy';
+const inkMode=query.get('bg3Lines');
+const compareUninked=inkMode==='0';
 const heroesMode=pilotMode&&query.get('bg3Heroes')==='1';
 const hero64Mode=pilotMode&&query.get('bg3Hero64')==='1';
 const heroDotOff=query.get('heroDot')==='0';   // 영웅 도트(전투 영웅 9명) 끄기: 예전 도트와 비교
@@ -32,7 +34,7 @@ const read=()=>Object.fromEntries(fields.map(id=>[id,$(id).type==='checkbox'?$(i
 const pilotVfx=pilotMode&&query.get('bg3Vfx')!=='0';
 const preparedWeapon=normalizeConfig(read()).weapon;
 const preparedShotgun=needsShotgunSource(preparedWeapon,pilotVfx);
-function writeQuery(){const url=new URL(location.href);url.search='';for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));if(legacyProduct)url.searchParams.set('battleArt','legacy');if(bg3Field)url.searchParams.set('bg3Field','1');if(ranksMode&&$('pilot').checked)url.searchParams.set('bg3Ranks','1');if(heroesMode&&$('pilot').checked)url.searchParams.set('bg3Heroes','1');if(hero64Mode&&$('pilot').checked)url.searchParams.set('bg3Hero64','1');if(bg3Foe&&$('pilot').checked)url.searchParams.set('bg3foe','1');if(bg3Boss&&$('pilot').checked)url.searchParams.set('bg3boss','1');if(query.has('bg3Vfx'))url.searchParams.set('bg3Vfx',query.get('bg3Vfx'));if(query.has('heroDot'))url.searchParams.set('heroDot',query.get('heroDot'));if(uxMode&&$('pilot').checked)url.searchParams.set('bg3ux','1');history.replaceState(null,'',url);return url.href;}
+function writeQuery(){const url=new URL(location.href);url.search='';for(const [k,v] of Object.entries({...read(),...normalizeConfig(read())}))url.searchParams.set(k,typeof v==='boolean'?(v?'1':'0'):String(v));if(legacyProduct)url.searchParams.set('battleArt','legacy');if(inkMode==='0'||inkMode==='1')url.searchParams.set('bg3Lines',inkMode);if(bg3Field)url.searchParams.set('bg3Field','1');if(ranksMode&&$('pilot').checked)url.searchParams.set('bg3Ranks','1');if(heroesMode&&$('pilot').checked)url.searchParams.set('bg3Heroes','1');if(hero64Mode&&$('pilot').checked)url.searchParams.set('bg3Hero64','1');if(bg3Foe&&$('pilot').checked)url.searchParams.set('bg3foe','1');if(bg3Boss&&$('pilot').checked)url.searchParams.set('bg3boss','1');if(query.has('bg3Vfx'))url.searchParams.set('bg3Vfx',query.get('bg3Vfx'));if(query.has('heroDot'))url.searchParams.set('heroDot',query.get('heroDot'));if(uxMode&&$('pilot').checked)url.searchParams.set('bg3ux','1');history.replaceState(null,'',url);return url.href;}
 const compare=$('compareArt');
 if(legacyProduct)compare.textContent='HD3 코드 도트로 돌아가기';
 compare.onclick=e=>{
@@ -117,7 +119,12 @@ try{
     sheets:{[pilotBoss.sheet]:art},
     previewBoss:{[selectedBoss]:{sheet:pilotBoss.sheet,base:pilotBoss.base,roles}},
   }:{};
-  const pixelGrid=!bg3Mode&&!legacyProduct&&query.get('pixelGrid')==='1'?await (await import('./pixel-grid/adapter.js')).loadPixelGrid():null;
+  let pixelGrid;
+  if(!bg3Mode&&!legacyProduct&&compareUninked){
+    const {createNativePixelGrid}=await import('../assets/pix/bg3-native-roster.js');
+    pixelGrid=createNativePixelGrid({decorateFrame:null});
+  }
+  // Leave it undefined otherwise so Lab and the game both use the same native roster.
   renderer=bg3Mode?createBG3Renderer(cv,pilotMode,{...opts,weapon:preparedWeapon,sheets:{...rankSources,...heroSources,...opts.sheets,...foeSources},previewFoeKeys:Object.keys(foeSources),decorateSource:field?.withBG3Field,gateRail:field?.fieldGateRail}):hdSource?createRenderer(cv,{hdSource}):createProductBattleRenderer(cv,{legacy:legacyProduct,productVfx:query.get('bg3Vfx')!=='0',heroDot:!heroDotOff,pixelGrid});renderer.setBossBand(bossBand);artView();resize();new ResizeObserver(resize).observe($('frame'));content=labContent;
   // Readiness can take longer on a phone. Keep the status and recovery link
   // visible rather than leaving an apparently broken disabled launch button.

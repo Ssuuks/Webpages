@@ -1,0 +1,95 @@
+"""Mobile Chromium integration: native shared art gallery, size bindings and spinning saw."""
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+base = os.getenv("SQUAD_URL", "http://127.0.0.1:8060/squad/").rstrip("/")
+out = Path(os.getenv("BG3_REVIEW_DIR", "bg3-review"))
+out.mkdir(parents=True, exist_ok=True)
+errors = []
+watch_saw = """
+window.__sawFrames = [];
+const draw = CanvasRenderingContext2D.prototype.drawImage;
+CanvasRenderingContext2D.prototype.drawImage = function(img,...args) {
+  if(img.width===768 && img.height===48 && args.length===8 && args[2]===48 && args[3]===48) {
+    window.__sawFrames.push([args[0]/48,args[4]+args[6]/2,args[5]+args[7]]);
+  }
+  return draw.call(this,img,...args);
+};
+"""
+
+def launch_lab(page, query):
+    page.goto(f"{base}/testlab/index.html?hdArt=1&hold=1&{query}")
+    page.wait_for_function("window.__bg3Lab?.()?.paused && document.getElementById('status').textContent.startsWith('실행')", timeout=60000)
+
+def new_context(browser, width, height, reduced="no-preference"):
+    ctx = browser.new_context(viewport={"width":width,"height":height},
+        device_scale_factor=2,is_mobile=True,has_touch=True,service_workers="block",
+        reduced_motion=reduced)
+    page = ctx.new_page()
+    page.on("pageerror",lambda e:errors.append(str(e)))
+    page.route("https://fonts.googleapis.com/**",lambda r:r.fulfill(status=200,content_type="text/css",body=""))
+    return ctx,page
+
+with sync_playwright() as pw:
+    args={}
+    if os.getenv('BG3_CHROMIUM'): args['executable_path']=os.environ['BG3_CHROMIUM']
+    browser = pw.chromium.launch(**args)
+    for width,height in [(320,568),(360,640),(390,844)]:
+        ctx,page = new_context(browser,width,height)
+        page.goto(f"{base}/testlab/bg3-lines.html")
+        page.wait_for_function("document.querySelectorAll('#cards figure').length===44",timeout=60000)
+        assert page.locator('#status').inner_text().startswith('44/44')
+        for id in ('cannon','cart','mole','bomb'):
+            c=page.locator('figure').filter(has_text=f'enemy {id}')
+            assert c.count()==1
+            c.screenshot(path=str(out/f'{width}px-gallery-{id}.png'))
+        # Gallery's default pixels are independently compared to default product
+        # source pixels by the native roster tests; here verify all four actually draw.
+        for id in ('cannon','cart','mole','bomb'):
+            launch_lab(page,f"scenario=foe&level=6&foe={id}&foeCount=4&troops=18")
+            # A configured enemy is a staged spawn; the paused tick-0 view can be empty.
+            # Wait for the authored sheet, then advance the real session while collecting
+            # actual draws rather than waiting on a paused simulation.
+            key='bg3_px_enemy_'+id
+            page.wait_for_function(
+                "key=>window.__bg3Lab?.()?.hd?.baked.includes(key)",
+                arg=key,timeout=45000)
+            seen=page.evaluate("""key=>{
+              for(let i=0;i<=180;i++){
+                if(window.__bg3Lab?.()?.info?.pixelGridDrawn.includes(key))return true;
+                document.getElementById('step').click();
+              }
+              return false;
+            }""",key)
+            assert seen, (width,id,page.evaluate("""()=>{const v=window.__bg3Lab();return {
+              tick:v.display.tick, foes:v.view.foes.map(f=>f.def), drawn:v.info.pixelGridDrawn,
+              failed:v.hd.failed};
+            }"""))
+            info=page.evaluate("window.__bg3Lab().info")
+            assert info['graphics']=='hd3' and info['squad']['displayScale']==1,info
+            page.locator('#cv').screenshot(path=str(out/f'{width}px-product-{id}.png'))
+        ctx.close()
+        print(width,'gallery 44 + default-rendered native cannon/cart/mole/bomb PASS',flush=True)
+    for reduce in ("no-preference","reduce"):
+        ctx,page=new_context(browser,390,844,reduce)
+        page.add_init_script(watch_saw)
+        launch_lab(page,"scenario=stage&level=6&speed=4&auto=1&troops=205")
+        page.locator('#pause').click()
+        page.wait_for_function("window.__sawFrames?.length>=12",timeout=60000)
+        frames=page.evaluate("window.__sawFrames")
+        phases={f[0] for f in frames}
+        assert len({round(f[1],2) for f in frames})>1, 'left/right travel must still occur'
+        if reduce=="reduce":
+            assert phases=={0},phases
+        else:
+            assert len(phases)>=3,phases
+        page.locator('#pause').click()
+        page.locator('#cv').screenshot(path=str(out/f'390px-saw-{reduce}.png'))
+        before=page.evaluate("window.__bg3Lab().display.tick")
+        page.wait_for_timeout(200)
+        assert before==page.evaluate("window.__bg3Lab().display.tick")
+        print('L6 saw:',reduce,'phase count',len(phases),'moving on its track; pause stops the tick',flush=True)
+        ctx.close()
+    browser.close()
+assert not errors, errors
