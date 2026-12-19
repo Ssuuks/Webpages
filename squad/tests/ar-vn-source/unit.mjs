@@ -81,7 +81,10 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
  assert.ok(!text('p01_ep2').includes('다음엔 네가 앞장서'));
  assert.equal(scene('join_fox').trigger,'event');
  assert.ok(scene('join_fox').condition.children.some(x=>x.metric?.kind==='trigger-event'&&x.value==='join:fox'));
- assert.ok(text('join_fox').includes('다음엔 네가 앞장서'));
+ const foxJoin=scene('join_fox').frames;
+ assert.match(foxJoin.at(-2).text,/그럼 저도 갈게요/);
+ assert.equal(foxJoin.at(-1).who,'mungchi');
+ assert.equal(foxJoin.at(-1).text,'좋아! 같이 가자, 모루.');
  assert.equal(scene('p01_ep3').trigger,'card');
  assert.ok(text('p01_ep3').includes('길 좀 열어 주세요'));
  assert.ok(!text('p01_ep3').includes('부대는 고개 보건소'));

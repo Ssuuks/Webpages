@@ -45,7 +45,7 @@ export const SELECT = [
   ['좀비 걷기 속도', "f.kind === 'runner' ? 12 : f.kind === 'brute' ? 5 : 7", '달리기 12fps, 거구 5fps, 그 밖 7fps'],
   ['독침 예고', 'f.cd < 0.12 ? T[2] : f.cd < 0.23 ? T[1] : T[0]', '쏘기 0.35초 전부터 tell 0→1→2(시트 2→3→4)'],
   ['좀비 달려듦', "f.foe === 'brute' ? FR.brute.lunge[0] : FR.foe.lunge[u > 0.5 ? 1 : 0]", '거구는 1번 하나, 그 밖은 4→5'],
-  ['철창 병과 머리', 'drawCageHead(kind, cx, above)', '철창 HP 위에 기존 정면 도트 기반 고정 아이콘'],
+  ['철창 병과 머리', 'drawCageHead(kind, cx, above)', '철창 HP 위에 승인된 병과별 정면 SD에서 얼굴·모자만 잘라낸 전용 머리 표식'],
   ['보스 걷기', 'time * 4 * (b.enraged ? 1.25 : 1)', '4fps(격노 5fps)'],
   ['톱날 회전', "atlas.draw(ctx, 'saw', ((time * 30) | 0) & 3", '30fps'],
   ['굴러오는 통', '((Math.floor(-p.z / 0.1) % 4) + 4) % 4', '굴러온 거리 0.1m마다 다음 프레임(시간이 아니라 거리)'],
