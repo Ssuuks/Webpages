@@ -31,7 +31,7 @@ export function projectileLook(b,shape=0){
   const def=tail(b.sourceDef), ability=tail(b.ability);
   if(b.source==='body'){
     if(def==='shotgun')return 'pellet';
-    if(def==='marksman')return 'sniper';
+    if(def==='rifle'||def==='marksman')return 'sniper'; // canonical bweapon:rifle is the marksman roster key
     return ['rifle','heavy','heavy','shell'][shape]??'rifle';
   }
   if(b.source==='hero'){

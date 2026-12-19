@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {BG3_FIELD_FILENAMES,createFieldArt,fieldAlphaBounds} from '../../assets/pix/bg3-field-art.js';
+import {BG3_FIELD_FILENAMES,createFieldArt,fieldAlphaBounds,cageHeadBadge} from '../../assets/pix/bg3-field-art.js';
 
 const make = (w,h,rect) => {
   const data=new Uint8ClampedArray(w*h*4);
@@ -26,4 +26,16 @@ test('clean visual fallback with no browser Image or with HD3 disabled', async (
   assert.equal(art.has('gate-good'),false);
   art.setEnabled(true);
   assert.equal(art.has('gate-good'),false);
+});
+
+test('cage head stays centered, rounded to canvas pixels and entirely above the outlined health number',()=>{
+  for(const cssPer of [1,1.5,2,2.25,3]){
+    const cx=81.4, hpTop=42.1;
+    const {x,y,w,h}=cageHeadBadge(cx,hpTop,11,11,cssPer);
+    assert.ok([x,y,w,h].every(Number.isInteger));
+    assert.ok(Math.abs(x+w/2-cx)<=.5);
+    assert.ok(Math.abs(w*cssPer-25) <= cssPer/2);
+    assert.ok(w*cssPer>=16);
+    assert.ok(y+h+3 <= hpTop-2);
+  }
 });

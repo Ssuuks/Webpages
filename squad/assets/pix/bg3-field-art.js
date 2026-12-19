@@ -6,6 +6,14 @@ const SPECS = [
   ['bg3-hazards.png', 2, 1, ['zone-fire','zone-poison']],
 ];
 export const BG3_FIELD_FILENAMES = SPECS.map(([file])=>file);
+// Round badge coordinates to canvas pixels; keep the role head above the outlined HP.
+export function cageHeadBadge(cx, hpTop, iconW, iconH, cssPer, cssSize = 25) {
+  const scale = cssSize / (Math.max(iconW, iconH) * cssPer);
+  const w = Math.round(iconW * scale), h = Math.round(iconH * scale);
+  const x = Math.round(cx - w / 2);
+  // Two-dot outline and one-dot pointer leave a further two dots above hpTop.
+  return {x, y: Math.floor(hpTop) - h - 5, w, h};
+}
 const loaded = new Map();
 // Bake once at atlas load: recolor only chroma, preserving shading, trim and alpha.
 const GATE_RECOLORS = {
