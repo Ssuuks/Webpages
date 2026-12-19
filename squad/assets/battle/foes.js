@@ -66,14 +66,34 @@ export function drainers(ctx) {
   return out;
 }
 
-/** Bound ordinary lateral pursuit without adding a second position/velocity owner.
- *  Check the segment at each divider, so steering cannot cut through a closed lane.
- *  Wind and special movement retain their existing contracts. */
-function steerX(ctx, e, d, z, mul) {
+/** Bound ordinary lateral pursuit without adding a second position/velocity owner (CD-BAL AI P0/P1).
+ *  Data (bfoe.steer): speed (lateral cap m/s), distance (activation), react (s — aims at the squad's position `react`
+ *  seconds ago, back-extrapolated from its current vx, so a feint then a reversal still works), flank (m — approach from
+ *  the foe's own side while farther than flank.until, then converge), escort (follow the nearest non-escort foe ahead
+ *  within reach, holding `gap` m behind it), spread (m — light separation from neighbours read from the tick snapshot).
+ *  Check the segment at each divider, so steering cannot cut through a closed lane. Deterministic: no RNG, no new state. */
+function steerTarget(ctx, e, p, ahead, mates, selfId) {
+  const sq = ctx.st.squad;
+  let tx = sq.x - (p.react ? (sq.vx ?? 0) * p.react : 0);
+  if (p.flank && ahead > p.flank.until) tx += (e.x >= sq.x ? 1 : -1) * p.flank.dx;
+  if (p.escort) {
+    const lead = mates?.find(m => !m.escort && m.z < e.z && e.z - m.z <= p.escort.reach && Math.abs(m.x - e.x) <= p.escort.reach);
+    if (lead) tx = lead.x;
+  }
+  if (p.spread && mates) {
+    for (const m of mates) {
+      if (m.id === selfId || Math.abs(m.z - e.z) > p.spread) continue;
+      const dx = e.x - m.x, gap = p.spread - Math.abs(dx);
+      if (gap > 0) tx += (dx === 0 ? (m.id < selfId ? 1 : -1) : Math.sign(dx)) * gap * 0.5;
+    }
+  }
+  return tx;
+}
+function steerX(ctx, e, d, z, mul, mates, selfId) {
   const p = d.steer, sq = ctx.st.squad;
   const ahead = e.z - sq.z;
   if (!p || d.speed <= 0 || ahead <= 0 || Math.hypot(sq.x - e.x, ahead) > p.distance) return e.x;
-  const dx = sq.x - e.x;
+  const dx = steerTarget(ctx, e, p, ahead, mates, selfId) - e.x;
   // Same effective-speed factor as forward motion; never faster than the configured steering cap at base speed.
   // Proportional near the target, bounded for large displacements; no overshoot or RNG.
   const cap = p.speed * (e.moveSpeed / d.speed) * mul;
@@ -89,6 +109,17 @@ function steerX(ctx, e, d, z, mul) {
   }
   return x;
 }
+/** Forward multiplier for an ordinary walk: rush (close-range burst) and escort hold (stay `gap` behind the lead). */
+function walkRate(ctx, e, d, dist, mates) {
+  const p = d.steer;
+  if (!p || e.z <= ctx.st.squad.z) return 1;
+  if (p.rush && dist <= p.rush.within) return p.rush.mul;
+  if (p.escort) {
+    const lead = mates?.find(m => !m.escort && m.z < e.z && e.z - m.z <= p.escort.reach && Math.abs(m.x - e.x) <= p.escort.reach);
+    if (lead && e.z - lead.z <= p.escort.gap) return 0;
+  }
+  return 1;
+}
 
 /** R4 movement intent. walk: -z at the L2 effective move speed (stunned/rooted read 0), holding at stopAt.
  *  Optional bounded lateral pursuit is data-driven, only while ordinarily walking ahead of the squad.
@@ -99,6 +130,14 @@ function steerX(ctx, e, d, z, mul) {
  *  evade: every `every` s a sidestep of dx to a side drawn from the ai stream. windAt(z): lateral push (BF data). */
 export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
   const t = ctx.st.clock.t, sq = ctx.st.squad, mul = moveMul(ctx), out = [];
+  // pursuit: false/true or the mode's lateral scale (config.mode.pursuit); 0 keeps every foe on its authored lane.
+  const scale = pursuit === true ? 1 : pursuit === false ? 0 : pursuit;
+  // One position snapshot per tick for escort/spread reads, so the order of the active list never changes a result.
+  let mates = null;
+  const snapshot = () => mates ??= ctx.st.foes.active.flatMap(o => {
+    const b = ctx.l2.body(o.l2, true);
+    return b && b.alive ? [{ id: o.id, x: b.x, z: b.z, escort: !!ctx.def(o.def).steer?.escort }] : [];
+  });
   for (const f of ctx.st.foes.active) {
     const e = ctx.l2.body(f.l2,true);
     if (!e || !e.alive) continue;
@@ -144,8 +183,11 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
       continue;
     }
     if (canMove && !(mv?.kind === 'walk' && mv.stopAt !== undefined && dist <= mv.stopAt)) {
-      z -= e.moveSpeed * mul * DT;
-      if (pursuit) x = steerX(ctx, e, d, z, mul);
+      // Boss summon lines keep their authored formation (the gaps are the dodge), so only stage and split foes pursue.
+      const chase = scale > 0 && f.origin !== 'summon';
+      const social = chase && d.steer && (d.steer.escort || d.steer.spread) ? snapshot() : null;
+      z -= e.moveSpeed * mul * DT * (chase ? walkRate(ctx, e, d, dist, social) : 1);
+      if (chase) x = steerX(ctx, e, d, z, mul * scale, social, f.id);
     }
     if (d.evade && t + 1e-9 >= f.ev) { f.ev = t + d.evade.every; x += (rand(ctx.st.rng.ai) < 0.5 ? -1 : 1) * d.evade.dx; }
     x = clampX(x + windAt(z) * DT);

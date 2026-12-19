@@ -267,7 +267,11 @@ export const battleContracts = Object.freeze({
     bfoe: { fields: { ...targetFields, targetLabel: opt(enm(['foe', 'prop'])), label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), r: pos(8), speed: pos(100), attack: pos(MAX_MAGNITUDE),
       contact: obj({ ability: str, reach: pos(8), events: opt(arr(obj({ ability: str, attack: pos(MAX_MAGNITUDE), team: enm(['ally', 'enemy']) }), 1, 4)) }), abilities: opt(arr(str, 0, 4)), move: opt(rule('bfoeMove')),
       moveScale: opt(pos(1)), // base ordinary movement scale, including encounter speed overrides
-      steer: opt(obj({ speed: pos(100), distance: pos(60) })),
+      // CD-BAL AI P0/P1 pursuit profile (BE R4): lateral cap, activation range, reaction lag, flank approach, close-range
+      // rush, escort-behind-a-lead and light spread. Shared enemy data only; no per-stage enemy overrides.
+      steer: opt(obj({ speed: pos(100), distance: pos(60), react: opt(num({ min: 0, max: 3 })),
+        flank: opt(obj({ dx: pos(4), until: pos(60) })), rush: opt(obj({ within: pos(30), mul: num({ min: 1, max: 3 }) })),
+        escort: opt(obj({ reach: pos(30), gap: pos(20) })), spread: opt(pos(4)) })),
       evade: opt(obj({ every: num({ min: 0.1, max: 60 }), dx: pos(4) })), death: opt(arr(rule('bdeath'), 1, 4)),
       // drain (thief): the nearest add cell of an uncrossed gate row within reach loses frac x |base value| per second.
       drain: opt(obj({ reach: pos(30), frac: num({ min: 0, max: 10 }) })) }, semantic: semanticTarget },

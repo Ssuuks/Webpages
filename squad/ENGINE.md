@@ -268,3 +268,13 @@ V3의 승인 방향은 **서사 진행을 막지 않는 전투**다. 성장으�
 - `node squad/tools/combat-stage-recipes.mjs squad/tools/stage-plans/p01.json --matrix`
 - `node squad/tools/combat-stage-recipes.mjs squad/tools/stage-plans/p01.json --export`
 - 검수: `node --test squad/tests/ar-combat-growth/{recipe-input,cutover,stage-sim}.mjs`. 계획 파일과 커밋된 경로 데이터의 일치, 지문 최신성, 범위 밖 출격 불변을 검사한다.
+
+## 적 추적 AI: CD-BAL AI P0·P1
+
+[CD-BAL 전체 설계](work/combat-design/CD-BAL-DESIGN.md) 1단계. 적 체력·공격력·접촉 손실·출현 수는 바꾸지 않고 움직임만 복원한다.
+
+- 데이터: [`catalog/battle-foes.js`](assets/catalog/battle-foes.js)의 `PURSUIT` 표 한 곳. 걸어오는 근접·지원 적 13종이 행동 유형(완만 접근·측면 질주·거구 압박·자폭 추적·방패 전방·혼합·느린 수레·호위)을 참조한다. 스키마는 `bfoe.steer`(`speed`·`distance`·`react`·`flank`·`rush`·`escort`·`spread`).
+- 실행: [`battle/foes.js`](assets/battle/foes.js) `moveFoes`/`steerX`. 반응 지연은 분대의 현재 `vx`로 `react`초 전 위치를 역산해 조준한다. 새 속도·기억 상태를 저장하지 않는다. 호위·군집 분리는 틱 시작 위치 스냅숏을 읽어 목록 순서와 무관하다. 난수 없음.
+- 모드 기본값: `config.mode.pursuit`(0~1.5)가 좌우 추적 배수다. 캠페인·학습·순찰과 무한 0.7, 방어/수리 1(`PURSUIT_MODE_SCALE`). 없으면 1. 무한 1은 첫 보스 전멸을 늘려(피하지 않는 봇 48판 중 7→13) 적 수치 단계까지 0.7로 둔다.
+- 보스 소환 줄(`origin: 'summon'`)은 빈칸으로 피하는 패턴이라 추적하지 않는다. 분열로 생긴 적은 추적한다.
+- 검증: [`tests/ar-bt-ai/unit.mjs`](tests/ar-bt-ai/unit.mjs). 같은 시드 전후 측정은 PR 본문과 설계 문서 §3.4.
