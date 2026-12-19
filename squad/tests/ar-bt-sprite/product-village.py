@@ -152,6 +152,12 @@ with sync_playwright() as pw:
     advance_until('[data-group="social"]')
     page.locator('[data-group="social"]').tap()
     expect(page.locator("#scrSocial")).to_be_visible()
+    page.locator('#scrSocial [data-back="title"]').tap()
+    advance_until('[data-group="operations"]')
+    page.locator('[data-group="operations"]').tap()
+    expect(page.locator("#scrLevels")).to_be_visible()
+    expect(page.locator("#btnRoll")).to_have_count(0)
+    expect(page.locator("#btnTownDecor")).to_have_count(0)
     assert not errors,errors
     print("BT-D actual product L15 victory, first settlement and village PASS",flush=True)
     context.close()

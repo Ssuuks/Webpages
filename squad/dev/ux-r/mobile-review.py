@@ -120,7 +120,7 @@ with sync_playwright() as pw:
         expect(page.locator("#scrLevels[data-root]")).to_be_visible()
         expect(page.locator("#scrTown")).to_be_hidden()
         expect(page.locator("#btnPast")).to_be_hidden()
-        expect(page.locator("#btnRoll")).to_be_hidden()
+        expect(page.locator("#btnRoll")).to_have_count(0)
         assert page.evaluate("window.__squad.data.maxL")==2
         expect(page.locator("#levelGrid .lv")).to_have_count(2)
         # The sortie roster exposes recruited teammates only, without story links.

@@ -31,5 +31,5 @@ test('player object placement is not an admissible product command or menu',()=>
  const source=readFileSync(new URL('../../assets/townview.js',import.meta.url),'utf8');
  assert.doesNotMatch(source,/createTownWorld|createVD04TownWorld|createFirstCamp|world\.update|setOverview/);
  const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
- assert.doesNotMatch(html,/id="decoSlots"|id="decoPlaceTab"|id="townOverview"/);
+ assert.doesNotMatch(html,/id="decoSlots"|id="decoPlaceTab"|id="townOverview"|id="btnTownDecor"|id="btnRoll"/);
 });

@@ -88,7 +88,7 @@ export function createTownView({ root, host, onOpen, onNewsClose }) {
       }
     }
     $('btnFacilities').hidden=true;$('btnTownGuard').hidden=true;$('btnTownCamp').hidden=true;
-    $('btnTownMates').hidden=settled;$('btnTownDecor').hidden=true;
+    $('btnTownMates').hidden=settled;
     selectMenu(menuOpen);
     return anyDot(dots);
   }
