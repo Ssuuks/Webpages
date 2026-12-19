@@ -11,9 +11,9 @@ import { battle as alliedBattle, l2 as alliedL2 } from './catalog/battle-allies.
 // Show the battle catalog's neutral, per-hit value, not live damage after
 // troop scaling, damage affinity, armor, or temporary attack modifiers.
 const heroKits = new Map(alliedBattle.filter(row => row.namespace === 'bhero').map(row => [row.id, row.data]));
-// Receipt card only: keep the VN excerpt separate from legacy roster/flavor and skill shouts.
-const joinCardQuotes = Object.freeze({ fox: '싸우는 것도, 사람 챙기는 것도 익숙하거든요.' });
-export const joinCardQuote = id => joinCardQuotes[id] ?? HEROES[id]?.line ?? '';
+export const leadSkillShout = (d, id) => shoutOf(d, id) || HEROES[id]?.skill?.shout || HEROES[id]?.line || '';
+// Moru calls out the skill on his receipt; keep other characters’ introductions unchanged.
+export const joinCardQuote = (d, id) => id === 'fox' ? leadSkillShout(d, id) : (HEROES[id]?.line ?? '');
 const alliedEffects = new Map(alliedL2.filter(row => row.namespace === 'l2effect').map(row => [row.id, row.data]));
 const alliedSupports = new Map(alliedBattle.filter(row => row.namespace === 'bsupport').map(row => [row.id, row.data]));
 const alliedAbilities = new Map(alliedL2.filter(row => row.namespace === 'l2ability').map(row => [row.id, row.data]));
@@ -133,7 +133,7 @@ export function createMatesView(ctx) {
     if (M.lead && H) {
       const lv = Math.max(1, heroLvOf(D(), id));
       lead.innerHTML = `<b>대장일 때 · Lv${lv}</b>스킬 · ${H.skill.name}: ${notes?.skill ?? H.skill.text(lv)}<br>패시브 · ${H.passive.name}: ${notes?.passive ?? H.passive.text(lv)}` +
-        `<br><small>스킬 외침 · “${shout || H.skill.shout || H.line}”</small>` + (H.skillB ? `<br><small>원정에서는 ${H.passiveB.name}: ${H.passiveB.text(lv)}</small>` : '')  + (showProgression ? `<br>${traitLine(m ? m.star : 1)}` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
+        `<br><small>스킬 외침 · “${leadSkillShout(D(), id)}”</small>` + (H.skillB ? `<br><small>원정에서는 ${H.passiveB.name}: ${H.passiveB.text(lv)}</small>` : '')  + (showProgression ? `<br>${traitLine(m ? m.star : 1)}` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
     } else lead.innerHTML = '<b>대장일 때</b>—';
     const sup = el('div', 'skill-box');
     if (M.sup && P) {

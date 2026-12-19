@@ -1243,7 +1243,7 @@ function openJoin(id, {storyReady=false} = {}) {
       story.playWhere({kind:'event',event:'join:'+id},()=>openJoin(id,{storyReady:true}))) return true;
   const H = HEROES[id];
   $('joinName').textContent = MATES[id]?.name || H.name;
-  $('joinSummary').textContent = `“${joinCardQuote(id)}”`;
+  $('joinSummary').textContent = `“${joinCardQuote(data, id)}”`;
   $('joinStatus').textContent = '';
   el.dataset.id = id;
   el.dataset.receipt = receipt.token;

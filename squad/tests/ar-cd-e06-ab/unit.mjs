@@ -486,17 +486,18 @@ test('Iseul and Jjallang join notes match their current sortie skills', async ()
   assert.equal(joinCombatNotes('bori', 1), null);
 });
 
-test('Moru receipt uses the VN excerpt and live kit without changing his roster line or shout', async () => {
-  const {joinCardQuote, joinCombatNotes} = await import('../../assets/matesview.js');
-  const {productNarrativeDefinitions} = await import('../../assets/catalog/narrative-product.js');
+test('Moru receipt shares the detail skill shout and describes the live kit', async () => {
+  const {joinCardQuote, joinCombatNotes, leadSkillShout} = await import('../../assets/matesview.js');
   const {HEROES} = await import('../../assets/roster.js');
-  const join = productNarrativeDefinitions().find(row => row.id === 'narrative-scene:join_fox');
-  const quote = joinCardQuote('fox');
-  assert.equal(quote, '싸우는 것도, 사람 챙기는 것도 익숙하거든요.');
-  assert.ok(JSON.stringify(join.data).includes(quote), 'receipt quote comes from the published join scene');
-  assert.equal(joinCardQuote('mungchi'), HEROES.mungchi.line);
-  assert.equal(HEROES.fox.line, '맞는 건 자신 있어요. 빈틈은 더 잘 보고.');
-  assert.equal(HEROES.fox.skill.shout, '들어와 봐. 카운터 간다!');
+  const fresh = {mates: {fox: {}}};
+  const bonded = {...fresh, bond: {fox: {s: 5}}};
+  const quote = joinCardQuote(fresh, 'fox');
+  assert.equal(quote, '들어와 봐. 카운터 간다!');
+  assert.equal(quote, leadSkillShout(fresh, 'fox'));
+  assert.doesNotMatch(quote, /맞는 건 자신 있어요/);
+  assert.notEqual(leadSkillShout(bonded, 'fox'), quote, 'the unlocked shout uses the same resolver');
+  assert.equal(joinCardQuote(bonded, 'fox'), leadSkillShout(bonded, 'fox'));
+  assert.equal(joinCardQuote(fresh, 'mungchi'), HEROES.mungchi.line);
   const first = joinCombatNotes('fox', 1);
   assert.match(first.skill, /전방 4m.*3초.*45%.*15초/);
   assert.match(first.passive, /5% 확률로 추가 피해/);
