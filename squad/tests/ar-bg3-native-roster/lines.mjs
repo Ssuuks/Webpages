@@ -23,3 +23,27 @@ test('non-target groups and flat interiors do not gain internal seams',()=>{
  assert.deepEqual(a,before);
  const fx=inkNativeFrame(a,9,[0,0,9,9],'boss-mid');assert.equal(fx.inside,0);assert.ok(fx.outside>0);
 });
+
+test('an authored dark rim is not thickened and enclosed negative space stays transparent',()=>{
+ const w=14,a=new Uint8ClampedArray(w*w*4), at=(x,y)=>(y*w+x)*4;
+ for(let y=3;y<=10;y++)for(let x=3;x<=10;x++){
+   if(x===6&&y===6)continue;
+   const rim=x===3||x===10||y===3||y===10;
+   a.set(rim?[82,62,54,255]:[168,139,111,255],at(x,y));
+ }
+ const before=a.slice(),res=inkNativeFrame(a,w,[0,0,w,w],'enemy','grunt');
+ assert.equal(res.outside,0);
+ assert.equal(a[at(6,6)+3],0);
+ for(let y=4;y<=9;y++)assert.deepEqual(a.slice(at(3,y),at(3,y)+4),before.slice(at(3,y),at(3,y)+4));
+});
+test('visually reviewed enemies keep authored pixels and silhouettes in every pose',()=>{
+ const w=14,a=new Uint8ClampedArray(w*w*4);
+ for(let y=3;y<=10;y++)for(let x=3;x<=10;x++)a.set([132,88,116,255],(y*w+x)*4);
+ for(const id of ['leap','mole','thief','firez']){
+   const img=a.slice();
+   assert.deepEqual(inkNativeFrame(img,w,[0,0,w,w],'enemy',id),{inside:0,outside:0});
+   assert.deepEqual(img,a);
+ }
+ const img=a.slice();
+ assert.ok(inkNativeFrame(img,w,[0,0,w,w],'enemy','spit').outside>0);
+});

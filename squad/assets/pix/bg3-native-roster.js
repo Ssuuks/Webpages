@@ -93,7 +93,7 @@ async function pixels(entry,decorateFrame){
     if(!data[(w*8*(dy+y)+i*w+dx+x)*4+3])throw new Error('Muzzle does not touch the authored silhouette: '+entry.id);
     return [x-Math.floor(c/2),y-entry.foot];
   });
-  if(decorateFrame)for(const frame of frames)decorateFrame(data,w*8,frame,entry.group);
+  if(decorateFrame)for(const frame of frames)decorateFrame(data,w*8,frame,entry.group,entry.id);
   cv.width=cv.height=0;
   return {s:3,px:{w:w*8,h:w,data},preoutlined:true,frames,aimMuzzles,inkHeight,inkTop,inkBottom};
 }
