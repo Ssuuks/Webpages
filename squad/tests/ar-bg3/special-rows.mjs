@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bg3HeroDrawX, bg3HeroDrawZ, bg3SpecialSlotPos, heroZ, slotPos } from '../../assets/render.js';
+import { bg3HeroDrawX, bg3HeroDrawZ, bg3RearHeroFootY, bg3SpecialSlotPos, heroZ, slotPos } from '../../assets/render.js';
 
 test('front and rear specialist lanes are stable regardless of rescue order', () => {
   const q = {z:100,sp:[{k:'sniper'},{k:'rocket'},{k:'medic'},{k:'flame'}]};
@@ -33,4 +33,11 @@ test('rear hero stays inside the left half; neutral and front heroes stay center
       assert.equal(bg3HeroDrawZ(q,R,{offsetZ}),heroZ(q,R,{offsetZ}));
     }
   }
+});
+
+test('rear hero follows the visible rear infantry row without entering the HUD', () => {
+  assert.equal(bg3RearHeroFootY(214,225,260,2),237);
+  assert.equal(bg3RearHeroFootY(214,233,260,2),245);
+  assert.equal(bg3RearHeroFootY(214,255,260,2),256.5);
+  assert.equal(bg3RearHeroFootY(214,-Infinity,260,2),214);
 });

@@ -945,6 +945,12 @@ export const bg3HeroDrawX = (qx, R, h) => h?.offsetZ < 0 ? qx - .46 * R : qx;
 export const bg3HeroDrawZ = (q, R, h) => h?.offsetZ < 0
   ? Math.min(heroZ(q, R, h), q.z - SQUAD_DEPTH * R - .36) - .9
   : heroZ(q, R, h);
+// Anchor the visible rear lead to the drawn body (which can have its own
+// stretched depth), then keep the lead's feet out of the fixed HUD.
+export function bg3RearHeroFootY(preferredY, bodyRearY, hudTopY, cssPer) {
+  if (!Number.isFinite(bodyRearY) || !(cssPer > 0)) return preferredY;
+  return Math.min(hudTopY - 7/cssPer, Math.max(preferredY,bodyRearY + 24/cssPer));
+}
 /* 총구 불꽃 차례(순수 함수): 차례 ph(0, 1, 2…)인 그림이 60Hz 프레임 f60에 쏘는가 — 주기 period마다 한 번, 차례가 이어진 그림들은
    서로 다른 프레임에 쏜다(한 프레임에 많아야 ⌈쏘는 수/주기⌉). 낮은 품질(low)은 짝수 프레임만, 그림마다 주기 두 배로 한 번(모두 쏜다) */
 export function muzzleOn(f60, ph, period, low) {
@@ -4401,9 +4407,13 @@ export function createRenderer(cvs, opt = {}) {
       if (time > lookNext && time < lookNext + 1.1) { const lt = time - lookNext; fr = lt > 0.45 && lt < 0.7 ? HF.blink[0] : HF.look[0]; }
     }
     let py = P.y;
-    if (won) py -= Math.round(Math.abs(Math.sin(time * 7)) * 3);
+    if (nativeHD3 && s.mode !== 'raid' && h.offsetZ < 0 && !lost && cssPer > 0) {
+      const floor = Math.min(BH,(depthHudTop ?? cssH)/cssPer);
+      py = bg3RearHeroFootY(py,badgeBody.rear,floor,cssPer);
+    }
     ctx.fillStyle = 'rgba(43,29,46,.28)';
-    ellipse(P.x, P.y, 0.6 * P.s, 0.22 * P.s);
+    ellipse(P.x, py, 0.6 * P.s, 0.22 * P.s);
+    if (won) py -= Math.round(Math.abs(Math.sin(time * 7)) * 3);
     const muzzle = walking ? aim?.aimMuzzles?.[fr] : null;
     const age=s.tick-bg3HeroFire.shotTick;
     const proceduralNabi = productVfx && nativeHD3 && bg3Fx && !atlas.isHD(art.back) && art.back==='hero_nabi' && walking;
@@ -6086,13 +6096,14 @@ export function createRenderer(cvs, opt = {}) {
     const R = updateFormation(s, rdt, qx);
     depthScale = 1;
     // Fixed defense uses a different camera/guide. Only native marching rows grow.
-    // Lead/muzzle line, special/hero launch anchors and world positions stay put.
+    // Keep room for the rear lead without moving the squad's world positions.
     if (nativeHD3 && s.mode !== 'raid' && fArr?.rows.length > 1 && cssPer > 0 &&
         project(view,qx,0,sq.z+fGeo.D)) {
       depthFrontY = P.y;
       if (project(view,qx,0,sq.z-fGeo.D)) {
         depthRearY = P.y;
-        const limit = Math.min(BH,(depthHudTop ?? cssH)/cssPer) - 12/cssPer;
+        const reserve = s.hero?.offsetZ < 0 ? 31 : 12;
+        const limit = Math.min(BH,(depthHudTop ?? cssH)/cssPer) - reserve/cssPer;
         depthScale = bg3FormationDepthScale(depthFrontY,depthRearY,limit);
       }
     }
