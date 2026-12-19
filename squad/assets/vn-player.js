@@ -104,7 +104,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
       <strong class="vn-who"></strong><p class="vn-text" aria-live="polite"></p><div class="vn-options"></div>
       <footer><p class="vn-status" role="status"></p><button type="button" data-vn="next">다음</button></footer>
     </section>
-    <section class="vn-log" aria-label="현재 대화 기록" hidden><header><strong>대화 기록</strong><button type="button" data-vn="log-close">닫기</button></header><div class="vn-log-list"></div></section>`;
+    <section class="vn-log" aria-label="현재 대화 기록" hidden><header><strong>대화 기록</strong><button type="button" data-vn="log-close">닫기</button></header><div class="vn-log-list" tabindex="0"></div></section>`;
   const $ = s => root.querySelector(s);
   const dialogue=$('.vn-text'), stage=$('.vn-stage'), options=$('.vn-options'), status=$('.vn-status'), next=$('[data-vn=next]'), skip=$('[data-vn=skip]');
   const motionArea=$('.vn-motion-area');
@@ -122,8 +122,29 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     autoTimer=setTimeout(()=>{if(auto&&!pending&&!destroyed&&log.hidden&&!document.hidden){nextBeat(read());scheduleAuto();}},Math.max(1800,Math.min(5500,800+String(a.frame.text??'').length*65)));
   }
   function toggleLog(open){
-    if(open){stopAuto();const list=$('.vn-log-list');list.replaceChildren();for(const row of seen.values()){const p=document.createElement('p');if(row.name){const b=document.createElement('strong');b.textContent=row.name;p.append(b);}const span=document.createElement('span');span.textContent=row.text;p.append(span);list.append(p);}log.hidden=false;logButton.setAttribute('aria-expanded','true');list.scrollTop=list.scrollHeight;$('[data-vn=log-close]').focus();}
-    else{log.hidden=true;logButton.setAttribute('aria-expanded','false');logButton.focus();}
+    $('.vn-toolbar').inert=open;
+    $('.vn-panel').inert=open;
+    log.hidden=!open;
+    logButton.setAttribute('aria-expanded',String(open));
+    if(!open){logButton.focus();return;}
+    stopAuto();
+    const list=$('.vn-log-list');
+    list.replaceChildren();
+    for(const row of seen.values()){
+      const p=document.createElement('p');
+      if(row.name){
+        const label=document.createElement('strong');
+        label.textContent=row.name;
+        label.style.setProperty('--accent',row.accent);
+        p.append(label);
+      }
+      if(row.centered)p.classList.add('vn-log-center');
+      if(row.impact)p.classList.add('vn-log-impact');
+      const span=document.createElement('span');
+      span.textContent=row.text;p.append(span);list.append(p);
+    }
+    list.scrollTop=list.scrollHeight;
+    $('[data-vn=log-close]').focus();
   }
   const allowMotion=()=>!document.hidden&&!lowMotion()&&(!respectReducedMotion||!media.matches);
   function stopMotion(){clearTimeout(motionTimer);motionTimer=0;}
@@ -405,8 +426,8 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     renderVisual(presented,visualScope);
     playEffects();
     const scope=JSON.stringify([a?.occurrenceId,a?.sessionId]);
-    if(scope!==logScope){stopAuto();logScope=scope;seen.clear();log.hidden=true;logButton.setAttribute('aria-expanded','false');}
-    if(frame&&shown&&!seen.has(key))seen.set(key,{name:speakerName,text:shown});
+    if(scope!==logScope){stopAuto();logScope=scope;seen.clear();if(!log.hidden)toggleLog(false);}
+    if(frame&&shown&&!seen.has(key))seen.set(key,{name:speakerName,text:shown,accent:speaker.style.getPropertyValue('--accent'),centered,impact:centered&&frame.emphasis});
     logButton.disabled=!seen.size||pending;
     const choices=frame?.options??[], answered=a?.recordedChoice;
     options.replaceChildren();
