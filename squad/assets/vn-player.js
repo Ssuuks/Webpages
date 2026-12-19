@@ -96,8 +96,8 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     <div class="vn-caption" aria-live="polite" hidden></div>
     <header class="vn-toolbar"><small class="vn-tag" hidden></small>
       <button type="button" data-vn="auto" aria-pressed="false">▷ AUTO</button>
-      <button type="button" data-vn="log" aria-expanded="false">로그</button>
-      <button type="button" data-vn="skip">건너뛰기</button>
+      <button type="button" data-vn="log" aria-expanded="false" aria-label="로그">LOG</button>
+      <button type="button" data-vn="skip" aria-label="건너뛰기">SKIP</button>
       <button type="button" data-vn="exit">나가기</button>
     </header>
     <section class="vn-panel" aria-label="이야기">
@@ -415,7 +415,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     }
     next.hidden=!a || !!(choices.length && !answered);
     next.disabled=pending;
-    next.textContent=frame?'↵':'닫기';
+    next.textContent=frame?'▿':'닫기';
     next.setAttribute('aria-label',a?.actionLabel??(frame?'다음':'닫기'));
     $('[data-vn=exit]').hidden=!onExit;
     $('[data-vn=exit]').textContent=exitLabel;

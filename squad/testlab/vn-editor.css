@@ -17,5 +17,6 @@
 #labToolbar[data-playing]{inset:max(.5rem,env(safe-area-inset-top)) auto auto .5rem;width:max-content;max-width:calc(100% - 1rem);max-height:none;overflow:visible;margin:0;padding:0;background:none}
 #labToolbar[data-playing] :is(h1,nav,#labControls){display:none!important}
 #labToolbar[data-playing] #playControls{margin:0;gap:6px}
-#labToolbar[data-playing] button{min-height:44px;font-size:12px;background:#172333ed}
+#labToolbar[data-playing] button{min-height:44px;font-size:12px;background:none;border:0;box-shadow:none;text-shadow:0 1px 4px black;color:white}
 #direction{min-width:0;margin:.5rem 0;border:1px solid #56718b}#direction .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:.6rem 0}#direction input{width:100%;box-sizing:border-box}
+#labToolbar[data-playing]{top:max(1.1rem,env(safe-area-inset-top))}
