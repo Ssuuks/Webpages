@@ -223,8 +223,9 @@ export function isMungchiBasicProjectile(shot) {
     (!shot.visualKey && shot.sourceDef==='bhero:mungchi' && shot.ability?.endsWith(':basic-mungchi')));
 }
 export function drawMungchiTracer(ctx,x,y) {
-  ctx.fillStyle=OUT; ctx.fillRect(x-1,y-1,4,8);
-  ctx.fillStyle='#65D8FF'; ctx.fillRect(x,y,2,6);
+  // Lengthen the tail behind the shot; don't move the leading tip.
+  ctx.fillStyle=OUT; ctx.fillRect(x-1,y-1,4,11);
+  ctx.fillStyle='#65D8FF'; ctx.fillRect(x,y,2,9);
   ctx.fillStyle='#F4FDFF'; ctx.fillRect(x,y,2,2);
 }
 export function battlePixelScale(quality) { return quality === 'low' ? 1 : 2; }
