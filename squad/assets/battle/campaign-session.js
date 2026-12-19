@@ -116,7 +116,8 @@ export function campaignSettlementFacts(result,rewards,activity={}) {
     troops:result.troops,kills,crateCoins,specials:result.specials.length,questFacts:questFactsFromBattle(result,key=>rewards[key],activity),unresolved:Object.freeze(unresolved)});
 }
 
-const portsFor = (mode, rewards) => ({
+const portsFor = (mode, rewards, traceFoes) => ({
+  traceFoes,
   onFact(f, live) {
     if (['won','lost','aborted'].includes(live.phase)) return [];
     if (f.kind==='segmentEnd') return [mode.arena];
@@ -138,7 +139,7 @@ const portsFor = (mode, rewards) => ({
 });
 
 export function createCampaignSession({content,level,runId,kind='campaign',biome,bossGap,star3Troops,growthV3=false,
-  start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N}) {
+  start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N,traceFoes=false}) {
   if (!kinds.has(kind)||!Number.isFinite(bossGap)||bossGap<=0||!Number.isSafeInteger(fire)||fire<0)
     throw new TypeError('Invalid campaign launch metadata');
   const {stage,rewards}=projectCampaignStage(content,level);
@@ -162,7 +163,7 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
     loadout:{kitMode:'attack',kitLevels,referenceTroops:start,facilities:[],specialCap,
       ...(hero?{hero:'bhero:'+hero.id}:{}),supports:supports.map(x=>'bsupport:'+x.id),
       specials:specials.map(x=>'bspecial:'+x.id),specialLevels:Object.fromEntries(specials.map(x=>['bspecial:'+x.id,x.lv]))}};
-  const battle=createBattle({content,config,ports:portsFor(mode,rewards)});
+  const battle=createBattle({content,config,ports:portsFor(mode,rewards,traceFoes)});
   const add=['bmod:ally-saw-special-guard',...projectWeaponModifiers({weapon,ammo})].map(mod=>({mod,src:'campaign:launch'}));
   if (add.length) {
     const applied=battle.command({kind:'setMods',add});
@@ -185,7 +186,7 @@ function sessionOf(battle,rewards,supports) {
   });
 }
 
-export function restoreCampaignSession({content,checkpoint}) {
+export function restoreCampaignSession({content,checkpoint,traceFoes=false}) {
   const mode=checkpoint?.battle?.config?.mode;
   if (checkpoint?.v!==CAMPAIGN_SESSION_VERSION||!kinds.has(mode?.kind)||mode.win!=='boss'||
       mode.arena?.kind!=='enterArena'||!Array.isArray(checkpoint.coinSupports)||checkpoint.coinSupports.some(p=>typeof p?.id!=='string'||!Number.isSafeInteger(p.lv)||p.lv<1)||!checkpoint.rewards||Array.isArray(checkpoint.rewards))
@@ -203,6 +204,6 @@ export function restoreCampaignSession({content,checkpoint}) {
       default: return true;
     }
   })) throw new TypeError('Invalid campaign reward index');
-  const b=restoreBattle({content,checkpoint:checkpoint.battle,ports:portsFor(mode,rewards)});
+  const b=restoreBattle({content,checkpoint:checkpoint.battle,ports:portsFor(mode,rewards,traceFoes)});
   return sessionOf(b,rewards,checkpoint.coinSupports);
 }
