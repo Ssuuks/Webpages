@@ -6,6 +6,8 @@
 
 ## C01 115판: 보스 배치 → 파일
 
+- **균사 거인:** HD3 디코딩에서 8포즈의 팔·다리 안쪽에 남은 배경 픽셀만 투명하게 제거한다. 원본 PNG, 밝은 균사, 발 접지, 화면 크기 및 판정은 그대로다.
+
 [제품 설계](../../product-design/BT-COMBAT-PRODUCT-PLAN.md) → [실제 C01 보스 결정 `c1BossDef`](../../../assets/c1.js#L57) → [캠페인 세션](../../../assets/battle/campaign-session.js#L122) → [HD3 네이티브 레지스트리](../../../assets/pix/bg3-native-roster.js#L102) → [렌더러 보스 상태 분기](../../../assets/render.js#L3682). 표의 레벨은 **C01 전역 레벨**이다.
 
 | 지역 | 실제 배치 레벨 | 보스 ID | 기본 HD3가 요청하는 파일 | [별도 ART-DELIVERY 바인딩](../../../art-concepts/ART-DELIVERY.json) |

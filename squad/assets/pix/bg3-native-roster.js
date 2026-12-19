@@ -1,4 +1,4 @@
-import {mkCanvas} from './atlas.js';
+const {mkCanvas}=globalThis;
 /* Native actor asset roles. Candidate pixels are not a gameplay unlock. */
 const MID_BIOME={
   'mid-lost-giant':'desert','mid-yeti':'snow','mid-demolition':'city',
@@ -73,6 +73,7 @@ async function pixels(entry){
   const {data}=g.getImageData(0,0,w*8,w);
   for(let i=3;i<data.length;i+=4)if(data[i]!==0&&data[i]!==255)throw new Error('Nonbinary sprite alpha: '+entry.id);
   if (entry.group==='enemy' && entry.id==='grunt') contrastGrunt(data);
+  if (entry.group==='boss-mid' && entry.id==='mid-mycelium') clearMyceliumMatte(data,w*8,c,dx,dy);
   // Record ink, not transparent cell dimensions. Boss projection is defined
   // by the body silhouette; normalizing once keeps every pose the same scale.
   let inkHeight, inkTop, inkBottom;
@@ -129,4 +130,47 @@ export function createNativePixelGrid(){
     get:name=>decoded.get(name)??null,load:names=>Promise.all(names.map(request)).then(x=>x.filter(Boolean)),
     get loaded(){return [...decoded.keys()]},get failed(){return [...failed]},
   };
+}
+
+// Opaque matte islands left inside the shipped 94px Mid Mycelium sheet.
+// Each seed is from the reviewed pose cell, not a color key over the actor:
+// the exact same light palette occurs in genuine highlights elsewhere.
+const MYCELIUM_GAPS = [
+  [[17,48,6],[32,50,47],[60,50,86],[23,61,16],[45,64,73]],
+  [[33,48,64],[62,51,94],[33,55,5],[46,62,77]],
+  [[20,44,6],[35,48,80],[62,51,45],[47,65,71]],
+  [[32,50,67],[60,54,38],[46,66,60]],
+  [[33,57,9],[55,61,6],[65,67,32],[45,70,110]],
+  [[27,59,29],[60,63,50],[44,72,100]],
+  [[32,54,77],[60,56,62],[47,68,105]],
+  [[19,50,8],[33,51,46],[61,52,67],[30,65,14],[48,67,65]],
+];
+const MYCELIUM_MATTE = new Set([0xcbc2b5,0xdbd2c7,0xe4ded7,0xece4dd]);
+
+export function clearMyceliumMatte(data, stride, cell, dx, dy) {
+  if (cell!==94) return 0;
+  const clear=[];
+  for(let frame=0;frame<MYCELIUM_GAPS.length;frame++){
+    const offset=frame*(stride/8)+dx;
+    const seen=new Set();
+    for(const [sx,sy,count] of MYCELIUM_GAPS[frame]){
+      const pixels=[];
+      const visit=(x,y)=>{
+        if(x<0||y<0||x>=cell||y>=cell)return;
+        const i=((dy+y)*stride+offset+x)*4;
+        if(seen.has(i)||data[i+3]!==255||!MYCELIUM_MATTE.has((data[i]<<16)|(data[i+1]<<8)|data[i+2]))return;
+        seen.add(i);pixels.push([x,y,i]);
+      };
+      visit(sx,sy);
+      for(let j=0;j<pixels.length&&pixels.length<=count;j++){
+        const [x,y]=pixels[j];
+        visit(x-1,y);visit(x+1,y);visit(x,y-1);visit(x,y+1);
+      }
+      // A replaced sheet must not inherit an old matte correction.
+      if(pixels.length!==count)return 0;
+      for(const [,,i] of pixels)clear.push(i);
+    }
+  }
+  for(const i of clear)data.fill(0,i,i+4);
+  return clear.length;
 }
