@@ -12,3 +12,5 @@
 현재 조회 예시: [영웅 SD/HD3](heroes-index.md), [적·보스 HD3](combat-index.md), [우락이의 VN·전투 아트 구분](urak.md).
 
 **모루 L5:** 기존 v10 WebP의 [원투 컷](../../../assets/storyview.js)에서만 [승인 삽화](../../../art-concepts/br-character/moru-sol/p01-rescue-cg-v01.json)를 영상 뒤에 표시한다. 영상이 꺼지거나 실패하면 기존 정지 화면, 삽화만 실패하면 기존 크기의 영상으로 표시한다. 이 승인은 합류 카드·기본 원화 교체가 아니다.
+
+- [인·아웃라인 전수 비교판](../../../testlab/bg3-lines.html): 현재 등록된 비영웅 도트 44종의 원본·후보를 같은 프레임으로 비교한다. 영웅 및 본편 적용과는 별개다.

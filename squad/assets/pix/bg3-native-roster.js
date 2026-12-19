@@ -51,7 +51,7 @@ function contrastGrunt(data) {
     }
   }
 }
-async function pixels(entry){
+async function pixels(entry,decorateFrame){
   const img = new Image();
   img.src = new URL('./native-actors/'+entry.file, import.meta.url);
   await img.decode();
@@ -93,13 +93,14 @@ async function pixels(entry){
     if(!data[(w*8*(dy+y)+i*w+dx+x)*4+3])throw new Error('Muzzle does not touch the authored silhouette: '+entry.id);
     return [x-Math.floor(c/2),y-entry.foot];
   });
+  if(decorateFrame)for(const frame of frames)decorateFrame(data,w*8,frame,entry.group);
   cv.width=cv.height=0;
   return {s:3,px:{w:w*8,h:w,data},preoutlined:true,frames,aimMuzzles,inkHeight,inkTop,inkBottom};
 }
 
 // The same authored pixels are used in Test Lab and in the product. Off-region
 // boss sheets are decoded on demand; failures retain the existing sprite path.
-export function createNativePixelGrid(){
+export function createNativePixelGrid({decorateFrame=null}={}){
   const catalog=buildActorCatalog(NATIVE_ACTORS);
   const meta=new Map(catalog.all.map(x=>[x.name,x]));
   const decoded=new Map(),pending=new Map(),failed=new Set();
@@ -116,7 +117,7 @@ export function createNativePixelGrid(){
     if(failed.has(name))return Promise.resolve(null);
     let p=pending.get(name);
     if(!p){
-      p=pixels(meta.get(name)).then(source=>{decoded.set(name,source);return name;})
+      p=pixels(meta.get(name),decorateFrame).then(source=>{decoded.set(name,source);return name;})
         .catch(()=>{failed.add(name);return null;}).finally(()=>pending.delete(name));
       pending.set(name,p);
     }
