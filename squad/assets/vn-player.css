@@ -86,5 +86,9 @@
    top controls, sized to the stage without distortion. The dialogue panel overlays it as for actors. */
 .vn-stage{container-type:size}
 .vn-clip{position:absolute;z-index:1;left:50%;top:var(--vn-actor-top);overflow:hidden;transform:translateX(-50%);aspect-ratio:var(--clip-ratio,.6923);width:min(100cqw,calc((100cqh - var(--vn-actor-top)) * var(--clip-ratio,.6923)));background:#0b1320;box-shadow:0 .4rem 1.6rem #0009}
+/* A successfully loaded clip can show a full-stage still behind its smaller frame. */
+.vn-clip-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.68);pointer-events:none}
+.vn-clip-backdrop[hidden]{display:none}
+.vn-clip.vn-clip-framed{outline:1px solid #f6d89c70;width:min(68cqw,calc((100cqh - var(--vn-actor-top)) * var(--clip-ratio,.6923)))}
 .vn-stage.vn-clip-on .vn-actor,.vn-stage.vn-clip-on .vn-cg{visibility:hidden}
 .vn-clip img{position:absolute;top:0;left:0;display:block;width:100%;height:var(--clip-full,123.0769%);object-fit:fill}
