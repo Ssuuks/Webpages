@@ -12,6 +12,12 @@ export const JOIN_ART = Object.freeze({
   puppy: { still: dir+'puppy/puppy-fullbody-v04-transparent.png' },
 });
 
+/** Already-bound story CG motions reused by character-detail playback. */
+export const JOIN_SCENE_MOTION=Object.freeze({
+  mungchi:Object.freeze({clip:'./assets/town/story-mungchi-join-motion.webp',cut:0,durationMs:3000}),
+  fox:Object.freeze({clip:'./assets/town/story-moru-first-meeting-v10.webp',cut:120/640,durationMs:3000,
+    backdrop:'scene.c1-p01.join.fox.cg.motion-backdrop'}),
+});
 
 // User-provided 1000099481: winged-star emblem is already baked into this common background.
 export const JOIN_BACKDROP = './assets/town/join-backdrop-v01.webp';
