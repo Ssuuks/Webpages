@@ -1,0 +1,53 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {prepareLevel} from '../../assets/core.js';
+import {createProductBattleContent} from '../../assets/battle/product.js';
+import {makeCandidate,runTrial,compareTrial,p01Samples} from '../../tools/combat-growth-sim.mjs';
+
+test('CG-07 recipe is deterministic, independent of live objects and keeps story gates outside the generator',()=>{
+  const source=prepareLevel(12), copy=structuredClone(source);
+  const spec=p01Samples.find(x=>x.variant==='T1');
+  const result=makeCandidate(source,spec);
+  assert.deepEqual(result,makeCandidate(source,spec));
+  assert.deepEqual(source,copy);
+  assert.deepEqual(makeCandidate(source),copy);
+  assert.equal(result.foes.length,120);
+  assert.ok(result.foes.every((f,i)=>!i||f.z>=result.foes[i-1].z));
+  assert.ok(result.foes.every(f=>f.z<result.arenaZ&&result.rows.every(r=>Math.abs(f.z-r.z)>=2.5-1e-9)));
+  assert.equal(new Set(result.foes.map(f=>f.id)).size,result.foes.length);
+  assert.equal(result.par,source.par);
+  for(const L of [1,2,3,5,10,15])
+    assert.throws(()=>makeCandidate(prepareLevel(L),{variant:'T2'}),/non-story-anchor/);
+  assert.throws(()=>makeCandidate(source,{variant:'base',distanceM:170}),/does not accept/);
+});
+
+test('CG-07 compresses interval geometry and bounds optional trap and boss tuning',()=>{
+  const raw=prepareLevel(12);
+  const compared=makeCandidate(raw,{variant:'custom',distanceM:280,trapCount:2,bossProfile:{hpScale:.9}});
+  const f=280/raw.arenaZ;
+  assert.equal(compared.arenaZ,280);
+  assert.equal(compared.bossHp,Math.round(raw.bossHp*900)/1000);
+  assert.ok(Math.abs(compared.rows[0].z-f*raw.rows[0].z)<.001);
+  assert.ok(Math.abs(compared.props[0].z-f*raw.props[0].z)<.001);
+  assert.equal(compared.saws.length,2);
+  assert.ok(compared.saws.every(x=>x.z<compared.arenaZ));
+  assert.throws(()=>makeCandidate(prepareLevel(14),{variant:'custom',trapCount:1}),/missing from the authored level/);
+  assert.throws(()=>makeCandidate(raw,{variant:'custom',specialRows:[{row:0,cell:0,id:'sniper'}]}),/authored special rows/);
+});
+
+test('CG-07 real product BR can resume a representative stage; distinguish timeout, true loss and release eligibility',async()=>{
+  const content=await createProductBattleContent();
+  const quick=await runTrial({...p01Samples[0],maxTicks:25,restoreTick:15},content);
+  assert.equal(quick.outcome,'timeout');assert.equal(quick.stars,0);
+  assert.equal(quick.restored,true);assert.equal(quick.nextStageEligible,false);
+  const [rule,trial]=await Promise.all([
+    runTrial({stageId:4},content),runTrial(p01Samples[0],content),
+  ]);
+  assert.equal(rule.outcome,'won');assert.equal(trial.outcome,'won');
+  assert.ok(trial.distanceMm<rule.distanceMm);
+  assert.equal(compareTrial(rule,trial).minimumClear,true);
+  assert.equal(trial.nextStageEligible,true);
+  assert.ok(trial.bossS>=0&&trial.durationS>=trial.bossS);
+  assert.throws(()=>makeCandidate(prepareLevel(12),{variant:'T1',eliteShare:2}),/eliteShare/);
+  await assert.rejects(runTrial({stageId:4,loadout:{hero:{id:'bori',lv:1}}},content),/experimental/);
+});

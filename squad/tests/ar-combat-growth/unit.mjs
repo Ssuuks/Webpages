@@ -161,3 +161,4 @@ test('CG-02 summoned targets, destroyed props and non-kill culls are not eligibl
 });
 import './cutover.mjs';
 import './cards-hud.mjs';
+import './stage-sim.mjs';
