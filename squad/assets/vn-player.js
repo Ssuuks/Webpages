@@ -1,3 +1,58 @@
+/* 그림 미리 받기 · 디코딩: 화면에 붙이기 전에 준비해 두면 이야기 배경·마을 원화가 늦게 뜨지 않는다.
+   같은 주소는 한 번만 받고, 최근 KEEP장만 붙잡아 둔다(오래된 것은 브라우저가 알아서 놓는다).
+   실패한 주소는 기억하지 않는다 — 다음에 다시 시도한다. 엔진·저장과 무관한 표현 계층 도우미.
+   vn-player.js는 검수용 단독 HTML에 그대로 들어가므로(import 없음) 여기에 둔다. 마을(main.js)도 같은 것을 쓴다. */
+const KEEP = 16;
+const held = new Map();
+
+export function warmImage(src) {
+  if (!src || typeof src !== 'string' || typeof Image !== 'function') return Promise.resolve(false);
+  const hit = held.get(src);
+  if (hit) { held.delete(src); held.set(src, hit); return hit.ready; }
+  const img = new Image();
+  img.decoding = 'async';
+  const loaded = new Promise((resolve) => { img.onload = () => resolve(true); img.onerror = () => resolve(false); });
+  img.src = src;
+  const ready = (typeof img.decode === 'function' ? img.decode().then(() => true, () => loaded) : loaded)
+    .then(ok => { if (!ok && held.get(src)?.img === img) held.delete(src); return ok; });
+  const entry = { img, ready, done: false };
+  ready.then(() => { entry.done = true; });
+  held.set(src, entry);
+  while (held.size > KEEP) held.delete(held.keys().next().value);
+  return ready;
+}
+
+export const warmImages = (srcs) => Promise.all([...new Set((srcs || []).filter(Boolean))].map(warmImage));
+
+/* 기다려도 ms를 넘기지 않는다 — 느린 망에서도 화면은 멈추지 않는다 */
+const within = (promise, ms) => Promise.race([promise, new Promise((r) => setTimeout(r, ms, false))]);
+
+/* 움직이는 컷(animated WebP) 재생기: 생성 영상 하단의 쓸 수 없는 띠(원본 640px당 120px)를 잘라 보여 준다.
+   파일을 Blob으로 미리 받아 두고(최근 CLIP_KEEP개), 보여 줄 때마다 새 blob 주소로 붙여 첫 프레임부터 재생한다.
+   Blob을 못 받으면(로컬 파일 등) 원래 주소로 그대로 재생한다. 합류 연출 joinCrop(join-art.js)과 같은 규칙 —
+   두 파일 모두 단독 HTML에 그대로 들어가 서로 import할 수 없다. */
+export const CLIP_CUT = 120 / 640;
+export function clipCrop(width, height, cut = CLIP_CUT) {
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) throw new RangeError('Invalid clip dimensions');
+  const bottom = Math.round(height * cut);
+  return { width, height: height - bottom, bottom };
+}
+const CLIP_KEEP = 4;
+const clips = new Map();
+export function warmClip(src) {
+  if (!src || typeof src !== 'string') return Promise.resolve(null);
+  const hit = clips.get(src);
+  if (hit) { clips.delete(src); clips.set(src, hit); return hit.ready; }
+  const entry = { ready: null, done: false };
+  entry.ready = (typeof fetch === 'function' ? fetch(src).then((r) => (r.ok ? r.blob() : null)) : Promise.resolve(null))
+    .catch(() => null)
+    .then((blob) => { entry.done = true; if (!blob && clips.get(src) === entry) clips.delete(src); return blob; });
+  clips.set(src, entry);
+  while (clips.size > CLIP_KEEP) clips.delete(clips.keys().next().value);
+  return entry.ready;
+}
+const clipSrc = (r) => (typeof r === 'string' ? r : r?.clip) || null;
+
 // Shared VN presentation. The caller owns commands, persistence and asset visibility.
 // The authored general/king form keys identify bosses independently of scene IDs.
 const isVNBoss = actor => /^fullbody\.[^.]+\.vn\.(?:general|king)$/.test(actor?.art??'');
@@ -12,9 +67,32 @@ export function selectVNVisual(visual, who, previousActor) {
     ??boss;
   return {...visual,actors:[{...chosen,slot:'center'}]};
 }
-export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true, transformVisual = visual => visual}) {
+// Every image a visual may show: background, CG and each actor with its fallback (motion renditions stay lazy).
+export function visualImages(visual, resolve) {
+  if (!visual) return [];
+  const keys = [visual.background !== 'black' && visual.background, visual.cg,
+    ...(visual.cg ? [] : (visual.actors ?? []).flatMap(a => [a.art, a.fallbackArt]))];
+  return [...new Set(keys.filter(Boolean).map(k => resolve(k)).filter(src => typeof src === 'string'))];
+}
+// Animated renditions a visual may play: the one-shot CG motion and actor motions (animated WebP or sheet).
+export function visualMotions(visual, resolve) {
+  if (!visual) return [];
+  const out = [];
+  if (!visual.cg) for (const a of visual.actors ?? []) {
+    const r = a.motion && resolve(a.motion);
+    out.push(typeof r === 'string' ? r : r?.animated || r?.sheet);
+  }
+  return [...new Set(out.filter(src => typeof src === 'string' && src))];
+}
+// The one-shot clip a visual plays over its CG, if any (a path, or {clip, cut}).
+export const visualClip = (visual, resolve) => (visual?.cgMotion ? resolve(visual.cgMotion) : null) || null;
+// A new visual is decoded off-stage and swapped in whole, so the stage never flashes empty between beats.
+// Waiting is capped; a slow image then appears on its own as before.
+const SWAP_WAIT = 1200, MOTION_WAIT = 2500, LOADING_AFTER = 150, LOADING_OVER = 400, PEEK_AHEAD = 3, MOTION_SCAN = 80;
+export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true, transformVisual = visual => visual, peek = null}) {
   root.classList.add('vn');
   root.innerHTML = `<div class="vn-stage" aria-hidden="true"></div>
+    <div class="vn-motion-area" aria-hidden="true" hidden></div>
     <header class="vn-toolbar"><small class="vn-tag" hidden></small>
       <button type="button" data-vn="auto" aria-pressed="false">▷ AUTO</button>
       <button type="button" data-vn="log" aria-expanded="false">로그</button>
@@ -28,9 +106,11 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     <section class="vn-log" aria-label="현재 대화 기록" hidden><header><strong>대화 기록</strong><button type="button" data-vn="log-close">닫기</button></header><div class="vn-log-list"></div></section>`;
   const $ = s => root.querySelector(s);
   const dialogue=$('.vn-text'), stage=$('.vn-stage'), options=$('.vn-options'), status=$('.vn-status'), next=$('[data-vn=next]'), skip=$('[data-vn=skip]');
+  const motionArea=$('.vn-motion-area');
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let pending=false, destroyed=false, visualKey=null, motionTimer=0, dialogueKey=null;
-  let castScope=null, previousActor=null;
+  let pending=false, destroyed=false, visualKey=null, motionTimer=0, dialogueKey=null, loadingTimer=0, speakFrame=null;
+  let castScope=null, previousActor=null, motionScope=null, clipURL=null;
+  function dropClip(){if(clipURL){URL.revokeObjectURL(clipURL);clipURL=null;}}
   let auto=false, autoTimer=0, logScope=null;
   const seen=new Map(), autoButton=$('[data-vn=auto]'), logButton=$('[data-vn=log]'), log=$('.vn-log');
   function stopAuto(){clearTimeout(autoTimer);autoTimer=0;auto=false;autoButton.setAttribute('aria-pressed','false');autoButton.textContent='▷ AUTO';}
@@ -47,7 +127,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
   const allowMotion=()=>!document.hidden&&!lowMotion()&&(!respectReducedMotion||!media.matches);
   function stopMotion(){clearTimeout(motionTimer);motionTimer=0;}
   const safeName = id => id==='narr' ? '' : name(id) || '';
-  function picture(className, key, motionKey, fallbackKey) {
+  function picture(className, key, motionKey, fallbackKey, parent=stage, starts=null) {
     const fallback = fallbackKey && resolve(fallbackKey);
     const src = (key && resolve(key)) || fallback;
     if (!src) return;
@@ -92,8 +172,8 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
       img.remove();
     };
     img.src=(sheet?src:motion) || src;
-    stage.append(img);
-    if(sheet)startSheet();
+    parent.append(img);
+    if(sheet){if(starts)starts.push(startSheet);else startSheet();}
     return img;
   }
   function renderVisual(frame, scope) {
@@ -105,45 +185,108 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
       ??null;
     const code=JSON.stringify([v,allowMotion()]);
     root.dataset.cast=v?.cg?'cg':String(Math.min(2,v?.actors?.length??0));
+    speakFrame=frame;
     if(code!==visualKey){
-      stopMotion();
-      stage.replaceChildren();
       visualKey=code;
+      // The previous still may stay while decoding, but a motion belongs only to its own beat.
+      motionArea.replaceChildren();
+      motionArea.hidden=true;
+      stage.querySelector('.vn-clip')?.remove();
+      stage.classList.remove('vn-clip-on');
+      dropClip();
       const bg=v?.background, cg=v?.cg;
-      stage.classList.toggle('vn-black',bg==='black'&&!cg);
-      if(bg!=='black')picture('vn-bg',bg);
-      if(cg) picture('vn-cg',cg);
+      const next=document.createDocumentFragment(), starts=[];
+      if(bg!=='black')picture('vn-bg',bg,null,null,next,starts);
+      if(cg) picture('vn-cg',cg,null,null,next,starts);
       else {
         let motionUsed=false;
         for(const a of v?.actors??[]){
           const motion=!motionUsed && a.motion;
           // Boss form keys come from the existing approved art contract, not scene IDs.
           const boss=isVNBoss(a);
-          const img=picture('vn-actor vn-'+a.slot+(boss?' vn-boss':''),a.art,motion,a.fallbackArt);
+          const img=picture('vn-actor vn-'+a.slot+(boss?' vn-boss':''),a.art,motion,a.fallbackArt,next,starts);
           if(img){ img.dataset.actor=a.who; motionUsed ||= !!motion; }
         }
       }
-      // Optional native one-shot CG. The ordinary visual remains visible
-      // while loading, on error, and when motion is disabled.
-      if (v?.cgMotion && allowMotion()) {
-        const src = resolve(v.cgMotion);
-        if (src) {
-          const img = document.createElement('img');
-          img.className = 'vn-cg';
-          img.alt = '';
-          img.decoding = 'async';
-          img.style.zIndex = '1';
-          img.onload = () => {
-            if (!destroyed && visualKey === code && allowMotion()
-                && stage.lastElementChild === img) img.hidden = false;
-          };
-          img.onerror = () => img.remove();
-          img.hidden = true;
-          stage.append(img);
-          img.src = src;
-        }
+      const swap=()=>{
+        if(destroyed||visualKey!==code)return;
+        clearTimeout(loadingTimer);loadingTimer=0;root.classList.remove('vn-loading');
+        stopMotion();
+        stage.classList.toggle('vn-black',bg==='black'&&!cg);
+        dropClip();stage.classList.remove('vn-clip-on');
+        stage.replaceChildren(next);
+        for(const start of starts)start();
+        // Optional one-shot clip over the CG, bottom band cropped. The ordinary visual
+        // remains visible while loading, on error, and when motion is disabled.
+        if (clip && allowMotion()) playClip(clip, code, v.cgMotionPresentation==='inset');
+        markSpeaker();
+      };
+      const imgs=Array.from(next.querySelectorAll('img'));
+      // A one-shot CG motion is waited for too, so it plays on its own beat instead of being skipped.
+      const clip=allowMotion()?visualClip(v,resolve):null, cgSrc=clipSrc(clip);
+      const cgReady=cgSrc?warmClip(cgSrc):null;
+      if(imgs.every(img=>img.complete&&img.naturalWidth>0)&&(!cgReady||clips.get(cgSrc)?.done!==false))swap();
+      else {
+        // The previous beat stays on screen meanwhile; a loading note shows if the wait runs on.
+        clearTimeout(loadingTimer);
+        loadingTimer=setTimeout(()=>{if(!destroyed&&visualKey===code)root.classList.add('vn-loading');},stage.childElementCount?LOADING_OVER:LOADING_AFTER);
+        within(Promise.all([...imgs.map(img=>typeof img.decode==='function'?img.decode().catch(()=>{}):null),cgReady]),cgReady?MOTION_WAIT:SWAP_WAIT).then(swap);
       }
     }
+    markSpeaker();
+  }
+  function playClip(clip, code, inset=false) {
+    if (inset) { playInsetClip(clip, code); return; }
+    const src=clipSrc(clip), cut=typeof clip?.cut==='number'?clip.cut:0;
+    if(!src)return;
+    const box=document.createElement('div'), img=document.createElement('img');
+    box.className='vn-clip';box.hidden=true;box.setAttribute('aria-hidden','true');
+    img.alt='';img.decoding='async';
+    box.append(img);stage.append(box);
+    const show=()=>{
+      if(destroyed||visualKey!==code||!allowMotion()||!box.isConnected)return;
+      let crop;
+      try{crop=clipCrop(img.naturalWidth,img.naturalHeight,cut);}catch{box.remove();return;}
+      box.style.setProperty('--clip-ratio',String(crop.width/crop.height));
+      box.style.setProperty('--clip-full',String(100*img.naturalHeight/crop.height)+'%');
+      box.hidden=false;stage.classList.add('vn-clip-on');
+    };
+    img.onload=show;
+    img.onerror=()=>{
+      if(destroyed||visualKey!==code||!box.isConnected)return;
+      box.remove();stage.classList.remove('vn-clip-on');dropClip();
+    };
+    void warmClip(src).then(blob=>{
+      if(destroyed||visualKey!==code||!box.isConnected)return;
+      // A fresh blob URL starts the native WebP animation at its first frame.
+      if(blob&&typeof URL?.createObjectURL==='function'){dropClip();clipURL=URL.createObjectURL(blob);img.src=clipURL;}
+      else img.src=src;
+    });
+  }
+  function playInsetClip(clip, code) {
+    const src=clipSrc(clip);
+    if(!src)return;
+    const img=document.createElement('img');
+    img.className='vn-motion-window';
+    img.alt='';img.decoding='async';img.hidden=true;img.dataset.clipSrc=src;
+    const active=()=>!destroyed&&visualKey===code&&img.parentNode===motionArea;
+    img.onload=()=>{
+      if(!active()||!allowMotion())return;
+      img.hidden=false;motionArea.hidden=false;
+    };
+    img.onerror=()=>{
+      if(!active())return;
+      img.remove();motionArea.hidden=true;dropClip();
+    };
+    motionArea.append(img);
+    void warmClip(src).then(blob=>{
+      if(!active()||!allowMotion())return;
+      if(blob&&typeof URL?.createObjectURL==='function'){dropClip();clipURL=URL.createObjectURL(blob);img.src=clipURL;}
+      else img.src=src;
+    });
+  }
+  function markSpeaker() {
+    const frame=speakFrame;
     const actors=Array.from(stage.querySelectorAll('[data-actor]'));
     const speaker=actors.find(img=>img.dataset.actor===frame?.who&&frame?.who!=='narr');
     for(const img of actors){
@@ -151,9 +294,33 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
       img.classList.toggle('vn-listening',actors.length===2&&!!speaker&&img!==speaker);
     }
   }
+  // Warm the next few beats so a background or portrait change is already decoded when the player taps.
+  // Animated motions are larger, so a scene's motions start loading once, as soon as the scene opens.
+  function prefetch(scope) {
+    if(!peek||destroyed)return;
+    for(let k=1;k<=PEEK_AHEAD;k++){
+      const f=peek(k);
+      if(!f)break;
+      warmImages(visualImages(transformVisual(f.visual,f),resolve));
+    }
+    if(scope===motionScope||!allowMotion())return;
+    motionScope=scope;
+    const motions=[];
+    for(let k=1;k<=MOTION_SCAN;k++){
+      const f=peek(k);
+      if(!f)break;
+      const fv=transformVisual(f.visual,f);
+      motions.push(...visualMotions(fv,resolve));
+      const c=clipSrc(visualClip(fv,resolve));
+      if(c)void warmClip(c);
+    }
+    warmImages(motions);
+  }
   function render() {
     const a=read(), frame=a?.frame;
-    renderVisual(frame,JSON.stringify([a?.occurrenceId,a?.sessionId]));
+    const visualScope=JSON.stringify([a?.occurrenceId,a?.sessionId]);
+    renderVisual(frame,visualScope);
+    prefetch(visualScope);
     $('.vn-tag').textContent=a ? `${a.title} · ${Math.min(a.cursor+1,a.length)}/${a.length}` : '장면 끝';
     const speaker=$('.vn-who'), speakerName=safeName(frame?.who);
     speaker.textContent=speakerName;
@@ -243,5 +410,5 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
   media.addEventListener?.('change',render);
   document.addEventListener('visibilitychange',render);
   render();
-  return {render,advance(){if(!log.hidden||pending||next.hidden)return;nextBeat(read());},escape(){if(!log.hidden){toggleLog(false);return true;}return false;},destroy(){destroyed=true;stopAuto();stopMotion();root.removeEventListener('click',click);root.removeEventListener('keydown',keydown);media.removeEventListener?.('change',render);document.removeEventListener('visibilitychange',render);root.classList.remove('vn');root.replaceChildren();}};
+  return {render,advance(){if(!log.hidden||pending||next.hidden)return;nextBeat(read());},escape(){if(!log.hidden){toggleLog(false);return true;}return false;},destroy(){destroyed=true;stopAuto();stopMotion();dropClip();clearTimeout(loadingTimer);root.classList.remove('vn-loading');root.removeEventListener('click',click);root.removeEventListener('keydown',keydown);media.removeEventListener?.('change',render);document.removeEventListener('visibilitychange',render);root.classList.remove('vn');root.replaceChildren();}};
 }

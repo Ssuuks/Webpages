@@ -11,7 +11,8 @@ const enumOf=values=>({type:'enum',values});
 const assetKey={type:'string',minLength:1,maxLength:160};
 const expression=enumOf(['normal','happy','sad','serious','signature']);
 const actor={type:'object',fields:{who:str,slot:enumOf(['left','center','right']),art:assetKey,motion:optional(assetKey),expression:optional(expression),fallbackArt:optional(assetKey)}};
-const visual={type:'object',fields:{background:optional(assetKey),cg:optional(assetKey),
+const visual={type:'object',fields:{background:optional(assetKey),cg:optional(assetKey),cgMotion:optional(assetKey),
+  cgMotionPresentation:optional(enumOf(['inset'])),
   actors:optional({type:'array',max:2,items:actor})}};
 const frame={type:'object',fields:{who:str,text:str,expression:optional(expression),options:optional({type:'array',min:1,items:choice}),visual:optional(visual)}};
 const campChoice={type:'object',fields:{choice:str,reply:optional(str),big:optional({type:'boolean'}),gain:optional(integer)}};
@@ -26,6 +27,8 @@ export const narrativeContracts={
     if(d.late==='recall'&&!d.recallFrames)fail('recallFrames','REQUIRED','recall variant required');
     for(const frames of [d.frames,d.recallFrames??[]])for(const f of frames){
       if(f.options&&new Set(f.options.map(x=>x.id)).size!==f.options.length)fail('frames','DUPLICATE','choice IDs must be unique per beat');
+      if(f.visual?.cgMotionPresentation&&!f.visual.cgMotion)
+        fail('frames.visual.cgMotionPresentation','INVALID_LAYOUT','motion presentation requires a motion image');
       const actors=f.visual?.actors??[];
       if(f.visual?.cg&&actors.length)fail('frames.visual','INVALID_LAYOUT','CG and actors cannot share a frame');
       if(new Set(actors.map(a=>a.slot)).size!==actors.length||new Set(actors.map(a=>a.who)).size!==actors.length)

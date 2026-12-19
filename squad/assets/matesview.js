@@ -6,6 +6,44 @@ import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, callOdds, pa
 import { MATE_LINES, RES_OPEN } from './story.js';
 import { bondInfo, shoutOf } from './bond.js';
 import { sendInfo } from './send.js';
+import { battle as alliedBattle, l2 as alliedL2 } from './catalog/battle-allies.js';
+
+// Show the battle catalog's neutral, per-hit value, not live damage after
+// troop scaling, damage affinity, armor, or temporary attack modifiers.
+const heroKits = new Map(alliedBattle.filter(row => row.namespace === 'bhero').map(row => [row.id, row.data]));
+const alliedAbilities = new Map(alliedL2.filter(row => row.namespace === 'l2ability').map(row => [row.id, row.data]));
+export function heroBasicStats(id, level) {
+  const kit = heroKits.get('bhero:' + id), attack = alliedAbilities.get(kit?.basic?.ability);
+  if (!attack || attack.filter !== 'hostile' || !attack.attackType || !(attack.period.value > 0)) return null;
+  const curve = kit.power?.attackScale;
+  const i = Math.min(Math.max(1, Math.trunc(level) || 1), curve?.length ?? 1) - 1;
+  return { power: attack.coefficient * (curve?.[i] ?? 1), period: attack.period.value, range: attack.range.value };
+}
+const statFormat = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
+const modsById = new Map(alliedBattle.filter(row => row.namespace === 'bmod').map(row => [row.id, row.data]));
+const atLevel = (values, lv) => values[Math.min(Math.max(1, Math.trunc(lv) || 1), values.length) - 1];
+// These join cards describe the current sortie kit, not its retired legacy skill.
+export function joinCombatNotes(id, lv) {
+  if (id !== 'sprite' && id !== 'puppy') return null;
+  const kit = heroKits.get('bhero:' + id);
+  const passive = modsById.get(kit.passive[0].mod).effects[0];
+  const percent = value => statFormat.format(value * 100);
+  if (id === 'sprite') {
+    const a = alliedAbilities.get(kit.actions.find(x => x.kind === 'l2Activate').ability);
+    return {
+      skill: `적이 밀집한 곳에 범위 피해를 ${a.delivery.pulses}회 줘요. 사거리 ${a.range.value}m · 반경 ${a.shape.radius.value}m · 기본 충전 ${kit.cd}초.`,
+      passive: `길의 위험물로 잃는 병력 ${percent(atLevel(passive.value, lv))}% 감소.`,
+      support: '병력 손실을 줄여요.'
+    };
+  }
+  const grant = kit.actions.find(x => x.kind === 'grantTroops');
+  return {
+    skill: `병력 ${atLevel(grant.nByLevel, lv)}명이 즉시 합류해요. 기본 충전 ${kit.cd}초.`,
+    passive: `보급 상자로 얻는 병력 ${percent(atLevel(passive.value, lv) - 1)}% 증가.`,
+    support: '보급 상자와 스킬로 얻는 병력이 늘어요.'
+  };
+}
+
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const dia = (n) => '◆'.repeat(n) + '◇'.repeat(Math.max(0, STAR_MAX - n));
@@ -65,22 +103,23 @@ export function createMatesView(ctx) {
     return `<small>성 특성 · ${st >= F.star ? `<b>${a}</b>` : a} · ${st >= Q.star ? `<b>${b}</b>` : b}</small>`;
   };
   /* '대장일 때' · '지원일 때' 두 칸 */
-  function roleBoxes(id, m, {showProgression=true} = {}) {
+  function roleBoxes(id, m, {showProgression=true, join=false} = {}) {
     const box = el('div', 'mate-roles');
     const lead = el('div', 'skill-box');
     const H = HEROES[id], P = PETS[id], M = MATES[id];
     const shout = shoutOf(D(), id);
+    const notes = join ? joinCombatNotes(id, Math.max(1, heroLvOf(D(), id))) : null;
     const rp = showProgression && m && m.res ? resPct(m.res) : null;
     if (M.lead && H) {
       const lv = Math.max(1, heroLvOf(D(), id));
-      lead.innerHTML = `<b>대장일 때 · Lv${lv}</b>스킬 · ${H.skill.name}: ${H.skill.text(lv)}<br>패시브 · ${H.passive.name}: ${H.passive.text(lv)}` +
-        `<br><small>스킬 외침 · “${shout || H.line}”</small>` + (H.skillB ? `<br><small>원정에서는 ${H.passiveB.name}: ${H.passiveB.text(lv)}</small>` : '')  + (showProgression ? `<br>${traitLine(m ? m.star : 1)}` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
+      lead.innerHTML = `<b>대장일 때 · Lv${lv}</b>스킬 · ${H.skill.name}: ${notes?.skill ?? H.skill.text(lv)}<br>패시브 · ${H.passive.name}: ${notes?.passive ?? H.passive.text(lv)}` +
+        `<br><small>스킬 외침 · “${shout || H.skill.shout || H.line}”</small>` + (H.skillB ? `<br><small>원정에서는 ${H.passiveB.name}: ${H.passiveB.text(lv)}</small>` : '')  + (showProgression ? `<br>${traitLine(m ? m.star : 1)}` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
     } else lead.innerHTML = '<b>대장일 때</b>—';
     const sup = el('div', 'skill-box');
     if (M.sup && P) {
       const lv = supLv(D(), id), st = m ? m.star : 1;
-      sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>${P.fxName}: ${P.text(lv)}` + (showProgression && st < STAR_MAX ? `<br><em>${st + 1}성: ${P.text(lv + 2)}</em>` : '') +
-        `<br><small>스킬 외침 · “${shout || P.line}” — 솜씨가 터지면 얼굴이 반짝여요</small>` + (rp ? `<br><em>공명 ${m.res}: 원정에서 솜씨 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
+      sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>${P.fxName}: ${notes?.support ?? P.text(lv)}` + (showProgression && st < STAR_MAX ? `<br><em>${st + 1}성: ${P.text(lv + 2)}</em>` : '') +
+        (notes ? '' : `<br><small>스킬 외침 · “${shout || P.line}” — 솜씨가 터지면 얼굴이 반짝여요</small>`) + (rp ? `<br><em>공명 ${m.res}: 원정에서 솜씨 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
     } else sup.innerHTML = '<b>지원일 때</b>—';
     box.append(lead, sup);
     return box;
@@ -88,7 +127,26 @@ export function createMatesView(ctx) {
   function renderJoinDetails(box, id) {
     const d = D(), m = mateOf(d, id);
     if (!m || !MATES[id]) return false;
-    box.replaceChildren(el('h3','join-detail-title','동료 능력 상세'), roleBoxes(id, m, {showProgression:false}));
+    box.replaceChildren(el('h3','join-detail-title','동료 능력 상세'));
+    const lv = Math.max(1, heroLvOf(d, id));
+    const stats = heroBasicStats(id, lv);
+    if (stats) {
+      const summary = el('section', 'join-combat');
+      summary.append(el('h4', '', `대장 기본 공격 · Lv${lv}`));
+      const list = el('dl', 'join-combat-stats');
+      for (const [label, value] of [
+        ['공격력', statFormat.format(stats.power)],
+        ['공격속도', statFormat.format(stats.period) + '초마다'],
+        ['사거리', statFormat.format(stats.range) + 'm']
+      ]) {
+        const item = el('div');
+        item.append(el('dt', '', label), el('dd', '', value));
+        list.append(item);
+      }
+      summary.append(list, el('p', 'muted', '공격력은 1타 기준. 병력·상성·일시 효과에 따라 달라져요.'));
+      box.append(summary);
+    }
+    box.append(roleBoxes(id, m, {showProgression:false, join:true}));
     return true;
   }
   function addRoleDetails(box, id, mate, open) {
@@ -135,7 +193,7 @@ export function createMatesView(ctx) {
   function card(id, cur, onPick, sub) {
     const d = D(), m = mateOf(d, id);
     const away = isAway(d, id);
-    const currentShout = HEROES[id]?.line || PETS[id]?.line || MATE_LINES[id]?.call || '';
+    const currentShout = HEROES[id]?.skill?.shout || HEROES[id]?.line || PETS[id]?.line || MATE_LINES[id]?.call || '';
     const b = el('button', 'hero-pick' + (id === cur ? ' sel' : '') + (m ? '' : ' locked') + (away ? ' away' : ''));
     b.setAttribute('aria-pressed', String(id === cur));
     if (away) b.setAttribute('aria-label', `${MATES[id].name} · 파견 중`);
@@ -200,7 +258,7 @@ export function createMatesView(ctx) {
     info.appendChild(el('div', 'hero-name', M.name + (m && HEROES[id] ? ` Lv${heroLvOf(d, id)}` : '')));
     info.appendChild(el('span', 'hero-role', M.kind));
     info.appendChild(el('p', 'hero-line mate-dia', m ? `${dia(m.star)}${m.res ? ` · 공명 ${m.res}` : ''}` : `잠김 · ${M.joinText}`));
-    const currentShout = HEROES[id]?.line || PETS[id]?.line || MATE_LINES[id]?.call || '';
+    const currentShout = HEROES[id]?.skill?.shout || HEROES[id]?.line || PETS[id]?.line || MATE_LINES[id]?.call || '';
     info.appendChild(el('p', 'hero-line mate-shout-detail', `스킬 외침 · “${shoutOf(d, id) || currentShout}”`));
     top.append(pf, info);
     box.appendChild(top);

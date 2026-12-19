@@ -10517,7 +10517,9 @@
               "art": "clean:mungchi",
               "expression": "normal"
             }
-          ]
+          ],
+          "cgMotion": "mungchi-join-motion",
+          "cgMotionPresentation": "inset"
         },
         {
           "background": "p01-pass",

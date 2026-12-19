@@ -787,17 +787,18 @@ export function createAtlas(opt = {}) {
     return per[Math.min(step, per.length - 1)];
   }
   /* 발끝(아래 가운데) 기준으로 정수 좌표에 1:1로 찍는다 */
-  function draw(ctx, name, frame, x, y, step = 0, variant = '', factor = 1) {
+  /* sub = 반올림한 접지점에 더하는 세로 어긋남(논리 px, 1/3 단위면 HD3 도트 한 칸) — 걷기 들썩임. 기본 0이면 예전 그대로 */
+  function draw(ctx, name, frame, x, y, step = 0, variant = '', factor = 1, sub = 0) {
     const r = get(name, frame, step, variant);
     const h = r.hd;
     // HD 칸: 원본 rect(HD px) → 목적지는 논리 크기(w/s × h/s), 접지점은 저화질 칸과 같은 논리 점
     if (factor !== 1) {
-      if (h && hdOn && density >= h.s) ctx.drawImage(h.img, h.sx, h.sy, h.w, h.h, x - h.ax / h.s * factor, y - h.ay / h.s * factor, h.w / h.s * factor, h.h / h.s * factor);
-      else ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h, x - r.ax * factor, y - r.ay * factor, r.w * factor, r.h * factor);
+      if (h && hdOn && density >= h.s) ctx.drawImage(h.img, h.sx, h.sy, h.w, h.h, x - h.ax / h.s * factor, y + sub - h.ay / h.s * factor, h.w / h.s * factor, h.h / h.s * factor);
+      else ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h, x - r.ax * factor, y + sub - r.ay * factor, r.w * factor, r.h * factor);
       return { ...r, ax: r.ax * factor, ay: r.ay * factor, w: r.w * factor, h: r.h * factor };
     }
-    if (h && hdOn && density >= h.s) ctx.drawImage(h.img, h.sx, h.sy, h.w, h.h, Math.round(x) - h.ax / h.s, Math.round(y) - h.ay / h.s, h.w / h.s, h.h / h.s);
-    else ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h, Math.round(x) - r.ax, Math.round(y) - r.ay, r.w, r.h);
+    if (h && hdOn && density >= h.s) ctx.drawImage(h.img, h.sx, h.sy, h.w, h.h, Math.round(x) - h.ax / h.s, Math.round(y) + sub - h.ay / h.s, h.w / h.s, h.h / h.s);
+    else ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h, Math.round(x) - r.ax, Math.round(y) + sub - r.ay, r.w, r.h);
     return r;
   }
   function blit(ctx, r, x, y) {

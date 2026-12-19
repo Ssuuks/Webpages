@@ -31,7 +31,8 @@ import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {makeEndlessProduct} from './battle/endless-product.js';
-import { paintedPortrait } from './settlementart.js';
+import { paintedPortrait, VILLAGE_ART } from './settlementart.js';
+import { warmImages } from './vn-player.js';
 // Battle-skill source expressions: #436 backup, serious slot only (not VN binding).
 const SKILL_FACE_SOURCE = Object.freeze({
   "mungchi": "./art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp",
@@ -200,6 +201,8 @@ let resultShown = false;
 let terminalRetry = null;  // 확정하지 못한 종료 결과(이 탭이 들고 있다 · 같은 명령 ID로 다시 저장)
 let frameTimes = [];
 let autoLow = false;
+let lowWatch = false, lowGrace = 0;          // 자동 저사양: 이어지는 플레이 프레임만 보고, 들어온 직후(준비·로딩)는 뺀다
+const lowSorted = new Float64Array(120);
 let wake = null;
 let par = 0;            // 이번 판 별 기준(강화·영웅 반영)
 let run = null;         // 이번 판 정보 { id, L, start, fire, support, hero, mode? } — mode 'endless'면 무한모드(L은 그 구간의 가상 레벨)
@@ -1022,6 +1025,35 @@ const brActions = {
 let joinWritePending = false;
 const modalOpen = () => joinWritePending || !$('scrJoin').hidden || !$('scrNotice').hidden || story.isOpen();
 let joinAfter = null;   // 결과 화면에서 띄웠을 때: 닫은 뒤 이어서 할 일
+// Result callbacks are transient. Keep the explicit first-recruitment choice
+// across a same-tab reload, keyed to this save's unique, unacknowledged receipt.
+const MUNGCHI_JOIN_RESUME_KEY = 'squad:join-mungchi:sortie';
+function rememberMungchiSortie(L, opts) {
+  const r = BR.pendingAcquisitions(data).find(x => x.id === 'mungchi' && x.source === 'progress');
+  if (!r || !presettled() || app.readOnly || opts.cycle !== 1 ||
+      !Number.isSafeInteger(L) || L < 2 || L > P01_END || curProg().cur !== L) return;
+  try {
+    sessionStorage.setItem(MUNGCHI_JOIN_RESUME_KEY, JSON.stringify({
+      token: r.token, L, cycle: opts.cycle, direct: opts.direct === true, holdCard: opts.holdCard === true,
+    }));
+  } catch {} // A blocked UI cache must not prevent confirmation or change saved progress.
+}
+function forgetMungchiSortie() {
+  try { sessionStorage.removeItem(MUNGCHI_JOIN_RESUME_KEY); } catch {}
+}
+function restoreMungchiSortie(receipt) {
+  try {
+    const raw = sessionStorage.getItem(MUNGCHI_JOIN_RESUME_KEY);
+    if (!raw) return null;
+    const r = JSON.parse(raw);
+    if (r && receipt && r.token === receipt.token && receipt.source === 'progress' &&
+        !app.readOnly && !app.active() && presettled() && r.cycle === 1 &&
+        Number.isSafeInteger(r.L) && r.L >= 2 && r.L <= P01_END && curProg().cur === r.L &&
+        typeof r.direct === 'boolean' && typeof r.holdCard === 'boolean' && !(r.direct && r.holdCard)) return r;
+    forgetMungchiSortie();
+  } catch { forgetMungchiSortie(); }
+  return null;
+}
 let balanceNote = false;   // 난이도 개편 뒤 처음: 기존 플레이어에게 한 번
 /* 마을 소식은 FIFO. 화면을 떠나더라도 확인하지 않은 소식은 큐에 남는다.
    저장 변경은 기존 엔진 townNews() 호출로만 한다. */
@@ -1124,6 +1156,19 @@ function nextJoinNotice(deferOptional = false) {
   const resumeOrRequired = !!app.game().app.sceneSession || settlementPending()
     || (!data.story?.seen?.includes('br_p02_chief') && chiefSceneDue(data,{safeVillage:true}));
   if ((firstSortie(data) && story.playFirst(again)) || ((!deferOptional || resumeOrRequired) && story.playAfter(again, true))) return;
+  const recruit = presettled() && !app.readOnly && !app.active()
+    ? BR.pendingAcquisitions(data).find(x => x.id === 'mungchi') : null;
+  const resumeSortie = restoreMungchiSortie(recruit);
+  // Existing saves without a remembered choice can still finish confirmation,
+  // but do not launch a battle from an assumption about the lost callback.
+  if (recruit && (resumeSortie || data.story?.seen?.includes('join_mungchi'))) {
+    if (resumeSortie) joinAfter = () => tryStart(resumeSortie.L, {
+      cycle: resumeSortie.cycle, direct: resumeSortie.direct,
+      holdCard: resumeSortie.holdCard, afterStoryDone: true,
+    });
+    if (openJoin(recruit.id)) return;
+    if (resumeSortie) joinAfter = null;
+  }
   const id = deferOptional ? null : newlyEarned()[0];
   if (!id) { if (!pendingEnding() && !showStoryNote() && !showBalanceNote() && !showEndgameNote() && !showTownNews()) maybeNudge(); return; }
   openJoin(id);
@@ -1180,9 +1225,13 @@ function setJoinDetails(show, focus = true) {
   $('joinInspectLabel').textContent = show ? '소개로 돌아가기' : '자세히 보기';
   if (focus) button.focus({ preventScroll: true });
 }
-function openJoin(id) {
+function openJoin(id, {storyReady=false} = {}) {
   const el = $('scrJoin'), receipt = BR.pendingAcquisitions(data).find(x => x.id === id);
   if (!receipt || !el.hidden || !HEROES[id]) return false;
+  // Mungchi's clip belongs to the authored VN, not the receipt UI.
+  // The ordinary card continues to own acknowledgement.
+  if (id==='mungchi' && !storyReady &&
+      story.playWhere({kind:'event',event:'join:'+id},()=>openJoin(id,{storyReady:true}))) return true;
   const H = HEROES[id];
   $('joinName').textContent = MATES[id]?.name || H.name;
   $('joinSummary').textContent = `“${H.line}”`;
@@ -1231,6 +1280,7 @@ async function confirmJoin() {
   $('joinDetails').replaceChildren();
   const after = joinAfter;
   joinAfter = null;
+  if (joinedId === 'mungchi') forgetMungchiSortie();
   const continueFlow=()=>{if(after){after();return;}renderTitle();setTimeout(nextJoinNotice,300);};
   if(story.playWhere({kind:'event',event:'join:'+joinedId},continueFlow)){armHistory();return;}
   continueFlow();
@@ -1563,7 +1613,7 @@ function renderSet() {
     input.addEventListener('change', async () => {
       const checked = input.checked;
       const r = await act({ type: 'app.settings', key: it.id, value: checked });
-      if (r.ok && it.id === 'low' && !checked) { autoLow = false; frameTimes = []; }
+      if (r.ok && it.id === 'low' && !checked) { autoLow = false; frameTimes = []; lowWatch = false; }
       applySettings();
       if (mode === 'set') renderSet();
       if (r.ok) sfx.click(); else if (!r.storage) sfx.deny();
@@ -1959,7 +2009,7 @@ function startLevel(L, opts = {}) {
   setTimeout(() => {
     if (token !== startToken || mode !== 'card') return;
     prepareRun(L);
-    if (hasQuest) {
+    if (hasQuest || opts.holdCard) {
       $('cardGo').classList.remove('off');
       $('cardGo').focus({ preventScroll: true });
       return;
@@ -4273,7 +4323,7 @@ async function finishNow(onWriteFailure) {
   if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' — 강화 화면에서 골라요(무한모드)']);
   const leadId = s.hero && s.hero.id;
   if (leadId && MATES[leadId]) {
-    const oldShout = HEROES[leadId]?.line || PETS[leadId]?.line || MATE_LINES[leadId]?.call || '';
+    const oldShout = HEROES[leadId]?.skill?.shout || HEROES[leadId]?.line || PETS[leadId]?.line || MATE_LINES[leadId]?.call || '';
     const shout = shoutOf(data, leadId) || oldShout;
     if (shout) lines.push(['스킬 외침', `${MATES[leadId].name}: “${shout}”`]);
     if (won) {
@@ -4321,9 +4371,10 @@ async function finishNow(onWriteFailure) {
   $('resHelp').dataset.n = helpN;
   $('resBackup').hidden = storageMode() === 'ok';
   $('resUpg').classList.toggle('glow', affordable);
-  $('resUpg').hidden = beforeVillage; // 첫 정착 전에는 결과에서 다음 진행만 제안한다.
-  $('resMenu').hidden = beforeVillage;
-  $('resMenu').firstChild.textContent = '마을로';
+  $('resUpg').hidden = beforeVillage;
+  // Restore the existing result action, distinct from the immediate next-level action.
+  $('resMenu').hidden = beforeVillage && (firstSettle || lastWin);
+  $('resMenu').firstChild.textContent = beforeVillage ? '출격 화면으로' : '마을로';
   showHudCoins(data.coins);
   hudCache = '';
   markTownDot();
@@ -4664,15 +4715,21 @@ function frame(now) {
     renderer.draw(idleState, 0, dtReal, 0);
   }
   updateTips(now);
-  // 프레임이 계속 느리면 저사양으로
+  // 프레임이 계속 느리면 저사양으로. 판에 들어오거나 멈췄다 돌아온 뒤 1초(준비·이미지 로딩 끊김)는 세지 않고,
+  // 이어지는 플레이 프레임 120개의 중앙값으로 본다 — 몇 번 끊긴 프레임만으로는 바뀌지 않고, 계속 느릴 때만 바뀐다
   if (mode === 'play' && !data.set.low && !autoLow) {
-    frameTimes.push(dtReal);
-    if (frameTimes.length > 120) {
-      frameTimes.shift();
-      const avg = frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length;
-      if (avg > 0.024) { autoLow = true; applySettings(); toast('느려서 저사양 모드로 바꿨어요 · 설정에서 끌 수 있어요', 3000); }
+    if (!lowWatch) { lowWatch = true; lowGrace = 1; frameTimes = []; }
+    else if (lowGrace > 0) lowGrace -= dtReal;
+    else {
+      frameTimes.push(dtReal);
+      if (frameTimes.length > 120) {
+        frameTimes.shift();
+        lowSorted.set(frameTimes); lowSorted.sort();
+        const med = (lowSorted[59] + lowSorted[60]) / 2;
+        if (med > 0.024) { autoLow = true; applySettings(); toast('느려서 저사양 모드로 바꿨어요 · 설정에서 끌 수 있어요', 3000); }
+      }
     }
-  }
+  } else lowWatch = false;
 }
 
 /* 상태가 아직 없을 때 그릴 빈 길 */
@@ -4908,6 +4965,14 @@ function resultToTown() {
   if (presettled()) { goLanding(); return; } // 명시적인 뒤로 가기는 지역 선택이 아니라 타이틀
   goTitle(true);
 }
+function continueResultLevel(L, opts) {
+  rememberMungchiSortie(L, opts);
+  afterStory(() => {
+    const id = newlyEarned()[0];
+    if (id) { sfx.click(); joinAfter = () => tryStart(L, opts); openJoin(id); return; }
+    tryStart(L, opts);
+  });
+}
 on('resPrimary', () => {
   if (isEndless()) { startEndless({ quick: true }); return; }
   const won = s.phase === 'won';
@@ -4920,11 +4985,7 @@ on('resPrimary', () => {
   const next = won ? lv.L + 1 : lv.L;
   // 다시 도전은 카드 없이 바로 달린다(카드 내용은 짧은 알림으로)
   const opts = won ? { cycle: runCycle, direct: presettled() } : { quick: true, cycle: runCycle };
-  afterStory(() => {
-    const id = newlyEarned()[0];
-    if (id) { sfx.click(); joinAfter = () => tryStart(next, opts); openJoin(id); return; }
-    tryStart(next, opts);
-  });
+  continueResultLevel(next, opts);
 });
 on('resReplay', () => {
   // 별 채우기: 같은 레벨을 카드 없이 바로(새 영웅이 합류했으면 소개부터)
@@ -4937,7 +4998,16 @@ on('resReplay', () => {
 });
 on('resHelp', () => afterStory(() => tryStart(lv.L, { support: Number($('resHelp').dataset.n) || 0, quick: true, cycle: runCycle })));
 on('resUpg', () => { if (presettled()) return; sfx.click(); mode = 'upg'; upgOnly = ''; renderUpg(); show('scrUpg'); $('upgBack').dataset.back = 'result'; });
-on('resMenu', () => { if ($('resMenu').hidden) return; sfx.click(); resultToTown(); });
+on('resMenu', () => {
+  if ($('resMenu').hidden) return;
+  sfx.click();
+  if (!isEndless() && presettled() && !settlementPending() && s && lv) {
+    const L = lv.L + (s.phase === 'won' ? 1 : 0);
+    continueResultLevel(L, { cycle: runCycle, holdCard: true });
+    return;
+  }
+  resultToTown();
+});
 on('resBackup', () => { sfx.click(); $('bkBack').dataset.back = 'result'; openBackup('make'); });
 on('resumeGo', () => { sfx.click(); resumeRun(); });
 on('resumeDrop', () => { sfx.click(); $('resumeConfirm').hidden = false; });
@@ -5003,6 +5073,11 @@ function start() {
   resize();
   prepBiome(curProg().cur, data.cycle);   // 이어 할 레벨의 지역(첫 화면이 떠 있는 동안)
   goLanding();
+  if (!presettled() && !navigator.connection?.saveData) {
+    const warmVillage = () => { if (mode === 'landing') void warmImages(VILLAGE_ART); };
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(warmVillage, {timeout:1500});
+    else setTimeout(warmVillage, 400);
+  }
   const ready = app.status === 'ready' && !app.readOnly;
   // Never start a story or a battle before the player chooses Game Start.
   if (ready && hasTags() && (data.seenSim | 0) < SIM) {
