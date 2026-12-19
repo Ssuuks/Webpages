@@ -3,8 +3,8 @@
   "actorId": "fox",
   "regionId": "C1-P01",
   "beat": 1,
-  "status": "CANDIDATE",
-  "role": "still fallback only; no runtime binding or release approval",
+  "status": "APPROVED",
+  "role": "L5 join_fox beat 1 motion backdrop only; not a fallback or default portrait",
   "retainsMotion": "squad/assets/town/story-moru-first-meeting-v10.webp",
   "reference": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
   "file": {
@@ -13,5 +13,9 @@
     "height": 1152,
     "bytes": 209354,
     "sha256": "d040cae485c02ee0a4506aa9e173ddbb91c61071e1c5bfd50ec43c1048d657b5"
+  },
+  "approval": {
+    "date": "2026-12-19",
+    "scope": "사용자 채택: 모루 v10 WebP가 표시되는 컷의 뒤 배경만. 모션이 꺼지거나 실패하면 기존 정지 화면 유지."
   }
 }

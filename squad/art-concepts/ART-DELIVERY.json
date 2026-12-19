@@ -5794,7 +5794,24 @@
       ],
       "owner": "VN",
       "status": "READY",
-      "notes": "L5 승리 후 join_fox의 좀비를 밀어내는 두 번째 지문 전용. 고정 화면 360×640 / 30프레임 / 3초 / 1회, 무크롭 및 생성 표시 보존. 미해금, 저사양 및 로드 실패 시 기존 정적 VN만 표시."
+      "notes": "L5 승리 후 join_fox의 좀비를 밀어내는 두 번째 지문 전용. 고정 화면 360×640 / 30프레임 / 3초 / 1회, 무크롭 및 생성 표시 보존. 미해금, 저사양 및 로드 실패 시 기존 정적 VN만 표시. 현행 표시에서 v10 컷 뒤에는 선택 배경만 사용하며, 모션 미표시 시에는 선택 배경도 숨긴다."
+    },
+    {
+      "demandId": "demand.scene.c1-p01.join.fox.cg.motion-backdrop",
+      "assetKey": "scene.c1-p01.join.fox.cg.motion-backdrop",
+      "scope": "V1",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "join_fox",
+      "refs": [
+        "scene:join_fox",
+        "source:squad/lore/SCENARIO.md#C1-P01",
+        "source:squad/art-concepts/br-character/moru-sol/p01-rescue-cg-v01.json"
+      ],
+      "owner": "VN",
+      "status": "READY",
+      "notes": "사용자 채택: 모루 v10 WebP가 표시되는 컷의 뒤 배경만. 모션이 꺼지거나 실패하면 기존 정지 화면 유지."
     }
   ],
   "assets": [
@@ -30608,6 +30625,56 @@
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/415"
       }
+    },
+    {
+      "assetId": "ap-vn.cg.moru-rescue-motion-backdrop-v01",
+      "category": "cg",
+      "owner": "VN",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/moru-sol/p01-rescue-cg-v01.json",
+        "recordId": "join_fox",
+        "commit": "010afbedc04ecfe3f24b573e1b1d25b2eebc2b4e"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/moru-sol/p01-rescue-cg-v01.webp",
+        "width": 768,
+        "height": 1152,
+        "bytes": 209354,
+        "sha256": "d040cae485c02ee0a4506aa9e173ddbb91c61071e1c5bfd50ec43c1048d657b5",
+        "mime": "image/webp",
+        "gitBlobSha": "fe3d33bb34481c3c2643179e6b0873c75bf9f525"
+      },
+      "semantic": {
+        "subjectId": "join_fox",
+        "actorId": "fox",
+        "regionId": "C1-P01",
+        "sceneId": "join_fox",
+        "variant": "rescue-motion-backdrop-v01"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/dev/vn/moru-motion-smoke.py"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/p01-rescue-cg-v01.json",
+            "recordId": "join_fox",
+            "commit": "010afbedc04ecfe3f24b573e1b1d25b2eebc2b4e"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/br-character/moru-sol/p01-rescue-cg-v01.json"
+      }
     }
   ],
   "bindings": [
@@ -32532,6 +32599,14 @@
       "visibilityRef": "scene:join_fox",
       "assetId": "ap-vn.cg.moru-first-meeting-v10",
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/415"
+    },
+    {
+      "demandId": "demand.scene.c1-p01.join.fox.cg.motion-backdrop",
+      "assetKey": "scene.c1-p01.join.fox.cg.motion-backdrop",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:join_fox",
+      "assetId": "ap-vn.cg.moru-rescue-motion-backdrop-v01",
+      "approvalRef": "squad/art-concepts/br-character/moru-sol/p01-rescue-cg-v01.json"
     }
   ]
 }

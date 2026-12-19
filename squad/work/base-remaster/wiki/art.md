@@ -10,3 +10,5 @@
 | **화면 검수와 이력** | [Test Lab](../../../testlab/README.md) · [개발 검수 경로](development.md) · [아카이브](directory/archive.md) | 정확한 SHA, 해상도, 실제 본편 또는 Lab 구분. 아카이브의 시안이 현재 채택됐다고 취급하지 않는다. |
 
 현재 조회 예시: [영웅 SD/HD3](heroes-index.md), [적·보스 HD3](combat-index.md), [우락이의 VN·전투 아트 구분](urak.md).
+
+**모루 L5:** 기존 v10 WebP의 [원투 컷](../../../assets/storyview.js)에서만 [승인 삽화](../../../art-concepts/br-character/moru-sol/p01-rescue-cg-v01.json)를 영상 뒤에 표시한다. 영상이 꺼지거나 실패하면 기존 정지 화면, 삽화만 실패하면 기존 크기의 영상으로 표시한다. 이 승인은 합류 카드·기본 원화 교체가 아니다.
