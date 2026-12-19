@@ -503,3 +503,22 @@ test('E04-39 lane + burst > 1: setShape after activation -> checkpoint -> restor
   assert.ok(later.every(p => Math.abs(p[1]) <= 2 + 1e-9));
   for (const [id, x] of a.first) { const now = ta[0].find(p => p[0] === id); if (now) assert.equal(now[1], +x.toFixed(9), 'flying shots unchanged'); }
 });
+
+test('CG-03 L2 slot attack snapshots projectiles independently of source base and kept cooldowns',()=>{
+  const s=session({affinity:'l2affinity:e4'});
+  const shot={...slot('e4-shot',false),attack:23};
+  const active=slot('e4-zap',false);
+  const src=shooter(s,'e4-shot',{abilities:[shot,active]});
+  const target=spawnAt(s,{x:0,z:10,moveSpeed:0,hp:150,maxHp:150});
+  fire(s,src,'e4-shot');
+  const next=s.slots(src)[0].next;
+  s.setAbilities(src,{abilities:[{...shot,attack:67},active],reactions:[]});
+  assert.equal(s.slots(src)[0].next,next);
+  fire(s,src,'e4-zap',{targetId:target});
+  const before=s.drainEvents();
+  const copy=restoreL2Session({catalog:CAT,snapshot:s.snapshot()});
+  const after=stepN(s,25);
+  assert.deepEqual(stepN(copy,25),after);
+  assert.deepEqual([...before,...after].filter(e=>e.type==='damage').map(e=>e.amount),[10,23]);
+  assert.throws(()=>s.setAbilities(src,{abilities:[{...shot,attack:-1}],reactions:[]}),/attack/);
+});

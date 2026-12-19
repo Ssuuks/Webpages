@@ -18,7 +18,7 @@ const moveMul = ctx => finiteProduct(ctx.at('foe.move').map(c => c.v), 10);
 /** One foe body (window rows, death children and boss summons share it). Returns the record. */
 export function spawnFoe(ctx, defId, x, z, instance = {}, origin = 'stage') {
   const d = ctx.def(defId);
-  const l2 = ctx.l2.spawn({ label: d.targetLabel ?? 'foe', targetMeta: { definitionId: defId, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: instance.hp ?? d.hp, maxHp: instance.hp ?? d.hp, x, z, r: d.r,
+  const l2 = ctx.l2.spawn({ label: d.targetLabel ?? 'foe', targetMeta: { definitionId: defId, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), maxHp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), x, z, r: d.r,
     attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: (instance.speed ?? d.speed) * (d.moveScale ?? 1), killable: true, displaceable: true, hittable: true, guidance: 'full',
     abilities: [{ ability: d.contact.ability, auto: false }, ...(d.move?.ability !== undefined ? [{ ability: d.move.ability, auto: false }] : []),
       ...(d.abilities ?? []).map(ability => ({ ability, auto: true }))], reactions: [] });
@@ -200,7 +200,7 @@ const bossReach = (ctx, d, b) => ctx.st.squad.z + SQUAD_DEPTH * radiusWithCap(ct
 const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx, d, b) + 1e-9;
 export function enterArena(ctx, def, x, z, instance = {}) {
   const d = ctx.def(def);
-  const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: instance.hp ?? d.hp, maxHp: instance.hp ?? d.hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4),
+  const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), maxHp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), x, z, ...shapeOfBody(d.halfX, d.depth, 4),
     attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: instance.speed ?? d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
     abilities: d.slots.map(s => ({ ability: s.ability, auto: s.auto })), reactions: [] });
   const id = ctx.newId();
@@ -216,8 +216,10 @@ export function enterArena(ctx, def, x, z, instance = {}) {
 const chargePending = b => b.tele.some(x => x.kind === 'charge');
 // Charge has a 1.8 s opportunity, unlike open-ended clash damage. Keep separate thresholds.
 // Early minimum plus a sublinear rise from the stage's fixed three-star target.
-export const chargeInterruptNeed = (d,star3Troops) => d.stagger?.contactOnly
-  ? Math.ceil(d.stagger.damage * Math.max(.35, .45 * Math.sqrt((star3Troops ?? 0) / 100))) : null;
+export const chargeInterruptNeed = (d,star3Troops,hpScale=1) => d.stagger?.contactOnly
+  ? Math.ceil(d.stagger.damage * Math.max(.35, .45 * Math.sqrt((star3Troops ?? 0) / 100))) * hpScale : null;
+export const bossStaggerNeed = (d,star3Troops,hpScale,charge) =>
+  (charge && chargeInterruptNeed(d,star3Troops,hpScale)) || d.stagger.damage * hpScale;
 export function onBossDamage(ctx, amount) {
   const b = ctx.st.foes.boss;
   if (!b || b.down) return;
@@ -229,7 +231,7 @@ export function onBossDamage(ctx, amount) {
   if (!d.stagger || t + 1e-9 < b.stun) return;
   if (d.stagger.contactOnly && !chargePending(b) && !atClash(ctx, d, b, e)) { b.acc = 0; return; }
   b.acc += amount;
-  const need = (chargePending(b) && chargeInterruptNeed(d,ctx.stage?.star3Troops)) || d.stagger.damage;
+  const need = bossStaggerNeed(d,ctx.stage?.star3Troops,ctx.encounterHpScale ?? 1,chargePending(b));
   if (b.acc + 1e-9 < need) return;
   b.acc = 0; b.stun = t + d.stagger.time;
   const cancelled = b.tele.length, charge = chargePending(b); b.tele = []; b.rep = null;

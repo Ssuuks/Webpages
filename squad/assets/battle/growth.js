@@ -61,3 +61,10 @@ export function growthFacts(growth, squad, captain) {
   return {role, segmentPeak: squad.segmentPeak, eligibleKills: growth.eligibleKills,
     distanceMm: mm, step, bonusPct: step * 5, capped: step === MAX_GROWTH_STEP};
 }
+
+/** Base single-target throughput excludes attack-speed buffs and bonus/rider effects. */
+export function attackForDps(dps, ability) {
+  const applications = ability.volley.count * ability.burst.count *
+    (ability.delivery.kind === 'area' ? ability.delivery.pulses : 1);
+  return dps * ability.period.value / (applications * ability.coefficient);
+}

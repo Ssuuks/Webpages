@@ -150,13 +150,13 @@ function admitSlots(abilities, reactions, plans, guided, prefix, allowFrom) {
   const seen = new Set();
   const slots = abilities.map((a, i) => {
     const f = prefix + 'abilities.' + i;
-    if (!a || Object.keys(a).some(k => k !== 'ability' && k !== 'auto' && k !== 'riders' && !(allowFrom && k === 'from'))) bad(f, allowFrom ? 'ability/auto/from/riders only' : 'ability/auto/riders only');
+    if (!a || Object.keys(a).some(k => k !== 'ability' && k !== 'auto' && k !== 'riders' && k !== 'attack' && !(allowFrom && k === 'from'))) bad(f, allowFrom ? 'ability/auto/from/riders/attack only' : 'ability/auto/riders/attack only');
     const p = plans.abilities.get(a.ability);
     if (!p) bad(f, 'unknown ability ' + a.ability);
     if (seen.has(a.ability)) bad(f, 'duplicate ability slot');
     guided([a.ability], f);
     seen.add(a.ability);
-    return { ab: a.ability, auto: bool(a.auto, f + '.auto'), next: 0, rd: admitRiders(a.riders, p, plans, guided, f + '.riders'), from: a.from };
+    return { ab: a.ability, auto: bool(a.auto, f + '.auto'), next: 0, ...(a.attack === undefined ? {} : { atk: bounded(a.attack, MAX_MAGNITUDE, f + '.attack') }), rd: admitRiders(a.riders, p, plans, guided, f + '.riders'), from: a.from };
   });
   const reacts = reactions.map((a, i) => {
     if (!a || Object.keys(a).some(k => k !== 'on' && k !== 'ability')) bad(prefix + 'reactions.' + i, 'on/ability only');
@@ -237,7 +237,7 @@ export function restoreL2Session({ catalog, snapshot }) {
     if (!DEFENSE_TYPES.includes(e.defense)) bad(f + '.defense', 'unknown defense type');
     admitTargetMeta(e.targetMeta, f + '.targetMeta');
     const guided = guidanceCheck(plans, e.guidance, f + '.');
-    admitSlots(e.slots.map(x => ({ ability: x.ab, auto: x.auto, riders: x.rd })), e.reactions.map(r => ({ on: r.on, ability: r.ab })), plans, guided, f + '.', false);
+    admitSlots(e.slots.map(x => ({ ability: x.ab, auto: x.auto, riders: x.rd, attack: x.atk })), e.reactions.map(r => ({ on: r.on, ability: r.ab })), plans, guided, f + '.', false);
     for (const s of e.st) if (!plans.effects.has(s.e)) bad('snapshot.status', 'unknown effect ' + s.e);
   }
   if (shapeTotal > MAX_SHAPE_CIRCLES) bad('snapshot.shape', 'shape budget exceeded');
@@ -300,8 +300,8 @@ function runtime(catalog, plans, state) {
   }
   function candidates(minX, minZ, maxX, maxZ) { ensureGrid(); return grid.query(minX, minZ, maxX, maxZ).map(i => gridList[i]); }
 
-  function stats(e) {
-    let attack = e.base.attack, attackSpeed = e.base.attackSpeed, moveSpeed = e.base.moveSpeed, canMove = true, canAttack = true;
+  function stats(e, baseAttack = e.base.attack) {
+    let attack = baseAttack, attackSpeed = e.base.attackSpeed, moveSpeed = e.base.moveSpeed, canMove = true, canAttack = true;
     // Saturate after every factor (E02-07R): never Infinity, so a later 0 factor yields 0, not NaN.
     const mul = (v, m) => Math.min(v * m, MAX_DERIVED);
     for (const s of e.st) {
@@ -592,8 +592,8 @@ function runtime(catalog, plans, state) {
     if (p.mode === 'point') return { x: best.x, z: best.z };
     return {};
   }
-  function activate(src, p, aim, depth, rd = []) {
-    const st = stats(src), fz = facing(src);
+  function activate(src, p, aim, depth, rd = [], slotAttack) {
+    const st = stats(src, slotAttack), fz = facing(src);
     let dx = 0, dz = fz, px = src.x, pz = src.z, tgt = null;
     if (p.mode === 'target') { const e = index.get(aim.targetId); tgt = e.id; px = e.x; pz = e.z; [dx, dz] = unit(px - src.x, pz - src.z, 0, fz); }
     else if (p.mode === 'point') { px = aim.x; pz = aim.z; [dx, dz] = unit(px - src.x, pz - src.z, 0, fz); }
@@ -864,7 +864,7 @@ function runtime(catalog, plans, state) {
         if (!st.canAttack) break;
         const p = plan(slot.ab), aim = autoAim(e, p);
         if (!aim || saturated(e, p)) continue;
-        activate(e, p, aim, 0, slot.rd);
+        activate(e, p, aim, 0, slot.rd, slot.atk);
         markFired(e, slot.ab);
         const period = periodOf(p, st);
         slot.next = slot.next + period > state.t ? slot.next + period : state.t + period;
@@ -979,9 +979,9 @@ function runtime(catalog, plans, state) {
       const fired = {};
       e.slots = slots.map(sl => {
         const was = old.get(sl.ab);
-        if (was) { if (own(e.fired, sl.ab)) fired[sl.ab] = e.fired[sl.ab]; return { ab: sl.ab, auto: sl.auto, next: was.next, rd: sl.rd }; }
-        if (sl.from !== undefined) return { ab: sl.ab, auto: sl.auto, next: old.get(sl.from).next, rd: sl.rd };
-        return { ab: sl.ab, auto: sl.auto, next: state.t, rd: sl.rd };
+        if (was) { if (own(e.fired, sl.ab)) fired[sl.ab] = e.fired[sl.ab]; return { ab: sl.ab, auto: sl.auto, next: was.next, rd: sl.rd, ...(sl.atk === undefined ? {} : { atk: sl.atk }) }; }
+        if (sl.from !== undefined) return { ab: sl.ab, auto: sl.auto, next: old.get(sl.from).next, rd: sl.rd, ...(sl.atk === undefined ? {} : { atk: sl.atk }) };
+        return { ab: sl.ab, auto: sl.auto, next: state.t, rd: sl.rd, ...(sl.atk === undefined ? {} : { atk: sl.atk }) };
       });
       e.fired = fired;
       e.reactions = reactions;
@@ -1021,7 +1021,7 @@ function runtime(catalog, plans, state) {
         a = { x: aim.x, z: aim.z };
       } else if (aim !== undefined && aim !== null) return { ok: false, reason: 'invalid-aim' };
       if (saturated(e, p)) return { ok: false, reason: 'saturated' };
-      const act = activate(e, p, a, 0, slot.rd);
+      const act = activate(e, p, a, 0, slot.rd, slot.atk);
       markFired(e, abilityId);
       slot.next = state.t + periodOf(p, st);
       return { ok: true, act };
@@ -1066,7 +1066,7 @@ function runtime(catalog, plans, state) {
     },
     projectiles() { return state.projectiles.map(p => Object.freeze({ id: p.id, ab: p.ab, act: p.act, src: p.src, x: p.x, z: p.z, dx: p.dx, dz: p.dz, dmg: p.dmg })); },
     /** S4-like read-only slot view (CD-E03 §6.11 S4 is conditional; E04 tests and BA read slots through this). */
-    slots(id) { const e = index.get(id); return e ? e.slots.map(x => Object.freeze({ ability: x.ab, auto: x.auto, next: x.next, riders: Object.freeze([...x.rd]) })) : undefined; },
+    slots(id) { const e = index.get(id); return e ? e.slots.map(x => Object.freeze({ ability: x.ab, auto: x.auto, next: x.next, riders: Object.freeze([...x.rd]), ...(x.atk === undefined ? {} : { attack: x.atk }) })) : undefined; },
     pending() { return state.queue.map(q => Object.freeze({ at: q.at, kind: q.kind, act: q.act, ab: state.acts[q.act].ab, remaining: q.kind === 'pulse' ? q.n - q.k : 1 })); },
     /** Scheduled work counted against MAX_PENDING: queued records + live projectiles + shots not yet fired. */
     load() { return state.work; },

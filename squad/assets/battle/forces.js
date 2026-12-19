@@ -5,7 +5,7 @@
 // N, the roster levels and the active modifiers, and only differences are written (S2 `from` keeps the cooldown, flying
 // shots keep their activation snapshot). BR calls it once at R9' and R9 and after a command, so a body tier swaps at
 // most once per point. Queue items name a ROLE slot, resolved at R6b (v4.3). No content-ID branches.
-import { distanceMm, growthStep, heroGrowthRole } from './growth.js';
+import { attackForDps, bodyDps, distanceMm, growthStep, heroDps, heroGrowthRole, specialDps } from './growth.js';
 import { DT } from '../kernel/contracts.js';
 import { heroDepthOffset, radiusWithCap } from './geometry.js';
 import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct, attackSourceMatches, SQUAD_R_CAP } from './content.js';
@@ -19,6 +19,12 @@ const companion = { team: 'ally', defense: 'human', vitals: 'port', portAffinity
 export const shotsOf = (weapon, n) => weapon.shotTable[shotTierOf(weapon, n)].shots;
 /** Installed body ability for (weapon, profile key, N). */
 export function bodyAbility(weapon, n, key = null) { return variantId(profileTemplate(weapon, key), weapon.shotTable[shotTierOf(weapon, n)].shots); }
+export function growthEncounterScale(content, reference) {
+  const w = content.battle.require('bweapon','bweapon:smg').data;
+  const a = content.l2.require('l2ability',bodyAbility(w,reference)).data;
+  return attackForDps(bodyDps(reference),a) / shotAttackOf(w,reference);
+}
+
 
 // ---------- modifier reads (BA contribution points; BR supplies ctx.at(point) in declaration order) ----------
 const forKind = (ctx, point, kind, defId) => ctx.at(point).filter(c => attackSourceMatches(c.e, kind, defId));
@@ -103,28 +109,45 @@ export function dropSpecial(ctx, order) {
 export function desired(ctx, n = ctx.st.squad.n) {
   const f = ctx.st.forces, sq = ctx.st.squad, w = ctx.def(f.body.weapon), shotAtk = shotAttackOf(w, n) * (ctx.cfg.initial?.attackMul ?? 1);
   const key = profileKey(ctx, w), tier = shotTierOf(w, n), ability = bodyAbility(w, n, key);
-  const out = { body: { tier, key, ...base(mul(ctx, 'attack.mul', 'body', shotAtk, f.body.weapon), mul(ctx, 'attack.speed', 'body', 1, f.body.weapon), [slot(ctx, 'body', ability, w.aim === undefined, f.body.weapon)]) }, sources: [], kits: [] };
+  const growthOn = ctx.cfg.mode.growthV3 !== undefined;
+  const abilityDef = id => ctx.content.l2.require('l2ability', id).data;
+  // Normalize the ordinary tier, not the ammo profile: profile coefficient, pierce and riders retain their quirks.
+  const bodyAtk = growthOn ? attackForDps(bodyDps(n) * (ctx.cfg.initial?.attackMul ?? 1), abilityDef(bodyAbility(w,n))) : shotAtk;
+  const out = { body: { tier, key, ...base(mul(ctx, 'attack.mul', 'body', bodyAtk, f.body.weapon), mul(ctx, 'attack.speed', 'body', 1, f.body.weapon), [slot(ctx, 'body', ability, w.aim === undefined, f.body.weapon)]) }, sources: [], kits: [] };
   for (const s of f.sources) {
-    const d = ctx.def(s.def), L = specialLevel(d, sq.sp.find(x => x.order === s.order).lv);
-    out.sources.push(base(mul(ctx, 'attack.mul', 'special', L.attackScale * shotAtk, s.def), mul(ctx, 'attack.speed', 'special', 1, s.def), [slot(ctx, 'special', L.ability, d.policy === 'auto', s.def)]));
+    const d = ctx.def(s.def), level = sq.sp.find(x => x.order === s.order).lv, L = specialLevel(d, level);
+    const specialAtk = growthOn && abilityDef(L.ability).filter === 'hostile'
+      ? attackForDps(specialDps({n,peak:sq.segmentPeak,level,id:s.def}),abilityDef(L.ability)) : L.attackScale * shotAtk;
+    out.sources.push(base(mul(ctx, 'attack.mul', 'special', specialAtk, s.def), mul(ctx, 'attack.speed', 'special', 1, s.def), [slot(ctx, 'special', L.ability, d.policy === 'auto', s.def)]));
   }
   for (const [k, kind] of kitsOf(f)) {
     const d = ctx.kit(k.def);
-    out.kits.push(base(mul(ctx, 'attack.mul', kind, kitPower(ctx, d, k, shotAtk), k.def), mul(ctx, 'attack.speed', kind, 1, k.def), kitAbilities(d).map(a => slot(ctx, kind, a, basicAuto(ctx, d, a), k.def))));
+    const slots = kitAbilities(d).map(a => slot(ctx, kind, a, basicAuto(ctx, d, a), k.def));
+    if (growthOn && kind === 'hero') {
+      const lv = ctx.kitLevel(k.def), curve = d.power?.attackScale;
+      // The existing permanent grade contributes once, relative to its Lv1 value. The active slot still uses kitPower.
+      const grade = curve?.[0] > 0 ? curve[Math.min(lv,curve.length)-1] / curve[0] : 1;
+      const target = heroDps({n,peak:sq.segmentPeak,captain:k.def,kills:ctx.st.growth.eligibleKills,mm:distanceMm(ctx.st.growth)}) * grade;
+      const basic = slots.find(x => x.ability === d.basic.ability);
+      const raw = mul(ctx,'attack.mul',kind,attackForDps(target,abilityDef(basic.ability)),k.def);
+      basic.attack = Math.min(raw,LIMIT.atk);
+      basic.over ||= raw > LIMIT.atk;
+    }
+    out.kits.push(base(mul(ctx, 'attack.mul', kind, kitPower(ctx, d, k, shotAtk), k.def), mul(ctx, 'attack.speed', kind, 1, k.def), slots));
   }
   return out;
 }
 export const kitsOf = f => [...(f.hero ? [[f.hero, 'hero']] : []), ...f.supports.map(s => [s, 'support'])];
 const sameRiders = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 /** Installed slots equal the desired ones (ability, auto policy and riders). */
-export const sameSlots = (cur, want) => cur.length === want.length && cur.every((c, i) => c.ability === want[i].ability && c.auto === want[i].auto && sameRiders(c.riders, want[i].riders));
+export const sameSlots = (cur, want) => cur.length === want.length && cur.every((c, i) => c.ability === want[i].ability && c.auto === want[i].auto && c.attack === want[i].attack && sameRiders(c.riders, want[i].riders));
 /** Write the desired slots of one source: a changed single-slot ability swaps with `from` (cooldown kept); riders or
  *  auto policy only -> same abilities rewritten. */
 function writeSlots(ctx, l2, want, roleOf) {
   const cur = ctx.l2.slots(l2);
   if (sameSlots(cur, want)) return false;
   const next = want.map((x, i) => {
-    const s = { ability: x.ability, auto: x.auto, riders: x.riders };
+    const s = { ability: x.ability, auto: x.auto, riders: x.riders, ...(x.attack === undefined ? {} : { attack: x.attack }) };
     if (want.length === 1 && cur.length === 1 && cur[0].ability !== x.ability) s.from = cur[0].ability;
     return s;
   });

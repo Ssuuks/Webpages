@@ -13,6 +13,28 @@ export const CAMPAIGN_SESSION_VERSION = 2;
 const kinds = new Set(['campaign','learning','patrol','attract']);
 const byZ = (a,b) => a.z-b.z;
 const byZ0 = (a,b) => a.z0-b.z0;
+// CG-04 pilot only: spread the opening waves that compressed damage before the first
+// useful reinforcements. Preserve enemy count, gate coordinates, props, arena, seed and boss identity.
+const P01_V3_OPENING_WAVES = {
+  8: {before:150,start:109,spacing:7,supply:12},
+  9: {before:125,start:72,spacing:7,supply:24},
+  11: {before:120,start:72,spacing:11,supply:14,bossHpMul:0.72},
+};
+function paceGrowthOpening(stage, level) {
+  const p=P01_V3_OPENING_WAVES[level];
+  if (!p) return;
+  const later=stage.foes.findIndex(f=>f.z>=p.before);
+  const count=later<0?stage.foes.length:later;
+  // Only the identified opening wave, never move a later wave into the arena/gate transition.
+  const end=p.start+Math.max(0,count-1)*p.spacing;
+  if (end >= Math.min(stage.arenaZ, stage.foes[later]?.z ?? Infinity)) return;
+  stage.foes=stage.foes.map((f,i)=>i<count?{...f,z:p.start+i*p.spacing}:f);
+  const first=stage.rows.find(r=>r.z<p.start && r.cells.some(c=>c.op==='add' && c.value>0));
+  if (first) first.cells=first.cells.map(c=>c.op==='add' && c.value>0
+    ? {...c,value:Math.max(c.value,p.supply),...(c.shot?{shot:{...c.shot,cap:Math.max(c.shot.cap,p.supply)}}:{})} : c);
+
+}
+
 const props = new Set(['wall','door','drum','roll','saw','rock','mine','shutter']);
 const clampRoad = n => Math.max(-ROAD, Math.min(ROAD, n));
 function bandWalls(level) {
@@ -119,17 +141,19 @@ const portsFor = (mode, rewards) => ({
   },
 });
 
-export function createCampaignSession({content,level,runId,kind='campaign',biome,bossGap,star3Troops,
+export function createCampaignSession({content,level,runId,kind='campaign',biome,bossGap,star3Troops,growthV3=false,
   start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N}) {
   if (!kinds.has(kind)||!Number.isFinite(bossGap)||bossGap<=0||!Number.isSafeInteger(fire)||fire<0)
     throw new TypeError('Invalid campaign launch metadata');
   const {stage,rewards}=projectCampaignStage(content,level);
+  if (growthV3 && kind==='campaign' && (level.cycle??1)===1) paceGrowthOpening(stage,level.L);
   // Fixed stage reference from the campaign's star target at launch, not live troops.
   if(kind==='campaign'&&star3Troops!==undefined) stage.star3Troops=star3Troops;
   const selected=kind==='campaign' ? c1BossDef(level.L,level.cycle??1) : null;
   const boss=get(content,'bboss',selected??'bboss:'+biome).id;
   const mode={win:'boss',kind,level:level.L,cycle:level.cycle??1,tag:level.tag,grade:bossGrade(level.tag),
-    arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp,speed:level.params.bossWalk}};
+    ...(growthV3 ? {growthV3:Math.max(1,Math.round(level.par))} : {}),
+    arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp*(growthV3 ? P01_V3_OPENING_WAVES[level.L]?.bossHpMul ?? 1 : 1),speed:level.params.bossWalk}};
   validateArena(content,mode);
   const kitLevels=Object.fromEntries([
     ...(hero?[[get(content,'bhero','bhero:'+hero.id).id,hero.lv]]:[]),
