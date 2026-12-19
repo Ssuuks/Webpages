@@ -9,9 +9,11 @@ const growthHero = s => heroGrowthRole(s.hero?.id ? 'bhero:'+s.hero.id : null);
 export const growthOfferCard = kind => kind === 'growth-body' || kind === 'growth-hero';
 export function growthOffer(s, legacy, count, maxSpecial) {
   if (!s.endless.growthV3) return legacy;
-  if (legacy.some(c=>c.k==='relic')) return legacy.filter(c=>c.k==='relic');
+  // The original generator returns a dedicated relic-only offer, never a mixed pool.
+  // A stray relic record cannot replace a normal growth offer.
+  if (legacy.length && legacy.every(c=>c.k==='relic')) return legacy;
   const retained=legacy.flatMap(c=>{
-    if (c.k==='men' || growthOfferCard(c.k)) return [];
+    if (c.k==='men' || c.k==='relic' || growthOfferCard(c.k)) return [];
     if (c.k!=='unit') return [c];
     const existing=s.squad.sp.find(x=>x.k===c.u);
     if (existing && existing.lv>=Math.min(10,maxSpecial)) return [];
