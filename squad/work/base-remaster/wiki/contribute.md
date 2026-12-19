@@ -14,10 +14,12 @@
 ## 갱신 규칙
 
 1. GitHub PR에서 변경 권한이 있는 소유 원본을 먼저 고친다. 후보·미확정은 승인물과 별개로 기록한다. 특히 [시나리오](../../../lore/SCENARIO.md)의 C02 R05는 집필 초안이며 제품 장면 소스가 아니다.
-2. 영웅 속성 원본이나 ID가 바뀌면 같은 PR에서 저장소 루트 기준 <code>node squad/tools/build-obsidian-wiki.mjs</code>로 영웅 노트와 GitHub 표를 재생성한다. YAML 값과 결과 표를 직접 수정하거나 다른 원본을 만들지 않는다.
+2. 영웅 속성·ID 또는 C01 서사 장면·화자·배우가 달라지면([공개 연결 대장](../narrative-intake.json)과 [제품 카탈로그](../../../assets/catalog/narrative-product.js) 포함) 같은 PR에서 저장소 루트 기준 <code>node squad/tools/build-obsidian-wiki.mjs</code>로 영웅 노트와 GitHub 표를 재생성한다. YAML 값과 결과 표를 직접 수정하거나 다른 원본을 만들지 않는다.
 3. <code>node squad/tools/build-obsidian-wiki.mjs --check</code>와 <code>node squad/tools/build-obsidian-combat-wiki.mjs --check</code>로 조회 자료를 검증한다. 적·보스 원본 변경 시 두 번째 명령의 --check를 빼고 재생성한다. 새 항목은 고유 ID, 원본 경로, 상태 근거를 명시한다. 해석이 다르면 둘을 합치지 말고 각 원본과 증거를 연결한다. C02 초안 및 인간형 공개 제한은 유지한다.
 
 새 문서를 추가하거나 이름을 바꿀 땐 문서 경로를 Git에 먼저 스테이징한 뒤 <code>node squad/tools/build-obsidian-directory.mjs</code>로 전체 분류를 갱신한다. 같은 명령에 --check를 붙여 트리 누락·중복을 검사한다. 분류 기준이 애매해도 원본을 옮기거나 상태를 정하지 않는다.
+
+[위키 단위 검사](../../../tests/ar-obsidian-wiki/unit.mjs)는 생성물 외에도 위키 상대 경로, C01 보스 배치표와 서사 ID 목록의 현재 일치 여부를 확인한다. 수동 표·장면 목록이 실패하면 관련 원본을 읽어 표를 갱신한다. 이 검사는 외부 URL·본문 정합·실제 플레이를 판정하지 않는다.
 
 ## 확대할 범위
 

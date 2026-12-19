@@ -6,7 +6,7 @@
 
 ## C01 115판: 보스 배치 → 파일
 
-[제품 설계](../../product-design/BT-COMBAT-PRODUCT-PLAN.md) → [실제 C01 보스 결정 `c1BossDef`](../../../assets/c1.js#L42) → [캠페인 세션](../../../assets/battle/campaign-session.js#L122) → [HD3 네이티브 레지스트리](../../../assets/pix/bg3-native-roster.js#L102) → [렌더러 보스 상태 분기](../../../assets/render.js#L3682). 표의 레벨은 **C01 전역 레벨**이다.
+[제품 설계](../../product-design/BT-COMBAT-PRODUCT-PLAN.md) → [실제 C01 보스 결정 `c1BossDef`](../../../assets/c1.js#L57) → [캠페인 세션](../../../assets/battle/campaign-session.js#L122) → [HD3 네이티브 레지스트리](../../../assets/pix/bg3-native-roster.js#L102) → [렌더러 보스 상태 분기](../../../assets/render.js#L3682). 표의 레벨은 **C01 전역 레벨**이다.
 
 | 지역 | 실제 배치 레벨 | 보스 ID | 기본 HD3가 요청하는 파일 | [별도 ART-DELIVERY 바인딩](../../../art-concepts/ART-DELIVERY.json) |
 | --- | --- | --- | --- | --- |
@@ -29,13 +29,13 @@
 | P06 | 100 · 106 · 110 | `bboss:park` | [boss-named-park-8x1.png](../../../assets/pix/native-actors/boss-named-park-8x1.png) | `battle.boss.park.general` · HOLD |
 | P06 | 115 | `bboss:park-king` | [boss-named-park-king-8x1.png](../../../assets/pix/native-actors/boss-named-park-king-8x1.png) | `battle.boss.park.king` · HOLD |
 
-**발견:** 18종 모두 기본 HD3 레지스트리에 들어 있지만, ART-DELIVERY의 보스 스프라이트 18종 바인딩은 별도 배포 경로로 전부 `HOLD`다. 예를 들어 L5/L10 우락이는 `boss-named-desert-8x1.png`가 기본 HD3 입력이며, 납품 대장의 `battle.boss.desert.general.png`와는 파일도 다르다. 대장의 HOLD를 제품 미적용으로 읽거나, 반대로 실제 기본 등록을 근거로 다른 파일을 자동 채택하지 않는다. [우락이 서사 초상과 교차 확인](urak.md). 18종의 실사용 경로를 대장에 덧붙이는 변경은 [#569 아트 행정 PR](https://github.com/Ssuuks/Webpages/pull/569)에서 추적한다. 머지되기 전에는 이 스냅샷의 대장 기록이 main에서도 보완됐다고 해석하지 않는다.
+**발견:** 18종 모두 기본 HD3 레지스트리에 들어 있지만, ART-DELIVERY의 보스 스프라이트 18종 별도 배포 경로는 `bindings` 18건 모두 `HOLD`다. 같은 키의 `demands` 18건은 `READY`(`required: false`)이며, 요구 행의 상태가 해당 파일의 제품 바인딩 승인을 뜻하지 않는다. 예를 들어 L5/L10 우락이는 `boss-named-desert-8x1.png`가 기본 HD3 입력이며, 납품 대장의 `battle.boss.desert.general.png`와는 파일도 다르다. 대장의 HOLD를 제품 미적용으로 읽거나, 반대로 실제 기본 등록을 근거로 다른 파일을 자동 채택하지 않는다. [우락이 서사 초상과 교차 확인](urak.md). 18종의 실사용 경로를 대장에 덧붙이는 변경은 [#569 아트 행정 PR](https://github.com/Ssuuks/Webpages/pull/569)에서 추적한다. 머지되기 전에는 이 스냅샷의 대장 기록이 main에서도 보완됐다고 해석하지 않는다.
 
 ## 본대·특수병·영웅·적·필드
 
 | 찾는 것 | 배치와 선택 근거 | 실제 표시·검수에서 볼 점 |
 | --- | --- | --- |
-| 본대 4단계 | [본대 렌더 분기](../../../assets/render.js#L4037)의 4단계 키: 보병·기관총병·트랙터·전차. `walker`는 네이티브 원본 행이 있어도 [레지스트리](../../../assets/pix/bg3-native-roster.js#L30)에서 `no-battle-slot`으로 제외된다. | 편성 표시와 전투 배치 규칙은 구분. 도트 등록 여부와 티어 승격, 총구 효과·들썩임을 따로 본다. |
+| 본대 4단계 | [본대 렌더 분기](../../../assets/render.js#L4037)의 4단계 키: 보병·기관총병·트랙터·전차. `walker`는 네이티브 원본 행이 있어도 [레지스트리](../../../assets/pix/bg3-native-roster.js#L27)에서 `no-battle-slot`으로 제외된다. | 편성 표시와 전투 배치 규칙은 구분. 도트 등록 여부와 티어 승격, 총구 효과·들썩임을 따로 본다. |
 | 특수병 | [레벨 생성 및 해금](../../../assets/core.js#L140)·[포로 보상→`bspecial:` 매핑](../../../assets/battle/campaign-session.js#L46) → [5종 렌더 키](../../../assets/render.js#L900): 저격·의무·화염·로켓·기관총. | [행동 렌더](../../../assets/render.js#L4101)에서 행동 중에도 준비된 동일 네이티브 시트로 프레임을 바꾸고 걷기 들썩임을 멈춘다. 회복의 빛·투사체는 별도다. |
 | 영웅 | [승인 SD부터 11인 등록 표](heroes-index.md) → [기본 HD3 9인](../../../assets/pix/bg3-source.js#L44). 으뜸·딸깍은 도트 파일이 있다는 것과 본편 등록이 다르다. | [영웅 렌더](../../../assets/render.js#L4187)가 이동·정지·승리·전멸·발사 상태를 처리. 대장 표시, 지원 동료 얼굴, 스킬 컷인은 다른 경로다. |
 | 적 | [적 생성과 해금](../../../assets/core.js#L618) → [`bfoe:` 세션 투영](../../../assets/battle/campaign-session.js#L44) → [기본/정예 렌더](../../../assets/render.js#L3413). 일반·회복형 좀비의 교체 근거는 [#550](https://github.com/Ssuuks/Webpages/pull/550). | 기본·정예 모두 로딩된 도트가 있으면 평상시와 공격 예고·도약·피격에 같은 시트를 사용한다. 굴러가는 드럼은 별도 오브젝트 렌더 경로. 카탈로그 18종이 C01 115판에 모두 자연 출현한다는 뜻은 아니다. |
