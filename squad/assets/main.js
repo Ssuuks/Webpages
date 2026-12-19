@@ -23,7 +23,7 @@ import { sceneNow, sceneUpcoming } from './app/commands.js';
 import {catalogScenePresentation} from './domain/scene.js';
 import { PATCH } from './patch.js';
 import {createProductBattleContent,productCombos,productContentDescriptions} from './battle/product.js';
-import {createCampaignSession,restoreCampaignSession} from './battle/campaign-session.js';
+import {createCampaignSession,restoreCampaignSession,mainStoryLevel} from './battle/campaign-session.js';
 import {campaignBotInput,newCampaignDisplay,syncCampaignView,bossPatternStates} from './battle/campaign-view.js';
 import {createDragInput} from './battle/drag-input.js';
 import {mountLiveStatus,mountBossStatus} from './battle/hud-status.js';
@@ -78,10 +78,13 @@ const battleContent = await createProductBattleContent();
 const brByScreen = new WeakMap();
 const brFor = st => st && brByScreen.get(st);
 function campaignScreen(level,opt,{id,cycle=1,kind,checkpoint}={}) {
-  const screen=newCampaignDisplay(level,opt);
+  const launch=campaignLaunchOptions(opt,{cycle,kind});
+  // Display and battle read the same approved main-story route (stage-routes.js), when this sortie reads one.
+  const routed=mainStoryLevel(level,{kind:launch.kind});
+  const screen=newCampaignDisplay(routed,opt);
   const br=checkpoint?restoreCampaignSession({content:battleContent,checkpoint}):
-    createCampaignSession({content:battleContent,level,runId:id,
-      biome:biomeOf(level.L).id,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,...campaignLaunchOptions(opt,{cycle,kind})});
+    createCampaignSession({content:battleContent,level:routed,runId:id,
+      biome:biomeOf(level.L).id,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,...launch});
   brByScreen.set(screen,br);
   return syncCampaignView(screen,br);
 }
