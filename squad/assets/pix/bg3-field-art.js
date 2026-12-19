@@ -14,6 +14,13 @@ export function cageHeadBadge(cx, hpTop, iconW, iconH, cssPer, cssSize = 25) {
   // Two-dot outline and one-dot pointer leave a further two dots above hpTop.
   return {x, y: Math.floor(hpTop) - h - 5, w, h};
 }
+// Fits the full 40×64 front cell inside the cage's front plane, avoiding its right wall.
+export function cageCaptiveRect(x,y,w,h) {
+  if (w<3 || h<3) return null;
+  const bodyH=Math.min(h*.82,w*.64*64/40), bodyW=bodyH*40/64;
+  return [Math.round(x+w*.35-bodyW/2),Math.round(y+h*.90-bodyH),
+    Math.max(1,Math.round(bodyW)),Math.max(1,Math.round(bodyH))];
+}
 const loaded = new Map();
 // Bake once at atlas load: recolor only chroma, preserving shading, trim and alpha.
 const GATE_RECOLORS = {
@@ -126,9 +133,40 @@ function fieldSawStrip(){
   return sawStrip=cv;
 }
 
+// One authored beveled blade. Bake its rotations once, keep the raised axle
+// stationary, and paint one cached cell using the existing timing and anchor.
+export const FIELD_SAW_ART = 'bg3-saw-beveled.png';
+const MODEL_CELL = 64;
+let modeledSaw;
+function getModeledSaw() {
+  if(typeof Image!=='function'||typeof document==='undefined') return Promise.resolve(null);
+  return modeledSaw ??= (async()=>{
+    const img=new Image();
+    img.src=new URL('../battle-art/env/'+FIELD_SAW_ART,import.meta.url).href;
+    await img.decode();
+    if(img.naturalWidth!==128||img.naturalHeight!==128) return null;
+    const c=MODEL_CELL, src=c*1.17, cx=605/1254*src, cy=621/1254*src;
+    const cv=document.createElement('canvas');
+    cv.width=c*SAW_POSES;cv.height=c;
+    const ctx=cv.getContext('2d');
+    if(!ctx) return null;
+    for(let i=0;i<SAW_POSES;i++){
+      const x=c*(i+.5),y=c/2;
+      ctx.save();ctx.translate(x,y);ctx.rotate(i*SAW_TURN/SAW_POSES);
+      ctx.drawImage(img,-cx,-cy,src,src);
+      ctx.restore();
+      // Fixed hub maintains direction of its bevel lighting throughout a spin.
+      ctx.save();ctx.beginPath();ctx.arc(x,y,c*.17,0,SAW_TURN);ctx.clip();
+      ctx.drawImage(img,x-cx,y-cy,src,src);ctx.restore();
+    }
+    return cv;
+  })().catch(()=>null);
+}
+
 export function createFieldArt(enabled,onLoad) {
   const skins=new Map(), drawn=new Set();
-  let on=enabled;
+  let on=enabled, sawModel=null;
+  if(enabled) getModeledSaw().then(cv=>{if(cv){sawModel=cv;onLoad?.();}});
   if(enabled)for(const spec of SPECS) getSheet(...spec).then(entries=>{
     for(const [key,rec] of entries){
       skins.set(key,rec);
@@ -155,9 +193,10 @@ export function createFieldArt(enabled,onLoad) {
   }
   function saw(ctx,x,y,size,time,reduce){
     if(!on||!(size>0))return false;
-    const img=fieldSawStrip();
+    const img=sawModel||fieldSawStrip();
     if(!img)return false;
-    ctx.drawImage(img,fieldSawPose(time,reduce)*SAW_CELL,0,SAW_CELL,SAW_CELL,x-size/2,y-size,size,size);
+    const cell=sawModel?MODEL_CELL:SAW_CELL;
+    ctx.drawImage(img,fieldSawPose(time,reduce)*cell,0,cell,cell,x-size/2,y-size,size,size);
     drawn.add('saw');return true;
   }
   return {fill,sprite,saw,setEnabled:value=>{on=enabled&&!!value;},has:key=>on&&skins.has(key),reset:()=>drawn.clear(),get info(){return {loaded:[...skins.keys()],drawn:[...drawn]};}};

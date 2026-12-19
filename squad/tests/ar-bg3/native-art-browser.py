@@ -11,8 +11,11 @@ watch_saw = """
 window.__sawFrames = [];
 const draw = CanvasRenderingContext2D.prototype.drawImage;
 CanvasRenderingContext2D.prototype.drawImage = function(img,...args) {
-  if(img.width===768 && img.height===48 && args.length===8 && args[2]===48 && args[3]===48) {
-    window.__sawFrames.push([args[0]/48,args[4]+args[6]/2,args[5]+args[7]]);
+  // Both the 48px fallback and 64px modeled strip share the 16-pose contract.
+  const cell=img.height;
+  if((cell===48||cell===64) && img.width===16*cell && args.length===8
+      && args[2]===cell && args[3]===cell && args[1]===0) {
+    window.__sawFrames.push([args[0]/cell,args[4]+args[6]/2,args[5]+args[7],cell]);
   }
   return draw.call(this,img,...args);
 };
@@ -76,8 +79,9 @@ with sync_playwright() as pw:
         page.add_init_script(watch_saw)
         launch_lab(page,"scenario=stage&level=6&speed=4&auto=1&troops=205")
         page.locator('#pause').click()
-        page.wait_for_function("window.__sawFrames?.length>=12",timeout=60000)
-        frames=page.evaluate("window.__sawFrames")
+        # Require the modeled strip: fallback draws alone must not pass this check.
+        page.wait_for_function("window.__sawFrames?.filter(f=>f[3]===64).length>=12",timeout=60000)
+        frames=page.evaluate("window.__sawFrames.filter(f=>f[3]===64)")
         phases={f[0] for f in frames}
         assert len({round(f[1],2) for f in frames})>1, 'left/right travel must still occur'
         if reduce=="reduce":
