@@ -490,6 +490,7 @@ function show(id) {
   const touch = mode === 'play';
   $('skillBtn').hidden = !(touch && s && s.hero);
   syncSkillAvoidRect();
+  syncFormationHudTop();
   if (!touch) $('tip').hidden = true;
   // 3택 1도 일시정지처럼 멈춘 그림으로: 판이 멈춰 시뮬레이션 시간이 안 가니 렌더러도 0.25초 뒤 스스로 멈춘다 — 바로 멈춰 같은 그림을 다시 그리지 않는다
   if (renderer.setFrozen) renderer.setFrozen(townSceneVisible || ['pause', 'result', 'pick', 'title', 'landing', 'quests', 'lab', 'dawn', 'deco'].includes(mode));
@@ -4825,11 +4826,17 @@ function syncSkillAvoidRect() {
   const r=button.getBoundingClientRect(),c=cvs.getBoundingClientRect();
   renderer.setSkillAvoidRect({left:r.left-c.left,top:r.top-c.top,right:r.right-c.left,bottom:r.bottom-c.top});
 }
+function syncFormationHudTop() {
+  const panel = document.querySelector('#hud .hud-bottom');
+  const hud = panel.getBoundingClientRect();
+  renderer.setFormationHudTop(hud.height ? hud.top - cvs.getBoundingClientRect().top : null);
+}
 function resize() {
   const w = window.innerWidth;
   const h = window.innerHeight;
   renderer.resize(w, h, window.devicePixelRatio || 1);
   syncSkillAvoidRect();
+  syncFormationHudTop();
   // '세로로 돌려 주세요'가 떠 있는 동안 판은 멈춘다
   if (mode === 'play' && getComputedStyle($('rotate')).display !== 'none') pause();
   if (renderer.setHudTarget) {
@@ -4838,6 +4845,8 @@ function resize() {
   }
 }
 window.addEventListener('resize', resize);
+if (typeof ResizeObserver !== 'undefined')
+  new ResizeObserver(syncFormationHudTop).observe(document.querySelector('#hud .hud-bottom'));
 (function watchDpr() {
   if (typeof matchMedia !== 'function') return;
   try {
