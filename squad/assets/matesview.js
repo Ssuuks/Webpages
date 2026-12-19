@@ -11,6 +11,11 @@ import { battle as alliedBattle, l2 as alliedL2 } from './catalog/battle-allies.
 // Show the battle catalog's neutral, per-hit value, not live damage after
 // troop scaling, damage affinity, armor, or temporary attack modifiers.
 const heroKits = new Map(alliedBattle.filter(row => row.namespace === 'bhero').map(row => [row.id, row.data]));
+export const leadSkillShout = (d, id) => shoutOf(d, id) || HEROES[id]?.skill?.shout || HEROES[id]?.line || '';
+// Moru calls out the skill on his receipt; keep other characters’ introductions unchanged.
+export const joinCardQuote = (d, id) => id === 'fox' ? leadSkillShout(d, id) : (HEROES[id]?.line ?? '');
+const alliedEffects = new Map(alliedL2.filter(row => row.namespace === 'l2effect').map(row => [row.id, row.data]));
+const alliedSupports = new Map(alliedBattle.filter(row => row.namespace === 'bsupport').map(row => [row.id, row.data]));
 const alliedAbilities = new Map(alliedL2.filter(row => row.namespace === 'l2ability').map(row => [row.id, row.data]));
 export function heroBasicStats(id, level) {
   const kit = heroKits.get('bhero:' + id), attack = alliedAbilities.get(kit?.basic?.ability);
@@ -23,11 +28,25 @@ const statFormat = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
 const modsById = new Map(alliedBattle.filter(row => row.namespace === 'bmod').map(row => [row.id, row.data]));
 const atLevel = (values, lv) => values[Math.min(Math.max(1, Math.trunc(lv) || 1), values.length) - 1];
 // These join cards describe the current sortie kit, not its retired legacy skill.
-export function joinCombatNotes(id, lv) {
-  if (id !== 'sprite' && id !== 'puppy') return null;
+export function joinCombatNotes(id, lv, supportLv = 1) {
+  if (id !== 'sprite' && id !== 'puppy' && id !== 'fox') return null;
   const kit = heroKits.get('bhero:' + id);
   const passive = modsById.get(kit.passive[0].mod).effects[0];
   const percent = value => statFormat.format(value * 100);
+  if (id === 'fox') {
+    const ability = alliedAbilities.get(kit.actions.find(x => x.kind === 'l2Activate').ability);
+    const counter = kit.actions.find(x => x.kind === 'timedModifier');
+    const contact = modsById.get(counter.mod).effects.find(e => e.kind === 'loss.contact');
+    const critical = alliedEffects.get(passive.ids[0]);
+    const support = alliedSupports.get('bsupport:fox');
+    const attack = modsById.get(support.passive[0].mod).effects.find(e => e.kind === 'attack.mul');
+    return {
+      skill: `전방 ${ability.range.value}m 안의 적을 때려 밀쳐 내고 잠깐 멈춰요. ${counter.duration}초 동안 적과 부딪쳐 잃는 병력이 ${percent(atLevel(contact.value, lv))}% 줄어요. 기본 충전 ${kit.cd}초.`,
+      passive: `모루의 공격이 명중하면 ${percent(critical.chance)}% 확률로 추가 피해를 줘요.`,
+      supportName: '대장 화력',
+      support: `대장의 공격력이 ${percent(atLevel(attack.value, supportLv) - 1)}% 올라요.`
+    };
+  }
   if (id === 'sprite') {
     const a = alliedAbilities.get(kit.actions.find(x => x.kind === 'l2Activate').ability);
     return {
@@ -109,17 +128,17 @@ export function createMatesView(ctx) {
     const lead = el('div', 'skill-box');
     const H = HEROES[id], P = PETS[id], M = MATES[id];
     const shout = shoutOf(D(), id);
-    const notes = join ? joinCombatNotes(id, Math.max(1, heroLvOf(D(), id))) : null;
+    const notes = join ? joinCombatNotes(id, Math.max(1, heroLvOf(D(), id)), supLv(D(), id)) : null;
     const rp = showProgression && m && m.res ? resPct(m.res) : null;
     if (M.lead && H) {
       const lv = Math.max(1, heroLvOf(D(), id));
       lead.innerHTML = `<b>대장일 때 · Lv${lv}</b>스킬 · ${H.skill.name}: ${notes?.skill ?? H.skill.text(lv)}<br>패시브 · ${H.passive.name}: ${notes?.passive ?? H.passive.text(lv)}` +
-        `<br><small>스킬 외침 · “${shout || H.skill.shout || H.line}”</small>` + (H.skillB ? `<br><small>원정에서는 ${H.passiveB.name}: ${H.passiveB.text(lv)}</small>` : '')  + (showProgression ? `<br>${traitLine(m ? m.star : 1)}` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
+        `<br><small>스킬 외침 · “${leadSkillShout(D(), id)}”</small>` + (H.skillB ? `<br><small>원정에서는 ${H.passiveB.name}: ${H.passiveB.text(lv)}</small>` : '')  + (showProgression ? `<br>${traitLine(m ? m.star : 1)}` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
     } else lead.innerHTML = '<b>대장일 때</b>—';
     const sup = el('div', 'skill-box');
     if (M.sup && P) {
       const lv = supLv(D(), id), st = m ? m.star : 1;
-      sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>${P.fxName}: ${notes?.support ?? P.text(lv)}` + (showProgression && st < STAR_MAX ? `<br><em>${st + 1}성: ${P.text(lv + 2)}</em>` : '') +
+      sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>${notes?.supportName ?? P.fxName}: ${notes?.support ?? P.text(lv)}` + (showProgression && st < STAR_MAX ? `<br><em>${st + 1}성: ${P.text(lv + 2)}</em>` : '') +
         (notes ? '' : `<br><small>스킬 외침 · “${shout || P.line}” — 솜씨가 터지면 얼굴이 반짝여요</small>`) + (rp ? `<br><em>공명 ${m.res}: 원정에서 솜씨 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
     } else sup.innerHTML = '<b>지원일 때</b>—';
     box.append(lead, sup);

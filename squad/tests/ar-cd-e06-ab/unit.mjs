@@ -483,5 +483,26 @@ test('Iseul and Jjallang join notes match their current sortie skills', async ()
   assert.match(joinCombatNotes('puppy', 1).skill, /병력 5명이 즉시/);
   assert.match(joinCombatNotes('puppy', 10).skill, /병력 14명이 즉시/);
   assert.match(joinCombatNotes('puppy', 1).passive, /20% 증가/);
-  assert.equal(joinCombatNotes('fox', 1), null);
+  assert.equal(joinCombatNotes('bori', 1), null);
+});
+
+test('Moru receipt shares the detail skill shout and describes the live kit', async () => {
+  const {joinCardQuote, joinCombatNotes, leadSkillShout} = await import('../../assets/matesview.js');
+  const {HEROES} = await import('../../assets/roster.js');
+  const fresh = {mates: {fox: {}}};
+  const bonded = {...fresh, bond: {fox: {s: 5}}};
+  const quote = joinCardQuote(fresh, 'fox');
+  assert.equal(quote, '들어와 봐. 카운터 간다!');
+  assert.equal(quote, leadSkillShout(fresh, 'fox'));
+  assert.doesNotMatch(quote, /맞는 건 자신 있어요/);
+  assert.notEqual(leadSkillShout(bonded, 'fox'), quote, 'the unlocked shout uses the same resolver');
+  assert.equal(joinCardQuote(bonded, 'fox'), leadSkillShout(bonded, 'fox'));
+  assert.equal(joinCardQuote(fresh, 'mungchi'), HEROES.mungchi.line);
+  const first = joinCombatNotes('fox', 1);
+  assert.match(first.skill, /전방 4m.*3초.*45%.*15초/);
+  assert.match(first.passive, /5% 확률로 추가 피해/);
+  assert.equal(first.supportName, '대장 화력');
+  assert.match(first.support, /대장의 공격력이 10%/);
+  assert.match(joinCombatNotes('fox', 2, 3).skill, /50%/);
+  assert.match(joinCombatNotes('fox', 2, 3).support, /17%/);
 });
