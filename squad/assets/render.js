@@ -227,17 +227,18 @@ export function drawMungchiTracer(ctx,x,y) {
   ctx.fillStyle='#65D8FF'; ctx.fillRect(x,y,2,6);
   ctx.fillStyle='#F4FDFF'; ctx.fillRect(x,y,2,2);
 }
-// Logical pixels. Keep the readable pill in the squad's rear-row band, off its
-// silhouette and away from the live skill control. Hysteresis only at the edge.
-export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, cssPer, skill) {
+// Logical pixels. Keep the pill beside the front ranks, not ahead of them.
+// Respect the HUD and selected gate label, with hysteresis when choosing sides.
+export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, cssPer, skill, gate) {
   const gap = Math.ceil(8/cssPer), pad = Math.ceil(6/cssPer);
   const bottom = Math.floor(floor) - pad, top = pad + tierH;
-  if (!Number.isFinite(bounds.rear) || bottom - 3 - h < top) return false;
-  const y = clamp(Math.round(bounds.rear - .70*h),top,bottom-h-3);
+  if (!Number.isFinite(bounds.front) || bottom - 3 - h < top) return false;
+  const y = clamp(Math.round(bounds.front - .70*h),top,bottom-h-3);
   const l = Math.floor(bounds.left - gap - w), r = Math.ceil(bounds.right + gap);
   const rowClear = (x, y, side, margin = 0) => {
     const x0 = x - (side < 0 ? extra : 0), x1 = x + w + (side > 0 ? extra : 0);
     return x0 >= pad + margin && x1 <= viewW-pad-margin &&
+      (!gate || x1+margin <= gate.x0 || x0-margin >= gate.x1 || y+h+3+margin <= gate.y0 || y-tierH-margin >= gate.y1) &&
       (!skill || x1+gap+margin <= skill.left/cssPer || x0-gap-margin >= skill.right/cssPer ||
        y+h+gap+3+margin <= skill.top/cssPer || y-tierH-gap-margin >= skill.bottom/cssPer);
   };
@@ -1243,13 +1244,16 @@ export function createRenderer(cvs, opt = {}) {
   function setFormationHudTop(top) {
     if (top !== depthHudTop) { depthHudTop = top; dirty = true; }
   }
-  const badgeBody={left:Infinity,right:-Infinity,rear:-Infinity};
+  const badgeBody={left:Infinity,right:-Infinity,front:Infinity,rear:-Infinity};
   const badgePos={x:0,y:0,side:0};
   function noteBadgeActor(x, r, foot) {
     const left = x - r.ax;
     badgeBody.left = Math.min(badgeBody.left,left);
     badgeBody.right = Math.max(badgeBody.right,left + r.w);
-    if (foot!==undefined) badgeBody.rear = Math.max(badgeBody.rear,foot);
+    if (foot!==undefined) {
+      badgeBody.front = Math.min(badgeBody.front,foot);
+      badgeBody.rear = Math.max(badgeBody.rear,foot);
+    }
   }
   function bodyDrawY(y) {
     return bg3FormationFootY(y,depthFrontY,depthRearY,depthScale);
@@ -4374,7 +4378,7 @@ export function createRenderer(cvs, opt = {}) {
     }
   }
 
-  /* ---------- 분대 숫자 말풍선(분대 뒷열 옆, 가까운 게이트가 있으면 흐리게) ---------- */
+  /* ---------- 분대 숫자 말풍선(분대 앞줄 옆, 가까운 게이트가 있으면 흐리게) ---------- */
   let countText = '', countTextN = -1;
   let skillAvoidCss=null;
   function setSkillAvoidRect(rect){skillAvoidCss=rect;dirty=true;}
@@ -4406,7 +4410,7 @@ export function createRenderer(cvs, opt = {}) {
     const extra = pt ? pw+2 : 0;
     let x = Math.round(P.x - w / 2), y = Math.round(P.y - 20 - h / 2), side = 0;
     const floor = Math.min(BH,(depthHudTop ?? cssH)/cssPer);
-    if (cssPer>0 && squadCountBadge(badgePos,badgeBody,BW,floor,w,h,tierN?5:0,extra,cssPer,skillAvoidCss)) {
+    if (cssPer>0 && squadCountBadge(badgePos,badgeBody,BW,floor,w,h,tierN?5:0,extra,cssPer,skillAvoidCss,gateNear&&selLbl.on?selLbl:null)) {
       ({x,y,side}=badgePos);
     } else {
       // No body row yet (join/merge) or neither side nor below fits.
@@ -6065,7 +6069,7 @@ export function createRenderer(cvs, opt = {}) {
     if (q.n > 0) for (let i = 0; i < sp.length; i++) push(slotPos(sq, i, R, qx).z, 7, sp[i], i);
     if (s.hero && (q.n > 0 || s.phase === 'lost')) push(heroZ(sq, R, s.hero), 8, s.hero);
     const nOrd = sortItems();
-    badgeBody.left=Infinity; badgeBody.right=-Infinity; badgeBody.rear=-Infinity;
+    badgeBody.left=Infinity; badgeBody.right=-Infinity; badgeBody.front=Infinity; badgeBody.rear=-Infinity;
     // 길가 소품은 먼저(가까운 나무가 게이트 숫자를 가리지 않게)
     for (let j = 0; j < nOrd; j++) { const it = items[sortKeys[j] & 1023]; if (it.k === 10) drawScenery(it.o, it.i, it.x, it.z, bio.terrainArt); }
     for (let j = 0; j < nOrd; j++) {
