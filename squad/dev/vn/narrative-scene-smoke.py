@@ -79,6 +79,12 @@ for name, scene, who, background in boss_links:
 for name, scene, who, background, text in finals:
     steps = [{"text": text, "background": background, "actor": who,
               "form": "king", "file": boss_files[(who, "king")], "count": 1}]
+    if name == "king-p01":
+        steps = [
+            {"text": text, "background": background, "actors": [], "count": 0},
+            {"text": "방망이를 들어 올린다", "background": background, "actor": who,
+             "form": "king", "file": boss_files[(who, "king")], "count": 1},
+        ]
     if name == "king-p05":
         steps = [
             {"text": "화르륵이 넘쳐흐르는", "background": background, "actor": who,
@@ -89,6 +95,22 @@ for name, scene, who, background, text in finals:
              "form": "king", "count": 1},
         ]
     cases.append({"name": name, "scene": scene, "sizes": all_sizes if name == "king-p05" else wide, "steps": steps})
+
+cases.extend([
+    {"name": "p01-moru-closed-door", "scene": "br_fox_discover", "sizes": all_sizes, "steps": [
+        {"text": "닫힌 문 안쪽", "background": "p01-rest-stop", "count": 0},
+        {"text": "거기 사람 있어요", "background": "p01-rest-stop", "count": 0},
+    ]},
+    {"name": "p01-bori-care", "scene": "br_bori_discover", "sizes": all_sizes, "steps": [
+        {"text": "팔 좀 보여 주세요", "background": "p01-infirmary", "actor": "bori",
+         "file": "bori-rework-fullbody-v06-transparent.png"},
+    ]},
+])
+selection = os.environ.get("VN_SCENE_CASES")
+if selection:
+    names = set(selection.split(","))
+    cases = [case for case in cases if case["name"] in names]
+    assert {case["name"] for case in cases} == names
 
 server = None
 base = os.environ.get("VN_SCENE_BASE_URL")
@@ -116,7 +138,7 @@ try:
         raise RuntimeError("TestLab HTTP server did not become ready")
 
     with sync_playwright() as pw:
-        chromium = which("chromium") or which("chromium-browser")
+        chromium = os.environ.get("CHROMIUM_EXECUTABLE") or which("chromium") or which("chromium-browser")
         browser = pw.chromium.launch(executable_path=chromium, args=["--no-sandbox"])
         for case in cases:
             for width, height in case["sizes"]:
@@ -218,4 +240,4 @@ finally:
         server.terminate()
         server.wait(timeout=5)
 
-print(f"PASS: {screens} product storyview screens across 390×844, 360×640 and 320×568; all 17 general encounters and 6 final forms checked; {out}")
+print(f"PASS: {screens} product storyview screens across 390×844, 360×640 and 320×568; cases: {len(cases)}; {out}")

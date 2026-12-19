@@ -1,0 +1,17 @@
+{
+  "sceneId": "join_fox",
+  "actorId": "fox",
+  "regionId": "C1-P01",
+  "beat": 1,
+  "status": "CANDIDATE",
+  "role": "still fallback only; no runtime binding or release approval",
+  "retainsMotion": "squad/assets/town/story-moru-first-meeting-v10.webp",
+  "reference": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+  "file": {
+    "path": "squad/art-concepts/br-character/moru-sol/p01-rescue-cg-v01.webp",
+    "width": 768,
+    "height": 1152,
+    "bytes": 209354,
+    "sha256": "d040cae485c02ee0a4506aa9e173ddbb91c61071e1c5bfd50ec43c1048d657b5"
+  }
+}
