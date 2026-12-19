@@ -3264,15 +3264,15 @@
       "sourceState": "REVIEW_REQUIRED",
       "pixelPitch": 1,
       "masterCell": [
-        64,
-        64
+        76,
+        76
       ],
       "engineCandidateCell": [
-        66,
-        66
+        78,
+        78
       ],
       "sheet": "enemy-bomb-8x1.png",
-      "pixelArtSha256": "4a8bf6f8c3c1ba7620ae3154643e1d555dcc8e7c5a0ca14d66fe6dc2c41b99b7",
+      "pixelArtSha256": "710ad37647310853d136b9bf39c205329b26b63287bb22fe0258af76f4985885",
       "source": {
         "path": "front-advance-action-source.png",
         "bytes": 1139490,
@@ -3295,59 +3295,60 @@
       ],
       "bounds": [
         [
+          16,
+          8,
+          60,
+          74
+        ],
+        [
+          16,
+          13,
+          60,
+          74
+        ],
+        [
+          16,
+          12,
+          60,
+          74
+        ],
+        [
+          15,
+          15,
+          60,
+          73
+        ],
+        [
+          16,
+          12,
+          61,
+          74
+        ],
+        [
           15,
           10,
-          50,
-          62
+          60,
+          73
+        ],
+        [
+          16,
+          9,
+          61,
+          74
         ],
         [
           15,
-          14,
-          49,
-          62
-        ],
-        [
-          15,
-          13,
-          49,
-          62
-        ],
-        [
-          14,
-          15,
-          50,
-          61
-        ],
-        [
-          14,
-          13,
-          49,
-          62
-        ],
-        [
-          14,
-          11,
-          49,
-          61
-        ],
-        [
-          14,
-          11,
-          49,
-          62
-        ],
-        [
-          14,
-          10,
-          50,
-          62
+          8,
+          60,
+          74
         ]
       ],
       "distinct": 8,
       "paletteColors": 74,
       "notes": [
         "common pixel grid; uniform source scale and up to 74 colors shared across the loop; external VFX, old poses and hitboxes not replaced",
-        "draft: gameplay pose/anchor integration and visual review not implied"
+        "draft: gameplay pose/anchor integration and visual review not implied",
+        "User-approved actor size; rebuilt from the exact existing motion source, not resized on the renderer."
       ]
     },
     {
@@ -3357,15 +3358,15 @@
       "sourceState": "REVIEW_REQUIRED",
       "pixelPitch": 1,
       "masterCell": [
-        76,
-        76
+        64,
+        64
       ],
       "engineCandidateCell": [
-        78,
-        78
+        66,
+        66
       ],
       "sheet": "enemy-cannon-8x1.png",
-      "pixelArtSha256": "6f6a078ecb3f145e5136efccd631a9982c208b4cecf8d70a834161d56a2f206f",
+      "pixelArtSha256": "7a5e105d764badc84fe74d4bd95b83dd5c22aeab756c239075fa9f836d7477d6",
       "source": {
         "path": "front-advance-action-source.png",
         "bytes": 2056592,
@@ -3388,59 +3389,60 @@
       ],
       "bounds": [
         [
+          11,
+          10,
+          53,
+          62
+        ],
+        [
+          11,
+          10,
+          53,
+          60
+        ],
+        [
+          11,
+          10,
+          54,
+          62
+        ],
+        [
+          9,
+          11,
+          55,
+          61
+        ],
+        [
+          10,
+          21,
+          53,
+          62
+        ],
+        [
+          8,
           12,
-          8,
-          65,
-          74
-        ],
-        [
-          11,
-          8,
-          64,
-          72
-        ],
-        [
-          11,
-          9,
-          65,
-          74
-        ],
-        [
-          9,
-          8,
-          68,
-          72
-        ],
-        [
-          11,
-          22,
-          66,
-          73
-        ],
-        [
-          8,
-          10,
-          68,
-          74
+          56,
+          62
         ],
         [
           10,
-          9,
-          65,
-          74
+          11,
+          54,
+          62
         ],
         [
           11,
-          10,
-          65,
-          74
+          11,
+          54,
+          62
         ]
       ],
       "distinct": 8,
       "paletteColors": 74,
       "notes": [
         "common pixel grid; uniform source scale and up to 74 colors shared across the loop; external VFX, old poses and hitboxes not replaced",
-        "draft: gameplay pose/anchor integration and visual review not implied"
+        "draft: gameplay pose/anchor integration and visual review not implied",
+        "User-approved actor size; rebuilt from the exact existing motion source, not resized on the renderer."
       ]
     },
     {
@@ -3450,15 +3452,15 @@
       "sourceState": "REVIEW_REQUIRED",
       "pixelPitch": 1,
       "masterCell": [
-        76,
-        76
+        64,
+        64
       ],
       "engineCandidateCell": [
-        78,
-        78
+        66,
+        66
       ],
       "sheet": "enemy-cart-8x1.png",
-      "pixelArtSha256": "8c07c27d35e9fa18f13699dd6d19ac45cad943788864af9fcb69f92faa472208",
+      "pixelArtSha256": "3ecef7ca20845e6b97304498f66b79568edce42140024018c0cebe541a0a9ca6",
       "source": {
         "path": "front-advance-action-source.png",
         "bytes": 1345902,
@@ -3481,59 +3483,60 @@
       ],
       "bounds": [
         [
-          21,
-          8,
-          56,
-          73
-        ],
-        [
-          20,
-          8,
-          56,
-          73
-        ],
-        [
-          20,
-          9,
-          56,
-          73
+          18,
+          11,
+          45,
+          62
         ],
         [
           18,
+          10,
+          47,
+          61
+        ],
+        [
+          18,
+          10,
+          46,
+          61
+        ],
+        [
+          16,
+          16,
+          47,
+          62
+        ],
+        [
+          17,
           15,
-          58,
-          74
+          48,
+          62
         ],
         [
           18,
-          14,
-          57,
-          74
+          13,
+          46,
+          62
         ],
         [
-          20,
+          18,
+          13,
+          46,
+          62
+        ],
+        [
+          18,
           12,
-          56,
-          74
-        ],
-        [
-          20,
-          10,
-          55,
-          73
-        ],
-        [
-          20,
-          10,
-          55,
-          73
+          46,
+          62
         ]
       ],
       "distinct": 8,
       "paletteColors": 74,
       "notes": [
         "common pixel grid; uniform source scale and up to 74 colors shared across the loop; external VFX, old poses and hitboxes not replaced",
-        "draft: gameplay pose/anchor integration and visual review not implied"
+        "draft: gameplay pose/anchor integration and visual review not implied",
+        "User-approved actor size; rebuilt from the exact existing motion source, not resized on the renderer."
       ]
     },
     {
@@ -3729,15 +3732,15 @@
       "sourceState": "REVIEW_REQUIRED",
       "pixelPitch": 1,
       "masterCell": [
-        64,
-        64
+        76,
+        76
       ],
       "engineCandidateCell": [
-        66,
-        66
+        78,
+        78
       ],
       "sheet": "enemy-mole-8x1.png",
-      "pixelArtSha256": "9b326713403b271d4e75c9ad68768c6f0a269a8bd04069138b1e0048f9adf3bc",
+      "pixelArtSha256": "d2d85b93f945d3499bbadc7b00b07a38bd5aa96ef431c136d86f243ee933d8c1",
       "source": {
         "path": "front-advance-action-source.png",
         "bytes": 1378319,
@@ -3760,59 +3763,60 @@
       ],
       "bounds": [
         [
-          10,
-          10,
-          53,
-          61
-        ],
-        [
-          9,
-          14,
-          56,
-          61
-        ],
-        [
-          7,
-          20,
-          57,
-          61
+          11,
+          8,
+          66,
+          73
         ],
         [
           8,
-          11,
-          55,
-          61
+          13,
+          67,
+          73
+        ],
+        [
+          6,
+          20,
+          69,
+          72
+        ],
+        [
+          8,
+          9,
+          68,
+          73
         ],
         [
           9,
-          12,
-          54,
-          62
-        ],
-        [
-          10,
           11,
-          54,
-          61
+          66,
+          74
         ],
         [
           10,
-          10,
-          53,
-          61
+          9,
+          66,
+          73
         ],
         [
           11,
-          10,
-          54,
-          61
+          8,
+          66,
+          73
+        ],
+        [
+          11,
+          8,
+          65,
+          73
         ]
       ],
       "distinct": 8,
       "paletteColors": 73,
       "notes": [
         "common pixel grid; uniform source scale and up to 74 colors shared across the loop; external VFX, old poses and hitboxes not replaced",
-        "draft: gameplay pose/anchor integration and visual review not implied"
+        "draft: gameplay pose/anchor integration and visual review not implied",
+        "User-approved actor size; rebuilt from the exact existing motion source, not resized on the renderer."
       ]
     },
     {
