@@ -74,7 +74,7 @@ export function bossHudModel(s){
   for(let i=0;i<roles.length;i++){
     const state=states[i];if(state==='idle')continue;
     const role=roles[i], gauge=state==='warn'&&role==='charge'?b.chargeInterrupt:null;
-    const label=gauge?.need>0?'돌진 저지 · '+number(Math.max(0,Math.ceil(gauge.need-gauge.damage)))+' 남음'
+    const label=gauge?.need>0?patName(s.cyc??1,s.L,role)+' 예고 · 저지 피해 '+number(Math.max(0,Math.ceil(gauge.need-gauge.damage)))+' 남음'
       :patName(s.cyc??1,s.L,role)+(state==='warn'?' 예고':' 발동');
     out.push({key:String(i),label,icon:'pat_'+(role==='double'?'slam':role),state});
   }

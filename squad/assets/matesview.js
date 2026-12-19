@@ -270,7 +270,8 @@ export function createMatesView(ctx) {
       if (canLead(d, id)) {
         const lvH = heroLvOf(d, id), lim = ctx.heroLimit(), cap = lim.cap;
         if (lvH >= cap) {
-          act.appendChild(el('p', 'muted hero-cap', lim.at ? `${ctx.lvName(lim.at, 1)}${ctx.eul(lim.at)} 깨면 Lv${cap + 1}까지 올릴 수 있어요`
+          act.appendChild(el('p', 'muted hero-cap', lim.settlementLocked ? '첫 마을에 정착한 뒤에 대장을 강화할 수 있어요'
+            : lim.at ? `${ctx.lvName(lim.at, 1)}${ctx.eul(lim.at)} 깨면 Lv${cap + 1}까지 올릴 수 있어요`
             : lim.stage >= 4 ? `최종 레벨이에요(Lv${CAPS.heroFinal})` : ctx.nextCapText(lim.stage, 'hero')));
         } else {
           const cost = heroCost(lvH);

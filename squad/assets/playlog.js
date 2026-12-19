@@ -185,3 +185,17 @@ export function summarizeParts(events) {
   }
   return Object.fromEntries(out);
 }
+
+// Integer display only: group the remaining sources without reassigning their damage.
+export function recentDamageShares(damage) {
+  const rows = Object.entries(damage ?? {}).filter(([, v]) => Number.isFinite(v) && v > 0).sort((a, b) => b[1] - a[1]);
+  if (!rows.length) return [];
+  const total = rows.reduce((sum, [,v]) => sum + v, 0);
+  const shown = rows.slice(0, 2);
+  if (rows.length > 2) shown.push([null, rows.slice(2).reduce((sum, [,v]) => sum + v, 0)]);
+  const scaled = shown.map(([,v]) => 100 * v / total);
+  const rounded = scaled.map(Math.floor);
+  const order = scaled.map((v,i) => ({i, rest:v-rounded[i]})).sort((a,b) => b.rest-a.rest);
+  for (let left = 100 - rounded.reduce((a,b) => a+b, 0), i=0; i<left; i++) rounded[order[i].i]++;
+  return shown.map(([k], i) => [k, rounded[i]]);
+}

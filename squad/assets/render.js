@@ -5087,19 +5087,21 @@ export function createRenderer(cvs, opt = {}) {
         teleEdge(poly);
         continue;
       }
-      // 바탕: 맞을 자리 전체(옅게)
-      ctx.fillStyle = '#FF4659'; ctx.globalAlpha = 0.14;
+      // Keep the charge warning distinguishable from a slam; the telegraph shape is unchanged.
+      const charge = t.source === 'boss' && t.kind === 'charge';
+      const warnColor = charge ? BAND_COL.charge.fill : '#FF4659';
+      ctx.fillStyle = warnColor; ctx.globalAlpha = 0.14;
       if (telePath(poly, 0.02)) ctx.fill();
       // 차오르는 채움: 원은 가운데에서, 선·부채꼴은 보스 쪽에서 바깥으로
       if (u > 0.02) {
         const grow = telegraphOutline({ ...t, radius: (t.radius ?? 0) * u, length: (t.length ?? 0) * u });
-        if (grow.length >= 3) { ctx.fillStyle = '#FF2E48'; ctx.globalAlpha = 0.2 + 0.25 * u; if (telePath(grow, 0.025)) ctx.fill(); }
+        if (grow.length >= 3) { ctx.fillStyle = charge ? warnColor : '#FF2E48'; ctx.globalAlpha = 0.2 + 0.25 * u; if (telePath(grow, 0.025)) ctx.fill(); }
       }
       ctx.restore();
       // 테두리: 남은 시간이 짧을수록 빨리 깜빡이고 마지막 0.25초는 흰빛으로 켜져 있다
       const per = left > 0.6 ? 0.36 : left > 0.25 ? 0.16 : 0;
       const on = per === 0 || ((now / per) | 0) % 2 === 0;
-      ctx.fillStyle = per === 0 ? '#FFF1F3' : on ? '#FF4659' : '#7A1E2A';
+      ctx.fillStyle = per === 0 ? (charge ? BAND_COL.charge.edge : '#FFF1F3') : on ? warnColor : charge ? BAND_COL.charge.arDark : '#7A1E2A';
       teleEdge(poly);
     }
     // 맞는 순간: 같은 모양이 흰빛으로 번쩍 → 빨강으로 사라진다(0.35초)
