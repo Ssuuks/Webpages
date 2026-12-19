@@ -8,7 +8,7 @@ import {createBG3Renderer,needsShotgunSource} from './bg3.js';
 import {campaignBotInput,syncCampaignView} from '../assets/battle/campaign-view.js';
 import {FOES,HERO_LIST,SUPPORT_LIST,SPECIAL_LIST,WEAPONS,AMMO_LIST,normalizeConfig,launchLab,labContent} from './encounter.js';
 const $=id=>document.getElementById(id);
-const fields=['level','scenario','troops','fire','weapon','ammo','hero','support','heroLevel','special','specialLevel','foe','foeCount','speed','auto','hitbox','charged','hdArt','lowq','std','bg3','pilot','hold'];
+const fields=['level','scenario','troops','fire','weapon','ammo','hero','support','heroLevel','special','specialLevel','foe','foeCount','speed','auto','hitbox','charged','hdArt','lowq','std','bg3','pilot','hold','v3','route'];
 const options=(id,list,empty)=>{const el=$(id);if(empty)el.add(new Option(empty,''));for(const x of list){const opt=new Option(x.label+(x.available===false?' · '+x.reason:''),x.id);opt.disabled=x.available===false;el.add(opt);}};
 options('level',Array.from({length:C1_LEVELS},(_,i)=>({id:String(i+1),label:'L'+(i+1)+' · '+biomeOf(i+1).name+' '+localOf(i+1)})));
 options('weapon',WEAPONS);options('ammo',AMMO_LIST,'없음');options('hero',HERO_LIST,'없음');options('support',SUPPORT_LIST,'없음');options('special',SPECIAL_LIST,'없음');options('foe',FOES);

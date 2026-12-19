@@ -8,8 +8,34 @@ import {c1BossDef, c1GrowthPilotOpening} from '../c1.js';
 import {LANES} from './terrain.js';
 import {MAX_N, ROAD} from './geometry.js';
 import {MAX_MAGNITUDE, MAX_RATE} from './l2/engine.js';
+import {hash} from '../kernel/hash.js';
+import {STAGE_ROUTES} from './stage-routes.js';
 
 export const CAMPAIGN_SESSION_VERSION = 2;
+
+/* Approved stage routes (generated data, see stage-routes.js). A route replaces only the road to the
+ * existing boss: geometry, foe placement, traps and gates. Stage ID, boss, narrative, joins and unlocks
+ * are not route fields. The fingerprint pins the generated base, so a re-generated base never takes a stale route. */
+export const STAGE_ROUTE_KEYS = Object.freeze(['arenaZ','stopZ','rows','foes','props','saws','rocks','mines','fires','pads','winds','divs','lanes','marks','flames','nextId']);
+const FINGERPRINT_KEYS = Object.freeze(['L','cycle','speed','par','learn',...STAGE_ROUTE_KEYS]);
+export const STAGE_ROUTE_SCOPES = Object.freeze(['growthV3','all']);
+export function stageRouteFingerprint(level) {
+  const o={};
+  for (const k of FINGERPRINT_KEYS) if (level[k]!==undefined) o[k]=level[k];
+  return hash(JSON.stringify(o)).toString(16).padStart(8,'0');
+}
+export const stageRouteKey = (L,cycle=1) => (cycle??1)+':'+L;
+/** Main-story level for a sortie: the approved route when this sortie reads it, otherwise the level unchanged.
+ *  The simulator passes its own `routes` table through this same function. */
+export function mainStoryLevel(level,{kind='campaign',growthV3=false,routes=STAGE_ROUTES}={}) {
+  if (kind!=='campaign') return level;
+  const route=routes[stageRouteKey(level.L,level.cycle)];
+  if (!route||(route.scope==='growthV3'&&!growthV3)) return level;
+  if (stageRouteFingerprint(level)!==route.base) return level; // custom/candidate or already-routed level
+  const out=structuredClone(level);
+  for (const k of STAGE_ROUTE_KEYS) if (Object.hasOwn(route.patch,k)) out[k]=structuredClone(route.patch[k]);
+  return out;
+}
 const kinds = new Set(['campaign','learning','patrol','attract']);
 const byZ = (a,b) => a.z-b.z;
 const byZ0 = (a,b) => a.z0-b.z0;
@@ -139,9 +165,10 @@ const portsFor = (mode, rewards, traceFoes) => ({
 });
 
 export function createCampaignSession({content,level,runId,kind='campaign',biome,bossGap,star3Troops,growthV3=false,
-  start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N,traceFoes=false}) {
+  start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N,traceFoes=false,stageRoutes=STAGE_ROUTES}) {
   if (!kinds.has(kind)||!Number.isFinite(bossGap)||bossGap<=0||!Number.isSafeInteger(fire)||fire<0)
     throw new TypeError('Invalid campaign launch metadata');
+  level=mainStoryLevel(level,{kind,growthV3,routes:stageRoutes});
   const {stage,rewards}=projectCampaignStage(content,level);
   const pilot = growthV3 && kind==='campaign' ? c1GrowthPilotOpening(level.L,level.cycle??1) : undefined;
   paceGrowthOpening(stage,pilot);

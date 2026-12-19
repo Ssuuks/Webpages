@@ -1,0 +1,41 @@
+{
+  "growthV3": true,
+  "stages": [
+    {
+      "id": "L10-opening-5m",
+      "stageId": 10,
+      "storyGoal": "모래 고개 중턱 우락이전 앞까지, 첫 파동에 한꺼번에 무너지지 않게 길을 연다",
+      "route": {
+        "opening": {
+          "before": 150,
+          "start": 100,
+          "spacing": 5
+        }
+      },
+      "approved": "d0a73c3d"
+    },
+    {
+      "id": "L14-supply-24",
+      "stageId": 14,
+      "storyGoal": "잃어버린 거인 앞까지 긴 진군, 첫 증원으로 버틸 병력을 모은다",
+      "route": {
+        "firstSupply": {
+          "value": 24
+        }
+      },
+      "approved": "a76bdc6d"
+    },
+    {
+      "id": "L14-opening-8m",
+      "stageId": 14,
+      "storyGoal": "같은 판에서 첫 파동 간격만 바꾼 비교 후보 (승인하지 않음)",
+      "route": {
+        "opening": {
+          "before": 150,
+          "start": 100,
+          "spacing": 8
+        }
+      }
+    }
+  ]
+}

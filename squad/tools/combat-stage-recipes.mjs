@@ -1,15 +1,22 @@
-/** Offline P01 authoring. Converts authored input to deterministic candidates; never writes product data. */
-import {readFile} from 'node:fs/promises';
-import {pathToFileURL} from 'node:url';
-import {prepareLevel} from '../assets/core.js';
+/** P01 stage production flow: recipe -> deterministic candidate -> same-condition comparison -> approved export.
+ *  Only an approved candidate is written, and only to the generated route table the product reads
+ *  (assets/battle/stage-routes.js). The game and this tool read routes through the same mainStoryLevel(). */
+import {readFile, writeFile} from 'node:fs/promises';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {START_N, expectAt, prepareLevel, upgCap} from '../assets/core.js';
 import {c1BossDef} from '../assets/c1.js';
+import {heroCap} from '../assets/roster.js';
 import {createProductBattleContent} from '../assets/battle/product.js';
+import {STAGE_ROUTE_KEYS, STAGE_ROUTE_SCOPES, stageRouteFingerprint, stageRouteKey} from '../assets/battle/campaign-session.js';
+import {STAGE_ROUTES} from '../assets/battle/stage-routes.js';
 import {compareTrial, makeCandidate, runTrial} from './combat-growth-sim.mjs';
 
+export const ROUTES_FILE = fileURLToPath(new URL('../assets/battle/stage-routes.js', import.meta.url));
 const protectedStages = new Set([1,2,3,5,10,15]);
 const types = new Set(['T0','T1','T2','T3','T4','T5']);
 const trapKeys = ['saws','mines','rocks','fires'];
 const isRecord = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+const same = (a,b) => JSON.stringify(a)===JSON.stringify(b);
 function fields(x, names, field) {
   if (!isRecord(x)) throw new TypeError(field+': object required');
   for (const k of Object.keys(x)) if (!names.includes(k)) throw new RangeError(field+': unknown field '+k);
@@ -18,9 +25,23 @@ function multiplier(x, field) {
   if (!Number.isFinite(x) || x < .25 || x > 2) throw new RangeError(field+': number 0.25–2 required');
   return x;
 }
+const num = (x, lo, hi, field) => {
+  if (!Number.isFinite(x) || x < lo || x > hi) throw new RangeError(field+': number '+lo+'–'+hi+' required');
+  return x;
+};
+/* ---------- Route levers: layout only, allowed on every P01 stage (story anchors included) ----------
+ * opening: the first wave (authored foes before `before` m) is respaced from `start` every `spacing` m.
+ * firstSupply: the first positive add gate is raised to at least `value`.
+ * Enemy stats and behaviour stay on the shared enemy catalog; routes move and count existing foes only. */
+const openingCount = (l, before) => { const i=l.foes.findIndex(f=>f.z>=before); return i<0?l.foes.length:i; };
+function firstSupplyCell(l) {
+  const row=l.rows.find(r=>r.cells.some(c=>c.op==='add'&&c.v>0));
+  return row?.cells.find(c=>c.op==='add'&&c.v>0);
+}
 function stats(l) {
   return {distanceM:l.arenaZ,foeCount:l.foes.length,eliteCount:l.foes.filter(x=>x.elite).length,
-    trapCount:trapKeys.reduce((n,key)=>n+(l[key]?.length??0),0),gateRows:l.rows.length,bossHp:l.bossHp};
+    trapCount:trapKeys.reduce((n,key)=>n+(l[key]?.length??0),0),gateRows:l.rows.length,bossHp:l.bossHp,
+    firstSupply:firstSupplyCell(l)?.v??null,firstFoeZ:l.foes[0]?.z??null};
 }
 function typeSpec(type, v, base, fail) {
   if (type==='T0') fields(v,['distanceM','foeCount','density','trapCount','gateProfile'],'variables');
@@ -46,60 +67,217 @@ function typeSpec(type, v, base, fail) {
   return {...v,...(type==='T4'?{gateProfile:'reinforcement'}:{}),
     variant:type==='T1'||type==='T2'||type==='T4'?type:'custom'};
 }
+function applyRoute(l, route, fail) {
+  fields(route,['opening','firstSupply'],'route');
+  if (route.opening!==undefined) {
+    fields(route.opening,['before','start','spacing'],'route.opening');
+    const before=num(route.opening.before,10,l.arenaZ,'route.opening.before');
+    const start=num(route.opening.start,8,l.arenaZ,'route.opening.start');
+    const spacing=num(route.opening.spacing,0.5,40,'route.opening.spacing');
+    if (l.foes.some((f,i)=>i&&f.z<l.foes[i-1].z)) fail('authored foes must be sorted by z');
+    const count=openingCount(l,before);
+    if (!count) fail('route.opening: no authored foe before '+before);
+    const end=start+(count-1)*spacing, next=l.foes[count]?.z??Infinity;
+    if (end>=Math.min(l.arenaZ,next)) fail('route.opening overlaps the next wave or the boss arena');
+    l.foes=l.foes.map((f,i)=>i<count?{...f,z:start+i*spacing}:f);
+  }
+  if (route.firstSupply!==undefined) {
+    fields(route.firstSupply,['value'],'route.firstSupply');
+    const value=route.firstSupply.value;
+    if (!Number.isSafeInteger(value)||value<1||value>500) fail('route.firstSupply.value: integer 1–500');
+    const c=firstSupplyCell(l);
+    if (!c) fail('route.firstSupply: the authored level has no positive add gate');
+    if (value<=c.v) fail('route.firstSupply must raise the first positive add gate ('+c.v+')');
+    c.v=value;
+    if (Number.isFinite(c.v0)) c.v0=c.v;
+    if (Number.isFinite(c.cap)) c.cap=Math.max(c.cap,c.v);
+  }
+}
+
+/* Patch = route keys that differ from the generated base. Export refuses anything but layout. */
+function patchOf(base, level) {
+  const patch={};
+  for (const k of STAGE_ROUTE_KEYS) if (!same(base[k],level[k])) patch[k]=structuredClone(level[k]);
+  return patch;
+}
+const foeStat = f => JSON.stringify([f.kind,f.elite??null,f.hp,f.r??null,f.spd]);
+function exportProblem(row) {
+  if (row.difficulty!=='original') return 'difficulty profiles change enemy/boss HP and are preview-only';
+  if (!Object.keys(row.patch).length) return 'candidate equals the current base';
+  for (const k of ['L','cycle','speed','par','bossHp','seed','tag','params']) if (!same(row.base[k],row.level[k])) return k+' is not a route field';
+  if (row.patch.foes) {
+    const allowed=new Set(row.base.foes.map(foeStat));
+    if (row.patch.foes.some(f=>!allowed.has(foeStat(f)))) return 'foe stats must come from the shared enemy settings (only placement and count may change)';
+  }
+  return null;
+}
+
 export function buildStageRecipes(plan) {
-  fields(plan,['difficultyProfiles','stages'],'plan');
-  const {difficultyProfiles, stages}=plan;
-  if (!isRecord(difficultyProfiles) || !Array.isArray(stages) || stages.length<1 || stages.length>15)
-    throw new RangeError('provide difficultyProfiles and 1–15 P01 rows');
+  fields(plan,['difficultyProfiles','stages','growthV3'],'plan');
+  const {difficultyProfiles={}, stages}=plan;
+  if (!isRecord(difficultyProfiles) || !Array.isArray(stages) || stages.length<1 || stages.length>60)
+    throw new RangeError('provide difficultyProfiles and 1–60 P01 candidate rows');
+  if (plan.growthV3!==undefined&&typeof plan.growthV3!=='boolean') throw new RangeError('plan.growthV3: boolean');
   const profiles = new Map([['original',{enemyHpMul:1,bossHpMul:1}]]);
   for (const [id,p] of Object.entries(difficultyProfiles)) {
     if (id==='original' || !/^[a-z][a-z0-9-]{0,39}$/.test(id)) throw new RangeError('invalid or reserved difficulty id '+id);
     fields(p,['enemyHpMul','bossHpMul'],'difficulty profile '+id);
     profiles.set(id,{enemyHpMul:multiplier(p.enemyHpMul,id+'.enemyHpMul'),bossHpMul:multiplier(p.bossHpMul,id+'.bossHpMul')});
   }
-  const used=new Set(), rows=[];
+  const used=new Set(), rows=[], retired=[];
   for (const row of stages) {
-    fields(row,['stageId','type','difficulty','storyGoal','variables','seed'],'stage');
-    const {stageId,type,difficulty,storyGoal,variables={},seed}=row;
-    const fail = reason=>{throw new RangeError('P01 L'+stageId+': '+reason);};
-    if (!Number.isInteger(stageId)||stageId<1||stageId>15||used.has(stageId)) fail('use a unique level 1–15');
-    used.add(stageId);
+    if (row?.retire===true) {
+      fields(row,['id','stageId','retire'],'retire row');
+      if (!Number.isInteger(row.stageId)||row.stageId<1||row.stageId>15) throw new RangeError('retire: stageId 1–15');
+      retired.push(row.stageId); continue;
+    }
+    fields(row,['id','stageId','type','difficulty','storyGoal','variables','route','seed','scope','approved','replace'],'stage');
+    const {stageId,type='T0',difficulty='original',storyGoal,variables={},route,seed,scope='growthV3',approved,replace=false}=row;
+    const id=row.id??'L'+stageId;
+    const fail = reason=>{throw new RangeError('P01 '+id+': '+reason);};
+    if (!Number.isInteger(stageId)||stageId<1||stageId>15) fail('stageId 1–15');
+    if (typeof id!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_-]{0,47}$/.test(id)||used.has(id)) fail('use a unique candidate id');
+    used.add(id);
     if (!types.has(type)||!profiles.has(difficulty)) fail('unknown type or difficulty');
     if (typeof storyGoal!=='string'||!storyGoal.trim()||storyGoal.length>200) fail('storyGoal: 1–200 characters');
     if (!isRecord(variables)) fail('variables must be an object');
+    if (!STAGE_ROUTE_SCOPES.includes(scope)) fail('scope: '+STAGE_ROUTE_SCOPES.join(' | '));
+    if (approved!==undefined&&(typeof approved!=='string'||!/^[0-9a-f]{8}$/.test(approved))) fail('approved: the 8-character candidateId from the check output');
+    if (typeof replace!=='boolean') fail('replace: boolean');
     const base=prepareLevel(stageId,1), locked=protectedStages.has(stageId);
     if (locked&&(type!=='T0'||difficulty!=='original'||Object.keys(variables).length||seed!==undefined))
-      fail('story/tutorial anchor: only unchanged T0/original is accepted');
+      fail('story/tutorial anchor: type stays T0/original; only route levers (opening, firstSupply) may change the road');
     const recipe=locked?{variant:'base'}:typeSpec(type,variables,base,fail);
     let level;
     try { level=makeCandidate(base,{...recipe,seed:seed??base.seed}); }
     catch (e) { fail(e.message); }
+    const generationSeed=level.seed;
+    level.seed=base.seed; // the battle seed stays the product stage seed; `seed` only drives generation
     const d=profiles.get(difficulty);
     if (d.enemyHpMul!==1) for (const f of level.foes) {
       f.hp*=d.enemyHpMul;
       if (Number.isFinite(f.max)) f.max*=d.enemyHpMul;
     }
     if (d.bossHpMul!==1) level.bossHp*=d.bossHpMul;
-    rows.push({stageId, type, difficulty, storyGoal, locked, bossId:c1BossDef(stageId,1), input:{...recipe,seed:level.seed},
-      baseline:stats(base), candidate:stats(level), level});
+    if (route!==undefined) applyRoute(level,route,fail);
+    const patch=patchOf(base,level);
+    const out={id, stageId, type, difficulty, storyGoal, locked, scope, bossId:c1BossDef(stageId,1),
+      input:{...recipe,seed:generationSeed,...(route?{route}:{})}, candidateId:stageRouteFingerprint(level),
+      baseline:stats(base), candidate:stats(level), changed:Object.keys(patch), level, base, patch,
+      ...(approved?{approved}:{}), ...(replace?{replace}:{})};
+    out.exportProblem=exportProblem(out);
+    rows.push(out);
   }
-  return {schemaVersion:1,scope:'P01-authoring-preview',rows:rows.sort((a,b)=>a.stageId-b.stageId)};
+  rows.sort((a,b)=>a.stageId-b.stageId||(a.id<b.id?-1:a.id>b.id?1:0));
+  return {schemaVersion:2,scope:'P01-authoring-preview',growthV3:plan.growthV3??true,rows,retired};
 }
-export async function checkStageRecipes(batch) {
-  const content=await createProductBattleContent(), output=[];
+
+/* ---------- Standard formations (no per-hero matrix; detailed compositions are a follow-up) ----------
+ * Defined from existing progression data so any later stage reuses them unchanged:
+ *   unfavorable: no upgrades (start 12, fire 0), first captain 뭉치 Lv1
+ *   average:     EXPECT(L), the game's own expected upgrades at that stage (core.expectAt); 뭉치 at its expected level (min Lv1)
+ *   favorable:   upgCap(L), the most a player can have bought by that stage; 뭉치 at the region hero cap (roster.heroCap)
+ * All use the greedy gate bot. L1 has no captain (unlocked from L2). */
+export function standardFormations(L) {
+  const e=expectAt(L), cap=upgCap(L), captain=lv=>L>=2?{id:'mungchi',lv:Math.max(1,lv)}:null;
+  return [
+    {profile:'favorable',label:'유리',loadout:{start:START_N+2*cap,fire:cap,hero:captain(heroCap(L)),experimental:true}},
+    {profile:'average',label:'평범',loadout:{start:START_N+2*e.start,fire:e.fire,hero:captain(e.heroLv),experimental:true}},
+    {profile:'unfavorable',label:'불리',loadout:{start:START_N,fire:0,hero:captain(1)}},
+  ];
+}
+const brief = t => ({outcome:t.outcome,stars:t.stars,troops:t.current,lowest:t.lowestTroops,bossS:t.bossS,durationS:t.durationS,
+  failure:t.failure,eligibleKills:t.eligibleKills,growthStep:t.heroGrowth.step});
+export const routeOf = row => ({scope:row.scope,base:stageRouteFingerprint(row.base),candidate:row.candidateId,patch:row.patch,
+  recipe:{id:row.id,type:row.type,difficulty:row.difficulty,storyGoal:row.storyGoal,input:row.input}});
+
+export async function checkStageRecipes(batch, content=undefined, current=STAGE_ROUTES) {
+  content??=await createProductBattleContent();
+  const output=[];
   for (const row of batch.rows) {
-    if (row.locked) {output.push({stageId:row.stageId,locked:true});continue;}
-    const spec={stageId:row.stageId,seed:row.level.seed,traceFoes:false};
-    const baseline=await runTrial(spec,content);
-    const candidate=await runTrial({...spec,variant:row.input.variant},content,row.level);
-    output.push({stageId:row.stageId,baseline,candidate,checks:compareTrial(baseline,candidate)});
+    const key=stageRouteKey(row.stageId), trial={growthV3:batch.growthV3,traceFoes:false,policy:'greedy'};
+    const cells=[];
+    for (const f of standardFormations(row.stageId)) {
+      const spec={stageId:row.stageId,...trial,loadout:f.loadout};
+      // Original = the current main story (generated base + already-approved routes), read exactly as a sortie reads it.
+      const original=await runTrial(spec,content,undefined,{stageRoutes:current});
+      // Candidate = the same base through a route table holding this candidate (the product read path);
+      // preview-only candidates (difficulty profiles) run as a prepared level.
+      const candidate=row.exportProblem===null?await runTrial(spec,content,undefined,{stageRoutes:{...current,[key]:routeOf(row)}}):
+        await runTrial({...spec,variant:row.input.variant},content,row.level,{stageRoutes:{}});
+      cells.push({profile:f.profile,label:f.label,loadout:f.loadout,original:brief(original),candidate:brief(candidate),
+        checks:compareTrial(original,candidate)});
+    }
+    output.push({id:row.id,stageId:row.stageId,type:row.type,candidateId:row.candidateId,changed:row.changed,exportProblem:row.exportProblem,cells});
   }
   return output;
 }
+
+const starText = c => c.outcome==='won'?'★'+c.stars:'패';
+/** Map type × standard formation star matrix (Markdown), plus per-candidate original→candidate cells. */
+export function matrixMarkdown(checks) {
+  const profiles=['favorable','average','unfavorable'], label={favorable:'유리',average:'평범',unfavorable:'불리'};
+  const lines=['| 후보 | 판 | 유형 | '+profiles.map(p=>label[p]+' 원본→후보 (남은·최저 병력)').join(' | ')+' | 내보내기 |','| --- | --- | --- | '+profiles.map(()=>'---').join(' | ')+' | --- |'];
+  for (const c of checks) {
+    const cell=p=>{const x=c.cells.find(y=>y.profile===p);return `${starText(x.original)} ${x.original.troops}(최저 ${x.original.lowest}) → ${starText(x.candidate)} ${x.candidate.troops}(최저 ${x.candidate.lowest})`;};
+    lines.push(`| ${c.id} \`${c.candidateId}\` | L${c.stageId} | ${c.type} | ${profiles.map(cell).join(' | ')} | ${c.exportProblem?'불가: '+c.exportProblem:'가능'} |`);
+  }
+  const byType=new Map();
+  for (const c of checks) for (const x of c.cells) {
+    const k=c.type+'|'+x.profile, s=byType.get(k)??{'★3':0,'★2':0,'★1':0,'패':0};
+    s[starText(x.candidate)]++; byType.set(k,s);
+  }
+  const typeList=[...new Set(checks.map(c=>c.type))].sort();
+  lines.push('','| 맵 유형 | '+profiles.map(p=>label[p]+' 후보 ★3/★2/★1/패').join(' | ')+' |','| --- | '+profiles.map(()=>'---').join(' | ')+' |');
+  for (const t of typeList) lines.push(`| ${t} | ${profiles.map(p=>{const s=byType.get(t+'|'+p);return `${s['★3']}/${s['★2']}/${s['★1']}/${s['패']}`;}).join(' | ')} |`);
+  return lines.join('\n');
+}
+
+/* ---------- Export: approved candidates only, never a silent overwrite ---------- */
+const byStageKey = ([a],[b]) => { const [ca,la]=a.split(':').map(Number), [cb,lb]=b.split(':').map(Number); return ca-cb||la-lb; };
+export function exportRoutes(batch, current=STAGE_ROUTES) {
+  const next=structuredClone(current), written=[], seen=new Set();
+  for (const L of batch.retired) { const k=stageRouteKey(L); if (next[k]) { delete next[k]; written.push({stageId:L,retired:true}); } }
+  for (const row of batch.rows) {
+    if (!row.approved) continue;
+    const fail = reason=>{throw new RangeError('export '+row.id+': '+reason);};
+    if (row.approved!==row.candidateId) fail('approved '+row.approved+' does not match the regenerated candidate '+row.candidateId);
+    if (row.exportProblem) fail(row.exportProblem);
+    const k=stageRouteKey(row.stageId);
+    if (seen.has(k)) fail('only one approved candidate per stage');
+    seen.add(k);
+    const old=next[k];
+    if (old&&old.candidate!==row.candidateId&&!row.replace) fail('L'+row.stageId+' already has an approved route '+old.candidate+'; set replace:true to change it');
+    next[k]=routeOf(row);
+    written.push({stageId:row.stageId,id:row.id,candidate:row.candidateId});
+  }
+  return {routes:Object.fromEntries(Object.entries(next).sort(byStageKey)),written};
+}
+export function routesModule(routes) {
+  return `// GENERATED by \`node squad/tools/combat-stage-recipes.mjs <plan.json> --export\`. Edit the plan file, not this file.
+// Approved main-story routes: only the road to the existing boss (geometry, foe placement, traps, gates).
+export const STAGE_ROUTES_VERSION = 1;
+const freeze = x => { if (x && typeof x === 'object') { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
+export const STAGE_ROUTES = freeze(${JSON.stringify(routes)});
+`;
+}
+
 if (process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href) {
-  const [file,flag,...rest]=process.argv.slice(2);
-  if (!file||rest.length||(flag!==undefined&&flag!=='--check')) throw new RangeError('usage: node squad/tools/combat-stage-recipes.mjs plan.json [--check]');
-  const batch=buildStageRecipes(JSON.parse(await readFile(file,'utf8')));
-  if (flag==='--check') batch.checks=await checkStageRecipes(batch);
-  console.log(JSON.stringify(batch,null,2));
+  const args=process.argv.slice(2), files=args.filter(x=>!x.startsWith('--')), flags=new Set(args.filter(x=>x.startsWith('--')));
+  const known=['--check','--matrix','--export','--export-dry'];
+  if (files.length!==1||[...flags].some(f=>!known.includes(f))||(flags.has('--export')&&flags.has('--export-dry')))
+    throw new RangeError('usage: node squad/tools/combat-stage-recipes.mjs plan.json [--check | --matrix | --export | --export-dry]');
+  const batch=buildStageRecipes(JSON.parse(await readFile(files[0],'utf8')));
+  if (flags.has('--export')||flags.has('--export-dry')) {
+    const {routes,written}=exportRoutes(batch);
+    if (flags.has('--export')) await writeFile(ROUTES_FILE,routesModule(routes));
+    else console.log(routesModule(routes));
+    console.error(JSON.stringify({written,file:flags.has('--export')?'squad/assets/battle/stage-routes.js':'(dry run)'}));
+  } else if (flags.has('--check')||flags.has('--matrix')) {
+    const checks=await checkStageRecipes(batch);
+    if (flags.has('--matrix')) console.log(matrixMarkdown(checks));
+    else console.log(JSON.stringify({schemaVersion:batch.schemaVersion,growthV3:batch.growthV3,checks},null,2));
+  } else {
+    console.log(JSON.stringify({...batch,rows:batch.rows.map(({base,level,patch,...r})=>r)},null,2));
+  }
 }

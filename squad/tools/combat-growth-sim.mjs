@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {BOSS_GAP, parFor, prepareLevel, starGoals, starsFor} from '../assets/core.js';
 import {biomeOf} from '../assets/roster.js';
 import {createProductBattleContent} from '../assets/battle/product.js';
-import {createCampaignSession, restoreCampaignSession} from '../assets/battle/campaign-session.js';
+import {createCampaignSession, restoreCampaignSession, mainStoryLevel} from '../assets/battle/campaign-session.js';
 import {WORLD_UNIT_MM} from '../assets/battle/growth.js';
 
 const bossAnchors = new Set([5,10,15]);
@@ -203,7 +203,8 @@ function foeTraceSummary(authored, rows){
       min:heroDistances.length?q(Math.min(...heroDistances)):null,max:heroDistances.length?q(Math.max(...heroDistances)):null}};
 }
 
-export async function runTrial(spec, content=undefined, preparedLevel=undefined){
+// options.stageRoutes: a route table read through the product's mainStoryLevel (the same path a sortie uses).
+export async function runTrial(spec, content=undefined, preparedLevel=undefined, options={}){
   const stageId=integer(spec.stageId,1,15,'stageId');
   const {policy='greedy',maxTicks=9500,growthV3=true,loadout={},restoreTick=170,traceFoes=true}=spec;
   if(typeof traceFoes!=='boolean')throw new RangeError('traceFoes must be boolean');
@@ -216,14 +217,17 @@ export async function runTrial(spec, content=undefined, preparedLevel=undefined)
     throw new RangeError('outside conservative P01 loadout: explicitly set loadout.experimental');
   if(preparedLevel!==undefined && (preparedLevel.L!==stageId||(preparedLevel.cycle??1)!==1))
     throw new RangeError('prepared candidate must match the P01 stage');
-  const level=preparedLevel===undefined?makeCandidate(prepareLevel(stageId),spec):plainClone(preparedLevel);
+  const authored=preparedLevel===undefined?makeCandidate(prepareLevel(stageId),spec):plainClone(preparedLevel);
+  // The bot, the report and the battle all read the routed level when an approved/simulated route applies.
+  const level=mainStoryLevel(authored,{growthV3,...(options.stageRoutes?{routes:options.stageRoutes}:{})});
   content??=await createProductBattleContent();
   let s=createCampaignSession({content,level,runId:`cg07:${stageId}:${level.seed}:${spec.variant??'base'}`,biome:biomeOf(stageId).id,
-    bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon,growthV3,traceFoes,...(hero?{hero}:{}),supports,specials});
-  let arenaAt=null,stagger=0,peakActive=0,restored=false,lastLoss=null;
+    bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon,growthV3,traceFoes,...(hero?{hero}:{}),supports,specials,
+    ...(options.stageRoutes?{stageRoutes:options.stageRoutes}:{})});
+  let arenaAt=null,stagger=0,peakActive=0,restored=false,lastLoss=null,lowest=Infinity;
   for(let t=0;t<maxTicks&&!s.result();t++){
     s.step(planInput(level,s,policy));
-    const v=s.view();peakActive=Math.max(peakActive,v.foes.length);
+    const v=s.view();peakActive=Math.max(peakActive,v.foes.length);if(t>=30)lowest=Math.min(lowest,v.n);
     if(v.phase==='arena'&&arenaAt===null)arenaAt=v.tick;
     for(const c of s.cues()){
       if(c.kind==='foeTrace')traces.push(c);
@@ -247,7 +251,7 @@ export async function runTrial(spec, content=undefined, preparedLevel=undefined)
     trapCount:trapCountOf(level),peakActive,outcome:result?.outcome??'timeout',
     stars:starsFor(parFor(level),v.n,won,level),
     failure:won?null:{cause:result?.cause==='wipe'?(lastLoss??'wipe'):(result?.cause??'timeout'),positionM:q(v.squad.z*WORLD_UNIT_MM/1000),boss:Boolean(v.boss?.hp>0)},
-    current:v.n,segmentPeak:g.segmentPeak,eligibleKills:g.eligibleKills,distanceMm:g.distanceMm,heroGrowth:grow,
+    current:v.n,lowestTroops:Number.isFinite(lowest)?lowest:v.n,segmentPeak:g.segmentPeak,eligibleKills:g.eligibleKills,distanceMm:g.distanceMm,heroGrowth:grow,
     enemyDamage:foeDamage(byRole),healedTroops:v.ledger.healed,healingByRole:healing,chargeInterrupts:stagger,
     // A combat projection, not an application save write or a town/story-flow proof.
     nextStageEligible:won&&stageId<15,settlementCandidate:won&&stageId===15,
