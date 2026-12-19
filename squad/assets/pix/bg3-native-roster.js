@@ -172,5 +172,33 @@ export function clearMyceliumMatte(data, stride, cell, dx, dy) {
     }
   }
   for(const i of clear)data.fill(0,i,i+4);
-  return clear.length;
+  // Thin matte-colored fringe can sit just outside a reviewed gap. Run a
+  // single pass over the lower silhouette; leave tiny interior highlights and
+  // all colors outside this sheet’s exact matte palette untouched.
+  const fringe=[];
+  for(let frame=0;frame<8;frame++){
+    const offset=frame*(stride/8)+dx;
+    for(let y=43;y<cell-1;y++)for(let x=1;x<cell-1;x++){
+      const i=((dy+y)*stride+offset+x)*4;
+      if(data[i+3]!==255||!MYCELIUM_MATTE.has((data[i]<<16)|(data[i+1]<<8)|data[i+2]))continue;
+      if([i-4,i+4,i-stride*4,i+stride*4].some(j=>data[j+3]===0))fringe.push(i);
+    }
+  }
+  for(const i of fringe)data.fill(0,i,i+4);
+  // The mixed edge tone is not pure matte. Keep its coverage and borrow
+  // color from the nearest opaque detail rather than punching holes in limbs.
+  const rim=[];
+  for(let frame=0;frame<8;frame++){
+    const left=frame*(stride/8)+dx;
+    for(let y=16;y<cell-1;y++)for(let x=1;x<cell-1;x++){
+      const i=((y+dy)*stride+left+x)*4;
+      if(data[i+3]!==255||data[i]!==176||data[i+1]!==168||data[i+2]!==147)continue;
+      const near=[i-4,i+4,i-stride*4,i+stride*4];
+      if(!near.some(j=>!data[j+3]))continue;
+      const inner=near.filter(j=>data[j+3]&&data[j+1]<166);
+      if(inner.length)rim.push([i,...[0,1,2].map(k=>Math.round(inner.reduce((sum,j)=>sum+data[j+k],0)/inner.length))]);
+    }
+  }
+  for(const [i,r,g,b] of rim)data.set([r,g,b],i);
+  return clear.length+fringe.length;
 }

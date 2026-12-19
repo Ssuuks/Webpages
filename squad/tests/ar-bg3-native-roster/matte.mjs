@@ -30,7 +30,7 @@ test('Mid Mycelium clears just the reviewed matte on all eight authored poses',(
     }
   }
   const before=data.slice();
-  assert.equal(clearMyceliumMatte(data,w,94,0,0),1615);
+  assert.equal(clearMyceliumMatte(data,w,94,0,0),1633);
   const perPose=Array(8).fill(0);
   const bounds=rgba=>Array.from({length:8},(_,frame)=>{
     let l=94,r=-1,t=94,b=-1;
@@ -41,9 +41,12 @@ test('Mid Mycelium clears just the reviewed matte on all eight authored poses',(
   });
   for(let i=0;i<data.length;i+=4){
     if(before[i+3]===255&&data[i+3]===0)perPose[Math.floor((i/4%w)/h)]++;
-    else assert.deepEqual(data.slice(i,i+4),before.slice(i,i+4));
+    else if(data[i]!==before[i]||data[i+1]!==before[i+1]||data[i+2]!==before[i+2]){
+      assert.deepEqual([...before.slice(i,i+4)],[176,168,147,255]);
+      assert.equal(data[i+3],255);
+    }else assert.equal(data[i+3],before[i+3]);
   }
-  assert.deepEqual(perPose,[228,240,202,165,157,179,244,200]);
+  assert.deepEqual(perPose,[228,240,203,167,163,186,244,202]);
   assert.deepEqual(bounds(data),bounds(before));
   const changed=before.slice();
   changed[(48*w+17)*4]=255; // Seed does not belong to the current matte.
