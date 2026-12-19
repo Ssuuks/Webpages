@@ -5,6 +5,7 @@
 // N, the roster levels and the active modifiers, and only differences are written (S2 `from` keeps the cooldown, flying
 // shots keep their activation snapshot). BR calls it once at R9' and R9 and after a command, so a body tier swaps at
 // most once per point. Queue items name a ROLE slot, resolved at R6b (v4.3). No content-ID branches.
+import { distanceMm, growthStep, heroGrowthRole } from './growth.js';
 import { DT } from '../kernel/contracts.js';
 import { heroDepthOffset, radiusWithCap } from './geometry.js';
 import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct, attackSourceMatches, SQUAD_R_CAP } from './content.js';
@@ -153,8 +154,12 @@ function roleOfAny(ctx, a) {
 const syncedAssembly = new WeakMap();
 export function sync(ctx) {
   const st=ctx.st,f=st.forces,n=st.squad.n,rev=ctx.assemblyRevision,sp=st.squad.sp;
+  // The modifier revision already represents deployed modifier/card changes.
+  // Only whole growth steps enter the key, never the raw distance or kill count.
+  const peak=st.squad.segmentPeak, g=st.growth, role=heroGrowthRole(f.hero?.def);
+  const step=g ? growthStep(role,g.eligibleKills,role==='defense'?distanceMm(g):0) : 0;
   const prior=rev===undefined?null:syncedAssembly.get(ctx);
-  if(prior?.st===st&&prior.rev===rev&&prior.n===n&&prior.body===f.body&&prior.weapon===f.body.weapon&&
+  if(prior?.st===st&&prior.rev===rev&&prior.n===n&&prior.peak===peak&&prior.step===step&&prior.body===f.body&&prior.weapon===f.body.weapon&&
      prior.hero===f.hero&&prior.supports.length===f.supports.length&&prior.sources.length===f.sources.length&&
      prior.sp.length===sp.length&&prior.supports.every((x,i)=>x===f.supports[i])&&
      prior.sources.every((x,i)=>x===f.sources[i])&&prior.sp.every(([o,lv],i)=>o===sp[i].order&&lv===sp[i].lv)) return;
@@ -165,7 +170,7 @@ export function sync(ctx) {
   b.tier = d.body.tier; b.profile = d.body.key; b.n = ctx.st.squad.n;
   f.sources.forEach((s, i) => write(ctx, s, d.sources[i]));
   kitsOf(f).forEach(([k], i) => write(ctx, k, d.kits[i]));
-  if(rev!==undefined)syncedAssembly.set(ctx,{st,rev,n,body:f.body,weapon:f.body.weapon,hero:f.hero,supports:[...f.supports],sources:[...f.sources],sp:sp.map(x=>[x.order,x.lv])});
+  if(rev!==undefined)syncedAssembly.set(ctx,{st,rev,n,peak,step,body:f.body,weapon:f.body.weapon,hero:f.hero,supports:[...f.supports],sources:[...f.sources],sp:sp.map(x=>[x.order,x.lv])});
 }
 export const refreshPower = sync;
 
