@@ -1,4 +1,5 @@
 // E07 product game generation, progression, and mode policies; BR/L2 owns combat.
+import { growthOffer, growthOfferCard, allowGrowthOfferCard } from './mode/endless.js';
 import {PHYS,TRAP3,FOE_BASE,FOE2,WEAPON} from './catalog/combat-tuning.js';
 
 export { TRAP3, WEAPON };
@@ -2153,7 +2154,10 @@ function cardPool(s) {
 }
 
 /* 카드 고르기: 대왕 보스 뒤(3단계 판)는 유물(relicOffer — 없으면 카드), 2단계를 연 판은 makeOffer2, 1단계 판은 예전 그대로(1단계 지문) */
-const makeOffer = (s) => (s.endless.bld ? makeOfferB(s) : relicOffer(s) || (s.endless.fx ? makeOffer2(s) : makeOffer1(s)));
+const makeOffer = (s) => {
+  const original=s.endless.bld ? makeOfferB(s) : relicOffer(s) || (s.endless.fx ? makeOffer2(s) : makeOffer1(s));
+  return s.endless.growthV3 ? growthOffer(s,original,cardCount(s),spLvMax(s)) : original;
+};
 
 /* 1단계: 시드·구간 번호로 정한 순서에서 앞의 CARD.count장(보이는 순서는 CARD.kinds 순) */
 function makeOffer1(s) {
@@ -2172,6 +2176,7 @@ function makeOffer1(s) {
 export function cardInfo(s, c) {
   const q = s.squad;
   if (!c) return null;
+  if (growthOfferCard(c.k)) return allowGrowthOfferCard(s,c.k) ? {k:c.k,from:0,to:10} : null;
   const B = bldOf(s);
   if (B) {
     const o = cardInfoB(s, c, B);
@@ -2667,6 +2672,7 @@ export function pickCard(s, i, opt) {
   if (!e || !e.offer || !e.offer.length) return false;
   if (e.bld) return pickCardB(s, i, opt);
   const c = e.offer[clamp(Math.floor(Number(i) || 0), 0, e.offer.length - 1)];
+  if (!allowGrowthOfferCard(s,c.k)) return false;
   s.ev.length = 0;
   e.offer = null;
   nextSegment(s);

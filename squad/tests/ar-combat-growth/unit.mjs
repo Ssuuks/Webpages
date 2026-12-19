@@ -160,6 +160,7 @@ test('CG-02 summoned targets, destroyed props and non-kill culls are not eligibl
   assert.equal(cull.growth().eligibleKills,0);
 });
 import './cutover.mjs';
+import './cards-hud.mjs';
 
 test('CG-02 allied facility and body each count an original confirmed kill exactly once', async () => {
   const content=await createProductBattleContent();
