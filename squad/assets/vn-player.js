@@ -192,6 +192,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = 'ë
       motionArea.replaceChildren();
       motionArea.hidden=true;
       stage.querySelector('.vn-clip')?.remove();
+      stage.querySelector('.vn-clip-backdrop')?.remove();
       stage.classList.remove('vn-clip-on');
       dropClip();
       const bg=v?.background, cg=v?.cg;
@@ -242,19 +243,32 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = 'ë
     const box=document.createElement('div'), img=document.createElement('img');
     box.className='vn-clip';box.hidden=true;box.setAttribute('aria-hidden','true');
     img.alt='';img.decoding='async';
+    const backdropSrc=clip?.backdrop && resolve(clip.backdrop);
+    const backdrop=typeof backdropSrc==='string' ? document.createElement('img') : null;
+    const active=()=>!destroyed&&visualKey===code&&box.isConnected;
+    const revealBackdrop=()=>{
+      if(!active()||!allowMotion()||box.hidden||!backdrop?.naturalWidth)return;
+      backdrop.hidden=false;box.classList.add('vn-clip-framed');
+    };
+    if(backdrop){
+      backdrop.className='vn-clip-backdrop';backdrop.alt='';backdrop.decoding='async';backdrop.hidden=true;
+      backdrop.onload=revealBackdrop;
+      backdrop.onerror=()=>backdrop.remove();
+      stage.append(backdrop);backdrop.src=backdropSrc;
+    }
     box.append(img);stage.append(box);
     const show=()=>{
       if(destroyed||visualKey!==code||!allowMotion()||!box.isConnected)return;
       let crop;
-      try{crop=clipCrop(img.naturalWidth,img.naturalHeight,cut);}catch{box.remove();return;}
+      try{crop=clipCrop(img.naturalWidth,img.naturalHeight,cut);}catch{backdrop?.remove();box.remove();return;}
       box.style.setProperty('--clip-ratio',String(crop.width/crop.height));
       box.style.setProperty('--clip-full',String(100*img.naturalHeight/crop.height)+'%');
-      box.hidden=false;stage.classList.add('vn-clip-on');
+      box.hidden=false;stage.classList.add('vn-clip-on');revealBackdrop();
     };
     img.onload=show;
     img.onerror=()=>{
       if(destroyed||visualKey!==code||!box.isConnected)return;
-      box.remove();stage.classList.remove('vn-clip-on');dropClip();
+      backdrop?.remove();box.remove();stage.classList.remove('vn-clip-on');dropClip();
     };
     void warmClip(src).then(blob=>{
       if(destroyed||visualKey!==code||!box.isConnected)return;
@@ -311,8 +325,12 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = 'ë
       if(!f)break;
       const fv=transformVisual(f.visual,f);
       motions.push(...visualMotions(fv,resolve));
-      const c=clipSrc(visualClip(fv,resolve));
-      if(c)void warmClip(c);
+      const clip=visualClip(fv,resolve), c=clipSrc(clip);
+      if(c){
+        void warmClip(c);
+        const backdrop=clip?.backdrop && resolve(clip.backdrop);
+        if(typeof backdrop==='string')motions.push(backdrop);
+      }
     }
     warmImages(motions);
   }

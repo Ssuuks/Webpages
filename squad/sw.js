@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.113.41';
+const VERSION = 'squad-v2.113.42';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/town/story-prologue-awakening.webp',
@@ -265,6 +265,7 @@ const TOWN_PLATES = new Set([
   './assets/town/scene-tent.webp', './assets/town/scene-wood.webp',
   './assets/town/scene-stone.webp', './assets/town/scene-steel.webp',
   './assets/town/story-moru-first-meeting-v10.webp',
+  './art-concepts/br-character/moru-sol/p01-rescue-cg-v01.webp',
   './assets/town/story-mungchi-join-motion.webp', // On demand after the join scene unlocks.
 ].map((path) => new URL(path, self.registration.scope).href));
 const DEV_VN = new URL('./dev/vn', self.registration.scope).pathname;

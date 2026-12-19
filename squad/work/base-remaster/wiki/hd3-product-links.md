@@ -1,0 +1,48 @@
+# HD3 · 배치와 화면 연결
+
+[엔진 지도](engine.md) · [아트 디렉팅·납품](art.md) · [영웅 11인](heroes-index.md) · [적·보스 등록 목록](combat-index.md)
+
+기준: [main `9583bb9`](https://github.com/Ssuuks/Webpages/commit/9583bb9fc999b4e50e64fbbf9150de449225cbd0). **승인 파일 → 제품 배치/데이터 → 기본 HD3 등록 → 행동별 화면 → 검수.** 이 문서는 소스 연결 점검이며 115판 재생 보고가 아니다.
+
+## C01 115판: 보스 배치 → 파일
+
+[제품 설계](../../product-design/BT-COMBAT-PRODUCT-PLAN.md) → [실제 C01 보스 결정 `c1BossDef`](../../../assets/c1.js#L57) → [캠페인 세션](../../../assets/battle/campaign-session.js#L122) → [HD3 네이티브 레지스트리](../../../assets/pix/bg3-native-roster.js#L102) → [렌더러 보스 상태 분기](../../../assets/render.js#L3682). 표의 레벨은 **C01 전역 레벨**이다.
+
+| 지역 | 실제 배치 레벨 | 보스 ID | 기본 HD3가 요청하는 파일 | [별도 ART-DELIVERY 바인딩](../../../art-concepts/ART-DELIVERY.json) |
+| --- | --- | --- | --- | --- |
+| P01 | 1 · 2 · 3 · 4 · 6 · 7 · 8 · 9 · 11 · 12 · 13 · 14 | `bboss:mid-lost-giant` | [boss-mid-mid-lost-giant-8x1.png](../../../assets/pix/native-actors/boss-mid-mid-lost-giant-8x1.png) | `battle.boss.mid-lost-giant` · HOLD |
+| P01 | 5 · 10 | `bboss:desert` | [boss-named-desert-8x1.png](../../../assets/pix/native-actors/boss-named-desert-8x1.png) | `battle.boss.desert.general` · HOLD |
+| P01 | 15 | `bboss:desert-king` | [boss-named-desert-king-8x1.png](../../../assets/pix/native-actors/boss-named-desert-king-8x1.png) | `battle.boss.desert.king` · HOLD |
+| P02 | 16 · 17 · 18 · 19 · 21 · 22 · 23 · 24 · 26 · 27 · 28 · 29 · 31 · 32 · 33 · 34 | `bboss:mid-yeti` | [boss-mid-mid-yeti-8x1.png](../../../assets/pix/native-actors/boss-mid-mid-yeti-8x1.png) | `battle.boss.mid-yeti` · HOLD |
+| P02 | 20 · 25 · 30 | `bboss:snow` | [boss-named-snow-8x1.png](../../../assets/pix/native-actors/boss-named-snow-8x1.png) | `battle.boss.snow.general` · HOLD |
+| P02 | 35 | `bboss:snow-king` | [boss-named-snow-king-8x1.png](../../../assets/pix/native-actors/boss-named-snow-king-8x1.png) | `battle.boss.snow.king` · HOLD |
+| P03 | 36 · 37 · 38 · 39 · 41 · 42 · 43 · 44 · 46 · 47 · 48 · 49 · 51 · 52 · 53 · 54 | `bboss:mid-demolition` | [boss-mid-mid-demolition-8x1.png](../../../assets/pix/native-actors/boss-mid-mid-demolition-8x1.png) | `battle.boss.mid-demolition` · HOLD |
+| P03 | 40 · 45 · 50 | `bboss:city` | [boss-named-city-8x1.png](../../../assets/pix/native-actors/boss-named-city-8x1.png) | `battle.boss.city.general` · HOLD |
+| P03 | 55 | `bboss:city-king` | [boss-named-city-king-8x1.png](../../../assets/pix/native-actors/boss-named-city-king-8x1.png) | `battle.boss.city.king` · HOLD |
+| P04 | 56 · 57 · 58 · 59 · 61 · 62 · 63 · 64 · 66 · 67 · 68 · 69 · 70 · 72 · 73 · 74 | `bboss:mid-mycelium` | [boss-mid-mid-mycelium-8x1.png](../../../assets/pix/native-actors/boss-mid-mid-mycelium-8x1.png) | `battle.boss.mid-mycelium` · HOLD |
+| P04 | 60 · 65 · 71 | `bboss:forest` | [boss-named-forest-8x1.png](../../../assets/pix/native-actors/boss-named-forest-8x1.png) | `battle.boss.forest.general` · HOLD |
+| P04 | 75 | `bboss:forest-king` | [boss-named-forest-king-8x1.png](../../../assets/pix/native-actors/boss-named-forest-king-8x1.png) | `battle.boss.forest.king` · HOLD |
+| P05 | 76 · 77 · 78 · 79 · 81 · 82 · 83 · 84 · 86 · 87 · 88 · 89 · 90 · 92 · 93 · 94 | `bboss:mid-coal` | [boss-mid-mid-coal-8x1.png](../../../assets/pix/native-actors/boss-mid-mid-coal-8x1.png) | `battle.boss.mid-coal` · HOLD |
+| P05 | 80 · 85 · 91 | `bboss:lava` | [boss-named-lava-8x1.png](../../../assets/pix/native-actors/boss-named-lava-8x1.png) | `battle.boss.lava.general` · HOLD |
+| P05 | 95 | `bboss:lava-king` | [boss-named-lava-king-8x1.png](../../../assets/pix/native-actors/boss-named-lava-king-8x1.png) | `battle.boss.lava.king` · HOLD |
+| P06 | 96 · 97 · 98 · 99 · 101 · 102 · 103 · 104 · 105 · 107 · 108 · 109 · 111 · 112 · 113 · 114 | `bboss:mid-conductor` | [boss-mid-mid-conductor-8x1.png](../../../assets/pix/native-actors/boss-mid-mid-conductor-8x1.png) | `battle.boss.mid-conductor` · HOLD |
+| P06 | 100 · 106 · 110 | `bboss:park` | [boss-named-park-8x1.png](../../../assets/pix/native-actors/boss-named-park-8x1.png) | `battle.boss.park.general` · HOLD |
+| P06 | 115 | `bboss:park-king` | [boss-named-park-king-8x1.png](../../../assets/pix/native-actors/boss-named-park-king-8x1.png) | `battle.boss.park.king` · HOLD |
+
+**발견:** 18종 모두 기본 HD3 레지스트리에 들어 있지만, ART-DELIVERY의 보스 스프라이트 18종 별도 배포 경로는 `bindings` 18건 모두 `HOLD`다. 같은 키의 `demands` 18건은 `READY`(`required: false`)이며, 요구 행의 상태가 해당 파일의 제품 바인딩 승인을 뜻하지 않는다. 예를 들어 L5/L10 우락이는 `boss-named-desert-8x1.png`가 기본 HD3 입력이며, 납품 대장의 `battle.boss.desert.general.png`와는 파일도 다르다. 대장의 HOLD를 제품 미적용으로 읽거나, 반대로 실제 기본 등록을 근거로 다른 파일을 자동 채택하지 않는다. [우락이 서사 초상과 교차 확인](urak.md). 18종의 실사용 경로를 대장에 덧붙이는 변경은 [#569 아트 행정 PR](https://github.com/Ssuuks/Webpages/pull/569)에서 추적한다. 머지되기 전에는 이 스냅샷의 대장 기록이 main에서도 보완됐다고 해석하지 않는다.
+
+## 본대·특수병·영웅·적·필드
+
+| 찾는 것 | 배치와 선택 근거 | 실제 표시·검수에서 볼 점 |
+| --- | --- | --- |
+| 본대 4단계 | [본대 렌더 분기](../../../assets/render.js#L4037)의 4단계 키: 보병·기관총병·트랙터·전차. `walker`는 네이티브 원본 행이 있어도 [레지스트리](../../../assets/pix/bg3-native-roster.js#L27)에서 `no-battle-slot`으로 제외된다. | 편성 표시와 전투 배치 규칙은 구분. 도트 등록 여부와 티어 승격, 총구 효과·들썩임을 따로 본다. |
+| 특수병 | [레벨 생성 및 해금](../../../assets/core.js#L140)·[포로 보상→`bspecial:` 매핑](../../../assets/battle/campaign-session.js#L46) → [5종 렌더 키](../../../assets/render.js#L900): 저격·의무·화염·로켓·기관총. | [행동 렌더](../../../assets/render.js#L4101)에서 행동 중에도 준비된 동일 네이티브 시트로 프레임을 바꾸고 걷기 들썩임을 멈춘다. 회복의 빛·투사체는 별도다. |
+| 영웅 | [승인 SD부터 11인 등록 표](heroes-index.md) → [기본 HD3 9인](../../../assets/pix/bg3-source.js#L44). 으뜸·딸깍은 도트 파일이 있다는 것과 본편 등록이 다르다. | [영웅 렌더](../../../assets/render.js#L4187)가 이동·정지·승리·전멸·발사 상태를 처리. 대장 표시, 지원 동료 얼굴, 스킬 컷인은 다른 경로다. |
+| 적 | [적 생성과 해금](../../../assets/core.js#L618) → [`bfoe:` 세션 투영](../../../assets/battle/campaign-session.js#L44) → [기본/정예 렌더](../../../assets/render.js#L3413). 일반·회복형 좀비의 교체 근거는 [#550](https://github.com/Ssuuks/Webpages/pull/550). | 기본·정예 모두 로딩된 도트가 있으면 평상시와 공격 예고·도약·피격에 같은 시트를 사용한다. 굴러가는 드럼은 별도 오브젝트 렌더 경로. 카탈로그 18종이 C01 115판에 모두 자연 출현한다는 뜻은 아니다. |
+| 장애물·배경 | [판의 장애물·상자/포로상자](../../../assets/battle/campaign-session.js#L46) → [필드 표시](../../../assets/pix/bg3-field-art.js), 배경은 [HD3 지역 레이어](../../../assets/pix/bg3-source.js)와 [길·안개](../../../assets/pix/ground.js), [노변 아트](../../../assets/pix/bg3-field-scenery.js). | [상자 알파 합성·피격](../../../assets/render.js#L2299)은 충돌/보상 로직과 분리. [#554](https://github.com/Ssuuks/Webpages/pull/554)의 L4 화면 근거와 달리 피격 번쩍임은 별도 실화면 확인 대상. |
+
+## 상태 전환 검수 경로
+
+- **보스 정지·이동·돌진·피격·죽음:** [돌진 큐를 화면 경로로 변환](../../../assets/battle/campaign-view.js#L52) → [네이티브 프레임과 접지·사망 눌림](../../../assets/render.js#L3682). 현재 여러 자세는 준비된 시트 프레임의 재사용·변형이며, 전용 동작 그림을 모두 납품했다는 뜻이 아니다. [저지 계약 테스트](../../../tests/ar-cd-e04/charge-interrupt.mjs)는 판정 검증이고, 실제 연출은 [#563 통합 검수](https://github.com/Ssuuks/Webpages/pull/563)에서 확인된 범위만 인정한다.
+- **구형 도트가 보일 때:** 실제 전투 ID → 레지스트리 키 → 디코딩·atlas 준비 여부 → 행동 분기 순으로 본다. 로딩 실패 또는 레거시 경로를 택하면 대체 그림을 쓸 수 있다. [Test Lab](../../../testlab/README.md) 결과와 본편 재생은 따로 기록한다.
+- **이 단계에서 확인한 것:** C01 보스 115판 배치 및 18개 키·파일 연결, 다른 종류의 대표 실제 코드 경로. **미확인:** 적·장애물·특수병의 판별 전수 출현, 모든 행동의 실화면, Galaxy 실기기. 이미지 승인 또는 매니페스트 수정은 하지 않았다.
