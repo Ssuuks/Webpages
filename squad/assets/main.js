@@ -4394,9 +4394,9 @@ async function finishNow(onWriteFailure) {
   $('resBackup').hidden = storageMode() === 'ok';
   $('resUpg').classList.toggle('glow', affordable);
   $('resUpg').hidden = beforeVillage;
-  // Restore the existing result action, distinct from the immediate next-level action.
-  $('resMenu').hidden = beforeVillage && (firstSettle || lastWin);
-  $('resMenu').firstChild.textContent = beforeVillage ? (won && L === 5 ? '출격 준비 · 대장 선택' : '출격 준비') : '마을로';
+  // 정착 전에는 정산에서 출격 준비를 반복하지 않는다. 전투 정비는 출격 카드에서 연다.
+  $('resMenu').hidden = beforeVillage;
+  $('resMenu').firstChild.textContent = '마을로';
   showHudCoins(data.coins);
   hudCache = '';
   markTownDot();
@@ -5027,11 +5027,6 @@ on('resUpg', () => { if (presettled()) return; sfx.click(); mode = 'upg'; upgOnl
 on('resMenu', () => {
   if ($('resMenu').hidden) return;
   sfx.click();
-  if (!isEndless() && presettled() && !settlementPending() && s && lv) {
-    const L = lv.L + (s.phase === 'won' ? 1 : 0);
-    continueResultLevel(L, { cycle: runCycle, holdCard: true });
-    return;
-  }
   resultToTown();
 });
 on('resBackup', () => { sfx.click(); $('bkBack').dataset.back = 'result'; openBackup('make'); });

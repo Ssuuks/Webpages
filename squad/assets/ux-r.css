@@ -160,11 +160,10 @@
   background:url("./ux-r-art/ux-r-section-divider-v01.webp") center bottom/min(100%,250px) 16px no-repeat;
   padding-bottom:17px;
 }
-:is(#scrLevels .back,#heroBack,#upgBack,#setBack,#resMenu,#cardGo)::before{
+:is(#scrLevels .back,#heroBack,#upgBack,#setBack,#resMenu)::before{
   content:"";display:inline-block;flex:none;width:22px;height:22px;margin-right:5px;vertical-align:middle;
   background:url("./ux-r-art/ux-r-management-nav-v01.webp") 0 0/400% 100% no-repeat;pointer-events:none;
 }
-#cardGo::before{background-position:33.3333% 0}
 #resMenu::before{background-position:66.6667% 0}
 #scrSet>.sheet>h2::before{
   content:"";display:inline-block;flex:none;width:27px;height:27px;margin-right:5px;vertical-align:middle;
@@ -462,7 +461,7 @@
 #resumeCard .warn{text-align:center}
 /* 제목 오른쪽 행동(닫기·코인)은 끝으로 */
 :is(#scrLevels,#scrHero,#scrSet,#scrLoad,#scrNotes,#scrLog,#scrSocial)>.sheet>h2>:is(#levelsBack,#heroBack,#setBack,.back,.coinchip){margin-left:auto}
-:is(#scrLevels,#scrHero,#scrSet,#scrLoad,#scrNotes,#scrLog,#scrPause,#scrNotice,#scrBackup,#scrCard,#scrLanding) :is(#levelsBack,#heroBack,#setBack,#cardGo)::before{width:20px;height:20px;margin-right:0}
+:is(#scrLevels,#scrHero,#scrSet,#scrLoad,#scrNotes,#scrLog,#scrPause,#scrNotice,#scrBackup,#scrCard,#scrLanding) :is(#levelsBack,#heroBack,#setBack)::before{width:20px;height:20px;margin-right:0}
 #scrSet>.sheet>h2::before{width:24px;height:24px;margin-right:0}
 
 /* 3. 버튼: 보조 = button.compact.navy 9-slice, 높이 48, 16/700 */
