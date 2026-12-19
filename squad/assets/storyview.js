@@ -90,16 +90,9 @@ export function createStoryView(ctx) {
     vn = mountVN(shell, {
       resolve: key => Object.hasOwn(VN_ART, key) ? VN_ART[key] : resolvePoseArt(key),
       name: id => WHO[id]?.name ?? '',
+      color: id => id==='cmd'?'#fff0ba':WHO[id]?.color,
       lowMotion: () => !!D().set.low,
-      transformVisual: (visual, frame) => {
-        const posed = poseVisual(visual, frame);
-        // Approved L5 fight beat in the join story, not the acquisition notice.
-        if (['join_fox', 'narrative-scene:join_fox'].includes(cur?.sc.id)
-            && (frame?.cursor ?? cur.i) === 1 && frame?.who === 'narr' && frame.text.includes('좀비가 나가떨어진다.')) {
-          return {...posed, cgMotion:'scene.c1-p01.join.fox.cg.motion'};
-        }
-        return posed;
-      },
+      transformVisual: poseVisual,
       ...(cur.choice ? {onExit:()=>{if(!pumping)close();},exitLabel:'나중에'} : {}),
       read: () => {
         if (!cur) return null;
@@ -108,7 +101,7 @@ export function createStoryView(ctx) {
         return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay, skippable:!cur.choice,
           title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
           actionLabel: i === lines.length - 1 && !replay ? pilot?.endLabel : undefined,
-          frame: { cursor:i, who:line.who, text:line.text, expression:line.expression, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:lineVisual(sc, lines, i) } };
+          frame: { cursor:i, who:line.who, text:line.text, expression:line.expression, type:line.type, effects:line.effects, emphasis:line.emphasis, blackout:line.blackout, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:lineVisual(sc, lines, i) } };
       },
       // Upcoming beats of the same scene, for image warm-up only (no state, no options).
       peek: k => {

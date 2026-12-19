@@ -14,7 +14,15 @@ const actor={type:'object',fields:{who:str,slot:enumOf(['left','center','right']
 const visual={type:'object',fields:{background:optional(assetKey),cg:optional(assetKey),cgMotion:optional(assetKey),
   cgMotionPresentation:optional(enumOf(['inset'])),
   actors:optional({type:'array',max:2,items:actor})}};
-const frame={type:'object',fields:{who:str,text:str,expression:optional(expression),options:optional({type:'array',min:1,items:choice}),visual:optional(visual)}};
+const effect={type:'object',fields:{
+  type:enumOf(['shake','zoom','fade','flash','move','brightness']),target:str,
+  intensity:optional(enumOf(['weak','medium','strong'])),duration:optional(integer),
+  scale:optional({type:'number'}),direction:optional(enumOf(['in','out','left','right']))}};
+const frame={type:'object',fields:{who:str,
+  type:optional(enumOf(['dialogue','narration','center_text'])),
+  emphasis:optional({type:'boolean'}),blackout:optional({type:'boolean'}),
+  effects:optional({type:'array',items:effect,max:8}),
+  text:str,expression:optional(expression),options:optional({type:'array',min:1,items:choice}),visual:optional(visual)}};
 const campChoice={type:'object',fields:{choice:str,reply:optional(str),big:optional({type:'boolean'}),gain:optional(integer)}};
 export const narrativeContracts={
   schemas:{'narrative-scene':{fields:{

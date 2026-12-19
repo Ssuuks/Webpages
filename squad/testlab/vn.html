@@ -7,6 +7,7 @@
 <p id="status" role="status">제품 장면 UI 불러오는 중…</p>
 <p id="storageStatus" role="status"></p>
 <section id="labEditor" class="panel"><h2>직접 수정</h2><label>대사 / 프레임<select id="beat"></select></label><p id="originalText"></p><div class="fields"><label>화자<select id="speaker"></select></label><label>배경<select id="background"></select></label></div><label>대사 / 지문<textarea id="line" rows="3"></textarea></label>
+<fieldset id="direction" aria-label="컷 연출"></fieldset>
 <div id="actorFields"></div><div id="campFields"></div>
 <div class="actions"><button id="addBeat">대사 추가</button><button id="deleteBeat">삭제</button><button id="upBeat">위로</button><button id="downBeat">아래로</button><button id="restoreBeat">대사 원복</button><button id="previewBeat" disabled>이 대사부터 미리보기</button></div>
 <div id="deletedBeats"></div><details><summary>발생 조건 / 실행 순서 편집</summary><p>실제 제품 조건</p><pre id="condition"></pre><p>변경안 (검수 데이터에 누적되며 본편은 바뀌지 않음)</p><div class="fields"><label>발생 유형<select id="trigger"><option>first</option><option>card</option><option>after</option><option>ending</option><option>event</option><option>followup</option></select></label><label>우선순위<input id="priority" type="number" min="0" step="1"></label></div><label>조건 DSL (JSON)<textarea id="conditionEdit" rows="8"></textarea></label><div class="actions"><button id="savePlacement">조건 변경안 저장</button><button id="restorePlacement">조건 원복</button></div><p>카탈로그 스키마를 검사합니다. 재생 순서는 현재 제품 기준이며, 변경안의 실제 실행·해금은 담당 PR에서 검증합니다.</p></details></section>

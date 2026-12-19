@@ -18,3 +18,4 @@
 #labToolbar[data-playing] :is(h1,nav,#labControls){display:none!important}
 #labToolbar[data-playing] #playControls{margin:0;gap:6px}
 #labToolbar[data-playing] button{min-height:44px;font-size:12px;background:#172333ed}
+#direction{min-width:0;margin:.5rem 0;border:1px solid #56718b}#direction .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:.6rem 0}#direction input{width:100%;box-sizing:border-box}

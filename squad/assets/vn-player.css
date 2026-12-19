@@ -92,3 +92,27 @@
 .vn-clip.vn-clip-framed{outline:1px solid #f6d89c70;width:min(68cqw,calc((100cqh - var(--vn-actor-top)) * var(--clip-ratio,.6923)))}
 .vn-stage.vn-clip-on .vn-actor,.vn-stage.vn-clip-on .vn-cg{visibility:hidden}
 .vn-clip img{position:absolute;top:0;left:0;display:block;width:100%;height:var(--clip-full,123.0769%);object-fit:fill}
+
+/* P01 • 야전 기록 */
+.vn .vn-panel{
+  background:linear-gradient(115deg,#102438f7,#0b1628ef 72%,#142d43f5);
+  border:1px solid #98c5e45c;border-top:2px solid #8fc2e3;border-radius:5px 5px 14px 14px;
+  box-shadow:inset 0 0 0 3px #07132155,0 8px 24px #030c1c55;color:#f6f9ff
+}
+.vn .vn-who{
+  left:4%;transform:none;justify-content:start;gap:.55rem;min-width:5rem;
+  padding:0 .95rem;background:#15334d;color:#fff;border:1px solid #87acc9;
+  border-radius:4px 12px 4px 4px;font-size:1rem
+}
+.vn-who:before{content:"";width:.37rem;height:1rem;background:var(--accent);transform:skew(-12deg)}
+.vn .vn-text{color:#f6f9ff;text-shadow:none;letter-spacing:-.015em}
+.vn .vn-panel [data-vn=next]{color:#9adfff}
+.vn-caption:not([hidden]){position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;padding:8%;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;color:white;text-shadow:0 2px 6px #000,0 0 14px #000;font-size:clamp(1rem,4.3vw,1.18rem);cursor:pointer}
+.vn-caption.blackout{background:black}
+.vn-caption.impact{font-weight:900;font-size:clamp(1.55rem,7.5vw,2rem)}
+.vn.vn-centered .vn-panel{background:none;border-color:transparent;box-shadow:none}
+.vn.vn-centered .vn-text{visibility:hidden}
+.vn .vn-toolbar button{background:#0d2036e8;color:#eff7ff;border:1px solid #7d9fb999;border-radius:6px;box-shadow:0 2px 8px #06152838;font:600 .85rem system-ui,sans-serif}
+.vn .vn-toolbar button[aria-pressed=true]{background:#215979;border-color:#96deff}
+.vn .vn-actor{transition-duration:200ms}
+@media(prefers-reduced-motion:reduce){.vn .vn-actor{transition:none}}

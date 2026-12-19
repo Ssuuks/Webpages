@@ -160,6 +160,49 @@ function drawPlacement(){
 $('savePlacement').onclick=()=>{try{if(!editable())return;const placement={trigger:$('trigger').value,priority:Number($('priority').value),condition:JSON.parse($('conditionEdit').value)};const d=current(),candidate=clone(draft),old=candidate.entries.find(x=>x.id===d.id);const e=old??newEntry(d,version);e.placement=placement;if(!old)candidate.entries.push(e);const valid=validateDraft(candidate);validateAgainstCatalog(valid);draft=valid;save();drawPlacement();$('status').textContent='발생 조건 변경안 저장 · 제품 실행 미변경';}catch(e){$('status').textContent='조건 저장 실패 · '+e.message;}};
 $('restorePlacement').onclick=()=>{if(!editable())return;currentEntry().placement=placementOf(current().data);save();drawPlacement();};
 function drawDeleted(){const root=$('deletedBeats');root.replaceChildren();const d=current(),e=d&&entryFor(d.id);if(!e||!editable())return;for(let i=0;i<e.original.frames.length;i++)if(!e.frames.some(x=>x.key==='b'+i)){const b=button((i+1)+'번 삭제 대사 복원',()=>{e.frames.splice(Math.min(i,e.frames.length),0,{key:'b'+i,frame:clone(e.original.frames[i])});activeBeat='b'+i;save();drawBeat();});root.append(b);}}
+function drawDirection(frame,enabled){
+  const box=$('direction');
+  box.replaceChildren();
+  box.disabled=!enabled;
+  if(!frame)return;
+  const field=(row,title,values,value,apply)=>{
+    const label=document.createElement('label');
+    label.textContent=title;
+    const input=document.createElement(values?'select':'input');
+    if(values)setOptions(input,Object.entries(values),value);
+    else {input.type='number';input.min=50;input.max=3000;input.placeholder='기본';input.value=value??'';}
+    input.onchange=()=>updateFrame(f=>apply(f,input.value));
+    label.append(input);row.append(label);
+  };
+  const kind=frame.type??(frame.who==='narr'?'narration':'dialogue');
+  field(box,'표현',{dialogue:'대사',narration:'지문',center_text:'중앙 자막'},kind,(f,v)=>{
+    f.type=v;
+    if(v==='dialogue'&&f.who==='narr')f.who='cmd';
+    if(v==='narration')f.who='narr';
+  });
+  if(kind==='center_text'){
+    field(box,'크기',{normal:'장면 전환',large:'효과음'},frame.emphasis?'large':'normal',(f,v)=>{f.emphasis=v==='large';f.blackout=!f.emphasis;});
+    field(box,'암전',{yes:'켜기',no:'끄기'},(frame.blackout??!frame.emphasis)?'yes':'no',(f,v)=>f.blackout=v==='yes');
+  }
+  const targets={scene:'장면',background:'배경',speaker:'화자'};
+  for(const a of frame.visual?.actors??[])targets[a.who]=name(a.who);
+  for(const [i,fx] of (frame.effects??[]).entries()){
+    const row=document.createElement('div');row.className='fields';
+    const set=k=>(f,v)=>{f.effects[i][k]=v;};
+    field(row,'효과',{shake:'흔들림',zoom:'확대',flash:'플래시',fade:'페이드',move:'이동',brightness:'밝기'},fx.type,(f,v)=>{
+      const x=f.effects[i];x.type=v;delete x.scale;delete x.direction;
+      if(v==='move')x.target=frame.visual?.actors?.[0]?.who??'speaker';
+    });
+    field(row,'대상',targets,fx.target,set('target'));
+    if(['shake','zoom','move'].includes(fx.type))field(row,'강도',{weak:'약',medium:'중',strong:'강'},fx.intensity??'medium',(f,v)=>{delete f.effects[i].scale;set('intensity')(f,v);});
+    if(fx.type==='move')field(row,'출발',{left:'왼쪽',right:'오른쪽'},fx.direction??'left',set('direction'));
+    if(fx.type==='fade')field(row,'방향',{in:'밝아짐',out:'어두워짐'},fx.direction??'in',set('direction'));
+    field(row,'시간(ms)',null,fx.duration,(f,v)=>{if(v)f.effects[i].duration=Math.round(Math.min(3000,Math.max(50,+v)));else delete f.effects[i].duration;});
+    row.append(button('효과 삭제',()=>updateFrame(f=>f.effects.splice(i,1))));
+    box.append(row);
+  }
+  if((frame.effects?.length??0)<8)box.append(button('＋ 효과 추가',()=>updateFrame(f=>(f.effects??=[]).push({type:'shake',target:'scene'}))));
+}
 function drawBeat(){
   const frames=activeFrames(),d=current();if(!frames.some(f=>f.key===activeBeat))activeBeat=frames[0]?.key??null;
   setOptions($('beat'),frames.map((x,i)=>[x.key,(i+1)+' · '+name(x.frame.who)+' · '+x.frame.text.slice(0,35)]),activeBeat);
@@ -173,10 +216,10 @@ function drawBeat(){
   $('upBeat').disabled=!edit||camp||i<=0;$('downBeat').disabled=!edit||camp||i>=frames.length-1;
   $('restoreBeat').disabled=!edit||!activeBeat?.startsWith('b');
   $('previewBeat').disabled=!view||!frame;
-  drawOriginal();drawActors(frame);drawCamp();drawDeleted();
+  drawDirection(frame,edit);drawOriginal();drawActors(frame);drawCamp();drawDeleted();
 }
 $('beat').onchange=()=>{activeBeat=$('beat').value;drawBeat();};
-$('speaker').onchange=()=>updateFrame(f=>{f.who=$('speaker').value;});
+$('speaker').onchange=()=>updateFrame(f=>{f.who=$('speaker').value;if(f.type!=='center_text')f.type=f.who==='narr'?'narration':'dialogue';});
 $('background').onchange=()=>updateFrame(f=>{f.visual??={};if($('background').value)f.visual.background=$('background').value;else delete f.visual.background;});
 $('line').oninput=()=>updateFrame(f=>{f.text=$('line').value;},false);
 $('line').onchange=()=>drawBeat();
