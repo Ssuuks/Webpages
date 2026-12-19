@@ -252,8 +252,18 @@ let anyInput = false;
 let blurred = false;
 const DRAG_M_PER_PX = () => 10 / (0.8 * scr().col);   // 화면 px → 길 m(길 폭에 맞춘 기존 비율)
 
+function liveBattleMouse(e) {
+  return e.pointerType === 'mouse' && e.target === cvs && mode === 'play'
+    && (s?.phase === 'run' || s?.phase === 'arena') && !guideHold && !modalOpen();
+}
+function onRightDown(e) {
+  if (e.button !== 2 || !(e.buttons & 2) || !liveBattleMouse(e)) return;
+  e.preventDefault();
+  pressSkill();
+}
 function onDown(e) {
   unlock();
+  if (e.pointerType === 'mouse' && e.button !== 0) { onRightDown(e); return; }
   if (mode !== 'play' && mode !== 'card') return;
   if (e.target.closest && e.target.closest('button')) return;
   e.preventDefault();
@@ -262,6 +272,20 @@ function onDown(e) {
   if (mode === 'play') markInput();
 }
 function onMove(e) {
+  // A mouse chord changes buttons on pointermove rather than another
+  // pointerdown/up. Right press must not reset an existing left drag.
+  if (e.pointerType === 'mouse' && e.button !== -1) {
+    if (e.button === 2) onRightDown(e);
+    if (e.button === 0) {
+      if (e.buttons & 1) {
+        if (e.target === cvs) onDown(e);
+      } else {
+        drag.up(e.pointerId, e.clientX);
+        if (mode !== 'play' && !drag.held) drag.discard();
+      }
+      return;
+    }
+  }
   const dx = drag.move(e.pointerId, e.clientX);
   if (mode === 'play' && dx !== null && Math.abs(dx) > 8 && !data.tips.dragged) markTip('dragged');
 }
@@ -292,7 +316,9 @@ cvs.addEventListener('pointerdown', onDown, { passive: false });
 window.addEventListener('pointermove', onMove);
 window.addEventListener('pointerup', onUp);
 window.addEventListener('pointercancel', onUp);
-cvs.addEventListener('contextmenu', (e) => e.preventDefault());
+cvs.addEventListener('contextmenu', (e) => {
+  if (e.button === 2 && liveBattleMouse(e)) e.preventDefault();
+});
 document.addEventListener('pointerdown', () => unlock(), { capture: true });
 
 /* 한글 입력 상태에서도 되도록 글쇠 위치(code)로 본다 */
