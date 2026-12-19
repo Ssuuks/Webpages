@@ -3,7 +3,7 @@
 import { HEROES, HERO_IDS, HERO_MAX_LV, HERO_LV_HARD, heroesEarned, heroCap, CAPS, PET_IDS, PET_MAX_LV, PET_SLOTS, AMMO, RELICS, RELIC_IDS, GUNS, LEARN, LEARN_IDS, MATES, MATE_IDS, matesEarned, STAR_MAX, CALL, CHAPTER_UNLOCKS } from './roster.js';
 import { SCENES } from './story.js';
 import { normalizeAcquisitions, normalizeNews } from './brstate.js';
-import { C1_LEVELS, worldOf } from './c1.js';
+import { C1_LEVELS, worldOf, ammoUnlockRegion, regionAmmoUnlocked } from './c1.js';
 export { UPG_CYCLE_K, upgradePrice as upgCost } from './domain/roster.js';
 
 const KEY = 'squad.v1';
@@ -574,7 +574,9 @@ export function chapterUnlocks(d) {
 /* 2회차 장 끝에 열리는 지원 칸 수(0 = 아직) — 코인으로 먼저 산 칸이 더 많으면 그쪽 */
 export const slotFloor = (d) => chapterUnlocks(d).slots;
 /* 탄종이 열렸나: 모은 별 문턱 또는 2회차 장 끝(먼저 닿는 쪽). ammoChapter = 그 탄종을 여는 2회차 장(없으면 0) */
-export const ammoOpenOf = (d, id) => !!AMMO[id] && (totalStars(d) >= AMMO[id].stars || chapterUnlocks(d).ammo.includes(id));
+export const ammoOpenOf = (d, id) => ammoUnlockRegion(id)
+  ? regionAmmoUnlocked(id, {endedCycles:endedCycles(d),currentCycle:d.cycle,cycle2MaxLevel:d.cyc?.[2]?.maxL})
+  : !!AMMO[id] && (totalStars(d) >= AMMO[id].stars || chapterUnlocks(d).ammo.includes(id));
 export function ammoChapter(id) {
   for (let c = 1; c < CHAPTER_UNLOCKS.length; c++) if (CHAPTER_UNLOCKS[c].ammo === id) return c;
   return 0;

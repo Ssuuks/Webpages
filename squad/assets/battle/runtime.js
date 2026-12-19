@@ -147,7 +147,7 @@ function admitArenaShapes(s, content, field, z, fd) {
 /** StageSpec (config.stage and beginSegment{stage}): sorted rows/foes/props, gate cells, window, speed, arenaZ. */
 function admitStage(s, content, f) {
   if (!s || typeof s !== 'object') bad(f, 'object required');
-  for (const k of Object.keys(s)) if (!['speed', 'rows', 'foes', 'props', 'window', 'arenaZ', 'walls', 'pads', 'winds', 'zones', 'recoveryFloor'].includes(k)) bad(f + '.' + k, 'unknown');
+  for (const k of Object.keys(s)) if (!['speed', 'rows', 'foes', 'props', 'window', 'arenaZ', 'walls', 'pads', 'winds', 'zones', 'recoveryFloor', 'star3Troops'].includes(k)) bad(f + '.' + k, 'unknown');
   if (!(s.speed >= 0) || !Number.isFinite(s.speed)) bad(f + '.speed', 'nonnegative');
   const sorted = (list, g) => { if (!Array.isArray(list)) bad(g, 'array'); list.forEach((x, i) => { if (!x || !Number.isFinite(x.z) || (i && x.z < list[i - 1].z)) bad(g, 'sorted by z'); }); };
   sorted(s.rows, f + '.rows'); sorted(s.foes, f + '.foes'); sorted(s.props, f + '.props');
@@ -182,6 +182,7 @@ function admitStage(s, content, f) {
   if (!s.window || !(s.window.ahead >= 0) || !(s.window.back >= 0)) bad(f + '.window', 'ahead/back >= 0');
   if (s.arenaZ !== undefined && !Number.isFinite(s.arenaZ)) bad(f + '.arenaZ', 'finite');
   if(s.recoveryFloor!==undefined&&(!Number.isSafeInteger(s.recoveryFloor)||s.recoveryFloor<1))bad(f+'.recoveryFloor','positive integer');
+  if(s.star3Troops!==undefined&&(!Number.isSafeInteger(s.star3Troops)||s.star3Troops<1||s.star3Troops>MAX_MAGNITUDE))bad(f+'.star3Troops','positive safe stage reference');
   admitStageShapes(s,content,f);
   return s;
 }
@@ -932,7 +933,7 @@ function runtime(cfg, content, st0, l20, ports) {
     }),
     activeModifiers:()=>deepFreeze(clone(S.st.mods)),
     view: () => buildView(S.st, S.l2, content, sqDef.start,
-      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0, ctx.kit),
+      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0, ctx.kit, ctx.stage.star3Troops),
     cues: () => freezeCues(cues),
     facts: () => facts_(),
     result: () => (TERMINAL.has(S.st.clock.phase) ? (result ??= buildResult()) : null),

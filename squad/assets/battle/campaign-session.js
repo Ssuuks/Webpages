@@ -119,11 +119,13 @@ const portsFor = (mode, rewards) => ({
   },
 });
 
-export function createCampaignSession({content,level,runId,kind='campaign',biome,bossGap,
+export function createCampaignSession({content,level,runId,kind='campaign',biome,bossGap,star3Troops,
   start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N}) {
   if (!kinds.has(kind)||!Number.isFinite(bossGap)||bossGap<=0||!Number.isSafeInteger(fire)||fire<0)
     throw new TypeError('Invalid campaign launch metadata');
   const {stage,rewards}=projectCampaignStage(content,level);
+  // Fixed stage reference from the campaign's star target at launch, not live troops.
+  if(kind==='campaign'&&star3Troops!==undefined) stage.star3Troops=star3Troops;
   const selected=kind==='campaign' ? c1BossDef(level.L,level.cycle??1) : null;
   const boss=get(content,'bboss',selected??'bboss:'+biome).id;
   const mode={win:'boss',kind,level:level.L,cycle:level.cycle??1,tag:level.tag,grade:bossGrade(level.tag),

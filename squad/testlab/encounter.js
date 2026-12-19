@@ -1,5 +1,5 @@
 // Test-only launch adapter. Production stage generation, BR session and projection are unchanged.
-import {prepareLevel,BOSS_GAP,ROAD} from '../assets/core.js';
+import {prepareLevel,BOSS_GAP,ROAD,parFor,starGoals} from '../assets/core.js';
 import {C1_LEVELS} from '../assets/c1.js';
 import {biomeOf,HEROES,PETS,UNITS,GUNS,AMMO} from '../assets/roster.js';
 import {createProductBattleContent,productBindings} from '../assets/battle/product.js';
@@ -57,7 +57,7 @@ export function launchLab(content,raw){
   const hero=c.hero?{id:c.hero,lv:c.heroLevel,charge:c.charged?100:35}:undefined;
   const supports=c.support&&c.support!==c.hero?[{id:c.support,lv:c.heroLevel}]:[];
   const specials=c.special?[{id:c.special,lv:c.specialLevel}]:[];
-  const session=createCampaignSession({content,level,runId:'testlab-run',kind:'campaign',biome:biomeOf(level.L).id,bossGap:BOSS_GAP,
+  const session=createCampaignSession({content,level,runId:'testlab-run',kind:'campaign',biome:biomeOf(level.L).id,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,
     start:c.troops,fire:c.fire,weapon:c.weapon,ammo:c.ammo?[{id:c.ammo}]:[],hero,supports,specials});
   const screen=newCampaignDisplay(level,{fire:c.fire,hero,pets:supports,ammo:c.ammo||undefined});
   syncCampaignView(screen,session);

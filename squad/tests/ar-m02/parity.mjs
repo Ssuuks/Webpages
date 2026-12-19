@@ -33,7 +33,7 @@ for(const key of R.MATE_IDS) {
 }
 for(const a of R.AMMO_IDS2) {
   const d=catalog.require('roster-ammo',am(a)).data;
-  assert.equal(d.stars,R.AMMO[a].stars);assert.equal(d.endlessOnly,!!R.AMMO[a].b2);
+  if(a!=='pierce')assert.equal(d.stars,R.AMMO[a].stars);assert.equal(d.endlessOnly,!!R.AMMO[a].b2);
 }
 for(const k of R.GUN_IDS)assert.equal(catalog.require('roster-gun',gun(k)).data.stars,R.GUNS[k].stars);
 for(let i=0;i<=30;i++)assert.equal(upgradePrice(i),S.upgCost(i));
@@ -54,7 +54,7 @@ for(const d of capFixtures) {
   assert.equal(growthLimit(catalog,f,'lead'),T.heroLimitOf(d).cap);
   assert.equal(supportSlotCount(catalog,createRoster(),f),Math.max(d.pets.slots,S.slotFloor(d)));
   const out=projectLoadout(catalog,createRoster(),f,{mode:'endless'});
-  assert.deepEqual(out.ammoAvailable,R.AMMO_IDS2.filter(k=>S.ammoOpenOf(d,k)).map(am));
+  assert.deepEqual(out.ammoAvailable,R.AMMO_IDS2.filter(k=>k==='pierce'?S.endedCycles(d)>=1&&(d.cycle>=2||(d.cyc[2]?.maxL??0)>1):S.ammoOpenOf(d,k)).map(am));
 }
 
 // Deterministic K01 samples use identical ordered draws in original native callMany.

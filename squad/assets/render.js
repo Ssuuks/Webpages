@@ -1,3 +1,4 @@
+import {bossChargePose} from './battle/campaign-view.js';
 import {telegraphOutline} from './battle/telegraph-view.js';
 import {PRODUCT_VFX_API,productVfxActive,productProjectileVfxAllowed} from './pix/bg3-vfx-binding.js';
 /* 화면 그리기(도트) — 시뮬레이션 상태를 읽기만 한다(상태에 아무것도 쓰지 않는다).
@@ -8,7 +9,7 @@ import { TRAP3, shutOpen, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, p
 import { HEROES, PETS, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './roster.js';
 import {isMidBossDef} from './c1.js';
 import { gateAlts } from './insight.js';
-import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets } from './pix/art.js';
+import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets } from './pix/art.js';
 import { PARADE_BOSS, bossLookOf, paradeFrame } from './pix/bosses.js';
 import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas, sourceRaster, combatIconRaster } from './pix/atlas.js';
 import { createHDSource } from './pix/hd.js';
@@ -896,6 +897,9 @@ export function createRenderer(cvs, opt = {}) {
   const nativeGroup = name => pixelGrid?.regionOf?.(name) || biomeGroup(name);
   const pixelShown = new Set();
   const pixelReady = (name) => name && atlas.isHD(name) ? name : null;
+  const specialPixel = (kind) => pixelReady(pixelGrid?.army[
+    {sniper:'marksman',medic:'medic',flame:'flame',rocket:'rocket',mg:'machine-gunner'}[kind]]);
+  const foePixel = (kind) => pixelReady(pixelGrid?.foes[kind]);
   const notePixel = (name) => { if (name) pixelShown.add(name); };
   const previewAliases = Object.fromEntries(Object.values(previewBoss).map(({sheet,base})=>[sheet,base]));
   if((bg3Fx||productVfx)&&hdSrc.get('bg3_shotgun_soldier'))previewAliases.bg3_shotgun_soldier='soldier';
@@ -1062,6 +1066,7 @@ export function createRenderer(cvs, opt = {}) {
   let flashA = 0, flashRGB = '255,255,255', flashCss = 'rgb(255,255,255)';
   let shownN = 0, countPop = 0, countTint = 0, lastN = -1, pillA = 1;
   let lastS = null, lastT = -1, stillFor = 0;
+  let dashLanded = null;
   let hurtAt = -9, bossImpactT = -9, roarT = -9, bossIntroT = -9, bossDeath = null, enrageT = -9;
   // 지원 솜씨의 표시 상태만 보관한다. fx는 roster에서 동료 id와 일대일 대응한다.
   const supportByFx = new Map(Object.entries(PETS).map(([id, p]) => [p.fx, id]));
@@ -1302,6 +1307,7 @@ export function createRenderer(cvs, opt = {}) {
     for (const r of rings) r.on = false;
     trauma = 0; flashA = 0; camX = 0; units.length = 0; fading.length = 0; fComp = null; fArr = null; fGeo = null; fN = -1; formS = null; pendingLoss = 0; lastN = -1; countTint = 0; countPop = 0; shownN = 0; pillA = 1;
     dolly = 0; raidLens = false; runStride = 0; layout();   // 보스전 렌즈를 되돌린다(R1)
+    dashLanded = null;
     hurtAt = -9; bossImpactT = -9; roarT = -9; bossIntroT = -9; bossDeath = null; enrageT = -9; surgeT = -9; stompT = -9;
     bg3HeroFire = {id:null,ids:new Set(),shotTick:-Infinity,shots:0,visible:false};
     castT = -9; castRun = false; castArena = false; healT = -9; rocketT = -9; snipeT = -9; readyT = -9; healSum = 0; healShown = -9; flameT = -9;
@@ -1708,9 +1714,9 @@ export function createRenderer(cvs, opt = {}) {
           const fk = e.kind === 'runner' ? 'runner' : e.kind === 'brute' ? 'brute' : 'grunt';
           const sk = skinOf(fk, curBid);
           // 문 좀비의 무리 변형(a·b)을 이어 쓴다 — 방금 죽은 그 좀비(같은 종류·자리)를 찾는다, 없으면 기본 색
-          let alt = '', shield = false;
-          for (const g of s.foes) if (g.kind === e.kind && g.x === e.x && g.z === e.z) { alt = ALT3[g.seed % 3]; shield = g.elite === 'shield'; break; }
-          fx('lunge', e.x, 0, e.z, 0.14, { sheet: atlas.has(sk) ? sk : fk, foe: fk, alt, shield });
+          let alt = '', shield = false, nativeFoe = e.elite || fk;
+          for (const g of s.foes) if (g.kind === e.kind && g.x === e.x && g.z === e.z) { alt = ALT3[g.seed % 3]; shield = g.elite === 'shield'; nativeFoe = g.elite || fk; break; }
+          fx('lunge', e.x, 0, e.z, 0.14, { sheet: atlas.has(sk) ? sk : fk, foe: fk, nativeFoe, alt, shield });
           burst(e.x, 0.7, e.z, 5, FX_COL.blood, 2, 2.5);
           break;
         }
@@ -3177,6 +3183,7 @@ export function createRenderer(cvs, opt = {}) {
     const top = boxFaces(f, H, DOOR_D);
     if (!top) return;
     ctx.globalAlpha = 1 - u * 0.5;
+    if(fieldSprite('door',top,false)){ctx.globalAlpha=1;return;}
     ctx.fillStyle = '#8A93A6'; trap(face.dx, face.cx, face.dy, top.tL, top.tR, top.ty);
     ctx.fillStyle = '#596277'; trap(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy);
     const mx = (face.ax + face.bx) / 2;
@@ -3403,9 +3410,12 @@ export function createRenderer(cvs, opt = {}) {
       ?fieldArt.sprite(ctx,'rolling-drum',pxs,pys,Math.max(2,f.r*2.5*ps),Math.max(2,ps),white)
         || atlas.draw(ctx,'drumRoll',Math.abs((f.z*10)|0)%4,pxs,pys,0,white?'white':'',projectedScale(want,0.5))
       :null;
-    const pxFoe = !isRollingDrum && !tell && !f.lp && pixelReady(pixelGrid?.foes[f.elite||f.kind]);
+    const pxFoe = !isRollingDrum && foePixel(f.elite||f.kind);
     notePixel(pxFoe);
-    const rr = rollingArt || (pxFoe ? atlas.draw(ctx,pxFoe,f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0,pxs,pys,0,white?'white':'',scale)
+    // Keep the authored body through the attack. The existing tell and jump arc stay authoritative.
+    const nativeFoeFrame = tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
+      : f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0;
+    const rr = rollingArt || (pxFoe ? atlas.draw(ctx,pxFoe,nativeFoeFrame,pxs,pys,0,white?'white':'',scale)
       : atlas.draw(ctx, sheet, fr, pxs, pys, 0, white ? 'white' : ALT3[f.seed % 3], scale));
     if (burning && st < 2) {
       // 타는 좀비: 몸 아래쪽에 불꽃 혀 두 개가 엇갈려 일렁인다(가까운 단계만 — 먼 것은 바닥 불꽃으로 충분하다)
@@ -3583,18 +3593,39 @@ export function createRenderer(cvs, opt = {}) {
     if (b.stun > 0) return P.walk[0];
     return P.walk[(s.t*4|0)&3];
   }
-  function drawBoss(s, b, lag, bio) {
+  function drawBoss(s, b, lag, bio, chargePose) {
     const walking = b.hp > 0 && !b.clash && !(b.stun > 0) && !b.dash;   // 넉백으로 비틀거리는 동안 · 돌진(겨누기 · 들이받기 — 93절) 중에는 걸음으로 앞당겨 그리지 않는다
     let z = walking ? b.z + b.walk * (b.enraged ? 1.25 : 1) * lag : b.z;
     let x = b.x;
+    if (chargePose) {
+      const m=s.bossCharge;
+      x=chargePose.x; z=chargePose.z;
+      // A restrained skid trail over actual world-space samples, not a new danger lane.
+      if (!lowFx()) {
+        ctx.save();
+        for (let i=1; i<=5; i++) {
+          const t=chargePose.progress-i*.1;
+          if(t<0 || !project(view,m.fromX+(m.toX-m.fromX)*t,0.02,m.fromZ+(m.toZ-m.fromZ)*t)) continue;
+          ctx.fillStyle='#DEC092';ctx.globalAlpha=(.32-i*.035)*(1-chargePose.settle);
+          ellipse(P.x,P.y,Math.max(2,P.s*(.7+i*.15)),Math.max(1,P.s*.25));
+        }
+        ctx.restore();
+      }
+      if (!chargePose.travelling && dashLanded !== m) {
+        dashLanded=m;
+        ring(m.toX,m.toZ,.35,3.8,.27,bfx().dust[0],{thick:1});
+        if (!lowFx()) burst(m.toX,.1,m.toZ,9,bfx().dust,3,2,.33);
+      }
+    }
     if (bossDeath) {
       const t = time - bossDeath.t0;
       if (t > 1.15) return;
       if (t < 0.8 && (f60 & 2)) x += 0.12;
     }
     if (!project(view, x, 0, z)) return;
-    if (b.dash && !b.dash.go && b.dash.need > 0) {   // 42절: 돌진 숨 고르기 — 막기까지 깎은 몫을 발밑 고리로(가득 차면 막는다)
-      const u = Math.max(0, Math.min(1, (b.dash.hp0 - b.hp) / b.dash.need));
+    const interrupt = b.chargeInterrupt ?? (b.dash && !b.dash.go ? {need:b.dash.need,damage:b.dash.hp0-b.hp} : null);
+    if (interrupt?.need > 0) {   // Draw only the available charge interrupt window.
+      const u = clamp(interrupt.damage / interrupt.need,0,1);
       const N = 28, d = Math.max(2, Math.round(P.s * 0.22)), cx = P.x, cy = P.y, rx = P.s * 2.4, ry = P.s * 0.8;   // 도트 고리(그림 결에 맞게 사각 점)
       for (let i = 0; i < N; i++) {
         const a = -Math.PI / 2 + (Math.PI * 2 * i) / N;
@@ -3614,6 +3645,7 @@ export function createRenderer(cvs, opt = {}) {
     lodBoss = st;
     const px = P.x;
     let py = P.y;
+    if (chargePose) py -= Math.round(chargePose.lift * P.s);
     const it = time - bossIntroT;
     if (it >= 0 && it < 0.35) py -= Math.round((1 - it / 0.35) ** 2 * 60);
     else if (it >= 0.35 && it < 0.4 && bossIntroT > 0) {
@@ -3639,17 +3671,34 @@ export function createRenderer(cvs, opt = {}) {
       rays(px, py - 3 * P.s, 10, 1.2 * P.s, (2.5 + 9 * k) * P.s, time * 0.9, '#FFF4B0', 0.35 + 0.5 * k);
       glow(px, py - 3 * P.s, (2.5 + 3 * k) * P.s, (2.5 + 3 * k) * P.s, '#FFFFFF', 0.3 + 0.5 * k);
     }
-    const fr = candidate && !mid ? previewBossPose(s,b,candidate.roles) : bossFrame(s,b);
+    const fr = chargePose?.travelling ? FR.boss.walk[((s.t*20)|0)&3] : chargePose ? FR.boss.slam[0]
+      : candidate && !mid ? previewBossPose(s,b,candidate.roles) : bossFrame(s,b);
     // 피격: 흰 실루엣을 반투명(50%)으로 덧칠, 0.5초에 한 번(V9). 쓰러질 때의 두 번 번쩍임도 움직임 줄이기면 끈다(T10)
     const dt0 = bossDeath ? time - bossDeath.t0 : 9;
     const spriteFrame = mid ? (fr < 4 ? fr : 1) : parade ? paradeFrame(fr, b.hp / b.max, dt0) : fr;
     if (opt.bg3Pilot && candidate) previewBossFrame = {def:b.def,sheet:body,frame:spriteFrame};
     const white = b.hp > 0 ? flashBoss.on(-1, b.hitT, s.t, time, reduce) : !reduce && !!bossDeath && (dt0 < 0.05 || (dt0 > 0.4 && dt0 < 0.45));
     const scale = projectedScale(want);
-    // Old special poses remain authoritative until this subject has dedicated compatible frames.
-    const pxBoss=walking&&spriteFrame<4&&pixelReady(pixelGrid?.bosses[b.def]);
+    // A loaded HD3 boss keeps its identity in every state. Until authored
+    // action poses arrive, use planted/held frames and collapse the same
+    // body around its foot anchor; all telegraphs and combat events stay intact.
+    const pxBoss=!candidate&&pixelReady(pixelGrid?.bosses[b.def]);
     notePixel(pxBoss);
-    if(pxBoss) atlas.draw(ctx,pxBoss,((s.t*8)|0)&7,px,py,0,'',scale);
+    const heldBoss = fr>=4 || !walking || b.slam;
+    const nativeBossFrame = b.hp<=0 ? 0 : chargePose?.travelling ? ((s.t*20)|0)&7 : chargePose ? 0 : b.dash?.go ? ((s.t*16)|0)&7
+      : heldBoss ? (fr===5?4:fr===4?2:0) : ((s.t*8)|0)&7;
+    const bossSource=pxBoss?hdSrc.get(pxBoss):null;
+    const nativeBossScale = scale * (sh.frames[0][0].h-2) / Math.max(1,bossSource?.inkHeight??(sh.frames[0][0].h-2));
+    const footOffset = bossSource?.inkBottom?.[nativeBossFrame] ?? 0;
+    const nativeBossY = py - footOffset*nativeBossScale;
+    const collapse = !reduce&&b.hp<=0&&bossDeath ? Math.max(.36,1-Math.max(0,(dt0-.16)/.85)*.64) : (chargePose?.squash ?? 1);
+    const paintNativeBoss = variant => {
+      if(collapse!==1){
+        ctx.save();ctx.translate(0,Math.round(py));ctx.scale(1,collapse);ctx.translate(0,-Math.round(py));
+        atlas.draw(ctx,pxBoss,nativeBossFrame,px,nativeBossY,0,variant,nativeBossScale);ctx.restore();
+      } else atlas.draw(ctx,pxBoss,nativeBossFrame,px,nativeBossY,0,variant,nativeBossScale);
+    };
+    if(pxBoss) paintNativeBoss('');
     else atlas.draw(ctx, body, spriteFrame, px, py, 0, body === bs && b.enraged ? 'rage' : '', scale);
     // Read-only screen anchor from the exact interpolated boss draw (including shake).
     if(liveHud&&b.hp>0&&!b.dead){const x=px*cssPer,y=py*cssPer;
@@ -3658,14 +3707,13 @@ export function createRenderer(cvs, opt = {}) {
     if (white) {
       const ga = ctx.globalAlpha;
       ctx.globalAlpha = ga * 0.5;
-      atlas.draw(ctx, pxBoss || (parade || candidate ? body : bs), pxBoss ? ((s.t*8)|0)&7 : spriteFrame, px, py, 0, 'white', scale);
+      if(pxBoss) paintNativeBoss('white');
+      else atlas.draw(ctx, (parade || candidate ? body : bs), spriteFrame, px, py, 0, 'white', scale);
       ctx.globalAlpha = ga;
     }
-    // 정예(5의 배수)·대왕(10의 배수): 머리에 왕관(자세마다 자리, 줄인 단계면 그 배율로) + 기운 반짝이 — 그림만
+    // 정예·대왕은 왕관 없이 기운 반짝이만 유지한다.
     const tier = parade || mid ? null : BOSS_TIER[bossTag];
     if (tier) {
-      const c = BOSS_CROWN[bs] && BOSS_CROWN[bs][fr];
-      if (!candidate && c && atlas.has(tier.crown)) atlas.draw(ctx, tier.crown, c[2], px + c[0] * scale, py + c[1] * scale, 0, bossTag === 'hard' ? curBid : '', scale);
       if (b.hp > 0) {
         const sc = tier.sparkCol || bfx().spark;
         for (let k = beats(tier.sparks); k > 0; k--) part(b.x + (Math.random() - 0.5) * 3.4, 1 + Math.random() * 5, z, (Math.random() - 0.5) * 0.4, 0.8 + Math.random(), 0, 0.7, sc[k & 1], 1, -1);
@@ -4085,13 +4133,13 @@ export function createRenderer(cvs, opt = {}) {
     if (time - breathT < 0.2) variant = 'white';   // 숨 돌리기: 특수병이 다 같이 반짝
     let py = P.y;
     if (won) py -= Math.round(Math.abs(Math.sin(time * 9 + i)) * 2);
-    const pxSpecial=pixelReady(pixelGrid?.army[{sniper:'marksman',medic:'medic',flame:'flame',rocket:'rocket',mg:'machine-gunner'}[m.k]]);
-    const plainPose=!variant&&(!bg3Fx||ownerShotAge>=.36);
-    if (plainPose) notePixel(pxSpecial);
-    const nativeSpecial=pxSpecial&&plainPose?pxSpecial:null;
-    const nf=moving?((time*10+i)|0)&7:0;
-    const sb = moving && plainPose ? bobY(walkBobDots(nativeSpecial ? nf : (((time * 10 + i * 0.5) | 0) & 3) * 2)) : 0;   // 쏘는·던지는 자세는 들썩이지 않는다
-    const r=nativeSpecial ? atlas.draw(ctx,nativeSpecial,nf,P.x,py,0,'',1,sb)
+    const nativeSpecial=specialPixel(m.k);
+    notePixel(nativeSpecial);
+    const action = ownerShotAge<.36 || (m.k==='rocket'&&time-rocketT<.36) || (m.k==='flame'&&time-flameT<.3);
+    const nf=action ? (ownerShotAge<.12?4:0) : moving?((time*10+i)|0)&7:0;
+    if(nativeSpecial&&variant==='glow') glow(P.x,py-7,8,6,'#95FFD0',.35);
+    const sb = moving && !action ? bobY(walkBobDots(nativeSpecial ? nf : (((time * 10 + i * 0.5) | 0) & 3) * 2)) : 0;   // 쏘는·던지는 자세는 들썩이지 않는다
+    const r=nativeSpecial ? atlas.draw(ctx,nativeSpecial,nf,P.x,py,0,variant==='white'?'white':'',1,sb)
       : atlas.draw(ctx, sheet, fr, P.x, py, 0, variant, 1, sb);
     if(bg3Fx&&!won&&s.phase!=='lost'){
       const source=nativeSpecial?hdSrc.get(nativeSpecial):atlas.isHD(sheet)?hdSrc.get(sheet):null;
@@ -4306,7 +4354,7 @@ export function createRenderer(cvs, opt = {}) {
       if ((b.z + ext > plane) !== behind) continue;
       const vfxAllowed=bg3Fx&&(!productVfx||productProjectileVfxAllowed(b,{ammo,gold}));
       const ownLaunch=vfxAllowed&&(b.source==='hero'||b.source==='special');
-      if (!ownLaunch && b.z - (b.g === 'm' ? 5 : b.g === 's' ? 0 : 2.6) < muzzleZ) continue;   // 꼬리가 아직 분대 몸 안
+      if (b.source!=='hero' && !ownLaunch && b.z - (b.g === 'm' ? 5 : b.g === 's' ? 0 : 2.6) < muzzleZ) continue;   // 꼬리가 아직 분대 몸 안
       if (!project(view, b.x, 0.75, b.z + ext)) continue;
       let hx = Math.round(P.x), hy = Math.round(P.y);
       if(vfxAllowed){
@@ -4324,14 +4372,23 @@ export function createRenderer(cvs, opt = {}) {
             const blend=bg3Fx.launchBlend(b.id,time);
             const anchor=bg3Anchors.get(b.source==='hero'?'hero':'sp:'+b.sourceOrder);
             if(blend>0&&anchor){
-              hx=Math.round(hx+(anchor.x-hx)*blend);hy=Math.round(hy+(anchor.y-hy)*blend);
+              const a=b.source==='hero'?blend*.55:blend;
+              hx=Math.round(hx+(anchor.x-hx)*a);hy=Math.round(hy+(anchor.y-hy)*a);
             }
           }
           const angle=Math.atan2(b.dx||0,Math.abs(b.dz||1));
-          const scale=key==='pellet'?.20:key==='shell'?.30:productVfx&&['pistol','rifle','bolt','impactBolt'].includes(key)?.50:.28;
+          const scale=key==='pellet'?.20:key==='shell'?.30:b.source==='hero'&&key==='pistol'?.65:productVfx&&['pistol','rifle','bolt','impactBolt'].includes(key)?.50:.28;
           vfxApi.draw(ctx,key,hx,hy,key==='pellet'?.23:(time*9+(b.id||0)*.13)%1,bg3Fx.options(b,key,{scale,angle,seed:b.id||0}));
           continue;
         }
+      }
+      // Essential readability is not optional VFX. Use a small distinct tracer
+      // even on low or when the costly-pixel budget runs out, for real shots only.
+      if(b.source==='hero'){
+        ctx.fillStyle=OUT; ctx.fillRect(hx-1,hy-1,4,6);
+        ctx.fillStyle='#79C7FF'; ctx.fillRect(hx,hy,2,4);
+        ctx.fillStyle='#EFFAFF'; ctx.fillRect(hx,hy,2,1);
+        continue;
       }
       if (lit && nLit < 48) {
         // 작은 십자 빛(더하기 합성 두 칸) — 계단 타원은 이 크기에서 네모로 보인다
@@ -5009,6 +5066,8 @@ export function createRenderer(cvs, opt = {}) {
       const t = rec.tele;
       const mark = t.kind === 'summon' || t.shape === 'marker' || t.shape === 'single';
       if (mark || now < t.at - 2 * DT) continue;
+      // For a boss charge only the actual engine success cue may flash the warning as a hit.
+      if (t.source==='boss' && t.kind==='charge' && !(s.bossPatternFired?.[t.pat]>now)) continue;
       const poly = telegraphOutline(t);
       if (poly.length < 3) continue;
       teleHits.push({ poly, at: Math.max(t.at, t.judgeAt ?? t.at), done: false });
@@ -5202,8 +5261,10 @@ export function createRenderer(cvs, opt = {}) {
           if (!project(view, f.x, 0, f.z - 0.3)) break;
           const sh = atlas.has(f.sheet) ? f.sheet : f.foe;   // 지역 그림을 아틀라스에서 비웠으면(오래 안 간 지역) 기본 — 그리는 중 굽기 0
           const fr = f.foe === 'brute' ? FR.brute.lunge[0] : FR.foe.lunge[u > 0.5 ? 1 : 0];
-          atlas.draw(ctx, sh, fr, P.x, P.y, 0, f.alt || '');
-          if (f.shield) { const at = shieldAt(fr); atlas.draw(ctx, 'riotShield', 0, P.x + at.dx, P.y + at.dy); }   // 방패 정예가 물었다
+          const px=foePixel(f.nativeFoe);
+          notePixel(px);
+          atlas.draw(ctx, px || sh, px ? (u>.5?4:2) : fr, P.x, P.y, 0, px?'':f.alt||'');
+          if (f.shield && !px) { const at = shieldAt(fr); atlas.draw(ctx, 'riotShield', 0, P.x + at.dx, P.y + at.dy); }   // 방패 정예가 물었다
           break;
         }
         case 'doorDrop': doorDrop(f, u); break;
@@ -5218,7 +5279,9 @@ export function createRenderer(cvs, opt = {}) {
           if (!project(view, f.x, 0, f.z)) break;
           const sh = UNIT_ART[f.k] || 'soldier';
           if (u < 0.75) {
-            const r = atlas.draw(ctx, sh, FR.special.hit[0], P.x + ((f60 & 2) ? 1 : -1), P.y);
+            const px=specialPixel(f.k);
+            notePixel(px);
+            const r = atlas.draw(ctx, px || sh, px?0:FR.special.hit[0], P.x + ((f60 & 2) ? 1 : -1), P.y,0,px?'white':'');
             for (let i = 0; i < 3; i++) { const a = f.t * 9 + i * 2.1; atlas.draw(ctx, 'star', 1, P.x + Math.cos(a) * 7, Math.round(P.y) - r.ay + Math.sin(a) * 2); }
           } else if (!f.n) { f.n = 1; fx('puff', f.x, 0.5, f.z, 0.3, { step: 1 }); }
           break;
@@ -5805,7 +5868,8 @@ export function createRenderer(cvs, opt = {}) {
     for (const w of wrecks) if (w.on) { if (w.z < view.camZ + 1.5) w.on = false; else if (w.z < zMax) push(w.z - 0.3, 14, w); }
     for (const w of s.saws) if (w.z < zMax && w.z > view.camZ + 2) push(w.z, 3, w);
     for (const f of s.foes) if (f.alive && f.z < zMax && f.z > view.camZ + 2) push(f.z, 4, f);
-    if (s.boss && (s.boss.hp > 0 || bossDeath)) { push(s.boss.z, 5, s.boss); push(s.boss.z + 0.05, 11, null); }
+    const chargePose=reduce?null:bossChargePose(s.bossCharge,s.boss,s.t-lag);
+    if (s.boss && (s.boss.hp > 0 || bossDeath)) { const z=chargePose?.z??s.boss.z; push(z, 5, s.boss); push(z + 0.05, 11, null); }
     {
       // 총알 모양 몫(합친 병사 구성) · 물결의 맨 앞줄
       const c = fComp || EMPTY_COMP;
@@ -5851,7 +5915,7 @@ export function createRenderer(cvs, opt = {}) {
         case 14: drawWreck(it.o); break;
         case 3: drawSaw(s, it.o, lag); break;
         case 4: drawFoe(s, it.o, lag, bio); break;
-        case 5: drawBoss(s, it.o, lag, bio); break;
+        case 5: drawBoss(s, it.o, lag, bio, chargePose); break;
         case 6: drawMember(s, it.o, qx, false); break;
         case 12: drawMember(s, it.o, qx, true); break;
         case 7: drawSpecial(s, it.o, it.i, qx, R); break;

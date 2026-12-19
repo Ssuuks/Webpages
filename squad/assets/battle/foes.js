@@ -208,7 +208,12 @@ export function enterArena(ctx, def, x, z, instance = {}) {
 }
 /** Stagger (bboss.stagger, legacy clash knockback): damage taken outside a stagger accumulates; at `damage` the boss is
  *  staggered for `time` s (pending telegraphs and a repeat are cancelled, no carry), pushed `push` m away from the
- *  squad. Called by BR for every L2 damage event on the boss (C2/C3 order). */
+ *  squad. Contact-only bosses also expose a separate buildup window during a charge warning. Called by BR for every L2 damage event on the boss (C2/C3 order). */
+const chargePending = b => b.tele.some(x => x.kind === 'charge');
+// Charge has a 1.8 s opportunity, unlike open-ended clash damage. Keep separate thresholds.
+// Early minimum plus a sublinear rise from the stage's fixed three-star target.
+export const chargeInterruptNeed = (d,star3Troops) => d.stagger?.contactOnly
+  ? Math.ceil(d.stagger.damage * Math.max(.35, .45 * Math.sqrt((star3Troops ?? 0) / 100))) : null;
 export function onBossDamage(ctx, amount) {
   const b = ctx.st.foes.boss;
   if (!b || b.down) return;
@@ -218,13 +223,14 @@ export function onBossDamage(ctx, amount) {
   if (!e || !e.alive) return;
   const d = ctx.def(b.def), t = ctx.st.clock.t;
   if (!d.stagger || t + 1e-9 < b.stun) return;
-  if (d.stagger.contactOnly && !atClash(ctx, d, b, e)) { b.acc = 0; return; }
+  if (d.stagger.contactOnly && !chargePending(b) && !atClash(ctx, d, b, e)) { b.acc = 0; return; }
   b.acc += amount;
-  if (b.acc + 1e-9 < d.stagger.damage) return;
+  const need = (chargePending(b) && chargeInterruptNeed(d,ctx.stage?.star3Troops)) || d.stagger.damage;
+  if (b.acc + 1e-9 < need) return;
   b.acc = 0; b.stun = t + d.stagger.time;
-  const cancelled = b.tele.length; b.tele = []; b.rep = null;
+  const cancelled = b.tele.length, charge = chargePending(b); b.tele = []; b.rep = null;
   if (d.stagger.push) ctx.l2.move(b.l2, e.x, e.z + Math.sign(e.z - ctx.st.squad.z || 1) * d.stagger.push);
-  ctx.cue({ kind: 'bossStagger', until: b.stun, cancelled });
+  ctx.cue({ kind: 'bossStagger', until: b.stun, cancelled, ...(charge ? {charge:true} : {}) });
 }
 /** Pattern interval divisor: the current phase's enrage rate x the boss.rate modifiers (multiply). */
 export function bossRate(ctx, b) {
@@ -253,6 +259,7 @@ function startTele(ctx, b, e, i) {
   const a = ctx.content.l2.require('l2ability', ab).data;
   const dx = sq.x - e.x, dz = sq.z - e.z, l = Math.hypot(dx, dz) || 1;
   const delay = kind !== 'summon' && a.delivery.kind === 'area' ? a.delivery.delay.value : 0;
+  if (kind === 'charge' && d.stagger?.contactOnly) b.acc = 0;
   b.tele.push({ pat: i, role: p.role, kind, ability: ab, x: sq.x, z: sq.z, ox: e.x, oz: e.z, dx: dx / l, dz: dz / l, at: t + p.warn, judgeAt: t + p.warn + delay });
   return true;
 }
@@ -279,6 +286,7 @@ export function bossUpdate(ctx) {
     // removed is cancelled; the others keep their point and resolve. A repeat whose role lost its slot stops.
     const live = new Set(Object.values(b.slots)), cancelled = b.tele.filter(x => !live.has(x.ability));
     b.tele = b.tele.filter(x => live.has(x.ability));
+    if (d.stagger?.contactOnly && cancelled.some(x => x.kind === 'charge')) b.acc = 0;
     if (b.rep && b.slots[d.patterns[b.rep.pat].role] === undefined) b.rep = null;
     ctx.cue({ kind: 'bossPhase', phase: b.phase, cancelled: cancelled.length });
   }
@@ -293,12 +301,13 @@ export function bossUpdate(ctx) {
   const ee = ctx.l2.body(b.l2,true);
   if (atClash(ctx, d, b, ee)) {
     // Like legacy clash: stop launching ranged patterns once the boss has reached the squad.
+    if (d.stagger?.contactOnly && chargePending(b)) b.acc = 0;
     b.tele = []; b.rep = null;
     const ability = b.slots[d.clash], slot = ctx.l2.slots(b.l2).find(s => s.ability === ability);
     if (ee.canAttack && slot && slot.next <= t + 1e-9) return { src: b.l2, ability, owner: 'boss', id: b.id };
     return;
   }
-  if (d.stagger?.contactOnly) b.acc = 0;
+  if (d.stagger?.contactOnly && !chargePending(b)) b.acc = 0;
   // A charge moves the boss when it resolves, so it starts alone and nothing starts while it is pending.
   const charging = () => b.tele.some(x => x.kind === 'charge');
   if (b.rep && t + 1e-9 >= b.rep.next && !charging()) {
@@ -335,6 +344,7 @@ export function resolvePatterns(ctx) {
   const e = ctx.l2.body(b.l2);
   if (!e || !e.alive) return { results, payloads };
   const d = ctx.def(b.def);
+  if (d.stagger?.contactOnly && due.some(x => x.kind === 'charge')) b.acc = 0;
   for (const x of due) {
     const p = d.patterns[x.pat];
     if (x.kind === 'summon') {

@@ -1,5 +1,5 @@
 import {AMMO_NUM,RECOVERY_TUNING as RT} from './catalog/combat-tuning.js';
-import { worldOf } from './c1.js';
+import { worldOf, ammoUnlockRegion } from './c1.js';
 /* 영웅·특수병과 명단 — 이름·소개·수치를 한곳에 둔다(시뮬레이션·화면·테스트가 함께 읽는다). DOM 없음. */
 
 /* 특수병과: 판 안에서만 얻는다(철창 구출, 금색 게이트). 분대에 최대 3명, 병과마다 1명.
@@ -353,15 +353,15 @@ export function openEggs(pets, n, rnd = Math.random) {
    강화가 아니라 맞바꿈이다 — 어느 탄종이든 전체 승률은 보통탄과 비슷하고 잘 맞는 상황이 다르다(tools/ammobench.mjs).
    dmg: 한 발 피해 배수, range: 사거리(m, 없으면 기본 30), pierce: 좀비를 맞힌 뒤 바로 뒤 좀비 하나에 주는 몫,
    splash·r: 좀비에 맞으면 둘레 r(m)의 다른 좀비에 주는 몫, slow·T: 맞은 좀비가 T초 동안 느려지는 몫(보스는 안 느려진다) */
-/* 42절: 별 문턱을 당겼다 — 캠페인 탄 20·40·70·100, 무한모드 탄 130·160·190, 총 50·90(한 회차 별 180개 — 2회차 중반이면 다 열린다) */
+/* 42절: 별 문턱을 당겼다 — 캠페인 탄 40·70·100(관통탄은 C2-P01 진입), 무한모드 탄 130·190(부식탄은 C2-P04 진입), 총 50·90(한 회차 별 180개 — 2회차 중반이면 다 열린다) */
 export const AMMO = {
-  pierce: { name: '관통탄', stars: 20, ...AMMO_NUM.pierce, color: '#F4F7FF' },
+  pierce: { name: '관통탄', stars: 0, ...AMMO_NUM.pierce, color: '#F4F7FF' },
   burst: { name: '작렬탄', stars: 40, ...AMMO_NUM.burst, color: '#FFB347' },
   rapid: { name: '속사탄', stars: 70, ...AMMO_NUM.rapid, color: '#FFE38A' },
   frost: { name: '빙결탄', stars: 100, ...AMMO_NUM.frost, color: '#8FD3FF' },
   // 24절 새 탄(개편 판 무한모드만 — b2): 출격 탄종 화면에는 '무한모드 전용'으로, 캠페인 출격에는 안 든다(보통탄으로). 효과는 fx2Val
   shock: { name: '전격탄', stars: 130, ...AMMO_NUM.shock, color: '#D6CCFF', b2: true },
-  acid: { name: '부식탄', stars: 160, ...AMMO_NUM.acid, color: '#9BE36B', b2: true },
+  acid: { name: '부식탄', stars: 0, ...AMMO_NUM.acid, color: '#9BE36B', b2: true },
   cure: { name: '치료탄', stars: 190, ...AMMO_NUM.cure, color: '#FF8FB8', b2: true },   // 58절: Lv1 확률 4 → 10%
 };
 /* 소개 글(좋은 점 · 대신 잃는 점)은 수치에서 만든다 — 수치를 고치면 글도 따라간다 */
@@ -380,7 +380,7 @@ export function ammoText(id) {
 export const AMMO_IDS = Object.keys(AMMO).filter((a) => !AMMO[a].b2);   // 캠페인·앞 단계 판의 탄종 넷(해시·지문 그대로)
 export const AMMO_IDS2 = Object.keys(AMMO);   // 개편 판(build: 2)의 탄 일곱(24절)
 /* 그 별 수로 열린 탄종 */
-export const ammoOpen = (id, stars) => !!AMMO[id] && stars >= AMMO[id].stars;
+export const ammoOpen = (id, stars) => !ammoUnlockRegion(id) && !!AMMO[id] && stars >= AMMO[id].stars;
 
 /* 탄 효과(무한모드 빌드 단계 해금 2단계 — 무한모드에서만): 탄종의 '좋은 점'만 떼어 낸 것. 보스 뒤 카드·탄종 상자로 얻고, 같은 효과를 또 얻으면 레벨 +1(상한 없음).
    LvN = 그 탄종 값의 fxK(N) = 0.5·N배(Lv1·2·3 = 50·100·150% — FX_LV, 그 위로도 레벨마다 +50%p) [초안].

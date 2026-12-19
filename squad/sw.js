@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.113.38';
+const VERSION = 'squad-v2.113.39';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/town/story-prologue-awakening.webp',
@@ -92,7 +92,7 @@ const SHELL = [
   // BT-S06-A: #436 serious expressions; only the skill UI consumes these sources.
   './art-concepts/br-character/bori/bori-vn-serious-v01.webp',
   './art-concepts/br-character/cat/cat-vn-serious-v01.webp',
-  './art-concepts/br-character/moru-sol/fox-vn-serious-v01.webp',
+  './art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png',
   './art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp',
   './art-concepts/br-character/nabi/nabi-vn-serious-v01.webp',
   './art-concepts/br-character/newt/newt-vn-serious-v01.webp',

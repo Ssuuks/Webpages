@@ -46,7 +46,7 @@ test('HR2 central hero formation follows real L2 coordinates, radius and drag; s
       const v=b.view(), st=b.state(), p=b.l2view().entity(st.forces.hero.l2);
       assert.equal(v.hero.x,p.x);assert.equal(v.hero.z,p.z);
       assert.equal(p.x,st.squad.x);
-      assert.ok(Math.abs(p.z-st.squad.z-sign*(0.55*radiusOf(st.squad.shapeN)+0.8))<1e-9);
+      assert.ok(Math.abs(p.z-st.squad.z-sign*(0.55*radiusOf(st.squad.shapeN)+(sign>0?1.5:0.8)))<1e-9);
       assert.equal(p.hittable,false);
       const support=b.l2view().entity(st.forces.supports[0].l2);
       assert.equal(support.x,st.squad.x);assert.equal(support.z,st.squad.z);

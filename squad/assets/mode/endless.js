@@ -1,6 +1,7 @@
 // G02 generation and build policies. Explicit ports preserve existing core primitives, RNG and ordering.
 // No Runtime imports, storage, or permanent rewards.
 import {AMMO_IDS2} from '../roster.js';
+import {ammoUnlockRegion} from '../c1.js';
 
 export function modeNewEndless(opt,{START_N,CARD,learnList,buildSegment,FLAME_ON,bldFe,newGame,AMMO,FX_BASE_LV,relicList,RELICS,BUILD,RELIC,newBld,GUNS,LAB_RUN,LAB,lvNext,tierMax,LV_SANE,finFireLv,relicSeg,resOf}) {
   const seed = (opt.seed >>> 0) || 1;
@@ -395,11 +396,13 @@ export function endlessOptionsFromRoster(snapshot,admission={}){
   const h=snapshot.hero, final=snapshot.final??{};
   // Admission chooses actual supply-adjusted starting count, all in-run ammo offer rights,
   // learning/unlock flags and owned relics; the M02 snapshot supplies only permanent roster facts.
-  const {start=snapshot.start,ammoOpen=AMMO_IDS2.slice(),...rights}=admission;
+  const {start=snapshot.start,ammoOpen=AMMO_IDS2,...rights}=admission;
+  const allowed=id=>!ammoUnlockRegion(id)||snapshot.ammoAvailable.includes('roster-ammo:'+id);
+  const selected=snapshot.ammo?localId(snapshot.ammo,'roster-ammo:'):'';
   return {...rights,start,fire:snapshot.fire,hero:h?{id:localId(h.id,'mate:'),lv:h.level,...(h.star?{star:h.star}:{})}:null,
     pets:snapshot.supports.map(p=>({id:localId(p.id,'mate:'),lv:p.level})),
-    ammo:snapshot.ammo?localId(snapshot.ammo,'roster-ammo:'):'',
-    ammoStar:snapshot.ammoAvailable.map(id=>localId(id,'roster-ammo:')),ammoOpen,
+    ammo:allowed(selected)?selected:'',
+    ammoStar:snapshot.ammoAvailable.map(id=>localId(id,'roster-ammo:')),ammoOpen:ammoOpen.filter(allowed),
     gun:snapshot.gun?localId(snapshot.gun,'roster-gun:'):'rifle',fin:{fire:final.fire??0,def:final.def??0},
     sdef:final.startDefenseLevel??0,res:Object.fromEntries(Object.entries(snapshot.resonance??{}).map(([id,n])=>[localId(id,'mate:'),n])),build:2};
 }

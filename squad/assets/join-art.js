@@ -2,7 +2,7 @@
 const dir = './art-concepts/br-character/';
 export const JOIN_ART = Object.freeze({
   mungchi: { still: dir+'mungchi/mungchi-hero-v07-transparent.png' },
-  fox: { still: dir+'moru-sol/moru-fullbody-sol-v06-transparent.png' },
+  fox: { still: dir+'moru-sol/moru-fullbody-sol-v07-transparent.png' },
   bori: { still: dir+'bori/bori-rework-fullbody-v06-transparent.png' },
   nabi: { still: dir+'nabi/nabi-fullbody-v23-transparent.png' },
   penguin: { still: dir+'penguin/penguin-fullbody-v07-transparent.png' },
