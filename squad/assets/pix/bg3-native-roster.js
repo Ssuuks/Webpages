@@ -110,14 +110,19 @@ async function pixels(entry,decorateFrame){
 // The same authored pixels are used in Test Lab and in the product. Off-region
 // boss sheets are decoded on demand; failures retain the existing sprite path.
 export function createNativePixelGrid({decorateFrame=inkNativeFrame}={}){
-  const catalog=buildActorCatalog([...NATIVE_ACTORS,...NATIVE_FOE_WALKS]);
-  const meta=new Map(catalog.all.map(x=>[x.name,x]));
+  const catalog=buildActorCatalog(NATIVE_ACTORS);
+  // Preserve the actor catalog: these are alternate poses, not new foe types.
+  const walks=buildActorCatalog(NATIVE_FOE_WALKS).all;
+  const meta=new Map([...catalog.all,...walks].map(x=>[x.name,x]));
   const decoded=new Map(),pending=new Map(),failed=new Set();
-  const army={},foes={},bosses={},layout={};
-  for(const r of catalog.all){
+  const army={},foes={},foeWalks={},bosses={},layout={};
+  for(const r of [...catalog.all,...walks]){
     layout[r.name]={cell:Math.ceil((r.cell+2)/3)*3,n:8,s:3};
     if(r.group==='soldier'||r.group==='vehicle')army[r.id]=r.name;
-    else if(r.group==='enemy')foes[r.id]=r.name;
+    else if(r.group==='enemy'){
+      if(r.id.endsWith('-walk'))foeWalks[r.id.slice(0,-5)]=r.name;
+      else foes[r.id]=r.name;
+    }
     else bosses['bboss:'+r.id]=r.name;
   }
   function request(name){
@@ -133,8 +138,8 @@ export function createNativePixelGrid({decorateFrame=inkNativeFrame}={}){
     return p;
   }
   const ls=xs=>xs.map(x=>x.name);
-  return {lazy:true,army,foes,bosses,layout,
-    names:()=>[...meta.keys()],boot:()=>ls(catalog.boot),common:()=>ls(catalog.common),
+  return {lazy:true,army,foes,foeWalks,bosses,layout,
+    names:()=>ls(catalog.all),walks:()=>ls(walks),boot:()=>ls(catalog.boot),common:()=>ls(catalog.common),
     regionOf:name=>meta.get(name)?.region||'',byBiome:bid=>ls(catalog.byBiome[bid]||[]),
     get:name=>decoded.get(name)??null,load:names=>Promise.all(names.map(request)).then(x=>x.filter(Boolean)),
     get loaded(){return [...decoded.keys()]},get failed(){return [...failed]},
