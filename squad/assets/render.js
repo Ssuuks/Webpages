@@ -807,7 +807,10 @@ export function bg3FormationFootY(y, frontY, rearY, scale) {
   const depth = rearY-frontY;
   if (depth <= 0) return y;
   const distance = y-frontY, t = clamp(distance/depth,0,1);
-  return y+(scale-1)*distance*(1+.45*(1-t));
+  const expanded = y+(scale-1)*distance*(1+.45*(1-t));
+  // Fade/remap can briefly leave a soldier beyond the new rear row. Never add
+  // space below the expanded rear edge, and never pull an old soldier forward.
+  return Math.min(expanded,Math.max(y,frontY+depth*scale));
 }
 function bg3LoosePositions(arr,g,out) {
   const m=arr.rows.length,columns=arr.columns,stepY=m>1?g.S/(m-1):g.S;

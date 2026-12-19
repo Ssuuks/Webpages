@@ -21,3 +21,8 @@ test('taper enlarges front gaps without moving the front or rear endpoints', () 
   assert.ok(gaps.every((gap,i)=>gap>10 && (!i || gap<gaps[i-1])));
   assert.equal(bg3FormationFootY(220,200,240,1),220);
 });
+
+test('a soldier interpolating beyond the new rear row is never shifted under the HUD', () => {
+  assert.equal(bg3FormationFootY(243,200,240,1.2),248);
+  assert.equal(bg3FormationFootY(260,200,240,1.2),260);
+});
