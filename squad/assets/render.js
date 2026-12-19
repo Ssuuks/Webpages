@@ -3052,6 +3052,29 @@ export function createRenderer(cvs, opt = {}) {
     ctx.fillStyle = '#FFD84A'; ctx.fillRect(Math.round(cx) - 1, y + ic.h + 2, 3, 1); ctx.fillRect(Math.round(cx), y + ic.h + 3, 1, 1);
     return y - 2;
   }
+  // Approved SD front input: rasterize one small presentation surface lazily.
+  // Original remains untouched; old captive is only the decode/missing-file fallback.
+  let captiveMedic;
+  function captiveMedicFront() {
+    if (captiveMedic === undefined) {
+      captiveMedic = null;
+      if (typeof Image !== 'undefined') {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          if (img.naturalWidth !== 887 || img.naturalHeight !== 887) return;
+          const c = mkCanvas(32,64), g = c.getContext('2d');
+          g.imageSmoothingEnabled=true;
+          g.imageSmoothingQuality='high';
+          g.drawImage(img,258,6,410,846,0,0,32,64);
+          captiveMedic=c;
+          dirty=true;
+        };
+        img.src = new URL('../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/medic/front-neutral.png',import.meta.url).href;
+      }
+    }
+    return captiveMedic;
+  }
   function drawCage(s, p) {
     const k = (p.reward && p.reward.k) || 'medic';
     const top = boxFaces(p, 1.8, 0.4);
@@ -3064,22 +3087,36 @@ export function createRenderer(cvs, opt = {}) {
     // 바닥판
     ctx.fillStyle = '#596277';
     ctx.fillRect(Math.round(face.ax), Math.round(face.ay) - Math.max(1, Math.round(h * 0.07)), Math.round(w), Math.max(1, Math.round(h * 0.07)));
-    const art = fieldSprite('cage', top, s.t - p.hitT < 0.1);   // AP-BT 철창 그림은 불투명하다 — 먼저 그리고 포로를 앞에 세운다(받을 병종이 보이게)
-    // 안의 포로(앞모습, 손 흔들며 도와 달라고)
-    const cx = (p.x0 + p.x1) / 2;
-    if (project(view, cx, 0.12, p.z)) {
+    const hit = s.t - p.hitT < 0.1;
+    const nativeCage = fieldArt.has('cage');
+    // The native cage has real alpha gaps between its front bars. The captive
+    // goes under those bars; keep the opaque legacy sprite's old fallback.
+    let art = !nativeCage && fieldSprite('cage', top, hit);
+    const cx = p.x0 + (p.x1 - p.x0) * (nativeCage ? 0.38 : 0.5);
+    if (project(view, cx, nativeCage ? 0.32 : 0.12, p.z)) {
       const sheet = CAPTIVE_ART[k] || 'captive_medic';
       const want = (P.s * 1.0) / 13;
       const st = lodStep(lodCage, p.id, want, STEPS3);
       const sad = p.passed;
       const fr = sad ? FR.captive.sad[0] : FR.captive.wave[((time * 4 + p.id) | 0) & 1];
-      atlas.draw(ctx, sheet, fr, P.x, P.y, 0, '', projectedScale(want, 0.5));
-      // 말풍선 '!'
+      if (nativeCage) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(face.ax + w * .08, face.dy + h * .05, w * .62, h * .82);
+        ctx.clip();
+      }
+      const medic = nativeCage && k==='medic' ? captiveMedicFront() : null;
+      if (medic) {
+        const height=Math.max(2,Math.round(h*.80)), width=Math.max(1,Math.round(height*.5));
+        ctx.drawImage(medic,Math.round(P.x-width/2),Math.round(P.y-height),width,height);
+      } else atlas.draw(ctx, sheet, fr, P.x, P.y, 0, '', projectedScale(want, 0.5));
+      if (nativeCage) ctx.restore();
+      // 말풍선 '!' — 창살에 가려지지 않는 외부 안내
       if (!sad && st === 0 && (((time * 2) | 0) & 1)) atlas.draw(ctx, 'bubble', 0, P.x + 9, P.y - 15);
     }
+    if (nativeCage) art = fieldSprite('cage', top, hit, true);
     // 창살(AP-BT 철창 그림이 있으면 그 그림)
     if (!art) {
-      const hit = s.t - p.hitT < 0.1;
       ctx.fillStyle = hit ? '#B7BEC9' : '#8A93A6';
       trap(face.dx, face.cx, face.dy, top.tL, top.tR, top.ty);
       const n = Math.max(3, Math.min(7, Math.round(w / 5)));
