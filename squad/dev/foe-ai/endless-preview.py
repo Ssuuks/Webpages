@@ -16,7 +16,7 @@ LIMIT_S = 420
 FONT = next((p for p in ['/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'] if pathlib.Path(p).exists()), None)
 font = ImageFont.truetype(FONT, 22) if FONT else ImageFont.load_default()
 INIT = """(()=>{let x=20261220>>>0;Math.random=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;};})();"""
-PROBE = "()=>{const s=__squad.state;return s&&s.endless?{mode:__squad.mode,seg:s.endless.seg,n:s.squad.n,lost:s.stats?.lost??null}:{mode:__squad.mode}}"
+PROBE = "()=>{const s=__squad.state;return s&&s.endless?{mode:__squad.mode,seg:s.endless.seg,n:s.squad.n,z:Math.round(s.squad.z),phase:s.phase}:{mode:__squad.mode}}"
 
 def run_side(browser, prefix):
     ctx = browser.new_context(viewport={'width': 360, 'height': 780}, device_scale_factor=2, has_touch=True, is_mobile=True)
@@ -25,6 +25,7 @@ def run_side(browser, prefix):
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(ROOT + prefix + '?endless=1&unl=3', wait_until='domcontentloaded', timeout=120000)
     tag = prefix.strip('/').replace('/', '-') or 'head'
+    page.bring_to_front()
     try:
         page.wait_for_function("window.__squad && window.__squad.app && window.__squad.app.status==='ready'", timeout=120000)
         for _ in range(3):
@@ -52,6 +53,8 @@ def run_side(browser, prefix):
             if st['t'] - seen[seg] >= 10 and st.get('mode') == 'play':
                 path = OUT / f"{prefix.strip('/').replace('/', '-') or 'head'}-seg{seg}.png"
                 page.screenshot(path=str(path)); shots[seg] = (path, st)
+        if len(log) == 15:
+            page.screenshot(path=str(OUT / f'{tag}-t15.png'))
         if st.get('mode') in ('pick',):
             page.evaluate("()=>{const g=document.getElementById('guide');if(g&&!g.hidden)g.click();}")
         if st.get('mode') in ('title', 'result') and len(log) > 5:
@@ -63,7 +66,7 @@ def run_side(browser, prefix):
     return {'shots': shots, 'log': log, 'errors': errors}
 
 with sync_playwright() as p:
-    browser = p.chromium.launch()
+    browser = p.chromium.launch(args=['--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows'])
     res = {side: run_side(browser, prefix) for side, prefix, _ in SIDES}
     browser.close()
 
@@ -92,6 +95,8 @@ sheet.save(OUT / 'endless-sheet.png', optimize=True)
 summary = {side: {'reached': max([l.get('seg') or 0 for l in res[side]['log']] or [0]),
                   'seconds': res[side]['log'][-1]['t'] if res[side]['log'] else 0,
                   'troops_by_seg_start': first_n(res[side]['log']),
+                  'modes': sorted({str(l.get('mode')) + '/' + str(l.get('phase')) for l in res[side]['log']}),
+                  'z_samples': [l.get('z') for l in res[side]['log'][::30]],
                   'errors': res[side]['errors']} for side, _, _ in SIDES}
 (OUT / 'endless-results.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1))
 print(json.dumps(summary, ensure_ascii=False))
