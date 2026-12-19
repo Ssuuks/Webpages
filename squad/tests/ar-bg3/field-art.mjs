@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {BG3_FIELD_FILENAMES,createFieldArt,fieldAlphaBounds,cageHeadBadge} from '../../assets/pix/bg3-field-art.js';
+import {BG3_FIELD_FILENAMES,createFieldArt,fieldAlphaBounds,cageHeadBadge,cageCaptiveRect} from '../../assets/pix/bg3-field-art.js';
 
 const make = (w,h,rect) => {
   const data=new Uint8ClampedArray(w*h*4);
@@ -37,5 +37,14 @@ test('cage head stays centered, rounded to canvas pixels and entirely above the 
     assert.ok(Math.abs(w*cssPer-25) <= cssPer/2);
     assert.ok(w*cssPer>=16);
     assert.ok(y+h+3 <= hpTop-2);
+  }
+});
+
+test('full captive cell fits the front of the cage without crossing the right wall or floor',()=>{
+  assert.equal(cageCaptiveRect(0,0,2,10),null);
+  for(const [w,h] of [[25,22],[42,34],[73,55],[13,31]]){
+    const [x,y,bw,bh]=cageCaptiveRect(0,0,w,h);
+    assert.ok(x>=0 && y>=0 && x+bw <= .7*w && y+bh<=h);
+    assert.ok(Math.abs(bw-bh*40/64) <= 1);
   }
 });

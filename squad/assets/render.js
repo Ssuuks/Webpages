@@ -16,7 +16,7 @@ import { createHDSource } from './pix/hd.js';
 import { createFont, opText, compactTexts, shortN } from './pix/font.js';
 import { createGround } from './pix/ground.js';
 import { createFieldScenery, drawFieldArt } from './pix/bg3-field-scenery.js';
-import { createFieldArt, cageHeadBadge } from './pix/bg3-field-art.js';
+import { createFieldArt, cageHeadBadge, cageCaptiveRect } from './pix/bg3-field-art.js';
 import { CAGE_HEADS, CAGE_HEAD_CELL, CAGE_HEAD_IMAGE } from './pix/bg3-cage-heads.generated.js';
 import { frameRaster, outline } from './pix/raster.js';
 import { facilityRaster, FACILITY_ART_IDS, FACILITY_ART_LABEL } from './pix/townprops.js';
@@ -956,6 +956,12 @@ export function createRenderer(cvs, opt = {}) {
     cageHeadArt.decoding = 'async';
     cageHeadArt.onload = () => { dirty = true; };
     cageHeadArt.src = new URL('./battle-art/env/' + CAGE_HEAD_IMAGE, import.meta.url).href;
+  }
+  const captiveArt = typeof Image === 'function' ? new Image() : null;
+  if (captiveArt) {
+    captiveArt.decoding = 'async';
+    captiveArt.onload = () => { dirty = true; };
+    captiveArt.src = new URL('./battle-art/env/bg3-captive-specials.png', import.meta.url).href;
   }
   const fieldArt = createFieldArt(nativeHD3 && hdParam !== '0' && opt.bg3FieldArt !== false, () => { dirty = true; });
   /* 움직임 줄이기: 켜고 끄는 것을 바로 따른다(T10) */
@@ -3089,14 +3095,37 @@ export function createRenderer(cvs, opt = {}) {
     // 바닥판
     ctx.fillStyle = '#596277';
     ctx.fillRect(Math.round(face.ax), Math.round(face.ay) - Math.max(1, Math.round(h * 0.07)), Math.round(w), Math.max(1, Math.round(h * 0.07)));
-    // Restore the existing captive pose before the cage bars. The role head
-    // above the cage is a label, not a replacement for the person inside.
+    // An existing front sprite lives behind the bars; the separate head badge identifies its role.
     const kind = p.reward?.type === 'unit' ? p.reward.k : null;
-    if (kind && Object.hasOwn(CAPTIVE_ART, kind) && project(view, (p.x0 + p.x1) / 2, 0.12, p.z)) {
-      const fr = p.passed ? FR.captive.sad[0] : FR.captive.wave[reduce ? 0 : ((time * 4 + p.id) | 0) & 1];
-      atlas.draw(ctx, CAPTIVE_ART[kind], fr, P.x - w * 0.08, P.y, 0, '', projectedScale(Math.min(P.s * 1.16, h * 0.82) / 13, 0.5));
+    const hasCaptive = kind && Object.hasOwn(CAGE_HEADS,kind)
+      && captiveArt?.naturalWidth === 160 && captiveArt.naturalHeight === 64;
+    const pos = hasCaptive ? cageCaptiveRect(face.ax,face.dy,w,h) : null;
+    const hit = s.t - p.hitT < 0.1;
+    const nativeCage = fieldArt.has('cage');
+    // The legacy sheet is opaque. Paint it as the backdrop if the native alpha cage is unavailable.
+    let art = !nativeCage && fieldSprite('cage',top,hit,true);
+    if (pos) ctx.drawImage(captiveArt,CAGE_HEADS[kind].x,0,CAGE_HEAD_CELL,64,...pos);
+    if (nativeCage) {
+      if (pos && !hit) {
+        // Keep the roof, sides and floor opaque; ease only the bars over the captive.
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(Math.floor(face.ax)-1,Math.floor(top.ty)-1,Math.ceil(w)+3,Math.ceil(face.ay-top.ty)+3);
+        ctx.rect(...pos);
+        ctx.clip('evenodd');
+        art = fieldSprite('cage',top,false,true);
+        ctx.restore();
+        if (art) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(...pos);
+          ctx.clip();
+          ctx.globalAlpha *= .72;
+          fieldSprite('cage',top,false,true);
+          ctx.restore();
+        }
+      } else art = fieldSprite('cage',top,hit,true);
     }
-    const art = fieldSprite('cage', top, s.t - p.hitT < 0.1, true);
     // 창살(AP-BT 철창 그림이 있으면 그 그림)
     if (!art) {
       const hit = s.t - p.hitT < 0.1;
