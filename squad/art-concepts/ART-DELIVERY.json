@@ -32608,5 +32608,308 @@
       "assetId": "ap-vn.cg.moru-rescue-motion-backdrop-v01",
       "approvalRef": "squad/art-concepts/br-character/moru-sol/p01-rescue-cg-v01.json"
     }
-  ]
+  ],
+  "specialArt": {
+    "headOutput": "assets/battle-art/env/bg3-cage-heads.png",
+    "captiveSheet": {
+      "path": "assets/battle-art/env/bg3-captive-specials.png",
+      "width": 160,
+      "height": 64,
+      "sha256": "42df61ded40a0ca9018fc97125c1cc243797b4d95caa23f5f2e55290387a7db1"
+    },
+    "roles": {
+      "bspecial:medic": {
+        "front": {
+          "manifestId": "medic",
+          "sha256": "57f61cff5dc6cf17a18b822e4083bee6a22bbe443fa698f9b91d48512061e464",
+          "crop": [
+            97,
+            1,
+            221,
+            109
+          ],
+          "mask": [
+            [
+              97,
+              0
+            ],
+            [
+              222,
+              0
+            ],
+            [
+              222,
+              80
+            ],
+            [
+              204,
+              99
+            ],
+            [
+              193,
+              96
+            ],
+            [
+              177,
+              105
+            ],
+            [
+              146,
+              105
+            ],
+            [
+              129,
+              97
+            ],
+            [
+              108,
+              94
+            ],
+            [
+              97,
+              81
+            ]
+          ]
+        },
+        "captive": {
+          "rect": [
+            0,
+            0,
+            40,
+            64
+          ],
+          "frontSha256": "57f61cff5dc6cf17a18b822e4083bee6a22bbe443fa698f9b91d48512061e464"
+        },
+        "world": {
+          "id": "medic",
+          "file": "soldier-medic-8x1.png",
+          "cell": 64,
+          "foot": 62,
+          "sha256": "b0ce3e7a4e553d5f66fd13af2c6eed7e8f1c6aeaf3db301d20016647f857a50e"
+        }
+      },
+      "bspecial:sniper": {
+        "front": {
+          "manifestId": "marksman",
+          "sha256": "64647721615fe911ddea1a43e13a9c7e6239e47ffb0c6640bd127d459742b786",
+          "crop": [
+            87,
+            1,
+            232,
+            114
+          ],
+          "mask": [
+            [
+              87,
+              0
+            ],
+            [
+              232,
+              0
+            ],
+            [
+              232,
+              99
+            ],
+            [
+              216,
+              106
+            ],
+            [
+              198,
+              104
+            ],
+            [
+              185,
+              102
+            ],
+            [
+              177,
+              107
+            ],
+            [
+              161,
+              107
+            ],
+            [
+              147,
+              102
+            ],
+            [
+              128,
+              105
+            ],
+            [
+              111,
+              111
+            ],
+            [
+              87,
+              97
+            ]
+          ]
+        },
+        "captive": {
+          "rect": [
+            40,
+            0,
+            40,
+            64
+          ],
+          "frontSha256": "64647721615fe911ddea1a43e13a9c7e6239e47ffb0c6640bd127d459742b786"
+        },
+        "world": {
+          "id": "marksman",
+          "file": "soldier-marksman-8x1.png",
+          "cell": 64,
+          "foot": 62,
+          "sha256": "998d4c0cfa79efde01697c0166741255650de82d925e92f5740ea3d2c6e6bc72"
+        }
+      },
+      "bspecial:rocket": {
+        "front": {
+          "manifestId": "rocket",
+          "sha256": "f66a66d2b0bcd7b9eeb9d2de8e4067da5b3dcffa897e828288e655591d57c334",
+          "crop": [
+            91,
+            1,
+            216,
+            108
+          ],
+          "mask": [
+            [
+              91,
+              0
+            ],
+            [
+              216,
+              0
+            ],
+            [
+              216,
+              83
+            ],
+            [
+              200,
+              89
+            ],
+            [
+              186,
+              96
+            ],
+            [
+              169,
+              105
+            ],
+            [
+              149,
+              105
+            ],
+            [
+              135,
+              100
+            ],
+            [
+              118,
+              92
+            ],
+            [
+              102,
+              87
+            ],
+            [
+              91,
+              81
+            ]
+          ]
+        },
+        "captive": {
+          "rect": [
+            80,
+            0,
+            40,
+            64
+          ],
+          "frontSha256": "f66a66d2b0bcd7b9eeb9d2de8e4067da5b3dcffa897e828288e655591d57c334"
+        },
+        "world": {
+          "id": "rocket",
+          "file": "soldier-rocket-8x1.png",
+          "cell": 64,
+          "foot": 62,
+          "sha256": "9e50075315422237e5c2a40408f48fe9a04bde00df9d84977c3b4fdb84860e6e"
+        }
+      },
+      "bspecial:flame": {
+        "front": {
+          "manifestId": "flame",
+          "sha256": "5d7b8016835cbd9863d0a663ab0daa809f482a462148e919e654065e7215a008",
+          "crop": [
+            98,
+            1,
+            225,
+            108
+          ],
+          "mask": [
+            [
+              98,
+              0
+            ],
+            [
+              225,
+              0
+            ],
+            [
+              225,
+              82
+            ],
+            [
+              206,
+              88
+            ],
+            [
+              188,
+              95
+            ],
+            [
+              174,
+              105
+            ],
+            [
+              151,
+              105
+            ],
+            [
+              134,
+              97
+            ],
+            [
+              117,
+              92
+            ],
+            [
+              98,
+              82
+            ]
+          ]
+        },
+        "captive": {
+          "rect": [
+            120,
+            0,
+            40,
+            64
+          ],
+          "frontSha256": "5d7b8016835cbd9863d0a663ab0daa809f482a462148e919e654065e7215a008"
+        },
+        "world": {
+          "id": "flame",
+          "file": "soldier-flame-8x1.png",
+          "cell": 64,
+          "foot": 62,
+          "sha256": "3b1f11fd2d14b525554f620a296ee75f300b3dcf01ab1d42718f851e20647c82"
+        }
+      }
+    }
+  }
 }

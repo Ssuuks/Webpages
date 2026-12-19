@@ -19,7 +19,7 @@
 
 ### 철창 구조 병과 표식 (전장 HUD)
 
-철창의 실제 구조 보상 `reward.k`가 의무병·저격수·로켓병·화염병 전용 얼굴을 고른다. 체력 위에 표시하는 전장 표식이며, 기존 공용 HUD 병과 아이콘이나 일반 보급 상자에는 적용하지 않는다. [제품 바인딩·원본 해시](../../../assets/pix/bg3-cage-heads.generated.js) · [정면 원화 승인 목록](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/manifest.json) · [재생성·검수](../../../tools/build-cage-heads.py). 원화가 바뀌면 원화 승인과 머리 마스크를 다시 확인한다. 이번 합성본은 PR 검수 후보이며 ART-DELIVERY READY 승격 아님.
+철창의 실제 구조 보상 `reward.k`가 의무병·저격수·로켓병·화염병 전용 얼굴을 고른다. 체력 위에 표시하는 전장 표식이며, 공용 HUD 병과 아이콘과 머리 원본을 공유하되, 일반 보급 상자에는 병과 얼굴을 적용하지 않는다. [제품 바인딩·원본 해시](../../../assets/pix/bg3-cage-heads.generated.js) · [정면 원화 승인 목록](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/manifest.json) · [재생성·검수](../../../tools/build-cage-heads.py). 원화가 바뀌면 원화 승인과 머리 마스크를 다시 확인한다. 이번 합성본은 PR 검수 후보이며 ART-DELIVERY READY 승격 아님.
 
 **철창 안 전신:** #579 검수본 [`b0bc9a1e`](https://github.com/Ssuuks/Webpages/commit/b0bc9a1e2d998621d0683115f879734be55d7b4a)의 [160×64 정면 시트](../../../assets/battle-art/env/bg3-captive-specials.png) 바이트를 그대로 복구한다. 승인 정면 원화 4개를 축소한 파생본이며, 의무병·저격수·로켓병·화염병 순 40×64 셀이다. SHA-256 `42df61ded40a0ca9018fc97125c1cc243797b4d95caa23f5f2e55290387a7db1`. 원화 승인과 이 파생본의 ART-DELIVERY READY 여부는 별개다.
 
@@ -34,10 +34,19 @@
 
 | 제품에서 보는 곳 | 실사용 바인딩과 예외 |
 | --- | --- |
-| 일시정지 보유·쓰러짐 목록, 전투 병과 칩, 무한 보상 카드 | [화면에서 병과 ID 전달](../../../assets/main.js#L3545-L3564) → [공용 iconEl](../../../assets/main.js#L875-L882) → [combatIconRaster](../../../assets/pix/atlas.js#L483-L499). 실사용은 옛 `DIRECT_SOURCE[captive_<id>][0]`의 정면 상단을 9×9로 축소한 표식(의무병 A26). `ICONS` 고정 도트는 자료가 없을 때 대체 경로이며, DOM에서 로딩 실패 시 색점으로 표시한다. |
+| 일시정지 보유·쓰러짐 목록, 전투 병과 칩, 무한 보상 카드 | [화면에서 병과 ID 전달](../../../assets/main.js#L3545-L3564) → [공용 iconEl](../../../assets/main.js#L875-L882) → [combatIconRaster](../../../assets/pix/atlas.js#L483-L499). 철창 위와 같은 정면 머리 셀을 9×9로 줄여 쓴다. 로딩/오류 때는 같은 병과의 기존 도트로 대체하며 다른 병과 얼굴을 쓰지 않는다. |
 | 금색 특수병 게이트, 구출·레벨업 팝업 | [게이트](../../../assets/render.js#L2696-L2718) · [구출·레벨업](../../../assets/render.js#L2026-L2039)도 동일 공용 머리 래스터. 게이트는 빈 값에서 의무병 기본값을 쓰며 이 예외는 현재 동작이지 새 정본이 아니다. 일반 보급 상자는 병과 얼굴을 쓰지 않는다. |
 | 철창 위·안 | [보상의 `reward.k`](../../../assets/render.js) → 위는 [승인 정면을 자른 전용 머리](../../../assets/pix/bg3-cage-heads.generated.js), 안은 같은 병과의 [정면 전신 시트](../../../assets/battle-art/env/bg3-captive-specials.png)를 창살 뒤에 표시한다. 위 표식이 없을 때 다른 병과를 대신 그리지 않는다. |
 | 구출 직후 합류 · 대열에서 싸우는 몸 | [편성 변경이 획득 큐를 만듦](../../../assets/battle/campaign-view.js#L181-L185) → [월드 도트](../../../assets/render.js#L4183-L4239). HD3가 준비되면 [네이티브 8프레임](../../../assets/pix/bg3-native-roster.js#L106-L136), 없으면 [기존 UNIT_ART](../../../assets/pix/art.js#L794-L795). 놓침·도주용 구형 captive 핸들러는 별도이며 현재 캠페인 경로에서 재생된다고 가정하지 않는다. |
 
 - 실제 특수병은 의무병·저격수·로켓병·화염병 4종. 저격수 ID `sniper`의 네이티브 이름은 `marksman`. 기관총병은 **본대 승격 도트**이며 현재 특수병 보상/철창의 다섯째 병과가 아니다.
-- **SSOT 제안(미구현):** 게임 카탈로그는 병과 ID만 소유한다. 아트 등록부 한 곳에서 같은 ID의 `world`(실전 후면/프레임), `head`(작은 얼굴), `captive`(구출용 정면)를 해시·승인 상태·명시적 대체 경로와 함께 연결한다. 같은 머리 용도(일시정지·HUD·보상·게이트)는 같은 항목을 소비하고, 크기·테두리·위치는 화면 담당이 고른다. 새 정본이 승인되면 등록부와 파생물을 한 번 갱신하고, 잘못된 병과 대체나 미승인 파일은 검증으로 걸러낸다.
+- **SSOT:** 전투 카탈로그는 병과 ID/기능을 소유한다. [ART-DELIVERY의 `specialArt`](../../../art-concepts/ART-DELIVERY.json)는 ID와 실사용 아트를 연결한다. 게임과 아래 표는 같은 생성 결과를 읽고, 머리 1종을 철창 위·HUD·게이트·보상에서 재사용한다. 골격·프레임·철창 안 전신은 별도 표현이다. 새 원화는 원본 해시와 크롭·전신의 파생 관계를 검토한 후 대장을 수정하고 `python squad/tools/build-cage-heads.py`로 갱신한다. 기존 제품 사용 기록은 별도 납품 READY 승격이 아니다.
+
+<!-- special-art:begin -->
+| 전투 병과 ID | 승인 정면 입력 | 후면 전투 시트 | 철창 안 전신 셀 | 공통 머리 셀 |
+| --- | --- | --- | --- | --- |
+| `bspecial:medic` | [정면](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/medic/front-neutral.png) | [8프레임](../../../assets/pix/native-actors/soldier-medic-8x1.png) | [0,0](../../../assets/battle-art/env/bg3-captive-specials.png) | [0,0](../../../assets/battle-art/env/bg3-cage-heads.png) |
+| `bspecial:sniper` | [정면](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/marksman/front-neutral.png) | [8프레임](../../../assets/pix/native-actors/soldier-marksman-8x1.png) | [40,0](../../../assets/battle-art/env/bg3-captive-specials.png) | [40,0](../../../assets/battle-art/env/bg3-cage-heads.png) |
+| `bspecial:rocket` | [정면](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/rocket/front-neutral.png) | [8프레임](../../../assets/pix/native-actors/soldier-rocket-8x1.png) | [80,0](../../../assets/battle-art/env/bg3-captive-specials.png) | [80,0](../../../assets/battle-art/env/bg3-cage-heads.png) |
+| `bspecial:flame` | [정면](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/flame/front-neutral.png) | [8프레임](../../../assets/pix/native-actors/soldier-flame-8x1.png) | [120,0](../../../assets/battle-art/env/bg3-captive-specials.png) | [120,0](../../../assets/battle-art/env/bg3-cage-heads.png) |
+<!-- special-art:end -->

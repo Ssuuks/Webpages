@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, posix as path } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { NATIVE_ACTORS as spriteRows,buildActorCatalog } from '../assets/pix/bg3-native-roster.js';
 import { battle, bindings } from '../assets/catalog/battle-foes.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -15,10 +16,8 @@ const see = (from, target, label) => '[' + label + '](' + path.relative(path.dir
 const read = p => readFileSync(root + p, 'utf8');
 const required = (v, message) => { if (!v) throw Error(message); };
 const slug = /^[a-z0-9-]+$/;
-const source = read(art);
-const spriteJson = source.match(/^const NATIVE_ACTORS\s*=\s*(\[[^\r\n]+\]);\s*$/m)?.[1];
-required(spriteJson && /if\(row\.hold\|\|row\.id==='walker'\)/.test(source), 'HD3 native-actor registry changed; inspect its admission rule.');
-const spriteRows = JSON.parse(spriteJson);
+// Validate the same catalog rows and admission policy as the live renderer.
+buildActorCatalog(spriteRows);
 const aliasesById = new Map();
 for (const [oldId, ids] of Object.entries(bindings)) {
   for (const id of ids) {
