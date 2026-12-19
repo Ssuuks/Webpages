@@ -14,7 +14,7 @@ figcaption{overflow-wrap:anywhere} .pair{color:#c6d8e6;font-size:.8em}
 </style>
 <header>
 <h1>HD3 인·아웃라인 비교</h1>
-<p>왼쪽은 현재, 오른쪽은 후보. 원본 프레임·영웅·실제 게임은 그대로입니다.</p>
+<p>왼쪽은 현재, 오른쪽은 혼합 후보. 기존 선이 있는 도약·굴착·도둑·화염만 Refined, 나머지는 Previous pass. 원본 프레임·영웅·실제 게임은 그대로입니다.</p>
 <a href="./index.html?bg3Lines=1">전투 Test Lab에서 후보 보기</a> · <a href="./index.html?bg3Lines=0">현재 전투 Test Lab</a>
 </header>
 <div class="controls">
@@ -26,7 +26,7 @@ figcaption{overflow-wrap:anywhere} .pair{color:#c6d8e6;font-size:.8em}
 <main id="cards"></main>
 <script type="module">
 import {createNativePixelGrid} from '../assets/pix/bg3-native-roster.js';
-import {inkNativeFrame} from './bg3-line-pass.js';
+import {inkNativeFrame,linePassFor} from './bg3-line-pass.js';
 const base=createNativePixelGrid(), ink=createNativePixelGrid({decorateFrame:inkNativeFrame});
 const names=base.names(), cards=[], by=id=>document.getElementById(id);
 const make=src=>{
@@ -60,7 +60,9 @@ for(const name of names){
   if(!src||!dst)continue;
   const fig=document.createElement('figure'), label=document.createElement('figcaption'), c=document.createElement('canvas');
   c.width=196;c.height=96;c.setAttribute('aria-label',name+' 원본과 후보');
-  label.textContent=name.slice(7).replaceAll('_',' ');
+  const id=name.slice(7).replaceAll('_',' ');
+  const pass=linePassFor(name.startsWith('bg3_px_enemy_')?'enemy':'',name.slice('bg3_px_enemy_'.length));
+  label.textContent=id+' · '+(pass==='refined'?'Refined':'Previous pass');
   fig.append(c,label);by('cards').append(fig);
   cards.push([c,src,make(src),make(dst)]);
 }

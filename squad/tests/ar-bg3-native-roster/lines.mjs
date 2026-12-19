@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {inkNativeFrame} from '../../testlab/bg3-line-pass.js';
+import {inkNativeFrame,inkRefinedFrame,inkPreviousFrame,linePassFor} from '../../testlab/bg3-line-pass.js';
 test('outer contour stays within its frame, and no existing opaque pixel loses alpha',()=>{
  const w=20,h=10,a=new Uint8ClampedArray(w*h*4),at=(x,y)=>(y*w+x)*4;
  for(let y=2;y<8;y++)for(let x=2;x<8;x++)a.set(x<5?[130,103,80,255]:[190,160,120,255],at(x,y));
@@ -31,7 +31,7 @@ test('an authored dark rim is not thickened and enclosed negative space stays tr
    const rim=x===3||x===10||y===3||y===10;
    a.set(rim?[82,62,54,255]:[168,139,111,255],at(x,y));
  }
- const before=a.slice(),res=inkNativeFrame(a,w,[0,0,w,w],'enemy','grunt');
+ const before=a.slice(),res=inkRefinedFrame(a,w,[0,0,w,w],'enemy','grunt');
  assert.equal(res.outside,0);
  assert.equal(a[at(6,6)+3],0);
  for(let y=4;y<=9;y++)assert.deepEqual(a.slice(at(3,y),at(3,y)+4),before.slice(at(3,y),at(3,y)+4));
@@ -46,4 +46,17 @@ test('visually reviewed enemies keep authored pixels and silhouettes in every po
  }
  const img=a.slice();
  assert.ok(inkNativeFrame(img,w,[0,0,w,w],'enemy','spit').outside>0);
+});
+
+test('mixed preview matches Previous pass except the four authored-line enemies',()=>{
+ const w=14,a=new Uint8ClampedArray(w*w*4),frame=[0,0,w,w];
+ for(let y=3;y<=10;y++)for(let x=3;x<=10;x++)a.set([132,88,116,255],(y*w+x)*4);
+ for(const [group,id] of [['enemy','leap'],['enemy','mole'],['enemy','thief'],['enemy','firez'],['enemy','ice'],['enemy','officer'],['enemy','grunt'],['boss-mid','mid-mycelium'],['soldier','marksman'],['vehicle','tank'],['hero','mungchi']]){
+   const actual=a.slice(),expected=a.slice();
+   const refined=['leap','mole','thief','firez'].includes(id);
+   assert.equal(linePassFor(group,id),refined?'refined':'previous');
+   const pass=refined?inkRefinedFrame:inkPreviousFrame;
+   assert.deepEqual(inkNativeFrame(actual,w,frame,group,id),pass(expected,w,frame,group,id));
+   assert.deepEqual(actual,expected,id);
+ }
 });
