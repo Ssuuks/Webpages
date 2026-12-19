@@ -3328,7 +3328,8 @@ export function createRenderer(cvs, opt = {}) {
     if (a < 1) ctx.globalAlpha = a;
     const sawY=P.y-Math.round(P.s*0.15);
     if(!fieldArt.saw(ctx,P.x,sawY,Math.max(2,P.s*1.4),time,reduce)){
-      atlas.draw(ctx, 'saw', reduce ? 0 : ((time * 30) | 0) & 3, P.x, sawY, 0, '', projectedScale(want, 0.5));
+      if (reduce) atlas.draw(ctx, 'saw', 0, P.x, sawY, 0, '', projectedScale(want, 0.5));
+      else atlas.draw(ctx, 'saw', ((time * 30) | 0) & 3, P.x, sawY, 0, '', projectedScale(want, 0.5));
     }
     ctx.globalAlpha = 1;
   }
