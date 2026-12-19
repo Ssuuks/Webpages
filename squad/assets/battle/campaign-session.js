@@ -32,7 +32,8 @@ export const stageRouteApprovalId = (routedFingerprint, scope) => hash(routedFin
 export function mainStoryLevel(level,{kind='campaign',growthV3=false,routes=STAGE_ROUTES}={}) {
   if (kind!=='campaign') return level;
   const route=routes[stageRouteKey(level.L,level.cycle)];
-  if (!route||!STAGE_ROUTE_SCOPES.includes(route.scope)||(route.scope==='growthV3'&&!growthV3)) return level;
+  if (!route||typeof route!=='object'||!STAGE_ROUTE_SCOPES.includes(route.scope)||(route.scope==='growthV3'&&!growthV3)) return level;
+  if (!route.patch||typeof route.patch!=='object'||Array.isArray(route.patch)) return level; // damaged data is never read
   if (stageRouteApprovalId(route.routed,route.scope)!==route.candidate) return level; // scope edited without re-approval
   if (stageRouteFingerprint(level)!==route.base) return level; // custom/candidate or already-routed level
   const out=structuredClone(level);

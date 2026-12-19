@@ -148,6 +148,9 @@ test('final check: data changed after approval is neither exported nor read, and
   assert.equal(mainStoryLevel(base,{growthV3:true,routes:edited}),base,'edited road is not applied');
   assert.match(routeTableProblems(edited).join(),/1:10: applied road differs/);
   assert.throws(()=>exportRoutes(buildStageRecipes(plan(row(4,'T4',{distanceM:155}))),edited),/final check failed/);
+  for(const damaged of [null,[],'x']){const d=structuredClone(STAGE_ROUTES);d['1:10'].patch=damaged;
+    assert.equal(mainStoryLevel(base,{growthV3:true,routes:d}),base);assert.match(routeTableProblems(d).join(),/damaged route record/);}
+  assert.equal(mainStoryLevel(base,{growthV3:true,routes:{'1:10':null}}),base);
   const nonRoad=structuredClone(STAGE_ROUTES); nonRoad['1:10'].patch.bossHp=1;
   assert.equal(mainStoryLevel(base,{growthV3:true,routes:nonRoad}),base);
   // A candidate whose patch was changed after its approval id was computed.

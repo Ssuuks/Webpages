@@ -243,6 +243,7 @@ export function routeTableProblems(routes) {
   const out=[];
   for (const [key,route] of Object.entries(routes)) {
     const [cycle,L]=key.split(':').map(Number), base=prepareLevel(L,cycle), bad=m=>out.push(key+': '+m);
+    if (!route||typeof route!=='object'||!route.patch||typeof route.patch!=='object'||Array.isArray(route.patch)) { bad('damaged route record'); continue; }
     if (!STAGE_ROUTE_SCOPES.includes(route.scope)) { bad('unknown scope'); continue; }
     if (stageRouteApprovalId(route.routed,route.scope)!==route.candidate) { bad('approval does not cover this road and scope'); continue; }
     if (stageRouteFingerprint(base)!==route.base) { bad('generated base changed; regenerate and re-approve'); continue; }
