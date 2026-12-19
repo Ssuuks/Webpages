@@ -98,7 +98,7 @@ const graphicsQuery = new URLSearchParams(location.search);
 const renderer = createProductBattleRenderer(cvs,{legacy:graphicsQuery.get('battleArt')==='legacy'||graphicsQuery.get('hd')==='0',pixelGrid:graphicsQuery.get('pixelGrid')==='0'?null:undefined});
 renderer.setBossBand(bossBand);
 renderer.setLiveHud(true);
-const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale));
+const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale),$('skillFace'));
 const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale));
 /* 조작 계산은 CSS 픽셀 기준(렌더러 버퍼 크기와 무관) */
 const scr = () => renderer.screen || renderer.view;
@@ -2822,6 +2822,8 @@ const spDesc = (u) => (u === 'rocket' && bldOf(s) ? `${spUp('rocket', 1)}. 벽�
   : u === 'medic' && bldOf(s) ? `좀비·보스에게 잃은 병사의 ${pct(unitVal('medic', 'share', 1))}%가 몇 초 만에 다시 일어나 돌아와요 — 돌아올 병사는 분대 숫자 옆 초록 +N(벽·톱날·함정·독안개·웅덩이로 잃은 병사는 못 살려요)` : UNITS[u].desc);   // 55절 · 94절: 어디에 보이나
 const spRole = (u) => (u === 'medic' && bldOf(s) ? '좀비·보스에게 잃은 병사를 몇 초 만에 되살려요(숫자 옆 초록 +N)' : UNITS[u].role);
 function cardText(c) {
+  if(c.k==='growth-body')return {kind:'본대 강화',lead:'기본 화력',from:'',to:'+10%',det:'본대 기본 화력의 10%를 더해요. 같은 카드끼리는 합산해요.',col:'#6CC0FF',icon:'gun'};
+  if(c.k==='growth-hero')return {kind:'대장 강화',lead:'기본 공격',from:'',to:'+10%',det:s.growth?.role==='operations'?'현재 병력의 10%를 기본 공격에 더해요.':'구간 최고 병력의 10%를 기본 공격에 더한 뒤 성장 배율을 적용해요.',col:'#F8DC6B',icon:'star'};
   if (c.k === 'curse') return { kind: '위험한 계약', lead: '', from: '', to: `카드 ${c.more}장 더`, det: `지금 카드를 ${c.more}장 더 골라요`, cost: `다음 구간 위협 ×${c.mul}`, col: '#FF5E7A', icon: 'star', curse: true };
   if (c.k === 'men') return { kind: '증원', lead: '병력', from: fmtN(c.from), to: fmtN(c.to), det: `병사 ${fmtN(c.to - c.from)}명이 바로 합류해요 (×${CARD.men})`, col: '#6CC0FF', icon: 'men' };
   if (c.k === 'gunlv') {   // 총 Lv(21.9): 그 총의 능력
@@ -2896,6 +2898,8 @@ function enhText(c) {
 }
 /* 고른 뒤 알림의 앞부분: '병력 +43' · '무기 2단계' · '저격수 합류' · '관통탄 장전' */
 function cardDone(c) {
+  if(c.k==='growth-body')return '본대 기본 화력 +10%';
+  if(c.k==='growth-hero')return '대장 기본 공격 강화';
   if (c.k === 'curse') return `위험한 계약 — 카드 ${c.more}장 더`;
   if (c.k === 'men') return `병력 +${fmtN(c.to - c.from)}`;
   if (c.k === 'gun') return `무기 ${tierName(c.to)}`;

@@ -25,6 +25,16 @@ const NUM0=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0}), NUM1=new In
 const number=n=>NUM0.format(Math.max(0,n));
 const rateText=n=>n>0?(n<.1?'+0.1 미만 명/s':'+'+NUM1.format(n)+'명/s'):'자동 회복 —';
 const live=s=>s&&['run','arena','offer'].includes(s.phase);
+export function growthStatusModel(s){
+  const g=live(s)&&s.growth;
+  if(!g)return null;
+  const primary=g.role==='operations'?'병력 '+number(s.squad.n)+'명'
+    :g.role==='attack'?'처치 '+number(g.eligibleKills)
+    :g.role==='defense'?'진군 '+number(Math.floor(g.distanceMm/1000))+'m':'';
+  const bonus=g.role==='attack'||g.role==='defense'?(g.capped?'최대 +':'+')+g.bonusPct+'%':'';
+  return {primary,peak:'구간 최고 '+number(g.segmentPeak)+'명',bonus,flash:s.growthFlashUntil>s.t};
+}
+
 export function hudStatusModel(s){
   const active=live(s),pool=active&&Number.isFinite(s.squad?.pool)?s.squad.pool:0;
   const rate=pool>0&&Number.isFinite(s.squad.recoveryRate)?Math.max(0,s.squad.recoveryRate):0;
@@ -41,14 +51,17 @@ export function hudStatusModel(s){
   return {active,pool,rate,effects};
 }
 function dot(name,icon){if(!Object.hasOwn(ICONS,name))return null;try{const el=icon?.(name,3);if(el){el.classList.add('live-hud-dot');el.setAttribute('aria-hidden','true');return el;}}catch{}return null;}
-export function mountLiveStatus(root,icon){
+export function mountLiveStatus(root,icon,portrait){
   root.classList.add('live-hud-status');
   const recovery=document.createElement('div');recovery.className='live-hud-recovery';
   const medical=dot('medic',icon);if(medical)recovery.append(medical);
   const pool=document.createElement('strong'),rate=document.createElement('span');pool.dataset.liveHud='pool';rate.dataset.liveHud='rate';
   recovery.append(pool,rate);
   const effects=document.createElement('div');effects.className='live-hud-effects';effects.dataset.liveHud='effects';
-  root.replaceChildren(recovery,effects);
+  const growth=document.createElement('div');growth.className='live-hud-growth';growth.hidden=true;
+  const peak=document.createElement('span'),metric=document.createElement('strong'),bonus=document.createElement('span');
+  growth.append(peak,metric,bonus);
+  root.replaceChildren(recovery,effects,growth);
   let key='';
   return (s,skillIntro=false)=>{
     const v=hudStatusModel(s);root.hidden=!v.active;
@@ -56,6 +69,12 @@ export function mountLiveStatus(root,icon){
     // Keep updating the model so the latest values reappear on the first frame after it.
     root.classList.toggle('live-hud-skill-intro',!!skillIntro);
     setText(pool,'회복 가능 '+number(v.pool)+'명');setText(rate,rateText(v.rate));rate.classList.toggle('inactive',!(v.rate>0));
+    const g=growthStatusModel(s);
+    growth.hidden=!g;
+    const flash=Boolean(g?.flash&&!skillIntro);
+    growth.classList.toggle('growth-highlight',flash);
+    portrait?.classList.toggle('growth-highlight',flash);
+    if(g){setText(peak,g.peak);setText(metric,g.primary);metric.hidden=!g.primary;setText(bonus,g.bonus);bonus.hidden=!g.bonus;}
     effects.hidden=!v.effects.length;
     const next=JSON.stringify(v.effects);if(key===next)return;key=next;
     const existing=new Map([...effects.children].map(el=>[el.dataset.key,el]));

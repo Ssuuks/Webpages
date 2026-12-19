@@ -74,7 +74,7 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
     captureTerminal();
   };
   return Object.freeze({
-    step,view:b.view,facts:b.facts,cues:b.cues,result:b.result,
+    step,view:b.view,facts:b.facts,growth:b.growth,cues:b.cues,result:b.result,
     mode:()=>copy(mode),revision:()=>revision,offerToken,
     choose(i,drop,expected=offerToken()){
       const o=mode.offer,pick=o?.options[i];

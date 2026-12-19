@@ -16,16 +16,16 @@ const clampX = x => Math.max(-EDGE, Math.min(EDGE, x));
 const moveMul = ctx => finiteProduct(ctx.at('foe.move').map(c => c.v), 10);
 
 /** One foe body (window rows, death children and boss summons share it). Returns the record. */
-export function spawnFoe(ctx, defId, x, z, instance = {}) {
+export function spawnFoe(ctx, defId, x, z, instance = {}, origin = 'stage') {
   const d = ctx.def(defId);
-  const l2 = ctx.l2.spawn({ label: d.targetLabel ?? 'foe', targetMeta: { definitionId: defId, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: instance.hp ?? d.hp, maxHp: instance.hp ?? d.hp, x, z, r: d.r,
+  const l2 = ctx.l2.spawn({ label: d.targetLabel ?? 'foe', targetMeta: { definitionId: defId, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), maxHp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), x, z, r: d.r,
     attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: (instance.speed ?? d.speed) * (d.moveScale ?? 1), killable: true, displaceable: true, hittable: true, guidance: 'full',
     abilities: [{ ability: d.contact.ability, auto: false }, ...(d.move?.ability !== undefined ? [{ ability: d.move.ability, auto: false }] : []),
       ...(d.abilities ?? []).map(ability => ({ ability, auto: true }))], reactions: [] });
   const id = ctx.newId();
   ctx.link(l2, { role: 'foe:' + d.label, def: defId, kind: 'foe', id });
   // mv: the movement act in progress (charge/leap/burrow); used: the one-shot act already started; ev: next evade time.
-  const rec = { id, def: defId, l2, bit: false, mv: null, used: false, ev: d.evade ? ctx.st.clock.t + d.evade.every : null };
+  const rec = { id, def: defId, l2, origin, bit: false, mv: null, used: false, ev: d.evade ? ctx.st.clock.t + d.evade.every : null };
   ctx.st.foes.active.push(rec);
   return rec;
 }
@@ -36,7 +36,10 @@ export function spawnWindow(ctx) {
     const row = list[fs.next];
     if (row.at !== undefined && ctx.st.clock.t + 1e-9 < t0 + row.at) break; // a wave waits for its time (rows stay ordered)
     fs.next++;
-    if (row.z < sz - w.back) continue;
+    if (row.z < sz - w.back) {
+      ctx.traceFoe?.('passedBeforeSpawn', {origin:'stage',def:row.def});
+      continue;
+    }
     spawnFoe(ctx, row.def, row.x, row.z, row);
   }
 }
@@ -46,7 +49,7 @@ export function spawnChildren(ctx, p) {
   let n = 0;
   for (let r = 0; r < (p.rows ?? 1); r++) for (let i = 0; i < p.count; i++) {
     if (p.skip?.[r]?.includes(i)) continue;
-    spawnFoe(ctx, p.foe, clampX(p.x + (p.count === 1 ? 0 : p.spread * (2 * i / (p.count - 1) - 1))), p.z - r * (p.dz ?? 0));
+    spawnFoe(ctx, p.foe, clampX(p.x + (p.count === 1 ? 0 : p.spread * (2 * i / (p.count - 1) - 1))), p.z - r * (p.dz ?? 0), {}, p.def?.startsWith('bboss:') ? 'summon' : 'split');
     n++;
   }
   return n;
@@ -171,14 +174,22 @@ export function consumeAndCull(ctx) {
   const fs = ctx.st.foes, sz = ctx.st.squad.z, back = ctx.stage.window.back;
   for (const f of [...fs.active]) {
     const e = ctx.l2.body(f.l2);
-    if (f.bit || (e && e.z < sz - back)) { fs.active = fs.active.filter(x => x !== f); if (e) ctx.drop(f.l2); }
+    if (f.bit || (e && e.z < sz - back)) {
+      ctx.traceFoe?.(f.bit ? 'contactConsumed' : 'passed', f);
+      fs.active = fs.active.filter(x => x !== f);
+      if (e) ctx.drop(f.l2);
+    }
   }
 }
 /** L2 kill of an active foe/boss (ev: the L2 kill event with its death point x/z, E05-B P2-1). Forgets the record and
  *  returns { boss, payloads } built now from the immutable death data (no L2 id inside), or null. */
 export function onKill(ctx, ev, killerRole) {
   const fs = ctx.st.foes;
-  if (fs.boss && fs.boss.l2 === ev.tgt) { fs.boss.down = true; fs.boss.tele = []; fs.boss.rep = null; return { boss: true, payloads: [] }; }
+  if (fs.boss && fs.boss.l2 === ev.tgt) {
+    const growthEligible = !fs.boss.down;
+    fs.boss.down = true; fs.boss.tele = []; fs.boss.rep = null;
+    return { boss: true, origin:'boss', growthEligible, payloads: [] };
+  }
   const f = fs.active.find(x => x.l2 === ev.tgt);
   if (!f) return null;
   fs.active = fs.active.filter(x => x !== f);
@@ -186,7 +197,7 @@ export function onKill(ctx, ev, killerRole) {
   const payloads = (d.death ?? []).map(x => x.kind === 'spawn'
     ? { kind: 'spawn', ...base, foe: x.foe, count: x.count, spread: x.spread }
     : { kind: 'event', ...base, team: x.team ?? 'enemy', ability: x.ability, attack: x.attack });
-  return { boss: false, payloads };
+  return { boss: false, origin:f.origin, growthEligible: f.origin === 'stage', payloads };
 }
 
 // ---------------- boss ----------------
@@ -196,7 +207,7 @@ const bossReach = (ctx, d, b) => ctx.st.squad.z + SQUAD_DEPTH * radiusWithCap(ct
 const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx, d, b) + 1e-9;
 export function enterArena(ctx, def, x, z, instance = {}) {
   const d = ctx.def(def);
-  const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: instance.hp ?? d.hp, maxHp: instance.hp ?? d.hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4),
+  const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), maxHp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), x, z, ...shapeOfBody(d.halfX, d.depth, 4),
     attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: instance.speed ?? d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
     abilities: d.slots.map(s => ({ ability: s.ability, auto: s.auto })), reactions: [] });
   const id = ctx.newId();
@@ -212,8 +223,10 @@ export function enterArena(ctx, def, x, z, instance = {}) {
 const chargePending = b => b.tele.some(x => x.kind === 'charge');
 // Charge has a 1.8 s opportunity, unlike open-ended clash damage. Keep separate thresholds.
 // Early minimum plus a sublinear rise from the stage's fixed three-star target.
-export const chargeInterruptNeed = (d,star3Troops) => d.stagger?.contactOnly
-  ? Math.ceil(d.stagger.damage * Math.max(.35, .45 * Math.sqrt((star3Troops ?? 0) / 100))) : null;
+export const chargeInterruptNeed = (d,star3Troops,hpScale=1) => d.stagger?.contactOnly
+  ? Math.ceil(d.stagger.damage * Math.max(.35, .45 * Math.sqrt((star3Troops ?? 0) / 100))) * hpScale : null;
+export const bossStaggerNeed = (d,star3Troops,hpScale,charge) =>
+  (charge && chargeInterruptNeed(d,star3Troops,hpScale)) || d.stagger.damage * hpScale;
 export function onBossDamage(ctx, amount) {
   const b = ctx.st.foes.boss;
   if (!b || b.down) return;
@@ -225,7 +238,7 @@ export function onBossDamage(ctx, amount) {
   if (!d.stagger || t + 1e-9 < b.stun) return;
   if (d.stagger.contactOnly && !chargePending(b) && !atClash(ctx, d, b, e)) { b.acc = 0; return; }
   b.acc += amount;
-  const need = (chargePending(b) && chargeInterruptNeed(d,ctx.stage?.star3Troops)) || d.stagger.damage;
+  const need = bossStaggerNeed(d,ctx.stage?.star3Troops,ctx.encounterHpScale ?? 1,chargePending(b));
   if (b.acc + 1e-9 < need) return;
   b.acc = 0; b.stun = t + d.stagger.time;
   const cancelled = b.tele.length, charge = chargePending(b); b.tele = []; b.rep = null;
