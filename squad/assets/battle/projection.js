@@ -1,3 +1,4 @@
+import { growthFacts } from './growth.js';
 import {radiusOf} from './squad.js';
 import {chargeInterruptNeed} from './foes.js';
 // CD-E04 BP (minimal) — read-only projection: bodies (world sub-circles from L2 queries), telegraphs (the same ability
@@ -35,7 +36,7 @@ function fieldTelegraphs(st, ctxDef) {
   for (const p of st.field.props) if (p.trig) out.push({ source: 'hazard', kind: 'trigger', x: p.trig.x, z: p.trig.z, ox: p.trig.x, oz: p.trig.z, at: p.trig.at, ability: ctxDef(p.def).trigger.ability });
   return out;
 }
-export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops) {
+export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops, encounterHpScale=1, growthV3=false) {
   const bodies = [], byId=new Map();
   const b = st.foes.boss, moving=new Set(st.foes.active.map(f=>f.l2));
   if(b)moving.add(b.l2);
@@ -60,6 +61,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     kills+=n;
   }
   return deepFreeze({
+    ...(growthV3 ? {growth:growthFacts(st.growth,sq,hero?.def)} : {}),
     phase: st.clock.phase, tick: st.clock.tick, t: st.clock.t, n: sq.n, peak: sq.peak,
     endT: st.clock.endT, cause: st.clock.cause,
     squad: { x:sq.x,z:sq.z,vx:sq.vx,pool:sq.pool,recoveryRate,radius:radiusOf(sq.n),
@@ -73,7 +75,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     }) },
     foes:st.foes.active.flatMap(f=>{
       const e=byId.get(f.l2);
-      return e?.alive?[{id:f.id,def:f.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,r:e.r,speed:e.moveSpeed}]:[];
+      return e?.alive?[{id:f.id,def:f.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,r:e.r,speed:e.moveSpeed,...(f.mv?.k==='burrow'?{burrowed:true}:{})}]:[];
     }),
     activity:{...st.stats.activity,spPk:{...st.stats.activity.spPk},down:{...st.stats.activity.down},spawned:start,
       kb},
@@ -90,7 +92,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     // Thief drain per add cell ('row:cell' -> drained amount; the cell applies floor(value - drained)).
     drain: { ...st.field.drain },
     boss: be ? {depth:def(b.def).phases[b.phase-1]?.depth??def(b.def).depth,def:b.def,id:b.id,x:be.x,z:be.z,hp:be.hp,maxHp:be.maxHp,speed:be.moveSpeed,down:b.down, phase:b.phase, patternRoles:def(b.def).patterns.map(p=>p.role),
-      chargeInterrupt:!b.down&&def(b.def).stagger?.contactOnly&&b.tele.some(x=>x.kind==='charge')?{damage:b.acc,need:chargeInterruptNeed(def(b.def),star3Troops)}:null, staggerUntil:b.stun > st.clock.t ? b.stun : null } : null,
+      chargeInterrupt:!b.down&&def(b.def).stagger?.contactOnly&&b.tele.some(x=>x.kind==='charge')?{damage:b.acc,need:chargeInterruptNeed(def(b.def),star3Troops,encounterHpScale)}:null, staggerUntil:b.stun > st.clock.t ? b.stun : null } : null,
     spitFlights:l2.pendingFixedImpacts('l2ability:c-spit').map(p=>({
       ...p, radius:len(content.l2.require('l2ability','l2ability:c-spit').data.shape.radius),
       sourceId:(st.registry[p.src]??st.tombstones[p.src])?.id??null,

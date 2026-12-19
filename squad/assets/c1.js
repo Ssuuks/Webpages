@@ -75,3 +75,13 @@ export function firstSettlementComplete(maxL, scene) {
   const h = scene?.history?.dawn1_1;
   return settledBy(maxL) && !!h && !h.omitted && (h.read === true || h.skipped === true);
 }
+
+/* CG-04 verified P01 pilot data only; ordinary sorties do not consume these rows. */
+const C1_GROWTH_PILOT_OPENINGS = Object.freeze({
+  8: Object.freeze({before:150,start:109,spacing:7,supply:12}),
+  9: Object.freeze({before:125,start:72,spacing:7,supply:24}),
+  11: Object.freeze({before:120,start:72,spacing:11,supply:14,bossHpMul:0.72}),
+});
+export function c1GrowthPilotOpening(level, cycle=1) {
+  return cycle===1 ? C1_GROWTH_PILOT_OPENINGS[level] : undefined;
+}

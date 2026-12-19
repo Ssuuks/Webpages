@@ -1350,7 +1350,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:p01_ep2",
-    "source": "lore/SCENARIO.md:118 #e9441cf1a8eaabd6",
+    "source": "lore/SCENARIO.md:118 #aa450f756f65a64b",
     "data": {
       "title": "p01_ep2",
       "trigger": "card",
@@ -1447,7 +1447,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "“뭐, 일단 저기 사람부터 구하자!”",
+          "text": "“쉿, 저기 휴게소에서 문 두드리는 소리 들려. 가 보자!”",
           "visual": {
             "background": "p01-pass",
             "actors": [

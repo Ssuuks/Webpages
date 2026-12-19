@@ -16,7 +16,7 @@ import { createHDSource } from './pix/hd.js';
 import { createFont, opText, compactTexts, shortN } from './pix/font.js';
 import { createGround } from './pix/ground.js';
 import { createFieldScenery, drawFieldArt } from './pix/bg3-field-scenery.js';
-import { createFieldArt, captiveFrontFrame } from './pix/bg3-field-art.js';
+import { createFieldArt, cageHeadBadge } from './pix/bg3-field-art.js';
 import { frameRaster, outline } from './pix/raster.js';
 import { facilityRaster, FACILITY_ART_IDS, FACILITY_ART_LABEL } from './pix/townprops.js';
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
@@ -1118,7 +1118,7 @@ export function createRenderer(cvs, opt = {}) {
   let spawnBudget = SPAWN_CAP;   // 그리기 한 번(+그 뒤 이벤트)에 새로 띄우는 파편 수 상한 — 폭발이 한꺼번에 터져도 프레임이 튀지 않게(V5)
   const sq = { x: 0, z: 0, vz: 0, vx: 0, n: 0, tier: 0, sp: [], pool: 0 };   // 그리는 순간의 분대(보간)
   /* 렌더러 전용 축소 단계(시뮬 객체에 쓰지 않는다). 종류마다 숫자 키 Map(문자열 키를 매 프레임 만들지 않게) */
-  const lodScen = new Map(), lodFoe = new Map(), lodSaw = new Map(), lodCage = new Map(), lodDrum = new Map(), lodRock = new Map(), lodMine = new Map();
+  const lodScen = new Map(), lodFoe = new Map(), lodSaw = new Map(), lodDrum = new Map(), lodRock = new Map(), lodMine = new Map();
   let lodBoss;
   const flashFoe = createFlashLimiter(0.34, 0.034);   // 좀비: 초당 3회 이하
   const flashBoss = createFlashLimiter(0.5, 0.034);   // 보스: 초당 2회 이하, 반투명 덧칠(V9)
@@ -1325,7 +1325,7 @@ export function createRenderer(cvs, opt = {}) {
     bg3HeroFire = {id:null,ids:new Set(),shotTick:-Infinity,shots:0,visible:false};
     castT = -9; castRun = false; castArena = false; healT = -9; rocketT = -9; snipeT = -9; readyT = -9; healSum = 0; healShown = -9; flameT = -9;
     cut = null; bossCut = null; supportAt.clear(); clearOverlay();
-    lodScen.clear(); lodFoe.clear(); lodSaw.clear(); lodCage.clear(); lodBoss = undefined;
+    lodScen.clear(); lodFoe.clear(); lodSaw.clear(); lodBoss = undefined;
     teleSeen.clear(); teleHits.length = 0; teleT = -1;
     flashFoe.clear(); flashBoss.clear(); hitSeen.clear(); tickAt.clear(); bruteStep.clear(); spSeen.clear(); pendingGet.length = 0;
     for (const f of flips) f.on = false;
@@ -3052,26 +3052,22 @@ export function createRenderer(cvs, opt = {}) {
     ctx.fillStyle = '#FFD84A'; ctx.fillRect(Math.round(cx) - 1, y + ic.h + 2, 3, 1); ctx.fillRect(Math.round(cx), y + ic.h + 3, 1, 1);
     return y - 2;
   }
-  // Four static front portraits, packed from the approved soldier SD inputs.
-  let captiveFronts;
-  function captiveFrontSheet() {
-    if (captiveFronts === undefined) {
-      captiveFronts = null;
-      if (typeof Image !== 'undefined') {
-        const img = new Image();
-        img.decoding = 'async';
-        img.onload = () => {
-          if (img.naturalWidth !== 160 || img.naturalHeight !== 64) return;
-          captiveFronts = img;
-          dirty = true;
-        };
-        img.src = new URL('./battle-art/env/bg3-captive-specials.png',import.meta.url).href;
-      }
-    }
-    return captiveFronts;
+  function drawCageHead(kind, cx, hpTop) {
+    // Already adopted front-facing icons, shared with the HUD and gate slots.
+    const rec = atlas.icon(kind);
+    const {x, y, w, h} = cageHeadBadge(cx, hpTop, rec.w, rec.h, cssPer);
+    const middle = Math.round(cx);
+    ctx.fillStyle = OUT;
+    ctx.fillRect(x - 2, y - 2, w + 4, h + 4);
+    ctx.fillRect(middle - 2, y + h + 2, 5, 1);
+    ctx.fillStyle = '#8BD7E2';
+    ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
+    ctx.fillStyle = '#20263B';
+    ctx.fillRect(x, y, w, h);
+    ctx.drawImage(rec.img, rec.sx, rec.sy, rec.w, rec.h, x, y, w, h);
+    return y - 2;
   }
   function drawCage(s, p) {
-    const k = (p.reward && p.reward.k) || 'medic';
     const top = boxFaces(p, 1.8, 0.4);
     if (!top) return;
     const a = fadeIn(face.d);
@@ -3082,56 +3078,11 @@ export function createRenderer(cvs, opt = {}) {
     // 바닥판
     ctx.fillStyle = '#596277';
     ctx.fillRect(Math.round(face.ax), Math.round(face.ay) - Math.max(1, Math.round(h * 0.07)), Math.round(w), Math.max(1, Math.round(h * 0.07)));
-    const hit = s.t - p.hitT < 0.1;
-    const nativeCage = fieldArt.has('cage');
-    // The native cage has real alpha gaps between its front bars. The captive
-    // goes under those bars; keep the opaque legacy sprite's old fallback.
-    let art = !nativeCage && fieldSprite('cage', top, hit), portraitWindow;
-    const cx = p.x0 + (p.x1 - p.x0) * (nativeCage ? 0.38 : 0.5);
-    if (project(view, cx, nativeCage ? 0.32 : 0.12, p.z)) {
-      const sheet = CAPTIVE_ART[k] || 'captive_medic';
-      const want = (P.s * 1.0) / 13;
-      const st = lodStep(lodCage, p.id, want, STEPS3);
-      const sad = p.passed;
-      const fr = sad ? FR.captive.sad[0] : FR.captive.wave[((time * 4 + p.id) | 0) & 1];
-      if (nativeCage) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(face.ax + w * .06, face.dy + h * .08, w * .66, h * .82);
-        ctx.clip();
-      }
-      const front = nativeCage ? captiveFrontFrame(k,face.ax,face.dy,w,h) : null;
-      const fronts = front ? captiveFrontSheet() : null;
-      if (fronts) {
-        ctx.drawImage(fronts,...front.crop,...front.rect);
-        portraitWindow=front.rect;
-      } else atlas.draw(ctx, sheet, fr, P.x, P.y, 0, '', projectedScale(want, 0.5));
-      if (nativeCage) ctx.restore();
-      // 말풍선 '!' — 창살에 가려지지 않는 외부 안내
-      if (!sad && st === 0 && (((time * 2) | 0) & 1)) atlas.draw(ctx, 'bubble', 0, P.x + 9, P.y - 15);
-    }
-    if (nativeCage && portraitWindow && !hit) {
-      // Keep the rails visible in front, but let the identifying hat/face
-      // show through at phone size. The frame, sides and floor stay opaque.
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(Math.floor(face.ax)-1,Math.floor(top.ty)-1,Math.ceil(w)+3,Math.ceil(face.ay-top.ty)+3);
-      ctx.rect(...portraitWindow);
-      ctx.clip('evenodd');
-      art=fieldSprite('cage',top,false,true);
-      ctx.restore();
-      if (art) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(...portraitWindow);
-        ctx.clip();
-        ctx.globalAlpha *= .68;
-        fieldSprite('cage',top,false,true);
-        ctx.restore();
-      }
-    } else if (nativeCage) art = fieldSprite('cage', top, hit, true);
+    // Native iron bars stay intact; the head token is outside the cage.
+    const art = fieldSprite('cage', top, s.t - p.hitT < 0.1, true);
     // 창살(AP-BT 철창 그림이 있으면 그 그림)
     if (!art) {
+      const hit = s.t - p.hitT < 0.1;
       ctx.fillStyle = hit ? '#B7BEC9' : '#8A93A6';
       trap(face.dx, face.cx, face.dy, top.tL, top.tR, top.ty);
       const n = Math.max(3, Math.min(7, Math.round(w / 5)));
@@ -3144,9 +3095,17 @@ export function createRenderer(cvs, opt = {}) {
       ctx.fillRect(Math.round(face.dx), Math.round(face.dy), Math.round(w), 1);
       ctx.fillRect(Math.round(face.ax), Math.round(face.ay) - 1, Math.round(w), 1);
     }
-    const t = String(Math.max(1, Math.ceil(p.hp)));
-    if (!p.passed) font.draw(ctx, t, (face.ax + face.bx) / 2, top.ty - (h > 16 ? 6 : 4), { size: h > 16 ? 'big' : 'small', fill: '#FFF09A' });
-    if (p.key === true && !p.passed) keyMark((face.ax + face.bx) / 2, top.ty - (h > 16 ? 6 : 4) - font.height(h > 16 ? 'big' : 'small') / 2, w, crateIcon(p.reward, false));
+    if (!p.passed) {
+      const cx = (face.ax + face.bx) / 2;
+      const size = h > 16 ? 'big' : 'small';
+      const hpY = top.ty - (h > 16 ? 6 : 4);
+      font.draw(ctx, String(Math.max(1, Math.ceil(p.hp))), cx, hpY, {size, fill: '#FFF09A'});
+      let above = hpY - Math.ceil(font.height(size) / 2);
+      const kind = p.reward?.k;
+      if (p.reward?.type === 'unit' && Object.hasOwn(CAPTIVE_ART, kind))
+        above = drawCageHead(kind, cx, above);
+      if (p.key === true) keyMark(cx, above, w, 'key');
+    }
     ctx.globalAlpha = 1;
   }
 
@@ -3396,8 +3355,9 @@ export function createRenderer(cvs, opt = {}) {
     ctx.fillRect(Math.round(P.x) - 1, Math.round(P.y - P.s * 0.7), 2, Math.round(P.s * 0.7));
     if (a < 1) ctx.globalAlpha = a;
     const sawY=P.y-Math.round(P.s*0.15);
-    if(!fieldArt.sprite(ctx,'saw',P.x,sawY,Math.max(2,P.s*1.4),Math.max(2,P.s*1.6),false,reduce?0:time*10)){
-      atlas.draw(ctx, 'saw', ((time * 30) | 0) & 3, P.x, sawY, 0, '', projectedScale(want, 0.5));
+    if(!fieldArt.saw(ctx,P.x,sawY,Math.max(2,P.s*1.4),time,reduce)){
+      if (reduce) atlas.draw(ctx, 'saw', 0, P.x, sawY, 0, '', projectedScale(want, 0.5));
+      else atlas.draw(ctx, 'saw', ((time * 30) | 0) & 3, P.x, sawY, 0, '', projectedScale(want, 0.5));
     }
     ctx.globalAlpha = 1;
   }
@@ -3485,12 +3445,13 @@ export function createRenderer(cvs, opt = {}) {
     // Keep the authored body through the attack. The existing tell and jump arc stay authoritative.
     const nativeFoeFrame = tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
       : f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0;
+    // Native HD3 is authored at display scale 1; legacy fallbacks keep their projected sizing.
     const spitRecoil = Number.isFinite(f.spitAge) && f.spitAge < .27 ? 1-f.spitAge/.27 : 0;
     if (spitRecoil && !reduce) {
       ctx.save();
       ctx.translate(pxs,pys);ctx.scale(1+.16*spitRecoil,1-.24*spitRecoil);ctx.translate(-pxs,-pys);
     }
-    const rr = rollingArt || (pxFoe ? atlas.draw(ctx,pxFoe,spitRecoil?4:nativeFoeFrame,pxs,pys,0,white?'white':'',scale)
+    const rr = rollingArt || (pxFoe ? atlas.draw(ctx,pxFoe,spitRecoil?4:nativeFoeFrame,pxs,pys,0,white?'white':'',1)
       : atlas.draw(ctx, sheet, fr, pxs, pys, 0, white ? 'white' : ALT3[f.seed % 3], scale));
     if (spitRecoil && !reduce) ctx.restore();
     if (spitRecoil) {
@@ -3770,7 +3731,8 @@ export function createRenderer(cvs, opt = {}) {
     const nativeBossFrame = b.hp<=0 ? 0 : chargePose?.travelling ? ((s.t*20)|0)&7 : chargePose ? 0 : b.dash?.go ? ((s.t*16)|0)&7
       : heldBoss ? (fr===5?4:fr===4?2:0) : ((s.t*8)|0)&7;
     const bossSource=pxBoss?hdSrc.get(pxBoss):null;
-    const nativeBossScale = scale * (sh.frames[0][0].h-2) / Math.max(1,bossSource?.inkHeight??(sh.frames[0][0].h-2));
+    // Do not normalize native art against legacy sheets or ink height. Preserve pose and planted feet.
+    const nativeBossScale = 1;
     const footOffset = bossSource?.inkBottom?.[nativeBossFrame] ?? 0;
     const nativeBossY = py - footOffset*nativeBossScale;
     const collapse = !reduce&&b.hp<=0&&bossDeath ? Math.max(.36,1-Math.max(0,(dt0-.16)/.85)*.64) : (chargePose?.squash ?? 1);
@@ -4469,7 +4431,7 @@ export function createRenderer(cvs, opt = {}) {
             }
           }
           const angle=Math.atan2(b.dx||0,Math.abs(b.dz||1));
-          const scale=key==='pellet'?.20:key==='shell'?.30:productVfx&&['pistol','rifle','bolt','impactBolt'].includes(key)?.50:.28;
+          const scale=key==='pellet'?.20:key==='shell'?.30:b.source==='hero'&&key==='pistol'?.65:productVfx&&['pistol','rifle','bolt','impactBolt'].includes(key)?.50:.28;
           vfxApi.draw(ctx,key,hx,hy,key==='pellet'?.23:(time*9+(b.id||0)*.13)%1,bg3Fx.options(b,key,{scale,angle,seed:b.id||0}));
           continue;
         }
@@ -5180,19 +5142,21 @@ export function createRenderer(cvs, opt = {}) {
         teleEdge(poly);
         continue;
       }
-      // 바탕: 맞을 자리 전체(옅게)
-      ctx.fillStyle = '#FF4659'; ctx.globalAlpha = 0.14;
+      // Keep the charge warning distinguishable from a slam; the telegraph shape is unchanged.
+      const charge = t.source === 'boss' && t.kind === 'charge';
+      const warnColor = charge ? BAND_COL.charge.fill : '#FF4659';
+      ctx.fillStyle = warnColor; ctx.globalAlpha = 0.14;
       if (telePath(poly, 0.02)) ctx.fill();
       // 차오르는 채움: 원은 가운데에서, 선·부채꼴은 보스 쪽에서 바깥으로
       if (u > 0.02) {
         const grow = telegraphOutline({ ...t, radius: (t.radius ?? 0) * u, length: (t.length ?? 0) * u });
-        if (grow.length >= 3) { ctx.fillStyle = '#FF2E48'; ctx.globalAlpha = 0.2 + 0.25 * u; if (telePath(grow, 0.025)) ctx.fill(); }
+        if (grow.length >= 3) { ctx.fillStyle = charge ? warnColor : '#FF2E48'; ctx.globalAlpha = 0.2 + 0.25 * u; if (telePath(grow, 0.025)) ctx.fill(); }
       }
       ctx.restore();
       // 테두리: 남은 시간이 짧을수록 빨리 깜빡이고 마지막 0.25초는 흰빛으로 켜져 있다
       const per = left > 0.6 ? 0.36 : left > 0.25 ? 0.16 : 0;
       const on = per === 0 || ((now / per) | 0) % 2 === 0;
-      ctx.fillStyle = per === 0 ? '#FFF1F3' : on ? '#FF4659' : '#7A1E2A';
+      ctx.fillStyle = per === 0 ? (charge ? BAND_COL.charge.edge : '#FFF1F3') : on ? warnColor : charge ? BAND_COL.charge.arDark : '#7A1E2A';
       teleEdge(poly);
     }
     // 맞는 순간: 같은 모양이 흰빛으로 번쩍 → 빨강으로 사라진다(0.35초)
@@ -6024,7 +5988,6 @@ export function createRenderer(cvs, opt = {}) {
     if (lodScen.size > 400) lodScen.clear();
     if (lodFoe.size > 600) lodFoe.clear();
     if (lodSaw.size > 200) lodSaw.clear();
-    if (lodCage.size > 200) lodCage.clear();
     if (lodDrum.size > 100) lodDrum.clear();
     if (shieldSeen.size > 300) shieldSeen.clear();
     if (flashFoe.size > 300) flashFoe.clear();

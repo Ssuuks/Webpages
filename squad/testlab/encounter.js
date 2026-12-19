@@ -3,7 +3,7 @@ import {prepareLevel,BOSS_GAP,ROAD,parFor,starGoals} from '../assets/core.js';
 import {C1_LEVELS} from '../assets/c1.js';
 import {biomeOf,HEROES,PETS,UNITS,GUNS,AMMO} from '../assets/roster.js';
 import {createProductBattleContent,productBindings} from '../assets/battle/product.js';
-import {createCampaignSession} from '../assets/battle/campaign-session.js';
+import {createCampaignSession,mainStoryLevel} from '../assets/battle/campaign-session.js';
 import {newCampaignDisplay,syncCampaignView} from '../assets/battle/campaign-view.js';
 // One assembled product catalog, no parallel content registration.
 export const labContent=await createProductBattleContent();
@@ -31,7 +31,9 @@ export function normalizeConfig(raw={}){
     weapon:valid(WEAPONS,raw.weapon,'rifle'),ammo:valid(AMMO_LIST,raw.ammo),
     hero:valid(HERO_LIST,raw.hero),support:valid(SUPPORT_LIST,raw.support),
     heroLevel:integer(raw.heroLevel,1,10,1),special:valid(SPECIAL_LIST,raw.special),specialLevel:integer(raw.specialLevel,1,3,1),
-    foe:valid(FOES,raw.foe,'grunt'),foeCount:integer(raw.foeCount,1,60,12),charged:raw.charged===true||raw.charged==='1'};
+    foe:valid(FOES,raw.foe,'grunt'),foeCount:integer(raw.foeCount,1,60,12),charged:raw.charged===true||raw.charged==='1',
+    // V3 sortie (growth V3) and whether it reads the approved stage routes, through the product's mainStoryLevel.
+    v3:raw.v3===true||raw.v3==='1',route:!(raw.route===false||raw.route==='0')};
 }
 export function createLabLevel(raw){
   const c=normalizeConfig(raw);
@@ -53,12 +55,14 @@ export function createLabLevel(raw){
   return lv;
 }
 export function launchLab(content,raw){
-  const c=normalizeConfig(raw),level=createLabLevel(c);
+  const c=normalizeConfig(raw),stageRoutes=c.route?undefined:{};
+  const authored=createLabLevel(c);
+  const level=c.scenario==='stage'?mainStoryLevel(authored,{growthV3:c.v3,...(stageRoutes?{routes:stageRoutes}:{})}):authored;
   const hero=c.hero?{id:c.hero,lv:c.heroLevel,charge:c.charged?100:35}:undefined;
   const supports=c.support&&c.support!==c.hero?[{id:c.support,lv:c.heroLevel}]:[];
   const specials=c.special?[{id:c.special,lv:c.specialLevel}]:[];
   const session=createCampaignSession({content,level,runId:'testlab-run',kind:'campaign',biome:biomeOf(level.L).id,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,
-    start:c.troops,fire:c.fire,weapon:c.weapon,ammo:c.ammo?[{id:c.ammo}]:[],hero,supports,specials});
+    start:c.troops,fire:c.fire,weapon:c.weapon,ammo:c.ammo?[{id:c.ammo}]:[],hero,supports,specials,growthV3:c.v3,...(stageRoutes?{stageRoutes}:{})});
   const screen=newCampaignDisplay(level,{fire:c.fire,hero,pets:supports,ammo:c.ammo||undefined});
   syncCampaignView(screen,session);
   return {config:c,level,session,screen};

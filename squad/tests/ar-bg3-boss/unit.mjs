@@ -91,7 +91,7 @@ test('Boss HUD shows genuine charge progress and does not label ordinary stun as
   const {bossHudModel}=await import('../../assets/battle/hud-status.js');
   const boss={hp:450,patternRoles:['charge'],chargeInterrupt:{need:60,damage:19.6}};
   const screen={L:1,t:2,phase:'arena',boss,newTelegraphs:[{source:'boss',pat:0}]};
-  assert.equal(bossHudModel(screen)[0].label,'돌진 저지 · 41 남음');
+  assert.equal(bossHudModel(screen)[0].label,'돌진 예고 · 저지 피해 41 남음');
   assert.equal(bossHudModel({...screen,boss:{...boss,stun:1},bossChargeBlockedUntil:2.5})[0].label,'돌진 저지!');
   assert.equal(bossHudModel({...screen,boss:{...boss,stun:1}})[0].label,'경직');
 });

@@ -6,15 +6,13 @@ const SPECS = [
   ['bg3-hazards.png', 2, 1, ['zone-fire','zone-poison']],
 ];
 export const BG3_FIELD_FILENAMES = SPECS.map(([file])=>file);
-// Portraits read at compact sizes as head + shoulders, not miniature full bodies.
-// Values are normalized to the *front face*, avoiding the roof, floor and right wall.
-const CAPTIVE_SLOTS=Object.freeze({medic:0,sniper:1,rocket:2,flame:3});
-export function captiveFrontFrame(kind,x,y,w,h) {
-  if(!Object.hasOwn(CAPTIVE_SLOTS,kind)||w<3||h<3)return null;
-  const insetX=x+w*.08, insetY=y+h*.16, aw=w*.62, ah=h*.69;
-  const size=Math.min(aw,ah), left=insetX+(aw-size)/2, top=insetY+(ah-size)/2;
-  return {crop:[CAPTIVE_SLOTS[kind]*40,0,40,40],
-    rect:[Math.round(left),Math.round(top),Math.max(1,Math.round(left+size)-Math.round(left)),Math.max(1,Math.round(top+size)-Math.round(top))]};
+// Whole logical dots stay crisp, with the role head above the outlined HP.
+export function cageHeadBadge(cx, hpTop, iconW, iconH, cssPer) {
+  const scale = Math.max(1, Math.round(25 / (Math.max(iconW, iconH) * cssPer)));
+  const w = iconW * scale, h = iconH * scale;
+  const x = Math.round(cx - w / 2);
+  // Two-dot outline and one-dot pointer leave a further two dots above hpTop.
+  return {x, y: Math.floor(hpTop) - h - 5, w, h};
 }
 const loaded = new Map();
 // Bake once at atlas load: recolor only chroma, preserving shading, trim and alpha.
@@ -83,6 +81,51 @@ function getSheet(file,nx,ny,keys) {
   return result;
 }
 
+// Pixel-art circular blade; the sharp swept tips and mismatched vent marks
+// describe rotation even at phone scale. Cached once, never changes collision.
+const SAW_CELL=48, SAW_POSES=16, SAW_TURN=Math.PI*2;
+const SAW_COLORS=[
+  [0,0,0,0],[39,36,44,255],[85,91,103,255],[166,178,190,255],
+  [210,220,224,255],[121,132,145,255],[58,64,73,255],
+  [232,195,127,255],[249,239,209,255],[101,107,115,255],
+];
+export function fieldSawPose(t,reduce=false){
+  return reduce ? 0 : ((Math.floor(t*22)%SAW_POSES)+SAW_POSES)%SAW_POSES;
+}
+export function rasterFieldSaw(phase) {
+  const rgba=new Uint8ClampedArray(SAW_CELL*SAW_CELL*4);
+  const phaseAngle=phase*SAW_TURN/SAW_POSES;
+  for(let y=0;y<SAW_CELL;y++)for(let x=0;x<SAW_CELL;x++){
+    const dx=x+.5-SAW_CELL/2,dy=y+.5-SAW_CELL/2,rad=Math.hypot(dx,dy), a=Math.atan2(dy,dx)-phaseAngle;
+    const angle=((a/SAW_TURN)%1+1)%1, az=angle*11, q=az%1, tooth=Math.floor(az);
+    const edge=q<.20?17:q<.73?17+(q-.20)/.53*5.4:22.4-(q-.73)/.27*5.4;
+    if(rad>edge)continue;
+    let color=rad>edge-1.04 ? 1 : rad>16 ? (q>.53?4:3) : rad>14.6 ? 5 : rad>7.8 ? 3 : 2;
+    // Off-center dark vents and a small brass wear mark rotate with the disc.
+    if(rad>8.9&&rad<13.7&&((angle>.05&&angle<.16)||(angle>.43&&angle<.50)||(angle>.73&&angle<.81&&rad<12.1)))color=6;
+    if(tooth===2&&rad>14.1&&rad<17&&q>.27&&q<.70)color=7;
+    // Center bolt stays in place; upper-left highlight is light, not motion.
+    if(rad<6.6)color=rad<3.5?(dx+dy<-.9?8:9):dx+dy<0?4:2;
+    rgba.set(SAW_COLORS[color],(y*SAW_CELL+x)*4);
+  }
+  return rgba;
+}
+let sawStrip;
+function fieldSawStrip(){
+  if(sawStrip)return sawStrip;
+  if(typeof document==='undefined')return null;
+  const cv=document.createElement('canvas');
+  cv.width=SAW_CELL*SAW_POSES;cv.height=SAW_CELL;
+  const ctx=cv.getContext('2d');
+  if(!ctx)return null;
+  for(let pose=0;pose<SAW_POSES;pose++){
+    const frame=ctx.createImageData(SAW_CELL,SAW_CELL);
+    frame.data.set(rasterFieldSaw(pose));
+    ctx.putImageData(frame,pose*SAW_CELL,0);
+  }
+  return sawStrip=cv;
+}
+
 export function createFieldArt(enabled,onLoad) {
   const skins=new Map(), drawn=new Set();
   let on=enabled;
@@ -110,5 +153,12 @@ export function createFieldArt(enabled,onLoad) {
     drawn.add(key);
     return { w,h,ax:w/2,ay:h };
   }
-  return {fill,sprite,setEnabled:value=>{on=enabled&&!!value;},has:key=>on&&skins.has(key),reset:()=>drawn.clear(),get info(){return {loaded:[...skins.keys()],drawn:[...drawn]};}};
+  function saw(ctx,x,y,size,time,reduce){
+    if(!on||!(size>0))return false;
+    const img=fieldSawStrip();
+    if(!img)return false;
+    ctx.drawImage(img,fieldSawPose(time,reduce)*SAW_CELL,0,SAW_CELL,SAW_CELL,x-size/2,y-size,size,size);
+    drawn.add('saw');return true;
+  }
+  return {fill,sprite,saw,setEnabled:value=>{on=enabled&&!!value;},has:key=>on&&skins.has(key),reset:()=>drawn.clear(),get info(){return {loaded:[...skins.keys()],drawn:[...drawn]};}};
 }

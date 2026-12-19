@@ -78,16 +78,19 @@ function modeDiff(content,mode,s,view,activeMods,{id,allowStage=true}={}){
     issued:mod.issued,slotCap,unmapped:mod.unmapped,events:copy(s.ev)}};
 }
 
-export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
+// Opt-in calibrated pilot; this is a fixed reference, never current/run-start N.
+const ENDLESS_PILOT_REFERENCE=100;
+export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire,growthV3=false}) {
   let initial=screen;
   if(!checkpoint){
     const out=stageOf(content,initial);
+    if(growthV3)initial={...screen,endless:{...screen.endless,growthV3:true}};
     const e=initial.endless,start=initial.squad.n, weapon=e.bld?.gt??'rifle',hero=initial.hero;
     const support=petsOf(initial).filter(x=>x.id!=='click');
     const kitLevels=Object.fromEntries([...(hero?[[`bhero:${hero.id}`,Math.min(10,hero.lv)]]:[]),
       ...support.map(p=>[`bsupport:${p.id}`,Math.min(10,p.lv)])]);
     const mods=planMods(content,initial,{issued:{}},[]);
-    initial={config:{runId,seed:e.seed,squad:'bsquad:main',mode:{win:'none',kind:'endless'},stage:out.stage,
+    initial={config:{runId,seed:e.seed,squad:'bsquad:main',mode:{win:'none',kind:'endless',...(growthV3?{growthV3:ENDLESS_PILOT_REFERENCE}:{})},stage:out.stage,
       initial:{troops:start,cap:ENDLESS.maxN,attackMul:1+0.05*(initial.fireLv??baseFire??0),weapon:bodyWeaponId(weapon),
         ...(hero?{heroCharge:(hero.charge??0)*100}:{})},
       loadout:{specialCap:4,startSpecialCap:spMax(initial),specials:[],facilities:[],kitMode:'attack',kitLevels,referenceTroops:start,
@@ -96,6 +99,11 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
         initialCommand:{kind:'setMods',...(mods.command??{}),add:[{src:'core:launch',mod:'bmod:ally-saw-special-guard'},...(mods.command?.add??[])]},
         visual:visualOf(initial),policy:modeOf(initial),coinSupport:{seed:e.seed,supports:support,resonance:initial.res??{}},slotCap:spMax(initial),gunStars:initial.squad.tier,n:start,crateCoins:0,events:[],unmapped:mods.unmapped}};
   }
+  if(checkpoint && Boolean(checkpoint.mode?.policy?.endless?.growthV3)!==(checkpoint.battle?.config?.mode?.growthV3!==undefined))
+    throw new TypeError('Endless growth policy mismatch');
+  if(checkpoint?.battle?.config?.mode?.growthV3!==undefined &&
+    checkpoint?.mode?.offer?.options?.some(x=>x?.card?.k==='men'))
+    throw new TypeError('Troop card cannot appear in an endless growth offer');
   const policy={
     bossTerms:m=>{const s=scratch(m),i=segInfo(m.segment);return {grade:i.tag,coin:segCoins(m.segment),parts:CALL.egg,eggChance:eggP(s)};},
     afterBoss(m,_,view,mods){
@@ -116,7 +124,11 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
     choose(m,i,drop,view,mods){
       const s=scratch(m,view);
       if(!Number.isInteger(i)||i<0||i>=m.offer.options.length||!pickCard(s,i,drop?{drop}:undefined))return null;
-      return modeDiff(content,m,s,view,mods,{id:'boss:'+m.segment+':'+(s.endless.bld?.pi??0)});
+      const plan=modeDiff(content,m,s,view,mods,{id:'boss:'+m.segment+':'+(s.endless.bld?.pi??0)});
+      const selected=m.offer.options[i].card;
+      if (s.endless.growthV3 && ['growth-body','growth-hero'].includes(selected?.k))
+        plan.commands.unshift({kind:'growthCard',axis:selected.k==='growth-body'?'body':'hero'});
+      return plan;
     },
     reroll(m){
       const s=scratch(m);
