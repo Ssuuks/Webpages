@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {BG3_FIELD_FILENAMES,createFieldArt,fieldAlphaBounds,cageHeadBadge,cageCaptiveRect} from '../../assets/pix/bg3-field-art.js';
+import {readFileSync} from 'node:fs';
+import {BG3_FIELD_FILENAMES,FIELD_SAW_ART,fieldSawPose,createFieldArt,fieldAlphaBounds,cageHeadBadge,cageCaptiveRect} from '../../assets/pix/bg3-field-art.js';
 
 const make = (w,h,rect) => {
   const data=new Uint8ClampedArray(w*h*4);
@@ -47,4 +48,14 @@ test('full captive cell fits the front of the cage without crossing the right wa
     assert.ok(x>=0 && y>=0 && x+bw <= .7*w && y+bh<=h);
     assert.ok(Math.abs(bw-bh*40/64) <= 1);
   }
+});
+
+test('beveled saw: 128px transparent sprite, offline entry and reduced-motion frame',()=>{
+  const asset=readFileSync(new URL('../../assets/battle-art/env/'+FIELD_SAW_ART,import.meta.url));
+  assert.equal(asset.toString('ascii',1,4),'PNG');
+  assert.deepEqual([asset.readUInt32BE(16),asset.readUInt32BE(20),asset[25]],[128,128,6]);
+  const shell=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
+  assert.ok(shell.includes("'./assets/battle-art/env/"+FIELD_SAW_ART+"'"));
+  assert.equal(new Set(Array.from({length:16},(_,i)=>fieldSawPose((i+.2)/22))).size,16);
+  assert.equal(fieldSawPose(.5,true),0);
 });
