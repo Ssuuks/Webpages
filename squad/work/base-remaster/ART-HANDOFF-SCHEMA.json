@@ -48,52 +48,24 @@
         },
         "roles": {
           "type": "object",
-          "required": ["bspecial:medic", "bspecial:sniper", "bspecial:rocket", "bspecial:flame"],
-          "minProperties": 4,
-          "maxProperties": 4,
-          "patternProperties": {
-            "^bspecial:(medic|sniper|rocket|flame)$": {
-              "type": "object",
-              "required": ["front", "captive", "world"],
-              "properties": {
-                "front": {
-                  "type": "object",
-                  "required": ["manifestId", "sha256", "crop", "mask"],
-                  "properties": {
-                    "manifestId": {"type": "string", "minLength": 1},
-                    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-                    "crop": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 4, "maxItems": 4},
-                    "mask": {
-                      "type": "array",
-                      "items": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 2, "maxItems": 2},
-                      "minItems": 3
-                    }
-                  },
-                  "additionalProperties": false
-                },
-                "captive": {
-                  "type": "object",
-                  "required": ["rect", "frontSha256"],
-                  "properties": {
-                    "rect": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 4, "maxItems": 4},
-                    "frontSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
-                  },
-                  "additionalProperties": false
-                },
-                "world": {
-                  "type": "object",
-                  "required": ["id", "file", "cell", "foot", "sha256"],
-                  "properties": {
-                    "id": {"type": "string", "minLength": 1},
-                    "file": {"type": "string", "minLength": 1},
-                    "cell": {"type": "integer", "minimum": 1},
-                    "foot": {"type": "integer", "minimum": 0},
-                    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
-                  },
-                  "additionalProperties": false
-                }
-              },
-              "additionalProperties": false
+          "required": [
+            "bspecial:medic",
+            "bspecial:sniper",
+            "bspecial:rocket",
+            "bspecial:flame"
+          ],
+          "properties": {
+            "bspecial:medic": {
+              "$ref": "#/$defs/specialArtRole"
+            },
+            "bspecial:sniper": {
+              "$ref": "#/$defs/specialArtRole"
+            },
+            "bspecial:rocket": {
+              "$ref": "#/$defs/specialArtRole"
+            },
+            "bspecial:flame": {
+              "$ref": "#/$defs/specialArtRole"
             }
           },
           "additionalProperties": false
@@ -111,6 +83,115 @@
   },
   "additionalProperties": false,
   "$defs": {
+    "specialArtRole": {
+      "type": "object",
+      "required": [
+        "front",
+        "captive",
+        "world"
+      ],
+      "properties": {
+        "front": {
+          "type": "object",
+          "required": [
+            "manifestId",
+            "sha256",
+            "crop",
+            "mask"
+          ],
+          "properties": {
+            "manifestId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "crop": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "mask": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 3
+            }
+          },
+          "additionalProperties": false
+        },
+        "captive": {
+          "type": "object",
+          "required": [
+            "rect",
+            "frontSha256"
+          ],
+          "properties": {
+            "rect": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "frontSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "world": {
+          "type": "object",
+          "required": [
+            "id",
+            "file",
+            "cell",
+            "foot",
+            "sha256"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "file": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cell": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "foot": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
     "demand": {
       "type": "object",
       "required": [
