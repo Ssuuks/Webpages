@@ -13,7 +13,7 @@ const trapKeys = ['saws','rocks','mines','fires'];
 export const p01Samples = Object.freeze([
   Object.freeze({stageId:4,variant:'T4',distanceM:155,gateProfile:'reinforcement'}),
   Object.freeze({stageId:12,variant:'T1',distanceM:170,foeCount:120,density:.55,eliteShare:0,foeHpScale:.24,gateProfile:'reinforcement'}),
-  Object.freeze({stageId:14,variant:'T2',distanceM:195,foeCount:27,density:.18,trapCount:0}),
+  Object.freeze({stageId:14,variant:'custom',distanceM:195,foeCount:27,density:.18,trapCount:0}),
 ]);
 
 const integer = (v,min,max,key)=>{
@@ -118,6 +118,9 @@ export function makeCandidate(source, spec={}){
     return l;
   }
   if(!['T1','T2','T4','custom'].includes(variant)||(l.cycle??1)!==1||l.L<4||bossAnchors.has(l.L))throw new RangeError('use a non-story-anchor P01 stage starting at L4');
+  if(variant==='T2' && (distanceM===undefined || distanceM*1000/WORLD_UNIT_MM<=source.arenaZ ||
+    [foeCount,density,eliteShare,trapCount,gateProfile,specialRows,bossProfile,foeHpScale].some(v=>v!==undefined)))
+    throw new RangeError('T2 must extend the original distance without non-distance overrides');
   if(distanceM!==undefined)scaleGeometry(l,number(distanceM,80,900,'distanceM')*1000/WORLD_UNIT_MM);
   if(foeCount!==undefined||density!==undefined||eliteShare!==undefined||foeHpScale!==undefined)
     replaceFoes(l,integer(foeCount??l.foes.length,0,220,'foeCount'),number(density??.3,0,.9,'density'),eliteShare===undefined?undefined:number(eliteShare,0,1,'eliteShare'),seed,number(foeHpScale??1,.15,2,'foeHpScale'),variant==='T1');

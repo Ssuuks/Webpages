@@ -69,3 +69,15 @@ test('CG-07 tallies authored foes separately from the boss and preserves attribu
   assert.equal(t.heroKillDistanceM.measurements,t.actualKillsByRole['hero:모루']);
   assert.ok(t.heroKillDistanceM.min>=0&&t.heroKillDistanceM.max>=t.heroKillDistanceM.min);
 });
+
+test('T2 is a longer distance-only comparison; compressed L14 is exploratory',()=>{
+  const raw=prepareLevel(14);
+  assert.equal(p01Samples.find(x=>x.stageId===14).variant,'custom');
+  assert.throws(()=>makeCandidate(raw,{variant:'T2',distanceM:195}),/extend the original distance/);
+  assert.throws(()=>makeCandidate(raw,{variant:'T2',distanceM:750,foeCount:raw.foes.length}),/non-distance overrides/);
+  const longer=makeCandidate(raw,{variant:'T2',distanceM:750});
+  assert.ok(longer.arenaZ>raw.arenaZ);
+  assert.equal(longer.bossHp,raw.bossHp);
+  assert.deepEqual(longer.foes.map(x=>x.kind),raw.foes.map(x=>x.kind));
+  assert.deepEqual(longer.rows.map(x=>x.cells),raw.rows.map(x=>x.cells));
+});

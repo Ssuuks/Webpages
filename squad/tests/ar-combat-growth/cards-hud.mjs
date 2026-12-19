@@ -29,6 +29,7 @@ test('CG-05 candidate sanitizes old troop, rare unit, no-captain and relic lanes
     assert.equal(growthOffer(s,base,3,10).some(c=>c.k==='growth-hero'),false);
   }
   assert.deepEqual(growthOffer(s,[{k:'relic',r:'drum'}],3,10),[{k:'relic',r:'drum'}]);
+  assert.deepEqual(growthOffer(s,[{k:'relic',r:'drum'},...base],3,10),growthOffer(s,base,3,10));
   s.endless.growthV3=false;
   assert.equal(growthOffer(s,base,3,10),base);
 });
