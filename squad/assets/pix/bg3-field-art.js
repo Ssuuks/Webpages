@@ -6,6 +6,16 @@ const SPECS = [
   ['bg3-hazards.png', 2, 1, ['zone-fire','zone-poison']],
 ];
 export const BG3_FIELD_FILENAMES = SPECS.map(([file])=>file);
+// Portraits read at compact sizes as head + shoulders, not miniature full bodies.
+// Values are normalized to the *front face*, avoiding the roof, floor and right wall.
+const CAPTIVE_SLOTS=Object.freeze({medic:0,sniper:1,rocket:2,flame:3});
+export function captiveFrontFrame(kind,x,y,w,h) {
+  if(!Object.hasOwn(CAPTIVE_SLOTS,kind)||w<3||h<3)return null;
+  const insetX=x+w*.08, insetY=y+h*.16, aw=w*.62, ah=h*.69;
+  const size=Math.min(aw,ah), left=insetX+(aw-size)/2, top=insetY+(ah-size)/2;
+  return {crop:[CAPTIVE_SLOTS[kind]*40,0,40,40],
+    rect:[Math.round(left),Math.round(top),Math.max(1,Math.round(left+size)-Math.round(left)),Math.max(1,Math.round(top+size)-Math.round(top))]};
+}
 const loaded = new Map();
 // Bake once at atlas load: recolor only chroma, preserving shading, trim and alpha.
 const GATE_RECOLORS = {

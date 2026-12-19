@@ -16,7 +16,7 @@ import { createHDSource } from './pix/hd.js';
 import { createFont, opText, compactTexts, shortN } from './pix/font.js';
 import { createGround } from './pix/ground.js';
 import { createFieldScenery, drawFieldArt } from './pix/bg3-field-scenery.js';
-import { createFieldArt } from './pix/bg3-field-art.js';
+import { createFieldArt, captiveFrontFrame } from './pix/bg3-field-art.js';
 import { frameRaster, outline } from './pix/raster.js';
 import { facilityRaster, FACILITY_ART_IDS, FACILITY_ART_LABEL } from './pix/townprops.js';
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
@@ -3053,7 +3053,6 @@ export function createRenderer(cvs, opt = {}) {
     return y - 2;
   }
   // Four static front portraits, packed from the approved soldier SD inputs.
-  const captiveCells = {medic:0,sniper:1,rocket:2,flame:3};
   let captiveFronts;
   function captiveFrontSheet() {
     if (captiveFronts === undefined) {
@@ -3087,7 +3086,7 @@ export function createRenderer(cvs, opt = {}) {
     const nativeCage = fieldArt.has('cage');
     // The native cage has real alpha gaps between its front bars. The captive
     // goes under those bars; keep the opaque legacy sprite's old fallback.
-    let art = !nativeCage && fieldSprite('cage', top, hit);
+    let art = !nativeCage && fieldSprite('cage', top, hit), portraitWindow;
     const cx = p.x0 + (p.x1 - p.x0) * (nativeCage ? 0.38 : 0.5);
     if (project(view, cx, nativeCage ? 0.32 : 0.12, p.z)) {
       const sheet = CAPTIVE_ART[k] || 'captive_medic';
@@ -3098,20 +3097,39 @@ export function createRenderer(cvs, opt = {}) {
       if (nativeCage) {
         ctx.save();
         ctx.beginPath();
-        ctx.rect(face.ax + w * .08, face.dy + h * .05, w * .62, h * .82);
+        ctx.rect(face.ax + w * .06, face.dy + h * .08, w * .66, h * .82);
         ctx.clip();
       }
-      const slot = Object.hasOwn(captiveCells,k) ? captiveCells[k] : null;
-      const fronts = nativeCage && slot !== null ? captiveFrontSheet() : null;
+      const front = nativeCage ? captiveFrontFrame(k,face.ax,face.dy,w,h) : null;
+      const fronts = front ? captiveFrontSheet() : null;
       if (fronts) {
-        const height=Math.max(2,Math.round(h*.80)), width=Math.max(1,Math.round(height*40/64));
-        ctx.drawImage(fronts,slot*40,0,40,64,Math.round(P.x-width/2),Math.round(P.y-height),width,height);
+        ctx.drawImage(fronts,...front.crop,...front.rect);
+        portraitWindow=front.rect;
       } else atlas.draw(ctx, sheet, fr, P.x, P.y, 0, '', projectedScale(want, 0.5));
       if (nativeCage) ctx.restore();
       // 말풍선 '!' — 창살에 가려지지 않는 외부 안내
       if (!sad && st === 0 && (((time * 2) | 0) & 1)) atlas.draw(ctx, 'bubble', 0, P.x + 9, P.y - 15);
     }
-    if (nativeCage) art = fieldSprite('cage', top, hit, true);
+    if (nativeCage && portraitWindow && !hit) {
+      // Keep the rails visible in front, but let the identifying hat/face
+      // show through at phone size. The frame, sides and floor stay opaque.
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(Math.floor(face.ax)-1,Math.floor(top.ty)-1,Math.ceil(w)+3,Math.ceil(face.ay-top.ty)+3);
+      ctx.rect(...portraitWindow);
+      ctx.clip('evenodd');
+      art=fieldSprite('cage',top,false,true);
+      ctx.restore();
+      if (art) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(...portraitWindow);
+        ctx.clip();
+        ctx.globalAlpha *= .68;
+        fieldSprite('cage',top,false,true);
+        ctx.restore();
+      }
+    } else if (nativeCage) art = fieldSprite('cage', top, hit, true);
     // 창살(AP-BT 철창 그림이 있으면 그 그림)
     if (!art) {
       ctx.fillStyle = hit ? '#B7BEC9' : '#8A93A6';

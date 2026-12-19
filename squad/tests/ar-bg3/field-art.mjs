@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {BG3_FIELD_FILENAMES,createFieldArt,fieldAlphaBounds} from '../../assets/pix/bg3-field-art.js';
+import {BG3_FIELD_FILENAMES,createFieldArt,fieldAlphaBounds,captiveFrontFrame} from '../../assets/pix/bg3-field-art.js';
 
 const make = (w,h,rect) => {
   const data=new Uint8ClampedArray(w*h*4);
@@ -26,4 +26,18 @@ test('clean visual fallback with no browser Image or with HD3 disabled', async (
   assert.equal(art.has('gate-good'),false);
   art.setEnabled(true);
   assert.equal(art.has('gate-good'),false);
+});
+
+test('small cage reads the intended portrait as a compact head-and-shoulder crop inside the front face',()=>{
+  for(const [i,k] of ['medic','sniper','rocket','flame'].entries()){
+    for(const [w,h] of [[14,20],[21,25],[42,50],[120,132]]){
+      const x=17.3,y=29.4, {crop,rect}=captiveFrontFrame(k,x,y,w,h);
+      assert.deepEqual(crop,[i*40,0,40,40]);
+      const [left,top,ww,hh]=rect;
+      assert.ok(left>=x&&top>=y&&left+ww<=x+w&&top+hh<=y+h);
+      assert.ok(ww>=Math.round(Math.min(w*.62,h*.69))-1);
+    }
+  }
+  assert.equal(captiveFrontFrame('gun',0,0,30,30),null);
+  assert.equal(captiveFrontFrame('medic',0,0,2,3),null);
 });
