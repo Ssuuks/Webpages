@@ -8,7 +8,7 @@ import { MATES, BIOMES, bossNameOf, biomeOf, BOSS_PAT, MATE_IDS } from './roster
 import { levelTag } from './core.js';
 import { firstRaidSafeReturn } from './guard.js';
 import { isAway } from './mates.js';
-import { worldOf, worldEnd, isWorldEnd, isWorldStart, C1_LEVELS, c1BossDef, midBossLabel } from './c1.js';
+import { worldOf, worldEnd, isWorldEnd, isWorldStart, C1_LEVELS, c1BossDef, isKingBossDef, midBossLabel } from './c1.js';
 
 const BY_ID = new Map(SCENES.map((s) => [s.id, s]));
 export const sceneById = (id) => BY_ID.get(id) || null;
@@ -93,14 +93,18 @@ export const tapeNoisy = (d, n) => !!(TAPES[n] && TAPES[n].noise) && chapterEnds
 
 /* ---------- 2회차 엔딩 · 진보스 · 경기장(9-E1) ---------- */
 export function nightBoss(cycle, L) { return !!NIGHT_BOSS.name && cycle === 2 && L === 60; }
-export function bossBand(cycle, L, tag = '', def = c1BossDef(L,cycle)) {
-  const mid=midBossLabel(def);
-  if(mid) return { name: (tag==='hard'?'정예 ':'')+mid, kind:'중간보스', title:'지역 수문장', line:'' };
+export function bossBand(cycle, L, tag = '', def = null, outsideCampaign = false) {
+  // The live boss ID and the authored C1 encounter identify the form; the
+  // difficulty tag still controls stage rules, not the character's name.
+  const authored = outsideCampaign ? null : c1BossDef(L,cycle);
+  const isC1 = authored !== null && (def === null || def === authored);
+  const mid = midBossLabel(isC1 ? authored : def);
+  if (mid) return { name: (!isC1 && tag==='hard'?'정예 ':'')+mid, kind:'중간보스', title:'지역 수문장', line:'' };
   if (nightBoss(cycle, L)) return { name: NIGHT_BOSS.name, kind: NIGHT_BOSS.kind, title: NIGHT_BOSS.title, line: NIGHT_BOSS.line };
   const boss = biomeOf(L).boss;
-  // P01's two early Urak encounters share the proper name. 'hard' still drives the battle.
-  const p01Urak=cycle===1&&(L===5||L===10)&&(!def||def==='bboss:desert');
-  return boss ? { name: p01Urak?boss.name:bossNameOf(L, tag), kind: boss.kind, title: boss.title, line: boss.line } : null;
+  if (!boss) return null;
+  const name = isC1 ? (isKingBossDef(authored) ? '대왕 ' : '') + boss.name : bossNameOf(L, tag);
+  return { name, kind: boss.kind, title: boss.title, line: boss.line };
 }
 export function patName(cycle, L, k) {
   if (nightBoss(cycle, L) && NIGHT_BOSS.pat[k]) return NIGHT_BOSS.pat[k];
