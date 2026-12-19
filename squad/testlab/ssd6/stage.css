@@ -1,0 +1,176 @@
+.ssd .vn {
+  padding: 0;
+}
+.ssd .vn .actor {
+  inset: 6% -20% -39%;
+  z-index: -2;
+}
+.ssd .vn .veil {
+  background: linear-gradient(#000e, #000b 9%, transparent 18%, transparent 62%, #000d 81%, #000 100%);
+}
+.ssd .vn .rail {
+  padding: var(--top) var(--pad) 0;
+  gap: var(--sm);
+}
+.ssd .vn .rail button {
+  font-size: var(--label);
+}
+.ssd .dialogue {
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  text-align: left;
+  justify-content: start;
+  padding: var(--lg) var(--pad) var(--bottom);
+  font-weight: 450;
+}
+.ssd .dialogue .speech {
+  min-height: 4.8em;
+  line-height: 1.6;
+}
+.ssd .dialogue small {
+  text-align: right;
+}
+.ssd .battleScene {
+  padding: 0;
+  touch-action: none;
+}
+.ssd .world {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(#8bb1cc 0%, #ffdfb6 21%, #ac8667 21%, #675141 100%);
+}
+.ssd .world:before {
+  content: '';
+  position: absolute;
+  inset: 12% 0 0;
+  background: #66574d;
+  clip-path: polygon(0 0, 25% 10%, 40% 4%, 75% 14%, 100% 2%, 100% 100%, 0 100%);
+}
+.ssd .road {
+  position: absolute;
+  inset: 19% -30% 0;
+  background:
+    repeating-linear-gradient(#78543822 0 2px, transparent 2px 64px),
+    linear-gradient(90deg, #b58862, #f3d19d, #b58862);
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+}
+.ssd .actorTeam {
+  position: absolute;
+  left: 50%;
+  top: 67%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px 11px;
+}
+.ssd .unit {
+  height: 22px;
+  width: 15px;
+  border-radius: 5px;
+  background: #456481;
+  box-shadow:
+    0 5px 0 #384055,
+    2px 8px 4px #5437;
+}
+.ssd .unit:before {
+  content: '';
+  display: block;
+  height: 13px;
+  margin: -5px -3px 0;
+  background: #789cb2;
+  border: 2px solid #243e55;
+  border-radius: 50% 50% 25% 25%;
+}
+.ssd .foes {
+  top: 32%;
+  transform: translateX(-50%) scale(0.65);
+}
+.ssd .foes .unit {
+  background: #a6523e;
+}
+.ssd .foes .unit:before {
+  background: #735452;
+  border-color: #543635;
+}
+.ssd .gate {
+  position: absolute;
+  inset: 47% 17% auto;
+  height: 9%;
+  display: flex;
+  gap: var(--sm);
+}
+.ssd .gate b {
+  flex: 1;
+  text-align: center;
+  border: 3px solid #dffaff;
+  border-bottom: none;
+  background: #1aa7cfa8;
+  font-size: var(--title);
+  text-shadow: var(--shade);
+}
+.ssd .gate b + b {
+  background: #a23b31ba;
+}
+.ssd .hud {
+  position: absolute;
+  inset: 0;
+  z-index: var(--overlay);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  padding: var(--top) var(--pad) var(--bottom);
+  background: linear-gradient(#071729f5, transparent 30%, transparent 73%, #041120ef);
+  text-shadow: var(--shade);
+}
+.ssd .hud button {
+  pointer-events: auto;
+}
+.ssd .meter {
+  height: 7px;
+  background: #041326aa;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: var(--sm) 0;
+}
+.ssd .meter i {
+  display: block;
+  width: 62%;
+  background: var(--accent);
+  height: 100%;
+}
+.ssd .boss .meter i {
+  background: var(--hot);
+}
+.ssd .skill {
+  --size: 62px;
+  flex-direction: column;
+  gap: var(--xs);
+  align-self: flex-end;
+  margin-bottom: 8%;
+  font-size: var(--label);
+  text-shadow: inherit;
+}
+.ssd .cutin {
+  position: absolute;
+  top: 29%;
+  left: 0;
+  right: 0;
+  background: var(--glass);
+  padding: var(--md);
+  text-align: center;
+  font-size: var(--title);
+  font-weight: 800;
+}
+.ssd .amount {
+  position: absolute;
+  top: 59%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--title);
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 2px 3px black;
+}
