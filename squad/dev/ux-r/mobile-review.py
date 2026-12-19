@@ -129,9 +129,18 @@ with sync_playwright() as pw:
         expect(page.locator("#heroList .hero-pick")).to_have_count(1)
         expect(page.locator("#heroList .hero-pick")).to_contain_text("뭉치")
         expect(page.locator("#heroDetail .mate-bond")).to_have_count(0)
-        pic = page.locator("#heroDetail .painted-face img")
+        # With reduced motion the detail shows the whole approved still, not the old atlas crop.
+        pic = page.locator("#heroDetail .formation-face--detail img:not(.formation-face-motion)")
         expect(pic).to_be_visible()
-        assert pic.evaluate("(im) => Math.abs(im.getBoundingClientRect().width - 3 * im.parentElement.getBoundingClientRect().width) < 1")
+        assert pic.evaluate("""async im => {
+          const {VN_STILLS}=await import('/squad/assets/vn-pose.js');
+          const frame=im.parentElement.getBoundingClientRect(), box=im.getBoundingClientRect();
+          const css=getComputedStyle(im);
+          return im.currentSrc===new URL(VN_STILLS.mungchi,document.baseURI).href &&
+            im.complete && im.naturalWidth>0 && im.naturalHeight>0 &&
+            css.objectFit==='contain' && css.transform==='none' &&
+            Math.abs(box.width-frame.width)<1 && Math.abs(box.height-frame.height)<1;
+        }""")
         tap("#heroBack")
         expect(page.locator("#scrLevels")).to_be_visible()
         # Exercise the real sortie entry; an authored VN/join may precede the card.

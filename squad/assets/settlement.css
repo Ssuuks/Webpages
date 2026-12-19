@@ -1158,3 +1158,25 @@
 #scrTown[data-presettle] #btnTownDecor,
 #scrTown[data-presettle] #endRow { display: none !important; }
 #scrTown[data-presettle] .town-next { font-size: 15px; margin-top: 24px; }
+
+/* Formation-only: same approved still, small crop above and a full portrait below. */
+.formation-face {
+  display:inline-grid; place-items:center; position:relative; isolation:isolate;
+  width:var(--formation-size); height:var(--formation-size); flex:none; padding:0;
+  overflow:hidden; border-radius:7px; vertical-align:middle;
+}
+.formation-face img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  object-position:50% 0; transform:scale(1.58); transform-origin:50% 9%; pointer-events:none;
+}
+#heroDetail .portrait .formation-face--detail { width:100%; height:100%; border-radius:inherit; }
+#heroDetail .portrait .formation-face--detail img { object-fit:contain; object-position:50% 50%; transform:none; }
+#heroDetail .portrait .formation-face-motion { z-index:1; }
+.formation-face--playable { cursor:pointer; }
+.formation-face-play {
+  position:absolute; z-index:2; right:4px; bottom:4px; display:grid; place-items:center;
+  width:22px; height:22px; border-radius:50%; color:#fff0bf; background:#132136d9; font-size:10px;
+}
+.formation-face--playing .formation-face-play { opacity:0; }
+#heroDeck .formation-face, .ld-opt .formation-face { --formation-size:32px !important; }
+@media (prefers-reduced-motion:reduce) { .formation-face-play { display:none; } }
