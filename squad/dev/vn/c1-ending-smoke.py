@@ -19,19 +19,24 @@ with sync_playwright() as pw:
     const {campaignFacts,campaignCtx,battleActive}=await import('/squad/tests/ar-a01/fixtures.mjs');
     const a=await bootProductApp({locks:null,Channel:null});
     const ok=r=>{if(!r.ok)throw Error(JSON.stringify(r));};
+    const drainAfter=async suffix=>{
+      ok(await a.dispatch({type:'scene.enqueue',where:{kind:'after',safeVillage:true}}));
+      for(let i=0;i<55;i++){
+        const id=sceneNow(a.catalog,a.game()).nextId;if(!id)break;
+        const sessionId='ending-prime-'+suffix+'-'+i;
+        ok(await a.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
+        ok(await a.dispatch({type:'scene.finish',id,sessionId,read:false}));
+      }
+      const route=a.game().app.sceneRoute;if(route)ok(await a.dispatch({type:'scene.route.ack',id:route.id}));
+    };
     for(let L=1;L<=115;L++){
       const runId='ending-verified-fixture-'+L;
       ok(await a.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',active:battleActive(runId),day:{expectedDay:a.game().village.town.day}}));
       ok(await a.settle({runId,source:'campaign',payload:{type:'campaign',facts:campaignFacts(runId,{L}),ctx:campaignCtx}}));
+      // The first village requires its own L15 aftermath, not merely a high level.
+      if(L===15)await drainAfter('settle');
     }
-    ok(await a.dispatch({type:'scene.enqueue',where:{kind:'after',safeVillage:true}}));
-    for(let i=0;i<55;i++){
-      const id=sceneNow(a.catalog,a.game()).nextId;if(!id)break;
-      const sessionId='ending-prime-'+i;
-      ok(await a.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
-      ok(await a.dispatch({type:'scene.finish',id,sessionId,read:false}));
-    }
-    const route=a.game().app.sceneRoute;if(route)ok(await a.dispatch({type:'scene.route.ack',id:route.id}));
+    await drainAfter('ending');
     for(let i=0;i<20;i++){
       const head=pendingAcquisitions(a.view())[0];if(!head)break;
       ok(await a.dispatch({type:'owner',owner:'N03',command:{type:'ack-acquisition',token:head.token,chooseLead:false}}));
@@ -39,6 +44,7 @@ with sync_playwright() as pw:
     return a.view().parts;
   }""")
   page.goto(base,wait_until='domcontentloaded')
+  page.locator('#landingPlay').tap()
   phase="id=>window.__squad?.app.game().app.sceneSession?.occurrenceId===id"
   empty='narrative-scene:c1p06_empty_costume_after'
   page.wait_for_function(phase,arg=empty,timeout=18000)
@@ -49,6 +55,7 @@ with sync_playwright() as pw:
   page.wait_for_function(get,timeout=18000)
   assert page.evaluate("window.__squad.data.parts")==parts
   page.reload(wait_until='domcontentloaded')
+  page.locator('#landingPlay').tap()
   page.wait_for_function(get,timeout=18000)
   assert page.evaluate("window.__squad.data.parts")==parts
   expect(page.locator('#storyVN .vn-panel')).to_be_visible()
@@ -58,12 +65,19 @@ with sync_playwright() as pw:
     length=page.evaluate("window.__squad.app.game().app.sceneSession.frames.length")
     for i in range(length):
       assert cursor()==i
-      page.locator('#storyVN [data-vn=next]').tap()
+      # A long authored beat can span several dialogue pages before the saved cursor advances.
+      text=page.locator('#storyVN .vn-text')
+      next_button=page.locator('#storyVN [data-vn=next]')
+      for _ in range(12):
+        if not text.evaluate('el=>el.scrollTop+el.clientHeight+1<el.scrollHeight'): break
+        next_button.tap()
+      next_button.tap()
       if i+1<length:
         page.wait_for_function("i=>window.__squad?.app.game().app.sceneSession?.cursor===i",arg=i+1)
         assert page.evaluate("window.__squad.data.parts")==parts
         if i==2:
           page.reload(wait_until='domcontentloaded')
+          page.locator('#landingPlay').tap()
           page.wait_for_function("i=>window.__squad?.app.game().app.sceneSession?.cursor===i",arg=i+1)
   else:
     page.get_by_role('button',name='건너뛰기',exact=True).tap()
@@ -75,6 +89,7 @@ with sync_playwright() as pw:
   paid=page.evaluate("window.__squad.data.parts")
   assert paid>parts
   page.reload(wait_until='domcontentloaded')
+  page.locator('#landingPlay').tap()
   page.wait_for_function("key=>window.__squad?.app.game().scene.history.ending1?.[key] && window.__squad?.mode==='title'",arg=history)
   assert page.evaluate("window.__squad.data.parts")==paid
   page.wait_for_timeout(1000)
@@ -84,10 +99,9 @@ with sync_playwright() as pw:
     page.wait_for_timeout(350)
   expect(page.locator('#scrNotice')).to_be_hidden()
   snapshot=page.evaluate("JSON.stringify(window.__squad.app.game().scene.history.ending1)")
-  page.locator('#btnFacilities').tap()
-  page.locator('#townFacilityList').get_by_role('button',name=re.compile('본부')).tap()
-  page.locator('#btnPast').tap()
-  page.get_by_role('button',name='빈 탈 — 우리가 해냈다',exact=True).tap()
+  page.locator('#townFacilityList [data-group=operations]').tap()
+  page.get_by_role('button',name='지난 이야기',exact=True).filter(visible=True).first.tap()
+  page.get_by_role('button',name=re.compile('우리가 해냈다')).first.tap()
   expect(page.locator('#storyVN .vn-panel')).to_be_visible()
   expect(page.locator('#storyVN [data-vn=skip]')).to_be_hidden()
   page.locator('#storyVN [data-vn=next]').tap()
