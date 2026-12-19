@@ -19,8 +19,8 @@ const companion = { team: 'ally', defense: 'human', vitals: 'port', portAffinity
 export const shotsOf = (weapon, n) => weapon.shotTable[shotTierOf(weapon, n)].shots;
 /** Installed body ability for (weapon, profile key, N). */
 export function bodyAbility(weapon, n, key = null) { return variantId(profileTemplate(weapon, key), weapon.shotTable[shotTierOf(weapon, n)].shots); }
-export function growthEncounterScale(content, reference) {
-  const w = content.battle.require('bweapon','bweapon:smg').data;
+export function growthEncounterScale(content, reference, catalogWeapon) {
+  const w = content.battle.require('bweapon',catalogWeapon).data;
   const a = content.l2.require('l2ability',bodyAbility(w,reference)).data;
   return attackForDps(bodyDps(reference),a) / shotAttackOf(w,reference);
 }
