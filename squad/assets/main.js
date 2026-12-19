@@ -470,7 +470,10 @@ const SCREENS = ['scrLanding', 'scrTown', 'scrSocial', 'scrDeco', 'scrLevels', '
 // 시설과 하위 화면은 진입한 장소를 유지한다. 실제 출격/전투/정산은 마을 배경을 끊는다.
 const TOWN_SUBSCREENS = new Set(['scrSocial', 'scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrEnding', 'scrPet', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn']);
 let townSceneVisible = false;
+let vnBattleReveal;
 function show(id) {
+  vnBattleReveal?.cancel();
+  vnBattleReveal = null;
   // 의뢰 출격 카드에서 게시판으로 돌아올 때도 마을로 복귀한다.
   townSceneVisible = id === 'scrTown' || id === 'scrQuests' || (townSceneVisible && TOWN_SUBSCREENS.has(id));
   const townUnderlay = townSceneVisible && id !== 'scrTown';
@@ -1813,14 +1816,14 @@ function tryStart(L, opts = {}) {
   if (terminalSavedRun(r)) { resumeRun(); return; }
   // The hub's delayed first-story prompt is presentation only. A fast L1 tap
   // must wait for the N01 first scene to finish/skip and its route to be saved.
-  if (firstSortie(data) && !opts.sceneRoute && story.playFirst(() => tryStart(L, opts))) return;
+  if (firstSortie(data) && !opts.sceneRoute && story.playFirst(() => tryStart(L, {...opts,fromVN:true}))) return;
   // Menu exit never auto-opens a story; defer unseen after-scenes to the next deliberate sortie.
   if (['title','levels','quests'].includes(mode) && !opts.sceneRoute && !opts.afterStoryDone && story.playAfter(() => tryStart(L,{...opts,afterStoryDone:true}))) return;
   if (['title','levels','quests'].includes(mode) && !opts.sceneRoute) {
     const id = newlyEarned()[0];
     if (id && openJoin(id)) { joinAfter = () => tryStart(L, {...opts, afterStoryDone:true}); return; }
   }
-  const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true}),{sceneCard:{cycle:cyc,L,direct:!!opts.direct}});
+  const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true,fromVN:true}),{sceneCard:{cycle:cyc,L,direct:!!opts.direct}});
   if (!opts.quick && !opts.sceneRoute && story.playCard(cyc, L, afterCard)) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
   if (!r) { startLevel(L, opts); return; }
   if (r.mode === 'endless') {
@@ -2007,7 +2010,7 @@ function startLevel(L, opts = {}) {
     const first = L === 1 && runCycle === 1 && firstSortie(data);
     sfx.click();
     prepareRun(L);
-    begin(L);
+    begin(L, {fromVN: opts.fromVN === true});
     if (first) return;
     const g = starGoals(par, lv);
     const bits = [`레벨 ${L}`];
@@ -3251,7 +3254,7 @@ function choosePick(i, drop, expected=brFor(s)?.offerToken()) {
   window.addEventListener('pointercancel', (e) => release(e, false));
 }
 
-function begin(L) {
+function begin(L, {fromVN=false}={}) {
   if(continueSceneRoute())return;
   const record=run,screen=s;
   if(record?.mode==='raid')record.lineage=app.lineage;
@@ -3275,13 +3278,13 @@ function begin(L) {
       }
     }
     if(record.mode==='raid'&&record.fix)record.repairTarget={scar:data.fort?.scar?.[0]??'',sleep:data.fort?.sleep??0};
-    await beginOwned(L);
+    await beginOwned(L, {fromVN});
   });
 }
 /* 출격 승인(A01): 보급품 값 · 마을 하루 · 첫 체크포인트를 run.launch 한 번으로 확정한 뒤에만 판을 움직인다.
    방어전 · 복구전은 이어하기가 없는 기존 정책 그대로(종료 사실만 defense.terminal로) */
 let launching=false;
-async function beginOwned(L) {
+async function beginOwned(L, {fromVN}) {
   if(launching)return;
   const raid=isRaid(), record=run;
   if(!raid){
@@ -3319,6 +3322,13 @@ async function beginOwned(L) {
   $('tip').hidden = true;
   setSkillFace();
   show(null);
+  // Presentation only: the committed first battle frame is revealed in place.
+  // No timer delays launch or consumes input; all other exits cancel the veil.
+  if (fromVN && !blurred && !document.hidden && !data.set.low && !autoLow &&
+      !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    vnBattleReveal = $('vnBattleVeil').animate?.([{opacity:.94},{opacity:0}],
+      {duration:280,easing:'ease-out'});
+  }
   // 카드가 떠 있을 때부터 누르고 있던 손가락은 그대로 이어서 쓴다
   drag.discard();   // pre-battle motion must not jump the squad on the first tick
   if (drag.held) markInput();
