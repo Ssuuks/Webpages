@@ -1,0 +1,65 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'note.wiki_kind == "squad-hero"'
+properties:
+  note.hero_name:
+    displayName: 영웅
+  note.battle_row:
+    displayName: 전투 배치
+  note.c01_regions:
+    displayName: C01 장면 근거 지역
+  note.c01_scene_count:
+    displayName: C01 등록 장면 수
+  note.exclusive_gear_reference:
+    displayName: 개별 장비 원화
+  note.sd_status:
+    displayName: SD 도트화 입력
+  note.hd3_status:
+    displayName: HD3 제품 등록
+views:
+  - type: table
+    name: 전체 영웅
+    order:
+      - file.name
+      - note.hero_name
+      - note.battle_row
+      - note.c01_regions
+      - note.exclusive_gear_reference
+      - note.sd_status
+      - note.hd3_status
+  - type: table
+    name: C01 제품 서사 등장
+    filters: 'note.c01_scene_count > 0'
+    order:
+      - file.name
+      - note.hero_name
+      - note.c01_regions
+      - note.c01_scene_count
+  - type: table
+    name: 전열과 후열
+    groupBy:
+      property: note.battle_row
+      direction: ASC
+    order:
+      - file.name
+      - note.hero_name
+      - note.battle_row
+  - type: table
+    name: 전용 무기·공구 원화 등록
+    filters: 'note.exclusive_gear_reference == true'
+    order:
+      - file.name
+      - note.hero_name
+      - note.exclusive_gear_reference
+  - type: table
+    name: SD 승인 · HD3 미등록
+    filters:
+      and:
+        - 'note.sd_status == "도트화 입력 승인"'
+        - 'note.hd3_status == "제품 HD3 미등록"'
+    order:
+      - file.name
+      - note.hero_name
+      - note.sd_status
+      - note.hd3_status
