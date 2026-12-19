@@ -3415,7 +3415,8 @@ export function createRenderer(cvs, opt = {}) {
     // Keep the authored body through the attack. The existing tell and jump arc stay authoritative.
     const nativeFoeFrame = tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
       : f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0;
-    const rr = rollingArt || (pxFoe ? atlas.draw(ctx,pxFoe,nativeFoeFrame,pxs,pys,0,white?'white':'',scale)
+    // Native HD3 is authored at display scale 1; legacy fallbacks keep their projected sizing.
+    const rr = rollingArt || (pxFoe ? atlas.draw(ctx,pxFoe,nativeFoeFrame,pxs,pys,0,white?'white':'',1)
       : atlas.draw(ctx, sheet, fr, pxs, pys, 0, white ? 'white' : ALT3[f.seed % 3], scale));
     if (burning && st < 2) {
       // 타는 좀비: 몸 아래쪽에 불꽃 혀 두 개가 엇갈려 일렁인다(가까운 단계만 — 먼 것은 바닥 불꽃으로 충분하다)
@@ -3688,7 +3689,8 @@ export function createRenderer(cvs, opt = {}) {
     const nativeBossFrame = b.hp<=0 ? 0 : chargePose?.travelling ? ((s.t*20)|0)&7 : chargePose ? 0 : b.dash?.go ? ((s.t*16)|0)&7
       : heldBoss ? (fr===5?4:fr===4?2:0) : ((s.t*8)|0)&7;
     const bossSource=pxBoss?hdSrc.get(pxBoss):null;
-    const nativeBossScale = scale * (sh.frames[0][0].h-2) / Math.max(1,bossSource?.inkHeight??(sh.frames[0][0].h-2));
+    // Do not normalize native art against legacy sheets or ink height. Preserve pose and planted feet.
+    const nativeBossScale = 1;
     const footOffset = bossSource?.inkBottom?.[nativeBossFrame] ?? 0;
     const nativeBossY = py - footOffset*nativeBossScale;
     const collapse = !reduce&&b.hp<=0&&bossDeath ? Math.max(.36,1-Math.max(0,(dt0-.16)/.85)*.64) : (chargePose?.squash ?? 1);

@@ -5,6 +5,7 @@ const SHELL = [
   './assets/town/story-prologue-awakening.webp',
   // Native HD3 base sprites and regional boss candidates, same offline paths.
   './assets/pix/bg3-native-roster.js',
+  './assets/pix/bg3-line-pass.js',
   './assets/pix/native-actors/soldier-infantry-8x1.png',
   './assets/pix/native-actors/soldier-machine-gunner-8x1.png',
   './assets/pix/native-actors/soldier-marksman-8x1.png',
