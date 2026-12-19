@@ -67,3 +67,54 @@ test('JSON single cut and scene reorder retain row IDs and do not mutate the ori
 test('invalid JSON and execution metadata cannot replace VN cuts',()=>{
   for(const s of ['{','[]','{"frames":[{"who":"cmd","text":"."}],"trigger":"after"}','[{"who":"cmd","text":"x","effects":[{"type":"invalid"}]}]','[{"type":"dialogue","who":"narr","text":"."}]'])assert.throws(()=>parseVNJSON(s));
 });
+
+import {batchRows,selectBatch,batchDocument,importBatch} from '../../testlab/vn-editor-model.js';
+import {localVNProduct} from '../../assets/app/catalog.js';
+const items=batchRows(rows,()=>null,worldOf);
+const entry=id=>newEntry(defs.find(d=>d.id===id),{});
+test('batch follows standard order, unions inside filters and intersects dimensions',()=>{
+  assert.deepEqual(selectBatch(items).map(r=>r.id),rows.map(r=>r.id));
+  const selected=selectBatch(items,{groups:['main','conditional'],characters:['bori','mungchi'],
+    from:{C:1,P:1,L:1},to:{C:1,P:1,L:15}});
+  assert.equal(selected.length,9);
+  assert.equal(selected.reduce((sum,r)=>sum+r.content.frames.length,0),85);
+  assert.equal(selectBatch(items,{from:{C:2}}).length,0);
+  assert.throws(()=>selectBatch(items,{from:{L:5},to:{L:4}}));
+  const loose=items.find(x=>x.L==null);
+  assert.ok(!selectBatch(items,{from:{L:1}}).includes(loose));
+  assert.ok(selectBatch(items,{from:{L:1},unplaced:true}).includes(loose));
+});
+test('AI batch accepts a subset, rejects duplicate, stale and invalid edits without touching input',()=>{
+  const draft=emptyDraft(),doc=batchDocument(items.slice(0,2));
+  const run=x=>importBatch(x,items,draft,entry,parseVNJSON,()=> 'test');
+  assert.equal(run(doc).ids.length,0);
+  const updated=clone(doc);
+  updated.scenes[0].frames[0].text='새 대본';
+  const result=run(updated);
+  assert.deepEqual(result.ids,[items[0].id]);
+  assert.equal(result.candidate.entries[0].frames[0].frame.text,'새 대본');
+  assert.throws(()=>run({...updated,scenes:[updated.scenes[0],updated.scenes[0]]}),/중복/);
+  const stale=clone(updated);stale.scenes[1].revision='stale';
+  assert.throws(()=>run(stale),/변경된/);
+  updated.scenes[1].frames=[];
+  assert.throws(()=>run(updated),/최소/);
+  assert.deepEqual(draft,emptyDraft());
+});
+test('blank optional VN properties fall back to existing narration and dialogue',()=>{
+  assert.deepEqual(parseVNJSON('[{"who":"cmd","text":"가자","effects":"","type":null},{"type":"narration","text":"눈을 떴다."}]').frames,
+    [{who:'cmd',text:'가자'},{who:'narr',type:'narration',text:'눈을 떴다.'}]);
+});
+test('local presentation changes preserve guards and camp gains, and respect version boundaries',()=>{
+  const r=items.find(x=>x.group==='camp'),original=appCatalog.get('narrative-scene',r.id);
+  const after=clone(r.content);
+  after.frames[0].text='새 대사';
+  after.camp.choices[0].gain=999;
+  const event={catalog:appCatalog.contentHash,history:[{changes:[{id:r.id,after}]}]};
+  const local=localVNProduct(appCatalog,event).get('narrative-scene',r.id);
+  assert.equal(local.data.frames[0].text,'새 대사');
+  assert.notEqual(original.data.frames[0].text,'새 대사');
+  assert.deepEqual(local.data.condition,original.data.condition);
+  assert.equal(local.data.camp.choices[0].gain,original.data.camp.choices[0].gain);
+  assert.equal(localVNProduct(appCatalog,{...event,catalog:'old'}),appCatalog);
+  after.frames[0].options=[{}];assert.throws(()=>localVNProduct(appCatalog,event));
+});

@@ -81,6 +81,12 @@ export function parseVNJSON(source,{single=false,resolveSpeaker=x=>x}={}){
   for(const [i,f] of scene.frames.entries()){
     const fail=msg=>{throw Error((i+1)+'번째 컷 · '+msg);};
     if(!f||typeof f!=='object'||Array.isArray(f))fail('컷은 JSON 객체여야 합니다.');
+    for(const k of ['type','effects','emphasis','blackout','expression','visual']){
+      if(f[k]==null||f[k]==='')delete f[k];
+    }
+    if(f.visual&&typeof f.visual==='object'){
+      for(const k of ['background','cg','cgMotion','cgMotionPresentation','actors'])if(f.visual[k]==null||f.visual[k]==='')delete f.visual[k];
+    }
     if(Object.hasOwn(f,'speaker')){
       if(Object.hasOwn(f,'who'))fail('who와 speaker 중 하나만 사용하세요.');
       f.who=resolveSpeaker(f.speaker);delete f.speaker;
@@ -94,6 +100,7 @@ export function parseVNJSON(source,{single=false,resolveSpeaker=x=>x}={}){
     if(Object.hasOwn(f,'effects')){
       if(!Array.isArray(f.effects)||f.effects.length>8)fail('effects는 최대 8개의 배열입니다.');
       for(const x of f.effects){
+        if(x&&typeof x==='object')for(const k of ['intensity','scale','direction','duration'])if(x[k]==null||x[k]==='')delete x[k];
         if(!effect.fields.type.values.includes(x?.type))fail('알 수 없는 효과');
         if(!x.target||typeof x.target!=='string')fail('효과 대상 target이 필요합니다.');
         if(x.duration!==undefined&&(!Number.isInteger(x.duration)||x.duration<50||x.duration>3000))fail('duration은 50~3000ms 정수입니다.');

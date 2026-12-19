@@ -26,3 +26,12 @@
 #labToolbar #jsonEditor button{font-size:13px;min-height:44px}
 #labToolbar #jsonApply{background:#cae6ff;color:#12243b;font-weight:700}
 #labToolbar #jsonMessage.error{color:#ffb7b7}
+#batch summary,#historyPanel summary{cursor:pointer;line-height:2;font-weight:700}
+#batch .checklist{display:flex;flex-wrap:wrap;gap:0 12px;max-height:14rem;overflow:auto}
+#batch .checklist label,#batch label.check{flex-direction:row;align-items:center;min-height:32px;margin:0}
+#batch input[type=checkbox]{width:17px;height:17px}
+#batchRange{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}
+#batchRange input{min-width:0;width:100%;box-sizing:border-box;background:#101923;color:white;border:1px solid #526684;padding:8px}
+#batch #batchText{font:13px/1.45 monospace;white-space:pre;overflow:auto}
+#batch #batchLive,#historyPanel #liveCurrent{background:#c9eaff;color:#122236}
+#batch #batchCount{color:#94dcff;font-weight:700}

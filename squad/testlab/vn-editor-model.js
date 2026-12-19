@@ -120,3 +120,61 @@ export function replaceVNContent(entry,content,beatKey,makeId){
   });
   return next;
 }
+
+// The campaign uses global L numbers. A lower bound is not a guaranteed occurrence.
+export function batchRows(rows,entryFor,worldOf){
+  return rows.map((r,i)=>{
+    const cs=conjunction(r.def.data.condition);
+    const metric=(kind,op)=>cs.find(x=>x.kind==='compare'&&x.metric.kind===kind&&x.op===op)?.value;
+    const L=r.L??metric('max-cleared-level','gte')??null;
+    const endL=metric('max-cleared-level','lte')??L;
+    const cast=new Set(r.character?[r.character]:[]);
+    const content=preview(r.def,entryFor(r.id));
+    for(const f of content.frames){
+      if(f.who!=='narr')cast.add(f.who);
+      for(const a of f.visual?.actors??[])cast.add(a.who);
+    }
+    return {id:r.id,order:i+1,group:r.group,C:metric('trigger-cycle','eq')??1,
+      P:L?worldOf(L)+1:null,L,endL,endP:endL?worldOf(endL)+1:null,
+      variable:r.group!=='main',cast:[...cast],content};
+  });
+}
+export function selectBatch(items,{groups=[],characters=[],from={},to={},unplaced=false}={}){
+  for(const k of ['C','P','L'])if((from[k]??0)>(to[k]??Infinity))throw Error(k+' 시작이 종료보다 큽니다.');
+  return items.filter(r=>{
+    if(groups.length&&!groups.includes(r.group))return false;
+    if(characters.length&&!characters.some(x=>r.cast.includes(x)))return false;
+    return ['C','P','L'].every(k=>{
+      if(from[k]==null&&to[k]==null)return true;
+      if(r[k]==null)return unplaced;
+      return (r['end'+k]??r[k])>=(from[k]??0)&&r[k]<=(to[k]??Infinity);
+    });
+  });
+}
+// Change detector for AI round trips. The full scene is compared again on application.
+const revision=content=>{
+  let v=2166136261;
+  for(const ch of canonical(content))v=Math.imul(v^ch.codePointAt(0),16777619);
+  return (v>>>0).toString(16);
+};
+export function batchDocument(items){
+  return {format:'vn-scenes-v1',scenes:items.map(({content,...meta})=>({...meta,revision:revision(content),frames:content.frames,...(content.camp?{camp:content.camp}:{})}))};
+}
+export function importBatch(doc,items,draft,entry,parse,makeId){
+  if(doc?.format!=='vn-scenes-v1'||!Array.isArray(doc.scenes)||!doc.scenes.length)throw Error('vn-scenes-v1 형식의 scenes 배열이 필요합니다.');
+  const byId=new Map(items.map(r=>[r.id,r])),seen=new Set(),updates=new Map();
+  for(const scene of doc.scenes){
+    const id=scene?.id,r=byId.get(id);
+    if(!r||seen.has(id))throw Error('미등록 또는 중복 ID · '+id);
+    seen.add(id);
+    if(scene.revision!==revision(r.content))throw Error('내보낸 뒤 변경된 장면 · '+id);
+    const {order,group,C,P,L,endL,endP,variable,cast,revision:rev,id:key,...source}=scene;
+    try{
+      const content=parse(JSON.stringify(source));
+      if(equal(content.frames,r.content.frames)&&equal(content.camp??r.content.camp,r.content.camp))continue;
+      const next=replaceVNContent(entry(id),content,null,makeId);
+      updates.set(id,next);
+    }catch(e){throw Error(id+' · '+e.message);}
+  }
+  return {ids:[...updates.keys()],candidate:validateDraft({...draft,entries:[...draft.entries.filter(e=>!updates.has(e.id)),...updates.values()]})};
+}

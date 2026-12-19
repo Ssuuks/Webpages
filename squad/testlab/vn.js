@@ -1,6 +1,7 @@
 // Product replay, isolated editor drafts. Never boot the game or write its save.
+import {selectVNVisual} from '../assets/vn-player.js';
 import {WHO} from '../assets/story.js';
-import {appCatalog} from '../assets/app/catalog.js';
+import {publishedCatalog as appCatalog,localVNProduct,VN_LOCAL_KEY} from '../assets/app/catalog.js';
 import {narrativeSceneId,scenePresentationList} from '../assets/domain/scene.js';
 import {defaults} from '../assets/store.js';
 import {createStoryView} from '../assets/storyview.js';
@@ -12,7 +13,7 @@ import {compileCatalog} from '../assets/catalog/compile.js';
 import {walletSchemas} from '../assets/catalog/wallet-data.js';
 import {rosterSchemas} from '../assets/catalog/roster-data.js';
 import {narrativeContracts,parseVNJSON,vnSceneJSON} from '../assets/catalog/narrative-data.js';
-import {replaceVNContent,DRAFT_KEY,clone,equal,timeline,emptyDraft,newEntry,changed,status,preview,mergeDraft,validateDraft,baseFrames,placementOf,proposedDefinition} from './vn-editor-model.js';
+import {batchRows,selectBatch,batchDocument,importBatch,replaceVNContent,DRAFT_KEY,clone,equal,timeline,emptyDraft,newEntry,changed,status,preview,mergeDraft,validateDraft,baseFrames,placementOf,proposedDefinition} from './vn-editor-model.js';
 const $=id=>document.getElementById(id);
 const defs=appCatalog.list('narrative-scene');
 const rows=timeline(defs,appCatalog.list('mate'),{lastLevel:C1_LEVELS,raidAt:RAID_AT,worldOf});
@@ -43,7 +44,10 @@ function validateAgainstCatalog(d){
   const entries=new Map(d.entries.filter(e=>status(e,byId.get(e.id)?.def)==='pending'&&changed(e)).map(e=>[e.id,e]));
   if(!entries.size)return;
   for(const e of entries.values())for(const {frame:f} of e.frames){
-    if(!speakers.has(f.who)||f.options||f.visual?.background&&!backgrounds.has(f.visual.background)||f.visual?.cg&&!cgs.has(f.visual.cg)||f.visual?.actors?.some(a=>!art.has(actorKey(a))))throw Error('미등록 화자/연출: '+e.id);
+    for(const fx of f.effects??[]){
+      if(!['speaker','scene','background'].includes(fx.target)&&!f.visual?.actors?.some(a=>a.who===fx.target))throw Error(e.id+' · 효과 대상 확인 · '+fx.target);
+    }
+    if(f.visual?.cgMotion&&!motionKeys.has(f.visual.cgMotion)||!speakers.has(f.who)||f.options||f.visual?.background&&!backgrounds.has(f.visual.background)||f.visual?.cg&&!cgs.has(f.visual.cg)||f.visual?.actors?.some(a=>!art.has(actorKey(a))))throw Error('미등록 화자/연출: '+e.id);
   }
   compileCatalog({schemaVersion:appCatalog.schemaVersion,rulesVersion:appCatalog.rulesVersion,profile:appCatalog.profile,definitions:appCatalog.definitions.map(d=>entries.has(d.id)?{...d,data:proposedDefinition(entries.get(d.id))}:d)},
     {schemas:{...walletSchemas,...rosterSchemas,...narrativeContracts.schemas},variables:narrativeContracts.variables});
@@ -181,6 +185,17 @@ function drawDirection(frame,enabled){
     if(v==='dialogue'&&f.who==='narr')f.who='cmd';
     if(v==='narration')f.who='narr';
   });
+  if(selectVNVisual(frame.visual,frame.who)?.actors?.length===1&&!frame.visual.cg){
+    const actor=selectVNVisual(frame.visual,frame.who).actors[0].who;
+    const solo=x=>x.type==='zoom'&&[actor,'speaker'].includes(x.target);
+    const zoom=frame.effects?.find(solo);
+    field(box,'단독 인물 확대',{off:'없음','1.05':'1.05배','1.15':'1.15배','1.25':'1.25배'},zoom?String(zoom.scale??(zoom.intensity==='strong'?1.15:1.05)):'off',(f,v)=>{
+      const other=(f.effects??[]).filter(x=>!solo(x));
+      if(v!=='off'&&other.length>=8){alert('효과는 최대 8개입니다.');return;}
+      f.effects=other;
+      if(v!=='off')f.effects.push({type:'zoom',target:actor,scale:Number(v),duration:350});
+    });
+  }
   if(kind==='center_text'){
     field(box,'크기',{normal:'장면 전환',large:'효과음'},frame.emphasis?'large':'normal',(f,v)=>{f.emphasis=v==='large';f.blackout=!f.emphasis;});
     field(box,'암전',{yes:'켜기',no:'끄기'},(frame.blackout??!frame.emphasis)?'yes':'no',(f,v)=>f.blackout=v==='yes');
@@ -324,7 +339,10 @@ function processJSON(action){
     for(const [i,f] of content.frames.entries()){
       const bad=msg=>{throw Error((i+1)+'번째 컷 · '+msg);};
       if(!speakers.has(f.who))bad('미등록 화자 '+f.who);
-      if(f.visual?.cgMotion&&!motionKeys.has(f.visual.cgMotion))bad('미등록 CG 모션');
+      for(const fx of f.effects??[]){
+      if(!['speaker','scene','background'].includes(fx.target)&&!f.visual?.actors?.some(a=>a.who===fx.target))throw Error(e.id+' · 효과 대상 확인 · '+fx.target);
+    }
+    if(f.visual?.cgMotion&&!motionKeys.has(f.visual.cgMotion))bad('미등록 CG 모션');
       for(const fx of f.effects??[]){
         if(!['speaker','scene','background'].includes(fx.target)&&!f.visual?.actors?.some(a=>a.who===fx.target))bad('효과 대상 확인 · '+fx.target);
       }
@@ -339,6 +357,168 @@ function processJSON(action){
   }catch(e){jsonMessage('초안 유지 · '+e.message,true);}
 }
 for(const action of ['Format','Check','Apply','Play'])$('json'+action).onclick=()=>processJSON(action.toLowerCase());
+const groups={main:'메인·확정 합류',conditional:'조건부',bond:'인연',daily:'일상',camp:'모닥불',other:'기타'};
+const allRows=()=>batchRows(rows,entryFor,worldOf);
+function checks(root,choices){
+  for(const [id,title] of choices){
+    const label=document.createElement('label'),box=document.createElement('input');
+    box.type='checkbox';box.value=id;label.append(box,title);$(root).append(label);
+  }
+}
+checks('batchGroups',Object.entries(groups));
+checks('batchCast',[...new Set(allRows().flatMap(r=>r.cast))].map(x=>[x,name(x)]).sort((a,b)=>a[1].localeCompare(b[1],'ko')));
+for(const side of ['from','to'])for(const key of ['C','P','L']){
+  const label=document.createElement('label'),input=document.createElement('input');
+  label.textContent=key+(side==='from'?' 시작':' 종료');
+  input.type='number';input.min=1;input.placeholder='전체';input.id=side+key;
+  label.append(input);$('batchRange').append(label);
+}
+const marked=id=>[...$(id).querySelectorAll(':checked')].map(x=>x.value);
+function limits(side){
+  const data={};
+  for(const key of ['C','P','L']){
+    const field=$(side+key);
+    if(!field.validity.valid)throw Error(key+' 범위는 1 이상의 정수입니다.');
+    if(field.value)data[key]=Number(field.value);
+  }
+  return data;
+}
+function selection(){
+  return selectBatch(allRows(),{groups:marked('batchGroups'),characters:marked('batchCast'),
+    from:limits('from'),to:limits('to'),unplaced:$('includeLoose').checked});
+}
+function counts(){
+  try{
+    const found=selection();
+    $('batchCount').textContent=found.length+' / '+rows.length+'장면 · '+found.reduce((s,r)=>s+r.content.frames.length,0)+'컷 · 시점 가변 '+found.filter(x=>x.variable).length+'장면';
+  }catch(e){$('batchCount').textContent=e.message;}
+}
+$('batch').ontoggle=counts;
+$('batch').onchange=e=>{if(e.target.tagName==='INPUT')counts();};
+$('batchReset').onclick=()=>{for(const input of $('batch').querySelectorAll('input')){input.checked=false;input.value=input.type==='checkbox'?input.value:'';}counts();};
+function downloadJSON(file,data){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=file;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+const bulk=$('batchText');
+function report(id,message,error=false){$(id).textContent=message;$(id).classList.toggle('error',error);}
+function makeBatch(){
+  const found=selection();
+  if(!found.length)throw Error('선택한 범위에 장면이 없습니다.');
+  return JSON.stringify(batchDocument(found),null,2);
+}
+function showBatch(raw){
+  bulk.value=raw;
+  report('batchNotice','입력 내용은 적용 전입니다. 장면 ID와 revision을 유지하세요.');
+}
+$('batchPrepare').onclick=()=>{try{showBatch(makeBatch());}catch(e){report('batchNotice',e.message,true);}};
+$('batchDownload').onclick=()=>{try{downloadJSON('VN-scenes.json',makeBatch());}catch(e){report('batchNotice',e.message,true);}};
+$('batchCopy').onclick=async()=>{
+  try{if(!bulk.value)showBatch(makeBatch());await navigator.clipboard.writeText(bulk.value);report('batchNotice','입력창 JSON을 복사했습니다.');}
+  catch(e){bulk.focus();bulk.select();report('batchNotice',bulk.value?'선택된 내용을 직접 복사하세요.':e.message,true);}
+};
+$('batchPaste').onclick=async()=>{
+  try{const raw=await navigator.clipboard.readText();if(!raw.trim())throw Error();showBatch(raw);}
+  catch{bulk.focus();bulk.select();report('batchNotice','Ctrl+V 또는 기기 붙여넣기를 사용하세요.');}
+};
+$('batchOpen').onclick=()=>$('batchFile').click();
+$('batchFile').onchange=async()=>{
+  const file=$('batchFile').files[0];$('batchFile').value='';if(!file)return;
+  try{showBatch(await file.text());}catch(e){report('batchNotice',e.message,true);}
+};
+bulk.oninput=()=>report('batchNotice','입력 변경 · 적용 전');
+function readHistory(){
+  const raw=localStorage.getItem(VN_LOCAL_KEY);
+  return raw?JSON.parse(raw):{catalog:appCatalog.contentHash,history:[]};
+}
+function drawHistory(){
+  try{
+    const log=readHistory();$('liveLog').replaceChildren();
+    $('archivePrevious').hidden=log.catalog===appCatalog.contentHash;
+    if(log.catalog!==appCatalog.contentHash)throw Error('제품 대본이 달라 기존 적용은 중지됐습니다. 전후 기록을 저장한 뒤 새 이력을 시작하세요.');
+    for(const item of log.history.slice(-10).reverse()){
+      const details=document.createElement('details'),summary=document.createElement('summary');
+      summary.textContent=new Date(item.time).toLocaleString('ko-KR')+' · '+item.action+' '+item.changes.length+'장면';
+      details.append(summary);
+      details.ontoggle=()=>{
+        if(details.open&&details.childElementCount===1){
+          const p=document.createElement('p');p.textContent=item.changes.map(x=>x.id+' · '+x.before.frames.length+' → '+x.after.frames.length+'컷').join('\n');details.append(p);
+        }
+      };
+      $('liveLog').append(details);
+    }
+  }catch(e){report('liveStatus',e.message,true);}
+}
+$('archivePrevious').onclick=()=>{
+  try{
+    const old=readHistory();
+    if(old.catalog===appCatalog.contentHash)return;
+    localStorage.setItem(VN_LOCAL_KEY+':archive:'+old.catalog+':'+Date.now(),JSON.stringify(old));
+    localStorage.removeItem(VN_LOCAL_KEY);
+    drawHistory();report('liveStatus','이전 이력을 브라우저에 보관했습니다. 새 버전에서 다시 적용하세요.');
+  }catch(e){report('liveStatus',e.message,true);}
+};
+function applyLocal(candidate,ids,undo=false){
+  const record=readHistory();
+  if(!undo&&(!storageOK||localStorage.getItem(DRAFT_KEY)!==lastSaved))throw Error('다른 탭 변경 또는 저장소 오류');
+  if(record.catalog!==appCatalog.contentHash)throw Error('다른 버전의 기록입니다. 전후 기록을 먼저 저장하세요.');
+  const base=new Map();
+  for(const b of record.history)for(const x of b.changes)base.set(x.id,x.after);
+  const changes=[];
+  function add(id,after){
+    const before=base.get(id)??preview(byId.get(id).def);
+    if(!equal(before,after))changes.push({id,before,after});
+  }
+  if(undo){
+    const previous=record.history.at(-1);
+    if(!previous)throw Error('적용 기록이 없습니다.');
+    for(const x of previous.changes)add(x.id,x.before);
+  }else{
+    validateAgainstCatalog(candidate);
+    for(const id of ids){
+      const d=byId.get(id)?.def,e=candidate.entries.find(x=>x.id===id);
+      if(!d||e&&status(e,d)!=='pending')throw Error('원본 충돌 · '+id);
+      const content=preview(d,e);
+      parseVNJSON(vnSceneJSON(content));
+      add(id,content);
+    }
+  }
+  if(!changes.length)return 0;
+  record.history.push({version,time:new Date().toISOString(),action:undo?'되돌림':'적용',changes});
+  localVNProduct(appCatalog,record);
+  localStorage.setItem(VN_LOCAL_KEY,JSON.stringify(record));
+  drawHistory();
+  return changes.length;
+}
+function applyMessage(n){return n?'본편 '+n+'장면 적용 · 본편 새로고침 후 확인 · 전후 기록 저장됨':'이 브라우저 본편과 동일합니다.';}
+for(const key of ['liveCurrent','liveAll','liveUndo','liveHistory'])$(key).onclick=()=>{
+  try{
+    if(key==='liveHistory'){downloadJSON('VN-history.json',JSON.stringify(readHistory(),null,2));return;}
+    const ids=key==='liveCurrent'?[current()?.id]:draft.entries.filter(changed).map(x=>x.id);
+    const n=applyLocal(draft,ids,key==='liveUndo');
+    report('liveStatus',applyMessage(n)+(key==='liveUndo'?' 편집 초안은 유지됩니다.':''));
+  }catch(e){report('liveStatus','적용 중단 · '+e.message,true);}
+};
+function processBatch(action){
+  try{
+    if(action!=='batchCheck'&&(!storageOK||localStorage.getItem(DRAFT_KEY)!==lastSaved))throw Error('다른 탭 변경 또는 저장소 오류');
+    const doc=JSON.parse(bulk.value);
+    const {candidate,ids}=importBatch(doc,allRows(),draft,id=>{
+      const def=byId.get(id).def,old=entryFor(id);
+      if(old&&status(old,def)!=='pending')throw Error('기존 초안 충돌');
+      return old??newEntry(def,version);
+    },s=>parseVNJSON(s,{resolveSpeaker}),id);
+    validateAgainstCatalog(candidate);
+    const summary=doc.scenes.length+'장면 중 초안 변경 '+ids.length+'개';
+    if(action==='batchCheck'){report('batchNotice',summary+' · 오류 없음 · 적용 전');return;}
+    const live=action==='batchLive'?applyMessage(applyLocal(candidate,doc.scenes.map(s=>s.id))):'초안에 적용했습니다.';
+    draft=candidate;save();drawBeat();drawPlacement();counts();
+    report('batchNotice',summary+' · '+live);
+  }catch(e){report('batchNotice','일괄 처리 중단 · '+e.message,true);}
+}
+for(const key of ['batchCheck','batchImport','batchLive'])$(key).onclick=()=>processBatch(key);
+drawHistory();
 function payload(){return JSON.stringify({...draft,entries:draft.entries.filter(changed)},null,2);}
 $('download').onclick=()=>{const url=URL.createObjectURL(new Blob([payload()],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='squad-vn-review-'+version.product+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(payload());$('status').textContent='변경사항 JSON 복사 완료';}catch{$('status').textContent='복사 실패 · JSON 내보내기를 사용하세요.';}};
