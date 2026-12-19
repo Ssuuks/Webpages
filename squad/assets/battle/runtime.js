@@ -307,7 +307,7 @@ function runtime(cfg, content, st0, l20, ports) {
   const S = { st: st0, l2: l20 };
   let busy = false, broken = null, cues = [], tickFacts = [], followups = [], eventsThisTick = 0, result = null;
   const sqDef = initialSquad(cfg, content);
-  const encounterHpScale = cfg.mode.growthV3 === undefined ? 1 : BA.growthEncounterScale(content, cfg.mode.growthV3);
+  const encounterHpScale = cfg.mode.growthV3 === undefined ? 1 : BA.growthEncounterScale(content, cfg.mode.growthV3, defOf(content,cfg.squad,'bsquad').weapon);
   const nsOf = id => id.slice(0, id.indexOf(':'));
   const ctx = {
     get st() { return S.st; }, get l2() { return S.l2; }, cfg, content, sqDef, encounterHpScale,

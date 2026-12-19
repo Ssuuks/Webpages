@@ -72,7 +72,8 @@ test('CG-04: same frozen B regardless of start, weapon, and grade; convert origi
   const alt=fixture(true,1,{start:170,fire:3,weapon:'shotgun'}).checkpoint().battle;
   assert.equal(cp.config.mode.growthV3,alt.config.mode.growthV3);
   assert.equal(cp.config.mode.growthV3,Math.round(prepareLevel(1).par));
-  const ratio=growthEncounterScale(C,cp.config.mode.growthV3);
+  const defaultWeapon=C.battle.require('bsquad',cp.config.squad).data.weapon;
+  const ratio=growthEncounterScale(C,cp.config.mode.growthV3,defaultWeapon);
   // Spawned rows are empty at t=0 on some levels; activate the actual runtime arena and a paired opening wave.
   const withRow=source=>{
     const config=structuredClone(source.config);
