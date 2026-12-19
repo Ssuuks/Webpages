@@ -543,7 +543,7 @@ body:has(:is(#scrLanding,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLo
 #scrResult #resStats div{font-size:14px;line-height:1.4;align-items:baseline}
 #scrResult #resStats b{font-size:16px}
 #scrResult #resStats .res-reward b{font-size:18px}
-/* 마을 기능 탭(작전본부 · 훈련소 · 모닥불 · 행정부 안 어디서나 같은 모양): 묶음 이름은 캡션, 탭은 같은 보조 버튼에 라벨 14 · 한 줄 */
+/* 마을 기능 탭(작전본부 · 훈련소 · 모닥불 안 어디서나 같은 모양): 묶음 이름은 캡션, 탭은 같은 보조 버튼에 라벨 14 · 한 줄 */
 .village-tabs>b{font:700 14px/1.3 system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif;color:#c3cde0}
 /* (선택자가 길어 보이는 건 위 보조 버튼 규칙보다 앞서기 위해서 — 같은 버튼, 글자 크기·줄만 다름) */
 :is(#scrLevels,#scrHero,#scrSocial,#scrLog,#scrSet,#scrNotes):not(.field-screen)>.sheet>.village-tabs>.village-tab-list>.btn.small[type]{font-size:14px;white-space:nowrap;padding-inline:4px}
@@ -552,7 +552,7 @@ body:has(:is(#scrLanding,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLo
 #scrLevels .story-row .btn::before{width:20px;height:20px;margin-right:0}
 /* 모닥불의 인연 단계는 동료 화면과 같은 칸 */
 #scrSocial .ux-bond-stage{border:9px solid transparent;border-image:url("./ux-r-art/ux-r-navy-panel-v01.webp") 36 fill stretch;background:none;padding:4px 6px;min-height:50px;box-shadow:none;color:var(--std-text);font:700 14px/1.3 var(--body)}
-/* 마을 첫 화면의 기능 묶음 4개(작전본부 · 훈련소 · 모닥불 · 행정부): 같은 보조 버튼(48 · 16/700 · 가운데 · 한 줄).
+/* 마을 첫 화면의 기능 묶음 3개(작전본부 · 훈련소 · 모닥불): 같은 보조 버튼(48 · 16/700 · 가운데 · 한 줄).
    아이콘 칸(40px)이 비어 글자가 좁은 첫 칸에 들어가 '작전본/부'로 꺾이던 것도 함께 해소. 출격 · 메뉴는 그대로. */
 #scrTown[data-static-village] #townFacilityList .town-service-button{
   display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;
@@ -562,6 +562,7 @@ body:has(:is(#scrLanding,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLo
 }
 #scrTown[data-static-village] #townFacilityList .town-service-button:disabled{border-image-source:url("./ui/buttons/button-compact-disabled.png");color:#c3cde0;opacity:1}
 #scrTown[data-static-village] #townFacilityList{gap:8px}
+#scrTown[data-static-village] #townFacilityList [data-group="social"]:last-child{grid-column:1/-1}
 
 /* Preserve whole Korean navigation labels; wrap tabs, never split their words. */
 .village-tabs>b,.village-tab-list button,#townFacilityList .town-service-button{word-break:keep-all}

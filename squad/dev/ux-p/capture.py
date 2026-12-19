@@ -286,6 +286,9 @@ def scenario(browser, base, width, height, css=None):
         clear_notices()
         shot("village", "#scrTown")
         for group, name, sel in (("social", "social", "#scrSocial"), ("administration", "admin", "#scrDeco")):
+            # A historical before capture can still have the fourth group.
+            if group == "administration" and not page.locator('[data-group="administration"]').count():
+                continue
             tap(f'[data-group="{group}"]')
             page.locator(sel).wait_for(state="visible")
             page.wait_for_timeout(300)

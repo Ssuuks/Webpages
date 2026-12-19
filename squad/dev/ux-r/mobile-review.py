@@ -215,7 +215,7 @@ with sync_playwright() as pw:
     expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
     expect(page.locator("#townWorld")).to_be_visible()
     assert page.evaluate("window.__squad.data.maxL")==16
-    assert page.locator("#townFacilityList button").evaluate_all("els=>els.map(el=>el.dataset.group)")==["operations","training","social","administration"]
+    assert page.locator("#townFacilityList button").evaluate_all("els=>els.map(el=>el.dataset.group)")==["operations","training","social"]
     expect(page.locator("#townOverview")).to_have_count(0)
     # The village smoke uses a new page/context after closing the title fixtures.
     notice = page.locator("#scrNotice")
@@ -233,12 +233,9 @@ with sync_playwright() as pw:
     tap('#scrSocial [data-village-tab="daily"]')
     expect(page.locator('#scrSocial [data-village-tab="daily"]')).to_have_attribute("aria-current","page")
     tap('#scrSocial [data-back="title"]')
-    tap('[data-group="administration"]')
-    expect(page.locator("#scrDeco")).to_be_visible()
-    expect(page.locator('#scrDeco [data-village-tab="guard"]')).to_have_count(0)
-    expect(page.locator('#scrDeco [data-village-tab="pet"]')).to_have_count(0)
+    expect(page.locator('#townFacilityList [data-group="administration"]')).to_have_count(0)
+    expect(page.locator("#scrDeco")).to_be_hidden()
     expect(page.locator("#decoSlots")).to_have_count(0)
-    tap('#scrDeco [data-back="title"]')
     # Returning to town replays the skipped after-scene from the fixture.
     # The open VN is expected over the town screen; finish it with the real
     # next button before entering the operations center.

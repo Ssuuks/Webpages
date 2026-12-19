@@ -6,19 +6,22 @@ import {UI_OWNER_COMMANDS} from '../../assets/app/commands.js';
 import {createGame,legacyView} from '../../assets/app/game.js';
 import {appCatalog} from '../../assets/app/catalog.js';
 
-test('four stable village groups; unlock adds internal tabs only',()=>{
+test('three stable village groups; unlock adds internal tabs only',()=>{
  const d=legacyView(appCatalog,createGame(appCatalog));
  const groups=flags=>villageGroups(d,flags);
  const ids=flags=>groups(flags).map(x=>x.id);
  assert.deepEqual(ids({settled:false,guardOpen:true,petOpen:true}),[]);
- assert.deepEqual(ids({settled:true}),['operations','training','social','administration']);
+ assert.deepEqual(ids({settled:true}),['operations','training','social']);
  const unlocked={settled:true,guardOpen:true,petOpen:true,endlessMapOpen:true};
  assert.deepEqual(ids(unlocked),ids({settled:true}));
  const tabs=(id,flags)=>groups(flags).find(x=>x.id===id).tabs.map(x=>x.id);
  assert.deepEqual(tabs('operations',{settled:true}),['levels','past','log']);
  assert.deepEqual(tabs('training',{settled:true}),['hero','upg','ammo']);
  assert.deepEqual(tabs('social',{settled:true}),['bond','daily']);
- assert.deepEqual(tabs('administration',unlocked),['deco','roll','guard','fort','pet']);
+ assert.deepEqual(tabs('operations',unlocked).filter(x=>['guard','fort','pet'].includes(x)),['guard','fort','pet']);
+ assert.deepEqual(tabs('operations',{settled:true,guardOpen:true}).slice(-2),['guard','fort']);
+ assert.deepEqual(tabs('operations',{settled:true,petOpen:true}).slice(-1),['pet']);
+ assert.ok(!villageMenus(d,unlocked).some(x=>['deco','roll'].includes(x.id)));
  assert.ok(tabs('operations',unlocked).includes('dawn'));
  assert.equal(villageMenus(d,{settled:true}).find(x=>x.id==='ammo').only,'ammo');
 });
