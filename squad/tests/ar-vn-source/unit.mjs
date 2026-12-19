@@ -55,7 +55,7 @@ test('approved spoken lines survive parsing and cmd never receives a portrait sl
  has('mungchi','오늘 안내를 맡은…');
  has('fox','안내한다며.');
  assert.ok(frames.every(f=>!(f.visual.actors??[]).some(a=>a.who==='cmd')));
- assert.deepEqual(frames.filter(f=>f.visual.cg==='prologue-awakening'&&Object.hasOwn(VN_STILLS,f.who)).map(f=>f.who),['mungchi']);
+ assert.deepEqual(frames.filter(f=>f.visual.cg==='prologue-awakening'&&Object.hasOwn(VN_STILLS,f.who)).map(f=>f.who),['mungchi','mungchi']);
  for(const f of frames)if(f.who!=='cmd'&&Object.hasOwn(VN_STILLS,f.who)&&f.visual.cg!=='prologue-awakening')assert.ok(f.visual.actors.some(a=>a.who===f.who),f.who+': '+f.text);
 });
 test('scenario production notes stay out of runtime dialogue while neighboring narration remains',()=>{
@@ -106,8 +106,8 @@ test('all generated frame text is free of authored production instructions',()=>
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
  assert.equal(opening[0].visual.background,'black');
- assert.deepEqual(opening.slice(1,3).map(frame=>frame.visual),[{cg:'prologue-awakening'},{cg:'prologue-awakening'}]);
- assert.equal(opening[3].visual.background,'camp');
+ assert.deepEqual(opening.slice(1,4).map(frame=>frame.visual),Array.from({length:3},()=>({cg:'prologue-awakening'})));
+ assert.ok(opening.slice(4).every(frame=>frame.visual.background==='p01-dawn'));
  assert.deepEqual(opening.at(-1).visual.actors,[]);
  const blocked=[
   '미편성·미보유 시에도 목격 내용을 전달받아 성립하는 대안 적용',
@@ -217,4 +217,15 @@ test('P03 L15 stages the approved encounter before the battle and outcome before
  assert.deepEqual(outcome.frames.map(f=>f.text),['통로와 방어 장비는 확보했지만 도시는 아직 폐허 속에 있다. 금관 파괴와 최종 결착은 일어나지 않았다.']);
  assert.match(returnScene.frames[0].text,/방어 장비와 자재를 확보하고 귀환/);
  assert.ok(outcome.priority<returnScene.priority);
+});
+
+test('the Mungchi WebP is staged once, on the matching acquisition story line',()=>{
+ const defs=productNarrativeDefinitions();
+ const frames=defs.flatMap(d=>d.data.frames.filter(f=>f.visual?.cgMotion==='mungchi-join-motion').map(f=>[d.id,f]));
+ assert.equal(frames.length,1);
+ assert.equal(frames[0][0],'narrative-scene:join_mungchi');
+ assert.equal(frames[0][1].who,'mungchi');
+ assert.match(frames[0][1].text,/여기 자리 있어/);
+ assert.equal(frames[0][1].visual.actors[0].art,'clean:mungchi');
+ assert.equal(frames[0][1].visual.cgMotionPresentation,'inset');
 });
