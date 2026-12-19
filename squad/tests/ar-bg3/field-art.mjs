@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {BG3_FIELD_FILENAMES,createFieldArt,fieldAlphaBounds,cageHeadBadge} from '../../assets/pix/bg3-field-art.js';
+import {readFileSync} from 'node:fs';
+import {BG3_FIELD_FILENAMES,FIELD_SAW_ART,fieldSawPose,createFieldArt,fieldAlphaBounds,cageHeadBadge} from '../../assets/pix/bg3-field-art.js';
 
 const make = (w,h,rect) => {
   const data=new Uint8ClampedArray(w*h*4);
@@ -38,4 +39,14 @@ test('cage head stays centered, rounded to canvas pixels and entirely above the 
     assert.ok(w*cssPer>=16);
     assert.ok(y+h+3 <= hpTop-2);
   }
+});
+
+test('beveled saw: 128px transparent sprite, offline entry and reduced-motion frame',()=>{
+  const asset=readFileSync(new URL('../../assets/battle-art/env/'+FIELD_SAW_ART,import.meta.url));
+  assert.equal(asset.toString('ascii',1,4),'PNG');
+  assert.deepEqual([asset.readUInt32BE(16),asset.readUInt32BE(20),asset[25]],[128,128,6]);
+  const shell=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
+  assert.ok(shell.includes("'./assets/battle-art/env/"+FIELD_SAW_ART+"'"));
+  assert.equal(new Set(Array.from({length:16},(_,i)=>fieldSawPose((i+.2)/22))).size,16);
+  assert.equal(fieldSawPose(.5,true),0);
 });
