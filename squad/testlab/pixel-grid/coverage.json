@@ -1505,16 +1505,13 @@
         120
       ],
       "sheet": "boss-named-city-king-8x1.png",
-      "pixelArtSha256": "1bf597bfc1aad365a7cfba1d527b323333b81f4ba3708133b0977e1f21e0a68e",
+      "pixelArtSha256": "60e29964a71be17bf8bd92c2bf73f8eae14b2bfc2bfe5b75f94e5334b2e6a04f",
       "source": {
-        "path": "front-advance-action-source.png",
-        "bytes": 1940554,
-        "sha256": "dc68eec8b620684ab6ddcd13c9a400d20c332c36473e67ccd1cb17e3e803df68",
-        "gitBlobSha": "762a21473901ea123cce86fe1423a19c2da7e3a7",
-        "size": [
-          1774,
-          887
-        ]
+        "direction": "front",
+        "kind": "four-legged sprite review candidate",
+        "reference": "squad/art-concepts/bg3-sd-roster-v2/bosses/03-jangchang-v2.png",
+        "referenceCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+        "previousSheetSha256": "1bf597bfc1aad365a7cfba1d527b323333b81f4ba3708133b0977e1f21e0a68e"
       },
       "sourceFrameOrder": [
         1,
@@ -1530,57 +1527,58 @@
         [
           8,
           20,
-          110,
-          115
-        ],
-        [
-          10,
-          21,
-          108,
-          115
-        ],
-        [
-          10,
-          20,
-          108,
-          115
-        ],
-        [
-          8,
-          20,
-          110,
-          107
-        ],
-        [
-          7,
-          22,
           111,
           116
         ],
         [
           8,
-          21,
-          110,
-          109
+          20,
+          109,
+          115
         ],
         [
-          8,
-          21,
-          110,
-          111
-        ],
-        [
-          8,
-          21,
+          7,
+          20,
           110,
           115
+        ],
+        [
+          8,
+          20,
+          109,
+          115
+        ],
+        [
+          8,
+          20,
+          109,
+          115
+        ],
+        [
+          10,
+          20,
+          109,
+          115
+        ],
+        [
+          9,
+          20,
+          109,
+          115
+        ],
+        [
+          8,
+          20,
+          109,
+          116
         ]
       ],
       "distinct": 8,
       "paletteColors": 74,
       "notes": [
-        "common pixel grid; uniform source scale and up to 74 colors shared across the loop; external VFX, old poses and hitboxes not replaced",
-        "draft: gameplay pose/anchor integration and visual review not implied"
+        "eight forward poses with two outer/front and two inner/rear supports; no center appendage",
+        "binary alpha, common source scale, 74-color shared palette; head-color treatment happens in HD3 decoding",
+        "candidate until product visual review; collision and attack poses unaffected by the runtime patch"
       ]
     },
     {

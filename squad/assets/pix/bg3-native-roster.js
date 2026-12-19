@@ -74,6 +74,7 @@ async function pixels(entry){
   for(let i=3;i<data.length;i+=4)if(data[i]!==0&&data[i]!==255)throw new Error('Nonbinary sprite alpha: '+entry.id);
   if (entry.group==='enemy' && entry.id==='grunt') contrastGrunt(data);
   if (entry.group==='boss-mid' && entry.id==='mid-mycelium') clearMyceliumMatte(data,w*8,c,dx,dy);
+  if (entry.group==='boss-named') tintKingCrest(data,w*8,c,dx,dy,entry.id);
   // Record ink, not transparent cell dimensions. Boss projection is defined
   // by the body silhouette; normalizing once keeps every pose the same scale.
   let inkHeight, inkTop, inkBottom;
@@ -201,4 +202,58 @@ export function clearMyceliumMatte(data, stride, cell, dx, dy) {
   }
   for(const [i,r,g,b] of rim)data.set([r,g,b],i);
   return clear.length+fringe.length;
+}
+
+// C01 true-boss head props only. Old and new palettes share the same alpha.
+const KING_CREST_POLYGONS={
+ desert:[[[54,30],[59,27],[65,27],[70,30],[69,32],[68,39],[55,39],[55,32]],[[70,28],[71,25],[74,24],[76,27],[76,30],[74,32],[71,31]]],
+ city:[[[59,26],[60,23],[64,22],[67,23],[69,25],[69,31],[67,34],[59,34],[59,30]]],
+ forest:[[[51,34],[56,29],[60,26],[65,26],[72,31],[75,32],[79,35],[77,39],[68,38],[65,35],[59,35],[55,38],[50,37]]],
+ lava:[[[51,40],[55,32],[60,28],[64,27],[70,31],[73,37],[76,41],[70,42],[62,41],[54,42]]],
+ park:[[[59,36],[60,30],[65,29],[68,25],[72,25],[74,28],[79,27],[81,31],[84,32],[84,37],[80,40],[80,43],[75,43],[69,41],[63,40]]],
+ snow:[[[49,39],[50,33],[49,29],[55,31],[57,29],[58,24],[61,20],[64,23],[66,30],[68,33],[73,31],[73,36],[76,38],[71,41],[64,43],[59,43],[52,43]]],
+};
+function withinKingCrest(p,x,y){
+ let hit=false;
+ for(let i=0,j=p.length-1;i<p.length;j=i++){
+  const [a,b]=p[i],[c,d]=p[j];
+  if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)hit=!hit;
+ }
+ return hit;
+}
+// Translation of the authored head prop in the eight source poses (not camera motion).
+const KING_CREST_POSE={
+ desert:[[0,0],[-3,-2],[0,0],[0,-3],[0,15],[-2,6],[-2,7],[0,6]],
+ city:[[0,0],[-2,0],[-1,0],[-2,0],[-2,0],[0,0],[0,0],[-2,0]],
+ forest:[[0,0],[-2,0],[-3,0],[-3,0],[0,-6],[-2,-6],[-1,-6],[0,-6]],
+ lava:[[0,0],[-1,0],[-2,1],[-1,-2],[-2,16],[-2,6],[-3,0],[-1,-1]],
+ park:[[0,0],[-1,0],[-2,0],[-2,0],[-2,1],[-10,-5],[-7,16],[0,1]],
+ snow:[[0,0],[6,0],[0,0],[-1,-1],[0,6],[0,2],[0,1],[-1,1]],
+};
+export function tintKingCrest(data,stride,cell,dx,dy,id){
+ if(cell!==118||!id.endsWith('-king'))return 0;
+ const name=id.slice(0,-5),shape=Object.hasOwn(KING_CREST_POLYGONS,name)?KING_CREST_POLYGONS[name]:null;
+ if(!shape)return 0;
+ let n=0;
+ for(let f=0;f<8;f++){
+  const [ox,oy]=KING_CREST_POSE[name][f];
+  for(let y=19;y<55;y++)for(let x=47;x<86;x++){
+   if(!shape.some(p=>withinKingCrest(p,x+.5,y+.5)))continue;
+   const i=((dy+y+oy)*stride+f*(stride/8)+dx+x+ox)*4;
+   if(data[i+3]!==255)continue;
+   const r=data[i],g=data[i+1],b=data[i+2],l=.2126*r+.7152*g+.0722*b;
+   if(l<39)continue;
+   if(name==='forest'&&g-b>22)continue; // Gold caps and green moss.
+   if(name==='lava'&&b<g-9)continue; // Brass pipes and metal rim.
+   if(name==='park'&&g>100&&g-b>29&&r-g<95)continue; // Golden star on the flower.
+   if(name==='snow'&&(r<g-14||b-r<17))continue; // Blue cloth below the crystal.
+   if(name==='city'&&(r<111||r-g<14&&b-g<7))continue; // Antenna and dark roof, not the beacon.
+   const v=Math.max(0,Math.min(1,(l-39)/188));
+   data[i]=Math.round(52+124*v);
+   data[i+1]=Math.round(19+78*v);
+   data[i+2]=Math.round(87+147*v);
+   n++;
+  }
+ }
+ return n;
 }
