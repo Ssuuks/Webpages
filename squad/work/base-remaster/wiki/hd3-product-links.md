@@ -66,7 +66,7 @@
 
 ## 화염병 투척과 실제 불 지대
 
-특수병의 [능력 정의](../../../assets/catalog/battle-allies.js#L67-L76) → [L2 고정 펄스 영역](../../../assets/battle/l2/engine.js) → [BR 표시 투영](../../../assets/battle/projection.js) → [전투 화면 연결](../../../assets/battle/campaign-view.js) → [병·불바닥](../../../assets/render.js). 병은 새 지대가 확정된 순간에만 보이고, 활성 지대가 저장에서 돌아올 때는 바닥만 복원한다. 지대 반경과 마지막 펄스는 L2가 소유하며 렌더러가 피해나 지속시간을 예약하지 않는다. 맵의 기존 불 구역과는 별개다. [재현 단위 시험](../../../tests/ar-bg3/special-flame.mjs) · [전후열 시험](../../../tests/ar-bg3/special-rows.mjs).
+특수병의 [능력 정의](../../../assets/catalog/battle-allies.js#L67-L76) → [L2 고정 펄스 영역](../../../assets/battle/l2/engine.js) → [BR 표시 투영](../../../assets/battle/projection.js) → [전투 화면 연결](../../../assets/battle/campaign-view.js) → [병·불바닥](../../../assets/render.js). 병은 새 지대가 확정된 순간에만 보이고, 활성 지대가 저장에서 돌아올 때는 바닥만 복원한다. 지대 반경과 마지막 펄스는 L2가 소유하며 렌더러가 피해나 지속시간을 예약하지 않는다. 맵의 기존 불 구역과는 별개다. [재현 단위 시험](../../../tests/ar-bg3/special-flame.mjs) · [전후열 시험](../../../tests/ar-bg3/special-rows.mjs). 특수병은 본대 왼쪽 폭 안의 전열(화염병·로켓병)과 후열(의무병·저격수)에 엇갈려 선다. 후열 영웅은 왼쪽 뒤로 살짝 빼서 겹침을 줄인다. 둘 다 표시 위치이며 공격 원점이나 고정 방어 대열은 바뀌지 않는다.
 
 ## 특수병과 철창·보급 상자
 

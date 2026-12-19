@@ -919,12 +919,13 @@ export function slotPos(q, i, R, qx) {
 }
 // Stable visual lanes only. L2 still emits from the actual squad source; never
 // use these positions in runtime targeting, attribution or casualties.
-const SPECIAL_ROW = Object.freeze({flame:[-1,1],rocket:[1,1],medic:[-1,-1],sniper:[1,-1]});
+const SPECIAL_ROW = Object.freeze({flame:[.98,.45],rocket:[.66,1.12],medic:[.92,-.29],sniper:[.82,-.96]});
 export function bg3SpecialSlotPos(q, i, R, qx, kind = q.sp?.[i]?.k) {
   const lane = SPECIAL_ROW[kind];
   if (!lane) return slotPos(q, i, R, qx);
-  const [side, row] = lane;
-  return {x:qx+side*(.86*R+.9),z:q.z+row*Math.max(1.45,.6*R)};
+  const [left, depth] = lane;
+  // Stagger both pairs on the left shoulder, not outside the formation.
+  return {x:qx-left*R,z:q.z+depth*Math.max(.9,R)};
 }
 // BG3 helper consumes only a newly projected real basic projectile from the lead hero.
 export function bg3NewHeroShots(bullets, heroId, priorIds) {
@@ -938,6 +939,12 @@ export function bg3NewHeroShots(bullets, heroId, priorIds) {
 }
 // Projected engine offset is the source of truth; legacy/title previews retain their old rear position.
 export const heroZ = (q, R, h) => q.z + (Number.isFinite(h?.offsetZ) ? h.offsetZ : -R - 0.7);
+// Keep support leads on the left of the rear row, with the same longitudinal
+// attack origin as before. Legacy and fixed defense keep the central draw lane.
+export const bg3HeroDrawX = (qx, R, h) => h?.offsetZ < 0 ? qx - .46 * R : qx;
+export const bg3HeroDrawZ = (q, R, h) => h?.offsetZ < 0
+  ? Math.min(heroZ(q, R, h), q.z - SQUAD_DEPTH * R - .36) - .9
+  : heroZ(q, R, h);
 /* 총구 불꽃 차례(순수 함수): 차례 ph(0, 1, 2…)인 그림이 60Hz 프레임 f60에 쏘는가 — 주기 period마다 한 번, 차례가 이어진 그림들은
    서로 다른 프레임에 쏜다(한 프레임에 많아야 ⌈쏘는 수/주기⌉). 낮은 품질(low)은 짝수 프레임만, 그림마다 주기 두 배로 한 번(모두 쏜다) */
 export function muzzleOn(f60, ph, period, low) {
@@ -1741,6 +1748,8 @@ export function createRenderer(cvs, opt = {}) {
   function specialSlot(s, q, i, R, qx, kind) {
     return nativeHD3 && s.mode !== 'raid' ? bg3SpecialSlotPos(q, i, R, qx, kind) : slotPos(q, i, R, qx);
   }
+  const heroDrawX = (s, qx, R, h = s.hero) => nativeHD3 && s.mode !== 'raid' ? bg3HeroDrawX(qx, R, h) : qx;
+  const heroDrawZ = (s, q, R, h = s.hero) => nativeHD3 && s.mode !== 'raid' ? bg3HeroDrawZ(q, R, h) : heroZ(q, R, h);
   function events(s, ev) {
     selectVfx(s);bg3Fx?.consume(s,ev,time);
     if((opt.bg3Pilot||nativeHD3&&bg3Fx) && s.hero?.id){
@@ -2127,7 +2136,7 @@ export function createRenderer(cvs, opt = {}) {
         case 'snipe': {
           snipeT = time;
           let x0 = q.x, z0 = q.z, y0 = 1.1;
-          if (e.src === 'hero') { x0 = q.x + 0.22; z0 = heroZ(q, R, s.hero); y0 = 1.25; }   // 나비 총구(스킬 장: 머리 오른쪽 위 총열 끝)
+          if (e.src === 'hero') { x0 = heroDrawX(s, q.x, R) + 0.22; z0 = heroDrawZ(s, q, R); y0 = 1.25; }   // 나비 총구(스킬 장: 머리 오른쪽 위 총열 끝)
           let lv = 1, big = 0;
           // 꿰뚫는 저격(관통 + 저격수 시너지): 첫 표적에서 일직선 뒤 표적까지 이어진 선 — 총구 반짝임·굵은 첫 발은 앞 발이 이미 냈다
           if (e.thru) {
@@ -2287,8 +2296,8 @@ export function createRenderer(cvs, opt = {}) {
         // 사기 충전(저격수 희귀 강화): 저격으로 잡은 자리에서 별빛이 영웅에게 날아간다
         case 'morale': {
           if (lowFx()) break;
-          const hz = heroZ(q, R, s.hero), T = 0.45, n = 3 + 2 * Math.max(0, (e.k | 0) - 1);
-          for (let i = 0; i < n; i++) part(e.x + (Math.random() - 0.5) * 0.4, 1.2, e.z, (q.x - e.x) / T, 9 * T * 0.5 + 0.8, (hz - e.z) / T + (q.vz || 0), T, i & 1 ? '#7FF0E2' : GOLD_BULLET, 1, 9, 'star');
+          const hz = heroDrawZ(s, q, R), T = 0.45, n = 3 + 2 * Math.max(0, (e.k | 0) - 1);
+          for (let i = 0; i < n; i++) part(e.x + (Math.random() - 0.5) * 0.4, 1.2, e.z, (heroDrawX(s, q.x, R) - e.x) / T, 9 * T * 0.5 + 0.8, (hz - e.z) / T + (q.vz || 0), T, i & 1 ? '#7FF0E2' : GOLD_BULLET, 1, 9, 'star');
           break;
         }
         // 불굴 보급(27절)·마지막 응급: 전멸 직전에 되살아났다 — 금빛 기둥 고리와 별
@@ -2318,12 +2327,12 @@ export function createRenderer(cvs, opt = {}) {
           castT = time; castId = e.id;
           const arena = !!s.boss;
           if (!castRun || (arena && !castArena)) { cut = { t: 0, id: e.id }; castRun = true; if (arena) castArena = true; }
-          const hz = heroZ(q, R, s.hero);
+          const hz = heroDrawZ(s, q, R);
           powerSurge(SKILL_LINE[e.id] || '#FFFFFF', true);
           ring(q.x, q.z, 0.4, R + 2.2, 0.5, SKILL_LINE[e.id] || '#FFFFFF', { follow: 'sq', thick: 2 });
           if (e.id === 'bori') for (let i = 0; i < 10; i++) part(q.x + (Math.random() - 0.5) * 2 * R, 0.8 + Math.random(), q.z + (Math.random() - 0.5) * R, (Math.random() - 0.5) * 2, 2 + Math.random() * 2, 0, 1.1, '#FF6FA0', 1, 0, 'heart');
           if (e.id === 'mungchi') ring(q.x, hz, 0.5, 4, 0.5, '#FFD84A', { follow: true, thick: 2 });
-          if (e.id === 'nabi') fx('glint', q.x + 0.22, 1.3, hz, 0.25);   // 총구
+          if (e.id === 'nabi') fx('glint', heroDrawX(s, q.x, R) + 0.22, 1.3, hz, 0.25);   // 총구
           break;
         }
         /* 단계 4 고개 길 대장의 솜씨(판 안 글 없음 — 고리 · 반짝임만, 숫자는 늘 뜨는 +n · 피해 글자가 맡는다) */
@@ -4368,8 +4377,8 @@ export function createRenderer(cvs, opt = {}) {
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
     const art = HERO_ART[h.id];
     if (!art) return;
-    const z = heroZ(q, R, h);
-    if (!project(view, qx, 0, z)) return;
+    const z = heroDrawZ(s, q, R, h);
+    if (!project(view, heroDrawX(s, qx, R, h), 0, z)) return;
     const lost = s.phase === 'lost';
     const won = s.phase === 'won';
     let fr;
@@ -5160,7 +5169,7 @@ export function createRenderer(cvs, opt = {}) {
     }
     for (const r of rings) {
       if (!r.on) continue;
-      if (!project(view, r.follow ? qx : r.x, 0.03, r.follow === 'sq' ? q.z : r.follow ? heroZ(q, radius(Math.max(1, q.n)), s.hero) : r.z)) continue;
+      if (!project(view, r.follow === 'sq' ? qx : r.follow ? heroDrawX(s, qx, radius(Math.max(1, q.n))) : r.x, 0.03, r.follow === 'sq' ? q.z : r.follow ? heroDrawZ(s, q, radius(Math.max(1, q.n))) : r.z)) continue;
       const u = r.t / r.dur;
       const rr = r.r0 + (r.r1 - r.r0) * Math.sqrt(u);
       ctx.fillStyle = r.c;
@@ -6135,7 +6144,7 @@ export function createRenderer(cvs, opt = {}) {
     for (let i = 0; i < flagsN; i++) push(sq.z + Math.max(0, SQUAD_DEPTH * R - FORM_IN) + 0.06 + 0.01 * i, 9, null, i);
     const sp = sq.sp;
     if (q.n > 0) for (let i = 0; i < sp.length; i++) push(specialSlot(s, sq, i, R, qx).z, 7, sp[i], i);
-    if (s.hero && (q.n > 0 || s.phase === 'lost')) push(heroZ(sq, R, s.hero), 8, s.hero);
+    if (s.hero && (q.n > 0 || s.phase === 'lost')) push(heroDrawZ(s, sq, R), 8, s.hero);
     const nOrd = sortItems();
     badgeBody.left=Infinity; badgeBody.right=-Infinity; badgeBody.front=Infinity; badgeBody.rear=-Infinity;
     // 길가 소품은 먼저(가까운 나무가 게이트 숫자를 가리지 않게)
