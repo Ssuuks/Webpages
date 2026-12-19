@@ -320,6 +320,10 @@ function runtime(cfg, content, st0, l20, ports) {
     link: (l2id, rec) => { S.st.registry[l2id] = rec; },
     drop: l2id => { S.l2.remove(l2id); tomb(l2id); },
     cue: c => cues.push(c),
+    // Headless diagnostic only; no new facts, saved state, or product cues.
+    traceFoe: ports.traceFoes === true ? (reason, f, extra) => cues.push({
+      kind:'foeTrace', reason, origin:f.origin, def:f.def, ...extra,
+    }) : null,
     at: point => contributions(point),
     get assemblyRevision() { modIndex(); return modRevision; },
     kitAction: (a, k, d, durationMul) => kitAction(a, k, d, durationMul),
@@ -527,8 +531,15 @@ function runtime(cfg, content, st0, l20, ports) {
         tomb(ev.tgt);
         // E05-B: death behaviour reads the kill point (L2 kill x/z, captured before R7 removal) and the killer role.
         const fe = BE.onKill(ctx, ev, k);
-        if (fe?.growthEligible && (GROWTH_ALLIES.has(who.kind) ||
-            (who.kind === 'event' && who.team === 'ally'))) st.growth.eligibleKills++;
+        const growthCredit = !!fe?.growthEligible && (GROWTH_ALLIES.has(who.kind) ||
+            (who.kind === 'event' && who.team === 'ally'));
+        if (growthCredit) st.growth.eligibleKills++;
+        if (fe && ctx.traceFoe) {
+          const src = who.kind === 'hero' ? S.l2.body(ev.src) : null;
+          const heroKillDistance = src && Number.isFinite(ev.x) && Number.isFinite(ev.z)
+            ? Math.hypot(src.x - ev.x, src.z - ev.z) : null;
+          ctx.traceFoe('kill', {origin:fe.origin, def:tgt.def}, {role:k,growthCredit,heroKillDistance});
+        }
         if (fe?.boss) tickFacts.push({ kind: 'bossDown', def: tgt.def });
         if (fe && !sq.wiped) followups.push(...fe.payloads);
         const pf = BF.onKill(ctx, ev, k);
@@ -856,7 +867,10 @@ function runtime(cfg, content, st0, l20, ports) {
         }
         st.clock.epoch++;
         dropDeferred();
-        for (const f of st.foes.active) ctx.drop(f.l2);
+        for (const f of st.foes.active) {
+          ctx.traceFoe?.(cmd.kind === 'enterArena' ? 'arenaClear' : 'segmentClear', f);
+          ctx.drop(f.l2);
+        }
         BF.clearSegment(ctx);
         st.foes.active = [];
         if (st.foes.boss && !st.foes.boss.down && S.l2.body(st.foes.boss.l2)) ctx.drop(st.foes.boss.l2);

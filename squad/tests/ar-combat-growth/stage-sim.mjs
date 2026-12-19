@@ -51,3 +51,21 @@ test('CG-07 real product BR can resume a representative stage; distinguish timeo
   assert.throws(()=>makeCandidate(prepareLevel(12),{variant:'T1',eliteShare:2}),/eliteShare/);
   await assert.rejects(runTrial({stageId:4,loadout:{hero:{id:'bori',lv:1}}},content),/experimental/);
 });
+
+test('CG-07 tallies authored foes separately from the boss and preserves attribution through a real campaign restore',async()=>{
+  const content=await createProductBattleContent();
+  const spec={...p01Samples.find(x=>x.variant==='T1'),loadout:{hero:{id:'fox',lv:1}}};
+  const [withTrace,withoutTrace]=await Promise.all([runTrial(spec,content),runTrial({...spec,traceFoes:false},content)]);
+  const {foeTrace:t,...result}=withTrace;
+  assert.deepEqual({...result,foeTrace:null},withoutTrace);
+  assert.equal(withTrace.restored,true);
+  assert.equal(withTrace.outcome,'won');
+  assert.equal(t.authoredNotResolved,0);
+  assert.equal(Object.values(t.byOrigin.stage).reduce((a,b)=>a+b),t.authoredStageFoes);
+  assert.ok(t.byOrigin.stage.contactConsumed>0&&t.byOrigin.stage.passed>0);
+  assert.equal(t.byOrigin.boss.kill,1);
+  assert.equal(Object.values(t.creditedKillsByRole).reduce((a,b)=>a+b),withTrace.eligibleKills);
+  assert.ok(t.creditedKillsByRole['hero:모루']>0&&t.creditedKillsByRole['hero:모루']<withTrace.eligibleKills);
+  assert.equal(t.heroKillDistanceM.measurements,t.actualKillsByRole['hero:모루']);
+  assert.ok(t.heroKillDistanceM.min>=0&&t.heroKillDistanceM.max>=t.heroKillDistanceM.min);
+});

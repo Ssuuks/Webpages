@@ -36,7 +36,10 @@ export function spawnWindow(ctx) {
     const row = list[fs.next];
     if (row.at !== undefined && ctx.st.clock.t + 1e-9 < t0 + row.at) break; // a wave waits for its time (rows stay ordered)
     fs.next++;
-    if (row.z < sz - w.back) continue;
+    if (row.z < sz - w.back) {
+      ctx.traceFoe?.('passedBeforeSpawn', {origin:'stage',def:row.def});
+      continue;
+    }
     spawnFoe(ctx, row.def, row.x, row.z, row);
   }
 }
@@ -171,7 +174,11 @@ export function consumeAndCull(ctx) {
   const fs = ctx.st.foes, sz = ctx.st.squad.z, back = ctx.stage.window.back;
   for (const f of [...fs.active]) {
     const e = ctx.l2.body(f.l2);
-    if (f.bit || (e && e.z < sz - back)) { fs.active = fs.active.filter(x => x !== f); if (e) ctx.drop(f.l2); }
+    if (f.bit || (e && e.z < sz - back)) {
+      ctx.traceFoe?.(f.bit ? 'contactConsumed' : 'passed', f);
+      fs.active = fs.active.filter(x => x !== f);
+      if (e) ctx.drop(f.l2);
+    }
   }
 }
 /** L2 kill of an active foe/boss (ev: the L2 kill event with its death point x/z, E05-B P2-1). Forgets the record and
@@ -181,7 +188,7 @@ export function onKill(ctx, ev, killerRole) {
   if (fs.boss && fs.boss.l2 === ev.tgt) {
     const growthEligible = !fs.boss.down;
     fs.boss.down = true; fs.boss.tele = []; fs.boss.rep = null;
-    return { boss: true, growthEligible, payloads: [] };
+    return { boss: true, origin:'boss', growthEligible, payloads: [] };
   }
   const f = fs.active.find(x => x.l2 === ev.tgt);
   if (!f) return null;
@@ -190,7 +197,7 @@ export function onKill(ctx, ev, killerRole) {
   const payloads = (d.death ?? []).map(x => x.kind === 'spawn'
     ? { kind: 'spawn', ...base, foe: x.foe, count: x.count, spread: x.spread }
     : { kind: 'event', ...base, team: x.team ?? 'enemy', ability: x.ability, attack: x.attack });
-  return { boss: false, growthEligible: f.origin === 'stage', payloads };
+  return { boss: false, origin:f.origin, growthEligible: f.origin === 'stage', payloads };
 }
 
 // ---------------- boss ----------------

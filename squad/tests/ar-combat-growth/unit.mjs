@@ -177,3 +177,25 @@ test('CG-02 allied facility and body each count an original confirmed kill exact
     assert.equal(restoreBattle({content,checkpoint:bt.checkpoint()}).growth().eligibleKills,1);
   }
 });
+
+test('CG-07 tracing distinguishes contact, passed foes and arena cleanup without changing battle state', () => {
+  const opts={squad:'bsquad:raid',stage:{speed:12,foes:[
+    {z:.5,x:0,def:'bfoe:contact-exploder'},
+    {z:5,x:3.8,def:'bfoe:walker',hp:1e5},
+  ]}};
+  const normal=battle(opts), traced=battle(opts,{traceFoes:true});
+  const input={tx:-3.8};
+  const baseline=run(normal,400,input), reported=run(traced,400,input);
+  assert.deepEqual(reported.filter(c=>c.kind!=='foeTrace'),baseline);
+  assert.equal(traced.digest(),normal.digest());
+  assert.deepEqual(traced.checkpoint(),normal.checkpoint());
+  const removals=kinds(reported,'foeTrace').filter(c=>c.origin==='stage');
+  assert.deepEqual(removals.map(c=>[c.def,c.reason]),[
+    ['bfoe:contact-exploder','contactConsumed'],['bfoe:walker','passed'],
+  ]);
+  assert.equal(traced.growth().eligibleKills,0);
+  const arena=battle({stage:{speed:0,foes:[{z:15,x:0,def:'bfoe:walker'}]}},{traceFoes:true});
+  assert.ok(arena.command({kind:'enterArena',boss:'bboss:caller',dz:12}).ok);
+  assert.deepEqual(kinds(arena.cues(),'foeTrace').map(c=>[c.def,c.reason]),[['bfoe:walker','arenaClear']]);
+  assert.equal(arena.growth().eligibleKills,0);
+});

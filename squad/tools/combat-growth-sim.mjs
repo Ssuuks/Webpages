@@ -183,9 +183,28 @@ function foeDamage(byRole={}){
   }
   return totals;
 }
+function foeTraceSummary(authored, rows){
+  const empty=()=>({kill:0,contactConsumed:0,passed:0,passedBeforeSpawn:0,arenaClear:0,segmentClear:0});
+  const byOrigin={stage:empty(),boss:empty(),summon:empty(),split:empty()};
+  const creditedKillsByRole={}, actualKillsByRole={}, heroDistances=[];
+  for(const {origin,reason,role,growthCredit,heroKillDistance} of rows){
+    const end=byOrigin[origin]??=empty();
+    end[reason]++;
+    if(reason!=='kill')continue;
+    actualKillsByRole[role]=(actualKillsByRole[role]??0)+1;
+    if(growthCredit)creditedKillsByRole[role]=(creditedKillsByRole[role]??0)+1;
+    if(heroKillDistance!==null)heroDistances.push(heroKillDistance*WORLD_UNIT_MM/1000);
+  }
+  return {authoredStageFoes:authored,authoredNotResolved:authored-sum(Object.values(byOrigin.stage)),byOrigin,
+    actualKillsByRole,creditedKillsByRole,heroKillDistanceM:{measurements:heroDistances.length,
+      min:heroDistances.length?q(Math.min(...heroDistances)):null,max:heroDistances.length?q(Math.max(...heroDistances)):null}};
+}
+
 export async function runTrial(spec, content=undefined){
   const stageId=integer(spec.stageId,1,15,'stageId');
-  const {policy='greedy',maxTicks=9500,growthV3=true,loadout={},restoreTick=170}=spec;
+  const {policy='greedy',maxTicks=9500,growthV3=true,loadout={},restoreTick=170,traceFoes=true}=spec;
+  if(typeof traceFoes!=='boolean')throw new RangeError('traceFoes must be boolean');
+  const traces=[];
   if(!['greedy','nearest','center','engage'].includes(policy))throw new RangeError('unknown policy');
   integer(maxTicks,1,20000,'maxTicks');integer(restoreTick,0,maxTicks,'restoreTick');
   const {start=12,fire=0,weapon='rifle',hero=stageId>=2?{id:'mungchi',lv:1}:null,supports=[],specials=[],experimental=false}=loadout;
@@ -195,18 +214,19 @@ export async function runTrial(spec, content=undefined){
   const level=makeCandidate(prepareLevel(stageId),spec);
   content??=await createProductBattleContent();
   let s=createCampaignSession({content,level,runId:`cg07:${stageId}:${level.seed}:${spec.variant??'base'}`,biome:biomeOf(stageId).id,
-    bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon,growthV3,...(hero?{hero}:{}),supports,specials});
+    bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon,growthV3,traceFoes,...(hero?{hero}:{}),supports,specials});
   let arenaAt=null,stagger=0,peakActive=0,restored=false,lastLoss=null;
   for(let t=0;t<maxTicks&&!s.result();t++){
     s.step(planInput(level,s,policy));
     const v=s.view();peakActive=Math.max(peakActive,v.foes.length);
     if(v.phase==='arena'&&arenaAt===null)arenaAt=v.tick;
     for(const c of s.cues()){
+      if(c.kind==='foeTrace')traces.push(c);
       if(c.kind==='bossStagger'&&c.charge)stagger++;
       if(c.kind==='loss'||c.kind==='gate'&&c.n<c.before)lastLoss=c.kind==='gate'?'gate':c.cause;
     }
     if(t+1===restoreTick&&!s.result()){
-      s=restoreCampaignSession({content,checkpoint:JSON.parse(JSON.stringify(s.checkpoint()))});
+      s=restoreCampaignSession({content,traceFoes,checkpoint:JSON.parse(JSON.stringify(s.checkpoint()))});
       restored=true;
     }
   }
@@ -214,7 +234,10 @@ export async function runTrial(spec, content=undefined){
   const grow={role:g.role,step:g.step,bonusPct:g.bonusPct};
   const byRole=result?.stats?.damage??s.checkpoint().battle.stats.damage;
   const healing=result?.stats?.healing??s.checkpoint().battle.stats.healing;
-  return {stageId,seed:level.seed,variant:spec.variant??'base',policy,growthV3,
+  const foeTrace=traceFoes?foeTraceSummary(level.foes.length,traces):null;
+  if(foeTrace && (foeTrace.authoredNotResolved<0 || sum(Object.values(foeTrace.creditedKillsByRole))!==g.eligibleKills))
+    throw new Error('inconsistent foe trace accounting');
+  return {stageId,seed:level.seed,variant:spec.variant??'base',policy,growthV3,foeTrace,
     loadout:{start,fire,weapon,hero,supports,specials,experimental},distanceM:q(level.arenaZ*WORLD_UNIT_MM/1000),foeCount:level.foes.length,
     trapCount:trapCountOf(level),peakActive,outcome:result?.outcome??'timeout',
     stars:starsFor(parFor(level),v.n,won,level),
@@ -237,8 +260,10 @@ export function compareTrial(base,candidate){
 async function main(args){
   const flags=new Set(args.filter(x=>x.startsWith('--')));
   const file=args.filter(x=>!x.startsWith('--'));
-  if(file.length>1||[...flags].some(x=>!['--recipes','--strict'].includes(x)))
-    throw new RangeError('usage: node squad/tools/combat-growth-sim.mjs [trials.json] [--recipes | --strict]');
+  const requireClear=flags.has('--require-clear')||flags.has('--strict');
+  if(file.length>1||[...flags].some(x=>!['--recipes','--require-clear','--strict'].includes(x))||
+      (flags.has('--recipes')&&requireClear))
+    throw new RangeError('usage: node squad/tools/combat-growth-sim.mjs [trials.json] [--recipes | --require-clear (--strict alias; candidate victory only)]');
   const data=file[0]?JSON.parse(await readFile(file[0],'utf8')):p01Samples;
   if(!Array.isArray(data)||!data.length||data.length>60)throw new RangeError('expected 1–60 trial objects');
   const content=flags.has('--recipes')?null:await createProductBattleContent();
@@ -251,10 +276,11 @@ async function main(args){
       }
       const candidate=await runTrial(spec,content);
       const baseline=candidate.variant==='base'?candidate:await runTrial({stageId:spec.stageId,seed:candidate.seed,
-        policy:spec.policy,loadout:spec.loadout,maxTicks:spec.maxTicks,restoreTick:spec.restoreTick,growthV3:spec.growthV3},content);
+        policy:spec.policy,loadout:spec.loadout,maxTicks:spec.maxTicks,restoreTick:spec.restoreTick,growthV3:spec.growthV3,traceFoes:spec.traceFoes},content);
       const checks=compareTrial(baseline,candidate);
-      console.log(JSON.stringify({baseline,candidate,checks}));
-      if(flags.has('--strict')&&!checks.minimumClear)process.exitCode=1;
+      console.log(JSON.stringify({experiment:'offline-candidate-not-campaign-assignment',
+        exitGate:requireClear?'candidate-victory-only':'none',baseline,candidate,checks}));
+      if(requireClear&&!checks.minimumClear)process.exitCode=1;
     }catch(e){console.log(JSON.stringify({spec,invalid:e.message}));process.exitCode=1;}
   }
 }
