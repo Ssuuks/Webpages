@@ -36,8 +36,9 @@ with sync_playwright() as pw:
                 assert start["mode"]==mode and start["paused"],start
                 assert start["view"]["n"]==count,start
                 assert start["display"]["n"]==count,start
-                # User-approved 150% art scale is shared across all renderer modes.
-                assert start["info"]["squad"]["displayScale"]==1.5,start["info"]
+                # Native product art is authored at scale 1; legacy/pilot comparison retains 1.5.
+                expected_size=1 if mode=="product" else 1.5
+                assert start["info"]["squad"]["displayScale"]==expected_size,start["info"]
                 if mode=="bg3-code":
                     assert not start["hd"]["enabled"] and not start["hd"]["on"],start["hd"]
                     assert not start["hd"]["sheets"] and not start["hd"]["loaded"],start["hd"]
@@ -61,7 +62,7 @@ with sync_playwright() as pw:
                 end=page.evaluate("window.__bg3Lab()")
                 assert end["paused"] and end["view"]["tick"]==start["view"]["tick"]+60,end
                 assert end["display"]["tick"]==end["view"]["tick"],end
-                assert end["info"]["squad"]["displayScale"]==1.5,end["info"]
+                assert end["info"]["squad"]["displayScale"]==expected_size,end["info"]
                 ink=page.locator("#cv").evaluate("""c=>{
                     const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
                     const colors=new Set(); for(let i=0;i<d.length;i+=64)

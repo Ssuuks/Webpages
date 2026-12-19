@@ -3327,8 +3327,8 @@ export function createRenderer(cvs, opt = {}) {
     ctx.fillRect(Math.round(P.x) - 1, Math.round(P.y - P.s * 0.7), 2, Math.round(P.s * 0.7));
     if (a < 1) ctx.globalAlpha = a;
     const sawY=P.y-Math.round(P.s*0.15);
-    if(!fieldArt.sprite(ctx,'saw',P.x,sawY,Math.max(2,P.s*1.4),Math.max(2,P.s*1.6),false,reduce?0:time*10)){
-      atlas.draw(ctx, 'saw', ((time * 30) | 0) & 3, P.x, sawY, 0, '', projectedScale(want, 0.5));
+    if(!fieldArt.saw(ctx,P.x,sawY,Math.max(2,P.s*1.4),time,reduce)){
+      atlas.draw(ctx, 'saw', reduce ? 0 : ((time * 30) | 0) & 3, P.x, sawY, 0, '', projectedScale(want, 0.5));
     }
     ctx.globalAlpha = 1;
   }
