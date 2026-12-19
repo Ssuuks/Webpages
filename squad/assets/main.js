@@ -4394,9 +4394,9 @@ async function finishNow(onWriteFailure) {
   $('resBackup').hidden = storageMode() === 'ok';
   $('resUpg').classList.toggle('glow', affordable);
   $('resUpg').hidden = beforeVillage;
-  // 정착 전에는 정산에서 출격 준비를 반복하지 않는다. 전투 정비는 출격 카드에서 연다.
-  $('resMenu').hidden = beforeVillage;
-  $('resMenu').firstChild.textContent = '마을로';
+  // 정착 전 승리는 바로 다음 판으로. 패배에는 다시 도전 외에 타이틀 출구를 남긴다.
+  $('resMenu').hidden = beforeVillage && won;
+  $('resMenu').firstChild.textContent = beforeVillage ? '타이틀로' : '마을로';
   showHudCoins(data.coins);
   hudCache = '';
   markTownDot();
