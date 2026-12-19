@@ -60,3 +60,18 @@ test('unconnected catalog entries cannot silently be selected as playable',()=>{
   for(const [field,list] of [['hero',HERO_LIST],['support',SUPPORT_LIST],['special',SPECIAL_LIST]])
     for(const x of list.filter(x=>!x.available))assert.equal(normalizeConfig({[field]:x.id})[field],'');
 });
+test('V3 sortie reads the approved stage route through the product mainStoryLevel; the route switch and V3 off keep the base',()=>{
+  const base=launchLab(content,{level:10,troops:12,hero:'mungchi'});
+  const routed=launchLab(content,{level:10,troops:12,hero:'mungchi',v3:true});
+  const off=launchLab(content,{level:10,troops:12,hero:'mungchi',v3:true,route:false});
+  const z=r=>r.session.checkpoint().battle.config.stage.foes.map(f=>f.z);
+  assert.equal(base.config.v3,false);assert.equal(routed.config.route,true);
+  assert.deepEqual(z(off),z(base));
+  assert.notDeepEqual(z(routed),z(base));
+  assert.equal(routed.level.foes[0].z,100);
+  // Display and battle share the routed level: L14's first positive supply shows the approved value on both.
+  const l14=launchLab(content,{level:14,troops:12,hero:'mungchi',v3:true});
+  const first=rows=>rows.flatMap(r=>r.cells).find(c=>c.op==='add'&&(c.v??c.value)>0);
+  assert.equal(first(l14.screen.rows).v,24);
+  assert.equal(first(l14.session.checkpoint().battle.config.stage.rows).value,24);
+});

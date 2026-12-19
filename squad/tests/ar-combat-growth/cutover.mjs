@@ -7,6 +7,7 @@ import {createProductBattleContent} from '../../assets/battle/product.js';
 import {attackForDps,heroDps,specialDps} from '../../assets/battle/growth.js';
 import {bodyAbility,growthEncounterScale} from '../../assets/battle/forces.js';
 import {specialLevel} from '../../assets/battle/content.js';
+import {STAGE_ROUTES} from '../../assets/battle/stage-routes.js';
 
 const C=await createProductBattleContent();
 const near=(a,b)=>assert.ok(Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(a),Math.abs(b)),`${a} != ${b}`);
@@ -111,6 +112,9 @@ test('CG-04 pilot paces only the three opening waves and uses frozen stage suppl
     assert.ok(fresh.rows[0].cells.some(c=>c.op==='add'&&c.value===supply));
     assert.deepEqual(fixture(false,level).checkpoint().battle.config.stage,old);
   }
-  const reference=fixture(false,10).checkpoint().battle.config.stage;
-  assert.deepEqual(fixture(true,10).checkpoint().battle.config.stage,reference);
+  // L10 has no pilot opening row; its V3 road comes from the approved stage route (stage-routes.js), foe placement only.
+  const reference=fixture(false,10).checkpoint().battle.config.stage, routed=fixture(true,10).checkpoint().battle.config.stage;
+  assert.deepEqual(routed.foes.map(({z,...f})=>f),reference.foes.map(({z,...f})=>f));
+  assert.deepEqual(routed.foes.map(f=>f.z),[...STAGE_ROUTES['1:10'].patch.foes.map(f=>f.z)].sort((a,b)=>a-b));
+  assert.deepEqual({...routed,foes:[]},{...reference,foes:[]});
 });
