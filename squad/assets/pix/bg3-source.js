@@ -28,7 +28,7 @@ export function createBG3MatrixSource(sheets={}, {loadTerrainImage,fieldArt=fals
   const sources=new Map([['soldier',infantrySource()]]);
   for(const [name,source] of Object.entries(sheets))
     sources.set(name,source?.px ? source : matrixHDSource(source));
-  const names=()=>[...sources.keys(),...(pixelGrid?.names()??[])];
+  const names=()=>[...sources.keys(),...(pixelGrid?.names()??[]),...(pixelGrid?.walks?.()??[])];
   return {
     enabled:true,
     get:name=>sources.get(name)??pixelGrid?.get(name)??null,
