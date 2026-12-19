@@ -93,6 +93,10 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     drain: { ...st.field.drain },
     boss: be ? {depth:def(b.def).phases[b.phase-1]?.depth??def(b.def).depth,def:b.def,id:b.id,x:be.x,z:be.z,hp:be.hp,maxHp:be.maxHp,speed:be.moveSpeed,down:b.down, phase:b.phase, patternRoles:def(b.def).patterns.map(p=>p.role),
       chargeInterrupt:!b.down&&def(b.def).stagger?.contactOnly&&b.tele.some(x=>x.kind==='charge')?{damage:b.acc,need:chargeInterruptNeed(def(b.def),star3Troops,encounterHpScale)}:null, staggerUntil:b.stun > st.clock.t ? b.stun : null } : null,
+    spitFlights:l2.pendingFixedImpacts('l2ability:c-spit').map(p=>({
+      ...p, radius:len(content.l2.require('l2ability','l2ability:c-spit').data.shape.radius),
+      sourceId:(st.registry[p.src]??st.tombstones[p.src])?.id??null,
+    })),
     projectiles:l2.projectiles().map(p=>{
       const src=st.registry[p.src]??st.tombstones[p.src];
       const team=byId.get(p.src)?.team??(['foe','boss','prop','zone'].includes(src?.kind)?'enemy':'ally');

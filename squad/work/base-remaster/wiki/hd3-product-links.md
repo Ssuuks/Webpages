@@ -4,6 +4,21 @@
 
 기준: [main `9583bb9`](https://github.com/Ssuuks/Webpages/commit/9583bb9fc999b4e50e64fbbf9150de449225cbd0). **승인 파일 → 제품 배치/데이터 → 기본 HD3 등록 → 행동별 화면 → 검수.** 이 문서는 소스 연결 점검이며 115판 재생 보고가 아니다.
 
+## C01 보스 명판 · 난이도/형태와 분리
+
+**중간보스와 네임드 일반형에는 이름만 표시한다.** ‘정예’는 어려움 판 등급이지 이름의 일부가 아니다. 지역 끝의 ‘대왕’은 기존 진보스 명판을 유지하되, 난이도 태그가 아니라 별도 진보스 ID(`-king`)로 결정한다. 같은 네임드 일반형과 진보스형의 VN 화자·인물 설정은 하나다. 이 규칙은 C01 본편 출격 카드·등장 띠·체력 바에 공통 적용하며, 2회차·무한·방어의 기존 표기를 이 규칙으로 바꾸지 않는다.
+
+| 지역 | 중간보스 | 네임드 일반형 · 조우(전역) | 진보스 명판 · 결착(전역) |
+| --- | --- | --- | --- |
+| P01 모래 고개 | 길 잃은 거인 | [우락이](urak.md) · L5/10 | 대왕 우락이 · L15 |
+| P02 눈보라 기지 | 설인 | [빙수](../bosses/bingsu.md) · L20/25/30 | 대왕 빙수 · L35 |
+| P03 무너진 도시 | 철거 작업자 | [와장창](../bosses/jangchang.md) · L40/45/50 | 대왕 와장창 · L55 |
+| P04 버섯 숲 | 균사 거인 | [뽀글이](../bosses/bogeul.md) · L60/65/71 | 대왕 뽀글이 · L75 |
+| P05 용암 협곡 | 석탄 노동 거인 | [화르륵](../bosses/hareuruk.md) · L80/85/91 | 대왕 화르륵 · L95 |
+| P06 한밤 놀이공원 | 악단 지휘자 | [곰곰이](../bosses/gomgom.md) · L100/106/110 | 대왕 곰곰이 · L115 |
+
+[시나리오의 조우·결착](../../../lore/SCENARIO.md) · [기존 전투 형태 승인](../../product-design/BT-COMBAT-PRODUCT-PLAN.md) · [화면 명판](../../../assets/chronicle.js#L96) · [보스 배치 원본](../../../assets/c1.js#L57) · [난이도 원본](../../../assets/core.js#L244). 카탈로그 기본 라벨, 대사 속 호칭, 화면의 진보스 명판은 각각 용도가 다르다. 미공개 인간형·정체나 신규 이름은 이 목록에서 확정하지 않는다.
+
 ## C01 115판: 보스 배치 → 파일
 
 - **진보스 머리 침식 표식:** 대왕 우락이 정류장, 빙수 결정, 진 와장창 비콘, 보글 버섯 갓, 하르륵 투구 덮개, 곰곰 머리꽃만 진한 보라로 보강한다. 일반형·중간보스·몸통 색은 바꾸지 않는다. 진 와장창 검수 시안은 앞다리 2개와 뒤쪽 지지 다리 2개만 남기며 정중앙에 별도 다리를 두지 않는다.
@@ -44,6 +59,19 @@
 | 영웅 | [승인 SD부터 11인 등록 표](heroes-index.md) → [기본 HD3 9인](../../../assets/pix/bg3-source.js#L44). 으뜸·딸깍은 도트 파일이 있다는 것과 본편 등록이 다르다. | [영웅 렌더](../../../assets/render.js#L4187)가 이동·정지·승리·전멸·발사 상태를 처리. 대장 표시, 지원 동료 얼굴, 스킬 컷인은 다른 경로다. |
 | 적 | [적 생성과 해금](../../../assets/core.js#L618) → [`bfoe:` 세션 투영](../../../assets/battle/campaign-session.js#L44) → [기본/정예 렌더](../../../assets/render.js#L3413). 일반·회복형 좀비의 교체 근거는 [#550](https://github.com/Ssuuks/Webpages/pull/550). | 기본·정예 모두 로딩된 도트가 있으면 평상시와 공격 예고·도약·피격에 같은 시트를 사용한다. 굴러가는 드럼은 별도 오브젝트 렌더 경로. 카탈로그 18종이 C01 115판에 모두 자연 출현한다는 뜻은 아니다. |
 | 장애물·배경 | [판의 장애물·상자/포로상자](../../../assets/battle/campaign-session.js#L46) → [필드 표시](../../../assets/pix/bg3-field-art.js), 배경은 [HD3 지역 레이어](../../../assets/pix/bg3-source.js)와 [길·안개](../../../assets/pix/ground.js), [노변 아트](../../../assets/pix/bg3-field-scenery.js). | [상자 알파 합성·피격](../../../assets/render.js#L2299)은 충돌/보상 로직과 분리. [#554](https://github.com/Ssuuks/Webpages/pull/554)의 L4 화면 근거와 달리 피격 번쩍임은 별도 실화면 확인 대상. |
+
+## 특수병과 철창·보급 상자
+
+[아트 진입점](art.md) · [승인 아트 대장](../../../art-concepts/ART-DELIVERY.json) · [병사 SD 제작 입력](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/README.md)
+
+| 관계 | 따라갈 원본 | 화면에서 구분할 것 |
+| --- | --- | --- |
+| **보급 상자 → 보급 보상** | [스테이지 생성](../../../assets/core.js) → [보상 데이터와 지급](../../../assets/battle/campaign-session.js) → [필드 아트](../../../assets/pix/bg3-field-art.js)·[상자 그리기](../../../assets/render.js#L2943) | 보급 상자의 상자 그림을 철창 또는 특수병 그림과 동일시하지 않는다. 전투 엔진의 공용 `bprop:reward-crate`는 공통 보상 오브젝트이며, 화면에서는 [보상 종류에 따라 상자와 철창을 구분](../../../assets/battle/campaign-view.js#L98)한다. |
+| **포로 철창 → 특수병 구조** | [철창 배치](../../../assets/core.js#L1502) → [`reward.type: unit` → `addSpecial`](../../../assets/battle/campaign-session.js#L105-L118) | 철창을 부숴 얻는 병과는 `reward.k`가 정한다. 철창 이미지나 머리 아이콘이 보상을 정하지 않는다. |
+| **구조 전 특수병 → 철창 위 머리 아이콘** | [승인 정면 SD](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/manifest.json) → [병과별 정본·자르기](../../../assets/pix/bg3-cage-heads.generated.js) → [철창 표시](../../../assets/render.js) | `reward.type: unit`의 `reward.k`로 의무병·저격수·로켓병·화염병을 고른다. 얼굴·모자만 체력 위에 표시한다. 철창 내부 전신·공용 HUD 병과 아이콘 사용 없음. 보급 상자·전투 시트·보상 로직은 그대로다. |
+| **구조 후 의무병 → 전투 시트** | [네이티브 HD3 병사 레지스트리](../../../assets/pix/bg3-native-roster.js) → [특수병 전투 렌더](../../../assets/render.js) | `soldier-medic-8x1.png`의 전투 동작은 철창 안 포즈와 별도다. 구조 전 그림만 고쳐도 전투 이동·회복·보상은 바뀌지 않는다. |
+
+**다음 검수:** L5 의무병 철창에서 창살이 인물 앞에 있고, 구조 뒤 같은 병과가 전투 시트로 표시되는지 본다. 다른 병과도 같은 방식으로 보상과 정면 아트가 일치하는지 확인한다. 보급 상자는 구조용 아트를 쓰지 않는다.
 
 ## 상태 전환 검수 경로
 

@@ -95,3 +95,45 @@ test('Boss HUD shows genuine charge progress and does not label ordinary stun as
   assert.equal(bossHudModel({...screen,boss:{...boss,stun:1},bossChargeBlockedUntil:2.5})[0].label,'돌진 저지!');
   assert.equal(bossHudModel({...screen,boss:{...boss,stun:1}})[0].label,'경직');
 });
+
+test('C1 boss display uses the authored form for all 115 levels, not the difficulty tag',async()=>{
+  const {bossBand}=await import('../../assets/chronicle.js');
+  const {levelTag}=await import('../../assets/core.js');
+  const {c1BossDef}=await import('../../assets/c1.js');
+  const rows = [
+    ['desert','mid-lost-giant','길 잃은 거인','우락이',15,[5,10]],
+    ['snow','mid-yeti','설인','빙수',35,[20,25,30]],
+    ['city','mid-demolition','철거 작업자','와장창',55,[40,45,50]],
+    ['forest','mid-mycelium','균사 거인','뽀글이',75,[60,65,71]],
+    ['lava','mid-coal','석탄 노동 거인','화르륵',95,[80,85,91]],
+    ['park','mid-conductor','악단 지휘자','곰곰이',115,[100,106,110]],
+  ];
+  let l=1;
+  const seen = new Set();
+  for (const [region,midDef,mid,named,end,anchors] of rows) {
+    for (;l<=end;l++) {
+      const final = l===end, namedScene = anchors.includes(l);
+      const expected = final ? '대왕 '+named : namedScene ? named : mid;
+      const form = final ? region+'-king' : namedScene ? region : midDef;
+      const def = 'bboss:'+form, check = 'C1 L'+l;
+      const {tag} = levelTag(l,1);
+      assert.equal(tag,final?'super':l>=5 && l%5===0?'hard':l>=5 && l%5===1?'rest':'',check+' difficulty');
+      assert.equal(c1BossDef(l),def,check+' encounter ID');
+      assert.equal(bossBand(1,l,tag,null).name,expected,check+' preview');
+      assert.equal(bossBand(1,l,tag,def).name,expected,check+' live');
+      assert.equal(bossBand(1,l,final?'hard':'super',def).name,expected,check+' grade independence');
+      seen.add(def);
+    }
+  }
+  assert.equal(l,116);
+  assert.equal(seen.size,18);
+});
+
+test('Non-C1 and endless labels still use the existing names',async()=>{
+  const {bossBand}=await import('../../assets/chronicle.js');
+  assert.equal(bossBand(2,5,'hard').name,'정예 우락이');
+  assert.equal(bossBand(2,60,'super').name,'대왕 뽀글이');
+  assert.equal(bossBand(1,85,'hard','bboss:lava',true).name,'정예 화르륵');
+  assert.equal(bossBand(1,62,'',null,true).name,'뽀글이');
+  assert.equal(bossBand(1,116,'super').name,'대왕 우락이');
+});

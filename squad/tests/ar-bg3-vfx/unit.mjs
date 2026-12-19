@@ -9,7 +9,8 @@ test('R11 provisional looks use projected owner and weapon',()=>{
   assert.equal(projectileLook({source:'special',sourceDef:'bspecial:rocket'}),'rocket');
   assert.equal(projectileLook({source:'special',sourceDef:'bspecial:sniper'}),'sniper');
   assert.equal(projectileLook({source:'body',sourceDef:'bweapon:shotgun'}),'pellet');
-  assert.equal(projectileLook({source:'body',sourceDef:'bweapon:rifle'},3),'shell');
+  assert.equal(projectileLook({source:'body',sourceDef:'bweapon:smg'},3),'shell');
+  assert.equal(projectileLook({source:'body',sourceDef:'bweapon:rifle'},3),'sniper');
   assert.equal(projectileLook({source:'support'}),null);
 });
 test('launch uses observation time, expires, resets and does not mutate view',()=>{

@@ -49,7 +49,7 @@ import { upgState, heroLimitOf, townPop, townStageInfo, townDots, anyDot } from 
 import { createTownView, villageMenus, villageGroups } from './townview.js';
 import { createDecoView } from './decoview.js';
 import { canSup, supLv, deckIds, resForRun, campaignParts, runSig, lapPick, sigLine, joinByProgress, leadStar, joined as mateJoined } from './mates.js';
-import { createMatesView } from './matesview.js';
+import { createMatesView, joinCardQuote } from './matesview.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { firstSortie, recallDue, chiefSceneDue, bossBand, patName, arenaLine } from './chronicle.js';
@@ -1243,7 +1243,7 @@ function openJoin(id, {storyReady=false} = {}) {
       story.playWhere({kind:'event',event:'join:'+id},()=>openJoin(id,{storyReady:true}))) return true;
   const H = HEROES[id];
   $('joinName').textContent = MATES[id]?.name || H.name;
-  $('joinSummary').textContent = `“${H.line}”`;
+  $('joinSummary').textContent = `“${joinCardQuote(data, id)}”`;
   $('joinStatus').textContent = '';
   el.dataset.id = id;
   el.dataset.receipt = receipt.token;
@@ -3721,7 +3721,7 @@ async function resumeOwned() {
   tutorial = false;
   lastSaveT = s.t;
   setHudLevel();
-  { const cyc = (run && run.cycle) || runCycle; const band = bossBand(cyc, lv.L, tagOf(lv.L).tag, s.boss?.def ?? null); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
+  { const cyc = (run && run.cycle) || runCycle; const band = bossBand(cyc, lv.L, tagOf(lv.L).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
   prepBiome(lv.L, s.cyc, s.mode);
   $('bossBar').hidden = !(s.boss && !s.boss.dead);   // 무한모드: 쓰러진 보스(다음 구간·3택 1을 기다리는 중)의 빈 막대는 띄우지 않는다
   $('bossBar').classList.toggle('rage', !!(s.boss && s.boss.enraged));
@@ -4025,7 +4025,7 @@ function handleEvents(ev) {
       case 'boss':
         sfx.bossIn(tagOf(lv.L).tag === 'super');
         bossQ = 4;
-        { const band = bossBand(cyc, lv.L, tagOf(lv.L).tag, s.boss?.def ?? null); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
+        { const band = bossBand(cyc, lv.L, tagOf(lv.L).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
         setBossPats();
         if (!s.endless) { const al = arenaLine(cyc, lv.L, tagOf(lv.L).tag); if (al) showArenaSpeech(al); }   // 9-U2: 2회차 경기장 — 작은 터줏대감 말풍선
         showBossBarLater();
