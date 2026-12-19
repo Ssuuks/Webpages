@@ -15,10 +15,7 @@ SEGS = (2, 4, 6)
 LIMIT_S = 420
 FONT = next((p for p in ['/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'] if pathlib.Path(p).exists()), None)
 font = ImageFont.truetype(FONT, 22) if FONT else ImageFont.load_default()
-SAVE = {"plays": 1, "coins": 300, "maxL": 61, "cur": 3, "stars": {str(i + 1): 3 for i in range(65)}, "seenSim": 11,
-        "endless": {"best": 5, "unl": 3, "kings": 5}, "tips": {"moved": 1, "story": 1, "endgame": 1, "townStory": 1}}
-INIT = """(()=>{let x=20261220>>>0;Math.random=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;};
-if(location.protocol==='http:'&&!localStorage.getItem('squad.v1'))localStorage.setItem('squad.v1',%s);})();""" % json.dumps(json.dumps(SAVE))
+INIT = """(()=>{let x=20261220>>>0;Math.random=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;};})();"""
 PROBE = "()=>{const s=__squad.state;return s&&s.endless?{mode:__squad.mode,seg:s.endless.seg,n:s.squad.n,lost:s.stats?.lost??null}:{mode:__squad.mode}}"
 
 def run_side(browser, prefix):
@@ -27,11 +24,23 @@ def run_side(browser, prefix):
     page, errors = ctx.new_page(), []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(ROOT + prefix + '?endless=1&unl=3', wait_until='domcontentloaded', timeout=120000)
-    page.wait_for_function("window.__squad?.mode==='title'", timeout=120000)
-    page.evaluate('__squad.startEndless()')
-    page.wait_for_function("__squad.mode==='card' && __squad.state?.endless", timeout=60000)
-    page.locator('#cardGo').evaluate('e=>e.click()')
-    page.wait_for_function("['play','pause'].includes(__squad.mode)", timeout=60000)
+    tag = prefix.strip('/').replace('/', '-') or 'head'
+    try:
+        page.wait_for_function("window.__squad && window.__squad.app && window.__squad.app.status==='ready'", timeout=120000)
+        for _ in range(3):
+            page.evaluate("()=>{const g=document.getElementById('guide');if(g&&!g.hidden)g.click();}")
+            time.sleep(0.5)
+        page.evaluate('__squad.startEndless()')
+        page.wait_for_function("['play','pick','card','pause'].includes(__squad.mode)", timeout=60000)
+        if page.evaluate('__squad.mode') == 'card':
+            page.locator('#cardGo').evaluate('e=>e.click()')
+            page.wait_for_function("['play','pick','pause'].includes(__squad.mode)", timeout=60000)
+    except Exception as e:
+        page.screenshot(path=str(OUT / f'{tag}-boot-fail.png'))
+        diag = page.evaluate("()=>({mode:window.__squad?.mode,status:window.__squad?.app?.status,title:document.title,visible:[...document.querySelectorAll('[id]')].filter(e=>!e.hidden&&e.offsetParent).slice(0,40).map(e=>e.id)})")
+        print('BOOT FAIL', tag, diag, errors[:5], repr(e)[:300], flush=True)
+        ctx.close()
+        return {'shots': {}, 'log': [], 'errors': errors or ['boot failed']}
     page.evaluate('__squad.auto=true')
     log, shots, seen, t0 = [], {}, {}, time.time()
     while time.time() - t0 < LIMIT_S:
@@ -43,7 +52,9 @@ def run_side(browser, prefix):
             if st['t'] - seen[seg] >= 10 and st.get('mode') == 'play':
                 path = OUT / f"{prefix.strip('/').replace('/', '-') or 'head'}-seg{seg}.png"
                 page.screenshot(path=str(path)); shots[seg] = (path, st)
-        if st.get('mode') in ('title', 'result', 'over') and len(log) > 5 and st.get('seg') is None:
+        if st.get('mode') in ('pick',):
+            page.evaluate("()=>{const g=document.getElementById('guide');if(g&&!g.hidden)g.click();}")
+        if st.get('mode') in ('title', 'result') and len(log) > 5:
             break
         if len(shots) == len(SEGS):
             break
