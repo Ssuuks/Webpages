@@ -3425,7 +3425,8 @@ export function createRenderer(cvs, opt = {}) {
       const dzq = f.z - s.squad.z;
       const armed = s.phase === 'run' && dzq < 32 && dzq > 6;
       const T = FR.spit.tell;
-      if (armed && f.cd < 0.35) fr = f.cd < 0.12 ? T[2] : f.cd < 0.23 ? T[1] : T[0];
+      if (Number.isFinite(f.spitAge) && f.spitAge < 0.27) fr = T[2];
+      else if (armed && f.cd < 0.35) fr = f.cd < 0.12 ? T[2] : f.cd < 0.23 ? T[1] : T[0];
       else if (armed && f.cd > 2.25) fr = T[2];   // 방금 쐈다
       else fr = FR.spit.idle[((time * 3 + f.seed) | 0) & 1];
     } else if (moving || candidateAdvance) {
@@ -3469,8 +3470,20 @@ export function createRenderer(cvs, opt = {}) {
     // Keep the authored body through the attack. The existing tell and jump arc stay authoritative.
     const nativeFoeFrame = tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
       : f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0;
-    const rr = rollingArt || (pxFoe ? atlas.draw(ctx,pxFoe,nativeFoeFrame,pxs,pys,0,white?'white':'',scale)
+    const spitRecoil = Number.isFinite(f.spitAge) && f.spitAge < .27 ? 1-f.spitAge/.27 : 0;
+    if (spitRecoil && !reduce) {
+      ctx.save();
+      ctx.translate(pxs,pys);ctx.scale(1+.16*spitRecoil,1-.24*spitRecoil);ctx.translate(-pxs,-pys);
+    }
+    const rr = rollingArt || (pxFoe ? atlas.draw(ctx,pxFoe,spitRecoil?4:nativeFoeFrame,pxs,pys,0,white?'white':'',scale)
       : atlas.draw(ctx, sheet, fr, pxs, pys, 0, white ? 'white' : ALT3[f.seed % 3], scale));
+    if (spitRecoil && !reduce) ctx.restore();
+    if (spitRecoil) {
+      const r=Math.max(1,Math.round(ps*.12)), y=pys-rr.h*.66;
+      ctx.fillStyle=OUT;ellipse(pxs,y,r+1,r+1);
+      ctx.fillStyle='#B9F25B';ellipse(pxs,y,r,r);
+      ctx.fillStyle='#F4FFB0';ctx.fillRect(Math.round(pxs),Math.round(y),1,1);
+    }
     if (burning && st < 2) {
       // 타는 좀비: 몸 아래쪽에 불꽃 혀 두 개가 엇갈려 일렁인다(가까운 단계만 — 먼 것은 바닥 불꽃으로 충분하다)
       const ph = ((time * 8 + f.seed) | 0) & 1, hh = Math.round(rr.h * 0.35);
@@ -4588,6 +4601,7 @@ export function createRenderer(cvs, opt = {}) {
     for (const sp of s.spits) {
       const T = sp.T || 1;
       const u = clamp(1 - (sp.t + lag) / T, 0, 1);
+      if (sp.brSpit && !Number.isFinite(sp.sx)) continue;
       const x = sp.sx + (sp.x - sp.sx) * u, z = sp.sz + (sp.z - sp.sz) * u, y = 1.2 * (1 - u) + 5 * u * (1 - u);
       if (!project(view, x, y, z)) continue;
       const r = P.s > 10 ? 3 : 2;

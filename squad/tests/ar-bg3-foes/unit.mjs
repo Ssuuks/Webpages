@@ -32,3 +32,33 @@ test('rectangular matrices independently validate both axes', () => {
 test('Rejected grunt stays off the candidate atlas', () => {
   assert.equal(createBG3PilotSource(candidate).get('grunt'),null);
 });
+
+test('product spit exposes its actual pending hit, renders on the matching foe, and restores in flight',async()=>{
+  const {createProductBattleContent}=await import('../../assets/battle/product.js');
+  const {createBattle,restoreBattle}=await import('../../assets/battle/runtime.js');
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  const content=await createProductBattleContent();
+  const config={runId:'spit-vfx',seed:7,squad:'bsquad:main',
+    stage:{speed:2,rows:[],props:[],foes:[{def:'bfoe:spit',x:0,z:13,hp:5000}],window:{ahead:96,back:4}},
+    mode:{win:'boss'},initial:{troops:30},loadout:{specials:[],facilities:[],specialCap:4}};
+  const bt=createBattle({config,content});
+  bt.step({});
+  const before=bt.digest();
+  const screen=newCampaignDisplay({L:5,speed:2,rows:[]});
+  syncCampaignView(screen,bt);
+  const [shot]=screen.spits,[foe]=screen.foes;
+  assert.equal(shot.sourceId,foe.id);
+  assert.equal(shot.sz,13);
+  assert.equal(shot.r,1.2);
+  assert.equal(foe.spitAge,0);
+  assert.ok(Math.abs(shot.T-.9)<1e-8);
+  assert.equal(bt.digest(),before);
+  const restored=restoreBattle({checkpoint:bt.checkpoint(),content});
+  assert.deepEqual(restored.view().spitFlights,bt.view().spitFlights);
+  for(let i=0;i<60;i++){bt.step({});restored.step({});}
+  assert.equal(bt.digest(),restored.digest());
+  syncCampaignView(screen,bt);
+  assert.equal(screen.spits.length,0);
+  assert.equal(screen.foes[0].spitAge,undefined);
+  assert.ok(bt.view().losses.spit>0);
+});

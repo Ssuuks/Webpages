@@ -98,6 +98,12 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     screen.props.push({id:o.id,kind:reward?(reward.type==='unit'?'cage':'crate'):tail(o.def),x0:o.x-o.halfX,x1:o.x+o.halfX,
       hp:o.hp,max:o.maxHp,z:o.z,alive:true,hitT:-9,open:o.open,reward});
   }
+  screen.spits=(p.spitFlights??[]).map(shot=>({...shot,sx:shot.ox,sz:shot.oz,
+    T:shot.at-shot.launchAt,t:shot.at-p.t,r:shot.radius,brSpit:true}));
+  const spitByFoe=new Map();
+  for(const shot of screen.spits)if(shot.sourceId!=null)spitByFoe.set(shot.sourceId,shot);
+  for(const foe of screen.foes)if(foe.kind==='spit'&&spitByFoe.has(foe.id))
+    foe.spitAge=Math.max(0,p.t-spitByFoe.get(foe.id).launchAt);
   screen.battleHostileShots=[];screen.bullets=[];
   const shotLook=p.squad.weapon==='bweapon:shotgun'?'s':p.squad.weapon==='bweapon:rifle'?'m':undefined;
   for(const o of p.projectiles){
