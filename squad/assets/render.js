@@ -3476,7 +3476,10 @@ export function createRenderer(cvs, opt = {}) {
       ?fieldArt.sprite(ctx,'rolling-drum',pxs,pys,Math.max(2,f.r*2.5*ps),Math.max(2,ps),white)
         || atlas.draw(ctx,'drumRoll',Math.abs((f.z*10)|0)%4,pxs,pys,0,white?'white':'',projectedScale(want,0.5))
       :null;
-    const pxFoe = !isRollingDrum && foePixel(f.elite||f.kind);
+    const basePxFoe = !isRollingDrum && foePixel(f.elite||f.kind);
+    // Only forward gait uses the walk sheet; lunge effects keep their original action cells.
+    const nativeWalkPose = !f.elite && !f.lp && !tell && f.spd>0 && (s.phase==='run'||s.phase==='arena');
+    const pxFoe = (nativeWalkPose && foePixel(f.kind+'-walk')) || basePxFoe;
     notePixel(pxFoe);
     // Keep the authored body through the attack. The existing tell and jump arc stay authoritative.
     const nativeFoeFrame = tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
