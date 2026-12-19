@@ -15961,7 +15961,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:join_fox",
-    "source": "work/base-remaster/cast/fox.md:70 #78a6140e0c28a5cb",
+    "source": "work/base-remaster/cast/fox.md:70 #508e54d9ed6033fb",
     "data": {
       "title": "join_fox",
       "trigger": "event",
@@ -16154,7 +16154,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "“모루, 다음엔 네가 앞장서 봐! 나랑 다른 방법으로 싸우면 되잖아!”",
+          "text": "좋아! 같이 가자, 모루.",
           "visual": {
             "background": "p01-rest-interior",
             "actors": [
