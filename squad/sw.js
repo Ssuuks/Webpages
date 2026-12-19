@@ -81,6 +81,8 @@ const SHELL = [
   './assets/battle-art/env-v2/battle.terrain.park.mid.png',
   './assets/battle-art/env-v2/battle.terrain.park.road.png',
   './assets/battle-art/env/bg3-obstacles.png',
+  './assets/battle-art/env/bg3-cage-heads.png',
+  './assets/pix/bg3-cage-heads.generated.js',
   './assets/battle-art/env/bg3-supplies.png',
   './assets/battle-art/env/bg3-gates.png',
   './assets/battle-art/env/bg3-hazards.png',

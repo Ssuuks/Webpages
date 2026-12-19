@@ -45,6 +45,19 @@
 | 적 | [적 생성과 해금](../../../assets/core.js#L618) → [`bfoe:` 세션 투영](../../../assets/battle/campaign-session.js#L44) → [기본/정예 렌더](../../../assets/render.js#L3413). 일반·회복형 좀비의 교체 근거는 [#550](https://github.com/Ssuuks/Webpages/pull/550). | 기본·정예 모두 로딩된 도트가 있으면 평상시와 공격 예고·도약·피격에 같은 시트를 사용한다. 굴러가는 드럼은 별도 오브젝트 렌더 경로. 카탈로그 18종이 C01 115판에 모두 자연 출현한다는 뜻은 아니다. |
 | 장애물·배경 | [판의 장애물·상자/포로상자](../../../assets/battle/campaign-session.js#L46) → [필드 표시](../../../assets/pix/bg3-field-art.js), 배경은 [HD3 지역 레이어](../../../assets/pix/bg3-source.js)와 [길·안개](../../../assets/pix/ground.js), [노변 아트](../../../assets/pix/bg3-field-scenery.js). | [상자 알파 합성·피격](../../../assets/render.js#L2299)은 충돌/보상 로직과 분리. [#554](https://github.com/Ssuuks/Webpages/pull/554)의 L4 화면 근거와 달리 피격 번쩍임은 별도 실화면 확인 대상. |
 
+## 특수병과 철창·보급 상자
+
+[아트 진입점](art.md) · [승인 아트 대장](../../../art-concepts/ART-DELIVERY.json) · [병사 SD 제작 입력](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/README.md)
+
+| 관계 | 따라갈 원본 | 화면에서 구분할 것 |
+| --- | --- | --- |
+| **보급 상자 → 보급 보상** | [스테이지 생성](../../../assets/core.js) → [보상 데이터와 지급](../../../assets/battle/campaign-session.js) → [필드 아트](../../../assets/pix/bg3-field-art.js)·[상자 그리기](../../../assets/render.js#L2943) | 보급 상자의 상자 그림을 철창 또는 특수병 그림과 동일시하지 않는다. 전투 엔진의 공용 `bprop:reward-crate`는 공통 보상 오브젝트이며, 화면에서는 [보상 종류에 따라 상자와 철창을 구분](../../../assets/battle/campaign-view.js#L98)한다. |
+| **포로 철창 → 특수병 구조** | [철창 배치](../../../assets/core.js#L1502) → [`reward.type: unit` → `addSpecial`](../../../assets/battle/campaign-session.js#L105-L118) | 철창을 부숴 얻는 병과는 `reward.k`가 정한다. 철창 이미지나 머리 아이콘이 보상을 정하지 않는다. |
+| **구조 전 특수병 → 철창 위 머리 아이콘** | [승인 정면 SD](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/manifest.json) → [병과별 정본·자르기](../../../assets/pix/bg3-cage-heads.generated.js) → [철창 표시](../../../assets/render.js) | `reward.type: unit`의 `reward.k`로 의무병·저격수·로켓병·화염병을 고른다. 얼굴·모자만 체력 위에 표시한다. 철창 내부 전신·공용 HUD 병과 아이콘 사용 없음. 보급 상자·전투 시트·보상 로직은 그대로다. |
+| **구조 후 의무병 → 전투 시트** | [네이티브 HD3 병사 레지스트리](../../../assets/pix/bg3-native-roster.js) → [특수병 전투 렌더](../../../assets/render.js) | `soldier-medic-8x1.png`의 전투 동작은 철창 안 포즈와 별도다. 구조 전 그림만 고쳐도 전투 이동·회복·보상은 바뀌지 않는다. |
+
+**다음 검수:** L5 의무병 철창에서 창살이 인물 앞에 있고, 구조 뒤 같은 병과가 전투 시트로 표시되는지 본다. 다른 병과도 같은 방식으로 보상과 정면 아트가 일치하는지 확인한다. 보급 상자는 구조용 아트를 쓰지 않는다.
+
 ## 상태 전환 검수 경로
 
 - **보스 정지·이동·돌진·피격·죽음:** [돌진 큐를 화면 경로로 변환](../../../assets/battle/campaign-view.js#L52) → [네이티브 프레임과 접지·사망 눌림](../../../assets/render.js#L3682). 현재 여러 자세는 준비된 시트 프레임의 재사용·변형이며, 전용 동작 그림을 모두 납품했다는 뜻이 아니다. [저지 계약 테스트](../../../tests/ar-cd-e04/charge-interrupt.mjs)는 판정 검증이고, 실제 연출은 [#563 통합 검수](https://github.com/Ssuuks/Webpages/pull/563)에서 확인된 범위만 인정한다.
