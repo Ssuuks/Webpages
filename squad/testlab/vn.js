@@ -189,7 +189,10 @@ function drawDirection(frame,enabled){
     const actor=selectVNVisual(frame.visual,frame.who).actors[0].who;
     const solo=x=>x.type==='zoom'&&[actor,'speaker'].includes(x.target);
     const zoom=frame.effects?.find(solo);
-    field(box,'단독 인물 확대',{off:'없음','1.05':'1.05배','1.15':'1.15배','1.25':'1.25배'},zoom?String(zoom.scale??(zoom.intensity==='strong'?1.15:1.05)):'off',(f,v)=>{
+    field(box,'단독 구도',{full:'기본 전신',upper:'상반신 · 허리 위'},frame.framing??'full',(f,v)=>{
+      if(v==='upper')f.framing=v;else delete f.framing;
+    });
+    if(frame.framing!=='upper')field(box,'단독 인물 확대',{off:'없음','1.05':'1.05배','1.15':'1.15배','1.25':'1.25배'},zoom?String(zoom.scale??(zoom.intensity==='strong'?1.15:1.05)):'off',(f,v)=>{
       const other=(f.effects??[]).filter(x=>!solo(x));
       if(v!=='off'&&other.length>=8){alert('효과는 최대 8개입니다.');return;}
       f.effects=other;
@@ -491,7 +494,7 @@ function applyLocal(candidate,ids,undo=false){
   drawHistory();
   return changes.length;
 }
-function applyMessage(n){return n?'본편 '+n+'장면 적용 · 본편 새로고침 후 확인 · 전후 기록 저장됨':'이 브라우저 본편과 동일합니다.';}
+function applyMessage(n){return n?'이 브라우저 본편 '+n+'장면 적용 · 본편 새로고침 후 확인 · 전후 기록 저장됨':'이 브라우저 본편과 동일합니다.';}
 for(const key of ['liveCurrent','liveAll','liveUndo','liveHistory'])$(key).onclick=()=>{
   try{
     if(key==='liveHistory'){downloadJSON('VN-history.json',JSON.stringify(readHistory(),null,2));return;}

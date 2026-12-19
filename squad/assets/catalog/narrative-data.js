@@ -19,6 +19,7 @@ const effect={type:'object',fields:{
   intensity:optional(enumOf(['weak','medium','strong'])),duration:optional(integer),
   scale:optional({type:'number'}),direction:optional(enumOf(['in','out','left','right']))}};
 const frame={type:'object',fields:{who:str,
+  framing:optional(enumOf(['full','upper'])),
   type:optional(enumOf(['dialogue','narration','center_text'])),
   emphasis:optional({type:'boolean'}),blackout:optional({type:'boolean'}),
   effects:optional({type:'array',items:effect,max:8}),
@@ -81,12 +82,13 @@ export function parseVNJSON(source,{single=false,resolveSpeaker=x=>x}={}){
   for(const [i,f] of scene.frames.entries()){
     const fail=msg=>{throw Error((i+1)+'번째 컷 · '+msg);};
     if(!f||typeof f!=='object'||Array.isArray(f))fail('컷은 JSON 객체여야 합니다.');
-    for(const k of ['type','effects','emphasis','blackout','expression','visual']){
+    for(const k of ['framing','type','effects','emphasis','blackout','expression','visual']){
       if(f[k]==null||f[k]==='')delete f[k];
     }
     if(f.visual&&typeof f.visual==='object'){
       for(const k of ['background','cg','cgMotion','cgMotionPresentation','actors'])if(f.visual[k]==null||f.visual[k]==='')delete f.visual[k];
     }
+    if(f.framing!==undefined&&!frame.fields.framing.values.includes(f.framing))fail('framing은 full 또는 upper입니다.');
     if(Object.hasOwn(f,'speaker')){
       if(Object.hasOwn(f,'who'))fail('who와 speaker 중 하나만 사용하세요.');
       f.who=resolveSpeaker(f.speaker);delete f.speaker;

@@ -19,11 +19,11 @@
 <label>AI와 교환할 JSON · id와 revision은 유지하세요<textarea id="batchText" rows="8" spellcheck="false"></textarea></label>
 <div class="actions"><button id="batchCopy">복사</button><button id="batchPaste">붙여넣기</button><button id="batchOpen">파일 열기</button><input type="file" id="batchFile" accept=".json,application/json" hidden></div>
 <p>입력한 장면 ID만 교체합니다. 빠진 장면은 유지됩니다. 컷 수와 순서는 frames 배열을 따릅니다.</p>
-<div class="actions"><button id="batchCheck">오류 확인</button><button id="batchImport">초안에 넣기</button><button id="batchLive">본편 적용 + 기록</button></div>
+<div class="actions"><button id="batchCheck">오류 확인</button><button id="batchImport">초안에 넣기</button><button id="batchLive">이 브라우저에 적용 + 기록</button></div>
 <p id="batchNotice" role="status"></p>
 </details>
-<details class="panel" id="historyPanel"><summary>본편 적용 · 변경 이력</summary>
-<p>이 브라우저에서 본편을 새로 열면 적용됩니다. 진행 중 저장된 장면은 기존 컷을 유지합니다. 발생 조건과 보상은 바뀌지 않습니다.</p>
+<details class="panel" id="historyPanel"><summary>이 브라우저 본편 적용 · 변경 이력</summary>
+<p>본편을 새로 열면 이 브라우저에만 적용됩니다. GitHub에 자동으로 올라가지 않습니다. 진행 중 저장된 장면은 기존 컷을 유지합니다. 발생 조건과 보상은 바뀌지 않습니다.</p>
 <div class="actions"><button id="liveCurrent">현재 장면 적용</button><button id="liveAll">수정분 전체 적용</button><button id="liveHistory">전후 기록 저장</button><button id="archivePrevious" hidden>이전판 이력 보관 후 새로 시작</button><button id="liveUndo">직전 적용 되돌리기</button></div>
 <p id="liveStatus" role="status"></p><div id="liveLog"></div>
 </details>

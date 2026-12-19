@@ -115,7 +115,7 @@ function makeDefinitions(manifest,read,levelAt,validateFrame){
   const rows=parseSource(block,e,manifest.voices);if(!rows.length||rows.length!==e.visuals.length)throw Error('Frame/visual count mismatch '+e.id);
   const frames=rows.map((row,i)=>{const v=e.visuals[i];if(!v||!v.background&&!v.cg)throw Error('Explicit background or CG required '+e.id+' '+i);
    const cue=e.cues?.[i]??{};
-   if(Object.keys(cue).some(k=>!['type','emphasis','blackout','effects'].includes(k)))throw Error('Invalid cue '+e.id+' '+i);
+   if(Object.keys(cue).some(k=>!['type','framing','emphasis','blackout','effects'].includes(k)))throw Error('Invalid cue '+e.id+' '+i);
    const frame={...row,...cue,visual:v};validateFrame(frame,e,i);return frame;});
   const {title,trigger,priority}=e.runtime;let condition=e.runtime.condition;
   if(e.runtime.card){if(trigger!=='card'||condition)throw Error('Conflicting card guard '+e.id);const {world,local}=e.runtime.card;const L=levelAt(world-1,local);const cmp=(kind,value)=>({kind:'compare',metric:{kind},op:'eq',value});condition={kind:'all',children:[cmp('trigger-cycle',1),cmp('trigger-level',L),cmp('max-cleared-level',L-1)]};}

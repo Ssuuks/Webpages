@@ -118,3 +118,13 @@ test('local presentation changes preserve guards and camp gains, and respect ver
   assert.equal(localVNProduct(appCatalog,{...event,catalog:'old'}),appCatalog);
   after.frames[0].options=[{}];assert.throws(()=>localVNProduct(appCatalog,event));
 });
+
+test('upper-body framing survives scene and single-cut JSON without changing legacy defaults',()=>{
+  const frame={who:'mungchi',text:'가자!',framing:'upper'};
+  const json=vnSceneJSON({frames:[frame,{who:'narr',text:'손을 들었다.'}]});
+  const {frames}=parseVNJSON(json);
+  assert.deepEqual(frames[0],parseVNJSON(JSON.stringify(frame),{single:true}).frames[0]);
+  assert.equal(frames[0].framing,'upper');
+  assert.equal(frames[1].framing,undefined);
+  assert.throws(()=>parseVNJSON(json.replace('upper','bad')),/framing/);
+});

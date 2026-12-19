@@ -187,7 +187,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
   function playEffects(){
     const frame=speakFrame;
     if(mountedKey!==visualKey||!frame||!allowMotion())return;
-    const key=JSON.stringify([dialogueKey,visualKey,frame.effects]);
+    const key=JSON.stringify([dialogueKey,visualKey,frame.framing,frame.effects]);
     if(key===effectsKey)return;
     clearEffects();
     effectsKey=key;
@@ -197,7 +197,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
       const node=target==='scene'?stage:target==='background'?stage.querySelector('.vn-bg,.vn-cg'):
         [...stage.querySelectorAll('[data-actor]')].find(a=>a.dataset.actor===(target==='speaker'?frame.who:target));
       if(!node?.animate)continue;
-      if(fx.type==='zoom'&&node.dataset.actor&&root.dataset.cast!=='1')continue;
+      if(fx.type==='zoom'&&node.dataset.actor&&(root.dataset.cast!=='1'||node.classList.contains('vn-upper')))continue;
       const strength=fx.intensity==='weak'?0:fx.intensity==='strong'?2:1;
       const scale=Math.max(1,Math.min(1.3,Number(fx.scale)|| (strength===2?1.15:1.05)));
       const dx=stage.clientWidth*[.005,.01,.02][strength];
@@ -347,6 +347,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     const actors=Array.from(stage.querySelectorAll('[data-actor]'));
     const speaker=actors.find(img=>img.dataset.actor===frame?.who&&frame?.who!=='narr');
     for(const img of actors){
+      img.classList.toggle('vn-upper',actors.length===1&&frame?.framing==='upper');
       img.classList.toggle('vn-speaking',img===speaker);
       img.classList.toggle('vn-listening',actors.length===2&&!!speaker&&img!==speaker);
     }

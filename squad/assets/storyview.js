@@ -102,7 +102,7 @@ export function createStoryView(ctx) {
         return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay, skippable:!cur.choice,
           title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
           actionLabel: i === lines.length - 1 && !replay ? pilot?.endLabel : undefined,
-          frame: { cursor:i, who:line.who, text:line.text, expression:line.expression, type:line.type, effects:line.effects, emphasis:line.emphasis, blackout:line.blackout, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:lineVisual(sc, lines, i) } };
+          frame: { cursor:i, who:line.who, text:line.text, expression:line.expression, type:line.type, framing:line.framing, effects:line.effects, emphasis:line.emphasis, blackout:line.blackout, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:lineVisual(sc, lines, i) } };
       },
       // Upcoming beats of the same scene, for image warm-up only (no state, no options).
       peek: k => {
