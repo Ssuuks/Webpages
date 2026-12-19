@@ -33,7 +33,7 @@ const FACT_ORDER = ['rewardEarned', 'arenaEnter', 'segmentEnd', 'bossDown', 'off
 const REWARD_COMMANDS = new Set(['raiseRank','trapLoss','retireTroops','grantTroops', 'setWeapon', 'setMods', 'addSpecial', 'levelSpecial']);
 /** Event types whose source is attributed through registry/tombstone (§6.5). */
 const ATTRIBUTED = new Set(['damage', 'heal', 'kill', 'port']);
-const GROWTH_ALLIES = new Set(['body', 'special', 'hero', 'support']);
+const GROWTH_ALLIES = new Set(['body', 'special', 'hero', 'support', 'facility']);
 const COMMANDS = {
   choose: ['offer'], grantTroops: ['run', 'arena', 'offer'], setWeapon: ['run', 'arena', 'offer'], addSpecial: ['run', 'arena', 'offer'],
   raiseRank:['run','arena','offer'],trapLoss:['run','arena','offer'],
