@@ -139,6 +139,8 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   screen.stats.lostBy=p.losses;
   screen.stats.coins=p.rewards.reduce((n,r)=>{const x=session.rewardInfo(r.key);return n+(x?.type==='coin'?x.v:x?.type==='lucky'&&x.size===1&&r.claimed?13:0);},0);
   if(p.hero)screen.stats.heroUses=p.hero.uses;
+  const priorFlameZones=screen.battleFlameZones??[];
+  screen.battleFlameZones=p.flameZones??[];
   const end=session.result();
   const ev=[];
   if(events){
@@ -150,6 +152,12 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     if(oldPhase!=='lost'&&p.phase==='lost')ev.push({t:'lose'});
     const seenShots=new Set(oldBullets.map(b=>b.id));
     if(screen.bullets.some(b=>!seenShots.has(b.id)))ev.push({t:'shot'});
+    // A new authoritative area means a successful throw; a resumed area's floor
+    // is projected above, but does not replay its bottle animation.
+    if (p.tick>oldTick) for (const area of screen.battleFlameZones) {
+      if (!priorFlameZones.some(z=>z.id===area.id))
+        ev.push({t:'flame',x:area.x,z:area.z,x0:q.x,z0:q.z});
+    }
     for(const c of session.cues()) {
       if(c.kind==='growthStep'&&p.growth&&p.tick>oldTick){
         screen.growthFlashUntil=p.t+0.8;

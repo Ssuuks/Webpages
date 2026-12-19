@@ -55,7 +55,7 @@
 | 찾는 것 | 배치와 선택 근거 | 실제 표시·검수에서 볼 점 |
 | --- | --- | --- |
 | 본대 4단계 | [본대 렌더 분기](../../../assets/render.js#L4037)의 4단계 키: 보병·기관총병·트랙터·전차. `walker`는 네이티브 원본 행이 있어도 [레지스트리](../../../assets/pix/bg3-native-roster.js#L27)에서 `no-battle-slot`으로 제외된다. | 편성 표시와 전투 배치 규칙은 구분. 도트 등록 여부와 티어 승격, 총구 효과·들썩임을 따로 본다. |
-| 특수병 | [레벨 생성 및 해금](../../../assets/core.js#L140)·[포로 보상→`bspecial:` 매핑](../../../assets/battle/campaign-session.js#L46) → [5종 렌더 키](../../../assets/render.js#L900): 저격·의무·화염·로켓·기관총. | [행동 렌더](../../../assets/render.js#L4101)에서 행동 중에도 준비된 동일 네이티브 시트로 프레임을 바꾸고 걷기 들썩임을 멈춘다. 회복의 빛·투사체는 별도다. |
+| 특수병 | [레벨 생성·구조](../../../assets/core.js)·[포로 보상→`bspecial:`](../../../assets/battle/campaign-session.js) → [네이티브 렌더](../../../assets/render.js): 의무병·저격수·로켓병·화염병. 기관총병 도트는 본대 승격 별도. | 캠페인과 실험실 제품 HD3에서 앞줄은 화염병·로켓병, 뒷줄은 의무병·저격수. 구조/렌더 큐 순서와 실제 공격 위치·판정은 별개. 고정 방어·레거시 배치는 바꾸지 않는다. |
 | 영웅 | [승인 SD부터 11인 등록 표](heroes-index.md) → [기본 HD3 9인](../../../assets/pix/bg3-source.js#L44). 으뜸·딸깍은 도트 파일이 있다는 것과 본편 등록이 다르다. | [영웅 렌더](../../../assets/render.js#L4187)가 이동·정지·승리·전멸·발사 상태를 처리. 대장 표시, 지원 동료 얼굴, 스킬 컷인은 다른 경로다. |
 | 적 | [적 생성과 해금](../../../assets/core.js#L618) → [`bfoe:` 세션 투영](../../../assets/battle/campaign-session.js#L44) → [기본/정예 렌더](../../../assets/render.js#L3413). 일반·회복형 좀비의 교체 근거는 [#550](https://github.com/Ssuuks/Webpages/pull/550). | 기본·정예 모두 로딩된 도트가 있으면 평상시와 공격 예고·도약·피격에 같은 시트를 사용한다. 굴러가는 드럼은 별도 오브젝트 렌더 경로. 카탈로그 18종이 C01 115판에 모두 자연 출현한다는 뜻은 아니다. |
 | 장애물·배경 | [판의 장애물·상자/포로상자](../../../assets/battle/campaign-session.js#L46) → [필드 표시](../../../assets/pix/bg3-field-art.js), 배경은 [HD3 지역 레이어](../../../assets/pix/bg3-source.js)와 [길·안개](../../../assets/pix/ground.js), [노변 아트](../../../assets/pix/bg3-field-scenery.js). | [상자 알파 합성·피격](../../../assets/render.js#L2299)은 충돌/보상 로직과 분리. [#554](https://github.com/Ssuuks/Webpages/pull/554)의 L4 화면 근거와 달리 피격 번쩍임은 별도 실화면 확인 대상. |
@@ -63,6 +63,10 @@
 ## 전투 중 병력 숫자판
 
 현재 병력은 [전투 뷰 `squad.n`](../../../assets/battle/campaign-view.js)에서 읽어 [렌더러 `drawCount` / `squadCountBadge`](../../../assets/render.js)로 표시한다. 흔들림 없는 병사 발 위치와 그려진 대열 폭을 기준으로 앞쪽 병사 옆에 붙이고, 화면 가장자리·스킬 버튼·선택한 게이트 숫자가 막으면 반대쪽을 고려한다. 아래에는 별도 표시를 추가하지 않는다. 탄·병력·전투 판정에는 영향을 주지 않으며 상단 보스 체력판과는 별도다.
+
+## 화염병 투척과 실제 불 지대
+
+특수병의 [능력 정의](../../../assets/catalog/battle-allies.js#L67-L76) → [L2 고정 펄스 영역](../../../assets/battle/l2/engine.js) → [BR 표시 투영](../../../assets/battle/projection.js) → [전투 화면 연결](../../../assets/battle/campaign-view.js) → [병·불바닥](../../../assets/render.js). 병은 새 지대가 확정된 순간에만 보이고, 활성 지대가 저장에서 돌아올 때는 바닥만 복원한다. 지대 반경과 마지막 펄스는 L2가 소유하며 렌더러가 피해나 지속시간을 예약하지 않는다. 맵의 기존 불 구역과는 별개다. [재현 단위 시험](../../../tests/ar-bg3/special-flame.mjs) · [전후열 시험](../../../tests/ar-bg3/special-rows.mjs).
 
 ## 특수병과 철창·보급 상자
 

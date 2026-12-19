@@ -352,3 +352,7 @@ test('cage world overlay is bound to all four approved exact front faces and a t
   }
   assert.equal(sum(await read('assets/battle-art/env/'+CAGE_HEAD_IMAGE)),CAGE_HEAD_SHA256);
 });
+
+// Regression contracts for specialist positions and actual BR flame presentation.
+import './special-rows.mjs';
+import './special-flame.mjs';

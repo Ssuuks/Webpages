@@ -917,6 +917,15 @@ export function slotPos(q, i, R, qx) {
   if (i === 3) return { x: qx + side, z: back - 0.75 };   // 넷째 자리(무한모드 유물 — 화염병이 있는 판에서만 찬다): 셋째의 오른쪽
   return { x: qx - side, z: back - 0.75 };
 }
+// Stable visual lanes only. L2 still emits from the actual squad source; never
+// use these positions in runtime targeting, attribution or casualties.
+const SPECIAL_ROW = Object.freeze({flame:[-1,1],rocket:[1,1],medic:[-1,-1],sniper:[1,-1]});
+export function bg3SpecialSlotPos(q, i, R, qx, kind = q.sp?.[i]?.k) {
+  const lane = SPECIAL_ROW[kind];
+  if (!lane) return slotPos(q, i, R, qx);
+  const [side, row] = lane;
+  return {x:qx+side*(.86*R+.9),z:q.z+row*Math.max(1.45,.6*R)};
+}
 // BG3 helper consumes only a newly projected real basic projectile from the lead hero.
 export function bg3NewHeroShots(bullets, heroId, priorIds) {
   const ids=new Set(); let fired=0;
@@ -1728,6 +1737,10 @@ export function createRenderer(cvs, opt = {}) {
   }
 
   /* ---------- 시뮬레이션 이벤트 → 효과 ---------- */
+  // Fixed defense and legacy renderer keep their existing geometry.
+  function specialSlot(s, q, i, R, qx, kind) {
+    return nativeHD3 && s.mode !== 'raid' ? bg3SpecialSlotPos(q, i, R, qx, kind) : slotPos(q, i, R, qx);
+  }
   function events(s, ev) {
     selectVfx(s);bg3Fx?.consume(s,ev,time);
     if((opt.bg3Pilot||nativeHD3&&bg3Fx) && s.hero?.id){
@@ -2086,7 +2099,7 @@ export function createRenderer(cvs, opt = {}) {
           spUpAt.set(e.id, time); spBig.set(e.id, 1);
           float(e.x ?? q.x, 2.4, e.z ?? q.z, 'Lv' + e.lv, '#FFF09A', { icon: e.k, out: PANEL.unit.out, life: 1.3 });
           const i = sp.findIndex((m) => m.id === e.id);
-          if (i >= 0) { const pos = slotPos(q, i, R, q.x); burst(pos.x, 1.1, pos.z, 16, FX_COL.gold, 3, 4); ring(pos.x, pos.z, 0.2, 1.4, 0.35, '#FFD84A'); fx('glow', pos.x, 1, pos.z, 0.4, { col: '#FFD84A', r: 1.8 }); }
+          if (i >= 0) { const pos = specialSlot(s, q, i, R, q.x); burst(pos.x, 1.1, pos.z, 16, FX_COL.gold, 3, 4); ring(pos.x, pos.z, 0.2, 1.4, 0.35, '#FFD84A'); fx('glow', pos.x, 1, pos.z, 0.4, { col: '#FFD84A', r: 1.8 }); }
           screenFlash(0.12, '255,220,120');
           break;
         }
@@ -2106,7 +2119,7 @@ export function createRenderer(cvs, opt = {}) {
           break;
         case 'spLose': {
           const i = Math.min(2, sp.length);
-          const pos = slotPos(q, i, R, q.x);
+          const pos = specialSlot(s, q, i, R, q.x, e.k);
           if (e.cause === 'escort') fx('spRun', pos.x, 0, pos.z, 1.5, { k: e.k, vx: pos.x < q.x ? -2.2 : 2.2, vz: -3 });
           else { fx('spHit', pos.x, 0, pos.z, 0.75, { k: e.k }); burst(pos.x, 0.8, pos.z, 6, FX_COL.gold, 2, 3); }
           break;
@@ -2126,7 +2139,7 @@ export function createRenderer(cvs, opt = {}) {
           }
           if (e.src !== 'hero') {
             const i = sp.findIndex((m) => m.k === 'sniper');
-            if (i >= 0) { const p = slotPos(q, i, R, q.x); x0 = p.x; z0 = p.z; y0 = 1.2; lv = sp[i].lv || 1; if (spBig.get(sp[i].id)) { spBig.delete(sp[i].id); big = 1; } }
+            if (i >= 0) { const p = specialSlot(s, q, i, R, q.x); x0 = p.x; z0 = p.z; y0 = 1.2; lv = sp[i].lv || 1; if (spBig.get(sp[i].id)) { spBig.delete(sp[i].id); big = 1; } }
           }
           // 저격수 레벨: Lv1 가는 선 → Lv2 굵은 선(흰 심)·착탄 고리 → Lv3 레일 빔(청록, 오래 남는다)·관통 파편. 나비가 짝이면 나비 색이 섞인다
           const pair = e.src !== 'hero' && s.hero && s.hero.id === 'nabi';
@@ -2144,7 +2157,7 @@ export function createRenderer(cvs, opt = {}) {
         case 'rocket': {
           rocketT = time;
           const i = sp.findIndex((m) => m.k === 'rocket');
-          const p = i >= 0 ? slotPos(q, i, R, q.x) : { x: q.x, z: q.z };
+          const p = i >= 0 ? specialSlot(s, q, i, R, q.x) : { x: q.x, z: q.z };
           if (i >= 0 && (sp[i].lv || 1) >= 2) for (let k = 0; k < 5; k++) part(p.x + (Math.random() - 0.5) * 0.3, 0.9, p.z - 0.3, (Math.random() - 0.5) * 1.2, 0.5 + Math.random(), -2 - Math.random() * 2, 0.3, k & 1 ? '#FFB347' : '#FF7A3C', 1, 0);
           for (let k = 0; k < 6; k++) part(p.x + (Math.random() - 0.5) * 0.4, 0.9, p.z - 0.3, (Math.random() - 0.5) * 1.5, 0.8 + Math.random(), -1.5 - Math.random() * 1.5, 0.5, '#C9CED6', 1, 0, 'smoke');
           break;
@@ -2154,7 +2167,7 @@ export function createRenderer(cvs, opt = {}) {
           // 바닥 네모(타는 범위)는 이 틱부터 그리고(drawFire), 병이 닿을 때까지 불꽃이 차오른다
           flameT = time;
           const i = sp.findIndex((m) => m.k === 'flame');
-          const p = i >= 0 ? slotPos(q, i, R, q.x) : { x: e.x0, z: e.z0 };
+          const p = i >= 0 ? specialSlot(s, q, i, R, q.x) : { x: e.x0, z: e.z0 };
           fx('bottle', p.x + 0.3, 1.5, p.z, FIRE_IGNITE, { tx: e.x, tz: e.z });
           break;
         }
@@ -2224,7 +2237,7 @@ export function createRenderer(cvs, opt = {}) {
           const mi = sp.findIndex((u) => u.k === 'medic');
           const mlv = mi >= 0 ? sp[mi].lv || 1 : 0;
           if (mlv >= 2) {
-            const mp = slotPos(q, mi, R, q.x), T = 0.4;
+            const mp = specialSlot(s, q, mi, R, q.x), T = 0.4;
             for (let i = 0; i < (mlv >= 3 ? 5 : 3); i++) {
               const tx = q.x + (Math.random() - 0.5) * R * 1.6, tz = q.z + (Math.random() - 0.3) * R;
               part(mp.x, 1.2, mp.z, (tx - mp.x) / T, 9 * T * 0.5 + 0.6, (tz - mp.z) / T + (q.vz || 0), T, '#7CE07A', 1, 9, 'plus');
@@ -4265,7 +4278,7 @@ export function createRenderer(cvs, opt = {}) {
   }
   function drawSpecial(s, m, i, qx, R) {
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
-    const slot = slotPos(q, i, R, qx);
+    const slot = specialSlot(s, q, i, R, qx);
     let x = slot.x, z = slot.z, y = 0;
     let seen = spSeen.get(m.id);
     if (!seen) {
@@ -4731,7 +4744,7 @@ export function createRenderer(cvs, opt = {}) {
     // 로켓병 자리에서 날아오르게(시뮬은 분대 가운데서 쏜다)
     const q = sq;
     const i = (q.sp || []).findIndex((m) => m.k === 'rocket');
-    const sl = i >= 0 ? slotPos(q, i, R, qx) : null;
+    const sl = i >= 0 ? specialSlot(s, q, i, R, qx) : null;
     const ox = sl ? sl.x - qx : 0, oz = sl ? sl.z - q.z : 0;
     const puffs = beats(30);   // 연기 꼬리: 초당 30번(주사율과 상관없이, T8)
     const rlv = i >= 0 ? q.sp[i].lv || 1 : 1;   // 로켓병 레벨: Lv2 불꽃 꼬리, Lv3 두 줄로 꼬이는 꼬리 + 밝은 머리
@@ -4901,6 +4914,7 @@ export function createRenderer(cvs, opt = {}) {
   /* 이 좀비가 지금 불 지대 안에 있나(core의 타는 규칙과 같다 — 가운데가 네모 안): 타는 동안은 흰 번쩍임 대신 몸에 불꽃 */
   function inFireAt(s, x, z) {
     if (s.flames) for (const zn of s.flames) if (Math.abs(x - zn.x) < zn.w / 2 && Math.abs(z - zn.z) < zn.len / 2) return true;
+    for(const a of s.battleFlameZones??[]) if(s.t>=a.from && (x-a.x)**2+(z-a.z)**2<=a.radius**2) return true;
     return false;
   }
 
@@ -5018,6 +5032,7 @@ export function createRenderer(cvs, opt = {}) {
     drawCracks(time - prevTime);
     // 불 지대(화염병 — 무한모드 4단계): 독침 고리·웅덩이·내려찍기 띠보다 아래층(피해야 할 예고가 불에 가리지 않게)
     if (s.flames) for (const zn of s.flames) drawFire(zn);
+    for(const area of s.battleFlameZones??[]) drawBattleFlame(area,s.t);
     for (const sp of s.spits) {
       if (!project(view, sp.x, 0.02, sp.z)) continue;
       const k = clamp(1 - (sp.t + lag) / (sp.T || 1), 0, 1);
@@ -5230,6 +5245,23 @@ export function createRenderer(cvs, opt = {}) {
     for (let i = 0; i < p.length; i++) if (i === 0) ctx.moveTo(p[i][0], p[i][1]); else ctx.lineTo(p[i][0], p[i][1]);
     ctx.closePath();
     return p;
+  }
+  function drawBattleFlame(area, now) {
+    if(now<area.from || now>area.until) return;
+    const circle=(radius)=>Array.from({length:20},(_,i)=>{
+      const a=i*Math.PI/10;
+      return [area.x+Math.cos(a)*radius,area.z+Math.sin(a)*radius];
+    });
+    const blink=reduce ? .6 : .5+.2*Math.cos((now-area.from)*Math.PI*4);
+    ctx.save();
+    if(telePath(circle(area.radius),.021)){
+      ctx.fillStyle=FIRE_COL.lo;ctx.globalAlpha=blink;ctx.fill();
+      ctx.strokeStyle=FIRE_COL.edge;ctx.globalAlpha=.83;ctx.lineWidth=1;ctx.stroke();
+    }
+    if(telePath(circle(area.radius*.63),.023)){
+      ctx.fillStyle=FIRE_COL.hi;ctx.globalAlpha=.33;ctx.fill();
+    }
+    ctx.restore();
   }
   function teleEdge(poly) { for (let i = 0; i < poly.length; i++) hbLine(...poly[i], ...poly[(i + 1) % poly.length]); }
   function inPoly(poly, x, z) {
@@ -6102,7 +6134,7 @@ export function createRenderer(cvs, opt = {}) {
     // 깃발은 맨 앞줄 바로 뒤(먼 쪽)에 꽂아 앞줄 그림이 깃대 아래를 덮는다(가운데 대장 그림을 가리지 않게)
     for (let i = 0; i < flagsN; i++) push(sq.z + Math.max(0, SQUAD_DEPTH * R - FORM_IN) + 0.06 + 0.01 * i, 9, null, i);
     const sp = sq.sp;
-    if (q.n > 0) for (let i = 0; i < sp.length; i++) push(slotPos(sq, i, R, qx).z, 7, sp[i], i);
+    if (q.n > 0) for (let i = 0; i < sp.length; i++) push(specialSlot(s, sq, i, R, qx).z, 7, sp[i], i);
     if (s.hero && (q.n > 0 || s.phase === 'lost')) push(heroZ(sq, R, s.hero), 8, s.hero);
     const nOrd = sortItems();
     badgeBody.left=Infinity; badgeBody.right=-Infinity; badgeBody.front=Infinity; badgeBody.rear=-Infinity;
