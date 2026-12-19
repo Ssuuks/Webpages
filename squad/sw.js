@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.114.3';
+const VERSION = 'squad-v2.115.8';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/town/story-prologue-awakening.webp',
@@ -34,10 +34,12 @@ const SHELL = [
   './assets/pix/native-actors/boss-named-snow-king-8x1.png',
   './assets/pix/native-actors/enemy-brute-8x1.png',
   './assets/pix/native-actors/enemy-grunt-8x1.png',
+  './assets/pix/native-actors/enemy-grunt-walk-8x1.png',
   './assets/pix/native-actors/enemy-healer-8x1.png',
   './assets/pix/native-actors/enemy-ice-8x1.png',
   './assets/pix/native-actors/enemy-officer-8x1.png',
   './assets/pix/native-actors/enemy-runner-8x1.png',
+  './assets/pix/native-actors/enemy-runner-walk-8x1.png',
   './assets/pix/native-actors/enemy-shield-8x1.png',
   './assets/pix/native-actors/enemy-spit-8x1.png',
   './assets/pix/native-actors/enemy-bomb-8x1.png',
@@ -81,7 +83,9 @@ const SHELL = [
   './assets/battle-art/env-v2/battle.terrain.park.mid.png',
   './assets/battle-art/env-v2/battle.terrain.park.road.png',
   './assets/battle-art/env/bg3-obstacles.png',
+  './assets/battle-art/env/bg3-saw-beveled.png',
   './assets/battle-art/env/bg3-cage-heads.png',
+  './assets/battle-art/env/bg3-captive-specials.png',
   './assets/pix/bg3-cage-heads.generated.js',
   './assets/battle-art/env/bg3-supplies.png',
   './assets/battle-art/env/bg3-gates.png',

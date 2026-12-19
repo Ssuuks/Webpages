@@ -60,6 +60,10 @@
 | 적 | [적 생성과 해금](../../../assets/core.js#L618) → [`bfoe:` 세션 투영](../../../assets/battle/campaign-session.js#L44) → [기본/정예 렌더](../../../assets/render.js#L3413). 일반·회복형 좀비의 교체 근거는 [#550](https://github.com/Ssuuks/Webpages/pull/550). | 기본·정예 모두 로딩된 도트가 있으면 평상시와 공격 예고·도약·피격에 같은 시트를 사용한다. 굴러가는 드럼은 별도 오브젝트 렌더 경로. 카탈로그 18종이 C01 115판에 모두 자연 출현한다는 뜻은 아니다. |
 | 장애물·배경 | [판의 장애물·상자/포로상자](../../../assets/battle/campaign-session.js#L46) → [필드 표시](../../../assets/pix/bg3-field-art.js), 배경은 [HD3 지역 레이어](../../../assets/pix/bg3-source.js)와 [길·안개](../../../assets/pix/ground.js), [노변 아트](../../../assets/pix/bg3-field-scenery.js). | [상자 알파 합성·피격](../../../assets/render.js#L2299)은 충돌/보상 로직과 분리. [#554](https://github.com/Ssuuks/Webpages/pull/554)의 L4 화면 근거와 달리 피격 번쩍임은 별도 실화면 확인 대상. |
 
+## 전투 중 병력 숫자판
+
+현재 병력은 [전투 뷰 `squad.n`](../../../assets/battle/campaign-view.js)에서 읽어 [렌더러 `drawCount` / `squadCountBadge`](../../../assets/render.js)로 표시한다. 흔들림 없는 병사 발 위치와 그려진 대열 폭을 기준으로 앞쪽 병사 옆에 붙이고, 화면 가장자리·스킬 버튼·선택한 게이트 숫자가 막으면 반대쪽을 고려한다. 아래에는 별도 표시를 추가하지 않는다. 탄·병력·전투 판정에는 영향을 주지 않으며 상단 보스 체력판과는 별도다.
+
 ## 특수병과 철창·보급 상자
 
 [아트 진입점](art.md) · [승인 아트 대장](../../../art-concepts/ART-DELIVERY.json) · [병사 SD 제작 입력](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/README.md)
@@ -68,7 +72,7 @@
 | --- | --- | --- |
 | **보급 상자 → 보급 보상** | [스테이지 생성](../../../assets/core.js) → [보상 데이터와 지급](../../../assets/battle/campaign-session.js) → [필드 아트](../../../assets/pix/bg3-field-art.js)·[상자 그리기](../../../assets/render.js#L2943) | 보급 상자의 상자 그림을 철창 또는 특수병 그림과 동일시하지 않는다. 전투 엔진의 공용 `bprop:reward-crate`는 공통 보상 오브젝트이며, 화면에서는 [보상 종류에 따라 상자와 철창을 구분](../../../assets/battle/campaign-view.js#L98)한다. |
 | **포로 철창 → 특수병 구조** | [철창 배치](../../../assets/core.js#L1502) → [`reward.type: unit` → `addSpecial`](../../../assets/battle/campaign-session.js#L105-L118) | 철창을 부숴 얻는 병과는 `reward.k`가 정한다. 철창 이미지나 머리 아이콘이 보상을 정하지 않는다. |
-| **구조 전 특수병 → 철창 위 머리 아이콘** | [승인 정면 SD](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/manifest.json) → [병과별 정본·자르기](../../../assets/pix/bg3-cage-heads.generated.js) → [철창 표시](../../../assets/render.js) | `reward.type: unit`의 `reward.k`로 의무병·저격수·로켓병·화염병을 고른다. 얼굴·모자만 체력 위에 표시한다. 철창 내부 전신·공용 HUD 병과 아이콘 사용 없음. 보급 상자·전투 시트·보상 로직은 그대로다. |
+| **구조 전 특수병 → 철창 위 머리 아이콘** | [승인 정면 SD](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/manifest.json) → [병과별 정본·자르기](../../../assets/pix/bg3-cage-heads.generated.js) → [철창 표시](../../../assets/render.js) | `reward.type: unit`의 `reward.k`로 의무병·저격수·로켓병·화염병을 고른다. 얼굴·모자만 체력 위에 표시한다. 철창 안에는 같은 병과의 [기존 정면 파생 시트](../../../assets/battle-art/env/bg3-captive-specials.png)를 창살 뒤에 그린다. 공용 HUD 병과 아이콘은 사용하지 않는다. 보급 상자·전투 시트·보상 로직은 그대로다. |
 | **구조 후 의무병 → 전투 시트** | [네이티브 HD3 병사 레지스트리](../../../assets/pix/bg3-native-roster.js) → [특수병 전투 렌더](../../../assets/render.js) | `soldier-medic-8x1.png`의 전투 동작은 철창 안 포즈와 별도다. 구조 전 그림만 고쳐도 전투 이동·회복·보상은 바뀌지 않는다. |
 
 **다음 검수:** L5 의무병 철창에서 창살이 인물 앞에 있고, 구조 뒤 같은 병과가 전투 시트로 표시되는지 본다. 다른 병과도 같은 방식으로 보상과 정면 아트가 일치하는지 확인한다. 보급 상자는 구조용 아트를 쓰지 않는다.
@@ -79,4 +83,10 @@
 - **구형 도트가 보일 때:** 실제 전투 ID → 레지스트리 키 → 디코딩·atlas 준비 여부 → 행동 분기 순으로 본다. 로딩 실패 또는 레거시 경로를 택하면 대체 그림을 쓸 수 있다. [Test Lab](../../../testlab/README.md) 결과와 본편 재생은 따로 기록한다.
 - **이 단계에서 확인한 것:** C01 보스 115판 배치 및 18개 키·파일 연결, 다른 종류의 대표 실제 코드 경로. **미확인:** 적·장애물·특수병의 판별 전수 출현, 모든 행동의 실화면, Galaxy 실기기. 이미지 승인 또는 매니페스트 수정은 하지 않았다.
 
-- **전장 톱날:** HD3는 뾰족한 비대칭 날과 서로 다른 홈을 가진 16프레임을 사용한다. 제자리 회전은 화면 연출이며 좌우 주행, 접촉 피해·판정, 저장은 바뀌지 않는다. 동작 줄이기에서는 첫 프레임만 그린다.
+- **전장 톱날:** HD3는 [닳은 철 톱날 원본](../../../assets/battle-art/env/bg3-saw-beveled.png)으로 16개 회전 각도를 한 번 준비한다. 톱니의 두께와 축의 입체감을 보이되, 회전 중 축은 중심에 고정한다. 이미지가 없으면 기존 뾰족한 톱날을 쓴다. 제자리 회전은 화면 연출이며 좌우 주행, 접촉 피해·판정, 저장은 바뀌지 않는다. 동작 줄이기에서는 첫 프레임만 그린다.
+
+### 기본·질주 좀비의 보행과 공격
+
+- [기본 좀비 보행](../../../assets/pix/native-actors/enemy-grunt-walk-8x1.png)과 [질주 좀비 보행](../../../assets/pix/native-actors/enemy-runner-walk-8x1.png)은 승인된 정면 시안에서 분리한 보행 전용 8프레임(64×64 셀, 발 기준선 62, 10fps)이다. 기본 좀비는 팔 2개의 실루엣을 유지하고, 질주 좀비는 양발의 접지·들림을 번갈아 보여 준다. 배경 알파는 투명/불투명 두 값이다.
+- [네이티브 레지스트리](../../../assets/pix/bg3-native-roster.js)는 보행 키를 별도로 등록한다. [렌더러](../../../assets/render.js)는 일반 적의 이동에만 사용하며, 보행 시트가 없으면 원래 시트로 돌아간다. 실제 접촉 공격 연출은 기존 [기본](../../../assets/pix/native-actors/enemy-grunt-8x1.png)·[질주](../../../assets/pix/native-actors/enemy-runner-8x1.png) 시트의 인덱스 2 → 4를 그대로 사용한다. 속도·거리·피해·판정 변경은 없다.
+- 파생 PNG SHA-256: 기본 `8939c400bd87f514ddc7f2b3f996723f2279229082eb545d879fde911d35f08e`, 질주 `87054e41929774ecd5be27a4bf0d0ccb38ed2ec39751791d2ffefe3d2e2c89bb`.

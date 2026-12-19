@@ -114,9 +114,11 @@ test('T approach: production Eutteum role, exclusive rider dedup and fast runner
  const b=make(x), shot=b.l2view().slots(b.state().forces.body.l2)[0];
  assert.equal(shot.riders.filter(x=>x==='l2effect:ally-knockback').length,1);
  assert.equal(b.command({kind:'setMods',add:[{mod:'bmod:ally-eutteum-knockback',src:'offer'}]}).reason,'kit-only-mod');
- const id=b.state().foes.active[0].l2; run(b,100);
- const distance=b.l2view().entity(id).z;assert.ok(distance<32);
- t.diagnostic(JSON.stringify({start:32,after100ticks:distance}));
+ // CD-BAL AI: the runner now cuts into the fire lane, so it may die before tick 100; track its last live position.
+ const id=b.state().foes.active[0].l2; let distance=32;
+ for(let i=0;i<100;i++){run(b,1);const e=b.l2view().entity(id);if(e?.alive===false||!e)break;distance=e.z;}
+ assert.ok(distance<32);
+ t.diagnostic(JSON.stringify({start:32,lastLiveZ:distance}));
 });
 test('T toxic: Iseul DOT plus flame and acid are not a separate elemental system',(t)=>{
  const x={hero:'sprite',supports:['fox','nabi','eutteum'],specials:['flame'],ammo:[{id:'acid'}]};
