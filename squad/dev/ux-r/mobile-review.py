@@ -1,3 +1,5 @@
+squad/dev/ux-r/mobile-review.py:70: SyntaxWarning: invalid escape sequence '\('
+  const url=css.backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1];
 """UX-R review: actual product boot and touch navigation in isolated Chromium contexts.
 
 Fixtures: one previous victory and first settlement via existing A01 owners. No product
@@ -299,11 +301,12 @@ with sync_playwright() as pw:
         no_battle()
         page.screenshot(path=str(out/f"{width}x{height}-first-prologue.png"),animations="disabled")
         if scenario=="reload":
-            for _ in range(5):
-                vn.locator('[data-vn="next"]').tap()
-                if page.evaluate("window.__squad.app.game().app.sceneSession?.cursor > 0"):
-                    break
-            page.wait_for_function("window.__squad.app.game().app.sceneSession?.cursor > 0")
+            # Advance one short prologue line and wait for the persisted scene
+            # plus the real button's acknowledgement before reloading.
+            next_beat = vn.locator('[data-vn="next"]')
+            next_beat.tap()
+            page.wait_for_function("window.__squad.app.game().app.sceneSession?.cursor === 1")
+            expect(next_beat).to_be_enabled()
             saved=page.evaluate("""() => {
               const a=window.__squad.app.game().app.sceneSession;
               return {sessionId:a.sessionId,cursor:a.cursor};
