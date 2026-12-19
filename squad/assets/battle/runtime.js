@@ -17,7 +17,10 @@ import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
 
-export const BATTLE_STATE_VERSION = 5;
+import { createGrowth, distanceMm, growthFacts, nextGrowthSegment } from './growth.js';
+
+export const BATTLE_STATE_VERSION = 6;
+const PRE_GROWTH_STATE_VERSION = 5;
 /** Follow-up rounds per tick after C3 (§5 R8, provisional). Remaining follow-ups go to deferred[]. */
 export const FOLLOW_MAX = 4;
 /** Event activations per tick (deferred at R6a + follow-up rounds; §6.13 budget, provisional). */
@@ -30,6 +33,7 @@ const FACT_ORDER = ['rewardEarned', 'arenaEnter', 'segmentEnd', 'bossDown', 'off
 const REWARD_COMMANDS = new Set(['raiseRank','trapLoss','retireTroops','grantTroops', 'setWeapon', 'setMods', 'addSpecial', 'levelSpecial']);
 /** Event types whose source is attributed through registry/tombstone (§6.5). */
 const ATTRIBUTED = new Set(['damage', 'heal', 'kill', 'port']);
+const GROWTH_ALLIES = new Set(['body', 'special', 'hero', 'support']);
 const COMMANDS = {
   choose: ['offer'], grantTroops: ['run', 'arena', 'offer'], setWeapon: ['run', 'arena', 'offer'], addSpecial: ['run', 'arena', 'offer'],
   raiseRank:['run','arena','offer'],trapLoss:['run','arena','offer'],
@@ -42,7 +46,7 @@ const COMMANDS = {
   setFront: ['run', 'offer'], reroll: ['offer'], facility: ['run', 'arena', 'offer'],
 };
 const bad = (f, m) => { throw new ValidationError(f, m); };
-const STATE_KEYS = ['clock', 'squad', 'field', 'foes', 'forces', 'raidFac', 'mods', 'mode', 'stats', 'rng', 'nextId', 'deferred', 'pendingFacts', 'registry', 'tombstones', 'diagnostics'].sort().join(',');
+const STATE_KEYS = ['clock', 'squad', 'field', 'foes', 'forces', 'raidFac', 'mods', 'mode', 'stats', 'rng', 'nextId', 'deferred', 'pendingFacts', 'registry', 'tombstones', 'diagnostics', 'growth'].sort().join(',');
 class Reject extends Error { constructor(reason) { super(reason); this.reason = reason; } }
 const reject = r => { throw new Reject(r); };
 /** Modifier source id: the granting relic/research/kit id (1..64 chars). */
@@ -252,7 +256,7 @@ export function createBattle({ config, content, ports = {} }) {
   const rng = name => ({ rs: keyedRng(cfg.seed, 'battle:' + name).rs });
   const st = {
     clock: { tick: 0, t: 0, phase: 'run', endT: 0, cause: null, epoch: 0 },
-    squad: BS.createSquad(sqDef, 0, 0),
+    squad: BS.createSquad(sqDef, 0, 0), growth: createGrowth(),
     field: BF.createField(), foes: BE.createFoes(), forces: { body: null, hero: null, supports: [], sources: [] }, raidFac: BD.createRaidFac(),
     mods: [], mode: { offer: null, reached: false, front: null, rerolls: 0, ...(cfg.loadout.startSpecialCap===undefined?{}:{specialCap:cfg.loadout.startSpecialCap}) }, stats: { damage: {}, kills: {}, healing: {}, events: 0, activity:{gates:0,flips:0,spGot:0,spUp:0,spLost:0,spPk:{},down:{}} },
     rng: { ai: rng('ai'), field: rng('field'), squad: rng('squad') }, nextId: 1, deferred: [], pendingFacts: [], registry: {}, tombstones: {},
@@ -265,11 +269,20 @@ export function createBattle({ config, content, ports = {} }) {
 }
 export function restoreBattle({ checkpoint: cp, content, ports = {} }) {
   admitContent(content);
-  if (!cp || cp.v !== BATTLE_STATE_VERSION || cp.battleRules !== BATTLE_RULES_VERSION) bad('checkpoint.v', 'unsupported battle checkpoint/rules version');
+  if (!cp || (cp.v !== PRE_GROWTH_STATE_VERSION && cp.v !== BATTLE_STATE_VERSION) || cp.battleRules !== BATTLE_RULES_VERSION) bad('checkpoint.v', 'unsupported battle checkpoint/rules version');
   if (canonical(cp.contentIdentity) !== canonical(JSON.parse(JSON.stringify(content.identity)))) bad('checkpoint.contentIdentity', 'content identity mismatch; not restorable');
   assertFinite(cp, 'checkpoint');
   const cfg = admitConfig(cp.config, content);
   const { v, battleRules, contentIdentity, config, l2: snap, ...rest } = clone(cp);
+  // A v5 active run can resume without inventing prior eligible kills or distance.
+  // Already active enemies had no provenance; do not count them retroactively.
+  if (v === PRE_GROWTH_STATE_VERSION) {
+    if (Object.hasOwn(rest, 'growth') || !Number.isFinite(rest.squad?.z) || !Array.isArray(rest.foes?.active) ||
+        !rest.foes.active.every(f => f && typeof f === 'object' && !Object.hasOwn(f, 'origin')))
+      bad('checkpoint.growth', 'invalid pre-growth state');
+    rest.growth = createGrowth(rest.squad.z);
+    for (const f of rest.foes.active) f.origin = 'legacy';
+  }
   const keys = Object.keys(rest).sort().join(',');
   if (keys !== STATE_KEYS) bad('checkpoint', 'state keys ' + keys);
   // V1-03: the L2 affinity table is part of the battle content, not a free snapshot choice.
@@ -503,6 +516,8 @@ function runtime(cfg, content, st0, l20, ports) {
         tomb(ev.tgt);
         // E05-B: death behaviour reads the kill point (L2 kill x/z, captured before R7 removal) and the killer role.
         const fe = BE.onKill(ctx, ev, k);
+        if (fe?.growthEligible && (GROWTH_ALLIES.has(who.kind) ||
+            (who.kind === 'event' && who.team === 'ally'))) st.growth.eligibleKills++;
         if (fe?.boss) tickFacts.push({ kind: 'bossDown', def: tgt.def });
         if (fe && !sq.wiped) followups.push(...fe.payloads);
         const pf = BF.onKill(ctx, ev, k);
@@ -544,7 +559,7 @@ function runtime(cfg, content, st0, l20, ports) {
     const l2id = S.l2.spawn({ label: p.role, team: p.team, defense: 'human', vitals: 'port', portAffinity: 'none', x: p.x, z: p.z, r: 0.1,
       attack: p.attack, attackSpeed: 1, moveSpeed: 0, killable: false, displaceable: false, hittable: false, guidance: 'none',
       abilities: [{ ability: p.ability, auto: false }], reactions: [] });
-    S.st.registry[l2id] = { role: p.role, def: p.def, kind: 'event', id: ctx.newId(), creditRole: p.creditRole };
+    S.st.registry[l2id] = { role: p.role, def: p.def, kind: 'event', id: ctx.newId(), creditRole: p.creditRole, team: p.team };
     const mode = content.l2.require('l2ability', p.ability).data.targeting.mode;
     const r = S.l2.activate(l2id, p.ability, mode === 'self' || mode === 'forward' ? undefined : { x: p.x, z: p.z });
     ctx.drop(l2id);
@@ -583,6 +598,7 @@ function runtime(cfg, content, st0, l20, ports) {
     const fwd = c.phase === 'arena' || st.mode.front?.hold ? 0 : ctx.stage.speed * BF.forwardMul(ctx);
     BS.moveSquad(sq, input, fwd);
     for (const k of BF.constrainSquad(ctx, prevX)) cues.push(k);
+    if (fwd > 0 && sq.z > st.growth.highZ) st.growth.highZ = sq.z;
     const R = BS.radiusOf(sq.n), shape = BS.shapeOf(R);
     if (!BS.sameShape(shape, S.l2.body(st.forces.body.l2))) { S.l2.setShape(st.forces.body.l2, shape); cues.push({ kind: 'shape', n: sq.n }); }
     sq.shapeN = sq.n;
@@ -828,6 +844,7 @@ function runtime(cfg, content, st0, l20, ports) {
         st.foes.boss = null;
         if (stage) {
           BS.beginRecoverySegment(sq);
+          st.growth = nextGrowthSegment(st.growth, sq.z);
           st.stats.activity.down={};
           st.field = { ...BF.createField(st.clock.t), stage }; st.foes = BE.createFoes(); st.mode.reached = false;
           if (st.clock.phase === 'offer') st.mode.back = 'run'; else st.clock.phase = 'run';
@@ -936,6 +953,7 @@ function runtime(cfg, content, st0, l20, ports) {
       ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0, ctx.kit, ctx.stage.star3Troops),
     cues: () => freezeCues(cues),
     facts: () => facts_(),
+    growth: () => Object.freeze(growthFacts(S.st.growth, S.st.squad, S.st.forces.hero?.def)),
     result: () => (TERMINAL.has(S.st.clock.phase) ? (result ??= buildResult()) : null),
     /** Tick-boundary checkpoint (§4.4/§10): not re-entrant, no unconsumed L2 event (else the session is blocked). */
     checkpoint: guard(() => {
@@ -983,6 +1001,14 @@ function runtime(cfg, content, st0, l20, ports) {
     need(terminal ? l2.tick <= c.tick : l2.tick === c.tick, 'clock.tick', 'L2 tick differs from the battle tick');
     need((c.phase === 'lost') === sq.wiped, 'clock.phase', 'lost iff the squad is wiped');
     if (terminal) need(!st.deferred.length && !st.pendingFacts.length && !st.mode.offer, 'clock.phase', 'terminal keeps no deferred/pending/offer');
+    // Growth holds only irreducible counters/coordinates; derived role and step never persist.
+    const g = st.growth;
+    need(g && Object.keys(g).sort().join(',') === 'eligibleKills,highZ,originZ,priorMm', 'growth', 'state fields');
+    int(g.eligibleKills, 0, Number.MAX_SAFE_INTEGER, 'growth.eligibleKills');
+    int(g.priorMm, 0, Number.MAX_SAFE_INTEGER, 'growth.priorMm');
+    need(Number.isFinite(g.originZ) && g.originZ >= 0 && Number.isFinite(g.highZ) && g.highZ >= g.originZ &&
+      g.highZ >= sq.z, 'growth.highZ', 'forward record must cover the origin and current position');
+    int(distanceMm(g), g.priorMm, Number.MAX_SAFE_INTEGER, 'growth.distanceMm');
     // squad (BS)
     int(sq.n, 0, sqDef.nMax, 'squad.n'); int(sq.peak, Math.max(sq.n, sqDef.start), sqDef.nMax, 'squad.peak'); int(sq.shapeN, 1, sqDef.nMax, 'squad.shapeN');
     int(sq.pool, 0, sq.ledger.lost, 'squad.pool'); unit(sq.lossFrac, 'squad.lossFrac'); unit(sq.healAcc, 'squad.healAcc'); unit(sq.evadeAcc, 'squad.evadeAcc');
@@ -1167,6 +1193,7 @@ function runtime(cfg, content, st0, l20, ports) {
     // foes / props / gates / zones / boss (BE / BF)
     for (const f of st.foes.active) {
       known('bfoe', f.def, 'foes.active'); linked(f, 'foe', 'foes.active');
+      need(['stage', 'split', 'summon', 'legacy'].includes(f.origin), 'foes.active.origin', 'enemy provenance');
       const d = defOf(content, f.def, 'bfoe'), m = f.mv;
       need(typeof f.used === 'boolean' && (f.ev === null) === !d.evade, 'foes.active', 'movement record');
       need(m === null || (f.used && ['charge', 'leap', 'burrow'].includes(m.k) && m.k === d.move?.kind && Number.isFinite(m.at)), 'foes.active.mv', 'movement act');

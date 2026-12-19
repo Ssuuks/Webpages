@@ -16,7 +16,7 @@ const clampX = x => Math.max(-EDGE, Math.min(EDGE, x));
 const moveMul = ctx => finiteProduct(ctx.at('foe.move').map(c => c.v), 10);
 
 /** One foe body (window rows, death children and boss summons share it). Returns the record. */
-export function spawnFoe(ctx, defId, x, z, instance = {}) {
+export function spawnFoe(ctx, defId, x, z, instance = {}, origin = 'stage') {
   const d = ctx.def(defId);
   const l2 = ctx.l2.spawn({ label: d.targetLabel ?? 'foe', targetMeta: { definitionId: defId, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: instance.hp ?? d.hp, maxHp: instance.hp ?? d.hp, x, z, r: d.r,
     attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: (instance.speed ?? d.speed) * (d.moveScale ?? 1), killable: true, displaceable: true, hittable: true, guidance: 'full',
@@ -25,7 +25,7 @@ export function spawnFoe(ctx, defId, x, z, instance = {}) {
   const id = ctx.newId();
   ctx.link(l2, { role: 'foe:' + d.label, def: defId, kind: 'foe', id });
   // mv: the movement act in progress (charge/leap/burrow); used: the one-shot act already started; ev: next evade time.
-  const rec = { id, def: defId, l2, bit: false, mv: null, used: false, ev: d.evade ? ctx.st.clock.t + d.evade.every : null };
+  const rec = { id, def: defId, l2, origin, bit: false, mv: null, used: false, ev: d.evade ? ctx.st.clock.t + d.evade.every : null };
   ctx.st.foes.active.push(rec);
   return rec;
 }
@@ -46,7 +46,7 @@ export function spawnChildren(ctx, p) {
   let n = 0;
   for (let r = 0; r < (p.rows ?? 1); r++) for (let i = 0; i < p.count; i++) {
     if (p.skip?.[r]?.includes(i)) continue;
-    spawnFoe(ctx, p.foe, clampX(p.x + (p.count === 1 ? 0 : p.spread * (2 * i / (p.count - 1) - 1))), p.z - r * (p.dz ?? 0));
+    spawnFoe(ctx, p.foe, clampX(p.x + (p.count === 1 ? 0 : p.spread * (2 * i / (p.count - 1) - 1))), p.z - r * (p.dz ?? 0), {}, p.def?.startsWith('bboss:') ? 'summon' : 'split');
     n++;
   }
   return n;
@@ -178,7 +178,11 @@ export function consumeAndCull(ctx) {
  *  returns { boss, payloads } built now from the immutable death data (no L2 id inside), or null. */
 export function onKill(ctx, ev, killerRole) {
   const fs = ctx.st.foes;
-  if (fs.boss && fs.boss.l2 === ev.tgt) { fs.boss.down = true; fs.boss.tele = []; fs.boss.rep = null; return { boss: true, payloads: [] }; }
+  if (fs.boss && fs.boss.l2 === ev.tgt) {
+    const growthEligible = !fs.boss.down;
+    fs.boss.down = true; fs.boss.tele = []; fs.boss.rep = null;
+    return { boss: true, growthEligible, payloads: [] };
+  }
   const f = fs.active.find(x => x.l2 === ev.tgt);
   if (!f) return null;
   fs.active = fs.active.filter(x => x !== f);
@@ -186,7 +190,7 @@ export function onKill(ctx, ev, killerRole) {
   const payloads = (d.death ?? []).map(x => x.kind === 'spawn'
     ? { kind: 'spawn', ...base, foe: x.foe, count: x.count, spread: x.spread }
     : { kind: 'event', ...base, team: x.team ?? 'enemy', ability: x.ability, attack: x.attack });
-  return { boss: false, payloads };
+  return { boss: false, growthEligible: f.origin === 'stage', payloads };
 }
 
 // ---------------- boss ----------------
