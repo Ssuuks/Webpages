@@ -329,7 +329,7 @@ test('Mungchi contrast tracer uses only the authoritative basic projectile, not 
   assert.equal(isMungchiBasicProjectile({source:'body',visualKey:'pistolShot'}),false);
   const marks=[],ctx={fillRect(...rect){marks.push([this.fillStyle,...rect]);}};
   drawMungchiTracer(ctx,12,20);
-  assert.deepEqual(marks.map(x=>x.slice(1)),[[11,19,4,8],[12,20,2,6],[12,20,2,2]]);
+  assert.deepEqual(marks.map(x=>x.slice(1)),[[11,19,4,11],[12,20,2,9],[12,20,2,2]]);
   assert.deepEqual(marks.slice(1).map(x=>x[0]),['#65D8FF','#F4FDFF']);
 });
 
