@@ -23,8 +23,11 @@ function paceGrowthOpening(stage, p) {
   if (end >= Math.min(stage.arenaZ, stage.foes[later]?.z ?? Infinity)) return;
   stage.foes=stage.foes.map((f,i)=>i<count?{...f,z:p.start+i*p.spacing}:f);
   const first=stage.rows.find(r=>r.z<p.start && r.cells.some(c=>c.op==='add' && c.value>0));
-  if (first) first.cells=first.cells.map(c=>c.op==='add' && c.value>0
-    ? {...c,value:Math.max(c.value,p.supply),...(c.shot?{shot:{...c.shot,cap:Math.max(c.shot.cap,p.supply)}}:{})} : c);
+  const cell=first?.cells.find(c=>c.op==='add' && c.value>0);
+  if (cell) {
+    cell.value=Math.max(cell.value,p.supply);
+    if (cell.shot) cell.shot={...cell.shot,cap:Math.max(cell.shot.cap,p.supply)};
+  }
 
 }
 
