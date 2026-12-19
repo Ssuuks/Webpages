@@ -1,5 +1,3 @@
-squad/dev/ux-r/mobile-review.py:70: SyntaxWarning: invalid escape sequence '\('
-  const url=css.backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1];
 """UX-R review: actual product boot and touch navigation in isolated Chromium contexts.
 
 Fixtures: one previous victory and first settlement via existing A01 owners. No product
