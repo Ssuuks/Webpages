@@ -160,3 +160,18 @@ test('CG-02 summoned targets, destroyed props and non-kill culls are not eligibl
   assert.equal(cull.growth().eligibleKills,0);
 });
 import './cutover.mjs';
+
+test('CG-02 allied facility and body each count an original confirmed kill exactly once', async () => {
+  const content=await createProductBattleContent();
+  for(const facilities of [[{def:'bfacility:mg_tower',x:0,z:2}],[]]){
+    const bt=createBattle({content,config:{runId:'cg-facility',seed:11,squad:'bsquad:main',
+      mode:{win:'none'},stage:{speed:0,window:{ahead:100,back:4},rows:[],props:[],
+        foes:[{z:4,x:0,def:'bfoe:grunt',hp:1}]},
+      loadout:{specials:[],facilities,specialCap:4}}});
+    const kill=kinds(run(bt,300),'kill').find(c=>c.def==='bfoe:grunt');
+    assert.ok(kill);
+    assert.match(kill.role,facilities.length? /^facility:/ : /^squad$/);
+    assert.equal(bt.growth().eligibleKills,1);
+    assert.equal(restoreBattle({content,checkpoint:bt.checkpoint()}).growth().eligibleKills,1);
+  }
+});
