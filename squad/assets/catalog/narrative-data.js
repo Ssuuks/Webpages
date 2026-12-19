@@ -19,7 +19,7 @@ const effect={type:'object',fields:{
   intensity:optional(enumOf(['weak','medium','strong'])),duration:optional(integer),
   scale:optional({type:'number'}),direction:optional(enumOf(['in','out','left','right']))}};
 const frame={type:'object',fields:{who:str,
-  framing:optional(enumOf(['full','upper'])),
+  framing:optional(enumOf(['full','thigh','upper'])),
   type:optional(enumOf(['dialogue','narration','center_text'])),
   emphasis:optional({type:'boolean'}),blackout:optional({type:'boolean'}),
   effects:optional({type:'array',items:effect,max:8}),
@@ -88,7 +88,7 @@ export function parseVNJSON(source,{single=false,resolveSpeaker=x=>x}={}){
     if(f.visual&&typeof f.visual==='object'){
       for(const k of ['background','cg','cgMotion','cgMotionPresentation','actors'])if(f.visual[k]==null||f.visual[k]==='')delete f.visual[k];
     }
-    if(f.framing!==undefined&&!frame.fields.framing.values.includes(f.framing))fail('framing은 full 또는 upper입니다.');
+    if(f.framing!==undefined&&!frame.fields.framing.values.includes(f.framing))fail('framing은 full, thigh 또는 upper입니다.');
     if(Object.hasOwn(f,'speaker')){
       if(Object.hasOwn(f,'who'))fail('who와 speaker 중 하나만 사용하세요.');
       f.who=resolveSpeaker(f.speaker);delete f.speaker;

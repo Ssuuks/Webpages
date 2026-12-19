@@ -35,3 +35,6 @@
 #batch #batchText{font:13px/1.45 monospace;white-space:pre;overflow:auto}
 #batch #batchLive,#historyPanel #liveCurrent{background:#c9eaff;color:#122236}
 #batch #batchCount{color:#94dcff;font-weight:700}
+#gitPanel summary{cursor:pointer;font-weight:700;line-height:2}
+#gitPanel input{padding:10px;background:#101923;color:white;border:1px solid #526684;min-width:0}
+#gitPanel a{display:inline-flex;align-items:center}

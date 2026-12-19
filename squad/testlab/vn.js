@@ -1,4 +1,5 @@
 // Product replay, isolated editor drafts. Never boot the game or write its save.
+import {commitVN} from './vn-github.js';
 import {selectVNVisual} from '../assets/vn-player.js';
 import {WHO} from '../assets/story.js';
 import {publishedCatalog as appCatalog,localVNProduct,VN_LOCAL_KEY} from '../assets/app/catalog.js';
@@ -189,10 +190,10 @@ function drawDirection(frame,enabled){
     const actor=selectVNVisual(frame.visual,frame.who).actors[0].who;
     const solo=x=>x.type==='zoom'&&[actor,'speaker'].includes(x.target);
     const zoom=frame.effects?.find(solo);
-    field(box,'단독 구도',{full:'기본 전신',upper:'상반신 · 허리 위'},frame.framing??'full',(f,v)=>{
-      if(v==='upper')f.framing=v;else delete f.framing;
+    field(box,'단독 구도',{full:'전신',thigh:'허벅지',upper:'상체'},frame.framing??'full',(f,v)=>{
+      if(v!=='full')f.framing=v;else delete f.framing;
     });
-    if(frame.framing!=='upper')field(box,'단독 인물 확대',{off:'없음','1.05':'1.05배','1.15':'1.15배','1.25':'1.25배'},zoom?String(zoom.scale??(zoom.intensity==='strong'?1.15:1.05)):'off',(f,v)=>{
+    if(!frame.framing||frame.framing==='full')field(box,'단독 인물 확대',{off:'없음','1.05':'1.05배','1.15':'1.15배','1.25':'1.25배'},zoom?String(zoom.scale??(zoom.intensity==='strong'?1.15:1.05)):'off',(f,v)=>{
       const other=(f.effects??[]).filter(x=>!solo(x));
       if(v!=='off'&&other.length>=8){alert('효과는 최대 8개입니다.');return;}
       f.effects=other;
@@ -431,6 +432,25 @@ $('batchFile').onchange=async()=>{
   try{showBatch(await file.text());}catch(e){report('batchNotice',e.message,true);}
 };
 bulk.oninput=()=>report('batchNotice','입력 변경 · 적용 전');
+const credential=$('gitCredential');
+function clearCredential(){credential.value='';}
+window.addEventListener('pagehide',clearCredential);
+$('gitPanel').ontoggle=()=>{if(!$('gitPanel').open)clearCredential();};
+$('gitSave').onclick=async()=>{
+  const token=credential.value.trim();
+  clearCredential();
+  $('gitSave').disabled=true;
+  report('gitNotice','GitHub 연결 및 저장 중…');
+  try{
+    const r=await commitVN(readHistory(),token);
+    const link=document.createElement('a');
+    link.href=r.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='저장된 JSON 열기';
+    report('gitNotice',r.existing?'이미 저장된 기록입니다. ':'커밋 완료 · ');
+    $('gitNotice').append(link);
+  }catch(e){
+    report('gitNotice',e instanceof TypeError?'연결 실패 · 다시 시도하기 전 GitHub 기록을 확인하세요.':e.message,true);
+  }finally{$('gitSave').disabled=false;}
+};
 function readHistory(){
   const raw=localStorage.getItem(VN_LOCAL_KEY);
   return raw?JSON.parse(raw):{catalog:appCatalog.contentHash,history:[]};

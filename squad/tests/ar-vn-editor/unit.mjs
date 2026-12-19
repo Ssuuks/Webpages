@@ -128,3 +128,44 @@ test('upper-body framing survives scene and single-cut JSON without changing leg
   assert.equal(frames[1].framing,undefined);
   assert.throws(()=>parseVNJSON(json.replace('upper','bad')),/framing/);
 });
+
+import {commitVN} from '../../testlab/vn-github.js';
+test('full, thigh and upper are portable solo framings',()=>{
+  for(const framing of ['full','thigh','upper']){
+    const f={who:'mungchi',text:'출발!',framing};
+    assert.deepEqual(parseVNJSON(vnSceneJSON({frames:[f]})).frames[0],f);
+  }
+});
+const sampleRecord={catalog:'12345678',history:[{changes:[{id:'test',before:{frames:[]},after:{frames:[{who:'cmd',text:'출발'}]}}]}]};
+test('GitHub save creates a separate branch and sends only the Korean change record',async()=>{
+  const calls=[],sha='a'.repeat(40);
+  const r=await commitVN(sampleRecord,'github_pat_fixture',async(url,opt)=>{
+    assert.ok(url.startsWith('https://api.github.com/repos/Ssuuks/Webpages/'));
+    assert.equal(opt.redirect,'error');
+    assert.equal(opt.credentials,'omit');
+    calls.push(opt.method);
+    if(url.endsWith('/heads/vn-editor-history'))return new Response(null,{status:404});
+    if(url.endsWith('/heads/main'))return Response.json({object:{sha}});
+    const body=JSON.parse(opt.body);
+    if(url.endsWith('/git/refs')){
+      assert.deepEqual(body,{ref:'refs/heads/vn-editor-history',sha});
+      return Response.json({});
+    }
+    assert.equal(body.branch,'vn-editor-history');
+    assert.deepEqual(JSON.parse(Buffer.from(body.content,'base64').toString('utf8')),sampleRecord);
+    const path=url.split('/contents/')[1];
+    assert.match(path,/^squad\/work\/base-remaster\/vn-inbox\/[a-f0-9]{64}\.json$/);
+    return Response.json({commit:{sha},content:{path}});
+  });
+  assert.equal(r.existing,false);
+  assert.deepEqual(calls,['GET','GET','POST','PUT']);
+});
+test('GitHub save stops on auth errors and never rewrites existing snapshots',async()=>{
+  await assert.rejects(commitVN(sampleRecord,'github_pat_fixture',async()=>new Response(null,{status:401})),/401/);
+  await assert.rejects(commitVN({},'github_pat_fixture',()=>assert.fail()),/기록/);
+  const result=await commitVN(sampleRecord,'github_pat_fixture',async(url,opt)=>{
+    assert.equal(opt.method,'GET');
+    return Response.json({path:url.split('/contents/')[1]?.split('?')[0],size:Buffer.byteLength(JSON.stringify(sampleRecord,null,2)+'\n')});
+  });
+  assert.equal(result.existing,true);
+});
