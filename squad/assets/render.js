@@ -3089,7 +3089,13 @@ export function createRenderer(cvs, opt = {}) {
     // 바닥판
     ctx.fillStyle = '#596277';
     ctx.fillRect(Math.round(face.ax), Math.round(face.ay) - Math.max(1, Math.round(h * 0.07)), Math.round(w), Math.max(1, Math.round(h * 0.07)));
-    // Native iron bars stay intact; the head token is outside the cage.
+    // Restore the existing captive pose before the cage bars. The role head
+    // above the cage is a label, not a replacement for the person inside.
+    const kind = p.reward?.type === 'unit' ? p.reward.k : null;
+    if (kind && Object.hasOwn(CAPTIVE_ART, kind) && project(view, (p.x0 + p.x1) / 2, 0.12, p.z)) {
+      const fr = p.passed ? FR.captive.sad[0] : FR.captive.wave[reduce ? 0 : ((time * 4 + p.id) | 0) & 1];
+      atlas.draw(ctx, CAPTIVE_ART[kind], fr, P.x - w * 0.08, P.y, 0, '', projectedScale(Math.min(P.s * 1.16, h * 0.82) / 13, 0.5));
+    }
     const art = fieldSprite('cage', top, s.t - p.hitT < 0.1, true);
     // 창살(AP-BT 철창 그림이 있으면 그 그림)
     if (!art) {
@@ -3112,9 +3118,7 @@ export function createRenderer(cvs, opt = {}) {
       const hpY = top.ty - (h > 16 ? 6 : 4);
       font.draw(ctx, String(Math.max(1, Math.ceil(p.hp))), cx, hpY, {size, fill: '#FFF09A'});
       let above = hpY - Math.ceil(font.height(size) / 2);
-      const kind = p.reward?.k;
-      if (p.reward?.type === 'unit')
-        above = drawCageHead(kind, cx, above);
+      if (kind) above = drawCageHead(kind, cx, above);
       if (p.key === true) keyMark(cx, above, w, 'key');
     }
     ctx.globalAlpha = 1;
