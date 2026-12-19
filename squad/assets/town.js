@@ -183,3 +183,6 @@ export function townDots(d, opt = {}) {
   return dots;
 }
 export const anyDot = (dots) => Object.values(dots).some(Boolean);
+
+// 정착 전 정산의 보조 버튼은 마을이 아니라 출격 준비로 간다.
+export const resultTownDot = (d, flags) => flags.settled === true && anyDot(townDots(d, flags));

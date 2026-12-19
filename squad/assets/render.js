@@ -16,7 +16,7 @@ import { createHDSource } from './pix/hd.js';
 import { createFont, opText, compactTexts, shortN } from './pix/font.js';
 import { createGround } from './pix/ground.js';
 import { createFieldScenery, drawFieldArt } from './pix/bg3-field-scenery.js';
-import { createFieldArt, cageHeadBadge } from './pix/bg3-field-art.js';
+import { createFieldArt, cageHeadBadge, cageCaptiveRect } from './pix/bg3-field-art.js';
 import { CAGE_HEADS, CAGE_HEAD_CELL, CAGE_HEAD_IMAGE } from './pix/bg3-cage-heads.generated.js';
 import { frameRaster, outline } from './pix/raster.js';
 import { facilityRaster, FACILITY_ART_IDS, FACILITY_ART_LABEL } from './pix/townprops.js';
@@ -1009,6 +1009,12 @@ export function createRenderer(cvs, opt = {}) {
     cageHeadArt.onload = () => { dirty = true; };
     cageHeadArt.src = new URL('./battle-art/env/' + CAGE_HEAD_IMAGE, import.meta.url).href;
   }
+  const captiveArt = typeof Image === 'function' ? new Image() : null;
+  if (captiveArt) {
+    captiveArt.decoding = 'async';
+    captiveArt.onload = () => { dirty = true; };
+    captiveArt.src = new URL('./battle-art/env/bg3-captive-specials.png', import.meta.url).href;
+  }
   const fieldArt = createFieldArt(nativeHD3 && hdParam !== '0' && opt.bg3FieldArt !== false, () => { dirty = true; });
   /* 움직임 줄이기: 켜고 끄는 것을 바로 따른다(T10) */
   let reduce = false;
@@ -1116,7 +1122,7 @@ export function createRenderer(cvs, opt = {}) {
   let nativeCommon=null;
   const prepBiome = (bid) => {
     wantEnv(BIOME[bid]);
-    if(pixelGrid?.lazy&&!nativeCommon)nativeCommon=Promise.all([ready,hdSrc.load(pixelGrid.common())])
+    if(pixelGrid?.lazy&&!nativeCommon)nativeCommon=Promise.all([ready,hdSrc.load([...pixelGrid.common(),...(pixelGrid.walks?.()??[])])])
       .then(([,names])=>{if(names.length)atlas.bakeIdle(names,()=>{dirty=true;},true);});
     const prepared=biomeCache.prep(bid);
     // A slow first request may pass the biome deadline. Once its scoped atlas
@@ -3159,8 +3165,37 @@ export function createRenderer(cvs, opt = {}) {
     // 바닥판
     ctx.fillStyle = '#596277';
     ctx.fillRect(Math.round(face.ax), Math.round(face.ay) - Math.max(1, Math.round(h * 0.07)), Math.round(w), Math.max(1, Math.round(h * 0.07)));
-    // Native iron bars stay intact; the head token is outside the cage.
-    const art = fieldSprite('cage', top, s.t - p.hitT < 0.1, true);
+    // An existing front sprite lives behind the bars; the separate head badge identifies its role.
+    const kind = p.reward?.type === 'unit' ? p.reward.k : null;
+    const hasCaptive = kind && Object.hasOwn(CAGE_HEADS,kind)
+      && captiveArt?.naturalWidth === 160 && captiveArt.naturalHeight === 64;
+    const pos = hasCaptive ? cageCaptiveRect(face.ax,face.dy,w,h) : null;
+    const hit = s.t - p.hitT < 0.1;
+    const nativeCage = fieldArt.has('cage');
+    // The legacy sheet is opaque. Paint it as the backdrop if the native alpha cage is unavailable.
+    let art = !nativeCage && fieldSprite('cage',top,hit,true);
+    if (pos) ctx.drawImage(captiveArt,CAGE_HEADS[kind].x,0,CAGE_HEAD_CELL,64,...pos);
+    if (nativeCage) {
+      if (pos && !hit) {
+        // Keep the roof, sides and floor opaque; ease only the bars over the captive.
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(Math.floor(face.ax)-1,Math.floor(top.ty)-1,Math.ceil(w)+3,Math.ceil(face.ay-top.ty)+3);
+        ctx.rect(...pos);
+        ctx.clip('evenodd');
+        art = fieldSprite('cage',top,false,true);
+        ctx.restore();
+        if (art) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(...pos);
+          ctx.clip();
+          ctx.globalAlpha *= .72;
+          fieldSprite('cage',top,false,true);
+          ctx.restore();
+        }
+      } else art = fieldSprite('cage',top,hit,true);
+    }
     // 창살(AP-BT 철창 그림이 있으면 그 그림)
     if (!art) {
       const hit = s.t - p.hitT < 0.1;
@@ -3182,9 +3217,7 @@ export function createRenderer(cvs, opt = {}) {
       const hpY = top.ty - (h > 16 ? 6 : 4);
       font.draw(ctx, String(Math.max(1, Math.ceil(p.hp))), cx, hpY, {size, fill: '#FFF09A'});
       let above = hpY - Math.ceil(font.height(size) / 2);
-      const kind = p.reward?.k;
-      if (p.reward?.type === 'unit')
-        above = drawCageHead(kind, cx, above);
+      if (kind) above = drawCageHead(kind, cx, above);
       if (p.key === true) keyMark(cx, above, w, 'key');
     }
     ctx.globalAlpha = 1;
@@ -3521,7 +3554,10 @@ export function createRenderer(cvs, opt = {}) {
       ?fieldArt.sprite(ctx,'rolling-drum',pxs,pys,Math.max(2,f.r*2.5*ps),Math.max(2,ps),white)
         || atlas.draw(ctx,'drumRoll',Math.abs((f.z*10)|0)%4,pxs,pys,0,white?'white':'',projectedScale(want,0.5))
       :null;
-    const pxFoe = !isRollingDrum && foePixel(f.elite||f.kind);
+    const basePxFoe = !isRollingDrum && foePixel(f.elite||f.kind);
+    // Only forward gait uses the walk sheet; lunge effects keep their original action cells.
+    const nativeWalkPose = !f.elite && !f.lp && !tell && f.spd>0 && (s.phase==='run'||s.phase==='arena');
+    const pxFoe = (nativeWalkPose && pixelReady(pixelGrid?.foeWalks?.[f.kind])) || basePxFoe;
     notePixel(pxFoe);
     // Keep the authored body through the attack. The existing tell and jump arc stay authoritative.
     const nativeFoeFrame = tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
