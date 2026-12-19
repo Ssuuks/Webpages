@@ -49,14 +49,16 @@ test('all 314 scenes use authored VN-I03 direction data in the product catalog',
  }
 });
 test('approved spoken lines survive parsing and cmd never receives a portrait slot',()=>{
- const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
+ const defs=productNarrativeDefinitions();
+ const closedDoor=defs.find(d=>d.id==='narrative-scene:br_fox_discover').data.frames;
+ const frames=defs.flatMap(d=>d.data.frames);
  const has=(who,text)=>assert.ok(frames.some(f=>f.who===who&&f.text.includes(text)),who+': '+text);
  assert.ok(frames.some(f=>f.who==='resident'&&f.text.includes('우선 길목에 바리케이드를 놓을 자리부터 봐 둘게요.')));
  has('mungchi','오늘 안내를 맡은…');
  has('fox','안내한다며.');
  assert.ok(frames.every(f=>!(f.visual.actors??[]).some(a=>a.who==='cmd')));
  assert.deepEqual(frames.filter(f=>f.visual.cg==='prologue-awakening'&&Object.hasOwn(VN_STILLS,f.who)).map(f=>f.who),['mungchi','mungchi']);
- for(const f of frames)if(f.who!=='cmd'&&Object.hasOwn(VN_STILLS,f.who)&&f.visual.cg!=='prologue-awakening')assert.ok(f.visual.actors.some(a=>a.who===f.who),f.who+': '+f.text);
+ for(const f of frames)if(!closedDoor.includes(f)&&f.who!=='cmd'&&Object.hasOwn(VN_STILLS,f.who)&&f.visual.cg!=='prologue-awakening')assert.ok(f.visual.actors.some(a=>a.who===f.who),f.who+': '+f.text);
 });
 test('scenario production notes stay out of runtime dialogue while neighboring narration remains',()=>{
  const frameText=id=>productNarrativeDefinitions().find(d=>d.id==='narrative-scene:'+id).data.frames.map(f=>f.text).join('\n');
@@ -280,4 +282,22 @@ test('C01 reveals, joins, and authored camp replies obey their revised boundarie
  assert.ok(camp('cat',3).every(x=>!/경위서|사상자 없음/.test(x.reply)));
  assert.match(t('join_fox'),/주민을 부축한다/);
  assert.doesNotMatch(t('join_fox'),/배고프죠|국밥/);
+});
+
+
+test('P01 hides Moru behind the closed door and uses action-appropriate portraits',()=>{
+ const scene=id=>productNarrativeDefinitions().find(d=>d.id==='narrative-scene:'+id).data.frames;
+ const door=scene('br_fox_discover');
+ assert.ok(door.some(f=>f.who==='fox'));
+ assert.ok(door.every(f=>f.visual.actors.length===0));
+ assert.equal(scene('join_fox')[0].visual.actors[0].who,'fox');
+ const after=scene('boss_p01_l10')[0];
+ assert.match(after.text,/전투가 끝나자/);
+ const care=scene('br_bori_discover').find(f=>f.text.includes('팔 좀 보여'));
+ assert.equal(care.visual.actors.find(a=>a.who==='bori').art,'fullbody.bori.vn.base');
+ const standoff=scene('p01_boss');
+ assert.equal(standoff[0].visual.background,'p01-shuttle');
+ assert.deepEqual(standoff[0].visual.actors,[]);
+ const threat=standoff.find(f=>f.text.includes('방망이를 들어 올린다'));
+ assert.deepEqual(threat.visual.actors.map(x=>[x.who,x.art]),[['urak','fullbody.urak.vn.king']]);
 });

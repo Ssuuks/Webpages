@@ -80,7 +80,7 @@ with sync_playwright() as pw:
             if os.getenv('VN_MORU_SCREENSHOT'):
                 page.screenshot(path=os.environ['VN_MORU_SCREENSHOT'])
         player.locator('[data-vn=next]').tap()
-        expect(line).to_contain_text('국밥')
+        expect(line).to_contain_text('주민을 부축한다')
         expect(clip).to_have_count(0)
         # Skip still exits the normal story. The optional overlay owns no state.
         player.locator('[data-vn=skip]').tap()

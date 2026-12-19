@@ -84,7 +84,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p01_l10",
-    "source": "lore/SCENARIO.md:1098 #66981ddbb77b1945",
+    "source": "lore/SCENARIO.md:1098 #a2d0143759f5cf19",
     "data": {
       "title": "C1-P01 네임드 조우 뒤",
       "trigger": "after",
@@ -113,7 +113,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "보건소 구조를 마친 뒤 같은 고개 안에서 우락이와 다시 마주쳤다. 돌아 나오는 길을 열기 위해 부대가 맞섰다.",
+          "text": "보건소 앞에서 부대는 다시 길을 막아선 우락이와 맞섰다. 전투가 끝나자 주민들이 빠져나갈 틈이 생겼다.",
           "visual": {
             "background": "p01-infirmary",
             "actors": [
@@ -1613,20 +1613,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "표시가 남아 있는 표지판 옆의 오래된 셔틀 정류장. 이번에는 거대한 우락이가 방망이를 들고 길을 가로막는다.",
           "visual": {
             "background": "p01-shuttle",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "serious"
-              },
-              {
-                "who": "urak",
-                "art": "fullbody.urak.vn.king",
-                "expression": "normal",
-                "slot": "right"
-              }
-            ]
+            "actors": []
           }
         },
         {
@@ -1660,7 +1647,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -1696,7 +1683,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -1708,9 +1695,9 @@ export const productNarrativeDefinitions=()=>([
             "background": "p01-shuttle",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "urak",
                 "slot": "center",
-                "art": "clean:mungchi",
+                "art": "fullbody.urak.vn.king",
                 "expression": "normal"
               }
             ]
@@ -15941,14 +15928,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "무너진 휴게소의 닫힌 문 안쪽에서 두드리는 소리가 들린다.",
           "visual": {
             "background": "p01-rest-stop",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
+            "actors": []
           }
         },
         {
@@ -15956,14 +15936,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "거기 사람 있어요? 문 앞에 뭐가 걸린 것 같은데.",
           "visual": {
             "background": "p01-rest-stop",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
+            "actors": []
           }
         },
         {
@@ -15971,14 +15944,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "모루가 문에서 한 걸음 물러난다.",
           "visual": {
             "background": "p01-rest-stop",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
+            "actors": []
           }
         },
         {
@@ -15986,14 +15952,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "밖에 위험한 게 있으면 먼저 처리해요. 안에 있는 사람들은 제가 챙길게요.",
           "visual": {
             "background": "p01-rest-stop",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "serious"
-              }
-            ]
+            "actors": []
           }
         }
       ]
@@ -16038,7 +15997,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "fox",
                 "slot": "center",
                 "art": "clean:fox",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -18694,8 +18653,8 @@ export const productNarrativeDefinitions=()=>([
               {
                 "who": "bori",
                 "slot": "left",
-                "art": "clean:bori",
-                "expression": "serious"
+                "art": "fullbody.bori.vn.base",
+                "expression": "normal"
               }
             ]
           }
@@ -18709,7 +18668,7 @@ export const productNarrativeDefinitions=()=>([
               {
                 "who": "bori",
                 "slot": "left",
-                "art": "clean:bori",
+                "art": "fullbody.bori.vn.base",
                 "expression": "normal"
               },
               {
@@ -18736,7 +18695,7 @@ export const productNarrativeDefinitions=()=>([
               {
                 "who": "bori",
                 "slot": "left",
-                "art": "clean:bori",
+                "art": "fullbody.bori.vn.base",
                 "expression": "normal"
               }
             ]
