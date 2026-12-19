@@ -1,6 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {formationPortrait} from '../../assets/settlementart.js';
+import {VN_STILLS} from '../../assets/vn-pose.js';
+import {LEAD_IDS} from '../../assets/roster.js';
 import {JOIN_ART,JOIN_SCENE_MOTION} from '../../assets/join-art.js';
 
 function element(tag){
@@ -40,4 +42,23 @@ test('formation thumbnails and details read the same adopted still; only detail 
     assert.match(JOIN_SCENE_MOTION.mungchi.clip,/story-mungchi-join-motion\.webp$/);
     assert.match(JOIN_SCENE_MOTION.fox.clip,/story-moru-first-meeting-v10\.webp$/);
   } finally {globalThis.document=oldDoc;globalThis.window=oldWin;}
+});
+
+
+test('all hero head crops use the canonical still without cropping the detail portrait',()=>{
+  const oldDoc=globalThis.document;
+  try {
+    globalThis.document={createElement:element};
+    for (const id of LEAD_IDS) {
+      const thumb=formationPortrait(id,1,element('canvas')).children[1];
+      const detail=formationPortrait(id,3,element('canvas'),{detail:true,motion:false}).children[1];
+      assert.equal(thumb.src,VN_STILLS[id],id);
+      assert.equal(detail.src,thumb.src,id);
+      assert.equal(thumb.className,'formation-face-head',id);
+      const insets=thumb.style.objectViewBox.match(/[\d.]+(?=%)/g).map(Number);
+      assert.equal(insets.length,4,id);
+      assert.ok(insets[0]+insets[2]<100 && insets[1]+insets[3]<100,id);
+      assert.equal(detail.style.objectViewBox,undefined,id);
+    }
+  } finally {globalThis.document=oldDoc;}
 });
