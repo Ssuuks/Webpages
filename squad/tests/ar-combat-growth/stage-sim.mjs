@@ -81,3 +81,35 @@ test('T2 is a longer distance-only comparison; compressed L14 is exploratory',()
   assert.deepEqual(longer.foes.map(x=>x.kind),raw.foes.map(x=>x.kind));
   assert.deepEqual(longer.rows.map(x=>x.cells),raw.rows.map(x=>x.cells));
 });
+test('CG-07 CLI covers the V3 campaign range: --recipes prints a P02 stage (L18) and refuses L36',async()=>{
+  const {execFileSync}=await import('node:child_process');
+  const {mkdtempSync,writeFileSync}=await import('node:fs');
+  const {tmpdir}=await import('node:os');const {join}=await import('node:path');
+  const dir=mkdtempSync(join(tmpdir(),'cg07-cli-')), cli=new URL('../../tools/combat-growth-sim.mjs',import.meta.url).pathname;
+  const run=(stageId)=>{const f=join(dir,stageId+'.json');writeFileSync(f,JSON.stringify([{stageId}]));
+    try{return {code:0,out:execFileSync(process.execPath,[cli,f,'--recipes'],{encoding:'utf8'})};}catch(e){return {code:e.status,out:e.stdout};}};
+  const ok=run(18), line=JSON.parse(ok.out.trim());
+  assert.equal(ok.code,0);assert.equal(line.stageId,18);assert.equal(line.candidate.L,18);
+  const bad=run(36);
+  assert.equal(bad.code,1);assert.match(JSON.parse(bad.out.trim()).invalid,/stageId: integer 1–35 required/);
+  assert.deepEqual(makeCandidate(prepareLevel(18)),prepareLevel(18));
+});
+
+test('CD-BAL §3.7 evidence: the committed balance matrix still reproduces from the product (sampled rows) and its summary matches',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {runMatrix,summarize,parseArgs,line}=await import('../../tools/combat-balance-matrix.mjs');
+  const dir=new URL('../../work/combat-design/cd-bal-v2.118.0/',import.meta.url);
+  const lines=readFileSync(new URL('matrix.jsonl',dir),'utf8').trim().split('\n'), rows=lines.map(x=>JSON.parse(x));
+  assert.equal(rows.length,2*2*9*34*2);
+  assert.equal(summarize(rows)+'\n',readFileSync(new URL('summary.md',dir),'utf8'));
+  // sampled re-run: an approved-route P02 stage (L18) and a P01 route stage (L15), both rules, one bot, two captains
+  const o=parseArgs(['--stages','15-15','--heroes','fox,nabi','--policy','greedy']);
+  const content=await createProductBattleContent();
+  for(const L of [15,18]){
+    const fresh=(await runMatrix({...o,stages:[L,L]},content)).map(line);
+    const saved=lines.filter(x=>{const r=JSON.parse(x);return r.L===L&&r.policy==='greedy'&&(r.hero==='fox'||r.hero==='nabi');});
+    assert.deepEqual(fresh,saved,'L'+L);
+  }
+  assert.throws(()=>parseArgs(['--stages','2-36']),/--stages/);
+  assert.throws(()=>parseArgs(['--heroes','nobody']),/--heroes/);
+});

@@ -6,6 +6,7 @@ import {makeEndlessProduct} from '../../assets/battle/endless-product.js';
 import {createCampaignSession,restoreCampaignSession} from '../../assets/battle/campaign-session.js';
 import {campaignBotInput,newCampaignDisplay,syncCampaignView} from '../../assets/battle/campaign-view.js';
 import {growthStatusModel} from '../../assets/battle/hud-status.js';
+import {GROWTH_PACE} from '../../assets/battle/growth.js';
 import {growthOffer} from '../../assets/mode/endless.js';
 
 const content=await createProductBattleContent();
@@ -104,17 +105,19 @@ test('CG-06 engine step projection and portrait flash initialize silently on res
   const screen=newCampaignDisplay(level,{hero:{id:'bori',lv:1}});
   syncCampaignView(screen,s);
   const state=s.checkpoint();
-  for(let i=0;i<100;i++){s.step();syncCampaignView(screen,s,{events:true});}
-  assert.equal(growthStatusModel(screen).primary,'진군 10m');
-  assert.equal(growthStatusModel(screen).bonus,'+5%');
+  // CD-BAL 6 campaign pace: 100 ticks at speed 6 = 10 m, so the first defense step is GROWTH_PACE.campaign.mm away.
+  const ticks=Math.ceil(100*GROWTH_PACE.campaign.mm/10000);
+  for(let i=0;i<ticks;i++){s.step();syncCampaignView(screen,s,{events:true});}
+  assert.equal(growthStatusModel(screen).primary,'진군 '+GROWTH_PACE.campaign.mm/1000+'m');
+  assert.equal(growthStatusModel(screen).bonus,'+'+GROWTH_PACE.campaign.pct+'%'); // CD-BAL 6: campaign step +10%
   assert.equal(growthStatusModel(screen).flash,true);
   const replay=restoreCampaignSession({content,checkpoint:s.checkpoint()});
   syncCampaignView(screen,replay);
   assert.equal(growthStatusModel(screen).flash,false);
-  assert.equal(replay.view().growth.bonusPct,5);
+  assert.equal(replay.view().growth.bonusPct,GROWTH_PACE.campaign.pct);
   assert.deepEqual(s.checkpoint(),replay.checkpoint());
   const hidden=restoreCampaignSession({content,checkpoint:state});
-  for(let i=0;i<100;i++)hidden.step();
+  for(let i=0;i<ticks;i++)hidden.step();
   assert.deepEqual(s.checkpoint(),hidden.checkpoint(),'projection and DOM-free HUD do not change the battle');
   assert.equal(growthStatusModel({phase:'run',squad:{n:12}}),null);
 });

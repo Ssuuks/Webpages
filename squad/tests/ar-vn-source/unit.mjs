@@ -106,7 +106,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,1311);
+ assert.equal(frames.length,1312);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -412,16 +412,18 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
 test('approved narrative CGs resolve from the delivery ledger to one witnessed beat',()=>{
  const ledger=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
  const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.replace(/^narrative-scene:/,''),d.data]));
- const cases=[["p01_settlement", 0, "p01-settlement-bag", "town-plaza", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓았다"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-hq", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "빨아 널어 둔 것을 발견한다"], ["raid_form", 16, "p02-village-volunteers", "p02-settled-village-night", "scene.c1-p02.raid-form.village-volunteers.cg.main", "그중 먼저 수비를 맡을 사람을 셌다"], ["br_bori_bond_05", 6, "bori-bond05-doodles", "town-plaza", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝인다"]];
+ const cases=[["p01_settlement", 0, "p01-settlement-bag", "town-plaza", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓았다"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-hq", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "빨아 널어 둔 것을 발견한다"], ["raid_form", 16, "p02-village-volunteers", "p02-settled-village-night", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람부터 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 4, "bori-bond02-record", "p01-infirmary", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 6, "bori-bond05-doodles", "town-plaza", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝인다"]];
  for(const [id,frame,slug,bg,key,text] of cases){
    const def=defs.get(id), picked=def.frames[frame];
    assert.match(picked.text,new RegExp(text),id);
    assert.deepEqual(picked.visual,{background:bg,cg:slug,actors:[]},id);
    assert.deepEqual(def.frames.flatMap((f,i)=>f.visual?.cg===slug?[i]:[]),id==='raid_form'?[frame,frame+1]:[frame],id);
    if(id==='raid_form'){
-     assert.match(def.frames[14].text,/주민 하나가 손을 들고/);
+     assert.match(def.frames[14].text,/출격을 말렸던 주민이 .*손을 들었다/);
      assert.equal(def.frames[14].visual.cg,undefined);
      assert.equal(def.frames[15].visual.cg,undefined);
+     assert.match(defs.get('c1p02_ep0').frames[7].text,/산 너머까지 가야 해요/);
+     assert.match(def.frames[15].text,/여긴 제 집/);
      assert.match(def.frames[frame+1].text,/여덟, 아홉, 열/);
      assert.deepEqual(def.frames[frame+1].visual,picked.visual);
    }
@@ -431,6 +433,7 @@ test('approved narrative CGs resolve from the delivery ledger to one witnessed b
    const asset=ledger.assets.find(a=>a.assetId===binding.assetId);
    assert.equal(asset.semantic.sceneId,id);
    assert.equal(asset.file.path,'squad/assets/town/story-'+slug+'.webp',id);
+   assert.deepEqual([asset.file.width,asset.file.height],[900,1600],id);
    assert.equal(ledger.runtimeImages.find(v=>v.id==='product.assets.town.story-'+slug).source,'delivery:'+asset.assetId,id);
  }
 });

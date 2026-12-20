@@ -37,7 +37,8 @@ function fieldTelegraphs(st, ctxDef) {
   for (const p of st.field.props) if (p.trig) out.push({ source: 'hazard', kind: 'trigger', x: p.trig.x, z: p.trig.z, ox: p.trig.x, oz: p.trig.z, at: p.trig.at, ability: ctxDef(p.def).trigger.ability });
   return out;
 }
-export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops, encounterHpScale=1, growthV3=false) {
+// growthPace: false without V3, else the mode's growth pace (growth.js GROWTH_PACE).
+export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops, encounterHpScale=1, growthPace=false) {
   const bodies = [], byId=new Map();
   const b = st.foes.boss, moving=new Set(st.foes.active.map(f=>f.l2));
   if(b)moving.add(b.l2);
@@ -63,7 +64,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
   }
   const flameZones=l2.fixedCircleAreas?.(FLAME_ABILITIES)??[];
   return deepFreeze({
-    ...(growthV3 ? {growth:growthFacts(st.growth,sq,hero?.def)} : {}),
+    ...(growthPace ? {growth:growthFacts(st.growth,sq,hero?.def,growthPace)} : {}),
     phase: st.clock.phase, tick: st.clock.tick, t: st.clock.t, n: sq.n, peak: sq.peak,
     endT: st.clock.endT, cause: st.clock.cause,
     squad: { x:sq.x,z:sq.z,vx:sq.vx,pool:sq.pool,recoveryRate,radius:radiusOf(sq.n),
