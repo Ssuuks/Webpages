@@ -3,14 +3,16 @@
 const POLICY = Object.freeze({
   'bhero:mungchi': v => v.cone() || v.engaged(14) || v.bossEngaged(),
   'bhero:fox': v => v.cone(),
-  'bhero:bori': v => v.room > 0 && v.pool >= Math.max(1, Math.floor(v.n * .08)),
+  // "현재 병력의 8% 이상": the integer threshold is the ceiling (3 of 40 is 7.5%, not enough).
+  'bhero:bori': v => v.room > 0 && v.pool >= Math.max(1, Math.ceil(v.n * .08)),
   'bhero:nabi': v => v.aimedTarget(),
   'bhero:penguin': v => v.aimedPoint(),
   'bhero:cat': v => v.hasField ? v.field() : v.facility(),
   'bhero:sprite': v => v.aimedArea(),
   'bhero:newt': v => (v.hasCombatSpecial && v.engaged(20)) || (v.defense && v.facility()),
   // A fixed grant is useful after attrition, or before an approaching encounter.
-  'bhero:puppy': v => v.room > 0 && (v.n < v.peak || v.engaged(14)),
+  // A division gate (÷) ahead cuts the squad on arrival: grant before it, not after the loss.
+  'bhero:puppy': v => v.room > 0 && (v.n < v.peak || v.engaged(14) || v.divGateAhead(30)),
   'bhero:eutteum': v => v.engaged(20) || v.bossEngaged(),
   // Its reference-based grant is held for a meaningful shortfall, not used at a full opening.
   'bhero:click': v => v.room >= Math.max(1, Math.floor(v.reference * .06)) &&

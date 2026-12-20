@@ -302,6 +302,8 @@ function wantsPlayerAuto(ctx, k, d, foes) {
     // The radio barrage uses its existing densest aim. A single eligible point is
     // enough: waiting for a crowd lost both matched L32 cases.
     aimedPoint:() => Number.isFinite(aim()?.x),
+    // Stage rows are authored data: a division gate within w metres ahead of the squad front.
+    divGateAhead:w => ctx.stage.rows.some(row => row.z > sq.z + 1 && row.z <= sq.z + w && (row.cells ?? []).some(c => c?.op === 'div')),
     aimedArea:() => {
       const picked=aim();
       if (!picked || !Number.isFinite(picked.x) || ability?.shape?.kind !== 'circle') return false;

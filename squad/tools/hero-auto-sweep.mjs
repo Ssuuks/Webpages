@@ -1,0 +1,88 @@
+/** HERO-AUTO offline evidence: product captain opt-in timing vs. the old immediate press (headless product sessions only).
+ *
+ *  Run (one JSON line per trial; hero groups can run in parallel processes):
+ *    node squad/tools/hero-auto-sweep.mjs [--heroes mungchi,fox] [--stages 2-35] [--profiles average,favorable]
+ *         [--timings immediate,contextual] > sweep.jsonl
+ *  Summarize (win flips and star deltas per captain, immediate = baseline):
+ *    node squad/tools/hero-auto-sweep.mjs summary sweep.jsonl
+ *
+ *  immediate = the pre-HERO-AUTO ON behaviour (`skill:true` whenever the gauge is ready); contextual = the new opt-in
+ *  input (`autoSkill:true`). Both use the same standard formations as combat-balance-matrix.mjs. Offline only: no save,
+ *  unlock or story write. A trial is a bot result, not a player result. */
+import {pathToFileURL} from 'node:url';
+import {readFile} from 'node:fs/promises';
+import {runTrial} from './combat-growth-sim.mjs';
+import {standardFormations} from './combat-stage-recipes.mjs';
+import {createProductBattleContent} from '../assets/battle/product.js';
+
+export const HEROES = Object.freeze(['mungchi','fox','bori','nabi','penguin','cat','sprite','newt','puppy','eutteum','click']);
+const TIMINGS = ['immediate','contextual','off'];
+const POLICIES = ['greedy','sloppy'];
+
+function list(value, allowed, name) {
+  const items = value.split(',');
+  for (const x of items) if (!allowed.includes(x)) throw new RangeError(`${name}: unknown ${x}`);
+  return items;
+}
+function range(value) {
+  const m = /^(\d+)-(\d+)$/.exec(value);
+  if (!m || Number(m[1]) > Number(m[2])) throw new RangeError('--stages: a-b required');
+  return [Number(m[1]), Number(m[2])];
+}
+
+export function parseArgs(args) {
+  const o = {heroes: HEROES, stages: [2, 35], profiles: ['average','favorable'], timings: ['immediate','contextual']};
+  for (let i = 0; i < args.length; i++) {
+    const key = args[i], value = args[i + 1];
+    if (key === '--heroes') o.heroes = list(value, HEROES, '--heroes');
+    else if (key === '--stages') o.stages = range(value);
+    else if (key === '--profiles') o.profiles = list(value, ['favorable','average','unfavorable'], '--profiles');
+    else if (key === '--timings') o.timings = list(value, TIMINGS, '--timings');
+    else throw new RangeError(`unknown option ${key}`);
+    i++;
+  }
+  return o;
+}
+
+export async function runSweep(o, content = undefined) {
+  content ??= await createProductBattleContent();
+  const rows = [];
+  for (const hero of o.heroes) for (let L = o.stages[0]; L <= o.stages[1]; L++) for (const f of standardFormations(L)) {
+    if (!o.profiles.includes(f.profile)) continue;
+    for (const policy of POLICIES) for (const skillTiming of o.timings) {
+      const loadout = {...f.loadout, weapon: 'rifle', experimental: true, hero: {...f.loadout.hero, id: hero}};
+      const t = await runTrial({stageId: L, policy, growthV3: true, traceFoes: false, restoreTick: 0, loadout}, content, undefined, {skillTiming});
+      rows.push({hero, L, profile: f.profile, policy, skillTiming, won: t.outcome === 'won', stars: t.stars, troops: t.current,
+        lowest: t.lowestTroops, act: t.heroActivations});
+    }
+  }
+  return rows;
+}
+
+export function summarize(rows) {
+  const key = r => [r.hero, r.L, r.profile, r.policy].join('|');
+  const pairs = new Map();
+  for (const r of rows) (pairs.get(key(r)) ?? pairs.set(key(r), {}).get(key(r)))[r.skillTiming] = r;
+  const byHero = {};
+  for (const [k, v] of pairs) {
+    const [hero] = k.split('|'), i = v.immediate, c = v.contextual;
+    if (!i || !c) continue;
+    const s = byHero[hero] ??= {pairs: 0, wonImmediate: 0, wonContextual: 0, winToLoss: [], lossToWin: [], starsUp: 0, starsDown: 0};
+    s.pairs++; s.wonImmediate += i.won; s.wonContextual += c.won;
+    if (i.won && !c.won) s.winToLoss.push(k.split('|').slice(1).join('/'));
+    if (!i.won && c.won) s.lossToWin.push(k.split('|').slice(1).join('/'));
+    if (i.won && c.won) { if (c.stars > i.stars) s.starsUp++; else if (c.stars < i.stars) s.starsDown++; }
+  }
+  return byHero;
+}
+
+async function main(args) {
+  if (args[0] === 'summary') {
+    const rows = (await readFile(args[1], 'utf8')).trim().split('\n').map(JSON.parse).filter(r => !r.error);
+    for (const [hero, s] of Object.entries(summarize(rows))) console.log(JSON.stringify({hero, ...s}));
+    return;
+  }
+  const o = parseArgs(args);
+  for (const row of await runSweep(o)) console.log(JSON.stringify(row));
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main(process.argv.slice(2));

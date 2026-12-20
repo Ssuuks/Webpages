@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
+import {shouldAutoActivateHero} from '../../assets/battle/hero-auto.js';
 
 const content=await createProductBattleContent();
 const unit=(z=9,x=0,def='bfoe:grunt')=>({def,x,z,hp:100});
@@ -146,4 +147,59 @@ test('product caller separates manual and opt-in auto input and caches policy mo
   assert.match(main,/skill: skillPressed, autoSkill: !!data\.set\.autoSkill/);
   assert.match(main,/skill:!!inp\.skill,[\s\n]*\.\.\.\(inp\.autoSkill \? \{autoSkill:true\}/);
   assert.match(sw,/['"]\.\/assets\/battle\/hero-auto\.js['"]/);
+});
+
+// Independent spec check (2026-12-20): one synthetic observation per CD-HR2 row, no battle needed.
+const situation=o=>({n:40,peak:40,pool:0,room:5,reference:40,defense:false,hasCombatSpecial:false,hasField:false,
+  cone:()=>false,engaged:()=>false,bossEngaged:()=>false,aimedTarget:()=>false,aimedPoint:()=>false,aimedArea:()=>false,
+  field:()=>false,facility:()=>false,divGateAhead:()=>false,...o});
+const auto=(id,o)=>shouldAutoActivateHero('bhero:'+id,situation(o));
+test('spec rows: each captain fires only on its written situation (policy level)',()=>{
+  assert.equal(auto('unknown',{cone:()=>true}),false);
+  assert.equal(auto('mungchi',{}),false);
+  assert.equal(auto('mungchi',{bossEngaged:()=>true}),true,'boss within firing-line reach');
+  assert.equal(auto('fox',{cone:()=>true}),true);
+  assert.equal(auto('fox',{engaged:()=>true}),false,'fox waits for its cone, not general contact');
+  assert.equal(auto('bori',{room:0,pool:9}),false,'no recovery room');
+  assert.equal(auto('bori',{pool:3}),false,'3 of 40 is 7.5%, below 8%');
+  assert.equal(auto('bori',{pool:4}),true,'4 of 40 is the 8% threshold');
+  assert.equal(auto('nabi',{aimedTarget:()=>true}),true);
+  assert.equal(auto('penguin',{aimedPoint:()=>true}),true);
+  assert.equal(auto('penguin',{}),false);
+  assert.equal(auto('sprite',{aimedArea:()=>true}),true,'2+ foes or heavy/boss inside the area');
+  assert.equal(auto('cat',{hasField:true,field:()=>true}),true);
+  assert.equal(auto('cat',{hasField:true,field:()=>false,facility:()=>true}),false,'field kit uses field, not facility');
+  assert.equal(auto('cat',{hasField:false,facility:()=>true}),true,'defense kit uses an attack facility');
+  assert.equal(auto('newt',{hasCombatSpecial:true,engaged:()=>true}),true);
+  assert.equal(auto('newt',{hasCombatSpecial:false,engaged:()=>true}),false,'medic-only squad');
+  assert.equal(auto('newt',{defense:true,facility:()=>true}),true);
+  assert.equal(auto('puppy',{n:30}),true,'loss counts even without engagement');
+  assert.equal(auto('puppy',{}),false,'full opening, no contact, no gate');
+  assert.equal(auto('puppy',{divGateAhead:()=>true}),true,'a division gate ahead');
+  assert.equal(auto('puppy',{divGateAhead:()=>true,room:0}),false,'no room, no grant');
+  assert.equal(auto('eutteum',{bossEngaged:()=>true}),true);
+  assert.equal(auto('click',{n:34}),true,'34 of reference 40 is a 15% shortfall');
+  assert.equal(auto('click',{n:35}),false,'35 is not a meaningful shortfall');
+  assert.equal(auto('click',{n:30,peak:40}),true,'or 25% below the peak');
+});
+
+test('default off: every positive situation stays silent without the setting',()=>{
+  for(const [id,options] of [
+    ['mungchi',{foes:[unit(10)]}], ['fox',{foes:[unit(2.7,.8,'bfoe:brute')]}], ['nabi',{foes:[unit(14)]}],
+    ['penguin',{foes:crowd}], ['sprite',{foes:crowd}], ['cat',{rows:[gate(8)]}],
+    ['newt',{foes:[unit(10)],specials:['sniper']}], ['puppy',{foes:[unit(10)]}], ['eutteum',{foes:[unit(10)]}],
+  ]){
+    const b=go(mk(id,options),{},6);
+    assert.equal(casts(b),0,id);
+    assert.equal(charge(b),100,id);
+  }
+});
+
+const divGate=z=>({z,cells:[{op:'div',value:2,x0:3.5,x1:5}]});   // division cells carry no shot
+test('Puppy grants before a division gate ahead, and not when that gate is far',()=>{
+  const near=go(mk('puppy',{rows:[divGate(20)]}),AUTO,6);
+  assert.equal(casts(near),1,JSON.stringify(near.cues()));
+  const far=go(mk('puppy',{rows:[divGate(60)]}),AUTO,6);
+  assert.equal(casts(far),0);
+  assert.equal(charge(far),100);
 });
