@@ -1,8 +1,9 @@
 /** HERO-AUTO offline evidence: product captain opt-in timing vs. the old immediate press (headless product sessions only).
  *
  *  Run (one JSON line per trial; hero groups can run in parallel processes):
- *    node squad/tools/hero-auto-sweep.mjs [--heroes mungchi,fox] [--stages 2-35] [--profiles average,favorable]
- *         [--timings immediate,contextual] > sweep.jsonl
+ *    node squad/tools/hero-auto-sweep.mjs [--heroes mungchi,fox] [--stages 2-35] [--profiles unfavorable]
+ *         [--timings immediate,contextual] [--squad base|attack1|attack3] > sweep.jsonl
+ *  Squads: base = no pre-equipped specials (stage rows may still add one); attack1 = sniper; attack3 = sniper, rocket, flame.
  *  Summarize (win flips and star deltas per captain, immediate = baseline):
  *    node squad/tools/hero-auto-sweep.mjs summary sweep.jsonl
  *
@@ -17,6 +18,9 @@ import {createProductBattleContent} from '../assets/battle/product.js';
 
 export const HEROES = Object.freeze(['mungchi','fox','bori','nabi','penguin','cat','sprite','newt','puppy','eutteum','click']);
 const TIMINGS = ['immediate','contextual','off'];
+// Squad conditions. base = the standard formations (no pre-equipped special; stage rows may still add one).
+// attack3 = three attack specials at roster level 1 (the squad cap is 3), needed to measure newt's special-only buff.
+const SQUADS = Object.freeze({ base: null, attack1: Object.freeze([{id:'sniper',lv:1}]), attack3: Object.freeze([{id:'sniper',lv:1},{id:'rocket',lv:1},{id:'flame',lv:1}]) });
 const POLICIES = ['greedy','sloppy'];
 
 function list(value, allowed, name) {
@@ -31,13 +35,16 @@ function range(value) {
 }
 
 export function parseArgs(args) {
-  const o = {heroes: HEROES, stages: [2, 35], profiles: ['average','favorable'], timings: ['off','immediate','contextual']};
+  // Default condition (2026-12-20): three attack specials + the unfavorable profile. Without specials, newt's buff is
+  // inert; with attack3 on average/favorable every captain wins 136/136 with auto off (no headroom to measure).
+  const o = {heroes: HEROES, stages: [2, 35], profiles: ['unfavorable'], timings: ['off','immediate','contextual'], squad: 'attack3'};
   for (let i = 0; i < args.length; i++) {
     const key = args[i], value = args[i + 1];
     if (key === '--heroes') o.heroes = list(value, HEROES, '--heroes');
     else if (key === '--stages') o.stages = range(value);
     else if (key === '--profiles') o.profiles = list(value, ['favorable','average','unfavorable'], '--profiles');
     else if (key === '--timings') o.timings = list(value, TIMINGS, '--timings');
+    else if (key === '--squad') o.squad = list(value, Object.keys(SQUADS), '--squad')[0];
     else throw new RangeError(`unknown option ${key}`);
     i++;
   }
@@ -50,9 +57,10 @@ export async function runSweep(o, content = undefined) {
   for (const hero of o.heroes) for (let L = o.stages[0]; L <= o.stages[1]; L++) for (const f of standardFormations(L)) {
     if (!o.profiles.includes(f.profile)) continue;
     for (const policy of POLICIES) for (const skillTiming of o.timings) {
-      const loadout = {...f.loadout, weapon: 'rifle', experimental: true, hero: {...f.loadout.hero, id: hero}};
+      const loadout = {...f.loadout, weapon: 'rifle', experimental: true, hero: {...f.loadout.hero, id: hero},
+        ...(SQUADS[o.squad] ? {specials: SQUADS[o.squad]} : {})};
       const t = await runTrial({stageId: L, policy, growthV3: true, traceFoes: false, restoreTick: 0, loadout}, content, undefined, {skillTiming});
-      rows.push({hero, L, profile: f.profile, policy, skillTiming, won: t.outcome === 'won', stars: t.stars, troops: t.current,
+      rows.push({squad: o.squad, hero, L, profile: f.profile, policy, skillTiming, won: t.outcome === 'won', stars: t.stars, troops: t.current,
         lowest: t.lowestTroops, act: t.heroActivations, wasted: t.heroWasted, idleS: t.heroIdleS});
     }
   }
