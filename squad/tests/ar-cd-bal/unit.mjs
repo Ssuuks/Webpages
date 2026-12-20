@@ -112,3 +112,16 @@ test('CD-BAL endless: crates opened in the same tick are claimed one by one (no 
   for(let i=0;i<24400&&!p.result();i++){if(p.facts().phase==='offer'){p.choose(0);continue;}p.step(campaignBotInput(p.screen));}
   assert.equal(p.facts().hookRejected,0);
 });
+test('CD-BAL test sortie isolation: ?v3=1 opens only in the Test Lab memory profile, never on the product save',async()=>{
+  const fs=await import('node:fs');
+  const product=await import('../../assets/app/product.js');
+  assert.equal(product.ISOLATED_PROFILE,false,'the product port writes the real save');
+  const lab=fs.readFileSync(new URL('../../testlab/town.js',import.meta.url),'utf8');
+  assert.match(lab,/export const ISOLATED_PROFILE = true;/,'the Test Lab memory port marks itself isolated');
+  const map=fs.readFileSync(new URL('../../testlab/town.html',import.meta.url),'utf8');
+  assert.match(map,/"\.\/assets\/main\.js":\{"\.\/assets\/app\/product\.js":"\.\/testlab\/town\.js"\}/,'Lab main.js resolves the memory port');
+  const main=fs.readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
+  assert.match(main,/import \{[^}]*\bISOLATED_PROFILE\b[^}]*\} from '\.\/app\/product\.js';/);
+  assert.match(main,/const endlessV3Test=\(\)=>\{if\(!ISOLATED_PROFILE\)return false;/,'product page ignores ?v3=1');
+  assert.equal((main.match(/endlessV3Test\(\)/g)??[]).length,2,'every 64/10 test-sortie use goes through the guarded check');
+});

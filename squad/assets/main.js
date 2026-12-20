@@ -16,7 +16,7 @@ import {
   prog, endedCycles, maxCycle, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, cycLevels, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, chapterUnlocks, slotFloor, ammoOpenOf, ammoChapter, chapterEnds,
 } from './store.js';
 import { loadRaidOutbox as loadRaidSettlement, stageRaidOutbox, clearRaidOutbox as clearRaidSettlement } from './save.js';   // 방어전 종료 사실 보관함(정본 아님 · 재시도용)
-import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES } from './app/product.js';
+import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES, ISOLATED_PROFILE } from './app/product.js';
 import { encodeBackupCode, decodeBackupCode, peekBackup, BackupCodeError } from './app/backup.js';
 import { legacyView } from './app/game.js';
 import { sceneNow, sceneUpcoming } from './app/commands.js';
@@ -90,7 +90,8 @@ function campaignScreen(level,opt,{id,cycle=1,kind,checkpoint}={}) {
   brByScreen.set(screen,br);
   return syncCampaignView(screen,br);
 }
-const endlessV3Test=()=>{try{return new URLSearchParams(location.search).get('v3')==='1';}catch{return false;}};
+// ?v3=1 test sortie (64 troops, firepower 10): only in a memory profile (Test Lab town.html), never on the product save.
+const endlessV3Test=()=>{if(!ISOLATED_PROFILE)return false;try{return new URLSearchParams(location.search).get('v3')==='1';}catch{return false;}};
 function endlessScreen({screen,runId,checkpoint}){
   if(checkpoint&&checkpoint.battle?.config?.runId!==runId)throw new TypeError('Endless run ID mismatch');
   // CD-BAL product scope: every NEW endless run uses combat growth V3. A restored run keeps its checkpoint's rules.
@@ -2657,8 +2658,8 @@ function prepareEndless() {
   // 출격 보급품(27절): 살 수 있는 것만(코인이 모자라면 안 든다) — 코인은 출격하는 순간(begin) 낸다
   const sup = supplyNow(U);
   run.sup = sup.cost || sup.relicFree ? sup : null;
-  // ?v3=1 (test only, CD-BAL captures): the V3 standard sortie used by the headless measurements — 64 troops, firepower 10.
-  // Counted as a test run (testRun) so it does not raise unlock/notice records.
+  // ?v3=1 (Test Lab memory profile only, CD-BAL captures): the V3 standard sortie used by the headless measurements — 64 troops,
+  // firepower 10. Its settlement goes to the memory app; it is also a testRun so it raises no unlock/notice records.
   const v3std = endlessV3Test();
   if (v3std) run.fire = 10;
   const start2 = v3std ? 64 : sup.men ? Math.round(start * SUPPLY.men.v) : start;

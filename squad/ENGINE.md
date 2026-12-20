@@ -286,7 +286,7 @@ V3의 승인 방향은 **서사 진행을 막지 않는 전투**다. 성장으�
 - 첫 보스: `endless-product.js` `arenaOf`가 V3 판의 1구간 보스 체력을 `ENDLESS.bossFirstV3`(0.7) ÷ `bossMul0`(0.85)배로 낸다. 생성기(`core.js` 보스 체력 식)와 2구간부터의 보스는 그대로.
 - 추적: V3 판의 `config.mode.pursuit` = `PURSUIT_MODE_SCALE.endlessV3`(1). V3가 아니면 `endless`(0.7).
 - 공격력: [`catalog/battle-foes.js`](assets/catalog/battle-foes.js) `ENDLESS_ATTACK_GROWTH`(`share` 0.07·`base` 3·`from` 2)와 `endlessAttackMul(seg, ref, g, gradeMul)`. `stageOf`가 V3 판의 구간 StageSpec 적 줄마다 `attack = 카탈로그 공격력 × 배수`를 넣는다(BR `admitEncounter`가 받는 기존 필드). 기준 병력 `ref = min(구간 시작 병력, trimT(k))`, `trimT(k)` = 정비 상한 4 × B(k). 정예·대왕 구간은 `endlessAttackGrade(k)` = 1 ÷ (`ENDLESS.threat` × `ENDLESS.wave`)를 곱한다(정예 0.79, 대왕 0.59 — v2.117.0). 이 두 배수는 이미 적 체력·물량을 키우므로 공격력 성장에서 한 번 더 키우지 않는다. 새 저장 필드·새 BR 규칙 없음.
-- 시험 주소: 제품 화면에서 `?v3=1`이면 새 무한 출격이 표준 출격(64명·화력 10)으로 시작한다(이어하기는 체크포인트 그대로). 화면 캡처용이며 v2.117.0부터 이 판은 `testRun`이라 영구 기록·보상에 반영하지 않는다.
+- 시험 주소: `?v3=1` 표준 출격(64명·화력 10)은 **Test Lab 메모리 프로필**(`testlab/town.html?endless=1&unl=3&v3=1`)에서만 열린다(v2.117.0). 저장 포트가 `ISOLATED_PROFILE`을 내보내고(제품 `app/product.js` false, `testlab/town.js` true), `main.js`의 `endlessV3Test`는 false인 제품 페이지에서 주소를 무시한다. 시험판의 체크포인트·이어하기·정산(코인·최고 기록)은 그 탭의 메모리 앱에만 남고 제품 IndexedDB·localStorage는 바뀌지 않는다([`dev/foe-ai/v3-isolation-smoke.mjs`](dev/foe-ai/v3-isolation-smoke.mjs)).
 - 아직 카탈로그 값: 분열 자식·보스 소환·죽음 이벤트 피해.
 - 검증: [`tests/ar-cd-bal/unit.mjs`](tests/ar-cd-bal/unit.mjs). 같은 시드 측정은 [설계 문서](work/combat-design/CD-BAL-DESIGN.md) §3.5.
 

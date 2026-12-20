@@ -10,8 +10,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT, OUT = sys.argv[1].rstrip('/') + '/', pathlib.Path(sys.argv[2])
 OUT.mkdir(parents=True, exist_ok=True)
-# before = 기준(main) 제품 무한모드, after = PR 제품 무한모드(v2.117.0부터 새 출격은 V3 성장), v3 = ?v3=1 표준 출격(64명·화력 10, testRun — 기록 안 남김).
-SIDES = (('before', '_base/squad/', '', '지금(main)'), ('after', 'squad/', '', 'PR 제품'), ('v3', 'squad/', '&v3=1', 'PR V3 출격'))
+# before = 기준(main) 제품 무한모드, after = PR 제품 무한모드(v2.117.0부터 새 출격은 V3 성장),
+# v3 = Test Lab 메모리 프로필(testlab/town.html)의 ?v3=1 표준 출격(64명·화력 10). 제품 페이지는 ?v3=1을 무시하고, 시험판 정산은 메모리 앱에만 남는다.
+SIDES = (('before', '_base/squad/', '', '지금(main)'), ('after', 'squad/', '', 'PR 제품'), ('v3', 'squad/testlab/town.html', '&v3=1', 'Test Lab V3 출격'))
 SEGS = (2, 4, 6)
 LIMIT_S = 420
 FONT = next((p for p in ['/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'] if pathlib.Path(p).exists()), None)
@@ -25,7 +26,7 @@ def run_side(browser, prefix, extra=''):
     page, errors = ctx.new_page(), []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(ROOT + prefix + '?endless=1&unl=3' + extra, wait_until='domcontentloaded', timeout=120000)
-    tag = (prefix.strip('/').replace('/', '-') or 'head') + ('-v3' if extra else '')
+    tag = (prefix.strip('/').replace('/', '-').replace('.html', '') or 'head') + ('-v3' if extra else '')
     page.bring_to_front()
     try:
         page.wait_for_function("window.__squad && window.__squad.app && window.__squad.app.status==='ready'", timeout=120000)

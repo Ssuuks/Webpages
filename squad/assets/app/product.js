@@ -11,6 +11,9 @@ import {createIndexedDbAdapter} from '../persistence/idb.js';
 import {createTelemetry} from '../domain/telemetry.js';
 
 export const APP_CHANNEL='numbers-squad.ar.app';
+// This port writes the player's real save (IndexedDB). Test Lab ports that boot a memory app export true instead;
+// test-only sorties (?v3=1) open only there, so their settlement never reaches the product save.
+export const ISOLATED_PROFILE=false;
 /** storage / admission failures (not rule rejections) */
 export const STORAGE_CODES=Object.freeze(['read-only','stale-writer','quota','permission','unavailable','damaged',
   'storage-blocked','storage-error','incompatible-storage','aborted','pending-settlement','active-mismatch','pending-other']);
