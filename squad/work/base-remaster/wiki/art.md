@@ -28,9 +28,27 @@
 - 하단에서만 눌러 [승인된 합류 영상](../../../assets/join-art.js)을 1회 재생하고 정지 초상으로 돌아온다. 영상 없는 인물, 저사양·동작 줄이기·로딩 실패에서는 정지 초상이 기본이다. 초상이 없으면 기존 제품 도트/이름으로 대체한다.
 - [편성 저장 계약과 두 화면 차이](engine.md#동료-편성과-함께-출격).
 
+<!-- product-image-registry:begin -->
+### 저장소 전체 이미지와 제품 적용 범위
+
+[전체 파일 색인 TSV](image-inventory.tsv): Git에 등록된 **2303개**. 제품 내보내기 목록 **320개**, 제품 폴더 내 내보내기 미등록 **211개**, 아트 원본·시안 폴더(제품 목록 제외) **1663개**, 그 외 저장소 이미지 **109개**.
+
+파일 ID는 Git 경로와 바이트 지문으로 찾기 위한 값이다. `asset_roles`는 실제 ID 바인딩이 확인된 경우만 쓴다. 내보내기 포함·화면 실사용·디자인 승인·기술 납품은 각각 다르다. Drive 전용 원본, CSS로 그린 도형, 자바스크립트에 내장된 픽셀은 이 파일 수에 포함하지 않는다.
+
+| 논리 ID | 원본 및 상태 | 지금 제품에서 사용하는 곳 |
+| --- | --- | --- |
+| `brand.title.composite` | [현재 첫 화면 합성 WebP](../../../assets/ux-r-art/ux-r-title-mungchi-v01.webp) | 첫 화면에서 로고 문구가 함께 보인다. 아래 별도 승인 CI 파일을 읽는 것은 아니다. |
+| 별도 CI 글자·먼지·뭉치·전체 영웅 | [채택 기록](../../../art-concepts/game-ci/manifest.json); `NOT_MIRRORED` | 별도 런타임 연결 없음. Drive 설계 원본을 자동 공개하지 않는다. |
+| `brand.troop.formal` | [정식 날개별 마크](../../../art-concepts/common-emblem/squad-emblem-formal-v01.png) / [디자인 원본 기록](../../../art-concepts/common-emblem/manifest.json) | 첫 정착 전 메뉴. 뭉치가 없으면 큰 중앙 마크, 있으면 이름 위 작은 마크. |
+| `brand.troop.simple` | [약식 날개별 마크](../../../art-concepts/common-emblem/squad-emblem-simple-v01.png) | 디자인 채택. 별도 제품 이미지 연결은 확인되지 않음. 원화에 포함된 표식·UI 라이브러리 복사본과 구분한다. |
+| `hero.mungchi.presettle` | [뭉치 전신](../../../art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png) | 첫 정착 전 메뉴의 뭉치 표시. |
+
+위 화면과 별도 납품 파일의 주소는 ART-DELIVERY 하나에서 바꾼다. 남은 제품 연결은 VN·편성/초상 → 전투 스프라이트/장애물 → 마을/공용 UI 순으로 각 소비처를 옮긴 뒤 `asset_roles` 증거를 붙인다. 채택되지 않은 원화나 중복을 자동 배포하지 않는다.
+<!-- product-image-registry:end -->
+
 ## 전장 특수병 도트 소비처 · 실제 소스 지도
 
-확인 버전: [main `a4cc731`](https://github.com/Ssuuks/Webpages/commit/a4cc731fed0c74f38dfb0e66c22e34f286be79af). **병과 ID는 공통이지만, 전투 몸·공용 머리·철창 표식은 아직 단일 등록부가 아니다.** 의무병이 실전에서 신형이고 일시정지에서 구형인 이유다.
+파일 사용처는 [#591](https://github.com/Ssuuks/Webpages/pull/591) 검증 기준이다. 병과 ID마다 전투 몸·공용 머리·철창 전신을 따로 관리하되 동일 정본에서 조회한다.
 
 | 제품에서 보는 곳 | 실사용 바인딩과 예외 |
 | --- | --- |

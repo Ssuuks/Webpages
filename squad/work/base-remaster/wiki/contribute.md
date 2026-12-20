@@ -23,6 +23,8 @@
 
 특수병 원화·실사용 연결은 [ART-DELIVERY의 `specialArt`](../../../art-concepts/ART-DELIVERY.json)에서만 바꾼다. <code>python squad/tools/build-cage-heads.py</code>가 머리 PNG·런타임 등록부·[이 위키의 표](art.md)를 함께 갱신한다. <code>--check</code>로 원본/파생 해시와 생성물의 일치를 확인한다.
 
+첫 화면 아트와 정식 부대마크는 ART-DELIVERY의 `brandArt`에서만 고친다. 새 이미지나 이동한 이미지는 Git에 먼저 스테이징한 뒤 <code>node squad/tools/build-product-image-wiki.mjs</code>로 화면용 CSS와 전체 파일 색인을 함께 갱신한다. <code>--check</code>는 등록된 이미지의 해시·제품 내보내기 목록·LLM Wiki 색인을 대조한다. 디자인 채택만으로 런타임에 넣지 않는다.
+
 ## 확대할 범위
 
 이 묶음은 영웅 11인·적/보스 전투 등록과 개발·엔진 길잡이를 다룬다. 보스 개별 원고부터 제품까지 이어 보는 사례는 우락이부터다. 다음 조회도 기존 원본을 기준으로 하나씩 붙이며, 세부 수정 및 승인은 원본 담당 PR에 남긴다.

@@ -41,10 +41,10 @@
 #scrTown[data-presettle] .town-res>span{background:#111e34d9;border-color:#b49a6970;color:#fff4db}
 #scrTown[data-presettle] .town-next{order:2;display:block;max-width:100%;margin:0;padding:7px 10px;background:#111e34d9;border-color:#b49a6955;color:#c3cde0;font-size:13px;line-height:1.45;text-shadow:none}
 #scrTown[data-presettle]::before{content:"";order:1;flex:1 1 160px;width:min(82%,330px);min-height:90px;margin:8px auto;
-  background:url("../art-concepts/common-emblem/squad-emblem-formal-v01.png") center/contain no-repeat;pointer-events:none;}
+  background-position:center;background-size:contain;background-repeat:no-repeat;pointer-events:none;}
 #scrTown[data-presettle]:has(#tLeaderFace[data-id="mungchi"])::before{
-  background:url("../art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png") center top/contain no-repeat;}
-#scrTown[data-presettle]:has(#tLeaderFace[data-id="mungchi"]) .town-identity::before{content:"";display:block;width:80px;height:40px;margin:auto;background:url("../art-concepts/common-emblem/squad-emblem-formal-v01.png") center/contain no-repeat}
+  background-position:center top;background-size:contain;background-repeat:no-repeat;}
+#scrTown[data-presettle]:has(#tLeaderFace[data-id="mungchi"]) .town-identity::before{content:"";display:block;width:80px;height:40px;margin:auto;background-position:center;background-size:contain;background-repeat:no-repeat}
 #scrTown[data-presettle] .town-strip{order:2;flex:none;width:min(420px,calc(100% - 24px));background:#111e34ef;border:1px solid #b49a6999;border-radius:12px;box-shadow:0 6px 28px #060b17b0;padding:10px;gap:8px}
 #scrTown[data-presettle] .town-dock{display:flex;align-items:stretch;gap:8px}
 #scrTown[data-presettle] #btnPlay{flex:1;min-width:0;min-height:64px;padding:8px 12px;border-radius:8px;border:1px solid #ffe6ae;background:linear-gradient(#ffe6ae,#d3ad6c);box-shadow:0 2px 0 #896538;color:#30200f}

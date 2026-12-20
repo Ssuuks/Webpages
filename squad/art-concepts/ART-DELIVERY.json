@@ -32911,5 +32911,19 @@
         }
       }
     }
+  },
+  "brandArt": {
+    "brand.title.composite": {
+      "path": "assets/ux-r-art/ux-r-title-mungchi-v01.webp",
+      "sha256": "408fd265dd7c3e50a10f999f0efc04b8b0fbee6ac0633b75fee583126b515ccb"
+    },
+    "brand.troop.formal": {
+      "path": "art-concepts/common-emblem/squad-emblem-formal-v01.png",
+      "sha256": "086bf4e21d31d7df2c9e5ca5b1d43adbd480f7fe37818b88baab1726376e85ee"
+    },
+    "hero.mungchi.presettle": {
+      "path": "art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+      "sha256": "182f672c38add65602225b36756f4f66ef4ee3e0b2091399c751087d6d9cd742"
+    }
   }
 }

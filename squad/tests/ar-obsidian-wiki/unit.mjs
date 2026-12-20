@@ -85,3 +85,17 @@ test('Wiki narrative index covers every published intake scene once', () => {
   assert.equal(actual.length,new Set(actual).size,'duplicate scene ID');
   assert.deepEqual(actual.sort(),expected);
 });
+
+test('image Wiki inventory and live branding use the distribution plan and the same delivery data',()=>{
+  const output=execFileSync(process.execPath,['tools/build-product-image-wiki.mjs','--check'],{cwd:squad,encoding:'utf8'});
+  assert.match(output,/CHECKED \d+ tracked images:/);
+  const imageRows=readFileSync(new URL('../../work/base-remaster/wiki/image-inventory.tsv',import.meta.url),'utf8');
+  assert.match(imageRows,/^file:[^\n]*\tbrand\.title\.composite\tproduct-export\t[a-f0-9]{40}$/m);
+  assert.match(imageRows,/^file:[^\n]*\tbrand\.troop\.formal\tproduct-export\t[a-f0-9]{40}$/m);
+  assert.match(imageRows,/^file:[^\n]*\tbrand\.troop\.simple:design\tart-source-tree\t[a-f0-9]{40}$/m);
+  const title=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
+  const village=readFileSync(new URL('../../assets/ux-r.css',import.meta.url),'utf8');
+  assert.match(title,/product-brand-art\.generated\.css/);
+  assert.doesNotMatch(title,/ux-r-title-mungchi-v01\.webp/);
+  assert.doesNotMatch(village,/squad-emblem-formal-v01\.png/);
+});

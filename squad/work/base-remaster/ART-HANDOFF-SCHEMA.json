@@ -74,6 +74,27 @@
       "additionalProperties": false,
       "description": "Existing product use by ID; does not promote any delivery approvals."
     },
+    "brandArt": {
+      "type": "object",
+      "description": "Already-shipped screens only; no art approval promotion.",
+      "required": [
+        "brand.title.composite",
+        "brand.troop.formal",
+        "hero.mungchi.presettle"
+      ],
+      "properties": {
+        "brand.title.composite": {
+          "$ref": "#/$defs/brandArtImage"
+        },
+        "brand.troop.formal": {
+          "$ref": "#/$defs/brandArtImage"
+        },
+        "hero.mungchi.presettle": {
+          "$ref": "#/$defs/brandArtImage"
+        }
+      },
+      "additionalProperties": false
+    },
     "bindings": {
       "type": "array",
       "items": {
@@ -83,6 +104,15 @@
   },
   "additionalProperties": false,
   "$defs": {
+    "brandArtImage": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type":"string","minLength":1},
+        "sha256": {"type":"string","pattern":"^[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
     "specialArtRole": {
       "type": "object",
       "required": [
