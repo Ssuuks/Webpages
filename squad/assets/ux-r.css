@@ -624,3 +624,6 @@ body:has(:is(#scrLevels,#scrHero):not([hidden])) #toast:not([hidden]) {
 #scrLanding .landing-icon{width:24px;height:24px;flex:none;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #010915aa)}
 #landingSet .landing-icon{background-image:var(--product-assets-ui-icons-icon-menu-settings)}
 #landingSave .landing-icon{background-image:var(--product-assets-ui-icons-icon-wallet-blueprint-v01)}
+/* 화면이 짧아 시작 버튼이 로고(원화 높이의 77.9%에서 끝남)에 닿으면 원화만 그만큼 위로 올린다.
+   원화 폭 = min(100vw, 56.25dvh)(contain), 버튼 묶음+여백 ≈ 162px + 아래 여백. 위 그라데이션 층은 그대로 둔다. */
+#scrLanding{background-position:center,center calc(-1 * max(0px, min(138.5vw, 77.9dvh) + 162px + clamp(0px, 45dvh - 80vw, 76px) - 100dvh))}
