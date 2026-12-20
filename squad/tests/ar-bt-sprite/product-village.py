@@ -41,7 +41,9 @@ prime = """async (last=1) => {
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"),args=["--no-sandbox","--disable-dev-shm-usage"])
-    context = browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,device_scale_factor=2,service_workers="block",reduced_motion="reduce")
+    width = int(os.getenv("BT_SPRITE_WIDTH", "390"))
+    height = int(os.getenv("BT_SPRITE_HEIGHT", "844"))
+    context = browser.new_context(viewport={"width":width,"height":height},is_mobile=True,has_touch=True,device_scale_factor=2,service_workers="block",reduced_motion="reduce")
     page = context.new_page()
     page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
     page.route(base+"dev/ux-r/test-prime",lambda r:r.fulfill(body="<html></html>",content_type="text/html"))
@@ -134,8 +136,28 @@ with sync_playwright() as pw:
     advance_until("#scrTown[data-static-village]")
     expect(page.locator("#townWorld")).to_be_visible()
     assert page.evaluate("""() => {const h=window.__squad.app.game().scene.history.dawn1_1;return !!(h?.read||h?.skipped);}""")
-    assert page.locator("#townFacilityList button").evaluate_all("els=>els.map(el=>el.dataset.group)")==["operations","training","social","administration"]
+    assert page.locator("#townFacilityList button").evaluate_all("els=>els.map(el=>el.dataset.group)")==["operations","training","social"]
+    menu = page.locator("#townFacilityList")
+    first, second, last = [menu.locator("button").nth(i).bounding_box() for i in range(3)]
+    assert all(b and b["x"] >= 0 and b["x"] + b["width"] <= width + .5 for b in (first, second, last))
+    assert abs(last["x"] - first["x"]) <= .5 and abs(last["x"] + last["width"] - second["x"] - second["width"]) <= .5
+    assert page.evaluate("document.documentElement.scrollWidth") <= width
     shot("settled-village")
+    advance_until('[data-group="training"]')
+    page.locator('[data-group="training"]').tap()
+    expect(page.locator("#scrHero")).to_be_visible()
+    page.locator('#scrHero [data-village-tab="upg"]').tap()
+    expect(page.locator("#scrUpg")).to_be_visible()
+    page.locator("#upgBack").tap()
+    advance_until('[data-group="social"]')
+    page.locator('[data-group="social"]').tap()
+    expect(page.locator("#scrSocial")).to_be_visible()
+    page.locator('#scrSocial [data-back="title"]').tap()
+    advance_until('[data-group="operations"]')
+    page.locator('[data-group="operations"]').tap()
+    expect(page.locator("#scrLevels")).to_be_visible()
+    expect(page.locator("#btnRoll")).to_have_count(0)
+    expect(page.locator("#btnTownDecor")).to_have_count(0)
     assert not errors,errors
     print("BT-D actual product L15 victory, first settlement and village PASS",flush=True)
     context.close()

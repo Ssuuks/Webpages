@@ -26,7 +26,7 @@ export function rescueLine(d, cycle, L) {
 }
 
 
-// One navigation inventory: four stable groups; unlocked tabs derive from existing rules.
+// One navigation inventory: three stable groups; unlocked tabs derive from existing rules.
 export function villageGroups(d, flags = {}) {
   if (!flags.settled) return [];
   const tab=(id,name,screen)=>({id,name,opens:id,screen});
@@ -34,15 +34,14 @@ export function villageGroups(d, flags = {}) {
     {id:'operations',name:'작전본부',tabs:[tab('levels','지역 선택','scrLevels'),tab('past','지난 이야기','scrPast'),tab('log','전투 기록','scrLog')]},
     {id:'training',name:'훈련소',tabs:[tab('hero','영웅·편성','scrHero'),{...tab('upg','병력·화력·보급','scrUpg'),only:''},{...tab('ammo','탄종','scrUpg'),only:'ammo',opens:'upg'}]},
     {id:'social',name:'모닥불',tabs:[tab('bond','인연','scrSocial'),tab('daily','일상','scrSocial')]},
-    {id:'administration',name:'행정부',tabs:[tab('deco','생활 시설','scrDeco'),tab('roll','주민 명부','scrRoll')]},
   ];
-  const [ops,training,social,admin]=groups;
+  const [ops,training,social]=groups;
   if(boardOpen(d))ops.tabs.push(tab('quests','의뢰','scrQuests'));
   if(flags.endlessMapOpen)ops.tabs.push(tab('dawn','원정','scrDawn'));
   if(labOpen(d))training.tabs.push(tab('lab','연구','scrLab'));
   if(campInfo(d).open)social.tabs.push(tab('campfire','특별 대화','scrSocial'));
-  if(flags.guardOpen)admin.tabs.push(tab('guard','수비대','scrGuard'),tab('fort','방어 시설','scrFort'));
-  if(flags.petOpen)admin.tabs.push(tab('pet','호출·파견','scrPet'));
+  if(flags.guardOpen)ops.tabs.push(tab('guard','수비대','scrGuard'),tab('fort','방어 시설','scrFort'));
+  if(flags.petOpen)ops.tabs.push(tab('pet','호출·파견','scrPet'));
   return groups;
 }
 export const villageMenus=(d,flags)=>villageGroups(d,flags).flatMap(g=>g.tabs);
@@ -75,7 +74,7 @@ export function createTownView({ root, host, onOpen, onNewsClose }) {
     dots.radio=!!(dots.radio||(flags.petOpen&&sendDot(d)));
     dots.campfire=settled&&campInfo(d).due;
     const groups=villageGroups(d,flags);
-    const groupDot=g=>g.id==='training'?!!(dots.camp||dots.lodge||dots.lab):g.id==='administration'?!!(dots.guard||dots.fort||dots.radio):g.id==='social'?!!dots.campfire:!!(dots.hq||dots.quests);
+    const groupDot=g=>g.id==='training'?!!(dots.camp||dots.lodge||dots.lab):g.id==='social'?!!dots.campfire:!!(dots.hq||dots.quests||(flags.guardOpen&&(dots.guard||dots.fort))||(flags.petOpen&&dots.radio));
     $('townNext').textContent=settled?'마을에서 이용할 장소를 선택하세요':'';
     const key=groups.map(g=>g.id+':'+groupDot(g)).join('|');
     if(key!==menuKey){
@@ -89,7 +88,7 @@ export function createTownView({ root, host, onOpen, onNewsClose }) {
       }
     }
     $('btnFacilities').hidden=true;$('btnTownGuard').hidden=true;$('btnTownCamp').hidden=true;
-    $('btnTownMates').hidden=settled;$('btnTownDecor').hidden=true;
+    $('btnTownMates').hidden=settled;
     selectMenu(menuOpen);
     return anyDot(dots);
   }
