@@ -836,14 +836,16 @@ function renderVillageTabs(id,inTown) {
   nav.hidden=false;nav.setAttribute('aria-label',group.name+' 기능');nav.replaceChildren();
   const label=document.createElement('b');label.textContent=group.name;nav.append(label);
   const tabs=document.createElement('div');tabs.className='village-tab-list';
+  // SSD7 훈련소 틀은 영웅·강화 화면만(연구소는 아직 시안이 없어 기존 모양 + 마을 HOME)
+  const ssdFrame=group.id==='training'&&(id==='scrHero'||id==='scrUpg');
   for(const tab of group.tabs){
-    const btn=document.createElement('button');btn.type='button';btn.className=group.id==='training'?'ssd-tab':'btn small';
+    const btn=document.createElement('button');btn.type='button';btn.className=ssdFrame?'ssd-tab':'btn small';
     btn.dataset.villageTab=tab.id;btn.textContent=tab.name;
     btn.setAttribute('aria-current',tab.id===active?'page':'false');
     btn.addEventListener('click',()=>openBuilding(tab));tabs.append(btn);
   }
   nav.append(tabs);
-  const home=document.createElement('button');home.type='button';home.className='btn small village-home';home.textContent='마을 HOME';home.hidden=group.id==='training';
+  const home=document.createElement('button');home.type='button';home.className='btn small village-home';home.textContent='마을 HOME';home.hidden=ssdFrame;
   home.addEventListener('click',()=>goTitle(true));nav.append(home);
   screen.dataset.villageGroup=group.id;
   if(!groupsNav){groupsNav=document.createElement('nav');groupsNav.className='village-groups';sheet.append(groupsNav);}
@@ -855,7 +857,7 @@ function renderVillageTabs(id,inTown) {
     b.addEventListener('click',()=>{if(g.id!==group.id)openBuilding({group:g.id});});
     groupsNav.append(b);
   }
-  if(group.id==='training')renderTraining(id);
+  if(ssdFrame)renderTraining(id);
 }
 function renderSocial(){
   const list=$('socialBody');list.replaceChildren();
@@ -1025,7 +1027,11 @@ const trainingView = createTrainingView({
   heroLv: (d, id) => heroLvOf(d, id), heroCost, canLead: mateCanLead, canSup, isAway: mateAway, joined: mateJoined,
   heroLimit, petOpen: () => petOpen(), slots: () => (petOpen() ? data.pets.slots : 0),
   faceEl: formationFaceEl, poseOf: heroPoseOf, growthOf: heroGrowthOf,
-  upgInfo, upgCost, finalOpen: () => UPGRADES.some((u) => finOpenFor(data, u.id) && FINALS[u.id]),
+  upgInfo, upgCost,
+  // 최종 강화(최종 단계를 찍은 칸이 +N으로 이어짐, 무한모드 효과) — 후반에도 같은 줄 모양으로
+  finalOf: (u) => { if (!(finOpenFor(data, u.id) && FINALS[u.id])) return null; const F = FINALS[u.id], n = finLv(data, u.id); return { name: F.name, n, cost: finCost(n), what: F.what, now: F.v(n), next: F.v(n + 1) }; },
+  buyFinal: (u) => { const n = finLv(data, u.id); buyUpgrade('raise-final', u.id, () => finLv(data, u.id) === n && finOpenFor(data, u.id)); },
+  short: (n) => (n >= 100000 ? fmtN(n) : Number(n).toLocaleString('ko')),
   buyUpgrade: (u) => { const lv = upgInfo(u).lv; buyUpgrade('raise-upgrade', u.id, () => { const cur = upgInfo(u); return cur.lv === lv && cur.canBuy; }); },
   ammoName: () => ammoName(ammoForRun(false)), gunName: () => GUNS[gunForRun()]?.name ?? '', stars: () => totalStars(data),
   openTab: (tab, id) => tab === 'hero' ? openHero('hero', id || data.deck.lead) : openUpg(tab === 'ammo' ? 'ammo' : ''),

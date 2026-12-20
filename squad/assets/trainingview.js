@@ -29,6 +29,12 @@ export function createTrainingView(ctx) {
     if (right != null) { const end = el('span', 'ssd-end'); if (typeof right === 'string') end.textContent = right; else end.append(right); r.append(end); }
     return r;
   }
+  /* 옆으로 넘기는 줄에서 그 칸이 보이게 — 가로만 움직여 세로 스크롤은 그대로 둔다 */
+  const showInRow = (rowEl, item) => {
+    const a = item.getBoundingClientRect().left - rowEl.getBoundingClientRect().left + rowEl.scrollLeft, b = a + item.offsetWidth;
+    if (a < rowEl.scrollLeft) rowEl.scrollLeft = a - 8;
+    else if (b > rowEl.scrollLeft + rowEl.clientWidth) rowEl.scrollLeft = b - rowEl.clientWidth + 8;
+  };
   const price = n => { const p = el('span', 'ssd-price'); p.append(el('i', 'hud-art hud-coins'), ctx.ko(n)); return p; };
   const face = id => { const f = el('span', 'ssd-face'); const c = ctx.faceEl(id, 2); if (c) f.append(c); return f; };
   async function act(command) {
@@ -65,9 +71,12 @@ export function createTrainingView(ctx) {
       list.append(row({ lead: face(lead), title: `${M[lead].name}　Lv.${ctx.heroLv(d, lead)}`, desc: '대장 · ' + (growth ? growth[0] : M[lead].kind), right: '상세', onClick: () => ctx.openTab('hero', lead) }));
     }
     const n = ctx.slots();
-    for (let i = 0; i < n; i++) {
-      const id = d.deck.sup[i];
-      list.append(row({ lead: id ? face(id) : icon('crew'), title: id ? '지원 · ' + M[id].name : '지원 · 빈 칸', right: '변경', onClick: () => ctx.openTab('hero', id || lead) }));
+    if (n) {
+      // 지원은 한 줄: 칸 수만큼 작은 얼굴(빈 칸은 테두리), 후반 3칸에도 길이가 그대로
+      const faces = el('span', 'ssd-faces');
+      for (let i = 0; i < n; i++) { const id = d.deck.sup[i]; faces.append(id ? face(id) : el('span', 'ssd-face ssd-empty')); }
+      const names = d.deck.sup.map(x => M[x]?.name).filter(Boolean).join(' · ');
+      list.append(row({ lead: faces, title: `지원 ${d.deck.sup.length}/${n}`, desc: names || '지원 선택', right: '변경', cls: 'ssd-sup', onClick: () => ctx.openTab('hero', d.deck.sup[0] || lead) }));
     }
     // 시안처럼 출격 총 이름(기관단총·산탄총·소총, 출격 화면에서 고름) 아래에 탄종
     list.append(row({ lead: icon('gear'), title: ctx.gunName?.() || '탄종', desc: ctx.ammoName(), right: '정비', onClick: () => ctx.openTab('ammo') }));
@@ -121,6 +130,17 @@ export function createTrainingView(ctx) {
       roster.append(b);
     }
     box.append(roster);
+    // 시안의 얼굴 줄 아래 금색 줄: 동료가 많아(후반 10명 이상) 옆으로 넘길 때 어디쯤인지
+    const track = el('div', 'ssd-track'); track.append(el('i'));
+    box.append(track);
+    const syncTrack = () => {
+      const max = roster.scrollWidth - roster.clientWidth;
+      track.hidden = max <= 1;
+      track.style.setProperty('--ssd-view', String(roster.clientWidth / Math.max(1, roster.scrollWidth)));
+      track.style.setProperty('--ssd-at', String(max > 0 ? roster.scrollLeft / max : 0));
+    };
+    roster.addEventListener('scroll', syncTrack, { passive: true });
+    requestAnimationFrame(() => { const p = roster.querySelector('[aria-pressed="true"]'); if (p) showInRow(roster, p); syncTrack(); });
     const list = el('div', 'ssd-list');
     if (ctx.canLead(d, id)) {
       const lv = ctx.heroLv(d, id), lim = ctx.heroLimit(), cap = lim.cap;
@@ -165,6 +185,12 @@ export function createTrainingView(ctx) {
     for (const u of ctx.UPGRADES) {
       const st = ctx.upgInfo(u), lv = st.lv, cost = ctx.upgCost(lv);
       const blocked = st.maxed || st.locked;
+      const fin = ctx.finalOf?.(u);
+      if (fin) {   // 최종 강화(무한모드 효과): 같은 줄에 +N 단계와 가격
+        list.append(row({ lead: icon('upg-' + u.id), title: `${u.id === 'coin' ? '코인 보급' : u.name} · ${fin.name} +${fin.n}`, desc: `+${fin.n} → +${fin.n + 1} · 무한모드 ${fin.what} ${fin.next}`,
+          right: price(fin.cost), disabled: d.coins < fin.cost, onClick: () => ctx.buyFinal(u) }));
+        continue;
+      }
       list.append(row({ lead: icon('upg-' + u.id), title: u.id === 'coin' ? '코인 보급' : u.name, desc: blocked ? `Lv.${lv} · ${u.effect(lv).split(' · ')[0]}` : `Lv.${lv} → ${lv + 1} · ${u.effect(lv + 1).split(' · ')[0]}`,
         right: st.maxed ? '최대' : st.locked ? '상한' : price(cost), disabled: blocked || d.coins < cost,
         onClick: () => ctx.buyUpgrade(u) }));
@@ -182,7 +208,7 @@ export function createTrainingView(ctx) {
     w.hidden = false;
     const d = ctx.data();
     w.replaceChildren(...[['coins', d.coins, '코인'], ['parts', d.parts, '부품'], ['stars', ctx.stars(), '별']].map(([k, n, name]) => {
-      const s = el('span'); s.title = name; s.append(el('i', 'hud-art hud-' + k), el('b', '', ctx.ko(n))); return s;
+      const s = el('span'); s.title = name; s.append(el('i', 'hud-art hud-' + k), el('b', '', (ctx.short || ctx.ko)(n))); return s;
     }));
   }
   function render(screenId, tab) {
@@ -191,11 +217,13 @@ export function createTrainingView(ctx) {
     box.replaceChildren();
     const screen = document.getElementById(screenId);
     wallet(screen, screen?.dataset.villageGroup === 'training');
-    const on = screen?.dataset.villageGroup === 'training' && ['status', 'hero', 'upg'].includes(tab) && !(tab === 'upg' && ctx.finalOpen());
+    const on = screen?.dataset.villageGroup === 'training' && ['status', 'hero', 'upg'].includes(tab);
     box.hidden = !on;
     screen?.toggleAttribute('data-ssd-train', on);
     if (!on) return;
     box.dataset.tab = tab;
+    // 후반에 탭이 늘어 좁은 화면을 넘으면(연구 등) 고른 탭이 보이게
+    requestAnimationFrame(() => { const t = screen?.querySelector('.village-tab-list>[aria-current="page"]'); if (t) showInRow(t.parentElement, t); });
     if (tab === 'status') status(box);
     else if (tab === 'hero') formation(box);
     else upgrades(box);
