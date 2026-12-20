@@ -403,7 +403,7 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
  assert.equal(ending.frames[10].type,'center_text');
  assert.deepEqual(ending.frames[10].visual.actors,[]);
  assert.equal(ending.frames[10].visual.cg,'p06-empty-chair');
- assert.equal(ending.frames[10].visual.background,'p05-electrified-village-night');
+ assert.equal(ending.frames[10].visual.background,'town-lit');
  assert.deepEqual(ending.frames.flatMap((f,i)=>f.visual?.cg==='p06-empty-chair'?[i]:[]),[10]);
  for(const [id,s] of [['join_fox',fox],['br_mungchi_bond_02',photo],['c1p06_empty_costume_after',empty],['ending1',ending]]){
    const current=manifest.entries.find(x=>x.id===id).runtime;
@@ -415,7 +415,7 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
 test('approved narrative CGs resolve from the delivery ledger to one witnessed beat',()=>{
  const ledger=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
  const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.replace(/^narrative-scene:/,''),d.data]));
- const cases=[["p01_settlement", 0, "p01-settlement-bag", "town-plaza", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓았다"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-hq", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "빨아 널어 둔 것을 발견한다"], ["raid_form", 16, "p02-village-volunteers", "p02-settled-village-night", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 4, "bori-bond02-record", "p01-infirmary", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 6, "bori-bond05-doodles", "town-plaza", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝인다"]];
+ const cases=[["p01_settlement", 0, "p01-settlement-bag", "town-plaza", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓았다"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-hq", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "빨아 널어 둔 것을 발견한다"], ["raid_form", 16, "p02-village-volunteers", "town-night", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 4, "bori-bond02-record", "p01-infirmary", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 6, "bori-bond05-doodles", "town-plaza", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝인다"]];
  for(const [id,frame,slug,bg,key,text] of cases){
    const def=defs.get(id), picked=def.frames[frame];
    assert.match(picked.text,new RegExp(text),id);
@@ -441,7 +441,7 @@ test('approved narrative CGs resolve from the delivery ledger to one witnessed b
  }
 });
 
-test('the first defense uses only the P02 settled pre-power backdrop, not a later lighting state',()=>{
+test('first defense restores the established night backdrop and preserves the revised story',()=>{
  const defs=productNarrativeDefinitions();
  const raid=defs.find(d=>d.id==='narrative-scene:raid_form');
  const before=defs.find(d=>d.id==='narrative-scene:dawn1_1');
@@ -451,20 +451,18 @@ test('the first defense uses only the P02 settled pre-power backdrop, not a late
  assert.equal(woods.data.frames.length,5);
  assert.deepEqual(woods.data.frames.filter(f=>f.text.includes('또 지저분해졌네')).map(f=>f.who),['bogeul']);
  assert.match(raid.data.frames.at(-1).text,/마을은 저희가 지킬게요/);
- assert.ok(raid.data.frames.every(f=>f.visual.background==='p02-settled-village-night'));
+ assert.ok(raid.data.frames.slice(0,-1).every(f=>f.visual.background==='town-night'));
+ assert.equal(raid.data.frames.at(-1).visual.background,'town-plaza');
  assert.ok(before.data.frames.some(f=>f.visual.background==='p01-dawn'));
- assert.ok(later.data.frames.every(f=>f.visual.background==='p05-electrified-village-night'));
- assert.equal(defs.filter(d=>d.data.frames.some(f=>f.visual.background==='p02-settled-village-night')).length,1);
+ assert.ok(later.data.frames.every(f=>f.visual.background==='town-lit'));
 });
 
-test('the same-vista electrified village is confined to explicit post-power scene slots',()=>{
+test('power return and P06 restore the established lit village backdrop',()=>{
  const defs=productNarrativeDefinitions();
- const seen=defs.flatMap(d=>{
-   const count=d.data.frames.filter(f=>f.visual.background==='p05-electrified-village-night').length;
-   return count?[[d.id.replace(/^narrative-scene:/,''),count]]:[];
- });
- assert.deepEqual(new Map(seen),new Map([['dawn1_5',23],['c1p06_ep1',2],['ending1',17],['c1p06_ep9',7]]));
- assert.ok(defs.find(d=>d.id==='narrative-scene:dawn1_2').data.frames.some(f=>f.visual.background==='town-lit'));
+ const frames=id=>defs.find(d=>d.id==='narrative-scene:'+id).data.frames;
+ assert.ok(frames('dawn1_5').every(f=>f.visual.background==='town-lit'));
+ assert.ok(frames('c1p06_ep9').every(f=>f.visual.background==='town-lit'));
+ assert.deepEqual(frames('c1p06_ep1').flatMap((f,i)=>f.visual.background==='town-lit'?[i]:[]),[10,12]);
 });
 
 test('Mungchi autograph beat keeps her portrait and the old photo stays in its reveal',()=>{

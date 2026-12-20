@@ -5882,44 +5882,6 @@
       "notes": "P02 지역 L5(전체 L20) 승리 뒤 밤 행렬 경보. 첫 자원은 초상/배경만 사용하고 여러 줄의 주민이 함께 손을 드는 컷부터 지휘관의 셈까지 같은 집단 CG를 유지한다. 열 명은 먼저 수비를 맡는 인원, 화면에서 손을 든 사람 전부나 전체 인구가 아니다. 방어전 수치·선택·보상·해금 변경 없음. 복식·건축만 v3에서 현행화: 수선한 근현대 옷, 복구해 살고 있는 건물, 전력 복구 전 등불. 2026-12-20 사용자 후속 지시. 군중의 기세·손동작을 살리되 중세풍 옷 대신 수선한 근현대 일상복과 작업복을 사용한다. P01 정착 후인 P02 고갯마을의 수리된 생활 건물과 등불을 표현하되 P05 전력 복구·이후 해금 시설은 앞당기지 않는다. #612 검토 브랜치 한정. 최신 9:16(900×1600). 광장을 비스듬히 바라보는 새 구도. 손을 드는 주민과 모닥불. 첫 자원은 초상 컷으로 두며 주민 수를 확정하지 않음."
     },
     {
-      "demandId": "demand.background.vn.p02-settled-village-night",
-      "assetKey": "background.vn.p02-settled-village-night",
-      "scope": "V3",
-      "priority": "P1",
-      "required": false,
-      "kind": "background",
-      "subjectId": "p02-settled-village-night",
-      "refs": [
-        "world:C1-P02",
-        "source:squad/lore/SCENARIO.md#C1-P02",
-        "scene:raid_form"
-      ],
-      "owner": "narrative",
-      "status": "READY",
-      "notes": "P02 지역 L5(전체 L20) 첫 방어 경보의 고갯마을 야경. 같은 산 능선·고갯길·벚나무를 유지하고 천막 대신 수리한 생활 건물과 우물, 전력 복구 전 등불을 표시한다. P05 이후 전기·후반 시설 선공개 없음. raid_form 한 장면만 교체하는 검토 브랜치용. 2026-12-20 사용자 근거리 지시. P02 전력 복구 전의 마을 골목. 문과 우물 가까이에서 등불을 본다. #612 검토 브랜치 한정. 이전 전경 원본은 커밋 이력에 보존."
-    },
-    {
-      "demandId": "demand.background.vn.p05-electrified-village-night",
-      "assetKey": "background.vn.p05-electrified-village-night",
-      "scope": "V3",
-      "priority": "P1",
-      "required": false,
-      "kind": "background",
-      "subjectId": "p05-electrified-village-night",
-      "refs": [
-        "world:C1-P05",
-        "world:C1-P06",
-        "source:squad/work/product-design/AP-VN-BG.md",
-        "scene:dawn1_5",
-        "scene:c1p06_ep1",
-        "scene:ending1",
-        "scene:c1p06_ep9"
-      ],
-      "owner": "narrative",
-      "status": "READY",
-      "notes": "P05 발전소 복구 이후 고갯마을 야경. P02 정착 마을과 동일 카메라·산 능선·달·길의 위치와 크기를 보존하고, 기존 마을 안에서 작은 건물과 불빛만 늘린다. 다른 시점의 공용 town-lit 경로를 덮어쓰지 않는다. 2026-12-20 사용자 근거리 지시. P02와 같은 자리의 골목. 건물과 길은 고정하고 전기 조명만 추가한다. #612 검토 브랜치 한정. 이전 전경 원본은 커밋 이력에 보존."
-    },
-    {
       "demandId": "demand.scene.br-mungchi-bond-02.cg.main",
       "assetKey": "scene.br-mungchi-bond-02.cg.main",
       "scope": "V3",
@@ -31168,104 +31130,6 @@
       }
     },
     {
-      "assetId": "ap-vn.bg.p02-settled-village-night-v01",
-      "category": "background",
-      "owner": "narrative",
-      "sourceRef": {
-        "path": "squad/work/product-design/AP-VN-BG.md",
-        "recordId": "P02 정착 마을 야경 v2 (골목 눈높이)",
-        "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
-      },
-      "file": {
-        "path": "squad/assets/town/story-p02-settled-village-night.webp",
-        "mime": "image/webp",
-        "bytes": 433510,
-        "sha256": "60e86ddde6fed4edbac128ba7b83400ba46fe55ce74ce54e5774c717d3c00a1b",
-        "gitBlobSha": "9103a1a4ba7ad1a59a5dd521393271ee03fff108",
-        "width": 1672,
-        "height": 941
-      },
-      "semantic": {
-        "subjectId": "p02-settled-village-night",
-        "regionId": "C1-P02",
-        "sceneId": "raid_form",
-        "variant": "settled-pre-power"
-      },
-      "render": {
-        "fit": "cover",
-        "focalPoint": [
-          0.5,
-          0.5
-        ],
-        "alpha": "opaque"
-      },
-      "review": {
-        "artReview": "PASS",
-        "adoption": "APPROVED",
-        "evidenceRefs": [
-          "https://github.com/Ssuuks/Webpages/pull/612",
-          "squad/work/product-design/AP-VN-BG.md",
-          "https://github.com/Ssuuks/Webpages/blob/11aeca32543267c4c844e01c95a44a53e109ae7f/squad/assets/town/story-p02-settled-village-night.webp"
-        ],
-        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "reviewedSourceRefs": [
-          {
-            "path": "squad/work/product-design/AP-VN-BG.md",
-            "recordId": "P02 정착 마을 야경 v2 (골목 눈높이)",
-            "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
-          }
-        ]
-      }
-    },
-    {
-      "assetId": "ap-vn.bg.p05-electrified-village-night-v01",
-      "category": "background",
-      "owner": "narrative",
-      "sourceRef": {
-        "path": "squad/work/product-design/AP-VN-BG.md",
-        "recordId": "P05 전력 복구 이후 야경 v2 (같은 골목)",
-        "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
-      },
-      "file": {
-        "path": "squad/assets/town/story-p05-electrified-village-night.webp",
-        "mime": "image/webp",
-        "bytes": 415336,
-        "sha256": "e09eab4e91f9bd9cb9947105d5c41c4b8d2b7d96fa5e127a0553b45a4a217f68",
-        "gitBlobSha": "9e1924dc5a448e372202c69e479bed7244aea206",
-        "width": 1671,
-        "height": 941
-      },
-      "semantic": {
-        "subjectId": "p05-electrified-village-night",
-        "variant": "settled-electrified-same-vista"
-      },
-      "render": {
-        "fit": "cover",
-        "focalPoint": [
-          0.5,
-          0.5
-        ],
-        "alpha": "opaque"
-      },
-      "review": {
-        "artReview": "PASS",
-        "adoption": "APPROVED",
-        "evidenceRefs": [
-          "https://github.com/Ssuuks/Webpages/pull/612",
-          "squad/work/product-design/AP-VN-BG.md",
-          "https://github.com/Ssuuks/Webpages/blob/11aeca32543267c4c844e01c95a44a53e109ae7f/squad/assets/town/story-p05-electrified-village-night.webp"
-        ],
-        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "reviewedSourceRefs": [
-          {
-            "path": "squad/work/product-design/AP-VN-BG.md",
-            "recordId": "P05 전력 복구 이후 야경 v2 (같은 골목)",
-            "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
-          }
-        ]
-      }
-    },
-    {
       "assetId": "ap-vn.cg.bori-bond05-doodles-v02",
       "category": "cg",
       "owner": "A1",
@@ -33404,22 +33268,6 @@
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
     },
     {
-      "demandId": "demand.background.vn.p02-settled-village-night",
-      "assetKey": "background.vn.p02-settled-village-night",
-      "status": "APPROVED_ASSET",
-      "visibilityRef": "scene:raid_form",
-      "assetId": "ap-vn.bg.p02-settled-village-night-v01",
-      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
-    },
-    {
-      "demandId": "demand.background.vn.p05-electrified-village-night",
-      "assetKey": "background.vn.p05-electrified-village-night",
-      "status": "APPROVED_ASSET",
-      "visibilityRef": "scene:dawn1_5",
-      "assetId": "ap-vn.bg.p05-electrified-village-night-v01",
-      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
-    },
-    {
       "demandId": "demand.scene.br_bori_bond_05.cg.main",
       "assetKey": "scene.br_bori_bond_05.cg.main",
       "status": "APPROVED_ASSET",
@@ -35342,14 +35190,6 @@
     {
       "id": "product.assets.town.story-p02-village-volunteers",
       "source": "delivery:ap-vn.cg.p02-village-volunteers-v02"
-    },
-    {
-      "id": "product.assets.town.story-p02-settled-village-night",
-      "source": "delivery:ap-vn.bg.p02-settled-village-night-v01"
-    },
-    {
-      "id": "product.assets.town.story-p05-electrified-village-night",
-      "source": "delivery:ap-vn.bg.p05-electrified-village-night-v01"
     },
     {
       "id": "product.assets.town.story-bori-bond05-doodles",

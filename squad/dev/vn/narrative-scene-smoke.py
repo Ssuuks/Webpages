@@ -59,9 +59,9 @@ cases = [
         {"text": "함성이 터졌다", "background": "p01-dawn", "count": 0},
     ]},
     {"name": "raid-form", "scene": "raid_form", "sizes": all_sizes, "steps": [
-        {"text": "부상자를 옮기고 장비를 손보는데", "background": "p02-settled-village-night", "actor": "resident", "first": True},
-        {"text": "원정대는 지금 싸울 여력도 없잖아요", "background": "p02-settled-village-night", "actor": "resident"},
-        {"text": "마을은 저희가 지킬게요", "background": "p02-settled-village-night", "actor": "resident"},
+        {"text": "부상자를 옮기고 장비를 손보는데", "background": "town-night", "actor": "resident", "first": True},
+        {"text": "원정대는 지금 싸울 여력도 없잖아요", "background": "town-night", "actor": "resident"},
+        {"text": "마을은 저희가 지킬게요", "background": "town-plaza", "actor": "resident"},
     ]},
     {"name": "park-guide", "scene": "narrative-scene:c1p06_ep1", "sizes": all_sizes, "steps": [
         {"text": "오늘 안내를 맡은", "background": "p06-entrance", "actor": "mungchi"},
@@ -70,7 +70,7 @@ cases = [
         {"text": "기지 지도 펼침", "background": "town-plaza", "actor": "penguin"},
     ]},
     {"name": "power-return", "scene": "dawn1_5", "sizes": all_sizes, "steps": [
-        {"text": "불이 하나씩 켜졌다", "background": "p05-electrified-village-night", "actor": None},
+        {"text": "불이 하나씩 켜졌다", "background": "town-lit", "actor": None},
     ]},
 ]
 for name, scene, who, background in boss_links:
@@ -137,24 +137,24 @@ cases.extend([
         {"text": "모루 어깨에 기댔다", "cg": "moru-bond05-carry", "fallback": "town-hq", "count": 0},
     ]},
     {"name": "p02-village-volunteers", "scene": "narrative-scene:raid_form", "sizes": all_sizes, "steps": [
-        {"text": "우리 아직 경비대 없지?", "background": "p02-settled-village-night", "actor": "mungchi", "count": 1},
-        {"text": "출격을 말렸던 주민이 먼저 손을 들었다.", "background": "p02-settled-village-night", "actor": "resident", "count": 1},
-        {"text": "멀리 가는 건 여전히 싫어요. 그래도 여긴 제 집이잖아요.", "background": "p02-settled-village-night", "actor": "resident", "count": 1},
-        {"text": "모닥불 양쪽에서 손이 잇달아 올라왔다. 먼저 길목에 설 사람을 셌다.", "cg": "p02-village-volunteers", "fallback": "p02-settled-village-night", "count": 0},
-        {"text": "여덟, 아홉, 열", "cg": "p02-village-volunteers", "fallback": "p02-settled-village-night", "count": 0},
-        {"text": "오늘부터 너희는 우리 마을 수비대야", "background": "p02-settled-village-night", "actor": "mungchi", "count": 1},
+        {"text": "우리 아직 경비대 없지?", "background": "town-night", "actor": "mungchi", "count": 1},
+        {"text": "출격을 말렸던 주민이 먼저 손을 들었다.", "background": "town-night", "actor": "resident", "count": 1},
+        {"text": "멀리 가는 건 여전히 싫어요. 그래도 여긴 제 집이잖아요.", "background": "town-night", "actor": "resident", "count": 1},
+        {"text": "모닥불 양쪽에서 손이 잇달아 올라왔다. 먼저 길목에 설 사람을 셌다.", "cg": "p02-village-volunteers", "fallback": "town-night", "count": 0},
+        {"text": "여덟, 아홉, 열", "cg": "p02-village-volunteers", "fallback": "town-night", "count": 0},
+        {"text": "오늘부터 너희는 우리 마을 수비대야", "background": "town-night", "actor": "mungchi", "count": 1},
     ]},
     {"name": "p04-drying-cloth", "scene": "narrative-scene:c1p04_ep8", "sizes": all_sizes, "steps": [
         {"text": "빨아 널어 둔 것을 발견한다", "cg": "p04-drying-cloth", "fallback": "p04-memorial", "count": 0, "first": True},
     ]},
     {"name": "p05-same-village-lights", "scene": "narrative-scene:dawn1_5", "sizes": all_sizes, "steps": [
-        {"text": "마을에 돌아오자 불이 하나씩 켜졌다.", "background": "p05-electrified-village-night", "count": 0, "first": True},
-        {"text": "저 집도 켜졌어!", "background": "p05-electrified-village-night", "actor": "sprite", "count": 2},
+        {"text": "마을에 돌아오자 불이 하나씩 켜졌다.", "background": "town-lit", "count": 0, "first": True},
+        {"text": "저 집도 켜졌어!", "background": "town-lit", "actor": "sprite", "count": 2},
     ]},
     {"name": "p06-a-seat-awaits", "scene": "ending1", "sizes": all_sizes, "steps": [
-        {"text": "네 자리 비워 놨잖아", "background": "p05-electrified-village-night", "actor": "fox", "count": 1, "framing": "thigh"},
-        {"text": "내 앞에 의자 하나", "cg": "p06-empty-chair", "fallback": "p05-electrified-village-night", "count": 0, "caption": True},
-        {"text": "따뜻한 그릇", "background": "p05-electrified-village-night", "actor": "mungchi", "count": 2},
+        {"text": "네 자리 비워 놨잖아", "background": "town-lit", "actor": "fox", "count": 1, "framing": "thigh"},
+        {"text": "내 앞에 의자 하나", "cg": "p06-empty-chair", "fallback": "town-lit", "count": 0, "caption": True},
+        {"text": "따뜻한 그릇", "background": "town-lit", "actor": "mungchi", "count": 2},
     ]},
 ])
 selection = os.environ.get("VN_SCENE_CASES")
