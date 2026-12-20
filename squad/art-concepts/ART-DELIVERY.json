@@ -31094,15 +31094,15 @@
       "owner": "narrative",
       "sourceRef": {
         "path": "squad/work/product-design/AP-VN-BG.md",
-        "recordId": "p02-settled-village-night"
+        "recordId": "P02 정착 마을 야경 v2 (골목 눈높이)"
       },
       "file": {
         "path": "squad/assets/town/story-p02-settled-village-night.webp",
         "mime": "image/webp",
-        "bytes": 361340,
-        "sha256": "729cfddf632ce1ebc9c67712dd2f5fadbae38cd6eb40bc9ed6e12c2b6f38ddf5",
-        "gitBlobSha": "1365146924d48742138ce42b8cfb3657599988e7",
-        "width": 1671,
+        "bytes": 433510,
+        "sha256": "60e86ddde6fed4edbac128ba7b83400ba46fe55ce74ce54e5774c717d3c00a1b",
+        "gitBlobSha": "9103a1a4ba7ad1a59a5dd521393271ee03fff108",
+        "width": 1672,
         "height": 941
       },
       "semantic": {
@@ -31124,10 +31124,11 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "https://github.com/Ssuuks/Webpages/pull/612",
-          "squad/work/product-design/AP-VN-BG.md"
+          "squad/work/product-design/AP-VN-BG.md",
+          "https://github.com/Ssuuks/Webpages/blob/11aeca32543267c4c844e01c95a44a53e109ae7f/squad/assets/town/story-p02-settled-village-night.webp"
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "notes": "2026-12-20 사용자 실행 방향과 #612 검토 범위. main 머지·배포 승인 아님."
+        "notes": "2026-12-20 사용자 근거리 지시. P02 전력 복구 전의 마을 골목. 문과 우물 가까이에서 등불을 본다. #612 검토 브랜치 한정. 이전 전경 원본은 커밋 이력에 보존."
       }
     },
     {
@@ -31136,15 +31137,15 @@
       "owner": "narrative",
       "sourceRef": {
         "path": "squad/work/product-design/AP-VN-BG.md",
-        "recordId": "p05-electrified-village-night"
+        "recordId": "P05 전력 복구 이후 야경 v2 (같은 골목)"
       },
       "file": {
         "path": "squad/assets/town/story-p05-electrified-village-night.webp",
         "mime": "image/webp",
-        "bytes": 330144,
-        "sha256": "d83bb3e036399be0311c215254f2e687a5253cbfe5ff281f051086c8e32fea1b",
-        "gitBlobSha": "29514fb1b912755aa27727ae4f373af658e1ac47",
-        "width": 1670,
+        "bytes": 415336,
+        "sha256": "e09eab4e91f9bd9cb9947105d5c41c4b8d2b7d96fa5e127a0553b45a4a217f68",
+        "gitBlobSha": "9e1924dc5a448e372202c69e479bed7244aea206",
+        "width": 1671,
         "height": 941
       },
       "semantic": {
@@ -31164,10 +31165,11 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "https://github.com/Ssuuks/Webpages/pull/612",
-          "squad/work/product-design/AP-VN-BG.md"
+          "squad/work/product-design/AP-VN-BG.md",
+          "https://github.com/Ssuuks/Webpages/blob/11aeca32543267c4c844e01c95a44a53e109ae7f/squad/assets/town/story-p05-electrified-village-night.webp"
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "notes": "2026-12-20 사용자 후속 요청. P02의 시점·산과 시각적 정합을 확인해 #612 검토 브랜치에 연결. main 머지·배포 승인 아님."
+        "notes": "2026-12-20 사용자 근거리 지시. P02와 같은 자리의 골목. 건물과 길은 고정하고 전기 조명만 추가한다. #612 검토 브랜치 한정. 이전 전경 원본은 커밋 이력에 보존."
       }
     }
   ],
