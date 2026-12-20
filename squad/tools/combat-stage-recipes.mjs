@@ -32,8 +32,11 @@ const num = (x, lo, hi, field) => {
 /* ---------- Route levers: layout only, allowed on every P01 stage (story anchors included) ----------
  * opening: the first wave (authored foes before `before` m) is respaced from `start` every `spacing` m.
  * firstSupply: the first positive add gate is raised to at least `value`.
+ * lastSupply: the last gate row holding a positive add gate is pulled forward to `z` m (values unchanged).
  * Enemy stats and behaviour stay on the shared enemy catalog; routes move and count existing foes only. */
 const openingCount = (l, before) => { const i=l.foes.findIndex(f=>f.z>=before); return i<0?l.foes.length:i; };
+const LAST_SUPPLY_GAP = 24; // m kept clear from the neighbouring gate rows and the boss arena
+const supplyRow = r => r.cells.some(c=>c.op==='add'&&c.v>0);
 function firstSupplyCell(l) {
   const row=l.rows.find(r=>r.cells.some(c=>c.op==='add'&&c.v>0));
   return row?.cells.find(c=>c.op==='add'&&c.v>0);
@@ -41,7 +44,7 @@ function firstSupplyCell(l) {
 function stats(l) {
   return {distanceM:l.arenaZ,foeCount:l.foes.length,eliteCount:l.foes.filter(x=>x.elite).length,
     trapCount:trapKeys.reduce((n,key)=>n+(l[key]?.length??0),0),gateRows:l.rows.length,bossHp:l.bossHp,
-    firstSupply:firstSupplyCell(l)?.v??null,firstFoeZ:l.foes[0]?.z??null};
+    firstSupply:firstSupplyCell(l)?.v??null,lastSupplyZ:l.rows.findLast(supplyRow)?.z??null,firstFoeZ:l.foes[0]?.z??null};
 }
 function typeSpec(type, v, base, fail) {
   if (type==='T0') fields(v,['distanceM','foeCount','density','trapCount','gateProfile'],'variables');
@@ -68,7 +71,7 @@ function typeSpec(type, v, base, fail) {
     variant:type==='T1'||type==='T2'||type==='T4'?type:'custom'};
 }
 function applyRoute(l, route, fail) {
-  fields(route,['opening','firstSupply'],'route');
+  fields(route,['opening','firstSupply','lastSupply'],'route');
   if (route.opening!==undefined) {
     fields(route.opening,['before','start','spacing'],'route.opening');
     const before=num(route.opening.before,10,l.arenaZ,'route.opening.before');
@@ -91,6 +94,19 @@ function applyRoute(l, route, fail) {
     c.v=value;
     if (Number.isFinite(c.v0)) c.v0=c.v;
     if (Number.isFinite(c.cap)) c.cap=Math.max(c.cap,c.v);
+  }
+  if (route.lastSupply!==undefined) {
+    fields(route.lastSupply,['z'],'route.lastSupply');
+    const z=route.lastSupply.z;
+    if (!Number.isSafeInteger(z)) fail('route.lastSupply.z: integer m required');
+    if (l.rows.some((r,i)=>i&&r.z<l.rows[i-1].z)) fail('authored gate rows must be sorted by z');
+    const i=l.rows.findLastIndex(supplyRow);
+    if (i<0) fail('route.lastSupply: the authored level has no positive add gate');
+    const row=l.rows[i], prev=l.rows[i-1]?.z??0;
+    if (z>=row.z) fail('route.lastSupply must pull the last supply row ('+row.z+' m) forward');
+    if (z<prev+LAST_SUPPLY_GAP) fail('route.lastSupply: keep '+LAST_SUPPLY_GAP+' m after the previous gate row ('+prev+' m)');
+    if (z>l.arenaZ-LAST_SUPPLY_GAP) fail('route.lastSupply overlaps the boss arena');
+    row.z=z;
   }
 }
 
@@ -146,7 +162,7 @@ export function buildStageRecipes(plan) {
     if (typeof replace!=='boolean') fail('replace: boolean');
     const base=prepareLevel(stageId,1), locked=protectedStages.has(stageId);
     if (locked&&(type!=='T0'||difficulty!=='original'||Object.keys(variables).length||seed!==undefined))
-      fail('story/tutorial anchor: type stays T0/original; only route levers (opening, firstSupply) may change the road');
+      fail('story/tutorial anchor: type stays T0/original; only route levers (opening, firstSupply, lastSupply) may change the road');
     const recipe=locked?{variant:'base'}:typeSpec(type,variables,base,fail);
     let level;
     try { level=makeCandidate(base,{...recipe,seed:seed??base.seed}); }

@@ -4,7 +4,9 @@ import {BOSS_GAP,prepareLevel,parFor,starGoals} from '../../assets/core.js';
 import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
 import {createCampaignSession,restoreCampaignSession,GROWTH_CAMPAIGN_REFERENCE} from '../../assets/battle/campaign-session.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
-import {attackForDps,heroDps,specialDps} from '../../assets/battle/growth.js';
+import {attackForDps,heroDps,specialDps,GROWTH_PACE} from '../../assets/battle/growth.js';
+// Ticks to the first campaign defense step at speed 6 (100 ticks = 10 m): CD-BAL 6 campaign pace.
+const FIRST_STEP_TICKS=Math.ceil(100*GROWTH_PACE.campaign.mm/10000);
 import {bodyAbility,growthEncounterScale} from '../../assets/battle/forces.js';
 import {specialLevel} from '../../assets/battle/content.js';
 import {STAGE_ROUTES} from '../../assets/battle/stage-routes.js';
@@ -54,7 +56,7 @@ test('CG-03: growth step refreshes only the basic slot without changing N, skill
     supports:[{id:'nabi',lv:1}],specials:[]});
   const cp=session.checkpoint().battle, hero=cp.forces.hero.l2, support=cp.forces.supports[0].l2;
   const start=current(cp,hero).slots.find(x=>x.atk!==undefined);
-  for(let i=0;i<100;i++) session.step();
+  for(let i=0;i<FIRST_STEP_TICKS;i++) session.step();
   const end=session.checkpoint().battle, currentHero=current(end,hero);
   const basic=currentHero.slots.find(x=>x.atk!==undefined);
   assert.equal(session.growth().step,1);

@@ -68,6 +68,20 @@ test('several candidates of one stage share the product battle seed; route lever
   assert.deepEqual(bb.changed,['foes']);
   for(const r of b.rows)assert.equal(r.exportProblem,null);
 });
+test('lastSupply pulls only the last supply gate row forward on a story anchor; values, foes and boss stay',()=>{
+  const r=buildStageRecipes(plan(row(15,'T0',{},{route:{lastSupply:{z:230}}}))).rows[0], base=prepareLevel(15);
+  assert.deepEqual(r.changed,['rows']);
+  assert.equal(r.baseline.lastSupplyZ,308);
+  assert.equal(r.candidate.lastSupplyZ,230);
+  assert.deepEqual(r.level.rows.map(x=>x.z),[64,160,230]);
+  assert.deepEqual(r.level.rows.map(({z,...x})=>x),base.rows.map(({z,...x})=>x),'gate values and kinds unchanged');
+  for (const k of ['foes','marks','arenaZ','bossHp','par']) assert.deepEqual(r.level[k],base[k]);
+  assert.equal(r.exportProblem,null);
+  assert.throws(()=>buildStageRecipes(plan(row(15,'T0',{},{route:{lastSupply:{z:320}}}))),/forward/);
+  assert.throws(()=>buildStageRecipes(plan(row(15,'T0',{},{route:{lastSupply:{z:170}}}))),/after the previous gate row/);
+  assert.throws(()=>buildStageRecipes(plan(row(15,'T0',{},{route:{lastSupply:{z:230.5}}}))),/integer/);
+  assert.throws(()=>buildStageRecipes(plan(row(15,'T0',{},{route:{lastSupply:{z:230,value:9}}}))),/unknown field value/);
+});
 test('approved routes: committed data equals the plan export, bases are current and the product reads them only where scoped',()=>{
   const batch=buildStageRecipes(p01Plan);
   assert.equal(routesModule(exportRoutes(batch,{}).routes),routesModule(STAGE_ROUTES));
