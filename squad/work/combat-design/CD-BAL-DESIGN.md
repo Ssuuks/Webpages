@@ -293,6 +293,36 @@ P02 L16~35 실수 봇:
 - 참고(판정 제외): 무강화 불리 편성은 P02에서 V3가 기존보다 2~4판 더 지고, 대장 없음은 P02에서 크게 약하다. V3 화력이 병력에 비례하고 대장 예산이 있는 구조 때문이다.
 - 기존 규칙(이어하기·2회차 이후·L36 이후·마을 방어전)과 무한모드 수치는 바꾸지 않았다.
 
+**재현(#619 독립검증 P1 보완):** 위 판정 표·영웅별 표·성장 도달은 아래 명령 하나로 다시 만든다. 결과는 저장소에 커밋했다(같은 입력 → 같은 바이트, 프로세스 분할 결과와 단일 실행 결과 동일 확인).
+
+```sh
+node squad/tools/combat-balance-matrix.mjs run --jobs 4 > matrix.jsonl   # 2,448판(규칙 2 × 봇 2 × 영웅 9 × L2~35 × 유리·평범), 4코어 약 4분
+node squad/tools/combat-balance-matrix.mjs summary matrix.jsonl        # 위 표의 마크다운
+```
+
+- 산출물: [cd-bal-v2.118.0/matrix.jsonl](cd-bal-v2.118.0/matrix.jsonl) (판별 승패·별·최저 병력·유효 처치·전진·성장 단계·실패 위치, sha256 `201bae12…a0b4a3`), [cd-bal-v2.118.0/summary.md](cd-bal-v2.118.0/summary.md) (sha256 `c702e46b…abcb4`). 생성 기준 코드 = 이 PR head(base main `9b166c5`).
+- 도구: [`combat-balance-matrix.mjs`](../../tools/combat-balance-matrix.mjs) — `combat-stage-recipes.mjs`의 `standardFormations(L)` 유리·평범 편성에 영웅을 대장으로 두고 `combat-growth-sim.mjs`의 `runTrial`(제품 전투 세션 헤드리스, 저장·해금·서사 쓰기 없음)로 판정. `--rules/--policy/--stages/--heroes/--profiles/--jobs`로 일부만 다시 돌릴 수 있다.
+- 회귀 고정: `stage-sim.mjs` "CD-BAL §3.7 evidence" 시험이 커밋된 요약이 결과와 같은지, L15·L18 표본(모루·나비, 정상 봇, 두 규칙)을 지금 제품에서 다시 돌려 같은 줄이 나오는지 확인한다. 수치·경로·성장 기준이 바뀌면 이 시험이 깨지므로 산출물을 다시 만들어 함께 커밋한다.
+
+**요구사항 추적(#619, base `9b166c5`):** 출처는 사용자 결정·시험 결과표·#619 독립검증·AGENTS 공통 규칙이다.
+
+| 요구사항(출처) | 구현(파일 · 심벌) | 검증(명령 · 증거) | 판정 |
+| --- | --- | --- | --- |
+| R1 P02에도 V3, 방식 동일(사용자 12-20) | `c1.js` `GROWTH_V3_CAMPAIGN_END = worldEnd(1)`(35) · `mode/campaign.js` `campaignGrowthV3` · `battle/runtime.js` V3 검증 범위 | `ar-cd-bal/unit.mjs` "scope … P01–P02", "CD-BAL 6 P02"(L27 출격·L36 거부) · `cutover.mjs` CG-04 `fixture(true,16)` 정상 / `fixture(true,36)` 거부 | 충족 |
+| R2 캠페인 성장 기준 변경, 정수만(사용자 12-20) | `battle/growth.js` `GROWTH_PACE.campaign {kills:5, mm:100000, pct:10}` · `growthPace` · `maxGrowthStep` · `growthMultiplier`/`growthFacts`의 `pace` · `forces.js`·`runtime.js`·`projection.js`가 `growthPace(mode.kind)` | `ar-cd-bal/unit.mjs` "CD-BAL 6 growth pace"(정수·상한 +100%·무한모드 불변) · `cutover.mjs` CG-03 · `cards-hud.mjs` CG-06(+10% 표시) | 충족 |
+| R3 상한은 P02 중후반에만, 모든 판 상한 불필요(사용자 12-20) | R2 수치 | `matrix.jsonl` 요약: 공격형 상한 방울 L22·L29 유리(정상 봇)·L29(실수 봇)만, P01 최대 +80%, 방어형 최대 +60% | 충족(방어형은 상한 미도달이 의도 — 위 "방어형은 거리로 성장" 근거) |
+| R4 적 추가가 아니라 실제 유효 처치 기준(시험 결과표) | 적·거리 불변, B 상한 `campaign-session.js` `GROWTH_CAMPAIGN_PAR_CAP`(150) · `campaignGrowthReference` | `ar-cd-bal/unit.mjs` "campaign reference"(L13 = 105, L1~35 환산 < 1) · 적 추가 대안 측정(위 대안 표) | 충족 |
+| R5 P01 L15 보급 시점(시험 결과표) | `stage-plans/p01.json` L15-supply-230m `moveSupply {from:308, z:230}` 승인 `0529f173` · `combat-stage-recipes.mjs` `moveSupply`·`SUPPLY_GAP` · `stage-routes.js` 1:15 | `recipe-input.mjs` "moveSupply pulls …", "approved routes: committed data equals the plan export" · matrix P01 252/252 | 충족 |
+| R6 실제 가능한 수준(대장 필수·강화 진행)으로 판정(사용자 12-20) | `combat-balance-matrix.mjs` 기본값(유리·평범, 영웅 9명 대장, 두 봇) | 위 재현 명령 · `matrix.jsonl` 2,448판 · 위 판정 표 | 충족. 실기기 플레이는 사용자 결정으로 시뮬레이션 갈음 |
+| R7 P02 경로 보정(L18) | `stage-plans/p02.json` L18-supply-312m 승인 `d68e8c8b` · `stage-routes.js` 1:18 | `recipe-input.mjs` "P02 joins the V3 campaign tool"(L18 줄 위치), "approved routes" · matrix L18 | 충족(평범 V3 전용 패배 2건 잔존 → 아래 남은 것) |
+| R8 기존 규칙·무한모드·2회차 이후·마을 방어 불변(이전 범위 결정) | 기존 기본 pace `GROWTH_PACE.default` · V3 범위 검증 | "growth pace" 시험(무한모드 기본값) · "scope" 시험(2회차·L36 이후 legacy) | 충족 |
+| R9 [P1] 밸런스 결과 독립 재현(#619 검증) | `tools/combat-balance-matrix.mjs` · `cd-bal-v2.118.0/` | 위 재현 명령 · `stage-sim.mjs` "CD-BAL §3.7 evidence" | 충족 |
+| R10 [P2] `--recipes` CLI L1~35(#619 검증) | `combat-growth-sim.mjs` CLI 범위 `GROWTH_V3_CAMPAIGN_END` | `stage-sim.mjs` "CG-07 CLI covers the V3 campaign range"(L18 출력, L36 `stageId: integer 1–35 required`) | 충족 |
+| R11 [P2] 위키 P01 전용 설명(#619 검증) | `wiki/engine.md` 레시피 도구 행(L1~35·P02 보호판·`moveSupply`), 등록 경로 4개, CG-03·04·05·06 행 | `build-obsidian-wiki.mjs --check` · `build-obsidian-combat-wiki.mjs --check` · `build-obsidian-directory.mjs --check` | 충족 |
+| R12 버전·문서 동시 갱신(AGENTS §4·§5) | `patch.js` PATCH.ver · `sw.js` VERSION · `RULES.md` 머리 = 2.118.0 · `ENGINE.md` · `RULES.md` · 이 문서 · `PLAN.md` CD-BAL·CG-07 행 | `e530b89` CI `squad-ar-light` #952 통과(독립검증 확인), 새 head는 푸시 후 CI · 위키 검사 | 충족 |
+| R13 시험 삭제·약화 금지(AGENTS §6) | 바뀐 기대값은 APPROVED-DIFF 주석(범위 L1~35, B 상한, campaign pace) | 경량 묶음 `node --test squad/tests/ar-*/unit.mjs squad/tests/ux-e/*.mjs squad/tests/ar-combat-growth/*.mjs` | 충족 |
+| — `endgame.mjs` '문서' 시험 | 이 PR 변경 없음 | 파일 단위 실행 시 `'총 rifle'` 오류로 실패(main `9b166c5`에서도 동일). 버전 단언만 통과 | **PASS로 세지 않음** — 기존 결함, 이 PR 범위 밖 |
+
 **남은 것:** 검증은 위 실제 가능한 수준의 시뮬레이션으로 갈음한다(사용자 2026-12-20). L35 지역 대왕(기존 규칙도 패)과 평범 편성 V3 전용 패배 4건은 후속 판 단위 검토, 코인 분당 효율은 미판정(판당 획득액만 비교).
 
 ## 4. 적 수치 (2단계 — 재측정 후)

@@ -282,7 +282,7 @@ async function main(args){
   for(const spec of data){
     try{
       if(flags.has('--recipes')){
-        const level=makeCandidate(prepareLevel(integer(spec.stageId,1,15,'stageId')),spec);
+        const level=makeCandidate(prepareLevel(integer(spec.stageId,1,GROWTH_V3_CAMPAIGN_END,'stageId')),spec);
         console.log(JSON.stringify({stageId:level.L,seed:level.seed,variant:spec.variant??'base',candidate:level}));
         continue;
       }
