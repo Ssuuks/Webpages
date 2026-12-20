@@ -103,7 +103,7 @@ const renderer = createProductBattleRenderer(cvs,{legacy:graphicsQuery.get('batt
 renderer.setBossBand(bossBand);
 renderer.setLiveHud(true);
 const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale),$('skillFace'));
-const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale));
+const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale),$('skillBtn'));
 /* 조작 계산은 CSS 픽셀 기준(렌더러 버퍼 크기와 무관) */
 const scr = () => renderer.screen || renderer.view;
 
