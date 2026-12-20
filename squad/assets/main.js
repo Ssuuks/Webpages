@@ -78,9 +78,11 @@ const battleContent = await createProductBattleContent();
 const brByScreen = new WeakMap();
 const brFor = st => st && brByScreen.get(st);
 function campaignScreen(level,opt,{id,cycle=1,kind,checkpoint}={}) {
-  const launch=campaignLaunchOptions(opt,{cycle,kind});
+  const launch=campaignLaunchOptions(opt,{cycle,kind,L:level.L});
+  // A restored sortie keeps the growth rules it was launched with (CD-BAL scope: in-progress saves keep their battle rules).
+  if(checkpoint)launch.growthV3=checkpoint.battle?.config?.mode?.growthV3!==undefined;
   // Display and battle read the same approved main-story route (stage-routes.js), when this sortie reads one.
-  const routed=mainStoryLevel(level,{kind:launch.kind});
+  const routed=mainStoryLevel(level,{kind:launch.kind,growthV3:launch.growthV3});
   const screen=newCampaignDisplay(routed,opt);
   const br=checkpoint?restoreCampaignSession({content:battleContent,checkpoint}):
     createCampaignSession({content:battleContent,level:routed,runId:id,
@@ -91,8 +93,8 @@ function campaignScreen(level,opt,{id,cycle=1,kind,checkpoint}={}) {
 const endlessV3Test=()=>{try{return new URLSearchParams(location.search).get('v3')==='1';}catch{return false;}};
 function endlessScreen({screen,runId,checkpoint}){
   if(checkpoint&&checkpoint.battle?.config?.runId!==runId)throw new TypeError('Endless run ID mismatch');
-  // ?v3=1 (test only): a new endless run uses the V3 growth pilot (CD-BAL captures). Restored runs keep their checkpoint.
-  const bridge=makeEndlessProduct({content:battleContent,screen,runId,checkpoint,...(!checkpoint&&endlessV3Test()?{growthV3:true}:{})});
+  // CD-BAL product scope: every NEW endless run uses combat growth V3. A restored run keeps its checkpoint's rules.
+  const bridge=makeEndlessProduct({content:battleContent,screen,runId,checkpoint,...(!checkpoint?{growthV3:true}:{})});
   brByScreen.set(bridge.screen,bridge);
   return bridge.screen;
 }
@@ -2459,7 +2461,7 @@ const testUnl = (() => {
   return o;
 })();
 const endlessParam = testUnl.endless || testUnl.unl != null;
-const testRun = () => testUnl.unl != null || testUnl.relics != null || testUnl.hold != null;   // 시험 옵션으로 연 판(알림 기록을 올리지 않는다)
+const testRun = () => testUnl.unl != null || testUnl.relics != null || testUnl.hold != null || endlessV3Test();   // 시험 옵션으로 연 판(알림 기록을 올리지 않는다)
 function endlessOpen() { return (endedCycles(data) >= 1 && (data.endSeen | 0) >= 1) || endlessParam; }
 /* BT-C: 원정 지도는 지역 · 등급(segInfo)이 1회차 115판과 아직 맞지 않아 닫아 둔다(시험 주소 ?endless=1만). 펫 등 엔딩 뒤 보상은 endlessOpen 그대로 */
 function endlessMapOpen() { return endlessParam; }
@@ -2656,6 +2658,7 @@ function prepareEndless() {
   const sup = supplyNow(U);
   run.sup = sup.cost || sup.relicFree ? sup : null;
   // ?v3=1 (test only, CD-BAL captures): the V3 standard sortie used by the headless measurements — 64 troops, firepower 10.
+  // Counted as a test run (testRun) so it does not raise unlock/notice records.
   const v3std = endlessV3Test();
   if (v3std) run.fire = 10;
   const start2 = v3std ? 64 : sup.men ? Math.round(start * SUPPLY.men.v) : start;

@@ -22,6 +22,8 @@ const modeOf=s=>fields(s,contextKeys);
 const offerOf=(s,id)=>s.endless.offer?.length?{id,options:s.endless.offer.map(card=>({card}))}:null;
 const source = s=>({...s,seed:s.rs,fires:s.flames?.filter(x=>x.road)});
 // CD-BAL 3: a V3 endless run's first boss uses ENDLESS.bossFirstV3 in place of bossMul0 (later bosses and non-V3 runs unchanged).
+// CD-BAL 4 보완: elite/king segments already carry ENDLESS.threat × ENDLESS.wave on foe HP and count; attack growth divides it out.
+export const endlessAttackGrade=k=>{const tag=segInfo(k).tag;return 1/((ENDLESS.threat[tag]??1)*(ENDLESS.wave[tag]??1));};
 const bossHpOf=s=>s.endless?.growthV3&&s.endless.seg===1?s.bossHp*ENDLESS.bossFirstV3/ENDLESS.bossMul0:s.bossHp;
 const arenaOf=s=>({kind:'enterArena',boss:'bboss:'+biomeOf(s.L).id,dz:BOSS_GAP,hp:bossHpOf(s),speed:s.params.bossWalk});
 
@@ -30,7 +32,7 @@ function stageOf(content,s){
   // Segment 1 has no generator floor; use the actual BR segment-start reference instead.
   const floor=segFloor(s.endless.seg);if(floor)out.stage.recoveryFloor=floor;
   // CD-BAL 4 (V3 endless only): foe attack follows min(segment start troops, T(k)) like the HP threat does.
-  const mul=!s.endless.growthV3?1:endlessAttackMul(s.endless.seg,Math.min(Math.max(1,s.squad.n),trimT(s.endless.seg)));
+  const mul=!s.endless.growthV3?1:endlessAttackMul(s.endless.seg,Math.min(Math.max(1,s.squad.n),trimT(s.endless.seg)),undefined,endlessAttackGrade(s.endless.seg));
   if(mul>1)for(const f of out.stage.foes)f.attack=(f.attack??content.battle.require('bfoe',f.def).data.attack)*mul;
   return out;
 }

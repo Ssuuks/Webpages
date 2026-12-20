@@ -75,7 +75,9 @@ function countGateFlip(ctx,g,before){
 export function onPort(ctx, ev) {
   const g = ctx.st.field.gates.find(x => x.l2 === ev.tgt);
   if (!g) return false;
-  const s = ctx.stage.rows[g.row].cells[g.cell].shot;
+  const cell = ctx.stage.rows[g.row].cells[g.cell].shot;
+  // V3 growth sorties convert the shot threshold like foe/boss HP (encounterHpScale; 1 elsewhere), so a gate takes the same time to raise at the reference troops.
+  const s = { ...cell, per: cell.per * (ctx.encounterHpScale ?? 1) };
   const before=g.v;
   g.acc += ev.amount;
   // Long endless runs can deal millions in one hit. Bulk-advance before the
@@ -142,14 +144,15 @@ export function cellValue(ctx, ri, ci) {
 }
 
 // ---------------- props ----------------
-/** R3: props enter the window as L2 hp bodies; passed props are removed (no kill credit). */
+/** R3: props enter the window as L2 hp bodies; passed props are removed (no kill credit).
+ *  V3 growth sorties convert prop HP like foe HP (encounterHpScale; 1 elsewhere). */
 export function propWindow(ctx) {
   const list = ctx.stage.props, fd = ctx.st.field, sz = ctx.st.squad.z, w = ctx.stage.window;
   while (fd.propNext < list.length && list[fd.propNext].z <= sz + w.ahead) {
     const row = list[fd.propNext];
     if (row.group !== undefined && fd.opened.includes(row.group)) { fd.propNext++; continue; } // an opened group's dormant boxes never come
     const d = ctx.def(row.def);
-    const l2 = ctx.l2.spawn({ label: 'prop', targetMeta: { definitionId: row.def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: row.hp ?? d.hp, maxHp: row.hp ?? d.hp, x: row.x, z: row.z,
+    const l2 = ctx.l2.spawn({ label: 'prop', targetMeta: { definitionId: row.def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: (row.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), maxHp: (row.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), x: row.x, z: row.z,
       ...fieldShape(row.halfX ?? d.halfX, d.halfZ), attack: row.attack ?? d.attack, attackSpeed: 1, moveSpeed: 0, killable: true, displaceable: false,
       hittable: (d.hittable ?? true) && !isOpen(d, ctx.st.clock.t), guidance: 'none', abilities: d.contact ? [{ ability: d.contact.ability, auto: false }] : [], reactions: [] });
     const id = ctx.newId();

@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT, OUT = sys.argv[1].rstrip('/') + '/', pathlib.Path(sys.argv[2])
 OUT.mkdir(parents=True, exist_ok=True)
-# before/after = 제품 무한모드(V3 아님 — 바뀌지 않아야 한다), v3 = PR의 ?v3=1 시험 출격(V3 성장 + CD-BAL 3·4단계).
+# before = 기준(main) 제품 무한모드, after = PR 제품 무한모드(v2.117.0부터 새 출격은 V3 성장), v3 = ?v3=1 표준 출격(64명·화력 10, testRun — 기록 안 남김).
 SIDES = (('before', '_base/squad/', '', '지금(main)'), ('after', 'squad/', '', 'PR 제품'), ('v3', 'squad/', '&v3=1', 'PR V3 출격'))
 SEGS = (2, 4, 6)
 LIMIT_S = 420

@@ -21,7 +21,10 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
   const runId=cfg?.runId;
   if(cfg?.mode?.win!=='none'||cfg.mode.kind!=='endless'||!valid(mode)||
       (checkpoint&&checkpoint.v!==ENDLESS_SESSION_VERSION))throw new TypeError('Invalid endless active run');
-  let pending=null, blocked=false, planned,revision=0;
+  // Crates opened in the same tick: the policy plans each claim from the live view and modifiers, so a second claim
+  // planned before the first is applied repeats its diff (e.g. the same ammo swap -> 'unknown-mod'). Claim the first
+  // in the tick's hook as before and the rest right after the tick, one command each, against the updated state.
+  let pending=null, blocked=false, planned,revision=0, rewardInTick=false, queuedRewards=[];
   const offerToken=()=>mode.offer?JSON.stringify([mode.offer.id,mode.offerGeneration??0]):null;
   const ports={planChoice:()=>planned,onFact(f,live){
     if(['won','lost','aborted'].includes(live.phase))return [];
@@ -29,6 +32,8 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
     if(f.kind==='rewardEarned'){
       const base=pending??mode;
       const d=base.rewards[f.receipt.key];
+      if(rewardInTick){queuedRewards.push({id:f.receipt.id,d:copy(d)});return [];}
+      rewardInTick=true;
       const got=policy.reward?.(copy(d),live,base.segment,copy(base),b.view(),b.activeModifiers());
       if(got?.next){ pending=got.next; }
       const commands=got?.commands??got??[];
@@ -64,13 +69,21 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
   captureTerminal();
   const step=input=>{
     if(blocked)throw new Error('Endless BR transaction is blocked');
-    pending=null;
+    pending=null;rewardInTick=false;queuedRewards=[];
     const reject=b.facts().hookRejected;
     b.step(input);
     if(pending){
       if(b.facts().hookRejected!==reject || (pending.offer&&b.facts().offer!==pending.offer.id)){blocked=true;throw new Error('Endless mode command rejected; ledger not committed');}
       mode=pending;pending=null;revision++;
     }
+    for(const q of queuedRewards){
+      if(b.result())break;
+      const got=policy.reward?.(copy(q.d),b.facts(),mode.segment,copy(mode),b.view(),b.activeModifiers());
+      const commands=got?.commands??got??[];
+      if(commands.length&&!b.command({kind:'claimReward',id:q.id,commands}).ok){blocked=true;throw new Error('Endless reward claim rejected; ledger not committed');}
+      if(got?.next){mode=got.next;revision++;}
+    }
+    queuedRewards=[];
     captureTerminal();
   };
   return Object.freeze({
