@@ -176,6 +176,11 @@ const portsFor = (mode, rewards, traceFoes) => ({
 // CD-BAL: the V3 campaign reference is a typical arrival, not the golden par — a player who misses some gates still meets
 // legacy-like fights (sloppy-gate bot clears what legacy clears; greedy-bot stars match legacy). Endless keeps its own B=100.
 export const GROWTH_CAMPAIGN_REFERENCE = 0.7;
+// CD-BAL 6 (P02 V3, 2026-12-20): par is the golden END troops; on multiplier-gate stages it reaches the hundreds/thousands while
+// the road is fought with tens. The reference reads par only up to this cap (B ≤ 105), so V3 (firepower ∝ troops) meets
+// foes converted for the troops that actually fight them. Stages at or below the cap keep par × 0.7.
+export const GROWTH_CAMPAIGN_PAR_CAP = 150;
+export const campaignGrowthReference = par => Math.max(1,Math.round(Math.min(par,GROWTH_CAMPAIGN_PAR_CAP)*GROWTH_CAMPAIGN_REFERENCE));
 export function createCampaignSession({content,level,runId,kind='campaign',biome,bossGap,star3Troops,growthV3=false,
   start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N,traceFoes=false,stageRoutes=STAGE_ROUTES}) {
   if (!kinds.has(kind)||!Number.isFinite(bossGap)||bossGap<=0||!Number.isSafeInteger(fire)||fire<0)
@@ -189,7 +194,7 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
   const selected=kind==='campaign' ? c1BossDef(level.L,level.cycle??1) : null;
   const boss=get(content,'bboss',selected??'bboss:'+biome).id;
   const mode={win:'boss',kind,level:level.L,cycle:level.cycle??1,tag:level.tag,grade:bossGrade(level.tag),pursuit:PURSUIT_MODE_SCALE.campaign,
-    ...(growthV3 ? {growthV3:Math.max(1,Math.round(level.par*GROWTH_CAMPAIGN_REFERENCE))} : {}),
+    ...(growthV3 ? {growthV3:campaignGrowthReference(level.par)} : {}),
     arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp*(pilot?.bossHpMul ?? 1),speed:level.params.bossWalk}};
   validateArena(content,mode);
   const kitLevels=Object.fromEntries([

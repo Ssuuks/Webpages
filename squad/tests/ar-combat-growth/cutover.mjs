@@ -4,7 +4,9 @@ import {BOSS_GAP,prepareLevel,parFor,starGoals} from '../../assets/core.js';
 import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
 import {createCampaignSession,restoreCampaignSession,GROWTH_CAMPAIGN_REFERENCE} from '../../assets/battle/campaign-session.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
-import {attackForDps,heroDps,specialDps} from '../../assets/battle/growth.js';
+import {attackForDps,heroDps,specialDps,GROWTH_PACE} from '../../assets/battle/growth.js';
+// Ticks to the first campaign defense step at speed 6 (100 ticks = 10 m): CD-BAL 6 campaign pace.
+const FIRST_STEP_TICKS=Math.ceil(100*GROWTH_PACE.campaign.mm/10000);
 import {bodyAbility,growthEncounterScale} from '../../assets/battle/forces.js';
 import {specialLevel} from '../../assets/battle/content.js';
 import {STAGE_ROUTES} from '../../assets/battle/stage-routes.js';
@@ -54,12 +56,12 @@ test('CG-03: growth step refreshes only the basic slot without changing N, skill
     supports:[{id:'nabi',lv:1}],specials:[]});
   const cp=session.checkpoint().battle, hero=cp.forces.hero.l2, support=cp.forces.supports[0].l2;
   const start=current(cp,hero).slots.find(x=>x.atk!==undefined);
-  for(let i=0;i<100;i++) session.step();
+  for(let i=0;i<FIRST_STEP_TICKS;i++) session.step();
   const end=session.checkpoint().battle, currentHero=current(end,hero);
   const basic=currentHero.slots.find(x=>x.atk!==undefined);
   assert.equal(session.growth().step,1);
   assert.equal(cp.squad.n,end.squad.n);
-  near(basic.atk,start.atk*1.05);
+  near(basic.atk,start.atk*(1+GROWTH_PACE.campaign.pct/100)); // CD-BAL 6: campaign step +10% (CG-01 +5% elsewhere)
   assert.deepEqual(currentHero.base,current(cp,hero).base);
   assert.equal(current(end,support).slots.some(x=>x.atk!==undefined),false);
   const restored=restoreCampaignSession({content:C,checkpoint:JSON.parse(JSON.stringify(session.checkpoint()))});
@@ -92,7 +94,9 @@ test('CG-04: same frozen B regardless of start, weapon, and grade; convert origi
   const saved=b.checkpoint(), resumed=restoreBattle({content:C,checkpoint:saved});
   assert.equal(resumed.digest(),b.digest());
   assert.equal(fixture(false,15).checkpoint().battle.config.mode.growthV3,undefined);
-  assert.throws(()=>fixture(true,16),/P01 campaign/);
+  // CD-BAL 6 APPROVED-DIFF (2026-12-20): P02 joins the V3 campaign, so L16 launches and the refusal moves past the P02 end (L36).
+  assert.equal(fixture(true,16).checkpoint().battle.config.mode.level,16);
+  assert.throws(()=>fixture(true,36),/P01–P02 campaign/);
 });
 
 test('CG-04 pilot paces only the three opening waves and uses frozen stage supply, without mutating original recipes',()=>{

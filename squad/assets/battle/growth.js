@@ -2,7 +2,20 @@
 export const WORLD_UNIT_MM = 1000;
 export const KILLS_PER_STEP = 100;
 export const DISTANCE_MM_PER_STEP = 10000;
-export const MAX_GROWTH_STEP = 20;
+export const GROWTH_STEP_PCT = 5;
+export const MAX_GROWTH_BONUS_PCT = 100;
+export const MAX_GROWTH_STEP = MAX_GROWTH_BONUS_PCT / GROWTH_STEP_PCT; // 20 at the CG-01 step
+// CD-BAL 6: growth pace per mode kind (config.mode.kind): kills or mm per step and the bonus per step (pct), same
+// +100% ceiling. Endless keeps the CG-01 pace (its hero presets are balanced on it). A V3 campaign stage holds 10–57
+// growth-eligible kills (set by its foe count) and 336–616 m to the boss, so the CG-01 pace left attack captains at +0%
+// and defense captains at the cap from 200 m. Campaign: +10% per 5 kills or per 100 m — both near +40–50% at a typical
+// boss; the attack ceiling (50 kills) only on the most crowded mid/late P02 stages, defense never (it would need 1 km).
+export const GROWTH_PACE = Object.freeze({
+  default: Object.freeze({kills: KILLS_PER_STEP, mm: DISTANCE_MM_PER_STEP, pct: GROWTH_STEP_PCT}),
+  campaign: Object.freeze({kills: 5, mm: 100000, pct: 10}),
+});
+export const growthPace = kind => Object.hasOwn(GROWTH_PACE, kind) ? GROWTH_PACE[kind] : GROWTH_PACE.default;
+export const maxGrowthStep = (pace = GROWTH_PACE.default) => MAX_GROWTH_BONUS_PCT / pace.pct;
 
 export const HERO_GROWTH_ROLES = Object.freeze({
   'bhero:mungchi': 'operations', 'bhero:cat': 'operations', 'bhero:puppy': 'operations',
@@ -23,10 +36,10 @@ export const heroDamageCoefficient = id => HERO_DAMAGE_COEFFICIENTS[id] ?? 1;
 /** Unassigned captains have the temporary 0.20N budget, without a formal role. */
 export const heroGrowthRole = id => Object.hasOwn(HERO_GROWTH_ROLES, id) ? HERO_GROWTH_ROLES[id] : null;
 export const bodyDps = (n, bonus = 0) => n * (1 + bonus);
-export const growthStep = (role, kills, mm) => role === 'attack'
-  ? Math.min(MAX_GROWTH_STEP, Math.floor(kills / KILLS_PER_STEP))
-  : role === 'defense' ? Math.min(MAX_GROWTH_STEP, Math.floor(mm / DISTANCE_MM_PER_STEP)) : 0;
-export const growthMultiplier = step => (100 + 5 * step) / 100;
+export const growthStep = (role, kills, mm, pace = GROWTH_PACE.default) => role === 'attack'
+  ? Math.min(maxGrowthStep(pace), Math.floor(kills / pace.kills))
+  : role === 'defense' ? Math.min(maxGrowthStep(pace), Math.floor(mm / pace.mm)) : 0;
+export const growthMultiplier = (step, pace = GROWTH_PACE.default) => (100 + pace.pct * step) / 100;
 
 export function specialDps({n, peak, level, id, bonus = 0}) {
   const coefficient = SPECIAL_DAMAGE_COEFFICIENTS[id] ?? 0;
@@ -34,14 +47,14 @@ export function specialDps({n, peak, level, id, bonus = 0}) {
 }
 
 /** Basic slot only. No support damage, no permanent-level scaling, and no live modifiers read here. */
-export function heroDps({n, peak, captain, kills = 0, mm = 0, cards = 0, bonus = 0}) {
+export function heroDps({n, peak, captain, kills = 0, mm = 0, cards = 0, bonus = 0, pace}) {
   if (!n || !captain) return 0;
   const role = heroGrowthRole(captain);
   const basis = role === 'attack' || role === 'defense' ? peak : n;
   const base = role === 'attack' ? (9 * n + 9 * peak) / 100
     : role === 'defense' ? (4 * n + 12 * peak) / 100 : n / 5;
   // Unassigned roles are not eligible for a role-specific card.
-  return (base + (role === null ? 0 : basis * cards / 10)) * growthMultiplier(growthStep(role, kills, mm)) * (1 + bonus);
+  return (base + (role === null ? 0 : basis * cards / 10)) * growthMultiplier(growthStep(role, kills, mm, pace), pace) * (1 + bonus);
 }
 
 export function createGrowth(z = 0) {
@@ -62,11 +75,11 @@ export function nextGrowthSegment(growth, z) {
   return {eligibleKills: growth.eligibleKills, priorMm: distanceMm(growth), originZ, highZ: originZ};
 }
 
-export function growthFacts(growth, squad, captain) {
+export function growthFacts(growth, squad, captain, pace = GROWTH_PACE.default) {
   const role = heroGrowthRole(captain), mm = distanceMm(growth);
-  const step = growthStep(role, growth.eligibleKills, mm);
+  const step = growthStep(role, growth.eligibleKills, mm, pace);
   return {role, segmentPeak: squad.segmentPeak, eligibleKills: growth.eligibleKills,
-    distanceMm: mm, step, bonusPct: step * 5, capped: step === MAX_GROWTH_STEP};
+    distanceMm: mm, step, bonusPct: step * pace.pct, capped: step === maxGrowthStep(pace)};
 }
 
 /** Base single-target throughput excludes attack-speed buffs and bonus/rider effects. */
