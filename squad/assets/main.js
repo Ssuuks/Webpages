@@ -21,7 +21,7 @@ import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES, ISOLATED_PRO
 import { encodeBackupCode, decodeBackupCode, peekBackup, BackupCodeError } from './app/backup.js';
 import { legacyView } from './app/game.js';
 import { sceneNow, sceneUpcoming } from './app/commands.js';
-import {catalogScenePresentation} from './domain/scene.js';
+import {catalogScenePresentation,narrativeSceneId} from './domain/scene.js';
 import { PATCH } from './patch.js';
 import {createProductBattleContent,productCombos,productContentDescriptions} from './battle/product.js';
 import {createCampaignSession,restoreCampaignSession,mainStoryLevel} from './battle/campaign-session.js';
@@ -733,7 +733,7 @@ function openCamp() {
       const index=Number(option),result=await answerCampNow(index,shown,{inline:true});
       if(!result.ok)return result;
       const reply=manuscript.camp.choices[index]?.reply||'';
-      return {...result,text:reply+(result.gain>0?`\n인연 +${result.gain}`:'')};
+      return {...result,text:reply};
     }, result=>{if(mode==='social')renderSocial();if(result.news?.length)showTownNews();}))armHistory();
 }
 /* 모닥불 대답은 N02가 확정한다. 질문 번호는 지금 보이는 질문(낡은 대답은 거절) */
@@ -966,10 +966,11 @@ function bondEpisode(id,lv) {
 }
 function showBondScene(id,lv) {
     if (modalOpen() || mode !== 'social') return false;
-    const idOf=`br_${id}_bond_0${lv}`,manuscript=narrativeData(idOf),bond=bondInfo(data,id);
-    if (!mateJoined(data,id) || !manuscript?.frames?.length || !bond || bond.lv<lv) return false;
-    const saved=app.game().scene,seen=saved?.seen?.includes(idOf)||Object.hasOwn(saved?.history??{},idOf);
-    const opened=seen?story.play([{id:idOf,title:manuscript.title,lines:manuscript.frames,catalogVisual:true}],()=>{},{replay:true}):story.playWhere({kind:'event',event:`bond:${id}:${lv}`});
+    const def=app.catalog.get('narrative-scene',`narrative-scene:br_${id}_bond_0${lv}`),bond=bondInfo(data,id);
+    if (!mateJoined(data,id) || !def?.data.frames.length || !bond || bond.lv<lv) return false;
+    const sceneId=narrativeSceneId(def),saved=app.game().scene;
+    const seen=saved?.seen?.includes(sceneId)||Object.hasOwn(saved?.history??{},sceneId);
+    const opened=seen?story.play([catalogScenePresentation(sceneId,app.catalog)],()=>{},{replay:true}):story.playWhere({kind:'event',event:`bond:${id}:${lv}`});
     if (opened) armHistory();
     return opened;
 

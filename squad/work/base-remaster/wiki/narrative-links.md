@@ -1,5 +1,7 @@
 # C01 서사 연결 인덱스 · 본편과 합류
 
+[서사 정합 · 사건 타임라인과 인물 상태](narrative-continuity.md)
+
 [엔진 연결 지도](engine.md) · [정본과 공개 순서](canon.md) · [서사 검토 보드 #562](https://github.com/Ssuuks/Webpages/pull/562)
 
 [C01 본편·합류](narrative-links.md) · [인연·모닥불](narrative-optional.md) · [일상](narrative-daily.md)
@@ -27,6 +29,13 @@ C1-P01 10 · C1-P02 13 · C1-P03 14 · C1-P04 13 · C1-P05 11 · C1-P06 13 · �
 
 근거: [승리 후 진행과 합류 열기](../../../assets/main.js) · [동료 소유 지급](../../../assets/domain/roster.js) · [승리와 마을 진입](../../../assets/c1.js) · [카탈로그 조건 평가](../../../assets/domain/scene.js). 위는 소스 추적이며 실제 화면 전 구간 재생 결과는 아니다.
 
+## 모래 고개 본편의 앞뒤 단서 (#599 후속)
+
+- **L1 합류:** 뭉치가 떠나려 할 때 손을 들어 멈춘다. 뒤처진 한 명이 줄에 서고 나서 마지막 인원까지 다시 센다. 프롤로그에서 받은 역할을 첫 승리에서 행동으로 보여준다.
+- **L5 발견 → 합류:** 길에서 소리를 들은 뒤 휴게소 문 앞에서만 출처를 확인한다. 문이 닫혀 있을 때 모루의 모습이나 행동을 직접 보지 않는다. 승리 뒤 문이 열리고 모루가 직접 이름을 말한 다음 뭉치가 이름을 부른다.
+- **L10 구조:** L5 표지판에 뭉치가 그은 금을 다시 보면서 길이 반복됐음을 확인한다. 출격 전에는 일반 의료 인력의 요청, 승리 뒤에는 보리가 다친 주민을 치료하고 동행을 요청하는 순서다.
+- **L15 → 첫 정착:** 셔틀 정류장에서도 같은 표지를 보고, 우락이가 물러난 뒤에는 같은 고개로 돌아오지 않는다. 불 꺼진 놀이공원이 보이지만 주민들을 먼저 모은다. 이 뒤 할머니의 정착 제안과 시설 나눔이 이어진다. 우락이가 누구를 기다렸는지와 생사는 이 구간에서 확정하지 않는다.
+
 ## C1-P01 · 10개
 
 | 장면 ID → 제품 | 승인 원고 위치 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
@@ -39,8 +48,8 @@ C1-P01 10 · C1-P02 13 · C1-P03 14 · C1-P04 13 · C1-P05 11 · C1-P06 13 · �
 | [`p01_boss`](../../../assets/catalog/narrative-product.js#L1608) | [SCENARIO.md:140](../../../lore/SCENARIO.md#L140) | `card` `진입 15` · `클리어 14` | 8 | `p01-shuttle` | `clean:mungchi` · `fullbody.urak.vn.king` |
 | [`dawn1_1`](../../../assets/catalog/narrative-product.js#L1802) | [SCENARIO.md:153](../../../lore/SCENARIO.md#L153) | `after` `클리어 15` | 5 | `p01-shuttle` · `p01-dawn` | `fullbody.urak.vn.king` · `clean:mungchi` |
 | [`p01_settlement`](../../../assets/catalog/narrative-product.js#L1910) | [SCENARIO.md:163](../../../lore/SCENARIO.md#L163) | `after` `클리어 15` | 17 | `town-plaza` | `fullbody.resident.vn.base` · `fullbody.p01Elder.vn.base` · `clean:fox` · `clean:bori` · `clean:mungchi` |
-| [`br_fox_discover`](../../../assets/catalog/narrative-product.js#L15973) | [fox.md:44](../../../work/base-remaster/cast/fox.md#L44) | `card` `진입 5` · `클리어 4` | 4 | `p01-rest-stop` | — |
-| [`br_bori_discover`](../../../assets/catalog/narrative-product.js#L18691) | [bori.md:51](../../../work/base-remaster/cast/bori.md#L51) | `after` `클리어 10` | 15 | `p01-infirmary` | `clean:mungchi` · `clean:bori` · `fullbody.bori.vn.base` |
+| [`br_fox_discover`](../../../assets/catalog/narrative-product.js#L15973) | [fox.md:44](../cast/fox.md#L44) | `card` `진입 5` · `클리어 4` | 4 | `p01-rest-stop` | — |
+| [`br_bori_discover`](../../../assets/catalog/narrative-product.js#L18691) | [bori.md:51](../cast/bori.md#L51) | `after` `클리어 10` | 15 | `p01-infirmary` | `clean:mungchi` · `clean:bori` · `fullbody.bori.vn.base` |
 
 ## P02 · 첫 경보, 안전 복귀와 촌장 호칭
 
@@ -62,7 +71,7 @@ C1-P01 10 · C1-P02 13 · C1-P03 14 · C1-P04 13 · C1-P05 11 · C1-P06 13 · �
 | [`c1p02_ep2_after`](../../../assets/catalog/narrative-product.js#L3319) | [SCENARIO.md:335](../../../lore/SCENARIO.md#L335) | `after` `클리어 25` | 1 | `p02-watchtower` | `clean:nabi` |
 | [`dawn1_2`](../../../assets/catalog/narrative-product.js#L3587) | [SCENARIO.md:371](../../../lore/SCENARIO.md#L371) | `after` `클리어 35` | 27 | `p02-watchtower` · `p02-comms` · `town-lit` | `clean:nabi` · `fullbody.bingsu.vn.king` · `clean:mungchi` · `clean:penguin` · `fullbody.resident.vn.base` · `fullbody.chief.vn.base` |
 | [`c1p02_bingsu_before`](../../../assets/catalog/narrative-product.js#L4187) | [SCENARIO.md:359](../../../lore/SCENARIO.md#L359) | `card` `진입 35` · `클리어 34` | 8 | `p02-watchtower` | `clean:nabi` · `clean:penguin` · `clean:mungchi` · `fullbody.bingsu.vn.king` |
-| [`br_penguin_discover`](../../../assets/catalog/narrative-product.js#L23754) | [penguin.md:58](../../../work/base-remaster/cast/penguin.md#L58) | `card` `진입 30` · `클리어 29` | 11 | `p02-comms` | `clean:penguin` |
+| [`br_penguin_discover`](../../../assets/catalog/narrative-product.js#L23754) | [penguin.md:58](../cast/penguin.md#L58) | `card` `진입 30` · `클리어 29` | 11 | `p02-comms` | `clean:penguin` |
 
 
 ## 본편 순서 검수 · P02–P06
@@ -95,9 +104,9 @@ C1-P01 10 · C1-P02 13 · C1-P03 14 · C1-P04 13 · C1-P05 11 · C1-P06 13 · �
 | [`c1p03_ep5`](../../../assets/catalog/narrative-product.js#L5674) | [SCENARIO.md:554](../../../lore/SCENARIO.md#L554) | `after` `클리어 55` | 10 | `p03-archive` | `clean:penguin` · `clean:nabi` · `clean:mungchi` · `clean:cat` |
 | [`dawn1_3`](../../../assets/catalog/narrative-product.js#L5853) | [SCENARIO.md:568](../../../lore/SCENARIO.md#L568) | `after` `클리어 55` | 5 | `p03-open-road` | `clean:penguin` |
 | [`c1p03_ep7`](../../../assets/catalog/narrative-product.js#L5940) | [SCENARIO.md:575](../../../lore/SCENARIO.md#L575) | `after` `클리어 55` | 16 | `town-lit` · `p03-street` | `clean:mungchi` · `clean:cat` · `clean:resident` · `clean:bori` · `clean:fox` |
-| [`c1p03_cat_before`](../../../assets/catalog/narrative-product.js#L26567) | [cat.md:69](../../../work/base-remaster/cast/cat.md#L69) | `card` `진입 40` · `클리어 39` | 9 | `p03-office` | `clean:cat` · `clean:mungchi` |
-| [`br_cat_discover`](../../../assets/catalog/narrative-product.js#L26797) | [cat.md:43](../../../work/base-remaster/cast/cat.md#L43) | `after` `클리어 40` | 15 | `p03-office` | `clean:cat` · `clean:mungchi` · `fullbody.resident.vn.base` |
-| [`br_cat_sortie`](../../../assets/catalog/narrative-product.js#L27127) | [cat.md:1534](../../../work/base-remaster/cast/cat.md#L1534) | `card` `진입 45` · `클리어 44` | 8 | `town-lit` | `clean:mungchi` · `clean:cat` |
+| [`c1p03_cat_before`](../../../assets/catalog/narrative-product.js#L26567) | [cat.md:69](../cast/cat.md#L69) | `card` `진입 40` · `클리어 39` | 9 | `p03-office` | `clean:cat` · `clean:mungchi` |
+| [`br_cat_discover`](../../../assets/catalog/narrative-product.js#L26797) | [cat.md:43](../cast/cat.md#L43) | `after` `클리어 40` | 15 | `p03-office` | `clean:cat` · `clean:mungchi` · `fullbody.resident.vn.base` |
+| [`br_cat_sortie`](../../../assets/catalog/narrative-product.js#L27127) | [cat.md:1534](../cast/cat.md#L1534) | `card` `진입 45` · `클리어 44` | 8 | `town-lit` | `clean:mungchi` · `clean:cat` |
 
 ### 쪽지와 마을 행정부
 
@@ -120,7 +129,7 @@ C1-P01 10 · C1-P02 13 · C1-P03 14 · C1-P04 13 · C1-P05 11 · C1-P06 13 · �
 | [`c1p04_ep6`](../../../assets/catalog/narrative-product.js#L7936) | [SCENARIO.md:723](../../../lore/SCENARIO.md#L723) | `after` `클리어 75` | 6 | `p04-memorial` | `fullbody.bogeul.vn.king` · `clean:sprite` |
 | [`dawn1_4`](../../../assets/catalog/narrative-product.js#L8064) | [SCENARIO.md:730](../../../lore/SCENARIO.md#L730) | `after` `클리어 75` | 11 | `p04-memorial` | `clean:cat` · `clean:mungchi` · `clean:penguin` |
 | [`c1p04_ep8`](../../../assets/catalog/narrative-product.js#L8328) | [SCENARIO.md:743](../../../lore/SCENARIO.md#L743) | `after` `클리어 75` | 10 | `p04-memorial` | `clean:sprite` · `clean:fox` |
-| [`br_sprite_discover`](../../../assets/catalog/narrative-product.js#L29973) | [sprite.md:46](../../../work/base-remaster/cast/sprite.md#L46) | `after` `클리어 60` | 7 | `p04-forest` | `clean:sprite` · `clean:mungchi` |
+| [`br_sprite_discover`](../../../assets/catalog/narrative-product.js#L29973) | [sprite.md:46](../cast/sprite.md#L46) | `after` `클리어 60` | 7 | `p04-forest` | `clean:sprite` · `clean:mungchi` |
 
 ## C1-P05 · 11개
 
@@ -154,7 +163,7 @@ C1-P01 10 · C1-P02 13 · C1-P03 14 · C1-P04 13 · C1-P05 11 · C1-P06 13 · �
 | [`c1p06_empty_costume_after`](../../../assets/catalog/narrative-product.js#L11852) | [SCENARIO.md:1025](../../../lore/SCENARIO.md#L1025) | `ending` `클리어 115` | 7 | `p06-plaza` · `p06-entrance` | `clean:nabi` · `clean:mungchi` · `clean:fox` · `clean:puppy` |
 | [`ending1`](../../../assets/catalog/narrative-product.js#L12032) | [SCENARIO.md:1035](../../../lore/SCENARIO.md#L1035) | `ending` — | 17 | `town-lit` | `clean:newt` · `clean:fox` · `clean:cat` · `clean:sprite` · `clean:penguin` · `fullbody.resident.vn.base` · `clean:mungchi` |
 | [`c1p06_ep9`](../../../assets/catalog/narrative-product.js#L12414) | [SCENARIO.md:1055](../../../lore/SCENARIO.md#L1055) | `ending` — | 7 | `town-lit` | `clean:penguin` · `clean:mungchi` · `fullbody.resident.vn.base` · `fullbody.chief.vn.base` |
-| [`br_puppy_discover`](../../../assets/catalog/narrative-product.js#L35335) | [puppy.md:43](../../../work/base-remaster/cast/puppy.md#L43) | `after` `클리어 100` | 12 | `p06-entrance` | `clean:puppy` · `clean:mungchi` |
+| [`br_puppy_discover`](../../../assets/catalog/narrative-product.js#L35335) | [puppy.md:43](../cast/puppy.md#L43) | `after` `클리어 100` | 12 | `p06-entrance` | `clean:puppy` · `clean:mungchi` |
 
 ## 합류 · 12개
 
@@ -164,11 +173,11 @@ C1-P01 10 · C1-P02 13 · C1-P03 14 · C1-P04 13 · C1-P05 11 · C1-P06 13 · �
 | [`c1p02_ep3`](../../../assets/catalog/narrative-product.js#L3450) | [SCENARIO.md:346](../../../lore/SCENARIO.md#L346) | `event` `join:penguin` | 5 | `p02-comms` | `clean:penguin` · `clean:mungchi` |
 | [`c1p03_ep2`](../../../assets/catalog/narrative-product.js#L4587) | [SCENARIO.md:490](../../../lore/SCENARIO.md#L490) | `event` `join:cat` | 8 | `town-lit` · `p03-home` | `clean:fox` · `clean:mungchi` |
 | [`c1p04_ep3`](../../../assets/catalog/narrative-product.js#L6718) | [SCENARIO.md:657](../../../lore/SCENARIO.md#L657) | `event` `join:sprite` | 17 | `town-lit` | `clean:sprite` · `clean:fox` · `clean:mungchi` · `clean:bori` |
-| [`join_mungchi`](../../../assets/catalog/narrative-product.js#L12568) | [mungchi.md:70](../../../work/base-remaster/cast/mungchi.md#L70) | `event` `join:mungchi` | 9 | `p01-pass` | `clean:mungchi` |
-| [`join_fox`](../../../assets/catalog/narrative-product.js#L16046) | [fox.md:70](../../../work/base-remaster/cast/fox.md#L70) | `event` `join:fox` | 12 | `p01-rest-stop` · `p01-rest-interior` | `clean:fox` · `clean:mungchi` |
-| [`join_bori`](../../../assets/catalog/narrative-product.js#L19045) | [bori.md:77](../../../work/base-remaster/cast/bori.md#L77) | `event` `join:bori` | 5 | `p01-infirmary` | `clean:bori` |
-| [`join_nabi`](../../../assets/catalog/narrative-product.js#L21510) | [nabi.md:63](../../../work/base-remaster/cast/nabi.md#L63) | `event` `join:nabi` | 17 | `p02-watchtower` | `clean:mungchi` · `clean:nabi` |
-| [`br_penguin_join`](../../../assets/catalog/narrative-product.js#L23960) | [penguin.md:84](../../../work/base-remaster/cast/penguin.md#L84) | `event` `join:penguin` | 5 | `p02-comms` | `clean:penguin` |
-| [`join_cat`](../../../assets/catalog/narrative-product.js#L27336) | [cat.md:95](../../../work/base-remaster/cast/cat.md#L95) | `event` `join:cat` | 8 | `p03-street` | `clean:cat` · `clean:mungchi` |
-| [`join_sprite`](../../../assets/catalog/narrative-product.js#L30153) | [sprite.md:72](../../../work/base-remaster/cast/sprite.md#L72) | `event` `join:sprite` | 7 | `p04-memorial` | `clean:sprite` · `clean:mungchi` |
-| [`join_newt`](../../../assets/catalog/narrative-product.js#L32455) | [newt.md:72](../../../work/base-remaster/cast/newt.md#L72) | `event` `join:newt` | 11 | `p05-workshop` | `clean:newt` · `clean:mungchi` · `clean:penguin` |
+| [`join_mungchi`](../../../assets/catalog/narrative-product.js#L12568) | [mungchi.md:70](../cast/mungchi.md#L70) | `event` `join:mungchi` | 9 | `p01-pass` | `clean:mungchi` |
+| [`join_fox`](../../../assets/catalog/narrative-product.js#L16046) | [fox.md:70](../cast/fox.md#L70) | `event` `join:fox` | 12 | `p01-rest-stop` · `p01-rest-interior` | `clean:fox` · `clean:mungchi` |
+| [`join_bori`](../../../assets/catalog/narrative-product.js#L19045) | [bori.md:77](../cast/bori.md#L77) | `event` `join:bori` | 5 | `p01-infirmary` | `clean:bori` |
+| [`join_nabi`](../../../assets/catalog/narrative-product.js#L21510) | [nabi.md:63](../cast/nabi.md#L63) | `event` `join:nabi` | 17 | `p02-watchtower` | `clean:mungchi` · `clean:nabi` |
+| [`br_penguin_join`](../../../assets/catalog/narrative-product.js#L23960) | [penguin.md:84](../cast/penguin.md#L84) | `event` `join:penguin` | 5 | `p02-comms` | `clean:penguin` |
+| [`join_cat`](../../../assets/catalog/narrative-product.js#L27336) | [cat.md:95](../cast/cat.md#L95) | `event` `join:cat` | 8 | `p03-street` | `clean:cat` · `clean:mungchi` |
+| [`join_sprite`](../../../assets/catalog/narrative-product.js#L30153) | [sprite.md:72](../cast/sprite.md#L72) | `event` `join:sprite` | 7 | `p04-memorial` | `clean:sprite` · `clean:mungchi` |
+| [`join_newt`](../../../assets/catalog/narrative-product.js#L32455) | [newt.md:72](../cast/newt.md#L72) | `event` `join:newt` | 11 | `p05-workshop` | `clean:newt` · `clean:mungchi` · `clean:penguin` |

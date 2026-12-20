@@ -42,7 +42,7 @@ boss_links = [
     ("boss-p06-l15", "boss_p06_l15", "gomgom", "p06-plaza"),
 ]
 finals = [
-    ("king-p01", "narrative-scene:p01_boss", "urak", "p01-shuttle", "셔틀 정류장. 우락이가 길을 막았다."),
+    ("king-p01", "narrative-scene:p01_boss", "urak", "p01-shuttle", "표지판에 뭉치가 그은 금이 남아 있었다."),
     ("king-p02", "dawn1_2", "bingsu", "p02-watchtower", "빙수가 길을 비키고"),
     ("king-p03", "narrative-scene:c1p03_ep4", "jangchang", "p03-office", "원래 벽이 있던 자리"),
     ("king-p04", "narrative-scene:c1p04_ep6", "bogeul", "p04-memorial", "뽀글이가 주저앉자"),
@@ -59,7 +59,9 @@ cases = [
         {"text": "함성이 터졌다", "background": "p01-dawn", "count": 0},
     ]},
     {"name": "raid-form", "scene": "raid_form", "sizes": all_sizes, "steps": [
-        {"text": "바리케이드를 놓을 자리", "background": "town-plaza", "actor": "resident"},
+        {"text": "부상자를 옮기고 장비를 손보는데", "background": "town-night", "actor": "resident", "first": True},
+        {"text": "원정대는 지금 싸울 여력도 없잖아요", "background": "town-night", "actor": "resident"},
+        {"text": "마을은 저희가 지킬게요", "background": "town-plaza", "actor": "resident"},
     ]},
     {"name": "park-guide", "scene": "narrative-scene:c1p06_ep1", "sizes": all_sizes, "steps": [
         {"text": "오늘 안내를 맡은", "background": "p06-entrance", "actor": "mungchi"},
@@ -68,7 +70,7 @@ cases = [
         {"text": "기지 지도 펼침", "background": "town-plaza", "actor": "penguin"},
     ]},
     {"name": "power-return", "scene": "dawn1_5", "sizes": all_sizes, "steps": [
-        {"text": "불빛이 하나씩 들어온다", "background": "town-lit", "actor": None},
+        {"text": "불이 하나씩 켜졌다", "background": "town-lit", "actor": None},
     ]},
 ]
 for name, scene, who, background in boss_links:
@@ -104,6 +106,55 @@ cases.extend([
     {"name": "p01-bori-care", "scene": "br_bori_discover", "sizes": all_sizes, "steps": [
         {"text": "팔 좀 보여 주세요", "background": "p01-infirmary", "actor": "bori",
          "file": "bori-rework-fullbody-v06-transparent.png"},
+    ]},
+])
+cases.extend([
+    {"name": "p01-moru-hit-first", "scene": "join_fox", "sizes": all_sizes, "steps": [
+        {"text": "문이 열리자", "background": "p01-rest-stop", "actor": "fox", "first": True, "settle_motion": True},
+        {"text": "원투 한 번에", "cg": "moru-p01-rescue", "cg_file": "p01-rescue-cg-v01.webp", "fallback": "p01-rest-stop", "count": 0, "settle_motion": True, "no_motion_clip": True},
+        {"text": "다친 주민을 받쳤다", "background": "p01-rest-stop", "actor": "fox", "framing": "thigh"},
+    ]},
+    {"name": "mungchi-old-photo", "scene": "narrative-scene:br_mungchi_bond_02", "sizes": all_sizes, "steps": [
+        {"text": "낡은 사진 한 장", "cg": "mungchi-bond02-old-photo", "fallback": "town-plaza", "count": 0, "first": True},
+        {"text": "반짝이는 푸른 옷", "cg": "mungchi-bond02-old-photo", "fallback": "town-plaza", "count": 0, "caption": True},
+        {"text": "이게 언제였는진 모르겠어", "background": "town-plaza", "actor": "mungchi", "framing": "upper"},
+        {"text": "사인이 큼직하게 남았다", "background": "town-plaza", "actor": "mungchi", "framing": "upper"},
+        {"text": "나중에 내가 더 유명해지면", "background": "town-plaza", "actor": "mungchi"},
+    ]},
+    {"name": "bori-bond05-doodles", "scene": "narrative-scene:br_bori_bond_05", "sizes": all_sizes, "steps": [
+        {"text": "보리의 눈이 점점 반짝인다.", "cg": "bori-bond05-doodles", "fallback": "town-plaza", "count": 0},
+        {"text": "오히려 좋은데요?", "background": "town-plaza", "actor": "bori"},
+    ]},
+    {"name": "p06-empty-quiet", "scene": "narrative-scene:c1p06_empty_costume_after", "sizes": all_sizes, "steps": [
+        {"text": "안은 비어 있었다", "cg": "p06-empty-costume", "fallback": "p06-plaza", "count": 0, "caption": True, "first": True},
+        {"text": "하하. 원래 없었나 봐", "background": "p06-plaza", "actor": "mungchi", "framing": "upper"},
+        {"text": "나도 그 자리에 섰다", "background": "p06-plaza", "actor": "fox", "count": 2},
+    ]},
+    {"name": "l15-settlement-bag", "scene": "narrative-scene:p01_settlement", "sizes": all_sizes, "steps": [
+        {"text": "보따리를 내려놓았다", "cg": "p01-settlement-bag", "fallback": "town-plaza", "count": 0, "first": True},
+    ]},
+    {"name": "moru-bond05-carry", "scene": "narrative-scene:br_fox_bond_05", "sizes": all_sizes, "steps": [
+        {"text": "모루 어깨에 기댔다", "cg": "moru-bond05-carry", "fallback": "town-hq", "count": 0},
+    ]},
+    {"name": "p02-village-volunteers", "scene": "narrative-scene:raid_form", "sizes": all_sizes, "steps": [
+        {"text": "우리 아직 경비대 없지?", "background": "town-night", "actor": "mungchi", "count": 1},
+        {"text": "출격을 말렸던 주민이 먼저 손을 들었다.", "background": "town-night", "actor": "resident", "count": 1},
+        {"text": "멀리 가는 건 여전히 싫어요. 그래도 여긴 제 집이잖아요.", "background": "town-night", "actor": "resident", "count": 1},
+        {"text": "모닥불 양쪽에서 손이 잇달아 올라왔다. 먼저 길목에 설 사람을 셌다.", "cg": "p02-village-volunteers", "fallback": "town-night", "count": 0},
+        {"text": "여덟, 아홉, 열", "cg": "p02-village-volunteers", "fallback": "town-night", "count": 0},
+        {"text": "오늘부터 너희는 우리 마을 수비대야", "background": "town-night", "actor": "mungchi", "count": 1},
+    ]},
+    {"name": "p04-drying-cloth", "scene": "narrative-scene:c1p04_ep8", "sizes": all_sizes, "steps": [
+        {"text": "빨아 널어 둔 것을 발견한다", "cg": "p04-drying-cloth", "fallback": "p04-memorial", "count": 0, "first": True},
+    ]},
+    {"name": "p05-same-village-lights", "scene": "narrative-scene:dawn1_5", "sizes": all_sizes, "steps": [
+        {"text": "마을에 돌아오자 불이 하나씩 켜졌다.", "background": "town-lit", "count": 0, "first": True},
+        {"text": "저 집도 켜졌어!", "background": "town-lit", "actor": "sprite", "count": 2},
+    ]},
+    {"name": "p06-a-seat-awaits", "scene": "ending1", "sizes": all_sizes, "steps": [
+        {"text": "네 자리 비워 놨잖아", "background": "town-lit", "actor": "fox", "count": 1, "framing": "thigh"},
+        {"text": "내 앞에 의자 하나", "cg": "p06-empty-chair", "fallback": "town-lit", "count": 0, "caption": True},
+        {"text": "따뜻한 그릇", "background": "town-lit", "actor": "mungchi", "count": 2},
     ]},
 ])
 selection = os.environ.get("VN_SCENE_CASES")
@@ -158,7 +209,7 @@ try:
                 # Test Lab selects the canonical catalog ID (e.g. "prologue" -> "narrative-scene:prologue").
                 expect(page.locator("#scene")).to_have_value(re.compile(r"^(narrative-scene:)?" + re.escape(case["scene"].removeprefix("narrative-scene:")) + "$"))
                 expect(page.locator("#storyVN")).to_be_visible()
-                expect(page.locator("#storyVN .vn-panel")).to_be_visible()
+                expect(page.locator("#storyVN .vn-stage")).to_be_visible()
                 for index, step in enumerate(case["steps"]):
                     text = page.locator("#storyVN .vn-caption" if step.get("caption") else "#storyVN .vn-text")
                     if step.get("first"):
@@ -167,7 +218,7 @@ try:
                         if text.is_visible() and step["text"] in (text.text_content() or ""):
                             break
                         next_button = page.locator('#storyVN [data-vn="next"]')
-                        expect(next_button).to_be_visible()
+                        expect(next_button, f"{case['name']} {width}×{height}: expected VN beat {step['text']!r}").to_be_visible()
                         next_button.click()
                         page.wait_for_timeout(25)
                     else:
@@ -179,8 +230,15 @@ try:
                         expect(cg).to_be_visible()
                         expect(cg).to_have_js_property("complete", True)
                         assert cg.evaluate("img => img.naturalWidth > 0")
-                        assert f"story-{step['cg']}.webp" in (cg.get_attribute("src") or "")
-                        expect(page.locator("#storyVN .vn-bg")).to_have_count(0)
+                        expected_cg = step.get("cg_file", f"story-{step['cg']}.webp")
+                        assert (cg.get_attribute("src") or "").endswith(expected_cg), (case["name"], expected_cg)
+                        bg = page.locator("#storyVN .vn-bg")
+                        if step.get("fallback"):
+                            expect(bg).to_be_visible()
+                            expect(bg).to_have_js_property("complete", True)
+                            assert f"story-{step['fallback']}.webp" in (bg.get_attribute("src") or "")
+                        else:
+                            expect(bg).to_have_count(0)
                     elif step["background"] == "black":
                         assert "vn-black" in (stage.get_attribute("class") or ""), case["name"]
                         assert page.locator("#storyVN .vn-bg").count() == 0
@@ -190,11 +248,27 @@ try:
                         expect(bg).to_have_js_property("complete", True)
                         assert f"story-{step['background']}.webp" in (bg.get_attribute("src") or ""), case["name"]
 
+                    if step.get("no_motion_clip"):
+                        expect(page.locator("#storyVN .vn-clip")).to_have_count(0)
+                    if step.get("motion_clip"):
+                        motion = page.locator("#storyVN .vn-clip img")
+                        expect(motion).to_be_visible()
+                        expect(motion).to_have_js_property("complete", True)
+                        assert motion.evaluate("img => img.naturalWidth > 0"), case["name"]
+                        expect(stage).to_have_class(re.compile(r"\bvn-clip-on\b"))
+                    if step.get("settle_motion"):
+                        # Bounds describe the resting layout, not offsets during authored movement.
+                        stage.evaluate("node => Promise.allSettled(node.getAnimations({subtree:true}).filter(a=>a.playState==='running').map(a=>a.finished))")
+
                     actors = page.locator("#storyVN .vn-stage .vn-actor")
                     expected_actor = step.get("actor")
                     if expected_actor:
                         actor = page.locator(f'#storyVN .vn-actor[data-actor="{expected_actor}"]')
-                        expect(actor).to_be_visible()
+                        if step.get("motion_clip"):
+                            expect(actor).to_be_attached()
+                            expect(actor).to_be_hidden()
+                        else:
+                            expect(actor).to_be_visible()
                         expect(actor).to_have_js_property("complete", True)
                         assert actor.evaluate("img => img.naturalWidth > 0"), case["name"]
                         if step.get("file"):
@@ -204,11 +278,21 @@ try:
                         assert actors.count() == 0, case["name"]
                     assert page.locator('#storyVN .vn-actor[data-actor="cmd"]').count() == 0
                     assert actors.count() <= 2
-                    for actor in actors.all():
+                    for actor in ([] if step.get("motion_clip") else actors.all()):
                         box = actor.bounding_box()
                         assert box and box["y"] >= -1 and box["x"] < width and box["x"] + box["width"] > 0, (case["name"], width, box)
                         if actors.count() == 1:
-                            assert box["x"] >= -1 and box["x"] + box["width"] <= width + 1, (case["name"], width, box)
+                            shot = step.get("framing")
+                            if shot:
+                                # Intentional close shots center the portrait and clip its edges at the stage.
+                                expect(actor).to_have_class(re.compile(r"\bvn-" + re.escape(shot) + r"\b"))
+                                clip = stage.bounding_box()
+                                assert clip and stage.evaluate("el => getComputedStyle(el).overflowX") == "hidden"
+                                assert abs((box["x"] + box["width"] / 2) - (clip["x"] + clip["width"] / 2)) <= 1
+                                visible_w = min(box["x"] + box["width"], clip["x"] + clip["width"]) - max(box["x"], clip["x"])
+                                assert visible_w >= min(box["width"], clip["width"]) - 1
+                            else:
+                                assert box["x"] >= -1 and box["x"] + box["width"] <= width + 1, (case["name"], width, box)
                     if step.get("count") is not None:
                         expect(actors).to_have_count(step["count"])
                     if step.get("form"):

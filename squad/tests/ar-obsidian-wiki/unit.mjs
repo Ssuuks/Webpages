@@ -137,3 +137,18 @@ test('legacy, browser-managed icons and custom CSS point to registered image fil
   for(const icon of manifest.icons)assert.equal(productImageByPath(icon.src),icon.src);
   assert.equal(productImageByPath('./testlab/pixel-grid/enemy-walker-8x1.png'),undefined);
 });
+
+test('continuity timeline has unique event keys and cites published product scenes',()=>{
+  const doc=readFileSync(new URL('narrative-continuity.md',root),'utf8');
+  const section=doc.split('## 사건 타임라인\n')[1].split('\n## ')[0];
+  const actual=new Set(JSON.parse(readFileSync(new URL('../narrative-intake.json',root),'utf8')).entries.filter(e=>e.publish).map(e=>e.id));
+  const rows=section.split('\n').filter(line=>/^\| P0[1-6]-E\d{2} /.test(line));
+  const ids=rows.map(row=>row.split(' ')[1]);
+  assert.equal(new Set(ids).size,ids.length,'event key duplicated');
+  assert.deepEqual([...new Set(ids.map(id=>id.slice(0,3)))],['P01','P02','P03','P04','P05','P06']);
+  for(const row of rows){
+    const scenes=[...row.matchAll(/`([a-z][a-z0-9_]+)`/g)].map(([,id])=>id);
+    assert.ok(scenes.length,row);
+    for(const id of scenes)assert.ok(actual.has(id),id+' is not a published scene');
+  }
+});

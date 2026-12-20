@@ -1521,7 +1521,7 @@
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "사인한 사진을 내밀며 자신만만하게 웃음; 하루·사고 미공개; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "사인 단독 CG는 제품 미채택. 기존 배우·지문·사인하는 흐름을 유지한다. 추후 별도 삽화가 필요하면 사인 글씨 자체보다 뭉치의 표정이나 행동을 살리는 연출을 검토. 하루·사고 미공개 및 지휘관 비식별."
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_03.cg.main",
@@ -1653,8 +1653,8 @@
         "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
-      "status": "HOLD",
-      "notes": "공주님 안기 동작과 모루의 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "status": "READY",
+      "notes": "인연 5에서 지휘관이 모루의 어깨에 기대는 컷. 지휘관 외형·정체를 확정하지 않는다. 기존 야외 대련 시안은 미채택으로 유지. #612 검토 브랜치에 연결. main 머지·배포 승인 아님. 2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님. 최신 9:16(900×1600). 모루의 어깨에 기댄 순간."
     },
     {
       "demandId": "demand.scene.br_bori_bond_01.cg.main",
@@ -1748,8 +1748,8 @@
         "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
-      "status": "HOLD",
-      "notes": "노을 벤치와 무릎 위 그림; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "status": "READY",
+      "notes": "보리의 눈이 반짝이는 순간과 종이의 귀여운 상상 몬스터. 지휘관의 실제 변형이나 외형을 묘사하지 않는다. #612 검토 브랜치의 해당 한 컷에만 연결. 캐릭터 정본 및 원고·조건·보상 변경 없음. 최신 9:16(900×1600). 괴물 그림에 눈이 반짝이는 보리."
     },
     {
       "demandId": "demand.scene.br_penguin_bond_01.cg.main",
@@ -2125,8 +2125,8 @@
         "source:squad/lore/SCENARIO.md#C1-P06"
       ],
       "owner": "A2",
-      "status": "REQUESTED",
-      "notes": "L20 금관 파괴 뒤 뭉치가 빈 탈 머리를 안고 어색하게 웃으며 동료들이 기다리는 장면. 탈 내부는 완전히 비어 있음. 하루 얼굴·지휘관 식별 외형·틈/미러/퍼레이드 차 금지. 기존 자산 또는 승인 대체 가능, 신규 독립 CG 의무 아님."
+      "status": "READY",
+      "notes": "L115 대왕 곰곰이 처치 뒤 뭉치가 속이 빈 탈 머리를 받쳐 들고 멈추는 순간. 하루 얼굴·생사, 지휘관 식별 외형, 틈/미러/퍼레이드 차는 공개하지 않는다. #612 검토 브랜치에서만 연결. 2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님. 최신 9:16(900×1600). 빈 탈, 양쪽 반바지와 같은 부츠. 하루의 생사는 단정하지 않음."
     },
     {
       "demandId": "demand.background.c2-p01.mirror-entry",
@@ -3241,8 +3241,8 @@
         "scene:ending1"
       ],
       "owner": "A2",
-      "status": "REQUESTED",
-      "notes": "P05 전력으로 밝아진 광장, 함께 먹는 주민과 동료, 뭉치의 웃음, 지휘관 식별 불가. C2 진짜 불꽃놀이 금지. 기존/승인 대체 가능."
+      "status": "READY",
+      "notes": "P05 전력으로 밝아진 광장, 함께 먹는 주민과 동료, 뭉치의 웃음, 지휘관 식별 불가. C2 진짜 불꽃놀이 금지. 기존/승인 대체 가능. #612 검토 브랜치에서 승인 시안인 모루·빈 의자·국밥 컷을 이 슬롯에 연결. 머지·배포 승인 아님. 2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님. 최신 9:16(900×1600). 재건 마을 국밥집 앞, 비워 둔 의자. 지휘관 얼굴 미노출."
     },
     {
       "demandId": "demand.background.c1-p06.park",
@@ -5812,6 +5812,110 @@
       "owner": "VN",
       "status": "READY",
       "notes": "사용자 채택: 모루 v10 WebP가 표시되는 컷의 뒤 배경만. 모션이 꺼지거나 실패하면 기존 정지 화면 유지."
+    },
+    {
+      "demandId": "demand.scene.br_mungchi_bond_02.cg.photo-reveal",
+      "assetKey": "scene.br_mungchi_bond_02.cg.photo-reveal",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "scene:br_mungchi_bond_02",
+        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_02"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "인연 2 첫 옛 사진 공개. 놀이공원 무대에서 푸른 파티 차림의 성인 뭉치만 보인다. 사진은 과거 기억을 회복시키지 않으며 하루·사고·추가 인물 금지. 사인 컷의 HOLD는 별도 유지. 2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님. 최신 9:16(900×1600). 세로 공연 사진. 사진 밖 현재 손의 장신구 없음."
+    },
+    {
+      "demandId": "demand.scene.c1-p01.settlement-bag.cg.main",
+      "assetKey": "scene.c1-p01.settlement-bag.cg.main",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "C1-P01",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/lore/SCENARIO.md#C1-P01",
+        "scene:p01_settlement"
+      ],
+      "owner": "A2",
+      "status": "READY",
+      "notes": "정착 에필로그 도입. 구조된 할머니가 새 마을에서 보따리를 내려놓는다. 아직 촌장이 아니다. #612 검토 브랜치에 연결. main 머지·배포 승인 아님. 2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님. 최신 9:16(900×1600). 할머니가 정착지에 보따리를 내려놓는 그림만 교체. P01 원고 그대로."
+    },
+    {
+      "demandId": "demand.scene.c1-p04.memorial-cloth.cg.main",
+      "assetKey": "scene.c1-p04.memorial-cloth.cg.main",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "C1-P04",
+      "refs": [
+        "world:C1-P04",
+        "source:squad/lore/SCENARIO.md#C1-P04",
+        "scene:c1p04_ep8"
+      ],
+      "owner": "A2",
+      "status": "READY",
+      "notes": "이슬이 모루가 빨아 널어 둔 천을 발견하는 도입 컷. 별도 귀환 CG나 추모 대상의 비밀은 확정하지 않는다. #612 검토 브랜치에 연결. main 머지·배포 승인 아님. 2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님. 최신 9:16(900×1600). 이슬이 모루가 빨아 널어 놓은 천을 발견."
+    },
+    {
+      "demandId": "demand.scene.c1-p02.raid-form.village-volunteers.cg.main",
+      "assetKey": "scene.c1-p02.raid-form.village-volunteers.cg.main",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "C1-P02",
+      "refs": [
+        "world:C1-P02",
+        "source:squad/lore/SCENARIO.md#C1-P02",
+        "scene:raid_form"
+      ],
+      "owner": "A2",
+      "status": "READY",
+      "notes": "P02 지역 L5(전체 L20) 승리 뒤 밤 행렬 경보. 첫 자원은 초상/배경만 사용하고 여러 줄의 주민이 함께 손을 드는 컷부터 지휘관의 셈까지 같은 집단 CG를 유지한다. 열 명은 먼저 수비를 맡는 인원, 화면에서 손을 든 사람 전부나 전체 인구가 아니다. 방어전 수치·선택·보상·해금 변경 없음. 복식·건축만 v3에서 현행화: 수선한 근현대 옷, 복구해 살고 있는 건물, 전력 복구 전 등불. 2026-12-20 사용자 후속 지시. 군중의 기세·손동작을 살리되 중세풍 옷 대신 수선한 근현대 일상복과 작업복을 사용한다. P01 정착 후인 P02 고갯마을의 수리된 생활 건물과 등불을 표현하되 P05 전력 복구·이후 해금 시설은 앞당기지 않는다. #612 검토 브랜치 한정. 최신 9:16(900×1600). 광장을 비스듬히 바라보는 새 구도. 손을 드는 주민과 모닥불. 첫 자원은 초상 컷으로 두며 주민 수를 확정하지 않음."
+    },
+    {
+      "demandId": "demand.scene.br-mungchi-bond-02.cg.main",
+      "assetKey": "scene.br-mungchi-bond-02.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_02",
+        "scene:br_mungchi_bond_02"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "최신 9:16(900×1600). 현대 재건 마을에서 옛 포즈를 따라 하는 뭉치의 전신. 사인 전용 CG 아님."
+    },
+    {
+      "demandId": "demand.scene.br-bori-bond-02.cg.main",
+      "assetKey": "scene.br-bori-bond-02.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "bori",
+      "refs": [
+        "actor:bori",
+        "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_05",
+        "source:squad/art-concepts/br-character/bori/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json",
+        "scene:br_bori_bond_02"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "최신 9:16(900×1600). 보리의 시선이 낡은 환자 기록에 멈추는 장면. 이름이 읽히지 않음."
     }
   ],
   "assets": [
@@ -30675,6 +30779,505 @@
         ],
         "approvalRef": "squad/art-concepts/br-character/moru-sol/p01-rescue-cg-v01.json"
       }
+    },
+    {
+      "assetId": "ap-vn.cg.mungchi-bond02-old-photo-v04",
+      "category": "cg",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "br_mungchi_bond_02 / mungchi-bond02-old-photo / VN frame 1–2",
+        "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+      },
+      "file": {
+        "path": "squad/assets/town/story-mungchi-bond02-old-photo.webp",
+        "mime": "image/webp",
+        "bytes": 168356,
+        "sha256": "3ef07cef4b4d2ac5205d6f61f5966196d9ff0f3f84bddbb0029c96aff4d73cc8",
+        "gitBlobSha": "35745106f7afe038d5542c138b19d3d30abc9dd1",
+        "width": 900,
+        "height": 1600
+      },
+      "semantic": {
+        "subjectId": "mungchi",
+        "actorId": "mungchi",
+        "regionId": "C1-P01",
+        "sceneId": "br_mungchi_bond_02",
+        "variant": "mungchi-bond02-old-photo"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "br_mungchi_bond_02 / mungchi-bond02-old-photo / VN frame 1–2",
+            "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.p06-empty-costume-v03",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "c1p06_empty_costume_after / p06-empty-costume / VN frame 1",
+        "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p06-empty-costume.webp",
+        "mime": "image/webp",
+        "bytes": 163190,
+        "sha256": "3023df4a9bd6bf5db47c4cab6dc393bde081ad28f7dfc2867c3a90755e62dc8a",
+        "gitBlobSha": "8c4fd26e67378b9b31dc55de18bc2889d1062f58",
+        "width": 900,
+        "height": 1600
+      },
+      "semantic": {
+        "subjectId": "C1-P06",
+        "actorId": "mungchi",
+        "regionId": "C1-P06",
+        "sceneId": "c1p06_empty_costume_after",
+        "variant": "p06-empty-costume"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "c1p06_empty_costume_after / p06-empty-costume / VN frame 1",
+            "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.p06-empty-chair-v03",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "ending1 / p06-empty-chair / VN frame 11",
+        "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p06-empty-chair.webp",
+        "mime": "image/webp",
+        "bytes": 238214,
+        "sha256": "a675e8096a935b9d33d2cab13d2e5acd9a03f03561dbfbac3fd599a77653f74d",
+        "gitBlobSha": "25063fd77657a486875e894c448a2523e8287e8c",
+        "width": 900,
+        "height": 1600
+      },
+      "semantic": {
+        "subjectId": "C1-P06",
+        "actorId": "fox",
+        "regionId": "C1-P06",
+        "sceneId": "ending1",
+        "variant": "p06-empty-chair"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "ending1 / p06-empty-chair / VN frame 11",
+            "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.p01-settlement-bag-v02",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "p01_settlement / p01-settlement-bag / VN frame 1",
+        "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p01-settlement-bag.webp",
+        "mime": "image/webp",
+        "bytes": 301652,
+        "sha256": "5bc1830dcea57b17aabd140296cef80339aa0b6f807360337a8fc705d2c39000",
+        "gitBlobSha": "a40b512cf5f4fc33b8ca2ed22a3b5cb56cef7ebb",
+        "width": 900,
+        "height": 1600
+      },
+      "semantic": {
+        "subjectId": "C1-P01",
+        "actorId": "p01Elder",
+        "regionId": "C1-P01",
+        "sceneId": "p01_settlement",
+        "variant": "p01-settlement-bag"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "p01_settlement / p01-settlement-bag / VN frame 1",
+            "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.moru-bond05-carry-v02",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "br_fox_bond_05 / moru-bond05-carry / VN frame 9",
+        "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+      },
+      "file": {
+        "path": "squad/assets/town/story-moru-bond05-carry.webp",
+        "mime": "image/webp",
+        "bytes": 133346,
+        "sha256": "ebbda2548e07a5705a83c6842a028628ce6dfd43871afd08d1530f7faa07753a",
+        "gitBlobSha": "fd6a3473b685589ac8b924736c738ef3aa652a84",
+        "width": 900,
+        "height": 1600
+      },
+      "semantic": {
+        "subjectId": "fox",
+        "actorId": "fox",
+        "regionId": "C1-P01",
+        "sceneId": "br_fox_bond_05",
+        "variant": "moru-bond05-carry"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "br_fox_bond_05 / moru-bond05-carry / VN frame 9",
+            "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.p04-drying-cloth-v02",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "c1p04_ep8 / p04-drying-cloth / VN frame 1",
+        "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p04-drying-cloth.webp",
+        "mime": "image/webp",
+        "bytes": 238978,
+        "sha256": "678b9401ec5d3169ef386bc84f3dbb6ca18c4bcaab24f428ed35b536ab0878d8",
+        "gitBlobSha": "e30c1aa4eb64fac4389947ab723f12b433984708",
+        "width": 900,
+        "height": 1600
+      },
+      "semantic": {
+        "subjectId": "C1-P04",
+        "actorId": "sprite",
+        "regionId": "C1-P04",
+        "sceneId": "c1p04_ep8",
+        "variant": "p04-drying-cloth"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "c1p04_ep8 / p04-drying-cloth / VN frame 1",
+            "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.p02-village-volunteers-v02",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "raid_form / p02-village-volunteers / VN frame 17–18",
+        "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p02-village-volunteers.webp",
+        "mime": "image/webp",
+        "bytes": 297924,
+        "sha256": "3a9fbe8bebc43a9af0fc49005723c7ad7adb91fd8a4423eb5276836dad53f73e",
+        "gitBlobSha": "a4fe408911cd04e857f732b9a709ce5a90725c81",
+        "width": 900,
+        "height": 1600
+      },
+      "semantic": {
+        "subjectId": "C1-P02",
+        "regionId": "C1-P02",
+        "sceneId": "raid_form",
+        "variant": "p02-village-volunteers"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "raid_form / p02-village-volunteers / VN frame 17–18",
+            "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.bori-bond05-doodles-v02",
+      "category": "cg",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "br_bori_bond_05 / bori-bond05-doodles / VN frame 7",
+        "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+      },
+      "file": {
+        "path": "squad/assets/town/story-bori-bond05-doodles.webp",
+        "mime": "image/webp",
+        "bytes": 286804,
+        "sha256": "0691c9b02d41b373be4f8ad350ea0a2bb88ba23e1f8a81dba994ad5a8c8f6d30",
+        "gitBlobSha": "b2c565831a0e0556c1725dc2fb158e130584e93f",
+        "width": 900,
+        "height": 1600
+      },
+      "semantic": {
+        "subjectId": "bori",
+        "actorId": "bori",
+        "regionId": "C1-P01",
+        "sceneId": "br_bori_bond_05",
+        "variant": "bori-bond05-doodles"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "br_bori_bond_05 / bori-bond05-doodles / VN frame 7",
+            "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.mungchi-bond02-pose-v01",
+      "category": "cg",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "br_mungchi_bond_02 / mungchi-bond02-pose / VN frame 9",
+        "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+      },
+      "file": {
+        "path": "squad/assets/town/story-mungchi-bond02-pose.webp",
+        "mime": "image/webp",
+        "bytes": 370178,
+        "sha256": "d5e56b309866ec0609cce487b25820b6489f981579240707b9fa77b2363740b1",
+        "gitBlobSha": "1cb27b217c6a05b061c754cdc16308a20ae52c3a",
+        "width": 900,
+        "height": 1600
+      },
+      "semantic": {
+        "subjectId": "mungchi",
+        "actorId": "mungchi",
+        "regionId": "C1-P01",
+        "sceneId": "br_mungchi_bond_02",
+        "variant": "mungchi-bond02-pose"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "br_mungchi_bond_02 / mungchi-bond02-pose / VN frame 9",
+            "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.bori-bond02-record-v01",
+      "category": "cg",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "br_bori_bond_02 / bori-bond02-record / VN frame 5",
+        "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+      },
+      "file": {
+        "path": "squad/assets/town/story-bori-bond02-record.webp",
+        "mime": "image/webp",
+        "bytes": 209732,
+        "sha256": "71920344d9835ad9c9af4e719c777fe26581f366d7f0a35dcc7b624df2189099",
+        "gitBlobSha": "5449846f094d146c5b4e737a134257ed7372314a",
+        "width": 900,
+        "height": 1600
+      },
+      "semantic": {
+        "subjectId": "bori",
+        "actorId": "bori",
+        "regionId": "C1-P01",
+        "sceneId": "br_bori_bond_02",
+        "variant": "bori-bond02-record"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "br_bori_bond_02 / bori-bond02-record / VN frame 5",
+            "commit": "789aebbade82983fd0b3828c3226117b9f94723a"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+      }
     }
   ],
   "bindings": [
@@ -32607,6 +33210,86 @@
       "visibilityRef": "scene:join_fox",
       "assetId": "ap-vn.cg.moru-rescue-motion-backdrop-v01",
       "approvalRef": "squad/art-concepts/br-character/moru-sol/p01-rescue-cg-v01.json"
+    },
+    {
+      "demandId": "demand.scene.br_mungchi_bond_02.cg.photo-reveal",
+      "assetKey": "scene.br_mungchi_bond_02.cg.photo-reveal",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:br_mungchi_bond_02",
+      "assetId": "ap-vn.cg.mungchi-bond02-old-photo-v04",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.scene.c1-p06.empty-suit.cg.main",
+      "assetKey": "scene.c1-p06.empty-suit.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:c1p06_empty_costume_after",
+      "assetId": "ap-vn.cg.p06-empty-costume-v03",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.scene.c1-p06.celebration.cg.main",
+      "assetKey": "scene.c1-p06.celebration.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:ending1",
+      "assetId": "ap-vn.cg.p06-empty-chair-v03",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.scene.c1-p01.settlement-bag.cg.main",
+      "assetKey": "scene.c1-p01.settlement-bag.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:p01_settlement",
+      "assetId": "ap-vn.cg.p01-settlement-bag-v02",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.scene.br_fox_bond_05.cg.main",
+      "assetKey": "scene.br_fox_bond_05.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:br_fox_bond_05",
+      "assetId": "ap-vn.cg.moru-bond05-carry-v02",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.scene.c1-p04.memorial-cloth.cg.main",
+      "assetKey": "scene.c1-p04.memorial-cloth.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:c1p04_ep8",
+      "assetId": "ap-vn.cg.p04-drying-cloth-v02",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.scene.c1-p02.raid-form.village-volunteers.cg.main",
+      "assetKey": "scene.c1-p02.raid-form.village-volunteers.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:raid_form",
+      "assetId": "ap-vn.cg.p02-village-volunteers-v02",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.scene.br_bori_bond_05.cg.main",
+      "assetKey": "scene.br_bori_bond_05.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:br_bori_bond_05",
+      "assetId": "ap-vn.cg.bori-bond05-doodles-v02",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.scene.br-mungchi-bond-02.cg.main",
+      "assetKey": "scene.br-mungchi-bond-02.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:br_mungchi_bond_02",
+      "assetId": "ap-vn.cg.mungchi-bond02-pose-v01",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.scene.br-bori-bond-02.cg.main",
+      "assetKey": "scene.br-bori-bond-02.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:br_bori_bond_02",
+      "assetId": "ap-vn.cg.bori-bond02-record-v01",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
     }
   ],
   "specialArt": {
@@ -34479,6 +35162,46 @@
       "id": "product.assets.battle-art.hd.battle.terrain.snow.prop2",
       "source": "current:assets/battle-art/hd/battle.terrain.snow.prop2.png",
       "scope": "repository"
+    },
+    {
+      "id": "product.assets.town.story-mungchi-bond02-old-photo",
+      "source": "delivery:ap-vn.cg.mungchi-bond02-old-photo-v04"
+    },
+    {
+      "id": "product.assets.town.story-p06-empty-costume",
+      "source": "delivery:ap-vn.cg.p06-empty-costume-v03"
+    },
+    {
+      "id": "product.assets.town.story-p06-empty-chair",
+      "source": "delivery:ap-vn.cg.p06-empty-chair-v03"
+    },
+    {
+      "id": "product.assets.town.story-p01-settlement-bag",
+      "source": "delivery:ap-vn.cg.p01-settlement-bag-v02"
+    },
+    {
+      "id": "product.assets.town.story-moru-bond05-carry",
+      "source": "delivery:ap-vn.cg.moru-bond05-carry-v02"
+    },
+    {
+      "id": "product.assets.town.story-p04-drying-cloth",
+      "source": "delivery:ap-vn.cg.p04-drying-cloth-v02"
+    },
+    {
+      "id": "product.assets.town.story-p02-village-volunteers",
+      "source": "delivery:ap-vn.cg.p02-village-volunteers-v02"
+    },
+    {
+      "id": "product.assets.town.story-bori-bond05-doodles",
+      "source": "delivery:ap-vn.cg.bori-bond05-doodles-v02"
+    },
+    {
+      "id": "product.assets.town.story-mungchi-bond02-pose",
+      "source": "delivery:ap-vn.cg.mungchi-bond02-pose-v01"
+    },
+    {
+      "id": "product.assets.town.story-bori-bond02-record",
+      "source": "delivery:ap-vn.cg.bori-bond02-record-v01"
     }
   ]
 }

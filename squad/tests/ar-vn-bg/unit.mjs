@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {scenePresentationList} from '../../assets/domain/scene.js';
 import {appCatalog} from '../../assets/app/catalog.js';
 import {productNarrativeDefinitions} from '../../assets/catalog/narrative-product.js';
+import {VN_STANDALONE_CG_ART} from '../../assets/vn-pose.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const scenes = scenePresentationList(appCatalog);
@@ -26,7 +27,8 @@ test('all C1 catalog frames resolve a cached WebP background and five-state expr
       assert.ok(visual?.background||visual?.cg,scene.id);
       for(const key of [visual.background,visual.cg].filter(Boolean)){
         if(key==='black'){assert.equal(visual.background,'black');continue;}
-        const path='./assets/town/story-'+key+'.webp';
+        const still=key===visual.cg && Object.hasOwn(VN_STANDALONE_CG_ART,key);
+        const path=still?VN_STANDALONE_CG_ART[key]:'./assets/town/story-'+key+'.webp';
         assert.ok(existsSync(root+path),scene.id+' '+path);
         assert.ok(sw.includes("'"+path+"'"),scene.id+' cache '+path);
         const bytes=readFileSync(root+path);
