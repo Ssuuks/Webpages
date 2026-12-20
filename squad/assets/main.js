@@ -17,7 +17,7 @@ import {
   prog, endedCycles, maxCycle, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, cycLevels, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, chapterUnlocks, slotFloor, ammoOpenOf, ammoChapter, chapterEnds,
 } from './store.js';
 import { loadRaidOutbox as loadRaidSettlement, stageRaidOutbox, clearRaidOutbox as clearRaidSettlement } from './save.js';   // 방어전 종료 사실 보관함(정본 아님 · 재시도용)
-import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES } from './app/product.js';
+import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES, ISOLATED_PROFILE } from './app/product.js';
 import { encodeBackupCode, decodeBackupCode, peekBackup, BackupCodeError } from './app/backup.js';
 import { legacyView } from './app/game.js';
 import { sceneNow, sceneUpcoming } from './app/commands.js';
@@ -79,9 +79,11 @@ const battleContent = await createProductBattleContent();
 const brByScreen = new WeakMap();
 const brFor = st => st && brByScreen.get(st);
 function campaignScreen(level,opt,{id,cycle=1,kind,checkpoint}={}) {
-  const launch=campaignLaunchOptions(opt,{cycle,kind});
+  const launch=campaignLaunchOptions(opt,{cycle,kind,L:level.L});
+  // A restored sortie keeps the growth rules it was launched with (CD-BAL scope: in-progress saves keep their battle rules).
+  if(checkpoint)launch.growthV3=checkpoint.battle?.config?.mode?.growthV3!==undefined;
   // Display and battle read the same approved main-story route (stage-routes.js), when this sortie reads one.
-  const routed=mainStoryLevel(level,{kind:launch.kind});
+  const routed=mainStoryLevel(level,{kind:launch.kind,growthV3:launch.growthV3});
   const screen=newCampaignDisplay(routed,opt);
   const br=checkpoint?restoreCampaignSession({content:battleContent,checkpoint}):
     createCampaignSession({content:battleContent,level:routed,runId:id,
@@ -89,9 +91,12 @@ function campaignScreen(level,opt,{id,cycle=1,kind,checkpoint}={}) {
   brByScreen.set(screen,br);
   return syncCampaignView(screen,br);
 }
+// ?v3=1 test sortie (64 troops, firepower 10): only in a memory profile (Test Lab town.html), never on the product save.
+const endlessV3Test=()=>{if(!ISOLATED_PROFILE)return false;try{return new URLSearchParams(location.search).get('v3')==='1';}catch{return false;}};
 function endlessScreen({screen,runId,checkpoint}){
   if(checkpoint&&checkpoint.battle?.config?.runId!==runId)throw new TypeError('Endless run ID mismatch');
-  const bridge=makeEndlessProduct({content:battleContent,screen,runId,checkpoint});
+  // CD-BAL product scope: every NEW endless run uses combat growth V3. A restored run keeps its checkpoint's rules.
+  const bridge=makeEndlessProduct({content:battleContent,screen,runId,checkpoint,...(!checkpoint?{growthV3:true}:{})});
   brByScreen.set(bridge.screen,bridge);
   return bridge.screen;
 }
@@ -2459,7 +2464,7 @@ const testUnl = (() => {
   return o;
 })();
 const endlessParam = testUnl.endless || testUnl.unl != null;
-const testRun = () => testUnl.unl != null || testUnl.relics != null || testUnl.hold != null;   // 시험 옵션으로 연 판(알림 기록을 올리지 않는다)
+const testRun = () => testUnl.unl != null || testUnl.relics != null || testUnl.hold != null || endlessV3Test();   // 시험 옵션으로 연 판(알림 기록을 올리지 않는다)
 function endlessOpen() { return (endedCycles(data) >= 1 && (data.endSeen | 0) >= 1) || endlessParam; }
 /* BT-C: 원정 지도는 지역 · 등급(segInfo)이 1회차 115판과 아직 맞지 않아 닫아 둔다(시험 주소 ?endless=1만). 펫 등 엔딩 뒤 보상은 endlessOpen 그대로 */
 function endlessMapOpen() { return endlessParam; }
@@ -2655,7 +2660,11 @@ function prepareEndless() {
   // 출격 보급품(27절): 살 수 있는 것만(코인이 모자라면 안 든다) — 코인은 출격하는 순간(begin) 낸다
   const sup = supplyNow(U);
   run.sup = sup.cost || sup.relicFree ? sup : null;
-  const start2 = sup.men ? Math.round(start * SUPPLY.men.v) : start;
+  // ?v3=1 (Test Lab memory profile only, CD-BAL captures): the V3 standard sortie used by the headless measurements — 64 troops,
+  // firepower 10. Its settlement goes to the memory app; it is also a testRun so it raises no unlock/notice records.
+  const v3std = endlessV3Test();
+  if (v3std) run.fire = 10;
+  const start2 = v3std ? 64 : sup.men ? Math.round(start * SUPPLY.men.v) : start;
   run.start = start2;
   const hold = [...(sup.relic ? [sup.relic] : []), ...(testUnl.hold || [])];
   run.fin = { fire: finLv(data, 'fire'), def: finLv(data, 'start') };   // 최종 강화(57.7 — 무한모드에만): 화력 · 방호(시작 병력 칸)

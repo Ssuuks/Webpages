@@ -1,14 +1,14 @@
 // Existing G02 generation and rules, applied to detached candidates. BR never steps
 // legacy state; the only commits are typed BR commands + the matching mode record.
 import {BOSS_GAP,ENDLESS,finishEndlessModePolicy,applyEndlessCratePolicy,
-  segInfo,segFloor,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf} from '../core.js';
+  segInfo,segFloor,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf,trimT} from '../core.js';
 import {biomeOf,CALL} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
 import {planEndlessLoadout} from './endless-loadout.js';
 import {supportCoinMultiplier,bossGrade,bodyWeaponId} from './product.js';
 import {endlessSettlementFacts} from './endless-ledger.js';
-import {PURSUIT_MODE_SCALE} from '../catalog/battle-foes.js';
+import {PURSUIT_MODE_SCALE,endlessAttackMul} from '../catalog/battle-foes.js';
 import {createEndlessSession} from './endless-session.js';
 
 const copy=x=>structuredClone(x);
@@ -21,12 +21,19 @@ const visualOf=s=>fields(s,visualKeys);
 const modeOf=s=>fields(s,contextKeys);
 const offerOf=(s,id)=>s.endless.offer?.length?{id,options:s.endless.offer.map(card=>({card}))}:null;
 const source = s=>({...s,seed:s.rs,fires:s.flames?.filter(x=>x.road)});
-const arenaOf=s=>({kind:'enterArena',boss:'bboss:'+biomeOf(s.L).id,dz:BOSS_GAP,hp:s.bossHp,speed:s.params.bossWalk});
+// CD-BAL 3: a V3 endless run's first boss uses ENDLESS.bossFirstV3 in place of bossMul0 (later bosses and non-V3 runs unchanged).
+// CD-BAL 4 보완: elite/king segments already carry ENDLESS.threat × ENDLESS.wave on foe HP and count; attack growth divides it out.
+export const endlessAttackGrade=k=>{const tag=segInfo(k).tag;return 1/((ENDLESS.threat[tag]??1)*(ENDLESS.wave[tag]??1));};
+const bossHpOf=s=>s.endless?.growthV3&&s.endless.seg===1?s.bossHp*ENDLESS.bossFirstV3/ENDLESS.bossMul0:s.bossHp;
+const arenaOf=s=>({kind:'enterArena',boss:'bboss:'+biomeOf(s.L).id,dz:BOSS_GAP,hp:bossHpOf(s),speed:s.params.bossWalk});
 
 function stageOf(content,s){
   const out=projectCampaignStage(content,source(s),{scope:'endless:'+s.endless.seg,endless:true});
   // Segment 1 has no generator floor; use the actual BR segment-start reference instead.
   const floor=segFloor(s.endless.seg);if(floor)out.stage.recoveryFloor=floor;
+  // CD-BAL 4 (V3 endless only): foe attack follows min(segment start troops, T(k)) like the HP threat does.
+  const mul=!s.endless.growthV3?1:endlessAttackMul(s.endless.seg,Math.min(Math.max(1,s.squad.n),trimT(s.endless.seg)),undefined,endlessAttackGrade(s.endless.seg));
+  if(mul>1)for(const f of out.stage.foes)f.attack=(f.attack??content.battle.require('bfoe',f.def).data.attack)*mul;
   return out;
 }
 function player(s,view){
@@ -84,14 +91,14 @@ const ENDLESS_PILOT_REFERENCE=100;
 export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire,growthV3=false}) {
   let initial=screen;
   if(!checkpoint){
-    const out=stageOf(content,initial);
     if(growthV3)initial={...screen,endless:{...screen.endless,growthV3:true}};
+    const out=stageOf(content,initial);
     const e=initial.endless,start=initial.squad.n, weapon=e.bld?.gt??'rifle',hero=initial.hero;
     const support=petsOf(initial).filter(x=>x.id!=='click');
     const kitLevels=Object.fromEntries([...(hero?[[`bhero:${hero.id}`,Math.min(10,hero.lv)]]:[]),
       ...support.map(p=>[`bsupport:${p.id}`,Math.min(10,p.lv)])]);
     const mods=planMods(content,initial,{issued:{}},[]);
-    initial={config:{runId,seed:e.seed,squad:'bsquad:main',mode:{win:'none',kind:'endless',pursuit:PURSUIT_MODE_SCALE.endless,...(growthV3?{growthV3:ENDLESS_PILOT_REFERENCE}:{})},stage:out.stage,
+    initial={config:{runId,seed:e.seed,squad:'bsquad:main',mode:{win:'none',kind:'endless',pursuit:growthV3?PURSUIT_MODE_SCALE.endlessV3:PURSUIT_MODE_SCALE.endless,...(growthV3?{growthV3:ENDLESS_PILOT_REFERENCE}:{})},stage:out.stage,
       initial:{troops:start,cap:ENDLESS.maxN,attackMul:1+0.05*(initial.fireLv??baseFire??0),weapon:bodyWeaponId(weapon),
         ...(hero?{heroCharge:(hero.charge??0)*100}:{})},
       loadout:{specialCap:4,startSpecialCap:spMax(initial),specials:[],facilities:[],kitMode:'attack',kitLevels,referenceTroops:start,

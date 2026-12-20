@@ -1,5 +1,6 @@
 // G01 owns calibrated selection and launch policy; no battle or permanent writes.
 import {LEARN,LEARN_IDS,learnAtLevel} from '../roster.js';
+import {P01_END} from '../c1.js';
 export function createCampaignGenerator({buildLevel,getCal,getCycles,sim:SIM}) {
   const cache = new Map();
 
@@ -60,8 +61,12 @@ export function campaignLearning(L,cycle,{first,kMin}) {
 }
 
 
-export function campaignLaunchOptions(opt,{cycle=1,kind}={}) {
-  return {kind:kind??(cycle===1?'campaign':cycle===2?'learning':'patrol'),
+// CD-BAL product scope (2026-12-20): a NEW 1st-cycle campaign sortie on a stage the V3 runtime validates (P01, L1..P01_END)
+// launches with combat growth V3. Restored checkpoints keep their own config; cycle 2+ (learning/patrol), attract and raid stay legacy.
+export const campaignGrowthV3=({cycle=1,kind,L})=>(kind??(cycle===1?'campaign':''))==='campaign'&&cycle===1&&
+  Number.isSafeInteger(L)&&L>=1&&L<=P01_END;
+export function campaignLaunchOptions(opt,{cycle=1,kind,L}={}) {
+  return {kind:kind??(cycle===1?'campaign':cycle===2?'learning':'patrol'),growthV3:campaignGrowthV3({cycle,kind,L}),
     start:opt.start,fire:opt.fire,
     hero:opt.hero?{...opt.hero,lv:Math.min(10,opt.hero.lv),charge:(opt.hero.star?0.5:0.35)*100}:null,
     // Click support is a G02 segment policy, not an E06 combat source.

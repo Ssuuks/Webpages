@@ -1,0 +1,127 @@
+// CD-BAL 3·4단계: 무한모드 첫 보스 0.7, 추적 세기 1, 적 공격력 성장(무한모드 전용).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {newEndless,trimT,ENDLESS} from '../../assets/core.js';
+import {makeEndlessProduct} from '../../assets/battle/endless-product.js';
+import {createProductBattleContent} from '../../assets/battle/product.js';
+import {campaignBotInput} from '../../assets/battle/campaign-view.js';
+import {ENDLESS_ATTACK_GROWTH as G,endlessAttackMul,PURSUIT_MODE_SCALE} from '../../assets/catalog/battle-foes.js';
+const content=await createProductBattleContent();
+const atk=def=>content.battle.require('bfoe',def).data.attack;
+const run=(seed=1001,growthV3=true)=>makeEndlessProduct({content,runId:'cd-bal-'+seed+(growthV3?'':'-legacy'),growthV3,
+  screen:newEndless({seed,start:64,fire:10,hero:{id:'mungchi',lv:5},build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost']})});
+const stageFoes=p=>{const b=p.checkpoint().battle;return (b.field.stage??b.config.stage).foes;};
+
+test('CD-BAL defaults: V3 first boss 0.7 (others 0.85), V3 endless pursuit 1, non-V3 endless and campaign 0.7, attack growth from segment 2',()=>{
+  assert.equal(ENDLESS.bossMul0,0.85);assert.equal(ENDLESS.bossFirstV3,0.7);
+  assert.deepEqual({...PURSUIT_MODE_SCALE},{campaign:0.7,endless:0.7,endlessV3:1,raid:1});
+  assert.equal(G.from,2);assert.ok(G.share>0&&G.share<0.2);
+});
+test('CD-BAL attack growth: never below 1x, no growth in segment 1, linear in the reference troops after',()=>{
+  assert.equal(endlessAttackMul(1,1e6),1);
+  assert.equal(endlessAttackMul(2,1),1);
+  const ref=1000;assert.ok(Math.abs(endlessAttackMul(2,ref)-G.share*ref/G.base)<1e-12);
+  assert.ok(Math.abs(endlessAttackMul(7,2*ref)-2*endlessAttackMul(7,ref))<1e-9);
+});
+const toSeg2=p=>{for(let i=0;i<60*400&&p.screen.endless.seg<2&&!p.result();i++){if(p.facts().phase==='offer'){p.choose(0);continue;}p.step(campaignBotInput(p.screen));}};
+test('CD-BAL endless stage: segment 1 keeps catalog attack; segment 2 foes carry the scaled attack for min(start troops, T(k))',()=>{
+  const p=run();
+  for(const f of stageFoes(p))assert.equal(f.attack,undefined,'segment 1 has no override');
+  for(let i=0;i<60*400&&p.screen.endless.seg<2&&!p.result();i++){if(p.facts().phase==='offer'){p.choose(0);continue;}p.step(campaignBotInput(p.screen));}
+  assert.equal(p.screen.endless.seg,2,'reached segment 2');
+  const n=p.view().n, mul=endlessAttackMul(2,Math.min(n,trimT(2)));
+  const foes=stageFoes(p);assert.ok(foes.length>0);
+  for(const f of foes)assert.ok(Math.abs(f.attack-atk(f.def)*Math.max(1,mul))<1e-9,f.def);
+  // Same seed, same input -> same stage (deterministic, no new saved state).
+  const q=run();for(let i=0;i<60*400&&q.screen.endless.seg<2&&!q.result();i++){if(q.facts().phase==='offer'){q.choose(0);continue;}q.step(campaignBotInput(q.screen));}
+  assert.deepEqual(stageFoes(q),foes);
+});
+
+test('CD-BAL scope: only V3 endless changes; the first V3 boss is 0.7/0.85 of the generated HP, segment 2 boss and non-V3 runs keep it',()=>{
+  const v3=run(1001,true), legacy=run(1001,false);
+  const arena=p=>p.checkpoint().mode.arena;
+  assert.ok(Math.abs(arena(v3).hp-v3.screen.bossHp*0.7/0.85)<1e-9);
+  assert.equal(arena(legacy).hp,legacy.screen.bossHp);
+  assert.equal(v3.checkpoint().battle.config.mode.pursuit,1);
+  assert.equal(legacy.checkpoint().battle.config.mode.pursuit,0.7);
+  toSeg2(legacy);assert.equal(legacy.screen.endless.seg,2);
+  for(const f of stageFoes(legacy))assert.equal(f.attack,undefined,'non-V3 attack unchanged');
+  toSeg2(v3);assert.equal(arena(v3).hp,v3.screen.bossHp,'segment 2 boss keeps bossMul0');
+});
+
+// ---------- CD-BAL product scope and preset balance (V3 new 1st-cycle campaign + new endless) ----------
+import {prepareLevel,BOSS_GAP,parFor,starGoals} from '../../assets/core.js';
+import {P01_END} from '../../assets/c1.js';
+import {campaignGrowthV3,campaignLaunchOptions} from '../../assets/mode/campaign.js';
+import {createCampaignSession,GROWTH_CAMPAIGN_REFERENCE} from '../../assets/battle/campaign-session.js';
+import {endlessAttackGrade} from '../../assets/battle/endless-product.js';
+import {GROWTH_ENCOUNTER_MAX,growthEncounterScale} from '../../assets/battle/forces.js';
+import {HERO_DAMAGE_COEFFICIENTS,heroDamageCoefficient,heroDps} from '../../assets/battle/growth.js';
+import {onPort} from '../../assets/battle/field.js';
+
+test('CD-BAL scope: V3 launches only for a new 1st-cycle campaign sortie on P01; cycle 2+, attract and later stages stay legacy',()=>{
+  for(let L=1;L<=P01_END;L++)assert.equal(campaignGrowthV3({cycle:1,L}),true,'L'+L);
+  assert.equal(campaignGrowthV3({cycle:1,L:P01_END+1}),false);
+  for(const cycle of [2,3])assert.equal(campaignGrowthV3({cycle,L:3}),false);
+  assert.equal(campaignGrowthV3({cycle:1,kind:'attract',L:3}),false);
+  assert.equal(campaignLaunchOptions({start:12,fire:0},{cycle:1,L:2}).growthV3,true);
+  assert.equal(campaignLaunchOptions({start:12,fire:0},{cycle:2,L:2}).growthV3,false);
+});
+
+const camp=(growthV3,L=3)=>{const level=prepareLevel(L);return createCampaignSession({content,level,runId:'cdbal-'+L,biome:'desert',bossGap:BOSS_GAP,
+  star3Troops:starGoals(parFor(level),level).three,start:20,growthV3});};
+const smg=content.battle.require('bsquad','bsquad:main').data.weapon;
+test('CD-BAL campaign reference: V3 campaign uses par × GROWTH_CAMPAIGN_REFERENCE; the conversion never exceeds GROWTH_ENCOUNTER_MAX',()=>{
+  assert.equal(GROWTH_CAMPAIGN_REFERENCE,0.7);assert.equal(GROWTH_ENCOUNTER_MAX,1);
+  assert.equal(camp(true,3).checkpoint().battle.config.mode.growthV3,Math.round(prepareLevel(3).par*0.7));
+  // L13's reference is far above its start: raw scale > 1, so foes keep their authored HP.
+  const ref=camp(true,13).checkpoint().battle.config.mode.growthV3;
+  assert.ok(growthEncounterScale(content,ref,smg)>1);
+  const authoredFoe=(s)=>{for(let i=0;i<600&&!s.checkpoint().battle.l2.entities.some(e=>e.label==='foe');i++)s.step({tx:0});
+    return s.checkpoint().battle.l2.entities.find(e=>e.label==='foe').maxHp;};
+  assert.equal(authoredFoe(camp(true,13)),authoredFoe(camp(false,13)));
+});
+test('CD-BAL V3 conversion covers field props and gate shot thresholds (1 outside V3)',()=>{
+  const prop=s=>{for(let i=0;i<400;i++)s.step({tx:0});return s.checkpoint().battle.l2.entities.find(e=>e.label==='prop').maxHp;};
+  const v3=camp(true,3), legacy=camp(false,3);
+  const scale=Math.min(1,growthEncounterScale(content,v3.checkpoint().battle.config.mode.growthV3,smg));
+  assert.ok(scale<1);
+  assert.ok(Math.abs(prop(v3)-prop(legacy)*scale)<1e-9);
+  const gateCtx=encounterHpScale=>({encounterHpScale,cue(){},stage:{rows:[{z:10,cells:[{value:0,shot:{per:10,step:1,cap:9}}]}]},
+    st:{field:{gates:[{l2:7,row:0,cell:0,v:0,acc:0}]},stats:{activity:{flips:0}}}});
+  const legacyGate=gateCtx(undefined), v3Gate=gateCtx(0.5);
+  onPort(legacyGate,{tgt:7,amount:10});onPort(v3Gate,{tgt:7,amount:10});
+  assert.equal(legacyGate.st.field.gates[0].v,1);assert.equal(v3Gate.st.field.gates[0].v,2);
+});
+test('CD-BAL endless attack growth: elite/king segments divide out their HP/count threat (ENDLESS.threat × ENDLESS.wave)',()=>{
+  assert.equal(endlessAttackGrade(1),1);
+  assert.ok(Math.abs(endlessAttackGrade(3)-1/(ENDLESS.threat.hard*ENDLESS.wave.hard))<1e-12);
+  assert.ok(Math.abs(endlessAttackGrade(6)-1/(ENDLESS.threat.super*ENDLESS.wave.super))<1e-12);
+  assert.equal(endlessAttackGrade(7),1);
+  assert.ok(Math.abs(endlessAttackMul(6,1000,G,endlessAttackGrade(6))-G.share*1000/G.base*endlessAttackGrade(6))<1e-9);
+});
+test('CD-BAL hero presets: per-captain coefficients sit on top of the CG-01 role budget (heroDps unchanged)',()=>{
+  assert.deepEqual({...HERO_DAMAGE_COEFFICIENTS},{'bhero:fox':1.5,'bhero:nabi':1.5,'bhero:newt':2,'bhero:puppy':1.5});
+  assert.equal(heroDamageCoefficient('bhero:mungchi'),1);
+  assert.ok(Math.abs(heroDps({n:500,peak:1000,captain:'bhero:nabi',kills:400,cards:2})-402)<1e-9,'CG-01 formula untouched');
+});
+test('CD-BAL endless: crates opened in the same tick are claimed one by one (no rejected hook, no blocked run)',()=>{
+  // Seed found by the CD-BAL hero sweep: two crates in one tick used to plan the same ammo swap twice -> unknown-mod.
+  const p=makeEndlessProduct({content,runId:'cdbal-crates',growthV3:true,
+    screen:newEndless({seed:1029,start:64,fire:10,hero:{id:'newt',lv:5},build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost']})});
+  for(let i=0;i<24400&&!p.result();i++){if(p.facts().phase==='offer'){p.choose(0);continue;}p.step(campaignBotInput(p.screen));}
+  assert.equal(p.facts().hookRejected,0);
+});
+test('CD-BAL test sortie isolation: ?v3=1 opens only in the Test Lab memory profile, never on the product save',async()=>{
+  const fs=await import('node:fs');
+  const product=await import('../../assets/app/product.js');
+  assert.equal(product.ISOLATED_PROFILE,false,'the product port writes the real save');
+  const lab=fs.readFileSync(new URL('../../testlab/town.js',import.meta.url),'utf8');
+  assert.match(lab,/export const ISOLATED_PROFILE = true;/,'the Test Lab memory port marks itself isolated');
+  const map=fs.readFileSync(new URL('../../testlab/town.html',import.meta.url),'utf8');
+  assert.match(map,/"\.\/assets\/main\.js":\{"\.\/assets\/app\/product\.js":"\.\/testlab\/town\.js"\}/,'Lab main.js resolves the memory port');
+  const main=fs.readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
+  assert.match(main,/import \{[^}]*\bISOLATED_PROFILE\b[^}]*\} from '\.\/app\/product\.js';/);
+  assert.match(main,/const endlessV3Test=\(\)=>\{if\(!ISOLATED_PROFILE\)return false;/,'product page ignores ?v3=1');
+  assert.equal((main.match(/endlessV3Test\(\)/g)??[]).length,2,'every 64/10 test-sortie use goes through the guarded check');
+});
