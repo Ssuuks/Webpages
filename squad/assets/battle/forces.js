@@ -304,6 +304,13 @@ function wantsPlayerAuto(ctx, k, d, foes) {
     aimedPoint:() => Number.isFinite(aim()?.x),
     // Stage rows are authored data: a division gate within w metres ahead of the squad front.
     divGateAhead:w => ctx.stage.rows.some(row => row.z > sq.z + 1 && row.z <= sq.z + w && (row.cells ?? []).some(c => c?.op === 'div')),
+    // A live shot-changing gate ahead (field.gates) whose value is not yet at its cap, within w metres.
+    gateAhead:w => st.field.gates.some(g => {
+      const row = ctx.stage.rows[g.row], cap = row?.cells[g.cell]?.shot?.cap;
+      return cap !== undefined && row.z > sq.z + 1 && row.z <= sq.z + w && g.v !== cap;
+    }),
+    // An authored obstacle prop (방해 오브젝트) ahead of the squad front, within w metres.
+    propAhead:w => foes().some(e => st.registry[e.id]?.kind === 'prop' && e.z > sq.z + 1 && e.z <= sq.z + w),
     aimedArea:() => {
       const picked=aim();
       if (!picked || !Number.isFinite(picked.x) || ability?.shape?.kind !== 'circle') return false;

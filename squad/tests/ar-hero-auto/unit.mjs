@@ -152,12 +152,14 @@ test('product caller separates manual and opt-in auto input and caches policy mo
 // Independent spec check (2026-12-20): one synthetic observation per CD-HR2 row, no battle needed.
 const situation=o=>({n:40,peak:40,pool:0,room:5,reference:40,defense:false,hasCombatSpecial:false,hasField:false,
   cone:()=>false,engaged:()=>false,bossEngaged:()=>false,aimedTarget:()=>false,aimedPoint:()=>false,aimedArea:()=>false,
-  field:()=>false,facility:()=>false,divGateAhead:()=>false,...o});
+  field:()=>false,facility:()=>false,divGateAhead:()=>false,gateAhead:()=>false,propAhead:()=>false,...o});
 const auto=(id,o)=>shouldAutoActivateHero('bhero:'+id,situation(o));
 test('spec rows: each captain fires only on its written situation (policy level)',()=>{
   assert.equal(auto('unknown',{cone:()=>true}),false);
   assert.equal(auto('mungchi',{}),false);
   assert.equal(auto('mungchi',{bossEngaged:()=>true}),true,'boss within firing-line reach');
+  assert.equal(auto('mungchi',{gateAhead:()=>true}),true,'a live shot gate ahead (user hypothesis, 2026-12-20)');
+  assert.equal(auto('mungchi',{propAhead:()=>true}),true,'an obstacle prop ahead');
   assert.equal(auto('fox',{cone:()=>true}),true);
   assert.equal(auto('fox',{engaged:()=>true}),false,'fox waits for its cone, not general contact');
   assert.equal(auto('bori',{room:0,pool:9}),false,'no recovery room');

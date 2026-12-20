@@ -31,7 +31,7 @@ function range(value) {
 }
 
 export function parseArgs(args) {
-  const o = {heroes: HEROES, stages: [2, 35], profiles: ['average','favorable'], timings: ['immediate','contextual']};
+  const o = {heroes: HEROES, stages: [2, 35], profiles: ['average','favorable'], timings: ['off','immediate','contextual']};
   for (let i = 0; i < args.length; i++) {
     const key = args[i], value = args[i + 1];
     if (key === '--heroes') o.heroes = list(value, HEROES, '--heroes');
@@ -53,7 +53,7 @@ export async function runSweep(o, content = undefined) {
       const loadout = {...f.loadout, weapon: 'rifle', experimental: true, hero: {...f.loadout.hero, id: hero}};
       const t = await runTrial({stageId: L, policy, growthV3: true, traceFoes: false, restoreTick: 0, loadout}, content, undefined, {skillTiming});
       rows.push({hero, L, profile: f.profile, policy, skillTiming, won: t.outcome === 'won', stars: t.stars, troops: t.current,
-        lowest: t.lowestTroops, act: t.heroActivations});
+        lowest: t.lowestTroops, act: t.heroActivations, wasted: t.heroWasted, idleS: t.heroIdleS});
     }
   }
   return rows;
@@ -61,17 +61,22 @@ export async function runSweep(o, content = undefined) {
 
 export function summarize(rows) {
   const key = r => [r.hero, r.L, r.profile, r.policy].join('|');
-  const pairs = new Map();
-  for (const r of rows) (pairs.get(key(r)) ?? pairs.set(key(r), {}).get(key(r)))[r.skillTiming] = r;
+  const cells = new Map();
+  for (const r of rows) (cells.get(key(r)) ?? cells.set(key(r), {}).get(key(r)))[r.skillTiming] = r;
   const byHero = {};
-  for (const [k, v] of pairs) {
-    const [hero] = k.split('|'), i = v.immediate, c = v.contextual;
-    if (!i || !c) continue;
-    const s = byHero[hero] ??= {pairs: 0, wonImmediate: 0, wonContextual: 0, winToLoss: [], lossToWin: [], starsUp: 0, starsDown: 0};
-    s.pairs++; s.wonImmediate += i.won; s.wonContextual += c.won;
-    if (i.won && !c.won) s.winToLoss.push(k.split('|').slice(1).join('/'));
-    if (!i.won && c.won) s.lossToWin.push(k.split('|').slice(1).join('/'));
-    if (i.won && c.won) { if (c.stars > i.stars) s.starsUp++; else if (c.stars < i.stars) s.starsDown++; }
+  for (const r of rows) {
+    const h = byHero[r.hero] ??= {};
+    const t = h[r.skillTiming] ??= {trials: 0, won: 0, stars: 0, act: 0, wasted: 0, idleS: 0, flipsWonToLost: 0, flipsLostToWon: 0};
+    t.trials++; t.won += r.won; t.stars += r.stars ?? 0; t.act += r.act ?? 0; t.wasted += r.wasted ?? 0; t.idleS += r.idleS ?? 0;
+  }
+  for (const [k, v] of cells) {
+    const [hero] = k.split('|'), off = v.off;
+    for (const timing of ['immediate', 'contextual']) {
+      const r = v[timing];
+      if (!off || !r) continue;
+      if (off.won && !r.won) byHero[hero][timing].flipsWonToLost++;
+      if (!off.won && r.won) byHero[hero][timing].flipsLostToWon++;
+    }
   }
   return byHero;
 }
@@ -79,7 +84,7 @@ export function summarize(rows) {
 async function main(args) {
   if (args[0] === 'summary') {
     const rows = (await readFile(args[1], 'utf8')).trim().split('\n').map(JSON.parse).filter(r => !r.error);
-    for (const [hero, s] of Object.entries(summarize(rows))) console.log(JSON.stringify({hero, ...s}));
+    for (const [hero, timings] of Object.entries(summarize(rows))) console.log(JSON.stringify({hero, ...timings}));
     return;
   }
   const o = parseArgs(args);

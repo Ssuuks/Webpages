@@ -230,7 +230,7 @@ export async function runTrial(spec, content=undefined, preparedLevel=undefined,
   let s=createCampaignSession({content,level,runId:`cg07:${stageId}:${level.seed}:${spec.variant??'base'}`,biome:biomeOf(stageId).id,
     bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon,growthV3,traceFoes,...(ammo?{ammo:[{id:ammo}]}:{}),...(hero?{hero}:{}),supports,specials,
     ...(options.stageRoutes?{stageRoutes:options.stageRoutes}:{})});
-  let arenaAt=null,stagger=0,peakActive=0,restored=false,lastLoss=null,lowest=Infinity,heroActivations=0;
+  let arenaAt=null,stagger=0,peakActive=0,restored=false,lastLoss=null,lowest=Infinity,heroActivations=0,heroWasted=0,heroIdleTicks=0;
   for(let t=0;t<maxTicks&&!s.result();t++){
     const input=planInput(level,s,policy);
     if(skillTiming==='contextual'){input.skill=false;input.autoSkill=true;}
@@ -238,12 +238,15 @@ export async function runTrial(spec, content=undefined, preparedLevel=undefined,
     s.step(input);
     const v=s.view();peakActive=Math.max(peakActive,v.foes.length);if(t>=30)lowest=Math.min(lowest,v.n);
     if(v.phase==='arena'&&arenaAt===null)arenaAt=v.tick;
+    let castNow=false;
     for(const c of s.cues()){
       if(c.kind==='foeTrace')traces.push(c);
-      if(c.kind==='allied'&&c.source==='hero'&&c.what==='skill'&&c.ok)heroActivations++;
+      if(c.kind==='allied'&&c.source==='hero'&&c.what==='skill'&&c.ok){heroActivations++;castNow=true;}
+      if(c.kind==='skillSkipped'&&c.action==='l2Activate')heroWasted++;
       if(c.kind==='bossStagger'&&c.charge)stagger++;
       if(c.kind==='loss'||c.kind==='gate'&&c.n<c.before)lastLoss=c.kind==='gate'?'gate':c.cause;
     }
+    if(!castNow&&s.facts().hero?.ready)heroIdleTicks++;
     if(t+1===restoreTick&&!s.result()){
       s=restoreCampaignSession({content,traceFoes,checkpoint:JSON.parse(JSON.stringify(s.checkpoint()))});
       restored=true;
@@ -266,7 +269,7 @@ export async function runTrial(spec, content=undefined, preparedLevel=undefined,
     // A combat projection, not an application save write or a town/story-flow proof.
     nextStageEligible:won&&stageId<GROWTH_V3_CAMPAIGN_END,settlementCandidate:won&&stageId===P01_END,
     durationS:q(v.tick/60),bossS:arenaAt===null?null:q((v.tick-arenaAt)/60),restored,
-    ...(options.skillTiming===undefined?{}:{skillTiming,heroActivations})};
+    ...(options.skillTiming===undefined?{}:{skillTiming,heroActivations,heroWasted,heroIdleS:q(heroIdleTicks/60)})};
 }
 
 export function compareTrial(base,candidate){
