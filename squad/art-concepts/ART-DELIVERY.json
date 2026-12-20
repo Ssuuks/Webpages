@@ -1653,8 +1653,8 @@
         "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
-      "status": "HOLD",
-      "notes": "공주님 안기 동작과 모루의 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "status": "READY",
+      "notes": "인연 5에서 지휘관이 모루의 어깨에 기대는 컷. 지휘관 외형·정체를 확정하지 않는다. 기존 야외 대련 시안은 미채택으로 유지. #612 검토 브랜치에 연결. main 머지·배포 승인 아님."
     },
     {
       "demandId": "demand.scene.br_bori_bond_01.cg.main",
@@ -5829,6 +5829,40 @@
       "owner": "A1",
       "status": "READY",
       "notes": "인연 2 첫 옛 사진 공개. 놀이공원 무대에서 푸른 파티 차림의 성인 뭉치만 보인다. 사진은 과거 기억을 회복시키지 않으며 하루·사고·추가 인물 금지. 사인 컷의 HOLD는 별도 유지."
+    },
+    {
+      "demandId": "demand.scene.c1-p01.settlement-bag.cg.main",
+      "assetKey": "scene.c1-p01.settlement-bag.cg.main",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "C1-P01",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/lore/SCENARIO.md#C1-P01",
+        "scene:p01_settlement"
+      ],
+      "owner": "A2",
+      "status": "READY",
+      "notes": "정착 에필로그 도입. 구조된 할머니가 새 마을에서 보따리를 내려놓는다. 아직 촌장이 아니다. #612 검토 브랜치에 연결. main 머지·배포 승인 아님."
+    },
+    {
+      "demandId": "demand.scene.c1-p04.memorial-cloth.cg.main",
+      "assetKey": "scene.c1-p04.memorial-cloth.cg.main",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "C1-P04",
+      "refs": [
+        "world:C1-P04",
+        "source:squad/lore/SCENARIO.md#C1-P04",
+        "scene:c1p04_ep8"
+      ],
+      "owner": "A2",
+      "status": "READY",
+      "notes": "이슬이 모루가 빨아 널어 둔 천을 발견하는 도입 컷. 별도 귀환 CG나 추모 대상의 비밀은 확정하지 않는다. #612 검토 브랜치에 연결. main 머지·배포 승인 아님."
     }
   ],
   "assets": [
@@ -30821,6 +30855,138 @@
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
         "notes": "2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
       }
+    },
+    {
+      "assetId": "ap-vn.cg.p01-settlement-bag-v01",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "p01_settlement / p01-settlement-bag v1"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p01-settlement-bag.webp",
+        "mime": "image/webp",
+        "bytes": 224174,
+        "sha256": "10d299dfe2702fc6a4fc1cb4a3fdfbddc89d12de3355448432622c4e95e07bbf",
+        "gitBlobSha": "f0f30450d304a3de14650c5e6a4ad0487e9f5b68",
+        "width": 1439,
+        "height": 810
+      },
+      "semantic": {
+        "subjectId": "C1-P01",
+        "actorId": "p01Elder",
+        "regionId": "C1-P01",
+        "sceneId": "p01_settlement",
+        "variant": "p01-settlement-bag"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612",
+          "https://github.com/Ssuuks/Webpages/blob/156011dd90ecffa864d566b83d3384aebc365d7d/squad/work/base-remaster/review-inputs/612/cg-candidates/l15-settlement-bag.webp"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "notes": "2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.moru-bond05-carry-v01",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "br_fox_bond_05 / moru-bond05-carry v1"
+      },
+      "file": {
+        "path": "squad/assets/town/story-moru-bond05-carry.webp",
+        "mime": "image/webp",
+        "bytes": 127018,
+        "sha256": "9c9f850f032c79da79429ac3723778cd5e25844757b6adeb3fd1a30b562a691a",
+        "gitBlobSha": "dc66ee4b58ef35fe0713f503b6d46fe2287308cb",
+        "width": 1439,
+        "height": 810
+      },
+      "semantic": {
+        "subjectId": "fox",
+        "actorId": "fox",
+        "regionId": "C1-P01",
+        "sceneId": "br_fox_bond_05",
+        "variant": "moru-bond05-carry"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612",
+          "https://github.com/Ssuuks/Webpages/blob/156011dd90ecffa864d566b83d3384aebc365d7d/squad/work/base-remaster/review-inputs/612/cg-candidates/moru-bond05-carry.webp"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "notes": "2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.p04-drying-cloth-v01",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "c1p04_ep8 / p04-drying-cloth v1"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p04-drying-cloth.webp",
+        "mime": "image/webp",
+        "bytes": 257998,
+        "sha256": "b41b62201f5b4fe5978c6838385ca529ab22ddd9782081c47e510671e271fa96",
+        "gitBlobSha": "f23586b8d1f04b0374863cf97a9a31c7cbfda091",
+        "width": 1439,
+        "height": 810
+      },
+      "semantic": {
+        "subjectId": "C1-P04",
+        "actorId": "sprite",
+        "regionId": "C1-P04",
+        "sceneId": "c1p04_ep8",
+        "variant": "p04-drying-cloth"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612",
+          "https://github.com/Ssuuks/Webpages/blob/156011dd90ecffa864d566b83d3384aebc365d7d/squad/work/base-remaster/review-inputs/612/cg-candidates/p04-drying-cloth.webp"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "notes": "2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
+      }
     }
   ],
   "bindings": [
@@ -32777,6 +32943,30 @@
       "visibilityRef": "scene:ending1",
       "assetId": "ap-vn.cg.p06-empty-chair-v02",
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.scene.c1-p01.settlement-bag.cg.main",
+      "assetKey": "scene.c1-p01.settlement-bag.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:p01_settlement",
+      "assetId": "ap-vn.cg.p01-settlement-bag-v01",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.scene.br_fox_bond_05.cg.main",
+      "assetKey": "scene.br_fox_bond_05.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:br_fox_bond_05",
+      "assetId": "ap-vn.cg.moru-bond05-carry-v01",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.scene.c1-p04.memorial-cloth.cg.main",
+      "assetKey": "scene.c1-p04.memorial-cloth.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:c1p04_ep8",
+      "assetId": "ap-vn.cg.p04-drying-cloth-v01",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
     }
   ],
   "specialArt": {
@@ -34661,6 +34851,18 @@
     {
       "id": "product.assets.town.story-p06-empty-chair",
       "source": "delivery:ap-vn.cg.p06-empty-chair-v02"
+    },
+    {
+      "id": "product.assets.town.story-p01-settlement-bag",
+      "source": "delivery:ap-vn.cg.p01-settlement-bag-v01"
+    },
+    {
+      "id": "product.assets.town.story-moru-bond05-carry",
+      "source": "delivery:ap-vn.cg.moru-bond05-carry-v01"
+    },
+    {
+      "id": "product.assets.town.story-p04-drying-cloth",
+      "source": "delivery:ap-vn.cg.p04-drying-cloth-v01"
     }
   ]
 }

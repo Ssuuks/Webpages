@@ -1834,20 +1834,8 @@
       "visuals": [
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "resident",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "left"
-            },
-            {
-              "who": "p01Elder",
-              "art": "fullbody.p01Elder.vn.base",
-              "expression": "normal",
-              "slot": "right"
-            }
-          ]
+          "cg": "p01-settlement-bag",
+          "actors": []
         },
         {
           "background": "town-plaza",
@@ -7334,20 +7322,8 @@
       "visuals": [
         {
           "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
+          "cg": "p04-drying-cloth",
+          "actors": []
         },
         {
           "background": "p04-memorial",
@@ -14885,14 +14861,8 @@
         },
         {
           "background": "town-hq",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
+          "cg": "moru-bond05-carry",
+          "actors": []
         },
         {
           "background": "town-hq",

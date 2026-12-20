@@ -408,3 +408,22 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
    assert.equal(s.trigger,current.trigger,id);
  }
 });
+
+test('three approved narrative CGs resolve from the delivery ledger to one witnessed beat',()=>{
+ const ledger=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
+ const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.replace(/^narrative-scene:/,''),d.data]));
+ const cases=[["p01_settlement", 0, "p01-settlement-bag", "town-plaza", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓았다"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-hq", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "빨아 널어 둔 것을 발견한다"]];
+ for(const [id,frame,slug,bg,key,text] of cases){
+   const def=defs.get(id), picked=def.frames[frame];
+   assert.match(picked.text,new RegExp(text),id);
+   assert.deepEqual(picked.visual,{background:bg,cg:slug,actors:[]},id);
+   assert.deepEqual(def.frames.flatMap((f,i)=>f.visual?.cg===slug?[i]:[]),[frame],id);
+   const binding=ledger.bindings.find(b=>b.assetKey===key);
+   assert.equal(binding.status,'APPROVED_ASSET',id);
+   assert.equal(binding.visibilityRef,'scene:'+id,id);
+   const asset=ledger.assets.find(a=>a.assetId===binding.assetId);
+   assert.equal(asset.semantic.sceneId,id);
+   assert.equal(asset.file.path,'squad/assets/town/story-'+slug+'.webp',id);
+   assert.equal(ledger.runtimeImages.find(v=>v.id==='product.assets.town.story-'+slug).source,'delivery:'+asset.assetId,id);
+ }
+});

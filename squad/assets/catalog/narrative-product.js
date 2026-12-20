@@ -1940,20 +1940,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "구조된 주민들 사이에서 할머니 한 분이 보따리를 내려놓았다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "resident",
-                "art": "fullbody.resident.vn.base",
-                "expression": "normal",
-                "slot": "left"
-              },
-              {
-                "who": "p01Elder",
-                "art": "fullbody.p01Elder.vn.base",
-                "expression": "normal",
-                "slot": "right"
-              }
-            ]
+            "cg": "p01-settlement-bag",
+            "actors": []
           }
         },
         {
@@ -8358,20 +8346,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "부대가 함께 비석 주변을 정리한다. 이슬이 천을 빨러 가려다가 모루가 이미 빨아 널어 둔 것을 발견한다.",
           "visual": {
             "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
-                "who": "fox",
-                "slot": "right",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
+            "cg": "p04-drying-cloth",
+            "actors": []
           }
         },
         {
@@ -17126,14 +17102,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "잠깐 망설이다 고개를 저었다. 힘을 빼고 모루 어깨에 기댔다.",
           "visual": {
             "background": "town-hq",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
+            "cg": "moru-bond05-carry",
+            "actors": []
           }
         },
         {

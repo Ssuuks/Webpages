@@ -123,6 +123,15 @@ cases.extend([
         {"text": "하하. 원래 없었나 봐", "background": "p06-plaza", "actor": "mungchi"},
         {"text": "나도 그 자리에 섰다", "background": "p06-plaza", "actor": "fox", "count": 2},
     ]},
+    {"name": "l15-settlement-bag", "scene": "narrative-scene:p01_settlement", "sizes": all_sizes, "steps": [
+        {"text": "보따리를 내려놓았다", "cg": "p01-settlement-bag", "fallback": "town-plaza", "count": 0, "first": True},
+    ]},
+    {"name": "moru-bond05-carry", "scene": "narrative-scene:br_fox_bond_05", "sizes": all_sizes, "steps": [
+        {"text": "모루 어깨에 기댔다", "cg": "moru-bond05-carry", "fallback": "town-hq", "count": 0},
+    ]},
+    {"name": "p04-drying-cloth", "scene": "narrative-scene:c1p04_ep8", "sizes": all_sizes, "steps": [
+        {"text": "빨아 널어 둔 것을 발견한다", "cg": "p04-drying-cloth", "fallback": "p04-memorial", "count": 0, "first": True},
+    ]},
     {"name": "p06-a-seat-awaits", "scene": "ending1", "sizes": all_sizes, "steps": [
         {"text": "네 자리 비워 놨잖아", "background": "town-lit", "actor": "fox", "count": 1},
         {"text": "내 앞에 의자 하나", "cg": "p06-empty-chair", "fallback": "town-lit", "count": 0, "caption": True},
