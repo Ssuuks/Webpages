@@ -179,7 +179,21 @@ body #scrTown[data-static-village] #townFacilityList{display:grid;grid-template-
   display:flex;justify-content:flex-end;align-items:center;gap:14px;min-height:48px;margin:0 0 0 48px;color:var(--ssd-text);text-shadow:var(--ssd-shade)
 }
 :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.ssd-wallet[hidden]{display:none}
-.ssd-wallet span{display:flex;align-items:center;gap:4px}
+.ssd-wallet button[data-resource],.town-res button[data-resource]{
+  display:flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;
+  padding:0;border:0;background:none;color:inherit;font:inherit;text-shadow:inherit;cursor:help
+}
+button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offset:1px;border-radius:8px}
+#resourceHint{
+  position:fixed;z-index:1000;width:min(254px,calc(100vw - 16px));box-sizing:border-box;
+  padding:10px 14px;background:#101e34;color:#eff5ff;border:1px solid #dbbc82;border-radius:10px;
+  box-shadow:0 5px 16px #0008;font:500 14px/1.45 var(--ui-system-font);word-break:keep-all
+}
+#resourceHint strong{display:block;color:#ffda95;margin-bottom:3px}
+#resourceHint::before{
+  content:"";position:absolute;top:-6px;left:var(--tip-x);width:10px;height:10px;
+  transform:translateX(-50%) rotate(45deg);background:#101e34;border:solid #dbbc82;border-width:1px 0 0 1px
+}
 .ssd-wallet .hud-art{width:22px;height:22px}
 .ssd-wallet b{font:800 15px/1 var(--ui-system-font);font-variant-numeric:tabular-nums}
 :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>h2{display:none}
@@ -292,7 +306,7 @@ body #scrTown[data-static-village] #townFacilityList{display:grid;grid-template-
 #scrLoad.screen:not(.field-screen)>.sheet{
   display:flex;flex-direction:column;overflow:hidden;gap:8px
 }
-#scrLoad>.sheet>h2,#scrLoad #ldOk{flex:none;margin:0}
+#scrLoad.screen:not(.field-screen)>.sheet>h2,#scrLoad #ldOk{flex:none;margin:0}
 #ldTabs{
   display:flex;flex:none;gap:4px;border-bottom:1px solid #ffffff33;
   overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin
@@ -301,7 +315,14 @@ body #scrTown[data-static-village] #townFacilityList{display:grid;grid-template-
 #ldTabs [aria-pressed=true]{color:#9bdbff;border-bottom-color:currentColor}
 #ldPanels{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #ldPanels>div:not(.ld-current){display:none}
-#ldPanels h3{margin:4px 0 8px;font-size:16px}
+#scrLoad #ldPanels h3{margin:4px 0 6px;font-size:16px}
+#ldScrollHint{margin-left:auto;white-space:nowrap;color:#9bdbff;font:700 14px/1.3 var(--body)}
+#ldScrollHint:empty{display:none}
+@media(max-height:720px){
+  #scrLoad.screen:not(.field-screen)>.sheet{gap:4px}
+  #ldPanels .ld-current .ld-grid{gap:4px}
+  #ldPanels .ld-current .ld-opt{min-height:44px;padding-block:4px}
+}
 #ldPanels .ld-grid{display:grid;grid-template-columns:minmax(0,1fr)}
 #ldPanels .ld-opt{
   min-height:52px;padding:8px;gap:8px;text-align:left;line-height:1.35;

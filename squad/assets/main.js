@@ -431,6 +431,42 @@ function vibe(p) {
 }
 
 /* ---------- 알림 ---------- */
+const resourceHelp = {
+  coins: ['코인', '전투 보상으로 얻어요. 부대를 강화하거나 영웅의 레벨을 올릴 때 써요.'],
+  parts: ['부품', '마을 방어 보상 등으로 얻어요. 방어 시설을 강화할 때 써요.'],
+  stars: ['별', '레벨마다 최대 3개를 모아요. 모은 별로 탄종이 열리고, 별은 줄지 않아요.'],
+};
+let resourceButton;
+function closeResourceHint() {
+  if (!resourceButton) return;
+  resourceButton.setAttribute('aria-expanded', 'false');
+  resourceButton = null;
+  $('resourceHint').hidden = true;
+}
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-resource]');
+  const same = button === resourceButton;
+  closeResourceHint();
+  if (!button || same) return;
+  const key = button.dataset.resource;
+  const [name, description] = resourceHelp[key];
+  const amount = key === 'stars' ? totalStars(data) : data[key];
+  const hint = $('resourceHint');
+  const title = document.createElement('strong');
+  title.textContent = name + ' ' + amount.toLocaleString('ko-KR');
+  hint.replaceChildren(title, description);
+  hint.hidden = false;
+  resourceButton = button;
+  button.setAttribute('aria-expanded', 'true');
+  const rect = button.getBoundingClientRect();
+  const center = rect.left + rect.width / 2;
+  const left = Math.max(8, Math.min(innerWidth - hint.offsetWidth - 8, center - hint.offsetWidth / 2));
+  hint.style.left = left + 'px';
+  hint.style.top = (rect.bottom + 7) + 'px';
+  hint.style.setProperty('--tip-x', (center - left) + 'px');
+}, true);
+window.addEventListener('resize', closeResourceHint);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeResourceHint(); });
 let toastT = 0;
 function toast(text, ms = 2200) {
   const el = $('toast');
@@ -509,6 +545,7 @@ const TOWN_SUBSCREENS = new Set(['scrSocial', 'scrDeco', 'scrLevels', 'scrPast',
 let townSceneVisible = false;
 let vnBattleReveal;
 function show(id) {
+  closeResourceHint();
   vnBattleReveal?.cancel();
   vnBattleReveal = null;
   // 의뢰 출격 카드에서 게시판으로 돌아올 때도 마을로 복귀한다.
@@ -654,6 +691,9 @@ function renderTitle() {
     }
   }
   $('tStars').textContent = totalStars(data);
+  for (const button of document.querySelectorAll('.town-res button[data-resource]')) {
+    button.setAttribute('aria-label', resourceHelp[button.dataset.resource][0] + ' ' + button.textContent + ' 설명');
+  }
   $('storeChip').hidden = storageMode() === 'ok';
   $('storeChip').textContent = storageMode() === 'full' ? '저장 공간이 가득 찼어요' : '저장 꺼짐 · 눌러서 확인';
   // 무한모드·무전탑(펫): 엔딩 뒤(또는 시험용 주소 ?endless=1)에 열린다
@@ -2398,7 +2438,27 @@ function openLoad() {
   show('scrLoad');
   $('ldTabs').scrollLeft = 0;
   $('ldPanels').scrollTop = 0;
+  watchLoadScroll();
   armHistory();
+}
+// 탭과 목록의 남은 방향만 제목 옆에 표시한다. 화면 재진입 시에도 한 번만 연결한다.
+let loadResize;
+function watchLoadScroll() {
+  const tabs = $('ldTabs'), panels = $('ldPanels'), hint = $('ldScrollHint');
+  const sync = () => {
+    const x = tabs.scrollLeft, y = panels.scrollTop;
+    const horizontal = (x > 1 ? '←' : '') + (tabs.scrollWidth - tabs.clientWidth - x > 1 ? '→' : '');
+    const vertical = (y > 1 ? '↑' : '') + (panels.scrollHeight - panels.clientHeight - y > 1 ? '↓' : '');
+    const text = [horizontal && '탭 ' + horizontal, vertical && '목록 ' + vertical].filter(Boolean).join(' · ');
+    if (hint.textContent !== text) hint.textContent = text;
+  };
+  if (!loadResize) {
+    loadResize = new ResizeObserver(sync);
+    for (const el of [tabs, panels, ...panels.children]) loadResize.observe(el);
+    tabs.addEventListener('scroll', sync, {passive:true});
+    panels.addEventListener('scroll', sync, {passive:true});
+  }
+  sync();
 }
 // hidden은 해금 조건 전용으로 두고 선택한 항목만 표시한다.
 let loadSection = '';

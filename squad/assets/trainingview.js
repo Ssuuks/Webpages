@@ -215,7 +215,14 @@ export function createTrainingView(ctx) {
     w.hidden = false;
     const d = ctx.data();
     w.replaceChildren(...[['coins', d.coins, '코인'], ['parts', d.parts, '부품'], ['stars', ctx.stars(), '별']].map(([k, n, name]) => {
-      const s = el('span'); s.title = name; s.append(el('i', 'hud-art hud-' + k), el('b', '', (ctx.short || ctx.ko)(n))); return s;
+      const s = el('button');
+      s.type = 'button';
+      s.dataset.resource = k;
+      s.setAttribute('aria-label', name + ' ' + n + ' 설명');
+      s.setAttribute('aria-controls', 'resourceHint');
+      s.setAttribute('aria-expanded', 'false');
+      s.append(el('i', 'hud-art hud-' + k), el('b', '', (ctx.short || ctx.ko)(n)));
+      return s;
     }));
   }
   function render(screenId, tab) {

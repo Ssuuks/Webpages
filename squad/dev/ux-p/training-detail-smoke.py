@@ -42,11 +42,27 @@ def run(scenario, sizes=((320, 568), (360, 640), (390, 844))):
             context.close()
             print(f"PASS: {width}×{height}", flush=True)
 
+def check_resources(page, root):
+    hint = page.locator("#resourceHint")
+    for key, text in [("coins", "코인"), ("parts", "부품"), ("stars", "별")]:
+        trigger = page.locator(f'{root} button[data-resource="{key}"]')
+        trigger.tap()
+        expect(hint).to_contain_text(text)
+        expect(hint).to_be_in_viewport(ratio=1)
+        expect(trigger).to_have_attribute("aria-expanded", "true")
+    trigger.tap()
+    expect(hint).to_be_hidden()
+    trigger.tap()
+    page.keyboard.press("Escape")
+    expect(hint).to_be_hidden()
+
 def scenario(page):
     page.evaluate(prime.replace("set-lead',id:'mate:mungchi", "set-lead',id:'mate:fox"), 15)
     home(page)
+    check_resources(page, ".town-res")
     page.locator('#townFacilityList [data-group="training"]').tap()
     expect(page.locator('#scrHero [data-village-tab="status"][aria-current="page"]')).to_be_visible()
+    check_resources(page, '#scrHero .ssd-wallet')
     page.locator('#scrHero .ssd-item').filter(has_text='상세').first.tap()
     hero = page.locator("#scrHero")
     expect(hero.locator('[data-village-tab="hero"][aria-current="page"]')).to_be_visible()
@@ -73,9 +89,14 @@ def loadout(page):
     expect(panel.locator("#ldHero")).to_be_visible()
     tabs = page.locator("#ldTabs")
     expect(tabs.locator("button")).to_have_count(5)
+    hint = page.locator("#ldScrollHint")
+    expect(hint).to_contain_text("목록 ↓")
+    panel.evaluate("el => el.scrollTop = el.scrollHeight")
+    expect(hint).to_have_text("목록 ↑")
     # Simulate less room for the same controls as additional categories open.
     page.add_style_tag(content="#ldTabs { max-width: 190px }")
     assert tabs.evaluate("el => el.scrollWidth > el.clientWidth && [...el.children].every(b => b.offsetWidth >= 44)")
+    expect(hint).to_contain_text("탭 →")
     for section in ["ldPetWrap", "ldGunWrap", "ldSupWrap", "ldAmmoWrap"]:
         page.locator(f'#ldTabs [aria-controls="{section}"]').tap()
         expect(tabs.locator('[aria-pressed="true"]')).to_be_in_viewport(ratio=1)
