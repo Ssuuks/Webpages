@@ -210,6 +210,7 @@ const SHELL = [
   './assets/battle/growth.js',
   './assets/battle/squad.js',
   './assets/battle/forces.js',
+  './assets/battle/hero-auto.js',
   './assets/battle/foes.js',
   './assets/battle/field.js',
   './assets/battle/facilities.js',

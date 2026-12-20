@@ -11,7 +11,9 @@ import { heroDepthOffset, radiusWithCap } from './geometry.js';
 import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct, attackSourceMatches, SQUAD_R_CAP } from './content.js';
 import { MAX_RIDERS } from './l2/contracts.js';
 import { MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
-import { pickTarget, targetMetadata } from './targeting.js';
+import { inTargetRange, pickTarget, targetMetadata } from './targeting.js';
+import { inCone } from './l2/geometry.js';
+import { shouldAutoActivateHero } from './hero-auto.js';
 
 const companion = { team: 'ally', defense: 'human', vitals: 'port', portAffinity: 'none', attackSpeed: 1, moveSpeed: 0,
   killable: false, displaceable: false, guidance: 'none', reactions: [] };
@@ -243,6 +245,72 @@ function wantsAuto(ctx, k, d, foes) {
   }
   return true;
 }
+// Reuse the admitted cast targets and field checks; no duplicate HP/damage or cooldown rules.
+function wantsPlayerAuto(ctx, k, d, foes) {
+  if (!ready(k, d)) return false;
+  const st = ctx.st, sq = st.squad, actions = kitActions(d), active = actions.find(x => x.kind === 'l2Activate');
+  const ability = active && abilityOf(ctx, active.ability);
+  const field = actions.filter(x => x.kind === 'fieldAction');
+  let live, origin, body;
+  const enemy = e => ['foe','boss'].includes(st.registry[e.id]?.kind);
+  const enemies = () => live ??= foes().filter(enemy);
+  const originOf = () => origin ??= ctx.l2.body(k.l2);
+  const bodyOf = () => body ??= ctx.l2.body(st.forces.body.l2);
+  const aim = () => active && aimOf(ctx, k, active, foes);
+  const near = (o, e, r) => inTargetRange(o, e, r);
+  const gateNear = () => st.field.gates.some(g => {
+    const row = ctx.stage.rows[g.row], cap = row?.cells[g.cell]?.shot.cap;
+    return cap !== undefined && row.z > sq.z + 1 && row.z <= sq.z + 16 && g.v !== cap;
+  });
+  const facility = () => st.raidFac.list.some(f => {
+    if (f.state !== 'READY' || f.l2 === null) return false;
+    const fd = ctx.def(f.def);
+    if (!fd.ability || (fd.behavior?.kind ?? 'attack') !== 'attack') return false;
+    const fa = abilityOf(ctx, fd.ability), o = ctx.l2.body(f.l2);
+    if (!(fa.coefficient > 0)) return false; // A slow-only lamp cannot benefit from an attack multiplier.
+    return enemies().some(e => (!fa.targetLabels || fa.targetLabels.includes(e.label)) &&
+      Math.hypot(e.x-o.x,e.z-o.z) >= (fd.behavior?.minRange ?? 0) && inTargetRange(o,e,fa.range.value,fa.targeting.mode));
+  });
+  return shouldAutoActivateHero(k.def, {
+    n:sq.n, peak:sq.peak, pool:sq.pool, room:ctx.sqDef.nMax-sq.n,
+    reference:ctx.cfg.loadout.referenceTroops ?? ctx.sqDef.start,
+    defense:ctx.cfg.loadout.kitMode === 'defense',
+    hasCombatSpecial:sq.sp.some(x => x.kind !== 'bspecial:medic'),
+    hasField:field.length > 0, facility,
+    field:() => field.some(a => (a.field !== 'gatePull' || gateNear()) && !ctx.fieldCheck(a)),
+    // The main firing line points forward; passed enemies alone do not warrant a boost.
+    engaged:r => enemies().some(e => e.z >= bodyOf().z && near(bodyOf(),e,r)),
+    bossEngaged:() => {
+      const slot=ctx.l2.slots(st.forces.body.l2)[0];
+      if (!slot) return false;
+      return enemies().some(e=>st.registry[e.id]?.kind === 'boss' && e.z >= bodyOf().z &&
+        near(bodyOf(),e,rangeOf(ctx,slot.ability)));
+    },
+    cone:() => {
+      if (ability?.shape?.kind !== 'cone') return false;
+      const {x,z}=originOf(), {radius,angleDeg}=ability.shape;
+      const contains=e=>inCone(x,z,0,1,radius.value,angleDeg,e);
+      return enemies().some(e=>e.circles?.length
+        ? e.circles.some(c=>contains({x:e.x+c.x,z:e.z+c.z,r:c.r}))
+        : contains(e));
+    },
+    aimedTarget:() => {
+      // The long-range burst already selects the highest-HP eligible live target,
+      // including damageable field props when the existing kit admits them.
+      return aim()?.targetId !== undefined;
+    },
+    // The radio barrage uses its existing densest aim. A single eligible point is
+    // enough: waiting for a crowd lost both matched L32 cases.
+    aimedPoint:() => Number.isFinite(aim()?.x),
+    aimedArea:() => {
+      const picked=aim();
+      if (!picked || !Number.isFinite(picked.x) || ability?.shape?.kind !== 'circle') return false;
+      const inside=enemies().filter(e=>near(picked,e,ability.shape.radius.value));
+      return inside.length >= 2 || inside.some(e=>st.registry[e.id]?.kind === 'boss' || targetMetadata(ctx,e.id).tier >= 3);
+    }
+  });
+}
+
 /** R5: kit timers (act, cd, charge), skill items (manual input for the hero, auto conditions for any kit), targeted
  *  queues (role slot + target). No resource is spent here. */
 export function queueAllied(ctx, input) {
@@ -255,7 +323,9 @@ export function queueAllied(ctx, input) {
     k.cd = Math.max(0, k.cd - DT);
     if (k.act <= 0) k.charge = Math.min(d.chargeMax, k.charge + finiteProduct([d.chargePerSec, mul(ctx, 'kit.charge', kind, 1, k.def), DT], d.chargeMax));
     const manual = kind === 'hero' && !!input?.skill;
-    if (kitActions(d).length && (manual || wantsAuto(ctx, k, d, foes))) q.push({ kind: 'skill', src: k.id, manual });
+    const contextual = kind === 'hero' && !manual && input?.autoSkill === true && wantsPlayerAuto(ctx, k, d, foes);
+    if (kitActions(d).length && (manual || contextual || wantsAuto(ctx, k, d, foes)))
+      q.push({ kind: 'skill', src: k.id, manual, ...(contextual ? {contextual:true} : {}) });
     if (d.basic && !basicAuto(ctx, d, d.basic.ability)) {
       const aim = aimOf(ctx, k, d.basic, foes);
       if (aim !== null) q.push({ kind: 'basic', src: k.id, ability: d.basic.ability, aim });
@@ -277,11 +347,13 @@ export function queueAllied(ctx, input) {
 function cast(ctx, k, item) {
   const d = ctx.kit(k.def);
   if (!ready(k, d)) return { ...item, ok: false, reason: 'resource' };
+  if (item.contextual && !wantsPlayerAuto(ctx, k, d, () => hostiles(ctx)))
+    return { ...item, ok: false, reason: 'auto-context-gone' };
   const actions = kitActions(d);
   // One duration snapshot per cast: effects granted below cannot change this cast's duration.
   const durationMul = mul(ctx, 'kit.duration', k.def.startsWith('bhero:') ? 'hero' : 'support', 1, k.def);
   // BR domain pre-check (E05-B fieldAction): a field action that cannot apply refuses the whole cast before L2 runs.
-  if (!item.manual) for (const x of actions) if (x.kind === 'fieldAction') { const why = ctx.fieldCheck(x); if (why) return { ...item, ok: false, reason: why }; }
+  if (!item.manual && !item.contextual) for (const x of actions) if (x.kind === 'fieldAction') { const why = ctx.fieldCheck(x); if (why) return { ...item, ok: false, reason: why }; }
   let r = { ok: true };
   const a = actions.find(x => x.kind === 'l2Activate');
   if (a) {

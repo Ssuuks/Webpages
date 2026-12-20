@@ -1,0 +1,22 @@
+// Player opt-in timing only. The BR owns readiness, actual aim, effects and charge.
+// These heuristics consume observations supplied by BA; they do not change any kit or save.
+const POLICY = Object.freeze({
+  'bhero:mungchi': v => v.cone() || v.engaged(14) || v.bossEngaged(),
+  'bhero:fox': v => v.cone(),
+  'bhero:bori': v => v.room > 0 && v.pool >= Math.max(1, Math.floor(v.n * .08)),
+  'bhero:nabi': v => v.aimedTarget(),
+  'bhero:penguin': v => v.aimedPoint(),
+  'bhero:cat': v => v.hasField ? v.field() : v.facility(),
+  'bhero:sprite': v => v.aimedArea(),
+  'bhero:newt': v => (v.hasCombatSpecial && v.engaged(20)) || (v.defense && v.facility()),
+  // A fixed grant is useful after attrition, or before an approaching encounter.
+  'bhero:puppy': v => v.room > 0 && (v.n < v.peak || v.engaged(14)),
+  'bhero:eutteum': v => v.engaged(20) || v.bossEngaged(),
+  // Its reference-based grant is held for a meaningful shortfall, not used at a full opening.
+  'bhero:click': v => v.room >= Math.max(1, Math.floor(v.reference * .06)) &&
+    (v.n <= v.reference * .85 || v.n <= v.peak * .75),
+});
+
+export function shouldAutoActivateHero(id, situation) {
+  return Object.hasOwn(POLICY, id) && POLICY[id](situation);
+}

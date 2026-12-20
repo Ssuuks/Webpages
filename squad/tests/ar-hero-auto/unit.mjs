@@ -1,0 +1,149 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createProductBattleContent} from '../../assets/battle/product.js';
+import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
+
+const content=await createProductBattleContent();
+const unit=(z=9,x=0,def='bfoe:grunt')=>({def,x,z,hp:100});
+const crowd=[unit(8,-.7),unit(8,.7)];
+const charge=b=>b.facts().hero?.charge;
+const casts=b=>b.state().forces.hero?.uses ?? 0;
+const mk=(hero,{foes=[],rows=[],props=[],specials=[],facilities=[],kitMode='attack',n=40,cap=500}={})=>createBattle({content,config:{
+  runId:'production-auto-test',seed:25,squad:'bsquad:main',
+  mode:{win:'none'},initial:{troops:n,cap,...(hero?{heroCharge:100}:{})},
+  stage:{rows,foes,props,speed:0,window:{ahead:120,back:6}},
+  loadout:{...(hero?{hero:'bhero:'+hero}:{}),specials:specials.map(id=>'bspecial:'+id),
+    facilities,kitMode,specialCap:4,referenceTroops:n}
+}});
+const go=(b,input,n=1)=>{for(let i=0;i<n&&!b.result();i++)b.step(input);return b;};
+const AUTO={autoSkill:true};
+const gate=z=>({z,cells:[{op:'add',value:2,x0:3.5,x1:5,shot:{per:1000000,step:1,cap:8}}]});
+const contact=()=>[unit(.55,-.4,'bfoe:brute'),unit(.55,.4,'bfoe:brute')];
+
+test('product registry: all eleven ready captains hold on empty field; no activation without a captain',()=>{
+  const heroes=content.battle.list('bhero').map(d=>d.id.slice(6)).sort();
+  assert.deepEqual(heroes,['bori','cat','click','eutteum','fox','mungchi','nabi','newt','penguin','puppy','sprite']);
+  for(const id of heroes){
+    const b=go(mk(id),AUTO,12);
+    assert.equal(casts(b),0,id);
+    assert.equal(charge(b),100,id);
+  }
+  assert.doesNotThrow(()=>go(mk(null),AUTO,10));
+});
+
+for(const [id,options] of [
+  ['mungchi',{foes:[unit(10)]}],
+  ['fox',{foes:[unit(2.7,.8,'bfoe:brute')]}],
+  ['nabi',{foes:[unit(14)]}],
+  ['penguin',{foes:crowd}],
+  ['sprite',{foes:crowd}],
+  ['cat',{rows:[gate(8)]}],
+  ['newt',{foes:[unit(10)],specials:['sniper']}],
+  ['puppy',{foes:[unit(10)]}],
+  ['eutteum',{foes:[unit(10)]}],
+])test('actual product activation on useful situation: '+id,()=>{
+  const b=go(mk(id,options),AUTO,6);
+  assert.equal(casts(b),1,JSON.stringify(b.cues()));
+  assert.ok(charge(b)<100);
+});
+
+test('Bori waits for real recoverable loss and Click waits for meaningful attrition',()=>{
+  for(const id of ['bori','click']){
+    const b=mk(id,{foes:contact()});
+    go(b,{},2);
+    const sq0=b.state().squad;
+    assert.ok(sq0.n<40 && sq0.pool>0,id+': '+JSON.stringify(sq0.ledger));
+    go(b,AUTO,3);
+    const sq=b.state().squad;
+    assert.equal(casts(b),1,id);
+    if(id==='bori')assert.ok(sq.ledger.healed>0,'heals real loss');
+    else assert.ok(sq.ledger.byCause.skill.gained>0,'existing reference grant');
+  }
+});
+
+test('no wasted cast: out of reach, area against one grunt, low-value gates, medic-only or full squad',()=>{
+  for(const [id,opts] of [
+    ['fox',{foes:[unit(10)]}], ['nabi',{foes:[unit(58)]}], ['penguin',{foes:[unit(55)]}],
+    ['sprite',{foes:[unit(12)]}], ['cat',{rows:[gate(35)]}], ['newt',{foes:[unit(10)],specials:['medic']}],
+    ['puppy',{foes:[unit(10)],n:40,cap:40}],
+  ]){
+    const b=go(mk(id,opts),AUTO,3);
+    assert.equal(casts(b),0,id);
+    assert.equal(charge(b),100,id);
+  }
+});
+
+test('an R5 aim consumed by contact before R6b never spends the auto cast',()=>{
+  const b=go(mk('nabi',{foes:[unit(.5,0,'bfoe:brute')]}),AUTO);
+  assert.ok(b.cues().some(c=>c.kind==='allied'&&c.what==='skill'&&c.reason==='auto-context-gone'),JSON.stringify(b.cues()));
+  assert.equal(casts(b),0);
+  assert.equal(charge(b),100);
+});
+
+test('Bori retains charge at the troop cap even if earlier losses are recoverable',()=>{
+  const b=go(mk('bori',{foes:contact(),cap:40}),{},2);
+  assert.ok(b.state().squad.pool>0);
+  assert.ok(b.command({kind:'grantTroops',n:40}).ok);
+  assert.equal(b.facts().n,40);
+  go(b,AUTO,6);
+  assert.equal(casts(b),0);
+  assert.equal(charge(b),100);
+});
+
+test('Cat accepts either a nearby applicable gate or hazard without needing both',()=>{
+  const gateOnly=go(mk('cat',{rows:[gate(8)]}),AUTO);
+  assert.equal(gateOnly.state().field.gates[0].v,8);
+  assert.deepEqual(gateOnly.cues().filter(c=>c.kind==='fieldAction').map(x=>x.field),['gatePull']);
+  const mine={def:'bprop:mine',x:-3,z:10};
+  const hazard=go(mk('cat',{props:[mine]}),AUTO);
+  assert.equal(casts(hazard),1);
+  assert.deepEqual(hazard.cues().filter(c=>c.kind==='fieldAction').map(x=>x.field),['pathGuard']);
+});
+
+test('off keeps current rules; a simultaneous manual press takes priority and spends once',()=>{
+  const off=mk('nabi',{foes:[unit(10)]}), explicit=mk('nabi',{foes:[unit(10)]});
+  assert.throws(()=>off.step({autoSkill:1}),/input.autoSkill/);
+  go(off,{},6); go(explicit,{autoSkill:false},6);
+  assert.equal(casts(off),0); assert.equal(off.digest(),explicit.digest());
+  const idle=go(mk('fox'),{skill:true,autoSkill:true});
+  assert.equal(casts(idle),1);
+  const live=go(mk('fox',{foes:[unit(3,.8,'bfoe:brute')]}),{skill:true,autoSkill:true});
+  assert.equal(casts(live),1);
+});
+
+test('defense uses actual active attack facility; deterministic resume adds no checkpoint fields',()=>{
+  const f={def:'bfacility:tower',x:0,z:0,level:1};
+  const b=mk('cat',{foes:[unit(6)],facilities:[f],kitMode:'defense'});
+  const restored=restoreBattle({content,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+  go(b,AUTO,10);go(restored,AUTO,10);
+  assert.equal(casts(b),1);
+  assert.equal(b.digest(),restored.digest());
+  assert.ok(!JSON.stringify(b.checkpoint()).includes('autoSkill'));
+  assert.equal(casts(go(mk('cat',{foes:[unit(6)],facilities:[{...f,active:false}],kitMode:'defense'}),AUTO,6)),0);
+});
+
+test('a foe already behind the firing line does not spend a forward buff',()=>{
+  for(const id of ['mungchi','eutteum']){
+    const b=go(mk(id,{foes:[unit(-5)]}),AUTO,6);
+    assert.equal(casts(b),0,id);
+    assert.equal(charge(b),100,id);
+  }
+});
+
+test('a slow-only lamp does not spend a facility attack boost',()=>{
+  for(const id of ['cat','newt']){
+    const b=mk(id,{foes:[unit(6)],facilities:[{def:'bfacility:lamp',x:0,z:0,level:1}],kitMode:'defense'});
+    go(b,AUTO,8);
+    assert.equal(casts(b),0,id);
+    assert.equal(charge(b),100,id);
+  }
+});
+
+test('product caller separates manual and opt-in auto input and caches policy module',()=>{
+  const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
+  const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
+  assert.match(main,/skill: skillPressed, autoSkill: !!data\.set\.autoSkill/);
+  assert.match(main,/skill:!!inp\.skill,[\s\n]*\.\.\.\(inp\.autoSkill \? \{autoSkill:true\}/);
+  assert.match(sw,/['"]\.\/assets\/battle\/hero-auto\.js['"]/);
+});
