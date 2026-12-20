@@ -61,7 +61,7 @@ with sync_playwright() as pw:
         page.screenshot(path=out/('before-'+k+'.png'))
     routes = {
       'home':'gear gearTab:1 ammo:1 close launch fight skill pause continue finish return advance advance advance advance log memory rewatch skip leave',
-      'early':'train select:1 lead train upgrade tab:1 up:0 home levels level:16 home',
+      'early':'train tab:1 select:1 lead train tab:1 upgrade tab:2 up:0 home levels level:16 home',
       'camp':'select:1 talk advance select:0 question answer:1 advance advance home log memory pairScene advance advance past replay history close skip leave log home',
       'title':'settings title backup generate close intro skip leave finish return joined level:2 fight pause stop resume',
       'map':'level:15 fight finish return settled',
@@ -69,7 +69,7 @@ with sync_playwright() as pw:
       'pending':'resume return skip leave',
       'raid':'brief supply supplySet:1 defbattle pause continue finish return',
       'defense':'defTab:1 facility:1 defbattle finish return',
-      'end':'radio radioItem:0 close home train support supportSet:1 close select:8 detail trainBack lead launch fight skill',
+      'end':'radio radioItem:0 close home train tab:1 support supportSet:1 close select:8 detail trainBack lead launch fight skill',
       'expedition':'gear gearTab:3 gun:1 close endless pause provisions pack:1 continue finish card:0',
       'boss':'pause loss retry finish return',
       'cycle':'menu research extra:1 close lab demo:camp',
@@ -77,7 +77,7 @@ with sync_playwright() as pw:
     }
     routes.update({
       'join':'detail trainBack joined',
-      'summary':'leaderDetail trainBack gear close tab:1 up:0 tab:2',
+      'summary':'leaderDetail trainBack gear close tab:2 up:0 tab:0',
       'call':'call radioItem:1 give:0 close radioItem:2 resonate:0 radioItem:2 close radioItem:3 buy',
       'dispatch':'send:1 home menu quest extra:0 close level:1 fight',
       'guard':'recruit defTab:1 facility:0 build:0',

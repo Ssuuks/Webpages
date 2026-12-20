@@ -530,3 +530,28 @@ body {
   font-size: var(--label);
   margin-top: var(--xs);
 }
+.ssd :is(.scroll, dialog, .equipment .list, .dossier, .roster) {
+  scrollbar-width: none;
+}
+.ssd .scrollHint {
+  position: absolute;
+  z-index: var(--feedback);
+  pointer-events: none;
+  border-radius: 4px;
+  width: 3px;
+  background: #b9d6ff30;
+}
+.ssd .scrollHint[hidden] {
+  display: none;
+}
+.ssd .scrollHint.horizontal {
+  height: 3px;
+}
+.ssd .scrollHint i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--gold);
+  border-radius: inherit;
+  box-shadow: 0 0 4px #051329;
+}

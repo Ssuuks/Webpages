@@ -7,6 +7,50 @@ const root = document.querySelector('#view'),
   dialog = document.querySelector('dialog'),
   output = document.querySelector('output')
 let s, timer, toast, lastFocus, cut
+// Overlay scrollbars disappear on mobile. Track only panels with hidden content.
+const frame = root.parentElement
+const panels = new Map()
+function updateScrollHints() {
+  const origin = frame.getBoundingClientRect()
+  for (const [el, bar] of panels) {
+    const rect = el.getBoundingClientRect()
+    const x = el.matches('.roster')
+    const size = x ? el.clientWidth : el.clientHeight
+    const total = x ? el.scrollWidth : el.scrollHeight
+    bar.hidden = total <= size + 1 || !size
+    if (bar.hidden) continue
+    const length = Math.max(20, (size * size) / total)
+    const offset = ((x ? el.scrollLeft : el.scrollTop) * (size - length)) / (total - size)
+    bar.style.left =
+      (x ? rect.left - origin.left : Math.min(origin.width - 6, rect.right - origin.left + 4)) + 'px'
+    bar.style.top = (x ? rect.bottom - origin.top - 3 : rect.top - origin.top) + 'px'
+    bar.style[x ? 'width' : 'height'] = size + 'px'
+    bar.firstChild.style[x ? 'width' : 'height'] = length + 'px'
+    bar.firstChild.style.transform = (x ? 'translateX(' : 'translateY(') + offset + 'px)'
+  }
+}
+const observer = new ResizeObserver(updateScrollHints)
+function syncScrollHints() {
+  observer.disconnect()
+  for (const bar of panels.values()) bar.remove()
+  panels.clear()
+  const active = dialog.open ? dialog : root
+  const nodes = dialog.open
+    ? [dialog, ...dialog.querySelectorAll('.equipment .list')]
+    : active.querySelectorAll('.scroll,.dossier,.training .roster')
+  for (const el of nodes) {
+    const bar = document.createElement('div')
+    bar.className = 'scrollHint' + (el.matches('.roster') ? ' horizontal' : '')
+    bar.setAttribute('aria-hidden', 'true')
+    bar.append(document.createElement('i'))
+    frame.append(bar)
+    panels.set(el, bar)
+    observer.observe(el)
+  }
+  updateScrollHints()
+}
+frame.addEventListener('scroll', updateScrollHints, true)
+document.fonts.addEventListener('loadingdone', updateScrollHints)
 function tell(t) {
   clearTimeout(toast)
   output.textContent = t
@@ -14,6 +58,7 @@ function tell(t) {
 }
 function close() {
   dialog.close()
+  syncScrollHints()
   root.inert = false
   lastFocus?.focus({ preventScroll: true })
   lastFocus = null
@@ -28,6 +73,7 @@ function sheet(k, id) {
   if (!dialog.open) dialog.show()
   root.inert = true
   dialog.scrollTop = 0
+  syncScrollHints()
   dialog.querySelector('button').focus({ preventScroll: true })
 }
 function go(route, keep = false) {
@@ -39,6 +85,7 @@ function go(route, keep = false) {
   output.textContent = ''
   s.route = route
   root.innerHTML = view(s)
+  syncScrollHints()
   paintHero(root.querySelector('#squad canvas'), s.leader)
   if (route === 'loading' && !s.hold) timer = setTimeout(() => go('fight'), 950)
 
@@ -90,7 +137,7 @@ function demo(k) {
     win: k !== 'lose',
     raid: ['raid', 'brief'].includes(k),
     save: k === 'save' ? 'active' : k === 'pending' ? 'done' : '',
-    tab: ['boost', 'fort'].includes(k) ? 1 : 0,
+    tab: k === 'boost' ? 2 : ['formation', 'late', 'fort', 'detail'].includes(k) ? 1 : 0,
     seen: ['camp', 'past'].includes(k),
   })
   if (['cycle', 'dispatch'].includes(k)) Object.assign(s, { cycle: true, ammoCount: 5 })
@@ -123,8 +170,7 @@ function demo(k) {
     go(route)
     return dispatch(action)
   }
-  if (k === 'summary') {
-    s.tab = 2
+  if (k === 'summary' || k === 'formation') {
     return go('train')
   }
   if (k === 'late') return go('train')
@@ -299,7 +345,7 @@ function dispatch(action) {
       return
     case 'train':
     case 'boost':
-      s.tab = k === 'boost' ? 1 : 0
+      s.tab = k === 'boost' ? 2 : s.pre ? 1 : 0
       s.selected = s.leader
       return go('train')
     case 'tab':

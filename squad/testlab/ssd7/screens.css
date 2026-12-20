@@ -40,34 +40,6 @@
   gap: 2px;
   min-height: 58px;
 }
-.ssd .dispatch {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.9fr;
-  gap: var(--sm);
-  padding: var(--sm);
-  background: #061326d9;
-  border-radius: 18px;
-  align-items: center;
-}
-.ssd .dispatch button:not(.primary) {
-  flex-direction: column;
-  gap: var(--xs);
-  font-size: var(--label);
-  min-height: 60px;
-}
-.ssd .dispatch .primary {
-  min-height: 65px;
-  font-size: var(--title);
-  padding: 0;
-  gap: var(--xs);
-}
-.ssd .plan {
-  padding: 0 var(--xs) var(--md);
-  text-shadow: var(--shade);
-}
-.ssd .plan .face {
-  --size: 36px;
-}
 .ssd .dangerZone .veil {
   background: linear-gradient(#250d18f5, #902b2477 28%, transparent 47%, var(--veil) 71%, var(--deep));
 }
@@ -172,9 +144,6 @@
   .ssd .village {
     margin: 0;
   }
-  .ssd .dispatch .primary {
-    min-height: 56px;
-  }
   .ssd nav {
     margin-top: var(--sm);
   }
@@ -274,20 +243,6 @@
 .ssd .dangerZone .signals > button {
   color: #ffe1ca;
   background: #701c20d9;
-}
-.ssd .dispatch {
-  background: transparent;
-  padding: 0;
-  grid-template-columns: 1fr 1fr 2fr;
-}
-.ssd .dispatch .primary {
-  font-size: 28px;
-}
-.ssd .dispatch .primary .glyph {
-  width: 24px;
-}
-.ssd .plan .face {
-  --size: 46px;
 }
 .ssd .village .minor {
   font-weight: 650;
@@ -552,22 +507,6 @@
     font-size: var(--title);
   }
 }
-.ssd .operation {
-  background: linear-gradient(110deg, #102541cf, #020d18ba);
-  border-block: 1px solid var(--hair);
-  padding: var(--sm);
-  margin-inline: -2%;
-}
-.ssd .operation .plan {
-  padding-bottom: 0;
-}
-.ssd .operation .dispatch {
-  grid-template-columns: 1fr 1fr 2.3fr;
-}
-.ssd .operation .dispatch button:not(.primary) {
-  font-size: var(--caption);
-  white-space: nowrap;
-}
 .ssd .signals .stack {
   padding: 0;
   gap: 8px;
@@ -603,7 +542,7 @@
 .ssd .fireside .spread:has(> button) {
   gap: 4px;
 }
-.ssd .fireside [aria-label="다음 동료"] svg {
+.ssd .fireside [aria-label='다음 동료'] svg {
   transform: rotate(180deg);
 }
 .ssd .camp .actor {
@@ -647,16 +586,9 @@
   background: none;
 }
 .ssd .result .award h1 {
-  top: 53%;
+  top: 43%;
 }
 @media (max-height: 660px) {
-  .ssd .operation {
-    padding-block: var(--xs);
-  }
-  .ssd .operation .item {
-    min-height: 48px;
-    padding: 0;
-  }
   .ssd .camp .face {
     --size: 36px;
   }
@@ -675,7 +607,64 @@
     margin-inline: -14px;
     gap: 0;
   }
-  .ssd .operation .dispatch {
-    gap: 4px;
-  }
+}
+.ssd .operation {
+  padding: var(--xs) 0 var(--sm);
+  border-block: 1px solid var(--hair);
+  background: linear-gradient(90deg, transparent, #07182a99, transparent);
+}
+.ssd .plan,
+.ssd .savedLine {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+}
+.ssd .savedLine {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hair);
+}
+.ssd .plan {
+  margin-block: var(--xs);
+  font-size: var(--label);
+  text-shadow: var(--shade);
+}
+.ssd .plan .face {
+  --size: 28px;
+}
+.ssd .dispatch {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2.3fr;
+  gap: var(--sm);
+  align-items: center;
+}
+.ssd .dispatch button:not(.primary) {
+  flex-direction: column;
+  gap: 1px;
+  font-size: var(--caption);
+  white-space: nowrap;
+}
+.ssd .operation .glyph {
+  height: 25px;
+  width: 25px;
+  aspect-ratio: 1;
+}
+.ssd .dispatch .primary.sortie {
+  aspect-ratio: 414/156;
+  color: #37200d;
+  text-shadow: 0 1px #ffefae;
+  font-size: var(--title);
+  max-width: 158px;
+  justify-self: end;
+  padding: 0;
+}
+.ssd .training .tabs button,
+.ssd .item > span:last-child,
+.ssd .tabs button {
+  white-space: nowrap;
+}
+.ssd .meta,
+.ssd .item small,
+.ssd .ability p,
+.ssd dialog p {
+  text-wrap: pretty;
 }

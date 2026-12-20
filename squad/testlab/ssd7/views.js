@@ -65,7 +65,7 @@ const roster = (s) =>
     .map(([n], i) => btn('select:' + i, face(i) + n, '', s.selected === i))
     .join('')}</div>`
 const deploy = (s) =>
-  `<div class="dispatch">${btn('levels', icon('map') + '지역 선택')}${s.save ? btn('resume', icon('go') + (s.save === 'done' ? '결과 보기' : '이어하기'), 'gold') : btn('gear', icon('gear') + '출격 정비')}${btn('launch', '출격', 'primary sortie')}</div>`
+  `<div class="dispatch">${btn('levels', icon('map') + '지역')}${s.save ? btn('resume', icon('go') + (s.save === 'done' ? '결과 보기' : '이어하기'), 'gold') : btn('gear', icon('gear') + '정비')}${btn('launch', '출격', 'primary sortie')}</div>`
 function home(s) {
   const action = (k, t, status) => btn(k, '<b>' + t + '</b><small>' + status + '</small>', 'shortcut')
   const alert = s.raid
@@ -73,20 +73,23 @@ function home(s) {
     : s.news
       ? btn('news', icon('mail') + '마을 소식　1  ›', 'gold')
       : btn('boost', '강화 살펴보기  ›')
+  const plan = `<div class="plan">${face(s.leader)}<b>L${s.level} · ${zone(s.level)}</b></div>`
   const saved = s.save
-    ? row(
+    ? '<div class="savedLine">' +
+      btn(
         'saved',
-        s.save === 'done' ? '전투 결과 대기' : '중단한 전투',
-        'L' + (s.savedRun || s.level) + ' · 83명',
-        '관리',
-      )
+        (s.save === 'done' ? '결과 대기' : '전투 중단') + ' · L' + (s.savedRun || s.level) + '　관리 ›',
+        'minor',
+      ) +
+      btn('gear', icon('gear') + '정비', 'minor') +
+      '</div>'
     : ''
-  const plan = `<div class="plan"><div class="spread"><div><div class="kicker">캠페인　L${s.level}</div><h3>${zone(s.level)}</h3></div>${s.save ? btn('gear', icon('gear') + '출격 정비', 'minor') : face(s.leader)}</div>${saved}</div>`
   return shell(
     wallet(s) +
       `<div class="village"><h1>모래 고개</h1><span class="minor">정착 ${s.day}일째　·　주민 42명</span></div><div class="signals">${alert}${stack((s.defense ? action(s.raid ? 'brief' : 'defense', s.raid ? '습격' : '방어', s.raid ? '접근 중' : s.guards + '명') : '') + (s.radio ? action('radio', '무전탑', '부품 ' + s.parts) : '') + action('log', '기록', '전투 · 이야기'))}</div>` +
       gap +
       '<div class="operation">' +
+      saved +
       plan +
       deploy(s) +
       '</div>' +
@@ -122,9 +125,9 @@ function overview(s) {
 function train(s) {
   const i = s.selected
   const panel =
-    s.tab === 2
+    s.tab === 0
       ? overview(s)
-      : s.tab
+      : s.tab === 2
         ? pic(town('story-p05-workshop'), 'panorama') +
           band('부대 강화') +
           list(
@@ -156,9 +159,13 @@ function train(s) {
   return shell(
     wallet(s) +
       '<h1 class="pad">훈련소</h1>' +
-      tabs('tab', s.pre ? ['영웅 편성'] : ['영웅 편성', '부대 강화', '부대 현황'], s.tab) +
+      (s.pre
+        ? '<div class="tabs">영웅 편성</div>'
+        : tabs('tab', ['부대 현황', '영웅 편성', '부대 강화'], s.tab)) +
       box(panel) +
-      (!s.tab ? primary(i === s.leader ? 'home' : 'lead', i === s.leader ? '편성 완료' : '대장 임명') : '') +
+      (s.tab === 1
+        ? primary(i === s.leader ? 'home' : 'lead', i === s.leader ? '편성 완료' : '대장 임명')
+        : '') +
       (s.pre ? '' : nav(1)),
     'inside training',
     town('story-town-plaza'),
@@ -312,7 +319,7 @@ export function view(s) {
           (s.support !== undefined
             ? row('support', '지원', heroes[s.support][0], '변경', face(s.support))
             : '') +
-          hint('보스를 쓰러뜨리고 최대한 많은 병력을 남기세요.'),
+          hint('보스 격파 후 생존 병력을 지키세요.'),
         primary('fight', '전투 시작'),
         s.pre ? 'levels' : 'home',
         scenery(worldOf(s.run)),
@@ -525,7 +532,7 @@ export function view(s) {
     case 'lab':
       return page(
         '화면 목록',
-        hint('독립 시안 · 항목을 고르면 예시 상태로 초기화됩니다. 본편에는 저장되지 않습니다.') +
+        hint('화면 선택 시 예시 상태로 초기화됩니다.') +
           catalog
             .map(
               ([n, items]) =>
@@ -556,7 +563,7 @@ function extras(s) {
     return page(
       '연구',
       title('현장 노트 5장', '첫 번째 연구') +
-        hint('원정에 적용할 효과 한 가지를 고르세요.') +
+        hint('원정 효과 하나를 선택하세요.') +
         ['넓은 탁자', '여분 주사위']
           .map((name, i) =>
             row(
@@ -671,7 +678,7 @@ export function sheetView(s, k, id) {
         k === 'drop' ? 'discard' : 'replaceGo',
       )
     case 'news':
-      return yes('마을 소식', '훈련소에서 대장과 부대를 강화할 수 있어요.', '훈련소로', 'boost')
+      return yes('마을 소식', '훈련소에서 대장과 부대를 강화하세요.', '훈련소로', 'boost')
     case 'history':
       return [
         '대화 기록',
@@ -700,7 +707,7 @@ export function sheetView(s, k, id) {
     case 'backup':
       return [
         '저장 관리',
-        hint('화면 시안입니다. 실제 저장 데이터는 읽거나 변경하지 않습니다.') +
+        hint('실제 저장 데이터에는 영향이 없습니다.') +
           list(
             row('generate', '백업 코드 만들기') +
               row('import', '백업 코드 입력') +
@@ -727,7 +734,7 @@ export function sheetView(s, k, id) {
           facility(id) +
           '</div>' +
           (id === 1
-            ? yes('', '침식 흔적이 남았어요. 전투에서 승리하면 복구됩니다.', '복구 전투', 'defbattle')[1]
+            ? yes('', '복구 전투에서 승리하면 복구돼요.', '복구 전투', 'defbattle')[1]
             : lv === 3
               ? hint('최고 단계에 도달했어요.')
               : metric('시설 단계', 'Lv.' + lv + ' → ' + next) +

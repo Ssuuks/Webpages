@@ -104,7 +104,8 @@ export const catalog = [
   [
     '부대와 동료',
     [
-      ['train', '영웅 편성'],
+      ['train', '훈련소'],
+      ['formation', '영웅 편성'],
       ['boost', '부대 강화'],
       ['summary', '부대 현황'],
       ['gear', '출격 정비'],

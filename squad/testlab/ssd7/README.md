@@ -6,8 +6,9 @@
 
 ## 이번 수정에서 확인할 화면
 
-- [마을](index.html#home)에서 방어 병력과 기록을 확인한다. 지역 선택과 정비는 주황색 [출격 이미지](sortie.svg)와 같은 작전 영역에 둔다. [정비](index.html#weapons) 네 탭은 창, 제목과 완료 버튼을 고정하고 긴 목록만 스크롤한다.
-- [훈련소 → 부대 현황](index.html#summary)에서 대장·지원·탄종, 시작 병력·피해·회복·보급과 대장 효과를 확인한다. 강화 수치는 store.UPGRADES의 표시 예시이며 회복은 전장 예시값이다. 실시간 전투의 최종 합산 수치는 연결 때 실제 조회값으로 대체한다.
+- [마을](index.html#home)에서 방어 병력과 기록을 확인한다. 지역 선택과 정비는 금색 월계수와 남색 테두리를 쓴 [출격 이미지](sortie.svg)와 같은 작전 영역에 둔다. [정비](index.html#weapons) 네 탭은 창, 제목과 완료 버튼을 고정하고 긴 목록만 스크롤한다.
+- 정착 후 첫 탭인 [훈련소 → 부대 현황](index.html#train)에서 대장·지원·탄종, 시작 병력·피해·회복·보급과 대장 효과를 확인한다. 강화 수치는 store.UPGRADES의 표시 예시이며 회복은 전장 예시값이다. 실시간 전투의 최종 합산 수치는 연결 때 실제 조회값으로 대체한다.
+- 정착 전에는 영웅 편성만 열린다. 정착 후 [영웅 편성](index.html#formation)은 두 번째 탭에 둔다. 내용이 넘치는 목록에는 현재 위치와 남은 길이를 나타내는 금색 스크롤바를 표시한다.
 - [합류](index.html#join) → 능력치 · 기술 보기와 편성 → 상세 보기는 같은 영웅 상세 화면을 연다. HEROES의 현재 레벨별 지속 효과와 스킬 설명·재사용 시간을 사용한다. 닫으면 진입한 화면으로 돌아온다.
 - [마을 기록](index.html#log)은 전투와 지난 이야기, 인연·동료 이벤트의 진입점이다. [모닥불](index.html#camp)에는 대화만 남긴다. [수정본 비교](review/update.webp).
 
@@ -78,7 +79,7 @@
 
 | 결정과 근거 | 구현과 검수 | 판정 |
 | --- | --- | --- |
-| #610의 36개 상태, SSD §1·2, UX-04 | fixtures.catalog, view, sheetView와 lab.dispatch. 320×568, 360×640, 390×844에서 69개씩 검사. [시작·홈·지역](review/title.webp) | 시안 충족 |
+| #610의 36개 상태, SSD §1·2, UX-04 | fixtures.catalog, view, sheetView와 lab.dispatch. 320×568, 360×640, 390×844에서 70개씩 검사. [시작·홈·지역](review/title.webp) | 시안 충족 |
 | #591 재사용, UX-10 비용과 잠금 | art, face, gearTabs, field. [성장·정비·교류](review/train.webp) 및 [위키](../../work/base-remaster/wiki/art.md#ssd7-화면별-재사용과-개선) | 시안 충족. 신규 SVG는 검토 후보 |
 | SSD §3·4, #611 HUD | vn, field, paintHero, specialArt. [전투·방어·정산](review/fight.webp) | 시안 충족. 실시간 가림, 프레임 성능, 조준 판정은 엔진 연결 시 검증 |
 | UX-12 피드백과 취소 | [무전탑·원정·기록](review/radio.webp), [저장·확인·목록](review/backup.webp). verify.py의 21개 경로, 병력 드래그와 9명 상세 | 시안 범위. 실제 저장 및 지급은 다음 세션 |
