@@ -5879,7 +5879,7 @@
       ],
       "owner": "A2",
       "status": "READY",
-      "notes": "P02 지역 L5(전체 L20) 승리 후 밤 행렬 경보에서 주민 한 명이 먼저 손을 들고 나서는 순간. 아직 수비대 호명·전투 결과·촌장 취임 전. 지휘관 비식별. #612의 작업 지시에 따라 검토 브랜치에 연결. main 머지·배포 승인 아님."
+      "notes": "P02 지역 L5(전체 L20) 승리 후 밤 행렬 경보에서 주민 한 명이 먼저 손을 들고 나서는 순간. 아직 수비대 호명·전투 결과·촌장 취임 전. 지휘관 비식별. #612의 작업 지시에 따라 검토 브랜치에 연결. main 머지·배포 승인 아님. v2: 주민들 사이에서 잠깐 망설인 뒤 손을 드는 구도."
     }
   ],
   "assets": [
@@ -31011,14 +31011,14 @@
       "owner": "A2",
       "sourceRef": {
         "path": "squad/work/base-remaster/narrative-intake.json",
-        "recordId": "raid_form / P02 첫 자원 v1"
+        "recordId": "raid_form / P02 첫 자원 v2 (평범한 주민)"
       },
       "file": {
         "path": "squad/assets/town/story-p02-first-volunteer.webp",
         "mime": "image/webp",
-        "bytes": 188406,
-        "sha256": "f907019a65317e22d0d2555147ef5c5935611602ccecaa5d98e76ca7c4bc6e8b",
-        "gitBlobSha": "8e50ef3674a6d7b96d0706cb0540e2cba12fe68f",
+        "bytes": 203240,
+        "sha256": "0b601b2aa9861f1f5969da3d27c2b736e6d909d38875b32dde2c6a1dfd60e95f",
+        "gitBlobSha": "f96ff3b5d8ea9a5d95eec667be5877ea723681eb",
         "width": 1439,
         "height": 810
       },
@@ -31042,10 +31042,11 @@
         "artReview": "PASS",
         "adoption": "APPROVED",
         "evidenceRefs": [
-          "https://github.com/Ssuuks/Webpages/pull/612"
+          "https://github.com/Ssuuks/Webpages/pull/612",
+          "https://github.com/Ssuuks/Webpages/commit/c3e39b946d99c852ff2e13f63116968df2d0788a"
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "notes": "2026-12-20 사용자 착수 지시와 브랜치 검수에 따라 신규 삽화 연결. 최종 머지·배포 승인 아님."
+        "notes": "2026-12-20 사용자의 후속 아트 지시를 반영해 같은 정본 ID로 교체. 지정된 15번째 컷에만 삽화를 유지하며 신규 인물·장면·해금은 추가하지 않음. #612 브랜치 검수 한정."
       }
     }
   ],
