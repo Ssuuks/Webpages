@@ -1355,7 +1355,7 @@
         "until": "**L5 승리 뒤 — 모루 실제 합류.**",
         "headingProsePrefix": "**EP2 — L5 휴게소 탈환.**",
         "regionId": "C1-P01",
-        "fingerprint": "fdaf211f03395416",
+        "fingerprint": "51e198e80a4a4201",
         "excludeLines": [
           ""
         ]
@@ -1415,7 +1415,7 @@
           ]
         },
         {
-          "background": "p01-rest-stop"
+          "background": "p01-pass"
         },
         {
           "background": "p01-pass",
@@ -1444,11 +1444,11 @@
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "**EP3 — L10 보건소 구조.** 보건소 앞에도 그 표지판이 있었다. L5에서 남긴 표시가 그대로 있다.",
+        "heading": "**EP3 — L10 보건소 구조.** 보건소 앞에도 그 표지판이 있었다. 뭉치가 그은 금이 그대로였다.",
         "until": "**L10 승리 뒤 — 보건소 구조 결과.**",
         "headingProsePrefix": "**EP3 — L10 보건소 구조.**",
         "regionId": "C1-P01",
-        "fingerprint": "2c12c3185f86554f",
+        "fingerprint": "085c4da59f0e958f",
         "excludeLines": [
           ""
         ]
@@ -1532,11 +1532,11 @@
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "**L15 대왕전 — 기존 최종 출격 직전.** 표시를 남긴 기둥 옆, 셔틀 정류장. 우락이가 길을 막았다.",
-        "until": "**dawn1_1 — L15 승리 뒤 / MAIN.** 우락이가 방망이를 내렸다. 한참 동안 빈 길만 바라봤다.",
+        "heading": "**L15 대왕전 — 기존 최종 출격 직전.** 셔틀 정류장 옆 표지판에 뭉치가 그은 금이 남아 있었다. 거대한 우락이가 길을 막았다.",
+        "until": "**dawn1_1 — L15 승리 뒤 / MAIN.** 우락이는 한참 빈 길을 보더니, 방망이를 내리고 길옆으로 물러섰다.",
         "headingProsePrefix": "**L15 대왕전 — 기존 최종 출격 직전.**",
         "regionId": "C1-P01",
-        "fingerprint": "46a4494905320d9f",
+        "fingerprint": "e18dbcbf105ee2ff",
         "excludeLines": [
           "",
           "누구를 기다리는지 및 과거 인간 정체는 공개하거나 새로 확정하지 않는다.",
@@ -1689,11 +1689,11 @@
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "**dawn1_1 — L15 승리 뒤 / MAIN.** 우락이가 방망이를 내렸다. 한참 동안 빈 길만 바라봤다.",
+        "heading": "**dawn1_1 — L15 승리 뒤 / MAIN.** 우락이는 한참 빈 길을 보더니, 방망이를 내리고 길옆으로 물러섰다.",
         "until": "**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.** 할머니가 보따리를 내려놓았다.",
         "headingProsePrefix": "**dawn1_1 — L15 승리 뒤 / MAIN.**",
         "regionId": "C1-P01",
-        "fingerprint": "f7e88af64868b629",
+        "fingerprint": "833b57aa3815ec12",
         "excludeLines": [
           ""
         ]
@@ -1981,16 +1981,16 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "fox",
+              "who": "bori",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "clean:bori",
               "expression": "normal"
             },
             {
-              "who": "bori",
-              "slot": "right",
-              "art": "clean:bori",
-              "expression": "normal"
+              "who": "p01Elder",
+              "art": "fullbody.p01Elder.vn.base",
+              "expression": "normal",
+              "slot": "right"
             }
           ]
         },
@@ -10830,7 +10830,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/mungchi.md",
         "regionId": "C1-P01",
-        "fingerprint": "9100e9f667bec1de",
+        "fingerprint": "62f3eac5c2483017",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -13919,7 +13919,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "d58a7f6ed2294d77",
+        "fingerprint": "f6e18ebe93531e44",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -13958,7 +13958,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "f1cecd8e467efbd0",
+        "fingerprint": "a4d27c1836859e31",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -16425,7 +16425,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/bori.md",
         "regionId": "C1-P01",
-        "fingerprint": "5793da12beda2e9c",
+        "fingerprint": "f3a726f06f9ca039",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {

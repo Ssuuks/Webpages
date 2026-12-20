@@ -344,3 +344,21 @@ test('P01 optional episode repairs preserve the established reveal and event con
  assert.match(text('br_fox_daily_13'),/내기에서 지면/);
  assert.doesNotMatch(text('br_fox_daily_13'),/오늘은 내가 졌어요/);
 });
+
+test('P01 opening uses the witnessed clues and resolves the loop before settlement',()=>{
+ const scenes=new Map(productNarrativeDefinitions().map(d=>[d.id.slice(16),d.data]));
+ const frame=(id,i)=>scenes.get(id).frames[i];
+ const text=id=>scenes.get(id).frames.map(f=>f.text).join('\n');
+ assert.match(frame('join_mungchi',0).text,/뭉치가 출발하려기에 손을 들었다/);
+ assert.match(frame('join_mungchi',4).text,/마지막 한 명이 줄에 섰다/);
+ assert.match(frame('p01_ep2',4).text,/앞쪽에서 똑, 똑/);
+ assert.equal(frame('p01_ep2',4).visual.background,'p01-pass');
+ assert.match(frame('br_fox_discover',0).text,/닫힌 문 안쪽/);
+ assert.match(frame('br_fox_discover',2).text,/발소리/);
+ assert.match(frame('join_fox',5).text,/전 모루예요/);
+ assert.match(frame('br_bori_discover',2).text,/다친 주민의 팔/);
+ assert.match(frame('p01_ep3',0).text,/뭉치가 그은 금/);
+ assert.match(frame('p01_boss',0).text,/표지판에 뭉치가 그은 금/);
+ assert.match(text('dawn1_1'),/길옆으로 물러섰다[\s\S]*표지판은 다시 나오지 않았다[\s\S]*놀이공원 앞[\s\S]*흩어진 주민들부터 모았다/);
+ assert.ok(frame('p01_settlement',11).visual.actors.some(a=>a.who==='p01Elder'));
+});

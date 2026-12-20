@@ -1367,7 +1367,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:p01_ep2",
-    "source": "lore/SCENARIO.md:118 #fdaf211f03395416",
+    "source": "lore/SCENARIO.md:118 #51e198e80a4a4201",
     "data": {
       "title": "p01_ep2",
       "trigger": "card",
@@ -1464,12 +1464,12 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "닫힌 문 안쪽에서 똑, 똑.",
+          "text": "앞쪽에서 똑, 똑.",
           "type": "center_text",
           "emphasis": false,
           "blackout": false,
           "visual": {
-            "background": "p01-rest-stop"
+            "background": "p01-pass"
           }
         },
         {
@@ -1493,7 +1493,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:p01_ep3",
-    "source": "lore/SCENARIO.md:129 #2c12c3185f86554f",
+    "source": "lore/SCENARIO.md:129 #085c4da59f0e958f",
     "data": {
       "title": "p01_ep3",
       "trigger": "card",
@@ -1530,7 +1530,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "보건소 앞에도 그 표지판이 있었다.",
+          "text": "보건소 앞에도 그 표지판이 있었다. 뭉치가 그은 금이 그대로였다.",
           "visual": {
             "background": "p01-pass",
             "actors": [
@@ -1606,7 +1606,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:p01_boss",
-    "source": "lore/SCENARIO.md:140 #46a4494905320d9f",
+    "source": "lore/SCENARIO.md:140 #e18dbcbf105ee2ff",
     "data": {
       "title": "p01_boss",
       "trigger": "card",
@@ -1643,7 +1643,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "표시를 남긴 기둥 옆, 셔틀 정류장. 우락이가 길을 막았다.",
+          "text": "셔틀 정류장 옆 표지판에 뭉치가 그은 금이 남아 있었다. 거대한 우락이가 길을 막았다.",
           "visual": {
             "background": "p01-shuttle",
             "actors": []
@@ -1800,7 +1800,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:dawn1_1",
-    "source": "lore/SCENARIO.md:153 #f7e88af64868b629",
+    "source": "lore/SCENARIO.md:153 #833b57aa3815ec12",
     "data": {
       "title": "dawn1_1",
       "trigger": "after",
@@ -1829,7 +1829,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "우락이가 방망이를 내렸다. 한참 동안 빈 길만 바라봤다.",
+          "text": "우락이는 한참 빈 길을 보더니, 방망이를 내리고 길옆으로 물러섰다.",
           "visual": {
             "background": "p01-shuttle",
             "actors": [
@@ -1859,7 +1859,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "먼지가 걷힐 무렵, 날이 밝았다.",
+          "text": "날이 밝았다. 정류장을 지나갔다. 그 표지판은 다시 나오지 않았다.",
           "type": "center_text",
           "visual": {
             "background": "p01-dawn",
@@ -1889,7 +1889,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "‘놀이공원 앞’. 멀리 불 꺼진 놀이공원이 보였다.",
+          "text": "‘놀이공원 앞’. 멀리 불 꺼진 공원이 보였다. 흩어진 주민들부터 모았다.",
           "visual": {
             "background": "p01-dawn",
             "actors": [
@@ -2137,16 +2137,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
-                "who": "fox",
+                "who": "bori",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:bori",
                 "expression": "normal"
               },
               {
-                "who": "bori",
-                "slot": "right",
-                "art": "clean:bori",
-                "expression": "normal"
+                "who": "p01Elder",
+                "art": "fullbody.p01Elder.vn.base",
+                "expression": "normal",
+                "slot": "right"
               }
             ]
           }
@@ -12566,7 +12566,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:join_mungchi",
-    "source": "work/base-remaster/cast/mungchi.md:70 #9100e9f667bec1de",
+    "source": "work/base-remaster/cast/mungchi.md:70 #62f3eac5c2483017",
     "data": {
       "title": "join_mungchi",
       "trigger": "event",
@@ -12594,7 +12594,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "손을 들었다.",
+          "text": "뭉치가 출발하려기에 손을 들었다.",
           "visual": {
             "background": "p01-pass",
             "actors": []
@@ -12642,7 +12642,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "마지막 한 명까지, 다시 숫자를 셌다.",
+          "text": "마지막 한 명이 줄에 섰다. 다시 숫자를 셌다.",
           "visual": {
             "background": "p01-pass",
             "actors": [
@@ -15971,7 +15971,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_fox_discover",
-    "source": "work/base-remaster/cast/fox.md:44 #d58a7f6ed2294d77",
+    "source": "work/base-remaster/cast/fox.md:44 #f6e18ebe93531e44",
     "data": {
       "title": "br_fox_discover",
       "trigger": "card",
@@ -16024,7 +16024,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "모루가 문에서 한 걸음 물러난다.",
+          "text": "문 안쪽에서 발소리가 멀어졌다.",
           "visual": {
             "background": "p01-rest-stop",
             "actors": []
@@ -16044,7 +16044,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:join_fox",
-    "source": "work/base-remaster/cast/fox.md:70 #f1cecd8e467efbd0",
+    "source": "work/base-remaster/cast/fox.md:70 #a4d27c1836859e31",
     "data": {
       "title": "join_fox",
       "trigger": "event",
@@ -16072,7 +16072,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "문이 열리자 좀비가 모루에게 달려들었다.",
+          "text": "문이 열리자 좀비가 밖으로 나온 사람에게 달려들었다.",
           "visual": {
             "background": "p01-rest-stop",
             "actors": [
@@ -16087,7 +16087,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "퍽, 퍽! 모루의 원투에 좀비가 나가떨어졌다.",
+          "text": "퍽, 퍽! 원투를 맞은 좀비가 나가떨어졌다.",
           "effects": [
             {
               "type": "shake",
@@ -16118,7 +16118,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "모루가 글러브를 벗고 주민을 부축했다.",
+          "text": "그 사람이 글러브를 벗고 주민을 부축했다.",
           "visual": {
             "background": "p01-rest-stop",
             "actors": [
@@ -16163,7 +16163,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "고마워요. 여기서 식당을 했거든요. 사고 뒤엔 가족을 찾으러 온 분들이 이곳에서 쉬어 갔어요.",
+          "text": "고마워요. 전 모루예요. 여기서 식당을 했어요. 사고 뒤엔 가족을 찾는 분들이 쉬어 갔고요.",
           "visual": {
             "background": "p01-rest-stop",
             "actors": [
@@ -18689,7 +18689,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_bori_discover",
-    "source": "work/base-remaster/cast/bori.md:51 #5793da12beda2e9c",
+    "source": "work/base-remaster/cast/bori.md:51 #f3a726f06f9ca039",
     "data": {
       "title": "br_bori_discover",
       "trigger": "after",
@@ -18760,7 +18760,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "보리가 팔에 붕대를 감았다.",
+          "text": "보리가 다친 주민의 팔에 붕대를 감았다.",
           "visual": {
             "background": "p01-infirmary",
             "actors": [
@@ -18892,7 +18892,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "뭉치의 시선이 둘 사이를 오갔다.",
+          "text": "뭉치가 멀어지는 녀석과 보리를 번갈아 봤다.",
           "visual": {
             "background": "p01-infirmary",
             "actors": [
