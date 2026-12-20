@@ -70,7 +70,7 @@ cases = [
         {"text": "기지 지도 펼침", "background": "town-plaza", "actor": "penguin"},
     ]},
     {"name": "power-return", "scene": "dawn1_5", "sizes": all_sizes, "steps": [
-        {"text": "불빛이 하나씩 들어온다", "background": "p05-electrified-village-night", "actor": None},
+        {"text": "불이 하나씩 켜졌다", "background": "p05-electrified-village-night", "actor": None},
     ]},
 ]
 for name, scene, who, background in boss_links:
