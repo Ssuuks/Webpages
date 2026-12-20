@@ -203,7 +203,7 @@ function dispatch(action) {
     case 'detail':
       s.detailBack = s.route
       s.motion = false
-      return go(k)
+      return go('detail')
     case 'motion':
       s.motion = true
       again()
