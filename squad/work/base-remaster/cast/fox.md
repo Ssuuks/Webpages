@@ -474,7 +474,7 @@ location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
 purpose: "짧은 생활 반응 — 성격·일상/친근함"
 conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
-lines: [{"who":"fox","text":"준비운동부터 해요."}]
+lines: [{"who":"fox","text":"훈련할 거면 준비운동부터 해요."}]
 cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
 estimatedReadingSeconds: 5
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
@@ -501,7 +501,7 @@ location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
 purpose: "짧은 생활 반응 — 성격·일상/친근함"
 conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
-lines: [{"who":"fox","text":"끝나면 따뜻한 거 먹고 가요."}]
+lines: [{"who":"fox","text":"훈련 끝나면 따뜻한 거 먹고 가요."}]
 cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
 estimatedReadingSeconds: 5
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
@@ -528,7 +528,7 @@ location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
 purpose: "짧은 생활 반응 — 성격·일상/친근함"
 conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
-lines: [{"who":"fox","text":"무거워요? 이리 줘 봐요. …이게 무겁다고요?"}]
+lines: [{"who":"fox","text":"짐이 무거우면 저한테 줘요. 그 정도는 제가 들죠."}]
 cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
 estimatedReadingSeconds: 5
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
@@ -650,19 +650,19 @@ owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
 event: "plaza_or_optional_ambient"
-condition: "joined(fox) AND 실제 방문/현장 가능·비경보 AND 실제 칭찬 동작/맥락"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보"
 requiredJoins: ["fox"]
 requiredSeen: []
 cycleLStars: "기존 maxL>3; 별·회차 무관"
 location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
-purpose: "짧은 생활 반응 — 개인 취향/갭 모에"
+purpose: "실제 칭찬 없이도 모루가 자기 취향과 자신감을 드러내는 생활 대사"
 conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
-lines: [{"who":"fox","text":"예쁘다고요? 하하. 보는 눈 있네요."}]
+lines: [{"who":"fox","text":"힘 좋다는 말도 좋지만, 예쁘다는 말도 싫진 않아요. 하하."}]
 cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
 estimatedReadingSeconds: 5
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
-variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 칭찬을 받았다는 전제 없이 읽을 수 있음. ambient 독립 보상 없음."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
 ```
@@ -676,19 +676,19 @@ owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
 event: "plaza_or_optional_ambient"
-condition: "joined(fox) AND 실제 방문/현장 가능·비경보 AND 실제 연출 내기 패배"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보"
 requiredJoins: ["fox"]
 requiredSeen: []
 cycleLStars: "기존 maxL>3; 별·회차 무관"
 location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
-purpose: "짧은 생활 반응 — 성격·일상/친근함"
+purpose: "실제 내기 결과를 단정하지 않고 다시 도전하는 성격을 드러내는 생활 대사"
 conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
-lines: [{"who":"fox","text":"오늘은 내가 졌어요. …내일 다시 하죠."}]
+lines: [{"who":"fox","text":"내기에서 지면 뭐 어때요. 다음에 한 판 더 하면 되죠."}]
 cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
 estimatedReadingSeconds: 5
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
-variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 내기 판정이나 보상 없음. ambient 독립 보상 없음."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
 ```
@@ -762,7 +762,7 @@ location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
 purpose: "짧은 생활 반응 — 성격·일상/친근함"
 conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
-lines: [{"who":"fox","text":"뭐 해요? 재밌어 보이는데 나도 끼워 줘요."}]
+lines: [{"who":"fox","text":"재밌는 일 있으면 나도 끼워 줘요."}]
 cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
 estimatedReadingSeconds: 5
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"

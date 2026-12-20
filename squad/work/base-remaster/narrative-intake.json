@@ -11103,7 +11103,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/mungchi.md",
         "regionId": "C1-P01",
-        "fingerprint": "e874522dec6d3a91",
+        "fingerprint": "0034c3a5fcb4855d",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -15423,7 +15423,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "bb881c5d4bc6e25b",
+        "fingerprint": "59358cf738d0aa99",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -15501,7 +15501,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "b1adc1f213950555",
+        "fingerprint": "d3e3050a56e7750b",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -15579,7 +15579,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "f81f5e401435747a",
+        "fingerprint": "bdbeac15b58d7b64",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -15965,7 +15965,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "e0397cfa1319e1d8",
+        "fingerprint": "2c9016cced00b155",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -16041,7 +16041,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "11c0c6c67ba00395",
+        "fingerprint": "c84b8e674183a060",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -16273,7 +16273,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "670a5f1f288a8c8d",
+        "fingerprint": "64742ea8fcf0423c",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -16885,7 +16885,7 @@
       },
       "visuals": [
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -16896,7 +16896,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -16907,7 +16907,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -16918,7 +16918,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -16929,7 +16929,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -16940,7 +16940,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -16951,7 +16951,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -16962,7 +16962,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -16982,7 +16982,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/bori.md",
         "regionId": "C1-P01",
-        "fingerprint": "21484e8b3f184bbc",
+        "fingerprint": "cf642286392f3d7c",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -17611,7 +17611,7 @@
       },
       "visuals": [
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -17622,7 +17622,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -17633,7 +17633,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -17644,7 +17644,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -17655,7 +17655,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -17666,7 +17666,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -17677,7 +17677,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -17688,7 +17688,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -17699,7 +17699,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -17710,7 +17710,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "bori",
@@ -18419,7 +18419,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/bori.md",
         "regionId": "C1-P01",
-        "fingerprint": "e6427f0f4e3c2486",
+        "fingerprint": "ad2945eac3b1f0a3",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -18961,7 +18961,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/bori.md",
         "regionId": "C1-P01",
-        "fingerprint": "096596b0850a4319",
+        "fingerprint": "b5d2a7ce1c5334fa",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {

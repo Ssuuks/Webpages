@@ -330,3 +330,17 @@ test('daily continuations use the published save identity and keep their gamepla
  const third=byId.get('narrative-scene:br_mungchi_daily_03').data;
  assert.ok(facts(third.condition).some(f=>f.kind==='guard-formed'));
 });
+
+test('P01 optional episode repairs preserve the established reveal and event contracts',()=>{
+ const byId=new Map(productNarrativeDefinitions().map(def=>[def.id.slice(16),def.data]));
+ const text=id=>byId.get(id).frames.map(x=>x.text).join('\n');
+ assert.match(text('br_mungchi_bond_02'),/사진 보고 따라 해/);
+ assert.match(text('br_mungchi_bond_02'),/특별히 사인/);
+ assert.doesNotMatch(text('br_mungchi_bond_02'),/오랜만에 하니까|하루/);
+ for(const id of ['br_mungchi_bond_04','br_mungchi_bond_05'])
+   assert.ok(byId.get(id).condition.children.some(c=>c.fact?.kind==='scene-seen'&&c.fact.id==='confession'),id);
+ for(const id of ['br_bori_bond_01','br_bori_bond_05'])
+   assert.ok(byId.get(id).frames.every(f=>f.visual.background==='town-plaza'),id);
+ assert.match(text('br_fox_daily_13'),/내기에서 지면/);
+ assert.doesNotMatch(text('br_fox_daily_13'),/오늘은 내가 졌어요/);
+});
