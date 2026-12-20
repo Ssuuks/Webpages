@@ -72,6 +72,15 @@ LATE = """async (last=115) => {
   }
   await scenes();
   // The C1 ending acknowledged (as the ending screen does) opens the post-ending support slots.
+  {const r=app.game().app.sceneRoute; if(r)ok(await app.dispatch({type:'scene.route.ack',id:r.id}),'route');}
+  ok(await app.dispatch({type:'scene.enqueue',where:{kind:'ending',cycle:1}}),'enqueue ending');
+  for(let i=0;i<20;i++){
+    const id=sceneNow(app.catalog,app.game()).nextId; if(!id)break;
+    const sessionId='ux-late-end-'+i;
+    ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}),'start end');
+    ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}),'finish end');
+    const r=app.game().app.sceneRoute; if(r)ok(await app.dispatch({type:'scene.route.ack',id:r.id}),'ack end');
+  }
   ok(await app.dispatch({type:'campaign.ending',cycle:1}),'ending');
   const M=c=>app.dispatch({type:'owner',owner:'M02',command:c});
   ok(await M({type:'set-lead',id:'mate:mungchi'}),'lead');
