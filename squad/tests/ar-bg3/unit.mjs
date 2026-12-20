@@ -389,3 +389,7 @@ test('ART-DELIVERY drives the four ID-keyed specialty art roles and Wiki rows', 
     assert.ok(wiki.split('\n').some(row=>row.includes(id)&&row.includes(world.file)&&row.includes(role.head.source)));
   }
 });
+
+// Regression contracts for specialist positions and actual BR flame presentation.
+import './special-rows.mjs';
+import './special-flame.mjs';

@@ -15,6 +15,7 @@ const deepFreeze = v => {
 };
 
 const len = q => (q ? q.value : undefined);
+const FLAME_ABILITIES = new Set(['l2ability:ally-special-flame','l2ability:ally-special-flame-lv2','l2ability:ally-special-flame-lv3']);
 /** A telegraph draws the judgement shape of the ability it will fire (same data the resolution reads, CD-E03 §6.10).
  *  Boss strike/charge: shape at the fixed point from the fixed origin (ox/oz). Summon: a marker only (no damage shape). */
 export function telegraphShape(content, t) {
@@ -60,6 +61,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     if(n>0)kb[role]=n;
     kills+=n;
   }
+  const flameZones=l2.fixedCircleAreas?.(FLAME_ABILITIES)??[];
   return deepFreeze({
     ...(growthV3 ? {growth:growthFacts(st.growth,sq,hero?.def)} : {}),
     phase: st.clock.phase, tick: st.clock.tick, t: st.clock.t, n: sq.n, peak: sq.peak,
@@ -93,6 +95,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     drain: { ...st.field.drain },
     boss: be ? {depth:def(b.def).phases[b.phase-1]?.depth??def(b.def).depth,def:b.def,id:b.id,x:be.x,z:be.z,hp:be.hp,maxHp:be.maxHp,speed:be.moveSpeed,down:b.down, phase:b.phase, patternRoles:def(b.def).patterns.map(p=>p.role),
       chargeInterrupt:!b.down&&def(b.def).stagger?.contactOnly&&b.tele.some(x=>x.kind==='charge')?{damage:b.acc,need:chargeInterruptNeed(def(b.def),star3Troops,encounterHpScale)}:null, staggerUntil:b.stun > st.clock.t ? b.stun : null } : null,
+    ...(flameZones.length ? { flameZones } : {}),
     spitFlights:l2.pendingFixedImpacts('l2ability:c-spit').map(p=>({
       ...p, radius:len(content.l2.require('l2ability','l2ability:c-spit').data.shape.radius),
       sourceId:(st.registry[p.src]??st.tombstones[p.src])?.id??null,
