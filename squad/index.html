@@ -894,12 +894,13 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     </div>
     <p class="tag" id="tTag" hidden></p>
     <p class="town-next" id="townNext"></p>
-    <button id="raidBand" class="raid-band" hidden><i aria-hidden="true">!</i><span><b id="raidBandT">밤 행렬</b><small id="raidBandS"></small></span><i aria-hidden="true">›</i></button>
-    
-    <aside id="townNews" class="town-news" aria-label="마을 소식" hidden>
-      <div><b>마을 소식</b><p id="townNewsText" role="status"></p></div>
-      <button id="townNewsClose" type="button" aria-label="마을 소식 닫기">×</button>
-    </aside>
+    <div class="town-alerts">
+      <button id="raidBand" class="raid-band" hidden><i aria-hidden="true">!</i><span><b id="raidBandT">밤 행렬</b><small id="raidBandS"></small></span><i aria-hidden="true">›</i></button>
+      <aside id="townNews" class="town-news" aria-label="마을 소식" hidden>
+        <div><b>마을 소식</b><p id="townNewsText" role="status"></p></div>
+        <button id="townNewsClose" type="button" aria-label="마을 소식 닫기">×</button>
+      </aside>
+    </div>
     <nav class="town-side" aria-label="방어와 기록">
       <button id="btnTownDefense" class="town-side-btn" type="button" hidden><b>방어</b><small>수비대</small></button>
       <button id="btnTownLog" class="town-side-btn" type="button"><b>기록</b><small>전투 기록</small></button>

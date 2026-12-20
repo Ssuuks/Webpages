@@ -52,7 +52,7 @@ import { upgState, heroLimitOf, townPop, townStageInfo, resultTownDot } from './
 import { createTownView, villageMenus, villageGroups } from './townview.js';
 import { createDecoView } from './decoview.js';
 import { canSup, supLv, deckIds, resForRun, campaignParts, runSig, lapPick, sigLine, joinByProgress, leadStar, joined as mateJoined } from './mates.js';
-import { createMatesView, joinCardQuote } from './matesview.js';
+import { createMatesView, joinCardQuote, trainingCombatNotes } from './matesview.js';
 import { createTrainingView } from './trainingview.js';
 import { MATE_IDS as TRAIN_MATE_IDS } from './roster.js';
 import { canLead as mateCanLead, isAway as mateAway } from './mates.js';
@@ -799,7 +799,7 @@ async function talkToVisitor(id) {
 }
 function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; renderLevels(); show('scrLevels'); armHistory(); }
 let heroTab = 'hero';
-function openHero(tab = 'hero', id = data.deck.lead) { sfx.click(); mode = 'hero'; heroTab = tab; heroPickFromCard = false; matesView.setView(id); trainingView.setView(id); renderHero(); show('scrHero'); armHistory(); }
+function openHero(tab = 'hero', id = data.deck.lead, details = false) { sfx.click(); mode = 'hero'; heroTab = tab; heroPickFromCard = false; matesView.setView(id); trainingView.setView(id, details); renderHero(); show('scrHero'); armHistory(); }
 function openUpg(only = '') { if (presettled()) { sfx.deny(); toast('첫 마을 정착 뒤에 강화할 수 있어요'); return; } sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
 function openPet() { sfx.click(); mode = 'pet'; renderPet(); show('scrPet'); armHistory(); }
 /* BT-C: 첫 정착(P01 L15) 전에는 마을이 없다 — 레벨 선택 · 영웅 편성만 연다(꾸미기 · 시설 · 수비대 등은 정착 뒤) */
@@ -938,10 +938,10 @@ const townFaceEl = (id, scale) => paintedPortrait(id, scale, faceEl(id, scale));
 // SSD7 훈련소: 고른 영웅의 전신(VN 진지한 표정)과 V3 대장 성장 유형(battle/growth.js, 캠페인 문턱) 한 줄
 const heroPoseOf = id => resolvePoseArt(`pose:${id}:serious`);
 function heroGrowthOf(id) {
-  const role = heroGrowthRole('bhero:' + id), p = GROWTH_PACE.campaign;
-  return role === 'operations' ? ['운영형', '대장일 때 병력이 많을수록 기본 공격이 세져요']
-    : role === 'attack' ? ['공격형', `대장일 때 적 ${p.kills}마리 처치마다 +${p.pct}% · 캠페인, 최대 +${MAX_GROWTH_BONUS_PCT}%`]
-    : role === 'defense' ? ['방어형', `대장일 때 ${p.mm / 1000}m 전진마다 +${p.pct}% · 캠페인, 최대 +${MAX_GROWTH_BONUS_PCT}%`]
+  const role = heroGrowthRole('bhero:' + id), p = GROWTH_PACE.campaign, e = GROWTH_PACE.default;
+  return role === 'operations' ? ['운영형', 'V3에서 병력이 많을수록 대장의 기본 공격이 세져요']
+    : role === 'attack' ? ['공격형', `새 1회차 P01–P02: 적 ${p.kills}마리마다 +${p.pct}% · 새 무한: ${e.kills}마리마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
+    : role === 'defense' ? ['방어형', `새 1회차 P01–P02: ${p.mm / 1000}m마다 +${p.pct}% · 새 무한: ${e.mm / 1000}m마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
     : null;
 }
 const formationFaceEl = (id, scale, detail = false) => formationPortrait(id, scale, faceEl(id, scale), {
@@ -1027,6 +1027,7 @@ const trainingView = createTrainingView({
   heroLv: (d, id) => heroLvOf(d, id), heroCost, canLead: mateCanLead, canSup, isAway: mateAway, joined: mateJoined,
   heroLimit, petOpen: () => petOpen(), slots: () => (petOpen() ? data.pets.slots : 0),
   faceEl: formationFaceEl, poseOf: heroPoseOf, growthOf: heroGrowthOf,
+  combatNotes: (d, id) => trainingCombatNotes(id, heroLvOf(d, id), supLv(d, id)),
   upgInfo, upgCost,
   // 최종 강화(최종 단계를 찍은 칸이 +N으로 이어짐, 무한모드 효과) — 후반에도 같은 줄 모양으로
   finalOf: (u) => { if (!(finOpenFor(data, u.id) && FINALS[u.id])) return null; const F = FINALS[u.id], n = finLv(data, u.id); return { name: F.name, n, cost: finCost(n), what: F.what, now: F.v(n), next: F.v(n + 1) }; },
@@ -1034,7 +1035,7 @@ const trainingView = createTrainingView({
   short: (n) => (n >= 100000 ? fmtN(n) : Number(n).toLocaleString('ko')),
   buyUpgrade: (u) => { const lv = upgInfo(u).lv; buyUpgrade('raise-upgrade', u.id, () => { const cur = upgInfo(u); return cur.lv === lv && cur.canBuy; }); },
   ammoName: () => ammoName(ammoForRun(false)), gunName: () => GUNS[gunForRun()]?.name ?? '', stars: () => totalStars(data),
-  openTab: (tab, id) => tab === 'hero' ? openHero('hero', id || data.deck.lead) : openUpg(tab === 'ammo' ? 'ammo' : ''),
+  openTab: (tab, id, details) => tab === 'hero' ? openHero('hero', id || data.deck.lead, details) : openUpg(tab === 'ammo' ? 'ammo' : ''),
   goHome: () => goTitle(true),
   refresh: () => { if (mode === 'hero') renderHero(); else if (mode === 'upg') renderUpg(); renderTitle(); },
 });

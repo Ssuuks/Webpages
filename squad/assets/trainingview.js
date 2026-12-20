@@ -50,13 +50,20 @@ export function createTrainingView(ctx) {
     const d = ctx.data(), H = ctx.HEROES[id];
     const box = el('div', 'ssd-abilities');
     if (!H) return box;
-    const lv = ctx.heroLv(d, id);
+    const notes = ctx.combatNotes(d, id);
+    box.append(el('small', 'ssd-hint', '캠페인·무한의 기본 효과. 마을 방어에서는 일부 효과가 달라요.'));
     const growth = ctx.growthOf(id);
-    if (growth) { const g = el('div', 'ssd-ability ssd-growth'); g.append(el('b', '', growth[0]), el('small', '', '대장 성장 · V3'), el('p', '', growth[1])); box.append(g); }
+    if (growth) { const g = el('div', 'ssd-ability ssd-growth'); g.append(el('b', '', growth[0]), el('small', '', '대장 성장 · V3 적용 전투'), el('p', '', growth[1])); box.append(g); }
     for (const [skill, j] of [[H.passive, 0], [H.skill, 1]]) {
-      if (!skill) continue;
+      const desc = j ? notes?.skill : notes?.passive;
+      if (!desc) continue;
       const a = el('div', 'ssd-ability');
-      a.append(el('b', '', skill.name), el('small', '', j ? `스킬 · ${skill.cd}초` : '지속 효과'), el('p', '', skill.text(lv)));
+      a.append(el('b', '', skill?.name ?? (j ? '대장 스킬' : '지속 효과')), el('small', '', j ? `기본 충전 · ${notes.cd}초` : '지속 효과'), el('p', '', desc));
+      box.append(a);
+    }
+    if (notes?.support) {
+      const a = el('div', 'ssd-ability');
+      a.append(el('b', '', '지원일 때'), el('p', '', notes.support));
       box.append(a);
     }
     return box;
@@ -68,7 +75,7 @@ export function createTrainingView(ctx) {
     const list = el('div', 'ssd-list');
     if (lead && M[lead]) {
       const growth = ctx.growthOf(lead);
-      list.append(row({ lead: face(lead), title: `${M[lead].name}　Lv.${ctx.heroLv(d, lead)}`, desc: '대장 · ' + (growth ? growth[0] : M[lead].kind), right: '상세', onClick: () => ctx.openTab('hero', lead) }));
+      list.append(row({ lead: face(lead), title: `${M[lead].name}　Lv.${ctx.heroLv(d, lead)}`, desc: '대장 · ' + (growth ? growth[0] : M[lead].kind), right: '상세', onClick: () => ctx.openTab('hero', lead, true) }));
     }
     const n = ctx.slots();
     if (n) {
@@ -228,5 +235,5 @@ export function createTrainingView(ctx) {
     else if (tab === 'hero') formation(box);
     else upgrades(box);
   }
-  return { render, setView(id) { view = id; showAbilities = false; } };
+  return { render, setView(id, details = false) { view = id; showAbilities = details; } };
 }

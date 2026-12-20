@@ -64,6 +64,58 @@ export function joinCombatNotes(id, lv, supportLv = 1) {
 }
 
 
+// Display projection of the current standard sortie kit, without roster-era values or runtime writes.
+export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
+  const kit = heroKits.get('bhero:' + id);
+  if (!kit) return null;
+  const n = value => statFormat.format(value);
+  const pct = value => n(value * 100) + '%';
+  function lines(mods, level) {
+    return (mods ?? []).flatMap(m => (modsById.get(m.mod)?.effects ?? []).flatMap(e => {
+      const lv = m.scaleWithLevel ? level : 1;
+      const v = e.value && atLevel(e.value, lv);
+      const key = e.targetIds?.length === 1 && e.targetIds[0];
+      const target = ({'bspecial:medic':'의무병','bspecial:sniper':'저격수','bspecial:rocket':'로켓병'})[key]
+        ?? (e.src?.includes('special') ? (e.src.includes('body') ? '본대·특수병' : '특수병') : e.src?.includes('body') ? '본대' : '대장');
+      switch (e.kind) {
+        case 'attack.mul': return [`${target} ${key === 'bspecial:medic' ? '회복 효과' : '공격력'} +${pct(v - 1)}`];
+        case 'attack.speed': return [`${target} 공격 속도 +${pct(v - 1)}`];
+        case 'attack.rider': {
+          const a = alliedEffects.get(atLevel(e.ids, lv));
+          if (a?.op.kind === 'hp') return [`명중 시 ${pct(a.chance ?? 1)} 확률로 추가 피해`];
+          if (a?.op.kind === 'displace') return [`${target} 명중 시 ${pct(a.chance ?? 1)} 확률로 적을 밀어내요.`];
+          return [];
+        }
+        case 'loss.contact': return [`적과 부딪쳐 잃는 병력 ${pct(v)} 감소`];
+        case 'loss.reduce': return [`${e.causes ? '길의 위험물로 ' : ''}잃는 병력 ${pct(v)} 감소`];
+        case 'death.guard': return [`특수병 손실을 ${pct(v)} 확률로 방지`];
+        case 'heal.periodic': return [`회복 가능 병력 초당 ${n(v)}명 회복`];
+        case 'gate.bonus': return [`증원 게이트마다 병력 +${Math.floor(v)}명`];
+        case 'gate.reduce': return [`감산 게이트 병력 손실 ${pct(v)} 감소`];
+        case 'gain.mul': return [`${e.causes?.includes('skill') ? '보급 상자·스킬' : '보급 상자'} 증원 +${pct(v - 1)}`];
+        case 'kit.duration': return [`대장 스킬 지속 시간 +${pct(v - 1)}`];
+        case 'kit.charge': return [`대장 스킬 충전 속도 +${pct(v - 1)}`];
+        case 'support.amp': return [`다른 지원의 강화 가능한 효과 +${pct(v - 1)}`];
+        default: return [];
+      }
+    }));
+  }
+  const active = kit.actions.flatMap(a => {
+    if (a.kind === 'timedModifier') return [`${a.duration}초간 ${lines([a], leadLevel).join(' 및 ')}`];
+    if (a.kind === 'grantTroops') return [a.nByLevel ? `병력 ${atLevel(a.nByLevel, leadLevel)}명 즉시 합류` : `현재 병력의 ${pct(atLevel(a.fractionByLevel, leadLevel))}만큼 합류`];
+    if (a.kind === 'fieldAction') return [a.field === 'gatePull' ? '가장 가까운 사격 게이트를 최대치로 변경' : `전방 ${a.dist}m의 미발동 위험물 제거`];
+    if (a.kind !== 'l2Activate') return [];
+    const b = alliedAbilities.get(a.ability);
+    if (!b) return [];
+    if (b.filter === 'friendly') return ['회복 가능 병력을 즉시 회복'];
+    if (b.delivery.kind === 'area') return [`사거리 ${b.range.value}m · 반경 ${b.shape.radius.value}m 범위 공격 ${b.delivery.pulses}회`];
+    if (b.shape.kind === 'cone') return [`전방 ${b.range.value}m의 적을 때려 밀치고 잠시 멈춰요.`];
+    return [`사거리 ${b.range.value}m에서 ${b.burst.count > 1 ? b.burst.count + '회 연속 공격' : '적 공격'}`];
+  });
+  return { cd: kit.cd, skill: active.join(' · '), passive: lines(kit.passive, leadLevel).join(' · '),
+    support: lines(alliedSupports.get('bsupport:' + id)?.passive, supportLevel).join(' · ') };
+}
+
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const dia = (n) => '◆'.repeat(n) + '◇'.repeat(Math.max(0, STAR_MAX - n));
 const ko = (n) => (n | 0).toLocaleString('ko');
