@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<style>svg>g>g[id]{display:none}svg>g>g:target{display:inline}</style>
+<defs>
+  <linearGradient id="brass"><stop stop-color="#bd642e"/><stop offset=".33" stop-color="#ffeda0"/><stop offset=".72" stop-color="#ffbd45"/><stop offset="1" stop-color="#b6531f"/></linearGradient>
+  <g id="shell" stroke="#1a1c2e" stroke-width="2" stroke-linejoin="round">
+    <path fill="currentColor" d="M24 26V15Q25 7 32 2Q39 7 40 15V26"/>
+    <path fill="#fff" stroke="none" d="M27 18Q26 10 32 7L30 18Z"/>
+    <path fill="url(#brass)" d="M23 22H41L43 28V51H21V28ZM21 54H43V60H21Z"/>
+    <path fill="currentColor" d="M21 31H43V41H21Z"/>
+  </g>
+</defs>
+<g transform="rotate(32 32 32)">
+  <g id="round0" color="#b3cde6"><use href="#shell"/></g>
+  <g id="round1" color="#ff7142"><use href="#shell"/><path fill="white" d="m32 29 2 5 6 2-6 2-2 6-2-6-6-2 6-2Z"/></g>
+  <g id="round2" color="#ffce33"><use href="#shell"/><path stroke="#744718" fill="none" stroke-width="3" d="m26 39 6-5 6 5"/></g>
+  <g id="round3" color="#62dafa"><use href="#shell"/><path stroke="white" stroke-width="2" d="M32 29V43M26 32L38 40M26 40L38 32"/></g>
+  <g id="round4" color="#f4f6ff"><use href="#shell"/><path fill="#40577a" d="m32 27 6 12-6-3-6 3Z"/></g>
+  <g id="round5" color="#c694ff"><use href="#shell"/><path fill="#fff" d="M32 28H38L33 35H38L28 45L31 37H26Z"/></g>
+  <g id="round6" color="#ff84a6"><use href="#shell"/><path stroke="white" stroke-width="4" d="M32 30V42M26 36H38"/></g>
+  <g id="round7" color="#89ce39"><use href="#shell"/><circle cx="32" cy="36" r="4" fill="white"/></g>
+</g>
+<g stroke="#15182a" stroke-width="2" stroke-linejoin="round" transform="rotate(-30 32 32)">
+  <g id="gun0" fill="#99b8d1"><path d="M4 25H51V35H36L38 52H30L27 35H23L17 48H9L14 33H4ZM51 27H61V32H51Z"/><path fill="#ffc353" d="M12 26H39V31H12Z"/></g>
+  <g id="gun1" fill="#e09550"><path d="M2 33L20 24H60V34H22L4 45Z"/><path fill="#b5c7d9" d="M21 23H61V30H21ZM32 31H51V37H32Z"/></g>
+  <g id="gun2" fill="#89adb1"><path d="M3 29H20V24H45V28H63V32H44V36H26L20 45H13L16 35L3 41Z"/><path fill="#ffd677" d="M21 16H39V14H44V22H21ZM28 36H36V45H28Z"/></g>
+</g>
+</svg>

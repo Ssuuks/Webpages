@@ -1,0 +1,284 @@
+.ssd .vn {
+  padding: 0;
+}
+.ssd .vn .actor {
+  inset: 6% -20% -39%;
+  z-index: -2;
+}
+.ssd .vn .veil {
+  background: linear-gradient(#000e, #000b 9%, transparent 18%, transparent 62%, #000d 81%, #000 100%);
+}
+.ssd .vn .rail {
+  padding: var(--top) var(--pad) 0;
+  gap: var(--sm);
+}
+.ssd .vn .rail button {
+  font-size: var(--label);
+}
+.ssd .dialogue {
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  text-align: left;
+  justify-content: start;
+  padding: var(--lg) var(--pad) var(--bottom);
+  font-weight: 450;
+}
+.ssd .dialogue .speech {
+  min-height: 4.8em;
+  line-height: 1.6;
+}
+.ssd .dialogue small {
+  text-align: right;
+}
+.ssd .battleScene {
+  padding: 0;
+  touch-action: none;
+}
+.ssd .hud {
+  position: absolute;
+  inset: 0;
+  z-index: var(--overlay);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  padding: var(--top) var(--pad) var(--bottom);
+  background: linear-gradient(#071729f5, transparent 30%, transparent 73%, #041120ef);
+  text-shadow: var(--shade);
+}
+.ssd .hud button {
+  pointer-events: auto;
+}
+.ssd .meter {
+  height: 7px;
+  background: #041326aa;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: var(--sm) 0;
+}
+.ssd .meter i {
+  display: block;
+  width: 62%;
+  background: var(--accent);
+  height: 100%;
+}
+.ssd .boss .meter i {
+  background: var(--hot);
+}
+.ssd .skill {
+  --size: 62px;
+  flex-direction: column;
+  gap: var(--xs);
+  align-self: flex-end;
+  margin-bottom: 8%;
+  font-size: var(--label);
+  text-shadow: inherit;
+}
+.ssd .cutin {
+  position: absolute;
+  top: 29%;
+  left: 0;
+  right: 0;
+  background: var(--glass);
+  padding: var(--md);
+  text-align: center;
+  font-size: var(--title);
+  font-weight: 800;
+}
+.ssd .amount {
+  position: absolute;
+  top: 59%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--title);
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 2px 3px black;
+}
+.ssd .vn.full .actor {
+  inset: 10% 0 14%;
+}
+.ssd .vn.closeup .actor {
+  inset: 11% -45% -90%;
+}
+.ssd .vn .quiet {
+  filter: brightness(0.54);
+}
+.ssd .vn .speaking {
+  filter: brightness(1.05);
+}
+.ssd .vn.duo .actor {
+  inset: 14% 10% -40% -50%;
+}
+.ssd .vn.duo .actor + .actor {
+  inset: 14% -50% -40% 10%;
+}
+.ssd .dialogue .lead {
+  border-left: 3px solid;
+  padding-left: var(--sm);
+}
+.ssd:has(dialog[open] .history) .vn :is(.rail, .dialogue) {
+  visibility: hidden;
+}
+.ssd .world {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--road) center/70px;
+  image-rendering: pixelated;
+}
+.ssd .horizon {
+  position: absolute;
+  inset: 0 0 66%;
+  background:
+    var(--mid) bottom center/100% auto no-repeat,
+    var(--far) top center/cover no-repeat;
+}
+.ssd .road {
+  position: absolute;
+  inset: 34% 0 0;
+  background:
+    linear-gradient(90deg, #172c4980, transparent 18% 82%, #172c4980),
+    var(--road) center/94px;
+  clip-path: polygon(34% 0, 66% 0, 126% 100%, -26% 100%);
+}
+.ssd .dot,
+.ssd #squad canvas {
+  display: inline-block;
+  width: var(--cell, 40px);
+  aspect-ratio: 1;
+  height: auto;
+  flex: none;
+  background-size: 800% 100%;
+  filter: drop-shadow(0 3px 1px #12213b60);
+  image-rendering: pixelated;
+}
+.ssd .enemy,
+.ssd #squad,
+.ssd .fortline {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 32%;
+  --cell: min(9vw, 4.7dvh, 42px);
+}
+.ssd .rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: calc(var(--cell) * -0.28);
+}
+.ssd #squad {
+  top: 66%;
+  --cell: min(10vw, 5.6dvh, 48px);
+}
+.ssd #squad canvas {
+  width: calc(var(--cell) * 1.5);
+}
+.ssd .enemy .giant {
+  width: min(48vw, 24dvh);
+}
+.ssd .gate,
+.ssd .fortline {
+  position: absolute;
+  inset: 48% 15% auto;
+  display: flex;
+  gap: var(--sm);
+}
+.ssd .gate b {
+  flex: 1;
+  background: url(../../assets/battle-art/env/bg3-gates.png) left top/300% 200%;
+  aspect-ratio: 320/104;
+  display: grid;
+  place-items: center;
+  font-size: var(--title);
+  text-shadow: var(--shade);
+}
+.ssd .gate b + b {
+  background-position: 50% 0;
+}
+.ssd .fortline {
+  transform: none;
+  justify-content: center;
+  background: url(../../assets/battle-art/hd/battle.facility.barricade.level1.png) center bottom/auto 56%
+    repeat-x;
+}
+.ssd .fortline .dot {
+  width: 24%;
+  transform: translateY(-30%);
+}
+.ssd .hud {
+  background: linear-gradient(#061327fa, #07182bc7 14%, transparent 28%, transparent 77%, #031022fa 98%);
+}
+.ssd .status,
+.ssd .status span,
+.ssd .loadout {
+  display: flex;
+  align-items: center;
+  gap: var(--xs);
+  font-size: var(--caption);
+  font-weight: 700;
+}
+.ssd .status span {
+  color: var(--gold);
+  margin-left: auto;
+}
+.ssd .status .glyph {
+  width: 19px;
+  height: 19px;
+}
+.ssd .hud .skill {
+  --size: 54px;
+  margin-bottom: 2%;
+  text-shadow: var(--shade);
+}
+.ssd .hud .skill .face {
+  box-shadow:
+    0 0 0 3px var(--gold),
+    0 0 20px #ffbd49;
+}
+.ssd .hud .rail:last-child {
+  margin-top: var(--sm);
+}
+.ssd .loadout .dot {
+  width: 32px;
+}
+.ssd .loadout small {
+  display: block;
+}
+.ssd .boss {
+  color: #ffc4b1;
+}
+.ssd .cutin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--md);
+  background: linear-gradient(95deg, #0b214499, #061223f2);
+}
+.ssd .cutart {
+  height: 14dvh;
+  max-width: 55%;
+  object-fit: contain;
+}
+.ssd .special {
+  background: url(../../assets/battle-art/env/bg3-cage-heads.png) no-repeat;
+  image-rendering: pixelated;
+  filter: var(--lift);
+}
+.ssd .enemy {
+  --cell: min(10vw, 5.3dvh, 47px);
+}
+.ssd #squad {
+  --cell: min(11vw, 6dvh, 50px);
+}
+.ssd .hud .skill {
+  margin-bottom: 0;
+}
+.ssd .status {
+  white-space: nowrap;
+}
+.ssd .hud .loadout {
+  white-space: nowrap;
+}

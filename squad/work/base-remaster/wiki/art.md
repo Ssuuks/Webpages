@@ -16,6 +16,20 @@
 
 시안에는 **화면 슬롯 → 참조 ID 또는 파일 → 현행 사용/후보 상태**를 적는다. 기존 승인 어셋으로 못 채우는 슬롯만 새 제작 후보로 남긴다. 제품은 이 문서를 파싱하지 않으며, 승인·실사용 연결은 [ART-DELIVERY](../../../art-concepts/ART-DELIVERY.json)에서 갱신한다. 전체 이미지 소비처의 이관 완료가 UX 디자인의 선행 조건은 아니다.
 
+### SSD7 화면별 재사용과 개선
+
+#610 → #591 병합 후속 [SSD7 시안과 비교 캡처](../../../testlab/ssd7/README.md#5-검수-자료). 아래 경로는 squad/ 기준이다. 기존 승인·제품 연결은 유지한다. SSD6의 옛 표시는 비교용으로 보존하며 전역 교체·폐기·READY 승격은 없다.
+
+| 화면과 ID | 기존 경로와 관계 | SSD7 적용 및 판단 |
+| --- | --- | --- |
+| 타이틀·홈·정착 · brand.title.composite, brand.troop.formal | assets/ux-r-art/ux-r-title-mungchi-v01.webp, art-concepts/common-emblem/squad-emblem-formal-v01.png | 기존 합성 로고 전체 폭과 정식 문장 재사용. 별도 CI·깃발 원본 변경 없음 |
+| 홈·모닥불·지역·VN · product.assets.town.* | assets/town/vd07.webp, story-town-campfire.webp, story-p01-pass.webp 등 [등록부](../../../assets/product-image-art.generated.js) | 기존 배경과 VN_POSE_ART 원화를 장면별로 표시. SSD6의 v1.webp는 모닥불 장면에서만 변경 |
+| 훈련소·정비·합류·스킬 · mate:&lt;id&gt; | SSD6 assets/town/portraits.webp → [JOIN_ART.still](../../../assets/join-art.js)의 개별 원본 | [face](../../../testlab/ssd7/components.js)와 [인물별 크롭](../../../testlab/ssd7/components.css)으로 정지 초상 파생 표시. 원화 파일 불변. 합류는 전체 화면, 기존 영상은 상세에서만 선택 |
+| 자원·메뉴·승패 · icon.wallet.*, result.victory.blank, result.defeat.blank | [UI manifest](../../../assets/ui/manifest.json)의 icons/, results/result-*-blank-v01.png | [art.js](../../../testlab/ssd7/art.js)에서 #445 자원과 기능 아이콘 재사용. 승패 제목은 배너 중앙에 DOM 텍스트. 제품 미채택 항목은 계속 후보 |
+| 출격·주요 행동·공통 조작 · SSD7 sortie, button.primary.gold | #613의 CSS 그라데이션 → [출격 SVG](../../../testlab/ssd7/sortie.svg) 및 assets/ui/buttons/button-primary-gold.png | 출격은 기존 주황 시안을 다듬어 남색 테두리와 금색 월계수를 적용한 벡터 후보. 주요 버튼은 기존 금색 월계수 이미지의 좌우를 보존하고 가운데만 확장한다. [뒤로·닫기·이어하기](../../../testlab/ssd7/art.js)는 1:1 벡터 후보. 제품 교체 없음 |
+| 탄종·총기 · ordnance.svg#round0…7, #gun0…2 | 기존 assets/main.js의 색점과 [roster](../../../assets/roster.js) 명칭·색상 참조. 원본 아이콘 없음 | [신규 SVG](../../../testlab/ssd7/ordnance.svg) 한 파일에 탄종 8종·총기 3종. 작렬·빙결·치료 등의 표식과 총신 길이로 작은 칸에서 구별. SSD7 정비 전용 검토 후보, 전역 교체 없음 |
+| 전장·방어 · bspecial:medic, bspecial:rocket, product.assets.pix.native-actors.* | assets/battle-art/env/bg3-cage-heads.png, bg3-gates.png, bg3-facility-a/b.png, assets/pix/native-actors/, assets/pix/hero64/ | [field.js](../../../testlab/ssd7/field.js)에서 specialArt의 머리 칸, 기존 전투 도트와 지형을 조합. 전장용 새 도트나 체력 계산 없음 |
+
 | 하위 가지 | 공식 원본 | 찾는 기준 |
 | --- | --- | --- |
 | **디렉팅 원칙과 브랜드** | [아트 디렉팅과 운영](../ART-PIPELINE.md) · [게임 CI](../../../art-concepts/game-ci/README.md) · [공통 부대 문장](../../../art-concepts/common-emblem/README.md) · [UI 디자인 표준](../../product-design/UX-DESIGN-STANDARD.md) | 톤과 형태의 승인, 로고·문장·제품 UI 사용 규칙. 시안은 제품 채택과 구분. |
@@ -45,7 +59,7 @@
 <!-- product-image-registry:begin -->
 ### 저장소 전체 이미지와 제품 적용 범위
 
-[전체 파일 색인 TSV](image-inventory.tsv): Git에 등록된 **2259개**. 제품 내보내기 목록 **320개**, 제품 폴더 내 내보내기 미등록 **211개**, 아트 원본·시안 폴더(제품 목록 제외) **1663개**, 그 외 저장소 이미지 **65개**.
+[전체 파일 색인 TSV](image-inventory.tsv): Git에 등록된 **2269개**. 제품 내보내기 목록 **320개**, 제품 폴더 내 내보내기 미등록 **211개**, 아트 원본·시안 폴더(제품 목록 제외) **1663개**, 그 외 저장소 이미지 **75개**.
 
 바이트가 같은 그룹 **70개**, 추가 복사본 **70개**. 제품 내보내기 목록 안에서 같은 이미지가 두 경로에 들어 있는 그룹은 **0개**. 이는 제거 후보 수이지 삭제 승인이나 실제 용량 절감량이 아니다.
 
