@@ -30,6 +30,114 @@
         "$ref": "#/$defs/asset"
       }
     },
+    "specialArt": {
+      "type": "object",
+      "required": ["headOutput", "captiveSheet", "roles"],
+      "properties": {
+        "headOutput": {"type": "string", "minLength": 1},
+        "captiveSheet": {
+          "type": "object",
+          "required": ["path", "width", "height", "sha256"],
+          "properties": {
+            "path": {"type": "string", "minLength": 1},
+            "width": {"type": "integer", "minimum": 1},
+            "height": {"type": "integer", "minimum": 1},
+            "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+          },
+          "additionalProperties": false
+        },
+        "roles": {
+          "type": "object",
+          "required": [
+            "bspecial:medic",
+            "bspecial:sniper",
+            "bspecial:rocket",
+            "bspecial:flame"
+          ],
+          "properties": {
+            "bspecial:medic": {
+              "$ref": "#/$defs/specialArtRole"
+            },
+            "bspecial:sniper": {
+              "$ref": "#/$defs/specialArtRole"
+            },
+            "bspecial:rocket": {
+              "$ref": "#/$defs/specialArtRole"
+            },
+            "bspecial:flame": {
+              "$ref": "#/$defs/specialArtRole"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "Existing product use by ID; does not promote any delivery approvals."
+    },
+    "brandArt": {
+      "type": "object",
+      "description": "Already-shipped screens only; no art approval promotion.",
+      "required": [
+        "brand.title.composite",
+        "brand.troop.formal",
+        "hero.mungchi.presettle"
+      ],
+      "properties": {
+        "brand.title.composite": {
+          "$ref": "#/$defs/brandArtImage"
+        },
+        "brand.troop.formal": {
+          "$ref": "#/$defs/brandArtImage"
+        },
+        "hero.mungchi.presettle": {
+          "$ref": "#/$defs/brandArtImage"
+        }
+      },
+      "additionalProperties": false
+    },
+    "characterJoinArt": {
+      "type": "object",
+      "required": [
+        "backdrop",
+        "characters"
+      ],
+      "properties": {
+        "backdrop": {
+          "$ref": "#/$defs/characterJoinImage"
+        },
+        "characters": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/characterJoinRow"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "runtimeImages": {
+      "type": "array",
+      "description": "Stable file IDs for the current product, not new visual or delivery approvals.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^product\\.[a-z0-9_]+(?:[.-][a-z0-9_]+)*$"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(delivery|brand|join|special|current):.+"
+          },
+          "scope": {"const": "repository"}
+        },
+        "additionalProperties": false
+      }
+    },
     "bindings": {
       "type": "array",
       "items": {
@@ -39,6 +147,231 @@
   },
   "additionalProperties": false,
   "$defs": {
+    "characterJoinImage": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "characterJoinLoop": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256",
+        "width",
+        "height",
+        "durationMs"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "characterJoinScene": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256",
+        "cut",
+        "durationMs"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "cut": {
+          "type": "number",
+          "minimum": 0,
+              "maximum": 0.99999
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "backdrop": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "characterJoinRow": {
+      "type": "object",
+      "required": [
+        "id",
+        "still"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mate:[a-z0-9-]+$"
+        },
+        "still": {
+          "$ref": "#/$defs/characterJoinImage"
+        },
+        "loop": {
+          "$ref": "#/$defs/characterJoinLoop"
+        },
+        "scene": {
+          "$ref": "#/$defs/characterJoinScene"
+        }
+      },
+      "additionalProperties": false
+    },
+    "brandArtImage": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type":"string","minLength":1},
+        "sha256": {"type":"string","pattern":"^[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "specialArtRole": {
+      "type": "object",
+      "required": [
+        "front",
+        "captive",
+        "world"
+      ],
+      "properties": {
+        "front": {
+          "type": "object",
+          "required": [
+            "manifestId",
+            "sha256",
+            "crop",
+            "mask"
+          ],
+          "properties": {
+            "manifestId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "crop": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "mask": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 3
+            }
+          },
+          "additionalProperties": false
+        },
+        "captive": {
+          "type": "object",
+          "required": [
+            "rect",
+            "frontSha256"
+          ],
+          "properties": {
+            "rect": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "frontSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "world": {
+          "type": "object",
+          "required": [
+            "id",
+            "file",
+            "cell",
+            "foot",
+            "sha256"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "file": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cell": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "foot": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
     "demand": {
       "type": "object",
       "required": [

@@ -329,7 +329,7 @@
   align-items: flex-end;
   margin: -18px -16px 0;
   padding: 0 13px;
-  background: linear-gradient(90deg, #211b2bf5, #39243d7a 72%, #3d24495e), url('./town/story-procession.webp') center 52% / cover;
+  background: linear-gradient(90deg, #211b2bf5, #39243d7a 72%, #3d24495e), var(--product-assets-town-story-procession) center 52% / cover;
 }
 .raid-banner-art::after {
   content: '';
@@ -456,7 +456,7 @@
 #scrRaid .raid-box h3, #scrRaidRes .raid-box h3 { color: #f3bf8c; }
 #scrRaid .raid-box li, #scrRaidRes .raid-box li { line-height: 1.45; font-size: 13px; }
 #scrRaid .raid-line, #scrRaidRes .raid-line, #scrGuard .raid-line { background: #a276871f; border-left-color: #cd8eac; }
-#scrRaidRes .raid-banner-art:has(.raid-title.won) { background-image: linear-gradient(90deg, #211b2bf5, transparent), url('./town/ridge.webp'); }
+#scrRaidRes .raid-banner-art:has(.raid-title.won) { background-image: linear-gradient(90deg, #211b2bf5, transparent), var(--product-assets-town-ridge); }
 #scrRaidRes .raid-banner-art .raid-title.won { color: #ffdc9c; }
 
 .defense-head {
@@ -669,7 +669,7 @@
   width: 38px;
   height: 38px;
   flex: none;
-  background-image: url("./town/hud-icons.webp");
+  background-image: var(--product-assets-town-hud-icons);
   background-size: 400% 200%;
   background-repeat: no-repeat;
 }
@@ -1116,7 +1116,7 @@
 .town-growth-goal { color: var(--town-paper); font-size: 12px; line-height: 1.35; margin: 0; overflow-wrap: anywhere; }
 .town-facility-list button { display: grid; grid-template-columns: 40px minmax(0,1fr); align-items: center; gap: 7px; min-height: 60px; }
 .town-facility-icon { display: grid; place-items: center; width: 40px; height: 44px; }
-.town-facility-art { display: block; background-image: url('./town/atlas.webp'); background-repeat: no-repeat; flex: none; }
+.town-facility-art { display: block; background-image: var(--product-assets-town-atlas); background-repeat: no-repeat; flex: none; }
 .town-facility-copy { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
 .town-facility-list small { line-height: 1.35; font-size: 11px; }
 .town-facility-list button.novel:not(:disabled) { border-color: #e9b67e; background: #e9b67e13; }

@@ -1,6 +1,6 @@
 // Visual-only atlases for the HD3 backdrop props and owned raid buildings.
 // Cells match art-concepts/bg3-sd-roster-v2/field/sheet-index.json in row-major order.
-const ROOT = './assets/battle-art/env/';
+import {productImage} from '../product-image-art.generated.js';
 export const FIELD_SCENERY_SHEETS = Object.freeze({
   'bg3-scenery-p01-p02': [5, 2],
   'bg3-scenery-p03-p04': [5, 2],
@@ -72,7 +72,8 @@ export function createFieldScenery(onChange) {
         onChange();
       } catch { /* optional raster: retain pre-existing sprite */ }
     };
-    im.src = ROOT + name + '.png';
+    const src = productImage(`product.assets.battle-art.env.${name}`);
+    if (src) im.src = src;
   }
   function get(slot) {
     if (!slot) return null;

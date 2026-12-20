@@ -1,3 +1,4 @@
+import {productImage} from '../product-image-art.generated.js';
 import {createRenderer} from '../render.js';
 import {createNativePixelGrid} from './bg3-native-roster.js';
 import {hero64Source as mungchiHero64} from './hero64/mungchi.js';
@@ -17,7 +18,7 @@ import {infantrySource,shotgunInfantrySource} from './bg3-infantry.js';
 const TERRAIN_LAYERS = { far:[96,64], mid:[96,32], road:[64,64] };
 export const BG3_TERRAIN = Object.fromEntries(['sand-pass','snow','city','forest','lava','park'].map(key => [
   key, Object.fromEntries(Object.entries(TERRAIN_LAYERS).map(([part,[w,h]]) => [
-    part, { src:`./assets/battle-art/env-v2/battle.terrain.${key}.${part}.png`, w, h }
+    part, { src:productImage(`product.assets.battle-art.env-v2.battle.terrain.${key}.${part}`), w, h }
   ]))
 ]));
 

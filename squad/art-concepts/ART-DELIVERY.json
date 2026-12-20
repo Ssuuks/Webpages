@@ -32608,5 +32608,1877 @@
       "assetId": "ap-vn.cg.moru-rescue-motion-backdrop-v01",
       "approvalRef": "squad/art-concepts/br-character/moru-sol/p01-rescue-cg-v01.json"
     }
+  ],
+  "specialArt": {
+    "headOutput": "assets/battle-art/env/bg3-cage-heads.png",
+    "captiveSheet": {
+      "path": "assets/battle-art/env/bg3-captive-specials.png",
+      "width": 160,
+      "height": 64,
+      "sha256": "42df61ded40a0ca9018fc97125c1cc243797b4d95caa23f5f2e55290387a7db1"
+    },
+    "roles": {
+      "bspecial:medic": {
+        "front": {
+          "manifestId": "medic",
+          "sha256": "57f61cff5dc6cf17a18b822e4083bee6a22bbe443fa698f9b91d48512061e464",
+          "crop": [
+            97,
+            1,
+            221,
+            109
+          ],
+          "mask": [
+            [
+              97,
+              0
+            ],
+            [
+              222,
+              0
+            ],
+            [
+              222,
+              80
+            ],
+            [
+              204,
+              99
+            ],
+            [
+              193,
+              96
+            ],
+            [
+              177,
+              105
+            ],
+            [
+              146,
+              105
+            ],
+            [
+              129,
+              97
+            ],
+            [
+              108,
+              94
+            ],
+            [
+              97,
+              81
+            ]
+          ]
+        },
+        "captive": {
+          "rect": [
+            0,
+            0,
+            40,
+            64
+          ],
+          "frontSha256": "57f61cff5dc6cf17a18b822e4083bee6a22bbe443fa698f9b91d48512061e464"
+        },
+        "world": {
+          "id": "medic",
+          "file": "soldier-medic-8x1.png",
+          "cell": 64,
+          "foot": 62,
+          "sha256": "b0ce3e7a4e553d5f66fd13af2c6eed7e8f1c6aeaf3db301d20016647f857a50e"
+        }
+      },
+      "bspecial:sniper": {
+        "front": {
+          "manifestId": "marksman",
+          "sha256": "64647721615fe911ddea1a43e13a9c7e6239e47ffb0c6640bd127d459742b786",
+          "crop": [
+            87,
+            1,
+            232,
+            114
+          ],
+          "mask": [
+            [
+              87,
+              0
+            ],
+            [
+              232,
+              0
+            ],
+            [
+              232,
+              99
+            ],
+            [
+              216,
+              106
+            ],
+            [
+              198,
+              104
+            ],
+            [
+              185,
+              102
+            ],
+            [
+              177,
+              107
+            ],
+            [
+              161,
+              107
+            ],
+            [
+              147,
+              102
+            ],
+            [
+              128,
+              105
+            ],
+            [
+              111,
+              111
+            ],
+            [
+              87,
+              97
+            ]
+          ]
+        },
+        "captive": {
+          "rect": [
+            40,
+            0,
+            40,
+            64
+          ],
+          "frontSha256": "64647721615fe911ddea1a43e13a9c7e6239e47ffb0c6640bd127d459742b786"
+        },
+        "world": {
+          "id": "marksman",
+          "file": "soldier-marksman-8x1.png",
+          "cell": 64,
+          "foot": 62,
+          "sha256": "998d4c0cfa79efde01697c0166741255650de82d925e92f5740ea3d2c6e6bc72"
+        }
+      },
+      "bspecial:rocket": {
+        "front": {
+          "manifestId": "rocket",
+          "sha256": "f66a66d2b0bcd7b9eeb9d2de8e4067da5b3dcffa897e828288e655591d57c334",
+          "crop": [
+            91,
+            1,
+            216,
+            108
+          ],
+          "mask": [
+            [
+              91,
+              0
+            ],
+            [
+              216,
+              0
+            ],
+            [
+              216,
+              83
+            ],
+            [
+              200,
+              89
+            ],
+            [
+              186,
+              96
+            ],
+            [
+              169,
+              105
+            ],
+            [
+              149,
+              105
+            ],
+            [
+              135,
+              100
+            ],
+            [
+              118,
+              92
+            ],
+            [
+              102,
+              87
+            ],
+            [
+              91,
+              81
+            ]
+          ]
+        },
+        "captive": {
+          "rect": [
+            80,
+            0,
+            40,
+            64
+          ],
+          "frontSha256": "f66a66d2b0bcd7b9eeb9d2de8e4067da5b3dcffa897e828288e655591d57c334"
+        },
+        "world": {
+          "id": "rocket",
+          "file": "soldier-rocket-8x1.png",
+          "cell": 64,
+          "foot": 62,
+          "sha256": "9e50075315422237e5c2a40408f48fe9a04bde00df9d84977c3b4fdb84860e6e"
+        }
+      },
+      "bspecial:flame": {
+        "front": {
+          "manifestId": "flame",
+          "sha256": "5d7b8016835cbd9863d0a663ab0daa809f482a462148e919e654065e7215a008",
+          "crop": [
+            98,
+            1,
+            225,
+            108
+          ],
+          "mask": [
+            [
+              98,
+              0
+            ],
+            [
+              225,
+              0
+            ],
+            [
+              225,
+              82
+            ],
+            [
+              206,
+              88
+            ],
+            [
+              188,
+              95
+            ],
+            [
+              174,
+              105
+            ],
+            [
+              151,
+              105
+            ],
+            [
+              134,
+              97
+            ],
+            [
+              117,
+              92
+            ],
+            [
+              98,
+              82
+            ]
+          ]
+        },
+        "captive": {
+          "rect": [
+            120,
+            0,
+            40,
+            64
+          ],
+          "frontSha256": "5d7b8016835cbd9863d0a663ab0daa809f482a462148e919e654065e7215a008"
+        },
+        "world": {
+          "id": "flame",
+          "file": "soldier-flame-8x1.png",
+          "cell": 64,
+          "foot": 62,
+          "sha256": "3b1f11fd2d14b525554f620a296ee75f300b3dcf01ab1d42718f851e20647c82"
+        }
+      }
+    }
+  },
+  "brandArt": {
+    "brand.title.composite": {
+      "path": "assets/ux-r-art/ux-r-title-mungchi-v01.webp",
+      "sha256": "408fd265dd7c3e50a10f999f0efc04b8b0fbee6ac0633b75fee583126b515ccb"
+    },
+    "brand.troop.formal": {
+      "path": "art-concepts/common-emblem/squad-emblem-formal-v01.png",
+      "sha256": "086bf4e21d31d7df2c9e5ca5b1d43adbd480f7fe37818b88baab1726376e85ee"
+    },
+    "hero.mungchi.presettle": {
+      "path": "art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+      "sha256": "182f672c38add65602225b36756f4f66ef4ee3e0b2091399c751087d6d9cd742"
+    }
+  },
+  "characterJoinArt": {
+    "backdrop": {
+      "path": "assets/town/join-backdrop-v01.webp",
+      "sha256": "c13012807900f66a149ad5c43a935909358d0932a6cdd5ee1c15b4287bad5b79"
+    },
+    "characters": [
+      {
+        "id": "mate:mungchi",
+        "still": {
+          "path": "art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+          "sha256": "182f672c38add65602225b36756f4f66ef4ee3e0b2091399c751087d6d9cd742"
+        },
+        "scene": {
+          "path": "assets/town/story-mungchi-join-motion.webp",
+          "sha256": "b9b647f8d54d95cd6b3936a3e68eae7f98aba4bf397caf795a6a533acbf71277",
+          "cut": 0,
+          "durationMs": 3000
+        }
+      },
+      {
+        "id": "mate:fox",
+        "still": {
+          "path": "art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+          "sha256": "35173ad3182f65210d200a2e5e7841c0a0a15d924c2aaae59814720617575359"
+        },
+        "scene": {
+          "path": "assets/town/story-moru-first-meeting-v10.webp",
+          "sha256": "a5fec2b9f654a78f9d373be3c645439efb920733286c4b6d795783a7e2280d5f",
+          "cut": 0.1875,
+          "durationMs": 3000,
+          "backdrop": "scene.c1-p01.join.fox.cg.motion-backdrop"
+        }
+      },
+      {
+        "id": "mate:bori",
+        "still": {
+          "path": "art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+          "sha256": "78e6567f19eec8d9f6635069a24b986912e8674fc2d8e6ff5170facb9e5ba5ca"
+        }
+      },
+      {
+        "id": "mate:nabi",
+        "still": {
+          "path": "art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+          "sha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1"
+        }
+      },
+      {
+        "id": "mate:penguin",
+        "still": {
+          "path": "art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+          "sha256": "425625c2b62dc33d84065bf28f1432ffe3c69667a6607c2f0c15b9ae5537ae25"
+        }
+      },
+      {
+        "id": "mate:cat",
+        "still": {
+          "path": "art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+          "sha256": "3756277986852f92f61ca6cfc0c6a3ed17c3f903735eb40d04a2851de1da82cb"
+        }
+      },
+      {
+        "id": "mate:sprite",
+        "still": {
+          "path": "art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png",
+          "sha256": "b4fa267e877a815763ef8a2f24bcdc173f18b96919358fc392d8b18ca7901ccc"
+        },
+        "loop": {
+          "path": "art-concepts/br-character/sprite/sprite-idle-v01.webp",
+          "sha256": "2da5fd106a5a70fcc9b6cfd49b6cf408bd5f210aad90265417cd8ce226de7358",
+          "width": 720,
+          "height": 1280,
+          "durationMs": 3000
+        }
+      },
+      {
+        "id": "mate:newt",
+        "still": {
+          "path": "art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+          "sha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72"
+        },
+        "loop": {
+          "path": "art-concepts/br-character/newt/newt-idle-v01.webp",
+          "sha256": "6001427023020fa29acb2d6c7e029c663c2f10fb8e135dc4bb7193277d85cc84",
+          "width": 360,
+          "height": 640,
+          "durationMs": 2900
+        }
+      },
+      {
+        "id": "mate:puppy",
+        "still": {
+          "path": "art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+          "sha256": "f3a4edb4a9a872ace078b7ee16849c0490557007ad56d12fab377368a3321672"
+        }
+      }
+    ]
+  },
+  "runtimeImages": [
+    {
+      "id": "product.art-concepts.br-character.bcast.bcast-fullbody-v01-transparent",
+      "source": "delivery:fullbody.bcast.vn.base.3f2b55d903e9"
+    },
+    {
+      "id": "product.art-concepts.br-character.bingsu.bingsu-fullbody-king-v01-transparent",
+      "source": "delivery:fullbody.bingsu.vn.king.2a2febdaac50"
+    },
+    {
+      "id": "product.art-concepts.br-character.bingsu.bingsu-fullbody-v01-transparent",
+      "source": "delivery:fullbody.bingsu.vn.general.4701548176ae"
+    },
+    {
+      "id": "product.art-concepts.br-character.bogeul.bogeul-fullbody-king-v01-transparent",
+      "source": "delivery:fullbody.bogeul.vn.king.1fe0934b2824"
+    },
+    {
+      "id": "product.art-concepts.br-character.bogeul.bogeul-fullbody-v01-transparent",
+      "source": "delivery:fullbody.bogeul.vn.general.3afb823c07df"
+    },
+    {
+      "id": "product.art-concepts.br-character.bori.bori-rework-fullbody-v06-transparent",
+      "source": "join:mate:bori:still"
+    },
+    {
+      "id": "product.art-concepts.br-character.bori.bori-vn-pose-happy-v01",
+      "source": "delivery:fullbody.bori.vn.pose.happy.3627405f324b"
+    },
+    {
+      "id": "product.art-concepts.br-character.bori.bori-vn-pose-sad-v01",
+      "source": "delivery:fullbody.bori.vn.pose.sad.4d271a1aea1a"
+    },
+    {
+      "id": "product.art-concepts.br-character.bori.bori-vn-pose-serious-v01",
+      "source": "delivery:fullbody.bori.vn.pose.serious.09e9f0929ec3"
+    },
+    {
+      "id": "product.art-concepts.br-character.bori.bori-vn-pose-signature-v01",
+      "source": "delivery:fullbody.bori.vn.pose.signature.94e3250a0151"
+    },
+    {
+      "id": "product.art-concepts.br-character.bori.bori-vn-serious-v01",
+      "source": "current:art-concepts/br-character/bori/bori-vn-serious-v01.webp"
+    },
+    {
+      "id": "product.art-concepts.br-character.cat.cat-fullbody-v14-transparent",
+      "source": "join:mate:cat:still"
+    },
+    {
+      "id": "product.art-concepts.br-character.cat.cat-vn-pose-happy-v01",
+      "source": "delivery:fullbody.cat.vn.pose.happy.35a4e16df410"
+    },
+    {
+      "id": "product.art-concepts.br-character.cat.cat-vn-pose-sad-v01",
+      "source": "delivery:fullbody.cat.vn.pose.sad.ba89a91c3afd"
+    },
+    {
+      "id": "product.art-concepts.br-character.cat.cat-vn-pose-serious-v01",
+      "source": "delivery:fullbody.cat.vn.pose.serious.3cb222edc860"
+    },
+    {
+      "id": "product.art-concepts.br-character.cat.cat-vn-pose-signature-v01",
+      "source": "delivery:fullbody.cat.vn.pose.signature.919faacf1df8"
+    },
+    {
+      "id": "product.art-concepts.br-character.cat.cat-vn-serious-v01",
+      "source": "current:art-concepts/br-character/cat/cat-vn-serious-v01.webp"
+    },
+    {
+      "id": "product.art-concepts.br-character.chief.chief-fullbody-v01-transparent",
+      "source": "delivery:fullbody.chief.vn.base.253c88b45ca2"
+    },
+    {
+      "id": "product.art-concepts.br-character.click.click-fullbody-v15-transparent",
+      "source": "current:art-concepts/br-character/click/click-fullbody-v15-transparent.png"
+    },
+    {
+      "id": "product.art-concepts.br-character.click.click-vn-pose-happy-v01",
+      "source": "delivery:fullbody.click.vn.pose.happy.fc261d34da04"
+    },
+    {
+      "id": "product.art-concepts.br-character.click.click-vn-pose-sad-v01",
+      "source": "delivery:fullbody.click.vn.pose.sad.78eaedfbb6ca"
+    },
+    {
+      "id": "product.art-concepts.br-character.click.click-vn-pose-serious-v01",
+      "source": "delivery:fullbody.click.vn.pose.serious.bf94531c29ba"
+    },
+    {
+      "id": "product.art-concepts.br-character.click.click-vn-pose-signature-v01",
+      "source": "delivery:fullbody.click.vn.pose.signature.58cfcba8ad11"
+    },
+    {
+      "id": "product.art-concepts.br-character.eutteum.eutteum-fullbody-v07-transparent",
+      "source": "current:art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png"
+    },
+    {
+      "id": "product.art-concepts.br-character.eutteum.eutteum-vn-pose-happy-v01",
+      "source": "delivery:fullbody.eutteum.vn.pose.happy.c1f0f92b6b0c"
+    },
+    {
+      "id": "product.art-concepts.br-character.eutteum.eutteum-vn-pose-sad-v01",
+      "source": "delivery:fullbody.eutteum.vn.pose.sad.4614a620e0ba"
+    },
+    {
+      "id": "product.art-concepts.br-character.eutteum.eutteum-vn-pose-serious-v01",
+      "source": "delivery:fullbody.eutteum.vn.pose.serious.9464e67052af"
+    },
+    {
+      "id": "product.art-concepts.br-character.eutteum.eutteum-vn-pose-signature-v01",
+      "source": "delivery:fullbody.eutteum.vn.pose.signature.c56e3cb4e21e"
+    },
+    {
+      "id": "product.art-concepts.br-character.gomgom.gomgom-fullbody-general-v01-transparent",
+      "source": "delivery:fullbody.gomgom.vn.general.45a3be01e325"
+    },
+    {
+      "id": "product.art-concepts.br-character.gomgom.gomgom-fullbody-king-v01-transparent",
+      "source": "delivery:fullbody.gomgom.vn.king.ad4c89951936"
+    },
+    {
+      "id": "product.art-concepts.br-character.hareuruk.hareuruk-fullbody-king-v01-transparent",
+      "source": "delivery:fullbody.hareuruk.vn.king.a62c255a021b"
+    },
+    {
+      "id": "product.art-concepts.br-character.hareuruk.hareuruk-fullbody-v01-transparent",
+      "source": "delivery:fullbody.hareuruk.vn.general.08028d196a05"
+    },
+    {
+      "id": "product.art-concepts.br-character.jangchang.jangchang-fullbody-king-v01-transparent",
+      "source": "delivery:fullbody.jangchang.vn.king.27df4b47fde1"
+    },
+    {
+      "id": "product.art-concepts.br-character.jangchang.jangchang-fullbody-v01-transparent",
+      "source": "delivery:fullbody.jangchang.vn.general.a4114137f60f"
+    },
+    {
+      "id": "product.art-concepts.br-character.medic.medic-fullbody-v01-transparent",
+      "source": "delivery:fullbody.medic.vn.base.e0de8e6d19e6"
+    },
+    {
+      "id": "product.art-concepts.br-character.moru-sol.moru-fullbody-sol-v07-transparent",
+      "source": "join:mate:fox:still"
+    },
+    {
+      "id": "product.art-concepts.br-character.moru-sol.moru-sol-vn-pose-happy-v01",
+      "source": "delivery:fullbody.fox.vn.pose.happy.7b6556b7a8db"
+    },
+    {
+      "id": "product.art-concepts.br-character.moru-sol.moru-sol-vn-pose-sad-v01",
+      "source": "delivery:fullbody.fox.vn.pose.sad.394336d5bcf2"
+    },
+    {
+      "id": "product.art-concepts.br-character.moru-sol.moru-sol-vn-pose-serious-v01",
+      "source": "delivery:fullbody.fox.vn.pose.serious.554f2b1c0955"
+    },
+    {
+      "id": "product.art-concepts.br-character.moru-sol.moru-sol-vn-pose-signature-v01",
+      "source": "delivery:fullbody.fox.vn.pose.signature.ca19fde9056b"
+    },
+    {
+      "id": "product.art-concepts.br-character.moru-sol.p01-rescue-cg-v01",
+      "source": "delivery:ap-vn.cg.moru-rescue-motion-backdrop-v01"
+    },
+    {
+      "id": "product.art-concepts.br-character.mungchi.mungchi-hero-v07-transparent",
+      "source": "join:mate:mungchi:still"
+    },
+    {
+      "id": "product.art-concepts.br-character.mungchi.mungchi-vn-pose-happy-v01",
+      "source": "delivery:fullbody.mungchi.vn.pose.happy.36f3c2d84c07"
+    },
+    {
+      "id": "product.art-concepts.br-character.mungchi.mungchi-vn-pose-sad-v01",
+      "source": "delivery:fullbody.mungchi.vn.pose.sad.8d484349da41"
+    },
+    {
+      "id": "product.art-concepts.br-character.mungchi.mungchi-vn-pose-serious-v01",
+      "source": "delivery:fullbody.mungchi.vn.pose.serious.0e22e6be65ba"
+    },
+    {
+      "id": "product.art-concepts.br-character.mungchi.mungchi-vn-pose-signature-v01",
+      "source": "delivery:fullbody.mungchi.vn.pose.signature.2204d7d9ffae"
+    },
+    {
+      "id": "product.art-concepts.br-character.mungchi.mungchi-vn-serious-v01",
+      "source": "current:art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp"
+    },
+    {
+      "id": "product.art-concepts.br-character.nabi.nabi-fullbody-v23-transparent",
+      "source": "join:mate:nabi:still"
+    },
+    {
+      "id": "product.art-concepts.br-character.nabi.nabi-vn-pose-happy-v01",
+      "source": "delivery:fullbody.nabi.vn.pose.happy.1d7f5b71315b"
+    },
+    {
+      "id": "product.art-concepts.br-character.nabi.nabi-vn-pose-sad-v01",
+      "source": "delivery:fullbody.nabi.vn.pose.sad.5bf411bb435b"
+    },
+    {
+      "id": "product.art-concepts.br-character.nabi.nabi-vn-pose-serious-v01",
+      "source": "delivery:fullbody.nabi.vn.pose.serious.d958b43be169"
+    },
+    {
+      "id": "product.art-concepts.br-character.nabi.nabi-vn-pose-signature-v01",
+      "source": "delivery:fullbody.nabi.vn.pose.signature.b8c3dbcb577f"
+    },
+    {
+      "id": "product.art-concepts.br-character.nabi.nabi-vn-serious-v01",
+      "source": "current:art-concepts/br-character/nabi/nabi-vn-serious-v01.webp"
+    },
+    {
+      "id": "product.art-concepts.br-character.newt.newt-fullbody-v08-transparent",
+      "source": "join:mate:newt:still"
+    },
+    {
+      "id": "product.art-concepts.br-character.newt.newt-idle-v01",
+      "source": "join:mate:newt:loop"
+    },
+    {
+      "id": "product.art-concepts.br-character.newt.newt-vn-pose-happy-v01",
+      "source": "delivery:fullbody.newt.vn.pose.happy.d6ecec51fc30"
+    },
+    {
+      "id": "product.art-concepts.br-character.newt.newt-vn-pose-sad-v01",
+      "source": "delivery:fullbody.newt.vn.pose.sad.b7ce5f0ae883"
+    },
+    {
+      "id": "product.art-concepts.br-character.newt.newt-vn-pose-serious-v01",
+      "source": "delivery:fullbody.newt.vn.pose.serious.7920edc57f22"
+    },
+    {
+      "id": "product.art-concepts.br-character.newt.newt-vn-pose-signature-v01",
+      "source": "delivery:fullbody.newt.vn.pose.signature.3ebf4c3e0983"
+    },
+    {
+      "id": "product.art-concepts.br-character.newt.newt-vn-serious-v01",
+      "source": "current:art-concepts/br-character/newt/newt-vn-serious-v01.webp"
+    },
+    {
+      "id": "product.art-concepts.br-character.p01elder.p01elder-fullbody-v01-transparent",
+      "source": "delivery:fullbody.p01Elder.vn.base.3271a7045908"
+    },
+    {
+      "id": "product.art-concepts.br-character.penguin.penguin-fullbody-v07-transparent",
+      "source": "join:mate:penguin:still"
+    },
+    {
+      "id": "product.art-concepts.br-character.penguin.penguin-vn-pose-happy-v01",
+      "source": "delivery:fullbody.penguin.vn.pose.happy.76e45df95cb5"
+    },
+    {
+      "id": "product.art-concepts.br-character.penguin.penguin-vn-pose-sad-v01",
+      "source": "delivery:fullbody.penguin.vn.pose.sad.632a775c5f5d"
+    },
+    {
+      "id": "product.art-concepts.br-character.penguin.penguin-vn-pose-serious-v01",
+      "source": "delivery:fullbody.penguin.vn.pose.serious.02c2c3d4872a"
+    },
+    {
+      "id": "product.art-concepts.br-character.penguin.penguin-vn-pose-signature-v01",
+      "source": "delivery:fullbody.penguin.vn.pose.signature.f317f7d91da7"
+    },
+    {
+      "id": "product.art-concepts.br-character.penguin.penguin-vn-serious-v01",
+      "source": "current:art-concepts/br-character/penguin/penguin-vn-serious-v01.webp"
+    },
+    {
+      "id": "product.art-concepts.br-character.puppy.puppy-fullbody-v04-transparent",
+      "source": "join:mate:puppy:still"
+    },
+    {
+      "id": "product.art-concepts.br-character.puppy.puppy-vn-pose-happy-v01",
+      "source": "delivery:fullbody.puppy.vn.pose.happy.127a470eabaf"
+    },
+    {
+      "id": "product.art-concepts.br-character.puppy.puppy-vn-pose-sad-v01",
+      "source": "delivery:fullbody.puppy.vn.pose.sad.e562cc36934d"
+    },
+    {
+      "id": "product.art-concepts.br-character.puppy.puppy-vn-pose-serious-v01",
+      "source": "delivery:fullbody.puppy.vn.pose.serious.0e76b71b5478"
+    },
+    {
+      "id": "product.art-concepts.br-character.puppy.puppy-vn-pose-signature-v01",
+      "source": "delivery:fullbody.puppy.vn.pose.signature.6cd9fb7bfb67"
+    },
+    {
+      "id": "product.art-concepts.br-character.puppy.puppy-vn-serious-v01",
+      "source": "current:art-concepts/br-character/puppy/puppy-vn-serious-v01.webp"
+    },
+    {
+      "id": "product.art-concepts.br-character.resident.resident-fullbody-v01-transparent",
+      "source": "delivery:fullbody.resident.vn.base.83a10fcbda64"
+    },
+    {
+      "id": "product.art-concepts.br-character.sprite.sprite-fullbody-v08-transparent",
+      "source": "join:mate:sprite:still"
+    },
+    {
+      "id": "product.art-concepts.br-character.sprite.sprite-idle-v01",
+      "source": "join:mate:sprite:loop"
+    },
+    {
+      "id": "product.art-concepts.br-character.sprite.sprite-vn-pose-happy-v01",
+      "source": "delivery:fullbody.sprite.vn.pose.happy.71f6a9777eba"
+    },
+    {
+      "id": "product.art-concepts.br-character.sprite.sprite-vn-pose-sad-v01",
+      "source": "delivery:fullbody.sprite.vn.pose.sad.d7dc3eea470a"
+    },
+    {
+      "id": "product.art-concepts.br-character.sprite.sprite-vn-pose-serious-v01",
+      "source": "delivery:fullbody.sprite.vn.pose.serious.9d30311c55be"
+    },
+    {
+      "id": "product.art-concepts.br-character.sprite.sprite-vn-pose-signature-v01",
+      "source": "delivery:fullbody.sprite.vn.pose.signature.f1a151e00a64"
+    },
+    {
+      "id": "product.art-concepts.br-character.sprite.sprite-vn-serious-v01",
+      "source": "current:art-concepts/br-character/sprite/sprite-vn-serious-v01.webp"
+    },
+    {
+      "id": "product.art-concepts.br-character.urak.urak-fullbody-king-v01-transparent",
+      "source": "delivery:fullbody.urak.vn.king.87768ff22ba6"
+    },
+    {
+      "id": "product.art-concepts.br-character.urak.urak-fullbody-v01-transparent",
+      "source": "delivery:fullbody.urak.vn.general.eeb35c6aabbf"
+    },
+    {
+      "id": "product.art-concepts.common-emblem.squad-emblem-formal-v01",
+      "source": "brand:brand.troop.formal"
+    },
+    {
+      "id": "product.assets.battle-art.cutin-bori",
+      "source": "delivery:product.battle.cutin.bori.308270d4389d"
+    },
+    {
+      "id": "product.assets.battle-art.cutin-cat",
+      "source": "delivery:product.battle.cutin.cat.768ce2ccf9a3"
+    },
+    {
+      "id": "product.assets.battle-art.cutin-fox",
+      "source": "delivery:product.battle.cutin.fox.80c5b86cf5a1"
+    },
+    {
+      "id": "product.assets.battle-art.cutin-mungchi",
+      "source": "delivery:product.battle.cutin.mungchi.6ef85ae0fd43"
+    },
+    {
+      "id": "product.assets.battle-art.cutin-nabi",
+      "source": "delivery:product.battle.cutin.nabi.86ba70b69862"
+    },
+    {
+      "id": "product.assets.battle-art.cutin-newt",
+      "source": "delivery:product.battle.cutin.newt.33ef7131b791"
+    },
+    {
+      "id": "product.assets.battle-art.cutin-penguin",
+      "source": "delivery:product.battle.cutin.penguin.29cff4db63a8"
+    },
+    {
+      "id": "product.assets.battle-art.cutin-puppy",
+      "source": "delivery:product.battle.cutin.puppy.068abf8e44dc"
+    },
+    {
+      "id": "product.assets.battle-art.cutin-sprite",
+      "source": "delivery:product.battle.cutin.sprite.de4c58d40bd0"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.city.far",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.city.far.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.city.mid",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.city.mid.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.city.road",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.city.road.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.forest.far",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.forest.far.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.forest.mid",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.forest.mid.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.forest.road",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.forest.road.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.lava.far",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.lava.far.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.lava.mid",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.lava.mid.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.lava.road",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.lava.road.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.park.far",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.park.far.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.park.mid",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.park.mid.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.park.road",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.park.road.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.sand-pass.far",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.sand-pass.far.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.sand-pass.mid",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.sand-pass.mid.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.sand-pass.road",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.sand-pass.road.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.snow.far",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.snow.far.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.snow.mid",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.snow.mid.png"
+    },
+    {
+      "id": "product.assets.battle-art.env-v2.battle.terrain.snow.road",
+      "source": "current:assets/battle-art/env-v2/battle.terrain.snow.road.png"
+    },
+    {
+      "id": "product.assets.battle-art.env.bg3-cage-heads",
+      "source": "special:head"
+    },
+    {
+      "id": "product.assets.battle-art.env.bg3-captive-specials",
+      "source": "special:captive"
+    },
+    {
+      "id": "product.assets.battle-art.env.bg3-facility-a",
+      "source": "current:assets/battle-art/env/bg3-facility-a.png"
+    },
+    {
+      "id": "product.assets.battle-art.env.bg3-facility-b",
+      "source": "current:assets/battle-art/env/bg3-facility-b.png"
+    },
+    {
+      "id": "product.assets.battle-art.env.bg3-gates",
+      "source": "current:assets/battle-art/env/bg3-gates.png"
+    },
+    {
+      "id": "product.assets.battle-art.env.bg3-hazards",
+      "source": "current:assets/battle-art/env/bg3-hazards.png"
+    },
+    {
+      "id": "product.assets.battle-art.env.bg3-obstacles",
+      "source": "current:assets/battle-art/env/bg3-obstacles.png"
+    },
+    {
+      "id": "product.assets.battle-art.env.bg3-saw-beveled",
+      "source": "current:assets/battle-art/env/bg3-saw-beveled.png"
+    },
+    {
+      "id": "product.assets.battle-art.env.bg3-scenery-p01-p02",
+      "source": "current:assets/battle-art/env/bg3-scenery-p01-p02.png"
+    },
+    {
+      "id": "product.assets.battle-art.env.bg3-scenery-p03-p04",
+      "source": "current:assets/battle-art/env/bg3-scenery-p03-p04.png"
+    },
+    {
+      "id": "product.assets.battle-art.env.bg3-scenery-p05-p06",
+      "source": "current:assets/battle-art/env/bg3-scenery-p05-p06.png"
+    },
+    {
+      "id": "product.assets.battle-art.env.bg3-supplies",
+      "source": "current:assets/battle-art/env/bg3-supplies.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.ally.flame.default",
+      "source": "current:assets/battle-art/hd/battle.ally.flame.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.ally.medic.default",
+      "source": "current:assets/battle-art/hd/battle.ally.medic.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.ally.rocket.default",
+      "source": "current:assets/battle-art/hd/battle.ally.rocket.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.ally.sniper.default",
+      "source": "current:assets/battle-art/hd/battle.ally.sniper.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.ally.soldier.default",
+      "source": "current:assets/battle-art/hd/battle.ally.soldier.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.ally.sq10.default",
+      "source": "current:assets/battle-art/hd/battle.ally.sq10.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.ally.sq100.default",
+      "source": "current:assets/battle-art/hd/battle.ally.sq100.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.ally.sq1000.default",
+      "source": "current:assets/battle-art/hd/battle.ally.sq1000.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.boss.uragi.normal",
+      "source": "delivery:ap-bt.battle.boss.uragi.normal.6260f3808745"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.facility.barricade.level1",
+      "source": "current:assets/battle-art/hd/battle.facility.barricade.level1.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.facility.bell.level1",
+      "source": "current:assets/battle-art/hd/battle.facility.bell.level1.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.facility.infirmary.level1",
+      "source": "current:assets/battle-art/hd/battle.facility.infirmary.level1.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.facility.lamp.level1",
+      "source": "current:assets/battle-art/hd/battle.facility.lamp.level1.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.facility.magazine.level1",
+      "source": "current:assets/battle-art/hd/battle.facility.magazine.level1.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.facility.mg_tower.level1",
+      "source": "current:assets/battle-art/hd/battle.facility.mg_tower.level1.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.facility.mortar.level1",
+      "source": "current:assets/battle-art/hd/battle.facility.mortar.level1.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.facility.tower.level1",
+      "source": "current:assets/battle-art/hd/battle.facility.tower.level1.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.brute.default",
+      "source": "current:assets/battle-art/hd/battle.foe.brute.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.cannon.default",
+      "source": "current:assets/battle-art/hd/battle.foe.cannon.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.cart.default",
+      "source": "current:assets/battle-art/hd/battle.foe.cart.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.contaminated.default",
+      "source": "current:assets/battle-art/hd/battle.foe.contaminated.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.fire.default",
+      "source": "current:assets/battle-art/hd/battle.foe.fire.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.grunt.default",
+      "source": "current:assets/battle-art/hd/battle.foe.grunt.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.healer.default",
+      "source": "current:assets/battle-art/hd/battle.foe.healer.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.ice.default",
+      "source": "current:assets/battle-art/hd/battle.foe.ice.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.mole.default",
+      "source": "current:assets/battle-art/hd/battle.foe.mole.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.mycelium.default",
+      "source": "current:assets/battle-art/hd/battle.foe.mycelium.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.officer.default",
+      "source": "current:assets/battle-art/hd/battle.foe.officer.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.runner.default",
+      "source": "current:assets/battle-art/hd/battle.foe.runner.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.shield.default",
+      "source": "current:assets/battle-art/hd/battle.foe.shield.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.spit.default",
+      "source": "current:assets/battle-art/hd/battle.foe.spit.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.split.default",
+      "source": "current:assets/battle-art/hd/battle.foe.split.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.suicide.default",
+      "source": "current:assets/battle-art/hd/battle.foe.suicide.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.foe.thief.default",
+      "source": "current:assets/battle-art/hd/battle.foe.thief.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.hero.bori.default",
+      "source": "current:assets/battle-art/hd/battle.hero.bori.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.hero.cat.default",
+      "source": "current:assets/battle-art/hd/battle.hero.cat.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.hero.fox.default",
+      "source": "current:assets/battle-art/hd/battle.hero.fox.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.hero.mungchi.default",
+      "source": "current:assets/battle-art/hd/battle.hero.mungchi.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.hero.nabi.default",
+      "source": "current:assets/battle-art/hd/battle.hero.nabi.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.hero.newt.default",
+      "source": "current:assets/battle-art/hd/battle.hero.newt.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.hero.penguin.default",
+      "source": "current:assets/battle-art/hd/battle.hero.penguin.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.hero.puppy.default",
+      "source": "current:assets/battle-art/hd/battle.hero.puppy.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.hero.sprite.default",
+      "source": "current:assets/battle-art/hd/battle.hero.sprite.default.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.obstacle.armored-door",
+      "source": "current:assets/battle-art/hd/battle.obstacle.armored-door.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.obstacle.boulder",
+      "source": "current:assets/battle-art/hd/battle.obstacle.boulder.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.obstacle.cage",
+      "source": "current:assets/battle-art/hd/battle.obstacle.cage.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.obstacle.crate",
+      "source": "current:assets/battle-art/hd/battle.obstacle.crate.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.obstacle.drum-roll",
+      "source": "current:assets/battle-art/hd/battle.obstacle.drum-roll.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.obstacle.drum",
+      "source": "current:assets/battle-art/hd/battle.obstacle.drum.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.obstacle.mine",
+      "source": "current:assets/battle-art/hd/battle.obstacle.mine.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.obstacle.reward-crate",
+      "source": "current:assets/battle-art/hd/battle.obstacle.reward-crate.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.obstacle.saw",
+      "source": "current:assets/battle-art/hd/battle.obstacle.saw.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.obstacle.shutter",
+      "source": "current:assets/battle-art/hd/battle.obstacle.shutter.png"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.obstacle.wall",
+      "source": "current:assets/battle-art/hd/battle.obstacle.wall.png"
+    },
+    {
+      "id": "product.assets.icon-180",
+      "source": "current:assets/icon-180.png"
+    },
+    {
+      "id": "product.assets.icon-192",
+      "source": "current:assets/icon-192.png"
+    },
+    {
+      "id": "product.assets.icon-512-maskable",
+      "source": "current:assets/icon-512-maskable.png"
+    },
+    {
+      "id": "product.assets.icon-512",
+      "source": "current:assets/icon-512.png"
+    },
+    {
+      "id": "product.assets.icon",
+      "source": "current:assets/icon.svg"
+    },
+    {
+      "id": "product.assets.join-ui.button-gold",
+      "source": "current:assets/join-ui/button-gold.svg"
+    },
+    {
+      "id": "product.assets.join-ui.button-navy",
+      "source": "current:assets/join-ui/button-navy.svg"
+    },
+    {
+      "id": "product.assets.join-ui.identity-plaque",
+      "source": "current:assets/join-ui/identity-plaque.svg"
+    },
+    {
+      "id": "product.assets.join-ui.motion-frame",
+      "source": "current:assets/join-ui/motion-frame.svg"
+    },
+    {
+      "id": "product.assets.join-ui.quote-frame",
+      "source": "current:assets/join-ui/quote-frame.svg"
+    },
+    {
+      "id": "product.assets.join-ui.sparkles",
+      "source": "current:assets/join-ui/sparkles.svg"
+    },
+    {
+      "id": "product.assets.join-ui.title-laurel",
+      "source": "current:assets/join-ui/title-laurel.svg"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-mid-mid-coal-8x1",
+      "source": "current:assets/pix/native-actors/boss-mid-mid-coal-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-mid-mid-conductor-8x1",
+      "source": "current:assets/pix/native-actors/boss-mid-mid-conductor-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-mid-mid-demolition-8x1",
+      "source": "current:assets/pix/native-actors/boss-mid-mid-demolition-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-mid-mid-lost-giant-8x1",
+      "source": "current:assets/pix/native-actors/boss-mid-mid-lost-giant-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-mid-mid-mycelium-8x1",
+      "source": "current:assets/pix/native-actors/boss-mid-mid-mycelium-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-mid-mid-yeti-8x1",
+      "source": "current:assets/pix/native-actors/boss-mid-mid-yeti-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-named-city-8x1",
+      "source": "current:assets/pix/native-actors/boss-named-city-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-named-city-king-8x1",
+      "source": "current:assets/pix/native-actors/boss-named-city-king-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-named-desert-8x1",
+      "source": "current:assets/pix/native-actors/boss-named-desert-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-named-desert-king-8x1",
+      "source": "current:assets/pix/native-actors/boss-named-desert-king-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-named-forest-8x1",
+      "source": "current:assets/pix/native-actors/boss-named-forest-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-named-forest-king-8x1",
+      "source": "current:assets/pix/native-actors/boss-named-forest-king-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-named-lava-8x1",
+      "source": "current:assets/pix/native-actors/boss-named-lava-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-named-lava-king-8x1",
+      "source": "current:assets/pix/native-actors/boss-named-lava-king-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-named-park-8x1",
+      "source": "current:assets/pix/native-actors/boss-named-park-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-named-park-king-8x1",
+      "source": "current:assets/pix/native-actors/boss-named-park-king-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-named-snow-8x1",
+      "source": "current:assets/pix/native-actors/boss-named-snow-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.boss-named-snow-king-8x1",
+      "source": "current:assets/pix/native-actors/boss-named-snow-king-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-bomb-8x1",
+      "source": "current:assets/pix/native-actors/enemy-bomb-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-brute-8x1",
+      "source": "current:assets/pix/native-actors/enemy-brute-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-cannon-8x1",
+      "source": "current:assets/pix/native-actors/enemy-cannon-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-cart-8x1",
+      "source": "current:assets/pix/native-actors/enemy-cart-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-firez-8x1",
+      "source": "current:assets/pix/native-actors/enemy-firez-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-grunt-8x1",
+      "source": "current:assets/pix/native-actors/enemy-grunt-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-grunt-walk-8x1",
+      "source": "current:assets/pix/native-actors/enemy-grunt-walk-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-healer-8x1",
+      "source": "current:assets/pix/native-actors/enemy-healer-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-ice-8x1",
+      "source": "current:assets/pix/native-actors/enemy-ice-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-leap-8x1",
+      "source": "current:assets/pix/native-actors/enemy-leap-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-mole-8x1",
+      "source": "current:assets/pix/native-actors/enemy-mole-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-mycelium-8x1",
+      "source": "current:assets/pix/native-actors/enemy-mycelium-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-officer-8x1",
+      "source": "current:assets/pix/native-actors/enemy-officer-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-runner-8x1",
+      "source": "current:assets/pix/native-actors/enemy-runner-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-runner-walk-8x1",
+      "source": "current:assets/pix/native-actors/enemy-runner-walk-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-shield-8x1",
+      "source": "current:assets/pix/native-actors/enemy-shield-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-spit-8x1",
+      "source": "current:assets/pix/native-actors/enemy-spit-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-split-8x1",
+      "source": "current:assets/pix/native-actors/enemy-split-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-thief-8x1",
+      "source": "current:assets/pix/native-actors/enemy-thief-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-toxic-8x1",
+      "source": "current:assets/pix/native-actors/enemy-toxic-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.soldier-flame-8x1",
+      "source": "special:bspecial:flame:world"
+    },
+    {
+      "id": "product.assets.pix.native-actors.soldier-infantry-8x1",
+      "source": "current:assets/pix/native-actors/soldier-infantry-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.soldier-machine-gunner-8x1",
+      "source": "current:assets/pix/native-actors/soldier-machine-gunner-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.soldier-marksman-8x1",
+      "source": "special:bspecial:sniper:world"
+    },
+    {
+      "id": "product.assets.pix.native-actors.soldier-medic-8x1",
+      "source": "special:bspecial:medic:world"
+    },
+    {
+      "id": "product.assets.pix.native-actors.soldier-rocket-8x1",
+      "source": "special:bspecial:rocket:world"
+    },
+    {
+      "id": "product.assets.pix.native-actors.vehicle-tank-8x1",
+      "source": "current:assets/pix/native-actors/vehicle-tank-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.vehicle-tractor-8x1",
+      "source": "current:assets/pix/native-actors/vehicle-tractor-8x1.png"
+    },
+    {
+      "id": "product.assets.town.atlas",
+      "source": "current:assets/town/atlas.webp"
+    },
+    {
+      "id": "product.assets.town.camp-dock-frame-v06",
+      "source": "delivery:product.ui.town.v1.camp-dock-frame.95f71ff91ff1"
+    },
+    {
+      "id": "product.assets.town.camp-nav-icons-v06",
+      "source": "delivery:product.ui.town.v1.camp-icons.58f6e56f1146"
+    },
+    {
+      "id": "product.assets.town.camp-panel-v06",
+      "source": "delivery:product.ui.town.v1.camp-panel.aefe94efead1"
+    },
+    {
+      "id": "product.assets.town.camp-plaque-v06",
+      "source": "delivery:product.ui.town.v1.camp-plaque.e26a6f3bd43b"
+    },
+    {
+      "id": "product.assets.town.camp-sortie-v06",
+      "source": "delivery:product.ui.town.v1.camp-go.70a422bc183b"
+    },
+    {
+      "id": "product.assets.town.camp-tabs",
+      "source": "delivery:product.ui.town.v1.camp-icons.1112999adc77"
+    },
+    {
+      "id": "product.assets.town.hud-icons",
+      "source": "current:assets/town/hud-icons.webp"
+    },
+    {
+      "id": "product.assets.town.join-backdrop-v01",
+      "source": "join:backdrop"
+    },
+    {
+      "id": "product.assets.town.portraits",
+      "source": "current:assets/town/portraits.webp"
+    },
+    {
+      "id": "product.assets.town.ridge",
+      "source": "current:assets/town/ridge.webp"
+    },
+    {
+      "id": "product.assets.town.scene-gates",
+      "source": "current:assets/town/scene-gates.webp"
+    },
+    {
+      "id": "product.assets.town.scene-steel",
+      "source": "current:assets/town/scene-steel.webp"
+    },
+    {
+      "id": "product.assets.town.scene-stone",
+      "source": "current:assets/town/scene-stone.webp"
+    },
+    {
+      "id": "product.assets.town.scene-tent",
+      "source": "current:assets/town/scene-tent.webp"
+    },
+    {
+      "id": "product.assets.town.scene-wood",
+      "source": "current:assets/town/scene-wood.webp"
+    },
+    {
+      "id": "product.assets.town.story-camp",
+      "source": "current:assets/town/story-camp.webp"
+    },
+    {
+      "id": "product.assets.town.story-campfire",
+      "source": "current:assets/town/story-campfire.webp"
+    },
+    {
+      "id": "product.assets.town.story-dawn",
+      "source": "current:assets/town/story-dawn.webp"
+    },
+    {
+      "id": "product.assets.town.story-festival",
+      "source": "current:assets/town/story-festival.webp"
+    },
+    {
+      "id": "product.assets.town.story-mask",
+      "source": "current:assets/town/story-mask.webp"
+    },
+    {
+      "id": "product.assets.town.story-moru-first-meeting-v10",
+      "source": "join:mate:fox:scene"
+    },
+    {
+      "id": "product.assets.town.story-mungchi-join-motion",
+      "source": "join:mate:mungchi:scene"
+    },
+    {
+      "id": "product.assets.town.story-p01-dawn",
+      "source": "delivery:ap-vn.bg.p01-dawn.710709d75ac5"
+    },
+    {
+      "id": "product.assets.town.story-p01-infirmary",
+      "source": "delivery:ap-vn.bg.p01-infirmary.1292cb2c36f1"
+    },
+    {
+      "id": "product.assets.town.story-p01-pass",
+      "source": "delivery:ap-vn.bg.p01-pass.c49a67743295"
+    },
+    {
+      "id": "product.assets.town.story-p01-rest-interior",
+      "source": "delivery:ap-vn.bg.p01-rest-interior.769215aff72d"
+    },
+    {
+      "id": "product.assets.town.story-p01-rest-stop",
+      "source": "delivery:ap-vn.bg.p01-rest-stop.94411e588ef2"
+    },
+    {
+      "id": "product.assets.town.story-p01-shuttle",
+      "source": "delivery:ap-vn.bg.p01-shuttle.951bce825a35"
+    },
+    {
+      "id": "product.assets.town.story-p02-comms",
+      "source": "delivery:ap-vn.bg.p02-comms.adfe6fdba29d"
+    },
+    {
+      "id": "product.assets.town.story-p02-dawn",
+      "source": "delivery:ap-vn.bg.p02-dawn.e290a7607c0a"
+    },
+    {
+      "id": "product.assets.town.story-p02-outskirts",
+      "source": "delivery:ap-vn.bg.p02-outskirts.0fea53f88c73"
+    },
+    {
+      "id": "product.assets.town.story-p02-watchtower",
+      "source": "delivery:ap-vn.bg.p02-watchtower.c4c7bbbafb47"
+    },
+    {
+      "id": "product.assets.town.story-p03-archive",
+      "source": "delivery:ap-vn.bg.p03-archive.cad6c2a200ca"
+    },
+    {
+      "id": "product.assets.town.story-p03-home",
+      "source": "delivery:ap-vn.bg.p03-home.e9aa91acd465"
+    },
+    {
+      "id": "product.assets.town.story-p03-office",
+      "source": "delivery:ap-vn.bg.p03-office.144ec1d39dec"
+    },
+    {
+      "id": "product.assets.town.story-p03-open-road",
+      "source": "delivery:ap-vn.bg.p03-open-road.7a92941135ac"
+    },
+    {
+      "id": "product.assets.town.story-p03-street",
+      "source": "delivery:ap-vn.bg.p03-street.737624371468"
+    },
+    {
+      "id": "product.assets.town.story-p04-deep",
+      "source": "delivery:ap-vn.bg.p04-deep.5e728462fe85"
+    },
+    {
+      "id": "product.assets.town.story-p04-forest",
+      "source": "delivery:ap-vn.bg.p04-forest.c16de1976a2a"
+    },
+    {
+      "id": "product.assets.town.story-p04-memorial",
+      "source": "delivery:ap-vn.bg.p04-memorial.b548fecc8115"
+    },
+    {
+      "id": "product.assets.town.story-p05-control",
+      "source": "delivery:ap-vn.bg.p05-control.f5a7078837c0"
+    },
+    {
+      "id": "product.assets.town.story-p05-plant",
+      "source": "delivery:ap-vn.bg.p05-plant.94cfe29aecc7"
+    },
+    {
+      "id": "product.assets.town.story-p05-valley",
+      "source": "delivery:ap-vn.bg.p05-valley.12ad6f60e712"
+    },
+    {
+      "id": "product.assets.town.story-p05-workshop",
+      "source": "delivery:ap-vn.bg.p05-workshop.b0d4a5b9e92d"
+    },
+    {
+      "id": "product.assets.town.story-p06-entrance",
+      "source": "delivery:ap-vn.bg.p06-entrance.8ac69f2cf915"
+    },
+    {
+      "id": "product.assets.town.story-p06-plaza",
+      "source": "delivery:ap-vn.bg.p06-plaza.0165fe8a7aaf"
+    },
+    {
+      "id": "product.assets.town.story-p06-reopened",
+      "source": "delivery:ap-vn.bg.p06-reopened.c5e8c0a006ae"
+    },
+    {
+      "id": "product.assets.town.story-procession",
+      "source": "current:assets/town/story-procession.webp"
+    },
+    {
+      "id": "product.assets.town.story-prologue-awakening",
+      "source": "delivery:ap-vn.cg.prologue-awakening"
+    },
+    {
+      "id": "product.assets.town.story-town-campfire",
+      "source": "delivery:ap-vn.bg.town-campfire.eabf0bef6b5a"
+    },
+    {
+      "id": "product.assets.town.story-town-hq",
+      "source": "delivery:ap-vn.bg.town-hq.31c0a2d8af2a"
+    },
+    {
+      "id": "product.assets.town.story-town-lit",
+      "source": "delivery:ap-vn.bg.town-lit.814a6f6a7ca3"
+    },
+    {
+      "id": "product.assets.town.story-town-night",
+      "source": "delivery:ap-vn.bg.town-night.352f8457dce0"
+    },
+    {
+      "id": "product.assets.town.story-town-plaza",
+      "source": "delivery:ap-vn.bg.town-plaza.fe2477176cde"
+    },
+    {
+      "id": "product.assets.town.town-cast",
+      "source": "current:assets/town/town-cast.webp"
+    },
+    {
+      "id": "product.assets.town.v1",
+      "source": "delivery:product.background.town.v1.1154e80dbabd"
+    },
+    {
+      "id": "product.assets.town.vd06",
+      "source": "delivery:product.background.town.v1.a4f95da28bd5"
+    },
+    {
+      "id": "product.assets.town.vd07",
+      "source": "current:assets/town/vd07.webp"
+    },
+    {
+      "id": "product.assets.ui.buttons.button-compact-disabled",
+      "source": "current:assets/ui/buttons/button-compact-disabled.png"
+    },
+    {
+      "id": "product.assets.ui.buttons.button-compact-navy",
+      "source": "current:assets/ui/buttons/button-compact-navy.png"
+    },
+    {
+      "id": "product.assets.ui.buttons.button-primary-gold",
+      "source": "current:assets/ui/buttons/button-primary-gold.png"
+    },
+    {
+      "id": "product.assets.ui.panels.panel-plain-navy",
+      "source": "current:assets/ui/panels/panel-plain-navy.png"
+    },
+    {
+      "id": "product.assets.ux-r-art.ux-r-buttons-v01",
+      "source": "current:assets/ux-r-art/ux-r-buttons-v01.webp"
+    },
+    {
+      "id": "product.assets.ux-r-art.ux-r-compact-buttons-v01",
+      "source": "current:assets/ux-r-art/ux-r-compact-buttons-v01.webp"
+    },
+    {
+      "id": "product.assets.ux-r-art.ux-r-lobby-v01",
+      "source": "current:assets/ux-r-art/ux-r-lobby-v01.webp"
+    },
+    {
+      "id": "product.assets.ux-r-art.ux-r-management-frame-v01",
+      "source": "current:assets/ux-r-art/ux-r-management-frame-v01.webp"
+    },
+    {
+      "id": "product.assets.ux-r-art.ux-r-management-nav-v01",
+      "source": "current:assets/ux-r-art/ux-r-management-nav-v01.webp"
+    },
+    {
+      "id": "product.assets.ux-r-art.ux-r-menu-icons-v01",
+      "source": "current:assets/ux-r-art/ux-r-menu-icons-v01.webp"
+    },
+    {
+      "id": "product.assets.ux-r-art.ux-r-navy-panel-v01",
+      "source": "current:assets/ux-r-art/ux-r-navy-panel-v01.webp"
+    },
+    {
+      "id": "product.assets.ux-r-art.ux-r-pause-v01",
+      "source": "current:assets/ux-r-art/ux-r-pause-v01.webp"
+    },
+    {
+      "id": "product.assets.ux-r-art.ux-r-regions-p01-p03-v01",
+      "source": "current:assets/ux-r-art/ux-r-regions-p01-p03-v01.webp"
+    },
+    {
+      "id": "product.assets.ux-r-art.ux-r-regions-p04-p06-v01",
+      "source": "current:assets/ux-r-art/ux-r-regions-p04-p06-v01.webp"
+    },
+    {
+      "id": "product.assets.ux-r-art.ux-r-results-v01",
+      "source": "current:assets/ux-r-art/ux-r-results-v01.webp"
+    },
+    {
+      "id": "product.assets.ux-r-art.ux-r-section-divider-v01",
+      "source": "current:assets/ux-r-art/ux-r-section-divider-v01.webp"
+    },
+    {
+      "id": "product.assets.ux-r-art.ux-r-tactical-category-v01",
+      "source": "current:assets/ux-r-art/ux-r-tactical-category-v01.webp"
+    },
+    {
+      "id": "product.assets.ux-r-art.ux-r-tactical-panel-v01",
+      "source": "current:assets/ux-r-art/ux-r-tactical-panel-v01.webp"
+    },
+    {
+      "id": "product.assets.ux-r-art.ux-r-title-mungchi-v01",
+      "source": "brand:brand.title.composite"
+    },
+    {
+      "id": "product.assets.vn-ui.archive-seal",
+      "source": "current:assets/vn-ui/archive-seal.svg"
+    },
+    {
+      "id": "product.assets.vn-ui.completion-medal-v02",
+      "source": "current:assets/vn-ui/completion-medal-v02.webp"
+    },
+    {
+      "id": "product.assets.vn-ui.control-button",
+      "source": "current:assets/vn-ui/control-button.svg"
+    },
+    {
+      "id": "product.assets.vn-ui.dialogue-frame",
+      "source": "current:assets/vn-ui/dialogue-frame.svg"
+    },
+    {
+      "id": "product.assets.vn-ui.divider",
+      "source": "current:assets/vn-ui/divider.svg"
+    },
+    {
+      "id": "product.assets.vn-ui.record-card",
+      "source": "current:assets/vn-ui/record-card.svg"
+    },
+    {
+      "id": "product.assets.vn-ui.speaker-plate",
+      "source": "current:assets/vn-ui/speaker-plate.svg"
+    },
+    {
+      "id": "product.assets.battle-art.env.battle.terrain.city.far",
+      "source": "current:assets/battle-art/env/battle.terrain.city.far.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.env.battle.terrain.city.mid",
+      "source": "current:assets/battle-art/env/battle.terrain.city.mid.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.env.battle.terrain.city.road",
+      "source": "current:assets/battle-art/env/battle.terrain.city.road.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.env.battle.terrain.forest.far",
+      "source": "current:assets/battle-art/env/battle.terrain.forest.far.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.env.battle.terrain.forest.mid",
+      "source": "current:assets/battle-art/env/battle.terrain.forest.mid.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.env.battle.terrain.forest.road",
+      "source": "current:assets/battle-art/env/battle.terrain.forest.road.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.env.battle.terrain.lava.far",
+      "source": "current:assets/battle-art/env/battle.terrain.lava.far.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.env.battle.terrain.lava.mid",
+      "source": "current:assets/battle-art/env/battle.terrain.lava.mid.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.env.battle.terrain.lava.road",
+      "source": "current:assets/battle-art/env/battle.terrain.lava.road.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.env.battle.terrain.park.far",
+      "source": "current:assets/battle-art/env/battle.terrain.park.far.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.env.battle.terrain.park.mid",
+      "source": "current:assets/battle-art/env/battle.terrain.park.mid.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.env.battle.terrain.park.road",
+      "source": "current:assets/battle-art/env/battle.terrain.park.road.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.env.battle.terrain.snow.far",
+      "source": "current:assets/battle-art/env/battle.terrain.snow.far.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.env.battle.terrain.snow.mid",
+      "source": "current:assets/battle-art/env/battle.terrain.snow.mid.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.env.battle.terrain.snow.road",
+      "source": "current:assets/battle-art/env/battle.terrain.snow.road.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.boss.bingsu.normal",
+      "source": "delivery:ap-bt.battle.boss.snow.king.1d0947873322",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.boss.gomgom.normal",
+      "source": "delivery:ap-bt.battle.boss.park.king.0405e59b21f2",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.boss.hareuruk.normal",
+      "source": "delivery:ap-bt.battle.boss.lava.king.845196927a99",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.boss.ppogeuli.normal",
+      "source": "delivery:ap-bt.battle.boss.forest.king.0bea4a8320e0",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.boss.wajangchang.normal",
+      "source": "delivery:ap-bt.battle.boss.city.king.2038ecfa6bf8",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.terrain.city.prop0",
+      "source": "current:assets/battle-art/hd/battle.terrain.city.prop0.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.terrain.city.prop1",
+      "source": "current:assets/battle-art/hd/battle.terrain.city.prop1.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.terrain.city.prop2",
+      "source": "current:assets/battle-art/hd/battle.terrain.city.prop2.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.terrain.forest.prop0",
+      "source": "current:assets/battle-art/hd/battle.terrain.forest.prop0.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.terrain.forest.prop1",
+      "source": "current:assets/battle-art/hd/battle.terrain.forest.prop1.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.terrain.forest.prop2",
+      "source": "current:assets/battle-art/hd/battle.terrain.forest.prop2.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.terrain.lava.prop0",
+      "source": "current:assets/battle-art/hd/battle.terrain.lava.prop0.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.terrain.lava.prop1",
+      "source": "current:assets/battle-art/hd/battle.terrain.lava.prop1.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.terrain.lava.prop2",
+      "source": "current:assets/battle-art/hd/battle.terrain.lava.prop2.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.terrain.park.prop0",
+      "source": "current:assets/battle-art/hd/battle.terrain.park.prop0.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.terrain.park.prop1",
+      "source": "current:assets/battle-art/hd/battle.terrain.park.prop1.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.terrain.park.prop2",
+      "source": "current:assets/battle-art/hd/battle.terrain.park.prop2.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.terrain.snow.prop0",
+      "source": "current:assets/battle-art/hd/battle.terrain.snow.prop0.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.terrain.snow.prop1",
+      "source": "current:assets/battle-art/hd/battle.terrain.snow.prop1.png",
+      "scope": "repository"
+    },
+    {
+      "id": "product.assets.battle-art.hd.battle.terrain.snow.prop2",
+      "source": "current:assets/battle-art/hd/battle.terrain.snow.prop2.png",
+      "scope": "repository"
+    }
   ]
 }
