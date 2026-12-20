@@ -125,7 +125,7 @@ cases.extend([
     ]},
     {"name": "p06-a-seat-awaits", "scene": "ending1", "sizes": all_sizes, "steps": [
         {"text": "네 자리 비워 놨잖아", "background": "town-lit", "actor": "fox", "count": 1},
-        {"text": "내 앞에 의자 하나", "background": "town-lit", "count": 0, "caption": True},
+        {"text": "내 앞에 의자 하나", "cg": "p06-empty-chair", "fallback": "town-lit", "count": 0, "caption": True},
         {"text": "따뜻한 그릇", "background": "town-lit", "actor": "mungchi", "count": 2},
     ]},
 ])

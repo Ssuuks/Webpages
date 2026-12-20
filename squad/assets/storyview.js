@@ -26,7 +26,7 @@ const VN_ART = {
   ...Object.fromEntries([...new Set([
     ...Object.values(SCENE_ART), ...Object.values(SCENE_CUTS).flatMap(cuts => cuts.map(([, key]) => key)),
     'camp', 'prologue-awakening', 'mungchi-join-motion', 'mask',
-    'mungchi-bond02-old-photo', 'p06-empty-costume', 'town-plaza', 'town-hq', 'town-campfire', 'procession', 'campfire', 'festival', 'dawn',
+    'mungchi-bond02-old-photo', 'p06-empty-costume', 'p06-empty-chair', 'town-plaza', 'town-hq', 'town-campfire', 'procession', 'campfire', 'festival', 'dawn',
   ])].map(key => [key, productImage(`product.assets.town.story-${key}`)])),
   mungchi: JOIN_ART.mungchi.still,
   'mungchi-join-motion': JOIN_SCENE_MOTION.mungchi.clip,

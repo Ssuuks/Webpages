@@ -10547,6 +10547,7 @@
         },
         {
           "background": "town-lit",
+          "cg": "p06-empty-chair",
           "actors": []
         },
         {

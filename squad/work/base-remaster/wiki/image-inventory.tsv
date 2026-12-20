@@ -2007,6 +2007,7 @@ file:squad/assets/town/story-p05-control.webp	approved:background.vn.p05-control
 file:squad/assets/town/story-p05-plant.webp	approved:background.vn.p05-plant,delivery:ap-vn.bg.p05-plant.94cfe29aecc7,product.assets.town.story-p05-plant	product-export	9a70af72ad48e0e397e3ae7963b6256f60564e6a	delivery:ap-vn.bg.p05-plant.94cfe29aecc7
 file:squad/assets/town/story-p05-valley.webp	approved:background.vn.p05-valley,delivery:ap-vn.bg.p05-valley.12ad6f60e712,product.assets.town.story-p05-valley	product-export	fc93fd0cbc08c006ab185a8ca5e6e933beb5c9b9	delivery:ap-vn.bg.p05-valley.12ad6f60e712
 file:squad/assets/town/story-p05-workshop.webp	approved:background.vn.p05-workshop,delivery:ap-vn.bg.p05-workshop.b0d4a5b9e92d,product.assets.town.story-p05-workshop	product-export	f161f207b6ba2763037693e7eb8021c21f15b7a6	delivery:ap-vn.bg.p05-workshop.b0d4a5b9e92d
+file:squad/assets/town/story-p06-empty-chair.webp	approved:scene.c1-p06.celebration.cg.main,delivery:ap-vn.cg.p06-empty-chair-v02,product.assets.town.story-p06-empty-chair	product-export	d579d3b2c82d46efdea9724d25a8b0f8554ed01c	delivery:ap-vn.cg.p06-empty-chair-v02
 file:squad/assets/town/story-p06-empty-costume.webp	approved:scene.c1-p06.empty-suit.cg.main,delivery:ap-vn.cg.p06-empty-costume-v02,product.assets.town.story-p06-empty-costume	product-export	6366ff020c3e6316de13c34ee1b02c18341e8e82	delivery:ap-vn.cg.p06-empty-costume-v02
 file:squad/assets/town/story-p06-entrance.webp	approved:background.vn.p06-entrance,delivery:ap-vn.bg.p06-entrance.8ac69f2cf915,product.assets.town.story-p06-entrance	product-export	97eb2c369144d994a36e4287215fb52218d0f908	delivery:ap-vn.bg.p06-entrance.8ac69f2cf915
 file:squad/assets/town/story-p06-plaza.webp	approved:background.vn.p06-plaza,delivery:ap-vn.bg.p06-plaza.0165fe8a7aaf,product.assets.town.story-p06-plaza	product-export	a66816f1748eb9af544443a522f45318ba7ae011	delivery:ap-vn.bg.p06-plaza.0165fe8a7aaf
@@ -2230,7 +2231,6 @@ file:squad/testlab/ssd7/review/title.webp		other-repository	c64c75f76016661425db
 file:squad/testlab/ssd7/review/train.webp		other-repository	3676d7b9a2fb2a7ba1fb566be77e57a48893ea40	-
 file:squad/testlab/ssd7/review/update.webp		other-repository	ac3134c3d7bdb7cf4f3846c45f3b17b94a5016ea	-
 file:squad/testlab/ssd7/sortie.svg		other-repository	05a6811c29777ab70844efcba99bdae235cf46ee	-
-file:squad/work/base-remaster/review-inputs/612/cg-candidates/l115-empty-chair.webp		other-repository	d579d3b2c82d46efdea9724d25a8b0f8554ed01c	-
 file:squad/work/base-remaster/review-inputs/612/cg-candidates/l15-settlement-bag.webp		other-repository	f0f30450d304a3de14650c5e6a4ad0487e9f5b68	-
 file:squad/work/base-remaster/review-inputs/612/cg-candidates/moru-bond05-carry.webp		other-repository	dc66ee4b58ef35fe0713f503b6d46fe2287308cb	-
 file:squad/work/base-remaster/review-inputs/612/cg-candidates/p04-drying-cloth.webp		other-repository	f23586b8d1f04b0374863cf97a9a31c7cbfda091	-

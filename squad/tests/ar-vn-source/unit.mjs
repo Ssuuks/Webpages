@@ -399,6 +399,9 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
  assert.ok(empty.frames.slice(0,3).every(x=>!x.effects?.length));
  assert.equal(ending.frames[10].type,'center_text');
  assert.deepEqual(ending.frames[10].visual.actors,[]);
+ assert.equal(ending.frames[10].visual.cg,'p06-empty-chair');
+ assert.equal(ending.frames[10].visual.background,'town-lit');
+ assert.deepEqual(ending.frames.flatMap((f,i)=>f.visual?.cg==='p06-empty-chair'?[i]:[]),[10]);
  for(const [id,s] of [['join_fox',fox],['br_mungchi_bond_02',photo],['c1p06_empty_costume_after',empty],['ending1',ending]]){
    const current=manifest.entries.find(x=>x.id===id).runtime;
    assert.deepEqual(s.condition,current.condition,id);

@@ -3241,8 +3241,8 @@
         "scene:ending1"
       ],
       "owner": "A2",
-      "status": "REQUESTED",
-      "notes": "P05 전력으로 밝아진 광장, 함께 먹는 주민과 동료, 뭉치의 웃음, 지휘관 식별 불가. C2 진짜 불꽃놀이 금지. 기존/승인 대체 가능."
+      "status": "READY",
+      "notes": "P05 전력으로 밝아진 광장, 함께 먹는 주민과 동료, 뭉치의 웃음, 지휘관 식별 불가. C2 진짜 불꽃놀이 금지. 기존/승인 대체 가능. #612 검토 브랜치에서 승인 시안인 모루·빈 의자·국밥 컷을 이 슬롯에 연결. 머지·배포 승인 아님."
     },
     {
       "demandId": "demand.background.c1-p06.park",
@@ -30778,6 +30778,49 @@
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
         "notes": "2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
       }
+    },
+    {
+      "assetId": "ap-vn.cg.p06-empty-chair-v02",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "ending1 / 빈자리 마을 배경 v2"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p06-empty-chair.webp",
+        "mime": "image/webp",
+        "bytes": 218714,
+        "sha256": "58f47e9f75c305671d2e19ea04f8aaeeb091de36309fb314d9f036efd42fd566",
+        "gitBlobSha": "d579d3b2c82d46efdea9724d25a8b0f8554ed01c",
+        "width": 1439,
+        "height": 810
+      },
+      "semantic": {
+        "subjectId": "C1-P06",
+        "actorId": "fox",
+        "regionId": "C1-P06",
+        "sceneId": "ending1",
+        "variant": "p06-empty-chair"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "notes": "2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
+      }
     }
   ],
   "bindings": [
@@ -32726,6 +32769,14 @@
       "visibilityRef": "scene:c1p06_empty_costume_after",
       "assetId": "ap-vn.cg.p06-empty-costume-v02",
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.scene.c1-p06.celebration.cg.main",
+      "assetKey": "scene.c1-p06.celebration.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:ending1",
+      "assetId": "ap-vn.cg.p06-empty-chair-v02",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
     }
   ],
   "specialArt": {
@@ -34606,6 +34657,10 @@
     {
       "id": "product.assets.town.story-p06-empty-costume",
       "source": "delivery:ap-vn.cg.p06-empty-costume-v02"
+    },
+    {
+      "id": "product.assets.town.story-p06-empty-chair",
+      "source": "delivery:ap-vn.cg.p06-empty-chair-v02"
     }
   ]
 }

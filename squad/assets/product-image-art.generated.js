@@ -356,7 +356,8 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.assets.battle-art.hd.battle.terrain.snow.prop1": "./assets/battle-art/hd/battle.terrain.snow.prop1.png",
   "product.assets.battle-art.hd.battle.terrain.snow.prop2": "./assets/battle-art/hd/battle.terrain.snow.prop2.png",
   "product.assets.town.story-mungchi-bond02-old-photo": "./assets/town/story-mungchi-bond02-old-photo.webp",
-  "product.assets.town.story-p06-empty-costume": "./assets/town/story-p06-empty-costume.webp"
+  "product.assets.town.story-p06-empty-costume": "./assets/town/story-p06-empty-costume.webp",
+  "product.assets.town.story-p06-empty-chair": "./assets/town/story-p06-empty-chair.webp"
 });
 const byPath = new Set(Object.values(PRODUCT_IMAGE_ROLES));
 export function productImage(id) {

@@ -12246,6 +12246,7 @@ export const productNarrativeDefinitions=()=>([
           "blackout": false,
           "visual": {
             "background": "town-lit",
+            "cg": "p06-empty-chair",
             "actors": []
           }
         },
