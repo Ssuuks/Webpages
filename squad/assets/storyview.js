@@ -3,7 +3,7 @@ import {productImage} from './product-image-art.generated.js';
    셈은 chronicle.js(DOM 없음), 장면 원고는 narrative-product.js. 여기는 DOM만 — main.js는 createStoryView에 그리기 도구(얼굴 · 효과음 · 화면 전환)를 넘기고 아래 몇 군데에서 부른다:
    첫 실행(playFirst) · 레벨 카드 앞(playCard) · 결과 화면 뒤(playAfter) · 엔딩 앞(playEnding) · 레벨 카드 한 줄(cardLine) · 본부 버튼(openPast · openRoll).
    판 안(캔버스)에는 글이 없다 — 대화는 판 밖의 DOM 상자에서만 뜬다. */
-import {poseVisual, resolvePoseArt, VN_STILLS} from './vn-pose.js';
+import {VN_STANDALONE_CG_ART, poseVisual, resolvePoseArt, VN_STILLS} from './vn-pose.js';
 import { WHO } from './story.js';
 import { MATES, BIOMES } from './roster.js';
 import { gravesListed, gravesTotal, lastLine, bandOf, cardLine, rollList, STORY_CYCLES } from './chronicle.js';
@@ -23,6 +23,7 @@ const VN_PILOTS = {
   join_mungchi: { background: 'p01-pass', portraits: ['mungchi'] },
 };
 const VN_ART = {
+  ...VN_STANDALONE_CG_ART,
   ...Object.fromEntries([...new Set([
     ...Object.values(SCENE_ART), ...Object.values(SCENE_CUTS).flatMap(cuts => cuts.map(([, key]) => key)),
     'camp', 'prologue-awakening', 'mungchi-join-motion', 'mask',

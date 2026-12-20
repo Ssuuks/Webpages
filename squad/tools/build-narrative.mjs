@@ -3,7 +3,7 @@ import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {levelAt,worldSize} from '../assets/c1.js';
-import {resolvePoseArt,VN_STILLS} from '../assets/vn-pose.js';
+import {resolvePoseArt,VN_STANDALONE_CG_ART,VN_STILLS} from '../assets/vn-pose.js';
 import {VN_POSE_ART,VN_BOSS_FORM_ART} from '../assets/vn-pose-registry.js';
 import {WHO,CAMP_LINES} from '../assets/story.js';
 import {compileCatalog} from '../assets/catalog/compile.js';
@@ -169,7 +169,8 @@ export function buildProduct(){
    if(key==='black')continue; // Solid-color opening beat; no image asset is required.
    const region=backgroundRegion.get(key);
    if(region&&e.source.regionId&&region!==e.source.regionId)throw Error('Background regionId mismatch '+label+' '+key+' '+region+' != '+e.source.regionId);
-   checkArt('./assets/town/story-'+key+'.webp',sw,label);
+   const inlineStill=key===v.cg && Object.hasOwn(VN_STANDALONE_CG_ART,key);
+   checkArt(inlineStill?VN_STANDALONE_CG_ART[key]:'./assets/town/story-'+key+'.webp',sw,label);
   }
   if(v.cgMotion==='black')throw Error('Invalid motion CG '+label);
   for(const a of v.actors??[]){

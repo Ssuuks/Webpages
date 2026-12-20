@@ -1,4 +1,4 @@
-"""Exercise the real L5 join occurrence from a legal synthetic A01 save."""
+"""Exercise the static L5 rescue beat through the real product join occurrence."""
 import os
 from playwright.sync_api import expect, sync_playwright
 
@@ -49,64 +49,42 @@ with sync_playwright() as pw:
         page.wait_for_function("window.__squad?.mode === 'landing'")
         if start.is_visible(): start.tap()
         line = page.locator('#storyVN .vn-text')
-        expect(line).to_contain_text('좀비 하나가 달려든다')
+        expect(line).to_contain_text('좀비가 밖으로 나온 사람에게 달려들었다')
         assert not requests
         player = page.locator('#storyVN')
+        still = player.locator('.vn-cg')
         clip = player.locator('.vn-clip')
-        backdrop = player.locator('.vn-clip-backdrop')
-        expect(backdrop).to_have_count(0)
+        expect(still).to_have_count(0)
+        expect(player.locator('.vn-actor')).to_be_visible()
         player.locator('[data-vn=next]').tap()
-        expect(line).to_contain_text('좀비가 나가떨어진다.')
-        expect(player.locator('.vn-actor')).to_be_visible()
-        assert not requests
-        expect(backdrop).to_have_count(0)
-        pattern = '**/'+clip_name
-        page.route(pattern, lambda route: route.abort())
-        with page.expect_event('requestfailed', predicate=lambda r: r.url.endswith('/'+clip_name)):
-            page.emulate_media(reduced_motion='no-preference')
+        expect(line).to_contain_text('좀비가 나가떨어졌다.')
+        expect(still).to_be_visible()
+        expect(still).to_have_js_property('naturalWidth', 768)
+        assert (still.get_attribute('src') or '').endswith('/'+backdrop_name)
         expect(clip).to_have_count(0)
-        expect(backdrop).to_have_count(0)
-        expect(player.locator('.vn-actor')).to_be_visible()
-        page.unroute(pattern)
-        if width == 390:
-            # A failed still must not stop v10 or leave the ordinary art obscured.
-            backdrop_pattern = '**/'+backdrop_name
-            page.route(backdrop_pattern, lambda route: route.abort())
-            page.reload(wait_until='domcontentloaded')
-            page.wait_for_function("window.__squad?.mode === 'landing'")
-            if start.is_visible(): start.tap()
-            expect(clip).to_be_visible()
-            expect(backdrop).to_have_count(0)
-            expect(player.locator('.vn-clip-framed')).to_have_count(0)
-            page.unroute(backdrop_pattern)
+        expect(player.locator('.vn-bg')).to_be_visible()
+        assert not requests
+        page.emulate_media(reduced_motion='no-preference')
+        expect(still).to_be_visible()
+        expect(clip).to_have_count(0)
+        assert not requests
+        if width==390 and os.getenv('VN_MORU_SCREENSHOT'):
+            page.screenshot(path=os.environ['VN_MORU_SCREENSHOT'])
+        # Reload keeps the canonical occurrence at its saved impact beat.
         page.reload(wait_until='domcontentloaded')
         page.wait_for_function("window.__squad?.mode === 'landing'")
         if start.is_visible(): start.tap()
-        expect(clip).to_be_visible()
-        expect(backdrop).to_be_visible()
-        assert backdrop.evaluate('img => img.naturalWidth') == 768
-        assert clip.evaluate('el => el.getBoundingClientRect().width / el.parentElement.getBoundingClientRect().width') < 0.72
-        # Bottom 120/640 band is cropped: the box shows the top 360x520 of the 360x640 source.
-        size = clip.evaluate('box => {const img=box.querySelector("img"),r=box.getBoundingClientRect(),i=img.getBoundingClientRect();return [img.naturalWidth,img.naturalHeight,Math.round(1000*r.width/r.height),Math.round(1000*r.height/i.height),i.top===r.top]}')
-        assert size[:2] == [360,640] and abs(size[2]-692) <= 3 and abs(size[3]-812) <= 3 and size[4], size
-        if width==390:
-            start = clip.screenshot(animations='allow')
-            # The timing itself is the contract: native WebP plays once, then holds.
-            page.wait_for_timeout(3300)
-            final = clip.screenshot(animations='allow')
-            page.wait_for_timeout(1050)
-            assert final != start and clip.screenshot(animations='allow') == final
-            if os.getenv('VN_MORU_SCREENSHOT'):
-                page.screenshot(path=os.environ['VN_MORU_SCREENSHOT'])
-        player.locator('[data-vn=next]').tap()
-        expect(line).to_contain_text('주민을 부축한다')
+        expect(line).to_contain_text('좀비가 나가떨어졌다.')
+        expect(still).to_be_visible()
         expect(clip).to_have_count(0)
-        expect(backdrop).to_have_count(0)
-        # Skip still exits the normal story. The optional overlay owns no state.
+        player.locator('[data-vn=next]').tap()
+        expect(line).to_contain_text('다친 주민을 받쳤다')
+        expect(still).to_have_count(0)
+        expect(player.locator('.vn-actor')).to_be_visible()
         player.locator('[data-vn=skip]').tap()
         page.wait_for_function("window.__squad?.app.game().app.sceneSession?.occurrenceId !== "+repr(outcome))
         assert page.evaluate('!!window.__squad.data.mates.fox')
-        assert not errors, errors
-        print(f'PASS {width}x{height}: L5 join via real saved occurrence, scene-start preload, bottom-cropped clip, reduced motion, failed-load fallback, reload, tap and skip.')
+        assert not requests and not errors, (requests, errors)
+        print(f'PASS {width}x{height}: L5 saved occurrence, static impact, motion setting, reload, tap and skip.')
         page.close()
     browser.close()

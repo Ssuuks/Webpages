@@ -59,6 +59,8 @@ cases = [
         {"text": "함성이 터졌다", "background": "p01-dawn", "count": 0},
     ]},
     {"name": "raid-form", "scene": "raid_form", "sizes": all_sizes, "steps": [
+        {"text": "부상자를 옮기고 장비를 손보는데", "background": "p02-settled-village-night", "actor": "resident", "first": True},
+        {"text": "원정대는 지금 싸울 여력도 없잖아요", "background": "p02-settled-village-night", "actor": "resident"},
         {"text": "바리케이드를 놓을 자리", "background": "p02-settled-village-night", "actor": "resident"},
     ]},
     {"name": "park-guide", "scene": "narrative-scene:c1p06_ep1", "sizes": all_sizes, "steps": [
@@ -109,7 +111,7 @@ cases.extend([
 cases.extend([
     {"name": "p01-moru-hit-first", "scene": "join_fox", "sizes": all_sizes, "steps": [
         {"text": "문이 열리자", "background": "p01-rest-stop", "actor": "fox", "first": True, "settle_motion": True},
-        {"text": "원투 한 번에", "background": "p01-rest-stop", "actor": "fox", "settle_motion": True, "motion_clip": True},
+        {"text": "원투 한 번에", "cg": "moru-p01-rescue", "cg_file": "p01-rescue-cg-v01.webp", "fallback": "p01-rest-stop", "count": 0, "settle_motion": True, "no_motion_clip": True},
         {"text": "다친 주민을 받쳤다", "background": "p01-rest-stop", "actor": "fox", "framing": "thigh"},
     ]},
     {"name": "mungchi-old-photo", "scene": "narrative-scene:br_mungchi_bond_02", "sizes": all_sizes, "steps": [
@@ -136,9 +138,9 @@ cases.extend([
     ]},
     {"name": "p02-village-volunteers", "scene": "narrative-scene:raid_form", "sizes": all_sizes, "steps": [
         {"text": "우리 아직 경비대 없지?", "background": "p02-settled-village-night", "actor": "mungchi", "count": 1},
-        {"text": "주민 하나가 손을 들고 앞으로 나온다.", "background": "p02-settled-village-night", "actor": "resident", "count": 1},
-        {"text": "저도 싸우겠습니다.", "background": "p02-settled-village-night", "actor": "resident", "count": 1},
-        {"text": "여기저기서 손이 한꺼번에 올라왔다.", "cg": "p02-village-volunteers", "fallback": "p02-settled-village-night", "count": 0},
+        {"text": "출격을 말렸던 주민이 먼저 손을 들었다.", "background": "p02-settled-village-night", "actor": "resident", "count": 1},
+        {"text": "멀리 가는 건 여전히 싫어요. 그래도 여긴 제 집이잖아요.", "background": "p02-settled-village-night", "actor": "resident", "count": 1},
+        {"text": "모닥불 양쪽에서 손이 잇달아 올라왔다. 먼저 길목에 설 사람을 셌다.", "cg": "p02-village-volunteers", "fallback": "p02-settled-village-night", "count": 0},
         {"text": "여덟, 아홉, 열", "cg": "p02-village-volunteers", "fallback": "p02-settled-village-night", "count": 0},
         {"text": "오늘부터 너희는 우리 마을 수비대야", "background": "p02-settled-village-night", "actor": "mungchi", "count": 1},
     ]},
@@ -216,7 +218,7 @@ try:
                         if text.is_visible() and step["text"] in (text.text_content() or ""):
                             break
                         next_button = page.locator('#storyVN [data-vn="next"]')
-                        expect(next_button).to_be_visible()
+                        expect(next_button, f"{case['name']} {width}×{height}: expected VN beat {step['text']!r}").to_be_visible()
                         next_button.click()
                         page.wait_for_timeout(25)
                     else:
@@ -228,7 +230,8 @@ try:
                         expect(cg).to_be_visible()
                         expect(cg).to_have_js_property("complete", True)
                         assert cg.evaluate("img => img.naturalWidth > 0")
-                        assert f"story-{step['cg']}.webp" in (cg.get_attribute("src") or "")
+                        expected_cg = step.get("cg_file", f"story-{step['cg']}.webp")
+                        assert (cg.get_attribute("src") or "").endswith(expected_cg), (case["name"], expected_cg)
                         bg = page.locator("#storyVN .vn-bg")
                         if step.get("fallback"):
                             expect(bg).to_be_visible()
@@ -245,6 +248,8 @@ try:
                         expect(bg).to_have_js_property("complete", True)
                         assert f"story-{step['background']}.webp" in (bg.get_attribute("src") or ""), case["name"]
 
+                    if step.get("no_motion_clip"):
+                        expect(page.locator("#storyVN .vn-clip")).to_have_count(0)
                     if step.get("motion_clip"):
                         motion = page.locator("#storyVN .vn-clip img")
                         expect(motion).to_be_visible()

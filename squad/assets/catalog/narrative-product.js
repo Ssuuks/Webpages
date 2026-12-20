@@ -2238,7 +2238,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p02_roof",
-    "source": "lore/SCENARIO.md:254 #94c90970260e4140",
+    "source": "lore/SCENARIO.md:254 #3ca44d72f0954a06",
     "data": {
       "title": "지붕 한 칸",
       "trigger": "after",
@@ -2415,7 +2415,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_ep0",
-    "source": "lore/SCENARIO.md:254 #94c90970260e4140",
+    "source": "lore/SCENARIO.md:254 #3ca44d72f0954a06",
     "data": {
       "title": "마을의 아침",
       "trigger": "card",
@@ -2593,7 +2593,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "resident",
-          "text": "“이제 겨우 지붕을 덮었는데, 꼭 저 산 너머까지 가야 해요?”",
+          "text": "“마을을 지키는 게 먼저 아닌가요? 꼭 산 너머까지 가야 해요?”",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -2648,7 +2648,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p02_chief",
-    "source": "lore/SCENARIO.md:279 #5cd3c6454b61b680",
+    "source": "lore/SCENARIO.md:279 #1a893731cf75b24d",
     "data": {
       "title": "촌장 취임",
       "trigger": "after",
@@ -2764,7 +2764,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p02_familiar_face",
-    "source": "lore/SCENARIO.md:279 #5cd3c6454b61b680",
+    "source": "lore/SCENARIO.md:279 #1a893731cf75b24d",
     "data": {
       "title": "낯익은 얼굴",
       "trigger": "after",
@@ -2917,7 +2917,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:raid_form",
-    "source": "lore/SCENARIO.md:279 #5cd3c6454b61b680",
+    "source": "lore/SCENARIO.md:279 #1a893731cf75b24d",
     "data": {
       "title": "raid_form",
       "trigger": "after",
@@ -2946,7 +2946,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "마을에 돌아와 그릇을 드는데, 고개 아래서 북이 울렸다. 눈을 감고 웃는 사람들이 등불을 줄지어 들고 올라왔다.",
+          "text": "원정에서 돌아와 부상자를 옮기고 장비를 손보는데, 마을 어귀에서 북소리가 났다. 등불을 든 사람들이 눈을 감고 웃으며 줄지어 올라왔다.",
           "visual": {
             "background": "p02-settled-village-night",
             "actors": [
@@ -2999,7 +2999,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "resident",
-          "text": "“길을 막아야 하는 거 아니에요?!”",
+          "text": "“원정대는 지금 싸울 여력도 없잖아요!”",
           "visual": {
             "background": "p02-settled-village-night",
             "actors": [
@@ -3154,7 +3154,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "출격을 말렸던 주민이 모닥불 옆에 들고 있던 장작을 내려놓고 손을 들었다.",
+          "text": "출격을 말렸던 주민이 먼저 손을 들었다.",
           "visual": {
             "background": "p02-settled-village-night",
             "actors": [
@@ -3184,7 +3184,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "모닥불 건너편에서 또 손이 올라왔다. 여기저기서 손이 따라 올라왔다. 먼저 길목에 설 사람부터 셌다.",
+          "text": "모닥불 양쪽에서 손이 잇달아 올라왔다. 먼저 길목에 설 사람을 셌다.",
           "visual": {
             "background": "p02-settled-village-night",
             "cg": "p02-village-volunteers",
@@ -16068,15 +16068,8 @@ export const productNarrativeDefinitions=()=>([
           ],
           "visual": {
             "background": "p01-rest-stop",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ],
-            "cgMotion": "scene.c1-p01.join.fox.cg.motion"
+            "cg": "moru-p01-rescue",
+            "actors": []
           }
         },
         {
