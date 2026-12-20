@@ -2441,16 +2441,26 @@ function openLoad() {
   watchLoadScroll();
   armHistory();
 }
-// 탭과 목록의 남은 방향만 제목 옆에 표시한다. 화면 재진입 시에도 한 번만 연결한다.
+// 모바일에서 기본 스크롤바가 사라져도 목록의 위치와 남은 가장자리를 표시한다.
 let loadResize;
+function syncLoadTrack(el, size, total, offset) {
+  const frame = el.parentElement;
+  const range = total - size;
+  const active = size > 0 && range > 1;
+  frame.classList.toggle('has-scroll', active);
+  frame.classList.toggle('has-before', active && offset > 1);
+  frame.classList.toggle('has-after', active && offset < range - 1);
+  if (!active) return;
+  const thumb = Math.max(0.08, size / total);
+  const progress = Math.max(0, Math.min(1, offset / range));
+  frame.style.setProperty('--ld-size', thumb * 100 + '%');
+  frame.style.setProperty('--ld-start', progress * (1 - thumb) * 100 + '%');
+}
 function watchLoadScroll() {
-  const tabs = $('ldTabs'), panels = $('ldPanels'), hint = $('ldScrollHint');
+  const tabs = $('ldTabs'), panels = $('ldPanels');
   const sync = () => {
-    const x = tabs.scrollLeft, y = panels.scrollTop;
-    const horizontal = (x > 1 ? '←' : '') + (tabs.scrollWidth - tabs.clientWidth - x > 1 ? '→' : '');
-    const vertical = (y > 1 ? '↑' : '') + (panels.scrollHeight - panels.clientHeight - y > 1 ? '↓' : '');
-    const text = [horizontal && '탭 ' + horizontal, vertical && '목록 ' + vertical].filter(Boolean).join(' · ');
-    if (hint.textContent !== text) hint.textContent = text;
+    syncLoadTrack(tabs, tabs.clientWidth, tabs.scrollWidth, tabs.scrollLeft);
+    syncLoadTrack(panels, panels.clientHeight, panels.scrollHeight, panels.scrollTop);
   };
   if (!loadResize) {
     loadResize = new ResizeObserver(sync);
