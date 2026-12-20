@@ -1654,7 +1654,7 @@
       ],
       "owner": "A1",
       "status": "READY",
-      "notes": "인연 5에서 지휘관이 모루의 어깨에 기대는 컷. 지휘관 외형·정체를 확정하지 않는다. 기존 야외 대련 시안은 미채택으로 유지. #612 검토 브랜치에 연결. main 머지·배포 승인 아님."
+      "notes": "인연 5에서 지휘관이 모루의 어깨에 기대는 컷. 지휘관 외형·정체를 확정하지 않는다. 기존 야외 대련 시안은 미채택으로 유지. #612 검토 브랜치에 연결. main 머지·배포 승인 아님. 2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
     },
     {
       "demandId": "demand.scene.br_bori_bond_01.cg.main",
@@ -2126,7 +2126,7 @@
       ],
       "owner": "A2",
       "status": "READY",
-      "notes": "L115 대왕 곰곰이 처치 뒤 뭉치가 속이 빈 탈 머리를 받쳐 들고 멈추는 순간. 하루 얼굴·생사, 지휘관 식별 외형, 틈/미러/퍼레이드 차는 공개하지 않는다. #612 검토 브랜치에서만 연결."
+      "notes": "L115 대왕 곰곰이 처치 뒤 뭉치가 속이 빈 탈 머리를 받쳐 들고 멈추는 순간. 하루 얼굴·생사, 지휘관 식별 외형, 틈/미러/퍼레이드 차는 공개하지 않는다. #612 검토 브랜치에서만 연결. 2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
     },
     {
       "demandId": "demand.background.c2-p01.mirror-entry",
@@ -3242,7 +3242,7 @@
       ],
       "owner": "A2",
       "status": "READY",
-      "notes": "P05 전력으로 밝아진 광장, 함께 먹는 주민과 동료, 뭉치의 웃음, 지휘관 식별 불가. C2 진짜 불꽃놀이 금지. 기존/승인 대체 가능. #612 검토 브랜치에서 승인 시안인 모루·빈 의자·국밥 컷을 이 슬롯에 연결. 머지·배포 승인 아님."
+      "notes": "P05 전력으로 밝아진 광장, 함께 먹는 주민과 동료, 뭉치의 웃음, 지휘관 식별 불가. C2 진짜 불꽃놀이 금지. 기존/승인 대체 가능. #612 검토 브랜치에서 승인 시안인 모루·빈 의자·국밥 컷을 이 슬롯에 연결. 머지·배포 승인 아님. 2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
     },
     {
       "demandId": "demand.background.c1-p06.park",
@@ -5828,7 +5828,7 @@
       ],
       "owner": "A1",
       "status": "READY",
-      "notes": "인연 2 첫 옛 사진 공개. 놀이공원 무대에서 푸른 파티 차림의 성인 뭉치만 보인다. 사진은 과거 기억을 회복시키지 않으며 하루·사고·추가 인물 금지. 사인 컷의 HOLD는 별도 유지."
+      "notes": "인연 2 첫 옛 사진 공개. 놀이공원 무대에서 푸른 파티 차림의 성인 뭉치만 보인다. 사진은 과거 기억을 회복시키지 않으며 하루·사고·추가 인물 금지. 사인 컷의 HOLD는 별도 유지. 2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
     },
     {
       "demandId": "demand.scene.c1-p01.settlement-bag.cg.main",
@@ -5845,7 +5845,7 @@
       ],
       "owner": "A2",
       "status": "READY",
-      "notes": "정착 에필로그 도입. 구조된 할머니가 새 마을에서 보따리를 내려놓는다. 아직 촌장이 아니다. #612 검토 브랜치에 연결. main 머지·배포 승인 아님."
+      "notes": "정착 에필로그 도입. 구조된 할머니가 새 마을에서 보따리를 내려놓는다. 아직 촌장이 아니다. #612 검토 브랜치에 연결. main 머지·배포 승인 아님. 2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
     },
     {
       "demandId": "demand.scene.c1-p04.memorial-cloth.cg.main",
@@ -5862,7 +5862,7 @@
       ],
       "owner": "A2",
       "status": "READY",
-      "notes": "이슬이 모루가 빨아 널어 둔 천을 발견하는 도입 컷. 별도 귀환 CG나 추모 대상의 비밀은 확정하지 않는다. #612 검토 브랜치에 연결. main 머지·배포 승인 아님."
+      "notes": "이슬이 모루가 빨아 널어 둔 천을 발견하는 도입 컷. 별도 귀환 CG나 추모 대상의 비밀은 확정하지 않는다. #612 검토 브랜치에 연결. main 머지·배포 승인 아님. 2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
     },
     {
       "demandId": "demand.scene.c1-p02.raid-form.village-volunteers.cg.main",
@@ -5879,7 +5879,7 @@
       ],
       "owner": "A2",
       "status": "READY",
-      "notes": "P02 지역 L5(전체 L20) 승리 뒤 밤 행렬 경보. 첫 자원은 초상/배경만 사용하고 여러 줄의 주민이 함께 손을 드는 컷부터 지휘관의 셈까지 같은 집단 CG를 유지한다. 열 명은 먼저 수비를 맡는 인원, 화면에서 손을 든 사람 전부나 전체 인구가 아니다. 방어전 수치·선택·보상·해금 변경 없음. 복식·건축만 v3에서 현행화: 수선한 근현대 옷, 복구해 살고 있는 건물, 전력 복구 전 등불."
+      "notes": "P02 지역 L5(전체 L20) 승리 뒤 밤 행렬 경보. 첫 자원은 초상/배경만 사용하고 여러 줄의 주민이 함께 손을 드는 컷부터 지휘관의 셈까지 같은 집단 CG를 유지한다. 열 명은 먼저 수비를 맡는 인원, 화면에서 손을 든 사람 전부나 전체 인구가 아니다. 방어전 수치·선택·보상·해금 변경 없음. 복식·건축만 v3에서 현행화: 수선한 근현대 옷, 복구해 살고 있는 건물, 전력 복구 전 등불. 2026-12-20 사용자 후속 지시. 군중의 기세·손동작을 살리되 중세풍 옷 대신 수선한 근현대 일상복과 작업복을 사용한다. P01 정착 후인 P02 고갯마을의 수리된 생활 건물과 등불을 표현하되 P05 전력 복구·이후 해금 시설은 앞당기지 않는다. #612 검토 브랜치 한정."
     },
     {
       "demandId": "demand.background.vn.p02-settled-village-night",
@@ -5896,7 +5896,7 @@
       ],
       "owner": "narrative",
       "status": "READY",
-      "notes": "P02 지역 L5(전체 L20) 첫 방어 경보의 고갯마을 야경. 같은 산 능선·고갯길·벚나무를 유지하고 천막 대신 수리한 생활 건물과 우물, 전력 복구 전 등불을 표시한다. P05 이후 전기·후반 시설 선공개 없음. raid_form 한 장면만 교체하는 검토 브랜치용."
+      "notes": "P02 지역 L5(전체 L20) 첫 방어 경보의 고갯마을 야경. 같은 산 능선·고갯길·벚나무를 유지하고 천막 대신 수리한 생활 건물과 우물, 전력 복구 전 등불을 표시한다. P05 이후 전기·후반 시설 선공개 없음. raid_form 한 장면만 교체하는 검토 브랜치용. 2026-12-20 사용자 근거리 지시. P02 전력 복구 전의 마을 골목. 문과 우물 가까이에서 등불을 본다. #612 검토 브랜치 한정. 이전 전경 원본은 커밋 이력에 보존."
     },
     {
       "demandId": "demand.background.vn.p05-electrified-village-night",
@@ -5917,7 +5917,7 @@
       ],
       "owner": "narrative",
       "status": "READY",
-      "notes": "P05 발전소 복구 이후 고갯마을 야경. P02 정착 마을과 동일 카메라·산 능선·달·길의 위치와 크기를 보존하고, 기존 마을 안에서 작은 건물과 불빛만 늘린다. 다른 시점의 공용 town-lit 경로를 덮어쓰지 않는다."
+      "notes": "P05 발전소 복구 이후 고갯마을 야경. P02 정착 마을과 동일 카메라·산 능선·달·길의 위치와 크기를 보존하고, 기존 마을 안에서 작은 건물과 불빛만 늘린다. 다른 시점의 공용 town-lit 경로를 덮어쓰지 않는다. 2026-12-20 사용자 근거리 지시. P02와 같은 자리의 골목. 건물과 길은 고정하고 전기 조명만 추가한다. #612 검토 브랜치 한정. 이전 전경 원본은 커밋 이력에 보존."
     }
   ],
   "assets": [
@@ -30788,7 +30788,8 @@
       "owner": "A1",
       "sourceRef": {
         "path": "squad/work/base-remaster/narrative-intake.json",
-        "recordId": "br_mungchi_bond_02 / 무대 배경 사진 v3"
+        "recordId": "br_mungchi_bond_02 / 무대 배경 사진 v3",
+        "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
       },
       "file": {
         "path": "squad/assets/town/story-mungchi-bond02-old-photo.webp",
@@ -30822,7 +30823,13 @@
           "https://github.com/Ssuuks/Webpages/pull/612"
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "notes": "2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "br_mungchi_bond_02 / 무대 배경 사진 v3",
+            "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
+          }
+        ]
       }
     },
     {
@@ -30831,7 +30838,8 @@
       "owner": "A2",
       "sourceRef": {
         "path": "squad/work/base-remaster/narrative-intake.json",
-        "recordId": "c1p06_empty_costume_after / 빈 탈 자세 보정 v2"
+        "recordId": "c1p06_empty_costume_after / 빈 탈 자세 보정 v2",
+        "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
       },
       "file": {
         "path": "squad/assets/town/story-p06-empty-costume.webp",
@@ -30865,7 +30873,13 @@
           "https://github.com/Ssuuks/Webpages/pull/612"
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "notes": "2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "c1p06_empty_costume_after / 빈 탈 자세 보정 v2",
+            "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
+          }
+        ]
       }
     },
     {
@@ -30874,7 +30888,8 @@
       "owner": "A2",
       "sourceRef": {
         "path": "squad/work/base-remaster/narrative-intake.json",
-        "recordId": "ending1 / 빈자리 마을 배경 v2"
+        "recordId": "ending1 / 빈자리 마을 배경 v2",
+        "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
       },
       "file": {
         "path": "squad/assets/town/story-p06-empty-chair.webp",
@@ -30908,7 +30923,13 @@
           "https://github.com/Ssuuks/Webpages/pull/612"
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "notes": "2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "ending1 / 빈자리 마을 배경 v2",
+            "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
+          }
+        ]
       }
     },
     {
@@ -30917,7 +30938,8 @@
       "owner": "A2",
       "sourceRef": {
         "path": "squad/work/base-remaster/narrative-intake.json",
-        "recordId": "p01_settlement / p01-settlement-bag v1"
+        "recordId": "p01_settlement / p01-settlement-bag v1",
+        "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
       },
       "file": {
         "path": "squad/assets/town/story-p01-settlement-bag.webp",
@@ -30952,7 +30974,13 @@
           "https://github.com/Ssuuks/Webpages/blob/156011dd90ecffa864d566b83d3384aebc365d7d/squad/work/base-remaster/review-inputs/612/cg-candidates/l15-settlement-bag.webp"
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "notes": "2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "p01_settlement / p01-settlement-bag v1",
+            "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
+          }
+        ]
       }
     },
     {
@@ -30961,7 +30989,8 @@
       "owner": "A2",
       "sourceRef": {
         "path": "squad/work/base-remaster/narrative-intake.json",
-        "recordId": "br_fox_bond_05 / moru-bond05-carry v1"
+        "recordId": "br_fox_bond_05 / moru-bond05-carry v1",
+        "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
       },
       "file": {
         "path": "squad/assets/town/story-moru-bond05-carry.webp",
@@ -30996,7 +31025,13 @@
           "https://github.com/Ssuuks/Webpages/blob/156011dd90ecffa864d566b83d3384aebc365d7d/squad/work/base-remaster/review-inputs/612/cg-candidates/moru-bond05-carry.webp"
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "notes": "2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "br_fox_bond_05 / moru-bond05-carry v1",
+            "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
+          }
+        ]
       }
     },
     {
@@ -31005,7 +31040,8 @@
       "owner": "A2",
       "sourceRef": {
         "path": "squad/work/base-remaster/narrative-intake.json",
-        "recordId": "c1p04_ep8 / p04-drying-cloth v1"
+        "recordId": "c1p04_ep8 / p04-drying-cloth v1",
+        "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
       },
       "file": {
         "path": "squad/assets/town/story-p04-drying-cloth.webp",
@@ -31040,7 +31076,13 @@
           "https://github.com/Ssuuks/Webpages/blob/156011dd90ecffa864d566b83d3384aebc365d7d/squad/work/base-remaster/review-inputs/612/cg-candidates/p04-drying-cloth.webp"
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "notes": "2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "c1p04_ep8 / p04-drying-cloth v1",
+            "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
+          }
+        ]
       }
     },
     {
@@ -31049,7 +31091,8 @@
       "owner": "A2",
       "sourceRef": {
         "path": "squad/work/base-remaster/narrative-intake.json",
-        "recordId": "raid_form / 주민들이 우르르 자원 v3 (수선한 근현대 복식, 정착 마을)"
+        "recordId": "raid_form / 주민들이 우르르 자원 v3 (수선한 근현대 복식, 정착 마을)",
+        "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
       },
       "file": {
         "path": "squad/assets/town/story-p02-village-volunteers.webp",
@@ -31085,7 +31128,13 @@
           "https://github.com/Ssuuks/Webpages/commit/560ecf19c0adcd9a304e9030ba6dc7581af7b105"
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "notes": "2026-12-20 사용자 후속 지시. 군중의 기세·손동작을 살리되 중세풍 옷 대신 수선한 근현대 일상복과 작업복을 사용한다. P01 정착 후인 P02 고갯마을의 수리된 생활 건물과 등불을 표현하되 P05 전력 복구·이후 해금 시설은 앞당기지 않는다. #612 검토 브랜치 한정."
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/narrative-intake.json",
+            "recordId": "raid_form / 주민들이 우르르 자원 v3 (수선한 근현대 복식, 정착 마을)",
+            "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
+          }
+        ]
       }
     },
     {
@@ -31094,7 +31143,8 @@
       "owner": "narrative",
       "sourceRef": {
         "path": "squad/work/product-design/AP-VN-BG.md",
-        "recordId": "P02 정착 마을 야경 v2 (골목 눈높이)"
+        "recordId": "P02 정착 마을 야경 v2 (골목 눈높이)",
+        "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
       },
       "file": {
         "path": "squad/assets/town/story-p02-settled-village-night.webp",
@@ -31128,7 +31178,13 @@
           "https://github.com/Ssuuks/Webpages/blob/11aeca32543267c4c844e01c95a44a53e109ae7f/squad/assets/town/story-p02-settled-village-night.webp"
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "notes": "2026-12-20 사용자 근거리 지시. P02 전력 복구 전의 마을 골목. 문과 우물 가까이에서 등불을 본다. #612 검토 브랜치 한정. 이전 전경 원본은 커밋 이력에 보존."
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "P02 정착 마을 야경 v2 (골목 눈높이)",
+            "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
+          }
+        ]
       }
     },
     {
@@ -31137,7 +31193,8 @@
       "owner": "narrative",
       "sourceRef": {
         "path": "squad/work/product-design/AP-VN-BG.md",
-        "recordId": "P05 전력 복구 이후 야경 v2 (같은 골목)"
+        "recordId": "P05 전력 복구 이후 야경 v2 (같은 골목)",
+        "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
       },
       "file": {
         "path": "squad/assets/town/story-p05-electrified-village-night.webp",
@@ -31169,7 +31226,13 @@
           "https://github.com/Ssuuks/Webpages/blob/11aeca32543267c4c844e01c95a44a53e109ae7f/squad/assets/town/story-p05-electrified-village-night.webp"
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "notes": "2026-12-20 사용자 근거리 지시. P02와 같은 자리의 골목. 건물과 길은 고정하고 전기 조명만 추가한다. #612 검토 브랜치 한정. 이전 전경 원본은 커밋 이력에 보존."
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "P05 전력 복구 이후 야경 v2 (같은 골목)",
+            "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
+          }
+        ]
       }
     }
   ],

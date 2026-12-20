@@ -59,7 +59,7 @@ cases = [
         {"text": "함성이 터졌다", "background": "p01-dawn", "count": 0},
     ]},
     {"name": "raid-form", "scene": "raid_form", "sizes": all_sizes, "steps": [
-        {"text": "바리케이드를 놓을 자리", "background": "town-plaza", "actor": "resident"},
+        {"text": "바리케이드를 놓을 자리", "background": "p02-settled-village-night", "actor": "resident"},
     ]},
     {"name": "park-guide", "scene": "narrative-scene:c1p06_ep1", "sizes": all_sizes, "steps": [
         {"text": "오늘 안내를 맡은", "background": "p06-entrance", "actor": "mungchi"},
