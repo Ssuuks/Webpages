@@ -22,6 +22,7 @@ function sheet(k, id) {
   clearTimeout(timer)
   if (!dialog.open) lastFocus = document.activeElement
   const [t, content] = sheetView(s, k, id)
+  dialog.classList.toggle('equipment', k === 'gear')
   dialog.innerHTML =
     '<div class="rail"><h2 id="sheetTitle">' + t + '</h2>' + ib('close', 'x', '닫기') + '</div>' + content
   if (!dialog.open) dialog.show()
@@ -104,7 +105,7 @@ function demo(k) {
     dispatch: ['radio', 'radioItem:4'],
     stats: ['log', 'stats:0'],
     saved: ['home', 'saved'],
-    memory: ['camp', 'memory'],
+    memory: ['log', 'memory'],
     talk: ['camp', 'talk'],
     reset: ['settings', 'reset'],
     special: ['fight', 'skill'],
@@ -121,6 +122,10 @@ function demo(k) {
     const [route, action] = sheetDemos[k]
     go(route)
     return dispatch(action)
+  }
+  if (k === 'summary') {
+    s.tab = 2
+    return go('train')
   }
   if (k === 'late') return go('train')
   if (k === 'first' || k === 'join') {
@@ -192,7 +197,11 @@ function dispatch(action) {
       if (s.ammo > 4) s.ammo = 0
       s.skill = false
       return go(s.pre ? 'levels' : 'home')
+    case 'leaderDetail':
+      s.selected = s.leader
+    // fall through
     case 'detail':
+      s.detailBack = s.route
       s.motion = false
       return go(k)
     case 'motion':
@@ -204,7 +213,7 @@ function dispatch(action) {
       }, 3000)
       return
     case 'trainBack':
-      return go('train')
+      return go(s.detailBack || 'train')
     case 'quest':
     case 'research':
       return go(k)
@@ -242,7 +251,7 @@ function dispatch(action) {
           ['뭉치', '오늘은 내가 먼저 설게.'],
           ['모루', '그럼 다음은 나야.'],
         ],
-        'camp',
+        'log',
         0,
       )
     case 'auto':
@@ -296,7 +305,7 @@ function dispatch(action) {
     case 'tab':
     case 'defTab':
       s.tab = i
-      return again()
+      return go(s.route)
     case 'up':
     case 'upgrade': {
       if (s.pre) return tell('정착 후 강화할 수 있어요')
@@ -483,7 +492,7 @@ function dispatch(action) {
       s.skill = false
       return go('pause')
     case 'log':
-      s.logBack = s.route
+      if (s.route !== 'past') s.logBack = s.route
       return go(k)
     case 'radio':
       return go(k)

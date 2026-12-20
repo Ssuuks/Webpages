@@ -1,6 +1,7 @@
 import { icon, btn, ib, row, nav, heading, tabs, primary, actor, face, pic } from './components.js'
 import {
   heroes,
+  squadStats,
   boosts,
   ammo,
   needs,
@@ -14,6 +15,7 @@ import {
   zones,
 } from './fixtures.js'
 import { art, town, image, facility, scenery, ids } from './art.js'
+import { HEROES } from '../../assets/roster.js'
 import { field } from './field.js'
 import { worldOf } from '../../assets/c1.js'
 import { JOIN_SCENE_MOTION } from '../../assets/join-art.js'
@@ -36,7 +38,7 @@ const backgrounds = {
   '습격 브리핑': 'town-night',
   무전탑: 'p02-comms',
   설정: 'town-hq',
-  '전투 기록': 'p03-office',
+  기록: 'p03-office',
   '보상 선택': 'p04-forest',
   의뢰: 'town-hq',
   연구: 'p05-workshop',
@@ -63,9 +65,9 @@ const roster = (s) =>
     .map(([n], i) => btn('select:' + i, face(i) + n, '', s.selected === i))
     .join('')}</div>`
 const deploy = (s) =>
-  `<div class="dispatch">${btn('levels', icon('map') + '지역 선택')}${s.save ? btn('resume', icon('go') + (s.save === 'done' ? '결과 보기' : '이어하기'), 'gold') : btn('gear', icon('gear') + '출격 정비')}${btn('launch', '출격' + icon('go'), 'primary')}</div>`
+  `<div class="dispatch">${btn('levels', icon('map') + '지역 선택')}${s.save ? btn('resume', icon('go') + (s.save === 'done' ? '결과 보기' : '이어하기'), 'gold') : btn('gear', icon('gear') + '출격 정비')}${btn('launch', '출격', 'primary sortie')}</div>`
 function home(s) {
-  const action = (k, i, t) => btn(k, icon(i) + t, 'shortcut')
+  const action = (k, t, status) => btn(k, '<b>' + t + '</b><small>' + status + '</small>', 'shortcut')
   const alert = s.raid
     ? btn('brief', icon('guard') + '밤 행렬 접근 중  ›', 'danger')
     : s.news
@@ -82,44 +84,79 @@ function home(s) {
   const plan = `<div class="plan"><div class="spread"><div><div class="kicker">캠페인　L${s.level}</div><h3>${zone(s.level)}</h3></div>${s.save ? btn('gear', icon('gear') + '출격 정비', 'minor') : face(s.leader)}</div>${saved}</div>`
   return shell(
     wallet(s) +
-      `<div class="village"><h1>모래 고개</h1><span class="minor">정착 ${s.day}일째　·　주민 42명</span></div><div class="signals">${alert}${stack((s.defense ? action(s.raid ? 'brief' : 'defense', 'guard', s.raid ? '습격' : '방어') : '') + (s.radio ? action('radio', 'radio', '무전탑') : '') + action('log', 'log', '기록'))}</div>` +
+      `<div class="village"><h1>모래 고개</h1><span class="minor">정착 ${s.day}일째　·　주민 42명</span></div><div class="signals">${alert}${stack((s.defense ? action(s.raid ? 'brief' : 'defense', s.raid ? '습격' : '방어', s.raid ? '접근 중' : s.guards + '명') : '') + (s.radio ? action('radio', '무전탑', '부품 ' + s.parts) : '') + action('log', '기록', '전투 · 이야기'))}</div>` +
       gap +
+      '<div class="operation">' +
       plan +
       deploy(s) +
+      '</div>' +
       nav(0),
     s.raid ? 'dangerZone' : 'home',
   )
 }
+function abilities(s, i) {
+  const hero = HEROES[ids[i]],
+    lv = s.heroLevels[i]
+  return [hero.passive, hero.skill]
+    .map(
+      (skill, j) =>
+        `<div class="ability"><b>${skill.name}</b><small>${j ? '스킬 · ' + skill.cd + '초' : '지속 효과'}</small><p>${skill.text(lv)}</p></div>`,
+    )
+    .join('')
+}
+function overview(s) {
+  const i = s.leader
+  return (
+    row('leaderDetail', heroes[i][0] + '　Lv.' + s.heroLevels[i], '대장 · ' + heroes[i][2], '상세', face(i)) +
+    (s.support !== undefined
+      ? row('support', '지원 · ' + heroes[s.support][0], '', '변경', face(s.support))
+      : '') +
+    row('gear', '기관단총', ammo[s.ammo], '정비', ammoMark(s.ammo)) +
+    squadStats(s)
+      .map(([name, value]) => metric(name, value))
+      .join('') +
+    band('대장 효과') +
+    abilities(s, i)
+  )
+}
 function train(s) {
   const i = s.selected
-  const panel = s.tab
-    ? pic(town('story-p05-workshop'), 'panorama') +
-      band('부대 강화') +
-      list(
-        boosts
-          .map((n, j) =>
-            row('up:' + j, n, 'Lv.' + s.levels[j] + ' → ' + (s.levels[j] + 1), price(prices[s.levels[j]])),
+  const panel =
+    s.tab === 2
+      ? overview(s)
+      : s.tab
+        ? pic(town('story-p05-workshop'), 'panorama') +
+          band('부대 강화') +
+          list(
+            boosts
+              .map((n, j) =>
+                row(
+                  'up:' + j,
+                  n,
+                  'Lv.' + s.levels[j] + ' → ' + (s.levels[j] + 1),
+                  price(prices[s.levels[j]]),
+                ),
+              )
+              .join(''),
           )
-          .join(''),
-      )
-    : `<div class="gallery">${actor(i, 'serious')}<div><div class="kicker">${i === s.leader ? '대장' : '동료'} · ${heroes[i][2]}</div><h2>${heroes[i][0]}</h2>${hint(heroes[i][1]) + btn('detail', '상세 보기 ›', 'minor ice')}</div></div>` +
-      roster(s) +
-      (s.pre
-        ? hint('첫 정착 후 강화할 수 있어요.')
-        : row(
-            'upgrade',
-            '대장 강화',
-            'Lv.' + s.heroLevels[i] + (s.heroLevels[i] < s.cap ? ' → ' + (s.heroLevels[i] + 1) : ''),
-            price(s.heroLevels[i] < s.cap && heroPrices[s.heroLevels[i]]),
-            icon('up'),
-          )) +
-      (s.radio
-        ? row('support', '지원 편성', s.support === undefined ? '지원 선택' : heroes[s.support][0])
-        : '')
+        : `<div class="gallery">${actor(i, 'serious')}<div><div class="kicker">${i === s.leader ? '대장' : '동료'} · ${heroes[i][2]}</div><h2>${heroes[i][0]}</h2>${hint(heroes[i][1]) + btn('detail', '상세 보기 ›', 'minor ice')}</div></div>` +
+          roster(s) +
+          (s.pre
+            ? hint('첫 정착 후 강화할 수 있어요.')
+            : row(
+                'upgrade',
+                '대장 강화',
+                'Lv.' + s.heroLevels[i] + (s.heroLevels[i] < s.cap ? ' → ' + (s.heroLevels[i] + 1) : ''),
+                price(s.heroLevels[i] < s.cap && heroPrices[s.heroLevels[i]]),
+                icon('up'),
+              )) +
+          (s.radio
+            ? row('support', '지원 편성', s.support === undefined ? '지원 선택' : heroes[s.support][0])
+            : '')
   return shell(
     wallet(s) +
       '<h1 class="pad">훈련소</h1>' +
-      tabs('tab', s.pre ? ['영웅 편성'] : ['영웅 편성', '기본 강화'], s.tab) +
+      tabs('tab', s.pre ? ['영웅 편성'] : ['영웅 편성', '부대 강화', '부대 현황'], s.tab) +
       box(panel) +
       (!s.tab ? primary(i === s.leader ? 'home' : 'lead', i === s.leader ? '편성 완료' : '대장 임명') : '') +
       (s.pre ? '' : nav(1)),
@@ -129,25 +166,30 @@ function train(s) {
 }
 function camp(s) {
   const i = s.selected
+  const first = Math.floor(i / 4) * 4
+  const line = heroes
+    .slice(first, Math.min(first + 4, s.count))
+    .map(([name], j) => btn('select:' + (first + j), face(first + j) + name, '', first + j === i))
+    .join('')
+  const more = s.count > 4
   return shell(
     heading('모닥불') +
       gap +
-      box(
-        '<div class="kicker">함께할 동료</div>' +
-          roster(s) +
-          row(
-            'talk',
-            heroes[i][0],
-            s.dayTalk.includes(i) ? '오늘 대화 완료' : heroes[i][3],
-            s.dayTalk.includes(i) ? '다시 듣기' : '대화',
-          ) +
-          (i === 0 && s.day >= 5
-            ? row('question', '특별 대화', s.answer || '뭉치가 기다리고 있어요', s.answer ? '회상' : '답하기')
-            : '') +
-          row('memory', '인연 이야기', heroes[i][0] + '의 기록') +
-          (i < 2 ? row('pair', '동료 이야기', '뭉치와 모루') : '') +
-          row('past', '지난 이야기'),
-      ) +
+      '<div class="fireside">' +
+      '<div class="spread">' +
+      (more
+        ? ib('select:' + (first ? first - 4 : Math.floor((s.count - 1) / 4) * 4), 'back', '이전 동료')
+        : '') +
+      '<div class="roster">' +
+      line +
+      '</div>' +
+      (more ? ib('select:' + (first + 4 < s.count ? first + 4 : 0), 'back', '다음 동료') : '') +
+      '</div>' +
+      row('talk', heroes[i][0], heroes[i][3], s.dayTalk.includes(i) ? '다시 듣기' : '대화') +
+      (i === 0 && s.day >= 5
+        ? row('question', '특별 대화', s.answer || '내일도 여기서 만날까요?', s.answer ? '회상' : '답하기')
+        : '') +
+      '</div>' +
       nav(2),
     'camp',
     art.camp,
@@ -238,10 +280,17 @@ export function view(s) {
       return shell(
         heading('영웅 상세', 'trainBack') +
           gap +
-          title(heroes[i][2] + ' · ' + heroes[i][1], heroes[i][0]) +
+          '<div class="dossier"><h2>' +
+          heroes[i][0] +
+          '　Lv.' +
+          s.heroLevels[i] +
+          '</h2>' +
+          hint(heroes[i][2] + ' · ' + HEROES[ids[i]].line) +
+          abilities(s, i) +
           (clip ? btn('motion', icon('book') + '첫 만남 다시 보기') : '') +
-          primary('trainBack', '편성으로'),
-        'reveal',
+          '</div>' +
+          primary('trainBack', s.detailBack === 'join' ? '합류 화면으로' : '편성으로'),
+        'reveal profile' + (s.motion ? ' playing' : ''),
         art.join,
         pic(art.still(i), 'actor') + (s.motion && clip ? image('../../' + clip.clip, 'motion') : ''),
       )
@@ -318,6 +367,7 @@ export function view(s) {
       return shell(
         gap +
           title('새로운 동료 · ' + heroes[s.selected][2], heroes[s.selected][0]) +
+          btn('detail', '능력치 · 기술 보기 ›', 'ice') +
           primary('joined', '함께하기'),
         'reveal',
         art.join,
@@ -341,7 +391,7 @@ export function view(s) {
         row('replay', '모래 고개', '첫 출격', '›', pic(scenery(0), 'thumb')) +
           (s.seen ? row('rewatch', '늦은 귀환', '뭉치', '›', pic(art.camp, 'thumb')) : ''),
         '',
-        'camp',
+        'log',
       )
     case 'defense':
       return page(
@@ -441,7 +491,7 @@ export function view(s) {
             )
             .join('') +
             row('backup', '저장 관리') +
-            (s.settingsBack === 'title' ? '' : row('log', '전투 기록')) +
+            (s.settingsBack === 'title' ? '' : row('log', '기록')) +
             row('lore', '숫자부대 이야기'),
         ),
         '',
@@ -449,8 +499,10 @@ export function view(s) {
       )
     case 'log':
       return page(
-        '전투 기록',
-        metric('캠페인', '18승 4패') +
+        '기록',
+        row('past', '지난 이야기', '캠페인 회상', '›', icon('book')) +
+          row('memory', '인연 · 동료 이벤트', '함께한 순간', '›', icon('bond')) +
+          metric('캠페인', '18승 4패') +
           metric('최고 생존', '128명') +
           band('최근 전투') +
           (s.level > 16 ? row('stats:0', '눈보라 기지', '83명 · 모루', '승리', face(1)) : '') +
@@ -600,8 +652,6 @@ export function sheetView(s, k, id) {
           primary('close', '정비 완료'),
       ]
     }
-    case 'pair':
-      return ['동료 이야기', row('pairScene', '불침번', '뭉치 · 모루', '읽기')]
     case 'saved':
       return [
         '저장된 전투',
@@ -636,10 +686,9 @@ export function sheetView(s, k, id) {
       return yes('건너뛸까요?', '남은 대화를 건너뜁니다.', '건너뛰기', 'leave')
     case 'memory':
       return [
-        heroes[s.selected][0] + ' · 인연',
-        s.selected === 0 && s.seen
-          ? row('rewatch', '늦은 귀환', '읽은 이야기', '다시 보기')
-          : hint('함께한 이야기가 여기에 남아요.'),
+        '인연 · 동료 이벤트',
+        (s.seen ? row('rewatch', '늦은 귀환', '뭉치', '다시 보기', face(0)) : '') +
+          row('pairScene', '불침번', '뭉치 · 모루', '읽기', face(1)),
       ]
     case 'question':
       return [

@@ -105,7 +105,8 @@ export const catalog = [
     '부대와 동료',
     [
       ['train', '영웅 편성'],
-      ['boost', '기본 강화'],
+      ['boost', '부대 강화'],
+      ['summary', '부대 현황'],
       ['gear', '출격 정비'],
       ['camp', '모닥불'],
       ['vn', '서사 · VN'],
@@ -153,7 +154,7 @@ export const catalog = [
       ['dispatch', '파견'],
       ['stats', '전투 상세'],
       ['saved', '저장 전투'],
-      ['memory', '인연 이야기'],
+      ['memory', '인연·동료 이벤트'],
       ['talk', '개인 대화'],
       ['skip', '건너뛰기'],
       ['reset', '초기화 확인'],
@@ -191,3 +192,14 @@ export const catalog = [
     ],
   ],
 ]
+
+// Display snapshot of store.UPGRADES and the same recovery sample as field.js.
+export function squadStats(s) {
+  const [start, fire, coin] = s.levels
+  return [
+    ['시작 병력', 12 + 2 * start + '명'],
+    ['총알 피해', '+' + 5 * fire + '%'],
+    ['자동 회복 예시', '0.3명/초'],
+    ['코인 보급', '+' + 10 * coin + '%'],
+  ]
+}

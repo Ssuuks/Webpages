@@ -552,3 +552,130 @@
     font-size: var(--title);
   }
 }
+.ssd .operation {
+  background: linear-gradient(110deg, #102541cf, #020d18ba);
+  border-block: 1px solid var(--hair);
+  padding: var(--sm);
+  margin-inline: -2%;
+}
+.ssd .operation .plan {
+  padding-bottom: 0;
+}
+.ssd .operation .dispatch {
+  grid-template-columns: 1fr 1fr 2.3fr;
+}
+.ssd .operation .dispatch button:not(.primary) {
+  font-size: var(--caption);
+  white-space: nowrap;
+}
+.ssd .signals .stack {
+  padding: 0;
+  gap: 8px;
+  background: none;
+}
+.ssd .signals .stack button {
+  width: 94px;
+  min-height: 48px;
+  align-items: end;
+  padding-right: 10px;
+  border-right: 2px solid var(--gold);
+  background: linear-gradient(90deg, transparent, #041328e8);
+}
+.ssd .signals .stack small {
+  color: white;
+}
+.ssd .fireside {
+  background: linear-gradient(transparent, #041328aa 30%, var(--ink));
+  text-shadow: var(--shade);
+}
+.ssd .fireside .spread {
+  justify-content: center;
+}
+.ssd .fireside .roster {
+  overflow: visible;
+  gap: 8px;
+  justify-content: center;
+}
+.ssd .fireside .roster button {
+  width: 48px;
+  padding: 0;
+}
+.ssd .fireside .spread:has(> button) {
+  gap: 4px;
+}
+.ssd .fireside [aria-label="다음 동료"] svg {
+  transform: rotate(180deg);
+}
+.ssd .camp .actor {
+  inset: 7% -9% -30%;
+}
+.ssd .camp .item {
+  min-height: 54px;
+}
+.ssd .camp .item small {
+  color: white;
+}
+.ssd .profile .actor {
+  inset: 6% -4% -5%;
+}
+.ssd .profile .veil {
+  background: linear-gradient(#041325cc, transparent 16%, transparent 33%, #041327ed 60%, var(--deep));
+}
+.ssd .dossier {
+  width: 100%;
+  text-align: left;
+  background: linear-gradient(#06172b99, var(--deep));
+  padding: var(--sm);
+  max-height: 49%;
+  overflow: auto;
+}
+.ssd .dossier .meta {
+  margin-block: var(--xs) var(--sm);
+}
+.ssd .dossier button {
+  width: 100%;
+  font-size: var(--label);
+}
+.ssd .playing .dossier {
+  visibility: hidden;
+}
+.ssd .playing .motion {
+  z-index: 1;
+  pointer-events: none;
+}
+.ssd .playing .veil {
+  background: none;
+}
+.ssd .result .award h1 {
+  top: 53%;
+}
+@media (max-height: 660px) {
+  .ssd .operation {
+    padding-block: var(--xs);
+  }
+  .ssd .operation .item {
+    min-height: 48px;
+    padding: 0;
+  }
+  .ssd .camp .face {
+    --size: 36px;
+  }
+  .ssd .camp .roster button {
+    gap: var(--xs);
+  }
+  .ssd .camp .item {
+    padding-block: var(--xs);
+  }
+  .ssd .dossier {
+    max-height: 51%;
+  }
+}
+@media (max-width: 345px) {
+  .ssd .fireside .spread:has(> button) {
+    margin-inline: -14px;
+    gap: 0;
+  }
+  .ssd .operation .dispatch {
+    gap: 4px;
+  }
+}

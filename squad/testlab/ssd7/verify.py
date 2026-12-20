@@ -42,14 +42,27 @@ with sync_playwright() as pw:
             if checks: errors.append((width,k,checks))
             page.screenshot(path=folder/(k+'.png'))
         print(width,len(keys)+1,errors,flush=True)
+        show('weapons')
+        rects=[]
+        for i in range(4):
+            page.locator(f'dialog [data-do="gearTab:{i}"]').tap()
+            rects.append([page.locator(sel).bounding_box() for sel in ('dialog','#sheetTitle','dialog .primary')])
+            assert page.locator('dialog .primary').evaluate("el=>getComputedStyle(el).position!=='static'")
+        assert all(r==rects[0] for r in rects),rects
+        show('end')
+        page.locator('nav [data-do="camp"]').tap()
+        for i in range(3):
+            assert page.locator('.camp').evaluate('el=>el.scrollHeight<=el.clientHeight && el.scrollWidth<=el.clientWidth')
+            page.get_by_label('다음 동료').tap()
+        print(width,'정비 고정 · 모닥불 3쪽 OK',flush=True)
     page.set_viewport_size(dict(width=390,height=844))
     for k in ['title','home','train','camp','fight','win','gear','vn']:
         show(k,base.replace('ssd7','ssd6'))
         page.screenshot(path=out/('before-'+k+'.png'))
     routes = {
-      'home':'gear gearTab:1 ammo:1 close launch fight skill pause continue finish return advance advance advance advance camp memory rewatch skip leave',
+      'home':'gear gearTab:1 ammo:1 close launch fight skill pause continue finish return advance advance advance advance log memory rewatch skip leave',
       'early':'train select:1 lead train upgrade tab:1 up:0 home levels level:16 home',
-      'camp':'select:1 talk advance pair pairScene advance advance select:0 question answer:1 advance advance past replay history close skip leave',
+      'camp':'select:1 talk advance select:0 question answer:1 advance advance home log memory pairScene advance advance past replay history close skip leave log home',
       'title':'settings title backup generate close intro skip leave finish return joined level:2 fight pause stop resume',
       'map':'level:15 fight finish return settled',
       'save':'saved drop close launch replaceGo fight pause settings pause continue',
@@ -63,6 +76,8 @@ with sync_playwright() as pw:
       'settings':'toggle:0 log settings backup import mock close',
     }
     routes.update({
+      'join':'detail trainBack joined',
+      'summary':'leaderDetail trainBack gear close tab:1 up:0 tab:2',
       'call':'call radioItem:1 give:0 close radioItem:2 resonate:0 radioItem:2 close radioItem:3 buy',
       'dispatch':'send:1 home menu quest extra:0 close level:1 fight',
       'guard':'recruit defTab:1 facility:0 build:0',

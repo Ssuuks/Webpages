@@ -455,7 +455,7 @@ body {
   min-height: 0;
 }
 .ssd dialog:has(.tabs) > .primary {
-  position: static;
+  position: relative;
   flex: none;
 }
 .ssd dialog .tabs {
@@ -463,4 +463,70 @@ body {
 }
 .ssd dialog:has(.history) {
   max-height: 80%;
+}
+.ssd button[aria-label] {
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+.ssd button[aria-label] .glyph {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.ssd .primary:not(.sortie) {
+  background: transparent;
+  box-shadow: none;
+  position: relative;
+  isolation: isolate;
+  color: #321f0a;
+}
+.ssd .primary:not(.sortie)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: solid transparent;
+  border-width: 0 42px;
+  border-image: url(../../assets/ui/buttons/button-primary-gold.png) 0 65 fill stretch;
+  filter: var(--lift);
+}
+.ssd .primary.sortie {
+  background: transparent url(sortie.svg) center/contain no-repeat;
+  color: #fffce0;
+  text-shadow:
+    0 2px 1px #9a3600,
+    0 0 4px #b22d08;
+  box-shadow: none;
+  filter: var(--lift);
+  width: 100%;
+  aspect-ratio: 2.5;
+  min-height: 48px;
+  margin: 0;
+}
+.ssd dialog.equipment[open] {
+  height: min(78%, 610px);
+  max-height: 78%;
+}
+.ssd dialog.equipment > .rail {
+  flex: none;
+}
+.ssd dialog.equipment .list {
+  display: block;
+  flex: 1;
+}
+.ssd .ability {
+  padding-block: var(--sm);
+  border-top: 1px solid var(--hair);
+  text-align: left;
+}
+.ssd .ability b {
+  color: var(--gold);
+}
+.ssd .ability small {
+  float: right;
+}
+.ssd .ability p {
+  font-size: var(--label);
+  margin-top: var(--xs);
 }

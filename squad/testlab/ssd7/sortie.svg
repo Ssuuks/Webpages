@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 144">
+<defs>
+ <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#fffbd2"/><stop offset=".36" stop-color="#ffc451"/><stop offset=".66" stop-color="#ad4a12"/><stop offset="1" stop-color="#ffd767"/></linearGradient>
+ <linearGradient id="fire" x2=".1" y2="1"><stop stop-color="#ffde62"/><stop offset=".48" stop-color="#ff8b21"/><stop offset="1" stop-color="#ce360e"/></linearGradient>
+ <path id="plate" d="M31 9H340L353 24 330 119 315 132H16L6 118 23 24Z"/>
+ <path id="chevron" d="M0 0H15L35 26 6 52H-9L19 26Z"/>
+</defs>
+<use href="#plate" y="6" stroke="#32182a" stroke-width="10"/>
+<use href="#plate" fill="url(#fire)" stroke="url(#rim)" stroke-width="9"/>
+<path d="M35 18H336L342 26 335 51 25 82 32 26Z" fill="#ffef99" opacity=".3"/>
+<path d="M33 17H335M22 118H315L322 110" fill="none" stroke="#fff4b7" stroke-width="3"/>
+<g transform="translate(258 42)" fill="#fff5bb" stroke="#ad3e0a" stroke-width="3"><use href="#chevron"/><use href="#chevron" x="25"/></g>
+<g fill="#ffdd72"><path d="M32 45H99L84 51H31ZM25 91H80L64 98H24Z"/><path d="m65 50 5 14 16 2-14 9 1 15-12-9-15 7 7-15-9-11h15Z" fill="#fff8ca"/></g>
+</svg>

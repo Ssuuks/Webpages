@@ -30,11 +30,11 @@ const icons = {
   coin: 'wallet-coins-v01',
   star: 'status-star-v01',
   up: 'growth-progress-v01',
-  x: 'control-close',
+
   gear: 'site-maintenance-v01',
   radio: 'wallet-signal-v01',
   log: 'menu-records',
-  back: 'control-back',
+
   parts: 'wallet-parts-v01',
   mail: 'menu-chat',
   flag: 'objective-flag-v01',
@@ -50,8 +50,11 @@ const icons = {
   check: 'control-check',
 }
 export const image = (src, cls = 'glyph') => `<img class="${cls}" src="${src}" alt="">`
+const controls = { back: 'M20 8 12 16 20 24', x: 'M10 10 22 22 M22 10 10 22' }
 export const icon = (k) =>
-  image('../../assets/ui/' + (k === 'pause' ? 'hud/hud-pause' : 'icons/icon-' + icons[k]) + '.png')
+  controls[k]
+    ? `<svg class="glyph control" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 2H25L30 7V25L25 30H7L2 25V7Z" fill="#10233e" stroke="#f7ca67" stroke-width="1.6"/><path d="${controls[k]}" fill="none" stroke="#ffe6a6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>`
+    : image('../../assets/ui/' + (k === 'pause' ? 'hud/hud-pause' : 'icons/icon-' + icons[k]) + '.png')
 export function facility(i) {
   const [sheet, cell] = facilitySlot(
     ['barricade', 'tower', 'lamp', 'bell', 'magazine', 'infirmary', 'mg_tower', 'mortar'][i],
