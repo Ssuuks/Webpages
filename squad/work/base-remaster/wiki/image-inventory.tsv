@@ -2045,6 +2045,7 @@ file:squad/assets/ui/buttons/button-secondary-paper.png		asset-outside-export	28
 file:squad/assets/ui/buttons/button-sortie-blank-v01.png		asset-outside-export	9d217df1b793e5110d5147e9409ea4c8f4f4a485	-
 file:squad/assets/ui/buttons/button-sortie-clean-v01.png		asset-outside-export	f9900e7edf38b66674a943a0488243c85b66789d	-
 file:squad/assets/ui/buttons/button-sortie-hero.webp		asset-outside-export	70a422bc183b4549c6345f15cbc70388c0fe3cba	-
+file:squad/assets/ui/buttons/button-sortie-laurel.svg	product.assets.ui.buttons.button-sortie-laurel	product-export	05a6811c29777ab70844efcba99bdae235cf46ee	current:assets/ui/buttons/button-sortie-laurel.svg
 file:squad/assets/ui/cards/card-frame-locked.png		asset-outside-export	0fe30653fe49e241446109349e31f972e1f08dc1	-
 file:squad/assets/ui/cards/card-frame-normal.png		asset-outside-export	0f250dace9f7a4de336b8ab9eba0a794ccb02fa8	-
 file:squad/assets/ui/cards/card-frame-selected.png		asset-outside-export	f50422ab5017b11a6bdbc2de607578ecdf8e3beb	-
@@ -2099,14 +2100,14 @@ file:squad/assets/ui/icons/icon-camp-interaction-v01.png		asset-outside-export	a
 file:squad/assets/ui/icons/icon-control-back.png		asset-outside-export	d1dce3c497abb0bb0e02e998469ae27df0925478	-
 file:squad/assets/ui/icons/icon-control-check.png		asset-outside-export	4c7e95e4887931bc59bf6fe0236403526cc4676f	-
 file:squad/assets/ui/icons/icon-control-close.png		asset-outside-export	33868b839bb8d3851eef379bc3a6d0dd06c06242	-
-file:squad/assets/ui/icons/icon-control-next-double.png		asset-outside-export	217ccdaa681b9e6e5bab23362f7cafa153566e2a	-
+file:squad/assets/ui/icons/icon-control-next-double.png	product.assets.ui.icons.icon-control-next-double	product-export	217ccdaa681b9e6e5bab23362f7cafa153566e2a	current:assets/ui/icons/icon-control-next-double.png
 file:squad/assets/ui/icons/icon-control-refresh-v01.png		asset-outside-export	2f07c5d15fb53658c9412fbfbc63d986dd114cd7	-
 file:squad/assets/ui/icons/icon-growth-progress-v01.png		asset-outside-export	38ce8840ecca509352008318fdd8c0009eb008e3	-
-file:squad/assets/ui/icons/icon-menu-campfire.png		asset-outside-export	c6f056aadb62b1db7d5f81c30488afd0340fb1af	-
+file:squad/assets/ui/icons/icon-menu-campfire.png	product.assets.ui.icons.icon-menu-campfire	product-export	c6f056aadb62b1db7d5f81c30488afd0340fb1af	current:assets/ui/icons/icon-menu-campfire.png
 file:squad/assets/ui/icons/icon-menu-chat.png		asset-outside-export	059e02e420014bcedde6db33d86c2c77f5c70615	-
 file:squad/assets/ui/icons/icon-menu-facility.png		asset-outside-export	46257b95632214156b3a29d11f042f821cca2450	-
 file:squad/assets/ui/icons/icon-menu-flag.png		asset-outside-export	0dc65af5792b16051172814f4137926d56241882	-
-file:squad/assets/ui/icons/icon-menu-map.png		asset-outside-export	b53eb1bdb56e4bd7d8b61881c14fa697dc0a9337	-
+file:squad/assets/ui/icons/icon-menu-map.png	product.assets.ui.icons.icon-menu-map	product-export	b53eb1bdb56e4bd7d8b61881c14fa697dc0a9337	current:assets/ui/icons/icon-menu-map.png
 file:squad/assets/ui/icons/icon-menu-records.png		asset-outside-export	fa147e1b36afb5c2be9bd8367ce6390c98140ded	-
 file:squad/assets/ui/icons/icon-menu-roster.png		asset-outside-export	89c907c4146f68a7f06a54ef70b296feb287d8dd	-
 file:squad/assets/ui/icons/icon-menu-settings.png	product.assets.ui.icons.icon-menu-settings	product-export	b430abd8957ff53c48aff2ad9c20a742775970a6	current:assets/ui/icons/icon-menu-settings.png
@@ -2116,11 +2117,11 @@ file:squad/assets/ui/icons/icon-record-memorial-v01.png		asset-outside-export	81
 file:squad/assets/ui/icons/icon-resource-coins.png		asset-outside-export	f1f4c11cf0d1121bf261504db842707c12393f4e	-
 file:squad/assets/ui/icons/icon-roster-group-v01.png		asset-outside-export	e2f9e70e62d0c89fb562b1057b6f8c5dacd23a57	-
 file:squad/assets/ui/icons/icon-settings-gear-v01.png		asset-outside-export	bddc905a442ee673cef61a0d90cb8b2871e10662	-
-file:squad/assets/ui/icons/icon-site-headquarters-v01.png		asset-outside-export	613850acdd3991142a221832ecee52877e8ddaa3	-
+file:squad/assets/ui/icons/icon-site-headquarters-v01.png	product.assets.ui.icons.icon-site-headquarters-v01	product-export	613850acdd3991142a221832ecee52877e8ddaa3	current:assets/ui/icons/icon-site-headquarters-v01.png
 file:squad/assets/ui/icons/icon-site-infirmary-v01.png		asset-outside-export	df94714987ff7f5595ca4eeb3dc7a4a242f86122	-
-file:squad/assets/ui/icons/icon-site-maintenance-v01.png		asset-outside-export	29ed1cb128c801a573e649b3f53c0f31315a5dc3	-
+file:squad/assets/ui/icons/icon-site-maintenance-v01.png	product.assets.ui.icons.icon-site-maintenance-v01	product-export	29ed1cb128c801a573e649b3f53c0f31315a5dc3	current:assets/ui/icons/icon-site-maintenance-v01.png
 file:squad/assets/ui/icons/icon-site-shop-v01.png		asset-outside-export	0b5210932c39fca9b7cc8957248fdc2e400d867b	-
-file:squad/assets/ui/icons/icon-site-training-v01.png		asset-outside-export	c61ddc3b5edcd9048bd97a4a0af8529ee8088ee1	-
+file:squad/assets/ui/icons/icon-site-training-v01.png	product.assets.ui.icons.icon-site-training-v01	product-export	c61ddc3b5edcd9048bd97a4a0af8529ee8088ee1	current:assets/ui/icons/icon-site-training-v01.png
 file:squad/assets/ui/icons/icon-site-village-v01.png		asset-outside-export	880b0b0e3daf41f2d9a097ac8c2b7bc8cdcc6f83	-
 file:squad/assets/ui/icons/icon-site-warehouse-v01.png		asset-outside-export	25dce906501493500d6c0c42916aa03ded89ebdc	-
 file:squad/assets/ui/icons/icon-stage-route-v01.png		asset-outside-export	3658b3198f6cb383d34684e0b1f3391d5fef4cdd	-

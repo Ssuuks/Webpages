@@ -28,7 +28,7 @@ SCREEN_GROUPS = {
     "menus": ("landing", "settings", "log", "backup", "save", "levels", "card", "pause",
               "resume", "resume-drop", "hero", "tab-notice"),
     "rest": ("landing", "settings", "levels", "vn", "battle", "pick", "result",
-             "village", "raid", "social", "admin", "vn-town", "operations"),
+             "village", "village-resume", "village-resume-manage", "raid", "social", "admin", "vn-town", "operations"),
 }
 FOCUS = SCREEN_GROUPS[os.getenv("UXP_GROUP", "rest")]
 
@@ -310,6 +310,51 @@ def scenario(browser, base, width, height, css=None):
         page.locator("#scrLevels").wait_for(state="visible")
         shot("operations", "#scrLevels")
     step("village", village)
+
+    def village_resume():
+        # Same settled save: start the next sortie from the village, save-quit from pause,
+        # and capture the village holding a resumable run (resume tab / card).
+        clear_notices()
+        if visible("#scrLevels"):
+            tap("#levelsBack")  # the operations capture leaves 지역 선택 open over the village
+        page.locator("#scrTown[data-static-village]").wait_for(state="visible")
+        tap("#btnPlay")
+        for _ in range(160):
+            if page.evaluate("window.__squad?.mode") == "play":
+                break
+            if visible("#cardGo:not(.off)"):
+                tap("#cardGo")
+            elif visible('#storyVN [data-vn="next"]'):
+                page.locator('#storyVN [data-vn="next"]').first.tap(timeout=3000)
+            elif visible("#storySkip"):
+                tap("#storySkip")
+            elif visible("#joinConfirm"):
+                tap("#joinConfirm")
+            else:
+                page.wait_for_timeout(250)
+        page.wait_for_function("window.__squad?.mode === 'play'", timeout=5000)
+        page.wait_for_timeout(1200)
+        tap("#btnPause")
+        page.locator("#scrPause").wait_for(state="visible")
+        tap("#pSaveQuit")
+        page.wait_for_function("window.__squad?.mode === 'title'", timeout=8000)
+        clear_notices()
+        page.locator("#scrTown[data-static-village]").wait_for(state="visible")
+        # Head shows the resume button on the dock; an older base shows the card.
+        page.wait_for_function("""() => [...document.querySelectorAll('#btnTownResume,#resumeCard')]
+          .some(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden')""", timeout=6000)
+        page.wait_for_timeout(800)
+        clear_notices()  # a boot/difficulty notice can open after the return
+        try:
+            page.locator("#toast").wait_for(state="hidden", timeout=5000)
+        except PWTimeout:
+            pass
+        shot("village-resume", "#scrTown")
+        if visible("#btnTownSaved"):
+            tap("#btnTownSaved")  # '관리 ›' opens the existing resume card (info and give up)
+            page.locator("#resumeCard").wait_for(state="visible")
+            shot("village-resume-manage", "#scrTown")
+    step("village-resume", village_resume)
     context.close()
 
     # Night raid: the first raid alert opens once L21 is reached (RAID_AT[0]+1), with the

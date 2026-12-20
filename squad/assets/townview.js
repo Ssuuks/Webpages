@@ -6,6 +6,8 @@ import { campInfo } from './bond.js';
 import { sendDot } from './send.js';
 import { labOpen } from './lab.js';
 import { boardOpen } from './fieldview.js';
+import { biomeOf } from './roster.js';
+import { P01_END } from './c1.js';
 
 /* '다음 단계' 한 줄 */
 export function nextText(d) {
@@ -60,13 +62,16 @@ export function createTownView({ root, host, onOpen, onNewsClose }) {
   $('townMenuClose').addEventListener('click',()=>selectMenu(false,true));
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen){e.stopPropagation();selectMenu(false,true);}});
   $('btnTownMates').addEventListener('click',()=>onOpen(BUILDINGS.find(b=>b.id==='lodge')));
+  // SSD7 home: same openers as the group tabs (existing openBuilding checks unlocks).
+  for(const [id,opens] of [['btnTownLevels','levels'],['btnTownGear','hero'],['btnTownLog','log'],['btnTownDefense','guard']])
+    $(id).addEventListener('click',()=>onOpen({opens}));
   newsClose.addEventListener('click',()=>{news.hidden=true;if(onNewsClose?.())newsClose.focus({preventScroll:true});else $('btnPlay').focus({preventScroll:true});});
   function render(d,flags={}){
     settled=!!flags.settled;
     host.hidden=!settled;
     root.toggleAttribute('data-static-village',settled);
     root.dataset.phase=dayPhase(d).id;
-    $('townStage').textContent=settled?'마을':'정착 전';
+    $('townStage').textContent=settled?biomeOf(P01_END).name:'정착 전'; // 첫 정착지(P01 끝 지역) 이름
     $('townPop').textContent='주민 '+townPopInfo(d).total+'명';
     $('townDay').textContent=(townDay(d)+1)+'일째 · '+dayPhase(d).name;
     const dots=townDots(d,flags);
@@ -81,7 +86,9 @@ export function createTownView({ root, host, onOpen, onNewsClose }) {
       menuKey=key;list.replaceChildren();
       for(const group of groups){
         const b=document.createElement('button');b.type='button';b.className='btn small town-service-button';
-        b.dataset.group=group.id;b.textContent=group.name;
+        b.dataset.group=group.id;
+        const icon=document.createElement('i');icon.className='town-nav-icon';icon.setAttribute('aria-hidden','true');
+        b.append(icon,group.name);
         b.classList.toggle('novel',groupDot(group));
         b.addEventListener('click',()=>onOpen({group:group.id}));
         list.append(b);
@@ -89,6 +96,8 @@ export function createTownView({ root, host, onOpen, onNewsClose }) {
     }
     $('btnFacilities').hidden=true;$('btnTownGuard').hidden=true;$('btnTownCamp').hidden=true;
     $('btnTownMates').hidden=settled;
+    $('btnTownDefense').hidden=!(settled&&flags.guardOpen);
+    $('btnTownDefense').classList.toggle('novel',!!(dots.guard||dots.fort));
     selectMenu(menuOpen);
     return anyDot(dots);
   }

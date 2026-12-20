@@ -881,17 +881,15 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <section id="scrTown" class="screen" hidden data-tier="tent">
   <header class="town-head">
     <div class="town-top">
-      <span class="town-leader" id="tLeaderFace" aria-hidden="true"><i class="hud-art hud-guard"></i></span>
       <div class="town-identity">
         <h1 class="logo-s"><span class="l1">숫자부대</span><span class="l2">돌격</span></h1>
-        <div class="town-chips"><b id="townStage"></b><span id="townDay"></span></div>
+        <div class="town-chips"><b id="townStage"></b><span id="townDay"></span><span class="town-people" id="townPop"></span></div>
       </div>
     </div>
     <div class="town-res">
       <span class="town-money" title="코인"><i class="hud-art hud-coins" aria-hidden="true"></i><b id="tCoins">0</b></span>
       <span class="town-parts" title="부품"><i class="hud-art hud-parts" aria-hidden="true"></i><b id="tParts">0</b></span>
       <span class="town-stars" title="별"><i class="hud-art hud-stars" aria-hidden="true"></i><b id="tStars">0</b></span>
-      <span class="town-people" id="townPop"></span>
     </div>
     <p class="tag" id="tTag" hidden></p>
     <p class="town-next" id="townNext"></p>
@@ -901,6 +899,10 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <div><b>마을 소식</b><p id="townNewsText" role="status"></p></div>
       <button id="townNewsClose" type="button" aria-label="마을 소식 닫기">×</button>
     </aside>
+    <nav class="town-side" aria-label="방어와 기록">
+      <button id="btnTownDefense" class="town-side-btn" type="button" hidden><b>방어</b><small>수비대</small></button>
+      <button id="btnTownLog" class="town-side-btn" type="button"><b>기록</b><small>전투 기록</small></button>
+    </nav>
   </header>
   <div class="town-world" id="townWorld" aria-hidden="true" hidden></div>
   <div class="ux-lobby-scene" aria-hidden="true">
@@ -934,6 +936,11 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <button id="btnNotes" class="town-menu-action" type="button"><b>패치 노트</b><small>v<span id="tVer"></span></small></button>
     </div>
     <div class="town-dock">
+      <button id="btnTownSaved" class="town-saved" type="button" aria-expanded="false" hidden></button>
+      <p class="town-plan"><span class="town-leader" id="tLeaderFace" aria-hidden="true"><i class="hud-art hud-guard"></i></span><b id="townPlan"></b></p>
+      <button id="btnTownLevels" class="town-op-btn" type="button"><i class="town-op-icon" aria-hidden="true"></i>지역</button>
+      <button id="btnTownGear" class="town-op-btn" type="button"><i class="town-op-icon" aria-hidden="true"></i>정비</button>
+      <button id="btnTownResume" class="town-op-btn" type="button" hidden><i class="town-op-icon" aria-hidden="true"></i><span>이어하기</span></button>
       <button id="btnPlay" class="btn primary" data-focus><i class="hud-art hud-sortie" aria-hidden="true"></i><span><b>출격</b><small id="sortieLevel"><span id="tCycle" hidden></span>레벨 <span id="tPlayL">1</span></small></span></button>
       <nav class="town-shortcuts" aria-label="마을 바로가기">
         <button id="btnFacilities" class="town-shortcut" type="button" aria-expanded="false" aria-controls="townFacilities"><i class="hud-art hud-map" aria-hidden="true"></i>시설</button>

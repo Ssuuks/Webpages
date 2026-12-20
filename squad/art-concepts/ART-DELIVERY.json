@@ -34897,8 +34897,36 @@
       "source": "current:assets/ui/buttons/button-primary-gold.png"
     },
     {
+      "id": "product.assets.ui.buttons.button-sortie-laurel",
+      "source": "current:assets/ui/buttons/button-sortie-laurel.svg"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-menu-campfire",
+      "source": "current:assets/ui/icons/icon-menu-campfire.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-control-next-double",
+      "source": "current:assets/ui/icons/icon-control-next-double.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-menu-map",
+      "source": "current:assets/ui/icons/icon-menu-map.png"
+    },
+    {
       "id": "product.assets.ui.icons.icon-menu-settings",
       "source": "current:assets/ui/icons/icon-menu-settings.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-site-headquarters-v01",
+      "source": "current:assets/ui/icons/icon-site-headquarters-v01.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-site-maintenance-v01",
+      "source": "current:assets/ui/icons/icon-site-maintenance-v01.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-site-training-v01",
+      "source": "current:assets/ui/icons/icon-site-training-v01.png"
     },
     {
       "id": "product.assets.ui.icons.icon-wallet-blueprint-v01",
