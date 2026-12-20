@@ -286,6 +286,6 @@ V3의 승인 방향은 **서사 진행을 막지 않는 전투**다. 성장으�
 - 첫 보스: `endless-product.js` `arenaOf`가 V3 판의 1구간 보스 체력을 `ENDLESS.bossFirstV3`(0.7) ÷ `bossMul0`(0.85)배로 낸다. 생성기(`core.js` 보스 체력 식)와 2구간부터의 보스는 그대로.
 - 추적: V3 판의 `config.mode.pursuit` = `PURSUIT_MODE_SCALE.endlessV3`(1). V3가 아니면 `endless`(0.7).
 - 공격력: [`catalog/battle-foes.js`](assets/catalog/battle-foes.js) `ENDLESS_ATTACK_GROWTH`(`share` 0.07·`base` 3·`from` 2)와 `endlessAttackMul(seg, ref)`. `stageOf`가 V3 판의 구간 StageSpec 적 줄마다 `attack = 카탈로그 공격력 × 배수`를 넣는다(BR `admitEncounter`가 받는 기존 필드). 기준 병력 `ref = min(구간 시작 병력, trimT(k))`, `trimT(k)` = 정비 상한 4 × B(k). 새 저장 필드·새 BR 규칙 없음.
-- 시험 주소: 제품 화면에서 `?v3=1`이면 새 무한 출격이 V3 성장으로 시작한다(이어하기는 체크포인트 그대로). 화면 캡처용.
+- 시험 주소: 제품 화면에서 `?v3=1`이면 새 무한 출격이 V3 성장·표준 출격(64명·화력 10)으로 시작한다(이어하기는 체크포인트 그대로). 화면 캡처용.
 - 아직 카탈로그 값: 분열 자식·보스 소환·죽음 이벤트 피해.
 - 검증: [`tests/ar-cd-bal/unit.mjs`](tests/ar-cd-bal/unit.mjs). 같은 시드 측정은 [설계 문서](work/combat-design/CD-BAL-DESIGN.md) §3.5.

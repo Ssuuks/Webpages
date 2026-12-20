@@ -2655,7 +2655,10 @@ function prepareEndless() {
   // 출격 보급품(27절): 살 수 있는 것만(코인이 모자라면 안 든다) — 코인은 출격하는 순간(begin) 낸다
   const sup = supplyNow(U);
   run.sup = sup.cost || sup.relicFree ? sup : null;
-  const start2 = sup.men ? Math.round(start * SUPPLY.men.v) : start;
+  // ?v3=1 (test only, CD-BAL captures): the V3 standard sortie used by the headless measurements — 64 troops, firepower 10.
+  const v3std = endlessV3Test();
+  if (v3std) run.fire = 10;
+  const start2 = v3std ? 64 : sup.men ? Math.round(start * SUPPLY.men.v) : start;
   run.start = start2;
   const hold = [...(sup.relic ? [sup.relic] : []), ...(testUnl.hold || [])];
   run.fin = { fire: finLv(data, 'fire'), def: finLv(data, 'start') };   // 최종 강화(57.7 — 무한모드에만): 화력 · 방호(시작 병력 칸)
