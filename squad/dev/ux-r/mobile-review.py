@@ -256,6 +256,25 @@ with sync_playwright() as pw:
         page.wait_for_function("window.__squad?.mode === 'title'")
     tap('[data-group="operations"]')
     expect(page.locator("#scrLevels")).to_be_visible()
+    # The level number and the nested rest label use separate type scales.
+    rest = page.locator("#levelGrid .lv.tag-rest")
+    for w,h in [(390,844),(360,640),(320,568)]:
+        page.set_viewport_size({"width": w, "height": h})
+        cards = rest.evaluate_all("""cards => cards.map(card => {
+          const number = card.querySelector(':scope > b'), badge = card.querySelector('.tagb.tag-rest');
+          const range = new Range();
+          range.selectNodeContents(number);
+          const n = range.getBoundingClientRect(), b = badge.getBoundingClientRect();
+          return {level:number.textContent, label:badge.textContent, access:card.getAttribute('aria-label'),
+            overlap:n.left < b.right && b.left < n.right && n.top < b.bottom && b.top < n.bottom,
+            tappable:!card.disabled && card.getBoundingClientRect().width >= 44 &&
+              card.getBoundingClientRect().height >= 44};
+        })""")
+        assert {'6','11'} <= {c['level'] for c in cards}, cards
+        assert all(c['label']=='쉼' and '쉼' in c['access'] and not c['overlap'] and c['tappable']
+                   for c in cards), (w, cards)
+        page.screenshot(path=str(out/f"{w}x{h}-map-rest-badge.png"),animations="disabled")
+    page.set_viewport_size({"width": width, "height": height})
     tap('#scrLevels [data-village-tab="past"]')
     expect(page.locator("#scrPast")).to_be_visible()
     assert not errors, errors

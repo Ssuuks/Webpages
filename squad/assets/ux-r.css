@@ -60,7 +60,7 @@
 #scrLevels #levelGrid{gap:6px}
 #scrLevels .ux-region{grid-column:1/-1;padding:10px 4px 5px;color:#edcd91;font:750 15px var(--body);border-bottom:1px solid #b49a6955}
 #scrLevels .lv{min-height:44px;border:1px solid #a9b6cd50;border-radius:8px;background:linear-gradient(#243953,#182941);box-shadow:none}
-#scrLevels .lv b{font:750 20px var(--body)}
+#scrLevels .lv > b{font:750 20px var(--body)}
 #scrLevels .lv.cur{border:2px solid #edcd91;box-shadow:0 0 0 2px #edcd9129 inset}
 #scrLevels .lv:disabled{opacity:.47;border-style:dashed}
 #scrLevels .lv .st{font-size:10px;color:#edcd91;letter-spacing:0}
@@ -103,7 +103,7 @@
 #scrSet .switch:checked{background:#3d86a8}
 #scrBackup textarea.code{background:#0b1527;border:1px solid #a9b6cd66;color:#fff4db}
 #infoPop .info-card,#guide .guide-card{background:#15233c;border:1px solid #b49a6977;border-radius:10px;box-shadow:0 8px 24px #080f1d99}
-@media(max-width:350px){#scrLevels #levelGrid{gap:4px}#scrLevels .lv b{font-size:18px}#scrHero .hero-list{gap:4px}#scrHero .deck-row{gap:4px}#scrHero .deck-slot small{font-size:10px}}
+@media(max-width:350px){#scrLevels #levelGrid{gap:4px}#scrLevels .lv > b{font-size:18px}#scrHero .hero-list{gap:4px}#scrHero .deck-row{gap:4px}#scrHero .deck-slot small{font-size:10px}}
 
 /* UX-R-ART-01: generated raster decoration; gameplay labels remain real DOM. */
 #scrRaid .btn.primary:not(.small),
