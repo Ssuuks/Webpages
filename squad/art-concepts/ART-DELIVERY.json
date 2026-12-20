@@ -5863,6 +5863,23 @@
       "owner": "A2",
       "status": "READY",
       "notes": "이슬이 모루가 빨아 널어 둔 천을 발견하는 도입 컷. 별도 귀환 CG나 추모 대상의 비밀은 확정하지 않는다. #612 검토 브랜치에 연결. main 머지·배포 승인 아님."
+    },
+    {
+      "demandId": "demand.scene.c1-p02.raid-form.volunteer.cg.main",
+      "assetKey": "scene.c1-p02.raid-form.volunteer.cg.main",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "C1-P02",
+      "refs": [
+        "world:C1-P02",
+        "source:squad/lore/SCENARIO.md#C1-P02",
+        "scene:raid_form"
+      ],
+      "owner": "A2",
+      "status": "READY",
+      "notes": "P02 지역 L5(전체 L20) 승리 후 밤 행렬 경보에서 주민 한 명이 먼저 손을 들고 나서는 순간. 아직 수비대 호명·전투 결과·촌장 취임 전. 지휘관 비식별. #612의 작업 지시에 따라 검토 브랜치에 연결. main 머지·배포 승인 아님."
     }
   ],
   "assets": [
@@ -30987,6 +31004,49 @@
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
         "notes": "2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
       }
+    },
+    {
+      "assetId": "ap-vn.cg.p02-first-volunteer-v01",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "raid_form / P02 첫 자원 v1"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p02-first-volunteer.webp",
+        "mime": "image/webp",
+        "bytes": 188406,
+        "sha256": "f907019a65317e22d0d2555147ef5c5935611602ccecaa5d98e76ca7c4bc6e8b",
+        "gitBlobSha": "8e50ef3674a6d7b96d0706cb0540e2cba12fe68f",
+        "width": 1439,
+        "height": 810
+      },
+      "semantic": {
+        "subjectId": "C1-P02",
+        "actorId": "resident",
+        "regionId": "C1-P02",
+        "sceneId": "raid_form",
+        "variant": "p02-first-volunteer"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "notes": "2026-12-20 사용자 착수 지시와 브랜치 검수에 따라 신규 삽화 연결. 최종 머지·배포 승인 아님."
+      }
     }
   ],
   "bindings": [
@@ -32967,6 +33027,14 @@
       "visibilityRef": "scene:c1p04_ep8",
       "assetId": "ap-vn.cg.p04-drying-cloth-v01",
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.scene.c1-p02.raid-form.volunteer.cg.main",
+      "assetKey": "scene.c1-p02.raid-form.volunteer.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:raid_form",
+      "assetId": "ap-vn.cg.p02-first-volunteer-v01",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
     }
   ],
   "specialArt": {
@@ -34863,6 +34931,10 @@
     {
       "id": "product.assets.town.story-p04-drying-cloth",
       "source": "delivery:ap-vn.cg.p04-drying-cloth-v01"
+    },
+    {
+      "id": "product.assets.town.story-p02-first-volunteer",
+      "source": "delivery:ap-vn.cg.p02-first-volunteer-v01"
     }
   ]
 }

@@ -2937,14 +2937,8 @@
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "resident",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "center"
-            }
-          ]
+          "cg": "p02-first-volunteer",
+          "actors": []
         },
         {
           "background": "town-night",

@@ -3136,14 +3136,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "주민 하나가 손을 들고 앞으로 나온다.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "resident",
-                "art": "fullbody.resident.vn.base",
-                "expression": "normal",
-                "slot": "center"
-              }
-            ]
+            "cg": "p02-first-volunteer",
+            "actors": []
           }
         },
         {

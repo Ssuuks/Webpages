@@ -360,7 +360,8 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.assets.town.story-p06-empty-chair": "./assets/town/story-p06-empty-chair.webp",
   "product.assets.town.story-p01-settlement-bag": "./assets/town/story-p01-settlement-bag.webp",
   "product.assets.town.story-moru-bond05-carry": "./assets/town/story-moru-bond05-carry.webp",
-  "product.assets.town.story-p04-drying-cloth": "./assets/town/story-p04-drying-cloth.webp"
+  "product.assets.town.story-p04-drying-cloth": "./assets/town/story-p04-drying-cloth.webp",
+  "product.assets.town.story-p02-first-volunteer": "./assets/town/story-p02-first-volunteer.webp"
 });
 const byPath = new Set(Object.values(PRODUCT_IMAGE_ROLES));
 export function productImage(id) {
