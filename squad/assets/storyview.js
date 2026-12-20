@@ -1,3 +1,4 @@
+import {productImage} from './product-image-art.generated.js';
 /* 이야기 화면(STORY.md 3.4 · 6.4 — PLAN.md 단계 2): 대화 상자 · 장 끝 보상 띠 · 본부의 '지난 이야기' · '주민 명부'.
    셈은 chronicle.js(DOM 없음), 장면 원고는 narrative-product.js. 여기는 DOM만 — main.js는 createStoryView에 그리기 도구(얼굴 · 효과음 · 화면 전환)를 넘기고 아래 몇 군데에서 부른다:
    첫 실행(playFirst) · 레벨 카드 앞(playCard) · 결과 화면 뒤(playAfter) · 엔딩 앞(playEnding) · 레벨 카드 한 줄(cardLine) · 본부 버튼(openPast · openRoll).
@@ -25,11 +26,11 @@ const VN_ART = {
   ...Object.fromEntries([...new Set([
     ...Object.values(SCENE_ART), ...Object.values(SCENE_CUTS).flatMap(cuts => cuts.map(([, key]) => key)),
     'camp', 'prologue-awakening', 'mungchi-join-motion', 'mask', 'town-plaza', 'town-hq', 'town-campfire', 'procession', 'campfire', 'festival', 'dawn',
-  ])].map(key => [key, `./assets/town/story-${key}.webp`])),
+  ])].map(key => [key, productImage(`product.assets.town.story-${key}`)])),
   mungchi: JOIN_ART.mungchi.still,
   'mungchi-join-motion': JOIN_SCENE_MOTION.mungchi.clip,
   'scene.c1-p01.join.fox.cg.motion': JOIN_SCENE_MOTION.fox,
-  'scene.c1-p01.join.fox.cg.motion-backdrop': './art-concepts/br-character/moru-sol/p01-rescue-cg-v01.webp',
+  'scene.c1-p01.join.fox.cg.motion-backdrop': productImage('product.art-concepts.br-character.moru-sol.p01-rescue-cg-v01'),
 };
 
 // Ordinary C1 story beats share the VN screen; tapes, rewards and C2 retain
@@ -230,7 +231,7 @@ export function createStoryView(ctx) {
     if (scene && !(usesVN(sc) && hasVNShell())) {
       art.onload = () => { if (root().dataset.scene === scene) art.hidden = false; };
       art.onerror = () => { if (root().dataset.scene === scene) art.hidden = true; };
-      art.src = `./assets/town/story-${scene}.webp`;
+      art.src = VN_ART[scene];
       if (art.complete && art.naturalWidth) art.hidden = false;
     } else art.removeAttribute('src');
     root().hidden = false;

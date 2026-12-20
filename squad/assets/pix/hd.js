@@ -3,6 +3,7 @@
    - 지역 없는 원본은 시작할 때(boot), 지역 원본(region)은 그 지역에 가기 전에(load) 불러온다.
    - 못 불렀거나(오류·크기 다름) 아직이면 get이 null — 그 시트는 예전 도트로 굽는다. 실패도 기억해 다시 내려받지 않는다.
    - 같은 파일은 한 번만 요청한다(서비스 워커가 오프라인 캐시에 담는다). */
+import { productImageByPath } from '../product-image-art.generated.js';
 import { HD_SHEETS, HD_ENV } from './hd-sheets.js';
 import { mkCanvas } from './atlas.js';
 
@@ -13,12 +14,18 @@ export function createHDSource(reg = HD_SHEETS, o = {}) {
   const done = new Map();    // 시트 → { s, px, frames } 또는 null(실패)
   const loads = new Map();   // 시트 → 약속
   const loadImage = o.loadImage || defaultLoad;
+  // Only the generated product layers use the shared image registry. Custom
+  // renderer inputs (including the Lab) keep their caller-provided URLs.
+  const loadRegistered = (src, product) => {
+    const url = product ? productImageByPath(src.replace(/^\.\//, '')) : src;
+    return url ? loadImage(url) : Promise.resolve(null);
+  };
   function load1(name) {
     const e = reg[name];
     if (!enabled || !e) return Promise.resolve(null);
     let p = loads.get(name);
     if (!p) {
-      p = loadImage(e.src).then((px) => {
+      p = loadRegistered(e.src, reg === HD_SHEETS).then((px) => {
         if (!px || px.w !== e.w || px.h !== e.h) throw new Error('size');
         const src = { s: e.s, px, frames: e.frames };
         done.set(name, src);
@@ -41,7 +48,7 @@ export function createHDSource(reg = HD_SHEETS, o = {}) {
       if (!e) return Promise.resolve(null);
       let p = envs.get(key);
       if (!p) {
-        p = Promise.all(['far', 'mid', 'road'].map((l) => loadImage(e[l].src).then((px) => { if (!px || px.w !== e[l].w || px.h !== e[l].h) throw new Error('size'); return px; })))
+        p = Promise.all(['far', 'mid', 'road'].map((l) => loadRegistered(e[l].src, envReg === HD_ENV).then((px) => { if (!px || px.w !== e[l].w || px.h !== e[l].h) throw new Error('size'); return px; })))
           .then(([far, mid, road]) => ({ far, mid, road })).catch(() => null);
         envs.set(key, p);
       }

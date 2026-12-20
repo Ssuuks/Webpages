@@ -4,7 +4,7 @@
 
 [전체 분류](../directory-index.md) · [위키 홈](../index.md)
 
-Test Lab, 실제 검수 기록, 재현과 검증 증거 · 원본 16개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
+Test Lab, 실제 검수 기록, 재현과 검증 증거 · 원본 17개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
 
 - **squad/**
   - **dev/**
@@ -27,6 +27,8 @@ Test Lab, 실제 검수 기록, 재현과 검증 증거 · 원본 16개. 분류�
       - [README.md](../../../../testlab/bg3-field/README.md)
     - **pixel-grid/**
       - [README.md](../../../../testlab/pixel-grid/README.md)
+    - **ssd6/**
+      - [README.md](../../../../testlab/ssd6/README.md)
   - **tests/**
     - [TESTPLAN-sim10.md](../../../../tests/TESTPLAN-sim10.md)
     - **archived-pre-e07/**

@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
+import {pixelGridAssetUrl} from '../../testlab/pixel-grid/adapter.js';
 import {createNativePixelGrid,BIOMES} from '../../assets/pix/bg3-native-roster.js';
 const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
 const rows=JSON.parse(readFileSync(new URL('../../testlab/pixel-grid/index.json',import.meta.url)));
@@ -25,7 +26,10 @@ test('all admitted source PNGs and the runtime loader are included in the offlin
    const key='bg3_px_'+row.group.replaceAll('-','_')+'_'+row.id.replaceAll('-','_');
    if(a.names().includes(key)){
      assert(sw.includes('./assets/pix/native-actors/'+row.file));
-     assert.deepEqual(readFileSync(new URL('../../assets/pix/native-actors/'+row.file,import.meta.url)), readFileSync(new URL('../../testlab/pixel-grid/'+row.file,import.meta.url)));
+     const canonical = new URL('../../assets/pix/native-actors/'+row.file,import.meta.url);
+     assert.equal(pixelGridAssetUrl(row).href,canonical.href);
+     assert.ok(existsSync(canonical),'asset exists in canonical product path');
+     assert.equal(existsSync(new URL('../../testlab/pixel-grid/'+row.file,import.meta.url)),false,'no copied Lab asset');
    }
  }
 });
@@ -53,4 +57,12 @@ test('native walk aliases add offline poses without adding foe types',()=>{
    assert.equal(png.readUInt32BE(16),512);
    assert.equal(png.readUInt32BE(20),64);
  }
+});
+
+test('Lab preserves its distinct walker and original HOLD policy after de-duplication',()=>{
+ assert.deepEqual(rows.filter(x=>x.source==='candidate').map(x=>x.id),['walker']);
+ assert.deepEqual(rows.filter(x=>x.hold).map(x=>x.id).sort(),['grunt','healer']);
+ assert.equal(rows.filter(x=>x.source==='product').length,44);
+ assert.ok(existsSync(pixelGridAssetUrl(rows.find(x=>x.id==='walker'))));
+ assert.throws(()=>pixelGridAssetUrl({id:'bad',file:'../a-8x1.png',source:'product'}),/Invalid/);
 });

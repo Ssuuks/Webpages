@@ -1,0 +1,28 @@
+/* #445 provides gold, touch, gap, good and muted. */
+.ux445.ssd {
+  --ink: #081426;
+  --deep: #030b16;
+  --text: #fffdfa;
+  --accent: #9bdbff;
+  --hot: #ff987d;
+  --sun: #ffbd46;
+  --hair: #d9ecff30;
+  --glass: #091a31c9;
+  --veil: #020d1ad9;
+  --soft: #102945;
+  --pad: 6%;
+  --xs: 4px;
+  --sm: var(--gap);
+  --md: 12px;
+  --lg: 16px;
+  --xl: 24px;
+  --radius: 14px;
+  --top: max(env(safe-area-inset-top), 8px);
+  --bottom: max(env(safe-area-inset-bottom), 10px);
+  --shade: 0 2px 6px #010815b0;
+  --picture: 0;
+  --overlay: 2;
+  --popup: 5;
+  --feedback: 8;
+  --ease: 160ms ease-out;
+}

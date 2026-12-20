@@ -1,3 +1,4 @@
+import {productImage} from '../product-image-art.generated.js';
 // HD3 field skins: presentation only. Collision positions, HP, gate arithmetic and warnings remain render.js responsibilities.
 const SPECS = [
   ['bg3-obstacles.png', 4, 2, ['wall','door','drum',null,'saw','rock','mine','shutter']],
@@ -82,7 +83,9 @@ function getSheet(file,nx,ny,keys) {
         resolve(records);
       }catch{resolve([]);}
     };
-    img.src=new URL('../battle-art/env/'+file,import.meta.url).href;
+    const src=productImage(`product.assets.battle-art.env.${file.slice(0,-4)}`);
+    if(!src){resolve([]);return;}
+    img.src=new URL(src,new URL('../../',import.meta.url)).href;
   });
   loaded.set(file,result);
   return result;
@@ -142,7 +145,9 @@ function getModeledSaw() {
   if(typeof Image!=='function'||typeof document==='undefined') return Promise.resolve(null);
   return modeledSaw ??= (async()=>{
     const img=new Image();
-    img.src=new URL('../battle-art/env/'+FIELD_SAW_ART,import.meta.url).href;
+    const imagePath=productImage('product.assets.battle-art.env.bg3-saw-beveled');
+    if(!imagePath)return null;
+    img.src=new URL(imagePath,new URL('../../',import.meta.url)).href;
     await img.decode();
     if(img.naturalWidth!==128||img.naturalHeight!==128) return null;
     const c=MODEL_CELL, src=c*1.17, cx=605/1254*src, cy=621/1254*src;

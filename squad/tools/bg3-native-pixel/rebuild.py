@@ -2,7 +2,13 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from collections import Counter
 import numpy as np, json, math, hashlib, re, sys
-ROOT=Path(__file__).resolve().parents[3]; OUT=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'squad/testlab/pixel-grid'; OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[3]
+if len(sys.argv) != 2:
+ raise SystemExit('Usage: rebuild.py NEW_REVIEW_DIRECTORY_OUTSIDE_REPOSITORY')
+OUT=Path(sys.argv[1]).resolve()
+if OUT.is_relative_to(ROOT):
+ raise SystemExit('Create review candidates outside the product checkout')
+OUT.mkdir(parents=True,exist_ok=False)
 GH='squad/art-concepts/bg3-sd-roster-v2/engine-pilots'
 H='68cf0a5d4f004542aca3494c8339d0c177d5f9e7'
 MASTER_PX=1

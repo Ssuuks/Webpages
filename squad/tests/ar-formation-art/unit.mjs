@@ -62,3 +62,22 @@ test('all hero head crops use the canonical still without cropping the detail po
     }
   } finally {globalThis.document=oldDoc;}
 });
+
+test('shipped join artwork and animation parameters are the projection of ART-DELIVERY', async()=>{
+  const {execFileSync}=await import('node:child_process');
+  const {readFileSync}=await import('node:fs');
+  const {fileURLToPath}=await import('node:url');
+  const output=execFileSync(process.execPath,[fileURLToPath(new URL('../../tools/build-join-art.mjs',import.meta.url)),'--check'],{encoding:'utf8'});
+  assert.match(output,/9 existing characters/);
+  const {characterJoinArt}=JSON.parse(readFileSync(new URL('../../art-concepts/ART-DELIVERY.json',import.meta.url)));
+  const expected=new Set(characterJoinArt.characters.map(row=>row.id.slice(5)));
+  assert.deepEqual(new Set(Object.keys(JOIN_ART)),expected);
+  assert.equal(JOIN_ART.click,undefined);
+  assert.equal(JOIN_ART.eutteum,undefined);
+  for(const row of characterJoinArt.characters){
+    const role=row.id.slice(5);
+    assert.equal(JOIN_ART[role].still,'./'+row.still.path);
+    assert.equal(JOIN_ART[role].motion,row.loop&&'./'+row.loop.path);
+    assert.equal(JOIN_SCENE_MOTION[role]?.clip,row.scene&&'./'+row.scene.path);
+  }
+});

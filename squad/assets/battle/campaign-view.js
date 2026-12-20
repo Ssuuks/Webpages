@@ -114,9 +114,17 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     else if(o.team==='ally')screen.bullets.push({...o,dx:o.dx,d:0,
       g:o.source==='body'?shotLook:((o.visualKey==='longRifle'||o.sourceDef==='bspecial:sniper')?'m':undefined)});
   }
+  // A live, consecutive BR projection can feed the existing capped hit flash.
+  // Do not infer hit feedback from a restored snapshot or a different boss.
+  const sameLiveBoss=events&&oldPhase==='arena'&&p.phase==='arena'&&
+    (p.tick===oldTick||p.tick===oldTick+1)&&oldBoss?.hp>0&&p.boss?.hp>0&&
+    !oldBoss.dead&&!p.boss.down&&oldBoss.id===p.boss.id&&oldBoss.def===p.boss.def;
+  const bossHitT=sameLiveBoss
+    ? (p.tick===oldTick+1&&p.boss.hp<oldBoss.hp?p.t:(oldBoss.hitT??-9))
+    : -9;
   // Keep the dead boss position during the existing result animation.
   screen.boss=p.boss?{id:p.boss.id,def:p.boss.def,x:p.boss.x,z:p.boss.z,hp:p.boss.hp,max:p.boss.maxHp,dead:p.boss.down,
-    r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,patternRoles:p.boss.patternRoles,chargeInterrupt:p.boss.chargeInterrupt,hitT:-9}:
+    r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,patternRoles:p.boss.patternRoles,chargeInterrupt:p.boss.chargeInterrupt,hitT:bossHitT}:
     p.phase==='won'&&oldBoss?{...oldBoss,hp:0,dead:true}:null;
   screen.timedMods=p.timedMods;
   screen.newTelegraphs=p.telegraphs;
