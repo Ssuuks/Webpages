@@ -72,7 +72,7 @@ with sync_playwright() as pw:
     if not player.is_visible(): break
     page.locator('#storyVN [data-vn=next]').tap()
   expect(player).to_be_hidden()
-  assert page.evaluate("window.__squad.app.game().scene.seen.includes('narrative-scene:br_mungchi_daily_02')")
+  page.wait_for_function("window.__squad.app.game().scene.seen.includes('narrative-scene:br_mungchi_daily_02')")
   visitors=page.locator('#socialBody button').filter(has_text='뭉치')
   expect(visitors.first).to_contain_text('대화 완료')
   after=page.evaluate("JSON.stringify({relationship:window.__squad.app.game().relationship,visitors:window.__squad.village.plaza().who})")
