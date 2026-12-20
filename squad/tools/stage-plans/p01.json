@@ -38,11 +38,12 @@
       }
     },
     {
-      "id": "L15-last-supply-230m",
+      "id": "L15-supply-230m",
       "stageId": 15,
       "storyGoal": "모루가 보스 앞까지 버티도록, 수치는 그대로 두고 마지막 증원 게이트만 308m에서 230m로 당긴다 (시험자 실측 3/6 → 5/6)",
       "route": {
-        "lastSupply": {
+        "moveSupply": {
+          "from": 308,
           "z": 230
         }
       },

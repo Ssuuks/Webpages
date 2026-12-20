@@ -1,10 +1,10 @@
-/** P01 stage production flow: recipe -> deterministic candidate -> same-condition comparison -> approved export.
+/** P01–P02 stage production flow (1st-cycle V3 campaign, L1..GROWTH_V3_CAMPAIGN_END): recipe -> deterministic candidate -> same-condition comparison -> approved export.
  *  Only an approved candidate is written, and only to the generated route table the product reads
  *  (assets/battle/stage-routes.js). The game and this tool read routes through the same mainStoryLevel(). */
 import {readFile, writeFile} from 'node:fs/promises';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {START_N, expectAt, prepareLevel, upgCap} from '../assets/core.js';
-import {c1BossDef} from '../assets/c1.js';
+import {GROWTH_V3_CAMPAIGN_END, c1BossDef, isC1NamedEncounter, worldEnd} from '../assets/c1.js';
 import {heroCap} from '../assets/roster.js';
 import {createProductBattleContent} from '../assets/battle/product.js';
 import {STAGE_ROUTE_KEYS, STAGE_ROUTE_SCOPES, mainStoryLevel, stageRouteApprovalId, stageRouteFingerprint, stageRouteKey} from '../assets/battle/campaign-session.js';
@@ -12,7 +12,9 @@ import {STAGE_ROUTES} from '../assets/battle/stage-routes.js';
 import {compareTrial, makeCandidate, runTrial} from './combat-growth-sim.mjs';
 
 export const ROUTES_FILE = fileURLToPath(new URL('../assets/battle/stage-routes.js', import.meta.url));
-const protectedStages = new Set([1,2,3,5,10,15]);
+const MAX_STAGE = GROWTH_V3_CAMPAIGN_END;
+// Story/tutorial anchors: the L1–3 tutorial, every named encounter and every region's king (P01: 1,2,3,5,10,15 · P02: 20,25,30,35).
+const protectedStages = new Set(Array.from({length:MAX_STAGE},(_,i)=>i+1).filter(L=>L<=3||isC1NamedEncounter(L)||L===worldEnd(0)||L===worldEnd(1)));
 const types = new Set(['T0','T1','T2','T3','T4','T5']);
 const trapKeys = ['saws','mines','rocks','fires'];
 const isRecord = x => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -29,13 +31,13 @@ const num = (x, lo, hi, field) => {
   if (!Number.isFinite(x) || x < lo || x > hi) throw new RangeError(field+': number '+lo+'–'+hi+' required');
   return x;
 };
-/* ---------- Route levers: layout only, allowed on every P01 stage (story anchors included) ----------
+/* ---------- Route levers: layout only, allowed on every V3 campaign stage (story anchors included) ----------
  * opening: the first wave (authored foes before `before` m) is respaced from `start` every `spacing` m.
  * firstSupply: the first positive add gate is raised to at least `value`.
- * lastSupply: the last gate row holding a positive add gate is pulled forward to `z` m (values unchanged).
+ * moveSupply: the gate row authored at `from` m that holds a positive add gate is pulled forward to `z` m (values unchanged).
  * Enemy stats and behaviour stay on the shared enemy catalog; routes move and count existing foes only. */
 const openingCount = (l, before) => { const i=l.foes.findIndex(f=>f.z>=before); return i<0?l.foes.length:i; };
-const LAST_SUPPLY_GAP = 24; // m kept clear from the neighbouring gate rows and the boss arena
+const SUPPLY_GAP = 24; // m kept clear from the previous gate row and the boss arena
 const supplyRow = r => r.cells.some(c=>c.op==='add'&&c.v>0);
 function firstSupplyCell(l) {
   const row=l.rows.find(r=>r.cells.some(c=>c.op==='add'&&c.v>0));
@@ -44,7 +46,7 @@ function firstSupplyCell(l) {
 function stats(l) {
   return {distanceM:l.arenaZ,foeCount:l.foes.length,eliteCount:l.foes.filter(x=>x.elite).length,
     trapCount:trapKeys.reduce((n,key)=>n+(l[key]?.length??0),0),gateRows:l.rows.length,bossHp:l.bossHp,
-    firstSupply:firstSupplyCell(l)?.v??null,lastSupplyZ:l.rows.findLast(supplyRow)?.z??null,firstFoeZ:l.foes[0]?.z??null};
+    firstSupply:firstSupplyCell(l)?.v??null,supplyZ:l.rows.filter(supplyRow).map(r=>r.z),firstFoeZ:l.foes[0]?.z??null};
 }
 function typeSpec(type, v, base, fail) {
   if (type==='T0') fields(v,['distanceM','foeCount','density','trapCount','gateProfile'],'variables');
@@ -71,7 +73,7 @@ function typeSpec(type, v, base, fail) {
     variant:type==='T1'||type==='T2'||type==='T4'?type:'custom'};
 }
 function applyRoute(l, route, fail) {
-  fields(route,['opening','firstSupply','lastSupply'],'route');
+  fields(route,['opening','firstSupply','moveSupply'],'route');
   if (route.opening!==undefined) {
     fields(route.opening,['before','start','spacing'],'route.opening');
     const before=num(route.opening.before,10,l.arenaZ,'route.opening.before');
@@ -95,17 +97,17 @@ function applyRoute(l, route, fail) {
     if (Number.isFinite(c.v0)) c.v0=c.v;
     if (Number.isFinite(c.cap)) c.cap=Math.max(c.cap,c.v);
   }
-  if (route.lastSupply!==undefined) {
-    fields(route.lastSupply,['z'],'route.lastSupply');
-    const z=route.lastSupply.z;
-    if (!Number.isSafeInteger(z)) fail('route.lastSupply.z: integer m required');
+  if (route.moveSupply!==undefined) {
+    fields(route.moveSupply,['from','z'],'route.moveSupply');
+    const {from,z}=route.moveSupply;
+    if (!Number.isSafeInteger(from)||!Number.isSafeInteger(z)) fail('route.moveSupply.from/z: integer m required');
     if (l.rows.some((r,i)=>i&&r.z<l.rows[i-1].z)) fail('authored gate rows must be sorted by z');
-    const i=l.rows.findLastIndex(supplyRow);
-    if (i<0) fail('route.lastSupply: the authored level has no positive add gate');
+    const i=l.rows.findIndex(r=>Math.round(r.z)===from);
+    if (i<0||!supplyRow(l.rows[i])) fail('route.moveSupply: no authored positive add gate row at '+from+' m (rows with one: '+l.rows.filter(supplyRow).map(r=>Math.round(r.z)).join(', ')+')');
     const row=l.rows[i], prev=l.rows[i-1]?.z??0;
-    if (z>=row.z) fail('route.lastSupply must pull the last supply row ('+row.z+' m) forward');
-    if (z<prev+LAST_SUPPLY_GAP) fail('route.lastSupply: keep '+LAST_SUPPLY_GAP+' m after the previous gate row ('+prev+' m)');
-    if (z>l.arenaZ-LAST_SUPPLY_GAP) fail('route.lastSupply overlaps the boss arena');
+    if (z>=row.z) fail('route.moveSupply must pull the row ('+from+' m) forward');
+    if (z<prev+SUPPLY_GAP) fail('route.moveSupply: keep '+SUPPLY_GAP+' m after the previous gate row ('+Math.round(prev)+' m)');
+    if (z>l.arenaZ-SUPPLY_GAP) fail('route.moveSupply overlaps the boss arena');
     row.z=z;
   }
 }
@@ -132,7 +134,7 @@ export function buildStageRecipes(plan) {
   fields(plan,['difficultyProfiles','stages','growthV3'],'plan');
   const {difficultyProfiles={}, stages}=plan;
   if (!isRecord(difficultyProfiles) || !Array.isArray(stages) || stages.length<1 || stages.length>60)
-    throw new RangeError('provide difficultyProfiles and 1–60 P01 candidate rows');
+    throw new RangeError('provide difficultyProfiles and 1–60 campaign candidate rows');
   if (plan.growthV3!==undefined&&typeof plan.growthV3!=='boolean') throw new RangeError('plan.growthV3: boolean');
   const profiles = new Map([['original',{enemyHpMul:1,bossHpMul:1}]]);
   for (const [id,p] of Object.entries(difficultyProfiles)) {
@@ -144,14 +146,14 @@ export function buildStageRecipes(plan) {
   for (const row of stages) {
     if (row?.retire===true) {
       fields(row,['id','stageId','retire'],'retire row');
-      if (!Number.isInteger(row.stageId)||row.stageId<1||row.stageId>15) throw new RangeError('retire: stageId 1–15');
+      if (!Number.isInteger(row.stageId)||row.stageId<1||row.stageId>MAX_STAGE) throw new RangeError('retire: stageId 1–'+MAX_STAGE);
       retired.push(row.stageId); continue;
     }
     fields(row,['id','stageId','type','difficulty','storyGoal','variables','route','seed','scope','approved','replace'],'stage');
     const {stageId,type='T0',difficulty='original',storyGoal,variables={},route,seed,scope='growthV3',approved,replace=false}=row;
     const id=row.id??'L'+stageId;
-    const fail = reason=>{throw new RangeError('P01 '+id+': '+reason);};
-    if (!Number.isInteger(stageId)||stageId<1||stageId>15) fail('stageId 1–15');
+    const fail = reason=>{throw new RangeError('L'+stageId+' '+id+': '+reason);};
+    if (!Number.isInteger(stageId)||stageId<1||stageId>MAX_STAGE) fail('stageId 1–'+MAX_STAGE);
     if (typeof id!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_-]{0,47}$/.test(id)||used.has(id)) fail('use a unique candidate id');
     used.add(id);
     if (!types.has(type)||!profiles.has(difficulty)) fail('unknown type or difficulty');
@@ -162,7 +164,7 @@ export function buildStageRecipes(plan) {
     if (typeof replace!=='boolean') fail('replace: boolean');
     const base=prepareLevel(stageId,1), locked=protectedStages.has(stageId);
     if (locked&&(type!=='T0'||difficulty!=='original'||Object.keys(variables).length||seed!==undefined))
-      fail('story/tutorial anchor: type stays T0/original; only route levers (opening, firstSupply, lastSupply) may change the road');
+      fail('story/tutorial anchor: type stays T0/original; only route levers (opening, firstSupply, moveSupply) may change the road');
     const recipe=locked?{variant:'base'}:typeSpec(type,variables,base,fail);
     let level;
     try { level=makeCandidate(base,{...recipe,seed:seed??base.seed}); }
@@ -185,7 +187,7 @@ export function buildStageRecipes(plan) {
     rows.push(out);
   }
   rows.sort((a,b)=>a.stageId-b.stageId||(a.id<b.id?-1:a.id>b.id?1:0));
-  return {schemaVersion:2,scope:'P01-authoring-preview',growthV3:plan.growthV3??true,rows,retired};
+  return {schemaVersion:2,scope:'campaign-authoring-preview',growthV3:plan.growthV3??true,rows,retired};
 }
 
 /* ---------- Standard formations (no per-hero matrix; detailed compositions are a follow-up) ----------

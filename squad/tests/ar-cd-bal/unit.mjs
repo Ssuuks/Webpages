@@ -51,17 +51,21 @@ test('CD-BAL scope: only V3 endless changes; the first V3 boss is 0.7/0.85 of th
 
 // ---------- CD-BAL product scope and preset balance (V3 new 1st-cycle campaign + new endless) ----------
 import {prepareLevel,BOSS_GAP,parFor,starGoals} from '../../assets/core.js';
-import {P01_END} from '../../assets/c1.js';
+import {P01_END,GROWTH_V3_CAMPAIGN_END,worldEnd} from '../../assets/c1.js';
 import {campaignGrowthV3,campaignLaunchOptions} from '../../assets/mode/campaign.js';
-import {createCampaignSession,GROWTH_CAMPAIGN_REFERENCE} from '../../assets/battle/campaign-session.js';
+import {createCampaignSession,GROWTH_CAMPAIGN_REFERENCE,GROWTH_CAMPAIGN_PAR_CAP,campaignGrowthReference} from '../../assets/battle/campaign-session.js';
 import {endlessAttackGrade} from '../../assets/battle/endless-product.js';
 import {GROWTH_ENCOUNTER_MAX,growthEncounterScale} from '../../assets/battle/forces.js';
 import {HERO_DAMAGE_COEFFICIENTS,heroDamageCoefficient,heroDps} from '../../assets/battle/growth.js';
 import {onPort} from '../../assets/battle/field.js';
 
-test('CD-BAL scope: V3 launches only for a new 1st-cycle campaign sortie on P01; cycle 2+, attract and later stages stay legacy',()=>{
-  for(let L=1;L<=P01_END;L++)assert.equal(campaignGrowthV3({cycle:1,L}),true,'L'+L);
-  assert.equal(campaignGrowthV3({cycle:1,L:P01_END+1}),false);
+test('CD-BAL scope: V3 launches only for a new 1st-cycle campaign sortie on P01–P02; cycle 2+, attract and later stages stay legacy',()=>{
+  // CD-BAL 6 (2026-12-20, user decision): P02 joins the V3 campaign. APPROVED-DIFF: the end moved from P01_END (15) to the P02 end (35).
+  assert.equal(GROWTH_V3_CAMPAIGN_END,worldEnd(1));assert.equal(GROWTH_V3_CAMPAIGN_END,35);assert.ok(GROWTH_V3_CAMPAIGN_END>P01_END);
+  for(let L=1;L<=GROWTH_V3_CAMPAIGN_END;L++)assert.equal(campaignGrowthV3({cycle:1,L}),true,'L'+L);
+  assert.equal(campaignGrowthV3({cycle:1,L:GROWTH_V3_CAMPAIGN_END+1}),false);
+  assert.equal(campaignLaunchOptions({start:12,fire:0},{cycle:1,L:27}).growthV3,true);
+  assert.equal(campaignLaunchOptions({start:12,fire:0},{cycle:1,L:36}).growthV3,false);
   for(const cycle of [2,3])assert.equal(campaignGrowthV3({cycle,L:3}),false);
   assert.equal(campaignGrowthV3({cycle:1,kind:'attract',L:3}),false);
   assert.equal(campaignLaunchOptions({start:12,fire:0},{cycle:1,L:2}).growthV3,true);
@@ -71,15 +75,21 @@ test('CD-BAL scope: V3 launches only for a new 1st-cycle campaign sortie on P01;
 const camp=(growthV3,L=3)=>{const level=prepareLevel(L);return createCampaignSession({content,level,runId:'cdbal-'+L,biome:'desert',bossGap:BOSS_GAP,
   star3Troops:starGoals(parFor(level),level).three,start:20,growthV3});};
 const smg=content.battle.require('bsquad','bsquad:main').data.weapon;
-test('CD-BAL campaign reference: V3 campaign uses par × GROWTH_CAMPAIGN_REFERENCE; the conversion never exceeds GROWTH_ENCOUNTER_MAX',()=>{
-  assert.equal(GROWTH_CAMPAIGN_REFERENCE,0.7);assert.equal(GROWTH_ENCOUNTER_MAX,1);
+test('CD-BAL campaign reference: V3 campaign uses min(par, GROWTH_CAMPAIGN_PAR_CAP) × GROWTH_CAMPAIGN_REFERENCE; the conversion never exceeds GROWTH_ENCOUNTER_MAX',()=>{
+  assert.equal(GROWTH_CAMPAIGN_REFERENCE,0.7);assert.equal(GROWTH_ENCOUNTER_MAX,1);assert.equal(GROWTH_CAMPAIGN_PAR_CAP,150);
   assert.equal(camp(true,3).checkpoint().battle.config.mode.growthV3,Math.round(prepareLevel(3).par*0.7));
-  // L13's reference is far above its start: raw scale > 1, so foes keep their authored HP.
+  // CD-BAL 6 APPROVED-DIFF: a multiplier-gate stage (L13 par > cap) reads the capped reference (105), not its golden end troops,
+  // so its foes are converted below their authored HP instead of keeping them (previous contract: raw scale > 1 at L13).
+  assert.ok(prepareLevel(13).par>GROWTH_CAMPAIGN_PAR_CAP);
   const ref=camp(true,13).checkpoint().battle.config.mode.growthV3;
-  assert.ok(growthEncounterScale(content,ref,smg)>1);
+  assert.equal(ref,campaignGrowthReference(prepareLevel(13).par));assert.equal(ref,105);
   const authoredFoe=(s)=>{for(let i=0;i<600&&!s.checkpoint().battle.l2.entities.some(e=>e.label==='foe');i++)s.step({tx:0});
     return s.checkpoint().battle.l2.entities.find(e=>e.label==='foe').maxHp;};
-  assert.equal(authoredFoe(camp(true,13)),authoredFoe(camp(false,13)));
+  assert.ok(authoredFoe(camp(true,13))<authoredFoe(camp(false,13)));
+  // Every V3 campaign stage (P01–P02) now converts below authored HP; the runtime cap stays the guard for a larger reference.
+  for(let L=1;L<=GROWTH_V3_CAMPAIGN_END;L++)assert.ok(growthEncounterScale(content,campaignGrowthReference(prepareLevel(L).par),smg)<GROWTH_ENCOUNTER_MAX,'L'+L);
+  assert.ok(growthEncounterScale(content,1000,smg)>GROWTH_ENCOUNTER_MAX);
+  assert.equal(campaignGrowthReference(1),1);assert.equal(campaignGrowthReference(0),1);
 });
 test('CD-BAL V3 conversion covers field props and gate shot thresholds (1 outside V3)',()=>{
   const prop=s=>{for(let i=0;i<400;i++)s.step({tx:0});return s.checkpoint().battle.l2.entities.find(e=>e.label==='prop').maxHp;};
@@ -125,17 +135,27 @@ test('CD-BAL test sortie isolation: ?v3=1 opens only in the Test Lab memory prof
   assert.match(main,/const endlessV3Test=\(\)=>\{if\(!ISOLATED_PROFILE\)return false;/,'product page ignores ?v3=1');
   assert.equal((main.match(/endlessV3Test\(\)/g)??[]).length,2,'every 64/10 test-sortie use goes through the guarded check');
 });
-test('CD-BAL 6 growth pace: campaign steps every 1.5 eligible kills / 45 m; endless and every other mode keep the CG-01 100 kills / 10 m',async()=>{
+test('CD-BAL 6 growth pace: campaign steps every 2 eligible kills / 45 m; endless and every other mode keep the CG-01 100 kills / 10 m',async()=>{
   const {GROWTH_PACE,growthPace,growthStep,KILLS_PER_STEP,DISTANCE_MM_PER_STEP,MAX_GROWTH_STEP}=await import('../../assets/battle/growth.js');
   assert.deepEqual({...GROWTH_PACE.default},{kills:KILLS_PER_STEP,mm:DISTANCE_MM_PER_STEP});
-  assert.deepEqual({...GROWTH_PACE.campaign},{kills:1.5,mm:45000});
+  assert.deepEqual({...GROWTH_PACE.campaign},{kills:2,mm:45000});
   for (const kind of ['endless','raid','defense',undefined,'toString']) assert.equal(growthPace(kind),GROWTH_PACE.default,String(kind));
   assert.equal(growthPace('campaign'),GROWTH_PACE.campaign);
   const c=GROWTH_PACE.campaign;
-  assert.deepEqual([1,2,3,4,15].map(k=>growthStep('attack',k,0,c)),[0,1,2,2,10]);
+  assert.deepEqual([1,2,3,4,21].map(k=>growthStep('attack',k,0,c)),[0,1,1,2,10]);
   assert.deepEqual([44999,45000,450000].map(mm=>growthStep('defense',0,mm,c)),[0,1,10]);
   assert.equal(growthStep('attack',1e6,0,c),MAX_GROWTH_STEP);
   assert.equal(growthStep('support',99,1e6,c),0);
   assert.equal(growthStep('attack',99,0),0);assert.equal(growthStep('attack',100,0),1);
   assert.equal(growthStep('defense',0,9999),0);assert.equal(growthStep('defense',0,10000),1);
+});
+test('CD-BAL 6 P02: a V3 campaign sortie launches on P02 (L27) with the capped reference; the runtime refuses V3 past the P02 end',()=>{
+  const s=camp(true,27);
+  assert.equal(s.checkpoint().battle.config.mode.growthV3,campaignGrowthReference(prepareLevel(27).par));
+  assert.equal(s.checkpoint().battle.config.mode.growthV3,105);
+  for(let i=0;i<120;i++)s.step({tx:0});
+  assert.equal(s.result(),null);
+  assert.equal(camp(true,GROWTH_V3_CAMPAIGN_END).checkpoint().battle.config.mode.level,35);
+  assert.throws(()=>camp(true,GROWTH_V3_CAMPAIGN_END+1),/growthV3/);
+  assert.equal(camp(false,GROWTH_V3_CAMPAIGN_END+1).checkpoint().battle.config.mode.growthV3,undefined);
 });

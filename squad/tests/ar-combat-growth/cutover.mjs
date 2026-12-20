@@ -94,7 +94,9 @@ test('CG-04: same frozen B regardless of start, weapon, and grade; convert origi
   const saved=b.checkpoint(), resumed=restoreBattle({content:C,checkpoint:saved});
   assert.equal(resumed.digest(),b.digest());
   assert.equal(fixture(false,15).checkpoint().battle.config.mode.growthV3,undefined);
-  assert.throws(()=>fixture(true,16),/P01 campaign/);
+  // CD-BAL 6 APPROVED-DIFF (2026-12-20): P02 joins the V3 campaign, so L16 launches and the refusal moves past the P02 end (L36).
+  assert.equal(fixture(true,16).checkpoint().battle.config.mode.level,16);
+  assert.throws(()=>fixture(true,36),/P01–P02 campaign/);
 });
 
 test('CG-04 pilot paces only the three opening waves and uses frozen stage supply, without mutating original recipes',()=>{
