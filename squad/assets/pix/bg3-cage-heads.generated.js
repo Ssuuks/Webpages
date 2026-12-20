@@ -48,3 +48,76 @@ export const CAGE_HEADS = Object.freeze({
     ]
   }
 });
+export const SPECIAL_CAPTIVE_SHEET = Object.freeze({
+  "path": "assets/battle-art/env/bg3-captive-specials.png",
+  "width": 160,
+  "height": 64,
+  "sha256": "42df61ded40a0ca9018fc97125c1cc243797b4d95caa23f5f2e55290387a7db1"
+});
+export const SPECIAL_ART_SOURCE_SHA256 = "4e0d562e60f7c9be5b7e2e154376d1a434e6198d49e90857f1baff21cddb50e7";
+export const SPECIAL_ART = Object.freeze({
+  "bspecial:medic": {
+    "world": {
+      "id": "medic",
+      "file": "soldier-medic-8x1.png",
+      "cell": 64,
+      "foot": 62
+    },
+    "captive": [
+      0,
+      0,
+      40,
+      64
+    ]
+  },
+  "bspecial:sniper": {
+    "world": {
+      "id": "marksman",
+      "file": "soldier-marksman-8x1.png",
+      "cell": 64,
+      "foot": 62
+    },
+    "captive": [
+      40,
+      0,
+      40,
+      64
+    ]
+  },
+  "bspecial:rocket": {
+    "world": {
+      "id": "rocket",
+      "file": "soldier-rocket-8x1.png",
+      "cell": 64,
+      "foot": 62
+    },
+    "captive": [
+      80,
+      0,
+      40,
+      64
+    ]
+  },
+  "bspecial:flame": {
+    "world": {
+      "id": "flame",
+      "file": "soldier-flame-8x1.png",
+      "cell": 64,
+      "foot": 62
+    },
+    "captive": [
+      120,
+      0,
+      40,
+      64
+    ]
+  }
+});
+const resolved = new Map(Object.entries(SPECIAL_ART).map(([id,art]) => {
+  const kind = id.slice('bspecial:'.length);
+  return [id,Object.freeze({...art,kind,head:CAGE_HEADS[kind]})];
+}));
+export function specialArt(id) {
+  if (typeof id !== 'string') return null;
+  return resolved.get(id.startsWith('bspecial:') ? id : 'bspecial:'+id) ?? null;
+}

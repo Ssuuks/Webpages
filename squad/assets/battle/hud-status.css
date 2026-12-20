@@ -29,6 +29,8 @@
 #hud.live-hud-product #bossBar[hidden]{display:none!important}
 #hud.live-hud-product #bossName{grid-column:1/-1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #hud.live-hud-product #bossPats{display:none!important}
+#hudBossNear>span{min-width:0;max-width:100%;box-sizing:border-box;white-space:normal}
+#hudBossNear>span>b{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
 #hud.live-hud-product #bossBar .bar{grid-column:1;height:16px}
 #hud.live-hud-product #bossBar #bossEta{grid-column:2;font-size:12px;padding:1px 5px}
 #hud.live-hud-product.live-hud-boss-active .hud-goal>.prog{display:none}

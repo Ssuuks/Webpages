@@ -99,21 +99,54 @@ export function bossHudModel(s){
   }
   return out;
 }
-export function mountBossStatus(root,icon){
-  root.classList.add('live-hud-boss-near');let key='';
+const HUD_EDGE=8;
+// The skill button is fixed in the same CSS coordinate space as the boss anchor.
+// Include its ready/nope motion and the label below the button in the reserved box.
+const centerIn=(x,width,right)=>Math.min(right-width/2,Math.max(HUD_EDGE+width/2,x));
+
+export function mountBossStatus(root,icon,skillButton){
+  root.classList.add('live-hud-boss-near');
+  let key='', sizing=null;
   return (s,anchor,intro=false)=>{
     const list=bossHudModel(s);
     const show=!!anchor&&!intro&&list.length>0;root.hidden=!show;
-    if(!show)return;
+    if(!show){sizing=null;return;}
+    const next=JSON.stringify(list);
+    if(next!==key){
+      key=next;
+      const prior=new Map([...root.children].map(el=>[el.dataset.key,el]));
+      const children=list.map(e=>{
+        let el=prior.get(e.key);if(!el){el=document.createElement('span');el.dataset.key=e.key;const img=dot(e.icon,icon);if(img)el.append(img);el.append(document.createElement('b'));}
+        if(el.dataset.state!==e.state)el.dataset.state=e.state;
+        setText(el.lastElementChild,e.label);return el;
+      });
+      if(children.length!==root.children.length||children.some((el,i)=>root.children[i]!==el))root.replaceChildren(...children);
+    }
+    // The Lab still paints at its supplied anchor. Only the live product has a skill button.
+    let x=anchor.x;
+    if(skillButton){
+      const {innerWidth:w,innerHeight:h}=root.ownerDocument.defaultView;
+      const hidden=skillButton.hidden,sig=JSON.stringify([w,h,hidden,next]);
+      if(sizing?.sig!==sig||!sizing.width){
+        const full=w-2*HUD_EDGE;
+        root.style.maxWidth=full+'px';
+        const right=hidden?w-HUD_EDGE:Math.max(2*HUD_EDGE,skillButton.offsetLeft-12);
+        const half=hidden?0:skillButton.offsetHeight/2;
+        const y=hidden?0:skillButton.offsetTop;
+        sizing={sig,full,applied:full,width:root.offsetWidth,height:root.offsetHeight,
+          right,top:y-half-8,bottom:y+half+12,narrowWidth:null};
+      }
+      x=centerIn(x,sizing.width,w-HUD_EDGE);
+      const avoid=!hidden && anchor.y<sizing.bottom && anchor.y+sizing.height>sizing.top &&
+        x+sizing.width/2>sizing.right;
+      const max=avoid?sizing.right-HUD_EDGE:sizing.full;
+      if(sizing.applied!==max){root.style.maxWidth=max+'px';sizing.applied=max;}
+      if(avoid){
+        sizing.narrowWidth??=root.offsetWidth;
+        x=centerIn(anchor.x,sizing.narrowWidth,sizing.right);
+      }
+    }
     // Anchor is already in renderer CSS coordinates, including camera and shake.
-    root.style.left=anchor.x+'px';root.style.top=anchor.y+'px';
-    const next=JSON.stringify(list);if(next===key)return;key=next;
-    const prior=new Map([...root.children].map(el=>[el.dataset.key,el]));
-    const children=list.map(e=>{
-      let el=prior.get(e.key);if(!el){el=document.createElement('span');el.dataset.key=e.key;const img=dot(e.icon,icon);if(img)el.append(img);el.append(document.createElement('b'));}
-      if(el.dataset.state!==e.state)el.dataset.state=e.state;
-      setText(el.lastElementChild,e.label);return el;
-    });
-    if(children.length!==root.children.length||children.some((el,i)=>root.children[i]!==el))root.replaceChildren(...children);
+    root.style.left=x+'px';root.style.top=anchor.y+'px';
   };
 }

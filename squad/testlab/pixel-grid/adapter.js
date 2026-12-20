@@ -1,11 +1,19 @@
+import {productImage} from '../../assets/product-image-art.generated.js';
 // Native-pixel candidate sources for the HD3 product renderer. Explicit Lab opt-in only.
 import {mkCanvas} from '../../assets/pix/atlas.js';
 const at = n => new URL(n, import.meta.url);
+export function pixelGridAssetUrl(row) {
+  if (!/^[a-z0-9-]+-8x1\.png$/.test(row.file) || !['product','candidate'].includes(row.source)) {
+    throw new TypeError('Invalid native review source: '+row.id);
+  }
+  if(row.source==='candidate')return at(row.file);
+  return new URL(productImage('product.assets.pix.native-actors.'+row.file.slice(0,-4)),at('../../'));
+}
 const sheetKey = (x) => 'bg3_px_' + x.group.replaceAll('-','_') + '_' + x.id.replaceAll('-','_');
 
 async function pixels(entry){
   const img = new Image();
-  img.src = at(entry.file);
+  img.src = pixelGridAssetUrl(entry);
   await img.decode();
   const c = entry.cell;
   if (img.naturalWidth !== c*8 || img.naturalHeight !== c) throw new Error('Invalid native pixel sheet: '+entry.id);

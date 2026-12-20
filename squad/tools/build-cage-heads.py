@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive the cage-only head sheet from the approved BG3 soldier input manifest.
+"""Project ART-DELIVERY special troop art into the game and the LLM Wiki.
 Run with Python 3 + Pillow. This does not approve or promote a candidate asset.
 """
 import argparse
@@ -11,17 +11,23 @@ from PIL import Image, ImageChops, ImageDraw
 
 SQUAD = Path(__file__).resolve().parent.parent
 INPUT = 'art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review'
-OUTPUT = 'assets/battle-art/env/bg3-cage-heads.png'
 RUNTIME = 'assets/pix/bg3-cage-heads.generated.js'
-# Coordinates are on a 300×300 reference view of each original. Masks only
-# omit non-head pixels; no repainting and no role-specific color changes.
-CROPS = {
-    'medic': ('medic', (97, 1, 221, 109), ((97,0),(222,0),(222,80),(204,99),(193,96),(177,105),(146,105),(129,97),(108,94),(97,81))),
-    'sniper': ('marksman', (87, 1, 232, 114), ((87,0),(232,0),(232,99),(216,106),(198,104),(185,102),(177,107),(161,107),(147,102),(128,105),(111,111),(87,97))),
-    'rocket': ('rocket', (91, 1, 216, 108), ((91,0),(216,0),(216,83),(200,89),(186,96),(169,105),(149,105),(135,100),(118,92),(102,87),(91,81))),
-    'flame': ('flame', (98, 1, 225, 108), ((98,0),(225,0),(225,82),(206,88),(188,95),(174,105),(151,105),(134,97),(117,92),(98,82))),
-}
+WIKI = 'work/base-remaster/wiki/art.md'
+START = '<!-- special-art:begin -->'
+END = '<!-- special-art:end -->'
 CELL = 40
+
+def checked(root, path, expected, size):
+    file = (root / path).resolve()
+    if not file.is_relative_to(root.resolve()):
+        raise SystemExit(f'{path}: outside squad')
+    raw = file.read_bytes()
+    if sha256(raw).hexdigest() != expected:
+        raise SystemExit(f'{path}: stale art or digest; re-review this binding')
+    with Image.open(BytesIO(raw)) as image:
+        if image.size != size:
+            raise SystemExit(f'{path}: wrong art geometry')
+    return raw
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -31,9 +37,40 @@ def main():
     root = args.root
     manifest = json.loads((root / INPUT / 'manifest.json').read_text())
     roster = {row['id']: row for row in manifest['roster']}
-    sheet = Image.new('RGBA', (CELL * len(CROPS), CELL))
-    sources = {}
-    for slot, (kind, (source_id, box, polygon)) in enumerate(CROPS.items()):
+    delivery = json.loads((root / 'art-concepts/ART-DELIVERY.json').read_text())['specialArt']
+    source_digest = sha256(json.dumps(delivery,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+    roles = delivery['roles']
+    if set(roles) != {'bspecial:medic', 'bspecial:sniper', 'bspecial:rocket', 'bspecial:flame'}:
+        raise SystemExit('specialArt must cover the four catalog IDs')
+    output = delivery['headOutput']
+    captive = delivery['captiveSheet']
+    shell = (root / 'sw.js').read_text()
+    for rel in (output, captive['path'], RUNTIME):
+        if not rel.startswith('assets/') or f"'./{rel}'" not in shell:
+            raise SystemExit(f'{rel}: required in the existing offline shell')
+    if not output.startswith('assets/battle-art/env/'):
+        raise SystemExit('headOutput must be in the battle field art directory')
+    checked(root, captive['path'], captive['sha256'], (captive['width'], captive['height']))
+    sheet = Image.new('RGBA', (CELL * len(roles), CELL))
+    sources, bindings, captive_cells, world_ids = {}, {}, set(), set()
+    for slot, (id, art) in enumerate(roles.items()):
+        kind = id.split(':')[1]
+        front = art['front']
+        source_id, box, polygon = front['manifestId'], front['crop'], front['mask']
+        world = art['world']
+        if world['id'] != source_id or world['id'] in world_ids or world['file'] != f"soldier-{source_id}-8x1.png":
+            raise SystemExit(f'{id}: invalid world binding')
+        world_ids.add(world['id'])
+        if world['foot'] != world['cell'] - 2:
+            raise SystemExit(f'{id}: invalid foot anchor')
+        checked(root, 'assets/pix/native-actors/'+world['file'], world['sha256'], (world['cell']*8,world['cell']))
+        cx,cy,cw,ch = art['captive']['rect']
+        if (cw,ch)!=(40,64) or cx < 0 or cy != 0 or cx % cw or cx+cw > captive['width'] or ch != captive['height'] or cx in captive_cells:
+            raise SystemExit(f'{id}: invalid captive cell')
+        captive_cells.add(cx)
+        if art['captive']['frontSha256'] != front['sha256']:
+            raise SystemExit(f'{id}: re-review the captive derivation for the new approved front')
+        bindings[id] = {'world':{k:v for k,v in world.items() if k!='sha256'},'captive':art['captive']['rect']}
         row = roster[source_id]
         if row['state'] != 'APPROVED_PIXEL_INPUT':
             raise SystemExit(f'{source_id}: requires approved pixel input')
@@ -43,7 +80,7 @@ def main():
         if sha256(raw).hexdigest() != meta['sha256']:
             raise SystemExit(f'{source_id}: source does not match manifest SHA-256')
         # Guard against a new approved art snapshot silently reusing old crop shapes.
-        expected = PINNED[kind]
+        expected = front['sha256']
         if meta['sha256'] != expected:
             raise SystemExit(f'{source_id}: approved input changed; re-review head mask/crop and pin the new digest')
         im = Image.open(BytesIO(raw)).convert('RGBA')
@@ -60,11 +97,32 @@ def main():
     png = BytesIO()
     sheet.save(png, format='PNG')
     generated = ("// Generated by tools/build-cage-heads.py; draft review, not ART-DELIVERY READY.\n"
-                 f"export const CAGE_HEAD_IMAGE = {json.dumps(Path(OUTPUT).name)};\n"
+                 f"export const CAGE_HEAD_IMAGE = {json.dumps(Path(output).name)};\n"
                  f"export const CAGE_HEAD_CELL = {CELL};\n"
                  f"export const CAGE_HEAD_SHA256 = {json.dumps(sha256(png.getvalue()).hexdigest())};\n"
-                 f"export const CAGE_HEADS = Object.freeze({json.dumps(sources,ensure_ascii=False,indent=2)});\n")
-    for rel, data in ((OUTPUT,png.getvalue()),(RUNTIME,generated.encode())):
+                 f"export const CAGE_HEADS = Object.freeze({json.dumps(sources,ensure_ascii=False,indent=2)});\n"
+                 f"export const SPECIAL_CAPTIVE_SHEET = Object.freeze({json.dumps(captive,ensure_ascii=False,indent=2)});\n"
+                 f"export const SPECIAL_ART_SOURCE_SHA256 = {json.dumps(source_digest)};\n"
+                 f"export const SPECIAL_ART = Object.freeze({json.dumps(bindings,ensure_ascii=False,indent=2)});\n"
+                 "const resolved = new Map(Object.entries(SPECIAL_ART).map(([id,art]) => {\n"
+                 "  const kind = id.slice('bspecial:'.length);\n"
+                 "  return [id,Object.freeze({...art,kind,head:CAGE_HEADS[kind]})];\n"
+                 "}));\n"
+                 "export function specialArt(id) {\n"
+                 "  if (typeof id !== 'string') return null;\n"
+                 "  return resolved.get(id.startsWith('bspecial:') ? id : 'bspecial:'+id) ?? null;\n"
+                 "}\n")
+    wiki = (root / WIKI).read_text()
+    lines = [START, '| 전투 병과 ID | 승인 정면 입력 | 후면 전투 시트 | 철창 안 전신 셀 | 공통 머리 셀 |',
+             '| --- | --- | --- | --- | --- |']
+    for id, art in bindings.items():
+        src = sources[id.split(':')[1]]
+        file = art['world']['file']
+        lines.append(f"| `{id}` | [정면](../../../{src['source']}) | [8프레임](../../../assets/pix/native-actors/{file}) | [{art['captive'][0]},0](../../../{captive['path']}) | [{src['x']},0](../../../{output}) |")
+    prefix, tail = wiki.split(START)
+    _, suffix = tail.split(END)
+    wiki_bytes = (prefix+'\n'.join([*lines, END])+suffix).encode()
+    for rel, data in ((output,png.getvalue()),(RUNTIME,generated.encode()),(WIKI,wiki_bytes)):
         path = root / rel
         if args.check:
             if not path.is_file() or path.read_bytes() != data:
@@ -72,13 +130,6 @@ def main():
         else:
             path.write_bytes(data)
     print(f'cage heads: {len(sources)} approved inputs verified; sheet SHA-256 = {sha256(png.getvalue()).hexdigest()}')
-
-PINNED = {
-    'medic': '57f61cff5dc6cf17a18b822e4083bee6a22bbe443fa698f9b91d48512061e464',
-    'sniper': '64647721615fe911ddea1a43e13a9c7e6239e47ffb0c6640bd127d459742b786',
-    'rocket': 'f66a66d2b0bcd7b9eeb9d2de8e4067da5b3dcffa897e828288e655591d57c334',
-    'flame': '5d7b8016835cbd9863d0a663ab0daa809f482a462148e919e654065e7215a008',
-}
 
 if __name__ == '__main__':
     main()
