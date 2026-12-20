@@ -2125,8 +2125,8 @@
         "source:squad/lore/SCENARIO.md#C1-P06"
       ],
       "owner": "A2",
-      "status": "REQUESTED",
-      "notes": "L20 금관 파괴 뒤 뭉치가 빈 탈 머리를 안고 어색하게 웃으며 동료들이 기다리는 장면. 탈 내부는 완전히 비어 있음. 하루 얼굴·지휘관 식별 외형·틈/미러/퍼레이드 차 금지. 기존 자산 또는 승인 대체 가능, 신규 독립 CG 의무 아님."
+      "status": "READY",
+      "notes": "L115 대왕 곰곰이 처치 뒤 뭉치가 속이 빈 탈 머리를 받쳐 들고 멈추는 순간. 하루 얼굴·생사, 지휘관 식별 외형, 틈/미러/퍼레이드 차는 공개하지 않는다. #612 검토 브랜치에서만 연결."
     },
     {
       "demandId": "demand.background.c2-p01.mirror-entry",
@@ -5812,6 +5812,23 @@
       "owner": "VN",
       "status": "READY",
       "notes": "사용자 채택: 모루 v10 WebP가 표시되는 컷의 뒤 배경만. 모션이 꺼지거나 실패하면 기존 정지 화면 유지."
+    },
+    {
+      "demandId": "demand.scene.br_mungchi_bond_02.cg.photo-reveal",
+      "assetKey": "scene.br_mungchi_bond_02.cg.photo-reveal",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "scene:br_mungchi_bond_02",
+        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_02"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "인연 2 첫 옛 사진 공개. 놀이공원 무대에서 푸른 파티 차림의 성인 뭉치만 보인다. 사진은 과거 기억을 회복시키지 않으며 하루·사고·추가 인물 금지. 사인 컷의 HOLD는 별도 유지."
     }
   ],
   "assets": [
@@ -30675,6 +30692,92 @@
         ],
         "approvalRef": "squad/art-concepts/br-character/moru-sol/p01-rescue-cg-v01.json"
       }
+    },
+    {
+      "assetId": "ap-vn.cg.mungchi-bond02-old-photo-v03",
+      "category": "cg",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "br_mungchi_bond_02 / 무대 배경 사진 v3"
+      },
+      "file": {
+        "path": "squad/assets/town/story-mungchi-bond02-old-photo.webp",
+        "mime": "image/webp",
+        "bytes": 168252,
+        "sha256": "9cd74fb42dae5dc43bdbdd255938af4bf22a1ad168f13f16264fffc900de5518",
+        "gitBlobSha": "191a9803cc92110ad5545f2686a7ee2105bfde01",
+        "width": 1439,
+        "height": 810
+      },
+      "semantic": {
+        "subjectId": "mungchi",
+        "actorId": "mungchi",
+        "regionId": "C1-P01",
+        "sceneId": "br_mungchi_bond_02",
+        "variant": "mungchi-bond02-old-photo"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "notes": "2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.p06-empty-costume-v02",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/narrative-intake.json",
+        "recordId": "c1p06_empty_costume_after / 빈 탈 자세 보정 v2"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p06-empty-costume.webp",
+        "mime": "image/webp",
+        "bytes": 174522,
+        "sha256": "dc9c903e739835466ee5a2fe1cf7a3f193c50d983dd418704a18176841020402",
+        "gitBlobSha": "6366ff020c3e6316de13c34ee1b02c18341e8e82",
+        "width": 1439,
+        "height": 810
+      },
+      "semantic": {
+        "subjectId": "C1-P06",
+        "actorId": "mungchi",
+        "regionId": "C1-P06",
+        "sceneId": "c1p06_empty_costume_after",
+        "variant": "p06-empty-costume"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "notes": "2026-12-20 사용자 선택 후 #612 검토 브랜치에 시안 연결. main 머지·배포 승인 아님."
+      }
     }
   ],
   "bindings": [
@@ -32607,6 +32710,22 @@
       "visibilityRef": "scene:join_fox",
       "assetId": "ap-vn.cg.moru-rescue-motion-backdrop-v01",
       "approvalRef": "squad/art-concepts/br-character/moru-sol/p01-rescue-cg-v01.json"
+    },
+    {
+      "demandId": "demand.scene.br_mungchi_bond_02.cg.photo-reveal",
+      "assetKey": "scene.br_mungchi_bond_02.cg.photo-reveal",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:br_mungchi_bond_02",
+      "assetId": "ap-vn.cg.mungchi-bond02-old-photo-v03",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.scene.c1-p06.empty-suit.cg.main",
+      "assetKey": "scene.c1-p06.empty-suit.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:c1p06_empty_costume_after",
+      "assetId": "ap-vn.cg.p06-empty-costume-v02",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
     }
   ],
   "specialArt": {
@@ -34479,6 +34598,14 @@
       "id": "product.assets.battle-art.hd.battle.terrain.snow.prop2",
       "source": "current:assets/battle-art/hd/battle.terrain.snow.prop2.png",
       "scope": "repository"
+    },
+    {
+      "id": "product.assets.town.story-mungchi-bond02-old-photo",
+      "source": "delivery:ap-vn.cg.mungchi-bond02-old-photo-v03"
+    },
+    {
+      "id": "product.assets.town.story-p06-empty-costume",
+      "source": "delivery:ap-vn.cg.p06-empty-costume-v02"
     }
   ]
 }

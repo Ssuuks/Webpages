@@ -335,7 +335,7 @@ test('P01 optional episode repairs preserve the established reveal and event con
  const byId=new Map(productNarrativeDefinitions().map(def=>[def.id.slice(16),def.data]));
  const text=id=>byId.get(id).frames.map(x=>x.text).join('\n');
  assert.match(text('br_mungchi_bond_02'),/이게 언제였는진 모르겠어/);
- assert.match(text('br_mungchi_bond_02'),/사진을 흘끗 보더니[^\n]*두 팔을 펼쳤다/);
+ assert.match(text('br_mungchi_bond_02'),/사진을 흘끗 보더니[^\n]*한 손으로 브이/);
  assert.match(text('br_mungchi_bond_02'),/특별히 사인/);
  assert.doesNotMatch(text('br_mungchi_bond_02'),/오랜만에 하니까|하루/);
  for(const id of ['br_mungchi_bond_04','br_mungchi_bond_05'])
@@ -390,9 +390,12 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
  assert.equal(fox.frames[2].visual.actors[0].art,'clean:fox');
  assert.equal(photo.frames[1].type,'center_text');
  assert.equal(photo.frames[1].visual.background,'town-plaza');
+ assert.ok(photo.frames.slice(0,2).every(f=>f.visual.cg==='mungchi-bond02-old-photo'&&!f.visual.actors.length));
  assert.match(photo.frames[2].text,/언제였는진 모르겠어/);
  assert.equal(empty.frames[0].type,'center_text');
  assert.deepEqual(empty.frames[0].visual.actors,[]);
+ assert.equal(empty.frames[0].visual.cg,'p06-empty-costume');
+ assert.equal(empty.frames[0].visual.background,'p06-plaza');
  assert.ok(empty.frames.slice(0,3).every(x=>!x.effects?.length));
  assert.equal(ending.frames[10].type,'center_text');
  assert.deepEqual(ending.frames[10].visual.actors,[]);

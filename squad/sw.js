@@ -276,6 +276,7 @@ const TOWN_PLATES = new Set([
   './assets/town/vd06.webp', './assets/town/vd07.webp', './assets/town/v1.webp', './assets/town/camp-tabs.png', './assets/town/camp-dock-frame-v06.webp', './assets/town/camp-nav-icons-v06.webp', './assets/town/camp-panel-v06.webp', './assets/town/camp-plaque-v06.webp', './assets/town/camp-sortie-v06.webp',
   './assets/town/scene-tent.webp', './assets/town/scene-wood.webp',
   './assets/town/scene-stone.webp', './assets/town/scene-steel.webp',
+  './assets/town/story-mungchi-bond02-old-photo.webp', './assets/town/story-p06-empty-costume.webp',
   './assets/town/story-moru-first-meeting-v10.webp',
   './art-concepts/br-character/moru-sol/p01-rescue-cg-v01.webp',
   './assets/town/story-mungchi-join-motion.webp', // On demand after the join scene unlocks.

@@ -1,0 +1,38 @@
+{
+  "status": "REVIEW_ONLY",
+  "frameNumbering": "1-based. Not linked in product or included in precache.",
+  "images": [
+    {
+      "sceneId": "p01_settlement",
+      "frame": 1,
+      "status": "REVIEW_ONLY",
+      "file": "l15-settlement-bag.webp",
+      "sha256": "10d299dfe2702fc6a4fc1cb4a3fdfbddc89d12de3355448432622c4e95e07bbf",
+      "note": "새 마을에서 할머니가 보따리를 내려놓는 순간."
+    },
+    {
+      "sceneId": "ending1",
+      "frame": 9,
+      "status": "REVIEW_ONLY",
+      "file": "l115-empty-chair.webp",
+      "sha256": "dc7092a8ec27b86cab69a9d2edc075c98262d7f420fe08d6fabb9b8d276ed449",
+      "note": "모루가 지휘관의 자리를 남겨 둔 장면. 지휘관 신원은 확정하지 않는다."
+    },
+    {
+      "sceneId": "br_fox_bond_05",
+      "frame": 7,
+      "status": "REVIEW_ONLY",
+      "file": "moru-bond05-carry.webp",
+      "sha256": "9c9f850f032c79da79429ac3723778cd5e25844757b6adeb3fd1a30b562a691a",
+      "note": "지휘관 시점으로 모루에게 몸을 기대는 순간. 기존 HOLD CG를 대체하는 정본은 아니다."
+    },
+    {
+      "sceneId": "c1p04_ep8",
+      "frame": 1,
+      "status": "REVIEW_ONLY",
+      "file": "p04-drying-cloth.webp",
+      "sha256": "b41b62201f5b4fe5978c6838385ca529ab22ddd9782081c47e510671e271fa96",
+      "note": "이슬이 모루가 빨아 널어 둔 천을 발견. 추모 문구·하루의 모습은 추가하지 않는다."
+    }
+  ]
+}

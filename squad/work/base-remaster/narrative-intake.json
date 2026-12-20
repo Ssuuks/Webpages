@@ -10236,6 +10236,7 @@
       "visuals": [
         {
           "background": "p06-plaza",
+          "cg": "p06-empty-costume",
           "actors": []
         },
         {
@@ -11083,7 +11084,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/mungchi.md",
         "regionId": "C1-P01",
-        "fingerprint": "c591389e7683f65c",
+        "fingerprint": "5daf7d783ad842ca",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -11123,10 +11124,12 @@
       "visuals": [
         {
           "background": "town-plaza",
+          "cg": "mungchi-bond02-old-photo",
           "actors": []
         },
         {
           "background": "town-plaza",
+          "cg": "mungchi-bond02-old-photo",
           "actors": []
         },
         {

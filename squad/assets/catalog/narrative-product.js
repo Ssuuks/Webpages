@@ -11884,6 +11884,7 @@ export const productNarrativeDefinitions=()=>([
           "blackout": false,
           "visual": {
             "background": "p06-plaza",
+            "cg": "p06-empty-costume",
             "actors": []
           }
         },
@@ -12865,7 +12866,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_mungchi_bond_02",
-    "source": "work/base-remaster/cast/mungchi.md:151 #c591389e7683f65c",
+    "source": "work/base-remaster/cast/mungchi.md:151 #5daf7d783ad842ca",
     "data": {
       "title": "대장님의 친필 사인",
       "trigger": "event",
@@ -12905,16 +12906,18 @@ export const productNarrativeDefinitions=()=>([
           "text": "낡은 사진 한 장이 눈앞에 불쑥 들어왔다.",
           "visual": {
             "background": "town-plaza",
+            "cg": "mungchi-bond02-old-photo",
             "actors": []
           }
         },
         {
           "who": "narr",
-          "text": "화려한 퍼레이드 차림. 사진 속 뭉치가 두 팔을 벌리고 웃고 있었다.",
+          "text": "반짝이는 푸른 옷. 사진 속 뭉치는 무대 위에서 브이를 하며 웃고 있었다.",
           "type": "center_text",
           "blackout": false,
           "visual": {
             "background": "town-plaza",
+            "cg": "mungchi-bond02-old-photo",
             "actors": []
           }
         },
@@ -12981,7 +12984,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "사진을 흘끗 보더니 모자를 고쳐 쓰고 두 팔을 펼쳤다.",
+          "text": "사진을 흘끗 보더니 한 손으로 브이를 하고, 다른 손바닥을 활짝 폈다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -13017,7 +13020,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "박수가 터졌다. 신이 났는지 뭉치가 두 팔을 더 크게 벌렸다.",
+          "text": "박수가 터졌다. 뭉치가 신이 나서 브이를 더 높이 들었다.",
           "visual": {
             "background": "town-plaza",
             "actors": [

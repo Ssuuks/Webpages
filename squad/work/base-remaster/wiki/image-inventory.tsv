@@ -1983,6 +1983,7 @@ file:squad/assets/town/story-dawn.webp	product.assets.town.story-dawn	product-ex
 file:squad/assets/town/story-festival.webp	product.assets.town.story-festival	product-export	4381d6581dc4791c789ba8f37c095c067cc236c2	current:assets/town/story-festival.webp
 file:squad/assets/town/story-mask.webp	product.assets.town.story-mask	product-export	b784c5a416444f48387ba7633e441f343f9e8d52	current:assets/town/story-mask.webp
 file:squad/assets/town/story-moru-first-meeting-v10.webp	approved:scene.c1-p01.join.fox.cg.motion,delivery:ap-vn.cg.moru-first-meeting-v10,mate:fox:join-scene,product.assets.town.story-moru-first-meeting-v10	product-export	3fd1bf10acd3a17b67b37ac6f2fd0115481fb691	join:mate:fox:scene
+file:squad/assets/town/story-mungchi-bond02-old-photo.webp	approved:scene.br_mungchi_bond_02.cg.photo-reveal,delivery:ap-vn.cg.mungchi-bond02-old-photo-v03,product.assets.town.story-mungchi-bond02-old-photo	product-export	191a9803cc92110ad5545f2686a7ee2105bfde01	delivery:ap-vn.cg.mungchi-bond02-old-photo-v03
 file:squad/assets/town/story-mungchi-join-motion.webp	mate:mungchi:join-scene,product.assets.town.story-mungchi-join-motion	product-export	fe6fa78b11c107a84ea6499d27d0414b82619bb7	join:mate:mungchi:scene
 file:squad/assets/town/story-p01-dawn.webp	approved:background.vn.p01-dawn,delivery:ap-vn.bg.p01-dawn.710709d75ac5,product.assets.town.story-p01-dawn	product-export	be9069abdd3a45ce1535c960b7579d2f37ce0481	delivery:ap-vn.bg.p01-dawn.710709d75ac5
 file:squad/assets/town/story-p01-infirmary.webp	approved:background.vn.p01-infirmary,delivery:ap-vn.bg.p01-infirmary.1292cb2c36f1,product.assets.town.story-p01-infirmary	product-export	ed248718afc403f95218345426dcbf155b077ad8	delivery:ap-vn.bg.p01-infirmary.1292cb2c36f1
@@ -2006,6 +2007,7 @@ file:squad/assets/town/story-p05-control.webp	approved:background.vn.p05-control
 file:squad/assets/town/story-p05-plant.webp	approved:background.vn.p05-plant,delivery:ap-vn.bg.p05-plant.94cfe29aecc7,product.assets.town.story-p05-plant	product-export	9a70af72ad48e0e397e3ae7963b6256f60564e6a	delivery:ap-vn.bg.p05-plant.94cfe29aecc7
 file:squad/assets/town/story-p05-valley.webp	approved:background.vn.p05-valley,delivery:ap-vn.bg.p05-valley.12ad6f60e712,product.assets.town.story-p05-valley	product-export	fc93fd0cbc08c006ab185a8ca5e6e933beb5c9b9	delivery:ap-vn.bg.p05-valley.12ad6f60e712
 file:squad/assets/town/story-p05-workshop.webp	approved:background.vn.p05-workshop,delivery:ap-vn.bg.p05-workshop.b0d4a5b9e92d,product.assets.town.story-p05-workshop	product-export	f161f207b6ba2763037693e7eb8021c21f15b7a6	delivery:ap-vn.bg.p05-workshop.b0d4a5b9e92d
+file:squad/assets/town/story-p06-empty-costume.webp	approved:scene.c1-p06.empty-suit.cg.main,delivery:ap-vn.cg.p06-empty-costume-v02,product.assets.town.story-p06-empty-costume	product-export	6366ff020c3e6316de13c34ee1b02c18341e8e82	delivery:ap-vn.cg.p06-empty-costume-v02
 file:squad/assets/town/story-p06-entrance.webp	approved:background.vn.p06-entrance,delivery:ap-vn.bg.p06-entrance.8ac69f2cf915,product.assets.town.story-p06-entrance	product-export	97eb2c369144d994a36e4287215fb52218d0f908	delivery:ap-vn.bg.p06-entrance.8ac69f2cf915
 file:squad/assets/town/story-p06-plaza.webp	approved:background.vn.p06-plaza,delivery:ap-vn.bg.p06-plaza.0165fe8a7aaf,product.assets.town.story-p06-plaza	product-export	a66816f1748eb9af544443a522f45318ba7ae011	delivery:ap-vn.bg.p06-plaza.0165fe8a7aaf
 file:squad/assets/town/story-p06-reopened.webp	approved:background.vn.p06-reopened,delivery:ap-vn.bg.p06-reopened.c5e8c0a006ae,product.assets.town.story-p06-reopened	product-export	37dd8586db8ac5f962a8e75239a6ce96c1999c9d	delivery:ap-vn.bg.p06-reopened.c5e8c0a006ae
@@ -2228,6 +2230,10 @@ file:squad/testlab/ssd7/review/title.webp		other-repository	c64c75f76016661425db
 file:squad/testlab/ssd7/review/train.webp		other-repository	3676d7b9a2fb2a7ba1fb566be77e57a48893ea40	-
 file:squad/testlab/ssd7/review/update.webp		other-repository	ac3134c3d7bdb7cf4f3846c45f3b17b94a5016ea	-
 file:squad/testlab/ssd7/sortie.svg		other-repository	05a6811c29777ab70844efcba99bdae235cf46ee	-
+file:squad/work/base-remaster/review-inputs/612/cg-candidates/l115-empty-chair.webp		other-repository	6d1e5d4ff9fd3318e33bf113c49264b0d795d777	-
+file:squad/work/base-remaster/review-inputs/612/cg-candidates/l15-settlement-bag.webp		other-repository	f0f30450d304a3de14650c5e6a4ad0487e9f5b68	-
+file:squad/work/base-remaster/review-inputs/612/cg-candidates/moru-bond05-carry.webp		other-repository	dc66ee4b58ef35fe0713f503b6d46fe2287308cb	-
+file:squad/work/base-remaster/review-inputs/612/cg-candidates/p04-drying-cloth.webp		other-repository	f23586b8d1f04b0374863cf97a9a31c7cbfda091	-
 file:squad/work/product-design/ux-references/ux-01-vn-join.webp		other-repository	bffe92d89b3644dd23c9fb4c3e5d1d7282587a3c	-
 file:squad/work/product-design/ux-references/ux-02-records.webp		other-repository	a726d4a50cbd829ea57df06797435d42aeb5ce76	-
 file:squad/work/product-design/ux-references/ux-03-camp-ending.webp		other-repository	5083c2d73b37facd0b9317545bad9972538a274a	-

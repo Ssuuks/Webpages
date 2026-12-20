@@ -113,13 +113,13 @@ cases.extend([
         {"text": "다친 주민을 받쳤다", "background": "p01-rest-stop", "actor": "fox"},
     ]},
     {"name": "mungchi-old-photo", "scene": "narrative-scene:br_mungchi_bond_02", "sizes": all_sizes, "steps": [
-        {"text": "낡은 사진 한 장", "background": "town-plaza", "count": 0, "first": True},
-        {"text": "화려한 퍼레이드 차림", "background": "town-plaza", "count": 0, "caption": True},
+        {"text": "낡은 사진 한 장", "cg": "mungchi-bond02-old-photo", "fallback": "town-plaza", "count": 0, "first": True},
+        {"text": "반짝이는 푸른 옷", "cg": "mungchi-bond02-old-photo", "fallback": "town-plaza", "count": 0, "caption": True},
         {"text": "이게 언제였는진 모르겠어", "background": "town-plaza", "actor": "mungchi"},
         {"text": "사인이 큼직하게 남았다", "background": "town-plaza", "actor": "mungchi"},
     ]},
     {"name": "p06-empty-quiet", "scene": "narrative-scene:c1p06_empty_costume_after", "sizes": all_sizes, "steps": [
-        {"text": "안은 비어 있었다", "background": "p06-plaza", "count": 0, "caption": True, "first": True},
+        {"text": "안은 비어 있었다", "cg": "p06-empty-costume", "fallback": "p06-plaza", "count": 0, "caption": True, "first": True},
         {"text": "하하. 원래 없었나 봐", "background": "p06-plaza", "actor": "mungchi"},
         {"text": "나도 그 자리에 섰다", "background": "p06-plaza", "actor": "fox", "count": 2},
     ]},
@@ -203,7 +203,13 @@ try:
                         expect(cg).to_have_js_property("complete", True)
                         assert cg.evaluate("img => img.naturalWidth > 0")
                         assert f"story-{step['cg']}.webp" in (cg.get_attribute("src") or "")
-                        expect(page.locator("#storyVN .vn-bg")).to_have_count(0)
+                        bg = page.locator("#storyVN .vn-bg")
+                        if step.get("fallback"):
+                            expect(bg).to_be_visible()
+                            expect(bg).to_have_js_property("complete", True)
+                            assert f"story-{step['fallback']}.webp" in (bg.get_attribute("src") or "")
+                        else:
+                            expect(bg).to_have_count(0)
                     elif step["background"] == "black":
                         assert "vn-black" in (stage.get_attribute("class") or ""), case["name"]
                         assert page.locator("#storyVN .vn-bg").count() == 0
