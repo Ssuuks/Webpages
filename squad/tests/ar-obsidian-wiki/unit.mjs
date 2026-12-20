@@ -119,6 +119,18 @@ test('legacy, browser-managed icons and custom CSS point to registered image fil
     for(const [,key] of refs)assert.ok(vars.has(key),file+': '+key);
   }
   const title=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
+  const lobby=title.match(/<div class="ux-lobby-scene"[^>]*>([\s\S]*?)<\/div>/)?.[1]??'';
+  const lobbyIds=[...lobby.matchAll(/<img\b[^>]*\bdata-product-image="([^"]+)"[^>]*>/g)];
+  assert.equal(lobbyIds.length,2);
+  for(const [tag,id] of lobbyIds){
+    assert.doesNotMatch(tag,/\bsrc=/,id);
+    assert.ok(PRODUCT_IMAGE_ROLES[id],id);
+  }
+  const delivery=JSON.parse(readFileSync(new URL('../../art-concepts/ART-DELIVERY.json',import.meta.url),'utf8'));
+  const portrait=lobbyIds.find(([tag])=>tag.includes('ux-lobby-portrait'));
+  assert.equal(productImage(portrait[1]),'./'+delivery.brandArt['hero.mungchi.presettle'].path);
+  const {JOIN_ART}=await import('../../assets/join-art.js');
+  assert.equal(productImage(portrait[1]),JOIN_ART.mungchi.still);
   const manifest=JSON.parse(readFileSync(new URL('../../manifest.webmanifest',import.meta.url),'utf8'));
   assert.ok(title.includes(productImage('product.assets.icon')));
   assert.ok(title.includes(productImage('product.assets.icon-180')));

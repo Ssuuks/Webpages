@@ -59,9 +59,9 @@
 | --- | --- | --- |
 | `brand.title.composite` | [현재 첫 화면 합성 WebP](../../../assets/ux-r-art/ux-r-title-mungchi-v01.webp) | 첫 화면에서 로고 문구가 함께 보인다. 아래 별도 승인 CI 파일을 읽는 것은 아니다. |
 | 별도 CI 글자·먼지·뭉치·전체 영웅 | [채택 기록](../../../art-concepts/game-ci/manifest.json); `NOT_MIRRORED` | 별도 런타임 연결 없음. Drive 설계 원본을 자동 공개하지 않는다. |
-| `brand.troop.formal` | [정식 날개별 마크](../../../art-concepts/common-emblem/squad-emblem-formal-v01.png) / [디자인 원본 기록](../../../art-concepts/common-emblem/manifest.json) | 첫 정착 전 메뉴. 뭉치가 없으면 큰 중앙 마크, 있으면 이름 위 작은 마크. |
+| `brand.troop.formal` | [정식 날개별 마크](../../../art-concepts/common-emblem/squad-emblem-formal-v01.png) / [디자인 원본 기록](../../../art-concepts/common-emblem/manifest.json) | 타이틀과 별개. 정착 전 로비에 남아 있는 표시 규칙: 뭉치가 있으면 이름 위 작은 마크, 없으면 미표시. 현행 본편의 정착 전 동선은 출격 지도이며 이 로비를 열지 않는다. |
 | `brand.troop.simple` | [약식 날개별 마크](../../../art-concepts/common-emblem/squad-emblem-simple-v01.png) | 디자인 채택. 별도 제품 이미지 연결은 확인되지 않음. 원화에 포함된 표식·UI 라이브러리 복사본과 구분한다. |
-| `hero.mungchi.presettle` | [뭉치 전신](../../../art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png) | 첫 정착 전 메뉴의 뭉치 표시. |
+| `hero.mungchi.presettle` | [뭉치 전신](../../../art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png) | 정착 전 로비에 남아 있는 전신 슬롯. HTML의 제품 이미지 ID를 main.js가 등록부에서 읽는다. 현행 정착 전 동선에는 노출되지 않는다. |
 
 ### 합류와 편성이 참조하는 캐릭터 ID
 
@@ -88,11 +88,15 @@
 
 | 화면·기능 | 실제 등록부와 소비처 | 범위 |
 | --- | --- | --- |
-| 타이틀·마을 메뉴·로고 | [브랜드 CSS](../../../assets/product-brand-art.generated.css), [제품 HTML](../../../index.html), [앱 아이콘 manifest](../../../manifest.webmanifest) | 타이틀 합성 로고와 정식 부대 마크는 사용 중. 약식 별과 별도 Drive용 CI는 현재 제품 노출 아님. 설치 아이콘은 브라우저가 정적 URL을 읽는다. |
+| 타이틀·마을 메뉴·로고 | [브랜드 CSS](../../../assets/product-brand-art.generated.css), [제품 HTML](../../../index.html), [앱 아이콘 manifest](../../../manifest.webmanifest) | 타이틀에는 합성 WebP만 쓴다. 별도 정식 부대마크는 정착 전 로비의 제목 위에만 바인딩돼 있다. 현행 본편 동선에서는 정착 전 지도·정착 후 마을을 열므로 그 로비는 노출되지 않는다. 약식 마크와 Drive의 개별 CI는 미연결. 설치 아이콘은 브라우저가 정적 URL을 읽는다. |
 | 편성·합류·VN | [합류 등록부](../../../assets/join-art.js), [VN 표정 정본](../../../assets/vn-pose-registry.js), [배경·클립 실제 연결](../../../assets/storyview.js) | 등록부는 기존 승인, 크롭, 재생과 대체 조건을 유지. 장면 순서는 [서사 인덱스](narrative-links.md)를 본다. |
 | 마을·설정·공용 UI | [마을 정본 소비처](../../../assets/settlementart.js), [화면 CSS](../../../assets/ux-r.css), [서사 표면 CSS](../../../assets/vn-surfaces.css) | 제품에서 표시하는 경로와 UI 키트/검수 시안을 분리한다. 작은 등급 기호와 결과 별은 문자이며 파일 어셋이 아니다. |
 | 전투·방어 | [HD3 도트](../../../assets/pix/bg3-native-roster.js), [지형](../../../assets/pix/bg3-source.js), [장애물](../../../assets/pix/bg3-field-art.js), [경관·시설](../../../assets/pix/bg3-field-scenery.js), [탄·철창·컷인 소비처](../../../assets/render.js), [구형 HD 선택지](../../../assets/pix/hd.js) | 전투 엔진·판정 불변. 파일 없는 픽셀 매트릭스와 절차 VFX는 기존 코드가 정본. 구형 선택지의 저장소 전용 35개는 독립 배포에 추가하지 않는다. |
 | Lab·검수본 | [픽셀 Lab 어댑터](../../../testlab/pixel-grid/adapter.js), [UI 키트 manifest](../../../assets/ui/manifest.json) | 제품 도트 검수는 같은 파일 ID에서 읽는다. 고유 워커·디자인 키트·검수 시안은 배포하지 않으며 이미 채택된 제품 어셋으로 간주하지 않는다. |
+
+- **정착 전 로비:** [배경과 뭉치 전신 슬롯](../../../index.html#L907-L910)의 `data-product-image`를 [메인 화면 초기화](../../../assets/main.js#L753-L756)에서 공용 등록부로 해석한다. 편성의 정지컷은 [합류 등록부](../../../assets/join-art.js)의 같은 승인 원본을 재사용한다. [전투 스킬 얼굴](../../../assets/main.js#L37-L49)은 별도 `SKILL_FACE_SOURCE` 슬롯으로, 뭉치 본편 전신이 아닌 `mungchi-vn-serious-v01` 표정을 쓴다.
+- **뭉치 합류 영상:** [합류 영상 등록](../../../assets/join-art.js#L41-L43)을 VN에서는 [`VN_ART`의 `mungchi-join-motion`](../../../assets/storyview.js#L24-L32)에서 읽고, [편성 상세](../../../assets/settlementart.js#L115-L121)에서는 사용자가 눌러 1회 재생한다. 합류 카드의 기본 정지컷과 별개다.
+- **부대마크 원본과 UI 키트:** [실제 정식 마크 바인딩](../../../assets/product-brand-art.generated.css#L3)은 디자인 원본을 읽는다. [UI 키트의 정식 마크 복사본](../../../assets/ui/ornaments/ornament-emblem-formal.png)은 [UI 목록](../../../assets/ui/manifest.json)에 채택 기록만 있으며 제품 연결은 없다. 공통 문장 제작 manifest의 `productApplied: false`는 모바일 검수·머지 전 승인 상태이므로 유지한다. 바인딩 유무와 플레이어에게 보이는지는 별개다. [실제 화면 선택](../../../assets/main.js#L544-L579) 참고.
 
 구형 HD2 보스의 HOLD 기록은 현행 HD3 보스 시트와 같은 파일이 아니다. 과거 전장 시트 제작 manifest 중 장애물·보급·방어시설 A/B 네 장은 현행 바이트와 달라 후보/이전 제작 이력으로 취급한다. 현행 매핑만 기록했으며 과거 해시나 승인을 덮어쓰지 않는다.
 
@@ -102,10 +106,10 @@
 
 | 제품에서 보는 곳 | 실사용 바인딩과 예외 |
 | --- | --- |
-| 일시정지 보유·쓰러짐 목록, 전투 병과 칩, 무한 보상 카드 | [화면에서 병과 ID 전달](../../../assets/main.js#L3545-L3564) → [공용 iconEl](../../../assets/main.js#L875-L882) → [combatIconRaster](../../../assets/pix/atlas.js#L483-L499). 철창 위와 같은 정면 머리 셀을 9×9로 줄여 쓴다. 로딩/오류 때는 같은 병과의 기존 도트로 대체하며 다른 병과 얼굴을 쓰지 않는다. |
-| 금색 특수병 게이트, 구출·레벨업 팝업 | [게이트](../../../assets/render.js#L2696-L2718) · [구출·레벨업](../../../assets/render.js#L2026-L2039)도 동일 공용 머리 래스터. 게이트는 빈 값에서 의무병 기본값을 쓰며 이 예외는 현재 동작이지 새 정본이 아니다. 일반 보급 상자는 병과 얼굴을 쓰지 않는다. |
-| 철창 위·안 | [보상의 `reward.k`](../../../assets/render.js) → 위는 [승인 정면을 자른 전용 머리](../../../assets/pix/bg3-cage-heads.generated.js), 안은 같은 병과의 [정면 전신 시트](../../../assets/battle-art/env/bg3-captive-specials.png)를 창살 뒤에 표시한다. 위 표식이 없을 때 다른 병과를 대신 그리지 않는다. |
-| 구출 직후 합류 · 대열에서 싸우는 몸 | [편성 변경이 획득 큐를 만듦](../../../assets/battle/campaign-view.js#L181-L185) → [월드 도트](../../../assets/render.js#L4183-L4239). HD3가 준비되면 [네이티브 8프레임](../../../assets/pix/bg3-native-roster.js#L106-L136), 없으면 [기존 UNIT_ART](../../../assets/pix/art.js#L794-L795). 놓침·도주용 구형 captive 핸들러는 별도이며 현재 캠페인 경로에서 재생된다고 가정하지 않는다. |
+| 일시정지 보유·쓰러짐 목록, 전투 병과 칩, 무한 보상 카드 | [일시정지](../../../assets/main.js#L3655-L3663) · [전투 칩](../../../assets/main.js#L4622-L4637) · [무한 카드](../../../assets/main.js#L3006-L3010) → [공용 iconEl](../../../assets/main.js#L909-L919) → [combatIconRaster 폴백](../../../assets/pix/atlas.js#L483-L499). [회복 표시](hd3-product-links.md#특수병과-철창보급-상자)도 공용 아이콘을 쓰는 별도 슬롯이다. 철창 위와 같은 정면 머리 셀을 9×9로 줄여 쓴다. 로딩/오류 때는 같은 병과의 기존 도트로 대체하며 다른 병과 얼굴을 쓰지 않는다. |
+| 금색 특수병 게이트, 구출·레벨업 팝업 | [게이트](../../../assets/render.js#L2784-L2797) · [구출·레벨업](../../../assets/render.js#L2110-L2121)도 동일 공용 머리 래스터. 게이트는 빈 값에서 의무병 기본값을 쓰며 이 예외는 현재 동작이지 새 정본이 아니다. 일반 보급 상자는 병과 얼굴을 쓰지 않는다. |
+| 철창 위·안 | [보상의 `reward.k`](../../../assets/render.js#L3172-L3203) → 위는 [승인 정면을 자른 전용 머리](../../../assets/pix/bg3-cage-heads.generated.js), 안은 같은 병과의 [정면 전신 시트](../../../assets/battle-art/env/bg3-captive-specials.png)를 창살 뒤에 표시한다. 위 표식이 없을 때 다른 병과를 대신 그리지 않는다. |
+| 구출 직후 합류 · 대열에서 싸우는 몸 | [편성 변경이 획득 큐를 만듦](../../../assets/battle/campaign-view.js#L181-L185) → [월드 도트](../../../assets/render.js#L966-L968). HD3가 준비되면 [네이티브 8프레임](../../../assets/pix/bg3-native-roster.js#L106-L136), 없으면 [기존 UNIT_ART](../../../assets/pix/art.js#L794-L795). 놓침·도주용 구형 captive 핸들러는 별도이며 현재 캠페인 경로에서 재생된다고 가정하지 않는다. |
 
 - 실제 특수병은 의무병·저격수·로켓병·화염병 4종. 저격수 ID `sniper`의 네이티브 이름은 `marksman`. 기관총병은 **본대 승격 도트**이며 현재 특수병 보상/철창의 다섯째 병과가 아니다.
 - **SSOT:** 전투 카탈로그는 병과 ID/기능을 소유한다. [ART-DELIVERY의 `specialArt`](../../../art-concepts/ART-DELIVERY.json)는 ID와 실사용 아트를 연결한다. 게임과 아래 표는 같은 생성 결과를 읽고, 머리 1종을 철창 위·HUD·게이트·보상에서 재사용한다. 골격·프레임·철창 안 전신은 별도 표현이다. 새 원화는 원본 해시와 크롭·전신의 파생 관계를 검토한 후 대장을 수정하고 `python squad/tools/build-cage-heads.py`로 갱신한다. 기존 제품 사용 기록은 별도 납품 READY 승격이 아니다.

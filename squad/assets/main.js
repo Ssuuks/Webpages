@@ -750,6 +750,10 @@ async function answerCampNow(i, shown = null, {inline=false} = {}) {
   if(!inline) notice(`${name}의 대답`,campReplyText(result),[{label:'좋아요!',primary:true,fn:()=>{if(news.length)showTownNews();}}]);
   return { ok: true, ...result, news };
 }
+// The existing lobby image layers get their URLs from the same delivery registry.
+for (const image of $('scrTown').querySelectorAll('.ux-lobby-scene img[data-product-image]')) {
+  image.src = productImage(image.dataset.productImage);
+}
 const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding, onNewsClose: dismissTownNews });
 const fieldView = createFieldView({
   data: () => data, village: (c) => ownerAct('M05', c), sfx, toast,
