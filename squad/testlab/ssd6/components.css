@@ -1,0 +1,262 @@
+html,
+body {
+  margin: 0;
+  background: #030b16;
+}
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+}
+.ssd {
+  background: var(--ink);
+  position: relative;
+  isolation: isolate;
+  width: min(100vw, 460px);
+  height: min(100dvh, 960px);
+  overflow: hidden;
+  color: var(--text);
+  box-shadow: 0 0 65px #0008;
+}
+.ssd #view,
+.ssd .shell {
+  height: 100%;
+}
+.ssd .shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  padding: var(--top) var(--pad) var(--bottom);
+}
+.ssd .art,
+.ssd .veil {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+}
+.ssd .veil {
+  z-index: -1;
+  background: linear-gradient(
+    var(--veil),
+    #03112882 18%,
+    transparent 37%,
+    transparent 49%,
+    var(--veil) 74%,
+    var(--deep) 95%
+  );
+}
+.ssd .inside .veil {
+  background: linear-gradient(#09182add, #071527ed 43%, var(--deep));
+}
+.ssd .rail,
+.ssd .lineup,
+.ssd button,
+.ssd .spread,
+.ssd .stack {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+}
+.ssd .spread,
+.ssd .rail {
+  justify-content: space-between;
+}
+.ssd .stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+.ssd .gap {
+  flex: 1;
+}
+.ssd .scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  padding: var(--md) 0;
+}
+.ssd button {
+  padding: 0;
+  justify-content: center;
+  min-height: var(--touch);
+  min-width: var(--touch);
+  transition: filter var(--ease);
+  touch-action: manipulation;
+}
+.ssd button:focus-visible {
+  outline-offset: -2px;
+}
+.ssd button:active {
+  filter: brightness(0.72);
+}
+.ssd svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.ssd .gold {
+  color: var(--gold);
+}
+.ssd .ice {
+  color: var(--accent);
+}
+.ssd .danger {
+  color: var(--hot);
+}
+.ssd .primary {
+  color: var(--ink);
+  border-radius: var(--radius);
+  background: linear-gradient(110deg, #ffe29a, var(--sun));
+  min-height: 56px;
+  font-weight: 820;
+  font-size: var(--lead);
+  box-shadow:
+    inset 0 2px #fff7,
+    0 3px #ad6823;
+  width: 100%;
+  padding: 0 var(--md);
+  margin-bottom: 4px;
+}
+.ssd .pad {
+  margin: var(--lg) 0;
+}
+.ssd .glass {
+  border-radius: var(--radius);
+  background: var(--glass);
+  padding: var(--md);
+}
+.ssd .face {
+  width: var(--size, 44px);
+  height: var(--size, 44px);
+  flex: none;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--gold);
+  background-size: 300%;
+  background-position: var(--crop);
+}
+.ssd .item {
+  width: 100%;
+  text-align: left;
+  gap: var(--md);
+  min-height: 64px;
+  padding: var(--sm) 0;
+  font-weight: 600;
+}
+.ssd .item small {
+  display: block;
+  margin-top: 2px;
+}
+.ssd .item > span:last-child {
+  text-align: right;
+  color: var(--accent);
+  font-size: var(--label);
+  flex: none;
+}
+.ssd .list {
+  display: grid;
+  gap: var(--sm);
+}
+.ssd .tabs {
+  display: flex;
+  gap: var(--lg);
+  margin: var(--sm) 0;
+  color: var(--muted);
+}
+.ssd .tabs button {
+  border-bottom: 2px solid transparent;
+  font-size: var(--label);
+}
+.ssd [aria-pressed='true'] {
+  color: var(--gold);
+}
+.ssd .tabs [aria-pressed='true'] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.ssd nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sm);
+  margin-top: var(--md);
+  color: var(--muted);
+}
+.ssd nav button {
+  flex-direction: column;
+  gap: var(--xs);
+  min-height: 62px;
+  font-size: var(--label);
+  position: relative;
+}
+.ssd nav [aria-pressed='true']:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 32px;
+  height: 2px;
+  background: currentColor;
+}
+.ssd nav svg {
+  width: 25px;
+  height: 25px;
+}
+.ssd dialog {
+  position: absolute;
+  inset: auto 0 0;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  max-height: 88%;
+  border: none;
+  padding: var(--md) var(--pad) calc(var(--bottom) + var(--md));
+  background: linear-gradient(var(--soft), var(--ink));
+  color: var(--text);
+  border-radius: 22px 22px 0 0;
+  z-index: var(--popup);
+  box-shadow: 0 0 0 110vmax #010915a8;
+  overscroll-behavior: contain;
+}
+.ssd dialog p {
+  margin: var(--md) 0 var(--xl);
+  color: var(--muted);
+}
+.ssd output:not(:empty) {
+  position: absolute;
+  left: 50%;
+  top: 20%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  background: var(--ink);
+  border-radius: var(--radius);
+  padding: var(--md) var(--lg);
+  font-size: var(--label);
+  pointer-events: none;
+  z-index: var(--feedback);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ssd * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.ssd input {
+  width: 100%;
+  min-height: var(--touch);
+  padding: var(--sm);
+  margin-bottom: var(--md);
+  border: 1px solid var(--hair);
+  background: var(--deep);
+  color: var(--text);
+  font: inherit;
+  border-radius: var(--sm);
+}
