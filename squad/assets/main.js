@@ -871,10 +871,8 @@ function openBuilding(b) {
   else if (b.opens === 'fort') fortView.open();
   else if (b.opens === 'quests') fieldView.openBoard();
   else if (b.opens === 'lab') fieldView.openLab();
-  else if (b.opens === 'deco') decoView.open();
   else if (['bond','daily','campfire'].includes(b.opens)) openSocial(b.opens);
   else if (b.opens === 'past') story.openPast();
-  else if (b.opens === 'roll') story.openRoll();
   else if (b.opens === 'dawn') fieldView.openDawn();
   else if (b.opens === 'log') { $('scrLog').querySelector('[data-back]').dataset.back='title';mode='log';logVer=PATCH.ver;renderLog();show('scrLog');armHistory(); }
   else if (b.opens === 'upg') openUpg(b.only);
@@ -1246,7 +1244,7 @@ function showStoryNote() {
   markTip('story');
   // 단계 2: 새 플레이어는 프롤로그 장면이 대신한다. 이미 진행한 저장은 지난 장면을 본 것으로 치고 이 안내만 한 번
   if (!((data.plays | 0) > 0 || data.maxL > 1)) return false;
-  notice('마을과 이야기가 생겼어요', '구한 사람이 마을 사람이 되고, 길 위의 이야기가 이어져요. 지난 장면은 본 것으로 쳤어요 — 본부(레벨 선택)의 ‘지난 이야기’에서 다시 볼 수 있고, ‘주민 명부’에서 구한 사람들을 만나요.', [{ label: '알겠어요', primary: true }]);
+  notice('마을과 이야기가 생겼어요', '구한 사람이 마을 사람이 되고, 길 위의 이야기가 이어져요. 지난 장면은 본 것으로 쳤어요 — 본부(레벨 선택)의 ‘지난 이야기’에서 다시 볼 수 있어요.', [{ label: '알겠어요', primary: true }]);
   return true;
 }
 /* 엔드게임이 생긴 것을 기존 플레이어(아직 엔딩 전)에게 한 번 알린다 */
@@ -1495,7 +1493,6 @@ function renderLevels() {
   $('levelsBack').textContent = root ? '타이틀로' : '닫기';
   $('mapSettlement').hidden = !root || !settlementPending();
   $('btnPast').hidden = presettled();
-  $('btnRoll').hidden = presettled();
   $('scrLevels').querySelector('.camp-roster').hidden = presettled() && heroCount(data) === 0;
   const grid = $('levelGrid');
   grid.textContent = '';
@@ -4938,7 +4935,6 @@ on('logClear', () => {
   ]);
 });
 on('btnPast', () => story.openPast());
-on('btnRoll', () => story.openRoll());
 on('btnNotes', () => { sfx.click(); mode = 'notes'; renderNotes(); show('scrNotes'); armHistory(); });
 on('landingPlay', () => { sfx.click(); enterGame(); });
 function openLandingSettings(saveOnly) {

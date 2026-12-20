@@ -918,6 +918,16 @@ export function slotPos(q, i, R, qx) {
   if (i === 3) return { x: qx + side, z: back - 0.75 };   // 넷째 자리(무한모드 유물 — 화염병이 있는 판에서만 찬다): 셋째의 오른쪽
   return { x: qx - side, z: back - 0.75 };
 }
+// Stable visual lanes only. L2 still emits from the actual squad source; never
+// use these positions in runtime targeting, attribution or casualties.
+const SPECIAL_ROW = Object.freeze({flame:[.98,.45],rocket:[.66,1.12],medic:[.92,-.29],sniper:[.82,-.96]});
+export function bg3SpecialSlotPos(q, i, R, qx, kind = q.sp?.[i]?.k) {
+  const lane = SPECIAL_ROW[kind];
+  if (!lane) return slotPos(q, i, R, qx);
+  const [left, depth] = lane;
+  // Stagger both pairs on the left shoulder, not outside the formation.
+  return {x:qx-left*R,z:q.z+depth*Math.max(.9,R)};
+}
 // BG3 helper consumes only a newly projected real basic projectile from the lead hero.
 export function bg3NewHeroShots(bullets, heroId, priorIds) {
   const ids=new Set(); let fired=0;
@@ -930,6 +940,18 @@ export function bg3NewHeroShots(bullets, heroId, priorIds) {
 }
 // Projected engine offset is the source of truth; legacy/title previews retain their old rear position.
 export const heroZ = (q, R, h) => q.z + (Number.isFinite(h?.offsetZ) ? h.offsetZ : -R - 0.7);
+// Keep support leads on the left of the rear row, with the same longitudinal
+// attack origin as before. Legacy and fixed defense keep the central draw lane.
+export const bg3HeroDrawX = (qx, R, h) => h?.offsetZ < 0 ? qx - .46 * R : qx;
+export const bg3HeroDrawZ = (q, R, h) => h?.offsetZ < 0
+  ? Math.min(heroZ(q, R, h), q.z - SQUAD_DEPTH * R - .36) - .9
+  : heroZ(q, R, h);
+// Anchor the visible rear lead to the drawn body (which can have its own
+// stretched depth), then keep the lead's feet out of the fixed HUD.
+export function bg3RearHeroFootY(preferredY, bodyRearY, hudTopY, cssPer) {
+  if (!Number.isFinite(bodyRearY) || !(cssPer > 0)) return preferredY;
+  return Math.min(hudTopY - 7/cssPer, Math.max(preferredY,bodyRearY + 24/cssPer));
+}
 /* 총구 불꽃 차례(순수 함수): 차례 ph(0, 1, 2…)인 그림이 60Hz 프레임 f60에 쏘는가 — 주기 period마다 한 번, 차례가 이어진 그림들은
    서로 다른 프레임에 쏜다(한 프레임에 많아야 ⌈쏘는 수/주기⌉). 낮은 품질(low)은 짝수 프레임만, 그림마다 주기 두 배로 한 번(모두 쏜다) */
 export function muzzleOn(f60, ph, period, low) {
@@ -1761,6 +1783,12 @@ export function createRenderer(cvs, opt = {}) {
   }
 
   /* ---------- 시뮬레이션 이벤트 → 효과 ---------- */
+  // Fixed defense and legacy renderer keep their existing geometry.
+  function specialSlot(s, q, i, R, qx, kind) {
+    return nativeHD3 && s.mode !== 'raid' ? bg3SpecialSlotPos(q, i, R, qx, kind) : slotPos(q, i, R, qx);
+  }
+  const heroDrawX = (s, qx, R, h = s.hero) => nativeHD3 && s.mode !== 'raid' ? bg3HeroDrawX(qx, R, h) : qx;
+  const heroDrawZ = (s, q, R, h = s.hero) => nativeHD3 && s.mode !== 'raid' ? bg3HeroDrawZ(q, R, h) : heroZ(q, R, h);
   function events(s, ev) {
     selectVfx(s);bg3Fx?.consume(s,ev,time);
     if((opt.bg3Pilot||nativeHD3&&bg3Fx) && s.hero?.id){
@@ -2119,7 +2147,7 @@ export function createRenderer(cvs, opt = {}) {
           spUpAt.set(e.id, time); spBig.set(e.id, 1);
           float(e.x ?? q.x, 2.4, e.z ?? q.z, 'Lv' + e.lv, '#FFF09A', { icon: e.k, out: PANEL.unit.out, life: 1.3 });
           const i = sp.findIndex((m) => m.id === e.id);
-          if (i >= 0) { const pos = slotPos(q, i, R, q.x); burst(pos.x, 1.1, pos.z, 16, FX_COL.gold, 3, 4); ring(pos.x, pos.z, 0.2, 1.4, 0.35, '#FFD84A'); fx('glow', pos.x, 1, pos.z, 0.4, { col: '#FFD84A', r: 1.8 }); }
+          if (i >= 0) { const pos = specialSlot(s, q, i, R, q.x); burst(pos.x, 1.1, pos.z, 16, FX_COL.gold, 3, 4); ring(pos.x, pos.z, 0.2, 1.4, 0.35, '#FFD84A'); fx('glow', pos.x, 1, pos.z, 0.4, { col: '#FFD84A', r: 1.8 }); }
           screenFlash(0.12, '255,220,120');
           break;
         }
@@ -2139,7 +2167,7 @@ export function createRenderer(cvs, opt = {}) {
           break;
         case 'spLose': {
           const i = Math.min(2, sp.length);
-          const pos = slotPos(q, i, R, q.x);
+          const pos = specialSlot(s, q, i, R, q.x, e.k);
           if (e.cause === 'escort') fx('spRun', pos.x, 0, pos.z, 1.5, { k: e.k, vx: pos.x < q.x ? -2.2 : 2.2, vz: -3 });
           else { fx('spHit', pos.x, 0, pos.z, 0.75, { k: e.k }); burst(pos.x, 0.8, pos.z, 6, FX_COL.gold, 2, 3); }
           break;
@@ -2147,7 +2175,7 @@ export function createRenderer(cvs, opt = {}) {
         case 'snipe': {
           snipeT = time;
           let x0 = q.x, z0 = q.z, y0 = 1.1;
-          if (e.src === 'hero') { x0 = q.x + 0.22; z0 = heroZ(q, R, s.hero); y0 = 1.25; }   // 나비 총구(스킬 장: 머리 오른쪽 위 총열 끝)
+          if (e.src === 'hero') { x0 = heroDrawX(s, q.x, R) + 0.22; z0 = heroDrawZ(s, q, R); y0 = 1.25; }   // 나비 총구(스킬 장: 머리 오른쪽 위 총열 끝)
           let lv = 1, big = 0;
           // 꿰뚫는 저격(관통 + 저격수 시너지): 첫 표적에서 일직선 뒤 표적까지 이어진 선 — 총구 반짝임·굵은 첫 발은 앞 발이 이미 냈다
           if (e.thru) {
@@ -2159,7 +2187,7 @@ export function createRenderer(cvs, opt = {}) {
           }
           if (e.src !== 'hero') {
             const i = sp.findIndex((m) => m.k === 'sniper');
-            if (i >= 0) { const p = slotPos(q, i, R, q.x); x0 = p.x; z0 = p.z; y0 = 1.2; lv = sp[i].lv || 1; if (spBig.get(sp[i].id)) { spBig.delete(sp[i].id); big = 1; } }
+            if (i >= 0) { const p = specialSlot(s, q, i, R, q.x); x0 = p.x; z0 = p.z; y0 = 1.2; lv = sp[i].lv || 1; if (spBig.get(sp[i].id)) { spBig.delete(sp[i].id); big = 1; } }
           }
           // 저격수 레벨: Lv1 가는 선 → Lv2 굵은 선(흰 심)·착탄 고리 → Lv3 레일 빔(청록, 오래 남는다)·관통 파편. 나비가 짝이면 나비 색이 섞인다
           const pair = e.src !== 'hero' && s.hero && s.hero.id === 'nabi';
@@ -2177,7 +2205,7 @@ export function createRenderer(cvs, opt = {}) {
         case 'rocket': {
           rocketT = time;
           const i = sp.findIndex((m) => m.k === 'rocket');
-          const p = i >= 0 ? slotPos(q, i, R, q.x) : { x: q.x, z: q.z };
+          const p = i >= 0 ? specialSlot(s, q, i, R, q.x) : { x: q.x, z: q.z };
           if (i >= 0 && (sp[i].lv || 1) >= 2) for (let k = 0; k < 5; k++) part(p.x + (Math.random() - 0.5) * 0.3, 0.9, p.z - 0.3, (Math.random() - 0.5) * 1.2, 0.5 + Math.random(), -2 - Math.random() * 2, 0.3, k & 1 ? '#FFB347' : '#FF7A3C', 1, 0);
           for (let k = 0; k < 6; k++) part(p.x + (Math.random() - 0.5) * 0.4, 0.9, p.z - 0.3, (Math.random() - 0.5) * 1.5, 0.8 + Math.random(), -1.5 - Math.random() * 1.5, 0.5, '#C9CED6', 1, 0, 'smoke');
           break;
@@ -2187,7 +2215,7 @@ export function createRenderer(cvs, opt = {}) {
           // 바닥 네모(타는 범위)는 이 틱부터 그리고(drawFire), 병이 닿을 때까지 불꽃이 차오른다
           flameT = time;
           const i = sp.findIndex((m) => m.k === 'flame');
-          const p = i >= 0 ? slotPos(q, i, R, q.x) : { x: e.x0, z: e.z0 };
+          const p = i >= 0 ? specialSlot(s, q, i, R, q.x) : { x: e.x0, z: e.z0 };
           fx('bottle', p.x + 0.3, 1.5, p.z, FIRE_IGNITE, { tx: e.x, tz: e.z });
           break;
         }
@@ -2257,7 +2285,7 @@ export function createRenderer(cvs, opt = {}) {
           const mi = sp.findIndex((u) => u.k === 'medic');
           const mlv = mi >= 0 ? sp[mi].lv || 1 : 0;
           if (mlv >= 2) {
-            const mp = slotPos(q, mi, R, q.x), T = 0.4;
+            const mp = specialSlot(s, q, mi, R, q.x), T = 0.4;
             for (let i = 0; i < (mlv >= 3 ? 5 : 3); i++) {
               const tx = q.x + (Math.random() - 0.5) * R * 1.6, tz = q.z + (Math.random() - 0.3) * R;
               part(mp.x, 1.2, mp.z, (tx - mp.x) / T, 9 * T * 0.5 + 0.6, (tz - mp.z) / T + (q.vz || 0), T, '#7CE07A', 1, 9, 'plus');
@@ -2307,8 +2335,8 @@ export function createRenderer(cvs, opt = {}) {
         // 사기 충전(저격수 희귀 강화): 저격으로 잡은 자리에서 별빛이 영웅에게 날아간다
         case 'morale': {
           if (lowFx()) break;
-          const hz = heroZ(q, R, s.hero), T = 0.45, n = 3 + 2 * Math.max(0, (e.k | 0) - 1);
-          for (let i = 0; i < n; i++) part(e.x + (Math.random() - 0.5) * 0.4, 1.2, e.z, (q.x - e.x) / T, 9 * T * 0.5 + 0.8, (hz - e.z) / T + (q.vz || 0), T, i & 1 ? '#7FF0E2' : GOLD_BULLET, 1, 9, 'star');
+          const hz = heroDrawZ(s, q, R), T = 0.45, n = 3 + 2 * Math.max(0, (e.k | 0) - 1);
+          for (let i = 0; i < n; i++) part(e.x + (Math.random() - 0.5) * 0.4, 1.2, e.z, (heroDrawX(s, q.x, R) - e.x) / T, 9 * T * 0.5 + 0.8, (hz - e.z) / T + (q.vz || 0), T, i & 1 ? '#7FF0E2' : GOLD_BULLET, 1, 9, 'star');
           break;
         }
         // 불굴 보급(27절)·마지막 응급: 전멸 직전에 되살아났다 — 금빛 기둥 고리와 별
@@ -2338,12 +2366,12 @@ export function createRenderer(cvs, opt = {}) {
           castT = time; castId = e.id;
           const arena = !!s.boss;
           if (!castRun || (arena && !castArena)) { cut = { t: 0, id: e.id }; castRun = true; if (arena) castArena = true; }
-          const hz = heroZ(q, R, s.hero);
+          const hz = heroDrawZ(s, q, R);
           powerSurge(SKILL_LINE[e.id] || '#FFFFFF', true);
           ring(q.x, q.z, 0.4, R + 2.2, 0.5, SKILL_LINE[e.id] || '#FFFFFF', { follow: 'sq', thick: 2 });
           if (e.id === 'bori') for (let i = 0; i < 10; i++) part(q.x + (Math.random() - 0.5) * 2 * R, 0.8 + Math.random(), q.z + (Math.random() - 0.5) * R, (Math.random() - 0.5) * 2, 2 + Math.random() * 2, 0, 1.1, '#FF6FA0', 1, 0, 'heart');
           if (e.id === 'mungchi') ring(q.x, hz, 0.5, 4, 0.5, '#FFD84A', { follow: true, thick: 2 });
-          if (e.id === 'nabi') fx('glint', q.x + 0.22, 1.3, hz, 0.25);   // 총구
+          if (e.id === 'nabi') fx('glint', heroDrawX(s, q.x, R) + 0.22, 1.3, hz, 0.25);   // 총구
           break;
         }
         /* 단계 4 고개 길 대장의 솜씨(판 안 글 없음 — 고리 · 반짝임만, 숫자는 늘 뜨는 +n · 피해 글자가 맡는다) */
@@ -4299,7 +4327,7 @@ export function createRenderer(cvs, opt = {}) {
   }
   function drawSpecial(s, m, i, qx, R) {
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
-    const slot = slotPos(q, i, R, qx);
+    const slot = specialSlot(s, q, i, R, qx);
     let x = slot.x, z = slot.z, y = 0;
     let seen = spSeen.get(m.id);
     if (!seen) {
@@ -4389,8 +4417,8 @@ export function createRenderer(cvs, opt = {}) {
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
     const art = HERO_ART[h.id];
     if (!art) return;
-    const z = heroZ(q, R, h);
-    if (!project(view, qx, 0, z)) return;
+    const z = heroDrawZ(s, q, R, h);
+    if (!project(view, heroDrawX(s, qx, R, h), 0, z)) return;
     const lost = s.phase === 'lost';
     const won = s.phase === 'won';
     let fr;
@@ -4413,9 +4441,13 @@ export function createRenderer(cvs, opt = {}) {
       if (time > lookNext && time < lookNext + 1.1) { const lt = time - lookNext; fr = lt > 0.45 && lt < 0.7 ? HF.blink[0] : HF.look[0]; }
     }
     let py = P.y;
-    if (won) py -= Math.round(Math.abs(Math.sin(time * 7)) * 3);
+    if (nativeHD3 && s.mode !== 'raid' && h.offsetZ < 0 && !lost && cssPer > 0) {
+      const floor = Math.min(BH,(depthHudTop ?? cssH)/cssPer);
+      py = bg3RearHeroFootY(py,badgeBody.rear,floor,cssPer);
+    }
     ctx.fillStyle = 'rgba(43,29,46,.28)';
-    ellipse(P.x, P.y, 0.6 * P.s, 0.22 * P.s);
+    ellipse(P.x, py, 0.6 * P.s, 0.22 * P.s);
+    if (won) py -= Math.round(Math.abs(Math.sin(time * 7)) * 3);
     const muzzle = walking ? aim?.aimMuzzles?.[fr] : null;
     const age=s.tick-bg3HeroFire.shotTick;
     const proceduralNabi = productVfx && nativeHD3 && bg3Fx && !atlas.isHD(art.back) && art.back==='hero_nabi' && walking;
@@ -4765,7 +4797,7 @@ export function createRenderer(cvs, opt = {}) {
     // 로켓병 자리에서 날아오르게(시뮬은 분대 가운데서 쏜다)
     const q = sq;
     const i = (q.sp || []).findIndex((m) => m.k === 'rocket');
-    const sl = i >= 0 ? slotPos(q, i, R, qx) : null;
+    const sl = i >= 0 ? specialSlot(s, q, i, R, qx) : null;
     const ox = sl ? sl.x - qx : 0, oz = sl ? sl.z - q.z : 0;
     const puffs = beats(30);   // 연기 꼬리: 초당 30번(주사율과 상관없이, T8)
     const rlv = i >= 0 ? q.sp[i].lv || 1 : 1;   // 로켓병 레벨: Lv2 불꽃 꼬리, Lv3 두 줄로 꼬이는 꼬리 + 밝은 머리
@@ -4935,6 +4967,7 @@ export function createRenderer(cvs, opt = {}) {
   /* 이 좀비가 지금 불 지대 안에 있나(core의 타는 규칙과 같다 — 가운데가 네모 안): 타는 동안은 흰 번쩍임 대신 몸에 불꽃 */
   function inFireAt(s, x, z) {
     if (s.flames) for (const zn of s.flames) if (Math.abs(x - zn.x) < zn.w / 2 && Math.abs(z - zn.z) < zn.len / 2) return true;
+    for(const a of s.battleFlameZones??[]) if(s.t>=a.from && (x-a.x)**2+(z-a.z)**2<=a.radius**2) return true;
     return false;
   }
 
@@ -5052,6 +5085,7 @@ export function createRenderer(cvs, opt = {}) {
     drawCracks(time - prevTime);
     // 불 지대(화염병 — 무한모드 4단계): 독침 고리·웅덩이·내려찍기 띠보다 아래층(피해야 할 예고가 불에 가리지 않게)
     if (s.flames) for (const zn of s.flames) drawFire(zn);
+    for(const area of s.battleFlameZones??[]) drawBattleFlame(area,s.t);
     for (const sp of s.spits) {
       if (!project(view, sp.x, 0.02, sp.z)) continue;
       const k = clamp(1 - (sp.t + lag) / (sp.T || 1), 0, 1);
@@ -5179,7 +5213,7 @@ export function createRenderer(cvs, opt = {}) {
     }
     for (const r of rings) {
       if (!r.on) continue;
-      if (!project(view, r.follow ? qx : r.x, 0.03, r.follow === 'sq' ? q.z : r.follow ? heroZ(q, radius(Math.max(1, q.n)), s.hero) : r.z)) continue;
+      if (!project(view, r.follow === 'sq' ? qx : r.follow ? heroDrawX(s, qx, radius(Math.max(1, q.n))) : r.x, 0.03, r.follow === 'sq' ? q.z : r.follow ? heroDrawZ(s, q, radius(Math.max(1, q.n))) : r.z)) continue;
       const u = r.t / r.dur;
       const rr = r.r0 + (r.r1 - r.r0) * Math.sqrt(u);
       ctx.fillStyle = r.c;
@@ -5264,6 +5298,23 @@ export function createRenderer(cvs, opt = {}) {
     for (let i = 0; i < p.length; i++) if (i === 0) ctx.moveTo(p[i][0], p[i][1]); else ctx.lineTo(p[i][0], p[i][1]);
     ctx.closePath();
     return p;
+  }
+  function drawBattleFlame(area, now) {
+    if(now<area.from || now>area.until) return;
+    const circle=(radius)=>Array.from({length:20},(_,i)=>{
+      const a=i*Math.PI/10;
+      return [area.x+Math.cos(a)*radius,area.z+Math.sin(a)*radius];
+    });
+    const blink=reduce ? .6 : .5+.2*Math.cos((now-area.from)*Math.PI*4);
+    ctx.save();
+    if(telePath(circle(area.radius),.021)){
+      ctx.fillStyle=FIRE_COL.lo;ctx.globalAlpha=blink;ctx.fill();
+      ctx.strokeStyle=FIRE_COL.edge;ctx.globalAlpha=.83;ctx.lineWidth=1;ctx.stroke();
+    }
+    if(telePath(circle(area.radius*.63),.023)){
+      ctx.fillStyle=FIRE_COL.hi;ctx.globalAlpha=.33;ctx.fill();
+    }
+    ctx.restore();
   }
   function teleEdge(poly) { for (let i = 0; i < poly.length; i++) hbLine(...poly[i], ...poly[(i + 1) % poly.length]); }
   function inPoly(poly, x, z) {
@@ -6079,13 +6130,14 @@ export function createRenderer(cvs, opt = {}) {
     const R = updateFormation(s, rdt, qx);
     depthScale = 1;
     // Fixed defense uses a different camera/guide. Only native marching rows grow.
-    // Lead/muzzle line, special/hero launch anchors and world positions stay put.
+    // Keep room for the rear lead without moving the squad's world positions.
     if (nativeHD3 && s.mode !== 'raid' && fArr?.rows.length > 1 && cssPer > 0 &&
         project(view,qx,0,sq.z+fGeo.D)) {
       depthFrontY = P.y;
       if (project(view,qx,0,sq.z-fGeo.D)) {
         depthRearY = P.y;
-        const limit = Math.min(BH,(depthHudTop ?? cssH)/cssPer) - 12/cssPer;
+        const reserve = s.hero?.offsetZ < 0 ? 31 : 12;
+        const limit = Math.min(BH,(depthHudTop ?? cssH)/cssPer) - reserve/cssPer;
         depthScale = bg3FormationDepthScale(depthFrontY,depthRearY,limit);
       }
     }
@@ -6136,8 +6188,8 @@ export function createRenderer(cvs, opt = {}) {
     // 깃발은 맨 앞줄 바로 뒤(먼 쪽)에 꽂아 앞줄 그림이 깃대 아래를 덮는다(가운데 대장 그림을 가리지 않게)
     for (let i = 0; i < flagsN; i++) push(sq.z + Math.max(0, SQUAD_DEPTH * R - FORM_IN) + 0.06 + 0.01 * i, 9, null, i);
     const sp = sq.sp;
-    if (q.n > 0) for (let i = 0; i < sp.length; i++) push(slotPos(sq, i, R, qx).z, 7, sp[i], i);
-    if (s.hero && (q.n > 0 || s.phase === 'lost')) push(heroZ(sq, R, s.hero), 8, s.hero);
+    if (q.n > 0) for (let i = 0; i < sp.length; i++) push(specialSlot(s, sq, i, R, qx).z, 7, sp[i], i);
+    if (s.hero && (q.n > 0 || s.phase === 'lost')) push(heroDrawZ(s, sq, R), 8, s.hero);
     const nOrd = sortItems();
     badgeBody.left=Infinity; badgeBody.right=-Infinity; badgeBody.front=Infinity; badgeBody.rear=-Infinity;
     // 길가 소품은 먼저(가까운 나무가 게이트 숫자를 가리지 않게)

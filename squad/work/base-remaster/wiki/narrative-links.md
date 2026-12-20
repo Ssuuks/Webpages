@@ -99,6 +99,11 @@ C1-P01 10 · C1-P02 13 · C1-P03 14 · C1-P04 13 · C1-P05 11 · C1-P06 13 · �
 | [`br_cat_discover`](../../../assets/catalog/narrative-product.js#L26797) | [cat.md:43](../../../work/base-remaster/cast/cat.md#L43) | `after` `클리어 40` | 15 | `p03-office` | `clean:cat` · `clean:mungchi` · `fullbody.resident.vn.base` |
 | [`br_cat_sortie`](../../../assets/catalog/narrative-product.js#L27127) | [cat.md:1534](../../../work/base-remaster/cast/cat.md#L1534) | `card` `진입 45` · `클리어 44` | 8 | `town-lit` | `clean:mungchi` · `clean:cat` |
 
+### 쪽지와 마을 행정부
+
+- [쪽지](heroes/hero-cat.md) → [인물 정본의 마을 업무](../cast/cat.md#L7-L15) → [`c1p03_ep3`](../../../assets/catalog/narrative-product.js#L4761): C1 전역 L50(P03 내부 L15) **승리 후** 쪽지가 주민들과 배식·수비대 교대·경보를 조율하고 운영 모임을 ‘마을 행정부’라 부른다. [승인 장면](../../../lore/SCENARIO.md#L501-L529).
+- 정착지 주민으로 등장, 전투 동료로 획득, 마을에서 맡는 일, 실제 메뉴 해금은 서로 다르다. 이 장면은 메뉴·직책 슬롯·재화 등 새 시스템의 권한이 아니다. [마을 기능·해금·현재 분류](engine.md#마을-기능해금현재-분류).
+
 ## C1-P04 · 13개
 
 | 장면 ID → 제품 | 승인 원고 위치 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
