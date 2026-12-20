@@ -108,9 +108,9 @@ cases.extend([
 ])
 cases.extend([
     {"name": "p01-moru-hit-first", "scene": "join_fox", "sizes": all_sizes, "steps": [
-        {"text": "문이 열리자", "background": "p01-rest-stop", "actor": "fox", "first": True},
-        {"text": "원투 한 번에", "background": "p01-rest-stop", "actor": "fox"},
-        {"text": "다친 주민을 받쳤다", "background": "p01-rest-stop", "actor": "fox"},
+        {"text": "문이 열리자", "background": "p01-rest-stop", "actor": "fox", "first": True, "settle_motion": True},
+        {"text": "원투 한 번에", "background": "p01-rest-stop", "actor": "fox", "settle_motion": True, "motion_clip": True},
+        {"text": "다친 주민을 받쳤다", "background": "p01-rest-stop", "actor": "fox", "framing": "thigh"},
     ]},
     {"name": "mungchi-old-photo", "scene": "narrative-scene:br_mungchi_bond_02", "sizes": all_sizes, "steps": [
         {"text": "낡은 사진 한 장", "cg": "mungchi-bond02-old-photo", "fallback": "town-plaza", "count": 0, "first": True},
@@ -245,11 +245,25 @@ try:
                         expect(bg).to_have_js_property("complete", True)
                         assert f"story-{step['background']}.webp" in (bg.get_attribute("src") or ""), case["name"]
 
+                    if step.get("motion_clip"):
+                        motion = page.locator("#storyVN .vn-clip img")
+                        expect(motion).to_be_visible()
+                        expect(motion).to_have_js_property("complete", True)
+                        assert motion.evaluate("img => img.naturalWidth > 0"), case["name"]
+                        expect(stage).to_have_class(re.compile(r"\bvn-clip-on\b"))
+                    if step.get("settle_motion"):
+                        # Bounds describe the resting layout, not offsets during authored movement.
+                        stage.evaluate("node => Promise.allSettled(node.getAnimations({subtree:true}).filter(a=>a.playState==='running').map(a=>a.finished))")
+
                     actors = page.locator("#storyVN .vn-stage .vn-actor")
                     expected_actor = step.get("actor")
                     if expected_actor:
                         actor = page.locator(f'#storyVN .vn-actor[data-actor="{expected_actor}"]')
-                        expect(actor).to_be_visible()
+                        if step.get("motion_clip"):
+                            expect(actor).to_be_attached()
+                            expect(actor).to_be_hidden()
+                        else:
+                            expect(actor).to_be_visible()
                         expect(actor).to_have_js_property("complete", True)
                         assert actor.evaluate("img => img.naturalWidth > 0"), case["name"]
                         if step.get("file"):
@@ -259,7 +273,7 @@ try:
                         assert actors.count() == 0, case["name"]
                     assert page.locator('#storyVN .vn-actor[data-actor="cmd"]').count() == 0
                     assert actors.count() <= 2
-                    for actor in actors.all():
+                    for actor in ([] if step.get("motion_clip") else actors.all()):
                         box = actor.bounding_box()
                         assert box and box["y"] >= -1 and box["x"] < width and box["x"] + box["width"] > 0, (case["name"], width, box)
                         if actors.count() == 1:
