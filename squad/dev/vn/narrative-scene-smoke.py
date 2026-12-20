@@ -115,12 +115,12 @@ cases.extend([
     {"name": "mungchi-old-photo", "scene": "narrative-scene:br_mungchi_bond_02", "sizes": all_sizes, "steps": [
         {"text": "낡은 사진 한 장", "cg": "mungchi-bond02-old-photo", "fallback": "town-plaza", "count": 0, "first": True},
         {"text": "반짝이는 푸른 옷", "cg": "mungchi-bond02-old-photo", "fallback": "town-plaza", "count": 0, "caption": True},
-        {"text": "이게 언제였는진 모르겠어", "background": "town-plaza", "actor": "mungchi"},
-        {"text": "사인이 큼직하게 남았다", "background": "town-plaza", "actor": "mungchi"},
+        {"text": "이게 언제였는진 모르겠어", "background": "town-plaza", "actor": "mungchi", "framing": "upper"},
+        {"text": "사인이 큼직하게 남았다", "background": "town-plaza", "actor": "mungchi", "framing": "upper"},
     ]},
     {"name": "p06-empty-quiet", "scene": "narrative-scene:c1p06_empty_costume_after", "sizes": all_sizes, "steps": [
         {"text": "안은 비어 있었다", "cg": "p06-empty-costume", "fallback": "p06-plaza", "count": 0, "caption": True, "first": True},
-        {"text": "하하. 원래 없었나 봐", "background": "p06-plaza", "actor": "mungchi"},
+        {"text": "하하. 원래 없었나 봐", "background": "p06-plaza", "actor": "mungchi", "framing": "upper"},
         {"text": "나도 그 자리에 섰다", "background": "p06-plaza", "actor": "fox", "count": 2},
     ]},
     {"name": "l15-settlement-bag", "scene": "narrative-scene:p01_settlement", "sizes": all_sizes, "steps": [
@@ -133,7 +133,7 @@ cases.extend([
         {"text": "빨아 널어 둔 것을 발견한다", "cg": "p04-drying-cloth", "fallback": "p04-memorial", "count": 0, "first": True},
     ]},
     {"name": "p06-a-seat-awaits", "scene": "ending1", "sizes": all_sizes, "steps": [
-        {"text": "네 자리 비워 놨잖아", "background": "town-lit", "actor": "fox", "count": 1},
+        {"text": "네 자리 비워 놨잖아", "background": "town-lit", "actor": "fox", "count": 1, "framing": "thigh"},
         {"text": "내 앞에 의자 하나", "cg": "p06-empty-chair", "fallback": "town-lit", "count": 0, "caption": True},
         {"text": "따뜻한 그릇", "background": "town-lit", "actor": "mungchi", "count": 2},
     ]},
@@ -246,7 +246,17 @@ try:
                         box = actor.bounding_box()
                         assert box and box["y"] >= -1 and box["x"] < width and box["x"] + box["width"] > 0, (case["name"], width, box)
                         if actors.count() == 1:
-                            assert box["x"] >= -1 and box["x"] + box["width"] <= width + 1, (case["name"], width, box)
+                            shot = step.get("framing")
+                            if shot:
+                                # Intentional close shots center the portrait and clip its edges at the stage.
+                                expect(actor).to_have_class(re.compile(r"\bvn-" + re.escape(shot) + r"\b"))
+                                clip = stage.bounding_box()
+                                assert clip and stage.evaluate("el => getComputedStyle(el).overflowX") == "hidden"
+                                assert abs((box["x"] + box["width"] / 2) - (clip["x"] + clip["width"] / 2)) <= 1
+                                visible_w = min(box["x"] + box["width"], clip["x"] + clip["width"]) - max(box["x"], clip["x"])
+                                assert visible_w >= min(box["width"], clip["width"]) - 1
+                            else:
+                                assert box["x"] >= -1 and box["x"] + box["width"] <= width + 1, (case["name"], width, box)
                     if step.get("count") is not None:
                         expect(actors).to_have_count(step["count"])
                     if step.get("form"):
