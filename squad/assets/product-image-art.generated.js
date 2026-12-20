@@ -299,7 +299,6 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.assets.ui.buttons.button-primary-gold": "./assets/ui/buttons/button-primary-gold.png",
   "product.assets.ui.buttons.button-sortie-laurel": "./assets/ui/buttons/button-sortie-laurel.svg",
   "product.assets.ui.icons.icon-menu-campfire": "./assets/ui/icons/icon-menu-campfire.png",
-  "product.assets.ui.icons.icon-control-next-double": "./assets/ui/icons/icon-control-next-double.png",
   "product.assets.ui.icons.icon-menu-map": "./assets/ui/icons/icon-menu-map.png",
   "product.assets.ui.icons.icon-menu-settings": "./assets/ui/icons/icon-menu-settings.png",
   "product.assets.ui.icons.icon-site-headquarters-v01": "./assets/ui/icons/icon-site-headquarters-v01.png",

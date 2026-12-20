@@ -677,7 +677,6 @@ body #scrTown[data-static-village] .town-strip{
   align-items:center;gap:8px;padding:4px 6% 8px;margin:0 -6%;
   border-block:1px solid #d9ecff30;background:linear-gradient(90deg,transparent,#07182a99,transparent)
 }
-#scrTown[data-static-village][data-resume] .town-dock{grid-template-areas:"saved saved gear" "plan plan plan" "levels resume play";row-gap:4px}
 #scrTown[data-static-village] .town-plan{grid-area:plan;display:flex;align-items:center;gap:8px;margin:4px 0;min-height:28px;color:var(--ssd-text);font:700 14px/1.3 var(--ui-system-font);text-shadow:var(--ssd-shade)}
 #scrTown[data-static-village] .town-plan .town-leader{display:grid;place-items:center;width:28px;height:28px;flex:none;padding:0;border:0;border-radius:50%;background:#10233e;overflow:hidden;box-shadow:0 0 0 2px #f7ca6790}
 #scrTown[data-static-village] .town-op-btn{
@@ -687,23 +686,33 @@ body #scrTown[data-static-village] .town-strip{
 #scrTown[data-static-village] .town-op-btn[hidden]{display:none}
 #btnTownLevels{grid-area:levels}
 #btnTownGear{grid-area:gear}
-#btnTownResume{grid-area:resume}
 #scrTown[data-static-village] .town-op-icon{display:block;flex:none;width:25px;height:25px;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #010915aa)}
 #scrTown #btnTownLevels .town-op-icon{background-image:var(--product-assets-ui-icons-icon-menu-map)}
 #scrTown #btnTownGear .town-op-icon{background-image:var(--product-assets-ui-icons-icon-site-maintenance-v01)}
-#scrTown #btnTownResume .town-op-icon{background-image:var(--product-assets-ui-icons-icon-control-next-double)}
-#scrTown[data-static-village] #btnTownResume{color:var(--ssd-gold)}
-/* 이어할 판이 있을 때(SSD7): 정비는 위 줄 오른쪽으로 올라가 아이콘 옆 글자로, 그 자리에 이어하기 */
-#scrTown[data-static-village][data-resume] #btnTownGear{flex-direction:row;gap:6px;justify-self:end;min-height:44px;font-size:14px}
-#scrTown[data-static-village] .town-saved{
-  grid-area:saved;justify-self:start;display:flex;align-items:center;min-height:44px;padding:0;margin:0;background:none;border:0;
-  color:var(--ssd-muted);font:600 14px/1.2 var(--ui-system-font);white-space:pre;text-shadow:var(--ssd-shade)
+/* 이어할 판(SSD7): 출격 줄 위에 한 줄만 — 상태(흐린 글자) · 이어하기(금색 글자) · 포기. 기존 이어하기 카드와 같은 버튼·명령 */
+.resume-line{display:none}
+#scrTown[data-static-village] #townResumeSlot{order:0}
+#scrTown[data-static-village] #resumeCard{
+  display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;width:100%;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none
 }
-#scrTown[data-static-village] .town-saved[hidden]{display:none}
-/* 이어하기 카드(판 정보·포기)는 '관리 ›'를 눌렀을 때만 연다. 이어하기 명령은 아래 버튼이 맡는다 */
-#scrTown[data-static-village] #townResumeSlot{display:none}
-#scrTown[data-static-village][data-saved-open] #townResumeSlot{display:block}
-#scrTown[data-static-village] #resumeGo{display:none}
+#scrTown[data-static-village] #resumeCard[hidden]{display:none}
+#scrTown[data-static-village] #resumeCard>b,#scrTown[data-static-village] #resumeInfo{display:none}
+#scrTown[data-static-village] .resume-line{
+  display:block;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--ssd-muted);font:600 14px/1.2 var(--ui-system-font);text-shadow:var(--ssd-shade)
+}
+#scrTown[data-static-village] #resumeCard>.row{display:flex;flex:none;gap:4px;margin:0}
+#scrTown[data-static-village] :is(#resumeGo,#resumeDrop){
+  flex:none;width:auto;min-width:48px;min-height:44px;padding:0 6px;margin:0;background:none;border:0;border-radius:0;box-shadow:none;
+  font:700 14px/1.2 var(--ui-system-font);white-space:nowrap;text-shadow:var(--ssd-shade)
+}
+#scrTown[data-static-village] #resumeGo{color:var(--ssd-gold)}
+#scrTown[data-static-village] #resumeGo::after{content:" ›"}
+#scrTown[data-static-village] #resumeDrop{color:var(--ssd-muted);font-weight:600;font-size:13px}
+#scrTown[data-static-village] #resumeDrop[hidden]{display:none}
+#scrTown[data-static-village] #resumeConfirm{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:4px 0}
+#scrTown[data-static-village] #resumeConfirm[hidden]{display:none}
+#scrTown[data-static-village] #resumeConfirm .warn{font:600 13px/1.3 var(--ui-system-font)}
 #scrTown[data-static-village] #btnPlay{
   grid-area:play;position:relative;z-index:1;justify-self:end;display:flex;align-items:center;justify-content:center;width:100%;max-width:158px;min-width:0;aspect-ratio:414/156;min-height:48px;height:auto;margin:0;padding:0;
   border:0;border-radius:0;background:transparent var(--product-assets-ui-buttons-button-sortie-laurel) center/contain no-repeat;box-shadow:none;
@@ -736,4 +745,4 @@ body #scrTown[data-static-village] #townFacilityList{display:grid;grid-template-
 #townFacilityList [data-group="social"] .town-nav-icon{background-image:var(--product-assets-ui-icons-icon-menu-campfire)}
 #scrTown[data-static-village] #resumeCard{width:100%}
 /* 정착 전 홈(지역 선택)에는 새 줄을 보이지 않는다 */
-#scrTown[data-presettle] :is(.town-plan,.town-op-btn,.town-saved,.town-side){display:none!important}
+#scrTown[data-presettle] :is(.town-plan,.town-op-btn,.town-side){display:none!important}

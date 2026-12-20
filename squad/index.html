@@ -915,6 +915,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <div id="townResumeSlot"><div id="resumeCard" hidden>
       <b>작전 이어하기</b>
       <span class="muted" id="resumeInfo"></span>
+      <span class="resume-line" id="resumeLine"></span>
       <div class="row"><button id="resumeGo" class="btn primary">이어서 하기</button><button id="resumeDrop" class="btn small">포기</button></div>
       <div id="resumeConfirm" hidden class="stack">
         <span class="warn">이 판을 포기할까요? 진 판으로 기록돼요.</span>
@@ -936,11 +937,9 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <button id="btnNotes" class="town-menu-action" type="button"><b>패치 노트</b><small>v<span id="tVer"></span></small></button>
     </div>
     <div class="town-dock">
-      <button id="btnTownSaved" class="town-saved" type="button" aria-expanded="false" hidden></button>
       <p class="town-plan"><span class="town-leader" id="tLeaderFace" aria-hidden="true"><i class="hud-art hud-guard"></i></span><b id="townPlan"></b></p>
       <button id="btnTownLevels" class="town-op-btn" type="button"><i class="town-op-icon" aria-hidden="true"></i>지역</button>
       <button id="btnTownGear" class="town-op-btn" type="button"><i class="town-op-icon" aria-hidden="true"></i>정비</button>
-      <button id="btnTownResume" class="town-op-btn" type="button" hidden><i class="town-op-icon" aria-hidden="true"></i><span>이어하기</span></button>
       <button id="btnPlay" class="btn primary" data-focus><i class="hud-art hud-sortie" aria-hidden="true"></i><span><b>출격</b><small id="sortieLevel"><span id="tCycle" hidden></span>레벨 <span id="tPlayL">1</span></small></span></button>
       <nav class="town-shortcuts" aria-label="마을 바로가기">
         <button id="btnFacilities" class="town-shortcut" type="button" aria-expanded="false" aria-controls="townFacilities"><i class="hud-art hud-map" aria-hidden="true"></i>시설</button>

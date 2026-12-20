@@ -28,7 +28,7 @@ SCREEN_GROUPS = {
     "menus": ("landing", "settings", "log", "backup", "save", "levels", "card", "pause",
               "resume", "resume-drop", "hero", "tab-notice"),
     "rest": ("landing", "levels", "vn", "battle", "pick", "result",
-             "village", "village-resume", "village-resume-manage", "raid", "social", "admin", "vn-town", "operations"),
+             "village", "village-resume", "village-resume-drop", "raid", "social", "admin", "vn-town", "operations"),
 }
 FOCUS = SCREEN_GROUPS[os.getenv("UXP_GROUP", "rest")]
 
@@ -340,9 +340,7 @@ def scenario(browser, base, width, height, css=None):
         page.wait_for_function("window.__squad?.mode === 'title'", timeout=8000)
         clear_notices()
         page.locator("#scrTown[data-static-village]").wait_for(state="visible")
-        # Head shows the resume button on the dock; an older base shows the card.
-        page.wait_for_function("""() => [...document.querySelectorAll('#btnTownResume,#resumeCard')]
-          .some(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden')""", timeout=6000)
+        page.locator("#resumeCard").wait_for(state="visible", timeout=6000)
         page.wait_for_timeout(800)
         clear_notices()  # a boot/difficulty notice can open after the return
         try:
@@ -350,10 +348,10 @@ def scenario(browser, base, width, height, css=None):
         except PWTimeout:
             pass
         shot("village-resume", "#scrTown")
-        if visible("#btnTownSaved"):
-            tap("#btnTownSaved")  # '관리 ›' opens the existing resume card (info and give up)
-            page.locator("#resumeCard").wait_for(state="visible")
-            shot("village-resume-manage", "#scrTown")
+        if visible("#resumeDrop"):
+            tap("#resumeDrop")  # give-up asks first; nothing is abandoned here
+            page.locator("#resumeConfirm").wait_for(state="visible")
+            shot("village-resume-drop", "#scrTown")
     step("village-resume", village_resume)
     context.close()
 
