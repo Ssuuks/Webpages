@@ -412,7 +412,7 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
 test('approved narrative CGs resolve from the delivery ledger to one witnessed beat',()=>{
  const ledger=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
  const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.replace(/^narrative-scene:/,''),d.data]));
- const cases=[["p01_settlement", 0, "p01-settlement-bag", "town-plaza", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓았다"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-hq", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "빨아 널어 둔 것을 발견한다"], ["raid_form", 16, "p02-village-volunteers", "town-night", "scene.c1-p02.raid-form.village-volunteers.cg.main", "다른 주민들도 그 옆에 선다"]];
+ const cases=[["p01_settlement", 0, "p01-settlement-bag", "town-plaza", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓았다"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-hq", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "빨아 널어 둔 것을 발견한다"], ["raid_form", 16, "p02-village-volunteers", "town-night", "scene.c1-p02.raid-form.village-volunteers.cg.main", "그중 먼저 수비를 맡을 사람을 셌다"]];
  for(const [id,frame,slug,bg,key,text] of cases){
    const def=defs.get(id), picked=def.frames[frame];
    assert.match(picked.text,new RegExp(text),id);

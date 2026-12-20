@@ -133,7 +133,7 @@ cases.extend([
         {"text": "우리 아직 경비대 없지?", "background": "town-night", "actor": "mungchi", "count": 1},
         {"text": "주민 하나가 손을 들고 앞으로 나온다.", "background": "town-night", "actor": "resident", "count": 1},
         {"text": "저도 싸우겠습니다.", "background": "town-night", "actor": "resident", "count": 1},
-        {"text": "다른 주민들도 그 옆에 선다.", "cg": "p02-village-volunteers", "fallback": "town-night", "count": 0},
+        {"text": "여기저기서 손이 한꺼번에 올라왔다.", "cg": "p02-village-volunteers", "fallback": "town-night", "count": 0},
         {"text": "여덟, 아홉, 열", "cg": "p02-village-volunteers", "fallback": "town-night", "count": 0},
         {"text": "오늘부터 너희는 우리 마을 수비대야", "background": "town-night", "actor": "mungchi", "count": 1},
     ]},

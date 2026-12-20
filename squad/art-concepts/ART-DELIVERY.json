@@ -5879,7 +5879,7 @@
       ],
       "owner": "A2",
       "status": "READY",
-      "notes": "P02 지역 L5(전체 L20) 승리 뒤 밤 행렬 경보. 기존 첫 자원 지문·대사는 초상/배경만 사용. 다른 주민들이 함께 나서고 지휘관이 수비대원을 세는 기존 두 컷에 동일 CG 사용. 일반 주민 전체 인구가 아닌 자원 수비대원. 신규 인물·보상·수치·해금 없음. 예전 단독 삽화는 Git 이력으로 보존."
+      "notes": "P02 지역 L5(전체 L20) 승리 뒤 밤 행렬 경보. 첫 자원은 초상/배경만 사용하고 여러 줄의 주민이 함께 손을 드는 컷부터 지휘관의 셈까지 같은 집단 CG를 유지한다. 열 명은 먼저 수비를 맡는 인원, 화면에서 손을 든 사람 전부나 전체 인구가 아니다. 방어전 수치·선택·보상·해금 변경 없음."
     }
   ],
   "assets": [
@@ -31011,14 +31011,14 @@
       "owner": "A2",
       "sourceRef": {
         "path": "squad/work/base-remaster/narrative-intake.json",
-        "recordId": "raid_form / P02 주민들의 집단 자원 v1"
+        "recordId": "raid_form / 주민들이 우르르 자원 v2"
       },
       "file": {
         "path": "squad/assets/town/story-p02-village-volunteers.webp",
         "mime": "image/webp",
-        "bytes": 221758,
-        "sha256": "c7af100dbb930ee2a9abd648403061f9ccd35aee1f291593792d2838a10b64bd",
-        "gitBlobSha": "7dc73dda9c695dbae1ed4e9f7d6b3c3fc7ee752f",
+        "bytes": 265490,
+        "sha256": "0cbd358e84cf60f63c6ef5f6648fc720cb92a3ba053a725de497f63a71412237",
+        "gitBlobSha": "380cb6e2781f81a3ddd4219e27ba55ae04ba7c53",
         "width": 1439,
         "height": 810
       },
@@ -31042,10 +31042,11 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "https://github.com/Ssuuks/Webpages/pull/612",
-          "https://github.com/Ssuuks/Webpages/blob/01742b8b823902bd26911dc2fa9693c49c456b84/squad/assets/town/story-p02-first-volunteer.webp"
+          "https://github.com/Ssuuks/Webpages/blob/01742b8b823902bd26911dc2fa9693c49c456b84/squad/assets/town/story-p02-first-volunteer.webp",
+          "https://github.com/Ssuuks/Webpages/commit/c086cf9e1850b3309e98ad60abf9edfabca78e7c"
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "notes": "2026-12-20 사용자 방향. 한 사람이 손을 들 때는 삽화를 쓰지 않고, 주민들이 함께 손을 드는 순간부터 지휘관이 수비대원을 세는 대사까지 같은 CG를 유지한다. 현행 대사·결과·가드 보존, #612 검토 브랜치 한정."
+        "notes": "2026-12-20 사용자 후속 지시. 마을 주민 앞뒤 줄의 손이 한꺼번에 올라오는 장면을 강조한다. 화면의 군중 수와 먼저 수비를 맡는 10명은 구분하며, 첫 자원은 기존 초상만 사용한다. #612 검토 브랜치 한정."
       }
     }
   ],

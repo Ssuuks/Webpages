@@ -2627,7 +2627,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p02_chief",
-    "source": "lore/SCENARIO.md:278 #06aaccff3e627200",
+    "source": "lore/SCENARIO.md:278 #04f2d9b1239ee5b8",
     "data": {
       "title": "촌장 취임",
       "trigger": "after",
@@ -2743,7 +2743,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p02_familiar_face",
-    "source": "lore/SCENARIO.md:278 #06aaccff3e627200",
+    "source": "lore/SCENARIO.md:278 #04f2d9b1239ee5b8",
     "data": {
       "title": "낯익은 얼굴",
       "trigger": "after",
@@ -2896,7 +2896,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:raid_form",
-    "source": "lore/SCENARIO.md:278 #06aaccff3e627200",
+    "source": "lore/SCENARIO.md:278 #04f2d9b1239ee5b8",
     "data": {
       "title": "raid_form",
       "trigger": "after",
@@ -3163,7 +3163,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "다른 주민들도 그 옆에 선다. 지휘관이 자원한 수비대원을 센다.",
+          "text": "여기저기서 손이 한꺼번에 올라왔다. 그중 먼저 수비를 맡을 사람을 셌다.",
           "visual": {
             "background": "town-night",
             "cg": "p02-village-volunteers",
