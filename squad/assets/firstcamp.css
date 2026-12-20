@@ -187,8 +187,8 @@
   padding:var(--camp-pad); text-align:center;
 }
 [data-camp] .town-visit-list {
-  width:max-content; max-width:100%; min-width:0; flex-wrap:nowrap; overflow-x:auto;
-  pointer-events:auto; scrollbar-width:none;
+  width:max-content; max-width:100%; min-width:0; flex-wrap:wrap;
+  pointer-events:auto;
 }
 [data-camp] .town-visit-list button {
   flex:none; min-height:44px; font:700 13px/1.2 var(--body);

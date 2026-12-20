@@ -555,15 +555,14 @@
 
 #scrHero .hero-list, #scrPet .hero-list {
   display: grid;
-  grid-auto-flow: column;
-  grid-template-columns: none;
-  grid-auto-columns: clamp(69px, 20%, 89px);
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fit,minmax(72px,1fr));
   margin: 6px 0 12px;
   padding: 3px 2px 7px;
   gap: 6px;
-  overflow-x: auto;
-  touch-action: pan-x;
-  overscroll-behavior-x: contain;
+  overflow-y: auto;
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
   scrollbar-width: thin;
   scrollbar-color: #a87c6f #251e2b;
 }

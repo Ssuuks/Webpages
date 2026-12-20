@@ -839,7 +839,7 @@ async function talkToVisitor(id) {
 }
 function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; renderLevels(); show('scrLevels'); armHistory(); }
 let heroTab = 'hero';
-function openHero(tab = 'hero', id = data.deck.lead, details = false) { sfx.click(); mode = 'hero'; heroTab = tab; heroPickFromCard = false; matesView.setView(id); trainingView.setView(id, details); renderHero(); show('scrHero'); armHistory(); }
+function openHero(tab = 'hero', id = data.deck.lead, details = false, slot) { sfx.click(); mode = 'hero'; heroTab = tab; heroPickFromCard = false; matesView.setView(id); trainingView.setView(id, details, slot); renderHero(); show('scrHero'); armHistory(); }
 function openUpg(only = '') { if (presettled()) { sfx.deny(); toast('첫 마을 정착 뒤에 강화할 수 있어요'); return; } sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
 function openPet() { sfx.click(); mode = 'pet'; renderPet(); show('scrPet'); armHistory(); }
 /* BT-C: 첫 정착(P01 L15) 전에는 마을이 없다 — 레벨 선택 · 영웅 편성만 연다(꾸미기 · 시설 · 수비대 등은 정착 뒤) */
@@ -1075,7 +1075,7 @@ const trainingView = createTrainingView({
   short: (n) => (n >= 100000 ? fmtN(n) : Number(n).toLocaleString('ko')),
   buyUpgrade: (u) => { const lv = upgInfo(u).lv; buyUpgrade('raise-upgrade', u.id, () => { const cur = upgInfo(u); return cur.lv === lv && cur.canBuy; }); },
   ammoName: () => ammoName(ammoForRun(false)), gunName: () => GUNS[gunForRun()]?.name ?? '', stars: () => totalStars(data),
-  openTab: (tab, id, details) => tab === 'hero' ? openHero('hero', id || data.deck.lead, details) : openUpg(tab === 'ammo' ? 'ammo' : ''),
+  openTab: (tab, id, details, slot) => tab === 'hero' ? openHero('hero', id || data.deck.lead, details, slot) : openUpg(tab === 'ammo' ? 'ammo' : ''),
   goHome: () => goTitle(true),
   refresh: () => { if (mode === 'hero') renderHero(); else if (mode === 'upg') renderUpg(); renderTitle(); },
 });
@@ -1446,15 +1446,8 @@ function petsForRun() {
 const petForRun = () => petsForRun()[0] || null;
 /* 이 판의 덱(대장 → 지원 차례) — 판 상태에서 읽는다(이어하기에도 같다) */
 const deckOfRun = (st) => [...(st && st.hero ? [st.hero.id] : []), ...petsOf(st).map((p) => p.id)];
-/* 지원 칸에 넣거나 뺀다(칸이 차 있으면 false) */
-/* 편성 · 탄 · 총 고르기는 M02 명령(확정된 뒤 다시 그린다) */
-async function togglePet(id) {
-  if (!data.deck.sup.includes(id) && data.deck.sup.length >= data.pets.slots) return { ok: false, full: true };
-  return ownerAct('M02', { type: 'toggle-support', id: 'mate:' + id });
-}
 const setAmmo = (endless, id) => ownerAct('M02', { type: 'set-ammo', mode: endless ? 'endless' : 'campaign', id: id ? 'roster-ammo:' + id : null });
 const setGun = (id) => ownerAct('M02', { type: 'set-gun', id: 'roster-gun:' + id });
-const setLeadNow = (id) => (data.deck.lead === id ? { ok: true } : ownerAct('M02', { type: 'set-lead', id: 'mate:' + id }));
 /* 탄종(ARSENAL.md 3절): 고른 탄종이 지금 모은 별로 열려 있으면 그 id, 아니면 ''(보통탄) */
 /* 캠페인(data.ammo.sel)과 무한모드(data.ammo.selE)는 따로 고른다 — 무한모드 전용 탄(24절)은 무한모드 준비 화면에만 나온다 */
 const ammoLockLabel = (id, A) => ammoUnlockRegion(id) ? `이후 진행에서 해금` : `★ ${A.stars}개`;
@@ -2434,45 +2427,16 @@ function supplyNow(U = endlessUnlocksNow()) {
 function openLoad() {
   mode = 'load';
   loadSection = '';
+  trainingView.resetSortie();
   renderLoad();
   show('scrLoad');
-  $('ldTabs').scrollLeft = 0;
   $('ldPanels').scrollTop = 0;
-  watchLoadScroll();
+  trainingView.track($('ldPanels'));
   armHistory();
-}
-// 모바일에서 기본 스크롤바가 사라져도 목록의 위치와 남은 가장자리를 표시한다.
-let loadResize;
-function syncLoadTrack(el, size, total, offset) {
-  const frame = el.parentElement;
-  const range = total - size;
-  const active = size > 0 && range > 1;
-  frame.classList.toggle('has-scroll', active);
-  frame.classList.toggle('has-before', active && offset > 1);
-  frame.classList.toggle('has-after', active && offset < range - 1);
-  if (!active) return;
-  const thumb = Math.max(0.08, size / total);
-  const progress = Math.max(0, Math.min(1, offset / range));
-  frame.style.setProperty('--ld-size', thumb * 100 + '%');
-  frame.style.setProperty('--ld-start', progress * (1 - thumb) * 100 + '%');
-}
-function watchLoadScroll() {
-  const tabs = $('ldTabs'), panels = $('ldPanels');
-  const sync = () => {
-    syncLoadTrack(tabs, tabs.clientWidth, tabs.scrollWidth, tabs.scrollLeft);
-    syncLoadTrack(panels, panels.clientHeight, panels.scrollHeight, panels.scrollTop);
-  };
-  if (!loadResize) {
-    loadResize = new ResizeObserver(sync);
-    for (const el of [tabs, panels, ...panels.children]) loadResize.observe(el);
-    tabs.addEventListener('scroll', sync, {passive:true});
-    panels.addEventListener('scroll', sync, {passive:true});
-  }
-  sync();
 }
 // hidden은 해금 조건 전용으로 두고 선택한 항목만 표시한다.
 let loadSection = '';
-const loadSections = { ldHeroWrap:'영웅', ldAmmoWrap:'탄종', ldPetWrap:'지원', ldGunWrap:'무기', ldSupWrap:'보급' };
+const loadSections = { ldHeroWrap:'편성', ldAmmoWrap:'탄종', ldGunWrap:'무기', ldSupWrap:'보급' };
 function renderLoadTabs() {
   const tabs = $('ldTabs');
   const available = Object.keys(loadSections).filter(id => !$(id).hidden);
@@ -2495,13 +2459,11 @@ function renderLoadTabs() {
 }
 function selectLoadSection(id) {
   loadSection = id;
+  $('ldFormation').hidden = id !== 'ldHeroWrap';
   for (const button of $('ldTabs').children) {
     const panel = button.getAttribute('aria-controls');
     button.setAttribute('aria-pressed', String(panel === id));
     $(panel).classList.toggle('ld-current', panel === id);
-    if (panel === id && button.offsetWidth) {
-      button.scrollIntoView({block:'nearest', inline:'nearest'});
-    }
   }
 }
 function loadLabel(name, detail) {
@@ -2537,15 +2499,11 @@ function renderLoad() {
   // 영웅
   const heroes = LEAD_IDS.filter((id) => ownedHero(id));
   const heroOk = endless || runCycle > 1 || (run && run.L >= UNLOCK.hero);
-  $('ldHeroWrap').hidden = !heroOk || !heroes.length;
-  const hl = $('ldHero'); hl.textContent = '';
-  for (const id of heroes) hl.appendChild(ldOpt(data.deck.lead === id, loadLabel(HEROES[id].name, `Lv.${ownedHero(id)} · ${HEROES[id].skill.name}`), formationFaceEl(id, 1), () => setLeadNow(id)));
-  // 지원(열린 칸만큼) — 성 ◆
-  const pets = petOpen() ? SUP_IDS.filter((id) => canSup(data, id) && id !== data.deck.lead) : [];
-  $('ldPetWrap').hidden = !pets.length;
-  $('ldPetN').textContent = `${data.deck.sup.length}/${data.pets.slots}`;
-  const pl = $('ldPet'); pl.textContent = '';
-  for (const id of pets) pl.appendChild(ldOpt(data.deck.sup.includes(id), `${PETS[id].name} ${'◆'.repeat(data.mates[id].star)}`, formationFaceEl(id, 1), async () => { const r = await togglePet(id); if (r.full) toast(`지원 칸은 ${data.pets.slots}칸이에요 — 하나를 빼고 넣어요`); return r.full ? null : r; }));
+  const canPickLead = heroOk && heroes.length > 0;
+  $('ldHeroWrap').hidden = !canPickLead && !(petOpen() && SUP_IDS.some(id => canSup(data, id)));
+  if (!$('ldHeroWrap').hidden) {
+    trainingView.sortie($('ldFormation'), $('ldHero'), canPickLead, renderLoad);
+  }
   // 탄종(캠페인 넷 · 무한모드 일곱)
   $('ldStars').textContent = `★ ${stars}`;
   const al = $('ldAmmo'); al.textContent = '';

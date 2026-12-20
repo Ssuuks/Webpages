@@ -1,11 +1,44 @@
 /* SSD7 훈련소(#613 3단계): 마을에서 연 훈련소 탭(부대 현황 · 영웅 편성 · 부대 강화)의 표시 계층.
-   상태는 읽기만 하고, 바꾸는 일은 기존 명령(M02 raise-lead · set-lead · toggle-support · buy-slot, 강화 구매)과
+   상태는 읽기만 하고, 바꾸는 일은 기존 명령(M02 raise-lead · set-lead · set-support · buy-slot, 강화 구매)과
    기존 화면 이동(openBuilding)으로만 한다. 새 저장 · 규칙 · 라우터 없음. 바깥 글자는 textContent로만 넣는다. */
 export function createTrainingView(ctx) {
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const icon = k => { const i = el('i', 'ssd-icon ssd-icon-' + k); i.setAttribute('aria-hidden', 'true'); return i; };
   let busy = false, view = '', showAbilities = false;
 
+  // 공통 세로 목록. 자식 크기 변화와 화면 회전에도 스크롤 위치를 다시 계산한다.
+  const watchers = new WeakMap();
+  function track(el) {
+    if (watchers.has(el)) return watchers.get(el).sync();
+    const frame = el.parentElement;
+    const sync = () => {
+      const range = el.scrollHeight - el.clientHeight;
+      const active = el.clientHeight > 0 && range > 1;
+      frame.classList.toggle('has-scroll', active);
+      frame.classList.toggle('has-before', active && el.scrollTop > 1);
+      frame.classList.toggle('has-after', active && el.scrollTop < range - 1);
+      if (!active) return;
+      const thumb = Math.max(.08, el.clientHeight / el.scrollHeight);
+      const progress = Math.max(0, Math.min(1, el.scrollTop / range));
+      frame.style.setProperty('--ld-size', thumb * 100 + '%');
+      frame.style.setProperty('--ld-start', progress * (1 - thumb) * 100 + '%');
+    };
+    const observer = new ResizeObserver(sync);
+    for (const child of [el, ...el.children]) observer.observe(child);
+    el.addEventListener('scroll', sync, {passive:true});
+    watchers.set(el, {observer, sync});
+    sync();
+  }
+  function scrollBody(box) {
+    const frame = el('div', 'ld-window ld-list');
+    const scroll = el('div', 'ssd-scroll');
+    const body = el('div', 'ssd-body');
+    scroll.append(body);
+    frame.append(scroll);
+    box.append(frame);
+    track(scroll);
+    return body;
+  }
   function host(screenId) {
     const sheet = document.getElementById(screenId)?.querySelector('.sheet');
     if (!sheet) return null;
@@ -29,12 +62,6 @@ export function createTrainingView(ctx) {
     if (right != null) { const end = el('span', 'ssd-end'); if (typeof right === 'string') end.textContent = right; else end.append(right); r.append(end); }
     return r;
   }
-  /* 옆으로 넘기는 줄에서 그 칸이 보이게 — 가로만 움직여 세로 스크롤은 그대로 둔다 */
-  const showInRow = (rowEl, item) => {
-    const a = item.getBoundingClientRect().left - rowEl.getBoundingClientRect().left + rowEl.scrollLeft, b = a + item.offsetWidth;
-    if (a < rowEl.scrollLeft) rowEl.scrollLeft = a - 8;
-    else if (b > rowEl.scrollLeft + rowEl.clientWidth) rowEl.scrollLeft = b - rowEl.clientWidth + 8;
-  };
   const price = n => { const p = el('span', 'ssd-price'); p.append(el('i', 'hud-art hud-coins'), ctx.ko(n)); return p; };
   const face = id => { const f = el('span', 'ssd-face'); const c = ctx.faceEl(id, 2); if (c) f.append(c); return f; };
   async function act(command) {
@@ -42,7 +69,7 @@ export function createTrainingView(ctx) {
     busy = true;
     let r;
     try { r = await ctx.roster(command); } finally { busy = false; }
-    if (r?.ok) ctx.sfx.buy?.(); else if (r && !r.storage) { ctx.sfx.deny(); if (r.why) ctx.toast(r.why); }
+    if (r?.ok) ctx.sfx.buy?.(); else if (r && !r.storage) { ctx.sfx.deny(); ctx.toast(r.why || '현재 상태를 다시 확인해 주세요.'); }
     ctx.refresh();
     return r || { ok: false };
   }
@@ -79,11 +106,12 @@ export function createTrainingView(ctx) {
     }
     const n = ctx.slots();
     if (n) {
-      // 지원은 한 줄: 칸 수만큼 작은 얼굴(빈 칸은 테두리), 후반 3칸에도 길이가 그대로
-      const faces = el('span', 'ssd-faces');
-      for (let i = 0; i < n; i++) { const id = d.deck.sup[i]; faces.append(id ? face(id) : el('span', 'ssd-face ssd-empty')); }
-      const names = d.deck.sup.map(x => M[x]?.name).filter(Boolean).join(' · ');
-      list.append(row({ lead: faces, title: `지원 ${d.deck.sup.length}/${n}`, desc: names || '지원 선택', right: '변경', cls: 'ssd-sup', onClick: () => ctx.openTab('hero', d.deck.sup[0] || lead) }));
+      const supports = el('div', 'ssd-slots ssd-supports');
+      for (let i = 1; i <= n; i++) {
+        const member = memberAt(d, i);
+        supports.append(slotButton(i, member, () => ctx.openTab('hero', member || lead, false, i)));
+      }
+      list.append(supports);
     }
     // 시안처럼 출격 총 이름(기관단총·산탄총·소총, 출격 화면에서 고름) 아래에 탄종
     list.append(row({ lead: icon('gear'), title: ctx.gunName?.() || '탄종', desc: ctx.ammoName(), right: '정비', onClick: () => ctx.openTab('ammo') }));
@@ -100,11 +128,97 @@ export function createTrainingView(ctx) {
     if (lead && ctx.HEROES[lead]) { box.append(el('h3', 'ssd-band', '대장 효과')); box.append(abilities(lead)); }
   }
 
-  /* 영웅 편성: 고른 영웅 전신 → 얼굴 줄 → 대장 강화 · 지원 편성 → 대장 임명 / 편성 완료 */
+  // 출격과 훈련소가 같은 편성 순서와 자격 검사를 사용한다. 0은 대장, 1부터 지원.
+  let trainingSlot = 0, sortieSlot = 0;
+  function memberAt(d, slot) {
+    if (slot === 0) return d.deck.lead;
+    return d.deck.sup[d.deck.positions ? d.deck.positions.indexOf(slot - 1) : slot - 1];
+  }
+  function supportNumber(d, id) {
+    const index = d.deck.sup.indexOf(id);
+    return (d.deck.positions?.[index] ?? index) + 1;
+  }
+  function slotButton(i, member, onClick) {
+    const button = el('button', 'ssd-slot');
+    button.type = 'button';
+    button.dataset.slot = i;
+    button.append(el('span', '', i ? '지원 ' + i : '대장'),
+      member ? face(member) : el('span', 'ssd-empty', '+'),
+      el('b', '', member ? ctx.MATES[member].name : '빈 칸'));
+    button.addEventListener('click', onClick);
+    return button;
+  }
+  function rosterPicker(head, choices, slot, onSlot, onPick, leadOpen = true) {
+    const d = ctx.data(), slots = el('div', 'ssd-slots');
+    const current = memberAt(d, slot);
+    for (let i = leadOpen ? 0 : 1; i <= ctx.slots(); i++) {
+      const member = memberAt(d, i);
+      const button = slotButton(i, member, () => { if (!busy) { ctx.sfx.click(); onSlot(i); } });
+      button.setAttribute('aria-pressed', String(slot === i));
+      slots.append(button);
+    }
+    head.append(slots);
+    for (const x of ctx.MATE_IDS) {
+      if (slot ? !ctx.canSup(d, x) || x === d.deck.lead : !ctx.canLead(d, x)) continue;
+      const other = supportNumber(d, x);
+      const reason = ctx.isAway(d, x) ? '파견 중' : slot && other && other !== slot ? '지원 ' + other : '';
+      const b = el('button', 'ssd-pick');
+      b.type = 'button';
+      b.dataset.mate = x;
+      b.disabled = !!reason;
+      b.setAttribute('aria-pressed', String(x === current));
+      b.append(face(x), el('b', '', ctx.MATES[x].name),
+        el('small', '', reason || (x === current ? '편성 중' : slot ? '★ ' + d.mates[x].star : 'Lv.' + ctx.heroLv(d, x))));
+      b.addEventListener('click', () => { if (!busy) onPick(x); });
+      choices.append(b);
+    }
+    if (!choices.childElementCount) choices.append(el('p', 'ssd-hint', '편성할 동료가 없어요.'));
+  }
+  function change(slot, id, current) {
+    if (!slot) return {type:'set-lead', id:'mate:' + id};
+    return {type:'set-support', slot:slot - 1,
+      previous:current ? 'mate:' + current : null, id:id ? 'mate:' + id : null};
+  }
+  function sortie(head, choices, leadOpen, redraw) {
+    head.replaceChildren();
+    choices.replaceChildren();
+    if (sortieSlot > ctx.slots()) sortieSlot = 0;
+    if (!leadOpen) sortieSlot = Math.max(1, sortieSlot);
+    const slot = sortieSlot, current = memberAt(ctx.data(), slot);
+    const select = async id => {
+      if (id === current || busy) return;
+      busy = true;
+      try {
+        const result = await ctx.roster(change(slot, id, current));
+        if (result.ok) {
+          ctx.sfx.click();
+        } else if (!result.storage) ctx.toast(result.why || '편성을 다시 확인해 주세요.');
+        redraw();
+      } finally { busy = false; }
+    };
+    rosterPicker(head, choices, slot, i => {
+      sortieSlot = i;
+      redraw();
+      choices.closest('#ldPanels').scrollTop = 0;
+    }, select, leadOpen);
+    const line = el('div', 'ssd-choice-info');
+    const skill = current && (slot ? ctx.combatNotes(ctx.data(), current)?.support : ctx.HEROES[current]?.skill?.name);
+    line.append(el('span', '', skill || (slot ? '지원 동료 선택' : '대장 선택')));
+    if (slot && current) {
+      const remove = el('button', 'ssd-link', '빼기');
+      remove.type = 'button';
+      remove.addEventListener('click', () => select(null));
+      line.append(remove);
+    }
+    head.append(line);
+  }
   function formation(box) {
     const d = ctx.data(), M = ctx.MATES;
     const available = ctx.MATE_IDS.filter(id => ctx.joined(d, id));
     if (!available.includes(view)) view = available.includes(d.deck.lead) ? d.deck.lead : available[0];
+    const n = ctx.slots();
+    if (trainingSlot > n) trainingSlot = 0;
+    const slot = trainingSlot, current = memberAt(d, slot);
     const id = view;
     if (!id) { box.append(el('p', 'ssd-hint', '아직 합류한 동료가 없어요.')); return; }
     const isLead = d.deck.lead === id, inSup = d.deck.sup.includes(id), away = ctx.isAway(d, id);
@@ -118,36 +232,46 @@ export function createTrainingView(ctx) {
     // 시안처럼 이름 아래에는 대표 스킬 이름만, 성장 유형 설명은 상세 보기에서
     const skillName = ctx.HEROES[id]?.skill?.name;
     if (skillName) text.append(el('p', 'ssd-hint', skillName));
-    if (ctx.HEROES[id]) {
-      const more = el('button', 'ssd-link', showAbilities ? '상세 닫기 ‹' : '상세 보기 ›');
+    {
+      const more = el('button', 'ssd-link', showAbilities ? '상세 닫기 ‹' : '상세 · 강화 ›');
       more.type = 'button';
-      more.addEventListener('click', () => { ctx.sfx.click(); showAbilities = !showAbilities; render('scrHero', 'hero'); });
+      more.addEventListener('click', () => { ctx.sfx.click(); showAbilities = !showAbilities; box.querySelector('.ssd-scroll').scrollTop = 0; render('scrHero', 'hero'); });
       text.append(more);
     }
     gallery.append(text);
-    box.append(gallery);
-    if (showAbilities) box.append(abilities(id));
-    const roster = el('div', 'ssd-roster');
-    for (const x of available) {
-      const b = el('button', 'ssd-pick');
-      b.type = 'button';
-      b.setAttribute('aria-pressed', String(x === id));
-      b.append(face(x), el('span', '', M[x].name));
-      b.addEventListener('click', () => { ctx.sfx.click(); view = x; render('scrHero', 'hero'); });
-      roster.append(b);
+    const fixed = el('div', 'ssd-fixed');
+    const choices = el('div', 'ssd-choices');
+    const refresh = () => render('scrHero', 'hero');
+    rosterPicker(fixed, choices, slot, i => {
+      box.querySelector('.ssd-scroll').scrollTop = 0;
+      trainingSlot = i;
+      view = memberAt(d, i) || available.find(x => x !== d.deck.lead && ctx.canSup(d, x) && !d.deck.sup.includes(x) && !ctx.isAway(d, x));
+      showAbilities = false;
+      refresh();
+    }, x => { ctx.sfx.click(); view = x; refresh(); });
+    if (id !== current) {
+      const preview = [...choices.children].find(b => b.dataset.mate === id);
+      preview?.classList.add('ssd-preview');
     }
-    box.append(roster);
-    // 시안의 얼굴 줄 아래 금색 줄: 동료가 많아(후반 10명 이상) 옆으로 넘길 때 어디쯤인지
-    const track = el('div', 'ssd-track'); track.append(el('i'));
-    box.append(track);
-    const syncTrack = () => {
-      const max = roster.scrollWidth - roster.clientWidth;
-      track.hidden = max <= 1;
-      track.style.setProperty('--ssd-view', String(roster.clientWidth / Math.max(1, roster.scrollWidth)));
-      track.style.setProperty('--ssd-at', String(max > 0 ? roster.scrollLeft / max : 0));
-    };
-    roster.addEventListener('scroll', syncTrack, { passive: true });
-    requestAnimationFrame(() => { const p = roster.querySelector('[aria-pressed="true"]'); if (p) showInRow(roster, p); syncTrack(); });
+    fixed.append(gallery);
+    const remove = slot && current === id;
+    const label = remove ? '지원 빼기' : slot ? '지원 ' + slot + ' 임명' : isLead ? '편성 완료' : '대장 임명';
+    const main = el('button', 'ssd-assign', label);
+    main.type = 'button';
+    main.disabled = busy || (!remove && (away || (slot ? isLead || inSup || !ctx.canSup(d,id) : !ctx.canLead(d,id))));
+    main.addEventListener('click', async () => {
+      if (!slot && isLead) { ctx.sfx.click(); ctx.goHome(); return; }
+      const result = await act(change(slot, remove ? null : id, current));
+      if (result.ok && slot) {
+        view = memberAt(ctx.data(), trainingSlot) || id;
+        refresh();
+      }
+    });
+    gallery.append(main);
+    box.append(fixed);
+    const lower = scrollBody(box);
+    if (!showAbilities) lower.append(choices);
+    else lower.append(abilities(id));
     const list = el('div', 'ssd-list');
     if (ctx.canLead(d, id)) {
       const lv = ctx.heroLv(d, id), lim = ctx.heroLimit(), cap = lim.cap;
@@ -158,29 +282,13 @@ export function createTrainingView(ctx) {
           onClick: () => { if (d.coins < cost) { ctx.sfx.deny(); return; } act({ type: 'raise-lead', id: 'mate:' + id }); } }));
       }
     }
-    const n = ctx.slots();
-    if (isLead && n) {
-      // 시안: 대장 화면에서 지원 편성 줄 — 지금 지원을 보여 주고, 누르면 지원으로 넣을 동료 쪽으로 넘긴다
-      const names = d.deck.sup.map(x => M[x]?.name).filter(Boolean).join(' · ');
-      const next = available.find(x => x !== id && ctx.canSup(d, x));
-      list.append(row({ lead: icon('crew'), title: '지원 편성', desc: names || '지원 선택', right: '›', disabled: !next, cls: 'ssd-sup',
-        onClick: () => { ctx.sfx.click(); view = d.deck.sup[0] || next; render('scrHero', 'hero'); } }));
-    }
-    if (ctx.canSup(d, id) && !isLead) {
-      const full = d.deck.sup.length >= n;
-      const desc = inSup ? `지원 중 · ${d.deck.sup.length}/${n}` : away ? '파견 중이라 편성할 수 없어요' : !n ? '지원 칸이 잠겨 있어요' : full ? `지원 칸이 찼어요 · ${d.deck.sup.length}/${n}` : `지원 칸 ${d.deck.sup.length}/${n}`;
-      list.append(row({ lead: icon('crew'), title: '지원 편성', desc, right: inSup ? '빼기' : '넣기', disabled: !inSup && (away || !n || full),
-        onClick: () => act({ type: 'toggle-support', id: 'mate:' + id }) }));
-    }
     const nextSlot = ctx.petOpen() && n < ctx.PET_SLOTS.length ? ctx.PET_SLOTS[n] : 0;
     if (nextSlot) list.append(row({ lead: icon('crew'), title: '지원 칸 열기', desc: `지원 칸 ${n} → ${n + 1}`, right: price(nextSlot), disabled: d.coins < nextSlot,
       onClick: () => { if (d.coins < nextSlot) { ctx.sfx.deny(); return; } act({ type: 'buy-slot' }); } }));
-    if (list.childElementCount) box.append(list);
-    const main = el('button', 'ssd-primary', isLead ? '편성 완료' : away ? '파견 중 · 대장 불가' : '대장 임명');
-    main.type = 'button';
-    main.disabled = busy || (!isLead && (away || !ctx.canLead(d, id)));
-    main.addEventListener('click', () => { if (isLead) { ctx.sfx.click(); ctx.goHome(); } else act({ type: 'set-lead', id: 'mate:' + id }); });
-    box.append(main);
+    if (list.childElementCount) {
+      if (showAbilities) lower.prepend(list);
+      else if (nextSlot) lower.append(list.lastElementChild);
+    }
   }
 
   /* 부대 강화: 공방 그림, 항목 아이콘 · 단계 · 오른쪽 가격(구매는 기존 buyUpgrade) */
@@ -228,6 +336,9 @@ export function createTrainingView(ctx) {
   function render(screenId, tab) {
     const box = host(screenId);
     if (!box) return;
+    const old = box.querySelector('.ssd-scroll');
+    watchers.get(old)?.observer.disconnect();
+    const top = box.dataset.tab === tab ? old?.scrollTop || 0 : 0;
     box.replaceChildren();
     const screen = document.getElementById(screenId);
     wallet(screen, screen?.dataset.villageGroup === 'training');
@@ -236,11 +347,16 @@ export function createTrainingView(ctx) {
     screen?.toggleAttribute('data-ssd-train', on);
     if (!on) return;
     box.dataset.tab = tab;
-    // 후반에 탭이 늘어 좁은 화면을 넘으면(연구 등) 고른 탭이 보이게
-    requestAnimationFrame(() => { const t = screen?.querySelector('.village-tab-list>[aria-current="page"]'); if (t) showInRow(t.parentElement, t); });
-    if (tab === 'status') status(box);
+    if (tab === 'status') status(scrollBody(box));
     else if (tab === 'hero') formation(box);
-    else upgrades(box);
+    else upgrades(scrollBody(box));
+    const scroll = box.querySelector('.ssd-scroll');
+    if (scroll) scroll.scrollTop = top;
   }
-  return { render, setView(id, details = false) { view = id; showAbilities = details; } };
+  return { render, sortie, track, resetSortie() { sortieSlot = 0; },
+    setView(id, details = false, slot) {
+      trainingSlot = slot ?? supportNumber(ctx.data(), id);
+      view = id;
+      showAbilities = details;
+    } };
 }
