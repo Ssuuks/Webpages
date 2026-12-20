@@ -3136,8 +3136,14 @@ export const productNarrativeDefinitions=()=>([
           "text": "주민 하나가 손을 들고 앞으로 나온다.",
           "visual": {
             "background": "town-night",
-            "cg": "p02-first-volunteer",
-            "actors": []
+            "actors": [
+              {
+                "who": "resident",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal",
+                "slot": "center"
+              }
+            ]
           }
         },
         {
@@ -3160,6 +3166,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "다른 주민들도 그 옆에 선다. 지휘관이 자원한 수비대원을 센다.",
           "visual": {
             "background": "town-night",
+            "cg": "p02-village-volunteers",
             "actors": []
           }
         },
@@ -3168,6 +3175,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "“…여덟, 아홉, 열.”",
           "visual": {
             "background": "town-night",
+            "cg": "p02-village-volunteers",
             "actors": []
           }
         },

@@ -2937,8 +2937,14 @@
         },
         {
           "background": "town-night",
-          "cg": "p02-first-volunteer",
-          "actors": []
+          "actors": [
+            {
+              "who": "resident",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal",
+              "slot": "center"
+            }
+          ]
         },
         {
           "background": "town-night",
@@ -2953,10 +2959,12 @@
         },
         {
           "background": "town-night",
+          "cg": "p02-village-volunteers",
           "actors": []
         },
         {
           "background": "town-night",
+          "cg": "p02-village-volunteers",
           "actors": []
         },
         {

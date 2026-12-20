@@ -129,10 +129,13 @@ cases.extend([
     {"name": "moru-bond05-carry", "scene": "narrative-scene:br_fox_bond_05", "sizes": all_sizes, "steps": [
         {"text": "모루 어깨에 기댔다", "cg": "moru-bond05-carry", "fallback": "town-hq", "count": 0},
     ]},
-    {"name": "p02-first-volunteer", "scene": "narrative-scene:raid_form", "sizes": all_sizes, "steps": [
+    {"name": "p02-village-volunteers", "scene": "narrative-scene:raid_form", "sizes": all_sizes, "steps": [
         {"text": "우리 아직 경비대 없지?", "background": "town-night", "actor": "mungchi", "count": 1},
-        {"text": "주민 하나가 손을 들고 앞으로 나온다.", "cg": "p02-first-volunteer", "fallback": "town-night", "count": 0},
+        {"text": "주민 하나가 손을 들고 앞으로 나온다.", "background": "town-night", "actor": "resident", "count": 1},
         {"text": "저도 싸우겠습니다.", "background": "town-night", "actor": "resident", "count": 1},
+        {"text": "다른 주민들도 그 옆에 선다.", "cg": "p02-village-volunteers", "fallback": "town-night", "count": 0},
+        {"text": "여덟, 아홉, 열", "cg": "p02-village-volunteers", "fallback": "town-night", "count": 0},
+        {"text": "오늘부터 너희는 우리 마을 수비대야", "background": "town-night", "actor": "mungchi", "count": 1},
     ]},
     {"name": "p04-drying-cloth", "scene": "narrative-scene:c1p04_ep8", "sizes": all_sizes, "steps": [
         {"text": "빨아 널어 둔 것을 발견한다", "cg": "p04-drying-cloth", "fallback": "p04-memorial", "count": 0, "first": True},

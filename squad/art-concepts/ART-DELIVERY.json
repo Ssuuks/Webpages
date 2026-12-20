@@ -5865,8 +5865,8 @@
       "notes": "이슬이 모루가 빨아 널어 둔 천을 발견하는 도입 컷. 별도 귀환 CG나 추모 대상의 비밀은 확정하지 않는다. #612 검토 브랜치에 연결. main 머지·배포 승인 아님."
     },
     {
-      "demandId": "demand.scene.c1-p02.raid-form.volunteer.cg.main",
-      "assetKey": "scene.c1-p02.raid-form.volunteer.cg.main",
+      "demandId": "demand.scene.c1-p02.raid-form.village-volunteers.cg.main",
+      "assetKey": "scene.c1-p02.raid-form.village-volunteers.cg.main",
       "scope": "V3",
       "priority": "P1",
       "required": false,
@@ -5879,7 +5879,7 @@
       ],
       "owner": "A2",
       "status": "READY",
-      "notes": "P02 지역 L5(전체 L20) 승리 후 밤 행렬 경보에서 주민 한 명이 먼저 손을 들고 나서는 순간. 아직 수비대 호명·전투 결과·촌장 취임 전. 지휘관 비식별. #612의 작업 지시에 따라 검토 브랜치에 연결. main 머지·배포 승인 아님. v2: 주민들 사이에서 잠깐 망설인 뒤 손을 드는 구도."
+      "notes": "P02 지역 L5(전체 L20) 승리 뒤 밤 행렬 경보. 기존 첫 자원 지문·대사는 초상/배경만 사용. 다른 주민들이 함께 나서고 지휘관이 수비대원을 세는 기존 두 컷에 동일 CG 사용. 일반 주민 전체 인구가 아닌 자원 수비대원. 신규 인물·보상·수치·해금 없음. 예전 단독 삽화는 Git 이력으로 보존."
     }
   ],
   "assets": [
@@ -31006,28 +31006,27 @@
       }
     },
     {
-      "assetId": "ap-vn.cg.p02-first-volunteer-v01",
+      "assetId": "ap-vn.cg.p02-village-volunteers-v01",
       "category": "cg",
       "owner": "A2",
       "sourceRef": {
         "path": "squad/work/base-remaster/narrative-intake.json",
-        "recordId": "raid_form / P02 첫 자원 v2 (평범한 주민)"
+        "recordId": "raid_form / P02 주민들의 집단 자원 v1"
       },
       "file": {
-        "path": "squad/assets/town/story-p02-first-volunteer.webp",
+        "path": "squad/assets/town/story-p02-village-volunteers.webp",
         "mime": "image/webp",
-        "bytes": 203240,
-        "sha256": "0b601b2aa9861f1f5969da3d27c2b736e6d909d38875b32dde2c6a1dfd60e95f",
-        "gitBlobSha": "f96ff3b5d8ea9a5d95eec667be5877ea723681eb",
+        "bytes": 221758,
+        "sha256": "c7af100dbb930ee2a9abd648403061f9ccd35aee1f291593792d2838a10b64bd",
+        "gitBlobSha": "7dc73dda9c695dbae1ed4e9f7d6b3c3fc7ee752f",
         "width": 1439,
         "height": 810
       },
       "semantic": {
         "subjectId": "C1-P02",
-        "actorId": "resident",
         "regionId": "C1-P02",
         "sceneId": "raid_form",
-        "variant": "p02-first-volunteer"
+        "variant": "p02-village-volunteers"
       },
       "render": {
         "fit": "contain",
@@ -31043,10 +31042,10 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "https://github.com/Ssuuks/Webpages/pull/612",
-          "https://github.com/Ssuuks/Webpages/commit/c3e39b946d99c852ff2e13f63116968df2d0788a"
+          "https://github.com/Ssuuks/Webpages/blob/01742b8b823902bd26911dc2fa9693c49c456b84/squad/assets/town/story-p02-first-volunteer.webp"
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "notes": "2026-12-20 사용자의 후속 아트 지시를 반영해 같은 정본 ID로 교체. 지정된 15번째 컷에만 삽화를 유지하며 신규 인물·장면·해금은 추가하지 않음. #612 브랜치 검수 한정."
+        "notes": "2026-12-20 사용자 방향. 한 사람이 손을 들 때는 삽화를 쓰지 않고, 주민들이 함께 손을 드는 순간부터 지휘관이 수비대원을 세는 대사까지 같은 CG를 유지한다. 현행 대사·결과·가드 보존, #612 검토 브랜치 한정."
       }
     }
   ],
@@ -33030,11 +33029,11 @@
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
     },
     {
-      "demandId": "demand.scene.c1-p02.raid-form.volunteer.cg.main",
-      "assetKey": "scene.c1-p02.raid-form.volunteer.cg.main",
+      "demandId": "demand.scene.c1-p02.raid-form.village-volunteers.cg.main",
+      "assetKey": "scene.c1-p02.raid-form.village-volunteers.cg.main",
       "status": "APPROVED_ASSET",
       "visibilityRef": "scene:raid_form",
-      "assetId": "ap-vn.cg.p02-first-volunteer-v01",
+      "assetId": "ap-vn.cg.p02-village-volunteers-v01",
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
     }
   ],
@@ -34934,8 +34933,8 @@
       "source": "delivery:ap-vn.cg.p04-drying-cloth-v01"
     },
     {
-      "id": "product.assets.town.story-p02-first-volunteer",
-      "source": "delivery:ap-vn.cg.p02-first-volunteer-v01"
+      "id": "product.assets.town.story-p02-village-volunteers",
+      "source": "delivery:ap-vn.cg.p02-village-volunteers-v01"
     }
   ]
 }
