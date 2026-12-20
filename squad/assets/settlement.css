@@ -1183,3 +1183,6 @@
 .formation-face--playing .formation-face-play { opacity:0; }
 #heroDeck .formation-face, .ld-opt .formation-face { --formation-size:32px !important; }
 @media (prefers-reduced-motion:reduce) { .formation-face-play { display:none; } }
+
+/* The canonical town image URL is relative to the assets stylesheet, not index.html. */
+#scrTown[data-static-village] #townWorld { background: var(--product-assets-town-v1) center / cover no-repeat; overflow: hidden; pointer-events: none; }

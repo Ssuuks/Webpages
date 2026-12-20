@@ -41,7 +41,18 @@ with sync_playwright() as pw:
         expect(menu).to_be_visible()
     page.goto(base + "/")
     enter_village()
-    expect(town.locator("#townWorld")).to_be_visible()
+    world = town.locator("#townWorld")
+    expect(world).to_be_visible()
+    artwork = world.evaluate("""async (element) => {
+        const bg = getComputedStyle(element).backgroundImage;
+        const expected = new URL('./assets/town/v1.webp', document.baseURI).href;
+        if (bg !== 'url("' + expected + '")') return {bg, expected, width: 0};
+        const image = new Image();
+        image.src = expected;
+        await image.decode();
+        return {bg, expected, width: image.naturalWidth};
+    }""")
+    assert artwork["width"] > 0, artwork
     assert page.evaluate("window.__squad.data.maxL") == 16
     assert buttons.evaluate_all("els=>els.map(e=>e.dataset.group)") == groups
     expect(town.locator(".camp-pin")).to_have_count(0)
