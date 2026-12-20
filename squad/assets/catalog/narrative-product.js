@@ -1908,7 +1908,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:p01_settlement",
-    "source": "lore/SCENARIO.md:163 #4b670b45e851da7d",
+    "source": "lore/SCENARIO.md:163 #8deb1a0d5d349613",
     "data": {
       "title": "p01_settlement",
       "trigger": "after",
@@ -1937,7 +1937,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "할머니가 보따리를 내려놓았다.",
+          "text": "구조된 주민들 사이에서 할머니 한 분이 보따리를 내려놓았다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -14278,7 +14278,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_mungchi_camp_02",
-    "source": "work/base-remaster/cast/mungchi.md:295 #aa73a1bb093d47e7",
+    "source": "work/base-remaster/cast/mungchi.md:295 #58a01e9d8364fedf",
     "data": {
       "title": "br_mungchi_camp_02",
       "trigger": "event",
@@ -14306,7 +14306,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "mungchi",
-          "text": "확성기 없으면 내 목소리 작게 들려?",
+          "text": "이 확성기 끄면 내 목소리 작게 들려?",
           "visual": {
             "background": "town-campfire",
             "actors": [
@@ -14480,7 +14480,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_mungchi_daily_02",
-    "source": "work/base-remaster/cast/mungchi.md:377 #921fdd290b8c4383",
+    "source": "work/base-remaster/cast/mungchi.md:377 #8b083081292e9273",
     "data": {
       "title": "br_mungchi_daily_02",
       "trigger": "event",
@@ -14544,7 +14544,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "mungchi",
-          "text": "확성기 건전지 갈았어! 이제 마을 끝에서도 다 들려! …너무 잘 들리나?",
+          "text": "이거 봐, 확성기 건전지 갈았어! 이제 마을 끝에서도 다 들려! …너무 잘 들리나?",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -16995,7 +16995,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_fox_bond_05",
-    "source": "work/base-remaster/cast/fox.md:239 #4612ef7c914465af",
+    "source": "work/base-remaster/cast/fox.md:239 #3e7bfb7270ccaefc",
     "data": {
       "title": "소원 하나",
       "trigger": "event",
@@ -17062,7 +17062,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "한 대 맞히면 소원 하나라고 했죠? 자, 뭐든 말해 봐요.",
+          "text": "한 대 맞히면 소원 하나 들어주는 게 오늘 내기였어요. 자, 뭐든 말해 봐요.",
           "visual": {
             "background": "town-hq",
             "actors": [
@@ -19043,7 +19043,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:join_bori",
-    "source": "work/base-remaster/cast/bori.md:77 #692f068419fa32d8",
+    "source": "work/base-remaster/cast/bori.md:77 #770e906d6ba695f8",
     "data": {
       "title": "join_bori",
       "trigger": "event",
@@ -19071,7 +19071,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "bori",
-          "text": "지휘관님, 다음 출격에는 저도 데려가 주세요!",
+          "text": "지휘관님, 이제 저도 부대에 들어가고 싶어요. 다음 출격에 데려가 주세요!",
           "visual": {
             "background": "p01-infirmary",
             "actors": [

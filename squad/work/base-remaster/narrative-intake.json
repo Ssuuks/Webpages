@@ -1690,7 +1690,7 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "**dawn1_1 — L15 승리 뒤 / MAIN.** 우락이는 한참 빈 길을 보더니, 방망이를 내리고 길옆으로 물러섰다.",
-        "until": "**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.** 할머니가 보따리를 내려놓았다.",
+        "until": "**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.** 구조된 주민들 사이에서 할머니 한 분이 보따리를 내려놓았다.",
         "headingProsePrefix": "**dawn1_1 — L15 승리 뒤 / MAIN.**",
         "regionId": "C1-P01",
         "fingerprint": "833b57aa3815ec12",
@@ -1795,11 +1795,11 @@
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.** 할머니가 보따리를 내려놓았다.",
+        "heading": "**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.** 구조된 주민들 사이에서 할머니 한 분이 보따리를 내려놓았다.",
         "until": "**첫 기믹 안내 — 기존 출격 준비/결과 안내에만 삽입.** L2 ×: 뭉치 “오! 저쪽으로 가면 사람이 더 많이 늘겠는데?” L5 벽·사격 게이트: 뭉치 “앞이 막혔어! 총으로 길부터 열어 보자!” L5 질주 적: 모루(미발견이면 뭉치) “저 녀석은 발이 빠르네! 조심해!” L10 상자·철창/거구: 뭉치 “저기 갇힌 사람부터 구하자! 큰 녀석도 온다!” 실제 효과·숫자는 기존 UI에서 안내. 별도 메인 컷이나 판 안 대사·일반판 반복 팝업은 만들지 않는다.",
         "headingProsePrefix": "**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.**",
         "regionId": "C1-P01",
-        "fingerprint": "4b670b45e851da7d",
+        "fingerprint": "8deb1a0d5d349613",
         "excludeLines": [
           "",
           "최초 마을·우물·국밥집·보건소·훈련/영구 강화 및 생활/인연 접근을 같은 정착 사건에서 이유와 함께 안내. 개별 강화 종류·가격·식사/진료 효과는 기존 계약 외에 약속하지 않는다. 종료 CG(처음으로 함께 살 곳을 얻은 세 동료의 기쁨, 기존 자산 우선). 화면 전환: ‘모래 고개 해방 — 고갯마을 개방’. 할머니는 아직 촌장이 아니다. 민간인 대표 역할을 하며 이후 주민의 신뢰를 얻어 촌장이 되는 시점은 C1-P02 이후 총괄 확정. 기존 “…자네, 어디서 본 얼굴인디.” 복선은 이후 자연스러운 대화로 이관(정확한 앵커 HOLD); 후반 사고 공개 역할과 정본 보존."
@@ -12195,7 +12195,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/mungchi.md",
         "regionId": "C1-P01",
-        "fingerprint": "aa73a1bb093d47e7",
+        "fingerprint": "58a01e9d8364fedf",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -12374,7 +12374,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/mungchi.md",
         "regionId": "C1-P01",
-        "fingerprint": "921fdd290b8c4383",
+        "fingerprint": "8b083081292e9273",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -14760,7 +14760,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "4612ef7c914465af",
+        "fingerprint": "3e7bfb7270ccaefc",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -16730,7 +16730,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/bori.md",
         "regionId": "C1-P01",
-        "fingerprint": "692f068419fa32d8",
+        "fingerprint": "770e906d6ba695f8",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {

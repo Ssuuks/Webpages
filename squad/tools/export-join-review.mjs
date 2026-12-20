@@ -1,3 +1,4 @@
+import {inlineProductImageCss} from './lib/review-image-css.mjs';
 // Create a standalone, read-only join review using the exact product source/assets.
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
@@ -23,7 +24,7 @@ for(const match of css.matchAll(/url\("(\.\/assets\/join-ui\/[^"]+)"\)/g)){
 }
 let skin=await read('assets/vn-surfaces.css');
 for(const match of skin.matchAll(/url\("(\.\/[^\"]+)"\)/g))skin=skin.replaceAll(match[1],await uri('./assets/'+match[1].slice(2)));
-css+='\n'+skin;
+css=await inlineProductImageCss(css+'\n'+skin,uri);
 const source=(await read('assets/join-art.js')).replace(/^export /gm,'').replace(
   "const JOIN_BACKDROP = '"+JOIN_BACKDROP+"';",
   'const JOIN_BACKDROP = '+JSON.stringify(await uri(JOIN_BACKDROP))+';');

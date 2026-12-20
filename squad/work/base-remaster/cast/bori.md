@@ -91,7 +91,7 @@ location: "마을 보건소"
 cast: ["bori","cmd"]
 purpose: "자발적 전투 합류"
 conflictActionDecision: ["현장 의료의 필요","개인적 호기심","출격 자원"]
-lines: [{"who":"bori","text":"지휘관님, 다음 출격에는 저도 데려가 주세요!"},{"who":"bori","text":"환자가 생기면 현장에서 바로 처치하는 게 좋으니까요."},{"who":"bori","text":"그리고 출격할 때마다 신기한 아이들을 그렇게 많이 만나신다면서요? 저도 보고 싶어요!"},{"who":"narr","text":"보리가 구급 가방을 단단히 멘다."},{"who":"bori","text":"걱정 마세요. 간호는 제가 전문가니까요."}]
+lines: [{"who":"bori","text":"지휘관님, 이제 저도 부대에 들어가고 싶어요. 다음 출격에 데려가 주세요!"},{"who":"bori","text":"환자가 생기면 현장에서 바로 처치하는 게 좋으니까요."},{"who":"bori","text":"그리고 출격할 때마다 신기한 아이들을 그렇게 많이 만나신다면서요? 저도 보고 싶어요!"},{"who":"narr","text":"보리가 구급 가방을 단단히 멘다."},{"who":"bori","text":"걱정 마세요. 간호는 제가 전문가니까요."}]
 cue: "기존 획득 카드/편성 명시 선택; 새 보상 없음"
 estimatedReadingSeconds: 20
 skipReplay: "기존 seen 시작 시 기록, skip/지난 이야기 유지; 지급은 joinByProgress; 카드 ack 별도"

@@ -362,3 +362,21 @@ test('P01 opening uses the witnessed clues and resolves the loop before settleme
  assert.match(text('dawn1_1'),/길옆으로 물러섰다[\s\S]*표지판은 다시 나오지 않았다[\s\S]*놀이공원 앞[\s\S]*흩어진 주민들부터 모았다/);
  assert.ok(frame('p01_settlement',11).visual.actors.some(a=>a.who==='p01Elder'));
 });
+
+test('P01 settlement, optional dialogue and combat joining communicate distinct states',()=>{
+ const defs=Object.fromEntries(productNarrativeDefinitions().map(x=>[x.id.slice('narrative-scene:'.length),x.data]));
+ const says=(id,who,pattern)=>assert.ok(defs[id].frames.some(f=>f.who===who&&pattern.test(f.text)),id);
+ says('p01_settlement','narr',/구조된 주민들 사이에서 할머니/);
+ assert.ok(defs.p01_settlement.frames.every(f=>f.who!=='chief'));
+ says('br_fox_bond_05','fox',/한 대 맞히면 소원 하나.*내기/);
+ assert.doesNotMatch(JSON.stringify(defs.br_fox_bond_05.condition),/br_fox_bond_03/);
+ says('br_mungchi_daily_02','mungchi',/이거 봐.*확성기 건전지/);
+ says('br_mungchi_camp_02','mungchi',/이 확성기 끄면/);
+ says('join_bori','bori',/부대에 들어가고 싶어요/);
+ assert.equal(defs.br_bori_discover.trigger,'after');
+ assert.equal(defs.join_bori.trigger,'event');
+ const daily=JSON.stringify(defs.br_mungchi_daily_04.condition);
+ assert.match(daily,/narrative-scene:br_mungchi_daily_03/);
+ assert.match(daily,/mate:puppy/);
+ assert.match(daily,/"value":115/);
+});

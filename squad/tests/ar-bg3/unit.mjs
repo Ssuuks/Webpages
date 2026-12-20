@@ -333,7 +333,7 @@ test('Mungchi contrast tracer uses only the authoritative basic projectile, not 
   assert.deepEqual(marks.slice(1).map(x=>x[0]),['#65D8FF','#F4FDFF']);
 });
 
-test('cage world overlay is bound to all four approved exact front faces and a tracked crop (not generic HUD)', async () => {
+test('cage world overlay is bound to all four approved exact front faces and a tracked crop (no generic substitution)', async () => {
   const { readFile } = await import('node:fs/promises');
   const { createHash } = await import('node:crypto');
   const { CAGE_HEADS, CAGE_HEAD_IMAGE, CAGE_HEAD_SHA256 } = await import('../../assets/pix/bg3-cage-heads.generated.js');
@@ -351,4 +351,41 @@ test('cage world overlay is bound to all four approved exact front faces and a t
     assert.equal(sum(await read(CAGE_HEADS[kind].source)),input.sha256);
   }
   assert.equal(sum(await read('assets/battle-art/env/'+CAGE_HEAD_IMAGE)),CAGE_HEAD_SHA256);
+});
+
+test('ART-DELIVERY drives the four ID-keyed specialty art roles and Wiki rows', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const {createHash} = await import('node:crypto');
+  const {SPECIAL_ART, SPECIAL_ART_SOURCE_SHA256, SPECIAL_CAPTIVE_SHEET, CAGE_HEADS, specialArt} = await import('../../assets/pix/bg3-cage-heads.generated.js');
+  const {battle} = await import('../../assets/catalog/battle-allies.js');
+  const {createNativePixelGrid} = await import('../../assets/pix/bg3-native-roster.js');
+  const {combatIconRaster} = await import('../../assets/pix/atlas.js');
+  const read = path => readFile(new URL('../../'+path, import.meta.url));
+  const sum = async path => createHash('sha256').update(await read(path)).digest('hex');
+  const delivery = JSON.parse(await read('art-concepts/ART-DELIVERY.json')).specialArt;
+  assert.equal(createHash('sha256').update(JSON.stringify(delivery)).digest('hex'),SPECIAL_ART_SOURCE_SHA256,
+    'rebuild the generated runtime and Wiki when any binding or crop changes');
+  const wiki = (await read('work/base-remaster/wiki/art.md')).toString().split('<!-- special-art:begin -->')[1].split('<!-- special-art:end -->')[0];
+  const productIds = battle.filter(x=>x.namespace==='bspecial').map(x=>x.id).sort();
+  assert.deepEqual(Object.keys(SPECIAL_ART).sort(),productIds);
+  assert.deepEqual(SPECIAL_CAPTIVE_SHEET,delivery.captiveSheet);
+  assert.equal(await sum(delivery.captiveSheet.path),delivery.captiveSheet.sha256);
+  assert.equal(specialArt('mg'),null);
+  assert.equal(specialArt('toString'),null);
+  const pixelGrid=createNativePixelGrid();
+  for(const [id,binding] of Object.entries(delivery.roles)){
+    const role=specialArt(id);
+    assert.equal(specialArt(role.kind),role);
+    assert.equal(role.head,CAGE_HEADS[role.kind]);
+    assert.deepEqual(role.head.crop,binding.front.crop);
+    assert.equal(role.head.sha256,binding.front.sha256);
+    assert.equal(binding.captive.frontSha256,binding.front.sha256);
+    assert.deepEqual(role.captive,binding.captive.rect);
+    const {sha256,...world}=binding.world;
+    assert.deepEqual(role.world,world);
+    assert.equal(await sum('assets/pix/native-actors/'+world.file),sha256);
+    assert.equal(pixelGrid.army[world.id],'bg3_px_soldier_'+world.id);
+    assert.deepEqual(combatIconRaster(id),combatIconRaster(role.kind),'same-role icon fallback');
+    assert.ok(wiki.split('\n').some(row=>row.includes(id)&&row.includes(world.file)&&row.includes(role.head.source)));
+  }
 });

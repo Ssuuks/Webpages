@@ -309,7 +309,7 @@ location: "모닥불"
 cast: ["mungchi","cmd"]
 purpose: "허세 속 겁을 가볍게 드러냄"
 conflictActionDecision: ["뭉치의 질문","지휘관 기존 답 둘 중 선택","각 답에 기존 반응"]
-lines: [{"who":"mungchi","text":"확성기 없으면 내 목소리 작게 들려?"}]
+lines: [{"who":"mungchi","text":"이 확성기 끄면 내 목소리 작게 들려?"}]
 cue: "확성기 스위치를 끔"
 estimatedReadingSeconds: 12
 skipReplay: "답 선택 전 닫아도 기존 due 유지; 선택 후 기존 answerCamp 한 번만, 다시보기 무보상"
@@ -391,7 +391,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "생활 속 점검·허세·배려"
 conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"확성기 건전지 갈았어! 이제 마을 끝에서도 다 들려! …너무 잘 들리나?"}]
+lines: [{"who":"mungchi","text":"이거 봐, 확성기 건전지 갈았어! 이제 마을 끝에서도 다 들려! …너무 잘 들리나?"}]
 cue: "스위치 토글"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"

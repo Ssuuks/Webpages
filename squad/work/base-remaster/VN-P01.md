@@ -11,6 +11,8 @@
 
 ## 작성과 검수
 
+편집 전후 [위키 사건·인물 상태표](wiki/narrative-continuity.md)를 대조한다. 이전 선택 이벤트를 안 봐도 필요한 정보는 현재 컷에서 이해되어야 하고, 사건 뒤의 직책·인물 지식·전투 보유는 별도로 확인한다. 바뀐 상태와 영향받는 다음 장면을 같은 PR에 갱신한다.
+
 원고는 lore/SCENARIO.md와 cast 원본에서 수정한다. narrative-intake.json의 각 항목에서 visuals와 같은 0부터 시작하는 순번으로 cues를 지정한다. 컷을 추가하거나 순서를 바꾸면 해당 장면의 두 배열 또는 키를 함께 검토한다. 원고 지문과 발화의 기본 구분은 who를 따른다.
 
 - type은 dialogue, narration, center_text 중 하나다. 중앙 자막은 기본 암전이며 emphasis를 켜면 큰 글씨로 표시한다. blackout을 명시하면 배경을 별도로 선택한다.

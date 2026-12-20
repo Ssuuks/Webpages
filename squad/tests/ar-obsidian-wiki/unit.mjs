@@ -85,3 +85,70 @@ test('Wiki narrative index covers every published intake scene once', () => {
   assert.equal(actual.length,new Set(actual).size,'duplicate scene ID');
   assert.deepEqual(actual.sort(),expected);
 });
+
+test('image Wiki inventory and live branding use the distribution plan and the same delivery data',()=>{
+  const output=execFileSync(process.execPath,['tools/build-product-image-wiki.mjs','--check'],{cwd:squad,encoding:'utf8'});
+  assert.match(output,/CHECKED \d+ tracked images:/);
+  const imageRows=readFileSync(new URL('../../work/base-remaster/wiki/image-inventory.tsv',import.meta.url),'utf8');
+  const rows=imageRows.trimEnd().split('\n').slice(1).map(row=>row.split('\t'));
+  const findRole=id=>rows.find(r=>r[1].split(',').includes(id));
+  for(const id of ['brand.title.composite','brand.troop.formal'])
+    assert.equal(findRole(id)?.[2],'product-export',id);
+  assert.equal(findRole('brand.troop.simple:design')?.[2],'art-source-tree');
+  const product=rows.filter(r=>r[2]==='product-export'), ids=product.map(r=>r[1].split(',').filter(id=>id.startsWith('product.')));
+  assert.ok(product.length>0&&ids.every(x=>x.length===1));
+  assert.equal(new Set(ids.flat()).size,product.length);
+  assert.ok(product.every(r=>r[4]&&r[4]!=='-')&&rows.filter(r=>r[2]!=='product-export').every(r=>r[4]==='-'||r[4].startsWith('repository-only · ')));
+  const title=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
+  const village=readFileSync(new URL('../../assets/ux-r.css',import.meta.url),'utf8');
+  assert.match(title,/product-brand-art\.generated\.css/);
+  assert.doesNotMatch(title,/ux-r-title-mungchi-v01\.webp/);
+  assert.doesNotMatch(village,/squad-emblem-formal-v01\.png/);
+});
+
+test('legacy, browser-managed icons and custom CSS point to registered image files',async()=>{
+  const {PRODUCT_IMAGE_ROLES,productImage,productImageByPath}=await import('../../assets/product-image-art.generated.js');
+  const {HD_SHEETS,HD_ENV}=await import('../../assets/pix/hd-sheets.js');
+  for(const d of [...Object.values(HD_SHEETS),...Object.values(HD_ENV).flatMap(x=>Object.values(x))])
+    assert.equal(productImageByPath(d.src),d.src);
+  const vars=new Set(Object.keys(PRODUCT_IMAGE_ROLES).map(id=>'--product-'+id.slice(8).replaceAll('.','-')));
+  for(const file of ['index.html','assets/ux-r.css','assets/settlement.css','assets/vn-surfaces.css']){
+    const css=readFileSync(new URL('../../'+file,import.meta.url),'utf8');
+    const refs=[...css.matchAll(/var\((--product-[\w-]+)\)/g)];
+    assert.ok(refs.length,file);
+    for(const [,key] of refs)assert.ok(vars.has(key),file+': '+key);
+  }
+  const title=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
+  const lobby=title.match(/<div class="ux-lobby-scene"[^>]*>([\s\S]*?)<\/div>/)?.[1]??'';
+  const lobbyIds=[...lobby.matchAll(/<img\b[^>]*\bdata-product-image="([^"]+)"[^>]*>/g)];
+  assert.equal(lobbyIds.length,2);
+  for(const [tag,id] of lobbyIds){
+    assert.doesNotMatch(tag,/\bsrc=/,id);
+    assert.ok(PRODUCT_IMAGE_ROLES[id],id);
+  }
+  const delivery=JSON.parse(readFileSync(new URL('../../art-concepts/ART-DELIVERY.json',import.meta.url),'utf8'));
+  const portrait=lobbyIds.find(([tag])=>tag.includes('ux-lobby-portrait'));
+  assert.equal(productImage(portrait[1]),'./'+delivery.brandArt['hero.mungchi.presettle'].path);
+  const {JOIN_ART}=await import('../../assets/join-art.js');
+  assert.equal(productImage(portrait[1]),JOIN_ART.mungchi.still);
+  const manifest=JSON.parse(readFileSync(new URL('../../manifest.webmanifest',import.meta.url),'utf8'));
+  assert.ok(title.includes(productImage('product.assets.icon')));
+  assert.ok(title.includes(productImage('product.assets.icon-180')));
+  for(const icon of manifest.icons)assert.equal(productImageByPath(icon.src),icon.src);
+  assert.equal(productImageByPath('./testlab/pixel-grid/enemy-walker-8x1.png'),undefined);
+});
+
+test('continuity timeline has unique event keys and cites published product scenes',()=>{
+  const doc=readFileSync(new URL('narrative-continuity.md',root),'utf8');
+  const section=doc.split('## 사건 타임라인\n')[1].split('\n## ')[0];
+  const actual=new Set(JSON.parse(readFileSync(new URL('../narrative-intake.json',root),'utf8')).entries.filter(e=>e.publish).map(e=>e.id));
+  const rows=section.split('\n').filter(line=>/^\| P0[1-6]-E\d{2} /.test(line));
+  const ids=rows.map(row=>row.split(' ')[1]);
+  assert.equal(new Set(ids).size,ids.length,'event key duplicated');
+  assert.deepEqual([...new Set(ids.map(id=>id.slice(0,3)))],['P01','P02','P03','P04','P05','P06']);
+  for(const row of rows){
+    const scenes=[...row.matchAll(/`([a-z][a-z0-9_]+)`/g)].map(([,id])=>id);
+    assert.ok(scenes.length,row);
+    for(const id of scenes)assert.ok(actual.has(id),id+' is not a published scene');
+  }
+});
