@@ -283,6 +283,7 @@ const TOWN_PLATES = new Set([
   './assets/town/story-p04-drying-cloth.webp',
   './assets/town/story-p02-village-volunteers.webp',
   './assets/town/story-p02-settled-village-night.webp',
+  './assets/town/story-p05-electrified-village-night.webp',
   './assets/town/story-moru-first-meeting-v10.webp',
   './art-concepts/br-character/moru-sol/p01-rescue-cg-v01.webp',
   './assets/town/story-mungchi-join-motion.webp', // On demand after the join scene unlocks.

@@ -5897,6 +5897,27 @@
       "owner": "narrative",
       "status": "READY",
       "notes": "P02 지역 L5(전체 L20) 첫 방어 경보의 고갯마을 야경. 같은 산 능선·고갯길·벚나무를 유지하고 천막 대신 수리한 생활 건물과 우물, 전력 복구 전 등불을 표시한다. P05 이후 전기·후반 시설 선공개 없음. raid_form 한 장면만 교체하는 검토 브랜치용."
+    },
+    {
+      "demandId": "demand.background.vn.p05-electrified-village-night",
+      "assetKey": "background.vn.p05-electrified-village-night",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p05-electrified-village-night",
+      "refs": [
+        "world:C1-P05",
+        "world:C1-P06",
+        "source:squad/work/product-design/AP-VN-BG.md",
+        "scene:dawn1_5",
+        "scene:c1p06_ep1",
+        "scene:ending1",
+        "scene:c1p06_ep9"
+      ],
+      "owner": "narrative",
+      "status": "READY",
+      "notes": "P05 발전소 복구 이후 고갯마을 야경. P02 정착 마을과 동일 카메라·산 능선·달·길의 위치와 크기를 보존하고, 기존 마을 안에서 작은 건물과 불빛만 늘린다. 다른 시점의 공용 town-lit 경로를 덮어쓰지 않는다."
     }
   ],
   "assets": [
@@ -31108,6 +31129,46 @@
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
         "notes": "2026-12-20 사용자 실행 방향과 #612 검토 범위. main 머지·배포 승인 아님."
       }
+    },
+    {
+      "assetId": "ap-vn.bg.p05-electrified-village-night-v01",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "p05-electrified-village-night"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p05-electrified-village-night.webp",
+        "mime": "image/webp",
+        "bytes": 330144,
+        "sha256": "d83bb3e036399be0311c215254f2e687a5253cbfe5ff281f051086c8e32fea1b",
+        "gitBlobSha": "29514fb1b912755aa27727ae4f373af658e1ac47",
+        "width": 1670,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p05-electrified-village-night",
+        "variant": "settled-electrified-same-vista"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "notes": "2026-12-20 사용자 후속 요청. P02의 시점·산과 시각적 정합을 확인해 #612 검토 브랜치에 연결. main 머지·배포 승인 아님."
+      }
     }
   ],
   "bindings": [
@@ -33104,6 +33165,14 @@
       "visibilityRef": "scene:raid_form",
       "assetId": "ap-vn.bg.p02-settled-village-night-v01",
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.background.vn.p05-electrified-village-night",
+      "assetKey": "background.vn.p05-electrified-village-night",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:dawn1_5",
+      "assetId": "ap-vn.bg.p05-electrified-village-night-v01",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
     }
   ],
   "specialArt": {
@@ -35008,6 +35077,10 @@
     {
       "id": "product.assets.town.story-p02-settled-village-night",
       "source": "delivery:ap-vn.bg.p02-settled-village-night-v01"
+    },
+    {
+      "id": "product.assets.town.story-p05-electrified-village-night",
+      "source": "delivery:ap-vn.bg.p05-electrified-village-night-v01"
     }
   ]
 }

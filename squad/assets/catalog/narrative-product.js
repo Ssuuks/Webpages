@@ -10067,7 +10067,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "위험한 강제 가동이 멎은 뒤, 영차는 정상 사용 가능한 설비만 안전하게 복구한다. 한동안 준비와 점검을 마친 뒤 마을로 귀환한다. 어둑했던 마을에 불빛이 하나씩 들어온다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": []
           }
         },
@@ -10075,7 +10075,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "됐다! 무전탑이 안 꺼져요!",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "fox",
@@ -10096,7 +10096,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "모루가 가게 문을 열고 얼굴을 내민다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "penguin",
@@ -10117,7 +10117,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "오늘은 다들 얼굴 보고 밥 먹겠네!",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "penguin",
@@ -10138,7 +10138,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "이슬이 불이 켜진 창들을 세다가 영차를 발견한다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "sprite",
@@ -10159,7 +10159,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "sprite",
           "text": "영차! 저 집도 켜졌어! 저기까지!",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "newt",
@@ -10180,7 +10180,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "newt",
           "text": "허허! 잘됐구먼.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "sprite",
@@ -10201,7 +10201,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "불이 들어온 마을 한편에서 쪽지와 주민들이 흩어져 보관하던 군수물자를 정리한다. 보급을 맡던 주민이 장부를 들고 찾아온다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "cat",
@@ -10222,7 +10222,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "cat",
           "text": "이제 탄약도 한곳에서 관리할 수 있겠네요. 필요한 때에 수비대가 바로 가져갈 수 있도록요.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "newt",
@@ -10243,7 +10243,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "newt",
           "text": "좋지! 필요한 물건은 필요한 곳에 제대로 있어야 하는 법일세.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "cat",
@@ -10264,7 +10264,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "영차가 공구를 내려놓는다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "fox",
@@ -10285,7 +10285,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "newt",
           "text": "자, 퇴근일세! 오늘은 불 켜 놓고 밥 먹자고!",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "fox",
@@ -10306,7 +10306,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "반장님은 오늘 곱빼기!",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "newt",
@@ -10327,7 +10327,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "저도요!",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "fox",
@@ -10348,7 +10348,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "뭉치 씨는 정가!",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "newt",
@@ -10369,7 +10369,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "그때 이슬이 마을 밖을 가리킨다. 가까운 놀이공원의 대관람차와 놀이시설에 불이 하나씩 켜진다. 오래 꺼져 있던 공원의 조명이 돌아온 것이다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "sprite",
@@ -10390,7 +10390,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "sprite",
           "text": "어? 저기도 불 켜졌다!",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "newt",
@@ -10411,7 +10411,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "newt",
           "text": "허허! 저기까지 전기가 들어가는 모양이구먼.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "sprite",
@@ -10432,7 +10432,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "뭉치가 불빛을 바라보다 자신도 모르게 중얼거린다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "fox",
@@ -10453,7 +10453,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "……곰곰이.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "fox",
@@ -10474,7 +10474,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "뭐라고?",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "mungchi",
@@ -10495,7 +10495,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "……뭐지?",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "fox",
@@ -10516,7 +10516,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "지휘관도 같은 방향을 바라보고 있다. 두 사람에게 설명할 수 없는 익숙함이 남는다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "mungchi",
@@ -10745,7 +10745,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "nabi",
           "text": "마을 쪽은 수비대와 교대 확인했습니다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "penguin",
@@ -10787,7 +10787,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "지휘관이 동행할 대원들의 준비를 확인한다. 남은 주민과 수비대가 마을을 맡고 부대는 가까운 공원으로 출격한다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "nabi",
@@ -12016,7 +12016,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "불 켜진 마을로 돌아왔다. 국밥집 앞에서 그릇과 의자가 광장으로 날라졌다. 영차가 긴 식탁을 꾹 눌러 봤다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "newt",
@@ -12037,7 +12037,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "newt",
           "text": "이 정도면 튼튼하겠네. 자, 마음껏 먹어!",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "fox",
@@ -12058,7 +12058,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "쪽지는 아직 서류를 정리하고 있다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "newt",
@@ -12079,7 +12079,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "cat",
           "text": "오늘은 승전 보고와 물자 정산을 마친 다음에…",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "fox",
@@ -12100,7 +12100,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "밥부터 먹어. 다 식겠다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "newt",
@@ -12121,7 +12121,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "cat",
           "text": "…그럼 식사 후에 하겠습니다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "fox",
@@ -12142,7 +12142,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "sprite",
           "text": "모루! 여기 내 옆에 앉아!",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "fox",
@@ -12163,7 +12163,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "방울의 목소리와 그릇 부딪치는 소리. 주민들을 살피고 나서야 식탁 쪽으로 갔다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "penguin",
@@ -12185,7 +12185,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "거기 서서 뭐 해. 네 자리 비워 놨잖아.",
           "framing": "thigh",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "fox",
@@ -12200,7 +12200,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "sprite",
           "text": "지휘관! 여기!",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "fox",
@@ -12223,7 +12223,7 @@ export const productNarrativeDefinitions=()=>([
           "type": "center_text",
           "blackout": false,
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "cg": "p06-empty-chair",
             "actors": []
           }
@@ -12232,7 +12232,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "자, 오늘은 아무도 출격 안 한다! 대장 명령이야!",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "fox",
@@ -12253,7 +12253,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "네가 제일 먼저 밥 먹어.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "mungchi",
@@ -12274,7 +12274,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "잠시 뒤.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "mungchi",
@@ -12295,7 +12295,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "…국밥 한 그릇 더!",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "fox",
@@ -12316,7 +12316,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "벌써?",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "mungchi",
@@ -12337,7 +12337,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "뭉치가 웃었다. 빈 의자를 당겨 앉았다. 따뜻한 그릇이 내 앞으로 왔다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "sprite",
@@ -12383,7 +12383,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "잔치 뒤 정리된 마을. 방울이 무전탑과 휴대 통신 장비의 정상 동작을 확인한다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "penguin",
@@ -12404,7 +12404,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "지휘관님! 이제 무전탑도 멀쩡하고 전력도 안정됐어요. 동료들에게 연락할 수 있겠어요!",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "mungchi",
@@ -12425,7 +12425,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "뭉치가 출격 준비 장비를 살펴본다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "penguin",
@@ -12446,7 +12446,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "지휘관, 이제 우리도 제법 부대 같지 않아? 출격할 때 다른 동료의 지원도 받아 봐!",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "penguin",
@@ -12467,7 +12467,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "촌장이 주민·수비대와 다음 근무를 확인한다.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "resident",
@@ -12482,7 +12482,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "chief",
           "text": "이제 여기 사람들도 제법 제 몫을 해. 매번 자네가 달려올 필요는 없어.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "chief",
@@ -12497,7 +12497,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "chief",
           "text": "여긴 우리한테 맡기고, 자네는 자네 할 일을 하게.",
           "visual": {
-            "background": "town-lit",
+            "background": "p05-electrified-village-night",
             "actors": [
               {
                 "who": "chief",

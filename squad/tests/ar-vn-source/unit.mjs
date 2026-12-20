@@ -400,7 +400,7 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
  assert.equal(ending.frames[10].type,'center_text');
  assert.deepEqual(ending.frames[10].visual.actors,[]);
  assert.equal(ending.frames[10].visual.cg,'p06-empty-chair');
- assert.equal(ending.frames[10].visual.background,'town-lit');
+ assert.equal(ending.frames[10].visual.background,'p05-electrified-village-night');
  assert.deepEqual(ending.frames.flatMap((f,i)=>f.visual?.cg==='p06-empty-chair'?[i]:[]),[10]);
  for(const [id,s] of [['join_fox',fox],['br_mungchi_bond_02',photo],['c1p06_empty_costume_after',empty],['ending1',ending]]){
    const current=manifest.entries.find(x=>x.id===id).runtime;
@@ -443,6 +443,16 @@ test('the first defense uses only the P02 settled pre-power backdrop, not a late
  assert.equal(raid.data.frames.length,21);
  assert.ok(raid.data.frames.every(f=>f.visual.background==='p02-settled-village-night'));
  assert.ok(before.data.frames.some(f=>f.visual.background==='p01-dawn'));
- assert.ok(later.data.frames.some(f=>f.visual.background==='town-lit'));
+ assert.ok(later.data.frames.every(f=>f.visual.background==='p05-electrified-village-night'));
  assert.equal(defs.filter(d=>d.data.frames.some(f=>f.visual.background==='p02-settled-village-night')).length,1);
+});
+
+test('the same-vista electrified village is confined to explicit post-power scene slots',()=>{
+ const defs=productNarrativeDefinitions();
+ const seen=defs.flatMap(d=>{
+   const count=d.data.frames.filter(f=>f.visual.background==='p05-electrified-village-night').length;
+   return count?[[d.id.replace(/^narrative-scene:/,''),count]]:[];
+ });
+ assert.deepEqual(new Map(seen),new Map([['dawn1_5',23],['c1p06_ep1',2],['ending1',17],['c1p06_ep9',7]]));
+ assert.ok(defs.find(d=>d.id==='narrative-scene:dawn1_2').data.frames.some(f=>f.visual.background==='town-lit'));
 });

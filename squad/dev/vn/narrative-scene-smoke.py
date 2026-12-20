@@ -140,10 +140,14 @@ cases.extend([
     {"name": "p04-drying-cloth", "scene": "narrative-scene:c1p04_ep8", "sizes": all_sizes, "steps": [
         {"text": "빨아 널어 둔 것을 발견한다", "cg": "p04-drying-cloth", "fallback": "p04-memorial", "count": 0, "first": True},
     ]},
+    {"name": "p05-same-village-lights", "scene": "narrative-scene:dawn1_5", "sizes": all_sizes, "steps": [
+        {"text": "어둑했던 마을에 불빛이 하나씩 들어온다.", "background": "p05-electrified-village-night", "count": 0, "first": True},
+        {"text": "저 집도 켜졌어!", "background": "p05-electrified-village-night", "actor": "sprite", "count": 2},
+    ]},
     {"name": "p06-a-seat-awaits", "scene": "ending1", "sizes": all_sizes, "steps": [
-        {"text": "네 자리 비워 놨잖아", "background": "town-lit", "actor": "fox", "count": 1, "framing": "thigh"},
-        {"text": "내 앞에 의자 하나", "cg": "p06-empty-chair", "fallback": "town-lit", "count": 0, "caption": True},
-        {"text": "따뜻한 그릇", "background": "town-lit", "actor": "mungchi", "count": 2},
+        {"text": "네 자리 비워 놨잖아", "background": "p05-electrified-village-night", "actor": "fox", "count": 1, "framing": "thigh"},
+        {"text": "내 앞에 의자 하나", "cg": "p06-empty-chair", "fallback": "p05-electrified-village-night", "count": 0, "caption": True},
+        {"text": "따뜻한 그릇", "background": "p05-electrified-village-night", "actor": "mungchi", "count": 2},
     ]},
 ])
 selection = os.environ.get("VN_SCENE_CASES")

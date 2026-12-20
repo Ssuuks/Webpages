@@ -8779,11 +8779,11 @@
       },
       "visuals": [
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": []
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "fox",
@@ -8800,7 +8800,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "penguin",
@@ -8817,7 +8817,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "penguin",
@@ -8834,7 +8834,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "sprite",
@@ -8851,7 +8851,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "newt",
@@ -8868,7 +8868,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "sprite",
@@ -8885,7 +8885,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "cat",
@@ -8902,7 +8902,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "newt",
@@ -8919,7 +8919,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "cat",
@@ -8936,7 +8936,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "fox",
@@ -8953,7 +8953,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "fox",
@@ -8970,7 +8970,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "newt",
@@ -8987,7 +8987,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "fox",
@@ -9004,7 +9004,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "newt",
@@ -9021,7 +9021,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "sprite",
@@ -9038,7 +9038,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "newt",
@@ -9055,7 +9055,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "sprite",
@@ -9072,7 +9072,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "fox",
@@ -9089,7 +9089,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "fox",
@@ -9106,7 +9106,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "mungchi",
@@ -9123,7 +9123,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "fox",
@@ -9140,7 +9140,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "mungchi",
@@ -9311,7 +9311,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "penguin",
@@ -9345,7 +9345,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "nabi",
@@ -10360,7 +10360,7 @@
       },
       "visuals": [
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "newt",
@@ -10377,7 +10377,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "fox",
@@ -10394,7 +10394,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "newt",
@@ -10411,7 +10411,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "fox",
@@ -10428,7 +10428,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "newt",
@@ -10445,7 +10445,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "fox",
@@ -10462,7 +10462,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "fox",
@@ -10479,7 +10479,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "penguin",
@@ -10496,7 +10496,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "fox",
@@ -10507,7 +10507,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "fox",
@@ -10524,12 +10524,12 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "cg": "p06-empty-chair",
           "actors": []
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "fox",
@@ -10546,7 +10546,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "mungchi",
@@ -10563,7 +10563,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "mungchi",
@@ -10580,7 +10580,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "fox",
@@ -10597,7 +10597,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "mungchi",
@@ -10614,7 +10614,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "sprite",
@@ -10680,7 +10680,7 @@
       },
       "visuals": [
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "penguin",
@@ -10697,7 +10697,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "mungchi",
@@ -10714,7 +10714,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "penguin",
@@ -10731,7 +10731,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "penguin",
@@ -10748,7 +10748,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "resident",
@@ -10759,7 +10759,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "chief",
@@ -10770,7 +10770,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "p05-electrified-village-night",
           "actors": [
             {
               "who": "chief",
