@@ -62,7 +62,15 @@ const formalDir='squad/art-concepts/common-emblem';
 const emblem=json(formalDir+'/manifest.json');
 const emblemSimple=emblem.assets.find(r=>r.role==='simple');
 link(formalDir+'/'+emblemSimple.path,'brand.troop.simple:design',{shipped:false});
-const counts={};
+const counts={}, groups=new Map();
+for(const [file,row] of rows) {
+  let group=groups.get(row.blob);
+  if(!group){group=[];groups.set(row.blob,group);}
+  group.push(file);
+}
+const duplicateGroups=[...groups.values()].filter(x=>x.length>1);
+const extraCopies=duplicateGroups.reduce((n,x)=>n+x.length-1,0);
+const duplicateExportGroups=duplicateGroups.filter(g=>g.filter(x=>exported.has(x)).length>1).length;
 const tsv=['file_id\tasset_roles\tscope\tgit_blob'];
 for(const [file,{blob,ids,scope}] of rows){
   counts[scope]=(counts[scope]??0)+1;
@@ -75,6 +83,10 @@ const note=[
   '### 저장소 전체 이미지와 제품 적용 범위',
   '',
   `[전체 파일 색인 TSV](image-inventory.tsv): Git에 등록된 **${rows.size}개**. 제품 내보내기 목록 **${counts['product-export']??0}개**, 제품 폴더 내 내보내기 미등록 **${counts['asset-outside-export']??0}개**, 아트 원본·시안 폴더(제품 목록 제외) **${counts['art-source-tree']??0}개**, 그 외 저장소 이미지 **${counts['other-repository']??0}개**.`,
+  '',
+  `바이트가 같은 그룹 **${duplicateGroups.length}개**, 추가 복사본 **${extraCopies}개**. 제품 내보내기 목록 안에서 같은 이미지가 두 경로에 들어 있는 그룹은 **${duplicateExportGroups}개**. 이는 제거 후보 수이지 삭제 승인이나 실제 용량 절감량이 아니다.`,
+  '',
+  '전투 실험실 원본 픽셀 검수 로더의 중복 44개는 제품 도트 경로를 읽도록 바꿨다. 고유 워커 후보와 원본·제작 증거·승인 데이터는 보존한다. 같은 바이트라도 용도나 검수 기준이 다른 나머지 파일을 자동 삭제하지 않는다.',
   '',
   '파일 ID는 Git 경로와 바이트 지문으로 찾기 위한 값이다. `asset_roles`는 실제 ID 바인딩이 확인된 경우만 쓴다. 내보내기 포함·화면 실사용·디자인 승인·기술 납품은 각각 다르다. Drive 전용 원본, CSS로 그린 도형, 자바스크립트에 내장된 픽셀은 이 파일 수에 포함하지 않는다.',
   '',
