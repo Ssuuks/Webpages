@@ -9,7 +9,7 @@ export const MAX_GROWTH_STEP = 20;
 // puts both near +50% at a typical boss and reaches the cap only on dense or long stages.
 export const GROWTH_PACE = Object.freeze({
   default: Object.freeze({kills: KILLS_PER_STEP, mm: DISTANCE_MM_PER_STEP}),
-  campaign: Object.freeze({kills: 2, mm: 45000}),
+  campaign: Object.freeze({kills: 2.5, mm: 45000}),
 });
 export const growthPace = kind => Object.hasOwn(GROWTH_PACE, kind) ? GROWTH_PACE[kind] : GROWTH_PACE.default;
 

@@ -135,14 +135,14 @@ test('CD-BAL test sortie isolation: ?v3=1 opens only in the Test Lab memory prof
   assert.match(main,/const endlessV3Test=\(\)=>\{if\(!ISOLATED_PROFILE\)return false;/,'product page ignores ?v3=1');
   assert.equal((main.match(/endlessV3Test\(\)/g)??[]).length,2,'every 64/10 test-sortie use goes through the guarded check');
 });
-test('CD-BAL 6 growth pace: campaign steps every 2 eligible kills / 45 m; endless and every other mode keep the CG-01 100 kills / 10 m',async()=>{
+test('CD-BAL 6 growth pace: campaign steps every 2.5 eligible kills / 45 m; endless and every other mode keep the CG-01 100 kills / 10 m',async()=>{
   const {GROWTH_PACE,growthPace,growthStep,KILLS_PER_STEP,DISTANCE_MM_PER_STEP,MAX_GROWTH_STEP}=await import('../../assets/battle/growth.js');
   assert.deepEqual({...GROWTH_PACE.default},{kills:KILLS_PER_STEP,mm:DISTANCE_MM_PER_STEP});
-  assert.deepEqual({...GROWTH_PACE.campaign},{kills:2,mm:45000});
+  assert.deepEqual({...GROWTH_PACE.campaign},{kills:2.5,mm:45000});
   for (const kind of ['endless','raid','defense',undefined,'toString']) assert.equal(growthPace(kind),GROWTH_PACE.default,String(kind));
   assert.equal(growthPace('campaign'),GROWTH_PACE.campaign);
   const c=GROWTH_PACE.campaign;
-  assert.deepEqual([1,2,3,4,21].map(k=>growthStep('attack',k,0,c)),[0,1,1,2,10]);
+  assert.deepEqual([2,3,5,24,25,49,50].map(k=>growthStep('attack',k,0,c)),[0,1,2,9,10,19,20]);
   assert.deepEqual([44999,45000,450000].map(mm=>growthStep('defense',0,mm,c)),[0,1,10]);
   assert.equal(growthStep('attack',1e6,0,c),MAX_GROWTH_STEP);
   assert.equal(growthStep('support',99,1e6,c),0);
