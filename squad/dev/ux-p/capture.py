@@ -23,12 +23,12 @@ out.mkdir(parents=True, exist_ok=True)
 variant_dir = Path(os.getenv("UXP_VARIANT_DIR", "squad/dev/ux-p/variants"))
 variants = sorted(variant_dir.glob("*.css")) if variant_dir.is_dir() else []
 # The review gallery publishes at most 60 PNGs (mobile-review.py already writes 16), so a capture
-# round writes one screen group: 3 sizes x 14 screens fits. Earlier groups stay in their own galleries.
+# round writes one screen group: 3 sizes x 9 screens fits next to the mobile-review set. Earlier groups stay in their own galleries.
 SCREEN_GROUPS = {
     "menus": ("landing", "settings", "log", "backup", "save", "levels", "card", "pause",
               "resume", "resume-drop", "hero", "tab-notice"),
-    "rest": ("landing", "levels", "vn", "battle", "result",
-             "village", "village-resume", "village-resume-drop", "training-hero", "training-upg", "social", "admin", "vn-town", "operations"),
+    "rest": ("landing", "village", "village-resume", "village-resume-drop", "training-hero", "training-upg",
+             "social", "vn-town", "operations"),
 }
 FOCUS = SCREEN_GROUPS[os.getenv("UXP_GROUP", "rest")]
 
