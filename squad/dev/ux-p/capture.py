@@ -71,11 +71,14 @@ LATE = """async (last=115) => {
     if(L%5===0)await scenes();
   }
   await scenes();
+  // The C1 ending acknowledged (as the ending screen does) opens the post-ending support slots.
+  ok(await app.dispatch({type:'campaign.ending',cycle:1}),'ending');
   const M=c=>app.dispatch({type:'owner',owner:'M02',command:c});
   ok(await M({type:'set-lead',id:'mate:mungchi'}),'lead');
   ok(await M({type:'buy-slot'}),'slot'); ok(await M({type:'buy-slot'}),'slot');
   for(const id of ['fox','bori','nabi'])ok(await M({type:'toggle-support',id:'mate:'+id}),'sup');
   for(let i=0;i<6;i++)ok(await M({type:'raise-lead',id:'mate:mungchi'}),'raise');
+  for(const id of ['start','fire','coin'])for(let i=0;i<4;i++)await M({type:'raise-upgrade',id});
 }"""
 
 ALLOWED_NOTICES = {
@@ -469,9 +472,11 @@ def scenario(browser, base, width, height, css=None):
                 page.wait_for_timeout(250)
         page.locator("#scrTown[data-static-village]").wait_for(state="visible")
         clear_notices()
+        page.locator("#toast").wait_for(state="hidden", timeout=15000)   # a raid report from the fast-forward
         tap('#townFacilityList [data-group="training"]')
         page.locator("#scrHero").wait_for(state="visible")
         page.wait_for_timeout(500)
+        page.locator("#toast").wait_for(state="hidden", timeout=15000)
         if page.locator('#scrHero [data-village-tab="status"]').count():
             shot("late-status", "#scrHero")
             tap('#scrHero [data-village-tab="hero"]')
