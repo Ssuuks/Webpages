@@ -844,7 +844,7 @@ function renderVillageTabs(id,inTown) {
   if(!groupsNav){groupsNav=document.createElement('nav');groupsNav.className='village-groups';sheet.append(groupsNav);}
   groupsNav.hidden=false;groupsNav.setAttribute('aria-label','마을 기능군');groupsNav.replaceChildren();
   for(const g of villageGroups(data,townFlags())){
-    const b=document.createElement('button');b.type='button';b.dataset.group=g.id;
+    const b=document.createElement('button');b.type='button';b.dataset.navGroup=g.id;
     const icon=document.createElement('i');icon.className='village-group-icon';icon.setAttribute('aria-hidden','true');
     b.append(icon,g.name);b.setAttribute('aria-current',g.id===group.id?'page':'false');
     b.addEventListener('click',()=>{if(g.id!==group.id)openBuilding({group:g.id});});
