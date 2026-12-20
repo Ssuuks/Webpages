@@ -223,7 +223,9 @@ body #scrTown[data-static-village] #townFacilityList{display:grid;grid-template-
 .ssd-item:disabled{opacity:.6}
 .ssd-gap{display:grid;gap:2px;flex:1;min-width:0}
 .ssd-gap>b{font-weight:700;overflow-wrap:anywhere}
-.ssd-gap>small{color:var(--ssd-muted);font:600 13px/1.35 var(--ui-system-font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ssd-gap>small{color:var(--ssd-muted);font:600 13px/1.35 var(--ui-system-font)}
+/* 지원 이름 줄만 한 줄로 줄임(강화 효과 글은 두 줄까지 그대로) */
+.ssd-sup .ssd-gap>small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ssd-end{flex:none;text-align:right;color:var(--ssd-accent);font:700 14px/1.2 var(--ui-system-font)}
 .ssd-price{display:inline-flex;align-items:center;gap:4px;color:var(--ssd-gold);font:800 14px/1 var(--ui-system-font);font-variant-numeric:tabular-nums}
 .ssd-price .hud-art{width:18px;height:18px}

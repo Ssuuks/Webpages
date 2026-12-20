@@ -156,7 +156,7 @@ export function createTrainingView(ctx) {
       // 시안: 대장 화면에서 지원 편성 줄 — 지금 지원을 보여 주고, 누르면 지원으로 넣을 동료 쪽으로 넘긴다
       const names = d.deck.sup.map(x => M[x]?.name).filter(Boolean).join(' · ');
       const next = available.find(x => x !== id && ctx.canSup(d, x));
-      list.append(row({ lead: icon('crew'), title: '지원 편성', desc: names || '지원 선택', right: '›', disabled: !next,
+      list.append(row({ lead: icon('crew'), title: '지원 편성', desc: names || '지원 선택', right: '›', disabled: !next, cls: 'ssd-sup',
         onClick: () => { ctx.sfx.click(); view = d.deck.sup[0] || next; render('scrHero', 'hero'); } }));
     }
     if (ctx.canSup(d, id) && !isLead) {
