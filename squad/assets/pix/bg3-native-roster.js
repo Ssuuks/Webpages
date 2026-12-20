@@ -1,3 +1,4 @@
+import {productImage} from '../product-image-art.generated.js';
 import {SPECIAL_ART} from './bg3-cage-heads.generated.js';
 import {mkCanvas} from './atlas.js';
 import {inkNativeFrame} from './bg3-line-pass.js';
@@ -59,7 +60,9 @@ function contrastGrunt(data) {
 }
 async function pixels(entry,decorateFrame){
   const img = new Image();
-  img.src = new URL('./native-actors/'+entry.file, import.meta.url);
+  const src = productImage(`product.assets.pix.native-actors.${entry.file.slice(0,-4)}`);
+  if (!src) throw new Error(`Missing product art registration: ${entry.file}`);
+  img.src = new URL(src, new URL('../../', import.meta.url));
   await img.decode();
   const c = entry.cell;
   if (img.naturalWidth !== c*8 || img.naturalHeight !== c) throw new Error('Invalid native pixel sheet: '+entry.id);

@@ -686,8 +686,8 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 #joinStatus{position:absolute;inset:auto 1rem 4.4rem;color:#ffd7a0;background:#17223b;padding:.25rem;z-index:5;text-align:center}
 #joinStatus:empty{display:none}
 .join-sheet footer{grid-row:5;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;z-index:3}
-.join-sheet footer button,.join-sheet footer button.primary{display:flex;justify-content:center;align-items:center;gap:.4rem;min-height:clamp(44px,6.2dvh,58px);padding:.3rem .35rem;border:0;border-radius:0;box-shadow:none;background:transparent url("./assets/join-ui/button-navy.svg") center / 100% 100% no-repeat;color:#eff3ff;font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(.85rem,4vw,1.18rem);font-weight:800;text-shadow:0 1px 3px #121d35}
-.join-sheet footer button.primary{background-image:url("./assets/join-ui/button-gold.svg");color:#31220e;text-shadow:0 1px #ffe8ad;filter:drop-shadow(0 0 5px #dba64d85)}
+.join-sheet footer button,.join-sheet footer button.primary{display:flex;justify-content:center;align-items:center;gap:.4rem;min-height:clamp(44px,6.2dvh,58px);padding:.3rem .35rem;border:0;border-radius:0;box-shadow:none;background:transparent var(--product-assets-join-ui-button-navy) center / 100% 100% no-repeat;color:#eff3ff;font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(.85rem,4vw,1.18rem);font-weight:800;text-shadow:0 1px 3px #121d35}
+.join-sheet footer button.primary{background-image:var(--product-assets-join-ui-button-gold);color:#31220e;text-shadow:0 1px #ffe8ad;filter:drop-shadow(0 0 5px #dba64d85)}
 .join-sheet footer button svg{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .join-sheet footer button:active{filter:brightness(.86)}
 .join-details{grid-row:2;z-index:2;min-height:0;overflow:auto;text-align:left;align-self:center;max-height:100%;background:#111f3af2;padding:.65rem .75rem;border:1px solid #cfa962;border-radius:.3rem}
@@ -698,7 +698,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 #joinSkip{justify-self:end;pointer-events:auto}
 #joinMotionFrame{align-self:center;position:relative;aspect-ratio:var(--motion-ratio,.61538);width:min(var(--motion-max-width,320px),64vw,calc(50dvh * var(--motion-ratio,.61538)));margin-top:clamp(5rem,17dvh,9rem);max-width:100%;overflow:hidden;background:linear-gradient(140deg,#3b567b,#18263c);border:0;box-shadow:0 0 22px #efbb5870;pointer-events:auto}
 #joinMotionFrame:before{content:"";position:absolute;inset:0;background:var(--join-backdrop) center / cover no-repeat;opacity:.75}
-#joinMotionFrame:after{content:"";position:absolute;inset:0;z-index:2;background:url("./assets/join-ui/motion-frame.svg") center / 100% 100% no-repeat;pointer-events:none}
+#joinMotionFrame:after{content:"";position:absolute;inset:0;z-index:2;background:var(--product-assets-join-ui-motion-frame) center / 100% 100% no-repeat;pointer-events:none}
 #joinMotionFrame img{position:absolute;top:0;left:0;width:100%;height:var(--motion-full-height,123.0769%);object-fit:fill;display:block}
 #joinMotionContinue{pointer-events:auto;min-height:44px;color:#ffe7b3;background:transparent;border:0;text-shadow:0 1px 5px #111b30;font-family:Georgia,"Noto Serif KR",serif;font-weight:700;font-size:1rem;padding:.25rem 1.2rem;margin-bottom:clamp(1rem,7dvh,3.5rem)}
 @media(max-height:620px){.join-sheet{gap:.25rem;padding-bottom:max(.55rem,env(safe-area-inset-bottom))}.join-art{inset:26% 0 0}.join-mark-space{height:clamp(3.2rem,15dvh,5.5rem)}#joinMotionFrame{margin-top:clamp(3rem,15dvh,5.5rem)}#joinMotionContinue{margin-bottom:1rem}}
@@ -825,6 +825,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <link rel="stylesheet" href="./assets/settlement.css">
 <link rel="stylesheet" href="./assets/vn-surfaces.css">
 <link rel="stylesheet" href="./assets/ux-r.css">
+<link rel="stylesheet" href="./assets/product-image-art.generated.css">
 <link rel="stylesheet" href="./assets/product-brand-art.generated.css">
 <link rel="stylesheet" href="./assets/battle/hud-status.css">
 <style>
@@ -836,7 +837,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 #scrLevels[data-root] .sheet { max-height: 100%; }
 #scrLevels[data-root] #mapResumeSlot #resumeCard { width: 100%; }
 #scrSet[data-save-only] #setList, #scrSet[data-save-only] #setLog, #scrSet[data-save-only] #setStory { display: none; }
-#scrTown[data-static-village] #townWorld { background: url('./assets/town/v1.webp') center / cover no-repeat; overflow: hidden; pointer-events: none; }
+#scrTown[data-static-village] #townWorld { background: var(--product-assets-town-v1) center / cover no-repeat; overflow: hidden; pointer-events: none; }
 #scrTown[data-static-village] .town-strip { max-height: 55dvh; overflow-y: auto; touch-action: pan-y; }
 #scrTown[data-static-village] #townFacilities { position: static; width: 100%; max-height: none; overflow: visible; padding: 4px; }
 #scrTown[data-static-village] #townFacilityList { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }

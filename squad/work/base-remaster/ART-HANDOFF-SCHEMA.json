@@ -115,6 +115,29 @@
       },
       "additionalProperties": false
     },
+    "runtimeImages": {
+      "type": "array",
+      "description": "Stable file IDs for the current product, not new visual or delivery approvals.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^product\\.[a-z0-9_]+(?:[.-][a-z0-9_]+)*$"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(delivery|brand|join|special|current):.+"
+          },
+          "scope": {"const": "repository"}
+        },
+        "additionalProperties": false
+      }
+    },
     "bindings": {
       "type": "array",
       "items": {

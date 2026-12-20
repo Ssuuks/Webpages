@@ -51,7 +51,9 @@
 
 전투 실험실 원본 픽셀 검수 로더의 중복 44개는 제품 도트 경로를 읽도록 바꿨다. 고유 워커 후보와 원본·제작 증거·승인 데이터는 보존한다. 같은 바이트라도 용도나 검수 기준이 다른 나머지 파일을 자동 삭제하지 않는다.
 
-파일 ID는 Git 경로와 바이트 지문으로 찾기 위한 값이다. `asset_roles`는 실제 ID 바인딩이 확인된 경우만 쓴다. 내보내기 포함·화면 실사용·디자인 승인·기술 납품은 각각 다르다. Drive 전용 원본, CSS로 그린 도형, 자바스크립트에 내장된 픽셀은 이 파일 수에 포함하지 않는다.
+파일 ID는 Git 경로와 바이트 지문으로 찾기 위한 값이다. 각 제품 이미지에는 고정 `product.*` ID가 있다. `runtime_source`가 납품 대장의 기존 정본을 가리키면 그 한 곳에서 수정한다. `current:`는 현재 배포 파일이라는 뜻이지 새 디자인·납품 승인이 아니다. `approved:`는 승인 기록과 현재 Git 바이트가 일치할 때만 표시한다.
+
+제품 JS와 CSS는 [생성된 공용 이미지 바인딩](../../../assets/product-image-art.generated.js)을 사용한다. 파일을 바꾸더라도 이미 붙은 ID는 유지한다. `repository-only`는 저장소 버전의 기존 경로로, 독립 배포본에는 추가하지 않는다. 내보내기 포함·화면 실사용·디자인 승인·기술 납품은 각각 다르다. Drive 전용 원본, CSS 도형, 자바스크립트 내장 픽셀은 이 파일 수에 포함하지 않는다.
 
 | 논리 ID | 원본 및 상태 | 지금 제품에서 사용하는 곳 |
 | --- | --- | --- |
@@ -77,10 +79,22 @@
 | `mate:newt` | [제품 정지컷](../../../art-concepts/br-character/newt/newt-fullbody-v08-transparent.png) | [기존 모션](../../../art-concepts/br-character/newt/newt-idle-v01.webp) | 없음 |
 | `mate:puppy` | [제품 정지컷](../../../art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png) | 없음 | 없음 |
 
-방울·쪽지 등 새 UI가 화면을 바꿔도 같은 ID로 기존 파일을 읽는다. 이번 표는 새 승인이나 노출을 뜻하지 않으며, VN 대사별 표정·배경과 해금 전 비공개 원화는 일괄 전환하지 않았다.
+방울·쪽지 등 새 UI가 화면을 바꿔도 같은 ID를 참조한다. 이 표는 새 승인이나 노출을 뜻하지 않는다. VN 표정의 기존 승인 레지스트리를 보존하고 비공개 원화에는 제품 ID를 발급하지 않는다.
 
-위 화면과 별도 납품 파일의 주소는 ART-DELIVERY 하나에서 바꾼다. 남은 제품 연결은 VN 배경/표정 → 전투 스프라이트/장애물 → 마을/공용 UI 순으로 각 소비처를 옮긴 뒤 `asset_roles` 증거를 붙인다. 채택되지 않은 원화나 중복을 자동 배포하지 않는다.
+제품 바인딩과 개별 납품 파일의 주소는 ART-DELIVERY의 기존 소유 기록 또는 `runtimeImages` 한 곳에서 바꾼다. 파일 이름이 바뀌면 배포·오프라인 목록도 함께 맞춰야 하며, 누락된 바인딩은 생성기가 거절한다. 보관용 파일에 제품 ID를 부여하거나 중복을 자동 배포하지 않는다.
 <!-- product-image-registry:end -->
+
+## 제품 이미지 사용처
+
+| 화면·기능 | 실제 등록부와 소비처 | 범위 |
+| --- | --- | --- |
+| 타이틀·마을 메뉴·로고 | [브랜드 CSS](../../../assets/product-brand-art.generated.css), [제품 HTML](../../../index.html), [앱 아이콘 manifest](../../../manifest.webmanifest) | 타이틀 합성 로고와 정식 부대 마크는 사용 중. 약식 별과 별도 Drive용 CI는 현재 제품 노출 아님. 설치 아이콘은 브라우저가 정적 URL을 읽는다. |
+| 편성·합류·VN | [합류 등록부](../../../assets/join-art.js), [VN 표정 정본](../../../assets/vn-pose-registry.js), [배경·클립 실제 연결](../../../assets/storyview.js) | 등록부는 기존 승인, 크롭, 재생과 대체 조건을 유지. 장면 순서는 [서사 인덱스](narrative-links.md)를 본다. |
+| 마을·설정·공용 UI | [마을 정본 소비처](../../../assets/settlementart.js), [화면 CSS](../../../assets/ux-r.css), [서사 표면 CSS](../../../assets/vn-surfaces.css) | 제품에서 표시하는 경로와 UI 키트/검수 시안을 분리한다. 작은 등급 기호와 결과 별은 문자이며 파일 어셋이 아니다. |
+| 전투·방어 | [HD3 도트](../../../assets/pix/bg3-native-roster.js), [지형](../../../assets/pix/bg3-source.js), [장애물](../../../assets/pix/bg3-field-art.js), [경관·시설](../../../assets/pix/bg3-field-scenery.js), [탄·철창·컷인 소비처](../../../assets/render.js), [구형 HD 선택지](../../../assets/pix/hd.js) | 전투 엔진·판정 불변. 파일 없는 픽셀 매트릭스와 절차 VFX는 기존 코드가 정본. 구형 선택지의 저장소 전용 35개는 독립 배포에 추가하지 않는다. |
+| Lab·검수본 | [픽셀 Lab 어댑터](../../../testlab/pixel-grid/adapter.js), [UI 키트 manifest](../../../assets/ui/manifest.json) | 제품 도트 검수는 같은 파일 ID에서 읽는다. 고유 워커·디자인 키트·검수 시안은 배포하지 않으며 이미 채택된 제품 어셋으로 간주하지 않는다. |
+
+구형 HD2 보스의 HOLD 기록은 현행 HD3 보스 시트와 같은 파일이 아니다. 과거 전장 시트 제작 manifest 중 장애물·보급·방어시설 A/B 네 장은 현행 바이트와 달라 후보/이전 제작 이력으로 취급한다. 현행 매핑만 기록했으며 과거 해시나 승인을 덮어쓰지 않는다.
 
 ## 전장 특수병 도트 소비처 · 실제 소스 지도
 

@@ -90,12 +90,38 @@ test('image Wiki inventory and live branding use the distribution plan and the s
   const output=execFileSync(process.execPath,['tools/build-product-image-wiki.mjs','--check'],{cwd:squad,encoding:'utf8'});
   assert.match(output,/CHECKED \d+ tracked images:/);
   const imageRows=readFileSync(new URL('../../work/base-remaster/wiki/image-inventory.tsv',import.meta.url),'utf8');
-  assert.match(imageRows,/^file:[^\n]*\tbrand\.title\.composite\tproduct-export\t[a-f0-9]{40}$/m);
-  assert.match(imageRows,/^file:[^\n]*\tbrand\.troop\.formal\tproduct-export\t[a-f0-9]{40}$/m);
-  assert.match(imageRows,/^file:[^\n]*\tbrand\.troop\.simple:design\tart-source-tree\t[a-f0-9]{40}$/m);
+  const rows=imageRows.trimEnd().split('\n').slice(1).map(row=>row.split('\t'));
+  const findRole=id=>rows.find(r=>r[1].split(',').includes(id));
+  for(const id of ['brand.title.composite','brand.troop.formal'])
+    assert.equal(findRole(id)?.[2],'product-export',id);
+  assert.equal(findRole('brand.troop.simple:design')?.[2],'art-source-tree');
+  const product=rows.filter(r=>r[2]==='product-export'), ids=product.map(r=>r[1].split(',').filter(id=>id.startsWith('product.')));
+  assert.ok(product.length>0&&ids.every(x=>x.length===1));
+  assert.equal(new Set(ids.flat()).size,product.length);
+  assert.ok(product.every(r=>r[4]&&r[4]!=='-')&&rows.filter(r=>r[2]!=='product-export').every(r=>r[4]==='-'||r[4].startsWith('repository-only · ')));
   const title=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
   const village=readFileSync(new URL('../../assets/ux-r.css',import.meta.url),'utf8');
   assert.match(title,/product-brand-art\.generated\.css/);
   assert.doesNotMatch(title,/ux-r-title-mungchi-v01\.webp/);
   assert.doesNotMatch(village,/squad-emblem-formal-v01\.png/);
+});
+
+test('legacy, browser-managed icons and custom CSS point to registered image files',async()=>{
+  const {PRODUCT_IMAGE_ROLES,productImage,productImageByPath}=await import('../../assets/product-image-art.generated.js');
+  const {HD_SHEETS,HD_ENV}=await import('../../assets/pix/hd-sheets.js');
+  for(const d of [...Object.values(HD_SHEETS),...Object.values(HD_ENV).flatMap(x=>Object.values(x))])
+    assert.equal(productImageByPath(d.src),d.src);
+  const vars=new Set(Object.keys(PRODUCT_IMAGE_ROLES).map(id=>'--product-'+id.slice(8).replaceAll('.','-')));
+  for(const file of ['index.html','assets/ux-r.css','assets/settlement.css','assets/vn-surfaces.css']){
+    const css=readFileSync(new URL('../../'+file,import.meta.url),'utf8');
+    const refs=[...css.matchAll(/var\((--product-[\w-]+)\)/g)];
+    assert.ok(refs.length,file);
+    for(const [,key] of refs)assert.ok(vars.has(key),file+': '+key);
+  }
+  const title=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
+  const manifest=JSON.parse(readFileSync(new URL('../../manifest.webmanifest',import.meta.url),'utf8'));
+  assert.ok(title.includes(productImage('product.assets.icon')));
+  assert.ok(title.includes(productImage('product.assets.icon-180')));
+  for(const icon of manifest.icons)assert.equal(productImageByPath(icon.src),icon.src);
+  assert.equal(productImageByPath('./testlab/pixel-grid/enemy-walker-8x1.png'),undefined);
 });

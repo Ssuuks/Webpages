@@ -1,3 +1,4 @@
+import {productImage, productImageByPath} from './product-image-art.generated.js';
 import {bossChargePose} from './battle/campaign-view.js';
 import {telegraphOutline} from './battle/telegraph-view.js';
 import {PRODUCT_VFX_API,productVfxActive,productProjectileVfxAllowed} from './pix/bg3-vfx-binding.js';
@@ -1034,13 +1035,16 @@ export function createRenderer(cvs, opt = {}) {
       dirty = true;
       resolve(true);
     };
-    cageHeadArt.src = new URL('./battle-art/env/' + CAGE_HEAD_IMAGE, import.meta.url).href;
+    const src = productImageByPath('assets/battle-art/env/' + CAGE_HEAD_IMAGE);
+    if (!src) { resolve(false); return; }
+    cageHeadArt.src = new URL(src, new URL('../', import.meta.url)).href;
   });
   const captiveArt = typeof Image === 'function' ? new Image() : null;
   if (captiveArt) {
     captiveArt.decoding = 'async';
     captiveArt.onload = () => { dirty = true; };
-    captiveArt.src = new URL('./' + SPECIAL_CAPTIVE_SHEET.path.replace(/^assets\//,''), import.meta.url).href;
+    const src = productImageByPath(SPECIAL_CAPTIVE_SHEET.path);
+    if (src) captiveArt.src = new URL(src, new URL('../', import.meta.url)).href;
   }
   const fieldArt = createFieldArt(nativeHD3 && hdParam !== '0' && opt.bg3FieldArt !== false, () => { dirty = true; });
   /* 움직임 줄이기: 켜고 끄는 것을 바로 따른다(T10) */
@@ -1125,7 +1129,8 @@ export function createRenderer(cvs, opt = {}) {
     farPilotAsked = true;
     const img = new Image(); img.decoding = 'async';
     img.onload = () => { farPilot = img; dirty = true; };
-    img.src = './assets/town/story-p01-pass.webp';
+    const src = productImage('product.assets.town.story-p01-pass');
+    if (src) img.src = src;
   }
   function drawFarPilot(b) {
     if (!farPilot || b.terrainArt !== 'sand-pass' || !atlas.hdOn || quality === 'low') return;
@@ -1199,7 +1204,8 @@ export function createRenderer(cvs, opt = {}) {
       r.img.decoding = 'async';
       r.img.onload = () => { r.ok = r.img.naturalWidth > 0; };
       r.img.onerror = () => { r.ok = false; };
-      r.img.src = `./assets/battle-art/cutin-${id}.webp`;
+      const src = productImage(`product.assets.battle-art.cutin-${id}`);
+      if (src) r.img.src = src;
       cutArt.set(id, r);
     }
     return r.ok ? r.img : null;

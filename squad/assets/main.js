@@ -1,3 +1,4 @@
+import {productImage} from './product-image-art.generated.js';
 import {presentJoinArt, createJoinPresentation, JOIN_BACKDROP} from './join-art.js';
 /* 숫자부대 돌격 — 게임 루프, 조작, 화면 흐름, 저장 */
 import {
@@ -35,15 +36,15 @@ import { formationPortrait, paintedPortrait, VILLAGE_ART } from './settlementart
 import { warmImages } from './vn-player.js';
 // Battle-skill source expressions: serious slot only. Moru shares the V07 VN family.
 const SKILL_FACE_SOURCE = Object.freeze({
-  "mungchi": "./art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp",
-  "bori": "./art-concepts/br-character/bori/bori-vn-serious-v01.webp",
-  "nabi": "./art-concepts/br-character/nabi/nabi-vn-serious-v01.webp",
-  "fox": "./art-concepts/br-character/moru-sol/moru-sol-vn-pose-serious-v01.webp",
-  "penguin": "./art-concepts/br-character/penguin/penguin-vn-serious-v01.webp",
-  "cat": "./art-concepts/br-character/cat/cat-vn-serious-v01.webp",
-  "sprite": "./art-concepts/br-character/sprite/sprite-vn-serious-v01.webp",
-  "newt": "./art-concepts/br-character/newt/newt-vn-serious-v01.webp",
-  "puppy": "./art-concepts/br-character/puppy/puppy-vn-serious-v01.webp"
+  "mungchi": productImage('product.art-concepts.br-character.mungchi.mungchi-vn-serious-v01'),
+  "bori": productImage('product.art-concepts.br-character.bori.bori-vn-serious-v01'),
+  "nabi": productImage('product.art-concepts.br-character.nabi.nabi-vn-serious-v01'),
+  "fox": productImage('product.art-concepts.br-character.moru-sol.moru-sol-vn-pose-serious-v01'),
+  "penguin": productImage('product.art-concepts.br-character.penguin.penguin-vn-serious-v01'),
+  "cat": productImage('product.art-concepts.br-character.cat.cat-vn-serious-v01'),
+  "sprite": productImage('product.art-concepts.br-character.sprite.sprite-vn-serious-v01'),
+  "newt": productImage('product.art-concepts.br-character.newt.newt-vn-serious-v01'),
+  "puppy": productImage('product.art-concepts.br-character.puppy.puppy-vn-serious-v01')
 });
 import { upgState, heroLimitOf, townPop, townStageInfo, resultTownDot } from './town.js';
 import { createTownView, villageMenus, villageGroups } from './townview.js';
