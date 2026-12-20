@@ -136,7 +136,7 @@ location: "광장 벤치 또는 실제 열린 캠프 휴식 자리"
 cast: ["mungchi","cmd"]
 purpose: "빵을 나누는 친근함과 참지 못하는 식탐"
 conflictActionDecision: ["빵을 반 나눔","큰 쪽에서 떼어 먹다가 양쪽이 작아짐","지휘관에게 먼저 고르라고 함"]
-lines: [{"who":"narr","text":"광장 벤치에서 빵을 먹으려던 뭉치가 지휘관을 발견한다."},{"who":"mungchi","text":"지휘관! 마침 잘 왔다. 이거 반 나눠 줄게."},{"who":"narr","text":"뭉치가 빵을 두 조각으로 나눈다."},{"who":"mungchi","text":"어라? 이쪽이 좀 더 크네."},{"who":"narr","text":"큰 조각에서 조금 떼어 먹는다."},{"who":"mungchi","text":"음…… 이번엔 이쪽이 더 큰데?"},{"who":"narr","text":"다른 조각에서도 조금 떼어 먹는다. 잠시 후, 뭉치가 한참 작아진 두 조각을 내려다본다."},{"who":"mungchi","text":"……아하하! 미안, 미안!"},{"who":"mungchi","text":"자, 얼른 골라! 더 먹기 전에!"}]
+lines: [{"who":"narr","text":"광장 벤치에 앉아 빵을 꺼낸 뭉치와 눈이 마주쳤다."},{"who":"mungchi","text":"지휘관! 마침 잘 왔다. 이거 반 나눠 줄게."},{"who":"narr","text":"뭉치가 빵을 두 조각으로 나눴다."},{"who":"mungchi","text":"어라? 이쪽이 좀 더 크네."},{"who":"narr","text":"뭉치가 큰 쪽에서 한 입 떼어 먹었다."},{"who":"mungchi","text":"음…… 이번엔 이쪽이 더 큰데?"},{"who":"narr","text":"이번엔 반대쪽에서 한 입. 뭉치가 작아진 두 조각을 내려다봤다."},{"who":"mungchi","text":"……아하하! 미안, 미안!"},{"who":"mungchi","text":"자, 얼른 골라! 더 먹기 전에!"}]
 cue: "단일 CG: 양손에 작아진 빵 조각을 들고 웃으며 지휘관에게 내미는 뭉치. 입가 빵 부스러기, 기존 제복/모자. 방울 인연5 빵 일화와 일치."
 estimatedReadingSeconds: 25
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
@@ -165,7 +165,7 @@ location: "광장 또는 캠프의 안전한 자리"
 cast: ["mungchi","cmd","folk"]
 purpose: "퍼레이드의 즐거운 기억, 쇼맨십과 부대원의 인기, 지휘관만의 특별한 사진"
 conflictActionDecision: ["부대원들이 빌린 옛 사진을 보고 포즈를 요청","뭉치가 즐겁게 요청을 들어주고 함께 웃음","지휘관 사진에만 사인"]
-lines: [{"who":"narr","text":"광장에 모인 부대원들이 뭉치에게 빌린 옛날 사진을 돌려 보고 있다."},{"who":"narr","text":"사진 속 뭉치는 화려한 퍼레이드 복장을 입고 환하게 웃고 있다."},{"who":"mungchi","text":"어때? 지금이랑은 좀 다르지?"},{"who":"mungchi","text":"사진만 보면 나, 그때도 꽤 인기 있었겠는데?"},{"who":"narr","text":"한 부대원이 사진 속의 포즈를 흉내 내 달라고 부탁한다."},{"who":"mungchi","text":"오, 그거? 잘 봐!"},{"who":"narr","text":"뭉치가 모자를 고쳐 쓰고 능숙하게 팔을 펼친다."},{"who":"mungchi","text":"자, 여러분! 오늘도 신나게 놀다 가세요!"},{"who":"narr","text":"부대원들이 환호하며 박수를 보낸다. 뭉치도 신이 나서 몇 번 더 포즈를 취한다."},{"who":"mungchi","text":"아하하! 오랜만에 하니까 재밌네!"},{"who":"narr","text":"지휘관도 사진 한 장을 건네받는다."},{"who":"mungchi","text":"어? 지휘관도 하나 받았어?"},{"who":"mungchi","text":"잠깐만. 네 건 특별히 사인도 해 줄게."},{"who":"narr","text":"뭉치가 사진 뒷면에 큼지막하게 사인을 하고 돌려준다."},{"who":"mungchi","text":"잘 간직해! 나중에 내가 더 유명해지면 귀해지는 거야!"}]
+lines: [{"who":"narr","text":"부대원들이 광장에 모여 뭉치의 옛 사진을 돌려 보고 있었다."},{"who":"narr","text":"사진 속 뭉치는 퍼레이드 복장으로 활짝 웃고 있었다."},{"who":"mungchi","text":"어때? 지금이랑은 좀 다르지?"},{"who":"mungchi","text":"사진만 보면 나, 그때도 꽤 인기 있었겠는데?"},{"who":"narr","text":"부대원 하나가 사진 속 포즈를 보여 달라고 했다."},{"who":"mungchi","text":"오, 그거? 잘 봐!"},{"who":"narr","text":"뭉치가 모자를 고쳐 쓰고 두 팔을 활짝 펼쳤다."},{"who":"mungchi","text":"자, 여러분! 오늘도 신나게 놀다 가세요!"},{"who":"narr","text":"박수와 환호가 터졌다. 뭉치는 포즈를 몇 번 더 보여 줬다."},{"who":"mungchi","text":"아하하! 오랜만에 하니까 재밌네!"},{"who":"narr","text":"내게도 사진 한 장이 돌아왔다."},{"who":"mungchi","text":"어? 지휘관도 하나 받았어?"},{"who":"mungchi","text":"잠깐만. 네 건 특별히 사인도 해 줄게."},{"who":"narr","text":"뭉치가 사진 뒷면에 큼직하게 사인해서 돌려줬다."},{"who":"mungchi","text":"잘 간직해! 나중에 내가 더 유명해지면 귀해지는 거야!"}]
 cue: "단일 CG: 사인한 사진을 내밀며 자신만만하게 웃는 뭉치, 뒤편 박수 치는 부대원들. 사진 앞면은 퍼레이드 당시 뭉치 단독, 사인은 지문으로 전달해도 됨. 하루/사고/새 과거 인물 없음. 현재 제품 외형 유지, 옛 복장은 연출 후보."
 estimatedReadingSeconds: 42
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
@@ -194,7 +194,7 @@ location: "캠프/마을 안쪽의 안전한 순찰 동선"
 cast: ["mungchi","cmd"]
 purpose: "위험할지도 모르는 소리에 먼저 나서는 대장, 뒤늦게 드러나는 겁과 갭 모에"
 conflictActionDecision: ["순찰 중 어두운 곳에서 수상한 소리를 들음","뭉치가 위험 여부를 확인하려고 먼저 접근","갑자기 굴러오는 양동이에 놀라 매달리고 안심한 뒤 다시 앞장섬"]
-lines: [{"who":"narr","text":"지휘관과 함께 야간 순찰을 돌던 뭉치가 갑자기 걸음을 멈춘다."},{"who":"narr","text":"어두운 골목에서 무언가 긁히는 소리가 들린다."},{"who":"mungchi","text":"쉿. 잠깐만."},{"who":"narr","text":"뭉치의 표정이 진지해진다."},{"who":"mungchi","text":"저쪽에 뭐가 있는 것 같아. 내가 먼저 볼게."},{"who":"narr","text":"손전등을 들어 조심스럽게 다가가는 뭉치. 그때 빈 양동이가 요란한 소리를 내며 발치로 굴러온다."},{"who":"mungchi","text":"꺄아아악!"},{"who":"narr","text":"뭉치가 반사적으로 지휘관에게 매달린다."},{"who":"narr","text":"손전등 불빛에 데굴데굴 굴러가는 양동이가 보인다."},{"who":"mungchi","text":"……뭐야. 양동이였어?"},{"who":"narr","text":"뭉치가 안도의 한숨을 내쉰다."},{"who":"mungchi","text":"아으…… 진짜 무서웠다."},{"who":"narr","text":"지휘관이 웃음을 터뜨리자 그제야 자신이 매달려 있다는 사실을 깨닫는다."},{"who":"mungchi","text":"아, 웃지 마! 깜짝 놀랐단 말이야!"},{"who":"narr","text":"뭉치가 지휘관을 놓고 모자를 고쳐 쓰며 다시 앞장선다."},{"who":"mungchi","text":"자! 순찰 계속한다!"},{"who":"narr","text":"몇 걸음 걷다가 슬쩍 뒤를 돌아본다."},{"who":"mungchi","text":"……좀 가까이 붙어서 와."}]
+lines: [{"who":"narr","text":"같이 야간 순찰을 돌다가 뭉치가 걸음을 멈췄다."},{"who":"narr","text":"어두운 골목에서 뭔가 긁히는 소리가 났다."},{"who":"mungchi","text":"쉿. 잠깐만."},{"who":"narr","text":"뭉치의 표정이 굳었다."},{"who":"mungchi","text":"저쪽에 뭐가 있는 것 같아. 내가 먼저 볼게."},{"who":"narr","text":"뭉치가 손전등을 들고 다가갔다. 빈 양동이가 발치로 요란하게 굴러왔다."},{"who":"mungchi","text":"꺄아아악!"},{"who":"narr","text":"뭉치가 내 팔에 매달렸다."},{"who":"narr","text":"손전등 불빛 너머로 양동이가 데굴데굴 굴렀다."},{"who":"mungchi","text":"……뭐야. 양동이였어?"},{"who":"narr","text":"뭉치가 길게 숨을 내쉬었다."},{"who":"mungchi","text":"아으…… 진짜 무서웠다."},{"who":"narr","text":"웃음이 터졌다. 뭉치가 그제야 내 팔을 내려다봤다."},{"who":"mungchi","text":"아, 웃지 마! 깜짝 놀랐단 말이야!"},{"who":"narr","text":"뭉치가 팔을 놓고 모자를 고쳐 쓰더니 앞장섰다."},{"who":"mungchi","text":"자! 순찰 계속한다!"},{"who":"narr","text":"몇 걸음 가더니 슬쩍 돌아봤다."},{"who":"mungchi","text":"……좀 가까이 붙어서 와."}]
 cue: "단일 CG: 지휘관 팔에 매달린 채 양동이임을 알아차리고 안도하는 뭉치. 놀람·안도·머쓱함, 비뚤어진 모자, 굴러간 양동이와 손전등. 지휘관 얼굴/정체 미노출. 실제 경보·적·전투 없음."
 estimatedReadingSeconds: 46
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
@@ -223,7 +223,7 @@ location: "캠프/마을 입구의 조용한 벤치"
 cast: ["mungchi","cmd"]
 purpose: "귀환을 기다리는 걱정에서 서로의 닮은 책임감을 알아보고 무사 귀환을 약속"
 conflictActionDecision: ["귀환하는 지휘관을 걱정하며 기다림","걱정 섞인 잔소리 끝에 자신도 같은 행동을 해왔음을 스스로 깨달음","하루 이후의 불안과 지휘관을 기다리는 마음을 털어놓고 먼저 손을 잡으며 상호 귀환 약속"]
-lines: [{"who":"narr","text":"늦은 저녁. 귀환하는 부대원들이 하나둘 숙소로 돌아간다."},{"who":"narr","text":"뭉치는 마을 입구를 서성이고 있다. 마지막으로 지휘관의 모습이 보이자 다급하게 달려간다."},{"who":"mungchi","text":"지휘관!"},{"who":"mungchi","text":"야, 왜 이렇게 늦었어! 어디 다친 데는 없어?"},{"who":"narr","text":"지휘관이 괜찮다는 듯 고개를 젓는다."},{"who":"mungchi","text":"다들 먼저 보내고 너는 맨날 마지막에 오고! 그러다가 무슨 일이라도 생기면……."},{"who":"narr","text":"말을 하던 뭉치가 잠시 멈춘다."},{"who":"mungchi","text":"……하하. 내가 할 말은 아니네."},{"who":"narr","text":"뭉치가 벤치에 앉는다. 지휘관도 그 옆에 앉는다."},{"who":"mungchi","text":"하루를 두고 온 뒤로는 좀 그렇더라."},{"who":"mungchi","text":"쉬고 있으면 자꾸 그날 생각이 나. 내가 조금만 더 버텼으면 어땠을까 싶고."},{"who":"narr","text":"뭉치가 모자를 벗어 무릎 위에 올려놓는다."},{"who":"mungchi","text":"그래서 차라리 내가 나가 있는 게 마음은 편했어."},{"who":"narr","text":"잠시 침묵이 흐른다."},{"who":"mungchi","text":"……근데 오늘 네가 안 오니까, 별생각이 다 들더라."},{"who":"mungchi","text":"나…… 너까지 기다리는 건 너무 힘들어."},{"who":"narr","text":"뭉치가 지휘관의 손을 잡는다."},{"who":"mungchi","text":"그러니까 꼭 돌아와. 알았지?"},{"who":"narr","text":"지휘관이 뭉치의 손을 마주 잡고 고개를 끄덕인다."},{"who":"mungchi","text":"……응. 나도."},{"who":"mungchi","text":"나도 꼭 돌아올게."}]
+lines: [{"who":"narr","text":"늦은 저녁, 먼저 돌아온 부대원들이 하나둘 숙소로 향했다."},{"who":"narr","text":"입구를 서성이던 뭉치가 나를 보자마자 뛰어왔다."},{"who":"mungchi","text":"지휘관!"},{"who":"mungchi","text":"야, 왜 이렇게 늦었어! 어디 다친 데는 없어?"},{"who":"narr","text":"고개를 저었다."},{"who":"mungchi","text":"다들 먼저 보내고 너는 맨날 마지막에 오고! 그러다가 무슨 일이라도 생기면……."},{"who":"narr","text":"뭉치가 말을 멈췄다."},{"who":"mungchi","text":"……하하. 내가 할 말은 아니네."},{"who":"narr","text":"뭉치가 벤치에 앉았다. 그 옆에 앉았다."},{"who":"mungchi","text":"하루를 두고 온 뒤로는 좀 그렇더라."},{"who":"mungchi","text":"쉬고 있으면 자꾸 그날 생각이 나. 내가 조금만 더 버텼으면 어땠을까 싶고."},{"who":"narr","text":"뭉치가 모자를 벗어 무릎에 올려뒀다."},{"who":"mungchi","text":"그래서 차라리 내가 나가 있는 게 마음은 편했어."},{"who":"narr","text":"한동안 둘 다 말이 없었다."},{"who":"mungchi","text":"……근데 오늘 네가 안 오니까, 별생각이 다 들더라."},{"who":"mungchi","text":"나…… 너까지 기다리는 건 너무 힘들어."},{"who":"narr","text":"뭉치가 내 손을 잡았다."},{"who":"mungchi","text":"그러니까 꼭 돌아와. 알았지?"},{"who":"narr","text":"뭉치의 손을 마주 잡고 고개를 끄덕였다."},{"who":"mungchi","text":"……응. 나도."},{"who":"mungchi","text":"나도 꼭 돌아올게."}]
 cue: "단일 CG: 밤 입구 벤치, 모자를 무릎에 둔 뭉치가 먼저 지휘관 손을 잡고 바라보는 모습. 평소와 달리 여리고 진지한 표정, 눈가 약간의 물기, 따뜻한 마을 조명. 지휘관 얼굴/하루 회상 금지."
 estimatedReadingSeconds: 57
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
@@ -252,7 +252,7 @@ location: "열린 동료 숙소 또는 안전한 캠프 휴식 자리(숙소 CG 
 cast: ["mungchi","cmd"]
 purpose: "함께 이룬 마을과 성장한 동료들을 믿고 둘 다 편하게 쉴 수 있는 관계"
 conflictActionDecision: ["사복으로 쉬는 뭉치를 찾아옴","성장한 부대원과 마을을 함께 돌아봄","서로 역할을 내려놓고 쉬기를 권하며 식탐으로 마무리"]
-lines: [{"who":"narr","text":"모처럼의 휴일. 뭉치의 숙소를 찾아간 지휘관."},{"who":"narr","text":"뭉치가 헐렁한 티셔츠와 짧은 반바지 차림으로 침대 위에 누워 있다."},{"who":"mungchi","text":"어, 지휘관 왔어?"},{"who":"narr","text":"뭉치가 몸을 일으킨다. 지휘관이 평소와 다른 모습을 빤히 바라본다."},{"who":"mungchi","text":"아하하! 왜? 나도 이런 옷 입는다고!"},{"who":"mungchi","text":"오늘 아침에도 모자 쓰고 나가려는데 애들이 쉬라고 하더라."},{"who":"mungchi","text":"자기들이 알아서 할 테니까 대장님은 들어가시라고!"},{"who":"narr","text":"뭉치가 창밖을 바라보며 웃는다."},{"who":"mungchi","text":"참, 언제 이렇게 컸는지."},{"who":"narr","text":"창밖으로 부대원들이 인사를 나누며 지나간다."},{"who":"mungchi","text":"우리 처음 만났을 때 생각나?"},{"who":"mungchi","text":"그땐 사람들 데려와도 어디서 재워야 하나부터 걱정했잖아."},{"who":"mungchi","text":"이젠 우리가 좀 쉬겠다고 해도 다들 자기 할 일 알아서 하고."},{"who":"narr","text":"뭉치가 흐뭇한 표정으로 마을을 바라본다."},{"who":"mungchi","text":"하하! 우리 꽤 잘해 냈지?"},{"who":"narr","text":"뭉치가 지휘관을 바라본다."},{"who":"mungchi","text":"너랑 같이하길 잘했다. 정말로."},{"who":"narr","text":"뭉치가 침대 옆자리를 톡톡 두드린다."},{"who":"mungchi","text":"자, 이리 와. 너도 좀 쉬어."},{"who":"mungchi","text":"오늘은 나도 대장 안 할 거니까 너도 지휘관 하지 마!"},{"who":"narr","text":"지휘관이 옆에 앉는다. 뭉치가 편안하게 몸을 늘어뜨린다."},{"who":"mungchi","text":"……아, 그러고 보니 뭐 먹을 거 안 가져왔어?"}]
+lines: [{"who":"narr","text":"모처럼 쉬는 날. 뭉치의 숙소를 찾았다."},{"who":"narr","text":"뭉치는 헐렁한 티셔츠에 짧은 반바지 차림으로 침대에 누워 있었다."},{"who":"mungchi","text":"어, 지휘관 왔어?"},{"who":"narr","text":"뭉치가 몸을 일으켰다. 낯선 차림에 눈길이 갔다."},{"who":"mungchi","text":"아하하! 왜? 나도 이런 옷 입는다고!"},{"who":"mungchi","text":"오늘 아침에도 모자 쓰고 나가려는데 애들이 쉬라고 하더라."},{"who":"mungchi","text":"자기들이 알아서 할 테니까 대장님은 들어가시라고!"},{"who":"narr","text":"뭉치가 창밖을 보며 웃었다."},{"who":"mungchi","text":"참, 언제 이렇게 컸는지."},{"who":"narr","text":"창밖으로 부대원들이 인사를 나누며 지나갔다."},{"who":"mungchi","text":"우리 처음 만났을 때 생각나?"},{"who":"mungchi","text":"그땐 사람들 데려와도 어디서 재워야 하나부터 걱정했잖아."},{"who":"mungchi","text":"이젠 우리가 좀 쉬겠다고 해도 다들 자기 할 일 알아서 하고."},{"who":"narr","text":"뭉치는 한참 말없이 마을을 바라봤다."},{"who":"mungchi","text":"하하! 우리 꽤 잘해 냈지?"},{"who":"narr","text":"뭉치와 눈이 마주쳤다."},{"who":"mungchi","text":"너랑 같이하길 잘했다. 정말로."},{"who":"narr","text":"뭉치가 침대 옆자리를 톡톡 두드렸다."},{"who":"mungchi","text":"자, 이리 와. 너도 좀 쉬어."},{"who":"mungchi","text":"오늘은 나도 대장 안 할 거니까 너도 지휘관 하지 마!"},{"who":"narr","text":"옆에 앉았다. 뭉치가 다시 몸을 늘어뜨렸다."},{"who":"mungchi","text":"……아, 그러고 보니 뭐 먹을 거 안 가져왔어?"}]
 cue: "단일 CG: 헐렁한 티셔츠와 돌핀팬츠, 모자 벗은 귤빛 단발, 침대에 편하게 기대어 한쪽 무릎을 세우고 옆자리를 두드리며 웃는 뭉치. 제복/장교 모자/확성기는 배경, 햇살. 꾸민 외출복·홍조·포옹 중심 금지."
 estimatedReadingSeconds: 59
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
@@ -309,7 +309,7 @@ location: "모닥불"
 cast: ["mungchi","cmd"]
 purpose: "허세 속 겁을 가볍게 드러냄"
 conflictActionDecision: ["뭉치의 질문","지휘관 기존 답 둘 중 선택","각 답에 기존 반응"]
-lines: [{"who":"mungchi","text":"확성기 없으면 내 목소리 작아 보여?"}]
+lines: [{"who":"mungchi","text":"확성기 없으면 내 목소리 작게 들려?"}]
 cue: "확성기 스위치를 끔"
 estimatedReadingSeconds: 12
 skipReplay: "답 선택 전 닫아도 기존 due 유지; 선택 후 기존 answerCamp 한 번만, 다시보기 무보상"
@@ -391,7 +391,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "생활 속 점검·허세·배려"
 conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"확성기 건전지 갈았어! 이제 마을 끝까지 들려! …너무 들리나?"}]
+lines: [{"who":"mungchi","text":"확성기 건전지 갈았어! 이제 마을 끝에서도 다 들려! …너무 잘 들리나?"}]
 cue: "스위치 토글"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
@@ -651,7 +651,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "복장"
 conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
-lines: [{"who":"mungchi","text":"모자 벗으면 못 알아보는 사람도 있더라. 얼굴도 좀 기억해 달라고!"}]
+lines: [{"who":"mungchi","text":"모자 벗으니까 나 못 알아보는 사람도 있더라. 얼굴도 좀 기억해 달라고!"}]
 cue: "스카프 정리"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
@@ -833,7 +833,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "주민"
 conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
-lines: [{"who":"mungchi","text":"새로 온 사람한테 어디서 쉬면 되는지 알려 줬어. 처음 오면 헤맬 수 있잖아."}]
+lines: [{"who":"mungchi","text":"새로 온 사람한테 쉴 곳 알려 줬어. 처음 오면 헤맬 수 있잖아."}]
 cue: "캠프 방향 안내"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"

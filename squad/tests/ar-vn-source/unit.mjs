@@ -316,3 +316,17 @@ test('P01 cues preserve the speaker, approved rescue motion and dawn transition'
  assert.deepEqual(threat.effects.map(f=>f.target),['scene','speaker']);
  assert.equal(frames('dawn1_1')[3].visual.background,'p01-dawn');
 });
+
+test('daily continuations use the published save identity and keep their gameplay guards',()=>{
+ const defs=productNarrativeDefinitions(),byId=new Map(defs.map(def=>[def.id,def]));
+ const facts=(c)=>[...(c.kind==='fact'?[c.fact]:[]),...(c.children??[]).flatMap(facts),...(c.child?facts(c.child):[])];
+ const daily=defs.filter(d=>/^narrative-scene:br_[a-z]+_daily_\d+$/.test(d.id));
+ const edges=daily.flatMap(d=>facts(d.data.condition).filter(f=>f.kind==='scene-seen'&&/_daily_\d+$/.test(f.id)));
+ assert.equal(edges.length,150);
+ assert.ok(edges.every(f=>f.id.startsWith('narrative-scene:')&&byId.has(f.id)));
+ const second=byId.get('narrative-scene:br_mungchi_daily_02').data;
+ assert.ok(facts(second.condition).some(f=>f.id==='narrative-scene:br_mungchi_daily_01'));
+ assert.ok(second.condition.children.some(c=>c.metric?.kind==='max-cleared-level'&&c.op==='gte'&&c.value===15));
+ const third=byId.get('narrative-scene:br_mungchi_daily_03').data;
+ assert.ok(facts(third.condition).some(f=>f.kind==='guard-formed'));
+});
