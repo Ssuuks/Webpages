@@ -188,7 +188,7 @@ body #scrTown[data-static-village] #townFacilityList{display:grid;grid-template-
   flex:none;min-height:44px;padding:0 2px;margin:0;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;
   color:var(--ssd-muted,#cbd6e6);font:700 14px/1.2 var(--ui-system-font);white-space:nowrap;text-shadow:var(--ssd-shade)
 }
-.ssd-tab[aria-current="page"]{color:var(--ssd-accent,#9bdbff);border-bottom-color:currentColor}
+.village-tab-list>.ssd-tab[aria-current="page"]{color:var(--ssd-accent,#9bdbff);border-bottom-color:currentColor;outline:0}
 /* 아래 3묶음(마을 홈과 같은 아이콘), 현재 위치는 금색 */
 :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-groups{
   order:99;position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:auto -6.4% 0;
@@ -237,7 +237,7 @@ body #scrTown[data-static-village] #townFacilityList{display:grid;grid-template-
 .ssd-metrics{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;margin:8px 0 0;padding:12px 0;border-top:1px solid var(--ssd-hair)}
 .ssd-metrics dt{color:var(--ssd-muted);font:600 14px/1.3 var(--ui-system-font)}
 .ssd-metrics dd{margin:0;text-align:right;color:var(--ssd-text);font:700 14px/1.3 var(--ui-system-font);font-variant-numeric:tabular-nums}
-.ssd-band{margin:8px 0 0;padding:6px 0;color:var(--ssd-gold);font:700 13px/1.3 var(--ui-system-font);border-top:1px solid var(--ssd-hair)}
+.ssd-train .ssd-band{margin:8px 0 0;padding:6px 0;color:var(--ssd-gold);font:700 13px/1.3 var(--ui-system-font);border-top:1px solid var(--ssd-hair)}
 .ssd-ability{padding:8px 0;border-top:1px solid var(--ssd-hair);text-align:left}
 .ssd-ability:first-child{border-top:0}
 .ssd-ability b{color:var(--ssd-gold);font:700 15px/1.3 var(--ui-system-font)}
@@ -252,7 +252,7 @@ body #scrTown[data-static-village] #townFacilityList{display:grid;grid-template-
 .ssd-gallery h2{margin:2px 0;color:var(--ssd-text);font:800 23px/1.25 var(--ui-system-font)}
 .ssd-hint{margin:0;color:var(--ssd-muted);font:600 13px/1.4 var(--ui-system-font)}
 .ssd-link{min-height:44px;padding:0;margin:0;background:none;border:0;color:var(--ssd-accent);font:700 14px/1.2 var(--ui-system-font);text-shadow:inherit}
-.ssd-abilities{margin:4px 0 8px;padding:4px 12px;border:1px solid var(--ssd-hair);border-radius:10px;background:#091a31c9}
+.ssd-gallery+.ssd-abilities{margin:4px 0 8px;padding:4px 12px;border:1px solid var(--ssd-hair);border-radius:10px;background:#091a31c9}
 .ssd-roster{display:flex;gap:12px;padding:4px 2px;overflow-x:auto;scrollbar-width:none}
 .ssd-pick{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;margin:0;background:none;border:0;color:var(--ssd-text);font:600 12px/1.2 var(--ui-system-font);opacity:.7}
 .ssd-pick[aria-pressed="true"]{opacity:1;color:var(--ssd-gold)}

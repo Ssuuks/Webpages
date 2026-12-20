@@ -72,9 +72,12 @@ export function createTrainingView(ctx) {
     list.append(row({ lead: icon('gear'), title: '탄종', desc: ctx.ammoName(), right: '정비', onClick: () => ctx.openTab('ammo') }));
     box.append(list);
     const stats = el('dl', 'ssd-metrics');
+    // 시안의 이름(시작 병력 · 총알 피해 · 코인 보급)으로, 값은 강화 효과 글(store.UPGRADES)에서 그대로 읽는다
+    const metric = { start: [/^(.*?)으로 출발.*$/, '시작 병력'], fire: [/^총알 피해 (.*)$/, '총알 피해'], coin: [/^받는 코인 (.*)$/, '코인 보급'] };
     for (const u of ctx.UPGRADES) {
-      const lv = ctx.upgInfo(u).lv;
-      stats.append(el('dt', '', u.name), el('dd', '', u.effect(lv).split(' · ')[0]));
+      const text = u.effect(ctx.upgInfo(u).lv).split(' · ')[0], m = metric[u.id];
+      const value = m && m[0].test(text) ? text.replace(m[0], '$1') : text;
+      stats.append(el('dt', '', m ? m[1] : u.name), el('dd', '', value));
     }
     box.append(stats);
     if (lead && ctx.HEROES[lead]) { box.append(el('h3', 'ssd-band', '대장 효과')); box.append(abilities(lead)); }
@@ -126,6 +129,13 @@ export function createTrainingView(ctx) {
       }
     }
     const n = ctx.slots();
+    if (isLead && n) {
+      // 시안: 대장 화면에서 지원 편성 줄 — 지금 지원을 보여 주고, 누르면 지원으로 넣을 동료 쪽으로 넘긴다
+      const names = d.deck.sup.map(x => M[x]?.name).filter(Boolean).join(' · ');
+      const next = available.find(x => x !== id && ctx.canSup(d, x));
+      list.append(row({ lead: icon('crew'), title: '지원 편성', desc: names || '지원 선택', right: '›', disabled: !next,
+        onClick: () => { ctx.sfx.click(); view = d.deck.sup[0] || next; render('scrHero', 'hero'); } }));
+    }
     if (ctx.canSup(d, id) && !isLead) {
       const full = d.deck.sup.length >= n;
       const desc = inSup ? `지원 중 · ${d.deck.sup.length}/${n}` : away ? '파견 중이라 편성할 수 없어요' : !n ? '지원 칸이 잠겨 있어요' : full ? `지원 칸이 찼어요 · ${d.deck.sup.length}/${n}` : `지원 칸 ${d.deck.sup.length}/${n}`;
