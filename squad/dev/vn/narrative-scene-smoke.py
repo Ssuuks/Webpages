@@ -68,7 +68,7 @@ cases = [
         {"text": "기지 지도 펼침", "background": "town-plaza", "actor": "penguin"},
     ]},
     {"name": "power-return", "scene": "dawn1_5", "sizes": all_sizes, "steps": [
-        {"text": "불빛이 하나씩 들어온다", "background": "town-lit", "actor": None},
+        {"text": "불빛이 하나씩 들어온다", "background": "p05-electrified-village-night", "actor": None},
     ]},
 ]
 for name, scene, who, background in boss_links:
@@ -116,7 +116,12 @@ cases.extend([
         {"text": "낡은 사진 한 장", "cg": "mungchi-bond02-old-photo", "fallback": "town-plaza", "count": 0, "first": True},
         {"text": "반짝이는 푸른 옷", "cg": "mungchi-bond02-old-photo", "fallback": "town-plaza", "count": 0, "caption": True},
         {"text": "이게 언제였는진 모르겠어", "background": "town-plaza", "actor": "mungchi", "framing": "upper"},
-        {"text": "사인이 큼직하게 남았다", "background": "town-plaza", "actor": "mungchi", "framing": "upper"},
+        {"text": "사인이 큼직하게 남았다", "cg": "mungchi-bond02-autograph", "fallback": "town-plaza", "count": 0},
+        {"text": "나중에 내가 더 유명해지면", "background": "town-plaza", "actor": "mungchi"},
+    ]},
+    {"name": "bori-bond05-doodles", "scene": "narrative-scene:br_bori_bond_05", "sizes": all_sizes, "steps": [
+        {"text": "보리의 눈이 점점 반짝인다.", "cg": "bori-bond05-doodles", "fallback": "town-plaza", "count": 0},
+        {"text": "오히려 좋은데요?", "background": "town-plaza", "actor": "bori"},
     ]},
     {"name": "p06-empty-quiet", "scene": "narrative-scene:c1p06_empty_costume_after", "sizes": all_sizes, "steps": [
         {"text": "안은 비어 있었다", "cg": "p06-empty-costume", "fallback": "p06-plaza", "count": 0, "caption": True, "first": True},

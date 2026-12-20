@@ -13078,14 +13078,8 @@ export const productNarrativeDefinitions=()=>([
           "framing": "upper",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "happy"
-              }
-            ]
+            "cg": "mungchi-bond02-autograph",
+            "actors": []
           }
         },
         {
@@ -20095,14 +20089,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "보리의 눈이 점점 반짝인다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
+            "cg": "bori-bond05-doodles",
+            "actors": []
           }
         },
         {
