@@ -109,12 +109,12 @@ test('CG-06 engine step projection and portrait flash initialize silently on res
   const ticks=Math.ceil(100*GROWTH_PACE.campaign.mm/10000);
   for(let i=0;i<ticks;i++){s.step();syncCampaignView(screen,s,{events:true});}
   assert.equal(growthStatusModel(screen).primary,'진군 '+GROWTH_PACE.campaign.mm/1000+'m');
-  assert.equal(growthStatusModel(screen).bonus,'+5%');
+  assert.equal(growthStatusModel(screen).bonus,'+'+GROWTH_PACE.campaign.pct+'%'); // CD-BAL 6: campaign step +10%
   assert.equal(growthStatusModel(screen).flash,true);
   const replay=restoreCampaignSession({content,checkpoint:s.checkpoint()});
   syncCampaignView(screen,replay);
   assert.equal(growthStatusModel(screen).flash,false);
-  assert.equal(replay.view().growth.bonusPct,5);
+  assert.equal(replay.view().growth.bonusPct,GROWTH_PACE.campaign.pct);
   assert.deepEqual(s.checkpoint(),replay.checkpoint());
   const hidden=restoreCampaignSession({content,checkpoint:state});
   for(let i=0;i<ticks;i++)hidden.step();

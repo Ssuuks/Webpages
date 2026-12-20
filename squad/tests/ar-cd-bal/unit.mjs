@@ -135,17 +135,25 @@ test('CD-BAL test sortie isolation: ?v3=1 opens only in the Test Lab memory prof
   assert.match(main,/const endlessV3Test=\(\)=>\{if\(!ISOLATED_PROFILE\)return false;/,'product page ignores ?v3=1');
   assert.equal((main.match(/endlessV3Test\(\)/g)??[]).length,2,'every 64/10 test-sortie use goes through the guarded check');
 });
-test('CD-BAL 6 growth pace: campaign steps every 2.5 eligible kills / 45 m; endless and every other mode keep the CG-01 100 kills / 10 m',async()=>{
-  const {GROWTH_PACE,growthPace,growthStep,KILLS_PER_STEP,DISTANCE_MM_PER_STEP,MAX_GROWTH_STEP}=await import('../../assets/battle/growth.js');
-  assert.deepEqual({...GROWTH_PACE.default},{kills:KILLS_PER_STEP,mm:DISTANCE_MM_PER_STEP});
-  assert.deepEqual({...GROWTH_PACE.campaign},{kills:2.5,mm:45000});
+test('CD-BAL 6 growth pace: campaign grows +10% per 5 eligible kills / 100 m; endless and every other mode keep the CG-01 +5% per 100 kills / 10 m; both cap at +100%',async()=>{
+  const {GROWTH_PACE,growthPace,growthStep,growthMultiplier,growthFacts,maxGrowthStep,KILLS_PER_STEP,DISTANCE_MM_PER_STEP,MAX_GROWTH_STEP,MAX_GROWTH_BONUS_PCT}=await import('../../assets/battle/growth.js');
+  assert.deepEqual({...GROWTH_PACE.default},{kills:KILLS_PER_STEP,mm:DISTANCE_MM_PER_STEP,pct:5});
+  assert.deepEqual({...GROWTH_PACE.campaign},{kills:5,mm:100000,pct:10});
+  for (const pace of Object.values(GROWTH_PACE)) {
+    assert.ok(Number.isInteger(pace.kills)&&Number.isInteger(pace.mm)&&Number.isInteger(pace.pct),'whole numbers only');
+    assert.equal(maxGrowthStep(pace)*pace.pct,MAX_GROWTH_BONUS_PCT);
+  }
+  assert.equal(MAX_GROWTH_STEP,20);assert.equal(maxGrowthStep(),20);
   for (const kind of ['endless','raid','defense',undefined,'toString']) assert.equal(growthPace(kind),GROWTH_PACE.default,String(kind));
   assert.equal(growthPace('campaign'),GROWTH_PACE.campaign);
   const c=GROWTH_PACE.campaign;
-  assert.deepEqual([2,3,5,24,25,49,50].map(k=>growthStep('attack',k,0,c)),[0,1,2,9,10,19,20]);
-  assert.deepEqual([44999,45000,450000].map(mm=>growthStep('defense',0,mm,c)),[0,1,10]);
-  assert.equal(growthStep('attack',1e6,0,c),MAX_GROWTH_STEP);
+  assert.deepEqual([4,5,9,10,24,25,49,50,500].map(k=>growthStep('attack',k,0,c)),[0,1,1,2,4,5,9,10,10]);
+  assert.deepEqual([99999,100000,616000,5e6].map(mm=>growthStep('defense',0,mm,c)),[0,1,6,10]);
   assert.equal(growthStep('support',99,1e6,c),0);
+  assert.equal(growthMultiplier(10,c),2);assert.equal(growthMultiplier(20),2);assert.equal(growthMultiplier(1,c),1.1);assert.equal(growthMultiplier(1),1.05);
+  const facts=(kills,pace)=>growthFacts({eligibleKills:kills,priorMm:0,originZ:0,highZ:0},{segmentPeak:10},'bhero:fox',pace);
+  assert.deepEqual([facts(25,c).bonusPct,facts(50,c).capped,facts(45,c).capped],[50,true,false]);
+  assert.deepEqual([facts(100).bonusPct,facts(2000).capped],[5,true]);
   assert.equal(growthStep('attack',99,0),0);assert.equal(growthStep('attack',100,0),1);
   assert.equal(growthStep('defense',0,9999),0);assert.equal(growthStep('defense',0,10000),1);
 });

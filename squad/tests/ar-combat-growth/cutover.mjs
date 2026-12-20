@@ -61,7 +61,7 @@ test('CG-03: growth step refreshes only the basic slot without changing N, skill
   const basic=currentHero.slots.find(x=>x.atk!==undefined);
   assert.equal(session.growth().step,1);
   assert.equal(cp.squad.n,end.squad.n);
-  near(basic.atk,start.atk*1.05);
+  near(basic.atk,start.atk*(1+GROWTH_PACE.campaign.pct/100)); // CD-BAL 6: campaign step +10% (CG-01 +5% elsewhere)
   assert.deepEqual(currentHero.base,current(cp,hero).base);
   assert.equal(current(end,support).slots.some(x=>x.atk!==undefined),false);
   const restored=restoreCampaignSession({content:C,checkpoint:JSON.parse(JSON.stringify(session.checkpoint()))});
