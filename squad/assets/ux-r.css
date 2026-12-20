@@ -608,3 +608,19 @@ body:has(:is(#scrLevels,#scrHero):not([hidden])) #toast:not([hidden]) {
 /* 전투·정산 행동은 설정 메뉴와 같은 글꼴/굵기. 타이틀과 연출 문구는 제외. */
 #scrTown #btnPlay b{font-family:var(--ui-system-font);font-weight:700}
 :is(#scrCard,#scrPause,#scrResult,#scrRaidRes,#scrSet) :is(.btn.primary,#pRestart){font-family:var(--ui-system-font);font-weight:700}
+
+/* SSD7 첫 화면(#613 시안 → 제품, SSD §4·§6): 원화(brandArt)는 그대로, 금색 주 행동 하나와 아이콘이 붙은 보조 글자 둘.
+   보조 둘은 남색 상자 대신 글자 버튼(터치 48px, 간격 24). 아이콘은 UI manifest의 기존 #445 아이콘을 runtimeImages로 연결. */
+#scrLanding .landing-actions{align-items:center}
+#scrLanding .landing-actions>#landingPlay{width:85%}
+#scrLanding .landing-sub{display:flex;justify-content:center;gap:24px;width:100%;margin-top:8px}
+#scrLanding .landing-actions :is(#landingSet,#landingSave){
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:auto;min-width:48px;min-height:48px;padding:0 8px;margin:0;
+  border:0;border-image:none;border-radius:0;background:none;box-shadow:none;
+  font:700 16px/1.25 var(--body);color:var(--std-text);white-space:nowrap;
+  text-shadow:0 2px 3px #010815,0 0 12px #010815c9;
+}
+#scrLanding .landing-icon{width:24px;height:24px;flex:none;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #010915aa)}
+#landingSet .landing-icon{background-image:var(--product-assets-ui-icons-icon-menu-settings)}
+#landingSave .landing-icon{background-image:var(--product-assets-ui-icons-icon-wallet-blueprint-v01)}
