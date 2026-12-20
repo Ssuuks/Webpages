@@ -1,3 +1,4 @@
+import {inlineProductImageCss} from './lib/review-image-css.mjs';
 // Self-contained VN review: product CSS and controller, real assets, no external calls.
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
@@ -18,6 +19,8 @@ let productStyle=product.match(/<style>([\s\S]*?)<\/style>/)?.[1]??'';
 let css=await read('assets/vn-player.css')+'\n'+await read('assets/vn-surfaces.css');
 for(const m of css.matchAll(/url\("(\.\/[^"]+)"\)/g))css=css.replaceAll(m[1],await uri('assets/'+m[1].slice(2)));
 for(const m of productStyle.matchAll(/url\("(\.\/assets\/[^"]+)"\)/g))productStyle=productStyle.replaceAll(m[1],await uri(m[1]));
+css=await inlineProductImageCss(css,uri);
+productStyle=await inlineProductImageCss(productStyle,uri);
 const sections=['scrPast','scrRoll','scrEnding','scrStory'].map(id=>{
   const start=product.indexOf('<section id="'+id+'"'),end=product.indexOf('</section>',start)+10;
   if(start<0||end<10)throw Error('Missing product section '+id);

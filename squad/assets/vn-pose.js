@@ -1,3 +1,4 @@
+import {productImage} from './product-image-art.generated.js';
 // Full-body pose variants are optional. Explicit CG, motion and authored art stay intact.
 import {VN_POSE_ART,VN_FULLBODY_ART,VN_BOSS_FORM_ART} from './vn-pose-registry.js';
 import {JOIN_ART} from './join-art.js';
@@ -5,8 +6,8 @@ export const VN_STILLS=Object.freeze({
   ...Object.fromEntries(Object.entries(JOIN_ART).map(([id,a])=>[id,a.still])),
   ...VN_FULLBODY_ART,
   ...Object.fromEntries(Object.entries(VN_BOSS_FORM_ART).map(([id,forms])=>[id,forms.general])),
-  click:'./art-concepts/br-character/click/click-fullbody-v15-transparent.png',
-  eutteum:'./art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png',
+  click:productImage('product.art-concepts.br-character.click.click-fullbody-v15-transparent'),
+  eutteum:productImage('product.art-concepts.br-character.eutteum.eutteum-fullbody-v07-transparent'),
 });
 export function resolvePoseArt(key){
   if(typeof key!=='string')return null;

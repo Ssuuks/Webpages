@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
+import {pixelGridAssetUrl} from '../../testlab/pixel-grid/adapter.js';
 import {createNativePixelGrid} from '../../assets/pix/bg3-native-roster.js';
 
 test('HD3 enemy sizes are assigned by art role; runtime and Lab read the same eight-frame sheets',()=>{
@@ -12,7 +13,6 @@ test('HD3 enemy sizes are assigned by art role; runtime and Lab read the same ei
     assert.deepEqual(roster.layout[roster.foes[id]],{cell:Math.ceil((cell+2)/3)*3,n:8,s:3});
     const src=readFileSync(new URL('../../assets/pix/native-actors/'+name,import.meta.url));
     assert.deepEqual([src.readUInt32BE(16),src.readUInt32BE(20)],[cell*8,cell]);
-    if(['cannon','cart','mole','bomb'].includes(id))
-      assert.deepEqual(src,readFileSync(new URL('../../testlab/pixel-grid/'+name,import.meta.url)));
+    assert.equal(pixelGridAssetUrl(row).href,new URL('../../assets/pix/native-actors/'+name,import.meta.url).href);
   }
 });

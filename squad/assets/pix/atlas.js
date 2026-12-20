@@ -1,3 +1,4 @@
+import {specialArt} from './bg3-cage-heads.generated.js';
 import {BG3_HERO_FORMAT} from './matrix.js';
 /* 아틀라스 — art.js 그림을 텍스처 페이지(캔버스)에 한 번 굽는다.
    단계(1·0.75·0.5·0.33)마다 따로 줄여 구워 두고, 그릴 때는 항상 1:1로 정수 좌표에 찍는다(반짝임 없음).
@@ -478,10 +479,11 @@ export function paletteShift(pal, variantPal) {
 }
 
 
-/* Four special-unit icons use already adopted front-facing rescue sprites.
-   Same 9x9 logical cell and existing one-pixel outline as the legacy icons. */
+/* Fallback used while the shared approved-input head sheet loads or on failure.
+   Same 9x9 logical cell and existing one-pixel outline. */
 export function combatIconRaster(name) {
-  const key = ['medic', 'sniper', 'rocket', 'flame'].includes(name) ? 'captive_' + name : '';
+  const role = specialArt(name);
+  const key = role ? 'captive_' + role.kind : '';
   if (key) {
     const raw = DIRECT_SOURCE[key]?.[0];
     if (raw?.length === 12 * 13 * 6) {
@@ -496,7 +498,7 @@ export function combatIconRaster(name) {
       return outline(R, OUT);
     }
   }
-  return outline(frameRaster(ICONS[name] || ICONS.star, ICON_PAL_EXPORT), OUT);
+  return outline(frameRaster(ICONS[role?.kind ?? name] || ICONS.star, ICON_PAL_EXPORT), OUT);
 }
 
 /* 래스터를 RGBA 버퍼(폭 stride)의 (x, y)에 그대로 쓴다 */
@@ -828,7 +830,10 @@ export function createAtlas(opt = {}) {
     return r;
   }
   function icon(name) {
-    return rasterRec('icon:' + name, () => combatIconRaster(name));
+    const special = opt.specialIcon?.(name);
+    const key = specialArt(name)?.kind ?? name;
+    return special ? rasterRec('special-icon:' + key, () => special)
+      : rasterRec('icon:' + key, () => combatIconRaster(key));
   }
 
   /* 쉬는 틈에 나머지 굽기: 시트 이름 또는 함수(작은 일) 목록. 한 번에 쉬는 시간만큼(4~40ms, 기본 8ms) */

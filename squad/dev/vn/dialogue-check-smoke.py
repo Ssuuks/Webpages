@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright, expect
 url=Path(os.environ['VN_REVIEW_HTML']).resolve().as_uri()
 out=Path(os.environ.get('VN_ARTIFACT_DIR','.'));out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as pw:
-    b=pw.chromium.launch(args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE'),args=['--no-sandbox'])
     for w,h in [(390,844),(320,568),(360,640)]:
         ctx=b.new_context(viewport={'width':w,'height':h},is_mobile=True,has_touch=True,device_scale_factor=2)
         errors=[];remote=[]
@@ -17,7 +17,7 @@ with sync_playwright() as pw:
         p.wait_for_function("Array.from(document.querySelectorAll('.vn-stage img')).every(im=>im.complete&&im.naturalWidth>0)&&document.querySelectorAll('.vn-stage img').length===3")
         box=p.locator('.vn-panel').bounding_box();assert box['y']>=0 and box['y']+box['height']<=h
         assert p.evaluate("document.documentElement.scrollWidth")<=w
-        assert p.locator('.vn-who').evaluate("e=>{const s=getComputedStyle(e),r=document.createRange();r.selectNodeContents(e);const a=e.getBoundingClientRect(),b=r.getBoundingClientRect();return s.justifyContent==='center'&&Math.abs((a.left+a.right-b.left-b.right)/2)<2;}")
+        assert p.locator('.vn-who').evaluate("e=>{const s=getComputedStyle(e,'::before'),w=e.getBoundingClientRect(),panel=e.closest('.vn-panel').getBoundingClientRect();return s.content==='\"\"'&&s.width==='3px'&&w.left-panel.left<24&&w.width>9;}")
         def actor_slots():
             panel=p.locator('.vn-panel').bounding_box()
             boxes=[actor.bounding_box() for actor in p.locator('.vn-stage .vn-actor').all()]
@@ -29,7 +29,7 @@ with sync_playwright() as pw:
                        and b['y']<panel['y']<b['y']+b['height'] for b in boxes),boxes
             assert p.locator('.vn-stage .vn-actor').evaluate_all("nodes=>nodes.every(n=>getComputedStyle(n).objectFit==='contain'&&getComputedStyle(n).clipPath==='none')")
             if len(boxes)==2:
-                assert all(abs(b['x']+b['width']/2-w*f)<=3 for b,f in zip(boxes,(.32,.7))),boxes
+                assert all(abs(b['x']+b['width']/2-w*f)<=3 for b,f in zip(boxes,(.2,.8))),boxes
             return [(b['width'],b['height']) for b in boxes]
         duo=actor_slots()
         assert len(duo)==2,duo
@@ -41,8 +41,8 @@ with sync_playwright() as pw:
             p.clock.run_for(200)
             assert speaking.evaluate("e=>getComputedStyle(e).zIndex")=='1'
             assert listening.evaluate("e=>getComputedStyle(e).zIndex")=='0'
-            assert 'brightness(0.82)' in listening.evaluate("e=>getComputedStyle(e).filter")
-            assert 'brightness' not in speaking.evaluate("e=>getComputedStyle(e).filter")
+            assert 'brightness(0.54)' in listening.evaluate("e=>getComputedStyle(e).filter")
+            assert 'brightness(1.05)' in speaking.evaluate("e=>getComputedStyle(e).filter")
             assert actor_slots()==duo
         check_speaker('mungchi')
         assert p.locator('.vn-panel footer').evaluate("e=>getComputedStyle(e,'::before').content==='none'")
@@ -51,7 +51,7 @@ with sync_playwright() as pw:
         # Force keyboard modality before testing focus-visible on touch contexts.
         p.keyboard.press('Tab')
         next_button.focus()
-        assert next_button.evaluate("e=>e===document.activeElement&&e.matches(':focus-visible')&&getComputedStyle(e).outlineStyle==='none'&&getComputedStyle(e).textDecorationLine==='none'")
+        assert next_button.evaluate("e=>e===document.activeElement&&e.matches(':focus-visible')&&getComputedStyle(e).outlineStyle==='solid'&&getComputedStyle(e).outlineWidth==='2px'")
         next_button.blur()
         p.screenshot(path=str(out/f'vn-duo-{w}x{h}.png'))
         p.locator('[data-vn=auto]').tap()

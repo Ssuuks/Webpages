@@ -7,7 +7,7 @@
 - [공통 베이스](#공통-베이스): 진입·진행·저장·로딩
 - [전투](#전투): 스테이지·피해·스킬·HD3·HUD
 - [마을](#마을): 시설·경제·방어전·메뉴 · [마을·성장·정산 추적표](#마을성장정산-추적표)
-- [서사](#서사): 원고·발동 조건·재생·복귀
+- [서사](#서사): 원고·발동 조건·재생·복귀 · [본편 VN 실행 추적](#본편-vn-원고--실행-가능한-장면--저장--화면)
 - [변경을 따라가는 예시](#변경을-따라가는-예시): 연결 누락과 화면 문제를 구별하는 법
 
 ## 공통 베이스
@@ -30,7 +30,43 @@
 | 화면 | [캠페인 화면 변환](../../../assets/battle/campaign-view.js)과 [전투 투영](../../../assets/battle/projection.js)이 결과를 표시 데이터로 전달한다. 기본 전투 표시는 [HD3 진입점](../../../assets/pix/bg3-source.js) → [도트 등록](../../../assets/pix/bg3-native-roster.js)·[그리기/VFX](../../../assets/render.js), 상태 표시는 [전투 HUD](../../../assets/battle/hud-status.js). HD3는 전투 계산 엔진과 같은 것이 아니다. |
 | 검수 | 수치와 판정은 단위·시뮬레이션, 도트와 효과는 본편에서 이동·공격·피격·기술·죽음까지 확인. [아트 지도](art.md)의 납품 상태와 기본 렌더 등록 상태도 따로 본다. |
 
-전투 성장 V3의 계약은 [엔진 설계서](../../../ENGINE.md#전투-성장-v3-cg-0102-집계-기반)를 따른다. CG-01·02는 집계·복원, CG-03·04는 P01 검수 출격의 공격·적 수치 동시 전환이다. CG-05·06은 같은 검수 출격의 무한 카드·성장 HUD를 연결한다. 일반 출격은 기존 수치와 UI를 쓴다. CG-07의 [후보 맵 검수 도구](../../../tools/combat-growth-sim.mjs)는 기존 제품 전투 세션에서만 비교하며 본편 레시피를 바꾸지 않는다. 검수 출력은 아군 처치 크레딧과 접촉 소모·통과·전환 퇴장을 나누고, `--require-clear`는 후보 승리만 검사한다. [스테이지 제작기](../../../ENGINE.md#스테이지-제작기)는 레시피로 후보를 만들어 표준 세 편성으로 비교하고, 승인한 후보만 [본편 경로 데이터](../../../assets/battle/stage-routes.js)로 내보낸다. 본편은 같은 `mainStoryLevel`로 읽으며 자동으로 덮어쓰지 않는다.
+전투 성장 V3의 계약은 [엔진 설계서](../../../ENGINE.md#전투-성장-v3-cg-0102-집계-기반)를 따른다. CG-01·02는 집계·복원, CG-03·04는 P01 검수 출격의 공격·적 수치 동시 전환이다. CG-05·06은 명시적으로 켠 V3의 무한 카드·성장 HUD를 연결한다. 일반 출격의 피해와 HUD는 V3 경로를 사용하지 않는다. CG-07의 [후보 맵 검수 도구](../../../tools/combat-growth-sim.mjs)는 기존 제품 전투 세션에서만 비교하며 본편 레시피를 바꾸지 않는다. 검수 출력은 아군 처치 크레딧과 접촉 소모·통과·전환 퇴장을 나누고, `--require-clear`는 후보 승리만 검사한다. [스테이지 제작기](../../../ENGINE.md#스테이지-제작기)는 레시피로 후보를 만들어 표준 세 편성으로 비교하고, 승인한 후보만 [본편 경로 데이터](../../../assets/battle/stage-routes.js)로 내보낸다. 본편은 같은 `mainStoryLevel`로 읽으며 자동으로 덮어쓰지 않는다.
+
+### 스테이지 레시피와 전투 성장: 데이터에서 실제 실행까지
+
+코드·데이터 대조 기준 [main `6e4e5ed`](https://github.com/Ssuuks/Webpages/commit/6e4e5ed211f842951d990fa8d9d2f98765935d4b). **본편 연결**은 기본 출격 호출자가 읽는 경로, **검수 전용**은 호출자가 명시적으로 켜야 하는 경로, **후보**는 내보내기 또는 본편 반영 확인 전이다. 여기서 센 분모는 현재 제작기 입력 3행, 생성된 출격 길 2키, 캠페인과 무한모드의 기본/명시적 V3 진입 각 1경로다. C01 115판 전수 또는 전체 Test Lab·HUD 동작 검수는 아니다. P02·무한 밸런스 방향 [#575](https://github.com/Ssuuks/Webpages/pull/575)과 철창 머리 표식 [#579](https://github.com/Ssuuks/Webpages/pull/579)는 이 기준 본편 구현이 아니다.
+
+| 무엇을 찾나 | 원본 → 소비처 | 적용 경계 / 먼저 확인할 시험 |
+| --- | --- | --- |
+| **C01 기본 판, 보스와 화면에 넘기는 길** | [`core.prepareLevel`](../../../assets/core.js#L3299-L3305) → [`createCampaignGenerator`](../../../assets/mode/campaign.js#L3-L41): 레벨·회차의 보정표 행의 `attempt`·`bare`로 판을 재구성하고 보정 필드를 복사한다. [`campaignScreen`](../../../assets/main.js#L77-L96)이 `mainStoryLevel` 결과를 표시용 판과 `createCampaignSession`에 전달한다. 세션은 [`projectCampaignStage`와 아레나 설정](../../../assets/battle/campaign-session.js#L175-L201)으로 넘긴다. 보스 ID는 [`c1BossDef`](../../../assets/c1.js#L51-L61)가 회차·월드의 조우/종료점으로 정한다. | 본편 연결. 길 데이터는 보스 ID·종료·서사·권리의 원본이 아니다. 학습·순찰·시연은 [`campaignLaunchOptions`](../../../assets/mode/campaign.js#L63-L71)의 별도 `kind`이며 승인 길의 캠페인 적용과 구분한다. |
+| **레시피 입력, 시드와 변경할 수 있는 범위** | [`p01.json`](../../../tools/stage-plans/p01.json) → [`buildStageRecipes`](../../../tools/combat-stage-recipes.mjs#L115-L173) → `prepareLevel(stageId,1)`, [`makeCandidate`](../../../tools/combat-growth-sim.mjs#L111-L159) → `patchOf`가 [`STAGE_ROUTE_KEYS`](../../../assets/battle/campaign-session.js#L16-L29) 중 변경한 길 필드만 뽑는다. 입력 `seed`는 생성용, 세션 `level.seed`는 제품 기준값으로 되돌린다. | 검수 전용. 제작기의 현재 입력은 P01 L1–15. 보호판 1·2·3·5·10·15는 T0/original에서 `opening`·`firstSupply`만 변경 가능. 별도 적/보스 HP 프로필은 미리보기용이고 내보낼 수 없다. [입력·시드·보호판 테스트](../../../tests/ar-combat-growth/recipe-input.mjs#L13-L69). |
+| **같은 편성에서 원본·후보 비교** | [`standardFormations` → `checkStageRecipes`](../../../tools/combat-stage-recipes.mjs#L175-L215). 유리/평범/불리는 각각 상한/기대/무강화 편성, 공통 greedy 입력. 원본은 이미 승인된 `STAGE_ROUTES`를 포함할 수 있는 **현재 본편 기준 길**이다. 후보는 바꾼 임시 테이블을 같은 `mainStoryLevel`로 읽으며, 내보낼 수 없는 HP 프로필은 준비한 판 객체로만 실행한다. | 검수 전용. 같은 길이 이미 본편 표에 있으면 원본과 후보가 같을 수 있다. 실제 fingerprint가 다르면 `applied:false`/후보 미적용; 패배가 아니다. 제품 내 사용자 조작·밸런스 승인과 별도. [`runTrial`/관측](../../../tools/combat-growth-sim.mjs#L206-L256)와 [CLI의 `--require-clear`](../../../tools/combat-growth-sim.mjs#L269-L296)는 후보 승리 판정과 그 밖의 비교 지표를 분리한다. |
+| **어떤 후보가 런타임 등록되나** | [`exportRoutes`](../../../tools/combat-stage-recipes.mjs#L239-L280)의 재생성·승인 ID 검사 → [생성 파일 `STAGE_ROUTES`](../../../assets/battle/stage-routes.js). 각 항목은 `{scope,base,routed,candidate,patch,recipe}`; 키는 `cycle:L`. [`mainStoryLevel`](../../../assets/battle/campaign-session.js#L27-L45)은 `kind`, 범위, 원본 fingerprint, 승인 ID와 길 필드, 적용 후 fingerprint를 확인하고 불일치 시 원본 사용. | 현재 등록 2키 모두 `growthV3`: `1:10`의 `L10-opening-5m`(`foes`), `1:14`의 `L14-supply-24`(`rows`). **기본 출격에서는 둘 다 미적용.** 계획의 세 번째 `L14-opening-8m`은 승인·등록 없음. 범위 `all`은 지원하지만 현재 없음. 승인 ID에 범위도 포함되고 변경 시 재승인, 기존 후보 교체는 `replace:true`, 같은 판의 폐기+승인 동시 거절. [내보내기·미적용 회귀](../../../tests/ar-combat-growth/recipe-input.mjs#L71-L164). |
+
+| 성장의 어느 단계인가 | 실제 원본·호출과 소비처 | 범위 |
+| --- | --- | --- |
+| **활성화·수치 전환 (CG-03·04)** | 일반 본편 [`campaignScreen`/ `endlessScreen`](../../../assets/main.js#L80-L96)은 V3를 넘기지 않는다. [`createCampaignSession`](../../../assets/battle/campaign-session.js#L175-L201)은 명시적 `growthV3:true`를 세션 설정의 고정 참조값(캠페인 `level.par` 기반)으로 바꾸고, [`c1GrowthPilotOpening`](../../../assets/c1.js#L79-L87)의 L8·9·11을 검수에서만 적용한다. 적 HP와 저지 환산은 [BR 런타임](../../../assets/battle/runtime.js#L306-L315) 및 [`growthEncounterScale`](../../../assets/battle/forces.js#L22-L27); 본대·특수병·대장 기본 공격은 [`forces.js`](../../../assets/battle/forces.js#L110-L136)가 DPS 예산을 1회 적용 피해로 변환한다. | 검수 전용 전환. 고정 참조 B와 현재 병력 N, 구간 최고 병력 P는 서로 다르다. L8·9·11의 V3 오프닝 코드는 L10·14 승인 길 데이터와 소유처가 다르다. [수치 전환 회귀](../../../tests/ar-combat-growth/cutover.mjs). |
+| **집계·저장·복원 (CG-01·02)** | [`runtime.js`의 kill 경로](../../../assets/battle/runtime.js#L528-L543)에서 적의 성장 자격과 아군 역할/이벤트를 확인해 K(`eligibleKills`) 집계. D(`distanceMm`)는 [전진 최고점 갱신](../../../assets/battle/runtime.js#L612-L630)과 [`growth.js`](../../../assets/battle/growth.js#L40-L63)의 구간 누적·정수 mm 계산, P는 `squad.segmentPeak`. [체크포인트](../../../assets/battle/runtime.js#L1001-L1006)에는 K와 좌표·누적 원본 및 분대 상태만 보존하고 배율·역할·성장 단계는 재계산한다. [v5 판 복원 분기](../../../assets/battle/runtime.js#L280-L299)는 그 시점에서 시작해 이전 처치/이동을 소급하지 않는다. | 런타임에는 집계가 있어도 일반판 피해·성장 HUD에 자동으로 연결되지는 않는다. `runTrial`의 원인별 처치/접촉 소모/통과/전환 퇴장/보스 관측은 [검수 시험](../../../tests/ar-combat-growth/stage-sim.mjs)에서 대조. 획득·보상·영구 성장 저장과는 다른 판 안 상태다. |
+| **무한 카드와 HUD (CG-05·06)** | [`makeEndlessProduct`](../../../assets/battle/endless-product.js#L81-L106)의 명시적 V3는 고정 B=100을 사용. [`mode/endless.js`](../../../assets/mode/endless.js#L9-L36)가 V3 제안의 본대/대장 카드와 구형 병력 카드 노출을 구분하고, [선택 처리](../../../assets/battle/endless-product.js#L123-L132)가 BR 명령으로 위임한다. HUD의 성장 상태는 [`runtime.view`](../../../assets/battle/runtime.js#L978-L999) → [`buildView`](../../../assets/battle/projection.js#L39-L68)의 V3 전용 `growth` → [`syncCampaignView`](../../../assets/battle/campaign-view.js#L74-L84)·[단계 진입 cue](../../../assets/battle/campaign-view.js#L143-L152) → [`growthStatusModel`](../../../assets/battle/hud-status.js#L27-L36): 운영형 병력, 공격형 처치, 방어형 진군, 구간 최고 표시. | 일반 무한의 카드와 활성 HUD는 기존 경로. V3 성장 카드/강조는 파일럿에 등록된 기능이지 기본 출시가 아니다. 성장 표시와 별개인 일반 HUD(회복, 보스, 스킬), 다른 모드의 표시·실기기는 후속 대조. |
+
+재현: 저장소 루트에서 <code>node squad/tools/combat-stage-recipes.mjs squad/tools/stage-plans/p01.json --matrix</code>(표준 편성) 및 <code>node squad/tools/combat-stage-recipes.mjs squad/tools/stage-plans/p01.json --export-dry</code>(승인 출력만, 디스크 불변). 생성 파일 수동 수정 대신 계획 입력과 범위를 먼저 확인한다. 전체 실행 검수는 [위키 갱신과 검증](contribute.md)을 따른다.
+
+
+### 실제 전투 HUD: 엔진 값과 표시 위치
+
+기준: [main `de8759c`](https://github.com/Ssuuks/Webpages/commit/de8759c2a3121390b9c20934fc268f303e722fc4). 제품의 [HUD DOM](../../../index.html#L854-L863)과 [프레임 갱신](../../../assets/main.js#L4803-L4821), HD3의 Canvas를 분리한다. 공통 전투 화면을 쓴다고 모든 모드에 같은 상태가 있다는 뜻은 아니다.
+
+| 화면에서 읽는 것 | 실제 런타임 → 표시 | 언제 보이나 / 검증 |
+| --- | --- | --- |
+| **현재 병력** · Canvas 숫자판 | [투영의 `n`](../../../assets/battle/projection.js#L63-L70) → [`syncCampaignView`](../../../assets/battle/campaign-view.js#L73-L89)의 `squad.n` → [숫자판 배치](../../../assets/render.js#L4437-L4470). 같은 값에 부대 그림의 실제 좌우·앞·뒤 경계를 붙인다. | 본대 옆 우선, 여유 없으면 아래 또는 기존 자리. 스킬 DOM과 게이트 숫자를 피한다. 게이트에 가까우면 희미해질 수 있다. [숫자판 배치 단위](../../../tests/ar-bg3/squad-count-badge.mjs). |
+| **회복 가능 병력·자동 회복 속도** · 상단 DOM | [`runtime.view`](../../../assets/battle/runtime.js#L990-L999)의 주기 회복 계산 + 분대 `pool` → [보기 투영](../../../assets/battle/projection.js#L63-L70) → [`hudStatusModel`](../../../assets/battle/hud-status.js#L38-L72). | `run/arena/offer`에서 줄 사용. 자동 회복률은 엔진이 `run/arena`에 넘기고, 잔여 풀이 없으면 HUD는 대시. 의무병 수가 아니라 실제 초당 회복량이다. 제품은 [`setLiveHud(true)`](../../../assets/main.js#L103-L105)로 구형 Canvas 잔여 회복 뱃지를 중복 표시하지 않는다. |
+| **일시 강화·남은 시간** · 상단 DOM | [`timedMods`](../../../assets/battle/projection.js#L85-L89) → [대상 이름·시간 모델](../../../assets/battle/hud-status.js#L38-L51). 모드 ID·대상 및 초를 읽되 영구 효과, 만료 효과나 등록되지 않은 효과는 표시하지 않는다. | 실제 스킬 컷인 동안 상단 회복·강화 행만 가리고 최신 값은 계속 갱신한다. 진행 바와 보스 체력은 별도다. [회복·효과·컷인 회귀](../../../tests/ar-bg3/unit.mjs). |
+| **진행률·보스 체력** · 상단 DOM / **예고·발동·저지** · 보스 옆 DOM | [진행률·HP](../../../assets/main.js#L4810-L4817)는 진행 계산/보스 `hp/max`를 읽는다. 보스 옆은 [전투 보기에서 보스 상태](../../../assets/battle/campaign-view.js#L113-L122) → [Canvas에서 산출한 CSS 앵커](../../../assets/render.js#L3860-L3867) → [보스 패턴 DOM](../../../assets/battle/hud-status.js#L88-L117). | 예고·발동·경직·저지는 HP 자체가 아니라 패턴 상태와 실제 저지 누적치를 읽는다. 보스 옆은 살아 있는 아레나 보스·유효한 앵커·상태가 있어야 표시하며 등장 컷인 때 숨긴다. 상단 패턴은 [별도 DOM](../../../assets/main.js#L2138-L2149). [보스 표시 시험](../../../tests/ar-bg3-boss/unit.mjs)과 [실시간 패턴 시험](../../../tests/ar-bg3/unit.mjs). |
+| **영웅 스킬 준비** · 터치 HUD 버튼 | [세션 `facts().hero.ready`](../../../assets/main.js#L4542-L4555)를 우선 사용하고, 읽기 자료가 없으면 충전·재사용·발동 시간으로 판단한다. | 제품 전투에서 터치와 영웅이 있어야 [이 버튼](../../../assets/main.js#L510-L522)이 보인다. ‘준비!’/‘발동 중’/‘재사용 대기’는 버튼 표시 상태이며, PC 입력·원본 수치와 별개다. |
+| **전투 성장** · 상단 DOM | [V3의 `growth`만 투영](../../../assets/battle/projection.js#L63-L67) → [역할별 표시·문턱의 강조](../../../assets/battle/hud-status.js#L27-L36). | 일반 본편 표시가 아니다. 명시적 V3로 실행한 캔페인/무한 검수에서만 본다. [성장 HUD 시험](../../../tests/ar-combat-growth/cards-hud.mjs). |
+
+동작 줄이기와 저사양은 연출 설정이다. 위 수치를 새로 계산하는 경로로 해석하지 않는다. 컷인 때문에 숨기는 동작의 기준은 설정 명칭이 아니라 렌더러가 실제로 보고하는 컷인 상태다. 툴·소스·단위 시험 점검이며 모바일 화면 배치 전체를 새로 실측한 것은 아니다.
+
 
 ## 마을
 
@@ -53,6 +89,21 @@
 | 화면 | [storyview.js](../../../assets/storyview.js) → [VN 플레이어](../../../assets/vn-player.js). 표정·배우 그림은 [vn-pose.js](../../../assets/vn-pose.js), 배경 키는 [settlementart.js](../../../assets/settlementart.js), 합류 카드 아트는 [join-art.js](../../../assets/join-art.js). 카드 전 영상 재생과 카드 자체는 구분한다. |
 | 검수 | 서사 연결 검사, [Test Lab](../../../testlab/README.md)에서 장면별 표시, 새 저장 본편의 실제 장면 순서·새로고침·복귀를 각각 확인한다. |
 
+### 본편 VN: 원고 → 실행 가능한 장면 → 저장 → 화면
+
+기준 [main `de8759c`](https://github.com/Ssuuks/Webpages/commit/de8759c2a3121390b9c20934fc268f303e722fc4)에서 호출·데이터를 대조했다. 앞의 장면 인덱스는 별도 시점의 조회 자료이고, 장면의 최신 조건·프레임은 아래 제품 카탈로그가 기준이다.
+
+| 확인할 것 | 실제 연결·진단 |
+| --- | --- |
+| 승인 원고가 제품에 들어가는가 | [시나리오](../../../lore/SCENARIO.md)·[인물 원고](../BR4-NARRATIVE-INDEX.md) → [공개 연결 대장](../narrative-intake.json)의 `publish`, `source.fingerprint`, `runtime`, `visuals`, 컷별 `cues` → [생성기 `makeDefinitions`](../../../tools/build-narrative.mjs#L108-L129) → [생성 제품 카탈로그](../../../assets/catalog/narrative-product.js). 승인된 원고 블록·장면 ID·컷 수·대응 그림 및 실행 조건을 함께 검사한다. 파일에 원고가 있다고 활성 장면은 아니다. 생성 JS는 직접 고치지 않는다. |
+| 언제 큐에 들어가고 무엇을 읽는가 | [앱 N01 포트](../../../assets/main.js#L977-L992) → [`scene.enqueue`](../../../assets/app/commands.js#L128-L135) → [`pending`·`reconcile`](../../../assets/domain/scene.js#L30-L98). `first/card/after/ending/event` 컨텍스트, 우선순위와 재생 조건을 대조한다. [`narrativeFacts`](../../../assets/domain/narrative-condition.js#L31-L58)의 `max-cleared-level`은 다음 단계 번호 `maxL`에서 1을 뺀 값이며, `trigger-level`은 출격 카드를 여는 레벨이다. |
+| 읽음·건너뜀·새로고침 | [storyview `playWhere/resume`](../../../assets/storyview.js#L449-L477)는 남은 장면이 있다면 이미 저장된 세션을 우선한다. [`scene.advance/finish`](../../../assets/app/commands.js#L137-L163)는 세션 ID·커서를 맞춰 저장하고 N01은 `read`, `skipped`, `omitted`를 분리한다. [`continueSceneRoute`](../../../assets/main.js#L1146-L1184)는 저장된 후속 화면을 확인하고 `scene.route.ack`를 보낸다. 지난 이야기 다시보기는 본편 진행을 다시 지급하거나 확정하지 않는다. |
+| 출격·합류·정착은 서로 다른 기록 | L5 출격 카드에는 [`p01_ep2`](../../../assets/catalog/narrative-product.js#L1369)와 [`br_fox_discover`](../../../assets/catalog/narrative-product.js#L15973)가 1회차 L4 클리어 상태에서 걸린다. [`join_fox`](../../../assets/catalog/narrative-product.js#L16046)는 소유된 `mate:fox`와 `join:fox` 이벤트에 기대는 별도 컷이다. [우락이 L5](../../../assets/catalog/narrative-product.js#L8)·[L10](../../../assets/catalog/narrative-product.js#L86)은 각각 승리 뒤. L15의 [`dawn1_1`](../../../assets/catalog/narrative-product.js#L1802)과 [`p01_settlement`](../../../assets/catalog/narrative-product.js#L1910)은 별도 장면이다. [첫 마을 조건](../../../assets/c1.js#L67-L77)은 L15 승리와 `dawn1_1`의 정상 열람/스킵 기록을 사용한다. |
+| 컷의 그림·화자·화면 효과 | [`storyview.syncPilot`](../../../assets/storyview.js#L85-L133)가 현재 줄·화자·연출 필드를 [`mountVN`](../../../assets/vn-player.js#L92)으로 보낸다. [`selectVNVisual`](../../../assets/vn-player.js#L59-L69)의 배경·포즈/대화 무대와 [공통 CSS](../../../assets/vn-player.css#L21-L49)의 캐릭터 크기, 현재 화자 강조, 상단 AUTO·로그·건너뛰기는 표시 계층이다. 컷별 연출과 동작 줄이기는 저장 커서와 별개다. 참고 게임의 별도 원격 통신창·UI 숨기기·카메라 프리셋을 현재 제품에 있다고 간주하지 않는다. |
+| Test Lab 변경부터 배포까지 | [편집기 모델](../../../testlab/vn-editor-model.js#L99-L191)의 장면 JSON/배치와 [공개 카탈로그](../../../assets/app/catalog.js#L20-L29)는 별개다. [`localVNProduct`](../../../assets/app/catalog.js#L30-L70)는 같은 카탈로그를 기준으로 한 브라우저 내 표시 변경만 적용하고, 영구 저장 식별자·진행 조건·보상은 바꾸지 않는다. GitHub 기록은 [명시 저장](../../../testlab/vn-github.js#L12-L49)으로 별도 `vn-editor-history` 브랜치에 스냅샷을 남기는 경로다. main 공개 콘텐츠는 여전히 승인 원고/연결 대장 → 생성기 → 리뷰로 올린다. |
+
+**재검수:** [서사 원본·제품 계약 시험](../../../tests/ar-vn-source/unit.mjs), [편집·JSON 계약 시험](../../../tests/ar-vn-editor/unit.mjs), [본편 VN→전투 스모크](../../../dev/vn/battle-handoff-smoke.py)를 연결했다. 이 절의 연결은 코드 정적 대조이며 1회차 전체나 실기기 재생 완료를 뜻하지 않는다. 1인칭/간소화 UI 및 편집기 자체는 [#599](https://github.com/Ssuuks/Webpages/pull/599)로 이 기준에 포함됐지만 SSD의 다른 게임 화면 적용은 여기서 판정하지 않는다.
+
 ## 변경을 따라가는 예시
 
 - **우락이 퇴장 지문에서 초상이 남는다:** [우락이 교차 탐색](urak.md) → 해당 원고·장면 ID → 그 프레임의 배우 연결 → VN 플레이어의 실제 표시를 본다. VN 초상을 바꾸는 일이라면 전투 도트를 건드릴 이유가 없다.
@@ -70,7 +121,7 @@
 | [뭉치 합류](../cast/mungchi.md) | `join_mungchi`: `join:mungchi` 이벤트와 동료 보유 조건 | `p01-pass`, 기본 뭉치. VN 9프레임. 카드와 영상 표시 조건은 [합류 아트 연결](../../../assets/join-art.js)·[VN 플레이어](../../../assets/vn-player.js)에서 별도 확인. |
 | [우락이 초반 출현](urak.md) | `boss_p01_l05` / `boss_p01_l10`: C01 각 레벨 승리 뒤 | 휴게소 / 보건소 배경, 일반형 초상. 각각 3프레임. |
 | [우락이 진보스·퇴장](urak.md) | `p01_boss`: 첫 L15 진입, L14까지 클리어. `dawn1_1`: 첫 L15 승리 뒤 | 왕 형태 키의 초상과 셔틀/새벽 배경. 퇴장 지문 이후는 해당 프레임에서 배우가 제거되는지 확인하며, 전투용 도트는 별도 경로다. |
-| [첫 정착 에필로그](../../../lore/SCENARIO.md) | `p01_settlement`: C01 L15 승리 뒤, `dawn1_1`을 본 이후 | `town-plaza`에서 주민·할머니·모루·보리·뭉치가 나오는 17프레임. 정착 후 메뉴 해금은 위 마을 경로에서 별도 검수. |
+| [첫 정착 에필로그](../../../lore/SCENARIO.md) | `p01_settlement`: C01 L15 승리 뒤. `dawn1_1` 우선순위 0 → 에필로그 1로 큐의 순서를 정하며 별도 열람 조건은 없다 | `town-plaza`에서 주민·할머니·모루·보리·뭉치가 나오는 17프레임. 정착 후 메뉴 해금은 위 마을 경로에서 별도 검수. |
 
 ## 마을·성장·정산 추적표
 
@@ -84,6 +135,18 @@
 | 방어·복구 → 결과 → 마을 | [방어 화면](../../../assets/raidview.js) → [방어 세션](../../../assets/battle/raid-session.js) → [종료 결과 보관](../../../assets/main.js#L4227-L4250) → [`defense.terminal`](../../../assets/app/commands.js#L169-L174) → [영수증·명령 중복 방지와 확정](../../../assets/app/app.js#L120-L146). [로컬 보관함](../../../assets/save.js#L69-L92)은 **종료 결과 재전달용**이지 정본이나 전투 중 이어하기가 아니다. 자동·위임 방어는 [별도 M03 요청](../../../assets/main.js#L957-L964)이다. | 직접 방어/복구와 자동·위임을 별개로 확인. 가용 주민·시설 파손/복구·자원을 전후 비교하고, 종료 정산 재시도 및 복귀를 기록. 이 단계에서는 제품 화면을 실행하지 않았다. |
 
 정산이 멈추면 [두 재시도 화면](../../../assets/main.js#L1843-L1885)부터 구분한다. 같은 판을 다시 치르라고 안내하기 전에 저장된 종료 결과가 있는지 확인한다. 진행 중인 결정과 후속 검수는 [개발 지도](development.md)에서 PLAN·상시 백로그·검토 PR을 따라간다.
+
+### 현행 마을 메뉴가 읽는 해금 상태
+
+기준 main [`de8759c`](https://github.com/Ssuuks/Webpages/commit/de8759c2a3121390b9c20934fc268f303e722fc4). 아래는 제품 코드 확인이며, 후반 해금을 실기에서 모두 재생한 기록은 아니다.
+
+| 시점 또는 조건 | 저장 상태 → 본편 노출 |
+| --- | --- |
+| P01 L15 승리 + 첫 정착 장면 처리 | [첫 마을 판정](../../../assets/c1.js#L72-L77)은 `maxL`과 `dawn1_1` 열람·건너뛰기 이력을 함께 읽는다. [실제 결과 버튼의 연결](../../../assets/main.js#L5017-L5037)은 정착 서사를 끝낸 뒤 첫 귀환을 띄운다. [마을 그룹 표시](../../../assets/townview.js#L30-L46)는 정착 플래그를 별도로 사용한다. |
+| P02 L5 (= C01 L20) 첫 승리 | [경보 배열](../../../assets/c1.js#L69-L71) → [`raidReached` / `raidDue`](../../../assets/guard.js#L64-L95) → [`syncRaid` 수비대 결성](../../../assets/guard.js#L337-L350). [화면 플래그](../../../assets/main.js#L706-L708)는 저장의 `guard` 존재를 보고 [수비대·방어 시설 메뉴](../../../assets/townview.js#L41-L46)를 노출한다. 첫 마을 진입과 첫 수비대 결성은 같은 해금이 아니다. 직접 방어/복구와 [자동·위임 M03 요청](../../../assets/main.js#L996-L1010)도 별도 경로다. |
+| C01 완주 + 엔딩 확인 | [제품의 `endlessOpen` / `endlessMapOpen`](../../../assets/main.js#L2441-L2477)은 이름이 비슷해도 다르다. 일반 진입의 `endlessOpen`은 완료 회차와 `endSeen`을 함께 보며 [호출·파견 탭](../../../assets/townview.js#L41-L46)에 연결된다. **원정 지도는 별도 시험 주소 플래그(`?endless=1` 또는 `?unl=`의 유효값)가 있을 때만** 열린다. 호출과 [파견 실행](../../../assets/matesview.js#L419-L460)은 출격/방어의 위임 버튼이 아니다. |
+
+이 표는 노출 여부와 코드 경로만 설명한다. 행정부의 기능 유지·삭제 결정이나 캐릭터별 담당 건물은 별도 마을 기능표에서 관리한다.
 
 ## 연결 작업 순서
 
