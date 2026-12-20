@@ -15,9 +15,9 @@ const POLICY = Object.freeze({
   // A division gate (÷) ahead cuts the squad on arrival: grant before it, not after the loss.
   'bhero:puppy': v => v.room > 0 && (v.n < v.peak || v.engaged(14) || v.divGateAhead(30)),
   'bhero:eutteum': v => v.engaged(20) || v.bossEngaged(),
-  // Its reference-based grant is held for a meaningful shortfall, not used at a full opening.
-  'bhero:click': v => v.room >= Math.max(1, Math.floor(v.reference * .06)) &&
-    (v.n <= v.reference * .85 || v.n <= v.peak * .75),
+  // The grant is capped by room, so any usable room is worth taking now. Holding it for a shortfall
+  // lowered the star total (340 → 328 over the sample) with no win change and left the gauge full.
+  'bhero:click': v => v.room >= Math.max(1, Math.floor(v.reference * .06)),
 });
 
 export function shouldAutoActivateHero(id, situation) {

@@ -26,6 +26,7 @@ test('product registry: all eleven ready captains hold on empty field; no activa
   const heroes=content.battle.list('bhero').map(d=>d.id.slice(6)).sort();
   assert.deepEqual(heroes,['bori','cat','click','eutteum','fox','mungchi','nabi','newt','penguin','puppy','sprite']);
   for(const id of heroes){
+    if(id==='click')continue;   // Click fires on usable room at once (see the click test below).
     const b=go(mk(id),AUTO,12);
     assert.equal(casts(b),0,id);
     assert.equal(charge(b),100,id);
@@ -49,7 +50,7 @@ for(const [id,options] of [
   assert.ok(charge(b)<100);
 });
 
-test('Bori waits for real recoverable loss and Click waits for meaningful attrition',()=>{
+test('Bori waits for real recoverable loss; Click grants on usable room after contact',()=>{
   for(const id of ['bori','click']){
     const b=mk(id,{foes:contact()});
     go(b,{},2);
@@ -180,9 +181,10 @@ test('spec rows: each captain fires only on its written situation (policy level)
   assert.equal(auto('puppy',{divGateAhead:()=>true}),true,'a division gate ahead');
   assert.equal(auto('puppy',{divGateAhead:()=>true,room:0}),false,'no room, no grant');
   assert.equal(auto('eutteum',{bossEngaged:()=>true}),true);
-  assert.equal(auto('click',{n:34}),true,'34 of reference 40 is a 15% shortfall');
-  assert.equal(auto('click',{n:35}),false,'35 is not a meaningful shortfall');
-  assert.equal(auto('click',{n:30,peak:40}),true,'or 25% below the peak');
+  assert.equal(auto('click',{}),true,'usable room at a full opening: take it, no shortfall needed');
+  assert.equal(auto('click',{room:2}),true,'room at the 6% reference floor');
+  assert.equal(auto('click',{room:1}),false,'room below the 6% floor');
+  assert.equal(auto('click',{room:0,n:20}),false,'no room, no grant');
 });
 
 test('default off: every positive situation stays silent without the setting',()=>{
