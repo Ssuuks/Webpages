@@ -693,7 +693,7 @@ body #scrTown[data-static-village] .town-strip{
 .resume-line{display:none}
 #scrTown[data-static-village] #townResumeSlot{order:0}
 #scrTown[data-static-village] #resumeCard{
-  display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;width:100%;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none
+  display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;width:100%;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none
 }
 #scrTown[data-static-village] #resumeCard[hidden]{display:none}
 #scrTown[data-static-village] #resumeCard>b,#scrTown[data-static-village] #resumeInfo{display:none}
@@ -703,7 +703,7 @@ body #scrTown[data-static-village] .town-strip{
 }
 #scrTown[data-static-village] #resumeCard>.row{display:flex;flex:none;gap:4px;margin:0}
 #scrTown[data-static-village] :is(#resumeGo,#resumeDrop){
-  flex:none;width:auto;min-width:48px;min-height:44px;padding:0 6px;margin:0;background:none;border:0;border-radius:0;box-shadow:none;
+  flex:none;width:auto;min-width:44px;min-height:44px;padding:0 4px;margin:0;background:none;border:0;border-radius:0;box-shadow:none;
   font:700 14px/1.2 var(--ui-system-font);white-space:nowrap;text-shadow:var(--ssd-shade)
 }
 #scrTown[data-static-village] #resumeGo{color:var(--ssd-gold)}

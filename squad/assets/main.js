@@ -667,14 +667,14 @@ function renderTitle() {
   $('resumeCard').hidden = !r;
   $('resumeConfirm').hidden = true;
   $('resumeDrop').hidden = terminalSavedRun(r);
-  $('resumeGo').textContent = terminalSavedRun(r) ? '결과 보기' : '이어서 하기';
+  $('resumeGo').textContent = terminalSavedRun(r) ? '결과 보기' : presettle ? '이어서 하기' : '이어하기';
   // SSD7 마을 홈: 이어할 판은 출격 줄 위 한 줄(상태 · 이어하기 · 포기)로만 보인다. 같은 카드·같은 명령
   $('scrTown').toggleAttribute('data-resume', !!r);
   if (r) {
     const st = savedRunDisplay(r);
     const where = terminalSavedRun(r) ? '결과 확정 · 정산 대기' : st.endless && st.endless.offer ? '카드 고르는 중' : st.boss ? '보스전' : `보스까지 ${Math.round(progress(st) * 100)}%`;
     $('resumeInfo').textContent = `${runName(r)} · ${fmtN(st.squad.n)}명 · ${where} · ${ago(r.at)} 저장`;
-    $('resumeLine').textContent = `${terminalSavedRun(r) ? '결과 대기' : '전투 중단'} · ${runName(r)}${terminalSavedRun(r) ? '' : ` · ${where}`}`;
+    $('resumeLine').textContent = `${terminalSavedRun(r) ? '결과 대기' : '전투 중단'} · ${runName(r)}`;
     // 첫 게이트를 지난 판만 진 판으로 센다(무한모드는 진 판이 없다 — 모은 코인을 받고 끝난다)
     $('resumeConfirm').querySelector('.warn').textContent = r.mode === 'endless' ? '이 판을 여기서 끝낼까요? 모은 코인을 받고, 최고 기록·플레이 기록에도 남아요.'
       : savedRestartCounts(r) ? '이 판을 포기할까요? 진 판으로 기록돼요.' : '이 판을 포기할까요?';
