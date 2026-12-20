@@ -1,3 +1,4 @@
+import {productImage} from './product-image-art.generated.js';
 import {presentJoinArt, createJoinPresentation, JOIN_BACKDROP} from './join-art.js';
 /* 숫자부대 돌격 — 게임 루프, 조작, 화면 흐름, 저장 */
 import {
@@ -35,15 +36,15 @@ import { formationPortrait, paintedPortrait, VILLAGE_ART } from './settlementart
 import { warmImages } from './vn-player.js';
 // Battle-skill source expressions: serious slot only. Moru shares the V07 VN family.
 const SKILL_FACE_SOURCE = Object.freeze({
-  "mungchi": "./art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp",
-  "bori": "./art-concepts/br-character/bori/bori-vn-serious-v01.webp",
-  "nabi": "./art-concepts/br-character/nabi/nabi-vn-serious-v01.webp",
-  "fox": "./art-concepts/br-character/moru-sol/moru-sol-vn-pose-serious-v01.webp",
-  "penguin": "./art-concepts/br-character/penguin/penguin-vn-serious-v01.webp",
-  "cat": "./art-concepts/br-character/cat/cat-vn-serious-v01.webp",
-  "sprite": "./art-concepts/br-character/sprite/sprite-vn-serious-v01.webp",
-  "newt": "./art-concepts/br-character/newt/newt-vn-serious-v01.webp",
-  "puppy": "./art-concepts/br-character/puppy/puppy-vn-serious-v01.webp"
+  "mungchi": productImage('product.art-concepts.br-character.mungchi.mungchi-vn-serious-v01'),
+  "bori": productImage('product.art-concepts.br-character.bori.bori-vn-serious-v01'),
+  "nabi": productImage('product.art-concepts.br-character.nabi.nabi-vn-serious-v01'),
+  "fox": productImage('product.art-concepts.br-character.moru-sol.moru-sol-vn-pose-serious-v01'),
+  "penguin": productImage('product.art-concepts.br-character.penguin.penguin-vn-serious-v01'),
+  "cat": productImage('product.art-concepts.br-character.cat.cat-vn-serious-v01'),
+  "sprite": productImage('product.art-concepts.br-character.sprite.sprite-vn-serious-v01'),
+  "newt": productImage('product.art-concepts.br-character.newt.newt-vn-serious-v01'),
+  "puppy": productImage('product.art-concepts.br-character.puppy.puppy-vn-serious-v01')
 });
 import { upgState, heroLimitOf, townPop, townStageInfo, resultTownDot } from './town.js';
 import { createTownView, villageMenus, villageGroups } from './townview.js';
@@ -102,7 +103,7 @@ const renderer = createProductBattleRenderer(cvs,{legacy:graphicsQuery.get('batt
 renderer.setBossBand(bossBand);
 renderer.setLiveHud(true);
 const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale),$('skillFace'));
-const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale));
+const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale),$('skillBtn'));
 /* 조작 계산은 CSS 픽셀 기준(렌더러 버퍼 크기와 무관) */
 const scr = () => renderer.screen || renderer.view;
 
@@ -748,6 +749,10 @@ async function answerCampNow(i, shown = null, {inline=false} = {}) {
   renderTitle();
   if(!inline) notice(`${name}의 대답`,campReplyText(result),[{label:'좋아요!',primary:true,fn:()=>{if(news.length)showTownNews();}}]);
   return { ok: true, ...result, news };
+}
+// The existing lobby image layers get their URLs from the same delivery registry.
+for (const image of $('scrTown').querySelectorAll('.ux-lobby-scene img[data-product-image]')) {
+  image.src = productImage(image.dataset.productImage);
 }
 const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding, onNewsClose: dismissTownNews });
 const fieldView = createFieldView({

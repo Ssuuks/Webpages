@@ -105,7 +105,7 @@ export function createRaidView(ctx) {
     if (!r) return;
     const info = raidInfo(r.c, r.k);
     $('raidBandT').textContent = `밤 행렬 · ${info.name}`;
-    $('raidBandS').textContent = `${REGION[info.region]}에서 접근 중 · 레벨 ${r.L}`;
+    $('raidBandS').textContent = `${REGION[info.region]}에서 접근 중 · 방어 Lv.${r.L}`;
     band.setAttribute('aria-label', `밤 행렬이 와요 — ${info.name} 행렬, 눌러서 막기`);
     // 북소리: 경보마다 한 번(이 세션) — 마을이 실제로 보인 뒤에(renderTitle은 화면을 띄우기 전에도 불린다)
     const key = `${r.c}:${r.k}`;
@@ -140,7 +140,7 @@ export function createRaidView(ctx) {
     const info = raidInfo(r.c, r.k);
     drawGate('rdGate');
     $('rdTitle').textContent = `${info.name} 행렬`;
-    $('rdArrival').textContent = `밤 행렬 · ${r.c > 1 ? `${r.c}회차 · ` : ''}${r.k}번째 · 레벨 ${r.L}`;
+    $('rdArrival').textContent = `밤 행렬 · ${r.c > 1 ? `${r.c}회차 · ` : ''}${r.k}번째 · 방어 Lv.${r.L}`;
     $('rdWhat').textContent = info.what;
     $('rdGood').textContent = info.good;
     line($('rdBoss'), RAID_LINES.boss[info.region] || RAID_LINES.sheet);

@@ -89,21 +89,22 @@ export const visualClip = (visual, resolve) => (visual?.cgMotion ? resolve(visua
 // A new visual is decoded off-stage and swapped in whole, so the stage never flashes empty between beats.
 // Waiting is capped; a slow image then appears on its own as before.
 const SWAP_WAIT = 1200, MOTION_WAIT = 2500, LOADING_AFTER = 150, LOADING_OVER = 400, PEEK_AHEAD = 3, MOTION_SCAN = 80;
-export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true, transformVisual = visual => visual, peek = null}) {
+export function mountVN(root, {read, send, resolve, name, color = () => null, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true, transformVisual = visual => visual, peek = null}) {
   root.classList.add('vn');
   root.innerHTML = `<div class="vn-stage" aria-hidden="true"></div>
     <div class="vn-motion-area" aria-hidden="true" hidden></div>
+    <div class="vn-caption" aria-live="polite" hidden></div>
     <header class="vn-toolbar"><small class="vn-tag" hidden></small>
       <button type="button" data-vn="auto" aria-pressed="false">▷ AUTO</button>
-      <button type="button" data-vn="log" aria-expanded="false">로그</button>
-      <button type="button" data-vn="skip">건너뛰기</button>
+      <button type="button" data-vn="log" aria-expanded="false" aria-label="로그">LOG</button>
+      <button type="button" data-vn="skip" aria-label="건너뛰기">SKIP</button>
       <button type="button" data-vn="exit">나가기</button>
     </header>
     <section class="vn-panel" aria-label="이야기">
       <strong class="vn-who"></strong><p class="vn-text" aria-live="polite"></p><div class="vn-options"></div>
       <footer><p class="vn-status" role="status"></p><button type="button" data-vn="next">다음</button></footer>
     </section>
-    <section class="vn-log" aria-label="현재 대화 기록" hidden><header><strong>대화 기록</strong><button type="button" data-vn="log-close">닫기</button></header><div class="vn-log-list"></div></section>`;
+    <section class="vn-log" aria-label="현재 대화 기록" hidden><header><strong>대화 기록</strong><button type="button" data-vn="log-close">닫기</button></header><div class="vn-log-list" tabindex="0"></div></section>`;
   const $ = s => root.querySelector(s);
   const dialogue=$('.vn-text'), stage=$('.vn-stage'), options=$('.vn-options'), status=$('.vn-status'), next=$('[data-vn=next]'), skip=$('[data-vn=skip]');
   const motionArea=$('.vn-motion-area');
@@ -121,8 +122,29 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     autoTimer=setTimeout(()=>{if(auto&&!pending&&!destroyed&&log.hidden&&!document.hidden){nextBeat(read());scheduleAuto();}},Math.max(1800,Math.min(5500,800+String(a.frame.text??'').length*65)));
   }
   function toggleLog(open){
-    if(open){stopAuto();const list=$('.vn-log-list');list.replaceChildren();for(const row of seen.values()){const p=document.createElement('p');if(row.name){const b=document.createElement('strong');b.textContent=row.name;p.append(b);}const span=document.createElement('span');span.textContent=row.text;p.append(span);list.append(p);}log.hidden=false;logButton.setAttribute('aria-expanded','true');list.scrollTop=list.scrollHeight;$('[data-vn=log-close]').focus();}
-    else{log.hidden=true;logButton.setAttribute('aria-expanded','false');logButton.focus();}
+    $('.vn-toolbar').inert=open;
+    $('.vn-panel').inert=open;
+    log.hidden=!open;
+    logButton.setAttribute('aria-expanded',String(open));
+    if(!open){logButton.focus();return;}
+    stopAuto();
+    const list=$('.vn-log-list');
+    list.replaceChildren();
+    for(const row of seen.values()){
+      const p=document.createElement('p');
+      if(row.name){
+        const label=document.createElement('strong');
+        label.textContent=row.name;
+        label.style.setProperty('--accent',row.accent);
+        p.append(label);
+      }
+      if(row.centered)p.classList.add('vn-log-center');
+      if(row.impact)p.classList.add('vn-log-impact');
+      const span=document.createElement('span');
+      span.textContent=row.text;p.append(span);list.append(p);
+    }
+    list.scrollTop=list.scrollHeight;
+    $('[data-vn=log-close]').focus();
   }
   const allowMotion=()=>!document.hidden&&!lowMotion()&&(!respectReducedMotion||!media.matches);
   function stopMotion(){clearTimeout(motionTimer);motionTimer=0;}
@@ -176,6 +198,45 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     if(sheet){if(starts)starts.push(startSheet);else startSheet();}
     return img;
   }
+  const center=$('.vn-caption');
+  let effectsKey, mountedKey, animations=[];
+  function clearEffects(){
+    animations.forEach(a=>a.cancel());
+    animations=[];
+    effectsKey=null;
+  }
+  function playEffects(){
+    const frame=speakFrame;
+    if(mountedKey!==visualKey||!frame||!allowMotion())return;
+    const key=JSON.stringify([dialogueKey,visualKey,frame.framing,frame.effects]);
+    if(key===effectsKey)return;
+    clearEffects();
+    effectsKey=key;
+    for(const fx of Array.isArray(frame.effects)?frame.effects:[]){
+      if(!fx)continue;
+      const target=fx.target||'scene';
+      const node=target==='scene'?stage:target==='background'?stage.querySelector('.vn-bg,.vn-cg'):
+        [...stage.querySelectorAll('[data-actor]')].find(a=>a.dataset.actor===(target==='speaker'?frame.who:target));
+      if(!node?.animate)continue;
+      if(fx.type==='zoom'&&node.dataset.actor&&(root.dataset.cast!=='1'||node.matches('.vn-upper,.vn-thigh')))continue;
+      const strength=fx.intensity==='weak'?0:fx.intensity==='strong'?2:1;
+      const scale=Math.max(1,Math.min(1.3,Number(fx.scale)|| (strength===2?1.15:1.05)));
+      const dx=stage.clientWidth*[.005,.01,.02][strength];
+      const run=(frames,ms,fill='none')=>animations.push(node.animate(frames,{
+        duration:Math.max(50,Math.min(3000,Number(fx.duration)||ms)),easing:'ease-out',fill,composite:'add'
+      }));
+      switch(fx.type){
+        case 'shake':
+          run([0,-1,1,-.75,.6,-.35,.2,0].map(k=>({translate:k*dx+'px '+k*dx*.35+'px',scale:String(1+Math.abs(k)*dx*2.4/Math.max(1,stage.clientWidth))})),[200,350,500][strength]);
+          break;
+        case 'zoom':run([{scale:'1',translate:'0px'},{scale:String(scale),translate:node.dataset.actor?(scale-1)*50+'%':'0px'}],strength===2?400:300,'forwards');break;
+        case 'move':if(node.dataset.actor)run([{translate:(fx.direction==='right'?dx*6:-dx*6)+'px'},{translate:'0px'}],300);break;
+        case 'flash':run([{filter:'brightness(1.75) contrast(.4)'},{filter:'contrast(1) brightness(1)'}],120);break;
+        case 'fade':run((fx.direction==='out'?[1,0]:[0,1]).map(v=>({filter:'brightness('+v+')'})),400,'forwards');break;
+        case 'brightness':run([{filter:'brightness(.65)'},{filter:'brightness(1)'}],200);break;
+      }
+    }
+  }
   function renderVisual(frame, scope) {
     if(scope!==castScope){castScope=scope;previousActor=null;}
     const v=selectVNVisual(transformVisual(frame?.visual,frame),frame?.who,previousActor);
@@ -187,6 +248,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     root.dataset.cast=v?.cg?'cg':String(Math.min(2,v?.actors?.length??0));
     speakFrame=frame;
     if(code!==visualKey){
+      clearEffects();
       visualKey=code;
       // The previous still may stay while decoding, but a motion belongs only to its own beat.
       motionArea.replaceChildren();
@@ -216,11 +278,13 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
         stage.classList.toggle('vn-black',bg==='black'&&!cg);
         dropClip();stage.classList.remove('vn-clip-on');
         stage.replaceChildren(next);
+        mountedKey=code;
         for(const start of starts)start();
         // Optional one-shot clip over the CG, bottom band cropped. The ordinary visual
         // remains visible while loading, on error, and when motion is disabled.
         if (clip && allowMotion()) playClip(clip, code, v.cgMotionPresentation==='inset');
         markSpeaker();
+        playEffects();
       };
       const imgs=Array.from(next.querySelectorAll('img'));
       // A one-shot CG motion is waited for too, so it plays on its own beat instead of being skipped.
@@ -304,6 +368,8 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     const actors=Array.from(stage.querySelectorAll('[data-actor]'));
     const speaker=actors.find(img=>img.dataset.actor===frame?.who&&frame?.who!=='narr');
     for(const img of actors){
+      img.classList.toggle('vn-thigh',actors.length===1&&frame?.framing==='thigh');
+      img.classList.toggle('vn-upper',actors.length===1&&frame?.framing==='upper');
       img.classList.toggle('vn-speaking',img===speaker);
       img.classList.toggle('vn-listening',actors.length===2&&!!speaker&&img!==speaker);
     }
@@ -337,19 +403,31 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
   function render() {
     const a=read(), frame=a?.frame;
     const visualScope=JSON.stringify([a?.occurrenceId,a?.sessionId]);
-    renderVisual(frame,visualScope);
+    const centered=!!frame&&!frame.options?.length&&(frame.type==='center_text'||(!frame.text&&!!frame.effects?.length));
+    const quiet=centered||frame?.type==='narration';
+    const presented=quiet?{...frame,who:'narr'}:frame;
+    center.hidden=!centered;
+    center.textContent=centered?frame.text:'';
+    center.classList.toggle('blackout',frame?.blackout??(!!frame?.text&&!frame?.emphasis));
+    center.classList.toggle('impact',!!frame?.emphasis);
+    root.classList.toggle('vn-centered',centered);
     prefetch(visualScope);
     $('.vn-tag').textContent=a ? `${a.title} · ${Math.min(a.cursor+1,a.length)}/${a.length}` : '장면 끝';
-    const speaker=$('.vn-who'), speakerName=safeName(frame?.who);
+    const speaker=$('.vn-who'), speakerName=quiet?'':safeName(frame?.who);
     speaker.textContent=speakerName;
+    const hue=Array.from(frame?.who||'').reduce((a,c)=>(a*31+c.charCodeAt(0))%360,0);
+    speaker.style.setProperty('--accent',color(frame?.who)||'hsl('+hue+' 85% 74%)');
     speaker.hidden=!speakerName;
     speaker.dataset.who=frame?.who ?? '';
     const shown=frame?.text??(a?'이야기를 다 읽었어요.':'장면 선택으로 돌아갈 수 있어요.');
-    const key=JSON.stringify([a?.occurrenceId,a?.cursor,shown]);
-    if(key!==dialogueKey){dialogueKey=key;dialogue.textContent=shown;dialogue.scrollTop=0;}
+    const key=JSON.stringify([a?.occurrenceId,a?.sessionId,a?.cursor,shown,centered]);
+    if(key!==dialogueKey){dialogueKey=key;dialogue.textContent=centered?'':shown;dialogue.scrollTop=0;}
+    if(!allowMotion())clearEffects();
+    renderVisual(presented,visualScope);
+    playEffects();
     const scope=JSON.stringify([a?.occurrenceId,a?.sessionId]);
-    if(scope!==logScope){stopAuto();logScope=scope;seen.clear();log.hidden=true;logButton.setAttribute('aria-expanded','false');}
-    if(frame&&!seen.has(key))seen.set(key,{name:speakerName,text:shown});
+    if(scope!==logScope){stopAuto();logScope=scope;seen.clear();if(!log.hidden)toggleLog(false);}
+    if(frame&&shown&&!seen.has(key))seen.set(key,{name:speakerName,text:shown,accent:speaker.style.getPropertyValue('--accent'),centered,impact:centered&&frame.emphasis});
     logButton.disabled=!seen.size||pending;
     const choices=frame?.options??[], answered=a?.recordedChoice;
     options.replaceChildren();
@@ -361,7 +439,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     }
     next.hidden=!a || !!(choices.length && !answered);
     next.disabled=pending;
-    next.textContent=frame?'↵':'닫기';
+    next.textContent=frame?'▿':'닫기';
     next.setAttribute('aria-label',a?.actionLabel??(frame?'다음':'닫기'));
     $('[data-vn=exit]').hidden=!onExit;
     $('[data-vn=exit]').textContent=exitLabel;
@@ -406,7 +484,7 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
     if(!log.hidden&&b?.dataset.vn!=='log-close')return;
     if(!b){
       const a=read();
-      if(a&&!next.hidden&&e.target.closest('.vn-panel')&&!e.target.closest('a,input,select,textarea,label'))
+      if(a&&!next.hidden&&e.target.closest('.vn-panel,.vn-caption')&&!e.target.closest('a,input,select,textarea,label'))
         nextBeat(a);
       return;
     }
@@ -428,5 +506,5 @@ export function mountVN(root, {read, send, resolve, name, onExit, exitLabel = '�
   media.addEventListener?.('change',render);
   document.addEventListener('visibilitychange',render);
   render();
-  return {render,advance(){if(!log.hidden||pending||next.hidden)return;nextBeat(read());},escape(){if(!log.hidden){toggleLog(false);return true;}return false;},destroy(){destroyed=true;stopAuto();stopMotion();dropClip();clearTimeout(loadingTimer);root.classList.remove('vn-loading');root.removeEventListener('click',click);root.removeEventListener('keydown',keydown);media.removeEventListener?.('change',render);document.removeEventListener('visibilitychange',render);root.classList.remove('vn');root.replaceChildren();}};
+  return {render,advance(){if(!log.hidden||pending||next.hidden)return;nextBeat(read());},escape(){if(!log.hidden){toggleLog(false);return true;}return false;},destroy(){clearEffects();root.classList.remove('vn-centered');destroyed=true;stopAuto();stopMotion();dropClip();clearTimeout(loadingTimer);root.classList.remove('vn-loading');root.removeEventListener('click',click);root.removeEventListener('keydown',keydown);media.removeEventListener?.('change',render);document.removeEventListener('visibilitychange',render);root.classList.remove('vn');root.replaceChildren();}};
 }

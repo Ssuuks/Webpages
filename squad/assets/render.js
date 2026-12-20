@@ -1,3 +1,4 @@
+import {productImage, productImageByPath} from './product-image-art.generated.js';
 import {bossChargePose} from './battle/campaign-view.js';
 import {telegraphOutline} from './battle/telegraph-view.js';
 import {PRODUCT_VFX_API,productVfxActive,productProjectileVfxAllowed} from './pix/bg3-vfx-binding.js';
@@ -17,8 +18,8 @@ import { createFont, opText, compactTexts, shortN } from './pix/font.js';
 import { createGround } from './pix/ground.js';
 import { createFieldScenery, drawFieldArt } from './pix/bg3-field-scenery.js';
 import { createFieldArt, cageHeadBadge, cageCaptiveRect } from './pix/bg3-field-art.js';
-import { CAGE_HEADS, CAGE_HEAD_CELL, CAGE_HEAD_IMAGE } from './pix/bg3-cage-heads.generated.js';
-import { frameRaster, outline } from './pix/raster.js';
+import { SPECIAL_ART, SPECIAL_CAPTIVE_SHEET, specialArt, CAGE_HEAD_CELL, CAGE_HEAD_IMAGE } from './pix/bg3-cage-heads.generated.js';
+import { Raster, frameRaster, outline } from './pix/raster.js';
 import { facilityRaster, FACILITY_ART_IDS, FACILITY_ART_LABEL } from './pix/townprops.js';
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
 import { RAID_BACKDROP, RAID_GATES, raidGateTile, PORTRAITS_SRC } from './settlementart.js';
@@ -964,7 +965,7 @@ export function createRenderer(cvs, opt = {}) {
   const pixelShown = new Set();
   const pixelReady = (name) => name && atlas.isHD(name) ? name : null;
   const specialPixel = (kind) => pixelReady(pixelGrid?.army[
-    {sniper:'marksman',medic:'medic',flame:'flame',rocket:'rocket',mg:'machine-gunner'}[kind]]);
+    specialArt(kind)?.world.id ?? (kind === 'mg' ? 'machine-gunner' : '')]);
   const foePixel = (kind) => pixelReady(pixelGrid?.foes[kind]);
   const notePixel = (name) => { if (name) pixelShown.add(name); };
   const previewAliases = Object.fromEntries(Object.values(previewBoss).map(({sheet,base})=>[sheet,base]));
@@ -975,7 +976,9 @@ export function createRenderer(cvs, opt = {}) {
     const logical=Array.from({length:h},(_,y)=>y===h-1?'x'+'.'.repeat(w-1):'.'.repeat(w));
     return [name,{pal:{x:'#241d24'},frames:Array.from({length:src.n},()=>logical),flash:true}];
   }));
-  const atlas = createAtlas({ groupOf: nativeGroup, hd: hdSrc, previewAliases, nativeGrid });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
+  const specialIcons = new Map();
+  const atlas = createAtlas({ groupOf: nativeGroup, hd: hdSrc, previewAliases, nativeGrid,
+    specialIcon: kind => specialIcons.get(specialArt(kind)?.kind) });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
   // Optional Test Lab skin only; cached once, never changes gate geometry or labels.
   const gateRail = opt.gateRail ? atlas.rasterRec('lab:gate-rail',opt.gateRail,true) : null;
   const labFacilities = opt.labFacilityRasters ? new Map(Object.entries(opt.labFacilityRasters()).map(([key,raster]) =>
@@ -1002,18 +1005,46 @@ export function createRenderer(cvs, opt = {}) {
   let dirty = true;
   const fieldScenery = nativeHD3 ? createFieldScenery(() => { dirty = true; }) : null;
   const fieldSceneDrawn = new Set(), fieldFacilityDrawn = new Set();
-  // Cage portraits are a field overlay separate from the shared HUD atlas.
+  // Load the one head sheet for field badges and small HUD/gate/reward icons.
   const cageHeadArt = typeof Image === 'function' ? new Image() : null;
-  if (cageHeadArt) {
+  let roleHeadsReady = false;
+  const headReady = new Promise(resolve => {
+    if (!cageHeadArt) { resolve(false); return; }
     cageHeadArt.decoding = 'async';
-    cageHeadArt.onload = () => { dirty = true; };
-    cageHeadArt.src = new URL('./battle-art/env/' + CAGE_HEAD_IMAGE, import.meta.url).href;
-  }
+    cageHeadArt.onerror = () => resolve(false);
+    cageHeadArt.onload = () => {
+      if (cageHeadArt.naturalWidth !== Object.keys(SPECIAL_ART).length*CAGE_HEAD_CELL ||
+          cageHeadArt.naturalHeight !== CAGE_HEAD_CELL) { resolve(false); return; }
+      roleHeadsReady = true;
+      try {
+        const scratch = mkCanvas(9,9), g = scratch.getContext('2d',{willReadFrequently:true});
+        g.imageSmoothingEnabled = true;
+        for (const id of Object.keys(SPECIAL_ART)) {
+          const art = specialArt(id), raster = new Raster(9,9);
+          g.clearRect(0,0,9,9);
+          g.drawImage(cageHeadArt,art.head.x,0,CAGE_HEAD_CELL,CAGE_HEAD_CELL,0,0,9,9);
+          const rgba = g.getImageData(0,0,9,9).data;
+          for (let i=0;i<81;i++) {
+            const j=i*4;
+            if (rgba[j+3] >= 70) raster.a[i] = '#'+((1<<24)|(rgba[j]<<16)|(rgba[j+1]<<8)|rgba[j+2]).toString(16).slice(1);
+          }
+          if (raster.count()) specialIcons.set(art.kind,outline(raster,OUT));
+        }
+        scratch.width = scratch.height = 1;
+      } catch { /* Invalid canvas read must not block battle or leave a loading promise. */ }
+      dirty = true;
+      resolve(true);
+    };
+    const src = productImageByPath('assets/battle-art/env/' + CAGE_HEAD_IMAGE);
+    if (!src) { resolve(false); return; }
+    cageHeadArt.src = new URL(src, new URL('../', import.meta.url)).href;
+  });
   const captiveArt = typeof Image === 'function' ? new Image() : null;
   if (captiveArt) {
     captiveArt.decoding = 'async';
     captiveArt.onload = () => { dirty = true; };
-    captiveArt.src = new URL('./battle-art/env/bg3-captive-specials.png', import.meta.url).href;
+    const src = productImageByPath(SPECIAL_CAPTIVE_SHEET.path);
+    if (src) captiveArt.src = new URL(src, new URL('../', import.meta.url)).href;
   }
   const fieldArt = createFieldArt(nativeHD3 && hdParam !== '0' && opt.bg3FieldArt !== false, () => { dirty = true; });
   /* 움직임 줄이기: 켜고 끄는 것을 바로 따른다(T10) */
@@ -1098,7 +1129,8 @@ export function createRenderer(cvs, opt = {}) {
     farPilotAsked = true;
     const img = new Image(); img.decoding = 'async';
     img.onload = () => { farPilot = img; dirty = true; };
-    img.src = './assets/town/story-p01-pass.webp';
+    const src = productImage('product.assets.town.story-p01-pass');
+    if (src) img.src = src;
   }
   function drawFarPilot(b) {
     if (!farPilot || b.terrainArt !== 'sand-pass' || !atlas.hdOn || quality === 'low') return;
@@ -1172,7 +1204,8 @@ export function createRenderer(cvs, opt = {}) {
       r.img.decoding = 'async';
       r.img.onload = () => { r.ok = r.img.naturalWidth > 0; };
       r.img.onerror = () => { r.ok = false; };
-      r.img.src = `./assets/battle-art/cutin-${id}.webp`;
+      const src = productImage(`product.assets.battle-art.cutin-${id}`);
+      if (src) r.img.src = src;
       cutArt.set(id, r);
     }
     return r.ok ? r.img : null;
@@ -3137,8 +3170,8 @@ export function createRenderer(cvs, opt = {}) {
     return y - 2;
   }
   function drawCageHead(kind, cx, hpTop) {
-    if (!Object.hasOwn(CAGE_HEADS, kind) || !cageHeadArt?.naturalWidth) return hpTop;
-    const rec = CAGE_HEADS[kind];
+    const rec = specialArt(kind)?.head;
+    if (!rec || !roleHeadsReady) return hpTop;
     const {x, y, w, h} = cageHeadBadge(cx, hpTop, CAGE_HEAD_CELL, CAGE_HEAD_CELL, cssPer, 30);
     const middle = Math.round(cx);
     ctx.fillStyle = OUT;
@@ -3167,14 +3200,15 @@ export function createRenderer(cvs, opt = {}) {
     ctx.fillRect(Math.round(face.ax), Math.round(face.ay) - Math.max(1, Math.round(h * 0.07)), Math.round(w), Math.max(1, Math.round(h * 0.07)));
     // An existing front sprite lives behind the bars; the separate head badge identifies its role.
     const kind = p.reward?.type === 'unit' ? p.reward.k : null;
-    const hasCaptive = kind && Object.hasOwn(CAGE_HEADS,kind)
-      && captiveArt?.naturalWidth === 160 && captiveArt.naturalHeight === 64;
+    const body = specialArt(kind)?.captive;
+    const hasCaptive = body && captiveArt?.naturalWidth === SPECIAL_CAPTIVE_SHEET.width
+      && captiveArt.naturalHeight === SPECIAL_CAPTIVE_SHEET.height;
     const pos = hasCaptive ? cageCaptiveRect(face.ax,face.dy,w,h) : null;
     const hit = s.t - p.hitT < 0.1;
     const nativeCage = fieldArt.has('cage');
     // The legacy sheet is opaque. Paint it as the backdrop if the native alpha cage is unavailable.
     let art = !nativeCage && fieldSprite('cage',top,hit,true);
-    if (pos) ctx.drawImage(captiveArt,CAGE_HEADS[kind].x,0,CAGE_HEAD_CELL,64,...pos);
+    if (pos) ctx.drawImage(captiveArt,...body,...pos);
     if (nativeCage) {
       if (pos && !hit) {
         // Keep the roof, sides and floor opaque; ease only the bars over the captive.
@@ -6257,7 +6291,17 @@ export function createRenderer(cvs, opt = {}) {
     return rasterCanvas(outline(frameRaster(sh.frames[0], sh.pal), OUT), Math.max(1, scale | 0));
   }
   function icon(name, scale = 2) {
-    return rasterCanvas(combatIconRaster(name), Math.max(1, scale | 0));
+    const zoom = Math.max(1, scale | 0), art = specialArt(name);
+    const base = art && specialIcons.get(art.kind);
+    const canvas = rasterCanvas(base ?? combatIconRaster(name), zoom);
+    if (art && !base && !roleHeadsReady) headReady.then(() => {
+      const ready = specialIcons.get(art.kind);
+      if (!ready) return;
+      const g=canvas.getContext('2d');
+      g.clearRect(0,0,canvas.width,canvas.height);
+      g.drawImage(rasterCanvas(ready,zoom),0,0);
+    });
+    return canvas;
   }
   /* 예전 API 호환: 효과 직접 띄우기 */
   function burstCompat(x, y, z, n, color) { burst(x, y, z, n, color || '#FFFFFF'); }

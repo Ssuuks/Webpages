@@ -21,6 +21,19 @@
 
 [위키 단위 검사](../../../tests/ar-obsidian-wiki/unit.mjs)는 생성물 외에도 위키 상대 경로, C01 보스 배치표와 서사 ID 목록의 현재 일치 여부를 확인한다. 수동 표·장면 목록이 실패하면 관련 원본을 읽어 표를 갱신한다. 이 검사는 외부 URL·본문 정합·실제 플레이를 판정하지 않는다.
 
+특수병 원화·실사용 연결은 [ART-DELIVERY의 `specialArt`](../../../art-concepts/ART-DELIVERY.json)에서만 바꾼다. <code>python squad/tools/build-cage-heads.py</code>가 머리 PNG·런타임 등록부·[이 위키의 표](art.md)를 함께 갱신한다. <code>--check</code>로 원본/파생 해시와 생성물의 일치를 확인한다.
+
+첫 화면 아트와 정식 부대마크는 ART-DELIVERY의 `brandArt`에서만 고친다. 새 이미지나 이동한 이미지는 Git에 먼저 스테이징한 뒤 <code>node squad/tools/build-product-image-wiki.mjs</code>로 화면용 CSS와 전체 파일 색인을 함께 갱신한다. <code>--check</code>는 등록된 이미지의 해시·제품 내보내기 목록·LLM Wiki 색인을 대조한다. 디자인 채택만으로 런타임에 넣지 않는다.
+
+합류 정지컷·모션을 바꿀 때는 ART-DELIVERY의 `characterJoinArt`에서 동료 ID를 고치고 <code>node squad/tools/build-join-art.mjs</code>로 합류 레지스트리를 생성한 뒤, 이미지 위키 생성명령을 실행한다. 아직 공개되지 않은 원본을 이 절차로 자동 승격하지 않는다.
+
+## 이미지 변경 순서
+
+1. [아트 조회판](art.md)과 [전체 파일 TSV](image-inventory.tsv)에서 `product.*` ID와 `runtime_source`를 찾는다. `current:`는 현행 제품 매핑일 뿐 새 아트 승인이 아니다. 기존 납품 승인·캐릭터 합류·병과 연결은 해당 원천 기록을 재사용한다.
+2. 같은 슬롯의 이미지 교체는 ID를 유지한다. 같은 파일을 다른 화면에서 써도 새 복사본을 만들지 않는다. 원화·시안·검수본은 제품 노출이 승인되지 않았다면 조회용으로만 남긴다.
+3. 파일 추가·교체 또는 이동 시 해당 파일을 Git에 스테이징하고, 파일 경로를 움직였다면 오프라인·배포 목록과 필요 시 기존 생성기를 함께 갱신한다. `node squad/tools/build-product-image-wiki.mjs` 후 `--check`를 실행한다. 제품 파일에 ID가 빠지거나, ID가 미등록 파일을 읽으면 실패한다.
+4. UI로 연결할 때 JS는 `productImage(id)`, CSS는 생성된 `--product-…`를 쓴다. VN 표정처럼 별도의 기존 승인 원천에서 이미 생성되는 바인딩은 그 소유 생성기를 유지한다. 표준 PWA 아이콘처럼 브라우저가 JS 없이 직접 읽는 경로는 파일 배포 바인딩과 함께 검증한다.
+
 ## 확대할 범위
 
 이 묶음은 영웅 11인·적/보스 전투 등록과 개발·엔진 길잡이를 다룬다. 보스 개별 원고부터 제품까지 이어 보는 사례는 우락이부터다. 다음 조회도 기존 원본을 기준으로 하나씩 붙이며, 세부 수정 및 승인은 원본 담당 PR에 남긴다.

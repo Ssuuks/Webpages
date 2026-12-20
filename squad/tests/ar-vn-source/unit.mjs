@@ -76,7 +76,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
  const max=(id)=>scene(id).condition.children.find(x=>x.metric?.kind==='max-cleared-level')?.value;
  const text=id=>scene(id).frames.map(f=>f.text).join('\n');
  assert.equal(scene('p01_ep2').trigger,'card');
- assert.equal(scene('p01_ep2').frames.length,5);
+ assert.equal(scene('p01_ep2').frames.length,6);
  assert.ok(!text('p01_ep2').includes('자발적으로 동행'));
  assert.ok(!text('p01_ep2').includes('다음엔 네가 앞장서'));
  assert.equal(scene('join_fox').trigger,'event');
@@ -106,7 +106,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,1309);
+ assert.equal(frames.length,1311);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -283,7 +283,7 @@ test('C01 reveals, joins, and authored camp replies obey their revised boundarie
  assert.equal(camp('penguin',3)[0].reply,'…약속이에요. 오버.');
  assert.doesNotMatch(t('br_cat_bond_03'),/직접 쳤|경위서는 제가|사상자 없음/);
  assert.ok(camp('cat',3).every(x=>!/경위서|사상자 없음/.test(x.reply)));
- assert.match(t('join_fox'),/주민을 부축한다/);
+ assert.match(t('join_fox'),/주민을 부축했다/);
  assert.doesNotMatch(t('join_fox'),/배고프죠|국밥/);
 });
 
@@ -301,6 +301,18 @@ test('P01 hides Moru behind the closed door and uses action-appropriate portrait
  const standoff=scene('p01_boss');
  assert.equal(standoff[0].visual.background,'p01-shuttle');
  assert.deepEqual(standoff[0].visual.actors,[]);
- const threat=standoff.find(f=>f.text.includes('방망이를 들어 올린다'));
+ const threat=standoff.find(f=>f.text.includes('방망이가 치켜올라갔다'));
  assert.deepEqual(threat.visual.actors.map(x=>[x.who,x.art]),[['urak','fullbody.urak.vn.king']]);
+});
+
+test('P01 cues preserve the speaker, approved rescue motion and dawn transition',()=>{
+ const frames=id=>productNarrativeDefinitions().find(d=>d.id==='narrative-scene:'+id).data.frames;
+ const knock=frames('p01_ep2').find(f=>f.text.includes('똑, 똑'));
+ assert.equal(knock.type,'center_text');
+ assert.equal(knock.blackout,false);
+ assert.equal(frames('join_fox')[1].visual.cgMotion,'scene.c1-p01.join.fox.cg.motion');
+ const threat=frames('p01_boss')[1];
+ assert.equal(threat.who,'urak');
+ assert.deepEqual(threat.effects.map(f=>f.target),['scene','speaker']);
+ assert.equal(frames('dawn1_1')[3].visual.background,'p01-dawn');
 });

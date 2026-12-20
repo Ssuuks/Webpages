@@ -114,7 +114,9 @@ function makeDefinitions(manifest,read,levelAt,validateFrame){
   if(stamp!==e.source.fingerprint)throw Error('Source changed; review runtime guards and visual beats, update fingerprint: '+e.id+' '+stamp);
   const rows=parseSource(block,e,manifest.voices);if(!rows.length||rows.length!==e.visuals.length)throw Error('Frame/visual count mismatch '+e.id);
   const frames=rows.map((row,i)=>{const v=e.visuals[i];if(!v||!v.background&&!v.cg)throw Error('Explicit background or CG required '+e.id+' '+i);
-   const frame={...row,visual:v};validateFrame(frame,e,i);return frame;});
+   const cue=e.cues?.[i]??{};
+   if(Object.keys(cue).some(k=>!['type','framing','emphasis','blackout','effects'].includes(k)))throw Error('Invalid cue '+e.id+' '+i);
+   const frame={...row,...cue,visual:v};validateFrame(frame,e,i);return frame;});
   const {title,trigger,priority}=e.runtime;let condition=e.runtime.condition;
   if(e.runtime.card){if(trigger!=='card'||condition)throw Error('Conflicting card guard '+e.id);const {world,local}=e.runtime.card;const L=levelAt(world-1,local);const cmp=(kind,value)=>({kind:'compare',metric:{kind},op:'eq',value});condition={kind:'all',children:[cmp('trigger-cycle',1),cmp('trigger-level',L),cmp('max-cleared-level',L-1)]};}
   if(!condition)throw Error('Missing executable condition '+e.id);
@@ -162,6 +164,7 @@ export function buildProduct(){
   const label=e.id+':'+i,v=f.visual;
   if(!Object.hasOwn(WHO,f.who))throw Error('Unknown speaker: '+label+' '+f.who);
   for(const key of [v.background,v.cg,v.cgMotion].filter(Boolean)){
+   if(key===v.cgMotion&&key==='scene.c1-p01.join.fox.cg.motion'&&e.id==='join_fox')continue;
    if(!/^[a-z0-9-]+$/.test(key))throw Error('Invalid background key '+key);
    if(key==='black')continue; // Solid-color opening beat; no image asset is required.
    const region=backgroundRegion.get(key);

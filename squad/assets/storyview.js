@@ -1,3 +1,4 @@
+import {productImage} from './product-image-art.generated.js';
 /* 이야기 화면(STORY.md 3.4 · 6.4 — PLAN.md 단계 2): 대화 상자 · 장 끝 보상 띠 · 본부의 '지난 이야기' · '주민 명부'.
    셈은 chronicle.js(DOM 없음), 장면 원고는 narrative-product.js. 여기는 DOM만 — main.js는 createStoryView에 그리기 도구(얼굴 · 효과음 · 화면 전환)를 넘기고 아래 몇 군데에서 부른다:
    첫 실행(playFirst) · 레벨 카드 앞(playCard) · 결과 화면 뒤(playAfter) · 엔딩 앞(playEnding) · 레벨 카드 한 줄(cardLine) · 본부 버튼(openPast · openRoll).
@@ -9,6 +10,7 @@ import { gravesListed, gravesTotal, lastLine, bandOf, cardLine, rollList, STORY_
 import { maxCycle } from './store.js';
 import { SCENE_ART, SCENE_CUTS, sceneBackground } from './settlementart.js';
 import { worldOf } from './c1.js';
+import { parseVNJSON } from './catalog/narrative-data.js';
 import { mountVN } from './vn-player.js';
 import {JOIN_ART, JOIN_SCENE_MOTION} from './join-art.js';
 
@@ -24,11 +26,11 @@ const VN_ART = {
   ...Object.fromEntries([...new Set([
     ...Object.values(SCENE_ART), ...Object.values(SCENE_CUTS).flatMap(cuts => cuts.map(([, key]) => key)),
     'camp', 'prologue-awakening', 'mungchi-join-motion', 'mask', 'town-plaza', 'town-hq', 'town-campfire', 'procession', 'campfire', 'festival', 'dawn',
-  ])].map(key => [key, `./assets/town/story-${key}.webp`])),
+  ])].map(key => [key, productImage(`product.assets.town.story-${key}`)])),
   mungchi: JOIN_ART.mungchi.still,
   'mungchi-join-motion': JOIN_SCENE_MOTION.mungchi.clip,
   'scene.c1-p01.join.fox.cg.motion': JOIN_SCENE_MOTION.fox,
-  'scene.c1-p01.join.fox.cg.motion-backdrop': './art-concepts/br-character/moru-sol/p01-rescue-cg-v01.webp',
+  'scene.c1-p01.join.fox.cg.motion-backdrop': productImage('product.art-concepts.br-character.moru-sol.p01-rescue-cg-v01'),
 };
 
 // Ordinary C1 story beats share the VN screen; tapes, rewards and C2 retain
@@ -90,16 +92,9 @@ export function createStoryView(ctx) {
     vn = mountVN(shell, {
       resolve: key => Object.hasOwn(VN_ART, key) ? VN_ART[key] : resolvePoseArt(key),
       name: id => WHO[id]?.name ?? '',
+      color: id => id==='cmd'?'#fff0ba':WHO[id]?.color,
       lowMotion: () => !!D().set.low,
-      transformVisual: (visual, frame) => {
-        const posed = poseVisual(visual, frame);
-        // Approved L5 fight beat in the join story, not the acquisition notice.
-        if (['join_fox', 'narrative-scene:join_fox'].includes(cur?.sc.id)
-            && (frame?.cursor ?? cur.i) === 1 && frame?.who === 'narr' && frame.text.includes('좀비가 나가떨어진다.')) {
-          return {...posed, cgMotion:'scene.c1-p01.join.fox.cg.motion'};
-        }
-        return posed;
-      },
+      transformVisual: poseVisual,
       ...(cur.choice ? {onExit:()=>{if(!pumping)close();},exitLabel:'나중에'} : {}),
       read: () => {
         if (!cur) return null;
@@ -108,7 +103,7 @@ export function createStoryView(ctx) {
         return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay, skippable:!cur.choice,
           title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
           actionLabel: i === lines.length - 1 && !replay ? pilot?.endLabel : undefined,
-          frame: { cursor:i, who:line.who, text:line.text, expression:line.expression, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:lineVisual(sc, lines, i) } };
+          frame: { cursor:i, who:line.who, text:line.text, expression:line.expression, type:line.type, framing:line.framing, effects:line.effects, emphasis:line.emphasis, blackout:line.blackout, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:lineVisual(sc, lines, i) } };
       },
       // Upcoming beats of the same scene, for image warm-up only (no state, no options).
       peek: k => {
@@ -236,7 +231,7 @@ export function createStoryView(ctx) {
     if (scene && !(usesVN(sc) && hasVNShell())) {
       art.onload = () => { if (root().dataset.scene === scene) art.hidden = false; };
       art.onerror = () => { if (root().dataset.scene === scene) art.hidden = true; };
-      art.src = `./assets/town/story-${scene}.webp`;
+      art.src = VN_ART[scene];
       if (art.complete && art.naturalWidth) art.hidden = false;
     } else art.removeAttribute('src');
     root().hidden = false;
@@ -410,6 +405,19 @@ export function createStoryView(ctx) {
     return true;
   }
   /* N02 already validated access. A replay here has no scene/save/points command. */
+  // JSON replay never invokes progression, ownership or reward commands.
+  function playJSON(source, {id='vn-preview',title='',offset=0,onEnd}={}) {
+    const {frames,camp}=parseVNJSON(source);
+    if(camp){
+      if(!Array.isArray(camp.choices)||camp.choices.length!==2)return false;
+      const options=camp.choices.map((x,i)=>({id:String(i),text:x.choice||((i+1)+'번째 답변')}));
+      return playChoice(title,frames[0],options,async i=>({
+        ok:true,text:camp.choices[Number(i)]?.reply||'검수 선택 · 점수 및 저장 변경 없음'
+      }),onEnd);
+    }
+    if(!Number.isInteger(offset)||offset<0||offset>=frames.length)return false;
+    return play([{id,title,catalogVisual:true,lines:frames.slice(offset)}],onEnd,{replay:true});
+  }
   function playExcerpt(title, lines, background = 'town-plaza') {
     if (isOpen() || !Array.isArray(lines) || !lines.length || lines.some(x => typeof x?.who !== 'string' || typeof x?.text !== 'string')) return false;
     queue = [];
@@ -552,7 +560,7 @@ export function createStoryView(ctx) {
   $('rollTab2').addEventListener('click', () => { ctx.sfx.click(); rollCycle = 2; renderRoll(); });
 
   return {
-    isOpen, skip, openPast, openRoll, play, playExcerpt, playChoice, resume, playWhere, resetView,
+    isOpen, skip, openPast, openRoll, play, playJSON, playExcerpt, playChoice, resume, playWhere, resetView,
     playFirst: (done) => playWhere({ kind: 'first' }, done),
     playCard: (cycle, L, done) => playWhere({ kind: 'card', cycle, L }, done),
     playAfter: (done, safeVillage = false) => playWhere({ kind: 'after', ...(safeVillage ? { safeVillage: true } : {}) }, done),
