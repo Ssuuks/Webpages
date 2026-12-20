@@ -6,8 +6,10 @@ import {biomeOf} from '../assets/roster.js';
 import {createProductBattleContent} from '../assets/battle/product.js';
 import {createCampaignSession, restoreCampaignSession, mainStoryLevel, stageRouteFingerprint} from '../assets/battle/campaign-session.js';
 import {WORLD_UNIT_MM} from '../assets/battle/growth.js';
+import {GROWTH_V3_CAMPAIGN_END, P01_END, isC1NamedEncounter, worldEnd} from '../assets/c1.js';
 
-const bossAnchors = new Set([5,10,15]);
+// Named encounters and region kings (P01 5·10·15, P02 20·25·30·35) are story anchors, never recipe variants.
+const bossAnchors = new Set(Array.from({length:GROWTH_V3_CAMPAIGN_END},(_,i)=>i+1).filter(L=>isC1NamedEncounter(L)||L===worldEnd(0)||L===worldEnd(1)));
 const placeKeys = ['rows','foes','props','saws','rocks','mines','fires','flames','pads','winds','divs','lanes','marks'];
 const trapKeys = ['saws','rocks','mines','fires'];
 export const p01Samples = Object.freeze([
@@ -110,14 +112,14 @@ function tuneTraps(level, target){
 
 export function makeCandidate(source, spec={}){
   const {variant='base',seed=source.seed,distanceM,foeCount,density,eliteShare,trapCount,gateProfile,specialRows,bossProfile,foeHpScale}=spec;
-  integer(source.L,1,15,'stageId');integer(seed,0,0xffffffff,'seed');
+  integer(source.L,1,GROWTH_V3_CAMPAIGN_END,'stageId');integer(seed,0,0xffffffff,'seed');
   const l=plainClone(source);l.seed=seed;
   if(variant==='base'){
     if([distanceM,foeCount,density,eliteShare,trapCount,gateProfile,specialRows,bossProfile,foeHpScale].some(v=>v!==undefined))
       throw new RangeError('base does not accept recipe overrides');
     return l;
   }
-  if(!['T1','T2','T4','custom'].includes(variant)||(l.cycle??1)!==1||l.L<4||bossAnchors.has(l.L))throw new RangeError('use a non-story-anchor P01 stage starting at L4');
+  if(!['T1','T2','T4','custom'].includes(variant)||(l.cycle??1)!==1||l.L<4||bossAnchors.has(l.L))throw new RangeError('use a non-story-anchor P01–P02 stage starting at L4');
   if(variant==='T2' && (distanceM===undefined || distanceM*1000/WORLD_UNIT_MM<=source.arenaZ ||
     [foeCount,density,eliteShare,trapCount,gateProfile,specialRows,bossProfile,foeHpScale].some(v=>v!==undefined)))
     throw new RangeError('T2 must extend the original distance without non-distance overrides');
@@ -206,7 +208,7 @@ function foeTraceSummary(authored, rows){
 
 // options.stageRoutes: a route table read through the product's mainStoryLevel (the same path a sortie uses).
 export async function runTrial(spec, content=undefined, preparedLevel=undefined, options={}){
-  const stageId=integer(spec.stageId,1,15,'stageId');
+  const stageId=integer(spec.stageId,1,GROWTH_V3_CAMPAIGN_END,'stageId');
   const {policy='greedy',maxTicks=9500,growthV3=true,loadout={},restoreTick=170,traceFoes=true}=spec;
   if(typeof traceFoes!=='boolean')throw new RangeError('traceFoes must be boolean');
   const traces=[];
@@ -255,7 +257,7 @@ export async function runTrial(spec, content=undefined, preparedLevel=undefined,
     current:v.n,lowestTroops:Number.isFinite(lowest)?lowest:v.n,segmentPeak:g.segmentPeak,eligibleKills:g.eligibleKills,distanceMm:g.distanceMm,heroGrowth:grow,
     enemyDamage:foeDamage(byRole),healedTroops:v.ledger.healed,healingByRole:healing,chargeInterrupts:stagger,
     // A combat projection, not an application save write or a town/story-flow proof.
-    nextStageEligible:won&&stageId<15,settlementCandidate:won&&stageId===15,
+    nextStageEligible:won&&stageId<GROWTH_V3_CAMPAIGN_END,settlementCandidate:won&&stageId===P01_END,
     durationS:q(v.tick/60),bossS:arenaAt===null?null:q((v.tick-arenaAt)/60),restored};
 }
 
@@ -280,7 +282,7 @@ async function main(args){
   for(const spec of data){
     try{
       if(flags.has('--recipes')){
-        const level=makeCandidate(prepareLevel(integer(spec.stageId,1,15,'stageId')),spec);
+        const level=makeCandidate(prepareLevel(integer(spec.stageId,1,GROWTH_V3_CAMPAIGN_END,'stageId')),spec);
         console.log(JSON.stringify({stageId:level.L,seed:level.seed,variant:spec.variant??'base',candidate:level}));
         continue;
       }

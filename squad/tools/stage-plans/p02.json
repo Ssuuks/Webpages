@@ -1,0 +1,17 @@
+{
+  "growthV3": true,
+  "stages": [
+    {
+      "id": "L18-supply-312m",
+      "stageId": 18,
+      "storyGoal": "눈보라 기지 손실 게이트(÷2/−45) 뒤 파동 전에 ×2/+40 증원을 받도록, 수치는 그대로 두고 386m 증원 줄을 312m로 당긴다",
+      "route": {
+        "moveSupply": {
+          "from": 386,
+          "z": 312
+        }
+      },
+      "approved": "d68e8c8b"
+    }
+  ]
+}
