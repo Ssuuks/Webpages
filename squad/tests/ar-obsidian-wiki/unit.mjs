@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { c1BossDef, C1_LEVELS } from '../../assets/c1.js';
+import { heroGrowthRole } from '../../assets/battle/growth.js';
 
 const squad = fileURLToPath(new URL('../../', import.meta.url));
 const root = new URL('../../work/base-remaster/wiki/', import.meta.url);
@@ -25,6 +26,24 @@ test('repository proof and rollout state stay distinct in hero examples', () => 
   // approved later. Only the generated projection and this type boundary persist.
   assert.match(click, /^hd3_status: "제품 HD3 (?:미)?등록"$/m);
   assert.match(click, /C01 제품 서사 근거/);
+});
+
+test('hero projections distinguish V3 captain growth role from formation and recruitment', () => {
+  const roleLabel = {operations:'운영형', attack:'공격형', defense:'방어형'};
+  const projectionFiles = readdirSync(new URL('heroes/', root)).filter(x => /^hero-.+\.md$/.test(x));
+  const index = readFileSync(new URL('heroes-index.md', root), 'utf8');
+  const bases = readFileSync(new URL('heroes.base', root), 'utf8');
+  assert.match(index, /V3 대장 성장 유형/);
+  assert.match(bases, /property: note\.v3_growth_role/);
+  for (const file of projectionFiles) {
+    const id = file.slice(5, -3);
+    const growthRole = heroGrowthRole('bhero:' + id);
+    const expected = growthRole === null ? '미분류' : roleLabel[growthRole];
+    assert.ok(expected && note(id).includes('v3_growth_role: "' + expected + '"'), id);
+    const indexLine = index.split('\n').find(line => line.includes('heroes/' + file + ')'));
+    assert.ok(indexLine?.includes(' | ' + expected + ' | '), id);
+    assert.ok(note(id).includes('engine.md#v3-영웅의-정의와-역할'), id);
+  }
 });
 
 test('Combat wiki keeps production ID and native HD3 registration separate', () => {
