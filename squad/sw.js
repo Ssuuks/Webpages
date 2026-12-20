@@ -284,7 +284,6 @@ const TOWN_PLATES = new Set([
   './assets/town/story-p02-village-volunteers.webp',
   './assets/town/story-p02-settled-village-night.webp',
   './assets/town/story-p05-electrified-village-night.webp',
-  './assets/town/story-mungchi-bond02-autograph.webp',
   './assets/town/story-bori-bond05-doodles.webp',
   './assets/town/story-moru-first-meeting-v10.webp',
   './art-concepts/br-character/moru-sol/p01-rescue-cg-v01.webp',

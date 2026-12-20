@@ -13078,8 +13078,14 @@ export const productNarrativeDefinitions=()=>([
           "framing": "upper",
           "visual": {
             "background": "town-plaza",
-            "cg": "mungchi-bond02-autograph",
-            "actors": []
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "center",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              }
+            ]
           }
         },
         {

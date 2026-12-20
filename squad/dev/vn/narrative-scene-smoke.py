@@ -116,7 +116,7 @@ cases.extend([
         {"text": "낡은 사진 한 장", "cg": "mungchi-bond02-old-photo", "fallback": "town-plaza", "count": 0, "first": True},
         {"text": "반짝이는 푸른 옷", "cg": "mungchi-bond02-old-photo", "fallback": "town-plaza", "count": 0, "caption": True},
         {"text": "이게 언제였는진 모르겠어", "background": "town-plaza", "actor": "mungchi", "framing": "upper"},
-        {"text": "사인이 큼직하게 남았다", "cg": "mungchi-bond02-autograph", "fallback": "town-plaza", "count": 0},
+        {"text": "사인이 큼직하게 남았다", "background": "town-plaza", "actor": "mungchi", "framing": "upper"},
         {"text": "나중에 내가 더 유명해지면", "background": "town-plaza", "actor": "mungchi"},
     ]},
     {"name": "bori-bond05-doodles", "scene": "narrative-scene:br_bori_bond_05", "sizes": all_sizes, "steps": [

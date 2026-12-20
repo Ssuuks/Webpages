@@ -11234,8 +11234,14 @@
         },
         {
           "background": "town-plaza",
-          "cg": "mungchi-bond02-autograph",
-          "actors": []
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
         },
         {
           "background": "town-plaza",

@@ -412,7 +412,7 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
 test('approved narrative CGs resolve from the delivery ledger to one witnessed beat',()=>{
  const ledger=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
  const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.replace(/^narrative-scene:/,''),d.data]));
- const cases=[["p01_settlement", 0, "p01-settlement-bag", "town-plaza", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓았다"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-hq", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "빨아 널어 둔 것을 발견한다"], ["raid_form", 16, "p02-village-volunteers", "p02-settled-village-night", "scene.c1-p02.raid-form.village-volunteers.cg.main", "그중 먼저 수비를 맡을 사람을 셌다"], ["br_mungchi_bond_02", 13, "mungchi-bond02-autograph", "town-plaza", "scene.br_mungchi_bond_02.cg.main", "사인이 큼직하게 남았다"], ["br_bori_bond_05", 6, "bori-bond05-doodles", "town-plaza", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝인다"]];
+ const cases=[["p01_settlement", 0, "p01-settlement-bag", "town-plaza", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓았다"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-hq", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "빨아 널어 둔 것을 발견한다"], ["raid_form", 16, "p02-village-volunteers", "p02-settled-village-night", "scene.c1-p02.raid-form.village-volunteers.cg.main", "그중 먼저 수비를 맡을 사람을 셌다"], ["br_bori_bond_05", 6, "bori-bond05-doodles", "town-plaza", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝인다"]];
  for(const [id,frame,slug,bg,key,text] of cases){
    const def=defs.get(id), picked=def.frames[frame];
    assert.match(picked.text,new RegExp(text),id);
@@ -455,4 +455,13 @@ test('the same-vista electrified village is confined to explicit post-power scen
  });
  assert.deepEqual(new Map(seen),new Map([['dawn1_5',23],['c1p06_ep1',2],['ending1',17],['c1p06_ep9',7]]));
  assert.ok(defs.find(d=>d.id==='narrative-scene:dawn1_2').data.frames.some(f=>f.visual.background==='town-lit'));
+});
+
+test('Mungchi autograph beat keeps her portrait and the old photo stays in its reveal',()=>{
+ const defs=productNarrativeDefinitions();
+ const d=defs.find(a=>a.id==='narrative-scene:br_mungchi_bond_02').data;
+ assert.match(d.frames[13].text,/사인이 큼직하게 남았다/);
+ assert.equal(d.frames[13].visual.cg,undefined);
+ assert.equal(d.frames[13].visual.actors[0].who,'mungchi');
+ assert.ok(d.frames.slice(0,2).every(f=>f.visual.cg==='mungchi-bond02-old-photo'));
 });

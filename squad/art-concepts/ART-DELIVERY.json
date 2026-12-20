@@ -1520,8 +1520,8 @@
         "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
-      "status": "READY",
-      "notes": "사진 뒷면의 뭉치 사인을 보여 주는 클로즈업. 하루·사고는 미공개. #612 검토 브랜치의 해당 한 컷에만 연결. 캐릭터 정본 및 원고·조건·보상 변경 없음."
+      "status": "HOLD",
+      "notes": "사인 단독 CG는 제품 미채택. 기존 배우·지문·사인하는 흐름을 유지한다. 추후 별도 삽화가 필요하면 사인 글씨 자체보다 뭉치의 표정이나 행동을 살리는 연출을 검토. 하루·사고 미공개 및 지휘관 비식별."
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_03.cg.main",
@@ -31236,56 +31236,6 @@
       }
     },
     {
-      "assetId": "ap-vn.cg.mungchi-bond02-autograph-v01",
-      "category": "cg",
-      "owner": "A1",
-      "sourceRef": {
-        "path": "squad/work/base-remaster/cast/mungchi.md",
-        "recordId": "br_mungchi_bond_02",
-        "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
-      },
-      "file": {
-        "path": "squad/assets/town/story-mungchi-bond02-autograph.webp",
-        "mime": "image/webp",
-        "bytes": 185632,
-        "sha256": "e0252ec90dc6cf9315f32586e3af2b08117379fe4ef1aebeba3f9ce7c4386333",
-        "gitBlobSha": "5d57c6174837f3edc8054577e2e2ae59374d67ee",
-        "width": 1439,
-        "height": 810
-      },
-      "semantic": {
-        "subjectId": "mungchi",
-        "actorId": "mungchi",
-        "regionId": "C1-P01",
-        "sceneId": "br_mungchi_bond_02",
-        "variant": "mungchi-bond02-autograph"
-      },
-      "render": {
-        "fit": "contain",
-        "focalPoint": [
-          0.5,
-          0.5
-        ],
-        "alpha": "opaque",
-        "layer": "story-cg"
-      },
-      "review": {
-        "artReview": "PASS",
-        "adoption": "APPROVED",
-        "evidenceRefs": [
-          "https://github.com/Ssuuks/Webpages/pull/612"
-        ],
-        "reviewedSourceRefs": [
-          {
-            "path": "squad/work/base-remaster/cast/mungchi.md",
-            "recordId": "br_mungchi_bond_02",
-            "commit": "ade40a8f7b8e44b67b94845ffad4ba42f177847c"
-          }
-        ],
-        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
-      }
-    },
-    {
       "assetId": "ap-vn.cg.bori-bond05-doodles-v01",
       "category": "cg",
       "owner": "A1",
@@ -33340,14 +33290,6 @@
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
     },
     {
-      "demandId": "demand.scene.br_mungchi_bond_02.cg.main",
-      "assetKey": "scene.br_mungchi_bond_02.cg.main",
-      "status": "APPROVED_ASSET",
-      "visibilityRef": "scene:br_mungchi_bond_02",
-      "assetId": "ap-vn.cg.mungchi-bond02-autograph-v01",
-      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
-    },
-    {
       "demandId": "demand.scene.br_bori_bond_05.cg.main",
       "assetKey": "scene.br_bori_bond_05.cg.main",
       "status": "APPROVED_ASSET",
@@ -35262,10 +35204,6 @@
     {
       "id": "product.assets.town.story-p05-electrified-village-night",
       "source": "delivery:ap-vn.bg.p05-electrified-village-night-v01"
-    },
-    {
-      "id": "product.assets.town.story-mungchi-bond02-autograph",
-      "source": "delivery:ap-vn.cg.mungchi-bond02-autograph-v01"
     },
     {
       "id": "product.assets.town.story-bori-bond05-doodles",
