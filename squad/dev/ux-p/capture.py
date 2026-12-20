@@ -27,7 +27,7 @@ variants = sorted(variant_dir.glob("*.css")) if variant_dir.is_dir() else []
 SCREEN_GROUPS = {
     "menus": ("landing", "settings", "log", "backup", "save", "levels", "card", "pause",
               "resume", "resume-drop", "hero", "tab-notice"),
-    "rest": ("landing", "settings", "levels", "vn", "battle", "pick", "result",
+    "rest": ("landing", "levels", "vn", "battle", "pick", "result",
              "village", "village-resume", "village-resume-manage", "raid", "social", "admin", "vn-town", "operations"),
 }
 FOCUS = SCREEN_GROUPS[os.getenv("UXP_GROUP", "rest")]
