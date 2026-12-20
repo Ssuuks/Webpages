@@ -311,7 +311,7 @@ export function createMatesView(ctx) {
         } else {
           const cost = heroCost(lvH);
           const up = el('button', 'btn');
-          up.innerHTML = `대장 Lv${lvH} → Lv${lvH + 1} · <span class="coinchip">${ko(cost)}</span>`;
+          up.innerHTML = `대장 Lv${lvH} → Lv${lvH + 1}<span class="sep"> · </span><span class="coinchip">${ko(cost)}</span>`;
           up.disabled = busy || d.coins < cost;
           up.addEventListener('click', () => {
             if (d.coins < cost) { ctx.sfx.deny(); return; }

@@ -811,11 +811,11 @@ body :is(#scrHero,#scrUpg)[data-village-group="training"]:not(#ssd7) [data-nav-g
 body #scrHero[data-village-group="training"]:not(#ssd7) #heroDetail{display:contents}
 body #scrHero[data-village-group="training"]:not(#ssd7) #heroDetail>.hero-top{
   order:1;position:relative;display:grid;grid-template-columns:44% minmax(0,1fr);align-items:end;gap:0 8px;margin:6px -6% 0;padding:0 6%;
-  min-height:clamp(200px,40vh,330px);overflow:hidden;background:none;border:0;border-image:none;border-radius:0;box-shadow:none
+  min-height:clamp(180px,36vh,330px);overflow:hidden;background:none;border:0;border-image:none;border-radius:0;box-shadow:none
 }
 body #scrHero[data-village-group="training"]:not(#ssd7) #heroDetail>.hero-top>.portrait{display:none}
 body #scrHero[data-village-group="training"]:not(#ssd7) #heroDetail .hero-actor{
-  display:block;grid-column:1;grid-row:1;align-self:end;width:100%;height:clamp(200px,40vh,330px);object-fit:cover;object-position:50% 8%;
+  display:block;grid-column:1;grid-row:1;align-self:end;width:100%;height:clamp(180px,36vh,330px);object-fit:cover;object-position:50% 8%;
   -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)
 }
 body #scrHero[data-village-group="training"]:not(#ssd7) #heroDetail>.hero-top>div{grid-column:2;grid-row:1;align-self:center;padding-bottom:12px;min-width:0}
@@ -830,7 +830,7 @@ body #scrHero[data-village-group="training"]:not(#ssd7) #heroList{
   order:2;display:flex;flex-wrap:nowrap;flex:none;gap:4px;margin:4px 0 0;padding:4px 0 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-bottom:1px solid var(--ssd-line)
 }
 body #scrHero[data-village-group="training"]:not(#ssd7) #heroList .hero-pick{
-  flex:0 0 clamp(54px,16%,66px);display:flex;flex-direction:column;align-items:center;gap:3px;min-height:76px;padding:2px 0;margin:0;
+  flex:0 0 72px;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:76px;padding:2px 0;margin:0;
   background:none;border:0;border-image:none;border-radius:0;box-shadow:none;outline:0;color:var(--ssd-muted)
 }
 body #scrHero[data-village-group="training"]:not(#ssd7) #heroList .hero-pick>:is(canvas,img,.painted-face,.portrait-face,picture,span:first-child:not(:only-child)){border-radius:50%}
@@ -838,7 +838,7 @@ body #scrHero[data-village-group="training"]:not(#ssd7) #heroList .hero-pick>:fi
   width:48px;height:48px;max-width:48px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #d9ecff40;background:#10233e;object-fit:cover
 }
 body #scrHero[data-village-group="training"]:not(#ssd7) #heroList .hero-pick.sel>:first-child{box-shadow:0 0 0 3px var(--ssd-gold)}
-body #scrHero[data-village-group="training"]:not(#ssd7) #heroList .hero-pick>span{font:700 13px/1.2 var(--ui-system-font,system-ui);color:inherit;white-space:nowrap}
+body #scrHero[data-village-group="training"]:not(#ssd7) #heroList .hero-pick>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;font:700 12px/1.2 var(--ui-system-font,system-ui);color:inherit;white-space:nowrap}
 body #scrHero[data-village-group="training"]:not(#ssd7) #heroList .hero-pick.sel>span{color:var(--ssd-gold)}
 body #scrHero[data-village-group="training"]:not(#ssd7) #heroList .hero-pick>small{display:none}
 body #scrHero[data-village-group="training"]:not(#ssd7) #heroList .hero-pick.locked{opacity:.5}
@@ -886,3 +886,4 @@ body #scrUpg[data-village-group="training"]:not(#ssd7) #upgAmmoBox h3{color:var(
 /* 세로 스크롤 안의 줄들은 줄어들지 않는다(얼굴 줄이 잘리지 않게) */
 body :is(#scrHero,#scrUpg)[data-village-group="training"]:not(#ssd7)>.sheet>*,
 body #scrHero[data-village-group="training"]:not(#ssd7) #heroDetail>*{flex-shrink:0}
+body #scrHero[data-village-group="training"]:not(#ssd7) #heroDetail>.stack>.btn .sep{display:none}
