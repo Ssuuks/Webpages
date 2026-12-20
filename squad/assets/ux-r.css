@@ -653,7 +653,10 @@ body #scrLanding{background-position:center,center calc(-1 * max(0px, min(138.5v
 #scrTown[data-static-village] .town-chips{grid-template-columns:auto auto;column-gap:6px}
 #scrTown[data-static-village] .town-chips b{grid-column:1/-1}
 #scrTown[data-static-village] .town-next{display:none}
-#scrTown[data-static-village] :is(.raid-band,.town-news){grid-area:news;justify-self:start;align-self:start;width:auto;max-width:100%;margin:0}
+/* Both notices can be live on the same visit. Keep separate touch targets in the news column. */
+.town-alerts{display:contents}
+#scrTown[data-static-village] .town-alerts{grid-area:news;display:grid;align-content:start;justify-items:start;gap:6px;min-width:0}
+#scrTown[data-static-village] .town-alerts>:is(.raid-band,.town-news){width:auto;max-width:100%;margin:0}
 #scrTown[data-static-village] .town-side{grid-area:side;display:grid;gap:8px;justify-items:end;margin-right:-52px}
 #scrTown[data-static-village] .town-side-btn{
   display:grid;justify-items:end;gap:2px;min-width:72px;min-height:48px;padding:6px 10px;
