@@ -27,8 +27,8 @@ variants = sorted(variant_dir.glob("*.css")) if variant_dir.is_dir() else []
 SCREEN_GROUPS = {
     "menus": ("landing", "settings", "log", "backup", "save", "levels", "card", "pause",
               "resume", "resume-drop", "hero", "tab-notice"),
-    "rest": ("landing", "levels", "vn", "battle", "pick", "result",
-             "village", "village-resume", "village-resume-drop", "raid", "social", "admin", "vn-town", "operations"),
+    "rest": ("landing", "levels", "vn", "battle", "result",
+             "village", "village-resume", "village-resume-drop", "training-hero", "training-upg", "social", "admin", "vn-town", "operations"),
 }
 FOCUS = SCREEN_GROUPS[os.getenv("UXP_GROUP", "rest")]
 
@@ -285,6 +285,21 @@ def scenario(browser, base, width, height, css=None):
         page.wait_for_timeout(600)
         clear_notices()
         shot("village", "#scrTown")
+        # 훈련소: the group opens 영웅·편성, then the 병력·화력·보급 tab of the same group.
+        tap('[data-group="training"]')
+        page.locator("#scrHero").wait_for(state="visible")
+        page.wait_for_timeout(500)
+        shot("training-hero", "#scrHero")
+        if page.locator('#scrHero [data-village-tab="upg"]').count():
+            tap('#scrHero [data-village-tab="upg"]')
+            page.locator("#scrUpg").wait_for(state="visible")
+            page.wait_for_timeout(300)
+            shot("training-upg", "#scrUpg")
+            tap('#scrUpg [data-back="title"]')
+        else:
+            tap('#scrHero [data-back="title"]')
+        page.locator("#scrTown[data-static-village]").wait_for(state="visible")
+        clear_notices()
         for group, name, sel in (("social", "social", "#scrSocial"), ("administration", "admin", "#scrDeco")):
             # A historical before capture can still have the fourth group.
             if group == "administration" and not page.locator('[data-group="administration"]').count():
