@@ -958,7 +958,7 @@ originalLine: "나비 언니, 표적 좌표 불러 드릴까요? 오버! / …�
 
 ```yaml
 sceneID: "br_penguin_pair_cat_01"
-placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."],"firstOfferCandidate":"P03 L11~14"}
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified.","2026-12-21 사용자 승인: 본편 승격(SCENARIO C1-P03 EP3). 원문 비교용으로 보존하며 별도 선택 장면으로 재생하지 않는다."],"firstOfferCandidate":"P03 L11~14"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.penguin[3] 소재 확장; 신규 공동 장면 후보"
@@ -1567,3 +1567,4 @@ originalLine: "밤. 진짜 불꽃놀이. 방울이 무전기를 끄고 지휘관
 
 - C01에서는 방울이 **직접 보고 발견한** 작은 미담을 전하고, C02에서는 바로 옆 말다툼을 실황 중계한다(“갈등이 격화되고 있다고 합니다!” / 둘이 동시에 “안 싸워.”). 남이 방금 한 말을 복창하지 않는다.
 - 출격 중 안내, 기록의 빈자리, C2-P02 점호·교대·생환 같은 순간에는 쓰지 않는다.
+- **보조 버릇:** 세 번째 단계는 정정 보도다(“…정정합니다. 한 번 드셨다고 합니다.”, C1-P03 EP3 반영). 순서는 C1-P02 귀환 첫 속보(직접 본 미담) → C1-P03 게시판 오독과 정정 → C2-P01 말다툼 실황이다. 휴대 무전기 시험에서 뭉치의 고함을 받는 것도 방울이다(C1-P02 EP3). C02에서는 딸깍과 방송 짝이 될 수 있다(마지막 귀가 방송 전까지 가볍게).

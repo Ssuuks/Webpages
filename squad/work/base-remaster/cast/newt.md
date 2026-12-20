@@ -890,7 +890,7 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_newt_pair_fox_01"
-placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified.","2026-12-21 사용자 승인: 본편 승격(SCENARIO C1-P05 EP3). 원문 비교용으로 보존하며 별도 선택 장면으로 재생하지 않는다."]}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 교류; newt owner, fox 교차 검수"
@@ -1497,3 +1497,4 @@ originalLine: "밤. 진짜 불꽃놀이. 영차가 노래를 멈추고 지휘관
 - 본편에서는 술(“한잔하세.” / “여기서 또 술타령이네.”), 라떼 무용담, 작업 능력, 안전 앞의 “가만있게!”(C1-P05 EP4 기존)를 쓴다.
 - “아줌마를 놀리면 안 돼.”와 쑥스러워하는 면은 인연 전용이다. 본편에서 쓰지 않는다.
 - A절의 ‘초반 나이 자조 금지’ 가운데 ‘라떼는’식 자랑만 이 방향이 대체한다(2026-12-20 사용자 방향). 외모 자조는 계속 금지다. 음주 강요·취중 작업 미화 금지와 지휘관 잔은 차나 중립 음료라는 A절 가드는 유지한다.
+- **보조 버릇:** 덜컹거리는 술상·식탁 앞에서 ‘오늘만큼은 이런 걸로 피곤하고 싶지 않았는데’ 하면서도 결국 고치는 건 영차다(ending1 반영). “나는 술이 달아.” 무거운 걸 들 때 “영차!” 하면 부대가 따라 외친다. 막내 이슬에게 견습공 숙제를 내는 장난(C1-P05 EP7 반영). C02에서 무용담을 늘어놓으면 짤랑이 값을 매긴다(“그 얘기, 두 닢이겠네요.” / “허허, 세 닢은 쳐 주게!”).

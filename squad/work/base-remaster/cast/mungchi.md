@@ -872,7 +872,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 
 ```yaml
 sceneID: "br_mungchi_pair_penguin_01"
-placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."],"firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified.","2026-12-21 사용자 승인: 본편 승격(SCENARIO C1-P02 EP3). 원문 비교용으로 보존하며 별도 선택 장면으로 재생하지 않는다."],"firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "신규 생활 pair station 후보; PAIR_LINES 기존 5쌍에 자동 삽입하지 않음"
@@ -1524,3 +1524,4 @@ BR4 manifest 요청: 인연 확장형 5개는 공통 가이드 분량 예외 후
 - 허세는 안전한 순간에, 단호함은 위기에. 이 대비가 있어야 허세가 밉지 않다. 받는 쪽은 한 명이면 충분하다.
 - 이미 있는 씨앗을 이어받는다: join_mungchi “이제 내가 앞장선다!”, C1-P02 EP1 “경비대! 앞으로 나와!” → “아, 우리 아직 경비대 없지?”, C1-P06 EP1 “나 저거 눈 감고도… 어, 나 저걸 타 봤나?”
 - C02에서 허세가 돌아오는 순간은 ‘아직 우리 부대’라는 신호다. confession, 빈 탈, ending2와 그 직후의 여운에는 넣지 않는다.
+- **보조 버릇:** 장담은 큰 숫자로 하고, 지휘관이 정확한 숫자 하나로 받는다. 숫자 츠코미는 허세와 한 묶음이다(“방금 백 명은 지나갔다!” / 지휘관 “…일곱.” / “…일곱도 많지!”, AP-BOSS-P01-L05 반영). 이슬은 액면 그대로 받아 주고(“백 명 다 오면 내가 세어 줄까?”), 짤랑의 돈 자랑에는 한술 더 뜬다(“분명 불법적인 일을 하고 있을 거야.”). 모루 가격 개그의 단골 손님이다.
