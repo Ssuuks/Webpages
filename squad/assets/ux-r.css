@@ -752,3 +752,134 @@ body #scrTown[data-static-village] #townFacilityList{display:grid;grid-template-
 #scrTown[data-static-village] #resumeCard{width:100%}
 /* 정착 전 홈(지역 선택)에는 새 줄을 보이지 않는다 */
 #scrTown[data-presettle] :is(.town-plan,.town-op-btn,.town-side){display:none!important}
+
+/* SSD7 훈련소 (#613 3단계): 마을에서 연 영웅·편성 / 병력·화력·보급 / 탄종 / 연구 탭.
+   기능·명령은 그대로(openBuilding·renderHouse·renderUpg). 모양만 시안대로: 위 자원·제목·밑줄 탭, 가운데 인물, 아래 3묶음 */
+.hero-actor,.hero-kicker,.village-groups{display:none}
+.hero-growth{margin:4px 0 0;color:var(--muted,#c3cde0);font:600 13px/1.4 var(--ui-system-font,system-ui)}
+.hero-growth b{color:#ffda7c;font-weight:800}
+body :is(#scrHero,#scrUpg)[data-village-group="training"]{
+  --ssd-deep:#030b16;--ssd-text:#fffdfa;--ssd-muted:#cbd6e6;--ssd-gold:#ffda7c;--ssd-line:#d9ecff2e;--ssd-shade:0 2px 3px #010815,0 0 12px #010815c9;
+  padding:0;background:linear-gradient(180deg,#030b16d9 0,#06142acc 30%,#030b16f2 72%,var(--ssd-deep)),var(--product-assets-town-story-town-plaza) center top/cover no-repeat,var(--ssd-deep)
+}
+body :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet{
+  position:relative;display:flex;flex-direction:column;width:100%;max-width:520px;height:100%;max-height:none;margin:0 auto;
+  padding:max(10px,env(safe-area-inset-top)) 6% 0;background:none;border:0;border-radius:0;box-shadow:none;border-image:none;overflow:hidden;
+  color:var(--ssd-text);font-family:var(--ui-system-font,system-ui)
+}
+/* 위: 제목(훈련소)과 밑줄 탭. '마을 HOME' 대신 아래 3묶음과 왼쪽 위 뒤로 */
+body :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-tabs{order:0;display:grid;grid-template-columns:auto 1fr;align-items:end;gap:6px 0;margin:52px 0 0;padding:0;flex:none}
+body :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-tabs>b{grid-column:1/-1;color:var(--ssd-text);font:800 23px/1.2 var(--ui-system-font,system-ui);text-shadow:var(--ssd-shade)}
+body :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-tabs>.village-tab-list{grid-column:1/-1;display:flex;flex-wrap:nowrap;gap:0 18px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--ssd-line)}
+body :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-tabs>.village-tab-list>.btn.small[type]{
+  flex:none;min-width:0;min-height:44px;padding:0 2px;margin:0;background:none;border:0;border-radius:0;box-shadow:none;outline:0;
+  color:var(--ssd-muted);font:700 14px/1.2 var(--ui-system-font,system-ui);text-shadow:var(--ssd-shade);border-bottom:2px solid transparent
+}
+body :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-tabs>.village-tab-list>.btn.small[aria-current="page"]{color:var(--ssd-gold);border-bottom-color:var(--ssd-gold);outline:0}
+body :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-tabs>.village-home{display:none}
+/* 자원: 오른쪽 위 코인 */
+body :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>h2{
+  position:absolute;top:max(14px,calc(env(safe-area-inset-top) + 4px));right:6%;z-index:2;margin:0;padding:0;background:none;border:0;
+  font-size:0;line-height:0;min-height:0
+}
+body :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>h2::before{display:none}
+body :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>h2 .coinchip{font:800 15px/1 var(--ui-system-font,system-ui);color:var(--ssd-text);text-shadow:var(--ssd-shade)}
+/* 왼쪽 위 뒤로(마을 홈) — 기존 돌아가기 버튼과 같은 명령 */
+
+body :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>:is(#heroBack,#upgBack){
+  position:absolute;top:max(8px,env(safe-area-inset-top));left:calc(6% - 8px);z-index:2;width:auto;min-width:48px;min-height:48px;margin:0;padding:0 8px;
+  background:none;border:0;box-shadow:none;color:var(--ssd-text);font:700 14px/1 var(--ui-system-font,system-ui);text-shadow:var(--ssd-shade)
+}
+/* 본문만 스크롤. 아래 3묶음은 고정 */
+body #scrHero[data-village-group="training"]>.sheet,body #scrUpg[data-village-group="training"]>.sheet{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#f7ca6780 transparent}
+body :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-groups{
+  order:99;position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none;margin:auto -6.4% 0;
+  padding:8px 6% max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--ssd-line);background:linear-gradient(180deg,#06142ae6,var(--ssd-deep) 60%)
+}
+body :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-groups[hidden]{display:none}
+body :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-groups>button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:2px 0;margin:0;background:none;border:0;box-shadow:none;
+  color:var(--ssd-muted);font:700 14px/1.2 var(--ui-system-font,system-ui);text-shadow:var(--ssd-shade)
+}
+body :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-groups>button[aria-current="page"]{color:var(--ssd-gold)}
+body :is(#scrHero,#scrUpg)[data-village-group="training"] .village-group-icon{display:block;width:36px;height:36px;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #010915aa)}
+body :is(#scrHero,#scrUpg)[data-village-group="training"] [data-group="operations"] .village-group-icon{background-image:var(--product-assets-ui-icons-icon-site-headquarters-v01)}
+body :is(#scrHero,#scrUpg)[data-village-group="training"] [data-group="training"] .village-group-icon{background-image:var(--product-assets-ui-icons-icon-site-training-v01)}
+body :is(#scrHero,#scrUpg)[data-village-group="training"] [data-group="social"] .village-group-icon{background-image:var(--product-assets-ui-icons-icon-menu-campfire)}
+
+/* 영웅·편성: 고른 인물(전신·이름·성장 유형) → 얼굴 줄 → 대장 강화·편성 → 출격 칸 → 능력 상세 */
+body #scrHero[data-village-group="training"] #heroDetail{display:contents}
+body #scrHero[data-village-group="training"] #heroDetail>.hero-top{
+  order:1;position:relative;display:grid;grid-template-columns:44% minmax(0,1fr);align-items:end;gap:0 8px;margin:6px -6% 0;padding:0 6%;
+  min-height:clamp(200px,40vh,330px);overflow:hidden
+}
+body #scrHero[data-village-group="training"] #heroDetail>.hero-top>.portrait{display:none}
+body #scrHero[data-village-group="training"] #heroDetail .hero-actor{
+  display:block;grid-column:1;grid-row:1;align-self:end;width:100%;height:clamp(200px,40vh,330px);object-fit:cover;object-position:50% 8%;
+  -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)
+}
+body #scrHero[data-village-group="training"] #heroDetail>.hero-top>div{grid-column:2;grid-row:1;align-self:center;padding-bottom:12px;min-width:0}
+body #scrHero[data-village-group="training"] .hero-kicker{display:block;color:var(--ssd-gold);font:700 13px/1.3 var(--ui-system-font,system-ui);text-shadow:var(--ssd-shade)}
+body #scrHero[data-village-group="training"] #heroDetail .hero-name{color:var(--ssd-text);font:800 23px/1.25 var(--ui-system-font,system-ui);text-shadow:var(--ssd-shade);overflow-wrap:anywhere}
+body #scrHero[data-village-group="training"] #heroDetail .hero-role{display:none}
+body #scrHero[data-village-group="training"] #heroDetail .hero-line{margin:4px 0 0;color:var(--ssd-muted);font:600 13px/1.4 var(--ui-system-font,system-ui);text-shadow:var(--ssd-shade)}
+body #scrHero[data-village-group="training"] #heroDetail .mate-shout-detail{display:none}
+body #scrHero[data-village-group="training"] .hero-growth{text-shadow:var(--ssd-shade)}
+/* 얼굴 줄: 둥근 얼굴 + 이름, 고른 인물은 금색 테 */
+body #scrHero[data-village-group="training"] #heroList{
+  order:2;display:flex;flex-wrap:nowrap;gap:4px;margin:4px 0 0;padding:4px 0 6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--ssd-line)
+}
+body #scrHero[data-village-group="training"] #heroList .hero-pick{
+  flex:0 0 clamp(54px,16%,66px);display:flex;flex-direction:column;align-items:center;gap:3px;min-height:76px;padding:2px 0;margin:0;
+  background:none;border:0;border-image:none;border-radius:0;box-shadow:none;outline:0;color:var(--ssd-muted)
+}
+body #scrHero[data-village-group="training"] #heroList .hero-pick>:is(canvas,img,.painted-face,.portrait-face,picture,span:first-child:not(:only-child)){border-radius:50%}
+body #scrHero[data-village-group="training"] #heroList .hero-pick>:first-child{
+  width:48px;height:48px;max-width:48px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #d9ecff40;background:#10233e;object-fit:cover
+}
+body #scrHero[data-village-group="training"] #heroList .hero-pick.sel>:first-child{box-shadow:0 0 0 3px var(--ssd-gold)}
+body #scrHero[data-village-group="training"] #heroList .hero-pick>span{font:700 13px/1.2 var(--ui-system-font,system-ui);color:inherit;white-space:nowrap}
+body #scrHero[data-village-group="training"] #heroList .hero-pick.sel>span{color:var(--ssd-gold)}
+body #scrHero[data-village-group="training"] #heroList .hero-pick>small{display:none}
+body #scrHero[data-village-group="training"] #heroList .hero-pick.locked{opacity:.5}
+/* 대장 강화·대장 임명·지원: 줄 목록, 확정 행동만 금색 */
+body #scrHero[data-village-group="training"] #heroDetail>.stack{order:3;display:grid;gap:0;margin:0!important}
+body #scrHero[data-village-group="training"] #heroDetail>.stack>.btn{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:52px;margin:0;padding:0 2px;text-align:left;white-space:normal;
+  background:none;border:0;border-bottom:1px solid var(--ssd-line);border-image:none;border-radius:0;box-shadow:none;color:var(--ssd-text);font:700 15px/1.3 var(--ui-system-font,system-ui)
+}
+body #scrHero[data-village-group="training"] #heroDetail>.stack>.btn:disabled{color:var(--ssd-muted);opacity:.7}
+body #scrHero[data-village-group="training"] #heroDetail>.stack>.btn .coinchip{flex:none;color:var(--ssd-gold);font:800 14px/1 var(--ui-system-font,system-ui)}
+body #scrHero[data-village-group="training"] #heroDetail>.stack>.btn.primary{
+  order:9;justify-content:center;width:min(100%,320px);height:56px;min-height:56px;margin:12px auto 4px;padding:0 4px;text-align:center;
+  border:solid transparent;border-width:0 45px;border-image:var(--std-gold) 0 64 fill / 0 45px stretch;color:var(--std-gold-ink);font:800 18px/1.2 var(--ui-system-font,system-ui)
+}
+body #scrHero[data-village-group="training"] #heroDetail>.stack>.btn.primary:disabled{filter:grayscale(1) brightness(.8);opacity:1;color:var(--std-gold-ink)}
+body #scrHero[data-village-group="training"] #heroDetail>.stack>p{margin:8px 0 0;color:var(--ssd-muted);font:600 13px/1.4 var(--ui-system-font,system-ui)}
+/* 출격 칸(대장·지원): 작은 얼굴 칸 한 줄 */
+body #scrHero[data-village-group="training"] #heroDeck{order:4;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 0}
+body #scrHero[data-village-group="training"] #heroDeck .deck-slot{
+  min-height:64px;padding:4px 2px;background:#0b1a2f99;border:1px solid var(--ssd-line);border-image:none;border-radius:8px;box-shadow:none;color:var(--ssd-text);font:700 13px/1.2 var(--ui-system-font,system-ui)
+}
+body #scrHero[data-village-group="training"] #heroDeck .deck-slot.empty{border-style:dashed}
+body #scrHero[data-village-group="training"] #heroDeck .deck-slot small{color:var(--ssd-muted);font-size:11px;opacity:1}
+body #scrHero[data-village-group="training"] #heroDetail>.mate-details{order:5;margin:12px 0 8px;padding:8px 0;border:0;border-top:1px solid var(--ssd-line);border-radius:0}
+body #scrHero[data-village-group="training"] #heroDetail>.mate-details summary{min-height:44px;display:flex;align-items:center;color:var(--ssd-gold);font:700 14px/1.3 var(--ui-system-font,system-ui)}
+body #scrHero[data-village-group="training"] #heroDetail>:not(.hero-top,.stack,.mate-details){order:6}
+
+/* 병력·화력·보급 / 탄종: 줄 목록, 오른쪽 가격 */
+body #scrUpg[data-village-group="training"] #upgList,body #scrUpg[data-village-group="training"] #upgAmmoBox{order:1;margin-top:8px}
+body #scrUpg[data-village-group="training"] #upgList{display:grid;gap:0}
+body #scrUpg[data-village-group="training"] .camp-roster{display:none}
+body #scrUpg[data-village-group="training"] .upg{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:10px 0;margin:0;background:none;border:0;border-bottom:1px solid var(--ssd-line);border-radius:0;box-shadow:none
+}
+body #scrUpg[data-village-group="training"] .upg>:not(.buy){grid-column:1}
+body #scrUpg[data-village-group="training"] .upg .upg-head b{color:var(--ssd-text);font:700 15px/1.3 var(--ui-system-font,system-ui)}
+body #scrUpg[data-village-group="training"] .upg .upg-eff,body #scrUpg[data-village-group="training"] .upg .upg-cap{margin:2px 0 0;color:var(--ssd-muted);font:600 13px/1.4 var(--ui-system-font,system-ui)}
+body #scrUpg[data-village-group="training"] .upg .upg-eff em{color:var(--ssd-gold);font-style:normal}
+body #scrUpg[data-village-group="training"] .upg .buy{
+  grid-column:2;grid-row:1/span 3;min-width:64px;min-height:44px;padding:0 4px;background:none;border:0;box-shadow:none;color:var(--ssd-gold);font:800 14px/1.2 var(--ui-system-font,system-ui);white-space:nowrap
+}
+body #scrUpg[data-village-group="training"] .upg .buy:disabled{color:var(--ssd-muted);background:none}
+body #scrUpg[data-village-group="training"] #upgAmmoBox h3{color:var(--ssd-text);font:800 16px/1.3 var(--ui-system-font,system-ui)}

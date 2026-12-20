@@ -286,7 +286,7 @@ def scenario(browser, base, width, height, css=None):
         clear_notices()
         shot("village", "#scrTown")
         # 훈련소: the group opens 영웅·편성, then the 병력·화력·보급 tab of the same group.
-        tap('[data-group="training"]')
+        tap('#townFacilityList [data-group="training"]')
         page.locator("#scrHero").wait_for(state="visible")
         page.wait_for_timeout(500)
         shot("training-hero", "#scrHero")
@@ -304,7 +304,7 @@ def scenario(browser, base, width, height, css=None):
             # A historical before capture can still have the fourth group.
             if group == "administration" and not page.locator('[data-group="administration"]').count():
                 continue
-            tap(f'[data-group="{group}"]')
+            tap(f'#townFacilityList [data-group="{group}"]')
             page.locator(sel).wait_for(state="visible")
             page.wait_for_timeout(300)
             shot(name, sel)
@@ -321,7 +321,7 @@ def scenario(browser, base, width, height, css=None):
                 if not vn.is_visible():
                     break
                 page.locator('#storyVN [data-vn="next"]').tap()
-        tap('[data-group="operations"]')
+        tap('#townFacilityList [data-group="operations"]')
         page.locator("#scrLevels").wait_for(state="visible")
         shot("operations", "#scrLevels")
     step("village", village)

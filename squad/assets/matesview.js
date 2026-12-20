@@ -227,6 +227,15 @@ export function createMatesView(ctx) {
     return b;
   }
 
+  /* V3 대장 성장 유형 한 줄 — 내용은 ctx.growthOf(main.js, battle/growth.js 원본) */
+  function growthLine(id) {
+    const text = HEROES[id] && ctx.growthOf?.(id);
+    if (!text) return null;
+    const line = el('p', 'hero-growth');
+    line.append(el('b', '', text[0]), ' ', text[1]);
+    return line;
+  }
+
   /* ---------- 동료 숙소: 위에 덱, 가운데 고른 동료, 아래 아홉 ---------- */
   function renderHouse() {
     const d = D();
@@ -274,9 +283,15 @@ export function createMatesView(ctx) {
     const top = el('div', 'hero-top');
     const pf = el('div', 'portrait');
     pf.appendChild(formationFace(id, 3, true));
+    // SSD7 훈련소: 같은 자리에서 인물 전신(VN 진지한 표정)으로 교체해 보여 준다. 다른 화면에서는 CSS로 숨긴다
+    const pose = ctx.poseOf?.(id);
+    if (pose) { const a = el('img', 'hero-actor'); a.src = pose; a.alt = ''; a.decoding = 'async'; top.appendChild(a); }
     const info = el('div');
+    info.appendChild(el('div', 'hero-kicker', (d.deck.lead === id ? '대장' : d.deck.sup.includes(id) ? '지원' : '동료') + ' · ' + M.kind));
     info.appendChild(el('div', 'hero-name', M.name + (m && HEROES[id] ? ` Lv${heroLvOf(d, id)}` : '')));
     info.appendChild(el('span', 'hero-role', M.kind));
+    const growth = growthLine(id);
+    if (growth) info.appendChild(growth);
     info.appendChild(el('p', 'hero-line mate-dia', m ? `${dia(m.star)}${m.res ? ` · 공명 ${m.res}` : ''}` : `잠김 · ${M.joinText}`));
     const currentShout = HEROES[id]?.skill?.shout || HEROES[id]?.line || PETS[id]?.line || MATE_LINES[id]?.call || '';
     info.appendChild(el('p', 'hero-line mate-shout-detail', `스킬 외침 · “${shoutOf(d, id) || currentShout}”`));

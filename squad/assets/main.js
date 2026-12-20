@@ -34,6 +34,8 @@ import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {makeEndlessProduct} from './battle/endless-product.js';
 import { formationPortrait, paintedPortrait, VILLAGE_ART } from './settlementart.js';
 import { warmImages } from './vn-player.js';
+import { resolvePoseArt } from './vn-pose.js';
+import { heroGrowthRole, GROWTH_PACE, MAX_GROWTH_BONUS_PCT } from './battle/growth.js';
 // Battle-skill source expressions: serious slot only. Moru shares the V07 VN family.
 const SKILL_FACE_SOURCE = Object.freeze({
   "mungchi": productImage('product.art-concepts.br-character.mungchi.mungchi-vn-serious-v01'),
@@ -815,6 +817,10 @@ function renderVillageTabs(id,inTown) {
   if(!sheet)return;
   let nav=sheet.querySelector('.village-tabs');
   if(nav)nav.hidden=true;
+  // SSD7 훈련소: 마을에서 연 화면은 아래에 기능군 3묶음(마을 홈과 같은 openBuilding)을 둔다
+  let groupsNav=sheet.querySelector('.village-groups');
+  if(groupsNav)groupsNav.hidden=true;
+  delete screen.dataset.villageGroup;
   if(!inTown||presettled()||(id==='scrHero'&&heroPickFromCard))return;
   if(id==='scrLog'&&$('scrLog').querySelector('[data-back]').dataset.back==='set')return;
   if(id==='scrGuard'&&$('gdBack').dataset.back!=='title')return;
@@ -832,8 +838,18 @@ function renderVillageTabs(id,inTown) {
     btn.addEventListener('click',()=>openBuilding(tab));tabs.append(btn);
   }
   nav.append(tabs);
-  const home=document.createElement('button');home.type='button';home.className='btn small';home.textContent='마을 HOME';
+  const home=document.createElement('button');home.type='button';home.className='btn small village-home';home.textContent='마을 HOME';
   home.addEventListener('click',()=>goTitle(true));nav.append(home);
+  screen.dataset.villageGroup=group.id;
+  if(!groupsNav){groupsNav=document.createElement('nav');groupsNav.className='village-groups';sheet.append(groupsNav);}
+  groupsNav.hidden=false;groupsNav.setAttribute('aria-label','마을 기능군');groupsNav.replaceChildren();
+  for(const g of villageGroups(data,townFlags())){
+    const b=document.createElement('button');b.type='button';b.dataset.group=g.id;
+    const icon=document.createElement('i');icon.className='village-group-icon';icon.setAttribute('aria-hidden','true');
+    b.append(icon,g.name);b.setAttribute('aria-current',g.id===group.id?'page':'false');
+    b.addEventListener('click',()=>{if(g.id!==group.id)openBuilding({group:g.id});});
+    groupsNav.append(b);
+  }
 }
 function renderSocial(){
   const list=$('socialBody');list.replaceChildren();
@@ -910,6 +926,15 @@ function faceEl(id, scale, cls = 'fallback') {
   return sp;
 }
 const townFaceEl = (id, scale) => paintedPortrait(id, scale, faceEl(id, scale));
+// SSD7 훈련소: 고른 영웅의 전신(VN 진지한 표정)과 V3 대장 성장 유형(battle/growth.js, 캠페인 문턱) 한 줄
+const heroPoseOf = id => resolvePoseArt(`pose:${id}:serious`);
+function heroGrowthOf(id) {
+  const role = heroGrowthRole('bhero:' + id), p = GROWTH_PACE.campaign;
+  return role === 'operations' ? ['운영형', '대장일 때 병력이 많을수록 기본 공격이 세져요']
+    : role === 'attack' ? ['공격형', `대장일 때 적 ${p.kills}마리 처치마다 +${p.pct}% · 캠페인, 최대 +${MAX_GROWTH_BONUS_PCT}%`]
+    : role === 'defense' ? ['방어형', `대장일 때 ${p.mm / 1000}m 전진마다 +${p.pct}% · 캠페인, 최대 +${MAX_GROWTH_BONUS_PCT}%`]
+    : null;
+}
 const formationFaceEl = (id, scale, detail = false) => formationPortrait(id, scale, faceEl(id, scale), {
   detail, motion:!data.set.low&&!autoLow, name:MATES[id]?.name??id,
 });
@@ -980,7 +1005,7 @@ function showBondScene(id,lv) {
 
 }
 const matesView = createMatesView({
-  data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, formationFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
+  data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, formationFaceEl, poseOf: heroPoseOf, growthOf: heroGrowthOf, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
   petOpen: () => petOpen(), pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
   bondEpisode,
