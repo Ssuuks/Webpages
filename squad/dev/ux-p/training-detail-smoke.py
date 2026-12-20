@@ -71,8 +71,14 @@ def loadout(page):
     done = page.locator("#ldOk")
     expect(done).to_be_in_viewport(ratio=1)
     expect(panel.locator("#ldHero")).to_be_visible()
+    tabs = page.locator("#ldTabs")
+    expect(tabs.locator("button")).to_have_count(5)
+    # Simulate less room for the same controls as additional categories open.
+    page.add_style_tag(content="#ldTabs { max-width: 190px }")
+    assert tabs.evaluate("el => el.scrollWidth > el.clientWidth && [...el.children].every(b => b.offsetWidth >= 44)")
     for section in ["ldPetWrap", "ldGunWrap", "ldSupWrap", "ldAmmoWrap"]:
         page.locator(f'#ldTabs [aria-controls="{section}"]').tap()
+        expect(tabs.locator('[aria-pressed="true"]')).to_be_in_viewport(ratio=1)
         expect(panel.locator("#" + section)).to_be_visible()
         expect(panel.locator(".ld-current")).to_have_count(1)
         assert panel.evaluate("el => el.scrollWidth <= el.clientWidth")

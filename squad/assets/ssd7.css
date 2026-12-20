@@ -293,8 +293,11 @@ body #scrTown[data-static-village] #townFacilityList{display:grid;grid-template-
   display:flex;flex-direction:column;overflow:hidden;gap:8px
 }
 #scrLoad>.sheet>h2,#scrLoad #ldOk{flex:none;margin:0}
-#ldTabs{display:flex;gap:4px;border-bottom:1px solid #ffffff33}
-#ldTabs .ssd-tab{flex:1;min-width:0}
+#ldTabs{
+  display:flex;flex:none;gap:4px;border-bottom:1px solid #ffffff33;
+  overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin
+}
+#ldTabs .ssd-tab{flex:1 0 auto;min-width:44px;padding-inline:6px}
 #ldTabs [aria-pressed=true]{color:#9bdbff;border-bottom-color:currentColor}
 #ldPanels{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #ldPanels>div:not(.ld-current){display:none}

@@ -2396,6 +2396,7 @@ function openLoad() {
   loadSection = '';
   renderLoad();
   show('scrLoad');
+  $('ldTabs').scrollLeft = 0;
   $('ldPanels').scrollTop = 0;
   armHistory();
 }
@@ -2428,6 +2429,9 @@ function selectLoadSection(id) {
     const panel = button.getAttribute('aria-controls');
     button.setAttribute('aria-pressed', String(panel === id));
     $(panel).classList.toggle('ld-current', panel === id);
+    if (panel === id && button.offsetWidth) {
+      button.scrollIntoView({block:'nearest', inline:'nearest'});
+    }
   }
 }
 function loadLabel(name, detail) {
