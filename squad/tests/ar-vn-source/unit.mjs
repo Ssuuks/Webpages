@@ -256,7 +256,7 @@ test('C01 reveals, joins, and authored camp replies obey their revised boundarie
   assert.equal(value(post,'max-cleared-level'),L,post);
  }
  assert.doesNotMatch(t('br_p06_empty_costume'),/빈 탈|안은 비어|쓰러지고 탈/);
- assert.match(t('c1p06_empty_costume_after'),/안은 비어 있다/);
+ assert.match(t('c1p06_empty_costume_after'),/안은 비어 있(?:다|었다)/);
  assert.equal(value('c1p06_empty_costume_after','max-cleared-level'),115);
  assert.ok(s('c1p06_empty_costume_after').priority<s('ending1').priority&&s('ending1').priority<s('c1p06_ep9').priority);
  assert.doesNotMatch(t('dawn1_4'),/41|마흔한/);
@@ -283,7 +283,7 @@ test('C01 reveals, joins, and authored camp replies obey their revised boundarie
  assert.equal(camp('penguin',3)[0].reply,'…약속이에요. 오버.');
  assert.doesNotMatch(t('br_cat_bond_03'),/직접 쳤|경위서는 제가|사상자 없음/);
  assert.ok(camp('cat',3).every(x=>!/경위서|사상자 없음/.test(x.reply)));
- assert.match(t('join_fox'),/주민을 부축했다/);
+ assert.match(t('join_fox'),/글러브를 벗어 다친 주민을 받쳤다/);
  assert.doesNotMatch(t('join_fox'),/배고프죠|국밥/);
 });
 
@@ -334,7 +334,8 @@ test('daily continuations use the published save identity and keep their gamepla
 test('P01 optional episode repairs preserve the established reveal and event contracts',()=>{
  const byId=new Map(productNarrativeDefinitions().map(def=>[def.id.slice(16),def.data]));
  const text=id=>byId.get(id).frames.map(x=>x.text).join('\n');
- assert.match(text('br_mungchi_bond_02'),/사진 보고 따라 해/);
+ assert.match(text('br_mungchi_bond_02'),/이게 언제였는진 모르겠어/);
+ assert.match(text('br_mungchi_bond_02'),/사진을 흘끗 보더니[^\n]*두 팔을 펼쳤다/);
  assert.match(text('br_mungchi_bond_02'),/특별히 사인/);
  assert.doesNotMatch(text('br_mungchi_bond_02'),/오랜만에 하니까|하루/);
  for(const id of ['br_mungchi_bond_04','br_mungchi_bond_05'])
@@ -379,4 +380,25 @@ test('P01 settlement, optional dialogue and combat joining communicate distinct 
  assert.match(daily,/narrative-scene:br_mungchi_daily_03/);
  assert.match(daily,/mate:puppy/);
  assert.match(daily,/"value":115/);
+});
+
+test('editorial key beats reuse admitted portrait/background keys and keep story conditions',()=>{
+ const d=new Map(productNarrativeDefinitions().map(x=>[x.id.slice('narrative-scene:'.length),x.data]));
+ const fox=d.get('join_fox'),photo=d.get('br_mungchi_bond_02'),empty=d.get('c1p06_empty_costume_after'),ending=d.get('ending1');
+ assert.equal(fox.frames[1].visual.cgMotion,'scene.c1-p01.join.fox.cg.motion');
+ assert.ok(fox.frames[1].effects.some(x=>x.type==='shake'));
+ assert.equal(fox.frames[2].visual.actors[0].art,'clean:fox');
+ assert.equal(photo.frames[1].type,'center_text');
+ assert.equal(photo.frames[1].visual.background,'town-plaza');
+ assert.match(photo.frames[2].text,/언제였는진 모르겠어/);
+ assert.equal(empty.frames[0].type,'center_text');
+ assert.deepEqual(empty.frames[0].visual.actors,[]);
+ assert.ok(empty.frames.slice(0,3).every(x=>!x.effects?.length));
+ assert.equal(ending.frames[10].type,'center_text');
+ assert.deepEqual(ending.frames[10].visual.actors,[]);
+ for(const [id,s] of [['join_fox',fox],['br_mungchi_bond_02',photo],['c1p06_empty_costume_after',empty],['ending1',ending]]){
+   const current=manifest.entries.find(x=>x.id===id).runtime;
+   assert.deepEqual(s.condition,current.condition,id);
+   assert.equal(s.trigger,current.trigger,id);
+ }
 });

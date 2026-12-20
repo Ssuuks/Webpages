@@ -1067,6 +1067,20 @@ function runtime(catalog, plans, state) {
     projectiles() { return state.projectiles.map(p => Object.freeze({ id: p.id, ab: p.ab, act: p.act, src: p.src, x: p.x, z: p.z, dx: p.dx, dz: p.dz, dmg: p.dmg })); },
     /** S4-like read-only slot view (CD-E03 §6.11 S4 is conditional; E04 tests and BA read slots through this). */
     slots(id) { const e = index.get(id); return e ? e.slots.map(x => Object.freeze({ ability: x.ab, auto: x.auto, next: x.next, riders: Object.freeze([...x.rd]), ...(x.atk === undefined ? {} : { attack: x.atk }) })) : undefined; },
+    /** Read-only fixed circular areas; bounds are the first and final scheduled pulses. */
+    fixedCircleAreas(abilities) {
+      const out = [];
+      for (const q of state.queue) {
+        if (q.kind !== 'pulse' || !q.fixed) continue;
+        const act = state.acts[q.act];
+        if (!abilities.has(act.ab)) continue;
+        const p = actPlan(act);
+        if (p.shape.kind !== 'circle') continue;
+        out.push({ id:act.id, x:q.ox, z:q.oz, radius:p.shape.radius,
+          from:q.t0, until:q.t0+(q.n-1)*p.delivery.interval });
+      }
+      return out;
+    },
     /** Read-only presentation of a fixed, already-fired area travelling to its first impact. */
     pendingFixedImpacts(ability) {
       const out = [];

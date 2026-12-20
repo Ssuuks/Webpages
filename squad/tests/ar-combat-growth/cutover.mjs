@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {BOSS_GAP,prepareLevel,parFor,starGoals} from '../../assets/core.js';
 import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
-import {createCampaignSession,restoreCampaignSession} from '../../assets/battle/campaign-session.js';
+import {createCampaignSession,restoreCampaignSession,GROWTH_CAMPAIGN_REFERENCE} from '../../assets/battle/campaign-session.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {attackForDps,heroDps,specialDps} from '../../assets/battle/growth.js';
 import {bodyAbility,growthEncounterScale} from '../../assets/battle/forces.js';
@@ -72,7 +72,7 @@ test('CG-04: same frozen B regardless of start, weapon, and grade; convert origi
   const session=fixture(), cp=session.checkpoint().battle;
   const alt=fixture(true,1,{start:170,fire:3,weapon:'shotgun'}).checkpoint().battle;
   assert.equal(cp.config.mode.growthV3,alt.config.mode.growthV3);
-  assert.equal(cp.config.mode.growthV3,Math.round(prepareLevel(1).par));
+  assert.equal(cp.config.mode.growthV3,Math.round(prepareLevel(1).par*GROWTH_CAMPAIGN_REFERENCE));
   const defaultWeapon=C.battle.require('bsquad',cp.config.squad).data.weapon;
   const ratio=growthEncounterScale(C,cp.config.mode.growthV3,defaultWeapon);
   // Spawned rows are empty at t=0 on some levels; activate the actual runtime arena and a paired opening wave.

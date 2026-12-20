@@ -6,6 +6,8 @@ on:
       - 'squad/assets/battle/foes.js'
       - 'squad/assets/catalog/battle-foes.js'
       - 'squad/dev/foe-ai/ai-preview.py'
+      - 'squad/dev/foe-ai/endless-preview.py'
+      - 'squad/assets/battle/endless-product.js'
       - '.github/workflows/squad-foe-ai-preview.yml'
   workflow_dispatch:
 permissions:
@@ -16,7 +18,7 @@ concurrency:
 jobs:
   foe-ai:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,6 +43,12 @@ jobs:
           python -m http.server 8062 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
           for i in {1..30}; do curl -fsS http://127.0.0.1:8062/squad/ >/dev/null && break; sleep 1; done
           python squad/dev/foe-ai/ai-preview.py http://127.0.0.1:8062/ "$RUNNER_TEMP/foe-ai" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Endless before/after (real game, seeded, auto-play)
+        run: |
+          set -euo pipefail
+          python -m http.server 8063 --bind 127.0.0.1 > "$RUNNER_TEMP/http2.log" 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8063/squad/ >/dev/null && break; sleep 1; done
+          python squad/dev/foe-ai/endless-preview.py http://127.0.0.1:8063/ "$RUNNER_TEMP/foe-ai" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Print captures as base64 (for review sessions that cannot download artifacts)
         if: always()
         run: |
@@ -48,7 +56,7 @@ jobs:
           dir="$RUNNER_TEMP/foe-ai"
           [ -d "$dir" ] || exit 0
           echo "FOE_AI_CAPTURE_BEGIN"
-          tar -C "$dir" -czf - sheet.png results.json | base64 -w 0 | fold -w 16000
+          tar -C "$dir" -czf - $(cd "$dir" && ls sheet.png results.json endless-sheet.png endless-results.json *-t15.png *boot-fail.png 2>/dev/null) | base64 -w 0 | fold -w 16000
           echo
           echo "FOE_AI_CAPTURE_END"
       - uses: actions/upload-artifact@v4

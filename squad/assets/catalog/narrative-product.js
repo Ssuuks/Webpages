@@ -11850,7 +11850,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_empty_costume_after",
-    "source": "lore/SCENARIO.md:1025 #7d71e0d722214dee",
+    "source": "lore/SCENARIO.md:1025 #dfa8964065b6a142",
     "data": {
       "title": "빈 탈",
       "trigger": "ending",
@@ -11879,70 +11879,54 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "곰곰이가 쓰러지고 탈이 열린다. 뭉치가 조심스럽게 탈 머리를 들어 안는다. 안은 비어 있다.",
+          "text": "뭉치가 곰곰이의 탈 머리를 들어 올렸다. 안은 비어 있었다.",
+          "type": "center_text",
+          "blackout": false,
           "visual": {
             "background": "p06-plaza",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "left",
-                "art": "clean:nabi",
-                "expression": "normal"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "signature"
-              }
-            ]
+            "actors": []
           }
         },
         {
           "who": "mungchi",
           "text": "…없네. 안에 아무도 없어. 하하. 원래 없었나 봐.",
+          "framing": "upper",
           "visual": {
             "background": "p06-plaza",
             "actors": [
               {
-                "who": "nabi",
-                "slot": "left",
-                "art": "clean:nabi",
-                "expression": "normal"
-              },
-              {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "happy"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "뭉치가 빈 탈을 끌어안은 채 한동안 움직이지 않는다. 모루가 다가가려다 멈춘다. 나비가 조용히 무기를 내린다. 동료들은 아무 말 없이 기다린다. 지휘관은 먼저 돌아서지 않는다.",
+          "text": "모루가 한 걸음 떼다 멈췄다. 나비가 총을 내렸다. 뭉치는 탈을 꼭 안고 있었다. 나도 그 자리에 섰다.",
           "visual": {
             "background": "p06-plaza",
             "actors": [
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              },
               {
                 "who": "fox",
+                "slot": "left",
                 "art": "clean:fox",
-                "expression": "normal",
-                "slot": "left"
+                "expression": "serious"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "한참 뒤 뭉치가 조심스럽게 탈을 내려놓는다. 고개를 들자 아직 자신을 기다리는 동료들이 보인다.",
+          "text": "한참 뒤, 뭉치가 탈을 내려놓았다. 고개를 들었다. 아무도 먼저 가지 않았다.",
           "visual": {
             "background": "p06-plaza",
             "actors": [
@@ -12030,7 +12014,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:ending1",
-    "source": "lore/SCENARIO.md:1035 #19ceed51a39923fc",
+    "source": "lore/SCENARIO.md:1035 #8a519f27b95512ab",
     "data": {
       "title": "우리가 해냈다",
       "trigger": "ending",
@@ -12051,7 +12035,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "안전 귀환. 불 켜진 마을, 주민들이 부대를 반긴다. 모루의 국밥집에서 시작된 식사가 광장으로 이어진다. 주민들이 그릇과 의자를 나르고 긴 식탁을 마련한다. 영차가 식탁을 살핀다.",
+          "text": "불 켜진 마을로 돌아왔다. 국밥집 앞에서 그릇과 의자가 광장으로 날라졌다. 영차가 긴 식탁을 꾹 눌러 봤다.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -12198,7 +12182,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "방울이 평소처럼 이야기를 시작하고 나비는 식사를 준비한다. 지휘관이 주민들을 살피다 늦게 다가온다.",
+          "text": "방울의 목소리와 그릇 부딪치는 소리. 주민들을 살피고 나서야 식탁 쪽으로 갔다.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -12220,18 +12204,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "fox",
           "text": "거기 서서 뭐 해. 네 자리 비워 놨잖아.",
+          "framing": "thigh",
           "visual": {
             "background": "town-lit",
             "actors": [
               {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
                 "who": "fox",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:fox",
                 "expression": "normal"
               }
@@ -12261,23 +12240,12 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "동료들이 옆자리를 비워 준다.",
+          "text": "내 앞에 의자 하나가 비어 있었다.",
+          "type": "center_text",
+          "blackout": false,
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
-                "who": "fox",
-                "slot": "right",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
+            "actors": []
           }
         },
         {
@@ -12387,7 +12355,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "뭉치가 웃는다. 지휘관도 동료들이 마련한 자리에 앉는다. 마을 사람들이 식사를 나누고 이야기한다.",
+          "text": "뭉치가 웃었다. 빈 의자를 당겨 앉았다. 따뜻한 그릇이 내 앞으로 왔다.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -12897,7 +12865,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_mungchi_bond_02",
-    "source": "work/base-remaster/cast/mungchi.md:151 #0034c3a5fcb4855d",
+    "source": "work/base-remaster/cast/mungchi.md:151 #c591389e7683f65c",
     "data": {
       "title": "대장님의 친필 사인",
       "trigger": "event",
@@ -12934,22 +12902,26 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "부대원들이 광장에 모여 뭉치의 옛 사진을 돌려 보고 있었다.",
+          "text": "낡은 사진 한 장이 눈앞에 불쑥 들어왔다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "actors": []
           }
         },
         {
           "who": "narr",
-          "text": "사진 속 뭉치는 퍼레이드 복장으로 활짝 웃고 있었다.",
+          "text": "화려한 퍼레이드 차림. 사진 속 뭉치가 두 팔을 벌리고 웃고 있었다.",
+          "type": "center_text",
+          "blackout": false,
+          "visual": {
+            "background": "town-plaza",
+            "actors": []
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "이게 언제였는진 모르겠어. 근데 나, 이렇게 화려했어?",
+          "framing": "upper",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -12964,22 +12936,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "어때? 지금이랑은 좀 다르지?",
-          "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "mungchi",
-          "text": "사진만 보면 나, 그때도 꽤 인기 있었겠는데?",
+          "text": "사진만 보면 나, 꽤 인기 있었겠는데?",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -13009,7 +12966,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "포즈? 사진 보고 따라 해 볼게!",
+          "text": "잠깐. 사진 좀 다시 보자!",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -13024,7 +12981,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "뭉치가 사진을 한 번 더 들여다봤다. 모자를 고쳐 쓰고 두 팔을 펼쳤다.",
+          "text": "사진을 흘끗 보더니 모자를 고쳐 쓰고 두 팔을 펼쳤다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -13040,6 +12997,12 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "자, 여러분! 오늘도 신나게 놀다 가세요!",
+          "effects": [
+            {
+              "type": "zoom",
+              "target": "speaker"
+            }
+          ],
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -13054,7 +13017,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "박수와 환호가 터졌다. 뭉치는 포즈를 몇 번 더 보여 줬다.",
+          "text": "박수가 터졌다. 신이 났는지 뭉치가 두 팔을 더 크게 벌렸다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -13062,7 +13025,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -13084,7 +13047,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "내게도 사진 한 장이 돌아왔다.",
+          "text": "사진을 다시 내밀었다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -13099,7 +13062,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "어? 지휘관도 하나 받았어?",
+          "text": "어? 지휘관도 웃었네?",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -13129,7 +13092,8 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "뭉치가 사진 뒷면에 큼직하게 사인해서 돌려줬다.",
+          "text": "뭉치가 사진을 뒤집었다. 뒷면에 사인이 큼직하게 남았다.",
+          "framing": "upper",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -13137,7 +13101,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -13152,7 +13116,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -16044,7 +16008,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:join_fox",
-    "source": "work/base-remaster/cast/fox.md:70 #a4d27c1836859e31",
+    "source": "work/base-remaster/cast/fox.md:70 #c2ce48869ceafe1b",
     "data": {
       "title": "join_fox",
       "trigger": "event",
@@ -16073,6 +16037,12 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "narr",
           "text": "문이 열리자 좀비가 밖으로 나온 사람에게 달려들었다.",
+          "effects": [
+            {
+              "type": "move",
+              "target": "fox"
+            }
+          ],
           "visual": {
             "background": "p01-rest-stop",
             "actors": [
@@ -16087,16 +16057,12 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "퍽, 퍽! 원투를 맞은 좀비가 나가떨어졌다.",
+          "text": "퍽, 퍽! 원투 한 번에 좀비가 나가떨어졌다.",
           "effects": [
             {
               "type": "shake",
               "target": "scene",
               "intensity": "medium"
-            },
-            {
-              "type": "move",
-              "target": "fox"
             },
             {
               "type": "flash",
@@ -16118,7 +16084,8 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "그 사람이 글러브를 벗고 주민을 부축했다.",
+          "text": "그 사람이 글러브를 벗어 다친 주민을 받쳤다.",
+          "framing": "thigh",
           "visual": {
             "background": "p01-rest-stop",
             "actors": [

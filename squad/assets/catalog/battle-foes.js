@@ -102,7 +102,16 @@ const PURSUIT = Object.freeze({
 });
 // Mode defaults (CD-BAL-DESIGN §2): one engine, separate difficulty defaults. The campaign keeps story progression
 // smooth for a player who does not dodge (P01 L14/L15 same-seed check), endless keeps the full profile.
-export const PURSUIT_MODE_SCALE = Object.freeze({ campaign: 0.7, endless: 0.7, raid: 1 });
+// endlessV3: V3 성장 무한모드(CD-BAL 3단계). V3가 아닌 무한모드는 endless 0.7 그대로.
+export const PURSUIT_MODE_SCALE = Object.freeze({ campaign: 0.7, endless: 0.7, endlessV3: 1, raid: 1 });
+// CD-BAL 4단계 — 무한모드 적 공격력 성장. 체력 위협처럼 공격력도 구간 기준 병력을 따라간다. 기준 병력 = min(구간 시작 병력, T(k)).
+// 일반병(공격 base)이 한 번 닿을 때 기준 병력의 share만큼 깎이도록 모든 적의 공격력에 같은 배수를 곱한다(유형 사이 비율은 그대로,
+// 1배 아래로는 안 내림). from 구간부터 적용한다(1구간은 64명 출발이라 첫 보스 절벽을 다시 만들지 않게). V3 성장 무한모드 전용.
+// T(k)는 정비 상한 trimT(k) = 4 × B(k)다(체력 위협 trimThreat도 정비 상한으로 막는다).
+// 정예·대왕 구간(gradeMul < 1): 그 구간은 이미 적 체력·물량에 위협 배수(ENDLESS.threat × ENDLESS.wave)가 곱해진다.
+// 공격력 몫은 그 배수로 나눠 두 배수가 겹치지 않게 한다(endless-product가 core 값으로 계산해 넘긴다). 일반 구간 1.
+export const ENDLESS_ATTACK_GROWTH = Object.freeze({ share: 0.07, base: 3, from: 2 });
+export const endlessAttackMul = (seg, ref, g = ENDLESS_ATTACK_GROWTH, gradeMul = 1) => seg < g.from ? 1 : Math.max(1, g.share * gradeMul * ref / g.base);
 export const battle = [
   foe('grunt', { tier: 1, targetPriority: 10, tags: ['melee'], steer: PURSUIT.walker }),
   foe('runner', { tier: 2, targetPriority: 34, tags: ['melee', 'fast'], hp: 22, speed: 6.2, r: 0.36, attack: 3, steer: PURSUIT.flanker }),

@@ -10205,7 +10205,7 @@
         "heading": "#### EP7 후반 — 빈 탈 / L20 승리 뒤",
         "until": "#### EP8 — 우리가 해냈다 / ending1",
         "regionId": "C1-P06",
-        "fingerprint": "7d71e0d722214dee"
+        "fingerprint": "dfa8964065b6a142"
       },
       "runtime": {
         "title": "빈 탈",
@@ -10236,52 +10236,33 @@
       "visuals": [
         {
           "background": "p06-plaza",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "signature"
-            }
-          ]
-        },
-        {
-          "background": "p06-plaza",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "happy"
-            }
-          ]
+          "actors": []
         },
         {
           "background": "p06-plaza",
           "actors": [
             {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
-            },
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p06-plaza",
+          "actors": [
             {
               "who": "fox",
+              "slot": "left",
               "art": "clean:fox",
-              "expression": "normal",
-              "slot": "left"
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
             }
           ]
         },
@@ -10354,7 +10335,16 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "0": {
+          "type": "center_text",
+          "blackout": false
+        },
+        "1": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "ending1",
@@ -10369,7 +10359,7 @@
           ""
         ],
         "regionId": "C1-P06",
-        "fingerprint": "19ceed51a39923fc"
+        "fingerprint": "8a519f27b95512ab"
       },
       "runtime": {
         "title": "우리가 해냈다",
@@ -10530,14 +10520,8 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
               "who": "fox",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:fox",
               "expression": "normal"
             }
@@ -10562,20 +10546,7 @@
         },
         {
           "background": "town-lit",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
+          "actors": []
         },
         {
           "background": "town-lit",
@@ -10680,7 +10651,16 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "8": {
+          "framing": "thigh"
+        },
+        "10": {
+          "type": "center_text",
+          "blackout": false
+        }
+      }
     },
     {
       "id": "c1p06_ep9",
@@ -11103,7 +11083,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/mungchi.md",
         "regionId": "C1-P01",
-        "fingerprint": "0034c3a5fcb4855d",
+        "fingerprint": "c591389e7683f65c",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -11143,25 +11123,11 @@
       "visuals": [
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "actors": []
         },
         {
           "background": "town-plaza",
@@ -11236,7 +11202,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -11291,7 +11257,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -11302,12 +11268,32 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "1": {
+          "type": "center_text",
+          "blackout": false
+        },
+        "2": {
+          "framing": "upper"
+        },
+        "7": {
+          "effects": [
+            {
+              "type": "zoom",
+              "target": "speaker"
+            }
+          ]
+        },
+        "13": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "br_mungchi_bond_03",
@@ -13958,7 +13944,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "a4d27c1836859e31",
+        "fingerprint": "c2ce48869ceafe1b",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -14129,6 +14115,14 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
+        "0": {
+          "effects": [
+            {
+              "type": "move",
+              "target": "fox"
+            }
+          ]
+        },
         "1": {
           "effects": [
             {
@@ -14137,14 +14131,13 @@
               "intensity": "medium"
             },
             {
-              "type": "move",
-              "target": "fox"
-            },
-            {
               "type": "flash",
               "target": "scene"
             }
           ]
+        },
+        "2": {
+          "framing": "thigh"
         }
       }
     },

@@ -469,7 +469,7 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 #skillBtn.nope { animation: nope 0.32s ease-in-out; }
 @keyframes nope { 25% { transform: translateX(calc(-50% - 6px)); } 75% { transform: translateX(calc(-50% + 6px)); } }
 @keyframes bounce { 50% { transform: translate(-50%, -6px); } }
-#tut { position: fixed; inset: auto 0 22%; z-index: 11; pointer-events: none; text-align: center; }
+#tut { position: fixed; inset: auto 0 32%; z-index: 11; pointer-events: none; text-align: center; }
 #tut .hands { display: flex; justify-content: space-between; padding: 0 12%; }
 #tut .hand { width: 64px; height: 64px; border-radius: 50%; border: 3px solid #fff; background: rgba(108, 192, 255, 0.35); animation: tap 0.9s ease-in-out infinite; }
 #tut .hand:last-child { animation-delay: 0.45s; }
@@ -837,7 +837,6 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 #scrLevels[data-root] .sheet { max-height: 100%; }
 #scrLevels[data-root] #mapResumeSlot #resumeCard { width: 100%; }
 #scrSet[data-save-only] #setList, #scrSet[data-save-only] #setLog, #scrSet[data-save-only] #setStory { display: none; }
-#scrTown[data-static-village] #townWorld { background: var(--product-assets-town-v1) center / cover no-repeat; overflow: hidden; pointer-events: none; }
 #scrTown[data-static-village] .town-strip { max-height: 55dvh; overflow-y: auto; touch-action: pan-y; }
 #scrTown[data-static-village] #townFacilities { position: static; width: 100%; max-height: none; overflow: visible; padding: 4px; }
 #scrTown[data-static-village] #townFacilityList { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
@@ -930,7 +929,6 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <div id="endRow" hidden>
         <button id="btnEndless" class="town-menu-action" type="button"><b>원정 지도</b><small id="tEndless"></small></button>
       </div>
-      <button id="btnTownDecor" class="town-menu-action" type="button"><b>생활 시설</b><small>만족도 · 수집 보상</small></button>
       <button id="btnSet" class="town-menu-action" type="button"><b>설정</b></button>
       <button id="btnLanding" class="town-menu-action" type="button"><b>타이틀로</b></button>
       <button id="btnNotes" class="town-menu-action" type="button"><b>패치 노트</b><small>v<span id="tVer"></span></small></button>
@@ -986,7 +984,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <div id="mapResumeSlot"></div>
     <button id="mapSettlement" class="btn primary" hidden>이야기 계속</button>
     <div id="cycBar" class="cyc-bar" hidden><button id="cycPrev" class="btn small" aria-label="앞 회차">◀</button><b id="cycName"></b><button id="cycNext" class="btn small" aria-label="다음 회차">▶</button></div>
-    <div class="row story-row"><button id="btnPast" class="btn small">지난 이야기</button><button id="btnRoll" class="btn small">주민 명부</button></div>
+    <div class="row story-row"><button id="btnPast" class="btn small">지난 이야기</button></div>
     <button class="btn camp-roster" type="button">동료 · 편성</button><div id="levelGrid"></div>
   </div>
 </section>

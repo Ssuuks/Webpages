@@ -5,7 +5,7 @@
 // N, the roster levels and the active modifiers, and only differences are written (S2 `from` keeps the cooldown, flying
 // shots keep their activation snapshot). BR calls it once at R9' and R9 and after a command, so a body tier swaps at
 // most once per point. Queue items name a ROLE slot, resolved at R6b (v4.3). No content-ID branches.
-import { attackForDps, bodyDps, distanceMm, growthStep, heroDps, heroGrowthRole, specialDps } from './growth.js';
+import { attackForDps, bodyDps, distanceMm, growthStep, heroDamageCoefficient, heroDps, heroGrowthRole, specialDps } from './growth.js';
 import { DT } from '../kernel/contracts.js';
 import { heroDepthOffset, radiusWithCap } from './geometry.js';
 import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct, attackSourceMatches, SQUAD_R_CAP } from './content.js';
@@ -19,6 +19,8 @@ const companion = { team: 'ally', defense: 'human', vitals: 'port', portAffinity
 export const shotsOf = (weapon, n) => weapon.shotTable[shotTierOf(weapon, n)].shots;
 /** Installed body ability for (weapon, profile key, N). */
 export function bodyAbility(weapon, n, key = null) { return variantId(profileTemplate(weapon, key), weapon.shotTable[shotTierOf(weapon, n)].shots); }
+/** CD-BAL: upper bound of the V3 encounter conversion (runtime applies min(this, growthEncounterScale)). */
+export const GROWTH_ENCOUNTER_MAX = 1;
 export function growthEncounterScale(content, reference, catalogWeapon) {
   const w = content.battle.require('bweapon',catalogWeapon).data;
   const a = content.l2.require('l2ability',bodyAbility(w,reference)).data;
@@ -127,7 +129,7 @@ export function desired(ctx, n = ctx.st.squad.n) {
       const lv = ctx.kitLevel(k.def), curve = d.power?.attackScale;
       // The existing permanent grade contributes once, relative to its Lv1 value. The active slot still uses kitPower.
       const grade = curve?.[0] > 0 ? curve[Math.min(lv,curve.length)-1] / curve[0] : 1;
-      const target = heroDps({n,peak:sq.segmentPeak,captain:k.def,kills:ctx.st.growth.eligibleKills,mm:distanceMm(ctx.st.growth),cards:cards?.hero??0}) * grade;
+      const target = heroDps({n,peak:sq.segmentPeak,captain:k.def,kills:ctx.st.growth.eligibleKills,mm:distanceMm(ctx.st.growth),cards:cards?.hero??0}) * grade * heroDamageCoefficient(k.def);
       const basic = slots.find(x => x.ability === d.basic.ability);
       const raw = mul(ctx,'attack.mul',kind,attackForDps(target,abilityDef(basic.ability)),k.def);
       basic.attack = Math.min(raw,LIMIT.atk);

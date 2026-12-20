@@ -5,7 +5,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 base = os.getenv("SQUAD_URL", "http://127.0.0.1:8060/squad/").rstrip("/")
-groups = ["operations", "training", "social", "administration"]
+groups = ["operations", "training", "social"]
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
     page = browser.new_page(is_mobile=True, has_touch=True, device_scale_factor=2,
@@ -41,7 +41,18 @@ with sync_playwright() as pw:
         expect(menu).to_be_visible()
     page.goto(base + "/")
     enter_village()
-    expect(town.locator("#townWorld")).to_be_visible()
+    world = town.locator("#townWorld")
+    expect(world).to_be_visible()
+    artwork = world.evaluate("""async (element) => {
+        const bg = getComputedStyle(element).backgroundImage;
+        const expected = new URL('./assets/town/v1.webp', document.baseURI).href;
+        if (bg !== 'url("' + expected + '")') return {bg, expected, width: 0};
+        const image = new Image();
+        image.src = expected;
+        await image.decode();
+        return {bg, expected, width: image.naturalWidth};
+    }""")
+    assert artwork["width"] > 0, artwork
     assert page.evaluate("window.__squad.data.maxL") == 16
     assert buttons.evaluate_all("els=>els.map(e=>e.dataset.group)") == groups
     expect(town.locator(".camp-pin")).to_have_count(0)
@@ -73,9 +84,8 @@ with sync_playwright() as pw:
     tap_group("social")
     expect(page.locator("#scrSocial")).to_be_visible()
     page.locator('#scrSocial [data-back="title"]').tap()
-    tap_group("administration")
-    expect(page.locator("#scrDeco")).to_be_visible()
-    page.locator('#scrDeco [data-back="title"]').tap()
+    expect(menu.locator('[data-group="administration"]')).to_have_count(0)
+    expect(page.locator("#scrDeco")).to_be_hidden()
     tap_group("training")
     expect(page.locator("#scrHero")).to_be_visible()
     page.locator('#scrHero [data-village-tab="upg"]').tap()
@@ -88,5 +98,5 @@ with sync_playwright() as pw:
     enter_village()
     assert page.evaluate("window.__squad.data.coins") == after
     assert not errors, errors
-    print("First settlement: four real menus, three mobile sizes, training purchase and reload.")
+    print("First settlement: three real menus, three mobile sizes, training purchase and reload.")
     browser.close()

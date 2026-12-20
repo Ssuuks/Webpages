@@ -13,6 +13,13 @@ export const SPECIAL_DAMAGE_COEFFICIENTS = Object.freeze({
   'bspecial:sniper': 1, 'bspecial:rocket': 0.45, 'bspecial:flame': 0.25, 'bspecial:medic': 0,
 });
 
+// CD-BAL hero presets (V3 only): basic-slot coefficient per captain on top of the CG-01 role budget (heroDps), default 1.
+// Compensates kits whose basic attack lands less often than the role budget assumes, measured on the standard presets:
+// 모루(fox, 4 m) and 영차(newt, 5 m) are melee reach; 나비(nabi) snipes one target at a time; 짤랑(puppy) clears the
+// front obstacle first (clearFront), so part of its basic budget lands on props. Applied by forces.desired.
+export const HERO_DAMAGE_COEFFICIENTS = Object.freeze({ 'bhero:fox': 1.5, 'bhero:nabi': 1.5, 'bhero:newt': 2, 'bhero:puppy': 1.5 });
+export const heroDamageCoefficient = id => HERO_DAMAGE_COEFFICIENTS[id] ?? 1;
+
 /** Unassigned captains have the temporary 0.20N budget, without a formal role. */
 export const heroGrowthRole = id => Object.hasOwn(HERO_GROWTH_ROLES, id) ? HERO_GROWTH_ROLES[id] : null;
 export const bodyDps = (n, bonus = 0) => n * (1 + bonus);

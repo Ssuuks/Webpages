@@ -106,6 +106,29 @@ cases.extend([
          "file": "bori-rework-fullbody-v06-transparent.png"},
     ]},
 ])
+cases.extend([
+    {"name": "p01-moru-hit-first", "scene": "join_fox", "sizes": all_sizes, "steps": [
+        {"text": "문이 열리자", "background": "p01-rest-stop", "actor": "fox", "first": True},
+        {"text": "원투 한 번에", "background": "p01-rest-stop", "actor": "fox"},
+        {"text": "다친 주민을 받쳤다", "background": "p01-rest-stop", "actor": "fox"},
+    ]},
+    {"name": "mungchi-old-photo", "scene": "narrative-scene:br_mungchi_bond_02", "sizes": all_sizes, "steps": [
+        {"text": "낡은 사진 한 장", "background": "town-plaza", "count": 0, "first": True},
+        {"text": "화려한 퍼레이드 차림", "background": "town-plaza", "count": 0, "caption": True},
+        {"text": "이게 언제였는진 모르겠어", "background": "town-plaza", "actor": "mungchi"},
+        {"text": "사인이 큼직하게 남았다", "background": "town-plaza", "actor": "mungchi"},
+    ]},
+    {"name": "p06-empty-quiet", "scene": "narrative-scene:c1p06_empty_costume_after", "sizes": all_sizes, "steps": [
+        {"text": "안은 비어 있었다", "background": "p06-plaza", "count": 0, "caption": True, "first": True},
+        {"text": "하하. 원래 없었나 봐", "background": "p06-plaza", "actor": "mungchi"},
+        {"text": "나도 그 자리에 섰다", "background": "p06-plaza", "actor": "fox", "count": 2},
+    ]},
+    {"name": "p06-a-seat-awaits", "scene": "ending1", "sizes": all_sizes, "steps": [
+        {"text": "네 자리 비워 놨잖아", "background": "town-lit", "actor": "fox", "count": 1},
+        {"text": "내 앞에 의자 하나", "background": "town-lit", "count": 0, "caption": True},
+        {"text": "따뜻한 그릇", "background": "town-lit", "actor": "mungchi", "count": 2},
+    ]},
+])
 selection = os.environ.get("VN_SCENE_CASES")
 if selection:
     names = set(selection.split(","))
@@ -158,7 +181,7 @@ try:
                 # Test Lab selects the canonical catalog ID (e.g. "prologue" -> "narrative-scene:prologue").
                 expect(page.locator("#scene")).to_have_value(re.compile(r"^(narrative-scene:)?" + re.escape(case["scene"].removeprefix("narrative-scene:")) + "$"))
                 expect(page.locator("#storyVN")).to_be_visible()
-                expect(page.locator("#storyVN .vn-panel")).to_be_visible()
+                expect(page.locator("#storyVN .vn-stage")).to_be_visible()
                 for index, step in enumerate(case["steps"]):
                     text = page.locator("#storyVN .vn-caption" if step.get("caption") else "#storyVN .vn-text")
                     if step.get("first"):

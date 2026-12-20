@@ -168,7 +168,8 @@ const planInput=(level,session,policy)=>{
     const best=targets.sort((a,b)=>a.z-b.z || a.id-b.id)[0];
     return {tx:best?.x??0,skill:true};
   }
-  if(policy==='nearest'){
+  // sloppy: a careless player — greedy on two gate rows out of three, nearest cell on every third row (deterministic by row index).
+  if(policy==='nearest'||policy==='sloppy'&&level.rows.indexOf(row)%3===2){
     const sorted=[...row.cells].sort((a,b)=>Math.abs((a.x0+a.x1)/2-q.x)-Math.abs((b.x0+b.x1)/2-q.x));
     return {tx:(sorted[0].x0+sorted[0].x1)/2,skill:true};
   }
@@ -209,11 +210,11 @@ export async function runTrial(spec, content=undefined, preparedLevel=undefined,
   const {policy='greedy',maxTicks=9500,growthV3=true,loadout={},restoreTick=170,traceFoes=true}=spec;
   if(typeof traceFoes!=='boolean')throw new RangeError('traceFoes must be boolean');
   const traces=[];
-  if(!['greedy','nearest','center','engage'].includes(policy))throw new RangeError('unknown policy');
+  if(!['greedy','nearest','center','engage','sloppy'].includes(policy))throw new RangeError('unknown policy');
   integer(maxTicks,1,20000,'maxTicks');integer(restoreTick,0,maxTicks,'restoreTick');
-  const {start=12,fire=0,weapon='rifle',hero=stageId>=2?{id:'mungchi',lv:1}:null,supports=[],specials=[],experimental=false}=loadout;
+  const {start=12,fire=0,weapon='rifle',ammo=null,hero=stageId>=2?{id:'mungchi',lv:1}:null,supports=[],specials=[],experimental=false}=loadout;
   const standardHero=hero===null || (hero.lv===1 && (hero.id==='mungchi' && stageId>=2 || hero.id==='fox' && stageId>=6));
-  if(!experimental&&(start!==12||fire!==0||!standardHero||supports.length||specials.length||weapon!=='rifle'))
+  if(!experimental&&(start!==12||fire!==0||!standardHero||supports.length||specials.length||weapon!=='rifle'||ammo))
     throw new RangeError('outside conservative P01 loadout: explicitly set loadout.experimental');
   if(preparedLevel!==undefined && (preparedLevel.L!==stageId||(preparedLevel.cycle??1)!==1))
     throw new RangeError('prepared candidate must match the P01 stage');
@@ -222,7 +223,7 @@ export async function runTrial(spec, content=undefined, preparedLevel=undefined,
   const level=mainStoryLevel(authored,{growthV3,...(options.stageRoutes?{routes:options.stageRoutes}:{})});
   content??=await createProductBattleContent();
   let s=createCampaignSession({content,level,runId:`cg07:${stageId}:${level.seed}:${spec.variant??'base'}`,biome:biomeOf(stageId).id,
-    bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon,growthV3,traceFoes,...(hero?{hero}:{}),supports,specials,
+    bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon,growthV3,traceFoes,...(ammo?{ammo:[{id:ammo}]}:{}),...(hero?{hero}:{}),supports,specials,
     ...(options.stageRoutes?{stageRoutes:options.stageRoutes}:{})});
   let arenaAt=null,stagger=0,peakActive=0,restored=false,lastLoss=null,lowest=Infinity;
   for(let t=0;t<maxTicks&&!s.result();t++){
@@ -247,7 +248,7 @@ export async function runTrial(spec, content=undefined, preparedLevel=undefined,
   if(foeTrace && (foeTrace.authoredNotResolved<0 || sum(Object.values(foeTrace.creditedKillsByRole))!==g.eligibleKills))
     throw new Error('inconsistent foe trace accounting');
   return {stageId,seed:level.seed,variant:spec.variant??'base',policy,growthV3,levelFingerprint:stageRouteFingerprint(level),foeTrace,
-    loadout:{start,fire,weapon,hero,supports,specials,experimental},distanceM:q(level.arenaZ*WORLD_UNIT_MM/1000),foeCount:level.foes.length,
+    loadout:{start,fire,weapon,...(ammo?{ammo}:{}),hero,supports,specials,experimental},distanceM:q(level.arenaZ*WORLD_UNIT_MM/1000),foeCount:level.foes.length,
     trapCount:trapCountOf(level),peakActive,outcome:result?.outcome??'timeout',
     stars:starsFor(parFor(level),v.n,won,level),
     failure:won?null:{cause:result?.cause==='wipe'?(lastLoss??'wipe'):(result?.cause??'timeout'),positionM:q(v.squad.z*WORLD_UNIT_MM/1000),boss:Boolean(v.boss?.hp>0)},

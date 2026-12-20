@@ -120,7 +120,7 @@ with sync_playwright() as pw:
         expect(page.locator("#scrLevels[data-root]")).to_be_visible()
         expect(page.locator("#scrTown")).to_be_hidden()
         expect(page.locator("#btnPast")).to_be_hidden()
-        expect(page.locator("#btnRoll")).to_be_hidden()
+        expect(page.locator("#btnRoll")).to_have_count(0)
         assert page.evaluate("window.__squad.data.maxL")==2
         expect(page.locator("#levelGrid .lv")).to_have_count(2)
         # The sortie roster exposes recruited teammates only, without story links.
@@ -215,7 +215,7 @@ with sync_playwright() as pw:
     expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
     expect(page.locator("#townWorld")).to_be_visible()
     assert page.evaluate("window.__squad.data.maxL")==16
-    assert page.locator("#townFacilityList button").evaluate_all("els=>els.map(el=>el.dataset.group)")==["operations","training","social","administration"]
+    assert page.locator("#townFacilityList button").evaluate_all("els=>els.map(el=>el.dataset.group)")==["operations","training","social"]
     expect(page.locator("#townOverview")).to_have_count(0)
     # The village smoke uses a new page/context after closing the title fixtures.
     notice = page.locator("#scrNotice")
@@ -233,12 +233,9 @@ with sync_playwright() as pw:
     tap('#scrSocial [data-village-tab="daily"]')
     expect(page.locator('#scrSocial [data-village-tab="daily"]')).to_have_attribute("aria-current","page")
     tap('#scrSocial [data-back="title"]')
-    tap('[data-group="administration"]')
-    expect(page.locator("#scrDeco")).to_be_visible()
-    expect(page.locator('#scrDeco [data-village-tab="guard"]')).to_have_count(0)
-    expect(page.locator('#scrDeco [data-village-tab="pet"]')).to_have_count(0)
+    expect(page.locator('#townFacilityList [data-group="administration"]')).to_have_count(0)
+    expect(page.locator("#scrDeco")).to_be_hidden()
     expect(page.locator("#decoSlots")).to_have_count(0)
-    tap('#scrDeco [data-back="title"]')
     # Returning to town replays the skipped after-scene from the fixture.
     # The open VN is expected over the town screen; finish it with the real
     # next button before entering the operations center.
@@ -259,6 +256,25 @@ with sync_playwright() as pw:
         page.wait_for_function("window.__squad?.mode === 'title'")
     tap('[data-group="operations"]')
     expect(page.locator("#scrLevels")).to_be_visible()
+    # The level number and the nested rest label use separate type scales.
+    rest = page.locator("#levelGrid .lv.tag-rest")
+    for w,h in [(390,844),(360,640),(320,568)]:
+        page.set_viewport_size({"width": w, "height": h})
+        cards = rest.evaluate_all("""cards => cards.map(card => {
+          const number = card.querySelector(':scope > b'), badge = card.querySelector('.tagb.tag-rest');
+          const range = new Range();
+          range.selectNodeContents(number);
+          const n = range.getBoundingClientRect(), b = badge.getBoundingClientRect();
+          return {level:number.textContent, label:badge.textContent, access:card.getAttribute('aria-label'),
+            overlap:n.left < b.right && b.left < n.right && n.top < b.bottom && b.top < n.bottom,
+            tappable:!card.disabled && card.getBoundingClientRect().width >= 44 &&
+              card.getBoundingClientRect().height >= 44};
+        })""")
+        assert {'6','11'} <= {c['level'] for c in cards}, cards
+        assert all(c['label']=='쉼' and '쉼' in c['access'] and not c['overlap'] and c['tappable']
+                   for c in cards), (w, cards)
+        page.screenshot(path=str(out/f"{w}x{h}-map-rest-badge.png"),animations="disabled")
+    page.set_viewport_size({"width": width, "height": height})
     tap('#scrLevels [data-village-tab="past"]')
     expect(page.locator("#scrPast")).to_be_visible()
     assert not errors, errors
