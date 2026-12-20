@@ -297,6 +297,8 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.assets.ui.buttons.button-compact-disabled": "./assets/ui/buttons/button-compact-disabled.png",
   "product.assets.ui.buttons.button-compact-navy": "./assets/ui/buttons/button-compact-navy.png",
   "product.assets.ui.buttons.button-primary-gold": "./assets/ui/buttons/button-primary-gold.png",
+  "product.assets.ui.icons.icon-menu-settings": "./assets/ui/icons/icon-menu-settings.png",
+  "product.assets.ui.icons.icon-wallet-blueprint-v01": "./assets/ui/icons/icon-wallet-blueprint-v01.png",
   "product.assets.ui.panels.panel-plain-navy": "./assets/ui/panels/panel-plain-navy.png",
   "product.assets.ux-r-art.ux-r-buttons-v01": "./assets/ux-r-art/ux-r-buttons-v01.webp",
   "product.assets.ux-r-art.ux-r-compact-buttons-v01": "./assets/ux-r-art/ux-r-compact-buttons-v01.webp",
