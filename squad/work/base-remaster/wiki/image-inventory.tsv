@@ -2090,7 +2090,7 @@ file:squad/assets/ui/icons/icon-action-defense.png		asset-outside-export	3c3c2a3
 file:squad/assets/ui/icons/icon-action-scout.png		asset-outside-export	860bd2fdd1e005147d64c82e3e82b64e01c6296e	-
 file:squad/assets/ui/icons/icon-action-speed.png		asset-outside-export	bb36fc34e7608315aecf1c541252dced8ba3f5bc	-
 file:squad/assets/ui/icons/icon-battle-aim.png		asset-outside-export	e1bafeceb1d16470f75fb9e7f50c57f759ce72f0	-
-file:squad/assets/ui/icons/icon-battle-attack.png		asset-outside-export	c806c2ff9d6651110eb0462f545c621c4ae8a845	-
+file:squad/assets/ui/icons/icon-battle-attack.png	product.assets.ui.icons.icon-battle-attack	product-export	c806c2ff9d6651110eb0462f545c621c4ae8a845	current:assets/ui/icons/icon-battle-attack.png
 file:squad/assets/ui/icons/icon-battle-defense.png		asset-outside-export	e8ec6bf003fd2f6169cd698b75e83dd15cb6816a	-
 file:squad/assets/ui/icons/icon-battle-duration.png		asset-outside-export	023ad115f003aab3d762f2a90410ef2e9193ae96	-
 file:squad/assets/ui/icons/icon-battle-growth.png		asset-outside-export	f22d5a6de7d928a1a9186813815ac847f3609e82	-
@@ -2102,7 +2102,7 @@ file:squad/assets/ui/icons/icon-control-check.png		asset-outside-export	4c7e95e4
 file:squad/assets/ui/icons/icon-control-close.png		asset-outside-export	33868b839bb8d3851eef379bc3a6d0dd06c06242	-
 file:squad/assets/ui/icons/icon-control-next-double.png		asset-outside-export	217ccdaa681b9e6e5bab23362f7cafa153566e2a	-
 file:squad/assets/ui/icons/icon-control-refresh-v01.png		asset-outside-export	2f07c5d15fb53658c9412fbfbc63d986dd114cd7	-
-file:squad/assets/ui/icons/icon-growth-progress-v01.png		asset-outside-export	38ce8840ecca509352008318fdd8c0009eb008e3	-
+file:squad/assets/ui/icons/icon-growth-progress-v01.png	product.assets.ui.icons.icon-growth-progress-v01	product-export	38ce8840ecca509352008318fdd8c0009eb008e3	current:assets/ui/icons/icon-growth-progress-v01.png
 file:squad/assets/ui/icons/icon-menu-campfire.png	product.assets.ui.icons.icon-menu-campfire	product-export	c6f056aadb62b1db7d5f81c30488afd0340fb1af	current:assets/ui/icons/icon-menu-campfire.png
 file:squad/assets/ui/icons/icon-menu-chat.png		asset-outside-export	059e02e420014bcedde6db33d86c2c77f5c70615	-
 file:squad/assets/ui/icons/icon-menu-facility.png		asset-outside-export	46257b95632214156b3a29d11f042f821cca2450	-
@@ -2115,7 +2115,7 @@ file:squad/assets/ui/icons/icon-menu-shop.png		asset-outside-export	f50be4957792
 file:squad/assets/ui/icons/icon-objective-flag-v01.png		asset-outside-export	08ca02968fba2ca2997b5db3654f6d2778a7eee1	-
 file:squad/assets/ui/icons/icon-record-memorial-v01.png		asset-outside-export	81060ac3ddec9e9016930846cc63e17b55c1a544	-
 file:squad/assets/ui/icons/icon-resource-coins.png		asset-outside-export	f1f4c11cf0d1121bf261504db842707c12393f4e	-
-file:squad/assets/ui/icons/icon-roster-group-v01.png		asset-outside-export	e2f9e70e62d0c89fb562b1057b6f8c5dacd23a57	-
+file:squad/assets/ui/icons/icon-roster-group-v01.png	product.assets.ui.icons.icon-roster-group-v01	product-export	e2f9e70e62d0c89fb562b1057b6f8c5dacd23a57	current:assets/ui/icons/icon-roster-group-v01.png
 file:squad/assets/ui/icons/icon-settings-gear-v01.png		asset-outside-export	bddc905a442ee673cef61a0d90cb8b2871e10662	-
 file:squad/assets/ui/icons/icon-site-headquarters-v01.png	product.assets.ui.icons.icon-site-headquarters-v01	product-export	613850acdd3991142a221832ecee52877e8ddaa3	current:assets/ui/icons/icon-site-headquarters-v01.png
 file:squad/assets/ui/icons/icon-site-infirmary-v01.png		asset-outside-export	df94714987ff7f5595ca4eeb3dc7a4a242f86122	-
@@ -2137,7 +2137,7 @@ file:squad/assets/ui/icons/icon-status-warning-v01.png		asset-outside-export	7b8
 file:squad/assets/ui/icons/icon-story-archive-v01.png		asset-outside-export	65307ae189eca9d79f3ebba8823915f3f82d9456	-
 file:squad/assets/ui/icons/icon-story-dialogue-v01.png		asset-outside-export	9d80d819f03b10c533802ee938690730c48304cc	-
 file:squad/assets/ui/icons/icon-wallet-blueprint-v01.png	product.assets.ui.icons.icon-wallet-blueprint-v01	product-export	0c174ba6cd0071591b0e1a5844aee14644f8821f	current:assets/ui/icons/icon-wallet-blueprint-v01.png
-file:squad/assets/ui/icons/icon-wallet-coins-v01.png		asset-outside-export	125994fc6de26afbb38c2da8d9e4aeb010ac658c	-
+file:squad/assets/ui/icons/icon-wallet-coins-v01.png	product.assets.ui.icons.icon-wallet-coins-v01	product-export	125994fc6de26afbb38c2da8d9e4aeb010ac658c	current:assets/ui/icons/icon-wallet-coins-v01.png
 file:squad/assets/ui/icons/icon-wallet-parts-v01.png		asset-outside-export	b18f5dceec344d41de98e6977a5d720c586b109b	-
 file:squad/assets/ui/icons/icon-wallet-relic-ticket-v01.png		asset-outside-export	9727f9b51dd44d38c772acb1e2cf0e3fb807873a	-
 file:squad/assets/ui/icons/icon-wallet-signal-v01.png		asset-outside-export	0b00f375effcf1a7be36bd09c75934517ed98154	-

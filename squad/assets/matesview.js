@@ -283,11 +283,7 @@ export function createMatesView(ctx) {
     const top = el('div', 'hero-top');
     const pf = el('div', 'portrait');
     pf.appendChild(formationFace(id, 3, true));
-    // SSD7 훈련소: 같은 자리에서 인물 전신(VN 진지한 표정)으로 교체해 보여 준다. 다른 화면에서는 CSS로 숨긴다
-    const pose = ctx.poseOf?.(id);
-    if (pose) { const a = el('img', 'hero-actor'); a.src = pose; a.alt = ''; a.decoding = 'async'; top.appendChild(a); }
     const info = el('div');
-    info.appendChild(el('div', 'hero-kicker', (d.deck.lead === id ? '대장' : d.deck.sup.includes(id) ? '지원' : '동료') + ' · ' + M.kind));
     info.appendChild(el('div', 'hero-name', M.name + (m && HEROES[id] ? ` Lv${heroLvOf(d, id)}` : '')));
     info.appendChild(el('span', 'hero-role', M.kind));
     const growth = growthLine(id);
@@ -311,7 +307,7 @@ export function createMatesView(ctx) {
         } else {
           const cost = heroCost(lvH);
           const up = el('button', 'btn');
-          up.innerHTML = `대장 Lv${lvH} → Lv${lvH + 1}<span class="sep"> · </span><span class="coinchip">${ko(cost)}</span>`;
+          up.innerHTML = `대장 Lv${lvH} → Lv${lvH + 1} · <span class="coinchip">${ko(cost)}</span>`;
           up.disabled = busy || d.coins < cost;
           up.addEventListener('click', () => {
             if (d.coins < cost) { ctx.sfx.deny(); return; }

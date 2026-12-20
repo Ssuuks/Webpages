@@ -34905,6 +34905,22 @@
       "source": "current:assets/ui/icons/icon-menu-campfire.png"
     },
     {
+      "id": "product.assets.ui.icons.icon-roster-group-v01",
+      "source": "current:assets/ui/icons/icon-roster-group-v01.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-growth-progress-v01",
+      "source": "current:assets/ui/icons/icon-growth-progress-v01.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-battle-attack",
+      "source": "current:assets/ui/icons/icon-battle-attack.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-wallet-coins-v01",
+      "source": "current:assets/ui/icons/icon-wallet-coins-v01.png"
+    },
+    {
       "id": "product.assets.ui.icons.icon-menu-map",
       "source": "current:assets/ui/icons/icon-menu-map.png"
     },

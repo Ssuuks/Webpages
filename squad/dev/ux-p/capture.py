@@ -23,12 +23,12 @@ out.mkdir(parents=True, exist_ok=True)
 variant_dir = Path(os.getenv("UXP_VARIANT_DIR", "squad/dev/ux-p/variants"))
 variants = sorted(variant_dir.glob("*.css")) if variant_dir.is_dir() else []
 # The review gallery publishes at most 60 PNGs (mobile-review.py already writes 16), so a capture
-# round writes one screen group: 3 sizes x 9 screens fits next to the mobile-review set. Earlier groups stay in their own galleries.
+# round writes one screen group: 3 sizes x 10 screens fits next to the mobile-review set. Earlier groups stay in their own galleries.
 SCREEN_GROUPS = {
     "menus": ("landing", "settings", "log", "backup", "save", "levels", "card", "pause",
               "resume", "resume-drop", "hero", "tab-notice"),
-    "rest": ("landing", "village", "village-resume", "village-resume-drop", "training-hero", "training-upg",
-             "social", "vn-town", "operations"),
+    "rest": ("landing", "village", "village-resume", "village-resume-drop", "training-status", "training-hero",
+             "training-upg", "social", "vn-town", "operations"),
 }
 FOCUS = SCREEN_GROUPS[os.getenv("UXP_GROUP", "rest")]
 
@@ -285,10 +285,15 @@ def scenario(browser, base, width, height, css=None):
         page.wait_for_timeout(600)
         clear_notices()
         shot("village", "#scrTown")
-        # 훈련소: the group opens 영웅·편성, then the 병력·화력·보급 tab of the same group.
+        # 훈련소: the group opens its first tab (부대 현황 after SSD7, 영웅 편성 before), then 영웅 편성 and 부대 강화.
         tap('#townFacilityList [data-group="training"]')
         page.locator("#scrHero").wait_for(state="visible")
         page.wait_for_timeout(500)
+        if page.locator('#scrHero [data-village-tab="status"]').count():
+            shot("training-status", "#scrHero")
+            tap('#scrHero [data-village-tab="hero"]')
+            page.locator('#scrHero [data-village-tab="hero"][aria-current="page"]').wait_for(timeout=4000)
+            page.wait_for_timeout(500)
         shot("training-hero", "#scrHero")
         if page.locator('#scrHero [data-village-tab="upg"]').count():
             tap('#scrHero [data-village-tab="upg"]')
