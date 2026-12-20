@@ -56,6 +56,14 @@ for(const [id,binding] of Object.entries(art.roles)){
   link('squad/'+captive,id+':captive');
   link('squad/assets/pix/native-actors/'+binding.world.file,id+':world');
 }
+const join=ledger.characterJoinArt;
+link('squad/'+join.backdrop.path,'ui:join-backdrop');
+const joinRows=join.characters.map(({id,still,loop,scene})=>{
+  link('squad/'+still.path,id+':join-still');
+  if(loop)link('squad/'+loop.path,id+':join-loop');
+  if(scene)link('squad/'+scene.path,id+':join-scene');
+  return {id,still,loop,scene};
+});
 const logoDir='squad/art-concepts/game-ci';
 const logoManifest=json(logoDir+'/manifest.json');
 const formalDir='squad/art-concepts/common-emblem';
@@ -98,7 +106,17 @@ const note=[
   `| \`brand.troop.simple\` | ${href(formalDir+'/'+emblemSimple.path,'약식 날개별 마크')} | 디자인 채택. 별도 제품 이미지 연결은 확인되지 않음. 원화에 포함된 표식·UI 라이브러리 복사본과 구분한다. |`,
   `| \`${role.mungchi}\` | ${href('squad/'+brand[role.mungchi].path,'뭉치 전신')} | 첫 정착 전 메뉴의 뭉치 표시. |`,
   '',
-  '위 화면과 별도 납품 파일의 주소는 ART-DELIVERY 하나에서 바꾼다. 남은 제품 연결은 VN·편성/초상 → 전투 스프라이트/장애물 → 마을/공용 UI 순으로 각 소비처를 옮긴 뒤 `asset_roles` 증거를 붙인다. 채택되지 않은 원화나 중복을 자동 배포하지 않는다.',
+  '### 합류와 편성이 참조하는 캐릭터 ID',
+  '',
+  '공개 중인 합류 아트만 `characterJoinArt`에 등록한다. 합류의 끝 정지컷과 이미 연결된 선택 영상은 [생성된 합류 등록부](../../../assets/join-art.js)를 읽는다. 편성·출격의 머리 크롭과 상세 전신은 같은 VN 정지 초상 원천을 사용하되, 승인된 [VN 표현 레지스트리](../../../assets/vn-pose-registry.js)의 개별 우선순위는 유지한다. 영상 길이·크롭·재생 가드와 이름·합류/해금 조건은 바꾸지 않는다.',
+  '',
+  '| 동료 ID | 합류 정지컷 | 기존 반복 모션 | 기존 서사 클립 |',
+  '| --- | --- | --- | --- |',
+  ...joinRows.map(({id,still,loop,scene})=> `| \`${id}\` | ${href('squad/'+still.path,'제품 정지컷')} | ${loop?href('squad/'+loop.path,'기존 모션'):'없음'} | ${scene?href('squad/'+scene.path,'기존 클립'):'없음'} |`),
+  '',
+  '방울·쪽지 등 새 UI가 화면을 바꿔도 같은 ID로 기존 파일을 읽는다. 이번 표는 새 승인이나 노출을 뜻하지 않으며, VN 대사별 표정·배경과 해금 전 비공개 원화는 일괄 전환하지 않았다.',
+  '',
+  '위 화면과 별도 납품 파일의 주소는 ART-DELIVERY 하나에서 바꾼다. 남은 제품 연결은 VN 배경/표정 → 전투 스프라이트/장애물 → 마을/공용 UI 순으로 각 소비처를 옮긴 뒤 `asset_roles` 증거를 붙인다. 채택되지 않은 원화나 중복을 자동 배포하지 않는다.',
   end,
 ].join('\n');
 const old=read(wikiPath).toString();

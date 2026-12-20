@@ -95,6 +95,26 @@
       },
       "additionalProperties": false
     },
+    "characterJoinArt": {
+      "type": "object",
+      "required": [
+        "backdrop",
+        "characters"
+      ],
+      "properties": {
+        "backdrop": {
+          "$ref": "#/$defs/characterJoinImage"
+        },
+        "characters": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/characterJoinRow"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "bindings": {
       "type": "array",
       "items": {
@@ -104,6 +124,113 @@
   },
   "additionalProperties": false,
   "$defs": {
+    "characterJoinImage": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "characterJoinLoop": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256",
+        "width",
+        "height",
+        "durationMs"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "characterJoinScene": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256",
+        "cut",
+        "durationMs"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "cut": {
+          "type": "number",
+          "minimum": 0,
+              "maximum": 0.99999
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "backdrop": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "characterJoinRow": {
+      "type": "object",
+      "required": [
+        "id",
+        "still"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mate:[a-z0-9-]+$"
+        },
+        "still": {
+          "$ref": "#/$defs/characterJoinImage"
+        },
+        "loop": {
+          "$ref": "#/$defs/characterJoinLoop"
+        },
+        "scene": {
+          "$ref": "#/$defs/characterJoinScene"
+        }
+      },
+      "additionalProperties": false
+    },
     "brandArtImage": {
       "type": "object",
       "required": ["path", "sha256"],

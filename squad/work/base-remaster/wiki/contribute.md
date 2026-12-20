@@ -25,6 +25,8 @@
 
 첫 화면 아트와 정식 부대마크는 ART-DELIVERY의 `brandArt`에서만 고친다. 새 이미지나 이동한 이미지는 Git에 먼저 스테이징한 뒤 <code>node squad/tools/build-product-image-wiki.mjs</code>로 화면용 CSS와 전체 파일 색인을 함께 갱신한다. <code>--check</code>는 등록된 이미지의 해시·제품 내보내기 목록·LLM Wiki 색인을 대조한다. 디자인 채택만으로 런타임에 넣지 않는다.
 
+합류 정지컷·모션을 바꿀 때는 ART-DELIVERY의 `characterJoinArt`에서 동료 ID를 고치고 <code>node squad/tools/build-join-art.mjs</code>로 합류 레지스트리를 생성한 뒤, 이미지 위키 생성명령을 실행한다. 아직 공개되지 않은 원본을 이 절차로 자동 승격하지 않는다.
+
 ## 확대할 범위
 
 이 묶음은 영웅 11인·적/보스 전투 등록과 개발·엔진 길잡이를 다룬다. 보스 개별 원고부터 제품까지 이어 보는 사례는 우락이부터다. 다음 조회도 기존 원본을 기준으로 하나씩 붙이며, 세부 수정 및 승인은 원본 담당 PR에 남긴다.

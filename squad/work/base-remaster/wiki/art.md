@@ -2,6 +2,20 @@
 
 [위키 홈](index.md) · [아트 원본 전체 트리](directory/art.md). 초안, 디자인 채택, 납품, 제품 사용, 화면 검수는 다른 단계다.
 
+## UX 작업 전 정본 확인
+
+**화면은 다시 설계하되, 기존 로고·초상·아이콘 파일은 새로 만들거나 복사하지 않는다.** [SSD 화면 원칙](../../product-design/SSD.md)으로 배치·글자·여백을 정하고, 아래에서 현재 제품에 연결된 어셋을 먼저 찾는다.
+
+| 새 UX에서 손볼 곳 | 먼저 참조할 제품 정본 | 새로 결정할 것 |
+| --- | --- | --- |
+| 첫 화면·첫 정착 전 메뉴 | [브랜드 실제 연결](#저장소-전체-이미지와-제품-적용-범위): `brand.title.composite`, `brand.troop.formal`, `hero.mungchi.presettle` | 배치·크기·대비. Drive에만 있는 별도 로고·약식 마크를 출시본으로 가정하지 않는다. |
+| 동료·출격 편성·합류 | [동료 ID별 등록표](#합류와-편성이-참조하는-캐릭터-id) 및 [VN 정지 초상](../../../assets/vn-pose.js) | 썸네일은 기존 초상의 머리 크롭, 상세는 같은 정지 초상의 전신. 기존 모션만 사용하고 없는 영상은 만들었다고 간주하지 않는다. |
+| 전투 HUD·철창·보상 | [특수병 ID별 머리·몸·전투 시트](#전장-특수병-도트-소비처--실제-소스-지도) | 같은 병과 머리를 재사용하고 위치·가독성을 조정한다. 철창 안 전신과 전투 도트는 HUD 머리의 대체재가 아니다. |
+| 공통 버튼·시설·아이콘 | [현행 UX CSS](../../../assets/ux-r.css), [UI 어셋 목록](../../../assets/ui/manifest.json) | 재사용 가능한 CSS/어셋을 먼저 찾는다. 목록의 디자인 채택과 실제 제품 연결 상태를 따로 확인한다. |
+| VN 배경과 장면 연출 | [현재 장면 및 컷별 배경](../../../assets/settlementart.js), [VN 집필·편집 규격](../VN-P01.md) | 기존 장면·인물·배경을 보존한다. 서사 발동과 어셋 승인 변경은 별도로 합의한다. |
+
+시안에는 **화면 슬롯 → 참조 ID 또는 파일 → 현행 사용/후보 상태**를 적는다. 기존 승인 어셋으로 못 채우는 슬롯만 새 제작 후보로 남긴다. 제품은 이 문서를 파싱하지 않으며, 승인·실사용 연결은 [ART-DELIVERY](../../../art-concepts/ART-DELIVERY.json)에서 갱신한다. 전체 이미지 소비처의 이관 완료가 UX 디자인의 선행 조건은 아니다.
+
 | 하위 가지 | 공식 원본 | 찾는 기준 |
 | --- | --- | --- |
 | **디렉팅 원칙과 브랜드** | [아트 디렉팅과 운영](../ART-PIPELINE.md) · [게임 CI](../../../art-concepts/game-ci/README.md) · [공통 부대 문장](../../../art-concepts/common-emblem/README.md) · [UI 디자인 표준](../../product-design/UX-DESIGN-STANDARD.md) | 톤과 형태의 승인, 로고·문장·제품 UI 사용 규칙. 시안은 제품 채택과 구분. |
@@ -47,7 +61,25 @@
 | `brand.troop.simple` | [약식 날개별 마크](../../../art-concepts/common-emblem/squad-emblem-simple-v01.png) | 디자인 채택. 별도 제품 이미지 연결은 확인되지 않음. 원화에 포함된 표식·UI 라이브러리 복사본과 구분한다. |
 | `hero.mungchi.presettle` | [뭉치 전신](../../../art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png) | 첫 정착 전 메뉴의 뭉치 표시. |
 
-위 화면과 별도 납품 파일의 주소는 ART-DELIVERY 하나에서 바꾼다. 남은 제품 연결은 VN·편성/초상 → 전투 스프라이트/장애물 → 마을/공용 UI 순으로 각 소비처를 옮긴 뒤 `asset_roles` 증거를 붙인다. 채택되지 않은 원화나 중복을 자동 배포하지 않는다.
+### 합류와 편성이 참조하는 캐릭터 ID
+
+공개 중인 합류 아트만 `characterJoinArt`에 등록한다. 합류의 끝 정지컷과 이미 연결된 선택 영상은 [생성된 합류 등록부](../../../assets/join-art.js)를 읽는다. 편성·출격의 머리 크롭과 상세 전신은 같은 VN 정지 초상 원천을 사용하되, 승인된 [VN 표현 레지스트리](../../../assets/vn-pose-registry.js)의 개별 우선순위는 유지한다. 영상 길이·크롭·재생 가드와 이름·합류/해금 조건은 바꾸지 않는다.
+
+| 동료 ID | 합류 정지컷 | 기존 반복 모션 | 기존 서사 클립 |
+| --- | --- | --- | --- |
+| `mate:mungchi` | [제품 정지컷](../../../art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png) | 없음 | [기존 클립](../../../assets/town/story-mungchi-join-motion.webp) |
+| `mate:fox` | [제품 정지컷](../../../art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png) | 없음 | [기존 클립](../../../assets/town/story-moru-first-meeting-v10.webp) |
+| `mate:bori` | [제품 정지컷](../../../art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png) | 없음 | 없음 |
+| `mate:nabi` | [제품 정지컷](../../../art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png) | 없음 | 없음 |
+| `mate:penguin` | [제품 정지컷](../../../art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png) | 없음 | 없음 |
+| `mate:cat` | [제품 정지컷](../../../art-concepts/br-character/cat/cat-fullbody-v14-transparent.png) | 없음 | 없음 |
+| `mate:sprite` | [제품 정지컷](../../../art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png) | [기존 모션](../../../art-concepts/br-character/sprite/sprite-idle-v01.webp) | 없음 |
+| `mate:newt` | [제품 정지컷](../../../art-concepts/br-character/newt/newt-fullbody-v08-transparent.png) | [기존 모션](../../../art-concepts/br-character/newt/newt-idle-v01.webp) | 없음 |
+| `mate:puppy` | [제품 정지컷](../../../art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png) | 없음 | 없음 |
+
+방울·쪽지 등 새 UI가 화면을 바꿔도 같은 ID로 기존 파일을 읽는다. 이번 표는 새 승인이나 노출을 뜻하지 않으며, VN 대사별 표정·배경과 해금 전 비공개 원화는 일괄 전환하지 않았다.
+
+위 화면과 별도 납품 파일의 주소는 ART-DELIVERY 하나에서 바꾼다. 남은 제품 연결은 VN 배경/표정 → 전투 스프라이트/장애물 → 마을/공용 UI 순으로 각 소비처를 옮긴 뒤 `asset_roles` 증거를 붙인다. 채택되지 않은 원화나 중복을 자동 배포하지 않는다.
 <!-- product-image-registry:end -->
 
 ## 전장 특수병 도트 소비처 · 실제 소스 지도

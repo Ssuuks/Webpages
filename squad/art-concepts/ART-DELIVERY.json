@@ -32925,5 +32925,103 @@
       "path": "art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
       "sha256": "182f672c38add65602225b36756f4f66ef4ee3e0b2091399c751087d6d9cd742"
     }
+  },
+  "characterJoinArt": {
+    "backdrop": {
+      "path": "assets/town/join-backdrop-v01.webp",
+      "sha256": "c13012807900f66a149ad5c43a935909358d0932a6cdd5ee1c15b4287bad5b79"
+    },
+    "characters": [
+      {
+        "id": "mate:mungchi",
+        "still": {
+          "path": "art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+          "sha256": "182f672c38add65602225b36756f4f66ef4ee3e0b2091399c751087d6d9cd742"
+        },
+        "scene": {
+          "path": "assets/town/story-mungchi-join-motion.webp",
+          "sha256": "b9b647f8d54d95cd6b3936a3e68eae7f98aba4bf397caf795a6a533acbf71277",
+          "cut": 0,
+          "durationMs": 3000
+        }
+      },
+      {
+        "id": "mate:fox",
+        "still": {
+          "path": "art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+          "sha256": "35173ad3182f65210d200a2e5e7841c0a0a15d924c2aaae59814720617575359"
+        },
+        "scene": {
+          "path": "assets/town/story-moru-first-meeting-v10.webp",
+          "sha256": "a5fec2b9f654a78f9d373be3c645439efb920733286c4b6d795783a7e2280d5f",
+          "cut": 0.1875,
+          "durationMs": 3000,
+          "backdrop": "scene.c1-p01.join.fox.cg.motion-backdrop"
+        }
+      },
+      {
+        "id": "mate:bori",
+        "still": {
+          "path": "art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+          "sha256": "78e6567f19eec8d9f6635069a24b986912e8674fc2d8e6ff5170facb9e5ba5ca"
+        }
+      },
+      {
+        "id": "mate:nabi",
+        "still": {
+          "path": "art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+          "sha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1"
+        }
+      },
+      {
+        "id": "mate:penguin",
+        "still": {
+          "path": "art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+          "sha256": "425625c2b62dc33d84065bf28f1432ffe3c69667a6607c2f0c15b9ae5537ae25"
+        }
+      },
+      {
+        "id": "mate:cat",
+        "still": {
+          "path": "art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+          "sha256": "3756277986852f92f61ca6cfc0c6a3ed17c3f903735eb40d04a2851de1da82cb"
+        }
+      },
+      {
+        "id": "mate:sprite",
+        "still": {
+          "path": "art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png",
+          "sha256": "b4fa267e877a815763ef8a2f24bcdc173f18b96919358fc392d8b18ca7901ccc"
+        },
+        "loop": {
+          "path": "art-concepts/br-character/sprite/sprite-idle-v01.webp",
+          "sha256": "2da5fd106a5a70fcc9b6cfd49b6cf408bd5f210aad90265417cd8ce226de7358",
+          "width": 720,
+          "height": 1280,
+          "durationMs": 3000
+        }
+      },
+      {
+        "id": "mate:newt",
+        "still": {
+          "path": "art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+          "sha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72"
+        },
+        "loop": {
+          "path": "art-concepts/br-character/newt/newt-idle-v01.webp",
+          "sha256": "6001427023020fa29acb2d6c7e029c663c2f10fb8e135dc4bb7193277d85cc84",
+          "width": 360,
+          "height": 640,
+          "durationMs": 2900
+        }
+      },
+      {
+        "id": "mate:puppy",
+        "still": {
+          "path": "art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+          "sha256": "f3a4edb4a9a872ace078b7ee16849c0490557007ad56d12fab377368a3321672"
+        }
+      }
+    ]
   }
 }

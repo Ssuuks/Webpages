@@ -701,7 +701,7 @@ file:squad/art-concepts/br-character/bori/bori-rework-bond-01-v01.webp		art-sour
 file:squad/art-concepts/br-character/bori/bori-rework-bond-03-v01.webp		art-source-tree	ef4505fcc73d70b6bc1f01411d90f93702a7cde2
 file:squad/art-concepts/br-character/bori/bori-rework-bond-04-v01.webp		art-source-tree	3ce494a40ddda1355fcea734aa6e9c9e26447368
 file:squad/art-concepts/br-character/bori/bori-rework-fullbody-v01.webp		art-source-tree	06690858aa639f4eab690ae491f60243eec6ec0e
-file:squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png		product-export	94c3e8d9d6a87b8ba611fad02176e91bd344c1ea
+file:squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png	mate:bori:join-still	product-export	94c3e8d9d6a87b8ba611fad02176e91bd344c1ea
 file:squad/art-concepts/br-character/bori/bori-rework-fullbody-v06.webp		art-source-tree	90e1deb2b71bce60ba5d855d9e8285fea7d7ae21
 file:squad/art-concepts/br-character/bori/bori-rework-listen-v01.webp		art-source-tree	27b3c46150cc1c8bd2de0377f244444bccb5fffd
 file:squad/art-concepts/br-character/bori/bori-vn-pose-happy-v01.webp		product-export	343450215f9fc1c93aaed5293173e60e502c4994
@@ -713,7 +713,7 @@ file:squad/art-concepts/br-character/cast-reference-v01.webp		art-source-tree	0b
 file:squad/art-concepts/br-character/cast-reference-v02.webp		art-source-tree	e2a064d0a73c56fce4363b0f7b39df9bd49307b9
 file:squad/art-concepts/br-character/cat-base-v02.webp		art-source-tree	19e891645968e3b4f2cb14d0a16809aaf17eaa9a
 file:squad/art-concepts/br-character/cat-base-v03.webp		art-source-tree	49f73e376529231a76183356f0f502c62142b7cb
-file:squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png		product-export	9e4ee3743ad664f280b532505678af64c5f98f53
+file:squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png	mate:cat:join-still	product-export	9e4ee3743ad664f280b532505678af64c5f98f53
 file:squad/art-concepts/br-character/cat/cat-fullbody-v14.webp		art-source-tree	aea931a5ad906e5c00153c4d6d7612ff1b6eabeb
 file:squad/art-concepts/br-character/cat/cat-vn-pose-happy-v01.webp		product-export	03ac61f32ab60ae7ab6c9210d18556b2769ec6c6
 file:squad/art-concepts/br-character/cat/cat-vn-pose-sad-v01.webp		product-export	5cba8abd1a74b0c190e4a81c6edacd99dd787c73
@@ -775,7 +775,7 @@ file:squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v02.webp		art-so
 file:squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v04.webp		art-source-tree	beecf11f864e55b6f39223590f26a81f4bdfd0f3
 file:squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v06-transparent.png		art-source-tree	80cceccc5bb89bea8323b5c948fd3d1cc54af54c
 file:squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v06.webp		art-source-tree	257ae79bde3d12799e146f0fd7843e1104d81648
-file:squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png		product-export	271302a638df4031c103fef1573e013c99bbbbde
+file:squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png	mate:fox:join-still	product-export	271302a638df4031c103fef1573e013c99bbbbde
 file:squad/art-concepts/br-character/moru-sol/moru-portrait-sol-v06.webp		art-source-tree	eeffd3cdb6da4641bc1d4b236793b56b4c258763
 file:squad/art-concepts/br-character/moru-sol/moru-serving-sol-v01.webp		art-source-tree	6e5d0f42a4e7060a5399ac4b0c269223a3d9a25c
 file:squad/art-concepts/br-character/moru-sol/moru-serving-sol-v02.webp		art-source-tree	30959c97ab55fffd799170ff61e89968d66f6967
@@ -824,7 +824,7 @@ file:squad/art-concepts/br-character/mungchi/mungchi-bond-05-v01.webp		art-sourc
 file:squad/art-concepts/br-character/mungchi/mungchi-breakfast-v01.webp		art-source-tree	a3c3d396dc01ae391c6fc09439a5392c5b711674
 file:squad/art-concepts/br-character/mungchi/mungchi-command-cg-v01.webp		art-source-tree	593c86922704400da52da6dad42b1e41f6fec165
 file:squad/art-concepts/br-character/mungchi/mungchi-hero-v01.webp		art-source-tree	731a56f9c0f88caa6821c784be601e30a1075929
-file:squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png	hero.mungchi.presettle	product-export	e69594c24b4828a2bdfe2c4a29afa0ca1fec2a67
+file:squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png	hero.mungchi.presettle,mate:mungchi:join-still	product-export	e69594c24b4828a2bdfe2c4a29afa0ca1fec2a67
 file:squad/art-concepts/br-character/mungchi/mungchi-hero-v07.webp		art-source-tree	5f0a88d7cab414e488d146565719796aed98054b
 file:squad/art-concepts/br-character/mungchi/mungchi-megaphone-closeup-v02.gif		art-source-tree	84b31266e32d551ac4f1f47451d08e0ed367bb20
 file:squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01.gif		art-source-tree	6bd3e15a06641144c48c10929f6f2229b6656eb3
@@ -839,7 +839,7 @@ file:squad/art-concepts/br-character/nabi-watch-v01.webp		art-source-tree	b6f998
 file:squad/art-concepts/br-character/nabi/nabi-fullbody-v05.webp		art-source-tree	cd0052abbb197210daae971417008f53f357e4a6
 file:squad/art-concepts/br-character/nabi/nabi-fullbody-v07.webp		art-source-tree	ebaf905624ea9d08a28c6da3e9166b900cd1fb59
 file:squad/art-concepts/br-character/nabi/nabi-fullbody-v15.webp		art-source-tree	c4d4556ae97f1c60c08b79d37fa1c90e343a2828
-file:squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png		product-export	fb858ae88f44de1fb55900507d754545bb9745b1
+file:squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png	mate:nabi:join-still	product-export	fb858ae88f44de1fb55900507d754545bb9745b1
 file:squad/art-concepts/br-character/nabi/nabi-fullbody-v23.webp		art-source-tree	781cfffe389103303006a4519cb063a6b9965f87
 file:squad/art-concepts/br-character/nabi/nabi-hairpin-frost-window-v02.gif		art-source-tree	c70ecf64db39343b815e784ee0dd73cf040aa887
 file:squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01.gif		art-source-tree	4d4627ecadb13cd1069aac8dac085276b7677ba8
@@ -854,9 +854,9 @@ file:squad/art-concepts/br-character/newt/newt-fullbody-v04.webp		art-source-tre
 file:squad/art-concepts/br-character/newt/newt-fullbody-v05.webp		art-source-tree	7c07e2406acb3401c9db5e8ac93cd4cb4796b156
 file:squad/art-concepts/br-character/newt/newt-fullbody-v06.webp		art-source-tree	15c4b84b965f0a268b7582310657fb8845ec9f29
 file:squad/art-concepts/br-character/newt/newt-fullbody-v07.webp		art-source-tree	aea88fda5186795835b59b3e20285b339b788e9f
-file:squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png		product-export	5eb7cf1a28fa26ef505f66d931c42d7d02d06476
+file:squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png	mate:newt:join-still	product-export	5eb7cf1a28fa26ef505f66d931c42d7d02d06476
 file:squad/art-concepts/br-character/newt/newt-fullbody-v08.webp		art-source-tree	ae3a8da090f1cabc0ff44536700119b85d7e8c6b
-file:squad/art-concepts/br-character/newt/newt-idle-v01.webp		product-export	1db17876fb8656a6cc7bc7593df937ec4d0fa587
+file:squad/art-concepts/br-character/newt/newt-idle-v01.webp	mate:newt:join-loop	product-export	1db17876fb8656a6cc7bc7593df937ec4d0fa587
 file:squad/art-concepts/br-character/newt/newt-portrait-v03.webp		art-source-tree	fbed4f567c6c1310a01b3a2e718e9365b15cc521
 file:squad/art-concepts/br-character/newt/newt-vn-pose-happy-v01.webp		product-export	fd02b9e3a218ddf55b398449b48c7d94bb7f6893
 file:squad/art-concepts/br-character/newt/newt-vn-pose-sad-v01.webp		product-export	a54964ddf098723777163563b1fa1f8fc89a3f06
@@ -881,7 +881,7 @@ file:squad/art-concepts/br-character/penguin/penguin-bond-04-v02.webp		art-sourc
 file:squad/art-concepts/br-character/penguin/penguin-bond-05-v01.webp		art-source-tree	161a81e3fa407eeb0aa3e29e5816762841a99187
 file:squad/art-concepts/br-character/penguin/penguin-fullbody-v01.webp		art-source-tree	43c99208ea7e790a2f612902f06677ecc6076939
 file:squad/art-concepts/br-character/penguin/penguin-fullbody-v06.webp		art-source-tree	9c7682e34500c15644631d0bb0b37649a594ce86
-file:squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png		product-export	ee973eb2ecdfb61309abe0130882895f7379faf3
+file:squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png	mate:penguin:join-still	product-export	ee973eb2ecdfb61309abe0130882895f7379faf3
 file:squad/art-concepts/br-character/penguin/penguin-fullbody-v07.webp		art-source-tree	833e34f9f9c47aa05d8befa6803b781f86571e89
 file:squad/art-concepts/br-character/penguin/penguin-portrait-v01.webp		art-source-tree	6f9dd6273a3e874a996c4ca82d5f59c64db2c25b
 file:squad/art-concepts/br-character/penguin/penguin-portrait-v06.webp		art-source-tree	257802d3bca3ddd9cdc261847f8fe25b639272b6
@@ -896,7 +896,7 @@ file:squad/art-concepts/br-character/puppy/jjallang-first-encounter-motion-v02.g
 file:squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01.gif		art-source-tree	8cd7b0474fb53f1d39d221e9fef95db83e2a902b
 file:squad/art-concepts/br-character/puppy/puppy-discovery-v08.webp		art-source-tree	560ac9a9b96deb159b83a5c83ae324ea5dcce90f
 file:squad/art-concepts/br-character/puppy/puppy-fullbody-v01.webp		art-source-tree	b3843ecd0fce7d36937bba541745e57861bf047d
-file:squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png		product-export	007b30b3cc586e740497aa440171d32ef739a924
+file:squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png	mate:puppy:join-still	product-export	007b30b3cc586e740497aa440171d32ef739a924
 file:squad/art-concepts/br-character/puppy/puppy-fullbody-v04.webp		art-source-tree	e183336cd25f1893febecaa01adc1231a17b3a6c
 file:squad/art-concepts/br-character/puppy/puppy-vn-pose-happy-v01.webp		product-export	b65e16ad2e191a2087bbbbc35446b1ed535408c2
 file:squad/art-concepts/br-character/puppy/puppy-vn-pose-sad-v01.webp		product-export	639fffcaa19d5396627d634fac2dbd487d075cd0
@@ -910,9 +910,9 @@ file:squad/art-concepts/br-character/sprite/iseul-mushroom-touch-v08.gif		art-so
 file:squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09.gif		art-source-tree	ae75d79a9b8280ea13327ba00537a5fa9521e2a5
 file:squad/art-concepts/br-character/sprite/sprite-fullbody-v06.webp		art-source-tree	9bf9d4de96c3e0301bb95ba5b175f52573523427
 file:squad/art-concepts/br-character/sprite/sprite-fullbody-v07.webp		art-source-tree	3fe261355c4afc4cc0832c5b148ad6044860d8db
-file:squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png		product-export	15e77b2e4e850ad09d0127342f85129ba36782a9
+file:squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png	mate:sprite:join-still	product-export	15e77b2e4e850ad09d0127342f85129ba36782a9
 file:squad/art-concepts/br-character/sprite/sprite-fullbody-v08.webp		art-source-tree	da07cf8644ce30ab1e6f12acc4fc9e7a80790ab6
-file:squad/art-concepts/br-character/sprite/sprite-idle-v01.webp		product-export	eabd908c95c5abe99772740c0e13a6fa6b61a88d
+file:squad/art-concepts/br-character/sprite/sprite-idle-v01.webp	mate:sprite:join-loop	product-export	eabd908c95c5abe99772740c0e13a6fa6b61a88d
 file:squad/art-concepts/br-character/sprite/sprite-vn-pose-happy-v01.webp		product-export	54e03b1f4bbd788e4768f33dececb886fec3524e
 file:squad/art-concepts/br-character/sprite/sprite-vn-pose-sad-v01.webp		product-export	3c54d210080a48f6a0f095f03c7d670cc7a3e86c
 file:squad/art-concepts/br-character/sprite/sprite-vn-pose-serious-v01.webp		product-export	042d700bddb58ed41ac07926f52a5f4208d08bad
@@ -1969,7 +1969,7 @@ file:squad/assets/town/camp-tabs.png		product-export	1112999adc77420aee3ec6dcedb
 file:squad/assets/town/camp-tabs.svg		asset-outside-export	43779d42a0a0abac29be069d2ddf009583c4fd11
 file:squad/assets/town/camp-wing.webp		asset-outside-export	77fa48924e711f1963f1f67bd7f260cbcd3ef084
 file:squad/assets/town/hud-icons.webp		product-export	432bbc49f35a79b2f0a9846796386968d1cc493e
-file:squad/assets/town/join-backdrop-v01.webp		product-export	2b0655d01525bd8852555301a32a5ff8fd80487d
+file:squad/assets/town/join-backdrop-v01.webp	ui:join-backdrop	product-export	2b0655d01525bd8852555301a32a5ff8fd80487d
 file:squad/assets/town/portraits.webp		product-export	ec88e32e23442c1736ae89070edb719b980de1a9
 file:squad/assets/town/ridge.webp		product-export	5b6e0ea4a548f2f22bea836f6bbcda694b71e2b1
 file:squad/assets/town/scene-gates.webp		product-export	86d0dec6cc6bed4c982370d9459ff3c00ac74287
@@ -1982,8 +1982,8 @@ file:squad/assets/town/story-campfire.webp		product-export	2ef98893bed2e04329b1f
 file:squad/assets/town/story-dawn.webp		product-export	ab471ad2131fb4485b88765ca909c343779a316c
 file:squad/assets/town/story-festival.webp		product-export	4381d6581dc4791c789ba8f37c095c067cc236c2
 file:squad/assets/town/story-mask.webp		product-export	b784c5a416444f48387ba7633e441f343f9e8d52
-file:squad/assets/town/story-moru-first-meeting-v10.webp		product-export	3fd1bf10acd3a17b67b37ac6f2fd0115481fb691
-file:squad/assets/town/story-mungchi-join-motion.webp		product-export	fe6fa78b11c107a84ea6499d27d0414b82619bb7
+file:squad/assets/town/story-moru-first-meeting-v10.webp	mate:fox:join-scene	product-export	3fd1bf10acd3a17b67b37ac6f2fd0115481fb691
+file:squad/assets/town/story-mungchi-join-motion.webp	mate:mungchi:join-scene	product-export	fe6fa78b11c107a84ea6499d27d0414b82619bb7
 file:squad/assets/town/story-p01-dawn.webp		product-export	be9069abdd3a45ce1535c960b7579d2f37ce0481
 file:squad/assets/town/story-p01-infirmary.webp		product-export	ed248718afc403f95218345426dcbf155b077ad8
 file:squad/assets/town/story-p01-pass.webp		product-export	51d44e311d0e8ba43a23bcb90e24d110c2df521a
