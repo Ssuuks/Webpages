@@ -192,7 +192,7 @@ body #scrTown[data-static-village] #townFacilityList{display:grid;grid-template-
 /* 아래 3묶음(마을 홈과 같은 아이콘), 현재 위치는 금색 */
 :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-groups{
   order:99;position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:auto -6.4% 0;
-  padding:8px 6% max(env(safe-area-inset-bottom),10px);border-top:1px solid var(--ssd-hair);background:linear-gradient(#081426e6,var(--ssd-deep) 60%)
+  padding:8px 6% max(env(safe-area-inset-bottom),10px);border-top:1px solid var(--ssd-hair);background:linear-gradient(var(--ssd-ink),var(--ssd-deep) 60%)
 }
 :is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-groups[hidden]{display:none}
 .village-groups>button{

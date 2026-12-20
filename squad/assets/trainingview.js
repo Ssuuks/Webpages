@@ -98,7 +98,9 @@ export function createTrainingView(ctx) {
     const growth = ctx.HEROES[id] && ctx.growthOf(id);
     text.append(el('div', 'ssd-kicker', `${isLead ? '대장' : inSup ? '지원' : '동료'} · ${growth ? growth[0] : M[id].kind}`));
     text.append(el('h2', '', M[id].name));
-    if (growth) text.append(el('p', 'ssd-hint', growth[1]));
+    // 시안처럼 이름 아래에는 대표 스킬 이름만, 성장 유형 설명은 상세 보기에서
+    const skillName = ctx.HEROES[id]?.skill?.name;
+    if (skillName) text.append(el('p', 'ssd-hint', skillName));
     if (ctx.HEROES[id]) {
       const more = el('button', 'ssd-link', showAbilities ? '상세 닫기 ‹' : '상세 보기 ›');
       more.type = 'button';
@@ -162,7 +164,7 @@ export function createTrainingView(ctx) {
     for (const u of ctx.UPGRADES) {
       const st = ctx.upgInfo(u), lv = st.lv, cost = ctx.upgCost(lv);
       const blocked = st.maxed || st.locked;
-      list.append(row({ lead: icon('upg-' + u.id), title: u.name, desc: blocked ? `Lv.${lv} · ${u.effect(lv).split(' · ')[0]}` : `Lv.${lv} → ${lv + 1} · ${u.effect(lv + 1).split(' · ')[0]}`,
+      list.append(row({ lead: icon('upg-' + u.id), title: u.id === 'coin' ? '코인 보급' : u.name, desc: blocked ? `Lv.${lv} · ${u.effect(lv).split(' · ')[0]}` : `Lv.${lv} → ${lv + 1} · ${u.effect(lv + 1).split(' · ')[0]}`,
         right: st.maxed ? '최대' : st.locked ? '상한' : price(cost), disabled: blocked || d.coins < cost,
         onClick: () => ctx.buyUpgrade(u) }));
     }
