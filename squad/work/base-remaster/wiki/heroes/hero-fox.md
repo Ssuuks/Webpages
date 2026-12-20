@@ -3,6 +3,7 @@ wiki_kind: "squad-hero"
 hero_id: "fox"
 hero_name: "모루"
 battle_row: "전열"
+v3_growth_role: "공격형"
 c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P01","C1-P02","C1-P03","C1-P04","C1-P05","C1-P06"]
 c01_scene_count: 49
@@ -17,6 +18,7 @@ hd3_status: "제품 HD3 등록"
 
 - [캐릭터 설정·원고 정본](../../cast/fox.md)
 - [전투 카탈로그](../../../../assets/catalog/battle-allies.js): bhero:fox, 기본 공격 l2ability:ally-basic-fox
+- V3 대장 성장 유형: **공격형** · [역할 원본](../../../../assets/battle/growth.js) · [정의와 적용 범위](../engine.md#v3-영웅의-정의와-역할)
 - [SD 승인 입력 manifest](../../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json): 도트화 입력 승인
 - [개별 전용 무기·공구 외형](../../../../art-concepts/bg3-sd-roster-v2/weapons/05-moru.png) ([외형 참조 목록](../../../../art-concepts/bg3-sd-roster-v2/weapons/README.md))
 - [HD3 제품 등록](../../../../assets/pix/bg3-source.js): 제품 HD3 등록 · [등록 모듈](../../../../assets/pix/hero64/fox.js)

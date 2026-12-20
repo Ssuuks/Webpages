@@ -7,6 +7,7 @@
 | 질문 | 지금 읽을 원본 | 조회표의 의미 |
 | --- | --- | --- |
 | 인물이 어떤 장면에 나오는가? | [공개 연결 대장](../narrative-intake.json)과 [제품 장면 카탈로그](../../../assets/catalog/narrative-product.js) | C1 지역이 명시된 제품 장면의 화자·배우만 센다. 조건부 장면 포함. 최초 등장, 합류·소유·현재 해금 상태와는 별개다. 근거 없음은 미등장 확정이 아니다. |
+| V3에서 대장은 무엇으로 성장하나? | [현행 성장 코드](../../../assets/battle/growth.js) · [영웅의 정의와 역할](engine.md#v3-영웅의-정의와-역할) | 생성된 개별 노트·조회표·Bases의 유형은 대장 기본 공격 성장 기준이다. 전열/후열, 영구 강화, 지원, 합류나 서사 역할과 별개다. |
 | 전열인가, 후열인가? | [전투 카탈로그](../../../assets/catalog/battle-allies.js) | 대장 기본 전투 배치. 지원 슬롯, 미편성, 스테이지에서 얻는 시점과는 별개다. |
 | 전용 무기·공구 그림이 있는가? | [개별 장비 외형 목록](../../../art-concepts/bg3-sd-roster-v2/weapons/README.md) | 별도 개별 장비 참조가 등록됐는지다. 글러브·몽키스패너 포함. 미등록은 무장·공격이 없다는 뜻이 아니다. |
 | SD가 승인됐고 HD3에도 연결됐는가? | [SD 승인 입력 manifest](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json), [HD3 제품 등록 코드](../../../assets/pix/bg3-source.js) | SD는 도트 제작 입력 승인, HD3는 제품 등록 여부다. 미등록은 아트 미제작이나 영웅 출시 확정이 아니다. |

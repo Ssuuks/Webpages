@@ -7,6 +7,8 @@ properties:
     displayName: 영웅
   note.battle_row:
     displayName: 전투 배치
+  note.v3_growth_role:
+    displayName: V3 대장 성장 유형
   note.c01_regions:
     displayName: C01 장면 근거 지역
   note.c01_scene_count:
@@ -24,6 +26,7 @@ views:
       - file.name
       - note.hero_name
       - note.battle_row
+      - note.v3_growth_role
       - note.c01_regions
       - note.exclusive_gear_reference
       - note.sd_status
@@ -36,6 +39,16 @@ views:
       - note.hero_name
       - note.c01_regions
       - note.c01_scene_count
+  - type: table
+    name: V3 대장 성장 유형
+    groupBy:
+      property: note.v3_growth_role
+      direction: ASC
+    order:
+      - file.name
+      - note.hero_name
+      - note.v3_growth_role
+      - note.battle_row
   - type: table
     name: 전열과 후열
     groupBy:

@@ -18,8 +18,8 @@
 - **디렉팅·원화·납품·화면 검수:** [아트 지도](art.md)
 
 ## 엔진과 조회표
-- **전투·저장·HD3·성능:** [엔진 구현·설계·검수 지도](engine.md)
-- **영웅 11인:** [Obsidian 필터](heroes.base) · [GitHub 표](heroes-index.md)
+- **전투·저장·HD3·성능:** [엔진 구현·설계·검수 지도](engine.md) · [V3 핵심 변경](engine.md#v3-핵심-변경)
+- **영웅 11인:** [V3 영웅의 정의·유형·성장](engine.md#v3-영웅의-정의와-역할) · [Obsidian 필터](heroes.base) · [GitHub 표](heroes-index.md)
 - **적·보스·전투 오브젝트:** [Obsidian 필터](combat.base) · [GitHub 표](combat-index.md) · [C01 보스 명판·배치](hd3-product-links.md#c01-보스-명판--난이도형태와-분리)
 
 [전체 문서 트리](directory-index.md) · [전체 검색 · Obsidian](documents.base) · [위키 갱신과 검증](contribute.md)

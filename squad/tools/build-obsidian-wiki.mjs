@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, posix as path } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { battle } from '../assets/catalog/battle-allies.js';
+import { heroGrowthRole } from '../assets/battle/growth.js';
 import { productNarrativeDefinitions } from '../assets/catalog/narrative-product.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -11,6 +12,9 @@ const GENERATED = WIKI + '/heroes';
 const INTAKE = 'squad/work/base-remaster/narrative-intake.json';
 const CATALOG = 'squad/assets/catalog/narrative-product.js';
 const ALLIES = 'squad/assets/catalog/battle-allies.js';
+const GROWTH = 'squad/assets/battle/growth.js';
+const HERO_V3 = WIKI + '/engine.md#v3-영웅의-정의와-역할';
+const ROLE_LABEL = Object.freeze({operations: '운영형', attack: '공격형', defense: '방어형'});
 const HD3 = 'squad/assets/pix/bg3-source.js';
 const SD = 'squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json';
 const GEAR = 'squad/art-concepts/bg3-sd-roster-v2/weapons/README.md';
@@ -102,9 +106,12 @@ for (const [id, hero] of [...heroes].sort(([a], [b]) => a < b ? -1 : a > b ? 1 :
   });
   const sceneRows = appearances.get(id).sort((a, b) => a.region.localeCompare(b.region) || a.id.localeCompare(b.id));
   const regions = [...new Set(sceneRows.map(x => x.region))];
+  const growthRole = heroGrowthRole(hero.id);
+  assert(growthRole === null || Object.hasOwn(ROLE_LABEL, growthRole), 'Unknown V3 hero role: ' + hero.id);
   const row = {
     wiki_kind: 'squad-hero', hero_id: id, hero_name: label,
     battle_row: formation === 'front' ? '전열' : '후열',
+    v3_growth_role: growthRole === null ? '미분류' : ROLE_LABEL[growthRole],
     c01_appearance: regions.length ? '제품 서사 근거 있음' : '이 색인에서 근거 없음',
     c01_regions: regions, c01_scene_count: sceneRows.length,
     exclusive_gear_reference: gear.has(id),
@@ -118,6 +125,7 @@ for (const [id, hero] of [...heroes].sort(([a], [b]) => a < b ? -1 : a > b ? 1 :
   const lines = ['---', ...props, '---', '', notice, '', '# ' + label, '',
     (owner ? '- ' + link(out, owner, '캐릭터 설정·원고 정본') + '\n' : '') +
     '- ' + link(out, ALLIES, '전투 카탈로그') + ': ' + hero.id + ', 기본 공격 ' + basic.ability,
+    '- V3 대장 성장 유형: **' + row.v3_growth_role + '** · ' + link(out, GROWTH, '역할 원본') + ' · ' + link(out, HERO_V3, '정의와 적용 범위'),
     '- ' + link(out, SD, 'SD 승인 입력 manifest') + ': ' + row.sd_status,
     '- ' + (gear.has(id) ? link(out, gear.get(id).image, '개별 전용 무기·공구 외형') : '개별 무기·공구 원화 등록 없음') + ' (' + link(out, GEAR, '외형 참조 목록') + ')',
     '- ' + link(out, HD3, 'HD3 제품 등록') + ': ' + row.hd3_status + (hd3.has(id) ? ' · ' + link(out, hd3.get(id).file, '등록 모듈') : ''),
@@ -135,11 +143,11 @@ for (const [id, hero] of [...heroes].sort(([a], [b]) => a < b ? -1 : a > b ? 1 :
 const index = WIKI + '/heroes-index.md';
 outputs.set(index, [
   '# 영웅 조회 · GitHub용', '', notice, '',
-  '[Obsidian Bases](heroes.base) · [조회 설명](index.md)', '',
-  '| 영웅 | C01 장면 근거 지역 | 전투 배치 | 개별 장비 원화 | SD 입력 | HD3 제품 등록 |',
-  '|---|---|---|---|---|---|',
+  '[V3 영웅의 정의와 역할](engine.md#v3-영웅의-정의와-역할) · [Obsidian Bases](heroes.base) · [조회 설명](index.md)', '',
+  '| 영웅 | C01 장면 근거 지역 | 전투 배치 | V3 대장 성장 유형 | 개별 장비 원화 | SD 입력 | HD3 제품 등록 |',
+  '|---|---|---|---|---|---|---|',
   ...rows.map(x => '| ' + [link(index, GENERATED + '/hero-' + x.hero_id + '.md', x.hero_name),
-    x.c01_regions.join(', ') || '근거 없음', x.battle_row, x.exclusive_gear_reference ? '등록' : '미등록',
+    x.c01_regions.join(', ') || '근거 없음', x.battle_row, x.v3_growth_role, x.exclusive_gear_reference ? '등록' : '미등록',
     x.sd_status, x.hd3_status].join(' | ') + ' |'), '',
 ].join('\n'));
 
