@@ -53,7 +53,7 @@ test('approved spoken lines survive parsing and cmd never receives a portrait sl
  const closedDoor=defs.find(d=>d.id==='narrative-scene:br_fox_discover').data.frames;
  const frames=defs.flatMap(d=>d.data.frames);
  const has=(who,text)=>assert.ok(frames.some(f=>f.who===who&&f.text.includes(text)),who+': '+text);
- assert.ok(frames.some(f=>f.who==='resident'&&f.text.includes('우선 길목에 바리케이드를 놓을 자리부터 봐 둘게요.')));
+ assert.ok(frames.some(f=>f.who==='resident'&&f.text.includes('마을은 저희가 지킬게요.')));
  has('mungchi','오늘 안내를 맡은…');
  has('fox','안내한다며.');
  assert.ok(frames.every(f=>!(f.visual.actors??[]).some(a=>a.who==='cmd')));
@@ -106,7 +106,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,1312);
+ assert.equal(frames.length,1310);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -446,7 +446,11 @@ test('the first defense uses only the P02 settled pre-power backdrop, not a late
  const raid=defs.find(d=>d.id==='narrative-scene:raid_form');
  const before=defs.find(d=>d.id==='narrative-scene:dawn1_1');
  const later=defs.find(d=>d.id==='narrative-scene:ending1');
- assert.equal(raid.data.frames.length,21);
+ assert.equal(raid.data.frames.length,20);
+ const woods=defs.find(d=>d.id==='narrative-scene:c1p04_ep6');
+ assert.equal(woods.data.frames.length,5);
+ assert.deepEqual(woods.data.frames.filter(f=>f.text.includes('또 지저분해졌네')).map(f=>f.who),['bogeul']);
+ assert.match(raid.data.frames.at(-1).text,/마을은 저희가 지킬게요/);
  assert.ok(raid.data.frames.every(f=>f.visual.background==='p02-settled-village-night'));
  assert.ok(before.data.frames.some(f=>f.visual.background==='p01-dawn'));
  assert.ok(later.data.frames.every(f=>f.visual.background==='p05-electrified-village-night'));

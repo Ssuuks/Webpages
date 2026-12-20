@@ -117,7 +117,7 @@ export function createStoryView(ctx) {
       send: cmd => {
         if(cur?.choice){
           if(cmd.type==='choose-scene')return chooseExcerpt(cur,cmd.option);
-          if(cur.choice.done && ['advance-scene','complete-scene'].includes(cmd.type)){close();return {ok:true};}
+          if(cur.choice.done && ['advance-scene','complete-scene'].includes(cmd.type)){advanceChoice();return {ok:true};}
           return {ok:false};
         }
         if (cmd.type === 'skip-scene') skip();
@@ -365,7 +365,7 @@ export function createStoryView(ctx) {
   function advance() {
     if (retry) { retryScene(); return; }
     if (!cur || pumping) return;
-    if (cur.choice) { if(cur.choice.done)close();return; }
+    if (cur.choice) { if(cur.choice.done)advanceChoice();return; }
     if (!shown && cur.sc.kind !== 'band') { stopTyping(); $('storyText').textContent = cur.noise && cur.lines[cur.i].who !== 'sfx' ? scramble(full) : full; shown = true; $('storyNext').hidden = false; return; }
     ctx.sfx.click();
     if (cur.sc.kind === 'band' || cur.i >= cur.lines.length - 1) { nextScene(true); return; }
@@ -436,6 +436,10 @@ export function createStoryView(ctx) {
     startScene({id:'camp-excerpt',title,excerpt:true,lines:[line],choice:{options,answer,onClosed,done:null}},false);
     return true;
   }
+  function advanceChoice() {
+    if (cur.i < cur.lines.length - 1) { cur.i++; renderLine(); }
+    else close();
+  }
   async function chooseExcerpt(view,id) {
     if(pumping || view.choice.done || !view.choice.options.some(o=>o.id===id))return {ok:false};
     const generation=viewGeneration;
@@ -446,7 +450,12 @@ export function createStoryView(ctx) {
     finally{if(generation===viewGeneration)pumping=false;}
     if(cur!==view||generation!==viewGeneration||!result?.ok)return {ok:false};
     view.choice.done=result;
-    view.lines=[{who:result.who||view.lines[0].who,text:result.text,visual:view.lines[0].visual}];
+    const response = view.lines[0];
+    const reply = typeof result.text==='string' ? result.text.trim() : '';
+    const gain = Number.isInteger(result.gain) && result.gain>0 ? result.gain : 0;
+    view.lines = reply ? [{who:result.who||response.who,text:reply,visual:response.visual}] : [];
+    if (gain || !view.lines.length) view.lines.push({who:'narr',type:'center_text',
+      text:gain ? `인연 +${gain}` : '대화를 마쳤어요.',visual:{background:'black',actors:[]}});
     view.i=0;
     renderLine();
     return {ok:true};

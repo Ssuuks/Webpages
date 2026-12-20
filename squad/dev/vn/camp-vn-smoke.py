@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright, expect
 base=os.getenv('VN_PRODUCT_URL','http://127.0.0.1:8072/squad/')
 with sync_playwright() as pw:
   browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE'),args=['--no-sandbox'])
-  ctx=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block')
+  ctx=browser.new_context(viewport={'width':int(os.getenv('VN_WIDTH','390')),'height':int(os.getenv('VN_HEIGHT','844'))},is_mobile=True,has_touch=True,service_workers='block')
   page=ctx.new_page()
   page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
   page.route(base+'dev/vn/test-prime',lambda r:r.fulfill(body='<html></html>',content_type='text/html'))
@@ -49,7 +49,9 @@ with sync_playwright() as pw:
     }
   }""")
   page.goto(base,wait_until='domcontentloaded')
-  page.wait_for_function("window.__squad?.mode === 'title'")
+  page.wait_for_function("['landing', 'title'].includes(window.__squad?.mode)")
+  launch=page.get_by_role("button",name="게임 시작",exact=True)
+  if launch.is_visible(): launch.tap()
   page.wait_for_timeout(1000)
   for _ in range(5):
     if not page.locator('#scrNotice').is_visible(): break
@@ -74,13 +76,24 @@ with sync_playwright() as pw:
   # campInfo intentionally exposes no authored answer text; the VN catalog owns the visible options.
   page.locator('#storyVN .vn-options button').nth(0).tap()
   page.wait_for_function("!window.__squad.village.camp().due")
-  expect(page.locator('#storyVN .vn-text')).to_contain_text('인연 +')
+  next_beat=page.locator('#storyVN [data-vn="next"]')
+  reward=page.locator('#storyVN .vn-caption')
+  if not reward.is_visible():
+    expect(page.locator('#storyVN .vn-text')).not_to_contain_text('인연 +')
+    next_beat.tap()
+  expect(reward).to_contain_text('인연 +')
+  expect(page.locator('#storyVN .vn-stage.vn-black')).to_be_visible()
+  expect(page.locator('#storyVN .vn-actor')).to_have_count(0)
   after=page.evaluate("JSON.stringify(window.__squad.app.game().relationship)")
   assert after!=before
-  page.locator('#storyVN .vn-panel').tap(position={'x':14,'y':25})
+  next_beat.tap()
   expect(player()).to_be_hidden()
   page.reload(wait_until='domcontentloaded')
-  page.wait_for_function("window.__squad?.mode==='title'")
+  page.wait_for_function("['landing', 'title'].includes(window.__squad?.mode)")
   assert page.evaluate("JSON.stringify(window.__squad.app.game().relationship)")==after
   assert not errors,errors
-  print('Mobile Chromium: existing camp choice in VN; leave unchanged, answer once, reload preserves points.')
+  page.wait_for_load_state('networkidle')
+  page.unroute_all(behavior='wait')
+  ctx.close()
+  browser.close()
+  print('PASS mobile camp: reply, separate black reward, saved one-time gain, reload.')

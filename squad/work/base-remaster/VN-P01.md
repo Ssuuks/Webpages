@@ -19,6 +19,7 @@
 - type은 dialogue, narration, center_text 중 하나다. 중앙 자막은 기본 암전이며 emphasis를 켜면 큰 글씨로 표시한다. blackout을 명시하면 배경을 별도로 선택한다.
 - effects의 각 항목은 type과 target을 갖는다. scene, background, speaker 또는 화면에 등장하는 캐릭터 ID를 사용한다. shake, zoom, fade, flash, move, brightness를 조합한다. duration은 밀리초다. 이동은 캐릭터가 좌우에서 제자리로 오는 동작이다.
 - 장면 진행과 선택지는 기존 엔진이 담당한다. 효과는 컷 변경 시 취소한다. 효과음 문자는 음성 파일을 재생하지 않는다.
+- 모닥불 대답과 인연 보상을 같은 컷에 붙이지 않는다. 대답 뒤 실제로 지급된 인연만 별도 암전 컷의 한 줄 중앙 자막으로 표시한다. 읽기 전용 다시보기에는 지급이나 보상 자막이 없다.
 - Test Lab의 서사 편집에서 프레임을 고르고 효과를 추가한 뒤 현재 컷과 연속 재생으로 확인한다. 수정은 브라우저 초안이며 내보낸 JSON을 원본에 검토 반영한다.
 - squad에서 node tools/build-narrative.mjs 실행 후 --check로 정합성을 확인한다. 생성 파일은 직접 편집하지 않는다.
 

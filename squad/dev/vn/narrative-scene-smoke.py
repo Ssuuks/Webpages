@@ -61,7 +61,7 @@ cases = [
     {"name": "raid-form", "scene": "raid_form", "sizes": all_sizes, "steps": [
         {"text": "부상자를 옮기고 장비를 손보는데", "background": "p02-settled-village-night", "actor": "resident", "first": True},
         {"text": "원정대는 지금 싸울 여력도 없잖아요", "background": "p02-settled-village-night", "actor": "resident"},
-        {"text": "바리케이드를 놓을 자리", "background": "p02-settled-village-night", "actor": "resident"},
+        {"text": "마을은 저희가 지킬게요", "background": "p02-settled-village-night", "actor": "resident"},
     ]},
     {"name": "park-guide", "scene": "narrative-scene:c1p06_ep1", "sizes": all_sizes, "steps": [
         {"text": "오늘 안내를 맡은", "background": "p06-entrance", "actor": "mungchi"},
@@ -148,7 +148,7 @@ cases.extend([
         {"text": "빨아 널어 둔 것을 발견한다", "cg": "p04-drying-cloth", "fallback": "p04-memorial", "count": 0, "first": True},
     ]},
     {"name": "p05-same-village-lights", "scene": "narrative-scene:dawn1_5", "sizes": all_sizes, "steps": [
-        {"text": "어둑했던 마을에 불빛이 하나씩 들어온다.", "background": "p05-electrified-village-night", "count": 0, "first": True},
+        {"text": "마을에 돌아오자 불이 하나씩 켜졌다.", "background": "p05-electrified-village-night", "count": 0, "first": True},
         {"text": "저 집도 켜졌어!", "background": "p05-electrified-village-night", "actor": "sprite", "count": 2},
     ]},
     {"name": "p06-a-seat-awaits", "scene": "ending1", "sizes": all_sizes, "steps": [
