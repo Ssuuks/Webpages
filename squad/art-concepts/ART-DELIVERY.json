@@ -5879,7 +5879,7 @@
       ],
       "owner": "A2",
       "status": "READY",
-      "notes": "P02 지역 L5(전체 L20) 승리 뒤 밤 행렬 경보. 첫 자원은 초상/배경만 사용하고 여러 줄의 주민이 함께 손을 드는 컷부터 지휘관의 셈까지 같은 집단 CG를 유지한다. 열 명은 먼저 수비를 맡는 인원, 화면에서 손을 든 사람 전부나 전체 인구가 아니다. 방어전 수치·선택·보상·해금 변경 없음."
+      "notes": "P02 지역 L5(전체 L20) 승리 뒤 밤 행렬 경보. 첫 자원은 초상/배경만 사용하고 여러 줄의 주민이 함께 손을 드는 컷부터 지휘관의 셈까지 같은 집단 CG를 유지한다. 열 명은 먼저 수비를 맡는 인원, 화면에서 손을 든 사람 전부나 전체 인구가 아니다. 방어전 수치·선택·보상·해금 변경 없음. 복식·건축만 v3에서 현행화: 수선한 근현대 옷, 복구해 살고 있는 건물, 전력 복구 전 등불."
     }
   ],
   "assets": [
@@ -31011,15 +31011,15 @@
       "owner": "A2",
       "sourceRef": {
         "path": "squad/work/base-remaster/narrative-intake.json",
-        "recordId": "raid_form / 주민들이 우르르 자원 v2"
+        "recordId": "raid_form / 주민들이 우르르 자원 v3 (수선한 근현대 복식, 정착 마을)"
       },
       "file": {
         "path": "squad/assets/town/story-p02-village-volunteers.webp",
         "mime": "image/webp",
-        "bytes": 265490,
-        "sha256": "0cbd358e84cf60f63c6ef5f6648fc720cb92a3ba053a725de497f63a71412237",
-        "gitBlobSha": "380cb6e2781f81a3ddd4219e27ba55ae04ba7c53",
-        "width": 1439,
+        "bytes": 320504,
+        "sha256": "ddacc1ece5a8f8b228bae036bdca24bada3582c36f3eb81f8bcd8492fa5caad8",
+        "gitBlobSha": "a70c2bd5a8cdaee169109703c2529fd81f24734e",
+        "width": 1438,
         "height": 810
       },
       "semantic": {
@@ -31043,10 +31043,11 @@
         "evidenceRefs": [
           "https://github.com/Ssuuks/Webpages/pull/612",
           "https://github.com/Ssuuks/Webpages/blob/01742b8b823902bd26911dc2fa9693c49c456b84/squad/assets/town/story-p02-first-volunteer.webp",
-          "https://github.com/Ssuuks/Webpages/commit/c086cf9e1850b3309e98ad60abf9edfabca78e7c"
+          "https://github.com/Ssuuks/Webpages/commit/c086cf9e1850b3309e98ad60abf9edfabca78e7c",
+          "https://github.com/Ssuuks/Webpages/commit/560ecf19c0adcd9a304e9030ba6dc7581af7b105"
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
-        "notes": "2026-12-20 사용자 후속 지시. 마을 주민 앞뒤 줄의 손이 한꺼번에 올라오는 장면을 강조한다. 화면의 군중 수와 먼저 수비를 맡는 10명은 구분하며, 첫 자원은 기존 초상만 사용한다. #612 검토 브랜치 한정."
+        "notes": "2026-12-20 사용자 후속 지시. 군중의 기세·손동작을 살리되 중세풍 옷 대신 수선한 근현대 일상복과 작업복을 사용한다. P01 정착 후인 P02 고갯마을의 수리된 생활 건물과 등불을 표현하되 P05 전력 복구·이후 해금 시설은 앞당기지 않는다. #612 검토 브랜치 한정."
       }
     }
   ],
