@@ -88,9 +88,11 @@ function campaignScreen(level,opt,{id,cycle=1,kind,checkpoint}={}) {
   brByScreen.set(screen,br);
   return syncCampaignView(screen,br);
 }
+const endlessV3Test=()=>{try{return new URLSearchParams(location.search).get('v3')==='1';}catch{return false;}};
 function endlessScreen({screen,runId,checkpoint}){
   if(checkpoint&&checkpoint.battle?.config?.runId!==runId)throw new TypeError('Endless run ID mismatch');
-  const bridge=makeEndlessProduct({content:battleContent,screen,runId,checkpoint});
+  // ?v3=1 (test only): a new endless run uses the V3 growth pilot (CD-BAL captures). Restored runs keep their checkpoint.
+  const bridge=makeEndlessProduct({content:battleContent,screen,runId,checkpoint,...(!checkpoint&&endlessV3Test()?{growthV3:true}:{})});
   brByScreen.set(bridge.screen,bridge);
   return bridge.screen;
 }

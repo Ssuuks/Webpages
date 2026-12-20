@@ -279,9 +279,13 @@ V3의 승인 방향은 **서사 진행을 막지 않는 전투**다. 성장으�
 - 보스 소환 줄(`origin: 'summon'`)은 빈칸으로 피하는 패턴이라 추적하지 않는다. 분열로 생긴 적은 추적한다.
 - 검증: [`tests/ar-bt-ai/unit.mjs`](tests/ar-bt-ai/unit.mjs). 같은 시드 전후 측정은 PR 본문과 설계 문서 §3.4.
 
-## 무한모드 적 공격력 성장: CD-BAL 3·4단계 (v2.116.0)
+## V3 무한모드 첫 보스·추적·적 공격력: CD-BAL 3·4단계 (v2.116.0)
 
-- 첫 보스: `core.js` `ENDLESS.bossMul0` 0.85 → 0.7. 무한 추적 세기 `PURSUIT_MODE_SCALE.endless` 0.7 → 1.
-- 공격력: [`catalog/battle-foes.js`](assets/catalog/battle-foes.js) `ENDLESS_ATTACK_GROWTH`(`share`·`base`·`from`)와 `endlessAttackMul(seg, ref)`. [`battle/endless-product.js`](assets/battle/endless-product.js) `stageOf`가 구간 StageSpec의 적 줄마다 `attack = 카탈로그 공격력 × 배수`를 넣는다(BR `admitEncounter`가 받는 기존 필드). 기준 병력 `ref = min(구간 시작 병력, trimT(k))`. 새 저장 필드·새 BR 규칙 없음. 캠페인·방어 세션은 이 함수를 부르지 않는다.
+범위: `makeEndlessProduct({growthV3:true})`로 만든 V3 성장 무한모드만. 제품 무한모드(V3 아님)·캠페인·방어는 바뀌지 않는다(같은 시드 48판·150판·24판 동일).
+
+- 첫 보스: `endless-product.js` `arenaOf`가 V3 판의 1구간 보스 체력을 `ENDLESS.bossFirstV3`(0.7) ÷ `bossMul0`(0.85)배로 낸다. 생성기(`core.js` 보스 체력 식)와 2구간부터의 보스는 그대로.
+- 추적: V3 판의 `config.mode.pursuit` = `PURSUIT_MODE_SCALE.endlessV3`(1). V3가 아니면 `endless`(0.7).
+- 공격력: [`catalog/battle-foes.js`](assets/catalog/battle-foes.js) `ENDLESS_ATTACK_GROWTH`(`share` 0.07·`base` 3·`from` 2)와 `endlessAttackMul(seg, ref)`. `stageOf`가 V3 판의 구간 StageSpec 적 줄마다 `attack = 카탈로그 공격력 × 배수`를 넣는다(BR `admitEncounter`가 받는 기존 필드). 기준 병력 `ref = min(구간 시작 병력, trimT(k))`, `trimT(k)` = 정비 상한 4 × B(k). 새 저장 필드·새 BR 규칙 없음.
+- 시험 주소: 제품 화면에서 `?v3=1`이면 새 무한 출격이 V3 성장으로 시작한다(이어하기는 체크포인트 그대로). 화면 캡처용.
 - 아직 카탈로그 값: 분열 자식·보스 소환·죽음 이벤트 피해.
 - 검증: [`tests/ar-cd-bal/unit.mjs`](tests/ar-cd-bal/unit.mjs). 같은 시드 측정은 [설계 문서](work/combat-design/CD-BAL-DESIGN.md) §3.5.

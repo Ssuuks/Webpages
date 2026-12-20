@@ -10,21 +10,22 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT, OUT = sys.argv[1].rstrip('/') + '/', pathlib.Path(sys.argv[2])
 OUT.mkdir(parents=True, exist_ok=True)
-SIDES = (('before', '_base/squad/', '지금(main)'), ('after', 'squad/', 'PR 적용 후'))
+# before/after = 제품 무한모드(V3 아님 — 바뀌지 않아야 한다), v3 = PR의 ?v3=1 시험 출격(V3 성장 + CD-BAL 3·4단계).
+SIDES = (('before', '_base/squad/', '', '지금(main)'), ('after', 'squad/', '', 'PR 제품'), ('v3', 'squad/', '&v3=1', 'PR V3 출격'))
 SEGS = (2, 4, 6)
-LIMIT_S = 480
+LIMIT_S = 420
 FONT = next((p for p in ['/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'] if pathlib.Path(p).exists()), None)
 font = ImageFont.truetype(FONT, 22) if FONT else ImageFont.load_default()
 INIT = """(()=>{let x=20261220>>>0;Math.random=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;};})();"""
 PROBE = "()=>{const s=__squad.state;return s&&s.endless?{mode:__squad.mode,seg:s.endless.seg,n:s.squad.n,z:Math.round(s.squad.z),phase:s.phase}:{mode:__squad.mode}}"
 
-def run_side(browser, prefix):
+def run_side(browser, prefix, extra=''):
     ctx = browser.new_context(viewport={'width': 360, 'height': 780}, device_scale_factor=2, has_touch=True, is_mobile=True)
     ctx.add_init_script(INIT)
     page, errors = ctx.new_page(), []
     page.on('pageerror', lambda e: errors.append(str(e)))
-    page.goto(ROOT + prefix + '?endless=1&unl=3', wait_until='domcontentloaded', timeout=120000)
-    tag = prefix.strip('/').replace('/', '-') or 'head'
+    page.goto(ROOT + prefix + '?endless=1&unl=3' + extra, wait_until='domcontentloaded', timeout=120000)
+    tag = (prefix.strip('/').replace('/', '-') or 'head') + ('-v3' if extra else '')
     page.bring_to_front()
     try:
         page.wait_for_function("window.__squad && window.__squad.app && window.__squad.app.status==='ready'", timeout=120000)
@@ -51,7 +52,7 @@ def run_side(browser, prefix):
         if seg in SEGS and seg not in shots:
             seen.setdefault(seg, st['t'])
             if st['t'] - seen[seg] >= 10 and st.get('mode') == 'play':
-                path = OUT / f"{prefix.strip('/').replace('/', '-') or 'head'}-seg{seg}.png"
+                path = OUT / f"{tag}-seg{seg}.png"
                 page.screenshot(path=str(path)); shots[seg] = (path, st)
         if len(log) == 15:
             page.screenshot(path=str(OUT / f'{tag}-t15.png'))
@@ -70,7 +71,7 @@ def run_side(browser, prefix):
 
 with sync_playwright() as p:
     browser = p.chromium.launch(args=['--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows'])
-    res = {side: run_side(browser, prefix) for side, prefix, _ in SIDES}
+    res = {side: run_side(browser, prefix, extra) for side, prefix, extra, _ in SIDES}
     browser.close()
 
 def first_n(log):
@@ -79,13 +80,13 @@ def first_n(log):
         if l.get('seg'): out.setdefault(str(l['seg']), l['n'])
     return out
 
-rows = [k for k in SEGS if any(k in res[s]['shots'] for s, _, _ in SIDES)]
+rows = [k for k in SEGS if any(k in res[s]['shots'] for s, _, _, _ in SIDES)]
 w, h, pad, head = 720, 1560, 12, 74
-sheet = Image.new('RGB', (pad + 2 * (w + pad), max(1, len(rows)) * (h + head + pad) + pad), (16, 20, 32))
+sheet = Image.new('RGB', (pad + len(SIDES) * (w + pad), max(1, len(rows)) * (h + head + pad) + pad), (16, 20, 32))
 d = ImageDraw.Draw(sheet)
 for r, k in enumerate(rows):
     y = pad + r * (h + head + pad)
-    for c, (side, _, tag) in enumerate(SIDES):
+    for c, (side, _, _, tag) in enumerate(SIDES):
         x = pad + c * (w + pad)
         shot = res[side]['shots'].get(k)
         d.text((x, y), f'{k}구간 · {tag}', fill=(250, 220, 120), font=font)
@@ -100,7 +101,7 @@ summary = {side: {'reached': max([l.get('seg') or 0 for l in res[side]['log']] o
                   'troops_by_seg_start': first_n(res[side]['log']),
                   'modes': sorted({str(l.get('mode')) + '/' + str(l.get('phase')) for l in res[side]['log']}),
                   'z_samples': [l.get('z') for l in res[side]['log'][::30]],
-                  'errors': res[side]['errors']} for side, _, _ in SIDES}
+                  'errors': res[side]['errors']} for side, _, _, _ in SIDES}
 (OUT / 'endless-results.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1))
 print(json.dumps(summary, ensure_ascii=False))
 if any(v['errors'] for v in summary.values()):
