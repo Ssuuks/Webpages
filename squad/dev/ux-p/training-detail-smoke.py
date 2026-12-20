@@ -14,8 +14,8 @@ notices = {
     "진행을 지키는 방법": "다음에",
 }
 
-def home(page):
-    page.goto(base, wait_until="domcontentloaded")
+def home(page, query=""):
+    page.goto(base + query, wait_until="domcontentloaded")
     page.wait_for_function("window.__squad?.mode === 'landing'")
     page.locator("#landingPlay").tap()
     expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
@@ -26,10 +26,10 @@ def home(page):
         page.locator("#scrNotice").get_by_role("button", name=notices[title], exact=True).tap()
         page.wait_for_timeout(200)
 
-def run(scenario):
+def run(scenario, sizes=((320, 568), (360, 640), (390, 844))):
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_EXECUTABLE"), args=["--no-sandbox"])
-        for width, height in [(320, 568), (360, 640), (390, 844)]:
+        for width, height in sizes:
             context = browser.new_context(viewport={"width": width, "height": height}, is_mobile=True,
                                           has_touch=True, service_workers="block", reduced_motion="reduce")
             page = context.new_page()
@@ -58,4 +58,31 @@ def scenario(page):
     hero.get_by_role("button", name=re.compile("상세 닫기")).tap()
     expect(notes).to_have_count(0)
 
-run(scenario)
+def loadout(page):
+    # M02 requires a completed first cycle for endless equipment changes.
+    capture = Path(__file__).with_name("capture.py").read_text(encoding="utf-8")
+    late = re.search(r'LATE = """(.*?)"""', capture, re.S).group(1)
+    page.evaluate(late, 115)
+    home(page, "?endless=1&unl=3&relics=all")
+    page.locator("#toast").wait_for(state="hidden", timeout=15000)
+    page.evaluate("window.__squad.startEndless()")
+    page.locator("#cardHero").tap()
+    panel = page.locator("#ldPanels")
+    done = page.locator("#ldOk")
+    expect(done).to_be_in_viewport(ratio=1)
+    expect(panel.locator("#ldHero")).to_be_visible()
+    for section in ["ldPetWrap", "ldGunWrap", "ldSupWrap", "ldAmmoWrap"]:
+        page.locator(f'#ldTabs [aria-controls="{section}"]').tap()
+        expect(panel.locator("#" + section)).to_be_visible()
+        expect(panel.locator(".ld-current")).to_have_count(1)
+        assert panel.evaluate("el => el.scrollWidth <= el.clientWidth")
+
+    page.locator("#ldAmmo button").filter(has_text="작렬탄").tap()
+    expect(page.locator("#ldAmmo .on")).to_contain_text("작렬탄")
+    expect(done).to_be_in_viewport(ratio=1)
+    done.tap()
+    expect(page.locator("#cardHero")).to_contain_text("작렬탄")
+
+if __name__ == "__main__":
+    run(scenario)
+    run(loadout, [(320, 568)])

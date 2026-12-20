@@ -2393,9 +2393,49 @@ function supplyNow(U = endlessUnlocksNow()) {
    확인(또는 뒤로)이면 카드로 돌아가 고른 것으로 판을 다시 짠다(backToCard) */
 function openLoad() {
   mode = 'load';
+  loadSection = '';
   renderLoad();
   show('scrLoad');
+  $('ldPanels').scrollTop = 0;
   armHistory();
+}
+// hidden은 해금 조건 전용으로 두고 선택한 항목만 표시한다.
+let loadSection = '';
+const loadSections = { ldHeroWrap:'영웅', ldAmmoWrap:'탄종', ldPetWrap:'지원', ldGunWrap:'무기', ldSupWrap:'보급' };
+function renderLoadTabs() {
+  const tabs = $('ldTabs');
+  const available = Object.keys(loadSections).filter(id => !$(id).hidden);
+  if (!available.includes(loadSection)) loadSection = available[0];
+  tabs.replaceChildren();
+  for (const id of available) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ssd-tab';
+    button.textContent = loadSections[id];
+    button.setAttribute('aria-controls', id);
+    button.addEventListener('click', () => {
+      sfx.click();
+      selectLoadSection(id);
+      $('ldPanels').scrollTop = 0;
+    });
+    tabs.appendChild(button);
+  }
+  selectLoadSection(loadSection);
+}
+function selectLoadSection(id) {
+  loadSection = id;
+  for (const button of $('ldTabs').children) {
+    const panel = button.getAttribute('aria-controls');
+    button.setAttribute('aria-pressed', String(panel === id));
+    $(panel).classList.toggle('ld-current', panel === id);
+  }
+}
+function loadLabel(name, detail) {
+  const label = document.createElement('span');
+  const hint = document.createElement('small');
+  hint.textContent = detail;
+  label.append(name, hint);
+  return label;
 }
 function ldOpt(on, label, face, click, disabled = false, aria = '') {
   const b = document.createElement('button');
@@ -2408,9 +2448,12 @@ function ldOpt(on, label, face, click, disabled = false, aria = '') {
   if (aria) b.setAttribute('aria-label', aria);
   b.addEventListener('click', async () => {
     sfx.click();
+    const list = b.parentElement;
+    const index = Array.from(list.children).indexOf(b);
     const r = await click();
     if (r && r.ok === false && !r.storage) { sfx.deny(); if (r.why) toast(r.why); }
     renderLoad();
+    list.children[index]?.focus({preventScroll:true});
   });
   return b;
 }
@@ -2422,7 +2465,7 @@ function renderLoad() {
   const heroOk = endless || runCycle > 1 || (run && run.L >= UNLOCK.hero);
   $('ldHeroWrap').hidden = !heroOk || !heroes.length;
   const hl = $('ldHero'); hl.textContent = '';
-  for (const id of heroes) hl.appendChild(ldOpt(data.deck.lead === id, `${HEROES[id].name} Lv${ownedHero(id)}`, formationFaceEl(id, 1), () => setLeadNow(id)));
+  for (const id of heroes) hl.appendChild(ldOpt(data.deck.lead === id, loadLabel(HEROES[id].name, `Lv.${ownedHero(id)} · ${HEROES[id].skill.name}`), formationFaceEl(id, 1), () => setLeadNow(id)));
   // 지원(열린 칸만큼) — 성 ◆
   const pets = petOpen() ? SUP_IDS.filter((id) => canSup(data, id) && id !== data.deck.lead) : [];
   $('ldPetWrap').hidden = !pets.length;
@@ -2439,10 +2482,12 @@ function renderLoad() {
     const A = { ...(AMMO[id] ?? { color:'#C9CED6' }), name:ammoName(id) };
     const open = !id || ammoOpenOf(data, id);
     const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = A.color || '#fff';
-    al.appendChild(ldOpt(id === curA, open ? A.name : `${A.name} · ${ammoLockLabel(id, A)}`, dot, () => setAmmo(endless, id), !open, open ? '' : `${A.name} — ${ammoLockHint(id, A)}`));
+    const effect = battleAmmoText(id);
+    const detail = (effect.bad ? `${effect.good} · 대신 ${effect.bad}` : effect.good).replace('(무한모드 전용)', '');
+    const label = loadLabel(A.name, open ? detail : ammoLockLabel(id, A));
+    if (id === curA) label.querySelector('small').id = 'ldAmmoInfo';
+    al.appendChild(ldOpt(id === curA, label, dot, () => setAmmo(endless, id), !open, open ? '' : `${A.name} — ${ammoLockHint(id, A)}`));
   }
-  const at = battleAmmoText(curA);
-  $('ldAmmoInfo').textContent = (at.bad ? `${at.good} · 대신 ${at.bad}` : at.good).replace('(무한모드 전용)', '');
   // 총(무한모드)
   $('ldGunWrap').hidden = !endless;
   const gl = $('ldGun'); gl.textContent = '';
@@ -2450,7 +2495,7 @@ function renderLoad() {
     const curG = gunForRun();
     for (const id of GUN_IDS) {
       const G = GUNS[id], open = gunOpen(id, stars);
-      gl.appendChild(ldOpt(id === curG, open ? G.name : `${G.name} ★${G.stars}`, null, () => setGun(id), !open, open ? '' : `${G.name} — 별 ${G.stars}개를 모으면 열려요`));
+      gl.appendChild(ldOpt(id === curG, loadLabel(G.name, open ? G.line : `★ ${G.stars}개`), null, () => setGun(id), !open, open ? '' : `${G.name} — 별 ${G.stars}개를 모으면 열려요`));
     }
     const G = GUNS[curG];
     $('ldGunInfo').textContent = G ? `${G.line} · ${G.text()} · Lv3: ${GUN_EVO_TEXT[curG]}` : '';
@@ -2485,8 +2530,9 @@ function renderLoad() {
     $('ldTotal').textContent = `${total() ? `보급 합계 ${total().toLocaleString()}코인 · ` : ''}가진 코인 ${data.coins.toLocaleString()}${tip.length ? `\n${tip.join(' · ')}` : ''}`;
     $('ldTotal').style.whiteSpace = 'pre-line';
   }
+  renderLoadTabs();
 }
-/* 출격 카드의 '전투 정비' 칩: 고른 영웅·펫·탄종·총. 고를 것이 하나라도 있으면 칩을 띄운다(누르면 전투 정비 시트) */
+/* 출격 카드의 '출격 정비' 칩: 고른 영웅·펫·탄종·총. 고를 것이 하나라도 있으면 칩을 띄운다(누르면 전투 정비 시트) */
 function cardChip(hero, pet, heroOk) {
   const chip = $('cardHero');
   chip.textContent = '';
@@ -2499,7 +2545,7 @@ function cardChip(hero, pet, heroOk) {
   chip.hidden = !any;
   if (!any) return;
   if (hero) chip.appendChild(formationFaceEl(hero.id, 1));
-  chip.append(parts.length ? ` 전투 정비: ${parts.join(' · ')} ▸` : '전투 정비 ▸');
+  chip.append(parts.length ? ` 출격 정비: ${parts.join(' · ')} ▸` : '출격 정비 ▸');
 }
 function backToCard() {
   mode = 'card';

@@ -1,5 +1,5 @@
-/* SSD7(#613) 제품 화면 — 첫 화면 · 마을 홈 · 훈련소의 표현 계층만. ux-r.css(공통 UI-STD) 뒤에 불러 같은 우선순위면 이 파일이 이긴다.
-   기능 · 명령 · 저장은 건드리지 않는다. 새 화면 DOM은 .btn을 쓰지 않아 공통 버튼 규칙과 섞이지 않는다. */
+/* SSD7(#613) 제품 화면 — 첫 화면 · 마을 홈 · 훈련소 · 출격 정비의 표현 계층만. ux-r.css(공통 UI-STD) 뒤에 불러 같은 우선순위면 이 파일이 이긴다.
+   기능 · 명령 · 저장은 건드리지 않는다. 출격 정비 완료 버튼은 기존 .btn을 유지한다. */
 
 /* SSD7 첫 화면(#613 시안 → 제품, SSD §4·§6): 원화(brandArt)는 그대로, 금색 주 행동 하나와 아이콘이 붙은 보조 글자 둘.
    보조 둘은 남색 상자 대신 글자 버튼(터치 48px, 간격 24). 아이콘은 UI manifest의 기존 #445 아이콘을 runtimeImages로 연결. */
@@ -287,3 +287,31 @@ body #scrTown[data-static-village] #townFacilityList{display:grid;grid-template-
 .ssd-track{position:relative;height:3px;margin:2px 2px 6px;border-radius:2px;background:var(--ssd-hair)}
 .ssd-track[hidden]{display:none}
 .ssd-track>i{position:absolute;top:0;bottom:0;left:calc((1 - var(--ssd-view,1)) * var(--ssd-at,0) * 100%);width:calc(var(--ssd-view,1) * 100%);border-radius:2px;background:var(--ssd-gold)}
+
+/* 출격 카드 정비 — 탭과 완료 버튼 사이에서만 목록을 스크롤한다. */
+#scrLoad.screen:not(.field-screen)>.sheet{
+  display:flex;flex-direction:column;overflow:hidden;gap:8px
+}
+#scrLoad>.sheet>h2,#scrLoad #ldOk{flex:none;margin:0}
+#ldTabs{display:flex;gap:4px;border-bottom:1px solid #ffffff33}
+#ldTabs .ssd-tab{flex:1;min-width:0}
+#ldTabs [aria-pressed=true]{color:#9bdbff;border-bottom-color:currentColor}
+#ldPanels{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#ldPanels>div:not(.ld-current){display:none}
+#ldPanels h3{margin:4px 0 8px;font-size:16px}
+#ldPanels .ld-grid{display:grid;grid-template-columns:minmax(0,1fr)}
+#ldPanels .ld-opt{
+  min-height:52px;padding:8px;gap:8px;text-align:left;line-height:1.35;
+  border-color:#bacde633;background:#14233b;color:#fff
+}
+#ldPanels .ld-opt.on{background:#263c55;border-color:#edcd91}
+#ldPanels .ld-opt:disabled{opacity:.78}
+#ldPanels .ld-opt small{display:block;font-size:12px;color:#cbd6e6;font-weight:500}
+#ldPanels .dot{flex:none}
+#ldPanels .ld-opt::after{content:"선택";margin-left:auto;flex:none;font-size:12px;color:#abdfff}
+#ldPanels :is(#ldAmmo,#ldGun) .ld-opt::after{content:"장착"}
+#ldPanels .ld-opt.on::after{content:"선택 중";color:#ffe2a0}
+#ldPanels :is(#ldHero,#ldPet) .ld-opt.on::after{content:"편성 중"}
+#ldPanels :is(#ldAmmo,#ldGun) .ld-opt.on::after{content:"장착 중";color:#ffe2a0}
+#ldPanels :is(#ldAmmo,#ldGun) .ld-opt:disabled::after{content:"잠김";color:#cbd6e6}
+#ldPanels #ldSup .ld-opt:disabled::after{content:"코인 부족";color:#ffc6b4}

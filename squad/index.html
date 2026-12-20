@@ -1229,15 +1229,18 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrLoad" class="screen dim" hidden>
   <div class="sheet">
-    <h2>전투 정비</h2>
-    <div id="ldHeroWrap"><h3>대장</h3><div id="ldHero" class="ld-grid"></div></div>
-    <div id="ldPetWrap"><h3>지원 <small id="ldPetN" class="muted"></small></h3><div id="ldPet" class="ld-grid"></div></div>
-    <div id="ldAmmoWrap"><h3>탄종 <small id="ldStars" class="muted"></small></h3><div id="ldAmmo" class="ld-grid"></div><p id="ldAmmoInfo" class="muted ld-info"></p></div>
-    <div id="ldGunWrap"><h3>총</h3><div id="ldGun" class="ld-grid"></div><p id="ldGunInfo" class="muted ld-info"></p></div>
-    <div id="ldSupWrap"><h3>보급품 <small class="muted">이번 판만 · 출격할 때 코인을 내요</small></h3><div id="ldSup" class="ld-grid"></div>
-      <div id="ldRelicWrap"><h3>시작 유물 <small class="muted" id="ldRelicCost"></small></h3><div id="ldRelic" class="ld-grid"></div><p id="ldRelicInfo" class="muted ld-info"></p></div>
-      <p class="ld-total" id="ldTotal"></p></div>
-    <button id="ldOk" class="btn primary" data-back="card" data-focus>확인</button>
+    <h2>출격 정비</h2>
+    <div id="ldTabs" role="group" aria-label="정비 항목"></div>
+    <div id="ldPanels">
+      <div id="ldHeroWrap"><h3>대장</h3><div id="ldHero" class="ld-grid"></div></div>
+      <div id="ldPetWrap"><h3>지원 <small id="ldPetN" class="muted"></small></h3><div id="ldPet" class="ld-grid"></div></div>
+      <div id="ldAmmoWrap"><h3>탄종 <small id="ldStars" class="muted"></small></h3><div id="ldAmmo" class="ld-grid"></div></div>
+      <div id="ldGunWrap"><h3>총</h3><div id="ldGun" class="ld-grid"></div><p id="ldGunInfo" class="muted ld-info"></p></div>
+      <div id="ldSupWrap"><h3>보급품 <small class="muted">이번 판만 · 출격할 때 코인을 내요</small></h3><div id="ldSup" class="ld-grid"></div>
+        <div id="ldRelicWrap"><h3>시작 유물 <small class="muted" id="ldRelicCost"></small></h3><div id="ldRelic" class="ld-grid"></div><p id="ldRelicInfo" class="muted ld-info"></p></div>
+        <p class="ld-total" id="ldTotal"></p></div>
+    </div>
+    <button id="ldOk" class="btn primary" data-back="card" data-focus>정비 완료</button>
   </div>
 </section>
 
