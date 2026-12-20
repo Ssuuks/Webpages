@@ -1027,7 +1027,7 @@ const trainingView = createTrainingView({
   faceEl: formationFaceEl, poseOf: heroPoseOf, growthOf: heroGrowthOf,
   upgInfo, upgCost, finalOpen: () => UPGRADES.some((u) => finOpenFor(data, u.id) && FINALS[u.id]),
   buyUpgrade: (u) => { const lv = upgInfo(u).lv; buyUpgrade('raise-upgrade', u.id, () => { const cur = upgInfo(u); return cur.lv === lv && cur.canBuy; }); },
-  ammoName: () => ammoName(ammoForRun(false)), stars: () => totalStars(data),
+  ammoName: () => ammoName(ammoForRun(false)), gunName: () => GUNS[gunForRun()]?.name ?? '', stars: () => totalStars(data),
   openTab: (tab, id) => tab === 'hero' ? openHero('hero', id || data.deck.lead) : openUpg(tab === 'ammo' ? 'ammo' : ''),
   goHome: () => goTitle(true),
   refresh: () => { if (mode === 'hero') renderHero(); else if (mode === 'upg') renderUpg(); renderTitle(); },
