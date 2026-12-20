@@ -6,6 +6,18 @@
 
 제품 연결 30장, 예비 2장, 기존 배경 1장 재사용. 기존 엔딩 마스크 CG도 유지한다. 장면 내 위치 전환은 원고의 원래 줄 순서로 판정한다. 인연·모닥불·편성 재열람은 기존 읽기 경로에서 배경만 지정한다.
 
+## 고갯마을 진행 단계 (#612)
+
+같은 고갯길·산 능선·벚나무·광장 방향을 남기고, 주민이 고쳐 쓰는 건물과 조명으로 시간이 지난 걸 보여 준다. 월드 원정지의 외곽 초소 배경과 마을 정착 상태는 별개다. 아래는 서사 화면의 아트 구분이며 시설 제공이나 게임 단계 신설을 뜻하지 않는다.
+
+| 시점 | 화면에서 달라지는 것 | 사용할 배경과 범위 |
+|---|---|---|
+| P01 첫 정착 | 임시 천막과 짐, 이제 마련되는 생활 터 | [새벽 야영지](../../assets/town/story-p01-dawn.webp) 및 기존 초기 배경 유지 |
+| P02 첫 방어 · 전력 복구 전 | 수리한 상설 집·국밥집, 우물, 등불. 전깃불·후기 시설은 없음 | [전력 복구 전 정착 마을 야경](../../assets/town/story-p02-settled-village-night.webp)을 `raid_form` 전체 및 그 장면의 CG 예비 배경에 연결 |
+| P05 전력 복구 뒤 · C1 후반 | 같은 마을 창과 광장에 전깃불이 들어옴 | 기존 [점등 뒤 마을](../../assets/town/story-town-lit.webp) 유지 |
+
+P02 낮과 P03~P05 전력 복구 전의 다른 야경 장면은 별도 검토 대상. 현재 동작·시점·공용 참조는 그대로 둔다.
+
 | 월드 | 장소 | 참조 시안 | 생성 파일 | 제품 파일 | 연결된 장면 ID | 상태 | 후속 |
 |---|---|---|---|---|---|---|---|
 | P01 | 새벽 임시 야영지 | `squad/art-concepts/br-world/c1-p01/sand-pass-key-visual-v01.webp` | `exec-8d5881bb-caa1-4fc6-ba74-e20da1667430.png` | [story-p01-dawn.webp](../../assets/town/story-p01-dawn.webp) | `dawn1_1` | 연결 | 플레이 후 필요 시 |
@@ -38,7 +50,7 @@
 | BG07 | 모닥불 | `squad/assets/vd04/base.webp` | `exec-cb105374-c372-4174-bf6b-3a5078a00b61.png` | [story-town-campfire.webp](../../assets/town/story-town-campfire.webp) | `confession`, `camp-excerpt` | 연결 | 플레이 후 필요 시 |
 | BG07 | 초기 본부 천막 내부 | `squad/assets/vd04/base.webp` | `exec-bea40daf-2d69-4b8c-8332-1e8a2a9be186.png` | [story-town-hq.webp](../../assets/town/story-town-hq.webp) | `동료 이야기 재열람` | 연결 | 플레이 후 필요 시 |
 | BG07 | 전력 복구 후 마을 | `squad/assets/vd04/base.webp` | `exec-66a27eec-a5fd-4027-b16c-749183e6f52c.png` | [story-town-lit.webp](../../assets/town/story-town-lit.webp) | `dawn1_5`, `ending1` | 연결 | 플레이 후 필요 시 |
-| BG07 | 초기 마을 야경 | `squad/assets/vd04/base.webp` | `exec-d671e871-c6af-4d00-b803-1a63183724de.png` | [story-town-night.webp](../../assets/town/story-town-night.webp) | `raid_form`, `narrative-scene:br_p05_volcano_entry` | 연결 | 플레이 후 필요 시 |
+| BG07 | 초기 마을 야경 | `squad/assets/vd04/base.webp` | `exec-d671e871-c6af-4d00-b803-1a63183724de.png` | [story-town-night.webp](../../assets/town/story-town-night.webp) | `narrative-scene:br_p05_volcano_entry` | 연결 | P02 첫 방어는 위 정착 마을 야경으로 분리 |
 | BG07 | 초기 마을 광장 | `squad/assets/vd04/base.webp` | `exec-6a61b29b-38d4-4bbc-957a-e22d9cc2ecd4.png` | [story-town-plaza.webp](../../assets/town/story-town-plaza.webp) | `dawn1_1`, `br_p02_chief`, `narrative-scene:br_p03_city_entry`, `bond-excerpt` | 연결 | 플레이 후 필요 시 |
 
 기존 `story-camp.webp`는 프롤로그에 재사용한다. 지휘관 첫 발화와 잡음의 의도적 암전은 유지한다. 공연장·퍼레이드 예비본은 실제 해당 장소의 원고가 생길 때 연결한다. C2와 미승인 원고는 제외했다.

@@ -5880,6 +5880,23 @@
       "owner": "A2",
       "status": "READY",
       "notes": "P02 지역 L5(전체 L20) 승리 뒤 밤 행렬 경보. 첫 자원은 초상/배경만 사용하고 여러 줄의 주민이 함께 손을 드는 컷부터 지휘관의 셈까지 같은 집단 CG를 유지한다. 열 명은 먼저 수비를 맡는 인원, 화면에서 손을 든 사람 전부나 전체 인구가 아니다. 방어전 수치·선택·보상·해금 변경 없음. 복식·건축만 v3에서 현행화: 수선한 근현대 옷, 복구해 살고 있는 건물, 전력 복구 전 등불."
+    },
+    {
+      "demandId": "demand.background.vn.p02-settled-village-night",
+      "assetKey": "background.vn.p02-settled-village-night",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p02-settled-village-night",
+      "refs": [
+        "world:C1-P02",
+        "source:squad/lore/SCENARIO.md#C1-P02",
+        "scene:raid_form"
+      ],
+      "owner": "narrative",
+      "status": "READY",
+      "notes": "P02 지역 L5(전체 L20) 첫 방어 경보의 고갯마을 야경. 같은 산 능선·고갯길·벚나무를 유지하고 천막 대신 수리한 생활 건물과 우물, 전력 복구 전 등불을 표시한다. P05 이후 전기·후반 시설 선공개 없음. raid_form 한 장면만 교체하는 검토 브랜치용."
     }
   ],
   "assets": [
@@ -31049,6 +31066,48 @@
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
         "notes": "2026-12-20 사용자 후속 지시. 군중의 기세·손동작을 살리되 중세풍 옷 대신 수선한 근현대 일상복과 작업복을 사용한다. P01 정착 후인 P02 고갯마을의 수리된 생활 건물과 등불을 표현하되 P05 전력 복구·이후 해금 시설은 앞당기지 않는다. #612 검토 브랜치 한정."
       }
+    },
+    {
+      "assetId": "ap-vn.bg.p02-settled-village-night-v01",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "p02-settled-village-night"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p02-settled-village-night.webp",
+        "mime": "image/webp",
+        "bytes": 361340,
+        "sha256": "729cfddf632ce1ebc9c67712dd2f5fadbae38cd6eb40bc9ed6e12c2b6f38ddf5",
+        "gitBlobSha": "1365146924d48742138ce42b8cfb3657599988e7",
+        "width": 1671,
+        "height": 941
+      },
+      "semantic": {
+        "subjectId": "p02-settled-village-night",
+        "regionId": "C1-P02",
+        "sceneId": "raid_form",
+        "variant": "settled-pre-power"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/612",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612",
+        "notes": "2026-12-20 사용자 실행 방향과 #612 검토 범위. main 머지·배포 승인 아님."
+      }
     }
   ],
   "bindings": [
@@ -33037,6 +33096,14 @@
       "visibilityRef": "scene:raid_form",
       "assetId": "ap-vn.cg.p02-village-volunteers-v01",
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.background.vn.p02-settled-village-night",
+      "assetKey": "background.vn.p02-settled-village-night",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:raid_form",
+      "assetId": "ap-vn.bg.p02-settled-village-night-v01",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
     }
   ],
   "specialArt": {
@@ -34937,6 +35004,10 @@
     {
       "id": "product.assets.town.story-p02-village-volunteers",
       "source": "delivery:ap-vn.cg.p02-village-volunteers-v01"
+    },
+    {
+      "id": "product.assets.town.story-p02-settled-village-night",
+      "source": "delivery:ap-vn.bg.p02-settled-village-night-v01"
     }
   ]
 }

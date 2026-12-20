@@ -2927,7 +2927,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "귀환한 마을. 저녁, 그릇 부딪치는 소리와 집마다 작은 등불. 고개 아래 북소리가 들리자 주민이 문밖으로 내다본다. 고깔을 쓰고 웃으며 눈을 감은 사람들이 등불을 들고 줄지어 올라온다.",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "resident",
@@ -2942,7 +2942,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "멀리, 지지직",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": []
           }
         },
@@ -2950,7 +2950,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "bcast",
           "text": "“손님 여러분~ 아직 대기 중인 분들을 모시러 갑니다~”",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "bcast",
@@ -2965,7 +2965,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“저 사람들, 우리 집 쪽으로 오는데요?”",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "resident",
@@ -2980,7 +2980,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“길을 막아야 하는 거 아니에요?!”",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "resident",
@@ -2995,7 +2995,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "p01Elder",
           "text": "“잠깐! 아직 밖에 있는 사람은?”",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "p01Elder",
@@ -3010,7 +3010,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "주민들이 서로의 얼굴을 확인한다. 할머니가 안쪽을 가리킨다.",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": []
           }
         },
@@ -3018,7 +3018,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "p01Elder",
           "text": "“집에 혼자 있는 사람부터 데려와. 다 들어왔는지 확인하고 길을 막어!”",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "p01Elder",
@@ -3033,7 +3033,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "“안으로 들어와요! 국밥집에 자리 많으니까!”",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "bori",
@@ -3054,7 +3054,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "bori",
           "text": "“뛰지 마세요! 다치신 분들은 이쪽으로 오세요!”",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "fox",
@@ -3075,7 +3075,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "뭉치가 확성기를 들어 올린다.",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "mungchi",
@@ -3090,7 +3090,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“경비대! 앞으로 나와!”",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "mungchi",
@@ -3105,7 +3105,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "아무도 나오지 않는다.",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "mungchi",
@@ -3120,7 +3120,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“……아, 우리 아직 경비대 없지?”",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "mungchi",
@@ -3135,7 +3135,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "주민 하나가 손을 들고 앞으로 나온다.",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "resident",
@@ -3150,7 +3150,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“저도 싸우겠습니다.”",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "resident",
@@ -3165,7 +3165,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "여기저기서 손이 한꺼번에 올라왔다. 그중 먼저 수비를 맡을 사람을 셌다.",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "cg": "p02-village-volunteers",
             "actors": []
           }
@@ -3174,7 +3174,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "cmd",
           "text": "“…여덟, 아홉, 열.”",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "cg": "p02-village-volunteers",
             "actors": []
           }
@@ -3183,7 +3183,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“좋아! 오늘부터 너희는 우리 마을 수비대야!”",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "mungchi",
@@ -3198,7 +3198,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“출격하실 때도 마을은 저희가 지키겠습니다. 우선 길목에 바리케이드를 놓을 자리부터 봐 둘게요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "mungchi",
@@ -3219,7 +3219,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“좋아! 수비대도 우리처럼 훈련하면 더 든든해지겠지!”",
           "visual": {
-            "background": "town-night",
+            "background": "p02-settled-village-night",
             "actors": [
               {
                 "who": "mungchi",

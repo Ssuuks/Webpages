@@ -2784,7 +2784,7 @@
       },
       "visuals": [
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "resident",
@@ -2795,11 +2795,11 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": []
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "bcast",
@@ -2810,7 +2810,7 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "resident",
@@ -2821,7 +2821,7 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "resident",
@@ -2832,7 +2832,7 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "p01Elder",
@@ -2843,11 +2843,11 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": []
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "p01Elder",
@@ -2858,7 +2858,7 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "bori",
@@ -2875,7 +2875,7 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "fox",
@@ -2892,7 +2892,7 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "mungchi",
@@ -2903,7 +2903,7 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "mungchi",
@@ -2914,7 +2914,7 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "mungchi",
@@ -2925,7 +2925,7 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "mungchi",
@@ -2936,7 +2936,7 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "resident",
@@ -2947,7 +2947,7 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "resident",
@@ -2958,17 +2958,17 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "cg": "p02-village-volunteers",
           "actors": []
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "cg": "p02-village-volunteers",
           "actors": []
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "mungchi",
@@ -2979,7 +2979,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "mungchi",
@@ -2996,7 +2996,7 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "p02-settled-village-night",
           "actors": [
             {
               "who": "mungchi",
