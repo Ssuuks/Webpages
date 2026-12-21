@@ -1090,14 +1090,28 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "손님 명단과 별도로 당시 안전요원 한 사람의 실종 기록이 있음을 확인한다.",
+            "text": "손님 명단과 별도로 그날 근무한 안전요원 한 사람의 이름은 이 숲 어디에도 없다.",
             "visual": {
               "background": "p04-memorial"
             }
           },
           {
             "who": "cat",
-            "text": "‘그날 근무한 안전요원을 찾습니다.’ 손님 명단에는 없는 사람이에요.",
+            "text": "여긴 손님 이름만 있어요.",
+            "visual": {
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "그날 일하던 안전요원 이름은 하나도 없네요.",
             "visual": {
               "background": "p04-memorial",
               "actors": [
@@ -1111,7 +1125,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "mungchi",
-            "text": "이름은?",
+            "text": "안전요원들은 다 무사히 나왔대?",
             "visual": {
               "background": "p04-memorial",
               "actors": [
@@ -1125,7 +1139,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "cat",
-            "text": "번져서 안 보여요.",
+            "text": "경위서엔 ‘사상자 없음’뿐이에요.",
             "visual": {
               "background": "p04-memorial",
               "actors": [
@@ -1138,14 +1152,14 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "mungchi",
-            "text": "이 사람도 누가 찾고 있었구나.",
+            "who": "cat",
+            "text": "직원 기록은 회사에 따로 있겠죠.",
             "visual": {
               "background": "p04-memorial",
               "actors": [
                 {
-                  "who": "mungchi",
-                  "art": "mungchi",
+                  "who": "cat",
+                  "art": "cat",
                   "slot": "center"
                 }
               ]
@@ -2643,8 +2657,7 @@ export const C02_PREVIEW_REGIONS = [
             1465,
             1466,
             1467,
-            1468,
-            1469
+            1468
           ]
         },
         "frames": [
@@ -2678,7 +2691,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "mungchi",
-            "text": "숲에서 찾은 그 안전요원?",
+            "text": "추모비에 없던 그 안전요원?",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -2765,20 +2778,6 @@ export const C02_PREVIEW_REGIONS = [
             "text": "뭉치가 서류에서 눈을 떼고 지휘관을 본다.",
             "visual": {
               "background": "town-hq"
-            }
-          },
-          {
-            "who": "mungchi",
-            "text": "……숲에 붙어 있던 그 전단, 너를 찾던 거였구나.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "center"
-                }
-              ]
             }
           },
           {
@@ -2924,12 +2923,12 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            1510,
             1511,
             1512,
             1513,
             1514,
-            1515,
-            1516
+            1515
           ]
         },
         "frames": [
@@ -3097,10 +3096,10 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            1488,
             1489,
             1490,
-            1491,
-            1492
+            1491
           ]
         },
         "frames": [
@@ -3184,15 +3183,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            1525,
             1526,
             1527,
             1528,
             1529,
             1530,
+            1495,
             1531,
-            1496,
-            1532,
-            1534
+            1533
           ]
         },
         "frames": [
