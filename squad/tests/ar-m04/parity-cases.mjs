@@ -9,6 +9,9 @@ const pay=(coin,parts=0)=>[ch(I.coins,-coin),ch(I.parts,-parts)];
 function projection(d,R,G,D,T){
   return {
     [I.coins]:d.coins,[I.parts]:d.parts,[I.pick]:d.call.pick,[I.relicTicket]:d.endless.rtix,
+    // The pinned oracle predates these two story-only currencies. In older fixtures
+    // they must stay at zero, not disappear from the comparison.
+    [signalId('click')]:0, [signalId('eutteum')]:0,
     ...Object.fromEntries(R.MATE_IDS.map(id=>[signalId(id),d.mates[id]?.sig??0])),
     ...Object.fromEntries(G.BLUEPRINTS.map(x=>[blueprintId(x.id),d.guard?.bp[x.id]?1:0])),
     ...Object.fromEntries(D.KITS.map(x=>[kitId(x.id),d.guard?.kits[x.id]??0])),

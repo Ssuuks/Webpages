@@ -42,7 +42,7 @@ with sync_playwright() as pw:
       await drain({kind:'ending',cycle:1},'c01-ending');
       await owner('M01',{type:'select-cycle',cycle:2});
       for(let L=1;L<=89;L++){
-        if([1,26,40,55,70,71].includes(L))await drain({kind:'card',cycle:2,L},'card-'+L);
+        if([1,26,40,41,55,70,71].includes(L))await drain({kind:'card',cycle:2,L},'card-'+L);
         await win(2,L);
         if([15,25,40,55,70].includes(L))await drain({kind:'after',safeVillage:true},'return-'+L);
       }

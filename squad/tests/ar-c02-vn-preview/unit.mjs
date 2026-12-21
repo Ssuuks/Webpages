@@ -57,9 +57,10 @@ test('P04 current shutdown leads to the documentary clue, not the P05 answer',()
   const evidence=byId('c02p04_evidence');
   assert.equal(evidence.phase,'postClear');
   assert.equal(evidence.after,'c02p04_shutdown');
-  assert.match(text(evidence.id),/현재 미러의 설비를 멈춘 뒤 현실 마을로 귀환.*20:41 일지와 점검 연기 서류.*과부하와 설비 차단의 단초.*도시의 회사 본사/);
+  assert.match(text(evidence.id),/차단기를 끝까지 내린다.*20시 41분.*과부하가 걸렸다.*보호 장치가 전기를 끊었다.*회사 본사/);
   assert.doesNotMatch(text(evidence.id),/지휘관님이에요|‘사상자 없음’|문을 닫으라/);
-  assert.equal(byId('deulkkak').after,evidence.id);
+  assert.equal(byId('c02p05_hq_approach').after,evidence.id);
+  assert.equal(byId('deulkkak').after,'c02p05_hq_approach');
 });
 
 
@@ -114,4 +115,14 @@ test('C02 reuses full, unique regional roads in the new order and never reuses G
     }
   }
   assert.throws(()=>c02StageCandidate('C02-P06:21'));
+});
+
+test('departure and boss approach land before their battles; pending extra confession stays in draft',()=>{
+  for(const [id,L] of [['c02p04_depart',41],['c02p04_shutdown',55],['c02p05_hq_approach',70]]){
+    const {data}=publishedCatalog.require('narrative-scene','narrative-scene:'+id);
+    assert.equal(data.trigger,'card');
+    assert.deepEqual(data.condition.children.slice(0,2).map(x=>x.value),[2,L]);
+  }
+  assert.equal(publishedCatalog.require('narrative-scene','narrative-scene:deulkkak').data.trigger,'after');
+  assert.doesNotMatch(text('chief56'),/나는 아니라고 안 했어/);
 });

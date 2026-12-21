@@ -49,6 +49,10 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
                 page.locator('#stop').tap()
                 expect(page.locator('#storyVN')).to_be_hidden()
                 page.goto(base+'?chapter=c02&scene=parade', wait_until='domcontentloaded')
+                for _ in range(8):
+                    if page.locator('#storyVN').get_by_text('먼저 나가라는 말', exact=False).first.is_visible():
+                        break
+                    page.locator('#storyVN [data-vn="next"]').tap()
                 expect(page.locator('#storyVN')).to_contain_text('먼저 나가라는 말')
                 page.goto(base+'?chapter=c02&scene=ending2', wait_until='domcontentloaded')
                 expect(page.locator('#storyVN')).to_contain_text('늦었잖아')
