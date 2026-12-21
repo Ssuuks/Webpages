@@ -563,11 +563,12 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
 
 
 /* 보상 한 장 = 분류·변화량 한 줄과 설명 두 줄. 아이콘은 상세 설명 전용이다. */
-#pickList .pick-option{position:relative;min-width:0;--pick-icon:44px;--pick-inset:12px}
+#scrPick:not(.drop) #pickList{grid-auto-rows:1fr}
+#pickList .pick-option{display:grid;position:relative;min-width:0;--pick-icon:44px;--pick-inset:12px}
 #scrPick #pickList .pick-option .pick-card[data-ux-kind]{
-  width:100%;height:clamp(98px,16dvh,116px);min-height:0;
-  grid-template-columns:var(--pick-icon) minmax(0,1fr);align-content:center;gap:12px;
-  border:1px solid #496180;border-radius:12px;padding:8px var(--pick-inset);
+  width:100%;height:auto;min-height:clamp(84px,13dvh,90px);
+  grid-template-columns:var(--pick-icon) minmax(0,1fr);align-content:center;gap:18px;
+  border:1px solid #496180;border-radius:12px;padding:6px var(--pick-inset);
   background:linear-gradient(108deg,#213954,#152640);box-shadow:inset 3px 0 var(--acc);
   color:white;font-family:var(--ui-system-font)
 }

@@ -110,6 +110,11 @@ with sync_playwright() as pw:
                 cards = page.locator('#pickList .pick-card')
                 expect(cards).to_have_count(3)
                 assert len({card.bounding_box()['height'] for card in cards.all()})==1
+                assert cards.first.bounding_box()['height'] <= 92
+                for card in cards.all():
+                    icon = card.locator('.pick-ic').bounding_box()
+                    body = card.locator('.pick-body').bounding_box()
+                    assert icon['width'] >= 42 and body['x']-icon['x']-icon['width'] >= 17
                 expect(cards.nth(1).locator('.pick-heading')).to_contain_text('최대 ★')
                 expect(cards.first.locator('.pick-det')).to_contain_text('위력')
                 assert cards.first.locator('.pick-det').evaluate('el=>el.scrollHeight<=el.clientHeight+1')
@@ -121,7 +126,7 @@ with sync_playwright() as pw:
                 assert page.evaluate('window.pickCount') == 0
                 page.locator('#noticeBtns button').first.tap()
                 # Long offers keep the header and reroll fixed; dragging within one card never commits it.
-                page.locator('#pickList').evaluate("el=>el.append(...[...el.children].map(c=>c.cloneNode(true)))")
+                page.locator('#pickList').evaluate("el=>el.append(...[...el.children].flatMap(c=>[c.cloneNode(true),c.cloneNode(true)]))")
                 expect(page.locator('#scrPick .pick-window')).to_have_class(re.compile('has-scroll'))
                 start = cards.first.bounding_box()
                 x,y = start['x']+90,start['y']+20
