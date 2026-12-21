@@ -1162,18 +1162,18 @@ sceneID: "br_eutteum_progress_c2_01"
 placement: {"state":"draft","kind":"progress","role":"MAIN_SERVICE_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"dawn2_1_recovery_confirmed","notes":["Piercing entry unlock precedes this post-recovery scene; explosive after research. Do not delay piercing."],"flowCandidate":"I"}
 owner: "eutteum"
 status: "proposed"
-runtimeMapping: "C2-P01 관통·작렬 해금 관련 메인 대화 후보; 실제 지급 트리거 별도"
+runtimeMapping: "C2-P01 두 비트 후보: 최초 출격 정비(관통), 귀환 정비(작렬). 실제 지급·최초 확인에 맞춰 각각 표시하고 전체를 반복 재생하지 않는다."
 event: "progress"
-condition: "NPC정착(eutteum) AND C2-P01 우락이 회복 실제 확인 이후"
+condition: "NPC정착(eutteum) AND 해당 비트의 실제 사건: 관통=새 C2 출격 정비, 작렬=구조 뒤 기록 및 실제 사용 가능. 우락이 회복 확증은 귀환 이후만."
 requiredJoins: []
 requiredSeen: []
 cycleLStars: "C2-P01; 필수 개발 서비스 소유/인연/별 무관"
 location: "마을 연구 작업대/현장 기록 열람"
-cast: ["narr","eutteum"]
+cast: ["narr","eutteum","mungchi"]
 purpose: "가설의 수정"
 conflictActionDecision: ["가설의 수정","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"현장 기록이 돌아온다. 으뜸은 기존 기술의 적용 범위를 다시 표시한다."},{"who":"eutteum","text":"전열과 군집을 동일한 문제로 취급하는 건 과도한 일반화야. 다른 목적함수에는 다른 해가 필요하지."},{"who":"eutteum","text":"관통과 작렬. 두 가지 응용 효과를 준비했어. 어느 쪽이 우월한지는 상대의 배치에 종속돼."},{"who":"narr","text":"우락이의 회복 사실을 전달받은 뒤 으뜸은 연구 계획서의 목표를 한 줄 추가한다."},{"who":"eutteum","text":"……회복 가능한 사람을 단순한 제거 대상으로 분류할 수는 없겠군. 평가 기준을 수정한다."}]
-cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
+lines: [{"who":"narr","text":"으뜸이 보급 상자 하나를 짐칸에 올린다."},{"who":"eutteum","text":"관통탄이야. 내가 만들었어. 그 뒤는 설명 안 해도 되겠지?"},{"who":"mungchi","text":"응. 상자는 내가 들게."},{"who":"narr","text":"귀환 뒤, 으뜸이 출격 기록에서 한데 몰린 적을 짚고 다른 상자를 놓는다."},{"who":"eutteum","text":"둘이 다른 문제라서 답도 두 개를 냈어. 이름은 작렬."},{"who":"narr","text":"으뜸이 회복과 미확인 사례를 다른 칸에 적는다."}]
+cue: "앞 세 줄이 관통, 뒤 세 줄이 작렬. 보상 제어 없음; 이미 보유라면 첫 보급 문구 생략."
 estimatedReadingSeconds: 34
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "전투 소유/실제 시험 출격을 가정하지 않음. 필수 해금은 스킵/재생/부재에 영향 없음. 지역 완료/기술 해금 선후는 총괄 정합."
@@ -1198,7 +1198,7 @@ location: "마을 연구 작업대/현장 기록 열람"
 cast: ["narr","eutteum"]
 purpose: "정지와 지연"
 conflictActionDecision: ["정지와 지연","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"기지에서 돌아온 시험 기록이 작업대에 펼쳐진다."},{"who":"eutteum","text":"완전 정지와 운동의 지연은 별개의 효과야. 후자만으로도 충분히 전술적 가치를 창출할 수 있지."},{"who":"eutteum","text":"빙결의 응용은 그렇게 정의하겠어. 관측되지 않은 효과는 설명에서 제외해."},{"who":"narr","text":"으뜸이 시험 결과와 예측이 달랐던 칸을 표시한다."},{"who":"eutteum","text":"이 정도 결과면 그 애는 다음 문제로 넘어갔겠지. …난 아직 이걸 끝내지 못했군."}]
+lines: [{"who":"narr","text":"나비가 시험표에서 ‘정지’에 줄을 긋고 ‘느려짐’이라고 적는다."},{"who":"eutteum","text":"……그래. 내가 ‘정지’라고 쓴 건 틀렸어."},{"who":"narr","text":"으뜸이 한 박자 있다가 자기 이름을 한 번 더 적는다."},{"who":"eutteum","text":"탄은 내가 만든 거 맞아."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 28
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -1221,10 +1221,10 @@ requiredJoins: []
 requiredSeen: []
 cycleLStars: "C2-P03; 필수 개발 서비스 소유/인연/별 무관"
 location: "마을 연구 작업대/현장 기록 열람"
-cast: ["narr","eutteum"]
+cast: ["narr","click","eutteum"]
 purpose: "관측의 경계"
 conflictActionDecision: ["관측의 경계","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"딸깍이 확인한 관측 기록이 전달된다. 으뜸은 검증되지 않은 항목을 가려 둔다."},{"who":"eutteum","text":"상관관계를 인과로 치환하면 연구의 출발점부터 오염돼. Post hoc ergo propter hoc의 오류도 경계해야지. 확인 가능한 현상만 이용한다."},{"who":"eutteum","text":"전격 효과. 인접 대상에 영향을 전달하는 가상의 응용으로 범위를 제한하겠어."},{"who":"eutteum","text":"미확인 기록은 기록 담당의 영역이야. 결과를 기다리지. 추측을 성과로 제출할 취미는 없으니까."}]
+lines: [{"who":"narr","text":"으뜸이 작업대 위 기록 두 묶음 가운데 하나를 밀어 돌려준다."},{"who":"click","text":"어? 천재가 모르는 것도 있네?"},{"who":"eutteum","text":"모르는 걸 빼고도 전격은 만들어 냈는데. 그게 천재라는 거야."},{"who":"narr","text":"으뜸이 작업대 한쪽을 비운다."},{"who":"eutteum","text":"다음 기록도 여기 놔."},{"who":"narr","text":"딸깍이 비워 둔 자리를 가리킨다."},{"who":"click","text":"이 부분 진짜 감동."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 26
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -1250,7 +1250,7 @@ location: "마을 연구 작업대/현장 기록 열람"
 cast: ["narr","eutteum"]
 purpose: "반례가 남긴 것"
 conflictActionDecision: ["반례가 남긴 것","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"숲에서 가져온 관측 기록에 으뜸이 서로 다른 시간의 변화 표시를 한다."},{"who":"eutteum","text":"순간적 변화량만 비교하면 누적 효과가 누락돼. 시간축을 포함해서 평가하겠어."},{"who":"eutteum","text":"부식 효과는 지속적인 변화라는 관점에서 사용하지. 모든 대상에 동일하게 작용한다고 가정하지는 마."},{"who":"narr","text":"으뜸이 잔재와 사람의 생환을 구분해 기록한다."},{"who":"eutteum","text":"흔적의 존재는 당사자의 생존에 대한 충분조건이 아니야. …그 반대도 함부로 단정하지 마."}]
+lines: [{"who":"narr","text":"숲에서 돌아온 뒤, 으뜸이 방금 받은 시험표를 옆으로 밀고 두 번째 시험표를 펼친다."},{"who":"eutteum","text":"첫 장만 보면 실패지. 조금 뒤에 보라고 했잖아."},{"who":"narr","text":"두 번째 표가 끝까지 펴진다."},{"who":"eutteum","text":"기다리는 시간까지 내가 맞혔어. 그 칸도 체크해."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 30
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -1273,10 +1273,10 @@ requiredJoins: []
 requiredSeen: []
 cycleLStars: "C2-P05; 필수 개발 서비스 소유/인연/별 무관"
 location: "마을 연구 작업대/현장 기록 열람"
-cast: ["narr","eutteum"]
+cast: ["narr","eutteum","newt"]
 purpose: "안전은 목적의 일부"
 conflictActionDecision: ["안전은 목적의 일부","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"영차가 검토를 마친 작업 기록을 가져온다. 으뜸이 사용 보류 항목을 그대로 남긴다."},{"who":"eutteum","text":"출력의 극대화와 목적함수의 극대화는 동치가 아니야. 운용상의 제약을 제거하면 최적해 자체가 무의미해지지."},{"who":"eutteum","text":"속사 효과는 승인된 범위에서만 제공한다. 안전 검토를 생략한 결과는 성과에 계상하지 마."},{"who":"eutteum","text":"세상을 구하기 위해 만든 기술로 구할 사람을 잃는다면, 그건 기술의 실패보다 더 근본적인 논리적 모순이야."}]
+lines: [{"who":"narr","text":"영차가 확인표를 놓는다. 으뜸이 그제야 속사탄 상자를 내놓는다."},{"who":"eutteum","text":"시험은 어제 끝났어. 내 쪽은."},{"who":"newt","text":"오늘 확인했으니까 오늘 쓰는 거야."},{"who":"narr","text":"으뜸이 상자 위 표에 오늘 날짜를 적는다."},{"who":"eutteum","text":"좋아. 정식 납품일은 오늘."},{"who":"newt","text":"그럼 오늘 퇴근도 하는 거지? 한잔해."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 31
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -1299,10 +1299,10 @@ requiredJoins: []
 requiredSeen: []
 cycleLStars: "C2-P06; 필수 개발 서비스 소유/인연/별 무관"
 location: "마을 연구 작업대/현장 기록 열람"
-cast: ["narr","eutteum"]
+cast: ["narr","bori","eutteum"]
 purpose: "SALUS: 회복"
 conflictActionDecision: ["SALUS: 회복","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"보리의 환자 관찰 기록과 으뜸의 가상 효과 검증표가 나란히 놓인다."},{"who":"eutteum","text":"보리. 회복 판정은 네 소관이야. 내가 검증할 것은 그 판정이 기술의 실제 효과와 일치하는지 여부지."},{"who":"narr","text":"으뜸이 가능 사례와 미확인 사례를 분리한다."},{"who":"eutteum","text":"치료탄이라 명명하겠어. 회복 가능성이 관측된 대상에 한정한다. 성공을 보편적으로 약속할 수는 없어."},{"who":"eutteum","text":"그 애라면 더 좋은 해를 찾아냈을지도 몰라. 하지만 지금 제출할 수 있는 해는 내가 완성해야지."}]
+lines: [{"who":"narr","text":"보리가 검증표 두 장 중 하나만 으뜸 쪽으로 돌려놓는다."},{"who":"bori","text":"회복 가능하다고 확인한 쪽만이에요."},{"who":"narr","text":"으뜸이 다른 장의 ‘보류’ 표시를 지우지 않는다."},{"who":"eutteum","text":"응. 네가 확인한 사람한테만."},{"who":"narr","text":"보리가 그 표시를 보고 치료탄 상자를 받는다."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 33
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
