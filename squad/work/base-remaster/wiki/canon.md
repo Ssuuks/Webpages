@@ -1,6 +1,6 @@
 # 숫자부대 · 설정과 공개 순서 지도
 
-[서사 정합 · 사건 타임라인과 인물 상태](narrative-continuity.md)
+[서사와 집필](guide/story.md) · [등장인물과 적](guide/characters.md) · [사건과 인물 상태](narrative-continuity.md)
 
 [조회 시작점](index.md). 이 문서로 새 설정을 확정하지 않는다. **세계에서 참인 사실**, **플레이어에게 공개된 사실**, **후보**를 분리해서 읽는다.
 
