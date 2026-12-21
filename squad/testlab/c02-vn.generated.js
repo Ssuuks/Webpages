@@ -1094,6 +1094,62 @@ export const C02_PREVIEW_REGIONS = [
             "visual": {
               "background": "p04-memorial"
             }
+          },
+          {
+            "who": "cat",
+            "text": "‘그날 근무한 안전요원을 찾습니다.’ 손님 명단에는 없는 사람이에요.",
+            "visual": {
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "이름은?",
+            "visual": {
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "번져서 안 보여요.",
+            "visual": {
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "이 사람도 누가 찾고 있었구나.",
+            "visual": {
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
           }
         ]
       }
@@ -1141,18 +1197,21 @@ export const C02_PREVIEW_REGIONS = [
             1365,
             1366,
             1367,
-            1371,
-            1372,
+            1368,
+            1369,
             1373,
             1374,
             1375,
             1376,
             1377,
             1378,
+            1379,
             1380,
             1381,
-            1382,
-            1383
+            1383,
+            1384,
+            1385,
+            1386
           ]
         },
         "frames": [
@@ -1173,6 +1232,20 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "cat",
             "text": "그런데 이 일지엔 20시 41분이 남아 있죠.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "통로 건너 발전소 제어실까지는 누가 길을 잡죠?",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -1207,6 +1280,34 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "newt",
                   "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "건너편은 공원 안에 모래 고개 정류장이 있던 데야.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "그 길이 그대로겠어?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
                   "slot": "center"
                 }
               ]
@@ -1256,7 +1357,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "cat",
-            "text": "그날 흔적이 아직 남아 있을까요?",
+            "text": "그날 흔적은 아직 남아 있을까요?",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -1270,7 +1371,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "newt",
-            "text": "통로 건너 발전소라면 섞여 있을지도 모르지.",
+            "text": "섞여 있을지도 모르지.",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -1319,6 +1420,20 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "hareuruk",
                   "art": "hareuruk",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "그 말버릇… 우리 발전소 책임자 양반이구먼.",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
                   "slot": "center"
                 }
               ]
@@ -1586,17 +1701,17 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1387,
-            1388,
-            1389,
-            1395,
-            1396,
-            1397,
+            1390,
+            1391,
+            1392,
             1398,
             1399,
             1400,
-            1404,
-            1405
+            1401,
+            1402,
+            1403,
+            1407,
+            1408
           ]
         },
         "frames": [
@@ -1852,9 +1967,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1427,
-            1429,
-            1431
+            1430,
+            1432,
+            1434
           ]
         },
         "frames": [
@@ -2120,21 +2235,21 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1437,
-            1438,
-            1439,
             1440,
             1441,
+            1442,
             1443,
             1444,
-            1445,
             1446,
             1447,
             1448,
             1449,
             1450,
             1451,
-            1452
+            1452,
+            1453,
+            1454,
+            1455
           ]
         },
         "frames": [
@@ -2519,9 +2634,6 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1456,
-            1457,
-            1458,
             1459,
             1460,
             1461,
@@ -2529,7 +2641,10 @@ export const C02_PREVIEW_REGIONS = [
             1463,
             1464,
             1465,
-            1466
+            1466,
+            1467,
+            1468,
+            1469
           ]
         },
         "frames": [
@@ -2654,7 +2769,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "mungchi",
-            "text": "……너도 누가 찾고 있었겠네.",
+            "text": "……숲에 붙어 있던 그 전단, 너를 찾던 거였구나.",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -2809,14 +2924,29 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1509,
-            1510,
             1511,
             1512,
-            1513
+            1513,
+            1514,
+            1515,
+            1516
           ]
         },
         "frames": [
+          {
+            "who": "chief",
+            "text": "본사 서류 얘기, 남은 건 내 입으로 해야겄어.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
           {
             "who": "chief",
             "text": "그날 출구를 닫으라 한 사람이 나여.",
@@ -2967,10 +3097,10 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1486,
-            1487,
-            1488,
-            1489
+            1489,
+            1490,
+            1491,
+            1492
           ]
         },
         "frames": [
@@ -3054,15 +3184,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1523,
-            1524,
-            1525,
             1526,
             1527,
             1528,
-            1493,
             1529,
-            1531
+            1530,
+            1531,
+            1496,
+            1532,
+            1534
           ]
         },
         "frames": [
