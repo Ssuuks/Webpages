@@ -41,6 +41,9 @@ export const C02_VN_PLAN = {
       authored(0,'narr'), authored(1,'click'), authored(2,'click'), authored(4,'click'),
       authored(5,'click'), authored(6,'click'),
     ]),
+    castScene('eutteum','br_eutteum_progress_c2_01','으뜸의 속사탄','safeReturn','br_click_discover','town-hq',[
+      authored(1,'eutteum'), authored(2,'mungchi'), authored(3,'eutteum'),
+    ]),
     castScene('click','br_click_settle','우리 동네 좋다','safeReturn','br_click_discover','town-plaza',[
       authored(0,'narr'), authored(1,'click'), authored(4,'narr'), authored(5,'click'),
     ]),
@@ -58,6 +61,9 @@ export const C02_VN_PLAN = {
       f('3. 대표 대사 후보:',2,'nabi'),
       f('4. 보리가 생존을 확인하고','보리가 생존을 확인하고 부대가 마을로 이송한다.','narr'),
       f('4. 보리가 생존을 확인하고','기존 보건소에서 장기 요양.','narr','town-plaza'),
+    ]),
+    castScene('eutteum','br_eutteum_progress_c2_02','으뜸의 빙결탄','safeReturn','dawn2_2','town-hq',[
+      authored(0,'eutteum'), authored(2,'nabi'), authored(3,'eutteum'),
     ]),
   ]),
   'C02-P03': region('버섯 숲','forest',15,[['acid','부식탄'],['relics','원정 유물 소개']],[
@@ -103,6 +109,9 @@ export const C02_VN_PLAN = {
       f('쪽지: “경위서에 쓴',0,'cat'), f('모루: “근데 전기가',0,'fox'),
       f('영차: “그건 여기 기록으론',0,'newt'), f('쪽지: “손님들을 어떻게',0,'cat'),
       f('쪽지: “그 도장,',0,'cat','town-plaza'), f('영차: “숨기면',0,'newt','town-plaza'),
+    ]),
+    castScene('eutteum','br_eutteum_progress_c2_05','으뜸의 작렬탄','safeReturn','c02p04_evidence','town-hq',[
+      authored(0,'eutteum'), authored(1,'newt'), authored(2,'eutteum'),
     ]),
   ]),
   'C02-P05': region('무너진 도시','city',15,[['shock','전격탄'],['research','연구소'],['mortar','박격포 (기존 방어시설 · 신규 해금 아님)']],[

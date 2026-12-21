@@ -137,3 +137,29 @@ test('P02 frost subject is a single actual BR roadside foe, not more enemies or 
   assert.equal(stage.foes.filter(f=>f.def==='bfoe:ice').length,1);
   assert.ok(stage.foes.find(f=>f.def==='bfoe:ice').z<stage.arenaZ);
 });
+
+test('C02 completion ranks above arriving at L90 without admitting a third campaign',async()=>{
+  const {campaignReach,endedCycles,maxCycle}=await import('../../assets/store.js');
+  const {appCatalog}=await import('../../assets/app/catalog.js');
+  const {createGame,legacyView,validGame}=await import('../../assets/app/game.js');
+  const {levelValid,reduceProgress}=await import('../../assets/domain/progress.js');
+  const game=structuredClone(createGame(appCatalog));
+  const p=game.progress;
+  p.maxL=116;
+  p.endSeen=1;
+  p.cyc[2]={maxL:90,cur:90,stars:{},best:{},fails:{},roll:{}};
+  const before=campaignReach(p);
+  assert.deepEqual(before,{cycle:2,level:90,complete:false,rank:2090});
+  p.cyc[2].maxL=91;
+  assert.ok(validGame(appCatalog,game));
+  const view=legacyView(appCatalog,game);
+  assert.equal(endedCycles(p),2);
+  assert.equal(maxCycle(p),2);
+  assert.equal(view.cyc[3],undefined);
+  assert.deepEqual(campaignReach(view),{cycle:2,level:90,complete:true,rank:2091});
+  assert.equal(levelValid(p,2,90),true);
+  assert.equal(levelValid(p,2,91),false);
+  assert.equal(levelValid(p,3,1),false);
+  assert.equal(reduceProgress(p,{type:'select-cycle',cycle:3}).ok,false);
+  assert.equal(reduceProgress(p,{type:'select-cycle',cycle:1}).ok,true);
+});

@@ -1276,7 +1276,7 @@ location: "마을 연구 작업대/현장 기록 열람"
 cast: ["narr","eutteum","newt"]
 purpose: "안전은 목적의 일부"
 conflictActionDecision: ["안전은 목적의 일부","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"협곡에서 만난 그 큰 놈 기억나? 그 녀석 연구해서 새 탄을 만들었어. 이름은 작렬탄!"},{"who":"newt","text":"확인 끝났어. 이제 이 탄도 출격에 가져갈 수 있어."},{"who":"eutteum","text":"그럼 ‘으뜸이 또 해냈다’고 적어도 돼?"}]
+lines: [{"who":"eutteum","text":"협곡에서 만난 그 큰 놈 기억나? 그 녀석을 연구해 보니까 작렬탄이 딱이야. 덩치 큰 적한테 써 봐!"},{"who":"newt","text":"시험 끝났어. 작렬탄 챙겨 가도 돼."},{"who":"eutteum","text":"그럼 ‘으뜸이 또 해냈다’고 적어도 돼?"}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 31
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."

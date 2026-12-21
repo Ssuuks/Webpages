@@ -661,6 +661,90 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
+        "id": "br_eutteum_progress_c2_01",
+        "title": "으뜸의 속사탄",
+        "phase": "safeReturn",
+        "after": "br_click_discover",
+        "source": {
+          "path": "work/base-remaster/cast/eutteum.md",
+          "lines": [
+            1175
+          ]
+        },
+        "frames": [
+          {
+            "who": "eutteum",
+            "text": "다음엔 더 강한 놈들이 나올 거잖아.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "너희가 터무니없이 약해서 속사탄도 준비했어.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "그럼 이것도 공짜지?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "우리가 약해서 주는 거니까.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "……한 상자만 가져가.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
         "id": "br_click_settle",
         "title": "우리 동네 좋다",
         "phase": "safeReturn",
@@ -909,6 +993,104 @@ export const C02_PREVIEW_REGIONS = [
             "text": "기존 보건소에서 장기 요양.",
             "visual": {
               "background": "town-plaza"
+            }
+          }
+        ]
+      },
+      {
+        "id": "br_eutteum_progress_c2_02",
+        "title": "으뜸의 빙결탄",
+        "phase": "safeReturn",
+        "after": "dawn2_2",
+        "source": {
+          "path": "work/base-remaster/cast/eutteum.md",
+          "lines": [
+            1201
+          ]
+        },
+        "frames": [
+          {
+            "who": "eutteum",
+            "text": "기지에서 만난 빙결 좀비 있지?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "그 녀석을 연구해서 빙결탄을 만들었어.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "nabi",
+            "text": "멈추진 않았어.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "nabi",
+                  "art": "nabi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "맞아.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "내가 틀렸어.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "……만든 사람도 적어 줄래?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
             }
           }
         ]
@@ -2080,6 +2262,104 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "newt",
                   "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "br_eutteum_progress_c2_05",
+        "title": "으뜸의 작렬탄",
+        "phase": "safeReturn",
+        "after": "c02p04_evidence",
+        "source": {
+          "path": "work/base-remaster/cast/eutteum.md",
+          "lines": [
+            1279
+          ]
+        },
+        "frames": [
+          {
+            "who": "eutteum",
+            "text": "협곡에서 만난 그 큰 놈 기억나?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "그 녀석을 연구해 보니까 작렬탄이 딱이야.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "덩치 큰 적한테 써 봐!",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "시험 끝났어.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "작렬탄 챙겨 가도 돼.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "그럼 ‘으뜸이 또 해냈다’고 적어도 돼?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
                   "slot": "center"
                 }
               ]

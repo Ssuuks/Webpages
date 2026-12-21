@@ -48,6 +48,9 @@ with sync_playwright() as pw:
           throw Error('Missing authored card before sortie '+L);
         await win(2,L);
         if([15,25,40,55,70].includes(L))await drain({kind:'after',safeVillage:true},'return-'+L);
+        const reaction={15:'br_eutteum_progress_c2_01',25:'br_eutteum_progress_c2_02',55:'br_eutteum_progress_c2_05',70:'br_eutteum_progress_c2_03'}[L];
+        if(reaction&&!a.game().scene.history['narrative-scene:'+reaction]?.skipped)
+          throw Error('Missing regional research reaction after stage '+L);
       }
       for(const {token} of pendingAcquisitions(a.view()))await owner('N03',{type:'ack-acquisition',token,chooseLead:false});
       for(const id of ['start','fire']){
@@ -57,6 +60,7 @@ with sync_playwright() as pw:
         }
       }
       if(a.game().roster.members['mate:mungchi'])await owner('M02',{type:'set-lead',id:'mate:mungchi'});
+      if(!a.game().scene.history['narrative-scene:br_click_discover']?.skipped)throw Error('Missing Click NPC appearance after P01');
       if(a.game().roster.members['mate:eutteum'])throw Error('Eutteum the NPC must not be granted before the ending');
       if(a.game().roster.members['mate:click'])throw Error('Click must not be granted before all actual stages are cleared');
       if(!a.game().scene.history['narrative-scene:chief56'])throw Error('Missing prior finale entry scene');
@@ -93,6 +97,13 @@ with sync_playwright() as pw:
     p.locator('#storyVN [data-vn=skip]').tap()
     expect(p.locator('#scrEnding')).to_be_visible(timeout=20000)
     assert p.evaluate("window.__squad.data.endSeen")==2
+    expect(p.locator('#endNext')).to_have_text('마을로')
+    p.locator('#endNext').tap()
+    p.locator('#btnTownMenu').tap()
+    p.locator('#btnSet').tap()
+    p.locator('#bkMake').tap()
+    expect(p.locator('#bkSummary')).to_contain_text('2장 완료')
+    assert '3회차' not in p.locator('#bkSummary').inner_text()
     assert p.evaluate("!!window.__squad.app.game().roster.members['mate:eutteum']")
     assert p.evaluate("!!window.__squad.app.game().roster.members['mate:click']")== (result['p']['stars']['90']==3)
     p.reload(wait_until='domcontentloaded')
@@ -102,3 +113,6 @@ with sync_playwright() as pw:
     assert p.evaluate("!!window.__squad.app.game().roster.members['mate:click']")== (result['p']['stars']['90']==3)
     print('PASS: actual L90, corrosion, N01 ending, both grant conditions and reload.',result['p']['stars']['90'],result['n'])
     assert not errors,errors
+    p.wait_for_load_state('networkidle')
+    ctx.close()
+    browser.close()

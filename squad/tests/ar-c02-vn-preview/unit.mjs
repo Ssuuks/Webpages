@@ -165,3 +165,22 @@ test('P05 unlock reactions reuse authored lines, follow the records, and do not 
     assert.doesNotMatch(text(s.id),/박격포/);
   }
 });
+
+test('Eutteum introduces applicable research after the matching region, without a new combat or unlock gate',()=>{
+  for(const [id,L,after,ammo] of [
+    ['br_eutteum_progress_c2_01',15,'br_click_discover','속사탄'],
+    ['br_eutteum_progress_c2_02',25,'dawn2_2','빙결탄'],
+    ['br_eutteum_progress_c2_05',55,'c02p04_evidence','작렬탄'],
+  ]){
+    const scene=byId(id);
+    assert.equal(scene.after,after);
+    assert.equal(scene.source.path,'work/base-remaster/cast/eutteum.md');
+    assert.ok(scene.frames.some(f=>f.who==='eutteum'&&f.text.includes(ammo)));
+    const def=publishedCatalog.require('narrative-scene','narrative-scene:'+id).data;
+    assert.equal(def.trigger,'after');
+    assert.deepEqual(def.condition.children.map(x=>[x.metric.kind,x.value]),[['trigger-cycle',2],['max-cleared-level',L]]);
+  }
+  assert.equal(byId('c02p02_relay').after,'br_click_discover');
+  assert.equal(byId('c02p03_approach').after,'dawn2_2');
+  assert.equal(byId('c02p05_hq_approach').after,'c02p04_evidence');
+});

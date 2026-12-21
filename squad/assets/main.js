@@ -14,7 +14,7 @@ import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
 import { createMusic } from './music.js';
 import {
   defaults, UPGRADES, upgCost, totalStars,
-  prog, endedCycles, maxCycle, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, cycLevels, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, chapterUnlocks, slotFloor, ammoOpenOf, ammoChapter, chapterEnds,
+  prog, endedCycles, maxCycle, campaignReach, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, cycLevels, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, chapterUnlocks, slotFloor, ammoOpenOf, ammoChapter, chapterEnds,
 } from './store.js';
 import { loadRaidOutbox as loadRaidSettlement, stageRaidOutbox, clearRaidOutbox as clearRaidSettlement } from './save.js';   // 방어전 종료 사실 보관함(정본 아님 · 재시도용)
 import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES, ISOLATED_PROFILE } from './app/product.js';
@@ -1864,9 +1864,13 @@ async function openBackup(kind) {
 }
 function heroCount(d) { return Object.keys((d.heroes && d.heroes.lv) || {}).length; }
 /* 어디까지 왔나: '레벨 12' 또는 '2회차 레벨 12' */
-function reachText(d) { const c = maxCycle(d); const m = Math.min(cycLevels(c), prog(d, c).maxL); return c > 1 ? `${cycName(c)} 레벨 ${m}` : `레벨 ${m}`; }
+function reachText(d) {
+  const {cycle, level, complete} = campaignReach(d);
+  if(complete)return `${cycle}장 완료`;
+  return cycle > 1 ? `${cycName(cycle)} 레벨 ${level}` : `레벨 ${level}`;
+}
 /* 진행을 한 수로(가져오기 비교용): 회차가 높을수록, 그 안에서는 레벨이 높을수록 */
-const reachRank = (d) => maxCycle(d) * 1000 + Math.min(cycLevels(maxCycle(d)), prog(d, maxCycle(d)).maxL);
+const reachRank = (d) => campaignReach(d).rank;
 function cmpRow(label, a, b) { return `<tr><td>${label}</td><td>${a}</td><td>${b}</td></tr>`; }
 async function checkImport() {
   $('bkErr').textContent = '';

@@ -23,7 +23,7 @@ const terms={receipt:false,par:100,support:false,coinPct:30,joyPct:10,coinMultip
 const walletDeltas=plan=>plan.steps.filter(s=>s.owner==='M04').flatMap(s=>s.command.changes);
 const sum=(changes,id)=>changes.filter(x=>x.id===id).reduce((n,x)=>n+x.delta,0);
 test('M01 campaign reward vectors equal legacy star, coin, first-part and joy policies',()=>{
- for(const c of [1,2,3])for(const L of [1,5,10,30,60])for(const outcome of ['won','lost'])for(const support of [true,false]){
+ for(const c of [1,2])for(const L of [1,5,10,30,60])for(const outcome of ['won','lost'])for(const support of [true,false]){
   const p=level(c,L),f=campaign(c,L,outcome),ctx={...terms,support},before=structuredClone(p);
   const a=must(planCampaignSettlement(p,f,ctx));
   const won=outcome==='won',lv={L,cycle:c,tag:f.tag};
@@ -39,6 +39,9 @@ test('M01 campaign reward vectors equal legacy star, coin, first-part and joy po
   assert.ok(order.indexOf('M03:record-settle')<order.indexOf('M01:replace-progress'));
   assert.ok(order.indexOf('M03:sync-defense')<order.indexOf('M05:campaign-finished'));
  }
+});
+test('M01 does not settle a third campaign after C02',()=>{
+ assert.deepEqual(planCampaignSettlement(level(3,1),campaign(3,1),terms),{ok:false,code:'LOCKED_LEVEL'});
 });
 test('corrosion notification skips the C1 160-star milestone and fires once after C02-P03',()=>{
  const c1=level(1,54);

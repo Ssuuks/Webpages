@@ -70,6 +70,7 @@ export function defaults() {
 export const CYCLE_LEVELS = C1_LEVELS;   // BT-C: 1회차 115판(c1.js)
 /* C01 115, C02 90 (the final arena is release-gated); legacy patrol remains 60. */
 export const CYC_LEVELS = 60;
+export const LAST_CAMPAIGN_CYCLE = 2;
 export const cycLevels = (c) => (c <= 1 ? C1_LEVELS : c===2?C02_LEVELS:CYC_LEVELS);
 const newProg = () => ({ maxL: 1, cur: 1, stars: {}, best: {}, fails: {} });
 /* 회차 c의 진행 { maxL, cur, stars, best, fails } — 1회차는 저장 그 자체(옛 필드), 2회차부터는 data.cyc[c](없으면 만든다) */
@@ -82,11 +83,18 @@ export function prog(d, c = d.cycle) {
 /* 끝낸(엔딩을 본 것으로 치는) 가장 높은 회차. 예전에 L60을 넘긴 저장(maxL > 60)은 1회차를 끝낸 것 */
 export function endedCycles(d) {
   let c = 0;
-  while ((c === 0 ? d.maxL : d.cyc && d.cyc[c + 1] ? d.cyc[c + 1].maxL : 0) > cycLevels(c + 1)) c++;
+  while (c < LAST_CAMPAIGN_CYCLE && (c === 0 ? d.maxL : d.cyc && d.cyc[c + 1] ? d.cyc[c + 1].maxL : 0) > cycLevels(c + 1)) c++;
   return c;
 }
 /* 열린 가장 높은 회차 */
-export const maxCycle = (d) => endedCycles(d) + 1;
+export const maxCycle = (d) => Math.min(LAST_CAMPAIGN_CYCLE, endedCycles(d) + 1);
+/** Keep the completion marker (last stage + 1) distinguishable from arriving at the last stage. */
+export function campaignReach(d) {
+  const cycle = maxCycle(d), last = cycLevels(cycle);
+  const maxL = cycle === 1 ? d.maxL : d.cyc?.[cycle]?.maxL ?? 1;
+  const complete = maxL > last;
+  return { cycle, level: Math.min(last, maxL), complete, rank: cycle * 1000 + Math.min(last + 1, maxL) };
+}
 /* 무한모드 빌드의 해금(단계 해금 기획서 1절). 여는 조건은 모두 이미 저장하는 것(엔딩·무한모드 기록·회차)이라 새 진행 화폐는 없다.
    선형 단계 unl(만든 단계 stageMax = core.CARD.stageMax까지):
      1: 1회차 엔딩(무한모드와 함께) → 보스 뒤 3택 1
@@ -220,7 +228,7 @@ export function normalize(o) {
   }
   // 회차 진행: 앞 회차를 끝낸 데까지만 읽는다
   const src = o.cyc && typeof o.cyc === 'object' ? o.cyc : {};
-  for (let c = 2; src[c] && typeof src[c] === 'object' && endedCycles(out) >= c - 1; c++) {
+  for (let c = 2; c <= LAST_CAMPAIGN_CYCLE && src[c] && typeof src[c] === 'object' && endedCycles(out) >= c - 1; c++) {
     const p = src[c];
     const q = { maxL: clampInt(p.maxL, 1, cycLevels(c) + 1), cur: 1, stars: { ...(p.stars || {}) }, best: { ...(p.best || {}) }, fails: { ...(p.fails || {}) } };
     if (p.roll && typeof p.roll === 'object') q.roll = fixRoll(p.roll);   // 주민 명부(2회차부터 — 쓴 적이 있을 때만 생긴다)
