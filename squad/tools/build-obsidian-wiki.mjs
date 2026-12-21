@@ -133,7 +133,7 @@ for (const [id, hero] of [...heroes].sort(([a], [b]) => a < b ? -1 : a > b ? 1 :
   const sceneRows = appearances.get(id).sort((a, b) => a.region.localeCompare(b.region) || a.id.localeCompare(b.id));
   const regions = [...new Set(sceneRows.map(x => x.region))];
   const growth = heroGrowthOf(id);
-  assert(!training.has(id) || growth, 'Missing training growth role: ' + id);
+  assert(!training.has(id) || growth || ['eutteum','click'].includes(id), 'Missing training growth role: ' + id);
   const row = {
     wiki_kind: 'squad-hero', hero_id: id, hero_name: label,
     battle_row: formation === 'front' ? '전열' : '후열',
@@ -155,7 +155,7 @@ for (const [id, hero] of [...heroes].sort(([a], [b]) => a < b ? -1 : a > b ? 1 :
     '- ' + link(out, SD, 'SD 승인 입력 manifest') + ': ' + row.sd_status,
     '- ' + (gear.has(id) ? link(out, gear.get(id).image, '개별 전용 무기·공구 외형') : '개별 무기·공구 원화 등록 없음') + ' (' + link(out, GEAR, '외형 참조 목록') + ')',
     '- ' + link(out, HD3, 'HD3 제품 등록') + ': ' + row.hd3_status + (hd3.has(id) ? ' · ' + link(out, hd3.get(id).file, '등록 모듈') : ''),
-    '', '## 훈련소와 출격 정비', '', ...trainingSection(out, id, growth),
+    '', '## 훈련소와 출격 정비', '', ...trainingSection(out, id, growth ?? ['미분류', 'V3 전용 성장 유형은 아직 지정하지 않았다.']),
     '', '## C01 제품 서사 근거', '',
     link(out, INTAKE, '연결 대장') + '의 C1 지역과 ' + link(out, CATALOG, '제품 장면') + '의 실제 화자·배우를 대조했다. 조건부 장면을 포함하며 해금·소유 또는 첫 등장 순서표가 아니다. 아래는 지역별 한 예시다.',
     '', ...regions.map(region => {

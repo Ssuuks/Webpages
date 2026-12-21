@@ -1,3 +1,5 @@
+import {c02RegionAt} from './c02.js';
+import {progressOnlyJoin} from './catalog/roster-legacy-data.js';
 /* 동료 · 덱 · 성 · 신호 · 공명 · 무전탑 호출(STORY.md 4 · 5 · 8.3 — PLAN.md 단계 3). DOM 없는 셈만 — 화면은 matesview.js.
    저장 칸: d.mates[id] = { lv, star, sig, res } · d.deck = { lead, sup } · d.parts · d.call = { pity, pick, packDay, packN } (store.js가 채운다).
    뽑기 난수는 판 밖(rnd 함수를 받는다) — 판의 결정성과 상관없다. 확률은 화면에 그대로 적는다 */
@@ -9,10 +11,11 @@ import { recordAcquisition } from './brstate.js';
 
 /* 현재 캠페인 보상 계약(B11). 측정을 위한 추출이며 지급 조건/수치 변경 없음. */
 export const campaignParts = ({ paid, won, cycle, L, prevStars }) =>
-  paid && won && cycle >= 2 && L % 10 === 0 && !prevStars ? CALL.egg : 0;   // 2회차부터는 10판 장 그대로
+  paid && won && cycle >= 2 && (cycle===2?c02RegionAt(L)?.end===L:L%10===0) && !prevStars ? CALL.egg : 0;   // 2회차부터는 10판 장 그대로
 
 export const mateOf = (d, id) => (d.mates && d.mates[id]) || null;
 export const joined = (d, id) => !!mateOf(d, id);
+export const radioMemberIds=d=>MATE_IDS.filter(id=>!progressOnlyJoin(MATES[id].join.type)||!!(d&&joined(d,id)));
 /* 지금 그 자리에 나갈 수 있나(키트가 있고 합류했다) — 대장은 레벨도 있어야 한다 */
 export const canLead = (d, id) => !!(MATES[id] && MATES[id].lead && HEROES[id] && joined(d, id) && heroLvOf(d, id) > 0);
 export const canSup = (d, id) => !!(MATES[id] && MATES[id].sup && PETS[id] && joined(d, id));
@@ -43,7 +46,7 @@ export function stepUp(d, id) {
 
 /* 신호 받기: 합류하지 않은 동료면 1성으로 둔다(호출은 1회차 엔딩부터라 보통은 모두 합류했다). first = 그 동료의 신호를 처음 받았다(한 줄 대사 — d.tips) */
 export function addSig(d, id, n, source = 'signal') {
-  if (!MATES[id] || !(n > 0)) return { first: false };
+  if (!MATES[id] || !(n > 0) || progressOnlyJoin(MATES[id].join.type) && !joined(d,id)) return { first: false };
   if (!d.mates[id]) { d.mates[id] = { lv: 1, star: 1, sig: 0, res: 0 }; recordAcquisition(d, id, source); }
   d.mates[id].sig += n;
   const k = 'sig_' + id, first = !d.tips[k];
@@ -57,7 +60,8 @@ export function callOnce(d, rnd = Math.random) {
   if ((d.parts | 0) < CALL.parts) return null;
   d.parts -= CALL.parts;
   partsEvent(d, 'call', -CALL.parts);
-  const id = MATE_IDS[Math.min(MATE_IDS.length - 1, Math.floor(rnd() * MATE_IDS.length))];
+  const ids=radioMemberIds(d);
+  const id = ids[Math.min(ids.length - 1, Math.floor(rnd() * ids.length))];
   const { first } = addSig(d, id, CALL.sig, 'call');
   d.call.pity = (d.call.pity | 0) + 1;
   let pick = 0;
@@ -80,12 +84,12 @@ export function callMany(d, n, rnd = Math.random) {
 /* 쌓인 고르는 신호를 동료 하나에게 준다(n개, 가진 만큼) */
 export function givePick(d, id, n = d.call.pick) {
   const k = Math.min(d.call.pick | 0, Math.max(0, n | 0));
-  if (!k || !MATES[id]) return null;
+  if (!k || !MATES[id] || progressOnlyJoin(MATES[id].join.type) && !joined(d,id)) return null;
   d.call.pick -= k;
   return { n: k, ...addSig(d, id, k, 'pick') };
 }
 /* 호출 확률(화면에 적는다) — 아홉 가운데 하나 */
-export const callOdds = () => 1 / MATE_IDS.length;
+export const callOdds = d => 1 / radioMemberIds(d).length;
 
 /* 부품 꾸러미(STORY.md 5.2 — 알 사기 자리): 코인 CALL.pack.coins → 부품 CALL.pack.parts, 출격 1번(마을의 하루 town.day)마다 CALL.pack.per번 */
 export const packLeft = (d) => CALL.pack.per - ((d.call.packDay === (d.town.day | 0)) ? d.call.packN | 0 : 0);

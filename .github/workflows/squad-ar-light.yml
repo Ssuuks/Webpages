@@ -6,6 +6,8 @@ on:
       - 'squad/work/base-remaster/cast/*.md'
       - 'squad/work/base-remaster/narrative-intake.json'
       - 'squad/tools/build-narrative.mjs'
+      - 'squad/tools/build-c02-vn.mjs'
+      - 'squad/work/base-remaster/c02-vn-preview-plan.js'
       - 'squad/assets/**/*.js'
       - 'squad/assets/**/*.mjs'
       - 'squad/tests/**/*.js'
@@ -57,6 +59,8 @@ jobs:
           printf 'Syntax checked: %s file(s)\n' "$count" >> "$GITHUB_STEP_SUMMARY"
       - name: Approved MD to runtime narrative drift check
         run: node --experimental-default-type=module squad/tools/build-narrative.mjs --check
+      - name: C02 authored scenes and region drift check
+        run: node squad/tools/build-c02-vn.mjs --check
       - name: Core import smoke
         run: node --experimental-default-type=module --input-type=module -e 'await import("./squad/assets/core.js")'
       - name: Fast AR package unit and import contracts

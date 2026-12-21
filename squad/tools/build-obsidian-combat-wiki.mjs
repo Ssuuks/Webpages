@@ -52,7 +52,8 @@ for (const item of battle.filter(x => accepted.has(x.namespace)).sort((a, b) => 
   const pixels = spriteRows.filter(x => x.id === id && (ns === 'bboss' ? x.group.startsWith('boss-') : x.group === 'enemy'));
   required(pixels.length < 2, 'Multiple native sprite records: ' + item.id);
   const [sprite] = pixels;
-  const status = group === '전투 오브젝트' ? '별도 렌더 경로' :
+  const procedural = id==='last-parade';
+  const status = procedural ? '기존 코드 도트' : group === '전투 오브젝트' ? '별도 렌더 경로' :
     !sprite ? 'HD3 등록 없음' : sprite.hold ? 'HD3 보류' : 'HD3 등록';
   const row = {
     wiki_kind: 'squad-combat', battle_id: item.id, display_name: named.get(alias) ?? d.label,
@@ -68,7 +69,7 @@ for (const item of battle.filter(x => accepted.has(x.namespace)).sort((a, b) => 
     '- ' + see(file, data, '제품 전투 카탈로그') + ': ' + item.id + (ids.length ? ' · 연결 키 ' + ids.join(', ') : ''),
     '- ' + see(file, aliasBoard, '기존 적 작업판') + '은 탐색용. 실제 수치·등급·행동은 카탈로그에서 확인.',
     '- ' + see(file, art, 'HD3 등록') + ': ' + status +
-      (sprite ? ' · ' + see(file, 'squad/assets/pix/native-actors/' + sprite.file, '등록 파일') : '') +
+      (sprite ? ' · ' + see(file, 'squad/assets/pix/native-actors/' + sprite.file, '등록 파일') : procedural ? ' · ' + see(file, 'squad/assets/pix/bosses.js', '퍼레이드 차 코드 도트') : '') +
       ' · ' + see(file, render, '표시 코드') + '. 등록은 해당 판 출현·로딩 성공·전용 동작까지 보장하지 않는다.',
     ...(['bboss:desert','bboss:desert-king'].includes(item.id) ? ['- ' + see(file, wiki + '/urak.md', '우락이 설정·서사·아트 연결 지도')] : []),
     '', see(file, wiki + '/engine.md', '엔진 상태 지도'), '',

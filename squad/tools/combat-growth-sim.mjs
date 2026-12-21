@@ -6,6 +6,7 @@ import {biomeOf} from '../assets/roster.js';
 import {createProductBattleContent} from '../assets/battle/product.js';
 import {createCampaignSession, restoreCampaignSession, mainStoryLevel, stageRouteFingerprint} from '../assets/battle/campaign-session.js';
 import {WORLD_UNIT_MM} from '../assets/battle/growth.js';
+import {C02_LEVELS} from '../assets/c02.js';
 import {GROWTH_V3_CAMPAIGN_END, P01_END, isC1NamedEncounter, worldEnd} from '../assets/c1.js';
 
 // Named encounters and region kings (P01 5·10·15, P02 20·25·30·35) are story anchors, never recipe variants.
@@ -209,7 +210,9 @@ function foeTraceSummary(authored, rows){
 // options.stageRoutes: a route table read through the product's mainStoryLevel (the same path a sortie uses).
 // options.skillTiming: compare the old fire-on-ready bot with the product contextual option or no press.
 export async function runTrial(spec, content=undefined, preparedLevel=undefined, options={}){
-  const stageId=integer(spec.stageId,1,GROWTH_V3_CAMPAIGN_END,'stageId');
+  const chapter=options.campaignChapter??1;
+  if(chapter!==1&&chapter!==2)throw new RangeError('unknown simulation chapter');
+  const stageId=integer(spec.stageId,1,chapter===2?C02_LEVELS:GROWTH_V3_CAMPAIGN_END,'stageId');
   const {policy='greedy',maxTicks=9500,growthV3=true,loadout={},restoreTick=170,traceFoes=true}=spec;
   if(typeof traceFoes!=='boolean')throw new RangeError('traceFoes must be boolean');
   const traces=[];
@@ -221,13 +224,13 @@ export async function runTrial(spec, content=undefined, preparedLevel=undefined,
   const standardHero=hero===null || (hero.lv===1 && (hero.id==='mungchi' && stageId>=2 || hero.id==='fox' && stageId>=6));
   if(!experimental&&(start!==12||fire!==0||!standardHero||supports.length||specials.length||weapon!=='rifle'||ammo))
     throw new RangeError('outside conservative P01 loadout: explicitly set loadout.experimental');
-  if(preparedLevel!==undefined && (preparedLevel.L!==stageId||(preparedLevel.cycle??1)!==1))
-    throw new RangeError('prepared candidate must match the P01 stage');
+  if((chapter===2&&!preparedLevel?.battleProfile)||preparedLevel!==undefined&&(preparedLevel.L!==stageId||(preparedLevel.cycle??1)!==chapter))
+    throw new RangeError('prepared candidate must match the stage and chapter');
   const authored=preparedLevel===undefined?makeCandidate(prepareLevel(stageId),spec):plainClone(preparedLevel);
   // The bot, the report and the battle all read the routed level when an approved/simulated route applies.
   const level=mainStoryLevel(authored,{growthV3,...(options.stageRoutes?{routes:options.stageRoutes}:{})});
   content??=await createProductBattleContent();
-  let s=createCampaignSession({content,level,runId:`cg07:${stageId}:${level.seed}:${spec.variant??'base'}`,biome:biomeOf(stageId).id,
+  let s=createCampaignSession({content,level,runId:`cg07:${stageId}:${level.seed}:${spec.variant??'base'}`,biome:level.mapId??biomeOf(stageId).id,
     bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon,growthV3,traceFoes,...(ammo?{ammo:[{id:ammo}]}:{}),...(hero?{hero}:{}),supports,specials,
     ...(options.stageRoutes?{stageRoutes:options.stageRoutes}:{})});
   let arenaAt=null,stagger=0,peakActive=0,restored=false,lastLoss=null,lowest=Infinity,heroActivations=0,heroWasted=0,heroIdleTicks=0;

@@ -30,7 +30,7 @@
 
 [HD3 제품 연결 지도: C01 115판 보스, 병력·적·필드·상태 전환](hd3-product-links.md)
 
-[전투 객체별 조회: 무기·탄종·특수병·성장](guide/armory.md) · [영웅·적·보스](guide/characters.md) · [HD3 제품 연결: 실제 배치와 화면](hd3-product-links.md)
+[전투 객체별 조회: 무기·탄종·특수병·성장](guide/armory.md) · [영웅·적·보스](guide/characters.md) · [HD3 제품 연결: 실제 배치와 화면](hd3-product-links.md) · [맵 특성·출격 브리핑](guide/map-briefing.md)
 
 | 단계 | 어디서 확인하나 |
 | --- | --- |

@@ -31,7 +31,7 @@ export const stageRouteApprovalId = (routedFingerprint, scope) => hash(routedFin
 /** Main-story level for a sortie: the approved route when this sortie reads it, otherwise the level unchanged.
  *  The simulator passes its own `routes` table through this same function. */
 export function mainStoryLevel(level,{kind='campaign',growthV3=false,routes=STAGE_ROUTES}={}) {
-  if (kind!=='campaign') return level;
+  if (kind!=='campaign'||level.battleProfile) return level;
   const route=routes[stageRouteKey(level.L,level.cycle)];
   if (!route||typeof route!=='object'||!STAGE_ROUTE_SCOPES.includes(route.scope)||(route.scope==='growthV3'&&!growthV3)) return level;
   if (!route.patch||typeof route.patch!=='object'||Array.isArray(route.patch)) return level; // damaged data is never read
@@ -182,9 +182,10 @@ export const GROWTH_CAMPAIGN_REFERENCE = 0.7;
 export const GROWTH_CAMPAIGN_PAR_CAP = 150;
 export const campaignGrowthReference = par => Math.max(1,Math.round(Math.min(par,GROWTH_CAMPAIGN_PAR_CAP)*GROWTH_CAMPAIGN_REFERENCE));
 export function createCampaignSession({content,level,runId,kind='campaign',biome,bossGap,star3Troops,growthV3=false,
-  start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N,traceFoes=false,stageRoutes=STAGE_ROUTES,battleProfile}) {
+  start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N,traceFoes=false,stageRoutes=STAGE_ROUTES,battleProfile=level.battleProfile}) {
   if (!kinds.has(kind)||!Number.isFinite(bossGap)||bossGap<=0||!Number.isSafeInteger(fire)||fire<0)
     throw new TypeError('Invalid campaign launch metadata');
+  if(battleProfile && (typeof battleProfile.bossId!=='string'||!battleProfile.bossId))throw new TypeError('Invalid campaign battle profile');
   level=mainStoryLevel(level,{kind,growthV3,routes:stageRoutes});
   const {stage,rewards}=projectCampaignStage(content,level);
   const pilot = !battleProfile && growthV3 && kind==='campaign' ? c1GrowthPilotOpening(level.L,level.cycle??1) : undefined;

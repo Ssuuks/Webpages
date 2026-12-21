@@ -4,7 +4,7 @@ import {DT} from '../kernel/contracts.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
 
-export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo,mapId}={}){
+export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo,mapId=level.mapId}={}){
   const out={
     L:level.L,t:0,tick:0,phase:'run',endT:0,cause:'',speed:level.speed,arenaZ:level.arenaZ,stopZ:level.arenaZ+6,
     fireLv:fire,params:level.params,squad:{x:0,z:0,vx:0,vz:level.speed,n:0,peak:0,sp:[],tier:0,pool:0},
@@ -13,6 +13,7 @@ export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo,mapId}={}){
     stats:{kills:0,gained:0,lost:0,healed:0,coins:0,crates:0,gates:0,bossT:0,spGot:0,spLost:0,spUp:0,heroUses:0,flips:0,dmg:{},kb:{},lostBy:{},spPk:{},segs:[]},
   };
   if(mapId)out.mapId=mapId;
+  if(level.battleProfile)out.battleTag=level.tag;
   if(level.cycle>1)out.cyc=level.cycle;
   if(ammo)out.ammo=ammo;
   if(pets.length)out.pet={...pets[0],procs:0};
@@ -150,6 +151,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   if(p.hero)screen.stats.heroUses=p.hero.uses;
   const priorFlameZones=screen.battleFlameZones??[];
   screen.battleFlameZones=p.flameZones??[];
+  screen.bossCorrosion=p.bossCorrosion??[];
   const end=session.result();
   const ev=[];
   if(events){

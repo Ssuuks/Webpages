@@ -38,6 +38,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
                 page.locator('#region').select_option('C02-P04')
                 expect(page.locator('#rewards')).to_contain_text('작렬탄')
                 expect(page.locator('#rewards')).not_to_contain_text('전격탄')
+                for scene, line in [('c02p01_roadblock','우락이가 길을 막는다.'), ('c02p02_relay','방울이 무전으로 한 구역씩 부른다.'), ('c02p03_approach','어디서 확인')]:
+                    page.goto(base + '?chapter=c02&scene=' + scene, wait_until='domcontentloaded')
+                    expect(page.locator('#storyVN')).to_contain_text(line)
                 page.goto(base+'?chapter=c02&scene=lastline', wait_until='domcontentloaded')
                 expect(page.locator('#storyVN')).to_be_visible()
                 expect(page.locator('#storyVN')).to_contain_text('한 장 더 있어요')
@@ -49,6 +52,10 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
                 page.locator('#stop').tap()
                 expect(page.locator('#storyVN')).to_be_hidden()
                 page.goto(base+'?chapter=c02&scene=parade', wait_until='domcontentloaded')
+                for _ in range(8):
+                    if page.locator('#storyVN').get_by_text('먼저 나가라는 말', exact=False).first.is_visible():
+                        break
+                    page.locator('#storyVN [data-vn="next"]').tap()
                 expect(page.locator('#storyVN')).to_contain_text('먼저 나가라는 말')
                 page.goto(base+'?chapter=c02&scene=ending2', wait_until='domcontentloaded')
                 expect(page.locator('#storyVN')).to_contain_text('늦었잖아')
@@ -69,7 +76,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
             page=ctx.new_page()
             for n,terrain,boss in [
                 (1,'sand-pass','desert'),(2,'snow','snow'),(3,'forest','forest'),
-                (4,'lava','lava'),(5,'city','city'),(6,'park',None),
+                (4,'lava','lava'),(5,'city','city'),(6,'park','last-parade'),
             ]:
                 page.goto(base,wait_until='domcontentloaded')
                 page.locator('#region').select_option(f'C02-P0{n}')
@@ -77,19 +84,18 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
                 boss_url=page.locator('#boss-sample').get_attribute('href')
                 page.goto(field_url,wait_until='domcontentloaded')
                 page.wait_for_function('(key)=>window.__bg3Lab?.()?.info.terrain.active.includes(key)',arg=terrain,timeout=30000)
-                if boss is not None:
+                if n != 6:
                     assert boss_url
                     page.goto(boss_url+'&speed=4',wait_until='domcontentloaded')
                     page.wait_for_function('(key)=>window.__bg3Lab?.()?.view.boss?.def===key',arg='bboss:'+boss,timeout=30000)
                 else:
-                    assert boss_url is None
+                    assert boss_url == field_url or 'C02-P06' in boss_url
                 page.goto(base,wait_until='domcontentloaded')
                 page.locator('#region').select_option(f'C02-P0{n}')
                 stages=page.locator('#battle-stage option')
                 last=stages.count()
                 if n==6:
-                    assert stages.last.evaluate("option => option.disabled")
-                    last-=1
+                    assert not stages.last.evaluate("option => option.disabled")
                 stage_id=f'C02-P0{n}:{last}'
                 page.locator('#battle-stage').select_option(stage_id)
                 play_url=page.locator('#battle-play').get_attribute('href')

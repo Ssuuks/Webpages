@@ -13,10 +13,13 @@ export function battleScenerySample(mapId){
 }
 
 // P01–P05 reuse the exact named C01 boss asset (not the regional mid-boss).
-// The C02 park finale is a different boss with no approved combat binding.
+// The park finale uses its own C02 stage, not the C01 regional boss sample.
 export function battleBossSample(mapId){
   const stage=battleScenerySample(mapId);
-  if(mapId==='park')return {label:'마지막 퍼레이드 차',assetStatus:'pending',params:null};
+  if(mapId==='park'){
+    const final=C02_STAGE_CANDIDATES.at(-1);
+    return {label:'마지막 퍼레이드 차',assetStatus:'reuse',id:final.bossId,level:final.chapterLevel,params:c02StageParams(final)};
+  }
   const index=BIOMES.findIndex(b=>b.id===mapId),wanted='bboss:'+mapId;
   for(let level=stage.level;level<=worldEnd(index);level++){
     if(c1BossDef(level)===wanted)return {label:BIOMES[index].boss.name,assetStatus:'reuse',id:wanted,level,
@@ -25,15 +28,8 @@ export function battleBossSample(mapId){
   throw Error('재사용할 네임드 보스 미연결: '+mapId);
 }
 
-import {chapterStageCandidates} from '../assets/mode/chapter-stages.js';
-import {C02_PREVIEW_REGIONS} from './c02-vn.generated.js';
-
-let offset=0;
-export const C02_STAGE_CANDIDATES=Object.freeze(C02_PREVIEW_REGIONS.flatMap(region=>{
-  const rows=chapterStageCandidates(region,offset);
-  offset+=rows.length;
-  return rows;
-}));
+import {C02_STAGES as C02_STAGE_CANDIDATES} from '../assets/mode/c02-campaign.js';
+export {C02_STAGE_CANDIDATES};
 const candidatesById=new Map(C02_STAGE_CANDIDATES.map(row=>[row.id,row]));
 export function c02StageCandidate(stageId){
   const row=candidatesById.get(stageId);

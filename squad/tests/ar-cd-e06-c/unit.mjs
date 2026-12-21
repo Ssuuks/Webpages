@@ -52,15 +52,15 @@ const ent=(bt,r)=>bt.l2view().entity(r.l2);
 // Status contracts test the effective catalog baseline, not a superseded balance constant.
 const baseMove=id=>{const d=C.battle.require('bfoe',id).data;return d.speed*(d.moveScale??1);};
 const kind=(c,k)=>c.filter(x=>x.kind===k);
-test('C inventory: 47 bound rows, wind is StageSpec-only, 14 added IDs including six C1 final forms; every binding resolves',()=>{
+test('C inventory: 47 bound rows, wind is StageSpec-only, 15 added IDs including six C1 final forms and C02 finale; every binding resolves',()=>{
   const bindings={...foes.bindings,...field.bindings};
   const old=Object.keys(bindings).filter(k=>!k.startsWith('midboss:')&&!k.startsWith('kingboss:')&&!['elite:officer','elite:mycelium'].includes(k));
   assert.equal(old.length,47);
-  assert.equal(Object.keys(bindings).length,61);
+  assert.equal(Object.keys(bindings).length,62);
   for(const ids of Object.values(bindings)) for(const id of ids) {
     const ns=id.split(':')[0]; assert.ok((ns.startsWith('l2')?C.l2:C.battle).get(ns,id),id);
   }
-  assert.equal(C.battle.list('bboss').length,18);
+  assert.equal(C.battle.list('bboss').length,19);
   assert.equal(C.battle.list('bfoe').length,19);
   const affinity=C.l2.require('l2affinity',AFFINITY_ID).data.rows;
   assert.equal(affinity.length,5);
@@ -241,9 +241,9 @@ test('C production boss stagger is contact-only and pushes away before reapproac
   const copy=restoreBattle({checkpoint:near.checkpoint(),content:C});assert.equal(near.digest(),copy.digest());
 });
 
-test('TARGET01 all 37 production enemy types classified, hittable props and enemy scores unique',()=>{
+test('TARGET01 all 38 production enemy types classified, hittable props and enemy scores unique',()=>{
   const ds=[...C.battle.list('bfoe'),...C.battle.list('bboss')];
-  assert.equal(ds.length,37);
+  assert.equal(ds.length,38);
   for(const {data:d} of ds){
     assert.ok(Number.isInteger(d.tier)&&d.tier>=1&&d.tier<=5);
     assert.ok(Number.isInteger(d.targetPriority)&&d.targetPriority>=0&&d.targetPriority<=100);
@@ -252,7 +252,7 @@ test('TARGET01 all 37 production enemy types classified, hittable props and enem
   const props=C.battle.list('bprop').filter(x=>x.data.hittable!==false);
   assert.equal(props.length,11);
   const scores=[...ds,...props].map(x=>x.data.targetPriority);
-  assert.equal(new Set(scores).size,48);
+  assert.equal(new Set(scores).size,49);
   assert.ok(C.battle.require('bfoe','bfoe:officer').data.targetPriority>C.battle.require('bboss','bboss:lava').data.targetPriority);
 });
 test('TARGET02 catalog rejects invalid tier, fractional priority, unknown/duplicate tag and partial metadata',()=>{

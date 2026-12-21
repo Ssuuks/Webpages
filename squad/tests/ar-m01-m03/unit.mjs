@@ -16,14 +16,14 @@ import * as D from '../../assets/defense.js';
 const C='currency:coins',P='currency:parts',T='currency:relic-ticket';
 const must=r=>{assert.equal(r.ok,true,JSON.stringify(r));return r;};
 const cp=()=>structuredClone(createProgress());
-const level=(c,L)=>{const p=cp();if(c>1)p.maxL=116;for(let i=2;i<c;i++)p.cyc[i]={maxL:61,cur:60,stars:{},best:{},fails:{},roll:{}};if(c===1)p.maxL=L;else p.cyc[c]={maxL:L,cur:L,stars:{},best:{},fails:{},roll:{}};return p;};
+const level=(c,L)=>{const p=cp();if(c>1){p.maxL=116;p.endSeen=1;}for(let i=2;i<c;i++)p.cyc[i]={maxL:i===2?91:61,cur:i===2?90:60,stars:{},best:{},fails:{},roll:{}};if(c===1)p.maxL=L;else p.cyc[c]={maxL:L,cur:L,stars:{},best:{},fails:{},roll:{}};return p;};
 const activity={spGot:1,heroUses:2,spUp:3,flips:4};
 const campaign=(c,L,outcome='won')=>({runId:'c-'+c+'-'+L,kind:c===1?'campaign':c===2?'learning':'patrol',cycle:c,level:L,tag:'',outcome,troops:{end:100,peak:110},kills:23,crateCoins:13,specials:2});
 const terms={receipt:false,par:100,support:false,coinPct:30,joyPct:10,coinMultiplier:2,activity,deck:['mungchi'],runLead:'mungchi',currentLead:'mungchi',anyInput:true,restartCounts:true};
 const walletDeltas=plan=>plan.steps.filter(s=>s.owner==='M04').flatMap(s=>s.command.changes);
 const sum=(changes,id)=>changes.filter(x=>x.id===id).reduce((n,x)=>n+x.delta,0);
 test('M01 campaign reward vectors equal legacy star, coin, first-part and joy policies',()=>{
- for(const c of [1,2,3])for(const L of [1,5,10,30,60])for(const outcome of ['won','lost'])for(const support of [true,false]){
+ for(const c of [1,2])for(const L of [1,5,10,30,60])for(const outcome of ['won','lost'])for(const support of [true,false]){
   const p=level(c,L),f=campaign(c,L,outcome),ctx={...terms,support},before=structuredClone(p);
   const a=must(planCampaignSettlement(p,f,ctx));
   const won=outcome==='won',lv={L,cycle:c,tag:f.tag};
@@ -40,32 +40,35 @@ test('M01 campaign reward vectors equal legacy star, coin, first-part and joy po
   assert.ok(order.indexOf('M03:sync-defense')<order.indexOf('M05:campaign-finished'));
  }
 });
-test('corrosion notification skips the C1 160-star milestone and fires once when C2-P04 opens',()=>{
+test('M01 does not settle a third campaign after C02',()=>{
+ assert.deepEqual(planCampaignSettlement(level(3,1),campaign(3,1),terms),{ok:false,code:'LOCKED_LEVEL'});
+});
+test('corrosion notification skips the C1 160-star milestone and fires once after C02-P03',()=>{
  const c1=level(1,54);
  c1.stars=Object.fromEntries(Array.from({length:53},(_,i)=>[i+1,3]));
  c1.ammoSeen=159;
  const before=must(planCampaignSettlement(c1,campaign(1,54),{...terms,support:true}));
  assert.ok(!before.result.newAmmo.includes('acid'));
- const c2=level(2,30);
- const fail=must(planCampaignSettlement(c2,campaign(2,30,'lost'),terms));
+ const c2=level(2,40);
+ const fail=must(planCampaignSettlement(c2,campaign(2,40,'lost'),terms));
  assert.ok(!fail.result.newAmmo.includes('acid'));
- const win=must(planCampaignSettlement(c2,campaign(2,30),terms));
+ const win=must(planCampaignSettlement(c2,campaign(2,40),terms));
  assert.ok(win.result.newAmmo.includes('acid'));
- const replay=must(planCampaignSettlement(win.progress,{...campaign(2,30),runId:'c2-p03-repeat'},terms));
+ const replay=must(planCampaignSettlement(win.progress,{...campaign(2,40),runId:'c2-p03-repeat'},terms));
  assert.ok(!replay.result.newAmmo.includes('acid'));
 });
 test('M01 campaign first clear, replay, loss, quit and receipt',()=>{
- const p=level(2,10),f=campaign(2,10),a=must(planCampaignSettlement(p,f,terms));
- assert.equal(a.result.parts,CALL.egg);assert.equal(a.progress.cyc[2].maxL,11);
+ const p=level(2,15),f=campaign(2,15),a=must(planCampaignSettlement(p,f,terms));
+ assert.equal(a.result.parts,CALL.egg);assert.equal(a.progress.cyc[2].maxL,16);
  const again=must(planCampaignSettlement(a.progress,{...f,runId:'next'},terms));
  assert.equal(again.result.parts,0);assert.equal(again.result.newStars,0);
- assert.equal(again.progress.cyc[2].roll[10],'mungchi');
+ assert.equal(again.progress.cyc[2].roll[15],'mungchi');
  const dup=must(planCampaignSettlement(a.progress,f,{...terms,receipt:true}));
  assert.equal(dup.already,true);assert.deepEqual(dup.steps,[]);
  const quit=must(planCampaignSettlement(p,{...f,outcome:'aborted'},terms));
- assert.equal(quit.progress.cyc[2].fails[10],1);assert.equal(walletDeltas(quit).length,0);
+ assert.equal(quit.progress.cyc[2].fails[15],1);assert.equal(walletDeltas(quit).length,0);
  const free=must(planCampaignSettlement(p,{...f,outcome:'aborted'},{...terms,restartCounts:false}));
- assert.equal(free.progress.cyc[2].fails[10],undefined);
+ assert.equal(free.progress.cyc[2].fails[15],undefined);
  assert.equal(planCampaignSettlement(p,{...f,kind:'attract'},terms).ok,false);
 });
 test('M01 ending gift one-time, learning and cycle selection',()=>{

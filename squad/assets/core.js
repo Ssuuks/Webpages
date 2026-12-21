@@ -239,6 +239,8 @@ const TAG_INFO = {
   rest: { tag: 'rest', label: '쉼', coinMul: 1 },
 };
 
+export const levelTagInfo=tag=>({...TAG_INFO[Object.hasOwn(TAG_INFO,tag)?tag:'']});
+
 /* BT-C(2026-12-14): 1회차는 지역 끝(c1.js — L15 · 35 · 55 · 75 · 95 · 115)이 대왕(매우 어려움)이고, 지역 안 5의 배수가 정예(어려움)다.
    2회차부터(cyctable.js — 60판 · 10판 장)는 예전처럼 10의 배수가 대왕. 판 구성 · 표시 · 코인 · 구조 · 별이 모두 이 등급을 쓴다 */
 export function levelTag(L, cycle = 1) {
@@ -3340,7 +3342,8 @@ export function starsFor(par, n, won, lv) {
 
 /* 판이 끝났을 때 받는 코인. 기본 몫에 레벨 태그 배수(levelTag(L).coinMul)를 곱한다 */
 export function coinsFor(lv, s, won, stars, bonusPct = 0) {
-  const mul = levelTag(lv.L, lv.cycle || 1).coinMul;
+  const mul = lv.cycle===2 && Object.hasOwn(TAG_INFO,lv.tag)
+    ? levelTagInfo(lv.tag).coinMul : levelTag(lv.L, lv.cycle || 1).coinMul;
   const base = (won ? 10 + 2 * lv.L + 5 * stars : Math.floor((10 + 2 * lv.L) * 0.25)) * mul;
   const kills = Math.floor(s.stats.kills / 10);
   const sp = won ? 3 * s.squad.sp.length : 0;   // 살아남은 특수병 1명당 3코인

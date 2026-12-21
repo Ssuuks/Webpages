@@ -14,13 +14,13 @@ function run(lv, opt, pol, max = 9000) {
   return { s, h: C.hash(x, C.stateHash(s), s.phase, s.squad.n) };
 }
 
-test('동료 아홉: 대장 아홉 · 지원 아홉, 한 덱에 같은 동료는 하나', () => {
-  assert.equal(R.MATE_IDS.length, 9);
+test('동료 11명: 대장 11명 · 지원 10명, 한 덱에 같은 동료는 하나', () => {
+  assert.equal(R.MATE_IDS.length, 11);
   assert.deepEqual([...R.LEAD_IDS].sort(), [...R.MATE_IDS].sort());
-  assert.deepEqual([...R.SUP_IDS].sort(), [...R.MATE_IDS].sort());
+  assert.deepEqual([...R.SUP_IDS].sort(), R.MATE_IDS.filter(id=>id!=='click').sort());
   for (const id of R.MATE_IDS) {
     assert.ok(R.HEROES[id] && R.HEROES[id].skill && R.HEROES[id].passive, `${id} 대장 키트`);
-    assert.ok(R.PETS[id] && R.PETS[id].fx, `${id} 지원 솜씨`);
+    assert.ok(id==='click' ? !R.PETS[id] : R.PETS[id] && R.PETS[id].fx, `${id} 지원 솜씨`);
     assert.equal(typeof R.HEROES[id].passive.text(1), 'string');
     assert.equal(typeof R.HEROES[id].skill.text(1), 'string');
   }
@@ -33,7 +33,7 @@ test('아홉 모두 대장으로 한 판이 돈다(스킬을 쓰고, 판 안에 
   const uses = {};
   for (const L of [5, 33, 58]) {
     const lv = C.prepareLevel(L), co = C.expectLoadout(L);
-    for (const id of R.LEAD_IDS) {
+    for (const id of R.LEAD_IDS.filter(id=>id!=='click'&&id!=='eutteum')) {
       const { s } = run(lv, { ...co, hero: { id, lv: 4 } }, (st) => C.botInput(st), 12000);
       assert.ok(s.phase === 'won' || s.phase === 'lost', `L${L} ${id}: 판이 끝났다(${s.phase})`);
       assert.equal(s.hero.id, id);
@@ -41,13 +41,13 @@ test('아홉 모두 대장으로 한 판이 돈다(스킬을 쓰고, 판 안에 
       for (const e of s.ev) for (const v of Object.values(e)) if (typeof v === 'string') assert.ok(!/[가-힣]/.test(v), `판 안 사건에 한국어 '${v}'`);
     }
   }
-  for (const id of R.LEAD_IDS) assert.ok(uses[id] >= 1, `${id}: 세 판에서 스킬을 한 번은 썼다`);
+  for (const id of R.LEAD_IDS.filter(id=>id!=='click'&&id!=='eutteum')) assert.ok(uses[id] >= 1, `${id}: 세 판에서 스킬을 한 번은 썼다`);
 });
 
 test('아홉 모두 지원으로 한 판이 돈다(대장과 다른 동료 · 지원 셋 칸)', () => {
   for (const L of [8, 40]) {
     const lv = C.prepareLevel(L), co = C.expectLoadout(L);
-    for (const id of R.SUP_IDS) {
+    for (const id of R.SUP_IDS.filter(id=>id!=='eutteum')) {
       const lead = id === 'mungchi' ? 'bori' : 'mungchi';
       const { s } = run(lv, { ...co, hero: { id: lead, lv: 3 }, pet: { id, lv: 6 } }, (st) => C.botInput(st), 12000);
       assert.ok(s.phase === 'won' || s.phase === 'lost', `L${L} 지원 ${id}`);

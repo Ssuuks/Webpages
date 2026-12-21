@@ -1,6 +1,7 @@
+import {C02_LEVELS,c02ChaptersCleared,c02WorldUnlocks,c02AmmoRegion} from './c02.js';
 /* 진행 저장 — 키는 'squad.v1' 그대로, v2는 필드를 더하기만 한다(옛 탭이 저장해도 새 필드가 남는다).
    localStorage가 막혀 있으면(사생활 보호 모드 등) 메모리로 계속 돈다. */
-import { HEROES, HERO_IDS, HERO_MAX_LV, HERO_LV_HARD, heroesEarned, heroCap, CAPS, PET_IDS, PET_MAX_LV, PET_SLOTS, AMMO, RELICS, RELIC_IDS, GUNS, LEARN, LEARN_IDS, MATES, MATE_IDS, matesEarned, STAR_MAX, CALL, CHAPTER_UNLOCKS } from './roster.js';
+import { HEROES, HERO_IDS, HERO_MAX_LV, HERO_LV_HARD, heroesEarned, heroCap, CAPS, PET_IDS, PET_MAX_LV, PET_SLOTS, AMMO, RELICS, RELIC_IDS, GUNS, LEARN, LEARN_IDS, MATES, MATE_IDS, matesEarned, STAR_MAX, CALL } from './roster.js';
 import { SCENES } from './story.js';
 import { normalizeAcquisitions, normalizeNews } from './brstate.js';
 import { C1_LEVELS, worldOf, ammoUnlockRegion, regionAmmoUnlocked } from './c1.js';
@@ -67,9 +68,10 @@ export function defaults() {
 }
 /* 회차 하나는 L1~CYCLE_LEVELS. 그 회차의 L60을 깨면(maxL > 60) 끝난 회차다 */
 export const CYCLE_LEVELS = C1_LEVELS;   // BT-C: 1회차 115판(c1.js)
-/* 회차 c의 판 수 — 1회차 115판, 2회차부터는 회차 표(cyctable.js)대로 60판 */
+/* C01 115, C02 90 (the final arena is release-gated); legacy patrol remains 60. */
 export const CYC_LEVELS = 60;
-export const cycLevels = (c) => (c <= 1 ? C1_LEVELS : CYC_LEVELS);
+export const LAST_CAMPAIGN_CYCLE = 2;
+export const cycLevels = (c) => (c <= 1 ? C1_LEVELS : c===2?C02_LEVELS:CYC_LEVELS);
 const newProg = () => ({ maxL: 1, cur: 1, stars: {}, best: {}, fails: {} });
 /* 회차 c의 진행 { maxL, cur, stars, best, fails } — 1회차는 저장 그 자체(옛 필드), 2회차부터는 data.cyc[c](없으면 만든다) */
 export function prog(d, c = d.cycle) {
@@ -81,11 +83,18 @@ export function prog(d, c = d.cycle) {
 /* 끝낸(엔딩을 본 것으로 치는) 가장 높은 회차. 예전에 L60을 넘긴 저장(maxL > 60)은 1회차를 끝낸 것 */
 export function endedCycles(d) {
   let c = 0;
-  while ((c === 0 ? d.maxL : d.cyc && d.cyc[c + 1] ? d.cyc[c + 1].maxL : 0) > cycLevels(c + 1)) c++;
+  while (c < LAST_CAMPAIGN_CYCLE && (c === 0 ? d.maxL : d.cyc && d.cyc[c + 1] ? d.cyc[c + 1].maxL : 0) > cycLevels(c + 1)) c++;
   return c;
 }
 /* 열린 가장 높은 회차 */
-export const maxCycle = (d) => endedCycles(d) + 1;
+export const maxCycle = (d) => Math.min(LAST_CAMPAIGN_CYCLE, endedCycles(d) + 1);
+/** Keep the completion marker (last stage + 1) distinguishable from arriving at the last stage. */
+export function campaignReach(d) {
+  const cycle = maxCycle(d), last = cycLevels(cycle);
+  const maxL = cycle === 1 ? d.maxL : d.cyc?.[cycle]?.maxL ?? 1;
+  const complete = maxL > last;
+  return { cycle, level: Math.min(last, maxL), complete, rank: cycle * 1000 + Math.min(last + 1, maxL) };
+}
 /* 무한모드 빌드의 해금(단계 해금 기획서 1절). 여는 조건은 모두 이미 저장하는 것(엔딩·무한모드 기록·회차)이라 새 진행 화폐는 없다.
    선형 단계 unl(만든 단계 stageMax = core.CARD.stageMax까지):
      1: 1회차 엔딩(무한모드와 함께) → 보스 뒤 3택 1
@@ -219,11 +228,11 @@ export function normalize(o) {
   }
   // 회차 진행: 앞 회차를 끝낸 데까지만 읽는다
   const src = o.cyc && typeof o.cyc === 'object' ? o.cyc : {};
-  for (let c = 2; src[c] && typeof src[c] === 'object' && endedCycles(out) >= c - 1; c++) {
+  for (let c = 2; c <= LAST_CAMPAIGN_CYCLE && src[c] && typeof src[c] === 'object' && endedCycles(out) >= c - 1; c++) {
     const p = src[c];
-    const q = { maxL: clampInt(p.maxL, 1, CYC_LEVELS + 1), cur: 1, stars: { ...(p.stars || {}) }, best: { ...(p.best || {}) }, fails: { ...(p.fails || {}) } };
+    const q = { maxL: clampInt(p.maxL, 1, cycLevels(c) + 1), cur: 1, stars: { ...(p.stars || {}) }, best: { ...(p.best || {}) }, fails: { ...(p.fails || {}) } };
     if (p.roll && typeof p.roll === 'object') q.roll = fixRoll(p.roll);   // 주민 명부(2회차부터 — 쓴 적이 있을 때만 생긴다)
-    q.cur = clampInt(p.cur, 1, Math.min(CYC_LEVELS, q.maxL));
+    q.cur = clampInt(p.cur, 1, Math.min(cycLevels(c), q.maxL));
     for (const k of Object.keys(q.stars)) q.stars[k] = clampInt(q.stars[k], 0, 3);
     out.cyc[c] = q;
   }
@@ -555,32 +564,17 @@ export const heroMaxAt = (stage) => (stage <= 1 ? HERO_MAX_LV : Math.min(CAPS.he
 
 /* ---------- 2회차 장 끝 해금(STORY.md 9절 — roster.CHAPTER_UNLOCKS) ----------
    저장하지 않고 2회차 진행에서 셈한다. 지금 조건(별 · 무한모드 기록 · 코인)도 그대로라 '먼저 닿는 쪽'으로 열린다 */
-/* 2회차에서 끝낸 장 수(0~6): 장 c의 대왕(L10c)을 깼다 = 2회차 maxL > 10c. 6 = 2회차 엔딩 */
-export const chapterEnds = (d) => {
-  const p = d.cyc && d.cyc[2];
-  return p ? Math.max(0, Math.min(6, Math.floor(((p.maxL | 0) - 1) / 10))) : 0;
-};
-/* 끝낸 장들이 합쳐 연 것 { unl(무한모드 단계), slots(지원 칸), ammo: [탄종 id] } */
-export function chapterUnlocks(d) {
-  const out = { unl: 0, slots: 0, ammo: [] };
-  for (let c = 1; c <= Math.min(5, chapterEnds(d)); c++) {
-    const u = CHAPTER_UNLOCKS[c];
-    if (u.unl) out.unl = Math.max(out.unl, u.unl);
-    if (u.slots) out.slots = Math.max(out.slots, u.slots);
-    if (u.ammo) out.ammo.push(u.ammo);
-  }
-  return out;
-}
+/* A region clears only after its last C02 stage. */
+export const chapterEnds = d => c02ChaptersCleared(d.cyc?.[2]?.maxL??1);
+export const chapterUnlocks = d => c02WorldUnlocks(d.cyc?.[2]?.maxL??1);
+
 /* 2회차 장 끝에 열리는 지원 칸 수(0 = 아직) — 코인으로 먼저 산 칸이 더 많으면 그쪽 */
 export const slotFloor = (d) => chapterUnlocks(d).slots;
 /* 탄종이 열렸나: 모은 별 문턱 또는 2회차 장 끝(먼저 닿는 쪽). ammoChapter = 그 탄종을 여는 2회차 장(없으면 0) */
 export const ammoOpenOf = (d, id) => ammoUnlockRegion(id)
-  ? regionAmmoUnlocked(id, {endedCycles:endedCycles(d),currentCycle:d.cycle,cycle2MaxLevel:d.cyc?.[2]?.maxL})
+  ? regionAmmoUnlocked(id, {endedCycles:endedCycles(d),currentCycle:d.cycle,endSeen:d.endSeen,cycle2MaxLevel:d.cyc?.[2]?.maxL})
   : !!AMMO[id] && (totalStars(d) >= AMMO[id].stars || chapterUnlocks(d).ammo.includes(id));
-export function ammoChapter(id) {
-  for (let c = 1; c < CHAPTER_UNLOCKS.length; c++) if (CHAPTER_UNLOCKS[c].ammo === id) return c;
-  return 0;
-}
+export const ammoChapter=id=>(c02AmmoRegion(id)?.index??-1)+1;
 
 /* ---------- 이야기 장면의 때(story.js SCENES의 when) — 이 저장에서 이미 지났나 ---------- */
 export function sceneReached(d, when) {

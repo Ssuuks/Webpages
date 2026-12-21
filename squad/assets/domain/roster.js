@@ -1,7 +1,8 @@
+import {c02WorldUnlocks,c02AmmoUnlocked} from '../c02.js';
 import { ValidationError, requireCount, requireUint32 } from '../kernel/contracts.js';
 import { createRng, rand, snapshotRng, restoreRng } from '../kernel/rng.js';
 
-import { BASIC_UPGRADE_PRICE } from '../catalog/roster-legacy-data.js';
+import { BASIC_UPGRADE_PRICE, progressOnlyJoin } from '../catalog/roster-legacy-data.js';
 import { worldOf, settledBy, ammoUnlockRegion, regionAmmoUnlocked } from '../c1.js';
 
 const coin='currency:coins', parts='currency:parts', pick='currency:pick-signal';
@@ -27,6 +28,13 @@ const err=code=>Object.freeze({ok:false,code});
 export const rulesOf=c=>c.require('roster-rules','roster-rules:standard').data;
 const member=(c,id)=>stable(id,'mate')?c.get('mate',id)?.data:null;
 const ordered=c=>[...c.list('mate')].sort((a,b)=>a.data.order-b.data.order);
+const callMembers=(c,s)=>ordered(c).filter(x=>!progressOnlyJoin(x.data.joinKind)||owns(s?.members??{},x.id));
+function progressJoinOpen(a,f){
+  if(a.joinKind==='stars')return f.stars>=a.joinAt;
+  if(a.joinKind==='c02-ending')return f.endSeen>=2 && f.cycle2MaxLevel>a.joinAt;
+  if(a.joinKind==='c01-c02-perfect')return f.bothStoryCampaignsPerfect===true;
+  return f.maxLevel>a.joinAt;
+}
 const defaultMember=()=>({level:1,star:1,resonance:0});
 const upgradeIds=['start','fire','coin'];
 const levelSet=()=>({start:0,fire:0,coin:0});
@@ -35,8 +43,7 @@ export function createRoster() {
     ownedSlots:1,gear:{campaign:null,endless:null,gun:null},
     call:{pity:0,packDay:null,packCount:0},firstSignal:{}});
 }
-const chapter=f=>Math.min(5,Math.floor(Math.max(0,f.cycle2MaxLevel-1)/10));
-export const supportSlotCount=(c,s,f)=>Math.max(s.ownedSlots,...rulesOf(c).chapters.slice(0,chapter(f)));
+export const supportSlotCount=(c,s,f)=>Math.max(s.ownedSlots,c02WorldUnlocks(f.cycle2MaxLevel).slots);
 const supportsOpen=f=>f.endedCycles>=1;
 const stage=f=>f.endedCycles<1?1:f.endedCycles>=2?4:f.perfectCycle?3:2;
 const heroCap=l=>Math.min(5,2+worldOf(l));   // BT-C: 지역마다 +1(roster.heroCap과 같다)
@@ -73,15 +80,16 @@ export const pityLimit=(c,f)=>{
   return pity-(supportsOpen(f)&&f.radioDecor>=r.decorRequired?r.discount:0);
 };
 export const packLeft=(c,s,f)=>rulesOf(c).packLimit-(s.call.packDay===f.day?s.call.packCount:0);
-export function summonOdds(c) {
-  const defs=ordered(c),total=defs.reduce((n,d)=>n+d.data.weight,0);
+export function summonOdds(c,s) {
+  const defs=callMembers(c,s),total=defs.reduce((n,d)=>n+d.data.weight,0);
   return freeze(Object.fromEntries(defs.map(d=>[d.id,d.data.weight/total])));
 }
 export function ammoUnlocked(c,id,f,endless=false) {
   const a=stable(id,'roster-ammo')?c.get('roster-ammo',id)?.data:null;
-  if (!a || (!endless && a.endlessOnly)) return false;
+  if (!a) return false;
   const key=id.slice('roster-ammo:'.length);
-  return ammoUnlockRegion(key) ? regionAmmoUnlocked(key,f) : f.stars>=a.stars||a.chapter>0&&chapter(f)>=a.chapter;
+  if(!endless&&a.endlessOnly&&!(['acid','shock'].includes(key)&&c02AmmoUnlocked(key,f.cycle2MaxLevel)))return false;
+  return ammoUnlockRegion(key) ? regionAmmoUnlocked(key,f) : f.stars>=a.stars||c02AmmoUnlocked(key,f.cycle2MaxLevel);
 }
 export function gunUnlocked(c,id,f) {
   const g=stable(id,'roster-gun')?c.get('roster-gun',id)?.data:null;
@@ -131,7 +139,7 @@ function validRoster(c,s) {
   return true;
 }
 
-export const summonTarget=(c,v)=>draw(ordered(c),v);
+export const summonTarget=(c,v,s)=>draw(callMembers(c,s),v);
 function draw(defs, v) {
   const sum=defs.reduce((n,d)=>n+d.data.weight,0);
   if(!Number.isSafeInteger(sum)||sum<=0||typeof v!=='number'||v<0||v>=1||!Number.isFinite(v))
@@ -225,8 +233,7 @@ export function reduceRoster(c,state,f,command,wallet,{revision}={}) {
     next.ownedSlots=supportSlotCount(c,state,f);
     const origin=progressOrigin(command.origin);
     for(const x of ordered(c)) {
-      const a=x.data, open=a.joinKind==='stars'?f.stars>=a.joinAt:f.maxLevel>a.joinAt;
-      if(open&&join(x.id,'progress',origin))outcome.push(x.id);
+      if(progressJoinOpen(x.data,f)&&join(x.id,'progress',origin))outcome.push(x.id);
     }
     // Legacy paid campaign settlement auto-fills an empty leader choice.
     if(command.autoLead&&!next.deck.lead) {
@@ -282,7 +289,7 @@ export function reduceRoster(c,state,f,command,wallet,{revision}={}) {
     const n=admittedCalls(c,command.count,current.parts);
     if(n===0)return err('INSUFFICIENT');
     if(n!==command.draws.length)return err('STALE_DRAW_PLAN');
-    const defs=ordered(c), sig={},first=[],drawn=[];
+    const defs=callMembers(c,state), sig={},first=[],drawn=[];
     let picks=0;
     for(const v of command.draws) {
       const hit=draw(defs,v); add(parts,-r.parts);
@@ -303,7 +310,7 @@ export function reduceRoster(c,state,f,command,wallet,{revision}={}) {
   }
   case 'grant-resolved': {
     if(!owns(grantSources,command.source)||!sequence(command.signals)||
-      command.signals.some(x=>!mapData(x)||!member(c,x.id)||!isCount(x.count)||x.count===0)||
+      command.signals.some(x=>!mapData(x)||!member(c,x.id)||(progressOnlyJoin(member(c,x.id).joinKind)&&!owns(state.members,x.id))||!isCount(x.count)||x.count===0)||
       !isCount(command.pick??0))return err('INVALID_GRANT');
     outcome={first:[]};
     for(const x of command.signals) if(credit(x.id,x.count,grantSources[command.source]))outcome.first.push(x.id);

@@ -1,3 +1,4 @@
+import {c02AmmoUnlocked} from './c02.js';
 /* C1 지역 배치(BT-C, 2026-12-14 사용자 결정 — lore/SCENARIO.md): 1회차는 6지역 115판.
    P01 모래 고개 15판, P02~P06(눈보라 기지 · 무너진 도시 · 버섯 숲 · 용암 협곡 · 한밤 놀이공원) 20판씩.
    전역 레벨 L(1~115)은 그대로 난이도 순서다. 지역 끝은 대왕(매우 어려움), 지역 안 5의 배수는 정예(어려움).
@@ -7,14 +8,13 @@ export const C1_LEVELS = C1_WORLDS.reduce((a, b) => a + b, 0);   // 115
 
 /* BR4: 관통탄은 C2-P01 진입부터. C1 엔딩만으로는 열리지 않는다. */
 export const PIERCE_AMMO = 'pierce';
-export const pierceAmmoUnlocked = ({endedCycles, currentCycle = 1, cycle2MaxLevel = 0}) =>
-  endedCycles >= 1 && (currentCycle >= 2 || cycle2MaxLevel > 1);
+export const pierceAmmoUnlocked = ({endedCycles, currentCycle = 1, cycle2MaxLevel = 0, endSeen = 0}) =>
+  endedCycles >= 1 && (endSeen>=1 || currentCycle >= 2 || cycle2MaxLevel > 1);
 // BR4 uses region IDs. The current C2 save uses ten levels per region.
-const C2_LEGACY_LEVELS_PER_REGION = 10;
-export const ammoUnlockRegion = id => id === PIERCE_AMMO ? 'C2-P01' : id === 'acid' ? 'C2-P04' : null;
+export const ammoUnlockRegion = id => id === PIERCE_AMMO ? 'C2-P01' : id === 'acid' ? 'C2-P03' : null;
 export function regionAmmoUnlocked(id, facts) {
   if (id === PIERCE_AMMO) return pierceAmmoUnlocked(facts);
-  if (id === 'acid') return facts.endedCycles >= 1 && facts.cycle2MaxLevel > 3 * C2_LEGACY_LEVELS_PER_REGION;
+  if (id === 'acid') return facts.endedCycles >= 1 && c02AmmoUnlocked('acid',facts.cycle2MaxLevel??0);
   return false;
 }
 const START = [];

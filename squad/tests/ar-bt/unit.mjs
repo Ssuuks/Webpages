@@ -34,7 +34,7 @@ test('C1 지역 배치: 15 · 20 · 20 · 20 · 20 · 20 = 115, 모든 판이 �
     assert.equal(lv.L, L);
     assert.ok(lv.bossHp > 0 && lv.rows.length > 0, 'L' + L);
   }
-  assert.equal(cycLevels(1), 115); assert.equal(cycLevels(2), 60);
+  assert.equal(cycLevels(1), 115); assert.equal(cycLevels(2), 90); assert.equal(cycLevels(3), 60);
 });
 
 test('대왕 등급: 1회차는 지역 끝(15 · 35 · 55 · 75 · 95 · 115)만 매우 어려움, 지역 안 5의 배수는 어려움 — 판 · 코인이 같은 등급을 쓴다', () => {

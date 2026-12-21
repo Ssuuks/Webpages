@@ -1,3 +1,4 @@
+import {activeSweepZones} from './foes.js';
 import { growthFacts } from './growth.js';
 import {radiusOf} from './squad.js';
 import {chargeInterruptNeed} from './foes.js';
@@ -64,6 +65,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
   }
   const flameZones=l2.fixedCircleAreas?.(FLAME_ABILITIES)??[];
   return deepFreeze({
+    ...(b?.sweep?{bossCorrosion:activeSweepZones(b,st.clock.t).map(z=>({...z}))}:{}),
     ...(growthPace ? {growth:growthFacts(st.growth,sq,hero?.def,growthPace)} : {}),
     phase: st.clock.phase, tick: st.clock.tick, t: st.clock.t, n: sq.n, peak: sq.peak,
     endT: st.clock.endT, cause: st.clock.cause,

@@ -1,13 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { upgCost, defaults, ammoOpenOf } from '../../assets/store.js';
+import { upgCost, defaults, ammoOpenOf, cycLevels } from '../../assets/store.js';
 import { createRoster, validateRoster, reduceRoster, prepareSummon, rosterFacts, summonTarget, summonOdds,
   pityLimit, packLeft, growthQuery, growthLimit, supportSlotCount, upgradePrice } from '../../assets/domain/roster.js';
 import { projectLoadout, ammoSlotDecision, previewAmmoSwap } from '../../assets/domain/loadout.js';
 import { createRepository } from '../../assets/persistence/repository.js';
 import { identity } from '../ar-p01/fixtures.mjs';
 import { rosterDefinitions } from '../../assets/catalog/roster-data.js';
+import {createProgress,editCycle,progressFacts} from '../../assets/domain/progress.js';
+import {createProductBattleContent} from '../../assets/battle/product.js';
+import {createCampaignSession} from '../../assets/battle/campaign-session.js';
+import {prepareC02CampaignLevel} from '../../assets/mode/c02-campaign.js';
 import { catalog,catalogWith,facts,late,wallet,port } from './fixtures.mjs';
 
 const coin='currency:coins', parts='currency:parts', pick='currency:pick-signal';
@@ -19,7 +23,7 @@ const value=(w,id)=>w.balances[id];
 const must=(r)=>{assert.equal(r.ok,true,JSON.stringify(r));return r;};
 
 test('C01 schemas cover legacy definitions; source mutation cannot leak; progression joins in source order exactly once',()=>{
-  assert.equal(catalog.list('mate').length,9);
+  assert.equal(catalog.list('mate').length,11);
   assert.equal(catalog.list('roster-combo').length,12);
   const defs=rosterDefinitions(),d=defs.find(x=>x.id===m);d.data.stats[0].atOne=999;
   assert.equal(catalog.require('mate',m).data.stats[0].atOne,1.2);
@@ -107,7 +111,7 @@ test('deck ownership, dispatch, capacity, removal, switching leader, free unlock
   assert.equal(doIt(s,{...late,away:[fox]},mk('toggle-support',fox)).code,'AWAY');
   s=must(doIt(s,late,mk('toggle-support',fox))).roster;
   assert.equal(doIt(s,late,mk('toggle-support',b)).code,'FULL');
-  const f={...late,cycle2MaxLevel:11};
+  const f={...late,cycle2MaxLevel:16};
   assert.equal(supportSlotCount(catalog,s,f),2);
   const a=must(doIt(s,f,{type:'buy-slot'},wallet({[coin]:8000})));
   assert.equal(a.roster.ownedSlots,3);assert.equal(value(a.wallet,coin),0);
@@ -120,9 +124,9 @@ test('loadout projection with level stats, thresholds, arsenal, and endless-only
   s.upgrades.start=2;s.upgrades.fire=5;s.upgrades.coin=1;s.finals.coin=2;
   const f={...late,stars:0,cycle2MaxLevel:21};
   assert.equal(projectLoadout(catalog,s,f,{mode:'campaign',level:2}).hero,null);
-  const a=must(doIt(s,f,mk('set-ammo','roster-ammo:shock',{mode:'endless'})));
+  const a=must(doIt(s,{...f,stars:130},mk('set-ammo','roster-ammo:shock',{mode:'endless'})));
   assert.equal(doIt(s,f,mk('set-ammo','roster-ammo:shock',{mode:'campaign'})).code,'LOCKED');
-  const e=projectLoadout(catalog,a.roster,f,{mode:'endless'});
+  const e=projectLoadout(catalog,a.roster,{...f,stars:130},{mode:'endless'});
   assert.deepEqual(e.deck,[m,fox]);assert.equal(e.hero.kitId,'lead-kit:mungchi');
   assert.equal(e.hero.startingChargeFloor,0.5);assert.equal(e.hero.cooldownMultiplier,0.85);
   assert.equal(e.supports[0].level,6);assert.equal(e.start,16);assert.equal(e.fire,5);
@@ -237,7 +241,7 @@ test('review: P01 CAS retry reuses draws; committed summon rejected after replen
   assert.equal((await repo.read()).envelope.game.wallet.balances[parts],100);
 });
 
-test('acid ignores C1 stars and stays endless-only after C2-P04 entry',()=>{
+test('acid ignores C1 stars and opens in both modes after C02-P03',()=>{
   const id='roster-ammo:acid', d=defaults(), s=structuredClone(createRoster());
   s.gear.endless=id; d.ammo.selE='acid';
   d.stars=Object.fromEntries(Array.from({length:115},(_,i)=>[i+1,3]));
@@ -248,16 +252,16 @@ test('acid ignores C1 stars and stays endless-only after C2-P04 entry',()=>{
     assert.equal(p.ammo,want?id:null);
     assert.equal(p.ammoAvailable.includes(id),want);
     assert.equal(doIt(s,f,mk('set-ammo',id,{mode:'endless'})).ok,want);
-    assert.equal(doIt(s,f,mk('set-ammo',id,{mode:'campaign'})).ok,false);
+    assert.equal(doIt(s,f,mk('set-ammo',id,{mode:'campaign'})).ok,want);
   }
   check(false);
   d.maxL=116; check(false);
-  d.cycle=2; d.cyc[2]={maxL:30,stars:{}}; check(false);
-  d.cyc[2].maxL=31; check(true);
+  d.cycle=2; d.cyc[2]={maxL:40,stars:{}}; check(false);
+  d.cyc[2].maxL=41; check(true);
   d.cycle=1; check(true);
 });
 
-test('pierce waits for C2-P01 in store, roster commands and stale loadout selections',()=>{
+test('pierce unlocks at the C01 ending acknowledgement in store, roster commands and stale loadout selections',()=>{
   const id='roster-ammo:pierce', d=defaults(), s=structuredClone(createRoster());
   s.gear.campaign=id;s.gear.endless=id;
   d.ammo.sel='pierce';d.ammo.selE='pierce';
@@ -275,6 +279,7 @@ test('pierce waits for C2-P01 in store, roster commands and stale loadout select
   check(false,facts({stars:345}));
   d.maxL=116;
   check(false,facts({maxLevel:116,endedCycles:1,stars:345}));
+  d.endSeen=1; check(true,facts({maxLevel:116,endedCycles:1,endSeen:1,stars:0}));
   d.cycle=2;
   check(true,facts({maxLevel:116,endedCycles:1,currentCycle:2,stars:0}));
   d.cycle=1;d.cyc[2]={maxL:2,stars:{1:1}};
@@ -302,5 +307,56 @@ test('support slots replace only the target and preserve gaps across reload and 
   assert.deepEqual(must(doIt(replaced,late,mk('set-lead',b))).roster.deck,{lead:b,support:[n],positions:[2]});
   for(const positions of [[2,0],[0,0],[0,3],[0]]) {
     assert.equal(validateRoster(catalog,{...gap,deck:{...gap.deck,positions}}),false);
+  }
+});
+
+test('C02 ownership gates: ending acknowledgement for Eutteum; every C01/C02 board at 3★ for Click before ending acknowledgement',()=>{
+  const e='mate:eutteum', c='mate:click';
+  const p=structuredClone(createProgress());p.maxL=116;p.endSeen=1;
+  const c2=editCycle(p,2);c2.maxL=91;
+  for(const [i,cy] of [[1,p],[2,c2]])for(let L=1;L<=cycLevels(i);L++)cy.stars[L]=3;
+  const f=()=>facts({...progressFacts(p),endSeen:p.endSeen});
+  const reward=(s)=>must(doIt(s,f(),{type:'join-progress'}));
+  c2.stars[90]=2;
+  let s=reward(createRoster()).roster;
+  assert.equal(s.members[e],undefined);
+  assert.equal(s.members[c],undefined);
+  assert.equal(Object.keys(summonOdds(catalog,s)).length,9);
+  for(const id of [e,c]) {
+    assert.equal(doIt(s,f(),{type:'grant-resolved',source:'dispatch',signals:[{id,count:1}]}).code,'INVALID_GRANT');
+    assert.equal(doIt(s,f(),mk('give-pick',id),wallet({[pick]:25})).code,'UNOWNED');
+  }
+  p.endSeen=2;
+  assert.deepEqual(reward(s).outcome,[e]);
+  p.endSeen=1;c2.stars[90]=3;p.stars[115]=2;
+  assert.deepEqual(reward(s).outcome,[]);
+  p.stars[115]=3;c2.maxL=90;
+  assert.deepEqual(reward(s).outcome,[]);
+  c2.maxL=91;
+  assert.deepEqual(reward(s).outcome,[c]);
+  p.endSeen=2;
+  const both=reward(s);
+  assert.deepEqual(both.outcome,[e,c]);
+  assert.deepEqual(reward(both.roster).outcome,[]);
+  assert.equal(Object.keys(summonOdds(catalog,both.roster)).length,11);
+  const deck=must(doIt(both.roster,f(),mk('set-lead',c))).roster;
+  assert.equal(deck.deck.lead,c);
+  assert.equal(must(doIt(deck,f(),{type:'set-support',slot:0,previous:null,id:e})).roster.deck.support[0],e);
+  const flip=must(doIt(deck,f(),mk('set-lead',e))).roster;
+  assert.equal(doIt(flip,f(),{type:'set-support',slot:0,previous:null,id:c}).code,'UNOWNED');
+});
+
+test('released C02 leaders step their real product combat actions and Eutteum can support Click',async()=>{
+  const content=await createProductBattleContent();
+  const level=prepareC02CampaignLevel(1);
+  for(const id of ['eutteum','click']){
+    const s=createCampaignSession({content,level,runId:'hero-reward-'+id,biome:level.mapId,
+      bossGap:8,start:100,hero:{id,lv:1,charge:100},supports:id==='click'?[{id:'eutteum',lv:1}]:[]});
+    const config=s.checkpoint().battle.config;
+    assert.equal(config.loadout.hero,'bhero:'+id);
+    if(id==='click')assert.deepEqual(config.loadout.supports,['bsupport:eutteum']);
+    s.step({skill:true,tx:0});
+    assert.equal(s.view().hero.uses,1);
+    if(id==='click')assert.equal(s.view().n,112);
   }
 });

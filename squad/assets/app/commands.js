@@ -1,3 +1,4 @@
+import {C02_LEVELS} from '../c02.js';
 // AR-I-A01 command/query contract. The UI may only send the commands listed
 // here; internal owner commands (replace-progress, grant-resolved, terminal,
 // project-events, ...) are reachable only from A01 handlers and settlers.
@@ -87,11 +88,12 @@ export function createCommands({catalog}){
     'campaign.ending'(tx,{cycle}){
       const plan=planEnding(tx.game.progress,cycle);if(!plan.ok)return plan;
       // The gift and ending access are after the existing durable N01 outcome.
-      if(cycle===1){
-        const h=tx.game.scene.history.ending1;
+      if(cycle===1||cycle===2){
+        const h=tx.game.scene.history[cycle===1?'ending1':'narrative-scene:ending2'];
         if(!h||h.omitted||!(h.read||h.skipped))return reject('ENDING_SCENE_PENDING');
       }
       tx.plan(plan.steps);for(const e of plan.events)tx.event('M01',e);
+      if(cycle===2)tx.run('M02',{type:'join-progress'},{internal:true});
       return {value:plan.result};
     },
     /** Idempotent boot reconciliation (legacy syncDefense/onBoot/scene reconcile). */
@@ -99,6 +101,7 @@ export function createCommands({catalog}){
       // A never-written game has nothing to reconcile; P01 creates the save on the first real command.
       if(!tx.created)return {commit:'none'};
       const before=tx.game;
+      if(tx.game.progress.cyc[2]?.maxL>C02_LEVELS)tx.run('M02',{type:'join-progress'},{internal:true});
       tx.run('M03',{type:'sync-defense'},{internal:true});
       tx.run('M05',{type:'boot-village'},{internal:true});
       if(!tx.game.app.sceneSession && !tx.game.app.sceneRoute)keepRoute(tx,tx.run('N01',{type:'reconcile-scenes'},{internal:true})?.continuation);

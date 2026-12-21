@@ -5085,6 +5085,13 @@ export function createRenderer(cvs, opt = {}) {
     drawCracks(time - prevTime);
     // 불 지대(화염병 — 무한모드 4단계): 독침 고리·웅덩이·내려찍기 띠보다 아래층(피해야 할 예고가 불에 가리지 않게)
     if (s.flames) for (const zn of s.flames) drawFire(zn);
+    if(s.bossCorrosion?.length){
+      ctx.save();
+      // Solid union: overlapping strips never imply a stronger penalty.
+      ctx.fillStyle='#76468c';
+      for(const z of s.bossCorrosion)groundQuad(z.x0,z.x1,z.z0,z.z1,.017);
+      ctx.restore();
+    }
     for(const area of s.battleFlameZones??[]) drawBattleFlame(area,s.t);
     for (const sp of s.spits) {
       if (!project(view, sp.x, 0.02, sp.z)) continue;
@@ -5740,11 +5747,11 @@ export function createRenderer(cvs, opt = {}) {
     const fromStory = bossBandOf ? bossBandOf(tagCycle, tagL, bossTag, shownBossDef, tagOutsideCampaign) : null;
     const bio = biomeOf(tagL).boss;
     const band = fromStory
-      ? { ...fromStory, line: tagCycle === 2 && tagL === 60 ? fromStory.line : (BOSS_TIER[bossTag]?.line || fromStory.line) }
+      ? { ...fromStory, line: (BOSS_TIER[bossTag]?.line || fromStory.line) }
       : bio ? { name: bossNameOf(tagL, bossTag), title: bio.title, line: BOSS_TIER[bossTag]?.line || bio.line } : null;
     if (!band) return;
     const { big, small } = titleFont();
-    const key = tagCycle + '|' + tagL + '|' + tagOutsideCampaign + '|' + shownBossDef + '|' + big + '|' + dpr;
+    const key = tagCycle + '|' + tagL + '|' + tagOutsideCampaign + '|' + shownBossDef + '|' + bossTag + '|' + big + '|' + dpr;
     if (key === bossTitleKey) return;
     bossTitleKey = key;
     const c = mkCanvas(1, 1);
@@ -6081,8 +6088,9 @@ export function createRenderer(cvs, opt = {}) {
     if (curBid !== touchedBid) { touchedBid = curBid; biomeCache.touch(curBid); }   // 그리는 지역 = 가장 최근에 쓴 지역(비우기 차례)
     const cycle = s.cyc || 1;
     const liveBossDef=s.boss?.def??null, outsideCampaign=!!s.endless||s.mode==='raid';
-    if ((s.L || 1) !== tagL || cycle !== tagCycle || outsideCampaign !== tagOutsideCampaign || liveBossDef !== shownBossDef) {
-      tagL = s.L || 1; tagCycle = cycle; tagOutsideCampaign = outsideCampaign; shownBossDef=liveBossDef; bossTag = levelTag(tagL, cycle).tag;
+    const liveTag=!outsideCampaign&&s.battleTag!==undefined?s.battleTag:levelTag(s.L||1,cycle).tag;
+    if ((s.L || 1) !== tagL || cycle !== tagCycle || outsideCampaign !== tagOutsideCampaign || liveBossDef !== shownBossDef || bossTag !== liveTag) {
+      tagL = s.L || 1; tagCycle = cycle; tagOutsideCampaign = outsideCampaign; shownBossDef=liveBossDef; bossTag = liveTag;
       if(liveBossDef) renderBossTitle(); else idle(renderBossTitle);
     }
     const bio = BIOME[curBid] || BIOME.desert;

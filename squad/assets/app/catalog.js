@@ -8,6 +8,7 @@ import {compileCatalog} from '../catalog/compile.js';
 import {walletSchemas,walletDefinitions} from '../catalog/wallet-data.js';
 import {rosterSchemas,rosterDefinitions} from '../catalog/roster-data.js';
 import {narrativeContracts} from '../catalog/narrative-data.js';
+import {c02NarrativeDefinitions} from '../c02-scenes.js';
 import {productNarrativeDefinitions} from '../catalog/narrative-product.js';
 import {productIdentity} from '../persistence/envelope.js';
 
@@ -18,7 +19,7 @@ export const APP_DESCRIPTOR=Object.freeze({app:'numbers-squad',state:'ar-a01',ow
 const ownerDefinitions=()=>[...walletDefinitions(),...rosterDefinitions()];
 const ownerSchemas={...walletSchemas,...rosterSchemas};
 export function createAppCatalog({narrative=true}={}){
-  const scenes=narrative?productNarrativeDefinitions():[];
+  const scenes=narrative?[...productNarrativeDefinitions(),...c02NarrativeDefinitions()]:[];
   // Keep presentation-only text outside the permanent-owner identity.
   // A reward/choice-bearing definition must use an explicitly approved owner contract.
   if(scenes.some(s=>s.data.frames.some(f=>f.options?.length)))throw Error('Unapproved product narrative choice');
@@ -68,3 +69,12 @@ export const appCatalog=loadLocalVN();
 let identity=null;
 /** Save identity: owner catalog + A01 state descriptor (async SHA-256). */
 export function appIdentity(){return identity??=productIdentity(createAppCatalog({narrative:false}),APP_DESCRIPTOR);}
+
+
+// Additive roster release: exact permanent catalog identity of #627 e2b7551,
+// before the two hero/signal definitions were admitted. Game schema unchanged.
+// Verification still uses every byte of the prior envelope, receipts and guard.
+export const PRE_C02_ROSTER_IDENTITY=Object.freeze({
+  rulesVersion:1,catalogHash:'8158e52b',
+  catalogDigest:'571a4d80394bae4045448a3c4840909267bacace289ede0d5150dd46e6effa70',
+});

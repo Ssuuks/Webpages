@@ -5,14 +5,15 @@ import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {scenePresentationList} from '../../assets/domain/scene.js';
+import {scenePresentationList,narrativeSceneId} from '../../assets/domain/scene.js';
 import {appCatalog} from '../../assets/app/catalog.js';
 import {productNarrativeDefinitions} from '../../assets/catalog/narrative-product.js';
 import {VN_STANDALONE_CG_ART} from '../../assets/vn-pose.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const scenes = scenePresentationList(appCatalog);
 const defs = productNarrativeDefinitions();
+const c01Ids=new Set(defs.map(narrativeSceneId));
+const scenes = scenePresentationList(appCatalog).filter(s=>c01Ids.has(s.id));
 const sw = readFileSync(root+'sw.js','utf8');
 
 test('all C1 catalog frames resolve a cached WebP background and five-state expressions', () => {

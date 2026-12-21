@@ -7,7 +7,7 @@
 // become visible (view, listeners, broadcast) and P02 receive a diagnostic copy.
 // Any rejection, stale token, or storage failure discards the candidate whole.
 import {createRepository} from '../persistence/repository.js';
-import {appCatalog,appIdentity} from './catalog.js';
+import {appCatalog,appIdentity,PRE_C02_ROSTER_IDENTITY} from './catalog.js';
 import {createGame,validGame,legacyView} from './game.js';
 import {execute,executePlan,projectNotices,freezeGame,StepError} from './owners.js';
 import {createWriterLock} from './writer.js';
@@ -26,8 +26,9 @@ const randomId=()=>globalThis.crypto?.randomUUID?.()??('id-'+Math.random().toStr
 export async function createApp({adapter,catalog=appCatalog,identity=null,writerId=randomId(),
   lock=createWriterLock(),channel=null,telemetry=null,clock=()=>Date.now(),newId=randomId,
   handlers={},settlers={},freezeView=false,log=globalThis.console}={}){
+  const productIdentity=identity===null;
   identity??=await appIdentity();
-  const repo=createRepository({adapter,identity,writerId});
+  const repo=createRepository({adapter,identity,writerId,priorIdentities:productIdentity?[PRE_C02_ROSTER_IDENTITY]:[]});
   let env=null,token=null,game=null,view=null;
   let status='booting',code=null,readOnly=true,fresh=false,saveFault=null;
   const listeners=new Set();

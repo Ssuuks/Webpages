@@ -35,16 +35,17 @@ export const STOP = 100;
 /** R2 movement: input {dir:-1|0|1, tx?:number}. Forward speed `fwd` (0 in arena). Returns nothing; owns x/vx/z.
  *  tx (finger/mouse drag): follow a retained target with the original B01 gain (12/s) and 16m/s cap.
  *  dir (keyboard hold): accelerate to fixed VMAX (TURN when reversing), brake with STOP on release. */
-export function moveSquad(sq, input, fwd) {
+export function moveSquad(sq, input, fwd, lateral=1) {
   if (input && Number.isFinite(input.tx)) {
     const tx = Math.max(-EDGE, Math.min(EDGE, input.tx));
-    sq.vx = Math.max(-16, Math.min(16, (tx - sq.x) * 12));
+    sq.vx = Math.max(-16, Math.min(16, (tx - sq.x) * 12)) * lateral;
     sq.x = Math.max(-EDGE, Math.min(EDGE, sq.x + sq.vx * DT));
     sq.z += fwd * DT;
     return;
   }
   const want = input && (input.dir === 1 || input.dir === -1) ? input.dir : 0;
-  const target = want * VMAX, a = sq.vx && Math.sign(sq.vx) !== Math.sign(target) && target ? TURN : target ? ACCEL : STOP;
+  if(lateral!==1)sq.vx=Math.max(-VMAX*lateral,Math.min(VMAX*lateral,sq.vx));
+  const target = want * VMAX*lateral, a = sq.vx && Math.sign(sq.vx) !== Math.sign(target) && target ? TURN : target ? ACCEL : STOP;
   if (sq.vx < target) sq.vx = Math.min(target, sq.vx + a * DT); else if (sq.vx > target) sq.vx = Math.max(target, sq.vx - a * DT);
   let x = sq.x + sq.vx * DT;
   if (x > EDGE) { x = EDGE; sq.vx = 0; } else if (x < -EDGE) { x = -EDGE; sq.vx = 0; }

@@ -26,7 +26,7 @@ const cleared=Object.fromEntries(Array.from({length:12},(_,i)=>[(i+1)*5,'direct'
 function context({late=true,full=false}={}){
  const progress=cp(createProgress()),defense=cp(createDefense()),roster=cp(createRoster());
  if(late){
-  progress.maxL=116;progress.cycle=2;
+  progress.maxL=116;progress.cycle=2;progress.endSeen=1;
   progress.cyc[2]={maxL:full?61:31,cur:30,stars:full?stars:{},best:{},fails:{},roll:{}};
   progress.endless.best=6;
   if(full)progress.stars=cp(stars);
@@ -222,7 +222,8 @@ test('M05 native terminal fact projection, G01 settlement and M01 command',()=>{
  delete data.a.treasure;assert.equal(questFactsFromBattle(result,key=>data[key]).treasure,undefined);
 });
 test('M05 research unlock/notes/choice, free switch, rounding, M02 signals and duplicate receipt',()=>{
- const ctx=context(),w=wallet(),state=cp(createVillage());
+ const normal=context();
+ const ctx={...normal,progress:{...normal.progress,cyc:{...normal.progress.cyc,2:{...normal.progress.cyc[2],maxL:71}}}},w=wallet(),state=cp(createVillage());
  state.quest=Object.fromEntries(Array.from({length:55},(_,i)=>[i+1,1]));
  assert.equal(reduceVillage(createVillage(),ctx,{type:'choose-research',row:5,id:'coin'},port(w)).ok,false);
  assert.equal(reduceVillage(state,ctx,{type:'choose-research',row:0,id:'coin'},port(w)).ok,false);

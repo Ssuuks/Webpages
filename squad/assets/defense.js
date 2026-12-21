@@ -1,3 +1,4 @@
+import {c02RewardUnlocked} from './c02.js';
 import { NEW_FACILITY_IDS, FACILITY_UNLOCK, FACILITY_BP, FACILITY_TRIAL, getDefenseLayout, getFacilityAutoScore } from './facilities.js';
 export { getDefenseLayout, getFacilityResultStats } from './facilities.js';
 import { partsEvent } from './playlog.js';
@@ -326,7 +327,7 @@ export function facCost(d, id, B = baseB(d)) {
   const have = !!(d.guard && d.guard.bp && d.guard.bp[FACILITY_BP[id]||id]);
   return { lv, coin: up(B * C.b), parts: C.parts, bp: C.bp, bpOk: !C.bp || have };
 }
-export const facUnlocked=(d,id)=>!NEW_FACILITY_IDS.includes(id)||(d.maxL|0)>=FACILITY_UNLOCK[id];
+export const facUnlocked=(d,id)=>!NEW_FACILITY_IDS.includes(id)||(d.maxL|0)>=FACILITY_UNLOCK[id]||c02RewardUnlocked(id==='mg_tower'?'mg-tower':id,d.cyc?.[2]?.maxL??1);
 export function buildFac(d, id, expectedLv) {
   if (!FAC[id]) return { ok: false, why: '' };
   if(!facUnlocked(d,id))return {ok:false,why:'아직 건설할 수 없어요'};

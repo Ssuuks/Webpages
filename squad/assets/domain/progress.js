@@ -1,3 +1,4 @@
+import {c02Playable} from '../c02.js';
 // AR-I-M01: owner-only progress state; no balance, roster, receipts or storage.
 import {cycLevels,endedCycles,maxCycle,totalStars,allStars,learnedOf,endlessUnlocks,chapterUnlocks} from '../store.js';
 import {CARD} from '../core.js';
@@ -20,9 +21,17 @@ export function cycleProgress(state,cycle){
 export function editCycle(candidate,cycle){
   return cycle===1?candidate:(candidate.cyc[cycle]??=cycleState());
 }
+/** Unlike allStars(), this reward requires every real board in both story campaigns. */
+export function bothStoryCampaignsPerfect(p){
+  const c2=p.cyc[2];
+  if(p.maxL<=cycLevels(1)||!c2||c2.maxL<=cycLevels(2))return false;
+  for(let L=1;L<=cycLevels(1);L++)if(p.stars[L]!==3)return false;
+  for(let L=1;L<=cycLevels(2);L++)if(c2.stars[L]!==3)return false;
+  return true;
+}
 export function progressFacts(p){
   return deepFreeze({maxLevel:p.maxL,cycle2MaxLevel:p.cyc[2]?.maxL??0,
-    endedCycles:endedCycles(p),maxCycle:maxCycle(p),stars:totalStars(p),perfectCycle:allStars(p),
+    endedCycles:endedCycles(p),maxCycle:maxCycle(p),stars:totalStars(p),perfectCycle:allStars(p),bothStoryCampaignsPerfect:bothStoryCampaignsPerfect(p),
     learned:learnedOf(p),chapters:chapterUnlocks(p),endless:endlessUnlocks(p,CARD.stageMax)});
 }
 export function reduceProgress(p,command){
@@ -33,4 +42,4 @@ export function reduceProgress(p,command){
   }else return reject('UNKNOWN_COMMAND');
   return deepFreeze({ok:true,progress:next});
 }
-export const levelValid=(p,c,L)=>positive(c)&&c<=maxCycle(p)&&positive(L)&&L<=cycLevels(c)&&L<=cycleProgress(p,c).maxL;
+export const levelValid=(p,c,L)=>positive(c)&&c<=maxCycle(p)&&positive(L)&&L<=cycLevels(c)&&(c!==2||p.endSeen>=1&&c02Playable(L))&&L<=cycleProgress(p,c).maxL;

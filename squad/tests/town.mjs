@@ -57,7 +57,7 @@ test('구조는 1 · 2회차만 센다(3회차부터는 새 주민이 없다)', 
   d.cyc = { 2: { maxL: L60 + 1, cur: L60, stars: {}, best: {}, fails: {} }, 3: { maxL: 30, cur: 30, stars: {}, best: {}, fails: {} } };
   for (let L = 1; L <= L60; L++) d.cyc[2].stars[L] = 3;
   for (let L = 1; L <= 29; L++) d.cyc[3].stars[L] = 3;
-  assert.equal(S.maxCycle(d), 3);
+  assert.equal(S.maxCycle(d), 2);
   assert.equal(T.townPop(d), 840 * 2);
 });
 

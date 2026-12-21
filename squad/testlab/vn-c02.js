@@ -25,7 +25,7 @@ function display(row,{link=false}={}){
   const boss=battleBossSample(region.mapId);
   $('boss-sample').hidden=!boss.params;
   $('boss-note').textContent=boss.params
-    ?boss.label+' · C01에 쓰는 네임드 보스 원형을 재사용합니다. C02 배치·전투는 미확정입니다.'
+    ?boss.label+(region.mapId==='park'?' · C02 90판에 적용한 마지막 전투입니다.':' · 같은 지역의 네임드 보스 원형입니다.')
     :boss.label+' · 별도 보스입니다. 승인된 전투 원화가 없어 곰곰이로 대체하지 않습니다.';
   if(boss.params){
     battle.search=boss.params;$('boss-sample').href=battle.href;

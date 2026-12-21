@@ -4,6 +4,7 @@ import test from 'node:test';
 import {C02_PREVIEW_REGIONS as regions} from '../../testlab/c02-vn.generated.js';
 import {compileC02Preview,renderC02Preview} from '../../tools/build-c02-vn.mjs';
 import {C02_VN_PLAN} from '../../work/base-remaster/c02-vn-preview-plan.js';
+import {productNarrativeDefinitions} from '../../assets/catalog/narrative-product.js';
 import {publishedCatalog} from '../../assets/app/catalog.js';
 
 const scenes=regions.flatMap(r=>r.scenes);
@@ -12,11 +13,11 @@ const text=id=>byId(id).frames.map(f=>f.text).join(' ');
 test('C02 preview is sourced, region-local, and separate from the C01 shipping catalog',()=>{
   assert.deepEqual(regions.map(r=>r.mapId),['desert','snow','forest','lava','city','park']);
   assert.deepEqual(regions.map(r=>r.provisionalStageCount),[15,10,15,15,15,20]);
-  assert.equal(readFileSync(new URL('../../testlab/c02-vn.generated.js',import.meta.url),'utf8'),renderC02Preview());
+  assert.equal(readFileSync(new URL('../../assets/catalog/c02-vn.generated.js',import.meta.url),'utf8'),renderC02Preview());
   for(const r of regions)for(const candidate of r.rewardCandidates)assert.equal(candidate.status,'pending');
-  assert.equal(publishedCatalog.list('narrative-scene').length,314);
-  for(const s of scenes)assert.equal(publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),undefined);
-  assert.match(readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),/const C2_OPEN = false;/);
+  assert.equal(productNarrativeDefinitions().length,314);
+  for(const s of scenes)assert.equal(!!publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),s.id!=='br_click_settle');
+  assert.match(readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),/prepareC02CampaignLevel/);
 });
 test('unresolved source, duplicate scene, or out-of-order dependency fails closed',()=>{
   const duplicate=structuredClone(C02_VN_PLAN);
@@ -32,6 +33,8 @@ test('unresolved source, duplicate scene, or out-of-order dependency fails close
 test('P03 leaves one distinct missing person; P05 proves identity; P06 remembers own choice and closes',()=>{
   assert.match(text('c02p03_memorial'),/마흔하나.*별도로.*안전요원 한 사람/);
   assert.doesNotMatch(text('c02p03_memorial'),/지휘관님이에요/);
+  assert.match(text('c02p03_memorial'),/직원 기록은 회사에 따로 있겠죠.*그 일지에 20시 41분이라고 적혀 있었죠.*그때 발전소에 무슨 일이 있었는지부터 확인해 봐요/);
+  assert.equal(byId('c02p04_depart').after,'c02p03_memorial');
   assert.match(text('lastline'),/본사에서 따로 보관한 실종 보고서.*별개예요.*지휘관님이에요/);
   assert.deepEqual(['chief56','parade','ending2'].map(id=>byId(id).after),['lastline','chief56','parade']);
   assert.match(text('parade'),/내 뒤에 아직 사람이 있었다.*그래서 남았다/);
@@ -58,7 +61,8 @@ test('P04 current shutdown leads to the documentary clue, not the P05 answer',()
   assert.equal(evidence.after,'c02p04_shutdown');
   assert.match(text(evidence.id),/차단기를 끝까지 내린다.*20시 41분.*과부하가 걸렸다.*보호 장치가 전기를 끊었다.*회사 본사/);
   assert.doesNotMatch(text(evidence.id),/지휘관님이에요|‘사상자 없음’|문을 닫으라/);
-  assert.equal(byId('deulkkak').after,evidence.id);
+  assert.equal(byId('c02p05_hq_approach').after,evidence.id);
+  assert.equal(byId('deulkkak').after,'c02p05_hq_approach');
 });
 
 
@@ -80,14 +84,14 @@ sceneryTest('C02 reuses the five exact named battle assets, never Gomgom for the
   const ids=['desert','snow','forest','lava','city'];
   sceneryAssert.deepEqual(ids.map(id=>c1BossDef(battleBossSample(id).level)),ids.map(id=>'bboss:'+id));
   sceneryAssert.deepEqual(ids.map(id=>battleBossSample(id).level),[5,20,60,80,40]);
-  sceneryAssert.equal(battleBossSample('park').params,null);
+  sceneryAssert.equal(battleBossSample('park').id,'bboss:last-parade');
+  sceneryAssert.equal(battleBossSample('park').params.get('c02Stage'),'C02-P06:20');
   sceneryAssert.equal(battleBossSample('park').label,'마지막 퍼레이드 차');
 });
 
 import {C02_STAGE_CANDIDATES,c02StageCandidate,c02StageParams} from '../../testlab/c02-battle-review.js';
 import {launchLab,labContent} from '../../testlab/encounter.js';
-import {prepareLevel} from '../../assets/core.js';
-import {mainStoryLevel} from '../../assets/battle/campaign-session.js';
+import {prepareC02CampaignLevel} from '../../assets/mode/c02-campaign.js';
 
 test('C02 reuses full, unique regional roads in the new order and never reuses Gomgom for the finale',()=>{
   assert.equal(C02_STAGE_CANDIDATES.length,90);
@@ -100,17 +104,83 @@ test('C02 reuses full, unique regional roads in the new order and never reuses G
     assert.ok(rows.slice(0,-1).every(s=>s.bossId.startsWith('bboss:mid-')));
     const end=rows.at(-1);
     if(r.mapId==='park'){
-      assert.equal(c02StageParams(end),null);
-      assert.throws(()=>launchLab(labContent,{c02Stage:end.id}),/퍼레이드 차/);
+      assert.equal(end.bossId,'bboss:last-parade');
+      assert.equal(c02StageParams(end).get('c02Stage'),end.id);
     }else assert.equal(end.bossId,'bboss:'+r.mapId);
     for(const row of playable){
       const run=launchLab(labContent,{c02Stage:row.id,scenario:'empty',level:1});
-      const donor=mainStoryLevel(prepareLevel(row.sourceLevel,1));
+      const product=prepareC02CampaignLevel(row.chapterLevel);
       assert.equal(run.mapId,r.mapId);
       assert.equal(run.screen.mapId,r.mapId);
-      for(const k of ['foes','rows','props','arenaZ'])assert.deepEqual(run.level[k],donor[k],row.id+' '+k);
+      for(const k of ['foes','rows','props','arenaZ','par','bossHp','tag'])assert.deepEqual(run.level[k],product[k],row.id+' '+k);
       assert.equal(run.session.checkpoint().battle.config.mode.arena.boss,row.bossId);
     }
   }
   assert.throws(()=>c02StageCandidate('C02-P06:21'));
+});
+
+test('departure and boss approach land before their battles; pending extra confession stays in draft',()=>{
+  for(const [id,L] of [['c02p04_depart',41],['c02p04_shutdown',55],['c02p05_hq_approach',70]]){
+    const {data}=publishedCatalog.require('narrative-scene','narrative-scene:'+id);
+    assert.equal(data.trigger,'card');
+    assert.deepEqual(data.condition.children.slice(0,2).map(x=>x.value),[2,L]);
+  }
+  assert.equal(publishedCatalog.require('narrative-scene','narrative-scene:deulkkak').data.trigger,'after');
+  assert.doesNotMatch(text('chief56'),/나는 아니라고 안 했어/);
+});
+
+test('early field beats are chapter cards, without adding hard dependencies to later outcomes',()=>{
+  for(const [id,L] of [['c02p01_roadblock',15],['c02p02_relay',16],['c02p03_approach',26],['c02p03_trace',40]]){
+    const {data}=publishedCatalog.require('narrative-scene','narrative-scene:'+id);
+    assert.equal(data.trigger,'card');
+    assert.deepEqual(data.condition.children.slice(0,2).map(x=>x.value),[2,L]);
+  }
+  assert.equal(byId('dawn2_1').after,'c02p01_crossing');
+  assert.equal(byId('dawn2_2').after,'br_click_discover');
+  assert.equal(byId('c02p03_trace').after,'dawn2_2');
+  assert.doesNotMatch(text('c02p02_relay'),/빙수|대장님/);
+  assert.match(text('c02p03_approach'),/따라오세요/);
+  assert.doesNotMatch(text('c02p03_trace'),/따라오세요/);
+});
+
+import {ammoUnlocked} from '../../assets/domain/roster.js';
+import {labOpen} from '../../assets/lab.js';
+test('P05 unlock reactions reuse authored lines, follow the records, and do not postpone P06',()=>{
+  const shock=byId('br_eutteum_progress_c2_03'), research=byId('c02p05_research');
+  for(const maxL of [70,71]){
+    assert.equal(ammoUnlocked(publishedCatalog,'roster-ammo:shock',{stars:500,cycle2MaxLevel:maxL},false),maxL===71);
+    assert.equal(labOpen({cyc:{2:{maxL}}}),maxL===71);
+  }
+  assert.equal(shock.source.path,'work/base-remaster/cast/eutteum.md');
+  assert.equal(shock.after,'lastline');
+  assert.equal(research.after,shock.id);
+  assert.equal(byId('chief56').after,'lastline');
+  assert.ok(shock.frames.some(f=>f.who==='fox'&&f.text.includes('이리 줘')));
+  assert.ok(shock.frames.some(f=>f.who==='narr'&&f.visual.background==='black'));
+  assert.match(text(research.id),/연구소까지.*내 천재성을.*내 설계도.*내일은 걷어드릴게요/);
+  for(const s of [shock,research]){
+    const def=publishedCatalog.require('narrative-scene','narrative-scene:'+s.id).data;
+    assert.equal(def.trigger,'after');
+    assert.deepEqual(def.condition.children.map(x=>[x.metric.kind,x.value]),[['trigger-cycle',2],['max-cleared-level',70]]);
+    assert.doesNotMatch(text(s.id),/박격포/);
+  }
+});
+
+test('Eutteum introduces applicable research after the matching region, without a new combat or unlock gate',()=>{
+  for(const [id,L,after,ammo] of [
+    ['br_eutteum_progress_c2_01',15,'br_click_discover','속사탄'],
+    ['br_eutteum_progress_c2_02',25,'dawn2_2','빙결탄'],
+    ['br_eutteum_progress_c2_05',55,'c02p04_evidence','작렬탄'],
+  ]){
+    const scene=byId(id);
+    assert.equal(scene.after,after);
+    assert.equal(scene.source.path,'work/base-remaster/cast/eutteum.md');
+    assert.ok(scene.frames.some(f=>f.who==='eutteum'&&f.text.includes(ammo)));
+    const def=publishedCatalog.require('narrative-scene','narrative-scene:'+id).data;
+    assert.equal(def.trigger,'after');
+    assert.deepEqual(def.condition.children.map(x=>[x.metric.kind,x.value]),[['trigger-cycle',2],['max-cleared-level',L]]);
+  }
+  assert.equal(byId('c02p02_relay').after,'br_click_discover');
+  assert.equal(byId('c02p03_approach').after,'dawn2_2');
+  assert.equal(byId('c02p05_hq_approach').after,'c02p04_evidence');
 });

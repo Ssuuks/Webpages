@@ -2,7 +2,7 @@
    main.js는 ctx로 그리기 도구(얼굴 · 소리 · 알림 · 저장)만 넘긴다 — main.js를 키우지 않는다 */
 import { MATES, MATE_IDS, HEROES, PETS, BIOMES, CAPS, STAR_MAX, STAR_TRAIT, CALL, PET_SLOTS, heroCost } from './roster.js';
 import { heroLvOf } from './store.js';
-import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, callOdds, packLeft, resPct, isAway, pityOf } from './mates.js';
+import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, callOdds, packLeft, resPct, isAway, pityOf, radioMemberIds } from './mates.js';
 import { MATE_LINES, RES_OPEN } from './story.js';
 import { bondInfo, shoutOf } from './bond.js';
 import { sendInfo } from './send.js';
@@ -293,7 +293,8 @@ export function createMatesView(ctx) {
     const d = D();
     document.getElementById('pCoins').textContent = ctx.compact(d.coins);
     document.getElementById('pParts').textContent = `부품 ${ko(d.parts)}`;
-    if (!radioView || !MATES[radioView]) radioView = MATE_IDS.find((x) => joined(d, x)) || MATE_IDS[0];
+    const radioIds = radioMemberIds(d);
+    if (!radioIds.includes(radioView)) radioView = radioIds.find(x => joined(d,x)) || radioIds[0];
     const id = radioView, M = MATES[id], m = mateOf(d, id);
     const box = document.getElementById('petDetail');
     const detailsOpen = box.dataset.mate === id && !!box.querySelector('details[open]');
@@ -340,7 +341,7 @@ export function createMatesView(ctx) {
     const list = document.getElementById('petList');
     const offset = list.scrollLeft;
     list.textContent = '';
-    for (const x of MATE_IDS) list.appendChild(card(x, radioView, (v) => { radioView = v; renderRadio(); }, (i, mm) => (sigLeft(mm) ? `신호 ${mm.sig}/${nextStep(mm).cost}` : '올릴 수 있어요')));
+    for (const x of radioIds) list.appendChild(card(x, radioView, (v) => { radioView = v; renderRadio(); }, (i, mm) => (sigLeft(mm) ? `신호 ${mm.sig}/${nextStep(mm).cost}` : '올릴 수 있어요')));
     list.scrollLeft = offset;
     // 호출
     const call = document.getElementById('petEgg');
@@ -364,9 +365,9 @@ export function createMatesView(ctx) {
     pk.addEventListener('click', () => { send(ctx.roster, { type: 'buy-pack' }, renderRadio).then((r) => { if (!r.ok) return; ctx.sfx.buy(); done(); renderRadio(); }); });
     call.appendChild(pk);
     const odds = el('p', 'muted');
-    const pct = (callOdds() * 100).toFixed(1);
+    const pct = (callOdds(d) * 100).toFixed(1);
     const pity = pityOf(d);
-    odds.textContent = `호출 하나: 동료 ${MATE_IDS.length}명 가운데 하나(각 ${pct}%)의 신호 ${CALL.sig}. ${pity}번째 호출마다 원하는 동료에게 줄 '고르는 신호' ${CALL.pick} — 지금 ${d.call.pity}/${pity}. ` +
+    odds.textContent = `호출 하나: 동료 ${radioIds.length}명 가운데 하나(각 ${pct}%)의 신호 ${CALL.sig}. ${pity}번째 호출마다 원하는 동료에게 줄 '고르는 신호' ${CALL.pick} — 지금 ${d.call.pity}/${pity}. ` +
       `5성이 된 동료의 신호는 공명으로 가요. 신호는 원정에서 더 많이 와요(보스마다 덱 동료 하나 · 대왕마다 덱 전원 · 처음 닿는 바퀴마다 고르는 신호 ${CALL.pick}). 부품은 원정 보스 · 2회차 대왕 첫 격파에서도 얻어요.`;
     call.appendChild(odds);
     renderSend();
