@@ -23,6 +23,10 @@ hd3_status: "제품 HD3 미등록"
 - [개별 전용 무기·공구 외형](../../../../art-concepts/bg3-sd-roster-v2/weapons/04-eutteum.png) ([외형 참조 목록](../../../../art-concepts/bg3-sd-roster-v2/weapons/README.md))
 - [HD3 제품 등록](../../../../assets/pix/bg3-source.js): 제품 HD3 미등록
 
+## 훈련소와 출격 정비
+
+현재 훈련소 편성 명단에 포함되지 않는다.
+
 ## C01 제품 서사 근거
 
 [연결 대장](../../narrative-intake.json)의 C1 지역과 [제품 장면](../../../../assets/catalog/narrative-product.js)의 실제 화자·배우를 대조했다. 조건부 장면을 포함하며 해금·소유 또는 첫 등장 순서표가 아니다. 아래는 지역별 한 예시다.

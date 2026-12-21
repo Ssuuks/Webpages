@@ -3,7 +3,8 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, posix as path } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { battle } from '../assets/catalog/battle-allies.js';
-import { heroGrowthRole } from '../assets/battle/growth.js';
+import { heroGrowthOf, trainingCombatNotes } from '../assets/training-guide.js';
+import { MATE_IDS, MATES, starPetLv } from '../assets/roster.js';
 import { productNarrativeDefinitions } from '../assets/catalog/narrative-product.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -14,7 +15,7 @@ const CATALOG = 'squad/assets/catalog/narrative-product.js';
 const ALLIES = 'squad/assets/catalog/battle-allies.js';
 const GROWTH = 'squad/assets/battle/growth.js';
 const HERO_V3 = WIKI + '/engine.md#v3-영웅의-정의와-역할';
-const ROLE_LABEL = Object.freeze({operations: '운영형', attack: '공격형', defense: '방어형'});
+const GUIDE = 'squad/assets/training-guide.js';
 const HD3 = 'squad/assets/pix/bg3-source.js';
 const SD = 'squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json';
 const GEAR = 'squad/art-concepts/bg3-sd-roster-v2/weapons/README.md';
@@ -91,6 +92,31 @@ for (const def of productNarrativeDefinitions()) {
   }
 }
 
+// 실제 저장과 분리된 예시. 지원 1성은 전투 카탈로그의 레벨 1과 다르다.
+const training = new Map();
+for (const id of MATE_IDS) {
+  const notes = trainingCombatNotes(id, 1, starPetLv(1));
+  assert(heroes.get(id)?.data.label === MATES[id].name, 'Training hero ID/name mismatch: ' + id);
+  assert(notes?.skillName && notes.passiveName && notes.leadSummary && notes.supportSummary &&
+    notes.skill && notes.passive && notes.support && notes.cd > 0, 'Incomplete training description: ' + id);
+  training.set(id, notes);
+}
+function trainingSection(out, id, growth) {
+  const note = training.get(id);
+  if (!note) return ['현재 훈련소 편성 명단에 포함되지 않는다.'];
+  return [
+    '대장 Lv.1 · 지원 ★1 기준. 실제 화면에서는 보유 레벨과 성급에 따라 수치가 달라진다.', '',
+    '| 항목 | 게임 표시 |', '|---|---|',
+    '| 대장 후보 | ' + note.skillName + ' · ' + note.leadSummary + ' |',
+    '| 지원 후보 | ' + note.supportSummary + ' |',
+    '| 대장 성장 | ' + growth[0] + ' · ' + growth[1] + ' |',
+    '| 지속 효과 · ' + note.passiveName + ' | ' + note.passive + ' |',
+    '| 스킬 · ' + note.skillName + ' | 기본 충전 ' + note.cd + '초 · ' + note.skill + ' |',
+    '| 지원 효과 | ' + note.support + ' |', '',
+    link(out, GUIDE, '게임과 위키의 공통 설명') + ' · ' + link(out, 'squad/assets/roster.js', '명칭과 성급 환산'),
+  ];
+}
+
 const outputs = new Map();
 const rows = [];
 for (const [id, hero] of [...heroes].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) {
@@ -106,12 +132,12 @@ for (const [id, hero] of [...heroes].sort(([a], [b]) => a < b ? -1 : a > b ? 1 :
   });
   const sceneRows = appearances.get(id).sort((a, b) => a.region.localeCompare(b.region) || a.id.localeCompare(b.id));
   const regions = [...new Set(sceneRows.map(x => x.region))];
-  const growthRole = heroGrowthRole(hero.id);
-  assert(growthRole === null || Object.hasOwn(ROLE_LABEL, growthRole), 'Unknown V3 hero role: ' + hero.id);
+  const growth = heroGrowthOf(id);
+  assert(!training.has(id) || growth, 'Missing training growth role: ' + id);
   const row = {
     wiki_kind: 'squad-hero', hero_id: id, hero_name: label,
     battle_row: formation === 'front' ? '전열' : '후열',
-    v3_growth_role: growthRole === null ? '미분류' : ROLE_LABEL[growthRole],
+    v3_growth_role: growth?.[0] ?? '미분류',
     c01_appearance: regions.length ? '제품 서사 근거 있음' : '이 색인에서 근거 없음',
     c01_regions: regions, c01_scene_count: sceneRows.length,
     exclusive_gear_reference: gear.has(id),
@@ -129,6 +155,7 @@ for (const [id, hero] of [...heroes].sort(([a], [b]) => a < b ? -1 : a > b ? 1 :
     '- ' + link(out, SD, 'SD 승인 입력 manifest') + ': ' + row.sd_status,
     '- ' + (gear.has(id) ? link(out, gear.get(id).image, '개별 전용 무기·공구 외형') : '개별 무기·공구 원화 등록 없음') + ' (' + link(out, GEAR, '외형 참조 목록') + ')',
     '- ' + link(out, HD3, 'HD3 제품 등록') + ': ' + row.hd3_status + (hd3.has(id) ? ' · ' + link(out, hd3.get(id).file, '등록 모듈') : ''),
+    '', '## 훈련소와 출격 정비', '', ...trainingSection(out, id, growth),
     '', '## C01 제품 서사 근거', '',
     link(out, INTAKE, '연결 대장') + '의 C1 지역과 ' + link(out, CATALOG, '제품 장면') + '의 실제 화자·배우를 대조했다. 조건부 장면을 포함하며 해금·소유 또는 첫 등장 순서표가 아니다. 아래는 지역별 한 예시다.',
     '', ...regions.map(region => {
@@ -149,6 +176,14 @@ outputs.set(index, [
   ...rows.map(x => '| ' + [link(index, GENERATED + '/hero-' + x.hero_id + '.md', x.hero_name),
     x.c01_regions.join(', ') || '근거 없음', x.battle_row, x.v3_growth_role, x.exclusive_gear_reference ? '등록' : '미등록',
     x.sd_status, x.hd3_status].join(' | ') + ' |'), '',
+  '## 훈련소 편성', '',
+  '대장 Lv.1 · 지원 ★1 기준. 영웅 이름을 누르면 상세 수치와 성장 조건을 볼 수 있다.', '',
+  '| 영웅 | 스킬 | 대장 효과 요약 | 지원 효과 요약 |', '|---|---|---|---|',
+  ...rows.filter(x => training.has(x.hero_id)).map(x => {
+    const t = training.get(x.hero_id);
+    return '| ' + [link(index, GENERATED + '/hero-' + x.hero_id + '.md#훈련소와-출격-정비', x.hero_name),
+      t.skillName, t.leadSummary, t.supportSummary].join(' | ') + ' |';
+  }), '',
 ].join('\n'));
 
 const check = process.argv.includes('--check');

@@ -35,7 +35,7 @@ import {makeEndlessProduct} from './battle/endless-product.js';
 import { formationPortrait, paintedPortrait, VILLAGE_ART } from './settlementart.js';
 import { warmImages } from './vn-player.js';
 import { resolvePoseArt } from './vn-pose.js';
-import { heroGrowthRole, GROWTH_PACE, MAX_GROWTH_BONUS_PCT } from './battle/growth.js';
+import { heroGrowthOf, trainingCombatNotes } from './training-guide.js';
 // Battle-skill source expressions: serious slot only. Moru shares the V07 VN family.
 const SKILL_FACE_SOURCE = Object.freeze({
   "mungchi": productImage('product.art-concepts.br-character.mungchi.mungchi-vn-serious-v01'),
@@ -52,7 +52,7 @@ import { upgState, heroLimitOf, townPop, townStageInfo, resultTownDot } from './
 import { createTownView, villageMenus, villageGroups } from './townview.js';
 import { createDecoView } from './decoview.js';
 import { canSup, supLv, deckIds, resForRun, campaignParts, runSig, lapPick, sigLine, joinByProgress, leadStar, joined as mateJoined } from './mates.js';
-import { createMatesView, joinCardQuote, trainingCombatNotes } from './matesview.js';
+import { createMatesView, joinCardQuote } from './matesview.js';
 import { createTrainingView } from './trainingview.js';
 import { MATE_IDS as TRAIN_MATE_IDS } from './roster.js';
 import { canLead as mateCanLead, isAway as mateAway } from './mates.js';
@@ -977,13 +977,6 @@ function faceEl(id, scale, cls = 'fallback') {
 const townFaceEl = (id, scale) => paintedPortrait(id, scale, faceEl(id, scale));
 // SSD7 훈련소: 고른 영웅의 전신(VN 진지한 표정)과 V3 대장 성장 유형(battle/growth.js, 캠페인 문턱) 한 줄
 const heroPoseOf = id => resolvePoseArt(`pose:${id}:serious`);
-function heroGrowthOf(id) {
-  const role = heroGrowthRole('bhero:' + id), p = GROWTH_PACE.campaign, e = GROWTH_PACE.default;
-  return role === 'operations' ? ['운영형', 'V3에서 병력이 많을수록 대장의 기본 공격이 세져요']
-    : role === 'attack' ? ['공격형', `새 1회차 P01–P02: 적 ${p.kills}마리마다 +${p.pct}% · 새 무한: ${e.kills}마리마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
-    : role === 'defense' ? ['방어형', `새 1회차 P01–P02: ${p.mm / 1000}m마다 +${p.pct}% · 새 무한: ${e.mm / 1000}m마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
-    : null;
-}
 const formationFaceEl = (id, scale, detail = false) => formationPortrait(id, scale, faceEl(id, scale), {
   detail, motion:!data.set.low&&!autoLow, name:MATES[id]?.name??id,
 });

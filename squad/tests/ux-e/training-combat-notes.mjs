@@ -11,6 +11,9 @@ test('training shows the current Moru kit with separate lead and support levels'
   const upgraded = trainingCombatNotes('fox', 2, 2);
   assert.match(upgraded.skill, /50% 감소/);
   assert.equal(upgraded.support, base.support);
+  assert.equal(base.supportSummary, base.support);
+  assert.notEqual(trainingCombatNotes('fox', 1, 4).supportSummary, base.supportSummary);
+  assert.equal(base.skillName, '카운터');
 });
 
 test('published base kits describe actions, passives and support without legacy copy', () => {
