@@ -1,8 +1,8 @@
 /* 방어 시설 건물 화면(STORY.md 7.4 · 7.8 — PLAN.md 단계 6): 시설 칸(마을 단계 2 · 3 · 4 · 6) · 짓기 · 단계 올리기 · 침식 흔적 · 잠든 주민 · 복구(값 / 복구 의뢰 판).
    셈은 defense.js(DOM 없음), 판은 core.newRaid({ fix: 1 }), 대사는 story.js RAID_LINES. main.js는 건물(openFort) · 판 끝(finish)에서 부른다. */
-import { buildRaid, newRaid, raidL } from './core.js';
+import { buildRaid, newRaid } from './core.js';
 import { WHO, RAID_LINES } from './story.js';
-import { GUARD, BLUEPRINTS, guardOn, guardReady, baseB, raidDue } from './guard.js';
+import { RAID_AT, GUARD, BLUEPRINTS, guardOn, guardReady, baseB, raidDue } from './guard.js';
 import { DEF, FACS, FAC, facLv, scarred, facSlots, facCount, facCost, facUnlocked, needRepair, repairCost, repairRun, syncDefense } from './defense.js';
 import { defenseBadge } from './settlementart.js';
 import { FACILITY_UNLOCK, FACILITY_BP } from './facilities.js';
@@ -105,7 +105,7 @@ export function createFortView(ctx) {
     ctx.sfx.click();
     render();
     ctx.open('fort', 'scrFort');
-    $('ftTitle').closest('.sheet').scrollTop = 0;
+    ctx.panels?.(true);
   }
   function render() {
     const d = D();
@@ -116,11 +116,12 @@ export function createFortView(ctx) {
     body.textContent = '';
     const fort = d.fort || { scar: [], sleep: 0 };
     line($('ftLine'), needRepair(d) && fort.scar.length ? RAID_LINES.scar : RAID_LINES.fort);
-    if (!guardOn(d)) { note(body, '첫 밤 행렬(레벨 5) 뒤에 시설을 지을 수 있어요.'); return; }
+    if (!guardOn(d)) { note(body, `레벨 ${RAID_AT[0]}을 클리어하고 첫 밤 행렬이 끝나면 시설을 지을 수 있어요.`); return; }
     const B = baseB(d);
     // 고칠 곳
     if (needRepair(d)) {
       const s0 = sec(body, '고칠 곳');
+      s0.dataset.section='repair';
       const states = document.createElement('div');
       states.className = 'defense-status-row';
       for (const id of fort.scar) states.append(defenseBadge('scar', `${FAC[id].name} 침식 · 가동 중단`));
@@ -154,8 +155,10 @@ export function createFortView(ctx) {
     const slots = facSlots(d);
     const s1 = sec(body, `일반 시설 (${facCount(d)}/${slots}칸)`);
     const dedicated = sec(body, '공격 시설 · 전용 슬롯 2칸');
+    s1.dataset.section='base';
+    dedicated.dataset.section='attack';
     const alarm = !!raidDue(d);
-    if (alarm) { note(s1, '비상 중에는 건설·강화할 수 없어요.').id = 'ftAlarm'; note(dedicated, '비상 중에는 건설·강화할 수 없어요.'); }
+    if (alarm) { note(s1, '비상 중에는 건설·강화할 수 없어요.').id = 'ftAlarm'; note(dedicated, '비상 중에는 건설·강화할 수 없어요.').id = 'ftAttackAlarm'; }
     for (const F of FACS) {
       const lv = facLv(d, F.id);
       const c = facCost(d, F.id, B);
@@ -186,20 +189,21 @@ export function createFortView(ctx) {
         const bpId=FACILITY_BP[F.id], bpIndex=BLUEPRINTS.findIndex(b=>b.id===bpId);
         if(bpIndex>=0){
           const bp=BLUEPRINTS[bpIndex];
-          note(facility,`해금: L${FACILITY_UNLOCK[F.id]} 경보 종료 후 건설 · 2·3단계 강화: ${bp.name} 설계도 (L${raidL(bpIndex+1)} 행렬 직접 방어 승리)`);
-          note(facility,d.guard?.bp?.[bpId]?'필요 설계도 보유 중':'설계도 미보유 · 자동·위임 방어에서는 설계도를 얻지 못해요.');
+          note(facility,`2·3단계 강화에 ${bp.name} 설계도가 필요해요.`);
+          note(facility,d.guard?.bp?.[bpId]?'필요 설계도 보유 중':`미보유 · ${bpIndex+1}번째 행렬 직접 방어 승리로 획득`);
         }
       }
-      if (!lv) head.append(defenseBadge('locked','미보유'));
+      if (!lv && !F.dedicated) head.append(defenseBadge('locked','미보유'));
       if (sc) head.append(defenseBadge('scar', '침식'));
       else if (fort.fixed?.[F.id]) head.append(defenseBadge('fixed', '복구됨'));
       else if (F.id === 'tower' && fort.gift && lv === 1) head.append(defenseBadge('fixed', '받은 시설'));
       if (why && (c || sc)) facility.append(defenseBadge(sc ? 'scar' : 'locked', why));
-      else if (alarm && c) facility.querySelector('.buy').setAttribute('aria-describedby', 'ftAlarm');
+      else if (alarm && c) facility.querySelector('.buy').setAttribute('aria-describedby', F.dedicated ? 'ftAttackAlarm' : 'ftAlarm');
     }
     note(s1, '1단계는 코인만, 2 · 3단계는 코인 + 부품 + 설계도가 필요해요. 전투 중 파손은 다음 방어전에 기본 복구돼요.');
-    note(dedicated, '각 공격 시설은 일반 시설 칸을 차지하지 않아요. 일반 시설과 같은 가격으로 지어요. 설계도를 놓쳤다면 이후 직접 방어 보상의 새 설계도 획득 기회를 확인하세요.');
+    note(dedicated, '공격 시설은 별도 칸에 일반 시설과 같은 가격으로 지어요. 자동·위임 방어에서는 설계도를 얻지 못해요. 설계도를 놓쳤다면 이후 직접 방어 보상의 새 설계도 획득 기회를 확인하세요.');
     if (slots < GUARD.slots[GUARD.slots.length - 1]) note(s1, '마을이 커지면 시설 칸이 늘어요(고갯마을 3 · 고갯읍 4 · 고갯성 6).');
+    ctx.panels?.();
   }
   const fixedText = (r) => (r.fixed ? `${FAC[r.fixed].name}의 덩굴을 걷었어요` : '잠든 주민이 깼어요') + (r.woke ? ` · ${r.woke}명이 깨어났어요` : '');
 
@@ -236,6 +240,7 @@ export function createFortView(ctx) {
     }
     $('rrTitle').className = 'raid-title ' + (won ? 'won' : 'lost');
     $('rrAgain').hidden = true;
+    $('rrScroll').scrollTop=0;
     ctx.open('result', 'scrRaidRes');
   }
   return { open, render, finish, runFix, dot: (d) => guardOn(d) && needRepair(d) };

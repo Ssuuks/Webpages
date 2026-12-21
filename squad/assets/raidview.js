@@ -7,7 +7,7 @@ import { isSeen } from './chronicle.js';
 import { townStageInfo } from './town.js';
 import { RAID_GATES, defenseBadge, raidGateTile } from './settlementart.js';
 import {
-  GUARD, CLASSES, CLASS, BLUEPRINTS, RAID_CHUNK_NAME, raidInfo, raidDue, guardOn, guardCap, unitSlots, unitLv, hurtN, guardReady, classOpen, hasScout,
+  RAID_AT, GUARD, CLASSES, CLASS, BLUEPRINTS, RAID_CHUNK_NAME, raidInfo, raidDue, guardOn, guardCap, unitSlots, unitLv, hurtN, guardReady, classOpen, hasScout,
   bpCount, baseB, recruitCost, gearCost, unitCost, promoteCost, raidReward, raidRecord, winRaid, loseRaid, syncRaid,
 } from './guard.js';
 import {
@@ -24,7 +24,7 @@ const fmt = (n) => n.toLocaleString('ko');
 const price = (coin, parts) => [coin ? `${fmt(coin)}코인` : '', parts ? `부품 ${fmt(parts)}` : ''].filter(Boolean).join(' · ');
 const shortfall = (d, coin, parts = 0) => price(Math.max(0, coin - d.coins), Math.max(0, parts - (d.parts | 0)));
 const rewardText = (rw) => [`코인 +${fmt(rw.coin)}`, rw.parts ? `부품 +${fmt(rw.parts)}` : '',
-  rw.woke ? `구조 ${fmt(rw.woke)}명` : ''].filter(Boolean).join(' · ');
+  rw.woke ? `새 주민 +${fmt(rw.woke)}명` : ''].filter(Boolean).join(' · ');
 
 export function createRaidView(ctx) {
   /* ctx: { data(), defense(command) → M03, notice(command) → N03, sfx, vibe(p), toast(t, ms), story, open(mode, screenId), openFort(), goTitle(), renderTitle(), start(level, state, meta), compact(n) } */
@@ -132,7 +132,7 @@ export function createRaidView(ctx) {
     ctx.sfx.click();
     fillSheet(r);
     ctx.open('raid', 'scrRaid');
-    $('rdTitle').closest('.sheet').scrollTop = 0;
+    $('rdScroll').scrollTop = 0;
     ($('rdGo').disabled ? $('rdClearCons') : $('rdGo')).focus({ preventScroll: true });
   }
   function fillSheet(r) {
@@ -181,7 +181,7 @@ export function createRaidView(ctx) {
     if (rw.bp && rw.bp !== 'chance') li(ru, `설계도: ${BLUEPRINTS.find((b) => b.id === rw.bp).name}`);
     else if (rw.bp === 'chance') li(ru, `설계도: ${Math.round(100 * GUARD.reward.bpAgain)}% 확률로 새 설계도`);
     if (rw.bp) li(ru, '설계도는 직접 방어 승리 보상이에요 — 자동·위임 방어에서는 받을 수 없어요.');
-    if (rw.woke) li(ru, `행렬에서 ${rw.woke}명을 깨워 주민으로`);
+    if (rw.woke) li(ru, `새 주민 +${rw.woke}명 · 밤 행렬에서 구조`);
     const open = CLASSES.filter((x) => x.k === r.k && !classOpen(d, x.id));
     if (open.length) li(ru, `새 병과: ${open.map((x) => x.name).join(' · ')}`);
     fillSide(r);
@@ -288,7 +288,6 @@ export function createRaidView(ctx) {
     // The lock owner already saved; never write the result again in the view.
     if($('scrRaid').hidden)return;
     const d = D();
-    drawGate('rrGate');
     const info = raidInfo(r.c, r.k);
     const ul = box($('rrBody'), res.won ? '받은 것' : '마을');
     if (res.won) {
@@ -297,7 +296,7 @@ export function createRaidView(ctx) {
       line($('rrLine'), how === 'hire' ? RAID_LINES.hired : RAID_LINES.won);
       li(ul, `${how === 'hire' ? '확실 경비가' : '수비대가 혼자'} ${info.name} 행렬을 막았어요${how === 'auto' ? `(확률 ${Math.round(100 * res.p)}%)` : ''}`);
       li(ul, `코인 +${res.coin.toLocaleString('ko')}${res.parts ? ` · 부품 +${res.parts}` : ''}`);
-      if (res.woke) li(ul, `깨운 사람 ${res.woke}명이 주민이 됐어요`);
+      if (res.woke) li(ul, `새 주민 +${res.woke}명 · 밤 행렬에서 구조`);
       if (res.xp && d.guard.units.length) li(ul, `병과 조 경험치 +${res.xp}`);
       for (const id of res.open || []) li(ul, `새 병과: ${CLASS[id].name} — 막사에서 모집해요`);
     } else {
@@ -315,6 +314,7 @@ export function createRaidView(ctx) {
     }
     $('rrTitle').className = 'raid-title ' + (res.won ? 'won' : 'lost');
     $('rrAgain').hidden = true;
+    $('rrScroll').scrollTop=0;
     ctx.open('result', 'scrRaidRes');
   }
   function go() {
@@ -365,7 +365,7 @@ export function createRaidView(ctx) {
     ctx.sfx.click();
     renderBarracks();
     ctx.open('guard', 'scrGuard');
-    $('gdTitle').closest('.sheet').scrollTop = 0;
+    ctx.panels?.(true);
   }
   let barracksBusy = false;
   function card(parent, title, eff, btn, onBuy, off = false, cls = '') {
@@ -444,7 +444,7 @@ export function createRaidView(ctx) {
       line($('gdLine'), RAID_LINES.barracks);
       const p = document.createElement('p');
       p.className = 'muted';
-      p.textContent = '레벨 5 경보(첫 밤 행렬)가 오면 수비대가 생겨요.';
+      p.textContent = `레벨 ${RAID_AT[0]}을 클리어하면 첫 경보와 함께 수비대가 생겨요.`;
       body.appendChild(p);
       return;
     }
@@ -452,6 +452,7 @@ export function createRaidView(ctx) {
     const B = baseB(d);
     // 병력
     const s1 = sec(body, '병력');
+    s1.dataset.section='team';
     const rc = recruitCost(d, B);
     const cap = guardCap(d);
     const hurt = hurtN(d);
@@ -461,6 +462,7 @@ export function createRaidView(ctx) {
     if (hurt) squadCard.querySelector('.upg-head').append(defenseBadge('hurt', `부상 ${fmt(hurt)}명`));
     // 공용 장비
     const s2 = sec(body, '공용 장비');
+    s2.dataset.section='team';
     for (const id of ['gun', 'armor']) {
       const c = gearCost(d, id, B);
       card(s2, `${GEAR[id].name} ${g[id]}단계`, c ? `${GEAR[id].what(g[id])} → ${c.t}단계` : `${GEAR[id].what(g[id])} · 최대`,
@@ -469,6 +471,7 @@ export function createRaidView(ctx) {
     // 병과 조
     const slots = unitSlots(d);
     const s3 = sec(body, `병과 조 (${g.units.length}/${slots}칸)`);
+    s3.dataset.section='units';
     for (const u of g.units) {
       const C = CLASS[u.cls];
       const pc = promoteCost(d, u, B);
@@ -511,7 +514,7 @@ export function createRaidView(ctx) {
     for (const C of CLASSES) {
       if (g.units.some((u) => u.cls === C.id)) continue;
       const open = classOpen(d, C.id);
-      const eff = open ? C.what : `레벨 ${5 * C.k} 행렬을 직접 막으면 열려요`;
+      const eff = open ? C.what : `${C.k}번째 행렬을 직접 막으면 열려요`;
       const btn = !open ? { label: '잠김', disabled: true } : full ? { label: '칸 없음', disabled: true } : { label: costText(uc), sub: `모집 · ${partsText(uc)}`, disabled: !can(d, uc) };
       card(s3, C.name, eff, btn, () => act({ type: 'hire-unit', id: C.id }, `${C.name} 합류!`), !open);
     }
@@ -524,6 +527,7 @@ export function createRaidView(ctx) {
     }
     // 전술 장비(설계도가 있으면 만든다 — 창고 → 조에 달기)
     const s5 = sec(body, '전술 장비');
+    s5.dataset.section='kits';
     const kc = kitCost(d, B);
     for (const K of KITS) {
       const has = !!g.bp[K.id];
@@ -534,6 +538,7 @@ export function createRaidView(ctx) {
     }
     // 설계도(전술 장비 여섯 · 방어 시설 여섯 — 시설 2 · 3단계는 방어 시설 건물에서)
     const s4 = sec(body, `설계도 ${bpCount(d)}/${BLUEPRINTS.length}`);
+    s4.dataset.section='plans';
     const row = document.createElement('div');
     row.className = 'gd-bp';
     for (const b of BLUEPRINTS) { const sp = document.createElement('span'); sp.textContent = b.name; if (g.bp[b.id]) sp.className = 'on'; row.appendChild(sp); }
@@ -543,13 +548,13 @@ export function createRaidView(ctx) {
     p.style.fontSize = '12px';
     p.textContent = '행렬을 처음 직접 막으면 그 행렬의 설계도를 얻어요. 전술 장비를 만들고, 방어 시설 2 · 3단계를 짓고, 4 · 5등급 승급에 가진 수가 필요해요.';
     s4.appendChild(p);
+    ctx.panels?.();
   }
 
   /* ---------- 방어전 결과 ---------- */
   function finish(s, run, res) {
     if (s.raid && s.raid.fix) { ctx.fix(s, res); return; }   // 복구 의뢰 판(fortview.js)
     const d = D();
-    drawGate('rrGate');
     const won = s.phase === 'won';
     const r = { c: s.raid.c, k: s.raid.k };
     const info = raidInfo(r.c, r.k);
@@ -560,7 +565,7 @@ export function createRaidView(ctx) {
       line($('rrLine'), RAID_LINES.won);
       li(ul, `코인 +${res.coin.toLocaleString('ko')} · 부품 +${res.parts}`);
       if (res.bp) li(ul, `설계도: ${BLUEPRINTS.find((b) => b.id === res.bp).name}`);
-      if (res.woke) li(ul, `깨운 사람 ${res.woke}명이 주민이 됐어요`);
+      if (res.woke) li(ul, `새 주민 +${res.woke}명 · 밤 행렬에서 구조`);
       if (res.xp && d.guard.units.length) li(ul, `병과 조 경험치 +${res.xp}`);
       for (const id of res.open) li(ul, `새 병과: ${CLASS[id].name} — 막사에서 모집해요`);
       const recs = Object.keys(res.rec).map((k) => REC[k]);
@@ -590,6 +595,7 @@ export function createRaidView(ctx) {
       }
     }
     $('rrAgain').hidden = won || !due();
+    $('rrScroll').scrollTop=0;
     ctx.open('result', 'scrRaidRes');
   }
   function restart() {
@@ -606,7 +612,7 @@ export function createRaidView(ctx) {
   });
   function rememberBriefing(event) {
     returnFocus = event.currentTarget.id;
-    sheetScroll = $('rdTitle').closest('.sheet').scrollTop;
+    sheetScroll = $('rdScroll').scrollTop;
   }
   $('rdBarracks').addEventListener('click', (event) => {
     rememberBriefing(event);
@@ -631,7 +637,7 @@ export function createRaidView(ctx) {
       cur = r;
       fillSheet(r);
       ctx.open('raid', 'scrRaid');
-      $('rdTitle').closest('.sheet').scrollTop = sheetScroll;
+      $('rdScroll').scrollTop = sheetScroll;
       $(returnFocus)?.focus({ preventScroll: true });
     },
     showResult: () => ctx.open('result', 'scrRaidRes'),

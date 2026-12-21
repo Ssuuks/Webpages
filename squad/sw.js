@@ -2,6 +2,11 @@
 const VERSION = 'squad-v2.120.0';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
+  './assets/ui/results/result-victory-blank-v01.png',
+  './assets/ui/results/result-defeat-blank-v01.png',
+  './assets/ui/icons/icon-wallet-parts-v01.png',
+  './assets/ui/icons/icon-status-star-v01.png',
+
   './assets/product-brand-art.generated.css',
   './assets/product-image-art.generated.js', './assets/product-image-art.generated.css',
   './assets/ux-r-art/ux-r-title-mungchi-v01.webp',

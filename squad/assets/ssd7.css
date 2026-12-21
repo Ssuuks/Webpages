@@ -464,3 +464,418 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
   #campRoster:has(.camp-page){margin-inline:-10px;gap:1px}
   #campRoster .camp-page{flex-basis:40px}
 }
+
+/* SSD7 결과 — 장면과 보상, 고정된 다음 행동 */
+:is(#scrResult,#scrRaidRes).screen:not([hidden]){
+  display:flex;align-items:center;justify-content:center;padding:0;background:#080f1b;color:white
+}
+:is(#scrResult,#scrRaidRes).screen:not(.field-screen)>.sheet{
+  display:flex;flex-direction:column;position:relative;isolation:isolate;width:min(100%,460px);
+  height:100%;max-height:100%;overflow:hidden;border:none;border-radius:0;box-shadow:none;
+  padding:max(8px,env(safe-area-inset-top)) 5% max(10px,env(safe-area-inset-bottom));
+  background:linear-gradient(#08142333,#09162866 17%,#091628 40%),var(--result-scene) center top/cover no-repeat,#091628;
+  color:#f5f8ff;font-family:var(--ui-system-font)
+}
+#scrResult .result-head{position:relative;isolation:isolate;display:flex;flex:none;align-items:center;justify-content:flex-end;
+  flex-direction:column;height:clamp(175px,39dvh,340px);padding-bottom:6px;gap:3px}
+#scrResult #resActor{position:absolute;z-index:-1;top:0;width:100%;height:123%;object-fit:contain;object-position:center top;
+  mask-image:linear-gradient(black 35%,transparent 72%);pointer-events:none}
+#scrResult #resTitle::before{content:none}
+#scrResult.screen .sheet #resTitle,#scrRaidRes.screen .sheet #rrTitle,#scrPick.rest #pickRest #restHead{
+  display:flex;align-items:center;justify-content:center;flex:none;width:min(92%,280px);aspect-ratio:720/209;height:auto;min-height:0;
+  align-self:center;margin:0 auto;padding:0 0 6%;border:none;border-radius:0;box-shadow:none;
+  background:var(--product-assets-ui-results-result-victory-blank-v01) center/contain no-repeat;
+  font:800 clamp(23px,6vw,29px)/1.15 var(--ui-system-font);color:#fff1bc;text-shadow:0 2px 3px #030a19;text-align:center
+}
+#scrResult.screen.lost .sheet #resTitle,#scrRaidRes.screen .sheet #rrTitle.lost{
+  background-image:var(--product-assets-ui-results-result-defeat-blank-v01);color:#ffc3b9
+}
+#scrResult #resStage{color:#eef4fc;font-size:15px;line-height:1.4;font-weight:700;text-shadow:0 1px 4px #000}
+#scrResult #resStars{gap:6px;margin:2px 0}
+#scrResult #resStars span{width:26px;height:26px;font-size:0;transform:none;
+  background:var(--product-assets-ui-icons-icon-status-star-v01) center/contain no-repeat;filter:grayscale(1) brightness(.45)}
+#scrResult #resStars span.on{filter:none}
+#scrResult #resScroll{padding:0}
+#scrResult .has-scroll #resScroll{padding-right:10px}
+:is(#scrResult,#scrRaidRes) .result-body{display:flow-root;overflow-wrap:anywhere;padding:4px 0}
+#resRewards>div{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #ffffff20;
+  min-height:42px;padding:8px 0;font:600 15px/1.4 var(--ui-system-font)}
+#resRewards span{flex:none;display:flex;align-items:center;gap:7px;color:#dce8f7}
+#resRewards b{min-width:0;text-align:right;word-break:keep-all;font-variant-numeric:tabular-nums}
+#resRewards .res-reward b{color:#ffdf91;font-size:17px}
+#resRewards .res-reward span::before{content:'';width:25px;height:25px;background:var(--product-assets-ui-icons-icon-wallet-coins-v01) center/contain no-repeat}
+#resRewards [data-icon=parts] span::before{background-image:var(--product-assets-ui-icons-icon-wallet-parts-v01)}
+#scrResult #resCause{margin:10px 0;padding:0;border:0;background:none;color:#ffb4ab;line-height:1.45}
+#scrResult #resCause span{font-size:14px;color:#d2dfed}
+#resDetails summary{min-height:48px;cursor:pointer;color:#a9ddff;line-height:48px;font-weight:700}
+#scrResult #resStats div{gap:6px}
+#scrResult #resStats span{white-space:normal;max-width:40%}
+#scrResult #resStats b span{max-width:none}
+#scrResult .result-actions{flex:none}
+#scrResult .result-actions .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+#scrResult .result-actions .row:has(>button[hidden]){grid-template-columns:1fr}
+#scrResult .result-extra:not(:has(button:not([hidden]))){display:none}
+#scrRaidRes{--result-scene:var(--product-assets-town-story-town-lit)}
+#scrRaidRes.screen .sheet #rrTitle{margin-top:clamp(24px,10dvh,100px)}
+#scrRaidRes .sheet #rrBody,#scrRaidRes .sheet #rrLine{background:none;border:0;overflow:visible;padding:8px 0}
+#scrRaidRes .sheet #rrBody li{margin-bottom:6px}
+#scrRaidRes .sheet #rrBody ul{padding-left:20px}
+#scrRaidRes .sheet #rrBody li:first-child{color:#ffdf91;font-weight:700}
+@media(max-height:620px){
+  #scrResult .result-head{height:38dvh}
+  #scrResult.screen .sheet #resTitle{width:min(84%,235px)}
+  #scrResult #resStars span{width:22px;height:22px}
+  #scrRaidRes.screen .sheet #rrTitle{margin-top:6px}
+}
+
+#scrResult .result-head:has(#resActor[hidden]){height:auto;padding-top:clamp(18px,6dvh,60px)}
+#scrResult.screen .sheet #resTitle[data-endless]{font-size:20px}
+#scrResult #resDetails summary:focus-visible{outline-offset:-3px}
+#scrRaidRes .sheet #rrTitle{position:static}
+#scrRaidRes .sheet #rrTown{color:#ffdf91}
+
+/* 무한모드 보상 선택: 제목·다시 뽑기를 고정하고 카드만 세로로 넘긴다. */
+#scrPick.screen:not(.rest) .pick{
+  display:flex;flex-direction:column;gap:8px;min-height:0;max-height:100%;width:min(420px,100%);
+  overflow:visible;margin:0;padding:0;color:#f4f8ff
+}
+#scrPick.screen:not(.rest){justify-content:center;background:linear-gradient(#07132233,#07132270);padding-top:max(56px,env(safe-area-inset-top))}
+#scrPick.rest .pick-window{display:none}
+#scrPick .pick-window{min-height:0;display:flex;flex-direction:column}
+#scrPick .pick-window .ssd-scroll{height:auto;min-height:0;touch-action:pan-y;padding-block:5px}
+#scrPick .pick-head,#scrPick .pick-reroll{flex:none}
+#scrPick.screen .pick .pick-head{
+  background:#10243bef;box-shadow:0 3px 10px #030d1c55;border:1px solid #536987;
+  padding:8px 6px;gap:6px;border-radius:12px
+}
+#scrPick .pick-head #pickNext{display:flex;flex-direction:column;align-items:center;gap:10px;line-height:1.45}
+#scrPick #pickNext .boss-pats:not(:empty){display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 3px}
+#scrPick.drop #pickNext{display:none}
+#scrPick.screen .pick .pick-head b{font:800 21px/1.3 var(--ui-system-font);color:#ffdf91;text-shadow:none}
+#scrPick .pick-list{gap:8px;grid-template-columns:minmax(0,1fr)}
+#scrPick .pick-list .pick-card{touch-action:pan-y;min-width:0;overflow-wrap:anywhere}
+#scrPick .pick-window .pick-card .pick-det{font:500 14px/1.35 var(--ui-system-font)}
+#scrPick .pick-window .pick-card .pick-chg{font-size:18px}
+@media(max-height:620px){
+  #scrPick.screen:not(.rest) .pick{gap:4px}
+  #scrPick .pick-list{gap:6px}
+  #scrPick .pick-list .pick-card{padding:5px 8px;gap:8px}
+  #scrPick .pick-list .pick-card .pick-det{font-size:13px}
+  #scrPick .pick-head .pick-next{font-size:13px}
+}
+#scrPick .pick-card .pick-body{min-width:0;word-break:keep-all}
+#scrPick .pick-gain{width:100%;margin-bottom:8px}
+#scrPick .pick .pick-reroll{white-space:normal;min-height:48px;font:700 14px/1.35 var(--ui-system-font)}
+
+
+/* 보상 한 장 = 분류·변화량 한 줄과 설명 두 줄. 아이콘은 상세 설명 전용이다. */
+#scrPick:not(.drop) #pickList{grid-auto-rows:1fr}
+#pickList .pick-option{
+  display:grid;grid-template-columns:calc(var(--pick-icon) + 18px) minmax(0,1fr);
+  min-width:0;--pick-icon:44px;--pick-inset:12px;min-height:clamp(84px,13dvh,90px);
+  border:1px solid #496180;border-radius:12px;padding:0 var(--pick-inset);
+  background:linear-gradient(108deg,#213954,#152640);box-shadow:inset 3px 0 var(--acc);
+  animation:pickIn .28s ease-out backwards
+}
+#pickList .pick-option:has(.curse){background:linear-gradient(108deg,#472134,#281b30);border-color:#af5670}
+#pickList .pick-option:has(.relic){background:linear-gradient(108deg,#38295b,#201e3e);border-color:#8c77ba}
+#pickList .pick-option:has(.rare,.legend,.sel,.pick-card:focus-visible){border-color:var(--acc);outline:2px solid var(--acc);outline-offset:-2px}
+#scrPick #pickList .pick-option .pick-card[data-ux-kind]{
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:center;
+  padding:6px 0;border:none;background:none;box-shadow:none;animation:none;
+  min-width:0;color:white;font-family:var(--ui-system-font)
+}
+#pickList .pick-info .pick-ic{
+  width:var(--pick-icon);height:var(--pick-icon);border:1px solid var(--acc);border-radius:10px;
+  background:#0b192c;display:grid;place-items:center
+}
+#pickList .pick-option .pick-body{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:3px}
+#pickList .pick-heading{display:flex;align-items:baseline;gap:7px;min-width:0;line-height:1.3;margin-bottom:3px}
+#pickList .pick-option .pick-kind,#pickList .pick-limit{flex:none;font:700 13px/1.3 var(--ui-system-font);white-space:nowrap}
+#pickList .pick-limit{margin-left:auto;color:#ffdc86}
+#scrPick #pickList .pick-option .pick-chg{font:750 16px/1.3 var(--ui-system-font);color:#fff;min-width:0}
+#scrPick #pickList .pick-option :is(.pick-cost,.pick-det){
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  font:500 14px/1.4 var(--ui-system-font);white-space:pre-line;word-break:normal;color:#d5e4f5
+}
+#scrPick #pickList .pick-option .pick-det:has(+.pick-cost){-webkit-line-clamp:1}
+#scrPick #pickList .pick-option .pick-cost{color:#ffaba9;font-weight:700}
+#pickList .pick-info{
+  width:calc(var(--pick-icon) + 6px);padding:0 6px 0 0;border:none;background:transparent;
+  display:grid;justify-items:center;align-content:center;gap:4px;touch-action:pan-y;border-radius:8px
+}
+#pickList .pick-caption{font:600 12px/1.2 var(--ui-system-font);color:#b8dafa}
+#pickList .pick-option .pick-key{position:static;min-width:0;padding:1px 4px}
+@media(max-width:350px){
+  #pickList .pick-option{--pick-inset:9px;--pick-icon:42px}
+  #pickList .pick-heading{gap:5px}
+  #scrPick #pickList .pick-option .pick-chg{font-size:15px}
+  #scrPick #pickList .pick-option :is(.pick-det,.pick-cost){font-size:13px}
+}
+
+/* 무한모드 정비 보고. 출발 인원과 보상 버튼은 상세 내역 밖에 둔다. */
+#scrPick.screen.rest{justify-content:center;background:#061222eb;padding-top:max(56px,env(safe-area-inset-top))}
+#scrPick.rest .pick{display:flex;flex-direction:column;min-height:0;max-height:100%}
+#scrPick.rest #pickRest{
+  display:flex;flex-direction:column;gap:8px;min-height:0;padding:16px 14px;
+  background:linear-gradient(#07162aa8,#091628 34%),var(--result-scene) center top/100% auto no-repeat,#091628;
+  border:1px solid #526987;border-radius:16px;box-shadow:0 8px 24px #0006;
+  font-family:var(--ui-system-font);color:#f5f8ff
+}
+#pickRest>:not(.rest-window){flex:none}
+#scrPick.rest #pickRest #restHead{font-size:clamp(17px,5vw,22px)}
+#scrPick.rest #pickRest #restHead.long{font-size:clamp(14px,4.4vw,18px)}
+#pickRest #restKind{font:700 13px/1.4 var(--ui-system-font);color:#e1edff;text-shadow:0 1px 3px #000}
+#pickRest .rest-window{display:flex;flex-direction:column;min-height:0}
+#pickRest #restScroll{height:auto;min-height:0;touch-action:pan-y}
+#pickRest #restLore{text-align:left;color:#c7d6e8;word-break:keep-all;margin-bottom:8px}
+#pickRest .rest-rows{margin:0;gap:0}
+#pickRest .rest-rows div{align-items:center;background:none;border-radius:0;padding:8px 0;border-top:1px solid #31425a}
+#pickRest .rest-rows span{color:#edf5ff}
+#pickRest .rest-rows small{font:500 12px/1.4 var(--ui-system-font);color:#b6c8dd;word-break:keep-all}
+#pickRest .rest-rows b{font:750 16px/1.3 var(--ui-system-font);white-space:nowrap}
+#pickRest #restTotal .total{padding:11px;background:#21334c;border:1px solid #536481;border-radius:8px;box-shadow:none}
+#pickRest #restTotal b{font-size:20px}
+@media(max-height:620px){
+  #scrPick.rest #pickRest{gap:5px;padding:10px 12px}
+  #pickRest .rest-rows div{padding:4px 0}
+}
+
+/* 일시정지에서는 목록만 스크롤하고 주요 동작을 고정한다. */
+#scrPause.screen:not(.field-screen)>.sheet.stack{
+  display:flex;flex-direction:column;overflow:hidden;max-height:100%;padding:16px;gap:8px;
+  background:linear-gradient(#192d48,#0d1b31);border:1px solid #597191;border-radius:16px
+}
+#scrPause .sheet>:not(.pause-window){flex:none}
+#scrPause .sheet .pause-window{flex:0 1 auto;display:flex;flex-direction:column}
+#scrPause .sheet #pSp{min-height:0;max-height:none;height:auto;touch-action:pan-y;padding-block:6px}
+#scrPause .sheet .row{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+#scrPause .sheet .btn{min-height:48px;font:700 15px/1.35 var(--ui-system-font);padding:6px}
+#scrPause .sheet #pResume{font-size:19px}
+#scrPause .sheet #pRestartNote{margin:0;font-size:13px;line-height:1.35;color:#d4e1f4}
+@media(max-height:620px){
+  #scrPause.screen:not(.field-screen)>.sheet.stack{gap:6px;padding:12px}
+}
+/* 멈춰 있는 전투 정보는 선택 화면과 겹치지 않게 한다. */
+body:has(#scrPick:not([hidden])) #hud :is(.hud-goal,.hud-bottom,#hudLiveStatus,#hudBossNear),
+body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
+#scrPause #pSp .st-grid{grid-template-columns:34% minmax(0,1fr);gap:6px 8px;word-break:keep-all}
+#scrPause #pSp .st-grid b{overflow-wrap:anywhere}
+#scrPause #pSp .inv-grid:has(.empty):not(:has(button)){
+  grid-template-columns:repeat(auto-fit,minmax(34px,1fr));gap:6px
+}
+#scrPause #pSp .inv-cell.empty{height:24px;min-height:0;border-radius:6px}
+
+/* 설정·백업·패치 노트는 본문만 스크롤한다. */
+:is(#scrSet,#scrBackup,#scrNotes).screen:not(.field-screen)>.sheet{
+  display:flex;flex-direction:column;width:min(420px,100%);max-height:100%;overflow:hidden;
+  padding:16px;gap:10px;border:1px solid #577495;border-radius:16px;
+  background:linear-gradient(145deg,#1b304c,#0c1b30 72%);color:#f4f7ff;
+  font-family:var(--ui-system-font);word-break:keep-all;overflow-wrap:anywhere
+}
+:is(#scrSet,#scrBackup,#scrNotes).screen:not(.field-screen)>.sheet>h2{
+  font:800 23px/1.35 var(--ui-system-font);color:#ffdf91;padding:0 0 16px;margin:0;border-bottom:0
+}
+:is(#scrSet,#scrBackup,#scrNotes) .sheet>:not(.ld-list){flex:none}
+:is(#scrSet,#scrBackup,#scrNotes) .sheet>.ld-list{display:flex;flex:0 1 auto;flex-direction:column}
+:is(#scrSet,#scrBackup,#scrNotes) .ssd-scroll{min-height:0;height:auto;touch-action:pan-y}
+:is(#scrSet,#scrBackup,#scrNotes) .ssd-scroll>div{padding:3px}
+:is(#scrSet,#scrBackup,#scrNotes).screen .sheet .btn{
+  min-height:48px;width:100%;margin:0;padding:7px 8px;font:700 15px/1.35 var(--ui-system-font);
+  white-space:normal;word-break:keep-all;border:1px solid #637d9d;border-radius:9px;
+  background:linear-gradient(#2c4564,#1a304e);box-shadow:none;text-shadow:none
+}
+:is(#scrSet,#scrBackup,#scrNotes).screen .sheet .btn:active{background:#365577}
+:is(#scrSet,#scrBackup,#scrNotes) .sheet .muted{font-size:13px;line-height:1.5;color:#bdcee2}
+#scrSet .manage-footer{display:flex;gap:8px}
+#scrSet.screen .sheet #setBack::before{display:none}
+#scrSet[data-save-only] :is(#setJump,#setDataTitle){display:none}
+#scrSet .sheet #setList{margin:0 0 12px}
+#scrSet .sheet .set-row{min-height:48px;padding:5px 1px;gap:10px;border-bottom:1px solid #344862}
+#scrSet .set-row small{font-size:12px;line-height:1.4;color:#bdcee2}
+#scrSet .switch{margin:0;border-color:#607892;background:#101f34}
+#scrSet .switch:checked{background:#2375a9;border-color:#89cfff}
+#scrSet .sheet #setLog{display:flex;flex-direction:column;gap:3px}
+#scrSet .sheet #setLog small{font:500 12px/1.4 var(--ui-system-font);color:#caddef}
+#scrSet .sheet #setStory{margin-top:8px}
+#scrSet .sheet #setDataTitle{margin:16px 0 6px;color:#ffdf91;font-size:17px}
+#scrSet .sheet #dataInfo{margin:0 0 10px}
+#scrSet .sheet .data-box{display:grid;gap:8px;padding:0;border:0;background:none;box-shadow:none}
+#scrSet .data-box .row{grid-template-columns:1fr;gap:8px}
+#scrSet .sheet .danger{border-top:1px solid #72505a;margin-top:12px;padding-top:12px}
+#scrSet.screen .sheet :is(#resetAsk,#resetYes),#scrLog.screen .sheet #logClear{
+  color:#ffb9b5;background:#3a2435;border:1px solid #945868;box-shadow:none
+}
+#scrSet .warn,#scrBackup .warn,#scrBackup .err{color:#ffb9ad;font-size:14px;line-height:1.45}
+#scrBackup .sheet :is(.err:empty,.muted:empty){display:none}
+#scrBackup .sheet textarea.code{display:block;min-height:96px;max-height:18dvh;padding:10px;line-height:1.45;
+  font-size:14px;scrollbar-width:thin;scrollbar-color:#9dc6e4 #233653}
+#scrBackup .sheet .stack{gap:10px}
+#scrBackup .sheet .stack p{margin:0}
+#scrBackup .cmp{table-layout:fixed;margin:0;background:#0c1a2e;border-radius:8px}
+#scrBackup .cmp :is(td,th){padding:8px 6px;overflow-wrap:anywhere}
+#scrBackup .cmp :is(td,th):last-child{color:#ffdc86}
+#scrBackup .sheet #bkApply{color:#ffe094;border-color:#b19761}
+#scrNotes #notesMeta{margin:0;color:#bdd9f5}
+#scrNotes details{border-bottom:1px solid #3b5370}
+#scrNotes summary{padding:13px 2px;min-height:48px;font-weight:700;cursor:pointer}
+#scrNotes details[open] summary{color:#ffdc86}
+#scrNotes .notes-list{color:#e1ebf6;margin:0 0 12px}
+#scrLog .sheet #logMeta{margin:0 0 10px;line-height:1.5;overflow-wrap:anywhere}
+#scrLog .sheet #logEmpty{background:#142942;color:#d4e3f5;border-radius:10px;padding:16px;line-height:1.55}
+#scrLog .sheet .log-row{grid-template-columns:minmax(0,1fr) minmax(30px,.55fr) auto;min-height:32px}
+#scrLog .log-row span{white-space:normal;overflow-wrap:anywhere}
+#scrLog #logList{padding:0;list-style:none}
+#scrLog #logList li{padding:10px;background:#172b46;border-radius:8px;word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:350px),(max-height:620px){
+  :is(#scrSet,#scrBackup,#scrNotes).screen:not(.field-screen)>.sheet{gap:7px;padding:12px}
+}
+#scrBackup .sheet #bkEnterBox:has(#bkCompare:not([hidden])) #bkInput{min-height:56px;height:56px}
+#scrBackup #bkCompare{scroll-margin-block:5px}
+#scrLog #logMeta,#scrLog #logCounts{white-space:pre-line}
+#scrLog #logVersions{margin-bottom:10px;border-block:1px solid #344862}
+#scrLog :is(#logVersions,#logActions) summary{cursor:pointer;min-height:44px;padding:12px 2px;color:#bbdcff}
+#scrLog #logCounts{font-size:14px;line-height:1.7;padding:0 4px 12px}
+#scrLog #logList small{display:block;font-size:13px;color:#b5cce4;margin-top:4px}
+#scrLog .sheet .ssd-scroll .row{display:grid;grid-template-columns:1fr 1fr}
+#scrLog .sheet :is(#logMore,#logAll){width:100%;min-height:48px}
+#scrLog .sheet #logActions{margin-top:16px;border-top:1px solid #425875}
+#scrLog .sheet #logRaw{width:100%;height:120px;margin-top:8px}
+#scrLog.screen:not(.field-screen)>.sheet{background-image:linear-gradient(#07101fc9,#081224f0 55%),var(--product-assets-town-story-camp)}
+#scrLog .sheet .ssd-scroll .row #logClear{grid-column:auto}
+
+/* 밤 행렬 · 수비대 · 방어 시설 */
+:is(#scrRaid,#scrGuard,#scrFort,#scrLevels).screen:not([hidden]){
+  padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));
+  background:#061324a6;color:#edf5ff
+}
+:is(#scrRaid,#scrGuard,#scrFort,#scrLevels).screen>.sheet{
+  display:flex;flex-direction:column;overflow:hidden;width:min(100%,440px);height:100%;max-height:850px;
+  padding:12px;gap:8px;border-radius:15px;border:1px solid #577695;
+  background:linear-gradient(155deg,#1c334e,#0d1d34 64%);font-family:var(--ui-system-font);word-break:keep-all;overflow-wrap:anywhere
+}
+:is(#scrRaid,#scrGuard,#scrFort,#scrLevels) .sheet>:not(.ld-list){flex:none}
+:is(#scrRaid,#scrGuard,#scrFort,#scrLevels) .ssd-scroll>div{padding:3px}
+#scrRaid .sheet .raid-banner-art{margin:-12px -12px 0;min-height:clamp(75px,13dvh,118px);padding:0 10px}
+#scrRaid .raid-banner-copy{padding:8px 60px 9px 0}
+#scrRaid .raid-banner-copy h2{font:800 23px/1.2 var(--ui-system-font);color:#ffe099;margin:4px 0 0}
+#scrRaid .raid-banner-copy p{margin:0}
+#scrRaid .raid-banner-art .back{min-height:44px;color:white}
+#scrRaid .raid-readiness{margin:0;gap:5px}
+#scrRaid .raid-readiness div{padding:6px 2px;background:#102039;border-color:#3b5876}
+#scrRaid .raid-readiness span{color:#c8daed;font-size:12px}
+#scrRaid .raid-readiness b{font:750 18px/1.1 var(--ui-system-font);color:#ffe19b}
+#scrRaid .raid-threat{margin:0 0 8px;padding:0;background:none;border:0;color:#ecf4ff}
+#scrRaid .raid-threat p{margin:2px 0}
+#scrRaid .raid-action{padding:8px 10px;gap:3px 6px}
+#scrRaid .raid-action b{font:750 16px/1.3 var(--ui-system-font)}
+#scrRaid .raid-action small{font:500 13px/1.35 var(--ui-system-font)}
+#scrRaid .raid-action:not(.raid-action-direct),#scrRaid .raid-action:disabled{background:#152740;border-color:#45607c;color:#d4e3f4}
+#scrRaid .raid-action-direct:not(:disabled){background:linear-gradient(110deg,#ffe3a5,#e7b969)}
+#scrRaid .raid-detail{background:#0e1c31;border-color:#3b526b}
+#scrRaid .raid-detail summary{font-size:14px;color:#d2e6fa}
+#scrRaid .raid-shortcuts{margin:0}
+#scrRaid .raid-shortcuts button,.defense-sheet .defense-head button.btn{
+  font:700 14px/1.3 var(--ui-system-font);color:white;min-height:46px;background:#263e60;border:1px solid #617d9d;box-shadow:none;border-radius:8px
+}
+:is(#scrGuard,#scrFort) .defense-head{position:static;background:none;padding:0;margin:0;gap:2px;border:0}
+:is(#scrGuard,#scrFort) .defense-head h2{font:800 22px/1.25 var(--ui-system-font);color:#ffdf91;margin:0}
+.defense-wallet button[data-resource]{display:flex;align-items:center;gap:6px;min-height:44px;flex:1;justify-content:center;
+  background:#0c1b31;border:1px solid #415b76;border-radius:8px;font:700 14px/1.2 var(--ui-system-font);color:#ffdf91;padding:4px}
+.defense-tabs{display:flex;border-bottom:1px solid #48617b}
+.defense-tabs button{flex:1;min-width:0;min-height:44px;border:0;border-bottom:3px solid transparent;background:none;
+  padding:3px;color:#c9d9ee;font:700 15px/1.3 var(--ui-system-font)}
+.defense-tabs button[aria-pressed=true]{color:#9cddff;border-bottom-color:#91d6ff;background:#294563}
+:is(#scrGuard,#scrFort) .sheet .raid-line{padding:6px 8px;margin:0 0 8px;background:#10223b;border-left:3px solid #779dbf;color:#dceaf8}
+.defense-sheet .gd-sec{margin-top:8px}
+.defense-sheet .gd-sec h3{color:#ffdf91;font:750 16px/1.35 var(--ui-system-font)}
+.defense-sheet .gd-sec .upg{background:#172c47;border:1px solid #3f5975;border-radius:10px;padding:9px;gap:5px 8px}
+.defense-sheet .gd-sec .upg-head b{font:750 15px/1.35 var(--ui-system-font);color:#fff}
+.defense-sheet .gd-sec .upg-eff,.defense-sheet .gd-sec .muted{font:500 13px/1.4 var(--ui-system-font);color:#c7d9ed}
+.defense-sheet .gd-sec .buy{min-height:48px;font:700 14px/1.3 var(--ui-system-font);border-radius:8px}
+.defense-sheet .gd-sec .buy:disabled{background:#0e1f36;color:#c8daed;opacity:1;box-shadow:none;border:1px solid #526881}
+.defense-sheet .gd-bp{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.defense-sheet .gd-bp span{padding:8px;font-size:13px;border-radius:7px}
+.defense-sheet .gd-bp span.on::before{content:'✓ '}
+:is(#scrGuard,#scrFort,#scrLevels) .village-tabs{display:block;margin:0;padding:0}
+:is(#scrGuard,#scrFort,#scrLevels) .village-tabs[hidden],:is(#scrGuard,#scrFort,#scrLevels) .village-tabs :is(b,.village-home){display:none}
+:is(#scrGuard,#scrFort,#scrLevels) .village-tab-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+:is(#scrGuard,#scrFort,#scrLevels) .village-tab-list button.btn.small[type]{
+  min-width:0;min-height:44px;padding:0;background:#102039;border:0;border-radius:6px;box-shadow:none;
+  font:650 13px/1.25 var(--ui-system-font);color:#c7d9ed;outline:0
+}
+:is(#scrGuard,#scrFort,#scrLevels) .village-tab-list button.btn.small[aria-current="page"]{background:#33435b;color:#ffdf91;box-shadow:inset 0 -3px #ffda83}
+#ftBody .upg>:is(.muted,.defense-status){grid-column:1/-1;justify-self:start;margin:0}
+#ftBody [data-section="repair"] .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#ftBody .row2 button.btn{min-height:58px;min-width:0;border-radius:8px;box-shadow:none;border:1px solid #587897;
+  background:#284361;color:#edf6ff;font:700 14px/1.3 var(--ui-system-font);padding:5px}
+#ftBody .row2 button.primary:enabled,#ftBody .row2 button.primary:disabled+button:enabled{
+  background:linear-gradient(110deg,#ffe3a5,#e7b969);color:#352415;border-color:#f9e1aa}
+#ftBody .row2 button:disabled{background:#102039;color:#b0bfd2;opacity:1}
+.defense-sheet .gd-sec .muted{margin-top:6px}
+/* 지역 선택 */
+#scrLevels.screen>.sheet>h2{display:flex;align-items:center;gap:6px;margin:0;padding:0;min-height:44px;
+  font:800 21px/1.2 var(--ui-system-font);color:#ffdf91;background:none;border:0}
+#scrLevels.screen>.sheet>h2::after{display:none}
+#scrLevels .map-jumps,#scrLevels .map-tools{display:flex;gap:6px}
+#scrLevels .map-tools:not(:has(button:not([hidden]))),#scrLevels .map-jumps[hidden]{display:none}
+#scrLevels .village-tab-list{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}
+#scrLevels.screen>.sheet :is(.map-tools button,.map-jumps>*,#mapStars,#levelsBack){
+  padding:4px 9px;min-height:44px;min-width:0;border:1px solid #486889;background:#1c3554;
+  color:#e1eeff;box-shadow:none;border-radius:8px;font:700 14px/1.25 var(--ui-system-font);text-shadow:none}
+#scrLevels.screen>.sheet #levelsBack::before{display:none}
+#scrLevels.screen>.sheet #mapStars{color:#ffdb87;background:#102039}
+#scrLevels.screen>.sheet #mapCurrent{color:#ffdf91;border-color:#b89761}
+#scrLevels .map-tools button,#mapChapter{flex:1}
+#scrLevels #levelGrid{padding:0;gap:5px}
+#scrLevels #levelGrid .ux-region{margin:4px 0;min-height:clamp(55px,9dvh,80px)}
+#scrLevels #levelGrid .lv{min-height:52px}
+#scrLevels #levelGrid .lv.cur{background:linear-gradient(145deg,#ffdf9a,#cc984c);color:#2f1b0a}
+#scrLevels #levelGrid .lv.cur .st{color:#472906}
+#resourceHint.above::before{top:auto;bottom:-6px;transform:translateX(-50%) rotate(225deg)}
+#scrLevels.screen>.sheet>.village-tabs>.village-tab-list>button.map-tab[type]{
+  min-height:44px;
+  border:0;border-image:none;border-radius:6px;background:#102039;box-shadow:none;color:#d6e6fa;min-width:0;
+  font:650 13px/1.3 var(--ui-system-font);text-shadow:none;outline:0;padding:0;white-space:normal
+}
+#scrLevels.screen>.sheet>.village-tabs>.village-tab-list>button.map-tab[aria-current="page"]{
+  background:#33435b;color:#ffdf91;box-shadow:inset 0 -3px #ffda83
+}
+#scrLevels .map-tools .camp-roster{margin:0;width:auto}
+#scrCard.screen>.card{display:flex;flex-direction:column;align-items:stretch;overflow:hidden;gap:7px}
+#scrCard .card>:not(.ld-list){flex:none}
+#scrCard .card>.ld-list{flex:0 1 auto;min-height:0}
+#briefScroll>div{display:grid;gap:6px;padding:3px 6px}
+#briefScroll>div>:empty{display:none}
+#scrCard .ux-card-banner{min-height:clamp(94px,18dvh,154px)}
+#scrCard .card>.ld-list{display:flex;flex-direction:column}
+#briefScroll{height:auto;min-height:0;touch-action:pan-y}
+#briefScroll>div{justify-items:center}
+#scrCard #cardHero>span{min-width:0;display:grid;gap:2px}
+#cardHero>span b{font:700 15px/1.2 var(--ui-system-font)}
+#cardHero>span small{font:500 13px/1.3 var(--ui-system-font);color:#d5e8ff;word-break:keep-all}
+#scrLevels.screen[data-root]>.sheet{height:auto;max-height:100%}
+#scrLevels[data-root] .ld-list{display:flex;flex-direction:column;flex:0 1 auto}
+#scrLevels[data-root] #mapScroll{height:auto;min-height:0}
+
+/* 대장 버튼의 기존 터치 영역과 보스 상태 회피 기준은 유지한다. */
+#skillBtn #skillMode,#skillBtn #skillLbl{
+  position:absolute;white-space:nowrap;border-radius:8px;font:750 12px/16px var(--ui-system-font);
+  color:#e1efff;background:#101d32;border:1px solid #6680a2;box-shadow:0 1px 3px #030b19;padding:1px 6px
+}
+#skillBtn #skillMode{right:-4px;top:-3px}
+#skillBtn.auto #skillMode{background:#b6e5ff;color:#102442;border-color:#ecf8ff}
+#skillBtn.ready #skillLbl{color:#321f08;background:#ffdc87;border-color:#ffe5a4}
+#skillBtn.active #skillLbl{background:#b4f2cc;color:#133126;border-color:#d1ffe4}
+#scrPause #pauseSkill{
+  display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:2px 8px;
+  min-height:54px;padding:6px 10px;background:#192e4b;border:1px solid #506d92;border-radius:9px;
+  text-align:left;color:#e6f1ff;font:500 13px/1.3 var(--ui-system-font)
+}
+#pauseSkill>:first-child{grid-area:1/1/3/2;width:36px;height:36px}
+#pauseSkill b,#pauseSkill span{grid-column:2}
+#pauseSkill strong{grid-area:1/3/3/4;color:#b4e3ff}
+#pauseSkill strong::after{content:'  ›'}
+#scrPause #pauseSkill b{font:750 14px/1.35 var(--ui-system-font);color:#ffdf98}
+#infoPop #infoBody p{font:500 14px/1.45 var(--ui-system-font);word-break:keep-all}
+#infoPop #infoBody p+p{margin-top:5px}

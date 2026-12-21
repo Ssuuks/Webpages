@@ -2133,7 +2133,7 @@ file:squad/assets/ui/icons/icon-status-bookmark-v01.png		asset-outside-export	20
 file:squad/assets/ui/icons/icon-status-complete-v01.png		asset-outside-export	ca1d9316f31743ada8c555415dd1afb5e87acad7	-
 file:squad/assets/ui/icons/icon-status-info-v01.png		asset-outside-export	fa21ed8358031d0030468f18dfcb0b558ce0ab56	-
 file:squad/assets/ui/icons/icon-status-locked-v01.png		asset-outside-export	d518b7f03a7a53523a9ebe39d8992ed1a03794cc	-
-file:squad/assets/ui/icons/icon-status-star-v01.png		asset-outside-export	2fde0ee8c068858ec3631acbf95f592cc6f1d07b	-
+file:squad/assets/ui/icons/icon-status-star-v01.png	product.assets.ui.icons.icon-status-star-v01	product-export	2fde0ee8c068858ec3631acbf95f592cc6f1d07b	current:assets/ui/icons/icon-status-star-v01.png
 file:squad/assets/ui/icons/icon-status-stars-v01.png		asset-outside-export	c12f8dc937ba1ef499897709b08e99b831827f40	-
 file:squad/assets/ui/icons/icon-status-unlocked-v01.png		asset-outside-export	c77ab332a0afb03c064badcbf32258164de2359f	-
 file:squad/assets/ui/icons/icon-status-waiting-v01.png		asset-outside-export	8b01aa76244aef25a96f00f0995153ce9d7b7f63	-
@@ -2142,7 +2142,7 @@ file:squad/assets/ui/icons/icon-story-archive-v01.png		asset-outside-export	6530
 file:squad/assets/ui/icons/icon-story-dialogue-v01.png		asset-outside-export	9d80d819f03b10c533802ee938690730c48304cc	-
 file:squad/assets/ui/icons/icon-wallet-blueprint-v01.png	product.assets.ui.icons.icon-wallet-blueprint-v01	product-export	0c174ba6cd0071591b0e1a5844aee14644f8821f	current:assets/ui/icons/icon-wallet-blueprint-v01.png
 file:squad/assets/ui/icons/icon-wallet-coins-v01.png	product.assets.ui.icons.icon-wallet-coins-v01	product-export	125994fc6de26afbb38c2da8d9e4aeb010ac658c	current:assets/ui/icons/icon-wallet-coins-v01.png
-file:squad/assets/ui/icons/icon-wallet-parts-v01.png		asset-outside-export	b18f5dceec344d41de98e6977a5d720c586b109b	-
+file:squad/assets/ui/icons/icon-wallet-parts-v01.png	product.assets.ui.icons.icon-wallet-parts-v01	product-export	b18f5dceec344d41de98e6977a5d720c586b109b	current:assets/ui/icons/icon-wallet-parts-v01.png
 file:squad/assets/ui/icons/icon-wallet-relic-ticket-v01.png		asset-outside-export	9727f9b51dd44d38c772acb1e2cf0e3fb807873a	-
 file:squad/assets/ui/icons/icon-wallet-signal-v01.png		asset-outside-export	0b00f375effcf1a7be36bd09c75934517ed98154	-
 file:squad/assets/ui/icons/icon-wallet-supply-v01.png		asset-outside-export	18b1601c565472e0f732846b2a35618a5cd26599	-
@@ -2176,10 +2176,10 @@ file:squad/assets/ui/panels/row-normal-v01.png		asset-outside-export	6a1a074421c
 file:squad/assets/ui/panels/row-selected-v01.png		asset-outside-export	998dcfcab38f5305066fcf4c93de72e600e39f79	-
 file:squad/assets/ui/results/result-chapter-medal.webp		asset-outside-export	299788b140c19df7ed62594ad91404893d842acb	-
 file:squad/assets/ui/results/result-defeat-banner.webp		asset-outside-export	bc8650246a2e096b9beea041bdee0f9d7ccfc57d	-
-file:squad/assets/ui/results/result-defeat-blank-v01.png		asset-outside-export	7343c6c17dd00023fdfe34db52ac1603c75cf145	-
+file:squad/assets/ui/results/result-defeat-blank-v01.png	product.assets.ui.results.result-defeat-blank-v01	product-export	7343c6c17dd00023fdfe34db52ac1603c75cf145	current:assets/ui/results/result-defeat-blank-v01.png
 file:squad/assets/ui/results/result-defeat-clean-v01.png		asset-outside-export	43046b43fbf69bda7f967813feb365311f413059	-
 file:squad/assets/ui/results/result-victory-banner.webp		asset-outside-export	64915c36e0b5c5fc10102dd01ca0ea0cce1fd783	-
-file:squad/assets/ui/results/result-victory-blank-v01.png		asset-outside-export	a337ae4cb69c7ee44ae243fd5ed9fbfc054cbb15	-
+file:squad/assets/ui/results/result-victory-blank-v01.png	product.assets.ui.results.result-victory-blank-v01	product-export	a337ae4cb69c7ee44ae243fd5ed9fbfc054cbb15	current:assets/ui/results/result-victory-blank-v01.png
 file:squad/assets/ui/results/result-victory-clean-v01.png		asset-outside-export	bf8c698c677a589a2b6897567c9233f8db03aea1	-
 file:squad/assets/ui/rewards/reward-coin-pouch-v01.png		asset-outside-export	2708df7aab3cdcd6e49c91b6ffd903feac55b819	-
 file:squad/assets/ui/rewards/reward-coin-stack-v01.png		asset-outside-export	ff95f372d0c55c1827557288546dcc373dec2f8f	-
