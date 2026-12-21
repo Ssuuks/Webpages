@@ -38,7 +38,7 @@
 
 현행 roster.js HEROES(82~), PETS(251~), AMMO(355~), MATES(951~), mates.js addSig(45~), bond.js BOND(14~)/syncBond(62~), story.js의 BOND/CAMP/PAIR/WIN/SHOUT, core.js newRaid(3504~), heroV(3966~), townworld.js STATIONS(238~)와 기존 HERO_ROLES, lab.js 및 brstate.js 조회. 으뜸 ID/초상/서비스/대사/효과는 등록되지 않았다. 기존 AMMO는 pierce, burst, rapid, frost(캠페인 후보), shock, acid, cure(b2 무한 전용); 실제 별 문턱 및 현재 무한 개방과 새 C2 배치는 서로 다르다. 치료탄은 현행 설명상 일부 적의 사람 회복/병력 증가 효과이지 의료병의 일반 치료와 동일하지 않다. 지역 배치 변경은 별도 엔진 승인. 실제 효과·수치·재화·기존 지급권 변경 없음.
 
-NPC 정착(C1 엔딩) → 개발 서비스(C2 각 지역) → 엔딩 지급(별 불필요, 실제 소유) → 편성/강화. 필수 탄종 해금은 인연/별/덱/노트 파밍과 무관. C1 엔딩까지는 보통탄과 승인된 총기 중심. C2 개발은 가상 효과 관찰·표현·안전 승인, 현실 탄약 설계/제조 세부 없음. 기존 연구소(으뜸 담당)와 작업장(영차)의 시각 자산 재사용 후보, 신규 필수 건물/재화 없음.
+NPC 정착(C1 엔딩) → 개발 서비스(C2 각 지역) → 엔딩 지급(별 불필요, 실제 소유) → 편성/강화. 필수 탄종 해금은 인연/별/덱/노트 파밍과 무관. C1 마지막 전투까지는 보통탄과 승인된 총기 중심. 귀환·축하 뒤 으뜸 NPC 첫 방문에서 관통탄을 선물로 소개한다. C2 개발은 가상 효과 관찰·표현·안전 승인, 현실 탄약 설계/제조 세부 없음. 기존 연구소(으뜸 담당)와 작업장(영차)의 시각 자산 재사용 후보, 신규 필수 건물/재화 없음.
 
 **추천 키트 A — 특수 탄종의 응용 연구자(후보, 승인/수치/코드 HOLD)**
 
@@ -62,17 +62,17 @@ sceneID: "br_eutteum_discover"
 placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-END","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
 owner: "eutteum"
 status: "proposed"
-runtimeMapping: "C1 ending1 파티 후일담 신규 후보; 총괄 큐 HOLD"
+runtimeMapping: "C1 ending1 파티 후일담에서 NPC 발견과 관통탄 첫 소개 동시; 실제 지급 연결은 별도"
 event: "discover"
 condition: "C1-P06 승리 파티 실제 귀환 후; 정착 표시 전"
 requiredJoins: []
 requiredSeen: []
 cycleLStars: "C1 L20 승리·귀환·축하 이후; 전투 소유 불필요"
 location: "축하 파티 광장"
-cast: ["narr","eutteum","newt"]
+cast: ["narr","eutteum","mungchi","newt"]
 purpose: "당대 최고의 지성"
 conflictActionDecision: ["승리 파티 조명 관찰","으뜸이 자발적으로 거처 요청","지휘관이 처음부터 작업 공간 제공"]
-lines: [{"who":"narr","text":"승리 축하 파티. 보라색 머리의 여성이 파티에 쓰인 조명을 살피다 지휘관 쪽으로 걸어온다."},{"who":"eutteum","text":"광량의 편차가 상당하군. 축하 행사의 미학적 완성도에는 개선의 여지가 있어."},{"who":"narr","text":"그녀가 조명 하나를 바로잡고 밝아진 광장을 만족스럽게 본다."},{"who":"eutteum","text":"으뜸. 명실상부한 당대 최고의 지성이자 발명가. 영광인 줄 알아."},{"who":"eutteum","text":"내 연구를 계속할 장소가 필요해. 네 마을이면 적합하겠군."},{"who":"narr","text":"지휘관은 망설임 없이 작업 공간을 가리킨다."},{"who":"eutteum","text":"합리적인 판단이야. 적어도 의사결정권자의 지적 수준은 기대해 볼 만하겠어."},{"who":"newt","text":"저 조명 내가 단 건데?"}]
+lines: [{"who":"narr","text":"승리 축하 파티. 보라색 머리의 여성이 파티에 쓰인 조명을 살피다 지휘관 쪽으로 걸어온다."},{"who":"eutteum","text":"광량의 편차가 상당하군. 축하 행사의 미학적 완성도에는 개선의 여지가 있어."},{"who":"narr","text":"그녀가 조명 하나를 바로잡고 밝아진 광장을 만족스럽게 본다."},{"who":"eutteum","text":"으뜸. 명실상부한 당대 최고의 지성이자 발명가. 영광인 줄 알아."},{"who":"narr","text":"으뜸이 작업대 위에 탄약 상자를 올려놓는다."},{"who":"eutteum","text":"터무니없이 약한 너희를 위한 선물이야. 관통탄. 앞의 적을 뚫고 뒤까지 맞혀."},{"who":"mungchi","text":"고마운데, 우리 방금 싸움 끝났어."},{"who":"eutteum","text":"…그래? 나 밤새 만들었는데."},{"who":"eutteum","text":"내 연구를 계속할 장소가 필요해. 네 마을이면 적합하겠군."},{"who":"narr","text":"지휘관은 망설임 없이 작업 공간을 가리킨다."},{"who":"eutteum","text":"합리적인 판단이야. 적어도 의사결정권자의 지적 수준은 기대해 볼 만하겠어."},{"who":"newt","text":"저 조명 내가 단 건데?"}]
 cue: "A1 개인 등장 컷/조명; 지휘관 비식별. 메인 축하 군중은 A2"
 estimatedReadingSeconds: 39
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -80,7 +80,7 @@ variants: "현장·표정 미지원 시 초상/지문. 실제 조건 불충족 �
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 인물: 기존 원문 없음"
-compactFallback: "으뜸. 명실상부한 당대 최고의 지성이자 발명가. 영광인 줄 알아. 네 마을에서 연구를 계속하겠어."
+compactFallback: "으뜸. 명실상부한 당대 최고의 지성이자 발명가. 영광인 줄 알아. 관통탄은 터무니없이 약한 너희를 위한 선물이야. 네 마을에서 연구를 계속하겠어."
 ```
 
 ### br_eutteum_settle — 가장 효율적인 배치
@@ -125,18 +125,18 @@ requiredJoins: []
 requiredSeen: []
 cycleLStars: "C2 엔딩 별 조건 없음"
 location: "마을"
-cast: ["narr","eutteum"]
+cast: ["narr","eutteum","nabi"]
 purpose: "현장으로"
 conflictActionDecision: ["현장으로","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"최종 작전이 끝나고 마을이 다시 분주해진다. 으뜸이 작업복 차림으로 지휘관 앞에 선다."},{"who":"eutteum","text":"연구실에서 얻을 수 있는 표본만으로는 외적 타당도가 불충분해. 잔존 침식에 대한 현장 검증이 필요하군."},{"who":"eutteum","text":"내가 개발한 기술의 운용까지 남에게 일임하는 건 직무 유기에 가까워."},{"who":"narr","text":"으뜸이 장비를 챙겨 지휘관 곁에 선다."},{"who":"eutteum","text":"앞으로 나도 출격하지. 당대 최고의 지성을 직접 활용할 기회야. 낭비하지 않도록 해."}]
-cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
+lines: [{"who":"narr","text":"최종 작전이 끝나고, 으뜸이 장비를 챙겨 지휘관 앞에 선다."},{"who":"eutteum","text":"다음 출격엔 나도 껴 줘. 이제 설명서 안 써도 되겠네."},{"who":"nabi","text":"설명서는 써. 다음에도 네가 따라올지는 모르잖아."},{"who":"eutteum","text":"…그건 맞네."},{"who":"narr","text":"으뜸이 장비 가방을 고쳐 멘다."},{"who":"eutteum","text":"그리고 나도 찾는 사람이 있어."}]
+cue: "찾는 사람이 있다는 사실만 말한다. 후보의 정체와 실종 경위는 인연 3·4에 남긴다. 새 에셋 불필요."
 estimatedReadingSeconds: 31
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "현장·표정 미지원 시 초상/지문. 실제 조건 불충족 시 미표시."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 인물: 기존 원문 없음"
-compactFallback: "내 기술의 운용을 남에게 일임할 수는 없지. 앞으로 나도 출격한다."
+compactFallback: "다음 출격엔 나도 껴 줘. 나도 찾는 사람이 있어."
 ```
 
 ### br_eutteum_bond_01 — 과학의 적
@@ -1145,12 +1145,12 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 | C1-P03 무너진 도시 | 미등장, 딸깍 관계 암시 없음 |
 | C1-P04 버섯 숲 | 미등장, 친구와 추모비 연결 금지 |
 | C1-P05 용암 협곡 | 미등장, 영차 시설 역할 독립 |
-| C1-P06 한밤 놀이공원 | 전투 불참. 빈 탈/귀환/축하 이후 discover/settle. END에서 새로운 위협/무전/미러세계/인간 변이 확증 금지 |
-| C2-P01 미러 모래 고개 | 구조 무전 및 통로 발견은 기존 총괄. 관통·작렬 가상 효과 개발, 우락이 회복 이후 인간 정체 인지. 친구 단서 발견 없음 |
+| C1-P06 한밤 놀이공원 | 전투 불참. 빈 탈/귀환/축하 이후 관통탄 선물과 discover/settle. END에서 새로운 위협/무전/미러세계/인간 변이 확증 금지 |
+| C2-P01 미러 모래 고개 | 구조 무전 및 통로 발견은 기존 총괄. 더 강한 적에 대응하는 속사 개발, 우락이 회복 이후 인간 정체 인지. 친구 단서 발견 없음 |
 | C2-P02 미러 눈보라 기지 | 빙결; 빙수 결말 존중, 실전 시험은 나비의 역할. 보스 둔화 보장 금지 |
 | C2-P03 미러 무너진 도시 | 전격, 딸깍 NPC 발견 후 검증된 기록 응용. 은폐·사고 정보 공개는 기존 순서 |
 | C2-P04 미러 버섯 숲 | 부식, 잔재≠본인. 지휘관 정체/가족 공개 총괄. 친구 연계 금지 |
-| C2-P05 미러 용암 협곡 | 속사, 영차 안전 승인과 생산. 대피/설비 정지 이후, 최초 원인 단정 금지 |
+| C2-P05 미러 용암 협곡 | 불길에서 착안한 작렬, 영차 안전 승인과 생산. 대피/설비 정지 이후, 최초 원인 단정 금지 |
 | C2-P06 미러 한밤 놀이공원 | 치료탄 공동 개발(보리). 회복 보장/하루 부활 금지. 최종 배웅/아침/불꽃 이후 무별 조건 전투 합류 |
 
 다음은 메인 담당에게 넘기는 NPC 개발 장면/반응 후보. 각 지역 필수 해금은 미소유/미편성/스킵에도 보장. 실제 전투 출격처럼 발화하지 않는다. 정확한 지역 레벨/해금 전후 순서/성과 화면은 총괄 승인. 딸깍 이전 페이즈의 관측은 현장 기록이지 딸깍의 확인 정보가 아니다.
@@ -1159,12 +1159,12 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_progress_c2_01"
-placement: {"state":"draft","kind":"progress","role":"MAIN_SERVICE_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"dawn2_1_recovery_confirmed","notes":["Piercing entry unlock precedes this post-recovery scene; explosive after research. Do not delay piercing."],"flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"MAIN_SERVICE_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"dawn2_1_recovery_confirmed","notes":["Rapid ammo after P01 recovery; piercing belongs to C1 ending gift."],"flowCandidate":"I"}
 owner: "eutteum"
 status: "proposed"
-runtimeMapping: "C2-P01 두 비트 후보: 최초 출격 정비(관통), 귀환 정비(작렬). 실제 지급·최초 확인에 맞춰 각각 표시하고 전체를 반복 재생하지 않는다."
+runtimeMapping: "C2-P01 구조 및 귀환 뒤 속사탄 첫 소개; 실제 지급 트리거 별도"
 event: "progress"
-condition: "NPC정착(eutteum) AND 해당 비트의 실제 사건: 관통=새 C2 출격 정비, 작렬=구조 뒤 기록 및 실제 사용 가능. 우락이 회복 확증은 귀환 이후만."
+condition: "NPC정착(eutteum) AND 우락이 구조·귀환 AND 속사탄 실제 사용 가능"
 requiredJoins: []
 requiredSeen: []
 cycleLStars: "C2-P01; 필수 개발 서비스 소유/인연/별 무관"
@@ -1172,8 +1172,8 @@ location: "마을 연구 작업대/현장 기록 열람"
 cast: ["narr","eutteum","mungchi"]
 purpose: "가설의 수정"
 conflictActionDecision: ["가설의 수정","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"으뜸이 보급 상자 하나를 짐칸에 올린다."},{"who":"eutteum","text":"너희가 터무니없이 약해서 내가 준비했어! 관통탄. 앞에 하나 맞히고 끝내지 말라고."},{"who":"mungchi","text":"……격려하러 온 건 아니지?"},{"who":"narr","text":"귀환 뒤. 으뜸이 출격 기록에서 한데 몰린 적을 손가락으로 짚는다."},{"who":"eutteum","text":"이번엔 작렬탄이야. 하나 맞히면 옆까지 터져. 나 없었으면 어쩔 뻔했어?"},{"who":"mungchi","text":"그럼 이건 공짜지? 우리가 약해서 주는 거니까."},{"who":"eutteum","text":"……한 상자만 가져가."}]
-cue: "앞 세 줄이 관통, 뒤 네 줄이 작렬. 보상 제어 없음; 이미 보유라면 첫 보급 문구 생략."
+lines: [{"who":"narr","text":"귀환한 뭉치 앞에 으뜸이 새 탄약 상자를 내려놓는다."},{"who":"eutteum","text":"다음엔 더 강한 놈들이 나올 거잖아. 너희가 터무니없이 약해서 속사탄도 준비했어."},{"who":"mungchi","text":"그럼 이것도 공짜지? 우리가 약해서 주는 거니까."},{"who":"eutteum","text":"……한 상자만 가져가."}]
+cue: "귀환 정비에서 한 번만. 관통탄 선물 컷 반복 금지; 보상 제어 없음."
 estimatedReadingSeconds: 34
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "전투 소유/실제 시험 출격을 가정하지 않음. 필수 해금은 스킵/재생/부재에 영향 없음. 지역 완료/기술 해금 선후는 총괄 정합."
@@ -1266,7 +1266,7 @@ sceneID: "br_eutteum_progress_c2_05"
 placement: {"state":"draft","kind":"progress","role":"MAIN_SERVICE_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"C2-P05_evacuation_shutdown_safety_review","flowCandidate":"I"}
 owner: "eutteum"
 status: "proposed"
-runtimeMapping: "C2-P05 속사 해금 관련 메인 대화 후보; 실제 지급 트리거 별도"
+runtimeMapping: "C2-P05 작렬 해금 관련 메인 대화 후보; 실제 지급 트리거 별도"
 event: "progress"
 condition: "NPC정착(eutteum) AND C2-P05 인원 대피·설비 정지 후 안전 검토/생산 가능 시"
 requiredJoins: []
@@ -1276,7 +1276,7 @@ location: "마을 연구 작업대/현장 기록 열람"
 cast: ["narr","eutteum","newt"]
 purpose: "안전은 목적의 일부"
 conflictActionDecision: ["안전은 목적의 일부","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"영차가 확인표를 놓는다. 으뜸이 그제야 속사탄 상자를 내놓는다."},{"who":"eutteum","text":"시험은 어제 끝났어. 내 쪽은."},{"who":"newt","text":"오늘 확인했으니까 오늘 쓰는 거야."},{"who":"narr","text":"으뜸이 상자 위 표에 오늘 날짜를 적는다."},{"who":"eutteum","text":"좋아. 정식 납품일은 오늘."},{"who":"newt","text":"그럼 오늘 퇴근도 하는 거지? 한잔해."}]
+lines: [{"who":"narr","text":"영차가 확인표를 놓자 으뜸이 작렬탄 상자를 내놓는다."},{"who":"eutteum","text":"협곡에서 불길이 옆으로 번지는 걸 봤지? 거기서 착안했어. 하나 맞히면 주변까지 터져."},{"who":"newt","text":"안전 확인은 오늘 끝났으니까, 오늘부터 쓰는 거야."},{"who":"eutteum","text":"좋아. 정식 납품일은 오늘."},{"who":"newt","text":"그럼 오늘 퇴근도 하는 거지? 한잔해."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 31
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
