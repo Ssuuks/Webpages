@@ -41,7 +41,7 @@ function fieldTelegraphs(st, ctxDef) {
   return out;
 }
 // growthPace: false without V3, else the mode's growth pace (growth.js GROWTH_PACE).
-export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops, encounterHpScale=1, growthPace=false) {
+export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops, encounterHpScale=1, growthPace=false, troopPromotion=false) {
   const promotion=activeTroopPromotion(st.growth,st.clock.tick);
   const bodies = [], byId=new Map();
   const b = st.foes.boss, moving=new Set(st.foes.active.map(f=>f.l2));
@@ -70,6 +70,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
   return deepFreeze({
     ...(b?.sweep?{bossCorrosion:activeSweepZones(b,st.clock.t).map(z=>({...z}))}:{}),
     ...(growthPace ? {growth:growthFacts(st.growth,sq,hero?.def,growthPace)} : {}),
+    ...(troopPromotion?{troopPromotion:true}:{}),
     phase: st.clock.phase, tick: st.clock.tick, t: st.clock.t, n: sq.n, peak: sq.peak,
     endT: st.clock.endT, cause: st.clock.cause,
     squad: { x:sq.x,z:sq.z,vx:sq.vx,pool:sq.pool,recoveryRate,radius:radiusOf(sq.n),

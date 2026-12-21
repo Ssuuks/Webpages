@@ -129,6 +129,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,patternRoles:p.boss.patternRoles,chargeInterrupt:p.boss.chargeInterrupt,hitT:bossHitT}:
     p.phase==='won'&&oldBoss?{...oldBoss,hp:0,dead:true}:null;
   screen.timedMods=p.timedMods;
+  screen.troopPromotion=p.troopPromotion===true;
   screen.newTelegraphs=p.telegraphs;
   if (!p.boss || p.boss.down || oldBoss?.id!==p.boss.id || oldPhase!=='arena' || p.tick<oldTick) { screen.bossPatternFired=[]; screen.bossChargeBlockedUntil=0; }
   screen.bossPatternFired??=[];

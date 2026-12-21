@@ -1,5 +1,6 @@
 import {productImage, productImageByPath} from './product-image-art.generated.js';
 import {bossChargePose} from './battle/campaign-view.js';
+import {TROOP_PROMOTION_TRIAL,troopPromotionTier} from './battle/growth.js';
 import {telegraphOutline} from './battle/telegraph-view.js';
 import {PRODUCT_VFX_API,productVfxActive,productProjectileVfxAllowed} from './pix/bg3-vfx-binding.js';
 /* 화면 그리기(도트) — 시뮬레이션 상태를 읽기만 한다(상태에 아무것도 쓰지 않는다).
@@ -750,7 +751,7 @@ export function formPositions(arr, g, out = []) {
    coexist with a main-sized rank even when the visual sum exceeds n. HUD remains exact.
    Rows are ordered far (screen top) to near (screen bottom); the near row is the
    readable front, the penultimate row is a rank showcase, the rear packs densely. */
-export function crowdArrange(n, g, artScale = 1) {
+export function crowdArrange(n, g, artScale = 1, promotionRanks = false) {
   n = Math.max(0, Math.floor(n));
   const baseCap = Math.min(43, Math.max(12, 12 + Math.floor(g.R * 13)));
   const cap = Math.max(12, Math.floor(baseCap / artScale));
@@ -758,7 +759,9 @@ export function crowdArrange(n, g, artScale = 1) {
   // Restore main-like growth cues BEFORE the crowd fills. Slot count stays unchanged.
   const c = [count, 0, 0, 0];
   for (const [t, cost, fraction] of [[3,1000,.07],[2,100,.17],[1,10,.32]]) {
-    c[t] = Math.min(Math.floor(count * fraction), Math.floor(n / cost));
+    const eligible = !promotionRanks || n >= TROOP_PROMOTION_TRIAL[t-1].threshold;
+    const slots = Math.floor(count * fraction);
+    c[t] = eligible ? Math.min(promotionRanks?Math.max(1,slots):slots, Math.floor(n / (promotionRanks?TROOP_PROMOTION_TRIAL[t-1].threshold:cost))) : 0;
     c[0] -= c[t];
   }
   const ranks=seqOf([0,c[1],c[2],c[3]]);
@@ -815,8 +818,8 @@ function crowdPositions(arr,g,out) {
 /* BG3 pilot: Sites-style rectangular loose grid inside the existing battle footprint.
    Keep visual count/tier policy; make the near rows foot-readable by placing higher tiers farther away.
    Square grid topology is projected with the existing camera, not a fixed screen-space square. */
-export function bg3LooseArrange(n,g,comp,artScale=1) {
-  const crowd=n>12?crowdArrange(n,g,artScale):null;
+export function bg3LooseArrange(n,g,comp,artScale=1,promotionRanks=false) {
+  const crowd=n>12?crowdArrange(n,g,artScale,promotionRanks):null;
   const c=crowd?crowd.comp.split(',').map(Number):comp;
   const ts=seqOf(c),count=ts.length,columns=Math.max(1,Math.ceil(Math.sqrt(count))),rows=[];
   // Redistribute the short final row so a lone soldier never forms a tail.
@@ -1823,7 +1826,7 @@ export function createRenderer(cvs, opt = {}) {
           break;
         }
         case 'troopPromotion': {
-          const tier=e.threshold===1000?3:e.threshold===100?2:1;
+          const tier=troopPromotionTier(e.threshold)?.rank ?? 1;
           const blue='#90DEFF',gold='#FFE29A',ink=tier===1?blue:gold;
           ring(e.x,e.z,Math.max(.3,R*.36),R+.65+tier*.13,.48,ink,{follow:'sq',thick:2});
           if(!reduce){
@@ -1837,7 +1840,7 @@ export function createRenderer(cvs, opt = {}) {
                 .32+(i%4)*.075,i%3===0?gold:i%3===1?blue:'#F3FBFF',i%4===0?2:1,8);
             }
           }
-          float(q.x,2.1+.3*R,q.z,e.name+' 승격',ink,{life:1,vz:q.vz,rise:.42,pill:true,nativeLabel:true});
+          float(q.x,2.1+.3*R,q.z,e.name+' 등장!',ink,{life:1,vz:q.vz,rise:.42,pill:true,nativeLabel:true});
           break;
         }
         case 'tick': tickAt.set(e.row, time); if (Math.random() < 0.5) fx('spark', e.x, 1.2 + Math.random(), e.z, 0.07); break;
@@ -4018,7 +4021,7 @@ export function createRenderer(cvs, opt = {}) {
       formPlans++;
       const comp = n <= 0 ? EMPTY_COMP : fComp ? nextComp(fComp, fN, n, g) : composeSquad(n, g);
       const same = fComp && fArr && !fArr.crowd && comp.join(',') === fArr.comp;
-      const arr = nativeHD3 && s.mode !== 'raid' ? bg3LooseArrange(n,g,comp,actorArtScale) : s.mode !== 'raid' && n > 12 ? crowdArrange(n,g,actorArtScale) : formArrange(comp,g,same?fArr:null);
+      const arr = nativeHD3 && s.mode !== 'raid' ? bg3LooseArrange(n,g,comp,actorArtScale,s.troopPromotion) : s.mode !== 'raid' && n > 12 ? crowdArrange(n,g,actorArtScale,s.troopPromotion) : formArrange(comp,g,same?fArr:null);
       if (!fArr || arr.key !== fArr.key) {
         const first=!fComp||!units.length, dir=n>fN?1:n<fN?-1:0;
         if(arr.crowd||fArr?.crowd) remapCrowd(arr,g,first,dir);
