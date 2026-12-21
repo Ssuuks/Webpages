@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "owner": "VD",
+  "approvedOn": "2026-12-21",
+  "selection": "B안 모래 고개 V1–V4, 제품 마을 배경. V1/V2는 사용자 표시 기준으로 오른쪽·아래 외곽만 크롭. V3/V4는 전체 프레임.",
+  "assets": [
+    {
+      "id": "town-b-v1",
+      "sourcePng": {
+        "width": 900,
+        "height": 1600,
+        "sha256": "67aeb27e8e5ba59c3ad2b3a495f49a2d93332befe6474d2d5662329d32dd7070"
+      },
+      "crop": [
+        0,
+        0,
+        590,
+        860
+      ],
+      "output": {
+        "path": "squad/assets/town/town-b-v1.webp",
+        "width": 590,
+        "height": 860,
+        "bytes": 150964,
+        "sha256": "d635234e6a0cbcdcc2dcdfda00f189270243c531362a866a912a72e52e0668e3",
+        "gitBlobSha": "36f388de9ddc2ea675826260b20a43bee9c11eaf"
+      }
+    },
+    {
+      "id": "town-b-v2",
+      "sourcePng": {
+        "width": 900,
+        "height": 1600,
+        "sha256": "d78eb0e86d29086ef0e0dcd48481bad4a5225addb7e419101045e854c9f6fcd4"
+      },
+      "crop": [
+        0,
+        0,
+        765,
+        982
+      ],
+      "output": {
+        "path": "squad/assets/town/town-b-v2.webp",
+        "width": 765,
+        "height": 982,
+        "bytes": 209144,
+        "sha256": "ec9b21742d0a2c863cba1a829e9fcd350989cf2269a63c8d16036538d22c3c73",
+        "gitBlobSha": "f9f9b11db80c7862c3ee344b774e049939f33a1a"
+      }
+    },
+    {
+      "id": "town-b-v3",
+      "sourcePng": {
+        "width": 900,
+        "height": 1600,
+        "sha256": "67c69fb09818a4cdd4a07f0827c28a93ab19e6ce437d4346dceb4c7fa328d709"
+      },
+      "crop": [
+        0,
+        0,
+        900,
+        1600
+      ],
+      "output": {
+        "path": "squad/assets/town/town-b-v3.webp",
+        "width": 900,
+        "height": 1600,
+        "bytes": 488840,
+        "sha256": "0cbe4adf9d1d91803fa62d89627bdab8bbd213c0e7fe8f5d6b2bf4dd9cd3b2d9",
+        "gitBlobSha": "36193da5d6079b66f20751127f535807433a900d"
+      }
+    },
+    {
+      "id": "town-b-v4",
+      "sourcePng": {
+        "width": 900,
+        "height": 1600,
+        "sha256": "cc6e0fa6fa735d382c1424f852c91f68a8722aebb7121abe4fa9efea797e3490"
+      },
+      "crop": [
+        0,
+        0,
+        900,
+        1600
+      ],
+      "output": {
+        "path": "squad/assets/town/town-b-v4.webp",
+        "width": 900,
+        "height": 1600,
+        "bytes": 481730,
+        "sha256": "f6c04617e892b4678402f630adb33f861aa1f23aa4b7a85a697ebdbd5e619f87",
+        "gitBlobSha": "f962ce025bf74dfd40da2da950b3db8dcc0f1d3c"
+      }
+    }
+  ]
+}
