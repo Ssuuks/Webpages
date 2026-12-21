@@ -3253,7 +3253,6 @@ function renderPick() {
     b.dataset.uxKind = info.k;
     b.dataset.i = i;
     b.style.setProperty('--acc', T.col);
-    b.style.animationDelay = `${i * 70}ms`;
     const ic = document.createElement('span');
     ic.className = 'pick-ic';
     if (T.icon) ic.appendChild(iconEl(T.icon, 3)); else { const d = document.createElement('i'); d.className = 'pick-bullet'; ic.appendChild(d); }
@@ -3273,13 +3272,17 @@ function renderPick() {
     body.append(header);
     text(body,'pick-det',view.description);
     text(body,'pick-cost',T.cost&&'대신 '+T.cost);
-    b.append(ic,body);
-    if(FINE)text(b,'pick-key',String(i+1));
+    b.append(body);
     b.setAttribute('aria-label',`${i+1}번 ${view.title}. ${view.full}`);
     const row=document.createElement('div');
     row.className='pick-option';
+    row.style.animationDelay=`${i * 70}ms`;
     const help=document.createElement('button');
     help.type='button';help.className='pick-info';
+    row.style.setProperty('--acc',T.col);
+    help.append(ic);
+    text(help,'pick-caption','상세');
+    if(FINE)text(header,'pick-key',String(i+1));
     help.setAttribute('aria-label',view.title+' 상세 설명');
     help.setAttribute('aria-haspopup','dialog');
     help.addEventListener('click',()=>{
@@ -3288,7 +3291,7 @@ function renderPick() {
       notice(view.title,view.full,[{label:'닫기',primary:true,fn:()=>help.focus({preventScroll:true})}]);
       $('noticeBtns').firstElementChild.dataset.pickClose='';
     });
-    row.append(b,help);list.append(row);
+    row.append(help,b);list.append(row);
   });
   $('pickNext').textContent = `다음: ${segToast(s.endless.seg + 1)}${bldOf(s) ? ` · 적정 ${fmtN(trimT(s.endless.seg))}명` : ''}`;   // 71절: 다음 구간 적정 병력(넘친 병력은 보스를 잡을 때 코인으로)
   const nextBoss = 'bboss:' + BIOMES[segInfo(s.endless.seg+1).biome].id;
@@ -3642,9 +3645,13 @@ function pause() {
   show('scrPause');
   pSpMore();
 }
-/* 일시정지 목록이 높이 상한(index.html #pSp)을 넘으면 아래 끝을 흐리게 — 줄 경계에서 잘리면 더 있는 줄(맨 뒤의 유물)을 모르고 지나쳤다. 끝까지 내리면 걷는다 */
-function pSpMore() { const b = $('pSp'); b.classList.toggle('more', !b.hidden && b.scrollTop + b.clientHeight < b.scrollHeight - 2); }
-$('pSp').addEventListener('scroll', pSpMore, { passive: true });
+/* 일시정지와 이어하기 모두 목록 맨 위에서 공통 스크롤 표시를 갱신한다. */
+function pSpMore() {
+  const list = $('pSp');
+  list.parentElement.hidden = list.hidden;
+  list.scrollTop = 0;
+  trainingView.track(list);
+}
 /* 일시정지의 '처음부터 다시': 첫 게이트를 지났으면 진 판으로 센다고 알리고, 3번째면 지원 받고 다시도 고를 수 있게 */
 function renderPauseRestart() {
   if (isRaid()) { $('pHelp').hidden = true; $('pRestartNote').hidden = true; return; }   // 방어전 다시 하기는 무료

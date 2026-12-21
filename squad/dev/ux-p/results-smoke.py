@@ -10,6 +10,13 @@ source = (Path(__file__).resolve().parents[2] / "assets/main.js").read_text()
 driver = """
 window.previewReady=()=>!hasTags()||data.seenSim>=SIM;
 window.previewResult = variant => {
+  if(variant==='pause'){
+    mode='pause';run={mode:'endless'};
+    s=newEndless({seed:42,start:38,fire:0,build:2,unl:3});
+    $('pRestart').textContent='여기서 끝내고 새로 시작';
+    renderPauseUnits();renderPauseRestart();show('scrPause');pSpMore();
+    return;
+  }
   if(variant==='repair'){
     fortView.finish({phase:'lost'},{});
     return;
@@ -66,9 +73,9 @@ with sync_playwright() as pw:
         page.goto(base,wait_until="domcontentloaded")
         page.wait_for_function("window.previewResult && window.__squad?.mode==='landing' && previewReady()")
         before = page.evaluate("JSON.stringify(__squad.app.game())")
-        for variant in ('win','loss','endless','raid-win','raid-loss','repair','rest','rest-relic','pick'):
+        for variant in ('win','loss','endless','raid-win','raid-loss','repair','rest','rest-relic','pick','pause'):
             page.evaluate("v=>previewResult(v)",variant)
-            root = '#scrRaidRes' if variant.startswith('raid') or variant=='repair' else '#scrPick' if variant in ('rest','rest-relic','pick') else '#scrResult'
+            root = '#scrPause' if variant=='pause' else '#scrRaidRes' if variant.startswith('raid') or variant=='repair' else '#scrPick' if variant in ('rest','rest-relic','pick') else '#scrResult'
             screen = page.locator(root)
             expect(screen).to_be_visible()
             page.wait_for_timeout(450)
@@ -86,6 +93,19 @@ with sync_playwright() as pw:
                 expect(page.locator('#resDetails')).not_to_have_attribute('open','')
                 page.locator('#resDetails summary').tap()
                 expect(page.locator('#resStats')).to_be_visible()
+            elif root=='#scrPause':
+                assert page.locator('#pSp .st-grid span').evaluate_all('els=>els.every(el=>el.clientHeight<30)')
+                page.locator('#pSp .inv-cell').first.tap()
+                expect(page.locator('#infoPop')).to_be_visible()
+                page.locator('#infoOk').tap()
+                expect(page.locator('#infoPop')).to_be_hidden()
+                expect(page.locator('#pSaveQuit')).to_be_in_viewport(ratio=1)
+                page.locator('#pSp').evaluate('el=>el.append(...Array.from({length:8},()=>el.firstElementChild.cloneNode(true)))')
+                expect(page.locator('.pause-window')).to_have_class(re.compile('has-scroll'))
+                fixed=page.locator('#pResume').bounding_box()
+                page.locator('#pSp').evaluate('el=>el.scrollTop=el.scrollHeight')
+                expect(page.locator('.pause-window')).to_have_class(re.compile('has-before'))
+                assert page.locator('#pResume').bounding_box()==fixed
             elif root=='#scrRaidRes':
                 expect(page.locator('#rrTown')).to_be_in_viewport(ratio=1)
             elif variant.startswith('rest'):
@@ -107,12 +127,18 @@ with sync_playwright() as pw:
                 expect(page.locator('#pickList .pick-card')).to_have_count(3)
                 assert page.evaluate('window.pickCount')==0
             else:
+                expect(page.locator('#hudLiveStatus')).to_be_hidden()
+                expect(page.locator('#btnPause')).to_be_visible()
                 cards = page.locator('#pickList .pick-card')
                 expect(cards).to_have_count(3)
                 assert len({card.bounding_box()['height'] for card in cards.all()})==1
                 assert cards.first.bounding_box()['height'] <= 92
+                assert page.locator('#pickNext .boss-pats').evaluate('el=>el.getBoundingClientRect().top-document.getElementById("pickTitle").getBoundingClientRect().bottom>20')
                 for card in cards.all():
-                    icon = card.locator('.pick-ic').bounding_box()
+                    info = card.locator('..').locator('.pick-info')
+                    icon = info.locator('.pick-ic').bounding_box()
+                    hit = info.bounding_box()
+                    assert hit['x']+hit['width']<=card.bounding_box()['x']
                     body = card.locator('.pick-body').bounding_box()
                     assert icon['width'] >= 42 and body['x']-icon['x']-icon['width'] >= 17
                 expect(cards.nth(1).locator('.pick-heading')).to_contain_text('최대 ★')
