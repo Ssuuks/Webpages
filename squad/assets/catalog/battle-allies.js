@@ -190,8 +190,8 @@ export const battle = [
   hmod('sprite-passive', [linear('loss.reduce',0.26,0.028,{causes:road})]),
   hmod('sprite-defense', [linear('loss.contact',0.12,0.025)]),
   hmod('newt-passive', [linear('death.guard',0.28,0.055)]),
-  // CD-HR2 2026-12-21: 영차 buff reaches 특수병 and the captain's own attack ('hero' source).
-  hmod('newt-work', [linear('attack.mul',1.25,0.055,{src:['special','hero']}),linear('attack.speed',1.15,0.04,{src:['special']})]),
+  // CD-HR2 2026-12-21: 영차 skill targets include the captain himself ('hero' source) as well as 특수병.
+  hmod('newt-work', [linear('attack.mul',1.25,0.055,{src:['special','hero']}),linear('attack.speed',1.15,0.04,{src:['special','hero']})]),
   hmod('newt-facility', [linear('facility.attack',1.25,0.06)]),
   hmod('puppy-passive', [linear('gain.mul',1.2,0.04,{causes:['crate']})]),
   hmod('puppy-defense', [linear('gain.mul',1.2,0.045,{causes:['skill']})]),
