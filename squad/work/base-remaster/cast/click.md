@@ -1226,7 +1226,7 @@ compactFallback: "이건 한 번만 더 확인하고 정리해 둘게요."
 
 ```yaml
 sceneID: "br_click_progress_memorial"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"selected_body_or_excerpt_review","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"selected_body_or_excerpt_review","anchor":"lastline","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "lastline 후 선택 생활 반응; 숫자/정체 언급 없음"
@@ -1878,7 +1878,8 @@ compactFallback: "아~ 오늘은 집에 가기 아깝다. 내일 또 놀자. 사
 | C2-P01 미러 모래 고개 | 우락이 회복 뒤 현실 놀이공원에서 자기 목소리를 따라온 딸깍 발견. NPC 동행 시작; 사고 책임 단서 미공개. |
 | C2-P02 미러 눈보라 기지 | 방울·나비와 마지막 교대가 중심. 딸깍은 NPC 동행·생활 가능, 교대의 의미를 가로채지 않는다. |
 | C2-P03 미러 무너진 도시 | deulkkak 운영 책임 단서 및 촌장 사적 인식. 이미 만난 딸깍이 플레이어와 함께 진실을 확인. 전투 소유 아님. |
-| C2-P04 미러 버섯 숲 | lastline 이후 선택 추모 반응. 지휘관 정체 총괄 전담. |
+| C2-P04 미러 버섯 숲 | 41명과 실종 단서만. 지휘관 정체 총괄 전담. |
+| C2-P05 이후 | lastline 이후에만 선택 추모 반응. |
 | C2-P05 미러 용암 협곡 | tape5 후 선택 휴식 반응. 원인 공개는 기존 총괄 장면만. |
 | C2-P06 미러 한밤 놀이공원 | chief56 책임 인정, tape6/ending2 귀가 방송. NPC/전투 소유 독립. 엔딩 후 방송은 살아 있는 사람들의 생활로 돌아온다. |
 
