@@ -148,6 +148,20 @@ export function createTrainingView(ctx) {
     button.addEventListener('click', onClick);
     return button;
   }
+  // 목록에서는 스킬의 역할만 짧게 안내하고 상세 수치는 전투 설명에서 읽는다.
+  const leadSummary = {
+    mungchi:'적 밀치기 · 아군 공격 강화', fox:'적 밀치기 · 충돌 손실 감소',
+    bori:'즉시 회복 · 병력 손실 감소', penguin:'범위 포격', nabi:'연속 저격',
+    cat:'게이트 강화 · 위험물 제거', sprite:'범위 연속 공격',
+    newt:'특수병 공격력·공속 강화', puppy:'병력 즉시 증원',
+  };
+  function shortSupport(text) {
+    if (text.includes('저격수 공격 속도')) return '저격수 공격력·공속 증가';
+    return text.replace('회복 가능 병력 초당 ', '초당 ').replace('대장 스킬 충전 속도', '스킬 충전')
+      .replace('대장 스킬 지속 시간', '스킬 지속').replace('다른 지원의 강화 가능한 효과', '타 지원 강화')
+      .replace('증원 게이트마다 병력', '증원 게이트').replace('보급 상자·스킬 증원', '상자·스킬 증원')
+      .replace('잃는 병력 ', '병력 손실 ');
+  }
   function rosterPicker(head, choices, slot, onSlot, onPick, leadOpen = true) {
     const d = ctx.data(), slots = el('div', 'ssd-slots');
     const current = memberAt(d, slot);
@@ -168,9 +182,12 @@ export function createTrainingView(ctx) {
       b.disabled = !!reason;
       b.setAttribute('aria-pressed', String(x === current));
       const info = el('span', 'ssd-candidate');
-      const rank = slot ? '★ ' + d.mates[x].star : 'Lv.' + ctx.heroLv(d, x);
-      const skill = slot ? ctx.combatNotes(d, x)?.support : ctx.HEROES[x]?.skill?.name;
-      info.append(el('b', '', ctx.MATES[x].name), el('small', '', [rank, skill].filter(Boolean).join(' · ')));
+      const skill = ctx.HEROES[x]?.skill?.name;
+      const heading = el('span', 'ssd-candidate-title');
+      heading.append(el('b', '', ctx.MATES[x].name), el('span', '', 'Lv.' + ctx.heroLv(d, x) + (skill ? ' · ' + skill : '')));
+      const support = slot && ctx.combatNotes(d, x)?.support;
+      const summary = slot ? '★' + d.mates[x].star + ' · ' + shortSupport(support || '지원') : leadSummary[x] || ctx.MATES[x].kind;
+      info.append(heading, el('small', '', summary));
       const state = reason || (x === current ? '편성 중' : '선택');
       b.append(ctx.faceEl(x, 1), info, el('span', 'ssd-pick-state', state));
       b.addEventListener('click', () => { if (!busy) onPick(x); });

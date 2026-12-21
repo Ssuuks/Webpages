@@ -74,6 +74,14 @@ def scenario(page):
     hero.get_by_role("button", name=re.compile("상세 닫기")).tap()
     expect(notes).to_have_count(0)
 
+def check_candidate_rows(root):
+    assert root.locator(".ssd-pick").evaluate_all("""rows => rows.length > 0 && rows.every(row => {
+        const title = row.querySelector('.ssd-candidate-title');
+        const desc = row.querySelector('small');
+        return row.offsetHeight === rows[0].offsetHeight && desc.offsetTop > title.offsetTop &&
+            [row, title, title.lastElementChild, desc].every(el => el.scrollWidth <= el.clientWidth + 1);
+    })""")
+
 def loadout(page):
     # M02 requires a completed first cycle for endless equipment changes.
     capture = Path(__file__).with_name("capture.py").read_text(encoding="utf-8")
@@ -90,6 +98,7 @@ def loadout(page):
     hero.locator('[data-slot="3"]').tap()
     expect(hero.locator('[data-slot="3"]')).to_have_attribute("aria-pressed", "true")
     hero.locator('[data-slot="2"]').tap()
+    check_candidate_rows(hero)
     hero.locator(".ssd-assign").tap()
     expect(hero.locator('[data-slot="2"]')).to_contain_text("빈 칸")
     expect(hero.locator('[data-slot="3"]')).to_contain_text("나비")
@@ -107,7 +116,8 @@ def loadout(page):
     expect(tabs.locator("button")).to_have_count(4)
     assert tabs.evaluate("el => el.scrollWidth <= el.clientWidth")
     bori = page.locator('#ldHero [data-mate="bori"]')
-    expect(bori.locator(".ssd-candidate")).to_contain_text("Lv.1 · 괜찮아 주사")
+    check_candidate_rows(panel)
+    expect(bori.locator(".ssd-candidate-title")).to_contain_text("Lv.1 · 괜찮아 주사")
     expect(bori.locator(".ssd-pick-state")).to_have_text("선택")
     assert page.locator("#ldHero").evaluate("""el => [...el.children].every((row, i) =>
         row.scrollWidth <= row.clientWidth && (!i || row.offsetTop >= el.children[i-1].offsetTop + el.children[i-1].offsetHeight))""")
@@ -125,6 +135,7 @@ def loadout(page):
     expect(track).not_to_have_class(re.compile("has-after"))
     assert slots.bounding_box() == origin
     slots.locator('[data-slot="2"]').tap()
+    check_candidate_rows(panel)
     page.locator('#ldHero [data-mate="bori"]').tap()
     expect(slots.locator('[data-slot="2"]')).to_contain_text("보리")
     slots.locator('[data-slot="1"]').tap()
