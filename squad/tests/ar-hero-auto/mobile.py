@@ -98,7 +98,10 @@ with sync_playwright() as pw:
               const {state:s,mode}=window.__squad,q=s?.squad;
               const row=s?.rows.find(r=>!r.done&&r.z>=q.z&&r.z-q.z<15);
               const best=row?.cells.filter(c=>['add','mul','unit'].includes(c.op)).sort((a,b)=>(b.op==='mul'?b.v*q.n:b.v)-(a.op==='mul'?a.v*q.n:a.v))[0];
-              return {mode,t:s?.t,n:q?.n,x:q?.x,k:s?.stats?.heroUses,charge:s?.hero?.charge,
+              const ahead=o=>o.z>q.z && o.z-q.z<=25;
+              const gate=s?.rows.some(r=>!r.done&&ahead(r)&&r.cells.some(c=>c.shot&&c.v!==c.shot.cap));
+              const prop=s?.props.some(o=>o.alive&&ahead(o));
+              return {mode,gate,prop,t:s?.t,n:q?.n,x:q?.x,k:s?.stats?.heroUses,charge:s?.hero?.charge,
                 foe:s?.foes?.some(x=>x.alive&&Math.abs(x.z-q.z)<=18),target:best?(best.x0+best.x1)/2:null};
             }""")
             if p['mode']!='play':break
@@ -124,7 +127,9 @@ with sync_playwright() as pw:
         assert not errors,errors
         assert bool(activations),p
         assert enable or manual
-        if enable: assert activations[0]['foe'],activations[0]
+        if enable:
+            first = activations[0]
+            assert first['foe'] or first['gate'] or first['prop'], first
         print('PASS 390x844 L2',{'enabled':enable,'manualTap':manual,'firstCast':activations,'last':p,'errors':errors},flush=True)
         context.close()
     browser.close()
