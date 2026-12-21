@@ -559,6 +559,8 @@ function show(id) {
   if (mode !== 'play') { clearTimeout(arenaSpeechT); $('arenaSpeech').hidden = true; }   // 9-U2: 판 화면을 떠나면 경기장 말풍선을 거둔다
   townView.setActive(id === 'scrTown');
   renderVillageTabs(id, townSceneVisible);
+  const scrollId={scrResult:'resScroll',scrRaidRes:'rrScroll',scrPick:'pickScroll'}[id];
+  if(scrollId)trainingView.track($(scrollId));
   $('hud').dataset.battle = s?.mode === 'raid' ? 'raid' : '';
   $('btnPause').hidden = mode !== 'play' && mode !== 'pick';
   $('hud').hidden = townSceneVisible || !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
@@ -2406,14 +2408,35 @@ function segSpark(st) {
   wrap.append(h, svg);
   return wrap;
 }
-// 결과 화면에 계산된 보상만 표시한다. 정산이나 저장은 이 함수에서 하지 않는다.
-function renderResultStats(lines) {
-  const stats = $('resStats');
-  const reward = (label) => label === '획득 코인' || label === '부품';
-  const unlock = (label) => ['새 대장 합류', '새 동료 합류', '새 탄종 열림', '새 총 열림', '새로 열림', '이정표 첫 보상', '신호'].includes(label);
-  const ordered = [...lines.filter(([a]) => reward(a)), ...lines.filter(([a]) => !reward(a))];
-  stats.innerHTML = ordered.map(([a, b]) => `<div class="${reward(a) ? 'res-reward' : unlock(a) ? 'res-unlock' : ''}"><span>${a}</span><b>${b}</b></div>`).join('');
-  $('resScroll').scrollTop = 0;
+// SSD7: 보상과 전투 기록은 확정된 정산 결과에서 분리해 표시한다.
+const resultRegions=['p01-pass','p02-outskirts','p03-street','p04-forest','p05-valley','p06-plaza'];
+function renderResultStats(lines,{stage,region,won,hero,stars=0}){
+  const screen=$('scrResult'),actor=$('resActor');
+  screen.style.setProperty('--result-scene','var(--product-assets-town-story-'+resultRegions[region%resultRegions.length]+')');
+  $('resStage').textContent=stage;
+  const pose=hero&&resolvePoseArt('pose:'+hero+':'+(won?'happy':'sad'));
+  actor.hidden=!pose;
+  if(pose)actor.src=pose;else actor.removeAttribute('src');
+  $('resStars').setAttribute('aria-label', '별 '+stars+'개');
+  const rewards=$('resRewards'),stats=$('resStats');
+  rewards.replaceChildren();stats.replaceChildren();
+  const summary=['정산','획득 코인','부품','이정표 첫 보상','남은 병력','잡은 보스','새 대장 합류','새 동료 합류','새 탄종 열림','새 총 열림','새로 열림','신호','처음 닿은 바퀴'];
+  const rank=([label])=>summary.includes(label)?summary.indexOf(label):summary.length;
+  for(const [label,value] of [...lines].sort((a,b)=>rank(a)-rank(b))){
+    const row=document.createElement('div'),key=document.createElement('span'),amount=document.createElement('b');
+    key.textContent=label;
+    // 기존 빌드의 등급별 색상과 신호 줄바꿈을 유지한다.
+    if(label==='빌드'||label==='신호')amount.innerHTML=value;
+    else amount.textContent=value;
+    row.append(key,amount);
+    if(label==='획득 코인'||label==='부품'){
+      row.className='res-reward';
+      row.dataset.icon=label==='부품'?'parts':'coins';
+    }
+    (summary.includes(label)?rewards:stats).append(row);
+  }
+  $('resDetails').open=false;
+  $('resScroll').scrollTop=0;
 }
 function fillResDmg(endless) {
   const el = $('resDmg');
@@ -2918,6 +2941,7 @@ async function finishEndless(onWriteFailure) {
   tutorial = false;
   $('tut').hidden = true;
   $('resTitle').textContent = '무한모드 끝';
+  $('resTitle').setAttribute('data-endless','');
   $('scrResult').classList.add('lost');
   $('resStars').hidden = true;
   const i = segInfo(e.seg);
@@ -2952,7 +2976,7 @@ async function finishEndless(onWriteFailure) {
   // 이 판의 기록으로 새 단계가 열렸으면(캠페인의 '새 탄종 열림'과 같은 자리) — 다음 판 출발 카드가 한 줄로 다시 알린다
   if (got.opened.length) lines.push(['새로 열림', `${got.opened.join(', ')} — 다음 판부터`]);
   fieldView.renderResult(got.news, 'lab');
-  renderResultStats(lines);
+  renderResultStats(lines,{stage:`무한모드 · ${e.seg}구간`,region:i.biome,won:false,hero:st.hero?.id});
   fillResDmg(true);   // 39.3: 무한모드 — 출처별 피해·잃은 병력·구간별 병력 곡선
   $('resNear').hidden = true;
   const cause = CAUSE[s.cause] || CAUSE.foe;
@@ -3182,6 +3206,7 @@ function renderPick() {
   pickDrop = null;
   $('pickGain').hidden = true; $('scrPick').classList.remove('drop');   // 52절: 바꿀 탄 효과 고르기에서 돌아오면
   const list = $('pickList');
+  $('pickScroll').scrollTop=0;
   list.textContent = '';
   const offer = offerOf(s) || [];
   // 유물 고르기(3·5단계 — 대왕 보스 뒤, core가 카드 대신 유물만 낸다): 화면 전체가 보라·금빛(index.html #scrPick.relic), 머리글은 '유물', 몇 번째 유물인지
@@ -3189,9 +3214,10 @@ function renderPick() {
   $('scrPick').classList.toggle('relic', relic);
   const B = bldOf(s);
   const king = segInfo(s.endless.seg).tag === 'super';
-  $('pickTitle').textContent = relic ? `${king ? '대왕' : '정예'} 격파! 유물 하나를 골라요` : B && B.pi > 0 ? '한 장 더! 카드를 골라요' : '보스 격파! 카드 하나를 골라요';
+  $('pickTitle').textContent = relic ? `${king ? '대왕' : '정예'} 격파! 유물 하나를 골라요` : B && B.pi > 0 ? '추가 보상 선택' : '보상 한 장 선택';
+  $('pickSub').hidden=!relic&&!B?.more;
   $('pickSub').textContent = relic ? `유물은 이 판 끝까지 규칙을 바꿔요 · 가진\u00a0유물\u00a0${(relicsOf(s) || []).length}/${relicMax(s)}${B ? ' · 이어서 카드도 골라요' : ''}`
-    : B && B.more > 0 ? `이 뒤로 ${B.more}장 더 골라요` : '다음 구간이 시작되기 전에 하나를 골라요';
+    : B && B.more > 0 ? `이 뒤로 ${B.more}장 더 골라요` : '다음 구간에 쓸 카드 한 장을 골라요';
   // 다시 뽑기(개편 판): 남은 횟수가 있을 때만
   const rr = $('pickReroll');
   rr.hidden = !(B && rerollsOf(s) > 0);
@@ -3345,7 +3371,10 @@ function openPick() {
 function markPickSel() {
   const cards = $('pickList').children;
   for (let i = 0; i < cards.length; i++) cards[i].classList.toggle('sel', i === pickSel);
-  if (cards[pickSel]) cards[pickSel].focus({ preventScroll: true });
+  if (cards[pickSel]) {
+    cards[pickSel].focus({ preventScroll: true });
+    cards[pickSel].scrollIntoView({block:'nearest'});
+  }
 }
 /* 글쇠: 1·2·3 바로 고르기, ←/→(↑/↓) 옮기고 Enter·Space로 고르기, Esc는 일시정지. 누르고 있던 글쇠(반복)와 뜬 직후는 무시 */
 function pickKey(e) {
@@ -3390,8 +3419,10 @@ function showDrop(i, info) {
   pickDrop = i;
   pickSel = -1;
   const list = $('pickList');
+  $('pickScroll').scrollTop=0;
   list.textContent = '';
   $('pickTitle').textContent = '바꿀 탄 효과를 골라요';
+  $('pickSub').hidden=false;
   $('pickSub').textContent = '버린 효과 자리에 새 효과가 들어가요';
   $('pickReroll').hidden = true;   // 다시 뽑기는 카드 화면에서(돌아가기)
   $('scrPick').classList.add('drop');
@@ -3472,7 +3503,7 @@ function choosePick(i, drop, expected=brFor(s)?.offerToken()) {
     const b = e.target.closest && e.target.closest('.pick-card');
     if (!b || mode !== 'pick' || e.button > 0) return;   // 오른쪽·가운데 단추로는 고르지 않는다(되돌릴 수 없는 선택)
     if (performance.now() - pickAt < PICK_GRACE) { pickArm = null; return; }
-    pickArm = { id: e.pointerId, i: Number(b.dataset.i), offer:brFor(s)?.offerToken() };
+    pickArm = { id: e.pointerId, i: Number(b.dataset.i), offer:brFor(s)?.offerToken(), y:e.clientY, top:$('pickScroll').scrollTop };
     b.classList.add('press');
   });
   const release = (e, ok) => {
@@ -3481,6 +3512,7 @@ function choosePick(i, drop, expected=brFor(s)?.offerToken()) {
     pickArm = null;
     for (const c of list.children) c.classList.remove('press');
     if (!ok || mode !== 'pick' || arm.offer!==brFor(s)?.offerToken()) return;
+    if (Math.abs(e.clientY-arm.y)>10 || $('pickScroll').scrollTop!==arm.top) return;
     // 터치는 누른 카드에 붙잡혀(암묵적 캡처) 뗀 자리의 카드를 따로 찾는다 — 다른 카드로 미끄러져 뗐으면 고르지 않는다
     const el = document.elementFromPoint(e.clientX, e.clientY);
     const b = el && el.closest && el.closest('.pick-card');
@@ -4556,12 +4588,13 @@ async function finishNow(onWriteFailure) {
   if (won && L < cycLevels(runCycle)) prepBiome(L + 1, runCycle);   // 결과 화면이 떠 있는 동안 다음 판 그림을 미리 굽는다
   if (won && L >= cycLevels(runCycle)) prepBiome(1);
 
-  $('resTitle').textContent = won ? '승리!' : '전멸';
+  $('resTitle').textContent = won ? '승리!' : '패배';
+  $('resTitle').removeAttribute('data-endless');
   $('scrResult').classList.toggle('lost', !won);
   const starEls = $('resStars').children;
   for (let i = 0; i < 3; i++) {
-    starEls[i].className = '';
-    if (i < stars) setTimeout(() => { starEls[i].className = 'on'; sfx.coin(); }, 350 + i * 300);
+    starEls[i].className = i < stars ? 'on' : '';
+    if (i < stars) setTimeout(() => { if (st===s && mode==='result') sfx.coin(); }, 350 + i * 300);
   }
   $('resStars').hidden = !won;
   const g = starGoals(par, lv);
@@ -4583,7 +4616,7 @@ async function finishNow(onWriteFailure) {
   lines.push(['획득 코인', `+${coins}` + (paid && tg.coinMul > 1 ? ` (${tg.label} ${mulText(tg.coinMul)})` : '') + (paid && coinMultiplier > 1 ? ' · 줍줍! 두 배' : '')]);
   if (egg) lines.push(['부품', `+${v.parts} (대왕 첫 격파)`]);
   if (joined2.length) lines.push(['새 대장 합류', joined2.map((id) => HEROES[id].name).join(', ')]);
-  if (newMates.length) lines.push(['새 동료 합류', `${newMates.map((id) => MATES[id].name).join(', ')} — 동료 숙소에서 만나요`]);
+  if (newMates.length) lines.push(['새 동료 합류', `${newMates.map((id) => MATES[id].name).join(', ')} — 훈련소에서 만나요`]);
   const newCampaignAmmo = newAmmo.filter(id => !AMMO[id].b2);
   const newExpeditionAmmo = newAmmo.filter(id => AMMO[id].b2);
   if (newCampaignAmmo.length) lines.push(['새 탄종 열림', newCampaignAmmo.map(ammoName).join(', ') + ' — 강화 화면에서 골라요']);
@@ -4600,7 +4633,7 @@ async function finishNow(onWriteFailure) {
     }
   }
   if (paid && (v.perfectNew || (!starsBefore && allStars(data)))) lines.push(['올 별3!', endedCycles(data) >= 1 ? `강화 ${upgMaxAt(capStage(data))}단계 · 대장 Lv${heroMaxAt(capStage(data))}까지 올릴 수 있어요${finalOpen(data) ? ' — 최종' : ''}` : `2회차가 열리면 강화 +${CAPS.upgStep}단계 · 대장 +${CAPS.heroStep}레벨 더`]);
-  renderResultStats(lines);
+  renderResultStats(lines,{stage:`캠페인 · L${L} · ${biomeOf(L).name}`,region:worldOf(L),won,hero:leadId,stars});
   fieldView.renderResult(villageResult.news, 'quest');
   fillResDmg(false);   // 39.3: 캠페인은 위 셋만
   renderNear(won);

@@ -236,6 +236,7 @@ export function createFortView(ctx) {
     }
     $('rrTitle').className = 'raid-title ' + (won ? 'won' : 'lost');
     $('rrAgain').hidden = true;
+    $('rrScroll').scrollTop=0;
     ctx.open('result', 'scrRaidRes');
   }
   return { open, render, finish, runFix, dot: (d) => guardOn(d) && needRepair(d) };

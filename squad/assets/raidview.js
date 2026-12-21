@@ -288,7 +288,6 @@ export function createRaidView(ctx) {
     // The lock owner already saved; never write the result again in the view.
     if($('scrRaid').hidden)return;
     const d = D();
-    drawGate('rrGate');
     const info = raidInfo(r.c, r.k);
     const ul = box($('rrBody'), res.won ? '받은 것' : '마을');
     if (res.won) {
@@ -315,6 +314,7 @@ export function createRaidView(ctx) {
     }
     $('rrTitle').className = 'raid-title ' + (res.won ? 'won' : 'lost');
     $('rrAgain').hidden = true;
+    $('rrScroll').scrollTop=0;
     ctx.open('result', 'scrRaidRes');
   }
   function go() {
@@ -549,7 +549,6 @@ export function createRaidView(ctx) {
   function finish(s, run, res) {
     if (s.raid && s.raid.fix) { ctx.fix(s, res); return; }   // 복구 의뢰 판(fortview.js)
     const d = D();
-    drawGate('rrGate');
     const won = s.phase === 'won';
     const r = { c: s.raid.c, k: s.raid.k };
     const info = raidInfo(r.c, r.k);
@@ -590,6 +589,7 @@ export function createRaidView(ctx) {
       }
     }
     $('rrAgain').hidden = won || !due();
+    $('rrScroll').scrollTop=0;
     ctx.open('result', 'scrRaidRes');
   }
   function restart() {

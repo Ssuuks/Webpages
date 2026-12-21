@@ -1177,8 +1177,10 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <span id="pickSub">다음 구간이 시작되기 전에 하나를 골라요</span>
       <span class="pick-next" id="pickNext"></span>
     </div>
+    <div class="ld-window ld-list pick-window"><div class="ssd-scroll" id="pickScroll"><div>
     <div class="pick-card pick-gain" id="pickGain" role="note" hidden></div>
     <div class="pick-list" id="pickList" role="group" aria-label="보상 카드"></div>
+    </div></div></div>
     <button id="pickReroll" class="btn pick-reroll" hidden>다시 뽑기</button>
   </div>
 </section>
@@ -1195,21 +1197,33 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
-<section id="scrResult" class="screen dim" hidden>
+<section id="scrResult" class="screen dim" aria-labelledby="resTitle resStage" hidden>
   <div class="sheet">
-    <div class="result-scroll" id="resScroll" tabindex="0" aria-label="전투 결과 상세">
-    <div id="resTitle">승리!</div>
-    <div id="resStars"><span>★</span><span>★</span><span>★</span></div>
+    <header class="result-head">
+      <img id="resActor" alt="" hidden>
+      <h2 id="resTitle" class="result-banner">승리!</h2>
+      <div id="resStage"></div>
+      <div id="resStars" role="img"><span>★</span><span>★</span><span>★</span></div>
+    </header>
+    <div class="ld-window ld-list">
+    <div class="result-scroll ssd-scroll" id="resScroll" tabindex="0" aria-label="전투 결과 상세">
+    <div class="result-body">
+    <div id="resRewards" aria-label="받은 보상"></div>
     <div id="resCause" hidden></div>
     <div id="resNear" hidden></div>
     <div class="field-notice" id="resFieldNews" role="status" hidden></div>
-    <div id="resStats"></div>
     <div class="stack result-extra">
       <button id="resReplay" class="btn" hidden>다시 하기</button>
       <button id="resHelp" class="btn" hidden></button>
       <button id="resBackup" class="btn small" hidden>백업 코드 복사(저장이 꺼져 있어요)</button>
     </div>
-    <div id="resDmg"></div>
+    <details id="resDetails">
+      <summary>전투 상세</summary>
+      <div id="resStats"></div>
+      <div id="resDmg"></div>
+    </details>
+    </div>
+    </div>
     </div>
     <div class="stack result-actions">
       <button id="resPrimary" class="btn primary" data-focus>다음 레벨</button>
@@ -1378,13 +1392,17 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
-<section id="scrRaidRes" class="screen dim" hidden>
+<section id="scrRaidRes" class="screen dim" aria-labelledby="rrTitle" hidden>
   <div class="sheet stack raid-sheet">
-    <div class="raid-banner-art"><canvas id="rrGate" aria-hidden="true" hidden></canvas>
-      <h2 id="rrTitle" class="raid-title">막았어요!</h2>
+    <h2 id="rrTitle" class="raid-title">막았어요!</h2>
+    <div class="ld-window ld-list">
+      <div class="ssd-scroll" id="rrScroll" tabindex="0" aria-label="방어 결과 상세">
+        <div class="result-body">
+          <div class="raid-box" id="rrBody"></div>
+          <p class="raid-line" id="rrLine"></p>
+        </div>
+      </div>
     </div>
-    <p class="raid-line" id="rrLine"></p>
-    <div class="raid-box" id="rrBody"></div>
     <button id="rrAgain" class="btn primary" hidden>다시 막기</button>
     <button id="rrBarracks" class="btn">수비대 막사</button>
     <button id="rrTown" class="btn" data-focus>마을로</button>

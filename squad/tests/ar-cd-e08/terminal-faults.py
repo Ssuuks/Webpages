@@ -66,14 +66,14 @@ with sync_playwright() as w:
   p.evaluate("dispatchEvent(new PageTransitionEvent('pagehide'))")
   assert p.evaluate(status)['receipt'].count(s['id'])==1
   return a['coin']
- start(cam); print('campaign actual gate loss and single receipt',settle(cam,'전멸'),flush=True)
+ start(cam); print('campaign actual gate loss and single receipt',settle(cam,'패배'),flush=True)
  start(end); print('endless actual loss and single receipt',settle(end,'무한모드 끝'),flush=True)
  start(cam,1); notice(p); a=p.evaluate(status); assert a['coin']==100 and not a['receipt'] and a['disk'] and a['phase']=='lost',a
  p.wait_for_function("window.reviewCheckpointErrors===0")
  p.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
  assert p.evaluate(status)==a
  p.get_by_role('button',name='다시 저장',exact=True).evaluate('e=>e.click()')
- print('pause/failure notice/durable checkpoint/no invalid receipt/same-tab retry',settle(cam,'전멸'),flush=True)
+ print('pause/failure notice/durable checkpoint/no invalid receipt/same-tab retry',settle(cam,'패배'),flush=True)
  start(cam,2);notice(p);p.get_by_role('button',name='타이틀로',exact=True).evaluate('e=>e.click()')
  p.wait_for_function("__squad.mode==='title'"); assert p.locator('#resumeGo').is_visible()
  print('return to title with last checkpoint',flush=True)
