@@ -16,8 +16,8 @@ import {
   defaults, UPGRADES, upgCost, totalStars,
   prog, endedCycles, maxCycle, campaignReach, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, cycLevels, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, chapterUnlocks, slotFloor, ammoOpenOf, ammoChapter, chapterEnds,
 } from './store.js';
-import { loadRaidOutbox as loadRaidSettlement, stageRaidOutbox, clearRaidOutbox as clearRaidSettlement } from './save.js';   // 방어전 종료 사실 보관함(정본 아님 · 재시도용)
-import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES, ISOLATED_PROFILE } from './app/product.js';
+import { loadRaidOutbox, stageRaidOutbox as saveRaidOutbox, clearRaidOutbox } from './save.js';   // 방어전 종료 사실 보관함(정본 아님 · 재시도용)
+import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES, ISOLATED_PROFILE, FRESH_SAVE_SLOT, saveSlotStorage, createSaveSlotSelection } from './app/product.js';
 import { encodeBackupCode, decodeBackupCode, peekBackup, BackupCodeError } from './app/backup.js';
 import { legacyView } from './app/game.js';
 import { sceneNow, sceneUpcoming } from './app/commands.js';
@@ -130,7 +130,18 @@ const scr = () => renderer.screen || renderer.view;
    화면은 커밋된 진행의 읽기 사본(data)을 읽고, 바꾸는 일은 모두 명령(act)으로 보낸다.
    명령은 소유 도메인 순서로 후보를 만들고 P01 한 번의 비교 후 교체로 확정된다.
    확정 전에는 화면에 성공을 보이지 않는다. */
-const app = await bootProductApp();
+const saveSelection=createSaveSlotSelection(graphicsQuery,()=>globalThis.localStorage);
+const freshSave=saveSelection.fresh;
+const slot=freshSave?FRESH_SAVE_SLOT:undefined;
+const gameLocalStorage=saveSlotStorage(slot,()=>globalThis.localStorage);
+const gameSessionStorage=saveSlotStorage(slot,()=>globalThis.sessionStorage);
+const loadRaidSettlement=()=>loadRaidOutbox(gameLocalStorage);
+const stageRaidOutbox=p=>saveRaidOutbox(p,gameLocalStorage);
+const clearRaidSettlement=id=>clearRaidOutbox(id,gameLocalStorage);
+const app = await bootProductApp({slot,storage:gameLocalStorage});
+if(freshSave&&app.status==='ready'&&app.durable&&!app.readOnly)saveSelection.rememberFresh();
+const openSaveSlot=name=>location.assign(saveSelection.openUrl(location.href,name));
+const hasFreshSlot=saveSelection.hasFresh;
 /* 부팅 맞추기(옛 syncDefense · onBoot · 장면 정리 자리): M03 sync-defense → M05 boot-village → N01 reconcile-scenes 한 거래.
    바뀐 것이 없으면 쓰지 않는다. 이 탭이 쓰는 탭일 때만(읽기 전용 탭은 쓰는 탭이 맞춘 결과를 받는다) */
 const reconcileBoot = async () => {
@@ -206,7 +217,7 @@ const newsOf = (r) => (r?.events || []).filter((x) => x.event?.type === 'Village
 const randomSeed = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch { return Math.floor(Math.random() * 0x100000000) >>> 0; } };
 const markTip = (key) => marks.tip(data, key);
 /* P02 진단 기록 읽기 · 지우기(정본 아님 — 확정된 명령만 app이 기록한다. 기존 기록도 함께 읽는다) */
-const diag = (() => { try { return createTelemetry(globalThis.localStorage); } catch { return null; } })();
+const diag = (() => { try { return createTelemetry(gameLocalStorage); } catch { return null; } })();
 const loadLog = () => (diag ? diag.query().runs : []);
 const runTelemetry = (extra = {}) => ({ v: PATCH.ver, sim: SIM, bot: false, ...extra });
 const seen = (d, kind, id) => marks.seen(d, kind, id);
@@ -1284,17 +1295,17 @@ function rememberMungchiSortie(L, opts) {
   if (!r || !presettled() || app.readOnly || opts.cycle !== 1 ||
       !Number.isSafeInteger(L) || L < 2 || L > P01_END || curProg().cur !== L) return;
   try {
-    sessionStorage.setItem(MUNGCHI_JOIN_RESUME_KEY, JSON.stringify({
+    gameSessionStorage.setItem(MUNGCHI_JOIN_RESUME_KEY, JSON.stringify({
       token: r.token, L, cycle: opts.cycle, direct: opts.direct === true, holdCard: opts.holdCard === true,
     }));
   } catch {} // A blocked UI cache must not prevent confirmation or change saved progress.
 }
 function forgetMungchiSortie() {
-  try { sessionStorage.removeItem(MUNGCHI_JOIN_RESUME_KEY); } catch {}
+  try { gameSessionStorage.removeItem(MUNGCHI_JOIN_RESUME_KEY); } catch {}
 }
 function restoreMungchiSortie(receipt) {
   try {
-    const raw = sessionStorage.getItem(MUNGCHI_JOIN_RESUME_KEY);
+    const raw = gameSessionStorage.getItem(MUNGCHI_JOIN_RESUME_KEY);
     if (!raw) return null;
     const r = JSON.parse(raw);
     if (r && receipt && r.token === receipt.token && receipt.source === 'progress' &&
@@ -1909,12 +1920,20 @@ function renderSet(fresh=false) {
     row.appendChild(input);
     list.appendChild(row);
   }
-  const where = storageMode() === 'ok' ? '자동 저장: 켜짐 · 이 기기' : storageMode() === 'full' ? '저장 공간이 가득 찼어요 — 백업 코드를 만들어 두세요' : '저장 꺼짐 — 이 창을 닫으면 진행이 사라져요';
+  const where = app.status==='damaged' ? '기존 저장을 읽지 못했어요' : storageMode() === 'ok' ? '자동 저장: 켜짐 · 이 기기' : storageMode() === 'full' ? '저장 공간이 가득 찼어요 — 백업 코드를 만들어 두세요' : '저장 꺼짐 — 이 창을 닫으면 진행이 사라져요';
   $('bkMake').textContent=app.status==='damaged'?'손상된 저장 내보내기':'백업 코드 만들기';
-  $('dataInfo').textContent = `${where} · 마지막 백업: ${data.backupAt ? ago(data.backupAt) : '없음'}`;
+  $('dataInfo').textContent = `${freshSave?'새 게임 저장 · ':''}${where} · 마지막 백업: ${data.backupAt ? ago(data.backupAt) : '없음'}`;
   $('bkUndo').hidden = true;
   app.exportPreviousBackup().then((r) => { if (mode === 'set') $('bkUndo').hidden = !r.ok; }, () => {});
-  $('resetAsk').hidden = false;
+  const separateStart=app.status==='damaged'&&!freshSave;
+  $('saveSlotOther').hidden=!(freshSave||(!separateStart&&hasFreshSlot()));
+  $('saveSlotOther').textContent=freshSave?'기존 저장으로 돌아가기':'새 게임 이어하기';
+  $('resetAsk').hidden = app.status==='damaged'&&freshSave;
+  $('resetAsk').textContent = separateStart?(hasFreshSlot()?'새 게임 이어하기':'새 게임 시작'):'진행 초기화';
+  $('resetYes').textContent = separateStart?(hasFreshSlot()?'이어하기':'새 게임 시작'):'지우기';
+  $('resetMessage').textContent = separateStart
+    ? (hasFreshSlot()?'기존 저장은 그대로 두고, 새로 시작했던 진행을 이어가요.':'기존 저장은 그대로 두고, 별도의 저장으로 처음부터 시작해요.')
+    : "레벨·별·코인·강화·동료가 모두 지워져요. 설정의 '되돌리기'로 한 번은 살릴 수 있어요.";
   $('resetConfirm').hidden = true;
 }
 
@@ -5599,6 +5618,7 @@ on('setJump', () => {
   $('setDataTitle').scrollIntoView({block:'start'});
   $('bkMake').focus({preventScroll:true});
 });
+on('saveSlotOther', () => openSaveSlot(freshSave?'original':FRESH_SAVE_SLOT));
 on('resetAsk', () => {
   sfx.click(); $('resetAsk').hidden = true; $('resetConfirm').hidden = false;
   $('resetConfirm').scrollIntoView({block:'nearest'});
@@ -5606,7 +5626,7 @@ on('resetAsk', () => {
 });
 on('resetNo', () => { sfx.click(); $('resetAsk').hidden = false; $('resetConfirm').hidden = true; $('resetAsk').focus(); });
 on('resetYes', () => {
-  if(app.status==='damaged'){recoverDamagedSave();return;}
+  if(app.status==='damaged'){if(!freshSave)openSaveSlot(FRESH_SAVE_SLOT);return;}
   if (app.readOnly) { offerTakeover(); return; }
   // 새로 시작(P01): 지금 진행은 이전 백업으로 보관하고 새 lineage로 한 번에 바꾼다(되돌리기 한 번 가능)
   app.startOver({ confirm: 'discard-current-progress' }).then((r) => {
@@ -5640,7 +5660,9 @@ function start() {
     else act({ type: 'app.marks', seenSim: SIM });
   }
   if (app.status === 'damaged') {
-    notice('저장을 읽지 못했어요', '저장된 진행이 손상되어 지금은 바꿀 수 없어요. 손상된 저장을 내보내 두고, 백업 코드로 되살리거나 새로 시작할 수 있어요.', [
+    notice('저장을 읽지 못했어요', freshSave
+      ? '새 게임 저장을 읽을 수 없어요. 백업으로 복구하거나 기존 저장 화면으로 돌아갈 수 있어요.'
+      : '백업 코드로 복구하거나 기존 저장을 보존한 채 새 게임을 시작할 수 있어요.', [
       { label: '데이터 설정 열기', primary: true, fn: () => openLandingSettings(true) },
       { label: '닫기' },
     ]);

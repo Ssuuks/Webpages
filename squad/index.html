@@ -1060,11 +1060,12 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <div class="data-box">
       <div class="row"><button id="bkMake" class="btn small">백업 코드 만들기</button><button id="bkEnter" class="btn small">백업 코드 넣기</button></div>
       <button id="bkUndo" class="btn small" hidden>되돌리기</button>
+      <button id="saveSlotOther" class="btn small" hidden>기존 저장으로 돌아가기</button>
     </div>
     <div class="danger">
       <button id="resetAsk" class="btn small">진행 초기화</button>
       <div id="resetConfirm" hidden class="stack">
-        <p class="warn">레벨·별·코인·강화·동료가 모두 지워져요. 설정의 '되돌리기'로 한 번은 살릴 수 있어요.</p>
+        <p class="warn" id="resetMessage">레벨·별·코인·강화·동료가 모두 지워져요. 설정의 '되돌리기'로 한 번은 살릴 수 있어요.</p>
         <div class="row"><button id="resetNo" class="btn small">취소</button><button id="resetYes" class="btn small">지우기</button></div>
       </div>
     </div>
