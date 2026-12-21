@@ -1,6 +1,5 @@
 """Browser smoke for the shipped entry point, played by the built-in test driver."""
 import os
-from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 BASE = os.getenv('VN_PRODUCT_URL', 'http://127.0.0.1:8024/squad/')
@@ -49,12 +48,24 @@ with sync_playwright() as pw:
             page.locator('#guideOk').click()
         if page.evaluate('window.__squad.mode') == 'result':
             break
-    expect(page.locator('#resMenu')).to_be_visible(timeout=7000)
+    primary = page.locator('#resPrimary')
+    expect(primary).to_be_visible(timeout=7000)
+    expect(primary).to_have_text('다음 레벨')
     assert page.evaluate('window.__squad.state.phase') == 'won'
     assert page.evaluate('window.__squad.data.maxL') == 2
     assert page.evaluate("!!window.__squad.data.mates.mungchi"), 'L1 grants combat ownership before the scene'
-    page.locator('#resMenu').click()
-    expect(page.locator('#btnPlay')).to_be_visible()
-    assert page.evaluate('window.__squad.data.maxL') == 2
+    primary.tap()
+    for _ in range(20):
+        if page.evaluate("window.__squad.state?.L === 2"):
+            break
+        skip = page.locator('#storyVN [data-vn=skip]')
+        confirm = page.locator('#joinConfirm')
+        if skip.is_visible():
+            skip.tap()
+        elif confirm.is_visible():
+            confirm.tap()
+        else:
+            page.wait_for_timeout(150)
+    page.wait_for_function('window.__squad.state?.L === 2')
     assert not errors, errors
-    print('390x844: fresh prologue, reload, one L1, victory, Mungchi ownership, result-to-title continuation.')
+    print('390x844: fresh prologue, reload, one L1, victory, Mungchi ownership, result-to-next-level continuation.')
