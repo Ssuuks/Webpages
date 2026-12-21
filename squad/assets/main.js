@@ -314,8 +314,7 @@ function currentInput() {
   let tx = null;
   if (s) tx = drag.target(s.squad.x, DRAG_M_PER_PX(), EDGE);
   if (keys.left !== keys.right) { dir = keys.left ? -1 : 1; tx = null; drag.discard(); }
-  const br=brFor(s);
-  return { dir, tx, skill: skillPressed || (data.set.autoSkill && !!br?.facts().hero?.ready) };   // 사람의 자동 발동(뭉치는 싸움 먼저 — 26.1)
+  return { dir, tx, skill: skillPressed, autoSkill: !!data.set.autoSkill };
 }
 
 cvs.addEventListener('pointerdown', onDown, { passive: false });
@@ -4759,7 +4758,8 @@ function frame(now) {
         const br=brFor(s);
         if(!br||(!attract&&!ownsRun(run?.id))){acc=0;break;}
         const inp=attract||window.__squad.auto?campaignBotInput(s):currentInput();
-        br.step({dir:inp.dir??0,...(Number.isFinite(inp.tx)?{tx:inp.tx}:{}),skill:!!inp.skill});
+        br.step({dir:inp.dir??0,...(Number.isFinite(inp.tx)?{tx:inp.tx}:{}),skill:!!inp.skill,
+          ...(inp.autoSkill ? {autoSkill:true} : {})});
         if(!br.endless)syncCampaignView(s,br,{events:true});
         skillPressed = false;
         handleEvents(s.ev);

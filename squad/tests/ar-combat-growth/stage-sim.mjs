@@ -98,7 +98,7 @@ test('CG-07 CLI covers the V3 campaign range: --recipes prints a P02 stage (L18)
 test('CD-BAL §3.7 evidence: the committed balance matrix still reproduces from the product (sampled rows) and its summary matches',async()=>{
   const {readFileSync}=await import('node:fs');
   const {runMatrix,summarize,parseArgs,line}=await import('../../tools/combat-balance-matrix.mjs');
-  const dir=new URL('../../work/combat-design/cd-bal-v2.118.0/',import.meta.url);
+  const dir=new URL('../../work/combat-design/cd-bal-cd-hr2-2026-12-21/',import.meta.url);
   const lines=readFileSync(new URL('matrix.jsonl',dir),'utf8').trim().split('\n'), rows=lines.map(x=>JSON.parse(x));
   assert.equal(rows.length,2*2*9*34*2);
   assert.equal(summarize(rows)+'\n',readFileSync(new URL('summary.md',dir),'utf8'));
