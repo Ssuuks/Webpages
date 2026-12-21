@@ -693,7 +693,7 @@ function runtime(cfg, content, st0, l20, ports) {
     if (barrier()) return end(); // C1b
     // R7 l2: exactly one step per live tick.
     const t0 = S.l2.tick;
-    S.l2.step({id:st.forces.body.l2,vz:Math.max(0,(sq.z-prevZ)/DT)});
+    S.l2.step();
     if (S.l2.tick !== t0 + 1) fault('l2 tick');
     if (barrier()) return end(); // C2
     // R8 patterns -> C3, then follow-up rounds (<= FOLLOW_MAX), remaining -> deferred.

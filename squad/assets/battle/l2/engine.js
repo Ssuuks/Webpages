@@ -53,7 +53,7 @@ function planAbility(d, effects) {
   return Object.freeze({
     id: d.id, attackType: x.attackType ?? null, coef: x.coefficient, period: x.period.value, range: x.range.value,
     autoTrigger: x.autoTrigger ?? 'onTarget',
-    mode: x.targeting.mode, select: x.targeting.select ?? null, lead: x.targeting.lead?.value ?? 0, filter: x.filter, targetLabels: x.targetLabels ? Object.freeze([...x.targetLabels]) : null,
+    mode: x.targeting.mode, select: x.targeting.select ?? null, filter: x.filter, targetLabels: x.targetLabels ? Object.freeze([...x.targetLabels]) : null,
     volley: x.volley.count, spread: x.volley.spreadDeg, burst: x.burst.count, burstInterval: x.burst.interval.value,
     lane: x.volley.lane ? Object.freeze({ ...x.volley.lane }) : null,
     delivery: Object.freeze({ ...delivery, pierce: delivery.pierce ? delivery.pierce.maxTargets : 1, retain: delivery.pierce ? delivery.pierce.retain : 1,
@@ -565,7 +565,7 @@ function runtime(catalog, plans, state) {
     for (const c of e.sh) if (test({ x: q.x + c.x, z: q.z + c.z, r: c.r })) return true;
     return false;
   }
-  function autoAim(src, p, advance) {
+  function autoAim(src, p) {
     // Continuous forward projectiles do not depend on an eligible target; collision still resolves normally.
     if (p.autoTrigger === 'continuous') return {};
     const R = p.range, fz = facing(src);
@@ -589,8 +589,7 @@ function runtime(catalog, plans, state) {
     }
     if (!best) return null;
     if (p.mode === 'target') return { targetId: best.id };
-    // Commit longitudinal lead once. Lateral aim is never predicted or tracked after lock.
-    if (p.mode === 'point') return { x: best.x, z: best.z + (p.lead && best.id === advance?.id ? advance.vz * p.lead : 0) };
+    if (p.mode === 'point') return { x: best.x, z: best.z };
     return {};
   }
   function activate(src, p, aim, depth, rd = [], slotAttack) {
@@ -856,14 +855,14 @@ function runtime(catalog, plans, state) {
       if (q.kind === 'shot') { state.work--; shot(act, p); release(act); } else runPulse(q, act, p);
     }
   }
-  function autoFire(advance) {
+  function autoFire() {
     for (const e of state.entities) {
       if (!e.alive || !e.slots.length) continue;
       for (const slot of e.slots) {
         if (!e.alive || !slot.auto || slot.next > state.t + EPS || firedNow(e, slot.ab)) continue;
         const st = stats(e);
         if (!st.canAttack) break;
-        const p = plan(slot.ab), aim = autoAim(e, p, advance);
+        const p = plan(slot.ab), aim = autoAim(e, p);
         if (!aim || saturated(e, p)) continue;
         activate(e, p, aim, 0, slot.rd, slot.atk);
         markFired(e, slot.ab);
@@ -1028,11 +1027,11 @@ function runtime(catalog, plans, state) {
       return { ok: true, act };
     },
     /** One fixed step (kernel DT). Order: clock, statuses, scheduled shots/pulses, auto activations, projectiles, contacts, cleanup. */
-    step(advance) {
+    step() {
       state.tick++; state.t += DT;
       tickStatuses();
       runQueue();
-      autoFire(advance);
+      autoFire();
       moveProjectiles();
       contacts();
       if (state.entities.some(e => !e.alive)) {

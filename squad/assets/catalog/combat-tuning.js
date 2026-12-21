@@ -27,7 +27,7 @@ export const FOE_BASE = {
   grunt: { r: 0.42, spd: 3.2, home: 0.9, homeDist: 24 },
   runner: { r: 0.36, spd: 6.2, home: 2.8, homeDist: 26 },
   brute: { r: 0.95, spd: 1.6, home: 0.5, homeDist: 20 },
-  spit: { r: 0.5, spd: 0.85, home: 0, homeDist: 0 },
+  spit: { r: 0.5, spd: 0, home: 0, homeDist: 0 },
 };
 
 export const FOE2 = {

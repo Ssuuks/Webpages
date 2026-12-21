@@ -50,8 +50,7 @@ test('CD-BAL AI P0: first step moves at the 80% capped lateral rate toward the s
 test('BT-AI-01 no pursuit outside activation range or after passing; stationary/prop roles unchanged',()=>{
   for(const [key,opts] of [['grunt',{z:40}],['grunt',{z:-1}],['spit',{}],['thief',{}],['rolling-drum',{}]]){
     const f=fixture(key,opts);f.step(20);near(f.body.x,-3);
-    if(key==='thief')near(f.body.z,12);
-    if(key==='spit')near(f.body.z,12-defs.get('bfoe:spit').speed*.8*20*DT);
+    if(key==='spit'||key==='thief')near(f.body.z,12);
     if(key==='rolling-drum')near(f.body.z,12-5*20*DT);
   }
 });
