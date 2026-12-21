@@ -1,6 +1,6 @@
 # 숫자부대 개발 위키
 
-[서사 정합 · 사건 타임라인과 인물 상태](narrative-continuity.md)
+**[C01·C02 챕터 지도 · P01~P06 핵심 메시지·발견·해금](canon.md#c01c02-챕터-지도)** · [서사 정합 · 사건 타임라인과 인물 상태](narrative-continuity.md)
 
 지금 하는 일, 승인된 설정, 실제 구현을 찾는 목차다. 실제 변경은 링크가 가리키는 원본 한 곳에서만 한다.
 
@@ -9,19 +9,17 @@
 - **열린 PR·나중에 할 일:** [열린 PR](https://github.com/Ssuuks/Webpages/pulls?q=is%3Apr+is%3Aopen) · [#493 상시 백로그](https://github.com/Ssuuks/Webpages/pull/493)
 - **검수와 결정 대기:** [QA 확인 경로](development.md) · [#562 서사 검수 보드](https://github.com/Ssuuks/Webpages/pull/562)
 
-## 정본
-- **세계관·인물·서사와 공개 순서:** [설정 지도](canon.md)
-- **한 사례로 둘러보기:** [우락이: 설정 → 장면 → 아트 → 전투](urak.md)
+## 주제별 조회
+- **[등장인물과 적](guide/characters.md)** — 영웅 / 적·보스 / 주요 인물
+- **[무기체계와 성장](guide/armory.md)** — 본대 무기·전용 무장 / 탄종 / 특수병 / 성장
+- **[서사와 집필](guide/story.md)** — 집필 원칙 / 챕터 구성 / 공개·제품 연결
 
-## 아트
-- **UX 설계 전에:** [화면별 기존 어셋 재사용표](art.md#ux-작업-전-정본-확인)
-- **디렉팅·원화·납품·화면 검수:** [아트 지도](art.md)
+LLM은 질문에 맞는 주제 하나를 열고, 거기서 관련 객체나 원본만 읽는다. 후보·원고 결정·제품 동작을 구분하고, 한 주제에서 답이 확인되면 다른 지도를 전부 읽지 않는다.
 
-## 엔진과 조회표
-- **전투·저장·HD3·성능:** [엔진 구현·설계·검수 지도](engine.md) · [V3 핵심 변경](engine.md#v3-핵심-변경)
-- **훈련소·출격 정비** [영웅별 스킬과 지원 효과](heroes-index.md#훈련소-편성) · [설명 관리](contribute.md#훈련소-설명-관리)
-- **영웅 11인:** [V3 영웅의 정의·유형·성장](engine.md#v3-영웅의-정의와-역할) · [Obsidian 필터](heroes.base) · [GitHub 표](heroes-index.md)
-- **적·보스·전투 오브젝트:** [Obsidian 필터](combat.base) · [GitHub 표](combat-index.md) · [C01 보스 명판·배치](hd3-product-links.md#c01-보스-명판--난이도형태와-분리)
+## 제품 연결
+- **전투·마을·서사 실행:** [엔진과 제품 연결](engine.md)
+- **UX 디렉팅·원화·납품:** [아트 지도](art.md) · [기존 어셋 재사용표](art.md#ux-작업-전-정본-확인)
+- **전투 성장과 훈련소:** [V3 핵심 변경](engine.md#v3-핵심-변경) · [편성·스킬·지원](heroes-index.md#훈련소-편성) · [설명 관리](contribute.md#훈련소-설명-관리)
 
 [전체 문서 트리](directory-index.md) · [전체 검색 · Obsidian](documents.base) · [위키 갱신과 검증](contribute.md)
 

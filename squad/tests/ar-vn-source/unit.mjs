@@ -106,7 +106,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,1310);
+ assert.equal(frames.length,1336);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -400,11 +400,11 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
  assert.equal(empty.frames[0].visual.cg,'p06-empty-costume');
  assert.equal(empty.frames[0].visual.background,'p06-plaza');
  assert.ok(empty.frames.slice(0,3).every(x=>!x.effects?.length));
- assert.equal(ending.frames[10].type,'center_text');
- assert.deepEqual(ending.frames[10].visual.actors,[]);
- assert.equal(ending.frames[10].visual.cg,'p06-empty-chair');
- assert.equal(ending.frames[10].visual.background,'town-lit');
- assert.deepEqual(ending.frames.flatMap((f,i)=>f.visual?.cg==='p06-empty-chair'?[i]:[]),[10]);
+ assert.equal(ending.frames[12].type,'center_text');
+ assert.deepEqual(ending.frames[12].visual.actors,[]);
+ assert.equal(ending.frames[12].visual.cg,'p06-empty-chair');
+ assert.equal(ending.frames[12].visual.background,'town-lit');
+ assert.deepEqual(ending.frames.flatMap((f,i)=>f.visual?.cg==='p06-empty-chair'?[i]:[]),[12]);
  for(const [id,s] of [['join_fox',fox],['br_mungchi_bond_02',photo],['c1p06_empty_costume_after',empty],['ending1',ending]]){
    const current=manifest.entries.find(x=>x.id===id).runtime;
    assert.deepEqual(s.condition,current.condition,id);
@@ -425,7 +425,7 @@ test('approved narrative CGs resolve from the delivery ledger to one witnessed b
      assert.match(def.frames[14].text,/출격을 말렸던 주민이 먼저 손을 들었다/);
      assert.equal(def.frames[14].visual.cg,undefined);
      assert.equal(def.frames[15].visual.cg,undefined);
-     assert.match(defs.get('c1p02_ep0').frames[7].text,/산 너머까지 가야 해요/);
+     assert.match(defs.get('c1p02_ep0').frames[8].text,/산 너머까지 가야 해요/);
      assert.match(def.frames[15].text,/여긴 제 집/);
      assert.match(def.frames[frame+1].text,/여덟, 아홉, 열/);
      assert.deepEqual(def.frames[frame+1].visual,picked.visual);

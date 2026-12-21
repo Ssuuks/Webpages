@@ -12,7 +12,7 @@
 - 공개 안전: 허위 경위서 고백이 인연3으로 이동하므로 dawn1_3 가드를 문서 후보에 명시 추가. 기존 인연4/5 및 camp3 가드는 유지. 실제 syncBond/기존 저장에서 3단계 보류·4/5 순서·이미 열람한 슬롯의 회수는 총괄/엔진 통합 검토 HOLD(강제 재열람/점수 재지급 금지).
 
 ## A. 캐릭터·연기
-32세 성인 여성, 본사 기획팀 대리, 운영, L23. 단정한 회색 단발/동그란 안경/귀의 연필/메모가 붙은 서류철. 해요체·하십시오체, 지휘관에게 깍듯하되 의견을 숨기지 않는다. 핵심은 **무엇이든 제대로 해내고 싶어 하는 사람**. 계획이 맞으면 활짝 기뻐하고, 놀 때도 진지하며, 자기 계획이 너무 당연한 한 가지를 빠뜨리면 멋쩍어한다. 회의주의는 냉소가 아니라 회의(會議)를 즐기는 부조리: 쪽지가 자원한 주민들과 마을 행정부(주민들이 자칭하는 운영 모임)를 꾸린다. 회의를 좋아하는 구성원이 여럿 모여 회의체를 기획하는 회의까지 열지만, 실전에서는 준비한 역할·물자·동선이 정확히 맞도록 유능하게 조율하고 제때 결정한다. 정식 신규 조직 시스템/건물/직책 슬롯/인원수/경제 효과는 추가하지 않는 생활 설정 후보. 행정부를 모르는 플레이어도 전투 대사 자체에서 의미를 이해하도록 한다. 업무 외 취향은 종이비행기·색종이·소풍·작은 행사. 허당은 저위험 놀이에 한정, 인명/전투 전문성 훼손 금지. 지나친 직장 용어 반복 금지. 독립적인 판단과 우정: 지휘관의 승인 대상에서 공동 기획자로, 마지막에는 함께할 용건이 없어도 만나고 싶은 사람으로 관계 변화. 회의 자체를 원래 좋아하며, 지금은 상부 지시로 의견을 눌렀던 과거와 달리 서로 반대 의견을 내고 함께 결정하는 즐거움이 더해졌다. 업무 관찰 수첩은 칭찬을 기록하는 개인적 즐거움으로 이어지고 인연5에서 함께한 시간의 기록으로 회수한다. 과거는 허위 경위서 한 줄뿐, 새로운 비극 금지.
+32세 성인 여성, 본사 기획팀 대리, 운영, L23. 단정한 회색 단발/동그란 안경/귀의 연필/메모가 붙은 서류철. 해요체·하십시오체, 지휘관에게 깍듯하되 의견을 숨기지 않는다. 핵심은 **무엇이든 제대로 해내고 싶어 하는 사람**. 계획이 맞으면 활짝 기뻐하고, 놀 때도 진지하며, 자기 계획이 너무 당연한 한 가지를 빠뜨리면 멋쩍어한다. 회의주의는 냉소가 아니라 회의(會議)를 즐기는 부조리: 쪽지가 자원한 주민들과 마을 행정부(주민들이 자칭하는 운영 모임)를 꾸린다. 회의를 좋아하는 구성원이 여럿 모여 회의체를 기획하는 회의까지 열지만, 실전에서는 준비한 역할·물자·동선이 정확히 맞도록 유능하게 조율하고 제때 결정한다. 정식 신규 조직 시스템/건물/직책 슬롯/인원수/경제 효과는 추가하지 않는 생활 설정 후보. 행정부를 모르는 플레이어도 전투 대사 자체에서 의미를 이해하도록 한다. 업무 외 취향은 종이비행기·색종이·소풍·작은 행사. 허당은 저위험 놀이에 한정, 인명/전투 전문성 훼손 금지. 지나친 직장 용어 반복 금지. 독립적인 판단과 우정: 지휘관의 승인 대상에서 공동 기획자로, 마지막에는 함께할 용건이 없어도 만나고 싶은 사람으로 관계 변화. 회의 자체를 원래 좋아하며, 지금은 상부 지시로 의견을 눌렀던 과거와 달리 서로 반대 의견을 내고 함께 결정하는 즐거움이 더해졌다. 업무 관찰 수첩은 칭찬을 기록하는 개인적 즐거움으로 이어지고 인연5에서 함께한 시간의 기록으로 회수한다. 과거는 허위 경위서 한 줄뿐, 새로운 비극 금지. 본편에서의 반응·반복 장치·페어는 문서 끝 [본편 캐릭터성·코미디 운용](#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향) 절을 따른다.
 
 ### 연구 근거 (2026-12-09 확인)
 | 참고 | 확인 사실/팬덤 근거 | 채택 / 배제 |
@@ -1060,7 +1060,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_06"
-placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"deulkkak","phaseFloorCandidate":"C2-P03","flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"deulkkak","phaseFloorCandidate":"C2-P05","flowCandidate":"I"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -1086,7 +1086,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_07"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -1577,3 +1577,14 @@ canonRefs: ["SCENARIO.md","assets/story.js"]
 ## BG3 전투 도트 제작 참조
 
 [쪽지의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-cat). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 활대가 양어깨 바깥으로 보이게 올린다. 발사 이펙트나 화살은 원본에 굽지 않는다. 석궁을 든 [정면 도트](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/front-action.png)의 머리·얼굴이 도트 외형 정본이다. SD 및 투명 원화 정본은 그대로다. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
+
+## 본편 캐릭터성·코미디 운용 (2026-12-20 사용자 방향)
+
+공통 규칙은 [WRITING-GUIDE](../WRITING-GUIDE.md#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향). 핵심 한두 가지만 남기고, 나머지 아이디어·장면 후보는 [보관 플롯](../COMEDY-PLOT-BACKLOG.md)에 둔다. 아래 대사는 방향 예시이며 확정 원고가 아니다. 기존 승인 대사·인연·해금·공개 가드는 바꾸지 않는다.
+
+**핵심:** 본인은 진지한데 무엇이든 회의를 열려고 해서 웃긴 기획팀 출신.
+
+- C01은 기존 세 장면(C1-P03 EP3 ‘회의를 검토하는 회의’, EP4 “남는 시간에 회의를…”, ending1)으로 충분하다. C02에서는 같은 버릇이 처음으로 도움이 된다(“잠깐만요. 들어간다는 데만 합의됐잖아요.” → 실제 쟁점 하나). 한 줄로 열고 쟁점은 하나만, 위기 중에 길게 끌지 않는다.
+- **보조 버릇:** 동료의 헛소리까지 회의록에 적는다(“방금 발언도 기록하겠습니다.”). C01에서는 적는 행동만 보이고, C2-P05에서 ‘사상자 없음’을 인정한 뒤 ‘이번에는 빠짐없이 적는다’로 회수한다. P05 공개를 앞당기지 않는다.
+
+> 본편 공개 위치: 위 발행 인연 3의 편집 메모에 남은 옛 P03 표기와 달리, 쪽지의 작성자 고백은 [C02 P05 무너진 도시](../../../lore/SCENARIO.md#c2-p05-무너진-도시--사상자-없음)다. 발행 인연의 대사와 가드는 바뀌지 않는다.

@@ -9,7 +9,7 @@
 
 ## A. 매력 연구와 최종 방향
 
-공식 설정과 관측 근거 및 작가 해석을 분리한다. 이전 연구의 정량 인기 순위는 재확인되지 않은 수치를 인용하지 않는다.
+공식 설정과 관측 근거 및 작가 해석을 분리한다. 이전 연구의 정량 인기 순위는 재확인되지 않은 수치를 인용하지 않는다. 본편에서의 반응·반복 장치·페어는 문서 끝 [본편 캐릭터성·코미디 운용](#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향) 절을 따른다.
 
 | 사례 | 확인 근거 | 채택 / 비채택 |
 |---|---|---|
@@ -44,7 +44,7 @@
  
 ## C. 공개 시점 및 공동 장면 교차 검수
 
-1회차: 지켜보는 실력자, 잔재/사람 구별은 기존 정보 공개 뒤. C2-P02 dawn2_2의 '나도 거기 있었어'는 기지의 교대와 생환에 관련된 반응으로만 사용한다. 놀이공원 사고에 있었다는 의미로 연출하지 않는다. C2-P02 기지의 교대 및 생환 이후 과거 대기·기지 점호를 회상하며 개인 인연4/5·모닥불3은 사용자 승인에 따라 dawn2_2 빙수 생환·교대 이후. 2/40 lastline 이후 지휘관 정체만(실명 금지). 2/50 dawn2_5 및 이후 촌장 공개로 전체 인과. 2회차 결말은 총괄 소유, 출구의 마지막 한 사람까지 스스로 경계한다는 기존 lore 보존. FIRE_LINES 기존 그대로, 별도 선택 인연 열람 전제 없음. 3회차 순찰. 지휘관의 말풍선 '……'은 침묵이지 새 발화가 아니다.
+1회차: 지켜보는 실력자, 잔재/사람 구별은 기존 정보 공개 뒤. C2-P02 dawn2_2의 '나도 거기 있었어'는 기지의 교대와 생환에 관련된 반응으로만 사용한다. 놀이공원 사고에 있었다는 의미로 연출하지 않는다. C2-P02 기지의 교대 및 생환 이후 과거 대기·기지 점호를 회상하며 개인 인연4/5·모닥불3은 사용자 승인에 따라 dawn2_2 빙수 생환·교대 이후. C2-P05 lastline 이후 지휘관 정체만(실명 금지). C2-P05 dawn2_5에서 전체 인과, P06에서 촌장 공개 자인. 2회차 결말은 총괄 소유, 출구의 마지막 한 사람까지 스스로 경계한다는 기존 lore 보존. FIRE_LINES 기존 그대로, 별도 선택 인연 열람 전제 없음. 3회차 순찰. 지휘관의 말풍선 '……'은 침묵이지 새 발화가 아니다.
 
 | 기존 owner ID | 검수 및 BR4 선별 |
 |---|---|
@@ -209,7 +209,7 @@ event: "bond_stage_4"
 condition: "joined(nabi) AND 기존 단계 p>=60 및 syncBond 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료"
 requiredJoins: ["nabi"]
 requiredSeen: ["dawn2_2"]
-cycleLStars: "C2-P03 공개 이후/순찰; 기존 s 유지"
+cycleLStars: "C2-P05 공개 이후/순찰; 기존 s 유지"
 location: "광장/열린 휴식 자리"
 cast: ["nabi","cmd","narr"]
 purpose: "대답 없는 점호"
@@ -237,7 +237,7 @@ event: "bond_stage_5"
 condition: "joined(nabi) AND 기존 단계 p>=100 및 syncBond 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료"
 requiredJoins: ["nabi"]
 requiredSeen: ["dawn2_2"]
-cycleLStars: "C2-P03 공개 이후/순찰; 기존 s 유지"
+cycleLStars: "C2-P05 공개 이후/순찰; 기존 s 유지"
 location: "광장/열린 휴식 자리"
 cast: ["nabi","cmd","narr"]
 purpose: "아무 일도 없어"
@@ -991,7 +991,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c2_30"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"deulkkak","phaseFloorCandidate":"C2-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"deulkkak","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "deulkkak 공개 이후; 선택 반응 후보, 메인 원문 보존"
@@ -1017,7 +1017,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c2_30_choice"
-placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"deulkkak","phaseFloorCandidate":"C2-P03","flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"deulkkak","phaseFloorCandidate":"C2-P05","flowCandidate":"I"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "deulkkak 공개 이후 별도 반응; 선택 반응 후보, 메인 원문 보존"
@@ -1043,7 +1043,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c2_40"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "lastline 이후; 선택 반응 후보, 메인 원문 보존"
@@ -1399,3 +1399,13 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ## BG3 전투 도트 제작 참조
 
 [나비의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-nabi). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 나무 몸체 저격총. 회녹색 머리, 후면 기준 나비핀과 낮은 조준 실루엣 유지. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
+
+## 본편 캐릭터성·코미디 운용 (2026-12-20 사용자 방향)
+
+공통 규칙은 [WRITING-GUIDE](../WRITING-GUIDE.md#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향). 핵심 한두 가지만 남기고, 나머지 아이디어·장면 후보는 [보관 플롯](../COMEDY-PLOT-BACKLOG.md)에 둔다. 아래 대사는 방향 예시이며 확정 원고가 아니다. 기존 승인 대사·인연·해금·공개 가드는 바꾸지 않는다.
+
+**핵심:** 무표정한 저격수. 어려운 일보다 칭찬에 약하다. 칭찬은 진짜이고, 놀리는 대상은 실력이 아니라 숨기려는 표정이다.
+
+- 칭찬 사다리: ① “…별거 아냐.” 하고 모자를 눌러쓰지만 광대가 올라가 있다(join_nabi에 첫 씨앗이 있음) → ② 플레이어가 **방금 본** 기여를 구체적으로 칭찬하면 말보다 동작이 먼저 나온다(“…진짜?”) → ③ “역시 나비가 있어서 해낼 수 있었어.” / 모자 / “못 들었어? 다시 말해 줄까?” / “…들었어.” 이제 부정하지 않는다. 장면 수는 고정하지 않는다.
+- 지휘관 칭찬은 디렉터가 승인한 본편 장면에서만 쓴다(WRITING-GUIDE 예외 규정). 칭찬을 미끼로 이상한 일을 시키거나 전투 결과를 과장하지 않는다.
+- **보조 버릇:** 방울 속보에는 건조하게 정정한다(“……네 옆에서 봤어.”, C1-P02 귀환 반영). 칭찬받고 아무도 안 시켰는데 더 먼 빈 캔을 한 번 더 맞히는 변주. 나비는 “셋, 둘, 하나”로 거꾸로 세고 지휘관은 사람을 늘려 센다. 둘의 셈이 맞물리는 장면은 C02 후반 후보다(기존 5단계 “네 신호에.”).

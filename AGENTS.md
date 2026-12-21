@@ -53,6 +53,7 @@
 
 서사·설정·인물·이벤트·관련 해금/아트/제품 이행·검수는 [BR4-NARRATIVE-INDEX.md](squad/work/base-remaster/BR4-NARRATIVE-INDEX.md)에서 시작한다. 해당 작업의 소유 원본/승인·공개·성장·아트 계약과 WRITING-GUIDE만 따라간다. 이 절은 서사 작업의 일반 제품 경로보다 우선한다.
 
+- **대사/서사 수정 필수:** 착수 전에 [대사 디렉팅](squad/work/base-remaster/WRITING-GUIDE.md#대사-디렉팅--처음-보는-플레이어-기준)과 해당 [챕터·P 지도](squad/work/base-remaster/wiki/canon.md#c01c02-챕터-지도)를 읽는다. 설명문을 줄이되 필요한 사실·인과·공개 앵커는 대화에 남긴다. 해금 대사는 달라진 상황만 알리고 조작법은 UI로 분리한다. 제출 전 지도 기준으로 누락·선공개를 대조한다.
 - 동일 항목의 최신 사용자 승인 및 소유 원본이 정본이다. 구 코드/원화/과거 PR·채팅·archive/는 비교/역사 자료이며 미결·후보를 사실로 승격하지 않는다.
 - 소유 원본 한 곳만 수정하고 연관 사건·공개·관계·해금·아트 참조·생성 색인을 같은 PR에서 검수한다. 승인된 대사·맥락·캐릭터성·ID/기존 권리를 보존한다. 신규 설정/실질적 개편은 기존 집필·승인 절차 준수. 생성 색인 직접 편집 금지.
 - **아트·에셋 단일 진입점:** [ART-PIPELINE](squad/work/base-remaster/ART-PIPELINE.md) (디렉팅·운영·현재 AP), [ART-DELIVERY.json](squad/art-concepts/ART-DELIVERY.json) (제품 요구·납품·binding SSOT), [ART-LEGACY-MIGRATION.json](squad/art-concepts/ART-LEGACY-MIGRATION.json) (기존 재고 이관 증거), [납품 계약](squad/work/base-remaster/ART-HANDOFF-CONTRACT.md) / [스키마](squad/work/base-remaster/ART-HANDOFF-SCHEMA.json). 먼저 관련 demand/assetKey 및 소유 제작 manifest만 조회한다. 과거 PR 반복 탐색, 재인벤토리화, 중복 에셋맵/SSOT 신설 금지. 개별 제작 manifest는 대표 디자인·후보·원본 이력, ART-DELIVERY만 제품용 승인/연결 정본이다. 대표 디자인 채택 시 기존 관련 demand에 제작 manifest/디자인 참조를 연결하되 기술 규격 미확정이면 READY 승격 금지. 런타임 registry는 승인 데이터의 생성 결과이며 활성 `squad/` 연결은 개발 담당. 개발·설계 모델은 원화·갤러리·Drive 이미지·inline 픽셀/RLE/base64를 직접 컨텍스트에 넣지 않는다. 필요한 metadata만 조회하고 파일 검사·copy/hash/디코딩은 자동화한다. 부족하면 아트 담당에게 요청/HOLD. 직접 시각 검수는 아트 전담 또는 지정된 화면/결함 검증만.
