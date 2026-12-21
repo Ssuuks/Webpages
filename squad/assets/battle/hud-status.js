@@ -36,11 +36,12 @@ export function growthStatusModel(s){
 }
 
 export function leaderStatusModel(s){
-  const h=live(s)&&s.hero;
-  if(!Number.isInteger(h?.lv)||h.lv<1)return null;
+  if(!live(s))return null;
+  const h=s.hero;
+  const hasLeader=Number.isInteger(h?.lv)&&h.lv>0;
   const g=s.growth;
   const value=n=>Number.isFinite(n)?number(Math.floor(n)):'—';
-  return {level:`Lv.${h.lv}`, primary:g?.role??null,
+  return {level:hasLeader?`Lv.${h.lv}`:null, primary:hasLeader?(g?.role??null):null,
     troops:`병력 ${value(s.squad?.n)}`, kills:`처치 ${value(g?.eligibleKills??s.stats?.kills)}`,
     distance:`거리 ${value(g?g.distanceMm/1000:s.squad?.z)}m`};
 }
@@ -71,11 +72,11 @@ export function mountLiveStatus(root,icon,portrait){
   const growth=document.createElement('div');growth.className='live-hud-growth';growth.hidden=true;
   const level=portrait?.id==='skillFace' ? document.createElement('span') : null;
   if(level){level.className='live-hud-leader-lv';level.hidden=true;portrait.after(level);}
-  const bonus=document.createElement('span');
+  const bonus=document.createElement('span'),peak=document.createElement('span');
   const chips=['operations','attack','defense'].map(role=>{
     const el=document.createElement('span');el.dataset.growthRole=role;return el;
   });
-  growth.append(...chips,bonus);
+  growth.append(...chips,peak,bonus);
   root.replaceChildren(recovery,effects,growth);
   let key='';
   return (s,skillIntro=false)=>{
@@ -87,7 +88,9 @@ export function mountLiveStatus(root,icon,portrait){
     const g=growthStatusModel(s);
     const leader=leaderStatusModel(s);
     growth.hidden=!leader;
-    if(level){level.hidden=!leader;if(leader)setText(level,leader.level);}
+    if(level){level.hidden=!leader?.level;if(leader?.level)setText(level,leader.level);}
+    const peakText=Number.isFinite(s?.growth?.segmentPeak)?g?.peak:'';
+    setText(peak,peakText??'');peak.hidden=!peakText;
     const flash=Boolean(g?.flash&&!skillIntro);
     growth.classList.toggle('growth-highlight',flash);
     portrait?.classList.toggle('growth-highlight',flash);

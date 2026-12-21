@@ -129,6 +129,7 @@ test('shared leader HUD shows the same three measures and only highlights actual
     assert.deepEqual(leaderStatusModel({...screen,growth:{role,eligibleKills:12,distanceMm:125000}}),
       {level:'Lv.7',primary:role,troops:'병력 42',kills:'처치 12',distance:'거리 125m'});
   }
-  assert.equal(leaderStatusModel({...screen,hero:null}),null);
+  assert.deepEqual(leaderStatusModel({...screen,hero:null,growth:{role:'attack',eligibleKills:12,distanceMm:125000}}),
+    {level:null,primary:null,troops:'병력 42',kills:'처치 12',distance:'거리 125m'});
   assert.equal(leaderStatusModel({...screen,phase:'won'}),null);
 });
