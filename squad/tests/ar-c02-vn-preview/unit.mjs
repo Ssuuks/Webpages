@@ -33,6 +33,8 @@ test('unresolved source, duplicate scene, or out-of-order dependency fails close
 test('P03 leaves one distinct missing person; P05 proves identity; P06 remembers own choice and closes',()=>{
   assert.match(text('c02p03_memorial'),/마흔하나.*별도로.*안전요원 한 사람/);
   assert.doesNotMatch(text('c02p03_memorial'),/지휘관님이에요/);
+  assert.match(text('c02p03_memorial'),/직원 기록은 회사에 따로 있겠죠.*그 일지에 20시 41분이라고 적혀 있었죠.*그때 발전소에 무슨 일이 있었는지부터 확인해 봐요/);
+  assert.equal(byId('c02p04_depart').after,'c02p03_memorial');
   assert.match(text('lastline'),/본사에서 따로 보관한 실종 보고서.*별개예요.*지휘관님이에요/);
   assert.deepEqual(['chief56','parade','ending2'].map(id=>byId(id).after),['lastline','chief56','parade']);
   assert.match(text('parade'),/내 뒤에 아직 사람이 있었다.*그래서 남았다/);

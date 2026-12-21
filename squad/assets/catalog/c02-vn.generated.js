@@ -1041,7 +1041,8 @@ export const C02_PREVIEW_REGIONS = [
           "lines": [
             1342,
             1344,
-            1346
+            1346,
+            1348
           ]
         },
         "frames": [
@@ -1251,6 +1252,34 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "cat",
             "text": "직원 기록은 회사에 따로 있겠죠.",
+            "visual": {
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "그 일지에 20시 41분이라고 적혀 있었죠.",
+            "visual": {
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "그때 발전소에 무슨 일이 있었는지부터 확인해 봐요.",
             "visual": {
               "background": "p04-memorial",
               "actors": [
