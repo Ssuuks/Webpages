@@ -13,6 +13,7 @@ export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo,mapId=level.m
     stats:{kills:0,gained:0,lost:0,healed:0,coins:0,crates:0,gates:0,bossT:0,spGot:0,spLost:0,spUp:0,heroUses:0,flips:0,dmg:{},kb:{},lostBy:{},spPk:{},segs:[]},
   };
   if(mapId)out.mapId=mapId;
+  if(level.battleProfile)out.battleTag=level.tag;
   if(level.cycle>1)out.cyc=level.cycle;
   if(ammo)out.ammo=ammo;
   if(pets.length)out.pet={...pets[0],procs:0};

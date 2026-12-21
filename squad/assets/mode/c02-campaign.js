@@ -2,11 +2,20 @@
 import {C02_REGIONS,C02_LEVELS} from '../c02.js';
 export {C02_LEVELS};
 import {chapterStageCandidates} from './chapter-stages.js';
-import {prepareLevel} from '../core.js';
+import {prepareLevel,levelTag,levelTagInfo} from '../core.js';
 import {mainStoryLevel} from '../battle/campaign-session.js';
+import {tuneC02Stage} from './c02-balance.js';
 
 export const C02_STAGES=Object.freeze(C02_REGIONS.flatMap(region=>chapterStageCandidates(region,region.start-1)));
 export const c02StageAt=L=>Number.isSafeInteger(L)&&L>=1?C02_STAGES[L-1]:undefined;
+
+// Named regional climaxes are elite; a reused king road never makes its C02 midboss a king.
+export function c02StageTag(L){
+  const p=c02StageAt(L);
+  if(!p?.sourceLevel)return levelTagInfo('');
+  const donor=levelTag(p.sourceLevel,1).tag;
+  return levelTagInfo(p.bossId==='bboss:'+p.mapId||donor==='super'?'hard':donor);
+}
 
 export function prepareC02CampaignLevel(L,{prepareDonor=prepareLevel}={}){
   const profile=c02StageAt(L);
@@ -15,6 +24,7 @@ export function prepareC02CampaignLevel(L,{prepareDonor=prepareLevel}={}){
   // Apply only routes already suitable for the donor's legacy rules, before
   // reidentifying it. Never replay a C01 scope check against C02 progress.
   const donor=structuredClone(mainStoryLevel(prepareDonor(profile.sourceLevel,1)));
-  return {...donor,L,cycle:2,mapId:profile.mapId,bossId:profile.bossId,stageId:profile.id,
-    sourceLevel:profile.sourceLevel,battleProfile:profile};
+  const tag=c02StageTag(L).tag;
+  return tuneC02Stage({...donor,tag,params:{...donor.params,tag},L,cycle:2,mapId:profile.mapId,bossId:profile.bossId,stageId:profile.id,
+    sourceLevel:profile.sourceLevel,battleProfile:profile});
 }

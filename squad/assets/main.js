@@ -2,7 +2,7 @@ import {productImage} from './product-image-art.generated.js';
 import {presentJoinArt, createJoinPresentation, JOIN_BACKDROP} from './join-art.js';
 /* 숫자부대 돌격 — 게임 루프, 조작, 화면 흐름, 저장 */
 import {
-  DT, START_N, BOSS_GAP, RAID, EDGE, UNLOCK, SIM, prepareLevel, starsFor, starGoals, parFor, coinsFor,
+  DT, START_N, BOSS_GAP, RAID, EDGE, UNLOCK, SIM, prepareLevel, levelTagInfo, starsFor, starGoals, parFor, coinsFor,
   progress, radius, newEndless, endlessCoins, segInfo, upgCap, expectAt,
   CARD, WEAPON, offerOf, segKings, cardInfo, fxOf, fxSlots, combosOn, comboOn, doorMul, swapCombos,
   RELIC, relicsOf, mutLv, mutRaw, mutWard, enhN, tierMax, spMax, spEscort, fxCan, flameOn,
@@ -31,10 +31,10 @@ import {mountLiveStatus,mountBossStatus} from './battle/hud-status.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from './c02.js';
-import {c02StageAt,prepareC02CampaignLevel} from './mode/c02-campaign.js';
+import {c02StageAt,c02StageTag,prepareC02CampaignLevel} from './mode/c02-campaign.js';
 const campaignLevel=(L,cycle=1)=>cycle===2?prepareC02CampaignLevel(L):prepareLevel(L,cycle);
 const campaignBiome=(L,cycle=1)=>cycle===2?(BIOMES.find(b=>b.id===c02RegionAt(L)?.mapId)??biomeOf(L)):biomeOf(L);
-const campaignTag=(L,cycle=1)=>tagOf(cycle===2?(c02StageAt(L)?.sourceLevel??L):L);
+const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
 const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {makeEndlessProduct} from './battle/endless-product.js';
@@ -96,6 +96,7 @@ function campaignScreen(level,opt,{id,cycle=1,kind,checkpoint}={}) {
   // Display and battle read the same approved main-story route (stage-routes.js), when this sortie reads one.
   const routed=mainStoryLevel(level,{kind:launch.kind,growthV3:launch.growthV3});
   const screen=newCampaignDisplay(routed,opt);
+  if(screen.battleTag!==undefined&&typeof checkpoint?.battle?.config?.mode?.tag==='string')screen.battleTag=checkpoint.battle.config.mode.tag;
   const br=checkpoint?restoreCampaignSession({content:battleContent,checkpoint}):
     createCampaignSession({content:battleContent,level:routed,runId:id,
       biome:campaignBiome(level.L,cycle).id,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,...launch});
@@ -3976,7 +3977,7 @@ async function resumeOwned() {
   tutorial = false;
   lastSaveT = s.t;
   setHudLevel();
-  { const cyc = (run && run.cycle) || runCycle; const band = bossBand(cyc, lv.L, campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
+  { const cyc = (run && run.cycle) || runCycle; const band = bossBand(cyc, lv.L, s.battleTag??campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
   prepBiome(lv.L, s.cyc, s.mode);
   $('bossBar').hidden = !(s.boss && !s.boss.dead);   // 무한모드: 쓰러진 보스(다음 구간·3택 1을 기다리는 중)의 빈 막대는 띄우지 않는다
   $('bossBar').classList.toggle('rage', !!(s.boss && s.boss.enraged));
@@ -4278,9 +4279,9 @@ function handleEvents(ev) {
         break;
       case 'spitHit': if (e.hit) { sfx.hurt(); vibe(30); } break;
       case 'boss':
-        sfx.bossIn(tagOf(lv.L).tag === 'super');
+        sfx.bossIn((s.battleTag??tagOf(lv.L).tag) === 'super');
         bossQ = 4;
-        { const band = bossBand(cyc, lv.L, campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
+        { const band = bossBand(cyc, lv.L, s.battleTag??campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
         setBossPats();
         if (!s.endless) { const al = arenaLine(cyc, lv.L, tagOf(lv.L).tag); if (al) showArenaSpeech(al); }   // 9-U2: 2회차 경기장 — 작은 터줏대감 말풍선
         showBossBarLater();
@@ -4575,7 +4576,7 @@ async function finishNow(onWriteFailure) {
   }
   $('resStars').hidden = !won;
   const g = starGoals(par, lv);
-  const tg=campaignTag(L,cyc);
+  const tg=cyc===2?levelTagInfo(facts.tag):campaignTag(L,cyc);
   const lines=[];
   if (won) {
     lines.push(['남은 병력', `${n}명`]);
@@ -4917,7 +4918,7 @@ function updateMusic() {
   const L = mode === 'card' ? (lv ? lv.L : 1) : s ? s.L || 1 : 1;
   const bi = Math.max(0, BIOMES.indexOf(campaignBiome(L,(s?.endless||s?.mode==='raid')&&mode!=='card'?1:runCycle)));
   const bossOn = mode !== 'card' && s && s.boss && s.boss.hp > 0;
-  const want = mode === 'card' || inRun ? (bossOn ? `boss:${bi}:${tagOf(L).tag}` : `run:${bi}`) : 'title';
+  const want = mode === 'card' || inRun ? (bossOn ? `boss:${bi}:${s?.battleTag??(mode==='card'&&runCycle===2?c02StageTag(L).tag:tagOf(L).tag)}` : `run:${bi}`) : 'title';
   if (music.current !== want) music.play(want);
   if (!inRun && music.setTempo) music.setTempo(1);   // 89절: 판 밖 곡은 제 빠르기
   music.setMuffled(mode === 'pause' || mode === 'pick' || fromRun);   // 멈춘 동안은 먹먹하게(끊지 않는다)
@@ -4933,7 +4934,7 @@ function musicMood() {
     const qn = Math.ceil(k * 4);
     if (qn < bossQ) { if (bossQ <= 4 && (qn === 3 || qn === 1)) sfx.crack(); bossQ = qn; }
     else if (qn > bossQ) bossQ = qn;
-    if (music) { if (music.setTempo) music.setTempo(1); music.setMood((tagOf(s.L || 1).tag === 'super' ? 0.85 : 0.65) + (k < 0.25 ? 0.2 : 0), !!b.enraged); }   // 보스 곡은 제 빠르기(이미 빠르다)
+    if (music) { if (music.setTempo) music.setTempo(1); music.setMood(((s.battleTag??tagOf(s.L || 1).tag) === 'super' ? 0.85 : 0.65) + (k < 0.25 ? 0.2 : 0), !!b.enraged); }   // 보스 곡은 제 빠르기(이미 빠르다)
     return;
   }
   bossQ = 4;

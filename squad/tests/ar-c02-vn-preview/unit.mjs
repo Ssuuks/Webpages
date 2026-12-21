@@ -87,8 +87,7 @@ sceneryTest('C02 reuses the five exact named battle assets, never Gomgom for the
 
 import {C02_STAGE_CANDIDATES,c02StageCandidate,c02StageParams} from '../../testlab/c02-battle-review.js';
 import {launchLab,labContent} from '../../testlab/encounter.js';
-import {prepareLevel} from '../../assets/core.js';
-import {mainStoryLevel} from '../../assets/battle/campaign-session.js';
+import {prepareC02CampaignLevel} from '../../assets/mode/c02-campaign.js';
 
 test('C02 reuses full, unique regional roads in the new order and never reuses Gomgom for the finale',()=>{
   assert.equal(C02_STAGE_CANDIDATES.length,90);
@@ -106,10 +105,10 @@ test('C02 reuses full, unique regional roads in the new order and never reuses G
     }else assert.equal(end.bossId,'bboss:'+r.mapId);
     for(const row of playable){
       const run=launchLab(labContent,{c02Stage:row.id,scenario:'empty',level:1});
-      const donor=mainStoryLevel(prepareLevel(row.sourceLevel,1));
+      const product=prepareC02CampaignLevel(row.chapterLevel);
       assert.equal(run.mapId,r.mapId);
       assert.equal(run.screen.mapId,r.mapId);
-      for(const k of ['foes','rows','props','arenaZ'])assert.deepEqual(run.level[k],donor[k],row.id+' '+k);
+      for(const k of ['foes','rows','props','arenaZ','par','bossHp','tag'])assert.deepEqual(run.level[k],product[k],row.id+' '+k);
       assert.equal(run.session.checkpoint().battle.config.mode.arena.boss,row.bossId);
     }
   }

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {C02_LEVELS,C02_REGIONS,c02RegionAt,c02ChaptersCleared,c02Playable} from '../../assets/c02.js';
+import {c02BalanceIds} from '../../assets/mode/c02-balance.js';
 import {prepareC02CampaignLevel,c02StageAt} from '../../assets/mode/c02-campaign.js';
 import {createCampaignSession,mainStoryLevel} from '../../assets/battle/campaign-session.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
@@ -27,8 +28,13 @@ test('89 real G01/BR sessions retain donor routes but have C02 stage identity',a
   for(let L=1;L<C02_LEVELS;L++){
     const profile=c02StageAt(L), level=prepareC02CampaignLevel(L);
     const donor=mainStoryLevel(prepareLevel(profile.sourceLevel,1));
-    assert.deepEqual(level.foes,donor.foes);
-    assert.deepEqual(level.rows,donor.rows);
+    if(!c02BalanceIds.includes(profile.id)){
+      assert.deepEqual(level.foes,donor.foes);
+      assert.deepEqual(level.rows,donor.rows);
+      assert.equal(level.bossHp,donor.bossHp);
+    }
+    assert.deepEqual(level.foes.map(x=>[x.id,x.x,x.z,x.kind]),donor.foes.map(x=>[x.id,x.x,x.z,x.kind]));
+    assert.deepEqual(level.rows.map(x=>[x.id,x.z,x.cells.length]),donor.rows.map(x=>[x.id,x.z,x.cells.length]));
     assert.deepEqual(level.props,donor.props);
     assert.equal(newCampaignDisplay(level).mapId,profile.mapId);
     const session=createCampaignSession({level,content,runId:'c02-test',bossGap:8,start:30,biome:level.mapId});
@@ -39,6 +45,21 @@ test('89 real G01/BR sessions retain donor routes but have C02 stage identity',a
     session.step({dir:0});
     assert.equal(session.view().tick,1);
   }
+});
+
+test('C02 targeted tuning changes only declared encounters and preserves donor geometry',()=>{
+  const expected={40:60,41:76,44:79,85:110};
+  assert.deepEqual(c02BalanceIds,Object.keys(expected).map(L=>c02StageAt(+L).id));
+  for(const [L,source] of Object.entries(expected)){
+    const level=prepareC02CampaignLevel(+L),base=mainStoryLevel(prepareLevel(source,1));
+    assert.equal(level.sourceLevel,source);
+    assert.equal(level.arenaZ,base.arenaZ);
+    assert.equal(level.foes.length,base.foes.length);
+    assert.equal(level.rows.length,base.rows.length);
+    if(+L!==44)assert.ok(level.bossHp<base.bossHp);
+    else assert.ok(level.foes.some((f,i)=>f.hp<base.foes[i].hp));
+  }
+  assert.equal(prepareLevel(110,1).bossHp,10596);
 });
 
 import {createProgress,levelValid} from '../../assets/domain/progress.js';
@@ -76,4 +97,30 @@ test('the product receives the compiled C02 introductions and ending without an 
   assert.deepEqual(start.data.condition.children.map(x=>x.value),[2,1]);
   const last=defs.find(x=>x.id.endsWith(':ending2'));
   assert.deepEqual(last.data.condition.children.slice(0,2).map(x=>x.value),[2,90]);
+});
+
+test('C02 grade controls BR, renderer data, and exact coin multipliers',async()=>{
+  const {c02StageTag}=await import('../../assets/mode/c02-campaign.js');
+  const {coinsFor}=await import('../../assets/core.js');
+  const content=await createProductBattleContent();
+  const noBonus={stats:{kills:0,coins:0},squad:{sp:[]}};
+  assert.equal(coinsFor({L:10,cycle:1,tag:''},noBonus,true,1),53);
+  assert.equal(coinsFor({L:10,cycle:3,tag:''},noBonus,true,1),70);
+  for(let L=1;L<C02_LEVELS;L++){
+    const lv=prepareC02CampaignLevel(L);
+    const tag=c02StageTag(L);
+    assert.equal(lv.tag,tag.tag);
+    assert.notEqual(lv.tag,'super');
+    assert.equal(newCampaignDisplay(lv).battleTag,lv.tag);
+    assert.equal(coinsFor(lv,noBonus,true,1),Math.round((15+2*L)*tag.coinMul));
+    const {mode}=createCampaignSession({level:lv,content,runId:'tag-test',bossGap:8,start:30,biome:lv.mapId}).checkpoint().battle.config;
+    assert.equal(mode.grade,tag.tag==='hard'?'elite':'normal');
+  }
+  for(const L of [15,25,40,55,70])assert.equal(c02StageTag(L).tag,'hard');
+});
+
+test('old cycle2 L60 never substitutes the parade skin on a reordered C02 stage',async()=>{
+  const {bossLookOf,PARADE_BOSS}=await import('../../assets/pix/bosses.js');
+  assert.equal(bossLookOf({cyc:2,L:60},'city'),PARADE_BOSS);
+  assert.notEqual(bossLookOf({cyc:2,L:60,mapId:'city'},'city'),PARADE_BOSS);
 });
