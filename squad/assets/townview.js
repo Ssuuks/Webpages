@@ -1,7 +1,7 @@
 /* Static village illustration + unlocked functional menus. No map engine,
    object placement, camera, geometry or new progress state. */
 import { prog } from './store.js';
-import { BUILDINGS, townPopInfo, townDay, townDots, anyDot, nextStage, rescueOf, rescueTarget, dayPhase } from './town.js';
+import { BUILDINGS, townPopInfo, townDay, townDots, anyDot, nextStage, townStageInfo, rescueOf, rescueTarget, dayPhase } from './town.js';
 import { campInfo } from './bond.js';
 import { sendDot } from './send.js';
 import { labOpen } from './lab.js';
@@ -70,6 +70,7 @@ export function createTownView({ root, host, onOpen, onNewsClose }) {
     settled=!!flags.settled;
     host.hidden=!settled;
     root.toggleAttribute('data-static-village',settled);
+    root.dataset.tier=settled?townStageInfo(d).tier:'tent';
     root.dataset.phase=dayPhase(d).id;
     $('townStage').textContent=settled?biomeOf(P01_END).name:'정착 전'; // 첫 정착지(P01 끝 지역) 이름
     $('townPop').textContent='주민 '+townPopInfo(d).total+'명';

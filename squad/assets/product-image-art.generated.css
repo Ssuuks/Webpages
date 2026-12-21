@@ -291,7 +291,7 @@
   --product-assets-town-story-town-night:url("town/story-town-night.webp");
   --product-assets-town-story-town-plaza:url("town/story-town-plaza.webp");
   --product-assets-town-town-cast:url("town/town-cast.webp");
-  --product-assets-town-v1:url("town/v1.webp");
+  --product-assets-town-v1:url("town/town-b-v1.webp");
   --product-assets-town-vd06:url("town/vd06.webp");
   --product-assets-town-vd07:url("town/vd07.webp");
   --product-assets-ui-buttons-button-compact-disabled:url("ui/buttons/button-compact-disabled.png");
@@ -377,4 +377,7 @@
   --product-assets-town-story-bori-bond05-doodles:url("town/story-bori-bond05-doodles.webp");
   --product-assets-town-story-mungchi-bond02-pose:url("town/story-mungchi-bond02-pose.webp");
   --product-assets-town-story-bori-bond02-record:url("town/story-bori-bond02-record.webp");
+  --product-assets-town-v2:url("town/town-b-v2.webp");
+  --product-assets-town-v3:url("town/town-b-v3.webp");
+  --product-assets-town-v4:url("town/town-b-v4.webp");
 }

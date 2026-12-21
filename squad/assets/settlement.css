@@ -1183,5 +1183,23 @@
 #heroDeck .formation-face, .ld-opt .formation-face { --formation-size:32px !important; }
 @media (prefers-reduced-motion:reduce) { .formation-face-play { display:none; } }
 
-/* The canonical town image URL is relative to the assets stylesheet, not index.html. */
-#scrTown[data-static-village] #townWorld { background: var(--product-assets-town-v1) center / cover no-repeat; overflow: hidden; pointer-events: none; }
+/* B안: 실제 진행 단계의 정지 배경 한 장만 표시. 지도·좌표나 새 진행 상태 없음. */
+#scrTown[data-static-village] #townWorld {
+  --town-stage-art:var(--product-assets-town-v1);
+  background:var(--town-stage-art) center / cover no-repeat #16142b;
+  overflow:hidden;pointer-events:none;
+}
+#scrTown[data-static-village][data-tier="wood"] #townWorld { --town-stage-art:var(--product-assets-town-v2); }
+#scrTown[data-static-village][data-tier="stone"] #townWorld { --town-stage-art:var(--product-assets-town-v3); }
+#scrTown[data-static-village][data-tier="steel"] #townWorld { --town-stage-art:var(--product-assets-town-v4); }
+/* 사용자 지정 V1/V2 크롭을 화면 비율 때문에 다시 자르지 않는다. */
+#scrTown[data-static-village]:is([data-tier="tent"],[data-tier="wood"]) #townWorld { background:#16142b; }
+#scrTown[data-static-village][data-tier="tent"] #townWorld { --town-stage-ratio:590 / 860; }
+#scrTown[data-static-village][data-tier="wood"] #townWorld { --town-stage-ratio:765 / 982; }
+#scrTown[data-static-village]:is([data-tier="tent"],[data-tier="wood"]) #townWorld::before {
+  content:"";position:absolute;top:50%;left:50%;
+  width:100%;height:auto;max-height:100%;aspect-ratio:var(--town-stage-ratio);
+  transform:translate(-50%,-50%);
+  background:var(--town-stage-art) center / contain no-repeat;
+  mask-image:linear-gradient(transparent,#000 12%,#000 94%,transparent);
+}

@@ -275,7 +275,7 @@ const SHELL = [
 ];
 // 큰 원화는 해당 단계 마을을 열 때 오프라인 캐시에 담는다.
 const TOWN_PLATES = new Set([
-  './assets/town/vd06.webp', './assets/town/vd07.webp', './assets/town/v1.webp', './assets/town/camp-tabs.png', './assets/town/camp-dock-frame-v06.webp', './assets/town/camp-nav-icons-v06.webp', './assets/town/camp-panel-v06.webp', './assets/town/camp-plaque-v06.webp', './assets/town/camp-sortie-v06.webp',
+  './assets/town/vd06.webp', './assets/town/vd07.webp', './assets/town/town-b-v1.webp', './assets/town/town-b-v2.webp', './assets/town/town-b-v3.webp', './assets/town/town-b-v4.webp', './assets/town/camp-tabs.png', './assets/town/camp-dock-frame-v06.webp', './assets/town/camp-nav-icons-v06.webp', './assets/town/camp-panel-v06.webp', './assets/town/camp-plaque-v06.webp', './assets/town/camp-sortie-v06.webp',
   './assets/town/scene-tent.webp', './assets/town/scene-wood.webp',
   './assets/town/scene-stone.webp', './assets/town/scene-steel.webp',
   './assets/town/story-mungchi-bond02-old-photo.webp', './assets/town/story-p06-empty-costume.webp',
