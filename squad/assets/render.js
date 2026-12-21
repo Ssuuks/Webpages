@@ -1516,7 +1516,7 @@ export function createRenderer(cvs, opt = {}) {
     if (typeof text === 'string' && BIG_NUM.test(text)) text = text[0] + shortN(+text.slice(1));   // 무한모드의 큰 수(+123456 → +123k)
     slot.on = true; slot.x = x; slot.y = y; slot.z = z; slot.text = text; slot.fill = fill; slot.out = o.out || OUT;
     slot.scale = o.scale || 1; slot.life = o.life || 1; slot.max = slot.life; slot.vz = o.vz || 0; slot.icon = o.icon || null; slot.rise = o.rise ?? 1.4;
-    slot.pill = !!o.pill; slot.alpha = o.alpha ?? 1;
+    slot.pill = !!o.pill; slot.nativeLabel = !!o.nativeLabel; slot.alpha = o.alpha ?? 1;
   }
   function ring(x, z, r0, r1, dur, c, o = {}) {
     for (const r of rings) if (!r.on) { Object.assign(r, { on: true, x, z, r0, r1, t: 0, dur, c, follow: o.follow || false, thick: o.thick || 1 }); return; }
@@ -1820,6 +1820,24 @@ export function createRenderer(cvs, opt = {}) {
           if (!good) { screenFlash(0.22, '232,56,79'); shake(0.25); }
           else if (e.after > e.before && !reduce) waveT = time;
           ghosts(s, e, q);
+          break;
+        }
+        case 'troopPromotion': {
+          const tier=e.threshold===1000?3:e.threshold===100?2:1;
+          const blue='#90DEFF',gold='#FFE29A',ink=tier===1?blue:gold;
+          ring(e.x,e.z,Math.max(.3,R*.36),R+.65+tier*.13,.48,ink,{follow:'sq',thick:2});
+          if(!reduce){
+            ring(e.x,e.z,Math.max(.2,R*.21),R+.34+tier*.10,.65,tier===1?gold:blue,{follow:'sq',thick:1});
+            if(tier>=2&&!lowFx())ring(e.x,e.z,R*.72,R+1.20,.30,'#F3FBFF',{follow:'sq',thick:1});
+            const dots=lowFx()?9:10+tier*6;
+            for(let i=0;i<dots;i++){
+              const a=i*2.39996323, bend=.9+(i%4)*.29;
+              part(e.x+Math.cos(a)*R*.36,.25+(i%3)*.14,e.z+Math.sin(a)*R*.28,
+                Math.cos(a)*bend*(1+tier*.28),3.1+(i%5)*.42,q.vz+Math.sin(a)*bend,
+                .32+(i%4)*.075,i%3===0?gold:i%3===1?blue:'#F3FBFF',i%4===0?2:1,8);
+            }
+          }
+          float(q.x,2.1+.3*R,q.z,e.name+' 승격',ink,{life:1,vz:q.vz,rise:.42,pill:true,nativeLabel:true});
           break;
         }
         case 'tick': tickAt.set(e.row, time); if (Math.random() < 0.5) fx('spark', e.x, 1.2 + Math.random(), e.z, 0.07); break;
@@ -5633,7 +5651,15 @@ export function createRenderer(cvs, opt = {}) {
       // 게이트 결과 숫자는 말풍선(무기 단계 칸 포함) 위 6px 이상에서(V4). 다 큰 크기 기준이라 커질 때 튀지 않는다
       if (f.pill && pill.on) { const lim = pill.y0 - 6 - font.height('big', f.scale) / 2; if (y > lim) y = lim; }
       ctx.globalAlpha = (f.life < 0.2 ? 0.5 : 1) * f.alpha;
-      if (f.icon) drawIconText(f.icon, f.text, P.x, y, f.fill, f.out, 1);
+      if(f.nativeLabel){
+        const textPx=Math.max(8,Math.round(15/cssPer));
+        ctx.save();ctx.font='700 '+textPx+'px system-ui, sans-serif';
+        const half=Math.ceil(ctx.measureText(f.text).width/2)+3;
+        const x=clamp(P.x,half,BW-half);
+        ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+        ctx.strokeStyle='#0F2138';ctx.lineWidth=3;ctx.strokeText(f.text,x,y);
+        ctx.fillStyle=f.fill;ctx.fillText(f.text,x,y);ctx.restore();
+      }else if (f.icon) drawIconText(f.icon, f.text, P.x, y, f.fill, f.out, 1);
       else { fOpt.size = 'big'; fOpt.scale = scale; fOpt.fill = f.fill; fOpt.out = f.out; font.draw(ctx, f.text, P.x, y, fOpt); }
       ctx.globalAlpha = 1;
     }

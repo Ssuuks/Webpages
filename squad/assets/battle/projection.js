@@ -1,5 +1,7 @@
 import {activeSweepZones} from './foes.js';
-import { growthFacts } from './growth.js';
+import { activeTroopPromotion, growthFacts } from './growth.js';
+import {DT} from '../kernel/contracts.js';
+
 import {radiusOf} from './squad.js';
 import {chargeInterruptNeed} from './foes.js';
 // CD-E04 BP (minimal) — read-only projection: bodies (world sub-circles from L2 queries), telegraphs (the same ability
@@ -40,6 +42,7 @@ function fieldTelegraphs(st, ctxDef) {
 }
 // growthPace: false without V3, else the mode's growth pace (growth.js GROWTH_PACE).
 export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops, encounterHpScale=1, growthPace=false) {
+  const promotion=activeTroopPromotion(st.growth,st.clock.tick);
   const bodies = [], byId=new Map();
   const b = st.foes.boss, moving=new Set(st.foes.active.map(f=>f.l2));
   if(b)moving.add(b.l2);
@@ -89,8 +92,10 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     ledger:{lost:sq.ledger.lost,healed:sq.ledger.healed,gained:sq.ledger.gained},
     rewards:(st.stats.rewards??[]).map(x=>({...x})),
     bodies,
-    timedMods: ['run','arena','offer'].includes(st.clock.phase) ? st.mods.filter(m=>m.left!==null&&m.left>0).map(m=>({mod:m.mod,owner:m.owner,src:m.src,lv:m.lv,left:m.left,uses:m.uses,
-      effects:def(m.mod).effects.map(e=>({kind:e.kind,src:e.src?[...e.src]:[],targetIds:e.targetIds?[...e.targetIds]:[]}))})) : [],
+    timedMods: ['run','arena','offer'].includes(st.clock.phase) ? [...st.mods.filter(m=>m.left!==null&&m.left>0).map(m=>({mod:m.mod,owner:m.owner,src:m.src,lv:m.lv,left:m.left,uses:m.uses,
+      effects:def(m.mod).effects.map(e=>({kind:e.kind,src:e.src?[...e.src]:[],targetIds:e.targetIds?[...e.targetIds]:[]}))})),
+      ...(promotion?[{mod:'troop-promotion',owner:'growth',src:'body',left:(st.growth.promotion.untilTick-st.clock.tick)*DT,
+        promotion, effects:[{kind:'attack.mul',src:['body'],targetIds:[]}]}]:[])] : [],
     telegraphs: [...(b ? b.tele.map(t => telegraphShape(content, t)) : []), ...fieldTelegraphs(st, def).map(t => telegraphShape(content, t))],
     facilities: st.raidFac.list.map((f, index) => ({ index, def: f.def, x: f.x, z: f.z, state: f.state, dur: f.dur, durMax:f.durMax,level:f.lv,contribution:{damage:f.c.damage,absorbed:f.c.absorbed,returned:f.c.healed,activations:f.c.acts} })),
     gates: st.field.gates.map(g => ({ id: g.id, row: g.row, cell: g.cell, value: g.v })),

@@ -45,7 +45,7 @@ export function hudStatusModel(s){
       const def=EFFECTS[e.kind];if(!def)continue;
       const names=e.targetIds?.length?e.targetIds.map(id=>TARGETS(id)??ROLES[e.src?.[0]]??''): (e.src??[]).map(k=>ROLES[k]??'');
       const target=[...new Set(names.filter(Boolean))].join('·');
-      effects.push({key:JSON.stringify([m.mod,m.owner,m.src,i]),label:(target?target+' ':'')+def[0],icon:def[1],left:Math.ceil(m.left*10)/10});
+      effects.push({key:JSON.stringify([m.mod,m.owner,m.src,i]),label:m.promotion?`${m.promotion.name} 승격 · 본대 화력 +${m.promotion.pct}%`:(target?target+' ':'')+def[0],icon:def[1],left:Math.ceil(m.left*10-(m.promotion?1e-8:0))/10});
     }
   }
   return {active,pool,rate,effects};

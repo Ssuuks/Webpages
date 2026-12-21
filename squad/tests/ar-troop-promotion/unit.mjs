@@ -1,0 +1,96 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DT} from '../../assets/kernel/contracts.js';
+import {createBattle, restoreBattle} from '../../assets/battle/runtime.js';
+import {createProductBattleContent} from '../../assets/battle/product.js';
+import {hudStatusModel} from '../../assets/battle/hud-status.js';
+
+const content=await createProductBattleContent();
+const stage={speed:10,rows:[],foes:[],props:[],window:{ahead:140,back:4}};
+function battle(troops=9,{enabled=true,rows=[],ports,kind='endless'}={}){
+  return createBattle({content,ports,config:{runId:'promotion-test',seed:812,squad:'bsquad:main',
+    initial:{troops,cap:4000},
+    stage:{...stage,rows},mode:{kind,win:'none',...(enabled?{troopPromotion:true}:{})},
+    loadout:{specialCap:3,specials:['bspecial:rocket'],hero:'bhero:mungchi',facilities:[]}}});
+}
+const row=(z,value)=>({z,cells:[{op:'add',value,x0:-5,x1:5}]});
+const fx=b=>b.view().timedMods.find(m=>m.mod==='troop-promotion');
+const cues=b=>b.cues().filter(c=>c.kind==='troopPromotion');
+const tick=(b,count=1)=>{for(let i=0;i<count;i++)b.step({tx:0});};
+function runUntil(b,predicate,n=1000){for(let i=0;i<n;i++){tick(b);if(predicate())return;}assert.fail('condition not reached');}
+function strength(b){const f=b.state().forces;return [f.body.atk,f.hero.atk,f.sources[0].atk];}
+function close(n,x){assert.ok(Math.abs(n-x)<1e-7,`${n} versus ${x}`);}
+
+test('a genuine gate crossing produces the tier cue, HUD and exact body-only trial increase',()=>{
+  const rows=[row(1,10)], b=battle(95,{rows}), control=battle(95,{rows,enabled:false});
+  assert.equal(fx(b),undefined);
+  runUntil(b,()=>cues(b).length);
+  tick(control,b.view().tick);
+  assert.equal(b.view().n,105);
+  assert.deepEqual(cues(b).map(c=>c.threshold),[100]);
+  assert.equal(fx(b).left,3);
+  const [body,hero,rocket]=strength(b), [base,heroBase,rocketBase]=strength(control);
+  close(body,base*1.30);close(hero,heroBase);close(rocket,rocketBase);
+  assert.match(hudStatusModel(b.view()).effects.find(e=>e.label.includes('승격')).label,/트랙터 승격.*\+30%/);
+  assert.equal(fx(control),undefined);
+  tick(b,Math.round(3/DT)-1);assert.ok(fx(b));
+  tick(b);assert.equal(fx(b),undefined);close(strength(b)[0],base);
+});
+test('exact first threshold, losses and return do not duplicate; higher stage replaces, no stack',()=>{
+  const b=battle();
+  assert.equal(fx(b),undefined);
+  b.command({kind:'grantTroops',n:1});
+  assert.equal(fx(b).promotion.threshold,10);
+  assert.equal(fx(b).left,2);
+  tick(b,5);
+  b.command({kind:'trapLoss',n:2});
+  assert.equal(b.view().n,8);
+  b.command({kind:'grantTroops',n:2});
+  assert.deepEqual(cues(b),[]);
+  close(fx(b).left,2-5*DT);
+  b.command({kind:'grantTroops',n:990}); // crosses 100 and 1000 in a single grant
+  assert.deepEqual(cues(b).map(c=>c.threshold),[1000]);
+  assert.equal(b.view().timedMods.filter(m=>m.mod==='troop-promotion').length,1);
+  assert.equal(fx(b).left,4);
+  const c=battle(1000,{enabled:false});
+  close(strength(b)[0],strength(c)[0]*1.5);
+});
+test('starting at a tier neither triggers nor grants it after loss, and old runs remain unaltered',()=>{
+  const b=battle(100);
+  assert.equal(fx(b),undefined);
+  b.command({kind:'trapLoss',n:1});
+  b.command({kind:'grantTroops',n:1});
+  assert.equal(fx(b),undefined);
+  const old=battle(9,{enabled:false}),load=restoreBattle({content,checkpoint:old.checkpoint()});
+  load.command({kind:'grantTroops',n:1000});tick(load);
+  assert.equal(fx(load),undefined);
+  assert.equal(load.checkpoint().growth.promotion,undefined);
+  assert.throws(()=>battle(9,{kind:'defense'}),/troopPromotion/);
+});
+test('restore · segment changes retain exact remaining time and no saved cue; staged timer expires in sync',()=>{
+  const b=battle(12);
+  b.command({kind:'grantTroops',n:88});
+  tick(b,37);
+  const saved=b.checkpoint();
+  const revived=restoreBattle({content,checkpoint:saved});
+  assert.deepEqual(revived.checkpoint(),saved);
+  assert.deepEqual(cues(revived),[]);
+  close(fx(revived).left,3-37*DT);
+  assert.equal(revived.command({kind:'beginSegment',stage}).ok,true);
+  close(fx(revived).left,3-37*DT);
+  const steps=Math.round(fx(revived).left/DT);
+  tick(revived,steps-1);
+  assert.ok(fx(revived));
+  tick(revived);
+  assert.equal(fx(revived),undefined);
+  const plain=revived.checkpoint();
+  assert.equal(plain.growth.promotion,undefined);
+  assert.doesNotThrow(()=>restoreBattle({content,checkpoint:plain}));
+});
+test('two different gates on one tick report only the highest milestone',()=>{
+  const b=battle(9,{rows:[row(1,11),row(1.02,180)]});
+  runUntil(b,()=>cues(b).length);
+  assert.equal(b.view().n,200);
+  assert.deepEqual(cues(b).map(c=>c.threshold),[100]);
+  assert.equal(fx(b).left,3);
+});
