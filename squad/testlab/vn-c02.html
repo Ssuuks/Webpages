@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../"><title>Test Lab · C02 서사 프리뷰</title>
+<link rel="stylesheet" href="./testlab/lab.css"><link rel="stylesheet" href="./testlab/vn-editor.css">
+</head><body>
+<header id="labToolbar">
+<h1>C02 서사 프리뷰</h1>
+<nav><a href="./testlab/index.html">Test Lab</a><a href="./testlab/vn.html">C01 서사 편집</a></nav>
+<div id="labControls">
+<p>후반 스포일러가 있어요. 실제 게임의 대화 화면으로 보는 검수용입니다. 전투·해금·저장에는 영향을 주지 않습니다.</p>
+<label>지역<select id="region"></select></label>
+<label>장면<select id="scene"></select></label>
+<div class="actions"><button id="play" type="button" disabled>장면 재생</button><button id="sequence" type="button" disabled>여기부터 연속 재생</button></div>
+<section class="panel" aria-labelledby="route-title"><h2 id="route-title">이 지역 해금 설계</h2><p id="stage"></p><ul id="rewards"></ul><p>표에 보이는 해금은 아직 실제 지급과 연결되지 않았습니다.</p></section>
+<section class="panel" aria-labelledby="field-title"><h2 id="field-title">전투 배경</h2><p id="field-note">이 지역의 현행 배경·도로·길가 소품을 실제 전투 렌더러의 빈 도로에서 확인합니다. C02 맵 배치·미러 전용 원화가 완성된 것은 아닙니다.</p><div class="actions"><a id="battle-sample" href="./testlab/index.html" aria-describedby="field-note">전투 배경 보기</a><a id="boss-sample" hidden>보스 원형 보기</a></div><p id="boss-note"></p></section>
+<p id="status" role="status">제품 대화 화면 불러오는 중…</p>
+</div>
+<div id="playControls" class="actions" hidden><button id="stop" type="button">목록으로</button></div>
+</header>
+<script type="module" src="./testlab/vn-c02.js"></script>
+</body></html>

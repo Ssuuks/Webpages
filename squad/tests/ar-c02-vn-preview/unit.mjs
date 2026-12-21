@@ -1,0 +1,85 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {C02_PREVIEW_REGIONS as regions} from '../../testlab/c02-vn.generated.js';
+import {compileC02Preview,renderC02Preview} from '../../tools/build-c02-vn.mjs';
+import {C02_VN_PLAN} from '../../work/base-remaster/c02-vn-preview-plan.js';
+import {publishedCatalog} from '../../assets/app/catalog.js';
+
+const scenes=regions.flatMap(r=>r.scenes);
+const byId=id=>scenes.find(s=>s.id===id);
+const text=id=>byId(id).frames.map(f=>f.text).join(' ');
+test('C02 preview is sourced, region-local, and separate from the C01 shipping catalog',()=>{
+  assert.deepEqual(regions.map(r=>r.mapId),['desert','snow','forest','lava','city','park']);
+  assert.deepEqual(regions.map(r=>r.provisionalStageCount),[15,10,15,15,15,20]);
+  assert.equal(readFileSync(new URL('../../testlab/c02-vn.generated.js',import.meta.url),'utf8'),renderC02Preview());
+  for(const r of regions)for(const candidate of r.rewardCandidates)assert.equal(candidate.status,'pending');
+  assert.equal(publishedCatalog.list('narrative-scene').length,314);
+  for(const s of scenes)assert.equal(publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),undefined);
+  assert.match(readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),/const C2_OPEN = false;/);
+});
+test('unresolved source, duplicate scene, or out-of-order dependency fails closed',()=>{
+  const duplicate=structuredClone(C02_VN_PLAN);
+  duplicate['C02-P03'].scenes[0].id='dawn2_2';
+  assert.throws(()=>compileC02Preview({plan:duplicate}),/Invalid C02 preview scene/);
+  const bad=structuredClone(C02_VN_PLAN);
+  bad['C02-P01'].scenes[0].frames[0].line='made up quote';
+  assert.throws(()=>compileC02Preview({plan:bad}),/C02 preview source not unique/);
+  const order=structuredClone(C02_VN_PLAN);
+  order['C02-P05'].scenes[0].after='ending2';
+  assert.throws(()=>compileC02Preview({plan:order}),/Invalid C02 preview scene/);
+});
+test('P03 leaves one distinct missing person; P05 proves identity; P06 remembers own choice and closes',()=>{
+  assert.match(text('c02p03_memorial'),/마흔하나.*별도로.*안전요원 한 사람/);
+  assert.doesNotMatch(text('c02p03_memorial'),/지휘관님이에요/);
+  assert.match(text('lastline'),/본사에서 따로 보관한 실종 보고서.*별개예요.*지휘관님이에요/);
+  assert.deepEqual(['chief56','parade','ending2'].map(id=>byId(id).after),['lastline','chief56','parade']);
+  assert.match(text('parade'),/내 뒤에 아직 사람이 있었다.*그래서 남았다/);
+  assert.match(text('ending2'),/1, 2, 3… 41.*별도 실종 기록의 지휘관 항목이 주민 명부/);
+  assert.equal(byId('ending2').frames.filter(f=>f.who==='haru').map(f=>f.text).join(' '),'늦었잖아, 뭉치. 고마워. 이제 가.');
+  assert.ok(scenes.flatMap(s=>s.frames).every(f=>!f.visual.actors?.some(a=>['haru','cmd'].includes(a.who))));
+});
+
+test('P01 return shows authored NPC settlement and Click discovery before P02 without a combat grant',()=>{
+  const puppy=byId('br_puppy_settle'),discover=byId('br_click_discover'),settle=byId('br_click_settle');
+  assert.equal(puppy.source.path,'work/base-remaster/cast/puppy.md');
+  assert.equal(puppy.after,'dawn2_1');
+  assert.match(text(puppy.id),/들것이 틈을 빠져나온다.*오늘은 진짜 닫았어요.*광장 구석 빈자리에 짐을 내려놓는다/);
+  assert.equal(discover.source.path,'work/base-remaster/cast/click.md');
+  assert.match(text(discover.id),/내 목소리가 자꾸 들려서 와 봤어.*딸깍이라고 해요/);
+  assert.equal(settle.after,discover.id);
+  assert.match(text(settle.id),/여기 완전 살기 좋다.*빵을 반으로 나눈다/);
+  assert.equal(byId('dawn2_2').after,discover.id,'optional settlement read is not a required beat');
+  for(const s of [puppy,discover,settle])assert.doesNotMatch(text(s.id),/전투 합류|보상 지급|편성 해금/);
+});
+test('P04 current shutdown leads to the documentary clue, not the P05 answer',()=>{
+  const evidence=byId('c02p04_evidence');
+  assert.equal(evidence.phase,'postClear');
+  assert.equal(evidence.after,'c02p04_shutdown');
+  assert.match(text(evidence.id),/현재 미러의 설비를 멈춘 뒤 현실 마을로 귀환.*20:41 일지와 점검 연기 서류.*과부하와 설비 차단의 단초.*도시의 회사 본사/);
+  assert.doesNotMatch(text(evidence.id),/지휘관님이에요|‘사상자 없음’|문을 닫으라/);
+  assert.equal(byId('deulkkak').after,evidence.id);
+});
+
+
+import {battleBossSample,battleScenerySample} from '../../testlab/c02-battle-review.js';
+import {biomeOf} from '../../assets/roster.js';
+import {c1BossDef} from '../../assets/c1.js';
+import {test as sceneryTest} from 'node:test';
+import {strict as sceneryAssert} from 'node:assert';
+sceneryTest('C02 previews select the shipped battle art by map identity, not phase number',()=>{
+  const maps=['desert','snow','forest','lava','city','park'];
+  const presentation=maps.map(id=>battleScenerySample(id));
+  sceneryAssert.deepEqual(presentation.map(x=>biomeOf(x.level).id),maps);
+  sceneryAssert.deepEqual(presentation.map(x=>x.level),[1,16,56,76,36,96]);
+  sceneryAssert.ok(presentation.every(x=>x.params.get('scenario')==='empty'&&x.params.get('hold')==='1'));
+  sceneryAssert.throws(()=>battleScenerySample('unregistered-mirror'));
+});
+
+sceneryTest('C02 reuses the five exact named battle assets, never Gomgom for the park finale',()=>{
+  const ids=['desert','snow','forest','lava','city'];
+  sceneryAssert.deepEqual(ids.map(id=>c1BossDef(battleBossSample(id).level)),ids.map(id=>'bboss:'+id));
+  sceneryAssert.deepEqual(ids.map(id=>battleBossSample(id).level),[5,20,60,80,40]);
+  sceneryAssert.equal(battleBossSample('park').params,null);
+  sceneryAssert.equal(battleBossSample('park').label,'마지막 퍼레이드 차');
+});
