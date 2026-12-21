@@ -88,7 +88,7 @@ compactFallback: "어? 사람이다! 내 목소리가 자꾸 들려서 와 봤�
 
 ```yaml
 sceneID: "br_click_settle"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C2-P01 종료 뒤 발견 후 첫 정착","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C2-P01 종료 뒤 발견 및 마을 동행, P02 출격 전 NPC 정착","notes":["마을 동행 사실은 SCENARIO 메인 연결. 이 생활 컷의 미열람과 전투 소유는 정착의 전제 아님."],"flowCandidate":"T"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "신규 NPC 정착 큐; 전투 보상 아님"
