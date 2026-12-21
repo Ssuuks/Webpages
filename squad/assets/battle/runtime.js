@@ -603,10 +603,11 @@ function runtime(cfg, content, st0, l20, ports) {
   function admitInput(input) {
     if (input === undefined || input === null) return {};
     if (typeof input !== 'object') bad('input', 'object');
-    for (const k of Object.keys(input)) if (!['dir', 'tx', 'skill'].includes(k)) bad('input.' + k, 'unknown');
+    for (const k of Object.keys(input)) if (!['dir', 'tx', 'skill', 'autoSkill'].includes(k)) bad('input.' + k, 'unknown');
     if (input.dir !== undefined && ![-1, 0, 1].includes(input.dir)) bad('input.dir', '-1|0|1');
     if (input.tx !== undefined && !Number.isFinite(input.tx)) bad('input.tx', 'finite');
     if (input.skill !== undefined && typeof input.skill !== 'boolean') bad('input.skill', 'boolean');
+    if (input.autoSkill !== undefined && typeof input.autoSkill !== 'boolean') bad('input.autoSkill', 'boolean');
     return input;
   }
   function step(inputIn) {

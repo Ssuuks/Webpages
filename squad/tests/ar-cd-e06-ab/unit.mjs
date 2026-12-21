@@ -401,6 +401,46 @@ test('HR2 root snare damages and restricts movement, not attacks or bosses; expi
   assert.equal(s.entity(target).canMove,true);
   assert.equal(s.projectiles().length,0);
 });
+test('HR2 attack captain hits and roots each initial ordinary enemy once for two seconds; no field',()=>{
+  const s=createL2Session({catalog:C.l2,affinity:AFFINITY_ID,seed:7});
+  const ab='l2ability:ally-hero-sprite', src=s.spawn(hr2spec('hero','ally',0,0,{abilities:[{ability:ab,auto:false}]}));
+  const targets=[-1,1].map(x=>s.spawn(hr2spec('foe','enemy',x,8)));
+  const boss=s.spawn(hr2spec('boss','enemy',0,8));
+  const outside=s.spawn(hr2spec('foe','enemy',6,8));
+  assert.ok(s.activate(src,ab,{x:0,z:8}).ok);
+  const events=s.drainEvents();
+  for(const id of targets){
+    assert.equal(events.filter(e=>e.type==='hit'&&e.tgt===id&&e.ab===ab).length,1);
+    assert.equal(events.find(e=>e.type==='hit'&&e.tgt===id&&e.ab===ab).amount,2*5.95);
+    assert.equal(s.entity(id).canMove,false);
+    assert.equal(s.entity(id).canAttack,true);
+  }
+  assert.equal(s.entity(boss).canMove,true);
+  assert.equal(s.entity(boss).canAttack,true);
+  assert.equal(s.entity(outside).hp,100);
+  assert.equal(s.pending().length,0);
+  assert.deepEqual(events.filter(e=>e.type==='shapeFx'&&e.ab===ab).map(e=>e.phase),['instant']);
+  const late=s.spawn(hr2spec('foe','enemy',0,8));
+  hr2step(s,119);
+  for(const id of targets)assert.equal(s.entity(id).canMove,false);
+  assert.equal(s.entity(late).canMove,true);
+  assert.equal(s.entity(late).hp,100);
+  hr2step(s,1);
+  for(const id of targets)assert.equal(s.entity(id).canMove,true);
+  assert.equal(s.drainEvents().filter(e=>e.type==='hit'&&e.ab===ab).length,0);
+});
+test('HR2 defense captain keeps the frost field without inheriting attack root',()=>{
+  const s=createL2Session({catalog:C.l2,affinity:AFFINITY_ID,seed:7});
+  const ab='l2ability:ally-hero-sprite-defense';
+  const src=s.spawn(hr2spec('hero','ally',0,0,{abilities:[{ability:ab,auto:false}]}));
+  const foe=s.spawn(hr2spec('foe','enemy',0,8,{moveSpeed:1}));
+  assert.ok(s.activate(src,ab,{x:0,z:8}).ok);
+  assert.ok(s.pending().length>0);
+  hr2step(s,22);
+  assert.ok(s.entity(foe).hp<100);
+  assert.equal(s.entity(foe).moveSpeed,0.75);
+  assert.equal(s.entity(foe).canMove,true);
+});
 test('HR2 fixed erosion area pulls toward area center, clamps, respects immunity, replays pending pulses',()=>{
   const {s,ab,src}=hr2session('puppy');
   const a=s.spawn(hr2spec('foe','enemy',2,8)),b=s.spawn(hr2spec('foe','enemy',-0.2,8));
@@ -478,7 +518,7 @@ test('Join basic stats come from the current combat catalog, for all eleven hero
 test('Iseul and Jjallang join notes match their current sortie skills', async () => {
   const {joinCombatNotes} = await import('../../assets/matesview.js');
   const iseul = joinCombatNotes('sprite', 1);
-  assert.match(iseul.skill, /범위 피해를 7회.*20m.*3\.3m.*18초/);
+  assert.match(iseul.skill, /20m.*3\.3m.*한 번 공격.*일반 적.*2초.*공격은.*16초/);
   assert.match(iseul.passive, /26% 감소/);
   assert.match(joinCombatNotes('puppy', 1).skill, /병력 5명이 즉시/);
   assert.match(joinCombatNotes('puppy', 10).skill, /병력 14명이 즉시/);
@@ -503,6 +543,6 @@ test('Moru receipt shares the detail skill shout and describes the live kit', as
   assert.match(first.passive, /5% 확률로 추가 피해/);
   assert.equal(first.supportName, '대장 화력');
   assert.match(first.support, /대장의 공격력이 10%/);
-  assert.match(joinCombatNotes('fox', 2, 3).skill, /50%/);
+  assert.match(joinCombatNotes('fox', 2, 3).skill, /47\.78%/, 'CD-HR2 2026-12-21: Lv10 cap 70%, Lv2 0.4778');
   assert.match(joinCombatNotes('fox', 2, 3).support, /17%/);
 });

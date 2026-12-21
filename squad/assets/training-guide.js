@@ -33,16 +33,15 @@ export function joinCombatNotes(id, lv, supportLv = 1) {
     const support = alliedSupports.get('bsupport:fox');
     const attack = modsById.get(support.passive[0].mod).effects.find(e => e.kind === 'attack.mul');
     return {
-      skill: `전방 ${ability.range.value}m 안의 적을 때려 밀쳐 내고 잠깐 멈춰요. ${counter.duration}초 동안 적과 부딪쳐 잃는 병력이 ${percent(atLevel(contact.value, lv))}% 줄어요. 기본 충전 ${kit.cd}초.`,
+      skill: `전방 ${ability.range.value}m 안의 적을 때려 밀쳐 내요. ${counter.duration}초 동안 적과 부딪쳐 잃는 병력이 ${percent(atLevel(contact.value, lv))}% 줄어요. 기본 충전 ${kit.cd}초.`,
       passive: `모루의 공격이 명중하면 ${percent(critical.chance)}% 확률로 추가 피해를 줘요.`,
       supportName: '대장 화력',
       support: `대장의 공격력이 ${percent(atLevel(attack.value, supportLv) - 1)}% 올라요.`
     };
   }
   if (id === 'sprite') {
-    const a = alliedAbilities.get(kit.actions.find(x => x.kind === 'l2Activate').ability);
     return {
-      skill: `적이 밀집한 곳에 범위 피해를 ${a.delivery.pulses}회 줘요. 사거리 ${a.range.value}m · 반경 ${a.shape.radius.value}m · 기본 충전 ${kit.cd}초.`,
+      skill: `${HEROES.sprite.skill.text(lv)}. 기본 충전 ${kit.cd}초.`,
       passive: `길의 위험물로 잃는 병력 ${percent(atLevel(passive.value, lv))}% 감소.`,
       support: '병력 손실을 줄여요.'
     };
@@ -68,7 +67,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
       const v = e.value && atLevel(e.value, lv);
       const key = e.targetIds?.length === 1 && e.targetIds[0];
       const target = ({'bspecial:medic':'의무병','bspecial:sniper':'저격수','bspecial:rocket':'로켓병'})[key]
-        ?? (e.src?.includes('special') ? (e.src.includes('body') ? '본대·특수병' : '특수병') : e.src?.includes('body') ? '본대' : '대장');
+        ?? (e.src?.includes('special') ? (e.src.includes('body') ? '본대·특수병' : e.src.includes('hero') ? '대장·특수병' : '특수병') : e.src?.includes('body') ? '본대' : '대장');
       if (compact) {
         switch (e.kind) {
           case 'heal.periodic': return [`초당 ${n(v)}명 회복`];
@@ -112,7 +111,11 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
     if (!b) return [];
     if (b.filter === 'friendly') return ['회복 가능 병력을 즉시 회복'];
     if (b.delivery.kind === 'area') return [`사거리 ${b.range.value}m · 반경 ${b.shape.radius.value}m 범위 공격 ${b.delivery.pulses}회`];
-    if (b.shape.kind === 'cone') return [`전방 ${b.range.value}m의 적을 때려 밀치고 잠시 멈춰요.`];
+    if (b.shape.kind === 'circle') return [HEROES[id].skill.text(leadLevel)];
+    if (b.shape.kind === 'cone') {
+      const stun = b.effects.some(key => alliedEffects.get(key)?.op.attack);
+      return [`전방 ${b.range.value}m의 적을 때려 ${stun ? '밀치고 잠시 멈춰요' : '밀쳐 내요'}.`];
+    }
     return [`사거리 ${b.range.value}m에서 ${b.burst.count > 1 ? b.burst.count + '회 연속 공격' : '적 공격'}`];
   });
   const supportMods = alliedSupports.get('bsupport:' + id)?.passive;
@@ -146,13 +149,14 @@ function summarizeActions(actions) {
       const has = kind => effects.some(e => e.kind === kind);
       if (has('loss.contact')) return '충돌 손실 감소';
       if (has('loss.reduce')) return '병력 손실 감소';
-      if (has('attack.mul') && has('attack.speed')) return '특수병 공격력·공속 강화';
+      if (has('attack.mul') && has('attack.speed')) return effects.some(e => e.src?.includes('hero')) ? '대장·특수병 공격력·공속 강화' : '특수병 공격력·공속 강화';
       if (has('attack.mul')) return '아군 공격 강화';
     }
     const ability = alliedAbilities.get(a.ability);
     if (!ability) return '';
     if (ability.filter === 'friendly') return '즉시 회복';
     if (ability.delivery.kind === 'area') return '범위 연속 공격';
+    if (ability.shape.kind === 'circle') return '범위 공격·이동 속박';
     if (ability.shape.kind === 'cone') return '적 밀치기';
     return ability.burst.count > 1 ? '연속 저격' : '단일 공격';
   }).filter(Boolean).join(' · ');

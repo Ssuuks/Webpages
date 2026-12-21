@@ -43,9 +43,9 @@ const healing = (key, coefficient, period, anchor) => ability(key, { coefficient
 const aimed = (key, type, coefficient, period, range, more, anchor) => ability(key, {
   ...atk(type), coefficient, period: S(period), range: M(range), targeting: near('target'), ...more
 }, anchor);
-const cone = (key, radius, coefficient, anchor) => ability(key, {
+const cone = (key, radius, coefficient, anchor, effects = ['l2effect:direct', E('push'), E('stun')]) => ability(key, {
   ...atk('heavy'), coefficient, range: M(radius), shape: { kind: 'cone', radius: M(radius), angleDeg: 120, maxTargets: 16 },
-  effects: ['l2effect:direct', E('push'), E('stun')]
+  effects
 }, anchor);
 export const l2 = [
   ...guns.flatMap(g => [gunAbility(g), ...profiles.map(p => gunAbility(g, p))]),
@@ -77,13 +77,18 @@ export const l2 = [
   cone('hero-mungchi', 6, 2, 'HEROES'),
   healing('hero-bori', 6, 1, 'HEROES'),
   aimed('hero-nabi', 'sniper', 8, 1, 40, { burst: { count: 8, interval: S(0.35) }, delivery: projectile(120, 40) }, 'HEROES'),
-  cone('hero-fox', 4, 5, 'HEROES'),
+  // CD-HR2 2026-12-21: 모루 keeps the push only. The stun is removed from the captain strike.
+  cone('hero-fox', 4, 5, 'HEROES', ['l2effect:direct', E('push')]),
   ability('hero-penguin', { ...atk('heavy'), coefficient: 4, range: M(35), targeting: near('point'), delivery: area(1, 6, 0.15), shape: circle(2.4, 12) }, 'HEROES'),
-  ability('hero-sprite', { ...atk('heavy'), coefficient: 0.85, range: M(20), targeting: near('point'), delivery: area(0.35, 7, 0.55), shape: circle(3.3, 12) }, 'HEROES'),
+  // A single hit per selected enemy; keep the nominal previous seven-hit damage ceiling (0.85 × 7).
+  ability('hero-sprite', { ...atk('heavy'), coefficient: 5.95, range: M(20), targeting: near('point'), delivery: instant, shape: circle(3.3, 12),
+    effects: ['l2effect:direct', E('root-snare-captain')] }, 'HEROES'),
   ability('hero-sprite-defense', { ...atk('heavy'), coefficient: 0.8, range: M(20), targeting: near('point'), delivery: area(0.35, 7, 0.55),
     shape: circle(3.3, 12), effects: ['l2effect:direct', E('frost')] }, 'HEROES'),
   // CD-HR2 main-hero basics. Existing passive/active/support kits remain intact.
   effect('root-snare', { targetLabels:['foe'], op:{kind:'restrict',move:true,attack:false}, ...status(0.5) }, 'HEROES'),
+  // Captain hit: only on the initial strike, not a repeating field or a boss/attack disable.
+  effect('root-snare-captain', { targetLabels:['foe'], op:{kind:'restrict',move:true,attack:false}, ...status(2) }, 'HEROES'),
   effect('spanner-push', { targetLabels:['foe'], op:{kind:'displace',distance:M(2)} }, 'HEROES'),
   effect('trap-pull', { targetLabels:['foe'], op:{kind:'displace',distance:M(0.7),direction:'pull'} }, 'HEROES'),
   effect('personal-impact', { targetLabels:['foe'], op:{kind:'displace',distance:M(1)} }, 'HEROES'),
@@ -177,7 +182,8 @@ export const battle = [
   hmod('bori-guard', [linear('loss.reduce',0.35,0.025)]),
   hmod('nabi-passive', [linear('attack.mul',1.15,0.045,targetSpecial('sniper'))]),
   hmod('fox-passive', [{kind:'attack.rider',ids:[E('crit')],src:['hero'],targetIds:['bhero:fox']}]),
-  hmod('fox-counter', [linear('loss.contact',0.45,0.05)]),
+  // CD-HR2 2026-12-21: Lv10 cap 0.90 -> 0.70 (Lv1 unchanged).
+  hmod('fox-counter', [linear('loss.contact',0.45,0.027778)]),
   hmod('penguin-passive', [linear('attack.speed',1.15,0.03,targetSpecial('rocket'))]),
   hmod('cat-passive', [linear('gate.reduce',0.2,0.03)]),
   hmod('cat-defense', [linear('facility.attack',1.12,0.04)]),
@@ -185,7 +191,8 @@ export const battle = [
   hmod('sprite-passive', [linear('loss.reduce',0.26,0.028,{causes:road})]),
   hmod('sprite-defense', [linear('loss.contact',0.12,0.025)]),
   hmod('newt-passive', [linear('death.guard',0.28,0.055)]),
-  hmod('newt-work', [linear('attack.mul',1.25,0.055,{src:['special']}),linear('attack.speed',1.15,0.04,{src:['special']})]),
+  // CD-HR2 2026-12-21: 영차 skill targets include the captain himself ('hero' source) as well as 특수병.
+  hmod('newt-work', [linear('attack.mul',1.25,0.055,{src:['special','hero']}),linear('attack.speed',1.15,0.04,{src:['special','hero']})]),
   hmod('newt-facility', [linear('facility.attack',1.25,0.06)]),
   hmod('puppy-passive', [linear('gain.mul',1.2,0.04,{causes:['crate']})]),
   hmod('puppy-defense', [linear('gain.mul',1.2,0.045,{causes:['skill']})]),
@@ -208,7 +215,7 @@ export const battle = [
   captain('cat','쪽지',16,1.05,0.45,[{kind:'fieldAction',field:'gatePull'},{kind:'fieldAction',field:'pathGuard',dist:12}],['cat-passive'],{
     defense:{mods:['cat-defense'],actions:[scaled('cat-siege',5)],duration:5},
   }),
-  captain('sprite','이슬',18,1.2,0.35,[active('hero-sprite','densest')],['sprite-passive'],{
+  captain('sprite','이슬',16,1.2,0.35,[active('hero-sprite','densest')],['sprite-passive'],{
     defense:{mods:['sprite-defense'],actions:[active('hero-sprite-defense','densest')]},
   }),
   captain('newt','영차',18,1.3,0.48,[scaled('newt-work',4)],['newt-passive'],{duration:4,
