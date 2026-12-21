@@ -11,7 +11,7 @@
 ## 기본 집필 자료
 1. [CANON](CANON.md) — 작품 정체성, 세계 법칙·개별 인물/보스 소유 원본 지도.
 2. [SCENARIO](../../lore/SCENARIO.md) — 12월드 메인 사건/공개 순서 및 승인 상세 원고.
-3. [WRITING-GUIDE](WRITING-GUIDE.md) — 집필·연출 품질 기준.
+3. [WRITING-GUIDE](WRITING-GUIDE.md) — 집필·연출 품질 기준. 대사·지문·해금 수정은 [대사 디렉팅](WRITING-GUIDE.md#대사-디렉팅--처음-보는-플레이어-기준)과 [챕터·P별 핵심 메시지 및 검수](wiki/canon.md#llm-서사-수정-검수)를 먼저 확인한다.
 4. [콘텐츠 SSOT](BR4-CONTENT-SOURCE-OF-TRUTH.md) — 캐릭터 원문·배치·가드·색인 및 마을 이벤트 계약.
 5. [총괄 집필·납품 운영](BR4-SCENARIO-PLAN.md) — 월드 작업 및 검수 절차. [성장·해금 정책](BR4-CONTENT-PROGRESSION.md) — CP01~13 및 기술 설계. 소유권과 충돌 처리 규칙은 콘텐츠 SSOT 참조.
 
