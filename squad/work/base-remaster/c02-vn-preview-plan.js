@@ -105,7 +105,7 @@ export const C02_VN_PLAN = {
       f('쪽지: “그 도장,',0,'cat','town-plaza'), f('영차: “숨기면',0,'newt','town-plaza'),
     ]),
   ]),
-  'C02-P05': region('무너진 도시','city',15,[['shock','전격탄'],['research','연구소'],['mortar','박격포']],[
+  'C02-P05': region('무너진 도시','city',15,[['shock','전격탄'],['research','연구소'],['mortar','박격포 (기존 방어시설 · 신규 해금 아님)']],[
     scene('c02p05_hq_approach','본사 문 앞','preBoss','c02p04_evidence','p03-office',[
       f('**결전 직전 · 회사 본사.**',0,'mungchi'), f('**결전 직전 · 회사 본사.**',1,'cat'),
       f('**결전 직전 · 회사 본사.**',2,'mungchi'), f('**결전 직전 · 회사 본사.**',3,'cat'),
@@ -141,6 +141,17 @@ export const C02_VN_PLAN = {
       f('뭉치: “그런데 회사는 그때부터',0,'mungchi'),
       f('쪽지: “네. 실종된 것도',0,'cat'),
       f('딸깍: “그 방송, 지금도',0,'click'), f('뭉치: “그럼 이번엔',0,'mungchi'),
+    ]),
+    castScene('eutteum','br_eutteum_progress_c2_03','으뜸의 전격탄','safeReturn','lastline','town-hq',[
+      authored(0,'eutteum'), authored(1,'mungchi'), authored(2,'fox'),
+      authored(3,'narr','black'), authored(4,'eutteum'), authored(5,'mungchi'),
+    ]),
+    scene('c02p05_research','으뜸의 연구소','safeReturn','br_eutteum_progress_c2_03','town-hq',[
+      f('- **연구소.** 으뜸: “연구소까지',0,'eutteum'),
+      f('- **연구소.** 으뜸: “연구소까지',1,'eutteum'),
+      f('- **연구소.** 으뜸: “연구소까지',2,'sprite'),
+      f('- **연구소.** 으뜸: “연구소까지',3,'eutteum'),
+      f('- **연구소.** 으뜸: “연구소까지',4,'sprite'),
     ]),
   ]),
   'C02-P06': region('놀이공원','park',20,[

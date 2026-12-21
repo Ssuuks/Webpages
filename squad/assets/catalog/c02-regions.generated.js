@@ -105,7 +105,7 @@ export const C02_REGION_DESIGN = [
       },
       {
         "id": "mortar",
-        "label": "박격포",
+        "label": "박격포 (기존 방어시설 · 신규 해금 아님)",
         "status": "pending"
       }
     ]

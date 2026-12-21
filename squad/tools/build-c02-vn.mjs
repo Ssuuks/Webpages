@@ -9,7 +9,8 @@ import {narrativeContracts} from '../assets/catalog/narrative-data.js';
 import {productNarrativeDefinitions} from '../assets/catalog/narrative-product.js';
 
 const SOURCE='lore/SCENARIO.md';
-const castOwners=new Set(['puppy','click']);
+const castOwners=new Set(['puppy','click','eutteum']);
+const castSpeakerAliases=Object.freeze({moru:'fox'});
 const ROOT=new URL('../',import.meta.url);
 const OUTPUT=new URL('assets/catalog/c02-vn.generated.js',ROOT);
 const META_OUTPUT=new URL('assets/catalog/c02-regions.generated.js',ROOT);
@@ -72,7 +73,8 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
       const path=cast?.path??SOURCE,sourceLineNumbers=[];
       const frames=s.frames.flatMap(f=>{
         const row=cast?.rows[f.row];
-        if(cast&&(!Number.isInteger(f.row)||row?.who!==f.who||!Object.hasOwn(WHO,f.who)||
+        const castWho=Object.hasOwn(castSpeakerAliases,row?.who)?castSpeakerAliases[row.who]:row?.who;
+        if(cast&&(!Number.isInteger(f.row)||castWho!==f.who||!Object.hasOwn(WHO,f.who)||
           typeof row?.text!=='string'||!row.text.trim()))throw Error('Invalid C02 cast excerpt: '+s.id+' row '+f.row);
         const x=cast?{text:row.text,at:cast.at}:select(scope,f);
         sourceLineNumbers.push(x.at);

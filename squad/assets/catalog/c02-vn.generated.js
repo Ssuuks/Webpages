@@ -2107,7 +2107,7 @@ export const C02_PREVIEW_REGIONS = [
       },
       {
         "id": "mortar",
-        "label": "박격포",
+        "label": "박격포 (기존 방어시설 · 신규 해금 아님)",
         "status": "pending"
       }
     ],
@@ -3025,6 +3025,300 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "mungchi",
                   "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "br_eutteum_progress_c2_03",
+        "title": "으뜸의 전격탄",
+        "phase": "safeReturn",
+        "after": "lastline",
+        "source": {
+          "path": "work/base-remaster/cast/eutteum.md",
+          "lines": [
+            1227
+          ]
+        },
+        "frames": [
+          {
+            "who": "eutteum",
+            "text": "도시에서 옆으로 전기를 튀기던 괴물 있지?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "그 녀석을 연구해서 만든 게 전격탄이야.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "……손대면 안 돼!",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "어?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "이미 잡았는ㄷ— 으악!",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "fox",
+            "text": "이리 줘.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "fox",
+                  "art": "fox",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "fox",
+            "text": "내가— 으악!",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "fox",
+                  "art": "fox",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "불이 꺼졌다.",
+            "visual": {
+              "background": "black"
+            }
+          },
+          {
+            "who": "narr",
+            "text": "다시 켜지자 둘 다 바닥에 누워 있다.",
+            "visual": {
+              "background": "black"
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "둘 다 괜찮아?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "……적한테도 이만큼 세?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "c02p05_research",
+        "title": "으뜸의 연구소",
+        "phase": "safeReturn",
+        "after": "br_eutteum_progress_c2_03",
+        "source": {
+          "path": "lore/SCENARIO.md",
+          "lines": [
+            1475
+          ]
+        },
+        "frames": [
+          {
+            "who": "eutteum",
+            "text": "연구소까지 차려 주다니, 드디어 내 천재성을 알아봤군!",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "봐, 저 책상도 전부 내 거야.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "……이슬아.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "내 설계도 어디 갔어?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "sprite",
+            "text": "밑에요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "sprite",
+            "text": "종이가 커서 잎이 안 떨어져요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "그거 한 달 걸려서 그린 건데.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "sprite",
+            "text": "앗.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "sprite",
+            "text": "그럼 내일은 걷어드릴게요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "sprite",
+                  "art": "sprite",
                   "slot": "center"
                 }
               ]
