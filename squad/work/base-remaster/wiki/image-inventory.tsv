@@ -2109,7 +2109,7 @@ file:squad/assets/ui/icons/icon-menu-flag.png		asset-outside-export	0dc65af5792b
 file:squad/assets/ui/icons/icon-menu-map.png		asset-outside-export	b53eb1bdb56e4bd7d8b61881c14fa697dc0a9337	-
 file:squad/assets/ui/icons/icon-menu-records.png		asset-outside-export	fa147e1b36afb5c2be9bd8367ce6390c98140ded	-
 file:squad/assets/ui/icons/icon-menu-roster.png		asset-outside-export	89c907c4146f68a7f06a54ef70b296feb287d8dd	-
-file:squad/assets/ui/icons/icon-menu-settings.png		asset-outside-export	b430abd8957ff53c48aff2ad9c20a742775970a6	-
+file:squad/assets/ui/icons/icon-menu-settings.png	product.assets.ui.icons.icon-menu-settings	product-export	b430abd8957ff53c48aff2ad9c20a742775970a6	current:assets/ui/icons/icon-menu-settings.png
 file:squad/assets/ui/icons/icon-menu-shop.png		asset-outside-export	f50be4957792b7619ffd7eb5876654b6f5c5598a	-
 file:squad/assets/ui/icons/icon-objective-flag-v01.png		asset-outside-export	08ca02968fba2ca2997b5db3654f6d2778a7eee1	-
 file:squad/assets/ui/icons/icon-record-memorial-v01.png		asset-outside-export	81060ac3ddec9e9016930846cc63e17b55c1a544	-
@@ -2135,7 +2135,7 @@ file:squad/assets/ui/icons/icon-status-waiting-v01.png		asset-outside-export	8b0
 file:squad/assets/ui/icons/icon-status-warning-v01.png		asset-outside-export	7b82d0bfc21bae28576a4aafeed0008ba1bebd38	-
 file:squad/assets/ui/icons/icon-story-archive-v01.png		asset-outside-export	65307ae189eca9d79f3ebba8823915f3f82d9456	-
 file:squad/assets/ui/icons/icon-story-dialogue-v01.png		asset-outside-export	9d80d819f03b10c533802ee938690730c48304cc	-
-file:squad/assets/ui/icons/icon-wallet-blueprint-v01.png		asset-outside-export	0c174ba6cd0071591b0e1a5844aee14644f8821f	-
+file:squad/assets/ui/icons/icon-wallet-blueprint-v01.png	product.assets.ui.icons.icon-wallet-blueprint-v01	product-export	0c174ba6cd0071591b0e1a5844aee14644f8821f	current:assets/ui/icons/icon-wallet-blueprint-v01.png
 file:squad/assets/ui/icons/icon-wallet-coins-v01.png		asset-outside-export	125994fc6de26afbb38c2da8d9e4aeb010ac658c	-
 file:squad/assets/ui/icons/icon-wallet-parts-v01.png		asset-outside-export	b18f5dceec344d41de98e6977a5d720c586b109b	-
 file:squad/assets/ui/icons/icon-wallet-relic-ticket-v01.png		asset-outside-export	9727f9b51dd44d38c772acb1e2cf0e3fb807873a	-
