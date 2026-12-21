@@ -345,4 +345,4 @@ ID는 기존 bhero/bsupport 및 l2ability:ally-basic-<id> 유지. 표의 판정�
 - 증거 시험 `squad/tests/ar-combat-growth/stage-sim.mjs`의 `CD-BAL §3.7 evidence`가 이 폴더를 읽도록 바꿨다. 7/7 통과.
 - 과거 대비 차이: 영차·이슬 칸만 바뀌었다(별 ±1~2, 패 수 ±1). 승 수는 줄지 않았고 지는 판 수는 늘지 않았다. 지는 스테이지 목록은 그대로다.
 - 전체 AR 단위 시험(`node --test squad/tests/ar-*/unit.mjs`) 868/868 통과.
-- `squad/tests/mates.mjs`의 실패 3건(합류 조건·BR5 수령 순서)은 이번 변경 이전 커밋(`fe7bc2ef`)에서도 똑같이 실패한다. 이번 변경이 원인이 아니며, 원인 조사는 이 작업 범위 밖이라 후속으로 남긴다.
+- `squad/tests/mates.mjs`의 실패 3건(합류 조건·BR5 수령 순서)은 `origin/main`(`875930c5`)에서도 똑같이 실패한다. 이 PR이 만든 회귀가 아니며, 원인 조사는 이 작업 범위 밖이라 후속으로 남긴다.
