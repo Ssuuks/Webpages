@@ -31,7 +31,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1258
+            1260
           ]
         },
         "frames": [
@@ -136,7 +136,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1260
+            1262
           ]
         },
         "frames": [
@@ -269,7 +269,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1264
+            1266
           ]
         },
         "frames": [
@@ -423,7 +423,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1266
+            1268
           ]
         },
         "frames": [
@@ -751,9 +751,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1311,
             1315,
-            1316
+            1319,
+            1320
           ]
         },
         "frames": [
@@ -857,8 +857,8 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1332,
-            1336
+            1336,
+            1340
           ]
         },
         "frames": [
@@ -942,9 +942,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1338,
-            1340,
-            1342
+            1342,
+            1344,
+            1346
           ]
         },
         "frames": [
@@ -1090,9 +1090,79 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "손님 명단과 별도로 당시 안전요원 한 사람의 실종 기록이 있음을 확인한다.",
+            "text": "손님 명단과 별도로 그날 근무한 안전요원 한 사람의 이름은 이 숲 어디에도 없다.",
             "visual": {
               "background": "p04-memorial"
+            }
+          },
+          {
+            "who": "cat",
+            "text": "여긴 손님 이름만 있어요.",
+            "visual": {
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "그날 일하던 안전요원 이름은 하나도 없네요.",
+            "visual": {
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "안전요원들은 다 무사히 나왔대?",
+            "visual": {
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "경위서엔 ‘사상자 없음’뿐이에요.",
+            "visual": {
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "직원 기록은 회사에 따로 있겠죠.",
+            "visual": {
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
             }
           }
         ]
@@ -1135,20 +1205,285 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1360,
-            1361,
             1362,
             1363,
+            1364,
             1365,
             1366,
             1367,
-            1368
+            1368,
+            1369,
+            1373,
+            1374,
+            1375,
+            1376,
+            1377,
+            1378,
+            1379,
+            1380,
+            1381,
+            1383,
+            1384,
+            1385,
+            1386
           ]
         },
         "frames": [
           {
             "who": "cat",
-            "text": "이 서류는 발전소 점검을 미루자는 건데… 이 도장, 영차 씨 거예요?",
+            "text": "경위서엔 ‘일시적인 전력 이상’이라고만 쓰여 있었어요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "그런데 이 일지엔 20시 41분이 남아 있죠.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "통로 건너 발전소 제어실까지는 누가 길을 잡죠?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "협곡 길이라면 맡겨 두게.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "라떼는 말일세, 돌멩이 하나까지 다 외웠네.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "건너편은 공원 안에 모래 고개 정류장이 있던 데야.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "그 길이 그대로겠어?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "puppy",
+            "text": "침식으로 길이 다 바뀌었잖아요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "puppy",
+            "text": "그런 소리는 진짜 한 푼도 가치가 없네요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "허허, 그래도 술값은 쳐 주게!",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "그날 흔적은 아직 남아 있을까요?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "섞여 있을지도 모르지.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "본 걸 그대로 다 믿진 말고.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "hareuruk",
+            "text": "새 인력이야?",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "hareuruk",
+                  "art": "hareuruk",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "hareuruk",
+            "text": "잘됐네, 오늘 할당량 두 배다!",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "hareuruk",
+                  "art": "hareuruk",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "그 말버릇… 우리 발전소 책임자 양반이구먼.",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "저대로 더 넣으면 설비가 못 버텨.",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "발전소 점검을 축제 뒤로 미루자는 서류예요.",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "이 도장, 영차 씨 거예요?",
             "visual": {
               "background": "p05-control",
               "actors": [
@@ -1176,7 +1511,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "newt",
-            "text": "본사에선 비용을 줄이라면서 축제는 그대로 하랬어.",
+            "text": "점검을 미루자는 데 나도 도장 찍었네.",
             "visual": {
               "background": "p05-control",
               "actors": [
@@ -1189,8 +1524,22 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
+            "who": "cat",
+            "text": "왜 미루셨어요?",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
             "who": "newt",
-            "text": "점검을 미루자는 데 나도 도장 찍었네.",
+            "text": "본사에선 비용을 줄이라면서 축제는 그대로 하랬어.",
             "visual": {
               "background": "p05-control",
               "actors": [
@@ -1366,30 +1715,235 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1370,
-            1374
+            1390,
+            1391,
+            1392,
+            1398,
+            1399,
+            1400,
+            1401,
+            1402,
+            1403,
+            1407,
+            1408
           ]
         },
         "frames": [
           {
+            "who": "hareuruk",
+            "text": "아직… 더 돌릴 수 있어…",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "hareuruk",
+                  "art": "hareuruk",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
             "who": "narr",
-            "text": "영차가 현재 미러의 설비를 멈춘 뒤 현실 마을로 귀환한다.",
+            "text": "영차가 차단기를 끝까지 내린다.",
             "visual": {
               "background": "p05-control"
             }
           },
           {
-            "who": "narr",
-            "text": "20:41 일지와 점검 연기 서류로 과부하와 설비 차단의 단초를 확인한다.",
+            "who": "newt",
+            "text": "됐어.",
             "visual": {
-              "background": "town-hq"
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
             }
           },
           {
-            "who": "narr",
-            "text": "남은 운영 기록과 보고 결정을 확인하러 다음 원정에서 도시의 회사 본사로 간다.",
+            "who": "newt",
+            "text": "오늘 일은 여기까지일세.",
             "visual": {
-              "background": "town-hq"
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "여기도 20시 41분이 있어요.",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "과부하가 걸렸다고 적혀 있네.",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "바로 다음 줄은 보호 장치가 전기를 끊었다는 기록이고.",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "경위서에 쓴 ‘일시적인 전력 이상’이 이거였네요.",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "fox",
+            "text": "근데 전기가 나갔다고 손님들이 못 나와요?",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "fox",
+                  "art": "fox",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "fox",
+            "text": "문은 손으로도 열 수 있잖아요.",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "fox",
+                  "art": "fox",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "그건 여기 기록으론 몰라.",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "발전소는 전기가 언제 끊겼는지만 적는 데일세.",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "손님들을 어떻게 내보냈는지, 회사가 보고서를 왜 그렇게 냈는지는 시내 회사 본사에 남아 있겠죠.",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "여기서 찾은 것도 그날 공원에 있던 분들 이야기랑 맞춰 봐야 하고요.",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "그 도장, 숨길 수도 있었잖아요.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "숨기면 다음 점검도 또 미루게 되네.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
             }
           }
         ]
@@ -1427,12 +1981,96 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1393,
-            1395,
-            1397
+            1430,
+            1432,
+            1434
           ]
         },
         "frames": [
+          {
+            "who": "mungchi",
+            "text": "숫자부대 돌격대장 뭉치가 문부터 연다!",
+            "visual": {
+              "background": "p03-office",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "잠깐만요.",
+            "visual": {
+              "background": "p03-office",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "들어간다는 데만 합의됐잖아요.",
+            "visual": {
+              "background": "p03-office",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "……그럼 서류는?",
+            "visual": {
+              "background": "p03-office",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "제가 찾을게요.",
+            "visual": {
+              "background": "p03-office",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "뭉치 씨는 문만 여세요.",
+            "visual": {
+              "background": "p03-office",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
           {
             "who": "cat",
             "text": "저 안에 그날 기록이 있어요.",
@@ -1463,7 +2101,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "cat",
-            "text": "왜 이대로 내라고 하셨어요?",
+            "text": "왜 ‘사상자 없음’으로 내라고 하셨어요?",
             "visual": {
               "background": "p03-office",
               "actors": [
@@ -1491,7 +2129,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "cat",
-            "text": "‘사상자 없음.’ 제가 쳤습니다.",
+            "text": "‘사상자 없음.’ 그 문장, 제가 쳤습니다.",
             "visual": {
               "background": "p03-office",
               "actors": [
@@ -1504,14 +2142,14 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "click",
-            "text": "그날 방송, 내가 어디까지 읽었는지 다시 말해 줄게.",
+            "who": "cat",
+            "text": "돌아가서 같이 확인해요.",
             "visual": {
-              "background": "town-hq",
+              "background": "p03-office",
               "actors": [
                 {
-                  "who": "click",
-                  "art": "click",
+                  "who": "cat",
+                  "art": "cat",
                   "slot": "center"
                 }
               ]
@@ -1519,7 +2157,63 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "cat",
-            "text": "숲의 비석엔 이름이 남아 있었어요.",
+            "text": "이번에는 빠짐없이 적겠습니다.",
+            "visual": {
+              "background": "p03-office",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "그려.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "다들 앉아.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "끝까지 들어 보자.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "숲의 비석, 발전소 일지, 본사 서류요.",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -1533,7 +2227,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "cat",
-            "text": "이제 본사 기록이랑 발전소 일지를 같이 봐요.",
+            "text": "한자리에 놓고 맞춰 봐요.",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -1555,12 +2249,21 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1403,
-            1404,
-            1405,
-            1408,
-            1410,
-            1412
+            1440,
+            1441,
+            1442,
+            1443,
+            1444,
+            1446,
+            1447,
+            1448,
+            1449,
+            1450,
+            1451,
+            1452,
+            1453,
+            1454,
+            1455
           ]
         },
         "frames": [
@@ -1621,20 +2324,6 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "newt",
-            "text": "발사대가 오작동했고, 그 뒤에 보호 장치가 전기를 끊었네.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "newt",
-                  "art": "newt",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
             "who": "mungchi",
             "text": "꽃수레가 먼저 탔어.",
             "visual": {
@@ -1650,7 +2339,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "mungchi",
-            "text": "불붙는 걸 봤을 때는 공원 불이 켜져 있었거든.",
+            "text": "그때는 공원 불이 켜져 있었어.",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -1663,14 +2352,56 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "mungchi",
-            "text": "하루가 사람들을 데리고 가라고 한 것도 그때야.",
+            "who": "newt",
+            "text": "발사대가 오작동한 거구먼.",
             "visual": {
               "background": "town-hq",
               "actors": [
                 {
-                  "who": "mungchi",
-                  "art": "mungchi",
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "보호 장치가 전기를 끊은 건 그 뒤일세.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "정전 때문에 불이 난 게 아니었네요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "그런데 불이 났는데 왜 손님들은 못 나갔죠?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
                   "slot": "center"
                 }
               ]
@@ -1692,7 +2423,35 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "click",
-            "text": "깔릴까 봐 잠깐 문을 닫고, 옆 출구로 나눠 보낸다고 했지.",
+            "text": "깔릴까 봐 문을 잠깐 닫고 옆 출구로 나눈다길래, 손님들한테 기다려 달라고 방송했지.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "fox",
+            "text": "문을 닫으라고 한 건 누구였어요?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "fox",
+                  "art": "fox",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "운영 쪽 무전이었어.",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -1706,13 +2465,48 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "click",
-            "text": "난 그때 손님들한테 ‘그 자리에서 기다려 달라’고 방송했고.",
+            "text": "난 받은 대로 읽었고.",
             "visual": {
               "background": "town-hq",
               "actors": [
                 {
                   "who": "click",
                   "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "촌장이 잠깐 고개를 든다.",
+            "visual": {
+              "background": "town-hq"
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "난 하루 말대로 광장 손님들을 데리고 나왔어.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "그때 옆길까지 불이 번진 걸 봤어.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
                   "slot": "center"
                 }
               ]
@@ -1747,14 +2541,14 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "click",
-            "text": "어디로 나가라는 다음 방송은 끝내 못 했어.",
+            "who": "bori",
+            "text": "그럼 그 사람들은 불 안에서 계속 기다린 거예요?",
             "visual": {
               "background": "town-hq",
               "actors": [
                 {
-                  "who": "click",
-                  "art": "click",
+                  "who": "bori",
+                  "art": "bori",
                   "slot": "center"
                 }
               ]
@@ -1790,7 +2584,49 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "cat",
-            "text": "사람과 현장 흔적이 사라진 건 그 뒤에 침식이 시작되면서였고요.",
+            "text": "사람도 흔적도 그 뒤에 사라졌고요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "그래서 회사가 아무도 안 죽었다고 한 거야?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "증거가 사라진 걸 이용한 거죠.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "제가 친 경위서에는 ‘사상자 없음’이라고 돼 있지만, 숲의 비석에는 손님 이름 마흔하나가 남아 있잖아요.",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -1812,12 +2648,16 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1418,
-            1419,
-            1420,
-            1421,
-            1422,
-            1423
+            1459,
+            1460,
+            1461,
+            1462,
+            1463,
+            1464,
+            1465,
+            1466,
+            1467,
+            1468
           ]
         },
         "frames": [
@@ -1851,7 +2691,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "mungchi",
-            "text": "숲에서 찾은 그 안전요원?",
+            "text": "추모비에 없던 그 안전요원?",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -1893,7 +2733,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "cat",
-            "text": "그날 완충구역에 남아서 손님들을 세던 사람.",
+            "text": "그날 완충구역에 남아서 손님들을 세던 사람이요.",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -1906,14 +2746,14 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "cat",
-            "text": "여기엔 누군지까지 적혀 있어요.",
+            "who": "mungchi",
+            "text": "누군지도 적혀 있어?",
             "visual": {
               "background": "town-hq",
               "actors": [
                 {
-                  "who": "cat",
-                  "art": "cat",
+                  "who": "mungchi",
+                  "art": "mungchi",
                   "slot": "center"
                 }
               ]
@@ -1934,8 +2774,15 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
+            "who": "narr",
+            "text": "뭉치가 서류에서 눈을 떼고 지휘관을 본다.",
+            "visual": {
+              "background": "town-hq"
+            }
+          },
+          {
             "who": "mungchi",
-            "text": "그럼 회사는 그때부터 알고 있었던 거야?",
+            "text": "그런데 회사는 그때부터 알고 있었던 거야?",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -1988,6 +2835,48 @@ export const C02_PREVIEW_REGIONS = [
                 }
               ]
             }
+          },
+          {
+            "who": "click",
+            "text": "그 방송, 지금도 공원 쪽에서 들리잖아.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "기다려 달라는 말 그대로.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "그럼 이번엔 그 방송, 우리가 끝내자.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
           }
         ]
       }
@@ -2034,13 +2923,29 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1462,
-            1463,
-            1465,
-            1466
+            1510,
+            1511,
+            1512,
+            1513,
+            1514,
+            1515
           ]
         },
         "frames": [
+          {
+            "who": "chief",
+            "text": "본사 서류 얘기, 남은 건 내 입으로 해야겄어.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
           {
             "who": "chief",
             "text": "그날 출구를 닫으라 한 사람이 나여.",
@@ -2086,6 +2991,34 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "chief",
             "text": "그래서 기다린 사람 마흔하나가 못 나왔어.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "회사가 아무도 안 죽었다고 했을 때, 나는 아니라고 안 했어.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "찾으러 다니는 사람들 밥 챙기고 길 알려 주면서도, 그 말은 끝까지 안 했어.",
             "visual": {
               "background": "town-night",
               "actors": [
@@ -2163,32 +3096,13 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1443,
-            1444
+            1488,
+            1489,
+            1490,
+            1491
           ]
         },
         "frames": [
-          {
-            "who": "narr",
-            "text": "먼저 나가라는 말을 들었다.",
-            "visual": {
-              "background": "p06-entrance"
-            }
-          },
-          {
-            "who": "narr",
-            "text": "그런데 내 뒤에 아직 사람이 있었다.",
-            "visual": {
-              "background": "p06-entrance"
-            }
-          },
-          {
-            "who": "narr",
-            "text": "그래서 남았다.",
-            "visual": {
-              "background": "p06-entrance"
-            }
-          },
           {
             "who": "mungchi",
             "text": "수레는 내가 맡을게.",
@@ -2216,6 +3130,48 @@ export const C02_PREVIEW_REGIONS = [
                 }
               ]
             }
+          },
+          {
+            "who": "bcast",
+            "text": "……잠시만 기다려 주십시오.",
+            "visual": {
+              "background": "p06-entrance"
+            }
+          },
+          {
+            "who": "narr",
+            "text": "그날도 기다려 달라는 방송이 나왔다.",
+            "visual": {
+              "background": "p06-entrance"
+            }
+          },
+          {
+            "who": "narr",
+            "text": "먼저 나가라는 말을 들었다.",
+            "visual": {
+              "background": "p06-entrance"
+            }
+          },
+          {
+            "who": "narr",
+            "text": "그런데 내 뒤에 아직 사람이 있었다.",
+            "visual": {
+              "background": "p06-entrance"
+            }
+          },
+          {
+            "who": "narr",
+            "text": "그래서 남았다.",
+            "visual": {
+              "background": "p06-entrance"
+            }
+          },
+          {
+            "who": "narr",
+            "text": "지휘관이 출구 손잡이에 손을 얹은 채 수레 쪽을 본다.",
+            "visual": {
+              "background": "p06-entrance"
+            }
           }
         ]
       },
@@ -2227,15 +3183,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1476,
-            1477,
-            1478,
-            1479,
-            1480,
-            1481,
-            1448,
-            1482,
-            1484
+            1525,
+            1526,
+            1527,
+            1528,
+            1529,
+            1530,
+            1495,
+            1531,
+            1533
           ]
         },
         "frames": [
@@ -2370,20 +3326,6 @@ export const C02_PREVIEW_REGIONS = [
             "text": "오늘의 영업을 모두 마쳤습니다.",
             "visual": {
               "background": "p06-reopened"
-            }
-          },
-          {
-            "who": "mungchi",
-            "text": "응.",
-            "visual": {
-              "background": "p06-reopened",
-              "actors": [
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "center"
-                }
-              ]
             }
           },
           {
