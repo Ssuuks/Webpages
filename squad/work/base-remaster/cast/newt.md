@@ -1100,15 +1100,15 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_newt_progress_cycle2"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"C2-P05_entry","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"C2-P04_entry","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
 event: "progress_cycle2"
-condition: "joined(newt) AND seen(ending1) AND 2회차 실제 협곡 출격 전(2/41~50); 엔딩 후 현재형 금지"
+condition: "joined(newt) AND seen(ending1) AND C2-P04 실제 협곡 출격 전(판수 미확정); 엔딩 후 현재형 금지"
 requiredJoins: ["newt"]
 requiredSeen: ["ending1"]
-cycleLStars: "2회차 실제 협곡 출격 전(2/41~50); 엔딩 후 현재형 금지"
+cycleLStars: "C2-P04 실제 협곡 출격 전(판수 미확정); 엔딩 후 현재형 금지"
 location: "광장 안전 지상 또는 기존 초상·지문"
 cast: ["newt"]
 purpose: "다시 가는 협곡"
@@ -1131,10 +1131,10 @@ owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
 event: "progress_tape5"
-condition: "joined(newt) AND C2-P05 발전소 기록과 사고 인과 실제 공개 AND seen(dawn2_5); 책임 선언 원문 별도"
+condition: "joined(newt) AND C2-P04 발전소 기록 확보 및 C2-P05 도시에서 사고 인과 실제 공개 AND seen(dawn2_5); 책임 선언 원문 별도"
 requiredJoins: ["newt"]
 requiredSeen: ["dawn2_5"]
-cycleLStars: "C2-P05 발전소 기록과 사고 인과 실제 공개 및 dawn2_5 이후 총괄 검수; 책임 선언 원문 별도"
+cycleLStars: "C2-P04 발전소 기록 확보 및 C2-P05 도시에서 사고 인과 실제 공개 및 dawn2_5 이후 총괄 검수; 책임 선언 원문 별도"
 location: "광장 안전 지상 또는 기존 초상·지문"
 cast: ["newt"]
 purpose: "발전소 기록"

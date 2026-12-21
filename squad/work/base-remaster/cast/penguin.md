@@ -1028,7 +1028,7 @@ lines: [{"who":"narr","text":"방울이 휴대 무전기를 내려놓고 잠시 
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 8
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.dawn1_2","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1054,7 +1054,7 @@ lines: [{"who":"penguin","text":"송신탑에 불이 켜졌네요. 불이 켜졌
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.dawn1_3","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1080,7 +1080,7 @@ lines: [{"who":"penguin","text":"오늘은 주민들 이름을 하나씩 불러 
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.dawn1_4","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1106,7 +1106,7 @@ lines: [{"who":"penguin","text":"기계가 멈추니까 주변 소리가 들려�
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 4
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.dawn1_5","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1132,7 +1132,7 @@ lines: [{"who":"penguin","text":"무전탑 개통! 이제 트럭에서도 무전
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 4
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 메인 원문 자체는 그대로, 중복 출력하지 않음."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 메인 원문 자체는 그대로, 중복 출력하지 않음."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.ending1","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1158,7 +1158,7 @@ lines: [{"who":"penguin","text":"저 방송이 나오고 나서 사람들이 멈
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.prologue2","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1184,7 +1184,7 @@ lines: [{"who":"penguin","text":"대장님이 돌아오셔서 다행이에요. �
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 4
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.dawn2_2","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1193,7 +1193,7 @@ canonRefs: ["story.js SCENES.dawn2_2","TIMELINE.md","SCENARIO.md"]
 
 ```yaml
 sceneID: "br_penguin_progress_08"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"deulkkak","phaseFloorCandidate":"C2-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"deulkkak","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 반응 후보; 현행 SCENES 수정 없음"
@@ -1210,7 +1210,7 @@ lines: [{"who":"penguin","text":"…지금 하시는 말씀은 끝까지 듣고 
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.deulkkak","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1236,7 +1236,7 @@ lines: [{"who":"penguin","text":"먼 곳에 다녀오는 동료도 있겠죠. �
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.band2_2","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1262,7 +1262,7 @@ lines: [{"who":"penguin","text":"오늘은 사람들이 기다리라는 방송 �
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.ending2","TIMELINE.md","SCENARIO.md"]
 ```

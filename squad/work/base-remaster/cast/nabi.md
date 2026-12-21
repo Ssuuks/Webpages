@@ -44,7 +44,7 @@
  
 ## C. 공개 시점 및 공동 장면 교차 검수
 
-1회차: 지켜보는 실력자, 잔재/사람 구별은 기존 정보 공개 뒤. C2-P02 dawn2_2의 '나도 거기 있었어'는 기지의 교대와 생환에 관련된 반응으로만 사용한다. 놀이공원 사고에 있었다는 의미로 연출하지 않는다. C2-P02 기지의 교대 및 생환 이후 과거 대기·기지 점호를 회상하며 개인 인연4/5·모닥불3은 사용자 승인에 따라 dawn2_2 빙수 생환·교대 이후. 2/40 lastline 이후 지휘관 정체만(실명 금지). 2/50 dawn2_5 및 이후 촌장 공개로 전체 인과. 2회차 결말은 총괄 소유, 출구의 마지막 한 사람까지 스스로 경계한다는 기존 lore 보존. FIRE_LINES 기존 그대로, 별도 선택 인연 열람 전제 없음. 3회차 순찰. 지휘관의 말풍선 '……'은 침묵이지 새 발화가 아니다.
+1회차: 지켜보는 실력자, 잔재/사람 구별은 기존 정보 공개 뒤. C2-P02 dawn2_2의 '나도 거기 있었어'는 기지의 교대와 생환에 관련된 반응으로만 사용한다. 놀이공원 사고에 있었다는 의미로 연출하지 않는다. C2-P02 기지의 교대 및 생환 이후 과거 대기·기지 점호를 회상하며 개인 인연4/5·모닥불3은 사용자 승인에 따라 dawn2_2 빙수 생환·교대 이후. C2-P05 lastline 이후 지휘관 정체만(실명 금지). C2-P05 dawn2_5에서 전체 인과, P06에서 촌장 공개 자인. 2회차 결말은 총괄 소유, 출구의 마지막 한 사람까지 스스로 경계한다는 기존 lore 보존. FIRE_LINES 기존 그대로, 별도 선택 인연 열람 전제 없음. 3회차 순찰. 지휘관의 말풍선 '……'은 침묵이지 새 발화가 아니다.
 
 | 기존 owner ID | 검수 및 BR4 선별 |
 |---|---|
@@ -209,7 +209,7 @@ event: "bond_stage_4"
 condition: "joined(nabi) AND 기존 단계 p>=60 및 syncBond 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료"
 requiredJoins: ["nabi"]
 requiredSeen: ["dawn2_2"]
-cycleLStars: "C2-P03 공개 이후/순찰; 기존 s 유지"
+cycleLStars: "C2-P05 공개 이후/순찰; 기존 s 유지"
 location: "광장/열린 휴식 자리"
 cast: ["nabi","cmd","narr"]
 purpose: "대답 없는 점호"
@@ -237,7 +237,7 @@ event: "bond_stage_5"
 condition: "joined(nabi) AND 기존 단계 p>=100 및 syncBond 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료"
 requiredJoins: ["nabi"]
 requiredSeen: ["dawn2_2"]
-cycleLStars: "C2-P03 공개 이후/순찰; 기존 s 유지"
+cycleLStars: "C2-P05 공개 이후/순찰; 기존 s 유지"
 location: "광장/열린 휴식 자리"
 cast: ["nabi","cmd","narr"]
 purpose: "아무 일도 없어"
@@ -991,7 +991,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c2_30"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"deulkkak","phaseFloorCandidate":"C2-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"deulkkak","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "deulkkak 공개 이후; 선택 반응 후보, 메인 원문 보존"
@@ -1017,7 +1017,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c2_30_choice"
-placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"deulkkak","phaseFloorCandidate":"C2-P03","flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"deulkkak","phaseFloorCandidate":"C2-P05","flowCandidate":"I"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "deulkkak 공개 이후 별도 반응; 선택 반응 후보, 메인 원문 보존"
@@ -1043,7 +1043,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c2_40"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "lastline 이후; 선택 반응 후보, 메인 원문 보존"

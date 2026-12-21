@@ -1119,7 +1119,7 @@ owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 컷; 결과 PAIR_LINES와 별개, 필수 서사 아님"
 event: "optional_town_pair"
-condition: "NPC정착(eutteum) AND 실제 등장·정착(click) AND 양측 현장 가능·비경보 AND C2-P03 딸깍 발견 이후"
+condition: "NPC정착(eutteum) AND 실제 등장·정착(click) AND 양측 현장 가능·비경보 AND C2-P01 종료 뒤 딸깍 발견 이후"
 requiredJoins: []
 requiredSeen: []
 cycleLStars: "C1 엔딩 귀환·축하 이후; 전투 소유 불필요"
@@ -1148,9 +1148,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 | C1-P06 한밤 놀이공원 | 전투 불참. 빈 탈/귀환/축하 이후 관통탄 선물과 discover/settle. END에서 새로운 위협/무전/미러세계/인간 변이 확증 금지 |
 | C2-P01 미러 모래 고개 | 강해진 밤 방송 잔향 및 틈 발견은 메인 원고 참조. 더 강한 적에 대응하는 속사 개발, 우락이 회복 이후 인간 정체 인지. 친구 단서 발견 없음 |
 | C2-P02 미러 눈보라 기지 | 빙결; 빙수 결말 존중, 실전 시험은 나비의 역할. 보스 둔화 보장 금지 |
-| C2-P03 미러 무너진 도시 | 전격, 딸깍 NPC 발견 후 검증된 기록 응용. 은폐·사고 정보 공개는 기존 순서 |
-| C2-P04 미러 버섯 숲 | 부식, 잔재≠본인. 지휘관 정체/가족 공개 총괄. 친구 연계 금지 |
-| C2-P05 미러 용암 협곡 | 협곡의 거대한 적을 연구해 큰 적에 대응하는 작렬, 영차 안전 승인과 생산. 설비 정지 및 사고 공개 이후의 안전한 정비, 최초 원인 단정 금지 |
+| C2-P03 미러 버섯 숲 | 부식, 잔재≠본인. 지휘관 정체/가족 공개 총괄. 친구 연계 금지 |
+| C2-P04 미러 용암 협곡 | 협곡의 거대한 적을 연구해 큰 적에 대응하는 작렬, 영차 안전 승인과 생산. 현재 설비 정지 이후의 안전한 정비, 최초 원인 단정 금지 |
+| C2-P05 미러 무너진 도시 | 전격, 딸깍 NPC 발견 후 검증된 기록 응용. 본사 기록 및 사고 정보 공개 뒤 |
 | C2-P06 미러 한밤 놀이공원 | 소멸탄 정비 소개 후보. 보리의 구조·의료와 분리. 하루 부활 금지. 최종 배웅/아침/불꽃 이후 무별 조건 전투 합류 |
 
 다음은 메인 담당에게 넘기는 NPC 개발 장면/반응 후보. 각 지역 필수 해금은 미소유/미편성/스킵에도 보장. 실제 전투 출격처럼 발화하지 않는다. 정확한 지역 레벨/해금 전후 순서/성과 화면은 총괄 승인. 딸깍 이전 페이즈의 관측은 현장 기록이지 딸깍의 확인 정보가 아니다.
@@ -1214,12 +1214,12 @@ sceneID: "br_eutteum_progress_c2_03"
 placement: {"state":"draft","kind":"progress","role":"MAIN_SERVICE_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"deulkkak_verified_record","flowCandidate":"I"}
 owner: "eutteum"
 status: "proposed"
-runtimeMapping: "C2-P03 전격 해금 관련 메인 대화 후보; 실제 지급 트리거 별도"
+runtimeMapping: "C2-P05 전격 해금 관련 메인 대화 후보; 실제 지급 트리거 별도"
 event: "progress"
-condition: "NPC정착(eutteum) AND C2-P03 딸깍 NPC 등장 및 실제 확인 기록 후"
+condition: "NPC정착(eutteum) AND C2-P05 도시 기록과 딸깍의 증언 확인 후"
 requiredJoins: []
 requiredSeen: []
-cycleLStars: "C2-P03; 필수 개발 서비스 소유/인연/별 무관"
+cycleLStars: "C2-P05; 필수 개발 서비스 소유/인연/별 무관"
 location: "마을 연구 작업대/현장 기록 열람"
 cast: ["narr","eutteum","mungchi","moru"]
 purpose: "관측의 경계"
@@ -1237,15 +1237,15 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_progress_c2_04"
-placement: {"state":"draft","kind":"progress","role":"MAIN_SERVICE_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"C2-P04_forest_residual_reveal","flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"MAIN_SERVICE_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"C2-P03_forest_residual_reveal","flowCandidate":"I"}
 owner: "eutteum"
 status: "proposed"
-runtimeMapping: "C2-P04 부식 해금 관련 메인 대화 후보; 실제 지급 트리거 별도"
+runtimeMapping: "C2-P03 부식 해금 관련 메인 대화 후보; 실제 지급 트리거 별도"
 event: "progress"
-condition: "NPC정착(eutteum) AND C2-P04 뽀글이 잔재 정체 공개 뒤"
+condition: "NPC정착(eutteum) AND C2-P03 뽀글이 잔재 정체 공개 뒤"
 requiredJoins: []
 requiredSeen: []
-cycleLStars: "C2-P04; 필수 개발 서비스 소유/인연/별 무관"
+cycleLStars: "C2-P03; 필수 개발 서비스 소유/인연/별 무관"
 location: "마을 연구 작업대/현장 기록 열람"
 cast: ["narr","eutteum"]
 purpose: "반례가 남긴 것"
@@ -1263,15 +1263,15 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_progress_c2_05"
-placement: {"state":"draft","kind":"progress","role":"MAIN_SERVICE_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"C2-P05_evacuation_shutdown_safety_review","flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"MAIN_SERVICE_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"C2-P04_evacuation_shutdown_safety_review","flowCandidate":"I"}
 owner: "eutteum"
 status: "proposed"
-runtimeMapping: "C2-P05 작렬 해금 관련 메인 대화 후보; 실제 지급 트리거 별도"
+runtimeMapping: "C2-P04 작렬 해금 관련 메인 대화 후보; 실제 지급 트리거 별도"
 event: "progress"
-condition: "NPC정착(eutteum) AND C2-P05 설비 정지·lastline 이후 AND 작렬탄 실제 사용 가능 AND 안전한 정비 장면"
+condition: "NPC정착(eutteum) AND C2-P04 현재 설비 정지 이후 AND 작렬탄 실제 사용 가능 AND 안전한 정비 장면"
 requiredJoins: []
 requiredSeen: []
-cycleLStars: "C2-P05; 필수 개발 서비스 소유/인연/별 무관"
+cycleLStars: "C2-P04; 필수 개발 서비스 소유/인연/별 무관"
 location: "마을 연구 작업대/현장 기록 열람"
 cast: ["narr","eutteum","newt"]
 purpose: "안전은 목적의 일부"

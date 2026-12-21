@@ -1060,7 +1060,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_06"
-placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"deulkkak","phaseFloorCandidate":"C2-P03","flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"deulkkak","phaseFloorCandidate":"C2-P05","flowCandidate":"I"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -1086,7 +1086,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_07"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -1585,4 +1585,6 @@ canonRefs: ["SCENARIO.md","assets/story.js"]
 **핵심:** 본인은 진지한데 무엇이든 회의를 열려고 해서 웃긴 기획팀 출신.
 
 - C01은 기존 세 장면(C1-P03 EP3 ‘회의를 검토하는 회의’, EP4 “남는 시간에 회의를…”, ending1)으로 충분하다. C02에서는 같은 버릇이 처음으로 도움이 된다(“잠깐만요. 들어간다는 데만 합의됐잖아요.” → 실제 쟁점 하나). 한 줄로 열고 쟁점은 하나만, 위기 중에 길게 끌지 않는다.
-- **보조 버릇:** 동료의 헛소리까지 회의록에 적는다(“방금 발언도 기록하겠습니다.”). C01에서는 적는 행동만 보이고, C2-P03에서 ‘사상자 없음’을 인정한 뒤 ‘이번에는 빠짐없이 적는다’로 회수한다. P03 공개를 앞당기지 않는다.
+- **보조 버릇:** 동료의 헛소리까지 회의록에 적는다(“방금 발언도 기록하겠습니다.”). C01에서는 적는 행동만 보이고, C2-P05에서 ‘사상자 없음’을 인정한 뒤 ‘이번에는 빠짐없이 적는다’로 회수한다. P05 공개를 앞당기지 않는다.
+
+> 본편 공개 위치: 위 발행 인연 3의 편집 메모에 남은 옛 P03 표기와 달리, 쪽지의 작성자 고백은 [C02 P05 무너진 도시](../../../lore/SCENARIO.md#c2-p05-무너진-도시--사상자-없음)다. 발행 인연의 대사와 가드는 바뀌지 않는다.
