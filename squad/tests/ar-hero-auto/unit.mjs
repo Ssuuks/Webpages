@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
 import {shouldAutoActivateHero} from '../../assets/battle/hero-auto.js';
+import {parseArgs,runSweep} from '../../tools/hero-auto-sweep.mjs';
 
 const content=await createProductBattleContent();
 const unit=(z=9,x=0,def='bfoe:grunt')=>({def,x,z,hp:100});
@@ -27,6 +28,7 @@ test('product registry: all eleven ready captains hold on empty field; no activa
   assert.deepEqual(heroes,['bori','cat','click','eutteum','fox','mungchi','nabi','newt','penguin','puppy','sprite']);
   for(const id of heroes){
     if(id==='click')continue;   // Click fires on usable room at once (see the click test below).
+    if(id==='penguin')continue; // 방울 is an immediate press: it fires once ready (see the 방울 immediate test below).
     const b=go(mk(id),AUTO,12);
     assert.equal(casts(b),0,id);
     assert.equal(charge(b),100,id);
@@ -66,7 +68,7 @@ test('Bori waits for real recoverable loss; Click grants on usable room after co
 
 test('no wasted cast: out of reach, area against one grunt, low-value gates, medic-only or full squad',()=>{
   for(const [id,opts] of [
-    ['fox',{foes:[unit(10)]}], ['nabi',{foes:[unit(58)]}], ['penguin',{foes:[unit(55)]}],
+    ['fox',{foes:[unit(10)]}], ['nabi',{foes:[unit(58)]}],
     ['sprite',{foes:[unit(12)]}], ['cat',{rows:[gate(35)]}], ['newt',{foes:[unit(10)],specials:['medic']}],
     ['puppy',{foes:[unit(10)],n:40,cap:40}],
   ]){
@@ -74,6 +76,11 @@ test('no wasted cast: out of reach, area against one grunt, low-value gates, med
     assert.equal(casts(b),0,id);
     assert.equal(charge(b),100,id);
   }
+});
+
+test('방울 uses the immediate press: it fires once ready even with no target in reach',()=>{
+  const b=go(mk('penguin',{foes:[unit(55)]}),AUTO,12);
+  assert.ok(casts(b)>=1,JSON.stringify(b.cues()));
 });
 
 test('an R5 aim consumed by contact before R6b never spends the auto cast',()=>{
@@ -167,13 +174,9 @@ test('spec rows: each captain fires only on its written situation (policy level)
   assert.equal(auto('bori',{pool:3}),false,'3 of 40 is 7.5%, below 8%');
   assert.equal(auto('bori',{pool:4}),true,'4 of 40 is the 8% threshold');
   assert.equal(auto('nabi',{aimedTarget:()=>true}),true);
-  // CD-HR2 2026-12-21: 방울 uses the 뭉치 trigger type; a single distant target no longer fires it.
-  assert.equal(auto('penguin',{aimedPoint:()=>true}),false,'one distant target is not enough');
-  assert.equal(auto('penguin',{engaged:()=>true}),true,'contact within reach');
-  assert.equal(auto('penguin',{bossEngaged:()=>true}),true,'boss in the firing line');
-  assert.equal(auto('penguin',{gateAhead:()=>true}),true,'a live shot gate ahead');
-  assert.equal(auto('penguin',{propAhead:()=>true}),true,'an obstacle prop ahead');
-  assert.equal(auto('penguin',{}),false);
+  // 방울 keeps the immediate timing (independent review 2026-12-21): the 뭉치-type trigger wiped the squad at L32.
+  assert.equal(auto('penguin',{}),true,'immediate: fires whenever the gauge is ready');
+  assert.equal(auto('penguin',{aimedPoint:()=>false,engaged:()=>false}),true,'no situation needed');
   assert.equal(auto('sprite',{aimedArea:()=>true}),true,'2+ foes or heavy/boss inside the area');
   assert.equal(auto('cat',{hasField:true,field:()=>true}),true);
   assert.equal(auto('cat',{hasField:true,field:()=>false,facility:()=>true}),false,'field kit uses field, not facility');
@@ -211,4 +214,22 @@ test('Puppy grants before a division gate ahead, and not when that gate is far',
   const far=go(mk('puppy',{rows:[divGate(60)]}),AUTO,6);
   assert.equal(casts(far),0);
   assert.equal(charge(far),100);
+});
+
+// Regression (independent review of PR #622 at 95d313f0): 방울 at L32 average, base squad, both bots.
+// The immediate press (the pre-HERO-AUTO behaviour) wins with 2 stars and 132 troops. The contextual run must
+// match it. The 뭉치-type trigger wiped the squad here (act 2, idle 2.8 s, the third cast lost).
+test('방울 L32 regression: contextual timing equals the immediate press',async()=>{
+  const rows=await runSweep(parseArgs(['--heroes','penguin','--stages','32-32','--profiles','average',
+    '--timings','immediate,contextual','--squad','base']),content);
+  assert.equal(rows.length,4);
+  for(const policy of ['greedy','sloppy']){
+    const imm=rows.find(r=>r.policy===policy&&r.skillTiming==='immediate');
+    const ctx=rows.find(r=>r.policy===policy&&r.skillTiming==='contextual');
+    assert.equal(imm.won,true,policy);
+    assert.equal(imm.stars,2,policy);
+    assert.equal(imm.troops,132,policy);
+    assert.deepEqual({won:ctx.won,stars:ctx.stars,troops:ctx.troops,act:ctx.act},
+      {won:imm.won,stars:imm.stars,troops:imm.troops,act:imm.act},policy);
+  }
 });

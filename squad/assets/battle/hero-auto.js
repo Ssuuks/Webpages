@@ -7,9 +7,10 @@ const POLICY = Object.freeze({
   // "현재 병력의 8% 이상": the integer threshold is the ceiling (3 of 40 is 7.5%, not enough).
   'bhero:bori': v => v.room > 0 && v.pool >= Math.max(1, Math.ceil(v.n * .08)),
   'bhero:nabi': v => v.aimedTarget(),
-  // 방울 uses the 뭉치 trigger type (CD-HR2 2026-12-21): contact, a boss in the firing line, or a gate/prop ahead.
-  // A single distant target no longer fires it (the former aimedPoint trigger). Balance is checked by the sweep.
-  'bhero:penguin': v => v.engaged(14) || v.bossEngaged() || v.gateAhead(25) || v.propAhead(25),
+  // 방울 keeps the immediate timing (the pre-HERO-AUTO behaviour: fire as soon as the gauge is ready).
+  // The 뭉치-type trigger was rejected by the independent review: at L32 average it wiped the squad (132 → 0)
+  // because the second fire slipped 2.8 s and the third was lost. The sweep's contextual run must equal immediate.
+  'bhero:penguin': () => true,
   'bhero:cat': v => v.hasField ? v.field() : v.facility(),
   'bhero:sprite': v => v.aimedArea(),
   'bhero:newt': v => (v.hasCombatSpecial && v.engaged(20)) || (v.defense && v.facility()),
@@ -21,6 +22,12 @@ const POLICY = Object.freeze({
   // lowered the star total (340 → 328 over the sample) with no win change and left the gauge full.
   'bhero:click': v => v.room >= Math.max(1, Math.floor(v.reference * .06)),
 });
+
+// Immediate press semantics (the pre-HERO-AUTO ON behaviour): the cast is queued as a manual press, so it spends the
+// gauge as soon as it is ready even without a target. 방울 keeps it: a target-gated auto cast wiped the squad at L32
+// average (independent review of PR #622 at 95d313f0). Only the ids listed here use it.
+const IMMEDIATE = new Set(['bhero:penguin']);
+export const isImmediateAuto = id => IMMEDIATE.has(id);
 
 export function shouldAutoActivateHero(id, situation) {
   return Object.hasOwn(POLICY, id) && POLICY[id](situation);

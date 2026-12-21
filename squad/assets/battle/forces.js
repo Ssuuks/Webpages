@@ -13,7 +13,7 @@ import { MAX_RIDERS } from './l2/contracts.js';
 import { MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
 import { inTargetRange, pickTarget, targetMetadata } from './targeting.js';
 import { inCone } from './l2/geometry.js';
-import { shouldAutoActivateHero } from './hero-auto.js';
+import { isImmediateAuto, shouldAutoActivateHero } from './hero-auto.js';
 
 const companion = { team: 'ally', defense: 'human', vitals: 'port', portAffinity: 'none', attackSpeed: 1, moveSpeed: 0,
   killable: false, displaceable: false, guidance: 'none', reactions: [] };
@@ -331,7 +331,8 @@ export function queueAllied(ctx, input) {
     k.act = Math.max(0, k.act - DT);
     k.cd = Math.max(0, k.cd - DT);
     if (k.act <= 0) k.charge = Math.min(d.chargeMax, k.charge + finiteProduct([d.chargePerSec, mul(ctx, 'kit.charge', kind, 1, k.def), DT], d.chargeMax));
-    const manual = kind === 'hero' && !!input?.skill;
+    // 방울 (isImmediateAuto) takes the immediate press path on its auto input: same queue as a press, no target gate.
+    const manual = kind === 'hero' && (!!input?.skill || (input?.autoSkill === true && isImmediateAuto(k.def)));
     const contextual = kind === 'hero' && !manual && input?.autoSkill === true && wantsPlayerAuto(ctx, k, d, foes);
     if (kitActions(d).length && (manual || contextual || wantsAuto(ctx, k, d, foes)))
       q.push({ kind: 'skill', src: k.id, manual, ...(contextual ? {contextual:true} : {}) });
