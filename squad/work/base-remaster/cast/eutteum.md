@@ -1172,8 +1172,8 @@ location: "마을 연구 작업대/현장 기록 열람"
 cast: ["narr","eutteum","mungchi"]
 purpose: "가설의 수정"
 conflictActionDecision: ["가설의 수정","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"으뜸이 보급 상자 하나를 짐칸에 올린다."},{"who":"eutteum","text":"관통탄이야. 내가 만들었어. 그 뒤는 설명 안 해도 되겠지?"},{"who":"mungchi","text":"응. 상자는 내가 들게."},{"who":"narr","text":"귀환 뒤, 으뜸이 출격 기록에서 한데 몰린 적을 짚고 다른 상자를 놓는다."},{"who":"eutteum","text":"둘이 다른 문제라서 답도 두 개를 냈어. 이름은 작렬."},{"who":"narr","text":"으뜸이 회복과 미확인 사례를 다른 칸에 적는다."}]
-cue: "앞 세 줄이 관통, 뒤 세 줄이 작렬. 보상 제어 없음; 이미 보유라면 첫 보급 문구 생략."
+lines: [{"who":"narr","text":"으뜸이 보급 상자 하나를 짐칸에 올린다."},{"who":"eutteum","text":"전투 기록에서 앞놈한테 탄이 다 막히더라. 뒤에 선 놈까지 맞히려고 만든 게 관통탄이야."},{"who":"mungchi","text":"오. 뒤에 숨으면 더 안심할 텐데."},{"who":"narr","text":"귀환 뒤. 으뜸이 출격 기록에서 한데 몰린 적을 손가락으로 짚는다."},{"who":"eutteum","text":"이번 기록 보니까 적이 옆으로 바짝 붙어 있더라. 그래서 맞은 자리 주변까지 터지는 탄을 만들었어. 작렬탄이야."},{"who":"mungchi","text":"그럼 흩어지라고 소리치면 안 되겠네."},{"who":"eutteum","text":"적한테 작전 알려 주지 마."}]
+cue: "앞 세 줄이 관통, 뒤 네 줄이 작렬. 보상 제어 없음; 이미 보유라면 첫 보급 문구 생략."
 estimatedReadingSeconds: 34
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "전투 소유/실제 시험 출격을 가정하지 않음. 필수 해금은 스킵/재생/부재에 영향 없음. 지역 완료/기술 해금 선후는 총괄 정합."
@@ -1195,10 +1195,10 @@ requiredJoins: []
 requiredSeen: []
 cycleLStars: "C2-P02; 필수 개발 서비스 소유/인연/별 무관"
 location: "마을 연구 작업대/현장 기록 열람"
-cast: ["narr","eutteum"]
+cast: ["narr","eutteum","nabi"]
 purpose: "정지와 지연"
 conflictActionDecision: ["정지와 지연","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"나비가 시험표에서 ‘정지’에 줄을 긋고 ‘느려짐’이라고 적는다."},{"who":"eutteum","text":"……그래. 내가 ‘정지’라고 쓴 건 틀렸어."},{"who":"narr","text":"으뜸이 한 박자 있다가 자기 이름을 한 번 더 적는다."},{"who":"eutteum","text":"탄은 내가 만든 거 맞아."}]
+lines: [{"who":"eutteum","text":"기지에서 가져온 기록을 봤어. 추위에 움직임이 둔해지는 걸 보고 만든 게 빙결탄이야."},{"who":"narr","text":"시험표에서 나비가 ‘정지’에 줄을 긋고 ‘느려짐’이라고 적는다."},{"who":"nabi","text":"멈추진 않았어."},{"who":"eutteum","text":"맞아. 내가 틀렸어. ……만든 사람도 적어 줄래?"}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 28
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -1221,11 +1221,11 @@ requiredJoins: []
 requiredSeen: []
 cycleLStars: "C2-P03; 필수 개발 서비스 소유/인연/별 무관"
 location: "마을 연구 작업대/현장 기록 열람"
-cast: ["narr","click","eutteum"]
+cast: ["narr","eutteum","mungchi","moru"]
 purpose: "관측의 경계"
 conflictActionDecision: ["관측의 경계","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"으뜸이 작업대 위 기록 두 묶음 가운데 하나를 밀어 돌려준다."},{"who":"click","text":"어? 천재가 모르는 것도 있네?"},{"who":"eutteum","text":"모르는 걸 빼고도 전격은 만들어 냈는데. 그게 천재라는 거야."},{"who":"narr","text":"으뜸이 작업대 한쪽을 비운다."},{"who":"eutteum","text":"다음 기록도 여기 놔."},{"who":"narr","text":"딸깍이 비워 둔 자리를 가리킨다."},{"who":"click","text":"이 부분 진짜 감동."}]
-cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
+lines: [{"who":"eutteum","text":"전기가 옆으로 튀는 걸 연구해서 만들었어. 이게 전격탄이야. ……손대면 안 돼!"},{"who":"mungchi","text":"어? 이미 잡았는ㄷ— 으악!"},{"who":"moru","text":"이리 줘. 내가— 으악!"},{"who":"narr","text":"불이 꺼졌다. 다시 켜지자 둘 다 바닥에 누워 있다."},{"who":"eutteum","text":"둘 다 괜찮아?"},{"who":"mungchi","text":"……적한테도 이만큼 세?"}]
+cue: "짧은 암전 후 둘 다 바닥에 누운 상태를 지문으로 전달. 실제 아군 피해·효과 변화 없음; 새 에셋은 요구하지 않음."
 estimatedReadingSeconds: 26
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "전투 소유/실제 시험 출격을 가정하지 않음. 필수 해금은 스킵/재생/부재에 영향 없음. 지역 완료/기술 해금 선후는 총괄 정합."
