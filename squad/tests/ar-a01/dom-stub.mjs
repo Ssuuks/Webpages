@@ -43,6 +43,7 @@ function hiddenIds(){
   return ids;
 }
 export function install(){
+  globalThis.ResizeObserver ??= class { observe() {} disconnect() {} };
   const els=new Map();
   const startHidden=hiddenIds();
   const listeners=[];

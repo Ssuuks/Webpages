@@ -2,6 +2,7 @@
 are primed using the existing owner fixture; L15 uses the real UI and BR bot.
 No candidate injection, no fabricated L15 settlement, no product test hook."""
 import os
+import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -131,7 +132,16 @@ with sync_playwright() as pw:
     expect(page.locator("#resTitle")).to_have_text("승리!")
     expect(page.locator("#resPrimary")).to_have_text("마을로")
     assert page.evaluate("window.__squad.data.maxL")==16
+    expect(page.locator("#resRewards [data-icon=coins] b")).to_have_text(re.compile(r"^\+\d+"))
+    expect(page.locator("#resStars .on").first).to_be_visible()
+    expect(page.locator("#resPrimary")).to_be_in_viewport(ratio=1)
     shot("victory")
+    saved = page.evaluate("JSON.stringify(__squad.app.game())")
+    page.locator("#resDetails summary").tap()
+    expect(page.locator("#resStats")).to_be_visible()
+    assert page.evaluate("JSON.stringify(__squad.app.game())") == saved
+    page.locator("#resScroll").evaluate("el => el.scrollTop=el.scrollHeight")
+    expect(page.locator("#resPrimary")).to_be_in_viewport(ratio=1)
     page.locator("#resPrimary").tap()
     advance_until("#scrTown[data-static-village]")
     expect(page.locator("#townWorld")).to_be_visible()
@@ -140,7 +150,9 @@ with sync_playwright() as pw:
     menu = page.locator("#townFacilityList")
     first, second, last = [menu.locator("button").nth(i).bounding_box() for i in range(3)]
     assert all(b and b["x"] >= 0 and b["x"] + b["width"] <= width + .5 for b in (first, second, last))
-    assert abs(last["x"] - first["x"]) <= .5 and abs(last["x"] + last["width"] - second["x"] - second["width"]) <= .5
+    # SSD7 uses three equal buttons in one row.
+    assert first["x"] + first["width"] <= second["x"] and second["x"] + second["width"] <= last["x"]
+    assert all(abs(b["y"]-first["y"]) <= .5 and abs(b["width"]-first["width"]) <= .5 for b in (second,last))
     assert page.evaluate("document.documentElement.scrollWidth") <= width
     shot("settled-village")
     advance_until('[data-group="training"]')

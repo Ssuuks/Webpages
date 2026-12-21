@@ -37,6 +37,63 @@ prime = """async (last=1) => {
 }"""
 
 
+def capture(page,name):
+    if os.getenv('RESULT_SHOTS'):
+        page.screenshot(path=f"{os.environ['RESULT_SHOTS']}/skill-{name}-{page.viewport_size['width']}.png")
+
+def inspect_pause(page,enable):
+    loc=page.locator
+    for _ in range(4):
+        if not loc('#guideOk').is_visible():break
+        loc('#guideOk').tap()
+    mode='자동' if enable else '수동'
+    expect(loc('#skillMode')).to_have_text(mode)
+    # Project three simultaneous warnings into a disposable HUD node (PR #611).
+    # The real skill button and viewport are measured without changing the battle.
+    for w,h in [(320,568),(360,640),(390,844)]:
+        page.set_viewport_size({'width':w,'height':h})
+        page.clock.run_for(90)
+        gap=page.evaluate('''async () => {
+          const {mountBossStatus}=await import('./assets/battle/hud-status.js');
+          const root=document.createElement('div'), button=document.getElementById('skillBtn');
+          document.body.append(root);
+          try {
+            const render=mountBossStatus(root,null,button);
+            const s={phase:'arena',L:15,t:1,boss:{hp:10,patternRoles:['charge','slam','beam']},
+              newTelegraphs:[0,1,2].map(pat=>({source:'boss',pat}))};
+            render(s,{x:innerWidth-20,y:button.offsetTop-10});
+            const right=Math.max(...Array.from(root.children,e=>e.getBoundingClientRect().right));
+            const bounds=[button,...button.querySelectorAll('#skillMode,#skillLbl')].map(e=>e.getBoundingClientRect());
+            if(root.childElementCount!==3||bounds.some(b=>b.right>innerWidth || b.bottom>innerHeight))return -1;
+            return Math.min(...bounds.map(b=>b.left))-right;
+          } finally {root.remove()}
+        }''')
+        assert gap>=8,(w,h,gap)
+        capture(page,'auto' if enable else 'manual')
+    loc('#btnPause').tap()
+    expect(loc('#pauseSkill')).to_contain_text(mode)
+    before=page.evaluate('JSON.stringify([__squad.state.t,__squad.state.hero,__squad.state.stats.heroUses])')
+    for w,h in [(320,568),(360,640),(390,844)]:
+        page.set_viewport_size({'width':w,'height':h})
+        page.clock.run_for(180)
+        expect(loc('#pauseSkill')).to_be_in_viewport(ratio=1)
+        expect(loc('#pResume')).to_be_in_viewport(ratio=1)
+        if enable:capture(page,'pause')
+        loc('#pauseSkill').tap()
+        expect(loc('#infoHead')).to_contain_text('돌격 나팔')
+        expect(loc('#infoBody')).to_contain_text(mode)
+        expect(loc('#infoOk')).to_be_in_viewport(ratio=1)
+        if enable:capture(page,'detail')
+        loc('#infoOk').tap()
+    for expected in [not enable,enable]:
+        loc('#pSet').tap()
+        loc('#set-autoSkill').tap()
+        page.wait_for_function('__squad.data.set.autoSkill==='+str(expected).lower())
+        loc('#setBack').tap()
+        expect(loc('#pauseSkill')).to_contain_text('자동' if expected else '수동')
+    assert page.evaluate('JSON.stringify([__squad.state.t,__squad.state.hero,__squad.state.stats.heroUses])')==before
+    loc('#pResume').tap()
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.environ['CHROMIUM_PATH'],args=['--no-sandbox','--disable-dev-shm-usage'])
     for enable in [False,True]:
@@ -88,10 +145,12 @@ with sync_playwright() as pw:
         assert not page.evaluate("window.__squad.auto"),"product bot must stay disabled"
         assert page.evaluate("window.__squad.state.hero.id")=='mungchi'
         assert page.evaluate("window.__squad.state.L")==2
+        inspect_pause(page,enable)
         # Watch only product's existing view; do not inject events or change combat state.
         activations=[]; elapsed=0; snapshots=[]; manual=False
         cdp=context.new_cdp_session(page)
         touching=False
+        cooldown=False
         for i in range(150):
             if page.locator('#guideOk').is_visible():page.locator('#guideOk').tap()
             p=page.evaluate("""() => {
@@ -105,7 +164,13 @@ with sync_playwright() as pw:
                 foe:s?.foes?.some(x=>x.alive&&Math.abs(x.z-q.z)<=18),target:best?(best.x0+best.x1)/2:null};
             }""")
             if p['mode']!='play':break
-            if p['k'] and not activations:activations.append(p)
+            if p['k'] and not activations:
+                activations.append(p)
+                expect(page.locator('#skillLbl')).to_contain_text('발동')
+                capture(page,'cast-auto' if enable else 'cast-manual')
+            if activations and not cooldown and page.locator('#skillLbl').inner_text().startswith('대기 '):
+                capture(page,'cooldown-auto' if enable else 'cooldown-manual')
+                cooldown=True
             if not enable and p['charge']>=.999 and not manual:
                 assert not p['k'],p
                 if page.locator('#skillBtn').is_visible():
@@ -125,7 +190,7 @@ with sync_playwright() as pw:
             page.clock.run_for(240)
         if touching:cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
         assert not errors,errors
-        assert bool(activations),p
+        assert bool(activations) and cooldown,p
         assert enable or manual
         if enable:
             first = activations[0]
