@@ -1214,7 +1214,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "puppy",
-            "text": "그 얘기는 한 푼도 안 되겠네요.",
+            "text": "그런 소리는 진짜 한 푼도 가치가 없네요.",
             "visual": {
               "background": "town-hq",
               "actors": [
