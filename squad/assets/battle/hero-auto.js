@@ -7,7 +7,9 @@ const POLICY = Object.freeze({
   // "현재 병력의 8% 이상": the integer threshold is the ceiling (3 of 40 is 7.5%, not enough).
   'bhero:bori': v => v.room > 0 && v.pool >= Math.max(1, Math.ceil(v.n * .08)),
   'bhero:nabi': v => v.aimedTarget(),
-  'bhero:penguin': v => v.aimedPoint(),
+  // 방울 uses the 뭉치 trigger type (CD-HR2 2026-12-21): contact, a boss in the firing line, or a gate/prop ahead.
+  // A single distant target no longer fires it (the former aimedPoint trigger). Balance is checked by the sweep.
+  'bhero:penguin': v => v.engaged(14) || v.bossEngaged() || v.gateAhead(25) || v.propAhead(25),
   'bhero:cat': v => v.hasField ? v.field() : v.facility(),
   'bhero:sprite': v => v.aimedArea(),
   'bhero:newt': v => (v.hasCombatSpecial && v.engaged(20)) || (v.defense && v.facility()),

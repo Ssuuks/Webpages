@@ -478,7 +478,7 @@ test('Join basic stats come from the current combat catalog, for all eleven hero
 test('Iseul and Jjallang join notes match their current sortie skills', async () => {
   const {joinCombatNotes} = await import('../../assets/matesview.js');
   const iseul = joinCombatNotes('sprite', 1);
-  assert.match(iseul.skill, /범위 피해를 7회.*20m.*3\.3m.*18초/);
+  assert.match(iseul.skill, /범위 피해를 7회.*20m.*3\.3m.*16초/);
   assert.match(iseul.passive, /26% 감소/);
   assert.match(joinCombatNotes('puppy', 1).skill, /병력 5명이 즉시/);
   assert.match(joinCombatNotes('puppy', 10).skill, /병력 14명이 즉시/);
@@ -503,6 +503,6 @@ test('Moru receipt shares the detail skill shout and describes the live kit', as
   assert.match(first.passive, /5% 확률로 추가 피해/);
   assert.equal(first.supportName, '대장 화력');
   assert.match(first.support, /대장의 공격력이 10%/);
-  assert.match(joinCombatNotes('fox', 2, 3).skill, /50%/);
+  assert.match(joinCombatNotes('fox', 2, 3).skill, /47\.78%/, 'CD-HR2 2026-12-21: Lv10 cap 70%, Lv2 0.4778');
   assert.match(joinCombatNotes('fox', 2, 3).support, /17%/);
 });

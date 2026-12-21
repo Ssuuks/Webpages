@@ -167,7 +167,12 @@ test('spec rows: each captain fires only on its written situation (policy level)
   assert.equal(auto('bori',{pool:3}),false,'3 of 40 is 7.5%, below 8%');
   assert.equal(auto('bori',{pool:4}),true,'4 of 40 is the 8% threshold');
   assert.equal(auto('nabi',{aimedTarget:()=>true}),true);
-  assert.equal(auto('penguin',{aimedPoint:()=>true}),true);
+  // CD-HR2 2026-12-21: 방울 uses the 뭉치 trigger type; a single distant target no longer fires it.
+  assert.equal(auto('penguin',{aimedPoint:()=>true}),false,'one distant target is not enough');
+  assert.equal(auto('penguin',{engaged:()=>true}),true,'contact within reach');
+  assert.equal(auto('penguin',{bossEngaged:()=>true}),true,'boss in the firing line');
+  assert.equal(auto('penguin',{gateAhead:()=>true}),true,'a live shot gate ahead');
+  assert.equal(auto('penguin',{propAhead:()=>true}),true,'an obstacle prop ahead');
   assert.equal(auto('penguin',{}),false);
   assert.equal(auto('sprite',{aimedArea:()=>true}),true,'2+ foes or heavy/boss inside the area');
   assert.equal(auto('cat',{hasField:true,field:()=>true}),true);

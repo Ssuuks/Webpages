@@ -41,7 +41,7 @@ export function joinCombatNotes(id, lv, supportLv = 1) {
     const support = alliedSupports.get('bsupport:fox');
     const attack = modsById.get(support.passive[0].mod).effects.find(e => e.kind === 'attack.mul');
     return {
-      skill: `전방 ${ability.range.value}m 안의 적을 때려 밀쳐 내고 잠깐 멈춰요. ${counter.duration}초 동안 적과 부딪쳐 잃는 병력이 ${percent(atLevel(contact.value, lv))}% 줄어요. 기본 충전 ${kit.cd}초.`,
+      skill: `전방 ${ability.range.value}m 안의 적을 때려 밀쳐 내요. ${counter.duration}초 동안 적과 부딪쳐 잃는 병력이 ${percent(atLevel(contact.value, lv))}% 줄어요. 기본 충전 ${kit.cd}초.`,
       passive: `모루의 공격이 명중하면 ${percent(critical.chance)}% 확률로 추가 피해를 줘요.`,
       supportName: '대장 화력',
       support: `대장의 공격력이 ${percent(atLevel(attack.value, supportLv) - 1)}% 올라요.`
