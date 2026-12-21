@@ -35,6 +35,16 @@ export function growthStatusModel(s){
   return {primary,peak:'구간 최고 '+number(g.segmentPeak)+'명',bonus,flash:s.growthFlashUntil>s.t};
 }
 
+export function leaderStatusModel(s){
+  const h=live(s)&&s.hero;
+  if(!Number.isInteger(h?.lv)||h.lv<1)return null;
+  const g=s.growth;
+  const value=n=>Number.isFinite(n)?number(Math.floor(n)):'—';
+  return {level:`Lv.${h.lv}`, primary:g?.role??null,
+    troops:`병력 ${value(s.squad?.n)}`, kills:`처치 ${value(g?.eligibleKills??s.stats?.kills)}`,
+    distance:`거리 ${value(g?g.distanceMm/1000:s.squad?.z)}m`};
+}
+
 export function hudStatusModel(s){
   const active=live(s),pool=active&&Number.isFinite(s.squad?.pool)?s.squad.pool:0;
   const rate=pool>0&&Number.isFinite(s.squad.recoveryRate)?Math.max(0,s.squad.recoveryRate):0;
@@ -59,8 +69,13 @@ export function mountLiveStatus(root,icon,portrait){
   recovery.append(pool,rate);
   const effects=document.createElement('div');effects.className='live-hud-effects';effects.dataset.liveHud='effects';
   const growth=document.createElement('div');growth.className='live-hud-growth';growth.hidden=true;
-  const peak=document.createElement('span'),metric=document.createElement('strong'),bonus=document.createElement('span');
-  growth.append(peak,metric,bonus);
+  const level=portrait?.id==='skillFace' ? document.createElement('span') : null;
+  if(level){level.className='live-hud-leader-lv';level.hidden=true;portrait.after(level);}
+  const bonus=document.createElement('span');
+  const chips=['operations','attack','defense'].map(role=>{
+    const el=document.createElement('span');el.dataset.growthRole=role;return el;
+  });
+  growth.append(...chips,bonus);
   root.replaceChildren(recovery,effects,growth);
   let key='';
   return (s,skillIntro=false)=>{
@@ -70,11 +85,19 @@ export function mountLiveStatus(root,icon,portrait){
     root.classList.toggle('live-hud-skill-intro',!!skillIntro);
     setText(pool,'회복 가능 '+number(v.pool)+'명');setText(rate,rateText(v.rate));rate.classList.toggle('inactive',!(v.rate>0));
     const g=growthStatusModel(s);
-    growth.hidden=!g;
+    const leader=leaderStatusModel(s);
+    growth.hidden=!leader;
+    if(level){level.hidden=!leader;if(leader)setText(level,leader.level);}
     const flash=Boolean(g?.flash&&!skillIntro);
     growth.classList.toggle('growth-highlight',flash);
     portrait?.classList.toggle('growth-highlight',flash);
-    if(g){setText(peak,g.peak);setText(metric,g.primary);metric.hidden=!g.primary;setText(bonus,g.bonus);bonus.hidden=!g.bonus;}
+    if(leader){
+      [leader.troops,leader.kills,leader.distance].forEach((value,i)=>{
+        const el=chips[i];setText(el,value);
+        el.classList.toggle('growth-linked',el.dataset.growthRole===leader.primary);
+      });
+      setText(bonus,g?.bonus??'');bonus.hidden=!g?.bonus;
+    }
     effects.hidden=!v.effects.length;
     const next=JSON.stringify(v.effects);if(key===next)return;key=next;
     const existing=new Map([...effects.children].map(el=>[el.dataset.key,el]));
