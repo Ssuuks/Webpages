@@ -1186,7 +1186,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "newt",
-            "text": "협곡이라면 맡겨 두게.",
+            "text": "협곡 길이라면 맡겨 두게.",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -1200,13 +1200,27 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "newt",
-            "text": "라떼는 말일세, 거기 눈 감고도 다녔네.",
+            "text": "라떼는 말일세, 돌멩이 하나까지 다 외웠네.",
             "visual": {
               "background": "town-hq",
               "actors": [
                 {
                   "who": "newt",
                   "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "puppy",
+            "text": "침식으로 길이 다 바뀌었잖아요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
                   "slot": "center"
                 }
               ]

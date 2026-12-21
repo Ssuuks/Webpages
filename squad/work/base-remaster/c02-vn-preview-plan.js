@@ -66,8 +66,8 @@ export const C02_VN_PLAN = {
     ['burst','작렬탄'],['flame-trial','화염병 체험'],['slot3','지원 3칸'],['upgrades','고급 정비'],
   ],[
     scene('c02p04_shutdown','멈춰도 되는 일','preBoss','c02p03_memorial','p05-control',[
-      f('쪽지: “경위서엔',0,'cat','town-hq'), f('영차: “협곡이라면',0,'newt','town-hq'),
-      f('짤랑: “그런 소리는',0,'puppy','town-hq'), f('영차: “허허, 그래도',0,'newt','town-hq'),
+      f('쪽지: “경위서엔',0,'cat','town-hq'), f('영차: “협곡 길이라면',0,'newt','town-hq'),
+      f('짤랑: “침식으로',0,'puppy','town-hq'), f('영차: “허허, 그래도',0,'newt','town-hq'),
       f('쪽지: “그날 흔적이',0,'cat','town-hq'), f('영차: “통로 건너',0,'newt','town-hq'),
       f('화르륵: “새 인력이야?',0,'hareuruk'), f('영차: “저대로 더 넣으면',0,'newt'),
       f('쪽지: “발전소 점검을',0,'cat'), f('영차: “내 거야.',0,'newt'),
