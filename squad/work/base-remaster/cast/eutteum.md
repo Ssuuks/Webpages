@@ -1268,7 +1268,7 @@ owner: "eutteum"
 status: "proposed"
 runtimeMapping: "C2-P05 작렬 해금 관련 메인 대화 후보; 실제 지급 트리거 별도"
 event: "progress"
-condition: "NPC정착(eutteum) AND C2-P05 설비 정지·lastline 이후 AND 작렬탄 실제 사용 가능 AND 출격 정비 진입"
+condition: "NPC정착(eutteum) AND C2-P05 설비 정지·lastline 이후 AND 작렬탄 실제 사용 가능 AND 안전한 정비 장면"
 requiredJoins: []
 requiredSeen: []
 cycleLStars: "C2-P05; 필수 개발 서비스 소유/인연/별 무관"
@@ -1276,7 +1276,7 @@ location: "마을 연구 작업대/현장 기록 열람"
 cast: ["narr","eutteum","newt"]
 purpose: "안전은 목적의 일부"
 conflictActionDecision: ["안전은 목적의 일부","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"협곡에서 만난 그 큰 놈 기억나? 그 녀석을 연구해서 만들었어. 큰 적을 상대할 때 쓰는 작렬탄이야."},{"who":"newt","text":"내가 확인했어. 다음에 출격할 때 정비에서 ‘탄종’ 눌러서 작렬탄을 골라."},{"who":"eutteum","text":"봐. 설명서 한 장 안 주고도 내 발명품을 쓰게 했잖아."},{"who":"newt","text":"방금 내가 설명한 건 알지?"}]
+lines: [{"who":"eutteum","text":"협곡에서 만난 그 큰 놈 기억나? 그 녀석 연구해서 새 탄을 만들었어. 이름은 작렬탄!"},{"who":"newt","text":"확인 끝났어. 이제 이 탄도 출격에 가져갈 수 있어."},{"who":"eutteum","text":"그럼 ‘으뜸이 또 해냈다’고 적어도 돼?"}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 31
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
