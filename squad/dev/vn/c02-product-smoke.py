@@ -113,7 +113,13 @@ with sync_playwright() as pw:
   assert paid_after_launch == paid+festival
   print('C02 live battle: chapter 1 gift once, settlement day applied.')
   page.evaluate('window.__squad.auto = true')
-  page.wait_for_function("window.__squad?.mode==='result' && !document.getElementById('scrResult').hidden",timeout=145000)
+  for attempt in range(400):
+    if page.locator('#scrResult').is_visible():break
+    if page.locator('#guideOk').is_visible():page.locator('#guideOk').tap()
+    if attempt in [0,80,160]:
+      print(page.evaluate("({mode:window.__squad.mode,t:window.__squad.state.t,phase:window.__squad.state.phase})"))
+    page.wait_for_timeout(220)
+  else:raise AssertionError((errors,page.locator('body').aria_snapshot()[-1600:]))
   assert page.evaluate("window.__squad.data.cyc[2].maxL") == 2
   assert page.evaluate("window.__squad.data.cyc[2].stars[1]") >= 1
   coins=page.evaluate('window.__squad.data.coins')

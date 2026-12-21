@@ -1,6 +1,6 @@
 // Project the same authored frames as Test Lab into the persistent N01 scene queue.
-import {C02_PREVIEW_REGIONS} from './c02-vn.generated.js';
-import {C02_REGIONS} from '../c02.js';
+import {C02_PREVIEW_REGIONS} from './catalog/c02-vn.generated.js';
+import {C02_REGIONS} from './c02.js';
 const vnId=id=>'narrative-scene:'+id;
 const eq=(kind,value)=>({kind:'compare',metric:{kind},op:'eq',value});
 const clear=L=>({kind:'compare',metric:{kind:'max-cleared-level',cycle:2},op:'gte',value:L});

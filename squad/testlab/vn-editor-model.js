@@ -1,3 +1,4 @@
+import {c02RegionAt} from '../assets/c02.js';
 // Test Lab only. Product definitions are immutable; drafts are review payloads.
 export const DRAFT_KEY='numbers-squad:testlab:vn-review:v1';
 export const clone=x=>JSON.parse(JSON.stringify(x));
@@ -38,7 +39,8 @@ export function timeline(defs,mates,{lastLevel,raidAt,worldOf}){
       group='conditional';L=chief?raidAt[0]:level??clear??min??null;
       label=chief?'첫 방어 안전 귀환 (L'+L+' 이후)':L!=null?'L'+L+(max!=null?'~'+max:' 이후')+' · 조건부':'발생 시점 가변';
     }
-    const world=L!=null&&L>=1&&L<=lastLevel?worldOf(L)+1:null;
+    const c02=cycle===2?c02RegionAt(L):null;
+    const world=c02?c02.index+1:L!=null&&L>=1&&L<=lastLevel?worldOf(L)+1:null;
     return {id:def.id,def,index,group,L,phase,world,label,character,event,joinOrder:roster.get('mate:'+character)?.order??Infinity};
   }).sort((a,b)=>order.indexOf(a.group)-order.indexOf(b.group)||(a.L??Infinity)-(b.L??Infinity)||a.phase-b.phase||
     (a.group==='main'&&a.phase===3&&b.phase===3?a.joinOrder-b.joinOrder:0)||(a.character||'').localeCompare(b.character||'')||a.def.data.priority-b.def.data.priority||a.index-b.index);
@@ -134,8 +136,10 @@ export function batchRows(rows,entryFor,worldOf){
       if(f.who!=='narr')cast.add(f.who);
       for(const a of f.visual?.actors??[])cast.add(a.who);
     }
-    return {id:r.id,order:i+1,group:r.group,C:metric('trigger-cycle','eq')??1,
-      P:L?worldOf(L)+1:null,L,endL,endP:endL?worldOf(endL)+1:null,
+    const C=metric('trigger-cycle','eq')??1;
+    const region=L=>!L?null:C===2?(c02RegionAt(L)?.index??-1)+1:worldOf(L)+1;
+    return {id:r.id,order:i+1,group:r.group,C,
+      P:region(L),L,endL,endP:region(endL),
       variable:r.group!=='main',cast:[...cast],content};
   });
 }

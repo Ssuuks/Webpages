@@ -47,7 +47,7 @@ import {ammoOpenOf,chapterUnlocks} from '../../assets/store.js';
 import {campaignCtx,campaignFacts} from '../ar-a01/fixtures.mjs';
 import {publishedCatalog} from '../../assets/app/catalog.js';
 import {narrativeSceneId} from '../../assets/domain/scene.js';
-import {c02NarrativeDefinitions} from '../../assets/catalog/c02-scenes.js';
+import {c02NarrativeDefinitions} from '../../assets/c02-scenes.js';
 test('actual settlement owner unlocks the next C02 level, pays once and never skips a region',()=>{
   let p=structuredClone(createProgress());
   p.maxL=116;p.endSeen=1;p.cycle=2;

@@ -26,7 +26,7 @@ const cleared=Object.fromEntries(Array.from({length:12},(_,i)=>[(i+1)*5,'direct'
 function context({late=true,full=false}={}){
  const progress=cp(createProgress()),defense=cp(createDefense()),roster=cp(createRoster());
  if(late){
-  progress.maxL=116;progress.cycle=2;
+  progress.maxL=116;progress.cycle=2;progress.endSeen=1;
   progress.cyc[2]={maxL:full?61:31,cur:30,stars:full?stars:{},best:{},fails:{},roll:{}};
   progress.endless.best=6;
   if(full)progress.stars=cp(stars);

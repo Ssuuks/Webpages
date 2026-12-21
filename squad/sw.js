@@ -201,7 +201,7 @@ const SHELL = [
   './assets/catalog/battle-variants.js',
   './assets/battle/product.js',
   './assets/mode/campaign.js', './assets/mode/defense.js', './assets/mode/endless.js',
-  './assets/c02.js', './assets/catalog/c02-scenes.js', './assets/catalog/c02-regions.generated.js', './assets/catalog/c02-vn.generated.js',
+  './assets/c02.js', './assets/c02-scenes.js', './assets/catalog/c02-regions.generated.js', './assets/catalog/c02-vn.generated.js',
   './assets/mode/chapter-stages.js', './assets/mode/c02-campaign.js',
   './assets/battle/campaign-session.js',
   './assets/battle/stage-routes.js',

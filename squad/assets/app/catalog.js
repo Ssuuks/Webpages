@@ -8,7 +8,7 @@ import {compileCatalog} from '../catalog/compile.js';
 import {walletSchemas,walletDefinitions} from '../catalog/wallet-data.js';
 import {rosterSchemas,rosterDefinitions} from '../catalog/roster-data.js';
 import {narrativeContracts} from '../catalog/narrative-data.js';
-import {c02NarrativeDefinitions} from '../catalog/c02-scenes.js';
+import {c02NarrativeDefinitions} from '../c02-scenes.js';
 import {productNarrativeDefinitions} from '../catalog/narrative-product.js';
 import {productIdentity} from '../persistence/envelope.js';
 
