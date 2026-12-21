@@ -559,7 +559,7 @@ function show(id) {
   if (mode !== 'play') { clearTimeout(arenaSpeechT); $('arenaSpeech').hidden = true; }   // 9-U2: 판 화면을 떠나면 경기장 말풍선을 거둔다
   townView.setActive(id === 'scrTown');
   renderVillageTabs(id, townSceneVisible);
-  const scrollId={scrResult:'resScroll',scrRaidRes:'rrScroll',scrPick:'pickScroll',scrSet:'setScroll',scrBackup:'bkScroll',scrNotes:'notesScroll'}[id];
+  const scrollId={scrResult:'resScroll',scrRaidRes:'rrScroll',scrPick:'pickScroll',scrRaid:'rdScroll',scrGuard:'gdScroll',scrFort:'ftScroll',scrSet:'setScroll',scrBackup:'bkScroll',scrNotes:'notesScroll'}[id];
   if(scrollId){
     if(id==='scrBackup'||id==='scrNotes')$(scrollId).scrollTop=0;
     trainingView.track($(scrollId));
@@ -874,6 +874,7 @@ function renderVillageTabs(id,inTown) {
   if(!inTown||presettled()||(id==='scrHero'&&heroPickFromCard))return;
   if(id==='scrLog'&&$('scrLog').querySelector('[data-back]').dataset.back==='set')return;
   if(id==='scrGuard'&&$('gdBack').dataset.back!=='title')return;
+  if(id==='scrFort'&&$('ftBack').dataset.back!=='title')return;
   if(id==='scrUpg'&&$('upgBack').dataset.back!=='title')return;
   const active=currentVillageTab(id);
   if(active==='daily')return;
@@ -1173,7 +1174,33 @@ async function settleSideRaid(how, expected, pick) {
   const o = r.value?.outcome || {};
   return { ok: true, ...o, news: newsOf(r) };
 }
+// Keep the selected section when a purchase refreshes the cards. Repair disappears once finished.
+function defensePanels(prefix) {
+  const tabs=$(prefix+'Tabs'), list=$(prefix+'Body'), scroll=$(prefix+'Scroll');
+  let current;
+  function sync(reset=false){
+    const sections=[...list.querySelectorAll('[data-section]')];
+    const buttons=[...tabs.querySelectorAll('button')];
+    for(const b of buttons)b.hidden=!sections.some(s=>s.dataset.section===b.dataset.panel);
+    tabs.hidden=!sections.length;
+    const next=(!reset&&buttons.find(b=>!b.hidden&&b.dataset.panel===current))||buttons.find(b=>!b.hidden);
+    if(reset||current!==next?.dataset.panel)scroll.scrollTop=0;
+    current=next?.dataset.panel;
+    for(const b of buttons)b.setAttribute('aria-pressed',String(b===next));
+    for(const s of sections)s.hidden=s.dataset.section!==current;
+  }
+  tabs.addEventListener('click',event=>{
+    const b=event.target.closest('button[data-panel]');
+    if(!b||b.hidden||current===b.dataset.panel)return;
+    current=b.dataset.panel;
+    scroll.scrollTop=0;
+    sync();
+    sfx.click();
+  });
+  return sync;
+}
 const raidView = createRaidView({
+  panels:defensePanels('gd'),
   data: () => data, defense: (c) => ownerAct('M03', c), notice: (c) => ownerAct('N03', c), settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   openFort: () => fortView.open('raid'),
@@ -1189,6 +1216,7 @@ async function purchaseFacility(id, expectedLv) {
   return { ok: true, ...(r.value?.outcome || {}) };
 }
 const fortView = createFortView({
+  panels:defensePanels('ft'),
   data: () => data, defense: (c) => ownerAct('M03', c), purchaseFacility, sfx, toast, compact, goTitle: () => goTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   start: (level, st, meta) => startRaid(level, st, meta),

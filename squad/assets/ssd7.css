@@ -743,3 +743,73 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrLog .sheet #logRaw{width:100%;height:120px;margin-top:8px}
 #scrLog.screen:not(.field-screen)>.sheet{background-image:linear-gradient(#07101fc9,#081224f0 55%),var(--product-assets-town-story-camp)}
 #scrLog .sheet .ssd-scroll .row #logClear{grid-column:auto}
+
+/* 밤 행렬 · 수비대 · 방어 시설 */
+:is(#scrRaid,#scrGuard,#scrFort).screen:not([hidden]){
+  padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));
+  background:#061324a6;color:#edf5ff
+}
+:is(#scrRaid,#scrGuard,#scrFort).screen>.sheet{
+  display:flex;flex-direction:column;overflow:hidden;width:min(100%,440px);height:100%;max-height:850px;
+  padding:12px;gap:8px;border-radius:15px;border:1px solid #577695;
+  background:linear-gradient(155deg,#1c334e,#0d1d34 64%);font-family:var(--ui-system-font);word-break:keep-all;overflow-wrap:anywhere
+}
+:is(#scrRaid,#scrGuard,#scrFort) .sheet>:not(.ld-list){flex:none}
+:is(#scrRaid,#scrGuard,#scrFort) .ssd-scroll>div{padding:3px}
+#scrRaid .sheet .raid-banner-art{margin:-12px -12px 0;min-height:clamp(75px,13dvh,118px);padding:0 10px}
+#scrRaid .raid-banner-copy{padding:8px 60px 9px 0}
+#scrRaid .raid-banner-copy h2{font:800 23px/1.2 var(--ui-system-font);color:#ffe099;margin:4px 0 0}
+#scrRaid .raid-banner-copy p{margin:0}
+#scrRaid .raid-banner-art .back{min-height:44px;color:white}
+#scrRaid .raid-readiness{margin:0;gap:5px}
+#scrRaid .raid-readiness div{padding:6px 2px;background:#102039;border-color:#3b5876}
+#scrRaid .raid-readiness span{color:#c8daed;font-size:12px}
+#scrRaid .raid-readiness b{font:750 18px/1.1 var(--ui-system-font);color:#ffe19b}
+#scrRaid .raid-threat{margin:0 0 8px;padding:0;background:none;border:0;color:#ecf4ff}
+#scrRaid .raid-threat p{margin:2px 0}
+#scrRaid .raid-action{padding:8px 10px;gap:3px 6px}
+#scrRaid .raid-action b{font:750 16px/1.3 var(--ui-system-font)}
+#scrRaid .raid-action small{font:500 13px/1.35 var(--ui-system-font)}
+#scrRaid .raid-action:not(.raid-action-direct),#scrRaid .raid-action:disabled{background:#152740;border-color:#45607c;color:#d4e3f4}
+#scrRaid .raid-action-direct:not(:disabled){background:linear-gradient(110deg,#ffe3a5,#e7b969)}
+#scrRaid .raid-detail{background:#0e1c31;border-color:#3b526b}
+#scrRaid .raid-detail summary{font-size:14px;color:#d2e6fa}
+#scrRaid .raid-shortcuts{margin:0}
+#scrRaid .raid-shortcuts button,.defense-sheet .defense-head button.btn{
+  font:700 14px/1.3 var(--ui-system-font);color:white;min-height:46px;background:#263e60;border:1px solid #617d9d;box-shadow:none;border-radius:8px
+}
+:is(#scrGuard,#scrFort) .defense-head{position:static;background:none;padding:0;margin:0;gap:2px;border:0}
+:is(#scrGuard,#scrFort) .defense-head h2{font:800 22px/1.25 var(--ui-system-font);color:#ffdf91;margin:0}
+.defense-wallet button[data-resource]{display:flex;align-items:center;gap:6px;min-height:44px;flex:1;justify-content:center;
+  background:#0c1b31;border:1px solid #415b76;border-radius:8px;font:700 14px/1.2 var(--ui-system-font);color:#ffdf91;padding:4px}
+.defense-tabs{display:flex;border-bottom:1px solid #48617b}
+.defense-tabs button{flex:1;min-width:0;min-height:44px;border:0;border-bottom:3px solid transparent;background:none;
+  padding:3px;color:#c9d9ee;font:700 15px/1.3 var(--ui-system-font)}
+.defense-tabs button[aria-pressed=true]{color:#9cddff;border-bottom-color:#91d6ff;background:#294563}
+:is(#scrGuard,#scrFort) .sheet .raid-line{padding:6px 8px;margin:0 0 8px;background:#10223b;border-left:3px solid #779dbf;color:#dceaf8}
+.defense-sheet .gd-sec{margin-top:8px}
+.defense-sheet .gd-sec h3{color:#ffdf91;font:750 16px/1.35 var(--ui-system-font)}
+.defense-sheet .gd-sec .upg{background:#172c47;border:1px solid #3f5975;border-radius:10px;padding:9px;gap:5px 8px}
+.defense-sheet .gd-sec .upg-head b{font:750 15px/1.35 var(--ui-system-font);color:#fff}
+.defense-sheet .gd-sec .upg-eff,.defense-sheet .gd-sec .muted{font:500 13px/1.4 var(--ui-system-font);color:#c7d9ed}
+.defense-sheet .gd-sec .buy{min-height:48px;font:700 14px/1.3 var(--ui-system-font);border-radius:8px}
+.defense-sheet .gd-sec .buy:disabled{background:#0e1f36;color:#c8daed;opacity:1;box-shadow:none;border:1px solid #526881}
+.defense-sheet .gd-bp{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.defense-sheet .gd-bp span{padding:8px;font-size:13px;border-radius:7px}
+.defense-sheet .gd-bp span.on::before{content:'✓ '}
+:is(#scrGuard,#scrFort) .village-tabs{display:block;margin:0;padding:0}
+:is(#scrGuard,#scrFort) .village-tabs[hidden],:is(#scrGuard,#scrFort) .village-tabs :is(b,.village-home){display:none}
+:is(#scrGuard,#scrFort) .village-tab-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+:is(#scrGuard,#scrFort) .village-tab-list button.btn.small[type]{
+  min-width:0;min-height:44px;padding:0;background:#102039;border:0;border-radius:6px;box-shadow:none;
+  font:650 13px/1.25 var(--ui-system-font);color:#c7d9ed;outline:0
+}
+:is(#scrGuard,#scrFort) .village-tab-list button.btn.small[aria-current="page"]{background:#33435b;color:#ffdf91;box-shadow:inset 0 -3px #ffda83}
+#ftBody .upg>:is(.muted,.defense-status){grid-column:1/-1;justify-self:start;margin:0}
+#ftBody [data-section="repair"] .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#ftBody .row2 button.btn{min-height:58px;min-width:0;border-radius:8px;box-shadow:none;border:1px solid #587897;
+  background:#284361;color:#edf6ff;font:700 14px/1.3 var(--ui-system-font);padding:5px}
+#ftBody .row2 button.primary:enabled,#ftBody .row2 button.primary:disabled+button:enabled{
+  background:linear-gradient(110deg,#ffe3a5,#e7b969);color:#352415;border-color:#f9e1aa}
+#ftBody .row2 button:disabled{background:#102039;color:#b0bfd2;opacity:1}
+.defense-sheet .gd-sec .muted{margin-top:6px}

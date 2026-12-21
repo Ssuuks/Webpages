@@ -1341,6 +1341,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <div><span>출전 병력</span><b id="rdReady"></b><small>명</small></div>
       <div><span>부상</span><b id="rdHurt"></b><small>명</small></div>
     </div>
+    <div class="ld-window ld-list"><div id="rdScroll" class="ssd-scroll"><div>
     <div class="raid-threat">
       <p id="rdWhat"></p>
       <p><span>유리한 대비</span> <b id="rdGood"></b></p>
@@ -1382,6 +1383,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <summary>자동 방어 확률 계산</summary>
       <p class="rd-calc" id="rdCalc"></p>
     </details>
+    </div></div></div>
     <div class="raid-shortcuts">
       <button id="rdBarracks" class="btn small">수비대 막사</button>
       <button id="rdFort" class="btn small">방어 시설</button>
@@ -1394,10 +1396,13 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <header class="defense-head">
       <h2 id="gdTitle">수비대 막사</h2>
       <button id="gdBack" class="btn small" data-back="title" data-focus>마을로</button>
-      <div class="defense-wallet"><span class="coinchip" id="gdCoins" role="img"></span><span class="partchip" id="gdParts"></span></div>
+      <div class="defense-wallet"><button type="button" class="coinchip" id="gdCoins" data-resource="coins" aria-expanded="false"></button><button type="button" class="partchip" id="gdParts" data-resource="parts" aria-expanded="false"></button></div>
     </header>
+    <div class="defense-tabs" id="gdTabs" role="group" aria-label="막사 항목"><button type="button" data-panel="team" aria-controls="gdBody">병력</button><button type="button" data-panel="units" aria-controls="gdBody">병과</button><button type="button" data-panel="kits" aria-controls="gdBody">장비</button><button type="button" data-panel="plans" aria-controls="gdBody">설계도</button></div>
+    <div class="ld-window ld-list"><div class="ssd-scroll" id="gdScroll"><div>
     <p class="raid-line" id="gdLine"></p>
     <div id="gdBody"></div>
+    </div></div></div>
   </div>
 </section>
 
@@ -1406,10 +1411,13 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <header class="defense-head">
       <h2 id="ftTitle">방어 시설</h2>
       <button id="ftBack" class="btn small" data-back="title" data-focus>마을로</button>
-      <div class="defense-wallet"><span class="coinchip" id="ftCoins" role="img"></span><span class="partchip" id="ftParts"></span></div>
+      <div class="defense-wallet"><button type="button" class="coinchip" id="ftCoins" data-resource="coins" aria-expanded="false"></button><button type="button" class="partchip" id="ftParts" data-resource="parts" aria-expanded="false"></button></div>
     </header>
+    <div class="defense-tabs" id="ftTabs" role="group" aria-label="시설 항목"><button type="button" data-panel="repair" aria-controls="ftBody">복구</button><button type="button" data-panel="base" aria-controls="ftBody">일반 시설</button><button type="button" data-panel="attack" aria-controls="ftBody">공격 시설</button></div>
+    <div class="ld-window ld-list"><div class="ssd-scroll" id="ftScroll"><div>
     <p class="raid-line" id="ftLine"></p>
     <div id="ftBody"></div>
+    </div></div></div>
   </div>
 </section>
 
