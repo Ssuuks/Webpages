@@ -41,8 +41,11 @@ with sync_playwright() as pw:
       await drain({kind:'after',safeVillage:true},'c01-return');
       await drain({kind:'ending',cycle:1},'c01-ending');
       await owner('M01',{type:'select-cycle',cycle:2});
+      const earlyCard={15:'c02p01_roadblock',16:'c02p02_relay',26:'c02p03_approach'};
       for(let L=1;L<=89;L++){
-        if([1,26,40,41,55,70,71].includes(L))await drain({kind:'card',cycle:2,L},'card-'+L);
+        if([1,15,16,26,40,41,55,70,71].includes(L))await drain({kind:'card',cycle:2,L},'card-'+L);
+        if(earlyCard[L]&&!a.game().scene.history['narrative-scene:'+earlyCard[L]]?.skipped)
+          throw Error('Missing authored card before sortie '+L);
         await win(2,L);
         if([15,25,40,55,70].includes(L))await drain({kind:'after',safeVillage:true},'return-'+L);
       }
@@ -92,5 +95,10 @@ with sync_playwright() as pw:
     assert p.evaluate("window.__squad.data.endSeen")==2
     assert p.evaluate("!!window.__squad.app.game().roster.members['mate:eutteum']")
     assert p.evaluate("!!window.__squad.app.game().roster.members['mate:click']")== (result['p']['stars']['90']==3)
-    print('PASS: actual L90 finale + visible trail state, N01 ending, durable grants.',result['p']['stars']['90'],result['n'])
+    p.reload(wait_until='domcontentloaded')
+    p.wait_for_function("window.__squad?.app.game()?.progress.endSeen===2")
+    assert p.evaluate("window.__squad.app.game().progress.cyc[2].maxL")==91
+    assert p.evaluate("!!window.__squad.app.game().roster.members['mate:eutteum']")
+    assert p.evaluate("!!window.__squad.app.game().roster.members['mate:click']")== (result['p']['stars']['90']==3)
+    print('PASS: actual L90, corrosion, N01 ending, both grant conditions and reload.',result['p']['stars']['90'],result['n'])
     assert not errors,errors

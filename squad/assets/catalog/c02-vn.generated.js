@@ -262,6 +262,48 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
+        "id": "c02p01_roadblock",
+        "title": "정류장 앞",
+        "phase": "preBoss",
+        "after": "c02p01_crossing",
+        "source": {
+          "path": "lore/SCENARIO.md",
+          "lines": [
+            1264
+          ]
+        },
+        "frames": [
+          {
+            "who": "narr",
+            "text": "우락이가 길을 막는다.",
+            "visual": {
+              "background": "p01-shuttle"
+            }
+          },
+          {
+            "who": "narr",
+            "text": "부대가 멈추면 방망이도 멈춘다.",
+            "visual": {
+              "background": "p01-shuttle"
+            }
+          },
+          {
+            "who": "narr",
+            "text": "한 사람이 뒤처진 쪽으로 우락이가 자꾸 고개를 돌린다.",
+            "visual": {
+              "background": "p01-shuttle"
+            }
+          },
+          {
+            "who": "narr",
+            "text": "뭉치는 그쪽으로 뛰어가 뒤처진 사람과 보폭을 맞춘다.",
+            "visual": {
+              "background": "p01-shuttle"
+            }
+          }
+        ]
+      },
+      {
         "id": "dawn2_1",
         "title": "기사님의 귀환",
         "phase": "postClear",
@@ -744,6 +786,48 @@ export const C02_PREVIEW_REGIONS = [
     ],
     "scenes": [
       {
+        "id": "c02p02_relay",
+        "title": "눈보라 속 응답",
+        "phase": "entry",
+        "after": "br_click_discover",
+        "source": {
+          "path": "lore/SCENARIO.md",
+          "lines": [
+            1303
+          ]
+        },
+        "frames": [
+          {
+            "who": "narr",
+            "text": "방울이 무전으로 한 구역씩 부른다.",
+            "visual": {
+              "background": "p02-watchtower"
+            }
+          },
+          {
+            "who": "narr",
+            "text": "한 번 답이 온 구역에서 또 목소리가 들린다.",
+            "visual": {
+              "background": "p02-watchtower"
+            }
+          },
+          {
+            "who": "narr",
+            "text": "먼저 대답한 생존자가 옆 사람에게 무전기를 돌리고 있다.",
+            "visual": {
+              "background": "p02-watchtower"
+            }
+          },
+          {
+            "who": "narr",
+            "text": "방울은 간단히 인원수만 받으려던 손을 내리고 한 명씩 끝까지 듣는다.",
+            "visual": {
+              "background": "p02-watchtower"
+            }
+          }
+        ]
+      },
+      {
         "id": "dawn2_2",
         "title": "대답이 돌아오는 점호",
         "phase": "postClear",
@@ -850,15 +934,14 @@ export const C02_PREVIEW_REGIONS = [
     ],
     "scenes": [
       {
-        "id": "c02p03_trace",
-        "title": "숲길 표식",
-        "phase": "preBoss",
+        "id": "c02p03_approach",
+        "title": "숲길 안내",
+        "phase": "entry",
         "after": "dawn2_2",
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1336,
-            1340
+            1336
           ]
         },
         "frames": [
@@ -903,7 +986,21 @@ export const C02_PREVIEW_REGIONS = [
                 }
               ]
             }
-          },
+          }
+        ]
+      },
+      {
+        "id": "c02p03_trace",
+        "title": "숲길 표식",
+        "phase": "preBoss",
+        "after": "dawn2_2",
+        "source": {
+          "path": "lore/SCENARIO.md",
+          "lines": [
+            1340
+          ]
+        },
+        "frames": [
           {
             "who": "sprite",
             "text": "이건 언니랑 내가 같이 새긴 거야.",

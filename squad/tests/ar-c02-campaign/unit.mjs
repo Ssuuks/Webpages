@@ -3,7 +3,7 @@ import test from 'node:test';
 import {C02_LEVELS,C02_REGIONS,c02RegionAt,c02ChaptersCleared,c02Playable} from '../../assets/c02.js';
 import {c02BalanceIds} from '../../assets/mode/c02-balance.js';
 import {prepareC02CampaignLevel,c02StageAt} from '../../assets/mode/c02-campaign.js';
-import {createCampaignSession,mainStoryLevel} from '../../assets/battle/campaign-session.js';
+import {createCampaignSession,mainStoryLevel,projectCampaignStage} from '../../assets/battle/campaign-session.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {newCampaignDisplay} from '../../assets/battle/campaign-view.js';
 import {prepareLevel} from '../../assets/core.js';
@@ -49,7 +49,7 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
 });
 
 test('C02 targeted tuning changes only declared encounters and preserves donor geometry',()=>{
-  const expected={40:60,41:76,44:79,85:110,90:115};
+  const expected={20:21,40:60,41:76,44:79,85:110,90:115};
   assert.deepEqual(c02BalanceIds,Object.keys(expected).map(L=>c02StageAt(+L).id));
   for(const [L,source] of Object.entries(expected)){
     const level=prepareC02CampaignLevel(+L),base=mainStoryLevel(prepareLevel(source,1));
@@ -57,7 +57,8 @@ test('C02 targeted tuning changes only declared encounters and preserves donor g
     assert.equal(level.arenaZ,base.arenaZ);
     assert.equal(level.foes.length,base.foes.length);
     assert.equal(level.rows.length,base.rows.length);
-    if(+L!==44)assert.ok(level.bossHp<base.bossHp);
+    if(+L===20)assert.equal(level.bossHp,base.bossHp);
+    else if(+L!==44)assert.ok(level.bossHp<base.bossHp);
     else assert.ok(level.foes.some((f,i)=>f.hp<base.foes[i].hp));
   }
   assert.equal(prepareLevel(110,1).bossHp,10596);
@@ -125,4 +126,14 @@ test('old cycle2 L60 never substitutes the parade skin on a reordered C02 stage'
   const {bossLookOf,PARADE_BOSS}=await import('../../assets/pix/bosses.js');
   assert.equal(bossLookOf({cyc:2,L:60},'city'),PARADE_BOSS);
   assert.notEqual(bossLookOf({cyc:2,L:60,mapId:'city'},'city'),PARADE_BOSS);
+});
+
+test('P02 frost subject is a single actual BR roadside foe, not more enemies or a C01 change',async()=>{
+  const base=mainStoryLevel(prepareLevel(21,1)), frost=prepareC02CampaignLevel(20);
+  assert.equal(base.foes.find(f=>f.id===4).elite,'toxic');
+  assert.deepEqual(frost.foes,base.foes.map(f=>f.id===4?{...f,elite:'ice'}:f));
+  const content=await createProductBattleContent();
+  const {stage}=projectCampaignStage(content,frost);
+  assert.equal(stage.foes.filter(f=>f.def==='bfoe:ice').length,1);
+  assert.ok(stage.foes.find(f=>f.def==='bfoe:ice').z<stage.arenaZ);
 });

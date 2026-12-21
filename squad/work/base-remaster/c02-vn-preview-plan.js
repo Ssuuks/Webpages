@@ -20,6 +20,12 @@ export const C02_VN_PLAN = {
       f('**현장.**','부대가 통로를 건너자 침식이 훨씬 짙고, 공원 안에 있을 리 없는 모래 고개의 정류장이 보인다.','narr','p01-shuttle'),
       f('**현장.**',2,'mungchi','p01-shuttle'),
     ]),
+    scene('c02p01_roadblock','정류장 앞','preBoss','c02p01_crossing','p01-shuttle',[
+      f('**결전 직전.**','우락이가 길을 막는다.','narr'),
+      f('**결전 직전.**','부대가 멈추면 방망이도 멈춘다.','narr'),
+      f('**결전 직전.**','한 사람이 뒤처진 쪽으로 우락이가 자꾸 고개를 돌린다.','narr'),
+      f('**결전 직전.**','뭉치는 그쪽으로 뛰어가 뒤처진 사람과 보폭을 맞춘다.','narr'),
+    ]),
     scene('dawn2_1','기사님의 귀환','postClear','c02p01_crossing','p01-shuttle',[
       f('**승리 뒤.**','보리가 숨을 확인하고 처치한다.','narr'),
       f('**승리 뒤.**','사람의 모습이 돌아오자 모루가 얼굴을 알아본다.','narr'),
@@ -40,6 +46,12 @@ export const C02_VN_PLAN = {
     ]),
   ]),
   'C02-P02': region('눈보라 기지','snow',10,[['frost','빙결탄'],['dispatch','파견']],[
+    scene('c02p02_relay','눈보라 속 응답','entry','br_click_discover','p02-watchtower',[
+      f('**진입.**','방울이 무전으로 한 구역씩 부른다.','narr'),
+      f('**진입.**','한 번 답이 온 구역에서 또 목소리가 들린다.','narr'),
+      f('**진입.**','먼저 대답한 생존자가 옆 사람에게 무전기를 돌리고 있다.','narr'),
+      f('**진입.**','방울은 간단히 인원수만 받으려던 손을 내리고 한 명씩 끝까지 듣는다.','narr'),
+    ]),
     scene('dawn2_2','대답이 돌아오는 점호','postClear','br_click_discover','p02-watchtower',[
       f('나비가 먼저 총을 내리고',0,'nabi'),
       f('3. 대표 대사 후보:',0,'bingsu'), f('3. 대표 대사 후보:',1,'penguin'),
@@ -49,8 +61,10 @@ export const C02_VN_PLAN = {
     ]),
   ]),
   'C02-P03': region('버섯 숲','forest',15,[['acid','부식탄'],['relics','원정 유물 소개']],[
-    scene('c02p03_trace','숲길 표식','preBoss','dawn2_2','p04-forest',[
+    scene('c02p03_approach','숲길 안내','entry','dawn2_2','p04-forest',[
       f('**숲길.**',0,'cat'), f('**숲길.**',1,'sprite'),
+    ]),
+    scene('c02p03_trace','숲길 표식','preBoss','dawn2_2','p04-forest',[
       f('**전투 직전 · 산림 초소.**',0,'sprite'),
       f('**전투 직전 · 산림 초소.**',1,'sprite'),
     ]),

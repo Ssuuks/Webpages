@@ -1,6 +1,7 @@
 // CD-BAL: targeted corrections for C02's imported routes; keys are stable C02
 // stage IDs. C01 generator/roads and Endless do not read this data.
 const TUNING=Object.freeze({
+  'C02-P02:5':{sourceLevel:21,substitute:{id:4,from:'toxic',to:'ice'}}, // One visible source for Woomteum's frost study; no extra foe.
   'C02-P03:15':{sourceLevel:60,bossHpMul:.68}, // L40: boss failure in both imperfect policies
   'C02-P04:1':{sourceLevel:76,bossHpMul:.73,par:440,gates:[{z:556,from:-190,to:85}]}, // L41: allow recovery after the forest boss
   'C02-P04:4':{sourceLevel:79,par:315,foes:{start:325,end:344,hpMul:.84},gates:[{z:64,from:-11,to:5}]}, // L44: avoid forcing losses before the dense wave
@@ -22,6 +23,12 @@ export function tuneC02Stage(level){
     const cell=matches[0],delta=to-from;
     cell.v=to;
     for(const field of ['v0','cap','cap0'])if(Number.isFinite(cell[field]))cell[field]+=delta;
+  }
+  if(tune.substitute){
+    const {id,from,to}=tune.substitute;
+    const found=out.foes.filter(f=>f.id===id&&f.elite===from&&f.z<out.arenaZ);
+    if(found.length!==1)throw new Error('Unexpected road foe for '+level.stageId);
+    found[0].elite=to;
   }
   if(tune.foes){
     const {start,end,hpMul}=tune.foes;

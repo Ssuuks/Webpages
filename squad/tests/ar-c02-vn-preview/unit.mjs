@@ -126,3 +126,17 @@ test('departure and boss approach land before their battles; pending extra confe
   assert.equal(publishedCatalog.require('narrative-scene','narrative-scene:deulkkak').data.trigger,'after');
   assert.doesNotMatch(text('chief56'),/나는 아니라고 안 했어/);
 });
+
+test('early field beats are chapter cards, without adding hard dependencies to later outcomes',()=>{
+  for(const [id,L] of [['c02p01_roadblock',15],['c02p02_relay',16],['c02p03_approach',26],['c02p03_trace',40]]){
+    const {data}=publishedCatalog.require('narrative-scene','narrative-scene:'+id);
+    assert.equal(data.trigger,'card');
+    assert.deepEqual(data.condition.children.slice(0,2).map(x=>x.value),[2,L]);
+  }
+  assert.equal(byId('dawn2_1').after,'c02p01_crossing');
+  assert.equal(byId('dawn2_2').after,'br_click_discover');
+  assert.equal(byId('c02p03_trace').after,'dawn2_2');
+  assert.doesNotMatch(text('c02p02_relay'),/빙수|대장님/);
+  assert.match(text('c02p03_approach'),/따라오세요/);
+  assert.doesNotMatch(text('c02p03_trace'),/따라오세요/);
+});

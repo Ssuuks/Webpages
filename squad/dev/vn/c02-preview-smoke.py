@@ -38,6 +38,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
                 page.locator('#region').select_option('C02-P04')
                 expect(page.locator('#rewards')).to_contain_text('작렬탄')
                 expect(page.locator('#rewards')).not_to_contain_text('전격탄')
+                for scene, line in [('c02p01_roadblock','우락이가 길을 막는다.'), ('c02p02_relay','방울이 무전으로 한 구역씩 부른다.'), ('c02p03_approach','어디서 확인')]:
+                    page.goto(base + '?chapter=c02&scene=' + scene, wait_until='domcontentloaded')
+                    expect(page.locator('#storyVN')).to_contain_text(line)
                 page.goto(base+'?chapter=c02&scene=lastline', wait_until='domcontentloaded')
                 expect(page.locator('#storyVN')).to_be_visible()
                 expect(page.locator('#storyVN')).to_contain_text('한 장 더 있어요')
