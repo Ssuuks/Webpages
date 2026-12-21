@@ -3202,6 +3202,26 @@ function pickSummary(picks) {
   const rank = (p) => order.indexOf(p.split(':')[0]);
   return [...n.keys()].sort((a, b) => rank(a) - rank(b)).map((p) => nb(n.get(p) > 1 ? `${name(p)} ${n.get(p)}번` : name(p))).join(' · ');
 }
+// 카드 본문은 두 줄로 요약하고, 수치·등급·부가 효과 원문은 아이콘에서 확인한다.
+function pickSummaryText(info,t,syn){
+  const gun=info.k==='gun'&&bldOf(s);
+  const combos=(info.combos||[]).filter(id=>COMBOS[id]);
+  const synergy=combos.map(id=>COMBOS[id].name+': '+comboText(id,!!bldOf(s))).join(' · ');
+  const rank=t.n>=2?RARITY[Math.min(3,t.n)]+(bldOf(s)?'':' +'+t.n):'';
+  const kind=gun?'총 강화':t.kind;
+  const change=[!gun&&t.lead,t.from&&t.from+' →',t.to].filter(Boolean).join(' ');
+  const limit=gun?[rank,t.det].filter(Boolean).join(' · '):[rank,(syn||combos.length)?'시너지':t.tribe].filter(Boolean).join(' · ');
+  const title=[kind,change,limit].filter(Boolean).join(' · ');
+  const full=[t.delta,!gun&&t.det,t.cost&&'대신 '+t.cost,synergy&&'시너지 '+synergy].filter(Boolean).join('\n');
+  const role=info.k==='unit'&&!info.from&&bldOf(s)&&{
+    flame:'좀비가 몰리는 곳에 불 지대 생성',rocket:'벽 우선 공격 후 무리 폭격',
+    sniper:'독침 좀비·거구 우선 저격',medic:'좀비·보스에게 잃은 병사 회복'
+  }[info.u];
+  const description=role?role+'\n'+statOf('unit',info.u,info.to)
+    :gun?`총알 피해 ×${WEAPON[info.from]} → ×${WEAPON[info.to]}`
+    :[t.delta,t.det].filter(Boolean).join(' · ');
+  return {kind,change,limit,title,full,description};
+}
 function renderPick() {
   pickDrop = null;
   $('pickGain').hidden = true; $('scrPick').classList.remove('drop');   // 52절: 바꿀 탄 효과 고르기에서 돌아오면
@@ -3237,55 +3257,38 @@ function renderPick() {
     const ic = document.createElement('span');
     ic.className = 'pick-ic';
     if (T.icon) ic.appendChild(iconEl(T.icon, 3)); else { const d = document.createElement('i'); d.className = 'pick-bullet'; ic.appendChild(d); }
-    const body = document.createElement('span');
-    body.className = 'pick-body';
-    const kind = document.createElement('span');
-    kind.className = 'pick-kind';
-    kind.textContent = T.kind;
-    // 등급(개편 판 — 희귀·전설): 한 번에 오르는 레벨 수
-    if (T.tribe) { const tb = document.createElement('span'); tb.className = 'relic-tribe'; tb.textContent = T.tribe; kind.appendChild(tb); }   // 유물 갈래(24절)
-    if (T.n >= 2) { const rk = document.createElement('span'); rk.className = 'pick-rank'; rk.textContent = bldOf(s) ? `${RARITY[Math.min(3, T.n)]} 강화` : `${RARITY[Math.min(3, T.n)]} +${T.n}`; kind.appendChild(rk); }   // 개편 판: 등급은 레벨 수가 아니라 강화(레벨은 늘 +1)
-    const chg = document.createElement('span');
-    chg.className = 'pick-chg';
-    if (T.lead) chg.append(T.lead + ' ');
-    if (T.from) chg.append(T.from, ' → ');
-    const to = document.createElement('em');
-    to.textContent = T.to;
-    chg.appendChild(to);
-    const det = document.createElement('span');
-    det.className = 'pick-det';
-    det.textContent = T.det;
-    body.append(kind, chg);
-    if (T.delta) { const dl = document.createElement('span'); dl.className = 'pick-delta'; dl.textContent = T.delta; body.appendChild(dl); }   // 개편 판: 지금 → 고르면(숫자)
-    body.appendChild(det);
-    // 유물의 대신 쪽(있을 때만): 좋은 점 아래 붉은 줄 — 고르기 전에 무엇을 내주는지
-    if (T.cost) {
-      const cs = document.createElement('span');
-      cs.className = 'pick-cost';
-      cs.textContent = `대신 ${T.cost}`;
-      body.appendChild(cs);
-    }
-    // 시너지를 켜는 카드(2단계, 3구간 보스 뒤부터 — core가 syn 표시): 테두리는 등급 전용이라(23.6) 연결 배지(도트 고리) + 켜지는 시너지 한 줄(이름: 규칙)
-    const cb = (info.combos || []).filter((id) => COMBOS[id]);
-    let synText = '';
-    if (c.syn || cb.length) {
-      b.classList.add('syn');
-      const bd = document.createElement('span');
-      bd.className = 'syn-badge';
-      bd.append(iconEl('link', 2), '시너지');
-      b.appendChild(bd);
-      if (cb.length) {
-        const syn = document.createElement('span');
-        syn.className = 'pick-syn';
-        synText = cb.map((id) => `${COMBOS[id].name}: ${comboText(id, !!bldOf(s))}`).join(' · ');
-        syn.textContent = `시너지 ${synText}`;
-        body.appendChild(syn);
-      }
-    }
-    b.append(ic, body);
-    if (FINE) { const k = document.createElement('kbd'); k.className = 'pick-key'; k.textContent = i + 1; b.appendChild(k); }
-    b.setAttribute('aria-label', `${i + 1}번 ${T.kind}: ${chg.textContent}. ${T.delta ? T.delta + '. ' : ''}${T.det}${T.cost ? `. 대신 ${T.cost}` : ''}${synText ? `. 시너지 ${synText}` : ''}`);
-    list.appendChild(b);
+    const view=pickSummaryText(info,T,c.syn);
+    const body=document.createElement('span');
+    body.className='pick-body';
+    const header=document.createElement('span');
+    header.className='pick-heading';
+    const text=(parent,cls,value)=>{
+      if(!value)return;
+      const node=document.createElement('span');
+      node.className=cls;node.textContent=value;parent.append(node);
+    };
+    text(header,'pick-kind',view.kind);
+    text(header,'pick-chg',view.change);
+    text(header,'pick-limit',view.limit);
+    body.append(header);
+    text(body,'pick-det',view.description);
+    text(body,'pick-cost',T.cost&&'대신 '+T.cost);
+    b.append(ic,body);
+    if(FINE)text(b,'pick-key',String(i+1));
+    b.setAttribute('aria-label',`${i+1}번 ${view.title}. ${view.full}`);
+    const row=document.createElement('div');
+    row.className='pick-option';
+    const help=document.createElement('button');
+    help.type='button';help.className='pick-info';
+    help.setAttribute('aria-label',view.title+' 상세 설명');
+    help.setAttribute('aria-haspopup','dialog');
+    help.addEventListener('click',()=>{
+      if(mode!=='pick'||modalOpen())return;
+      pickArm=null;
+      notice(view.title,view.full,[{label:'닫기',primary:true,fn:()=>help.focus({preventScroll:true})}]);
+      $('noticeBtns').firstElementChild.dataset.pickClose='';
+    });
+    row.append(b,help);list.append(row);
   });
   $('pickNext').textContent = `다음: ${segToast(s.endless.seg + 1)}${bldOf(s) ? ` · 적정 ${fmtN(trimT(s.endless.seg))}명` : ''}`;   // 71절: 다음 구간 적정 병력(넘친 병력은 보스를 잡을 때 코인으로)
   const nextBoss = 'bboss:' + BIOMES[segInfo(s.endless.seg+1).biome].id;
@@ -3369,7 +3372,7 @@ function openPick() {
   armHistory();
 }
 function markPickSel() {
-  const cards = $('pickList').children;
+  const cards = $('pickList').querySelectorAll('.pick-card');
   for (let i = 0; i < cards.length; i++) cards[i].classList.toggle('sel', i === pickSel);
   if (cards[pickSel]) {
     cards[pickSel].focus({ preventScroll: true });
@@ -3378,10 +3381,15 @@ function markPickSel() {
 }
 /* 글쇠: 1·2·3 바로 고르기, ←/→(↑/↓) 옮기고 Enter·Space로 고르기, Esc는 일시정지. 누르고 있던 글쇠(반복)와 뜬 직후는 무시 */
 function pickKey(e) {
+  if(!$('scrNotice').hidden){
+    if(e.key==='Escape')$('noticeBtns').querySelector('[data-pick-close]')?.click();
+    return;
+  }
+  if(e.target?.classList?.contains('pick-info')&&(e.key==='Enter'||e.key===' '))return;
   if (e.key === 'Escape' || e.code === 'KeyP') { pause(); return; }
   if (restOn()) { if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') { e.preventDefault(); if (!e.repeat) closeRest(); } return; }   // 93절: 정비 보고가 떠 있으면 넘기기만
   if (e.code === 'KeyR' && !e.repeat) { e.preventDefault(); rerollPick(); return; }
-  const cards = $('pickList').children;
+  const cards = $('pickList').querySelectorAll('.pick-card');
   const n = cards.length;
   const d = /^(?:Digit|Numpad)([1-9])$/.exec(e.code || '');
   const k = d ? +d[1] : /^[1-9]$/.test(e.key) ? +e.key : 0;
@@ -3501,7 +3509,7 @@ function choosePick(i, drop, expected=brFor(s)?.offerToken()) {
   const list = $('pickList');
   list.addEventListener('pointerdown', (e) => {
     const b = e.target.closest && e.target.closest('.pick-card');
-    if (!b || mode !== 'pick' || e.button > 0) return;   // 오른쪽·가운데 단추로는 고르지 않는다(되돌릴 수 없는 선택)
+    if (!b || mode !== 'pick' || e.button > 0 || modalOpen()) return;   // 오른쪽·가운데 단추로는 고르지 않는다(되돌릴 수 없는 선택)
     if (performance.now() - pickAt < PICK_GRACE) { pickArm = null; return; }
     pickArm = { id: e.pointerId, i: Number(b.dataset.i), offer:brFor(s)?.offerToken(), y:e.clientY, top:$('pickScroll').scrollTop };
     b.classList.add('press');
@@ -3510,7 +3518,7 @@ function choosePick(i, drop, expected=brFor(s)?.offerToken()) {
     const arm = pickArm;
     if (!arm || arm.id !== e.pointerId) return;
     pickArm = null;
-    for (const c of list.children) c.classList.remove('press');
+    for (const c of list.querySelectorAll('.press')) c.classList.remove('press');
     if (!ok || mode !== 'pick' || arm.offer!==brFor(s)?.offerToken()) return;
     if (Math.abs(e.clientY-arm.y)>10 || $('pickScroll').scrollTop!==arm.top) return;
     // 터치는 누른 카드에 붙잡혀(암묵적 캡처) 뗀 자리의 카드를 따로 찾는다 — 다른 카드로 미끄러져 뗐으면 고르지 않는다
