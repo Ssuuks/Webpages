@@ -1,3 +1,4 @@
+import {c02Playable} from '../c02.js';
 // AR-I-M01: owner-only progress state; no balance, roster, receipts or storage.
 import {cycLevels,endedCycles,maxCycle,totalStars,allStars,learnedOf,endlessUnlocks,chapterUnlocks} from '../store.js';
 import {CARD} from '../core.js';
@@ -33,4 +34,4 @@ export function reduceProgress(p,command){
   }else return reject('UNKNOWN_COMMAND');
   return deepFreeze({ok:true,progress:next});
 }
-export const levelValid=(p,c,L)=>positive(c)&&c<=maxCycle(p)&&positive(L)&&L<=cycLevels(c)&&L<=cycleProgress(p,c).maxL;
+export const levelValid=(p,c,L)=>positive(c)&&c<=maxCycle(p)&&positive(L)&&L<=cycLevels(c)&&(c!==2||p.endSeen>=1&&c02Playable(L))&&L<=cycleProgress(p,c).maxL;

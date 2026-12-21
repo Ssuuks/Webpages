@@ -31,7 +31,7 @@ function whereValid(w,d){
   if(!record(w))return false;
   switch(w.kind){
     case 'first':case 'after':return true;
-    case 'card':return positive(w.cycle)&&w.cycle<=maxCycle(d)&&positive(w.L)&&w.L<=cycLevels(w.cycle)&&w.L<=(w.cycle===1?d.maxL:d.cyc?.[w.cycle]?.maxL??1);
+    case 'card':return (w.cycle!==2||d.endSeen>=1)&&positive(w.cycle)&&w.cycle<=maxCycle(d)&&positive(w.L)&&w.L<=cycLevels(w.cycle)&&w.L<=(w.cycle===1?d.maxL:d.cyc?.[w.cycle]?.maxL??1);
     case 'ending':return positive(w.cycle)&&w.cycle<=endedCycles(d);
     case 'event':return token(w.event);
     default:return false;

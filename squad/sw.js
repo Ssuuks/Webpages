@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.119.3';
+const VERSION = 'squad-v2.120.0';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/product-brand-art.generated.css',
@@ -201,6 +201,8 @@ const SHELL = [
   './assets/catalog/battle-variants.js',
   './assets/battle/product.js',
   './assets/mode/campaign.js', './assets/mode/defense.js', './assets/mode/endless.js',
+  './assets/c02.js', './assets/catalog/c02-scenes.js', './assets/catalog/c02-regions.generated.js', './assets/catalog/c02-vn.generated.js',
+  './assets/mode/chapter-stages.js', './assets/mode/c02-campaign.js',
   './assets/battle/campaign-session.js',
   './assets/battle/stage-routes.js',
   './assets/battle/campaign-view.js', './assets/battle/drag-input.js',

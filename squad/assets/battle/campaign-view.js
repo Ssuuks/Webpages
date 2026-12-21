@@ -4,7 +4,7 @@ import {DT} from '../kernel/contracts.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
 
-export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo,mapId}={}){
+export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo,mapId=level.mapId}={}){
   const out={
     L:level.L,t:0,tick:0,phase:'run',endT:0,cause:'',speed:level.speed,arenaZ:level.arenaZ,stopZ:level.arenaZ+6,
     fireLv:fire,params:level.params,squad:{x:0,z:0,vx:0,vz:level.speed,n:0,peak:0,sp:[],tier:0,pool:0},

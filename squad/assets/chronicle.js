@@ -1,3 +1,4 @@
+import {c02RegionAt} from './c02.js';
 /* 이야기 셈(STORY.md 3.4 · 6.4 · 9 · 10.4 — PLAN.md 단계 2). DOM 없이 셈만 — 글은 story.js, 화면은 storyview.js.
    장면이 '지금 나올 차례인가'는 저장에서 셈한다(본 장면 story.seen에 없고, 때가 지났으면 차례). 그래서 탭을 닫아도 다음 기회에 이어서 나온다.
    주민 명부는 저장한 것이 '그 레벨을 처음 깬 대장'(roll) 하나뿐이고 이름 · 곳 · 침식 단계 · 깨운 길 · 맡은 일 · 한 줄은 시드(회차 · 레벨)로 셈한다 — 같은 저장에서 늘 같다.
@@ -8,7 +9,7 @@ import { MATES, BIOMES, bossNameOf, biomeOf, BOSS_PAT, MATE_IDS } from './roster
 import { levelTag } from './core.js';
 import { firstRaidSafeReturn } from './guard.js';
 import { isAway } from './mates.js';
-import { worldOf, worldEnd, isWorldEnd, isWorldStart, C1_LEVELS, c1BossDef, isKingBossDef, midBossLabel } from './c1.js';
+import { levelAt, worldOf, worldEnd, isWorldEnd, isWorldStart, C1_LEVELS, c1BossDef, isKingBossDef, midBossLabel } from './c1.js';
 
 const BY_ID = new Map(SCENES.map((s) => [s.id, s]));
 export const sceneById = (id) => BY_ID.get(id) || null;
@@ -92,10 +93,19 @@ export function linesOf(sc, d = null) {
 export const tapeNoisy = (d, n) => !!(TAPES[n] && TAPES[n].noise) && chapterEnds(d) < 3;
 
 /* ---------- 2회차 엔딩 · 진보스 · 경기장(9-E1) ---------- */
-export function nightBoss(cycle, L) { return !!NIGHT_BOSS.name && cycle === 2 && L === 60; }
+export function nightBoss() { return false; } // Old L60 Goum encounter is not a C02 boss.
 export function bossBand(cycle, L, tag = '', def = null, outsideCampaign = false) {
   // The live boss ID and the authored C1 encounter identify the form; the
   // difficulty tag still controls stage rules, not the character's name.
+  if(cycle===2&&!outsideCampaign){
+    const region=c02RegionAt(L);
+    if(!region)return null;
+    const id=def??(L===region.end?'bboss:'+region.mapId:c1BossDef(levelAt(BIOMES.findIndex(b=>b.id===region.mapId),1),1));
+    const mid=midBossLabel(id);
+    if(mid)return {name:mid,kind:'중간보스',title:'지역 수문장',line:''};
+    if(L===region.end&&region.mapId==='park')return {name:'마지막 퍼레이드 차',title:'전투 준비 중',line:''};
+    return BIOMES.find(b=>b.id===region.mapId)?.boss??null;
+  }
   const authored = outsideCampaign ? null : c1BossDef(L,cycle);
   const isC1 = authored !== null && (def === null || def === authored);
   const mid = midBossLabel(isC1 ? authored : def);

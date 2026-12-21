@@ -107,7 +107,7 @@ test('deck ownership, dispatch, capacity, removal, switching leader, free unlock
   assert.equal(doIt(s,{...late,away:[fox]},mk('toggle-support',fox)).code,'AWAY');
   s=must(doIt(s,late,mk('toggle-support',fox))).roster;
   assert.equal(doIt(s,late,mk('toggle-support',b)).code,'FULL');
-  const f={...late,cycle2MaxLevel:11};
+  const f={...late,cycle2MaxLevel:16};
   assert.equal(supportSlotCount(catalog,s,f),2);
   const a=must(doIt(s,f,{type:'buy-slot'},wallet({[coin]:8000})));
   assert.equal(a.roster.ownedSlots,3);assert.equal(value(a.wallet,coin),0);
@@ -120,9 +120,9 @@ test('loadout projection with level stats, thresholds, arsenal, and endless-only
   s.upgrades.start=2;s.upgrades.fire=5;s.upgrades.coin=1;s.finals.coin=2;
   const f={...late,stars:0,cycle2MaxLevel:21};
   assert.equal(projectLoadout(catalog,s,f,{mode:'campaign',level:2}).hero,null);
-  const a=must(doIt(s,f,mk('set-ammo','roster-ammo:shock',{mode:'endless'})));
+  const a=must(doIt(s,{...f,stars:130},mk('set-ammo','roster-ammo:shock',{mode:'endless'})));
   assert.equal(doIt(s,f,mk('set-ammo','roster-ammo:shock',{mode:'campaign'})).code,'LOCKED');
-  const e=projectLoadout(catalog,a.roster,f,{mode:'endless'});
+  const e=projectLoadout(catalog,a.roster,{...f,stars:130},{mode:'endless'});
   assert.deepEqual(e.deck,[m,fox]);assert.equal(e.hero.kitId,'lead-kit:mungchi');
   assert.equal(e.hero.startingChargeFloor,0.5);assert.equal(e.hero.cooldownMultiplier,0.85);
   assert.equal(e.supports[0].level,6);assert.equal(e.start,16);assert.equal(e.fire,5);
@@ -237,7 +237,7 @@ test('review: P01 CAS retry reuses draws; committed summon rejected after replen
   assert.equal((await repo.read()).envelope.game.wallet.balances[parts],100);
 });
 
-test('acid ignores C1 stars and stays endless-only after C2-P04 entry',()=>{
+test('acid ignores C1 stars and opens in both modes after C02-P03',()=>{
   const id='roster-ammo:acid', d=defaults(), s=structuredClone(createRoster());
   s.gear.endless=id; d.ammo.selE='acid';
   d.stars=Object.fromEntries(Array.from({length:115},(_,i)=>[i+1,3]));
@@ -248,16 +248,16 @@ test('acid ignores C1 stars and stays endless-only after C2-P04 entry',()=>{
     assert.equal(p.ammo,want?id:null);
     assert.equal(p.ammoAvailable.includes(id),want);
     assert.equal(doIt(s,f,mk('set-ammo',id,{mode:'endless'})).ok,want);
-    assert.equal(doIt(s,f,mk('set-ammo',id,{mode:'campaign'})).ok,false);
+    assert.equal(doIt(s,f,mk('set-ammo',id,{mode:'campaign'})).ok,want);
   }
   check(false);
   d.maxL=116; check(false);
-  d.cycle=2; d.cyc[2]={maxL:30,stars:{}}; check(false);
-  d.cyc[2].maxL=31; check(true);
+  d.cycle=2; d.cyc[2]={maxL:40,stars:{}}; check(false);
+  d.cyc[2].maxL=41; check(true);
   d.cycle=1; check(true);
 });
 
-test('pierce waits for C2-P01 in store, roster commands and stale loadout selections',()=>{
+test('pierce unlocks at the C01 ending acknowledgement in store, roster commands and stale loadout selections',()=>{
   const id='roster-ammo:pierce', d=defaults(), s=structuredClone(createRoster());
   s.gear.campaign=id;s.gear.endless=id;
   d.ammo.sel='pierce';d.ammo.selE='pierce';
@@ -275,6 +275,7 @@ test('pierce waits for C2-P01 in store, roster commands and stale loadout select
   check(false,facts({stars:345}));
   d.maxL=116;
   check(false,facts({maxLevel:116,endedCycles:1,stars:345}));
+  d.endSeen=1; check(true,facts({maxLevel:116,endedCycles:1,endSeen:1,stars:0}));
   d.cycle=2;
   check(true,facts({maxLevel:116,endedCycles:1,currentCycle:2,stars:0}));
   d.cycle=1;d.cyc[2]={maxL:2,stars:{1:1}};

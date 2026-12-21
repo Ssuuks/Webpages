@@ -25,15 +25,8 @@ export function battleBossSample(mapId){
   throw Error('재사용할 네임드 보스 미연결: '+mapId);
 }
 
-import {chapterStageCandidates} from '../assets/mode/chapter-stages.js';
-import {C02_PREVIEW_REGIONS} from './c02-vn.generated.js';
-
-let offset=0;
-export const C02_STAGE_CANDIDATES=Object.freeze(C02_PREVIEW_REGIONS.flatMap(region=>{
-  const rows=chapterStageCandidates(region,offset);
-  offset+=rows.length;
-  return rows;
-}));
+import {C02_STAGES as C02_STAGE_CANDIDATES} from '../assets/mode/c02-campaign.js';
+export {C02_STAGE_CANDIDATES};
 const candidatesById=new Map(C02_STAGE_CANDIDATES.map(row=>[row.id,row]));
 export function c02StageCandidate(stageId){
   const row=candidatesById.get(stageId);

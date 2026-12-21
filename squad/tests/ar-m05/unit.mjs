@@ -222,7 +222,8 @@ test('M05 native terminal fact projection, G01 settlement and M01 command',()=>{
  delete data.a.treasure;assert.equal(questFactsFromBattle(result,key=>data[key]).treasure,undefined);
 });
 test('M05 research unlock/notes/choice, free switch, rounding, M02 signals and duplicate receipt',()=>{
- const ctx=context(),w=wallet(),state=cp(createVillage());
+ const normal=context();
+ const ctx={...normal,progress:{...normal.progress,cyc:{...normal.progress.cyc,2:{...normal.progress.cyc[2],maxL:71}}}},w=wallet(),state=cp(createVillage());
  state.quest=Object.fromEntries(Array.from({length:55},(_,i)=>[i+1,1]));
  assert.equal(reduceVillage(createVillage(),ctx,{type:'choose-research',row:5,id:'coin'},port(w)).ok,false);
  assert.equal(reduceVillage(state,ctx,{type:'choose-research',row:0,id:'coin'},port(w)).ok,false);

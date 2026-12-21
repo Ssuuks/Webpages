@@ -1,3 +1,4 @@
+import {c02RegionAt} from './c02.js';
 /* 동료 · 덱 · 성 · 신호 · 공명 · 무전탑 호출(STORY.md 4 · 5 · 8.3 — PLAN.md 단계 3). DOM 없는 셈만 — 화면은 matesview.js.
    저장 칸: d.mates[id] = { lv, star, sig, res } · d.deck = { lead, sup } · d.parts · d.call = { pity, pick, packDay, packN } (store.js가 채운다).
    뽑기 난수는 판 밖(rnd 함수를 받는다) — 판의 결정성과 상관없다. 확률은 화면에 그대로 적는다 */
@@ -9,7 +10,7 @@ import { recordAcquisition } from './brstate.js';
 
 /* 현재 캠페인 보상 계약(B11). 측정을 위한 추출이며 지급 조건/수치 변경 없음. */
 export const campaignParts = ({ paid, won, cycle, L, prevStars }) =>
-  paid && won && cycle >= 2 && L % 10 === 0 && !prevStars ? CALL.egg : 0;   // 2회차부터는 10판 장 그대로
+  paid && won && cycle >= 2 && (cycle===2?c02RegionAt(L)?.end===L:L%10===0) && !prevStars ? CALL.egg : 0;   // 2회차부터는 10판 장 그대로
 
 export const mateOf = (d, id) => (d.mates && d.mates[id]) || null;
 export const joined = (d, id) => !!mateOf(d, id);

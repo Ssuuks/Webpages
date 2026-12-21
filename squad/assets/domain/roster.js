@@ -1,3 +1,4 @@
+import {c02WorldUnlocks,c02AmmoUnlocked} from '../c02.js';
 import { ValidationError, requireCount, requireUint32 } from '../kernel/contracts.js';
 import { createRng, rand, snapshotRng, restoreRng } from '../kernel/rng.js';
 
@@ -35,8 +36,7 @@ export function createRoster() {
     ownedSlots:1,gear:{campaign:null,endless:null,gun:null},
     call:{pity:0,packDay:null,packCount:0},firstSignal:{}});
 }
-const chapter=f=>Math.min(5,Math.floor(Math.max(0,f.cycle2MaxLevel-1)/10));
-export const supportSlotCount=(c,s,f)=>Math.max(s.ownedSlots,...rulesOf(c).chapters.slice(0,chapter(f)));
+export const supportSlotCount=(c,s,f)=>Math.max(s.ownedSlots,c02WorldUnlocks(f.cycle2MaxLevel).slots);
 const supportsOpen=f=>f.endedCycles>=1;
 const stage=f=>f.endedCycles<1?1:f.endedCycles>=2?4:f.perfectCycle?3:2;
 const heroCap=l=>Math.min(5,2+worldOf(l));   // BT-C: 지역마다 +1(roster.heroCap과 같다)
@@ -79,9 +79,10 @@ export function summonOdds(c) {
 }
 export function ammoUnlocked(c,id,f,endless=false) {
   const a=stable(id,'roster-ammo')?c.get('roster-ammo',id)?.data:null;
-  if (!a || (!endless && a.endlessOnly)) return false;
+  if (!a) return false;
   const key=id.slice('roster-ammo:'.length);
-  return ammoUnlockRegion(key) ? regionAmmoUnlocked(key,f) : f.stars>=a.stars||a.chapter>0&&chapter(f)>=a.chapter;
+  if(!endless&&a.endlessOnly&&!(['acid','shock'].includes(key)&&c02AmmoUnlocked(key,f.cycle2MaxLevel)))return false;
+  return ammoUnlockRegion(key) ? regionAmmoUnlocked(key,f) : f.stars>=a.stars||c02AmmoUnlocked(key,f.cycle2MaxLevel);
 }
 export function gunUnlocked(c,id,f) {
   const g=stable(id,'roster-gun')?c.get('roster-gun',id)?.data:null;

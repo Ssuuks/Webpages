@@ -4,6 +4,7 @@ import test from 'node:test';
 import {C02_PREVIEW_REGIONS as regions} from '../../testlab/c02-vn.generated.js';
 import {compileC02Preview,renderC02Preview} from '../../tools/build-c02-vn.mjs';
 import {C02_VN_PLAN} from '../../work/base-remaster/c02-vn-preview-plan.js';
+import {productNarrativeDefinitions} from '../../assets/catalog/narrative-product.js';
 import {publishedCatalog} from '../../assets/app/catalog.js';
 
 const scenes=regions.flatMap(r=>r.scenes);
@@ -12,11 +13,11 @@ const text=id=>byId(id).frames.map(f=>f.text).join(' ');
 test('C02 preview is sourced, region-local, and separate from the C01 shipping catalog',()=>{
   assert.deepEqual(regions.map(r=>r.mapId),['desert','snow','forest','lava','city','park']);
   assert.deepEqual(regions.map(r=>r.provisionalStageCount),[15,10,15,15,15,20]);
-  assert.equal(readFileSync(new URL('../../testlab/c02-vn.generated.js',import.meta.url),'utf8'),renderC02Preview());
+  assert.equal(readFileSync(new URL('../../assets/catalog/c02-vn.generated.js',import.meta.url),'utf8'),renderC02Preview());
   for(const r of regions)for(const candidate of r.rewardCandidates)assert.equal(candidate.status,'pending');
-  assert.equal(publishedCatalog.list('narrative-scene').length,314);
-  for(const s of scenes)assert.equal(publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),undefined);
-  assert.match(readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),/const C2_OPEN = false;/);
+  assert.equal(productNarrativeDefinitions().length,314);
+  for(const s of scenes)assert.equal(!!publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),s.id!=='br_click_settle');
+  assert.match(readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),/prepareC02CampaignLevel/);
 });
 test('unresolved source, duplicate scene, or out-of-order dependency fails closed',()=>{
   const duplicate=structuredClone(C02_VN_PLAN);

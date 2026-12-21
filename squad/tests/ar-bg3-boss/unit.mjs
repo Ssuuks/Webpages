@@ -129,10 +129,13 @@ test('C1 boss display uses the authored form for all 115 levels, not the difficu
   assert.equal(seen.size,18);
 });
 
-test('Non-C1 and endless labels still use the existing names',async()=>{
+test('C02 uses reordered map identities and Endless names remain unchanged',async()=>{
   const {bossBand}=await import('../../assets/chronicle.js');
-  assert.equal(bossBand(2,5,'hard').name,'정예 우락이');
-  assert.equal(bossBand(2,60,'super').name,'대왕 뽀글이');
+  assert.equal(bossBand(2,5,'hard').name,'길 잃은 거인');
+  assert.equal(bossBand(2,70,'hard').name,'와장창');
+  assert.equal(bossBand(2,40,'hard').name,'뽀글이');
+  assert.equal(bossBand(2,55,'hard').name,'화르륵');
+  assert.equal(bossBand(2,90,'').name,'마지막 퍼레이드 차');
   assert.equal(bossBand(1,85,'hard','bboss:lava',true).name,'정예 화르륵');
   assert.equal(bossBand(1,62,'',null,true).name,'뽀글이');
   assert.equal(bossBand(1,116,'super').name,'대왕 우락이');
