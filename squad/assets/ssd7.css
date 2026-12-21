@@ -665,3 +665,81 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
   grid-template-columns:repeat(auto-fit,minmax(34px,1fr));gap:6px
 }
 #scrPause #pSp .inv-cell.empty{height:24px;min-height:0;border-radius:6px}
+
+/* 설정·백업·패치 노트는 본문만 스크롤한다. */
+:is(#scrSet,#scrBackup,#scrNotes).screen:not(.field-screen)>.sheet{
+  display:flex;flex-direction:column;width:min(420px,100%);max-height:100%;overflow:hidden;
+  padding:16px;gap:10px;border:1px solid #577495;border-radius:16px;
+  background:linear-gradient(145deg,#1b304c,#0c1b30 72%);color:#f4f7ff;
+  font-family:var(--ui-system-font);word-break:keep-all;overflow-wrap:anywhere
+}
+:is(#scrSet,#scrBackup,#scrNotes).screen:not(.field-screen)>.sheet>h2{
+  font:800 23px/1.35 var(--ui-system-font);color:#ffdf91;padding:0 0 16px;margin:0;border-bottom:0
+}
+:is(#scrSet,#scrBackup,#scrNotes) .sheet>:not(.ld-list){flex:none}
+:is(#scrSet,#scrBackup,#scrNotes) .sheet>.ld-list{display:flex;flex:0 1 auto;flex-direction:column}
+:is(#scrSet,#scrBackup,#scrNotes) .ssd-scroll{min-height:0;height:auto;touch-action:pan-y}
+:is(#scrSet,#scrBackup,#scrNotes) .ssd-scroll>div{padding:3px}
+:is(#scrSet,#scrBackup,#scrNotes).screen .sheet .btn{
+  min-height:48px;width:100%;margin:0;padding:7px 8px;font:700 15px/1.35 var(--ui-system-font);
+  white-space:normal;word-break:keep-all;border:1px solid #637d9d;border-radius:9px;
+  background:linear-gradient(#2c4564,#1a304e);box-shadow:none;text-shadow:none
+}
+:is(#scrSet,#scrBackup,#scrNotes).screen .sheet .btn:active{background:#365577}
+:is(#scrSet,#scrBackup,#scrNotes) .sheet .muted{font-size:13px;line-height:1.5;color:#bdcee2}
+#scrSet .manage-footer{display:flex;gap:8px}
+#scrSet.screen .sheet #setBack::before{display:none}
+#scrSet[data-save-only] :is(#setJump,#setDataTitle){display:none}
+#scrSet .sheet #setList{margin:0 0 12px}
+#scrSet .sheet .set-row{min-height:48px;padding:5px 1px;gap:10px;border-bottom:1px solid #344862}
+#scrSet .set-row small{font-size:12px;line-height:1.4;color:#bdcee2}
+#scrSet .switch{margin:0;border-color:#607892;background:#101f34}
+#scrSet .switch:checked{background:#2375a9;border-color:#89cfff}
+#scrSet .sheet #setLog{display:flex;flex-direction:column;gap:3px}
+#scrSet .sheet #setLog small{font:500 12px/1.4 var(--ui-system-font);color:#caddef}
+#scrSet .sheet #setStory{margin-top:8px}
+#scrSet .sheet #setDataTitle{margin:16px 0 6px;color:#ffdf91;font-size:17px}
+#scrSet .sheet #dataInfo{margin:0 0 10px}
+#scrSet .sheet .data-box{display:grid;gap:8px;padding:0;border:0;background:none;box-shadow:none}
+#scrSet .data-box .row{grid-template-columns:1fr;gap:8px}
+#scrSet .sheet .danger{border-top:1px solid #72505a;margin-top:12px;padding-top:12px}
+#scrSet.screen .sheet :is(#resetAsk,#resetYes),#scrLog.screen .sheet #logClear{
+  color:#ffb9b5;background:#3a2435;border:1px solid #945868;box-shadow:none
+}
+#scrSet .warn,#scrBackup .warn,#scrBackup .err{color:#ffb9ad;font-size:14px;line-height:1.45}
+#scrBackup .sheet :is(.err:empty,.muted:empty){display:none}
+#scrBackup .sheet textarea.code{display:block;min-height:96px;max-height:18dvh;padding:10px;line-height:1.45;
+  font-size:14px;scrollbar-width:thin;scrollbar-color:#9dc6e4 #233653}
+#scrBackup .sheet .stack{gap:10px}
+#scrBackup .sheet .stack p{margin:0}
+#scrBackup .cmp{table-layout:fixed;margin:0;background:#0c1a2e;border-radius:8px}
+#scrBackup .cmp :is(td,th){padding:8px 6px;overflow-wrap:anywhere}
+#scrBackup .cmp :is(td,th):last-child{color:#ffdc86}
+#scrBackup .sheet #bkApply{color:#ffe094;border-color:#b19761}
+#scrNotes #notesMeta{margin:0;color:#bdd9f5}
+#scrNotes details{border-bottom:1px solid #3b5370}
+#scrNotes summary{padding:13px 2px;min-height:48px;font-weight:700;cursor:pointer}
+#scrNotes details[open] summary{color:#ffdc86}
+#scrNotes .notes-list{color:#e1ebf6;margin:0 0 12px}
+#scrLog .sheet #logMeta{margin:0 0 10px;line-height:1.5;overflow-wrap:anywhere}
+#scrLog .sheet #logEmpty{background:#142942;color:#d4e3f5;border-radius:10px;padding:16px;line-height:1.55}
+#scrLog .sheet .log-row{grid-template-columns:minmax(0,1fr) minmax(30px,.55fr) auto;min-height:32px}
+#scrLog .log-row span{white-space:normal;overflow-wrap:anywhere}
+#scrLog #logList{padding:0;list-style:none}
+#scrLog #logList li{padding:10px;background:#172b46;border-radius:8px;word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:350px),(max-height:620px){
+  :is(#scrSet,#scrBackup,#scrNotes).screen:not(.field-screen)>.sheet{gap:7px;padding:12px}
+}
+#scrBackup .sheet #bkEnterBox:has(#bkCompare:not([hidden])) #bkInput{min-height:56px;height:56px}
+#scrBackup #bkCompare{scroll-margin-block:5px}
+#scrLog #logMeta,#scrLog #logCounts{white-space:pre-line}
+#scrLog #logVersions{margin-bottom:10px;border-block:1px solid #344862}
+#scrLog :is(#logVersions,#logActions) summary{cursor:pointer;min-height:44px;padding:12px 2px;color:#bbdcff}
+#scrLog #logCounts{font-size:14px;line-height:1.7;padding:0 4px 12px}
+#scrLog #logList small{display:block;font-size:13px;color:#b5cce4;margin-top:4px}
+#scrLog .sheet .ssd-scroll .row{display:grid;grid-template-columns:1fr 1fr}
+#scrLog .sheet :is(#logMore,#logAll){width:100%;min-height:48px}
+#scrLog .sheet #logActions{margin-top:16px;border-top:1px solid #425875}
+#scrLog .sheet #logRaw{width:100%;height:120px;margin-top:8px}
+#scrLog.screen:not(.field-screen)>.sheet{background-image:linear-gradient(#07101fc9,#081224f0 55%),var(--product-assets-town-story-camp)}
+#scrLog .sheet .ssd-scroll .row #logClear{grid-column:auto}

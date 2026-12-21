@@ -106,6 +106,12 @@ with sync_playwright() as pw:
                 page.locator('#pSp').evaluate('el=>el.scrollTop=el.scrollHeight')
                 expect(page.locator('.pause-window')).to_have_class(re.compile('has-before'))
                 assert page.locator('#pResume').bounding_box()==fixed
+                offset=page.locator('#pSp').evaluate('el=>el.scrollTop')
+                page.locator('#pSet').tap()
+                expect(page.locator('#setBack')).to_be_in_viewport(ratio=1)
+                page.locator('#setBack').tap()
+                expect(page.locator('#scrPause')).to_be_visible()
+                assert page.locator('#pSp').evaluate('el=>el.scrollTop')==offset
             elif root=='#scrRaidRes':
                 expect(page.locator('#rrTown')).to_be_in_viewport(ratio=1)
             elif variant.startswith('rest'):

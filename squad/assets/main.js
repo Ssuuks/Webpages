@@ -167,7 +167,7 @@ function onAppChange(why) {
 const storageText = (code) => code === 'quota' ? '저장 공간이 가득 찼어요. 백업 코드를 만들어 두고 공간을 비운 뒤 다시 시도하세요.'
   : code === 'permission' ? '이 브라우저가 저장을 막고 있어요. 사이트 저장 권한을 확인해 주세요.'
   : code === 'stale-writer' ? '다른 탭에서 진행이 바뀌었어요. 최신 진행에서 다시 시도하세요.'
-  : code === 'damaged' ? '저장을 읽지 못해서 지금은 바꿀 수 없어요. 설정 → 데이터에서 확인하세요.'
+  : code === 'damaged' ? '저장을 읽지 못해서 지금은 바꿀 수 없어요. 세이브 관리에서 확인하세요.'
   : '저장하지 못했어요. 다시 시도해 주세요.';
 let takeoverAsked = false;
 function offerTakeover() {
@@ -559,8 +559,11 @@ function show(id) {
   if (mode !== 'play') { clearTimeout(arenaSpeechT); $('arenaSpeech').hidden = true; }   // 9-U2: 판 화면을 떠나면 경기장 말풍선을 거둔다
   townView.setActive(id === 'scrTown');
   renderVillageTabs(id, townSceneVisible);
-  const scrollId={scrResult:'resScroll',scrRaidRes:'rrScroll',scrPick:'pickScroll'}[id];
-  if(scrollId)trainingView.track($(scrollId));
+  const scrollId={scrResult:'resScroll',scrRaidRes:'rrScroll',scrPick:'pickScroll',scrSet:'setScroll',scrBackup:'bkScroll',scrNotes:'notesScroll'}[id];
+  if(scrollId){
+    if(id==='scrBackup'||id==='scrNotes')$(scrollId).scrollTop=0;
+    trainingView.track($(scrollId));
+  }
   $('hud').dataset.battle = s?.mode === 'raid' ? 'raid' : '';
   $('btnPause').hidden = mode !== 'play' && mode !== 'pick';
   $('hud').hidden = townSceneVisible || !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
@@ -866,6 +869,7 @@ function renderVillageTabs(id,inTown) {
   if(groupsNav)groupsNav.hidden=true;
   delete screen.dataset.villageGroup;screen.removeAttribute('data-ssd-train');
   const scroll=sheet.querySelector(':scope > .ld-list > .ssd-scroll');
+  if(scroll&&id==='scrLog')scroll.scrollTop=0;
   if(scroll&&['scrSocial','scrPast','scrLog'].includes(id))trainingView.track(scroll);
   if(!inTown||presettled()||(id==='scrHero'&&heroPickFromCard))return;
   if(id==='scrLog'&&$('scrLog').querySelector('[data-back]').dataset.back==='set')return;
@@ -1780,11 +1784,11 @@ const SETTINGS = [
   { id: 'sound', name: '효과음' },
   { id: 'music', name: '배경 음악' },
   { id: 'vibe', name: '진동' },
-  { id: 'autoSkill', name: '대장 스킬 자동 발동', note: '게이지가 차면 알맞은 때에 알아서 써요' },
+  { id: 'autoSkill', name: '대장 스킬 자동 발동', note: '게이지가 차면 알맞은 때에 써요' },
   { id: 'shake', name: '화면 흔들림' },
-  { id: 'preview', name: '게이트 결과 미리보기', note: '게이트 아래에 지나가면 몇 명이 되는지 보여줘요' },
+  { id: 'preview', name: '게이트 결과 미리보기', note: '통과 후 병력을 게이트 아래에 표시해요' },
   { id: 'low', name: '저사양 모드', note: '총구 불꽃과 효과를 줄여요' },
-  { id: 'hitbox', name: '충돌 범위 보기', note: '맞는 범위를 그림 위에 선으로 보여줘요(확인용)' },
+  { id: 'hitbox', name: '충돌 범위 보기', note: '피격 범위를 선으로 표시해요' },
 ];
 function applySettings() {
   setSoundOn(data.set.sound);
@@ -1796,7 +1800,8 @@ function applySettings() {
   if (renderer.setHitbox) renderer.setHitbox(!!data.set.hitbox || hitboxParam);
   resize();
 }
-function renderSet() {
+function renderSet(fresh=false) {
+  if(fresh)$('setScroll').scrollTop=0;
   $('scrSet').toggleAttribute('data-save-only', $('setBack').dataset.back === 'landing' && landingSaveOnly);
   $('setTitle').textContent = $('scrSet').hasAttribute('data-save-only') ? '세이브 관리' : '설정';
   $('setStory').hidden = $('setBack').dataset.back === 'landing' || presettled();
@@ -1817,7 +1822,11 @@ function renderSet() {
       const r = await act({ type: 'app.settings', key: it.id, value: checked });
       if (r.ok && it.id === 'low' && !checked) { autoLow = false; frameTimes = []; lowWatch = false; }
       applySettings();
-      if (mode === 'set') renderSet();
+      if (mode === 'set') {
+        const keepFocus=document.activeElement===input;
+        renderSet();
+        if(keepFocus)$(input.id).focus({preventScroll:true});
+      }
       if (r.ok) sfx.click(); else if (!r.storage) sfx.deny();
     });
     row.appendChild(input);
@@ -1833,26 +1842,39 @@ function renderSet() {
 }
 
 /* ---------- 백업 코드 ---------- */
-let pendingImport = null;
+let pendingImport = null, backupCheck = 0;
+function invalidateBackupCheck(){
+  backupCheck++;
+  pendingImport=null;
+  $('bkErr').textContent='';
+  $('bkCompare').hidden=true;
+}
+$('bkInput').addEventListener('input',invalidateBackupCheck);
 async function openBackup(kind) {
   mode = 'backup';
-  pendingImport = null;
+  invalidateBackupCheck();
   $('bkMakeBox').hidden = kind !== 'make';
   $('bkEnterBox').hidden = kind !== 'enter';
   $('bkTitle').textContent = kind === 'make' ? '백업 코드 만들기' : '백업 코드 넣기';
-  $('bkErr').textContent = '';
-  $('bkCompare').hidden = true;
   $('bkInput').value = '';
   $('bkShare').hidden = !navigator.share;
   show('scrBackup');
   if (kind === 'make') {
+    const request=backupCheck;
+    $('bkSummary').textContent='';
+    $('bkCopy').disabled=$('bkShare').disabled=true;
     $('bkCode').value = '만드는 중…';
     try {
       const r = await app.exportBackup();
       if (!r.ok) throw new Error(r.code);
-      $('bkCode').value = await encodeBackupCode(r.backup);
+      const code=await encodeBackupCode(r.backup);
+      if(request!==backupCheck||mode!=='backup')return;
+      $('bkCode').value=code;
+      $('bkCopy').disabled=$('bkShare').disabled=false;
       $('bkSummary').textContent = `${reachText(data)} · ★ ${totalStars(data)} · 코인 ${data.coins.toLocaleString('ko')} 기준`;
-    } catch { $('bkCode').value = '코드를 만들지 못했어요. 다시 시도해 주세요.'; }
+    } catch {
+      if(request===backupCheck)$('bkCode').value='코드를 만들지 못했어요. 다시 시도해 주세요.';
+    }
   }
 }
 function heroCount(d) { return Object.keys((d.heroes && d.heroes.lv) || {}).length; }
@@ -1862,13 +1884,13 @@ function reachText(d) { const c = maxCycle(d); const m = Math.min(cycLevels(c), 
 const reachRank = (d) => maxCycle(d) * 1000 + Math.min(cycLevels(maxCycle(d)), prog(d, maxCycle(d)).maxL);
 function cmpRow(label, a, b) { return `<tr><td>${label}</td><td>${a}</td><td>${b}</td></tr>`; }
 async function checkImport() {
-  $('bkErr').textContent = '';
-  $('bkCompare').hidden = true;
-  pendingImport = null;
+  invalidateBackupCheck();
+  const check=backupCheck;
   try {
     const code = $('bkInput').value.trim();
     if (!code) throw new BackupCodeError('백업 코드를 입력해 주세요.', 'empty');
     const text = await decodeBackupCode(code);
+    if(check!==backupCheck||mode!=='backup')return;
     const peek = peekBackup(text);
     if (!peek || !peek.game) throw new BackupCodeError('코드를 읽지 못했어요.', 'decode');
     let d;
@@ -1879,7 +1901,9 @@ async function checkImport() {
       + cmpRow('저장 번호', String(app.revision), String(peek.revision ?? '—'));
     $('bkWarn').hidden = !(totalStars(d) < totalStars(data) || reachRank(d) < reachRank(data));
     $('bkCompare').hidden = false;
+    $('bkCompare').scrollIntoView?.({block:'nearest'});
   } catch (e) {
+    if(check!==backupCheck||mode!=='backup')return;
     $('bkErr').textContent = (e instanceof BackupCodeError && e.message) || '코드를 읽지 못했어요.';
     sfx.deny();
   }
@@ -2342,7 +2366,8 @@ function prepareRun(L) {
 let logVer = '';
 function logBars(el, rows, name, unit = '%') {
   el.textContent = '';
-  if (!rows.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = '아직 기록이 없어요'; el.appendChild(p); return; }
+  el.hidden=el.previousElementSibling.hidden=!rows.length;
+  if (!rows.length) return;
   const max = Math.max(...rows.map((r) => r.pct ?? r.bosses ?? r.n));
   for (const r of rows.slice(0, 10)) {
     const v = r.pct ?? r.bosses ?? r.n;
@@ -2451,12 +2476,27 @@ const srcName = (k) => {
   if (k.startsWith('hero:')) { const id=k.slice(5); return HEROES[id]?.name || MATES[id]?.name || id || SRC_NAME.hero; }
   return SRC_NAME[k] || (AMMO[k] ? AMMO[k].name : UNITS[k] ? UNITS[k].name : k);
 };
+function showRecentRuns(expanded) {
+  const rows = [...$('logList').children];
+  rows.forEach((row,i) => { row.hidden = !expanded && i >= 3; });
+  const more = $('logMore');
+  more.hidden = rows.length <= 3;
+  more.setAttribute('aria-expanded',String(expanded));
+  more.textContent = expanded ? '최근 3판만 보기' : '이전 '+Math.max(0,rows.length-3)+'판 더 보기';
+}
 function renderLog() {
   $('logHeading').textContent=$('logClose').dataset.back==='title'?'마을 기록':'플레이 기록';
   const q = diag ? diag.query() : { runs: [], parts: [] };
   const log = q.runs;
   const S = summarizeTelemetry(log, q.parts, logVer);
-  $('logMeta').textContent = `${logVer ? `v${logVer}` : '모든 버전'} · 무한모드 ${S.endless}판${S.quit ? `(그만둔 판 ${S.quit})` : ''} · 캠페인 ${S.campaign}판${S.endless ? ` · 평균 보스 ${S.mean} · 최고 ${S.best}` : ''} — 전체 기록 ${log.length}판(${Object.entries(S.versions).map(([v, n]) => `v${v} ${n}`).join(', ') || '없음'})`;
+  $('logMeta').textContent = [
+    (logVer ? 'v'+logVer : '모든 버전')+' · '+S.runs+'판',
+    '캠페인 '+S.campaign+'판 · 무한모드 '+S.endless+'판'+(S.quit?' (중단 '+S.quit+'판)':''),
+    (S.defense||S.repair) && '방어전 '+S.defense+'판 · 복구 '+S.repair+'판',
+    S.coverage.bosses && '보스 평균 '+S.mean+'마리 · 최고 '+S.best+'마리',
+  ].filter(Boolean).join('\n');
+  $('logVersions').hidden=!log.length;
+  $('logCounts').textContent=Object.entries(S.versions).map(([v,n])=>'v'+v+' · '+n+'판').join('\n');
   $('logAll').textContent = logVer ? '모든 버전 보기' : `v${PATCH.ver}만 보기`;
   logBars($('logDmg'), S.dmg, srcName);
   logBars($('logGun'), S.byGun, (k) => (GUNS[k] ? GUNS[k].name : k), '');
@@ -2467,15 +2507,33 @@ function renderLog() {
   logBars($('logBand'), S.deathBand.map((r) => ({ k: r.k, n: r.n })), (k) => `${k}구간`, '판');
   logBars($('logLost'), S.lost, lossName);
   const list = $('logList'); list.textContent = '';
-  for (const x of log.slice(-15).reverse()) {
+  const recent=log.filter(x=>!logVer||x.v===logVer).slice(-15).reverse();
+  $('logEmpty').hidden=!!recent.length;
+  $('logEmpty').textContent=log.length?'이 버전에는 기록이 없어요. 모든 버전에서 확인해 보세요.':'아직 플레이 기록이 없어요. 한 판을 마치면 여기에 표시돼요.';
+  $('logRecent').hidden=list.hidden=!recent.length;
+  $('logActions').hidden=!log.length;
+  $('logActions').open=false;
+  $('logRaw').hidden=true;
+  $('logRaw').value='';
+  for (const x of recent) {
     const li = document.createElement('li');
-    const d = x.death ? `${lossName((x.death.sub ? `${x.death.cause}:${x.death.sub}` : x.death.cause) + (x.death.arena ? '@boss' : ''))} — ${x.mode === 'endless' ? `${x.death.seg}구간` : `레벨 ${x.L}`}` : x.won ? '승리' : x.quit ? '그만둠' : x.outcome === 'lost' || x.won === false
-      ? (CAUSE[x.cause]?.[0] ?? '전멸 · 상세 원인 기록 없음') : '결과 기록 없음';
-    const g = x.gun ? `${GUNS[x.gun.split(':')[0]] ? GUNS[x.gun.split(':')[0]].name : x.gun} ★${x.star}` : '';
+    const d = x.death ? lossName((x.death.sub ? x.death.cause+':'+x.death.sub : x.death.cause) + (x.death.arena ? '@boss' : ''))
+      : x.won ? '승리' : x.quit ? '그만둠' : x.outcome === 'lost' || x.won === false
+      ? (CAUSE[x.cause]?.[0] ?? '패배') : '결과 기록 없음';
+    const g = x.gun ? (GUNS[x.gun.split(':')[0]]?.name || x.gun) + (x.star==null?'':' ★'+x.star) : '';
     const top = recentDamageShares(x.dmg).map(([k,v]) => `${k === null ? '기타' : srcName(k)} ${v}%`).join(' · ');
-    li.textContent = `v${x.v} · ${x.mode === 'endless' ? `무한 보스 ${x.bosses}` : `레벨 ${x.L}${x.won ? ' 승' : ' 패'}`}${g ? ` · ${g}` : ''}${top ? ` · ${top}` : ''} · ${d}`;
+    const seg=x.death?.seg??x.seg;
+    const stage = x.mode==='endless' ? ['무한모드',seg && seg+'구간',x.bosses!=null && '보스 '+x.bosses].filter(Boolean).join(' · ')
+      : x.mode==='defense'||x.mode==='raid' ? '방어전' : x.mode==='repair' ? '복구 의뢰'
+      : x.L ? '레벨 '+x.L : '캠페인';
+    const head=document.createElement('b');
+    head.textContent=stage+' · '+d;
+    const detail=document.createElement('small');
+    detail.textContent=[g,top,x.v&&'v'+x.v].filter(Boolean).join(' · ');
+    li.append(head,detail);
     list.appendChild(li);
   }
+  showRecentRuns(false);
 }
 /* 패치 노트(assets/patch.js): 이번 판에 바뀐 것 — 타이틀의 버전 글씨로 새 코드가 불러와졌는지 본다 */
 function renderNotes() {
@@ -2483,12 +2541,15 @@ function renderNotes() {
   const body = $('notesBody');
   body.textContent = '';
   for (const g of PATCH.groups) {
-    const h = document.createElement('h3');
+    const group=document.createElement('details');
+    group.open=!body.childElementCount;
+    const h = document.createElement('summary');
     h.textContent = g.title;
     const ul = document.createElement('ul');
     ul.className = 'notes-list';
     for (const it of g.items) { const li = document.createElement('li'); li.textContent = it; ul.appendChild(li); }
-    body.append(h, ul);
+    group.append(h,ul);
+    body.appendChild(group);
   }
 }
 const relicTix = () => (data.endless && data.endless.rtix) | 0;
@@ -5182,6 +5243,11 @@ $('infoPop').addEventListener('click', (e) => { if (e.target === $('infoPop')) c
 $('tTag').textContent = LORE.title;   // 93절: 타이틀 한 줄(세계관)
 on('setStory', () => { sfx.click(); notice('숫자부대 이야기', LORE.prologue, [{ label: '닫기', primary: true }]); });   // 93절
 on('setLog', () => { sfx.click(); $('scrLog').querySelector('[data-back]').dataset.back='set'; mode = 'log'; logVer = PATCH.ver; renderLog(); show('scrLog'); armHistory(); });
+on('logMore', () => {
+  const expand=$('logMore').getAttribute('aria-expanded')!=='true';
+  showRecentRuns(expand);
+  if(!expand)$('logRecent').scrollIntoView({block:'start'});
+});
 on('logAll', () => { sfx.click(); logVer = logVer ? '' : PATCH.ver; renderLog(); });
 on('logCopy', () => {
   const txt = JSON.stringify(loadLog(), null, 1);
@@ -5204,13 +5270,13 @@ on('btnNotes', () => { sfx.click(); mode = 'notes'; renderNotes(); show('scrNote
 on('landingPlay', () => { sfx.click(); enterGame(); });
 function openLandingSettings(saveOnly) {
   sfx.click(); landingSaveOnly = saveOnly; mode = 'set';
-  $('setBack').dataset.back = 'landing'; renderSet(); show('scrSet'); armHistory();
+  $('setBack').dataset.back = 'landing'; renderSet(true); show('scrSet'); armHistory();
 }
 on('landingSet', () => openLandingSettings(false));
 on('landingSave', () => openLandingSettings(true));
 on('btnLanding', () => { sfx.click(); goLanding(); });
 on('mapSettlement', () => { if (settlementPending() && !modalOpen()) afterStory(goTitle); });
-on('btnSet', () => { sfx.click(); mode = 'set'; $('setBack').dataset.back = 'title'; renderSet(); show('scrSet'); armHistory(); });
+on('btnSet', () => { sfx.click(); mode = 'set'; $('setBack').dataset.back = 'title'; renderSet(true); show('scrSet'); armHistory(); });
 for (const b of document.querySelectorAll('[data-back]')) {
   b.addEventListener('click', () => {
     sfx.click();
@@ -5270,7 +5336,7 @@ function restartRun(opts = {}) {
 }
 on('pRestart', () => restartRun());
 on('pHelp', () => restartRun({ support: Number($('pHelp').dataset.n) || 0 }));
-on('pSet', () => { sfx.click(); mode = 'set'; $('setBack').dataset.back = 'pause'; renderSet(); show('scrSet'); armHistory(); });
+on('pSet', () => { sfx.click(); mode = 'set'; $('setBack').dataset.back = 'pause'; renderSet(true); show('scrSet'); armHistory(); });
 on('pSaveQuit', () => {
   sfx.click();
   if (isRaid()) { toast(run.fix ? '복구 의뢰는 언제든 다시 할 수 있어요' : '행렬은 아직 마을 앞에 있어요', 2000); goTitle(); return; }
@@ -5380,8 +5446,16 @@ on('bkCopy', async () => { if (/^SQD/.test($('bkCode').value) && await copyText(
 on('bkShare', async () => { try { await navigator.share({ title: '숫자부대 돌격 백업 코드', text: $('bkCode').value }); markBackedUp(); } catch { /* 무시 */ } });
 on('bkCheck', () => { sfx.click(); checkImport(); });
 on('bkApply', () => { sfx.click(); applyImport(); });
-on('resetAsk', () => { sfx.click(); $('resetAsk').hidden = true; $('resetConfirm').hidden = false; });
-on('resetNo', () => { sfx.click(); $('resetAsk').hidden = false; $('resetConfirm').hidden = true; });
+on('setJump', () => {
+  $('setDataTitle').scrollIntoView({block:'start'});
+  $('bkMake').focus({preventScroll:true});
+});
+on('resetAsk', () => {
+  sfx.click(); $('resetAsk').hidden = true; $('resetConfirm').hidden = false;
+  $('resetConfirm').scrollIntoView({block:'nearest'});
+  $('resetNo').focus({preventScroll:true});
+});
+on('resetNo', () => { sfx.click(); $('resetAsk').hidden = false; $('resetConfirm').hidden = true; $('resetAsk').focus(); });
 on('resetYes', () => {
   if(app.status==='damaged'){recoverDamagedSave();return;}
   if (app.readOnly) { offerTakeover(); return; }
