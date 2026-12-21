@@ -30,6 +30,15 @@
 | 화면 | [캠페인 화면 변환](../../../assets/battle/campaign-view.js)과 [전투 투영](../../../assets/battle/projection.js)이 결과를 표시 데이터로 전달한다. 기본 전투 표시는 [HD3 진입점](../../../assets/pix/bg3-source.js) → [도트 등록](../../../assets/pix/bg3-native-roster.js)·[그리기/VFX](../../../assets/render.js), 상태 표시는 [전투 HUD](../../../assets/battle/hud-status.js). HD3는 전투 계산 엔진과 같은 것이 아니다. |
 | 검수 | 수치와 판정은 단위·시뮬레이션, 도트와 효과는 본편에서 이동·공격·피격·기술·죽음까지 확인. [아트 지도](art.md)의 납품 상태와 기본 렌더 등록 상태도 따로 본다. |
 
+### 소멸탄·치료탄: 전투 카탈로그와 해금 상태
+
+| 범위 | 확인된 내용 | 정본 |
+| --- | --- | --- |
+| L2 전투 카탈로그 | [#336](https://github.com/Ssuuks/Webpages/pull/336)이 일반 탄종 `ammo:cure`를 **소멸탄** `ammo:execute`로 교체했다. `ammo-execute`는 피격 뒤 HP 비율이 10% 이하인 처치 가능한 일반 적에만 적용한다. 보스·시설·장애물·게이트 제외. 10%는 전투 설계상 잠정값이다. | [아군·탄종 카탈로그](../../../assets/catalog/battle-allies.js) · [실행 판정](../../../assets/battle/l2/engine.js) · [원결정](../../combat-design/CD-HR-COMMON.md#follow-up-user-request-complete-common-foundation-and-ammo-prerequisites-in-335) |
+| 기존 제품 경로 | [기존 roster](../../../assets/roster.js)의 `cure`는 별 190·`b2` 무한 전용으로 남아 있다. 같은 탄의 별칭이 아니다. #336은 그 경로와 카드·저장·지급을 전환하지 않았다. 소멸탄이 현재 훈련소나 본편에서 열린다고 읽지 않는다. | [기존 roster](../../../assets/roster.js) · [현행/신규 해금 계약](../BR4-CONTENT-PROGRESSION.md) |
+| C02 서사·해금 | 치료탄 개발 장면은 신규 C02에서 제외. 옛 마지막 탄종 자리의 대체는 소멸탄 하나이며, P06 정비는 **소개 후보**, 게임 지급 트리거·공급처·기존 저장 이행은 미연결. | [C02 메인 원고](../../../lore/SCENARIO.md) · [으뜸 원고](../cast/eutteum.md#br_eutteum_progress_c2_06--소멸탄-검수) |
+| 으뜸 전용 | **충격탄**은 넉백을 주는 으뜸 키트 전용이고, 일반 소멸탄 및 연쇄 **전격탄**과 별개다. 전투 카탈로그 등록을 마을 정착·제품 소유·출격 해금으로 해석하지 않는다. | [카탈로그](../../../assets/catalog/battle-allies.js) · [으뜸 원고](../cast/eutteum.md) |
+
 ### V3 핵심 변경
 
 v2.117.0에서 [#609](https://github.com/Ssuuks/Webpages/pull/609)가 이미 구현돼 있던 성장 규칙을 **새 출격의 기본값**으로 연결했다. v2.118.0의 [#619](https://github.com/Ssuuks/Webpages/pull/619)가 P02까지 확대했다. 현재 범위는 1회차 P01–P02(L1–35)의 새 출격과 새 무한이며, 전 캠페인 맵을 일괄 재설계한 변경은 아니다.
