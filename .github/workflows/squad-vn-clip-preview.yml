@@ -30,7 +30,7 @@ jobs:
           python -m pip install pillow playwright
           python -m playwright install chromium --with-deps
           sudo apt-get install -y fonts-wqy-zenhei >/dev/null
-      - name: Before (main) / after (PR) captures of the Moru join motion beat, 360 wide
+      - name: Before (main) / after (PR) captures of the Moru join rescue beat, 360 wide
         env:
           VN_CLIP_OUT: ${{ runner.temp }}/vn-clip
         run: |
