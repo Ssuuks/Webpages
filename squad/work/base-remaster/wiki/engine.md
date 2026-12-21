@@ -30,12 +30,33 @@
 
 [HD3 제품 연결 지도: C01 115판 보스, 병력·적·필드·상태 전환](hd3-product-links.md)
 
+[전투 객체별 조회: 무기·탄종·특수병·성장](guide/armory.md) · [영웅·적·보스](guide/characters.md) · [HD3 제품 연결: 실제 배치와 화면](hd3-product-links.md)
+
 | 단계 | 어디서 확인하나 |
 | --- | --- |
 | 결정·배치 | [전투 제품 설계](../../product-design/BT-COMBAT-PRODUCT-PLAN.md), [HD3 리마스터 계획](../../product-design/BG3-HD3-REMASTER-PLAN.md). 실제 C01 스테이지·보스 배치는 [c1.js](../../../assets/c1.js), 전투 정의 조립은 [battle/product.js](../../../assets/battle/product.js). [적·보스 조회표](combat-index.md)의 등록이 특정 판 출현을 보증하지는 않는다. |
 | 실행 | [캠페인 세션](../../../assets/battle/campaign-session.js) → [BR 런타임](../../../assets/battle/runtime.js) → [L2 엔진](../../../assets/battle/l2/engine.js). 피해·사거리·[표적](../../../assets/battle/targeting.js)·스킬 판정과 화면상의 체감은 따로 본다. |
 | 화면 | [캠페인 화면 변환](../../../assets/battle/campaign-view.js)과 [전투 투영](../../../assets/battle/projection.js)이 결과를 표시 데이터로 전달한다. 기본 전투 표시는 [HD3 진입점](../../../assets/pix/bg3-source.js) → [도트 등록](../../../assets/pix/bg3-native-roster.js)·[그리기/VFX](../../../assets/render.js), 상태 표시는 [전투 HUD](../../../assets/battle/hud-status.js). HD3는 전투 계산 엔진과 같은 것이 아니다. |
 | 검수 | 수치와 판정은 단위·시뮬레이션, 도트와 효과는 본편에서 이동·공격·피격·기술·죽음까지 확인. [아트 지도](art.md)의 납품 상태와 기본 렌더 등록 상태도 따로 본다. |
+
+### 본대 총기와 특수병 출현
+
+| 구분 | 실제로 바뀌는 것 | 확인할 원본 |
+| --- | --- | --- |
+| **본대 총기** | 무한 출격 전에 본대가 쏠 총 하나를 선택한다. 기관단총 기본, 산탄총 누적 ★50, 소총 누적 ★90. 별을 소비하지 않는다. 무한과 총기 선택은 C01 엔딩 이후 접근하며, 이 별 문턱을 캠페인 월드 보상으로 보지 않는다. | [총기 데이터](../../../assets/roster.js#L789-L803) · [선택 화면](../../../assets/main.js#L2579-L2591) · [승인 무기 계약](../../combat-design/CD-BODY-WEAPON-RESTORE.md) |
+| **특수병 출현 해금** | 해당 병과를 **전투 맵 보상으로 배치할 수 있게 연다**. 해금 자체가 입대/영구 소유/총기 장착이 아니며, 모든 맵에 반드시 나오는 것도 아니다. 실제 맵에서 철창을 부수거나 해당 보상을 얻어야 그 판에 병과가 들어온다. | [현행 출현 기준](../../../assets/core.js#L139-L146) · [병과 데이터](../../../assets/roster.js#L5-L62) · [철창·병과 연결 지도](hd3-product-links.md#특수병과-철창보급-상자) |
+| **영웅 전용 무장** | 영웅/병과의 공격 수단. 예: 나비·저격수의 저격총은 본대 총기 선택지에 넣지 않는다. 장비 외형·영웅 전투 소유·특수병 맵 출현은 따로 확인한다. | [아군 전투 카탈로그](../../../assets/catalog/battle-allies.js) · [나비 원고](../cast/nabi.md) · [영웅 조회표](heroes-index.md) |
+
+[챕터 지도](canon.md#c01c02-챕터-지도)의 P02 저격수/P03 로켓병은 **서사 설계에서 병과가 맵에 등장하는 흐름**이다. 현행 기본 데이터의 캠페인 출현 문턱은 의무병 L5·저격수 L9·로켓병 L13이며, 실제 배치된 판과는 별도로 확인한다. 화염병은 현행 무한 4단계(2회차 엔딩) 보상 경로. 과거 표의 ‘P03 산탄총’은 현재 캠페인 본대 해금으로 확정하지 않는다.
+
+### 소멸탄·치료탄: 전투 카탈로그와 해금 상태
+
+| 범위 | 확인된 내용 | 정본 |
+| --- | --- | --- |
+| L2 전투 카탈로그 | [#336](https://github.com/Ssuuks/Webpages/pull/336)이 일반 탄종 `ammo:cure`를 **소멸탄** `ammo:execute`로 교체했다. `ammo-execute`는 피격 뒤 HP 비율이 10% 이하인 처치 가능한 일반 적에만 적용한다. 보스·시설·장애물·게이트 제외. 10%는 전투 설계상 잠정값이다. | [아군·탄종 카탈로그](../../../assets/catalog/battle-allies.js) · [실행 판정](../../../assets/battle/l2/engine.js) · [원결정](../../combat-design/CD-HR-COMMON.md#follow-up-user-request-complete-common-foundation-and-ammo-prerequisites-in-335) |
+| 기존 제품 경로 | [기존 roster](../../../assets/roster.js)의 `cure`는 별 190·`b2` 무한 전용으로 남아 있다. 같은 탄의 별칭이 아니다. #336은 그 경로와 카드·저장·지급을 전환하지 않았다. 소멸탄이 현재 훈련소나 본편에서 열린다고 읽지 않는다. | [기존 roster](../../../assets/roster.js) · [현행/신규 해금 계약](../BR4-CONTENT-PROGRESSION.md) |
+| C02 서사·해금 | 치료탄 개발 장면은 신규 C02에서 제외. 옛 마지막 탄종 자리의 대체는 소멸탄 하나이며, P06 정비는 **소개 후보**, 게임 지급 트리거·공급처·기존 저장 이행은 미연결. | [C02 메인 원고](../../../lore/SCENARIO.md) · [으뜸 원고](../cast/eutteum.md#br_eutteum_progress_c2_06--소멸탄-검수) |
+| 으뜸 전용 | **충격탄**은 넉백을 주는 으뜸 키트 전용이고, 일반 소멸탄 및 연쇄 **전격탄**과 별개다. 전투 카탈로그 등록을 마을 정착·제품 소유·출격 해금으로 해석하지 않는다. | [카탈로그](../../../assets/catalog/battle-allies.js) · [으뜸 원고](../cast/eutteum.md) |
 
 ### V3 핵심 변경
 

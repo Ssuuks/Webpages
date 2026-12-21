@@ -7,7 +7,7 @@
 기준 main e15d562863dd4e82280dbd0e5a358a3961c009fa. #169·#170 머지 및 기존 8인 429블록 확인. #165 별도 열린 능력 백로그의 짤랑 보급 후보 유지(5bf7c65a). 사용자 승인 수전노·얀데레형으로 집필; 밝은 표정과 수집·집착의 반전 코미디를 살린다. 이 파일은 문서 후보이며 제품 변경/구현 승인 아님.
 
 ## A. 인물·연기·관계
-- 30세 여성(사고 당시 27세), 운영형, 매표소·기념품 가게 직원, 뭉치 옛 동료, C1-P06 NPC 발견만, C1 종료 이후 마을 정착·꾸미기 상점 후보, C2 전투 지급(정확한 앵커 미정). 갈색 웨이브 양갈래·분홍 리본·버건디 모자/유니폼·크림 재킷, 동전 지갑과 입장권, 밝은 SD 실루엣. 사용자가 지정한 현 그림을 유지. 가족/배우자 신설 없음.
+- 30세 여성(사고 당시 27세), 운영형, 매표소·기념품 가게 직원, 뭉치 옛 동료, C1-P06 NPC 발견만, C1 종료 이후 마을 정착·꾸미기 상점 후보, C2 전투 지급(정확한 앵커 미정). 갈색 웨이브 양갈래·분홍 리본·버건디 모자/유니폼·크림 재킷, 동전 지갑과 입장권, 밝은 SD 실루엣. 사용자가 지정한 현 그림을 유지. 가족/배우자 신설 없음. 본편에서의 반응·반복 장치·페어는 문서 끝 [본편 캐릭터성·코미디 운용](#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향) 절을 따른다.
 - 해요체, 단골님(뭉치에게는 옛 동료 반말 허용). 동전 세기의 순수한 즐거움, 무엇이든 가격을 매기는 버릇, 능숙한 흥정·물자 분류·고객 기억, 자신의 보물을 끔찍하게 아낀다. 영리하고 실무에 유능하다. 웃음의 종류는 기본 환한 웃음/돈 앞의 반짝임/의미심장한 웃음/드문 무표정. 무조건 웃거나 질투만 하지 않는다.
 - 초반 돈 60/집착 40, 후반 반대의 연기 가이드(실제 수치 아님). 인연1 청구서→2 동전 이름→3 매출 대신 방문 횟수→4 돈보다 사람의 귀환이 중요하다는 진심 어린 성장→5 일기·사진·기념품 수집의 반전. 돈을 좋아하는 성격과 보급 실무는 유지하되 개인적인 셈의 대상만 바뀐다. 직접적인 독점/소유권 선언보다 정상적인 말과 과도한 수집의 불일치로 광기를 암시한다. 인연4는 감동, 인연5는 평소의 환한 미소와 밝은 분위기 유지. 실제 감시·촬영·기록 기능·폭력·자유 박탈·거래 강요 없음. 지휘관의 나이·성별·연애 확정 금지. 기존 우정/신뢰 계약 유지.
 - 편집자용 사실: 3년 전 축제 마지막 날의 표를 팔았고 손님 얼굴의 기억 일부가 남아 있다. 끝난 영업을 계속하는 행동은 침식된 현실 인식이며 돈에 대한 애정 자체는 본래 성격이다. C1에서는 돈 아닌 물건을 돈이라고 부르거나 괴생물체도 손님인 듯 말하는 짧은 대사로 코미디와 위화감을 동시에 남긴다. C1 종료 무렵 현실 인식 회복을 짧게 보여 주되 본래 수전노·수집벽·집착은 유지한다. 괴생물체의 지성·언어·경제 체계나 침식의 진상을 새로 확정하지 않는다. 정식 상점은 아직 열지 않고 계산에 능숙한 모습과 어긋난 현실 인식을 대비시키되 희생자·사고를 웃음 소재로 삼지 않는다. C2의 마지막 표 고백 및 기존 인연 원문·가드는 유지한다. 침식을 정신질환 진단·악의·거래 기능/능력치 페널티로 설명하지 않는다. 판매가 사고 원인이라는 죄책감/고의 은폐/신규 희생자/부채/가족 없음. 3년 전 사고 및 최초 침식→사고 이후 초기 증상→1년 전 폐쇄→반년 전 대침식→현재; 개인이 모든 인과를 안다고 가정하지 않는다. confession 이전 하루 이름/약속/얼굴 금지. ending1 뒤 마지막 표 고백, prologue2 방송 인지, lastline/tape5/chief56 및 두 엔딩 보존. 기억을 배웅하는 메인은 총괄 소유.
@@ -57,7 +57,7 @@ location: "공원 매표소"
 cast: ["narr","puppy","mungchi"]
 purpose: "영업 중"
 conflictActionDecision: ["끝난 영업과 어긋난 화폐 감각","옛 동료와 재회","이상한 물건을 돈이라 여김과 마을 초대 거절"]
-lines: [{"who":"narr","text":"불이 돌아온 매표소. 짤랑이 동전과 굽은 쇳조각을 세고 있다."},{"who":"puppy","text":"하나, 둘, 셋… 아휴, 예뻐라~"},{"who":"puppy","text":"어서 오세요! 오늘은 줄이 없어서 바로 입장하실 수 있어요~"},{"who":"mungchi","text":"…짤랑?"},{"who":"puppy","text":"어머, 뭉치! 어디 갔다 왔어? 공연은?"},{"who":"mungchi","text":"공연? …내가?"},{"who":"narr","text":"뭉치가 짤랑의 손에 들린 쇳조각을 가리킨다."},{"who":"mungchi","text":"그건 돈 아니잖아."},{"who":"puppy","text":"돈인데? 자, 예쁘지?"},{"who":"mungchi","text":"…그래. 잘 챙겨 둬. 우리 마을에 가자. 거긴 너 기다리는 손님들이 많아."},{"who":"puppy","text":"좋지! 그런데 아직 영업 중이라서. 폐장하고 갈게~"},{"who":"narr","text":"짤랑은 다시 돈을 센다. 뭉치는 다시 오겠다고 하고 부대와 이동한다."}]
+lines: [{"who":"narr","text":"불이 돌아온 매표소. 짤랑이 동전과 굽은 쇳조각을 세고 있다."},{"who":"puppy","text":"하나, 둘, 셋… 아휴, 예뻐라~"},{"who":"puppy","text":"어서 오세요! 오늘은 줄이 없어서 바로 입장하실 수 있어요~"},{"who":"mungchi","text":"…짤랑?"},{"who":"puppy","text":"어머, 뭉치! 어디 갔다 왔어? 공연은?"},{"who":"mungchi","text":"공연? …내가?"},{"who":"narr","text":"뭉치가 짤랑의 손에 들린 쇳조각을 가리킨다."},{"who":"mungchi","text":"그건 돈 아니잖아."},{"who":"puppy","text":"돈인데? 자, 예쁘지?"},{"who":"mungchi","text":"…그래. 잘 챙겨 둬. 우리 마을에 가자. 거긴 너 기다리는 손님들이 많아."},{"who":"puppy","text":"좋지! 그런데 아직 영업 중이라서. 폐장하고 갈게~"},{"who":"mungchi","text":"영업? 여기 아무도 없잖아."},{"who":"narr","text":"짤랑은 웃지도 놀라지도 않는다."},{"who":"puppy","text":"아직 손님 한 분도 안 가셨는걸요."},{"who":"narr","text":"짤랑은 다시 돈을 센다. 뭉치는 다시 오겠다고 하고 부대와 이동한다."}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
 estimatedReadingSeconds: 43
 skipReplay: "스킵 허용. NPC 발견 사실은 열람 비의존; 정착/상점/전투 지급 없음. 다시보기 무보상."
@@ -70,20 +70,20 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "join_puppy"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C2-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"H"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"2026-12-21_user_direction","anchor":"C2-P02 첫 출격 직전","notes":["P01 귀환 후 실제 NPC 정착과 별개. 현행 게임의 지급 시점은 이번에 변경하지 않음."],"flowCandidate":"H"}
 owner: "puppy"
 status: "proposed"
-runtimeMapping: "C2 전투 지급 장면; 정확 앵커 HOLD"
+runtimeMapping: "C2-P02 첫 출격 직전 전투 합류 표시 사용자 방향. 실제 지급 이행 별도 검토."
 event: "join"
 condition: "C2 approved combat grant(puppy) AND NOT seen(join_puppy)"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "C2 전투 지급의 승인된 진행 조건; 정확 앵커 HOLD"
-location: "마을 상점 또는 안전한 광장"
-cast: ["narr","puppy","mungchi"]
+cycleLStars: "C2-P02 첫 출격 직전 설계. 별·인연·선택 열람에 의존하지 않음."
+location: "마을 광장, 출격 보급 적재 지점"
+cast: ["narr","puppy"]
 purpose: "보급 담당에서 출격 동료로"
-conflictActionDecision: ["이미 마을에서 보급을 담당","출격 부대의 보급 필요","자발적 전투 합류"]
-lines: [{"who":"narr","text":"짤랑이 출격 준비를 하는 부대원들에게 보급품을 건네고 동전 지갑을 챙긴다."},{"who":"puppy","text":"단골님, 이번엔 저도 같이 갈게요."},{"who":"mungchi","text":"가게는 어쩌고?"},{"who":"puppy","text":"현장에 가 봐야 손님들이 뭘 필요로 하는지 알죠! 가게는 걱정 마."},{"who":"puppy","text":"자, 오늘부터는 출격 서비스도 합니다~"}]
+conflictActionDecision: ["보급 상자가 밀려남","남아 있던 침식의 힘을 처음 의식적으로 사용","출격에 자발적으로 합류"]
+lines: [{"who":"narr","text":"보급 상자가 짐칸 끝으로 밀린다. 짤랑이 손을 뻗자 상자가 거꾸로 미끄러져 돌아온다."},{"who":"narr","text":"짤랑은 제 손바닥을 한 번 본다."},{"who":"puppy","text":"……이번엔 내가 당겼네."},{"who":"puppy","text":"단골님, 이번엔 저도 같이 갈게요. 오늘부터 출격 서비스도 합니다~"}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
 estimatedReadingSeconds: 18
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
@@ -91,7 +91,7 @@ variants: "C1 매표소 재회·정착 재생 없음. 전투 지급은 C2 milest
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "공원 매표소. 불 꺼진 창구 안에서 누가 손을 흔든다. / 마지막 표예요~ …어머, 뭉치? / 퍼레이드 뭉치가 대장이 됐어? …표 있으세요? 농담이에요. 들어와요."
-compactFallback: "단골님, 이번엔 저도 같이 갈게요. 오늘부터는 출격 서비스도 합니다~"
+compactFallback: "……이번엔 내가 당겼네. 단골님, 이번엔 저도 같이 갈게요. 오늘부터 출격 서비스도 합니다~"
 ```
 
 ### C1 공원 재회 반응 — 기존 진행 연출 (2026-12-11 사용자 후속 방향)
@@ -124,24 +124,24 @@ C1 공원 재회 및 종료 반응은 마을 방문·정착·상점 접근·전�
 
 ```yaml
 sceneID: "br_puppy_settle"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1 종료 이후 C2 초반 후보","notes":["Discovery, settlement, shop service and combat grant independent; exact settlement and service anchors HOLD."],"flowCandidate":"H"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"2026-12-21_user_direction","anchor":"C2-P01 구조 뒤 현실 귀환에서 마을 도착","notes":["초대 수락과 NPC 정착은 별개. 상점과 전투 소유도 별개."],"flowCandidate":"H"}
 owner: "puppy"
 status: "proposed"
-runtimeMapping: "C1 종료 이후 마을 정착 후보; 정확 앵커 C2 상세 승인 HOLD"
+runtimeMapping: "C2-P01 현실 귀환 후 마을 도착. 진입 전 초대 수락은 SCENARIO, 정착은 이 컷 한 번."
 event: "settle"
-condition: "C1 ending1 completed AND NPC discovered(puppy) AND approved settlement milestone AND NOT NPC settled(puppy)"
+condition: "C1 ending1 completed AND NPC discovered(puppy) AND C2-P01 현실 귀환 및 마을 도착 AND NOT NPC settled(puppy)"
 requiredJoins: []
 requiredSeen: []
-cycleLStars: "C1 종료 이후 승인 정착 milestone, 별·전투 소유·선택 열람 무관"
-location: "공원 입구에서 마을로 이동; 광장/초상 대체"
-cast: ["narr","puppy","mungchi"]
+cycleLStars: "C2-P01 종료 흐름. 별·전투 소유·선택 열람 무관."
+location: "현실 놀이공원 입구 → 마을 광장"
+cast: ["narr","puppy"]
 purpose: "공원 밖의 새로운 일상"
-conflictActionDecision: ["공연이 멎은 공원","옛 동료의 다시 온 초대","자발적 마을 정착"]
-lines: [{"who":"narr","text":"공연이 멎은 놀이공원. 짤랑이 매표소의 표를 가지런히 정리한다."},{"who":"mungchi","text":"짤랑, 이제 우리 마을에 와서 같이 살자."},{"who":"puppy","text":"…오늘은 정말 손님이 안 오려나?"},{"who":"narr","text":"짤랑이 잠시 빈 입구를 바라보다 동전 지갑과 오래된 표를 챙긴다."},{"who":"puppy","text":"그럼 새로운 손님 만나러 가 볼까요? 단체 할인은 없어요~"}]
+conflictActionDecision: ["현실 입구에서 기다림","귀환한 부대를 만나 함께 나옴","마을 광장에 짐을 내려놓음"]
+lines: [{"who":"narr","text":"들것이 틈을 빠져나온다. 짤랑이 동전 지갑을 챙기고 매표소 쪽을 한 번 돌아본다."},{"who":"puppy","text":"오늘은 진짜 닫았어요. 저도 가요."},{"who":"narr","text":"마을에 닿는다. 짤랑이 광장 구석 빈자리에 짐을 내려놓는다."}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
 estimatedReadingSeconds: 22
 skipReplay: "승인 정착 사실은 열람/스킵과 독립, 다시보기 무보상. 상점/전투 지급은 별도."
-variants: "C1 종료 무렵 시작된 현실 인식 회복을 인수한다. C2 상세에서 실제 동선/정착 시점과 회복 정도를 결정한다. 완전한 기억 회복이나 고유 성격 소멸 없음. 기존 꾸미기 상점 접근 안내는 승인된 서비스 milestone에서 별도 표시."
+variants: "C1 종료 무렵 시작된 현실 인식 회복을 인수한다. 짤랑은 미러월드에 들어가지 않는다. 상점/전투 지급 독립."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
@@ -1576,3 +1576,13 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ## BG3 전투 도트 제작 참조
 
 [짤랑의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-puppy). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 손으로 트랩 지점을 끌어당기는 능력 동작. 공용 무기 없음. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
+
+## 본편 캐릭터성·코미디 운용 (2026-12-20 사용자 방향)
+
+공통 규칙은 [WRITING-GUIDE](../WRITING-GUIDE.md#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향). 핵심 한두 가지만 남기고, 나머지 아이디어·장면 후보는 [보관 플롯](../COMEDY-PLOT-BACKLOG.md)에 둔다. 아래 대사는 방향 예시이며 확정 원고가 아니다. 기존 승인 대사·인연·해금·공개 가드는 바꾸지 않는다.
+
+**핵심:** 무엇이든 값을 매기는 수전노 상인. 침식된 동안에는 괴상한 짓을 해도 본인만 태연하다.
+
+- 두 개그를 섞지 않는다. 돈 자랑은 본래 성격이라 회복 뒤에도 남고, 태연한 이상함(폐허 매표소에서 웃지도 동요하지도 않고 “아직 손님 한 분도 안 가셨는걸요.”)은 C1-P06 침식 동안만이다. 희생자·침식 피해는 놀림 대상이 아니다.
+- **보조 버릇 — 값 매기기(폄하형 반복):** 회복 뒤, 누가 허세·무용담·장담을 하면 같은 형식으로 값을 후려친다. “그 말, 두 닢이겠네요.” 상황에 따라 값만 바뀐다(“그 장담은 한 닢도 안 되겠네요.”). 반복될수록 플레이어가 짤랑의 감정가를 기다리게 한다. 진심인 순간에만 “…이건 값 못 매겨요.”로 형식을 깬다.
+- **보조 버릇:** 동전 두 닢을 두고 “부라는 게 숨긴다고 숨겨지는 것도 아니고.” 옆에서 뭉치가 “분명 불법적인 일을 하고 있을 거야.”(원본 밈 출처 미확인). 막내 이슬의 채집물을 후려치는 장난도 이쪽이다. C1-P06 침식 대사는 br_puppy_discover에 반영했다.

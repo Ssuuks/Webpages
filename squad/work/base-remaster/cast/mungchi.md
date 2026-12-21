@@ -15,7 +15,7 @@
 
 ## A. 인물의 목소리 및 공개 잠금
 
-29세 성인 여성, 운영, 퍼레이드 진행 요원→경비대 대장. 귤빛 단발·장교 모자·노랑 스카프·확성기. 목소리는 부대 최강, 용기는 연습 중. 겁날수록 목소리가 커지지만 도망가지는 않는다. 문장을 짧게 끊고 안내 방송처럼 앞말을 던진 뒤 작은 실수를 인정한다. 모든 줄에 느낌표나 '지휘관!'을 붙이지 않는다. 대사는 상황과 행동의 인과가 성립하고 실제 사람이 말할 법한 문장이어야 한다. 감정을 설명하기 위해 뜻 모호한 비유나 억지 말장난을 사용하지 않는다. 첫 독해로 행동의 이유와 상대에게 원하는 바가 전달되는지 확인한다. 농담은 자신에게 향하고 구조 대상/상실을 희화화하지 않는다. 평상시에는 쇼맨십·자기애·장난기·귀여운 허세·식탐·털털함을 드러내며 부대원에게 사랑받는다. 퍼레이드는 즐겁고 행복했던 직업이다. 평상시 행동은 줄 정리, 소품 확인, 작은 음량 시험, 사람을 기다리는 일; 보리의 치료·방울의 통신·짤랑의 거래를 대신하지 않는다.
+29세 성인 여성, 운영, 퍼레이드 진행 요원→경비대 대장. 귤빛 단발·장교 모자·노랑 스카프·확성기. 목소리는 부대 최강, 용기는 연습 중. 겁날수록 목소리가 커지지만 도망가지는 않는다. 문장을 짧게 끊고 안내 방송처럼 앞말을 던진 뒤 작은 실수를 인정한다. 모든 줄에 느낌표나 '지휘관!'을 붙이지 않는다. 대사는 상황과 행동의 인과가 성립하고 실제 사람이 말할 법한 문장이어야 한다. 감정을 설명하기 위해 뜻 모호한 비유나 억지 말장난을 사용하지 않는다. 첫 독해로 행동의 이유와 상대에게 원하는 바가 전달되는지 확인한다. 농담은 자신에게 향하고 구조 대상/상실을 희화화하지 않는다. 평상시에는 쇼맨십·자기애·장난기·귀여운 허세·식탐·털털함을 드러내며 부대원에게 사랑받는다. 퍼레이드는 즐겁고 행복했던 직업이다. 평상시 행동은 줄 정리, 소품 확인, 작은 음량 시험, 사람을 기다리는 일; 보리의 치료·방울의 통신·짤랑의 거래를 대신하지 않는다. 본편에서의 반응·반복 장치·페어는 문서 끝 [본편 캐릭터성·코미디 운용](#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향) 절을 따른다.
 
 편집자 전용 사실(플레이어 표시 금지): 가족처럼 서로 가장 믿었던 하루의 부탁으로 사람들을 이끌어 살렸지만 하루를 두고 왔다. 구한 인원수는 모른다. confession 이전에는 평범한 옛 직업만, 하루 이름·약속·탈출/구체 사고·생사 언급 금지. confession 이후에도 사고 인과는 tape5, 지휘관 정체는 lastline, 촌장 공개 자인은 chief56, 마지막 배웅/아침은 ending2까지 잠근다. 41명과 하루를 합산하지 않고 지휘관 실명/새 대사/하루의 새 얼굴과 대사를 만들지 않는다. 친밀도는 우정·신뢰. 인연4/5와 캠프3은 기존 need:confession 유지; 선행 점수만으로 열지 않는다.
 
@@ -872,7 +872,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 
 ```yaml
 sceneID: "br_mungchi_pair_penguin_01"
-placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."],"firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified.","2026-12-21 사용자 승인: 본편 승격(SCENARIO C1-P02 EP3). 원문 비교용으로 보존하며 별도 선택 장면으로 재생하지 않는다."],"firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "신규 생활 pair station 후보; PAIR_LINES 기존 5쌍에 자동 삽입하지 않음"
@@ -1132,7 +1132,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.ending1","CANON.md"]
 
 ```yaml
 sceneID: "br_mungchi_progress_09"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
@@ -1514,3 +1514,14 @@ BR4 manifest 요청: 인연 확장형 5개는 공통 가이드 분량 예외 후
 ## BG3 전투 도트 제작 참조
 
 [뭉치의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-mungchi). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 남색·금색 권총 / 왼손 빨간 확성기 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
+
+## 본편 캐릭터성·코미디 운용 (2026-12-20 사용자 방향)
+
+공통 규칙은 [WRITING-GUIDE](../WRITING-GUIDE.md#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향). 핵심 한두 가지만 남기고, 나머지 아이디어·장면 후보는 [보관 플롯](../COMEDY-PLOT-BACKLOG.md)에 둔다. 아래 대사는 방향 예시이며 확정 원고가 아니다. 기존 승인 대사·인연·해금·공개 가드는 바꾸지 않는다.
+
+**핵심:** “내가 숫자부대 돌격대장 뭉치야아아!” 먼저 나서서 이름을 외치고 장담하는 허세 대장. 겁날수록 목소리가 커지지만, 정말 위험해지면 확성기를 내리고 짧고 단호해진다.
+
+- 허세는 안전한 순간에, 단호함은 위기에. 이 대비가 있어야 허세가 밉지 않다. 받는 쪽은 한 명이면 충분하다.
+- 이미 있는 씨앗을 이어받는다: join_mungchi “이제 내가 앞장선다!”, C1-P02 EP1 “경비대! 앞으로 나와!” → “아, 우리 아직 경비대 없지?”, C1-P06 EP1 “나 저거 눈 감고도… 어, 나 저걸 타 봤나?”
+- C02에서 허세가 돌아오는 순간은 ‘아직 우리 부대’라는 신호다. confession, 빈 탈, ending2와 그 직후의 여운에는 넣지 않는다.
+- **보조 버릇:** 장담은 큰 숫자로 하고, 지휘관이 정확한 숫자 하나로 받는다. 숫자 츠코미는 허세와 한 묶음이다(“방금 백 명은 지나갔다!” / 지휘관 “…일곱.” / “…일곱도 많지!”, AP-BOSS-P01-L05 반영). 이슬은 액면 그대로 받아 주고(“백 명 다 오면 내가 세어 줄까?”), 짤랑의 돈 자랑에는 한술 더 뜬다(“분명 불법적인 일을 하고 있을 거야.”). 모루 가격 개그의 단골 손님이다.

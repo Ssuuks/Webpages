@@ -41,7 +41,7 @@
         "heading": "##### AP-BOSS-P01-L05",
         "until": "##### AP-BOSS-P01-L10",
         "regionId": "C1-P01",
-        "fingerprint": "a0ae5a8b8ea5eff5"
+        "fingerprint": "0246d6eae19cbbe1"
       },
       "runtime": {
         "title": "C1-P01 네임드 조우 뒤",
@@ -98,6 +98,68 @@
             {
               "who": "urak",
               "slot": "center",
+              "art": "fullbody.urak.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p01-rest-stop",
+          "actors": [
+            {
+              "who": "urak",
+              "slot": "center",
+              "art": "fullbody.urak.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p01-rest-stop",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "urak",
+              "slot": "right",
+              "art": "fullbody.urak.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p01-rest-stop",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "urak",
+              "slot": "right",
+              "art": "fullbody.urak.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p01-rest-stop",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "urak",
+              "slot": "right",
               "art": "fullbody.urak.vn.general",
               "expression": "normal"
             }
@@ -2079,7 +2141,7 @@
         "excludeLines": [
           "#### EP0 — 마을의 아침 / L1 출격 전",
           "",
-          "사람들이 지붕에 판자를 얹는다. 모루 국밥집에서 김이 오르고 보리는 보건소에서 환자를 돌본다. 뭉치가 광장에 주민을 모아 훈련한다. 할머니는 아직 일반 주민이다.",
+          "사람들이 지붕에 판자를 얹는다. 모루 국밥집에서 김이 오르고 보리는 보건소에서 환자를 돌본다. 보건소 벽에는 보리가 그린 몬스터 그림이 여러 장 붙어 있다. 뭉치가 광장에 주민을 모아 훈련한다. 할머니는 아직 일반 주민이다.",
           "**첫 출격 선택 — 경계등.**",
           "- 모루: “돌아오면 밥은 있어요. 이번엔 식기 전에 와요.”",
           "- 뭉치: “응! 다녀올게!”",
@@ -2090,10 +2152,11 @@
           "- 주민: “마을을 지키는 게 먼저 아닌가요? 꼭 산 너머까지 가야 해요?”",
           "- 뭉치: “사람이 남아 있으면 데려올게. 해 지기 전에 돌아올게!”",
           "눈보라 너머 일정한 간격으로 회전하는 경계등. 시작 CG: 눈보라를 헤치며 확성기를 든 뭉치가 모자를 붙잡고 앞장선다. 씩씩한 모루와 추위에 볼을 움츠리는 보리의 표정·교류 중심, 경계등과 기지는 배경. 나비·방울 발견 전 외형 선공개 금지. 실제 편성/보유와 독립된 서사 역할, 현장 불가 인물 제외. 구조 무전·미러 신호가 아니라 육안 단서로 출격. L1~5에는 빈 초소와 계속 도는 경계등을 기존 배경 소품으로 반복하여 이후 정지의 대비를 만든다. 판 안 텍스트·대사 없음. 모루/보리의 마을 역할과 출격 편성은 독립, 실제 현장 불가 인물은 해당 발화 생략. 지휘관 새 발화 없음.",
-          "**마을 생활 선택 컷 — 지붕 한 칸 (P01 정착 뒤~P02 L4, 안전 방문; 메인 소유).** 주민 둘이 남은 목재를 어디에 쓸지 실랑이한다."
+          "**마을 생활 선택 컷 — 지붕 한 칸 (P01 정착 뒤~P02 L4, 안전 방문; 메인 소유).** 주민 둘이 남은 목재를 어디에 쓸지 실랑이한다.",
+          "- 보리: “환자분들이 무서워하셔서 제일 귀여운 애들만 남겼어요!”"
         ],
         "regionId": "C1-P02",
-        "fingerprint": "3ca44d72f0954a06",
+        "fingerprint": "d6d4d26bbc6ba4b4",
         "inlineHeadings": [
           "**마을 생활 선택 컷 — 지붕 한 칸 (P01 정착 뒤~P02 L4, 안전 방문; 메인 소유).** 주민 둘이 남은 목재를 어디에 쓸지 실랑이한다."
         ]
@@ -2264,7 +2327,7 @@
           "**첫 출격 선택 — 경계등.**"
         ],
         "regionId": "C1-P02",
-        "fingerprint": "3ca44d72f0954a06"
+        "fingerprint": "d6d4d26bbc6ba4b4"
       },
       "runtime": {
         "title": "마을의 아침",
@@ -2283,6 +2346,23 @@
               "who": "fox",
               "slot": "left",
               "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "left",
+              "art": "clean:bori",
               "expression": "normal"
             },
             {
@@ -3223,7 +3303,7 @@
           "귀환하면 br_penguin_settle(주민과 인사) 선택. br_mungchi_pair_penguin_01의 휴대 무전 시험에서 지나치게 크게 외치는 뭉치와 방울의 반응을 살린다. 아무도 대답하지 않던 통신실과 떠들썩해진 마을의 무전기가 대비되며 해당 선택 장면 자체로도 코미디가 완결. br_penguin_pair_nabi_01 조용한 자리, 02 나비가 먼저 오늘 있었던 일을 묻는 장면은 안전한 실제 공동 현장/소유 가드 보존, 02는 P03 이후 충분한 교류 후보(두 컷 연속 강제 금지). 기존 55 인연 그대로. 사흘 무응답의 구체적 과거는 기존 인연/캠프 공개 제한 유지. 신규 과거·통신 이력 추가 금지."
         ],
         "regionId": "C1-P02",
-        "fingerprint": "90626b2d0ef6c1e5"
+        "fingerprint": "0908d0805d2b952b"
       },
       "runtime": {
         "title": "통신실",
@@ -3335,6 +3415,74 @@
               "expression": "serious"
             }
           ]
+        },
+        {
+          "background": "p02-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p02-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p02-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p02-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
         }
       ],
       "visualDirection": "VN-I03"
@@ -3355,7 +3503,7 @@
           "**첫 기믹 안내 — 해당 출격 전/결과에서 짧게.** L2 ÷: 뭉치 “어? 저쪽은 사람이 줄어들겠어! 잘 보고 가자!” L6 방패 적: 뭉치 “앞이 단단하네! 다른 방법도 써 보자!” L11 얼음 적: 나비 “……얼어붙지 않게 조심해.” L12 3칸 게이트: 뭉치 “이번엔 길이 셋이야. 잘 골라!” L15 장갑문: 뭉치 “저 문, 정말 단단해 보여!” L17 갈림길: 방울 “길이 갈라져요! 어느 쪽으로 갈까요?” 현장/공개 조건이 맞지 않는 화자는 뭉치 또는 해당 현장의 주민으로 대체. 기존 튜토리얼 안내에 포함하며 신규 컷/기믹 규칙을 만들지 않는다."
         ],
         "regionId": "C1-P02",
-        "fingerprint": "2bcde396587864f2",
+        "fingerprint": "0e8ebd5e372ca7e1",
         "inlineHeadings": [
           "**기록의 빈자리 — 승리 뒤 통신실, dawn1_2 연결.** 방울이 날짜별 무전 기록을 넘긴다. 여러 날짜에는 기록이 빼곡하지만 한 구간만 비어 있다. 앞뒤 기록을 다시 대조하고 손가락으로 빈 부분을 짚는다.",
           "**귀환 — 불이 켜지는 마을.** 방울이 가져온 장비와 마을의 높은 자리를 번갈아 살핀다."
@@ -3708,6 +3856,57 @@
               "art": "fullbody.resident.vn.base",
               "expression": "normal",
               "slot": "right"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
             }
           ]
         },
@@ -4329,7 +4528,7 @@
           ""
         ],
         "regionId": "C1-P03",
-        "fingerprint": "0ba287877f06cda5"
+        "fingerprint": "eaf4c43851979a36"
       },
       "runtime": {
         "title": "EP3 — L15 마을 행정부",
@@ -4749,6 +4948,74 @@
               "who": "fox",
               "slot": "left",
               "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "left",
+              "art": "clean:penguin",
+              "expression": "normal"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "left",
+              "art": "clean:penguin",
+              "expression": "normal"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "left",
+              "art": "clean:penguin",
               "expression": "normal"
             },
             {
@@ -7289,7 +7556,7 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "#### EP8 — 내일 또 오자 / 종료 및 귀환",
-        "until": "#### 이벤트 매핑 / cast 단일 원본",
+        "until": "**해금 대화 보강 · P04.**",
         "excludeLines": [
           ""
         ],
@@ -7862,7 +8129,7 @@
           "작업장 개방 안내는 이 장면 뒤에 표시. 작업장은 영차와 주민의 정비·준비 거점이며 기존 승인 서비스/강화 접근만 연결한다. 신규 수리·제작·파밍·전투 장비 강화 단계나 비용 할인은 약속하지 않는다."
         ],
         "regionId": "C1-P05",
-        "fingerprint": "23642a9f1d94de9a",
+        "fingerprint": "82f54875cb912863",
         "inlineHeadings": [
           "**L10 승리·안전 귀환 — 작업장 개방.** 안전한 마을 귀환. 영차가 내부 진입을 위한 작업 준비를 맡는다. 모루가 공구 상자를 들어다 주고 쪽지는 필요한 물자를 정리한다."
         ]
@@ -7935,6 +8202,40 @@
               "who": "cat",
               "slot": "left",
               "art": "clean:cat",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-workshop",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-workshop",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
@@ -8037,10 +8338,12 @@
           "작업장 개방 안내는 이 장면 뒤에 표시. 작업장은 영차와 주민의 정비·준비 거점이며 기존 승인 서비스/강화 접근만 연결한다. 신규 수리·제작·파밍·전투 장비 강화 단계나 비용 할인은 약속하지 않는다.",
           "**L11~15 — 기술이 마을에 남는다.** 출격 사이에 주민들이 작업장으로 찾아와 영차에게 공구 사용과 정비를 배운다. L15 승리 뒤 안전 귀환, 영차가 출격 준비를 하며 빈 공구 자리를 돌아보니 주민들이 스스로 정리하고 기존 방어시설을 살피고 있다.",
           "공병조 결성 및 방어 병과 접근 안내. 주민의 자발적 협력과 영차의 기술 전수가 원인이다. 기존 수비대에 합류할 공병 병과의 접근 자격만 열며 실제 병력 지급·편성·훈련·시설 효과·정산은 기존 승인 방어전 계약 및 BR-C에서 정한다. 영차 전투 편성, 별, 인연 및 선택 정착 열람을 요구하지 않는다. L10과 L15는 각 승리 milestone이며 실제 보상/접근과 연출 열람은 분리한다. 경보 중에는 안전 귀환까지 연출만 이월한다. 기존 br_newt_pair_fox_01, br_cat_pair_newt_01의 구체 사건과 중복하지 않는다.",
-          "선택 교류 br_sprite_pair_newt_01(이슬 소유): 견습공 놀이·나무 상자·모루의 반응. 해당 세 명이 안전한 장소에 있을 때만. 필수 장면 미열람 독립. 이슬은 숲 길 안내와 생활 교류에 기여, 위험 설비 작업 없음."
+          "선택 교류 br_sprite_pair_newt_01(이슬 소유): 견습공 놀이·나무 상자·모루의 반응. 해당 세 명이 안전한 장소에 있을 때만. 필수 장면 미열람 독립. 이슬은 숲 길 안내와 생활 교류에 기여, 위험 설비 작업 없음.",
+          "- 모루: 이 정도는 힘으로 해도 돼요.",
+          "- 영차: 라떼는 말일세, 이런 건 지렛대 하나로 다 했네. 그 힘은 나중에 이거 나를 때 쓰게!"
         ],
         "regionId": "C1-P05",
-        "fingerprint": "23642a9f1d94de9a",
+        "fingerprint": "82f54875cb912863",
         "inlineHeadings": [
           "**L11~15 — 기술이 마을에 남는다.** 출격 사이에 주민들이 작업장으로 찾아와 영차에게 공구 사용과 정비를 배운다. L15 승리 뒤 안전 귀환, 영차가 출격 준비를 하며 빈 공구 자리를 돌아보니 주민들이 스스로 정리하고 기존 방어시설을 살피고 있다."
         ]
@@ -8750,7 +9053,7 @@
           ""
         ],
         "regionId": "C1-P05",
-        "fingerprint": "f366c0fe35f05b1d"
+        "fingerprint": "ffda0e17d815e36f"
       },
       "runtime": {
         "title": "오늘은 불을 켜고 밥을 먹자",
@@ -8865,6 +9168,57 @@
               "slot": "right",
               "art": "clean:sprite",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "happy"
             }
           ]
         },
@@ -10339,7 +10693,7 @@
           ""
         ],
         "regionId": "C1-P06",
-        "fingerprint": "8a519f27b95512ab"
+        "fingerprint": "f34acfbed7737134"
       },
       "runtime": {
         "title": "우리가 해냈다",
@@ -10360,6 +10714,40 @@
         }
       },
       "visuals": [
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
         {
           "background": "town-lit",
           "actors": [
@@ -10634,10 +11022,10 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
-        "8": {
+        "10": {
           "framing": "thigh"
         },
-        "10": {
+        "12": {
           "type": "center_text",
           "blackout": false
         }
@@ -10650,7 +11038,7 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "#### EP9 — 이제는 맡길 수 있다 / C1 종료 해금",
-        "until": "#### EP10 — 당대 최고의 지성 / 승리 축하 이후 후일담",
+        "until": "**해금 대화 보강 · P06.** 빈 탈·승리 축하가 닫힌 뒤 기존 EP9의 각 안내 바로 앞에만 분산한다.",
         "excludeLines": [
           "호출 기능 접근 안내. 실제 신호·호출 비용/대상 및 첫 체험은 기존 정책/BR-C; 새 동료를 임의로 지급하지 않는다.",
           "지원 첫 슬롯 접근 안내. 실제 소유 동료의 지원 편성은 선택, 대장/지원 중복 금지, 추가 슬롯2/3 C2 유지.",
@@ -31858,7 +32246,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/puppy.md",
         "regionId": "C1-P06",
-        "fingerprint": "59929dd23b2981bd",
+        "fingerprint": "673fbd48eadfa8cc",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -32036,6 +32424,57 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "puppy",
+              "slot": "right",
+              "art": "clean:puppy",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "puppy",
+              "slot": "right",
+              "art": "clean:puppy",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "puppy",
+              "slot": "right",
+              "art": "clean:puppy",
               "expression": "normal"
             }
           ]

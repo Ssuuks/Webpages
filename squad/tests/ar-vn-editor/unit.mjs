@@ -76,8 +76,8 @@ test('batch follows standard order, unions inside filters and intersects dimensi
   assert.deepEqual(selectBatch(items).map(r=>r.id),rows.map(r=>r.id));
   const selected=selectBatch(items,{groups:['main','conditional'],characters:['bori','mungchi'],
     from:{C:1,P:1,L:1},to:{C:1,P:1,L:15}});
-  assert.equal(selected.length,9);
-  assert.equal(selected.reduce((sum,r)=>sum+r.content.frames.length,0),85);
+  assert.equal(selected.length,10);
+  assert.equal(selected.reduce((sum,r)=>sum+r.content.frames.length,0),92);
   assert.equal(selectBatch(items,{from:{C:2}}).length,0);
   assert.throws(()=>selectBatch(items,{from:{L:5},to:{L:4}}));
   const loose=items.find(x=>x.L==null);
