@@ -5085,6 +5085,13 @@ export function createRenderer(cvs, opt = {}) {
     drawCracks(time - prevTime);
     // 불 지대(화염병 — 무한모드 4단계): 독침 고리·웅덩이·내려찍기 띠보다 아래층(피해야 할 예고가 불에 가리지 않게)
     if (s.flames) for (const zn of s.flames) drawFire(zn);
+    if(s.bossCorrosion?.length){
+      ctx.save();
+      // Solid union: overlapping strips never imply a stronger penalty.
+      ctx.fillStyle='#76468c';
+      for(const z of s.bossCorrosion)groundQuad(z.x0,z.x1,z.z0,z.z1,.017);
+      ctx.restore();
+    }
     for(const area of s.battleFlameZones??[]) drawBattleFlame(area,s.t);
     for (const sp of s.spits) {
       if (!project(view, sp.x, 0.02, sp.z)) continue;

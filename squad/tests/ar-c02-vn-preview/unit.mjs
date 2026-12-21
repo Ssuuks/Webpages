@@ -81,7 +81,8 @@ sceneryTest('C02 reuses the five exact named battle assets, never Gomgom for the
   const ids=['desert','snow','forest','lava','city'];
   sceneryAssert.deepEqual(ids.map(id=>c1BossDef(battleBossSample(id).level)),ids.map(id=>'bboss:'+id));
   sceneryAssert.deepEqual(ids.map(id=>battleBossSample(id).level),[5,20,60,80,40]);
-  sceneryAssert.equal(battleBossSample('park').params,null);
+  sceneryAssert.equal(battleBossSample('park').id,'bboss:last-parade');
+  sceneryAssert.equal(battleBossSample('park').params.get('c02Stage'),'C02-P06:20');
   sceneryAssert.equal(battleBossSample('park').label,'마지막 퍼레이드 차');
 });
 
@@ -100,8 +101,8 @@ test('C02 reuses full, unique regional roads in the new order and never reuses G
     assert.ok(rows.slice(0,-1).every(s=>s.bossId.startsWith('bboss:mid-')));
     const end=rows.at(-1);
     if(r.mapId==='park'){
-      assert.equal(c02StageParams(end),null);
-      assert.throws(()=>launchLab(labContent,{c02Stage:end.id}),/퍼레이드 차/);
+      assert.equal(end.bossId,'bboss:last-parade');
+      assert.equal(c02StageParams(end).get('c02Stage'),end.id);
     }else assert.equal(end.bossId,'bboss:'+r.mapId);
     for(const row of playable){
       const run=launchLab(labContent,{c02Stage:row.id,scenario:'empty',level:1});

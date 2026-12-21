@@ -151,6 +151,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   if(p.hero)screen.stats.heroUses=p.hero.uses;
   const priorFlameZones=screen.battleFlameZones??[];
   screen.battleFlameZones=p.flameZones??[];
+  screen.bossCorrosion=p.bossCorrosion??[];
   const end=session.result();
   const ev=[];
   if(events){

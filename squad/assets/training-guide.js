@@ -104,7 +104,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
   }
   const active = kit.actions.flatMap(a => {
     if (a.kind === 'timedModifier') return [`${a.duration}초간 ${lines([a], leadLevel).join(' 및 ')}`];
-    if (a.kind === 'grantTroops') return [a.nByLevel ? `병력 ${atLevel(a.nByLevel, leadLevel)}명 즉시 합류` : `현재 병력의 ${pct(atLevel(a.fractionByLevel, leadLevel))}만큼 합류`];
+    if (a.kind === 'grantTroops') return [a.nByLevel ? `병력 ${atLevel(a.nByLevel, leadLevel)}명 즉시 합류` : `전투 기준 병력의 ${pct(atLevel(a.fractionByLevel, leadLevel))}만큼 합류`];
     if (a.kind === 'fieldAction') return [a.field === 'gatePull' ? '가장 가까운 사격 게이트를 최대치로 변경' : `전방 ${a.dist}m의 미발동 위험물 제거`];
     if (a.kind !== 'l2Activate') return [];
     const b = alliedAbilities.get(a.ability);
@@ -124,10 +124,10 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
     && ['attack.mul','attack.speed'].every(kind => supportEffects.some(e => e.kind === kind));
   return {
     skillName: HEROES[id]?.skill?.name, passiveName: HEROES[id]?.passive?.name,
-    cd: kit.cd, skill: active.join(' · '), passive: lines(kit.passive, leadLevel).join(' · '),
-    support: lines(supportMods, supportLevel).join(' · '),
+    cd: kit.cd, skill: active.join(' · '), passive: [id === 'eutteum' ? '으뜸의 기본 공격이 일반 적을 밀쳐 내요.' : '', lines(kit.passive, leadLevel).join(' · ')].filter(Boolean).join(' · ') || (id === 'click' ? HEROES.click.passive.text() : ''),
+    support: supportMods ? lines(supportMods, supportLevel).join(' · ') : '지원 편성 불가',
     leadSummary: summarizeActions(kit.actions),
-    supportSummary: sniper ? '저격수 공격력·공속 증가' : lines(supportMods, supportLevel, true).join(' · '),
+    supportSummary: !supportMods ? '지원 편성 불가' : sniper ? '저격수 공격력·공속 증가' : lines(supportMods, supportLevel, true).join(' · '),
   };
 }
 
@@ -151,6 +151,8 @@ function summarizeActions(actions) {
       if (has('loss.reduce')) return '병력 손실 감소';
       if (has('attack.mul') && has('attack.speed')) return effects.some(e => e.src?.includes('hero')) ? '대장·특수병 공격력·공속 강화' : '특수병 공격력·공속 강화';
       if (has('attack.mul')) return '아군 공격 강화';
+      if (has('attack.speed')) return '본대 공격 속도 강화';
+      if (has('attack.rider')) return '특수병 충격탄 추가';
     }
     const ability = alliedAbilities.get(a.ability);
     if (!ability) return '';

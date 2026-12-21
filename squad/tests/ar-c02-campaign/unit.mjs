@@ -8,7 +8,7 @@ import {createProductBattleContent} from '../../assets/battle/product.js';
 import {newCampaignDisplay} from '../../assets/battle/campaign-view.js';
 import {prepareLevel} from '../../assets/core.js';
 
-test('C02 independent region indices and blocked finale',()=>{
+test('C02 independent region indices and a separate final boss',()=>{
   assert.equal(C02_LEVELS,90);
   assert.deepEqual(C02_REGIONS.map(r=>[r.mapId,r.start,r.end]),[
     ['desert',1,15],['snow',16,25],['forest',26,40],['lava',41,55],['city',56,70],['park',71,90],
@@ -19,13 +19,14 @@ test('C02 independent region indices and blocked finale',()=>{
   assert.equal(c02ChaptersCleared(16),1);
   assert.equal(c02ChaptersCleared(90),5);
   assert.equal(c02Playable(89),true);
-  assert.equal(c02Playable(90),false);
-  assert.throws(()=>prepareC02CampaignLevel(90),/퍼레이드 차/);
+  assert.equal(c02Playable(90),true);
+  assert.equal(prepareC02CampaignLevel(90).bossId,'bboss:last-parade');
+  assert.throws(()=>prepareC02CampaignLevel(91),/Unknown C02 stage/);
 });
 
-test('89 real G01/BR sessions retain donor routes but have C02 stage identity',async()=>{
+test('90 real G01/BR sessions retain donor routes but have C02 stage identity',async()=>{
   const content=await createProductBattleContent();
-  for(let L=1;L<C02_LEVELS;L++){
+  for(let L=1;L<=C02_LEVELS;L++){
     const profile=c02StageAt(L), level=prepareC02CampaignLevel(L);
     const donor=mainStoryLevel(prepareLevel(profile.sourceLevel,1));
     if(!c02BalanceIds.includes(profile.id)){
@@ -48,7 +49,7 @@ test('89 real G01/BR sessions retain donor routes but have C02 stage identity',a
 });
 
 test('C02 targeted tuning changes only declared encounters and preserves donor geometry',()=>{
-  const expected={40:60,41:76,44:79,85:110};
+  const expected={40:60,41:76,44:79,85:110,90:115};
   assert.deepEqual(c02BalanceIds,Object.keys(expected).map(L=>c02StageAt(+L).id));
   for(const [L,source] of Object.entries(expected)){
     const level=prepareC02CampaignLevel(+L),base=mainStoryLevel(prepareLevel(source,1));
@@ -72,7 +73,7 @@ import {c02NarrativeDefinitions} from '../../assets/c02-scenes.js';
 test('actual settlement owner unlocks the next C02 level, pays once and never skips a region',()=>{
   let p=structuredClone(createProgress());
   p.maxL=116;p.endSeen=1;p.cycle=2;
-  for(let L=1;L<=89;L++){
+  for(let L=1;L<=90;L++){
     assert.equal(levelValid(p,2,L),true);
     assert.equal(levelValid(p,2,L+1),false);
     const id='c02-test-'+L, facts=campaignFacts(id,{L,cycle:2});
@@ -87,8 +88,9 @@ test('actual settlement owner unlocks the next C02 level, pays once and never sk
     if(L===70)assert.ok(chapterUnlocks(result.progress).ammo.includes('shock'));
     p=result.progress;
   }
-  assert.equal(levelValid(p,2,90),false);
-  assert.equal(planEnding(p,2).ok,false);
+  assert.equal(levelValid(p,2,91),false);
+  assert.equal(p.cyc[2].maxL,91);
+  assert.equal(planEnding(p,2).ok,true);
 });
 test('the product receives the compiled C02 introductions and ending without an extra set of frames',()=>{
   const defs=c02NarrativeDefinitions();
@@ -106,15 +108,15 @@ test('C02 grade controls BR, renderer data, and exact coin multipliers',async()=
   const noBonus={stats:{kills:0,coins:0},squad:{sp:[]}};
   assert.equal(coinsFor({L:10,cycle:1,tag:''},noBonus,true,1),53);
   assert.equal(coinsFor({L:10,cycle:3,tag:''},noBonus,true,1),70);
-  for(let L=1;L<C02_LEVELS;L++){
+  for(let L=1;L<=C02_LEVELS;L++){
     const lv=prepareC02CampaignLevel(L);
     const tag=c02StageTag(L);
     assert.equal(lv.tag,tag.tag);
-    assert.notEqual(lv.tag,'super');
+    assert.equal(lv.tag==='super',L===C02_LEVELS);
     assert.equal(newCampaignDisplay(lv).battleTag,lv.tag);
     assert.equal(coinsFor(lv,noBonus,true,1),Math.round((15+2*L)*tag.coinMul));
     const {mode}=createCampaignSession({level:lv,content,runId:'tag-test',bossGap:8,start:30,biome:lv.mapId}).checkpoint().battle.config;
-    assert.equal(mode.grade,tag.tag==='hard'?'elite':'normal');
+    assert.equal(mode.grade,tag.tag==='super'?'king':tag.tag==='hard'?'elite':'normal');
   }
   for(const L of [15,25,40,55,70])assert.equal(c02StageTag(L).tag,'hard');
 });

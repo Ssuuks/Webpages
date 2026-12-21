@@ -22,7 +22,7 @@ export class StepError extends Error{
 export function rosterFactsOf(game){
   const pf=progressFacts(game.progress),vf=villageFacts(game.village);
   return {maxLevel:pf.maxLevel,cycle2MaxLevel:pf.cycle2MaxLevel,currentCycle:game.progress.cycle,endSeen:game.progress.endSeen,endedCycles:pf.endedCycles,stars:pf.stars,
-    perfectCycle:pf.perfectCycle,firstSettlementComplete:firstSettlementComplete(pf.maxLevel,game.scene),day:vf.day,radioDecor:vf.radioDecor,away:[...vf.away]};
+    perfectCycle:pf.perfectCycle,bothStoryCampaignsPerfect:pf.bothStoryCampaignsPerfect,firstSettlementComplete:firstSettlementComplete(pf.maxLevel,game.scene),day:vf.day,radioDecor:vf.radioDecor,away:[...vf.away]};
 }
 export const narrativeCtx=(catalog,g,extra={})=>({progress:g.progress,roster:g.roster,defense:g.defense,village:g.village,
   relationship:g.relationship,scene:g.scene,wallet:walletPort(catalog,g.wallet),receipt:false,...extra});

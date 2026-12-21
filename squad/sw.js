@@ -57,6 +57,7 @@ const SHELL = [
   './assets/pix/native-actors/enemy-toxic-8x1.png',
   './assets/pix/hero64/bori.js',
   './assets/pix/hero64/mungchi.js',
+  './assets/pix/hero64/eutteum.js', './assets/pix/hero64/click.js',
   './assets/pix/hero64/nabi.js',
   './assets/pix/hero64/fox.js',
   './assets/pix/hero64/penguin.js',

@@ -69,7 +69,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
             page=ctx.new_page()
             for n,terrain,boss in [
                 (1,'sand-pass','desert'),(2,'snow','snow'),(3,'forest','forest'),
-                (4,'lava','lava'),(5,'city','city'),(6,'park',None),
+                (4,'lava','lava'),(5,'city','city'),(6,'park','last-parade'),
             ]:
                 page.goto(base,wait_until='domcontentloaded')
                 page.locator('#region').select_option(f'C02-P0{n}')
@@ -77,19 +77,18 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
                 boss_url=page.locator('#boss-sample').get_attribute('href')
                 page.goto(field_url,wait_until='domcontentloaded')
                 page.wait_for_function('(key)=>window.__bg3Lab?.()?.info.terrain.active.includes(key)',arg=terrain,timeout=30000)
-                if boss is not None:
+                if n != 6:
                     assert boss_url
                     page.goto(boss_url+'&speed=4',wait_until='domcontentloaded')
                     page.wait_for_function('(key)=>window.__bg3Lab?.()?.view.boss?.def===key',arg='bboss:'+boss,timeout=30000)
                 else:
-                    assert boss_url is None
+                    assert boss_url == field_url or 'C02-P06' in boss_url
                 page.goto(base,wait_until='domcontentloaded')
                 page.locator('#region').select_option(f'C02-P0{n}')
                 stages=page.locator('#battle-stage option')
                 last=stages.count()
                 if n==6:
-                    assert stages.last.evaluate("option => option.disabled")
-                    last-=1
+                    assert not stages.last.evaluate("option => option.disabled")
                 stage_id=f'C02-P0{n}:{last}'
                 page.locator('#battle-stage').select_option(stage_id)
                 play_url=page.locator('#battle-play').get_attribute('href')

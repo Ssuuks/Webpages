@@ -10,6 +10,8 @@ import {hero64Source as catHero64} from './hero64/cat.js';
 import {hero64Source as spriteHero64} from './hero64/sprite.js';
 import {hero64Source as newtHero64} from './hero64/newt.js';
 import {hero64Source as puppyHero64} from './hero64/puppy.js';
+import {hero64Source as eutteumHero64} from './hero64/eutteum.js';
+import {hero64Source as clickHero64} from './hero64/click.js';
 import {matrixHDSource} from './matrix.js';
 import {createHDSource} from './hd.js';
 import {infantrySource,shotgunInfantrySource} from './bg3-infantry.js';
@@ -42,8 +44,8 @@ export function createBG3MatrixSource(sheets={}, {loadTerrainImage,fieldArt=fals
   };
 }
 // Product matrix overrides. BG3 hero dots (hero64, #531 canon mapped onto the grid):
-// the nine battle heroes. 으뜸·딸깍 have dots (assets/pix/hero64) but are not in HERO_ART yet.
-const HERO64_SOURCES={mungchi:mungchiHero64,bori:boriHero64,nabi:nabiHero64,fox:foxHero64,penguin:penguinHero64,cat:catHero64,sprite:spriteHero64,newt:newtHero64,puppy:puppyHero64};
+// C02 recruits reuse the corresponding #531-derived sprites, not substitutes.
+const HERO64_SOURCES={mungchi:mungchiHero64,bori:boriHero64,nabi:nabiHero64,fox:foxHero64,penguin:penguinHero64,cat:catHero64,sprite:spriteHero64,newt:newtHero64,puppy:puppyHero64,eutteum:eutteumHero64,click:clickHero64};
 export const HERO64_BATTLE_IDS=Object.freeze(Object.keys(HERO64_SOURCES));
 // heroDot=false keeps the procedural hero sheets (Test Lab old/new comparison only).
 export function productBattleSheets({productVfx=true,heroDot=true}={}) {

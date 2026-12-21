@@ -1312,6 +1312,7 @@ BOSS_LOOKS[PARADE_BOSS] = { frames: paradeFrames, pal: PARADE_PAL, lod: [1, 0.75
 
 export function bossLookOf(s, bid) {
   if (s.endless) return '';
+  if(s.boss?.def==='bboss:last-parade'||s.bossId==='bboss:last-parade')return PARADE_BOSS;
   if (s.cyc === 2 && !s.mapId && s.L === 60 && s.mode !== 'raid') return PARADE_BOSS;
   if (s.cyc === 2 || (s.cyc > 2 && s.L === 60)) return BOSS_SKIN[bid] + '_night';
   return '';

@@ -1,13 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { upgCost, defaults, ammoOpenOf } from '../../assets/store.js';
+import { upgCost, defaults, ammoOpenOf, cycLevels } from '../../assets/store.js';
 import { createRoster, validateRoster, reduceRoster, prepareSummon, rosterFacts, summonTarget, summonOdds,
   pityLimit, packLeft, growthQuery, growthLimit, supportSlotCount, upgradePrice } from '../../assets/domain/roster.js';
 import { projectLoadout, ammoSlotDecision, previewAmmoSwap } from '../../assets/domain/loadout.js';
 import { createRepository } from '../../assets/persistence/repository.js';
 import { identity } from '../ar-p01/fixtures.mjs';
 import { rosterDefinitions } from '../../assets/catalog/roster-data.js';
+import {createProgress,editCycle,progressFacts} from '../../assets/domain/progress.js';
+import {createProductBattleContent} from '../../assets/battle/product.js';
+import {createCampaignSession} from '../../assets/battle/campaign-session.js';
+import {prepareC02CampaignLevel} from '../../assets/mode/c02-campaign.js';
 import { catalog,catalogWith,facts,late,wallet,port } from './fixtures.mjs';
 
 const coin='currency:coins', parts='currency:parts', pick='currency:pick-signal';
@@ -19,7 +23,7 @@ const value=(w,id)=>w.balances[id];
 const must=(r)=>{assert.equal(r.ok,true,JSON.stringify(r));return r;};
 
 test('C01 schemas cover legacy definitions; source mutation cannot leak; progression joins in source order exactly once',()=>{
-  assert.equal(catalog.list('mate').length,9);
+  assert.equal(catalog.list('mate').length,11);
   assert.equal(catalog.list('roster-combo').length,12);
   const defs=rosterDefinitions(),d=defs.find(x=>x.id===m);d.data.stats[0].atOne=999;
   assert.equal(catalog.require('mate',m).data.stats[0].atOne,1.2);
@@ -303,5 +307,56 @@ test('support slots replace only the target and preserve gaps across reload and 
   assert.deepEqual(must(doIt(replaced,late,mk('set-lead',b))).roster.deck,{lead:b,support:[n],positions:[2]});
   for(const positions of [[2,0],[0,0],[0,3],[0]]) {
     assert.equal(validateRoster(catalog,{...gap,deck:{...gap.deck,positions}}),false);
+  }
+});
+
+test('C02 ownership gates: ending acknowledgement for Eutteum; every C01/C02 board at 3★ for Click before ending acknowledgement',()=>{
+  const e='mate:eutteum', c='mate:click';
+  const p=structuredClone(createProgress());p.maxL=116;p.endSeen=1;
+  const c2=editCycle(p,2);c2.maxL=91;
+  for(const [i,cy] of [[1,p],[2,c2]])for(let L=1;L<=cycLevels(i);L++)cy.stars[L]=3;
+  const f=()=>facts({...progressFacts(p),endSeen:p.endSeen});
+  const reward=(s)=>must(doIt(s,f(),{type:'join-progress'}));
+  c2.stars[90]=2;
+  let s=reward(createRoster()).roster;
+  assert.equal(s.members[e],undefined);
+  assert.equal(s.members[c],undefined);
+  assert.equal(Object.keys(summonOdds(catalog,s)).length,9);
+  for(const id of [e,c]) {
+    assert.equal(doIt(s,f(),{type:'grant-resolved',source:'dispatch',signals:[{id,count:1}]}).code,'INVALID_GRANT');
+    assert.equal(doIt(s,f(),mk('give-pick',id),wallet({[pick]:25})).code,'UNOWNED');
+  }
+  p.endSeen=2;
+  assert.deepEqual(reward(s).outcome,[e]);
+  p.endSeen=1;c2.stars[90]=3;p.stars[115]=2;
+  assert.deepEqual(reward(s).outcome,[]);
+  p.stars[115]=3;c2.maxL=90;
+  assert.deepEqual(reward(s).outcome,[]);
+  c2.maxL=91;
+  assert.deepEqual(reward(s).outcome,[c]);
+  p.endSeen=2;
+  const both=reward(s);
+  assert.deepEqual(both.outcome,[e,c]);
+  assert.deepEqual(reward(both.roster).outcome,[]);
+  assert.equal(Object.keys(summonOdds(catalog,both.roster)).length,11);
+  const deck=must(doIt(both.roster,f(),mk('set-lead',c))).roster;
+  assert.equal(deck.deck.lead,c);
+  assert.equal(must(doIt(deck,f(),{type:'set-support',slot:0,previous:null,id:e})).roster.deck.support[0],e);
+  const flip=must(doIt(deck,f(),mk('set-lead',e))).roster;
+  assert.equal(doIt(flip,f(),{type:'set-support',slot:0,previous:null,id:c}).code,'UNOWNED');
+});
+
+test('released C02 leaders step their real product combat actions and Eutteum can support Click',async()=>{
+  const content=await createProductBattleContent();
+  const level=prepareC02CampaignLevel(1);
+  for(const id of ['eutteum','click']){
+    const s=createCampaignSession({content,level,runId:'hero-reward-'+id,biome:level.mapId,
+      bossGap:8,start:100,hero:{id,lv:1,charge:100},supports:id==='click'?[{id:'eutteum',lv:1}]:[]});
+    const config=s.checkpoint().battle.config;
+    assert.equal(config.loadout.hero,'bhero:'+id);
+    if(id==='click')assert.deepEqual(config.loadout.supports,['bsupport:eutteum']);
+    s.step({skill:true,tx:0});
+    assert.equal(s.view().hero.uses,1);
+    if(id==='click')assert.equal(s.view().n,112);
   }
 });

@@ -1,18 +1,19 @@
 // C02 progress is never indexed by the donor stage's C01 L.
-import {C02_REGIONS,C02_LEVELS} from '../c02.js';
+import {C02_REGIONS,C02_LEVELS,C02_FINAL_BOSS} from '../c02.js';
 export {C02_LEVELS};
 import {chapterStageCandidates} from './chapter-stages.js';
 import {prepareLevel,levelTag,levelTagInfo} from '../core.js';
 import {mainStoryLevel} from '../battle/campaign-session.js';
 import {tuneC02Stage} from './c02-balance.js';
 
-export const C02_STAGES=Object.freeze(C02_REGIONS.flatMap(region=>chapterStageCandidates(region,region.start-1)));
+export const C02_STAGES=Object.freeze(C02_REGIONS.flatMap(region=>chapterStageCandidates(region,region.start-1,{finaleBossId:C02_FINAL_BOSS})));
 export const c02StageAt=L=>Number.isSafeInteger(L)&&L>=1?C02_STAGES[L-1]:undefined;
 
 // Named regional climaxes are elite; a reused king road never makes its C02 midboss a king.
 export function c02StageTag(L){
   const p=c02StageAt(L);
   if(!p?.sourceLevel)return levelTagInfo('');
+  if(p.bossId===C02_FINAL_BOSS)return levelTagInfo('super');
   const donor=levelTag(p.sourceLevel,1).tag;
   return levelTagInfo(p.bossId==='bboss:'+p.mapId||donor==='super'?'hard':donor);
 }

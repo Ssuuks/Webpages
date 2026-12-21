@@ -257,7 +257,8 @@ export function enterArena(ctx, def, x, z, instance = {}) {
   // pats: next start time per pattern; gapT: earliest next start (d.gap); rep: a repeating pattern's remaining starts.
   // acc: damage taken toward the next stagger; stun: the stagger ends at this time (patterns and movement wait).
   ctx.st.foes.boss = { id, def, l2, phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + p.every),
-    tele: [], down: false, gapT: ctx.st.clock.t, rep: null, acc: 0, stun: 0 };
+    tele: [], down: false, gapT: ctx.st.clock.t, rep: null, acc: 0, stun: 0,
+    ...(d.move?.sweep?{sweep:{dir:1,next:ctx.st.clock.t,zones:[]}}:{}) };
 }
 /** Stagger (bboss.stagger, legacy clash knockback): damage taken outside a stagger accumulates; at `damage` the boss is
  *  staggered for `time` s (pending telegraphs and a repeat are cancelled, no carry), pushed `push` m away from the
@@ -321,6 +322,13 @@ function startTele(ctx, b, e, i) {
 /** R4: HP-threshold phase (one way; healing never reverts) applies S2 -> S8 -> S1 in one tick; then movement (only while
  *  no telegraph is pending), repeats and pattern starts. Without `gap` every due pattern starts (E04 behaviour); with
  *  `gap` one due pattern per start is drawn from the ai stream by weight and the next start waits `gap`. */
+export const activeSweepZones=(boss,t)=>boss?.sweep?.zones?.filter(zone=>zone.until>t)??[];
+export function bossGroundSpeed(ctx){
+  const b=ctx.st.foes.boss,sq=ctx.st.squad;
+  if(!b||b.down||!b.sweep)return 1;
+  const sweep=ctx.def(b.def).move.sweep;
+  return activeSweepZones(b,ctx.st.clock.t).some(z=>sq.x>=z.x0&&sq.x<=z.x1&&sq.z>=z.z0&&sq.z<=z.z1)?sweep.slow:1;
+}
 export function bossUpdate(ctx) {
   const b = ctx.st.foes.boss;
   if (!b || b.down) return;
@@ -351,7 +359,20 @@ export function bossUpdate(ctx) {
     const mul = d.move.approach ? e.moveSpeed / d.move.approach : 1;
     const step = Math.min(Math.abs(sq.x - e.x), d.move.speed * mul * DT);
     const z = d.move.approach ? Math.max(bossReach(ctx, d, b), e.z - e.moveSpeed * rate * DT) : e.z;
-    if (step > 0 || z !== e.z) ctx.l2.move(b.l2, clampX(e.x + Math.sign(sq.x - e.x) * step), z);
+    if(b.sweep){
+      const sweep=d.move.sweep, path=b.sweep, halfX=sweep.halfX, halfZ=sweep.halfZ;
+      if(e.x>=sweep.edge-1e-9)path.dir=-1;
+      else if(e.x<=-sweep.edge+1e-9)path.dir=1;
+      const x=Math.max(-sweep.edge,Math.min(sweep.edge,e.x+path.dir*d.move.speed*DT));
+      if(x!==e.x && t>=path.next-1e-9){
+        path.zones=activeSweepZones(b,t);
+        // Project the sweep onto the playable lane even while approaching.
+        path.zones.push({x0:Math.max(-EDGE,e.x-halfX),x1:Math.min(EDGE,e.x+halfX),
+          z0:sq.z-halfZ,z1:sq.z+halfZ,until:t+sweep.life});
+        path.next=t+.25;
+      }
+      if(x!==e.x||z!==e.z)ctx.l2.move(b.l2,x,z);
+    }else if (step > 0 || z !== e.z) ctx.l2.move(b.l2, clampX(e.x + Math.sign(sq.x - e.x) * step), z);
   }
   const ee = ctx.l2.body(b.l2,true);
   if (atClash(ctx, d, b, ee)) {

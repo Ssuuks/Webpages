@@ -1,6 +1,6 @@
 import { stableId } from '../kernel/contracts.js';
 import { signalId } from './wallet-data.js';
-import { MATES_DATA, AMMO_DATA, GUN_DATA, COMBO_DATA, ROSTER_RULES } from './roster-legacy-data.js';
+import { MATES_DATA, AMMO_DATA, GUN_DATA, COMBO_DATA, ROSTER_RULES, PROGRESS_ONLY_JOIN_KINDS } from './roster-legacy-data.js';
 
 const str={type:'string'}, count={type:'number',count:true}, num={type:'number'};
 const p={type:'number',probability:true}, bool={type:'boolean'};
@@ -11,7 +11,7 @@ const ref=namespace=>({type:'ref',namespace});
 
 export const rosterSchemas={
   mate:{ fields:{
-    name:str,order:count,joinKind:{type:'enum',values:['stars','clear']},joinAt:positive,
+    name:str,order:count,joinKind:{type:'enum',values:['stars','clear',...PROGRESS_ONLY_JOIN_KINDS]},joinAt:positive,
     lead:bool,support:bool,weight:{...positive,weight:true},signal:ref('currency'),
     stats:list(obj({key:str,atOne:num,atFive:num,scaled:bool})),skillCd:{...num,min:0},
     skillDuration:{...num,min:0,optional:true},match:{...str,optional:true},variantPassive:bool,variantSkill:bool,

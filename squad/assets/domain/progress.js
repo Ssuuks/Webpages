@@ -21,9 +21,17 @@ export function cycleProgress(state,cycle){
 export function editCycle(candidate,cycle){
   return cycle===1?candidate:(candidate.cyc[cycle]??=cycleState());
 }
+/** Unlike allStars(), this reward requires every real board in both story campaigns. */
+export function bothStoryCampaignsPerfect(p){
+  const c2=p.cyc[2];
+  if(p.maxL<=cycLevels(1)||!c2||c2.maxL<=cycLevels(2))return false;
+  for(let L=1;L<=cycLevels(1);L++)if(p.stars[L]!==3)return false;
+  for(let L=1;L<=cycLevels(2);L++)if(c2.stars[L]!==3)return false;
+  return true;
+}
 export function progressFacts(p){
   return deepFreeze({maxLevel:p.maxL,cycle2MaxLevel:p.cyc[2]?.maxL??0,
-    endedCycles:endedCycles(p),maxCycle:maxCycle(p),stars:totalStars(p),perfectCycle:allStars(p),
+    endedCycles:endedCycles(p),maxCycle:maxCycle(p),stars:totalStars(p),perfectCycle:allStars(p),bothStoryCampaignsPerfect:bothStoryCampaignsPerfect(p),
     learned:learnedOf(p),chapters:chapterUnlocks(p),endless:endlessUnlocks(p,CARD.stageMax)});
 }
 export function reduceProgress(p,command){

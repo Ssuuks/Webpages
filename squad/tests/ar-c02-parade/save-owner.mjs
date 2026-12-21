@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {appIdentity,appCatalog,PRE_C02_ROSTER_IDENTITY} from '../../assets/app/catalog.js';
+import {createRepository} from '../../assets/persistence/repository.js';
+import {createMemoryAdapter} from '../../assets/app/memory.js';
+import {createGame,validGame} from '../../assets/app/game.js';
+import {verify} from '../../assets/persistence/envelope.js';
+
+test('additive C02 heroes preserve verified pre-roster saves, writer lineage and receipts',async()=>{
+  const after=await appIdentity(),before=PRE_C02_ROSTER_IDENTITY;
+  assert.notEqual(after.catalogDigest,before.catalogDigest);
+  const adapter=createMemoryAdapter(), old=createRepository({adapter,identity:before,writerId:'before',newLineage:()=> 'lineage-1'});
+  const game=createGame(appCatalog);
+  assert.ok(validGame(appCatalog,game));
+  const first=await old.create(game);
+  const changed=await old.update(first.token,game,{command:{cmdId:'preserved',outcome:{ok:true}}});
+  const next=createRepository({adapter,identity:after,writerId:'after',priorIdentities:[before]});
+  const read=await next.read();
+  assert.deepEqual(read.envelope,changed.envelope);
+  assert.equal(read.readOnly,true);
+  const written=await next.takeover(read.token);
+  assert.equal(written.envelope.catalogDigest,after.catalogDigest);
+  assert.equal(written.envelope.revision,read.envelope.revision+1);
+  assert.equal(written.envelope.lineage,'lineage-1');
+  assert.deepEqual(written.envelope.game,game);
+  assert.deepEqual(written.envelope.commands,read.envelope.commands);
+  assert.deepEqual(written.envelope.receipts,read.envelope.receipts);
+  assert.equal((await verify(written.envelope,after)).lineage,'lineage-1');
+  assert.equal((await old.read()).code,'incompatible-catalog');
+  const damaged=structuredClone(read.envelope);
+  damaged.game.progress.maxL=99;
+  const malicious=createRepository({adapter:{read:async()=>damaged},identity:after,writerId:'after',priorIdentities:[before]});
+  assert.equal((await malicious.read()).code,'corrupt');
+});

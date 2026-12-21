@@ -25,7 +25,7 @@ test('training rows and details use the same skill and level projection as the h
       assert.ok(value && index.includes(value) && hero.includes(value), id + ' ' + value);
     }
     for (const value of [current.passiveName, current.passive, current.skill, current.support,
-      '기본 충전 ' + current.cd + '초', ...heroGrowthOf(id)]) {
+      '기본 충전 ' + current.cd + '초', ...(heroGrowthOf(id)??[])]) {
       assert.ok(value && hero.includes(value), id + ' ' + value);
     }
   }

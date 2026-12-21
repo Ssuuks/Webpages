@@ -5,6 +5,7 @@ const TUNING=Object.freeze({
   'C02-P04:1':{sourceLevel:76,bossHpMul:.73,par:440,gates:[{z:556,from:-190,to:85}]}, // L41: allow recovery after the forest boss
   'C02-P04:4':{sourceLevel:79,par:315,foes:{start:325,end:344,hpMul:.84},gates:[{z:64,from:-11,to:5}]}, // L44: avoid forcing losses before the dense wave
   'C02-P06:15':{sourceLevel:110,bossHpMul:.57,par:100,gates:[{z:162,from:-25,to:8},{z:310,from:-20,to:45},{z:310,from:40,to:70}]}, // L85: preserve risk but remove the lethal late lane
+  'C02-P06:20':{sourceLevel:115,bossHpMul:.83,par:190,gates:[{z:306,from:100,to:185}]}, // Sweep makes the same park road costlier than C01.
 });
 
 export const c02BalanceIds=Object.freeze(Object.keys(TUNING));

@@ -17,7 +17,7 @@ function errorResult(e) {
   return fail(code ?? 'storage-error');
 }
 
-export function createRepository({ adapter, identity, writerId, newLineage = () => crypto.randomUUID() }) {
+export function createRepository({ adapter, identity, writerId, priorIdentities=[], newLineage = () => crypto.randomUUID() }) {
   check(id(writerId) && Number.isSafeInteger(identity?.rulesVersion) && identity.rulesVersion >= 0 &&
     /^[0-9a-f]{8}$/.test(identity.catalogHash) && /^[0-9a-f]{64}$/.test(identity.catalogDigest));
   identity = Object.freeze({ rulesVersion: identity.rulesVersion,
@@ -25,9 +25,15 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
   const safely = fn => async (...args) => {
     try { return await fn(...args); } catch (err) { return errorResult(err); }
   };
+  // Only exact, explicitly declared additive predecessor catalogs are admitted.
+  // Read-only tabs can inspect them; the next CAS by the writer seals under
+  // the new identity while retaining the game, receipt floor and lineage.
+  const acceptedIdentity=v=>priorIdentities.find(i=>v?.rulesVersion===i.rulesVersion&&
+    v.catalogHash===i.catalogHash&&v.catalogDigest===i.catalogDigest)??identity;
+  const verifyActive=v=>verify(v,acceptedIdentity(v));
   const get = async () => {
     const v = await adapter.read();
-    return v === undefined ? v : verify(v, identity);
+    return v === undefined ? v : verifyActive(v);
   };
   async function getForRepair() {
     const v = await adapter.read();
@@ -49,7 +55,7 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
     await verifySealed(next, identity);
     const result = await adapter.compareAndSwap(current, next, { signal, preservePrevious, preserveQuarantine, rawMatch: preserveQuarantine });
     if (!result.applied) {
-      if (result.current !== undefined) await verify(result.current, identity);
+      if (result.current !== undefined) await verifyActive(result.current);
       return stale(result.current);
     }
     return expose(next);
@@ -80,7 +86,7 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
     try { parsed = JSON.parse(backup); } catch { throw new SaveError('corrupt-backup'); }
     check(record(parsed) && typeof parsed.checksum === 'string' && record(parsed.envelope), 'corrupt-backup');
     check(parsed.checksum === await backupChecksum(parsed.envelope), 'corrupt-backup');
-    return verify(parsed.envelope, identity);
+    return verifyActive(parsed.envelope);
   }
   async function damaged(raw) {
     check(raw !== undefined, 'missing');
@@ -93,10 +99,10 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
     throw new SaveError('verified-history'); // use normal receipt-preserving repair
   }
   async function getVerifiedRepair(raw) {
-    try { return await verify(raw, identity); }
+    try { return await verifyActive(raw); }
     catch (e) {
       if (e.code !== 'corrupt') throw e;
-      return verifyRecoveryFloor(raw, identity);
+      return verifyRecoveryFloor(raw,acceptedIdentity(raw));
     }
   }
   async function replaceDamaged(token, game, source, {signal, confirm} = {}) {
@@ -224,7 +230,7 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
     exportPreviousBackup: safely(async () => {
       const prior = await adapter.readPrevious();
       if (prior === undefined) return fail('missing');
-      await verify(prior, identity);
+      await verifyActive(prior);
       return { ok: true, backup: canonical({ envelope: prior, checksum: await backupChecksum(prior) }) };
     }),
     restoreBackup: safely(async (backup, token = null, { signal, repairRaw, validateGame } = {}) => {
@@ -236,13 +242,13 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
       if(repair){
         if(!sameRaw(repairRaw,current))return fail('recovery-conflict');
         // This explicit path is only for a damaged body with a verified receipt floor.
-        try{await verify(current,identity);return fail('recovery-conflict');}catch(e){if(e.code!=='corrupt')throw e;}
+        try{await verifyActive(current);return fail('recovery-conflict');}catch(e){if(e.code!=='corrupt')throw e;}
       }
       if (current && (!same(token, current) || (!repair && current.writerId !== writerId))) return stale(current);
       if (!current && token !== null) return stale(undefined);
       let preservePrevious = false, preserveQuarantine = false;
       if (current) {
-        try { await verify(current, identity); preservePrevious = true; }
+        try { await verifyActive(current); preservePrevious = true; }
         catch (e) { if (e.code !== 'corrupt') throw e; preserveQuarantine = true; }
         check(current.lineage === source.lineage, 'lineage-mismatch');
         const present = new Map(source.receipts.map(x => [keyOf(x), canonical(x)]));

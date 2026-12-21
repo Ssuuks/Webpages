@@ -13,10 +13,13 @@ export function battleScenerySample(mapId){
 }
 
 // P01–P05 reuse the exact named C01 boss asset (not the regional mid-boss).
-// The C02 park finale is a different boss with no approved combat binding.
+// The park finale uses its own C02 stage, not the C01 regional boss sample.
 export function battleBossSample(mapId){
   const stage=battleScenerySample(mapId);
-  if(mapId==='park')return {label:'마지막 퍼레이드 차',assetStatus:'pending',params:null};
+  if(mapId==='park'){
+    const final=C02_STAGE_CANDIDATES.at(-1);
+    return {label:'마지막 퍼레이드 차',assetStatus:'reuse',id:final.bossId,level:final.chapterLevel,params:c02StageParams(final)};
+  }
   const index=BIOMES.findIndex(b=>b.id===mapId),wanted='bboss:'+mapId;
   for(let level=stage.level;level<=worldEnd(index);level++){
     if(c1BossDef(level)===wanted)return {label:BIOMES[index].boss.name,assetStatus:'reuse',id:wanted,level,

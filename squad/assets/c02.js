@@ -9,8 +9,8 @@ export const C02_REGIONS=Object.freeze(C02_REGION_DESIGN.map((region,index)=>{
 export const C02_LEVELS=cursor-1;
 export const c02RegionAt=L=>Number.isSafeInteger(L)?C02_REGIONS.find(r=>L>=r.start&&L<=r.end):undefined;
 export const c02ChaptersCleared=maxLevel=>C02_REGIONS.filter(r=>maxLevel>r.end).length;
-// P06 last has no approved arena boss yet. C02 cannot end without it.
-export const c02Playable=L=>!!c02RegionAt(L)&&L<C02_LEVELS;
+export const C02_FINAL_BOSS='bboss:last-parade';
+export const c02Playable=L=>!!c02RegionAt(L);
 
 const rosterAmmo=new Set(['rapid','frost','acid','burst','shock']);
 export const c02RewardUnlocked=(id,maxLevel)=>C02_REGIONS.some(r=>maxLevel>r.end&&r.rewardCandidates?.some(x=>x.id===id));

@@ -10,6 +10,8 @@ import { buildFoeSkins, FOE_ALTS, FOE_SKIN, FOE_BURST } from './foes.js';
 import { BIOME_EXTRA, BIOME_PATCH, PROP_SHEETS, PROP_WORLD_H } from './biomes.js';
 import { BOSS_SHEETS, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TEXT, BOSS_TIER, BOSS_LOOKS } from './bosses.js';
 import { OBST_SHEETS, OBST_WORLD_H } from './obstacles.js';
+import { HERO64 as EUTTEUM_DOT } from './hero64/eutteum.js';
+import { HERO64 as CLICK_DOT } from './hero64/click.js';
 
 export const OUT = '#2B1D2E';
 
@@ -793,6 +795,13 @@ export const ICON_PAL_EXPORT = ICON_PAL;
 /* 병과·영웅 → 시트. 화염병(flame)은 무한모드 4단계 판에만 나온다(캠페인 화면은 UNITS[k].endless를 뺀다) */
 export const UNIT_ART = { medic: 'medic', sniper: 'sniper', rocket: 'rocket', flame: 'flame' };
 export const CAPTIVE_ART = { medic: 'captive_medic', sniper: 'captive_sniper', rocket: 'captive_rocket', flame: 'captive_flame' };
+// Legacy fallback and canvas portrait are derived from the same approved dot, never another hero.
+const sampleDot=(frame,w,h,x,y,step)=>Array.from({length:h},(_,i)=>
+  Array.from({length:w},(_,j)=>frame[y+i*step]?.[x+j*step]??'.').join(''));
+for(const dot of [EUTTEUM_DOT,CLICK_DOT]){
+  SHEETS[dot.sheet]={pal:dot.palette,frames:dot.slots.map(slot=>sampleDot(dot.art[slot],22,22,0,0,3))};
+  SHEETS['face_'+dot.heroId]={pal:dot.palette,frames:[sampleDot(dot.art.down,30,30,17,2,1)]};
+}
 export const HERO_ART = {
   mungchi: { back: 'hero_mungchi', portrait: 'face_mungchi', color: '#FF9F43', dark: '#B4561A' },
   bori: { back: 'hero_bori', portrait: 'face_bori', color: '#FF8FB8', dark: '#B03C70', band: '#D9558F' },   // band: 스킬 컷인 띠
@@ -804,6 +813,8 @@ export const HERO_ART = {
   sprite: { back: 'hero_sprite', portrait: 'face_sprite', color: '#FF7A8A', dark: '#5E2248', band: '#B84A7E' },
   newt: { back: 'hero_newt', portrait: 'face_newt', color: '#FF8A3C', dark: '#A84E12' },
   puppy: { back: 'hero_puppy', portrait: 'face_puppy', color: '#FF9FD0', dark: '#B04A86', band: '#E070AE' },
+  eutteum: { back: 'hero_eutteum', portrait: 'face_eutteum', color: '#B8A4E6', dark: '#564675' },
+  click: { back: 'hero_click', portrait: 'face_click', color: '#B8C4D6', dark: '#536783' },
 };
 
 /* 애니메이션 표(프레임 번호, 초당 프레임) */

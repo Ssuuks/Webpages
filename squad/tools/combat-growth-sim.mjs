@@ -212,7 +212,7 @@ function foeTraceSummary(authored, rows){
 export async function runTrial(spec, content=undefined, preparedLevel=undefined, options={}){
   const chapter=options.campaignChapter??1;
   if(chapter!==1&&chapter!==2)throw new RangeError('unknown simulation chapter');
-  const stageId=integer(spec.stageId,1,chapter===2?C02_LEVELS-1:GROWTH_V3_CAMPAIGN_END,'stageId');
+  const stageId=integer(spec.stageId,1,chapter===2?C02_LEVELS:GROWTH_V3_CAMPAIGN_END,'stageId');
   const {policy='greedy',maxTicks=9500,growthV3=true,loadout={},restoreTick=170,traceFoes=true}=spec;
   if(typeof traceFoes!=='boolean')throw new RangeError('traceFoes must be boolean');
   const traces=[];

@@ -14,6 +14,7 @@
 | [우락이](encounters/bboss-desert-king.md) | 진보스 | bboss:desert-king | 5 | HD3 등록 |
 | [뽀글이](encounters/bboss-forest.md) | 네임드 보스 | bboss:forest | 5 | HD3 등록 |
 | [뽀글이](encounters/bboss-forest-king.md) | 진보스 | bboss:forest-king | 5 | HD3 등록 |
+| [마지막 퍼레이드 차](encounters/bboss-last-parade.md) | 진보스 | bboss:last-parade | 5 | 기존 코드 도트 |
 | [화르륵](encounters/bboss-lava.md) | 네임드 보스 | bboss:lava | 5 | HD3 등록 |
 | [화르륵](encounters/bboss-lava-king.md) | 진보스 | bboss:lava-king | 5 | HD3 등록 |
 | [석탄 노동 거인](encounters/bboss-mid-coal.md) | 중간 보스 | bboss:mid-coal | 4 | HD3 등록 |

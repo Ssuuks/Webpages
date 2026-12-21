@@ -69,3 +69,12 @@ export const appCatalog=loadLocalVN();
 let identity=null;
 /** Save identity: owner catalog + A01 state descriptor (async SHA-256). */
 export function appIdentity(){return identity??=productIdentity(createAppCatalog({narrative:false}),APP_DESCRIPTOR);}
+
+
+// Additive roster release: exact permanent catalog identity of #627 e2b7551,
+// before the two hero/signal definitions were admitted. Game schema unchanged.
+// Verification still uses every byte of the prior envelope, receipts and guard.
+export const PRE_C02_ROSTER_IDENTITY=Object.freeze({
+  rulesVersion:1,catalogHash:'8158e52b',
+  catalogDigest:'571a4d80394bae4045448a3c4840909267bacace289ede0d5150dd46e6effa70',
+});

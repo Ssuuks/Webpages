@@ -622,7 +622,7 @@ function runtime(cfg, content, st0, l20, ports) {
     // R2 squad: move (pads scale the forward speed; a held defence front stops it), wind and dividers (BF), R once per
     // tick, shape only when it changes (S1), companions follow.
     const fwd = c.phase === 'arena' || st.mode.front?.hold ? 0 : ctx.stage.speed * BF.forwardMul(ctx);
-    BS.moveSquad(sq, input, fwd);
+    BS.moveSquad(sq, input, fwd, BE.bossGroundSpeed(ctx));
     for (const k of BF.constrainSquad(ctx, prevX)) cues.push(k);
     if (fwd > 0 && sq.z > st.growth.highZ) st.growth.highZ = sq.z;
     const R = BS.radiusOf(sq.n), shape = BS.shapeOf(R);
@@ -1283,6 +1283,15 @@ function runtime(cfg, content, st0, l20, ports) {
       need(boss.rep === null || (!!d.patterns[boss.rep.pat]?.repeat && Number.isSafeInteger(boss.rep.left) && boss.rep.left >= 1), 'foes.boss.rep', 'repeat');
       need(Number.isFinite(boss.gapT), 'foes.boss.gapT', 'gap clock');
       need(Number.isFinite(boss.acc) && boss.acc >= 0 && (!d.stagger ? boss.acc === 0 : boss.acc < BE.bossStaggerNeed(d,ctx.stage.star3Troops,encounterHpScale,boss.tele.some(t=>t.kind==='charge'))) && Number.isFinite(boss.stun) && boss.stun <= c.t + (d.stagger?.time ?? 0) + 1e-9, 'foes.boss.stagger', 'stagger state');
+      if(d.move?.sweep){
+        const q=boss.sweep;
+        need(q && [-1,1].includes(q.dir) && Number.isFinite(q.next) && q.next<=c.t+.25+1e-9 &&
+          Array.isArray(q.zones) && q.zones.length<=6 && q.zones.every(z=>
+            ['x0','x1','z0','z1','until'].every(k=>Number.isFinite(z[k]))&&z.x0>=-4.4&&z.x1<=4.4&&
+            z.x1>z.x0&&z.x1-z.x0<=2*d.move.sweep.halfX+1e-9&&z.z1>z.z0&&
+            z.z1-z.z0<=2*d.move.sweep.halfZ+1e-9&&z.until<=c.t+d.move.sweep.life+1e-9),
+          'foes.boss.sweep','bounded corrosion trail');
+      }else need(boss.sweep===undefined,'foes.boss.sweep','boss does not have sweep');
       if (!boss.down) {
         linked(boss, 'boss', 'foes.boss');
         // The boss holds still while a telegraph is pending: the drawn origin is the judged origin.

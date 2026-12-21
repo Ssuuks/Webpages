@@ -710,8 +710,7 @@ function renderTitle() {
   const presettle = presettled();
   $('scrTown').toggleAttribute('data-presettle', presettle);
   if (presettle) $('townNext').textContent = '';
-  const awaitingFinal=data.cycle===2&&curProg().cur===C02_LEVELS;
-  $('btnPlay').querySelector('b').textContent = settlementPending()?'정착 이야기':awaitingFinal?'지역 선택':'출격';
+  $('btnPlay').querySelector('b').textContent = settlementPending()?'정착 이야기':'출격';
   $('sortieLevel').hidden = settlementPending();
   const eb = endlessBest();
   $('tEndless').textContent = eb.runs ? `최고 기록 · 보스 ${eb.best}` : '죽을 때까지 이어지는 한 판';
@@ -1200,7 +1199,7 @@ const renderPet = () => matesView.renderRadio();
 
 /* 새로 합류한 영웅 안내(한 명씩) */
 function newlyEarned() {
-  return BR.pendingAcquisitions(data).map(x => x.id);
+  return BR.pendingAcquisitions(data).filter(x=>x.id!=='click'||(data.endSeen|0)>=2).map(x=>x.id);
 }
 /* 안내 · 소식 확인은 N03 명령. 화면 이동은 확정 전에 열고, N03이 지금 소식과 같은지 다시 본다 */
 const NOTICE_WHY = { STALE_NOTICE: 'stale', SETTLEMENT_UNAVAILABLE: 'unavailable', INVALID_ACTION: 'route' };
@@ -1692,7 +1691,7 @@ function renderLevels() {
       b.classList.add('tag-' + tg.tag);
       b.appendChild(tagBadge(tg, false, 1));
     }
-    if (!open) b.setAttribute('aria-label', levelsCycle===2&&L===C02_LEVELS?'마지막 퍼레이드 차 준비 중':`레벨 ${L}${tg.label ? ' ' + tg.label : ''} 잠김`);
+    if (!open) b.setAttribute('aria-label', `레벨 ${L}${tg.label ? ' ' + tg.label : ''} 잠김`);
     else if (tg.label) b.setAttribute('aria-label', `레벨 ${L} ${tg.label}, 별 ${st}개`);
     if (L === P.cur && levelsCycle === data.cycle) b.classList.add('cur');
     // 지난 레벨을 골라도 '이어하기' 위치(cur)는 바꾸지 않는다
@@ -2005,7 +2004,7 @@ function tryStart(L, opts = {}) {
     return;
   }
   if(cyc===2&&!c02Ready(cyc,L)||cyc>topCycle()||L>prog(data,cyc).maxL){
-    toast(cyc===2&&L===C02_LEVELS?'마지막 퍼레이드 차는 아직 준비 중이에요.':'아직 출격할 수 없는 판이에요.',2600);goTitle(true);return;
+    toast('아직 출격할 수 없는 판이에요.',2600);goTitle(true);return;
   }
   opts = { ...opts, cycle: cyc };
   const r = pendingRun();
@@ -2321,7 +2320,7 @@ function showBossBarLater() { bossBarFor = s; const target = s; setTimeout(() =>
 function prepBiome(L, cyc = 1, mode = '') {
   const bid = campaignBiome(Math.max(1,L|0),cyc).id;
   renderer.prepBiome(bid);
-  if (cyc > 2) renderer.prepBoss(bid, { L, cyc, mode });
+  if (cyc >= 2) renderer.prepBoss(bid, { L, cyc, mode, mapId:cyc===2?bid:undefined, bossId:cyc===2?c02StageAt(L)?.bossId:undefined });
 }
 
 /* 레벨·영웅·강화로 이번 판을 준비하고 카드 뒤에 출발 장면을 깐다 */
@@ -4556,7 +4555,7 @@ async function finishNow(onWriteFailure) {
   const P = prog(data, cyc);
   const coins = paid ? v.coins : 0;
   const egg = paid && v.parts > 0;
-  const joined2 = HERO_IDS.filter((id) => ownedHero(id) && !heroesBefore.has(id));
+  const joined2 = HERO_IDS.filter(id=>ownedHero(id)&&!heroesBefore.has(id)&&!(id==='click'&&cyc===2&&L===C02_LEVELS&&(data.endSeen|0)<2));
   const newMates = paid ? Object.keys(MATES).filter((id) => !HERO_IDS.includes(id) && mateJoined(data, id) && !matesBefore.has(id)) : [];
   const newAmmo = paid ? v.newAmmo || [] : [];
   const newGun = paid ? v.newGun || [] : [];
@@ -4635,8 +4634,7 @@ async function finishNow(onWriteFailure) {
   const firstRecall = won && recallDue(data);
   const beforeVillage = presettled();
   const firstSettle = won && settlementPending();   // BT-C: P01 L15 — 새벽 · 정착을 보고 최초 마을로
-  const chapterPause=won&&cyc===2&&L===C02_LEVELS-1;
-  $('resPrimary').textContent = chapterPause?'마을로 · 최종전 준비 중':firstSettle ? '마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : cyc===1?'2장 미러월드로':'마을로') : won ? '다음 레벨' : '다시 도전';
+  $('resPrimary').textContent = firstSettle ? '마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : cyc===1?'2장 미러월드로':'마을로') : won ? '다음 레벨' : '다시 도전';
   // 별을 다 못 받은 승리: 바로 다시 해서 별을 채울 수 있게(다음 별까지 몇 명 더 — 지원 판은 지원 없이 다시)
   const replay = !beforeVillage && won && stars < 3 && !firstRecall;
   $('resReplay').hidden = !replay;
@@ -5129,7 +5127,7 @@ function releaseWake() {
 
 /* ---------- 버튼 ---------- */
 function on(id, fn) { $(id).addEventListener('click', (e) => { unlock(); fn(e); }); }
-on('btnPlay', () => { if (settlementPending()) { if (!modalOpen()) afterStory(goTitle); return; } if(data.cycle===2&&curProg().cur===C02_LEVELS){openLevels();return;} tryStart(curProg().cur); });
+on('btnPlay', () => { if (settlementPending()) { if (!modalOpen()) afterStory(goTitle); return; } tryStart(curProg().cur); });
 on('cycPrev', () => { sfx.click(); levelsCycle--; renderLevels(); });
 on('cycNext', () => { sfx.click(); levelsCycle++; renderLevels(); });
 on('btnEndless', () => { if (!modalOpen() && endlessMapOpen()) fieldView.openDawn(); });
@@ -5279,7 +5277,6 @@ on('resPrimary', () => {
     afterStory(() => { if ((data.endSeen | 0) < runCycle) openEnding(runCycle); else startCycle(runCycle + 1); });
     return;
   }
-  if(won&&runCycle===2&&lv.L===C02_LEVELS-1){afterStory(()=>goTitle(true));return;}
   const next = won ? lv.L + 1 : lv.L;
   // 다시 도전은 카드 없이 바로 달린다(카드 내용은 짧은 알림으로)
   const opts = won ? { cycle: runCycle, direct: presettled() } : { quick: true, cycle: runCycle };

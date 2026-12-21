@@ -1,5 +1,6 @@
 import {AMMO_NUM,RECOVERY_TUNING as RT} from './catalog/combat-tuning.js';
 import { worldOf, ammoUnlockRegion } from './c1.js';
+import { MATES_DATA, progressOnlyJoin } from './catalog/roster-legacy-data.js';
 /* 영웅·특수병과 명단 — 이름·소개·수치를 한곳에 둔다(시뮬레이션·화면·테스트가 함께 읽는다). DOM 없음. */
 
 /* 특수병과: 판 안에서만 얻는다(철창 구출, 금색 게이트). 분대에 최대 3명, 병과마다 1명.
@@ -182,6 +183,20 @@ export const HEROES = {
     passive: { name: '흥정', text: (lv) => `보급 상자에서 얻는 병사 +${pctOf(kitMod('puppy-passive', 'gain.mul', lv) - 1)}%` },
     skill: { name: '떨이 세일', cd: 18, dur: 0.5, text: (lv) => `병사 ${kitHero('puppy').actions[0].nByLevel[kitLv(lv) - 1]}명이 즉시 합류해요` },
   },
+  eutteum: {
+    name: '으뜸', role: '제어', color: '#B8A4E6',
+    line: '내가 직접 현장에서 검증하겠어.',
+    unlock: { type: 'c02-ending', text: '2장 엔딩 확인 뒤 합류' }, num: {},
+    passive: { name: '전용 충격탄', text: () => `으뜸의 기본 공격이 일반 적을 밀쳐 내요. 추가 충격탄의 넉백 확률은 ${pctOf(kitEffect('knockback').chance)}%예요.` },
+    skill: { name: '정리의 귀결', cd: kitHero('eutteum').cd, dur: kitHero('eutteum').duration, text: lv => `${kitHero('eutteum').duration}초 동안 본대 공격 속도 ×${kitMod('eutteum-haste', 'attack.speed', lv).toFixed(2)}. 공격 특수병 공격에 충격탄을 더해요.` },
+  },
+  click: {
+    name: '딸깍', role: '증원', color: '#B8C4D6',
+    line: '나도 갈래. 이거 챙겼어!',
+    unlock: { type: 'c01-c02-perfect', text: '1장·2장 모든 스테이지에서 별 3개를 얻으면 합류' }, num: {},
+    passive: { name: '음공', text: () => `기본 공격으로 전방의 일반 적을 ${kitEffect('sonic-push').op.distance.value}m 밀쳐 내요.` },
+    skill: { name: '여기 여기 붙어라!', cd: kitHero('click').cd, dur: kitHero('click').duration ?? 0, text: lv => `전투 기준 병력의 ${pctOf(kitHero('click').actions[0].fractionByLevel[kitLv(lv)-1])}%만큼 의용군을 모아요. 현재 병력이나 회복과는 별개예요.` },
+  },
 };
 /* 성 특성(STORY.md 4.4 — 대장일 때, 아홉 모두 같다): 3성 '첫 나팔' = 판 시작에 스킬 게이지 charge, 5성 '손발' = 스킬 대기 ×cd.
    판에는 opt.hero.star → s.hero.star(3성 이상일 때만 필드가 생긴다 — 없으면 해시 그대로) */
@@ -291,6 +306,11 @@ export const PETS = {
     name: '짤랑', biome: 'park', fx: 'coin', p: [0.05, 0.25], color: '#FF9FD0',
     line: '오늘 장사 짭짤한데?',
     fxName: '줍줍', text: (lv) => `판이 끝날 때 ${pp('puppy', lv)}% 확률로 받는 코인이 두 배`,
+  },
+  eutteum: {
+    name: '으뜸', fx: 'knockback-sniper', p: [kitEffect('knockback').chance, kitEffect('knockback').chance], color: '#B8A4E6',
+    line: '검증은 철저하게.',
+    fxName: '보조정리', text: () => `저격 특수병의 공격에 충격탄을 더해 일반 적을 ${pctOf(kitEffect('knockback').chance)}% 확률로 밀쳐 내요.`,
   },
   /* ---- 핵심 셋의 지원 솜씨(STORY.md 4.2 · PLAN.md 단계 4 — 새 fx id, 판 규칙은 core.js의 그 fx 길에서만). 옛 펫 틀 그대로(p: [Lv1, Lv10]) ---- */
   mungchi: {
@@ -974,14 +994,17 @@ export const MATES = {
   sprite: { name: '이슬', kind: '방어', join: { type: 'clear', L: 33 }, lead: true, sup: true },
   newt: { name: '영차', kind: '방어', join: { type: 'clear', L: 43 }, lead: true, sup: true },
   puppy: { name: '짤랑', kind: '운영', join: { type: 'clear', L: 53 }, lead: true, sup: true },
+  ...Object.fromEntries(MATES_DATA.filter(d=>progressOnlyJoin(d.joinKind)).map(d=>[d.key,{
+    name:d.name,kind:HEROES[d.key].role,join:{type:d.joinKind},lead:d.lead,sup:d.support
+  }])),
 };
 export const MATE_IDS = Object.keys(MATES);
 /* 대장 키트(HEROES) · 지원 솜씨(PETS)가 있는 동료(합류 차례) — 단계 4부터 아홉 모두 */
 export const LEAD_IDS = MATE_IDS.filter((id) => HEROES[id]);
 export const SUP_IDS = MATE_IDS.filter((id) => PETS[id]);
 /* 진행으로 합류한 동료(1회차 그 레벨을 깼거나 별을 모았다 — 지난 진행에도 소급). maxL = 1회차의 열린 가장 높은 레벨 */
-export const matesEarned = (maxL, stars) => MATE_IDS.filter((id) => { const j = MATES[id].join; return j.type === 'stars' ? stars >= j.n : maxL > j.L; });
-for (const id of MATE_IDS) MATES[id].joinText = MATES[id].join.type === 'stars' ? `별 ${MATES[id].join.n}개를 모으면 합류` : `레벨 ${MATES[id].join.L}을 깨면 합류`;
+export const matesEarned = (maxL, stars) => MATE_IDS.filter((id) => { const j = MATES[id].join; return j.type === 'stars' ? stars >= j.n : j.type === 'clear' && maxL > j.L; });
+for (const id of MATE_IDS) MATES[id].joinText = progressOnlyJoin(MATES[id].join.type) ? HEROES[id].unlock.text : MATES[id].join.type === 'stars' ? `별 ${MATES[id].join.n}개를 모으면 합류` : `레벨 ${MATES[id].join.L}을 깨면 합류`;
 /* 성(1~5 ◆): 성 s의 지원 세기 = 펫 Lv 2s. 성 올리기는 신호만 — STAR_SIG[s−1]이 s → s+1(모두 44) */
 export const STAR_MAX = 5;
 export const STAR_SIG = [5, 9, 13, 17];

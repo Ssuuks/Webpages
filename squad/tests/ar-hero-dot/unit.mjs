@@ -67,7 +67,7 @@ test('per-frame muzzle coordinates match metadata and stay on the gun',()=>{
   });
 });
 
-test('product sheets carry hero64 for the nine battle heroes only',async()=>{
+test('product sheets carry hero64 for all eleven product battle heroes',async()=>{
   const {productBattleSheets,createBG3MatrixSource,HERO64_BATTLE_IDS}=await import('../../assets/pix/bg3-source.js');
   const {HERO_ART}=await import('../../assets/pix/art.js');
   assert.deepEqual([...HERO64_BATTLE_IDS].sort(),Object.keys(HERO_ART).sort());
@@ -75,7 +75,7 @@ test('product sheets carry hero64 for the nine battle heroes only',async()=>{
   assert.deepEqual(Object.keys(on).filter(k=>k.startsWith('hero_')).sort(),HERO64_BATTLE_IDS.map(id=>`hero_${id}`).sort());
   assert.deepEqual(Object.keys(off).filter(k=>k.startsWith('hero_')),[]);
   const source=createBG3MatrixSource(on);
-  assert.deepEqual(await source.load(['hero_bori','hero_nabi','hero_eutteum']),['hero_bori','hero_nabi']);
+  assert.deepEqual(await source.load(['hero_bori','hero_nabi','hero_eutteum']),['hero_bori','hero_nabi','hero_eutteum']);
   const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
   for(const id of HERO64_BATTLE_IDS)assert.ok(sw.includes(`'./assets/pix/hero64/${id}.js'`),id);
 });
@@ -86,7 +86,7 @@ test('heroes use a sheet walkFPS whenever the sheet is native HD3, not only in t
   assert.match(src,/const walkFPS = aim\?\.walkFPS;/);
 });
 
-// Roster heroes (#535 method, same canon-mapping as Bori). 으뜸·딸깍 are data only (not in HERO_ART).
+// Roster heroes (#535 method, same canon-mapping as Bori). All released heroes use their approved mappings.
 const ROSTER=['mungchi','fox','nabi','penguin','cat','sprite','newt','puppy','eutteum','click'];
 const GUNS=new Set(['mungchi','nabi']);   // muzzle flash only where the canon holds a firearm
 for(const id of ROSTER){
@@ -101,7 +101,7 @@ for(const id of ROSTER){
     }
     const src=hero64Source();
     assert.equal(src.format,'bg3-hero64');
-    if(SHEETS[`hero_${id}`])assert.ok(hdSheetSource(`hero_${id}`,src)===src,'atlas admits the hero64 sheet');   // 으뜸·딸깍: no battle sheet yet
+    if(SHEETS[`hero_${id}`])assert.ok(hdSheetSource(`hero_${id}`,src)===src,'atlas admits the hero64 sheet');
     assert.equal(src.frames.length,15);
     for(const f of src.frames)assert.deepEqual([f[2],f[3],f[4],f[5]],[66,66,33,63]);
     assert.equal(src.walkFPS,hero.rearFrames.fps);

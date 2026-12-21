@@ -9,7 +9,7 @@ test('BG3-04 opt-in maps existing heroes to native 3x source; default pilot stay
   assert.deepEqual(createBG3PilotSource().names(),['soldier']);
   const entries=BG3_HERO_WALK_NAMES.map(n=>[n,heroWalkSource(n)]);
   const source=createBG3PilotSource({heroWalkSources:entries});
-  assert.deepEqual(new Set(entries.map(([n])=>n)),new Set(Object.values(HERO_ART).map(h=>h.back)));
+  assert.deepEqual(new Set(entries.map(([n])=>n)),new Set(Object.entries(HERO_ART).filter(([id])=>id!=='eutteum'&&id!=='click').map(([,h])=>h.back)));
   for(const [n,src] of entries){
     assert.equal(source.get(n),src);
     assert.equal(hdSheetSource(n,src),src,n);
