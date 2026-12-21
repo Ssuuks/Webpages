@@ -39,16 +39,18 @@ test('product spit exposes its actual pending hit, renders on the matching foe, 
   const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
   const content=await createProductBattleContent();
   const config={runId:'spit-vfx',seed:7,squad:'bsquad:main',
-    stage:{speed:2,rows:[],props:[],foes:[{def:'bfoe:spit',x:0,z:13,hp:5000}],window:{ahead:96,back:4}},
-    mode:{win:'boss'},initial:{troops:30},loadout:{specials:[],facilities:[],specialCap:4}};
+    stage:{speed:8,rows:[],props:[],foes:[{def:'bfoe:spit',x:0,z:13,hp:5000,attack:10}],window:{ahead:96,back:4}},
+    mode:{win:'boss',kind:'campaign',level:5,spitLead:true,growthV3:30},initial:{troops:30},loadout:{specials:[],facilities:[],specialCap:4}};
   const bt=createBattle({config,content});
   bt.step({});
   const before=bt.digest();
-  const screen=newCampaignDisplay({L:5,speed:2,rows:[]});
+  const screen=newCampaignDisplay({L:5,speed:8,rows:[]});
   syncCampaignView(screen,bt);
   const [shot]=screen.spits,[foe]=screen.foes;
   assert.equal(shot.sourceId,foe.id);
-  assert.equal(shot.sz,13);
+  assert.equal(shot.sz,13); // station still controls collision and targeting
+  assert.ok(Math.abs(shot.z - (screen.squad.z+7.2))<1e-8);
+  assert.equal(shot.x,0);
   assert.equal(shot.r,1.2);
   assert.equal(foe.spitAge,0);
   assert.ok(Math.abs(shot.T-.9)<1e-8);
@@ -61,4 +63,16 @@ test('product spit exposes its actual pending hit, renders on the matching foe, 
   assert.equal(screen.spits.length,0);
   assert.equal(screen.foes[0].spitAge,undefined);
   assert.ok(bt.view().losses.spit>0);
+  // A pre-feature checkpoint has no flag; it stays on the old fixed-current-position rule after restore.
+  const legacy=createBattle({config:{...config,mode:{win:'boss',kind:'campaign',level:5}},content});
+  const old=restoreBattle({checkpoint:legacy.checkpoint(),content});
+  old.step({});
+  assert.ok(Math.abs(old.view().spitFlights[0].z-old.view().squad.z)<1e-8);
+  const dodge=createBattle({config,content});dodge.step({});
+  const fixed=dodge.view().spitFlights[0];
+  for(let i=0;i<57;i++){
+    dodge.step({tx:4});
+    if(i<25) assert.equal(dodge.view().spitFlights[0]?.z,fixed.z);
+  }
+  assert.equal(dodge.view().losses.spit??0,0);
 });

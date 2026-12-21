@@ -102,11 +102,12 @@ test('CD-BAL §3.7 evidence: the committed balance matrix still reproduces from 
   const lines=readFileSync(new URL('matrix.jsonl',dir),'utf8').trim().split('\n'), rows=lines.map(x=>JSON.parse(x));
   assert.equal(rows.length,2*2*9*34*2);
   assert.equal(summarize(rows)+'\n',readFileSync(new URL('summary.md',dir),'utf8'));
+  // The historical matrix predates predictive spit. Keep its exact stored evidence intact.
   // sampled re-run: an approved-route P02 stage (L18) and a P01 route stage (L15), both rules, one bot, two captains
   const o=parseArgs(['--stages','15-15','--heroes','fox,nabi','--policy','greedy']);
   const content=await createProductBattleContent();
   for(const L of [15,18]){
-    const fresh=(await runMatrix({...o,stages:[L,L]},content)).map(line);
+    const fresh=(await runMatrix({...o,stages:[L,L],spitLead:false},content)).map(line);
     const saved=lines.filter(x=>{const r=JSON.parse(x);return r.L===L&&r.policy==='greedy'&&(r.hero==='fox'||r.hero==='nabi');});
     assert.deepEqual(fresh,saved,'L'+L);
   }

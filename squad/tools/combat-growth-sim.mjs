@@ -231,7 +231,7 @@ export async function runTrial(spec, content=undefined, preparedLevel=undefined,
   const level=mainStoryLevel(authored,{growthV3,...(options.stageRoutes?{routes:options.stageRoutes}:{})});
   content??=await createProductBattleContent();
   let s=createCampaignSession({content,level,runId:`cg07:${stageId}:${level.seed}:${spec.variant??'base'}`,biome:level.mapId??biomeOf(stageId).id,
-    bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon,growthV3,traceFoes,...(ammo?{ammo:[{id:ammo}]}:{}),...(hero?{hero}:{}),supports,specials,
+    bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon,growthV3,traceFoes,spitLead:options.spitLead,...(ammo?{ammo:[{id:ammo}]}:{}),...(hero?{hero}:{}),supports,specials,
     ...(options.stageRoutes?{stageRoutes:options.stageRoutes}:{})});
   let arenaAt=null,stagger=0,peakActive=0,restored=false,lastLoss=null,lowest=Infinity,heroActivations=0,heroWasted=0,heroIdleTicks=0;
   for(let t=0;t<maxTicks&&!s.result();t++){

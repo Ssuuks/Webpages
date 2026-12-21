@@ -181,7 +181,7 @@ export const GROWTH_CAMPAIGN_REFERENCE = 0.7;
 // foes converted for the troops that actually fight them. Stages at or below the cap keep par × 0.7.
 export const GROWTH_CAMPAIGN_PAR_CAP = 150;
 export const campaignGrowthReference = par => Math.max(1,Math.round(Math.min(par,GROWTH_CAMPAIGN_PAR_CAP)*GROWTH_CAMPAIGN_REFERENCE));
-export function createCampaignSession({content,level,runId,kind='campaign',biome,bossGap,star3Troops,growthV3=false,
+export function createCampaignSession({content,level,runId,kind='campaign',biome,bossGap,star3Troops,growthV3=false,spitLead=true,
   start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N,traceFoes=false,stageRoutes=STAGE_ROUTES,battleProfile=level.battleProfile}) {
   if (!kinds.has(kind)||!Number.isFinite(bossGap)||bossGap<=0||!Number.isSafeInteger(fire)||fire<0)
     throw new TypeError('Invalid campaign launch metadata');
@@ -196,6 +196,7 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
   const boss=get(content,'bboss',battleProfile?.bossId??selected??'bboss:'+biome).id;
   const mode={win:'boss',kind,level:level.L,cycle:level.cycle??1,tag:level.tag,grade:bossGrade(level.tag),pursuit:PURSUIT_MODE_SCALE.campaign,
     ...(growthV3 ? {growthV3:campaignGrowthReference(level.par)} : {}),
+    ...(spitLead && kind==='campaign' ? {spitLead:true} : {}),
     arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp*(pilot?.bossHpMul ?? 1),speed:level.params.bossWalk}};
   validateArena(content,mode);
   const kitLevels=Object.fromEntries([

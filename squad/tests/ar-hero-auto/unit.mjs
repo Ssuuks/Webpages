@@ -220,8 +220,9 @@ test('Puppy grants before a division gate ahead, and not when that gate is far',
 // The immediate press (the pre-HERO-AUTO behaviour) wins with 2 stars and 132 troops. The contextual run must
 // match it. The 뭉치-type trigger wiped the squad here (act 2, idle 2.8 s, the third cast lost).
 test('방울 L32 regression: contextual timing equals the immediate press',async()=>{
-  const rows=await runSweep(parseArgs(['--heroes','penguin','--stages','32-32','--profiles','average',
-    '--timings','immediate,contextual','--squad','base']),content);
+  const options=parseArgs(['--heroes','penguin','--stages','32-32','--profiles','average',
+    '--timings','immediate,contextual','--squad','base']);
+  const rows=await runSweep({...options,spitLead:false},content);
   assert.equal(rows.length,4);
   for(const policy of ['greedy','sloppy']){
     const imm=rows.find(r=>r.policy===policy&&r.skillTiming==='immediate');
@@ -231,5 +232,11 @@ test('방울 L32 regression: contextual timing equals the immediate press',async
     assert.equal(imm.troops,132,policy);
     assert.deepEqual({won:ctx.won,stars:ctx.stars,troops:ctx.troops,act:ctx.act},
       {won:imm.won,stars:imm.stars,troops:imm.troops,act:imm.act},policy);
+  }
+  const live=await runSweep(options,content);
+  for(const policy of ['greedy','sloppy']){
+    const [imm,ctx]=['immediate','contextual'].map(t=>live.find(r=>r.policy===policy&&r.skillTiming===t));
+    assert.ok(imm.won && imm.stars>=2,JSON.stringify(imm));
+    assert.deepEqual([ctx.won,ctx.stars,ctx.troops,ctx.act],[imm.won,imm.stars,imm.troops,imm.act]);
   }
 });
