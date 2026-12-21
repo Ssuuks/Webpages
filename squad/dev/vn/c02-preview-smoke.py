@@ -83,6 +83,23 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
                     page.wait_for_function('(key)=>window.__bg3Lab?.()?.view.boss?.def===key',arg='bboss:'+boss,timeout=30000)
                 else:
                     assert boss_url is None
+                page.goto(base,wait_until='domcontentloaded')
+                page.locator('#region').select_option(f'C02-P0{n}')
+                stages=page.locator('#battle-stage option')
+                last=stages.count()
+                if n==6:
+                    assert stages.last.evaluate("option => option.disabled")
+                    last-=1
+                stage_id=f'C02-P0{n}:{last}'
+                page.locator('#battle-stage').select_option(stage_id)
+                play_url=page.locator('#battle-play').get_attribute('href')
+                page.goto(play_url+'&hold=1',wait_until='domcontentloaded')
+                page.wait_for_function('id=>window.__bg3Lab?.()?.stageId===id',arg=stage_id)
+                page.wait_for_function('(key)=>window.__bg3Lab?.()?.info.terrain.active.includes(key)',arg=terrain,timeout=30000)
+                expect(page.locator('#status')).to_contain_text(stage_id)
+                expect(page.locator('#scenario')).to_have_value('stage')
+                page.locator('#step').tap()
+                assert page.evaluate('window.__bg3Lab().view.tick') >= 1
                 assert page.evaluate('localStorage.length') == 0
                 assert page.evaluate('indexedDB.databases().then(x=>x.length)') == 0
                 print(f'PASS: C02 P0{n} actual battle renderer {terrain}, boss {boss or "unbound"}')

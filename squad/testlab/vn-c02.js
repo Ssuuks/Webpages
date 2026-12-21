@@ -3,7 +3,7 @@ import {createStoryView} from '../assets/storyview.js';
 import {vnSceneJSON} from '../assets/catalog/narrative-data.js';
 import {paintedPortrait} from '../assets/settlementart.js';
 import {WHO} from '../assets/story.js';
-import {battleBossSample,battleScenerySample} from './c02-battle-review.js';
+import {battleBossSample,battleScenerySample,C02_STAGE_CANDIDATES,c02StageParams} from './c02-battle-review.js';
 import {C02_PREVIEW_REGIONS} from './c02-vn.generated.js';
 
 const $=id=>document.getElementById(id);
@@ -32,8 +32,11 @@ function display(row,{link=false}={}){
     $('boss-sample').textContent=boss.label+' 전투 원형 보기';
   }else $('boss-sample').removeAttribute('href');
 
-  $('stage').textContent=Number.isInteger(region.provisionalStageCount)
-    ?'설계상 '+region.provisionalStageCount+'판 · 실제 판 배치 미확정':'판 배치 미확정';
+  const candidates=C02_STAGE_CANDIDATES.filter(s=>s.mapId===region.mapId);
+  $('stage').textContent='전투 초안 '+candidates.filter(s=>s.status==='candidate').length+'판 / 설계 '+candidates.length+'판';
+  $('battle-stage').replaceChildren(...candidates.map(s=>{const o=new Option(s.local+'판'+(s.status==='blocked'?' · 최종 보스 준비 중':''),s.id);o.disabled=s.status==='blocked';return o;}));
+  function setStageLink(){battle.search=c02StageParams(candidates.find(s=>s.id===$('battle-stage').value));$('battle-play').href=battle.href;}
+  $('battle-stage').onchange=setStageLink;setStageLink();
   $('rewards').replaceChildren(...region.rewardCandidates.map(reward=>{
     const item=document.createElement('li');item.textContent=reward.label;return item;
   }));

@@ -24,3 +24,23 @@ export function battleBossSample(mapId){
   }
   throw Error('재사용할 네임드 보스 미연결: '+mapId);
 }
+
+import {chapterStageCandidates} from '../assets/mode/chapter-stages.js';
+import {C02_PREVIEW_REGIONS} from './c02-vn.generated.js';
+
+let offset=0;
+export const C02_STAGE_CANDIDATES=Object.freeze(C02_PREVIEW_REGIONS.flatMap(region=>{
+  const rows=chapterStageCandidates(region,offset);
+  offset+=rows.length;
+  return rows;
+}));
+const candidatesById=new Map(C02_STAGE_CANDIDATES.map(row=>[row.id,row]));
+export function c02StageCandidate(stageId){
+  const row=candidatesById.get(stageId);
+  if(!row)throw new RangeError('알 수 없는 C02 전투판: '+stageId);
+  if(row.status==='blocked')throw new Error('마지막 퍼레이드 차 전투 준비 중입니다.');
+  return row;
+}
+export function c02StageParams(row){
+  return row.status==='blocked'?null:new URLSearchParams({c02Stage:row.id,level:String(row.sourceLevel),scenario:'stage'});
+}

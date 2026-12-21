@@ -83,3 +83,34 @@ sceneryTest('C02 reuses the five exact named battle assets, never Gomgom for the
   sceneryAssert.equal(battleBossSample('park').params,null);
   sceneryAssert.equal(battleBossSample('park').label,'마지막 퍼레이드 차');
 });
+
+import {C02_STAGE_CANDIDATES,c02StageCandidate,c02StageParams} from '../../testlab/c02-battle-review.js';
+import {launchLab,labContent} from '../../testlab/encounter.js';
+import {prepareLevel} from '../../assets/core.js';
+import {mainStoryLevel} from '../../assets/battle/campaign-session.js';
+
+test('C02 reuses full, unique regional roads in the new order and never reuses Gomgom for the finale',()=>{
+  assert.equal(C02_STAGE_CANDIDATES.length,90);
+  assert.equal(new Set(C02_STAGE_CANDIDATES.map(s=>s.id)).size,90);
+  assert.deepEqual(C02_STAGE_CANDIDATES.map(s=>s.chapterLevel),Array.from({length:90},(_,i)=>i+1));
+  for(const r of regions){
+    const rows=C02_STAGE_CANDIDATES.filter(s=>s.mapId===r.mapId);
+    const playable=rows.filter(s=>s.status==='candidate');
+    assert.equal(new Set(playable.map(s=>s.sourceLevel)).size,playable.length);
+    assert.ok(rows.slice(0,-1).every(s=>s.bossId.startsWith('bboss:mid-')));
+    const end=rows.at(-1);
+    if(r.mapId==='park'){
+      assert.equal(c02StageParams(end),null);
+      assert.throws(()=>launchLab(labContent,{c02Stage:end.id}),/퍼레이드 차/);
+    }else assert.equal(end.bossId,'bboss:'+r.mapId);
+    for(const row of playable){
+      const run=launchLab(labContent,{c02Stage:row.id,scenario:'empty',level:1});
+      const donor=mainStoryLevel(prepareLevel(row.sourceLevel,1));
+      assert.equal(run.mapId,r.mapId);
+      assert.equal(run.screen.mapId,r.mapId);
+      for(const k of ['foes','rows','props','arenaZ'])assert.deepEqual(run.level[k],donor[k],row.id+' '+k);
+      assert.equal(run.session.checkpoint().battle.config.mode.arena.boss,row.bossId);
+    }
+  }
+  assert.throws(()=>c02StageCandidate('C02-P06:21'));
+});

@@ -1,5 +1,6 @@
 // Test-only launch adapter. Production stage generation, BR session and projection are unchanged.
 import {prepareLevel,BOSS_GAP,ROAD,parFor,starGoals} from '../assets/core.js';
+import {c02StageCandidate} from './c02-battle-review.js';
 import {C1_LEVELS} from '../assets/c1.js';
 import {biomeOf,HEROES,PETS,UNITS,GUNS,AMMO} from '../assets/roster.js';
 import {createProductBattleContent,productBindings} from '../assets/battle/product.js';
@@ -55,15 +56,17 @@ export function createLabLevel(raw){
   return lv;
 }
 export function launchLab(content,raw){
-  const c=normalizeConfig(raw),stageRoutes=c.route?undefined:{};
+  const candidate=raw.c02Stage?c02StageCandidate(raw.c02Stage):null;
+  const c=normalizeConfig(candidate?{...raw,level:candidate.sourceLevel,scenario:'stage',v3:false,route:true}:raw),stageRoutes=c.route?undefined:{};
   const authored=createLabLevel(c);
   const level=c.scenario==='stage'?mainStoryLevel(authored,{growthV3:c.v3,...(stageRoutes?{routes:stageRoutes}:{})}):authored;
+  const mapId=candidate?.mapId??biomeOf(level.L).id;
   const hero=c.hero?{id:c.hero,lv:c.heroLevel,charge:c.charged?100:35}:undefined;
   const supports=c.support&&c.support!==c.hero?[{id:c.support,lv:c.heroLevel}]:[];
   const specials=c.special?[{id:c.special,lv:c.specialLevel}]:[];
-  const session=createCampaignSession({content,level,runId:'testlab-run',kind:'campaign',biome:biomeOf(level.L).id,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,
+  const session=createCampaignSession({content,level,runId:'testlab-run',kind:'campaign',biome:mapId,battleProfile:candidate??undefined,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,
     start:c.troops,fire:c.fire,weapon:c.weapon,ammo:c.ammo?[{id:c.ammo}]:[],hero,supports,specials,growthV3:c.v3,...(stageRoutes?{stageRoutes}:{})});
-  const screen=newCampaignDisplay(level,{fire:c.fire,hero,pets:supports,ammo:c.ammo||undefined});
+  const screen=newCampaignDisplay(level,{fire:c.fire,hero,pets:supports,ammo:c.ammo||undefined,mapId:candidate?.mapId});
   syncCampaignView(screen,session);
-  return {config:c,level,session,screen};
+  return {config:c,level,session,screen,candidate,mapId};
 }

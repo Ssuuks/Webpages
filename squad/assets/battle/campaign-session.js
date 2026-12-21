@@ -182,17 +182,17 @@ export const GROWTH_CAMPAIGN_REFERENCE = 0.7;
 export const GROWTH_CAMPAIGN_PAR_CAP = 150;
 export const campaignGrowthReference = par => Math.max(1,Math.round(Math.min(par,GROWTH_CAMPAIGN_PAR_CAP)*GROWTH_CAMPAIGN_REFERENCE));
 export function createCampaignSession({content,level,runId,kind='campaign',biome,bossGap,star3Troops,growthV3=false,
-  start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N,traceFoes=false,stageRoutes=STAGE_ROUTES}) {
+  start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N,traceFoes=false,stageRoutes=STAGE_ROUTES,battleProfile}) {
   if (!kinds.has(kind)||!Number.isFinite(bossGap)||bossGap<=0||!Number.isSafeInteger(fire)||fire<0)
     throw new TypeError('Invalid campaign launch metadata');
   level=mainStoryLevel(level,{kind,growthV3,routes:stageRoutes});
   const {stage,rewards}=projectCampaignStage(content,level);
-  const pilot = growthV3 && kind==='campaign' ? c1GrowthPilotOpening(level.L,level.cycle??1) : undefined;
+  const pilot = !battleProfile && growthV3 && kind==='campaign' ? c1GrowthPilotOpening(level.L,level.cycle??1) : undefined;
   paceGrowthOpening(stage,pilot);
   // Fixed stage reference from the campaign's star target at launch, not live troops.
   if(kind==='campaign'&&star3Troops!==undefined) stage.star3Troops=star3Troops;
   const selected=kind==='campaign' ? c1BossDef(level.L,level.cycle??1) : null;
-  const boss=get(content,'bboss',selected??'bboss:'+biome).id;
+  const boss=get(content,'bboss',battleProfile?.bossId??selected??'bboss:'+biome).id;
   const mode={win:'boss',kind,level:level.L,cycle:level.cycle??1,tag:level.tag,grade:bossGrade(level.tag),pursuit:PURSUIT_MODE_SCALE.campaign,
     ...(growthV3 ? {growthV3:campaignGrowthReference(level.par)} : {}),
     arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp*(pilot?.bossHpMul ?? 1),speed:level.params.bossWalk}};

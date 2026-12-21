@@ -13,6 +13,8 @@ const options=(id,list,empty)=>{const el=$(id);if(empty)el.add(new Option(empty,
 options('level',Array.from({length:C1_LEVELS},(_,i)=>({id:String(i+1),label:'L'+(i+1)+' · '+biomeOf(i+1).name+' '+localOf(i+1)})));
 options('weapon',WEAPONS);options('ammo',AMMO_LIST,'없음');options('hero',HERO_LIST,'없음');options('support',SUPPORT_LIST,'없음');options('special',SPECIAL_LIST,'없음');options('foe',FOES);
 const query=new URLSearchParams(location.search);
+const c02Stage=query.get('c02Stage');
+if(c02Stage)for(const id of ['level','scenario','v3','route'])$(id).disabled=true;
 for(const id of fields){const el=$(id);if(!query.has(id))continue;if(el.type==='checkbox')el.checked=query.get(id)==='1';else if(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===query.get(id)&&!o.disabled))el.value=query.get(id);}
 const pilotMode=$('pilot').checked;
 const legacyProduct=query.get('battleArt')==='legacy';
@@ -30,7 +32,7 @@ const selectedBoss=c1BossDef(Number($('level').value));
 const bg3Mode=$('bg3').checked||pilotMode;
 const uxMode=pilotMode&&query.get('bg3ux')==='1';
 if(bg3Mode){$('std').checked=false;$('std').disabled=true;$('hdArt').disabled=true;}
-const read=()=>Object.fromEntries(fields.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));
+const read=()=>({...Object.fromEntries(fields.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value])),...(c02Stage?{c02Stage}:{})});
 const pilotVfx=pilotMode&&query.get('bg3Vfx')!=='0';
 const preparedWeapon=normalizeConfig(read()).weapon;
 const preparedShotgun=needsShotgunSource(preparedWeapon,pilotVfx);
@@ -56,9 +58,9 @@ function start(){try{
   // A different atlas requirement uses the same explicit reload seam as boss candidates.
   if((bg3Boss && c1BossDef(Number($('level').value))!==selectedBoss)||needsShotgunSource(normalizeConfig(read()).weapon,pilotVfx)!==preparedShotgun){writeQuery();location.reload();return;}
   const next=launchLab(content,read());run=next;target=0;drag=null;keys.clear();skill=false;prevZ=run.screen.squad.z;
-  renderer.reset();renderer.setHitbox($('hitbox').checked);renderer.prepBiome(biomeOf(run.level.L).id);
+  renderer.reset();renderer.setHitbox($('hitbox').checked);renderer.prepBiome(run.mapId);
   setPause($('hold').checked);for(const id of ['pause','step','skill'])$(id).disabled=false;
-  $('bootHelp').hidden=true;$('status').classList.remove('error');$('status').textContent='실행: L'+run.level.L+' · '+run.config.scenario+' · 게임 저장 없음';
+  $('bootHelp').hidden=true;$('status').classList.remove('error');$('status').textContent=(run.candidate?'C02 전투 초안 · '+run.candidate.id+' (원본 L'+run.candidate.sourceLevel+')':'실행: L'+run.level.L+' · '+run.config.scenario)+' · 게임 저장 없음';
   writeQuery();metrics();
 }catch(e){setPause(true);showError(e);}}
 function tick(){if(!run)return;const {screen:s,session}=run;prevZ=s.squad.z;
@@ -133,7 +135,7 @@ try{
   clearTimeout(readyTimer);
   $('run').disabled=false;$('status').textContent='준비 완료 · 실행을 누르세요';$('bootHelp').hidden=true;last=performance.now();requestAnimationFrame(frame);
   // Detached, read-only inspection of the same real BR session in either mode.
-  window.__bg3Lab=()=>run?{mode:pilotMode?'bg3-pilot':bg3Mode?'bg3-code':legacyProduct?'product-legacy':'product',paused,view:structuredClone(run.session.view()),display:{tick:run.screen.tick,n:run.screen.squad.n},hd:renderer.hd,info:renderer.info}:null;
+  window.__bg3Lab=()=>run?{mode:pilotMode?'bg3-pilot':bg3Mode?'bg3-code':legacyProduct?'product-legacy':'product',paused,mapId:run.mapId,stageId:run.candidate?.id,view:structuredClone(run.session.view()),display:{tick:run.screen.tick,n:run.screen.squad.n},hd:renderer.hd,info:renderer.info}:null;
   // First visit opens a live encounter as well as shared condition URLs.
   start();
   if(uxMode){
