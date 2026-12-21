@@ -19,22 +19,26 @@ prime = """async (last=1) => {
   const {campaignFacts,campaignCtx,battleActive}=await import('/squad/tests/ar-a01/fixtures.mjs');
   const app=await bootProductApp({locks:null,Channel:null});
   const ok=r=>{if(!r.ok)throw Error(JSON.stringify(r));};
+  async function finishAfter(level){
+    ok(await app.dispatch({type:'scene.enqueue',where:{kind:'after'}}));
+    for(let i=0;i<200;i++){
+      const id=sceneNow(app.catalog,app.game()).nextId;
+      if(!id)break;
+      const sessionId='ux-review-prime-'+level+'-'+i;
+      ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
+      ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}));
+      const route=app.game().app.sceneRoute;
+      if(route)ok(await app.dispatch({type:'scene.route.ack',id:route.id}));
+    }
+  }
   for(let L=1;L<=last;L++){
     const runId='ux-review-l'+L;
     ok(await app.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',
       active:battleActive(runId),day:{expectedDay:app.game().village.town.day}}));
     ok(await app.settle({runId,source:'campaign',payload:{type:'campaign',facts:campaignFacts(runId,{L}),ctx:campaignCtx}}));
+    if(L===15&&last>15)await finishAfter(L);
   }
-  ok(await app.dispatch({type:'scene.enqueue',where:{kind:'after'}}));
-  for(let i=0;i<200;i++){
-    const id=sceneNow(app.catalog,app.game()).nextId;
-    if(!id)break;
-    const sessionId='ux-review-prime-'+i;
-    ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
-    ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}));
-    const route=app.game().app.sceneRoute;
-    if(route)ok(await app.dispatch({type:'scene.route.ack',id:route.id}));
-  }
+  await finishAfter(last);
   if(last>=15&&!app.game().scene.history.dawn1_1?.skipped)throw Error('settlement missing');
   const continuation=app.game().app.sceneRoute;
   if(continuation)ok(await app.dispatch({type:'scene.route.ack',id:continuation.id}));
@@ -230,8 +234,8 @@ with sync_playwright() as pw:
     expect(page.locator("#townFacilityList")).to_be_visible()
     tap('[data-group="social"]')
     expect(page.locator("#scrSocial")).to_be_visible()
-    tap('#scrSocial [data-village-tab="daily"]')
-    expect(page.locator('#scrSocial [data-village-tab="daily"]')).to_have_attribute("aria-current","page")
+    expect(page.locator('#scrSocial #socialHeading')).to_have_text('모닥불')
+    expect(page.locator('#campScene .mate-bond')).to_be_visible()
     tap('#scrSocial [data-back="title"]')
     expect(page.locator('#townFacilityList [data-group="administration"]')).to_have_count(0)
     expect(page.locator("#scrDeco")).to_be_hidden()

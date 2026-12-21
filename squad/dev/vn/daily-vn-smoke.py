@@ -59,7 +59,7 @@ with sync_playwright() as pw:
   expect(notice).to_be_hidden()
   if page.locator('#scrJoin').is_visible(): page.locator('#joinConfirm').tap()
   page.evaluate("window.__squad.screen('daily')")
-  visitors=page.locator('#socialBody button').filter(has_text='뭉치')
+  visitors=page.locator('#socialBody .camp-talk:not(.special)').filter(has_text='뭉치')
   expect(visitors.first).to_be_visible()
   visitor="mungchi"
   old=page.evaluate("JSON.stringify({relationship:window.__squad.app.game().relationship,visitors:window.__squad.village.plaza().who})")
@@ -73,7 +73,7 @@ with sync_playwright() as pw:
     page.locator('#storyVN [data-vn=next]').tap()
   expect(player).to_be_hidden()
   page.wait_for_function("window.__squad.app.game().scene.seen.includes('narrative-scene:br_mungchi_daily_02')")
-  visitors=page.locator('#socialBody button').filter(has_text='뭉치')
+  visitors=page.locator('#socialBody .camp-talk:not(.special)').filter(has_text='뭉치')
   expect(visitors.first).to_contain_text('대화 완료')
   after=page.evaluate("JSON.stringify({relationship:window.__squad.app.game().relationship,visitors:window.__squad.village.plaza().who})")
   assert after!=old
@@ -81,6 +81,19 @@ with sync_playwright() as pw:
   duplicate=page.evaluate("id=>window.__squad.village.tap(id)",visitor)
   assert not duplicate['ok']
   assert page.evaluate("JSON.stringify({relationship:window.__squad.app.game().relationship,visitors:window.__squad.village.plaza().who})")==after
+  page.locator('#scrSocial [data-back="title"]').tap()
+  page.locator('#townFacilityList [data-group="social"]').tap()
+  page.locator('#campRoster [data-mate="mungchi"]').tap()
+  snapshot="JSON.stringify(window.__squad.app.game())"
+  before_replay=page.evaluate(snapshot)
+  page.get_by_role('button',name='뭉치 · 일상 대화 2',exact=True).tap()
+  expect(player).to_be_visible()
+  expect(page.locator('#storyVN .vn-text')).to_contain_text('확성기 건전지 갈았어!')
+  for _ in range(100):
+    if not player.is_visible(): break
+    page.locator('#storyVN [data-vn=next]').tap()
+  expect(player).to_be_hidden()
+  assert page.evaluate(snapshot)==before_replay
   page.reload(wait_until='domcontentloaded')
   page.wait_for_function("window.__squad?.mode==='landing'")
   page.locator('#landingPlay').tap()

@@ -291,13 +291,23 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.assets.town.story-town-night": "./assets/town/story-town-night.webp",
   "product.assets.town.story-town-plaza": "./assets/town/story-town-plaza.webp",
   "product.assets.town.town-cast": "./assets/town/town-cast.webp",
-  "product.assets.town.v1": "./assets/town/v1.webp",
+  "product.assets.town.v1": "./assets/town/town-b-v1.webp",
   "product.assets.town.vd06": "./assets/town/vd06.webp",
   "product.assets.town.vd07": "./assets/town/vd07.webp",
   "product.assets.ui.buttons.button-compact-disabled": "./assets/ui/buttons/button-compact-disabled.png",
   "product.assets.ui.buttons.button-compact-navy": "./assets/ui/buttons/button-compact-navy.png",
   "product.assets.ui.buttons.button-primary-gold": "./assets/ui/buttons/button-primary-gold.png",
+  "product.assets.ui.buttons.button-sortie-laurel": "./assets/ui/buttons/button-sortie-laurel.svg",
+  "product.assets.ui.icons.icon-menu-campfire": "./assets/ui/icons/icon-menu-campfire.png",
+  "product.assets.ui.icons.icon-roster-group-v01": "./assets/ui/icons/icon-roster-group-v01.png",
+  "product.assets.ui.icons.icon-growth-progress-v01": "./assets/ui/icons/icon-growth-progress-v01.png",
+  "product.assets.ui.icons.icon-battle-attack": "./assets/ui/icons/icon-battle-attack.png",
+  "product.assets.ui.icons.icon-wallet-coins-v01": "./assets/ui/icons/icon-wallet-coins-v01.png",
+  "product.assets.ui.icons.icon-menu-map": "./assets/ui/icons/icon-menu-map.png",
   "product.assets.ui.icons.icon-menu-settings": "./assets/ui/icons/icon-menu-settings.png",
+  "product.assets.ui.icons.icon-site-headquarters-v01": "./assets/ui/icons/icon-site-headquarters-v01.png",
+  "product.assets.ui.icons.icon-site-maintenance-v01": "./assets/ui/icons/icon-site-maintenance-v01.png",
+  "product.assets.ui.icons.icon-site-training-v01": "./assets/ui/icons/icon-site-training-v01.png",
   "product.assets.ui.icons.icon-wallet-blueprint-v01": "./assets/ui/icons/icon-wallet-blueprint-v01.png",
   "product.assets.ui.panels.panel-plain-navy": "./assets/ui/panels/panel-plain-navy.png",
   "product.assets.ux-r-art.ux-r-buttons-v01": "./assets/ux-r-art/ux-r-buttons-v01.webp",
@@ -366,7 +376,10 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.assets.town.story-p02-village-volunteers": "./assets/town/story-p02-village-volunteers.webp",
   "product.assets.town.story-bori-bond05-doodles": "./assets/town/story-bori-bond05-doodles.webp",
   "product.assets.town.story-mungchi-bond02-pose": "./assets/town/story-mungchi-bond02-pose.webp",
-  "product.assets.town.story-bori-bond02-record": "./assets/town/story-bori-bond02-record.webp"
+  "product.assets.town.story-bori-bond02-record": "./assets/town/story-bori-bond02-record.webp",
+  "product.assets.town.v2": "./assets/town/town-b-v2.webp",
+  "product.assets.town.v3": "./assets/town/town-b-v3.webp",
+  "product.assets.town.v4": "./assets/town/town-b-v4.webp"
 });
 const byPath = new Set(Object.values(PRODUCT_IMAGE_ROLES));
 export function productImage(id) {

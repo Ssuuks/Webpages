@@ -1,0 +1,164 @@
+import os
+import re
+from pathlib import Path
+from playwright.sync_api import expect, sync_playwright
+
+base = os.environ.get("UXP_AFTER_URL", "http://127.0.0.1:8024/squad/").rstrip("/") + "/"
+source = Path(__file__).parent.parent / "ux-r" / "mobile-review.py"
+prime = re.search(r'prime = """(.*?)"""', source.read_text(encoding="utf-8"), re.S).group(1)
+fixture_url = base + "dev/ux-r/test-prime"
+notices = {
+    "난이도가 새로 맞춰졌어요": "알겠어요",
+    "마을과 이야기가 생겼어요": "알겠어요",
+    "1회차 엔딩": "확인",
+    "진행을 지키는 방법": "다음에",
+}
+
+def home(page, query=""):
+    page.goto(base + query, wait_until="domcontentloaded")
+    page.wait_for_function("window.__squad?.mode === 'landing'")
+    page.locator("#landingPlay").tap()
+    expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
+    for _ in range(6):
+        if not page.locator("#scrNotice").is_visible():
+            break
+        title = page.locator("#noticeTitle").inner_text()
+        page.locator("#scrNotice").get_by_role("button", name=notices[title], exact=True).tap()
+        page.wait_for_timeout(200)
+
+def run(scenario, sizes=((320, 568), (360, 640), (390, 844))):
+    with sync_playwright() as p:
+        browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_EXECUTABLE"), args=["--no-sandbox"])
+        for width, height in sizes:
+            context = browser.new_context(viewport={"width": width, "height": height}, is_mobile=True,
+                                          has_touch=True, service_workers="block", reduced_motion="reduce")
+            page = context.new_page()
+            errors = []
+            page.on("pageerror", lambda err: errors.append(str(err)))
+            page.route(fixture_url, lambda route: route.fulfill(body="<!doctype html>", content_type="text/html"))
+            page.goto(fixture_url)
+            scenario(page)
+            assert not errors, errors
+            context.close()
+            print(f"PASS: {width}×{height}", flush=True)
+
+def check_resources(page, root):
+    hint = page.locator("#resourceHint")
+    for key, text in [("coins", "코인"), ("parts", "부품"), ("stars", "별")]:
+        trigger = page.locator(f'{root} button[data-resource="{key}"]')
+        trigger.tap()
+        expect(hint).to_contain_text(text)
+        expect(hint).to_be_in_viewport(ratio=1)
+        expect(trigger).to_have_attribute("aria-expanded", "true")
+    trigger.tap()
+    expect(hint).to_be_hidden()
+    trigger.tap()
+    page.keyboard.press("Escape")
+    expect(hint).to_be_hidden()
+
+def scenario(page):
+    page.evaluate(prime.replace("set-lead',id:'mate:mungchi", "set-lead',id:'mate:fox"), 15)
+    home(page)
+    check_resources(page, ".town-res")
+    page.locator('#townFacilityList [data-group="training"]').tap()
+    expect(page.locator('#scrHero [data-village-tab="status"][aria-current="page"]')).to_be_visible()
+    check_resources(page, '#scrHero .ssd-wallet')
+    page.locator('#scrHero .ssd-item').filter(has_text='상세').first.tap()
+    hero = page.locator("#scrHero")
+    expect(hero.locator('[data-village-tab="hero"][aria-current="page"]')).to_be_visible()
+    expect(hero.get_by_role("button", name=re.compile("상세 닫기"))).to_be_visible()
+    notes = hero.locator(".ssd-abilities")
+    for text in ["P01–P02", "새 무한", "45% 감소", "5% 확률로 추가 피해", "지원일 때", "공격력 +13.5%"]:
+        expect(notes).to_contain_text(text)
+    expect(notes).not_to_contain_text("병사를 안 잃어요")
+    hero.get_by_role("button", name=re.compile("상세 닫기")).tap()
+    expect(notes).to_have_count(0)
+
+def check_candidate_rows(root):
+    assert root.locator(".ssd-pick").evaluate_all("""rows => rows.length > 0 && rows.every(row => {
+        const title = row.querySelector('.ssd-candidate-title');
+        const desc = row.querySelector('small');
+        return row.offsetHeight === rows[0].offsetHeight && desc.offsetTop > title.offsetTop &&
+            [row, title, title.lastElementChild, desc].every(el => el.scrollWidth <= el.clientWidth + 1);
+    })""")
+
+def loadout(page):
+    # M02 requires a completed first cycle for endless equipment changes.
+    capture = Path(__file__).with_name("capture.py").read_text(encoding="utf-8")
+    late = re.search(r'LATE = """(.*?)"""', capture, re.S).group(1)
+    page.evaluate(late, 115)
+    home(page, "?endless=1&unl=3&relics=all")
+    page.wait_for_timeout(800)
+    page.locator("#toast").wait_for(state="hidden", timeout=15000)
+    page.locator('#townFacilityList [data-group="training"]').tap()
+    hero = page.locator("#scrHero")
+    hero.locator('.ssd-supports [data-slot="2"]').tap()
+    expect(hero.locator(".ssd-slot")).to_have_count(4)
+    expect(hero.locator('[data-slot="2"]')).to_have_attribute("aria-pressed", "true")
+    hero.locator('[data-slot="3"]').tap()
+    expect(hero.locator('[data-slot="3"]')).to_have_attribute("aria-pressed", "true")
+    hero.locator('[data-slot="2"]').tap()
+    check_candidate_rows(hero)
+    hero.locator(".ssd-assign").tap()
+    expect(hero.locator('[data-slot="2"]')).to_contain_text("빈 칸")
+    expect(hero.locator('[data-slot="3"]')).to_contain_text("나비")
+    # The middle gap survives a real save and reload.
+    home(page, "?endless=1&unl=3&relics=all")
+    page.evaluate("window.__squad.startEndless()")
+    page.locator("#cardHero").tap()
+    panel = page.locator("#ldPanels")
+    done = page.locator("#ldOk")
+    slots = page.locator("#ldFormation")
+    expect(done).to_be_in_viewport(ratio=1)
+    expect(slots.locator('[data-slot="2"]')).to_contain_text("빈 칸")
+    expect(slots.locator('[data-slot="3"]')).to_contain_text("나비")
+    tabs = page.locator("#ldTabs")
+    expect(tabs.locator("button")).to_have_count(4)
+    assert tabs.evaluate("el => el.scrollWidth <= el.clientWidth")
+    bori = page.locator('#ldHero [data-mate="bori"]')
+    check_candidate_rows(panel)
+    expect(bori.locator(".ssd-candidate-title")).to_contain_text("Lv.1 · 괜찮아 주사")
+    expect(bori.locator(".ssd-pick-state")).to_have_text("선택")
+    assert page.locator("#ldHero").evaluate("""el => [...el.children].every((row, i) =>
+        row.scrollWidth <= row.clientWidth && (!i || row.offsetTop >= el.children[i-1].offsetTop + el.children[i-1].offsetHeight))""")
+    # Stress the layout only, without adding members to the real save.
+    page.locator("#ldHero").evaluate("""el => {
+        while (el.children.length < 44) el.append(el.firstElementChild.cloneNode(true))
+    }""")
+    track = page.locator("#scrLoad .ld-list")
+    expect(track).to_have_class(re.compile("has-after"))
+    origin = slots.bounding_box()
+    panel.evaluate("el => el.scrollTop = (el.scrollHeight - el.clientHeight) / 2")
+    expect(track).to_have_class(re.compile("has-before"))
+    expect(track).to_have_class(re.compile("has-after"))
+    panel.evaluate("el => el.scrollTop = el.scrollHeight")
+    expect(track).not_to_have_class(re.compile("has-after"))
+    assert slots.bounding_box() == origin
+    slots.locator('[data-slot="2"]').tap()
+    check_candidate_rows(panel)
+    page.locator('#ldHero [data-mate="bori"]').tap()
+    expect(slots.locator('[data-slot="2"]')).to_contain_text("보리")
+    slots.locator('[data-slot="1"]').tap()
+    page.locator('#ldHero .ssd-pick:enabled[aria-pressed="false"]').first.tap()
+    expect(slots.locator('[data-slot="1"]')).not_to_contain_text("모루")
+    expect(slots.locator('[data-slot="2"]')).to_contain_text("보리")
+    expect(slots.locator('[data-slot="3"]')).to_contain_text("나비")
+    slots.locator('[data-slot="0"]').tap()
+    page.locator('#ldHero [data-mate="fox"]').tap()
+    expect(slots.locator('[data-slot="0"]')).to_contain_text("모루")
+    for section in ["ldGunWrap", "ldSupWrap", "ldAmmoWrap"]:
+        page.locator(f'#ldTabs [aria-controls="{section}"]').tap()
+        expect(tabs.locator('[aria-pressed="true"]')).to_be_in_viewport(ratio=1)
+        expect(panel.locator("#" + section)).to_be_visible()
+        expect(panel.locator(".ld-current")).to_have_count(1)
+        assert panel.evaluate("el => el.scrollWidth <= el.clientWidth")
+
+    page.locator("#ldAmmo button").filter(has_text="작렬탄").tap()
+    expect(page.locator("#ldAmmo .on")).to_contain_text("작렬탄")
+    expect(done).to_be_in_viewport(ratio=1)
+    done.tap()
+    expect(page.locator("#cardHero")).to_contain_text("작렬탄")
+
+if __name__ == "__main__":
+    run(scenario)
+    run(loadout, [(320, 568)])

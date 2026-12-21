@@ -7,7 +7,7 @@ from playwright.sync_api import expect, sync_playwright
 base = os.getenv("SQUAD_URL", "http://127.0.0.1:8060/squad/").rstrip("/")
 groups = ["operations", "training", "social"]
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
+    browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_EXECUTABLE") or shutil.which("chromium"))
     page = browser.new_page(is_mobile=True, has_touch=True, device_scale_factor=2,
                             viewport={"width":390,"height":844}, service_workers="block")
     errors = []
@@ -43,16 +43,21 @@ with sync_playwright() as pw:
     enter_village()
     world = town.locator("#townWorld")
     expect(world).to_be_visible()
-    artwork = world.evaluate("""async (element) => {
-        const bg = getComputedStyle(element).backgroundImage;
-        const expected = new URL('./assets/town/v1.webp', document.baseURI).href;
-        if (bg !== 'url("' + expected + '")') return {bg, expected, width: 0};
-        const image = new Image();
-        image.src = expected;
-        await image.decode();
-        return {bg, expected, width: image.naturalWidth};
-    }""")
-    assert artwork["width"] > 0, artwork
+    expect(town).to_have_attribute("data-tier", "tent")
+    def check_art(stage, size, small):
+        artwork = world.evaluate("""async (element, {stage, small}) => {
+            const css = getComputedStyle(element, small ? "::before" : null);
+            const bg = css.backgroundImage;
+            const expected = new URL('./assets/town/town-b-v' + stage + '.webp', document.baseURI).href;
+            if (bg !== 'url("' + expected + '")') return {bg, expected, width: 0};
+            const image = new Image();
+            image.src = expected;
+            await image.decode();
+            return {bg, expected, width: image.naturalWidth, height: image.naturalHeight, fit: css.backgroundSize};
+        }""", {"stage":stage, "small":small})
+        assert (artwork["width"],artwork["height"]) == size, artwork
+        assert artwork["fit"] == ("contain" if small else "cover"), artwork
+    check_art(1, (590,860), True)
     assert page.evaluate("window.__squad.data.maxL") == 16
     assert buttons.evaluate_all("els=>els.map(e=>e.dataset.group)") == groups
     expect(town.locator(".camp-pin")).to_have_count(0)
@@ -91,12 +96,35 @@ with sync_playwright() as pw:
     page.locator('#scrHero [data-village-tab="upg"]').tap()
     expect(page.locator("#scrUpg")).to_be_visible()
     before = page.evaluate("window.__squad.data.coins")
-    page.locator("#upgList button:enabled").first.tap()
+    page.locator("#scrUpg button.ssd-item:visible:enabled").first.tap()
     page.wait_for_function("coins=>window.__squad.data.coins<coins",arg=before)
     after = page.evaluate("window.__squad.data.coins")
     page.reload()
     enter_village()
     assert page.evaluate("window.__squad.data.coins") == after
+    # Isolated projections of previously reached campaign stages: do not alter the production save.
+    tiers = page.evaluate("""async () => {
+        const {createTownView} = await import('/squad/assets/townview.js');
+        const root = document.querySelector('#scrTown').cloneNode(true);
+        const view = createTownView({root,host:root.querySelector('#townWorld'),onOpen(){}});
+        const data = JSON.parse(JSON.stringify(window.__squad.data));
+        const states = [
+            data,
+            {...data,maxL:116,cyc:{},stars:{}},
+            {...data,maxL:116,cyc:{},stars:Object.fromEntries(Array.from({length:115},(_,i)=>[i+1,3]))},
+            {...data,maxL:116,cyc:{2:{maxL:61,stars:{}}},stars:{}}
+        ];
+        return states.map(x=>(view.render(x,{settled:true}),root.dataset.tier));
+    }""")
+    assert tiers == ["tent","wood","stone","steel"], tiers
+    for w,h in [(390,844),(360,640),(320,568)]:
+        page.set_viewport_size({"width":w,"height":h})
+        for i,(tier,size) in enumerate(zip(tiers,[(590,860),(765,982),(900,1600),(900,1600)]),1):
+            town.evaluate("(root,tier)=>root.dataset.tier=tier",tier)
+            check_art(i,size,i<3)
+            if os.getenv("VD07_REVIEW_DIR"):
+                page.screenshot(path=str(out/f"b-v{i}-{w}x{h}.png"))
+    town.evaluate("(root)=>root.dataset.tier='tent'")
     assert not errors, errors
-    print("First settlement: three real menus, three mobile sizes, training purchase and reload.")
+    print("Village B: four stage images at three mobile sizes, first-settlement menus, training purchase and reload.")
     browser.close()

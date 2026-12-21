@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { c1BossDef, C1_LEVELS } from '../../assets/c1.js';
+import { trainingCombatNotes, heroGrowthOf } from '../../assets/training-guide.js';
+import { MATE_IDS, starPetLv } from '../../assets/roster.js';
 import { heroGrowthRole } from '../../assets/battle/growth.js';
 
 const squad = fileURLToPath(new URL('../../', import.meta.url));
@@ -13,6 +15,20 @@ const note = id => readFileSync(new URL('heroes/hero-' + id + '.md', root), 'utf
 test('Obsidian hero projections remain byte-identical to repository owners', () => {
   const run = execFileSync(process.execPath, ['tools/build-obsidian-wiki.mjs', '--check'], {cwd: squad, encoding: 'utf8'});
   assert.match(run, /^CHECKED:/);
+});
+test('training rows and details use the same skill and level projection as the hero wiki', () => {
+  const index = readFileSync(new URL('heroes-index.md', root), 'utf8');
+  for (const id of MATE_IDS) {
+    const current = trainingCombatNotes(id, 1, starPetLv(1));
+    const hero = note(id);
+    for (const value of [current.skillName, current.leadSummary, current.supportSummary]) {
+      assert.ok(value && index.includes(value) && hero.includes(value), id + ' ' + value);
+    }
+    for (const value of [current.passiveName, current.passive, current.skill, current.support,
+      '기본 충전 ' + current.cd + '초', ...heroGrowthOf(id)]) {
+      assert.ok(value && hero.includes(value), id + ' ' + value);
+    }
+  }
 });
 test('repository proof and rollout state stay distinct in hero examples', () => {
   const fox = note('fox');

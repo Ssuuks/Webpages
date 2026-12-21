@@ -63,16 +63,15 @@ with sync_playwright() as pw:
   before=page.evaluate("JSON.stringify(window.__squad.app.game().relationship)")
   assert page.evaluate("window.__squad.village.camp().due")
   assert not camp.is_visible()  # The legacy shortcut is intentionally hidden; use the settled social screen.
-  page.evaluate("window.__squad.screen('campfire')")
-  page.locator('#socialBody button').tap()
+  page.locator('#townFacilityList [data-group="social"]').tap()
+  page.locator('#socialBody .special').tap()
   expect(player()).to_be_visible()
   assert page.locator('#storyVN .vn-options button').count()==2
   expect(page.get_by_role('button',name='나중에',exact=True)).to_be_visible()
   page.get_by_role('button',name='나중에',exact=True).tap()
   expect(player()).to_be_hidden()
   assert page.evaluate("JSON.stringify(window.__squad.app.game().relationship)")==before
-  page.evaluate("window.__squad.screen('campfire')")
-  page.locator('#socialBody button').tap()
+  page.locator('#socialBody .special').tap()
   # campInfo intentionally exposes no authored answer text; the VN catalog owns the visible options.
   page.locator('#storyVN .vn-options button').nth(0).tap()
   page.wait_for_function("!window.__squad.village.camp().due")

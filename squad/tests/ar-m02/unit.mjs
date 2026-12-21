@@ -280,3 +280,27 @@ test('pierce waits for C2-P01 in store, roster commands and stale loadout select
   d.cycle=1;d.cyc[2]={maxL:2,stars:{1:1}};
   check(true,facts({maxLevel:116,endedCycles:1,cycle2MaxLevel:2,stars:0}));
 });
+
+test('support slots replace only the target and preserve gaps across reload and promotion',()=>{
+  const s=structuredClone(owned());
+  s.ownedSlots=3;
+  const n='mate:nabi';
+  s.deck={lead:m,support:[fox,b,n]};
+  const put=(state,slot,previous,id,f=late)=>doIt(state,f,{type:'set-support',slot,previous,id});
+  assert.equal(put(s,1,b,m).code,'ALREADY_LEADING');
+  assert.equal(put(s,1,b,fox).code,'ALREADY_SUPPORTING');
+  assert.equal(put(s,1,n,null).code,'STALE_SLOT');
+  assert.equal(put(s,3,null,fox).code,'INVALID_SLOT');
+  assert.equal(put(s,1,b,null,{...late,endedCycles:0}).code,'LOCKED');
+  const gap=JSON.parse(JSON.stringify(must(put(s,1,b,null)).roster));
+  assert.deepEqual(gap.deck,{lead:m,support:[fox,n],positions:[0,2]});
+  assert.equal(validateRoster(catalog,gap),true);
+  assert.equal(put(gap,1,null,b,{...late,away:[b]}).code,'AWAY');
+  assert.deepEqual(must(put(gap,1,null,b)).roster.deck,s.deck);
+  const replaced=must(put(gap,0,fox,b)).roster;
+  assert.deepEqual(replaced.deck,{lead:m,support:[b,n],positions:[0,2]});
+  assert.deepEqual(must(doIt(replaced,late,mk('set-lead',b))).roster.deck,{lead:b,support:[n],positions:[2]});
+  for(const positions of [[2,0],[0,0],[0,3],[0]]) {
+    assert.equal(validateRoster(catalog,{...gap,deck:{...gap.deck,positions}}),false);
+  }
+});

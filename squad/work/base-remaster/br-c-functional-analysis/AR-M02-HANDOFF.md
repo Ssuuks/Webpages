@@ -4,6 +4,10 @@
 
 ## 데이터 / 상태 / 공개 API
 
+- v2.118.7 훈련소·출격 정비에서 지원 칸을 지정할 때 M02 `set-support`에 `slot`(0부터), `previous`(기존 동료 ID 또는 null), `id`(새 동료 ID 또는 해제 시 null)를 보낸다. 한 번에 저장하며 칸 해금·기존 값 일치·파견·자격·중복을 검사한다.
+- `deck.support`는 전투와 정산에서 쓰는 동료 ID 배열을 유지한다. 중간에 빈자리가 생기면 같은 길이의 `deck.positions`에 실제 칸 번호를 오름차순으로 저장한다. 예를 들어 지원 2가 비면 [0, 2]다. 번호가 연속해 0부터 시작하면 필드를 생략한다. 기존 저장도 0부터 읽는다. 이전 버전은 이 선택 필드가 있는 새 저장을 검증할 수 없다.
+
+
 - `catalog/roster-data.js`: C01 컴파일러에 `rosterSchemas / rosterDefinitions()` 제공. 현행 동료 9명과 대장/지원 숫자, 탄종 7종, 출격 총 3종, 조합 12개, 기존 상한 및 확률의 승인 데이터. 지원 발동 확률, 성장 보간, 해금 순서·호출 순서는 의미가 있어서 보존했다. 숫자/형태 출처는 `roster.MATES/HEROES/PETS/AMMO/GUNS/COMBOS/CALL/FIN/RES`, `core.upgCap/UNLOCK/START_N` 및 `store/town` 진행식. `lead-kit:*`과 special/effect 역할은 B05와 연결할 전달 키이고 해당 모듈의 전투 규칙·스킬 ID 레지스트리를 확정하지 않는다.
 - `domain/roster.js`: `createRoster/validateRoster/rosterFacts/growthQuery`, `prepareSummon/reduceRoster`, 상한/슬롯/확률/해금 조회. `members:{id->{level,star,resonance}}`, 기본·최종 강화, 덱/슬롯, 탄·총 선택, 천장/꾸러미 횟수, 첫 신호 fact만 소유한다. 코인·부품·선택 신호·동료별 신호는 오직 Wallet. 체력, 스킬 쿨다운, 부상, 인연/알림은 소유하지 않는다.
 - A01은 읽기 전용 진행 facts `{maxLevel,cycle2MaxLevel,endedCycles,stars,perfectCycle,day,radioDecor,away}`와 현재 M04 snapshot에 대한 `balance(id)/plan(changes)` port를 전달한다. `reduceRoster` 성공 시 `{roster,wallet,changes,events,outcome}`가 후보일 뿐이며 둘을 함께 commit하기 전 내보내지 않는다. 실패 시 둘 다 반환·수정하지 않는다. M04는 순서대로 검증하고 가격/천장/성 상한은 M02. 지원/대장 중복·파견은 기존 선택 규칙만.

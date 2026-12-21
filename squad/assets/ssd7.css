@@ -1,0 +1,466 @@
+/* SSD7(#613) 제품 화면 — 첫 화면 · 마을 홈 · 훈련소 · 출격 정비의 표현 계층만. ux-r.css(공통 UI-STD) 뒤에 불러 같은 우선순위면 이 파일이 이긴다.
+   기능 · 명령 · 저장은 건드리지 않는다. 출격 정비 완료 버튼은 기존 .btn을 유지한다. */
+
+/* SSD7 첫 화면(#613 시안 → 제품, SSD §4·§6): 원화(brandArt)는 그대로, 금색 주 행동 하나와 아이콘이 붙은 보조 글자 둘.
+   보조 둘은 남색 상자 대신 글자 버튼(터치 48px, 간격 24). 아이콘은 UI manifest의 기존 #445 아이콘을 runtimeImages로 연결. */
+#scrLanding .landing-actions{align-items:center}
+#scrLanding .landing-actions>#landingPlay{width:85%}
+#scrLanding .landing-sub{display:flex;justify-content:center;gap:24px;width:100%;margin-top:8px}
+#scrLanding .landing-actions :is(#landingSet,#landingSave){
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  flex:none;width:auto;min-width:48px;min-height:48px;padding:0 8px;margin:0;
+  border:0;border-image:none;border-radius:0;background:none;box-shadow:none;
+  font:700 16px/1.25 var(--body);color:var(--std-text);white-space:nowrap;
+  text-shadow:0 2px 3px #010815,0 0 12px #010815c9;
+}
+#scrLanding .landing-icon{width:24px;height:24px;flex:none;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #010915aa)}
+#landingSet .landing-icon{background-image:var(--product-assets-ui-icons-icon-menu-settings)}
+#landingSave .landing-icon{background-image:var(--product-assets-ui-icons-icon-wallet-blueprint-v01)}
+/* 화면이 짧아 시작 버튼이 로고(원화 높이의 77.9%에서 끝남)에 닿으면 원화만 그만큼 위로 올린다.
+   원화 폭 = min(100vw, 56.25dvh)(contain), 버튼 묶음+여백 ≈ 162px + 아래 여백. 그라데이션 층은 그대로. index.html의 center top보다 앞서도록 body를 붙인다. */
+body #scrLanding{background-position:center,center calc(-1 * max(0px, min(138.5vw, 77.9dvh) + 162px + clamp(0px, 45dvh - 80vw, 76px) - 100dvh))}
+
+/* ===== SSD7 마을 홈(#613 시안 → 제품, SSD §4·§6) — 정착 후 마을에만 적용 =====
+   원화 가운데는 비우고 자원·마을 상태는 위, 행동은 엄지가 닿는 아래. 기능·id·핸들러는 그대로이고 배치만 바꾼다.
+   위: 자원(오른쪽) + 메뉴 톱니 · 마을 이름과 날짜·주민 · 왼쪽 마을 소식/밤 행렬 · 오른쪽 방어·기록.
+   아래: 대장 얼굴과 다음 레벨 한 줄 → 지역 / 정비 / 출격(SSD7 출격 이미지) → 작전본부 · 훈련소 · 모닥불(기존 3묶음). */
+#scrTown[data-static-village]{--ssd-deep:#030b16;--ssd-glass:#091a31c9;--ssd-text:#fffdfa;--ssd-muted:#cbd6e6;--ssd-gold:#ffda7c;--ssd-shade:0 2px 3px #010815,0 0 12px #010815c9}
+#scrTown[data-static-village] .town-head{
+  position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"res res" "id id" "news side";
+  align-items:start;justify-items:stretch;gap:10px 8px;width:100%;
+  padding:max(10px,env(safe-area-inset-top)) calc(6% + 52px) 0 6%;background:linear-gradient(#051226ee,#05122680 62%,transparent);
+}
+#scrTown[data-static-village] .town-head>*{pointer-events:auto}
+#scrTown[data-static-village] .town-res{grid-area:res;justify-self:end;display:flex;gap:12px;padding:0;background:none;border:0;box-shadow:none;min-height:48px;align-items:center}
+#scrTown[data-static-village] .town-res>span{display:flex;align-items:center;gap:4px;padding:0;background:none;border:0;box-shadow:none;color:var(--ssd-text);font:700 14px/1 var(--ui-system-font);font-variant-numeric:tabular-nums;text-shadow:var(--ssd-shade)}
+#scrTown[data-static-village] .town-res i.hud-art{width:24px;height:24px}
+#scrTown[data-static-village] .town-top{grid-area:id;display:block;padding:0;border:0;background:none;box-shadow:none;width:auto}
+#scrTown[data-static-village] .town-identity .logo-s{display:none}
+#scrTown[data-static-village] .town-chips{display:grid;grid-template-columns:auto;justify-content:start;gap:4px;text-shadow:var(--ssd-shade)}
+#scrTown[data-static-village] .town-chips b{font:800 23px/1.2 var(--ui-system-font);color:var(--ssd-text)}
+#scrTown[data-static-village] .town-chips b::after{display:none}
+#scrTown[data-static-village] .town-chips span{font:650 14px/1.3 var(--ui-system-font);color:var(--ssd-muted)}
+#scrTown[data-static-village] .town-chips span+span::before{content:"· "}
+#scrTown[data-static-village] .town-chips :is(#townDay,#townPop){display:inline}
+#scrTown[data-static-village] .town-chips{grid-template-columns:auto auto;column-gap:6px}
+#scrTown[data-static-village] .town-chips b{grid-column:1/-1}
+#scrTown[data-static-village] .town-next{display:none}
+/* Both notices can be live on the same visit. Keep separate touch targets in the news column. */
+.town-alerts{display:contents}
+#scrTown[data-static-village] .town-alerts{grid-area:news;display:grid;align-content:start;justify-items:start;gap:6px;min-width:0}
+#scrTown[data-static-village] .town-alerts>:is(.raid-band,.town-news){width:auto;max-width:100%;margin:0}
+#scrTown[data-static-village] .town-side{grid-area:side;display:grid;gap:8px;justify-items:end;margin-right:-52px}
+#scrTown[data-static-village] .town-side-btn{
+  display:grid;justify-items:end;gap:2px;min-width:72px;min-height:48px;padding:6px 10px;
+  background:var(--ssd-glass);border:0;border-right:3px solid var(--ssd-gold);border-radius:8px 0 0 8px;
+  color:var(--ssd-text);text-shadow:var(--ssd-shade);font-family:var(--ui-system-font)
+}
+#scrTown[data-static-village] .town-side-btn[hidden]{display:none}
+#scrTown[data-static-village] .town-side-btn b{font:800 16px/1.2 var(--ui-system-font)}
+#scrTown[data-static-village] .town-side-btn small{font:600 13px/1.2 var(--ui-system-font);color:var(--ssd-muted)}
+#scrTown[data-static-village] .town-side-btn.novel b::after{content:" •";color:#ff9d87}
+
+/* 아래 묶음: 띠 상자 없이 아래쪽 어두운 그라데이션 위에 놓는다. index.html의 같은 선택자(나중에 로드)보다 앞서도록 일부에 body를 붙인다 */
+body #scrTown[data-static-village] .town-strip{
+  position:relative;z-index:4;display:flex;flex-direction:column;gap:8px;width:100%;max-width:none;max-height:none;overflow:visible;margin:0;
+  padding:48px 6% max(10px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#051226d9 34%,var(--ssd-deep));border:0;border-radius:0;box-shadow:none
+}
+#scrTown[data-static-village] .town-strip>*{pointer-events:auto}
+#scrTown[data-static-village] #townMenu{order:0}
+#scrTown[data-static-village] .town-dock{
+  order:1;position:static;display:grid;grid-template-columns:1fr 1fr 2.3fr;grid-template-areas:"plan plan plan" "levels gear play";
+  align-items:center;gap:8px;padding:4px 6% 8px;margin:0 -6%;
+  border-block:1px solid #d9ecff30;background:linear-gradient(90deg,transparent,#07182a99,transparent)
+}
+#scrTown[data-static-village] .town-plan{grid-area:plan;display:flex;align-items:center;gap:8px;margin:4px 0;min-height:28px;color:var(--ssd-text);font:700 14px/1.3 var(--ui-system-font);text-shadow:var(--ssd-shade)}
+#scrTown[data-static-village] .town-plan .town-leader{display:grid;place-items:center;width:28px;height:28px;flex:none;padding:0;border:0;border-radius:50%;background:#10233e;overflow:hidden;box-shadow:0 0 0 2px #f7ca6790}
+#scrTown[data-static-village] .town-op-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:48px;min-height:48px;padding:2px 0;
+  background:none;border:0;color:var(--ssd-text);font:600 12px/1.2 var(--ui-system-font);white-space:nowrap;text-shadow:var(--ssd-shade)
+}
+#scrTown[data-static-village] .town-op-btn[hidden]{display:none}
+#btnTownLevels{grid-area:levels}
+#btnTownGear{grid-area:gear}
+#scrTown[data-static-village] .town-op-icon{display:block;flex:none;width:25px;height:25px;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #010915aa)}
+#scrTown #btnTownLevels .town-op-icon{background-image:var(--product-assets-ui-icons-icon-menu-map)}
+#scrTown #btnTownGear .town-op-icon{background-image:var(--product-assets-ui-icons-icon-site-maintenance-v01)}
+/* 이어할 판(SSD7): 출격 줄 위에 한 줄만 — 상태(흐린 글자) · 이어하기(금색 글자) · 포기. 기존 이어하기 카드와 같은 버튼·명령 */
+.resume-line{display:none}
+#scrTown[data-static-village] #townResumeSlot{order:0}
+#scrTown[data-static-village] #resumeCard{
+  display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;width:100%;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none
+}
+#scrTown[data-static-village] #resumeCard[hidden]{display:none}
+#scrTown[data-static-village] #resumeCard>b,#scrTown[data-static-village] #resumeInfo{display:none}
+#scrTown[data-static-village] .resume-line{
+  display:block;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--ssd-muted);font:600 14px/1.2 var(--ui-system-font);text-shadow:var(--ssd-shade)
+}
+#scrTown[data-static-village] #resumeCard>.row{display:flex;flex:none;gap:4px;margin:0}
+#scrTown[data-static-village] :is(#resumeGo,#resumeDrop){
+  flex:none;width:auto;min-width:44px;min-height:44px;padding:0 4px;margin:0;background:none;border:0;border-radius:0;box-shadow:none;
+  font:700 14px/1.2 var(--ui-system-font);white-space:nowrap;text-shadow:var(--ssd-shade)
+}
+#scrTown[data-static-village] #resumeGo{color:var(--ssd-gold)}
+#scrTown[data-static-village] #resumeGo::after{content:" ›"}
+#scrTown[data-static-village] #resumeDrop{color:var(--ssd-muted);font-weight:600;font-size:13px}
+#scrTown[data-static-village] #resumeDrop[hidden]{display:none}
+#scrTown[data-static-village] #resumeConfirm{flex-basis:100%;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:4px 0}
+#scrTown[data-static-village] #resumeConfirm[hidden]{display:none}
+#scrTown[data-static-village] #resumeConfirm .warn{font:600 13px/1.3 var(--ui-system-font)}
+#scrTown[data-static-village] #resumeConfirm>.row{display:flex;flex:none;flex-direction:row;gap:4px;margin:0 0 0 auto}
+#scrTown[data-static-village] #resumeConfirm .btn{
+  flex:none;width:auto;min-width:48px;min-height:44px;padding:0 6px;margin:0;background:none;border:0;border-radius:0;box-shadow:none;
+  color:var(--ssd-text);font:700 14px/1.2 var(--ui-system-font);text-shadow:var(--ssd-shade)
+}
+#scrTown[data-static-village] #resumeDropYes{color:var(--ssd-danger,#ff8b7a)}
+#scrTown[data-static-village] #btnPlay{
+  grid-area:play;position:relative;z-index:1;justify-self:end;display:flex;align-items:center;justify-content:center;width:100%;max-width:158px;min-width:0;aspect-ratio:414/156;min-height:48px;height:auto;margin:0;padding:0;
+  border:0;border-radius:0;background:transparent var(--product-assets-ui-buttons-button-sortie-laurel) center/contain no-repeat;box-shadow:none;
+  filter:drop-shadow(0 2px 2px #010915aa)
+}
+#scrTown[data-static-village] #btnPlay :is(.hud-art,small){display:none}
+#scrTown[data-static-village] #btnPlay b{font:800 23px/1 var(--ui-system-font);color:#37200d;text-shadow:0 1px #ffefae}
+/* 옛 바로가기 줄은 숨기고, 메뉴(톱니)만 오른쪽 위에 둔다 — 기존 메뉴 패널 그대로 */
+#scrTown[data-static-village] .town-shortcuts{position:static;display:contents;padding:0;background:none;border:0;box-shadow:none}
+#scrTown[data-static-village] .town-shortcut:not(#btnTownMenu){display:none}
+#scrTown[data-static-village] #btnTownMenu{
+  position:fixed;z-index:4;top:max(10px,env(safe-area-inset-top));right:6%;width:48px;height:48px;min-width:48px;padding:0;
+  font-size:0;color:transparent;background:var(--product-assets-ui-icons-icon-menu-settings) center/36px no-repeat;border:0;box-shadow:none
+}
+#scrTown[data-static-village] #btnTownMenu i{display:none}
+/* 하단 3묶음: 같은 위치·같은 크기, 새 일은 점과 금색 글자 */
+body #scrTown[data-static-village] #townFacilities{order:2;position:static;width:100%;padding:0;margin:0;border:0;background:none;box-shadow:none}
+#scrTown[data-static-village] .town-service-heading{display:none}
+body #scrTown[data-static-village] #townFacilityList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+#scrTown[data-static-village] #townFacilityList .town-service-button{
+  position:relative;width:100%;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:6px 2px;
+  min-height:62px;border:0;border-image:none;border-radius:0;background:none;box-shadow:none;color:var(--ssd-muted);font:700 14px/1.2 var(--ui-system-font);text-shadow:var(--ssd-shade)
+}
+#scrTown[data-static-village] #townFacilityList [data-group="social"]:last-child{grid-column:auto}
+#scrTown[data-static-village] #townFacilityList .town-service-button.novel{color:var(--ssd-gold)}
+#scrTown[data-static-village] #townFacilityList .town-service-button.novel::after{content:"";position:absolute;top:6px;left:calc(50% + 12px);margin:0;width:8px;height:8px;border-radius:50%;background:#ff9d87}
+#scrTown[data-static-village] .town-nav-icon{display:block;flex:none;width:36px;height:36px;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #010915aa)}
+#townFacilityList [data-group="operations"] .town-nav-icon{background-image:var(--product-assets-ui-icons-icon-site-headquarters-v01)}
+#townFacilityList [data-group="training"] .town-nav-icon{background-image:var(--product-assets-ui-icons-icon-site-training-v01)}
+#townFacilityList [data-group="social"] .town-nav-icon{background-image:var(--product-assets-ui-icons-icon-menu-campfire)}
+#scrTown[data-static-village] #resumeCard{width:100%}
+/* 정착 전 홈(지역 선택)에는 새 줄을 보이지 않는다 */
+#scrTown[data-presettle] :is(.town-plan,.town-op-btn,.town-side){display:none}
+
+
+/* ===== SSD7 훈련소(#613 3단계) — 마을에서 연 훈련소 탭: 부대 현황 · 영웅 편성 · 부대 강화(+ 시안에 없는 본편 탄종 탭) =====
+   틀: 위 오른쪽 자원, 왼쪽 위 뒤로, 제목 · 밑줄 탭, 본문만 스크롤, 아래 작전본부 · 훈련소 · 모닥불.
+   내용: trainingview.js가 그린 .ssd-* 줄(공통 .btn 아님). 본편 원래 목록은 이 화면에서만 숨긴다(탄종 탭은 본편 목록 그대로). */
+.ssd-train,.ssd-wallet,.village-groups{display:none}
+.hero-growth{margin:4px 0 0;color:#cbd6e6;font:600 13px/1.4 var(--ui-system-font)}
+.hero-growth b{color:#ffda7c;font-weight:800}
+:is(#scrHero,#scrUpg)[data-village-group="training"]{
+  --ssd-ink:#081426;--ssd-deep:#030b16;--ssd-text:#fffdfa;--ssd-muted:#cbd6e6;--ssd-gold:#ffda7c;--ssd-accent:#9bdbff;--ssd-hair:#d9ecff30;
+  --ssd-shade:0 2px 3px #010815,0 0 12px #010815c9;--ssd-lift:drop-shadow(0 2px 2px #010915aa);
+  padding:0;background:linear-gradient(var(--ssd-ink),#04132a8a 31%,var(--ssd-ink) 69%),var(--product-assets-town-story-town-plaza) center top/cover no-repeat,var(--ssd-deep)
+}
+:is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet{
+  position:relative;display:flex;flex-direction:column;width:100%;max-width:520px;height:100%;max-height:none;margin:0 auto;
+  padding:max(env(safe-area-inset-top),8px) 6% 0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+  background:none;border:0;border-image:none;border-radius:0;box-shadow:none;color:var(--ssd-text);font-family:var(--ui-system-font)
+}
+:is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>*{flex-shrink:0}
+/* 위: 뒤로(아이콘만) · 자원 */
+:is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>:is(#heroBack,#upgBack){
+  position:absolute;top:max(env(safe-area-inset-top),8px);left:calc(6% - 10px);z-index:3;width:48px;min-width:48px;height:48px;min-height:48px;margin:0;padding:0;
+  border:0;border-image:none;background:none;box-shadow:none;font-size:0;color:transparent
+}
+:is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>:is(#heroBack,#upgBack)::before{
+  width:32px;height:32px;margin:0;background:var(--product-assets-ux-r-art-ux-r-management-nav-v01) 0 0/400% 100% no-repeat;filter:var(--ssd-lift)
+}
+:is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.ssd-wallet{
+  display:flex;justify-content:flex-end;align-items:center;gap:14px;min-height:48px;margin:0 0 0 48px;color:var(--ssd-text);text-shadow:var(--ssd-shade)
+}
+:is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.ssd-wallet[hidden]{display:none}
+.ssd-wallet button[data-resource],.town-res button[data-resource]{
+  display:flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;
+  padding:0;border:0;background:none;color:inherit;font:inherit;text-shadow:inherit;cursor:help
+}
+button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offset:1px;border-radius:8px}
+#resourceHint{
+  position:fixed;z-index:1000;width:min(254px,calc(100vw - 16px));box-sizing:border-box;
+  padding:10px 14px;background:#101e34;color:#eff5ff;border:1px solid #dbbc82;border-radius:10px;
+  box-shadow:0 5px 16px #0008;font:500 14px/1.45 var(--ui-system-font);word-break:keep-all
+}
+#resourceHint strong{display:block;color:#ffda95;margin-bottom:3px}
+#resourceHint::before{
+  content:"";position:absolute;top:-6px;left:var(--tip-x);width:10px;height:10px;
+  transform:translateX(-50%) rotate(45deg);background:#101e34;border:solid #dbbc82;border-width:1px 0 0 1px
+}
+.ssd-wallet .hud-art{width:22px;height:22px}
+.ssd-wallet b{font:800 15px/1 var(--ui-system-font);font-variant-numeric:tabular-nums}
+:is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>h2{display:none}
+/* 제목과 밑줄 탭 */
+:is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-tabs{display:block;margin:4px 0 0;padding:0}
+:is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-tabs>b{display:block;color:var(--ssd-text);font:800 23px/1.25 var(--ui-system-font);text-shadow:var(--ssd-shade)}
+:is(#scrHero,#scrUpg)[data-village-group="training"] .village-tab-list{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 4px;margin:6px 0;overflow:visible;mask-image:none}
+.ssd-tab{
+  flex:none;min-height:44px;padding:0 2px;margin:0;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;
+  color:var(--ssd-muted,#cbd6e6);font:700 14px/1.2 var(--ui-system-font);white-space:nowrap;text-shadow:var(--ssd-shade)
+}
+.village-tab-list>.ssd-tab[aria-current="page"]{color:var(--ssd-accent,#9bdbff);border-bottom-color:currentColor;outline:0}
+/* 아래 3묶음(마을 홈과 같은 아이콘), 현재 위치는 금색 */
+:is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-groups{
+  order:99;position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:auto -6.4% 0;
+  padding:8px 6% max(env(safe-area-inset-bottom),10px);border-top:1px solid var(--ssd-hair);background:linear-gradient(var(--ssd-ink),var(--ssd-deep) 60%)
+}
+:is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-groups[hidden]{display:none}
+.village-groups>button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:2px 0;margin:0;background:none;border:0;box-shadow:none;
+  color:var(--ssd-muted,#cbd6e6);font:700 14px/1.2 var(--ui-system-font);text-shadow:var(--ssd-shade)
+}
+.village-groups>button[aria-current="page"]{color:var(--ssd-gold,#ffda7c)}
+.village-group-icon{display:block;width:36px;height:36px;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #010915aa)}
+.village-groups>button:not([aria-current="page"]) .village-group-icon{opacity:.72}
+[data-nav-group="operations"] .village-group-icon{background-image:var(--product-assets-ui-icons-icon-site-headquarters-v01)}
+[data-nav-group="training"] .village-group-icon{background-image:var(--product-assets-ui-icons-icon-site-training-v01)}
+[data-nav-group="social"] .village-group-icon{background-image:var(--product-assets-ui-icons-icon-menu-campfire)}
+/* 본편 원래 목록은 시안 내용이 있을 때만 숨긴다 */
+#scrHero[data-ssd-train]>.sheet>:is(#heroDeck,#heroList,#heroDetail){display:none}
+#scrUpg[data-ssd-train]>.sheet>:is(.camp-roster,#upgList){display:none}
+:is(#scrHero,#scrUpg)[data-ssd-train]>.sheet>.ssd-train{display:block}
+:is(#scrHero,#scrUpg)[data-ssd-train]>.sheet>.ssd-train[hidden]{display:none}
+
+/* 줄: [그림] 제목 · 설명 | 오른쪽 */
+.ssd-list{display:grid;gap:0}
+.ssd-item{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 0;margin:0;text-align:left;
+  background:none;border:0;border-bottom:1px solid #d9ecff19;border-radius:0;box-shadow:none;color:var(--ssd-text);font:600 16px/1.3 var(--ui-system-font)
+}
+.ssd-item:last-child{border-bottom:0}
+.ssd-item:disabled{opacity:.6}
+.ssd-gap{display:grid;gap:2px;flex:1;min-width:0}
+.ssd-gap>b{font-weight:700;overflow-wrap:anywhere}
+.ssd-gap>small{color:var(--ssd-muted);font:600 13px/1.35 var(--ui-system-font)}
+/* 지원 이름 줄만 한 줄로 줄임(강화 효과 글은 두 줄까지 그대로) */
+.ssd-sup .ssd-gap>small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ssd-end{flex:none;text-align:right;color:var(--ssd-accent);font:700 14px/1.2 var(--ui-system-font)}
+.ssd-price{display:inline-flex;align-items:center;gap:4px;color:var(--ssd-gold);font:800 14px/1 var(--ui-system-font);font-variant-numeric:tabular-nums}
+.ssd-price .hud-art{width:18px;height:18px}
+.ssd-icon{flex:none;width:32px;height:32px;background:center/contain no-repeat;filter:var(--ssd-lift)}
+.ssd-icon-crew,.ssd-icon-upg-start{background-image:var(--product-assets-ui-icons-icon-roster-group-v01)}
+.ssd-icon-gear{background-image:var(--product-assets-ui-icons-icon-site-maintenance-v01)}
+.ssd-icon-up{background-image:var(--product-assets-ui-icons-icon-growth-progress-v01)}
+.ssd-icon-upg-fire{background-image:var(--product-assets-ui-icons-icon-battle-attack)}
+.ssd-icon-upg-coin{background-image:var(--product-assets-ui-icons-icon-wallet-coins-v01)}
+/* 얼굴: 승인 편성 초상(formationPortrait)을 둥글게 */
+.ssd-face{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;overflow:hidden;background:#304965;box-shadow:0 0 0 1px var(--ssd-gold)}
+/* 부대 현황: 출발 조건 두 칸, 대장 효과 */
+.ssd-metrics{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;margin:8px 0 0;padding:12px 0;border-top:1px solid var(--ssd-hair)}
+.ssd-metrics dt{color:var(--ssd-muted);font:600 14px/1.3 var(--ui-system-font)}
+.ssd-metrics dd{margin:0;text-align:right;color:var(--ssd-text);font:700 14px/1.3 var(--ui-system-font);font-variant-numeric:tabular-nums}
+.ssd-train .ssd-band{margin:8px 0 0;padding:6px 0;color:var(--ssd-gold);font:700 13px/1.3 var(--ui-system-font);border-top:1px solid var(--ssd-hair)}
+.ssd-ability{padding:8px 0;border-top:1px solid var(--ssd-hair);text-align:left}
+.ssd-ability:first-child{border-top:0}
+.ssd-ability b{color:var(--ssd-gold);font:700 15px/1.3 var(--ui-system-font)}
+.ssd-ability small{float:right;color:var(--ssd-muted);font:600 13px/1.3 var(--ui-system-font)}
+.ssd-ability p{margin:4px 0 0;color:var(--ssd-text);font:500 14px/1.45 var(--ui-system-font)}
+/* 영웅 편성: 고른 인물 전신(오른쪽으로 비켜) · 글은 왼쪽 아래 */
+.ssd-gallery{position:relative;isolation:isolate;display:flex;align-items:flex-end;height:clamp(190px,38dvh,340px);margin:0 -6%;padding:12px 6%;overflow:hidden;text-shadow:var(--ssd-shade)}
+.ssd-actor{position:absolute;z-index:-2;top:0;left:22%;width:84%;height:225%;object-fit:contain;object-position:50% 0;pointer-events:none}
+.ssd-gallery::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--ssd-ink),transparent 40%),linear-gradient(90deg,#05142999,transparent 55%)}
+.ssd-gallery-text{max-width:62%}
+.ssd-kicker{color:var(--ssd-gold);font:700 13px/1.3 var(--ui-system-font)}
+.ssd-gallery h2{margin:2px 0;color:var(--ssd-text);font:800 23px/1.25 var(--ui-system-font)}
+.ssd-hint{margin:0;color:var(--ssd-muted);font:600 13px/1.4 var(--ui-system-font)}
+.ssd-link{min-height:44px;padding:0;margin:0;background:none;border:0;color:var(--ssd-accent);font:700 14px/1.2 var(--ui-system-font);text-shadow:inherit}
+.ssd-body>.ssd-abilities{margin:4px 0 8px;padding:4px 12px;border:1px solid var(--ssd-hair);border-radius:10px;background:#091a31c9}
+/* 상단은 편성 상태, 하단은 선택 목록. 탭과 슬롯은 옆으로 넘기지 않는다. */
+#scrHero[data-ssd-train]>.sheet,#scrUpg[data-ssd-train]>.sheet{overflow:hidden}
+:is(#scrHero,#scrUpg)[data-ssd-train]>.sheet>.ssd-train:not([hidden]){
+  display:flex;flex-direction:column;flex:1;min-height:0
+}
+.ssd-scroll{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.ssd-scroll::-webkit-scrollbar{display:none}
+.ssd-fixed,#ldFormation{flex:none}
+#scrLoad{--ssd-gold:#ffda7c;--ssd-text:#fffdfa;--ssd-accent:#9bdbff}
+.ssd-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:4px 0}
+.ssd-slot,.ssd-pick{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;
+  margin:0;padding:5px 1px;background:#0b192dcc;border:1px solid #99bfe144;border-radius:9px;
+  color:var(--ssd-text);font:600 12px/1.2 var(--ui-system-font);word-break:keep-all
+}
+.ssd-slot{background:#233752}
+.ssd-slot:only-child{grid-column:1/-1;flex-direction:row;gap:12px;min-height:48px}
+.ssd-slot>span:first-child,.ssd-pick small{font-size:12px;color:#b7cde6}
+.ssd-pick:disabled{opacity:.58}
+.ssd-pick[aria-pressed=true],.ssd-slot[aria-pressed=true]{background:#374156;color:var(--ssd-gold);border-color:currentColor}
+.ssd-slot[aria-pressed=true]>span:first-child,.ssd-pick[aria-pressed=true] small{color:var(--ssd-gold)}
+.ssd-slot .ssd-face,.ssd-slot .ssd-empty{width:32px;height:32px;display:grid;place-content:center}
+.ssd-slot .ssd-face>*{transform:scale(.66)}
+.ssd-slot .ssd-empty{font-size:22px}
+.ssd-choices{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:4px 0}
+.ssd-pick{
+  flex-direction:row;justify-content:flex-start;gap:8px;text-align:left;
+  height:48px;padding:5px 8px;background:#14233b;border-color:#bacde633;font-size:14px
+}
+.ssd-pick .formation-face{--formation-size:32px !important;flex:none}
+.ssd-candidate{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;min-width:0;flex:1}
+.ssd-candidate-title{display:flex;align-items:baseline;gap:5px;font-size:12px;white-space:nowrap}
+.ssd-candidate-title b{font-size:14px}
+.ssd-candidate-title>span,.ssd-candidate small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ssd-candidate small{font-weight:500;line-height:1.25;color:#cbd6e6}
+.ssd-pick-state{margin-left:auto;flex:none;color:#abdfff;font-weight:700;font-size:12px}
+.ssd-pick[aria-pressed=true] .ssd-pick-state{color:var(--ssd-gold)}
+.ssd-pick:disabled .ssd-pick-state{color:#cbd6e6}
+@media(max-height:720px){.ssd-choices{gap:4px}.ssd-pick{height:44px;padding-block:4px}}
+.ssd-choices .ssd-hint{grid-column:1/-1}
+.ssd-choice-info{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 13px/1.4 var(--ui-system-font);color:#cbd6e6;padding:0 2px;min-height:28px}
+.ssd-choice-info button{flex:none;min-width:44px}
+.ssd-fixed .ssd-gallery{height:clamp(114px,20dvh,184px);padding-block:3px}
+.ssd-fixed .ssd-gallery-text{align-self:center}
+.ssd-fixed .ssd-actor{left:35%;width:70%}
+.ssd-assign{position:absolute;bottom:6px;right:6%;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #e5c180;background:#152440ee;color:var(--ssd-gold);font:700 14px var(--ui-system-font)}
+.ssd-assign:disabled{opacity:.55}
+@media(max-height:650px){
+  :is(#scrHero,#scrUpg)[data-village-group="training"] .village-tab-list{margin:0}
+  .ssd-fixed .ssd-gallery h2{font-size:18px}
+  .ssd-fixed .ssd-gallery .ssd-hint{font-size:12px}
+  .ssd-fixed .ssd-kicker{font-size:12px}
+}
+/* 부대 강화: 공방 그림 */
+.ssd-panorama{height:clamp(94px,18dvh,160px);margin:0 -6%;background:var(--product-assets-town-story-p05-workshop) center/cover;-webkit-mask-image:linear-gradient(#000 46%,transparent);mask-image:linear-gradient(#000 46%,transparent)}
+@media(max-height:660px){
+  .ssd-gallery{height:150px}
+  .ssd-item{min-height:52px}
+}
+
+.ssd-supports{display:flex}
+.ssd-supports .ssd-slot{flex:1}
+.ssd-pick.ssd-preview{border-color:#9bdbff;color:#9bdbff;background:#173458}
+/* 일반 메뉴의 기본 세로 스크롤바. 위치 표시가 따로 있는 목록은 이중 표시하지 않는다. */
+:where(.screen,.screen *){scrollbar-color:#9dc6e4 #b3dafa25;scrollbar-width:thin}
+:where(.screen,.screen *)::-webkit-scrollbar{width:4px}
+:where(.screen,.screen *)::-webkit-scrollbar-thumb{background:#9dc6e4;border-radius:4px}
+:where(.screen,.screen *)::-webkit-scrollbar-track{background:#b3dafa25}
+/* 출격 카드 정비 — 탭과 완료 버튼 사이에서만 목록을 스크롤한다. */
+#scrLoad.screen:not(.field-screen)>.sheet{
+  display:flex;flex-direction:column;overflow:hidden;gap:8px
+}
+#scrLoad.screen:not(.field-screen)>.sheet>h2,#scrLoad #ldOk{flex:none;margin:0}
+#ldTabs{
+  display:flex;flex:none;gap:4px;border-bottom:1px solid #ffffff33;
+  flex-wrap:wrap
+}
+#ldTabs .ssd-tab{flex:1 0 auto;min-width:44px;padding-inline:6px}
+#ldTabs [aria-pressed=true]{color:#9bdbff;border-bottom-color:currentColor}
+#ldPanels{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+#ldPanels>div:not(.ld-current){display:none}
+#scrLoad #ldPanels h3{margin:4px 0 6px;font-size:16px}
+.ld-window{position:relative;min-width:0;--ld-axis:to bottom}
+.ld-list{flex:1;min-height:0}
+.ld-nav{flex:none}
+.ld-window.has-before{--ld-near:#061121db}
+.ld-window.has-after{--ld-far:#061121db}
+.ld-window.has-scroll::before,.ld-window.has-scroll::after{
+  content:"";position:absolute;pointer-events:none;z-index:1
+}
+.ld-window.has-scroll::before{
+  inset:0;background:linear-gradient(var(--ld-axis),var(--ld-near,transparent),transparent 20px,
+    transparent calc(100% - 20px),var(--ld-far,transparent))
+}
+.ld-window.has-scroll::after{
+  border-radius:4px;background:linear-gradient(var(--ld-axis),#b3dafa25 var(--ld-start),
+    #9dc6e4 var(--ld-start) calc(var(--ld-start) + var(--ld-size)),#b3dafa25 calc(var(--ld-start) + var(--ld-size)))
+}
+.ld-list.has-scroll :is(#ldPanels,.ssd-scroll){padding-right:8px}
+.ld-list.has-scroll::after{top:0;bottom:0;right:0;width:4px}
+#ldPanels::-webkit-scrollbar{display:none}
+@media(max-height:720px){
+  #scrLoad.screen:not(.field-screen)>.sheet{gap:4px}
+  #ldPanels .ld-current .ld-grid{gap:4px}
+  #ldPanels .ld-current .ld-opt{min-height:44px;padding-block:4px}
+}
+#ldPanels .ld-grid{display:grid;grid-template-columns:minmax(0,1fr)}
+#ldPanels .ld-opt{
+  min-height:52px;padding:8px;gap:8px;text-align:left;line-height:1.35;
+  border-color:#bacde633;background:#14233b;color:#fff
+}
+#ldPanels .ld-opt.on{background:#263c55;border-color:#edcd91}
+#ldPanels .ld-opt:disabled{opacity:.78}
+#ldPanels .ld-opt small{display:block;font-size:12px;color:#cbd6e6;font-weight:500}
+#ldPanels .dot{flex:none}
+#ldPanels .ld-opt::after{content:"선택";margin-left:auto;flex:none;font-size:12px;color:#abdfff}
+#ldPanels :is(#ldAmmo,#ldGun) .ld-opt::after{content:"장착"}
+#ldPanels .ld-opt.on::after{content:"선택 중";color:#ffe2a0}
+#ldPanels :is(#ldAmmo,#ldGun) .ld-opt.on::after{content:"장착 중";color:#ffe2a0}
+#ldPanels :is(#ldAmmo,#ldGun) .ld-opt:disabled::after{content:"잠김";color:#cbd6e6}
+#ldPanels #ldSup .ld-opt:disabled::after{content:"코인 부족";color:#ffc6b4}
+
+/* 마을 기록과 모닥불은 제목·탭을 남기고 내용만 스크롤한다. */
+:is(#scrSocial,#scrPast,#scrLog).screen:not([hidden]){
+  display:flex;align-items:center;justify-content:center;background:#080f1c;padding:0
+}
+:is(#scrSocial,#scrPast,#scrLog).screen:not(.field-screen)>.sheet{
+  display:flex;flex-direction:column;width:min(100%,460px);height:100%;max-height:100%;overflow:hidden;
+  padding:max(12px,env(safe-area-inset-top)) 5% max(12px,env(safe-area-inset-bottom));border:0;border-radius:0;
+  background:linear-gradient(#07101f99,#081224eb 55%),var(--product-assets-town-story-camp) center top/cover no-repeat;color:white
+}
+:is(#scrSocial,#scrPast,#scrLog).screen .sheet>:is(h2,.log-head){
+  order:-1;display:flex;align-items:center;justify-content:space-between;flex:none;
+  background:none;border:0;padding:0;margin:0 0 8px;color:white;font:750 22px/1.3 var(--ui-system-font)
+}
+:is(#scrSocial,#scrPast,#scrLog).screen .sheet :is(.back,#logClose){
+  position:static;transform:none;min-width:48px;min-height:48px;background:none;border:0;box-shadow:none;
+  color:#b0dfff;font:700 15px var(--ui-system-font)
+}
+[data-village-group="records"] .village-tabs .village-tab-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+:is(#scrSocial,#scrPast,#scrLog).screen>.sheet>.village-tabs>.village-tab-list>button.record-tab[type]{
+  padding:0;min-width:0;min-height:48px;border:0;border-radius:0;border-bottom:2px solid #ffffff30;
+  background:none;box-shadow:none;color:#c2cee2;font:650 14px var(--ui-system-font)
+}
+:is(#scrSocial,#scrPast,#scrLog).screen>.sheet>.village-tabs>.village-tab-list>button.record-tab[aria-current="page"]{
+  border-color:#9cdbff;color:#9cdbff;outline:0
+}
+#scrSocial #socialBody{gap:0}
+#socialBody .camp-talk,#socialBody .ux-bond-stage{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:7px 2px;
+  border:0;border-radius:0;border-bottom:1px solid #edf6ff30;background:none;box-shadow:none;
+  text-align:left;color:white;font:650 16px/1.4 var(--ui-system-font);cursor:pointer
+}
+#socialBody .special{color:#ffda85}
+#socialBody .ux-bond-stage{justify-content:space-between;font-size:14px}
+#socialBody button:disabled{opacity:.58;cursor:default}
+#socialBody p{color:#ced9ed;font-size:14px;margin:10px 0}
+
+#scrLog.screen>.sheet>.log-head h2{font:inherit;margin:0}
+#scrLog .ssd-scroll .row{display:flex;flex-wrap:wrap;gap:6px}
+#scrLog .ssd-scroll .row .btn.small{flex:1 1 auto;width:auto;font-size:14px;min-height:48px}
+
+/* SSD7 모닥불 — 선택한 동료와 얼굴 목록은 대화 목록 밖에 둔다. */
+#scrSocial.screen:not(.field-screen)>.sheet{
+  background:linear-gradient(#041426b8,transparent 38%,#0814267d 63%,#081426 98%) center top/100% calc(72px + clamp(105px,26dvh,290px)) no-repeat,
+    var(--product-assets-town-story-town-campfire) center top/auto calc(72px + clamp(105px,26dvh,290px)) no-repeat,#081426
+}
+#campScene{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;flex:none;
+  height:clamp(105px,26dvh,290px);padding-bottom:10px;text-shadow:0 1px 5px #000}
+#campScene>img{position:absolute;z-index:-1;right:-4%;top:-14%;height:170%;width:70%;object-fit:contain;object-position:center top;
+  mask-image:linear-gradient(black 45%,transparent 69%);pointer-events:none}
+#campScene h3{margin:0 0 8px;color:#ffdf91;font:750 24px/1.25 var(--ui-system-font)}
+#campScene .mate-bond{margin:0;padding:0;width:49%;background:none;border:0;font:600 14px/1.4 var(--ui-system-font);color:white}
+#campScene .mate-bond>div{display:grid;gap:3px}
+#campScene .mate-bond span{color:#dae6f5;font-size:13px}
+#campRoster{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(0px,1vw,6px);padding:6px 0 10px;
+  flex:none;border-bottom:1px solid #ffffff30}
+#campRoster button{position:relative;display:grid;place-items:center;gap:6px;flex:0 1 68px;min-width:0;min-height:48px;
+  padding:0;border:0;background:none;box-shadow:none;color:#e4ebf8;font:650 14px/1.2 var(--ui-system-font)}
+#campRoster .camp-page{flex:0 0 44px;font-size:32px;color:#bbdfff}
+#campRoster .formation-face{border-radius:50%;background:#16263c;box-shadow:0 0 0 1px #b6cbe4a6}
+#campRoster [aria-pressed=true]{color:#ffda85}
+#campRoster [aria-pressed=true] .formation-face{box-shadow:0 0 0 2px #ffda85,0 0 14px #ffb74a88}
+#campRoster .ready::after{content:'';position:absolute;top:1px;left:calc(50% + 13px);width:8px;height:8px;
+  border:2px solid #16263c;border-radius:50%;background:#ffaf5c}
+#socialBody .ux-bond-stages h4{font:700 15px/1.3 var(--ui-system-font);color:#ffda85;margin:14px 0 2px}
+#socialBody .camp-talk{justify-content:space-between}
+#socialBody .camp-talk:enabled::after{content:'›';color:#abddff;font-size:20px}
+#socialBody .ux-bond-stage span{color:#abddff}
+@media(max-width:350px){
+  #campRoster:has(.camp-page){margin-inline:-10px;gap:1px}
+  #campRoster .camp-page{flex-basis:40px}
+}
