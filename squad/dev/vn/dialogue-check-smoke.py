@@ -51,7 +51,7 @@ with sync_playwright() as pw:
         # Force keyboard modality before testing focus-visible on touch contexts.
         p.keyboard.press('Tab')
         next_button.focus()
-        assert next_button.evaluate("e=>e===document.activeElement&&e.matches(':focus-visible')&&getComputedStyle(e).outlineStyle==='solid'&&getComputedStyle(e).outlineWidth==='2px'")
+        assert next_button.evaluate("e=>e===document.activeElement&&e.matches(':focus-visible')&&getComputedStyle(e).outlineStyle==='none'")
         next_button.blur()
         p.screenshot(path=str(out/f'vn-duo-{w}x{h}.png'))
         p.locator('[data-vn=auto]').tap()

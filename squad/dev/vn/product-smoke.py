@@ -16,18 +16,15 @@ with sync_playwright() as pw:
     page.on('pageerror', lambda exc: errors.append(str(exc)))
     page.goto(BASE, wait_until='domcontentloaded')
     panel = page.locator('#storyVN .vn-panel')
-    text = page.locator('#storyVN .vn-text')
+    page.locator('#landingPlay').tap()
     expect(panel).to_be_visible()
     assert page.evaluate("window.__squad.app.game().app.sceneSession?.occurrenceId") == 'prologue'
     assert page.evaluate("window.__squad.app.active()") is None, 'no L1 before the opening ends'
     assert not page.get_by_role('button', name='나가기', exact=True).is_visible()
-    first = text.text_content()
-    page.locator('#storyVN .vn-stage').click()
-    assert text.text_content() == first
-    page.locator('#storyVN [data-vn=next]').click()
-    page.wait_for_timeout(80)
-    assert text.text_content() != first
+    page.touchscreen.tap(24, 150)
+    page.wait_for_function("window.__squad.app.game().app.sceneSession?.cursor === 1")
     page.reload(wait_until='domcontentloaded')
+    page.locator('#landingPlay').tap()
     expect(panel).to_be_visible()
     assert page.evaluate("window.__squad.app.game().app.sceneSession?.occurrenceId") == 'prologue'
     assert page.evaluate("window.__squad.app.active()") is None

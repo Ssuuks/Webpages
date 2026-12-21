@@ -485,7 +485,11 @@ export function createStoryView(ctx) {
     return true;
   }
 
-  root().addEventListener('click', (e) => { if (vn) return; if (e.target.closest('#storySkip')) skip(); else advance(); });
+  root().addEventListener('click', (e) => {
+    // The VN owns inner clicks; the surround is also tappable on wide screens.
+    if (vn) { if (e.target === root()) vn.advance(); return; }
+    if (e.target.closest('#storySkip')) skip(); else advance();
+  });
   document.addEventListener('keydown', (e) => {
     if (!isOpen()) return;
     if (e.key === ' ' || e.key === 'Enter') { if (vn && e.target.closest?.('#storyVN button')) return; e.preventDefault(); if(vn)vn.advance();else advance(); }
