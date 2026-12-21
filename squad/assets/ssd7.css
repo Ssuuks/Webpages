@@ -280,7 +280,7 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
 .ssd-scroll::-webkit-scrollbar{display:none}
 .ssd-fixed,#ldFormation{flex:none}
 #scrLoad{--ssd-gold:#ffda7c;--ssd-text:#fffdfa;--ssd-accent:#9bdbff}
-.ssd-slots,.ssd-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:4px 0}
+.ssd-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:4px 0}
 .ssd-slot,.ssd-pick{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;
   margin:0;padding:5px 1px;background:#0b192dcc;border:1px solid #99bfe144;border-radius:9px;
@@ -295,8 +295,18 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
 .ssd-slot .ssd-face,.ssd-slot .ssd-empty{width:32px;height:32px;display:grid;place-content:center}
 .ssd-slot .ssd-face>*{transform:scale(.66)}
 .ssd-slot .ssd-empty{font-size:22px}
-.ssd-pick .ssd-face{width:40px;height:40px}
-.ssd-pick .ssd-face>*{transform:scale(.82)}
+.ssd-choices{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:4px 0}
+.ssd-pick{
+  flex-direction:row;justify-content:flex-start;gap:8px;text-align:left;
+  min-height:48px;padding:5px 8px;background:#14233b;border-color:#bacde633;font-size:14px
+}
+.ssd-pick .formation-face{--formation-size:32px !important;flex:none}
+.ssd-candidate{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.ssd-candidate small{font-weight:500;line-height:1.3;color:#cbd6e6}
+.ssd-pick-state{margin-left:auto;flex:none;color:#abdfff;font-weight:700;font-size:12px}
+.ssd-pick[aria-pressed=true] .ssd-pick-state{color:var(--ssd-gold)}
+.ssd-pick:disabled .ssd-pick-state{color:#cbd6e6}
+@media(max-height:720px){.ssd-choices{gap:4px}.ssd-pick{min-height:44px;padding-block:4px}}
 .ssd-choices .ssd-hint{grid-column:1/-1}
 .ssd-choice-info{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 13px/1.4 var(--ui-system-font);color:#cbd6e6;padding:0 2px;min-height:28px}
 .ssd-choice-info button{flex:none;min-width:44px}

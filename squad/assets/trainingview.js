@@ -167,8 +167,12 @@ export function createTrainingView(ctx) {
       b.dataset.mate = x;
       b.disabled = !!reason;
       b.setAttribute('aria-pressed', String(x === current));
-      b.append(face(x), el('b', '', ctx.MATES[x].name),
-        el('small', '', reason || (x === current ? '편성 중' : slot ? '★ ' + d.mates[x].star : 'Lv.' + ctx.heroLv(d, x))));
+      const info = el('span', 'ssd-candidate');
+      const rank = slot ? '★ ' + d.mates[x].star : 'Lv.' + ctx.heroLv(d, x);
+      const skill = slot ? ctx.combatNotes(d, x)?.support : ctx.HEROES[x]?.skill?.name;
+      info.append(el('b', '', ctx.MATES[x].name), el('small', '', [rank, skill].filter(Boolean).join(' · ')));
+      const state = reason || (x === current ? '편성 중' : '선택');
+      b.append(ctx.faceEl(x, 1), info, el('span', 'ssd-pick-state', state));
       b.addEventListener('click', () => { if (!busy) onPick(x); });
       choices.append(b);
     }

@@ -106,6 +106,11 @@ def loadout(page):
     tabs = page.locator("#ldTabs")
     expect(tabs.locator("button")).to_have_count(4)
     assert tabs.evaluate("el => el.scrollWidth <= el.clientWidth")
+    bori = page.locator('#ldHero [data-mate="bori"]')
+    expect(bori.locator(".ssd-candidate")).to_contain_text("Lv.1 · 괜찮아 주사")
+    expect(bori.locator(".ssd-pick-state")).to_have_text("선택")
+    assert page.locator("#ldHero").evaluate("""el => [...el.children].every((row, i) =>
+        row.scrollWidth <= row.clientWidth && (!i || row.offsetTop >= el.children[i-1].offsetTop + el.children[i-1].offsetHeight))""")
     # Stress the layout only, without adding members to the real save.
     page.locator("#ldHero").evaluate("""el => {
         while (el.children.length < 44) el.append(el.firstElementChild.cloneNode(true))
