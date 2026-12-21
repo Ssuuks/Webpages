@@ -48,9 +48,8 @@ export function joinCombatNotes(id, lv, supportLv = 1) {
     };
   }
   if (id === 'sprite') {
-    const a = alliedAbilities.get(kit.actions.find(x => x.kind === 'l2Activate').ability);
     return {
-      skill: `적이 밀집한 곳에 범위 피해를 ${a.delivery.pulses}회 줘요. 사거리 ${a.range.value}m · 반경 ${a.shape.radius.value}m · 기본 충전 ${kit.cd}초.`,
+      skill: `${HEROES.sprite.skill.text(lv)}. 기본 충전 ${kit.cd}초.`,
       passive: `길의 위험물로 잃는 병력 ${percent(atLevel(passive.value, lv))}% 감소.`,
       support: '병력 손실을 줄여요.'
     };

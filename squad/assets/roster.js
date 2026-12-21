@@ -162,7 +162,7 @@ export const HEROES = {
     unlock: { type: 'clear', L: 65, text: '레벨 65를 깨면 합류' },
     num: { rope: [0.42, 0.5], pull: [0.5, 0.6] },
     passive: { name: '밧줄', text: (lv) => `길의 것(톱날 · 벽 · 드럼통 · 낙석 · 지뢰 · 불 · 독 웅덩이 · 독침)에 잃는 병사 −${pctOf(kitMod('sprite-passive', 'loss.reduce', lv))}%` },
-    skill: { name: '끌어올려', shout: '저기다. 뿌리야, 솟아라!', cd: 16, dur: 2, text: () => { const a = kitAbility('hero-sprite'); return `사거리 ${a.range.value}m, 적이 밀집한 곳에 반경 ${a.shape.radius.value}m 범위 피해를 ${a.delivery.pulses}회 줘요. 맞은 적은 ${kitEffect('root-snare-captain').duration.value}초 동안 움직이지 못해요(공격은 해요)`; } },
+    skill: { name: '끌어올려', shout: '저기다. 뿌리야, 솟아라!', cd: 16, dur: 2, text: () => { const a = kitAbility('hero-sprite'); return `사거리 ${a.range.value}m, 밀집 지점 반경 ${a.shape.radius.value}m를 한 번 공격해요. 맞은 일반 적은 각각 ${kitEffect('root-snare-captain').duration.value}초 동안 움직이지 못하지만 공격은 할 수 있어요`; } },
   },
   newt: {
     name: '영차', role: '방어', color: '#FF8A3C',

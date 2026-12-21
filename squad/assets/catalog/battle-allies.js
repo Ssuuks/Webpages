@@ -80,14 +80,15 @@ export const l2 = [
   // CD-HR2 2026-12-21: 모루 keeps the push only. The stun is removed from the captain strike.
   cone('hero-fox', 4, 5, 'HEROES', ['l2effect:direct', E('push')]),
   ability('hero-penguin', { ...atk('heavy'), coefficient: 4, range: M(35), targeting: near('point'), delivery: area(1, 6, 0.15), shape: circle(2.4, 12) }, 'HEROES'),
-  ability('hero-sprite', { ...atk('heavy'), coefficient: 0.85, range: M(20), targeting: near('point'), delivery: area(0.35, 7, 0.55), shape: circle(3.3, 12),
+  // A single hit per selected enemy; keep the nominal previous seven-hit damage ceiling (0.85 × 7).
+  ability('hero-sprite', { ...atk('heavy'), coefficient: 5.95, range: M(20), targeting: near('point'), delivery: instant, shape: circle(3.3, 12),
     effects: ['l2effect:direct', E('root-snare-captain')] }, 'HEROES'),
   ability('hero-sprite-defense', { ...atk('heavy'), coefficient: 0.8, range: M(20), targeting: near('point'), delivery: area(0.35, 7, 0.55),
     shape: circle(3.3, 12), effects: ['l2effect:direct', E('frost')] }, 'HEROES'),
   // CD-HR2 main-hero basics. Existing passive/active/support kits remain intact.
   effect('root-snare', { targetLabels:['foe'], op:{kind:'restrict',move:true,attack:false}, ...status(0.5) }, 'HEROES'),
-  // Captain root: twice the basic root, so the captain's thorn field holds foes in place (lost when CD-HR2 landed).
-  effect('root-snare-captain', { targetLabels:['foe'], op:{kind:'restrict',move:true,attack:false}, ...status(1) }, 'HEROES'),
+  // Captain hit: only on the initial strike, not a repeating field or a boss/attack disable.
+  effect('root-snare-captain', { targetLabels:['foe'], op:{kind:'restrict',move:true,attack:false}, ...status(2) }, 'HEROES'),
   effect('spanner-push', { targetLabels:['foe'], op:{kind:'displace',distance:M(2)} }, 'HEROES'),
   effect('trap-pull', { targetLabels:['foe'], op:{kind:'displace',distance:M(0.7),direction:'pull'} }, 'HEROES'),
   effect('personal-impact', { targetLabels:['foe'], op:{kind:'displace',distance:M(1)} }, 'HEROES'),
