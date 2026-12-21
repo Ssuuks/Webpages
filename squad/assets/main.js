@@ -3306,7 +3306,7 @@ function restRows(r) {
   if (r.secs != null) rows.push(['보스전', `${r.secs}초 · ${r.perfect ? '완벽!' : r.close ? '아슬아슬!' : r.lost > 0 ? `−${fmtN(r.lost)}명` : '깔끔'}`, r.perfect ? 'gold' : '']);
   rows.push(['보스를 잡은 부대', `${fmtN(r.n0)}명`, '']);
   rows.push([LORE.join, `+${fmtN(r.add)}명`, 'up', `${r.R.town}에서 따라나선 사람들`]);
-  rows.push([LORE.settle, r.cut > 0 ? `−${fmtN(r.cut)}명` : '없음', r.cut > 0 ? 'down' : '', r.cut > 0 ? `적정 ${fmtN(r.T)}명을 넘친 병사는 ${r.R.town}에 남아 지켜요` : `적정 ${fmtN(r.T)}명 안이라 모두 함께 가요`]);
+  rows.push([LORE.settle, r.cut > 0 ? `−${fmtN(r.cut)}명` : '없음', r.cut > 0 ? 'down' : '', r.cut > 0 ? `적정 ${fmtN(r.T)}명을 넘으면 마을을 지켜요` : `적정 ${fmtN(r.T)}명 안이라 모두 함께 가요`]);
   rows.push(['다음 구간 출발', `${fmtN(r.keep)}명`, 'total']);
   const cn = (r.coins | 0) + (r.bonus | 0) + (r.coin | 0);
   if (cn > 0) rows.push(['코인 적립', `+${fmtN(cn)}`, 'gold', [r.coins ? `보스 ${fmtN(r.coins)}` : '', r.bonus ? `완벽 ${fmtN(r.bonus)}` : '', r.coin ? `정착 사례 ${fmtN(r.coin)}` : ''].filter(Boolean).join(' · ')]);
@@ -3323,10 +3323,14 @@ function renderRest() {
   const r = restFull();
   $('restKind').textContent = r.kind;
   $('restHead').textContent = r.head;
+  $('restHead').classList.toggle('long',r.head.length>10);
   const nx = restRegion(r.seg + 1), back = segInfo(r.seg + 1).loop > 0 && nx.R.back;   // 한 바퀴를 돈 뒤: 되찾았던 지역에 좀비가 다시 몰려왔다
-  $('restLore').textContent = `${r.R.free ? r.R.free + '. ' : ''}되찾은 마을에서 의용군이 따라나서고, 넘치는 병사는 마을에 남아 지켜요.${back ? `\n그런데… ${back}.` : ''}`;
-  const box = $('restRows');
-  box.textContent = '';
+  $('restLore').textContent = `${r.R.free ? r.R.free + '.' : ''}${back ? `\n그런데… ${back}.` : ''}`;
+  const box = $('restRows'), total = $('restTotal');
+  box.replaceChildren();
+  total.replaceChildren();
+  $('restScroll').scrollTop=0;
+  $('pickRest').style.setProperty('--result-scene','var(--product-assets-town-story-'+resultRegions[segInfo(r.seg).biome%resultRegions.length]+')');
   for (const [a, b, cls, sub] of restRows(r)) {
     const d = document.createElement('div');
     if (cls) d.className = cls;
@@ -3336,8 +3340,9 @@ function renderRest() {
     const v = document.createElement('b');
     v.textContent = b;
     d.append(l, v);
-    box.appendChild(d);
+    (cls==='total'?total:box).appendChild(d);
   }
+  trainingView.track($('restScroll'));
   const of = offerOf(s) || [];
   $('restOk').textContent = of.length && of.every((c) => c.k === 'relic') ? '유물 고르기 ▸' : '카드 고르기 ▸';
 }

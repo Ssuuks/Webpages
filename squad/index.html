@@ -1168,8 +1168,13 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <div class="pick-rest" id="pickRest" role="dialog" aria-labelledby="restHead" hidden>
       <small id="restKind">정비 보고</small>
       <b id="restHead">지역 해방!</b>
-      <p id="restLore"></p>
-      <div class="rest-rows" id="restRows"></div>
+      <div class="ld-window ld-list rest-window">
+        <div class="ssd-scroll" id="restScroll"><div>
+          <p id="restLore"></p>
+          <div class="rest-rows" id="restRows"></div>
+        </div></div>
+      </div>
+      <div class="rest-rows" id="restTotal"></div>
       <button id="restOk" class="btn primary">카드 고르기 ▸</button>
     </div>
     <div class="pick-head">

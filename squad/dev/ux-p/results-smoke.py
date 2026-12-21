@@ -19,9 +19,20 @@ window.previewResult = variant => {
       {start:40},{coin:170,parts:2,open:[],rec:{},woke:2});
     return;
   }
-  if(variant==='pick'){
+  if(['pick','rest','rest-relic'].includes(variant)){
     s=newEndless({seed:42,start:38,fire:0,build:2,unl:3});
     s.endless.offer=[{k:'unit',u:'flame'},{k:'gun'},{k:'curse'}];
+    if(variant.startsWith('rest')){
+      if(variant==='rest-relic'){
+        s.endless.seg=6;
+        s.endless.offer=RELIC_IDS.slice(0,3).map(r=>({k:'relic',r}));
+      }
+      restInfo={seg:s.endless.seg,n0:180,add:25,cut:13,T:192,keep:192,coins:45,coin:13,secs:18,lost:5};
+      restAck=0;restAt=performance.now();
+      $('pickRest').hidden=false;
+      $('scrPick').classList.add('rest');
+      renderRest();
+    }
     mode='pick';renderPick();show('scrPick');
     window.pickCount=0;
     pickActivate=()=>window.pickCount++;
@@ -55,16 +66,16 @@ with sync_playwright() as pw:
         page.goto(base,wait_until="domcontentloaded")
         page.wait_for_function("window.previewResult && window.__squad?.mode==='landing' && previewReady()")
         before = page.evaluate("JSON.stringify(__squad.app.game())")
-        for variant in ('win','loss','endless','raid-win','raid-loss','repair','pick'):
+        for variant in ('win','loss','endless','raid-win','raid-loss','repair','rest','rest-relic','pick'):
             page.evaluate("v=>previewResult(v)",variant)
-            root = '#scrRaidRes' if variant.startswith('raid') or variant=='repair' else '#scrPick' if variant=='pick' else '#scrResult'
+            root = '#scrRaidRes' if variant.startswith('raid') or variant=='repair' else '#scrPick' if variant in ('rest','rest-relic','pick') else '#scrResult'
             screen = page.locator(root)
             expect(screen).to_be_visible()
             page.wait_for_timeout(450)
             if os.getenv('RESULT_SHOTS'):
                 page.screenshot(path=f"{os.environ['RESULT_SHOTS']}/{variant}-{width}.png")
             assert screen.evaluate("""el=>{
-              const sc=el.querySelector('.ssd-scroll');
+              const sc=[...el.querySelectorAll('.ssd-scroll')].find(e=>e.clientHeight);
               return sc.clientHeight>70 && sc.scrollWidth<=sc.clientWidth+1 &&
                 sc.parentElement.classList.contains('has-scroll')===(sc.scrollHeight>sc.clientHeight+1) &&
                 el.scrollWidth<=el.clientWidth+1 && el.scrollHeight<=el.clientHeight+1;
@@ -77,6 +88,24 @@ with sync_playwright() as pw:
                 expect(page.locator('#resStats')).to_be_visible()
             elif root=='#scrRaidRes':
                 expect(page.locator('#rrTown')).to_be_in_viewport(ratio=1)
+            elif variant.startswith('rest'):
+                expect(page.locator('#restOk')).to_contain_text('유물' if variant=='rest-relic' else '카드')
+                if variant=='rest':
+                    expect(page.locator('.rest-window')).not_to_have_class(re.compile('has-scroll'))
+                expect(page.locator('#restTotal')).to_contain_text('192명')
+                expect(page.locator('#restRows')).to_contain_text('+58')
+                expect(page.locator('#restOk')).to_be_in_viewport(ratio=1)
+                page.locator('#restLore').evaluate('el=>el.textContent=el.textContent.repeat(40)')
+                expect(page.locator('.rest-window')).to_have_class(re.compile('has-scroll'))
+                fixed = page.locator('#restTotal').bounding_box()
+                page.locator('#restScroll').evaluate('el=>el.scrollTop=el.scrollHeight')
+                expect(page.locator('.rest-window')).to_have_class(re.compile('has-before'))
+                assert page.locator('#restTotal').bounding_box()==fixed
+                page.wait_for_timeout(100)
+                page.locator('#restOk').tap()
+                expect(page.locator('#pickRest')).to_be_hidden()
+                expect(page.locator('#pickList .pick-card')).to_have_count(3)
+                assert page.evaluate('window.pickCount')==0
             else:
                 cards = page.locator('#pickList .pick-card')
                 expect(cards).to_have_count(3)
