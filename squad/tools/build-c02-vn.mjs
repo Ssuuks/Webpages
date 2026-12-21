@@ -1,0 +1,112 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+import {C02_VN_PLAN} from '../work/base-remaster/c02-vn-preview-plan.js';
+import {WHO} from '../assets/story.js';
+import {resolvePoseArt} from '../assets/vn-pose.js';
+import {compileCatalog} from '../assets/catalog/compile.js';
+import {narrativeContracts} from '../assets/catalog/narrative-data.js';
+import {productNarrativeDefinitions} from '../assets/catalog/narrative-product.js';
+
+const SOURCE='lore/SCENARIO.md';
+const castOwners=new Set(['puppy','click']);
+const ROOT=new URL('../',import.meta.url);
+const OUTPUT=new URL('testlab/c02-vn.generated.js',ROOT);
+const validPhase=new Set(['entry','preBoss','postClear','safeReturn','ending']);
+const knownBg=new Set(['black',...productNarrativeDefinitions().flatMap(s=>s.data.frames.map(f=>f.visual?.background).filter(Boolean))]);
+const noPortrait=new Set(['cmd','haru','bcast','urak','bingsu','jangchang']);
+const sourceLines=readFileSync(new URL(SOURCE,ROOT),'utf8').split(/\r?\n/);
+const quoteText=/“([^”]+)”|'([^']+)'/g;
+
+function readCast(owner,id) {
+  if(!castOwners.has(owner))throw Error('Unknown C02 preview cast source: '+owner);
+  const path='work/base-remaster/cast/'+owner+'.md';
+  const lines=readFileSync(new URL(path,ROOT),'utf8').split(/\r?\n/);
+  const starts=lines.flatMap((line,i)=>line==='### '+id||line.startsWith('### '+id+' — ')?[i]:[]);
+  if(starts.length!==1)throw Error('C02 cast scene not unique: '+id);
+  const start=starts[0], open=lines.indexOf('```yaml',start+1), end=lines.indexOf('```',open+1);
+  if(open<0||end<0||lines.slice(start+1,open).some(line=>line.startsWith('### ')))throw Error('C02 cast YAML not found: '+id);
+  const at=lines.slice(open+1,end).flatMap((line,i)=>line.startsWith('lines: ')?[open+1+i]:[]);
+  if(at.length!==1)throw Error('C02 cast lines not unique: '+id);
+  const rows=JSON.parse(lines[at[0]].slice(7));
+  if(!Array.isArray(rows)||!rows.length)throw Error('Invalid C02 cast lines: '+id);
+  return {path,at:at[0]+1,rows};
+}
+
+function select(scope, f) {
+  const lines=scope.filter(({line})=>line.startsWith(f.line));
+  if(lines.length!==1)throw Error('C02 preview source not unique: '+f.line+' ('+lines.length+')');
+  const [row]=lines;
+  const pieces=[...row.line.matchAll(quoteText)].map(m=>m[1]??m[2]);
+  const text=Number.isInteger(f.quote)?pieces[f.quote]:row.line.includes(f.quote)?f.quote:null;
+  if(!text||!Object.hasOwn(WHO,f.who))throw Error('Invalid C02 preview excerpt: '+f.line);
+  return {text,at:row.at};
+}
+
+export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
+  const defs=[], prior=new Set(), maps=new Set();
+  const entries=Object.entries(plan);
+  if(entries.length!==6)throw Error('Expected six C02 preview regions');
+  const regions=entries.map(([id,r],i)=>{
+    const ordinal=i+1, local='P0'+ordinal;
+    if(id!=='C02-'+local||maps.has(r.mapId)||!Number.isSafeInteger(r.provisionalStageCount)||r.provisionalStageCount<1||
+        !r.scenes?.length||!Array.isArray(r.rewardCandidates))throw Error('Invalid C02 preview region: '+id);
+    maps.add(r.mapId);
+    const indexed=lines.map((line,i)=>({line,at:i+1}));
+    const start=indexed.findIndex(x=>x.line.startsWith('### C2-'+local+' '));
+    const end=indexed.findIndex((x,i)=>i>start&&/^### C2-P0[1-6] /.test(x.line)&&!x.line.startsWith('### C2-'+local+' '));
+    if(start<0)throw Error('No source heading: '+id);
+    const scope=indexed.slice(start,end<0?undefined:end);
+    const rewardIds=new Set();
+    const rewardCandidates=r.rewardCandidates.map(([key,label])=>{
+      if(!/^[a-z][a-z0-9-]*$/.test(key)||!label||rewardIds.has(key))throw Error('Invalid C02 reward candidate: '+key);
+      rewardIds.add(key);return {id:key,label,status:'pending'};
+    });
+    const scenes=r.scenes.map(s=>{
+      if(!/^[a-z][a-z0-9_]*$/.test(s.id)||!s.title||!validPhase.has(s.phase)||prior.has(s.id)||
+        (prior.size===0?s.after!==null:!prior.has(s.after)))throw Error('Invalid C02 preview scene: '+s.id);
+      if(productNarrativeDefinitions().some(x=>x.id==='narrative-scene:'+s.id))throw Error('C02 preview shadows a shipped scene: '+s.id);
+      prior.add(s.id);
+      const cast=s.cast?readCast(s.cast,s.id):null;
+      const path=cast?.path??SOURCE,sourceLineNumbers=[];
+      const frames=s.frames.flatMap(f=>{
+        const row=cast?.rows[f.row];
+        if(cast&&(!Number.isInteger(f.row)||row?.who!==f.who||!Object.hasOwn(WHO,f.who)||
+          typeof row?.text!=='string'||!row.text.trim()))throw Error('Invalid C02 cast excerpt: '+s.id+' row '+f.row);
+        const x=cast?{text:row.text,at:cast.at}:select(scope,f);
+        sourceLineNumbers.push(x.at);
+        const background=f.background??s.background;
+        if(!knownBg.has(background))throw Error('Unshipped preview background: '+background);
+        const who=f.who, art=noPortrait.has(who)?null:resolvePoseArt(who);
+        const visual=art?{background,actors:[{who,art:who,slot:'center'}]}:{background};
+        // Wrap only at authored sentence boundaries so selectable captions are still source text.
+        return x.text.split(/(?<=[.!?])\s+/u).map(text=>({who,text,visual}));
+      });
+      if(!frames.length)throw Error('Empty C02 preview scene: '+s.id);
+      const source={path,lines:[...new Set(sourceLineNumbers)]};
+      const condition={kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:'lab:c02:'+s.id};
+      defs.push({namespace:'narrative-scene',id:'narrative-scene:'+s.id,source:path+':'+source.lines[0],
+        data:{title:s.title,trigger:'event',condition,priority:defs.length,frames}});
+      return {id:s.id,title:s.title,phase:s.phase,after:s.after,source,frames};
+    });
+    return {id,title:r.title,mapId:r.mapId,provisionalStageCount:r.provisionalStageCount,rewardCandidates,scenes};
+  });
+  // Use the game's typed VN compiler. These events are test-only: only the lab
+  // imports the output and plays frames through the same renderer without owner effects.
+  compileCatalog({schemaVersion:1,rulesVersion:1,profile:'product',definitions:defs},
+    {schemas:narrativeContracts.schemas,variables:narrativeContracts.variables});
+  return regions;
+}
+
+export function renderC02Preview() {
+  return '// Generated by tools/build-c02-vn.mjs; Test Lab only.\nexport const C02_PREVIEW_REGIONS = '+JSON.stringify(compileC02Preview(),null,2)+';\n';
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+  if(process.argv.includes('--check')){
+    if(readFileSync(OUTPUT,'utf8')!==renderC02Preview())throw Error('STALE C02 preview; run node squad/tools/build-c02-vn.mjs');
+    console.log('PASS: C02 preview matches its source');
+  }else{
+    writeFileSync(OUTPUT,renderC02Preview());
+    console.log('Generated '+fileURLToPath(OUTPUT));
+  }
+}

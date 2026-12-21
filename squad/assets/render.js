@@ -6077,7 +6077,7 @@ export function createRenderer(cvs, opt = {}) {
     selLbl.on = false;
     if (s.hero && s.hero.id) cutImage(s.hero.id);   // 첫 스킬 전에 대장 컷인 원화를 미리(한 번만 요청)
     const q = s.squad;
-    curBid = biomeOf(s.L || 1).id;
+    curBid = Object.hasOwn(BIOME,s.mapId) ? s.mapId : biomeOf(s.L || 1).id;
     if (curBid !== touchedBid) { touchedBid = curBid; biomeCache.touch(curBid); }   // 그리는 지역 = 가장 최근에 쓴 지역(비우기 차례)
     const cycle = s.cyc || 1;
     const liveBossDef=s.boss?.def??null, outsideCampaign=!!s.endless||s.mode==='raid';
