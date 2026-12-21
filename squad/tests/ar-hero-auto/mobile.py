@@ -99,9 +99,9 @@ with sync_playwright() as pw:
               const row=s?.rows.find(r=>!r.done&&r.z>=q.z&&r.z-q.z<15);
               const best=row?.cells.filter(c=>['add','mul','unit'].includes(c.op)).sort((a,b)=>(b.op==='mul'?b.v*q.n:b.v)-(a.op==='mul'?a.v*q.n:a.v))[0];
               const ahead=o=>o.z>q.z && o.z-q.z<=25;
-              const gate=s?.rows.some(r=>!r.done&&ahead(r)&&r.cells.some(c=>c.shot&&c.v!==c.shot.cap));
+              const gate=s?.rows.some(r=>!r.done&&ahead(r)&&r.cells.some(c=>c.step>0&&c.v!==c.cap));
               const prop=s?.props.some(o=>o.alive&&ahead(o));
-              return {mode,gate,prop,t:s?.t,n:q?.n,x:q?.x,k:s?.stats?.heroUses,charge:s?.hero?.charge,
+              return {mode,gate,prop,z:q?.z,t:s?.t,n:q?.n,x:q?.x,k:s?.stats?.heroUses,charge:s?.hero?.charge,
                 foe:s?.foes?.some(x=>x.alive&&Math.abs(x.z-q.z)<=18),target:best?(best.x0+best.x1)/2:null};
             }""")
             if p['mode']!='play':break
