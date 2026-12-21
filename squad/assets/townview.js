@@ -45,7 +45,6 @@ export function recordTitle(title){
 // One navigation inventory: three stable groups; unlocked tabs derive from existing rules.
 export const recordTabs = [
   {id:'past',name:'지난 이야기',opens:'past',screen:'scrPast'},
-  {id:'bond',name:'인연·동료',opens:'bond',screen:'scrSocial'},
   {id:'log',name:'전투 기록',opens:'log',screen:'scrLog'},
 ];
 export function villageGroups(d, flags = {}) {

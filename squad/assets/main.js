@@ -161,7 +161,7 @@ function onAppChange(why) {
     if (mode === 'title') renderTitle();
     else if (mode === 'set') renderSet();
     else if (mode === 'upg') renderUpg();
-    else if (mode === 'social') { if(presettled())goTitle(true);else { if(!villageMenus(data,townFlags()).some(t=>t.id===socialTab))socialTab='daily';renderSocial();renderVillageTabs('scrSocial',true); } }
+    else if (mode === 'social') { if(presettled())goTitle(true);else { renderSocial();renderVillageTabs('scrSocial',true); } }
   }
 }
 const storageText = (code) => code === 'quota' ? '저장 공간이 가득 찼어요. 백업 코드를 만들어 두고 공간을 비운 뒤 다시 시도하세요.'
@@ -847,10 +847,8 @@ const PRESETTLE_OPENS = ['levels', 'hero'];
 for (const button of document.querySelectorAll('.camp-roster')) {
   button.addEventListener('click', () => openBuilding({ opens: 'hero' }));
 }
-// Reuse existing screens as feature tabs. Only the active social tab is local UI state.
-let socialTab='daily';
+let campMate='';
 function currentVillageTab(id) {
-  if(id==='scrSocial')return socialTab;
   if(id==='scrUpg')return upgOnly==='ammo'?'ammo':'upg';
   if(id==='scrHero')return heroTab;
   return villageMenus(data,townFlags()).find(t=>t.screen===id)?.id;
@@ -906,56 +904,81 @@ function renderVillageTabs(id,inTown) {
   if(ssdFrame)renderTraining(id);
 }
 function renderSocial(){
-  const list=$('socialBody');list.replaceChildren();
-  const p=text=>{const e=document.createElement('p');e.textContent=text;return e;};
-  const button=(text,fn,disabled=false)=>{const b=document.createElement('button');b.type='button';b.className='btn small';b.textContent=text;b.disabled=disabled;b.addEventListener('click',fn);return b;};
-  $('socialHeading').textContent=socialTab==='bond'?'마을 기록':'모닥불';
-  if(socialTab==='bond'){
-    const unlocked=new Set(sceneNow(app.catalog,app.game()).past.map(entry=>entry.id));
-    const pair=pairLine(data,deckIds(data));
-    if(pair&&narrativeEventScenes('pair:'+pair.ids.slice().sort().join(':')).length)list.append(button('동료 이야기',showPairScene));
-    for(const id of Object.keys(MATES).filter(id=>mateJoined(data,id))){
-      const bond=matesView.renderBond(data,id,unlocked);
-      if(!bond)continue;
-      const details=document.createElement('details'),heading=document.createElement('summary');
-      heading.append(townFaceEl(id,2),MATES[id].name,' · 인연 '+bondInfo(data,id).lv+'단계');
-      details.append(heading,bond);
-      for(const def of narrativeEventScenes('daily:'+id)){
-        const key=narrativeSceneId(def);
-        if(!unlocked.has(key))continue;
-        const replay=button(recordTitle(def.data.title),()=>replayRecord(key));
-        replay.className='ux-bond-stage';
-        details.append(replay);
-      }
-      list.append(details);
-    }
-    if(!list.childElementCount)list.append(p('아직 합류한 동료가 없어요.'));
-  }else{
-    const info=campInfo(data);
-    if(info.due){
-      const special=button(MATES[info.id].name+' · 특별 대화',openCamp);
-      special.className='camp-talk special';
-      special.prepend(townFaceEl(info.id,2));
-      list.append(special);
-    }
-    const who=plazaInfo(data).who;
-    if(!who.length&&!info.due)list.append(p('오늘 대화할 동료가 없어요.'));
-    for(const v of who){
-      const talk=button(MATES[v.id].name+(v.tapped?' · 대화 완료':' · 대화'),async()=>{
-        let result;
-        try{result=await talkToVisitor(v.id);}catch{result={ok:false,why:'대화를 처리하지 못했어요.'};}
-        if(!result.ok)toast(result.why||'지금은 이야기할 수 없어요');
-        else if(!result.skipSpeak)toast(result.line||'오늘 이야기를 나눴어요.');
-        if(mode==='social')renderSocial();
-      },v.tapped);
-      talk.className='camp-talk';
-      talk.prepend(townFaceEl(v.id,2));
-      list.append(talk);
-    }
-    if(info.open&&info.left)list.append(p('특별 대화까지 출격 '+info.left+'번'));
+  const list=$('socialBody'),scene=$('campScene'),roster=$('campRoster');
+  for(const el of [list,scene,roster])el.replaceChildren();
+  const button=(text,cls,fn)=>{
+    const b=document.createElement('button');
+    b.type='button';b.className=cls;b.textContent=text;b.addEventListener('click',fn);
+    return b;
+  };
+  const ids=Object.keys(MATES).filter(id=>mateJoined(data,id));
+  const {who}=plazaInfo(data),info=campInfo(data);
+  if(!ids.includes(campMate))campMate=info.id||who.find(v=>!v.tapped)?.id||ids[0];
+  if(!campMate){list.textContent='아직 합류한 동료가 없어요.';return;}
+  const id=campMate,name=MATES[id].name;
+  const unlocked=new Set(sceneNow(app.catalog,app.game()).past.map(entry=>entry.id));
+  const bond=matesView.renderBond(data,id,unlocked);
+  const pose=resolvePoseArt('pose:'+id+':happy');
+  if(pose){
+    const actor=new Image();
+    actor.alt='';actor.src=pose;scene.append(actor);
+  }
+  const title=document.createElement('h3');
+  title.textContent=name;scene.append(title);
+  if(bond)scene.append(bond.progress);
+
+  const size=4,first=Math.floor(ids.indexOf(id)/size)*size;
+  const select=next=>{
+    campMate=next;list.parentElement.scrollTop=0;
+    renderSocial();
+    roster.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+  };
+  const page=(delta,label)=>{
+    const pages=Math.ceil(ids.length/size);
+    const target=(first/size+delta+pages)%pages;
+    const btn=button(delta<0?'‹':'›','camp-page',()=>select(ids[target*size]));
+    btn.setAttribute('aria-label',label);roster.append(btn);
+  };
+  if(ids.length>size)page(-1,'이전 동료');
+  for(const key of ids.slice(first,first+size)){
+    const ready=info.id===key||who.some(v=>v.id===key&&!v.tapped);
+    const face=button(MATES[key].name,'camp-face',()=>select(key));
+    face.prepend(formationFaceEl(key,2));
+    face.dataset.mate=key;face.setAttribute('aria-pressed',String(id===key));
+    if(ready){face.classList.add('ready');face.setAttribute('aria-label',MATES[key].name+' · 대화 가능');}
+    roster.append(face);
+  }
+  if(ids.length>size)page(1,'다음 동료');
+
+  if(info.id===id)list.append(button(name+' · 특별 대화','camp-talk special',openCamp));
+  const visitor=who.find(v=>v.id===id);
+  if(visitor){
+    const talk=button(name+(visitor.tapped?' · 대화 완료':' · 대화'),'camp-talk',async()=>{
+      let result;
+      try{result=await talkToVisitor(id);}catch{result={ok:false,why:'대화를 처리하지 못했어요.'};}
+      if(!result.ok)toast(result.why||'지금은 이야기할 수 없어요');
+      else if(!result.skipSpeak)toast(result.line||'오늘 이야기를 나눴어요.');
+      if(mode==='social')renderSocial();
+    });
+    talk.disabled=visitor.tapped;list.append(talk);
+  }
+  if(info.open&&info.left){
+    const hint=document.createElement('p');
+    hint.textContent='특별 대화까지 출격 '+info.left+'번';list.append(hint);
+  }
+  const pair=pairLine(data,deckIds(data));
+  if(pair?.ids.includes(id)&&narrativeEventScenes('pair:'+pair.ids.slice().sort().join(':')).length)
+    list.append(button('동료 이야기','camp-talk',showPairScene));
+  if(bond)list.append(bond.episodes);
+  for(const def of narrativeEventScenes('daily:'+id)){
+    const key=narrativeSceneId(def);
+    if(unlocked.has(key))list.append(button(recordTitle(def.data.title),'ux-bond-stage',()=>replayRecord(key)));
   }
 }
-function openSocial(tab){socialTab=tab;$('socialBody').parentElement.scrollTop=0;mode='social';renderSocial();show('scrSocial');armHistory();}
+function openSocial(){
+  campMate='';$('socialBody').parentElement.scrollTop=0;
+  mode='social';renderSocial();show('scrSocial');armHistory();
+}
 function openBuilding(b) {
   if(modalOpen())return;
   if(b.group){
@@ -973,7 +996,7 @@ function openBuilding(b) {
   else if (b.opens === 'fort') fortView.open();
   else if (b.opens === 'quests') fieldView.openBoard();
   else if (b.opens === 'lab') fieldView.openLab();
-  else if (['bond','daily'].includes(b.opens)) openSocial(b.opens);
+  else if (b.opens==='daily') openSocial();
   else if (b.opens === 'past') openVillagePast('title');
   else if (b.opens === 'dawn') fieldView.openDawn();
   else if (b.opens === 'log') { $('scrLog').querySelector('[data-back]').dataset.back='title';mode='log';logVer=PATCH.ver;renderLog();show('scrLog');armHistory(); }

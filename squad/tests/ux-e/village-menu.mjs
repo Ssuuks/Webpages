@@ -18,7 +18,7 @@ test('three stable village groups; unlock adds internal tabs only',()=>{
  assert.deepEqual(tabs('operations',{settled:true}),['levels','past']);
  assert.deepEqual(tabs('training',{settled:true}),['status','hero','upg','ammo']); // SSD7(#613): 부대 현황이 훈련소 첫 탭
  assert.deepEqual(tabs('social',{settled:true}),['daily']);
- assert.deepEqual(recordTabs.map(t=>t.id),['past','bond','log']);
+ assert.deepEqual(recordTabs.map(t=>t.id),['past','log']);
  assert.deepEqual(tabs('operations',unlocked).filter(x=>['guard','fort','pet'].includes(x)),['guard','fort','pet']);
  assert.deepEqual(tabs('operations',{settled:true,guardOpen:true}).slice(-2),['guard','fort']);
  assert.deepEqual(tabs('operations',{settled:true,petOpen:true}).slice(-1),['pet']);

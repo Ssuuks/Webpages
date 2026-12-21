@@ -57,7 +57,8 @@ with sync_playwright() as pw:
   expect(notice).to_be_hidden()
   if page.locator('#scrJoin').is_visible():
     page.locator('#joinConfirm').tap()
-  page.evaluate("window.__squad.screen('bond')")
+  page.locator('#townFacilityList [data-group="social"]').tap()
+  page.locator('#campRoster [data-mate="mungchi"]').tap()
   readable=page.locator('.ux-bond-stage:not([disabled])').first
   expect(readable).to_be_visible()
   assert page.locator('.ux-bond-stage[disabled]').count()>0

@@ -82,9 +82,8 @@ with sync_playwright() as pw:
   assert not duplicate['ok']
   assert page.evaluate("JSON.stringify({relationship:window.__squad.app.game().relationship,visitors:window.__squad.village.plaza().who})")==after
   page.locator('#scrSocial [data-back="title"]').tap()
-  page.locator('#btnTownLog').tap()
-  page.locator('#scrPast [data-village-tab="bond"]').tap()
-  page.locator('#socialBody summary').filter(has_text='뭉치').tap()
+  page.locator('#townFacilityList [data-group="social"]').tap()
+  page.locator('#campRoster [data-mate="mungchi"]').tap()
   snapshot="JSON.stringify(window.__squad.app.game())"
   before_replay=page.evaluate(snapshot)
   page.get_by_role('button',name='뭉치 · 일상 대화 2',exact=True).tap()

@@ -155,8 +155,7 @@ export function createMatesView(ctx) {
       if(readable)item.addEventListener('click',()=>ctx.showBondEpisode?.(id,lv));
       episodes.append(item);
     }
-    box.append(episodes);
-    return box;
+    return {progress:box,episodes};
   }
 
   /* 동료 카드(아홉 칸) */
