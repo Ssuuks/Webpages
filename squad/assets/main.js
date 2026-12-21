@@ -30,6 +30,7 @@ import {createDragInput} from './battle/drag-input.js';
 import {mountLiveStatus,mountBossStatus} from './battle/hud-status.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
+import {prepareCampaignStageDefinition} from './mode/campaign-stage-definition.js';
 import {c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from './c02.js';
 import {c02StageAt,c02StageTag,prepareC02CampaignLevel} from './mode/c02-campaign.js';
 const campaignLevel=(L,cycle=1)=>cycle===2?prepareC02CampaignLevel(L):prepareLevel(L,cycle);
@@ -235,7 +236,7 @@ let heroPickFromCard = false;
 /* 회차(ENDGAME.md 4절): data.cycle = 지금 하는 회차. 판마다 run.cycle. 강화·영웅 상한은 열린 가장 높은 회차(maxCycle)와 그 진행으로 */
 const curProg = () => prog(data, data.cycle);
 const topCycle = () => (data.endSeen|0)>=1?Math.min(2,maxCycle(data)):1;
-const cycName = (c) => `${c}회차`;
+const cycName = (c) => `${c}장`;
 /* 57.6: 의무병 '방역'으로 안 받는 변이(받는 단계 0)의 글 — 독안개는 깔리지만(화면에 보인다) 병력이 안 준다 */
 const wardText = (id) => (id === 'fog' ? '안개는 깔리지만 의무병 ‘방역’으로 병력이 안 줄어요' : '의무병 ‘방역’으로 안 받아요');
 /* 레벨 이름: 1회차만 있을 때는 '레벨 12', 회차가 열린 뒤에는 '2회차 레벨 12' */
@@ -253,10 +254,9 @@ function nextCapText(stage, kind) {
   if (stage === 1) return `레벨 ${CYCLE_LEVELS}${eul(CYCLE_LEVELS)} 깨고 2회차에 가면 ${unit(mx(2))}까지 바로 열려요`;
   if (stage >= 4) return '';
   const p2 = data.cyc && data.cyc[2] ? Math.min(C02_LEVELS, data.cyc[2].maxL - 1) : 0;
-  let best = 0;
-  for (let c = 1; c <= topCycle(); c++) best = Math.max(best, cycleStars(data, c));
+  const current = data.cycle;
   const need = [];
-  if (!allStars(data)) need.push(`한 회차를 모두 별 3개로 깨면(★ ${best}/${CYCLE_LEVELS * 3}) ${unit(mx(3))}`);
+  if (!allStars(data)) need.push(`한 장의 전 판 ★3 달성 시(${current}장 ★ ${cycleStars(data,current)}/${cycLevels(current)*3}) ${unit(mx(3))}`);
   need.push(`2회차 엔딩을 보면(지금 ${p2}/${C02_LEVELS}) 최종 ${unit(mx(4))}`);
   return need.join(', ');
 }
@@ -476,8 +476,10 @@ document.addEventListener('click', (event) => {
 window.addEventListener('resize', closeResourceHint);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeResourceHint(); });
 let toastT = 0;
-function toast(text, ms = 2200) {
+function toast(text, ms = 2200, townOnly = false) {
+  if(townOnly && ($('scrTown').hidden || $('scrTown').inert))return;
   const el = $('toast');
+  el.classList.toggle('town-only',townOnly);
   el.textContent = text;
   el.hidden = false;
   clearTimeout(toastT);
@@ -553,6 +555,7 @@ const TOWN_SUBSCREENS = new Set(['scrSocial', 'scrDeco', 'scrLevels', 'scrPast',
 let townSceneVisible = false;
 let vnBattleReveal;
 function show(id) {
+  if(id!=='scrTown' && $('toast').classList.contains('town-only'))$('toast').hidden=true;
   closeResourceHint();
   vnBattleReveal?.cancel();
   vnBattleReveal = null;
@@ -568,9 +571,9 @@ function show(id) {
   if (mode !== 'play') { clearTimeout(arenaSpeechT); $('arenaSpeech').hidden = true; }   // 9-U2: 판 화면을 떠나면 경기장 말풍선을 거둔다
   townView.setActive(id === 'scrTown');
   renderVillageTabs(id, townSceneVisible);
-  const scrollId={scrCard:'briefScroll',scrLevels:'mapScroll',scrResult:'resScroll',scrRaidRes:'rrScroll',scrPick:'pickScroll',scrRaid:'rdScroll',scrGuard:'gdScroll',scrFort:'ftScroll',scrSet:'setScroll',scrBackup:'bkScroll',scrNotes:'notesScroll'}[id];
+  const scrollId={scrEnding:'endScroll',scrCard:'briefScroll',scrLevels:'mapScroll',scrResult:'resScroll',scrRaidRes:'rrScroll',scrPick:'pickScroll',scrRaid:'rdScroll',scrGuard:'gdScroll',scrFort:'ftScroll',scrSet:'setScroll',scrBackup:'bkScroll',scrNotes:'notesScroll'}[id];
   if(scrollId){
-    if(id==='scrBackup'||id==='scrNotes'||id==='scrCard')$(scrollId).scrollTop=0;
+    if(id==='scrBackup'||id==='scrNotes'||id==='scrCard'||id==='scrEnding')$(scrollId).scrollTop=0;
     trainingView.track($(scrollId));
   }
   $('hud').dataset.battle = s?.mode === 'raid' ? 'raid' : '';
@@ -761,7 +764,7 @@ function runName(r) {
 function startAttract() {
   attract = true;
   // 뒤 배경은 늘 1회차 배치로(회차 표가 없는 회차의 그 자리 보정을 첫 화면에서 돌리지 않는다)
-  const L = Math.min(CYCLE_LEVELS, curProg().cur);
+  const L = Math.min(cycLevels(data.cycle), curProg().cur);
   setTimeout(() => {
     if (!['title', 'levels', 'hero', 'upg', 'set', 'backup', 'pet', 'ending', 'past', 'roll', 'raid', 'guard', 'fort'].includes(mode)) return;
     lv = prepareLevel(L);
@@ -1075,8 +1078,8 @@ function tagBadge(t, label = true, scale = 2) {
   return el;
 }
 const TAG_LINE = {
-  hard: '강한 보스 — 상자·철창도 챙겨 가세요',
-  super: '지역의 끝 — 아주 강한 보스가 기다려요',
+  hard: '강한 보스 · 상자와 철창 활용',
+  super: '지역 최종 보스',
   rest: '쉬어 가는 판이에요',
 };
 
@@ -1636,6 +1639,7 @@ async function openEndingScreen(c) {
   endingCycle = c;
   // 첫 엔딩 선물(부품 CALL.parts)과 본 엔딩 표시는 campaign.ending 한 확정(M01 + M04). 실패해도 화면은 보여 주고 다음에 다시 받는다
   mode = 'ending';
+  const firstEnding=(data.endSeen|0)<c;
   const endingResult = await act({ type: 'campaign.ending', cycle: c });
   if (mode !== 'ending') return false;
   $('endTitle').textContent = c > 1 ? `${cycName(c)} 완료!` : '작전 완료!';
@@ -1647,6 +1651,13 @@ async function openEndingScreen(c) {
     ['잡은 보스', `${st.bossKills | 0}`],
     ['최대 병력', `${fmtN(Math.floor(st.maxN) || 0)}명`],
   ];
+  if(c===2 && firstEnding && endingResult.ok){
+    if(ownedHero('eutteum') && canSup(data,'eutteum'))lines.push(['으뜸 합류','대장 · 지원']);
+    if(ownedHero('click'))lines.push(['딸깍 · 전 판 ★★★','대장']);
+  }
+  $('endMenu').hidden=c===2;
+  $('endEndless').hidden=!endlessMapOpen();
+  $('endEndless').parentElement.hidden=c===2&&!endlessMapOpen();
   $('endStats').innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
   // 57절 상한 단계: 1회차 엔딩 = 진행 조건 없이 20단계 · Lv7, 57.7 2회차 엔딩 · 올 별3이 한 칸씩(+5단계 · +1레벨) — 둘 다면 최종 30단계 · Lv9, 그 뒤 회차는 상한이 더 안 오른다
   const cs = capStage(data), capNow = `강화 ${upgMaxAt(cs)}단계 · 대장 Lv${heroMaxAt(cs)}`;
@@ -1709,7 +1720,7 @@ function renderLevels() {
   grid.textContent = '';
   const jump=$('mapChapter');
   const prompt=document.createElement('option');
-  prompt.textContent='장 바로가기';
+  prompt.textContent='지역 바로가기';
   prompt.disabled=true;
   prompt.selected=true;
   jump.replaceChildren(prompt);
@@ -1723,7 +1734,7 @@ function renderLevels() {
   $('cycName').textContent = `${cycName(levelsCycle)} · ★ ${cycleStars(data, levelsCycle)}/${cycLevels(levelsCycle) * 3}`;
   $('cycPrev').disabled = levelsCycle <= 1;
   $('cycNext').disabled = levelsCycle >= tc;
-  // 한 회차는 L1~60(예전에 L61+를 연 저장도 60까지만 보인다 — 받은 별·기록은 그대로 남는다)
+  // 마지막 판을 깬 뒤의 완료 표식은 선택지에 넣지 않는다.
   const top = Math.min(cycLevels(levelsCycle), P.maxL, presettled() && levelsCycle === 1 ? P01_END : Infinity);
   for (let L = 1; L <= top; L++) {
     const phase=levelsCycle===2?c02RegionAt(L):null;
@@ -1732,7 +1743,7 @@ function renderLevels() {
       const head = document.createElement('h3');
       head.className = 'ux-region';
       head.dataset.uxRegion = String(BIOMES.indexOf(campaignBiome(L,levelsCycle)));
-      head.textContent = `${index+1}장 · ${campaignBiome(L,levelsCycle).name}`;
+      head.textContent = `${index+1}지역 · ${campaignBiome(L,levelsCycle).name}`;
       grid.appendChild(head);
       const option=document.createElement('option');
       option.textContent=head.textContent;
@@ -1759,7 +1770,7 @@ function renderLevels() {
     grid.appendChild(b);
   }
   $('mapHelp').hidden = !hasTags() || top < 5;
-  $('mapJumps').hidden=worldOf(top)===0;
+  $('mapJumps').hidden=jump.childElementCount<=2;
   $('mapCurrent').hidden=!grid.querySelector('.cur');
   $('mapCurrent').textContent='현재 '+P.cur;
 }
@@ -2245,7 +2256,7 @@ function fillCard(L) {
   $('cardNew').textContent = (runCycle===1?NEW_THING[L]:'') || TAG_LINE[tg.tag] || (!hasTags() && L % 5 === 0 ? '강한 보스가 기다려요' : '');
   const newUnit = runCycle===1?UNIT_IDS.find((k) => UNITS[k].unlock === L):null;
   const bb = b.boss;
-  { const band = bb ? bossBand(runCycle, L, tg.tag) : null; $('cardBoss').textContent = band ? `보스: ${band.name} — ${band.title}` : ''; }
+  { const band = bb ? bossBand(runCycle, L, tg.tag, runCycle===2 ? c02StageAt(L).bossId : null) : null; $('cardBoss').textContent = band ? `보스: ${band.name} — ${band.title}` : ''; }
   $('cardUnit').hidden = !newUnit;
   $('cardUnit').textContent = newUnit ? `${UNITS[newUnit].name}: ${UNITS[newUnit].desc}` : '';
   return tg;
@@ -2301,6 +2312,9 @@ function startLevel(L, opts = {}) {
     toast(bits.join(' · '), 1600);
     return;
   }
+  const {primary,secondary}=prepareCampaignStageDefinition(L,runCycle).encounterMix;
+  $('cardMix').textContent=[primary.label,secondary?.label].filter(Boolean).join(' · ');
+  $('cardMix').hidden=false;
   show('scrCard');
   armHistory();
   sfx.click();
@@ -2308,7 +2322,9 @@ function startLevel(L, opts = {}) {
   setTimeout(() => {
     if (token !== startToken || mode !== 'card') return;
     prepareRun(L);
-    if (hasQuest || opts.holdCard) {
+    if (hasQuest || opts.holdCard || !$('cardHero').hidden) {
+      $('cardQuestBack').hidden=false;
+      $('cardQuestBack').textContent=opts.back==='levels'?'지역 선택으로':'돌아가기';
       $('cardGo').classList.remove('off');
       $('cardGo').focus({ preventScroll: true });
       return;
@@ -2427,7 +2443,7 @@ function prepareRun(L) {
   prevZ = s.squad.z;
   renderer.reset();
   const g = starGoals(par, lv);
-  $('cardGoal').textContent = support ? `지원 병력 +${support}명 (별 최대 1개)` : `★★★ 목표: 보스를 잡고 ${g.three}명 이상 남기기`;
+  $('cardGoal').textContent = support ? `지원 병력 +${support}명 (별 최대 1개)` : `★★★ 보스 격파 · ${g.three}명 이상 생존`;
   cardChip(hero, pet, runCycle > 1 || L >= UNLOCK.hero);
   seen(data, 'biome', campaignBiome(L,runCycle).id);
 }
@@ -2515,7 +2531,7 @@ function renderResultStats(lines,{stage,region,won,hero,stars=0}){
   $('resStars').setAttribute('aria-label', '별 '+stars+'개');
   const rewards=$('resRewards'),stats=$('resStats');
   rewards.replaceChildren();stats.replaceChildren();
-  const summary=['정산','획득 코인','부품','이정표 첫 보상','남은 병력','잡은 보스','새 대장 합류','새 동료 합류','새 탄종 열림','새 총 열림','새로 열림','신호','처음 닿은 바퀴'];
+  const summary=['정산','획득 코인','부품','이정표 첫 보상','남은 병력','잡은 보스','새 대장 합류','새 동료 합류','지원 편성','새 탄종 열림','새 총 열림','새로 열림','신호','처음 닿은 바퀴'];
   const rank=([label])=>summary.includes(label)?summary.indexOf(label):summary.length;
   for(const [label,value] of [...lines].sort((a,b)=>rank(a)-rank(b))){
     const row=document.createElement('div'),key=document.createElement('span'),amount=document.createElement('b');
@@ -2948,6 +2964,7 @@ function startEndless(opts = {}) {
   tutorial = false;
   heroPickFromCard = false;
   $('tut').hidden = true;
+  $('cardMix').hidden=true;
   delete $('scrCard').dataset.uxRegion;
   $('cardEyebrow').textContent = '무한모드';
   fogTold = false; mutNote = '';
@@ -4746,6 +4763,9 @@ async function finishNow(onWriteFailure) {
   // 정산 전 진행(새로 열린 것 · 합류를 비교하려고) — 계산은 M01/M02/M05 정산 계획이 한다
   const starsBefore = allStars(data);
   const slotsBefore=data.pets.slots;
+  const labBefore=labInfo(data).open;
+  // 별 보상으로 이미 보유한 탄종도 캠페인 사용 시점은 다를 수 있다.
+  const campaignAmmoBefore=new Set(campaignAmmoIds().filter(id=>ammoOpenOf(data,id)));
   const heroesBefore = new Set(HERO_IDS.filter((id) => ownedHero(id)));
   const matesBefore = new Set(Object.keys(MATES).filter((id) => mateJoined(data, id)));
   let facts = null;
@@ -4764,7 +4784,7 @@ async function finishNow(onWriteFailure) {
   const P = prog(data, cyc);
   const coins = paid ? v.coins : 0;
   const egg = paid && v.parts > 0;
-  const joined2 = HERO_IDS.filter(id=>ownedHero(id)&&!heroesBefore.has(id)&&!(id==='click'&&cyc===2&&L===C02_LEVELS&&(data.endSeen|0)<2));
+  const joined2 = !paid ? [] : HERO_IDS.filter(id=>ownedHero(id)&&!heroesBefore.has(id));
   const newMates = paid ? Object.keys(MATES).filter((id) => !HERO_IDS.includes(id) && mateJoined(data, id) && !matesBefore.has(id)) : [];
   const newAmmo = paid ? v.newAmmo || [] : [];
   const newGun = paid ? v.newGun || [] : [];
@@ -4803,11 +4823,14 @@ async function finishNow(onWriteFailure) {
   lines.push(['획득 코인', `+${coins}` + (paid && tg.coinMul > 1 ? ` (${tg.label} ${mulText(tg.coinMul)})` : '') + (paid && coinMultiplier > 1 ? ' · 줍줍! 두 배' : '')]);
   if (egg) lines.push(['부품', `+${v.parts} (지역 첫 격파)`]);
   if (joined2.length) lines.push(['새 대장 합류', joined2.map((id) => HEROES[id].name).join(', ')]);
-  if (newMates.length) lines.push(['새 동료 합류', `${newMates.map((id) => MATES[id].name).join(', ')} — 훈련소에서 만나요`]);
-  const newCampaignAmmo=newAmmo.filter(campaignAmmoEligible);
+  if(newMates.includes('click')&&ownedHero('click')&&!joined2.includes('click'))lines.push(['새 대장 합류','딸깍 · 전 판 ★★★ 달성']);
+  const otherMates=newMates.filter(id=>id!=='click');
+  if (otherMates.length) lines.push(['새 동료 합류', `${otherMates.map((id) => MATES[id].name).join(', ')} — 훈련소에서 만나요`]);
+  const newCampaignAmmo=paid ? campaignAmmoIds().filter(id=>ammoOpenOf(data,id)&&!campaignAmmoBefore.has(id)) : [];
   const newExpeditionAmmo=newAmmo.filter(id=>!campaignAmmoEligible(id));
-  if(paid&&data.pets.slots>slotsBefore)lines.push(['지원 편성',`이제 지원 동료 ${data.pets.slots}명과 출격할 수 있어요`]);
-  if (newCampaignAmmo.length) lines.push(['새 탄종 열림', newCampaignAmmo.map(ammoName).join(', ') + ' — 강화 화면에서 골라요']);
+  if(paid&&!labBefore&&labInfo(data).open)lines.push(['새로 열림','연구소']);
+  if(paid&&data.pets.slots>slotsBefore)lines.push(['지원 편성',`지원 동료 ${data.pets.slots}명 가능`]);
+  if (newCampaignAmmo.length) lines.push(['새 탄종 열림', newCampaignAmmo.map(ammoName).join(', ') + ' · 캠페인 정비']);
   if (newExpeditionAmmo.length) lines.push(['새 탄종 열림', newExpeditionAmmo.map(ammoName).join(', ') + ' — 무한모드 편성에서 골라요']);
   if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' — 강화 화면에서 골라요(무한모드)']);
   const leadId = s.hero && s.hero.id;
@@ -4821,7 +4844,8 @@ async function finishNow(onWriteFailure) {
     }
   }
   if (paid && (v.perfectNew || (!starsBefore && allStars(data)))) lines.push(['올 별3!', endedCycles(data) >= 1 ? `강화 ${upgMaxAt(capStage(data))}단계 · 대장 Lv${heroMaxAt(capStage(data))}까지 올릴 수 있어요${finalOpen(data) ? ' — 최종' : ''}` : `2회차가 열리면 강화 +${CAPS.upgStep}단계 · 대장 +${CAPS.heroStep}레벨 더`]);
-  renderResultStats(lines,{stage:`캠페인 · L${L} · ${biomeOf(L).name}`,region:worldOf(L),won,hero:leadId,stars});
+  const region=campaignBiome(L,cyc);
+  renderResultStats(lines,{stage:`${cycName(cyc)} · L${L} · ${region.name}`,region:BIOMES.indexOf(region),won,hero:leadId,stars});
   fieldView.renderResult(villageResult.news, 'quest');
   fillResDmg(false);   // 39.3: 캠페인은 위 셋만
   renderNear(won);
@@ -5507,12 +5531,12 @@ on('resPrimary', () => {
   if (won && lv.L >= cycLevels(lv.cycle || 1)) {
     // 회차의 끝: 엔딩을 아직 안 봤으면 엔딩, 봤으면 다음 회차의 이어 할 레벨
     sfx.click();
-    afterStory(() => { if ((data.endSeen | 0) < runCycle) openEnding(runCycle); else startCycle(runCycle + 1); });
+    afterStory(() => { if ((data.endSeen | 0) < runCycle) openEnding(runCycle); else if(runCycle===1)startCycle(2);else goTitle(true); });
     return;
   }
   const next = won ? lv.L + 1 : lv.L;
   // 다시 도전은 카드 없이 바로 달린다(카드 내용은 짧은 알림으로)
-  const opts = won ? { cycle: runCycle, direct: presettled() } : { quick: true, cycle: runCycle };
+  const opts = won ? { cycle: runCycle, direct: presettled() && !heroCount(data) && !campaignAmmoIds().some(id=>ammoOpenOf(data,id)) } : { quick: true, cycle: runCycle };
   continueResultLevel(next, opts);
 });
 on('resReplay', () => {

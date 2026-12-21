@@ -879,3 +879,26 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrPause #pauseSkill b{font:750 14px/1.35 var(--ui-system-font);color:#ffdf98}
 #infoPop #infoBody p{font:500 14px/1.45 var(--ui-system-font);word-break:keep-all}
 #infoPop #infoBody p+p{margin-top:5px}
+
+/* 출격 브리핑과 엔딩은 같은 캠페인 경로를 사용한다. */
+#scrCard #cardMix{color:#ffe0a0;background:#10223c;border:1px solid #48647d;border-radius:8px;
+  padding:7px 2px;font:700 clamp(13px,3.65vw,16px)/1.4 var(--ui-system-font);white-space:nowrap}
+#scrCard:has(#cardMix:not([hidden])) #cardGo{margin-top:0}
+#scrCard #cardQuestBack:not([hidden]){min-height:44px}
+#scrEnding.screen>.ending{overflow:hidden;max-height:100%;gap:8px}
+#scrEnding .ending>:not(.ld-list){flex:none}
+#scrEnding .ending>.ld-list{display:flex;flex-direction:column;flex:0 1 auto}
+#endScroll{height:auto;min-height:0;touch-action:pan-y}
+#endScroll>div{display:grid;gap:8px;padding:5px}
+#scrEnding #endStats{gap:8px;padding:0}
+#scrEnding #endStats>div{padding:6px 8px;border-radius:8px;background:#0b1c34ba}
+#scrEnding #endStats b{font-size:17px;color:#ffe29e}
+@media(max-height:660px){
+  #scrCard:has(#cardMix:not([hidden]))>.card{gap:4px;padding:8px}
+  #scrCard .ux-card-banner .big{font-size:36px}
+  #scrCard .ux-card-banner{min-height:80px;padding:4px}
+  #briefScroll>div{gap:4px}
+  #briefScroll .card-tag{margin:0;font-size:15px}
+  #briefScroll .new{font-size:15px;margin:0}
+}
+#rdNewsText{white-space:pre-line}

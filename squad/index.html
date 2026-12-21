@@ -995,7 +995,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <button id="mapSettlement" class="btn primary" hidden>이야기 계속</button>
     <div id="cycBar" class="cyc-bar" hidden><button id="cycPrev" class="btn small" aria-label="앞 회차">◀</button><b id="cycName"></b><button id="cycNext" class="btn small" aria-label="다음 회차">▶</button></div>
     <div class="map-jumps" id="mapJumps">
-      <select id="mapChapter" aria-label="장 바로가기"></select>
+      <select id="mapChapter" aria-label="지역 바로가기"></select>
       <button id="mapCurrent" type="button">현재 위치</button>
     </div>
     <div class="ld-window ld-list"><div class="ssd-scroll" id="mapScroll"><div>
@@ -1163,6 +1163,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <div class="big" id="cardL">1</div>
       <div class="region" id="cardRegion"></div>
     </div>
+    <div id="cardMix" hidden></div>
     <div class="ld-window ld-list"><div class="ssd-scroll" id="briefScroll"><div>
     <div class="card-story" id="cardStory" hidden></div>
     <div class="card-tag" id="cardTag" hidden></div>
@@ -1256,10 +1257,12 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <section id="scrEnding" class="screen dim" hidden>
   <div class="sheet stack ending">
     <div id="endTitle">작전 완료!</div>
+    <div class="ld-window ld-list"><div class="ssd-scroll" id="endScroll"><div>
     <p class="end-line" id="endLine"></p>
     <div id="endStats" class="res-stats"></div>
     <p class="muted" id="endNextInfo"></p>
     <p class="muted" id="endEndlessInfo"></p>
+    </div></div></div>
     <button id="endNext" class="btn primary" data-focus>2회차 시작</button>
     <div class="row"><button id="endEndless" class="btn">무한모드</button><button id="endMenu" class="btn">마을로</button></div>
   </div>
@@ -1374,6 +1377,10 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
         <small id="rdHireReward" class="raid-payout"></small>
       </button>
     </div>
+    <details class="raid-detail" id="rdNews" hidden>
+      <summary>지난 밤 행렬 소식</summary>
+      <p id="rdNewsText"></p>
+    </details>
     <details class="raid-detail" id="rdConsBox">
       <summary>소모품 <span id="rdConsN"></span></summary>
       <p>고른 소모품은 직접 방어와 자동 방어에 들어요.</p>

@@ -93,7 +93,11 @@ export function createRaidView(ctx) {
       const bits = [L.sleep ? `잠든 주민 ${L.sleep}명` : '', L.scar ? '침식 흔적 하나' : '', L.hurt ? `다친 수비대 ${L.hurt}명` : ''].filter(Boolean);
       return `${info.name} 행렬(레벨 ${info.L})을 막지 못했어요${bits.length ? ' — ' + bits.join(' · ') : ''}`;
     }).join('\n');
-    setTimeout(() => ctx.toast(t, 4200), 600);
+    const defended=list.filter(n=>n.won).length;
+    $('rdNews').hidden=false;
+    $('rdNewsText').textContent=t;
+    const summary=`밤 행렬 ${list.length}건 · 방어 ${defended} · 실패 ${list.length-defended}`;
+    setTimeout(() => ctx.toast(summary, 2600, true), 600);
   }
   function renderBand() {
     showNews();
