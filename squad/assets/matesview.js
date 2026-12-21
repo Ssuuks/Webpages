@@ -124,7 +124,7 @@ export function createMatesView(ctx) {
     details.append(el('summary', '', '대장 · 지원 상세'), roleBoxes(id, mate));
     box.append(details);
   }
-  function bondProgress(d, id) {
+  function bondProgress(d, id, history = new Set()) {
     const bond = bondInfo(d, id);
     if (!bond) return null;
     const box = el('div', 'mate-bond');
@@ -144,8 +144,9 @@ export function createMatesView(ctx) {
     episodes.append(el('h4','','인연 이야기'));
     for(let lv=1;lv<=5;lv++){
       const unlocked=lv<=bond.lv;
-      const readable=unlocked && !!ctx.bondEpisode?.(id,lv)?.lines?.length;
-      const status=readable ? '다시 보기' : unlocked ? '열람 불가' : '잠김';
+      const episode=unlocked && ctx.bondEpisode?.(id,lv);
+      const readable=!!episode?.lines?.length;
+      const status=readable ? (history.has(episode.sceneId)?'다시 보기':'이야기 보기') : unlocked ? '열람 불가' : '잠김';
       const item=el('button','btn small ux-bond-stage');
       item.type='button';
       item.disabled=!readable;

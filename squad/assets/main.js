@@ -49,7 +49,7 @@ const SKILL_FACE_SOURCE = Object.freeze({
   "puppy": productImage('product.art-concepts.br-character.puppy.puppy-vn-serious-v01')
 });
 import { upgState, heroLimitOf, townPop, townStageInfo, resultTownDot } from './town.js';
-import { createTownView, villageMenus, villageGroups } from './townview.js';
+import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle } from './townview.js';
 import { createDecoView } from './decoview.js';
 import { canSup, supLv, deckIds, resForRun, campaignParts, runSig, lapPick, sigLine, joinByProgress, leadStar, joined as mateJoined } from './mates.js';
 import { createMatesView, joinCardQuote } from './matesview.js';
@@ -161,7 +161,7 @@ function onAppChange(why) {
     if (mode === 'title') renderTitle();
     else if (mode === 'set') renderSet();
     else if (mode === 'upg') renderUpg();
-    else if (mode === 'social') { if(presettled())goTitle(true);else { if(!villageMenus(data,townFlags()).some(t=>t.id===socialTab))socialTab='bond';renderSocial();renderVillageTabs('scrSocial',true); } }
+    else if (mode === 'social') { if(presettled())goTitle(true);else { if(!villageMenus(data,townFlags()).some(t=>t.id===socialTab))socialTab='daily';renderSocial();renderVillageTabs('scrSocial',true); } }
   }
 }
 const storageText = (code) => code === 'quota' ? '저장 공간이 가득 찼어요. 백업 코드를 만들어 두고 공간을 비운 뒤 다시 시도하세요.'
@@ -849,7 +849,7 @@ for (const button of document.querySelectorAll('.camp-roster')) {
   button.addEventListener('click', () => openBuilding({ opens: 'hero' }));
 }
 // Reuse existing screens as feature tabs. Only the active social tab is local UI state.
-let socialTab='bond';
+let socialTab='daily';
 function currentVillageTab(id) {
   if(id==='scrSocial')return socialTab;
   if(id==='scrUpg')return upgOnly==='ammo'?'ammo':'upg';
@@ -866,28 +866,35 @@ function renderVillageTabs(id,inTown) {
   let groupsNav=sheet.querySelector('.village-groups');
   if(groupsNav)groupsNav.hidden=true;
   delete screen.dataset.villageGroup;screen.removeAttribute('data-ssd-train');
+  const scroll=sheet.querySelector(':scope > .ld-list > .ssd-scroll');
+  if(scroll&&['scrSocial','scrPast','scrLog'].includes(id))trainingView.track(scroll);
   if(!inTown||presettled()||(id==='scrHero'&&heroPickFromCard))return;
   if(id==='scrLog'&&$('scrLog').querySelector('[data-back]').dataset.back==='set')return;
   if(id==='scrGuard'&&$('gdBack').dataset.back!=='title')return;
   if(id==='scrUpg'&&$('upgBack').dataset.back!=='title')return;
-  const active=currentVillageTab(id),group=villageGroups(data,townFlags()).find(g=>g.tabs.some(t=>t.id===active));
+  const active=currentVillageTab(id);
+  if(active==='daily')return;
+  const records=recordTabs.some(t=>t.id===active);
+  const group=records?{id:'records',name:'마을 기록',tabs:recordTabs}
+    :villageGroups(data,townFlags()).find(g=>g.tabs.some(t=>t.id===active));
   if(!group)return;
   if(!nav){nav=document.createElement('nav');nav.className='village-tabs';sheet.prepend(nav);}
   nav.hidden=false;nav.setAttribute('aria-label',group.name+' 기능');nav.replaceChildren();
-  const label=document.createElement('b');label.textContent=group.name;nav.append(label);
+  const label=document.createElement('b');label.textContent=group.name;if(!records)nav.append(label);
   const tabs=document.createElement('div');tabs.className='village-tab-list';
   // SSD7 훈련소 틀은 영웅·강화 화면만(연구소는 아직 시안이 없어 기존 모양 + 마을 HOME)
   const ssdFrame=group.id==='training'&&(id==='scrHero'||id==='scrUpg');
   for(const tab of group.tabs){
-    const btn=document.createElement('button');btn.type='button';btn.className=ssdFrame?'ssd-tab':'btn small';
+    const btn=document.createElement('button');btn.type='button';btn.className=records?'record-tab':ssdFrame?'ssd-tab':'btn small';
     btn.dataset.villageTab=tab.id;btn.textContent=tab.name;
     btn.setAttribute('aria-current',tab.id===active?'page':'false');
     btn.addEventListener('click',()=>openBuilding(tab));tabs.append(btn);
   }
   nav.append(tabs);
-  const home=document.createElement('button');home.type='button';home.className='btn small village-home';home.textContent='마을 HOME';home.hidden=ssdFrame;
-  home.addEventListener('click',()=>goTitle(true));nav.append(home);
+  const home=document.createElement('button');home.type='button';home.className='btn small village-home';home.textContent='마을 HOME';home.hidden=ssdFrame||records;
+  home.addEventListener('click',()=>goTitle(true));if(!records)nav.append(home);
   screen.dataset.villageGroup=group.id;
+  if(records)return;
   if(!groupsNav){groupsNav=document.createElement('nav');groupsNav.className='village-groups';sheet.append(groupsNav);}
   groupsNav.hidden=false;groupsNav.setAttribute('aria-label','마을 기능군');groupsNav.replaceChildren();
   for(const g of villageGroups(data,townFlags())){
@@ -903,31 +910,53 @@ function renderSocial(){
   const list=$('socialBody');list.replaceChildren();
   const p=text=>{const e=document.createElement('p');e.textContent=text;return e;};
   const button=(text,fn,disabled=false)=>{const b=document.createElement('button');b.type='button';b.className='btn small';b.textContent=text;b.disabled=disabled;b.addEventListener('click',fn);return b;};
+  $('socialHeading').textContent=socialTab==='bond'?'마을 기록':'모닥불';
   if(socialTab==='bond'){
-    for(const id of Object.keys(MATES).filter(id=>mateJoined(data,id))){
-      const heading=document.createElement('h3');heading.textContent=MATES[id].name;list.append(heading);
-      const bond=matesView.renderBond(data,id);if(bond)list.append(bond);
-    }
-    if(!list.childElementCount)list.append(p('아직 합류한 동료가 없어요.'));
+    const unlocked=new Set(sceneNow(app.catalog,app.game()).past.map(entry=>entry.id));
     const pair=pairLine(data,deckIds(data));
     if(pair&&narrativeEventScenes('pair:'+pair.ids.slice().sort().join(':')).length)list.append(button('동료 이야기',showPairScene));
-  }else if(socialTab==='daily'){
-    const who=plazaInfo(data).who;
-    if(!who.length)list.append(p('오늘 대화할 동료가 없어요.'));
-    for(const v of who)list.append(button(MATES[v.id].name+(v.tapped?' · 대화 완료':' · 대화'),async()=>{
-      let result;
-      try{result=await talkToVisitor(v.id);}catch{result={ok:false,why:'대화를 처리하지 못했어요.'};}
-      if(!result.ok)toast(result.why||'지금은 이야기할 수 없어요');
-      else if(!result.skipSpeak)toast(result.line||'오늘 이야기를 나눴어요.');
-      if(mode==='social')renderSocial();
-    },v.tapped));
+    for(const id of Object.keys(MATES).filter(id=>mateJoined(data,id))){
+      const bond=matesView.renderBond(data,id,unlocked);
+      if(!bond)continue;
+      const details=document.createElement('details'),heading=document.createElement('summary');
+      heading.append(townFaceEl(id,2),MATES[id].name,' · 인연 '+bondInfo(data,id).lv+'단계');
+      details.append(heading,bond);
+      for(const def of narrativeEventScenes('daily:'+id)){
+        const key=narrativeSceneId(def);
+        if(!unlocked.has(key))continue;
+        const replay=button(recordTitle(def.data.title),()=>replayRecord(key));
+        replay.className='ux-bond-stage';
+        details.append(replay);
+      }
+      list.append(details);
+    }
+    if(!list.childElementCount)list.append(p('아직 합류한 동료가 없어요.'));
   }else{
     const info=campInfo(data);
-    list.append(p(info.due?'동료가 기다리고 있어요.':info.left?'특별 대화까지 출격 '+info.left+'번':'오늘 들을 특별 대화가 없어요.'));
-    if(info.due)list.append(button(MATES[info.id].name+'와 이야기하기',openCamp));
+    if(info.due){
+      const special=button(MATES[info.id].name+' · 특별 대화',openCamp);
+      special.className='camp-talk special';
+      special.prepend(townFaceEl(info.id,2));
+      list.append(special);
+    }
+    const who=plazaInfo(data).who;
+    if(!who.length&&!info.due)list.append(p('오늘 대화할 동료가 없어요.'));
+    for(const v of who){
+      const talk=button(MATES[v.id].name+(v.tapped?' · 대화 완료':' · 대화'),async()=>{
+        let result;
+        try{result=await talkToVisitor(v.id);}catch{result={ok:false,why:'대화를 처리하지 못했어요.'};}
+        if(!result.ok)toast(result.why||'지금은 이야기할 수 없어요');
+        else if(!result.skipSpeak)toast(result.line||'오늘 이야기를 나눴어요.');
+        if(mode==='social')renderSocial();
+      },v.tapped);
+      talk.className='camp-talk';
+      talk.prepend(townFaceEl(v.id,2));
+      list.append(talk);
+    }
+    if(info.open&&info.left)list.append(p('특별 대화까지 출격 '+info.left+'번'));
   }
 }
-function openSocial(tab){socialTab=tab;mode='social';renderSocial();show('scrSocial');armHistory();}
+function openSocial(tab){socialTab=tab;$('socialBody').parentElement.scrollTop=0;mode='social';renderSocial();show('scrSocial');armHistory();}
 function openBuilding(b) {
   if(modalOpen())return;
   if(b.group){
@@ -945,8 +974,8 @@ function openBuilding(b) {
   else if (b.opens === 'fort') fortView.open();
   else if (b.opens === 'quests') fieldView.openBoard();
   else if (b.opens === 'lab') fieldView.openLab();
-  else if (['bond','daily','campfire'].includes(b.opens)) openSocial(b.opens);
-  else if (b.opens === 'past') story.openPast();
+  else if (['bond','daily'].includes(b.opens)) openSocial(b.opens);
+  else if (b.opens === 'past') openVillagePast('title');
   else if (b.opens === 'dawn') fieldView.openDawn();
   else if (b.opens === 'log') { $('scrLog').querySelector('[data-back]').dataset.back='title';mode='log';logVer=PATCH.ver;renderLog();show('scrLog');armHistory(); }
   else if (b.opens === 'upg') openUpg(b.only);
@@ -1014,6 +1043,12 @@ const TAG_LINE = {
 };
 
 /* 동료 숙소 · 무전탑(matesview.js — 단계 3): 그리기 도구만 넘긴다 */
+function replayRecord(id){
+  if(modalOpen()||mode!=='social'||!sceneNow(app.catalog,app.game()).past.some(e=>e.id===id))return false;
+  const opened=story.play([catalogScenePresentation(id,app.catalog)],()=>{},{replay:true});
+  if(opened)armHistory();
+  return opened;
+}
 function showPairScene() {
     if (modalOpen() || mode !== 'social') return false;
     const pair = pairLine(data, deckIds(data));
@@ -1021,27 +1056,31 @@ function showPairScene() {
     const event='pair:'+pair.ids.slice().sort().join(':');
     const matches=narrativeEventScenes(event);
     if(!matches.length)return false;
-    let opened=story.playWhere({kind:'event',event});
-    if(!opened){
-      const replay=matches.map(def=>({id:def.id,title:def.data.title,lines:def.data.frames,catalogVisual:true}));
-      opened=story.play(replay,()=>{},{replay:true});
-    }
+    const past=new Set(sceneNow(app.catalog,app.game()).past.map(entry=>entry.id));
+    const replay=matches.map(narrativeSceneId).filter(id=>past.has(id))
+      .map(id=>catalogScenePresentation(id,app.catalog));
+    const where={kind:'event',event};
+    const opened=sceneUpcoming(app.catalog,app.game(),where)
+      ?story.playWhere(where)
+      :replay.length>0&&story.play(replay,()=>{},{replay:true});
     if (opened) { sfx.click(); armHistory(); }
     return opened;
 
 }
 function bondEpisode(id,lv) {
-    const manuscript=narrativeData(`br_${id}_bond_0${lv}`),bond=bondInfo(data,id);
-    return manuscript&&bond?.lv>=lv?{lines:manuscript.frames}:null;
+    const def=app.catalog.get('narrative-scene',`narrative-scene:br_${id}_bond_0${lv}`);
+    return def&&bondInfo(data,id)?.lv>=lv?{lines:def.data.frames,sceneId:narrativeSceneId(def)}:null;
 
 }
 function showBondScene(id,lv) {
     if (modalOpen() || mode !== 'social') return false;
-    const def=app.catalog.get('narrative-scene',`narrative-scene:br_${id}_bond_0${lv}`),bond=bondInfo(data,id);
-    if (!mateJoined(data,id) || !def?.data.frames.length || !bond || bond.lv<lv) return false;
-    const sceneId=narrativeSceneId(def),saved=app.game().scene;
-    const seen=saved?.seen?.includes(sceneId)||Object.hasOwn(saved?.history??{},sceneId);
-    const opened=seen?story.play([catalogScenePresentation(sceneId,app.catalog)],()=>{},{replay:true}):story.playWhere({kind:'event',event:`bond:${id}:${lv}`});
+    const episode=bondEpisode(id,lv);
+    if (!mateJoined(data,id) || !episode?.lines.length) return false;
+    const {sceneId}=episode;
+    const seen=sceneNow(app.catalog,app.game()).past.some(entry=>entry.id===sceneId);
+    if(seen)return replayRecord(sceneId);
+    const event={kind:'event',event:`bond:${id}:${lv}`};
+    const opened=sceneUpcoming(app.catalog,app.game(),event)&&story.playWhere(event);
     if (opened) armHistory();
     return opened;
 
@@ -1084,6 +1123,7 @@ const story = createStoryView({
     enqueue: (where) => act({ type: 'scene.enqueue', where }),
     upcoming: where => sceneUpcoming(app.catalog, app.game(), where),
     definition: id => catalogScenePresentation(id,app.catalog),
+    recordTitle,
     catalogPast: () => sceneNow(app.catalog,app.game()).past.filter(s=>s.catalog),
 
     next: () => { const q = sceneNow(app.catalog, app.game()); return q.active ? null : q.nextId; },
@@ -2367,6 +2407,7 @@ const srcName = (k) => {
   return SRC_NAME[k] || (AMMO[k] ? AMMO[k].name : UNITS[k] ? UNITS[k].name : k);
 };
 function renderLog() {
+  $('logHeading').textContent=$('logClose').dataset.back==='title'?'마을 기록':'플레이 기록';
   const q = diag ? diag.query() : { runs: [], parts: [] };
   const log = q.runs;
   const S = summarizeTelemetry(log, q.parts, logVer);
@@ -5064,7 +5105,6 @@ on('infoOk', () => { sfx.click(); closeInfo(); });
 $('infoPop').addEventListener('click', (e) => { if (e.target === $('infoPop')) closeInfo(); });
 $('tTag').textContent = LORE.title;   // 93절: 타이틀 한 줄(세계관)
 on('setStory', () => { sfx.click(); notice('숫자부대 이야기', LORE.prologue, [{ label: '닫기', primary: true }]); });   // 93절
-on('logClose', () => $('scrLog').querySelector('[data-back]').click());
 on('setLog', () => { sfx.click(); $('scrLog').querySelector('[data-back]').dataset.back='set'; mode = 'log'; logVer = PATCH.ver; renderLog(); show('scrLog'); armHistory(); });
 on('logAll', () => { sfx.click(); logVer = logVer ? '' : PATCH.ver; renderLog(); });
 on('logCopy', () => {
@@ -5078,7 +5118,12 @@ on('logClear', () => {
     { label: '취소' },
   ]);
 });
-on('btnPast', () => story.openPast());
+function openVillagePast(back){
+  $('scrPast').querySelector('[data-back]').dataset.back=back;
+  $('pastHeading').textContent=presettled()?'지난 이야기':'마을 기록';
+  story.openPast();
+}
+on('btnPast', () => openVillagePast('levels'));
 on('btnNotes', () => { sfx.click(); mode = 'notes'; renderNotes(); show('scrNotes'); armHistory(); });
 on('landingPlay', () => { sfx.click(); enterGame(); });
 function openLandingSettings(saveOnly) {

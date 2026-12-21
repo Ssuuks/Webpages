@@ -904,7 +904,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     </div>
     <nav class="town-side" aria-label="방어와 기록">
       <button id="btnTownDefense" class="town-side-btn" type="button" hidden><b>방어</b><small>수비대</small></button>
-      <button id="btnTownLog" class="town-side-btn" type="button"><b>기록</b><small>전투 기록</small></button>
+      <button id="btnTownLog" class="town-side-btn" type="button"><b>기록</b><small>이야기·전투</small></button>
     </nav>
   </header>
   <div class="town-world" id="townWorld" aria-hidden="true" hidden></div>
@@ -957,8 +957,8 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrSocial" class="screen dim" aria-labelledby="socialTitle" hidden>
   <div class="sheet">
-    <h2 id="socialTitle">모닥불 <button class="back" data-back="title" data-focus>닫기</button></h2>
-    <div id="socialBody" class="stack"></div>
+    <h2 id="socialTitle"><span id="socialHeading">모닥불</span> <button class="back" data-back="title" data-focus>닫기</button></h2>
+    <div class="ld-window ld-list"><div class="ssd-scroll"><div id="socialBody"></div></div></div>
   </div>
 </section>
 
@@ -1000,9 +1000,9 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrPast" class="screen dim" hidden>
   <div class="sheet">
-    <h2>지난 이야기 <button class="back" data-back="levels" data-focus>닫기</button></h2>
+    <h2><span id="pastHeading">지난 이야기</span> <button class="back" data-back="levels" data-focus>닫기</button></h2>
     <p class="notes-meta" id="pastMeta"></p>
-    <div id="pastList"></div>
+    <div class="ld-window ld-list"><div class="ssd-scroll"><div id="pastList"></div></div></div>
   </div>
 </section>
 
@@ -1260,7 +1260,8 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrLog" class="screen dim" hidden>
   <div class="sheet">
-    <header class="log-head"><h2>플레이 기록</h2><button id="logClose" class="btn small" type="button" aria-label="플레이 기록 닫기">닫기</button></header>
+    <header class="log-head"><h2 id="logHeading">플레이 기록</h2><button id="logClose" data-back="set" data-focus class="btn small" type="button" aria-label="플레이 기록 닫기">닫기</button></header>
+    <div class="ld-window ld-list"><div class="ssd-scroll"><div>
     <p class="notes-meta" id="logMeta"></p>
     <div class="row"><button id="logAll" class="btn small"></button><button id="logCopy" class="btn small">JSON 복사</button><button id="logClear" class="btn small">지우기</button></div>
     <textarea id="logRaw" hidden readonly style="width:100%;height:120px;margin-top:8px"></textarea>
@@ -1274,7 +1275,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <h3>병사를 잃은 까닭 <small class="muted">판마다 몫의 평균</small></h3><div id="logLost" class="log-bars"></div>
     <h3>최근 판</h3><ul id="logList" class="notes-list"></ul>
     <p class="muted" style="font-size:12px">기록은 이 기기에만 쌓여요(최근 300판). 판이 끝나거나 무한모드를 새로 시작할 때 한 줄씩.</p>
-    <button class="btn" data-back="set" data-focus>돌아가기</button>
+    </div></div></div>
   </div>
 </section>
 
