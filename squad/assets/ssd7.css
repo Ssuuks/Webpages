@@ -857,3 +857,25 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrLevels.screen[data-root]>.sheet{height:auto;max-height:100%}
 #scrLevels[data-root] .ld-list{display:flex;flex-direction:column;flex:0 1 auto}
 #scrLevels[data-root] #mapScroll{height:auto;min-height:0}
+
+/* 대장 버튼의 기존 터치 영역과 보스 상태 회피 기준은 유지한다. */
+#skillBtn #skillMode,#skillBtn #skillLbl{
+  position:absolute;white-space:nowrap;border-radius:8px;font:750 12px/16px var(--ui-system-font);
+  color:#e1efff;background:#101d32;border:1px solid #6680a2;box-shadow:0 1px 3px #030b19;padding:1px 6px
+}
+#skillBtn #skillMode{right:-4px;top:-3px}
+#skillBtn.auto #skillMode{background:#b6e5ff;color:#102442;border-color:#ecf8ff}
+#skillBtn.ready #skillLbl{color:#321f08;background:#ffdc87;border-color:#ffe5a4}
+#skillBtn.active #skillLbl{background:#b4f2cc;color:#133126;border-color:#d1ffe4}
+#scrPause #pauseSkill{
+  display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:2px 8px;
+  min-height:54px;padding:6px 10px;background:#192e4b;border:1px solid #506d92;border-radius:9px;
+  text-align:left;color:#e6f1ff;font:500 13px/1.3 var(--ui-system-font)
+}
+#pauseSkill>:first-child{grid-area:1/1/3/2;width:36px;height:36px}
+#pauseSkill b,#pauseSkill span{grid-column:2}
+#pauseSkill strong{grid-area:1/3/3/4;color:#b4e3ff}
+#pauseSkill strong::after{content:'  ›'}
+#scrPause #pauseSkill b{font:750 14px/1.35 var(--ui-system-font);color:#ffdf98}
+#infoPop #infoBody p{font:500 14px/1.45 var(--ui-system-font);word-break:keep-all}
+#infoPop #infoBody p+p{margin-top:5px}

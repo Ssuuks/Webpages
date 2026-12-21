@@ -35,6 +35,7 @@ import {makeEndlessProduct} from './battle/endless-product.js';
 import { formationPortrait, paintedPortrait, VILLAGE_ART } from './settlementart.js';
 import { warmImages } from './vn-player.js';
 import { resolvePoseArt } from './vn-pose.js';
+import { isImmediateAuto } from './battle/hero-auto.js';
 import { heroGrowthOf, trainingCombatNotes } from './training-guide.js';
 // Battle-skill source expressions: serious slot only. Moru shares the V07 VN family.
 const SKILL_FACE_SOURCE = Object.freeze({
@@ -3818,7 +3819,6 @@ function pauseStats() {
   if (Bd && med) rows.push(['좀비·보스에게 잃는 병사', `−${pct(1 - 1 / (1 + BUILD.med * med))}%`]);
   if (Bd && fx.frost && fx2Val('frost', fx.frost).loss < 1) rows.push(['느려진 좀비에게 잃는 병사', `−${pct(1 - fx2Val('frost', fx.frost).loss)}%`]);
   for (const m of q.sp) { const P = BUILD.sp[m.k]; if (Bd && P) rows.push([`${UNITS[m.k].name} 위력`, `×${(P.dmg * (1 + P.lv * (Math.min(m.lv || 1, BUILD.evo) - 1)) * awk(m.lv || 1)).toFixed(1)}`]); }
-  if (s.hero && HEROES[s.hero.id]) rows.push(['대장', `${HEROES[s.hero.id].name} Lv${s.hero.lv}`]);
   if (Bd) rows.push(['다시 뽑기', `${Bd.rr}번`]);
   return rows;
 }
@@ -3965,10 +3965,37 @@ function popInfo(name, lines) {
   setTimeout(() => $('infoOk').focus({ preventScroll: true }), 30);
 }
 function closeInfo() { $('infoPop').hidden = true; }
+function pauseSkill(box) {
+  const h=s.hero, hero=h && HEROES[h.id];
+  if(!hero)return;
+  const button=document.createElement('button');
+  button.type='button';
+  button.id='pauseSkill';
+  const title=document.createElement('b'), detail=document.createElement('span');
+  title.textContent=`${hero.name} Lv.${h.lv}`;
+  detail.textContent=hero.skill.name;
+  const modeLabel=document.createElement('strong');
+  button.setAttribute('aria-label',`대장 ${hero.name} · ${hero.skill.name} 설명`);
+  modeLabel.textContent=data.set.autoSkill?'자동':'수동';
+  button.append(formationFaceEl(h.id,1),title,detail,modeLabel);
+  button.addEventListener('click',()=>{
+    const auto=data.set.autoSkill;
+    const timing=isImmediateAuto('bhero:'+h.id)?'준비되는 즉시 발동해요.':'준비돼도 알맞은 상황까지 기다려요.';
+    const input=FINE?'오른쪽 대장 버튼, Space 키 또는 마우스 우클릭':'오른쪽 대장 버튼';
+    const notes=trainingCombatNotes(h.id,h.lv);
+    popInfo(hero.skill.name,[
+      ...(notes?.skill || skillText(s)).split(' · '),
+      auto ? '자동 · '+timing : '수동 · 준비되면 직접 사용하세요.',
+      '직접 사용 · '+input,
+    ]);
+  });
+  box.appendChild(button);
+}
 function renderPauseUnits() {
   const box = $('pSp');
   box.textContent = '';
   if (!s) { box.hidden = true; return; }
+  pauseSkill(box);
   if (bldOf(s)) { renderPausePanes(box); box.hidden = false; return; }
   const items = [];
   const addRow = (icon, name, text, badge = '') => { items.push({ icon, name, text, badge }); };
@@ -4373,7 +4400,7 @@ function handleEvents(ev) {
         sfx.ready();
         if (!data.set.autoSkill && s.hero && HEROES[s.hero.id]) {
           const H = HEROES[s.hero.id];
-          tip('heroReady', `${H.skill.name} 준비! ${FINE ? 'Space 키나 ' : ''}아래 가운데 버튼: ${skillText(s)}`);
+          tip('heroReady', `${H.skill.name} 준비! 오른쪽 대장 버튼${FINE ? ' 또는 우클릭·Space 키' : ''}`);
         }
         break;
       case 'heroCast':
@@ -4925,7 +4952,7 @@ function setSkillFace() {
     $('skillLbl').textContent = HEROES[s.hero.id].skill.name;
   }
 }
-let skillState = '';
+let skillState = '', skillSeconds = 0, skillAuto = false, skillDuration = 0;
 let spKey = 0;
 function updateHeroUi() {
   const btn = $('skillBtn');
@@ -4933,13 +4960,26 @@ function updateHeroUi() {
   if (!h || mode !== 'play') return;
   const ready = brFor(s)?.facts().hero?.ready ?? (h.charge >= 1 && h.cd <= 0 && h.act <= 0);
   const st = h.act > 0 ? 'active' : ready ? 'ready' : h.cd > 0 ? 'cooldown' : 'charge';
-  const p = h.act > 0 ? h.act / (h.T || 1) : h.charge;
-  btn.style.setProperty('--p', p.toFixed(3));
-  if (st !== skillState) {
-    skillState = st;
-    btn.classList.toggle('ready', st === 'ready');
+  const auto=!!data.set.autoSkill;
+  const seconds=Math.ceil(h.act > 0 ? h.act : Math.max(0,h.cd));
+  // The campaign view carries remaining seconds, not the modified cast duration.
+  // Track the visible interval locally, including when resuming mid-cast.
+  if(st==='active' && (skillState!=='active' || h.act>skillDuration))skillDuration=h.act;
+  const p=st==='active' ? h.act/skillDuration : h.charge;
+  btn.style.setProperty('--p', Math.min(1,Math.max(0,p)).toFixed(3));
+  if (st !== skillState || seconds !== skillSeconds || auto !== skillAuto) {
+    skillState=st;
+    skillSeconds=seconds;
+    skillAuto=auto;
+    const name=HEROES[h.id].skill.name;
+    const label=st==='ready' ? (auto?'자동 대기':'준비!') : st==='active' ? `발동 ${seconds}초` :
+      st==='cooldown' ? `대기 ${seconds}초` : '충전 중';
+    btn.classList.toggle('ready', st === 'ready' && !auto);
     btn.classList.toggle('active', st === 'active');
-    $('skillLbl').textContent = st === 'ready' ? '준비!' : st === 'active' ? '발동 중' : st === 'cooldown' ? '재사용 대기' : HEROES[h.id].skill.name;
+    btn.classList.toggle('auto',auto);
+    $('skillMode').textContent=auto?'자동':'수동';
+    $('skillLbl').textContent=st==='charge'?name:label;
+    btn.setAttribute('aria-label',`${name} · ${auto?'자동':'수동'} · ${label}`);
   }
 }
 function updateSpChips() {
@@ -5346,7 +5386,13 @@ for (const b of document.querySelectorAll('[data-back]')) {
     sfx.click();
     const to = b.dataset.back;
     if (to === 'landing') { goLanding(); return; }
-    if (to === 'pause') { mode = 'pause'; show('scrPause'); return; }
+    if (to === 'pause') {
+      mode = 'pause';
+      const label=$('pauseSkill')?.querySelector('strong');
+      if(label)label.textContent=data.set.autoSkill?'자동':'수동';
+      show('scrPause');
+      return;
+    }
     if (to === 'result') { mode = 'result'; show('scrResult'); return; }
     if (to === 'set') { mode = 'set'; renderSet(); show('scrSet'); return; }
     if (to === 'levels') { mode = 'levels'; renderLevels(); show('scrLevels'); return; }   // 지난 이야기 · 주민 명부 → 본부
