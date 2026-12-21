@@ -825,6 +825,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <link rel="stylesheet" href="./assets/settlement.css">
 <link rel="stylesheet" href="./assets/vn-surfaces.css">
 <link rel="stylesheet" href="./assets/ux-r.css">
+<link rel="stylesheet" href="./assets/ssd7.css">
 <link rel="stylesheet" href="./assets/product-image-art.generated.css">
 <link rel="stylesheet" href="./assets/product-brand-art.generated.css">
 <link rel="stylesheet" href="./assets/battle/hud-status.css">
@@ -867,6 +868,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <!-- 안내 멈춤(무한모드·캠페인 공통): 안내가 뜨면 판이 멈추고, 눌러야 이어진다(실시간으로 가려지며 지나가던 안내를 읽을 수 있게) -->
 <div id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="guideText"><div class="guide-card"><small id="guideHead">안내</small><p id="guideText"></p><button id="guideOk" class="btn primary">확인</button></div></div>
 <div id="rotate" role="alert"><div><span aria-hidden="true">📱</span>세로로 돌려 주세요</div></div>
+<div id="resourceHint" hidden role="status"></div>
 <div id="toast" hidden role="status"></div>
 <div id="arenaSpeech" class="arena-speech" hidden role="status" aria-live="polite"><b id="arenaSpeaker" hidden></b><p id="arenaWords"></p></div>
 <div id="zoneBanner" hidden role="status"><span id="zoneName"></span><b id="zoneDelta"></b><span id="zoneFrom"></span></div>
@@ -875,32 +877,35 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <section id="scrLanding" class="screen" hidden aria-label="숫자부대 돌격">
   <div class="landing-actions stack">
     <button id="landingPlay" class="btn primary" data-focus>게임 시작</button>
-    <div class="row"><button id="landingSet" class="btn">설정</button><button id="landingSave" class="btn">세이브 관리</button></div>
+    <div class="row landing-sub"><button id="landingSet" class="btn"><i class="landing-icon" aria-hidden="true"></i>설정</button><button id="landingSave" class="btn"><i class="landing-icon" aria-hidden="true"></i>세이브 관리</button></div>
   </div>
 </section>
 <section id="scrTown" class="screen" hidden data-tier="tent">
   <header class="town-head">
     <div class="town-top">
-      <span class="town-leader" id="tLeaderFace" aria-hidden="true"><i class="hud-art hud-guard"></i></span>
       <div class="town-identity">
         <h1 class="logo-s"><span class="l1">숫자부대</span><span class="l2">돌격</span></h1>
-        <div class="town-chips"><b id="townStage"></b><span id="townDay"></span></div>
+        <div class="town-chips"><b id="townStage"></b><span id="townDay"></span><span class="town-people" id="townPop"></span></div>
       </div>
     </div>
     <div class="town-res">
-      <span class="town-money" title="코인"><i class="hud-art hud-coins" aria-hidden="true"></i><b id="tCoins">0</b></span>
-      <span class="town-parts" title="부품"><i class="hud-art hud-parts" aria-hidden="true"></i><b id="tParts">0</b></span>
-      <span class="town-stars" title="별"><i class="hud-art hud-stars" aria-hidden="true"></i><b id="tStars">0</b></span>
-      <span class="town-people" id="townPop"></span>
+      <span class="town-money"><button type="button" data-resource="coins" aria-label="코인 설명" aria-expanded="false" aria-controls="resourceHint"><i class="hud-art hud-coins" aria-hidden="true"></i><b id="tCoins">0</b></button></span>
+      <span class="town-parts"><button type="button" data-resource="parts" aria-label="부품 설명" aria-expanded="false" aria-controls="resourceHint"><i class="hud-art hud-parts" aria-hidden="true"></i><b id="tParts">0</b></button></span>
+      <span class="town-stars"><button type="button" data-resource="stars" aria-label="별 설명" aria-expanded="false" aria-controls="resourceHint"><i class="hud-art hud-stars" aria-hidden="true"></i><b id="tStars">0</b></button></span>
     </div>
     <p class="tag" id="tTag" hidden></p>
     <p class="town-next" id="townNext"></p>
-    <button id="raidBand" class="raid-band" hidden><i aria-hidden="true">!</i><span><b id="raidBandT">밤 행렬</b><small id="raidBandS"></small></span><i aria-hidden="true">›</i></button>
-    
-    <aside id="townNews" class="town-news" aria-label="마을 소식" hidden>
-      <div><b>마을 소식</b><p id="townNewsText" role="status"></p></div>
-      <button id="townNewsClose" type="button" aria-label="마을 소식 닫기">×</button>
-    </aside>
+    <div class="town-alerts">
+      <button id="raidBand" class="raid-band" hidden><i aria-hidden="true">!</i><span><b id="raidBandT">밤 행렬</b><small id="raidBandS"></small></span><i aria-hidden="true">›</i></button>
+      <aside id="townNews" class="town-news" aria-label="마을 소식" hidden>
+        <div><b>마을 소식</b><p id="townNewsText" role="status"></p></div>
+        <button id="townNewsClose" type="button" aria-label="마을 소식 닫기">×</button>
+      </aside>
+    </div>
+    <nav class="town-side" aria-label="방어와 기록">
+      <button id="btnTownDefense" class="town-side-btn" type="button" hidden><b>방어</b><small>수비대</small></button>
+      <button id="btnTownLog" class="town-side-btn" type="button"><b>기록</b><small>이야기·전투</small></button>
+    </nav>
   </header>
   <div class="town-world" id="townWorld" aria-hidden="true" hidden></div>
   <div class="ux-lobby-scene" aria-hidden="true">
@@ -913,6 +918,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <div id="townResumeSlot"><div id="resumeCard" hidden>
       <b>작전 이어하기</b>
       <span class="muted" id="resumeInfo"></span>
+      <span class="resume-line" id="resumeLine"></span>
       <div class="row"><button id="resumeGo" class="btn primary">이어서 하기</button><button id="resumeDrop" class="btn small">포기</button></div>
       <div id="resumeConfirm" hidden class="stack">
         <span class="warn">이 판을 포기할까요? 진 판으로 기록돼요.</span>
@@ -934,6 +940,9 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <button id="btnNotes" class="town-menu-action" type="button"><b>패치 노트</b><small>v<span id="tVer"></span></small></button>
     </div>
     <div class="town-dock">
+      <p class="town-plan"><span class="town-leader" id="tLeaderFace" aria-hidden="true"><i class="hud-art hud-guard"></i></span><b id="townPlan"></b></p>
+      <button id="btnTownLevels" class="town-op-btn" type="button"><i class="town-op-icon" aria-hidden="true"></i>지역</button>
+      <button id="btnTownGear" class="town-op-btn" type="button"><i class="town-op-icon" aria-hidden="true"></i>정비</button>
       <button id="btnPlay" class="btn primary" data-focus><i class="hud-art hud-sortie" aria-hidden="true"></i><span><b>출격</b><small id="sortieLevel"><span id="tCycle" hidden></span>레벨 <span id="tPlayL">1</span></small></span></button>
       <nav class="town-shortcuts" aria-label="마을 바로가기">
         <button id="btnFacilities" class="town-shortcut" type="button" aria-expanded="false" aria-controls="townFacilities"><i class="hud-art hud-map" aria-hidden="true"></i>시설</button>
@@ -948,8 +957,10 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrSocial" class="screen dim" aria-labelledby="socialTitle" hidden>
   <div class="sheet">
-    <h2 id="socialTitle">모닥불 <button class="back" data-back="title" data-focus>닫기</button></h2>
-    <div id="socialBody" class="stack"></div>
+    <h2 id="socialTitle"><span id="socialHeading">모닥불</span> <button class="back" data-back="title" data-focus>닫기</button></h2>
+    <div id="campScene"></div>
+    <nav id="campRoster" aria-label="모닥불 동료"></nav>
+    <div class="ld-window ld-list"><div class="ssd-scroll"><div id="socialBody"></div></div></div>
   </div>
 </section>
 
@@ -991,9 +1002,9 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrPast" class="screen dim" hidden>
   <div class="sheet">
-    <h2>지난 이야기 <button class="back" data-back="levels" data-focus>닫기</button></h2>
+    <h2><span id="pastHeading">지난 이야기</span> <button class="back" data-back="levels" data-focus>닫기</button></h2>
     <p class="notes-meta" id="pastMeta"></p>
-    <div id="pastList"></div>
+    <div class="ld-window ld-list"><div class="ssd-scroll"><div id="pastList"></div></div></div>
   </div>
 </section>
 
@@ -1026,7 +1037,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <p class="muted" style="font-size:13px;margin:0 0 8px">캠페인에 들고 갈 탄종이에요. 별을 모으면 열려요. 별은 줄지 않아요. 좋은 점과 대신 잃는 점이 있어요. 출격 카드의 ‘전투 정비’에서도 고를 수 있어요(무한모드 탄종·총은 무한모드 출격 카드에서).</p>
     <div id="ammoList" class="stack"></div>
     </div>
-    <button id="upgBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
+    <button id="upgBack" class="btn" data-back="title" data-focus>돌아가기</button>
   </div>
 </section>
 
@@ -1221,15 +1232,22 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrLoad" class="screen dim" hidden>
   <div class="sheet">
-    <h2>전투 정비</h2>
-    <div id="ldHeroWrap"><h3>대장</h3><div id="ldHero" class="ld-grid"></div></div>
-    <div id="ldPetWrap"><h3>지원 <small id="ldPetN" class="muted"></small></h3><div id="ldPet" class="ld-grid"></div></div>
-    <div id="ldAmmoWrap"><h3>탄종 <small id="ldStars" class="muted"></small></h3><div id="ldAmmo" class="ld-grid"></div><p id="ldAmmoInfo" class="muted ld-info"></p></div>
-    <div id="ldGunWrap"><h3>총</h3><div id="ldGun" class="ld-grid"></div><p id="ldGunInfo" class="muted ld-info"></p></div>
-    <div id="ldSupWrap"><h3>보급품 <small class="muted">이번 판만 · 출격할 때 코인을 내요</small></h3><div id="ldSup" class="ld-grid"></div>
-      <div id="ldRelicWrap"><h3>시작 유물 <small class="muted" id="ldRelicCost"></small></h3><div id="ldRelic" class="ld-grid"></div><p id="ldRelicInfo" class="muted ld-info"></p></div>
-      <p class="ld-total" id="ldTotal"></p></div>
-    <button id="ldOk" class="btn primary" data-back="card" data-focus>확인</button>
+    <h2>출격 정비</h2>
+    <div class="ld-window ld-nav">
+      <div id="ldTabs" role="group" aria-label="정비 항목"></div>
+    </div>
+    <div id="ldFormation" hidden></div>
+    <div class="ld-window ld-list">
+      <div id="ldPanels">
+        <div id="ldHeroWrap"><div id="ldHero" class="ssd-choices"></div></div>
+        <div id="ldAmmoWrap"><h3>탄종 <small id="ldStars" class="muted"></small></h3><div id="ldAmmo" class="ld-grid"></div></div>
+        <div id="ldGunWrap"><h3>총</h3><div id="ldGun" class="ld-grid"></div><p id="ldGunInfo" class="muted ld-info"></p></div>
+        <div id="ldSupWrap"><h3>보급품 <small class="muted">이번 판만 · 출격할 때 코인을 내요</small></h3><div id="ldSup" class="ld-grid"></div>
+          <div id="ldRelicWrap"><h3>시작 유물 <small class="muted" id="ldRelicCost"></small></h3><div id="ldRelic" class="ld-grid"></div><p id="ldRelicInfo" class="muted ld-info"></p></div>
+          <p class="ld-total" id="ldTotal"></p></div>
+      </div>
+    </div>
+    <button id="ldOk" class="btn primary" data-back="card" data-focus>정비 완료</button>
   </div>
 </section>
 
@@ -1244,7 +1262,8 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrLog" class="screen dim" hidden>
   <div class="sheet">
-    <header class="log-head"><h2>플레이 기록</h2><button id="logClose" class="btn small" type="button" aria-label="플레이 기록 닫기">닫기</button></header>
+    <header class="log-head"><h2 id="logHeading">플레이 기록</h2><button id="logClose" data-back="set" data-focus class="btn small" type="button" aria-label="플레이 기록 닫기">닫기</button></header>
+    <div class="ld-window ld-list"><div class="ssd-scroll"><div>
     <p class="notes-meta" id="logMeta"></p>
     <div class="row"><button id="logAll" class="btn small"></button><button id="logCopy" class="btn small">JSON 복사</button><button id="logClear" class="btn small">지우기</button></div>
     <textarea id="logRaw" hidden readonly style="width:100%;height:120px;margin-top:8px"></textarea>
@@ -1258,7 +1277,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <h3>병사를 잃은 까닭 <small class="muted">판마다 몫의 평균</small></h3><div id="logLost" class="log-bars"></div>
     <h3>최근 판</h3><ul id="logList" class="notes-list"></ul>
     <p class="muted" style="font-size:12px">기록은 이 기기에만 쌓여요(최근 300판). 판이 끝나거나 무한모드를 새로 시작할 때 한 줄씩.</p>
-    <button class="btn" data-back="set" data-focus>돌아가기</button>
+    </div></div></div>
   </div>
 </section>
 

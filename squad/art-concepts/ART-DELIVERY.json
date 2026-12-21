@@ -4327,11 +4327,13 @@
         "world:C1-P01",
         "source:squad/art-concepts/remaster/batches/A58/manifest.json",
         "source:squad/work/village-design/VD06.md#v1",
-        "source:squad/art-concepts/remaster/batches/A60/manifest.json"
+        "source:squad/art-concepts/remaster/batches/A60/manifest.json",
+        "source:squad/art-concepts/remaster/village-b-product-manifest.json",
+        "source:squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
       ],
       "owner": "VD",
       "status": "READY",
-      "notes": "정착 장면 완료 후 V1 한 화면. 사용자 채택 원경 수정본과 고정 시설 포함."
+      "notes": "모래 고개 B안 사용자 승인, 표시된 외곽 크롭."
     },
     {
       "demandId": "demand.ui.town.v1.camp-icons",
@@ -5916,6 +5918,54 @@
       "owner": "A1",
       "status": "READY",
       "notes": "최신 9:16(900×1600). 보리의 시선이 낡은 환자 기록에 멈추는 장면. 이름이 읽히지 않음."
+    },
+    {
+      "demandId": "demand.background.town.v2",
+      "assetKey": "background.town.v2",
+      "scope": "V2",
+      "priority": "P1",
+      "required": true,
+      "kind": "background",
+      "subjectId": "town-v2",
+      "refs": [
+        "source:squad/art-concepts/remaster/village-b-product-manifest.json",
+        "source:squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "모래 고개 B안 사용자 승인, 표시된 외곽 크롭."
+    },
+    {
+      "demandId": "demand.background.town.v3",
+      "assetKey": "background.town.v3",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "background",
+      "subjectId": "town-v3",
+      "refs": [
+        "source:squad/art-concepts/remaster/village-b-product-manifest.json",
+        "source:squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "모래 고개 B안 사용자 승인, 전체 프레임 유지."
+    },
+    {
+      "demandId": "demand.background.town.v4",
+      "assetKey": "background.town.v4",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "background",
+      "subjectId": "town-v4",
+      "refs": [
+        "source:squad/art-concepts/remaster/village-b-product-manifest.json",
+        "source:squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "모래 고개 B안 사용자 승인, 전체 프레임 유지."
     }
   ],
   "assets": [
@@ -31278,6 +31328,194 @@
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
       }
+    },
+    {
+      "assetId": "product.background.town.v1.36f388de9ddc",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/village-b-product-manifest.json",
+        "recordId": "town-b-v1",
+        "commit": "d6babd876c8e21d999f1112c7f86c568ddc7d7eb"
+      },
+      "file": {
+        "path": "squad/assets/town/town-b-v1.webp",
+        "mime": "image/webp",
+        "bytes": 150964,
+        "sha256": "d635234e6a0cbcdcc2dcdfda00f189270243c531362a866a912a72e52e0668e3",
+        "gitBlobSha": "36f388de9ddc2ea675826260b20a43bee9c11eaf",
+        "width": 590,
+        "height": 860
+      },
+      "semantic": {
+        "subjectId": "town-v1",
+        "variant": "town-b-v1"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/remaster/village-b-product-manifest.json",
+            "recordId": "town-b-v1",
+            "commit": "d6babd876c8e21d999f1112c7f86c568ddc7d7eb"
+          }
+        ],
+        "approvalRef": "squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
+      }
+    },
+    {
+      "assetId": "product.background.town.v2.f9f9b11db80c",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/village-b-product-manifest.json",
+        "recordId": "town-b-v2",
+        "commit": "d6babd876c8e21d999f1112c7f86c568ddc7d7eb"
+      },
+      "file": {
+        "path": "squad/assets/town/town-b-v2.webp",
+        "mime": "image/webp",
+        "bytes": 209144,
+        "sha256": "ec9b21742d0a2c863cba1a829e9fcd350989cf2269a63c8d16036538d22c3c73",
+        "gitBlobSha": "f9f9b11db80c7862c3ee344b774e049939f33a1a",
+        "width": 765,
+        "height": 982
+      },
+      "semantic": {
+        "subjectId": "town-v2",
+        "variant": "town-b-v2"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/remaster/village-b-product-manifest.json",
+            "recordId": "town-b-v2",
+            "commit": "d6babd876c8e21d999f1112c7f86c568ddc7d7eb"
+          }
+        ],
+        "approvalRef": "squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
+      }
+    },
+    {
+      "assetId": "product.background.town.v3.36193da5d607",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/village-b-product-manifest.json",
+        "recordId": "town-b-v3",
+        "commit": "d6babd876c8e21d999f1112c7f86c568ddc7d7eb"
+      },
+      "file": {
+        "path": "squad/assets/town/town-b-v3.webp",
+        "mime": "image/webp",
+        "bytes": 488840,
+        "sha256": "0cbe4adf9d1d91803fa62d89627bdab8bbd213c0e7fe8f5d6b2bf4dd9cd3b2d9",
+        "gitBlobSha": "36193da5d6079b66f20751127f535807433a900d",
+        "width": 900,
+        "height": 1600
+      },
+      "semantic": {
+        "subjectId": "town-v3",
+        "variant": "town-b-v3"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/remaster/village-b-product-manifest.json",
+            "recordId": "town-b-v3",
+            "commit": "d6babd876c8e21d999f1112c7f86c568ddc7d7eb"
+          }
+        ],
+        "approvalRef": "squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
+      }
+    },
+    {
+      "assetId": "product.background.town.v4.f962ce025bf7",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/village-b-product-manifest.json",
+        "recordId": "town-b-v4",
+        "commit": "d6babd876c8e21d999f1112c7f86c568ddc7d7eb"
+      },
+      "file": {
+        "path": "squad/assets/town/town-b-v4.webp",
+        "mime": "image/webp",
+        "bytes": 481730,
+        "sha256": "f6c04617e892b4678402f630adb33f861aa1f23aa4b7a85a697ebdbd5e619f87",
+        "gitBlobSha": "f962ce025bf74dfd40da2da950b3db8dcc0f1d3c",
+        "width": 900,
+        "height": 1600
+      },
+      "semantic": {
+        "subjectId": "town-v4",
+        "variant": "town-b-v4"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/remaster/village-b-product-manifest.json",
+            "recordId": "town-b-v4",
+            "commit": "d6babd876c8e21d999f1112c7f86c568ddc7d7eb"
+          }
+        ],
+        "approvalRef": "squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
+      }
     }
   ],
   "bindings": [
@@ -32590,8 +32828,8 @@
       "assetKey": "background.town.v1",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "product.background.town.v1.1154e80dbabd",
-      "approvalRef": "squad/work/village-design/VD06.md#v1-배경-교체"
+      "assetId": "product.background.town.v1.36f388de9ddc",
+      "approvalRef": "squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
     },
     {
       "demandId": "demand.ui.town.v1.camp-icons",
@@ -33290,6 +33528,30 @@
       "visibilityRef": "scene:br_bori_bond_02",
       "assetId": "ap-vn.cg.bori-bond02-record-v01",
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/612"
+    },
+    {
+      "demandId": "demand.background.town.v2",
+      "assetKey": "background.town.v2",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "product.background.town.v2.f9f9b11db80c",
+      "approvalRef": "squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
+    },
+    {
+      "demandId": "demand.background.town.v3",
+      "assetKey": "background.town.v3",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "product.background.town.v3.36193da5d607",
+      "approvalRef": "squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
+    },
+    {
+      "demandId": "demand.background.town.v4",
+      "assetKey": "background.town.v4",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "product.background.town.v4.f962ce025bf7",
+      "approvalRef": "squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
     }
   ],
   "specialArt": {
@@ -34874,7 +35136,7 @@
     },
     {
       "id": "product.assets.town.v1",
-      "source": "delivery:product.background.town.v1.1154e80dbabd"
+      "source": "delivery:product.background.town.v1.36f388de9ddc"
     },
     {
       "id": "product.assets.town.vd06",
@@ -34895,6 +35157,54 @@
     {
       "id": "product.assets.ui.buttons.button-primary-gold",
       "source": "current:assets/ui/buttons/button-primary-gold.png"
+    },
+    {
+      "id": "product.assets.ui.buttons.button-sortie-laurel",
+      "source": "current:assets/ui/buttons/button-sortie-laurel.svg"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-menu-campfire",
+      "source": "current:assets/ui/icons/icon-menu-campfire.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-roster-group-v01",
+      "source": "current:assets/ui/icons/icon-roster-group-v01.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-growth-progress-v01",
+      "source": "current:assets/ui/icons/icon-growth-progress-v01.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-battle-attack",
+      "source": "current:assets/ui/icons/icon-battle-attack.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-wallet-coins-v01",
+      "source": "current:assets/ui/icons/icon-wallet-coins-v01.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-menu-map",
+      "source": "current:assets/ui/icons/icon-menu-map.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-menu-settings",
+      "source": "current:assets/ui/icons/icon-menu-settings.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-site-headquarters-v01",
+      "source": "current:assets/ui/icons/icon-site-headquarters-v01.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-site-maintenance-v01",
+      "source": "current:assets/ui/icons/icon-site-maintenance-v01.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-site-training-v01",
+      "source": "current:assets/ui/icons/icon-site-training-v01.png"
+    },
+    {
+      "id": "product.assets.ui.icons.icon-wallet-blueprint-v01",
+      "source": "current:assets/ui/icons/icon-wallet-blueprint-v01.png"
     },
     {
       "id": "product.assets.ui.panels.panel-plain-navy",
@@ -35202,6 +35512,18 @@
     {
       "id": "product.assets.town.story-bori-bond02-record",
       "source": "delivery:ap-vn.cg.bori-bond02-record-v01"
+    },
+    {
+      "id": "product.assets.town.v2",
+      "source": "delivery:product.background.town.v2.f9f9b11db80c"
+    },
+    {
+      "id": "product.assets.town.v3",
+      "source": "delivery:product.background.town.v3.36193da5d607"
+    },
+    {
+      "id": "product.assets.town.v4",
+      "source": "delivery:product.background.town.v4.f962ce025bf7"
     }
   ]
 }

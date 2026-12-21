@@ -19,6 +19,7 @@ LLM은 질문에 맞는 주제 하나를 열고, 거기서 관련 객체나 원�
 ## 제품 연결
 - **전투·마을·서사 실행:** [엔진과 제품 연결](engine.md)
 - **UX 디렉팅·원화·납품:** [아트 지도](art.md) · [기존 어셋 재사용표](art.md#ux-작업-전-정본-확인)
+- **전투 성장과 훈련소:** [V3 핵심 변경](engine.md#v3-핵심-변경) · [편성·스킬·지원](heroes-index.md#훈련소-편성) · [설명 관리](contribute.md#훈련소-설명-관리)
 
 [전체 문서 트리](directory-index.md) · [전체 검색 · Obsidian](documents.base) · [위키 갱신과 검증](contribute.md)
 

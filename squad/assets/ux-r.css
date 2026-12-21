@@ -242,11 +242,11 @@
 @media(max-height:620px){#scrCard .card{gap:5px;padding:9px}#scrCard .ux-card-banner{min-height:96px}}
 /* Companion roster stays available while detail gets the majority of space. */
 #scrHero #heroList{
-  display:flex;align-items:stretch;overflow-x:auto;overscroll-behavior-x:contain;
-  touch-action:pan-x pan-y;scroll-snap-type:x proximity;scrollbar-width:thin;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));align-items:stretch;
+  touch-action:pan-y;scrollbar-width:thin;
   gap:7px;padding:4px 2px 8px;margin-top:10px;
 }
-#scrHero #heroList .hero-pick{flex:0 0 clamp(86px,26%,112px);min-width:0;min-height:100px;scroll-snap-align:start;padding:5px 3px;align-content:start}
+#scrHero #heroList .hero-pick{min-width:0;min-height:100px;padding:5px 3px;align-content:start}
 #scrHero #heroList .hero-pick .mate-shout{display:none}
 #scrHero #heroList .hero-pick small{font-size:11px;overflow-wrap:anywhere}
 #scrHero #heroList .hero-pick>span{font:700 13px/1.25 var(--body)}
@@ -608,3 +608,5 @@ body:has(:is(#scrLevels,#scrHero):not([hidden])) #toast:not([hidden]) {
 /* 전투·정산 행동은 설정 메뉴와 같은 글꼴/굵기. 타이틀과 연출 문구는 제외. */
 #scrTown #btnPlay b{font-family:var(--ui-system-font);font-weight:700}
 :is(#scrCard,#scrPause,#scrResult,#scrRaidRes,#scrSet) :is(.btn.primary,#pRestart){font-family:var(--ui-system-font);font-weight:700}
+/* 강화 화면 돌아가기(이전 인라인 스타일을 CSS로) */
+#upgBack{width:100%;margin-top:14px}

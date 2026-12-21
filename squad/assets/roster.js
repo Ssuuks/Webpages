@@ -81,6 +81,17 @@ export const synergyOf = (lv) => { const l = Math.max(1, Math.floor(lv) || 1); r
 /* 영웅: 한 판에 한 명 출격. 합류는 진행 조건으로 무료, 레벨(1~5)은 코인으로 올린다.
    스킬은 게이지가 차면 버튼(또는 자동)으로 쓴다. 수치는 Lv1→Lv5 선형 — num의 [Lv1, Lv5]를 시뮬레이션(core.js)과 소개 글이 함께 읽는다.
    세 영웅은 같은 레벨이면 집중한 사람(sloppy0.1)의 승률이 ±5%p 안이 되게 맞췄다(tools/bench.mjs --hero). */
+// CD-HR2 설명 정비(2026-12-21): 기본 skill·passive 문구는 카탈로그(battle-allies.js)의 실행값을 읽는다.
+// 개편 판 skillB·passiveB와 수치 필드(num·cd·dur)는 그대로 둔다.
+import { battle as ALLY_BATTLE, l2 as ALLY_L2 } from './catalog/battle-allies.js';
+const kitData = id => [...ALLY_BATTLE, ...ALLY_L2].find(d => d.id === id).data;
+const kitLv = lv => Math.min(10, Math.max(1, Math.round(Number(lv) || 1)));
+const kitMod = (key, kind, lv, pick = () => true) => kitData('bmod:ally-' + key).effects.find(x => x.kind === kind && pick(x)).value[kitLv(lv) - 1];
+const kitHero = id => kitData('bhero:' + id);
+const kitAbility = key => kitData('l2ability:ally-' + key);
+const kitEffect = key => kitData('l2effect:ally-' + key);
+const pctOf = v => Math.round(v * 100);
+
 export const HEROES = {
   mungchi: {
     name: '뭉치 대장', role: '운영', color: '#FF9F43', match: 'flame',   // 짝 특수병 화염병(무한모드 4단계 판에만 — 캠페인에는 화염병이 없다): 합류·레벨 업에 게이지, 돌격 나팔 동안 불 지대 폭(UNITS.flame.horn)
@@ -88,8 +99,8 @@ export const HEROES = {
     line: '목소리는 부대 최강, 용기는… 연습 중!',
     unlock: { type: 'clear', L: 1, text: '레벨 1을 깨면 합류' },
     num: { pump: [1.2, 1.4], dmg: [1.12, 1.25], guard: [0.1, 0.2] },
-    passive: { name: '집합 나팔', text: (lv) => `덧셈 게이트를 쏴서 올리는 속도 ×${hv('mungchi', 'pump', lv).toFixed(2)}` },
-    skill: { name: '돌격 나팔', cd: 16, dur: 5, text: (lv) => `5초 동안 총알 피해 ×${hv('mungchi', 'dmg', lv).toFixed(2)} (게이트 올리기에도 적용)` },
+    passive: { name: '돌격 대형', text: (lv) => `좀비에게 닿아 잃는 병사 −${pctOf(kitMod('mungchi-passive', 'loss.contact', lv))}%` },
+    skill: { name: '돌격 나팔', cd: 16, dur: 5, text: (lv) => `5초 동안 총알 피해 ×${kitMod('mungchi-horn', 'attack.mul', lv).toFixed(2)}(게이트 올리기에도 적용). 나팔과 함께 앞 6m 근접 범위의 적을 2m 밀어내고 0.4초 멈춰요` },
     /* 무한모드 개편 판(ENDGAME.md 46.7 — 게이트 대신 돌격): 패시브는 좀비에게 잃는 병사를 줄이고, 스킬은 게이트에 안 들고 불 때 충격파(HORN).
        캠페인·앞 단계 판은 위 그대로(보정표 caltable·cyctable과 지문이 그 규칙으로 잰 값) */
     passiveB: { name: '돌격 대형', text: (lv) => `좀비에게 닿아 잃는 병사 −${pc(hv('mungchi', 'guard', lv))}%` },
@@ -101,8 +112,8 @@ export const HEROES = {
     line: '다치면 혼나요! …그래도 다치면 바로 와요.',
     unlock: { type: 'stars', n: 50, text: '모래 고개를 되찾고 별 50개를 모으면 합류' },
     num: { share: [0.08, 0.18], heal: [0.4, 0.55], guard: 0.5, shareB: [0.25, 0.4] },   // shareB: 56절 개편 판 응급 간호(봇 32판 — 0.35~0.55 23.1 · 0.2~0.35 19.2 · 0.1~0.2 22.1, 뭉치 17.0 — 흔들림이 커 가운데로)
-    passive: { name: '응급처치', text: (lv) => `잃은 병사의 ${pc(hv('bori', 'share', lv))}%가 천천히 돌아와요(게이트 손실 제외). 의무병 레벨이 오르면 더 많이` },
-    skill: { name: '괜찮아 주사', cd: 20, dur: 2.5, text: (lv) => `방금 잃은 병사의 ${pc(hv('bori', 'heal', lv))}%를 바로 되살리고, 잠깐 손실을 크게 줄여요(의무병 Lv2·Lv3이면 더 많이)` },
+    passive: { name: '응급처치', text: (lv) => `잃은 병사가 초당 ${kitMod('bori-passive', 'heal.periodic', lv).toFixed(2)}명 돌아와요. 의무병 위력 ×${kitMod('bori-passive', 'attack.mul', lv, x => (x.targetIds ?? []).includes('bspecial:medic')).toFixed(2)}` },
+    skill: { name: '괜찮아 주사', cd: 20, dur: 2.5, text: (lv) => `2m 안의 아군을 1초마다 치유(회복)해요(최대 4명). 3초 동안 잃는 병사 −${pctOf(kitMod('bori-guard', 'loss.reduce', lv))}%` },
     passiveB: { name: '응급 간호', text: (lv) => `게이트 말고 무엇에 잃었든(톱날 · 벽 · 상자 · 독안개 · 웅덩이도) ${pc(hv('bori', 'shareB', lv))}%가 천천히 돌아와요 — 의무병이 못 살리는 손실까지` },
     skillB: { name: '괜찮아 주사', text: (lv) => `방금 잃은 병사(무엇에 잃었든)의 ${pc(hv('bori', 'heal', lv))}%를 바로 되살리고, ${HEROES.bori.skill.dur}초 동안 잃는 병사를 절반으로 줄여요` },
   },
@@ -112,8 +123,8 @@ export const HEROES = {
     line: '하암… 한 발이면 돼. 깨우지 마.',
     unlock: { type: 'clear', L: 25, text: '레벨 25를 깨면 합류' },
     num: { snipe: [0.08, 0.13], every: 1.8, boost: [0.15, 0.3], shot: [0.25, 0.35], shots: 8 },
-    passive: { name: '나비 눈', text: (lv) => `${HEROES.nabi.num.every}초마다 직접 저격(위력 ${pc(hv('nabi', 'snipe', lv))}%). 저격수가 있으면 대신 저격수 위력 +${pc(hv('nabi', 'boost', lv))}%(저격수 Lv3이면 +${pc(hv('nabi', 'boost', lv) * SYNERGY[2])}%)` },
-    skill: { name: '벌처럼 쏜다', cd: 15, dur: 3, text: (lv) => `3초 동안 강한 적을 ${HEROES.nabi.num.shots}발 연속 저격(한 발 위력 ${pc(hv('nabi', 'shot', lv))}%, 보스전 추가 피해 한도 +${10 + 2 * (Math.max(1, Math.min(HERO_MAX_LV, lv)) - 1)}%)` },
+    passive: { name: '나비 눈', text: (lv) => `${kitAbility('basic-nabi').period.value}초마다 가장 강한 적을 직접 저격해요. 저격수가 있으면 저격수 위력 ×${kitMod('nabi-passive', 'attack.mul', lv).toFixed(2)}` },
+    skill: { name: '벌처럼 쏜다', cd: 15, dur: 3, text: () => { const b = kitAbility('hero-nabi').burst; return `${b.interval.value}초 간격으로 가장 강한 적을 ${b.count}발 연속 저격해요`; } },
   },
   /* ---- 고개 길 여섯의 대장 키트(STORY.md 4.2 · PLAN.md 단계 4) — 짝 특수병은 없다(그 몫까지 키트 수치에 넣어 쟀다: tools/herobench.mjs).
      판 규칙은 core.js의 그 id 길에서만 돈다(옛 판 해시 그대로). id는 옛 펫 id 그대로 ---- */
@@ -123,8 +134,8 @@ export const HEROES = {
     line: '맞는 건 자신 있어요. 빈틈은 더 잘 보고.',
     unlock: { type: 'clear', L: 5, text: '레벨 5를 깨면 합류' },
     num: { near: [1.3, 1.5], reach: 8, push: 3.5, stun: 1.2, boss: 0.8 },
-    passive: { name: '원투', text: (lv) => `앞 ${HEROES.fox.num.reach}m 안의 적에게 총알 피해 ×${hv('fox', 'near', lv).toFixed(2)}` },
-    skill: { name: '카운터', shout: '들어와 봐. 카운터 간다!', cd: 15, dur: 3, text: () => `3초 동안 닿는 좀비를 ${HEROES.fox.num.push}m 튕겨 내고 ${HEROES.fox.num.stun}초 멈춰요(병사를 안 잃어요 · 자폭 좀비는 그 자리에서 터져요). 보스는 ${HEROES.fox.num.boss}초 비틀` },
+    passive: { name: '원투', text: () => `명중하면 ${pctOf(kitEffect('crit').chance)}% 확률로 같은 피해를 한 번 더 줘요` },
+    skill: { name: '카운터', shout: '들어와 봐. 카운터 간다!', cd: 15, dur: 3, text: (lv) => `전방 ${kitAbility('hero-fox').shape.radius.value}m 안의 적을 때려 ${kitEffect('push').op.distance.value}m 밀쳐 내요. ${kitHero('fox').actions[1].duration}초 동안 적과 부딪쳐 잃는 병력이 ${pctOf(kitMod('fox-counter', 'loss.contact', lv))}% 줄어요` },
   },
   penguin: {
     name: '방울', role: '공격', color: '#8FD3FF',
@@ -132,8 +143,8 @@ export const HEROES = {
     line: '수신 양호! 좌표만 불러 주세요, 오버!',
     unlock: { type: 'clear', L: 30, text: '레벨 30을 깨면 합류' },
     num: { range: [1.15, 1.3], shell: [0.5, 0.75], shells: 6, r: 2.4, delay: 1 },
-    passive: { name: '좌표 수신', text: (lv) => `총알 사거리 ×${hv('penguin', 'range', lv).toFixed(2)}` },
-    skill: { name: '포격 요청', cd: 16, dur: 1.5, text: (lv) => `${HEROES.penguin.num.delay}초 뒤 앞의 넓은 칸에 포격 ${HEROES.penguin.num.shells}발(한 발 위력 ${pc(hv('penguin', 'shell', lv))}%, 반경 ${HEROES.penguin.num.r}m — 벽 · 상자에도 들어요)` },
+    passive: { name: '좌표 수신', text: (lv) => `로켓병의 공격 속도 ×${kitMod('penguin-passive', 'attack.speed', lv).toFixed(2)}` },
+    skill: { name: '포격 요청', cd: 16, dur: 1.5, text: () => { const a = kitAbility('hero-penguin'); return `${a.delivery.delay.value}초 뒤 앞 ${a.range.value}m 안 지점 범위에 포격 ${a.delivery.pulses}발(반경 ${a.shape.radius.value}m)`; } },
   },
   cat: {
     name: '쪽지', role: '운영', color: '#B9B4C8',
@@ -141,8 +152,8 @@ export const HEROES = {
     line: '결재 났습니다. 바로 진행하겠습니다.',
     unlock: { type: 'clear', L: 45, text: '레벨 45를 깨면 합류' },
     num: { paper: [0.2, 0.35] },
-    passive: { name: '결재 서류', text: (lv) => `− · ÷ 게이트로 잃는 병사 −${pc(hv('cat', 'paper', lv))}%` },
-    skill: { name: '일정 당기기', cd: 16, dur: 0.5, text: () => '앞의 게이트 줄 하나의 덧셈 칸(빨간 칸 포함)을 끝까지 올려요' },
+    passive: { name: '결재 서류', text: (lv) => `− · ÷ 게이트로 잃는 병사 −${pctOf(kitMod('cat-passive', 'gate.reduce', lv))}%` },
+    skill: { name: '일정 당기기', cd: 16, dur: 0.5, text: () => `앞의 게이트 줄 하나의 덧셈 칸(빨간 칸 포함)을 끝까지 올리고, 앞 ${kitHero('cat').actions[1].dist}m 길의 밟기 전 함정을 효과 없이 치워요` },
   },
   sprite: {
     name: '이슬', role: '방어', color: '#FF7A8A',
@@ -150,8 +161,8 @@ export const HEROES = {
     line: '버텨. 내가 당길게.',
     unlock: { type: 'clear', L: 65, text: '레벨 65를 깨면 합류' },
     num: { rope: [0.42, 0.5], pull: [0.5, 0.6] },
-    passive: { name: '밧줄', text: (lv) => `길의 것(톱날 · 벽 · 상자 · 독침 · 웅덩이 · 독안개 · 낙석 · 지뢰 · 불)에 잃는 병사 −${pc(hv('sprite', 'rope', lv))}%` },
-    skill: { name: '끌어올려', shout: '저기다. 뿌리야, 솟아라!', cd: 16, dur: 2, text: (lv) => `방금 잃은 병사의 ${pc(hv('sprite', 'pull', lv))}%를 바로 되돌리고, 2초 동안 길의 것에 잃는 병사가 없어요` },
+    passive: { name: '밧줄', text: (lv) => `길의 것(톱날 · 벽 · 드럼통 · 낙석 · 지뢰 · 불 · 독 웅덩이 · 독침)에 잃는 병사 −${pctOf(kitMod('sprite-passive', 'loss.reduce', lv))}%` },
+    skill: { name: '끌어올려', shout: '저기다. 뿌리야, 솟아라!', cd: 16, dur: 2, text: () => { const a = kitAbility('hero-sprite'); return `사거리 ${a.range.value}m, 밀집 지점 반경 ${a.shape.radius.value}m를 한 번 공격해요. 맞은 일반 적은 각각 ${kitEffect('root-snare-captain').duration.value}초 동안 움직이지 못하지만 공격은 할 수 있어요`; } },
   },
   newt: {
     name: '영차', role: '방어', color: '#FF8A3C',
@@ -159,8 +170,8 @@ export const HEROES = {
     line: '노동요 한 소절이면 다들 일어난다! 허허!',
     unlock: { type: 'clear', L: 80, text: '레벨 80을 깨면 합류' },
     num: { song: [0.5, 0.7], fire: [1.6, 1.9], cut: 0.5 },
-    passive: { name: '노동요', text: (lv) => `특수병이 쓰러지거나 떠날 일의 ${pc(hv('newt', 'song', lv))}%를 버텨요(호위 병사 손실 −)` },
-    skill: { name: '영차!', cd: 16, dur: 4, text: (lv) => `4초 동안 벽 · 보스에 잃는 병사 절반, 특수병 화력 ×${hv('newt', 'fire', lv).toFixed(2)}` },
+    passive: { name: '노동요', text: (lv) => `특수병이 쓰러지거나 떠날 일의 ${pctOf(kitMod('newt-passive', 'death.guard', lv))}%를 버텨요` },
+    skill: { name: '영차!', cd: 18, dur: 4, text: (lv) => `${kitHero('newt').actions[0].duration}초 동안 특수병과 영차 본인의 공격력 ×${kitMod('newt-work', 'attack.mul', lv).toFixed(2)}, 공격 속도 ×${kitMod('newt-work', 'attack.speed', lv).toFixed(2)}` },
   },
   puppy: {
     name: '짤랑', role: '운영', color: '#FF9FD0',
@@ -168,8 +179,8 @@ export const HEROES = {
     line: '흥정은 예술이에요, 단골님~',
     unlock: { type: 'clear', L: 115, text: '1회차 엔딩 뒤 합류' },
     num: { deal: [0.2, 0.3], sale: [0.08, 0.12], ahead: 22 },
-    passive: { name: '흥정', text: (lv) => `보급 상자 · 금테 상자 · 행운 길에서 얻는 병사 +${pc(hv('puppy', 'deal', lv))}%` },
-    skill: { name: '떨이 세일', cd: 16, dur: 0.5, text: (lv) => `앞 ${HEROES.puppy.num.ahead}m 길에 보급 상자 하나(병력의 ${pc(hv('puppy', 'sale', lv))}% — 흥정도 들어요)` },
+    passive: { name: '흥정', text: (lv) => `보급 상자에서 얻는 병사 +${pctOf(kitMod('puppy-passive', 'gain.mul', lv) - 1)}%` },
+    skill: { name: '떨이 세일', cd: 18, dur: 0.5, text: (lv) => `병사 ${kitHero('puppy').actions[0].nByLevel[kitLv(lv) - 1]}명이 즉시 합류해요` },
   },
 };
 /* 성 특성(STORY.md 4.4 — 대장일 때, 아홉 모두 같다): 3성 '첫 나팔' = 판 시작에 스킬 게이지 charge, 5성 '손발' = 스킬 대기 ×cd.
@@ -205,7 +216,7 @@ for (const F of Object.values(FINALS)) F.text = (n) => `무한모드에서 ${F.w
 /* 최종 화력 N이면 판의 화력 단계(dps의 1 + 0.05·단계)를 이만큼으로 — (1 + 0.05·F) × fire^N = 1 + 0.05·F' */
 export const finFireLv = (F, n) => (n > 0 ? ((1 + 0.05 * F) * Math.pow(FIN.fire, n) - 1) / 0.05 : F);
 /* 유효 레벨: Lv5까지는 레벨 그대로, 그 위는 줄어드는 폭으로(끝 9) — e(6) 5.8, e(7) 6.44, e(9) 7.36, e(11) 7.95.
-   수치(선형 보간)·스킬 쿨다운·나비의 보스전 한도가 모두 이 값을 쓴다: Lv5 너머로 선형 연장하면 쿨다운이 0 아래로, 회복 몫이 한계 위로 간다 */
+   수치(선형 보간)·스킬 쿨다운이 이 값을 쓴다: Lv5 너머로 선형 연장하면 쿨다운이 0 아래로, 회복 몫이 한계 위로 간다 */
 export function heroEff(lv) {
   const l = Math.max(1, +lv || 1);
   return l <= HERO_MAX_LV ? l : HERO_MAX_LV + 4 * (1 - Math.pow(0.8, l - HERO_MAX_LV));

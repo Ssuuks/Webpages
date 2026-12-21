@@ -13,7 +13,7 @@ import {walletPort,SUPPLY_EMPTY} from './game.js';
 export const UI_OWNER_COMMANDS=Object.freeze({
   M01:Object.freeze(['select-cycle']),
   M02:Object.freeze(['raise-upgrade','raise-final','raise-lead','raise-star','buy-pack','summon','give-pick',
-    'set-lead','toggle-support','buy-slot','set-ammo','set-gun']),
+    'set-lead','set-support','toggle-support','buy-slot','set-ammo','set-gun']),
   M03:Object.freeze(['recruit','gear','hire-unit','promote','train','craft-kit','equip-kit','build-facility',
     'repair-pay','auto','hire','direct-cons','sync-defense']),
   M05:Object.freeze(['buy-decor','dispatch','choose-research']),

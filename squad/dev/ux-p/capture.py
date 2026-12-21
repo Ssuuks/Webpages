@@ -23,12 +23,12 @@ out.mkdir(parents=True, exist_ok=True)
 variant_dir = Path(os.getenv("UXP_VARIANT_DIR", "squad/dev/ux-p/variants"))
 variants = sorted(variant_dir.glob("*.css")) if variant_dir.is_dir() else []
 # The review gallery publishes at most 60 PNGs (mobile-review.py already writes 16), so a capture
-# round writes one screen group: 3 sizes x 14 screens fits. Earlier groups stay in their own galleries.
+# round writes one screen group: 3 sizes x 10 screens fits next to the mobile-review set. Earlier groups stay in their own galleries.
 SCREEN_GROUPS = {
     "menus": ("landing", "settings", "log", "backup", "save", "levels", "card", "pause",
               "resume", "resume-drop", "hero", "tab-notice"),
-    "rest": ("landing", "settings", "levels", "vn", "battle", "pick", "result",
-             "village", "raid", "social", "admin", "vn-town", "operations"),
+    "rest": ("landing", "village", "village-resume", "training-status", "training-hero",
+             "training-upg", "social", "late-status", "late-hero", "late-upg"),
 }
 FOCUS = SCREEN_GROUPS[os.getenv("UXP_GROUP", "rest")]
 
@@ -38,6 +38,57 @@ PRIME = re.search(r'prime = """(.*?)"""', PRIME, re.S).group(1)
 PRIME_MORE = (PRIME.replace("async (last=1) =>", "async ([first,last]) =>", 1)
               .replace("for(let L=1;", "for(let L=first;", 1)
               .replace("if(last>=15&&", "if(first===1&&last>=15&&", 1))
+
+# Late save for layouts that must hold up to the C2 ending: the same owner fixture through the
+# whole of C1 (115 levels), scenes and join acknowledgements on the way, then the product's own
+# M02 commands buy the two remaining support slots, fill them and raise the leader.
+LATE = """async (last=115) => {
+  const {bootProductApp}=await import('/squad/assets/app/product.js');
+  const {sceneNow}=await import('/squad/assets/app/commands.js');
+  const {pendingAcquisitions}=await import('/squad/assets/br.js');
+  const {campaignFacts,campaignCtx,battleActive}=await import('/squad/tests/ar-a01/fixtures.mjs');
+  const app=await bootProductApp({locks:null,Channel:null});
+  const ok=(r,w)=>{if(!r.ok)throw Error(w+' '+JSON.stringify(r));};
+  let n=0;
+  const scenes=async()=>{
+    const r0=app.game().app.sceneRoute; if(r0)ok(await app.dispatch({type:'scene.route.ack',id:r0.id}),'route');
+    await app.dispatch({type:'scene.enqueue',where:{kind:'after'}});
+    for(let i=0;i<300;i++){
+      const id=sceneNow(app.catalog,app.game()).nextId; if(!id)break;
+      const sessionId='ux-late-'+(n++);
+      ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}),'start');
+      ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}),'finish');
+      const r=app.game().app.sceneRoute; if(r)ok(await app.dispatch({type:'scene.route.ack',id:r.id}),'ack');
+    }
+    for(const {token} of pendingAcquisitions(app.view()))
+      ok(await app.dispatch({type:'owner',owner:'N03',command:{type:'ack-acquisition',token,chooseLead:false}}),'acq');
+  };
+  for(let L=1;L<=last;L++){
+    const runId='ux-late-l'+L;
+    ok(await app.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',
+      active:battleActive(runId),day:{expectedDay:app.game().village.town.day}}),'launch '+L);
+    ok(await app.settle({runId,source:'campaign',payload:{type:'campaign',facts:campaignFacts(runId,{L,end:90,peak:120}),ctx:campaignCtx}}),'settle '+L);
+    if(L%5===0)await scenes();
+  }
+  await scenes();
+  // The C1 ending acknowledged (as the ending screen does) opens the post-ending support slots.
+  {const r=app.game().app.sceneRoute; if(r)ok(await app.dispatch({type:'scene.route.ack',id:r.id}),'route');}
+  ok(await app.dispatch({type:'scene.enqueue',where:{kind:'ending',cycle:1}}),'enqueue ending');
+  for(let i=0;i<20;i++){
+    const id=sceneNow(app.catalog,app.game()).nextId; if(!id)break;
+    const sessionId='ux-late-end-'+i;
+    ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}),'start end');
+    ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}),'finish end');
+    const r=app.game().app.sceneRoute; if(r)ok(await app.dispatch({type:'scene.route.ack',id:r.id}),'ack end');
+  }
+  ok(await app.dispatch({type:'campaign.ending',cycle:1}),'ending');
+  const M=c=>app.dispatch({type:'owner',owner:'M02',command:c});
+  ok(await M({type:'set-lead',id:'mate:mungchi'}),'lead');
+  ok(await M({type:'buy-slot'}),'slot'); ok(await M({type:'buy-slot'}),'slot');
+  for(const id of ['fox','bori','nabi'])ok(await M({type:'toggle-support',id:'mate:'+id}),'sup');
+  for(let i=0;i<6;i++)ok(await M({type:'raise-lead',id:'mate:mungchi'}),'raise');
+  for(const id of ['start','fire','coin'])for(let i=0;i<4;i++)await M({type:'raise-upgrade',id});
+}"""
 
 ALLOWED_NOTICES = {
     "난이도가 새로 맞춰졌어요": "알겠어요",
@@ -285,11 +336,31 @@ def scenario(browser, base, width, height, css=None):
         page.wait_for_timeout(600)
         clear_notices()
         shot("village", "#scrTown")
+        # 훈련소: the group opens its first tab (부대 현황 after SSD7, 영웅 편성 before), then 영웅 편성 and 부대 강화.
+        tap('#townFacilityList [data-group="training"]')
+        page.locator("#scrHero").wait_for(state="visible")
+        page.wait_for_timeout(500)
+        if page.locator('#scrHero [data-village-tab="status"]').count():
+            shot("training-status", "#scrHero")
+            tap('#scrHero [data-village-tab="hero"]')
+            page.locator('#scrHero [data-village-tab="hero"][aria-current="page"]').wait_for(timeout=4000)
+            page.wait_for_timeout(500)
+        shot("training-hero", "#scrHero")
+        if page.locator('#scrHero [data-village-tab="upg"]').count():
+            tap('#scrHero [data-village-tab="upg"]')
+            page.locator("#scrUpg").wait_for(state="visible")
+            page.wait_for_timeout(300)
+            shot("training-upg", "#scrUpg")
+            tap('#scrUpg [data-back="title"]')
+        else:
+            tap('#scrHero [data-back="title"]')
+        page.locator("#scrTown[data-static-village]").wait_for(state="visible")
+        clear_notices()
         for group, name, sel in (("social", "social", "#scrSocial"), ("administration", "admin", "#scrDeco")):
             # A historical before capture can still have the fourth group.
             if group == "administration" and not page.locator('[data-group="administration"]').count():
                 continue
-            tap(f'[data-group="{group}"]')
+            tap(f'#townFacilityList [data-group="{group}"]')
             page.locator(sel).wait_for(state="visible")
             page.wait_for_timeout(300)
             shot(name, sel)
@@ -306,10 +377,53 @@ def scenario(browser, base, width, height, css=None):
                 if not vn.is_visible():
                     break
                 page.locator('#storyVN [data-vn="next"]').tap()
-        tap('[data-group="operations"]')
+        tap('#townFacilityList [data-group="operations"]')
         page.locator("#scrLevels").wait_for(state="visible")
         shot("operations", "#scrLevels")
     step("village", village)
+
+    def village_resume():
+        # Same settled save: start the next sortie from the village, save-quit from pause,
+        # and capture the village holding a resumable run (resume tab / card).
+        clear_notices()
+        if visible("#scrLevels"):
+            tap("#levelsBack")  # the operations capture leaves 지역 선택 open over the village
+        page.locator("#scrTown[data-static-village]").wait_for(state="visible")
+        tap("#btnPlay")
+        for _ in range(160):
+            if page.evaluate("window.__squad?.mode") == "play":
+                break
+            if visible("#cardGo:not(.off)"):
+                tap("#cardGo")
+            elif visible('#storyVN [data-vn="next"]'):
+                page.locator('#storyVN [data-vn="next"]').first.tap(timeout=3000)
+            elif visible("#storySkip"):
+                tap("#storySkip")
+            elif visible("#joinConfirm"):
+                tap("#joinConfirm")
+            else:
+                page.wait_for_timeout(250)
+        page.wait_for_function("window.__squad?.mode === 'play'", timeout=5000)
+        page.wait_for_timeout(1200)
+        tap("#btnPause")
+        page.locator("#scrPause").wait_for(state="visible")
+        tap("#pSaveQuit")
+        page.wait_for_function("window.__squad?.mode === 'title'", timeout=8000)
+        clear_notices()
+        page.locator("#scrTown[data-static-village]").wait_for(state="visible")
+        page.locator("#resumeCard").wait_for(state="visible", timeout=6000)
+        page.wait_for_timeout(800)
+        clear_notices()  # a boot/difficulty notice can open after the return
+        try:
+            page.locator("#toast").wait_for(state="hidden", timeout=5000)
+        except PWTimeout:
+            pass
+        shot("village-resume", "#scrTown")
+        if visible("#resumeDrop"):
+            tap("#resumeDrop")  # give-up asks first; nothing is abandoned here
+            page.locator("#resumeConfirm").wait_for(state="visible")
+            shot("village-resume-drop", "#scrTown")
+    step("village-resume", village_resume)
     context.close()
 
     # Night raid: the first raid alert opens once L21 is reached (RAID_AT[0]+1), with the
@@ -343,6 +457,51 @@ def scenario(browser, base, width, height, css=None):
         page.wait_for_timeout(400)
         shot("raid", "#scrRaid")
     step("raid", raid)
+    context.close()
+
+    # Late save (whole of C1, three supports): training tabs as they look toward the C2 ending.
+    # 115 settled levels take minutes per viewport, so only the head page plays them (the
+    # before column shows 없음) and the job stays inside its time limit.
+    if base == before_url:
+        return shots, metrics
+    context = browser.new_context(viewport={"width": width, "height": height},
+                                  device_scale_factor=2, is_mobile=True, has_touch=True,
+                                  service_workers="block", reduced_motion="reduce")
+    page = new_page()
+
+    def late():
+        page.goto(base + "dev/ux-r/test-prime")
+        page.evaluate(LATE, 115)
+        page.goto(base, wait_until="domcontentloaded")
+        page.wait_for_function("window.__squad?.mode === 'landing'")
+        tap("#landingPlay")
+        for _ in range(160):
+            if visible("#scrTown[data-static-village]") and not visible("#storyVN"):
+                break
+            if visible('#storyVN [data-vn="next"]'):
+                page.locator('#storyVN [data-vn="next"]').first.tap(timeout=3000)
+            else:
+                clear_notices()
+                page.wait_for_timeout(250)
+        page.locator("#scrTown[data-static-village]").wait_for(state="visible")
+        clear_notices()
+        page.locator("#toast").wait_for(state="hidden", timeout=15000)   # a raid report from the fast-forward
+        tap('#townFacilityList [data-group="training"]')
+        page.locator("#scrHero").wait_for(state="visible")
+        page.wait_for_timeout(500)
+        page.locator("#toast").wait_for(state="hidden", timeout=15000)
+        if page.locator('#scrHero [data-village-tab="status"]').count():
+            shot("late-status", "#scrHero")
+            tap('#scrHero [data-village-tab="hero"]')
+            page.locator('#scrHero [data-village-tab="hero"][aria-current="page"]').wait_for(timeout=4000)
+            page.wait_for_timeout(500)
+        shot("late-hero", "#scrHero")
+        if page.locator('#scrHero [data-village-tab="upg"]').count():
+            tap('#scrHero [data-village-tab="upg"]')
+            page.locator("#scrUpg").wait_for(state="visible")
+            page.wait_for_timeout(300)
+            shot("late-upg", "#scrUpg")
+    step("late", late)
     context.close()
     return shots, metrics
 

@@ -55,6 +55,7 @@ export function legacyView(catalog,game,{freeze=false}={}){
   const w=walletPort(catalog,game.wallet),r=game.roster,p=game.progress,a=game.app;
   const d=narrativeProjection({progress:p,roster:r,defense:game.defense,village:game.village,
     relationship:game.relationship,scene:game.scene,wallet:w});
+  if(r.deck.positions)d.deck.positions=copy(r.deck.positions);
   d.v=defaults().v;
   guardStock(d.guard,w);   // M03 keeps no blueprint/kit counts: the screens read them from M04
   const lv=(k)=>r.upgrades[k];

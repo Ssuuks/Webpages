@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {villageGroups,villageMenus} from '../../assets/townview.js';
+import {villageGroups,villageMenus,recordTabs,recordTitle} from '../../assets/townview.js';
 import {UI_OWNER_COMMANDS} from '../../assets/app/commands.js';
 import {createGame,legacyView} from '../../assets/app/game.js';
 import {appCatalog} from '../../assets/app/catalog.js';
@@ -15,9 +15,10 @@ test('three stable village groups; unlock adds internal tabs only',()=>{
  const unlocked={settled:true,guardOpen:true,petOpen:true,endlessMapOpen:true};
  assert.deepEqual(ids(unlocked),ids({settled:true}));
  const tabs=(id,flags)=>groups(flags).find(x=>x.id===id).tabs.map(x=>x.id);
- assert.deepEqual(tabs('operations',{settled:true}),['levels','past','log']);
- assert.deepEqual(tabs('training',{settled:true}),['hero','upg','ammo']);
- assert.deepEqual(tabs('social',{settled:true}),['bond','daily']);
+ assert.deepEqual(tabs('operations',{settled:true}),['levels','past']);
+ assert.deepEqual(tabs('training',{settled:true}),['status','hero','upg','ammo']); // SSD7(#613): 부대 현황이 훈련소 첫 탭
+ assert.deepEqual(tabs('social',{settled:true}),['daily']);
+ assert.deepEqual(recordTabs.map(t=>t.id),['past','log']);
  assert.deepEqual(tabs('operations',unlocked).filter(x=>['guard','fort','pet'].includes(x)),['guard','fort','pet']);
  assert.deepEqual(tabs('operations',{settled:true,guardOpen:true}).slice(-2),['guard','fort']);
  assert.deepEqual(tabs('operations',{settled:true,petOpen:true}).slice(-1),['pet']);
@@ -32,4 +33,14 @@ test('player object placement is not an admissible product command or menu',()=>
  assert.doesNotMatch(source,/createTownWorld|createVD04TownWorld|createFirstCamp|world\.update|setOverview/);
  const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
  assert.doesNotMatch(html,/id="decoSlots"|id="decoPlaceTab"|id="townOverview"|id="btnTownDecor"|id="btnRoll"/);
+});
+
+test('record labels keep authored titles and resolve manuscript keys for the full catalog',()=>{
+ for(const def of appCatalog.list('narrative-scene')){
+   const title=def.data.title;
+   assert.doesNotMatch(recordTitle(title),/^[a-z0-9_]+$/);
+   if(/[가-힣]/.test(title))assert.equal(recordTitle(title),title);
+ }
+ assert.equal(recordTitle('br_mungchi_daily_02'),'뭉치 · 일상 대화 2');
+ assert.deepEqual(villageMenus({}, {settled:false}),[]);
 });

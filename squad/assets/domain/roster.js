@@ -105,12 +105,17 @@ export function validateRoster(c,s) {
 }
 function validRoster(c,s) {
   if (!shape(s,['members','upgrades','finals','deck','ownedSlots','gear','call','firstSignal'])||
-    !mapData(s.members)||!shape(s.deck,['lead','support'])||
+    !mapData(s.members)||(!shape(s.deck,['lead','support'])&&!shape(s.deck,['lead','support','positions']))||
     !shape(s.gear,['campaign','endless','gun'])||!mapData(s.firstSignal)||
     !shape(s.call,['pity','packDay','packCount'])||
     !shape(s.upgrades,upgradeIds)||!shape(s.finals,upgradeIds)) return false;
   if (![1,2,3].includes(s.ownedSlots)||!sequence(s.deck.support)||s.deck.support.length>3||
     new Set(s.deck.support).size!==s.deck.support.length||s.deck.support.includes(s.deck.lead)) return false;
+  if(owns(s.deck,'positions')) {
+    const positions=s.deck.positions;
+    if(!sequence(positions)||positions.length!==s.deck.support.length||
+      positions.some((slot,i)=>!isCount(slot)||slot>=s.ownedSlots||(i>0&&slot<=positions[i-1])))return false;
+  }
   for(const [id,m] of Object.entries(s.members)) {
     if(!member(c,id)||!shape(m,['level','star','resonance'])||u(m.level)<1||m.level>99||u(m.star)<1||m.star>5) return false;
     u(m.resonance); if(m.star<5&&m.resonance!==0) return false;
@@ -161,6 +166,22 @@ function validTape(command) {
   catch(e) { if(e instanceof ValidationError)return false;throw e; }
   for(const x of command.draws) if(rand(cursor)!==x)return false;
   return snapshotRng(cursor).rs===command.after.rs;
+}
+
+// 전투·정산에는 기존의 밀집 배열을 전달한다. 중간에 빈 칸이 있을 때만 실제 칸 번호를 저장한다.
+function supportSlots(deck) {
+  const slots=[null,null,null];
+  deck.support.forEach((id,i)=>{slots[deck.positions?.[i]??i]=id;});
+  return slots;
+}
+function writeSlots(deck,slots) {
+  deck.support=slots.filter(Boolean);
+  const positions=slots.flatMap((id,i)=>id?[i]:[]);
+  if(positions.some((slot,i)=>slot!==i))deck.positions=positions;
+  else delete deck.positions;
+}
+function removeSupport(deck,id) {
+  if(deck.support.includes(id))writeSlots(deck,supportSlots(deck).map(x=>x===id?null:x));
 }
 
 const grantSources=Object.freeze({'battle-settlement':'boss',dispatch:'signal','other-approved':'signal'});
@@ -214,7 +235,7 @@ export function reduceRoster(c,state,f,command,wallet,{revision}={}) {
       const first=ordered(c).find(x=>x.data.lead&&next.members[x.id])?.id;
       if(first&&!f.away.includes(first)) {
         next.deck.lead=first;
-        next.deck.support=next.deck.support.filter(x=>x!==first);
+        removeSupport(next.deck,first);
       }
     }
     break;
@@ -291,16 +312,35 @@ export function reduceRoster(c,state,f,command,wallet,{revision}={}) {
   case 'set-lead':
     if(!m?.lead||!own)return err('UNOWNED');
     if(f.away.includes(id))return err('AWAY');
-    next.deck.lead=id;next.deck.support=next.deck.support.filter(x=>x!==id);break;
+    next.deck.lead=id;removeSupport(next.deck,id);break;
+  case 'set-support': {
+    const {slot,previous}=command, slots=supportSlots(next.deck);
+    if(!supportsOpen(f))return err('LOCKED');
+    const capacity=supportSlotCount(c,state,f);
+    if(!isCount(slot)||slot>=capacity)return err('INVALID_SLOT');
+    if(slots[slot]!==previous)return err('STALE_SLOT');
+    if(id!==null) {
+      if(!m?.support||!own)return err('UNOWNED');
+      if(next.deck.lead===id)return err('ALREADY_LEADING');
+      if(f.away.includes(id))return err('AWAY');
+      if(slots.includes(id))return err('ALREADY_SUPPORTING');
+    } else if(!previous)return err('INVALID_SLOT');
+    next.ownedSlots=capacity;
+    slots[slot]=id;
+    writeSlots(next.deck,slots);
+    break;
+  }
   case 'toggle-support': {
     if(!m?.support||!own)return err('UNOWNED');
     if(next.deck.lead===id)return err('ALREADY_LEADING');
-    const pos=next.deck.support.indexOf(id);
-    if(pos>=0){next.deck.support.splice(pos,1);break;}
+    if(next.deck.support.includes(id)){removeSupport(next.deck,id);break;}
     if(!supportsOpen(f))return err('LOCKED');
     if(f.away.includes(id))return err('AWAY');
     if(next.deck.support.length>=supportSlotCount(c,state,f))return err('FULL');
-    next.deck.support.push(id);break;
+    const slots=supportSlots(next.deck);
+    slots[slots.indexOf(null)]=id;
+    writeSlots(next.deck,slots);
+    break;
   }
   case 'buy-slot': {
     if(!supportsOpen(f))return err('LOCKED');

@@ -1,11 +1,13 @@
 /* Static village illustration + unlocked functional menus. No map engine,
    object placement, camera, geometry or new progress state. */
 import { prog } from './store.js';
-import { BUILDINGS, townPopInfo, townDay, townDots, anyDot, nextStage, rescueOf, rescueTarget, dayPhase } from './town.js';
+import { BUILDINGS, townPopInfo, townDay, townDots, anyDot, nextStage, townStageInfo, rescueOf, rescueTarget, dayPhase } from './town.js';
 import { campInfo } from './bond.js';
 import { sendDot } from './send.js';
 import { labOpen } from './lab.js';
 import { boardOpen } from './fieldview.js';
+import { biomeOf, MATES } from './roster.js';
+import { P01_END } from './c1.js';
 
 /* '다음 단계' 한 줄 */
 export function nextText(d) {
@@ -26,25 +28,42 @@ export function rescueLine(d, cycle, L) {
 }
 
 
+// 제목이 원고 키인 장면에만 마을 기록용 이름을 붙인다.
+const recordNames={
+  prologue:'프롤로그',p01_ep2:'휴게소 앞',p01_ep3:'보건소 앞의 표지판',
+  p01_boss:'대왕 우락이',dawn1_1:'대왕 우락이와의 결전 후',p01_settlement:'첫 마을 정착',
+  raid_form:'수비대 결성',dawn1_2:'기지에 찾아온 여명',
+};
+export function recordTitle(title){
+  const match=/^(?:br_([a-z]+)_(bond|daily|camp|discover|join)|join_([a-z]+))(?:_(\d+))?$/.exec(title);
+  if(!match)return recordNames[title]??title;
+  const [,mate,kind='join',joined,n]=match;
+  const label={bond:'인연',daily:'일상 대화',camp:'특별 대화',discover:'첫 만남',join:'합류'}[kind];
+  return (MATES[mate||joined]?.name??'동료')+' · '+label+(n?' '+Number(n):'');
+}
+
 // One navigation inventory: three stable groups; unlocked tabs derive from existing rules.
+export const recordTabs = [
+  {id:'past',name:'지난 이야기',opens:'past',screen:'scrPast'},
+  {id:'log',name:'전투 기록',opens:'log',screen:'scrLog'},
+];
 export function villageGroups(d, flags = {}) {
   if (!flags.settled) return [];
   const tab=(id,name,screen)=>({id,name,opens:id,screen});
   const groups=[
-    {id:'operations',name:'작전본부',tabs:[tab('levels','지역 선택','scrLevels'),tab('past','지난 이야기','scrPast'),tab('log','전투 기록','scrLog')]},
-    {id:'training',name:'훈련소',tabs:[tab('hero','영웅·편성','scrHero'),{...tab('upg','병력·화력·보급','scrUpg'),only:''},{...tab('ammo','탄종','scrUpg'),only:'ammo',opens:'upg'}]},
-    {id:'social',name:'모닥불',tabs:[tab('bond','인연','scrSocial'),tab('daily','일상','scrSocial')]},
+    {id:'operations',name:'작전본부',tabs:[tab('levels','지역 선택','scrLevels'),{...recordTabs[0],name:'기록'}]},
+    {id:'training',name:'훈련소',tabs:[tab('status','부대 현황','scrHero'),tab('hero','영웅 편성','scrHero'),{...tab('upg','부대 강화','scrUpg'),only:''},{...tab('ammo','탄종','scrUpg'),only:'ammo',opens:'upg'}]},
+    {id:'social',name:'모닥불',tabs:[tab('daily','대화','scrSocial')]},
   ];
-  const [ops,training,social]=groups;
+  const [ops,training]=groups;
   if(boardOpen(d))ops.tabs.push(tab('quests','의뢰','scrQuests'));
   if(flags.endlessMapOpen)ops.tabs.push(tab('dawn','원정','scrDawn'));
   if(labOpen(d))training.tabs.push(tab('lab','연구','scrLab'));
-  if(campInfo(d).open)social.tabs.push(tab('campfire','특별 대화','scrSocial'));
   if(flags.guardOpen)ops.tabs.push(tab('guard','수비대','scrGuard'),tab('fort','방어 시설','scrFort'));
   if(flags.petOpen)ops.tabs.push(tab('pet','호출·파견','scrPet'));
   return groups;
 }
-export const villageMenus=(d,flags)=>villageGroups(d,flags).flatMap(g=>g.tabs);
+export const villageMenus=(d,flags)=>villageGroups(d,flags).flatMap(g=>g.tabs.flatMap(t=>t.id==='past'?recordTabs:[t]));
 export function createTownView({ root, host, onOpen, onNewsClose }) {
   const $=id=>root.querySelector('#'+id);
   const firstReturn=$('townFirstReturn'), news=$('townNews'), newsText=$('townNewsText'), newsClose=$('townNewsClose');
@@ -60,13 +79,17 @@ export function createTownView({ root, host, onOpen, onNewsClose }) {
   $('townMenuClose').addEventListener('click',()=>selectMenu(false,true));
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen){e.stopPropagation();selectMenu(false,true);}});
   $('btnTownMates').addEventListener('click',()=>onOpen(BUILDINGS.find(b=>b.id==='lodge')));
+  // SSD7 home: same openers as the group tabs (existing openBuilding checks unlocks).
+  for(const [id,opens] of [['btnTownLevels','levels'],['btnTownGear','hero'],['btnTownLog','past'],['btnTownDefense','guard']])
+    $(id).addEventListener('click',()=>onOpen({opens}));
   newsClose.addEventListener('click',()=>{news.hidden=true;if(onNewsClose?.())newsClose.focus({preventScroll:true});else $('btnPlay').focus({preventScroll:true});});
   function render(d,flags={}){
     settled=!!flags.settled;
     host.hidden=!settled;
     root.toggleAttribute('data-static-village',settled);
+    root.dataset.tier=settled?townStageInfo(d).tier:'tent';
     root.dataset.phase=dayPhase(d).id;
-    $('townStage').textContent=settled?'마을':'정착 전';
+    $('townStage').textContent=settled?biomeOf(P01_END).name:'정착 전'; // 첫 정착지(P01 끝 지역) 이름
     $('townPop').textContent='주민 '+townPopInfo(d).total+'명';
     $('townDay').textContent=(townDay(d)+1)+'일째 · '+dayPhase(d).name;
     const dots=townDots(d,flags);
@@ -81,7 +104,9 @@ export function createTownView({ root, host, onOpen, onNewsClose }) {
       menuKey=key;list.replaceChildren();
       for(const group of groups){
         const b=document.createElement('button');b.type='button';b.className='btn small town-service-button';
-        b.dataset.group=group.id;b.textContent=group.name;
+        b.dataset.group=group.id;
+        const icon=document.createElement('i');icon.className='town-nav-icon';icon.setAttribute('aria-hidden','true');
+        b.append(icon,group.name);
         b.classList.toggle('novel',groupDot(group));
         b.addEventListener('click',()=>onOpen({group:group.id}));
         list.append(b);
@@ -89,6 +114,8 @@ export function createTownView({ root, host, onOpen, onNewsClose }) {
     }
     $('btnFacilities').hidden=true;$('btnTownGuard').hidden=true;$('btnTownCamp').hidden=true;
     $('btnTownMates').hidden=settled;
+    $('btnTownDefense').hidden=!(settled&&flags.guardOpen);
+    $('btnTownDefense').classList.toggle('novel',!!(dots.guard||dots.fort));
     selectMenu(menuOpen);
     return anyDot(dots);
   }
