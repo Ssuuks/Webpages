@@ -745,17 +745,17 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrLog .sheet .ssd-scroll .row #logClear{grid-column:auto}
 
 /* 밤 행렬 · 수비대 · 방어 시설 */
-:is(#scrRaid,#scrGuard,#scrFort).screen:not([hidden]){
+:is(#scrRaid,#scrGuard,#scrFort,#scrLevels).screen:not([hidden]){
   padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));
   background:#061324a6;color:#edf5ff
 }
-:is(#scrRaid,#scrGuard,#scrFort).screen>.sheet{
+:is(#scrRaid,#scrGuard,#scrFort,#scrLevels).screen>.sheet{
   display:flex;flex-direction:column;overflow:hidden;width:min(100%,440px);height:100%;max-height:850px;
   padding:12px;gap:8px;border-radius:15px;border:1px solid #577695;
   background:linear-gradient(155deg,#1c334e,#0d1d34 64%);font-family:var(--ui-system-font);word-break:keep-all;overflow-wrap:anywhere
 }
-:is(#scrRaid,#scrGuard,#scrFort) .sheet>:not(.ld-list){flex:none}
-:is(#scrRaid,#scrGuard,#scrFort) .ssd-scroll>div{padding:3px}
+:is(#scrRaid,#scrGuard,#scrFort,#scrLevels) .sheet>:not(.ld-list){flex:none}
+:is(#scrRaid,#scrGuard,#scrFort,#scrLevels) .ssd-scroll>div{padding:3px}
 #scrRaid .sheet .raid-banner-art{margin:-12px -12px 0;min-height:clamp(75px,13dvh,118px);padding:0 10px}
 #scrRaid .raid-banner-copy{padding:8px 60px 9px 0}
 #scrRaid .raid-banner-copy h2{font:800 23px/1.2 var(--ui-system-font);color:#ffe099;margin:4px 0 0}
@@ -797,14 +797,14 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 .defense-sheet .gd-bp{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .defense-sheet .gd-bp span{padding:8px;font-size:13px;border-radius:7px}
 .defense-sheet .gd-bp span.on::before{content:'✓ '}
-:is(#scrGuard,#scrFort) .village-tabs{display:block;margin:0;padding:0}
-:is(#scrGuard,#scrFort) .village-tabs[hidden],:is(#scrGuard,#scrFort) .village-tabs :is(b,.village-home){display:none}
-:is(#scrGuard,#scrFort) .village-tab-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
-:is(#scrGuard,#scrFort) .village-tab-list button.btn.small[type]{
+:is(#scrGuard,#scrFort,#scrLevels) .village-tabs{display:block;margin:0;padding:0}
+:is(#scrGuard,#scrFort,#scrLevels) .village-tabs[hidden],:is(#scrGuard,#scrFort,#scrLevels) .village-tabs :is(b,.village-home){display:none}
+:is(#scrGuard,#scrFort,#scrLevels) .village-tab-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+:is(#scrGuard,#scrFort,#scrLevels) .village-tab-list button.btn.small[type]{
   min-width:0;min-height:44px;padding:0;background:#102039;border:0;border-radius:6px;box-shadow:none;
   font:650 13px/1.25 var(--ui-system-font);color:#c7d9ed;outline:0
 }
-:is(#scrGuard,#scrFort) .village-tab-list button.btn.small[aria-current="page"]{background:#33435b;color:#ffdf91;box-shadow:inset 0 -3px #ffda83}
+:is(#scrGuard,#scrFort,#scrLevels) .village-tab-list button.btn.small[aria-current="page"]{background:#33435b;color:#ffdf91;box-shadow:inset 0 -3px #ffda83}
 #ftBody .upg>:is(.muted,.defense-status){grid-column:1/-1;justify-self:start;margin:0}
 #ftBody [data-section="repair"] .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 #ftBody .row2 button.btn{min-height:58px;min-width:0;border-radius:8px;box-shadow:none;border:1px solid #587897;
@@ -813,3 +813,47 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
   background:linear-gradient(110deg,#ffe3a5,#e7b969);color:#352415;border-color:#f9e1aa}
 #ftBody .row2 button:disabled{background:#102039;color:#b0bfd2;opacity:1}
 .defense-sheet .gd-sec .muted{margin-top:6px}
+/* 지역 선택 */
+#scrLevels.screen>.sheet>h2{display:flex;align-items:center;gap:6px;margin:0;padding:0;min-height:44px;
+  font:800 21px/1.2 var(--ui-system-font);color:#ffdf91;background:none;border:0}
+#scrLevels.screen>.sheet>h2::after{display:none}
+#scrLevels .map-jumps,#scrLevels .map-tools{display:flex;gap:6px}
+#scrLevels .map-tools:not(:has(button:not([hidden]))),#scrLevels .map-jumps[hidden]{display:none}
+#scrLevels .village-tab-list{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}
+#scrLevels.screen>.sheet :is(.map-tools button,.map-jumps>*,#mapStars,#levelsBack){
+  padding:4px 9px;min-height:44px;min-width:0;border:1px solid #486889;background:#1c3554;
+  color:#e1eeff;box-shadow:none;border-radius:8px;font:700 14px/1.25 var(--ui-system-font);text-shadow:none}
+#scrLevels.screen>.sheet #levelsBack::before{display:none}
+#scrLevels.screen>.sheet #mapStars{color:#ffdb87;background:#102039}
+#scrLevels.screen>.sheet #mapCurrent{color:#ffdf91;border-color:#b89761}
+#scrLevels .map-tools button,#mapChapter{flex:1}
+#scrLevels #levelGrid{padding:0;gap:5px}
+#scrLevels #levelGrid .ux-region{margin:4px 0;min-height:clamp(55px,9dvh,80px)}
+#scrLevels #levelGrid .lv{min-height:52px}
+#scrLevels #levelGrid .lv.cur{background:linear-gradient(145deg,#ffdf9a,#cc984c);color:#2f1b0a}
+#scrLevels #levelGrid .lv.cur .st{color:#472906}
+#resourceHint.above::before{top:auto;bottom:-6px;transform:translateX(-50%) rotate(225deg)}
+#scrLevels.screen>.sheet>.village-tabs>.village-tab-list>button.map-tab[type]{
+  min-height:44px;
+  border:0;border-image:none;border-radius:6px;background:#102039;box-shadow:none;color:#d6e6fa;min-width:0;
+  font:650 13px/1.3 var(--ui-system-font);text-shadow:none;outline:0;padding:0;white-space:normal
+}
+#scrLevels.screen>.sheet>.village-tabs>.village-tab-list>button.map-tab[aria-current="page"]{
+  background:#33435b;color:#ffdf91;box-shadow:inset 0 -3px #ffda83
+}
+#scrLevels .map-tools .camp-roster{margin:0;width:auto}
+#scrCard.screen>.card{display:flex;flex-direction:column;align-items:stretch;overflow:hidden;gap:7px}
+#scrCard .card>:not(.ld-list){flex:none}
+#scrCard .card>.ld-list{flex:0 1 auto;min-height:0}
+#briefScroll>div{display:grid;gap:6px;padding:3px 6px}
+#briefScroll>div>:empty{display:none}
+#scrCard .ux-card-banner{min-height:clamp(94px,18dvh,154px)}
+#scrCard .card>.ld-list{display:flex;flex-direction:column}
+#briefScroll{height:auto;min-height:0;touch-action:pan-y}
+#briefScroll>div{justify-items:center}
+#scrCard #cardHero>span{min-width:0;display:grid;gap:2px}
+#cardHero>span b{font:700 15px/1.2 var(--ui-system-font)}
+#cardHero>span small{font:500 13px/1.3 var(--ui-system-font);color:#d5e8ff;word-break:keep-all}
+#scrLevels.screen[data-root]>.sheet{height:auto;max-height:100%}
+#scrLevels[data-root] .ld-list{display:flex;flex-direction:column;flex:0 1 auto}
+#scrLevels[data-root] #mapScroll{height:auto;min-height:0}

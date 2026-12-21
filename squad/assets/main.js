@@ -443,16 +443,15 @@ function closeResourceHint() {
   $('resourceHint').hidden = true;
 }
 document.addEventListener('click', (event) => {
-  const button = event.target.closest('button[data-resource]');
+  const button = event.target.closest('button[data-resource],#mapHelp');
   const same = button === resourceButton;
   closeResourceHint();
   if (!button || same) return;
   const key = button.dataset.resource;
-  const [name, description] = resourceHelp[key];
-  const amount = key === 'stars' ? totalStars(data) : data[key];
+  const [name, description] = resourceHelp[key] ?? ['난이도 표시','불꽃 하나는 어려움, 두 개는 매우 어려움이에요. 쉼은 쉬어 가는 판이에요.'];
   const hint = $('resourceHint');
   const title = document.createElement('strong');
-  title.textContent = name + ' ' + amount.toLocaleString('ko-KR');
+  title.textContent = key ? name + ' ' + (key === 'stars' ? totalStars(data) : data[key]).toLocaleString('ko-KR') : name;
   hint.replaceChildren(title, description);
   hint.hidden = false;
   resourceButton = button;
@@ -461,7 +460,9 @@ document.addEventListener('click', (event) => {
   const center = rect.left + rect.width / 2;
   const left = Math.max(8, Math.min(innerWidth - hint.offsetWidth - 8, center - hint.offsetWidth / 2));
   hint.style.left = left + 'px';
-  hint.style.top = (rect.bottom + 7) + 'px';
+  const above = rect.bottom + hint.offsetHeight + 7 > innerHeight && rect.top > hint.offsetHeight + 7;
+  hint.classList.toggle('above',above);
+  hint.style.top = (above ? rect.top-hint.offsetHeight-7 : rect.bottom+7) + 'px';
   hint.style.setProperty('--tip-x', (center - left) + 'px');
 }, true);
 window.addEventListener('resize', closeResourceHint);
@@ -559,9 +560,9 @@ function show(id) {
   if (mode !== 'play') { clearTimeout(arenaSpeechT); $('arenaSpeech').hidden = true; }   // 9-U2: 판 화면을 떠나면 경기장 말풍선을 거둔다
   townView.setActive(id === 'scrTown');
   renderVillageTabs(id, townSceneVisible);
-  const scrollId={scrResult:'resScroll',scrRaidRes:'rrScroll',scrPick:'pickScroll',scrRaid:'rdScroll',scrGuard:'gdScroll',scrFort:'ftScroll',scrSet:'setScroll',scrBackup:'bkScroll',scrNotes:'notesScroll'}[id];
+  const scrollId={scrCard:'briefScroll',scrLevels:'mapScroll',scrResult:'resScroll',scrRaidRes:'rrScroll',scrPick:'pickScroll',scrRaid:'rdScroll',scrGuard:'gdScroll',scrFort:'ftScroll',scrSet:'setScroll',scrBackup:'bkScroll',scrNotes:'notesScroll'}[id];
   if(scrollId){
-    if(id==='scrBackup'||id==='scrNotes')$(scrollId).scrollTop=0;
+    if(id==='scrBackup'||id==='scrNotes'||id==='scrCard')$(scrollId).scrollTop=0;
     trainingView.track($(scrollId));
   }
   $('hud').dataset.battle = s?.mode === 'raid' ? 'raid' : '';
@@ -841,7 +842,7 @@ async function talkToVisitor(id) {
   if(!opened&&news.length)showTownNews();
   return { ok: true, line:'오늘 이야기를 나눴어요.', skipSpeak:opened, ...(r.value?.outcome || {}), news };
 }
-function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; renderLevels(); show('scrLevels'); armHistory(); }
+function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; renderLevels(); show('scrLevels'); jumpToLevel(); armHistory(); }
 let heroTab = 'hero';
 function openHero(tab = 'hero', id = data.deck.lead, details = false, slot) { sfx.click(); mode = 'hero'; heroTab = tab; heroPickFromCard = false; matesView.setView(id); trainingView.setView(id, details, slot); renderHero(); show('scrHero'); armHistory(); }
 function openUpg(only = '') { if (presettled()) { sfx.deny(); toast('첫 마을 정착 뒤에 강화할 수 있어요'); return; } sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
@@ -889,13 +890,13 @@ function renderVillageTabs(id,inTown) {
   // SSD7 훈련소 틀은 영웅·강화 화면만(연구소는 아직 시안이 없어 기존 모양 + 마을 HOME)
   const ssdFrame=group.id==='training'&&(id==='scrHero'||id==='scrUpg');
   for(const tab of group.tabs){
-    const btn=document.createElement('button');btn.type='button';btn.className=records?'record-tab':ssdFrame?'ssd-tab':'btn small';
+    const btn=document.createElement('button');btn.type='button';btn.className=records?'record-tab':id==='scrLevels'?'map-tab':ssdFrame?'ssd-tab':'btn small';
     btn.dataset.villageTab=tab.id;btn.textContent=tab.name;
     btn.setAttribute('aria-current',tab.id===active?'page':'false');
     btn.addEventListener('click',()=>openBuilding(tab));tabs.append(btn);
   }
   nav.append(tabs);
-  const home=document.createElement('button');home.type='button';home.className='btn small village-home';home.textContent='마을 HOME';home.hidden=ssdFrame||records;
+  const home=document.createElement('button');home.type='button';home.className='btn small village-home';home.textContent='마을 HOME';home.hidden=ssdFrame||records||id==='scrLevels';
   home.addEventListener('click',()=>goTitle(true));if(!records)nav.append(home);
   screen.dataset.villageGroup=group.id;
   if(records)return;
@@ -1441,7 +1442,7 @@ function showStoryNote() {
   markTip('story');
   // 단계 2: 새 플레이어는 프롤로그 장면이 대신한다. 이미 진행한 저장은 지난 장면을 본 것으로 치고 이 안내만 한 번
   if (!((data.plays | 0) > 0 || data.maxL > 1)) return false;
-  notice('마을과 이야기가 생겼어요', '구한 사람이 마을 사람이 되고, 길 위의 이야기가 이어져요. 지난 장면은 본 것으로 쳤어요 — 본부(레벨 선택)의 ‘지난 이야기’에서 다시 볼 수 있어요.', [{ label: '알겠어요', primary: true }]);
+  notice('마을과 이야기가 생겼어요', '구한 사람이 마을 사람이 되고, 길 위의 이야기가 이어져요. 지난 장면은 본 것으로 쳤어요 — 마을에 정착한 뒤 작전본부의 ‘기록’에서 다시 볼 수 있어요.', [{ label: '알겠어요', primary: true }]);
   return true;
 }
 /* 엔드게임이 생긴 것을 기존 플레이어(아직 엔딩 전)에게 한 번 알린다 */
@@ -1676,16 +1677,36 @@ function maybeNudge() {
 
 /* ---------- 레벨 선택 ---------- */
 let levelsCycle = 1;   // 레벨 화면이 보여 주는 회차(지난 회차의 별 채우기)
+function jumpToLevel(chapter) {
+  const scroll=$('mapScroll');
+  const target=chapter ?? $('levelGrid').querySelector('.cur');
+  if(!target)return;
+  const offset=target.getBoundingClientRect().top-scroll.getBoundingClientRect().top;
+  scroll.scrollTop+=offset-(chapter ? 6 : (scroll.clientHeight-target.offsetHeight)/2);
+}
+on('mapCurrent',()=>{ sfx.click(); jumpToLevel(); });
+$('mapChapter').addEventListener('change',event=>{
+  const chapter=$('levelGrid').querySelectorAll('.ux-region')[event.target.selectedIndex-1];
+  event.target.selectedIndex=0;
+  if(chapter){ sfx.click(); jumpToLevel(chapter); }
+});
 function renderLevels() {
   const root = presettled() && mode === 'title';
   $('scrLevels').toggleAttribute('data-root', root);
   $('levelsBack').dataset.back = root ? 'landing' : 'title';
-  $('levelsBack').textContent = root ? '타이틀로' : '닫기';
+  $('levelsBack').textContent = root ? '타이틀로' : '마을로';
   $('mapSettlement').hidden = !root || !settlementPending();
-  $('btnPast').hidden = presettled();
   $('scrLevels').querySelector('.camp-roster').hidden = presettled() && heroCount(data) === 0;
   const grid = $('levelGrid');
   grid.textContent = '';
+  const jump=$('mapChapter');
+  const prompt=document.createElement('option');
+  prompt.textContent='장 바로가기';
+  prompt.disabled=true;
+  prompt.selected=true;
+  jump.replaceChildren(prompt);
+  $('mapStars').textContent='★ '+totalStars(data);
+  $('mapStars').setAttribute('aria-label','전체 별 '+totalStars(data)+'개 · 설명');
   const tc = topCycle();
   levelsCycle = Math.max(1, Math.min(tc, levelsCycle));
   const P = prog(data, levelsCycle);
@@ -1703,6 +1724,9 @@ function renderLevels() {
       head.dataset.uxRegion = String(worldOf(L));
       head.textContent = `${worldOf(L)+1}장 · ${biomeOf(L).name}`;
       grid.appendChild(head);
+      const option=document.createElement('option');
+      option.textContent=head.textContent;
+      jump.appendChild(option);
     }
     const b = document.createElement('button');
     b.className = 'lv';
@@ -1724,6 +1748,10 @@ function renderLevels() {
     b.addEventListener('click', () => { sfx.click(); tryStart(L, { cycle: cyc, back: 'levels' }); });
     grid.appendChild(b);
   }
+  $('mapHelp').hidden = !hasTags() || top < 5;
+  $('mapJumps').hidden=worldOf(top)===0;
+  $('mapCurrent').hidden=!grid.querySelector('.cur');
+  $('mapCurrent').textContent='현재 '+P.cur;
 }
 
 /* ---------- 강화 ---------- */
@@ -2745,7 +2773,16 @@ function cardChip(hero, pet, heroOk) {
   chip.hidden = !any;
   if (!any) return;
   if (hero) chip.appendChild(formationFaceEl(hero.id, 1));
-  chip.append(parts.length ? ` 출격 정비: ${parts.join(' · ')} ▸` : '출격 정비 ▸');
+  const summary=document.createElement('span');
+  const heading=document.createElement('b');
+  heading.textContent='출격 정비 ▸';
+  summary.append(heading);
+  if(parts.length){
+    const detail=document.createElement('small');
+    detail.textContent=parts.join(' · ');
+    summary.append(detail);
+  }
+  chip.append(summary);
 }
 function backToCard() {
   mode = 'card';
@@ -5259,8 +5296,8 @@ function releaseWake() {
 /* ---------- 버튼 ---------- */
 function on(id, fn) { $(id).addEventListener('click', (e) => { unlock(); fn(e); }); }
 on('btnPlay', () => { if (settlementPending()) { if (!modalOpen()) afterStory(goTitle); return; } tryStart(curProg().cur); });
-on('cycPrev', () => { sfx.click(); levelsCycle--; renderLevels(); });
-on('cycNext', () => { sfx.click(); levelsCycle++; renderLevels(); });
+on('cycPrev', () => { sfx.click(); levelsCycle--; renderLevels(); $('mapScroll').scrollTop=0; });
+on('cycNext', () => { sfx.click(); levelsCycle++; renderLevels(); $('mapScroll').scrollTop=0; });
 on('btnEndless', () => { if (!modalOpen() && endlessMapOpen()) fieldView.openDawn(); });
 on('pickReroll', () => rerollPick());
 on('endNext', () => { sfx.click(); mode = 'title'; startCycle(endingCycle + 1); });
@@ -5293,7 +5330,6 @@ function openVillagePast(back){
   $('pastHeading').textContent=presettled()?'지난 이야기':'마을 기록';
   story.openPast();
 }
-on('btnPast', () => openVillagePast('levels'));
 on('btnNotes', () => { sfx.click(); mode = 'notes'; renderNotes(); show('scrNotes'); armHistory(); });
 on('landingPlay', () => { sfx.click(); enterGame(); });
 function openLandingSettings(saveOnly) {

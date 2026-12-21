@@ -991,12 +991,19 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrLevels" class="screen dim" hidden>
   <div class="sheet">
-    <h2>출격 · 지역 선택 <button id="levelsBack" class="back" data-back="title" data-focus>닫기</button></h2>
-    <div id="mapResumeSlot"></div>
+    <h2>지역 선택 <button id="mapStars" aria-controls="resourceHint" type="button" data-resource="stars" aria-expanded="false"></button><button id="levelsBack" class="back" data-back="title" data-focus>닫기</button></h2>
     <button id="mapSettlement" class="btn primary" hidden>이야기 계속</button>
     <div id="cycBar" class="cyc-bar" hidden><button id="cycPrev" class="btn small" aria-label="앞 회차">◀</button><b id="cycName"></b><button id="cycNext" class="btn small" aria-label="다음 회차">▶</button></div>
-    <div class="row story-row"><button id="btnPast" class="btn small">지난 이야기</button></div>
-    <button class="btn camp-roster" type="button">동료 · 편성</button><div id="levelGrid"></div>
+    <div class="map-jumps" id="mapJumps">
+      <select id="mapChapter" aria-label="장 바로가기"></select>
+      <button id="mapCurrent" type="button">현재 위치</button>
+    </div>
+    <div class="ld-window ld-list"><div class="ssd-scroll" id="mapScroll"><div>
+      <div id="mapResumeSlot"></div>
+      <div id="levelGrid"></div>
+    </div></div></div>
+    <div class="map-tools"><button type="button" id="mapHelp" aria-expanded="false" aria-controls="resourceHint">난이도 안내</button>
+      <button class="camp-roster" type="button">동료 · 편성</button></div>
   </div>
 </section>
 
@@ -1156,6 +1163,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <div class="big" id="cardL">1</div>
       <div class="region" id="cardRegion"></div>
     </div>
+    <div class="ld-window ld-list"><div class="ssd-scroll" id="briefScroll"><div>
     <div class="card-story" id="cardStory" hidden></div>
     <div class="card-tag" id="cardTag" hidden></div>
     <div class="rescue" id="cardRescue" hidden></div>
@@ -1164,6 +1172,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <div class="boss-line" id="cardBoss"></div>
     <div class="goal" id="cardGoal"></div>
     <div class="unit-tip" id="cardUnit" hidden></div>
+    </div></div></div>
     <button class="card-hero" id="cardHero" hidden></button>
     <button class="btn primary card-go off" id="cardGo">출격!</button>
     <button class="btn small" id="cardQuestBack" data-back="title" hidden>돌아가기</button>
