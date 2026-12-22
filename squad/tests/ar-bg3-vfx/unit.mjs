@@ -146,3 +146,20 @@ test('HD3 hero basics reuse real projectile / non-projectile categories',async()
   assert.equal(binding.shotAge('hero',3),Infinity,'a bow must not use powder muzzle/casing');
   assert.equal(binding.launchBlend(3,3),1);
 });
+
+test('body tracer begins at an actual visible muzzle and rejoins the untouched projected line',async()=>{
+  const {bodyTracerOrigin,bodyTracerPoint}=await import('../../assets/render.js');
+  const anchors=Object.freeze([Object.freeze({x:20,y:95,t:0}),Object.freeze({x:80,y:92,t:1})]);
+  const left=bodyTracerOrigin(anchors,3,103,11,10,true);
+  assert.equal(left.rank,0);
+  assert.deepEqual(bodyTracerPoint(left,3,103,11,10),{x:20,y:94,blend:1});
+  assert.deepEqual(bodyTracerPoint(left,3,103,16,10),{x:3,y:103,blend:0});
+  const right=bodyTracerOrigin(anchors,105,103,11,10,true);
+  assert.equal(right.rank,1);
+  assert.deepEqual(bodyTracerPoint(right,105,103,11,10),{x:80,y:91,blend:1});
+  const far=bodyTracerOrigin(anchors,105,40,60,5,false);
+  assert.deepEqual(bodyTracerPoint(far,105,40,60,5),{x:105,y:40,blend:0});
+  const missing=bodyTracerOrigin([],105,103,11,10,true);
+  assert.deepEqual(bodyTracerPoint(missing,105,103,11,10),{x:105,y:103,blend:0});
+  assert.equal(missing.rank,0);
+});
