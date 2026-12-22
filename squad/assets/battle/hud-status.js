@@ -165,7 +165,7 @@ const HUD_EDGE=8,HINT_TOP=124,HINT_RISE=64;
 // Include its ready/nope motion and the label below the button in the reserved box.
 const centerIn=(x,width,right)=>Math.min(right-width/2,Math.max(HUD_EDGE+width/2,x));
 
-export function mountBossStatus(root,icon,skillButton){
+export function mountBossStatus(root,icon,skillButton,skillModeButton){
   root.classList.add('live-hud-boss-near');
   let key='', sizing=null;
   return (s,anchor,intro=false)=>{
@@ -187,12 +187,12 @@ export function mountBossStatus(root,icon,skillButton){
     let x=anchor.x;
     if(skillButton){
       const {innerWidth:w,innerHeight:h}=root.ownerDocument.defaultView;
-      const hidden=skillButton.hidden,extra=!!skillButton.querySelector?.('.live-hud-level-effect:not([hidden])'),sig=JSON.stringify([w,h,hidden,next,extra]);
+      const hidden=skillButton.hidden,extra=!!skillButton.querySelector?.('.live-hud-level-effect:not([hidden])'),sig=JSON.stringify([w,h,hidden,next,extra,skillModeButton&&!skillModeButton.hidden]);
       if(sizing?.sig!==sig||!sizing.width){
         const full=w-2*HUD_EDGE;
         root.style.maxWidth=full+'px';
-        const labels=skillButton.querySelectorAll?.('#skillMode,#skillLbl,.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])')??[];
-        const rects=Array.from(labels,e=>e.getBoundingClientRect());
+        const labels=[...(skillButton.querySelectorAll?.('#skillLbl,.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])')??[]),...(skillModeButton&&!skillModeButton.hidden?[skillModeButton]:[])];
+        const rects=labels.map(e=>e.getBoundingClientRect());
         const left=Math.min(skillButton.offsetLeft,...rects.map(r=>r.left));
         const right=hidden?w-HUD_EDGE:Math.max(2*HUD_EDGE,left-12);
         const half=hidden?0:skillButton.offsetHeight/2;

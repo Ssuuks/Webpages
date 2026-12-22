@@ -123,7 +123,7 @@ const renderer = createProductBattleRenderer(cvs,{legacy:graphicsQuery.get('batt
 renderer.setBossBand(bossBand);
 renderer.setLiveHud(true);
 const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale),$('skillFace'));
-const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale),$('skillBtn'));
+const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale),$('skillBtn'),$('skillMode'));
 /* 조작 계산은 CSS 픽셀 기준(렌더러 버퍼 크기와 무관) */
 const scr = () => renderer.screen || renderer.view;
 
@@ -361,6 +361,8 @@ window.addEventListener('keydown', (e) => {
   unlock();
   if (guideHold && mode === 'play') { if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space' || e.key === 'Escape') { e.preventDefault(); closeGuide(); } return; }   // 안내 멈춤: 확인으로만 넘어간다
   if (mode === 'pick') { pickKey(e); return; }
+  // Focused mode button keeps its native Space/Enter click, never a manual cast.
+  if (e.target===$('skillMode') && (e.key===' '||e.code==='Space'||e.key==='Enter'))return;
   if (LEFT(e)) { keys.left = true; if (mode === 'play') { markInput(); e.preventDefault(); } }
   else if (RIGHT(e)) { keys.right = true; if (mode === 'play') { markInput(); e.preventDefault(); } }
   else if (SKILL(e) && mode === 'play') { pressSkill(); e.preventDefault(); }
@@ -616,6 +618,8 @@ function show(id) {
   if(mode!=='play')clearStageStartNotice();
   const touch = mode === 'play';
   $('skillBtn').hidden = !(touch && s && s.hero);
+  $('skillMode').hidden=$('skillBtn').hidden;
+  syncSkillMode();
   syncSkillAvoidRect();
   syncFormationHudTop();
   if (!touch) $('tip').hidden = true;
@@ -5121,7 +5125,25 @@ function setSkillFace() {
   }
 }
 let skillState = '', skillSeconds = 0, skillAuto = false, skillDuration = 0, skillHeroId = '';
-let spKey = 0;
+let spKey = 0,skillModeBusy=false;
+function syncSkillMode(){
+  const toggle=$('skillMode'),auto=!!data.set.autoSkill;
+  $('skillModeText').textContent=auto?'자동':'수동';
+  toggle.setAttribute('aria-pressed',String(auto));
+  toggle.disabled=skillModeBusy;
+}
+async function toggleSkillMode(){
+  if(skillModeBusy||mode!=='play'||!s?.hero||guideHold||modalOpen())return;
+  skillModeBusy=true;syncSkillMode();
+  let result;
+  try {result=await act({type:'app.settings',key:'autoSkill',value:!data.set.autoSkill});}
+  finally {
+    skillModeBusy=false;syncSkillMode();updateHeroUi();
+    const label=$('pauseSkill')?.querySelector?.('strong');if(label)label.textContent=data.set.autoSkill?'자동':'수동';
+    if(mode==='set')renderSet();
+  }
+  if(result?.ok)sfx.click();else if(!result?.storage){sfx.deny();if(result?.why)toast(result.why);}
+}
 function updateHeroUi() {
   const btn = $('skillBtn');
   const h = s && s.hero;
@@ -5146,9 +5168,9 @@ function updateHeroUi() {
     btn.classList.toggle('ready', st === 'ready' && !auto);
     btn.classList.toggle('active', st === 'active');
     btn.classList.toggle('auto',auto);
-    $('skillMode').textContent=`${auto?'자동':'수동'} · ${label}`;
+    syncSkillMode();
     $('skillLbl').textContent=name;
-    btn.title = `${name} · ${label} (자동 발동 설정은 일시정지 메뉴)`;
+    btn.title = name;
     btn.setAttribute('aria-label',`${name} · ${auto?'자동':'수동'} · ${label}`);
   }
 }
@@ -5463,8 +5485,9 @@ function syncSkillAvoidRect() {
   const button=$('skillBtn');
   if(button.hidden){renderer.setSkillAvoidRect(null);return;}
   const r=button.getBoundingClientRect(),c=cvs.getBoundingClientRect();
-  const labels=[...button.querySelectorAll('.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])')].map(el=>el.getBoundingClientRect());
-  renderer.setSkillAvoidRect({left:Math.min(r.left,...labels.map(x=>x.left))-c.left,top:r.top-c.top,
+  const toggle=$('skillMode');
+  const labels=[...button.querySelectorAll('#skillLbl,.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])'),...(!toggle.hidden?[toggle]:[])].map(el=>el.getBoundingClientRect());
+  renderer.setSkillAvoidRect({left:Math.min(r.left,...labels.map(x=>x.left))-c.left,top:Math.min(r.top,...labels.map(x=>x.top))-c.top,
     right:Math.max(r.right,...labels.map(x=>x.right))-c.left,bottom:Math.max(r.bottom,...labels.map(x=>x.bottom))-c.top});
 }
 function syncFormationHudTop() {
@@ -5580,6 +5603,7 @@ for (const b of document.querySelectorAll('[data-back]')) {
   });
 }
 on('btnPause', () => { sfx.click(); pause(); });   // 3택 1 중에도 눌린다(카드 화면은 카드 밖을 눌러도 가로막지 않는다)
+on('skillMode', e => {e.stopPropagation();toggleSkillMode();});
 on('skillBtn', () => pressSkill());
 function pressSkill() {
   if (mode !== 'play') return;
