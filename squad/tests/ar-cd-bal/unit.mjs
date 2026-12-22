@@ -241,3 +241,22 @@ test('으뜸 knockback: captain passive, skill and support raise the chance with
   const g=p.session.growth();assert.equal(g.role,'defense');assert.ok(g.bonusPct>=5);
   assert.ok(JSON.stringify(p.checkpoint().battle.l2).includes('l2effect:ally-knockback-lv5"'),'the Lv5 id is the one installed');
 });
+
+// 2026-12-22: V3 firepower and the #643 boss HP table meet in one place (C1_BOSS_HP / C02_BOSS_HP). Played, not computed:
+// the boss shows its own fight, a player who moves wins, and a formation that never moves loses.
+import {runBossStage} from '../../tools/boss-duel-check.mjs';
+test('V3 region bosses and kings past L35 stay a fight: the act shows, moving wins, standing still loses',()=>{
+  for(const [chapter,L,min,max] of [[1,40,20,50],[1,55,25,50],[1,60,15,40],[1,75,22,45],[1,80,15,36],[2,15,15,36],[2,55,18,42],[2,70,20,50]]){
+    const at=(chapter===2?'C02 L':'L')+L,moving=runBossStage(content,L,{chapter,bot:'person1'}),still=runBossStage(content,L,{chapter,bot:'still'});
+    assert.equal(moving.outcome,'won',at);assert.ok(moving.seconds>=min&&moving.seconds<=max,at+' '+moving.seconds+' s');
+    assert.ok(moving.acts>=3,at+' acts '+moving.acts);
+    if(!moving.boss.startsWith('lava'))assert.ok(moving.exposed>=1,at+' opening'); // the lava boss opens only when a thrown drum bursts next to it
+    assert.equal(still.outcome,'lost',at+' standing still');
+  }
+});
+test('V3 midbosses last long enough to act, and average formations reach the ones that V3 had cut off',()=>{
+  for(const [chapter,L] of [[1,47],[1,63],[1,69],[1,81],[2,12],[2,38],[2,45],[2,60]]){
+    const at=(chapter===2?'C02 L':'L')+L,r=runBossStage(content,L,{chapter,bot:'person1'});
+    assert.equal(r.outcome,'won',at);assert.ok(r.acts>=1&&r.seconds>=8&&r.seconds<=24,at+' '+r.seconds+' s, acts '+r.acts);
+  }
+});

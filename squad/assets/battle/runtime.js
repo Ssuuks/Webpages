@@ -14,6 +14,7 @@ import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemp
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
+import { verifyDuel } from './boss-duel.js';
 import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
@@ -248,8 +249,6 @@ function admitConfig(c, content) {
     !(m.kind==='endless' && m.win==='none' ||
       m.kind==='campaign' && m.win==='boss' && growthV3Stage(m.level,m.cycle??1))))
     bad('config.mode.growthV3', 'chapter 1–2 campaign or endless with fixed stage reference required');
-  if (m.bossReference !== undefined && (m.growthV3 === undefined || m.kind !== 'campaign' || !Number.isSafeInteger(m.bossReference) || m.bossReference < 1 || m.bossReference > 1000000))
-    bad('config.mode.bossReference', 'V3 campaign with positive integer boss reference troops');
   if (m.spitLead !== undefined && (m.spitLead!==true || !['campaign','endless'].includes(m.kind)))
     bad('config.mode.spitLead','new campaign and endless only');
   if (m.growthV3 !== undefined && l.hero) {
@@ -318,12 +317,10 @@ function runtime(cfg, content, st0, l20, ports) {
   const sqDef = initialSquad(cfg, content);
   // CD-BAL: V3 never makes foes/props/gates tankier than their authored values (GROWTH_ENCOUNTER_MAX). A stage whose reference is far above
   // its starting troops (P01 L13: 20 → 2,249) otherwise leaves the linear-N body ~9× weaker than legacy in its early fights.
-  // Boss HP and stagger read their own reference when the mode gives one (campaign: the troops that reach the boss); never below the road's.
-  const bossHpScale = () => cfg.mode.bossReference === undefined ? encounterHpScale : Math.max(encounterHpScale, BA.growthEncounterScale(content, cfg.mode.bossReference, defOf(content,cfg.squad,'bsquad').weapon));
   const encounterHpScale = cfg.mode.growthV3 === undefined ? 1 : Math.min(BA.GROWTH_ENCOUNTER_MAX, BA.growthEncounterScale(content, cfg.mode.growthV3, defOf(content,cfg.squad,'bsquad').weapon));
   const nsOf = id => id.slice(0, id.indexOf(':'));
   const ctx = {
-    get st() { return S.st; }, get l2() { return S.l2; }, cfg, content, sqDef, encounterHpScale, bossHpScale: bossHpScale(),
+    get st() { return S.st; }, get l2() { return S.l2; }, cfg, content, sqDef, encounterHpScale,
     /** Current segment StageSpec: config.stage until beginSegment{stage} replaces it (saved in field.stage). */
     get stage() { return S.st.field.stage ?? cfg.stage; },
     def: id => content.battle.require(nsOf(id), id).data,
@@ -1042,7 +1039,7 @@ function runtime(cfg, content, st0, l20, ports) {
     }),
     activeModifiers:()=>deepFreeze(clone(S.st.mods)),
     view: () => buildView(S.st, S.l2, content, sqDef.start,
-      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0, ctx.kit, ctx.stage.star3Troops, ctx.bossHpScale, cfg.mode.growthV3!==undefined&&growthPace(cfg.mode.kind), cfg.mode.troopPromotion===true, crowdNow(), skillGain()),
+      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0, ctx.kit, ctx.stage.star3Troops, encounterHpScale, cfg.mode.growthV3!==undefined&&growthPace(cfg.mode.kind), cfg.mode.troopPromotion===true, crowdNow(), skillGain()),
     cues: () => freezeCues(cues),
     facts: () => facts_(),
     growth: () => Object.freeze(growthFacts(S.st.growth, S.st.squad, S.st.forces.hero?.def, growthPace(cfg.mode.kind), crowdNow())),
@@ -1331,10 +1328,11 @@ function runtime(cfg, content, st0, l20, ports) {
       const slots = boss.phase === 0 ? d.slots : d.phases[boss.phase - 1].slots;
       need(canonical(boss.slots) === canonical(Object.fromEntries(slots.map(x => [x.role, x.ability]))), 'foes.boss.slots', 'slots differ from the boss phase');
       need(Array.isArray(boss.pats) && boss.pats.length === d.patterns.length, 'foes.boss.pats', 'pattern clocks');
-      for (const t of boss.tele) need(Object.values(boss.slots).includes(t.ability) && d.patterns[t.pat]?.role === t.role && t.kind === (d.patterns[t.pat].kind ?? 'strike'), 'foes.boss.tele', 'telegraph ability not installed');
+      for (const t of boss.tele) need(Object.values(boss.slots).includes(t.ability) && d.patterns[t.pat]?.role === t.role && (t.kind === (d.patterns[t.pat].kind ?? 'strike') || (d.patterns[t.pat].kind === 'combo' && ['lane', 'light', 'charge'].includes(t.kind))), 'foes.boss.tele', 'telegraph ability not installed');
+      verifyDuel(need, d, boss, c.t);
       need(boss.rep === null || (!!d.patterns[boss.rep.pat]?.repeat && Number.isSafeInteger(boss.rep.left) && boss.rep.left >= 1), 'foes.boss.rep', 'repeat');
       need(Number.isFinite(boss.gapT), 'foes.boss.gapT', 'gap clock');
-      need(Number.isFinite(boss.acc) && boss.acc >= 0 && (!d.stagger ? boss.acc === 0 : boss.acc < BE.bossStaggerNeed(d,ctx.stage.star3Troops,ctx.bossHpScale,boss.tele.some(t=>t.kind==='charge'))) && Number.isFinite(boss.stun) && boss.stun <= c.t + (d.stagger?.time ?? 0) + 1e-9, 'foes.boss.stagger', 'stagger state');
+      need(Number.isFinite(boss.acc) && boss.acc >= 0 && (!d.stagger ? boss.acc === 0 : boss.acc < Math.max(boss.duel?.need ?? 0, BE.bossStaggerNeed(d,ctx.stage.star3Troops,encounterHpScale,boss.tele.some(t=>t.kind==='charge')))) && Number.isFinite(boss.stun) && boss.stun <= c.t + (d.stagger?.time ?? 0) + 1e-9, 'foes.boss.stagger', 'stagger state');
       if(d.move?.sweep){
         const q=boss.sweep;
         need(q && [-1,1].includes(q.dir) && Number.isFinite(q.next) && q.next<=c.t+.25+1e-9 &&
@@ -1348,7 +1346,8 @@ function runtime(cfg, content, st0, l20, ports) {
         linked(boss, 'boss', 'foes.boss');
         // The boss holds still while a telegraph is pending: the drawn origin is the judged origin.
         const be = l2.entity(boss.l2);
-        for (const t of boss.tele) need(t.ox === be.x && t.oz === be.z, 'foes.boss.tele', 'telegraph origin differs from the boss position');
+        // Combo lanes start at the lane, not at the body.
+        for (const t of boss.tele) if (t.kind !== 'lane' && t.kind !== 'light' && t.kind !== 'pounce') need(t.ox === be.x && t.oz === be.z, 'foes.boss.tele', 'telegraph origin differs from the boss position');
       } else need(!boss.tele.length && boss.rep === null, 'foes.boss', 'a downed boss keeps no telegraph');
     }
     // deferred / diagnostics

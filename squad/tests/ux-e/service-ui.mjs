@@ -88,7 +88,13 @@ test('mate leader cannot support itself; growth, lineup and dispatch use committ
  view.setView('b');view.renderHouse();button(root,'지원으로 함께 (0/2)').click();
  p.resolve({ok:false,why:'편성 실패'});await flush();await flush();assert.ok(p.messages.includes('편성 실패'));assert.ok(!button(root,'지원으로 함께 (0/2)').disabled);
  button(root,'지원으로 함께 (0/2)').click();d.deck.sup=['b'];p.resolve({ok:true});await flush();await flush();assert.ok(button(root,'지원에서 빼기'));
- view.renderRadio();const board=get('sendBoard');const land=()=>walk(board).find(e=>e.className==='send-land');
+ view.setRadio('locked-hero');view.renderRadio();
+ assert.equal(get('petList').childElementCount,3);
+ assert.equal(get('petDetail').dataset.mate,'a');
+ assert.doesNotMatch(walk(get('petDetail')).map(e=>e.textContent).join(' '),/locked-hero|레벨 30을 깨면 합류/);
+ const oddsText=()=>walk(get('petEgg')).map(e=>e.textContent).join(' ');
+ assert.match(oddsText(),/호출 대상마다 33.3%/);
+ const board=get('sendBoard');const land=()=>walk(board).find(e=>e.className==='send-land');
  const send=land();send.click();send.click();assert.equal(p.calls.filter(c=>c.type==='dispatch').length,1);assert.deepEqual(p.calls.at(-1),{type:'dispatch',id:'mate:c',to:0});assert.ok(land().disabled);
  d.send=[{id:'c',to:0,left:3}];p.resolve({ok:true});await flush();await flush();
  assert.ok(walk(board).some(e=>e.textContent.includes('파견 중 1/2칸')));assert.ok(!land());
@@ -97,6 +103,14 @@ test('mate leader cannot support itself; growth, lineup and dispatch use committ
  view.setView('locked-hero');view.renderHouse();
  assert.equal(get('heroList').childElementCount,4);
  assert.equal(get('heroDetail').dataset.mate,'locked-hero');
+ view.setRadio('locked-hero');view.renderRadio();
+ assert.equal(get('petList').childElementCount,4);
+ assert.equal(get('petDetail').dataset.mate,'locked-hero');
+ d.mates={};view.renderRadio();
+ assert.equal(get('petList').childElementCount,0);
+ assert.equal(get('petDetail').dataset.mate,undefined);
+ assert.match(walk(get('petDetail')).map(e=>e.textContent).join(' '),/아직 합류한 동료가 없어요/);
+ assert.match(oddsText(),/호출 대상마다 33.3%/);
 });
 
 test('SSD7 sortie choices and deck slots never expose unjoined heroes',()=>{

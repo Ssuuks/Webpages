@@ -1,4 +1,5 @@
 import {activeSweepZones} from './foes.js';
+import {duelView} from './boss-duel.js';
 import { activeTroopPromotion, growthFacts } from './growth.js';
 import {DT} from '../kernel/contracts.js';
 
@@ -22,7 +23,7 @@ const FLAME_ABILITIES = new Set(['l2ability:ally-special-flame','l2ability:ally-
 /** A telegraph draws the judgement shape of the ability it will fire (same data the resolution reads, CD-E03 §6.10).
  *  Boss strike/charge: shape at the fixed point from the fixed origin (ox/oz). Summon: a marker only (no damage shape). */
 export function telegraphShape(content, t) {
-  const base = { source: t.source ?? 'boss', ...(Number.isInteger(t.pat) ? { pat: t.pat } : {}), kind: t.kind ?? 'strike', x: t.x, z: t.z, ox: t.ox, oz: t.oz, dx: t.dx, dz: t.dz, at: t.at, judgeAt: t.judgeAt ?? t.at };
+  const base = { source: t.source ?? 'boss', ...(Number.isInteger(t.pat) ? { pat: t.pat } : {}), kind: t.kind ?? 'strike', x: t.x, z: t.z, ox: t.ox, oz: t.oz, dx: t.dx, dz: t.dz, at: t.at, judgeAt: t.judgeAt ?? t.at, ...(t.hideAt ? { hideAt: t.hideAt } : {}) };
   if (!t.ability || t.kind === 'summon') return { ...base, shape: t.kind === 'summon' ? 'marker' : t.shape ?? 'marker', length: t.length };
   const sh = content.l2.require('l2ability', t.ability).data.shape;
   return { ...base, shape: sh.kind, radius: len(sh.radius), length: len(sh.length), width: len(sh.width), angle: sh.angleDeg };
@@ -41,7 +42,7 @@ function fieldTelegraphs(st, ctxDef) {
   return out;
 }
 // growthPace: false without V3, else the mode's growth pace (growth.js GROWTH_PACE).
-export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops, bossHpScale=1, growthPace=false, troopPromotion=false, crowd=null, skillGain=0) {
+export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops, encounterHpScale=1, growthPace=false, troopPromotion=false, crowd=null, skillGain=0) {
   const promotion=activeTroopPromotion(st.growth,st.clock.tick);
   const bodies = [], byId=new Map();
   const b = st.foes.boss, moving=new Set(st.foes.active.map(f=>f.l2));
@@ -103,7 +104,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     // Thief drain per add cell ('row:cell' -> drained amount; the cell applies floor(value - drained)).
     drain: { ...st.field.drain },
     boss: be ? {depth:def(b.def).phases[b.phase-1]?.depth??def(b.def).depth,def:b.def,id:b.id,x:be.x,z:be.z,hp:be.hp,maxHp:be.maxHp,speed:be.moveSpeed,down:b.down, phase:b.phase, patternRoles:def(b.def).patterns.map(p=>p.role),
-      chargeInterrupt:!b.down&&def(b.def).stagger?.contactOnly&&b.tele.some(x=>x.kind==='charge')?{damage:b.acc,need:chargeInterruptNeed(def(b.def),star3Troops,bossHpScale)}:null, staggerUntil:b.stun > st.clock.t ? b.stun : null } : null,
+      chargeInterrupt:!b.down&&def(b.def).stagger?.contactOnly&&b.tele.some(x=>x.kind==='charge')?{damage:b.acc,need:chargeInterruptNeed(def(b.def),star3Troops,encounterHpScale)}:null, staggerUntil:b.stun > st.clock.t ? b.stun : null, ...(b.duel ? { look: def(b.def).look ?? null, duel: duelView(st, l2, def, b) } : {}) } : null,
     ...(flameZones.length ? { flameZones } : {}),
     spitFlights:l2.pendingFixedImpacts('l2ability:c-spit').map(p=>({
       ...p, radius:len(content.l2.require('l2ability','l2ability:c-spit').data.shape.radius),

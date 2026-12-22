@@ -78,3 +78,10 @@ export const PRE_C02_ROSTER_IDENTITY=Object.freeze({
   rulesVersion:1,catalogHash:'8158e52b',
   catalogDigest:'571a4d80394bae4045448a3c4840909267bacace289ede0d5150dd46e6effa70',
 });
+
+// Exact v2.121.1/2 predecessor before the accepted Puppy recruitment retiming.
+// Keep the whole verified envelope, including already joined Puppy membership.
+export const PRE_PUPPY_RETIMING_IDENTITY=Object.freeze({
+  rulesVersion:1,catalogHash:'72b00271',
+  catalogDigest:'71803a50e0b36f1a3c9cc1f696f3b92cae9ccc0596ace8c9ad94daa8c2541a14',
+});

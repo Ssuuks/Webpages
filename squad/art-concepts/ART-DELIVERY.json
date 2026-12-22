@@ -2173,8 +2173,8 @@
         "source:squad/lore/SCENARIO.md#후반-메인-시나리오"
       ],
       "owner": "A2",
-      "status": "HOLD",
-      "notes": "빙수 정체 확인·생환·교대; 상세 미정; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님."
+      "status": "READY",
+      "notes": "빙수 정체 확인·생환·교대; 상세 미정; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님. 사용자 시안 승인 뒤 자리 4번에 등록."
     },
     {
       "demandId": "demand.portrait.bingsu.recovery.neutral",
@@ -2272,8 +2272,8 @@
         "source:squad/lore/SCENARIO.md#후반-메인-시나리오"
       ],
       "owner": "A2",
-      "status": "HOLD",
-      "notes": "둘만의 마지막 퍼레이드; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님."
+      "status": "READY",
+      "notes": "둘만의 마지막 퍼레이드; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님. 사용자 시안 승인 뒤 자리 9번에 등록."
     },
     {
       "demandId": "demand.prop.c2-p06.memorial",
@@ -5966,6 +5966,135 @@
       "owner": "VD",
       "status": "READY",
       "notes": "모래 고개 B안 사용자 승인, 전체 프레임 유지."
+    },
+    {
+      "demandId": "demand.background.vn.p04-memorial-clean",
+      "assetKey": "background.vn.p04-memorial-clean",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p04-memorial-clean",
+      "refs": [
+        "scene:dawn1_4",
+        "scene:c1p04_ep8",
+        "source:squad/work/base-remaster/vn-art-slots.json"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "균사가 걷힌 추모비. 장면 연결은 vn-art-slots.json을 따른다."
+    },
+    {
+      "demandId": "demand.fullbody.urak.vn.human",
+      "assetKey": "fullbody.urak.vn.human",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "urak",
+      "refs": [
+        "scene:c02p01_meal",
+        "source:squad/work/base-remaster/vn-art-slots.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "사람으로 돌아온 우락이 전신. 장면 연결은 vn-art-slots.json을 따른다."
+    },
+    {
+      "demandId": "demand.scene.c02-p01-driver-rescue.cg.main",
+      "assetKey": "scene.c02-p01-driver-rescue.cg.main",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "c02-p01-driver-rescue",
+      "refs": [
+        "scene:dawn2_1",
+        "source:squad/work/base-remaster/vn-art-slots.json"
+      ],
+      "owner": "A2",
+      "status": "READY",
+      "notes": "우락이 구조. 장면 연결은 vn-art-slots.json을 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-infirmary",
+      "assetKey": "background.vn.town-infirmary",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-infirmary",
+      "refs": [
+        "scene:dawn2_2",
+        "source:squad/work/base-remaster/vn-art-slots.json"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "마을 보건소 안. 장면 연결은 vn-art-slots.json을 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.c02-p06-rift",
+      "assetKey": "background.vn.c02-p06-rift",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "c02-p06-rift",
+      "refs": [
+        "scene:c02p01_crossing",
+        "source:squad/work/base-remaster/vn-art-slots.json"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "놀이공원의 틈. 장면 연결은 vn-art-slots.json을 따른다."
+    },
+    {
+      "demandId": "demand.scene.c02-p03-sister-memorial.cg.main",
+      "assetKey": "scene.c02-p03-sister-memorial.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "c02-p03-sister-memorial",
+      "refs": [
+        "scene:c02p03_memorial",
+        "source:squad/work/base-remaster/vn-art-slots.json"
+      ],
+      "owner": "A2",
+      "status": "READY",
+      "notes": "비석 앞의 이슬과 보리. 장면 연결은 vn-art-slots.json을 따른다."
+    },
+    {
+      "demandId": "demand.scene.c02-p06-last-parade.cg.main",
+      "assetKey": "scene.c02-p06-last-parade.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "c02-p06-last-parade",
+      "refs": [
+        "scene:parade",
+        "source:squad/work/base-remaster/vn-art-slots.json"
+      ],
+      "owner": "A2",
+      "status": "READY",
+      "notes": "마지막 퍼레이드 꽃수레. 장면 연결은 vn-art-slots.json을 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.c02-p06-exit-morning",
+      "assetKey": "background.vn.c02-p06-exit-morning",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "background",
+      "subjectId": "c02-p06-exit-morning",
+      "refs": [
+        "scene:ending2",
+        "source:squad/work/base-remaster/vn-art-slots.json"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "아침이 온 공원 출구. 장면 연결은 vn-art-slots.json을 따른다."
     }
   ],
   "assets": [
@@ -7849,7 +7978,7 @@
       }
     },
     {
-      "assetId": "fullbody.penguin.vn.pose.happy.76e45df95cb5",
+      "assetId": "fullbody.penguin.vn.pose.happy.2d8625728490",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
@@ -7860,9 +7989,9 @@
       "file": {
         "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-happy-v01.webp",
         "mime": "image/webp",
-        "bytes": 184242,
-        "sha256": "76e45df95cb546273f5568e2423261499327ddd31a8e7b1d63936518243a888c",
-        "gitBlobSha": "a3734993c44a4575e2412cc7bca905dce2de7cb5",
+        "bytes": 167822,
+        "sha256": "2d8625728490c3a5a77357bca6bec32a14b5f23fb35534c0e8412c9aed97736c",
+        "gitBlobSha": "6d0886534144f2e2eafe18b3070d281ad76f62b2",
         "width": 1024,
         "height": 1536
       },
@@ -31516,6 +31645,724 @@
         ],
         "approvalRef": "squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
       }
+    },
+    {
+      "assetId": "ap-vn.bg.p04-memorial-clean.611315dbae28",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/vn-art-slots.json",
+        "recordId": "slot 1",
+        "commit": "dbd8f67802142da3f681e92a7623cacfd411c534"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p04-memorial-clean.webp",
+        "mime": "image/webp",
+        "bytes": 499872,
+        "sha256": "611315dbae28e7984496dd2f19e45bf6cc5305e17afe5c0d3446e04827f53248",
+        "gitBlobSha": "115b962e8b46bfc74ed3b145109fbcf2d9a4f6f2",
+        "width": 1672,
+        "height": 940
+      },
+      "semantic": {
+        "subjectId": "p04-memorial-clean",
+        "regionId": "C1-P04"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/640"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/vn-art-slots.json",
+            "recordId": "slot 1",
+            "commit": "dbd8f67802142da3f681e92a7623cacfd411c534"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+      }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.pose.happy.13d7dd792aa3",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+        "recordId": "slots.happy",
+        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 886752,
+        "sha256": "13d7dd792aa3d8d1ab2691527b8e9ba5192ecdce97cc99993999a697e05b01e6",
+        "gitBlobSha": "2f7780dbc7b1330365d4f1322626deab7473b413",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-pose",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01.webp",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01.webp",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01-standard.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.pose.sad.a8f3884d0696",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+        "recordId": "slots.sad",
+        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 725274,
+        "sha256": "a8f3884d06968ab0a14b040eead6256014fbf02fd12843b9dbac6fbc74ea42f6",
+        "gitBlobSha": "159a17df30e8f3480f9483927951fa7edcd61864",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-pose",
+        "expression": "sad",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01.webp",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01.webp",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01-standard.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.pose.serious.42a4f043ea16",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+        "recordId": "slots.serious",
+        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 908512,
+        "sha256": "42a4f043ea162b3bf53a47dcd7c281450daf1f979ff6c8030492fa3c94ab5854",
+        "gitBlobSha": "3173f87a80d83082379353b9165c51a18c982ece",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-pose",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01.webp",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01.webp",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01-standard.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.pose.signature.6a49c13060d9",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+        "recordId": "slots.signature",
+        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 787360,
+        "sha256": "6a49c13060d993aa3d01a06cb7d12b4883d2cb228420265e9825f7113ca95eb6",
+        "gitBlobSha": "4496d0b6de70ee44fcd1d102d6e42d5272573fa6",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-pose",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01.webp",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01.webp",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01-standard.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.c02-p01-driver-rescue.e08e10e0bb20",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/vn-art-slots.json",
+        "recordId": "slot 3",
+        "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+      },
+      "file": {
+        "path": "squad/assets/town/story-c02-p01-driver-rescue.webp",
+        "mime": "image/webp",
+        "bytes": 381842,
+        "sha256": "e08e10e0bb205798c1e53c226f2f2c325515c4701aed4c5a1686959daf7d43c1",
+        "gitBlobSha": "461d6e49795509da8a50b3813e42bebf7c6f5ecd",
+        "width": 864,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "C2-P01",
+        "regionId": "C2-P01",
+        "sceneId": "dawn2_1",
+        "variant": "c02-p01-driver-rescue"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/640"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/vn-art-slots.json",
+            "recordId": "slot 3",
+            "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.c02-p02-captain-relief.defe5d7f24bc",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/vn-art-slots.json",
+        "recordId": "slot 4",
+        "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+      },
+      "file": {
+        "path": "squad/assets/town/story-c02-p02-captain-relief.webp",
+        "mime": "image/webp",
+        "bytes": 382354,
+        "sha256": "defe5d7f24bc5e7b14ea43a30ae432cef2211008bc63ceeedc619f83048f8ff7",
+        "gitBlobSha": "2c3d8ab3a2e8b4b92edb868c0cd37ba5fe0472a4",
+        "width": 864,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "C2-P02",
+        "regionId": "C2-P02",
+        "sceneId": "dawn2_2",
+        "variant": "c02-p02-captain-relief"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/640"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/vn-art-slots.json",
+            "recordId": "slot 4",
+            "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-infirmary.c21224e6fb7c",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/vn-art-slots.json",
+        "recordId": "slot 5",
+        "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-infirmary.webp",
+        "mime": "image/webp",
+        "bytes": 275338,
+        "sha256": "c21224e6fb7c3914d78795623cccec88b47e3eadc5c091f706a2b0d3331afc0a",
+        "gitBlobSha": "175174341e0543ae28c530aaf575192491832ad4",
+        "width": 1536,
+        "height": 864
+      },
+      "semantic": {
+        "subjectId": "town-infirmary"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/640"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/vn-art-slots.json",
+            "recordId": "slot 5",
+            "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.c02-p06-rift.315fa33de926",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/vn-art-slots.json",
+        "recordId": "slot 6",
+        "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+      },
+      "file": {
+        "path": "squad/assets/town/story-c02-p06-rift.webp",
+        "mime": "image/webp",
+        "bytes": 364848,
+        "sha256": "315fa33de926f45f650f2039b88865d1f60064db646d394f951c4fb047867fab",
+        "gitBlobSha": "3c5b0883a092510e3382cd94be991f03fed15723",
+        "width": 1536,
+        "height": 864
+      },
+      "semantic": {
+        "subjectId": "c02-p06-rift"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/640"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/vn-art-slots.json",
+            "recordId": "slot 6",
+            "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.c02-p03-sister-memorial.d1b165d880e6",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/vn-art-slots.json",
+        "recordId": "slot 7",
+        "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+      },
+      "file": {
+        "path": "squad/assets/town/story-c02-p03-sister-memorial.webp",
+        "mime": "image/webp",
+        "bytes": 387650,
+        "sha256": "d1b165d880e616353d30099d22940b1505b966195b517dfc2b96fe5f039930aa",
+        "gitBlobSha": "ee032752c75bef00e4e0bc7f4cfe149c0528c5b2",
+        "width": 864,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "C2-P03",
+        "regionId": "C2-P03",
+        "sceneId": "c02p03_memorial",
+        "variant": "c02-p03-sister-memorial"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/640"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/vn-art-slots.json",
+            "recordId": "slot 7",
+            "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.c02-p06-last-parade.0d6b89e17724",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/vn-art-slots.json",
+        "recordId": "slot 8",
+        "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+      },
+      "file": {
+        "path": "squad/assets/town/story-c02-p06-last-parade.webp",
+        "mime": "image/webp",
+        "bytes": 524516,
+        "sha256": "0d6b89e177243ffb8c8a097e7810a1a5d95018a6ff6e7e07d093a842fb596f6f",
+        "gitBlobSha": "2e828bf7dc8ea67aad0d377757f19886027818cd",
+        "width": 864,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "C2-P06",
+        "regionId": "C2-P06",
+        "sceneId": "parade",
+        "variant": "c02-p06-last-parade"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/640"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/vn-art-slots.json",
+            "recordId": "slot 8",
+            "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.c02-p06-farewell.d6b9f6a1ce97",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/vn-art-slots.json",
+        "recordId": "slot 9",
+        "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+      },
+      "file": {
+        "path": "squad/assets/town/story-c02-p06-farewell.webp",
+        "mime": "image/webp",
+        "bytes": 485588,
+        "sha256": "d6b9f6a1ce97ead9f8177889d9f85462f774b87873f81ed7c06c9d576a409ca5",
+        "gitBlobSha": "fbcd15469e44ff3dafa1c985a79436c801c9ce32",
+        "width": 864,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "C2-P06",
+        "regionId": "C2-P06",
+        "sceneId": "ending2",
+        "variant": "c02-p06-farewell"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/640"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/vn-art-slots.json",
+            "recordId": "slot 9",
+            "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.c02-p06-exit-morning.c390b629c266",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/vn-art-slots.json",
+        "recordId": "slot 10",
+        "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+      },
+      "file": {
+        "path": "squad/assets/town/story-c02-p06-exit-morning.webp",
+        "mime": "image/webp",
+        "bytes": 629570,
+        "sha256": "c390b629c266f0e5e7a823613f05a5cc1791c4c87ea1272f8795d77b33d272c9",
+        "gitBlobSha": "e6685de7d689a1c00b3740dae17ff88b3f4e7ee2",
+        "width": 1536,
+        "height": 864
+      },
+      "semantic": {
+        "subjectId": "c02-p06-exit-morning"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/640"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/vn-art-slots.json",
+            "recordId": "slot 10",
+            "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+      }
+    },
+    {
+      "assetId": "fullbody.urak.vn.human.059f6dfd2809",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/vn-art-slots.json",
+        "recordId": "slot 2",
+        "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/urak/urak-fullbody-human-v01-transparent.png",
+        "mime": "image/png",
+        "bytes": 613136,
+        "sha256": "059f6dfd28096b4f5a9e0b3f9d444c31b2b368d3050a0a7f1d861da3962bdcf7",
+        "gitBlobSha": "02ad10ba3afe938a5fbbf5946f9a4024d945506c",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "urak",
+        "actorId": "urak",
+        "variant": "vn-human",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/640"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/vn-art-slots.json",
+            "recordId": "slot 2",
+            "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+      }
     }
   ],
   "bindings": [
@@ -31724,7 +32571,7 @@
       "assetKey": "fullbody.nabi.vn.pose.happy",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:nabi",
-      "assetId": "fullbody.nabi.vn.pose.happy.1d7f5b71315b",
+      "assetId": "fullbody.nabi.vn.pose.happy.13d7dd792aa3",
       "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
     },
     {
@@ -31732,7 +32579,7 @@
       "assetKey": "fullbody.nabi.vn.pose.sad",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:nabi",
-      "assetId": "fullbody.nabi.vn.pose.sad.5bf411bb435b",
+      "assetId": "fullbody.nabi.vn.pose.sad.a8f3884d0696",
       "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
     },
     {
@@ -31740,7 +32587,7 @@
       "assetKey": "fullbody.nabi.vn.pose.serious",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:nabi",
-      "assetId": "fullbody.nabi.vn.pose.serious.d958b43be169",
+      "assetId": "fullbody.nabi.vn.pose.serious.42a4f043ea16",
       "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
     },
     {
@@ -31748,7 +32595,7 @@
       "assetKey": "fullbody.nabi.vn.pose.signature",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:nabi",
-      "assetId": "fullbody.nabi.vn.pose.signature.b8c3dbcb577f",
+      "assetId": "fullbody.nabi.vn.pose.signature.6a49c13060d9",
       "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
     },
     {
@@ -31788,7 +32635,7 @@
       "assetKey": "fullbody.penguin.vn.pose.happy",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:penguin",
-      "assetId": "fullbody.penguin.vn.pose.happy.76e45df95cb5",
+      "assetId": "fullbody.penguin.vn.pose.happy.2d8625728490",
       "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
     },
     {
@@ -33552,6 +34399,86 @@
       "visibilityRef": "public",
       "assetId": "product.background.town.v4.f962ce025bf7",
       "approvalRef": "squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
+    },
+    {
+      "demandId": "demand.background.vn.p04-memorial-clean",
+      "assetKey": "background.vn.p04-memorial-clean",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:dawn1_4",
+      "assetId": "ap-vn.bg.p04-memorial-clean.611315dbae28",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+    },
+    {
+      "demandId": "demand.scene.c02-p01-driver-rescue.cg.main",
+      "assetKey": "scene.c02-p01-driver-rescue.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:dawn2_1",
+      "assetId": "ap-vn.cg.c02-p01-driver-rescue.e08e10e0bb20",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+    },
+    {
+      "demandId": "demand.scene.c2-p02.bingsu-recovery.cg.main",
+      "assetKey": "scene.c2-p02.bingsu-recovery.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:dawn2_2",
+      "assetId": "ap-vn.cg.c02-p02-captain-relief.defe5d7f24bc",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+    },
+    {
+      "demandId": "demand.background.vn.town-infirmary",
+      "assetKey": "background.vn.town-infirmary",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:dawn2_2",
+      "assetId": "ap-vn.bg.town-infirmary.c21224e6fb7c",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+    },
+    {
+      "demandId": "demand.background.vn.c02-p06-rift",
+      "assetKey": "background.vn.c02-p06-rift",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:c02p01_crossing",
+      "assetId": "ap-vn.bg.c02-p06-rift.315fa33de926",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+    },
+    {
+      "demandId": "demand.scene.c02-p03-sister-memorial.cg.main",
+      "assetKey": "scene.c02-p03-sister-memorial.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:c02p03_memorial",
+      "assetId": "ap-vn.cg.c02-p03-sister-memorial.d1b165d880e6",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+    },
+    {
+      "demandId": "demand.scene.c02-p06-last-parade.cg.main",
+      "assetKey": "scene.c02-p06-last-parade.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:parade",
+      "assetId": "ap-vn.cg.c02-p06-last-parade.0d6b89e17724",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+    },
+    {
+      "demandId": "demand.scene.c2-p06.farewell.cg.main",
+      "assetKey": "scene.c2-p06.farewell.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:ending2",
+      "assetId": "ap-vn.cg.c02-p06-farewell.d6b9f6a1ce97",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+    },
+    {
+      "demandId": "demand.background.vn.c02-p06-exit-morning",
+      "assetKey": "background.vn.c02-p06-exit-morning",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:ending2",
+      "assetId": "ap-vn.bg.c02-p06-exit-morning.c390b629c266",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+    },
+    {
+      "demandId": "demand.fullbody.urak.vn.human",
+      "assetKey": "fullbody.urak.vn.human",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:c02p01_meal",
+      "assetId": "fullbody.urak.vn.human.059f6dfd2809",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
     }
   ],
   "specialArt": {
@@ -33914,8 +34841,8 @@
       {
         "id": "mate:nabi",
         "still": {
-          "path": "art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
-          "sha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1"
+          "path": "art-concepts/br-character/nabi/nabi-fullbody-v23-transparent-standard.png",
+          "sha256": "ab0f6d10e6ee5ece23547e0e29ccec87ff3646f6e088cd8d42f90d4b671b5f79"
         }
       },
       {
@@ -34164,23 +35091,23 @@
     },
     {
       "id": "product.art-concepts.br-character.nabi.nabi-vn-pose-happy-v01",
-      "source": "delivery:fullbody.nabi.vn.pose.happy.1d7f5b71315b"
+      "source": "delivery:fullbody.nabi.vn.pose.happy.13d7dd792aa3"
     },
     {
       "id": "product.art-concepts.br-character.nabi.nabi-vn-pose-sad-v01",
-      "source": "delivery:fullbody.nabi.vn.pose.sad.5bf411bb435b"
+      "source": "delivery:fullbody.nabi.vn.pose.sad.a8f3884d0696"
     },
     {
       "id": "product.art-concepts.br-character.nabi.nabi-vn-pose-serious-v01",
-      "source": "delivery:fullbody.nabi.vn.pose.serious.d958b43be169"
+      "source": "delivery:fullbody.nabi.vn.pose.serious.42a4f043ea16"
     },
     {
       "id": "product.art-concepts.br-character.nabi.nabi-vn-pose-signature-v01",
-      "source": "delivery:fullbody.nabi.vn.pose.signature.b8c3dbcb577f"
+      "source": "delivery:fullbody.nabi.vn.pose.signature.6a49c13060d9"
     },
     {
       "id": "product.art-concepts.br-character.nabi.nabi-vn-serious-v01",
-      "source": "current:art-concepts/br-character/nabi/nabi-vn-serious-v01.webp"
+      "source": "current:art-concepts/br-character/nabi/nabi-vn-serious-v01-standard.webp"
     },
     {
       "id": "product.art-concepts.br-character.newt.newt-fullbody-v08-transparent",
@@ -34220,7 +35147,7 @@
     },
     {
       "id": "product.art-concepts.br-character.penguin.penguin-vn-pose-happy-v01",
-      "source": "delivery:fullbody.penguin.vn.pose.happy.76e45df95cb5"
+      "source": "delivery:fullbody.penguin.vn.pose.happy.2d8625728490"
     },
     {
       "id": "product.art-concepts.br-character.penguin.penguin-vn-pose-sad-v01",
@@ -35492,6 +36419,46 @@
     {
       "id": "product.assets.town.v4",
       "source": "delivery:product.background.town.v4.f962ce025bf7"
+    },
+    {
+      "id": "product.assets.town.story-p04-memorial-clean",
+      "source": "delivery:ap-vn.bg.p04-memorial-clean.611315dbae28"
+    },
+    {
+      "id": "product.assets.town.story-c02-p01-driver-rescue",
+      "source": "delivery:ap-vn.cg.c02-p01-driver-rescue.e08e10e0bb20"
+    },
+    {
+      "id": "product.assets.town.story-c02-p02-captain-relief",
+      "source": "delivery:ap-vn.cg.c02-p02-captain-relief.defe5d7f24bc"
+    },
+    {
+      "id": "product.assets.town.story-town-infirmary",
+      "source": "delivery:ap-vn.bg.town-infirmary.c21224e6fb7c"
+    },
+    {
+      "id": "product.assets.town.story-c02-p06-rift",
+      "source": "delivery:ap-vn.bg.c02-p06-rift.315fa33de926"
+    },
+    {
+      "id": "product.assets.town.story-c02-p03-sister-memorial",
+      "source": "delivery:ap-vn.cg.c02-p03-sister-memorial.d1b165d880e6"
+    },
+    {
+      "id": "product.assets.town.story-c02-p06-last-parade",
+      "source": "delivery:ap-vn.cg.c02-p06-last-parade.0d6b89e17724"
+    },
+    {
+      "id": "product.assets.town.story-c02-p06-farewell",
+      "source": "delivery:ap-vn.cg.c02-p06-farewell.d6b9f6a1ce97"
+    },
+    {
+      "id": "product.assets.town.story-c02-p06-exit-morning",
+      "source": "delivery:ap-vn.bg.c02-p06-exit-morning.c390b629c266"
+    },
+    {
+      "id": "product.art-concepts.br-character.urak.urak-fullbody-human-v01-transparent",
+      "source": "delivery:fullbody.urak.vn.human.059f6dfd2809"
     }
   ]
 }

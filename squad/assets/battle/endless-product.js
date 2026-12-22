@@ -25,7 +25,10 @@ const source = s=>({...s,seed:s.rs,fires:s.flames?.filter(x=>x.road)});
 // CD-BAL 4 보완: elite/king segments already carry ENDLESS.threat × ENDLESS.wave on foe HP and count; attack growth divides it out.
 export const endlessAttackGrade=k=>{const tag=segInfo(k).tag;return 1/((ENDLESS.threat[tag]??1)*(ENDLESS.wave[tag]??1));};
 const bossHpOf=s=>s.endless?.growthV3&&s.endless.seg===1?s.bossHp*ENDLESS.bossFirstV3/ENDLESS.bossMul0:s.bossHp;
-const arenaOf=s=>({kind:'enterArena',boss:'bboss:'+biomeOf(s.L).id,dz:BOSS_GAP,hp:bossHpOf(s),speed:s.params.bossWalk});
+/** The boss of a segment: every super segment (the sixth) is the great king, the others their region's named boss.
+ *  The great king has three fights to show, so it carries ENDLESS.bossGrand times the generated HP. */
+export const endlessBossDef=seg=>{const i=segInfo(seg);return i.tag==='super'?'bboss:grand':'bboss:'+biomeOf(i.L).id;};
+const arenaOf=s=>({kind:'enterArena',boss:endlessBossDef(s.endless.seg),dz:BOSS_GAP,hp:bossHpOf(s)*(segInfo(s.endless.seg).tag==='super'?ENDLESS.bossGrand:1),speed:s.params.bossWalk});
 
 function stageOf(content,s){
   const out=projectCampaignStage(content,source(s),{scope:'endless:'+s.endless.seg,endless:true});

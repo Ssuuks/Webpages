@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {prepareLevel} from '../../assets/core.js';
+import {C1_LEVELS} from '../../assets/c1.js';
 import {mainStoryLevel, stageRouteApprovalId, stageRouteFingerprint, STAGE_ROUTE_KEYS} from '../../assets/battle/campaign-session.js';
 import {STAGE_ROUTES} from '../../assets/battle/stage-routes.js';
 import {buildStageRecipes,checkStageRecipes,exportRoutes,routesModule,routeTableProblems,standardFormations,matrixMarkdown,ROUTES_FILE} from '../../tools/combat-stage-recipes.mjs';
@@ -10,6 +11,7 @@ const row = (stageId,type='T0',variables={},extra={})=>({stageId,type,variables,
 const plan = (...stages)=>({difficultyProfiles:{},stages});
 const p01Plan = JSON.parse(await readFile(new URL('../../tools/stage-plans/p01.json',import.meta.url),'utf8'));
 const p02Plan = JSON.parse(await readFile(new URL('../../tools/stage-plans/p02.json',import.meta.url),'utf8'));
+const c01V3Plan = JSON.parse(await readFile(new URL('../../tools/stage-plans/c01-v3.json',import.meta.url),'utf8'));
 
 test('batch is deterministic, sorted and leaves original/locked stages and bosses untouched',()=>{
   const input=plan(row(14,'T2',{distanceM:720}),row(5),row(4,'T4'));
@@ -97,10 +99,11 @@ test('P02 joins the V3 campaign tool: L16–115 accepted, named encounters and e
   assert.equal(standardFormations(27).length,3);
 });
 test('approved routes: committed data equals the plan export, bases are current and the product reads them only where scoped',()=>{
-  // One plan file per region (P01, P02); the committed table is their exports applied in order from empty.
+  // One plan file per region (P01, P02), then the later-chapter V3 corrections; the committed table is their exports applied in order from empty.
   const p01=exportRoutes(buildStageRecipes(p01Plan),{}).routes;
-  assert.equal(routesModule(exportRoutes(buildStageRecipes(p02Plan),p01).routes),routesModule(STAGE_ROUTES));
-  assert.ok(Object.keys(STAGE_ROUTES).every(k=>+k.split(':')[1]<=35));
+  const p02=exportRoutes(buildStageRecipes(p02Plan),p01).routes;
+  assert.equal(routesModule(exportRoutes(buildStageRecipes(c01V3Plan),p02).routes),routesModule(STAGE_ROUTES));
+  assert.ok(Object.keys(STAGE_ROUTES).every(k=>+k.split(':')[1]<=C1_LEVELS));
   return readFile(ROUTES_FILE,'utf8').then(text=>{
     assert.equal(text,routesModule(STAGE_ROUTES));
     for(const [key,route] of Object.entries(STAGE_ROUTES)){

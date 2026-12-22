@@ -4,7 +4,7 @@ import {createBattle, restoreBattle} from './runtime.js';
 import {questFactsFromBattle} from './campaign-quest-facts.js';
 import {productRequiredAhead, projectWeaponModifiers,CAMPAIGN_CRATE_RANK,supportCoinMultiplier,bossGrade,bodyWeaponId} from './product.js';
 import {nice} from '../kernel/math.js';
-import {c1BossDef, c1GrowthPilotOpening} from '../c1.js';
+import {c1BossDef, c1BossHpMul, c1GrowthPilotOpening} from '../c1.js';
 import {LANES} from './terrain.js';
 import {MAX_N, ROAD} from './geometry.js';
 import {MAX_MAGNITUDE, MAX_RATE} from './l2/engine.js';
@@ -181,9 +181,6 @@ export const GROWTH_CAMPAIGN_REFERENCE = 0.7;
 // foes converted for the troops that actually fight them. Stages at or below the cap keep par × 0.7.
 export const GROWTH_CAMPAIGN_PAR_CAP = 150;
 export const campaignGrowthReference = par => Math.max(1,Math.round(Math.min(par,GROWTH_CAMPAIGN_PAR_CAP)*GROWTH_CAMPAIGN_REFERENCE));
-/** V3 boss reference: the road is fought with tens, the boss with the troops that arrive (the stage's par). Converting the boss for
- *  the capped road reference ended it in 3–5 s, before its patterns; at par it takes about as long as the authored fight. */
-export const campaignBossReference = par => Math.max(1,Math.round(par));
 export function createCampaignSession({content,level,runId,kind='campaign',biome,bossGap,star3Troops,growthV3=false,spitLead=true,troopPromotion=false,
   start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N,traceFoes=false,stageRoutes=STAGE_ROUTES,battleProfile=level.battleProfile}) {
   if (!kinds.has(kind)||!Number.isFinite(bossGap)||bossGap<=0||!Number.isSafeInteger(fire)||fire<0)
@@ -198,10 +195,10 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
   const selected=kind==='campaign' ? c1BossDef(level.L,level.cycle??1) : null;
   const boss=get(content,'bboss',battleProfile?.bossId??selected??'bboss:'+biome).id;
   const mode={win:'boss',kind,level:level.L,cycle:level.cycle??1,tag:level.tag,grade:bossGrade(level.tag),pursuit:PURSUIT_MODE_SCALE.campaign,
-    ...(growthV3 ? {growthV3:campaignGrowthReference(level.par),bossReference:campaignBossReference(level.par)} : {}),
+    ...(growthV3 ? {growthV3:campaignGrowthReference(level.par)} : {}),
     ...(spitLead && kind==='campaign' ? {spitLead:true} : {}),
     ...(troopPromotion&&kind==='campaign'?{troopPromotion:true}:{}),
-    arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp*(pilot?.bossHpMul ?? 1),speed:level.params.bossWalk}};
+    arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp*(pilot?.bossHpMul ?? 1)*(selected&&!battleProfile?c1BossHpMul(level.L,level.cycle??1):1),speed:level.params.bossWalk}};
   validateArena(content,mode);
   const kitLevels=Object.fromEntries([
     ...(hero?[[get(content,'bhero','bhero:'+hero.id).id,hero.lv]]:[]),

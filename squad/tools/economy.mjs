@@ -19,18 +19,18 @@ export function baseline() {
     });
     return { cycle, rows, first:rows.reduce((sum,r)=>sum+r.first,0), repeat:rows.reduce((sum,r)=>sum+r.repeat,0) };
   });
-  const joined = S.normalize({ maxL:54, stars:{} });
+  const joined = S.normalize({ maxL:54, stars:{}, mates:{ puppy:{ lv:1, star:1 } } });
   return {
     campaign, firstEndingGift:R.CALL.parts,
     supply:{ direct:GUARD.reward.parts, auto:DEF.reward.auto.parts, hire:DEF.reward.hire.parts, pack:R.CALL.pack, dispatch:{ parts:SEND.parts, p:SEND.pParts, duplicateDeco:SEND.pDeco }, festival:{ parts:DECO.festParts, every:DECO.festEvery }, endlessEgg:R.CALL.egg },
     consume:{ call:R.CALL.parts, unit:GUARD.unit.parts, promote:GUARD.promote.parts, gear:{ from:GUARD.gear.partsFrom, step:GUARD.gear.parts }, facility:DEF.facCost.map(x=>x.parts), repair:DEF.repair.parts, kit:DEF.kit.parts, flare:DEF.cons.flare.parts },
-    puppy:{ joined:joined.mates.puppy, canLead:canLead(joined,'puppy'), hasSupportKit:canSup(joined,'puppy'), supportSlotNote:'지원 칸 해금은 별도; L53 시점 즉시 편성 가능을 뜻하지 않음', supportLv:supLv(joined,'puppy'), firstLeadCost:0, costs:Object.fromEntries([1,5,7,8,9].map(x=>[x,levelCost(x)])), starSignals:R.STAR_SIG.reduce((a,b)=>a+b,0), resonance10:Array.from({length:10},(_,i)=>R.resCost(i)).reduce((a,b)=>a+b,0) }
+    puppy:{ joined:joined.mates.puppy, canLead:canLead(joined,'puppy'), hasSupportKit:canSup(joined,'puppy'), supportSlotNote:'합류는 2장 L15; 여기서는 비교를 위해 L54 저장에 미리 넣음', supportLv:supLv(joined,'puppy'), firstLeadCost:0, costs:Object.fromEntries([1,5,7,8,9].map(x=>[x,levelCost(x)])), starSignals:R.STAR_SIG.reduce((a,b)=>a+b,0), resonance10:Array.from({length:10},(_,i)=>R.resCost(i)).reduce((a,b)=>a+b,0) }
   };
 }
 // 동일 L54 기대 강화, 동일 봇 시드. 연속 5회 출격(패배하면 같은 레벨), 기존 대장 vs 새 대장.
 // 코인 원천은 판 정산 + 신규 별만; 지원/방어/마을/추가 강화는 통제해 제외. 순경제 결론 불가.
 export function experience(seed, id, heroLv) {
-  const d = S.normalize({ maxL:54, stars:{} });
+  const d = S.normalize({ maxL:54, stars:{}, mates:{ puppy:{ lv:1, star:1 } } });
   if (!setLead(d,id)) throw Error('mate unavailable: '+id);
   const E = C.expectAt(54,1), hero={ id, lv:heroLv }, start=C.START_N+2*E.start;
   let L=54, gross=0, wins=0;

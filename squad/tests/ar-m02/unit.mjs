@@ -63,8 +63,8 @@ test('five-star boundary opens resonance, exact signal costs stay in Wallet',()=
   assert.equal(growthQuery(catalog,s,late,m).advancement.price,12);
 });
 test('summon buckets, batch truncation, radio threshold, no reroll on failed-commit replay',()=>{
-  const defs=['mungchi','fox','bori','penguin','nabi','cat','sprite','newt','puppy'].map(k=>'mate:'+k);
-  defs.forEach((x,i)=>{assert.equal(summonTarget(catalog,i/9),x);assert.equal(summonOdds(catalog)[x],1/9);});
+  const defs=['mungchi','fox','bori','penguin','nabi','cat','sprite','newt'].map(k=>'mate:'+k); // Puppy enters the pool once she has joined in C02.
+  defs.forEach((x,i)=>{assert.equal(summonTarget(catalog,i/8),x);assert.equal(summonOdds(catalog)[x],1/8);});
   const s=structuredClone(owned());s.call.pity=8;
   const f={...late,radioDecor:2},w=wallet({[parts]:25});
   assert.equal(pityLimit(catalog,f),9);
@@ -313,6 +313,20 @@ test('support slots replace only the target and preserve gaps across reload and 
   }
 });
 
+test('Jjallang joins at the C02 L15 clear, the scene she joins in, and never earlier by radio or signal',()=>{
+  const id='mate:puppy',join=(s,f)=>must(doIt(s,f,{type:'join-progress'}));
+  const c1=facts({maxLevel:116,endedCycles:1,stars:345,cycle2MaxLevel:15});
+  const before=join(createRoster(),c1).roster;
+  assert.equal(before.members[id],undefined);
+  assert.equal(Object.hasOwn(summonOdds(catalog,before),id),false);
+  assert.equal(doIt(before,c1,{type:'grant-resolved',source:'dispatch',signals:[{id,count:1}]}).code,'INVALID_GRANT');
+  const after=join(before,{...c1,cycle2MaxLevel:16});
+  assert.deepEqual(after.outcome,[id]);
+  assert.equal(Object.hasOwn(summonOdds(catalog,after.roster),id),true);
+  // A save that already owns her keeps her.
+  assert.deepEqual(join(after.roster,c1).roster.members[id],after.roster.members[id]);
+});
+
 test('C02 ownership gates: ending acknowledgement for Eutteum; every C01/C02 board at 3★ for Click before ending acknowledgement',()=>{
   const e='mate:eutteum', c='mate:click';
   const p=structuredClone(createProgress());p.maxL=116;p.endSeen=1;
@@ -324,7 +338,7 @@ test('C02 ownership gates: ending acknowledgement for Eutteum; every C01/C02 boa
   let s=reward(createRoster()).roster;
   assert.equal(s.members[e],undefined);
   assert.equal(s.members[c],undefined);
-  assert.equal(Object.keys(summonOdds(catalog,s)).length,9);
+  assert.equal(Object.keys(summonOdds(catalog,s)).length,9); // puppy joined at C02 L15
   for(const id of [e,c]) {
     assert.equal(doIt(s,f(),{type:'grant-resolved',source:'dispatch',signals:[{id,count:1}]}).code,'INVALID_GRANT');
     assert.equal(doIt(s,f(),mk('give-pick',id),wallet({[pick]:25})).code,'UNOWNED');

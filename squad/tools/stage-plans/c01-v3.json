@@ -1,0 +1,41 @@
+{
+  "growthV3": true,
+  "stages": [
+    {
+      "id": "L63-supply-190m",
+      "stageId": 63,
+      "storyGoal": "V3에서 평범한 편성이 보스 앞에 닿지 못하던 판. 수치는 그대로 두고 294m 증원 줄을 190m로 당겨 210m 파동 앞에서 병력을 되찾는다",
+      "route": {
+        "moveSupply": {
+          "from": 294,
+          "z": 190
+        }
+      },
+      "approved": "158e9766"
+    },
+    {
+      "id": "L69-supply-18",
+      "stageId": 69,
+      "storyGoal": "V3에서 평범한 편성이 보스 앞에 닿지 못하던 판. 첫 증원만 +10에서 +18로 올려 ÷2 게이트 뒤 파동을 버틴다",
+      "route": {
+        "firstSupply": {
+          "value": 18
+        }
+      },
+      "approved": "87a2383c"
+    },
+    {
+      "id": "L81-opening-10m",
+      "stageId": 81,
+      "storyGoal": "V3에서 앞을 먼저 정리하지 않은 편성이 350m 손실 게이트를 못 넘던 판. 적은 그대로 두고 첫 파동 간격만 10m로 넓힌다",
+      "route": {
+        "opening": {
+          "before": 200,
+          "start": 110,
+          "spacing": 10
+        }
+      },
+      "approved": "de7c8f56"
+    }
+  ]
+}

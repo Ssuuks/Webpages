@@ -6,13 +6,16 @@ export const clone=x=>JSON.parse(JSON.stringify(x));
 const canonical=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(canonical).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';
 export const equal=(a,b)=>canonical(a)===canonical(b);
 const conjunction=c=>c?.kind==='all'?c.children.flatMap(conjunction):c?[c]:[];
+// A C02 join scene also opens in the village for a save that already had the companion.
+const c02Join=cs=>cs.find(x=>x.kind==='any')?.children.find(x=>x.kind==='compare'&&x.metric.kind==='trigger-event'&&String(x.value).startsWith('join:'))?.value;
 export function timeline(defs,mates,{lastLevel,raidAt,worldOf}){
   const roster=new Map(mates.map(x=>[x.id,x.data]));
   const order=['main','conditional','bond','daily','camp','other'];
   return defs.map((def,index)=>{
     const d=def.data,cs=conjunction(d.condition);
     const metric=(kind,op)=>cs.find(x=>x.kind==='compare'&&x.metric.kind===kind&&x.op===op)?.value;
-    const event=metric('trigger-event','eq');
+    const joining=c02Join(cs);
+    const event=metric('trigger-event','eq')??joining;
     const level=metric('trigger-level','eq');
     const clear=metric('max-cleared-level','eq');
     const min=metric('max-cleared-level','gte');
@@ -31,6 +34,8 @@ export function timeline(defs,mates,{lastLevel,raidAt,worldOf}){
       const mate=roster.get('mate:'+who);
       if(type==='join'&&mate?.joinKind==='clear'&&cs.every(x=>x.kind==='compare'&&x.metric.kind==='trigger-event'||x.kind==='fact'&&x.fact.kind==='member-owned')){
         group='main';L=mate.joinAt;phase=3;label='L'+L+' 승리 후 · 합류 안내';
+      }else if(type==='join'&&mate?.joinKind==='c02-clear'){
+        group='conditional';L=mate.joinAt;phase=3;label='2장 L'+L+' 승리 후 · 합류 안내';
       }else if(type==='join'){
         group='conditional';label=mate?.joinKind==='stars'?'누적 별 '+mate.joinAt+'개 · 합류 조건':'합류 이벤트 · '+who;
       }else if(['bond','daily','camp'].includes(type)){
@@ -42,7 +47,7 @@ export function timeline(defs,mates,{lastLevel,raidAt,worldOf}){
       group='conditional';L=chief?raidAt[0]:level??clear??min??null;
       label=chief?'첫 방어 안전 귀환 (L'+L+' 이후)':L!=null?'L'+L+(max!=null?'~'+max:' 이후')+' · 조건부':'발생 시점 가변';
     }
-    const c02=cycle===2||event===TOWN_VISIT?c02RegionAt(L):null;
+    const c02=cycle===2||event===TOWN_VISIT||joining?c02RegionAt(L):null;
     const world=c02?c02.index+1:L!=null&&L>=1&&L<=lastLevel?worldOf(L)+1:null;
     return {id:def.id,def,index,group,L,phase,world,label,character,event,joinOrder:roster.get('mate:'+character)?.order??Infinity};
   }).sort((a,b)=>order.indexOf(a.group)-order.indexOf(b.group)||(a.L??Infinity)-(b.L??Infinity)||a.phase-b.phase||
@@ -139,7 +144,7 @@ export function batchRows(rows,entryFor,worldOf){
       if(f.who!=='narr')cast.add(f.who);
       for(const a of f.visual?.actors??[])cast.add(a.who);
     }
-    const C=metric('trigger-cycle','eq')??(metric('trigger-event','eq')===TOWN_VISIT?2:1);
+    const C=metric('trigger-cycle','eq')??(metric('trigger-event','eq')===TOWN_VISIT||c02Join(cs)?2:1);
     const region=L=>!L?null:C===2?(c02RegionAt(L)?.index??-1)+1:worldOf(L)+1;
     return {id:r.id,order:i+1,group:r.group,C,
       P:region(L),L,endL,endP:region(endL),

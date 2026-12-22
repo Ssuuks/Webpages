@@ -27,7 +27,7 @@ import {createProductBattleContent,productCombos,productContentDescriptions} fro
 import {createCampaignSession,restoreCampaignSession,mainStoryLevel} from './battle/campaign-session.js';
 import {campaignBotInput,newCampaignDisplay,syncCampaignView,bossPatternStates} from './battle/campaign-view.js';
 import {createDragInput} from './battle/drag-input.js';
-import {mountLiveStatus,mountBossStatus} from './battle/hud-status.js';
+import {mountLiveStatus,mountBossStatus,patIcon} from './battle/hud-status.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {prepareCampaignStageDefinition} from './mode/campaign-stage-definition.js';
@@ -39,12 +39,12 @@ const campaignBiome=(L,cycle=1)=>cycle===2?(BIOMES.find(b=>b.id===c02RegionAt(L)
 const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
 const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
-import {makeEndlessProduct} from './battle/endless-product.js';
+import {endlessBossDef,makeEndlessProduct} from './battle/endless-product.js';
 import { formationPortrait, paintedPortrait, VILLAGE_ART } from './settlementart.js';
 import { warmImages } from './vn-player.js';
 import { resolvePoseArt } from './vn-pose.js';
 import { isImmediateAuto } from './battle/hero-auto.js';
-import { heroGrowthOf, trainingCombatNotes } from './training-guide.js';
+import { heroGrowthForPlayer, trainingCombatNotes } from './training-guide.js';
 // Battle-skill source expressions: serious slot only. Moru shares the V07 VN family.
 const SKILL_FACE_SOURCE = Object.freeze({
   "mungchi": productImage('product.art-concepts.br-character.mungchi.mungchi-vn-serious-v01'),
@@ -1149,7 +1149,7 @@ function showBondScene(id,lv) {
 
 }
 const matesView = createMatesView({
-  data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, formationFaceEl, growthOf: heroGrowthOf, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
+  data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, formationFaceEl, growthOf: heroGrowthForPlayer, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
   petOpen: () => petOpen(), pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
   bondEpisode,
@@ -1161,7 +1161,7 @@ const trainingView = createTrainingView({
   HEROES, MATES, MATE_IDS: TRAIN_MATE_IDS, PET_SLOTS, UPGRADES,
   heroLv: (d, id) => heroLvOf(d, id), heroCost, canLead: mateCanLead, canSup, isAway: mateAway, joined: mateJoined,
   heroLimit, petOpen: () => petOpen(), slots: () => (petOpen() ? data.pets.slots : 0),
-  faceEl: formationFaceEl, poseOf: heroPoseOf, growthOf: heroGrowthOf,
+  faceEl: formationFaceEl, poseOf: heroPoseOf, growthOf: heroGrowthForPlayer,
   combatNotes: (d, id) => trainingCombatNotes(id, heroLvOf(d, id), supLv(d, id)),
   upgInfo, upgCost,
   // 최종 강화(최종 단계를 찍은 칸이 +N으로 이어짐, 무한모드 효과) — 후반에도 같은 줄 모양으로
@@ -1428,8 +1428,8 @@ function openMajor(row) {
   if (row.opens === 'alarm') raidView.openSheet();
   else openBuilding(row);
 }
-/* 별을 채워 여는 탄종은 마을에 왔을 때 소개한다. 아직 못 본 본편 장면이 남아 있으면 그 장면을 앞세우고 다음 방문에 나온다. */
-const townEventDue = () => ammoEventReady(data).length > 0 && !story.hasDue({ kind: 'after' }) && story.hasDue({ kind: 'event', event: TOWN_VISIT });
+/* 별을 채워 여는 탄종과, 이미 합류해 있던 동료의 합류 장면은 마을에 왔을 때 보여 준다. 아직 못 본 본편 장면이 남아 있으면 그 장면을 앞세우고 다음 방문에 나온다. */
+const townEventDue = () => !story.hasDue({ kind: 'after' }) && story.hasDue({ kind: 'event', event: TOWN_VISIT });
 function playTownEvent(after) {
   if (modalOpen() || presettled() || app.readOnly || !townEventDue()) return false;
   return story.playWhere({ kind: 'event', event: TOWN_VISIT }, after);
@@ -2462,7 +2462,6 @@ function startRaid(level, st, meta) {
 
 /* 보스 체력 막대는 보스 이름 띠(렌더러가 등장 0.2~1.6초에 HUD 바로 아래 그린다)가 지나간 뒤에 — 띠 글자와 겹치지 않게 */
 /* 보스 이름 옆 패턴 아이콘(23.5): 일반 보스 1개, 대왕은 다섯 — 켜짐(on)·지나감(past)·아직(next). 강화판은 + · ++ */
-const PAT_ICON = (k) => 'pat_' + (k === 'double' ? 'slam' : k);
 function patIcons(box, list, b) {
   box.textContent = '';
   const live = b && b.king ? b.pat || [] : null;
@@ -2475,7 +2474,7 @@ function patIcons(box, list, b) {
     let st = 'on';
     if (live && p.k !== 'slam') { const i = sp.indexOf(p.k); st = live.includes(p.k) ? 'on' : i < first ? 'past' : 'next'; }
     c.className = st;
-    c.appendChild(iconEl(PAT_ICON(p.k), 2));
+    c.appendChild(iconEl(patIcon(p.k), 2));
     if (p.up) { const u = document.createElement('sup'); u.textContent = p.up === 3 ? '++' : '+'; c.appendChild(u); }
     const nm = patName(cyc, L, p.k);
     c.title = nm;
@@ -3548,7 +3547,7 @@ function renderPick() {
     row.append(help,b);list.append(row);
   });
   $('pickNext').textContent = `다음 ${segToast(s.endless.seg + 1)}`;   // 적정 병력은 정비 보고에
-  const nextBoss = 'bboss:' + BIOMES[segInfo(s.endless.seg+1).biome].id;
+  const nextBoss = endlessBossDef(s.endless.seg+1);
   const patterns = document.createElement('span');
   patterns.className = 'boss-pats';
   patIcons(patterns,productBossPatList(nextBoss),null);

@@ -6,7 +6,7 @@ battle_row: "후열"
 v3_growth_role: "운영형"
 c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P06"]
-c01_scene_count: 31
+c01_scene_count: 32
 exclusive_gear_reference: false
 sd_status: "도트화 입력 승인"
 hd3_status: "제품 HD3 등록"
@@ -42,6 +42,6 @@ hd3_status: "제품 HD3 등록"
 
 [연결 대장](../../narrative-intake.json)의 C1 지역과 [제품 장면](../../../../assets/catalog/narrative-product.js)의 실제 화자·배우를 대조했다. 조건부 장면을 포함하며 해금·소유 또는 첫 등장 순서표가 아니다. 아래는 지역별 한 예시다.
 
-- C1-P06 (31장면) · br_puppy_discover · [원고](../../cast/puppy.md)
+- C1-P06 (32장면) · br_puppy_discover · [원고](../../cast/puppy.md)
 
 [조회 시작점](../index.md)

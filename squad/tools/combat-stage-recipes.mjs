@@ -1,4 +1,4 @@
-/** P01–P02 stage production flow (1st-cycle V3 campaign, L1..GROWTH_V3_CAMPAIGN_END): recipe -> deterministic candidate -> same-condition comparison -> approved export.
+/** Chapter 1 stage production flow (V3 campaign, L1..115): recipe -> deterministic candidate -> same-condition comparison -> approved export.
  *  Only an approved candidate is written, and only to the generated route table the product reads
  *  (assets/battle/stage-routes.js). The game and this tool read routes through the same mainStoryLevel(). */
 import {readFile, writeFile} from 'node:fs/promises';

@@ -4,7 +4,7 @@
 
 [전체 분류](../directory-index.md) · [위키 홈](../index.md)
 
-캐릭터 원고, 사건·공개 조건, 서사 운영 · 원본 52개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
+캐릭터 원고, 사건·공개 조건, 서사 운영 · 원본 53개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
 
 - **squad/**
   - [STORY.md](../../../../STORY.md)
@@ -27,6 +27,7 @@
       - [BR4-SCENARIO-PLAN.md](../../BR4-SCENARIO-PLAN.md)
       - [CANON.md](../../CANON.md)
       - [TIMELINE.md](../../TIMELINE.md)
+      - [VN-ART-SLOTS.md](../../VN-ART-SLOTS.md)
       - [VN-CONTENT-BUILD.md](../../VN-CONTENT-BUILD.md)
       - [VN-I02-OMISSIONS.md](../../VN-I02-OMISSIONS.md)
       - [VN-P01.md](../../VN-P01.md)

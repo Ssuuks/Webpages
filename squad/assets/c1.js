@@ -59,6 +59,11 @@ export function c1BossDef(L, cycle=1) {
   const [named,mid] = C1_BOSS_ROWS[worldOf(L)];
   return 'bboss:' + (isWorldEnd(L) ? named+'-king' : C1_NAMED_ENCOUNTERS.has(L) ? named : mid);
 }
+// Boss HP multiplier per stage, fitted by bots on the real stages so an average formation sees the boss's own fight at
+// least once: midbosses about 10 s, named bosses 15-30 s, finals 25-45 s. Stages not listed keep their generated HP.
+// L36+ were refitted for combat growth V3 (2026-12-22). This table is the only boss HP rule on top of the shared V3 road scale.
+const C1_BOSS_HP = Object.freeze({ 1: 1.4, 2: 3, 3: 3, 4: 6.7, 5: 2, 6: 4.4, 7: 2.3, 8: 3.2, 9: 5.7, 10: 7.5, 11: 2.4, 12: 4.4, 13: 3.7, 14: 2.7, 15: 7.5, 16: 8.7, 19: 2.3, 20: 2.1, 21: 2.1, 22: 3.8, 23: 2.5, 24: 1.6, 25: 2.2, 26: 3.7, 27: 1.2, 28: 3.2, 30: 3.2, 31: 2.4, 32: 1.7, 33: 2.2, 34: 1.8, 36: 1.38, 37: 2.03, 38: 3.08, 39: 0.692, 40: 2.8, 41: 2.55, 43: 0.938, 44: 0.905, 45: 2.08, 46: 1.27, 47: 2.74, 48: 1.74, 49: 0.522, 50: 3.23, 51: 1.36, 52: 1.67, 53: 2, 54: 2.37, 55: 2.71, 56: 4.54, 57: 5.34, 58: 3.83, 59: 1.73, 60: 3.51, 61: 5.92, 62: 4.79, 63: 1.57, 64: 2.95, 65: 3.14, 66: 6.21, 67: 4.24, 68: 1.82, 69: 2.28, 70: 1.15, 71: 4.37, 72: 3.22, 73: 2.65, 74: 1.51, 75: 6.17, 76: 2.96, 77: 2.24, 78: 4, 79: 3.91, 80: 26, 81: 3.83, 82: 2.78, 83: 3.24, 84: 1.99, 85: 4.91, 86: 4, 87: 5.15, 88: 1.28, 89: 1.14, 90: 2.01, 91: 6.84, 92: 4, 93: 2.96, 94: 4.32, 95: 4.33, 96: 2.48, 97: 5.88, 98: 3.45, 99: 3.11, 100: 3.06, 101: 3.13, 102: 2.34, 103: 2.95, 104: 1.73, 105: 2.32, 106: 6.63, 107: 1.23, 108: 5.25, 109: 1.21, 110: 0.468, 111: 4.32, 112: 1.79, 113: 2.6, 114: 3.93, 115: 1.46 });
+export const c1BossHpMul = (L, cycle = 1) => (cycle === 1 ? C1_BOSS_HP[L] ?? 1 : 1);
 export const isKingBossDef = def => typeof def === 'string' && C1_BOSS_ROWS.some(([named])=>def==='bboss:'+named+'-king');
 export const isMidBossDef = def => typeof def === 'string' && def.startsWith('bboss:mid-');
 export function midBossLabel(def) {

@@ -7,6 +7,7 @@ import os
 import re
 from pathlib import Path
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, expect, sync_playwright
+from late_save import BOOT_NOTICES, LATE
 
 base = os.getenv("UX_PRODUCT_URL", "http://127.0.0.1:8024/squad/")
 out = Path(os.getenv("UX_REVIEW_DIR", "ux-r-review"))
@@ -89,7 +90,7 @@ with sync_playwright() as pw:
         allowed_notices = {
             "난이도가 새로 맞춰졌어요": "알겠어요",
             "마을과 이야기가 생겼어요": "알겠어요",
-            "1회차 엔딩": "확인",
+            "1장 엔딩": "확인",
             "진행을 지키는 방법": "다음에",
         }
         notice = page.locator("#scrNotice")
@@ -227,9 +228,12 @@ with sync_playwright() as pw:
     expect(page.locator("#scrHero")).to_be_visible()
     tap('#scrHero [data-village-tab="upg"]')
     expect(page.locator("#scrUpg")).to_be_visible()
-    tap('#scrUpg [data-village-tab="ammo"]')
-    expect(page.locator("#upgAmmoBox")).to_be_visible()
-    expect(page.locator("#upgList")).to_be_hidden()
+    # No special ammo opens in chapter 1 (user decision): the tab must not exist yet.
+    # The unlocked tab itself is exercised on the after-ending save below.
+    expect(page.locator('#scrUpg [data-village-tab="upg"]')).to_be_visible()
+    expect(page.locator('#scrUpg [data-village-tab="ammo"]')).to_have_count(0)
+    expect(page.locator("#upgAmmoBox")).to_be_hidden()
+    expect(page.locator("#upgList")).to_be_visible()
     tap("#upgBack")
     expect(page.locator("#townFacilityList")).to_be_visible()
     tap('[data-group="social"]')
@@ -283,6 +287,48 @@ with sync_playwright() as pw:
     expect(page.locator("#scrPast")).to_be_visible()
     assert not errors, errors
     print("360x640: real settled village, menu unlock and training/collection navigation")
+    context.close()
+    # The chapter 1 ending opens the first special ammo. Same product menus, on a save that
+    # really reached it (same fixture as the UX-P late capture), so the tab is still tapped.
+    context = browser.new_context(viewport={"width":width,"height":height},
+                                  device_scale_factor=2,is_mobile=True,has_touch=True,
+                                  service_workers="block",reduced_motion="reduce")
+    page = context.new_page()
+    page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+    page.route(base+"dev/ux-r/test-prime",lambda r:r.fulfill(body="<html></html>",content_type="text/html"))
+    errors=[]
+    page.on("pageerror",lambda exc:errors.append(str(exc)))
+    page.goto(base+"dev/ux-r/test-prime")
+    page.evaluate(LATE,115)
+    page.goto(base,wait_until="domcontentloaded")
+    page.wait_for_function("window.__squad?.mode === 'landing'")
+    page.locator("#landingPlay").tap()
+    notice = page.locator("#scrNotice")
+    vn = page.locator("#storyVN")
+    training = page.locator('#townFacilityList [data-group="training"]')
+    for _ in range(200):
+        if notice.is_visible():
+            title = page.locator("#noticeTitle").inner_text()
+            assert title in BOOT_NOTICES, f"Unexpected late notice: {title}"
+            notice.get_by_role("button", name=BOOT_NOTICES[title], exact=True).tap()
+        elif vn.is_visible():
+            vn.locator('[data-vn="next"]').tap()
+        elif training.is_visible():
+            try:
+                training.tap(timeout=1800)
+                break
+            except PlaywrightTimeoutError:
+                pass
+        page.wait_for_timeout(100)
+    expect(page.locator("#scrHero")).to_be_visible()
+    page.locator('#scrHero [data-village-tab="upg"]').tap()
+    expect(page.locator("#scrUpg")).to_be_visible()
+    page.locator('#scrUpg [data-village-tab="ammo"]').tap()
+    expect(page.locator("#upgAmmoBox")).to_be_visible()
+    expect(page.locator("#upgList")).to_be_hidden()
+    page.screenshot(path=str(out/f"{width}x{height}-ammo-unlocked.png"),animations="disabled")
+    assert not errors, errors
+    print("360x640: chapter 1 ending opens the ammo tab")
     context.close()
     # Fresh profiles, not the pre-cleared fixture above. Reproduce the P1
     # race on the actual browser UI in one event turn, then use real touch
