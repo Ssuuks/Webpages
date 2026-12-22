@@ -129,6 +129,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,patternRoles:p.boss.patternRoles,chargeInterrupt:p.boss.chargeInterrupt,hitT:bossHitT}:
     p.phase==='won'&&oldBoss?{...oldBoss,hp:0,dead:true}:null;
   screen.timedMods=p.timedMods;
+  screen.troopPromotion=p.troopPromotion===true;
   screen.newTelegraphs=p.telegraphs;
   if (!p.boss || p.boss.down || oldBoss?.id!==p.boss.id || oldPhase!=='arena' || p.tick<oldTick) { screen.bossPatternFired=[]; screen.bossChargeBlockedUntil=0; }
   screen.bossPatternFired??=[];
@@ -170,7 +171,10 @@ export function syncCampaignView(screen, session, {events=false}={}) {
         ev.push({t:'flame',x:area.x,z:area.z,x0:q.x,z0:q.z});
     }
     for(const c of session.cues()) {
-      if(c.kind==='growthStep'&&p.growth&&p.tick>oldTick){
+      if(c.kind==='troopPromotion'&&c.tick===p.tick&&screen.troopPromotionCue!==c.tick+':'+c.threshold){
+        screen.troopPromotionCue=c.tick+':'+c.threshold;
+        ev.push({t:'troopPromotion',threshold:c.threshold,name:c.name,pct:c.pct,x:q.x,z:q.z});
+      }else if(c.kind==='growthStep'&&p.growth&&p.tick>oldTick){
         screen.growthFlashUntil=p.t+0.8;
       } else if(c.kind==='pattern'&&c.ok&&Number.isInteger(c.pat)&&c.pat>=0&&p.boss&&!p.boss.down){
         screen.bossPatternFired[c.pat]=p.t+0.35;

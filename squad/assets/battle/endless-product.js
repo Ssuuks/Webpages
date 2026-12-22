@@ -88,7 +88,7 @@ function modeDiff(content,mode,s,view,activeMods,{id,allowStage=true}={}){
 
 // Opt-in calibrated pilot; this is a fixed reference, never current/run-start N.
 const ENDLESS_PILOT_REFERENCE=100;
-export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire,growthV3=false}) {
+export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire,growthV3=false,troopPromotion=false}) {
   let initial=screen;
   if(!checkpoint){
     if(growthV3)initial={...screen,endless:{...screen.endless,growthV3:true}};
@@ -98,7 +98,7 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire,gro
     const kitLevels=Object.fromEntries([...(hero?[[`bhero:${hero.id}`,Math.min(10,hero.lv)]]:[]),
       ...support.map(p=>[`bsupport:${p.id}`,Math.min(10,p.lv)])]);
     const mods=planMods(content,initial,{issued:{}},[]);
-    initial={config:{runId,seed:e.seed,squad:'bsquad:main',mode:{win:'none',kind:'endless',pursuit:growthV3?PURSUIT_MODE_SCALE.endlessV3:PURSUIT_MODE_SCALE.endless,spitLead:true,...(growthV3?{growthV3:ENDLESS_PILOT_REFERENCE}:{})},stage:out.stage,
+    initial={config:{runId,seed:e.seed,squad:'bsquad:main',mode:{win:'none',kind:'endless',pursuit:growthV3?PURSUIT_MODE_SCALE.endlessV3:PURSUIT_MODE_SCALE.endless,spitLead:true,...(growthV3?{growthV3:ENDLESS_PILOT_REFERENCE}:{}),...(troopPromotion?{troopPromotion:true}:{})},stage:out.stage,
       initial:{troops:start,cap:ENDLESS.maxN,attackMul:1+0.05*(initial.fireLv??baseFire??0),weapon:bodyWeaponId(weapon),
         ...(hero?{heroCharge:(hero.charge??0)*100}:{})},
       loadout:{specialCap:4,startSpecialCap:spMax(initial),specials:[],facilities:[],kitMode:'attack',kitLevels,referenceTroops:start,

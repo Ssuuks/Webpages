@@ -101,7 +101,7 @@ function campaignScreen(level,opt,{id,cycle=1,kind,checkpoint}={}) {
   if(screen.battleTag!==undefined&&typeof checkpoint?.battle?.config?.mode?.tag==='string')screen.battleTag=checkpoint.battle.config.mode.tag;
   const br=checkpoint?restoreCampaignSession({content:battleContent,checkpoint}):
     createCampaignSession({content:battleContent,level:routed,runId:id,
-      biome:campaignBiome(level.L,cycle).id,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,...launch});
+      biome:campaignBiome(level.L,cycle).id,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,troopPromotion:true,...launch});
   brByScreen.set(screen,br);
   return syncCampaignView(screen,br);
 }
@@ -110,7 +110,7 @@ const endlessV3Test=()=>{if(!ISOLATED_PROFILE)return false;try{return new URLSea
 function endlessScreen({screen,runId,checkpoint}){
   if(checkpoint&&checkpoint.battle?.config?.runId!==runId)throw new TypeError('Endless run ID mismatch');
   // CD-BAL product scope: every NEW endless run uses combat growth V3. A restored run keeps its checkpoint's rules.
-  const bridge=makeEndlessProduct({content:battleContent,screen,runId,checkpoint,...(!checkpoint?{growthV3:true}:{})});
+  const bridge=makeEndlessProduct({content:battleContent,screen,runId,checkpoint,...(!checkpoint?{growthV3:true,troopPromotion:true}:{})});
   brByScreen.set(bridge.screen,bridge);
   return bridge.screen;
 }

@@ -18,7 +18,7 @@ import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
 
-import { createGrowth, distanceMm, growthFacts, growthPace, heroGrowthRole, growthStep, nextGrowthSegment } from './growth.js';
+import { createGrowth, crossedTroopPromotion, troopPromotionTier, distanceMm, growthFacts, growthPace, heroGrowthRole, growthStep, nextGrowthSegment } from './growth.js';
 
 export const BATTLE_STATE_VERSION = 6;
 const PRE_GROWTH_STATE_VERSION = 5;
@@ -210,6 +210,8 @@ function admitConfig(c, content) {
   admitInitialShapes(s,content,'config.stage',0);
   const m = c.mode;
   if (!m || !['boss', 'distance', 'none'].includes(m.win) || (m.win === 'distance' && !Number.isFinite(m.endZ))) bad('config.mode', 'win boss|distance(endZ)|none');
+  if (m.troopPromotion !== undefined && (m.troopPromotion!==true || !['campaign','endless'].includes(m.kind)))
+    bad('config.mode.troopPromotion', 'campaign or endless trial only');
   if (m.pursuit !== undefined && !(Number.isFinite(m.pursuit) && m.pursuit >= 0 && m.pursuit <= 1.5)) bad('config.mode.pursuit', 'lateral pursuit scale 0..1.5');
   const l = c.loadout;
   if (!l || !Array.isArray(l.specials) || !Array.isArray(l.facilities) || !Number.isSafeInteger(l.specialCap) || l.specialCap < 0) bad('config.loadout', 'specials/facilities/specialCap');
@@ -635,8 +637,23 @@ function runtime(cfg, content, st0, l20, ports) {
     if (!st.mode.reached && az !== undefined && sq.z >= az) { st.mode.reached = true; tickFacts.push({ kind: 'segmentEnd', z: az }); }
     return live(input, R, prevZ);
   }
+  function promoteTroops(previousPeak){
+    const {clock,growth,squad}=S.st;
+    if(!cfg.mode.troopPromotion||squad.wiped)return false;
+    const tier=crossedTroopPromotion(previousPeak,squad.peak);
+    if(!tier)return false;
+    // A later gain on the same tick replaces the earlier cue and buff.
+    growth.promotion={threshold:tier.threshold,untilTick:clock.tick+Math.round(tier.seconds/DT)};
+    modValuesChanged();
+    const cue={kind:'troopPromotion',...tier,tick:clock.tick};
+    const prior=cues.findIndex(x=>x.kind==='troopPromotion'&&x.tick===clock.tick);
+    if(prior>=0)cues[prior]=cue;else cues.push(cue);
+    return true;
+  }
   function live(input, R, prevZ) {
     const st = S.st, sq = st.squad;
+    let previousPeak=sq.peak;
+    if(st.growth.promotion?.untilTick<=st.clock.tick){delete st.growth.promotion;modValuesChanged();}
     // R3 field: number gates (BS 'gate' path; gate.bonus through the gain path), windows, prop motion and triggers.
     for (const g of BF.crossGates(ctx, prevZ)) {
       const before=sq.n;
@@ -683,6 +700,8 @@ function runtime(cfg, content, st0, l20, ports) {
       if (sq.wiped) return;
       for (const p of contactEvents) { if (eventsThisTick >= EVENT_BUDGET) followups.push(p); else runEvent(p); }
     })) return end();
+    promoteTroops(previousPeak);
+    previousPeak=sq.peak;
     BA.sync(ctx); // R9'
     // R6b allied: facilities -> skill -> targeted (C1 results re-filtered inside; refusals spend nothing).
     for (const r of [...BD.runFacilities(ctx, fq), ...BA.runAllied(ctx, aq)]) {
@@ -714,6 +733,7 @@ function runtime(cfg, content, st0, l20, ports) {
       if (eventsThisTick >= EVENT_BUDGET) break;
     }
     pushDeferred(followups.splice(0));
+    promoteTroops(previousPeak);
     BA.sync(ctx); // R9
     return end();
   }
@@ -936,7 +956,7 @@ function runtime(cfg, content, st0, l20, ports) {
   function transact(cmds, origin) {
     if (S.l2.drainEvents().length) fault('events at a command boundary');
     const save = { st: JSON.stringify(S.st), l2: S.l2.snapshot() };
-    const savedFollow = followups, savedCueCount = cues.length;
+    const savedFollow = followups, savedCueCount = cues.length, previousPeak=S.st.squad.peak;
     pendingNew = []; followups = [];
     let index = -1;
     try {
@@ -946,7 +966,10 @@ function runtime(cfg, content, st0, l20, ports) {
       barrier();
       // Rest/offer rewards can raise segmentPeak without another tick before autosave.
       // In V3, finalize the assembly after the full atomic batch, before a save/offer.
-      if (cfg.mode.growthV3!==undefined && !TERMINAL.has(S.st.clock.phase) && !S.st.squad.wiped) BA.sync(ctx);
+      if(!TERMINAL.has(S.st.clock.phase)&&!S.st.squad.wiped){
+        const promoted=promoteTroops(previousPeak);
+        if(promoted||cfg.mode.growthV3!==undefined)BA.sync(ctx);
+      }
       pushDeferred(followups);
       if (S.st.clock.phase !== 'aborted') S.st.pendingFacts.push(...pendingNew);
       followups = savedFollow; pendingNew = [];
@@ -1003,7 +1026,7 @@ function runtime(cfg, content, st0, l20, ports) {
     }),
     activeModifiers:()=>deepFreeze(clone(S.st.mods)),
     view: () => buildView(S.st, S.l2, content, sqDef.start,
-      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0, ctx.kit, ctx.stage.star3Troops, encounterHpScale, cfg.mode.growthV3!==undefined&&growthPace(cfg.mode.kind)),
+      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0, ctx.kit, ctx.stage.star3Troops, encounterHpScale, cfg.mode.growthV3!==undefined&&growthPace(cfg.mode.kind), cfg.mode.troopPromotion===true),
     cues: () => freezeCues(cues),
     facts: () => facts_(),
     growth: () => Object.freeze(growthFacts(S.st.growth, S.st.squad, S.st.forces.hero?.def, growthPace(cfg.mode.kind))),
@@ -1056,7 +1079,14 @@ function runtime(cfg, content, st0, l20, ports) {
     if (terminal) need(!st.deferred.length && !st.pendingFacts.length && !st.mode.offer, 'clock.phase', 'terminal keeps no deferred/pending/offer');
     // Growth holds only irreducible counters/coordinates; derived role and step never persist.
     const g = st.growth;
-    need(g && Object.keys(g).sort().join(',') === 'eligibleKills,highZ,originZ,priorMm', 'growth', 'state fields');
+    need(g && Object.keys(g).filter(k=>k!=='promotion').sort().join(',') === 'eligibleKills,highZ,originZ,priorMm', 'growth', 'state fields');
+    if(g.promotion!==undefined){
+      const p=g.promotion, tier=p&&troopPromotionTier(p.threshold);
+      need(cfg.mode.troopPromotion===true&&tier&&Object.keys(p).sort().join(',')==='threshold,untilTick'&&
+        sqDef.start<tier.threshold&&sq.peak>=tier.threshold,'growth.promotion','crossed lifetime troop milestone');
+      int(p.untilTick,1,Math.min(Number.MAX_SAFE_INTEGER,c.tick+Math.round(tier.seconds/DT)),'growth.promotion.untilTick');
+      need(TERMINAL.has(c.phase)||p.untilTick>c.tick,'growth.promotion.untilTick','only active on live snapshots');
+    }
     int(g.eligibleKills, 0, Number.MAX_SAFE_INTEGER, 'growth.eligibleKills');
     int(g.priorMm, 0, Number.MAX_SAFE_INTEGER, 'growth.priorMm');
     need(Number.isFinite(g.originZ) && g.originZ >= 0 && Number.isFinite(g.highZ) && g.highZ >= g.originZ &&

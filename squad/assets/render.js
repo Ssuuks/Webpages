@@ -1,5 +1,6 @@
 import {productImage, productImageByPath} from './product-image-art.generated.js';
 import {bossChargePose} from './battle/campaign-view.js';
+import {TROOP_PROMOTION_TRIAL,troopPromotionTier} from './battle/growth.js';
 import {telegraphOutline} from './battle/telegraph-view.js';
 import {PRODUCT_VFX_API,productVfxActive,productProjectileVfxAllowed} from './pix/bg3-vfx-binding.js';
 /* 화면 그리기(도트) — 시뮬레이션 상태를 읽기만 한다(상태에 아무것도 쓰지 않는다).
@@ -750,7 +751,7 @@ export function formPositions(arr, g, out = []) {
    coexist with a main-sized rank even when the visual sum exceeds n. HUD remains exact.
    Rows are ordered far (screen top) to near (screen bottom); the near row is the
    readable front, the penultimate row is a rank showcase, the rear packs densely. */
-export function crowdArrange(n, g, artScale = 1) {
+export function crowdArrange(n, g, artScale = 1, promotionRanks = false) {
   n = Math.max(0, Math.floor(n));
   const baseCap = Math.min(43, Math.max(12, 12 + Math.floor(g.R * 13)));
   const cap = Math.max(12, Math.floor(baseCap / artScale));
@@ -758,7 +759,9 @@ export function crowdArrange(n, g, artScale = 1) {
   // Restore main-like growth cues BEFORE the crowd fills. Slot count stays unchanged.
   const c = [count, 0, 0, 0];
   for (const [t, cost, fraction] of [[3,1000,.07],[2,100,.17],[1,10,.32]]) {
-    c[t] = Math.min(Math.floor(count * fraction), Math.floor(n / cost));
+    const eligible = !promotionRanks || n >= TROOP_PROMOTION_TRIAL[t-1].threshold;
+    const slots = Math.floor(count * fraction);
+    c[t] = eligible ? Math.min(promotionRanks?Math.max(1,slots):slots, Math.floor(n / (promotionRanks?TROOP_PROMOTION_TRIAL[t-1].threshold:cost))) : 0;
     c[0] -= c[t];
   }
   const ranks=seqOf([0,c[1],c[2],c[3]]);
@@ -816,8 +819,8 @@ function crowdPositions(arr,g,out) {
    three rows without packing more sprites shoulder-to-shoulder. The battle
    still uses the full troop count, collision footprint and fixed hero/special slots. */
 const BG3_BODY_ROWS = 3;
-export function bg3LooseArrange(n,g,comp,artScale=1) {
-  const crowd=n>12?crowdArrange(n,g,artScale):null;
+export function bg3LooseArrange(n,g,comp,artScale=1,promotionRanks=false) {
+  const crowd=n>12?crowdArrange(n,g,artScale,promotionRanks):null;
   const c=crowd?crowd.comp.split(',').map(Number):comp;
   const originalCount=compCount(c),columns=Math.max(1,Math.ceil(Math.sqrt(originalCount))),rows=[];
   const limit=columns*BG3_BODY_ROWS;
@@ -1530,7 +1533,7 @@ export function createRenderer(cvs, opt = {}) {
     if (typeof text === 'string' && BIG_NUM.test(text)) text = text[0] + shortN(+text.slice(1));   // 무한모드의 큰 수(+123456 → +123k)
     slot.on = true; slot.x = x; slot.y = y; slot.z = z; slot.text = text; slot.fill = fill; slot.out = o.out || OUT;
     slot.scale = o.scale || 1; slot.life = o.life || 1; slot.max = slot.life; slot.vz = o.vz || 0; slot.icon = o.icon || null; slot.rise = o.rise ?? 1.4;
-    slot.pill = !!o.pill; slot.alpha = o.alpha ?? 1;
+    slot.pill = !!o.pill; slot.nativeLabel = !!o.nativeLabel; slot.alpha = o.alpha ?? 1;
   }
   function ring(x, z, r0, r1, dur, c, o = {}) {
     for (const r of rings) if (!r.on) { Object.assign(r, { on: true, x, z, r0, r1, t: 0, dur, c, follow: o.follow || false, thick: o.thick || 1 }); return; }
@@ -1834,6 +1837,24 @@ export function createRenderer(cvs, opt = {}) {
           if (!good) { screenFlash(0.22, '232,56,79'); shake(0.25); }
           else if (e.after > e.before && !reduce) waveT = time;
           ghosts(s, e, q);
+          break;
+        }
+        case 'troopPromotion': {
+          const tier=troopPromotionTier(e.threshold)?.rank ?? 1;
+          const blue='#90DEFF',gold='#FFE29A',ink=tier===1?blue:gold;
+          ring(e.x,e.z,Math.max(.3,R*.36),R+.65+tier*.13,.48,ink,{follow:'sq',thick:2});
+          if(!reduce){
+            ring(e.x,e.z,Math.max(.2,R*.21),R+.34+tier*.10,.65,tier===1?gold:blue,{follow:'sq',thick:1});
+            if(tier>=2&&!lowFx())ring(e.x,e.z,R*.72,R+1.20,.30,'#F3FBFF',{follow:'sq',thick:1});
+            const dots=lowFx()?9:10+tier*6;
+            for(let i=0;i<dots;i++){
+              const a=i*2.39996323, bend=.9+(i%4)*.29;
+              part(e.x+Math.cos(a)*R*.36,.25+(i%3)*.14,e.z+Math.sin(a)*R*.28,
+                Math.cos(a)*bend*(1+tier*.28),3.1+(i%5)*.42,q.vz+Math.sin(a)*bend,
+                .32+(i%4)*.075,i%3===0?gold:i%3===1?blue:'#F3FBFF',i%4===0?2:1,8);
+            }
+          }
+          float(q.x,2.1+.3*R,q.z,e.name+' 등장!',ink,{life:1,vz:q.vz,rise:.42,pill:true,nativeLabel:true});
           break;
         }
         case 'tick': tickAt.set(e.row, time); if (Math.random() < 0.5) fx('spark', e.x, 1.2 + Math.random(), e.z, 0.07); break;
@@ -4018,7 +4039,7 @@ export function createRenderer(cvs, opt = {}) {
       formPlans++;
       const comp = n <= 0 ? EMPTY_COMP : fComp ? nextComp(fComp, fN, n, g) : composeSquad(n, g);
       const same = fComp && fArr && !fArr.crowd && comp.join(',') === fArr.comp;
-      const arr = nativeHD3 && s.mode !== 'raid' ? bg3LooseArrange(n,g,comp,actorArtScale) : s.mode !== 'raid' && n > 12 ? crowdArrange(n,g,actorArtScale) : formArrange(comp,g,same?fArr:null);
+      const arr = nativeHD3 && s.mode !== 'raid' ? bg3LooseArrange(n,g,comp,actorArtScale,s.troopPromotion) : s.mode !== 'raid' && n > 12 ? crowdArrange(n,g,actorArtScale,s.troopPromotion) : formArrange(comp,g,same?fArr:null);
       if (!fArr || arr.key !== fArr.key) {
         const first=!fComp||!units.length, dir=n>fN?1:n<fN?-1:0;
         if(arr.crowd||fArr?.crowd) remapCrowd(arr,g,first,dir);
@@ -5651,7 +5672,15 @@ export function createRenderer(cvs, opt = {}) {
       // 게이트 결과 숫자는 말풍선(무기 단계 칸 포함) 위 6px 이상에서(V4). 다 큰 크기 기준이라 커질 때 튀지 않는다
       if (f.pill && pill.on) { const lim = pill.y0 - 6 - font.height('big', f.scale) / 2; if (y > lim) y = lim; }
       ctx.globalAlpha = (f.life < 0.2 ? 0.5 : 1) * f.alpha;
-      if (f.icon) drawIconText(f.icon, f.text, P.x, y, f.fill, f.out, 1);
+      if(f.nativeLabel){
+        const textPx=Math.max(8,Math.round(15/cssPer));
+        ctx.save();ctx.font='700 '+textPx+'px system-ui, sans-serif';
+        const half=Math.ceil(ctx.measureText(f.text).width/2)+3;
+        const x=clamp(P.x,half,BW-half);
+        ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+        ctx.strokeStyle='#0F2138';ctx.lineWidth=3;ctx.strokeText(f.text,x,y);
+        ctx.fillStyle=f.fill;ctx.fillText(f.text,x,y);ctx.restore();
+      }else if (f.icon) drawIconText(f.icon, f.text, P.x, y, f.fill, f.out, 1);
       else { fOpt.size = 'big'; fOpt.scale = scale; fOpt.fill = f.fill; fOpt.out = f.out; font.draw(ctx, f.text, P.x, y, fOpt); }
       ctx.globalAlpha = 1;
     }
