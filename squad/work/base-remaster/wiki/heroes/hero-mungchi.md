@@ -6,7 +6,7 @@ battle_row: "전열"
 v3_growth_role: "운영형"
 c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P01","C1-P02","C1-P03","C1-P04","C1-P05","C1-P06"]
-c01_scene_count: 81
+c01_scene_count: 82
 exclusive_gear_reference: true
 sd_status: "도트화 입력 승인"
 hd3_status: "제품 HD3 등록"
@@ -31,7 +31,7 @@ hd3_status: "제품 HD3 등록"
 |---|---|
 | 대장 후보 | 돌격 나팔 · 적 밀치기 · 아군 공격 강화 |
 | 지원 후보 | 증원 게이트 +1명 |
-| 대장 성장 | 운영형 · V3에서 병력이 많을수록 대장의 기본 공격이 세져요 |
+| 대장 성장 | 운영형 · 병력이 많을수록 대장의 기본 공격이 세져요 |
 | 지속 효과 · 돌격 대형 | 적과 부딪쳐 잃는 병력 10% 감소 |
 | 스킬 · 돌격 나팔 | 기본 충전 16초 · 전방 6m의 적을 때려 밀치고 잠시 멈춰요. · 5초간 본대·특수병 공격력 +12% |
 | 지원 효과 | 증원 게이트마다 병력 +1명 |
@@ -43,7 +43,7 @@ hd3_status: "제품 HD3 등록"
 [연결 대장](../../narrative-intake.json)의 C1 지역과 [제품 장면](../../../../assets/catalog/narrative-product.js)의 실제 화자·배우를 대조했다. 조건부 장면을 포함하며 해금·소유 또는 첫 등장 순서표가 아니다. 아래는 지역별 한 예시다.
 
 - C1-P01 (36장면) · br_bori_discover · [원고](../../cast/bori.md)
-- C1-P02 (8장면) · join_nabi · [원고](../../cast/nabi.md)
+- C1-P02 (9장면) · join_nabi · [원고](../../cast/nabi.md)
 - C1-P03 (10장면) · br_cat_discover · [원고](../../cast/cat.md)
 - C1-P04 (7장면) · br_sprite_discover · [원고](../../cast/sprite.md)
 - C1-P05 (9장면) · join_newt · [원고](../../cast/newt.md)

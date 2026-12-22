@@ -888,6 +888,8 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 /* 출격 브리핑과 엔딩은 같은 캠페인 경로를 사용한다. */
 #scrCard #cardMix{color:#ffe0a0;background:#10223c;border:1px solid #48647d;border-radius:8px;
   padding:7px 2px;font:700 clamp(13px,3.65vw,16px)/1.4 var(--ui-system-font);white-space:nowrap}
+#scrCard #cardMix b,#scrCard #cardMix small{display:block}
+#scrCard #cardMix small{white-space:normal;word-break:keep-all;font:500 13px/1.45 var(--ui-system-font);color:#dfe9f5}
 #scrCard:has(#cardMix:not([hidden])) #cardGo{margin-top:0}
 #scrCard #cardQuestBack:not([hidden]){min-height:44px}
 #scrEnding.screen>.ending{overflow:hidden;max-height:100%;gap:8px}

@@ -47,7 +47,8 @@ def inspect_pause(page,enable):
         if not loc('#guideOk').is_visible():break
         loc('#guideOk').tap()
     mode='자동' if enable else '수동'
-    expect(loc('#skillMode')).to_contain_text(mode+' · ')
+    expect(loc('#skillMode')).to_have_text(mode)
+    expect(loc('#skillMode')).to_have_attribute('aria-pressed',str(enable).lower())
     # Project three simultaneous warnings into a disposable HUD node (PR #611).
     # The real skill button and viewport are measured without changing the battle.
     for w,h in [(320,568),(360,640),(390,844)]:
@@ -58,12 +59,13 @@ def inspect_pause(page,enable):
           const root=document.createElement('div'), button=document.getElementById('skillBtn');
           document.body.append(root);
           try {
-            const render=mountBossStatus(root,null,button);
+            const toggle=document.getElementById('skillMode');
+            const render=mountBossStatus(root,null,button,toggle);
             const s={phase:'arena',L:15,t:1,boss:{hp:10,patternRoles:['charge','slam','beam']},
               newTelegraphs:[0,1,2].map(pat=>({source:'boss',pat}))};
             render(s,{x:innerWidth-20,y:button.offsetTop-10});
             const right=Math.max(...Array.from(root.children,e=>e.getBoundingClientRect().right));
-            const bounds=[button,...button.querySelectorAll('#skillMode,#skillLbl')].map(e=>e.getBoundingClientRect());
+            const bounds=[button,toggle,...button.querySelectorAll('#skillLbl,.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])')].map(e=>e.getBoundingClientRect());
             if(root.childElementCount!==3||bounds.some(b=>b.right>innerWidth || b.bottom>innerHeight))return -1;
             return Math.min(...bounds.map(b=>b.left))-right;
           } finally {root.remove()}
@@ -166,10 +168,10 @@ with sync_playwright() as pw:
             if p['mode']!='play':break
             if p['k'] and not activations:
                 activations.append(p)
-                expect(page.locator('#skillMode')).to_contain_text('발동')
+                expect(page.locator('#skillBtn')).to_have_attribute('aria-label',__import__('re').compile('발동'))
                 expect(page.locator('#skillLbl')).to_have_text('돌격 나팔')
                 capture(page,'cast-auto' if enable else 'cast-manual')
-            if activations and not cooldown and ' · 대기 ' in page.locator('#skillMode').inner_text():
+            if activations and not cooldown and ' · 대기 ' in page.locator('#skillBtn').get_attribute('aria-label'):
                 capture(page,'cooldown-auto' if enable else 'cooldown-manual')
                 cooldown=True
             if not enable and p['charge']>=.999 and not manual:

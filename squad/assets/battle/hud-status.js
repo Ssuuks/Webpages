@@ -38,7 +38,7 @@ export function growthStatusModel(s){
   const primary=g.role==='operations'?'병력 '+number(s.squad.n)+'명'
     :g.role==='attack'?'처치 '+number(g.eligibleKills)
     :g.role==='defense'?'진군 '+number(Math.floor(g.distanceMm/1000))+'m':'';
-  const bonus=g.role==='attack'||g.role==='defense'?(g.capped?'최대 +':'+')+g.bonusPct+'%':'';
+  const bonus=g.role==='attack'||g.role==='defense'||g.role==='operations'&&g.bonusPct>0?(g.capped?'최대 +':'+')+g.bonusPct+'%':'';
   return {primary,peak:'구간 최고 '+number(g.segmentPeak)+'명',bonus,flash:s.growthFlashUntil>s.t};
 }
 
@@ -126,6 +126,9 @@ export function mountLiveStatus(root,icon,portrait){
         el.classList.toggle('growth-linked',el.dataset.growthRole===leader.primary);
       });
       setText(bonus,g?.bonus??'');bonus.hidden=!g?.bonus;
+      // The bonus reads next to the number it grows from, so a wrapped row never leaves a lone percent.
+      const linked=chips.find(el=>el.dataset.growthRole===leader.primary);
+      if(linked&&linked.nextSibling!==bonus)linked.after(bonus);
     }
     effects.hidden=!v.effects.length;
     const next=JSON.stringify(v.effects);if(key===next)return;key=next;
@@ -187,7 +190,7 @@ export function mountBossStatus(root,icon,skillButton,skillModeButton){
     let x=anchor.x;
     if(skillButton){
       const {innerWidth:w,innerHeight:h}=root.ownerDocument.defaultView;
-      const hidden=skillButton.hidden,extra=!!skillButton.querySelector?.('.live-hud-level-effect:not([hidden])'),sig=JSON.stringify([w,h,hidden,next,extra,skillModeButton&&!skillModeButton.hidden]);
+      const hidden=skillButton.hidden,extra=!!skillButton.querySelector?.('.live-hud-level-effect:not([hidden])'),sig=JSON.stringify([w,h,hidden,next,extra,skillModeButton&&!skillModeButton.hidden,skillButton.querySelector?.('#skillLbl')?.textContent]);
       if(sizing?.sig!==sig||!sizing.width){
         const full=w-2*HUD_EDGE;
         root.style.maxWidth=full+'px';

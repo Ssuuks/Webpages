@@ -14,13 +14,13 @@ function run(lv, opt, pol, max = 9000) {
   return { s, h: C.hash(x, C.stateHash(s), s.phase, s.squad.n) };
 }
 
-test('동료 11명: 대장 11명 · 지원 10명, 한 덱에 같은 동료는 하나', () => {
+test('동료 11명: 대장 11명 · 지원 11명, 한 덱에 같은 동료는 하나', () => {
   assert.equal(R.MATE_IDS.length, 11);
   assert.deepEqual([...R.LEAD_IDS].sort(), [...R.MATE_IDS].sort());
-  assert.deepEqual([...R.SUP_IDS].sort(), R.MATE_IDS.filter(id=>id!=='click').sort());
+  assert.deepEqual([...R.SUP_IDS].sort(), [...R.MATE_IDS].sort());
   for (const id of R.MATE_IDS) {
     assert.ok(R.HEROES[id] && R.HEROES[id].skill && R.HEROES[id].passive, `${id} 대장 키트`);
-    assert.ok(id==='click' ? !R.PETS[id] : R.PETS[id] && R.PETS[id].fx, `${id} 지원 솜씨`);
+    assert.ok(R.PETS[id] && R.PETS[id].fx, `${id} 지원 솜씨`);
     assert.equal(typeof R.HEROES[id].passive.text(1), 'string');
     assert.equal(typeof R.HEROES[id].skill.text(1), 'string');
   }

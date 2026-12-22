@@ -1,0 +1,73 @@
+{
+  "growthV3": true,
+  "stages": [
+    {
+      "id": "L39-supply-540m",
+      "stageId": 39,
+      "storyGoal": "후방 독침 재발사 방지 후 533m 전멸 회귀를 막도록 마지막 증원 줄을 558m에서 540m로 당긴다",
+      "route": {
+        "moveSupply": {
+          "from": 558,
+          "z": 540
+        }
+      },
+      "approved": "2060bbe9"
+    },
+    {
+      "id": "L63-supply-190m",
+      "stageId": 63,
+      "storyGoal": "V3에서 평범한 편성이 보스 앞에 닿지 못하던 판. 수치는 그대로 두고 294m 증원 줄을 190m로 당겨 210m 파동 앞에서 병력을 되찾는다",
+      "route": {
+        "moveSupply": {
+          "from": 294,
+          "z": 190
+        }
+      },
+      "approved": "a446f8d4"
+    },
+    {
+      "id": "L69-supply-18",
+      "stageId": 69,
+      "storyGoal": "V3에서 평범한 편성이 보스 앞에 닿지 못하던 판. 첫 증원만 +10에서 +18로 올려 ÷2 게이트 뒤 파동을 버틴다",
+      "route": {
+        "firstSupply": {
+          "value": 18
+        }
+      },
+      "approved": "9f346cab"
+    },
+    {
+      "id": "L79-supply-20",
+      "stageId": 79,
+      "storyGoal": "거의 모든 편성이 100~200m에서 전멸하던 필수 판. 적은 그대로 두고 첫 파동 간격을 넓히고 첫 증원과 다음 증원 줄을 앞으로 옮긴다",
+      "route": {
+        "opening": {
+          "before": 150,
+          "start": 60,
+          "spacing": 6
+        },
+        "firstSupply": {
+          "value": 20
+        },
+        "moveSupply": {
+          "from": 376,
+          "z": 310
+        }
+      },
+      "approved": "4db51bd5"
+    },
+    {
+      "id": "L81-opening-10m",
+      "stageId": 81,
+      "storyGoal": "V3에서 앞을 먼저 정리하지 않은 편성이 350m 손실 게이트를 못 넘던 판. 적은 그대로 두고 첫 파동 간격만 10m로 넓힌다",
+      "route": {
+        "opening": {
+          "before": 200,
+          "start": 110,
+          "spacing": 10
+        }
+      },
+      "approved": "ab89e1b7"
+    }
+  ]
+}

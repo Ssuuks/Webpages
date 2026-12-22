@@ -1,6 +1,6 @@
 // G01 owns calibrated selection and launch policy; no battle or permanent writes.
 import {LEARN,LEARN_IDS,learnAtLevel} from '../roster.js';
-import {GROWTH_V3_CAMPAIGN_END} from '../c1.js';
+import {growthV3Stage} from '../c1.js';
 export function createCampaignGenerator({buildLevel,getCal,getCycles,sim:SIM}) {
   const cache = new Map();
 
@@ -61,13 +61,12 @@ export function campaignLearning(L,cycle,{first,kMin}) {
 }
 
 
-// CD-BAL product scope (2026-12-20): a NEW 1st-cycle campaign sortie on a stage the V3 runtime validates (P01–P02, L1..GROWTH_V3_CAMPAIGN_END; P02 added 2026-12-20 CD-BAL 6)
-// launches with combat growth V3. Restored checkpoints keep their own config; cycle 2+ (learning/patrol), attract and raid stay legacy.
-export const campaignGrowthV3=({cycle=1,kind,L})=>(kind??(cycle===1?'campaign':''))==='campaign'&&cycle===1&&
-  Number.isSafeInteger(L)&&L>=1&&L<=GROWTH_V3_CAMPAIGN_END;
+// CD-BAL product scope (2026-12-22): a NEW main-story sortie of chapter 1 or 2 launches with combat growth V3 (c1.js growthV3Stage,
+// the same table the runtime validates). Restored checkpoints keep their own config; learning/patrol, attract and raid stay legacy.
+export const campaignGrowthV3=({cycle=1,kind,L})=>(kind??(cycle===1?'campaign':''))==='campaign'&&growthV3Stage(L,cycle);
 export function campaignLaunchOptions(opt,{cycle=1,kind,L}={}) {
   return {kind:kind??(cycle===1?'campaign':cycle===2?'learning':'patrol'),growthV3:campaignGrowthV3({cycle,kind,L}),
-    start:opt.start,fire:opt.fire,
+    start:opt.start,fire:opt.fire,weapon:opt.gun??'rifle',
     hero:opt.hero?{...opt.hero,lv:Math.min(10,opt.hero.lv),charge:(opt.hero.star?0.5:0.35)*100}:null,
     // Click support is a G02 segment policy, not an E06 combat source.
     coinSupports:opt.pets??[],

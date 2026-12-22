@@ -6,7 +6,7 @@ battle_row: "후열"
 v3_growth_role: "공격형"
 c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P02","C1-P03","C1-P04","C1-P05","C1-P06"]
-c01_scene_count: 44
+c01_scene_count: 45
 exclusive_gear_reference: false
 sd_status: "도트화 입력 승인"
 hd3_status: "제품 HD3 등록"
@@ -31,7 +31,7 @@ hd3_status: "제품 HD3 등록"
 |---|---|
 | 대장 후보 | 포격 요청 · 범위 연속 공격 |
 | 지원 후보 | 스킬 충전 +19.5% |
-| 대장 성장 | 공격형 · 새 1장 P01–P02: 적 5마리마다 +10% · 새 무한: 100마리마다 +5% · 최대 +100% |
+| 대장 성장 | 공격형 · 캠페인: 적 5마리마다 +10% · 무한모드: 100마리마다 +5% · 최대 +100% |
 | 지속 효과 · 좌표 수신 | 로켓병 공격 속도 +15% |
 | 스킬 · 포격 요청 | 기본 충전 16초 · 사거리 35m · 반경 2.4m 범위 공격 6회 |
 | 지원 효과 | 대장 스킬 충전 속도 +19.5% |
@@ -42,7 +42,7 @@ hd3_status: "제품 HD3 등록"
 
 [연결 대장](../../narrative-intake.json)의 C1 지역과 [제품 장면](../../../../assets/catalog/narrative-product.js)의 실제 화자·배우를 대조했다. 조건부 장면을 포함하며 해금·소유 또는 첫 등장 순서표가 아니다. 아래는 지역별 한 예시다.
 
-- C1-P02 (32장면) · br_penguin_discover · [원고](../../cast/penguin.md)
+- C1-P02 (33장면) · br_penguin_discover · [원고](../../cast/penguin.md)
 - C1-P03 (4장면) · br_p03_city_entry · [원고](../../../../lore/SCENARIO.md)
 - C1-P04 (2장면) · c1p04_ep4 · [원고](../../../../lore/SCENARIO.md)
 - C1-P05 (3장면) · join_newt · [원고](../../cast/newt.md)

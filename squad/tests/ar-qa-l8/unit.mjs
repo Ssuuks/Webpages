@@ -69,6 +69,12 @@ test('skill mode is a separate sibling button, gauge stays visual and statuses s
  h.charge=1;update();assert.match($('skillBtn')['aria-label'],/준비!/);assert.equal($('skillModeText').textContent,'수동');
  g.data.set.autoSkill=true;update();assert.equal($('skillModeText').textContent,'자동');assert.equal($('skillMode')['aria-pressed'],'true');assert.match($('skillBtn')['aria-label'],/자동 대기/);
  h.act=3;update();assert.equal($('skillModeText').textContent,'자동');assert.match($('skillBtn')['aria-label'],/발동 3초/);h.act=0;h.cd=7;update();assert.equal($('skillModeText').textContent,'자동');assert.match($('skillBtn')['aria-label'],/대기 7초/);assert.equal($('skillLbl').textContent,'Counter');
+ // 딸깍: 숫자는 준비 상태일 때만 이름에 붙고, 조작 모드 버튼은 독립적으로 유지한다.
+ Object.assign(h,{cd:0,skillGain:96});g.fmtN=String;g.data.set.autoSkill=false;update();
+ assert.equal($('skillModeText').textContent,'수동');assert.equal($('skillLbl').textContent,'Counter · +96명');
+ h.skillGain=120;update();assert.equal($('skillLbl').textContent,'Counter · +120명');assert.match($('skillBtn')['aria-label'],/120명/);
+ g.data.set.autoSkill=true;update();assert.equal($('skillModeText').textContent,'자동');assert.equal($('skillLbl').textContent,'Counter · +120명');
+ h.charge=.3;update();assert.equal($('skillLbl').textContent,'Counter');
 });
 
 test('mode toggle uses committed settings command, ignores repeat while pending, handles rejection without casting',async()=>{

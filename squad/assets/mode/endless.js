@@ -268,23 +268,25 @@ export function modePickCardB(s,i,opt,{clamp,cardInfo,tierMax,addSpecial,enhAdd,
   return true;
 }
 
-export function modeTrimB(s,{trimT,segSupply,gain,BUILD,segCoins,emit,segInfo}) {
+export function modeTrimB(s,{trimT,segSupply,gain,BUILD,segCoins,emit,segInfo,stay=0}) {
   const e = s.endless, q = s.squad;
   if (!e || !e.bld || e.trimAt === e.bosses) return;
   e.trimAt = e.bosses;
   const T = trimT(e.seg), n0 = q.n, add = segSupply(e.seg);
   gain(s, add, q.x, q.z, 'supply');
   const n = q.n;
-  let keep = n, coin = 0;
+  let keep = n, coin = 0, extra = 0;
   if (n > T) {
-    keep = Math.max(1, Math.round(T + BUILD.trim.keep * (n - T)));
+    const base = Math.max(1, Math.round(T + BUILD.trim.keep * (n - T)));
+    keep = stay > 0 ? Math.max(base, Math.round(T + (BUILD.trim.keep + stay) * (n - T))) : base;   // 딸깍 지원: 정착할 병사 일부가 더 남는다. 다음 구간 위협 · 적 공격은 T까지만 보므로 그대로
+    extra = keep - base;
     coin = Math.max(0, Math.round(segCoins(e.seg) * Math.log2(n / T)));
     q.n = keep;
     e.bank += coin;
     s.stats.trimN = (s.stats.trimN || 0) + (n - keep);
     s.stats.trimC = (s.stats.trimC || 0) + coin;
   }
-  e.trim = { T, n0, add: n - n0, n, keep, cut: n - keep, coin };
+  e.trim = { T, n0, add: n - n0, n, keep, cut: n - keep, coin, ...(extra > 0 ? { stay: extra } : {}) };
   emit(s, { t: 'rest', seg: e.seg, tag: segInfo(e.seg).tag, ...e.trim, x: q.x, z: q.z });
 }
 

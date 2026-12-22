@@ -67,7 +67,7 @@ test('C inventory: 47 bound rows, wind is StageSpec-only, 15 added IDs including
   assert.equal(C.battle.list('bboss').filter(x=>!x.id.includes('c-test')).length,20); // + bboss:grand (endless great king)
   assert.equal(C.battle.list('bfoe').length,24); // + sentry, decoy, wall, wall-weak, hot-drum (boss duels)
   const affinity=C.l2.require('l2affinity',AFFINITY_ID).data.rows;
-  assert.equal(affinity.length,5);
+  assert.equal(affinity.length,7); // APPROVED-DIFF 2026-12-23: the squad's 소총 and 산탄총 have their own affinity rows
   for(const row of affinity) for(const type of ['human','shield','large','building']) assert.ok(Number.isFinite(row[type]));
 });
 test('C contact mycelium persists after consumption, periodic port damage and restore',()=>{

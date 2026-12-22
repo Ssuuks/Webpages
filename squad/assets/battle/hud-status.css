@@ -61,6 +61,8 @@
 @media(max-height:600px){#skillBtn,#skillMode{--skill-top:61%;--skill-size:76px}}
 @media(prefers-reduced-motion:reduce){#skillBtn.ready,#skillBtn.ready .face,#skillBtn.nope{animation:none}}
 #skillBtn #skillLbl{left:auto;right:0;transform:none;width:max-content;min-width:76px;max-width:112px;text-align:center;box-sizing:border-box;white-space:normal}
+/* The ready reinforcement number stays next to the skill name, not inside the mode toggle. */
+#skillBtn #skillLbl.has-gain{max-width:min(180px,calc(100vw - 24px));white-space:nowrap}
 body:has(#guide:not([hidden])) #skillBtn,body:has(#guide:not([hidden])) #skillMode{visibility:hidden}
 @media(min-width:800px){
   #hud.live-hud-product .live-hud-recovery,#hud.live-hud-product .live-hud-growth,#hud.live-hud-product .live-hud-effects{justify-content:center}
