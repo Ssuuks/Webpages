@@ -187,8 +187,9 @@ test('AB09 all seven ammo coexist; pierce and shock actually hit distinct target
   run(bt,240);
   const b=body(bt), sl=slot(bt,b.l2), stats=bt.l2view().ledger()[b.l2], log=stats.byAbility;
   assert.equal(b.profile,'pierce');
-  assert.equal(sl.riders.length,5);
-  assert.equal(b.spd,1.25);
+  // APPROVED-DIFF 2026-12-22 (user): frost adds a foe-only deep slow, rapid 1.25 -> 1.2.
+  assert.equal(sl.riders.length,6);
+  assert.equal(b.spd,1.2);
   const direct=log[sl.ability], arc=log['l2ability:ally-shock-arc'];
   assert.ok(direct.hits>stats.shots, 'pierce must strike more than one target per projectile on average: '+JSON.stringify({direct,shots:stats.shots}));
   assert.ok(arc.hits>0 && arc.damage>0,'shock must actually damage a neighbour');
@@ -541,7 +542,7 @@ test('Moru receipt shares the detail skill shout and describes the live kit', as
   assert.equal(joinCardQuote(fresh, 'mungchi'), HEROES.mungchi.line);
   const first = joinCombatNotes('fox', 1);
   assert.match(first.skill, /전방 4m.*3초.*45%.*15초/);
-  assert.match(first.passive, /5% 확률로 추가 피해/);
+  assert.match(first.passive, /5% 확률로 해당 타격 피해의 100%를 추가/);
   assert.equal(first.supportName, '대장 화력');
   assert.match(first.support, /대장의 공격력이 10%/);
   assert.match(joinCombatNotes('fox', 2, 3).skill, /47\.78%/, 'CD-HR2 2026-12-21: Lv10 cap 70%, Lv2 0.4778');

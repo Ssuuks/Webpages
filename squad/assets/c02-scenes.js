@@ -31,7 +31,7 @@ export function c02NarrativeDefinitions(regions=C02_PREVIEW_REGIONS){
       if(previous&&batches.get(previous)!==batch)rules.push({kind:'fact',fact:{kind:'scene-seen',id:vnId(previous)}});
       batches.set(scene.id,batch);
       return {namespace:'narrative-scene',id:vnId(scene.id),source:scene.source.path+':'+scene.source.lines[0],
-        data:{title:scene.title,trigger,priority:priority++,condition:{kind:'all',children:rules},frames:scene.frames}};
+        data:{title:scene.title,trigger,priority:priority++,condition:{kind:'all',children:rules},...(scene.bgm?{bgm:scene.bgm}:{}),frames:scene.frames}};
     });
   });
 }

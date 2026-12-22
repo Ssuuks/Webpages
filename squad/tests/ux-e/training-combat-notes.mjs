@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { trainingCombatNotes } from '../../assets/matesview.js';
+import { heroGrowthForPlayer,heroGrowthOf,joinCombatNotes } from '../../assets/training-guide.js';
 
 test('training shows the current Moru kit with separate lead and support levels', () => {
   const base = trainingCombatNotes('fox', 1, 2);
   assert.equal(base.cd, 15);
   assert.match(base.skill, /45% 감소/);
-  assert.match(base.passive, /5% 확률/);
+  assert.match(base.passive, /5% 확률로 해당 타격 피해의 100% 추가/);
+  assert.match(joinCombatNotes('fox',1,2).passive,/5% 확률로 해당 타격 피해의 100%를 추가/);
   assert.match(base.support, /13\.5%/);
   const upgraded = trainingCombatNotes('fox', 2, 2);
   assert.match(upgraded.skill, /47\.78% 감소/);
@@ -62,4 +64,15 @@ test('locked hero guidance follows the current M02 join data, not the legacy sav
     {type:'join-progress'},port(wallet()),{revision:0});
   assert.ok(!joinAt(30).roster.members['mate:penguin']);
   assert.ok(joinAt(31).roster.members['mate:penguin']);
+});
+
+test('player-facing growth copy drops internal role/version jargon but leaves wiki taxonomy intact',()=>{
+  const cases=[['mungchi','운영형','병력 비례'],['fox','공격형','처치 성장'],['bori','방어형','진군 성장']];
+  for(const [id,internal,label] of cases){
+    assert.equal(heroGrowthOf(id)[0],internal);
+    const player=heroGrowthForPlayer(id);
+    assert.equal(player[0],label);
+    assert.doesNotMatch(player.join(' '),/V3|운영형|공격형|방어형|P01|P02/);
+    assert.ok(player[1].length>0);
+  }
 });

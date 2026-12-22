@@ -40,6 +40,10 @@ const testBattle = [
   d('bweapon','c-test-strong',{template:gun.id,role:'gun',aim:'nearest',shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:100}]}),
   d('bsquad','c-test-strong',{label:'strong',start:100,nMax:300,weapon:'bweapon:c-test-strong',death:{minLoss:3,frac:0.2,chance:1},escortMin:0}),
   d('bsquad','c-test-squad',{label:'test',start:100,nMax:300,weapon:'bweapon:c-test-gun',death:{minLoss:3,frac:0.2,chance:1},escortMin:0}),
+  // The approach/clash rules of a boss without a duel (product: the C02 parade car), with a plain pattern kit.
+  d('bboss','c-test-walker',{label:'fixture walker',tier:4,targetPriority:1,tags:['tank'],hp:460,attack:4,defense:'large',halfX:1.8,depth:.8,gap:.8,move:{speed:.6,approach:1.3},clash:'clash',
+    stagger:{damage:69,time:1.3,push:2,contactOnly:true},slots:['slam','double','clash'].map(role=>({role,ability:'l2ability:c-'+role,auto:false})),phases:[],
+    patterns:[{role:'slam',every:2,warn:1},{role:'double',every:7,warn:1,repeat:{count:2,gap:.6}}]}),
   d('bspecial','medic',{label:'fixture cage target',ability:'l2ability:c-heal',role:'heal',policy:'auto',attackScale:1}),
 ];
 const C = await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun,rider],battle:[...foes.battle,...field.battle,...testBattle],affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-c'}});
@@ -60,8 +64,8 @@ test('C inventory: 47 bound rows, wind is StageSpec-only, 15 added IDs including
   for(const ids of Object.values(bindings)) for(const id of ids) {
     const ns=id.split(':')[0]; assert.ok((ns.startsWith('l2')?C.l2:C.battle).get(ns,id),id);
   }
-  assert.equal(C.battle.list('bboss').length,19);
-  assert.equal(C.battle.list('bfoe').length,19);
+  assert.equal(C.battle.list('bboss').filter(x=>!x.id.includes('c-test')).length,20); // + bboss:grand (endless great king)
+  assert.equal(C.battle.list('bfoe').length,24); // + sentry, decoy, wall, wall-weak, hot-drum (boss duels)
   const affinity=C.l2.require('l2affinity',AFFINITY_ID).data.rows;
   assert.equal(affinity.length,5);
   for(const row of affinity) for(const type of ['human','shield','large','building']) assert.ok(Number.isFinite(row[type]));
@@ -181,7 +185,7 @@ test('C ice death slows surviving enemies, not the squad',()=>{
 
 test('C production boss approaches, strikes en route, then clashes without ranged pattern starts; restore matches',()=>{
   const bt=make({});
-  assert.ok(bt.command({kind:'enterArena',boss:'bboss:mid-yeti',x:2,dz:6}).ok);
+  assert.ok(bt.command({kind:'enterArena',boss:'bboss:c-test-walker',x:2,dz:6}).ok);
   const boss=()=>bt.state().foes.boss;
   const initial=ent(bt,boss());
   const early=run(bt,60); const after=ent(bt,boss());
@@ -231,9 +235,9 @@ test('C drum shot also actually damages nearby enemy, not just squad collateral'
   const r=rec(b,'bfoe:brute')[0];assert.ok(r&&ent(b,r).hp<90);
 });
 test('C production boss stagger is contact-only and pushes away before reapproach',()=>{
-  const far=make({},true);assert.ok(far.command({kind:'enterArena',boss:'bboss:mid-yeti',x:0,dz:6}).ok);
+  const far=make({},true);assert.ok(far.command({kind:'enterArena',boss:'bboss:c-test-walker',x:0,dz:6}).ok);
   assert.ok(!kind(run(far,2),'bossStagger').length);
-  const near=make({},true);assert.ok(near.command({kind:'enterArena',boss:'bboss:mid-yeti',x:0,dz:1.0}).ok);
+  const near=make({},true);assert.ok(near.command({kind:'enterArena',boss:'bboss:c-test-walker',x:0,dz:1.0}).ok);
   const b=near.state().foes.boss, z0=ent(near,b).z;
   const cs=run(near,2);
   assert.ok(kind(cs,'bossStagger').length);assert.ok(ent(near,b).z>z0+1);
@@ -241,9 +245,9 @@ test('C production boss stagger is contact-only and pushes away before reapproac
   const copy=restoreBattle({checkpoint:near.checkpoint(),content:C});assert.equal(near.digest(),copy.digest());
 });
 
-test('TARGET01 all 38 production enemy types classified, hittable props and enemy scores unique',()=>{
-  const ds=[...C.battle.list('bfoe'),...C.battle.list('bboss')];
-  assert.equal(ds.length,38);
+test('TARGET01 all 44 production enemy types classified, hittable props and enemy scores unique',()=>{
+  const ds=[...C.battle.list('bfoe'),...C.battle.list('bboss')].filter(x=>!x.id.includes('c-test'));
+  assert.equal(ds.length,44);
   for(const {data:d} of ds){
     assert.ok(Number.isInteger(d.tier)&&d.tier>=1&&d.tier<=5);
     assert.ok(Number.isInteger(d.targetPriority)&&d.targetPriority>=0&&d.targetPriority<=100);
@@ -252,7 +256,7 @@ test('TARGET01 all 38 production enemy types classified, hittable props and enem
   const props=C.battle.list('bprop').filter(x=>x.data.hittable!==false);
   assert.equal(props.length,11);
   const scores=[...ds,...props].map(x=>x.data.targetPriority);
-  assert.equal(new Set(scores).size,49);
+  assert.equal(new Set(scores).size,55);
   assert.ok(C.battle.require('bfoe','bfoe:officer').data.targetPriority>C.battle.require('bboss','bboss:lava').data.targetPriority);
 });
 test('TARGET02 catalog rejects invalid tier, fractional priority, unknown/duplicate tag and partial metadata',()=>{
@@ -402,9 +406,9 @@ test('B1 actual production healer excludes rolling drum and boss summon retains 
   const drum=l2.spawn(unitSpec({label:drumLabel,x:1,z:1,hp:10,defense:'building'}));
   const act=l2.activate(src,'l2ability:c-heal');assert.ok(act.ok,JSON.stringify(act));
   assert.ok(l2.entity(t).hp>10);assert.equal(l2.entity(drum).hp,10);
-  const bt=make({});assert.ok(bt.command({kind:'enterArena',boss:'bboss:city',x:0,dz:35}).ok);
-  for(let i=0;i<1200&&!rec(bt,'bfoe:rolling-drum').length&&!bt.result();i++)run(bt,1,{dir:0});
-  const body=rec(bt,'bfoe:rolling-drum')[0];assert.ok(body,'city summon must spawn a rolling drum');
+  const bt=make({});assert.ok(bt.command({kind:'enterArena',boss:'bboss:lava',x:0,dz:35}).ok);
+  for(let i=0;i<1200&&!rec(bt,'bfoe:hot-drum').length&&!bt.result();i++)run(bt,1,{dir:0});
+  const body=rec(bt,'bfoe:hot-drum')[0];assert.ok(body,'lava throw must spawn a burning drum');
   const before=ent(bt,body);assert.equal(before.label,'prop');assert.equal(bt.state().registry[body.l2].kind,'foe');
   const copy=restoreBattle({checkpoint:bt.checkpoint(),content:C});
   assert.deepEqual(run(copy,12),run(bt,12));assert.equal(copy.digest(),bt.digest());
@@ -438,11 +442,13 @@ test('B4 pad entry and exit preserve fixed lateral speed, including restore',()=
   run(b,5,{dir:1});assert.ok(Math.abs(b.state().squad.vx-VMAX)<1e-8);
 });
 
-test('C1 final forms have independent IDs and preserve the initial named combat kit',()=>{
+test('C1 final forms have independent IDs: the named kit plus one combo, hitting harder',()=>{
   for(const k of ['desert','snow','city','forest','lava','park']){
     const normal=C.battle.require('bboss','bboss:'+k), king=C.battle.require('bboss','bboss:'+k+'-king');
     assert.notEqual(normal.id,king.id);
-    const {targetPriority:n,...a}=normal.data,{targetPriority:f,...b}=king.data;
-    assert.deepEqual(a,b,k);assert.ok(f>n,k);
+    const n=normal.data,f=king.data,roles=d=>d.patterns.map(p=>p.role);
+    assert.deepEqual(roles(f).slice(0,-1),roles(n),k);assert.equal(f.patterns.at(-1).kind,'combo',k);
+    for(const key of ['hp','halfX','depth','defense','style','stagger','gap'])assert.deepEqual(f[key],n[key],k+' '+key);
+    assert.ok(f.targetPriority>n.targetPriority&&f.attack>n.attack,k);
   }
 });

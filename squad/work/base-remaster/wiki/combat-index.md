@@ -14,6 +14,7 @@
 | [우락이](encounters/bboss-desert-king.md) | 진보스 | bboss:desert-king | 5 | HD3 등록 |
 | [뽀글이](encounters/bboss-forest.md) | 네임드 보스 | bboss:forest | 5 | HD3 등록 |
 | [뽀글이](encounters/bboss-forest-king.md) | 진보스 | bboss:forest-king | 5 | HD3 등록 |
+| [대왕](encounters/bboss-grand.md) | 무한모드 대왕 | bboss:grand | 5 | HD3 등록 없음 |
 | [마지막 퍼레이드 차](encounters/bboss-last-parade.md) | 진보스 | bboss:last-parade | 5 | 기존 코드 도트 |
 | [화르륵](encounters/bboss-lava.md) | 네임드 보스 | bboss:lava | 5 | HD3 등록 |
 | [화르륵](encounters/bboss-lava-king.md) | 진보스 | bboss:lava-king | 5 | HD3 등록 |
@@ -31,9 +32,11 @@
 | [거구](encounters/bfoe-brute.md) | 일반 적 | bfoe:brute | 3 | HD3 등록 |
 | [대포](encounters/bfoe-cannon.md) | 특수 적 | bfoe:cannon | 3 | HD3 등록 |
 | [수레](encounters/bfoe-cart.md) | 특수 적 | bfoe:cart | 2 | HD3 등록 |
+| [분신](encounters/bfoe-decoy.md) | 보스 소환물 | bfoe:decoy | 2 | HD3 등록 없음 |
 | [불](encounters/bfoe-firez.md) | 특수 적 | bfoe:firez | 2 | HD3 등록 |
 | [기본](encounters/bfoe-grunt.md) | 일반 적 | bfoe:grunt | 1 | HD3 등록 |
 | [치유](encounters/bfoe-healer.md) | 특수 적 | bfoe:healer | 3 | HD3 등록 |
+| [불붙은 드럼통](encounters/bfoe-hot-drum.md) | 전투 오브젝트 | bfoe:hot-drum | 2 | 별도 렌더 경로 |
 | [얼음](encounters/bfoe-ice.md) | 특수 적 | bfoe:ice | 2 | HD3 등록 |
 | [도약](encounters/bfoe-leap.md) | 특수 적 | bfoe:leap | 2 | HD3 등록 |
 | [땅굴](encounters/bfoe-mole.md) | 특수 적 | bfoe:mole | 3 | HD3 등록 |
@@ -41,8 +44,11 @@
 | [officer](encounters/bfoe-officer.md) | 특수 적 | bfoe:officer | 3 | HD3 등록 |
 | [굴러오는 드럼통](encounters/bfoe-rolling-drum.md) | 전투 오브젝트 | bfoe:rolling-drum | 2 | 별도 렌더 경로 |
 | [질주](encounters/bfoe-runner.md) | 일반 적 | bfoe:runner | 2 | HD3 등록 |
+| [얼어붙은 보초](encounters/bfoe-sentry.md) | 보스 소환물 | bfoe:sentry | 1 | HD3 등록 없음 |
 | [방패](encounters/bfoe-shield.md) | 특수 적 | bfoe:shield | 3 | HD3 등록 |
 | [독침](encounters/bfoe-spit.md) | 일반 적 | bfoe:spit | 2 | HD3 등록 |
 | [분열](encounters/bfoe-split.md) | 특수 적 | bfoe:split | 2 | HD3 등록 |
 | [게이트 도둑](encounters/bfoe-thief.md) | 특수 적 | bfoe:thief | 2 | HD3 등록 |
 | [오염](encounters/bfoe-toxic.md) | 특수 적 | bfoe:toxic | 2 | HD3 등록 |
+| [밀려오는 벽](encounters/bfoe-wall.md) | 보스 소환물 | bfoe:wall | 2 | HD3 등록 없음 |
+| [금 간 벽](encounters/bfoe-wall-weak.md) | 보스 소환물 | bfoe:wall-weak | 2 | HD3 등록 없음 |

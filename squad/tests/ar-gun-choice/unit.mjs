@@ -7,6 +7,7 @@ import {biomeOf} from '../../assets/roster.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {createCampaignSession,restoreCampaignSession} from '../../assets/battle/campaign-session.js';
 import {campaignLaunchOptions} from '../../assets/mode/campaign.js';
+import {AMMO_LIVE,ammoLiveText} from '../../assets/catalog/combat-tuning.js';
 import {BODY_WEAPON_TUNING,bodyWeaponTuning} from '../../assets/battle/growth.js';
 const content=await createProductBattleContent();
 const level=L=>{const l=structuredClone(prepareLevel(L,1));for(const k of ['rows','foes','props','saws','rocks','mines','fires','pads','winds','divs','lanes','marks'])l[k]=[];l.arenaZ=400;return l;};
@@ -41,4 +42,40 @@ test('소총 really fires 8% slower, in V3 (L12) and in the older rules (L60) al
   assert.equal(r.view().squad.weapon,'bweapon:rifle');
   for(let i=0;i<240;i++){s.step({tx:0});r.step({tx:0});}
   assert.deepEqual(r.checkpoint(),s.checkpoint());
+});
+
+/* ---- 2026-12-22 ammo numbers (user-approved): one table feeds battle and player text ---- */
+const l2data=k=>content.l2.require('l2effect',k).data;
+const sortie=(ammo,edit,L=12)=>{const l=level(L);edit?.(l);return createCampaignSession({content,level:l,runId:'ammo:'+ammo+L,biome:biomeOf(L).id,bossGap:BOSS_GAP,
+  ...campaignLaunchOptions({start:60,fire:0,hero:null,pets:[],ammo,gun:'rifle'},{cycle:1,L})});};
+test('빙결탄 slows an ordinary foe by 70% for 2 s, a boss still by the old 25%',()=>{
+  const slowest=(s,pick,sec)=>{let base=0,low=Infinity;for(let i=0;i<sec*60;i++){s.step({tx:0});const v=pick(s);if(v>0){base=Math.max(base,v);low=Math.min(low,v);}}return low/base;};
+  const src=prepareLevel(12,1).foes.find(f=>f.kind==='brute')??prepareLevel(12,1).foes[0];
+  const foe=slowest(sortie('frost',l=>{l.foes=[{...structuredClone(src),kind:'brute',x:0,z:30,hp:1e7,max:1e7}];}),s=>s.view().foes[0]?.speed??0,8);
+  assert.ok(Math.abs(foe-.3)<1e-9,'foe '+foe);
+  assert.deepEqual([...l2data('l2effect:ally-frost-deep').targetLabels],['foe']);
+  assert.equal(l2data('l2effect:ally-frost').op.multiplier,.75);
+  const s=sortie('frost',l=>{l.arenaZ=20;});const seen=new Set();
+  for(let i=0;i<60*8;i++){s.step({tx:0});for(const e of s.checkpoint().battle.l2.entities)if(e.label==='boss')for(const x of e.st)seen.add(x.e);}
+  assert.deepEqual([...seen],['l2effect:ally-frost']);
+});
+test('every ammo evolution is at least as strong as the step before it',()=>{
+  for(const [id,rows] of Object.entries(AMMO_LIVE)) for(let i=1;i<rows.length;i++) for(const k of Object.keys(rows[i])){
+    if(id==='shock'&&i===2) continue;   // three weaker arcs replace one
+    assert.ok(rows[i][k]>=rows[i-1][k],`${id} ${i} ${k}`);
+  }
+  const s=AMMO_LIVE.shock; assert.ok(s[2].share*s[2].arcs>s[1].share*s[1].arcs);
+});
+test('battle content and player text read the same ammo table; 이슬 keeps her own poison',()=>{
+  assert.equal(l2data('l2effect:ally-acid').op.factor,AMMO_LIVE.acid[0].dps);
+  assert.equal(l2data('l2effect:var-acid-two').op.factor,AMMO_LIVE.acid[2].dps);
+  assert.equal(l2data('l2effect:var-frost-two-deep').op.multiplier,1-AMMO_LIVE.frost[2].slow);
+  const gun=content.battle.require('bweapon','bweapon:smg').data;
+  for(const [key,t] of [['pierce',0],['pierce-one',1],['pierce-two',2],['rifle-evo-pierce2',2]]){
+    const p=content.l2.require('l2ability',gun.profiles.find(x=>x.key===key).template).data.delivery.pierce;
+    assert.deepEqual([p.maxTargets,p.retain],[AMMO_LIVE.pierce[t].hits,AMMO_LIVE.pierce[t].retain],key);
+  }
+  assert.equal(l2data('l2effect:ally-acid-vine').op.factor,.1);
+  assert.ok(content.l2.require('l2ability','l2ability:ally-basic-sprite').data.effects.includes('l2effect:ally-acid-vine'));
+  assert.match(ammoLiveText('frost'),/2초 동안 70%/); assert.match(ammoLiveText('pierce',2),/3마리까지 80%/); assert.match(ammoLiveText('acid'),/매초 총알 1발/);
 });

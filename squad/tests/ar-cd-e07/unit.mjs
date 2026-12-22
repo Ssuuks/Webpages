@@ -19,7 +19,7 @@ test('E07 A: launch projection consumes existing generated campaign, learning an
     const b=launch(L,cycle,{kind});
     const {config}=b.checkpoint().battle;
     assert.equal(config.mode.kind,kind);
-    assert.equal(config.mode.arena.hp,lv.bossHp);
+    assert.equal(config.mode.arena.hp,lv.bossHp*(kind==='campaign'?c1BossHpMul(L,cycle):1));
     assert.equal(config.stage.rows.length,lv.rows.length);
     assert.equal(config.stage.foes.length,lv.foes.length);
     assert.deepEqual(config.stage.foes.map(f=>f.hp).sort((a,b)=>a-b),lv.foes.map(f=>f.hp).sort((a,b)=>a-b));
@@ -384,7 +384,7 @@ test('E07 review P1-05: G02 real weapon crate rank raises rifle damage with no t
   const restored=makeEndlessProduct({content,checkpoint:JSON.parse(JSON.stringify(crate.checkpoint())),runId:'g02-review-rank'});
   assert.equal(rankOf(restored),1);
 });
-import { isWorldEnd } from '../../assets/c1.js';
+import { isWorldEnd, c1BossHpMul } from '../../assets/c1.js';
 test('E07 T: table-backed campaign 240 layouts and normal/elite/king launch grades survive cutover',()=>{
   const grades=new Map();
   for(let c=1;c<=4;c++)for(let L=1;L<=60;L++){
@@ -585,7 +585,7 @@ test('Generated supply width is shared by actual collision bodies, screen and re
 test('Boss warning and judgement use widened catalog attack geometry',async()=>{
   const {telegraphShape}=await import('../../assets/battle/projection.js');
   const {telegraphOutline}=await import('../../assets/battle/telegraph-view.js');
-  for(const [role,width] of [['slam',3.3],['charge',3.3],['double',3.3],['wide',6.6]]){
+  for(const [role,width] of [['slam',3.3],['charge',3.3],['double',3.3],['wide',5.2]]){
     const ability='l2ability:c-'+role;
     const t=telegraphShape(content,{ability,x:0,z:0,ox:0,oz:20,dx:0,dz:-1});
     assert.equal(t.width,width);
@@ -605,7 +605,7 @@ test('BT-C: real C1 campaign launches the selected bosses; non-campaign modes re
   for(const [L,id] of cases){
     const b=launch(L,1,{kind:'campaign'});
     assert.equal(b.checkpoint().battle.config.mode.arena.boss,'bboss:'+id,'L'+L);
-    assert.equal(b.checkpoint().battle.config.mode.arena.hp,prepareLevel(L,1).bossHp);
+    assert.equal(b.checkpoint().battle.config.mode.arena.hp,prepareLevel(L,1).bossHp*c1BossHpMul(L));
   }
   assert.equal(launch(1,1,{kind:'attract'}).checkpoint().battle.config.mode.arena.boss,'bboss:desert');
   assert.equal(launch(1,2,{kind:'learning'}).checkpoint().battle.config.mode.arena.boss,'bboss:desert');

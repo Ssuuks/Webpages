@@ -4,8 +4,8 @@ const source = 'catalog/battle-common.js';
 const def = (namespace, key, data) => ({ namespace, id: namespace + ':' + key, source, data });
 const affinity = [
   ['light', 1.1, 0.9, 1.0, 1.0],
-  ['rifle', 1.0, 1.2, 1.2, 1.0],
-  ['shotgun', 1.5, 0.7, 1.0, 1.5],
+  ['rifle', 1.0, 1.35, 1.35, 1.0],
+  ['shotgun', 1.7, 0.7, 1.0, 1.5],
   ['heavy', 0.8, 1.2, 1.5, 1.5],
   ['sniper', 1.2, 1.5, 1.3, 0.5],
 ];

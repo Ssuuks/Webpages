@@ -1,5 +1,6 @@
-// CD-E06-AB production allied definitions. All numbers provisional; no legacy or runtime imports.
+// CD-E06-AB production allied definitions. All numbers provisional; no runtime imports; ammo numbers come from combat-tuning.js.
 // IDs are stable data references, not character definitions or engine dispatch keys.
+import { AMMO_LIVE } from './combat-tuning.js';
 const S = value => ({ value, unit: 'Sec' }), M = value => ({ value, unit: 'M' });
 const def = (namespace, key, data, anchor) => ({ namespace, id: namespace + ':' + key,
   source: 'catalog/battle-allies.js; roster.js#' + anchor, data });
@@ -36,7 +37,7 @@ const gunAbility = (g, profile = '') => ability('gun-' + g.key + (profile ? '-' 
   targeting: { mode: 'forward' },
   autoTrigger: 'continuous',
   volley: { count: 1, spreadDeg: 0, lane: { from: 'body', pad: g.pad, jitter: 0.8 } },
-  delivery: projectile(g.speed, g.range, profile === 'pierce' ? 2 : 1, profile === 'pierce' ? 0.6 : 1)
+  delivery: projectile(g.speed, g.range, profile === 'pierce' ? AMMO_LIVE.pierce[0].hits : 1, profile === 'pierce' ? AMMO_LIVE.pierce[0].retain : 1)
 }, 'GUNS/AMMO');
 const healing = (key, coefficient, period, anchor) => ability(key, { coefficient, period: S(period), range: M(2),
   targeting: { mode: 'self' }, filter: 'friendly', shape: circle(2, 4), effects: ['l2effect:mend'] }, anchor);
@@ -50,13 +51,17 @@ const cone = (key, radius, coefficient, anchor, effects = ['l2effect:direct', E(
 export const l2 = [
   ...guns.flatMap(g => [gunAbility(g), ...profiles.map(p => gunAbility(g, p))]),
   effect('frost', { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 0.75 }, ...status(0.8, { group: 'ally-frost' }) }, 'AMMO'),
-  effect('acid', { op: damage('attack', 0.1), ...status(3, { group: 'ally-acid', interval: S(1) }) }, 'AMMO'),
+  // Frost rounds hold ordinary foes hard; bosses (and the hero mist below) keep the plain `frost` slow, so boss duels are not stalled.
+  effect('frost-deep', { targetLabels: ['foe'], op: { kind: 'stat', stat: 'moveSpeed', multiplier: 1 - AMMO_LIVE.frost[0].slow }, ...status(AMMO_LIVE.frost[0].time, { group: 'ally-frost' }) }, 'AMMO'),
+  effect('acid', { op: damage('attack', AMMO_LIVE.acid[0].dps), ...status(AMMO_LIVE.acid[0].time, { group: 'ally-acid', interval: S(1) }) }, 'AMMO'),
+  // 이슬's basic keeps its own small poison: tuning the ammo must not change a hero.
+  effect('acid-vine', { op: damage('attack', 0.1), ...status(3, { group: 'ally-acid', interval: S(1) }) }, 'HEROES'),
   // Independent on-hit arc: the L2 follow-up picks the nearest other hostile from the impact target.
   // It does not inherit riders, so pierce and other ammo stack without recursive arcs.
   effect('shock', { op: { kind: 'cast', ability: A('shock-arc') } }, 'AMMO'),
-  ability('shock-arc', { ...atk('rifle'), coefficient: 0.4, range: M(2), targeting: near('target') }, 'AMMO'),
+  ability('shock-arc', { ...atk('rifle'), coefficient: AMMO_LIVE.shock[0].share, range: M(AMMO_LIVE.shock[0].r), targeting: near('target') }, 'AMMO'),
   effect('burst', { op: { kind: 'cast', ability: A('burst-splash') } }, 'AMMO'),
-  ability('burst-splash', { ...atk('heavy'), coefficient: 0.35, range: M(1), targeting: { mode: 'self' }, shape: circle(1) }, 'AMMO'),
+  ability('burst-splash', { ...atk('heavy'), coefficient: AMMO_LIVE.burst[0].share, range: M(AMMO_LIVE.burst[0].r), targeting: { mode: 'self' }, shape: circle(AMMO_LIVE.burst[0].r) }, 'AMMO'),
   // CD-HR: ordinary ammo replaces cure. Only actual foe bodies below the post-hit HP threshold; never bosses, gates or props.
   effect('execute', { targetLabels: ['foe'], op: { kind: 'execute' }, when: { kind: 'compare', metric: { kind: 'hp-ratio' }, op: 'lte', value: 0.1 } }, 'AMMO'),
   // Eutteum-only reusable effect: chance and per-target cooldown are provisional balance inputs, not engine constants.
@@ -102,7 +107,7 @@ export const l2 = [
     targeting:near('point'),delivery:area(0.45,1,0),shape:circle(1.55,5)},'HEROES'),
   aimed('basic-cat','rifle',1.2,1.4,28,{delivery:projectile(40,28,3,0.6)},'HEROES'),
   ability('basic-sprite',{...atk('rifle'),coefficient:0.75,period:S(1.3),range:M(26),
-    targeting:near('point'),shape:circle(1.2,4),effects:['l2effect:direct',E('acid'),E('root-snare')]},'HEROES'),
+    targeting:near('point'),shape:circle(1.2,4),effects:['l2effect:direct',E('acid-vine'),E('root-snare')]},'HEROES'),
   ability('basic-newt',{...atk('heavy'),coefficient:2.1,period:S(1.6),range:M(5),
     shape:{kind:'cone',radius:M(5),angleDeg:100,maxTargets:8},effects:['l2effect:direct',E('spanner-push')]},'HEROES'),
   ability('basic-puppy',{...atk('light'),coefficient:0.35,period:S(2.5),range:M(24),
@@ -163,8 +168,8 @@ export const battle = [
   mod('saw-special-guard', [val('death.guard', 1, { causes: ['saw'] })], 'UNITS'),
   mod('ammo-pierce', [profile('pierce')], 'AMMO'),
   mod('ammo-burst', [rider('burst')], 'AMMO'),
-  mod('ammo-rapid', [val('attack.speed', 1.25, { src: ['body'] })], 'AMMO'),
-  mod('ammo-frost', [rider('frost')], 'AMMO'),
+  mod('ammo-rapid', [val('attack.speed', AMMO_LIVE.rapid[0].rate, { src: ['body'] })], 'AMMO'),
+  mod('ammo-frost', [rider('frost'), rider('frost-deep')], 'AMMO'),
   mod('ammo-shock', [rider('shock')], 'AMMO'),
   mod('ammo-acid', [rider('acid')], 'AMMO'),
   mod('ammo-execute', [rider('execute')], 'AMMO'),

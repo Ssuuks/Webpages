@@ -23,11 +23,12 @@ import { legacyView } from './app/game.js';
 import { sceneNow, sceneUpcoming } from './app/commands.js';
 import {catalogScenePresentation,narrativeSceneId} from './domain/scene.js';
 import { PATCH } from './patch.js';
+import {AMMO_LIVE,ammoLiveText} from './catalog/combat-tuning.js';
 import {createProductBattleContent,productCombos,productContentDescriptions} from './battle/product.js';
 import {createCampaignSession,restoreCampaignSession,mainStoryLevel} from './battle/campaign-session.js';
 import {campaignBotInput,newCampaignDisplay,syncCampaignView,bossPatternStates} from './battle/campaign-view.js';
 import {createDragInput} from './battle/drag-input.js';
-import {mountLiveStatus,mountBossStatus} from './battle/hud-status.js';
+import {mountLiveStatus,mountBossStatus,patIcon} from './battle/hud-status.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {prepareCampaignStageDefinition} from './mode/campaign-stage-definition.js';
@@ -39,12 +40,12 @@ const campaignBiome=(L,cycle=1)=>cycle===2?(BIOMES.find(b=>b.id===c02RegionAt(L)
 const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
 const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
-import {makeEndlessProduct} from './battle/endless-product.js';
+import {endlessBossDef,makeEndlessProduct} from './battle/endless-product.js';
 import { formationPortrait, paintedPortrait, VILLAGE_ART } from './settlementart.js';
 import { warmImages } from './vn-player.js';
 import { resolvePoseArt } from './vn-pose.js';
 import { isImmediateAuto } from './battle/hero-auto.js';
-import { heroGrowthOf, trainingCombatNotes } from './training-guide.js';
+import { heroGrowthForPlayer, trainingCombatNotes } from './training-guide.js';
 // Battle-skill source expressions: serious slot only. Moru shares the V07 VN family.
 const SKILL_FACE_SOURCE = Object.freeze({
   "mungchi": productImage('product.art-concepts.br-character.mungchi.mungchi-vn-serious-v01'),
@@ -84,7 +85,7 @@ import { SRC_NAME, LOSS_NAME, recentDamageShares } from './playlog.js';
 import { levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
-  FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS, LEARN } from './roster.js';
+  FX_LV_SOFT, FX_SLOTS, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS, LEARN } from './roster.js';
 import {
   tagOf, hasTags, mulText, TAG_FIRE, bossEtaOf, bossClash, supportSize, restartCounts, gateAlts, rowOrdinal, nearMiss, diffParts
 } from './insight.js';
@@ -821,7 +822,7 @@ function openCamp() {
       if(!result.ok)return result;
       const reply=manuscript.camp.choices[index]?.reply||'';
       return {...result,text:reply};
-    }, result=>{if(mode==='social')renderSocial();if(result.news?.length)showTownNews();}))armHistory();
+    }, result=>{if(mode==='social')renderSocial();if(result.news?.length)showTownNews();}, manuscript.bgm))armHistory();
 }
 /* 모닥불 대답은 N02가 확정한다. 질문 번호는 지금 보이는 질문(낡은 대답은 거절) */
 let campBusy = false;
@@ -1149,7 +1150,7 @@ function showBondScene(id,lv) {
 
 }
 const matesView = createMatesView({
-  data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, formationFaceEl, growthOf: heroGrowthOf, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
+  data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, formationFaceEl, growthOf: heroGrowthForPlayer, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
   petOpen: () => petOpen(), pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
   bondEpisode,
@@ -1161,7 +1162,7 @@ const trainingView = createTrainingView({
   HEROES, MATES, MATE_IDS: TRAIN_MATE_IDS, PET_SLOTS, UPGRADES,
   heroLv: (d, id) => heroLvOf(d, id), heroCost, canLead: mateCanLead, canSup, isAway: mateAway, joined: mateJoined,
   heroLimit, petOpen: () => petOpen(), slots: () => (petOpen() ? data.pets.slots : 0),
-  faceEl: formationFaceEl, poseOf: heroPoseOf, growthOf: heroGrowthOf,
+  faceEl: formationFaceEl, poseOf: heroPoseOf, growthOf: heroGrowthForPlayer,
   combatNotes: (d, id) => trainingCombatNotes(id, heroLvOf(d, id), supLv(d, id)),
   upgInfo, upgCost,
   // 최종 강화(최종 단계를 찍은 칸이 +N으로 이어짐, 무한모드 효과) — 후반에도 같은 줄 모양으로
@@ -1182,6 +1183,7 @@ function renderTraining(id) {
 
 /* 이야기(storyview.js — 단계 2): 대화 상자 · 지난 이야기 · 주민 명부. 장면은 story.js, 셈은 chronicle.js */
 const story = createStoryView({
+  bgm: (cue) => { storyCue = cue; updateMusic(); },
   data: () => data,
   scene: {
     enqueue: (where) => act({ type: 'scene.enqueue', where }),
@@ -1640,7 +1642,7 @@ function renderAmmo() {
   list.textContent = '';
   const cur = ammoForRun(endless);
   for (const id of ['', ...(endless ? AMMO_IDS2 : campaignAmmoIds())]) {
-    const A = { name: '보통탄', stars: 0, ...(id ? AMMO[id] : {}), ...ammoText(id) };
+    const A = { name: '보통탄', stars: 0, ...(id ? AMMO[id] : {}), ...battleAmmoText(id) };
     if (A.good) A.good = A.good.replace('(무한모드 전용)', '');
     const open = !id || ammoOpenOf(data, id);
     const card = document.createElement('div');
@@ -2463,7 +2465,6 @@ function startRaid(level, st, meta) {
 
 /* 보스 체력 막대는 보스 이름 띠(렌더러가 등장 0.2~1.6초에 HUD 바로 아래 그린다)가 지나간 뒤에 — 띠 글자와 겹치지 않게 */
 /* 보스 이름 옆 패턴 아이콘(23.5): 일반 보스 1개, 대왕은 다섯 — 켜짐(on)·지나감(past)·아직(next). 강화판은 + · ++ */
-const PAT_ICON = (k) => 'pat_' + (k === 'double' ? 'slam' : k);
 function patIcons(box, list, b) {
   box.textContent = '';
   const live = b && b.king ? b.pat || [] : null;
@@ -2476,7 +2477,7 @@ function patIcons(box, list, b) {
     let st = 'on';
     if (live && p.k !== 'slam') { const i = sp.indexOf(p.k); st = live.includes(p.k) ? 'on' : i < first ? 'past' : 'next'; }
     c.className = st;
-    c.appendChild(iconEl(PAT_ICON(p.k), 2));
+    c.appendChild(iconEl(patIcon(p.k), 2));
     if (p.up) { const u = document.createElement('sup'); u.textContent = p.up === 3 ? '++' : '+'; c.appendChild(u); }
     const nm = patName(cyc, L, p.k);
     c.title = nm;
@@ -3293,8 +3294,9 @@ const comboNames = (ids) => (ids || []).filter((id) => COMBOS[id]).map((id) => C
 /* 카드 한 장의 글(cardInfo → 화면): kind 종류, lead·from·to 바뀌는 값(숫자로), det 풀이, col 강조 색, icon */
 const executeText = (lv=1) => '체력 10% 이하인 일반 적을 바로 처치해요'
   + (lv>=5?' · 주변에도 피해':'');
-const battleAmmoText = id => id==='cure'?{good:executeText()}:ammoText(id);
-const fxT = (a,lv) => a==='cure'?executeText(lv):bldOf(s)?fx2Text(a,lv):fxText(a,lv);
+const battleAmmoText = id => id==='cure'?{good:executeText()}:AMMO_LIVE[id]?{good:ammoLiveText(id),bad:id==='pierce'?'한 발 피해 −4%':''}:ammoText(id);
+const fxTier = lv => lv>=10?2:lv>=5?1:0;   // same steps as battle/endless-loadout.js tierAt
+const fxT = (a,lv) => a==='cure'?executeText(lv):ammoLiveText(a,fxTier(lv));
 const pct = (x) => Math.round(x * 100);
 /* 개편 판 특수병의 위력 글(그 레벨): 저격·로켓·불 지대 위력 배수, 의무병은 덜 잃는 몫 */
 function spPowText(u, lv) {
@@ -3302,19 +3304,13 @@ function spPowText(u, lv) {
   if (P) return ` · 위력 ×${(P.dmg * (1 + P.lv * (Math.min(lv, BUILD.evo) - 1)) * awk(lv)).toFixed(1)}`;
   return u === 'medic' ? ` · 좀비·보스에게 잃는 병사 −${pct(1 - 1 / (1 + BUILD.med * lv))}%, 회복 +${50 * lv}%` : '';
 }
-/* 개편 판 카드의 '지금 → 고르면' 숫자(레벨 lv의 핵심 수치 — 0이면 '없음'). 탄 효과는 fx2Val, 특수병은 간격·범위·위력 */
+/* 개편 판 카드의 '지금 → 고르면' 숫자(레벨 lv의 핵심 수치 — 0이면 '없음'). 탄 효과는 전투 수치표(ammoLiveText), 특수병은 간격·범위·위력 */
 const r2 = (x) => Math.round(x * 100) / 100;
 function statOf(k, id, lv) {
   if (!lv) return '없음';
   if (k === 'fx') {
     if(id==='cure')return lv>=5?'소멸 + 처치 시 주변 피해':'일반 적 체력 10% 이하 소멸';
-    const v = fx2Val(id, lv);
-    if (v.pierce) return `뒤 ${v.n > 2 ? '전부' : v.n + '마리'}에 ${pct(v.pierce)}% · 벽 ×${r2(v.wall)}${v.ramp ? ` · 뚫을수록 +${pct(v.ramp)}%` : ''}`;
-    if (v.splash) return `반경 ${r2(v.r)}m에 ${pct(v.splash)}%${v.chain ? ` · 유폭 ${pct(v.chain)}%` : ''}`;
-    if (v.chain) return `${v.n}마리에 ${pct(v.chain)}% 튐 · ${r2(v.r)}m${v.conduct ? ' · 덧셈 칸에도' : ''}`;   // 24절 새 탄
-    if (v.dot) return `겹마다 ${Math.round(v.dot * 1000) / 10}% · 최대 ${v.max}겹${v.wall > 1 ? ' · 벽 ×2' : ''}`;
-    if (v.slow) return `${pct(v.slow)}% 느리게 ${v.T}초${v.loss < 1 ? ` · 잃는 병사 −${pct(1 - v.loss)}%` : ''}${v.shatter ? ` · 닿으면 터짐 ${pct(v.shatter)}%` : ''}`;
-    return `피해 +${pct(v.dmg - 1)}% · 속도 +${pct(v.rate - 1)}%${v.boss > 1 ? ` · 보스 +${pct(v.boss - 1)}%` : ''}${v.heat > 1 ? ` · 과열 ×${v.heat}` : ''}`;
+    return ammoLiveText(id,fxTier(lv));
   }
   const L = Math.min(lv, BUILD.evo), a = awk(lv), P = BUILD.sp[id];
   const pow = P ? ` · 위력 ×${(P.dmg * (1 + P.lv * (L - 1)) * a).toFixed(1)}` : '';
@@ -3550,7 +3546,7 @@ function renderPick() {
     row.append(help,b);list.append(row);
   });
   $('pickNext').textContent = `다음 ${segToast(s.endless.seg + 1)}`;   // 적정 병력은 정비 보고에
-  const nextBoss = 'bboss:' + BIOMES[segInfo(s.endless.seg+1).biome].id;
+  const nextBoss = endlessBossDef(s.endless.seg+1);
   const patterns = document.createElement('span');
   patterns.className = 'boss-pats';
   patIcons(patterns,productBossPatList(nextBoss),null);
@@ -3722,7 +3718,7 @@ function showDrop(i, info) {
   g.textContent = '';
   fill(g, colOf(info.a), 'fx_' + info.a, '새로 얻는 효과', ['', nm, lo === hi ? ` Lv${LV(lo)}` : ` Lv${LV(lo)}~${LV(hi)}`], [
     [lo === hi ? fxT(info.a, lo) : `Lv${LV(lo)}: ${fxT(info.a, lo)}`, 'pick-det'],
-    ...lvs.slice(1).map((lv, j) => [`Lv${LV(lv)}이면 더: ${diffParts(fxT(info.a, lvs[j]), fxT(info.a, lv)).hi.map((t) => t.replace(/^새로: /, '')).join(' · ')}`, 'pick-delta']),
+    ...lvs.slice(1).filter((lv, j) => fxT(info.a, lvs[j]) !== fxT(info.a, lv)).map((lv) => [`Lv${LV(lv)}이면: ${fxT(info.a, lv)}`, 'pick-delta']),
     [BUILD.fxSwap.keep > 0 ? `레벨 = 버리는 효과 Lv × ${BUILD.fxSwap.keep}(내림) + 1${capped ? ` · 각성 전에는 Lv${LV(BUILD.evo)}까지` : ''}` : '바꾸면 버리는 효과가 몇 레벨이든 Lv1부터 시작해요', 'pick-rule'],
   ]);
   g.hidden = false;
@@ -5264,6 +5260,7 @@ function updateSpChips() {
 }
 
 /* ---------- 배경 음악 ---------- */
+let storyCue = null;   // 장면이 떠 있는 동안의 서사곡(story-bgm.js)
 function updateMusic() {
   if (!music) return;
   // 일시정지에서 연 설정·백업 화면은 판 음악을 그대로, 카드는 늘 출발 곡(뒤의 시연 상태를 보지 않는다)
@@ -5273,10 +5270,11 @@ function updateMusic() {
   const L = mode === 'card' ? (lv ? lv.L : 1) : s ? s.L || 1 : 1;
   const bi = Math.max(0, BIOMES.indexOf(campaignBiome(L,(s?.endless||s?.mode==='raid')&&mode!=='card'?1:runCycle)));
   const bossOn = mode !== 'card' && s && s.boss && s.boss.hp > 0;
-  const want = mode === 'card' || inRun ? (bossOn ? `boss:${bi}:${s?.battleTag??(mode==='card'&&runCycle===2?c02StageTag(L).tag:tagOf(L).tag)}` : `run:${bi}`) : 'title';
+  let want = mode === 'card' || inRun ? (bossOn ? `boss:${bi}:${s?.battleTag??(mode==='card'&&runCycle===2?c02StageTag(L).tag:tagOf(L).tag)}` : `run:${bi}`) : 'title';
+  if (storyCue) { want = `story:${storyCue}`; if (music.setTempo) music.setTempo(1); }
   if (music.current !== want) music.play(want);
   if (!inRun && music.setTempo) music.setTempo(1);   // 89절: 판 밖 곡은 제 빠르기
-  music.setMuffled(mode === 'pause' || mode === 'pick' || fromRun);   // 멈춘 동안은 먹먹하게(끊지 않는다)
+  music.setMuffled(!storyCue && (mode === 'pause' || mode === 'pick' || fromRun));   // 멈춘 동안은 먹먹하게(끊지 않는다)
 }
 /* 음악의 세기를 판에 맞춘다(프레임마다 — 음악은 마디마다 따라온다): 달리기는 무기 단계·병력·가까운 좀비 수, 보스전은 등급·남은 체력·분노.
    보스 체력이 75·50·25%를 지날 때의 깨지는 소리도 여기서(시뮬레이션에는 그 이벤트가 없다 — 소리만) */

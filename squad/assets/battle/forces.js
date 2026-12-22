@@ -14,6 +14,7 @@ import { MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
 import { inTargetRange, pickTarget, targetMetadata } from './targeting.js';
 import { inCone } from './l2/geometry.js';
 import { isImmediateAuto, shouldAutoActivateHero } from './hero-auto.js';
+import { bossExposed } from './boss-duel.js';
 
 const companion = { team: 'ally', defense: 'human', vitals: 'port', portAffinity: 'none', attackSpeed: 1, moveSpeed: 0,
   killable: false, displaceable: false, guidance: 'none', reactions: [] };
@@ -33,7 +34,8 @@ export function growthEncounterScale(content, reference, catalogWeapon) {
 // ---------- modifier reads (BA contribution points; BR supplies ctx.at(point) in declaration order) ----------
 const forKind = (ctx, point, kind, defId) => ctx.at(point).filter(c => attackSourceMatches(c.e, kind, defId));
 /** Composed multiplier of one point for a source kind, times `base` last (finite, V2-01; saturated by base()). */
-const mul = (ctx, point, kind, base = 1, defId) => finiteProduct([...forKind(ctx, point, kind, defId).map(c => c.v), base]);
+// An exposed boss (boss-duel.js) takes more from every source: one shared base-attack multiplier, 1 outside the window.
+const mul = (ctx, point, kind, base = 1, defId) => finiteProduct([...forKind(ctx, point, kind, defId).map(c => c.v), base, ...(point === 'attack.mul' ? [bossExposed(ctx)] : [])]);
 export const kitDuration = (value, multiplier, cap = 600) => value == null ? value : finiteProduct([value, multiplier], cap);
 const kitPower = (ctx, d, k, shotAtk) => d.power ? d.power.attackScale[Math.min(ctx.kitLevel(k.def), d.power.attackScale.length) - 1] * (1 + d.power.troopInfluence * (shotAtk - 1)) : 1;
 const basicAuto = (ctx, d, a) => d.basic?.ability === a && ['self','forward'].includes(ctx.content.l2.require('l2ability', a).data.targeting.mode);
@@ -190,7 +192,8 @@ export function sync(ctx) {
   const bodyCards=st.mode.growthCards?.body,heroCards=st.mode.growthCards?.hero;
   const step=g ? growthStep(role,g.eligibleKills,role==='defense'?distanceMm(g):0,growthPace(ctx.cfg.mode.kind)) : 0;
   const prior=rev===undefined?null:syncedAssembly.get(ctx);
-  if(prior?.st===st&&prior.rev===rev&&prior.n===n&&prior.peak===peak&&prior.step===step&&prior.bodyCards===bodyCards&&prior.heroCards===heroCards&&prior.body===f.body&&prior.weapon===f.body.weapon&&
+  const exposed=bossExposed(ctx);
+  if(prior?.exposed===exposed&&prior.st===st&&prior.rev===rev&&prior.n===n&&prior.peak===peak&&prior.step===step&&prior.bodyCards===bodyCards&&prior.heroCards===heroCards&&prior.body===f.body&&prior.weapon===f.body.weapon&&
      prior.hero===f.hero&&prior.supports.length===f.supports.length&&prior.sources.length===f.sources.length&&
      prior.sp.length===sp.length&&prior.supports.every((x,i)=>x===f.supports[i])&&
      prior.sources.every((x,i)=>x===f.sources[i])&&prior.sp.every(([o,lv],i)=>o===sp[i].order&&lv===sp[i].lv)) return;
@@ -201,7 +204,7 @@ export function sync(ctx) {
   b.tier = d.body.tier; b.profile = d.body.key; b.n = ctx.st.squad.n;
   f.sources.forEach((s, i) => write(ctx, s, d.sources[i]));
   kitsOf(f).forEach(([k], i) => write(ctx, k, d.kits[i]));
-  if(rev!==undefined)syncedAssembly.set(ctx,{st,rev,n,peak,step,bodyCards,heroCards,body:f.body,weapon:f.body.weapon,hero:f.hero,supports:[...f.supports],sources:[...f.sources],sp:sp.map(x=>[x.order,x.lv])});
+  if(rev!==undefined)syncedAssembly.set(ctx,{exposed,st,rev,n,peak,step,bodyCards,heroCards,body:f.body,weapon:f.body.weapon,hero:f.hero,supports:[...f.supports],sources:[...f.sources],sp:sp.map(x=>[x.order,x.lv])});
 }
 export const refreshPower = sync;
 

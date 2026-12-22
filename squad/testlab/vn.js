@@ -277,6 +277,7 @@ function drawChanges(){
     for(let i=0;i<before.length;i++)if(!after.some(x=>x.key==='b'+i))diff.push('삭제: '+before[i].text);
     if(!equal(after.filter(x=>x.key.startsWith('b')).map(x=>x.key),before.map((_,i)=>'b'+i).filter(k=>after.some(x=>x.key===k))))diff.push('대사 순서 변경');
     if(!equal(e.original.camp??null,e.camp))diff.push('모닥불 선택지 / 응답 변경');
+    const nextBgm=preview(r?.def??{data:e.original},e).bgm??null;if(s==='pending'&&(e.original.bgm??null)!==nextBgm)diff.push('배경음악 '+(e.original.bgm??'자동')+' → '+(nextBgm??'자동'));
     if(!equal(placementOf(e.original),e.placement??placementOf(e.original)))diff.push('발생 조건 / 우선순위 변경: '+JSON.stringify(e.placement));
     row((r?rowLabel(r):e.id)+' · '+({pending:'미반영',conflict:'원본 충돌',reflected:'반영 후보',missing:'제품 장면 없음'}[s]),diff.join('\n'),
       [button('열기',()=>showScene(e.id)),button(s==='reflected'?'반영 확인 후 제거':'이 장면 수정 취소',()=>{if(confirm(s==='reflected'?'PR 반영을 확인했습니까?':'이 장면의 직접 수정 전체를 취소합니까?')){draft.entries=draft.entries.filter(x=>x.id!==e.id);save();drawBeat();drawPlacement();}})]);

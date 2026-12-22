@@ -1,5 +1,5 @@
 // Shared read-only HUD presentation; never queries or advances the battle session.
-import {HEROES,UNITS,PETS} from '../roster.js';
+import {BOSS_PAT,HEROES,UNITS,PETS} from '../roster.js';
 import {patName} from '../chronicle.js';
 import {ICONS} from '../pix/art.js';
 import {bossPatternStates} from './campaign-view.js';
@@ -23,7 +23,13 @@ const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
 // 서식기는 한 번만 만든다(toLocaleString은 부를 때마다 새로 만든다 — 같은 ECMA-402 서식이라 글자는 같다)
 const NUM0=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0}), NUM1=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1,minimumFractionDigits:1});
 const number=n=>NUM0.format(Math.max(0,n));
-const rateText=(n,pool)=>n>0?(n<.1?'+0.1 미만 명/s':'+'+NUM1.format(n)+'명/s'):pool>0?'자동 회복 없음':'회복할 병력 없음';
+// Periodic hero regeneration and an active medic's separate L2 heal pulse are
+// different paths. Don't present the latter as a made-up per-second rate.
+const rateText=(n,pool,medic)=>{
+  if(pool<=0)return '회복할 병력 없음';
+  const regen=n>0?(n<.1?'+0.1 미만 명/s':'+'+NUM1.format(n)+'명/s'):'자동 회복 없음';
+  return medic?(n>0?regen+' · 의무병':'의무병 회복'):regen;
+};
 const live=s=>s&&['run','arena','offer'].includes(s.phase);
 export function growthStatusModel(s){
   const g=live(s)&&s.growth;
@@ -49,6 +55,7 @@ export function leaderStatusModel(s){
 export function hudStatusModel(s){
   const active=live(s),pool=active&&Number.isFinite(s.squad?.pool)?s.squad.pool:0;
   const rate=pool>0&&Number.isFinite(s.squad.recoveryRate)?Math.max(0,s.squad.recoveryRate):0;
+  const medic=pool>0&&(s.squad.sp??[]).some(u=>u.k==='medic');
   const effects=[];
   if(active)for(const m of s.timedMods??[]){
     if(!(m.left>0)||!Number.isFinite(m.left))continue;
@@ -59,7 +66,7 @@ export function hudStatusModel(s){
       effects.push({key:JSON.stringify([m.mod,m.owner,m.src,i]),label:m.promotion?`${m.promotion.name} 등장! · 본대 화력 +${m.promotion.pct}%`:(target?target+' ':'')+def[0],icon:def[1],left:Math.ceil(m.left*10-(m.promotion?1e-8:0))/10});
     }
   }
-  return {active,pool,rate,effects};
+  return {active,pool,rate,medic,effects};
 }
 function dot(name,icon){if(!Object.hasOwn(ICONS,name))return null;try{const el=icon?.(name,3);if(el){el.classList.add('live-hud-dot');el.setAttribute('aria-hidden','true');return el;}}catch{}return null;}
 export function mountLiveStatus(root,icon,portrait){
@@ -84,7 +91,7 @@ export function mountLiveStatus(root,icon,portrait){
     // Hide only this row while the renderer actually displays a skill cut-in.
     // Keep updating the model so the latest values reappear on the first frame after it.
     root.classList.toggle('live-hud-skill-intro',!!skillIntro);
-    setText(pool,'회복 가능 '+number(v.pool)+'명');setText(rate,rateText(v.rate,v.pool));rate.classList.toggle('inactive',!(v.rate>0));
+    setText(pool,'회복 가능 '+number(v.pool)+'명');setText(rate,rateText(v.rate,v.pool,v.medic));rate.classList.toggle('inactive',!(v.rate>0||v.medic));
     const g=growthStatusModel(s);
     const leader=leaderStatusModel(s);
     growth.hidden=!leader;
@@ -111,21 +118,30 @@ export function mountLiveStatus(root,icon,portrait){
     if(children.length!==effects.children.length||children.some((el,i)=>effects.children[i]!==el))effects.replaceChildren(...children);
   };
 }
+const PAT_SAME={double:'slam',drumroll:'slam',firespray:'slam'};
+/** Pattern role -> 9x9 icon name; roles without their own picture share a sibling's. */
+export const patIcon=k=>'pat_'+(Object.hasOwn(ICONS,'pat_'+k)?k:PAT_SAME[k]??'slam');
 export function bossHudModel(s){
   const b=s?.boss;if(s?.phase!=='arena'||!b||b.dead||b.hp<=0)return [];
   const roles=b.patternRoles??[],states=bossPatternStates(s,roles.length),out=[];
   // Read the authoritative telegraph progress; HP outside its window is irrelevant.
+  // A duel boss names what to do now: the exposed window, the push-back, or the running act.
+  if(b.rest>0)return [{key:'rest',label:'빈틈! '+b.rest.toFixed(1)+'초',icon:'star',state:'stun'}];
   if(b.stun>0)return [{key:'stun',label:s.bossChargeBlockedUntil>s.t?'돌진 저지!':'경직',icon:'star',state:'stun'}];
+  if(b.push)return [{key:'push',label:'밀어내라! '+Math.min(99,Math.floor(100*b.push.damage/Math.max(1e-9,b.push.need)))+'%',icon:'gun',state:'warn'}];
+  const act=b.act&&BOSS_PAT[b.act]?.do;
+  if(act)out.push({key:'act',label:act,icon:patIcon(b.act),state:'warn'});
   for(let i=0;i<roles.length;i++){
+    if(act&&roles[i]===b.act)continue;
     const state=states[i];if(state==='idle')continue;
     const role=roles[i], gauge=state==='warn'&&role==='charge'?b.chargeInterrupt:null;
     const label=gauge?.need>0?patName(s.cyc??1,s.L,role)+' 예고 · 저지 피해 '+number(Math.max(0,Math.ceil(gauge.need-gauge.damage)))+' 남음'
       :patName(s.cyc??1,s.L,role)+(state==='warn'?' 예고':' 발동');
-    out.push({key:String(i),label,icon:'pat_'+(role==='double'?'slam':role),state});
+    out.push({key:String(i),label,icon:patIcon(role),state});
   }
   return out;
 }
-const HUD_EDGE=8;
+const HUD_EDGE=8,HINT_TOP=124,HINT_RISE=64;
 // The skill button is fixed in the same CSS coordinate space as the boss anchor.
 // Include its ready/nope motion and the label below the button in the reserved box.
 const centerIn=(x,width,right)=>Math.min(right-width/2,Math.max(HUD_EDGE+width/2,x));
@@ -175,6 +191,8 @@ export function mountBossStatus(root,icon,skillButton){
       }
     }
     // Anchor is already in renderer CSS coordinates, including camera and shake.
-    root.style.left=x+'px';root.style.top=anchor.y+'px';
+    // A running act keeps the ground in front of the boss clear (walls, soldiers, drums): its hint sits above the damage numbers.
+    const above=list[0].key==='act'&&Number.isFinite(anchor.top);
+    root.style.left=x+'px';root.style.top=(above?Math.max(HINT_TOP,anchor.top-HINT_RISE):anchor.y)+'px';
   };
 }

@@ -22,7 +22,7 @@ function definition(id,catalog){
 export function catalogScenePresentation(id,catalog){
   const def=catalogEntry(id,catalog);
   if(!def)return null;
-  return {id,title:def.data.title,lines:def.data.frames,catalogVisual:true};
+  return {id,title:def.data.title,lines:def.data.frames,catalogVisual:true,...(def.data.bgm?{bgm:def.data.bgm}:{})};
 }
 export function scenePresentationList(catalog){
   return catalogEntries(catalog).map(x=>catalogScenePresentation(narrativeSceneId(x),catalog));

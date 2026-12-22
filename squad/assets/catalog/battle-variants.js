@@ -1,6 +1,7 @@
 // E06 D2: tier replacement and independent modifiers. No direct runtime/legacy imports.
 // T overlays weapon and special ability templates deterministically at compile time.
 import {bodyWeaponId} from './battle-allies.js';
+import {AMMO_LIVE} from './combat-tuning.js';
 const S=value=>({value,unit:'Sec'});
 const M=value=>({value,unit:'M'});
 const id=(ns,k)=>ns+':var-'+k;
@@ -25,15 +26,15 @@ const power=(v,src=['body'],targetIds)=>val('attack.mul',v,{src,...(targetIds?{t
 const special=key=>['bspecial:'+key];
 const weapon=key=>[bodyWeaponId(key)];
 const kill={trigger:'kill'};
-const acidIds=['l2effect:ally-acid',...['acid-one','acid-two','acid-deep'].map(k=>id('l2effect',k))];
+const acidIds=['l2effect:ally-acid','l2effect:ally-acid-vine',...['acid-one','acid-two','acid-deep'].map(k=>id('l2effect',k))];
 const hasAnyEffect=ids=>({kind:'any',children:ids.map(effect=>({kind:'fact',fact:{kind:'has-effect',effect}}))});
 // All allied freeze states; excludes generic speed debuffs and unrelated control.
-export const frozenTarget=()=>hasAnyEffect(['l2effect:ally-frost',...['frost-one','frost-two','frost-stop'].map(k=>id('l2effect',k))]);
+export const frozenTarget=()=>hasAnyEffect(['l2effect:ally-frost','l2effect:ally-frost-deep',...['frost-one','frost-two','frost-one-deep','frost-two-deep','frost-stop'].map(k=>id('l2effect',k))]);
 const huntPower=.65, focusPower=.35, flameContact=.15, acidPower=.45, frostHeal=1.20;
 const pct=n=>Math.round(n*100)+'%';
 const largeOrBoss={labels:['foe','boss'],any:[{labels:['boss']},{defenses:['large']}]};
 const foe={targetLabels:['foe']};
-const l2slow=(key,v,t)=>e(key,{kind:'stat',stat:'moveSpeed',multiplier:v},status('ally-frost',t));
+const l2slow=(key,v,t,extra={})=>e(key,{kind:'stat',stat:'moveSpeed',multiplier:v},{...status('ally-frost',t),...extra});
 const l2acid=(key,v,t)=>e(key,dmg('attack',v),{interval:S(1),...status('ally-acid',t)});
 const blast=(key,coef,r)=>[shot(key+'-pulse','heavy',coef,r),cast(key,key+'-pulse')];
 const corpse=(key,coef,r)=>[shot(key+'-pulse','heavy',coef,r),cast(key,key+'-pulse',kill)];
@@ -45,13 +46,14 @@ const burn=(key,coef,r,total)=>[
 const weapons=['rifle','shotgun','marksman'];
 const types=['pierce','burst','rapid','frost','shock','acid','execute'];
 export const l2=[
-  ...blast('burst-one',0.42,1.5),...blast('burst-two',0.52,2),
-  l2slow('frost-one',0.69,1.05),l2slow('frost-two',0.62,1.35),
-  shot('shock-one-pulse','rifle',0.46,2.7,['l2effect:direct'],'target'),
+  ...blast('burst-one',AMMO_LIVE.burst[1].share,AMMO_LIVE.burst[1].r),...blast('burst-two',AMMO_LIVE.burst[2].share,AMMO_LIVE.burst[2].r),
+  l2slow('frost-one',0.69,1.05),l2slow('frost-two',0.62,1.35),   // bosses
+  ...[1,2].map(t=>l2slow('frost-'+(t===1?'one':'two')+'-deep',1-AMMO_LIVE.frost[t].slow,AMMO_LIVE.frost[t].time,foe)),
+  shot('shock-one-pulse','rifle',AMMO_LIVE.shock[1].share,AMMO_LIVE.shock[1].r,['l2effect:direct'],'target'),
   cast('shock-one','shock-one-pulse'),
-  shot('shock-two-pulse','rifle',0.38,2.3),
-  cast('shock-two','shock-two-pulse',{limit:{perActivation:3}}),
-  l2acid('acid-one',0.13,4),l2acid('acid-two',0.16,5),
+  shot('shock-two-pulse','rifle',AMMO_LIVE.shock[2].share,AMMO_LIVE.shock[2].r),
+  cast('shock-two','shock-two-pulse',{limit:{perActivation:AMMO_LIVE.shock[2].arcs}}),
+  l2acid('acid-one',AMMO_LIVE.acid[1].dps,AMMO_LIVE.acid[1].time),l2acid('acid-two',AMMO_LIVE.acid[2].dps,AMMO_LIVE.acid[2].time),
   ...corpse('execute-one',0.22,1.5),...corpse('execute-two',0.30,2),
   e('wall-burst',dmg('unit',0.3),{targetLabels:['prop']}),
   ...corpse('pierce-ricochet',0.45,3),
@@ -63,7 +65,7 @@ export const l2=[
   e('frost-stop',{kind:'restrict',move:true,attack:true},{...foe,chance:0.22,limit:{targetCooldown:S(1.6)},duration:S(0.4),stacking:{policy:'refresh',max:1}}),
   ...corpse('sniper-burst',0.50,1.6),...blast('rocket-extra',0.45,1.65),...blast('rocket-cluster',0.55,2.3),
   e('shock-stop',{kind:'restrict',move:true,attack:true},{...foe,chance:0.2,limit:{targetCooldown:S(1.6)},duration:S(0.6),stacking:{policy:'refresh',max:1}}),
-  l2acid('acid-deep',0.13,6),...corpse('acid-spread',0.30,3),
+  l2acid('acid-deep',AMMO_LIVE.acid[1].dps,6),...corpse('acid-spread',0.30,3),
   ...corpse('shotgun-burst',0.6,1.6),...corpse('marksman-burst',0.55,1.6),
   ...corpse('execute-chain',0.35,2.4), ...burn('rocket-embers',0.18,1.6,2.5),
   e('acid-trigger',dmg('unit',acidPower),{hitTarget:{labels:['foe','boss']},when:hasAnyEffect(acidIds)}),
@@ -74,8 +76,8 @@ export const l2=[
 const ammoRows=[
   ['pierce-one','pierce-two'].map(key=>[{kind:'attack.profile',key}]),
   ['burst-one','burst-two'].map(key=>[varRider(key)]),
-  [[speed(1.35),power(1.05)],[speed(1.5),power(1.12)]],
-  ['frost-one','frost-two'].map(key=>[varRider(key)]),
+  [1,2].map(t=>[speed(AMMO_LIVE.rapid[t].rate),power(AMMO_LIVE.rapid[t].power)]),
+  ['frost-one','frost-two'].map(key=>[varRider(key),varRider(key+'-deep')]),
   ['shock-one','shock-two'].map(key=>[varRider(key)]),
   ['acid-one','acid-two'].map(key=>[varRider(key)]),
   ['execute-one','execute-two'].map(key=>[rider('l2effect:ally-execute'),varRider(key)]),
@@ -133,9 +135,9 @@ const gunTuning={
 };
 export const weaponProfiles=weapons.flatMap(weaponKey=>{
   const row=gunTuning[weaponKey];
-  const pick=(key,hits,evolved)=>({weaponKey,key,template:id('l2ability',weaponKey+'-'+key),hits,...(evolved&&row.padScale?{padScale:row.padScale}:{})});
+  const pick=(key,hits,evolved)=>({weaponKey,key,template:id('l2ability',weaponKey+'-'+key),hits,...(key.includes('pierce')?{retain:AMMO_LIVE.pierce[0].retain}:{}),...(evolved&&row.padScale?{padScale:row.padScale}:{})});
   return [
-    pick('pierce-one',3,false),pick('pierce-two',4,false),
+    pick('pierce-one',AMMO_LIVE.pierce[1].hits,false),pick('pierce-two',AMMO_LIVE.pierce[2].hits,false),
     ...[1,2].map(n=>pick(weaponKey+'-evo'+n,row.inherent[n-1],true)),
     ...[0,1,2].map(n=>pick(weaponKey+'-evo-pierce'+n,2+n,true)),
   ];
