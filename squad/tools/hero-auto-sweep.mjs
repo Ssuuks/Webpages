@@ -59,7 +59,7 @@ export async function runSweep(o, content = undefined) {
     for (const policy of POLICIES) for (const skillTiming of o.timings) {
       const loadout = {...f.loadout, weapon: 'rifle', experimental: true, hero: {...f.loadout.hero, id: hero},
         ...(SQUADS[o.squad] ? {specials: SQUADS[o.squad]} : {})};
-      const t = await runTrial({stageId: L, policy, growthV3: true, traceFoes: false, restoreTick: 0, loadout}, content, undefined, {skillTiming});
+      const t = await runTrial({stageId: L, policy, growthV3: true, traceFoes: false, restoreTick: 0, loadout}, content, undefined, {skillTiming,spitLead:o.spitLead});
       rows.push({squad: o.squad, hero, L, profile: f.profile, policy, skillTiming, won: t.outcome === 'won', stars: t.stars, troops: t.current,
         lowest: t.lowestTroops, act: t.heroActivations, wasted: t.heroWasted, idleS: t.heroIdleS});
     }

@@ -812,13 +812,27 @@ function crowdPositions(arr,g,out) {
   }
   out.length=n;return out;
 }
-/* BG3 pilot: Sites-style rectangular loose grid inside the existing battle footprint.
-   Keep visual count/tier policy; make the near rows foot-readable by placing higher tiers farther away.
-   Square grid topology is projected with the existing camera, not a fixed screen-space square. */
+/* HD3 on-screen body only: keep the established loose columns and show at most
+   three rows without packing more sprites shoulder-to-shoulder. The battle
+   still uses the full troop count, collision footprint and fixed hero/special slots. */
+const BG3_BODY_ROWS = 3;
 export function bg3LooseArrange(n,g,comp,artScale=1) {
   const crowd=n>12?crowdArrange(n,g,artScale):null;
   const c=crowd?crowd.comp.split(',').map(Number):comp;
-  const ts=seqOf(c),count=ts.length,columns=Math.max(1,Math.ceil(Math.sqrt(count))),rows=[];
+  const originalCount=compCount(c),columns=Math.max(1,Math.ceil(Math.sqrt(originalCount))),rows=[];
+  const limit=columns*BG3_BODY_ROWS;
+  if(crowd&&originalCount>limit){
+    // Trim decorative infantry first, but keep some silhouettes in the near row.
+    // If ranks alone exceed the budget, retain larger tiers ahead of gunners.
+    const infantry=Math.min(c[0],Math.ceil(columns/2));
+    let rankRoom=limit-infantry;
+    for(let t=TIER.length-1;t>=1;t--){
+      c[t]=Math.min(c[t],rankRoom);
+      rankRoom-=c[t];
+    }
+    c[0]=infantry+rankRoom;
+  }
+  const ts=seqOf(c),count=ts.length;
   // Redistribute the short final row so a lone soldier never forms a tail.
   const depth=Math.ceil(count/columns);
   for(let r=0,i=0;r<depth;r++){
@@ -826,7 +840,7 @@ export function bg3LooseArrange(n,g,comp,artScale=1) {
     rows.push(rowOrder(ts.slice(i,i+k),r));i+=k;
   }
   const ck=c.join(',');
-  return {crowd:true,loose:true,comp:ck,count,cap:crowd?crowd.cap:count,scale:1,artScale,columns,rows,
+  return {crowd:true,loose:true,comp:ck,count,cap:crowd?Math.min(crowd.cap,limit):count,scale:1,artScale,columns,rows,
     sizes:rows.map(r=>r.length),key:'bg3-loose:'+ck+'|'+rows.map(r=>r.join('.')).join('/'),cost:0};
 }
 // Hold the leading row and widen only in screen depth. When the visible bottom
@@ -3622,8 +3636,12 @@ export function createRenderer(cvs, opt = {}) {
     const pxFoe = (nativeWalkPose && pixelReady(pixelGrid?.foeWalks?.[f.kind])) || basePxFoe;
     notePixel(pxFoe);
     // Keep the authored body through the attack. The existing tell and jump arc stay authoritative.
+    // Cycle only the still poses while the stationary spitter waits; firing keeps its own sheet cells.
+    // This deliberately does not move the projected contact point or telegraph.
+    const idleSpit = pxFoe && f.kind==='spit' && !f.spd && !tell && !reduce && (s.phase==='run'||s.phase==='arena');
+    const idleStep = ((s.t*4+f.seed)|0)&3;
     const nativeFoeFrame = tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
-      : f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0;
+      : idleSpit ? (idleStep===3?1:idleStep) : f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0;
     // Native HD3 is authored at display scale 1; legacy fallbacks keep their projected sizing.
     const spitRecoil = Number.isFinite(f.spitAge) && f.spitAge < .27 ? 1-f.spitAge/.27 : 0;
     if (spitRecoil && !reduce) {

@@ -43,16 +43,21 @@ def run(browser, width, height):
     page.goto(FIXTURE)
     original = page.evaluate(SEED)
     page.goto(BASE)
-    page.locator("#scrNotice").get_by_role("button", name="데이터 설정 열기").tap()
-    expect(page.locator("#resetAsk")).to_have_text("새 게임 시작")
-    page.locator("#resetAsk").tap()
-    page.locator("#resetNo").tap()
+    notice = page.locator("#scrNotice")
+    start_fresh = notice.get_by_role("button", name="새 게임 시작", exact=True)
+    expect(notice.get_by_role("button", name="데이터 설정 열기")).to_be_visible()
+    start_fresh.tap()
+    expect(notice).to_contain_text("기존 저장은 그대로")
+    notice.get_by_role("button", name="취소", exact=True).tap()
+    expect(notice.get_by_role("button", name="데이터 설정 열기")).to_be_visible()
+    expect(start_fresh).to_be_visible()
+    assert not re.search(r"saveSlot=fresh", page.url)
     assert page.evaluate("""async () => !(await indexedDB.databases()).some(
         db => db.name === 'numbers-squad.ar.save.v1.fresh')""")
     assert page.evaluate(READ) == original
-    page.locator("#resetAsk").tap()
-    expect(page.locator("#resetMessage")).to_contain_text("기존 저장은 그대로")
-    page.locator("#resetYes").tap()
+    start_fresh.tap()
+    expect(notice).to_contain_text("기존 저장은 그대로")
+    start_fresh.tap()
     expect(page).to_have_url(re.compile(r"saveSlot=fresh"))
     expect(page.locator("#landingPlay")).to_be_visible()
     expect(page.locator("#scrNotice")).to_be_hidden()
@@ -75,7 +80,9 @@ def run(browser, width, height):
     page.locator("#landingSet").tap()
     expect(sound).to_be_checked(checked=not was_on)
     page.locator("#saveSlotOther").tap()
-    page.locator("#scrNotice").get_by_role("button", name="데이터 설정 열기").tap()
+    expect(notice.get_by_role("button", name="새 게임 이어하기", exact=True)).to_be_visible()
+    notice.get_by_role("button", name="데이터 설정 열기").tap()
+    expect(page.locator("#bkEnter")).to_be_visible()
     expect(page.locator("#resetAsk")).to_have_text("새 게임 이어하기")
     assert page.evaluate(READ) == original
     assert page.evaluate("localStorage.getItem('squad.raid.result.v2')") == "untouched original outbox"
@@ -86,7 +93,7 @@ def run(browser, width, height):
     assert page.evaluate(FRESH)["lineage"] == fresh["lineage"]
     assert not errors, errors
     ctx.close()
-    print(f"PASS {width}×{height}: cancel, fresh game, reload, original intact, opening VN", flush=True)
+    print(f"PASS {width}×{height}: direct cancel/start, recovery visible, reload, original intact, opening VN", flush=True)
 
 
 if __name__ == "__main__":

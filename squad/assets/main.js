@@ -2309,6 +2309,7 @@ function startLevel(L, opts = {}) {
   $('cardHero').hidden = true;
   $('cardGo').classList.add('off');
   $('hudL').textContent = L;
+  $('hudRegion').textContent = campaignBiome(L,runCycle).name;
   $('bossBar').hidden = true;
   $('bossBar').classList.remove('rage');
   hideEta();
@@ -5640,6 +5641,26 @@ on('resetYes', () => {
   });
 });
 
+function offerDamagedSaveOptions() {
+  const buttons = [{ label: '데이터 설정 열기', primary: true, fn: () => openLandingSettings(true) }];
+  if (!freshSave) {
+    const resuming = hasFreshSlot();
+    const label = resuming ? '새 게임 이어하기' : '새 게임 시작';
+    buttons.push({ label, fn: () => notice(
+      resuming ? '새 게임을 이어갈까요?' : '새 게임을 시작할까요?',
+      resuming ? '기존 저장은 그대로 두고, 새로 시작했던 진행을 이어가요.' : '기존 저장은 그대로 두고, 별도의 저장으로 처음부터 시작해요.',
+      [
+        { label, primary: true, fn: () => openSaveSlot(FRESH_SAVE_SLOT) },
+        { label: '취소', fn: offerDamagedSaveOptions },
+      ],
+    ) });
+  }
+  buttons.push({ label: '닫기' });
+  notice('저장을 읽지 못했어요', freshSave
+    ? '새 게임 저장을 읽을 수 없어요. 백업으로 복구하거나 기존 저장 화면으로 돌아갈 수 있어요.'
+    : '백업 코드로 복구하거나 기존 저장을 보존한 채 새 게임을 시작할 수 있어요.', buttons);
+}
+
 /* ---------- 시작 ---------- */
 function start() {
   // HUD의 보스 표시도 도트 아이콘으로(글꼴마다 ☠ 모양이 다르다)
@@ -5660,12 +5681,7 @@ function start() {
     else act({ type: 'app.marks', seenSim: SIM });
   }
   if (app.status === 'damaged') {
-    notice('저장을 읽지 못했어요', freshSave
-      ? '새 게임 저장을 읽을 수 없어요. 백업으로 복구하거나 기존 저장 화면으로 돌아갈 수 있어요.'
-      : '백업 코드로 복구하거나 기존 저장을 보존한 채 새 게임을 시작할 수 있어요.', [
-      { label: '데이터 설정 열기', primary: true, fn: () => openLandingSettings(true) },
-      { label: '닫기' },
-    ]);
+    offerDamagedSaveOptions();
   } else if (app.status === 'incompatible') {
     notice('새 버전에서 저장된 진행이에요', '새로고침하면 게임이 업데이트돼요. 지금 화면에서는 진행을 바꾸지 않아요.', [{ label: '알겠어요', primary: true }]);
   } else if (!app.durable) {
