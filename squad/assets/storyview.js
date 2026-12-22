@@ -465,9 +465,11 @@ export function createStoryView(ctx) {
     const response = view.lines[0];
     const reply = typeof result.text==='string' ? result.text.trim() : '';
     const gain = Number.isInteger(result.gain) && result.gain>0 ? result.gain : 0;
-    view.lines = reply ? [{who:result.who||response.who,text:reply,visual:response.visual}] : [];
+    // 질문 컷에 지정한 곡은 대답 뒤에도 이어 간다(없으면 장면 곡으로 되돌아간다)
+    const cut = response.bgm ? {bgm:response.bgm} : {};
+    view.lines = reply ? [{who:result.who||response.who,text:reply,visual:response.visual,...cut}] : [];
     if (gain || !view.lines.length) view.lines.push({who:'narr',type:'center_text',
-      text:gain ? `인연 +${gain}` : '대화를 마쳤어요.',visual:{background:'black',actors:[]}});
+      text:gain ? `인연 +${gain}` : '대화를 마쳤어요.',visual:{background:'black',actors:[]},...cut});
     view.i=0;
     renderLine();
     return {ok:true};
