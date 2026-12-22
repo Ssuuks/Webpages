@@ -178,7 +178,7 @@ export const HEROES = {
     name: '짤랑', role: '운영', color: '#FF9FD0',
     look: '분홍 양갈래 머리에 매표소 모자, 목에 건 동전 지갑, 기념품이 주렁주렁 달린 앞치마',
     line: '흥정은 예술이에요, 단골님~',
-    unlock: { type: 'clear', L: 115, text: '1장 엔딩 뒤 합류' },
+    unlock: { type: 'c02-clear', text: '2장 레벨 15를 깨면 합류' },
     num: { deal: [0.2, 0.3], sale: [0.08, 0.12], ahead: 22 },
     passive: { name: '흥정', text: (lv) => `보급 상자에서 얻는 병사 +${pctOf(kitMod('puppy-passive', 'gain.mul', lv) - 1)}%` },
     skill: { name: '떨이 세일', cd: 18, dur: 0.5, text: (lv) => `병사 ${kitHero('puppy').actions[0].nByLevel[kitLv(lv) - 1]}명이 즉시 합류해요` },
@@ -1007,7 +1007,6 @@ export const MATES = {
   cat: { name: '쪽지', kind: '운영', join: { type: 'clear', L: 23 }, lead: true, sup: true },
   sprite: { name: '이슬', kind: '방어', join: { type: 'clear', L: 33 }, lead: true, sup: true },
   newt: { name: '영차', kind: '방어', join: { type: 'clear', L: 43 }, lead: true, sup: true },
-  puppy: { name: '짤랑', kind: '운영', join: { type: 'clear', L: 53 }, lead: true, sup: true },
   ...Object.fromEntries(MATES_DATA.filter(d=>progressOnlyJoin(d.joinKind)).map(d=>[d.key,{
     name:d.name,kind:HEROES[d.key].role,join:{type:d.joinKind},lead:d.lead,sup:d.support
   }])),

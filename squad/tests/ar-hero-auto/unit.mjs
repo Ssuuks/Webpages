@@ -218,7 +218,7 @@ test('Puppy grants before a division gate ahead, and not when that gate is far',
 
 // Regression (independent review of PR #622 at 95d313f0): 방울 at L32 average, base squad, both bots.
 // The immediate press (the pre-HERO-AUTO behaviour) wins with 2 stars and 132 troops (129 since
-// v2.122.0, where the L32 midboss fights like its region boss). The contextual run must
+// v2.123.0, where the L32 midboss fights like its region boss). The contextual run must
 // match it. The 뭉치-type trigger wiped the squad here (act 2, idle 2.8 s, the third cast lost).
 test('방울 L32 regression: contextual timing equals the immediate press',async()=>{
   const options=parseArgs(['--heroes','penguin','--stages','32-32','--profiles','average',

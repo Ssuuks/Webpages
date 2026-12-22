@@ -102,7 +102,7 @@ test('CD-BAL §3.7 evidence: the committed balance matrix still reproduces from 
   const lines=readFileSync(new URL('matrix.jsonl',dir),'utf8').trim().split('\n'), rows=lines.map(x=>JSON.parse(x));
   assert.equal(rows.length,2*2*9*34*2);
   assert.equal(summarize(rows)+'\n',readFileSync(new URL('summary.md',dir),'utf8'));
-  // The historical matrix predates predictive spit and the boss duels (v2.122.0: every stage boss fights its own way), so
+  // The historical matrix predates predictive spit and the boss duels (v2.123.0: every stage boss fights its own way), so
   // its exact stored evidence stays intact as history. What must still hold: the tool is deterministic, writes the same
   // row shape, and no sampled stage it recorded as won is lost now. Boss evidence: work/combat-design/boss-duel-2026-12-22.
   const o=parseArgs(['--stages','14-14','--heroes','fox,nabi','--policy','greedy']);

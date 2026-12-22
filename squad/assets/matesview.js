@@ -294,26 +294,26 @@ export function createMatesView(ctx) {
     document.getElementById('pCoins').textContent = ctx.compact(d.coins);
     document.getElementById('pParts').textContent = ko(d.parts);
     document.getElementById('pParts').setAttribute('aria-label', `부품 ${ko(d.parts)}`);
-    const radioIds = radioMemberIds(d);
-    if (!radioIds.includes(radioView)) radioView = radioIds.find(x => joined(d,x)) || radioIds[0];
+    const radioIds = radioMemberIds(d).filter(x => joined(d,x));
+    if (!radioIds.includes(radioView)) radioView = radioIds[0] || '';
     const id = radioView, M = MATES[id], m = mateOf(d, id);
     const box = document.getElementById('petDetail');
-    const detailsOpen = box.dataset.mate === id && !!box.querySelector('details[open]');
-    box.dataset.mate = id;
-    box.textContent = '';
-    const top = el('div', 'hero-top');
-    const pf = el('div', 'portrait');
-    pf.appendChild(face(id, 3));
-    const info = el('div');
-    info.appendChild(el('div', 'hero-name', M.name));
-    info.appendChild(el('span', 'hero-role', M.kind));
-    info.appendChild(el('p', 'hero-line mate-dia', m ? `${dia(m.star)}${m.res ? ` · 공명 ${m.res}` : ''} · 신호 ${m.sig}` : `잠김 · ${M.joinText}`));
-    top.append(pf, info);
-    box.appendChild(top);
-
-    const act = el('div', 'stack');
-    act.style.marginTop = '12px';
     if (m) {
+      const detailsOpen = box.dataset.mate === id && !!box.querySelector('details[open]');
+      box.dataset.mate = id;
+      box.textContent = '';
+      const top = el('div', 'hero-top');
+      const pf = el('div', 'portrait');
+      pf.appendChild(face(id, 3));
+      const info = el('div');
+      info.appendChild(el('div', 'hero-name', M.name));
+      info.appendChild(el('span', 'hero-role', M.kind));
+      info.appendChild(el('p', 'hero-line mate-dia', `${dia(m.star)}${m.res ? ` · 공명 ${m.res}` : ''} · 신호 ${m.sig}`));
+      top.append(pf, info);
+      box.appendChild(top);
+
+      const act = el('div', 'stack');
+      act.style.marginTop = '12px';
       const s = nextStep(m), left = sigLeft(m);
       const up = el('button', 'btn' + (left ? '' : ' glow'));
       up.innerHTML = s.k === 'star' ? `<span>${s.to}성 올리기</span><small>신호 ${m.sig}/${s.cost}</small>` : `<span>공명 ${s.to} 올리기</span><small>신호 ${m.sig}/${s.cost} · 원정에서만 힘이 돼요</small>`;
@@ -336,9 +336,12 @@ export function createMatesView(ctx) {
         });
         act.appendChild(g);
       }
+      box.appendChild(act);
+      addRoleDetails(box, id, m, detailsOpen);
+    } else {
+      box.replaceChildren(el('p', 'muted', '아직 합류한 동료가 없어요.'));
+      delete box.dataset.mate;
     }
-    box.appendChild(act);
-    addRoleDetails(box, id, m, detailsOpen);
     const list = document.getElementById('petList');
     const offset = list.scrollLeft;
     list.textContent = '';
@@ -368,7 +371,7 @@ export function createMatesView(ctx) {
     const odds = el('p', 'muted');
     const pct = (callOdds(d) * 100).toFixed(1);
     const pity = pityOf(d);
-    odds.textContent = `호출하면 동료 신호 ${CALL.sig}개 · 동료마다 ${pct}%\n` +
+    odds.textContent = `호출하면 동료 신호 ${CALL.sig}개 · 호출 대상마다 ${pct}%\n` +
       `고르는 신호까지 ${pity - d.call.pity}번 · 원정에서도 얻어요`;
     call.appendChild(odds);
     renderSend();
