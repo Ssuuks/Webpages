@@ -62,7 +62,7 @@ export async function runMatrix(o, content) {
     for (let L = o.stages[0]; L <= o.stages[1]; L++) for (const f of standardFormations(L)) {
       if (!o.profiles.includes(f.profile)) continue;
       const loadout = {...f.loadout, weapon:'rifle', experimental:true, hero:{...f.loadout.hero, id:hero}};
-      const t = await runTrial({stageId:L, policy, growthV3:rules==='v3', traceFoes:false, restoreTick:0, loadout}, content);
+      const t = await runTrial({stageId:L, policy, growthV3:rules==='v3', traceFoes:false, restoreTick:0, loadout}, content, undefined, {spitLead:o.spitLead});
       rows.push({rules, policy, hero, L, profile:f.profile, start:loadout.start, fire:loadout.fire, heroLv:loadout.hero.lv,
         outcome:t.outcome, stars:t.stars, current:t.current, lowest:t.lowestTroops, kills:t.eligibleKills,
         distM:Math.round(t.distanceMm/1000), role:t.heroGrowth.role, step:t.heroGrowth.step, bonusPct:t.heroGrowth.bonusPct,

@@ -3636,8 +3636,12 @@ export function createRenderer(cvs, opt = {}) {
     const pxFoe = (nativeWalkPose && pixelReady(pixelGrid?.foeWalks?.[f.kind])) || basePxFoe;
     notePixel(pxFoe);
     // Keep the authored body through the attack. The existing tell and jump arc stay authoritative.
+    // Cycle only the still poses while the stationary spitter waits; firing keeps its own sheet cells.
+    // This deliberately does not move the projected contact point or telegraph.
+    const idleSpit = pxFoe && f.kind==='spit' && !f.spd && !tell && !reduce && (s.phase==='run'||s.phase==='arena');
+    const idleStep = ((s.t*4+f.seed)|0)&3;
     const nativeFoeFrame = tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
-      : f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0;
+      : idleSpit ? (idleStep===3?1:idleStep) : f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0;
     // Native HD3 is authored at display scale 1; legacy fallbacks keep their projected sizing.
     const spitRecoil = Number.isFinite(f.spitAge) && f.spitAge < .27 ? 1-f.spitAge/.27 : 0;
     if (spitRecoil && !reduce) {
