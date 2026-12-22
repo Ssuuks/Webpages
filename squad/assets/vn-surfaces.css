@@ -60,6 +60,12 @@
 #scrStory .story-band li{padding:.55rem 0;background:none;line-height:1.5}
 #scrStory .story-band li b{font-family:inherit;font-weight:700;font-size:1rem;color:white}
 #scrStory .story-band li span{color:#c1ccd8;font-size:.88rem}
+/* Registered join UI URLs are relative to assets/. Resolve them from this
+   stylesheet, not the document's inline CSS (which requests /join-ui/*). */
+#scrJoin .join-nameplate{text-align:center}
+.join-sheet footer button,.join-sheet footer button.primary{display:flex;justify-content:center;align-items:center;gap:.4rem;min-height:clamp(44px,6.2dvh,58px);padding:.3rem .35rem;border:0;border-radius:0;box-shadow:none;background:transparent var(--product-assets-join-ui-button-navy) center / 100% 100% no-repeat;color:#eff3ff;font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(.85rem,4vw,1.18rem);font-weight:800;text-shadow:0 1px 3px #121d35}
+.join-sheet footer button.primary{background-image:var(--product-assets-join-ui-button-gold);color:#31220e;text-shadow:0 1px #ffe8ad;filter:drop-shadow(0 0 5px #dba64d85)}
+
 /* Battle keeps its drag controls; only the open details allow native vertical panning. */
 body:has(#scrJoin.join-inspecting:not([hidden])){touch-action:pan-y}
 #scrJoin.join-inspecting .join-mark-space{display:none}

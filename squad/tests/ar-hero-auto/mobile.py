@@ -47,7 +47,7 @@ def inspect_pause(page,enable):
         if not loc('#guideOk').is_visible():break
         loc('#guideOk').tap()
     mode='자동' if enable else '수동'
-    expect(loc('#skillMode')).to_have_text(mode)
+    expect(loc('#skillMode')).to_contain_text(mode+' · ')
     # Project three simultaneous warnings into a disposable HUD node (PR #611).
     # The real skill button and viewport are measured without changing the battle.
     for w,h in [(320,568),(360,640),(390,844)]:
@@ -166,9 +166,10 @@ with sync_playwright() as pw:
             if p['mode']!='play':break
             if p['k'] and not activations:
                 activations.append(p)
-                expect(page.locator('#skillLbl')).to_contain_text('발동')
+                expect(page.locator('#skillMode')).to_contain_text('발동')
+                expect(page.locator('#skillLbl')).to_have_text('돌격 나팔')
                 capture(page,'cast-auto' if enable else 'cast-manual')
-            if activations and not cooldown and page.locator('#skillLbl').inner_text().startswith('대기 '):
+            if activations and not cooldown and ' · 대기 ' in page.locator('#skillMode').inner_text():
                 capture(page,'cooldown-auto' if enable else 'cooldown-manual')
                 cooldown=True
             if not enable and p['charge']>=.999 and not manual:

@@ -344,6 +344,13 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
   display:flex;flex-direction:column;overflow:hidden;gap:8px
 }
 #scrLoad.screen:not(.field-screen)>.sheet>h2,#scrLoad #ldOk{flex:none;margin:0}
+#scrLoad #ldCoins{white-space:nowrap;font-size:13px;color:#ffe2a2;margin-left:auto}
+#scrLoad .ssd-sortie-detail{border-top:1px solid #ffffff33;padding:10px 2px;color:#e6efff;font-size:13px;line-height:1.45}
+#scrLoad .ssd-sortie-detail summary{font-weight:700;color:#ffe2a2;cursor:pointer}
+#scrLoad .ssd-sortie-detail p{margin:7px 0 10px}
+#scrLoad .ssd-sortie-detail b{color:#bcddff}
+#scrResult .result-actions .row{flex-wrap:wrap}
+#scrResult .result-actions .row>.btn:not([hidden]){min-width:96px}
 #ldTabs{
   display:flex;flex:none;gap:4px;border-bottom:1px solid #ffffff33;
   flex-wrap:wrap

@@ -237,6 +237,10 @@ test('BG3 HUD suppresses only live status during skill cut-in and restores curre
     assert.equal(root.children[0].children[0].textContent,'회복 가능 31명');
     update({...s,squad:{pool:31,recoveryRate:1.5}},false);
     assert.equal(root.classList.contains('live-hud-skill-intro'),false);
+    update({...s,squad:{pool:31,recoveryRate:0}});
+    assert.equal(root.children[0].children[1].textContent,'자동 회복 없음');
+    update({...s,squad:{pool:0,recoveryRate:0}});
+    assert.equal(root.children[0].children[1].textContent,'회복할 병력 없음');
     update({...s,phase:'won'});assert.equal(root.hidden,true);
   }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });

@@ -623,7 +623,8 @@ function goLanding() {
   show('scrLanding');
 }
 function enterGame() {
-  if (modalOpen() || app.status === 'damaged' || app.status === 'incompatible') return;
+  if (modalOpen() || app.status === 'incompatible') return;
+  if (app.status === 'damaged') { offerDamagedSaveOptions(); return; }
   const stale = !app.readOnly && app.active();
   // A clean first launch goes straight to L1 through the existing story and save gates.
   // A saved route, read-only session, or in-progress battle still belongs to the hub.
@@ -2403,6 +2404,13 @@ function startLevel(L, opts = {}) {
   setTimeout(() => {
     if (token !== startToken || mode !== 'card') return;
     prepareRun(L);
+    if (opts.openMaintenance && !$('cardHero').hidden) {
+      $('cardGo').classList.remove('off');
+      $('cardQuestBack').hidden=false;
+      $('cardQuestBack').textContent='돌아가기';
+      openLoad();
+      return;
+    }
     if (hasQuest || opts.holdCard || !$('cardHero').hidden) {
       $('cardQuestBack').hidden=false;
       $('cardQuestBack').textContent=opts.back==='levels'?'지역 선택으로':'돌아가기';
@@ -2577,7 +2585,7 @@ function runDmgBox(st, opt = {}) {
       row.append(lab, bar, num); el.appendChild(row);
     }
   };
-  add('이 판의 피해', rows, (r) => (r.k === '?' && r.more ? `기타 ${r.more}` : srcName(r.k)), (r) => (r.kills ? ` · ${fmtN(r.kills)}마리` : ''));
+  add('이 판의 피해 비중 · 처치 수', rows, (r) => (r.k === '?' && r.more ? `기타 ${r.more}` : srcName(r.k)), (r) => ` · 처치 ${fmtN(r.kills || 0)}마리`);
   const ls = opt.loss === false ? [] : runLossRows(st);
   if (ls.length) add('잃은 병력', ls, (r) => lossName(r.k), () => '');
   return box;
@@ -2612,7 +2620,7 @@ function renderResultStats(lines,{stage,region,won,hero,stars=0}){
   $('resStars').setAttribute('aria-label', '별 '+stars+'개');
   const rewards=$('resRewards'),stats=$('resStats');
   rewards.replaceChildren();stats.replaceChildren();
-  const summary=['정산','획득 코인','부품','이정표 첫 보상','남은 병력','잡은 보스','새 대장 합류','새 동료 합류','지원 편성','마을 소식','새 탄종 열림','새 총 열림','새로 열림','신호','처음 닿은 바퀴'];
+  const summary=['정산','획득 코인','부품','이정표 첫 보상','남은 병력','★★★ 기준','★★ 기준','잡은 보스','새 대장 합류','새 동료 합류','지원 편성','마을 소식','새 탄종 열림','새 총 열림','새로 열림','신호','처음 닿은 바퀴'];
   const rank=([label])=>summary.includes(label)?summary.indexOf(label):summary.length;
   for(const [label,value] of [...lines].sort((a,b)=>rank(a)-rank(b))){
     const row=document.createElement('div'),key=document.createElement('span'),amount=document.createElement('b');
@@ -2753,6 +2761,7 @@ const loadSections = { ldHeroWrap:'편성', ldAmmoWrap:'탄종', ldGunWrap:'무�
 function renderLoadTabs() {
   const tabs = $('ldTabs');
   const available = Object.keys(loadSections).filter(id => !$(id).hidden);
+  tabs.parentElement.hidden = available.length <= 1;
   if (!available.includes(loadSection)) loadSection = available[0];
   tabs.replaceChildren();
   for (const id of available) {
@@ -2809,6 +2818,7 @@ function ldOpt(on, label, face, click, disabled = false, aria = '') {
 function renderLoad() {
   const endless = !!(run && run.mode === 'endless');
   const stars = totalStars(data);
+  $('ldCoins').textContent = '코인 ' + compact(data.coins);
   // 영웅
   const heroes = LEAD_IDS.filter((id) => ownedHero(id));
   const heroOk = endless || runCycle > 1 || (run && run.L >= UNLOCK.hero);
@@ -3231,6 +3241,7 @@ async function finishEndless(onWriteFailure) {
   $('resHelp').hidden = true;
   $('resMenu').hidden = false;
   $('resUpg').hidden = false;
+  $('resLoad').hidden = true;
   $('resMenu').firstChild.textContent = '마을로';
   $('resBackup').hidden = storageMode() === 'ok';
   $('resUpg').classList.toggle('glow', canAffordUpg());
@@ -4900,6 +4911,7 @@ async function finishNow(onWriteFailure) {
   if (won) {
     lines.push(['남은 병력', `${n}명`]);
     lines.push(['★★★ 기준', `${g.three}명`]);
+    lines.push(['★★ 기준', `${g.two}명`]);
     if (support) lines.push(['지원 병력 사용', '별 최대 1개']);
     if (s.squad.sp.length) lines.push(['살아남은 특수병', `${s.squad.sp.length}명` + (paid ? ` · +${3 * s.squad.sp.length}코인` : '')]);
     if (s.stats.flips > 0) lines.push(['빨간 게이트 역전', `${s.stats.flips}번`]);
@@ -4908,7 +4920,7 @@ async function finishNow(onWriteFailure) {
   } else if (!s.boss) {
     lines.push(['진행', `${Math.round(progress(s) * 100)}%`]);
   }
-  lines.push(['처치', `${s.stats.kills}`]);
+  lines.push(['처치', `${s.stats.kills}마리`]);
   if (!paid) lines.push(['정산', '다른 탭에서 이미 완료']);
   lines.push(['획득 코인', `+${coins}` + (paid && tg.coinMul > 1 ? ` (${tg.label} ${mulText(tg.coinMul)})` : '') + (paid && coinMultiplier > 1 ? ' · 줍줍! 두 배' : '')]);
   if (egg) lines.push(['부품', `+${v.parts} (지역 첫 격파)`]);
@@ -4976,6 +4988,7 @@ async function finishNow(onWriteFailure) {
   $('resBackup').hidden = storageMode() === 'ok';
   $('resUpg').classList.toggle('glow', affordable);
   $('resUpg').hidden = beforeVillage;
+  $('resLoad').hidden = firstSettle || lastWin || (!heroCount(data) && !campaignAmmoIds().some(id=>ammoOpenOf(data,id)));
   // 정착 전 승리는 바로 다음 판으로. 패배에는 다시 도전 외에 타이틀 출구를 남긴다.
   $('resMenu').hidden = beforeVillage && won;
   $('resMenu').firstChild.textContent = beforeVillage ? '타이틀로' : '마을로';
@@ -5082,7 +5095,7 @@ function setSkillFace() {
     $('skillLbl').textContent = HEROES[s.hero.id].skill.name;
   }
 }
-let skillState = '', skillSeconds = 0, skillAuto = false, skillDuration = 0;
+let skillState = '', skillSeconds = 0, skillAuto = false, skillDuration = 0, skillPercent = -1, skillHeroId = '';
 let spKey = 0;
 function updateHeroUi() {
   const btn = $('skillBtn');
@@ -5097,18 +5110,22 @@ function updateHeroUi() {
   if(st==='active' && (skillState!=='active' || h.act>skillDuration))skillDuration=h.act;
   const p=st==='active' ? h.act/skillDuration : h.charge;
   btn.style.setProperty('--p', Math.min(1,Math.max(0,p)).toFixed(3));
-  if (st !== skillState || seconds !== skillSeconds || auto !== skillAuto) {
+  const percent = Math.round(Math.min(1,Math.max(0,h.charge))*100);
+  if (st !== skillState || seconds !== skillSeconds || auto !== skillAuto || (st==='charge' && percent!==skillPercent) || skillHeroId!==h.id) {
     skillState=st;
     skillSeconds=seconds;
     skillAuto=auto;
+    skillPercent=percent;
+    skillHeroId=h.id;
     const name=HEROES[h.id].skill.name;
     const label=st==='ready' ? (auto?'자동 대기':'준비!') : st==='active' ? `발동 ${seconds}초` :
-      st==='cooldown' ? `대기 ${seconds}초` : '충전 중';
+      st==='cooldown' ? `대기 ${seconds}초` : `충전 ${percent}%`;
     btn.classList.toggle('ready', st === 'ready' && !auto);
     btn.classList.toggle('active', st === 'active');
     btn.classList.toggle('auto',auto);
-    $('skillMode').textContent=auto?'자동':'수동';
-    $('skillLbl').textContent=st==='charge'?name:label;
+    $('skillMode').textContent=`${auto?'자동':'수동'} · ${label}`;
+    $('skillLbl').textContent=name;
+    btn.title = `${name} · ${label} (자동 발동 설정은 일시정지 메뉴)`;
     btn.setAttribute('aria-label',`${name} · ${auto?'자동':'수동'} · ${label}`);
   }
 }
@@ -5630,6 +5647,11 @@ on('resPrimary', () => {
   const opts = won ? { cycle: runCycle, direct: presettled() && !heroCount(data) && !campaignAmmoIds().some(id=>ammoOpenOf(data,id)) } : { quick: true, cycle: runCycle };
   continueResultLevel(next, opts);
 });
+on('resLoad', () => {
+  if ($('resLoad').hidden || mode !== 'result' || isEndless()) return;
+  const L = s.phase === 'won' ? lv.L + 1 : lv.L;
+  continueResultLevel(L,{cycle:runCycle,holdCard:true,openMaintenance:true});
+});
 on('resReplay', () => {
   // 별 채우기: 같은 레벨을 카드 없이 바로(새 영웅이 합류했으면 소개부터)
   const L = lv.L;
@@ -5713,11 +5735,11 @@ on('resetYes', () => {
 });
 
 function offerDamagedSaveOptions() {
-  const buttons = [{ label: '데이터 설정 열기', primary: true, fn: () => openLandingSettings(true) }];
+  const buttons = [{ label: '데이터 설정 열기', primary: freshSave, fn: () => openLandingSettings(true) }];
   if (!freshSave) {
     const resuming = hasFreshSlot();
     const label = resuming ? '새 게임 이어하기' : '새 게임 시작';
-    buttons.push({ label, fn: () => notice(
+    buttons.unshift({ label, primary: true, fn: () => notice(
       resuming ? '새 게임을 이어갈까요?' : '새 게임을 시작할까요?',
       resuming ? '기존 저장은 그대로 두고, 새로 시작했던 진행을 이어가요.' : '기존 저장은 그대로 두고, 별도의 저장으로 처음부터 시작해요.',
       [
@@ -5740,6 +5762,7 @@ function start() {
   resize();
   prepBiome(curProg().cur, data.cycle);   // 이어 할 레벨의 지역(첫 화면이 떠 있는 동안)
   goLanding();
+  $('bootStatus').hidden = true;
   if (!presettled() && !navigator.connection?.saveData) {
     const warmVillage = () => { if (mode === 'landing') void warmImages(VILLAGE_ART); };
     if (typeof requestIdleCallback === 'function') requestIdleCallback(warmVillage, {timeout:1500});

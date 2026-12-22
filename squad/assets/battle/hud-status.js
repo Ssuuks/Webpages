@@ -23,7 +23,7 @@ const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
 // 서식기는 한 번만 만든다(toLocaleString은 부를 때마다 새로 만든다 — 같은 ECMA-402 서식이라 글자는 같다)
 const NUM0=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0}), NUM1=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1,minimumFractionDigits:1});
 const number=n=>NUM0.format(Math.max(0,n));
-const rateText=n=>n>0?(n<.1?'+0.1 미만 명/s':'+'+NUM1.format(n)+'명/s'):'자동 회복 —';
+const rateText=(n,pool)=>n>0?(n<.1?'+0.1 미만 명/s':'+'+NUM1.format(n)+'명/s'):pool>0?'자동 회복 없음':'회복할 병력 없음';
 const live=s=>s&&['run','arena','offer'].includes(s.phase);
 export function growthStatusModel(s){
   const g=live(s)&&s.growth;
@@ -84,7 +84,7 @@ export function mountLiveStatus(root,icon,portrait){
     // Hide only this row while the renderer actually displays a skill cut-in.
     // Keep updating the model so the latest values reappear on the first frame after it.
     root.classList.toggle('live-hud-skill-intro',!!skillIntro);
-    setText(pool,'회복 가능 '+number(v.pool)+'명');setText(rate,rateText(v.rate));rate.classList.toggle('inactive',!(v.rate>0));
+    setText(pool,'회복 가능 '+number(v.pool)+'명');setText(rate,rateText(v.rate,v.pool));rate.classList.toggle('inactive',!(v.rate>0));
     const g=growthStatusModel(s);
     const leader=leaderStatusModel(s);
     growth.hidden=!leader;
@@ -156,7 +156,9 @@ export function mountBossStatus(root,icon,skillButton){
       if(sizing?.sig!==sig||!sizing.width){
         const full=w-2*HUD_EDGE;
         root.style.maxWidth=full+'px';
-        const right=hidden?w-HUD_EDGE:Math.max(2*HUD_EDGE,skillButton.offsetLeft-12);
+        const labels=skillButton.querySelectorAll?.('#skillMode,#skillLbl')??[];
+        const left=Math.min(skillButton.offsetLeft,...Array.from(labels,e=>e.getBoundingClientRect().left));
+        const right=hidden?w-HUD_EDGE:Math.max(2*HUD_EDGE,left-12);
         const half=hidden?0:skillButton.offsetHeight/2;
         const y=hidden?0:skillButton.offsetTop;
         sizing={sig,full,applied:full,width:root.offsetWidth,height:root.offsetHeight,
