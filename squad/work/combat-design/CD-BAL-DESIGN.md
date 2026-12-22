@@ -232,8 +232,8 @@
 | 판별 B 직접 입력 | 판 데이터 115개 수작업 → 기각. 단일 상한 하나로 대체 |
 
 **경로(증원 게이트 줄 앞당기기 `moveSupply {from, z}`, V3 출격 범위):** 값·적·보스·별 기준은 그대로.
-- L15(P01 보호판) 308m → 230m, 후보 `0529f173`. 정상 봇 불리 L15 패배 7 → 0, 실수 봇 불리 승리 1 → 3/10(남은 패배는 길 위 30초 전멸 → 보스전 44~50초로 이동, 시험 결과 3/6 → 5/6과 같은 방향).
-- L18(P02) 손실 게이트(÷2/−45, 288m) 뒤 336~348m 파동 전에 ×2/+40 줄을 386m → 312m, 후보 `d68e8c8b`. 유리·평범 V3 패배 정상 봇 4 → 1, 실수 봇 8 → 5(기존 규칙 수준).
+- L15(P01 보호판) 308m → 230m, 후보 `4e76315f`. 정상 봇 불리 L15 패배 7 → 0, 실수 봇 불리 승리 1 → 3/10(남은 패배는 길 위 30초 전멸 → 보스전 44~50초로 이동, 시험 결과 3/6 → 5/6과 같은 방향).
+- L18(P02) 손실 게이트(÷2/−45, 288m) 뒤 336~348m 파동 전에 ×2/+40 줄을 386m → 312m, 후보 `c7637520`. 유리·평범 V3 패배 정상 봇 4 → 1, 실수 봇 8 → 5(기존 규칙 수준).
 - L29도 시도했다(554m → 460m, 376m → 306m). 결과가 섞이고 기존 규칙도 평범에서 5/9 지는 판이라 채택하지 않았다.
 
 **판정 기준 — 실제 가능한 수준(사용자 기준 2026-12-20):** 대장 필수, 업그레이드 진행(평범 = 그 레벨 기대 강화·영웅 기대 레벨, 유리 = 살 수 있는 최대 강화·지역 영웅 상한). 무강화(12명·화력 0·Lv1) 불리 편성과 대장 없음은 판정에서 빼고 참고만 한다. 영웅 9명 × 유리·평범, 기관단총, 정상 봇(욕심)과 실수 봇(세 번째 게이트 줄마다 가까운 칸).
@@ -312,9 +312,9 @@ node squad/tools/combat-balance-matrix.mjs summary matrix.jsonl        # 위 표
 | R2 캠페인 성장 기준 변경, 정수만(사용자 12-20) | `battle/growth.js` `GROWTH_PACE.campaign {kills:5, mm:100000, pct:10}` · `growthPace` · `maxGrowthStep` · `growthMultiplier`/`growthFacts`의 `pace` · `forces.js`·`runtime.js`·`projection.js`가 `growthPace(mode.kind)` | `ar-cd-bal/unit.mjs` "CD-BAL 6 growth pace"(정수·상한 +100%·무한모드 불변) · `cutover.mjs` CG-03 · `cards-hud.mjs` CG-06(+10% 표시) | 충족 |
 | R3 상한은 P02 중후반에만, 모든 판 상한 불필요(사용자 12-20) | R2 수치 | `matrix.jsonl` 요약: 공격형 상한 방울 L22·L29 유리(정상 봇)·L29(실수 봇)만, P01 최대 +80%, 방어형 최대 +60% | 충족(방어형은 상한 미도달이 의도 — 위 "방어형은 거리로 성장" 근거) |
 | R4 적 추가가 아니라 실제 유효 처치 기준(시험 결과표) | 적·거리 불변, B 상한 `campaign-session.js` `GROWTH_CAMPAIGN_PAR_CAP`(150) · `campaignGrowthReference` | `ar-cd-bal/unit.mjs` "campaign reference"(L13 = 105, L1~35 환산 < 1) · 적 추가 대안 측정(위 대안 표) | 충족 |
-| R5 P01 L15 보급 시점(시험 결과표) | `stage-plans/p01.json` L15-supply-230m `moveSupply {from:308, z:230}` 승인 `0529f173` · `combat-stage-recipes.mjs` `moveSupply`·`SUPPLY_GAP` · `stage-routes.js` 1:15 | `recipe-input.mjs` "moveSupply pulls …", "approved routes: committed data equals the plan export" · matrix P01 252/252 | 충족 |
+| R5 P01 L15 보급 시점(시험 결과표) | `stage-plans/p01.json` L15-supply-230m `moveSupply {from:308, z:230}` 승인 `4e76315f` · `combat-stage-recipes.mjs` `moveSupply`·`SUPPLY_GAP` · `stage-routes.js` 1:15 | `recipe-input.mjs` "moveSupply pulls …", "approved routes: committed data equals the plan export" · matrix P01 252/252 | 충족 |
 | R6 실제 가능한 수준(대장 필수·강화 진행)으로 판정(사용자 12-20) | `combat-balance-matrix.mjs` 기본값(유리·평범, 영웅 9명 대장, 두 봇) | 위 재현 명령 · `matrix.jsonl` 2,448판 · 위 판정 표 | 충족. 실기기 플레이는 사용자 결정으로 시뮬레이션 갈음 |
-| R7 P02 경로 보정(L18) | `stage-plans/p02.json` L18-supply-312m 승인 `d68e8c8b` · `stage-routes.js` 1:18 | `recipe-input.mjs` "P02 joins the V3 campaign tool"(L18 줄 위치), "approved routes" · matrix L18 | 충족(평범 V3 전용 패배 2건 잔존 → 아래 남은 것) |
+| R7 P02 경로 보정(L18) | `stage-plans/p02.json` L18-supply-312m 승인 `c7637520` · `stage-routes.js` 1:18 | `recipe-input.mjs` "P02 joins the V3 campaign tool"(L18 줄 위치), "approved routes" · matrix L18 | 충족(평범 V3 전용 패배 2건 잔존 → 아래 남은 것) |
 | R8 기존 규칙·무한모드·2회차 이후·마을 방어 불변(이전 범위 결정) | 기존 기본 pace `GROWTH_PACE.default` · V3 범위 검증 | "growth pace" 시험(무한모드 기본값) · "scope" 시험(2회차·L36 이후 legacy) | 충족 |
 | R9 [P1] 밸런스 결과 독립 재현(#619 검증) | `tools/combat-balance-matrix.mjs` · `cd-bal-v2.118.0/` | 위 재현 명령 · `stage-sim.mjs` "CD-BAL §3.7 evidence" | 충족 |
 | R10 [P2] `--recipes` CLI L1~35(#619 검증) | `combat-growth-sim.mjs` CLI 범위 `GROWTH_V3_CAMPAIGN_END` | `stage-sim.mjs` "CG-07 CLI covers the V3 campaign range"(L18 출력, L36 `stageId: integer 1–35 required`) | 충족 |
