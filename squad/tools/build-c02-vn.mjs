@@ -60,9 +60,10 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
     if(start<0)throw Error('No source heading: '+id);
     const scope=indexed.slice(start,end<0?undefined:end);
     const rewardIds=new Set();
-    const rewardCandidates=r.rewardCandidates.map(([key,label])=>{
+    const rewardCandidates=r.rewardCandidates.map(([key,label,afterStage])=>{
       if(!/^[a-z][a-z0-9-]*$/.test(key)||!label||rewardIds.has(key))throw Error('Invalid C02 reward candidate: '+key);
-      rewardIds.add(key);return {id:key,label,status:'pending'};
+      if(afterStage!==undefined&&(!Number.isSafeInteger(afterStage)||afterStage<1||afterStage>r.provisionalStageCount))throw Error('Invalid C02 reward stage: '+key);
+      rewardIds.add(key);return {id:key,label,status:'pending',...(afterStage?{afterStage}:{})};
     });
     const scenes=r.scenes.map(s=>{
       if(!/^[a-z][a-z0-9_]*$/.test(s.id)||!s.title||!validPhase.has(s.phase)||prior.has(s.id)||

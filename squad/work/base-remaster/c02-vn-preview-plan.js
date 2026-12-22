@@ -6,6 +6,7 @@ const authored = (row, who, background) => ({row, who, ...(background ? {backgro
 const castScene = (owner, ...args) => ({...scene(...args),cast:owner});
 const afterStage = (stage, s) => ({...s,afterStage:stage});
 const region = (title,mapId,count,rewardCandidates,scenes) => ({title,mapId,provisionalStageCount:count,rewardCandidates,scenes});
+// Reward: [id, label, stage in region]. Without a stage it opens when the region is cleared.
 export const C02_VN_PLAN = {
   'C02-P01': region('모래 고개','desert',15,[
     ['rapid','속사탄'],['slot2','지원 2칸'],['mg-tower','기관총탑 (실제 가용 시)'],
@@ -115,7 +116,7 @@ export const C02_VN_PLAN = {
       authored(0,'eutteum'), authored(1,'newt'), authored(2,'eutteum'),
     ]),
   ]),
-  'C02-P05': region('무너진 도시','city',15,[['shock','전격탄'],['research','연구소'],['mortar','박격포 (기존 방어시설 · 신규 해금 아님)']],[
+  'C02-P05': region('무너진 도시','city',15,[['research','연구소'],['mortar','박격포 (기존 방어시설 · 신규 해금 아님)']],[
     scene('c02p05_hq_approach','본사 문 앞','preBoss','c02p04_evidence','p03-office',[
       f('**결전 직전 · 회사 본사.**',0,'mungchi'), f('**결전 직전 · 회사 본사.**',1,'cat'),
       f('**결전 직전 · 회사 본사.**',2,'mungchi'), f('**결전 직전 · 회사 본사.**',3,'cat'),
@@ -154,7 +155,7 @@ export const C02_VN_PLAN = {
     ]),
   ]),
   'C02-P06': region('놀이공원','park',20,[
-    ['execute','소멸탄 소개 후보 (지급 미정)'],['eutteum','으뜸 전투 합류'],['relic-all','유물 선택 폭'],['cap-final','최종 강화'],['click','딸깍 (전체 3성 별도)'],
+    ['shock','전격탄',3],['execute','소멸탄 소개 후보 (지급 미정)'],['eutteum','으뜸 전투 합류'],['relic-all','유물 선택 폭'],['cap-final','최종 강화'],['click','딸깍 (전체 3성 별도)'],
   ],[
     scene('chief56','출구를 닫으라 한 사람','entry','lastline','town-night',[
       f('1. 밤. 촌장이',0,'chief'), f('2. 촌장 ',0,'chief'), f('3. 촌장 ',0,'chief'), f('5. 촌장 ',0,'chief'),

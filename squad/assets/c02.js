@@ -13,14 +13,17 @@ export const C02_FINAL_BOSS='bboss:last-parade';
 export const c02Playable=L=>!!c02RegionAt(L);
 
 const rosterAmmo=new Set(['rapid','frost','acid','burst','shock']);
-export const c02RewardUnlocked=(id,maxLevel)=>C02_REGIONS.some(r=>maxLevel>r.end&&r.rewardCandidates?.some(x=>x.id===id));
+// The stage whose clear opens a reward: its own stage in the region, otherwise the region's last.
+const rewardLevel=(r,reward)=>reward.afterStage?r.start+reward.afterStage-1:r.end;
+export const c02RewardUnlocked=(id,maxLevel)=>C02_REGIONS.some(r=>r.rewardCandidates?.some(x=>x.id===id&&maxLevel>rewardLevel(r,x)));
 export const c02AmmoRegion=id=>C02_REGIONS.find(r=>rosterAmmo.has(id)&&r.rewardCandidates?.some(reward=>reward.id===id));
-export const c02AmmoUnlocked=(id,maxLevel)=>maxLevel>(c02AmmoRegion(id)?.end??Infinity);
+export const c02AmmoUnlocked=(id,maxLevel)=>rosterAmmo.has(id)&&c02RewardUnlocked(id,maxLevel);
 export function c02WorldUnlocks(maxLevel){
   const out={slots:0,unl:0,ammo:[]};
   for(const r of C02_REGIONS){
-    if(maxLevel<=r.end)break;
-    for(const {id} of r.rewardCandidates??[]){
+    for(const reward of r.rewardCandidates??[]){
+      if(maxLevel<=rewardLevel(r,reward))continue;
+      const {id}=reward;
       if(rosterAmmo.has(id))out.ammo.push(id);
       if(id==='slot2')out.slots=Math.max(out.slots,2);
       if(id==='slot3')out.slots=Math.max(out.slots,3);

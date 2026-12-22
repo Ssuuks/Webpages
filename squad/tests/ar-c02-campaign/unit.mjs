@@ -86,7 +86,7 @@ test('actual settlement owner unlocks the next C02 level, pays once and never sk
     if(L===39)assert.equal(ammoOpenOf(result.progress,'acid'),false);
     if(L===40)assert.equal(ammoOpenOf(result.progress,'acid'),true);
     if(L===55)assert.equal(chapterUnlocks(result.progress).slots,3);
-    if(L===70)assert.ok(chapterUnlocks(result.progress).ammo.includes('shock'));
+    if(L>=70)assert.equal(chapterUnlocks(result.progress).ammo.includes('shock'),L>=73);
     p=result.progress;
   }
   assert.equal(levelValid(p,2,91),false);

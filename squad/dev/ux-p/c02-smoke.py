@@ -102,7 +102,7 @@ def run(browser,L):
     before=read()
     print('card',before,loc('#cardMix').inner_text(),flush=True)
     assert before['L']==L and before['cycle']==2 and not before['eutteum'] and not before['click']
-    if L in (42,70,90):assert before['map']=={42:'lava',70:'city',90:'park'}[L]
+    if L in (42,70,73,90):assert before['map']=={42:'lava',70:'city',73:'park',90:'park'}[L]
     shot(f'brief-{L}','#cardGo')
     if L==42:
         expect(loc('#cardMix')).to_have_text('정예 비중 높음 · 증원·보급 적음')
@@ -146,12 +146,16 @@ def run(browser,L):
         if L==70:
             assert not before['shock'] and not before['lab']
             expect(loc('#resRewards')).to_contain_text('연구소')
-            expect(loc('#resRewards')).to_contain_text('전격탄')
+            expect(loc('#resRewards')).not_to_contain_text('전격탄')
             expect(loc('#resRewards')).not_to_contain_text('무한모드')
-            assert read()['shock'] and read()['lab']
+            assert read()['lab'] and not read()['shock']
+        if L==73:
+            assert before['lab'] and not before['shock']
+            expect(loc('#resRewards')).to_contain_text('전격탄')
+            assert read()['shock']
             tap('#resPrimary')
             advance('#cardGo:not(.off)')
-            expect(loc('#cardL')).to_have_text('71')
+            expect(loc('#cardL')).to_have_text('74')
             tap('#cardHero')
             tap('#ldTabs [aria-controls="ldAmmoWrap"]')
             loc('#ldAmmo button:enabled',has_text='전격탄').tap()
@@ -188,5 +192,5 @@ def run(browser,L):
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'),args=['--no-sandbox','--disable-dev-shm-usage'])
-    for stage in sys.argv[2:] or [15,42,70,90,91]:run(browser,int(stage))
+    for stage in sys.argv[2:] or [15,42,70,73,90,91]:run(browser,int(stage))
     browser.close()

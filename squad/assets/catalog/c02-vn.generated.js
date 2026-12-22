@@ -2376,11 +2376,6 @@ export const C02_PREVIEW_REGIONS = [
     "provisionalStageCount": 15,
     "rewardCandidates": [
       {
-        "id": "shock",
-        "label": "전격탄",
-        "status": "pending"
-      },
-      {
         "id": "research",
         "label": "연구소",
         "status": "pending"
@@ -3327,6 +3322,12 @@ export const C02_PREVIEW_REGIONS = [
     "mapId": "park",
     "provisionalStageCount": 20,
     "rewardCandidates": [
+      {
+        "id": "shock",
+        "label": "전격탄",
+        "status": "pending",
+        "afterStage": 3
+      },
       {
         "id": "execute",
         "label": "소멸탄 소개 후보 (지급 미정)",

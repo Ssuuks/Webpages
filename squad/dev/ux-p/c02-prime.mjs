@@ -34,7 +34,7 @@ async function save(L){
 }
 for(const cycle of [1,2]){
   for(let L=1;L<=(cycle===1?115:90);L++){
-    if(cycle===2&&[15,42,70,90].includes(L))await save(L);
+    if(cycle===2&&[15,42,70,73,90].includes(L))await save(L);
     if(cycle===2)await scenes({kind:'card',cycle,L});
     const runId='check-'+cycle+'-'+L;
     await send({type:'run.launch',runId,source:'campaign',mode:'campaign',active:battleActive(runId),day:{expectedDay:app.game().village.town.day}});
