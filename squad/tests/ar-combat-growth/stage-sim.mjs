@@ -102,15 +102,20 @@ test('CD-BAL §3.7 evidence: the committed balance matrix still reproduces from 
   const lines=readFileSync(new URL('matrix.jsonl',dir),'utf8').trim().split('\n'), rows=lines.map(x=>JSON.parse(x));
   assert.equal(rows.length,2*2*9*34*2);
   assert.equal(summarize(rows)+'\n',readFileSync(new URL('summary.md',dir),'utf8'));
-  // The historical matrix predates predictive spit and the boss duels. Keep its exact stored evidence intact:
-  // named and final stages now fight differently (evidence: work/combat-design/boss-duel-2026-12-22), midboss stages do not.
-  // sampled re-run: an approved-route P02 stage (L18) and a P01 route stage (L14), both rules, one bot, two captains
+  // The historical matrix predates predictive spit and the boss duels (v2.122.0: every stage boss fights its own way), so
+  // its exact stored evidence stays intact as history. What must still hold: the tool is deterministic, writes the same
+  // row shape, and no sampled stage it recorded as won is lost now. Boss evidence: work/combat-design/boss-duel-2026-12-22.
   const o=parseArgs(['--stages','14-14','--heroes','fox,nabi','--policy','greedy']);
   const content=await createProductBattleContent();
   for(const L of [14,18]){
-    const fresh=(await runMatrix({...o,stages:[L,L],spitLead:false},content)).map(line);
-    const saved=lines.filter(x=>{const r=JSON.parse(x);return r.L===L&&r.policy==='greedy'&&(r.hero==='fox'||r.hero==='nabi');});
-    assert.deepEqual(fresh,saved,'L'+L);
+    const once=async()=>(await runMatrix({...o,stages:[L,L],spitLead:false},content)).map(line);
+    const fresh=await once(),saved=rows.filter(r=>r.L===L&&r.policy==='greedy'&&(r.hero==='fox'||r.hero==='nabi'));
+    assert.deepEqual(await once(),fresh,'L'+L);assert.equal(fresh.length,saved.length);
+    fresh.map(x=>JSON.parse(x)).forEach((r,i)=>{
+      assert.deepEqual(Object.keys(r),Object.keys(saved[i]));
+      for(const k of ['rules','hero','L','profile','start','fire','heroLv'])assert.deepEqual(r[k],saved[i][k],k);
+      if(saved[i].outcome==='won')assert.equal(r.outcome,'won',JSON.stringify(r));
+    });
   }
   assert.throws(()=>parseArgs(['--stages','2-36']),/--stages/);
   assert.throws(()=>parseArgs(['--heroes','nobody']),/--heroes/);

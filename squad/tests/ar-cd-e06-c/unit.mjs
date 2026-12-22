@@ -40,6 +40,10 @@ const testBattle = [
   d('bweapon','c-test-strong',{template:gun.id,role:'gun',aim:'nearest',shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:100}]}),
   d('bsquad','c-test-strong',{label:'strong',start:100,nMax:300,weapon:'bweapon:c-test-strong',death:{minLoss:3,frac:0.2,chance:1},escortMin:0}),
   d('bsquad','c-test-squad',{label:'test',start:100,nMax:300,weapon:'bweapon:c-test-gun',death:{minLoss:3,frac:0.2,chance:1},escortMin:0}),
+  // The approach/clash rules of a boss without a duel (product: the C02 parade car), with a plain pattern kit.
+  d('bboss','c-test-walker',{label:'fixture walker',tier:4,targetPriority:1,tags:['tank'],hp:460,attack:4,defense:'large',halfX:1.8,depth:.8,gap:.8,move:{speed:.6,approach:1.3},clash:'clash',
+    stagger:{damage:69,time:1.3,push:2,contactOnly:true},slots:['slam','double','clash'].map(role=>({role,ability:'l2ability:c-'+role,auto:false})),phases:[],
+    patterns:[{role:'slam',every:2,warn:1},{role:'double',every:7,warn:1,repeat:{count:2,gap:.6}}]}),
   d('bspecial','medic',{label:'fixture cage target',ability:'l2ability:c-heal',role:'heal',policy:'auto',attackScale:1}),
 ];
 const C = await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun,rider],battle:[...foes.battle,...field.battle,...testBattle],affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-c'}});
@@ -60,7 +64,7 @@ test('C inventory: 47 bound rows, wind is StageSpec-only, 15 added IDs including
   for(const ids of Object.values(bindings)) for(const id of ids) {
     const ns=id.split(':')[0]; assert.ok((ns.startsWith('l2')?C.l2:C.battle).get(ns,id),id);
   }
-  assert.equal(C.battle.list('bboss').length,20); // + bboss:grand (endless great king)
+  assert.equal(C.battle.list('bboss').filter(x=>!x.id.includes('c-test')).length,20); // + bboss:grand (endless great king)
   assert.equal(C.battle.list('bfoe').length,24); // + sentry, decoy, wall, wall-weak, hot-drum (boss duels)
   const affinity=C.l2.require('l2affinity',AFFINITY_ID).data.rows;
   assert.equal(affinity.length,5);
@@ -181,7 +185,7 @@ test('C ice death slows surviving enemies, not the squad',()=>{
 
 test('C production boss approaches, strikes en route, then clashes without ranged pattern starts; restore matches',()=>{
   const bt=make({});
-  assert.ok(bt.command({kind:'enterArena',boss:'bboss:mid-yeti',x:2,dz:6}).ok);
+  assert.ok(bt.command({kind:'enterArena',boss:'bboss:c-test-walker',x:2,dz:6}).ok);
   const boss=()=>bt.state().foes.boss;
   const initial=ent(bt,boss());
   const early=run(bt,60); const after=ent(bt,boss());
@@ -231,9 +235,9 @@ test('C drum shot also actually damages nearby enemy, not just squad collateral'
   const r=rec(b,'bfoe:brute')[0];assert.ok(r&&ent(b,r).hp<90);
 });
 test('C production boss stagger is contact-only and pushes away before reapproach',()=>{
-  const far=make({},true);assert.ok(far.command({kind:'enterArena',boss:'bboss:mid-yeti',x:0,dz:6}).ok);
+  const far=make({},true);assert.ok(far.command({kind:'enterArena',boss:'bboss:c-test-walker',x:0,dz:6}).ok);
   assert.ok(!kind(run(far,2),'bossStagger').length);
-  const near=make({},true);assert.ok(near.command({kind:'enterArena',boss:'bboss:mid-yeti',x:0,dz:1.0}).ok);
+  const near=make({},true);assert.ok(near.command({kind:'enterArena',boss:'bboss:c-test-walker',x:0,dz:1.0}).ok);
   const b=near.state().foes.boss, z0=ent(near,b).z;
   const cs=run(near,2);
   assert.ok(kind(cs,'bossStagger').length);assert.ok(ent(near,b).z>z0+1);
@@ -242,7 +246,7 @@ test('C production boss stagger is contact-only and pushes away before reapproac
 });
 
 test('TARGET01 all 44 production enemy types classified, hittable props and enemy scores unique',()=>{
-  const ds=[...C.battle.list('bfoe'),...C.battle.list('bboss')];
+  const ds=[...C.battle.list('bfoe'),...C.battle.list('bboss')].filter(x=>!x.id.includes('c-test'));
   assert.equal(ds.length,44);
   for(const {data:d} of ds){
     assert.ok(Number.isInteger(d.tier)&&d.tier>=1&&d.tier<=5);

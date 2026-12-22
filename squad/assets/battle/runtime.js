@@ -511,7 +511,6 @@ function runtime(cfg, content, st0, l20, ports) {
     };
     for (const u of units.values()) {
       if (sq.wiped) break;
-      u.amount *= BE.standHit(ctx);
       const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad, pipe(), cfg.initial?.lossMul ?? 1);
       cues.push({ kind: 'loss', amount: r.real, raw: u.amount, cause: u.cause, threat: u.threat, role: u.role, unit: u.unitKey, ...(r.revived ? { revived: r.revived } : {}) });
       for (const o of r.deaths) drop(o,'specialLost');

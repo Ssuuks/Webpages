@@ -1,9 +1,22 @@
 // CD-BAL: targeted corrections for C02's imported routes; keys are stable C02
 // stage IDs. C01 generator/roads and Endless do not read this data.
 const TUNING=Object.freeze({
+  // Midbosses that fell in 2-6 s, before their own act.
+  'C02-P01:1':{sourceLevel:1,bossHpMul:3.8}, // L1
+  'C02-P01:2':{sourceLevel:2,bossHpMul:3.1}, // L2
+  'C02-P01:3':{sourceLevel:3,bossHpMul:4.2}, // L3
+  'C02-P01:4':{sourceLevel:4,bossHpMul:3.5}, // L4
+  'C02-P01:5':{sourceLevel:6,bossHpMul:2}, // L5
+  'C02-P01:6':{sourceLevel:7,bossHpMul:1.4}, // L6
+  'C02-P01:7':{sourceLevel:8,bossHpMul:1.9}, // L7
+  'C02-P01:14':{sourceLevel:15,bossHpMul:3.8}, // L14
+  'C02-P02:1':{sourceLevel:16,bossHpMul:1.6}, // L16
+  'C02-P02:2':{sourceLevel:17,bossHpMul:1.4}, // L17
+  'C02-P02:3':{sourceLevel:18,bossHpMul:1.4}, // L18
   // Boss duels: long enough for the boss's own fight to show, short enough for the wall fight (standing still must lose).
-  'C02-P01:15':{sourceLevel:5,bossHpMul:2.2}, // L15
-  'C02-P04:15':{sourceLevel:80,bossHpMul:2.4}, // L55
+  'C02-P01:15':{sourceLevel:5,bossHpMul:3.2}, // L15
+  'C02-P02:10':{sourceLevel:20,bossHpMul:2}, // L25
+  'C02-P04:15':{sourceLevel:80,bossHpMul:2.9}, // L55
   'C02-P05:15':{sourceLevel:40,bossHpMul:.6}, // L70
   'C02-P02:5':{sourceLevel:21,substitute:{id:4,from:'toxic',to:'ice'}}, // One visible source for Woomteum's frost study; no extra foe.
   'C02-P03:15':{sourceLevel:60,bossHpMul:.68}, // L40: boss failure in both imperfect policies

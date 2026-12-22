@@ -30,7 +30,7 @@ const NAMED=['desert','snow','city','forest','lava','park'],duels=content.battle
 const roles=id=>content.battle.require('bboss','bboss:'+id).data.patterns.map(p=>p.role);
 
 test('six named bosses open different fights; each king keeps that fight and adds its own combo',()=>{
-  assert.equal(duels.length,13);
+  assert.equal(duels.length,19); // 6 named, 6 finals, 6 midbosses, the endless great king
   assert.equal(new Set(NAMED.map(id=>roles(id)[0])).size,6);
   const combos=NAMED.map(id=>{const k=content.battle.require('bboss','bboss:'+id+'-king').data;assert.equal(k.patterns.at(-1).kind,'combo');return k.patterns.at(-1).role;});
   assert.equal(new Set(combos).size,6);
@@ -51,7 +51,7 @@ test('every declared act really runs, with the shipped basics mixed in and an ex
 test('the exposed boss takes more damage from the same squad',()=>{
   // Best full second of each state: shots already in the air at the start of the window were fired before it.
   const best={open:0,rest:0},log=[];
-  play('park',{seconds:12,hp:60000,each:s=>{const b=s.view().boss;if(b)log.push([b.hp,b.duel.rest>0?'rest':'open']);}});
+  play('park',{seconds:20,hp:60000,each:s=>{const b=s.view().boss;if(b)log.push([b.hp,b.duel.rest>0?'rest':'open']);}});
   for(let i=60;i<log.length;i++)if(log.slice(i-60,i+1).every(x=>x[1]===log[i][1]))best[log[i][1]]=Math.max(best[log[i][1]],log[i-60][0]-log[i][0]);
   assert.ok(best.open>0&&Math.abs(best.rest/best.open-1.8)<.15,JSON.stringify(best));
 });
@@ -126,22 +126,37 @@ test('burning drums count for drum quests, boss walls for wall quests, decoys fo
   assert.equal(f.drums,2);assert.equal(f.walls,1);assert.equal(f.specialKills,2);
 });
 
-test('standing still: the same spot hurts more each time, one step away clears it, scenes open on another lane',()=>{
-  const at=s=>s.checkpoint().battle.foes.boss?.duel.stand;
-  let {s}=arena('snow',{troops:3000,hp:900000});const muls=[];
-  for(let i=0;i<60*30&&!s.result()&&(at(s)?.hits??0)<2;i++){s.step({tx:0});const m=s.view().boss?.duel.stand;if(m&&m!==muls.at(-1))muls.push(m);}
-  assert.deepEqual(muls,[1,3,9]);
-  for(let i=0;i<40&&at(s).hits;i++)s.step({tx:4});
-  assert.equal(at(s).hits,0);assert.equal(s.view().boss.duel.stand,1);
-  const bad=clone(s.checkpoint());bad.battle.foes.boss.duel.stand.hits=-1;assert.throws(()=>restoreCampaignSession({content,checkpoint:bad}));
-  for(const [id,foe] of [['city','wall-weak'],['lava','hot-drum']])for(const spot of [-3.3,0,3.3]){
+test('no hit is ever multiplied for standing still, and a scene always asks for another lane',()=>{
+  // Same boss, same squad size: later hits on a squad that never moved cost what the first one did (troops, not a growing rate).
+  const {cues}=play('park',{seconds:14,bot:'still',troops:3000,hp:900000}),by={};
+  for(const c of cues)if(c.kind==='loss'&&c.cause==='boss')(by[c.unit.slice(0,1)+c.role+Math.round(c.raw)]??=0,by[c.unit.slice(0,1)+c.role+Math.round(c.raw)]++);
+  assert.ok(Object.values(by).some(n=>n>=2),'equal repeated hits: '+JSON.stringify(by));assert.ok(Object.keys(by).length<=3,JSON.stringify(by));
+  for(const [id,foe] of [['city','wall-weak'],['lava','hot-drum']])for(const spot of [-3.3,-1.7,0,2,3.3]){
     const run=arena(id,{runId:'lane:'+spot}).s;let f;
     for(let i=0;i<600&&!f;i++){run.step({tx:spot});f=run.view().foes.find(x=>x.def==='bfoe:'+foe);}
-    assert.ok(Math.abs(f.x-run.view().squad.x)>1.6,id+' '+spot);
+    assert.ok(Math.abs(f.x-run.view().squad.x)>2.8,id+' '+spot);
   }
 });
 
-test('real stages: a squad that never moves loses to every named boss and final it reaches, wherever it stands',()=>{
+test('midbosses fight like their region boss, scaled down: same style and act, weaker, slower, no combo',()=>{
+  const pairs=[['mid-lost-giant','desert'],['mid-yeti','snow'],['mid-demolition','city'],['mid-mycelium','forest'],['mid-coal','lava'],['mid-conductor','park']];
+  for(const [mid,named] of pairs){
+    const m=content.battle.require('bboss','bboss:'+mid).data,n=content.battle.require('bboss','bboss:'+named).data;
+    assert.deepEqual(m.style,n.style,mid);assert.equal(m.patterns[0].role,n.patterns[0].role,mid);
+    assert.ok(m.attack<n.attack&&m.gap>n.gap&&m.tier<n.tier,mid);
+    assert.ok(m.patterns.length<=n.patterns.length&&!m.patterns.some(p=>p.kind==='combo'),mid);
+    const {cues}=play(mid,{seconds:40,hp:9000}),roleOf=i=>m.patterns[i].role;
+    assert.ok(cues.some(c=>c.kind==='pattern'&&c.ok&&roleOf(c.pat)===m.patterns[0].role)||cues.some(c=>c.kind==='bossStagger'&&c.charge),mid+' showed its act');
+  }
+  const walls=play('mid-demolition',{seconds:6,each:s=>{const w=s.view().foes.filter(f=>f.def==='bfoe:wall');if(w.length)assert.equal(w.length,2);}});assert.ok(walls);
+  let decoys=0;play('mid-mycelium',{seconds:6,each:s=>{decoys=Math.max(decoys,s.view().foes.filter(f=>f.def==='bfoe:decoy').length);}});assert.equal(decoys,1);
+});
+
+test('real stages: a midboss shows its act and an average squad clears it',()=>{
+  for(const L of [1,4,9,17,24,33,39,47,59,83,99]){const r=runBossStage(content,L,{bot:'person1'});assert.equal(r.outcome,'won','L'+L);assert.ok(r.seconds>=7,JSON.stringify(r));assert.ok(r.acts>=1||r.lost['boss-clash'],JSON.stringify(r));}
+});
+
+test('real stages: an average squad that never moves loses to every named boss and final it reaches',()=>{
   const wins=[];
   for(const L of [5,10,15,20,25,30,35,40,45,50,55,60,65,71,75,80,85,91,95,100,106,115])for(const bot of ['still','still-4','still4']){
     const r=runBossStage(content,L,{bot});assert.ok(r.seconds>0,'L'+L+' reached');if(r.outcome==='won')wins.push(L+':'+bot);

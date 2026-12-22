@@ -96,8 +96,8 @@ test('Charge requirement grows with the fixed level target, not the live force',
     stage:{speed:6,rows:[],foes:[],props:[],window:{ahead:96,back:4},star3Troops:277},
     mode:{win:'boss'},initial:{troops:10},loadout:{specials:[],facilities:[],specialCap:4}};
   const session=createBattle({config,content});
-  session.command({kind:'enterArena',boss:'bboss:mid-lost-giant',dz:28});
-  for(let i=0;i<900&&!session.view().boss?.chargeInterrupt&&!session.result();i++)session.step({tx:0});
+  session.command({kind:'enterArena',boss:'bboss:mid-lost-giant',dz:28,hp:6000});
+  for(let i=0;i<2400&&!session.view().boss?.chargeInterrupt&&!session.result();i++)session.step({tx:Math.floor(i/80)%2?2:-2});
   const first=session.view().boss?.chargeInterrupt;
   assert.equal(first?.need,45);
   assert.deepEqual(restoreBattle({content,checkpoint:session.checkpoint()}).view().boss?.chargeInterrupt,first);
