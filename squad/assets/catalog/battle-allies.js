@@ -216,8 +216,6 @@ export const battle = [
   hmod('support-penguin', [linear('kit.charge',1.15,0.045,{src:['hero']})]),
   hmod('support-cat', [linear('support.amp',1.12,0.035),linear('loss.contact',0.13125,0.01875)]),
   hmod('support-puppy', [linear('gain.mul',1.12,0.035,{causes:['crate','skill']}),linear('gate.reduce',0.15875,0.02125)]),
-  hmod('support-eutteum', [{kind:'attack.rider',ids:knockbackIds,src:['body']},
-    {kind:'attack.rider',ids:knockbackIds,src:['special'],targetIds:['bspecial:sniper']}]),
   captain('mungchi','뭉치',16,1.4,0.42,[active('hero-mungchi'),scaled('mungchi-horn',5)],['mungchi-passive'],{duration:5}),
   captain('fox','모루',15,2.2,0.22,[active('hero-fox'),scaled('fox-counter',3)],['fox-passive'],{duration:3}),
   captain('bori','보리',20,1.05,0.28,[active('hero-bori'),scaled('bori-guard',3)],['bori-passive'],{duration:3}),
@@ -246,7 +244,8 @@ export const battle = [
   effectSupport('sprite','이슬',['support-sprite']),
   effectSupport('newt','영차',['support-newt']),
   effectSupport('puppy','짤랑',['support-puppy']),
-  effectSupport('eutteum','으뜸',['support-eutteum']),
+  // 대장 으뜸과 지원 으뜸은 함께 편성되지 않는다. 같은 충격탄 id를 써서 본대 탑승 효과 한도(MAX_RIDERS)를 더 쓰지 않는다.
+  effectSupport('eutteum','으뜸',['eutteum-knockback','eutteum-knockback-sniper']),
   // Support click keeps more surplus troops at the endless rest (roster.js PETS.click.stay, mode/endless.js modeTrimB); no in-battle proxy or modifier.
 ];
 export const bindings = Object.fromEntries([

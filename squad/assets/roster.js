@@ -311,7 +311,7 @@ export const PETS = {
   eutteum: {
     name: '으뜸', fx: 'knockback-sniper', p: [knockbackP(1), knockbackP(10)], color: '#B8A4E6',
     line: '검증은 철저하게.',
-    fxName: '보조정리', text: (lv) => `저격 특수병의 공격에 충격탄을 더해 일반 적을 ${pctOf(knockbackP(lv))}% 확률로 밀쳐 내요.`,
+    fxName: '보조정리', text: (lv) => `본대와 저격수의 공격에 충격탄을 더해 일반 적을 ${pctOf(knockbackP(lv))}% 확률로 밀쳐 내요.`,
   },
   /* 무한모드 정비 전용: 적정 병력을 넘어 정착할 병사 가운데 더 남는 비율(%p, 지원 Lv1~10 — ★1 = Lv2). 전투 중 효과는 없다 */
   click: {

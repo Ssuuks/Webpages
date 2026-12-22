@@ -62,7 +62,8 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
   const n = value => statFormat.format(value);
   const pct = value => n(value * 100) + '%';
   function lines(mods, level, compact = false) {
-    return (mods ?? []).flatMap(m => (modsById.get(m.mod)?.effects ?? []).flatMap((e, i, all) => {
+    const all = (mods ?? []).flatMap(m => modsById.get(m.mod)?.effects ?? []);
+    return (mods ?? []).flatMap(m => (modsById.get(m.mod)?.effects ?? []).flatMap(e => {
       // 같은 탑승 효과를 본대와 저격수에 함께 거는 경우 한 줄로 묶는다.
       const twin = x => x !== e && x.kind === 'attack.rider' && x.ids.join() === e.ids.join();
       if (e.kind === 'attack.rider' && e.targetIds && all.some(x => twin(x) && !x.targetIds)) return [];
@@ -129,7 +130,8 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
   return {
     skillName: HEROES[id]?.skill?.name, passiveName: HEROES[id]?.passive?.name,
     cd: kit.cd, skill: active.join(' · '), passive: [id === 'eutteum' ? '으뜸의 기본 공격이 일반 적을 밀쳐 내요.' : '', lines(kit.passive, leadLevel).join(' · ')].filter(Boolean).join(' · ') || (id === 'click' ? HEROES.click.passive.text(leadLevel) : ''),
-    support: supportMods ? lines(supportMods, supportLevel).join(' · ') : PETS[id]?.stay ? PETS[id].text(supportLevel) : '지원 편성 불가',
+    // 코인 두 배는 전투 효과가 아니라 정산 효과라 전투 카탈로그에 없다.
+    support: supportMods ? [...lines(supportMods, supportLevel), ...(PETS[id]?.fx === 'coin' ? [PETS[id].text(supportLevel)] : [])].join(' · ') : PETS[id]?.stay ? PETS[id].text(supportLevel) : '지원 편성 불가',
     leadSummary: summarizeActions(kit.actions),
     supportSummary: !supportMods ? (PETS[id]?.stay ? '무한모드 정비에서 병사가 더 남음' : '지원 편성 불가') : lines(supportMods, supportLevel, true).join(' · '),
   };
