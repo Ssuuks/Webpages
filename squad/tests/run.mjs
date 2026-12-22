@@ -1313,7 +1313,7 @@ test('이어하기(SIM 9): 특수병 레벨은 스냅숏을 오가며 그대로�
   assert.equal(typeof C.stateHash(r), 'number');
 });
 
-test('레벨 생성: 철창은 L5부터, 금색 칸은 L9부터 레벨당 2줄 이하, 마지막·1칸 줄에는 없음, 소개 레벨에는 그 병과', () => {
+test('레벨 생성: 1회차 철창·금색 칸은 L10부터 레벨당 2줄 이하, 마지막·1칸 줄에는 없음, 소개 레벨에는 그 병과', () => {
   let dupLevels = 0;
   for (let L = 1; L <= 60; L++) {
     const lv = C.buildLevel(L);
