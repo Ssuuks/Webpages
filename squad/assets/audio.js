@@ -404,23 +404,6 @@ export const sfx = {
     if (!ready('join', 150)) return;
     [659, 784, 1047, 1319].forEach((f, i) => tone(f, 0.12, { type: 'square', vol: 0.06, delay: i * 0.06 }));
   },
-  /* 합류 화면 팡파르 "빰 빠바 밤—": 나팔(톱니 + 사각) + 낮은 받침 + 심벌. 틀었으면 true(부르는 쪽이 배경음악을 낮춘다) */
-  joinFanfare() {
-    if (!ready('joinFanfare', 1500)) return false;
-    const brass = (f, delay, dur, vol) => {
-      tone(f, dur, { type: 'sawtooth', vol, delay, attack: 0.02, rev: 0.35 });
-      tone(f * 1.004, dur, { type: 'square', vol: vol * 0.5, delay, attack: 0.02 });
-    };
-    // 빰 — 빠 바 (솔 · 솔 솔), 밤— (도 화음을 길게)
-    for (const [d, len] of [[0, 0.2], [0.24, 0.1], [0.36, 0.1]]) { brass(392, d, len, 0.085); brass(330, d, len, 0.05); }
-    brass(523, 0.5, 0.26, 0.095); brass(392, 0.5, 0.26, 0.05);
-    brass(440, 0.78, 0.13, 0.07); brass(494, 0.92, 0.13, 0.07);
-    for (const f of [523, 659, 784]) brass(f, 1.08, 1.1, 0.065);
-    tone(1047, 1.1, { type: 'triangle', vol: 0.08, delay: 1.08, attack: 0.03, rev: 0.4 });
-    for (const [f, d, len] of [[131, 0, 0.3], [131, 0.5, 0.4], [131, 1.08, 1.1]]) tone(f, len, { type: 'triangle', vol: 0.16, delay: d, attack: 0.01 });
-    noise(0.9, { vol: 0.09, freq: 6500, q: 0.5, kind: 'highpass', delay: 1.08, rev: 0.3 });
-    return true;
-  },
   /* 특수병 레벨 업(SIM 9): 합류 소리보다 한 옥타브 위로 한 번 더 */
   levelUp() {
     if (!ready('levelUp', 200)) return;

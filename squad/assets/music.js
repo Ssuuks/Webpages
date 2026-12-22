@@ -57,10 +57,52 @@ const DRUMS = {
   soft: ['w.......w.......', 'w...w...w...w.w.', 'w...w...w...w.w.'],
   heart: ['KK..............', 'KK..............', 'KK......KK......'],
   rise: ['k.......k.......', 'k...s...k...s.ss', 'k..ks..sk.k.ssss'],
+  join: ['k.......k.......', 'k...s...k...s...', 'k..ss...k.k.s.ss'],
+  joinIntro: ['c.....k.........', 'c.....k.kk......', 'c..ss.k...ssssss'],
 };
 const FILL = '........s.s.tstt';   // 구간 마지막 마디의 뒷부분에 덮어쓴다(빈 칸은 원래 박자)
 
 export const SONGS = {
+  /* 합류 화면: "빰 빠바 밤—"으로 열고 밝은 행진으로 이어지는 한 곡 */
+  join: {
+    bpm: 112, duty: 0.5, bass: 'oompah', drums: 'join', form: ['I', 'A', 'B'], loop: 1, plain: true,
+    sections: {
+      I: {
+        drums: 'joinIntro',
+        chords: ['C', 'C'],
+        lead: [
+          'g4 - . g4 g4 . c5 - - - - - . . . .',
+          'e5 - . e5 f5 . g5 - - - - - - - . .',
+        ],
+      },
+      A: {
+        chords: ['C', 'F', 'G', 'C', 'Am', 'F', 'G', 'C'],
+        lead: [
+          'c5 . . e5 g5 - - - e5 . c5 . e5 . . .',
+          'f5 . . a5 c6 - - - a5 . f5 . a5 . . .',
+          'g5 . . d5 b4 . d5 . g5 - - - f5 . d5 .',
+          'e5 - - - g5 . e5 . c5 - - - . . . .',
+          'a4 . . c5 e5 - - - c5 . a4 . c5 . . .',
+          'f5 . . c5 a4 . c5 . f5 - - - a5 . . .',
+          'g5 . . g5 g5 . b5 . a5 . g5 . f5 . d5 .',
+          'c5 - - - e5 - - - c6 - - - . . . .',
+        ],
+      },
+      B: {
+        chords: ['F', 'G', 'Em', 'Am', 'F', 'G', 'C', 'C'],
+        lead: [
+          'a5 - - - f5 . a5 . c6 - - - a5 . . .',
+          'b5 - - - g5 . b5 . d6 - - - b5 . . .',
+          'g5 . . e5 b4 . e5 . g5 - - - e5 . . .',
+          'a5 - - - e5 . c5 . a4 - - - . . . .',
+          'f5 . f5 . a5 . f5 . c6 - - - a5 . . .',
+          'g5 . g5 . b5 . g5 . d6 - - - b5 . . .',
+          'c6 - - - g5 . e5 . g5 . c6 . e6 . . .',
+          'c6 - - - - - - - . . g4 . g4 . . .',
+        ],
+      },
+    },
+  },
   title: {
     bpm: 104, duty: 0.25, bass: 'walk', drums: 'title', form: ['A', 'A2', 'B', 'A'], loop: 0,
     sections: {
@@ -338,6 +380,7 @@ export const ARR = {
   forest: { lead: { wave: 'triangle', hold: 0.45, partials: [[1, 1], [4, 0.22]] }, bass: 'bounce', pad: 'triangle', padVol: 0.014, swing: 0.3, gain: 1.15 },
   lava: { lead: { wave: 'sawtooth', atk: 0.025, detune: 9, lp: 1900, hold: 1.1, partials: [[1, 1], [0.5, 0.6]] }, bass: 'gallop', pad: 'sawtooth', padVol: 0.012, swing: 0, gain: 0.55 },
   park: { lead: { wave: 'square', vib: [5.2, 0.018], detune: 1200, lp: 4200, hold: 0.9 }, bass: 'oompah', pad: 'square', padVol: 0.01, swing: 0.2, gain: 1.12, offbeat: true },
+  join: { lead: { wave: 'sawtooth', detune: 7, atk: 0.02, lp: 3200, hold: 1 }, bass: 'oompah', pad: 'square', padVol: 0.009, swing: 0, gain: 1 },
 };
 /* 서사곡의 악기 */
 const STORY = {
@@ -346,13 +389,14 @@ const STORY = {
   sad: { lead: { wave: 'sine', hold: 1.6, partials: [[1, 1], [3, 0.16], [6.2, 0.05]] }, pad: 'sine', padVol: 0.03, swing: 0, gain: 1.25 },
   resolve: { lead: { duty: 0.5, atk: 0.04, detune: 8, lp: 2800, hold: 1 }, pad: 'sawtooth', padVol: 0.009, swing: 0, gain: 1.1 },
 };
-/* 'title' · 'run:지역' · 'boss:지역:등급'(등급 hard 정예 · super 대왕) · 'story:분위기' → 곡과 바꿈 */
+/* 'join' · 'title' · 'run:지역' · 'boss:지역:등급'(등급 hard 정예 · super 대왕) · 'story:분위기' → 곡과 바꿈 */
 export function tuneOf(id) {
   const [kind, a, b] = String(id || '').split(':');
   const bi = ((+a || 0) % BIOME_TUNE.length + BIOME_TUNE.length) % BIOME_TUNE.length;
   if (kind === 'run') { const t = BIOME_TUNE[bi]; return { song: t.song, key: t.key, duty: t.duty, arr: t.arr, mood: 0.45 }; }
   if (kind === 'boss') return { song: 'boss', key: (b === 'super' ? -5 : b === 'hard' ? -2 : 0) + (bi % 3) - 1, duty: 0.125, arr: BIOME_TUNE[bi].arr, mood: b === 'super' ? 0.85 : 0.65, heavy: b === 'super' };
   if (kind === 'story') return STORY[a] ? { song: a, key: 0, duty: SONGS[a].duty, story: a, mood: 0.4 } : null;
+  if (kind === 'join') return { song: 'join', key: 0, duty: 0.5, arr: 'join', mood: 0.75 };
   if (kind === 'title') return { song: 'title', key: 0, duty: 0.25, mood: 0.45 };
   return null;
 }
@@ -647,7 +691,8 @@ export function createMusic(ctx, dest) {
       if (id === name && timer) return;
       const now = ctx.currentTime;
       // 판 안(달리기 ↔ 보스)은 짧게, 타이틀 · 이야기가 끼면 길게 겹쳐 넘긴다
-      const fade = /^(run|boss):/.test(id) && /^(run|boss):/.test(name) ? 0.5 : 1.6;
+      const stab = id === 'join';   // 팡파르는 첫 음부터 또렷해야 해서 바로 세운다
+      const fade = stab ? 0.3 : /^(run|boss):/.test(id) && /^(run|boss):/.test(name) ? 0.5 : 1.6;
       // 앞 곡은 빠지는 동안에도 이어지게 그만큼 미리 적어 두고 줄인다
       if (song && timer) fill(now + fade);
       closeDeck(fade);
@@ -659,7 +704,7 @@ export function createMusic(ctx, dest) {
       rage = false; boostUntil = 0;
       mood = moodNow = tn ? tn.mood : 0.45;
       nextT = now + fade * 0.25;
-      openDeck(tn ? gainOf(tn) : 0, nextT, fade * 0.6);
+      openDeck(tn ? gainOf(tn) : 0, nextT, stab ? 0.01 : fade * 0.6);
       if (now >= duckUntil) gainTo(want(), now, 0.05);
       if (!timer) timer = setInterval(pump, 30);
     },
