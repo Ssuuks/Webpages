@@ -98,7 +98,7 @@ export function createTrainingView(ctx) {
 
   /* 부대 현황: 대장 · 지원 · 탄종, 강화로 정해진 출발 조건, 대장 효과 */
   function status(box) {
-    const d = ctx.data(), lead = d.deck.lead, M = ctx.MATES;
+    const d = ctx.data(), lead = memberAt(d, 0), M = ctx.MATES;
     const list = el('div', 'ssd-list');
     if (lead && M[lead]) {
       const growth = ctx.growthOf(lead);
@@ -131,8 +131,8 @@ export function createTrainingView(ctx) {
   // 출격과 훈련소가 같은 편성 순서와 자격 검사를 사용한다. 0은 대장, 1부터 지원.
   let trainingSlot = 0, sortieSlot = 0;
   function memberAt(d, slot) {
-    if (slot === 0) return d.deck.lead;
-    return d.deck.sup[d.deck.positions ? d.deck.positions.indexOf(slot - 1) : slot - 1];
+    const id = slot === 0 ? d.deck.lead : d.deck.sup[d.deck.positions ? d.deck.positions.indexOf(slot - 1) : slot - 1];
+    return id && ctx.joined(d, id) ? id : null;
   }
   function supportNumber(d, id) {
     const index = d.deck.sup.indexOf(id);
@@ -159,6 +159,7 @@ export function createTrainingView(ctx) {
     }
     head.append(slots);
     for (const x of ctx.MATE_IDS) {
+      if (!ctx.joined(d, x)) continue; // ownership, not the legacy unlock hint
       if (slot ? !ctx.canSup(d, x) || x === d.deck.lead : !ctx.canLead(d, x)) continue;
       const other = supportNumber(d, x);
       const reason = ctx.isAway(d, x) ? '파견 중' : slot && other && other !== slot ? '지원 ' + other : '';

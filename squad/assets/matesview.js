@@ -185,7 +185,7 @@ export function createMatesView(ctx) {
     return line;
   }
 
-  /* ---------- 동료 숙소: 위에 덱, 가운데 고른 동료, 아래 아홉 ---------- */
+  /* ---------- 동료 숙소: 실제 합류한 동료만 표시(미합류 인물/조건 선공개 금지) ---------- */
   function renderHouse() {
     const d = D();
     document.getElementById('hCoins').textContent = ctx.compact(d.coins);
@@ -203,10 +203,10 @@ export function createMatesView(ctx) {
       if (id) s.addEventListener('click', () => { ctx.sfx.click(); view = id; renderHouse(); });
       return s;
     };
-    deck.appendChild(slot(d.deck.lead, '대장'));
+    deck.appendChild(slot(available.includes(d.deck.lead) ? d.deck.lead : '', '대장'));
     const n = slots();
     for (let i = 0; i < PET_SLOTS.length; i++) {
-      const id = d.deck.sup[i];
+      const id = available.includes(d.deck.sup[i]) ? d.deck.sup[i] : '';
       if (i < n) deck.appendChild(slot(id || '', id ? `지원 ${i + 1}` : '빈 지원 칸'));
       else if (!ctx.petOpen()) deck.appendChild(slot('', '잠김'));
       else if (i === n) {
@@ -220,7 +220,7 @@ export function createMatesView(ctx) {
     // 고른 동료
     const id = view, M = MATES[id], m = mateOf(d, id);
     const box = document.getElementById('heroDetail');
-    if (!id) {
+    if (!m) {
       document.getElementById('heroList').replaceChildren();
       box.replaceChildren(el('p','muted','아직 합류한 동료가 없어요.'));
       delete box.dataset.mate;
@@ -237,7 +237,7 @@ export function createMatesView(ctx) {
     info.appendChild(el('span', 'hero-role', M.kind));
     const growth = growthLine(id);
     if (growth) info.appendChild(growth);
-    info.appendChild(el('p', 'hero-line mate-dia', m ? `${dia(m.star)}${m.res ? ` · 공명 ${m.res}` : ''}` : `잠김 · ${M.joinText}`));
+    info.appendChild(el('p', 'hero-line mate-dia', `${dia(m.star)}${m.res ? ` · 공명 ${m.res}` : ''}`));
     const currentShout = HEROES[id]?.skill?.shout || HEROES[id]?.line || PETS[id]?.line || MATE_LINES[id]?.call || '';
     info.appendChild(el('p', 'hero-line mate-shout-detail', `스킬 외침 · “${shoutOf(d, id) || currentShout}”`));
     top.append(pf, info);
