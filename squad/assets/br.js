@@ -7,6 +7,8 @@ import { raidDue, guardOn } from './guard.js';
 import { scarred } from './defense.js';
 import { QUEST, questInfo } from './quest.js';
 import { labOpen } from './lab.js';
+import { c02RewardLevel, c02AmmoEvent } from './c02.js';
+import { FACILITY_UNLOCK } from './facilities.js';
 import { decoOwned } from './deco.js';
 import { peekBond, lineOpen, plazaInfo } from './bond.js';
 import { BOND_LINES } from './story.js';
@@ -108,6 +110,33 @@ export function newsAction(d) {
     case 'mig': case 'fest': return info(n.k,t);
     default: return info('unknown',t,'unknown');
   }
+}
+/* 주요 알림: 새로 열린 것과 밤 행렬 경보만 한 번 자동으로 띄운다. 나머지 소식은 마을 알림 띠(newsAction)가 맡는다.
+   그 판을 이긴 직후에만 나오므로 이미 지나온 저장에는 몰려 나오지 않는다. 별로 여는 탄종(event)은 판과 상관없이 소개 장면 뒤에 나온다. scene이 있으면 소개 장면을 본 뒤에 나온다. */
+const ammoRow = (id,name,text,scene) => ({id,cycle:2,L:c02RewardLevel(id),event:c02AmmoEvent(id)!==null,icon:'fx_'+id,name,text,scene,label:'탄종 고르기',opens:'upg',only:'ammo'});
+export const MAJOR_UNLOCKS = Object.freeze([
+  {id:'mg_tower',cycle:1,L:FACILITY_UNLOCK.mg_tower-1,icon:'gear',name:'기관총탑',text:'마을 방어 시설로 지을 수 있어요',label:'방어 시설 보기',opens:'fort',guard:true},
+  {id:'mortar',cycle:1,L:FACILITY_UNLOCK.mortar-1,icon:'gear',name:'박격포',text:'마을 방어 시설로 지을 수 있어요',label:'방어 시설 보기',opens:'fort',guard:true},
+  {id:'pierce',cycle:2,L:0,icon:'fx_pierce',name:'관통탄',text:'좀비를 뚫고 뒤까지 맞혀요',label:'탄종 고르기',opens:'upg',only:'ammo'},
+  {id:'slot1',cycle:2,L:0,icon:'crew',name:'지원 동료 1명',text:'대장과 함께 출격할 동료를 골라요',label:'편성하기',opens:'hero'},
+  {id:'quests',cycle:2,L:1,icon:'map',name:'현장 의뢰',text:'지역마다 조건을 채우고 보상을 받아요',label:'의뢰 보기',opens:'quests'},
+  ammoRow('rapid','속사탄','화력이 올라가고 사거리는 짧아져요','br_eutteum_progress_c2_01'),
+  {id:'slot2',cycle:2,L:c02RewardLevel('slot2'),icon:'crew',name:'지원 동료 2명',text:'함께 출격할 자리가 하나 늘었어요',label:'편성하기',opens:'hero',scene:'c02p01_slot2'},
+  ammoRow('frost','빙결탄','맞은 좀비가 느려져요','br_eutteum_progress_c2_02'),
+  {id:'dispatch',cycle:2,L:c02RewardLevel('dispatch'),icon:'map',name:'파견',text:'쉬는 동료를 보내 보급을 받아요',label:'파견 보내기',opens:'pet',scene:'c02p03_dispatch'},
+  ammoRow('acid','부식탄','계속 피해를 주고 벽과 보스에 강해요','br_eutteum_progress_c2_04'),
+  ammoRow('burst','작렬탄','맞은 자리 둘레까지 터져요','br_eutteum_progress_c2_05'),
+  {id:'slot3',cycle:2,L:c02RewardLevel('slot3'),icon:'crew',name:'지원 동료 3명',text:'함께 출격할 자리가 하나 늘었어요',label:'편성하기',opens:'hero',scene:'c02p04_slot3'},
+  ammoRow('shock','전격탄','옆 좀비에게 번개가 튀어요','br_eutteum_progress_c2_03'),
+  {id:'research',cycle:2,L:c02RewardLevel('research'),icon:'lab',name:'연구소',text:'현장 노트로 원정 능력을 골라요',label:'연구소 가기',opens:'lab',scene:'c02p05_research'},
+].map(Object.freeze));
+export function majorNotices(d) {
+  const cleared=c=>((c===1?d.maxL:d.cyc?.[2]?.maxL)??1)-1;
+  const rows=MAJOR_UNLOCKS.filter(x=>!d.tips?.['open:'+x.id]&&(x.event||cleared(x.cycle)===x.L)&&(x.cycle===1||(d.endSeen|0)>=1)
+    &&(!x.guard||guardOn(d))&&(!x.scene||isSeen(d,'narrative-scene:'+x.scene))).map(x=>({...x,tip:'open:'+x.id}));
+  const a=guardOn(d)?raidDue(d):null, tip=a&&'alarm:'+a.c+':'+a.k;
+  if(a&&!d.tips?.[tip])rows.push({id:'alarm',tip,icon:'alarm',name:'밤 행렬 경보',text:'좀비 무리가 마을로 오고 있어요',label:'막을 준비하기',opens:'alarm'});
+  return rows;
 }
 export function alarmAction(d) {
   const a=raidDue(d);

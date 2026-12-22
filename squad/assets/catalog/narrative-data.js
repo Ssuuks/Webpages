@@ -59,6 +59,7 @@ export const narrativeContracts={
     metric:{
       'max-cleared-level':{fields:{cycle:optional({...integer,min:1})},value:integer},
       'ended-cycles':{fields:{},value:integer},
+      'total-stars':{fields:{},value:integer},
       'village-day':{fields:{},value:integer},
       'village-stage':{fields:{},value:integer},
       'bond-points':{fields:{id:ref('mate')},value:integer},

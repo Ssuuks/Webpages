@@ -114,7 +114,7 @@ export function createTrainingView(ctx) {
       list.append(supports);
     }
     // 시안처럼 출격 총 이름(기관단총·산탄총·소총, 출격 화면에서 고름) 아래에 탄종
-    list.append(row({ lead: icon('gear'), title: ctx.gunName?.() || '탄종', desc: ctx.ammoName(), right: '정비', onClick: () => ctx.openTab('ammo') }));
+    if (ctx.ammoOpen?.() !== false) list.append(row({ lead: icon('gear'), title: ctx.gunName?.() || '탄종', desc: ctx.ammoName(), right: '정비', onClick: () => ctx.openTab('ammo') }));
     box.append(list);
     const stats = el('dl', 'ssd-metrics');
     // 시안의 이름(시작 병력 · 총알 피해 · 코인 보급)으로, 값은 강화 효과 글(store.UPGRADES)에서 그대로 읽는다
@@ -192,8 +192,10 @@ export function createTrainingView(ctx) {
     if (sortieSlot > ctx.slots()) sortieSlot = 0;
     if (!leadOpen) sortieSlot = Math.max(1, sortieSlot);
     const slot = sortieSlot, current = memberAt(ctx.data(), slot);
+    let detail = null;
     const select = async id => {
-      if (id === current || busy) return;
+      if (busy) return;
+      if (id === current) { if (detail) detail.open = !detail.open; return; }
       busy = true;
       try {
         const result = await ctx.roster(change(slot, id, current));
@@ -219,6 +221,17 @@ export function createTrainingView(ctx) {
       line.append(remove);
     }
     head.append(line);
+    if (current && notes) {
+      detail = el('details','ssd-sortie-detail');
+      detail.open = choices.querySelectorAll('button[data-mate]').length === 1;
+      detail.append(el('summary','',slot?'지원 효과 상세':`${notes.skillName || '대장 기술'} · 충전 ${notes.cd}초`));
+      if (slot) detail.append(el('p','',notes.support));
+      else {
+        if(notes.skill) detail.append(el('p','',notes.skill));
+        if(notes.passive) { detail.append(el('b','',notes.passiveName || '지속 효과'),el('p','',notes.passive)); }
+      }
+      choices.append(detail);
+    }
   }
   function formation(box) {
     const d = ctx.data(), M = ctx.MATES;

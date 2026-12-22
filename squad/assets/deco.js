@@ -149,7 +149,7 @@ export function unplace(d, bid, i) {
 }
 export const shopOpen = (d) => endedCycles(d) >= 1;
 export function buy(d, id) {
-  if (!shopOpen(d)) return { ok: false, why: '1회차 엔딩 뒤에 열려요' };
+  if (!shopOpen(d)) return { ok: false, why: '1장 엔딩 뒤에 열려요' };
   if (raidDue(d)) return { ok: false, why: '비상이에요 — 행렬을 막은 뒤에 열려요' };
   if (scarred(d, 'shop')) return { ok: false, why: '침식 흔적 — 방어 시설에서 고치면 다시 열려요' };
   const x = DECO_BY_ID[id];
@@ -195,7 +195,7 @@ export function decoInfo(d) {
   const owned = decoOwned(d), progress = progressOwned(d), t = d.town || {};
   const placed = {};
   for (const bid of PLACES) placed[bid] = placedOf(d, bid);
-  const shopWhy = !shopOpen(d) ? '1회차 엔딩 뒤에 열려요' : raidDue(d) ? '비상이에요 — 행렬을 막은 뒤에 열려요' : scarred(d, 'shop') ? '침식 흔적 — 방어 시설에서 고치면 다시 열려요' : '';
+  const shopWhy = !shopOpen(d) ? '1장 엔딩 뒤에 열려요' : raidDue(d) ? '비상이에요 — 행렬을 막은 뒤에 열려요' : scarred(d, 'shop') ? '침식 흔적 — 방어 시설에서 고치면 다시 열려요' : '';
   return {
     owned: DECOS.filter((x) => owned[x.id] > 0).map((x) => ({ id: x.id, name: x.name, kind: x.kind, biome: x.biome, mate: x.mate, n: owned[x.id], placed: PLACES.reduce((n, bid) => n + placed[bid].filter((id) => id === x.id).length, 0), from: x.kind !== 'shop' && t.found && t.found[x.id] && !progress[x.id] ? FROM.found : FROM[x.kind] })),
     slots: Object.fromEntries(PLACES.map((bid) => [bid, slotsOf(d, bid)])), place: placed,

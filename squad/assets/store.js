@@ -1,4 +1,4 @@
-import {C02_LEVELS,c02ChaptersCleared,c02WorldUnlocks,c02AmmoRegion} from './c02.js';
+import {C02_LEVELS,c02ChaptersCleared,c02WorldUnlocks,c02AmmoRegion,c02AmmoEvent,c02AmmoUnlocked} from './c02.js';
 /* 진행 저장 — 키는 'squad.v1' 그대로, v2는 필드를 더하기만 한다(옛 탭이 저장해도 새 필드가 남는다).
    localStorage가 막혀 있으면(사생활 보호 모드 등) 메모리로 계속 돈다. */
 import { HEROES, HERO_IDS, HERO_MAX_LV, HERO_LV_HARD, heroesEarned, heroCap, CAPS, PET_IDS, PET_MAX_LV, PET_SLOTS, AMMO, RELICS, RELIC_IDS, GUNS, LEARN, LEARN_IDS, MATES, MATE_IDS, matesEarned, STAR_MAX, CALL } from './roster.js';
@@ -570,10 +570,14 @@ export const chapterUnlocks = d => c02WorldUnlocks(d.cyc?.[2]?.maxL??1);
 
 /* 2회차 장 끝에 열리는 지원 칸 수(0 = 아직) — 코인으로 먼저 산 칸이 더 많으면 그쪽 */
 export const slotFloor = (d) => chapterUnlocks(d).slots;
-/* 탄종이 열렸나: 모은 별 문턱 또는 2회차 장 끝(먼저 닿는 쪽). ammoChapter = 그 탄종을 여는 2회차 장(없으면 0) */
+/* 탄종이 열렸나: 관통·부식은 지역 진행, 속사·빙결·작렬·전격은 마을의 소개 장면을 본 뒤, 나머지는 별 문턱. ammoChapter = 그 탄종을 여는 2회차 장(없으면 0) */
 export const ammoOpenOf = (d, id) => ammoUnlockRegion(id)
   ? regionAmmoUnlocked(id, {endedCycles:endedCycles(d),currentCycle:d.cycle,endSeen:d.endSeen,cycle2MaxLevel:d.cyc?.[2]?.maxL})
-  : !!AMMO[id] && (totalStars(d) >= AMMO[id].stars || chapterUnlocks(d).ammo.includes(id));
+  : c02AmmoEvent(id) ? !!d.story?.seen?.includes(c02AmmoEvent(id))
+  : !!AMMO[id] && totalStars(d) >= AMMO[id].stars;
+/* 별과 진행을 모두 채워 마을에서 소개 장면을 기다리는 탄종 */
+export const ammoEventReady = (d) => Object.keys(AMMO).filter((id) => c02AmmoEvent(id) && !ammoOpenOf(d, id)
+  && c02AmmoUnlocked(id, d.cyc?.[2]?.maxL ?? 1) && totalStars(d) >= AMMO[id].stars);
 export const ammoChapter=id=>(c02AmmoRegion(id)?.index??-1)+1;
 
 /* ---------- 이야기 장면의 때(story.js SCENES의 when) — 이 저장에서 이미 지났나 ---------- */

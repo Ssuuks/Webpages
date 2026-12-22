@@ -970,7 +970,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
-<section id="scrSocial" class="screen dim" aria-labelledby="socialTitle" hidden>
+<section id="scrSocial" class="screen dim ssd-frame" aria-labelledby="socialTitle" hidden>
   <div class="sheet">
     <h2 id="socialTitle"><span id="socialHeading">모닥불</span> <button class="back" data-back="title" data-focus>닫기</button></h2>
     <div id="campScene"></div>
@@ -1004,9 +1004,9 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
-<section id="scrLevels" class="screen dim" hidden>
+<section id="scrLevels" class="screen dim ssd-frame" hidden>
   <div class="sheet">
-    <h2>지역 선택 <button id="mapStars" aria-controls="resourceHint" type="button" data-resource="stars" aria-expanded="false"></button><button id="levelsBack" class="back" data-back="title" data-focus>닫기</button></h2>
+    <h2><span>지역 선택</span> <button id="mapStars" aria-controls="resourceHint" type="button" data-resource="stars" aria-expanded="false"></button><button id="levelsBack" class="back" data-back="title" data-focus>닫기</button></h2>
     <button id="mapSettlement" class="btn primary" hidden>이야기 계속</button>
     <div id="cycBar" class="cyc-bar" hidden><button id="cycPrev" class="btn small" aria-label="앞 회차">◀</button><b id="cycName"></b><button id="cycNext" class="btn small" aria-label="다음 회차">▶</button></div>
     <div class="map-jumps" id="mapJumps">
@@ -1022,7 +1022,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
-<section id="scrPast" class="screen dim" hidden>
+<section id="scrPast" class="screen dim ssd-frame" hidden>
   <div class="sheet">
     <h2><span id="pastHeading">지난 이야기</span> <button class="back" data-back="levels" data-focus>닫기</button></h2>
     <p class="notes-meta" id="pastMeta"></p>
@@ -1033,7 +1033,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <section id="scrRoll" class="screen dim" hidden>
   <div class="sheet">
     <h2>주민 명부 <button class="back" data-back="levels" data-focus>닫기</button></h2>
-    <div id="rollTabs" class="cyc-bar" hidden><button id="rollTab1" class="btn small">1회차</button><button id="rollTab2" class="btn small">2회차</button></div>
+    <div id="rollTabs" class="cyc-bar" hidden><button id="rollTab1" class="btn small">1장</button><button id="rollTab2" class="btn small">2장</button></div>
     <p class="notes-meta" id="rollMeta"></p>
     <div id="rollList"></div>
     <div id="rollGraves"></div>
@@ -1056,14 +1056,14 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <button class="btn camp-roster" type="button">영웅 성장 · 편성</button><div id="upgList" class="stack"></div>
     <div id="upgAmmoBox">
     <h3>탄종 <small id="ammoStars" class="muted"></small></h3>
-    <p class="muted" style="font-size:13px;margin:0 0 8px">캠페인에 들고 갈 탄종이에요. 별을 모으면 열려요. 별은 줄지 않아요. 좋은 점과 대신 잃는 점이 있어요. 출격 카드의 ‘전투 정비’에서도 고를 수 있어요(무한모드 탄종·총은 무한모드 출격 카드에서).</p>
+    <p class="muted" style="font-size:13px;margin:0 0 8px">이야기를 진행하면 새 탄종이 열려요.</p>
     <div id="ammoList" class="stack"></div>
     </div>
     <button id="upgBack" class="btn" data-back="title" data-focus>돌아가기</button>
   </div>
 </section>
 
-<section id="scrSet" class="screen dim" hidden>
+<section id="scrSet" class="screen dim ssd-frame" hidden>
   <div class="sheet">
     <h2 id="setTitle">설정</h2>
     <div class="ld-window ld-list"><div class="ssd-scroll" id="setScroll"><div>
@@ -1092,12 +1092,12 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
-<section id="scrBackup" class="screen dim" hidden>
+<section id="scrBackup" class="screen dim ssd-frame" hidden>
   <div class="sheet stack">
     <h2 id="bkTitle">백업 코드</h2>
     <div class="ld-window ld-list"><div class="ssd-scroll" id="bkScroll"><div>
     <div id="bkMakeBox" class="stack">
-      <p class="muted">다른 기기의 세이브 관리에서 ‘백업 코드 넣기’를 열어 붙여 넣으세요. 진행을 비교한 뒤 옮길 수 있어요.</p>
+      <p class="muted">다른 기기의 ‘백업 코드 넣기’에 붙여 넣으세요.</p>
       <textarea id="bkCode" class="code" readonly aria-label="백업 코드"></textarea>
       <p class="muted" id="bkSummary"></p>
       <div class="row"><button id="bkCopy" class="btn small">복사하기</button><button id="bkShare" class="btn small" hidden>공유하기</button></div>
@@ -1108,7 +1108,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <button id="bkCheck" class="btn small">진행 비교</button>
       <div id="bkCompare" hidden class="stack">
         <table class="cmp" aria-label="현재 진행과 백업 비교"><thead><tr><th></th><th>지금 기기</th><th>코드</th></tr></thead><tbody id="bkRows"></tbody></table>
-        <p class="warn" id="bkWarn" hidden>코드의 진행이 지금보다 적어요. 바꾸면 지금 진행은 '되돌리기' 전까지 사라져요.</p>
+        <p class="warn" id="bkWarn" hidden>코드의 진행이 지금보다 적어요. 바꾼 뒤 한 번 되돌릴 수 있어요.</p>
         <button id="bkApply" class="btn">이 진행으로 바꾸기</button>
       </div>
     </div>
@@ -1117,57 +1117,57 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
-<section id="scrQuests" class="screen dim field-screen" aria-labelledby="fieldQuestTitle" hidden>
+<section id="scrQuests" class="screen dim ssd-frame field-screen" aria-labelledby="fieldQuestTitle" hidden>
   <div class="sheet field-sheet">
     <header class="field-head">
       <div><i class="hud-art hud-map" aria-hidden="true"></i><h2 id="fieldQuestTitle">의뢰 게시판</h2></div>
       <button class="btn small" data-back="title" data-focus>닫기</button>
     </header>
-    <div id="fieldQuestBody" class="field-body">
+    <div class="ld-window ld-list"><div id="fieldQuestBody" class="field-body ssd-scroll">
       <div class="field-summary">
         <label for="fieldQuestProgress" id="fieldQuestCount"></label>
         <progress id="fieldQuestProgress"></progress>
-        <p>2회차의 선택 목표예요. 완료하면 현장 노트 1개를 얻어요.</p>
+        <p>2장의 선택 목표예요. 완료하면 현장 노트 1개를 얻어요.</p>
       </div>
       <p id="fieldQuestAlert" class="field-notice" role="status" hidden>비상 — 게시판이 멈췄어요</p>
       <div id="fieldQuestRegions" class="field-regions" role="group" aria-label="의뢰 지역"></div>
       <h3 id="fieldQuestChapter"></h3>
       <ol class="field-list" id="fieldQuestList" aria-labelledby="fieldQuestChapter"></ol>
-    </div>
+    </div></div>
     <footer class="field-actions"><button type="button" class="btn small" id="fieldQuestLab">연구소</button></footer>
   </div>
 </section>
 
-<section id="scrLab" class="screen dim field-screen" aria-labelledby="fieldLabTitle" hidden>
+<section id="scrLab" class="screen dim ssd-frame field-screen" aria-labelledby="fieldLabTitle" hidden>
   <div class="sheet field-sheet">
     <header class="field-head">
       <div><i class="hud-art hud-parts" aria-hidden="true"></i><h2 id="fieldLabTitle">연구소</h2></div>
       <button class="btn small" id="fieldLabBack" data-back="title" data-focus>닫기</button>
     </header>
-    <div id="fieldLabBody" class="field-body">
+    <div class="ld-window ld-list"><div id="fieldLabBody" class="field-body ssd-scroll">
       <div class="field-summary">
         <b id="fieldLabNotes"></b>
-        <p>딸깍 · 단계마다 하나를 골라요. 선택은 원정에만 적용되고 무료로 바꿀 수 있어요.</p>
+        <p>단계마다 하나를 골라요. 원정에만 적용돼요.</p>
       </div>
       <ol class="field-list" id="fieldLabRows" aria-label="연구 단계"></ol>
-    </div>
+    </div></div>
   </div>
 </section>
 
-<section id="scrDawn" class="screen dim field-screen" aria-labelledby="fieldDawnTitle" hidden>
+<section id="scrDawn" class="screen dim ssd-frame field-screen" aria-labelledby="fieldDawnTitle" hidden>
   <div class="sheet field-sheet">
     <header class="field-head">
       <div><i class="hud-art hud-map" aria-hidden="true"></i><h2 id="fieldDawnTitle">새벽 지도</h2></div>
       <button class="btn small" data-back="title" data-focus>닫기</button>
     </header>
-    <div id="fieldDawnBody" class="field-body">
+    <div class="ld-window ld-list"><div id="fieldDawnBody" class="field-body ssd-scroll">
       <dl class="field-dawn-totals">
         <div><dt>한 판에서 잡은 보스</dt><dd id="fieldDawnBest"></dd></div>
         <div><dt>부순 금관의 수</dt><dd id="fieldDawnKings"></dd></div>
       </dl>
       <p class="field-dawn-help">원정에서 지역 보스를 쓰러뜨릴 때마다 그 땅에 새벽이 와요.</p>
       <ol class="field-dawn-grid" id="fieldDawnLands" aria-label="지역별 새벽 기록"></ol>
-    </div>
+    </div></div>
     <footer class="field-actions"><button type="button" class="btn primary" id="fieldDawnStart">원정 출격</button></footer>
   </div>
 </section>
@@ -1265,7 +1265,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     </div>
     <div class="stack result-actions">
       <button id="resPrimary" class="btn primary" data-focus>다음 레벨</button>
-      <div class="row"><button id="resUpg" class="btn">강화</button><button id="resMenu" class="btn" style="position:relative">마을로<i class="nudge" id="resDot" hidden></i></button></div>
+      <div class="row"><button id="resLoad" class="btn" hidden>출격 정비</button><button id="resUpg" class="btn">강화</button><button id="resMenu" class="btn" style="position:relative">마을로<i class="nudge" id="resDot" hidden></i></button></div>
     </div>
   </div>
 </section>
@@ -1279,14 +1279,15 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <p class="muted" id="endNextInfo"></p>
     <p class="muted" id="endEndlessInfo"></p>
     </div></div></div>
-    <button id="endNext" class="btn primary" data-focus>2회차 시작</button>
+    <button id="endNext" class="btn primary" data-focus>2장 미러월드 시작</button>
     <div class="row"><button id="endEndless" class="btn">무한모드</button><button id="endMenu" class="btn">마을로</button></div>
   </div>
 </section>
 
 <section id="scrLoad" class="screen dim" hidden>
   <div class="sheet">
-    <h2>출격 정비</h2>
+    <h2>출격 정비<span class="coinchip" id="ldCoins"></span></h2>
+    <p id="ldMix" class="muted" hidden></p>
     <div class="ld-window ld-nav">
       <div id="ldTabs" role="group" aria-label="정비 항목"></div>
     </div>
@@ -1305,7 +1306,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
-<section id="scrNotes" class="screen dim" hidden>
+<section id="scrNotes" class="screen dim ssd-frame" hidden>
   <div class="sheet">
     <h2>패치 노트</h2>
     <p class="notes-meta" id="notesMeta"></p>
@@ -1316,7 +1317,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
-<section id="scrLog" class="screen dim" hidden>
+<section id="scrLog" class="screen dim ssd-frame" hidden>
   <div class="sheet">
     <header class="log-head"><h2 id="logHeading">플레이 기록</h2><button id="logClose" data-back="set" data-focus class="btn small" type="button" aria-label="플레이 기록 닫기">닫기</button></header>
     <div class="ld-window ld-list"><div class="ssd-scroll"><div>
@@ -1344,18 +1345,20 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
-<section id="scrPet" class="screen dim" hidden>
+<section id="scrPet" class="screen dim ssd-frame" hidden>
   <div class="sheet">
-    <h2>무전탑 <span class="coinchip" id="pCoins">0</span> <span class="partchip" id="pParts">부품 0</span></h2>
+    <h2><span>무전탑</span> <span class="coinchip" id="pCoins">0</span> <span class="partchip" id="pParts" role="img">0</span></h2>
+    <div class="ld-window ld-list"><div class="ssd-scroll" id="petScroll"><div>
     <div id="petEgg" class="pet-egg"></div>
     <div class="hero-list" id="petList" aria-label="동료 선택"></div>
     <div id="petDetail"></div>
     <section id="sendBoard" class="send-board" aria-labelledby="sendTitle"></section>
+    </div></div></div>
     <button id="petBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
   </div>
 </section>
 
-<section id="scrRaid" class="screen dim" aria-labelledby="rdTitle" hidden>
+<section id="scrRaid" class="screen dim ssd-frame" aria-labelledby="rdTitle" hidden>
   <div class="sheet raid-sheet">
     <div class="raid-banner-art"><canvas id="rdGate" aria-hidden="true" hidden></canvas>
       <div class="raid-banner-copy">
@@ -1423,7 +1426,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
-<section id="scrGuard" class="screen dim" aria-labelledby="gdTitle" hidden>
+<section id="scrGuard" class="screen dim ssd-frame" aria-labelledby="gdTitle" hidden>
   <div class="sheet defense-sheet">
     <header class="defense-head">
       <h2 id="gdTitle">수비대 막사</h2>
@@ -1438,7 +1441,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
-<section id="scrFort" class="screen dim" aria-labelledby="ftTitle" hidden>
+<section id="scrFort" class="screen dim ssd-frame" aria-labelledby="ftTitle" hidden>
   <div class="sheet defense-sheet">
     <header class="defense-head">
       <h2 id="ftTitle">방어 시설</h2>
@@ -1490,6 +1493,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   <div class="sheet stack">
     <h2 id="noticeTitle"></h2>
     <p class="muted" id="noticeText"></p>
+    <div id="noticeRows" class="notice-rows" hidden></div>
     <div class="row" id="noticeBtns"></div>
   </div>
 </section>

@@ -7,14 +7,10 @@ export const C02_REGION_DESIGN = [
     "provisionalStageCount": 15,
     "rewardCandidates": [
       {
-        "id": "rapid",
-        "label": "속사탄",
-        "status": "pending"
-      },
-      {
         "id": "slot2",
         "label": "지원 2칸",
-        "status": "pending"
+        "status": "pending",
+        "afterStage": 10
       },
       {
         "id": "mg-tower",
@@ -30,14 +26,11 @@ export const C02_REGION_DESIGN = [
     "provisionalStageCount": 10,
     "rewardCandidates": [
       {
-        "id": "frost",
-        "label": "빙결탄",
-        "status": "pending"
-      },
-      {
-        "id": "dispatch",
-        "label": "파견",
-        "status": "pending"
+        "id": "rapid",
+        "label": "속사탄",
+        "status": "pending",
+        "afterStage": 5,
+        "scene": "br_eutteum_progress_c2_01"
       }
     ]
   },
@@ -48,14 +41,23 @@ export const C02_REGION_DESIGN = [
     "provisionalStageCount": 15,
     "rewardCandidates": [
       {
-        "id": "acid",
-        "label": "부식탄",
-        "status": "pending"
+        "id": "dispatch",
+        "label": "파견",
+        "status": "pending",
+        "afterStage": 3
+      },
+      {
+        "id": "frost",
+        "label": "빙결탄",
+        "status": "pending",
+        "afterStage": 5,
+        "scene": "br_eutteum_progress_c2_02"
       },
       {
         "id": "relics",
         "label": "원정 유물 소개",
-        "status": "pending"
+        "status": "pending",
+        "afterStage": 10
       }
     ]
   },
@@ -66,18 +68,20 @@ export const C02_REGION_DESIGN = [
     "provisionalStageCount": 15,
     "rewardCandidates": [
       {
-        "id": "burst",
-        "label": "작렬탄",
-        "status": "pending"
-      },
-      {
-        "id": "flame-trial",
-        "label": "화염병 체험",
-        "status": "pending"
+        "id": "acid",
+        "label": "부식탄",
+        "status": "pending",
+        "afterStage": 5
       },
       {
         "id": "slot3",
         "label": "지원 3칸",
+        "status": "pending",
+        "afterStage": 10
+      },
+      {
+        "id": "flame-trial",
+        "label": "화염병 체험",
         "status": "pending"
       },
       {
@@ -94,14 +98,11 @@ export const C02_REGION_DESIGN = [
     "provisionalStageCount": 15,
     "rewardCandidates": [
       {
-        "id": "shock",
-        "label": "전격탄",
-        "status": "pending"
-      },
-      {
-        "id": "research",
-        "label": "연구소",
-        "status": "pending"
+        "id": "burst",
+        "label": "작렬탄",
+        "status": "pending",
+        "afterStage": 5,
+        "scene": "br_eutteum_progress_c2_05"
       },
       {
         "id": "mortar",
@@ -116,6 +117,19 @@ export const C02_REGION_DESIGN = [
     "mapId": "park",
     "provisionalStageCount": 20,
     "rewardCandidates": [
+      {
+        "id": "shock",
+        "label": "전격탄",
+        "status": "pending",
+        "afterStage": 5,
+        "scene": "br_eutteum_progress_c2_03"
+      },
+      {
+        "id": "research",
+        "label": "연구소",
+        "status": "pending",
+        "afterStage": 10
+      },
       {
         "id": "execute",
         "label": "소멸탄 소개 후보 (지급 미정)",

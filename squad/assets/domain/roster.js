@@ -1,4 +1,4 @@
-import {c02WorldUnlocks,c02AmmoUnlocked} from '../c02.js';
+import {c02WorldUnlocks,c02AmmoUnlocked,c02AmmoEvent} from '../c02.js';
 import { ValidationError, requireCount, requireUint32 } from '../kernel/contracts.js';
 import { createRng, rand, snapshotRng, restoreRng } from '../kernel/rng.js';
 
@@ -89,7 +89,8 @@ export function ammoUnlocked(c,id,f,endless=false) {
   if (!a) return false;
   const key=id.slice('roster-ammo:'.length);
   if(!endless&&a.endlessOnly&&!(['acid','shock'].includes(key)&&c02AmmoUnlocked(key,f.cycle2MaxLevel)))return false;
-  return ammoUnlockRegion(key) ? regionAmmoUnlocked(key,f) : f.stars>=a.stars||c02AmmoUnlocked(key,f.cycle2MaxLevel);
+  const event=c02AmmoEvent(key);
+  return ammoUnlockRegion(key) ? regionAmmoUnlocked(key,f) : event ? !!f.scenesSeen?.includes(event) : f.stars>=a.stars;
 }
 export function gunUnlocked(c,id,f) {
   const g=stable(id,'roster-gun')?c.get('roster-gun',id)?.data:null;

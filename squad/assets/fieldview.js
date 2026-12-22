@@ -2,8 +2,8 @@
 import { ROAD } from './core.js';
 import { BIOMES } from './roster.js';
 import { maxCycle } from './store.js';
-import { questInfo, notesInfo, QUEST } from './quest.js';
-import { labInfo, labOpen, LAB_OPEN } from './lab.js';
+import { questInfo, notesInfo, QUEST, QUEST_REGIONS } from './quest.js';
+import { labInfo, labOpen, LAB_LOCK } from './lab.js';
 import { newsText } from './village.js';
 import { DECO_BY_ID, dawnMap } from './deco.js';
 import { BIOME, SHEETS } from './pix/art.js';
@@ -12,10 +12,8 @@ import { frameRaster } from './pix/raster.js';
 import { fitView, makeView } from './view.js';
 
 export const boardOpen = (d) => maxCycle(d) >= QUEST.cycle;
-export const BOARD_LOCK = '1회차 엔딩 뒤에 열려요';
-export const LAB_LOCK = `2회차 ${LAB_OPEN}장을 끝내면 열려요`;
+export const BOARD_LOCK = '1장 엔딩 뒤에 열려요';
 const PAUSE = '비상 — 게시판이 멈췄어요';
-const CHAPTER_SIZE = 10;
 const LANDMARKS = ['cactus', 'pine', 'rubble', 'shroom', 'vent', 'booth'];
 const artCache = new Map();
 const ground = createGround();
@@ -78,7 +76,7 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
   let region = 0;
   let researchBusy = false;
 
-  const tabs = BIOMES.map((_, i) => {
+  const tabs = QUEST_REGIONS.map((_, i) => {
     const button = el('button', 'field-region-button');
     button.type = 'button';
     button.addEventListener('click', () => {
@@ -94,8 +92,8 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
     const d = data();
     const { n, of, list } = notesInfo(d);
     const max = d.cyc?.[QUEST.cycle]?.maxL || 1;
-    const start = region * CHAPTER_SIZE;
-    const chapter = list.slice(start, start + CHAPTER_SIZE);
+    const inRegion = (i) => list.filter(({ L }) => QUEST_REGIONS[i].levels.includes(L));
+    const chapter = inRegion(region);
     $('fieldQuestCount').textContent = `현장 노트 ${n} / ${of}`;
     $('fieldQuestProgress').max = of;
     $('fieldQuestProgress').value = n;
@@ -104,12 +102,12 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
     lab.disabled = !labOpen(d);
     lab.textContent = lab.disabled ? `연구소 · ${LAB_LOCK}` : '연구소 열기';
     tabs.forEach((tab, i) => {
-      const levels = list.slice(i * CHAPTER_SIZE, (i + 1) * CHAPTER_SIZE);
+      const levels = inRegion(i);
       const count = levels.filter(({ done }) => done).length;
       tab.setAttribute('aria-pressed', String(i === region));
-      tab.replaceChildren(regionTile(i), el('small', '', `${count}/${levels.length}`));
+      tab.replaceChildren(regionTile(QUEST_REGIONS[i].biome), el('small', '', `${count}/${levels.length}`));
     });
-    $('fieldQuestChapter').textContent = BIOMES[region].name;
+    $('fieldQuestChapter').textContent = BIOMES[QUEST_REGIONS[region].biome].name;
     boardList.replaceChildren();
     for (const { L } of chapter) {
       const info = questInfo(d, QUEST.cycle, L);
@@ -217,7 +215,8 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
       sfx.click();
       if (reset) {
         const max = data().cyc?.[QUEST.cycle]?.maxL || 1;
-        region = Math.min(BIOMES.length - 1, Math.floor((max - 1) / CHAPTER_SIZE));
+        const at = QUEST_REGIONS.findIndex(({ levels }) => max <= levels.at(-1));
+        region = at < 0 ? QUEST_REGIONS.length - 1 : at;
       }
       renderBoard();
       open('quests', 'scrQuests');

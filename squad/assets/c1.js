@@ -11,7 +11,7 @@ export const PIERCE_AMMO = 'pierce';
 export const pierceAmmoUnlocked = ({endedCycles, currentCycle = 1, cycle2MaxLevel = 0, endSeen = 0}) =>
   endedCycles >= 1 && (endSeen>=1 || currentCycle >= 2 || cycle2MaxLevel > 1);
 // BR4 uses region IDs. The current C2 save uses ten levels per region.
-export const ammoUnlockRegion = id => id === PIERCE_AMMO ? 'C2-P01' : id === 'acid' ? 'C2-P03' : null;
+export const ammoUnlockRegion = id => id === PIERCE_AMMO ? 'C2-P01' : id === 'acid' ? 'C2-P04' : null;
 export function regionAmmoUnlocked(id, facts) {
   if (id === PIERCE_AMMO) return pierceAmmoUnlocked(facts);
   if (id === 'acid') return facts.endedCycles >= 1 && c02AmmoUnlocked('acid',facts.cycle2MaxLevel??0);

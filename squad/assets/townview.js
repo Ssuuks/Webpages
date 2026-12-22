@@ -14,7 +14,7 @@ export function nextText(d) {
   const n = nextStage(d);
   if (!n) return '마을이 가장 커졌어요';
   if (n.kind === 'level') return n.ending ? `다음 단계: 레벨 ${n.at}(대왕)을 깨면 — 고갯마을` : `다음 단계: 레벨 ${n.at}에서 (${n.left}판 남음)`;
-  if (n.kind === 'end2') return '다음 단계: 2회차를 끝내면';
+  if (n.kind === 'end2') return '다음 단계: 2장을 끝내면';
   return `다음 단계: 한 회차를 모두 ★3으로 (★ ${n.have}/${n.need})`;
 }
 /* 레벨 카드의 '구조 n/m' 한 줄(회차의 레벨 L — 구조는 1 · 2회차 이야기의 몫) */
@@ -58,6 +58,7 @@ export function villageGroups(d, flags = {}) {
   const [ops,training]=groups;
   if(boardOpen(d))ops.tabs.push(tab('quests','의뢰','scrQuests'));
   if(flags.endlessMapOpen)ops.tabs.push(tab('dawn','원정','scrDawn'));
+  if(flags.ammoOpen===false)training.tabs=training.tabs.filter(t=>t.id!=='ammo');
   if(labOpen(d))training.tabs.push(tab('lab','연구','scrLab'));
   if(flags.guardOpen)ops.tabs.push(tab('guard','수비대','scrGuard'),tab('fort','방어 시설','scrFort'));
   if(flags.petOpen)ops.tabs.push(tab('pet','호출·파견','scrPet'));
