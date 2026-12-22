@@ -1580,7 +1580,8 @@ function openJoin(id, {storyReady=false} = {}) {
     onReveal:()=> $('joinConfirm').focus({preventScroll:true}),
     onPlay:()=> $('joinSkip').focus({preventScroll:true})});
   joinPresentation.start();
-  sfx.join();
+  // 팡파르가 들리게 그동안 배경음악을 낮춘다
+  if (sfx.joinFanfare()) music?.duck(2.4, 0.12);
   return true;
 }
 /* 합류 전신이 아직 연결되지 않은 동료: 정산 화면과 같은 제품 연결 포즈를 쓰고, 없을 때만 얼굴 도트 */
