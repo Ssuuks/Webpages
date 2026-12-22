@@ -59,7 +59,7 @@
 <!-- product-image-registry:begin -->
 ### 저장소 전체 이미지와 제품 적용 범위
 
-[전체 파일 색인 TSV](image-inventory.tsv): Git에 등록된 **2285개**. 제품 내보내기 목록 **338개**, 제품 폴더 내 내보내기 미등록 **188개**, 아트 원본·시안 폴더(제품 목록 제외) **1663개**, 그 외 저장소 이미지 **96개**.
+[전체 파일 색인 TSV](image-inventory.tsv): Git에 등록된 **2291개**. 제품 내보내기 목록 **338개**, 제품 폴더 내 내보내기 미등록 **188개**, 아트 원본·시안 폴더(제품 목록 제외) **1669개**, 그 외 저장소 이미지 **96개**.
 
 바이트가 같은 그룹 **71개**, 추가 복사본 **71개**. 제품 내보내기 목록 안에서 같은 이미지가 두 경로에 들어 있는 그룹은 **0개**. 이는 제거 후보 수이지 삭제 승인이나 실제 용량 절감량이 아니다.
 
@@ -86,7 +86,7 @@
 | `mate:mungchi` | [제품 정지컷](../../../art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png) | 없음 | [기존 클립](../../../assets/town/story-mungchi-join-motion.webp) |
 | `mate:fox` | [제품 정지컷](../../../art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png) | 없음 | [기존 클립](../../../assets/town/story-moru-first-meeting-v10.webp) |
 | `mate:bori` | [제품 정지컷](../../../art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png) | 없음 | 없음 |
-| `mate:nabi` | [제품 정지컷](../../../art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png) | 없음 | 없음 |
+| `mate:nabi` | [제품 정지컷](../../../art-concepts/br-character/nabi/nabi-fullbody-v23-transparent-standard.png) | 없음 | 없음 |
 | `mate:penguin` | [제품 정지컷](../../../art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png) | 없음 | 없음 |
 | `mate:cat` | [제품 정지컷](../../../art-concepts/br-character/cat/cat-fullbody-v14-transparent.png) | 없음 | 없음 |
 | `mate:sprite` | [제품 정지컷](../../../art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png) | [기존 모션](../../../art-concepts/br-character/sprite/sprite-idle-v01.webp) | 없음 |

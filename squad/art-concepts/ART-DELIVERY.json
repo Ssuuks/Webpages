@@ -31579,6 +31579,242 @@
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
       }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.pose.happy.13d7dd792aa3",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+        "recordId": "slots.happy",
+        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 886752,
+        "sha256": "13d7dd792aa3d8d1ab2691527b8e9ba5192ecdce97cc99993999a697e05b01e6",
+        "gitBlobSha": "2f7780dbc7b1330365d4f1322626deab7473b413",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-pose",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01.webp",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01.webp",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01-standard.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.pose.sad.a8f3884d0696",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+        "recordId": "slots.sad",
+        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 725274,
+        "sha256": "a8f3884d06968ab0a14b040eead6256014fbf02fd12843b9dbac6fbc74ea42f6",
+        "gitBlobSha": "159a17df30e8f3480f9483927951fa7edcd61864",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-pose",
+        "expression": "sad",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01.webp",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01.webp",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01-standard.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.pose.serious.42a4f043ea16",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+        "recordId": "slots.serious",
+        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 908512,
+        "sha256": "42a4f043ea162b3bf53a47dcd7c281450daf1f979ff6c8030492fa3c94ab5854",
+        "gitBlobSha": "3173f87a80d83082379353b9165c51a18c982ece",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-pose",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01.webp",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01.webp",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01-standard.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.pose.signature.6a49c13060d9",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+        "recordId": "slots.signature",
+        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 787360,
+        "sha256": "6a49c13060d993aa3d01a06cb7d12b4883d2cb228420265e9825f7113ca95eb6",
+        "gitBlobSha": "4496d0b6de70ee44fcd1d102d6e42d5272573fa6",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-pose",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01.webp",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01.webp",
+          "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01-standard.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      }
     }
   ],
   "bindings": [
@@ -31787,7 +32023,7 @@
       "assetKey": "fullbody.nabi.vn.pose.happy",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:nabi",
-      "assetId": "fullbody.nabi.vn.pose.happy.1d7f5b71315b",
+      "assetId": "fullbody.nabi.vn.pose.happy.13d7dd792aa3",
       "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
     },
     {
@@ -31795,7 +32031,7 @@
       "assetKey": "fullbody.nabi.vn.pose.sad",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:nabi",
-      "assetId": "fullbody.nabi.vn.pose.sad.5bf411bb435b",
+      "assetId": "fullbody.nabi.vn.pose.sad.a8f3884d0696",
       "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
     },
     {
@@ -31803,7 +32039,7 @@
       "assetKey": "fullbody.nabi.vn.pose.serious",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:nabi",
-      "assetId": "fullbody.nabi.vn.pose.serious.d958b43be169",
+      "assetId": "fullbody.nabi.vn.pose.serious.42a4f043ea16",
       "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
     },
     {
@@ -31811,7 +32047,7 @@
       "assetKey": "fullbody.nabi.vn.pose.signature",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:nabi",
-      "assetId": "fullbody.nabi.vn.pose.signature.b8c3dbcb577f",
+      "assetId": "fullbody.nabi.vn.pose.signature.6a49c13060d9",
       "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
     },
     {
@@ -33985,8 +34221,8 @@
       {
         "id": "mate:nabi",
         "still": {
-          "path": "art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
-          "sha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1"
+          "path": "art-concepts/br-character/nabi/nabi-fullbody-v23-transparent-standard.png",
+          "sha256": "ab0f6d10e6ee5ece23547e0e29ccec87ff3646f6e088cd8d42f90d4b671b5f79"
         }
       },
       {
@@ -34235,23 +34471,23 @@
     },
     {
       "id": "product.art-concepts.br-character.nabi.nabi-vn-pose-happy-v01",
-      "source": "delivery:fullbody.nabi.vn.pose.happy.1d7f5b71315b"
+      "source": "delivery:fullbody.nabi.vn.pose.happy.13d7dd792aa3"
     },
     {
       "id": "product.art-concepts.br-character.nabi.nabi-vn-pose-sad-v01",
-      "source": "delivery:fullbody.nabi.vn.pose.sad.5bf411bb435b"
+      "source": "delivery:fullbody.nabi.vn.pose.sad.a8f3884d0696"
     },
     {
       "id": "product.art-concepts.br-character.nabi.nabi-vn-pose-serious-v01",
-      "source": "delivery:fullbody.nabi.vn.pose.serious.d958b43be169"
+      "source": "delivery:fullbody.nabi.vn.pose.serious.42a4f043ea16"
     },
     {
       "id": "product.art-concepts.br-character.nabi.nabi-vn-pose-signature-v01",
-      "source": "delivery:fullbody.nabi.vn.pose.signature.b8c3dbcb577f"
+      "source": "delivery:fullbody.nabi.vn.pose.signature.6a49c13060d9"
     },
     {
       "id": "product.art-concepts.br-character.nabi.nabi-vn-serious-v01",
-      "source": "current:art-concepts/br-character/nabi/nabi-vn-serious-v01.webp"
+      "source": "current:art-concepts/br-character/nabi/nabi-vn-serious-v01-standard.webp"
     },
     {
       "id": "product.art-concepts.br-character.newt.newt-fullbody-v08-transparent",

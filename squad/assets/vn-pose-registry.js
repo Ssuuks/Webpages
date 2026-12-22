@@ -37,10 +37,10 @@ export const VN_POSE_ART = {
     "signature": "./art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v01.webp"
   },
   "nabi": {
-    "happy": "./art-concepts/br-character/nabi/nabi-vn-pose-happy-v01.webp",
-    "sad": "./art-concepts/br-character/nabi/nabi-vn-pose-sad-v01.webp",
-    "serious": "./art-concepts/br-character/nabi/nabi-vn-pose-serious-v01.webp",
-    "signature": "./art-concepts/br-character/nabi/nabi-vn-pose-signature-v01.webp"
+    "happy": "./art-concepts/br-character/nabi/nabi-vn-pose-happy-v01-standard.webp",
+    "sad": "./art-concepts/br-character/nabi/nabi-vn-pose-sad-v01-standard.webp",
+    "serious": "./art-concepts/br-character/nabi/nabi-vn-pose-serious-v01-standard.webp",
+    "signature": "./art-concepts/br-character/nabi/nabi-vn-pose-signature-v01-standard.webp"
   },
   "newt": {
     "happy": "./art-concepts/br-character/newt/newt-vn-pose-happy-v01.webp",

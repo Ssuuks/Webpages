@@ -12,7 +12,7 @@ export const JOIN_ART = Object.freeze({
     "still": "./art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png"
   },
   "nabi": {
-    "still": "./art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png"
+    "still": "./art-concepts/br-character/nabi/nabi-fullbody-v23-transparent-standard.png"
   },
   "penguin": {
     "still": "./art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png"
