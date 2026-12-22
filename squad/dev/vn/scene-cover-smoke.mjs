@@ -50,7 +50,8 @@ async function run(name, {delay = 500, fail = false, reducedMotion = 'no-prefere
     const late = [];
     for (let i = 0; i < 60 && await page.evaluate("!document.getElementById('storyVN').hidden || __squad.mode==='landing'"); i++) {
       late.push(...await page.evaluate(() => [...document.querySelectorAll('.vn-stage img')].map(x => x.src)));
-      await page.locator('#storyVN [data-vn=next]').evaluate(b => b.click()); await page.waitForTimeout(80);
+      // The story may close between the check and the tap (the battle is being prepared): nothing to press then.
+      await page.evaluate("document.querySelector('#storyVN [data-vn=next]')?.click()"); await page.waitForTimeout(80);
     }
     assert.ok(late.length > 0, 'the story showed pictures');
     assert.deepEqual([...new Set(late)].filter(u => !before.has(u)), [], 'story picture not fetched on the title');
