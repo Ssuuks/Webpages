@@ -70,10 +70,10 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "join_puppy"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"2026-12-21_user_direction","anchor":"C2-P02 첫 출격 직전","notes":["P01 귀환 후 실제 NPC 정착과 별개. 현행 게임의 지급 시점은 이번에 변경하지 않음."],"flowCandidate":"H"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"2026-12-21_user_direction","anchor":"C2-P02 첫 출격 직전","notes":["P01 귀환 후 실제 NPC 정착과 별개. 2026-12-22 사용자 방향: 게임 지급을 이 장면에 맞춤 — C2 L15 승리로 합류하고 L16 첫 출격 전에 재생."],"flowCandidate":"H"}
 owner: "puppy"
 status: "proposed"
-runtimeMapping: "C2-P02 첫 출격 직전 전투 합류 표시 사용자 방향. 실제 지급 이행 별도 검토."
+runtimeMapping: "C2-P02 첫 출격 직전 전투 합류. 실제 지급은 C2 L15 승리(c02-clear 15)."
 event: "join"
 condition: "C2 approved combat grant(puppy) AND NOT seen(join_puppy)"
 requiredJoins: ["puppy"]

@@ -6,6 +6,7 @@ import {compileC02Preview,renderC02Preview} from '../../tools/build-c02-vn.mjs';
 import {C02_VN_PLAN} from '../../work/base-remaster/c02-vn-preview-plan.js';
 import {productNarrativeDefinitions} from '../../assets/catalog/narrative-product.js';
 import {publishedCatalog} from '../../assets/app/catalog.js';
+import {C02_REGIONS} from '../../assets/c02.js';
 
 const scenes=regions.flatMap(r=>r.scenes);
 const byId=id=>scenes.find(s=>s.id===id);
@@ -54,6 +55,19 @@ test('P01 return shows authored NPC settlement and Click discovery before P02 wi
   assert.match(text(settle.id),/여기 완전 살기 좋다.*빵을 반으로 나눴다/);
   assert.equal(byId('dawn2_2').after,discover.id,'optional settlement read is not a required beat');
   for(const s of [puppy,discover,settle])assert.doesNotMatch(text(s.id),/전투 합류|보상 지급|편성 해금/);
+});
+test('Jjallang joins where her scene is: L15 clear, scene and join card together, before the first P02 sortie',async()=>{
+  const mate=publishedCatalog.require('mate','mate:puppy').data, scene=byId('join_puppy');
+  const p02=C02_REGIONS.find(r=>r.id==='C02-P02');
+  assert.deepEqual([mate.joinKind,mate.joinAt],['c02-clear',p02.start-1]);
+  assert.equal(scene.joins,'puppy');assert.equal(scene.after,'br_click_discover');
+  const def=publishedCatalog.require('narrative-scene','narrative-scene:join_puppy').data;
+  assert.equal(def.trigger,'event');
+  const [receipt,village]=def.condition.children[0].children;
+  assert.equal(receipt.value,'join:puppy');
+  // A save that owned her before this change sees it once in the village, until P02 has started.
+  assert.deepEqual(village.children.map(x=>x.value??x.fact.id),['town-visit','mate:puppy',p02.start-1,p02.start]);
+  assert.equal(village.children.at(-1).op,'lt');
 });
 test('P04 current shutdown leads to the documentary clue, not the P05 answer',()=>{
   const evidence=byId('c02p04_evidence');

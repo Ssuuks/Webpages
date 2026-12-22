@@ -16,6 +16,8 @@ const afterStage = (stage, s) => ({...s,afterStage:stage});
 const daily = (stage, s) => ({...afterStage(stage,s),optional:true});
 // Opens an ammo type. Plays in the village once its stars are collected and that stage is behind; the scene itself is the unlock.
 const starEvent = (stage, opens, s) => ({...afterStage(stage,s),opens});
+// Plays on the companion's join receipt, right before the join card (same contract as the C01 join scenes).
+const joinEvent = (joins, s) => ({...s,joins});
 const region = (title,mapId,count,rewardCandidates,scenes) => ({title,mapId,provisionalStageCount:count,rewardCandidates,scenes});
 // Reward: [id, label, stage in region]. Without a stage it opens when the region is cleared.
 export const C02_VN_PLAN = {
@@ -74,10 +76,10 @@ export const C02_VN_PLAN = {
     ]),
   ]),
   'C02-P02': region('눈보라 기지','snow',10,[['rapid','속사탄',5]],[
-    // Shown on the first P02 sortie (2026-12-21 user direction); the grant itself stays where it is.
-    castScene('puppy','join_puppy','오늘부터 출격 서비스','entry','br_click_discover','town-plaza',[
+    // Before the first P02 sortie (2026-12-21 user direction). Clearing P01 grants her (2026-12-22), so scene and card come together.
+    joinEvent('puppy',castScene('puppy','join_puppy','오늘부터 출격 서비스','entry','br_click_discover','town-plaza',[
       authored(0,'narr',null,{beats:{1:show('puppy')}}), authored(1,'narr',null,show('puppy:serious')), authored(2,'puppy',null,show('puppy:serious')), authored(3,'puppy',null,show('puppy:happy')),
-    ]),
+    ])),
     scene('c02p02_relay','눈보라 속 응답','entry','br_click_discover','p02-watchtower',[
       f('**진입.**',0,'nabi','town-plaza',show('nabi:serious')),
       f('**진입.**','방울이 무전으로 한 구역씩 불렀다. 대답이 온 구역에서 또 다른 목소리가 들렸다. 먼저 대답한 사람이 옆 사람에게 무전기를 돌리고 있었다.','narr','p02-outskirts',{actors:['penguin:serious'],cue:fx(fade)}),

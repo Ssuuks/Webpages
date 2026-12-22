@@ -1428,8 +1428,8 @@ function openMajor(row) {
   if (row.opens === 'alarm') raidView.openSheet();
   else openBuilding(row);
 }
-/* 별을 채워 여는 탄종은 마을에 왔을 때 소개한다. 아직 못 본 본편 장면이 남아 있으면 그 장면을 앞세우고 다음 방문에 나온다. */
-const townEventDue = () => ammoEventReady(data).length > 0 && !story.hasDue({ kind: 'after' }) && story.hasDue({ kind: 'event', event: TOWN_VISIT });
+/* 별을 채워 여는 탄종과, 이미 합류해 있던 동료의 합류 장면은 마을에 왔을 때 보여 준다. 아직 못 본 본편 장면이 남아 있으면 그 장면을 앞세우고 다음 방문에 나온다. */
+const townEventDue = () => !story.hasDue({ kind: 'after' }) && story.hasDue({ kind: 'event', event: TOWN_VISIT });
 function playTownEvent(after) {
   if (modalOpen() || presettled() || app.readOnly || !townEventDue()) return false;
   return story.playWhere({ kind: 'event', event: TOWN_VISIT }, after);

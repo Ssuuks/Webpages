@@ -100,6 +100,7 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
       if(s.afterStage!==undefined&&(s.phase!=='safeReturn'||!Number.isSafeInteger(s.afterStage)||s.afterStage<1||s.afterStage>r.provisionalStageCount))
         throw Error('Invalid C02 scene stage: '+s.id);
       if((s.optional||s.opens)&&!s.afterStage||r.scenes.some(x=>(x.optional||x.opens)&&x.id===s.after))throw Error('Invalid optional C02 scene: '+s.id);
+      if(s.joins&&(!Object.hasOwn(WHO,s.joins)||noPortrait.has(s.joins)||s.phase!=='entry'))throw Error('Invalid C02 join scene: '+s.id);
       if(productNarrativeDefinitions().some(x=>x.id==='narrative-scene:'+s.id))throw Error('C02 preview shadows a shipped scene: '+s.id);
       prior.add(s.id);
       const cast=s.cast?readCast(s.cast,s.id):null;
@@ -135,7 +136,7 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
       const condition={kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:'lab:c02:'+s.id};
       defs.push({namespace:'narrative-scene',id:'narrative-scene:'+s.id,source:path+':'+source.lines[0],
         data:{title:s.title,trigger:'event',condition,priority:defs.length,frames}});
-      return {id:s.id,title:s.title,phase:s.phase,...(s.afterStage?{afterStage:s.afterStage}:{}),...(s.optional?{optional:true}:{}),...(s.opens?{opens:s.opens}:{}),after:s.after,source,frames};
+      return {id:s.id,title:s.title,phase:s.phase,...(s.afterStage?{afterStage:s.afterStage}:{}),...(s.optional?{optional:true}:{}),...(s.opens?{opens:s.opens}:{}),...(s.joins?{joins:s.joins}:{}),after:s.after,source,frames};
     });
     return {id,title:r.title,mapId:r.mapId,provisionalStageCount:r.provisionalStageCount,rewardCandidates,scenes};
   });

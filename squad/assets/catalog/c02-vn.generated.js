@@ -1208,6 +1208,7 @@ export const C02_PREVIEW_REGIONS = [
         "id": "join_puppy",
         "title": "오늘부터 출격 서비스",
         "phase": "entry",
+        "joins": "puppy",
         "after": "br_click_discover",
         "source": {
           "path": "work/base-remaster/cast/puppy.md",

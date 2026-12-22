@@ -390,6 +390,10 @@ test('P01 settlement, optional dialogue and combat joining communicate distinct 
  assert.match(daily,/narrative-scene:br_mungchi_daily_03/);
  assert.match(daily,/mate:puppy/);
  assert.match(daily,/"value":115/);
+ // Puppy joins in C02, so the rest of the chain may not wait for her line.
+ const next=JSON.stringify(defs.br_mungchi_daily_05.condition);
+ assert.match(next,/narrative-scene:br_mungchi_daily_03/);
+ assert.doesNotMatch(next,/br_mungchi_daily_04/);
 });
 
 test('editorial key beats reuse admitted portrait/background keys and keep story conditions',()=>{

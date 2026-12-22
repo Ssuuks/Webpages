@@ -17725,7 +17725,7 @@ export const productNarrativeDefinitions=()=>([
             "kind": "fact",
             "fact": {
               "kind": "scene-seen",
-              "id": "narrative-scene:br_mungchi_daily_04"
+              "id": "narrative-scene:br_mungchi_daily_03"
             }
           },
           {
