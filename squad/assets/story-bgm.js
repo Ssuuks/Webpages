@@ -1,6 +1,6 @@
 /* 장면 배경음악 고르기 — music.js의 서사곡(day 일상 · tense 긴장 · sad 회상 · resolve 결의). DOM 없는 순수 함수.
    우선순위: 대사의 bgm → 장면의 bgm → 아래 PICK(사람이 읽고 정한 곳) → 표정 · 대사로 자동 판정.
-   대사 한 줄짜리(일상 · 야영)와 발췌는 곡을 바꾸지 않는다(null = 지금 곡 그대로). */
+   대사 한 줄짜리(일상)와 발췌(모닥불)는 원본에 지정한 곡만 튼다. 지정이 없으면 null = 지금 곡 그대로. */
 
 import { BGM_CUES as CUES } from './catalog/narrative-data.js';
 export { CUES };
@@ -79,10 +79,10 @@ export const sceneKey = (id) => String(id || '').replace(/^narrative-scene:/, ''
 /* lines의 i번째 대사에서 틀 곡. 원본에 지정한 bgm(컷 → 장면)이 먼저고, 없으면 위 표 → 자동.
  * null이면 바꾸지 않는다 */
 export function cueAt(scene, lines, i = 0) {
-  if (!scene || scene.excerpt || !Array.isArray(lines) || !lines.length) return null;
+  if (!scene || !Array.isArray(lines) || !lines.length) return null;
   for (let k = Math.min(i, lines.length - 1); k >= 0; k--) if (CUES.includes(lines[k].bgm)) return lines[k].bgm;
   if (CUES.includes(scene.bgm)) return scene.bgm;
-  if (lines.length < 2) return null;
+  if (scene.excerpt || lines.length < 2) return null;
   const pick = PICK[sceneKey(scene.id)];
   if (typeof pick === 'string') return pick;
   if (pick) {

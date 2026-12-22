@@ -153,6 +153,12 @@ test('서사곡: 지정한 장면과 대사 지점이 실제로 있고, 곡이 �
     assert.ok(CUES.includes(autoCue(lines)));
   }
   assert.equal(cueAt({ id: 'x', excerpt: true }, [{ text: 'a' }, { text: 'b' }], 0), null);
+  // 모닥불(발췌)도 원본에 지정한 곡은 튼다
+  assert.equal(cueAt({ id: 'camp-excerpt', excerpt: true }, [{ text: 'a', bgm: 'sad' }], 0), 'sad');
+  assert.equal(cueAt({ id: 'camp-excerpt', excerpt: true, bgm: 'day' }, [{ text: 'a' }], 0), 'day');
+  const view = fs.readFileSync(new URL('../assets/storyview.js', import.meta.url), 'utf8');
+  assert.match(view, /\}\),onEnd,bgm\);/, '모닥불 JSON 재생이 장면 곡을 넘긴다');
+  assert.match(fs.readFileSync(new URL('../assets/main.js', import.meta.url), 'utf8'), /showTownNews\(\);\}, manuscript\.bgm\)/, '게임 모닥불이 장면 곡을 넘긴다');
   assert.equal(cueAt({ id: 'x', bgm: 'sad' }, [{ text: 'a' }, { text: 'b', bgm: 'tense' }], 1), 'tense');
 });
 

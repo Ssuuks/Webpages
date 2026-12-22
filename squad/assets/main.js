@@ -821,7 +821,7 @@ function openCamp() {
       if(!result.ok)return result;
       const reply=manuscript.camp.choices[index]?.reply||'';
       return {...result,text:reply};
-    }, result=>{if(mode==='social')renderSocial();if(result.news?.length)showTownNews();}))armHistory();
+    }, result=>{if(mode==='social')renderSocial();if(result.news?.length)showTownNews();}, manuscript.bgm))armHistory();
 }
 /* 모닥불 대답은 N02가 확정한다. 질문 번호는 지금 보이는 질문(낡은 대답은 거절) */
 let campBusy = false;

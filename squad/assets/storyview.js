@@ -425,7 +425,7 @@ export function createStoryView(ctx) {
       const options=camp.choices.map((x,i)=>({id:String(i),text:x.choice||((i+1)+'번째 답변')}));
       return playChoice(title,frames[0],options,async i=>({
         ok:true,text:camp.choices[Number(i)]?.reply||'검수 선택 · 점수 및 저장 변경 없음'
-      }),onEnd);
+      }),onEnd,bgm);
     }
     if(!Number.isInteger(offset)||offset<0||offset>=frames.length)return false;
     const lines=frames.slice(offset);
@@ -441,11 +441,11 @@ export function createStoryView(ctx) {
     startScene({ id: 'bond-excerpt', title, excerpt: true, lines, background }, true);
     return true;
   }
-  function playChoice(title, line, options, answer, onClosed) {
+  function playChoice(title, line, options, answer, onClosed, bgm) {
     if (isOpen() || !options.length || typeof answer !== 'function') return false;
     queue=[];
     after=null;
-    startScene({id:'camp-excerpt',title,excerpt:true,lines:[line],choice:{options,answer,onClosed,done:null}},false);
+    startScene({id:'camp-excerpt',title,excerpt:true,lines:[line],...(bgm?{bgm}:{}),choice:{options,answer,onClosed,done:null}},false);
     return true;
   }
   function advanceChoice() {
