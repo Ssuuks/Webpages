@@ -118,9 +118,9 @@
           "background": "p01-rest-stop",
           "actors": [
             {
-              "who": "urak",
+              "who": "mungchi",
               "slot": "center",
-              "art": "fullbody.urak.vn.general",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -1110,7 +1110,7 @@
               "who": "hareuruk",
               "slot": "center",
               "art": "fullbody.hareuruk.vn.general",
-              "expression": "serious"
+              "expression": "normal"
             }
           ]
         },
@@ -2057,16 +2057,16 @@
           "background": "town-plaza",
           "actors": [
             {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
               "who": "resident",
               "art": "fullbody.resident.vn.base",
               "expression": "normal",
-              "slot": "left"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
+              "slot": "right"
             }
           ]
         },
@@ -2230,15 +2230,15 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "fox",
+              "who": "bori",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "clean:bori",
               "expression": "normal"
             },
             {
-              "who": "bori",
+              "who": "fox",
               "slot": "right",
-              "art": "clean:bori",
+              "art": "clean:fox",
               "expression": "normal"
             }
           ]
@@ -2247,15 +2247,15 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "fox",
+              "who": "bori",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "clean:bori",
               "expression": "normal"
             },
             {
-              "who": "bori",
+              "who": "fox",
               "slot": "right",
-              "art": "clean:bori",
+              "art": "clean:fox",
               "expression": "normal"
             }
           ]
@@ -2384,44 +2384,16 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
               "who": "resident",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "right"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "fox",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             },
             {
               "who": "p01Elder",
+              "slot": "right",
               "art": "fullbody.p01Elder.vn.base",
-              "expression": "normal",
-              "slot": "right"
+              "expression": "normal"
             }
           ]
         },
@@ -2429,16 +2401,16 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "fox",
+              "who": "resident",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             },
             {
               "who": "p01Elder",
+              "slot": "right",
               "art": "fullbody.p01Elder.vn.base",
-              "expression": "normal",
-              "slot": "right"
+              "expression": "normal"
             }
           ]
         },
@@ -2446,16 +2418,50 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "fox",
+              "who": "resident",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             },
             {
+              "who": "p01Elder",
+              "slot": "right",
+              "art": "fullbody.p01Elder.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
               "who": "resident",
+              "slot": "left",
               "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "right"
+              "expression": "normal"
+            },
+            {
+              "who": "p01Elder",
+              "slot": "right",
+              "art": "fullbody.p01Elder.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "left",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "p01Elder",
+              "slot": "right",
+              "art": "fullbody.p01Elder.vn.base",
+              "expression": "normal"
             }
           ]
         },
@@ -2481,8 +2487,14 @@
           "actors": [
             {
               "who": "fox",
-              "slot": "center",
+              "slot": "left",
               "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "p01Elder",
+              "slot": "right",
+              "art": "fullbody.p01Elder.vn.base",
               "expression": "normal"
             }
           ]
@@ -2492,8 +2504,14 @@
           "actors": [
             {
               "who": "fox",
-              "slot": "center",
+              "slot": "left",
               "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "p01Elder",
+              "slot": "right",
+              "art": "fullbody.p01Elder.vn.base",
               "expression": "normal"
             }
           ]
@@ -2584,15 +2602,15 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "mungchi",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:mungchi",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "mungchi",
               "slot": "right",
-              "art": "clean:fox",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -2663,16 +2681,16 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
               "who": "p01Elder",
               "art": "fullbody.p01Elder.vn.base",
               "expression": "normal",
-              "slot": "right"
+              "slot": "left"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
             }
           ]
         },
@@ -2784,7 +2802,14 @@
       "visuals": [
         {
           "background": "town-plaza",
-          "actors": []
+          "actors": [
+            {
+              "who": "p01Elder",
+              "slot": "center",
+              "art": "fullbody.p01Elder.vn.base",
+              "expression": "normal"
+            }
+          ]
         },
         {
           "background": "town-plaza",
@@ -2992,7 +3017,14 @@
         },
         {
           "background": "town-plaza",
-          "actors": []
+          "actors": [
+            {
+              "who": "chief",
+              "slot": "center",
+              "art": "fullbody.chief.vn.base",
+              "expression": "normal"
+            }
+          ]
         },
         {
           "background": "town-plaza",
@@ -3007,7 +3039,14 @@
         },
         {
           "background": "town-plaza",
-          "actors": []
+          "actors": [
+            {
+              "who": "chief",
+              "slot": "center",
+              "art": "fullbody.chief.vn.base",
+              "expression": "normal"
+            }
+          ]
         },
         {
           "background": "town-plaza",
@@ -3036,7 +3075,12 @@
           "actors": []
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "3": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "raid_form",
@@ -3196,16 +3240,12 @@
         },
         {
           "background": "town-night",
-          "actors": []
-        },
-        {
-          "background": "town-night",
           "actors": [
             {
-              "who": "p01Elder",
-              "art": "fullbody.p01Elder.vn.base",
-              "expression": "normal",
-              "slot": "center"
+              "who": "resident",
+              "slot": "center",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
             }
           ]
         },
@@ -3224,15 +3264,26 @@
           "background": "town-night",
           "actors": [
             {
-              "who": "bori",
+              "who": "p01Elder",
+              "art": "fullbody.p01Elder.vn.base",
+              "expression": "normal",
+              "slot": "center"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "fox",
               "slot": "left",
-              "art": "clean:bori",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "bori",
               "slot": "right",
-              "art": "clean:fox",
+              "art": "clean:bori",
               "expression": "normal"
             }
           ]
@@ -3354,7 +3405,7 @@
               "who": "resident",
               "slot": "right",
               "art": "fullbody.resident.vn.base",
-              "expression": "serious"
+              "expression": "normal"
             }
           ]
         }
@@ -3660,16 +3711,16 @@
           "background": "p02-comms",
           "actors": [
             {
-              "who": "penguin",
+              "who": "mungchi",
               "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
               "art": "clean:penguin",
               "expression": "serious"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
             }
           ]
         },
@@ -3694,15 +3745,15 @@
           "background": "p02-comms",
           "actors": [
             {
-              "who": "penguin",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:penguin",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "penguin",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:penguin",
               "expression": "normal"
             }
           ]
@@ -3999,32 +4050,15 @@
           "background": "p02-comms",
           "actors": [
             {
-              "who": "nabi",
+              "who": "penguin",
               "slot": "left",
-              "art": "clean:nabi",
+              "art": "clean:penguin",
               "expression": "normal"
             },
             {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p02-comms",
-          "actors": [
-            {
               "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "penguin",
               "slot": "right",
-              "art": "clean:penguin",
+              "art": "clean:nabi",
               "expression": "normal"
             }
           ]
@@ -4050,15 +4084,32 @@
           "background": "p02-comms",
           "actors": [
             {
-              "who": "nabi",
+              "who": "penguin",
               "slot": "left",
-              "art": "clean:nabi",
+              "art": "clean:penguin",
               "expression": "normal"
             },
             {
-              "who": "penguin",
+              "who": "nabi",
               "slot": "right",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p02-comms",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "left",
               "art": "clean:penguin",
+              "expression": "normal"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
               "expression": "normal"
             }
           ]
@@ -4101,15 +4152,15 @@
           "background": "p02-comms",
           "actors": [
             {
-              "who": "mungchi",
+              "who": "penguin",
               "slot": "left",
-              "art": "clean:mungchi",
+              "art": "clean:penguin",
               "expression": "normal"
             },
             {
-              "who": "penguin",
+              "who": "mungchi",
               "slot": "right",
-              "art": "clean:penguin",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -4253,15 +4304,15 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "resident",
+              "who": "chief",
               "slot": "left",
-              "art": "fullbody.resident.vn.base",
+              "art": "fullbody.chief.vn.base",
               "expression": "normal"
             },
             {
-              "who": "chief",
+              "who": "resident",
               "slot": "right",
-              "art": "fullbody.chief.vn.base",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             }
           ]
@@ -4274,66 +4325,9 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
+              "who": "resident",
+              "slot": "center",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             }
           ]
@@ -4359,15 +4353,32 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "nabi",
+              "who": "penguin",
               "slot": "left",
-              "art": "clean:nabi",
+              "art": "clean:penguin",
               "expression": "normal"
             },
             {
-              "who": "penguin",
+              "who": "nabi",
               "slot": "right",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "left",
               "art": "clean:penguin",
+              "expression": "normal"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
               "expression": "normal"
             }
           ]
@@ -4393,15 +4404,32 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "nabi",
+              "who": "penguin",
               "slot": "left",
-              "art": "clean:nabi",
+              "art": "clean:penguin",
               "expression": "normal"
             },
             {
-              "who": "penguin",
+              "who": "nabi",
               "slot": "right",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "left",
               "art": "clean:penguin",
+              "expression": "normal"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
               "expression": "normal"
             }
           ]
@@ -4427,15 +4455,32 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "nabi",
+              "who": "penguin",
               "slot": "left",
-              "art": "clean:nabi",
+              "art": "clean:penguin",
               "expression": "normal"
             },
             {
-              "who": "penguin",
+              "who": "nabi",
               "slot": "right",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "left",
               "art": "clean:penguin",
+              "expression": "normal"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
               "expression": "normal"
             }
           ]
@@ -4609,15 +4654,15 @@
           "background": "p02-watchtower",
           "actors": [
             {
-              "who": "mungchi",
+              "who": "nabi",
               "slot": "left",
-              "art": "clean:mungchi",
+              "art": "clean:nabi",
               "expression": "normal"
             },
             {
-              "who": "nabi",
+              "who": "mungchi",
               "slot": "right",
-              "art": "clean:nabi",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -4626,15 +4671,15 @@
           "background": "p02-watchtower",
           "actors": [
             {
-              "who": "mungchi",
+              "who": "nabi",
               "slot": "left",
-              "art": "clean:mungchi",
+              "art": "clean:nabi",
               "expression": "normal"
             },
             {
-              "who": "nabi",
+              "who": "mungchi",
               "slot": "right",
-              "art": "clean:nabi",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -4755,23 +4800,6 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "penguin",
-              "slot": "left",
-              "art": "clean:penguin",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
@@ -4789,16 +4817,33 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "penguin",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:penguin",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "penguin",
               "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
               "art": "clean:mungchi",
               "expression": "happy"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
             }
           ]
         },
@@ -4916,23 +4961,6 @@
           "background": "p03-home",
           "actors": [
             {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p03-home",
-          "actors": [
-            {
               "who": "fox",
               "slot": "left",
               "art": "clean:fox",
@@ -4950,15 +4978,32 @@
           "background": "p03-home",
           "actors": [
             {
-              "who": "mungchi",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:mungchi",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "mungchi",
               "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p03-home",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
               "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -5199,32 +5244,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "penguin",
-              "slot": "left",
-              "art": "clean:penguin",
-              "expression": "normal"
-            },
-            {
               "who": "fox",
               "art": "clean:fox",
               "expression": "normal",
-              "slot": "right"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "left",
-              "art": "clean:penguin",
-              "expression": "normal"
+              "slot": "left"
             },
             {
-              "who": "cat",
+              "who": "penguin",
               "slot": "right",
-              "art": "clean:cat",
+              "art": "clean:penguin",
               "expression": "normal"
             }
           ]
@@ -5250,15 +5278,32 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "penguin",
+              "who": "cat",
               "slot": "left",
-              "art": "clean:penguin",
+              "art": "clean:cat",
               "expression": "normal"
             },
             {
-              "who": "cat",
+              "who": "penguin",
               "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "left",
               "art": "clean:cat",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
               "expression": "normal"
             }
           ]
@@ -5352,15 +5397,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "penguin",
+              "who": "cat",
               "slot": "left",
-              "art": "clean:penguin",
+              "art": "clean:cat",
               "expression": "normal"
             },
             {
-              "who": "cat",
+              "who": "penguin",
               "slot": "right",
-              "art": "clean:cat",
+              "art": "clean:penguin",
               "expression": "normal"
             }
           ]
@@ -5386,15 +5431,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "cat",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:cat",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "cat",
               "slot": "right",
-              "art": "clean:fox",
+              "art": "clean:cat",
               "expression": "normal"
             }
           ]
@@ -5476,23 +5521,6 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
               "who": "fox",
               "slot": "left",
               "art": "clean:fox",
@@ -5527,15 +5555,32 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "cat",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:cat",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "cat",
               "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
               "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
               "expression": "normal"
             }
           ]
@@ -5572,15 +5617,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "penguin",
+              "who": "cat",
               "slot": "left",
-              "art": "clean:penguin",
+              "art": "clean:cat",
               "expression": "normal"
             },
             {
-              "who": "cat",
+              "who": "penguin",
               "slot": "right",
-              "art": "clean:cat",
+              "art": "clean:penguin",
               "expression": "normal"
             }
           ]
@@ -5589,15 +5634,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "penguin",
+              "who": "cat",
               "slot": "left",
-              "art": "clean:penguin",
+              "art": "clean:cat",
               "expression": "normal"
             },
             {
-              "who": "cat",
+              "who": "penguin",
               "slot": "right",
-              "art": "clean:cat",
+              "art": "clean:penguin",
               "expression": "normal"
             }
           ]
@@ -5606,21 +5651,26 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "penguin",
+              "who": "cat",
               "slot": "left",
-              "art": "clean:penguin",
+              "art": "clean:cat",
               "expression": "normal"
             },
             {
-              "who": "cat",
+              "who": "penguin",
               "slot": "right",
-              "art": "clean:cat",
+              "art": "clean:penguin",
               "expression": "normal"
             }
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "33": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1p03_ep4",
@@ -6051,23 +6101,6 @@
           "background": "p03-archive",
           "actors": [
             {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p03-archive",
-          "actors": [
-            {
               "who": "penguin",
               "slot": "left",
               "art": "clean:penguin",
@@ -6085,16 +6118,33 @@
           "background": "p03-archive",
           "actors": [
             {
-              "who": "nabi",
+              "who": "penguin",
               "slot": "left",
-              "art": "clean:nabi",
+              "art": "clean:penguin",
               "expression": "normal"
             },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p03-archive",
+          "actors": [
             {
               "who": "mungchi",
               "art": "clean:mungchi",
               "expression": "normal",
-              "slot": "right"
+              "slot": "left"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
+              "expression": "normal"
             }
           ]
         },
@@ -6485,16 +6535,16 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
               "who": "mungchi",
               "art": "clean:mungchi",
               "expression": "happy",
-              "slot": "right"
+              "slot": "left"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
             }
           ]
         },
@@ -6502,16 +6552,16 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
               "who": "mungchi",
               "art": "clean:mungchi",
               "expression": "normal",
-              "slot": "right"
+              "slot": "left"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
             }
           ]
         }
@@ -6546,23 +6596,6 @@
           "background": "p04-forest",
           "actors": [
             {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "bori",
-              "slot": "right",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-forest",
-          "actors": [
-            {
               "who": "bori",
               "slot": "left",
               "art": "clean:bori",
@@ -6580,15 +6613,32 @@
           "background": "p04-forest",
           "actors": [
             {
-              "who": "fox",
+              "who": "bori",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "clean:bori",
               "expression": "normal"
             },
             {
-              "who": "bori",
+              "who": "fox",
               "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "left",
               "art": "clean:bori",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
               "expression": "normal"
             }
           ]
@@ -6687,23 +6737,6 @@
           "background": "p04-forest",
           "actors": [
             {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "sprite",
-              "slot": "right",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-forest",
-          "actors": [
-            {
               "who": "sprite",
               "slot": "left",
               "art": "clean:sprite",
@@ -6713,23 +6746,6 @@
               "who": "fox",
               "slot": "right",
               "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-forest",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "sprite",
-              "slot": "right",
-              "art": "clean:sprite",
               "expression": "normal"
             }
           ]
@@ -6755,16 +6771,50 @@
           "background": "p04-forest",
           "actors": [
             {
-              "who": "fox",
+              "who": "sprite",
               "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
               "art": "clean:fox",
               "expression": "serious"
-            },
-            {
-              "who": "sprite",
-              "slot": "right",
-              "art": "clean:sprite",
-              "expression": "normal"
             }
           ]
         },
@@ -6781,23 +6831,6 @@
               "who": "fox",
               "slot": "right",
               "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-forest",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "sprite",
-              "slot": "right",
-              "art": "clean:sprite",
               "expression": "normal"
             }
           ]
@@ -6840,15 +6873,32 @@
           "background": "p04-forest",
           "actors": [
             {
-              "who": "fox",
+              "who": "sprite",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "clean:sprite",
               "expression": "normal"
             },
             {
-              "who": "sprite",
+              "who": "fox",
               "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
               "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
               "expression": "normal"
             }
           ]
@@ -6874,15 +6924,15 @@
           "background": "p04-forest",
           "actors": [
             {
-              "who": "fox",
+              "who": "sprite",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "clean:sprite",
               "expression": "normal"
             },
             {
-              "who": "sprite",
+              "who": "fox",
               "slot": "right",
-              "art": "clean:sprite",
+              "art": "clean:fox",
               "expression": "normal"
             }
           ]
@@ -6970,15 +7020,49 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "sprite",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:sprite",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "sprite",
               "slot": "right",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
               "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
               "expression": "normal"
             }
           ]
@@ -7021,23 +7105,6 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
               "who": "fox",
               "slot": "left",
               "art": "clean:fox",
@@ -7047,23 +7114,6 @@
               "who": "sprite",
               "slot": "right",
               "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
               "expression": "normal"
             }
           ]
@@ -7089,15 +7139,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "sprite",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:sprite",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "sprite",
               "slot": "right",
-              "art": "clean:fox",
+              "art": "clean:sprite",
               "expression": "normal"
             }
           ]
@@ -7140,23 +7190,6 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
               "who": "fox",
               "slot": "left",
               "art": "clean:fox",
@@ -7174,15 +7207,32 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "mungchi",
+              "who": "fox",
               "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
               "art": "clean:mungchi",
               "expression": "normal"
-            },
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
             {
               "who": "fox",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -7225,15 +7275,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "sprite",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:sprite",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "sprite",
               "slot": "right",
-              "art": "clean:fox",
+              "art": "clean:sprite",
               "expression": "normal"
             }
           ]
@@ -7241,17 +7291,17 @@
         {
           "background": "town-lit",
           "actors": [
-            {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
-              "expression": "happy"
-            },
             {
               "who": "bori",
               "art": "clean:bori",
               "expression": "serious",
-              "slot": "right"
+              "slot": "left"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
+              "expression": "happy"
             }
           ]
         }
@@ -7444,16 +7494,16 @@
           "background": "p04-forest",
           "actors": [
             {
-              "who": "penguin",
-              "slot": "left",
-              "art": "clean:penguin",
-              "expression": "normal"
-            },
-            {
               "who": "cat",
               "art": "clean:cat",
               "expression": "normal",
-              "slot": "right"
+              "slot": "left"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
             }
           ]
         },
@@ -7461,16 +7511,16 @@
           "background": "p04-forest",
           "actors": [
             {
-              "who": "penguin",
-              "slot": "left",
-              "art": "clean:penguin",
-              "expression": "normal"
-            },
-            {
               "who": "cat",
               "art": "clean:cat",
               "expression": "normal",
-              "slot": "right"
+              "slot": "left"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
             }
           ]
         },
@@ -7492,7 +7542,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "9": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1p04_infirmary_after",
@@ -7537,8 +7592,14 @@
           "actors": [
             {
               "who": "bori",
-              "slot": "center",
+              "slot": "left",
               "art": "clean:bori",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             }
           ]
@@ -7626,32 +7687,15 @@
           "background": "p04-memorial",
           "actors": [
             {
-              "who": "fox",
+              "who": "sprite",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "clean:sprite",
               "expression": "normal"
             },
             {
-              "who": "sprite",
-              "slot": "right",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
               "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "sprite",
               "slot": "right",
-              "art": "clean:sprite",
+              "art": "clean:fox",
               "expression": "normal"
             }
           ]
@@ -7677,23 +7721,6 @@
           "background": "p04-memorial",
           "actors": [
             {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "sprite",
-              "slot": "right",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
               "who": "sprite",
               "slot": "left",
               "art": "clean:sprite",
@@ -7703,40 +7730,6 @@
               "who": "fox",
               "slot": "right",
               "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "sprite",
-              "slot": "right",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "sprite",
-              "slot": "right",
-              "art": "clean:sprite",
               "expression": "normal"
             }
           ]
@@ -7762,16 +7755,84 @@
           "background": "p04-memorial",
           "actors": [
             {
-              "who": "fox",
+              "who": "sprite",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "clean:sprite",
               "expression": "normal"
             },
             {
-              "who": "sprite",
+              "who": "fox",
               "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
               "art": "clean:sprite",
               "expression": "sad"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
             }
           ]
         },
@@ -7796,15 +7857,15 @@
           "background": "p04-memorial",
           "actors": [
             {
-              "who": "fox",
+              "who": "sprite",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "clean:sprite",
               "expression": "normal"
             },
             {
-              "who": "sprite",
+              "who": "fox",
               "slot": "right",
-              "art": "clean:sprite",
+              "art": "clean:fox",
               "expression": "normal"
             }
           ]
@@ -7949,15 +8010,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "sprite",
+              "who": "cat",
               "slot": "left",
-              "art": "clean:sprite",
+              "art": "clean:cat",
               "expression": "normal"
             },
             {
-              "who": "cat",
+              "who": "resident",
               "slot": "right",
-              "art": "clean:cat",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             }
           ]
@@ -8017,16 +8078,16 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
               "who": "cat",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:cat",
               "expression": "serious"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
+              "expression": "normal"
             }
           ]
         },
@@ -8034,16 +8095,16 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
               "who": "cat",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:cat",
               "expression": "serious"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
+              "expression": "normal"
             }
           ]
         }
@@ -8246,16 +8307,16 @@
           "background": "p04-memorial",
           "actors": [
             {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
               "who": "penguin",
               "art": "clean:penguin",
               "expression": "normal",
-              "slot": "right"
+              "slot": "left"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
             }
           ]
         },
@@ -8263,15 +8324,15 @@
           "background": "p04-memorial",
           "actors": [
             {
-              "who": "mungchi",
+              "who": "cat",
               "slot": "left",
-              "art": "clean:mungchi",
+              "art": "clean:cat",
               "expression": "normal"
             },
             {
-              "who": "cat",
+              "who": "mungchi",
               "slot": "right",
-              "art": "clean:cat",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -8416,15 +8477,15 @@
           "background": "p04-memorial",
           "actors": [
             {
-              "who": "mungchi",
+              "who": "cat",
               "slot": "left",
-              "art": "clean:mungchi",
+              "art": "clean:cat",
               "expression": "normal"
             },
             {
-              "who": "cat",
+              "who": "mungchi",
               "slot": "right",
-              "art": "clean:cat",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -8482,15 +8543,32 @@
           "background": "p04-memorial",
           "actors": [
             {
-              "who": "fox",
+              "who": "sprite",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "clean:sprite",
               "expression": "normal"
             },
             {
-              "who": "sprite",
+              "who": "fox",
               "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
               "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
               "expression": "normal"
             }
           ]
@@ -8516,15 +8594,32 @@
           "background": "p04-memorial",
           "actors": [
             {
-              "who": "fox",
+              "who": "sprite",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "clean:sprite",
               "expression": "normal"
             },
             {
-              "who": "sprite",
+              "who": "fox",
               "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
               "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
               "expression": "normal"
             }
           ]
@@ -8550,23 +8645,6 @@
           "background": "p04-memorial",
           "actors": [
             {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "sprite",
-              "slot": "right",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
               "who": "sprite",
               "slot": "left",
               "art": "clean:sprite",
@@ -8576,23 +8654,6 @@
               "who": "fox",
               "slot": "right",
               "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "sprite",
-              "slot": "right",
-              "art": "clean:sprite",
               "expression": "normal"
             }
           ]
@@ -8708,15 +8769,15 @@
           "background": "town-night",
           "actors": [
             {
-              "who": "penguin",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:penguin",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "penguin",
               "slot": "right",
-              "art": "clean:fox",
+              "art": "clean:penguin",
               "expression": "normal"
             }
           ]
@@ -8725,15 +8786,15 @@
           "background": "town-night",
           "actors": [
             {
-              "who": "penguin",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:penguin",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "penguin",
               "slot": "right",
-              "art": "clean:fox",
+              "art": "clean:penguin",
               "expression": "normal"
             }
           ]
@@ -8898,15 +8959,49 @@
           "background": "p05-plant",
           "actors": [
             {
-              "who": "newt",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "newt",
               "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
               "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -8949,23 +9044,6 @@
           "background": "p05-plant",
           "actors": [
             {
-              "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p05-plant",
-          "actors": [
-            {
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
@@ -8975,23 +9053,6 @@
               "who": "newt",
               "slot": "right",
               "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p05-plant",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -9072,15 +9133,15 @@
           "background": "p05-plant",
           "actors": [
             {
-              "who": "newt",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "newt",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -9221,15 +9282,15 @@
           "background": "town-hq",
           "actors": [
             {
-              "who": "newt",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "newt",
               "slot": "right",
-              "art": "clean:fox",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -9323,49 +9384,32 @@
           "background": "town-hq",
           "actors": [
             {
-              "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
-            },
-            {
               "who": "cat",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:cat",
               "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
             }
           ]
         },
         {
           "background": "town-hq",
           "actors": [
-            {
-              "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
-            },
             {
               "who": "cat",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:cat",
               "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-hq",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
             },
             {
-              "who": "resident",
+              "who": "newt",
               "slot": "right",
-              "art": "fullbody.resident.vn.base",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -9374,15 +9418,15 @@
           "background": "town-hq",
           "actors": [
             {
-              "who": "newt",
+              "who": "resident",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             },
             {
-              "who": "resident",
+              "who": "newt",
               "slot": "right",
-              "art": "fullbody.resident.vn.base",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -9391,15 +9435,32 @@
           "background": "town-hq",
           "actors": [
             {
-              "who": "newt",
+              "who": "resident",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             },
             {
-              "who": "resident",
+              "who": "newt",
               "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-hq",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "left",
               "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -9441,17 +9502,17 @@
         {
           "background": "town-hq",
           "actors": [
-            {
-              "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
-            },
             {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:mungchi",
               "expression": "serious"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
             }
           ]
         }
@@ -9597,16 +9658,16 @@
           "background": "town-hq",
           "actors": [
             {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
               "who": "newt",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:newt",
               "expression": "happy"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
             }
           ]
         }
@@ -9697,9 +9758,9 @@
           "background": "p05-plant",
           "actors": [
             {
-              "who": "mungchi",
+              "who": "resident",
               "slot": "left",
-              "art": "clean:mungchi",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             },
             {
@@ -9731,15 +9792,15 @@
           "background": "p05-plant",
           "actors": [
             {
-              "who": "newt",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "newt",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -9833,32 +9894,15 @@
           "background": "p05-plant",
           "actors": [
             {
-              "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
-            },
-            {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:mungchi",
               "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p05-plant",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
             },
             {
-              "who": "resident",
+              "who": "newt",
               "slot": "right",
-              "art": "fullbody.resident.vn.base",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -9867,15 +9911,32 @@
           "background": "p05-plant",
           "actors": [
             {
-              "who": "newt",
+              "who": "resident",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             },
             {
-              "who": "resident",
+              "who": "newt",
               "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "left",
               "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -10075,15 +10136,15 @@
           "background": "p05-plant",
           "actors": [
             {
-              "who": "newt",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "newt",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -10169,15 +10230,9 @@
           "background": "p05-plant",
           "actors": [
             {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "newt",
-              "slot": "right",
-              "art": "clean:newt",
+              "who": "hareuruk",
+              "slot": "center",
+              "art": "fullbody.hareuruk.vn.king",
               "expression": "normal"
             }
           ]
@@ -10203,15 +10258,15 @@
           "background": "p05-control",
           "actors": [
             {
-              "who": "newt",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "newt",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -10271,15 +10326,15 @@
           "background": "p05-control",
           "actors": [
             {
-              "who": "newt",
+              "who": "cat",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:cat",
               "expression": "normal"
             },
             {
-              "who": "cat",
+              "who": "newt",
               "slot": "right",
-              "art": "clean:cat",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -10349,7 +10404,14 @@
       "visuals": [
         {
           "background": "town-lit",
-          "actors": []
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
         },
         {
           "background": "town-lit",
@@ -10376,15 +10438,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "penguin",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:penguin",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "penguin",
               "slot": "right",
-              "art": "clean:fox",
+              "art": "clean:penguin",
               "expression": "normal"
             }
           ]
@@ -10393,15 +10455,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "penguin",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:penguin",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "penguin",
               "slot": "right",
-              "art": "clean:fox",
+              "art": "clean:penguin",
               "expression": "normal"
             }
           ]
@@ -10427,15 +10489,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "newt",
+              "who": "sprite",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:sprite",
               "expression": "normal"
             },
             {
-              "who": "sprite",
+              "who": "newt",
               "slot": "right",
-              "art": "clean:sprite",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -10597,32 +10659,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "newt",
+              "who": "cat",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:cat",
               "expression": "normal"
             },
             {
-              "who": "cat",
-              "slot": "right",
-              "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
               "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
-            },
-            {
-              "who": "cat",
               "slot": "right",
-              "art": "clean:cat",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -10648,9 +10693,9 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "fox",
+              "who": "cat",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "clean:cat",
               "expression": "normal"
             },
             {
@@ -10699,15 +10744,32 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "newt",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "newt",
               "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
               "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -10733,16 +10795,33 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
-            },
-            {
               "who": "fox",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:fox",
               "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
             }
           ]
         },
@@ -10784,15 +10863,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "newt",
+              "who": "sprite",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:sprite",
               "expression": "normal"
             },
             {
-              "who": "sprite",
+              "who": "newt",
               "slot": "right",
-              "art": "clean:sprite",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -10801,15 +10880,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "sprite",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:sprite",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "newt",
+              "who": "mungchi",
               "slot": "right",
-              "art": "clean:newt",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -10844,23 +10923,6 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
               "expression": "normal"
             }
           ]
@@ -11027,9 +11089,9 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "fox",
+              "who": "nabi",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "clean:nabi",
               "expression": "normal"
             },
             {
@@ -11078,16 +11140,16 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "mungchi",
+              "who": "fox",
               "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
               "art": "clean:mungchi",
               "expression": "normal"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
             }
           ]
         },
@@ -11111,16 +11173,16 @@
         {
           "background": "town-plaza",
           "actors": [
-            {
-              "who": "penguin",
-              "slot": "left",
-              "art": "clean:penguin",
-              "expression": "normal"
-            },
             {
               "who": "nabi",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
               "expression": "normal"
             }
           ]
@@ -11234,15 +11296,15 @@
           "background": "p06-entrance",
           "actors": [
             {
-              "who": "mungchi",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:mungchi",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "mungchi",
               "slot": "right",
-              "art": "clean:fox",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -11268,15 +11330,32 @@
           "background": "p06-entrance",
           "actors": [
             {
-              "who": "sprite",
+              "who": "mungchi",
               "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
               "art": "clean:sprite",
               "expression": "normal"
-            },
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
             {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
               "expression": "normal"
             }
           ]
@@ -11302,33 +11381,16 @@
           "background": "p06-entrance",
           "actors": [
             {
-              "who": "penguin",
-              "slot": "left",
-              "art": "clean:penguin",
-              "expression": "normal"
-            },
-            {
               "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p06-entrance",
-          "actors": [
-            {
-              "who": "penguin",
               "slot": "left",
-              "art": "clean:penguin",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
               "art": "clean:mungchi",
               "expression": "serious"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
             }
           ]
         }
@@ -11342,6 +11404,9 @@
               "target": "scene"
             }
           ]
+        },
+        "20": {
+          "framing": "upper"
         }
       }
     },
@@ -11425,15 +11490,15 @@
           "background": "p06-plaza",
           "actors": [
             {
-              "who": "sprite",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:sprite",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "sprite",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:sprite",
               "expression": "normal"
             }
           ]
@@ -11453,9 +11518,15 @@
           "background": "p06-plaza",
           "actors": [
             {
-              "who": "gomgom",
-              "slot": "center",
-              "art": "fullbody.gomgom.vn.general",
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
               "expression": "normal"
             }
           ]
@@ -11464,15 +11535,15 @@
           "background": "p06-plaza",
           "actors": [
             {
-              "who": "sprite",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:sprite",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "sprite",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:sprite",
               "expression": "normal"
             }
           ]
@@ -11976,7 +12047,18 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "15": {
+          "framing": "upper"
+        },
+        "16": {
+          "framing": "thigh"
+        },
+        "20": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "br_p06_empty_costume",
@@ -12089,15 +12171,15 @@
           "background": "p06-plaza",
           "actors": [
             {
-              "who": "fox",
+              "who": "nabi",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "clean:nabi",
               "expression": "normal"
             },
             {
-              "who": "nabi",
+              "who": "fox",
               "slot": "right",
-              "art": "clean:nabi",
+              "art": "clean:fox",
               "expression": "normal"
             }
           ]
@@ -12122,6 +12204,9 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
+        "1": {
+          "framing": "upper"
+        },
         "3": {
           "effects": [
             {
@@ -12197,9 +12282,9 @@
               "expression": "serious"
             },
             {
-              "who": "mungchi",
+              "who": "nabi",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:nabi",
               "expression": "serious"
             }
           ]
@@ -12354,15 +12439,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "newt",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "newt",
               "slot": "right",
-              "art": "clean:fox",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -12371,66 +12456,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "newt",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
               "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
               "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "left",
               "art": "clean:newt",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
               "expression": "normal"
             }
           ]
@@ -12456,15 +12490,66 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "newt",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "newt",
               "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
               "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
               "expression": "normal"
             }
           ]
@@ -12490,15 +12575,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "newt",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "cat",
               "slot": "right",
-              "art": "clean:fox",
+              "art": "clean:cat",
               "expression": "normal"
             }
           ]
@@ -12625,32 +12710,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "mungchi",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:mungchi",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
               "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
               "slot": "right",
-              "art": "clean:fox",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -12676,15 +12744,32 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "mungchi",
+              "who": "fox",
               "slot": "left",
-              "art": "clean:mungchi",
+              "art": "clean:fox",
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "mungchi",
               "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
               "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -12793,15 +12878,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "mungchi",
+              "who": "penguin",
               "slot": "left",
-              "art": "clean:mungchi",
+              "art": "clean:penguin",
               "expression": "normal"
             },
             {
-              "who": "penguin",
+              "who": "mungchi",
               "slot": "right",
-              "art": "clean:penguin",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -12810,15 +12895,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "mungchi",
+              "who": "penguin",
               "slot": "left",
-              "art": "clean:mungchi",
+              "art": "clean:penguin",
               "expression": "normal"
             },
             {
-              "who": "penguin",
+              "who": "mungchi",
               "slot": "right",
-              "art": "clean:penguin",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -12959,7 +13044,14 @@
       "visuals": [
         {
           "background": "p01-pass",
-          "actors": []
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
         },
         {
           "background": "p01-pass",
@@ -18606,13 +18698,13 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:bori",
               "expression": "normal"
             }
@@ -18623,31 +18715,14 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "left",
-              "art": "fullbody.bori.vn.base",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p01-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "left",
-              "art": "fullbody.bori.vn.base",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "fullbody.bori.vn.base",
               "expression": "normal"
             }
           ]
@@ -18657,13 +18732,13 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "left",
+              "slot": "right",
               "art": "fullbody.bori.vn.base",
               "expression": "normal"
             }
@@ -18673,15 +18748,32 @@
           "background": "p01-infirmary",
           "actors": [
             {
-              "who": "bori",
+              "who": "mungchi",
               "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "bori",
+              "slot": "right",
+              "art": "fullbody.bori.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p01-infirmary",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "bori",
+              "slot": "right",
               "art": "clean:bori",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -18701,31 +18793,14 @@
           "background": "p01-infirmary",
           "actors": [
             {
-              "who": "bori",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:bori",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p01-infirmary",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "right",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:bori",
               "expression": "normal"
             }
@@ -18736,64 +18811,13 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "left",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p01-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "left",
-              "art": "clean:bori",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
               "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p01-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "left",
-              "art": "clean:bori",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p01-infirmary",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "bori",
-              "slot": "left",
               "art": "clean:bori",
               "expression": "normal"
             }
@@ -18804,13 +18828,81 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
+              "slot": "right",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p01-infirmary",
+          "actors": [
+            {
+              "who": "mungchi",
               "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "bori",
+              "slot": "right",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p01-infirmary",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "bori",
+              "slot": "right",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p01-infirmary",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "bori",
+              "slot": "right",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p01-infirmary",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "bori",
+              "slot": "right",
               "art": "clean:bori",
               "expression": "happy"
             }
@@ -18821,13 +18913,13 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:bori",
               "expression": "normal"
             }
@@ -18838,13 +18930,13 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:bori",
               "expression": "normal"
             }
@@ -18854,15 +18946,15 @@
           "background": "p01-infirmary",
           "actors": [
             {
-              "who": "bori",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:bori",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "bori",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:bori",
               "expression": "normal"
             }
           ]
@@ -18872,13 +18964,13 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:mungchi",
               "expression": "normal"
             },
             {
               "who": "bori",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:bori",
               "expression": "normal"
             }
@@ -21288,23 +21380,6 @@
           "background": "p02-watchtower",
           "actors": [
             {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p02-watchtower",
-          "actors": [
-            {
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
@@ -21314,23 +21389,6 @@
               "who": "nabi",
               "slot": "right",
               "art": "clean:nabi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p02-watchtower",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -21373,15 +21431,32 @@
           "background": "p02-watchtower",
           "actors": [
             {
-              "who": "nabi",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:nabi",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "nabi",
               "slot": "right",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p02-watchtower",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
               "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
               "expression": "normal"
             }
           ]
@@ -21407,15 +21482,32 @@
           "background": "p02-watchtower",
           "actors": [
             {
-              "who": "nabi",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:nabi",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "nabi",
               "slot": "right",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p02-watchtower",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
               "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
               "expression": "normal"
             }
           ]
@@ -21441,15 +21533,15 @@
           "background": "p02-watchtower",
           "actors": [
             {
-              "who": "nabi",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:nabi",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "nabi",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:nabi",
               "expression": "normal"
             }
           ]
@@ -21458,15 +21550,15 @@
           "background": "p02-watchtower",
           "actors": [
             {
-              "who": "nabi",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:nabi",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "nabi",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:nabi",
               "expression": "normal"
             }
           ]
@@ -23539,6 +23631,9 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
+        "7": {
+          "framing": "upper"
+        },
         "8": {
           "effects": [
             {
@@ -26090,32 +26185,15 @@
           "background": "p03-office",
           "actors": [
             {
-              "who": "cat",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:cat",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p03-office",
-          "actors": [
-            {
               "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:cat",
               "expression": "normal"
             }
           ]
@@ -26158,15 +26236,32 @@
           "background": "p03-office",
           "actors": [
             {
-              "who": "cat",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:cat",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "cat",
               "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p03-office",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
               "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
               "expression": "normal"
             }
           ]
@@ -26192,32 +26287,15 @@
           "background": "p03-office",
           "actors": [
             {
-              "who": "cat",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:cat",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p03-office",
-          "actors": [
-            {
               "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:cat",
               "expression": "normal"
             }
           ]
@@ -26260,15 +26338,32 @@
           "background": "p03-office",
           "actors": [
             {
-              "who": "cat",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:cat",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "cat",
               "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p03-office",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
               "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
               "expression": "normal"
             }
           ]
@@ -26334,23 +26429,6 @@
           "background": "p03-office",
           "actors": [
             {
-              "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p03-office",
-          "actors": [
-            {
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
@@ -26368,16 +26446,33 @@
           "background": "p03-office",
           "actors": [
             {
-              "who": "cat",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:cat",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p03-office",
+          "actors": [
             {
               "who": "resident",
               "art": "fullbody.resident.vn.base",
               "expression": "normal",
-              "slot": "right"
+              "slot": "left"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
             }
           ]
         },
@@ -26388,6 +26483,40 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p03-office",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p03-office",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "left",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             },
             {
@@ -26419,33 +26548,16 @@
           "background": "p03-office",
           "actors": [
             {
-              "who": "cat",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:cat",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p03-office",
-          "actors": [
-            {
               "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
               "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
+              "art": "clean:cat",
+              "expression": "happy"
             }
           ]
         },
@@ -26479,23 +26591,6 @@
               "who": "cat",
               "slot": "right",
               "art": "clean:cat",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "p03-office",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -26538,15 +26633,15 @@
           "background": "p03-office",
           "actors": [
             {
-              "who": "cat",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:cat",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "cat",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:cat",
               "expression": "normal"
             }
           ]
@@ -26602,7 +26697,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "15": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "br_cat_sortie",
@@ -26662,23 +26762,6 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
@@ -26747,15 +26830,32 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "cat",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:cat",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "cat",
               "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
               "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
               "expression": "normal"
             }
           ]
@@ -26781,15 +26881,15 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "cat",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:cat",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "cat",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:cat",
               "expression": "normal"
             }
           ]
@@ -26837,32 +26937,15 @@
           "background": "p03-street",
           "actors": [
             {
-              "who": "cat",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:cat",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p03-street",
-          "actors": [
-            {
               "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:cat",
               "expression": "normal"
             }
           ]
@@ -26922,23 +27005,6 @@
           "background": "p03-street",
           "actors": [
             {
-              "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p03-street",
-          "actors": [
-            {
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
@@ -26973,15 +27039,49 @@
           "background": "p03-street",
           "actors": [
             {
-              "who": "cat",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:cat",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "cat",
               "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p03-street",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
               "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p03-street",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
               "expression": "normal"
             }
           ]
@@ -29379,16 +29479,16 @@
           "background": "p04-forest",
           "actors": [
             {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:mungchi",
               "expression": "signature"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
+              "expression": "normal"
             }
           ]
         },
@@ -29462,15 +29562,49 @@
           "background": "p04-memorial",
           "actors": [
             {
-              "who": "sprite",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:sprite",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "sprite",
               "slot": "right",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
               "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
               "expression": "normal"
             }
           ]
@@ -29513,23 +29647,6 @@
           "background": "p04-memorial",
           "actors": [
             {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
@@ -29556,23 +29673,6 @@
               "who": "sprite",
               "slot": "right",
               "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -31697,23 +31797,6 @@
           "background": "p05-workshop",
           "actors": [
             {
-              "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p05-workshop",
-          "actors": [
-            {
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
@@ -31748,15 +31831,15 @@
           "background": "p05-workshop",
           "actors": [
             {
-              "who": "newt",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "penguin",
+              "who": "newt",
               "slot": "right",
-              "art": "clean:penguin",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -31799,15 +31882,15 @@
           "background": "p05-workshop",
           "actors": [
             {
-              "who": "newt",
+              "who": "penguin",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:penguin",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "newt",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -31816,15 +31899,15 @@
           "background": "p05-workshop",
           "actors": [
             {
-              "who": "newt",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "newt",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -31833,15 +31916,15 @@
           "background": "p05-workshop",
           "actors": [
             {
-              "who": "newt",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "newt",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -31850,15 +31933,32 @@
           "background": "p05-workshop",
           "actors": [
             {
-              "who": "newt",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:newt",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "newt",
               "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-workshop",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
               "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
               "expression": "normal"
             }
           ]
@@ -34453,15 +34553,32 @@
           "background": "p06-entrance",
           "actors": [
             {
-              "who": "puppy",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:puppy",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "puppy",
               "slot": "right",
+              "art": "clean:puppy",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
               "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "puppy",
+              "slot": "right",
+              "art": "clean:puppy",
               "expression": "normal"
             }
           ]
@@ -34487,15 +34604,15 @@
           "background": "p06-entrance",
           "actors": [
             {
-              "who": "puppy",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:puppy",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "puppy",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:puppy",
               "expression": "normal"
             }
           ]
@@ -34504,32 +34621,15 @@
           "background": "p06-entrance",
           "actors": [
             {
-              "who": "puppy",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:puppy",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p06-entrance",
-          "actors": [
-            {
               "who": "puppy",
-              "slot": "left",
-              "art": "clean:puppy",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:puppy",
               "expression": "normal"
             }
           ]
@@ -34555,15 +34655,15 @@
           "background": "p06-entrance",
           "actors": [
             {
-              "who": "puppy",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:puppy",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "puppy",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:puppy",
               "expression": "normal"
             }
           ]
@@ -34572,15 +34672,15 @@
           "background": "p06-entrance",
           "actors": [
             {
-              "who": "puppy",
+              "who": "mungchi",
               "slot": "left",
-              "art": "clean:puppy",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
-              "who": "mungchi",
+              "who": "puppy",
               "slot": "right",
-              "art": "clean:mungchi",
+              "art": "clean:puppy",
               "expression": "normal"
             }
           ]

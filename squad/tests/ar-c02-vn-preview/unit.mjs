@@ -193,8 +193,11 @@ test('C02 main line keeps its reasons and stages approved boss forms and effects
   assert.ok(scenes.flatMap(s=>s.frames).every(f=>f.who!=='narr'||!/지휘관|부대[가는]/.test(f.text)));
   const art=id=>byId(id).frames.flatMap(f=>f.visual.actors??[]).map(a=>a.art);
   assert.ok(art('c02p01_roadblock').includes('fullbody.urak.vn.king'));
-  assert.ok(!art('dawn2_1').some(a=>a.includes('urak')),'the rescued driver has no monster portrait');
-  assert.ok(!art('dawn2_2').some(a=>a.includes('bingsu')),'the rescued captain has no monster portrait');
+  // The boss form may fall on the first beat only; once a person lies there it never returns.
+  for(const [id,who] of [['dawn2_1','urak'],['dawn2_2','bingsu']]){
+    const at=byId(id).frames.map(f=>(f.visual.actors??[]).some(x=>x.who===who));
+    assert.deepEqual(at.flatMap((shown,i)=>shown?[i]:[]),[0],id);
+  }
   const shock=byId('br_eutteum_progress_c2_03').frames;
   assert.deepEqual(shock.filter(f=>/으악/.test(f.text)).map(f=>f.effects.map(e=>e.type)),[['flash','shake'],['flash','shake']]);
   const back=shock.find(f=>f.text.startsWith('다시 켜지자'));

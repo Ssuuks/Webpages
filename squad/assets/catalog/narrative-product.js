@@ -100,9 +100,9 @@ export const productNarrativeDefinitions=()=>([
             "background": "p01-rest-stop",
             "actors": [
               {
-                "who": "urak",
+                "who": "mungchi",
                 "slot": "center",
-                "art": "fullbody.urak.vn.general",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -1156,7 +1156,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "hareuruk",
                 "slot": "center",
                 "art": "fullbody.hareuruk.vn.general",
-                "expression": "serious"
+                "expression": "normal"
               }
             ]
           }
@@ -2221,16 +2221,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
                 "who": "resident",
                 "art": "fullbody.resident.vn.base",
                 "expression": "normal",
-                "slot": "left"
-              },
-              {
-                "who": "fox",
-                "slot": "right",
-                "art": "clean:fox",
-                "expression": "normal"
+                "slot": "right"
               }
             ]
           }
@@ -2452,15 +2452,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
-                "who": "fox",
+                "who": "bori",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:bori",
                 "expression": "normal"
               },
               {
-                "who": "bori",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:bori",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -2473,15 +2473,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
-                "who": "fox",
+                "who": "bori",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:bori",
                 "expression": "normal"
               },
               {
-                "who": "bori",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:bori",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -2587,9 +2587,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
+                "who": "resident",
+                "slot": "left",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              },
+              {
+                "who": "p01Elder",
+                "slot": "right",
+                "art": "fullbody.p01Elder.vn.base",
                 "expression": "normal"
               }
             ]
@@ -2602,16 +2608,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
-                "who": "fox",
+                "who": "resident",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               },
               {
-                "who": "resident",
-                "art": "fullbody.resident.vn.base",
-                "expression": "normal",
-                "slot": "right"
+                "who": "p01Elder",
+                "slot": "right",
+                "art": "fullbody.p01Elder.vn.base",
+                "expression": "normal"
               }
             ]
           }
@@ -2623,16 +2629,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
-                "who": "fox",
+                "who": "resident",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               },
               {
                 "who": "p01Elder",
+                "slot": "right",
                 "art": "fullbody.p01Elder.vn.base",
-                "expression": "normal",
-                "slot": "right"
+                "expression": "normal"
               }
             ]
           }
@@ -2644,16 +2650,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
-                "who": "fox",
+                "who": "resident",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               },
               {
                 "who": "p01Elder",
+                "slot": "right",
                 "art": "fullbody.p01Elder.vn.base",
-                "expression": "normal",
-                "slot": "right"
+                "expression": "normal"
               }
             ]
           }
@@ -2665,16 +2671,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
-                "who": "fox",
+                "who": "resident",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               },
               {
-                "who": "resident",
-                "art": "fullbody.resident.vn.base",
-                "expression": "normal",
-                "slot": "right"
+                "who": "p01Elder",
+                "slot": "right",
+                "art": "fullbody.p01Elder.vn.base",
+                "expression": "normal"
               }
             ]
           }
@@ -2708,8 +2714,14 @@ export const productNarrativeDefinitions=()=>([
             "actors": [
               {
                 "who": "fox",
-                "slot": "center",
+                "slot": "left",
                 "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "p01Elder",
+                "slot": "right",
+                "art": "fullbody.p01Elder.vn.base",
                 "expression": "normal"
               }
             ]
@@ -2723,8 +2735,14 @@ export const productNarrativeDefinitions=()=>([
             "actors": [
               {
                 "who": "fox",
-                "slot": "center",
+                "slot": "left",
                 "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "p01Elder",
+                "slot": "right",
+                "art": "fullbody.p01Elder.vn.base",
                 "expression": "normal"
               }
             ]
@@ -2835,15 +2853,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -2934,16 +2952,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              },
-              {
                 "who": "p01Elder",
                 "art": "fullbody.p01Elder.vn.base",
                 "expression": "normal",
-                "slot": "right"
+                "slot": "left"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
               }
             ]
           }
@@ -3015,7 +3033,14 @@ export const productNarrativeDefinitions=()=>([
           "text": "주민들이 하나둘 할머니를 찾아왔다.",
           "visual": {
             "background": "town-plaza",
-            "actors": []
+            "actors": [
+              {
+                "who": "p01Elder",
+                "slot": "center",
+                "art": "fullbody.p01Elder.vn.base",
+                "expression": "normal"
+              }
+            ]
           }
         },
         {
@@ -3206,12 +3231,20 @@ export const productNarrativeDefinitions=()=>([
           "text": "촌장이 내 얼굴을 올려다봤다.",
           "visual": {
             "background": "town-plaza",
-            "actors": []
+            "actors": [
+              {
+                "who": "chief",
+                "slot": "center",
+                "art": "fullbody.chief.vn.base",
+                "expression": "normal"
+              }
+            ]
           }
         },
         {
           "who": "chief",
           "text": "“…잠깐만. 자네, 나랑 전에 만난 적 없나?”",
+          "framing": "upper",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -3229,7 +3262,14 @@ export const productNarrativeDefinitions=()=>([
           "text": "고개를 저었다.",
           "visual": {
             "background": "town-plaza",
-            "actors": []
+            "actors": [
+              {
+                "who": "chief",
+                "slot": "center",
+                "art": "fullbody.chief.vn.base",
+                "expression": "normal"
+              }
+            ]
           }
         },
         {
@@ -3436,7 +3476,14 @@ export const productNarrativeDefinitions=()=>([
           "text": "주민들이 서로 얼굴을 확인했다.",
           "visual": {
             "background": "town-night",
-            "actors": []
+            "actors": [
+              {
+                "who": "resident",
+                "slot": "center",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
           }
         },
         {
@@ -3476,15 +3523,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-night",
             "actors": [
               {
-                "who": "bori",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:bori",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "bori",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:bori",
                 "expression": "normal"
               }
             ]
@@ -3650,7 +3697,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "resident",
                 "slot": "right",
                 "art": "fullbody.resident.vn.base",
-                "expression": "serious"
+                "expression": "normal"
               }
             ]
           }
@@ -3970,16 +4017,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "p02-comms",
             "actors": [
               {
-                "who": "penguin",
-                "slot": "left",
-                "art": "clean:penguin",
-                "expression": "serious"
-              },
-              {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:mungchi",
                 "expression": "normal"
+              },
+              {
+                "who": "penguin",
+                "slot": "right",
+                "art": "clean:penguin",
+                "expression": "serious"
               }
             ]
           }
@@ -4012,15 +4059,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p02-comms",
             "actors": [
               {
-                "who": "penguin",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:penguin",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "penguin",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:penguin",
                 "expression": "normal"
               }
             ]
@@ -4360,15 +4407,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p02-comms",
             "actors": [
               {
-                "who": "nabi",
+                "who": "penguin",
                 "slot": "left",
-                "art": "clean:nabi",
+                "art": "clean:penguin",
                 "expression": "normal"
               },
               {
-                "who": "penguin",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:penguin",
+                "art": "clean:nabi",
                 "expression": "normal"
               }
             ]
@@ -4381,15 +4428,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p02-comms",
             "actors": [
               {
-                "who": "nabi",
+                "who": "penguin",
                 "slot": "left",
-                "art": "clean:nabi",
+                "art": "clean:penguin",
                 "expression": "normal"
               },
               {
-                "who": "penguin",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:penguin",
+                "art": "clean:nabi",
                 "expression": "normal"
               }
             ]
@@ -4423,15 +4470,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p02-comms",
             "actors": [
               {
-                "who": "nabi",
+                "who": "penguin",
                 "slot": "left",
-                "art": "clean:nabi",
+                "art": "clean:penguin",
                 "expression": "normal"
               },
               {
-                "who": "penguin",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:penguin",
+                "art": "clean:nabi",
                 "expression": "normal"
               }
             ]
@@ -4486,15 +4533,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p02-comms",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "penguin",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:penguin",
                 "expression": "normal"
               },
               {
-                "who": "penguin",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:penguin",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -4678,15 +4725,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
-                "who": "resident",
+                "who": "chief",
                 "slot": "left",
-                "art": "fullbody.resident.vn.base",
+                "art": "fullbody.chief.vn.base",
                 "expression": "normal"
               },
               {
-                "who": "chief",
+                "who": "resident",
                 "slot": "right",
-                "art": "fullbody.chief.vn.base",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               }
             ]
@@ -4714,15 +4761,9 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "nabi",
-                "slot": "left",
-                "art": "clean:nabi",
-                "expression": "normal"
-              },
-              {
-                "who": "penguin",
-                "slot": "right",
-                "art": "clean:penguin",
+                "who": "resident",
+                "slot": "center",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               }
             ]
@@ -4735,15 +4776,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "nabi",
+                "who": "penguin",
                 "slot": "left",
-                "art": "clean:nabi",
+                "art": "clean:penguin",
                 "expression": "normal"
               },
               {
-                "who": "penguin",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:penguin",
+                "art": "clean:nabi",
                 "expression": "normal"
               }
             ]
@@ -4756,15 +4797,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "nabi",
+                "who": "penguin",
                 "slot": "left",
-                "art": "clean:nabi",
+                "art": "clean:penguin",
                 "expression": "normal"
               },
               {
-                "who": "penguin",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:penguin",
+                "art": "clean:nabi",
                 "expression": "normal"
               }
             ]
@@ -4777,15 +4818,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "nabi",
+                "who": "penguin",
                 "slot": "left",
-                "art": "clean:nabi",
+                "art": "clean:penguin",
                 "expression": "normal"
               },
               {
-                "who": "penguin",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:penguin",
+                "art": "clean:nabi",
                 "expression": "normal"
               }
             ]
@@ -4819,15 +4860,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "nabi",
+                "who": "penguin",
                 "slot": "left",
-                "art": "clean:nabi",
+                "art": "clean:penguin",
                 "expression": "normal"
               },
               {
-                "who": "penguin",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:penguin",
+                "art": "clean:nabi",
                 "expression": "normal"
               }
             ]
@@ -4861,15 +4902,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "nabi",
+                "who": "penguin",
                 "slot": "left",
-                "art": "clean:nabi",
+                "art": "clean:penguin",
                 "expression": "normal"
               },
               {
-                "who": "penguin",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:penguin",
+                "art": "clean:nabi",
                 "expression": "normal"
               }
             ]
@@ -4903,15 +4944,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "nabi",
+                "who": "penguin",
                 "slot": "left",
-                "art": "clean:nabi",
+                "art": "clean:penguin",
                 "expression": "normal"
               },
               {
-                "who": "penguin",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:penguin",
+                "art": "clean:nabi",
                 "expression": "normal"
               }
             ]
@@ -5112,15 +5153,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p02-watchtower",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "nabi",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:nabi",
                 "expression": "normal"
               },
               {
-                "who": "nabi",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:nabi",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -5133,15 +5174,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p02-watchtower",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "nabi",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:nabi",
                 "expression": "normal"
               },
               {
-                "who": "nabi",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:nabi",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -5298,15 +5339,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
-                "who": "penguin",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:penguin",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "penguin",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:penguin",
                 "expression": "normal"
               }
             ]
@@ -5340,16 +5381,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
-                "who": "penguin",
-                "slot": "left",
-                "art": "clean:penguin",
-                "expression": "normal"
-              },
-              {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:mungchi",
                 "expression": "happy"
+              },
+              {
+                "who": "penguin",
+                "slot": "right",
+                "art": "clean:penguin",
+                "expression": "normal"
               }
             ]
           }
@@ -5479,15 +5520,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-home",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -5521,15 +5562,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-home",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -5812,16 +5853,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "penguin",
-                "slot": "left",
-                "art": "clean:penguin",
-                "expression": "normal"
-              },
-              {
                 "who": "fox",
                 "art": "clean:fox",
                 "expression": "normal",
-                "slot": "right"
+                "slot": "left"
+              },
+              {
+                "who": "penguin",
+                "slot": "right",
+                "art": "clean:penguin",
+                "expression": "normal"
               }
             ]
           }
@@ -5833,15 +5874,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "penguin",
+                "who": "cat",
                 "slot": "left",
-                "art": "clean:penguin",
+                "art": "clean:cat",
                 "expression": "normal"
               },
               {
-                "who": "cat",
+                "who": "penguin",
                 "slot": "right",
-                "art": "clean:cat",
+                "art": "clean:penguin",
                 "expression": "normal"
               }
             ]
@@ -5875,15 +5916,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "penguin",
+                "who": "cat",
                 "slot": "left",
-                "art": "clean:penguin",
+                "art": "clean:cat",
                 "expression": "normal"
               },
               {
-                "who": "cat",
+                "who": "penguin",
                 "slot": "right",
-                "art": "clean:cat",
+                "art": "clean:penguin",
                 "expression": "normal"
               }
             ]
@@ -6001,15 +6042,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "penguin",
+                "who": "cat",
                 "slot": "left",
-                "art": "clean:penguin",
+                "art": "clean:cat",
                 "expression": "normal"
               },
               {
-                "who": "cat",
+                "who": "penguin",
                 "slot": "right",
-                "art": "clean:cat",
+                "art": "clean:penguin",
                 "expression": "normal"
               }
             ]
@@ -6043,15 +6084,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "cat",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -6157,15 +6198,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "cat",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -6220,15 +6261,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "cat",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -6258,6 +6299,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "narr",
           "text": "게시판 앞에서 배식표를 보던 방울이 눈을 크게 떴다.",
+          "framing": "upper",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -6277,15 +6319,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "penguin",
+                "who": "cat",
                 "slot": "left",
-                "art": "clean:penguin",
+                "art": "clean:cat",
                 "expression": "normal"
               },
               {
-                "who": "cat",
+                "who": "penguin",
                 "slot": "right",
-                "art": "clean:cat",
+                "art": "clean:penguin",
                 "expression": "normal"
               }
             ]
@@ -6298,15 +6340,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "penguin",
+                "who": "cat",
                 "slot": "left",
-                "art": "clean:penguin",
+                "art": "clean:cat",
                 "expression": "normal"
               },
               {
-                "who": "cat",
+                "who": "penguin",
                 "slot": "right",
-                "art": "clean:cat",
+                "art": "clean:penguin",
                 "expression": "normal"
               }
             ]
@@ -6319,15 +6361,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "penguin",
+                "who": "cat",
                 "slot": "left",
-                "art": "clean:penguin",
+                "art": "clean:cat",
                 "expression": "normal"
               },
               {
-                "who": "cat",
+                "who": "penguin",
                 "slot": "right",
-                "art": "clean:cat",
+                "art": "clean:penguin",
                 "expression": "normal"
               }
             ]
@@ -6841,15 +6883,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-archive",
             "actors": [
               {
-                "who": "nabi",
+                "who": "penguin",
                 "slot": "left",
-                "art": "clean:nabi",
+                "art": "clean:penguin",
                 "expression": "normal"
               },
               {
-                "who": "penguin",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:penguin",
+                "art": "clean:nabi",
                 "expression": "normal"
               }
             ]
@@ -6883,16 +6925,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-archive",
             "actors": [
               {
-                "who": "nabi",
-                "slot": "left",
-                "art": "clean:nabi",
-                "expression": "normal"
-              },
-              {
                 "who": "mungchi",
                 "art": "clean:mungchi",
                 "expression": "normal",
-                "slot": "right"
+                "slot": "left"
+              },
+              {
+                "who": "nabi",
+                "slot": "right",
+                "art": "clean:nabi",
+                "expression": "normal"
               }
             ]
           }
@@ -7353,16 +7395,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
                 "who": "mungchi",
                 "art": "clean:mungchi",
                 "expression": "happy",
-                "slot": "right"
+                "slot": "left"
+              },
+              {
+                "who": "fox",
+                "slot": "right",
+                "art": "clean:fox",
+                "expression": "normal"
               }
             ]
           }
@@ -7374,16 +7416,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
                 "who": "mungchi",
                 "art": "clean:mungchi",
                 "expression": "normal",
-                "slot": "right"
+                "slot": "left"
+              },
+              {
+                "who": "fox",
+                "slot": "right",
+                "art": "clean:fox",
+                "expression": "normal"
               }
             ]
           }
@@ -7436,15 +7478,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "fox",
+                "who": "bori",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:bori",
                 "expression": "normal"
               },
               {
-                "who": "bori",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:bori",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -7478,15 +7520,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "fox",
+                "who": "bori",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:bori",
                 "expression": "normal"
               },
               {
-                "who": "bori",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:bori",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -7613,15 +7655,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -7655,15 +7697,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -7697,16 +7739,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "serious"
-              },
-              {
                 "who": "sprite",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:sprite",
                 "expression": "normal"
+              },
+              {
+                "who": "fox",
+                "slot": "right",
+                "art": "clean:fox",
+                "expression": "serious"
               }
             ]
           }
@@ -7739,15 +7781,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -7802,15 +7844,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -7844,15 +7886,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -7939,15 +7981,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -8002,15 +8044,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -8044,15 +8086,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -8086,15 +8128,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -8149,15 +8191,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -8191,15 +8233,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -8254,15 +8296,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -8275,16 +8317,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "happy"
-              },
-              {
                 "who": "bori",
                 "art": "clean:bori",
                 "expression": "serious",
-                "slot": "right"
+                "slot": "left"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "happy"
               }
             ]
           }
@@ -8498,6 +8540,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "narr",
           "text": "이슬이 웃다 말았다. 쪽지는 명부의 이름 칸을 비워 뒀다.",
+          "framing": "upper",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -8538,16 +8581,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "penguin",
-                "slot": "left",
-                "art": "clean:penguin",
-                "expression": "normal"
-              },
-              {
                 "who": "cat",
                 "art": "clean:cat",
                 "expression": "normal",
-                "slot": "right"
+                "slot": "left"
+              },
+              {
+                "who": "penguin",
+                "slot": "right",
+                "art": "clean:penguin",
+                "expression": "normal"
               }
             ]
           }
@@ -8559,16 +8602,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "penguin",
-                "slot": "left",
-                "art": "clean:penguin",
-                "expression": "normal"
-              },
-              {
                 "who": "cat",
                 "art": "clean:cat",
                 "expression": "normal",
-                "slot": "right"
+                "slot": "left"
+              },
+              {
+                "who": "penguin",
+                "slot": "right",
+                "art": "clean:penguin",
+                "expression": "normal"
               }
             ]
           }
@@ -8635,8 +8678,14 @@ export const productNarrativeDefinitions=()=>([
             "actors": [
               {
                 "who": "bori",
-                "slot": "center",
+                "slot": "left",
                 "art": "clean:bori",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               }
             ]
@@ -8756,15 +8805,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -8777,15 +8826,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -8819,15 +8868,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -8861,15 +8910,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -8882,15 +8931,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -8924,16 +8973,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
                 "who": "sprite",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:sprite",
                 "expression": "sad"
+              },
+              {
+                "who": "fox",
+                "slot": "right",
+                "art": "clean:fox",
+                "expression": "normal"
               }
             ]
           }
@@ -8966,15 +9015,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -9135,15 +9184,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "sprite",
+                "who": "cat",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:cat",
                 "expression": "normal"
               },
               {
-                "who": "cat",
+                "who": "resident",
                 "slot": "right",
-                "art": "clean:cat",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               }
             ]
@@ -9219,16 +9268,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
                 "who": "cat",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:cat",
                 "expression": "serious"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "normal"
               }
             ]
           }
@@ -9240,16 +9289,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
                 "who": "cat",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:cat",
                 "expression": "serious"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "normal"
               }
             ]
           }
@@ -9474,16 +9523,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              },
-              {
                 "who": "penguin",
                 "art": "clean:penguin",
                 "expression": "normal",
-                "slot": "right"
+                "slot": "left"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
               }
             ]
           }
@@ -9495,15 +9544,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               },
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -9684,15 +9733,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               },
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -9747,15 +9796,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -9789,15 +9838,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -9831,15 +9880,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -9873,15 +9922,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -10042,15 +10091,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-night",
             "actors": [
               {
-                "who": "penguin",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:penguin",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "penguin",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:penguin",
                 "expression": "normal"
               }
             ]
@@ -10063,15 +10112,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-night",
             "actors": [
               {
-                "who": "penguin",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:penguin",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "penguin",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:penguin",
                 "expression": "normal"
               }
             ]
@@ -10278,15 +10327,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-plant",
             "actors": [
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -10341,15 +10390,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-plant",
             "actors": [
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -10383,15 +10432,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-plant",
             "actors": [
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -10507,15 +10556,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-plant",
             "actors": [
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -10640,15 +10689,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-hq",
             "actors": [
               {
-                "who": "newt",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -10766,15 +10815,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-hq",
             "actors": [
               {
-                "who": "newt",
+                "who": "cat",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:cat",
                 "expression": "normal"
               },
               {
-                "who": "cat",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:cat",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -10787,15 +10836,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-hq",
             "actors": [
               {
-                "who": "newt",
+                "who": "cat",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:cat",
                 "expression": "normal"
               },
               {
-                "who": "cat",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:cat",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -10808,15 +10857,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-hq",
             "actors": [
               {
-                "who": "newt",
+                "who": "resident",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               },
               {
-                "who": "resident",
+                "who": "newt",
                 "slot": "right",
-                "art": "fullbody.resident.vn.base",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -10829,15 +10878,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-hq",
             "actors": [
               {
-                "who": "newt",
+                "who": "resident",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               },
               {
-                "who": "resident",
+                "who": "newt",
                 "slot": "right",
-                "art": "fullbody.resident.vn.base",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -10850,15 +10899,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-hq",
             "actors": [
               {
-                "who": "newt",
+                "who": "resident",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               },
               {
-                "who": "resident",
+                "who": "newt",
                 "slot": "right",
-                "art": "fullbody.resident.vn.base",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -10913,16 +10962,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-hq",
             "actors": [
               {
-                "who": "newt",
-                "slot": "left",
-                "art": "clean:newt",
-                "expression": "normal"
-              },
-              {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:mungchi",
                 "expression": "serious"
+              },
+              {
+                "who": "newt",
+                "slot": "right",
+                "art": "clean:newt",
+                "expression": "normal"
               }
             ]
           }
@@ -11051,16 +11100,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-hq",
             "actors": [
               {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              },
-              {
                 "who": "newt",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:newt",
                 "expression": "happy"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
               }
             ]
           }
@@ -11185,9 +11234,9 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-plant",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "resident",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               },
               {
@@ -11227,15 +11276,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-plant",
             "actors": [
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -11360,15 +11409,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-plant",
             "actors": [
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -11381,15 +11430,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-plant",
             "actors": [
               {
-                "who": "newt",
+                "who": "resident",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               },
               {
-                "who": "resident",
+                "who": "newt",
                 "slot": "right",
-                "art": "fullbody.resident.vn.base",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -11402,15 +11451,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-plant",
             "actors": [
               {
-                "who": "newt",
+                "who": "resident",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               },
               {
-                "who": "resident",
+                "who": "newt",
                 "slot": "right",
-                "art": "fullbody.resident.vn.base",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -11667,15 +11716,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-plant",
             "actors": [
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -11742,15 +11791,9 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-plant",
             "actors": [
               {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              },
-              {
-                "who": "newt",
-                "slot": "right",
-                "art": "clean:newt",
+                "who": "hareuruk",
+                "slot": "center",
+                "art": "fullbody.hareuruk.vn.king",
                 "expression": "normal"
               }
             ]
@@ -11784,15 +11827,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-control",
             "actors": [
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -11868,15 +11911,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-control",
             "actors": [
               {
-                "who": "newt",
+                "who": "cat",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:cat",
                 "expression": "normal"
               },
               {
-                "who": "cat",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:cat",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -11941,7 +11984,14 @@ export const productNarrativeDefinitions=()=>([
           "text": "영차가 쓸 수 있는 설비만 고쳤다.",
           "visual": {
             "background": "town-lit",
-            "actors": []
+            "actors": [
+              {
+                "who": "newt",
+                "slot": "center",
+                "art": "clean:newt",
+                "expression": "normal"
+              }
+            ]
           }
         },
         {
@@ -11987,15 +12037,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "penguin",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:penguin",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "penguin",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:penguin",
                 "expression": "normal"
               }
             ]
@@ -12008,15 +12058,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "penguin",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:penguin",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "penguin",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:penguin",
                 "expression": "normal"
               }
             ]
@@ -12050,15 +12100,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "newt",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -12260,15 +12310,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "newt",
+                "who": "cat",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:cat",
                 "expression": "normal"
               },
               {
-                "who": "cat",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:cat",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -12281,15 +12331,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "newt",
+                "who": "cat",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:cat",
                 "expression": "normal"
               },
               {
-                "who": "cat",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:cat",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -12386,15 +12436,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "newt",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -12428,15 +12478,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "newt",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -12498,15 +12548,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "newt",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -12582,15 +12632,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -12791,9 +12841,9 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
-                "who": "fox",
+                "who": "nabi",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:nabi",
                 "expression": "normal"
               },
               {
@@ -12854,15 +12904,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -12896,15 +12946,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-plaza",
             "actors": [
               {
-                "who": "penguin",
+                "who": "nabi",
                 "slot": "left",
-                "art": "clean:penguin",
+                "art": "clean:nabi",
                 "expression": "normal"
               },
               {
-                "who": "nabi",
+                "who": "penguin",
                 "slot": "right",
-                "art": "clean:nabi",
+                "art": "clean:penguin",
                 "expression": "normal"
               }
             ]
@@ -13041,6 +13091,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "…어? 나 방금 뭐라고 했어?",
+          "framing": "upper",
           "visual": {
             "background": "p06-entrance",
             "actors": [
@@ -13060,15 +13111,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p06-entrance",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -13102,15 +13153,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p06-entrance",
             "actors": [
               {
-                "who": "sprite",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -13144,15 +13195,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p06-entrance",
             "actors": [
               {
-                "who": "penguin",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:penguin",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "penguin",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:penguin",
                 "expression": "normal"
               }
             ]
@@ -13165,16 +13216,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "p06-entrance",
             "actors": [
               {
-                "who": "penguin",
-                "slot": "left",
-                "art": "clean:penguin",
-                "expression": "normal"
-              },
-              {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:mungchi",
                 "expression": "serious"
+              },
+              {
+                "who": "penguin",
+                "slot": "right",
+                "art": "clean:penguin",
+                "expression": "normal"
               }
             ]
           }
@@ -13293,15 +13344,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p06-plaza",
             "actors": [
               {
-                "who": "sprite",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -13329,9 +13380,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p06-plaza",
             "actors": [
               {
-                "who": "gomgom",
-                "slot": "center",
-                "art": "fullbody.gomgom.vn.general",
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -13344,15 +13401,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p06-plaza",
             "actors": [
               {
-                "who": "sprite",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -13861,6 +13918,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "…그래서 나만 나왔어.",
+          "framing": "upper",
           "visual": {
             "background": "town-campfire",
             "actors": [
@@ -13876,6 +13934,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "narr",
           "text": "뭉치가 확성기를 내려다봤다.",
+          "framing": "thigh",
           "visual": {
             "background": "town-campfire",
             "actors": [
@@ -13936,6 +13995,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "…이번엔 그냥 돌아오고 싶지 않아.",
+          "framing": "upper",
           "visual": {
             "background": "town-campfire",
             "actors": [
@@ -14037,6 +14097,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "…곰곰아.",
+          "framing": "upper",
           "visual": {
             "background": "p06-plaza",
             "actors": [
@@ -14144,15 +14205,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p06-plaza",
             "actors": [
               {
-                "who": "fox",
+                "who": "nabi",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:nabi",
                 "expression": "normal"
               },
               {
-                "who": "nabi",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:nabi",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -14252,9 +14313,9 @@ export const productNarrativeDefinitions=()=>([
                 "expression": "serious"
               },
               {
-                "who": "mungchi",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:nabi",
                 "expression": "serious"
               }
             ]
@@ -14420,15 +14481,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "newt",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -14441,15 +14502,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "newt",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -14462,15 +14523,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "newt",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -14483,15 +14544,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "newt",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -14504,15 +14565,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "newt",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -14546,15 +14607,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "newt",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -14588,15 +14649,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "newt",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -14762,15 +14823,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -14783,15 +14844,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -14825,15 +14886,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -14934,15 +14995,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "penguin",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:penguin",
                 "expression": "normal"
               },
               {
-                "who": "penguin",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:penguin",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -14955,15 +15016,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "penguin",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:penguin",
                 "expression": "normal"
               },
               {
-                "who": "penguin",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:penguin",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -15129,7 +15190,14 @@ export const productNarrativeDefinitions=()=>([
           "text": "뭉치가 출발하려기에 손을 들었다.",
           "visual": {
             "background": "p01-pass",
-            "actors": []
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "center",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
           }
         },
         {
@@ -21306,13 +21374,13 @@ export const productNarrativeDefinitions=()=>([
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
                 "who": "bori",
-                "slot": "left",
+                "slot": "right",
                 "art": "clean:bori",
                 "expression": "normal"
               }
@@ -21327,13 +21395,13 @@ export const productNarrativeDefinitions=()=>([
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
                 "who": "bori",
-                "slot": "left",
+                "slot": "right",
                 "art": "fullbody.bori.vn.base",
                 "expression": "normal"
               }
@@ -21347,15 +21415,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p01-infirmary",
             "actors": [
               {
-                "who": "bori",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "fullbody.bori.vn.base",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "bori",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "fullbody.bori.vn.base",
                 "expression": "normal"
               }
             ]
@@ -21369,13 +21437,13 @@ export const productNarrativeDefinitions=()=>([
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
                 "who": "bori",
-                "slot": "left",
+                "slot": "right",
                 "art": "fullbody.bori.vn.base",
                 "expression": "normal"
               }
@@ -21389,15 +21457,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p01-infirmary",
             "actors": [
               {
-                "who": "bori",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:bori",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "bori",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:bori",
                 "expression": "normal"
               }
             ]
@@ -21431,15 +21499,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p01-infirmary",
             "actors": [
               {
-                "who": "bori",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:bori",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "bori",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:bori",
                 "expression": "normal"
               }
             ]
@@ -21453,13 +21521,13 @@ export const productNarrativeDefinitions=()=>([
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
                 "who": "bori",
-                "slot": "left",
+                "slot": "right",
                 "art": "clean:bori",
                 "expression": "normal"
               }
@@ -21474,13 +21542,13 @@ export const productNarrativeDefinitions=()=>([
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
                 "who": "bori",
-                "slot": "left",
+                "slot": "right",
                 "art": "clean:bori",
                 "expression": "normal"
               }
@@ -21494,15 +21562,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p01-infirmary",
             "actors": [
               {
-                "who": "bori",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:bori",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "bori",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:bori",
                 "expression": "normal"
               }
             ]
@@ -21515,15 +21583,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p01-infirmary",
             "actors": [
               {
-                "who": "bori",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:bori",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "bori",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:bori",
                 "expression": "normal"
               }
             ]
@@ -21537,13 +21605,13 @@ export const productNarrativeDefinitions=()=>([
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
                 "who": "bori",
-                "slot": "left",
+                "slot": "right",
                 "art": "clean:bori",
                 "expression": "normal"
               }
@@ -21558,13 +21626,13 @@ export const productNarrativeDefinitions=()=>([
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
                 "who": "bori",
-                "slot": "left",
+                "slot": "right",
                 "art": "clean:bori",
                 "expression": "happy"
               }
@@ -21579,13 +21647,13 @@ export const productNarrativeDefinitions=()=>([
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
                 "who": "bori",
-                "slot": "left",
+                "slot": "right",
                 "art": "clean:bori",
                 "expression": "normal"
               }
@@ -21600,13 +21668,13 @@ export const productNarrativeDefinitions=()=>([
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
                 "who": "bori",
-                "slot": "left",
+                "slot": "right",
                 "art": "clean:bori",
                 "expression": "normal"
               }
@@ -21620,15 +21688,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p01-infirmary",
             "actors": [
               {
-                "who": "bori",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:bori",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "bori",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:bori",
                 "expression": "normal"
               }
             ]
@@ -21642,13 +21710,13 @@ export const productNarrativeDefinitions=()=>([
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
                 "who": "bori",
-                "slot": "left",
+                "slot": "right",
                 "art": "clean:bori",
                 "expression": "normal"
               }
@@ -24219,15 +24287,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p02-watchtower",
             "actors": [
               {
-                "who": "nabi",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:nabi",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:nabi",
                 "expression": "normal"
               }
             ]
@@ -24261,15 +24329,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p02-watchtower",
             "actors": [
               {
-                "who": "nabi",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:nabi",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:nabi",
                 "expression": "normal"
               }
             ]
@@ -24324,15 +24392,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p02-watchtower",
             "actors": [
               {
-                "who": "nabi",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:nabi",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:nabi",
                 "expression": "normal"
               }
             ]
@@ -24366,15 +24434,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p02-watchtower",
             "actors": [
               {
-                "who": "nabi",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:nabi",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:nabi",
                 "expression": "normal"
               }
             ]
@@ -24408,15 +24476,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p02-watchtower",
             "actors": [
               {
-                "who": "nabi",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:nabi",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:nabi",
                 "expression": "normal"
               }
             ]
@@ -24429,15 +24497,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p02-watchtower",
             "actors": [
               {
-                "who": "nabi",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:nabi",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "nabi",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:nabi",
                 "expression": "normal"
               }
             ]
@@ -26552,6 +26620,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "penguin",
           "text": "……오늘도 안 들리나?",
+          "framing": "upper",
           "visual": {
             "background": "p02-comms",
             "actors": [
@@ -29301,15 +29370,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-office",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -29322,15 +29391,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-office",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -29385,15 +29454,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-office",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -29427,15 +29496,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-office",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -29448,15 +29517,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-office",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -29511,15 +29580,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-office",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -29586,15 +29655,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-office",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -29628,16 +29697,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-office",
             "actors": [
               {
-                "who": "cat",
-                "slot": "left",
-                "art": "clean:cat",
-                "expression": "normal"
-              },
-              {
                 "who": "resident",
                 "art": "fullbody.resident.vn.base",
                 "expression": "normal",
-                "slot": "right"
+                "slot": "left"
+              },
+              {
+                "who": "cat",
+                "slot": "right",
+                "art": "clean:cat",
+                "expression": "normal"
               }
             ]
           }
@@ -29691,15 +29760,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-office",
             "actors": [
               {
-                "who": "cat",
+                "who": "resident",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -29712,15 +29781,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-office",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -29775,15 +29844,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-office",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -29838,15 +29907,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-office",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -29891,6 +29960,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "cat",
           "text": "……아, 회사가 없구나. 와.",
+          "framing": "upper",
           "visual": {
             "background": "p03-office",
             "actors": [
@@ -30008,15 +30078,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -30113,15 +30183,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -30155,15 +30225,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "town-lit",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -30208,15 +30278,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-street",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -30229,15 +30299,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-street",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -30313,15 +30383,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-street",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -30376,15 +30446,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p03-street",
             "actors": [
               {
-                "who": "cat",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "cat",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:cat",
                 "expression": "normal"
               }
             ]
@@ -33002,16 +33072,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:mungchi",
                 "expression": "signature"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "normal"
               }
             ]
           }
@@ -33076,15 +33146,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "sprite",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -33139,15 +33209,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "sprite",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -33202,15 +33272,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "sprite",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -35450,15 +35520,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-workshop",
             "actors": [
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -35513,15 +35583,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-workshop",
             "actors": [
               {
-                "who": "newt",
+                "who": "penguin",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:penguin",
                 "expression": "normal"
               },
               {
-                "who": "penguin",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:penguin",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -35576,15 +35646,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-workshop",
             "actors": [
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -35597,15 +35667,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-workshop",
             "actors": [
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -35618,15 +35688,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-workshop",
             "actors": [
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -35639,15 +35709,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-workshop",
             "actors": [
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "newt",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -38397,15 +38467,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p06-entrance",
             "actors": [
               {
-                "who": "puppy",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:puppy",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "puppy",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:puppy",
                 "expression": "normal"
               }
             ]
@@ -38439,15 +38509,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p06-entrance",
             "actors": [
               {
-                "who": "puppy",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:puppy",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "puppy",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:puppy",
                 "expression": "normal"
               }
             ]
@@ -38460,15 +38530,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p06-entrance",
             "actors": [
               {
-                "who": "puppy",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:puppy",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "puppy",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:puppy",
                 "expression": "normal"
               }
             ]
@@ -38481,15 +38551,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p06-entrance",
             "actors": [
               {
-                "who": "puppy",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:puppy",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "puppy",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:puppy",
                 "expression": "normal"
               }
             ]
@@ -38523,15 +38593,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p06-entrance",
             "actors": [
               {
-                "who": "puppy",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:puppy",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "puppy",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:puppy",
                 "expression": "normal"
               }
             ]
@@ -38544,15 +38614,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p06-entrance",
             "actors": [
               {
-                "who": "puppy",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:puppy",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "puppy",
                 "slot": "right",
-                "art": "clean:mungchi",
+                "art": "clean:puppy",
                 "expression": "normal"
               }
             ]

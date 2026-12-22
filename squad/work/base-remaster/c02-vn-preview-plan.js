@@ -8,6 +8,7 @@ const fx = (...effects) => ({effects});
 const shake = (intensity = 'medium') => ({type:'shake', target:'scene', intensity});
 const flash = {type:'flash', target:'scene'}, fade = {type:'fade', target:'scene'}, lit = {type:'brightness', target:'scene', duration:700};
 const show = (...actors) => ({actors});
+const close = (framing, actor) => ({actors:[actor],cue:{framing}});
 const castScene = (owner, ...args) => ({...scene(...args),cast:owner});
 const region = (title,mapId,count,rewardCandidates,scenes) => ({title,mapId,provisionalStageCount:count,rewardCandidates,scenes});
 export const C02_VN_PLAN = {
@@ -26,7 +27,7 @@ export const C02_VN_PLAN = {
       f('**현장.**','공원에 도착했다. 뭉치가 그날 탈을 내려놓았던 자리에서 멈췄다. 방송은 거기서 가장 크게 들렸다. 바로 그 자리에 틈이 있었다.','narr',null,
         {cue:fx(fade),beats:{1:show('mungchi:serious'),2:show('mungchi:serious')}}),
       f('**현장.**','매표소 창구가 닫혔다. 짤랑이 밖으로 나왔다.','narr','p06-entrance',{beats:{1:show('puppy')}}),
-      f('**현장.**',0,'mungchi','p06-entrance',show('puppy','mungchi')), f('**현장.**',1,'puppy','p06-entrance',show('mungchi','puppy:happy')),
+      f('**현장.**',0,'mungchi','p06-entrance',show('puppy','mungchi')), f('**현장.**',1,'puppy','p06-entrance',show('puppy:happy','mungchi')),
       f('**현장.**','짤랑은 입구에 남았다. 틈을 건넜다.','narr','p06-entrance',{actors:['puppy'],beats:{1:{background:'p06-plaza',actors:[],cue:fx(flash)}}}),
       f('**현장.**','공원 안에 있을 리 없는 모래 고개 정류장이 보였다.','narr','p01-shuttle',{cue:fx(fade)}),
       f('**현장.**',2,'mungchi','p01-shuttle'),
@@ -40,8 +41,8 @@ export const C02_VN_PLAN = {
     ]),
     scene('dawn2_1','기사님의 귀환','postClear','c02p01_crossing','p01-shuttle',[
       f('**승리 뒤.**','우락이가 쓰러졌다. 그 자리에 사람이 누워 있었다. 보리가 숨을 확인했다. 살아 있었다. 모루가 그 얼굴을 알아봤다.','narr',null,
-        {beats:{2:show('bori:serious'),3:show('bori'),4:show('fox:serious')}}),
-      f('**승리 뒤.**',0,'fox',null,show('fox:serious')), f('**승리 뒤.**',1,'urak'), f('**승리 뒤.**',2,'fox'),
+        {beats:{0:show('urak!king'),2:show('bori:serious'),3:show('bori'),4:show('fox:serious')}}),
+      f('**승리 뒤.**',0,'fox',null,close('thigh','fox:serious')), f('**승리 뒤.**',1,'urak'), f('**승리 뒤.**',2,'fox'),
       f('**승리 뒤.**','기사님은 다른 사람부터 보내려고 했다. 뭉치가 들것을 펴고 탁탁 두드렸다. 기사님이 눕는 걸 보고 출발 신호를 보냈다.','narr',null,{beats:{1:show('mungchi')}}),
     ]),
     castScene('puppy','br_puppy_settle','새로운 손님','safeReturn','dawn2_1','p06-entrance',[
@@ -60,7 +61,7 @@ export const C02_VN_PLAN = {
       authored(0,'narr',null,show('mungchi','eutteum')), authored(1,'eutteum'), authored(2,'mungchi'), authored(3,'eutteum'),
     ]),
     castScene('click','br_click_settle','우리 동네 좋다','safeReturn','br_click_discover','town-plaza',[
-      authored(0,'narr'), authored(1,'click'), authored(4,'narr'), authored(5,'click'),
+      authored(0,'narr',null,{beats:{0:show('click'),1:show('resident')}}), authored(1,'click'), authored(4,'narr',null,show('click')), authored(5,'click'),
     ]),
   ]),
   'C02-P02': region('눈보라 기지','snow',10,[['frost','빙결탄'],['dispatch','파견']],[
@@ -71,8 +72,8 @@ export const C02_VN_PLAN = {
       f('**진입.**',1,'penguin','p02-outskirts',show('penguin:serious')),
     ]),
     scene('dawn2_2','대답이 돌아오는 점호','postClear','br_click_discover','p02-watchtower',[
-      f('빙수가 무너졌다.','빙수가 무너졌다. 얼음이 떨어져 나간 자리에 사람 얼굴이 있었다. 나비가 먼저 총을 내렸다.','narr',null,{cue:fx(shake()),beats:{2:show('nabi:serious')}}),
-      f('빙수가 무너졌다.',0,'nabi',null,show('nabi:sad')), f('빙수가 무너졌다.','방울이 뒤늦게 알아봤다.','narr',null,show('penguin:sad')),
+      f('빙수가 무너졌다.','빙수가 무너졌다. 얼음이 떨어져 나간 자리에 사람 얼굴이 있었다. 나비가 먼저 총을 내렸다.','narr',null,{cue:fx(shake()),beats:{0:show('bingsu!king'),2:show('nabi:serious')}}),
+      f('빙수가 무너졌다.',0,'nabi',null,close('thigh','nabi:sad')), f('빙수가 무너졌다.','방울이 뒤늦게 알아봤다.','narr',null,show('penguin:sad')),
       f('3. 대표 대사 후보:',0,'bingsu'), f('3. 대표 대사 후보:',1,'penguin',null,show('nabi','penguin:serious')),
       f('3. 대표 대사 후보:',2,'nabi',null,show('nabi','penguin')),
       f('4. 보리가 숨을 확인했다','보리가 숨을 확인했다. 살아 있었다. 들것에 태워 마을로 옮겼다.','narr',null,{actors:['bori:serious'],beats:{2:show()}}),
@@ -90,9 +91,9 @@ export const C02_VN_PLAN = {
     scene('c02p03_trace','숲길 표식','preBoss','dawn2_2','p04-forest',[
       f('**전투 직전 · 산림 초소.**','이슬이 초소 문기둥 앞에 멈췄다. 손톱만 한 표식이 새겨져 있었다.','narr',null,show('sprite')),
       f('**전투 직전 · 산림 초소.**',0,'sprite'),
-      f('**전투 직전 · 산림 초소.**','비석 곁에 뽀글이의 잔재가 있었다. 글자 위에 손을 얹고, 또 얹었다. 이슬이 비석 닦는 천을 펴다가 멈췄다.','narr','p04-memorial',{cue:fx(fade),beats:{2:show('sprite:sad')}}),
-      f('**전투 직전 · 산림 초소.**',1,'sprite','p04-memorial',show('sprite:sad')),
-      f('**전투 직전 · 산림 초소.**','잔재는 돌아보지 않았다.','narr','p04-memorial'),
+      f('**전투 직전 · 산림 초소.**','비석 곁에 뽀글이의 잔재가 있었다. 글자 위에 손을 얹고, 또 얹었다. 이슬이 비석 닦는 천을 펴다가 멈췄다.','narr','p04-memorial',{actors:['bogeul!king'],cue:fx(fade),beats:{2:show('sprite:sad')}}),
+      f('**전투 직전 · 산림 초소.**',1,'sprite','p04-memorial',close('upper','sprite:sad')),
+      f('**전투 직전 · 산림 초소.**','잔재는 돌아보지 않았다.','narr','p04-memorial',show('bogeul!king')),
     ]),
     scene('c02p03_memorial','이름을 닦는 순서','postClear','c02p03_trace','p04-memorial',[
       f('**승리 뒤 · 비석 앞.**',0,'bori'), f('**승리 뒤 · 비석 앞.**',1,'sprite',null,show('sprite:sad')),
@@ -129,7 +130,7 @@ export const C02_VN_PLAN = {
     ]),
     scene('c02p04_evidence','발전소에서 확인한 것','postClear','c02p04_shutdown','p05-control',[
       f('화르륵: “아직',0,'hareuruk',null,show('hareuruk!king')),
-      f('(화르륵이 쓰러졌다.','화르륵이 쓰러졌다. 영차가 차단기를 끝까지 내렸다. 넘치던 불길이 잦아들었다.','narr',null,{cue:fx(shake()),beats:{1:show('newt:serious')}}), f('영차: “됐어.',0,'newt'),
+      f('(화르륵이 쓰러졌다.','화르륵이 쓰러졌다. 영차가 차단기를 끝까지 내렸다. 넘치던 불길이 잦아들었다.','narr',null,{cue:fx(shake()),beats:{0:show('hareuruk!king'),1:show('newt:serious'),2:show('newt:serious')}}), f('영차: “됐어.',0,'newt'),
       f('쪽지: “여기도 20시 41분',0,'cat'), f('영차: “과부하가 걸렸다고',0,'newt'),
       f('쪽지: “경위서에 쓴',0,'cat'), f('모루: “근데 전기가',0,'fox'),
       f('영차: “그건 여기 기록으론',0,'newt'), f('쪽지: “손님들을 어떻게',0,'cat'),
@@ -154,7 +155,7 @@ export const C02_VN_PLAN = {
       f('**승리 뒤 · 회사 본사.**','쪽지가 문서 보관실에서 따로 묶인 서류철을 찾아냈다.','narr','p03-archive',show('cat:serious')),
       f('**승리 뒤 · 회사 본사.**',0,'cat',null,show('cat:serious')),
       f('**승리 뒤 · 회사 본사.**',1,'jangchang',null,show('jangchang!king')),
-      f('**승리 뒤 · 회사 본사.**','와장창의 손이 멎었다. 다시는 움직이지 않았다.','narr'),
+      f('**승리 뒤 · 회사 본사.**','와장창의 손이 멎었다. 다시는 움직이지 않았다.','narr',null,show('jangchang!king')),
       f('**승리 뒤 · 회사 본사.**',2,'cat',null,show('cat:sad')),
       f('**승리 뒤 · 회사 본사.**','쪽지가 서류철을 품에 안았다.','narr',null,show('cat:sad')), f('**승리 뒤 · 회사 본사.**',3,'cat',null,show('cat:serious')),
       f('**귀환 · 마을.**',0,'chief','town-hq'), f('**귀환 · 마을.**',1,'cat','town-hq'),
@@ -178,8 +179,8 @@ export const C02_VN_PLAN = {
       f('뭉치: “추모비에 없던',0,'mungchi'),
       f('쪽지: “네. 손님 마흔한 명',0,'cat'),
       f('뭉치: “누군지도',0,'mungchi'),
-      f('쪽지: “……지휘관님이에요.',0,'cat'),
-      f('(뭉치가 서류에서','뭉치가 서류에서 눈을 떼고 나를 봤다.','narr',null,show('mungchi:serious')),
+      f('쪽지: “……지휘관님이에요.',0,'cat',null,close('upper','cat')),
+      f('(뭉치가 서류에서','뭉치가 서류에서 눈을 떼고 나를 봤다.','narr',null,close('upper','mungchi:serious')),
       f('뭉치: “그런데 회사는 그때부터',0,'mungchi'),
       f('쪽지: “네. 실종된 것도',0,'cat'),
       f('딸깍: “그 방송, 지금도',0,'click'), f('뭉치: “그럼 이번엔',0,'mungchi'),
@@ -214,7 +215,7 @@ export const C02_VN_PLAN = {
     scene('ending2','폐장','ending','parade','p06-reopened',[
       f('1. 곰곰이 탈이 수레에서','곰곰이 탈이 수레에서 떨어졌다. 이번에는 안에서 목소리가 났다.','narr'),
       f('1. 곰곰이 탈이 수레에서',0,'haru'),
-      f('2. 출구를 열었다.','출구를 열었다. 방송실에서 딸깍이 마이크를 켰다.','narr',null,{cue:fx(lit)}),
+      f('2. 출구를 열었다.','출구를 열었다. 방송실에서 딸깍이 마이크를 켰다.','narr',null,{cue:fx(lit),beats:{1:show('click:serious')}}),
       f('2. 출구를 열었다.',0,'click',null,show('click:serious')),
       f('3. 그날 밤 기다리던 손님들이','손님들이 출구로 왔다. 촌장이 명부를 펴고 이름을 하나씩 읽었다. 한 사람씩 셌다.','narr',null,{beats:{1:show('chief')}}),
       f('3. 그날 밤 기다리던 손님들이','1, 2, 3… 41','narr',null,{cue:{type:'center_text',blackout:false,emphasis:true}}),

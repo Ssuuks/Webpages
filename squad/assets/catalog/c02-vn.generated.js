@@ -331,15 +331,15 @@ export const C02_PREVIEW_REGIONS = [
               "background": "p06-entrance",
               "actors": [
                 {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "left"
-                },
-                {
                   "who": "puppy",
                   "art": "puppy",
-                  "slot": "right",
+                  "slot": "left",
                   "expression": "happy"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
                 }
               ]
             }
@@ -541,7 +541,14 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "우락이가 쓰러졌다.",
             "visual": {
-              "background": "p01-shuttle"
+              "background": "p01-shuttle",
+              "actors": [
+                {
+                  "who": "urak",
+                  "art": "fullbody.urak.vn.king",
+                  "slot": "center"
+                }
+              ]
             }
           },
           {
@@ -598,6 +605,7 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "fox",
             "text": "……셔틀 기사님?",
+            "framing": "thigh",
             "visual": {
               "background": "p01-shuttle",
               "actors": [
@@ -1042,14 +1050,28 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "광장으로 나온 딸깍이 길을 따라 걸으며 주민들에게 손을 흔든다.",
             "visual": {
-              "background": "town-plaza"
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
             }
           },
           {
             "who": "narr",
             "text": "한 주민이 천을 널고 다른 주민이 빈 의자를 닦는다.",
             "visual": {
-              "background": "town-plaza"
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "resident",
+                  "art": "resident",
+                  "slot": "center"
+                }
+              ]
             }
           },
           {
@@ -1084,7 +1106,14 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "잠시 후 딸깍은 모르는 주민 옆에 앉아 빵을 반으로 나눈다.",
             "visual": {
-              "background": "town-plaza"
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
             }
           },
           {
@@ -1258,7 +1287,14 @@ export const C02_PREVIEW_REGIONS = [
               }
             ],
             "visual": {
-              "background": "p02-watchtower"
+              "background": "p02-watchtower",
+              "actors": [
+                {
+                  "who": "bingsu",
+                  "art": "fullbody.bingsu.vn.king",
+                  "slot": "center"
+                }
+              ]
             }
           },
           {
@@ -1286,6 +1322,7 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "nabi",
             "text": "……대장님.",
+            "framing": "thigh",
             "visual": {
               "background": "p02-watchtower",
               "actors": [
@@ -1657,14 +1694,28 @@ export const C02_PREVIEW_REGIONS = [
               }
             ],
             "visual": {
-              "background": "p04-memorial"
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "bogeul",
+                  "art": "fullbody.bogeul.vn.king",
+                  "slot": "center"
+                }
+              ]
             }
           },
           {
             "who": "narr",
             "text": "글자 위에 손을 얹고, 또 얹었다.",
             "visual": {
-              "background": "p04-memorial"
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "bogeul",
+                  "art": "fullbody.bogeul.vn.king",
+                  "slot": "center"
+                }
+              ]
             }
           },
           {
@@ -1685,6 +1736,7 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "sprite",
             "text": "……뽀글이가, 언니였구나.",
+            "framing": "upper",
             "visual": {
               "background": "p04-memorial",
               "actors": [
@@ -1701,7 +1753,14 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "잔재는 돌아보지 않았다.",
             "visual": {
-              "background": "p04-memorial"
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "bogeul",
+                  "art": "fullbody.bogeul.vn.king",
+                  "slot": "center"
+                }
+              ]
             }
           }
         ]
@@ -2645,7 +2704,14 @@ export const C02_PREVIEW_REGIONS = [
               }
             ],
             "visual": {
-              "background": "p05-control"
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "hareuruk",
+                  "art": "fullbody.hareuruk.vn.king",
+                  "slot": "center"
+                }
+              ]
             }
           },
           {
@@ -2667,7 +2733,15 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "넘치던 불길이 잦아들었다.",
             "visual": {
-              "background": "p05-control"
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center",
+                  "expression": "serious"
+                }
+              ]
             }
           },
           {
@@ -3259,14 +3333,28 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "와장창의 손이 멎었다.",
             "visual": {
-              "background": "p03-office"
+              "background": "p03-office",
+              "actors": [
+                {
+                  "who": "jangchang",
+                  "art": "fullbody.jangchang.vn.king",
+                  "slot": "center"
+                }
+              ]
             }
           },
           {
             "who": "narr",
             "text": "다시는 움직이지 않았다.",
             "visual": {
-              "background": "p03-office"
+              "background": "p03-office",
+              "actors": [
+                {
+                  "who": "jangchang",
+                  "art": "fullbody.jangchang.vn.king",
+                  "slot": "center"
+                }
+              ]
             }
           },
           {
@@ -3830,6 +3918,7 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "cat",
             "text": "……지휘관님이에요.",
+            "framing": "upper",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -3844,6 +3933,7 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "narr",
             "text": "뭉치가 서류에서 눈을 떼고 나를 봤다.",
+            "framing": "upper",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -4553,7 +4643,15 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "방송실에서 딸깍이 마이크를 켰다.",
             "visual": {
-              "background": "p06-reopened"
+              "background": "p06-reopened",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center",
+                  "expression": "serious"
+                }
+              ]
             }
           },
           {

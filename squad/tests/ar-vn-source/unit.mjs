@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildProduct,sourceBlock,parseSource,fingerprint,makeDefinitions,preserveReviewedVisuals} from '../../tools/build-narrative.mjs';
 import {productNarrativeDefinitions} from '../../assets/catalog/narrative-product.js';
-import {VN_STILLS} from '../../assets/vn-pose.js';
+import {VN_STILLS,poseVisual} from '../../assets/vn-pose.js';
+import {selectVNVisual} from '../../assets/vn-player.js';
+import {C02_PREVIEW_REGIONS} from '../../assets/catalog/c02-vn.generated.js';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const manifest=JSON.parse(read('work/base-remaster/narrative-intake.json'));
 test('runtime definitions match approved sources + staged visuals',()=>{
@@ -515,4 +517,22 @@ test('main-line speech reads at a glance: one short thought per beat',()=>{
  const main=/^(prologue|p01_|p03_l15|boss_p0|c1p0|dawn1_|raid_form|confession|ending1|join_|br_p0|br_(fox|bori|penguin|cat|sprite|puppy)_discover|br_cat_sortie|br_penguin_join)/;
  const long=productNarrativeDefinitions().filter(d=>main.test(d.id.slice(16))).flatMap(d=>d.data.frames.filter(f=>f.who!=='narr'&&f.text.replace(/[“”]/g,'').length>38).map(f=>d.id.slice(16)+': '+f.text));
  assert.deepEqual(long,[]);
+});
+test('a visible person keeps one side while speakers change, and close framing is solo only',()=>{
+ const scenes=[...productNarrativeDefinitions().map(d=>[d.id,d.data.frames]),
+  ...C02_PREVIEW_REGIONS.flatMap(r=>r.scenes.map(s=>[s.id,s.frames]))];
+ for(const [id,frames] of scenes){
+  let before=null,previousActor=null;
+  frames.forEach((frame,i)=>{
+   const shown=selectVNVisual(poseVisual(frame.visual,frame),frame.who,previousActor);
+   const cast=shown?.cg?[]:shown?.actors??[];
+   if(before&&before.background===shown?.background)for(const actor of cast){
+    const last=before.cast.find(a=>a.who===actor.who);
+    assert.ok(!last||last.slot===actor.slot||[last.slot,actor.slot].includes('center'),`${id} ${i} ${actor.who} changed sides`);
+   }
+   if(['thigh','upper'].includes(frame.framing))assert.equal(cast.length,1,`${id} ${i} framing needs one person`);
+   before={background:shown?.background,cast};
+   previousActor=cast.find(a=>a.who===frame.who)?.who??(cast.length===1?cast[0].who:cast.find(a=>a.who===previousActor)?.who)??null;
+  });
+ }
 });
