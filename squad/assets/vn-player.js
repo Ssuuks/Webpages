@@ -95,7 +95,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     <div class="vn-motion-area" aria-hidden="true" hidden></div>
     <div class="vn-caption" aria-live="polite" hidden></div>
     <header class="vn-toolbar"><small class="vn-tag" hidden></small>
-      <button type="button" data-vn="auto" aria-pressed="false">▷ AUTO</button>
+      <button type="button" data-vn="auto" aria-pressed="false"><span class="vn-auto-icon" aria-hidden="true">▷</span> <span class="vn-auto-label">AUTO</span></button>
       <button type="button" data-vn="log" aria-expanded="false" aria-label="로그">LOG</button>
       <button type="button" data-vn="skip" aria-label="건너뛰기">SKIP</button>
       <button type="button" data-vn="exit">나가기</button>
@@ -113,8 +113,8 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
   let castScope=null, previousActor=null, motionScope=null, clipURL=null;
   function dropClip(){if(clipURL){URL.revokeObjectURL(clipURL);clipURL=null;}}
   let auto=false, autoTimer=0, logScope=null;
-  const seen=new Map(), autoButton=$('[data-vn=auto]'), logButton=$('[data-vn=log]'), log=$('.vn-log');
-  function stopAuto(){clearTimeout(autoTimer);autoTimer=0;auto=false;autoButton.setAttribute('aria-pressed','false');autoButton.textContent='▷ AUTO';}
+  const seen=new Map(), autoButton=$('[data-vn=auto]'), autoIcon=$('.vn-auto-icon'), logButton=$('[data-vn=log]'), log=$('.vn-log');
+  function stopAuto(){clearTimeout(autoTimer);autoTimer=0;auto=false;autoButton.setAttribute('aria-pressed','false');autoIcon.textContent='▷';}
   function scheduleAuto(){
     clearTimeout(autoTimer);autoTimer=0;
     const a=read();
@@ -489,7 +489,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
       return;
     }
     const a=read();
-    if(b.dataset.vn==='auto'){if(auto)stopAuto();else{auto=true;autoButton.setAttribute('aria-pressed','true');autoButton.textContent='Ⅱ AUTO';scheduleAuto();}}
+    if(b.dataset.vn==='auto'){if(auto)stopAuto();else{auto=true;autoButton.setAttribute('aria-pressed','true');autoIcon.textContent='Ⅱ';scheduleAuto();}}
     else if(b.dataset.vn==='log')toggleLog(true);
     else if(b.dataset.vn==='log-close')toggleLog(false);
     else if(b.dataset.vn==='exit'){stopAuto();onExit?.();}

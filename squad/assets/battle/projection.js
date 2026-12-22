@@ -2,6 +2,7 @@ import {activeSweepZones} from './foes.js';
 import {duelView} from './boss-duel.js';
 import { activeTroopPromotion, growthFacts } from './growth.js';
 import {DT} from '../kernel/contracts.js';
+import {EDGE} from './geometry.js';
 
 import {radiusOf} from './squad.js';
 import {chargeInterruptNeed} from './foes.js';
@@ -79,9 +80,10 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
       weaponRank:st.mods.find(m=>m.mod==='bmod:campaign-crate-rank'&&m.owner==='cmd'&&m.src==='campaign:crate-rank')?.lv??0,
       specials:sq.sp.map(x=>({...x})) },
     field: { row:st.field.row, props:st.field.props.flatMap(p=>{
-      const e=byId.get(p.l2);
+      const e=byId.get(p.l2), move=def(p.def).move;
       return e?.alive&&!p.bit?[{id:p.id,def:p.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,
-        halfX:p.halfX??def(p.def).halfX,rewardKey:p.rewardKey,open:!e.hittable}]:[];
+        halfX:p.halfX??def(p.def).halfX,rewardKey:p.rewardKey,open:!e.hittable,
+        ...(move?.kind==='sway'?{sway:{xa:Math.max(-EDGE,p.x0-move.amp),xb:Math.min(EDGE,p.x0+move.amp)}}:{})}]:[];
     }) },
     foes:st.foes.active.flatMap(f=>{
       const e=byId.get(f.l2);
