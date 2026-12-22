@@ -55,7 +55,7 @@ C1-P01 10 · C1-P02 13 · C1-P03 14 · C1-P04 13 · C1-P05 11 · C1-P06 13 · �
 
 [시나리오](../../../lore/SCENARIO.md#L309-L329)는 첫 방어가 정산된 안전 복귀 후 촌장 취임, 이후 안전 방문에서 ‘낯익은 얼굴’을 둔다. 제품의 [촌장 취임](../../../assets/catalog/narrative-product.js#L2641)은 안전 복귀 여부를 확인하지만, [낯익은 얼굴](../../../assets/catalog/narrative-product.js#L2757)은 L21~24와 `raid_form` 열람만 확인한다. 실제 N01 큐에 동일한 L21 방문 조건을 넣으면 경보 미정산 상태에서는 ‘낯익은 얼굴’만 열리고, 정산을 넣으면 ‘촌장 취임 → 낯익은 얼굴’이 된다. 전자는 첫 취임 전에 촌장 호칭이 나올 수 있는 상태다. 소스·합성 큐 검증이며 전체 제품 경로로 재생한 결과는 아니다. 해당 수정을 검토할 때 첫 방어 자체를 필수로 만들지 않고, 안전 조건 및 선택 이벤트의 유효 기간을 따로 정한다.
 
-## C1-P02 · 13개
+## C1-P02 · 14개
 
 | 장면 ID → 제품 | 승인 원고 위치 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
 | --- | --- | --- | ---: | --- | --- |
@@ -69,6 +69,7 @@ C1-P01 10 · C1-P02 13 · C1-P03 14 · C1-P04 13 · C1-P05 11 · C1-P06 13 · �
 | [`raid_form`](../../../assets/catalog/narrative-product.js#L2910) | [SCENARIO.md:278](../../../lore/SCENARIO.md#L278) | `after` `클리어 20` | 21 | `town-night` · `town-plaza` | `fullbody.resident.vn.base` · `fullbody.bcast.vn.base` · `fullbody.p01Elder.vn.base` · `clean:bori` · `clean:fox` · `clean:mungchi` |
 | [`c1p02_ep2`](../../../assets/catalog/narrative-product.js#L3248) | [SCENARIO.md:329](../../../lore/SCENARIO.md#L329) | `card` `진입 25` · `클리어 24` | 2 | `p02-watchtower` | `clean:mungchi` |
 | [`c1p02_ep2_after`](../../../assets/catalog/narrative-product.js#L3319) | [SCENARIO.md:335](../../../lore/SCENARIO.md#L335) | `after` `클리어 25` | 1 | `p02-watchtower` | `clean:nabi` |
+| [`c1p02_arsenal`](../../../assets/catalog/narrative-product.js#L4265) | [SCENARIO.md:393](../../../lore/SCENARIO.md#L393) | `card` `진입 31` · `클리어 30` | 8 | `p02-outskirts` | `clean:mungchi` · `clean:penguin` |
 | [`dawn1_2`](../../../assets/catalog/narrative-product.js#L3587) | [SCENARIO.md:371](../../../lore/SCENARIO.md#L371) | `after` `클리어 35` | 27 | `p02-watchtower` · `p02-comms` · `town-lit` | `clean:nabi` · `fullbody.bingsu.vn.king` · `clean:mungchi` · `clean:penguin` · `fullbody.resident.vn.base` · `fullbody.chief.vn.base` |
 | [`c1p02_bingsu_before`](../../../assets/catalog/narrative-product.js#L4187) | [SCENARIO.md:359](../../../lore/SCENARIO.md#L359) | `card` `진입 35` · `클리어 34` | 8 | `p02-watchtower` | `clean:nabi` · `clean:penguin` · `clean:mungchi` · `fullbody.bingsu.vn.king` |
 | [`br_penguin_discover`](../../../assets/catalog/narrative-product.js#L23754) | [penguin.md:58](../cast/penguin.md#L58) | `card` `진입 30` · `클리어 29` | 11 | `p02-comms` | `clean:penguin` |
