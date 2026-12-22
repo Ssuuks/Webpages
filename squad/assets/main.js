@@ -14,7 +14,7 @@ import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
 import { createMusic } from './music.js';
 import {
   defaults, UPGRADES, upgCost, totalStars,
-  prog, endedCycles, maxCycle, campaignReach, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, cycLevels, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, chapterUnlocks, slotFloor, ammoOpenOf, ammoChapter, chapterEnds,
+  prog, endedCycles, maxCycle, campaignReach, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, cycLevels, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, chapterUnlocks, slotFloor, ammoEventReady, ammoOpenOf, ammoChapter, chapterEnds,
 } from './store.js';
 import { loadRaidOutbox, stageRaidOutbox as saveRaidOutbox, clearRaidOutbox } from './save.js';   // 방어전 종료 사실 보관함(정본 아님 · 재시도용)
 import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES, ISOLATED_PROFILE, FRESH_SAVE_SLOT, saveSlotStorage, createSaveSlotSelection } from './app/product.js';
@@ -31,7 +31,8 @@ import {mountLiveStatus,mountBossStatus} from './battle/hud-status.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {prepareCampaignStageDefinition} from './mode/campaign-stage-definition.js';
-import {c02AmmoRegion,c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from './c02.js';
+import {TOWN_VISIT} from './c02-scenes.js';
+import {c02AmmoEvent,c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from './c02.js';
 import {c02StageAt,c02StageTag,prepareC02CampaignLevel} from './mode/c02-campaign.js';
 const campaignLevel=(L,cycle=1)=>cycle===2?prepareC02CampaignLevel(L):prepareLevel(L,cycle);
 const campaignBiome=(L,cycle=1)=>cycle===2?(BIOMES.find(b=>b.id===c02RegionAt(L)?.mapId)??biomeOf(L)):biomeOf(L);
@@ -658,7 +659,7 @@ function goTitle(deferStory = false, deferOptionalOnBoot = false) {
   if (!presettled()) startAttract(); else attract = false;
   if(!showPendingRaid()&&!showPendingSettlement())setTimeout(() => {
     if(deferStory!==true)nextJoinNotice(deferOptionalOnBoot);
-    else if(mode==='title')offerMajorNotices();
+    else if(mode==='title')playTownEvent(()=>{renderTitle();offerMajorNotices();})||offerMajorNotices();
   }, 600);
 }
 
@@ -1042,7 +1043,7 @@ function openBuilding(b) {
   else if (b.opens === 'upg') openUpg(b.only);
 }
 /* 결과 화면의 '마을로' — 마을에 새 일이 있으면 점만 찍는다 */
-const markTownDot = () => { $('resDot').hidden = !resultTownDot(data, townFlags()); };
+const markTownDot = () => { $('resDot').hidden = !(resultTownDot(data, townFlags()) || townEventDue()); };
 
 /* ---------- 영웅 ---------- */
 function ownedHero(id) { return heroLvOf(data, id); }
@@ -1426,6 +1427,12 @@ function openMajor(row) {
   if (row.opens === 'alarm') raidView.openSheet();
   else openBuilding(row);
 }
+/* 별을 채워 여는 탄종은 마을에 왔을 때 소개한다. 아직 못 본 본편 장면이 남아 있으면 그 장면을 앞세우고 다음 방문에 나온다. */
+const townEventDue = () => ammoEventReady(data).length > 0 && !story.hasDue({ kind: 'after' }) && story.hasDue({ kind: 'event', event: TOWN_VISIT });
+function playTownEvent(after) {
+  if (modalOpen() || presettled() || app.readOnly || !townEventDue()) return false;
+  return story.playWhere({ kind: 'event', event: TOWN_VISIT }, after);
+}
 function offerMajorNotices(after = null) {
   if (modalOpen() || presettled() || app.readOnly) return false;
   const list = BR.majorNotices(data);
@@ -1474,7 +1481,7 @@ function nextJoinNotice(deferOptional = false) {
     if (resumeSortie) joinAfter = null;
   }
   const id = deferOptional ? null : newlyEarned()[0];
-  if (!id && offerMajorNotices(again)) return;
+  if (!id && (playTownEvent(again) || offerMajorNotices(again))) return;
   if (!id) { if (!pendingEnding() && !showStoryNote() && !showBalanceNote() && !showEndgameNote() && !showTownNews()) maybeNudge(); return; }
   openJoin(id);
 }
@@ -1615,9 +1622,10 @@ const setAmmo = (endless, id) => ownerAct('M02', { type: 'set-ammo', mode: endle
 const setGun = (id) => ownerAct('M02', { type: 'set-gun', id: 'roster-gun:' + id });
 /* 탄종(ARSENAL.md 3절): 고른 탄종이 지금 모은 별로 열려 있으면 그 id, 아니면 ''(보통탄) */
 /* 캠페인(data.ammo.sel)과 무한모드(data.ammo.selE)는 따로 고른다 — 무한모드 전용 탄(24절)은 무한모드 준비 화면에만 나온다 */
-const ammoStoryUnlock = id => !!ammoUnlockRegion(id) || !!c02AmmoRegion(id);   // 2장 이야기에서 열리는 탄
-const ammoLockLabel = (id, A) => ammoStoryUnlock(id) ? `이후 진행에서 해금` : `★ ${A.stars}개`;
-const ammoLockHint = (id, A, stars) => ammoStoryUnlock(id) ? `이후 진행에서 열려요` : `별 ${A.stars}개를 모으면 열려요${stars === undefined ? '' : `(지금 ${stars}개)`}`;
+// 별로 여는 탄은 모은 별을, 이야기로 여는 탄과 아직 이른 탄은 진행을 알린다
+const ammoWait = (id, A) => ammoEventReady(data).includes(id) ? 'town' : ammoUnlockRegion(id) || c02AmmoEvent(id) && totalStars(data) >= A.stars ? 'story' : 'stars';
+const ammoLockLabel = (id, A) => ({town:'마을에서 해금',story:'이후 진행에서 해금',stars:`★ ${totalStars(data)}/${A.stars}`})[ammoWait(id, A)];
+const ammoLockHint = (id, A) => ({town:'마을에 가면 열려요',story:'이후 진행에서 열려요',stars:`별 ${A.stars}개를 모으면 열려요(지금 ${totalStars(data)}개)`})[ammoWait(id, A)];
 const campaignAmmoEligible=id=>!AMMO[id]?.b2||(['shock','acid'].includes(id)&&c02AmmoUnlocked(id,data.cyc?.[2]?.maxL??1));
 const campaignAmmoIds=()=>AMMO_IDS2.filter(campaignAmmoEligible);
 function ammoForRun(endless = false) {
@@ -1626,7 +1634,6 @@ function ammoForRun(endless = false) {
 }
 function renderAmmo() {
   const endless = false;   // 강화 화면은 캠페인 탄 넷 — 무한모드 탄은 무한모드 출격 카드의 '전투 정비'에서
-  const stars = totalStars(data);
   $('ammoStars').textContent = '';
   const list = $('ammoList');
   list.textContent = '';
@@ -1651,7 +1658,7 @@ function renderAmmo() {
     btn.className = 'buy';
     btn.textContent = !open ? ammoLockLabel(id, A) : id === cur ? '사용 중' : '고르기';
     btn.disabled = !open || id === cur;
-    if (!open) btn.setAttribute('aria-label', `${A.name} — ${ammoLockHint(id, A, stars)}`);
+    if (!open) btn.setAttribute('aria-label', `${A.name} — ${ammoLockHint(id, A)}`);
     btn.addEventListener('click', async () => { sfx.click(); const r = await setAmmo(false, id); if (!r.ok && !r.storage) { sfx.deny(); if (r.why) toast(r.why); } renderAmmo(); });
     card.appendChild(btn);
     list.appendChild(card);
@@ -2605,7 +2612,7 @@ function renderResultStats(lines,{stage,region,won,hero,stars=0}){
   $('resStars').setAttribute('aria-label', '별 '+stars+'개');
   const rewards=$('resRewards'),stats=$('resStats');
   rewards.replaceChildren();stats.replaceChildren();
-  const summary=['정산','획득 코인','부품','이정표 첫 보상','남은 병력','잡은 보스','새 대장 합류','새 동료 합류','지원 편성','새 탄종 열림','새 총 열림','새로 열림','신호','처음 닿은 바퀴'];
+  const summary=['정산','획득 코인','부품','이정표 첫 보상','남은 병력','잡은 보스','새 대장 합류','새 동료 합류','지원 편성','마을 소식','새 탄종 열림','새 총 열림','새로 열림','신호','처음 닿은 바퀴'];
   const rank=([label])=>summary.includes(label)?summary.indexOf(label):summary.length;
   for(const [label,value] of [...lines].sort((a,b)=>rank(a)-rank(b))){
     const row=document.createElement('div'),key=document.createElement('span'),amount=document.createElement('b');
@@ -3265,8 +3272,7 @@ function relicNow(id) {
 }
 const relicBad = (id) => (bldOf(s) ? '' : RELICS[id].cost());   // 개편 판 유물에는 '대신'이 없다(24절)
 const tierName = (t) => (s && bldOf(s) ? `★${t + 1}` : t > 0 ? `${t}단계` : '기본');   // 개편 판은 총 ★(무기 단계 + 1)
-// Preserve the stored G02 entitlement id; display the effect that actually runs.
-const ammoName = a => a==='cure'?'소멸탄':AMMO[a]?.name??'보통탄';
+const ammoName = a => AMMO[a]?.name??'보통탄';
 /* 탄 효과 이름(무한모드 2단계): 탄종 이름에서 '탄'을 뺀 것 — '관통'·'작렬'·'속사'·'빙결' */
 const fxName = a => AMMO[a]?ammoName(a).replace(/탄$/, ''):'탄';
 /* 시너지 이름들: '연쇄 폭발 · 꿰뚫는 저격' */
@@ -4038,7 +4044,7 @@ function renderPausePanes(box) {
     const on = !miss.length;
     if (!on && miss.length > 1) continue;
     syn.push({ icon: C.need.find((x) => AMMO[x]) ? 'fx_' + C.need.find((x) => AMMO[x]) : C.need[0], short: C.name, syn: true, name: `시너지 ${C.name}${on ? '' : ' (꺼짐)'}`,
-      lines: [productContentDescriptions['combo:'+actual]??(actual==='executeMedic'?'의무병의 엄호로 접촉 손실을 줄여요.':comboText(id,true)), `재료: ${C.need.map(partName).join(' + ')}`, ...(on ? [] : [`${partName(miss[0])}이(가) 있으면 켜져요`])], need: on ? '' : `${partName(miss[0])} 필요`, cls: on ? '' : 'dim' });
+      lines: [productContentDescriptions['combo:'+actual]??comboText(id,true), `재료: ${C.need.map(partName).join(' + ')}`, ...(on ? [] : [`${partName(miss[0])}이(가) 있으면 켜져요`])], need: on ? '' : `${partName(miss[0])} 필요`, cls: on ? '' : 'dim' });
   }
   const g2 = pane('② 시너지');
   if (syn.length) for (const it of syn) cell(g2, it);
@@ -4914,6 +4920,7 @@ async function finishNow(onWriteFailure) {
   const newExpeditionAmmo=newAmmo.filter(id=>!campaignAmmoEligible(id));
   if(paid&&!labBefore&&labInfo(data).open)lines.push(['새로 열림','연구소']);
   if(paid&&data.pets.slots>slotsBefore)lines.push(['지원 편성',`지원 동료 ${data.pets.slots}명 가능`]);
+  if (paid && !presettled() && townEventDue()) lines.push(['마을 소식', '으뜸이 새 탄을 완성했어요']);
   if (newCampaignAmmo.length) lines.push(['새 탄종 열림', newCampaignAmmo.map(ammoName).join(', ') + ' · 캠페인 정비']);
   if (newExpeditionAmmo.length) lines.push(['새 탄종 열림', newExpeditionAmmo.map(ammoName).join(', ') + ' — 무한모드 편성에서 골라요']);
   if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' — 강화 화면에서 골라요(무한모드)']);

@@ -29,7 +29,8 @@ export const C02_REGION_DESIGN = [
         "id": "rapid",
         "label": "속사탄",
         "status": "pending",
-        "afterStage": 5
+        "afterStage": 5,
+        "scene": "br_eutteum_progress_c2_01"
       }
     ]
   },
@@ -49,7 +50,8 @@ export const C02_REGION_DESIGN = [
         "id": "frost",
         "label": "빙결탄",
         "status": "pending",
-        "afterStage": 5
+        "afterStage": 5,
+        "scene": "br_eutteum_progress_c2_02"
       },
       {
         "id": "relics",
@@ -99,7 +101,8 @@ export const C02_REGION_DESIGN = [
         "id": "burst",
         "label": "작렬탄",
         "status": "pending",
-        "afterStage": 5
+        "afterStage": 5,
+        "scene": "br_eutteum_progress_c2_05"
       },
       {
         "id": "mortar",
@@ -118,7 +121,8 @@ export const C02_REGION_DESIGN = [
         "id": "shock",
         "label": "전격탄",
         "status": "pending",
-        "afterStage": 5
+        "afterStage": 5,
+        "scene": "br_eutteum_progress_c2_03"
       },
       {
         "id": "research",

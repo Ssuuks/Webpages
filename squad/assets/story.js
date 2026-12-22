@@ -68,7 +68,7 @@ export const UNLOCK_ITEMS = {
   relic3: { name: '무한모드 유물', where: '무한모드 3구간(정예) · 6구간(대왕) 뒤에 유물을 골라요' },
   lab: { name: '연구소', where: '연구소에서 현장 노트로 원정 갈래를 골라요. 변경은 무료예요' },
   acid: { name: '부식탄', where: '무한모드 출격 준비의 탄종에서 골라요' },
-  cure: { name: '치료탄', where: '무한모드 출격 준비의 탄종에서 골라요' },
+  cure: { name: '소멸탄', where: '무한모드 출격 준비의 탄종에서 골라요' },
   slot3: { name: '지원 칸 3', where: '동료 숙소 덱에서 지원 동료를 하나 더 태워요' },
   capFinal: { name: '최종 상한', where: `강화 ${CAPS.upgFinal}단계 · 대장 Lv${CAPS.heroFinal}까지 올려요` },
   flame: { name: '화염병', where: '무한모드 특수병 카드 · 철창에서 만나요' },

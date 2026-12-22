@@ -1,5 +1,5 @@
 // N01 evaluation for C01's validated inert conditions; unknown is not false.
-import {endedCycles} from '../store.js';
+import {endedCycles,totalStars} from '../store.js';
 import {SCENES} from '../story.js';
 import {raidDue,firstRaidSafeReturn} from '../guard.js';
 import {isAway} from '../mates.js';
@@ -47,6 +47,7 @@ export function narrativeFacts(d,extra={}){
       switch(f.kind){
         case 'max-cleared-level':{const c=f.cycle??1;if(!Number.isInteger(c)||c<1)return undefined;return Math.max(0,(c===1?d.maxL:d.cyc?.[c]?.maxL??1)-1);}
         case 'ended-cycles':return endedCycles(d);
+        case 'total-stars':return totalStars(d);
         case 'village-day':return d.town.day;
         case 'village-stage':return townStage(d);
         case 'bond-points':return key&&own(d.mates,key)?d.bond[key]?.p??0:undefined;

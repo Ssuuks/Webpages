@@ -384,24 +384,25 @@ export function openEggs(pets, n, rnd = Math.random) {
    강화가 아니라 맞바꿈이다 — 어느 탄종이든 전체 승률은 보통탄과 비슷하고 잘 맞는 상황이 다르다(tools/ammobench.mjs).
    dmg: 한 발 피해 배수, range: 사거리(m, 없으면 기본 30), pierce: 좀비를 맞힌 뒤 바로 뒤 좀비 하나에 주는 몫,
    splash·r: 좀비에 맞으면 둘레 r(m)의 다른 좀비에 주는 몫, slow·T: 맞은 좀비가 T초 동안 느려지는 몫(보스는 안 느려진다) */
-/* 특수 탄종은 2장 이야기에서 으뜸이 만들며 열린다(2026-12-22 사용자 결정). 별 문턱은 그 판까지 별을 모두 모아도 닿지 않게 50 단위로 잡아
-   소개 장면보다 먼저 열리지 않는다: 속사 L20 · 빙결 L30 · 작렬 L60 · 전격 L75. 별이 모자라도 그 판을 이기면 열린다(c02WorldUnlocks) */
+/* 특수 탄종은 2장 이야기에서 으뜸이 만들며 열린다(2026-12-22 사용자 결정). 1·2장에서 모은 별이 문턱을 넘고 그 판(속사 L20 · 빙결 L30 ·
+   작렬 L60 · 전격 L75)을 이긴 뒤 마을에 오면 소개 장면과 함께 열린다(c02AmmoEvent · ammoEventReady). 문턱은 1장 만점 345보다 커서 2장에서만 열린다 */
 export const AMMO = {
   pierce: { name: '관통탄', stars: 0, ...AMMO_NUM.pierce, color: '#F4F7FF' },
-  burst: { name: '작렬탄', stars: 550, ...AMMO_NUM.burst, color: '#FFB347' },
-  rapid: { name: '속사탄', stars: 450, ...AMMO_NUM.rapid, color: '#FFE38A' },
-  frost: { name: '빙결탄', stars: 500, ...AMMO_NUM.frost, color: '#8FD3FF' },
+  burst: { name: '작렬탄', stars: 450, ...AMMO_NUM.burst, color: '#FFB347' },
+  rapid: { name: '속사탄', stars: 350, ...AMMO_NUM.rapid, color: '#FFE38A' },
+  frost: { name: '빙결탄', stars: 400, ...AMMO_NUM.frost, color: '#8FD3FF' },
   // 24절 새 탄(개편 판 무한모드만 — b2): 출격 탄종 화면에는 '무한모드 전용'으로, 캠페인 출격에는 안 든다(보통탄으로). 효과는 fx2Val
-  shock: { name: '전격탄', stars: 600, ...AMMO_NUM.shock, color: '#D6CCFF', b2: true },
+  shock: { name: '전격탄', stars: 500, ...AMMO_NUM.shock, color: '#D6CCFF', b2: true },
   acid: { name: '부식탄', stars: 0, ...AMMO_NUM.acid, color: '#9BE36B', b2: true },
-  cure: { name: '치료탄', stars: 190, ...AMMO_NUM.cure, color: '#FF8FB8', b2: true },   // 58절: Lv1 확률 4 → 10%
+  // 저장된 권리 id는 cure지만 실제로 나가는 탄은 소멸탄이다(#336) — 이름·설명도 소멸탄으로 쓴다
+  cure: { name: '소멸탄', stars: 190, ...AMMO_NUM.cure, color: '#FF8FB8', b2: true },   // 58절: Lv1 확률 4 → 10%
 };
 /* 소개 글(좋은 점 · 대신 잃는 점)은 수치에서 만든다 — 수치를 고치면 글도 따라간다 */
 const apc = (x) => Math.round(x * 100);
 export function ammoText(id) {
   const A = AMMO[id];
   if (!A) return { good: '기본 총알', bad: '' };
-  if (A.b2) return { good: A.chain ? '맞은 좀비에서 옆 좀비로 번개가 튀어요(무한모드 전용)' : A.acid ? '계속 피해를 줘요 · 벽·보스에 강해요(무한모드 전용)' : '잡은 좀비 일부가 사람으로 돌아와 병력이 늘어요(무한모드 전용)', bad: '' };
+  if (A.b2) return { good: A.chain ? '맞은 좀비에서 옆 좀비로 번개가 튀어요(무한모드 전용)' : A.acid ? '계속 피해를 줘요 · 벽·보스에 강해요(무한모드 전용)' : '체력 10% 이하인 일반 적을 바로 처치해요(무한모드 전용)', bad: '' };
   const good = A.pierce ? `좀비를 뚫고 뒤의 좀비 하나에 ${apc(A.pierce)}% 더`
     : A.splash ? `좀비에 맞으면 둘레 ${A.r}m에 ${apc(A.splash)}% 더`
       : A.slow ? `맞은 좀비가 ${A.T}초 동안 ${apc(A.slow)}% 느려져요`
@@ -788,8 +789,8 @@ export function fx2Val(id, lv) {
   const boss = l >= 3 ? r3(1 + 0.3 * a) : 1, heat = evo ? r3(1 + 0.5 * a + OVER.rapid.heat * over) : 1;
   return { dmg, rate: r3(rate), boss, heat, over: r3(over), pow: r3(dmg * rate * (1 + (boss - 1) * 0.2) * (1 + (heat - 1) * 0.4)), evo, evo2, a };
 }
-export const FX_EVO = { pierce: '가속 관통', burst: '유폭', rapid: '과열', frost: '번지는 얼음', shock: '전도', acid: '녹아내림', cure: '집단 치료' };
-export const FX_EVO2 = { pierce: '벽 너머 관통', burst: '큰 유폭', rapid: '쌍갈래 과열', frost: '얼어붙는 얼음', shock: '뇌운', acid: '산성 웅덩이', cure: '구조대' };
+export const FX_EVO = { pierce: '가속 관통', burst: '유폭', rapid: '과열', frost: '번지는 얼음', shock: '전도', acid: '녹아내림', cure: '연쇄 소멸' };
+export const FX_EVO2 = { pierce: '벽 너머 관통', burst: '큰 유폭', rapid: '쌍갈래 과열', frost: '얼어붙는 얼음', shock: '뇌운', acid: '산성 웅덩이', cure: '큰 소멸' };
 const FX_EVO2_TEXT = { pierce: '벽을 뚫고 벽 뒤 좀비도 맞아요', burst: `거구 · 정예가 죽으면 드럼통처럼 터져요(${OBSTACLES.drum.r}m)`, rapid: '과열 중 총알이 둘로 갈라져요', frost: `느려진 채 ${FX_FREEZE.after}초가 지나면 ${FX_FREEZE.T}초 얼어붙어요(보스 제외)`,
   shock: `${FX_NEW.shock.boltCd}초마다 가장 촘촘한 무리에 벼락(총알 1초 피해만큼)`, acid: `무너진 벽·죽은 거구 자리에 ${FX_NEW.acid.poolT}초 동안 부식 지대`, cure: '치료 몫 ×1.5 · 구간 상한 ×1.5' };
 export function fx2Text(id, lv) { return fx2Base(id, lv) + (fx2Val(id, lv).evo2 ? ` · ${FX_EVO2_TEXT[id]}` : ''); }
@@ -910,8 +911,8 @@ export const ENH = {
     legend: { name: '전염', r: 3, text: () => `부식된 좀비가 죽으면 둘레 ${ENH.acid.legend.r}m 좀비에게 부식이 그대로 옮아요` },
   },
   cure: {
-    rare: { name: '백신', n: 2, text: (k, k0) => `거구·정예를 잡으면 치료 몫 ${ka((x) => `×${r2(ENH.cure.rare.n * x)}`, k, k0)} 더` },
-    legend: { name: '영웅의 귀환', v: 0.05, text: () => `치료로 병사가 돌아올 때마다 영웅 게이지 +${apc(ENH.cure.legend.v)}%` },
+    rare: { name: '연쇄 소멸', n: 2, text: (k, k0) => `거구·정예를 잡으면 치료 몫 ${ka((x) => `×${r2(ENH.cure.rare.n * x)}`, k, k0)} 더` },
+    legend: { name: '큰 소멸', v: 0.05, text: () => `치료로 병사가 돌아올 때마다 영웅 게이지 +${apc(ENH.cure.legend.v)}%` },
   },
   rifle: {   // 총 강화(21.9) — 총 Lv 카드가 희귀·전설이면
     rare: { name: '확장 탄창', v: 1.15, text: () => '기관단총 연사 속도 +15%' },
@@ -958,7 +959,7 @@ Object.assign(COMBOS, {
   // 24절 새 짝(특수병 셋이 둘째 짝을 받는다)
   shockRocket: { need: ['shock', 'rocket'], name: '폭풍 포격', g2: true, text: () => `로켓 폭발 안의 좀비(${COMBO_V2.shockRocket}마리까지)마다 사슬이 한 번씩 튀어요` },
   acidSniper: { need: ['acid', 'sniper'], name: '녹이는 저격', g2: true, text: () => `저격이 대상에 쌓인 부식의 ${apc(COMBO_V2.acidSniper)}%를 한 번에 터뜨려요` },
-  cureMedic: { need: ['cure', 'medic'], name: '야전 병원', v: 0.5, g2: true, text: () => `치료 확률 ×${1 + COMBO_V2.cureMedic}` },
+  cureMedic: { need: ['cure', 'medic'], name: '야전 병원', v: 0.5, g2: true, text: () => '의무병의 엄호로 접촉 손실을 줄여요' },
 });
 /* 개편 판의 시너지 = 짝 넷(탄 ↔ 특수병 — ENDGAME.md 18.3) + 영웅 짝(긴 나팔 그대로). 앞 단계 판은 COMBO_IDS 여섯 */
 export const COMBO_IDS2 = ['pierceSniper', 'rapidRocket', 'burstFlame', 'frostMedic', 'rapidMungchi', 'shockRocket', 'acidSniper', 'cureMedic'];

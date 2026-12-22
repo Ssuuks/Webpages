@@ -8,6 +8,8 @@ const afterStage = (stage, s) => ({...s,afterStage:stage});
 // Small town talk or a first-use reaction: plays after that stage, and is dropped once the region is over.
 // Later scenes never depend on it, so an older save is not flooded with missed talk.
 const daily = (stage, s) => ({...afterStage(stage,s),optional:true});
+// Opens an ammo type. Plays in the village once its stars are collected and that stage is behind; the scene itself is the unlock.
+const starEvent = (stage, opens, s) => ({...afterStage(stage,s),opens});
 const region = (title,mapId,count,rewardCandidates,scenes) => ({title,mapId,provisionalStageCount:count,rewardCandidates,scenes});
 // Reward: [id, label, stage in region]. Without a stage it opens when the region is cleared.
 export const C02_VN_PLAN = {
@@ -64,7 +66,7 @@ export const C02_VN_PLAN = {
     daily(3,castScene('click','br_click_settle','우리 동네 좋다','safeReturn','br_click_discover','town-plaza',[
       authored(0,'narr'), authored(1,'click'), authored(4,'narr'), authored(5,'click'),
     ])),
-    afterStage(5,castScene('eutteum','br_eutteum_progress_c2_01','으뜸의 속사탄','safeReturn','br_click_discover','town-hq',[
+    starEvent(5,'rapid',castScene('eutteum','br_eutteum_progress_c2_01','으뜸의 속사탄','safeReturn','br_click_discover','town-hq',[
       authored(1,'eutteum'), authored(2,'mungchi'), authored(3,'eutteum'),
     ])),
     scene('dawn2_2','대답이 돌아오는 점호','postClear','br_click_discover','p02-watchtower',[
@@ -88,7 +90,7 @@ export const C02_VN_PLAN = {
       f('- **파견 첫 접수.**',3,'cat'), f('- **파견 첫 접수.**',4,'sprite'),
       f('- **파견 첫 접수.**',5,'mungchi'), f('- **파견 첫 접수.**',6,'cat'),
     ])),
-    afterStage(5,castScene('eutteum','br_eutteum_progress_c2_02','으뜸의 빙결탄','safeReturn','dawn2_2','town-hq',[
+    starEvent(5,'frost',castScene('eutteum','br_eutteum_progress_c2_02','으뜸의 빙결탄','safeReturn','dawn2_2','town-hq',[
       authored(0,'eutteum'), authored(2,'nabi'), authored(3,'eutteum'),
     ])),
     daily(10,scene('c02p03_relics','그건 돌이에요','safeReturn','dawn2_2','town-hq',[
@@ -150,7 +152,7 @@ export const C02_VN_PLAN = {
       f('**출격 전 · 마을.**',0,'cat'), f('**출격 전 · 마을.**',1,'click'), f('**출격 전 · 마을.**',2,'cat'),
       f('**출격 전 · 마을.**',3,'click'), f('**출격 전 · 마을.**',4,'cat'),
     ]),
-    afterStage(5,castScene('eutteum','br_eutteum_progress_c2_05','으뜸의 작렬탄','safeReturn','c02p04_evidence','town-hq',[
+    starEvent(5,'burst',castScene('eutteum','br_eutteum_progress_c2_05','으뜸의 작렬탄','safeReturn','c02p04_evidence','town-hq',[
       authored(0,'eutteum'), authored(1,'newt'), authored(2,'eutteum'),
     ])),
     daily(10,castScene('cat','br_cat_daily_19','회의를 만드는 회의','safeReturn','c02p04_evidence','town-hq',[
@@ -201,11 +203,11 @@ export const C02_VN_PLAN = {
       f('6. 딸깍 ',0,'click'), f('6. 딸깍 ',1,'mungchi'),
     ])),
     // 촌장 고백과 마지막 퍼레이드 사이의 숨 고르기. 지역 n번째 판을 이긴 뒤 재생한다.
-    afterStage(5,castScene('eutteum','br_eutteum_progress_c2_03','으뜸의 전격탄','safeReturn','chief56','town-hq',[
+    starEvent(5,'shock',castScene('eutteum','br_eutteum_progress_c2_03','으뜸의 전격탄','safeReturn','chief56','town-hq',[
       authored(0,'eutteum'), authored(1,'mungchi'), authored(2,'fox'),
       authored(3,'narr','black'), authored(4,'eutteum'), authored(5,'mungchi'),
     ])),
-    afterStage(10,scene('c02p05_research','으뜸의 연구소','safeReturn','br_eutteum_progress_c2_03','town-hq',[
+    afterStage(10,scene('c02p05_research','으뜸의 연구소','safeReturn','chief56','town-hq',[
       f('- **연구소.** 으뜸: “연구소까지',0,'eutteum'),
       f('- **연구소.** 으뜸: “연구소까지',1,'eutteum'),
       f('- **연구소.** 으뜸: “연구소까지',2,'sprite'),

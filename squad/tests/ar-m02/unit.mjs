@@ -123,10 +123,13 @@ test('loadout projection with level stats, thresholds, arsenal, and endless-only
   const s=structuredClone(owned());s.deck={lead:m,support:[fox]};s.members[m]={level:7,star:5,resonance:2};s.members[fox].star=3;
   s.upgrades.start=2;s.upgrades.fire=5;s.upgrades.coin=1;s.finals.coin=2;
   const f={...late,stars:0,cycle2MaxLevel:21};
+  // Star ammo opens with its village scene; stars alone do not.
+  const open={...f,stars:600,scenesSeen:['narrative-scene:br_eutteum_progress_c2_03']};
   assert.equal(projectLoadout(catalog,s,f,{mode:'campaign',level:2}).hero,null);
-  const a=must(doIt(s,{...f,stars:600},mk('set-ammo','roster-ammo:shock',{mode:'endless'})));
+  const a=must(doIt(s,open,mk('set-ammo','roster-ammo:shock',{mode:'endless'})));
+  assert.equal(doIt(s,{...f,stars:600},mk('set-ammo','roster-ammo:shock',{mode:'endless'})).code,'LOCKED');
   assert.equal(doIt(s,f,mk('set-ammo','roster-ammo:shock',{mode:'campaign'})).code,'LOCKED');
-  const e=projectLoadout(catalog,a.roster,{...f,stars:600},{mode:'endless'});
+  const e=projectLoadout(catalog,a.roster,open,{mode:'endless'});
   assert.deepEqual(e.deck,[m,fox]);assert.equal(e.hero.kitId,'lead-kit:mungchi');
   assert.equal(e.hero.startingChargeFloor,0.5);assert.equal(e.hero.cooldownMultiplier,0.85);
   assert.equal(e.supports[0].level,6);assert.equal(e.start,16);assert.equal(e.fire,5);

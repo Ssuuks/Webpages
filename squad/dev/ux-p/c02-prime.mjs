@@ -44,6 +44,8 @@ for(const cycle of [1,2]){
     const result=ok(await app.settle({runId,source:'campaign',payload:{type:'campaign',facts,ctx:campaignCtx}}));
     if(result.value.stars!==3)throw Error('missing stars '+L);
     if(cycle===2||L===15)await scenes({kind:'after'});
+    // Leave the L75 star event for the smoke test to play on screen.
+    if(cycle===2&&L!==74)await scenes({kind:'event',event:'town-visit'});
   }
   await scenes({kind:'ending',cycle});
   await send({type:'campaign.ending',cycle});

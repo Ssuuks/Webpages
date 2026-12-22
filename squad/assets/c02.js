@@ -21,6 +21,11 @@ export const c02RewardLevel=id=>{
 };
 export const c02RewardUnlocked=(id,maxLevel)=>C02_REGIONS.some(r=>r.rewardCandidates?.some(x=>x.id===id&&maxLevel>rewardLevel(r,x)));
 export const c02AmmoRegion=id=>C02_REGIONS.find(r=>rosterAmmo.has(id)&&r.rewardCandidates?.some(reward=>reward.id===id));
+// The village scene that opens this ammo, when it is a star reward rather than a stage reward.
+export const c02AmmoEvent=id=>{
+  const scene=c02AmmoRegion(id)?.rewardCandidates.find(x=>x.id===id).scene;
+  return scene?'narrative-scene:'+scene:null;
+};
 export const c02AmmoUnlocked=(id,maxLevel)=>rosterAmmo.has(id)&&c02RewardUnlocked(id,maxLevel);
 export function c02WorldUnlocks(maxLevel){
   const out={slots:0,unl:0,ammo:[]};
@@ -28,7 +33,7 @@ export function c02WorldUnlocks(maxLevel){
     for(const reward of r.rewardCandidates??[]){
       if(maxLevel<=rewardLevel(r,reward))continue;
       const {id}=reward;
-      if(rosterAmmo.has(id))out.ammo.push(id);
+      if(rosterAmmo.has(id)&&!reward.scene)out.ammo.push(id);
       if(id==='slot2')out.slots=Math.max(out.slots,2);
       if(id==='slot3')out.slots=Math.max(out.slots,3);
       if(id==='relics')out.unl=Math.max(out.unl,3);

@@ -3142,9 +3142,9 @@ test('펫의 세기(합격 기준): 만렙 펫의 승률 오름폭은 화력 강
 });
 
 /* ---------- 탄종(ARSENAL.md 3절 '별 무기고') ---------- */
-test('탄종: 관통탄은 C2-P01, 그 외는 별 문턱, 보통탄 상태·해시 유지', () => {
-  assert.deepEqual(R.AMMO_IDS.filter(id=>id!=='pierce').map(id=>R.AMMO[id].stars), [550, 450, 500]);   // 2장 소개 판까지의 만점
-  assert.ok(!R.ammoOpen('pierce', 999) && !R.ammoOpen('burst', 549) && R.ammoOpen('burst', 550) && !R.ammoOpen('nope', 999));
+test('탄종: 관통탄은 C2-P01, 속사·빙결·작렬은 별과 마을 장면, 보통탄 상태·해시 유지', () => {
+  assert.deepEqual(R.AMMO_IDS.filter(id=>id!=='pierce').map(id=>R.AMMO[id].stars), [450, 350, 400]);   // 1장 만점(345)보다 크다
+  assert.ok(!R.ammoOpen('pierce', 999) && !R.ammoOpen('burst', 449) && R.ammoOpen('burst', 450) && !R.ammoOpen('nope', 999));
   const beforeC2=S.defaults();beforeC2.maxL=116;
   assert.equal(S.ammoOpenOf(beforeC2,'pierce'),false);
   assert.equal(S.ammoOpenOf({...beforeC2,cycle:2},'pierce'),true);

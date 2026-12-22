@@ -381,9 +381,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1292,
-            1293,
-            1294
+            1294,
+            1295,
+            1296
           ]
         },
         "frames": [
@@ -877,7 +877,8 @@ export const C02_PREVIEW_REGIONS = [
         "id": "rapid",
         "label": "속사탄",
         "status": "pending",
-        "afterStage": 5
+        "afterStage": 5,
+        "scene": "br_eutteum_progress_c2_01"
       }
     ],
     "scenes": [
@@ -889,7 +890,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1315
+            1317
           ]
         },
         "frames": [
@@ -1035,6 +1036,7 @@ export const C02_PREVIEW_REGIONS = [
         "title": "으뜸의 속사탄",
         "phase": "safeReturn",
         "afterStage": 5,
+        "opens": "rapid",
         "after": "br_click_discover",
         "source": {
           "path": "work/base-remaster/cast/eutteum.md",
@@ -1123,9 +1125,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1327,
-            1331,
-            1332
+            1329,
+            1333,
+            1334
           ]
         },
         "frames": [
@@ -1219,7 +1221,8 @@ export const C02_PREVIEW_REGIONS = [
         "id": "frost",
         "label": "빙결탄",
         "status": "pending",
-        "afterStage": 5
+        "afterStage": 5,
+        "scene": "br_eutteum_progress_c2_02"
       },
       {
         "id": "relics",
@@ -1237,7 +1240,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1347
+            1349
           ]
         },
         "frames": [
@@ -1295,7 +1298,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1363
+            1365
           ]
         },
         "frames": [
@@ -1446,6 +1449,7 @@ export const C02_PREVIEW_REGIONS = [
         "title": "으뜸의 빙결탄",
         "phase": "safeReturn",
         "afterStage": 5,
+        "opens": "frost",
         "after": "dawn2_2",
         "source": {
           "path": "work/base-remaster/cast/eutteum.md",
@@ -1550,7 +1554,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1364
+            1366
           ]
         },
         "frames": [
@@ -1634,7 +1638,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1351
+            1353
           ]
         },
         "frames": [
@@ -1676,10 +1680,10 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1353,
             1355,
             1357,
-            1359
+            1359,
+            1361
           ]
         },
         "frames": [
@@ -1970,14 +1974,14 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1374,
-            1375,
             1376,
             1377,
             1378,
             1379,
             1380,
-            1381
+            1381,
+            1382,
+            1383
           ]
         },
         "frames": [
@@ -2402,7 +2406,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1430
+            1432
           ]
         },
         "frames": [
@@ -2472,8 +2476,6 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1385,
-            1386,
             1387,
             1388,
             1389,
@@ -2481,10 +2483,12 @@ export const C02_PREVIEW_REGIONS = [
             1391,
             1392,
             1393,
+            1394,
             1395,
-            1396,
             1397,
-            1398
+            1398,
+            1399,
+            1400
           ]
         },
         "frames": [
@@ -2792,17 +2796,17 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1402,
-            1403,
             1404,
-            1410,
-            1411,
+            1405,
+            1406,
             1412,
             1413,
             1414,
             1415,
-            1419,
-            1420
+            1416,
+            1417,
+            1421,
+            1422
           ]
         },
         "frames": [
@@ -3037,7 +3041,8 @@ export const C02_PREVIEW_REGIONS = [
         "id": "burst",
         "label": "작렬탄",
         "status": "pending",
-        "afterStage": 5
+        "afterStage": 5,
+        "scene": "br_eutteum_progress_c2_05"
       },
       {
         "id": "mortar",
@@ -3054,7 +3059,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1440
+            1442
           ]
         },
         "frames": [
@@ -3163,6 +3168,7 @@ export const C02_PREVIEW_REGIONS = [
         "title": "으뜸의 작렬탄",
         "phase": "safeReturn",
         "afterStage": 5,
+        "opens": "burst",
         "after": "c02p04_evidence",
         "source": {
           "path": "work/base-remaster/cast/eutteum.md",
@@ -3351,7 +3357,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1442
+            1444
           ]
         },
         "frames": [
@@ -3484,8 +3490,8 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1444,
-            1446
+            1446,
+            1448
           ]
         },
         "frames": [
@@ -3639,13 +3645,11 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1452,
-            1453,
             1454,
             1455,
             1456,
+            1457,
             1458,
-            1459,
             1460,
             1461,
             1462,
@@ -3653,7 +3657,9 @@ export const C02_PREVIEW_REGIONS = [
             1464,
             1465,
             1466,
-            1467
+            1467,
+            1468,
+            1469
           ]
         },
         "frames": [
@@ -4038,8 +4044,6 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1471,
-            1472,
             1473,
             1474,
             1475,
@@ -4047,7 +4051,9 @@ export const C02_PREVIEW_REGIONS = [
             1477,
             1478,
             1479,
-            1480
+            1480,
+            1481,
+            1482
           ]
         },
         "frames": [
@@ -4282,7 +4288,8 @@ export const C02_PREVIEW_REGIONS = [
         "id": "shock",
         "label": "전격탄",
         "status": "pending",
-        "afterStage": 5
+        "afterStage": 5,
+        "scene": "br_eutteum_progress_c2_03"
       },
       {
         "id": "research",
@@ -4326,11 +4333,11 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1525,
-            1526,
             1527,
+            1528,
             1529,
-            1530
+            1531,
+            1532
           ]
         },
         "frames": [
@@ -4481,6 +4488,7 @@ export const C02_PREVIEW_REGIONS = [
         "title": "으뜸의 전격탄",
         "phase": "safeReturn",
         "afterStage": 5,
+        "opens": "shock",
         "after": "chief56",
         "source": {
           "path": "work/base-remaster/cast/eutteum.md",
@@ -4636,11 +4644,11 @@ export const C02_PREVIEW_REGIONS = [
         "title": "으뜸의 연구소",
         "phase": "safeReturn",
         "afterStage": 10,
-        "after": "br_eutteum_progress_c2_03",
+        "after": "chief56",
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1514
+            1516
           ]
         },
         "frames": [
@@ -4901,11 +4909,11 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1496,
             1498,
-            1499,
             1500,
-            1501
+            1501,
+            1502,
+            1503
           ]
         },
         "frames": [
@@ -4996,15 +5004,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1540,
-            1541,
             1542,
             1543,
             1544,
             1545,
-            1505,
             1546,
-            1548
+            1547,
+            1507,
+            1548,
+            1550
           ]
         },
         "frames": [

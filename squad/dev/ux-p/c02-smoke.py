@@ -155,9 +155,12 @@ def run(browser,L):
             assert read()['lab']
         if L==75:
             assert not before['lab'] and not before['shock']
-            expect(loc('#resRewards')).to_contain_text('전격탄')
+            expect(loc('#resRewards')).to_contain_text('마을 소식')
+            assert not read()['shock']
+            tap('#resMenu')
+            advance('#btnPlay')
             assert read()['shock']
-            tap('#resPrimary')
+            tap('#btnPlay')
             advance('#cardGo:not(.off)')
             expect(loc('#cardL')).to_have_text('76')
             tap('#cardHero')

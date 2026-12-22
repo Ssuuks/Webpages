@@ -65,6 +65,7 @@ test('C02 targeted tuning changes only declared encounters and preserves donor g
   assert.equal(prepareLevel(110,1).bossHp,10596);
 });
 
+import {totalStars} from '../../assets/store.js';
 import {createProgress,levelValid} from '../../assets/domain/progress.js';
 import {planCampaignSettlement,planEnding} from '../../assets/domain/settlement.js';
 import {ammoOpenOf,chapterUnlocks} from '../../assets/store.js';
@@ -88,7 +89,7 @@ test('actual settlement owner unlocks the next C02 level, pays once and never sk
     if(L===44)assert.equal(ammoOpenOf(result.progress,'acid'),false);
     if(L===45)assert.equal(ammoOpenOf(result.progress,'acid'),true);
     if(L===50)assert.equal(chapterUnlocks(result.progress).slots,3);
-    if(L>=70)assert.equal(chapterUnlocks(result.progress).ammo.includes('shock'),L>=75);
+    assert.deepEqual(chapterUnlocks(result.progress).ammo,L>=45?['acid']:[]);
     p=result.progress;
   }
   assert.equal(levelValid(p,2,91),false);
@@ -164,4 +165,18 @@ test('C02 completion ranks above arriving at L90 without admitting a third campa
   assert.equal(levelValid(p,3,1),false);
   assert.equal(reduceProgress(p,{type:'select-cycle',cycle:3}).ok,false);
   assert.equal(reduceProgress(p,{type:'select-cycle',cycle:1}).ok,true);
+});
+
+test('a stage keeps only its best star record: at most three, and replays add only the improvement',()=>{
+  let p=structuredClone(createProgress()),n=0;
+  p.maxL=116;p.endSeen=1;p.cycle=2;
+  const play=(L,end,cycle=2)=>{const r=planCampaignSettlement(p,campaignFacts('star-'+(++n),{L,cycle,end,peak:500}),{...campaignCtx,receipt:false});assert.equal(r.ok,true);p=r.progress;return [r.result.stars,r.result.newStars,totalStars(p)];};
+  const low=[1,5,10,20,30,40].find(end=>planCampaignSettlement(p,campaignFacts('probe-'+end,{L:1,cycle:2,end,peak:500}),{...campaignCtx,receipt:false}).result.stars===1);
+  assert.deepEqual(play(1,low),[1,1,1]);
+  assert.deepEqual(play(1,low),[1,0,1],'the same record adds nothing');
+  assert.deepEqual(play(1,500),[3,2,3],'a better record adds only the difference');
+  for(let i=0;i<5;i++)assert.deepEqual(play(1,500),[3,0,3]);
+  assert.deepEqual(play(1,low),[1,0,3],'a worse replay never lowers the record');
+  assert.deepEqual(play(2,500),[3,3,6]);
+  assert.deepEqual(play(1,500,1),[3,3,9],'chapter one keeps its own record');
 });
