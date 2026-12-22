@@ -277,7 +277,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "바로 그 자리에 틈이 있었다.",
             "visual": {
-              "background": "p06-plaza"
+              "background": "c02-p06-rift"
             }
           },
           {
@@ -364,7 +364,7 @@ export const C02_PREVIEW_REGIONS = [
               }
             ],
             "visual": {
-              "background": "p06-plaza"
+              "background": "c02-p06-rift"
             }
           },
           {
@@ -758,7 +758,8 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "그 자리에 사람이 누워 있었다.",
             "visual": {
-              "background": "p01-shuttle"
+              "background": "p01-shuttle",
+              "cg": "c02-p01-driver-rescue"
             }
           },
           {
@@ -840,7 +841,8 @@ export const C02_PREVIEW_REGIONS = [
             "who": "urak",
             "text": "……다 탔어? 사람들 말이야.",
             "visual": {
-              "background": "p01-shuttle"
+              "background": "p01-shuttle",
+              "cg": "c02-p01-driver-rescue"
             }
           },
           {
@@ -861,7 +863,8 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "기사님은 다른 사람부터 보내려고 했다.",
             "visual": {
-              "background": "p01-shuttle"
+              "background": "p01-shuttle",
+              "cg": "c02-p01-driver-rescue"
             }
           },
           {
@@ -988,7 +991,14 @@ export const C02_PREVIEW_REGIONS = [
             "who": "urak",
             "text": "곱빼기 달란 말도 안 했는데.",
             "visual": {
-              "background": "town-plaza"
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "urak",
+                  "art": "fullbody.urak.vn.human",
+                  "slot": "center"
+                }
+              ]
             }
           },
           {
@@ -1009,7 +1019,14 @@ export const C02_PREVIEW_REGIONS = [
             "who": "urak",
             "text": "계산은 다음에……",
             "visual": {
-              "background": "town-plaza"
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "urak",
+                  "art": "fullbody.urak.vn.human",
+                  "slot": "center"
+                }
+              ]
             }
           },
           {
@@ -1031,7 +1048,14 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "기사님이 빈 그릇을 두 손으로 내밀었다.",
             "visual": {
-              "background": "town-plaza"
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "urak",
+                  "art": "fullbody.urak.vn.human",
+                  "slot": "center"
+                }
+              ]
             }
           }
         ]
@@ -1636,7 +1660,8 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.",
             "visual": {
-              "background": "p02-watchtower"
+              "background": "p02-watchtower",
+              "cg": "c02-p02-captain-relief"
             }
           },
           {
@@ -1689,7 +1714,8 @@ export const C02_PREVIEW_REGIONS = [
             "who": "bingsu",
             "text": "……많이 기다렸지. 미안하다.",
             "visual": {
-              "background": "p02-watchtower"
+              "background": "p02-watchtower",
+              "cg": "c02-p02-captain-relief"
             }
           },
           {
@@ -1787,7 +1813,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "보건소 침대에 눕혔다.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-infirmary",
               "actors": [
                 {
                   "who": "bori",
@@ -1801,7 +1827,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "bori",
             "text": "오래 쉬셔야 해요. 이제부터는 제가 교대할게요.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-infirmary",
               "actors": [
                 {
                   "who": "bori",
@@ -2552,20 +2578,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "보리가 이슬 옆에 앉았다.",
             "visual": {
               "background": "p04-memorial",
-              "actors": [
-                {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "left",
-                  "expression": "sad"
-                },
-                {
-                  "who": "bori",
-                  "art": "bori",
-                  "slot": "right",
-                  "expression": "sad"
-                }
-              ]
+              "cg": "c02-p03-sister-memorial"
             }
           },
           {
@@ -6072,7 +6085,8 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "수레 쪽을 봤다.",
             "visual": {
-              "background": "p06-entrance"
+              "background": "p06-entrance",
+              "cg": "c02-p06-last-parade"
             }
           },
           {
@@ -6319,14 +6333,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "곰곰이 탈이 그 옆에 섰다.",
             "visual": {
               "background": "p06-reopened",
-              "actors": [
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "center",
-                  "expression": "signature"
-                }
-              ]
+              "cg": "c02-p06-farewell"
             }
           },
           {
@@ -6334,14 +6341,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "둘만의 마지막 퍼레이드가 빈 거리를 한 바퀴 돌았다.",
             "visual": {
               "background": "p06-reopened",
-              "actors": [
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "center",
-                  "expression": "happy"
-                }
-              ]
+              "cg": "c02-p06-farewell"
             }
           },
           {
@@ -6419,7 +6419,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "mungchi",
             "text": "이제 너만 오면 돼.",
             "visual": {
-              "background": "p06-reopened",
+              "background": "c02-p06-exit-morning",
               "actors": [
                 {
                   "who": "mungchi",
@@ -6434,7 +6434,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "뭉치와 나란히 출구를 나섰다.",
             "visual": {
-              "background": "p06-reopened",
+              "background": "c02-p06-exit-morning",
               "actors": [
                 {
                   "who": "mungchi",
@@ -6449,7 +6449,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "밖에서 동료들이 기다리고 있었다.",
             "visual": {
-              "background": "p06-reopened",
+              "background": "c02-p06-exit-morning",
               "actors": [
                 {
                   "who": "penguin",
@@ -6468,7 +6468,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "penguin",
             "text": "전원 나왔습니다! 빠진 사람 없습니다, 오버!",
             "visual": {
-              "background": "p06-reopened",
+              "background": "c02-p06-exit-morning",
               "actors": [
                 {
                   "who": "penguin",
@@ -6488,7 +6488,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "bori",
             "text": "지휘관님, 손이 차요. 이리 오세요.",
             "visual": {
-              "background": "p06-reopened",
+              "background": "c02-p06-exit-morning",
               "actors": [
                 {
                   "who": "penguin",
@@ -6507,7 +6507,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "fox",
             "text": "고생했어요. 이제 같이 가요.",
             "visual": {
-              "background": "p06-reopened",
+              "background": "c02-p06-exit-morning",
               "actors": [
                 {
                   "who": "nabi",

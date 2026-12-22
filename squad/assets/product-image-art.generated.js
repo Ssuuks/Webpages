@@ -372,7 +372,16 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.assets.town.v2": "./assets/town/town-b-v2.webp",
   "product.assets.town.v3": "./assets/town/town-b-v3.webp",
   "product.assets.town.v4": "./assets/town/town-b-v4.webp",
-  "product.assets.town.story-p04-memorial-clean": "./assets/town/story-p04-memorial-clean.webp"
+  "product.assets.town.story-p04-memorial-clean": "./assets/town/story-p04-memorial-clean.webp",
+  "product.art-concepts.br-character.urak.urak-fullbody-human-v01-transparent": "./art-concepts/br-character/urak/urak-fullbody-human-v01-transparent.png",
+  "product.assets.town.story-c02-p01-driver-rescue": "./assets/town/story-c02-p01-driver-rescue.webp",
+  "product.assets.town.story-c02-p02-captain-relief": "./assets/town/story-c02-p02-captain-relief.webp",
+  "product.assets.town.story-town-infirmary": "./assets/town/story-town-infirmary.webp",
+  "product.assets.town.story-c02-p06-rift": "./assets/town/story-c02-p06-rift.webp",
+  "product.assets.town.story-c02-p03-sister-memorial": "./assets/town/story-c02-p03-sister-memorial.webp",
+  "product.assets.town.story-c02-p06-last-parade": "./assets/town/story-c02-p06-last-parade.webp",
+  "product.assets.town.story-c02-p06-farewell": "./assets/town/story-c02-p06-farewell.webp",
+  "product.assets.town.story-c02-p06-exit-morning": "./assets/town/story-c02-p06-exit-morning.webp"
 });
 const byPath = new Set(Object.values(PRODUCT_IMAGE_ROLES));
 export function productImage(id) {
