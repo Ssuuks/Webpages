@@ -72,6 +72,8 @@ export function bossChargePose(motion, boss, now) {
     squash:t < 1 ? 1 : 1 - .14*Math.max(0, 1-4*settle)};
 }
 
+// 표시 전용: 병력이 많을수록 한 발의 무게를 크게 보여 준다(10명 0.2 → 약 3,000명 1). 피해 계산과 무관.
+export const hitForce=n=>Math.max(.2,Math.min(1,.2+.8*(Math.log10(Math.max(10,n))-1)/2.5));
 export function syncCampaignView(screen, session, {events=false}={}) {
   const p=session.view(), q=screen.squad, lastZ=q.z, oldPhase=screen.phase, oldTick=screen.tick;
   const oldSp=q.sp, oldBoss=screen.boss, oldBullets=screen.bullets, oldTelegraphs=screen.newTelegraphs;
@@ -94,8 +96,11 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     const c=screen.rows[g.row]?.cells[g.cell];
     if(c)c.v=Math.floor(g.value-(p.drain[g.row+':'+g.cell]??0)+1e-9);
   }
-  screen.foes=p.foes.map(o=>{const id=tail(o.def);return {id:o.id,kind:normal.has(id)?id:'grunt',
-    ...(normal.has(id)?{}:{elite:id}),...(id==='mole'?{up:!o.burrowed}:{}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:-9,seed:o.id};});
+  // 연속한 한 틱에서 체력이 줄었을 때만 맞은 것으로 본다(이어하기·되감기에서는 만들지 않는다)
+  const liveStep=events&&p.tick===oldTick+1;
+  const oldFoes=new Map((screen.foes??[]).map(f=>[f.id,f])); let foeHits=0;
+  screen.foes=p.foes.map(o=>{const id=tail(o.def), was=oldFoes.get(o.id), hurt=liveStep&&was&&o.hp<was.hp; if(hurt)foeHits++;return {id:o.id,kind:normal.has(id)?id:'grunt',
+    ...(normal.has(id)?{}:{elite:id}),...(id==='mole'?{up:!o.burrowed}:{}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:hurt?p.t:(liveStep?was?.hitT:undefined)??-9,seed:o.id};});
   screen.saws=[];screen.props=[];
   for(const o of p.field.props){
     if(o.def==='bprop:saw'){screen.saws.push({id:o.id,x:o.x,z:o.z,w:o.halfX,spd:0,dir:1,xa:o.x,xb:o.x});continue;}
@@ -162,6 +167,19 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     if(oldPhase==='arena'&&p.phase==='won'&&p.cause==='boss'&&screen.boss?.dead)
       ev.push({t:'bossDead',x:screen.boss.x,z:screen.boss.z});
     if(oldPhase!=='lost'&&p.phase==='lost')ev.push({t:'lose'});
+    if(foeHits)ev.push({t:'foeHit',n:foeHits});
+    if(p.boss&&!p.boss.down)for(const t of p.telegraphs)if(t.source==='boss'){
+      const key=(t.pat??t.kind)+':'+Math.round((t.judgeAt??t.at)*20); // 같은 예고는 한 번만
+      if(screen.warnHeard?.has(key))continue;
+      (screen.warnHeard??=new Set()).add(key);if(screen.warnHeard.size>40)screen.warnHeard=new Set([key]);
+      if((t.judgeAt??t.at)-p.t>.3)ev.push({t:'bossWarn',warn:(t.judgeAt??t.at)-p.t,kind:t.kind});
+    }
+    if(sameLiveBoss&&p.tick===oldTick+1&&p.boss.hp<oldBoss.hp){
+      const max=p.boss.maxHp||1, dmg=oldBoss.hp-p.boss.hp;
+      ev.push({t:'bossHit',x:p.boss.x,z:p.boss.z,dmg,k:hitForce(p.n)});
+      const a=Math.ceil(oldBoss.hp/max*4),b=Math.ceil(p.boss.hp/max*4);
+      if(b<a&&b>=1)ev.push({t:'bossBreak',x:p.boss.x,z:p.boss.z,left:b});
+    }
     const seenShots=new Set(oldBullets.map(b=>b.id));
     if(screen.bullets.some(b=>!seenShots.has(b.id)))ev.push({t:'shot'});
     // A new authoritative area means a successful throw; a resumed area's floor
@@ -178,6 +196,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
         screen.growthFlashUntil=p.t+0.8;
       } else if(c.kind==='pattern'&&c.ok&&Number.isInteger(c.pat)&&c.pat>=0&&p.boss&&!p.boss.down){
         screen.bossPatternFired[c.pat]=p.t+0.35;
+        ev.push({t:'bossCast',role:p.boss.patternRoles?.[c.pat]??'slam'});
         const charge=chargeMotionForCue(c,oldTelegraphs,oldBoss,screen.boss,p.t);
         if(charge) screen.bossCharge=charge;
       } else if(c.kind==='bossStagger'&&c.charge&&screen.boss&&!screen.boss.dead){
@@ -194,6 +213,8 @@ export function syncCampaignView(screen, session, {events=false}={}) {
       } else if(c.kind==='kill'&&c.def?.startsWith('bfoe:')){
         const id=tail(c.def);
         ev.push({t:'kill',kind:normal.has(id)?id:'grunt',x:c.x,z:c.z});
+      } else if(c.kind==='kill'&&c.def?.startsWith('bprop:')){
+        ev.push({t:'propBreak',def:tail(c.def)});
       } else if(c.kind==='loss'&&c.amount){
         ev.push({t:'loss',cause:c.cause,n:c.amount,x:q.x,z:q.z});
         if(!q.n)screen.cause=c.cause;

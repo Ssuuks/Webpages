@@ -1,5 +1,6 @@
 // BG3-08 provisional presentation mapping. Not a combat/ability definition.
 import {defs,draw,gunMuzzle,effectDuration} from './bg3-vfx.js';
+const frac=n=>n-Math.floor(n);
 const tail=x=>typeof x==='string'?x.split(':').at(-1):'';
 // Single presentation-only override table. Omitted fields inherit the R11 effect defaults.
 // Colors below are provisional examples, not approved character palettes.
@@ -74,17 +75,51 @@ export function spriteMuzzleOffset(sheet,frame,record,source,spec,scale=1){
   if(!m)return null;
   return {x:(m[0]+1)*scale-record.ax,y:m[1]*scale-record.ay};
 }
+// 특수병별 발사·명중 신호(표시·소리 전용). 새 특수병은 여기 한 줄만 더한다.
+export const SPECIAL_CUES=Object.freeze({
+  rocket:Object.freeze({fire:'rocketFire',hit:'rocketHit'}),
+  sniper:Object.freeze({fire:'snipeFire',hit:'snipeHit'}),
+});
 export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
   const options=(source,key,base)=>ownerVfxOptions(source,key,base,profiles);
   let seen=new Set(), born=new Map(), shots=new Map(), fx=[], hp=new Map(), lastHeal=null, lastGain=null, tick=-1;
-  const cap=48;
+  const cap=48; let lastFoes=new Map(), shotsLive=new Map(), volley=0, bodyVolleys=0, bodyTick=-99;
   function push(key,x,z,at,scale=.35,y=.65,source=null){
     if(!defs[key]||!Number.isFinite(x)||!Number.isFinite(z))return;
     if(fx.length>=cap)fx.shift();
     const opt=options(source,key,{scale,seed:Math.round(x*19+z*11)});
     fx.push({key,x,z,at,y,opt,duration:effectDuration(key,opt)});
   }
-  function reset(){seen.clear();born.clear();shots.clear();fx=[];hp.clear();lastHeal=lastGain=null;tick=-1;}
+  const shells=new Set(), cues=[];
+  // 무기마다 다른 명중: 전차탄·로켓은 폭발, 저격은 관통 섬광
+  const heavyKind=o=>o.shell?'shellHit':o.source==='special'?SPECIAL_CUES[tail(o.src?.sourceDef)]?.hit??null:null;
+  function heavyImpacts(s,gone,hurtFoes,bossHurt,now){
+    for(const o of gone){
+      const kind=heavyKind(o);if(!kind)continue;
+      const b=s.boss,onBoss=bossHurt&&Math.abs(o.x-b.x)<3.4&&Math.abs(o.z-b.z)<3.2;
+      const foe=onBoss?null:hurtFoes.find(f=>Math.abs(f.x-o.x)<1.6&&Math.abs(f.z-o.z)<2.6);
+      if(!onBoss&&!foe)continue;
+      const seed=++volley*13, key=kind==='snipeHit'?'snipeHit':'explosion', dur=kind==='snipeHit'?.30:.52;
+      if(fx.length>=cap)fx.shift();
+      if(onBoss)fx.push({key,boss:true,x:b.x,z:b.z,u:Math.max(-.5,Math.min(.5,(o.x-b.x)/2.3)),v:.42+.2*frac(seed*.755),at:now,size:kind==='shellHit'?.44:kind==='rocketHit'?.38:.40,heavy:true,opt:{seed},duration:dur});
+      else fx.push({key,x:foe.x,z:foe.z,y:.7,at:now,opt:{seed,scale:key==='explosion'?.62:1,radius:12},duration:dur});
+      cues.push({t:kind,boss:onBoss,x:onBoss?b.x:foe.x,z:onBoss?b.z:foe.z});
+    }
+  }
+  // One mark per bullet that really disappeared on the body. u: across the body, v: height (feet 0, head 1).
+  function bossImpacts(s,gone,now,k){
+    const b=s.boss, near=gone.filter(o=>!heavyKind(o)&&Math.abs(o.x-b.x)<3.4&&Math.abs(o.z-b.z)<3.2);
+    const live=fx.reduce((c,o)=>c+(o.boss&&!o.heavy?1:0),0), want=Math.min(near.length||(gone.some(heavyKind)?0:1),k<.5?2:3,Math.max(0,Math.round(3+5*k)-live));
+    for(let i=0;i<want;i++){
+      const seed=++volley*7+i, hit=near[Math.floor(((i+frac(volley*.381))/want)*near.length)%Math.max(1,near.length)], r1=frac(seed*.61803), r2=frac(seed*.75488);
+      const heavy=hit&&(hit.source==='hero'||hit.source==='special');
+      const u=hit?Math.max(-.62,Math.min(.62,(hit.x-b.x)/2.3)):(r1-.5)*.9;
+      if(fx.length>=cap)fx.shift();
+      fx.push({key:'bossImpact',boss:true,x:b.x,z:b.z,u:u+(r1-.5)*.16,v:.30+.46*r2,at:now,
+        size:(.095+.125*k)*(heavy?1.5:.85+.35*r1),opt:options(hit?.src??null,'bossImpact',{seed}),duration:effectDuration('bossImpact')});
+    }
+  }
+  function reset(){shotsLive.clear();shells.clear();cues.length=0;lastFoes.clear();volley=0;bodyTick=-99;seen.clear();born.clear();shots.clear();fx=[];hp.clear();lastHeal=lastGain=null;tick=-1;}
   function consume(s,events,now){
     if(s.tick<tick)reset();
     if(s.tick===tick)return;
@@ -98,15 +133,27 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
       const k=projectileLook(b);
       if(k&&k!=='bolt'&&k!=='impactBolt'&&b.source==='hero')shots.set('hero',{at:now,key:k,seed:b.id,source:b});
       if(k&&b.source==='special'&&b.sourceOrder!=null)shots.set('sp:'+b.sourceOrder,{at:now,key:k,seed:b.id,source:b});
+      if(b.source==='body'&&s.tick-bodyTick>=3){bodyTick=s.tick;bodyVolleys++;}
       if(k&&b.source==='body')shots.set('body',{at:now,key:k,seed:b.id,source:b});
     }
     seen=next;
     for(const id of born.keys())if(!next.has(id))born.delete(id);
+    // 명중 자리: 지난 틱에 있다가 사라진 탄. 체력이 실제로 줄었을 때만 쓴다(빗나간 탄은 그리지 않는다)
+    const liveNow=new Map(), gone=[], force=(events??[]).find(e=>e.t==='bossHit')?.k??.3;
+    for(const b of s.bullets??[])liveNow.set(b.id,{x:b.x,z:b.z,source:b.source,src:b});
+    for(const [id,o] of shotsLive)if(!liveNow.has(id))gone.push(shells.delete(id)?{...o,shell:true}:o);
+    const hurtFoes=[];let bossHurt=false;
+    shotsLive=liveNow;
     const nextHp=new Map();
     for(const o of [...(s.foes??[]),...(s.boss?[s.boss]:[])]){
       nextHp.set(o.id,o.hp);
-      if(hp.has(o.id)&&hp.get(o.id)>o.hp&&o.hp>0)push(o.elite==='shield'?'armorHit':o===s.boss?'heavyHit':'hit',o.x,o.z,now,.30);
+      if(!(hp.has(o.id)&&hp.get(o.id)>o.hp&&o.hp>0))continue;
+      if(o===s.boss)bossHurt=true;else hurtFoes.push(o);
+      if(o===s.boss)bossImpacts(s,gone,now,force);
+      else push(o.elite==='shield'?'armorHit':'hit',o.x+(frac(++volley*.618)-.5)*.5,o.z-.3,now,o.elite?.85:.62,.75+.5*frac(volley*.755));
     }
+    for(const id of hp.keys())if(!nextHp.has(id)){const f=lastFoes.get(id);if(f)hurtFoes.push(f);}
+      lastFoes=new Map((s.foes??[]).map(f=>[f.id,{x:f.x,z:f.z}]));heavyImpacts(s,gone,hurtFoes,bossHurt,now);
     hp=nextHp;
     for(const e of events??[]){
       if(e.t==='heroBasicVfx'){
@@ -114,6 +161,7 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
         if(key)push(key,e.x,e.z,now,key==='heavyHit'?.25:.42,key==='heavyHit'?.85:.08,e);
       }
       if(e.t==='vfxCast'){
+        const fire=e.source==='special'?SPECIAL_CUES[tail(e.sourceDef)]?.fire:null;if(fire)cues.push({t:fire});
         const key=projectileLook(e);
         if(key&&e.source==='special'&&e.sourceOrder!=null)shots.set('sp:'+e.sourceOrder,{at:now,key,seed:e.sourceId??0,source:e});
       }
@@ -135,11 +183,13 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
     if(shot.key==='heal'){const duration=effectDuration('heal',resolved);if(age>=duration)return false;draw(g,'heal',x,y,age/duration,resolved);return true;}
     gunMuzzle(g,shot.key,x,y,age,resolved);return true;
   }
-  function world(g,projectPoint,now){
+  function world(g,projectPoint,now,body=null){
     fx=fx.filter(o=>now-o.at<=o.duration);
-    for(const o of fx){const pt=projectPoint(o.x,o.y,o.z);if(pt)draw(g,o.key,pt.x,pt.y,Math.max(0,(now-o.at)/o.duration),o.opt);}
+    for(const o of fx){
+      if(o.boss){if(body)draw(g,o.key,body.x+o.u*body.half,body.foot-o.v*body.h,Math.max(0,(now-o.at)/o.duration),{...o.opt,radius:o.size*body.h,...(o.key==='explosion'?{scale:o.size*body.h/30*1.25}:{})});continue;}
+      const pt=projectPoint(o.x,o.y,o.z);if(pt)draw(g,o.key,pt.x,pt.y,Math.max(0,(now-o.at)/o.duration),o.opt);}
   }
-  return {consume,muzzle,world,reset,options,bodyLook:shape=>projectileLook(shots.get('body')?.source??{source:'body'},shape),shotAge:(owner,now)=>shots.has(owner)?now-shots.get(owner).at:Infinity,bodyShotAge:now=>shots.has('body')?now-shots.get('body').at:Infinity,bodyOptions:(key,base)=>options(shots.get('body')?.source??{source:'body'},key,base),launchBlend:(id,now)=>born.has(id)?Math.max(0,Math.min(1,1-(now-born.get(id))/.20)):0};
+  return {markShell:id=>shells.add(id),takeCues:()=>cues.splice(0),bodyVolley:()=>bodyVolleys,consume,muzzle,world,reset,options,bodyLook:shape=>projectileLook(shots.get('body')?.source??{source:'body'},shape),shotAge:(owner,now)=>shots.has(owner)?now-shots.get(owner).at:Infinity,bodyShotAge:now=>shots.has('body')?now-shots.get('body').at:Infinity,bodyOptions:(key,base)=>options(shots.get('body')?.source??{source:'body'},key,base),launchBlend:(id,now)=>born.has(id)?Math.max(0,Math.min(1,1-(now-born.get(id))/.20)):0};
 }
 
 // Product only: projected BR screens own source IDs and weapon definitions.
