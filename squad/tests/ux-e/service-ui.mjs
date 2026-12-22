@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {heroBasicStats,joinCombatNotes,statFormat} from '../../assets/training-guide.js';
+import {c02RewardLevel} from '../../assets/c02.js';
 function dom(){
  class El{
  constructor(){this.children=[];this.dataset={};this.style={};this.listeners={};this.attrs={};this.disabled=false;this._text='';this.classList={add(){}};}
@@ -68,8 +69,17 @@ test('mate leader cannot support itself; growth, lineup and dispatch use committ
  const ids=['a','b','c','locked-hero'],MATES=Object.fromEntries(ids.map(id=>[id,{name:id,kind:'동료',lead:true,sup:true,joinText:'레벨 30을 깨면 합류'}]));
  const HEROES=Object.fromEntries(ids.map(id=>[id,{skill:{name:'skill',text:()=>''},passive:{name:'passive',text:()=>''}}]));
  const PETS=Object.fromEntries(ids.map(id=>[id,{text:()=>''}]));
- const create=load('matesview.js','createMatesView',{document,heroBasicStats,joinCombatNotes,statFormat,MATES,MATE_IDS:ids,HEROES,PETS,BIOMES:[{name:'사막'}],CAPS:{heroFinal:10},STAR_MAX:5,STAR_TRAIT:{first:{star:2,charge:0.5},quick:{star:3,cd:0.8}},CALL:{parts:10,pack:{coins:50,parts:10,per:2},sig:3,pick:5},PET_SLOTS:[0,100,200],heroCost:()=>100,heroLvOf:(x,id)=>x.lv[id],mateOf:(x,id)=>x.mates[id],joined:(x,id)=>!!x.mates[id],canLead:(x,id)=>!!x.mates[id],canSup:(x,id)=>!!x.mates[id],supLv:()=>1,nextStep:()=>({k:'star',to:2,cost:5}),sigLeft:()=>5,callOdds:()=>1/3,packLeft:()=>2,resPct:()=>({}),isAway:(x,id)=>x.send.some(t=>t.id===id),pityOf:()=>10,radioMemberIds:()=>ids,deckIds:x=>[x.deck.lead,...x.deck.sup],MATE_LINES:{},bondInfo:()=>null,pairLine:()=>null,shoutOf:()=>'',sendInfo:x=>({out:x.send,slots:2,open:true,can:ids.filter(id=>x.mates[id]&&id!==x.deck.lead&&!x.deck.sup.includes(id)&&!x.send.some(t=>t.id===id)),lands:[{name:'사막',to:0,loops:1,coin:300,sig:2,parts:0.3,deco:0.2,left:2}]})});
- const view=create({data:()=>d,roster:p.send,village:p.send,sfx:{...p.sfx,buy(){},join(){}},toast:p.toast,renderTitle(){},faceEl:()=>document.createElement(),compact:String,petOpen:()=>true,pickingForCard:()=>false,pickForCard:()=>false,heroLimit:()=>({cap:10}),seed:()=>7});
+ const create=load('matesview.js','createMatesView',{document,c02RewardLevel,heroBasicStats,joinCombatNotes,statFormat,MATES,MATE_IDS:ids,HEROES,PETS,BIOMES:[{name:'사막'}],CAPS:{heroFinal:10},STAR_MAX:5,STAR_TRAIT:{first:{star:2,charge:0.5},quick:{star:3,cd:0.8}},CALL:{parts:10,pack:{coins:50,parts:10,per:2},sig:3,pick:5},PET_SLOTS:[0,100,200],heroCost:()=>100,heroLvOf:(x,id)=>x.lv[id],mateOf:(x,id)=>x.mates[id],joined:(x,id)=>!!x.mates[id],canLead:(x,id)=>!!x.mates[id],canSup:(x,id)=>!!x.mates[id],supLv:()=>1,nextStep:()=>({k:'star',to:2,cost:5}),sigLeft:()=>5,callOdds:()=>1/3,packLeft:()=>2,resPct:()=>({}),isAway:(x,id)=>x.send.some(t=>t.id===id),pityOf:()=>10,radioMemberIds:()=>ids,deckIds:x=>[x.deck.lead,...x.deck.sup],MATE_LINES:{},bondInfo:()=>null,pairLine:()=>null,shoutOf:()=>'',sendInfo:x=>({out:x.send,slots:2,open:true,can:ids.filter(id=>x.mates[id]&&id!==x.deck.lead&&!x.deck.sup.includes(id)&&!x.send.some(t=>t.id===id)),lands:[{name:'사막',to:0,loops:1,coin:300,sig:2,parts:0.3,deco:0.2,left:2}]})});
+ let petOpen=false;
+ const view=create({data:()=>d,roster:p.send,village:p.send,sfx:{...p.sfx,buy(){},join(){}},toast:p.toast,renderTitle(){},faceEl:()=>document.createElement(),compact:String,petOpen:()=>petOpen,pickingForCard:()=>false,pickForCard:()=>false,heroLimit:()=>({cap:10}),seed:()=>7});
+ // Before the first ending, a locked slot is an informational click only.
+ view.setView('b');view.renderHouse();
+ const deck=get('heroDeck');assert.equal(deck.children[1].children.at(-1).textContent,'1장 엔딩 후');
+ deck.children[1].click();assert.match(p.messages.at(-1),/1장 엔딩/);
+ deck.children[2].click();assert.match(p.messages.at(-1),new RegExp('2장 레벨 '+c02RewardLevel('slot2')));
+ deck.children[3].click();assert.match(p.messages.at(-1),new RegExp('2장 레벨 '+c02RewardLevel('slot3')));
+ assert.equal(p.calls.length,0);assert.ok(walk(get('heroDetail')).some(e=>e.textContent==='1장 엔딩 후 지원 가능'&&e.disabled));
+ petOpen=true;
  // Stale selection and even a stale deck slot must not reveal unjoined identities.
  view.setView('locked-hero');d.deck.sup=['locked-hero'];view.renderHouse();
  for(const section of ['heroDeck','heroDetail','heroList']) {

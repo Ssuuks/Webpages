@@ -78,3 +78,17 @@ body:has(#guide:not([hidden])) #skillBtn{visibility:hidden}
 #skillBtn .live-hud-leader-lv[hidden]{display:none}
 
 .live-hud-growth>span{white-space:nowrap}
+
+/* Quick launch notice follows the entire live HUD, not a fixed screen y that
+   covers recovery, kills or distance on shorter phones. */
+#stageStartNotice{display:table;margin:6px auto 0;max-width:100%;box-sizing:border-box;
+  padding:5px 10px;border-radius:8px;background:var(--amber);color:var(--amber-ink);
+  font:700 13px/1.35 system-ui,sans-serif;text-align:center;overflow-wrap:anywhere}
+#stageStartNotice[hidden],#hud.boss-intro #stageStartNotice{display:none}
+
+/* Permanent level effect above Lv, distinct from the in-run growth on top. */
+#skillBtn .live-hud-level-effect{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);
+  font:700 11px/1.25 system-ui,sans-serif;white-space:nowrap;color:#ffe29a;
+  padding:2px 4px;border-radius:5px;background:#0c1626e6;pointer-events:none}
+#skillBtn .live-hud-level-effect[hidden]{display:none}
+#skillBtn .live-hud-level-effect:not([hidden])~.live-hud-leader-lv{top:calc(100% + 28px)}
