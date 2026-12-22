@@ -1,7 +1,7 @@
 import {productImage, productImageByPath} from './product-image-art.generated.js';
 import {bossChargePose} from './battle/campaign-view.js';
 import {TROOP_PROMOTION_TRIAL,troopPromotionTier} from './battle/growth.js';
-import {telegraphOutline} from './battle/telegraph-view.js';
+import {telegraphOutline,visibleTelegraph,telegraphFill,judgedAt} from './battle/telegraph-view.js';
 import {PRODUCT_VFX_API,productVfxActive,productProjectileVfxAllowed} from './pix/bg3-vfx-binding.js';
 /* 화면 그리기(도트) — 시뮬레이션 상태를 읽기만 한다(상태에 아무것도 쓰지 않는다).
    가로 약 190px의 논리 좌표를 유지하고 일반 품질은 2배 실제 버퍼에, 저사양은 1배 버퍼에 그린다.
@@ -5421,13 +5421,19 @@ export function createRenderer(cvs, opt = {}) {
     const now = s.t;
     if (now < teleT) { teleSeen.clear(); teleHits.length = 0; }   // 새 판·되돌린 판
     teleT = now;
-    const live = new Set();
+    const live = new Set(), held = [], squadZ = s.squad.z;
     for (const t of s.newTelegraphs ?? []) {
       const k = teleKey(t);
       live.add(k);
       let rec = teleSeen.get(k);
       if (!rec) { rec = { t0: now, tele: t }; teleSeen.set(k, rec); }
       rec.tele = t;
+    }
+    // 늦게 닿는 보스 장판(독침·불)은 엔진 목록에서 빠진 뒤에도 피해가 들어오는 순간까지 예고를 이어 채운다
+    for (const [k, rec] of teleSeen) {
+      const t = rec.tele;
+      if (live.has(k) || t.source !== 'boss' || t.shape !== 'circle' || !(s.boss?.hp > 0) || s.phase === 'won' || s.phase === 'lost') continue;
+      if (now >= t.at - 2 * DT && now < judgedAt(t)) { live.add(k); held.push(t); }
     }
     // 목록에서 빠진 예고: 제때(at) 빠졌으면 맞는 순간, 일찍 빠졌으면 취소
     for (const [k, rec] of teleSeen) {
@@ -5438,17 +5444,17 @@ export function createRenderer(cvs, opt = {}) {
       if (mark || now < t.at - 2 * DT) continue;
       // For a boss charge only the actual engine success cue may flash the warning as a hit.
       if (t.source==='boss' && t.kind==='charge' && !(s.bossPatternFired?.[t.pat]>now)) continue;
-      const poly = telegraphOutline(t);
+      const poly = telegraphOutline(visibleTelegraph(t, squadZ));
       if (poly.length < 3) continue;
-      teleHits.push({ poly, at: Math.max(t.at, t.judgeAt ?? t.at), done: false });
+      teleHits.push({ poly, at: judgedAt(t), done: false });
     }
-    for (const t of s.newTelegraphs ?? []) {
+    for (const t of [...(s.newTelegraphs ?? []), ...held]) {
       if (t.judgeAt < now) continue;
-      const poly = telegraphOutline(t);
+      const poly = telegraphOutline(visibleTelegraph(t, squadZ));
       if (poly.length < 3) continue;
       const mark = t.kind === 'summon' || t.shape === 'marker' || t.shape === 'single';
       const rec = teleSeen.get(teleKey(t));
-      const span = Math.max(DT, t.at - rec.t0), u = clamp((now - rec.t0) / span, 0, 1), left = t.at - now;
+      const due = judgedAt(t), span = Math.max(DT, due - rec.t0), u = clamp((now - rec.t0) / span, 0, 1), left = due - now;
       ctx.save();
       if (mark) {
         ctx.fillStyle = '#FFDA68'; ctx.globalAlpha = 0.28;
@@ -5462,9 +5468,9 @@ export function createRenderer(cvs, opt = {}) {
       const warnColor = charge ? BAND_COL.charge.fill : '#FF4659';
       ctx.fillStyle = warnColor; ctx.globalAlpha = 0.14;
       if (telePath(poly, 0.02)) ctx.fill();
-      // 차오르는 채움: 원은 가운데에서, 선·부채꼴은 보스 쪽에서 바깥으로
+      // 차오르는 채움: 원은 가운데에서, 선·부채꼴은 보스 쪽에서 바깥으로. 선은 피해가 들어오는 순간 부대에 닿는다
       if (u > 0.02) {
-        const grow = telegraphOutline({ ...t, radius: (t.radius ?? 0) * u, length: (t.length ?? 0) * u });
+        const grow = telegraphOutline(telegraphFill(t, squadZ, u));
         if (grow.length >= 3) { ctx.fillStyle = charge ? warnColor : '#FF2E48'; ctx.globalAlpha = 0.2 + 0.25 * u; if (telePath(grow, 0.025)) ctx.fill(); }
       }
       ctx.restore();

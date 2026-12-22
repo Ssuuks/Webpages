@@ -52,7 +52,8 @@ export const l2 = [
   ab('volley', { ...point(1.2, 0.3), coefficient: 0.8 }),
   ab('line', { ...point(1), coefficient: 0 }),
   ab('charge', { targeting: near('point'), range: M(40), shape: line(12, 3.3), coefficient: 1.5 }),
-  ab('wide', { targeting: near('point'), range: M(40), shape: line(26, 6.6), coefficient: 1.25 }),
+  // 5.2 m: a full-size squad standing in the middle can still leave it on either side (6.6 m reached past the road edge).
+  ab('wide', { targeting: near('point'), range: M(40), shape: line(26, 5.2), coefficient: 1.25 }),
   ab('double', { targeting: near('point'), range: M(40), shape: line(26, 3.3) }),
   ab('drumroll', { ...point(1), coefficient: 0 }),
   ab('firespray', { ...point(1.8, 0.3, 5, 0.5), coefficient: 0.45 }),
