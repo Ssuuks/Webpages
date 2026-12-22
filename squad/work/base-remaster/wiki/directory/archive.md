@@ -4,12 +4,17 @@
 
 [전체 분류](../directory-index.md) · [위키 홈](../index.md)
 
-경로나 이름에 archive·done이 표기된 이력 · 원본 98개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
+경로나 이름에 archive·done이 표기된 이력 · 원본 101개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
 
 - [AGENTS-ARCHIVE-20261211.md](../../../../../AGENTS-ARCHIVE-20261211.md)
 - **squad/**
   - [PLAN-ARCHIVE-20261211.md](../../../../PLAN-ARCHIVE-20261211.md)
   - [PLAN-ARCHIVE.md](../../../../PLAN-ARCHIVE.md)
+  - **archive/**
+    - [README.md](../../../../archive/README.md)
+    - **squad-next/**
+      - [AGENTS.md](../../../../archive/squad-next/AGENTS.md)
+      - [README.md](../../../../archive/squad-next/README.md)
   - **art-concepts/**
     - **remaster/**
       - **archive/**

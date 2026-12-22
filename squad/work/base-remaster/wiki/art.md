@@ -23,7 +23,7 @@
 | 화면과 ID | 기존 경로와 관계 | SSD7 적용 및 판단 |
 | --- | --- | --- |
 | 타이틀·홈·정착 · brand.title.composite, brand.troop.formal | assets/ux-r-art/ux-r-title-mungchi-v01.webp, art-concepts/common-emblem/squad-emblem-formal-v01.png | 기존 합성 로고 전체 폭과 정식 문장 재사용. 별도 CI·깃발 원본 변경 없음 |
-| 홈·모닥불·지역·VN · product.assets.town.* | assets/town/vd07.webp, story-town-campfire.webp, story-p01-pass.webp 등 [등록부](../../../assets/product-image-art.generated.js) | 기존 배경과 VN_POSE_ART 원화를 장면별로 표시. SSD6의 v1.webp는 모닥불 장면에서만 변경 |
+| 홈·모닥불·지역·VN · product.assets.town.* | assets/town/town-b-v1.webp, story-town-campfire.webp, story-p01-pass.webp 등 [등록부](../../../assets/product-image-art.generated.js) | 기존 배경과 VN_POSE_ART 원화를 장면별로 표시. SSD6의 v1.webp는 모닥불 장면에서만 변경 |
 | 훈련소·정비·합류·스킬 · mate:&lt;id&gt; | SSD6 assets/town/portraits.webp → [JOIN_ART.still](../../../assets/join-art.js)의 개별 원본 | [face](../../../testlab/ssd7/components.js)와 [인물별 크롭](../../../testlab/ssd7/components.css)으로 정지 초상 파생 표시. 원화 파일 불변. 합류는 전체 화면, 기존 영상은 상세에서만 선택 |
 | 자원·메뉴·승패 · icon.wallet.*, result.victory.blank, result.defeat.blank | [UI manifest](../../../assets/ui/manifest.json)의 icons/, results/result-*-blank-v01.png | [art.js](../../../testlab/ssd7/art.js)에서 #445 자원과 기능 아이콘 재사용. 승패 제목은 배너 중앙에 DOM 텍스트. 제품 미채택 항목은 계속 후보 |
 | 출격·주요 행동·공통 조작 · SSD7 sortie, button.primary.gold | #613의 CSS 그라데이션 → [출격 SVG](../../../testlab/ssd7/sortie.svg) 및 assets/ui/buttons/button-primary-gold.png | 출격은 기존 주황 시안을 다듬어 남색 테두리와 금색 월계수를 적용한 벡터 후보. 주요 버튼은 기존 금색 월계수 이미지의 좌우를 보존하고 가운데만 확장한다. [뒤로·닫기·이어하기](../../../testlab/ssd7/art.js)는 1:1 벡터 후보. 제품 교체 없음 |
@@ -59,7 +59,7 @@
 <!-- product-image-registry:begin -->
 ### 저장소 전체 이미지와 제품 적용 범위
 
-[전체 파일 색인 TSV](image-inventory.tsv): Git에 등록된 **2284개**. 제품 내보내기 목록 **349개**, 제품 폴더 내 내보내기 미등록 **197개**, 아트 원본·시안 폴더(제품 목록 제외) **1663개**, 그 외 저장소 이미지 **75개**.
+[전체 파일 색인 TSV](image-inventory.tsv): Git에 등록된 **2284개**. 제품 내보내기 목록 **337개**, 제품 폴더 내 내보내기 미등록 **188개**, 아트 원본·시안 폴더(제품 목록 제외) **1663개**, 그 외 저장소 이미지 **96개**.
 
 바이트가 같은 그룹 **71개**, 추가 복사본 **71개**. 제품 내보내기 목록 안에서 같은 이미지가 두 경로에 들어 있는 그룹은 **0개**. 이는 제거 후보 수이지 삭제 승인이나 실제 용량 절감량이 아니다.
 

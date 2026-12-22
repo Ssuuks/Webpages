@@ -2658,7 +2658,7 @@
       "category": "buttons",
       "usage": "출격 전용, 텍스트 포함 보존",
       "source": {
-        "path": "squad/assets/town/camp-sortie-v06.webp",
+        "path": "squad/archive/assets/town/camp-sortie-v06.webp",
         "ref": "95924dfa53bd5e99cc1f0aab023d49fdc444dddb",
         "version": "v06",
         "method": "unchanged source blob"

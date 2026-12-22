@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as C from '../archived-pre-e07/core.js';
-import {moveLateral} from '../../assets/battle/motion.js';
+import {moveLateral} from '../../archive/assets/battle/motion.js';
 import {radiusWithCap, touches, EDGE} from '../../assets/battle/geometry.js';
 import {laneBounds,divPad,padsUpdate} from '../../assets/battle/terrain.js';
 import {ownerSlice,readBattleFacts,addMen,removeMen,createOwnerPort} from '../archived-pre-e07/battle/state.js';

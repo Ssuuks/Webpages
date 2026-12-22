@@ -11,7 +11,7 @@ assert.equal(git('status','--porcelain','--untracked-files=no'),'');
 const load=p=>import(pathToFileURL(resolve(dir,'squad/'+p)).href);
 const {catalog,late}=await load('tests/ar-m02/fixtures.mjs');
 const {createRoster}=await load('assets/domain/roster.js');
-const {projectLoadout}=await load('assets/domain/loadout.js');
+const {projectLoadout}=await load('archive/assets/domain/loadout.js');
 const legacyComparable=state=>{
  const clean=C.snapshot(state);
  if(clean.hero)delete clean.hero.projected;

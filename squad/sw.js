@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.120.2';
+const VERSION = 'squad-v2.121.0';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/ui/results/result-victory-blank-v01.png',
@@ -197,7 +197,7 @@ const SHELL = [
   './assets/domain/wallet.js', './assets/catalog/wallet-data.js',
   './assets/domain/narrative-context.js', './assets/domain/narrative-condition.js', './assets/domain/scene.js',
   './assets/domain/relationship.js', './assets/domain/notice.js', './assets/domain/telemetry.js', './assets/catalog/narrative-data.js', './assets/catalog/narrative-product.js',
-  './assets/catalog/compile.js', './assets/catalog/sample-schema.js', './assets/catalog/sample-data.js',
+  './assets/catalog/compile.js',
   './assets/catalog/battle-common.js',
   './assets/catalog/battle-allies.js',
   './assets/catalog/battle-foes.js',
@@ -235,15 +235,15 @@ const SHELL = [
   './assets/app/memory.js', './assets/app/owners.js', './assets/app/product.js', './assets/app/writer.js',
   './assets/kernel/hash.js', './assets/kernel/rng.js', './assets/kernel/math.js', './assets/kernel/contracts.js',
   './assets/battle/hud-status.js', './assets/battle/hud-status.css',
-  './assets/battle/geometry.js', './assets/battle/terrain.js', './assets/battle/motion.js',
+  './assets/battle/geometry.js', './assets/battle/terrain.js',
   './assets/battle/gate.js',
   './assets/catalog/combat-tuning.js',
   './assets/pix/bg3-vfx.js', './assets/pix/bg3-vfx-binding.js',
   './assets/pix/art.js', './assets/pix/raster.js', './assets/pix/atlas.js', './assets/pix/hd.js', './assets/pix/hd-sheets.js', './assets/pix/font.js', './assets/pix/ground.js',
-  './assets/pix/heroines.js', './assets/pix/foes.js', './assets/pix/biomes.js', './assets/pix/bosses.js', './assets/pix/boss-direct.js', './assets/pix/pets.js', './assets/pix/obstacles.js', './assets/pix/town.js',
-  './assets/audio.js', './assets/music.js', './assets/store.js', './assets/brstate.js', './assets/br.js', './assets/save.js', './assets/roster.js', './assets/c1.js', './assets/caltable.js', './assets/cyctable.js', './assets/insight.js', './assets/patch.js', './assets/playlog.js', './assets/town.js', './assets/townview.js', './assets/firstcamp.js', './assets/firstcamp.css', './assets/vd04map.js', './assets/vd04/layout.js', './assets/decoview.js', './assets/townworld.js', './assets/townart.js', './assets/pix/townprops.js', './assets/mates.js', './assets/matesview.js', './assets/trainingview.js', './assets/training-guide.js', './assets/story.js', './assets/chronicle.js', './assets/storyview.js', './assets/guard.js', './assets/raidview.js', './assets/raidtable.js', './assets/defense.js', './assets/facilities.js', './assets/fortview.js', './assets/village.js', './assets/bond.js', './assets/deco.js', './assets/send.js', './assets/town/atlas.webp',
-  './assets/catalog/roster-legacy-data.js', './assets/catalog/roster-data.js', './assets/domain/roster.js', './assets/domain/loadout.js',
-  './assets/quest.js', './assets/lab.js', './assets/fieldview.js', './assets/townscene.js', './assets/fonts/jua.woff', './assets/town/hud-icons.webp', './assets/town/scene-gates.webp', './assets/town/town-cast.webp',
+  './assets/pix/heroines.js', './assets/pix/foes.js', './assets/pix/biomes.js', './assets/pix/bosses.js', './assets/pix/boss-direct.js', './assets/pix/pets.js', './assets/pix/obstacles.js',
+  './assets/audio.js', './assets/music.js', './assets/store.js', './assets/brstate.js', './assets/br.js', './assets/save.js', './assets/roster.js', './assets/c1.js', './assets/caltable.js', './assets/cyctable.js', './assets/insight.js', './assets/patch.js', './assets/playlog.js', './assets/town.js', './assets/townview.js', './assets/decoview.js', './assets/townart.js', './assets/pix/townprops.js', './assets/mates.js', './assets/matesview.js', './assets/trainingview.js', './assets/training-guide.js', './assets/story.js', './assets/chronicle.js', './assets/storyview.js', './assets/guard.js', './assets/raidview.js', './assets/raidtable.js', './assets/defense.js', './assets/facilities.js', './assets/fortview.js', './assets/village.js', './assets/bond.js', './assets/deco.js', './assets/send.js', './assets/town/atlas.webp',
+  './assets/catalog/roster-legacy-data.js', './assets/catalog/roster-data.js', './assets/domain/roster.js',
+  './assets/quest.js', './assets/lab.js', './assets/fieldview.js', './assets/fonts/jua.woff', './assets/town/hud-icons.webp', './assets/town/scene-gates.webp', './assets/town/town-cast.webp',
   './assets/settlement.css', './assets/settlementart.js', './assets/town/ridge.webp',
   './assets/town/portraits.webp', './assets/town/story-camp.webp', './assets/town/story-procession.webp',
   './assets/town/story-p01-dawn.webp',
@@ -284,9 +284,7 @@ const SHELL = [
 ];
 // 큰 원화는 해당 단계 마을을 열 때 오프라인 캐시에 담는다.
 const TOWN_PLATES = new Set([
-  './assets/town/vd06.webp', './assets/town/vd07.webp', './assets/town/town-b-v1.webp', './assets/town/town-b-v2.webp', './assets/town/town-b-v3.webp', './assets/town/town-b-v4.webp', './assets/town/camp-tabs.png', './assets/town/camp-dock-frame-v06.webp', './assets/town/camp-nav-icons-v06.webp', './assets/town/camp-panel-v06.webp', './assets/town/camp-plaque-v06.webp', './assets/town/camp-sortie-v06.webp',
-  './assets/town/scene-tent.webp', './assets/town/scene-wood.webp',
-  './assets/town/scene-stone.webp', './assets/town/scene-steel.webp',
+  './assets/town/town-b-v1.webp', './assets/town/town-b-v2.webp', './assets/town/town-b-v3.webp', './assets/town/town-b-v4.webp',
   './assets/town/story-mungchi-bond02-old-photo.webp', './assets/town/story-p06-empty-costume.webp',
   './assets/town/story-p06-empty-chair.webp',
   './assets/town/story-p01-settlement-bag.webp',

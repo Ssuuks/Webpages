@@ -18,7 +18,7 @@
 
 ## 검증 준비
 
-- V0 계약: `npm --prefix squad-next run verify`. 실제 V01~22 HOLD는 PASS 아님.
+- V0 계약: `npm --prefix squad/archive/squad-next run verify`. 실제 V01~22 HOLD는 PASS 아님.
 - 구 엔진 참조: `node --test --test-name-pattern='게이트 계산|결정성: 같은 입력' squad/tests/run.mjs`. 정확한 이름은 probe에서 확인. 기존 PASS는 신규 PASS 아님.
 - 기존 browser CI: Node22 + playwright@1.63.0 + chromium(구 workflow 값; 신규 선택 아님), 390×844.
 - 구 endgame 전체는 X-T4 이연, 표준 CI는 구 캠페인 고정 해시만. 신규는 의미 있는 fixture 선별, legacy hash 제외.

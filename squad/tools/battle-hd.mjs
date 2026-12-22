@@ -192,7 +192,7 @@ export function derivePlane(img, [W, H]) {
 }
 
 export async function build() {
-  const { compileAssets } = await import(pathToFileURL(join(ROOT, 'squad-next/tools/content/lib/assets.mjs')).href);
+  const { compileAssets } = await import(pathToFileURL(join(ROOT, 'squad/archive/squad-next/tools/content/lib/assets.mjs')).href);
   const { BIOME_GROUP } = await import(pathToFileURL(join(ROOT, 'squad/assets/pix/art.js')).href);
   const delivery = JSON.parse(readFileSync(join(ROOT, DELIVERY), 'utf8'));
   const schema = JSON.parse(readFileSync(join(ROOT, SCHEMA), 'utf8'));

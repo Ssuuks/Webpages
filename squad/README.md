@@ -224,7 +224,7 @@ node squad/tools/caltable.mjs --iters 0 --keep old-caltable.js --expect old-expe
 - `assets/roster.js` — 영웅·특수병과 이름·소개·수치, 지역
 - `assets/town.js` — 주민 수 · 마을 단계 · 날짜 · 건물 표 · 점
 - `assets/townview.js` — 마을 화면(시작 화면)의 이름표 글 · 점 · 장면에 넘길 값
-- `assets/townworld.js` — 둘러보는 마을 장면(생활 공간 배치 · 길 그래프 · 단계별 모습 · 일하는 주민 · 불빛 · 카메라). 설계는 `PLAN-ARCHIVE.md` 3.1 · 3.1.5 · 3.1.6
+- `archive/assets/townworld.js`(보관) — 둘러보는 마을 장면(생활 공간 배치 · 길 그래프 · 단계별 모습 · 일하는 주민 · 불빛 · 카메라). 설계는 `PLAN-ARCHIVE.md` 3.1 · 3.1.5 · 3.1.6
 - `assets/pix/townprops.js` — 마을 소품 코드 도트(집 · 천막 · 생활 소품 · 담 · 망루 · 방어물)
 - `assets/townart.js` · `assets/town/atlas.webp` — 마을 그림 아틀라스(생성물, `tools/townart.py` — `art-src/town/`의 시트에서 오린다. Python 3 + Pillow). 더 필요한 그림은 `art-src/town/NEEDS.md`
 - `assets/caltable.js` — L1~300 보정 표와 L1~120 EXPECT 표(생성물, `tools/caltable.mjs`)
@@ -250,14 +250,14 @@ node squad/tools/caltable.mjs --iters 0 --keep old-caltable.js --expect old-expe
 - `assets/fieldview.js` — 의뢰 게시판 · 연구소 · 새벽 지도
 - `assets/decoview.js` — 꾸미기 · 생활 시설 · 상점 화면
 - `assets/matesview.js` — 숙소 · 무전탑 · 파견
-- `assets/townscene.js` — 마을 장면의 건물 · 자리 · 보행 경로
+- `archive/assets/townscene.js`(보관) — 마을 장면의 건물 · 자리 · 보행 경로
 - `assets/audio.js`, `music.js` — WebAudio 합성 효과음(울림 포함), 구간이 흘러가고 판에 반응하는 8비트 배경 음악(위 '소리와 빛')
 - `assets/store.js` — 진행 저장(v2), 강화 표, 되돌리기용 보관
 - `assets/save.js` — 진행 중인 판 저장, 백업 코드 만들기·읽기
 - `sw.js` — 오프라인 캐시
 - `DESIGN.md` — v2 기획과 시뮬레이션→렌더러 약속
 - `tests/bots.mjs` — 측정용 봇 묶음(기준·숙련·사람 흉내(쏘아 올리는 `-pump`, 꾹 누르기만 쓰는 `-hold`)·오판·꼼수 봇), 테스트와 측정 도구가 함께 쓴다
-- `tools/` — 보정 표 만들기(`caltable.mjs`), 난이도 측정(`bench.mjs`·`benchlib.mjs`, 판돈 줄 `stakes.mjs`, 한 손 공정성 갈라 보기 `fairprobe.mjs`, 파고들기 지표 `depth.mjs`, **레벨별 곡선·구성 감사 `curve.mjs`**(SIM 11), 실험 `margin.mjs`·`fork.mjs`·`fbcal.mjs`), 기준선 `bench-baseline.json`(옛 게임)·`bench-phase1.json`·`bench-phase2.json`·`bench-hitbox.json`(SIM 8)·`bench-sim11.json`(SIM 11 — `bench.mjs --levels 1-60 --seeds 24 --json … --compare …`, 4코어에서 7분 반), `curve-sim11.json`(`curve.mjs --compare`용, SIM 11)
+- `tools/` — 보정 표 만들기(`caltable.mjs`), 난이도 측정(`bench.mjs`·`benchlib.mjs`, 판돈 줄 `stakes.mjs`, 한 손 공정성 갈라 보기 `fairprobe.mjs`, 파고들기 지표 `../archive/tools/depth.mjs`, **레벨별 곡선·구성 감사 `curve.mjs`**(SIM 11), 실험 `margin.mjs`·`fork.mjs`·`fbcal.mjs`), 기준선 `bench-baseline.json`(옛 게임)·`bench-phase2.json`(`bench-phase1.json`·`bench-hitbox.json`은 `archive/tools/`)·`bench-sim11.json`(SIM 11 — `bench.mjs --levels 1-60 --seeds 24 --json … --compare …`, 4코어에서 7분 반), `curve-sim11.json`(`curve.mjs --compare`용, SIM 11)
 
 ## 테스트
 
@@ -327,9 +327,9 @@ node squad/tools/bench.mjs --levels 11-20 --seeds 4 --brief --compare squad/tool
 node squad/tools/bench.mjs --expect-only --levels 1-120 --json expect.json
 ```
 
-봇(`tests/bots.mjs`)을 레벨마다 세 조건 — 강화 없음, 기대 강화(EXPECT: 사람 흉내 봇이 코인으로 가장 싼 강화·영웅 레벨을 사며 L1부터 돈 캠페인의 레벨별 중앙값), 살 수 있는 최대 강화(꼼수 봇만) — 으로 돌려(쏘아 올리는 사람 `-pump`·꾹 누르기만 쓰는 사람 `-hold`는 기대 강화에서만) 구간(L1-4, 5-10, 11-20, 21-30, 31-40, 41-60)·태그별 첫 시도 승률, 도착 병력/기준, 보스 접촉, 내려찍기 적중, 패배 시점, 최고 병력으로 끝난 판, 별 비율을 찍는다. 캠페인에서는 지원 사용률, 시도 수(p90), 최종 통과율을 본다. 마지막에 개선 계획의 목표 구간과 맞는지 표시한다. `tools/bench-baseline.json`은 SIM 4 규칙(옛 게임)에서 잰 기준선, `tools/bench-phase1.json`은 1단계(SIM 5) 결과다.
+봇(`tests/bots.mjs`)을 레벨마다 세 조건 — 강화 없음, 기대 강화(EXPECT: 사람 흉내 봇이 코인으로 가장 싼 강화·영웅 레벨을 사며 L1부터 돈 캠페인의 레벨별 중앙값), 살 수 있는 최대 강화(꼼수 봇만) — 으로 돌려(쏘아 올리는 사람 `-pump`·꾹 누르기만 쓰는 사람 `-hold`는 기대 강화에서만) 구간(L1-4, 5-10, 11-20, 21-30, 31-40, 41-60)·태그별 첫 시도 승률, 도착 병력/기준, 보스 접촉, 내려찍기 적중, 패배 시점, 최고 병력으로 끝난 판, 별 비율을 찍는다. 캠페인에서는 지원 사용률, 시도 수(p90), 최종 통과율을 본다. 마지막에 개선 계획의 목표 구간과 맞는지 표시한다. `tools/bench-baseline.json`은 SIM 4 규칙(옛 게임)에서 잰 기준선, `archive/tools/bench-phase1.json`은 1단계(SIM 5) 결과다.
 
-`tools/bench-phase2.json`은 2단계 + 3단계 검증 수정(SIM 7) 결과다(시드 24, 캠페인 8, 4코어에서 4분쯤). `tools/bench-hitbox.json`은 충돌 크기(SIM 8) 결과다 — `node squad/tools/bench.mjs --levels 1-60 --seeds 24 --json squad/tools/bench-hitbox.json --compare squad/tools/bench-phase2.json`(4코어에서 4분): 첫 시도 승률 목표 44칸이 모두 SIM 7의 ±4.2%p 안(평균 +0.4%p), 구간 안 106개 중 86 → 87개, 보스 접촉 47.5 → 49.0%, 경기장 전 실패(어려움·매우 어려움 L15+) 35 → 34%, 낙폭 중앙값 0.23 → 0.23. 판돈 줄 지표는 `node squad/tools/stakes.mjs`(L1~60, 시드 3이면 4코어에서 25초쯤 — 지금 최악 칸 손해 0.24·뒤집힘 22%, SIM 7 0.25·21%. 시드 8(L5~60)이면 둘 다 0.23·23%로 SIM 7과 같다. 테스트가 보는 시드 2 표본은 SIM 7도 지금도 문턱 바로 위다), 한 손 공정성은 `node squad/tools/fairprobe.mjs --levels 5-60 --rho 0.3`(12초쯤 — 지금 독침 230번·내려찍기 358번·소환 170번·톱날 87번 중 피할 수 없음 0, 억지 손해 2.2%·0.3%·2.9%·3.4%(톱날은 약한 칸을 지키는 값이라 재기만). 같은 명령으로 SIM 7은 242·358·171·87번, 2.1%·0.8%·3.5%·3.4%)이 따로 잰다. 영웅 동등성(`bench.mjs --levels 5-60 --seeds 24 --hero X --bots sloppy0.1 --conds expect --expect squad/tools/bench-hitbox.json`): L5~60 전체 뭉치 82.6·보리 83.6·나비 85.0%(SIM 7 82.0·82.4·83.9), 어려움·매우 어려움만 55.2·60.8·67.4%(SIM 7 53.8·59.4·62.2 — 나비의 저격은 거구를 먼저 쏘아 SIM 8의 더 단단한 거구에 덜 막힌다).
+`tools/bench-phase2.json`은 2단계 + 3단계 검증 수정(SIM 7) 결과다(시드 24, 캠페인 8, 4코어에서 4분쯤). `archive/tools/bench-hitbox.json`은 충돌 크기(SIM 8) 결과다 — `node squad/tools/bench.mjs --levels 1-60 --seeds 24 --json squad/archive/tools/bench-hitbox.json --compare squad/tools/bench-phase2.json`(4코어에서 4분): 첫 시도 승률 목표 44칸이 모두 SIM 7의 ±4.2%p 안(평균 +0.4%p), 구간 안 106개 중 86 → 87개, 보스 접촉 47.5 → 49.0%, 경기장 전 실패(어려움·매우 어려움 L15+) 35 → 34%, 낙폭 중앙값 0.23 → 0.23. 판돈 줄 지표는 `node squad/tools/stakes.mjs`(L1~60, 시드 3이면 4코어에서 25초쯤 — 지금 최악 칸 손해 0.24·뒤집힘 22%, SIM 7 0.25·21%. 시드 8(L5~60)이면 둘 다 0.23·23%로 SIM 7과 같다. 테스트가 보는 시드 2 표본은 SIM 7도 지금도 문턱 바로 위다), 한 손 공정성은 `node squad/tools/fairprobe.mjs --levels 5-60 --rho 0.3`(12초쯤 — 지금 독침 230번·내려찍기 358번·소환 170번·톱날 87번 중 피할 수 없음 0, 억지 손해 2.2%·0.3%·2.9%·3.4%(톱날은 약한 칸을 지키는 값이라 재기만). 같은 명령으로 SIM 7은 242·358·171·87번, 2.1%·0.8%·3.5%·3.4%)이 따로 잰다. 영웅 동등성(`bench.mjs --levels 5-60 --seeds 24 --hero X --bots sloppy0.1 --conds expect --expect squad/archive/tools/bench-hitbox.json`): L5~60 전체 뭉치 82.6·보리 83.6·나비 85.0%(SIM 7 82.0·82.4·83.9), 어려움·매우 어려움만 55.2·60.8·67.4%(SIM 7 53.8·59.4·62.2 — 나비의 저격은 거구를 먼저 쏘아 SIM 8의 더 단단한 거구에 덜 막힌다).
 
 **레벨 하나씩 보기(`curve.mjs`, SIM 11)**: `bench.mjs`는 구간·태그로 묶어 목표와 견주므로 레벨 몇 개가 벽이어도 평균에 묻힌다. `node squad/tools/curve.mjs --levels 1-60 --seeds 64 --bots sloppy0.1,sloppy0.1-noskill,sloppy0.3,expert --json out.json`(4코어에서 4분 반쯤)은 기대 강화로 레벨마다 봇별 승률(±95% 구간)을 재서 ① 그 레벨 태그의 목표 구간을 *구간 전체가* 벗어난 곳(▼▲, 표본 잡음으로는 안 붙는다), ② 같은 태그 ±15레벨 이웃과 |z| ≥ 2.6으로 튀는 레벨, ③ 청크 종류별 치사율·출혈·게이트 손실(어느 청크가 판을 죽이나 — 무리·지킨 줄·몰이가 가까이 몰리면 벽이었다, 상관 −0.68), ④ 구간별 손실 원인 비중을 찍는다. `--compare 이전.json`이면 같은 레벨의 승률 변화를 두 비율 차 z로 견준다 — 배치·보정을 고친 뒤 '바꾼 레벨만 달라졌나' 확인용. 우연으로 나올 몫(레벨 × 봇 240개 중 2개쯤)은 표제에 찍힌다. `--workers 1`은 쓸 수 없다(모듈이 자기 자신을 불러 교착 — `depth.mjs`도 같다).
 
@@ -345,7 +345,7 @@ SIM 9(MAX 칸·특수병 레벨)의 마지막 규칙으로는 bench·stakes·fai
 - **경계값**: 어려움 L11+의 스킬 안 누르는 사람 38%(하한 40), 마구(최대 강화) 11%(≤10), 일반 L5~10 집중한 사람 97%(≤95), 쉼 산만한 사람 81%(≥85)·집중한 사람 94%(≥95), 캠페인 어려움 최종 통과 산만한 사람 92%(≥95), 캠페인 지원 받은 산만한 사람 82.5%(85~95 — SIM 7 86%. 테스트의 지원 판은 84%) — 표본 끝(테스트는 5%p까지 본다). SIM 8에서 일반 L11+ 산만한 사람 52%(SIM 7 49%), expert ★★★ 80.5%(85.5%)는 구간 안으로 들어왔다.
 - **L2~4의 고정 위치(±2.5)**: 서서 쏘기만 해도 산만한 사람(sloppy0.3)의 하위 10%보다 많이 모여, 산만한 사람 ≥95%(P09)와 함께 가를 보스 체력이 없다.
 - **꾹 누르기만 쓰는 사람(sloppy0.1-hold, 구간 없음 — 참고)**: 같은 판단을 0.1초마다 0.2초 전 자리를 보고 누르거나 떼는 손으로만 하면 전체 57%(끌기처럼 딱 서는 sloppy0.1 84%), 일반 64%, 어려움 13%, 매우 어려움 10%. 보스전 내려찍기 적중은 빨간 띠 가장자리 멈춤으로 50~75% → 5~15%로 줄었지만, 달리는 동안 칸 경계·무리 사이를 정확히 서지 못해 도착 병력이 15%쯤 적고 어려운 보스는 그 차이로 진다. 보스전에서 끌기를 한 번도 안 쓴 사람(L5+)에게 끌기 안내를 띄운다. 무리에 넣어 보정하면 모두의 보스가 약해지므로(끌기 쓰는 사람에게 다시 쉬워진다) 넣지 않았다 — 실제 사람의 꾹 누르기가 이 봇만큼 서툰지는 플레이테스트로 확인할 것.
-- **SIM 9 파고들기(잰 값, L1~60 — 마지막 규칙으로는 아직 bench 전)**: 높이기만 하고 빠르기를 그대로 둔 첫 시도는 높인 칸 41개 중 몰아 쏴도 같은 줄 파란 끝을 넘는 칸이 0개라 MAX가 거짓말이었다. 그래서 몰아 쏘기로 정말 넘는 칸에만 MAX를 남기고 그 칸을 2~4배 빨리 오르게 했다 — L5~60에 12칸쯤(작은 줄이 대부분, 큰 줄의 깊은 빨간 칸은 SIM 8처럼 함정), 몰아 쏘면 12칸 모두 파란 끝을 넘고 스킬까지 쓰면 MAX에 닿는다. 쏘아 올리는 봇(-pump·expert)은 판마다 0.1~0.26번 이런 칸을 cap0 위로 지난다. 특수병 레벨 업은 같은 병과를 자연스럽게 두 번 구할 때만이라(철창·금색 칸의 수는 SIM 8 그대로) 드물다. 잰 명령: `node squad/tools/depth.mjs`(L1~60, 시드 8, 기대·최대 강화, 4코어에서 30초).
+- **SIM 9 파고들기(잰 값, L1~60 — 마지막 규칙으로는 아직 bench 전)**: 높이기만 하고 빠르기를 그대로 둔 첫 시도는 높인 칸 41개 중 몰아 쏴도 같은 줄 파란 끝을 넘는 칸이 0개라 MAX가 거짓말이었다. 그래서 몰아 쏘기로 정말 넘는 칸에만 MAX를 남기고 그 칸을 2~4배 빨리 오르게 했다 — L5~60에 12칸쯤(작은 줄이 대부분, 큰 줄의 깊은 빨간 칸은 SIM 8처럼 함정), 몰아 쏘면 12칸 모두 파란 끝을 넘고 스킬까지 쓰면 MAX에 닿는다. 쏘아 올리는 봇(-pump·expert)은 판마다 0.1~0.26번 이런 칸을 cap0 위로 지난다. 특수병 레벨 업은 같은 병과를 자연스럽게 두 번 구할 때만이라(철창·금색 칸의 수는 SIM 8 그대로) 드물다. 잰 명령: `node squad/archive/tools/depth.mjs`(L1~60, 시드 8, 기대·최대 강화, 4코어에서 30초).
 
 3단계에서 구간에 들어온 것: 매우 어려움 L11+ 스킬 안 누르는 사람 9 → 21%, 어려움 L11+ expert 94 → 90%, 경기장 전 실패(어려움·매우 어려움 L15+) 21 → 35%, 늘 진짜 최악 칸 어려움 L15+ 0%.
 

@@ -1,7 +1,7 @@
 // Illustrative snapshots only. Never infer product unlocks or save state here.
 export const art = {
-  village: '../../assets/town/vd07.webp',
-  camp: '../../assets/town/v1.webp',
+  village: '../../archive/assets/town/vd07.webp',
+  camp: '../../archive/assets/town/v1.webp',
   faces: '../../assets/town/portraits.webp',
   emblem: '../../assets/ui/ornaments/ornament-emblem-simple.png',
   actors: [

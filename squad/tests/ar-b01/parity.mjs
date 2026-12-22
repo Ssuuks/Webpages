@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import * as C from '../archived-pre-e07/core.js';
-import {moveLateral} from '../../assets/battle/motion.js';
+import {moveLateral} from '../../archive/assets/battle/motion.js';
 const b=JSON.parse(readFileSync(new URL('../ar-t01/baseline.json',import.meta.url)));
 assert.ok(process.argv[2],'provide detached oracle worktree');
 const root=resolve(process.argv[2]),git=(...a)=>execFileSync('git',['-C',root,...a],{encoding:'utf8'}).trim();

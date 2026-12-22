@@ -1,4 +1,25 @@
 file_id	asset_roles	scope	git_blob	runtime_source
+file:squad/archive/assets/town/camp-dock-frame-v06.webp	approved:ui.town.v1.camp-dock-frame,delivery:product.ui.town.v1.camp-dock-frame.95f71ff91ff1	other-repository	95f71ff91ff1630d20f9a5fd9f00a5facf552d56	-
+file:squad/archive/assets/town/camp-nav-icons-v06.webp	approved:ui.town.v1.camp-icons,delivery:product.ui.town.v1.camp-icons.58f6e56f1146	other-repository	58f6e56f1146f49decedbf8c5ce2fb2f8810a3f4	-
+file:squad/archive/assets/town/camp-panel-v06.webp	approved:ui.town.v1.camp-panel,delivery:product.ui.town.v1.camp-panel.aefe94efead1	other-repository	aefe94efead1a80e0a4da12905024034fb10c884	-
+file:squad/archive/assets/town/camp-plaque-v06.webp	approved:ui.town.v1.camp-plaque,delivery:product.ui.town.v1.camp-plaque.e26a6f3bd43b	other-repository	e26a6f3bd43b68970368ac6e8083351680528f5f	-
+file:squad/archive/assets/town/camp-sortie-v04.webp	delivery:product.ui.town.v1.camp-go.aa9f648eb568	other-repository	aa9f648eb568c1119b9f85dc620f8b32be3f9ce8	-
+file:squad/archive/assets/town/camp-sortie-v06.webp	approved:ui.town.v1.camp-go,delivery:product.ui.town.v1.camp-go.70a422bc183b	other-repository	70a422bc183b4549c6345f15cbc70388c0fe3cba	-
+file:squad/archive/assets/town/camp-tabs.png	delivery:product.ui.town.v1.camp-icons.1112999adc77	other-repository	1112999adc77420aee3ec6dcedbcb171bfac83ab	-
+file:squad/archive/assets/town/scene-steel.webp		other-repository	dd871926d469610f1647a20cb3cf41d607669f79	-
+file:squad/archive/assets/town/scene-stone.webp		other-repository	ebabacef22263b6e8abc471e9939522e44f5d65c	-
+file:squad/archive/assets/town/scene-tent.webp		other-repository	f64e234816ec702ed49028ab43985808885a9300	-
+file:squad/archive/assets/town/scene-wood.webp		other-repository	740e39bb8fb0a0f3d1ff6bf7e0500bee97a689b0	-
+file:squad/archive/assets/town/v1.webp	delivery:product.background.town.v1.1154e80dbabd	other-repository	1154e80dbabdcc40d77146a97ee8eaef5be65edb	-
+file:squad/archive/assets/town/vd06.webp	delivery:product.background.town.v1.a4f95da28bd5	other-repository	a4f95da28bd5c01b3bde7d8a68f77b9abc494e51	-
+file:squad/archive/assets/town/vd07.webp		other-repository	97666442efa8ec45527a6792944e30d1b5d24818	-
+file:squad/archive/assets/vd04/base.webp		other-repository	bc2a6632c6da9b1d4ce324052a9ee0e6ceeb234a	-
+file:squad/archive/assets/vd04/early1.webp		other-repository	1ef0d0ff857e1da4ebd92ce4ad2b79de28c33e85	-
+file:squad/archive/assets/vd04/later2.webp		other-repository	cb042deb7c5aec5fcbd843cda4c15a15862221a3	-
+file:squad/archive/assets/vd04/later3.webp		other-repository	cd8a9ffec292f5b9f133d03aac1fda913f9f3d49	-
+file:squad/archive/assets/vd04/later4.webp		other-repository	683063614b8f0113e50b794b951056aa9d59c67d	-
+file:squad/archive/assets/vd04/later5.webp		other-repository	78d17c3ced9fa12d5e6fa83f182f4d0cc60c4565	-
+file:squad/archive/assets/vd04/sprites0.webp		other-repository	f8184fa4b5dceb7c928a53c1312799921d4471cb	-
 file:squad/art-concepts/ap-vn-bg/reserve/story-p06-parade.webp		art-source-tree	c61da1e441bf78fd57536fee44c84c642810c46f	-
 file:squad/art-concepts/ap-vn-bg/reserve/story-p06-stage.webp		art-source-tree	484a9367f3b954cdd54c9aea9d756f181ecd7927	-
 file:squad/art-concepts/battle/parade-boss/l60-before-after.webp		art-source-tree	6cdc9362fe8344c5d313d8622b255e95a2393422	-
@@ -1954,18 +1975,11 @@ file:squad/assets/pix/native-actors/soldier-rocket-8x1.png	bspecial:rocket:world
 file:squad/assets/pix/native-actors/vehicle-tank-8x1.png	product.assets.pix.native-actors.vehicle-tank-8x1	product-export	eecc634c4dafe5bbafeeeae0468a1fef978abc95	current:assets/pix/native-actors/vehicle-tank-8x1.png
 file:squad/assets/pix/native-actors/vehicle-tractor-8x1.png	product.assets.pix.native-actors.vehicle-tractor-8x1	product-export	0f6d9b6e11b23b254e410e16f56998408a5cca8c	current:assets/pix/native-actors/vehicle-tractor-8x1.png
 file:squad/assets/town/atlas.webp	product.assets.town.atlas	product-export	6a77b58e229483c5eaa987e750d5013f504537da	current:assets/town/atlas.webp
-file:squad/assets/town/camp-dock-frame-v06.webp	approved:ui.town.v1.camp-dock-frame,delivery:product.ui.town.v1.camp-dock-frame.95f71ff91ff1,product.assets.town.camp-dock-frame-v06	product-export	95f71ff91ff1630d20f9a5fd9f00a5facf552d56	delivery:product.ui.town.v1.camp-dock-frame.95f71ff91ff1
 file:squad/assets/town/camp-go.webp		asset-outside-export	c8447bf5c8dc9ff9cb60867f54ebb1d9555aa6ee	-
 file:squad/assets/town/camp-icons.webp		asset-outside-export	e05e9ded9216bc564043e11e650c90433580c96f	-
-file:squad/assets/town/camp-nav-icons-v06.webp	approved:ui.town.v1.camp-icons,delivery:product.ui.town.v1.camp-icons.58f6e56f1146,product.assets.town.camp-nav-icons-v06	product-export	58f6e56f1146f49decedbf8c5ce2fb2f8810a3f4	delivery:product.ui.town.v1.camp-icons.58f6e56f1146
-file:squad/assets/town/camp-panel-v06.webp	approved:ui.town.v1.camp-panel,delivery:product.ui.town.v1.camp-panel.aefe94efead1,product.assets.town.camp-panel-v06	product-export	aefe94efead1a80e0a4da12905024034fb10c884	delivery:product.ui.town.v1.camp-panel.aefe94efead1
-file:squad/assets/town/camp-plaque-v06.webp	approved:ui.town.v1.camp-plaque,delivery:product.ui.town.v1.camp-plaque.e26a6f3bd43b,product.assets.town.camp-plaque-v06	product-export	e26a6f3bd43b68970368ac6e8083351680528f5f	delivery:product.ui.town.v1.camp-plaque.e26a6f3bd43b
 file:squad/assets/town/camp-plate.webp	delivery:product.ui.town.v1.camp-plate.4f9968b6b8cb	asset-outside-export	4f9968b6b8cba1f1f3434d2da790b6d0297feebb	-
-file:squad/assets/town/camp-sortie-v04.webp	delivery:product.ui.town.v1.camp-go.aa9f648eb568	asset-outside-export	aa9f648eb568c1119b9f85dc620f8b32be3f9ce8	-
 file:squad/assets/town/camp-sortie-v05.webp	delivery:product.ui.town.v1.camp-go.581baac281db	asset-outside-export	581baac281dbbf9e03f4f43b3b9311c951e17c36	-
-file:squad/assets/town/camp-sortie-v06.webp	approved:ui.town.v1.camp-go,delivery:product.ui.town.v1.camp-go.70a422bc183b,product.assets.town.camp-sortie-v06	product-export	70a422bc183b4549c6345f15cbc70388c0fe3cba	delivery:product.ui.town.v1.camp-go.70a422bc183b
 file:squad/assets/town/camp-sortie.svg		asset-outside-export	242b1357e567f801eb24d580111e591583b6a1c2	-
-file:squad/assets/town/camp-tabs.png	delivery:product.ui.town.v1.camp-icons.1112999adc77,product.assets.town.camp-tabs	product-export	1112999adc77420aee3ec6dcedbcb171bfac83ab	delivery:product.ui.town.v1.camp-icons.1112999adc77
 file:squad/assets/town/camp-tabs.svg		asset-outside-export	43779d42a0a0abac29be069d2ddf009583c4fd11	-
 file:squad/assets/town/camp-wing.webp	delivery:product.ui.town.v1.camp-wing.77fa48924e71	asset-outside-export	77fa48924e711f1963f1f67bd7f260cbcd3ef084	-
 file:squad/assets/town/hud-icons.webp	product.assets.town.hud-icons	product-export	432bbc49f35a79b2f0a9846796386968d1cc493e	current:assets/town/hud-icons.webp
@@ -1973,10 +1987,6 @@ file:squad/assets/town/join-backdrop-v01.webp	product.assets.town.join-backdrop-
 file:squad/assets/town/portraits.webp	product.assets.town.portraits	product-export	ec88e32e23442c1736ae89070edb719b980de1a9	current:assets/town/portraits.webp
 file:squad/assets/town/ridge.webp	product.assets.town.ridge	product-export	5b6e0ea4a548f2f22bea836f6bbcda694b71e2b1	current:assets/town/ridge.webp
 file:squad/assets/town/scene-gates.webp	product.assets.town.scene-gates	product-export	86d0dec6cc6bed4c982370d9459ff3c00ac74287	current:assets/town/scene-gates.webp
-file:squad/assets/town/scene-steel.webp	product.assets.town.scene-steel	product-export	dd871926d469610f1647a20cb3cf41d607669f79	current:assets/town/scene-steel.webp
-file:squad/assets/town/scene-stone.webp	product.assets.town.scene-stone	product-export	ebabacef22263b6e8abc471e9939522e44f5d65c	current:assets/town/scene-stone.webp
-file:squad/assets/town/scene-tent.webp	product.assets.town.scene-tent	product-export	f64e234816ec702ed49028ab43985808885a9300	current:assets/town/scene-tent.webp
-file:squad/assets/town/scene-wood.webp	product.assets.town.scene-wood	product-export	740e39bb8fb0a0f3d1ff6bf7e0500bee97a689b0	current:assets/town/scene-wood.webp
 file:squad/assets/town/story-bori-bond02-record.webp	approved:scene.br-bori-bond-02.cg.main,delivery:ap-vn.cg.bori-bond02-record-v01,product.assets.town.story-bori-bond02-record	product-export	5449846f094d146c5b4e737a134257ed7372314a	delivery:ap-vn.cg.bori-bond02-record-v01
 file:squad/assets/town/story-bori-bond05-doodles.webp	approved:scene.br_bori_bond_05.cg.main,delivery:ap-vn.cg.bori-bond05-doodles-v02,product.assets.town.story-bori-bond05-doodles	product-export	b2c565831a0e0556c1725dc2fb158e130584e93f	delivery:ap-vn.cg.bori-bond05-doodles-v02
 file:squad/assets/town/story-camp.webp	product.assets.town.story-camp	product-export	0dc8eeba165f50d92f9de81d0da304f0071fbc8e	current:assets/town/story-camp.webp
@@ -2031,9 +2041,6 @@ file:squad/assets/town/town-b-v2.webp	approved:background.town.v2,delivery:produ
 file:squad/assets/town/town-b-v3.webp	approved:background.town.v3,delivery:product.background.town.v3.36193da5d607,product.assets.town.v3	product-export	36193da5d6079b66f20751127f535807433a900d	delivery:product.background.town.v3.36193da5d607
 file:squad/assets/town/town-b-v4.webp	approved:background.town.v4,delivery:product.background.town.v4.f962ce025bf7,product.assets.town.v4	product-export	f962ce025bf74dfd40da2da950b3db8dcc0f1d3c	delivery:product.background.town.v4.f962ce025bf7
 file:squad/assets/town/town-cast.webp	product.assets.town.town-cast	product-export	480ed85cb17f8922c1c955bb826b2dc2c7e4353a	current:assets/town/town-cast.webp
-file:squad/assets/town/v1.webp	delivery:product.background.town.v1.1154e80dbabd	asset-outside-export	1154e80dbabdcc40d77146a97ee8eaef5be65edb	-
-file:squad/assets/town/vd06.webp	delivery:product.background.town.v1.a4f95da28bd5,product.assets.town.vd06	product-export	a4f95da28bd5c01b3bde7d8a68f77b9abc494e51	delivery:product.background.town.v1.a4f95da28bd5
-file:squad/assets/town/vd07.webp	product.assets.town.vd07	product-export	97666442efa8ec45527a6792944e30d1b5d24818	current:assets/town/vd07.webp
 file:squad/assets/ui/buttons/button-compact-disabled.png	product.assets.ui.buttons.button-compact-disabled	product-export	94522f9b016f7bd27459e2a8f04ab2bfd5b2bf4d	current:assets/ui/buttons/button-compact-disabled.png
 file:squad/assets/ui/buttons/button-compact-ivory.png		asset-outside-export	159617483b426443aca6ff7af2cd55188ccbeadc	-
 file:squad/assets/ui/buttons/button-compact-navy.png	product.assets.ui.buttons.button-compact-navy	product-export	f9035d5aa0be91f668b276a6f71e6a0b4f05a2e0	current:assets/ui/buttons/button-compact-navy.png
@@ -2202,13 +2209,6 @@ file:squad/assets/ux-r-art/ux-r-section-divider-v01.webp	product.assets.ux-r-art
 file:squad/assets/ux-r-art/ux-r-tactical-category-v01.webp	product.assets.ux-r-art.ux-r-tactical-category-v01	product-export	765b3db3c1eaaad2f551090d9792e7251fcfcdc1	current:assets/ux-r-art/ux-r-tactical-category-v01.webp
 file:squad/assets/ux-r-art/ux-r-tactical-panel-v01.webp	product.assets.ux-r-art.ux-r-tactical-panel-v01	product-export	19b443b47a2dfa947e0467ceed9d10b411638d13	current:assets/ux-r-art/ux-r-tactical-panel-v01.webp
 file:squad/assets/ux-r-art/ux-r-title-mungchi-v01.webp	brand.title.composite,product.assets.ux-r-art.ux-r-title-mungchi-v01	product-export	6fede754e74aa8723078831f6502a605af4105e2	brand:brand.title.composite
-file:squad/assets/vd04/base.webp		asset-outside-export	bc2a6632c6da9b1d4ce324052a9ee0e6ceeb234a	-
-file:squad/assets/vd04/early1.webp		asset-outside-export	1ef0d0ff857e1da4ebd92ce4ad2b79de28c33e85	-
-file:squad/assets/vd04/later2.webp		asset-outside-export	cb042deb7c5aec5fcbd843cda4c15a15862221a3	-
-file:squad/assets/vd04/later3.webp		asset-outside-export	cd8a9ffec292f5b9f133d03aac1fda913f9f3d49	-
-file:squad/assets/vd04/later4.webp		asset-outside-export	683063614b8f0113e50b794b951056aa9d59c67d	-
-file:squad/assets/vd04/later5.webp		asset-outside-export	78d17c3ced9fa12d5e6fa83f182f4d0cc60c4565	-
-file:squad/assets/vd04/sprites0.webp		asset-outside-export	f8184fa4b5dceb7c928a53c1312799921d4471cb	-
 file:squad/assets/vn-ui/archive-seal.svg	product.assets.vn-ui.archive-seal	product-export	bf88e730f76644a3f2eb5eb82e132c28a3c2789d	current:assets/vn-ui/archive-seal.svg
 file:squad/assets/vn-ui/completion-medal-v02.webp	product.assets.vn-ui.completion-medal-v02	product-export	299788b140c19df7ed62594ad91404893d842acb	current:assets/vn-ui/completion-medal-v02.webp
 file:squad/assets/vn-ui/completion-medal.svg		asset-outside-export	0ff9cb4d4054d6cedcab3cac88626f5a6ae15f07	-

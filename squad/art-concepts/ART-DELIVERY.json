@@ -4863,7 +4863,7 @@
       "kind": "background",
       "subjectId": "town-campfire",
       "refs": [
-        "source:squad/assets/vd04/layout.js",
+        "source:squad/archive/assets/vd04/layout.js",
         "source:squad/work/product-design/AP-VN-BG.md"
       ],
       "owner": "A3",
@@ -4879,7 +4879,7 @@
       "kind": "background",
       "subjectId": "town-hq",
       "refs": [
-        "source:squad/assets/vd04/layout.js",
+        "source:squad/archive/assets/vd04/layout.js",
         "source:squad/work/product-design/AP-VN-BG.md"
       ],
       "owner": "A3",
@@ -4895,7 +4895,7 @@
       "kind": "background",
       "subjectId": "town-lit",
       "refs": [
-        "source:squad/assets/vd04/layout.js",
+        "source:squad/archive/assets/vd04/layout.js",
         "source:squad/work/product-design/AP-VN-BG.md"
       ],
       "owner": "A3",
@@ -4911,7 +4911,7 @@
       "kind": "background",
       "subjectId": "town-night",
       "refs": [
-        "source:squad/assets/vd04/layout.js",
+        "source:squad/archive/assets/vd04/layout.js",
         "source:squad/work/product-design/AP-VN-BG.md"
       ],
       "owner": "A3",
@@ -4927,7 +4927,7 @@
       "kind": "background",
       "subjectId": "town-plaza",
       "refs": [
-        "source:squad/assets/vd04/layout.js",
+        "source:squad/archive/assets/vd04/layout.js",
         "source:squad/work/product-design/AP-VN-BG.md"
       ],
       "owner": "A3",
@@ -13695,7 +13695,7 @@
         "commit": "4866baa4039f70a222696cf2839475326e869cd5"
       },
       "file": {
-        "path": "squad/assets/town/vd06.webp",
+        "path": "squad/archive/assets/town/vd06.webp",
         "mime": "image/webp",
         "bytes": 729368,
         "sha256": "41c9a3cf9319a89e348603ca79138d1d1a360e65032f5cdaf31e4eff343396fc",
@@ -13742,7 +13742,7 @@
         "commit": "ca288740d6e69867e6ab6d5941b644035f54d553"
       },
       "file": {
-        "path": "squad/assets/town/camp-tabs.png",
+        "path": "squad/archive/assets/town/camp-tabs.png",
         "mime": "image/png",
         "bytes": 3036,
         "sha256": "6e9ba1f9c14baabc796eb0fac2b8685b8db104817ad85617e7de32ee352b1872",
@@ -13828,7 +13828,7 @@
         "commit": "7a13dd8d2b53dcb38f43e0729c8bca41f7d426ab"
       },
       "file": {
-        "path": "squad/assets/town/camp-sortie-v04.webp",
+        "path": "squad/archive/assets/town/camp-sortie-v04.webp",
         "mime": "image/webp",
         "bytes": 3226,
         "sha256": "f9f5b075ad40f2c055a1926d718e1e06e138a0dff1f0b6e372322c9f8f4ae627",
@@ -13957,7 +13957,7 @@
         "commit": "160a238f62b2451ac06d24e47096f0819d9ff13a"
       },
       "file": {
-        "path": "squad/assets/town/camp-nav-icons-v06.webp",
+        "path": "squad/archive/assets/town/camp-nav-icons-v06.webp",
         "mime": "image/webp",
         "bytes": 26046,
         "sha256": "bcea07ec32b2188e7805c6e22ac5786716c53b8c3f3c02ad17dc6511114c9bab",
@@ -14000,7 +14000,7 @@
         "commit": "160a238f62b2451ac06d24e47096f0819d9ff13a"
       },
       "file": {
-        "path": "squad/assets/town/camp-sortie-v06.webp",
+        "path": "squad/archive/assets/town/camp-sortie-v06.webp",
         "mime": "image/webp",
         "bytes": 35768,
         "sha256": "519f9d1869096b185c58b80a5cea1e20fedb08a9bb8a6b2ea82023d0af65da00",
@@ -14043,7 +14043,7 @@
         "commit": "160a238f62b2451ac06d24e47096f0819d9ff13a"
       },
       "file": {
-        "path": "squad/assets/town/camp-dock-frame-v06.webp",
+        "path": "squad/archive/assets/town/camp-dock-frame-v06.webp",
         "mime": "image/webp",
         "bytes": 12110,
         "sha256": "125d3bcac675790b0bf6f2775c18d6062e3a83c420229bb35e0f15cbab6073fc",
@@ -14086,7 +14086,7 @@
         "commit": "160a238f62b2451ac06d24e47096f0819d9ff13a"
       },
       "file": {
-        "path": "squad/assets/town/camp-panel-v06.webp",
+        "path": "squad/archive/assets/town/camp-panel-v06.webp",
         "mime": "image/webp",
         "bytes": 23898,
         "sha256": "2181c5db709a5e0d0c8828763dfcdfe0a6e5c4708e77c8374055e363ab055cbd",
@@ -14129,7 +14129,7 @@
         "commit": "160a238f62b2451ac06d24e47096f0819d9ff13a"
       },
       "file": {
-        "path": "squad/assets/town/camp-plaque-v06.webp",
+        "path": "squad/archive/assets/town/camp-plaque-v06.webp",
         "mime": "image/webp",
         "bytes": 13298,
         "sha256": "4e724b2f561fa1688dc6ee6b21d0999ed7535d1e5f118767bc9b8cfcafabb000",
@@ -15317,7 +15317,7 @@
       "category": "background",
       "owner": "narrative",
       "sourceRef": {
-        "path": "squad/assets/vd04/layout.js",
+        "path": "squad/archive/assets/vd04/layout.js",
         "recordId": "VD04",
         "commit": "61128373b8c36187a044337495387ae8b0e060f0"
       },
@@ -15349,7 +15349,7 @@
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/assets/vd04/layout.js",
+            "path": "squad/archive/assets/vd04/layout.js",
             "recordId": "VD04",
             "commit": "61128373b8c36187a044337495387ae8b0e060f0"
           }
@@ -15362,7 +15362,7 @@
       "category": "background",
       "owner": "narrative",
       "sourceRef": {
-        "path": "squad/assets/vd04/layout.js",
+        "path": "squad/archive/assets/vd04/layout.js",
         "recordId": "VD04",
         "commit": "61128373b8c36187a044337495387ae8b0e060f0"
       },
@@ -15394,7 +15394,7 @@
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/assets/vd04/layout.js",
+            "path": "squad/archive/assets/vd04/layout.js",
             "recordId": "VD04",
             "commit": "61128373b8c36187a044337495387ae8b0e060f0"
           }
@@ -15407,7 +15407,7 @@
       "category": "background",
       "owner": "narrative",
       "sourceRef": {
-        "path": "squad/assets/vd04/layout.js",
+        "path": "squad/archive/assets/vd04/layout.js",
         "recordId": "VD04",
         "commit": "61128373b8c36187a044337495387ae8b0e060f0"
       },
@@ -15439,7 +15439,7 @@
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/assets/vd04/layout.js",
+            "path": "squad/archive/assets/vd04/layout.js",
             "recordId": "VD04",
             "commit": "61128373b8c36187a044337495387ae8b0e060f0"
           }
@@ -15452,7 +15452,7 @@
       "category": "background",
       "owner": "narrative",
       "sourceRef": {
-        "path": "squad/assets/vd04/layout.js",
+        "path": "squad/archive/assets/vd04/layout.js",
         "recordId": "VD04",
         "commit": "61128373b8c36187a044337495387ae8b0e060f0"
       },
@@ -15484,7 +15484,7 @@
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/assets/vd04/layout.js",
+            "path": "squad/archive/assets/vd04/layout.js",
             "recordId": "VD04",
             "commit": "61128373b8c36187a044337495387ae8b0e060f0"
           }
@@ -15497,7 +15497,7 @@
       "category": "background",
       "owner": "narrative",
       "sourceRef": {
-        "path": "squad/assets/vd04/layout.js",
+        "path": "squad/archive/assets/vd04/layout.js",
         "recordId": "VD04",
         "commit": "61128373b8c36187a044337495387ae8b0e060f0"
       },
@@ -15529,7 +15529,7 @@
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/assets/vd04/layout.js",
+            "path": "squad/archive/assets/vd04/layout.js",
             "recordId": "VD04",
             "commit": "61128373b8c36187a044337495387ae8b0e060f0"
           }
@@ -15547,7 +15547,7 @@
         "commit": "175aa25db9a4f02994dd7427c9cfc74437177202"
       },
       "file": {
-        "path": "squad/assets/town/v1.webp",
+        "path": "squad/archive/assets/town/v1.webp",
         "mime": "image/webp",
         "bytes": 692426,
         "sha256": "4cc67fcb838f33d9d3e26b7b9c1461514f97bcdfbadf70380d82f7e6b9dcfc7c",
@@ -34915,30 +34915,6 @@
       "source": "current:assets/town/atlas.webp"
     },
     {
-      "id": "product.assets.town.camp-dock-frame-v06",
-      "source": "delivery:product.ui.town.v1.camp-dock-frame.95f71ff91ff1"
-    },
-    {
-      "id": "product.assets.town.camp-nav-icons-v06",
-      "source": "delivery:product.ui.town.v1.camp-icons.58f6e56f1146"
-    },
-    {
-      "id": "product.assets.town.camp-panel-v06",
-      "source": "delivery:product.ui.town.v1.camp-panel.aefe94efead1"
-    },
-    {
-      "id": "product.assets.town.camp-plaque-v06",
-      "source": "delivery:product.ui.town.v1.camp-plaque.e26a6f3bd43b"
-    },
-    {
-      "id": "product.assets.town.camp-sortie-v06",
-      "source": "delivery:product.ui.town.v1.camp-go.70a422bc183b"
-    },
-    {
-      "id": "product.assets.town.camp-tabs",
-      "source": "delivery:product.ui.town.v1.camp-icons.1112999adc77"
-    },
-    {
       "id": "product.assets.town.hud-icons",
       "source": "current:assets/town/hud-icons.webp"
     },
@@ -34957,22 +34933,6 @@
     {
       "id": "product.assets.town.scene-gates",
       "source": "current:assets/town/scene-gates.webp"
-    },
-    {
-      "id": "product.assets.town.scene-steel",
-      "source": "current:assets/town/scene-steel.webp"
-    },
-    {
-      "id": "product.assets.town.scene-stone",
-      "source": "current:assets/town/scene-stone.webp"
-    },
-    {
-      "id": "product.assets.town.scene-tent",
-      "source": "current:assets/town/scene-tent.webp"
-    },
-    {
-      "id": "product.assets.town.scene-wood",
-      "source": "current:assets/town/scene-wood.webp"
     },
     {
       "id": "product.assets.town.story-camp",
@@ -35137,14 +35097,6 @@
     {
       "id": "product.assets.town.v1",
       "source": "delivery:product.background.town.v1.36f388de9ddc"
-    },
-    {
-      "id": "product.assets.town.vd06",
-      "source": "delivery:product.background.town.v1.a4f95da28bd5"
-    },
-    {
-      "id": "product.assets.town.vd07",
-      "source": "current:assets/town/vd07.webp"
     },
     {
       "id": "product.assets.ui.buttons.button-compact-disabled",
