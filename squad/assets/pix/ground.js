@@ -32,6 +32,11 @@ for (let i = 0; i < NOISE.length; i++) NOISE[i] = hash2(i & 63, i >> 6) & 255;
 /* 땅에 쓰는 색 번호 */
 const G1 = 0, G2 = 1, EDGE = 2, ROAD1 = 3, ROAD2 = 4, ROADMIX = 5, CRACK = 6, CURBA = 7, CURBB = 8, CURBMIX = 9, LINE = 10, LINEDIM = 11;
 const NC = 12;
+// Sand Pass only: separate the warm infantry silhouettes from the ground.
+// Grade the drawing palette, not the original plate or its shared shoulder texture.
+const SAND_PASS_ROAD_GRADE = {
+  road: '#465461', band: '#505e69', curbLight: '#c3b5a8', curbDark: '#955654', line: '#949da2',
+};
 /* 줄마다 쓰는 색(안개 단계 두 개) — 모듈 단위 표라 쓰레기가 없다.
    색은 Int32로 둔다: 불투명 색(알파 0xFF)은 부호 있는 32비트로 -2^24..-1이라 작은 정수(Smi)로 다뤄져
    함수에 넘겨도 상자(HeapNumber)에 담기지 않는다(Uint32 그대로면 2^31 이상이라 매번 상자가 생긴다, T6). */
@@ -138,6 +143,12 @@ export function createGround() {
       [p.road, p.road2] = direct.road.map(u);
       [p.g1, p.g2] = direct.ground.map(u);
     }
+    if (b.terrainArt === 'sand-pass') {
+      const grade = SAND_PASS_ROAD_GRADE;
+      p.road = u(grade.road); p.road2 = u(grade.band);
+      p.curbA = u(grade.curbLight); p.curbB = u(grade.curbDark);
+      p.line = u(grade.line);
+    }
     const env = envs.get(b.terrainArt);
     // Sand Pass keeps the playable asphalt clear; only its horizon seam gets haze.
     const lateRoadHaze = b.terrainArt === 'sand-pass' && !!env?.shoulder;
@@ -148,7 +159,19 @@ export function createGround() {
       const road = planeU32(env.road), lookup = new Map(), indices = new Uint16Array(road.length), list = [];
       for (let i = 0; i < road.length; i++) { const c = road[i]; let k = lookup.get(c); if (k === undefined) { k = list.length; lookup.set(c, k); list.push(c); } indices[i] = k; }
       const colors = new Uint32Array(list.length * 5);
-      list.forEach((c, i) => { const base = c ? lerpU32(p.road, c, lateRoadHaze ? 0.26 : 0.45) : p.road; for (let f = 0; f < 5; f++) colors[i * 5 + f] = f && !lateRoadHaze ? lerpU32(base, p.fog, f / 4) : base; });
+      const sandPass = b.terrainArt === 'sand-pass';
+      const [roadR, roadG, roadB] = chans(p.road);
+      list.forEach((c, i) => {
+        let base = p.road;
+        if (c && sandPass) {
+          // Keep the plate's surface detail; don't blend its brown hue back into the driving lane.
+          // Do this once for the palette, never in the per-frame pixel loop.
+          const [r, g, b] = chans(c);
+          const grain = Math.max(-12, Math.min(12, Math.round(((3 * r + 6 * g + b) / 10 - 128) * 0.22)));
+          base = pack(roadR + grain, roadG + grain, roadB + grain);
+        } else if (c) base = lerpU32(p.road, c, 0.45);
+        for (let f = 0; f < 5; f++) colors[i * 5 + f] = f && !lateRoadHaze ? lerpU32(base, p.fog, f / 4) : base;
+      });
       const shoulderColors = env.shoulder ? new Uint32Array(list.length * 5) : null;
       if (shoulderColors) list.forEach((c, i) => {
         const b = c ? lerpU32(p.g1, c, 0.24) : p.g1;
