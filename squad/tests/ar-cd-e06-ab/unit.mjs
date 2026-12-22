@@ -540,7 +540,7 @@ test('Moru receipt shares the detail skill shout and describes the live kit', as
   assert.equal(joinCardQuote(fresh, 'mungchi'), HEROES.mungchi.line);
   const first = joinCombatNotes('fox', 1);
   assert.match(first.skill, /전방 4m.*3초.*45%.*15초/);
-  assert.match(first.passive, /5% 확률로 추가 피해/);
+  assert.match(first.passive, /5% 확률로 해당 타격 피해의 100%를 추가/);
   assert.equal(first.supportName, '대장 화력');
   assert.match(first.support, /대장의 공격력이 10%/);
   assert.match(joinCombatNotes('fox', 2, 3).skill, /47\.78%/, 'CD-HR2 2026-12-21: Lv10 cap 70%, Lv2 0.4778');

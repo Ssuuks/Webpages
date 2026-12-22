@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.124.0';
+const VERSION = 'squad-v2.125.0';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/ui/results/result-victory-blank-v01.png',
@@ -217,6 +217,8 @@ const SHELL = [
   './assets/battle/endless-product.js', './assets/battle/endless-session.js',
   './assets/battle/endless-ledger.js', './assets/battle/endless-loadout.js',
   './assets/battle/telegraph-view.js',
+  './assets/battle/strike-aim.js',
+  './assets/battle/boss-duel.js',
   './assets/battle/runtime.js',
   './assets/battle/growth.js',
   './assets/battle/squad.js',

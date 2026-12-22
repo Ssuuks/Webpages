@@ -59,6 +59,10 @@ export function c1BossDef(L, cycle=1) {
   const [named,mid] = C1_BOSS_ROWS[worldOf(L)];
   return 'bboss:' + (isWorldEnd(L) ? named+'-king' : C1_NAMED_ENCOUNTERS.has(L) ? named : mid);
 }
+// Boss HP multiplier per stage, fitted by bots on the real stages so an average formation sees the boss's own fight at
+// least once: midbosses about 10 s, named bosses 15-30 s, finals 25-45 s. Stages not listed keep their generated HP.
+const C1_BOSS_HP = Object.freeze({ 1: 1.4, 2: 3, 3: 3, 4: 6.7, 5: 2, 6: 4.4, 7: 2.3, 8: 3.2, 9: 5.7, 10: 7.5, 11: 2.4, 12: 4.4, 13: 3.7, 14: 2.7, 15: 7.5, 16: 8.7, 19: 2.3, 20: 2.1, 21: 2.1, 22: 3.8, 23: 2.5, 24: 1.6, 25: 2.2, 26: 3.7, 27: 1.2, 28: 3.2, 30: 3.2, 31: 2.4, 32: 1.7, 33: 2.2, 34: 1.8, 40: 0.55, 45: 1.5, 50: 1.35, 59: 1.2, 65: 1.2, 68: 1.1, 71: 1.3, 75: 2, 80: 2.6, 85: 1.25, 91: 1.6, 95: 1.6, 115: 1.3 });
+export const c1BossHpMul = (L, cycle = 1) => (cycle === 1 ? C1_BOSS_HP[L] ?? 1 : 1);
 export const isKingBossDef = def => typeof def === 'string' && C1_BOSS_ROWS.some(([named])=>def==='bboss:'+named+'-king');
 export const isMidBossDef = def => typeof def === 'string' && def.startsWith('bboss:mid-');
 export function midBossLabel(def) {
