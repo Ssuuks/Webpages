@@ -15,7 +15,7 @@ function fixture(){
   setAttribute(k,v){this[k]=v;},textContent:''});return nodes.get(id)};
  const nop=()=>{};
  const g=vm.createContext({$,data:{coins:289,deck:{lead:'fox'}},mode:'card',s:null,SCREENS:['scrTown','scrCard','scrHero'],TOWN_SUBSCREENS:new Set(),
-  townSceneVisible:false,vnBattleReveal:null,closeResourceHint:nop,townView:{setActive:nop},renderVillageTabs:nop,trainingView:{track:nop,setView:nop},matesView:{setView:nop},renderHero:nop,armHistory:nop,sfx:{click:nop},
+  townSceneVisible:false,vnBattleReveal:null,syncField:nop,coverEntry:nop,prepareStories:nop,closeResourceHint:nop,townView:{setActive:nop},renderVillageTabs:nop,trainingView:{track:nop,setView:nop},matesView:{setView:nop},renderHero:nop,armHistory:nop,sfx:{click:nop},
   syncSkillMode:nop,syncSkillAvoidRect:nop,syncFormationHudTop:nop,renderer:{},updateMusic:nop,arenaSpeechT:0,compact:String,heroTab:'hero',heroPickFromCard:false,
   setTimeout(fn){timers.set(++next,fn);return next;},clearTimeout(id){timers.delete(id);}});
  vm.runInContext(slice('let toastT = 0;','let arenaSpeechT = 0;')+
