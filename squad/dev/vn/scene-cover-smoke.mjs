@@ -25,8 +25,8 @@ function sampler() {
 }
 
 const browser = await chromium.launch({args: ['--no-sandbox']});
-async function run(name, {delay = 500, fail = false, reducedMotion = 'no-preference', resume = false, ahead = false} = {}) {
-  const context = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true, reducedMotion, serviceWorkers: 'block'});
+async function run(name, {delay = 500, fail = false, reducedMotion = 'no-preference', resume = false, ahead = false, width = 390, height = 844, reread = false} = {}) {
+  const context = await browser.newContext({viewport: {width, height}, hasTouch: true, isMobile: true, reducedMotion, serviceWorkers: 'block'});
   const page = await context.newPage(), errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   await page.route('**/*.{webp,png}', async r => { if (fail) return r.abort(); await new Promise(f => setTimeout(f, delay)); return r.continue(); });
@@ -58,6 +58,28 @@ async function run(name, {delay = 500, fail = false, reducedMotion = 'no-prefere
     console.log('PASS ' + name);
     return;
   }
+  if (reread) {
+    // Reload in the middle of a story, then come back: the same beat must come back with its picture, never an empty stage.
+    const ready = () => page.waitForFunction("!document.getElementById('storyVN').hidden && document.querySelector('.vn-stage img')?.complete", null, {timeout: 20000});
+    const beat = () => page.evaluate("(({occurrenceId:id,sessionId,cursor}) => ({id,sessionId,cursor}))(__squad.app.game().app.sceneSession)");
+    await enter();
+    await page.waitForFunction("!document.getElementById('storyVN').hidden", null, {timeout: 15000});
+    // The first beats are black or a centred sound by design: read on to a spoken line over a picture.
+    for (let i = 0; i < 20 && !(await page.evaluate("!!document.querySelector('.vn-stage img') && !document.getElementById('storyVN').classList.contains('vn-centered')")); i++) {
+      await page.locator('#storyVN [data-vn=next]').evaluate(b => b.click()); await page.waitForTimeout(200);
+    }
+    await ready();
+    const saved = await beat(); assert.ok(saved.cursor > 0, 'reload happens mid-story');
+    await enter(); await ready();
+    const frames = await page.evaluate('frames_');
+    assert.ok(frames.some(f => f.story), 'the story came back');
+    assert.deepEqual(frames.filter(f => f.bare), [], 'resumed on an empty stage');
+    assert.ok(frames.some(f => f.cover && !f.story), 'covered while the picture was on its way');
+    assert.deepEqual(await beat(), saved, 'same scene, session and beat');
+    await uncovered(); assert.deepEqual(errors, []);
+    await context.close(); console.log('PASS ' + name);
+    return;
+  }
   await enter();
   await page.locator('#storyVN [data-vn=skip]').evaluate(b => { b.click(); b.click(); });
   await page.waitForFunction("__squad.mode==='play'", null, {timeout: 20000});
@@ -81,5 +103,6 @@ async function run(name, {delay = 500, fail = false, reducedMotion = 'no-prefere
   console.log('PASS ' + name);
 }
 try {
-  await Promise.all([run('slow pictures, then resume', {resume: true}), run('reduced motion', {reducedMotion: 'reduce'}), run('pictures unavailable', {fail: true}), run('first story ready on the title', {ahead: true})]);
+  await Promise.all([run('slow pictures, then resume', {resume: true}), run('reduced motion', {reducedMotion: 'reduce'}), run('pictures unavailable', {fail: true}), run('first story ready on the title', {ahead: true}),
+    run('reload mid-story, 320px', {reread: true, delay: 1200, width: 320, height: 568})]);
 } finally { await browser.close(); }

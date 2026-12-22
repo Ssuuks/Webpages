@@ -11,7 +11,7 @@ import { maxCycle } from './store.js';
 import { SCENE_ART, SCENE_CUTS, sceneBackground } from './settlementart.js';
 import { worldOf } from './c1.js';
 import { parseVNJSON } from './catalog/narrative-data.js';
-import { fetchAhead, mountVN, visualClip, visualImages, visualMotions, warmImages } from './vn-player.js';
+import { fetchAhead, imagesWarm, mountVN, visualClip, visualImages, visualMotions, warmImages } from './vn-player.js';
 import { cueAt } from './story-bgm.js';
 import {JOIN_ART, JOIN_SCENE_MOTION} from './join-art.js';
 
@@ -313,6 +313,7 @@ export function createStoryView(ctx) {
   /* 장면의 그림을 나오는 순서대로: first 첫 컷, stills 전체, motions 움직이는 컷 */
   function sceneArt(sc, from = 0) {
     if (!sc?.lines?.length || !usesVN(sc) || !hasVNShell()) return null;
+    from = Math.min(from, sc.lines.length - 1);
     const visuals = sc.lines.slice(from).map((line, k) => poseVisual(lineVisual(sc, sc.lines, from + k), line));
     const clip = v => { const r = visualClip(v, vnArt); return typeof r === 'string' ? r : r?.clip; };
     return { first: visualImages(visuals[0], vnArt), stills: [...new Set(visuals.flatMap(v => visualImages(v, vnArt)))],
@@ -325,12 +326,32 @@ export function createStoryView(ctx) {
     return Promise.all([near, rest]);
   }
   /* 장면을 열기 직전: 앞 화면에서 다 받아 두었으면 바로 끝난다 */
-  function enterArt(sc) {
-    const art = sceneArt(sc);
+  function enterArt(sc, from = 0) {
+    const art = sceneArt(sc, from);
     if (!art) return null;
     const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
     const all = loadScene(art), first = warmImages(art.first);
     return Promise.race([all, wait(SCENE_ART_WAIT).then(() => Promise.race([first, wait(FIRST_ART_WAIT - SCENE_ART_WAIT)]))]);
+  }
+  /* 이어보기 때 읽던 장면: 확정된 컷 목록(선택 뒤 덧붙은 컷 포함)을 그대로 쓴다 */
+  const activeScene = (sc, a) => (sc && Array.isArray(a?.frames) && a.frames.length ? { ...sc, lines: a.frames } : sc);
+  /* 저장 없이 바로 여는 장면(이어보기 · 다시 보기 · 대화)의 공통 입구. 여는 컷의 그림이 이미 있으면 그 자리에서 열고,
+     아니면 가림막 뒤에서 기다린다(그동안 isOpen은 참). 기다리는 사이 화면이 초기화되면 열지 않는다 */
+  function openScene(sc, replay, sessionId = null, at = 0) {
+    const shownScene = sessionId ? activeScene(sc, ctx.scene.active()) : sc;
+    const first = sceneArt(shownScene, at)?.first ?? [];
+    const ready = enterArt(shownScene, at);
+    if (!ready || imagesWarm(first)) { startScene(sc, replay, sessionId, at); return; }
+    const generation = viewGeneration, uncover = ctx.cover?.() ?? (() => {});
+    closePilot();
+    stopTyping();
+    root().hidden = true;
+    pumping = true;
+    void ready.then(() => {
+      if (generation !== viewGeneration) return;
+      pumping = false;
+      startScene(sc, replay, sessionId, at);
+    }).finally(uncover);
   }
   /* 앞 화면(타이틀·마을·지역 선택·결과)에서: 다음에 열릴 장면의 그림을 미리 받는다. 조회만 하고 아무것도 확정하지 않는다.
      idle은 다음 쉬는 틈을 기다리고, 그사이 화면이 바뀌었으면 false를 준다 — 계기 하나를 찾는 셈마다 틈을 나눈다 */
@@ -340,7 +361,7 @@ export function createStoryView(ctx) {
       for (const id of ids) {
         if (!id || done.has(id) || done.size >= SCENES_AHEAD) continue;
         const now = ctx.scene.active?.();
-        const art = sceneArt(ctx.scene.definition?.(id), id === now?.occurrenceId ? now.cursor : 0);
+        const sc = ctx.scene.definition?.(id), art = id === now?.occurrenceId ? sceneArt(activeScene(sc, now), now.cursor) : sceneArt(sc);
         if (art) { if (done.size) void warmImages(art.first); else void loadScene(art); }
         done.add(id);
       }
@@ -358,7 +379,7 @@ export function createStoryView(ctx) {
     const done = cur;
     if (done) done.read = read;
     if (done?.replay || (!done && queue.replay)) {
-      if (queue.length) { startScene(queue.shift().sc, true); return; }
+      if (queue.length) { openScene(queue.shift().sc, true); return; }
       close(); return;
     }
     const generation=viewGeneration;
@@ -465,7 +486,7 @@ export function createStoryView(ctx) {
     queue = scenes.map((sc) => ({ sc }));
     queue.replay = !!opt.replay;
     after = done || null;
-    if (queue.replay) { startScene(queue.shift().sc, true); return true; }
+    if (queue.replay) { openScene(queue.shift().sc, true); return true; }
     nextScene();
     return true;
   }
@@ -491,14 +512,14 @@ export function createStoryView(ctx) {
     if (isOpen() || !Array.isArray(lines) || !lines.length || lines.some(x => typeof x?.who !== 'string' || typeof x?.text !== 'string')) return false;
     queue = [];
     after = null;
-    startScene({ id: 'bond-excerpt', title, excerpt: true, lines, background }, true);
+    openScene({ id: 'bond-excerpt', title, excerpt: true, lines, background }, true);
     return true;
   }
   function playChoice(title, line, options, answer, onClosed, bgm) {
     if (isOpen() || !options.length || typeof answer !== 'function') return false;
     queue=[];
     after=null;
-    startScene({id:'camp-excerpt',title,excerpt:true,lines:[line],...(bgm?{bgm}:{}),choice:{options,answer,onClosed,done:null}},false);
+    openScene({id:'camp-excerpt',title,excerpt:true,lines:[line],...(bgm?{bgm}:{}),choice:{options,answer,onClosed,done:null}},false);
     return true;
   }
   function advanceChoice() {
@@ -548,7 +569,7 @@ export function createStoryView(ctx) {
     if (!sc) return false;
     queue = []; queue.replay = false;
     after = done || null;
-    startScene(sc, false, a.sessionId, a.cursor);
+    openScene(sc, false, a.sessionId, a.cursor);
     return true;
   }
 
