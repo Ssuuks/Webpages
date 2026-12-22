@@ -621,7 +621,7 @@ function coverEntry(id) {
   if (entered.has(key)) return;
   entered.add(key);
   const art = screenImages($(id));
-  if (!imagesWarm(art)) void cover.during(warmImages(art), { label: ENTRY_LABEL[id], cap: ENTRY_WAIT });
+  if (!imagesWarm(art)) void cover.during(warmImages(art, true), { label: ENTRY_LABEL[id], cap: ENTRY_WAIT });
 }
 /* 다음 이야기의 그림을 앞 화면에서 미리 받는다(데이터 절약 모드는 제외). 순서는 실제로 열리는 순서: 엔딩 → 깬 뒤 → 합류 → 마을 → 다음 판 카드 */
 const STORY_AHEAD = new Set(['scrLanding', 'scrTown', 'scrLevels', 'scrResult']);
@@ -5924,7 +5924,9 @@ function start() {
 
 const hot = window.claude && window.claude.hot;
 // 개발용 핫 리로드: 진행은 IndexedDB 앱 저장이 정본이라 스냅숏에 싣지 않는다
-void warmImages(screenImages($('scrLanding'), { all: true }));   // 타이틀 그림은 부팅 안내가 떠 있는 동안 글꼴과 함께 받는다
+void warmImages(screenImages($('scrLanding'), { all: true }), true);   // 타이틀 그림은 부팅 안내가 떠 있는 동안 글꼴과 함께 받는다
+// 이어볼(또는 첫) 이야기의 그림도 도트 시트보다 먼저 줄 세운다. 그 뒤 이야기는 타이틀이 뜬 뒤 prepareStories가 이어 받는다
+if (app.status === 'ready' && !navigator.connection?.saveData) void story.prepare(firstSortie(data) ? [{ kind: 'first' }] : []);
 const fontsReady = document.fonts && document.fonts.load ? Promise.race([
   Promise.all([document.fonts.load('40px "Jua"'), document.fonts.ready, renderer.ready || Promise.resolve()]),
   new Promise((r) => setTimeout(r, 1500)),

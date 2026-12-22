@@ -310,27 +310,32 @@ export function createStoryView(ctx) {
     ctx.onStale?.();
     return true;
   }
-  /* 장면의 그림을 나오는 순서대로: first 첫 컷, stills 전체, motions 움직이는 컷 */
+  /* 장면의 그림을 나오는 순서대로: first 여는 컷, lead 처음 보일 그림(검은 컷으로 시작하는 장면이 있다), stills 전체, motions 움직이는 컷 */
   function sceneArt(sc, from = 0) {
     if (!sc?.lines?.length || !usesVN(sc) || !hasVNShell()) return null;
     from = Math.min(from, sc.lines.length - 1);
     const visuals = sc.lines.slice(from).map((line, k) => poseVisual(lineVisual(sc, sc.lines, from + k), line));
     const clip = v => { const r = visualClip(v, vnArt); return typeof r === 'string' ? r : r?.clip; };
-    return { first: visualImages(visuals[0], vnArt), stills: [...new Set(visuals.flatMap(v => visualImages(v, vnArt)))],
+    const cuts = visuals.map(v => visualImages(v, vnArt));
+    return { first: cuts[0], lead: cuts.find(c => c.length) ?? [], stills: [...new Set(cuts.flat())],
       motions: D().set.low ? [] : [...new Set(visuals.flatMap(v => [...visualMotions(v, vnArt), clip(v)]).filter(Boolean))] };
   }
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  /* 처음 보일 그림을 먼저, 나머지는 그 뒤에. 처음 그림이 늦어도 FIRST_ART_WAIT 뒤에는 나머지를 시작한다 */
   function loadScene(art) {
-    const near = warmImages([...art.first, ...art.stills.slice(0, DECODE_AHEAD)]);
-    const rest = fetchAhead(art.stills.slice(DECODE_AHEAD));
-    void fetchAhead(art.motions);
-    return Promise.all([near, rest]);
+    const lead = warmImages(art.lead, true);
+    return Promise.race([lead, wait(FIRST_ART_WAIT)]).then(() => {
+      const near = warmImages(art.stills.slice(0, DECODE_AHEAD));
+      const rest = fetchAhead(art.stills.slice(DECODE_AHEAD));
+      void fetchAhead(art.motions);
+      return Promise.all([lead, near, rest]);
+    });
   }
   /* 장면을 열기 직전: 앞 화면에서 다 받아 두었으면 바로 끝난다 */
   function enterArt(sc, from = 0) {
     const art = sceneArt(sc, from);
     if (!art) return null;
-    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-    const all = loadScene(art), first = warmImages(art.first);
+    const all = loadScene(art), first = warmImages(art.first, true);
     return Promise.race([all, wait(SCENE_ART_WAIT).then(() => Promise.race([first, wait(FIRST_ART_WAIT - SCENE_ART_WAIT)]))]);
   }
   /* 이어보기 때 읽던 장면: 확정된 컷 목록(선택 뒤 덧붙은 컷 포함)을 그대로 쓴다 */
@@ -357,12 +362,14 @@ export function createStoryView(ctx) {
      idle은 다음 쉬는 틈을 기다리고, 그사이 화면이 바뀌었으면 false를 준다 — 계기 하나를 찾는 셈마다 틈을 나눈다 */
   async function prepare(wheres = [], idle = async () => true) {
     const done = new Set();
+    let lead = null;   // 바로 다음 장면의 첫 그림: 뒤 장면은 이것이 온 뒤에 받는다
     const load = ids => {
       for (const id of ids) {
         if (!id || done.has(id) || done.size >= SCENES_AHEAD) continue;
         const now = ctx.scene.active?.();
         const sc = ctx.scene.definition?.(id), art = id === now?.occurrenceId ? sceneArt(activeScene(sc, now), now.cursor) : sceneArt(sc);
-        if (art) { if (done.size) void warmImages(art.first); else void loadScene(art); }
+        if (art && lead) void lead.then(() => warmImages(art.lead));
+        else if (art) { void loadScene(art); lead = Promise.race([warmImages(art.lead, true), wait(FIRST_ART_WAIT)]); }
         done.add(id);
       }
     };

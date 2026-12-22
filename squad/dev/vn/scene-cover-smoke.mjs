@@ -29,7 +29,8 @@ async function run(name, {delay = 500, fail = false, reducedMotion = 'no-prefere
   const context = await browser.newContext({viewport: {width, height}, hasTouch: true, isMobile: true, reducedMotion, serviceWorkers: 'block'});
   const page = await context.newPage(), errors = [];
   page.on('pageerror', e => errors.push(String(e)));
-  await page.route('**/*.{webp,png}', async r => { if (fail) return r.abort(); await new Promise(f => setTimeout(f, delay)); return r.continue(); });
+  let held = null;   // story pictures wait for this when set
+  await page.route('**/*.{webp,png}', async r => { if (held && /\/story-[^/]*$/.test(r.request().url())) await held; if (fail) return r.abort(); await new Promise(f => setTimeout(f, delay)); return r.continue(); });
   await page.addInitScript(sampler);
   const enter = async () => {
     await page.goto(base, {waitUntil: 'domcontentloaded'});
@@ -70,11 +71,14 @@ async function run(name, {delay = 500, fail = false, reducedMotion = 'no-prefere
     }
     await ready();
     const saved = await beat(); assert.ok(saved.cursor > 0, 'reload happens mid-story');
-    await enter(); await ready();
+    // The title now fetches this picture early, so keep it back until the player has already tapped.
+    let arrive; held = new Promise(done => { arrive = done; });
+    await enter(); await page.waitForTimeout(600);
+    assert.equal(await page.evaluate("document.getElementById('sceneCover').hidden"), false, 'covered while the picture is on its way');
+    arrive(); await ready();
     const frames = await page.evaluate('frames_');
     assert.ok(frames.some(f => f.story), 'the story came back');
     assert.deepEqual(frames.filter(f => f.bare), [], 'resumed on an empty stage');
-    assert.ok(frames.some(f => f.cover && !f.story), 'covered while the picture was on its way');
     assert.deepEqual(await beat(), saved, 'same scene, session and beat');
     await uncovered(); assert.deepEqual(errors, []);
     await context.close(); console.log('PASS ' + name);

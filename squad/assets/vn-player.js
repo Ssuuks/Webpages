@@ -5,12 +5,14 @@
 const KEEP = 16;
 const held = new Map();
 
-export function warmImage(src) {
+/* urgent: 지금 화면이 기다리는 그림. 먼저 줄 선 도트 시트·미리 받기보다 앞에서 받는다 */
+export function warmImage(src, urgent = false) {
   if (!src || typeof src !== 'string' || typeof Image !== 'function') return Promise.resolve(false);
   const hit = held.get(src);
   if (hit) { held.delete(src); held.set(src, hit); return hit.ready; }
   const img = new Image();
   img.decoding = 'async';
+  if (urgent === true) img.fetchPriority = 'high';   // src보다 먼저 정해야 듣는다
   const loaded = new Promise((resolve) => { img.onload = () => resolve(true); img.onerror = () => resolve(false); });
   img.src = src;
   const ready = (typeof img.decode === 'function' ? img.decode().then(() => true, () => loaded) : loaded)
@@ -24,7 +26,7 @@ export function warmImage(src) {
 
 /* 이미 받아 디코딩까지 끝난 그림들인가 — 그렇다면 기다리는 화면을 띄우지 않는다 */
 export const imagesWarm = (srcs) => (srcs || []).every((src) => held.get(src)?.done);
-export const warmImages = (srcs) => Promise.all([...new Set((srcs || []).filter(Boolean))].map(warmImage));
+export const warmImages = (srcs, urgent = false) => Promise.all([...new Set((srcs || []).filter(Boolean))].map((src) => warmImage(src, urgent)));
 
 /* 내려받기만 먼저(디코딩은 볼 때): 큰 장면 전체를 메모리에 펼치지 않고 브라우저 캐시에 넣어 둔다.
    낮은 우선순위로 몇 장씩만 받고, 같은 주소는 한 번만 — 실패하면 잊어서 다음에 다시 시도한다 */

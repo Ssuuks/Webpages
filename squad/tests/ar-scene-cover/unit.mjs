@@ -3,7 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createSceneCover, screenImages, COVER_HINT} from '../../assets/scene-cover.js';
-import {fetchAhead} from '../../assets/vn-player.js';
+import {fetchAhead, warmImage, warmImages} from '../../assets/vn-player.js';
+import vm from 'node:vm';
 import {boot} from '../ar-a01/fixtures.mjs';
 import {scenesAhead, sceneUpcoming, sceneNow} from '../../assets/app/commands.js';
 
@@ -100,4 +101,52 @@ test('scenesAhead names the scene that really opens and changes nothing', async 
   assert.equal(JSON.stringify(app.game()), before);
   assert.equal((await app.dispatch({type: 'scene.enqueue', where: first})).ok, true);
   assert.equal(sceneNow(app.catalog, app.game()).nextId, ids[0]);
+});
+
+test('a picture the screen is waiting for is asked for with high priority, set before its address', async t => {
+  const prior = globalThis.Image, asked = [];
+  t.after(() => { globalThis.Image = prior; });
+  globalThis.Image = class { set src(v) { asked.push([v, this.fetchPriority ?? 'auto']); } decode() { return Promise.resolve(); } };
+  assert.deepEqual(await warmImages(['p1', 'p2', 'p1']), [true, true]);   // array index must not read as urgent
+  assert.deepEqual(await warmImages(['p3', 'p1'], true), [true, true]);
+  await warmImage('p4', true);
+  assert.deepEqual(asked, [['p1', 'auto'], ['p2', 'auto'], ['p3', 'high'], ['p4', 'high']]);
+});
+
+test('a scene asks for the picture it opens on first; the rest waits for it, but never longer than the cap', async t => {
+  t.mock.timers.enable({apis: ['setTimeout']});
+  const source = readFileSync(new URL('../../assets/storyview.js', import.meta.url), 'utf8');
+  const from = source.indexOf('  const wait = ms =>'), body = source.slice(from, source.indexOf('  /* 장면을 열기 직전', from));
+  assert.ok(from > 0 && body.includes('function loadScene'));
+  const run = lead => {
+    const calls = [];
+    const load = vm.runInNewContext('(function(){const FIRST_ART_WAIT=3000,DECODE_AHEAD=2;' + body + ';return loadScene})()', {Promise, setTimeout,
+      warmImages: (list, urgent = false) => { calls.push([...list, urgent ? 'urgent' : 'warm'].join()); return urgent ? lead : Promise.resolve([]); },
+      fetchAhead: list => { calls.push([...list, 'ahead'].join()); return Promise.resolve([]); }});
+    load({lead: ['a'], stills: ['a', 'b', 'c'], motions: ['m']});
+    return calls;
+  };
+  let arrive; const calls = run(new Promise(done => { arrive = done; }));
+  await flush(); assert.deepEqual(calls, ['a,urgent']);
+  arrive([true]); await flush(); assert.deepEqual(calls, ['a,urgent', 'a,b,warm', 'c,ahead', 'm,ahead']);
+  const stuck = run(new Promise(() => {}));
+  t.mock.timers.tick(2999); await flush(); assert.equal(stuck.length, 1);
+  t.mock.timers.tick(1); await flush(); assert.equal(stuck.length, 4);
+});
+
+test('leaving while the battle pictures load cancels the sortie before anything is committed', async () => {
+  const source = readFileSync(new URL('../../assets/main.js', import.meta.url), 'utf8');
+  const from = source.indexOf('let launching=false;\nasync function beginOwned'), to = source.indexOf('  acc = 0;\n', from);
+  assert.ok(from > 0 && to > from);
+  for (const leave of [null, "mode='levels'", 'run={id:"other"}', 's={}']) {
+    const sent = []; let ready;
+    const ctx = vm.createContext({isRaid: () => false, isEndless: () => false, BATTLE_WAIT: 1, COVER_AFTER: 1, cover: {during: p => p},
+      renderer: {prepareEntryArt: () => new Promise(done => { ready = done; })}, runRecord: () => ({state: {}}), firstSortie: () => false, data: {town: {day: 3}},
+      runSource: () => 'campaign', rngOf: () => null, hasTags: () => false, rejectLaunch() { sent.push('reject'); }, act: async c => { sent.push(c.type); return {ok: true}; }});
+    vm.runInContext("var mode='card',run={id:'r1',mode:'campaign'},s={},ownedRunId='';" + source.slice(from, to) + '}', ctx);
+    const first = ctx.beginOwned(18, {}), second = ctx.beginOwned(18, {});   // a second tap while waiting is ignored
+    if (leave) vm.runInContext(leave, ctx);
+    ready(); await Promise.all([first, second]);
+    assert.deepEqual(sent, leave ? [] : ['run.launch'], String(leave));
+  }
 });
