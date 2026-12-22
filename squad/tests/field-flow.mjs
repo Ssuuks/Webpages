@@ -183,7 +183,7 @@ test('390×844: 8-U1 게시판·연구소·새벽 지도와 정산 알림, 1회�
         await page.locator('#scrQuests').waitFor({ state: 'visible' });
         await assertFitsPhone(page, '#scrQuests');
         await record.capture('quests');
-        assert.equal(await page.locator('#fieldQuestRegions .field-region-button').count(), 6);
+        assert.equal(await page.locator('#fieldQuestRegions .field-region-button').count(), 5);
         assert.equal(await page.locator('#fieldQuestCount').innerText(), '현장 노트 5 / 60');
 
         // The current chapter is preselected. Level 31 is open and its request summary is visible on the card.
@@ -264,9 +264,9 @@ test('390×844: 8-U1 게시판·연구소·새벽 지도와 정산 알림, 1회�
         await page.locator('#scrQuests').waitFor({ state: 'visible' });
         assert.equal(await page.locator('#fieldQuestCount').innerText(), '현장 노트 0 / 60');
         assert.equal(await page.locator('#fieldQuestLab').isDisabled(), true);
-        // 게시판은 한 지역(10레벨)씩 보여 준다 — 여섯 지역 탭 · 고른 지역의 의뢰 10개
-        assert.equal(await page.locator('#fieldQuestRegions .field-region-button').count(), 6);
-        assert.equal(await page.locator('#fieldQuestList .field-quest').count(), 10);
+        // 게시판은 2장 지역별로 보여 준다 — 의뢰가 있는 다섯 지역 탭 · 모래 고개 의뢰 15개
+        assert.equal(await page.locator('#fieldQuestRegions .field-region-button').count(), 5);
+        assert.equal(await page.locator('#fieldQuestList .field-quest').count(), 15);
         assert.deepEqual(errors, [], '옛 저장에서 브라우저 오류');
       } finally { try { await record.finish(); } finally { await context.close(); } }
     });

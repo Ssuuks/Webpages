@@ -100,7 +100,7 @@ test('놓기: 단계별 칸 · 중복 · 빈 자리 · 잘못된 요청은 저�
 
 test('상점: 엔딩 뒤 열리고 비상 · 코인 · 구입 상한을 지킨다', () => {
   const beforeEnd = n({ maxL: 11, coins: 9999 });
-  assert.equal(D.buy(beforeEnd, 'shop_bench').why, '1회차 엔딩 뒤에 열려요');
+  assert.equal(D.buy(beforeEnd, 'shop_bench').why, '1장 엔딩 뒤에 열려요');
   const d = n({ maxL: 61, coins: 10000, town: { day: 0, news: [], place: {}, buy: {}, found: {}, mig: 0, wait: 0, fest: -1 } });
   d.raid.done[60] = 'direct';
   assert.equal(D.buy(d, 'shop_bench').ok, true);

@@ -1,4 +1,5 @@
 import {c02RegionAt} from '../assets/c02.js';
+import {TOWN_VISIT} from '../assets/c02-scenes.js';
 // Test Lab only. Product definitions are immutable; drafts are review payloads.
 export const DRAFT_KEY='numbers-squad:testlab:vn-review:v1';
 export const clone=x=>JSON.parse(JSON.stringify(x));
@@ -34,12 +35,14 @@ export function timeline(defs,mates,{lastLevel,raidAt,worldOf}){
         group='conditional';label=mate?.joinKind==='stars'?'누적 별 '+mate.joinAt+'개 · 합류 조건':'합류 이벤트 · '+who;
       }else if(['bond','daily','camp'].includes(type)){
         group=type;label=(mate?.name||who||'')+' · '+({bond:'인연 '+step,daily:'일상',camp:'모닥불 '+(Number(step)+1)}[type]);
+      }else if(event===TOWN_VISIT){
+        group='conditional';L=min??null;label='별 '+metric('total-stars','gte')+'개 · L'+L+' 이후 마을 방문';
       }else{group='conditional';label='이벤트 · '+event;}
     }else if(d.trigger==='after'||d.trigger==='card'||d.trigger==='first'||d.trigger==='ending'){
       group='conditional';L=chief?raidAt[0]:level??clear??min??null;
       label=chief?'첫 방어 안전 귀환 (L'+L+' 이후)':L!=null?'L'+L+(max!=null?'~'+max:' 이후')+' · 조건부':'발생 시점 가변';
     }
-    const c02=cycle===2?c02RegionAt(L):null;
+    const c02=cycle===2||event===TOWN_VISIT?c02RegionAt(L):null;
     const world=c02?c02.index+1:L!=null&&L>=1&&L<=lastLevel?worldOf(L)+1:null;
     return {id:def.id,def,index,group,L,phase,world,label,character,event,joinOrder:roster.get('mate:'+character)?.order??Infinity};
   }).sort((a,b)=>order.indexOf(a.group)-order.indexOf(b.group)||(a.L??Infinity)-(b.L??Infinity)||a.phase-b.phase||
@@ -136,7 +139,7 @@ export function batchRows(rows,entryFor,worldOf){
       if(f.who!=='narr')cast.add(f.who);
       for(const a of f.visual?.actors??[])cast.add(a.who);
     }
-    const C=metric('trigger-cycle','eq')??1;
+    const C=metric('trigger-cycle','eq')??(metric('trigger-event','eq')===TOWN_VISIT?2:1);
     const region=L=>!L?null:C===2?(c02RegionAt(L)?.index??-1)+1:worldOf(L)+1;
     return {id:r.id,order:i+1,group:r.group,C,
       P:region(L),L,endL,endP:region(endL),

@@ -189,7 +189,7 @@ export function autoCalc(d, c, k, pick = {}, facilityConfig = FACILITY_TRIAL) {
 
 /* ---------- 무엇이 열렸나 · 값 ---------- */
 export const autoOpen = (d) => facOn(d, 'tower') > 0;
-export const autoWhy = (d) => (facLv(d, 'tower') ? '감시탑이 침식됐어요 — 고치면 다시 열려요' : '1회차 3장 끝(L30 새벽)에 감시탑이 서면 열려요');
+export const autoWhy = (d) => (facLv(d, 'tower') ? '감시탑이 침식됐어요 — 고치면 다시 열려요' : '1장 3지역 끝에 감시탑이 서면 열려요');
 export const hireOpen = (d) => endedCycles(d) >= 1;
 export const autoCost = (d, B = baseB(d)) => up(B * DEF.auto);
 export function hireCost(d, k0, B = baseB(d)) {
@@ -274,7 +274,7 @@ export function hireDefend(d) {
   syncRaid(d);
   const r = raidDue(d);
   if (!r) return { ok: false, why: '막을 행렬이 없어요' };
-  if (!hireOpen(d)) return { ok: false, why: '1회차 엔딩 뒤에 열려요' };
+  if (!hireOpen(d)) return { ok: false, why: '1장 엔딩 뒤에 열려요' };
   const B = baseB(d);
   const why = pay(d, hireCost(d, r.k, B));
   if (why) return { ok: false, why };

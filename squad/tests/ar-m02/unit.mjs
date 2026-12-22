@@ -123,10 +123,13 @@ test('loadout projection with level stats, thresholds, arsenal, and endless-only
   const s=structuredClone(owned());s.deck={lead:m,support:[fox]};s.members[m]={level:7,star:5,resonance:2};s.members[fox].star=3;
   s.upgrades.start=2;s.upgrades.fire=5;s.upgrades.coin=1;s.finals.coin=2;
   const f={...late,stars:0,cycle2MaxLevel:21};
+  // Star ammo opens with its village scene; stars alone do not.
+  const open={...f,stars:600,scenesSeen:['narrative-scene:br_eutteum_progress_c2_03']};
   assert.equal(projectLoadout(catalog,s,f,{mode:'campaign',level:2}).hero,null);
-  const a=must(doIt(s,{...f,stars:130},mk('set-ammo','roster-ammo:shock',{mode:'endless'})));
+  const a=must(doIt(s,open,mk('set-ammo','roster-ammo:shock',{mode:'endless'})));
+  assert.equal(doIt(s,{...f,stars:600},mk('set-ammo','roster-ammo:shock',{mode:'endless'})).code,'LOCKED');
   assert.equal(doIt(s,f,mk('set-ammo','roster-ammo:shock',{mode:'campaign'})).code,'LOCKED');
-  const e=projectLoadout(catalog,a.roster,{...f,stars:130},{mode:'endless'});
+  const e=projectLoadout(catalog,a.roster,open,{mode:'endless'});
   assert.deepEqual(e.deck,[m,fox]);assert.equal(e.hero.kitId,'lead-kit:mungchi');
   assert.equal(e.hero.startingChargeFloor,0.5);assert.equal(e.hero.cooldownMultiplier,0.85);
   assert.equal(e.supports[0].level,6);assert.equal(e.start,16);assert.equal(e.fire,5);
@@ -241,7 +244,7 @@ test('review: P01 CAS retry reuses draws; committed summon rejected after replen
   assert.equal((await repo.read()).envelope.game.wallet.balances[parts],100);
 });
 
-test('acid ignores C1 stars and opens in both modes after C02-P03',()=>{
+test('acid ignores C1 stars and opens in both modes after C02 L45',()=>{
   const id='roster-ammo:acid', d=defaults(), s=structuredClone(createRoster());
   s.gear.endless=id; d.ammo.selE='acid';
   d.stars=Object.fromEntries(Array.from({length:115},(_,i)=>[i+1,3]));
@@ -256,8 +259,8 @@ test('acid ignores C1 stars and opens in both modes after C02-P03',()=>{
   }
   check(false);
   d.maxL=116; check(false);
-  d.cycle=2; d.cyc[2]={maxL:40,stars:{}}; check(false);
-  d.cyc[2].maxL=41; check(true);
+  d.cycle=2; d.cyc[2]={maxL:45,stars:{}}; check(false);
+  d.cyc[2].maxL=46; check(true);
   d.cycle=1; check(true);
 });
 
@@ -268,7 +271,7 @@ test('pierce unlocks at the C01 ending acknowledgement in store, roster commands
   d.stars=Object.fromEntries(Array.from({length:115},(_,i)=>[i+1,3]));
   function check(want,f){
     assert.equal(ammoOpenOf(d,'pierce'),want);
-    assert.equal(ammoOpenOf(d,'burst'),true);
+    assert.equal(ammoOpenOf(d,'burst'),false);   // 1장 별 만점이어도 2장 소개 전에는 안 열린다
     for(const mode of ['campaign','endless']){
       const p=projectLoadout(catalog,s,f,{mode});
       assert.equal(p.ammo,want?id:null);

@@ -13,7 +13,7 @@ export const heroes = ids.map((id, i) => {
 export const prices = [40, 60, 90, 135, 203, 304, 456, 683, 1025, 1538]
 export const heroPrices = HERO_COST
 export const guns = Object.values(GUNS)
-export const ammo = ['보통탄', '작렬탄', '속사탄', '빙결탄', '관통탄', '전격탄', '치료탄', '부식탄']
+export const ammo = ['보통탄', '작렬탄', '속사탄', '빙결탄', '관통탄', '전격탄', '소멸탄', '부식탄']
 export const needs = [
   '',
   '별 40개',

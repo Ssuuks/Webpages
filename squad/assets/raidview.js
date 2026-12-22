@@ -184,12 +184,12 @@ export function createRaidView(ctx) {
     li(ru, `부품 +${rw.parts} · 병과 조 경험치 +${rw.xp}`);
     if (rw.bp && rw.bp !== 'chance') li(ru, `설계도: ${BLUEPRINTS.find((b) => b.id === rw.bp).name}`);
     else if (rw.bp === 'chance') li(ru, `설계도: ${Math.round(100 * GUARD.reward.bpAgain)}% 확률로 새 설계도`);
-    if (rw.bp) li(ru, '설계도는 직접 방어 승리 보상이에요 — 자동·위임 방어에서는 받을 수 없어요.');
+    if (rw.bp) li(ru, '설계도는 직접 막아야 받아요');
     if (rw.woke) li(ru, `새 주민 +${rw.woke}명 · 밤 행렬에서 구조`);
     const open = CLASSES.filter((x) => x.k === r.k && !classOpen(d, x.id));
     if (open.length) li(ru, `새 병과: ${open.map((x) => x.name).join(' · ')}`);
     fillSide(r);
-    $('rdNote').textContent = '져도 수비대는 줄지 않아요 — 다친 병사는 출격 두 번이면 나아요. 막지 않고 다음 경보가 오면 수비대가 혼자(보상 없이) 막아 봐요.';
+    $('rdNote').textContent = '져도 수비대는 줄지 않아요. 부상은 출격 두 번이면 나아요.';
   }
   /* 소모품 · 확률의 셈 한 줄 · 자동 · 위임 버튼 */
   function fillSide(r, focusId) {
@@ -266,7 +266,7 @@ export function createRaidView(ctx) {
     const hw = sideReward(d, r.c, r.k, 'hire', B);
     $('rdHireS').textContent = hOpen
       ? `${price(hCoin)}${hireShort ? ` · ${hireShort} 부족` : ''}`
-      : '1회차 엔딩 뒤에 열려요';
+      : '1장 엔딩 뒤에 열려요';
     $('rdHireReward').hidden = !hOpen;
     $('rdHireReward').textContent = hOpen ? `코인 ${fmt(hw.coin)} 돌려받음 · 구조·부품 없음` : '';
   }
@@ -440,7 +440,8 @@ export function createRaidView(ctx) {
     const d = D();
     $('gdCoins').textContent = ctx.compact(d.coins);
     $('gdCoins').setAttribute('aria-label', `코인 ${fmt(d.coins)}`);
-    $('gdParts').textContent = `부품 ${fmt(d.parts | 0)}`;
+    $('gdParts').textContent = fmt(d.parts | 0);
+    $('gdParts').setAttribute('aria-label', `부품 ${fmt(d.parts | 0)}`);
     const body = $('gdBody');
     body.textContent = '';
     const g = d.guard;
@@ -550,7 +551,7 @@ export function createRaidView(ctx) {
     const p = document.createElement('p');
     p.className = 'muted';
     p.style.fontSize = '12px';
-    p.textContent = '행렬을 처음 직접 막으면 그 행렬의 설계도를 얻어요. 전술 장비를 만들고, 방어 시설 2 · 3단계를 짓고, 4 · 5등급 승급에 가진 수가 필요해요.';
+    p.textContent = '행렬을 처음 직접 막으면 얻어요. 장비 · 시설 · 승급에 써요.';
     s4.appendChild(p);
     ctx.panels?.();
   }

@@ -134,8 +134,8 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
 export function heroGrowthOf(id) {
   const role = heroGrowthRole('bhero:' + id), p = GROWTH_PACE.campaign, e = GROWTH_PACE.default;
   return role === 'operations' ? ['운영형', 'V3에서 병력이 많을수록 대장의 기본 공격이 세져요']
-    : role === 'attack' ? ['공격형', `새 1회차 P01–P02: 적 ${p.kills}마리마다 +${p.pct}% · 새 무한: ${e.kills}마리마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
-    : role === 'defense' ? ['방어형', `새 1회차 P01–P02: ${p.mm / WORLD_UNIT_MM}m마다 +${p.pct}% · 새 무한: ${e.mm / WORLD_UNIT_MM}m마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
+    : role === 'attack' ? ['공격형', `새 1장 P01–P02: 적 ${p.kills}마리마다 +${p.pct}% · 새 무한: ${e.kills}마리마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
+    : role === 'defense' ? ['방어형', `새 1장 P01–P02: ${p.mm / WORLD_UNIT_MM}m마다 +${p.pct}% · 새 무한: ${e.mm / WORLD_UNIT_MM}m마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
     : null;
 }
 

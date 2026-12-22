@@ -16,7 +16,7 @@ test('C02 preview is sourced, region-local, and separate from the C01 shipping c
   assert.equal(readFileSync(new URL('../../assets/catalog/c02-vn.generated.js',import.meta.url),'utf8'),renderC02Preview());
   for(const r of regions)for(const candidate of r.rewardCandidates)assert.equal(candidate.status,'pending');
   assert.equal(productNarrativeDefinitions().length,314);
-  for(const s of scenes)assert.equal(!!publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),s.id!=='br_click_settle');
+  for(const s of scenes)assert.equal(!!publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),true);
   assert.match(readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),/prepareC02CampaignLevel/);
 });
 test('unresolved source, duplicate scene, or out-of-order dependency fails closed',()=>{
@@ -143,44 +143,129 @@ test('early field beats are chapter cards, without adding hard dependencies to l
   assert.doesNotMatch(text('c02p03_trace'),/따라오세요/);
 });
 
-import {ammoUnlocked} from '../../assets/domain/roster.js';
 import {labOpen} from '../../assets/lab.js';
-test('P05 unlock reactions reuse authored lines, follow the records, and do not postpone P06',()=>{
+test('P05 unlock reactions reuse authored lines and play one at a time between the confession and the parade',()=>{
   const shock=byId('br_eutteum_progress_c2_03'), research=byId('c02p05_research');
-  for(const maxL of [70,71]){
-    assert.equal(ammoUnlocked(publishedCatalog,'roster-ammo:shock',{stars:500,cycle2MaxLevel:maxL},false),maxL===71);
-    assert.equal(labOpen({cyc:{2:{maxL}}}),maxL===71);
-  }
+  for(const maxL of [70,71,75,76,80,81])assert.equal(labOpen({cyc:{2:{maxL}}}),maxL>=81);
   assert.equal(shock.source.path,'work/base-remaster/cast/eutteum.md');
-  assert.equal(shock.after,'lastline');
-  assert.equal(research.after,shock.id);
+  assert.equal(shock.after,'chief56');
+  assert.equal(research.after,'chief56','the laboratory never waits for a star unlock');
   assert.equal(byId('chief56').after,'lastline');
   assert.ok(shock.frames.some(f=>f.who==='fox'&&f.text.includes('이리 줘')));
   assert.ok(shock.frames.some(f=>f.who==='narr'&&f.visual.background==='black'));
   assert.match(text(research.id),/연구소까지.*내 천재성을.*내 설계도.*내일은 걷어드릴게요/);
-  for(const s of [shock,research]){
+  assert.equal(byId('parade').after,'chief56');
+  for(const [s,L,previous] of [[shock,75,'chief56'],[research,80,'chief56']]){
     const def=publishedCatalog.require('narrative-scene','narrative-scene:'+s.id).data;
-    assert.equal(def.trigger,'after');
-    assert.deepEqual(def.condition.children.map(x=>[x.metric.kind,x.value]),[['trigger-cycle',2],['max-cleared-level',70]]);
+    assert.deepEqual(def.condition.children.filter(x=>x.metric?.kind==='max-cleared-level').map(x=>x.value),[L]);
+    assert.equal(def.condition.children.at(-1).fact.id,'narrative-scene:'+previous);
     assert.doesNotMatch(text(s.id),/박격포/);
   }
 });
 
-test('Eutteum introduces applicable research after the matching region, without a new combat or unlock gate',()=>{
+test('Eutteum introduces applicable research in the next region, after the event that inspired it, without a new combat or unlock gate',()=>{
   for(const [id,L,after,ammo] of [
-    ['br_eutteum_progress_c2_01',15,'br_click_discover','속사탄'],
-    ['br_eutteum_progress_c2_02',25,'dawn2_2','빙결탄'],
-    ['br_eutteum_progress_c2_05',55,'c02p04_evidence','작렬탄'],
+    ['br_eutteum_progress_c2_01',20,'br_click_discover','속사탄'],
+    ['br_eutteum_progress_c2_02',30,'dawn2_2','빙결탄'],
+    ['br_eutteum_progress_c2_04',45,'c02p03_memorial',null],
+    ['br_eutteum_progress_c2_05',60,'c02p04_evidence','작렬탄'],
   ]){
     const scene=byId(id);
     assert.equal(scene.after,after);
     assert.equal(scene.source.path,'work/base-remaster/cast/eutteum.md');
-    assert.ok(scene.frames.some(f=>f.who==='eutteum'&&f.text.includes(ammo)));
+    assert.ok(scene.frames.some(f=>f.who==='eutteum'&&(!ammo||f.text.includes(ammo))));
     const def=publishedCatalog.require('narrative-scene','narrative-scene:'+id).data;
-    assert.equal(def.trigger,'after');
-    assert.deepEqual(def.condition.children.map(x=>[x.metric.kind,x.value]),[['trigger-cycle',2],['max-cleared-level',L]]);
+    assert.equal(def.trigger,ammo?'event':'after');
+    assert.deepEqual(def.condition.children.slice(0,2).map(x=>[x.metric.kind,x.value]),[ammo?['trigger-event','town-visit']:['trigger-cycle',2],['max-cleared-level',L]]);
+    assert.equal(def.condition.children.at(-1).fact.id,'narrative-scene:'+after);
   }
   assert.equal(byId('c02p02_relay').after,'br_click_discover');
   assert.equal(byId('c02p03_approach').after,'dawn2_2');
   assert.equal(byId('c02p05_hq_approach').after,'c02p04_evidence');
+});
+
+test('star ammo opens with its village scene once stars and progress are both met, then pops up once',async()=>{
+  const {AMMO}=await import('../../assets/roster.js');
+  const {c02RewardLevel,c02AmmoEvent}=await import('../../assets/c02.js');
+  const {C1_LEVELS}=await import('../../assets/c1.js');
+  const {MAJOR_UNLOCKS,majorNotices}=await import('../../assets/br.js');
+  const {defaults,normalize,ammoOpenOf,ammoEventReady,totalStars}=await import('../../assets/store.js');
+  const four=['rapid','frost','burst','shock'];
+  for(const id of four){
+    assert.ok(AMMO[id].stars>3*C1_LEVELS&&AMMO[id].stars%10===0,id+' opens in C02 only');
+    assert.ok(AMMO[id].stars<3*(C1_LEVELS+c02RewardLevel(id)),id+' is reachable at its stage');
+    assert.equal(publishedCatalog.require('narrative-scene',c02AmmoEvent(id)).data.trigger,'event');
+  }
+  assert.equal(c02AmmoEvent('acid'),null);
+  const known=new Set(scenes.map(s=>s.id));
+  for(const x of MAJOR_UNLOCKS){assert.ok(Number.isInteger(x.L),x.id);if(x.scene)assert.ok(known.has(x.scene),x.id);}
+  const fill=(n,per)=>Object.fromEntries(Array.from({length:n},(_,i)=>[i+1,per]));
+  const save=(maxL,{seen=[],tips={},per=3}={})=>{const d=normalize({...defaults(),maxL:C1_LEVELS+1,endSeen:1,cycle:2,stars:fill(C1_LEVELS,per),cyc:{2:{maxL,cur:maxL,stars:fill(maxL-1,per)}},tips});d.story={...d.story,seen};return d;};
+  const ids=d=>majorNotices(d).filter(x=>x.id!=='alarm').map(x=>x.id), saw=id=>[c02AmmoEvent(id)];
+  // Stars early, progress late; and progress early, stars late.
+  assert.ok(totalStars(save(11))>=AMMO.rapid.stars);assert.deepEqual(ammoEventReady(save(11)),[]);
+  assert.deepEqual(ammoEventReady(save(21)),['rapid']);
+  assert.deepEqual(ammoEventReady(save(91,{per:2})).sort(),['frost','rapid']);
+  // Ready is not open: the scene is what opens it, and it stays open afterwards.
+  assert.equal(ammoOpenOf(save(91),'rapid'),false);
+  assert.equal(ammoOpenOf(save(21,{seen:saw('rapid')}),'rapid'),true);
+  assert.deepEqual(ammoEventReady(save(21,{seen:saw('rapid')})),[]);
+  assert.deepEqual(ids(save(1)),['pierce','slot1']);
+  assert.deepEqual(ids(save(76)),[]);
+  assert.deepEqual(ids(save(76,{seen:saw('shock')})),['shock']);
+  assert.deepEqual(ids(save(88,{seen:saw('shock')})),['shock'],'late stars still announce');
+  assert.deepEqual(ids(save(88,{seen:saw('shock'),tips:{'open:shock':1}})),[]);
+  assert.deepEqual(ids(save(51,{seen:['narrative-scene:c02p04_slot3']})),['slot3']);
+});
+
+test('the removed healing ammo never comes back in product text',async()=>{
+  const R=await import('../../assets/roster.js'),{UNLOCK_ITEMS}=await import('../../assets/story.js');
+  assert.equal(R.AMMO.cure.name,'소멸탄');
+  assert.equal(UNLOCK_ITEMS.cure.name,'소멸탄');
+  const shown=[R.AMMO.cure.name,R.ammoText('cure').good,R.comboText('cureMedic',true),R.FX_EVO.cure,R.FX_EVO2.cure,R.ENH.cure.rare.name,R.ENH.cure.legend.name].join(' ');
+  assert.doesNotMatch(shown,/치료|회복|백신|돌아와|구조대/);
+  for(const f of ['roster.js','story.js','main.js','patch.js'])
+    assert.doesNotMatch(readFileSync(new URL('../../assets/'+f,import.meta.url),'utf8'),/'치료탄'/,f);
+});
+
+test('the village visit plays only the star scenes, and the unlock follows the finished scene',async()=>{
+  const {boot}=await import('../ar-a01/fixtures.mjs');
+  const {sceneUpcoming}=await import('../../assets/app/commands.js');
+  const app=await boot(),g=structuredClone(app.game());
+  const fill=n=>Object.fromEntries(Array.from({length:n},(_,i)=>[i+1,3]));
+  Object.assign(g.progress,{maxL:116,endSeen:1,cycle:2,stars:fill(115)});
+  g.progress.cyc[2]={maxL:21,cur:21,stars:fill(20),best:{},fails:{},roll:{}};
+  const visit={kind:'event',event:'town-visit'};
+  assert.equal(sceneUpcoming(app.catalog,g,visit),false,'the discovery scene comes first');
+  g.scene.seen=['narrative-scene:br_click_discover'];
+  assert.equal(sceneUpcoming(app.catalog,g,visit),true);
+  g.progress.cyc[2].maxL=20;assert.equal(sceneUpcoming(app.catalog,g,visit),false);
+  g.progress.cyc[2].maxL=21;g.progress.stars=fill(80);assert.equal(sceneUpcoming(app.catalog,g,visit),false);
+});
+
+test('town talk is optional, never a required beat, and is not replayed once its region is over',()=>{
+  const daily=scenes.filter(s=>s.optional);
+  assert.deepEqual(daily.map(s=>s.id),['br_eutteum_pair_mungchi_01','c02p01_slot2','br_click_settle','c02p03_dispatch','c02p03_relics',
+    'br_click_pair_puppy_01','c02p04_slot3','br_cat_daily_19','br_click_pair_penguin_01']);
+  for(const s of daily){
+    assert.ok(!scenes.some(x=>x.after===s.id),s.id);
+    const region=regions.find(r=>r.scenes.includes(s)), end=regions.slice(0,regions.indexOf(region)+1).reduce((n,r)=>n+r.provisionalStageCount,0);
+    const rules=publishedCatalog.require('narrative-scene','narrative-scene:'+s.id).data.condition.children;
+    assert.deepEqual(rules.filter(x=>x.op==='lt').map(x=>x.value),[end]);
+    assert.ok(rules.find(x=>x.op==='gte').value<end);
+  }
+  const bad=structuredClone(C02_VN_PLAN);
+  bad['C02-P02'].scenes.at(-1).after='br_click_settle';
+  assert.throws(()=>compileC02Preview({plan:bad}),/optional/);
+});
+
+test('C02 opens something or tells something at least every five stages',()=>{
+  let start=1;const at=new Set();
+  for(const r of regions){
+    const end=start+r.provisionalStageCount-1;
+    for(const s of r.scenes)at.add(s.afterStage?start+s.afterStage-1:s.phase==='entry'?start:end);
+    start=end+1;
+  }
+  const list=[...at].sort((a,b)=>a-b);
+  list.slice(1).forEach((L,i)=>assert.ok(L-list[i]<=5,list[i]+' -> '+L));
 });

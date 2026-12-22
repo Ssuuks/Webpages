@@ -111,7 +111,8 @@ export function createFortView(ctx) {
     const d = D();
     $('ftCoins').textContent = ctx.compact(d.coins);
     $('ftCoins').setAttribute('aria-label', `코인 ${n(d.coins)}`);
-    $('ftParts').textContent = `부품 ${n(d.parts | 0)}`;
+    $('ftParts').textContent = n(d.parts | 0);
+    $('ftParts').setAttribute('aria-label', `부품 ${n(d.parts | 0)}`);
     const body = $('ftBody');
     body.textContent = '';
     const fort = d.fort || { scar: [], sleep: 0 };
@@ -149,7 +150,7 @@ export function createFortView(ctx) {
       row.append(pay, run);
       s0.appendChild(row);
       if (short) note(s0, `${short} 부족 · 복구 의뢰는 무료예요.`);
-      note(s0, `한 번에 덩굴 하나를 걷고 잠든 주민을 모두 깨워요. 복구 의뢰는 마을 안 20초쯤의 짧은 판이에요.`);
+      note(s0, `한 번에 시설 하나를 고치고 주민을 모두 깨워요.`);
     }
     // 시설
     const slots = facSlots(d);
@@ -200,9 +201,9 @@ export function createFortView(ctx) {
       if (why && (c || sc)) facility.append(defenseBadge(sc ? 'scar' : 'locked', why));
       else if (alarm && c) facility.querySelector('.buy').setAttribute('aria-describedby', F.dedicated ? 'ftAttackAlarm' : 'ftAlarm');
     }
-    note(s1, '1단계는 코인만, 2 · 3단계는 코인 + 부품 + 설계도가 필요해요. 전투 중 파손은 다음 방어전에 기본 복구돼요.');
-    note(dedicated, '공격 시설은 별도 칸에 일반 시설과 같은 가격으로 지어요. 자동·위임 방어에서는 설계도를 얻지 못해요. 설계도를 놓쳤다면 이후 직접 방어 보상의 새 설계도 획득 기회를 확인하세요.');
-    if (slots < GUARD.slots[GUARD.slots.length - 1]) note(s1, '마을이 커지면 시설 칸이 늘어요(고갯마을 3 · 고갯읍 4 · 고갯성 6).');
+    note(s1, '2단계부터는 부품과 설계도도 필요해요.');
+    note(dedicated, '공격 시설은 별도 칸에 지어요. 설계도는 직접 막아야 얻어요.');
+    if (slots < GUARD.slots[GUARD.slots.length - 1]) note(s1, '마을이 커지면 시설 칸이 늘어요.');
     ctx.panels?.();
   }
   const fixedText = (r) => (r.fixed ? `${FAC[r.fixed].name}의 덩굴을 걷었어요` : '잠든 주민이 깼어요') + (r.woke ? ` · ${r.woke}명이 깨어났어요` : '');
