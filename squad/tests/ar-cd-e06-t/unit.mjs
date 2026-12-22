@@ -68,7 +68,7 @@ test('T product identity, bindings, global lookahead max and actual narrow-stage
 test('T assassination: support fire and exclusive sniper ammo contribute; real boss takes damage',(t)=>{
  const base={hero:'nabi',specials:['sniper'],ammo:[{id:'rapid'}]};
  const b=make(base), h=make({...base,supports:['fox','penguin','eutteum']});
- const s=unit(h,'sniper'); assert.ok(h.l2view().slots(s.l2)[0].riders.includes('l2effect:ally-knockback'));
+ const s=unit(h,'sniper'); assert.ok(h.l2view().slots(s.l2)[0].riders.includes('l2effect:ally-support-knockback'));
  assert.ok(heroAtk(h)>heroAtk(b));
  for(const x of [b,h])assert.ok(x.command({kind:'enterArena',boss:'bboss:desert',x:1,dz:22}).ok);
  run(b,450);run(h,450);

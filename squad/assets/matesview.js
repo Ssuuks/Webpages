@@ -7,7 +7,7 @@ import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, callOdds, pa
 import { MATE_LINES, RES_OPEN } from './story.js';
 import { bondInfo, shoutOf } from './bond.js';
 import { sendInfo } from './send.js';
-import { heroBasicStats, joinCombatNotes, statFormat } from './training-guide.js';
+import { heroBasicStats, joinCombatNotes, trainingCombatNotes, statFormat } from './training-guide.js';
 export { heroBasicStats, joinCombatNotes, trainingCombatNotes } from './training-guide.js';
 
 export const leadSkillShout = (d, id) => shoutOf(d, id) || HEROES[id]?.skill?.shout || HEROES[id]?.line || '';
@@ -90,8 +90,10 @@ export function createMatesView(ctx) {
     const sup = el('div', 'skill-box');
     if (M.sup && P) {
       const lv = supLv(D(), id), st = m ? m.star : 1;
-      sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>${notes?.supportName ?? P.fxName}: ${notes?.support ?? P.text(lv)}` + (showProgression && st < STAR_MAX ? `<br><em>${st + 1}성: ${P.text(lv + 2)}</em>` : '') +
-        (notes ? '' : `<br><small>스킬 외침 · “${shout || P.line}” — 솜씨가 터지면 얼굴이 반짝여요</small>`) + (rp ? `<br><em>공명 ${m.res}: 원정에서 솜씨 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
+      // 지원 설명은 출격 카탈로그에서 읽는다(훈련소와 같은 문구). 옛 펫 설명(P.text)은 쓰지 않는다.
+      const supportText = at => trainingCombatNotes(id, 1, at).support;
+      sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>${notes?.supportName ?? P.fxName}: ${notes?.support ?? supportText(lv)}` + (showProgression && st < STAR_MAX && supportText(lv + 2) !== supportText(lv) ? `<br><em>${st + 1}성: ${supportText(lv + 2)}</em>` : '') +
+        (notes ? '' : `<br><small>스킬 외침 · “${shout || P.line}”</small>`) + (rp ? `<br><em>공명 ${m.res}: 원정에서 솜씨 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
     } else sup.innerHTML = '<b>지원일 때</b>—';
     box.append(lead, sup);
     return box;

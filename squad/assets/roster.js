@@ -280,17 +280,17 @@ export const PETS = {
   fox: {
     name: '모루', biome: 'desert', fx: 'crit', p: [0.02, 0.1], color: '#E8B86A',
     line: '빈틈 보인다. 거기!',
-    fxName: '크리티컬', text: (lv) => `총알이 ${pp('fox', lv)}% 확률로 2배 피해(보스에게도)`,
+    fxName: '대장 화력', text: (lv) => `총알이 ${pp('fox', lv)}% 확률로 2배 피해(보스에게도)`,
   },
   penguin: {
     name: '방울', biome: 'snow', fx: 'far', p: [0.07, 0.35], color: '#8FD3FF',
     line: '좌표 불러요, 더 멀리!',
-    fxName: '멀리 쏘기', text: (lv) => `일제 사격마다 ${pp('penguin', lv)}% 확률로 그 한 번은 사거리 1.5배`,
+    fxName: '좌표 호출', text: (lv) => `일제 사격마다 ${pp('penguin', lv)}% 확률로 그 한 번은 사거리 1.5배`,
   },
   cat: {
     name: '쪽지', biome: 'city', fx: 'wide', p: [0.06, 0.3], color: '#B9B4C8',
     line: '양옆 커버, 들어갑니다.',
-    fxName: '넓게 쏘기', text: (lv) => `일제 사격마다 ${pp('cat', lv)}% 확률로 양옆에 총알을 더 쏴요(폭 1.5배)`,
+    fxName: '양옆 커버', text: (lv) => `일제 사격마다 ${pp('cat', lv)}% 확률로 양옆에 총알을 더 쏴요(폭 1.5배)`,
   },
   sprite: {
     name: '이슬', biome: 'forest', fx: 'block', p: [0.04, 0.18], color: '#FF7A8A',

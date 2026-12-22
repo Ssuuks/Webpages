@@ -50,7 +50,7 @@ export function joinCombatNotes(id, lv, supportLv = 1) {
   return {
     skill: `병력 ${atLevel(grant.nByLevel, lv)}명이 즉시 합류해요. 기본 충전 ${kit.cd}초.`,
     passive: `보급 상자로 얻는 병력 ${percent(atLevel(passive.value, lv) - 1)}% 증가.`,
-    support: '보급 상자와 스킬로 얻는 병력이 늘어요.'
+    support: '보급 상자·스킬 병력이 늘고, 감산 게이트 손실이 줄어요.'
   };
 }
 
@@ -62,7 +62,11 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
   const n = value => statFormat.format(value);
   const pct = value => n(value * 100) + '%';
   function lines(mods, level, compact = false) {
-    return (mods ?? []).flatMap(m => (modsById.get(m.mod)?.effects ?? []).flatMap(e => {
+    return (mods ?? []).flatMap(m => (modsById.get(m.mod)?.effects ?? []).flatMap((e, i, all) => {
+      // 같은 탑승 효과를 본대와 저격수에 함께 거는 경우 한 줄로 묶는다.
+      const twin = x => x !== e && x.kind === 'attack.rider' && x.ids.join() === e.ids.join();
+      if (e.kind === 'attack.rider' && e.targetIds && all.some(x => twin(x) && !x.targetIds)) return [];
+      const shared = e.kind === 'attack.rider' && !e.targetIds && all.some(x => twin(x) && x.targetIds?.[0] === 'bspecial:sniper');
       const lv = m.scaleWithLevel ? level : 1;
       const v = e.value && atLevel(e.value, lv);
       const key = e.targetIds?.length === 1 && e.targetIds[0];
@@ -76,6 +80,8 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
           case 'kit.duration': return [`스킬 지속 +${pct(v - 1)}`];
           case 'support.amp': return [`타 지원 강화 +${pct(v - 1)}`];
           case 'gain.mul': return [`${e.causes?.includes('skill') ? '상자·스킬' : '상자'} 증원 +${pct(v - 1)}`];
+          case 'gate.reduce': return [`감산 손실 ${pct(v)} 감소`];
+          case 'loss.contact': return [`부딪힘 손실 ${pct(v)} 감소`];
           case 'loss.reduce': return [`병력 손실 ${pct(v)} 감소`];
         }
       }
@@ -84,8 +90,8 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
         case 'attack.speed': return [`${target} 공격 속도 +${pct(v - 1)}`];
         case 'attack.rider': {
           const a = alliedEffects.get(atLevel(e.ids, lv));
-          if (a?.op.kind === 'hp') return [`명중 시 ${pct(a.chance ?? 1)} 확률로 ${a.op.basis === 'unit' ? '해당 타격 피해의 '+pct(a.op.factor)+' 추가' : '추가 피해'}`];
-          if (a?.op.kind === 'displace') return [`${target} 명중 시 ${pct(a.chance ?? 1)} 확률로 적을 밀어내요.`];
+          if (a?.op.kind === 'hp') return [`${m.scaleWithLevel && target === '본대' ? '본대 ' : ''}명중 시 ${pct(a.chance ?? 1)} 확률로 ${a.op.basis === 'unit' ? '해당 타격 피해의 '+pct(a.op.factor)+' 추가' : '추가 피해'}`];
+          if (a?.op.kind === 'displace') return [`${shared ? '본대·저격수' : target} 명중 시 ${pct(a.chance ?? 1)} 확률로 적을 ${n(a.op.distance.value)}m 밀어내요.`];
           return [];
         }
         case 'loss.contact': return [`적과 부딪쳐 잃는 병력 ${pct(v)} 감소`];
@@ -120,14 +126,12 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
   });
   const supportMods = alliedSupports.get('bsupport:' + id)?.passive;
   const supportEffects = (supportMods ?? []).flatMap(m => modsById.get(m.mod)?.effects ?? []);
-  const sniper = supportEffects.length === 2 && supportEffects.every(e => e.targetIds?.[0] === 'bspecial:sniper')
-    && ['attack.mul','attack.speed'].every(kind => supportEffects.some(e => e.kind === kind));
   return {
     skillName: HEROES[id]?.skill?.name, passiveName: HEROES[id]?.passive?.name,
     cd: kit.cd, skill: active.join(' · '), passive: [id === 'eutteum' ? '으뜸의 기본 공격이 일반 적을 밀쳐 내요.' : '', lines(kit.passive, leadLevel).join(' · ')].filter(Boolean).join(' · ') || (id === 'click' ? HEROES.click.passive.text() : ''),
     support: supportMods ? lines(supportMods, supportLevel).join(' · ') : '지원 편성 불가',
     leadSummary: summarizeActions(kit.actions),
-    supportSummary: !supportMods ? '지원 편성 불가' : sniper ? '저격수 공격력·공속 증가' : lines(supportMods, supportLevel, true).join(' · '),
+    supportSummary: !supportMods ? '지원 편성 불가' : lines(supportMods, supportLevel, true).join(' · '),
   };
 }
 
