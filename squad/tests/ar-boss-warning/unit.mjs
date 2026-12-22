@@ -68,3 +68,10 @@ test('the wide slam misses a full squad that leaves the middle for either edge',
     assert.ok(wide>0,id+' must use the wide slam');
   }
 });
+
+test('the Test Lab town port offers every name main.js imports from the product app port',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),lab=readFileSync(new URL('../../testlab/town.js',import.meta.url),'utf8');
+  const names=main.match(/import \{([^}]+)\} from '\.\/app\/product\.js'/)[1].split(',').map(x=>x.trim());
+  for(const name of names)assert.match(lab,new RegExp('export [^;]*\\b'+name+'\\b'),name);
+});
