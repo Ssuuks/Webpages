@@ -57,7 +57,7 @@ location: "공원 매표소"
 cast: ["narr","puppy","mungchi"]
 purpose: "영업 중"
 conflictActionDecision: ["끝난 영업과 어긋난 화폐 감각","옛 동료와 재회","이상한 물건을 돈이라 여김과 마을 초대 거절"]
-lines: [{"who":"narr","text":"불이 돌아온 매표소. 짤랑이 동전과 굽은 쇳조각을 세고 있다."},{"who":"puppy","text":"하나, 둘, 셋… 아휴, 예뻐라~"},{"who":"puppy","text":"어서 오세요! 오늘은 줄이 없어서 바로 입장하실 수 있어요~"},{"who":"mungchi","text":"…짤랑?"},{"who":"puppy","text":"어머, 뭉치! 어디 갔다 왔어? 공연은?"},{"who":"mungchi","text":"공연? …내가?"},{"who":"narr","text":"뭉치가 짤랑의 손에 들린 쇳조각을 가리킨다."},{"who":"mungchi","text":"그건 돈 아니잖아."},{"who":"puppy","text":"돈인데? 자, 예쁘지?"},{"who":"mungchi","text":"…그래. 잘 챙겨 둬. 우리 마을에 가자. 거긴 너 기다리는 손님들이 많아."},{"who":"puppy","text":"좋지! 그런데 아직 영업 중이라서. 폐장하고 갈게~"},{"who":"mungchi","text":"영업? 여기 아무도 없잖아."},{"who":"narr","text":"짤랑은 웃지도 놀라지도 않는다."},{"who":"puppy","text":"아직 손님 한 분도 안 가셨는걸요."},{"who":"narr","text":"짤랑은 다시 돈을 센다. 뭉치는 다시 오겠다고 하고 부대와 이동한다."}]
+lines: [{"who":"narr","text":"매표소에서 동전 세는 소리가 났다."},{"who":"puppy","text":"하나, 둘, 셋… 아휴, 예뻐라~"},{"who":"puppy","text":"어서 오세요! 오늘은 줄이 없어서 바로 입장하실 수 있어요~"},{"who":"mungchi","text":"…짤랑?"},{"who":"puppy","text":"어머, 뭉치! 어디 갔다 왔어? 공연은?"},{"who":"mungchi","text":"공연? …내가?"},{"who":"narr","text":"짤랑이 쥔 건 굽은 쇳조각이었다."},{"who":"mungchi","text":"그건 돈 아니잖아."},{"who":"puppy","text":"돈인데? 자, 예쁘지?"},{"who":"mungchi","text":"…그래. 잘 챙겨 둬. 우리 마을에 가자."},{"who":"mungchi","text":"거긴 너 기다리는 손님들이 많아."},{"who":"puppy","text":"좋지! 그런데 아직 영업 중이라서. 폐장하고 갈게~"},{"who":"mungchi","text":"영업? 여기 아무도 없잖아."},{"who":"narr","text":"짤랑은 웃지도 놀라지도 않았다."},{"who":"puppy","text":"아직 손님 한 분도 안 가셨는걸요."},{"who":"narr","text":"짤랑은 다시 돈을 셌다. 다음에 또 오기로 하고 자리를 떴다."}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
 estimatedReadingSeconds: 43
 skipReplay: "스킵 허용. NPC 발견 사실은 열람 비의존; 정착/상점/전투 지급 없음. 다시보기 무보상."
@@ -70,10 +70,10 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "join_puppy"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"2026-12-21_user_direction","anchor":"C2-P02 첫 출격 직전","notes":["P01 귀환 후 실제 NPC 정착과 별개. 현행 게임의 지급 시점은 이번에 변경하지 않음."],"flowCandidate":"H"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"2026-12-21_user_direction","anchor":"C2-P02 첫 출격 직전","notes":["P01 귀환 후 실제 NPC 정착과 별개. 2026-12-22 사용자 방향: 게임 지급을 이 장면에 맞춤 — C2 L15 승리로 합류하고 L16 첫 출격 전에 재생."],"flowCandidate":"H"}
 owner: "puppy"
 status: "proposed"
-runtimeMapping: "C2-P02 첫 출격 직전 전투 합류 표시 사용자 방향. 실제 지급 이행 별도 검토."
+runtimeMapping: "C2-P02 첫 출격 직전 전투 합류. 실제 지급은 C2 L15 승리(c02-clear 15)."
 event: "join"
 condition: "C2 approved combat grant(puppy) AND NOT seen(join_puppy)"
 requiredJoins: ["puppy"]
@@ -83,7 +83,7 @@ location: "마을 광장, 출격 보급 적재 지점"
 cast: ["narr","puppy"]
 purpose: "보급 담당에서 출격 동료로"
 conflictActionDecision: ["보급 상자가 밀려남","남아 있던 침식의 힘을 처음 의식적으로 사용","출격에 자발적으로 합류"]
-lines: [{"who":"narr","text":"보급 상자가 짐칸 끝으로 밀린다. 짤랑이 손을 뻗자 상자가 거꾸로 미끄러져 돌아온다."},{"who":"narr","text":"짤랑은 제 손바닥을 한 번 본다."},{"who":"puppy","text":"……이번엔 내가 당겼네."},{"who":"puppy","text":"단골님, 이번엔 저도 같이 갈게요. 오늘부터 출격 서비스도 합니다~"}]
+lines: [{"who":"narr","text":"보급 상자가 짐칸 끝으로 밀렸다. 짤랑이 손을 뻗자 상자가 거꾸로 미끄러져 돌아왔다."},{"who":"narr","text":"짤랑이 제 손바닥을 한 번 봤다."},{"who":"puppy","text":"……이번엔 내가 당겼네."},{"who":"puppy","text":"단골님, 이번엔 저도 같이 갈게요. 오늘부터 출격 서비스도 합니다~"}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
 estimatedReadingSeconds: 18
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
@@ -137,7 +137,7 @@ location: "현실 놀이공원 입구 → 마을 광장"
 cast: ["narr","puppy"]
 purpose: "공원 밖의 새로운 일상"
 conflictActionDecision: ["현실 입구에서 기다림","귀환한 부대를 만나 함께 나옴","마을 광장에 짐을 내려놓음"]
-lines: [{"who":"narr","text":"들것이 틈을 빠져나온다. 짤랑이 동전 지갑을 챙기고 매표소 쪽을 한 번 돌아본다."},{"who":"puppy","text":"오늘은 진짜 닫았어요. 저도 가요."},{"who":"narr","text":"마을에 닿는다. 짤랑이 광장 구석 빈자리에 짐을 내려놓는다."}]
+lines: [{"who":"narr","text":"들것이 틈을 빠져나왔다. 기다리던 짤랑이 매표소 쪽을 한 번 돌아봤다."},{"who":"puppy","text":"오늘은 진짜 닫았어요. 저도 가요."},{"who":"narr","text":"마을에 닿았다. 짤랑이 광장 구석 빈자리에 짐을 내려놓았다."}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
 estimatedReadingSeconds: 22
 skipReplay: "승인 정착 사실은 열람/스킵과 독립, 다시보기 무보상. 상점/전투 지급은 별도."

@@ -72,7 +72,7 @@ location: "눈보라 기지 통신실 안, 짧은 회상형 컷"
 cast: ["penguin"]
 purpose: "통신실 밖의 발소리"
 conflictActionDecision: ["무전 응답 부재","문 밖 실제 발소리 인지","문으로 달려가 위치 알림"]
-lines: [{"who":"narr","text":"텅 빈 통신 시설. 방울이 헤드셋을 쓰고 마이크 앞에 앉아 있다."},{"who":"penguin","text":"여기는 눈보라 기지입니다! 오늘도 눈이 많이 내리고 있어요."},{"who":"penguin","text":"밖에 계신 분들은 따뜻하게 입으세요!"},{"who":"narr","text":"잠시 기다리지만 아무런 응답이 없다."},{"who":"penguin","text":"혹시 듣고 계신 분 있으면 대답해 주세요. 오버!"},{"who":"narr","text":"잡음만 들린다."},{"who":"penguin","text":"……오늘도 안 들리나?"},{"who":"narr","text":"그때 문밖에서 사람들의 목소리가 들린다."},{"who":"penguin","text":"어?"},{"who":"narr","text":"방울이 헤드셋을 벗고 달려간다."},{"who":"penguin","text":"여기 사람 있어요! 여기요!"}]
+lines: [{"who":"narr","text":"통신실 창 너머로 한 사람이 보였다."},{"who":"narr","text":"헤드셋을 쓰고 마이크 앞에 앉아 있었다."},{"who":"penguin","text":"여기는 눈보라 기지입니다! 오늘도 눈이 많이 내리고 있어요."},{"who":"penguin","text":"밖에 계신 분들은 따뜻하게 입으세요!"},{"who":"narr","text":"대답하는 사람은 없었다."},{"who":"penguin","text":"혹시 듣고 계신 분 있으면 대답해 주세요. 오버!"},{"who":"narr","text":"지지직. 잡음만 돌아왔다."},{"who":"penguin","text":"……오늘도 안 들리나?"},{"who":"narr","text":"문을 두드렸다."},{"who":"penguin","text":"어?"},{"who":"narr","text":"그 사람이 헤드셋을 벗고 달려왔다."},{"who":"penguin","text":"여기 사람 있어요! 여기요!"}]
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 27
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
@@ -98,7 +98,7 @@ location: "기지 통신실, 기존 합류 회상"
 cast: ["penguin"]
 purpose: "진짜 사람이 왔어요"
 conflictActionDecision: ["해당 실제 조건 또는 생활 상황 확인","방울이 반응","다음 행동 또는 관계의 의미 표현"]
-lines: [{"who":"narr","text":"통신 시설 앞. 방울이 실제로 들어온 사람들을 보고 헤드셋을 벗는다."},{"who":"penguin","text":"수신, 수신! 진짜 사람 목소리다… 아, 울면 안 되는데. 오버!"},{"who":"penguin","text":"다들 어디서 오셨어요? 그쪽에도 사람이 많아요?"},{"who":"narr","text":"방울이 무전기를 등에 멘다."},{"who":"penguin","text":"저도 같이 가면 안 돼요? 통신은 제가 맡을게요. 잘해요, 저!"}]
+lines: [{"who":"narr","text":"문이 열렸다. 그 사람이 우리를 한 명씩 쳐다봤다."},{"who":"penguin","text":"수신, 수신! 진짜 사람 목소리다… 아, 울면 안 되는데. 오버!"},{"who":"penguin","text":"다들 어디서 오셨어요? 그쪽에도 사람이 많아요?"},{"who":"narr","text":"그 사람이 커다란 무전기를 등에 멨다."},{"who":"penguin","text":"저 방울이라고 해요! 같이 가면 안 돼요?"},{"who":"penguin","text":"통신은 제가 맡을게요. 잘해요, 저!"}]
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 19
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"

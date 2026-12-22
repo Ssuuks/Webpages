@@ -17,7 +17,7 @@ const scenes = scenePresentationList(appCatalog).filter(s=>c01Ids.has(s.id));
 const sw = readFileSync(root+'sw.js','utf8');
 
 test('all C1 catalog frames resolve a cached WebP background and five-state expressions', () => {
-  assert.equal(scenes.length,314);
+  assert.equal(scenes.length,315);
   assert.equal(scenes.length,defs.length);
   const expressions=new Set(['normal','happy','sad','serious','signature']);
   for (const scene of scenes) {
@@ -65,12 +65,19 @@ test('standalone product export includes the official emblem and VN backgrounds'
 test('join card consumes registered button art from an asset-relative stylesheet', () => {
   const index = readFileSync(root+'index.html','utf8');
   const skin = readFileSync(root+'assets/vn-surfaces.css','utf8');
+  const ssd = readFileSync(root+'assets/ssd7.css','utf8');
   const registry = readFileSync(root+'assets/product-image-art.generated.css','utf8');
   assert.ok(index.includes('href="./assets/vn-surfaces.css"'));
   for (const style of ['gold','navy']) {
     const variable = '--product-assets-join-ui-button-'+style;
-    assert.ok(!index.includes('var('+variable+')'), 'inline CSS would resolve from squad/');
-    assert.ok(skin.includes('var('+variable+')'));
+    assert.ok(!index.includes('var('+variable), 'inline CSS would resolve from squad/');
+    for (const stylesheet of [skin,ssd]) {
+      assert.ok(stylesheet.includes('var('+variable+',none)'),style+' registered art remains the top layer');
+      assert.ok(stylesheet.includes(style==='gold'
+        ? 'var('+variable+',none),linear-gradient'
+        : 'var('+variable+',none) center / 100% 100% no-repeat,linear-gradient'),
+        style+' keeps a visible fallback even before art loads');
+    }
     const path = registry.match(new RegExp(variable+':url\\("([^"]+)"\\)'))?.[1];
     assert.ok(path && existsSync(join(root,'assets',path)), style+' registered asset');
     assert.ok(sw.includes("'./assets/"+path+"'"), style+' offline asset');

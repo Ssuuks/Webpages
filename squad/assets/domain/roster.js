@@ -31,6 +31,7 @@ const ordered=c=>[...c.list('mate')].sort((a,b)=>a.data.order-b.data.order);
 const callMembers=(c,s)=>ordered(c).filter(x=>!progressOnlyJoin(x.data.joinKind)||owns(s?.members??{},x.id));
 function progressJoinOpen(a,f){
   if(a.joinKind==='stars')return f.stars>=a.joinAt;
+  if(a.joinKind==='c02-clear')return f.cycle2MaxLevel>a.joinAt;
   if(a.joinKind==='c02-ending')return f.endSeen>=2 && f.cycle2MaxLevel>a.joinAt;
   if(a.joinKind==='c01-c02-perfect')return f.bothStoryCampaignsPerfect===true;
   return f.maxLevel>a.joinAt;
