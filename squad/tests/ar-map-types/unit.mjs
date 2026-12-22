@@ -9,6 +9,7 @@ import {ROAD,prepareLevel} from '../../assets/core.js';
 import {AMMO,GUNS,HEROES} from '../../assets/roster.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {campaignGrowthReference} from '../../assets/battle/campaign-session.js';
+import {playStage} from '../../tools/map-type-check.mjs';
 import {growthEncounterScale} from '../../assets/battle/forces.js';
 
 const base=prepareLevel(3,1),content=await createProductBattleContent();
@@ -83,4 +84,8 @@ test('older roads use the same five names; a repeated name is written once',()=>
   const mix=(...ids)=>stageTypeText({encounterMix:{primary:{id:ids[0],label:'x'},secondary:ids[1]?{id:ids[1],label:'증원·보급 적음'}:null}}).name;
   assert.equal(mix('T0'),'기본');assert.equal(mix('T1','T5'),'대량발생 · 정예 등장');
   assert.equal(mix('T2','T3'),'험난한 길');assert.equal(mix('T5','T4'),'정예 등장 · 증원·보급 적음');
+});
+test('the wall quest of the 험난한 길 stage is earned by a squad that keeps to the opened gap',()=>{
+  const s=playStage(content,4,{hero:'mungchi',unit:'medic'});
+  assert.ok(s.won);assert.equal(s.facts.lossesByCause.prop??0,0);
 });

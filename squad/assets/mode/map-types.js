@@ -75,6 +75,8 @@ function apportion(weights, n) {
 }
 /** Share of a better gate's gain a normal run really brings to the next wave. */
 const GATE_AIM = .92;
+/** Thin wall segment in seconds of the expected troops' fire. Not tied to `tough`: a squad that picks it must get through unhurt. */
+const WALL_SECS = 2.2;
 const NEED = {supply:20, wave:26, wall:24, trap:22};
 /** Spreads supplies, waves, walls and traps evenly, merges them into one line and gives each its stretch of road. */
 export function mapPlan(r) {
@@ -144,7 +146,7 @@ export function buildMap(r, base, {start = 32, bossSecs = 4.2, units = ['sniper'
       }
       w++;
     } else if (b.kind === 'wall') {   // three segments across the road, one of them thin
-      const weak = Math.floor(g() * 3), t = 2 * ROAD / 3, h = n * 2 * v.tough / 100;
+      const weak = Math.floor(g() * 3), t = 2 * ROAD / 3, h = n * WALL_SECS;
       for (let i = 0; i < 3; i++) { const x = hp(h * (i === weak ? 1 : 1.8)); lv.props.push({id: nid(), kind: 'wall', x0: q(-ROAD + i * t + .12), x1: q(-ROAD + (i + 1) * t - .12), z: q(b.z + b.len * .6), hp: x, max: x, alive: true, hitT: -9}); }
     } else {
       const kind = ['saw','mine','rock'][(trap++ + r.seed) % 3], z = b.z + b.len * .5;
