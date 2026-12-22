@@ -239,7 +239,14 @@ test('BG3 HUD suppresses only live status during skill cut-in and restores curre
     assert.equal(root.classList.contains('live-hud-skill-intro'),false);
     update({...s,squad:{pool:31,recoveryRate:0}});
     assert.equal(root.children[0].children[1].textContent,'자동 회복 없음');
-    update({...s,squad:{pool:0,recoveryRate:0}});
+    update({...s,squad:{pool:31,recoveryRate:0,sp:[{k:'medic',lv:1}]}});
+    assert.equal(root.children[0].children[1].textContent,'의무병 회복');
+    assert.equal(root.children[0].children[1].classList.contains('inactive'),false);
+    update({...s,squad:{pool:31,recoveryRate:.3,sp:[{k:'medic',lv:1}]}});
+    assert.equal(root.children[0].children[1].textContent,'+0.3명/s · 의무병');
+    update({...s,squad:{pool:31,recoveryRate:0,sp:[]}});
+    assert.equal(root.children[0].children[1].textContent,'자동 회복 없음');
+    update({...s,squad:{pool:0,recoveryRate:0,sp:[{k:'medic',lv:1}]}});
     assert.equal(root.children[0].children[1].textContent,'회복할 병력 없음');
     update({...s,phase:'won'});assert.equal(root.hidden,true);
   }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
@@ -404,3 +411,24 @@ test('ART-DELIVERY drives the four ID-keyed specialty art roles and Wiki rows', 
 // Regression contracts for specialist positions and actual BR flame presentation.
 import './special-rows.mjs';
 import './special-flame.mjs';
+
+test('HUD distinguishes real medic healing from periodic hero regeneration',async()=>{
+ const {createProductBattleContent}=await import('../../assets/battle/product.js');
+ const {createBattle}=await import('../../assets/battle/runtime.js');
+ const content=await createProductBattleContent();
+ const b=createBattle({content,config:{
+  runId:'medic-hud-regression',seed:25,squad:'bsquad:main',mode:{win:'none'},
+  initial:{troops:40,cap:500},stage:{rows:[],foes:[{def:'bfoe:brute',x:-.4,z:.55,hp:100},{def:'bfoe:brute',x:.4,z:.55,hp:100}],props:[],speed:0,window:{ahead:120,back:6}},
+  loadout:{specials:[],facilities:[],kitMode:'attack',specialCap:4,referenceTroops:40}
+ }});
+ for(let i=0;i<2;i++)b.step({});
+ assert.ok(b.state().squad.pool>0);
+ assert.equal(b.command({kind:'addSpecial',special:'bspecial:medic'}).ok,true);
+ const p=b.view();
+ assert.equal(p.squad.recoveryRate,0);
+ assert.ok(p.squad.specials.some(x=>x.kind==='bspecial:medic'));
+ const hud=hudStatusModel({phase:p.phase,squad:{pool:p.squad.pool,recoveryRate:p.squad.recoveryRate,sp:p.squad.specials.map(x=>({k:x.kind.split(':')[1]}))},timedMods:[]});
+ assert.equal(hud.medic,true);assert.equal(hud.rate,0);
+ for(let i=0;i<120&&!b.result();i++)b.step({});
+ assert.ok(b.state().squad.ledger.healed>0,'medic actually restores lost troops');
+});

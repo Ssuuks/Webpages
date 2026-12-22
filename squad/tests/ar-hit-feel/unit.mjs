@@ -120,7 +120,8 @@ test('real sessions: every announced shot names a live ally projectile that ende
     const run=launchLab(labContent,{level:30,scenario:'boss',troops:300,fire:5,special,specialLevel:3});
     const s=run.screen, v=createVfxBinding();
     let before=new Map();
-    for(let i=0;i<3600&&s.phase!=='won'&&s.phase!=='lost';i++){
+    // #643 boss duels can take longer than 60 s at the same formation.
+    for(let i=0;i<5400&&s.phase!=='won'&&s.phase!=='lost';i++){
       const input=campaignBotInput(s);
       run.session.step({dir:input.dir??0,...(Number.isFinite(input.tx)?{tx:input.tx}:{})});
       syncCampaignView(s,run.session,{events:true});
@@ -137,6 +138,7 @@ test('real sessions: every announced shot names a live ally projectile that ende
       if(s.phase==='won'&&hits.some(h=>h.target==='boss'))totals.final++;
       before=new Map(s.bullets.map(b=>[b.id,b]));
     }
+    assert.equal(s.phase,'won','the same formation must finish the actual boss fight');
   }
   assert.ok(totals.rocket>0&&totals.sniper>0,JSON.stringify(totals));
   assert.ok(totals.final>0,'the finishing shot is reported: '+JSON.stringify(totals));
@@ -147,4 +149,16 @@ test('every cue has a sound and every hit drawing exists; sounds are safe before
   for(const t of ['volley','tankFire','shellHit'])assert.doesNotThrow(()=>sfx.cue(t,[1,1,1]));
   for(const k of ['bossImpact','snipeHit','explosion','hit','dustHit'])assert.ok(defs[k],k);
   for(const f of ['hit','bossHit','bossBreak','loss','bossCast','slamWarn'])assert.equal(typeof sfx[f],'function',f);
+});
+
+test('duel scenery and ordinary hits preserve projection identities, hit cues, and rewind silence',()=>{
+  const {screen,step}=fixture();
+  const actors=hp=>['decoy','wall','sentry','hot-drum','grunt'].map((kind,i)=>({...foe(i+7,hp),def:'bfoe:'+kind}));
+  step(101,{foes:actors(30)});const ev=step(102,{foes:actors(20)});
+  assert.equal(screen.bossClones.length,1);assert.equal(screen.bossClones[0].id,7);assert.equal(screen.bossClones[0].hitT,102/60);
+  assert.ok(screen.props.some(p=>p.id==='duel:8'&&p.kind==='wall'&&p.hitT===102/60));
+  assert.deepEqual(screen.foes.map(f=>f.id),[9,10,11]);assert.equal(screen.foes[0].look,'sentry');assert.equal(screen.foes[1].elite,'rolling-drum');
+  assert.ok(screen.foes.every(f=>f.hitT===102/60));assert.equal(ev.find(e=>e.t==='foeHit').n,5);
+  assert.deepEqual(kinds(step(110,{foes:actors(10),events:false})).filter(t=>/Hit/.test(t)),[]);
+  assert.ok(screen.foes.every(f=>f.hitT===-9));assert.equal(screen.bossClones[0].hitT,-9);
 });
