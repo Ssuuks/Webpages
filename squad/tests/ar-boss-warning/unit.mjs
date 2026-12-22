@@ -89,7 +89,7 @@ test('real fights: 900 soldiers that leave each warning lose nobody to a strike 
   for(const b of bosses)for(const [habit,rest] of Object.entries(HABITS)){
     const s=arena(40,b.id,{troops:900,hp:4e6}),known=new Map();let warned=0;
     for(let i=0;i<60*60&&!s.result();i++){
-      const v=s.view(),live=(v.telegraphs.filter(t=>t.source==='boss'&&t.kind!=='summon').forEach(t=>known.set([t.pat,t.at,t.ox].join(),t)),[...known.values()].filter(t=>t.judgeAt+lasts(v,t)>=v.t-1e-6));warned+=live.length>0;
+      const v=s.view(),live=(v.telegraphs.filter(t=>t.source==='boss'&&t.kind!=='summon').forEach(t=>known.set([t.pat,t.at,t.ox].join(),t)),[...known.values()].filter(t=>t.judgeAt+lasts(v,t)>=v.t-1e-6&&(v.t>=t.at-1/30||v.telegraphs.some(x=>x.pat===t.pat&&x.at===t.at&&x.ox===t.ox))));warned+=live.length>0;
       // All warnings at once; a combo whose beats cover every lane in turn is left beat by beat, the first judged first.
       const q=v.squad.x,near=(a,c)=>Math.abs(a-q)-Math.abs(c-q),real=live.filter(t=>t.kind!=='light'),soonest=Math.min(...real.map(t=>t.judgeAt>=v.t-1e-6?t.judgeAt:Infinity));
       const pick=list=>{const bands=list.map(t=>({span:strikeSpan(shapeOfTele(v,t),t,v.squad.z),left:t.judgeAt-v.t})).filter(w=>w.span);
