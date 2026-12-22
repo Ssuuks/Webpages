@@ -416,22 +416,6 @@ test('ART-DELIVERY drives the four ID-keyed specialty art roles and Wiki rows', 
 import './special-rows.mjs';
 import './special-flame.mjs';
 
-test('actual visible cage badge moves clear of gate text without changing its size',async()=>{
- const {placeCageHeadBadge}=await import('../../assets/render.js');
- const badge={x:80,y:100,w:30,h:30};
- const box={x0:85,x1:115,y0:112,y1:125};
- assert.strictEqual(placeCageHeadBadge(badge,[],160,250),badge);
- assert.strictEqual(placeCageHeadBadge(badge,[{...box,x0:120,x1:140}],160,250),badge);
- const placed=placeCageHeadBadge(badge,[box],160,250);
- assert.notDeepEqual(placed,badge);
- assert.equal(placed.w,badge.w);assert.equal(placed.h,badge.h);
- assert.ok(placed.x+placed.w+3<=box.x0||placed.x-3>=box.x1||placed.y+placed.h+3<=box.y0);
- // Both adjacent lanes reserved: preserve the badge's size and move upward.
- const labels=[box,{x0:40,x1:79,y0:105,y1:125},{x0:116,x1:155,y0:105,y1:125}];
- const up=placeCageHeadBadge(badge,labels,160,250);
- assert.ok(up.y<badge.y);assert.ok(labels.every(r=>up.x+up.w+3<=r.x0||up.x-3>=r.x1||up.y+up.h+3<=r.y0||up.y-3>=r.y1));
-});
-
 test('HUD distinguishes real medic healing from periodic hero regeneration',async()=>{
  const {createProductBattleContent}=await import('../../assets/battle/product.js');
  const {createBattle}=await import('../../assets/battle/runtime.js');
