@@ -5,6 +5,7 @@ import {buildProduct,sourceBlock,parseSource,fingerprint,makeDefinitions,preserv
 import {productNarrativeDefinitions} from '../../assets/catalog/narrative-product.js';
 import {VN_STILLS,poseVisual} from '../../assets/vn-pose.js';
 import {selectVNVisual} from '../../assets/vn-player.js';
+import {applySlots} from '../../tools/lib/vn-art-slots.mjs';
 import {C02_PREVIEW_REGIONS} from '../../assets/catalog/c02-vn.generated.js';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const manifest=JSON.parse(read('work/base-remaster/narrative-intake.json'));
@@ -47,7 +48,8 @@ test('all 314 scenes use authored VN-I03 direction data in the product catalog',
  for(const e of manifest.entries){
   const def=defs.find(d=>d.id==='narrative-scene:'+e.id);
   assert.ok(def,e.id);
-  assert.deepEqual(def.data.frames.map(f=>f.visual),e.visuals,e.id);
+  const staged=applySlots(e.id,def.data.frames.map((f,i)=>({...f,visual:e.visuals[i]})));
+  assert.deepEqual(def.data.frames.map(f=>f.visual),staged.map(f=>f.visual),e.id);
  }
 });
 test('approved spoken lines survive parsing and cmd never receives a portrait slot',()=>{

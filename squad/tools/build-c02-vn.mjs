@@ -7,6 +7,7 @@ import {resolvePoseArt} from '../assets/vn-pose.js';
 import {compileCatalog} from '../assets/catalog/compile.js';
 import {narrativeContracts} from '../assets/catalog/narrative-data.js';
 import {productNarrativeDefinitions} from '../assets/catalog/narrative-product.js';
+import {applySlots} from './lib/vn-art-slots.mjs';
 
 const SOURCE='lore/SCENARIO.md';
 const castOwners=new Set(['puppy','click','eutteum']);
@@ -94,7 +95,7 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
       prior.add(s.id);
       const cast=s.cast?readCast(s.cast,s.id):null;
       const path=cast?.path??SOURCE,sourceLineNumbers=[];
-      const frames=s.frames.flatMap(f=>{
+      const authored=s.frames.flatMap(f=>{
         const row=cast?.rows[f.row];
         const castWho=Object.hasOwn(castSpeakerAliases,row?.who)?castSpeakerAliases[row.who]:row?.who;
         if(cast&&(!Number.isInteger(f.row)||castWho!==f.who||!Object.hasOwn(WHO,f.who)||
@@ -119,7 +120,8 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
           return {who,text,...cue,visual:visualFor(beats[i]??{})};
         });
       });
-      if(!frames.length)throw Error('Empty C02 preview scene: '+s.id);
+      if(!authored.length)throw Error('Empty C02 preview scene: '+s.id);
+      const frames=plan===C02_VN_PLAN?applySlots(s.id,authored):authored;
       const source={path,lines:[...new Set(sourceLineNumbers)]};
       const condition={kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:'lab:c02:'+s.id};
       defs.push({namespace:'narrative-scene',id:'narrative-scene:'+s.id,source:path+':'+source.lines[0],

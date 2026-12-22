@@ -105,3 +105,4 @@ export const VN_BOSS_FORM_ART = {
     "king": "./art-concepts/br-character/gomgom/gomgom-fullbody-king-v01-transparent.png"
   }
 };
+export const VN_HUMAN_ART = {};
