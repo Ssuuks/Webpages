@@ -634,6 +634,11 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 .card .card-story { margin-top: 6px; max-width: 320px; font-size: 14px; line-height: 1.45; color: #E7DFFF; font-style: italic; text-align: center; text-shadow: 0 1px 2px #000; }
 .story-row { margin: 0 0 10px; }
 .story-row .btn { flex: 1; }
+/* 화면 가림막(scene-cover.js): 이야기 상자(60) 바로 아래 · 모든 화면 위. 안내 글자는 조금 기다린 뒤에만 */
+#sceneCover { position: fixed; inset: 0; z-index: 58; display: grid; place-items: center; background: #0b1020; color: #fff6e8; touch-action: none; }
+#sceneCover.leaving { pointer-events: none; }
+#sceneCover p { margin: 0; font: 600 15px/1.5 system-ui, sans-serif; opacity: 0; }
+#sceneCover.waiting p { opacity: 1; transition: opacity 0.2s ease; }
 #vnBattleVeil { position: fixed; inset: 0; z-index: 59; background: #0b1020; opacity: 0; pointer-events: none; }
 #scrStory { z-index: 60; justify-content: flex-end; background: rgba(14, 10, 26, 0.72); padding-bottom: max(24px, env(safe-area-inset-bottom)); cursor: pointer; }
 .story-box { position: relative; width: min(420px, 100%); background: var(--panel); border: 3px solid var(--edge); border-radius: 20px; padding: 50px 16px 12px; box-shadow: 0 6px 0 var(--edge), 0 18px 50px rgba(0, 0, 0, 0.5); }
@@ -1500,6 +1505,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
+<div id="sceneCover" hidden><p role="status"></p></div>
 <div id="vnBattleVeil" aria-hidden="true"></div>
 <section id="scrStory" class="screen story" hidden role="dialog" aria-live="polite" aria-label="이야기">
   <div id="storyVN" hidden></div>

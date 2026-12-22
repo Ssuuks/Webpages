@@ -66,9 +66,9 @@ export const l2 = [
   // CD-HR: ordinary ammo replaces cure. Only actual foe bodies below the post-hit HP threshold; never bosses, gates or props.
   effect('execute', { targetLabels: ['foe'], op: { kind: 'execute' }, when: { kind: 'compare', metric: { kind: 'hp-ratio' }, op: 'lte', value: 0.1 } }, 'AMMO'),
   // Eutteum-only reusable effect: chance and per-target cooldown are provisional balance inputs, not engine constants.
-  effect('knockback', { targetLabels: ['foe'], chance: 0.1, op: { kind: 'displace', distance: M(1) }, limit: { targetCooldown: S(0.4) } }, 'HEROES'),
+  effect('knockback', { targetLabels: ['foe'], chance: 0.1, op: { kind: 'displace', distance: M(2) }, limit: { targetCooldown: S(0.4) } }, 'HEROES'),
   // The same effect per kit level (+1%p each, Lv10 19%): captain passive, captain skill and support share these ids.
-  ...Array.from({length:9},(_,i)=>effect('knockback-lv'+(i+2), { targetLabels: ['foe'], chance: (11+i)/100, op: { kind: 'displace', distance: M(1) }, limit: { targetCooldown: S(0.4) } }, 'HEROES')),
+  ...Array.from({length:9},(_,i)=>effect('knockback-lv'+(i+2), { targetLabels: ['foe'], chance: (11+i)/100, op: { kind: 'displace', distance: M(2) }, limit: { targetCooldown: S(0.4) } }, 'HEROES')),
   effect('crit', { chance: 0.05, op: damage('unit', 1) }, 'PETS'),
   effect('push', { op: { kind: 'displace', distance: M(2) } }, 'HEROES'),
   effect('stun', { op: { kind: 'restrict', move: true, attack: true }, ...status(0.4) }, 'HEROES'),
@@ -208,14 +208,14 @@ export const battle = [
   hmod('eutteum-haste', [linear('attack.speed',1.25,0.045,{src:['body']})]),
   hmod('support-fox', [linear('attack.mul',1.1,0.035,{src:['hero']})]),
   hmod('support-sprite', [linear('loss.reduce',0.07,0.02)]),
-  hmod('support-newt', [linear('kit.duration',1.12,0.035,{src:['hero']})]),
-  hmod('support-mungchi', [linear('gate.bonus',1,0.25)]),
+  hmod('support-newt', [linear('kit.duration',1.12,0.035,{src:['hero']}),linear('attack.speed',1.07125,0.00875,{src:['body']})]),
+  hmod('support-mungchi', [linear('gate.bonus',1.5,0.5)]),
   hmod('support-mungchi-defense', [linear('attack.mul',1.08,0.027,{src:['body']})]),
   hmod('support-bori', [linear('heal.periodic',0.2,0.08)]),
-  hmod('support-nabi', [linear('attack.mul',1.1,0.03,targetSpecial('sniper')),linear('attack.speed',1.12,0.035,targetSpecial('sniper'))]),
+  hmod('support-nabi', [linear('attack.mul',1.1,0.03,targetSpecial('sniper')),linear('attack.speed',1.12,0.035,targetSpecial('sniper')),linear('attack.mul',1.07125,0.00875,{src:['body']})]),
   hmod('support-penguin', [linear('kit.charge',1.15,0.045,{src:['hero']})]),
-  hmod('support-cat', [linear('support.amp',1.12,0.035)]),
-  hmod('support-puppy', [linear('gain.mul',1.12,0.035,{causes:['crate','skill']})]),
+  hmod('support-cat', [linear('support.amp',1.12,0.035),linear('loss.contact',0.13125,0.01875)]),
+  hmod('support-puppy', [linear('gain.mul',1.12,0.035,{causes:['crate','skill']}),linear('gate.reduce',0.15875,0.02125)]),
   captain('mungchi','뭉치',16,1.4,0.42,[active('hero-mungchi'),scaled('mungchi-horn',5)],['mungchi-passive'],{duration:5}),
   captain('fox','모루',15,2.2,0.22,[active('hero-fox'),scaled('fox-counter',3)],['fox-passive'],{duration:3}),
   captain('bori','보리',20,1.05,0.28,[active('hero-bori'),scaled('bori-guard',3)],['bori-passive'],{duration:3}),
@@ -244,7 +244,8 @@ export const battle = [
   effectSupport('sprite','이슬',['support-sprite']),
   effectSupport('newt','영차',['support-newt']),
   effectSupport('puppy','짤랑',['support-puppy']),
-  effectSupport('eutteum','으뜸',['eutteum-knockback-sniper']),
+  // 대장 으뜸과 지원 으뜸은 함께 편성되지 않는다. 같은 충격탄 id를 써서 본대 탑승 효과 한도(MAX_RIDERS)를 더 쓰지 않는다.
+  effectSupport('eutteum','으뜸',['eutteum-knockback','eutteum-knockback-sniper']),
   // Support click keeps more surplus troops at the endless rest (roster.js PETS.click.stay, mode/endless.js modeTrimB); no in-battle proxy or modifier.
 ];
 export const bindings = Object.fromEntries([

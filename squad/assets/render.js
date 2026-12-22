@@ -1308,7 +1308,7 @@ export function createRenderer(cvs, opt = {}) {
   const biomeCache = createBiomeCache(atlas, BIOME_KEEP, { ready, sheetsOf: bid=>[...biomeSheets(bid),...(pixelGrid?.byBiome?.(bid)??[])], groupOf: nativeGroup, now: () => curBid, before: (names) => Promise.race([hdSrc.load(names), new Promise((r) => setTimeout(r, 1500))]) });   // 원본이 멈춰도 지역 굽기를 막지 않는다
   let touchedBid = '';
   /* 지역 원경·중경·도로 판(AP-BT P02~P06): 그 지역을 처음 준비하거나 그릴 때 한 번 받아 땅에 건넨다. 오기 전·못 받으면 예전 지형 */
-  const envAsked = new Set(), envReady = new Map();
+  const envAsked = new Map(), envReady = new Map();
   let farPilot = null, farPilotAsked = false;
   function wantFarPilot(b) {
     if (nativeHD3 || b.terrainArt !== 'sand-pass' || farPilotAsked || typeof Image !== 'function') return;
@@ -1333,9 +1333,9 @@ export function createRenderer(cvs, opt = {}) {
   }
   function wantEnv(b) {
     const k = b && b.terrainArt;
-    if (!k || envAsked.has(k) || !hdSrc.hasEnv(k)) return;
-    envAsked.add(k);
-    hdSrc.loadEnv(k).then((env) => { if (!env) return; envReady.set(k, env); if (atlas.hdOn) ground.setEnv(k, env); dirty = true; });
+    if (!k || !hdSrc.hasEnv(k)) return;
+    if (!envAsked.has(k)) envAsked.set(k, hdSrc.loadEnv(k).then((env) => { if (!env) return; envReady.set(k, env); if (atlas.hdOn) ground.setEnv(k, env); dirty = true; }));
+    return envAsked.get(k);
   }
   let nativeCommon=null;
   const prepBiome = (bid) => {
@@ -1354,6 +1354,18 @@ export function createRenderer(cvs, opt = {}) {
     const look = bossLookOf(sortie, bid);
     if (look) return biomeCache.prep(look);
   };
+
+  /* 이 판의 첫 장면에 필요한 그림(지역 시트·지형 판·길가 원화·방어전 배경)이 다 준비되면 끝난다. 실패는 기존 대체 그림으로 두고 기다리지 않는다.
+     새 목록이 아니라 렌더러가 이미 하는 준비를 모아 돌려준다. 대장 컷인은 첫 장면에 안 나와 받기만 시작한다 */
+  function prepareEntryArt(s) {
+    if (!s) return Promise.resolve([]);
+    const bid = Object.hasOwn(BIOME, s.mapId) ? s.mapId : biomeOf(s.L || 1).id;
+    const bio = BIOME[bid] || BIOME.desert;
+    const tasks = [ready, prepBiome(bid), nativeCommon, wantEnv(bio), atlas.hdOn ? fieldScenery?.prepRegion(bio.terrainArt) : null];
+    if (s.hero?.id) cutImage(s.hero.id);
+    if (s.mode === 'raid') for (const img of [raidAtlas, raidSky, paintedGates]) if (img?.src) tasks.push(img.decode?.());
+    return Promise.allSettled(tasks);
+  }
 
   /* 프레임 상태 */
   const teleSeen = new Map(), teleHits = [];   // 예고 첫 본 시각 · 맞는 순간 번쩍임(drawBattleTelegraphs)
@@ -7004,7 +7016,7 @@ export function createRenderer(cvs, opt = {}) {
     get bossIntroActive() { return bossCut !== null; },
     get skillIntroActive() { return cut !== null; },
     setLiveHud,setSkillAvoidRect,setFormationHudTop,get bossHudAnchor(){return bossHudAnchor?{...bossHudAnchor}:null;},
-    portrait, petFace, icon, ready, prepBiome, prepBoss, burst: burstCompat, float: floatCompat,
+    portrait, petFace, icon, ready, prepBiome, prepBoss, prepareEntryArt, burst: burstCompat, float: floatCompat,
     get info() {
       return {
         pixelGridDrawn:[...pixelShown],
