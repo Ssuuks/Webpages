@@ -493,6 +493,7 @@ function toast(text, ms = 2200, townOnly = false) {
   if(townOnly && ($('scrTown').hidden || $('scrTown').inert))return;
   const el = $('toast');
   el.classList.toggle('town-only',townOnly);
+  el.classList.toggle('hero-only',mode==='hero');
   el.textContent = text;
   el.hidden = false;
   clearTimeout(toastT);
@@ -586,6 +587,7 @@ let townSceneVisible = false;
 let vnBattleReveal;
 function show(id) {
   if(id!=='scrTown' && $('toast').classList.contains('town-only'))$('toast').hidden=true;
+  if(id!=='scrHero' && $('toast').classList.contains('hero-only'))$('toast').hidden=true;
   closeResourceHint();
   vnBattleReveal?.cancel();
   vnBattleReveal = null;

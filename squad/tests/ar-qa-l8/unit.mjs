@@ -11,14 +11,14 @@ function fixture(){
  const nodes=new Map(),timers=new Map();let next=0;
  const pane={scrollTop:340},nested={scrollTop:120};
  const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,style:{},dataset:{},scrollTop:0,
-  classList:{contains:()=>false},querySelector:()=>null,querySelectorAll:()=>[pane,nested],
+  classList:{values:new Set(),contains(k){return this.values.has(k)},toggle(k,v){v?this.values.add(k):this.values.delete(k)}},querySelector:()=>null,querySelectorAll:()=>[pane,nested],
   setAttribute(k,v){this[k]=v;},textContent:''});return nodes.get(id)};
  const nop=()=>{};
  const g=vm.createContext({$,data:{coins:289,deck:{lead:'fox'}},mode:'card',s:null,SCREENS:['scrTown','scrCard','scrHero'],TOWN_SUBSCREENS:new Set(),
   townSceneVisible:false,vnBattleReveal:null,closeResourceHint:nop,townView:{setActive:nop},renderVillageTabs:nop,trainingView:{track:nop,setView:nop},matesView:{setView:nop},renderHero:nop,armHistory:nop,sfx:{click:nop},
   syncSkillAvoidRect:nop,syncFormationHudTop:nop,renderer:{},updateMusic:nop,arenaSpeechT:0,compact:String,heroTab:'hero',heroPickFromCard:false,
   setTimeout(fn){timers.set(++next,fn);return next;},clearTimeout(id){timers.delete(id);}});
- vm.runInContext(slice('let stageStartNoticeT=0;','let arenaSpeechT = 0;')+
+ vm.runInContext(slice('let toastT = 0;','let arenaSpeechT = 0;')+
    slice('function show(id) {','// Legacy internal')+
    slice('function showHudCoins(amount)','function updateHud()')+
    slice('function openHero(tab','function openUpg('),g);
@@ -49,4 +49,11 @@ test('new companion receipt uses the accessible facility instead of a future tra
  const g={otherMates:['fox'],MATES:{fox:{name:'모루'}},lines:[],presettled:()=>true};
  vm.runInNewContext(line,g);assert.equal(g.lines[0][1],'모루 — 동료 편성에서 만나요');
  g.presettled=()=>false;vm.runInNewContext(line,g);assert.equal(g.lines[1][1],'모루 — 훈련소에서 만나요');
+});
+
+test('formation informational toast never carries onto a sortie card or battle HUD',()=>{
+ const {g,$}=fixture();g.mode='hero';g.toast('1장 엔딩 후 지원 가능');
+ assert.equal($('toast').hidden,false);g.show('scrHero');assert.equal($('toast').hidden,false);
+ g.mode='card';g.show('scrCard');assert.equal($('toast').hidden,true);
+ g.mode='play';g.toast('전투 알림');g.show(null);assert.equal($('toast').hidden,false);
 });
