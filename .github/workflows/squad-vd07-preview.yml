@@ -2,8 +2,7 @@ name: squad-vd07-preview
 on:
   pull_request:
     paths:
-      - 'squad/assets/firstcamp.*'
-      - 'squad/assets/town/vd07.webp'
+      - 'squad/assets/town/town-b-v*.webp'
       - 'squad/tests/ar-vd06/mobile.py'
       - '.github/workflows/squad-vd07-preview.yml'
 permissions:

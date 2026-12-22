@@ -112,7 +112,7 @@ with sync_playwright() as pw:
             data,
             {...data,maxL:116,cyc:{},stars:{}},
             {...data,maxL:116,cyc:{},stars:Object.fromEntries(Array.from({length:115},(_,i)=>[i+1,3]))},
-            {...data,maxL:116,cyc:{2:{maxL:61,stars:{}}},stars:{}}
+            {...data,maxL:116,cyc:{2:{maxL:91,stars:{}}},stars:{}}
         ];
         return states.map(x=>(view.render(x,{settled:true}),root.dataset.tier));
     }""")

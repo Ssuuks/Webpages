@@ -66,7 +66,7 @@ UX-E02~04는 화면별 수직 슬라이스로 연속 수행 가능하며 모든 
 |---|---|---|
 | 공통/메인 | assets/main.js: show/goTitle/openBuilding/act/ownerAct; app/product.js의 읽기 projection 및 dispatch | 공통 UX와 Adapter 이미 존재; 재작성 금지. 열린 PR 조정 후 실제 P01 navigation 확인 |
 | 월드/출전/정산 | main.js: renderLevels/tryStart/beginOwned/finishNow/resultToTown | 제품 경로 존재; P01 15판과 115판 통합 조작 미실행 |
-| 마을 | townview.js/vd04map.js, #411/#447 | 지도 렌더러 머지, 정착·성장 후보 미머지. VD owner 선행; 별도 복제 금지 |
+| 마을 | townview.js, #411/#447 | 지도 렌더러(vd04map.js)는 2026-12-21 마을 범위 결정으로 [보관](../../archive/README.md), 정착·성장 후보 미머지. VD owner 선행; 별도 복제 금지 |
 | 시설/방어 | fortview.js/raidview.js → M03, 출격 및 정산 | 기존 M03 화면/명령 재사용; 시설 건설·복구, 막사 관리 pending/거절/확정 후 재조회 보완. 실제 전투·정산 검증 잔여 |
 | 파견/연구/의뢰 | matesview.js/fieldview.js → M02/M05 | 연구·파견 명령의 화면 처리 보완 및 격리 시험 통과. 실제 파견 귀환·의뢰·보상 검증 잔여; 새 해금 규칙 변경 금지 |
 | 영웅/편성 | matesview.js/main.js → M02 | 현재 기능 정본에서 성장·편성 조건/명령 처리 보완 및 격리 시험 통과. #423은 백업 참조. 실제 엔진 통합 검증 잔여 |

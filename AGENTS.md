@@ -47,7 +47,7 @@
 - PR과 리뷰에서 책임 분리, 신규 규칙 필요성, ID/조건 무결성, 상태/정산 및 결정론, 공통 규칙으로 새 콘텐츠 실행 가능 여부를 변경 범위에 맞춰 검증한다. 실질적 예외는 사유·대안·영향과 사용자 승인 필요.
 - **Test Lab 자동 연동 (2026-12-15 사용자 승인):** [TL-CONTRACT](squad/testlab/README.md#tl-contract--자동-연동-공통-개발-계약-2026-12-15-사용자-승인) 적용. 기존 규칙 유형의 콘텐츠·스킬·어셋 추가 시 개발용 검수 화면의 별도 ID 등록·목록·분기 수정은 0건이어야 한다. 제품 SSOT/카탈로그/런타임에서 동적 발견하고 동일 엔진/렌더러를 사용하며 제품 저장과 완전히 격리한다. 새 규칙/화면 유형의 PR만 범용 검수 어댑터의 재사용/추가/정상 이관 여부를 확인한다. 미연결 항목은 이유를 표시하고 숨기지 않는다. 검수 도구의 미구현 범위를 제품 완료로 오인하지 않는다.
 
-**적용 경계:** 2026-12-11 사용자 결정: 운영 배포판 없음. `main`의 `squad/`가 유일한 활성 제품 개발 경로이며 기존 JavaScript ESM·무빌드 구조를 유지한다(JSDoc/checkJs 등 개발 전용 검증 허용). `squad-v2/` 신설 및 장기 통합 브랜치 불필요; 작업별 PR을 main에 순차 반영한다. #276(`852774c98665797137cc8087a9433403dfa4b3c1`)은 분석 전용 동결 정본으로 머지/개발 금지, #280의 제품 SHA `c8e037a9b3da520f09ee154a573154ffab7cd5df`는 독립 실행 oracle, `squad-next/`는 동결된 선택적 재사용 자산이다. 기존 기능·규칙·검증 기준은 보존하되 파일/함수/상태 구조는 재편하고 대체 완료 코드는 제거한다. 구 저장 마이그레이션·하위호환·병행 운영 불필요; 신규 저장/복구 계약은 유지한다. 구현 착수 및 최종 출시 승인은 별도. [AR 상세 설계](squad/work/base-remaster/br-c-functional-analysis/AR-ARCHITECTURE.md)가 구현 계약 정본이며 이 결정은 과거 #273/#274의 제품 경로 관련 문구보다 우선한다.
+**적용 경계:** 2026-12-11 사용자 결정: 운영 배포판 없음. `main`의 `squad/`가 유일한 활성 제품 개발 경로이며 기존 JavaScript ESM·무빌드 구조를 유지한다(JSDoc/checkJs 등 개발 전용 검증 허용). `squad-v2/` 신설 및 장기 통합 브랜치 불필요; 작업별 PR을 main에 순차 반영한다. #276(`852774c98665797137cc8087a9433403dfa4b3c1`)은 분석 전용 동결 정본으로 머지/개발 금지, #280의 제품 SHA `c8e037a9b3da520f09ee154a573154ffab7cd5df`는 독립 실행 oracle, `squad/archive/squad-next/`(옛 `squad-next/`)는 동결된 선택적 재사용 자산이다. 기존 기능·규칙·검증 기준은 보존하되 파일/함수/상태 구조는 재편하고 대체 완료 코드는 제거한다. 구 저장 마이그레이션·하위호환·병행 운영 불필요; 신규 저장/복구 계약은 유지한다. 구현 착수 및 최종 출시 승인은 별도. [AR 상세 설계](squad/work/base-remaster/br-c-functional-analysis/AR-ARCHITECTURE.md)가 구현 계약 정본이며 이 결정은 과거 #273/#274의 제품 경로 관련 문구보다 우선한다.
 
 ## 0. BR4 서사 단일 진입점 — 필수
 
@@ -84,7 +84,7 @@
 | 주인 | 파일 (`squad/` 아래) |
 |---|---|
 | 엔진 (제품 구현) | `assets/core.js` · `store.js` · `save.js` · `roster.js` · `town.js` · `guard.js` · `defense.js` · `mates.js` · `chronicle.js` · `story.js` · `insight.js` · `playlog.js` · `caltable.js` · `cyctable.js` · `raidtable.js` · (새로 만들 셈 모듈) `village.js` · `bond.js` · `deco.js` · `send.js` · `quest.js` · `lab.js` · `tools/`(`townart.py` 빼고) · `RULES.md` · `DESIGN.md`(판 → 화면 약속) · `ENGINE.md`(엔진 설계서) · `work/`의 엔진 작업지시서(아래 BR4 콘텐츠 소유 문서 제외) · `ENDGAME.md` · `STORY.md`(제품 계약) |
-| UX | 화면 · 그림 전부: `assets/*view.js`(`townview` · `matesview` · `storyview` · `raidview` · `fortview`) · `render.js` · `view.js` · `townworld.js` · `townscene.js` · `townart.js` · `settlementart.js` · `pix/` · `audio.js` · `music.js` · `settlement.css` · `index.html` · `assets/town/` · `assets/fonts/` · 아이콘 · `art-src/` · `art-concepts/` · `tools/townart.py` · `manifest.webmanifest` |
+| UX | 화면 · 그림 전부: `assets/*view.js`(`townview` · `matesview` · `storyview` · `raidview` · `fortview`) · `render.js` · `view.js` · `townart.js` · `settlementart.js` · `pix/` · `audio.js` · `music.js` · `settlement.css` · `index.html` · `assets/town/` · `assets/fonts/` · 아이콘 · `art-src/` · `art-concepts/` · `tools/townart.py` · `manifest.webmanifest` |
 | 서사 총괄 / 전담 | `lore/`의 서사 원고·설정 참조 및 `work/base-remaster/`의 서사 소유 원본·색인·집필/성장 계약. 총괄은 공통 원본 및 교차 정합, 전담은 지정 월드/인물/공동 이벤트 owner만 편집. 세부 권한은 0절 진입점의 콘텐츠 SSOT 및 콘텐츠 총괄 운영을 따른다. |
 | 아트 총괄 / 전담 (BR4 콘텐츠) | `work/base-remaster/ART-PIPELINE.md`와 `art-concepts/`의 BR4 작업판·원화·manifest. 총괄은 공통 운영/채택, 전담은 지정 에셋 범위. 실제 게임 화면·제품 적용은 UX와 별도 이행한다. |
 | 테스트 | `tests/` · `../.github/workflows/` |
@@ -120,6 +120,8 @@ GitHub 브랜치·PR·댓글·이슈 및 사용자가 전달하는 프롬프트�
 - AR-EQ는 247 ID 동등성·고정 oracle·모드별 통합 및 전체 관련 회귀, 최종 출시 전은 `node --test squad/tests/*.mjs`, 신규 AR 패키지 시험 및 기존 필수 실측·플레이·성능 기준. 승인된 동작 변경/폐기된 구 저장 호환 시험은 적용 여부를 명시하고 대상 신규 계약으로 검증한다. 독립 Chat 검토; 기존 제품 X-T4 또는 후속 승인 통합 게이트에서만 필요 시 외부 보조 도구. 시험 삭제·기능 비우기·고정값 조정으로 합격 만들기 금지.
 
 ## 7. 이 문서
+
+**보관 영역:** 제품이 쓰지 않는 코드·이미지·도구는 [squad/archive/](squad/archive/README.md)에 원래 경로 그대로 둔다. 제품(`squad/assets/`·`index.html`·`sw.js`)은 이 폴더를 참조하지 않으며, 다시 쓰려면 먼저 제품 경로로 되돌린다.
 
 AGENTS는 지속 적용할 규칙, PLAN은 현재 작업판, 상세 문서는 소유 정본이다. 중복·완료·과거 방향 전환 이력을 활성 지침에 쌓지 않는다. 변경은 사용자 승인 후 머지한다. [이전 AGENTS 원문](AGENTS-ARCHIVE-20261211.md)은 이력·근거 확인용이며 현행 지침이 아니다. 과거 유효 계약이 필요한 경우 해당 정본을 확인하고 현재 지침과 충돌하면 총괄에 알린다.
 

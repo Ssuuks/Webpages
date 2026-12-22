@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { upgCost, defaults, ammoOpenOf, cycLevels } from '../../assets/store.js';
 import { createRoster, validateRoster, reduceRoster, prepareSummon, rosterFacts, summonTarget, summonOdds,
   pityLimit, packLeft, growthQuery, growthLimit, supportSlotCount, upgradePrice } from '../../assets/domain/roster.js';
-import { projectLoadout, ammoSlotDecision, previewAmmoSwap } from '../../assets/domain/loadout.js';
+import { projectLoadout, ammoSlotDecision, previewAmmoSwap } from '../../archive/assets/domain/loadout.js';
 import { createRepository } from '../../assets/persistence/repository.js';
 import { identity } from '../ar-p01/fixtures.mjs';
 import { rosterDefinitions } from '../../assets/catalog/roster-data.js';
@@ -174,12 +174,12 @@ test('A01/P01 fixture commits both candidates or neither; no writes by domain',(
 });
 test('M02 product modules have no Wallet/Battle/legacy/persistence imports and are registered',()=>{
   assert.equal(upgCost,upgradePrice,'live store pricing routes through M02');
-  for(const name of ['roster','loadout']) {
-    const s=readFileSync(new URL('../../assets/domain/'+name+'.js',import.meta.url),'utf8');
+  for(const name of ['assets/domain/roster','archive/assets/domain/loadout']) {
+    const s=readFileSync(new URL('../../'+name+'.js',import.meta.url),'utf8');
     assert.doesNotMatch(s,/from\s+['"][^'"]*(?:wallet|core|\/battle|\/persistence|\.\.\/roster|\.\.\/store|\.\.\/mates)\.js/);
   }
   const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
-  for(const name of ['domain/roster','domain/loadout','catalog/roster-data','catalog/roster-legacy-data'])
+  for(const name of ['domain/roster','catalog/roster-data','catalog/roster-legacy-data'])
     assert.ok(sw.includes('./assets/'+name+'.js'));
 });
 
