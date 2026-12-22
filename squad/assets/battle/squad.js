@@ -190,11 +190,16 @@ export function restoreLosses(sq, amount, why, def, exclude = []) {
   return n;
 }
 /** Gain pipeline (reinforcement, never the loss ledger): gain.mul contributions, cap nMax; ignored once wiped. */
-export function applyGain(sq, amount, why, def, pipe) {
+/** Read-only: the troops a grant of `amount` would add now (gain modifiers and the cap included). */
+export function gainAmount(sq, amount, why, def, pipe) {
   if (sq.wiped || !(amount > 0)) return 0;
   const x = finiteProduct([amount, ...(pipe?.at('gain.mul') ?? []).filter(c => !c.e.causes || c.e.causes.includes(why)).map(c => c.v)]);
+  return Math.max(0, Math.min(def.nMax - sq.n, Math.floor(x)));
+}
+export function applyGain(sq, amount, why, def, pipe) {
+  if (sq.wiped || !(amount > 0)) return 0;
   const before = sq.n;
-  sq.n = Math.min(def.nMax, sq.n + Math.floor(x));
+  sq.n += gainAmount(sq, amount, why, def, pipe);
   markPeak(sq);
   bump(sq, why, 'gained', sq.n - before);
   return sq.n - before;

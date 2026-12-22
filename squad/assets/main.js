@@ -3580,7 +3580,9 @@ function restRows(r) {
   if (r.secs != null) rows.push(['보스전', `${r.secs}초 · ${r.perfect ? '완벽!' : r.close ? '아슬아슬!' : r.lost > 0 ? `−${fmtN(r.lost)}명` : '깔끔'}`, r.perfect ? 'gold' : '']);
   rows.push(['보스를 잡은 부대', `${fmtN(r.n0)}명`, '']);
   rows.push([LORE.join, `+${fmtN(r.add)}명`, 'up', `${r.R.town}에서 따라나선 사람들`]);
-  rows.push([LORE.settle, r.cut > 0 ? `−${fmtN(r.cut)}명` : '없음', r.cut > 0 ? 'down' : '', r.cut > 0 ? `적정 ${fmtN(r.T)}명을 넘으면 마을을 지켜요` : `적정 ${fmtN(r.T)}명 안이라 모두 함께 가요`]);
+  const leave = r.cut + (r.stay | 0);   // 떠나려던 인원 — 딸깍 지원으로 남은 몫은 아래 줄에서 더한다(줄을 차례로 더하면 출발 병력)
+  rows.push([LORE.settle, r.cut > 0 ? `−${fmtN(leave)}명` : '없음', r.cut > 0 ? 'down' : '', r.cut > 0 ? `적정 ${fmtN(r.T)}명을 넘으면 마을을 지켜요` : `적정 ${fmtN(r.T)}명 안이라 모두 함께 가요`]);
+  if (r.stay > 0) rows.push(['딸깍을 따라 더 남음', `+${fmtN(r.stay)}명`, 'up', '“에~ 벌써 가게? 다음 마을까지만 같이 가면 안 돼?”']);
   rows.push(['다음 구간 출발', `${fmtN(r.keep)}명`, 'total']);
   const cn = (r.coins | 0) + (r.bonus | 0) + (r.coin | 0);
   if (cn > 0) rows.push(['코인 적립', `+${fmtN(cn)}`, 'gold', [r.coins ? `보스 ${fmtN(r.coins)}` : '', r.bonus ? `완벽 ${fmtN(r.bonus)}` : '', r.coin ? `정착 사례 ${fmtN(r.coin)}` : ''].filter(Boolean).join(' · ')]);
@@ -5123,7 +5125,7 @@ function setSkillFace() {
     $('skillLbl').textContent = HEROES[s.hero.id].skill.name;
   }
 }
-let skillState = '', skillSeconds = 0, skillAuto = false, skillDuration = 0, skillHeroId = '';
+let skillState = '', skillSeconds = 0, skillAuto = false, skillDuration = 0, skillHeroId = '', skillGainShown = 0;
 let spKey = 0;
 function updateHeroUi() {
   const btn = $('skillBtn');
@@ -5138,13 +5140,15 @@ function updateHeroUi() {
   if(st==='active' && (skillState!=='active' || h.act>skillDuration))skillDuration=h.act;
   const p=st==='active' ? h.act/skillDuration : h.charge;
   btn.style.setProperty('--p', Math.min(1,Math.max(0,p)).toFixed(3));
-  if (st !== skillState || seconds !== skillSeconds || auto !== skillAuto || skillHeroId!==h.id) {
+  const gain = st==='ready' ? h.skillGain|0 : 0;   // 증원 스킬: 지금 누르면 실제로 합류할 인원
+  if (st !== skillState || gain !== skillGainShown || seconds !== skillSeconds || auto !== skillAuto || skillHeroId!==h.id) {
     skillState=st;
+    skillGainShown=gain;
     skillSeconds=seconds;
     skillAuto=auto;
     skillHeroId=h.id;
     const name=HEROES[h.id].skill.name;
-    const label=st==='ready' ? (auto?'자동 대기':'준비!') : st==='active' ? `발동 ${seconds}초` :
+    const label=st==='ready' ? (gain>0?`+${fmtN(gain)}명`:auto?'자동 대기':'준비!') : st==='active' ? `발동 ${seconds}초` :
       st==='cooldown' ? `대기 ${seconds}초` : '충전 중';
     btn.classList.toggle('ready', st === 'ready' && !auto);
     btn.classList.toggle('active', st === 'active');
