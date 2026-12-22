@@ -15,7 +15,7 @@
      "demand": "demand.scene.c2-p02.bingsu-recovery.cg.main",
      "place": [{"scene": "dawn2_2", "lines": ["얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.", "……많이 기다렸지. 미안하다."]}]},
     {"no": 5, "title": "마을 보건소 안", "need": "필수", "kind": "background", "key": "town-infirmary",
-     "place": [{"scene": "dawn2_2", "lines": ["보건소 침대에 눕혔다.", "오래 쉬어야 한다고 했다."]}]},
+     "place": [{"scene": "dawn2_2", "lines": ["보건소 침대에 눕혔다.", "오래 쉬셔야 해요. 이제부터는 제가 교대할게요."]}]},
     {"no": 6, "title": "놀이공원의 틈", "need": "필수", "kind": "background", "key": "c02-p06-rift",
      "place": [{"scene": "c02p01_crossing", "lines": ["바로 그 자리에 틈이 있었다.", "틈을 건넜다."]}]},
     {"no": 7, "title": "비석 앞의 이슬과 보리", "need": "추천", "kind": "cg", "key": "c02-p03-sister-memorial", "regionId": "C2-P03",
@@ -26,8 +26,8 @@
      "demand": "demand.scene.c2-p06.farewell.cg.main",
      "place": [{"scene": "ending2", "lines": ["곰곰이 탈이 그 옆에 섰다.", "둘만의 마지막 퍼레이드가 빈 거리를 한 바퀴 돌았다."]}]},
     {"no": 10, "title": "아침이 온 공원 출구", "need": "추천", "kind": "background", "key": "c02-p06-exit-morning",
-     "place": [{"scene": "ending2", "lines": ["이제 너만 오면 돼.", "뭉치와 나란히 출구를 나섰다."]}]},
+     "place": [{"scene": "ending2", "lines": ["이제 너만 오면 돼.", "뭉치와 나란히 출구를 나섰다.", "밖에서 동료들이 기다리고 있었다.", "전원 나왔습니다! 빠진 사람 없습니다, 오버!", "지휘관님, 손이 차요. 이리 오세요.", "고생했어요. 이제 같이 가요."]}]},
     {"no": 11, "title": "추모비가 놓인 마을 광장", "need": "추천", "kind": "background", "key": "c02-town-memorial", "requires": 1,
-     "place": [{"scene": "ending2", "lines": ["추모비를 광장으로 옮겼다.", "별도 실종 기록에 있던 내 이름이 주민 명부로 옮겨졌다."]}]}
+     "place": [{"scene": "ending2", "lines": ["추모비를 광장으로 옮겼다.", "여기면 매일 닦을 수 있어요.", "표, 한 장도 안 남았어요.", "별도 실종 기록에 있던 내 이름이 주민 명부로 옮겨졌다."]}]}
   ]
 }

@@ -147,7 +147,7 @@ C1-P01 10 · C1-P02 13 · C1-P03 14 · C1-P04 13 · C1-P05 11 · C1-P06 13 · �
 | [`c1p05_ep6`](../../../assets/catalog/narrative-product.js#L9880) | [SCENARIO.md:863](../../../lore/SCENARIO.md#L863) | `after` `클리어 95` | 7 | `p05-plant` · `p05-control` | `clean:mungchi` · `clean:newt` · `clean:cat` |
 | [`dawn1_5`](../../../assets/catalog/narrative-product.js#L10060) | [SCENARIO.md:873](../../../lore/SCENARIO.md#L873) | `after` `클리어 95` | 23 | `town-lit` | `clean:fox` · `clean:penguin` · `clean:sprite` · `clean:newt` · `clean:cat` · `fullbody.resident.vn.base` · `clean:mungchi` |
 
-## C1-P06 · 13개
+## C1-P06 · 14개
 
 | 장면 ID → 제품 | 승인 원고 위치 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
 | --- | --- | --- | ---: | --- | --- |
@@ -155,6 +155,7 @@ C1-P01 10 · C1-P02 13 · C1-P03 14 · C1-P04 13 · C1-P05 11 · C1-P06 13 · �
 | [`boss_p06_l11`](../../../assets/catalog/narrative-product.js#L1120) | [SCENARIO.md:1163](../../../lore/SCENARIO.md#L1163) | `after` `클리어 106` | 1 | `p06-plaza` | `fullbody.gomgom.vn.general` |
 | [`boss_p06_l15`](../../../assets/catalog/narrative-product.js#L1168) | [SCENARIO.md:1166](../../../lore/SCENARIO.md#L1166) | `after` `클리어 110` | 1 | `p06-plaza` | `clean:mungchi` · `fullbody.gomgom.vn.general` |
 | [`c1p06_ep1`](../../../assets/catalog/narrative-product.js#L10563) | [SCENARIO.md:940](../../../lore/SCENARIO.md#L940) | `card` `진입 96` · `클리어 95` | 23 | `p06-reopened` · `p06-entrance` · `town-lit` | `clean:mungchi` · `clean:fox` · `clean:penguin` · `clean:nabi` · `clean:sprite` |
+| [`c1p06_ep3`](../../../assets/catalog/narrative-product.js#L13304) | [SCENARIO.md:1114](../../../lore/SCENARIO.md#L1114) | `after` `클리어 105` | 11 | `p06-entrance` | `clean:puppy` · `clean:mungchi` |
 | [`c1p06_ep4`](../../../assets/catalog/narrative-product.js#L11044) | [SCENARIO.md:972](../../../lore/SCENARIO.md#L972) | `card` `진입 106` · `클리어 105` | 10 | `p06-plaza` | `clean:sprite` · `fullbody.gomgom.vn.general` · `clean:mungchi` · `clean:fox` |
 | [`c1p06_memory_before`](../../../assets/catalog/narrative-product.js#L11283) | [SCENARIO.md:987](../../../lore/SCENARIO.md#L987) | `card` `진입 110` · `클리어 109` | 3 | `p06-plaza` | `clean:mungchi` · `clean:fox` |
 | [`c1p06_theatre_after`](../../../assets/catalog/narrative-product.js#L11375) | [SCENARIO.md:984](../../../lore/SCENARIO.md#L984) | `after` `클리어 106` | 1 | `p06-plaza` | — |

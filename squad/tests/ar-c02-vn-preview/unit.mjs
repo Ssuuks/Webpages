@@ -15,7 +15,7 @@ test('C02 preview is sourced, region-local, and separate from the C01 shipping c
   assert.deepEqual(regions.map(r=>r.provisionalStageCount),[15,10,15,15,15,20]);
   assert.equal(readFileSync(new URL('../../assets/catalog/c02-vn.generated.js',import.meta.url),'utf8'),renderC02Preview());
   for(const r of regions)for(const candidate of r.rewardCandidates)assert.equal(candidate.status,'pending');
-  assert.equal(productNarrativeDefinitions().length,314);
+  assert.equal(productNarrativeDefinitions().length,315);
   for(const s of scenes)assert.equal(!!publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),true);
   assert.match(readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),/prepareC02CampaignLevel/);
 });

@@ -6,7 +6,7 @@ battle_row: "전열"
 v3_growth_role: "운영형"
 c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P01","C1-P02","C1-P03","C1-P04","C1-P05","C1-P06"]
-c01_scene_count: 80
+c01_scene_count: 81
 exclusive_gear_reference: true
 sd_status: "도트화 입력 승인"
 hd3_status: "제품 HD3 등록"
@@ -47,6 +47,6 @@ hd3_status: "제품 HD3 등록"
 - C1-P03 (10장면) · br_cat_discover · [원고](../../cast/cat.md)
 - C1-P04 (7장면) · br_sprite_discover · [원고](../../cast/sprite.md)
 - C1-P05 (9장면) · join_newt · [원고](../../cast/newt.md)
-- C1-P06 (10장면) · br_puppy_discover · [원고](../../cast/puppy.md)
+- C1-P06 (11장면) · br_puppy_discover · [원고](../../cast/puppy.md)
 
 [조회 시작점](../index.md)

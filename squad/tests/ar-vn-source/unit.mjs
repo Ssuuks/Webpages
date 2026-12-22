@@ -13,7 +13,7 @@ test('runtime definitions match approved sources + staged visuals',()=>{
  assert.equal(buildProduct(),read('assets/catalog/narrative-product.js'));
  const defs=productNarrativeDefinitions();
  assert.equal(defs.length,manifest.entries.length);
- assert.equal(defs.length,314);
+ assert.equal(defs.length,315);
  assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>e.source.approval==='VN-I02-user-approved-C1'));
  for(const d of defs){
   assert.equal(d.namespace,'narrative-scene');
@@ -41,9 +41,9 @@ test('source edits and duplicate or misaligned stage IDs fail closed',()=>{
  const bad=structuredClone(manifest);bad.entries[0].visuals.pop();
  assert.throws(()=>makeDefinitions(bad,read,()=>36,()=>{}),/Frame\/visual count mismatch/);
 });
-test('all 314 scenes use authored VN-I03 direction data in the product catalog',()=>{
+test('all 315 scenes use authored VN-I03 direction data in the product catalog',()=>{
  const defs=productNarrativeDefinitions();
- assert.equal(manifest.entries.length,314);
+ assert.equal(manifest.entries.length,315);
  assert.ok(manifest.entries.every(e=>e.visualDirection==='VN-I03'),manifest.entries.filter(e=>e.visualDirection!=='VN-I03').map(e=>e.id).join(', '));
  for(const e of manifest.entries){
   const def=defs.find(d=>d.id==='narrative-scene:'+e.id);
@@ -110,7 +110,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,1482);
+ assert.equal(frames.length,1501);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -408,11 +408,11 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
  assert.equal(empty.frames[0].visual.cg,'p06-empty-costume');
  assert.equal(empty.frames[0].visual.background,'p06-plaza');
  assert.ok(empty.frames.slice(0,3).every(x=>!x.effects?.length));
- assert.equal(ending.frames[15].type,'center_text');
- assert.deepEqual(ending.frames[15].visual.actors,[]);
- assert.equal(ending.frames[15].visual.cg,'p06-empty-chair');
- assert.equal(ending.frames[15].visual.background,'town-lit');
- assert.deepEqual(ending.frames.flatMap((f,i)=>f.visual?.cg==='p06-empty-chair'?[i]:[]),[15]);
+ assert.equal(ending.frames[17].type,'center_text');
+ assert.deepEqual(ending.frames[17].visual.actors,[]);
+ assert.equal(ending.frames[17].visual.cg,'p06-empty-chair');
+ assert.equal(ending.frames[17].visual.background,'town-lit');
+ assert.deepEqual(ending.frames.flatMap((f,i)=>f.visual?.cg==='p06-empty-chair'?[i]:[]),[17]);
  for(const [id,s] of [['join_fox',fox],['br_mungchi_bond_02',photo],['c1p06_empty_costume_after',empty],['ending1',ending]]){
    const current=manifest.entries.find(x=>x.id===id).runtime;
    assert.deepEqual(s.condition,current.condition,id);
@@ -471,8 +471,8 @@ test('power return and P06 restore the established lit village backdrop',()=>{
  assert.ok(frames('dawn1_5').every(f=>f.visual.background==='town-lit'));
  assert.ok(frames('c1p06_ep9').every(f=>f.visual.background==='town-lit'));
  // The morning talk happens in the village; the park only appears once the squad arrives.
- assert.ok(frames('c1p06_ep1').slice(0,15).every(f=>f.visual.background==='town-plaza'));
- assert.ok(frames('c1p06_ep1').slice(15).every(f=>f.visual.background==='p06-entrance'));
+ assert.ok(frames('c1p06_ep1').slice(0,16).every(f=>f.visual.background==='town-plaza'));
+ assert.ok(frames('c1p06_ep1').slice(16).every(f=>f.visual.background==='p06-entrance'));
 });
 
 test('Mungchi autograph beat keeps her portrait and the old photo stays in its reveal',()=>{

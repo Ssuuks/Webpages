@@ -6580,7 +6580,7 @@
           ""
         ],
         "regionId": "C1-P04",
-        "fingerprint": "1f551ad686b618cb"
+        "fingerprint": "bb1a165ba2dd3649"
       },
       "runtime": {
         "title": "숲으로",
@@ -6679,6 +6679,17 @@
               "slot": "center",
               "art": "clean:mungchi",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "serious"
             }
           ]
         },
@@ -8708,7 +8719,7 @@
           ""
         ],
         "regionId": "C1-P05",
-        "fingerprint": "ba554b96556fb3d5"
+        "fingerprint": "d0bf1526dcef9642"
       },
       "runtime": {
         "title": "불이 모자란 마을",
@@ -8867,6 +8878,17 @@
               "who": "sprite",
               "slot": "center",
               "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
               "expression": "normal"
             }
           ]
@@ -9686,7 +9708,7 @@
           ""
         ],
         "regionId": "C1-P05",
-        "fingerprint": "e003d580ca86e9b4"
+        "fingerprint": "458a80c7e8bdfdcf"
       },
       "runtime": {
         "title": "일보다 사람이 먼저",
@@ -9938,6 +9960,17 @@
               "slot": "right",
               "art": "clean:newt",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "serious"
             }
           ]
         },
@@ -10990,7 +11023,7 @@
           ""
         ],
         "regionId": "C1-P06",
-        "fingerprint": "a06349716c365679"
+        "fingerprint": "3487fe78e775d064"
       },
       "runtime": {
         "title": "다시 켜진 불빛",
@@ -11184,6 +11217,23 @@
               "slot": "right",
               "art": "clean:penguin",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "bori",
+              "slot": "right",
+              "art": "clean:bori",
+              "expression": "happy"
             }
           ]
         },
@@ -11397,7 +11447,7 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
-        "15": {
+        "16": {
           "effects": [
             {
               "type": "fade",
@@ -11405,10 +11455,208 @@
             }
           ]
         },
-        "20": {
+        "21": {
           "framing": "upper"
         }
       }
+    },
+    {
+      "id": "c1p06_ep3",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "#### EP3 — 단골손님 / L10 승리 뒤 기존 진행 컷",
+        "until": "#### EP3 집필 메모",
+        "regionId": "C1-P06",
+        "fingerprint": "56d7f5ac77a251eb"
+      },
+      "runtime": {
+        "title": "단골손님",
+        "trigger": "after",
+        "priority": 0,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-cycle"
+              },
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level"
+              },
+              "op": "eq",
+              "value": 105
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "puppy",
+              "slot": "right",
+              "art": "clean:puppy",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "puppy",
+              "slot": "right",
+              "art": "clean:puppy",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "puppy",
+              "slot": "right",
+              "art": "clean:puppy",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "puppy",
+              "slot": "right",
+              "art": "clean:puppy",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "puppy",
+              "slot": "right",
+              "art": "clean:puppy",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "puppy",
+              "slot": "right",
+              "art": "clean:puppy",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
     },
     {
       "id": "c1p06_ep4",
@@ -12227,7 +12475,7 @@
         "heading": "#### EP7 후반 — 빈 탈 / L20 승리 뒤",
         "until": "#### EP8 — 우리가 해냈다 / ending1",
         "regionId": "C1-P06",
-        "fingerprint": "fab858ce2eb02b20"
+        "fingerprint": "9fbc6695c88fbc61"
       },
       "runtime": {
         "title": "빈 탈",
@@ -12388,6 +12636,28 @@
               "expression": "normal"
             }
           ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "sad"
+            }
+          ]
         }
       ],
       "visualDirection": "VN-I03",
@@ -12414,7 +12684,7 @@
           ""
         ],
         "regionId": "C1-P06",
-        "fingerprint": "8ea66a5d04731047"
+        "fingerprint": "f57af563a17839b7"
       },
       "runtime": {
         "title": "우리가 해냈다",
@@ -12609,6 +12879,23 @@
           "background": "town-lit",
           "actors": [
             {
+              "who": "bori",
+              "slot": "left",
+              "art": "clean:bori",
+              "expression": "happy"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
               "who": "fox",
               "slot": "left",
               "art": "clean:fox",
@@ -12636,6 +12923,23 @@
               "art": "fullbody.resident.vn.base",
               "expression": "normal",
               "slot": "right"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "left",
+              "art": "clean:penguin",
+              "expression": "happy"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
+              "expression": "happy"
             }
           ]
         },
@@ -12811,10 +13115,10 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
-        "13": {
+        "15": {
           "framing": "thigh"
         },
-        "15": {
+        "17": {
           "type": "center_text",
           "blackout": false
         }

@@ -167,7 +167,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-town-infirmary.webp`
 - **참조:** `squad/assets/town/story-town-hq.webp`(마을 실내의 화풍과 재질), `squad/assets/town/story-town-plaza.webp`(창밖 풍경)
-- **나오는 대사 (자동으로 연결됨):** `dawn2_2`의 "보건소 침대에 눕혔다.", "오래 쉬어야 한다고 했다."
+- **나오는 대사 (자동으로 연결됨):** `dawn2_2`의 "보건소 침대에 눕혔다.", "오래 쉬셔야 해요. 이제부터는 제가 교대할게요."
 
 **생성 요청**
 
@@ -242,7 +242,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-c02-p06-exit-morning.webp`
 - **참조:** `squad/assets/town/story-p06-entrance.webp`(이 그림을 편집)
-- **나오는 대사 (자동으로 연결됨):** `ending2`의 "이제 너만 오면 돼.", "뭉치와 나란히 출구를 나섰다."
+- **나오는 대사 (자동으로 연결됨):** `ending2`의 "이제 너만 오면 돼."부터 "고생했어요. 이제 같이 가요."까지
 
 **생성 요청**
 
@@ -256,7 +256,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-c02-town-memorial.webp`
 - **참조:** `squad/assets/town/story-town-plaza.webp`(이 그림을 편집), 비석 모양은 승인된 1번 그림
-- **나오는 대사 (자동으로 연결됨):** `ending2`의 "추모비를 광장으로 옮겼다.", "별도 실종 기록에 있던 내 이름이 주민 명부로 옮겨졌다."
+- **나오는 대사 (자동으로 연결됨):** `ending2`의 "추모비를 광장으로 옮겼다."부터 "별도 실종 기록에 있던 내 이름이 주민 명부로 옮겨졌다."까지
 
 **생성 요청**
 

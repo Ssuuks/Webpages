@@ -6,13 +6,13 @@
 
 | 영웅 | C01 장면 근거 지역 | 전투 배치 | V3 대장 성장 유형 | 개별 장비 원화 | SD 입력 | HD3 제품 등록 |
 |---|---|---|---|---|---|---|
-| [보리](heroes/hero-bori.md) | C1-P01, C1-P02, C1-P03, C1-P04 | 후열 | 방어형 | 등록 | 도트화 입력 승인 | 제품 HD3 등록 |
+| [보리](heroes/hero-bori.md) | C1-P01, C1-P02, C1-P03, C1-P04, C1-P05, C1-P06 | 후열 | 방어형 | 등록 | 도트화 입력 승인 | 제품 HD3 등록 |
 | [쪽지](heroes/hero-cat.md) | C1-P03, C1-P04, C1-P05, C1-P06 | 후열 | 운영형 | 등록 | 도트화 입력 승인 | 제품 HD3 등록 |
 | [딸깍](heroes/hero-click.md) | 근거 없음 | 후열 | 미분류 | 미등록 | 도트화 입력 승인 | 제품 HD3 등록 |
 | [으뜸](heroes/hero-eutteum.md) | 근거 없음 | 후열 | 미분류 | 등록 | 도트화 입력 승인 | 제품 HD3 등록 |
 | [모루](heroes/hero-fox.md) | C1-P01, C1-P02, C1-P03, C1-P04, C1-P05, C1-P06 | 전열 | 공격형 | 등록 | 도트화 입력 승인 | 제품 HD3 등록 |
 | [뭉치](heroes/hero-mungchi.md) | C1-P01, C1-P02, C1-P03, C1-P04, C1-P05, C1-P06 | 전열 | 운영형 | 등록 | 도트화 입력 승인 | 제품 HD3 등록 |
-| [나비](heroes/hero-nabi.md) | C1-P02, C1-P03, C1-P04, C1-P06 | 후열 | 공격형 | 등록 | 도트화 입력 승인 | 제품 HD3 등록 |
+| [나비](heroes/hero-nabi.md) | C1-P02, C1-P03, C1-P04, C1-P05, C1-P06 | 후열 | 공격형 | 등록 | 도트화 입력 승인 | 제품 HD3 등록 |
 | [영차](heroes/hero-newt.md) | C1-P05, C1-P06 | 전열 | 방어형 | 등록 | 도트화 입력 승인 | 제품 HD3 등록 |
 | [방울](heroes/hero-penguin.md) | C1-P02, C1-P03, C1-P04, C1-P05, C1-P06 | 후열 | 공격형 | 미등록 | 도트화 입력 승인 | 제품 HD3 등록 |
 | [짤랑](heroes/hero-puppy.md) | C1-P06 | 후열 | 운영형 | 미등록 | 도트화 입력 승인 | 제품 HD3 등록 |
