@@ -266,7 +266,7 @@ export function createRaidView(ctx) {
     const hw = sideReward(d, r.c, r.k, 'hire', B);
     $('rdHireS').textContent = hOpen
       ? `${price(hCoin)}${hireShort ? ` · ${hireShort} 부족` : ''}`
-      : '1회차 엔딩 뒤에 열려요';
+      : '1장 엔딩 뒤에 열려요';
     $('rdHireReward').hidden = !hOpen;
     $('rdHireReward').textContent = hOpen ? `코인 ${fmt(hw.coin)} 돌려받음 · 구조·부품 없음` : '';
   }

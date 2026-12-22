@@ -118,7 +118,7 @@ export const C02_VN_PLAN = {
     scene('c02p05_hq_approach','본사 문 앞','preBoss','c02p04_evidence','p03-office',[
       f('**결전 직전 · 회사 본사.**',0,'mungchi'), f('**결전 직전 · 회사 본사.**',1,'cat'),
       f('**결전 직전 · 회사 본사.**',2,'mungchi'), f('**결전 직전 · 회사 본사.**',3,'cat'),
-      f('**결전 직전 · 회사 본사.**',4,'cat'),
+      f('**결전 직전 · 회사 본사.**','문 앞을 와장창이 막아선다.','narr'), f('**결전 직전 · 회사 본사.**',4,'cat'),
     ]),
     scene('deulkkak','사상자 없음','postClear','c02p05_hq_approach','p03-office',[
       f('**승리 뒤 · 회사 본사.**',0,'cat'),
@@ -171,9 +171,10 @@ export const C02_VN_PLAN = {
       f('6. 딸깍 ',0,'click'), f('6. 딸깍 ',1,'mungchi'),
     ]),
     scene('parade','이번에는 맨 뒤에서','preBoss','chief56','p06-entrance',[
+      f('**마지막 출격.**','딸깍은 방송실로, 지휘관은 출구로, 뭉치는 수레 앞으로 간다.','narr'),
       f('- 뭉치: “수레는 내가 맡을게.',0,'mungchi'), f('- (출구. 밤 방송',0,'bcast'),
-      f('- (지휘관 시점 지문)',0,'narr'),
       f('- (지휘관이 출구 손잡이에','지휘관이 출구 손잡이에 손을 얹은 채 수레 쪽을 본다.','narr'),
+      f('- (지휘관 시점 지문)',0,'narr'),
     ]),
     scene('ending2','폐장','ending','parade','p06-reopened',[
       f('1. 곰곰이 탈이 수레에서',0,'haru'),

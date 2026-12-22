@@ -317,7 +317,7 @@ test('방어전 대장 인연: 이긴 대장만 +2를 받고 패배와 미합류
 test('파견 열림과 막힘: 2회차 2장 · 새벽 땅 · 덱 · 중복 · 자리 · 무전탑 추가 칸', () => {
   const shut = joinedSave(61, { cyc: { 2: { maxL: 20 } }, endless: { best: 0 }, bond: {} });
   assert.equal(Send.sendInfo(shut).open, false);
-  assert.equal(Send.dispatch(shut, 'fox', 0).why, '2회차 2장을 끝내면 열려요');
+  assert.equal(Send.dispatch(shut, 'fox', 0).why, '2장 2지역을 끝내면 열려요');
   const d = joinedSave(61, { cyc: { 2: { maxL: 21 } }, endless: { best: 0 }, bond: {} });
   assert.equal(Send.sendInfo(d).why, '원정에서 빛을 되찾은 땅이 없어요');
   d.endless.best = 1;

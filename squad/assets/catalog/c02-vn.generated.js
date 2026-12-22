@@ -2489,6 +2489,13 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
+            "who": "narr",
+            "text": "문 앞을 와장창이 막아선다.",
+            "visual": {
+              "background": "p03-office"
+            }
+          },
+          {
             "who": "cat",
             "text": "저 안에 그날 기록이 있어요.",
             "visual": {
@@ -3673,7 +3680,21 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "chief",
-            "text": "그날 출구를 닫으라 한 사람이 나여.",
+            "text": "그때 운영 부장이 나였어.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "출구를 닫으라 한 사람도 나여.",
             "visual": {
               "background": "town-night",
               "actors": [
@@ -3793,6 +3814,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            1486,
             1488,
             1489,
             1490,
@@ -3800,6 +3822,13 @@ export const C02_PREVIEW_REGIONS = [
           ]
         },
         "frames": [
+          {
+            "who": "narr",
+            "text": "딸깍은 방송실로, 지휘관은 출구로, 뭉치는 수레 앞으로 간다.",
+            "visual": {
+              "background": "p06-entrance"
+            }
+          },
           {
             "who": "mungchi",
             "text": "수레는 내가 맡을게.",
@@ -3837,6 +3866,13 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
+            "text": "지휘관이 출구 손잡이에 손을 얹은 채 수레 쪽을 본다.",
+            "visual": {
+              "background": "p06-entrance"
+            }
+          },
+          {
+            "who": "narr",
             "text": "그날도 기다려 달라는 방송이 나왔다.",
             "visual": {
               "background": "p06-entrance"
@@ -3859,13 +3895,6 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "narr",
             "text": "그래서 남았다.",
-            "visual": {
-              "background": "p06-entrance"
-            }
-          },
-          {
-            "who": "narr",
-            "text": "지휘관이 출구 손잡이에 손을 얹은 채 수레 쪽을 본다.",
             "visual": {
               "background": "p06-entrance"
             }

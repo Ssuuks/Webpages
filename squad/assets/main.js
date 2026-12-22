@@ -83,7 +83,7 @@ import { SRC_NAME, LOSS_NAME, recentDamageShares } from './playlog.js';
 import { levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
-  FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
+  FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS, LEARN } from './roster.js';
 import {
   tagOf, hasTags, mulText, TAG_FIRE, bossEtaOf, bossClash, supportSize, restartCounts, gateAlts, rowOrdinal, nearMiss, diffParts
 } from './insight.js';
@@ -251,13 +251,13 @@ const heroLimit = () => presettled() ? { ...heroLimitOf(data), cap: 1, settlemen
 function nextCapText(stage, kind) {
   const unit = (v) => (kind === 'hero' ? `Lv${v}` : `${v}단계`);
   const mx = kind === 'hero' ? heroMaxAt : upgMaxAt;
-  if (stage === 1) return `레벨 ${CYCLE_LEVELS}${eul(CYCLE_LEVELS)} 깨고 2회차에 가면 ${unit(mx(2))}까지 바로 열려요`;
+  if (stage === 1) return `레벨 ${CYCLE_LEVELS}${eul(CYCLE_LEVELS)} 깨고 2장에 가면 ${unit(mx(2))}까지 바로 열려요`;
   if (stage >= 4) return '';
   const p2 = data.cyc && data.cyc[2] ? Math.min(C02_LEVELS, data.cyc[2].maxL - 1) : 0;
   const current = data.cycle;
   const need = [];
   if (!allStars(data)) need.push(`한 장의 전 판 ★3 달성 시(${current}장 ★ ${cycleStars(data,current)}/${cycLevels(current)*3}) ${unit(mx(3))}`);
-  need.push(`2회차 엔딩을 보면(지금 ${p2}/${C02_LEVELS}) 최종 ${unit(mx(4))}`);
+  need.push(`2장 엔딩을 보면(지금 ${p2}/${C02_LEVELS}) 최종 ${unit(mx(4))}`);
   return need.join(', ');
 }
 
@@ -1461,7 +1461,7 @@ function showEndgameNote() {
   if (data.tips.endgame) return false;
   markTip('endgame');
   if (data.maxL <= 1 || endedCycles(data) >= 1) return false;
-  notice('1회차 엔딩', `레벨 ${CYCLE_LEVELS}의 대왕 곰곰이를 물리치면 1회차 엔딩을 볼 수 있어요.`, [{ label: '확인', primary: true }]);
+  notice('1장 엔딩', `레벨 ${CYCLE_LEVELS}의 대왕 곰곰이를 물리치면 1장 엔딩을 볼 수 있어요.`, [{ label: '확인', primary: true }]);
   return true;
 }
 let joinPresentation = null;
@@ -1671,9 +1671,9 @@ async function openEndingScreen(c) {
   $('endStats').innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
   // 57절 상한 단계: 1회차 엔딩 = 진행 조건 없이 20단계 · Lv7, 57.7 2회차 엔딩 · 올 별3이 한 칸씩(+5단계 · +1레벨) — 둘 다면 최종 30단계 · Lv9, 그 뒤 회차는 상한이 더 안 오른다
   const cs = capStage(data), capNow = `강화 ${upgMaxAt(cs)}단계 · 대장 Lv${heroMaxAt(cs)}`;
-  const capLeft = cs >= 4 ? ' — 최종' : `(2회차 엔딩이 최종 ${CAPS.upgFinal}단계 · Lv${CAPS.heroFinal}을 열어요${!allStars(data) ? ` · 한 회차 올 별3이면 먼저 ${upgMaxAt(3)}단계 · Lv${heroMaxAt(3)}` : ''})`;
+  const capLeft = cs >= 4 ? ' — 최종' : `(2장 엔딩이 최종 ${CAPS.upgFinal}단계 · Lv${CAPS.heroFinal}을 열어요${!allStars(data) ? ` · 한 장 전부 별3이면 먼저 ${upgMaxAt(3)}단계 · Lv${heroMaxAt(3)}` : ''})`;
   const capLine = c === 1 ? `${capNow}까지 바로 올릴 수 있어요${capLeft}`
-    : c === 2 ? `2회차 엔딩 보상 — ${capNow}${capLeft}`
+    : c === 2 ? `2장 엔딩 보상 — ${capNow}${capLeft}`
     : '';
   $('endNextInfo').textContent = c===1 ? `다음 작전: 미러월드. 부대와 장비를 그대로 데려가요. ${capLine}` : '마을로 돌아가거나 지난 지역에 다시 출격할 수 있어요.';
   // 2회차 엔딩: 무한모드에 넷째 특수병 화염병이 합류한다(단계 해금 4단계 — store.endlessUnlocks의 flame, 끝낸 회차 2 이상)
@@ -2323,8 +2323,7 @@ function startLevel(L, opts = {}) {
     toast(bits.join(' · '), 1600);
     return;
   }
-  const {primary,secondary}=prepareCampaignStageDefinition(L,runCycle).encounterMix;
-  $('cardMix').textContent=[primary.label,secondary?.label].filter(Boolean).join(' · ');
+  $('cardMix').textContent=stageMixText(L);
   $('cardMix').hidden=false;
   show('scrCard');
   armHistory();
@@ -2370,7 +2369,7 @@ function startRaid(level, st, meta) {
   par = 0;
   s=st;
   const battle=createRaidSession({content:battleContent,level,screen:s,runId:run.id,
-    biome:campaignBiome(level.L,cycle).id,bossGap:BOSS_GAP,armorPerLevel:RAID.armor});
+    biome:campaignBiome(level.L,meta.c).id,bossGap:BOSS_GAP,armorPerLevel:RAID.armor});
   brByScreen.set(s,battle);
   syncCampaignView(s,battle);
   prevZ = s.squad.z;
@@ -2661,10 +2660,16 @@ function supplyNow(U = endlessUnlocksNow()) {
 }
 /* 전투 정비 시트: 출격 카드의 칩에서 영웅·펫·탄종(무한모드는 전용 탄까지)·총(무한모드)을 한 장에서 고른다.
    확인(또는 뒤로)이면 카드로 돌아가 고른 것으로 판을 다시 짠다(backToCard) */
+const stageMixText = L => {
+  const {primary,secondary}=prepareCampaignStageDefinition(L,runCycle).encounterMix;
+  return [primary.label,secondary?.label].filter(Boolean).join(' · ');
+};
 function openLoad() {
   mode = 'load';
   loadSection = '';
   trainingView.resetSortie();
+  $('ldMix').hidden = !run || !!run.mode;   // 캠페인 판은 mode가 없다
+  if (!$('ldMix').hidden) $('ldMix').textContent = `레벨 ${run.L} · ${stageMixText(run.L)}`;
   renderLoad();
   show('scrLoad');
   $('ldPanels').scrollTop = 0;

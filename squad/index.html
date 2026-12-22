@@ -1018,7 +1018,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <section id="scrRoll" class="screen dim" hidden>
   <div class="sheet">
     <h2>주민 명부 <button class="back" data-back="levels" data-focus>닫기</button></h2>
-    <div id="rollTabs" class="cyc-bar" hidden><button id="rollTab1" class="btn small">1회차</button><button id="rollTab2" class="btn small">2회차</button></div>
+    <div id="rollTabs" class="cyc-bar" hidden><button id="rollTab1" class="btn small">1장</button><button id="rollTab2" class="btn small">2장</button></div>
     <p class="notes-meta" id="rollMeta"></p>
     <div id="rollList"></div>
     <div id="rollGraves"></div>
@@ -1111,7 +1111,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <div class="field-summary">
         <label for="fieldQuestProgress" id="fieldQuestCount"></label>
         <progress id="fieldQuestProgress"></progress>
-        <p>2회차의 선택 목표예요. 완료하면 현장 노트 1개를 얻어요.</p>
+        <p>2장의 선택 목표예요. 완료하면 현장 노트 1개를 얻어요.</p>
       </div>
       <p id="fieldQuestAlert" class="field-notice" role="status" hidden>비상 — 게시판이 멈췄어요</p>
       <div id="fieldQuestRegions" class="field-regions" role="group" aria-label="의뢰 지역"></div>
@@ -1263,7 +1263,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <p class="muted" id="endNextInfo"></p>
     <p class="muted" id="endEndlessInfo"></p>
     </div></div></div>
-    <button id="endNext" class="btn primary" data-focus>2회차 시작</button>
+    <button id="endNext" class="btn primary" data-focus>2장 미러월드 시작</button>
     <div class="row"><button id="endEndless" class="btn">무한모드</button><button id="endMenu" class="btn">마을로</button></div>
   </div>
 </section>
@@ -1271,6 +1271,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <section id="scrLoad" class="screen dim" hidden>
   <div class="sheet">
     <h2>출격 정비</h2>
+    <p id="ldMix" class="muted" hidden></p>
     <div class="ld-window ld-nav">
       <div id="ldTabs" role="group" aria-label="정비 항목"></div>
     </div>

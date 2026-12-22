@@ -30,7 +30,7 @@ function load(f,name,env){
 }
 test('research choice pending lock, rejection, committed refresh',async()=>{
  const {document,get}=dom(),p=port();let chosen='',can=true;
- const create=load('fieldview.js','createFieldView',{document,BIOMES:[{id:'sand',name:'사막'}],LAB_OPEN:3,createGround:()=>({draw(){}}),makeView:()=>({}),fitView(){},ROAD:{},BIOME:{},SHEETS:{cactus:{frames:[0]}},frameRaster:()=>({h:0,w:0}),labOpen:()=>true,labInfo:()=>({notes:5,rows:[{n:0,need:5,can,pick:chosen,a:{id:'a',name:'A',text:''},b:{id:'b',name:'B',text:''}}]})});
+ const create=load('fieldview.js','createFieldView',{document,BIOMES:[{id:'sand',name:'사막'}],QUEST_REGIONS:[{biome:0,levels:[1]}],LAB_OPEN:3,createGround:()=>({draw(){}}),makeView:()=>({}),fitView(){},ROAD:{},BIOME:{},SHEETS:{cactus:{frames:[0]}},frameRaster:()=>({h:0,w:0}),labOpen:()=>true,labInfo:()=>({notes:5,rows:[{n:0,need:5,can,pick:chosen,a:{id:'a',name:'A',text:''},b:{id:'b',name:'B',text:''}}]})});
  const view=create({data:()=>({}),village:p.send,open(){},sfx:p.sfx,toast:p.toast,startQuest(){},startExpedition(){}});
  const choices=()=>walk(get('fieldLabRows')).filter(e=>e.className==='field-choice');
  view.openLab();const [a,b]=choices();a.click();b.click();a.click();

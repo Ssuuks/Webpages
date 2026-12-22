@@ -8,7 +8,7 @@ import {planCampaignSettlement,planEndlessSettlement} from '../../assets/domain/
 import {planWalletChange} from '../../assets/domain/wallet.js';
 import {catalog,wallet,port,facts} from '../ar-m02/fixtures.mjs';
 import {defaults} from '../../assets/store.js';
-import {prepareLevel} from '../../assets/core.js';
+import {prepareC02CampaignLevel} from '../../assets/mode/c02-campaign.js';
 import {campaignSettlementFacts} from '../../assets/battle/campaign-session.js';
 import {shopItemId,signalId} from '../../assets/catalog/wallet-data.js';
 import * as T from '../../assets/town.js';
@@ -164,10 +164,10 @@ test('M05 all 60 approved quest predicates use complete terminal facts and rejec
  for(const [key,q] of Object.entries(Q.QUESTS)){
   const L=+key;assert.ok(types.has(q.t));
   if(q.t==='metric'&&['drums','walls'].includes(q.key)){
-   const lv=prepareLevel(L,2),kinds=q.key==='drums'?['drum','roll']:['wall','door','shutter'];
+   const lv=prepareC02CampaignLevel(L),kinds=q.key==='drums'?['drum','roll']:['wall','door','shutter'];
    assert.ok(lv.props.some(p=>kinds.includes(p.kind))||(q.key==='drums'&&lv.foes.some(f=>f.kind==='rolling-drum')),'L'+L+' target exists');
   }
-  for(const s of [perfect,{questFacts:{...Object.fromEntries(Object.keys(native).filter(k=>!['lossesByCause','peak'].includes(k)).map(k=>[k,0])),peak:100,lossesByCause:{prop:1,bomb:1,drum:1,fire:1,mole:1,mine:1,boss:11}},squad:{n:1,peak:100,sp:[]},stats:{kills:0,kb:{},lostBy:Object.fromEntries((q.causes??[]).map(c=>[c+':sub',1])),flips:0,crates:0,treasure:0,luck:[0,0,0,0]}}]){
+  for(const s of [perfect,{questFacts:{...Object.fromEntries(Object.keys(native).filter(k=>!['lossesByCause','peak'].includes(k)).map(k=>[k,0])),peak:100,lossesByCause:{saw:1,prop:1,bomb:1,drum:1,fire:1,mole:1,mine:1,boss:11}},squad:{n:1,peak:100,sp:[]},stats:{kills:0,kb:{},lostBy:Object.fromEntries((q.causes??[]).map(c=>[c+':sub',1])),flips:0,crates:0,treasure:0,luck:[0,0,0,0]}}]){
    const a=questDecision(state,ctx,campaign(L,questFactsFromLegacy(s)),port(w));
    assert.deepEqual(a,{ok:true,earned:!!Q.questDone(q,s)});assert.equal(a.earned,s===perfect,'L'+L+' positive/negative boundary');
   }
@@ -195,30 +195,32 @@ test('M05 native terminal fact projection, G01 settlement and M01 command',()=>{
  const f=questFactsFromBattle(result,key=>data[key],{heroUses:2});
  assert.deepEqual(f,{end:10,peak:20,specials:2,flips:3,crates:3,luck:[0,1,1,0],treasure:1,kills:15,rocketCrates:0,heroUses:2,specialUp:1,healed:3,gateGain:12,drums:1,walls:2,specialKills:2,specialBossDamage:5,companionBossDamage:5,teamBossShare:.1,lossesByCause:{gate:0,boss:2}});
  const state=createVillage(),ctx=context({full:true}),w=wallet();
- for(const [L,key,pass,fail] of [[17,'specialKills',1,0],[20,'heroUses',1,0],[25,'specialBossDamage',1,0],[27,'drums',1,0],[33,'walls',1,0],[35,'rocketCrates',1,0],[39,'healed',1,0],[50,'companionBossDamage',1,0],[52,'gateGain',10,9],[55,'heroUses',2,1],[60,'teamBossShare',.05,.049]]){
+ for(const [L,key,pass,fail] of [[17,'specialKills',1,0],[20,'heroUses',1,0],[26,'walls',1,0],[32,'rocketCrates',1,0],[45,'healed',1,0],[50,'companionBossDamage',1,0],[52,'gateGain',10,9],[55,'heroUses',2,1]]){
    assert.equal(questDecision(state,ctx,campaign(L,{...f,[key]:pass}),port(w)).earned,true);
    assert.equal(questDecision(state,ctx,campaign(L,{...f,[key]:fail}),port(w)).earned,false);
    assert.equal(questDecision(state,ctx,campaign(L,{...f,[key]:undefined}),port(w)).ok,false);
  }
+ for(const [key,pass,fail] of [['specialBossDamage',1,0],['drums',1,0],['teamBossShare',.05,.049]])
+   assert.deepEqual([pass,fail].map(v=>Q.questDone({t:'metric',key,n:pass},{questFacts:{...f,[key]:v}})),[true,false],key);
  assert.equal(questDecision(state,ctx,campaign(30,f),port(w)).earned,true);
  assert.equal(questDecision(state,ctx,campaign(30,{...f,lossesByCause:{boss:2,'boss-clash':1}}),port(w)).earned,false);
  const terminal=campaignSettlementFacts(result,data,{heroUses:2});assert.deepEqual(terminal.questFacts,f);
  const m01=must(planCampaignSettlement(ctx.progress,terminal,{receipt:false,par:10,support:false,coinPct:0,joyPct:0,coinMultiplier:1,activity:{spGot:2,heroUses:2,spUp:1,flips:3},deck:['mungchi','bori'],runLead:'mungchi',currentLead:'mungchi',anyInput:true}));
  assert.deepEqual(m01.steps.find(s=>s.owner==='M05').command.questFacts,f);
- // L35: actual rocket crate receipt, not a special acquisition/upgrade or a starting rocket.
- const level=prepareLevel(35,2);
+ // L32: actual rocket crate receipt, not a special acquisition/upgrade or a starting rocket.
+ const level=prepareC02CampaignLevel(32);
  const boxes=level.props.filter(p=>p.reward?.type==='unit'&&p.reward.k==='rocket');
  assert.equal(boxes.length,1);
  const rocket={...result,specials:[],stats:{...result.stats,activity:{flips:0,spUp:0,spGot:1},rewards:[{key:'rocket',claimed:true}]}};
  const index={rocket:{type:'unit',k:'rocket'}};
  const opened=questFactsFromBattle(rocket,k=>index[k]);
  assert.equal(opened.rocketCrates,1);
- assert.equal(questDecision(state,ctx,campaign(35,opened),port(w)).earned,true);
+ assert.equal(questDecision(state,ctx,campaign(32,opened),port(w)).earned,true);
  for(const other of [{...rocket,stats:{...rocket.stats,rewards:[]},specials:[{kind:'bspecial:rocket'}]},{...rocket,stats:{...rocket.stats,rewards:[{key:'rocket',claimed:false}]} }]){
-   assert.equal(questDecision(state,ctx,campaign(35,questFactsFromBattle(other,k=>index[k])),port(w)).earned,false);
+   assert.equal(questDecision(state,ctx,campaign(32,questFactsFromBattle(other,k=>index[k])),port(w)).earned,false);
  }
- assert.equal(questDecision(state,ctx,campaign(35,questFactsFromBattle(rocket,()=>({type:'unit',k:'sniper'}))),port(w)).earned,false);
- assert.equal(questDecision(state,ctx,campaign(35,opened,{won:false}),port(w)).earned,false);
+ assert.equal(questDecision(state,ctx,campaign(32,questFactsFromBattle(rocket,()=>({type:'unit',k:'sniper'}))),port(w)).earned,false);
+ assert.equal(questDecision(state,ctx,campaign(32,opened,{won:false}),port(w)).earned,false);
  delete data.a.treasure;assert.equal(questFactsFromBattle(result,key=>data[key]).treasure,undefined);
 });
 test('M05 research unlock/notes/choice, free switch, rounding, M02 signals and duplicate receipt',()=>{

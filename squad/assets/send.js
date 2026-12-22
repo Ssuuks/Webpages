@@ -40,7 +40,7 @@ export function lands(d) {
 
 export function sendInfo(d) {
   const open = sendOpen(d), landList = lands(d);
-  const why = !open ? '2회차 2장을 끝내면 열려요' : !landList.length ? '원정에서 빛을 되찾은 땅이 없어요' : '';
+  const why = !open ? '2장 2지역을 끝내면 열려요' : !landList.length ? '원정에서 빛을 되찾은 땅이 없어요' : '';
   const day = townDay(d), out = Array.isArray(d.send) ? d.send : [];
   const deck = deckIds(d);
   return {
@@ -52,7 +52,7 @@ export function sendInfo(d) {
 }
 
 export function dispatch(d, id, to) {
-  if (!sendOpen(d)) return { ok: false, why: '2회차 2장을 끝내면 열려요' };
+  if (!sendOpen(d)) return { ok: false, why: '2장 2지역을 끝내면 열려요' };
   if (!joined(d, id)) return { ok: false, why: '' };
   if (deckIds(d).includes(id)) return { ok: false, why: '덱에 있는 동료는 보낼 수 없어요' };
   if (isAway(d, id)) return { ok: false, why: '벌써 나가 있어요' };

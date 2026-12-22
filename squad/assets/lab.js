@@ -27,7 +27,7 @@ export function labInfo(d) {
   return { open, notes: n, rows: LAB_ROWS.map((r, i) => ({ n: i, need: r.need, a: r.a, b: r.b, pick: picks[i], can: open && n >= r.need })) };
 }
 export function choose(d, n, id) {
-  if (!labOpen(d)) return '2회차 5장을 끝내면 열려요';
+  if (!labOpen(d)) return '2장 5지역을 끝내면 열려요';
   if (!Number.isInteger(n) || n < 0 || n >= LAB_ROWS.length) return '';
   const r = LAB_ROWS[n];
   if (notes(d) < r.need) return `현장 노트 ${r.need}개가 필요해요`;
