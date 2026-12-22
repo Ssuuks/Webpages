@@ -108,7 +108,7 @@ for(const w of weapons) test('AB02 ' + w + ' ten tier boundaries, attack indepen
     const t=C.l2.require('l2ability',a).data;
     assert.equal(t.delivery.homing,undefined);
     assert.equal(t.targeting.mode,'forward');
-    assert.equal(t.attackType,'l2attack:'+({rifle:'light',shotgun:'shotgun',marksman:'rifle'}[w]));
+    assert.equal(t.attackType,'l2attack:'+({rifle:'light',shotgun:'body-shotgun',marksman:'body-rifle'}[w])); // APPROVED-DIFF 2026-12-23: the squad's 소총 and 산탄총 have their own affinity rows
   }
 });
 for(const s of specials) test('AB03 special growth ' + s, () => {
