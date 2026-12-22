@@ -18,7 +18,7 @@ import {createBG3PilotSource} from '../../testlab/bg3.js';
 import {ENGINE,FRAMES,INFANTRY_MATRIX,INFANTRY_ANIMATION,infantrySource} from '../../testlab/bg3-infantry.js';
 import {matrixHDSource} from '../../assets/pix/matrix.js';
 import {hdSheetSource} from '../../assets/pix/atlas.js';
-import {advanceFireFrame,arenaFootMarch,BODY_WALK,isMungchiBasicProjectile,drawMungchiTracer,formGeom,crowdArrange,formPositions,TIER,TROOP_ART_SCALE,bg3LooseArrange,bg3LooseTarget,heroClearSlot} from '../../assets/render.js';
+import {advanceFireFrame,squadMarch,BODY_WALK,isMungchiBasicProjectile,drawMungchiTracer,formGeom,crowdArrange,formPositions,TIER,TROOP_ART_SCALE,bg3LooseArrange,bg3LooseTarget,heroClearSlot} from '../../assets/render.js';
 test('BG3-02 preoutlined eight-frame matrix is accepted at native HD3 size',()=>{
   assert.deepEqual([ENGINE,FRAMES],[42,8]);
   const src=infantrySource();
@@ -331,17 +331,13 @@ test('arithmetic gate panels match the title mark while gameplay valence stays s
   assert.equal(cellGood({op:'mul',v:1}),0);
 });
 
-test('living boss arena advances infantry frames without requiring forward motion or a mode-specific flag',()=>{
-  const live={hp:100,dead:false};
-  assert.equal(arenaFootMarch('arena',live,20),true);
-  for(const phase of ['run','won','lost','offer','aborted']) assert.equal(arenaFootMarch(phase,live,20),false);
-  assert.equal(arenaFootMarch('arena',null,20),false);
-  assert.equal(arenaFootMarch('arena',{hp:0},20),false);
-  assert.equal(arenaFootMarch('arena',{...live,dead:true},20),false);
-  assert.equal(arenaFootMarch('arena',live,0),false);
-  assert.equal(arenaFootMarch('arena',live,20,true),false);
+test('a living squad always marches, even standing still (user decision 2026-12-22)',()=>{
+  for(const phase of ['run','arena','offer']) assert.equal(squadMarch(phase,20),true,phase);
+  for(const phase of ['won','lost','aborted']) assert.equal(squadMarch(phase,20),false,phase);
+  assert.equal(squadMarch('arena',0),false);
+  assert.equal(squadMarch.length,2,'boss state, vehicle rank and reduced motion must not stop the march again');
   assert.equal(new Set(Array.from({length:8},(_,i)=>
-    advanceFireFrame(BODY_WALK,(i+.1)/BODY_WALK.fps,0,arenaFootMarch('arena',live,20)))).size,8);
+    advanceFireFrame(BODY_WALK,(i+.1)/BODY_WALK.fps,0,squadMarch('arena',20)))).size,8);
 });
 
 test('Mungchi contrast tracer uses only the authoritative basic projectile, not body fire or actives',()=>{

@@ -4414,7 +4414,9 @@ function watchTips() {
 function handleEvents(ev) {
   if (!ev.length) return;
   renderer.events(s, ev);
+  const cues = renderer.takeCues();
   if (attract) return;
+  for (const c of cues) sfx.cue(c.t, c.k);
   // 이번 묶음에서 켜진 시너지(2단계): 카드·탄종 상자 알림이 이름을 함께 싣고(알림은 한 칸이라 뒤 것이 앞 것을 덮는다), 남은 것(철창·금색 칸의 특수병)은 끝에 따로
   let combos = null, combosShown = false;
   let lost = null;   // 이번 묶음에서 폭발에 부서진 상자·철창(한 폭발에 둘이 나가도 알림은 한 줄)
@@ -4428,10 +4430,16 @@ function handleEvents(ev) {
         endTutorial();   // 첫 게이트를 지나면 손대지 않았어도 느린 진행을 끝낸다
         noteGate(e);
         break;
+      case 'foeHit': sfx.hit(); break;
+      case 'bossWarn': if (e.kind !== 'summon') sfx.slamWarn(e.warn); break;
+      case 'bossCast': sfx.bossCast(e.role); vibe(e.role === 'line' ? 20 : 45); break;
+      case 'propBreak': sfx.crate(); break;
+      case 'bossHit': sfx.bossHit(e.k); break;
+      case 'bossBreak': sfx.bossBreak(); vibe(45); if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) slow(0.06, 70); break;   // 순간 멈춤
       case 'kill': sfx.kill(); seen(data, 'foe', e.kind); break;
       case 'bite': sfx.hurt(); break;
       case 'loss':
-        if (e.cause === 'saw') sfx.blade();
+        if (e.cause === 'saw') sfx.blade(); else sfx.loss(e.n);
         if (e.n >= 10) vibe(25);
         if (e.cause === 'fog' && s.endless) {   // 독안개(적 변이 — 35절): 처음 닿으면 멈추고 알려 주고, 그 뒤로는 가끔 짧게
           if (!fogTold) { fogTold = true; showGuide('초록 안개에 서면 병력이 줄어요 — 길 가운데로 오세요', '독안개'); }
@@ -5287,7 +5295,7 @@ function musicMood() {
   if (b && b.hp > 0) {
     const k = b.hp / (b.max || 1);
     const qn = Math.ceil(k * 4);
-    if (qn < bossQ) { if (bossQ <= 4 && (qn === 3 || qn === 1)) sfx.crack(); bossQ = qn; }
+    if (qn < bossQ) bossQ = qn;
     else if (qn > bossQ) bossQ = qn;
     if (music) { if (music.setTempo) music.setTempo(1); music.setMood(((s.battleTag??tagOf(s.L || 1).tag) === 'super' ? 0.85 : 0.65) + (k < 0.25 ? 0.2 : 0), !!b.enraged); }   // 보스 곡은 제 빠르기(이미 빠르다)
     return;

@@ -708,14 +708,15 @@ function runtime(catalog, plans, state) {
       if (inside) hits.push([e === opt.must ? -1 : nearOf(ox, oz, e, q), e]);
     }
     hits.sort((a, b) => a[0] - b[0] || a[1].id - b[1].id);
-    for (let i = 0; i < hits.length && i < sh.maxTargets; i++) hitTarget(act, p, hits[i][1], amount, ox, oz, dx, dz);
+    for (let i = 0; i < hits.length && i < sh.maxTargets; i++) hitTarget(act, p, hits[i][1], amount, ox, oz, dx, dz, opt.proj ?? null);
   }
-  function hitTarget(act, p, e, amount, ox, oz, dx, dz) {
+  /** proj: id of the projectile that really touched (direct or its own blast); chain and follow-up hits have none. */
+  function hitTarget(act, p, e, amount, ox, oz, dx, dz, proj = null) {
     if (!eligible(act.team, act.src, p, e)) return false;
     const hostile = p.filter === 'hostile';
     credit(act.src, act.ab, 'hits', 1);
     const hitId = ++state.hitSeq; // S7: own counter, never nextId (entity/act/projectile ids unchanged)
-    if (hostile) emit({ type: 'hit', tgt: e.id, src: act.src, ab: act.ab, act: act.id, root: act.root, hitId, amount, x: e.x, z: e.z });
+    if (hostile) emit({ type: 'hit', tgt: e.id, src: act.src, ab: act.ab, act: act.id, root: act.root, hitId, amount, x: e.x, z: e.z, ...(proj === null ? {} : { proj, cx: ox, cz: oz }) });
     const ctx = ctxOf(act, p, amount, ox, oz, dx, dz);
     ctx.hitId = hitId;
     ctx.hitTarget = e;
@@ -830,8 +831,8 @@ function runtime(catalog, plans, state) {
       let done = false;
       for (const [s, e] of hits) {
         const cx = pr.x + (x1 - pr.x) * s, cz = pr.z + (z1 - pr.z) * s;
-        if (p.shape.kind === 'circle') { applyShape(act, p, cx, cz, pr.dx, pr.dz, pr.dmg, { must: e, s: s * f }); done = true; break; }
-        if (!hitTarget(act, p, e, pr.dmg, cx, cz, pr.dx, pr.dz)) continue;
+        if (p.shape.kind === 'circle') { applyShape(act, p, cx, cz, pr.dx, pr.dz, pr.dmg, { must: e, s: s * f, proj: pr.id }); done = true; break; }
+        if (!hitTarget(act, p, e, pr.dmg, cx, cz, pr.dx, pr.dz, pr.id)) continue;
         runChain(act, p, e, pr.dmg, pr.dx, pr.dz);
         pr.hits.push(e.id); pr.pierce--; pr.dmg *= d.retain;
         if (pr.pierce === 0) { done = true; break; }
@@ -840,7 +841,7 @@ function runtime(catalog, plans, state) {
         pr.x = x1; pr.z = z1; pr.left -= step;
         if (pr.left <= EPS) {
           done = true;
-          if (pr.det) { emit({ type: 'detonate', proj: pr.id, src: pr.src, ab: pr.ab, x: pr.x, z: pr.z }); applyShape(act, p, pr.x, pr.z, pr.dx, pr.dz, pr.dmg, { s: f }); } // judged at arrival time f (E02-V4-01)
+          if (pr.det) { emit({ type: 'detonate', proj: pr.id, src: pr.src, ab: pr.ab, x: pr.x, z: pr.z }); applyShape(act, p, pr.x, pr.z, pr.dx, pr.dz, pr.dmg, { s: f, proj: pr.id }); } // judged at arrival time f (E02-V4-01)
           else emit({ type: 'expire', proj: pr.id, src: pr.src, ab: pr.ab });
         }
       }

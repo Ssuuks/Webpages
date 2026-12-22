@@ -146,8 +146,10 @@ export const sfx = {
     }
   },
   hit() {
-    if (!ready('hit', 40)) return;
-    noise(0.06, { vol: 0.08, freq: 700, q: 1.2 });
+    if (!ready('hit', 65)) return;
+    const j = 0.88 + Math.random() * 0.24;
+    noise(0.045, { vol: 0.13, freq: 1500 * j, q: 0.9, slide: 0.45 });
+    tone(210 * j, 0.06, { type: 'triangle', vol: 0.09, slide: 0.45, attack: 0.002 });
   },
   kill() {
     if (!ready('kill', 50)) return;
@@ -214,9 +216,85 @@ export const sfx = {
     tone(82 * lo, 1.2, { type: 'square', vol: 0.09, slide: 0.6, delay: 0.55, vib: 17 });
     noise(1.1, { vol: 0.16, freq: 320, q: 0.7, slide: 0.35, delay: 0.55, rev: 0.6 });
   },
-  bossHit() {
-    if (!ready('bossHit', 70)) return;
-    noise(0.07, { vol: 0.08, freq: 500, q: 1 });
+  /* 보스 피격: 묵직한 저음 + 살을 치는 중음 + 튀는 조각. k(병력)가 클수록 낮고 길다 */
+  bossHit(k = 0.4) {
+    if (!ready('bossHit', 95)) return;
+    const j = 0.92 + Math.random() * 0.16;
+    tone((132 - 40 * k) * j, 0.11 + 0.07 * k, { type: 'sine', vol: 0.15 + 0.12 * k, slide: 0.42, attack: 0.002 });
+    tone((430 - 110 * k) * j, 0.075 + 0.04 * k, { type: 'triangle', vol: 0.22 + 0.12 * k, slide: 0.5, attack: 0.002 });   // 폰 스피커에서 들리는 '퍽'
+    noise(0.075 + 0.03 * k, { vol: 0.42 + 0.16 * k, freq: 900 * j, q: 0.7, slide: 0.45 });
+    noise(0.028, { vol: 0.17, freq: 2900 * j, q: 0.8, kind: 'highpass' });
+  },
+  /* 일제 사격: 기본 총성(shot) 위에 병종 소리를 얹는다. 기관총은 두 발씩 '드득', 트랙터는 낮은 쌍발 '퉁' */
+  volley([inf = 0, mg = 0, tr = 0] = []) {
+    if (!ready('volley', 80)) return;
+    const j = 0.94 + Math.random() * 0.12;
+    if (inf) noise(0.035, { vol: 0.05 + 0.008 * Math.min(6, inf), freq: 2300 * j, q: 0.7 });
+    if (mg) for (let i = 0; i < 2; i++) {
+      noise(0.032, { vol: 0.09 + 0.008 * Math.min(6, mg), freq: 1250 * j, q: 0.8, delay: i * 0.042 });
+      tone(265 * j, 0.035, { type: 'square', vol: 0.028, slide: 0.55, attack: 0.002, delay: i * 0.042 });
+    }
+    if (tr && ready('volleyTr', 210)) for (let i = 0; i < 2; i++) {
+      tone(215 * j, 0.085, { type: 'triangle', vol: 0.13, slide: 0.45, attack: 0.002, delay: i * 0.055 });
+      noise(0.055, { vol: 0.12, freq: 720 * j, q: 0.7, slide: 0.5, delay: i * 0.055 });
+    }
+  },
+  /* 병력 손실: 퍽 소리와 철모가 땅에 튕기는 쇳소리(많이 잃을수록 여러 번) */
+  loss(n = 1) {
+    if (!ready('loss', 130)) return;
+    tone(250, 0.1, { type: 'triangle', vol: 0.20, slide: 0.42, attack: 0.002 });
+    noise(0.07, { vol: 0.22, freq: 820, q: 0.8, slide: 0.5 });
+    for (let i = 0, k = Math.min(4, 1 + Math.ceil(Math.log2(1 + n))); i < k; i++) {
+      const f = 1500 + Math.random() * 900, d = 0.16 + i * 0.07 + Math.random() * 0.03;
+      tone(f, 0.07, { type: 'triangle', vol: 0.055, slide: 0.86, attack: 0.001, delay: d });
+      tone(f * 2.71, 0.04, { type: 'sine', vol: 0.025, attack: 0.001, delay: d });
+    }
+  },
+  /* 보스 공격이 떨어지는 순간: 역할에 맞는 기존 소리를 쓴다 */
+  bossCast(role = 'slam') {
+    if (role === 'line' || role === 'drumroll' || role === 'summon') sfx.roar();
+    else if (role === 'charge') sfx.stomp();
+    else if (role === 'volley' || role === 'firespray') sfx.boom();
+    else {
+      sfx.slam();
+      if (ready('slamMid', 120)) { // 저음만으로는 폰 스피커에서 묻힌다
+        tone(340, 0.22, { type: 'triangle', vol: 0.34, slide: 0.32, attack: 0.002 });
+        noise(0.22, { vol: 0.46, freq: 900, q: 0.5, slide: 0.25 });
+      }
+    }
+  },
+  tankFire() {   // 전차 발사: 짧고 굵은 '텅'
+    if (!ready('tankFire', 140)) return;
+    tone(300, 0.13, { type: 'triangle', vol: 0.24, slide: 0.3, attack: 0.002 });
+    tone(95, 0.2, { type: 'sine', vol: 0.22, slide: 0.45, attack: 0.002 });
+    noise(0.12, { vol: 0.24, freq: 1100, q: 0.6, slide: 0.3 });
+  },
+  blastHit(big = true) {   // 전차탄·로켓 명중: 터지는 중음 + 긴 저음 + 잔해
+    if (!ready('blastHit', 110)) return;
+    tone(big ? 330 : 390, 0.2, { type: 'triangle', vol: 0.30, slide: 0.28, attack: 0.002 });
+    tone(big ? 78 : 95, 0.36, { type: 'sine', vol: 0.32, slide: 0.4, attack: 0.002 });
+    noise(0.3, { vol: 0.5, freq: 850, q: 0.5, slide: 0.2, rev: 0.35 });
+    for (let i = 0; i < 3; i++) noise(0.04, { vol: 0.08, freq: 1700 + i * 600, q: 2, delay: 0.09 + i * 0.05 });
+  },
+  snipeHit() {   // 저격 관통: 날카로운 금속음
+    if (!ready('snipeHit', 90)) return;
+    noise(0.05, { vol: 0.26, freq: 3400, q: 1.1, kind: 'highpass' });
+    tone(1900, 0.12, { type: 'triangle', vol: 0.12, slide: 0.35, attack: 0.002 });
+    tone(330, 0.09, { type: 'triangle', vol: 0.18, slide: 0.45, attack: 0.002 });
+  },
+  /* 화면이 정하는 신호(renderer.takeCues)를 소리로 */
+  cue(t, k) {
+    if (t === 'volley') sfx.volley(k); else if (t === 'tankFire') sfx.tankFire(); else if (t === 'shellHit') sfx.blastHit(true); else if (t === 'rocketHit') sfx.blastHit(false);
+    else if (t === 'rocketFire') sfx.rocket(); else if (t === 'snipeFire') sfx.snipe(); else if (t === 'snipeHit') sfx.snipeHit();
+  },
+  /* 보스 체력 75·50·25%: 갑옷이 깨지는 큰 한 방 */
+  bossBreak() {
+    if (!ready('bossBreak', 250)) return;
+    tone(92, 0.5, { type: 'sine', vol: 0.4, slide: 0.32, attack: 0.002 });
+    tone(360, 0.22, { type: 'triangle', vol: 0.34, slide: 0.35, attack: 0.002 });
+    noise(0.34, { vol: 0.55, freq: 620, q: 0.5, slide: 0.22, rev: 0.5 });
+    noise(0.14, { vol: 0.22, freq: 2600, q: 1.1, slide: 0.35, rev: 0.4 });
+    for (let i = 0; i < 4; i++) noise(0.05, { vol: 0.10, freq: 1500 + i * 520, q: 2.2, delay: 0.07 + i * 0.05 + Math.random() * 0.02 });
   },
   stomp() {
     if (!ready('stomp', 120)) return;
