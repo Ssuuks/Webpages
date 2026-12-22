@@ -83,7 +83,7 @@ export const SPECIAL_CUES=Object.freeze({
 export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
   const options=(source,key,base)=>ownerVfxOptions(source,key,base,profiles);
   let seen=new Set(), born=new Map(), shots=new Map(), fx=[], hp=new Map(), lastHeal=null, lastGain=null, tick=-1;
-  const cap=48; let lastFoes=new Map(), shotsLive=new Map(), volley=0, bodyVolleys=0, bodyTick=-99;
+  const cap=48; let volley=0, bodyVolleys=0, bodyTick=-99;
   function push(key,x,z,at,scale=.35,y=.65,source=null){
     if(!defs[key]||!Number.isFinite(x)||!Number.isFinite(z))return;
     if(fx.length>=cap)fx.shift();
@@ -91,35 +91,34 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
     fx.push({key,x,z,at,y,opt,duration:effectDuration(key,opt)});
   }
   const shells=new Set(), cues=[];
-  // 무기마다 다른 명중: 전차탄·로켓은 폭발, 저격은 관통 섬광
-  const heavyKind=o=>o.shell?'shellHit':o.source==='special'?SPECIAL_CUES[tail(o.src?.sourceDef)]?.hit??null:null;
-  function heavyImpacts(s,gone,hurtFoes,bossHurt,now){
-    for(const o of gone){
-      const kind=heavyKind(o);if(!kind)continue;
-      const b=s.boss,onBoss=bossHurt&&Math.abs(o.x-b.x)<3.4&&Math.abs(o.z-b.z)<3.2;
-      const foe=onBoss?null:hurtFoes.find(f=>Math.abs(f.x-o.x)<1.6&&Math.abs(f.z-o.z)<2.6);
-      if(!onBoss&&!foe)continue;
-      const seed=++volley*13, key=kind==='snipeHit'?'snipeHit':'explosion', dur=kind==='snipeHit'?.30:.52;
+  // 무기마다 다른 명중: 전차탄·로켓은 폭발, 저격은 관통 섬광. 명중은 엔진의 실제 충돌 기록(shotHit)만 쓴다.
+  const heavyKind=h=>shells.has(h.proj)?'shellHit':h.source==='special'?SPECIAL_CUES[tail(h.sourceDef)]?.hit??null:null;
+  function heavyImpacts(s,hits,now){
+    const b=s.boss, once=new Map();   // 폭발 하나가 여럿을 맞혀도 신호는 한 번(보스 우선)
+    for(const h of hits){const kind=heavyKind(h);if(kind&&(!once.has(h.proj)||h.target==='boss'))once.set(h.proj,{h,kind});}
+    for(const {h,kind} of once.values()){
+      const onBoss=h.target==='boss'&&!!b, seed=++volley*13, key=kind==='snipeHit'?'snipeHit':'explosion', dur=kind==='snipeHit'?.30:.52;
       if(fx.length>=cap)fx.shift();
-      if(onBoss)fx.push({key,boss:true,x:b.x,z:b.z,u:Math.max(-.5,Math.min(.5,(o.x-b.x)/2.3)),v:.42+.2*frac(seed*.755),at:now,size:kind==='shellHit'?.44:kind==='rocketHit'?.38:.40,heavy:true,opt:{seed},duration:dur});
-      else fx.push({key,x:foe.x,z:foe.z,y:.7,at:now,opt:{seed,scale:key==='explosion'?.62:1,radius:12},duration:dur});
-      cues.push({t:kind,boss:onBoss,x:onBoss?b.x:foe.x,z:onBoss?b.z:foe.z});
+      if(onBoss)fx.push({key,boss:true,x:b.x,z:b.z,u:Math.max(-.5,Math.min(.5,(h.x-b.x)/2.3)),v:.42+.2*frac(seed*.755),at:now,size:kind==='shellHit'?.44:kind==='rocketHit'?.38:.40,heavy:true,opt:{seed},duration:dur});
+      else fx.push({key,x:h.x,z:h.z,y:.7,at:now,opt:{seed,scale:key==='explosion'?.62:1,radius:12},duration:dur});
+      cues.push({t:kind,boss:onBoss,x:onBoss?b.x:h.x,z:onBoss?b.z:h.z});
     }
   }
-  // One mark per bullet that really disappeared on the body. u: across the body, v: height (feet 0, head 1).
-  function bossImpacts(s,gone,now,k){
-    const b=s.boss, near=gone.filter(o=>!heavyKind(o)&&Math.abs(o.x-b.x)<3.4&&Math.abs(o.z-b.z)<3.2);
-    const live=fx.reduce((c,o)=>c+(o.boss&&!o.heavy?1:0),0), want=Math.min(near.length||(gone.some(heavyKind)?0:1),k<.5?2:3,Math.max(0,Math.round(3+5*k)-live));
+  // One mark per bullet that really touched the body. u: across the body, v: height (feet 0, head 1).
+  // near is empty only for damage without a projectile (melee, ground area): one mark on the torso.
+  function bossImpacts(s,near,now,k){
+    const b=s.boss;
+    const live=fx.reduce((c,o)=>c+(o.boss&&!o.heavy?1:0),0), want=Math.min(near.length||1,k<.5?2:3,Math.max(0,Math.round(3+5*k)-live));
     for(let i=0;i<want;i++){
       const seed=++volley*7+i, hit=near[Math.floor(((i+frac(volley*.381))/want)*near.length)%Math.max(1,near.length)], r1=frac(seed*.61803), r2=frac(seed*.75488);
       const heavy=hit&&(hit.source==='hero'||hit.source==='special');
       const u=hit?Math.max(-.62,Math.min(.62,(hit.x-b.x)/2.3)):(r1-.5)*.9;
       if(fx.length>=cap)fx.shift();
       fx.push({key:'bossImpact',boss:true,x:b.x,z:b.z,u:u+(r1-.5)*.16,v:.30+.46*r2,at:now,
-        size:(.095+.125*k)*(heavy?1.5:.85+.35*r1),opt:options(hit?.src??null,'bossImpact',{seed}),duration:effectDuration('bossImpact')});
+        size:(.095+.125*k)*(heavy?1.5:.85+.35*r1),opt:options(hit??null,'bossImpact',{seed}),duration:effectDuration('bossImpact')});
     }
   }
-  function reset(){shotsLive.clear();shells.clear();cues.length=0;lastFoes.clear();volley=0;bodyTick=-99;seen.clear();born.clear();shots.clear();fx=[];hp.clear();lastHeal=lastGain=null;tick=-1;}
+  function reset(){shells.clear();cues.length=0;volley=0;bodyTick=-99;seen.clear();born.clear();shots.clear();fx=[];hp.clear();lastHeal=lastGain=null;tick=-1;}
   function consume(s,events,now){
     if(s.tick<tick)reset();
     if(s.tick===tick)return;
@@ -138,22 +137,24 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
     }
     seen=next;
     for(const id of born.keys())if(!next.has(id))born.delete(id);
-    // 명중 자리: 지난 틱에 있다가 사라진 탄. 체력이 실제로 줄었을 때만 쓴다(빗나간 탄은 그리지 않는다)
-    const liveNow=new Map(), gone=[], force=(events??[]).find(e=>e.t==='bossHit')?.k??.3;
-    for(const b of s.bullets??[])liveNow.set(b.id,{x:b.x,z:b.z,source:b.source,src:b});
-    for(const [id,o] of shotsLive)if(!liveNow.has(id))gone.push(shells.delete(id)?{...o,shell:true}:o);
-    const hurtFoes=[];let bossHurt=false;
-    shotsLive=liveNow;
+    const hits=(events??[]).filter(e=>e.t==='shotHit'), bossShots=hits.filter(h=>h.target==='boss');
+    const force=(events??[]).find(e=>e.t==='bossHit')?.k??.3;
     const nextHp=new Map();
+    let bossHurt=false;
     for(const o of [...(s.foes??[]),...(s.boss?[s.boss]:[])]){
       nextHp.set(o.id,o.hp);
       if(!(hp.has(o.id)&&hp.get(o.id)>o.hp&&o.hp>0))continue;
-      if(o===s.boss)bossHurt=true;else hurtFoes.push(o);
-      if(o===s.boss)bossImpacts(s,gone,now,force);
-      else push(o.elite==='shield'?'armorHit':'hit',o.x+(frac(++volley*.618)-.5)*.5,o.z-.3,now,o.elite?.85:.62,.75+.5*frac(volley*.755));
+      if(o===s.boss){bossHurt=true;continue;}
+      const h=hits.find(h=>h.target==='foe'&&h.tgt===o.id);
+      if(h&&heavyKind(h))continue;   // 폭발이 따로 그려진다
+      push(o.elite==='shield'?'armorHit':'hit',(h?Math.max(o.x-.35,Math.min(o.x+.35,h.x)):o.x)+(frac(++volley*.618)-.5)*.3,o.z-.3,now,o.elite?.85:.62,.75+.5*frac(volley*.755));
     }
-    for(const id of hp.keys())if(!nextHp.has(id)){const f=lastFoes.get(id);if(f)hurtFoes.push(f);}
-      lastFoes=new Map((s.foes??[]).map(f=>[f.id,{x:f.x,z:f.z}]));heavyImpacts(s,gone,hurtFoes,bossHurt,now);
+    if(s.boss){
+      const light=bossShots.filter(h=>!heavyKind(h));
+      if(light.length||bossHurt&&!bossShots.length)bossImpacts(s,light,now,force);   // 마무리 일격도 여기서 그린다
+    }
+    heavyImpacts(s,hits,now);
+    for(const id of shells)if(!next.has(id))shells.delete(id);   // 명중했거나 사거리가 끝난 포탄
     hp=nextHp;
     for(const e of events??[]){
       if(e.t==='heroBasicVfx'){

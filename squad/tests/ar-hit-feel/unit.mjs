@@ -5,6 +5,9 @@ import {newCampaignDisplay, syncCampaignView, hitForce} from '../../assets/battl
 import {createVfxBinding, SPECIAL_CUES} from '../../assets/pix/bg3-vfx-binding.js';
 import {defs} from '../../assets/pix/bg3-vfx.js';
 import {sfx} from '../../assets/audio.js';
+import {muzzleLean, LEAN_REACH} from '../../assets/render.js';
+import {launchLab, labContent} from '../../testlab/encounter.js';
+import {campaignBotInput} from '../../assets/battle/campaign-view.js';
 
 function fixture(){
   const screen=newCampaignDisplay({L:15,arenaZ:25,rows:[],speed:1});
@@ -60,24 +63,83 @@ test('impact weight grows with troops and stays bounded',()=>{
 const bullet=(id,x,z,extra={})=>({id,x,z,source:'body',sourceId:1,sourceDef:'bweapon:smg',...extra});
 const boss=hp=>({id:1,x:0,z:35,hp});
 const frame=(tick,bullets,b,foes=[])=>({tick,bullets,foes,boss:b,squad:{x:0,z:25,n:300},stats:{}});
+const shotHit=(proj,extra={})=>({t:'shotHit',proj,source:'body',sourceDef:'bweapon:smg',target:'boss',tgt:1,x:0,z:34.5,...extra});
+const SPECIALS=[['bspecial:rocket','rocketHit'],['bspecial:sniper','snipeHit']];
 
-test('special and tank shots announce their own hit; a miss and an ordinary shot do not',()=>{
-  const cases=[['bspecial:rocket','rocketHit'],['bspecial:sniper','snipeHit']];
-  for(const [def,cue] of cases){
-    const v=createVfxBinding();
-    v.consume(frame(1,[bullet(5,0,34.5,{source:'special',sourceDef:def})],boss(100)),[],1);
-    v.consume(frame(2,[],boss(90)),[],1.02);
-    assert.deepEqual(v.takeCues().map(c=>[c.t,c.boss]),[[cue,true]]);
-    v.reset();
-    v.consume(frame(1,[bullet(5,0,34.5,{source:'special',sourceDef:def})],boss(100)),[],2);
-    v.consume(frame(2,[],boss(100)),[],2.02);
-    assert.deepEqual(v.takeCues(),[],'no HP loss, no hit');
+test('a special or tank shot announces its hit from the real contact, including the finishing blow',()=>{
+  for(const hp of [90,0])for(const [def,cue] of SPECIALS){
+    const v=createVfxBinding(), own={source:'special',sourceDef:def};
+    v.consume(frame(1,[bullet(5,0,34.5,own)],boss(100)),[],1);
+    v.consume(frame(2,[],boss(hp)),[shotHit(5,own)],1.02);
+    assert.deepEqual(v.takeCues().map(c=>[c.t,c.boss]),[[cue,true]],`${def} hp ${hp}`);
   }
   const v=createVfxBinding();
   v.consume(frame(1,[bullet(5,0,34.5),bullet(6,.5,34.5)],boss(100)),[],1);
   v.markShell(5);
-  v.consume(frame(2,[],boss(90)),[],1.02);
+  v.consume(frame(2,[],boss(0)),[shotHit(5),shotHit(6)],1.02);
   assert.deepEqual(v.takeCues().map(c=>c.t),['shellHit'],'only the marked bullet is a shell');
+});
+
+test('a special or shell that merely vanishes while another bullet hits is not a hit',()=>{
+  for(const [def] of SPECIALS){
+    const v=createVfxBinding();
+    v.consume(frame(1,[bullet(5,1.5,34.5,{source:'special',sourceDef:def}),bullet(6,0,34.5)],boss(100)),[],1);
+    v.consume(frame(2,[],boss(99)),[shotHit(6)],1.02);
+    assert.deepEqual(v.takeCues(),[],def);
+  }
+  const v=createVfxBinding();
+  v.consume(frame(1,[bullet(5,1.5,34.5),bullet(6,0,34.5)],boss(100)),[],1);
+  v.markShell(5);
+  v.consume(frame(2,[],boss(99)),[shotHit(6)],1.02);
+  assert.deepEqual(v.takeCues(),[]);
+});
+
+test('one blast that strikes several foes announces once',()=>{
+  const v=createVfxBinding(), own={source:'special',sourceDef:'bspecial:rocket',target:'foe'};
+  v.consume(frame(1,[bullet(5,0,30,own)],null),[],1);
+  v.consume(frame(2,[],null),[shotHit(5,{...own,tgt:7,z:30}),shotHit(5,{...own,tgt:8,z:30})],1.02);
+  assert.deepEqual(v.takeCues().map(c=>[c.t,c.boss]),[['rocketHit',false]]);
+});
+
+test('a bullet drawing meets the judged lane and never crosses to its other side',()=>{
+  for(const lean of [.74,-.74]){
+    let last=Infinity;
+    for(let d=0;d<=45;d+=.5){
+      const off=muzzleLean(lean,d);
+      assert.ok(off*lean>=0,`${lean} at ${d}m`);
+      assert.ok(Math.abs(off)<=last,'the gap only closes');last=Math.abs(off);
+    }
+    assert.equal(muzzleLean(lean,0),lean,'starts at the muzzle');
+    for(const d of [LEAN_REACH,28.5,30,40])assert.equal(Math.abs(muzzleLean(lean,d)),0,`${d}m`);
+  }
+});
+
+test('real sessions: every announced shot names a live ally projectile that ended or pierced, and kills are included',()=>{
+  const totals={rocket:0,sniper:0,final:0,ticks:0};
+  for(const special of ['rocket','sniper']){
+    const run=launchLab(labContent,{level:30,scenario:'boss',troops:300,fire:5,special,specialLevel:3});
+    const s=run.screen, v=createVfxBinding();
+    let before=new Map();
+    for(let i=0;i<3600&&s.phase!=='won'&&s.phase!=='lost';i++){
+      const input=campaignBotInput(s);
+      run.session.step({dir:input.dir??0,...(Number.isFinite(input.tx)?{tx:input.tx}:{})});
+      syncCampaignView(s,run.session,{events:true});
+      const hits=s.ev.filter(e=>e.t==='shotHit');
+      for(const h of hits){
+        const p=before.get(h.proj);
+        if(p){assert.equal(p.source,h.source);assert.ok(Math.hypot(p.x-h.x,p.z-h.z)<4,'contact is on the flight path');}
+      }
+      v.consume(s,s.ev,i/60);
+      const own=new Set(hits.filter(h=>h.source==='special').map(h=>h.proj)).size;
+      const cues=v.takeCues().filter(c=>c.t===(special==='rocket'?'rocketHit':'snipeHit')).length;
+      assert.equal(cues,own,'one cue per special projectile that touched, no more and no less');
+      totals[special]+=cues;totals.ticks++;
+      if(s.phase==='won'&&hits.some(h=>h.target==='boss'))totals.final++;
+      before=new Map(s.bullets.map(b=>[b.id,b]));
+    }
+  }
+  assert.ok(totals.rocket>0&&totals.sniper>0,JSON.stringify(totals));
+  assert.ok(totals.final>0,'the finishing shot is reported: '+JSON.stringify(totals));
 });
 
 test('every cue has a sound and every hit drawing exists; sounds are safe before audio unlock',()=>{

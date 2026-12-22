@@ -524,6 +524,13 @@ function runtime(cfg, content, st0, l20, ports) {
             source:'hero', sourceDef:st.forces.hero.def, ability:ev.ab, act:ev.act,
             x:ev.x, z:ev.z, dx:ev.dx, dz:ev.dz, pulse:ev.pulse});
       }
+      // Presentation cue: which ally projectile really touched which foe/boss, and where. Read-only; no rule consumes it.
+      if (ev.type === 'hit' && ev.proj !== undefined) {
+        const rec = id => st.registry[id] ?? st.tombstones[id]; // no attribution fault from a drawing cue
+        const shooter = rec(ev.src), tgt = rec(ev.tgt);
+        if (GROWTH_ALLIES.has(shooter?.kind) && (tgt?.kind === 'foe' || tgt?.kind === 'boss'))
+          cues.push({ kind: 'shotHit', proj: ev.proj, source: shooter.kind, sourceDef: shooter.def, target: tgt.kind, tgt: tgt.id, x: ev.cx, z: ev.cz });
+      }
       if (ev.type === 'port' && ev.mode === 'heal' && body && ev.tgt === body.l2) { if (!sq.wiped) BS.applyHeal(sq, ev.amount, sqDef, pipe()); }
       else if (ev.type === 'port' && ev.mode === 'damage' && (!body || ev.tgt !== body.l2)) BF.onPort(ctx, ev);
       else if (ev.type === 'damage') {

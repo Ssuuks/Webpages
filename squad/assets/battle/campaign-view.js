@@ -218,7 +218,8 @@ export function syncCampaignView(screen, session, {events=false}={}) {
       } else if(c.kind==='loss'&&c.amount){
         ev.push({t:'loss',cause:c.cause,n:c.amount,x:q.x,z:q.z});
         if(!q.n)screen.cause=c.cause;
-      } else if(c.kind==='heroBasicVfx')ev.push({...c,t:'heroBasicVfx'});
+      } else if(c.kind==='shotHit')ev.push({...c,t:'shotHit'});
+      else if(c.kind==='heroBasicVfx')ev.push({...c,t:'heroBasicVfx'});
       else if(c.kind==='allied'&&c.what==='skill'&&c.ok&&screen.hero)ev.push({t:'heroCast',id:screen.hero.id,x:screen.hero.x??q.x,z:screen.hero.z??q.z});
       else if(c.kind==='allied'&&c.ok&&c.source&&(c.what==='basic'||c.what==='targeted'))ev.push({t:'vfxCast',source:c.source,sourceId:c.sourceId,sourceDef:c.sourceDef,sourceOrder:c.sourceOrder,ability:c.ability});
     }

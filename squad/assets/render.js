@@ -985,6 +985,11 @@ export function bodyTracerPoint(origin,x,y,z,ppm) {
   const blend=origin.anchored?clamp(1-Math.max(0,z-origin.z)/5,0,1):0;
   return {x:Math.round(x+origin.dx*ppm*blend),y:Math.round(y+origin.dy*ppm*blend),blend};
 }
+// 총구에서 출발한 탄 그림이 실제 줄로 모이는 정도(m). 총구에서 lean, LEAN_REACH부터는 0 — 반대편으로 넘어가지 않는다.
+export const LEAN_REACH = 24;
+export function muzzleLean(lean, travelled) {
+  return lean * clamp(1 - Math.max(0, travelled) / LEAN_REACH, 0, 1);
+}
 export function muzzleOn(f60, ph, period, low) {
   if (low) return (f60 & 1) === 0 && (((f60 >> 1) + ph) % period) === 0;
   return ((f60 + ph) % period) === 0;
@@ -4791,7 +4796,7 @@ export function createRenderer(cvs, opt = {}) {
         o.frame=shotFrame;
         const p=bodyTracerPoint(o,hx,hy,b.z+ext,P.s);
         // 총구에서 원래 줄까지 꺾임 없이 한 직선으로 간다. 멀리서는 실제 판정 자리와 같아진다(판정 불변)
-        if(o.lean)p.x=Math.round(p.x+o.lean*P.s*(1-(b.z+ext-o.z)/24));
+        if(o.lean)p.x=Math.round(p.x+muzzleLean(o.lean,b.z+ext-o.z)*P.s);
         const rank=o.rank, x=p.x-(rank>=1||gold?1:0), y=p.y;
         if(o.shell&&vfxApi){
           vfxApi.draw(ctx,'shell',p.x,p.y,.5,{scale:clamp(P.s/17,.55,1)*.95,seconds:time,seed:b.id});
@@ -6472,7 +6477,7 @@ export function createRenderer(cvs, opt = {}) {
     for (const r of rings) if (r.on) { r.t += rdt; if (r.t >= r.dur) r.on = false; }
     for (const c of scorches) if (c.on) { c.t += rdt; if (c.t >= c.T) c.on = false; }
     drawFx(s, rdt, qx);
-    if(bg3Fx)bg3Fx.world(ctx,(x,y,z)=>project(view,x,y,z)?{x:P.x,y:P.y}:null,time,s.boss&&s.boss.hp>0?hitBody:null);
+    if(bg3Fx)bg3Fx.world(ctx,(x,y,z)=>project(view,x,y,z)?{x:P.x,y:P.y}:null,time,s.boss?hitBody:null);
     drawSurges(rdt, R);
     drawFallen(rdt);
     if(bg3Fx&&s.phase!=='won'&&s.phase!=='lost'){ // 이번 일제 사격에 쏜 병종을 소리로 알린다
