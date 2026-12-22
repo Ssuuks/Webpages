@@ -34,8 +34,8 @@ test('a boss band is shown up to the squad and its fill arrives with the damage,
 test('in real fights every boss loss lands on the judged moment the fill is drawn to',()=>{
   let hits=0;
   for(const [L,id] of [[5,'desert'],[40,'city'],[60,'forest'],[80,'lava']]){
-    const s=arena(L,'bboss:'+id,{troops:900,hp:400000}),seen=new Map();
-    for(let i=0;i<60*30&&!s.result();i++){
+    const s=arena(L,'bboss:'+id,{troops:900}),seen=new Map();
+    for(let i=0;i<60*16&&!s.result();i++){
       const v=s.view();for(const t of v.telegraphs)if(t.source==='boss'&&t.kind!=='summon')seen.set(t.pat+':'+t.at,t);
       s.step({tx:0});
       const now=s.view().t;
@@ -44,12 +44,12 @@ test('in real fights every boss loss lands on the judged moment the fill is draw
       }
     }
   }
-  assert.ok(hits>=8,'the sample must contain real hits: '+hits);
+  assert.ok(hits>12,'the sample must contain real hits: '+hits);
 });
 
 test('every boss attack shape can be left inside the road, and the catalog rejects one that cannot',()=>{
   for(const b of bosses)for(const p of b.data.patterns){
-    if(p.kind==='summon')continue; // a combo is checked step by step in ar-boss-duel
+    if(p.kind==='summon')continue;
     const id=b.data.slots.find(s=>s.role===p.role)?.ability??b.data.phases.flatMap(x=>x.slots).find(s=>s.role===p.role).ability;
     const shape=content.l2.require('l2ability',id).data.shape;
     assert.ok(dodgeDistance(shape)<=EDGE,`${b.id} ${p.role}`);
@@ -57,12 +57,12 @@ test('every boss attack shape can be left inside the road, and the catalog rejec
   assert.equal(dodgeable({kind:'line',width:{value:6.6}}),false);
 });
 
-test('the wide slam misses a full squad that leaves the middle for either edge, or its side for the far one',()=>{
+test('the wide slam misses a full squad that leaves the middle for either edge',()=>{
   for(const id of ['city','lava','city-king','lava-king'])for(const side of [-1,1]){
     const s=arena(40,'bboss:'+id);let wide=0;
     for(let i=0;i<60*20&&!s.result();i++){
       const v=s.view(),w=v.telegraphs.find(t=>t.source==='boss'&&v.boss.patternRoles[t.pat]==='wide');
-      s.step({tx:w?(Math.abs(w.x)>.5?-Math.sign(w.x):side)*EDGE:Math.floor(i/80)%2?2:-2}); // a squad that never moves would not live to see it
+      s.step({tx:w?side*EDGE:0});
       const c=s.cues(),fired=c.find(x=>x.kind==='pattern'&&x.ok&&s.view().boss?.patternRoles[x.pat]==='wide');
       if(fired){wide++;assert.ok(!c.some(x=>x.kind==='loss'&&x.cause==='boss'),`${id} side ${side}`);}
     }

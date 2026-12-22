@@ -9,6 +9,7 @@
 import { DT } from '../kernel/contracts.js';
 import { rand } from '../kernel/rng.js';
 import { EDGE } from './geometry.js';
+import { aimStrike } from './strike-aim.js';
 
 export const LANES = Object.freeze([-10 / 3, 0, 10 / 3]);
 export const TROOP_REF = 80, TROOP_EXP = 0.75, TROOP_MIN = 0.35, TROOP_MAX = 8, SLOWEST_KILL = 60;
@@ -24,7 +25,7 @@ function dealt(st) {
   for (const byDef of Object.values(st.stats.damage)) for (const [def, v] of Object.entries(byDef)) if (def.startsWith('bfoe:') || def.startsWith('bboss:')) sum += v;
   return sum;
 }
-export const createDuel = ctx => ({ k: troopScale(ctx.st.squad.n), t0: ctx.st.clock.t, dealt0: dealt(ctx.st), rest: 0, exposed: 1, back: null, swingAt: null, need: 0,
+export const createDuel = (ctx, walk) => ({ walk, k: troopScale(ctx.st.squad.n), t0: ctx.st.clock.t, dealt0: dealt(ctx.st), rest: 0, exposed: 1, back: null, swingAt: null, need: 0,
   hop: null, nextHop: ctx.st.clock.t + 1.2, split: null, wave: null, combo: null, mixAt: 0 });
 /** This squad's fire (HP per second) since the arena opened; a floor keeps a run that has not hit yet sane. */
 export function firepower(ctx, b, maxHp) {
@@ -33,6 +34,8 @@ export function firepower(ctx, b, maxHp) {
 }
 export const sized = (ctx, b, maxHp, { secs, share }) => Math.max(1, Math.min(share * maxHp, secs * firepower(ctx, b, maxHp)));
 
+/** How much of its own pace the boss keeps now: L2 slows (frost, spores...) and holds act on moveSpeed, whatever the style. */
+export const paceOf = (b, e) => e.canMove === false ? 0 : b.duel.walk > 0 ? e.moveSpeed / b.duel.walk : 1;
 const phaseOf = (d, b) => (b.phase ? d.phases[b.phase - 1] : null);
 export const bossStyle = (d, b) => phaseOf(d, b)?.style ?? d.style ?? null;
 /** Damage multiplier on an exposed boss (BA reads it as a base-attack multiplier of every allied source). */
@@ -63,14 +66,16 @@ export function splitDamage(ctx, b, amount) {
 }
 /** One tick of the running act. 'hold' = the boss does nothing else this tick; 'mix' = basics may still join. */
 export function actUpdate(ctx, b, e, d) {
-  const u = b.duel, t = ctx.st.clock.t, sq = ctx.st.squad, style = bossStyle(d, b);
+  const u = b.duel, t = ctx.st.clock.t, sq = ctx.st.squad, style = bossStyle(d, b), pace = paceOf(b, e);
   if (u.wave && t > u.wave.at + 0.2 && !ahead(ctx)) {
     const i = u.wave.pat, p = d.patterns[i];
     u.wave = null; b.pats[i] = t + p.rest.time + p.every; openRest(ctx, b, p.rest, 'clear');
     return 'hold';
   }
   if (u.hop) {
-    const h = u.hop, r = Math.min(1, (t - h.t0) / h.air);
+    // A slowed boss hops slower; a pounce is an attack and lands on its judged moment.
+    const h = u.hop, r = Math.min(1, h.r + (h.strike ? 1 : pace) * DT / h.air);
+    h.r = r;
     ctx.l2.move(b.l2, clampX(h.x0 + (h.x1 - h.x0) * r), h.z0 + (h.z1 - h.z0) * r);
     if (r >= 1) { u.hop = null; u.nextHop = t + (style?.every ?? 1.5); }
     return 'hold';
@@ -78,11 +83,11 @@ export function actUpdate(ctx, b, e, d) {
   if (u.split) {
     const found = u.split.acc >= u.split.find;
     if (found || t >= u.split.until) { endSplit(ctx, b, found); return 'hold'; }
-    if (!b.tele.length && !b.rep) ctx.l2.move(b.l2, e.x, Math.max(sq.z + 7, e.z - 1.2 * DT));
+    if (!b.tele.length && !b.rep) ctx.l2.move(b.l2, e.x, Math.max(sq.z + 7, e.z - 1.2 * pace * DT));
     return 'mix';
   }
   if (u.back !== null && !b.tele.length) {
-    const z = Math.min(Math.max(u.back, e.z), e.z + RETREAT * DT);
+    const z = Math.min(Math.max(u.back, e.z), e.z + RETREAT * pace * DT);
     ctx.l2.move(b.l2, e.x, z);
     if (z >= u.back - 1e-9) u.back = null;
     return 'hold';
@@ -91,17 +96,17 @@ export function actUpdate(ctx, b, e, d) {
 }
 /** Movement of a styled boss that is neither acting nor warning. Returns true when a hop started. */
 export function styleMove(ctx, b, e, d, reachZ) {
-  const u = b.duel, st = bossStyle(d, b), sq = ctx.st.squad, t = ctx.st.clock.t, step = st.speed * (st.kind === 'hop' ? st.every + st.air : DT); // a hop covers the ground of its whole cycle
+  const u = b.duel, st = bossStyle(d, b), sq = ctx.st.squad, t = ctx.st.clock.t, pace = paceOf(b, e), step = st.speed * pace * (st.kind === 'hop' ? st.every + st.air : DT); // a hop covers the ground of its whole cycle
   const goal = st.kind === 'brawl' ? reachZ + BRAWL_GAP : sq.z + st.keep;
   const z = e.z > goal ? Math.max(goal, e.z - step) : st.kind === 'brawl' ? e.z : Math.min(goal, e.z + step);
   if (st.kind === 'hop') {
-    if (t < u.nextHop) return false;
+    if (t < u.nextHop || pace <= 0) return false;
     const near = LANES.reduce((a, x, i) => (Math.abs(x - e.x) < Math.abs(LANES[a] - e.x) ? i : a), 0), other = [0, 1, 2].filter(i => i !== near);
-    u.hop = { t0: t, air: st.air, x0: e.x, x1: LANES[other[Math.floor(rand(ctx.st.rng.ai) * other.length)]], z0: e.z, z1: z };
+    u.hop = { r: 0, air: st.air, x0: e.x, x1: LANES[other[Math.floor(rand(ctx.st.rng.ai) * other.length)]], z0: e.z, z1: z };
     return true;
   }
   const dx = sq.x - e.x;
-  ctx.l2.move(b.l2, clampX(e.x + Math.sign(dx) * Math.min(Math.abs(dx), st.side * DT)), z);
+  ctx.l2.move(b.l2, clampX(e.x + Math.sign(dx) * Math.min(Math.abs(dx), st.side * pace * DT)), z);
   return false;
 }
 export const inBrawl = (d, b, e, reachZ, slack = 0.2) => bossStyle(d, b)?.kind === 'brawl' && e.z <= reachZ + BRAWL_GAP + slack;
@@ -124,9 +129,12 @@ export function startCombo(ctx, b, i, rate) {
 function comboStep(ctx, b, e, p, s, k) {
   const t = ctx.st.clock.t, sq = ctx.st.squad, at = t + s.warn * k, base = { pat: b.duel.combo.pat, role: p.role, at, judgeAt: at };
   if (s.charge) {
-    const dx = sq.x - e.x, dz = sq.z - e.z, l = Math.hypot(dx, dz) || 1;
+    const shape = ctx.content.l2.require('l2ability', b.slots.charge).data.shape, live = b.tele.filter(x => x.kind === 'lane').map(x => ({ shape: ctx.content.l2.require('l2ability', x.ability).data.shape, t: x, left: x.judgeAt - t }));
+    const aim = aimStrike({ shape, from: e, squad: sq, left: s.warn * k, pending: live });
+    if (!aim) return; // no way out from here: the combo ends without its charge
+    const dx = aim.x - e.x, dz = aim.z - e.z, l = Math.hypot(dx, dz) || 1;
     b.acc = 0;
-    b.tele.push({ ...base, kind: 'charge', ability: b.slots.charge, x: sq.x, z: sq.z, ox: e.x, oz: e.z, dx: dx / l, dz: dz / l });
+    b.tele.push({ ...base, kind: 'charge', ability: b.slots.charge, x: aim.x, z: aim.z, ox: e.x, oz: e.z, dx: dx / l, dz: dz / l });
     return;
   }
   const lane = (x, kind) => b.tele.push({ ...base, kind, ability: b.slots[p.role], x, z: sq.z, ox: x, oz: e.z, dx: 0, dz: -1, ...(s.feint ? { drop: t + s.feint * k } : {}), ...(s.show ? { hideAt: t + s.show * k } : {}) });
@@ -152,7 +160,7 @@ export function mixOnly(ctx, b, d) {
 export const noteMix = (ctx, b) => { if (b.duel.split || b.duel.wave) b.duel.mixAt = ctx.st.clock.t + MIX_GAP; };
 export function startPounce(ctx, b, e, p) {
   const u = b.duel, sq = ctx.st.squad;
-  u.back = e.z; u.hop = { t0: ctx.st.clock.t, air: p.warn, x0: e.x, x1: sq.x, z0: e.z, z1: sq.z + 3.4 };
+  u.back = e.z; u.hop = { r: 0, strike: true, air: p.warn, x0: e.x, x1: b.tele.at(-1).x, z0: e.z, z1: sq.z + 3.4 };
 }
 /** A lane clear of the squad's body (one always is): the answer to a scene is a place to go to. */
 const LANE_CLEAR = 2.9;
@@ -190,9 +198,9 @@ export const laneStrike = (ctx, b, d, x) => ({ kind: 'event', epoch: ctx.st.cloc
 export function verifyDuel(need, d, boss, now) {
   const u = boss.duel, fin = Number.isFinite, at = 'foes.boss.duel', pat = (i, ok) => Number.isInteger(i) && !!d.patterns[i] && ok(d.patterns[i]);
   if (!d.style) { need(u === undefined, at, 'boss has no duel style'); return; }
-  need(!!u && [u.k, u.t0, u.dealt0, u.rest, u.exposed, u.need, u.nextHop, u.mixAt].every(fin), at, 'duel clocks');
+  need(!!u && fin(u.walk) && u.walk >= 0 && [u.k, u.t0, u.dealt0, u.rest, u.exposed, u.need, u.nextHop, u.mixAt].every(fin), at, 'duel clocks');
   need(u.k >= TROOP_MIN && u.k <= TROOP_MAX && u.t0 <= now + 1e-9 && u.exposed >= 1 && u.exposed <= 4 && (u.back === null || fin(u.back)) && (u.swingAt === null || fin(u.swingAt)), at, 'duel range');
-  need(u.hop === null || (['t0', 'air', 'x0', 'x1', 'z0', 'z1'].every(k => fin(u.hop[k])) && u.hop.air > 0), at + '.hop', 'jump');
+  need(u.hop === null || (['r', 'air', 'x0', 'x1', 'z0', 'z1'].every(k => fin(u.hop[k])) && u.hop.air > 0 && u.hop.r >= 0 && u.hop.r <= 1 && (u.hop.strike === undefined || u.hop.strike === true)), at + '.hop', 'jump');
   need(u.wave === null || (pat(u.wave.pat, p => p.kind === 'summon' && !!p.rest) && fin(u.wave.at)), at + '.wave', 'wave');
   need(u.split === null || (pat(u.split.pat, p => p.scene === 'split') && ['until', 'acc', 'find', 'z'].every(k => fin(u.split[k]))), at + '.split', 'split');
   need(u.combo === null || (pat(u.combo.pat, p => p.kind === 'combo' && Array.isArray(p.combo[u.combo.v])) && Number.isInteger(u.combo.i) && u.combo.i >= 0 && u.combo.i <= d.patterns[u.combo.pat].combo[u.combo.v].length && fin(u.combo.t0) && u.combo.k > 0), at + '.combo', 'combo');
@@ -203,6 +211,6 @@ export function verifyDuel(need, d, boss, now) {
 export function duelView(st, l2, def, b) {
   const u = b.duel, t = st.clock.t, d = def(b.def), role = i => d.patterns[i].role, slot = u.swingAt === null ? null : l2.slots(b.l2).find(s => s.ability === b.slots[d.clash]);
   return { rest: u.rest > t ? u.rest - t : 0, act: u.split ? role(u.split.pat) : u.wave ? role(u.wave.pat) : u.combo ? role(u.combo.pat) : null,
-    air: u.hop ? Math.min(1, Math.max(0, (t - u.hop.t0) / u.hop.air)) : null,
+    air: u.hop ? u.hop.r : null,
     swing: slot ? Math.max(u.swingAt, slot.next) - t : null, push: u.swingAt === null ? null : { damage: Math.min(b.acc, u.need), need: u.need } };
 }

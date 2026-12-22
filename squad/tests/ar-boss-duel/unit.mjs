@@ -7,7 +7,7 @@ import {newCampaignDisplay,syncCampaignView} from '../../assets/battle/campaign-
 import {endlessBossDef} from '../../assets/battle/endless-product.js';
 import {bossHudModel,patIcon} from '../../assets/battle/hud-status.js';
 import {questFactsFromBattle} from '../../assets/battle/campaign-quest-facts.js';
-import {troopScale,LANES} from '../../assets/battle/boss-duel.js';
+import {actUpdate,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
 import {prepareLevel,segInfo,BOSS_GAP} from '../../assets/core.js';
 import {biomeOf,BOSS_PAT} from '../../assets/roster.js';
 import {ICONS} from '../../assets/pix/art.js';
@@ -135,6 +135,42 @@ test('no hit is ever multiplied for standing still, and a scene always asks for 
     const run=arena(id,{runId:'lane:'+spot}).s;let f;
     for(let i=0;i<600&&!f;i++){run.step({tx:spot});f=run.view().foes.find(x=>x.def==='bfoe:'+foe);}
     assert.ok(Math.abs(f.x-run.view().squad.x)>2.8,id+' '+spot);
+  }
+});
+
+// Independent review of PR #643 (2026-12-22): frost slowed the entity but not the duel movement.
+test('a slow reaches every duel movement: walk, side step, hop, retreat and split drift; a pounce keeps its judged time',()=>{
+  const run=(id,duel,speed,canMove=true,ticks=20)=>{
+    const d=content.battle.require('bboss','bboss:'+id).data,e={x:3,z:27,moveSpeed:speed,canMove,hp:1,maxHp:1},from={...e};
+    const b={l2:1,phase:0,tele:[],rep:null,pats:[],duel:{walk:1.3,back:null,hop:null,split:null,wave:null,combo:null,rest:0,nextHop:0,...duel}};
+    const ctx={st:{clock:{t:5},squad:{x:-3,z:0,n:100},foes:{active:[],boss:b},rng:{ai:[1,2,3,4]}},def:()=>d,cue(){},l2:{move:(_,x,z)=>Object.assign(e,{x,z}),body:()=>e}};
+    for(let i=0;i<ticks;i++){if(!actUpdate(ctx,b,e,d))styleMove(ctx,b,e,d,1.3);ctx.st.clock.t+=1/60;}
+    return {dx:Math.abs(e.x-from.x),dz:Math.abs(e.z-from.z)};
+  };
+  const near=(a,b,why)=>assert.ok(Math.abs(a-b)<1e-6,why+': '+a+' vs '+b);
+  for(const [id,duel,keys] of [['desert',{},['dx','dz']],['snow',{},['dx','dz']],['city',{},['dx','dz']],['forest',{},['dx','dz']],['lava',{},['dx','dz']],
+    ['mid-yeti',{},['dx','dz']],['snow',{back:60},['dz']],['forest',{split:{pat:0,until:99,acc:0,find:9,z:27}},['dz']]]){
+    const full=run(id,duel,1.3),slow=run(id,duel,1.3*.75),held=run(id,duel,0,false);
+    for(const k of keys){assert.ok(full[k]>0,id+' moves '+k);near(slow[k],full[k]*.75,id+' '+k);near(held[k],0,id+' held '+k);}
+  }
+  const hop=()=>({hop:{r:0,air:.5,x0:3,x1:-3,z0:27,z1:25}}),full=run('park',hop(),1.3),slow=run('park',hop(),1.3*.75);
+  near(slow.dx,full.dx*.75,'hop');near(slow.dz,full.dz*.75,'hop');near(run('park',hop(),0,false).dx,0,'held hop');
+  const pounce=()=>({hop:{r:0,strike:true,air:1.6,x0:3,x1:-3,z0:27,z1:3.4}});near(run('park',pounce(),.5).dz,run('park',pounce(),1.3).dz,'pounce');
+});
+
+test('product frost rounds hold the walking boss back exactly like the L2 slow says, and normal rounds do not',()=>{
+  const walked=(id,ammo)=>{
+    const level=structuredClone(prepareLevel(40,1));for(const k of EMPTY)level[k]=[];level.arenaZ=8;level.bossHp=4e6;
+    const s=createCampaignSession({content,level,runId:'frost',biome:'desert',bossGap:BOSS_GAP,start:120,fire:0,weapon:'rifle',ammo,battleProfile:{bossId:'bboss:'+id}});
+    let moved=0,ticks=0,last=null,slowed=0;
+    for(let i=0;i<60*30&&ticks<90;i++){s.step({tx:0});const b=s.view().boss;if(!b)continue;
+      const walk=last&&!b.duel.act&&b.z<last-1e-9;if(walk){moved+=last-b.z;ticks++;slowed+=b.speed<level.params.bossWalk-1e-9;}last=b.z;}
+    return {pace:moved/ticks,slowed:slowed/ticks};
+  };
+  for(const id of ['desert','mid-lost-giant','snow','forest']){
+    const plain=walked(id,[]),frost=walked(id,[{id:'frost'}]);
+    assert.equal(plain.slowed,0);assert.ok(frost.slowed>.3,id+' was slowed '+JSON.stringify(frost));
+    assert.ok(Math.abs(frost.pace/plain.pace-(1-.25*frost.slowed))<.03,id+' '+JSON.stringify({plain,frost}));
   }
 });
 

@@ -189,7 +189,7 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
       const chase = scale > 0 && f.origin !== 'summon';
       const social = chase && d.steer && (d.steer.escort || d.steer.spread) ? snapshot() : null;
       z -= e.moveSpeed * mul * DT * (chase ? walkRate(ctx, e, d, dist, social) : 1);
-      if (d.seek && !chase) x += Math.sign(sq.x - x) * Math.min(Math.abs(sq.x - x), d.seek * DT);
+      if (d.seek && !chase) x += Math.sign(sq.x - x) * Math.min(Math.abs(sq.x - x), d.seek * e.moveSpeed / (d.speed * (d.moveScale ?? 1)) * DT);
       if (chase) x = steerX(ctx, e, d, z, mul * scale, social, f.id);
     }
     if (d.evade && t + 1e-9 >= f.ev) { f.ev = t + d.evade.every; x += (rand(ctx.st.rng.ai) < 0.5 ? -1 : 1) * d.evade.dx; }
@@ -264,7 +264,7 @@ export function enterArena(ctx, def, x, z, instance = {}) {
   // acc: damage taken toward the next stagger; stun: the stagger ends at this time (patterns and movement wait).
   ctx.st.foes.boss = { id, def, l2, phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + (p.first ?? p.every)),
     tele: [], down: false, gapT: ctx.st.clock.t, rep: null, acc: 0, stun: 0,
-    ...(d.style ? { duel: createDuel(ctx) } : {}),
+    ...(d.style ? { duel: createDuel(ctx, instance.speed ?? d.move?.approach ?? 0) } : {}),
     ...(d.move?.sweep?{sweep:{dir:1,next:ctx.st.clock.t,zones:[]}}:{}) };
 }
 /** Stagger (bboss.stagger, legacy clash knockback): damage taken outside a stagger accumulates; at `damage` the boss is
@@ -321,7 +321,7 @@ function canStart(ctx, b, e, i) {
  *  given this boss's other warnings and what it left burning or about to land. */
 function aimOf(ctx, b, e, i) {
   const p = ctx.def(b.def).patterns[i], t = ctx.st.clock.t, ability = id => ctx.content.l2.require('l2ability', id).data, a = ability(b.slots[p.role]);
-  const warned = b.tele.filter(x => x.kind !== 'summon').map(x => ({ shape: ability(x.ability).shape, t: x, left: x.judgeAt - t, stays: (ability(x.ability).delivery.pulses ?? 1) > 1 }));
+  const warned = b.tele.filter(x => x.kind !== 'summon' && x.kind !== 'light').map(x => ({ shape: ability(x.ability).shape, t: x, left: x.judgeAt - t, stays: (ability(x.ability).delivery.pulses ?? 1) > 1 }));
   const ground = (ctx.l2.fixedCircleAreas?.(new Set(Object.values(b.slots))) ?? []).map(x => ({ shape: { kind: 'circle', radius: { value: x.radius } }, t: x, left: x.from - t, stays: x.until > x.from }));
   return aimStrike({ shape: a.shape, from: e, squad: ctx.st.squad, left: p.warn + (a.delivery.kind === 'area' ? a.delivery.delay.value : 0), pending: [...warned, ...ground].filter(x => ['line', 'circle'].includes(x.shape.kind)) });
 }
@@ -383,7 +383,7 @@ export function bossUpdate(ctx) {
     if (exposedNow(ctx, b)) return; // exposed: stands still, starts nothing
     act = actUpdate(ctx, b, e, d);
     if (act === 'hold') return;
-    if (!act && !b.tele.length && !b.rep && !b.duel.combo && e.canMove !== false && styleMove(ctx, b, e, d, bossReach(ctx, d, b))) return;
+    if (!act && !b.tele.length && !b.rep && !b.duel.combo && styleMove(ctx, b, e, d, bossReach(ctx, d, b))) return;
   } else if (d.move && !b.tele.length && !b.rep && e.canMove !== false) {
     const sq = ctx.st.squad, phase = bossPhase(d, b), rate = phase?.moveRate ?? 1;
     const mul = d.move.approach ? e.moveSpeed / d.move.approach : 1;
