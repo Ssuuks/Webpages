@@ -99,7 +99,9 @@ export const FIELD_ACTIONS = Object.freeze(['gatePull', 'pathGuard']);
 export const FACILITY_KINDS = Object.freeze(['attack', 'barricade', 'supply', 'restore']);
 /** Boss pattern kinds (BE, E05-B): strike = telegraphed judgement; charge = strike then the boss moves to the line end;
  *  summon = telegraphed spawn of foes (event path). */
-export const PATTERN_KINDS = Object.freeze(['strike', 'charge', 'summon']);
+export const PATTERN_KINDS = Object.freeze(['strike', 'charge', 'summon', 'pounce', 'combo']);
+/** Summon scenes of a styled boss (boss-duel.js): wall = three moving walls, one weak; split = decoys; throw = one body. */
+export const SUMMON_SCENES = Object.freeze(['wall', 'split', 'throw']);
 
 const num = (extra = {}) => ({ type: 'number', ...extra });
 const opt = s => ({ ...s, optional: true });
@@ -112,6 +114,12 @@ const enm = values => ({ type: 'enum', values: [...values] });
 const ref = namespace => ({ type: 'ref', namespace });
 const slotRow = obj({ ability: str, role: str, auto: { type: 'boolean' } });
 const bool = { type: 'boolean' };
+// Boss duel data (boss-duel.js). size: seconds of this squad's fire, capped at a share of the boss HP.
+const sizeRule = obj({ secs: pos(60), share: num({ min: 0.0001, max: 1 }) });
+const restRule = obj({ time: num({ min: 0.1, max: 10 }), exposed: num({ min: 1, max: 4 }) });
+const styleRule = obj({ kind: enm(['brawl', 'hold', 'hop']), speed: pos(30), side: opt(pos(30)), reach: opt(pos(8)), keep: opt(pos(40)), every: opt(pos(30)), air: opt(pos(5)) });
+const comboStep = obj({ t: num({ min: 0, max: 20 }), warn: num({ min: 0.5, max: 5 }), lanes: opt(arr(num({ count: true, min: 0, max: 2 }), 1, 2)), aim: opt(bool), charge: opt(bool),
+  light: opt(num({ count: true, min: 0, max: 2 })), show: opt(num({ min: 0.1, max: 5 })), feint: opt(num({ min: 0.1, max: 5 })) });
 const perLevel = arr(num({ min: 0, max: 1e6 }), 1, 10);
 export const RECOVERY_BASES = Object.freeze(['runStart','segmentStart','segmentFloor','segmentPeak','runPeak','current','recoverable']);
 const rule = family => ({ type: 'rule', family });
@@ -238,10 +246,26 @@ function semanticProp(p, { fail }) {
 function semanticBoss(b, ctx) {
   semanticTarget(b, ctx);
   const { fail } = ctx;
+  for (const [at, s] of [['style', b.style], ...b.phases.map((p, i) => ['phases.' + i + '.style', p.style])]) {
+    if (!s) continue;
+    if (!b.style) fail(at, 'REQUIRED', 'a phase style needs a boss style');
+    if (s.kind === 'brawl' ? !(s.side && s.reach && b.clash && b.stagger?.brawl) : s.kind === 'hold' ? !(s.side && s.keep) : !(s.keep && s.every && s.air)) fail(at, 'REQUIRED', 'missing numbers for ' + s.kind);
+  }
   for (let i = 1; i < b.phases.length; i++) if (!(b.phases[i].below < b.phases[i - 1].below)) fail('phases.' + i + '.below', 'RANGE', 'phase thresholds strictly decrease');
   b.patterns.forEach((p, i) => {
     if ((p.kind === 'summon') !== (p.foe !== undefined)) fail('patterns.' + i + '.foe', 'REQUIRED', 'summon patterns (only) name a foe');
     if (p.line && p.kind !== 'summon') fail('patterns.' + i + '.line', 'RANGE', 'only a summon pattern has a line');
+    if (p.kind === 'combo' ? !p.combo : p.combo !== undefined) fail('patterns.' + i + '.combo', 'REQUIRED', 'combo patterns (only) list their steps');
+    if (p.kind === 'combo') p.combo.forEach((steps, v) => steps.forEach((s, n) => {
+      if (!s.aim && !s.charge && !s.lanes) fail('patterns.' + i + '.combo.' + v + '.' + n, 'REQUIRED', 'a step warns lanes, the squad column or a charge');
+      if (n && s.t < steps[n - 1].t) fail('patterns.' + i + '.combo.' + v + '.' + n + '.t', 'RANGE', 'steps are in time order');
+      if (s.feint && n === steps.length - 1) fail('patterns.' + i + '.combo.' + v + '.' + n + '.feint', 'RANGE', 'the last step is real');
+    }));
+    if (!b.style && (p.scene || p.kind === 'combo' || p.kind === 'pounce' || p.size)) fail('patterns.' + i, 'COMBINATION', 'acts need a boss style');
+    if (p.scene && p.kind !== 'summon') fail('patterns.' + i + '.scene', 'RANGE', 'only a summon pattern has a scene');
+    if ((p.scene || p.size) && !p.size) fail('patterns.' + i + '.size', 'REQUIRED', 'a scene sizes its bodies');
+    if (p.scene === 'wall' && !p.rest) fail('patterns.' + i + '.rest', 'REQUIRED', 'a wall ends in a rest');
+    if (p.scene === 'split' && !(p.life && p.find && p.rest)) fail('patterns.' + i + '.find', 'REQUIRED', 'a split has life, find and rest');
     if (p.line && p.line.gaps >= (p.count ?? 1)) fail('patterns.' + i + '.line.gaps', 'RANGE', 'gaps leave at least one foe per row');
   });
 }
@@ -269,7 +293,8 @@ export const battleContracts = Object.freeze({
       moveScale: opt(pos(1)), // base ordinary movement scale, including encounter speed overrides
       // CD-BAL AI P0/P1 pursuit profile (BE R4): lateral cap, activation range, reaction lag, flank approach, close-range
       // rush, escort-behind-a-lead and light spread. Shared enemy data only; no per-stage enemy overrides.
-      steer: opt(obj({ speed: pos(100), distance: pos(60), react: opt(num({ min: 0, max: 3 })),
+      // seek: lateral drift (m/s) toward the squad for summoned bodies, which otherwise keep their line.
+      seek: opt(pos(10)), steer: opt(obj({ speed: pos(100), distance: pos(60), react: opt(num({ min: 0, max: 3 })),
         flank: opt(obj({ dx: pos(4), until: pos(60) })), rush: opt(obj({ within: pos(30), mul: num({ min: 1, max: 3 }) })),
         escort: opt(obj({ reach: pos(30), gap: pos(20) })), spread: opt(pos(4)) })),
       evade: opt(obj({ every: num({ min: 0.1, max: 60 }), dx: pos(4) })), death: opt(arr(rule('bdeath'), 1, 4)),
@@ -289,15 +314,19 @@ export const battleContracts = Object.freeze({
     // activates its target ability on the squad body every `every` s (L2 owns damage/status).
     bzone: { fields: { label: str, ability: str, attack: pos(MAX_MAGNITUDE), every: num({ min: 0.1, max: 60 }) } },
     bboss: { fields: { ...targetFields, label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), depth: pos(8), attack: pos(MAX_MAGNITUDE),
-      slots: arr(slotRow, 0, 8), move: opt(obj({ speed: pos(100), approach: opt(pos(100)), sweep: opt(obj({ edge: pos(4.4), halfX: pos(0.6), halfZ: pos(0.9), life: num({min:0.25,max:1.5}), slow: num({min:0.5,max:0.95}) })) })), clash: opt(str), gap: opt(num({ min: 0, max: 60 })),
-      phases: arr(obj({ below: num({ min: 0, max: 1 }), slots: arr(slotRow, 0, 8), defense: enm(DEFENSE_TYPES), depth: pos(8), rate: opt(num({ min: 0.1, max: 10 })), moveRate: opt(num({ min: 0.1, max: 10 })) }), 0, 8),
+      slots: arr(slotRow, 0, 8), move: opt(obj({ speed: pos(100), approach: opt(pos(100)), sweep: opt(obj({ edge: pos(4.4), halfX: pos(0.6), halfZ: pos(0.9), life: num({min:0.25,max:1.5}), slow: num({min:0.5,max:0.95}) })) })), clash: opt(str), gap: opt(num({ min: 0, max: 60 })), style: opt(styleRule), look: opt(str),
+      phases: arr(obj({ style: opt(styleRule), below: num({ min: 0, max: 1 }), slots: arr(slotRow, 0, 8), defense: enm(DEFENSE_TYPES), depth: pos(8), rate: opt(num({ min: 0.1, max: 10 })), moveRate: opt(num({ min: 0.1, max: 10 })) }), 0, 8),
       patterns: arr(obj({ role: str, every: num({ min: 0.1, max: 600 }), warn: num({ min: 0, max: 60 }), kind: opt(enm(PATTERN_KINDS)),
         repeat: opt(obj({ count: num({ count: true, min: 2, max: 8 }), gap: num({ min: 0.05, max: 10 }) })), weight: opt(num({ min: 0.01, max: 100 })),
+        // first: delay of the first start; mix: may join a running act; rest: exposed window after the act (combo, pounce, charge, wave).
+        first: opt(num({ min: 0, max: 60 })), mix: opt(bool), rest: opt(restRule), combo: opt(arr(arr(comboStep, 1, 12), 1, 8)), tempo: opt(num({ min: 0.5, max: 1 })),
+        scene: opt(enm(SUMMON_SCENES)), size: opt(sizeRule), weak: opt(obj({ foe: ref('bfoe'), secs: pos(60), share: num({ min: 0.0001, max: 1 }) })), life: opt(num({ min: 1, max: 30 })), find: opt(sizeRule),
+        recoil: opt(obj({ ability: str, share: num({ min: 0.0001, max: 1 }), within: pos(40) })),
         foe: opt(ref('bfoe')), count: opt(num({ count: true, min: 1, max: 8 })), spread: opt(pos(4)),
         // line (summon only): `rows` rows `dz` apart, each leaving `gaps` slots empty (drawn at resolution).
         line: opt(obj({ gaps: num({ count: true, min: 0, max: 7 }), rows: opt(num({ count: true, min: 1, max: 3 })), dz: opt(pos(4)) })) }), 0, 8),
       // stagger (legacy clash knockback): `damage` taken -> `time` s without movement / pattern starts, pushed `push` m.
-      stagger: opt(obj({ damage: pos(MAX_MAGNITUDE), time: num({ min: 0.05, max: 30 }), push: opt(num({ min: 0, max: 20 })), contactOnly: opt(bool) })) }, semantic: semanticBoss },
+      stagger: opt(obj({ damage: pos(MAX_MAGNITUDE), time: num({ min: 0.05, max: 30 }), push: opt(num({ min: 0, max: 20 })), contactOnly: opt(bool), brawl: opt(sizeRule) })) }, semantic: semanticBoss },
     // levels: lv 2.. overrides (ability of the same role, attack scale); fallback: troops granted when an acquisition
     // cannot add or level the special (cap reached / max level), else the acquisition is refused.
     bspecial: { fields: { label: str, ability: str, role: str, policy: enm(['auto', 'targeted']), select: opt(enm(TARGET_POLICIES)), attackScale: pos(1000),
@@ -458,6 +487,16 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
     // A charge needs a line. Fairness (§6.10): warn + area delay >= fairWarn(dodge distance) for a squad at the cap.
     for (const p of x.data.patterns) {
       if (p.kind === 'summon') continue;
+      // A combo step warns a lane, the squad column or a charge with its own time; each must be leavable like a strike.
+      if (p.kind === 'combo') {
+        const lane = [...x.data.slots, ...x.data.phases.flatMap(ph => ph.slots)].find(s => s.role === p.role), shape = c.require('l2ability', lane.ability).data.shape, need = fairWarn(dodgeDistance(shape), LANE_W);
+        if (shape.kind !== 'line' || !dodgeable(shape)) fail('bboss', x.id, 'patterns', 'combo lane must be a leavable line: ' + lane.ability);
+        for (const steps of p.combo) for (const s of steps) {
+          if (s.warn * (p.tempo ?? 1) + 1e-9 < need) fail('bboss', x.id, 'patterns', 'unfair combo step of ' + p.role + ': ' + s.warn);
+          if (s.charge && ![x.data.slots, ...x.data.phases.map(ph => ph.slots)].filter(list => list.some(k => k.role === p.role)).every(list => list.some(k => k.role === 'charge'))) fail('bboss', x.id, 'patterns', 'a combo charge needs a charge slot');
+        }
+        continue;
+      }
       const abs = [...x.data.slots, ...x.data.phases.flatMap(ph => ph.slots)].filter(s => s.role === p.role).map(s => s.ability);
       for (const id of abs) {
         const a = c.require('l2ability', id).data, d = a.delivery;
@@ -466,6 +505,8 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
           fail('bboss', x.id, 'patterns', 'pattern ability must be point / one shot / instant or fixed area / circle|line|cone: ' + id);
         if (p.kind === 'charge' && a.shape.kind !== 'line') fail('bboss', x.id, 'patterns', 'charge pattern needs a line ability: ' + id);
         const warn = p.warn + (d.kind === 'area' ? d.delay.value : 0), need = fairWarn(dodgeDistance(a.shape), LANE_W);
+        // A cone's dodge distance is its far-end width, so only constant-width shapes are checked against the road.
+        if (a.shape.kind !== 'cone' && !dodgeable(a.shape)) fail('bboss', x.id, 'patterns', 'undodgeable shape for ' + id + ': leaving it takes ' + dodgeDistance(a.shape).toFixed(2) + ' m, the road gives ' + EDGE);
         if (warn + 1e-9 < need) fail('bboss', x.id, 'patterns', 'unfair telegraph for ' + id + ': warn ' + warn + ' < ' + need.toFixed(3));
       }
     }

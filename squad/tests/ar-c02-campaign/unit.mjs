@@ -50,8 +50,8 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
 });
 
 test('C02 targeted tuning changes only declared encounters and preserves donor geometry',()=>{
-  const expected={20:21,40:60,41:76,44:79,85:110,90:115};
-  assert.deepEqual(c02BalanceIds,Object.keys(expected).map(L=>c02StageAt(+L).id));
+  const expected={1:1,2:2,3:3,4:4,5:6,6:7,7:8,14:15,15:5,16:16,17:17,18:18,20:21,25:20,40:60,41:76,44:79,55:80,70:40,85:110,90:115};
+  assert.deepEqual([...c02BalanceIds].sort(),Object.keys(expected).map(L=>c02StageAt(+L).id).sort());
   for(const [L,source] of Object.entries(expected)){
     const level=prepareC02CampaignLevel(+L),base=mainStoryLevel(prepareLevel(source,1));
     assert.equal(level.sourceLevel,source);
@@ -59,6 +59,7 @@ test('C02 targeted tuning changes only declared encounters and preserves donor g
     assert.equal(level.foes.length,base.foes.length);
     assert.equal(level.rows.length,base.rows.length);
     if(+L===20)assert.equal(level.bossHp,base.bossHp);
+    else if(+L<=18||+L===25||+L===55)assert.ok(level.bossHp>base.bossHp); // boss duels need time to show
     else if(+L!==44)assert.ok(level.bossHp<base.bossHp);
     else assert.ok(level.foes.some((f,i)=>f.hp<base.foes[i].hp));
   }

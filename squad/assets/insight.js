@@ -61,6 +61,7 @@ export function upgState(data, u, core = C, store = null) {
 export function bossEtaOf(s, core = C) {
   const b = s && s.boss;
   if (!b || !(b.hp > 0) || (s.phase && s.phase !== 'arena')) return null;
+  if (b.rest !== undefined) return null;   // 보스 대결(boss-duel): 걸어오는 시간이 정해져 있지 않다 — 할 일은 보스 곁 안내가 알린다
   const f = fn(core, 'bossEta');
   if (f) {
     try {
