@@ -821,7 +821,7 @@ function openCamp() {
       if(!result.ok)return result;
       const reply=manuscript.camp.choices[index]?.reply||'';
       return {...result,text:reply};
-    }, result=>{if(mode==='social')renderSocial();if(result.news?.length)showTownNews();}))armHistory();
+    }, result=>{if(mode==='social')renderSocial();if(result.news?.length)showTownNews();}, manuscript.bgm))armHistory();
 }
 /* 모닥불 대답은 N02가 확정한다. 질문 번호는 지금 보이는 질문(낡은 대답은 거절) */
 let campBusy = false;
@@ -1182,6 +1182,7 @@ function renderTraining(id) {
 
 /* 이야기(storyview.js — 단계 2): 대화 상자 · 지난 이야기 · 주민 명부. 장면은 story.js, 셈은 chronicle.js */
 const story = createStoryView({
+  bgm: (cue) => { storyCue = cue; updateMusic(); },
   data: () => data,
   scene: {
     enqueue: (where) => act({ type: 'scene.enqueue', where }),
@@ -4415,7 +4416,9 @@ function watchTips() {
 function handleEvents(ev) {
   if (!ev.length) return;
   renderer.events(s, ev);
+  const cues = renderer.takeCues();
   if (attract) return;
+  for (const c of cues) sfx.cue(c.t, c.k);
   // 이번 묶음에서 켜진 시너지(2단계): 카드·탄종 상자 알림이 이름을 함께 싣고(알림은 한 칸이라 뒤 것이 앞 것을 덮는다), 남은 것(철창·금색 칸의 특수병)은 끝에 따로
   let combos = null, combosShown = false;
   let lost = null;   // 이번 묶음에서 폭발에 부서진 상자·철창(한 폭발에 둘이 나가도 알림은 한 줄)
@@ -4429,10 +4432,16 @@ function handleEvents(ev) {
         endTutorial();   // 첫 게이트를 지나면 손대지 않았어도 느린 진행을 끝낸다
         noteGate(e);
         break;
+      case 'foeHit': sfx.hit(); break;
+      case 'bossWarn': if (e.kind !== 'summon') sfx.slamWarn(e.warn); break;
+      case 'bossCast': sfx.bossCast(e.role); vibe(e.role === 'line' ? 20 : 45); break;
+      case 'propBreak': sfx.crate(); break;
+      case 'bossHit': sfx.bossHit(e.k); break;
+      case 'bossBreak': sfx.bossBreak(); vibe(45); if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) slow(0.06, 70); break;   // 순간 멈춤
       case 'kill': sfx.kill(); seen(data, 'foe', e.kind); break;
       case 'bite': sfx.hurt(); break;
       case 'loss':
-        if (e.cause === 'saw') sfx.blade();
+        if (e.cause === 'saw') sfx.blade(); else sfx.loss(e.n);
         if (e.n >= 10) vibe(25);
         if (e.cause === 'fog' && s.endless) {   // 독안개(적 변이 — 35절): 처음 닿으면 멈추고 알려 주고, 그 뒤로는 가끔 짧게
           if (!fogTold) { fogTold = true; showGuide('초록 안개에 서면 병력이 줄어요 — 길 가운데로 오세요', '독안개'); }
@@ -5265,6 +5274,7 @@ function updateSpChips() {
 }
 
 /* ---------- 배경 음악 ---------- */
+let storyCue = null;   // 장면이 떠 있는 동안의 서사곡(story-bgm.js)
 function updateMusic() {
   if (!music) return;
   // 일시정지에서 연 설정·백업 화면은 판 음악을 그대로, 카드는 늘 출발 곡(뒤의 시연 상태를 보지 않는다)
@@ -5274,10 +5284,11 @@ function updateMusic() {
   const L = mode === 'card' ? (lv ? lv.L : 1) : s ? s.L || 1 : 1;
   const bi = Math.max(0, BIOMES.indexOf(campaignBiome(L,(s?.endless||s?.mode==='raid')&&mode!=='card'?1:runCycle)));
   const bossOn = mode !== 'card' && s && s.boss && s.boss.hp > 0;
-  const want = mode === 'card' || inRun ? (bossOn ? `boss:${bi}:${s?.battleTag??(mode==='card'&&runCycle===2?c02StageTag(L).tag:tagOf(L).tag)}` : `run:${bi}`) : 'title';
+  let want = mode === 'card' || inRun ? (bossOn ? `boss:${bi}:${s?.battleTag??(mode==='card'&&runCycle===2?c02StageTag(L).tag:tagOf(L).tag)}` : `run:${bi}`) : 'title';
+  if (storyCue) { want = `story:${storyCue}`; if (music.setTempo) music.setTempo(1); }
   if (music.current !== want) music.play(want);
   if (!inRun && music.setTempo) music.setTempo(1);   // 89절: 판 밖 곡은 제 빠르기
-  music.setMuffled(mode === 'pause' || mode === 'pick' || fromRun);   // 멈춘 동안은 먹먹하게(끊지 않는다)
+  music.setMuffled(!storyCue && (mode === 'pause' || mode === 'pick' || fromRun));   // 멈춘 동안은 먹먹하게(끊지 않는다)
 }
 /* 음악의 세기를 판에 맞춘다(프레임마다 — 음악은 마디마다 따라온다): 달리기는 무기 단계·병력·가까운 좀비 수, 보스전은 등급·남은 체력·분노.
    보스 체력이 75·50·25%를 지날 때의 깨지는 소리도 여기서(시뮬레이션에는 그 이벤트가 없다 — 소리만) */
@@ -5288,7 +5299,7 @@ function musicMood() {
   if (b && b.hp > 0) {
     const k = b.hp / (b.max || 1);
     const qn = Math.ceil(k * 4);
-    if (qn < bossQ) { if (bossQ <= 4 && (qn === 3 || qn === 1)) sfx.crack(); bossQ = qn; }
+    if (qn < bossQ) bossQ = qn;
     else if (qn > bossQ) bossQ = qn;
     if (music) { if (music.setTempo) music.setTempo(1); music.setMood(((s.battleTag??tagOf(s.L || 1).tag) === 'super' ? 0.85 : 0.65) + (k < 0.25 ? 0.2 : 0), !!b.enraged); }   // 보스 곡은 제 빠르기(이미 빠르다)
     return;

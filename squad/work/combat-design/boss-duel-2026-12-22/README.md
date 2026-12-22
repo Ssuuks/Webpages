@@ -42,7 +42,7 @@
 
 ## 봇 결과
 
-> 아래 표는 v2.123.0 기록이다. L36 이후와 2장의 체력은 v2.124.0에서 전투 성장 V3에 맞춰 다시 정했다. 현재 값은 [CD-BAL §3.8](../CD-BAL-DESIGN.md)을 본다.
+> 아래 표는 v2.123.0 기록이다. L36 이후와 2장의 체력은 v2.127.0에서 전투 성장 V3에 맞춰 다시 정했다. 현재 값은 [CD-BAL §3.8](../CD-BAL-DESIGN.md)을 본다.
 
 `node squad/tools/boss-duel-check.mjs <단계> average,unfavorable,favorable person1,person2,person3,careful,still,still-4,still4,still2,still-1.7` (원자료 `bots.jsonl` 621판, 중간보스 `bots-mid.jsonl`, 2장 `bots-c2.jsonl`). 칸은 보스전 시간 · 남은 병력 · 승. "사람 같은 봇"은 0.5초 늦게 반응하고 예고 네 번 중 한 번을 놓친다(3회). "안 움직이는 봇"은 들어선 자리와 좌우 네 자리(5회). 도착 전에 진 판은 뺐다.
 
