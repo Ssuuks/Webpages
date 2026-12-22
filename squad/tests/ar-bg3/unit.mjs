@@ -320,15 +320,17 @@ test('arithmetic gate panels match the title mark while gameplay valence stays s
   assert.equal(cellGood({op:'mul',v:1}),0);
 });
 
-test('living boss arena advances the infantry frames without forward speed',()=>{
-  assert.equal(arenaFootMarch('arena',100,20),true);
-  for(const phase of ['run','won','lost','offer']) assert.equal(arenaFootMarch(phase,100,20),false);
-  assert.equal(arenaFootMarch('arena',0,20),false);
-  assert.equal(arenaFootMarch('arena',100,0),false);
-  assert.equal(arenaFootMarch('arena',100,20,true),false);
-  assert.equal(arenaFootMarch('arena',100,20,false,true),false);
+test('living boss arena advances infantry frames without requiring forward motion or a mode-specific flag',()=>{
+  const live={hp:100,dead:false};
+  assert.equal(arenaFootMarch('arena',live,20),true);
+  for(const phase of ['run','won','lost','offer','aborted']) assert.equal(arenaFootMarch(phase,live,20),false);
+  assert.equal(arenaFootMarch('arena',null,20),false);
+  assert.equal(arenaFootMarch('arena',{hp:0},20),false);
+  assert.equal(arenaFootMarch('arena',{...live,dead:true},20),false);
+  assert.equal(arenaFootMarch('arena',live,0),false);
+  assert.equal(arenaFootMarch('arena',live,20,true),false);
   assert.equal(new Set(Array.from({length:8},(_,i)=>
-    advanceFireFrame(BODY_WALK,(i+.1)/BODY_WALK.fps,0,arenaFootMarch('arena',100,20)))).size,8);
+    advanceFireFrame(BODY_WALK,(i+.1)/BODY_WALK.fps,0,arenaFootMarch('arena',live,20)))).size,8);
 });
 
 test('Mungchi contrast tracer uses only the authoritative basic projectile, not body fire or actives',()=>{

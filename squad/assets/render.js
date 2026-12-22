@@ -214,9 +214,9 @@ export function advanceFireFrame(animation,stride,id,moving) {
    높이 단위 = HD3 도트(실제 픽셀, 논리 1/3칸). 접지 그림자는 땅에 그대로 둔다. 표시 전용 — 판정·대형·저장 무관 */
 export const BODY_WALK = Object.freeze({ fps: 10, phaseGroups: 4, idle: 0 });
 export const WALK_BOB_DOTS = 2;
-// Presentation only: an active boss holds the world position, not the foot animation.
-export function arenaFootMarch(phase,bossHp,troops,fixedRaid=false,reduce=false) {
-  return phase==='arena' && bossHp>0 && troops>0 && !fixedRaid && !reduce;
+// Presentation only: the live boss phase drives the gait, even on the fixed defense front.
+export function arenaFootMarch(phase,boss,troops,reduce=false) {
+  return phase==='arena' && boss?.hp>0 && !boss.dead && troops>0 && !reduce;
 }
 const WALK_BOB = [0, 0.5, 1, 0.5, 0, 0.5, 1, 0.5];
 export function walkBobDots(frame, amp = WALK_BOB_DOTS) { return Math.round(WALK_BOB[((frame % 8) + 8) % 8] * amp); }
@@ -6155,7 +6155,7 @@ export function createRenderer(cvs, opt = {}) {
     if (dolly !== fitted) layout();
     const qx = q.x - (q.vx || 0) * lag;
     sq.x = qx; sq.z = q.z - (q.vz || 0) * lag; sq.vz = q.vz || 0; sq.vx = q.vx || 0; sq.n = q.n; sq.tier = q.tier || 0; sq.sp = q.sp || []; sq.pool = q.pool || 0;
-    arenaMarch = arenaFootMarch(s.phase,s.boss?.hp,q.n,fixedRaid,reduce);
+    arenaMarch = arenaFootMarch(s.phase,s.boss,q.n,reduce);
     if (sq.vz > 0.5) runStride += rdt * clamp(sq.vz / 8, 0.65, 1.35);
     else if (arenaMarch) runStride += rdt;
     if (fixedRaid) camX = 0;
