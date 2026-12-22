@@ -433,7 +433,7 @@ test('E06-C production guard on heavy loss: first three protected, then no extra
 });
 
 const uniqueRiders=(mods,role,def)=>[...new Set(mods.flatMap(m=>m.effects
-  .filter(e=>e.kind==='attack.rider'&&attackSourceMatches(e,role,def)).flatMap(e=>e.ids)))];
+  .filter(e=>e.kind==='attack.rider'&&attackSourceMatches(e,role,def)).map(e=>e.ids.at(-1))))];   // an installed modifier contributes the one id of its level (ids[lv-1])
 const modData=ids=>ids.map(id=>C.battle.require('bmod',id).data);
 const stageReview={...stageEmpty,foes:[{def:'bfoe:brute',x:0,z:7}]};
 const bodySlot=b=>b.l2view().slots(b.state().forces.body.l2)[0];

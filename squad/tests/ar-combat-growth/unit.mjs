@@ -30,14 +30,16 @@ test('CG-01 §13.1 values include no output at wipe; all three heroes are altern
   assert.equal(heroDps({n:1000,peak:1000,captain:null}),0);
 });
 
-test('CG-01 cards add before role growth; unresolved roles are not promoted', () => {
+test('CG-01 cards add before role growth; a captain without a role is not promoted', () => {
   near(bodyDps(100,0.10+0.10),120);
   near(heroDps({n:500,peak:1000,captain:'bhero:nabi',kills:400,cards:2}),402);
   near(heroDps({n:500,peak:1000,captain:'bhero:mungchi',kills:400,cards:2}),200);
-  for (const id of ['bhero:eutteum','bhero:click']) {
-    assert.equal(heroGrowthRole(id),null);
-    near(heroDps({n:500,peak:1000,captain:id,kills:400,cards:0}),100);
-  }
+  assert.equal(heroGrowthRole('bhero:unknown'),null);
+  near(heroDps({n:500,peak:1000,captain:'bhero:unknown',kills:400,cards:2}),100);
+  // 2026-12-22 user decision: 으뜸 grows with distance (defense), 딸깍 with the live troops (operations). Every captain now has a role.
+  assert.equal(heroGrowthRole('bhero:eutteum'),'defense');assert.equal(heroGrowthRole('bhero:click'),'operations');
+  near(heroDps({n:500,peak:1000,captain:'bhero:eutteum',mm:200000}),280);
+  near(heroDps({n:500,peak:1000,captain:'bhero:click',kills:400,cards:2}),200);
   for (const [role,values] of [
     ['attack',[[99,0],[100,1],[199,1],[200,2],[1999,19],[2000,20],[9999,20]]],
     ['defense',[[9999,0],[10000,1],[19999,1],[20000,2],[199999,19],[200000,20],[999999,20]]],

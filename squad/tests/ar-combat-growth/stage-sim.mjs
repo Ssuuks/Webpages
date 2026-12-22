@@ -81,7 +81,7 @@ test('T2 is a longer distance-only comparison; compressed L14 is exploratory',()
   assert.deepEqual(longer.foes.map(x=>x.kind),raw.foes.map(x=>x.kind));
   assert.deepEqual(longer.rows.map(x=>x.cells),raw.rows.map(x=>x.cells));
 });
-test('CG-07 CLI covers the V3 campaign range: --recipes prints a P02 stage (L18) and refuses L36',async()=>{
+test('CG-07 CLI covers the V3 campaign range: --recipes prints a P02 stage (L18) and refuses L116',async()=>{
   const {execFileSync}=await import('node:child_process');
   const {mkdtempSync,writeFileSync}=await import('node:fs');
   const {tmpdir}=await import('node:os');const {join}=await import('node:path');
@@ -90,8 +90,8 @@ test('CG-07 CLI covers the V3 campaign range: --recipes prints a P02 stage (L18)
     try{return {code:0,out:execFileSync(process.execPath,[cli,f,'--recipes'],{encoding:'utf8'})};}catch(e){return {code:e.status,out:e.stdout};}};
   const ok=run(18), line=JSON.parse(ok.out.trim());
   assert.equal(ok.code,0);assert.equal(line.stageId,18);assert.equal(line.candidate.L,18);
-  const bad=run(36);
-  assert.equal(bad.code,1);assert.match(JSON.parse(bad.out.trim()).invalid,/stageId: integer 1–35 required/);
+  const bad=run(116);
+  assert.equal(bad.code,1);assert.match(JSON.parse(bad.out.trim()).invalid,/stageId: integer 1–115 required/);
   assert.deepEqual(makeCandidate(prepareLevel(18)),prepareLevel(18));
 });
 
@@ -117,6 +117,17 @@ test('CD-BAL §3.7 evidence: the committed balance matrix still reproduces from 
       if(saved[i].outcome==='won')assert.equal(r.outcome,'won',JSON.stringify(r));
     });
   }
-  assert.throws(()=>parseArgs(['--stages','2-36']),/--stages/);
+  // Current evidence: every chapter 1 stage under the product rule, four captains. The comparison rows (main before V3 past L35,
+  // with main's own boss HP table) are a frozen record: this product no longer holds that table.
+  const now=new URL('../../work/combat-design/cd-bal-v3-all-2026-12-22/',import.meta.url);
+  const nowLines=readFileSync(new URL('matrix.jsonl',now),'utf8').trim().split('\n');
+  assert.equal(nowLines.length,2*4*114*2);
+  assert.equal(readFileSync(new URL('matrix-before-main.jsonl',now),'utf8').trim().split('\n').length,2*4*80*2);
+  assert.equal(summarize(nowLines.map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',now),'utf8'));
+  for(const L of [18,57,79]){
+    const fresh=(await runMatrix({...o,rules:['v3'],heroes:['nabi'],stages:[L,L]},content)).map(line);
+    assert.deepEqual(fresh,nowLines.filter(x=>{const r=JSON.parse(x);return r.L===L&&r.policy==='greedy'&&r.hero==='nabi';}),'L'+L);
+  }
+  assert.throws(()=>parseArgs(['--stages','2-116']),/--stages/);
   assert.throws(()=>parseArgs(['--heroes','nobody']),/--heroes/);
 });

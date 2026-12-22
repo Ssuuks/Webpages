@@ -105,7 +105,7 @@ def run(browser,L):
     if L in (42,70,75,80,90):assert before['map']=={42:'lava',70:'city',75:'park',80:'park',90:'park'}[L]
     shot(f'brief-{L}','#cardGo')
     if L==42:
-        expect(loc('#cardMix')).to_have_text('정예 비중 높음 · 증원·보급 적음')
+        expect(loc('#cardMix')).to_have_text('정예 등장 · 증원·보급 적음')
         page.wait_for_timeout(3200)
         tap('#cardHero')
         tap('#ldFormation [data-slot="0"]')
@@ -121,7 +121,7 @@ def run(browser,L):
         after=read()
         print('changed',after,flush=True)
         assert after['L']==42 and after['lead']=='bori' and after['ammo'] and after['pets']
-        expect(loc('#cardMix')).to_have_text('정예 비중 높음 · 증원·보급 적음')
+        expect(loc('#cardMix')).to_have_text('정예 등장 · 증원·보급 적음')
         shot('return','#cardGo')
     tap('#cardGo')
     page.wait_for_function("__squad.mode==='play'")

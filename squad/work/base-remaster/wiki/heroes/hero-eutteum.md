@@ -3,7 +3,7 @@ wiki_kind: "squad-hero"
 hero_id: "eutteum"
 hero_name: "으뜸"
 battle_row: "후열"
-v3_growth_role: "미분류"
+v3_growth_role: "방어형"
 c01_appearance: "이 색인에서 근거 없음"
 c01_regions: []
 c01_scene_count: 0
@@ -18,7 +18,7 @@ hd3_status: "제품 HD3 등록"
 
 - [캐릭터 설정·원고 정본](../../cast/eutteum.md)
 - [전투 카탈로그](../../../../assets/catalog/battle-allies.js): bhero:eutteum, 기본 공격 l2ability:ally-basic-eutteum
-- V3 대장 성장 유형: **미분류** · [역할 원본](../../../../assets/battle/growth.js) · [정의와 적용 범위](../engine.md#v3-영웅의-정의와-역할)
+- V3 대장 성장 유형: **방어형** · [역할 원본](../../../../assets/battle/growth.js) · [정의와 적용 범위](../engine.md#v3-영웅의-정의와-역할)
 - [SD 승인 입력 manifest](../../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json): 도트화 입력 승인
 - [개별 전용 무기·공구 외형](../../../../art-concepts/bg3-sd-roster-v2/weapons/04-eutteum.png) ([외형 참조 목록](../../../../art-concepts/bg3-sd-roster-v2/weapons/README.md))
 - [HD3 제품 등록](../../../../assets/pix/bg3-source.js): 제품 HD3 등록 · [등록 모듈](../../../../assets/pix/hero64/eutteum.js)
@@ -30,11 +30,11 @@ hd3_status: "제품 HD3 등록"
 | 항목 | 게임 표시 |
 |---|---|
 | 대장 후보 | 정리의 귀결 · 본대 공격 속도 강화 · 특수병 충격탄 추가 |
-| 지원 후보 | 저격수 명중 시 10% 확률로 적을 밀어내요. |
-| 대장 성장 | 미분류 · V3 전용 성장 유형은 아직 지정하지 않았다. |
+| 지원 후보 | 저격수 명중 시 11% 확률로 적을 밀어내요. |
+| 대장 성장 | 방어형 · 캠페인: 100m마다 +10% · 무한모드: 10m마다 +5% · 최대 +100% |
 | 지속 효과 · 전용 충격탄 | 으뜸의 기본 공격이 일반 적을 밀쳐 내요. · 본대 명중 시 10% 확률로 적을 밀어내요. |
 | 스킬 · 정리의 귀결 | 기본 충전 17초 · 5초간 본대 공격 속도 +25% · 5초간 특수병 명중 시 10% 확률로 적을 밀어내요. |
-| 지원 효과 | 저격수 명중 시 10% 확률로 적을 밀어내요. |
+| 지원 효과 | 저격수 명중 시 11% 확률로 적을 밀어내요. |
 
 [게임과 위키의 공통 설명](../../../../assets/training-guide.js) · [명칭과 성급 환산](../../../../assets/roster.js)
 

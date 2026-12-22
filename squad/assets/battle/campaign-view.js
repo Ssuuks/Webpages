@@ -100,7 +100,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     // Shot tier tracks troop count; only actual weapon crate upgrades drive this chip.
     tier:Math.max(0,Math.min(3,p.squad.weaponRank??0)),
     sp:p.squad.specials.map(o=>({id:o.order,k:tail(o.kind),lv:o.lv,cd:0}))});
-  if(screen.hero&&p.hero) Object.assign(screen.hero,{charge:p.hero.charge/100,cd:p.hero.cd,act:p.hero.act,
+  if(screen.hero&&p.hero) Object.assign(screen.hero,{charge:p.hero.charge/100,cd:p.hero.cd,act:p.hero.act,skillGain:p.hero.skillGain??0,
     x:p.hero.x,z:p.hero.z,offsetZ:Number.isFinite(p.hero.z)?p.hero.z-p.squad.z:undefined});
   // Only the active shot-gate projection writes cell values; the old
   // implementation scanned every cell and constructed keys on every tick.

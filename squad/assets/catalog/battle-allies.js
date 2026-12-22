@@ -67,6 +67,8 @@ export const l2 = [
   effect('execute', { targetLabels: ['foe'], op: { kind: 'execute' }, when: { kind: 'compare', metric: { kind: 'hp-ratio' }, op: 'lte', value: 0.1 } }, 'AMMO'),
   // Eutteum-only reusable effect: chance and per-target cooldown are provisional balance inputs, not engine constants.
   effect('knockback', { targetLabels: ['foe'], chance: 0.1, op: { kind: 'displace', distance: M(1) }, limit: { targetCooldown: S(0.4) } }, 'HEROES'),
+  // The same effect per kit level (+1%p each, Lv10 19%): captain passive, captain skill and support share these ids.
+  ...Array.from({length:9},(_,i)=>effect('knockback-lv'+(i+2), { targetLabels: ['foe'], chance: (11+i)/100, op: { kind: 'displace', distance: M(1) }, limit: { targetCooldown: S(0.4) } }, 'HEROES')),
   effect('crit', { chance: 0.05, op: damage('unit', 1) }, 'PETS'),
   effect('push', { op: { kind: 'displace', distance: M(2) } }, 'HEROES'),
   effect('stun', { op: { kind: 'restrict', move: true, attack: true }, ...status(0.4) }, 'HEROES'),
@@ -144,14 +146,15 @@ const targetSpecial = id => ({src:['special'],targetIds:['bspecial:'+id]});
 const hmod = (key, effects) => mod(key,effects,'CD-HR',{
   kitOnly:true, maxLv:Math.max(...effects.map(e=>e.value?.length??e.ids?.length??1)),
 });
+const knockbackIds = [E('knockback'), ...Array.from({length:9},(_,i)=>E('knockback-lv'+(i+2)))];
 const scaled = (key,duration) => ({...timed(key,duration),scaleWithLevel:true});
 const passives = mods => mods.length ? {passive:mods.map(key=>({mod:B(key),scaleWithLevel:true}))} : {};
 const gauge = cd => ({chargeMax:100,chargePerSec:100/cd,cost:100,cd});
 const aimedBasic = ['mungchi','bori','nabi','penguin','cat','sprite','puppy','eutteum'];
 const visual = ['pistolShot','boxingHit','smgBurst','longRifle','radioBarrage','crossbowBolt','rootSnare','spannerSlam','erosionTrap','impactShot','sonicWave'];
 const heroKeys = ['mungchi','fox','bori','nabi','penguin','cat','sprite','newt','puppy','eutteum','click'];
-const captain = (id,label,cd,base,troopInfluence,actions,mods,{duration,basicAim,defense}={}) => {
-  const shared={label,...gauge(cd),formation:['mungchi','fox','newt'].includes(id)?'front':'rear',power:{attackScale:curve(base,base*0.09),troopInfluence},
+const captain = (id,label,cd,base,troopInfluence,actions,mods,{duration,basicAim,defense,crowd}={}) => {
+  const shared={label,...(crowd?{crowd}:{}),...gauge(cd),formation:['mungchi','fox','newt'].includes(id)?'front':'rear',power:{attackScale:curve(base,base*0.09),troopInfluence},
     basic:{ability:A('basic-'+id),visualKey:visual[heroKeys.indexOf(id)],...(id==='puppy'?{clearFront:true}:{}),...(aimedBasic.includes(id)?{aim:basicAim??'nearest'}:{})}};
   const variant=(effects,pass,dur)=>({...shared,actions:effects,...passives(pass),...(dur===undefined?{}:{duration:dur})});
   return def('bhero',id,{...variant(actions,mods,duration),...(defense?{defense:variant(defense.actions,defense.mods,defense.duration)}:{})},'CD-HR');
@@ -175,9 +178,6 @@ export const battle = [
   mod('ammo-acid', [rider('acid')], 'AMMO'),
   mod('ammo-execute', [rider('execute')], 'AMMO'),
   // Private kit modules: no general ammo binding and no command/card/relic acquisition.
-  mod('eutteum-knockback', [rider('knockback')], 'HEROES', { kitOnly: true }),
-  mod('eutteum-knockback-specials', [{ kind: 'attack.rider', ids: [E('knockback')], src: ['special'], targetIds: ['bspecial:sniper','bspecial:rocket','bspecial:flame'] }], 'HEROES', { kitOnly: true }),
-  mod('eutteum-knockback-sniper', [{ kind: 'attack.rider', ids: [E('knockback')], src: ['special'], targetIds: ['bspecial:sniper'] }], 'HEROES', { kitOnly: true }),
   special('medic', '의무병', 'heal'),
   special('sniper', '저격수', 'snipe', 'highestHp'),
   special('rocket', '로켓병', 'rocket', 'densest'),
@@ -202,6 +202,9 @@ export const battle = [
   hmod('newt-facility', [linear('facility.attack',1.25,0.06)]),
   hmod('puppy-passive', [linear('gain.mul',1.2,0.04,{causes:['crate']})]),
   hmod('puppy-defense', [linear('gain.mul',1.2,0.045,{causes:['skill']})]),
+  hmod('eutteum-knockback', [{ kind: 'attack.rider', ids: knockbackIds, src: ['body'] }]),
+  hmod('eutteum-knockback-specials', [{ kind: 'attack.rider', ids: knockbackIds, src: ['special'], targetIds: ['bspecial:sniper','bspecial:rocket','bspecial:flame'] }]),
+  hmod('eutteum-knockback-sniper', [{ kind: 'attack.rider', ids: knockbackIds, src: ['special'], targetIds: ['bspecial:sniper'] }]),
   hmod('eutteum-haste', [linear('attack.speed',1.25,0.045,{src:['body']})]),
   hmod('support-fox', [linear('attack.mul',1.1,0.035,{src:['hero']})]),
   hmod('support-sprite', [linear('loss.reduce',0.07,0.02)]),
@@ -230,8 +233,8 @@ export const battle = [
   captain('puppy','짤랑',18,0.95,0.44,[grant],['puppy-passive'],{
     defense:{mods:['puppy-defense'],actions:[grant]},
   }),
-  captain('eutteum','으뜸',17,1.5,0.42,[scaled('eutteum-haste',5),timed('eutteum-knockback-specials',5)],['eutteum-knockback'],{duration:5}),
-  captain('click','딸깍',22,1.18,0.9,[{kind:'grantTroops',fractionByLevel:curve(0.12,0.018)}],[]),
+  captain('eutteum','으뜸',17,1.5,0.42,[scaled('eutteum-haste',5),scaled('eutteum-knockback-specials',5)],['eutteum-knockback'],{duration:5}),
+  captain('click','딸깍',22,1.18,0.9,[{kind:'grantTroops',fractionByLevel:curve(0.12,0.018)}],[],{crowd:{bonusPct:50,fullRatio:4}}),
   effectSupport('mungchi','뭉치',['support-mungchi'],['support-mungchi-defense']),
   effectSupport('fox','모루',['support-fox']),
   effectSupport('bori','보리',['support-bori']),
@@ -242,7 +245,7 @@ export const battle = [
   effectSupport('newt','영차',['support-newt']),
   effectSupport('puppy','짤랑',['support-puppy']),
   effectSupport('eutteum','으뜸',['eutteum-knockback-sniper']),
-  // Support click's retention is AR-I-G02 only. No in-battle proxy or modifier.
+  // Support click keeps more surplus troops at the endless rest (roster.js PETS.click.stay, mode/endless.js modeTrimB); no in-battle proxy or modifier.
 ];
 export const bindings = Object.fromEntries([
   ...guns.map(g => ['weapon:' + g.key, [bodyWeaponId(g.key), A('gun-' + g.key), ...profiles.map(p => A('gun-' + g.key + '-' + p))]]),
