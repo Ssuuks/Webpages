@@ -20,9 +20,9 @@
 
 | 병과 | 전투 ID 및 능력 | 현행 출현 문턱 |
 | --- | --- | --- |
-| 의무병 | [`bspecial:medic`](../../../../assets/catalog/battle-allies.js#L170) · 회복 | 캠페인 기본 L5 |
-| 저격수 | [`bspecial:sniper`](../../../../assets/catalog/battle-allies.js#L171) · 저격 | 캠페인 기본 L9 |
-| 로켓병 | [`bspecial:rocket`](../../../../assets/catalog/battle-allies.js#L172) · 범위 공격 | 캠페인 기본 L13 |
+| 의무병 | [`bspecial:medic`](../../../../assets/catalog/battle-allies.js#L170) · 회복 | 1회차 캠페인 L10 |
+| 저격수 | [`bspecial:sniper`](../../../../assets/catalog/battle-allies.js#L171) · 저격 | 1회차 캠페인 L25 |
+| 로켓병 | [`bspecial:rocket`](../../../../assets/catalog/battle-allies.js#L172) · 범위 공격 | 1회차 캠페인 L31 |
 | 화염병 | [`bspecial:flame`](../../../../assets/catalog/battle-allies.js#L173) · 화염 지대 | 무한 4단계(2회차 엔딩); 일반 캠페인 출현 없음 |
 
 [출현 문턱 코드](../../../../assets/core.js#L139-L146) · [철창·게이트 → 판 안 합류](../hd3-product-links.md#특수병과-철창보급-상자) · [ID별 원화·후면 시트·공용 머리](../art.md#전장-특수병-도트-소비처--실제-소스-지도). 기관총병은 본대 승격 표현이고 다섯 번째 특수병이 아니다.

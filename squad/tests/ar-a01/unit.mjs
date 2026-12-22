@@ -836,6 +836,21 @@ test('C01 product City Entry is admitted on C1 L36, resumed by N01, archived onc
   assert.equal(coins(a),c0);assert.deepEqual(a.game().roster.members,members);
 });
 
+test('rocket troop scene plays once before L31, the level where rocket troops first appear in cycle 1',async()=>{
+  const {sceneNow,sceneUpcoming}=await import('../../assets/app/commands.js');
+  const {UNLOCK}=await import('../../assets/core.js');
+  const a=await boot(),id='narrative-scene:c1p02_arsenal',card={kind:'card',cycle:1,L:UNLOCK.rocket};
+  assert.equal(UNLOCK.rocket,31);
+  for(let L=1;L<=30;L++){assert.equal(sceneUpcoming(a.catalog,a.game(),card),false);ok(await earn(a,'rocket-pre-'+L,{L}));}
+  assert.equal(sceneUpcoming(a.catalog,a.game(),{...card,cycle:2}),false);
+  assert.equal(sceneUpcoming(a.catalog,a.game(),card),true);
+  ok(await a.dispatch({type:'scene.enqueue',where:card}));
+  assert.equal(sceneNow(a.catalog,a.game()).nextId,id);
+  ok(await a.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId:'rocket'}}));
+  ok(await a.dispatch({type:'scene.finish',id,sessionId:'rocket',read:false}));
+  assert.equal(sceneUpcoming(a.catalog,a.game(),card),false);
+});
+
 test('C1 forest and volcano entry use their own first-card anchor with no effect or C2 unlock',async()=>{
   const {sceneNow,sceneUpcoming}=await import('../../assets/app/commands.js');
   const {FOREST_ENTRY,VOLCANO_ENTRY}=await import('../../assets/catalog/narrative-product.js');

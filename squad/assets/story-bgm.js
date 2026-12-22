@@ -40,7 +40,7 @@ export const PICK = {
   p01_settlement: 'day', br_p02_roof: 'day', c1p02_ep0: 'day',
   br_p02_chief: 'day', br_p02_familiar_face: 'day',
   raid_form: [['', 'tense'], ['국밥집에 자리', 'resolve']],
-  c1p02_ep2: 'tense', c1p02_nabi_training: 'day', c1p02_ep3: 'day',
+  c1p02_ep2: 'tense', c1p02_nabi_training: 'day', c1p02_ep3: 'day', c1p02_arsenal: 'day',
   dawn1_2: [['', 'sad'], ['트럭이 마을에', 'day']],
   c1p02_bingsu_before: 'tense',
   br_p03_city_entry: 'day', c1p03_ep2: 'day', c1p03_ep3: 'day',
