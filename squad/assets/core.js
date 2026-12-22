@@ -197,7 +197,7 @@ const has = (L, m) => L >= UNLOCK[m];
 
 /* ---------- 공통 수식 ---------- */
 // Generation/reference estimate only; BR computes the actual attack.
-export function dps(n,tier=0,fireLv=0){return n<=0?0:6*n**.8*WEAPON[clamp(tier,0,WEAPON.length-1)]*(1+.05*fireLv);}
+export function dps(n,tier=0,fireLv=0){return n<=0?0:6*Math.pow(n,.8)*WEAPON[clamp(tier,0,WEAPON.length-1)]*(1+.05*fireLv);}
 
 /* 몸 반지름 상한: 보통 2.4m, 개편 판은 BUILD.narrow(세 칸 길 — 갈림 벽·세 칸 게이트·세 칸 내려찍기 — 한 칸(3.3m)에 몸이 들어가게, ENDGAME.md 20.2).
    step·buildSegment·botTarget이 그 판에 맞춰 정한다(화면은 마지막 step의 값을 쓴다) */
@@ -570,7 +570,9 @@ function makeCell(op, v, ng, x0, x1, fire = 0, o = {}) {
   const c = { op, v, v0: v, x0, x1, step: 0, acc: 0, cap: v, hitT: -9 };
   if (op === 'add') {
     const rise = o.rise ?? G(PUMP_RISE);
-    c.step = (dps(ng, 0, fire) * PUMP_T) / (rise * Math.max(ng, 6));
+    // The power in dps() differs in the last bits between JS engines (V8 versions, Safari): fix the value where it is made, so the
+    // road, its battle and its approval fingerprint are the same everywhere.
+    c.step = Math.round((dps(ng, 0, fire) * PUMP_T) / (rise * Math.max(ng, 6)) * 1e6) / 1e6;
     c.cap = o.cap ?? v + (v < 0 ? Math.max(10, nice(ng * CAP_RED)) : blueCapOf(ng));
     c.rise = rise;
     if (o.jack) c.jack = true;

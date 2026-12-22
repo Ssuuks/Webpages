@@ -260,3 +260,27 @@ test('V3 midbosses last long enough to act, and average formations reach the one
     assert.equal(r.outcome,'won',at);assert.ok(r.acts>=1&&r.seconds>=8&&r.seconds<=24,at+' '+r.seconds+' s, acts '+r.acts);
   }
 });
+
+// 2026-12-22 (#645 independent review): Math.pow differs in its last bits between JS engines, so L63's base fingerprint moved on
+// Node 24 and its approved road was not read. Values are now fixed where they are made; the fingerprint check itself is unchanged.
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {mainStoryLevel as routedLevel} from '../../assets/battle/campaign-session.js';
+import {STAGE_ROUTES as ROUTES} from '../../assets/battle/stage-routes.js';
+test('stage roads and approvals do not depend on the last bits of the platform math library',()=>{
+  const child=fileURLToPath(new URL('./platform-math.mjs',import.meta.url));
+  const run=(...a)=>JSON.parse(execFileSync(process.execPath,[child,...a.map(String)],{encoding:'utf8'}));
+  const plain=run(0);
+  assert.equal(plain.stages,205);assert.deepEqual(plain.unread,[]);
+  for(const seed of [1,2,3])assert.deepEqual(run(seed),plain,'noise seed '+seed);
+});
+test('the approval check still refuses a real change of the generated road',()=>{
+  const base=()=>structuredClone(prepareLevel(63)),route=ROUTES['1:63'];
+  assert.notEqual(routedLevel(base(),{growthV3:true}).rows[2].z,base().rows[2].z);
+  const step=base(),cell=step.rows.flatMap(r=>r.cells).find(c=>c.op==='add');cell.step+=1e-6;
+  const foe=base();foe.foes[0].x+=1e-9;
+  const gate=base();gate.rows[0].z+=1;
+  for(const [name,level] of Object.entries({step,foe,gate}))assert.equal(routedLevel(level,{growthV3:true}),level,name);
+  const edited=structuredClone(route);edited.patch.rows[2].z+=1;
+  const clean=base();assert.equal(routedLevel(clean,{growthV3:true,routes:{'1:63':edited}}),clean,'edited after approval');
+});

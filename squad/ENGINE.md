@@ -256,6 +256,7 @@ V3의 승인 방향은 **서사 진행을 막지 않는 전투**다. 성장으�
 1. **레시피**: 행마다 후보 `id`, `stageId`, `storyGoal`, 유형(`type` T0~T5)과 변수, 경로 레버(`route`), 적용 범위(`scope`)를 적는다. 한 판에 후보 여러 개를 둘 수 있다. 서사 목표는 검수 메모이며 조건·대사를 바꾸지 않는다.
    - 유형은 구조(T1 물량, T2 장거리, T3 함정, T4 증원)를 고른다. T2는 원판보다 길어야 하고, T3·T5는 원래 판에 필요한 함정·정예 템플릿이 없으면 거절한다. P01 일반 판에는 T5용 정예 템플릿이 없다.
    - 대상은 V3 캠페인 1장(L1~115)이다. 계획 파일은 [P01](tools/stage-plans/p01.json) · [P02](tools/stage-plans/p02.json) · [P03~P06 V3 보정](tools/stage-plans/c01-v3.json)이고, 본편 경로 데이터는 이 순서로 내보낸 결과와 같아야 한다.
+   - 지문은 생성된 길의 모든 숫자를 그대로 비교한다(허용 오차 없음). JS 엔진마다 `Math.pow`의 끝자리가 달라 `step`이 흔들리던 문제는 값을 만드는 `core.js` `makeCell`에서 소수 6자리로 고정해 없앴다(v2.127.0). 생성기에 새 무리수 계산을 넣으면 같은 방식으로 고정한다. `ar-cd-bal`의 platform-math 시험이 수학 함수 끝자리를 흔들어 205판과 승인 경로를 확인한다.
    - 경로 레버는 모든 V3 캠페인 판에 쓸 수 있다. `opening {before,start,spacing}`은 `before` m 앞 첫 파동을 `start` m부터 `spacing` m 간격으로 다시 놓고, `firstSupply {value}`는 첫 양수 증원 게이트를 `value`로 올린다. `moveSupply {from,z}`는 `from` m에 작성된 양수 증원 게이트 줄을 값 그대로 `z` m로 당긴다(앞 줄과 보스 구역에서 24m 이상). 다음 파동·보스 구역과 겹치면 거절한다.
    - P01 L1–3, L5, L10, L15와 P02 L20, L25, L30, L35(네임드·지역 대왕)는 튜토리얼·서사 보호판이라 유형·난이도는 T0/original로 고정한다. 경로 레버만 허용한다.
    - `difficultyProfiles`(적·보스 HP 배율)는 비교용 미리보기다. 내보내기는 거절한다.
@@ -297,7 +298,7 @@ V3의 승인 방향은 **서사 진행을 막지 않는 전투**다. 성장으�
 
 ## V3 제품 기본값과 프리셋 밸런스: CD-BAL 5단계 (v2.117.0)
 
-적용 범위는 **1장·2장 본편의 새 출격과 새 무한모드 출격**이다(v2.127.0부터. 그 전에는 1장 L1~35). 진행 중 저장(체크포인트)은 저장된 `config.mode.growthV3` 유무를 그대로 이어 간다. 학습·순찰, 마을 방어전은 기존 전투 규칙이다.
+적용 범위는 **1장·2장 본편의 새 출격과 새 무한모드 출격**이다(v2.127.0부터. 그 전에는 1장 L1~35). 같은 전투 데이터로 저장한 체크포인트는 저장된 `config.mode.growthV3` 유무를 그대로 이어 간다. 이 버전은 전투 데이터(으뜸 충격탄 단계, 딸깍 병력 보너스)가 바뀌어, 이전 버전에서 하던 전투(캠페인·무한모드)는 `contentIdentity`가 달라 이어지지 않는다. 앱은 그 판만 정리하고 처음부터 다시 하게 안내한다. 학습·순찰, 마을 방어전은 기존 전투 규칙이다.
 
 - 출격 결정: [`mode/campaign.js`](assets/mode/campaign.js) `campaignGrowthV3({cycle,kind,L})` — `kind`가 `campaign`이고 [`c1.js`](assets/c1.js) `growthV3Stage(L,cycle)`(`GROWTH_V3_CAMPAIGN_END` = `{1:115, 2:90}`)이 참일 때만 참. `campaignLaunchOptions`가 이 값을 넣고, `main.js`는 체크포인트 이어하기면 저장 값(`checkpoint.battle.config.mode.growthV3` 유무)을 쓴다. 무한모드는 체크포인트가 없을 때만 `makeEndlessProduct({growthV3:true})`.
 - 캠페인 기준: `growthV3 = max(1, round(level.par × GROWTH_CAMPAIGN_REFERENCE))`(v2.118.0부터 `par`는 150까지만 읽음 — 아래 '캠페인 성장 기준'), `GROWTH_CAMPAIGN_REFERENCE` 0.7([`campaign-session.js`](assets/battle/campaign-session.js)). 적 체력 환산 배수 `encounterHpScale`은 `GROWTH_ENCOUNTER_MAX`(1) 이하로 자른다([`forces.js`](assets/battle/forces.js) · [`runtime.js`](assets/battle/runtime.js)). V3 본대 화력(N에 비례)은 기존(√N 근사)보다 적은 병력에서 약해서, 환산이 1을 넘으면 작성된 적 체력보다 커진다(L13 20 → 2,249). 상한 1은 작성된 체력을 넘지 않게 하고, 기준 0.7은 실수 있는 플레이에서 보스 전 병력 부족을 줄인다.
