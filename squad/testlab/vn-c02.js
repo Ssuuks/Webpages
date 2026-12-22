@@ -56,7 +56,7 @@ function replay(row){
   $('labToolbar').dataset.playing='true';$('playControls').hidden=false;
   try{
     const {scene}=row;
-    const start=view.playJSON(vnSceneJSON({frames:scene.frames}),{
+    const start=view.playJSON(vnSceneJSON({frames:scene.frames,bgm:scene.bgm}),{
       id:'narrative-scene:'+scene.id,title:scene.title,
       onEnd:()=>queue.length?replay(queue.shift()):stop(),
     });

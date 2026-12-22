@@ -1,8 +1,15 @@
 // Temporary presentation boundary for the reused renderer and progression screens.
 // BR is the only battle writer. These presentation/record fields never travel back to it.
 import {DT} from '../kernel/contracts.js';
+import {EDGE} from './geometry.js';
+import {strikeSpan} from './strike-aim.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
+// Bodies a boss brings into its own fight: walls draw as the shipped road wall, decoys as the boss itself.
+const DUEL_WALLS = new Set(['wall','wall-weak']), DUEL_LOOK = {sentry:{look:'sentry'},'hot-drum':{elite:'rolling-drum'}};
+const DECOY = 'decoy';
+/** Presentation facts of a styled boss (projection `boss.duel`); a boss without a duel keeps its shipped shape. */
+const duelFacts = b => b.duel ? {look:b.look??null,act:b.duel.act,rest:b.duel.rest,air:b.duel.air,swing:b.duel.swing,push:b.duel.push,clash:!!b.duel.push} : {};
 
 export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo,mapId=level.mapId}={}){
   const out={
@@ -29,8 +36,11 @@ export function campaignBotInput(screen) {
   const good=c=>c.op==='mul'?q.n*c.v:c.op==='div'?q.n/c.v:c.op==='unit'?q.n+8:q.n+c.v;
   const cell=row?.cells.reduce((a,b)=>good(a)>=good(b)?a:b);
   let tx=cell?(cell.x0+cell.x1)/2:screen.phase==='arena'?(screen.boss?.x??0):0;
-  const warn=screen.newTelegraphs?.find(t=>t.kind!=='summon'&&t.at>screen.t&&Math.abs((t.x??0)-tx)<2);
-  if(warn) tx=(warn.x??0)>=0?-3.6:3.6;
+  // Leave the drawn shapes: the spot nearest to where the bot wants to be, all warnings first, else the one judged next.
+  const live=(screen.newTelegraphs??[]).filter(t=>!['summon','light'].includes(t.kind)&&t.judgeAt>=screen.t&&(t.shape==='line'||t.shape==='circle'));
+  const spot=list=>{const spans=list.map(t=>strikeSpan({kind:t.shape,width:{value:t.width},radius:{value:t.radius}},t,q.z)).filter(Boolean);
+    return [tx,...spans.flatMap(s=>[s[0]-.1,s[1]+.1])].filter(x=>Math.abs(x)<=EDGE&&spans.every(s=>x<s[0]||x>s[1])).sort((a,b)=>Math.abs(a-tx)-Math.abs(b-tx))[0];};
+  if(live.length){const next=Math.min(...live.map(t=>t.judgeAt));tx=spot(live)??spot(live.filter(t=>t.judgeAt<=next+.05))??tx;}
   // The movement engine itself applies the original capped target-following speed.
   return {tx,skill:true};
 }
@@ -72,10 +82,15 @@ export function bossChargePose(motion, boss, now) {
     squash:t < 1 ? 1 : 1 - .14*Math.max(0, 1-4*settle)};
 }
 
+// 표시 전용: 병력이 많을수록 한 발의 무게를 크게 보여 준다(10명 0.2 → 약 3,000명 1). 피해 계산과 무관.
+export const hitForce=n=>Math.max(.2,Math.min(1,.2+.8*(Math.log10(Math.max(10,n))-1)/2.5));
 export function syncCampaignView(screen, session, {events=false}={}) {
   const p=session.view(), q=screen.squad, lastZ=q.z, oldPhase=screen.phase, oldTick=screen.tick;
   const oldSp=q.sp, oldBoss=screen.boss, oldBullets=screen.bullets, oldTelegraphs=screen.newTelegraphs;
-  screen.t=p.t;screen.tick=p.tick;screen.phase=p.phase;screen.endT=p.endT;screen.cause=p.cause??'';
+  // The runtime's terminal cause is the generic 'wipe'. Keep the specific
+  // last loss/gate cue across the frozen result-animation ticks.
+  const keepLoss=oldPhase==='lost'&&p.phase==='lost'&&p.tick>=oldTick&&p.cause==='wipe'&&screen.cause&&screen.cause!=='wipe';
+  screen.t=p.t;screen.tick=p.tick;screen.phase=p.phase;screen.endT=p.endT;if(!keepLoss)screen.cause=p.cause??'';
   if(p.growth){
     screen.growth=p.growth;
     if(!events || p.tick<oldTick) screen.growthFlashUntil=0;
@@ -94,8 +109,15 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     const c=screen.rows[g.row]?.cells[g.cell];
     if(c)c.v=Math.floor(g.value-(p.drain[g.row+':'+g.cell]??0)+1e-9);
   }
-  screen.foes=p.foes.map(o=>{const id=tail(o.def);return {id:o.id,kind:normal.has(id)?id:'grunt',
-    ...(normal.has(id)?{}:{elite:id}),...(id==='mole'?{up:!o.burrowed}:{}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:-9,seed:o.id};});
+  // Duel scenery keeps its own projection; all actual consecutive-tick hits retain the flash and sound cue.
+  const liveStep=events&&p.tick===oldTick+1;
+  const oldFoes=new Map((screen.foes??[]).map(f=>[f.id,f])); let foeHits=0;
+  const sceneHp=new Map(screen.duelBodies??[]),scene=p.foes.filter(o=>tail(o.def)===DECOY||DUEL_WALLS.has(tail(o.def)));
+  screen.duelBodies=scene.map(o=>{const was=sceneHp.get(o.id),hurt=liveStep&&was&&o.hp<was.hp;if(hurt)foeHits++;return [o.id,{hp:o.hp,hitT:hurt?p.t:(liveStep?was?.hitT:undefined)??-9}];});
+  const hitOf=new Map(screen.duelBodies);
+  screen.bossClones=scene.filter(o=>tail(o.def)===DECOY).map(o=>({id:o.id,x:o.x,z:o.z,hp:o.hp,max:o.maxHp,hitT:hitOf.get(o.id).hitT}));
+  screen.foes=p.foes.filter(o=>!hitOf.has(o.id)).map(o=>{const id=tail(o.def),was=oldFoes.get(o.id),hurt=liveStep&&was&&o.hp<was.hp;if(hurt)foeHits++;return {id:o.id,kind:normal.has(id)?id:'grunt',
+    ...(normal.has(id)?{}:DUEL_LOOK[id]??{elite:id}),...(id==='mole'?{up:!o.burrowed}:{}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:hurt?p.t:(liveStep?was?.hitT:undefined)??-9,seed:o.id};});
   screen.saws=[];screen.props=[];
   for(const o of p.field.props){
     if(o.def==='bprop:saw'){screen.saws.push({id:o.id,x:o.x,z:o.z,w:o.halfX,spd:0,dir:1,xa:o.x,xb:o.x});continue;}
@@ -103,6 +125,8 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     screen.props.push({id:o.id,kind:reward?(reward.type==='unit'?'cage':'crate'):tail(o.def),x0:o.x-o.halfX,x1:o.x+o.halfX,
       hp:o.hp,max:o.maxHp,z:o.z,alive:true,hitT:-9,open:o.open,reward});
   }
+  for(const o of scene)if(DUEL_WALLS.has(tail(o.def)))screen.props.push({id:'duel:'+o.id,kind:'wall',x0:o.x-1.62,x1:o.x+1.62,
+    hp:o.hp,max:tail(o.def)==='wall-weak'?Math.max(o.maxHp,o.hp)*5:o.maxHp,z:o.z,alive:true,hitT:hitOf.get(o.id).hitT});   // the weak wall arrives cracked
   screen.spits=(p.spitFlights??[]).map(shot=>({...shot,sx:shot.ox,sz:shot.oz,
     T:shot.at-shot.launchAt,t:shot.at-p.t,r:shot.radius,brSpit:true}));
   const spitByFoe=new Map();
@@ -126,7 +150,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     : -9;
   // Keep the dead boss position during the existing result animation.
   screen.boss=p.boss?{id:p.boss.id,def:p.boss.def,x:p.boss.x,z:p.boss.z,hp:p.boss.hp,max:p.boss.maxHp,dead:p.boss.down,
-    r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,patternRoles:p.boss.patternRoles,chargeInterrupt:p.boss.chargeInterrupt,hitT:bossHitT}:
+    r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,patternRoles:p.boss.patternRoles,chargeInterrupt:p.boss.chargeInterrupt,hitT:bossHitT,...duelFacts(p.boss)}:
     p.phase==='won'&&oldBoss?{...oldBoss,hp:0,dead:true}:null;
   screen.timedMods=p.timedMods;
   screen.troopPromotion=p.troopPromotion===true;
@@ -162,6 +186,19 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     if(oldPhase==='arena'&&p.phase==='won'&&p.cause==='boss'&&screen.boss?.dead)
       ev.push({t:'bossDead',x:screen.boss.x,z:screen.boss.z});
     if(oldPhase!=='lost'&&p.phase==='lost')ev.push({t:'lose'});
+    if(foeHits)ev.push({t:'foeHit',n:foeHits});
+    if(p.boss&&!p.boss.down)for(const t of p.telegraphs)if(t.source==='boss'){
+      const key=(t.pat??t.kind)+':'+Math.round((t.judgeAt??t.at)*20); // 같은 예고는 한 번만
+      if(screen.warnHeard?.has(key))continue;
+      (screen.warnHeard??=new Set()).add(key);if(screen.warnHeard.size>40)screen.warnHeard=new Set([key]);
+      if((t.judgeAt??t.at)-p.t>.3)ev.push({t:'bossWarn',warn:(t.judgeAt??t.at)-p.t,kind:t.kind});
+    }
+    if(sameLiveBoss&&p.tick===oldTick+1&&p.boss.hp<oldBoss.hp){
+      const max=p.boss.maxHp||1, dmg=oldBoss.hp-p.boss.hp;
+      ev.push({t:'bossHit',x:p.boss.x,z:p.boss.z,dmg,k:hitForce(p.n)});
+      const a=Math.ceil(oldBoss.hp/max*4),b=Math.ceil(p.boss.hp/max*4);
+      if(b<a&&b>=1)ev.push({t:'bossBreak',x:p.boss.x,z:p.boss.z,left:b});
+    }
     const seenShots=new Set(oldBullets.map(b=>b.id));
     if(screen.bullets.some(b=>!seenShots.has(b.id)))ev.push({t:'shot'});
     // A new authoritative area means a successful throw; a resumed area's floor
@@ -178,11 +215,14 @@ export function syncCampaignView(screen, session, {events=false}={}) {
         screen.growthFlashUntil=p.t+0.8;
       } else if(c.kind==='pattern'&&c.ok&&Number.isInteger(c.pat)&&c.pat>=0&&p.boss&&!p.boss.down){
         screen.bossPatternFired[c.pat]=p.t+0.35;
+        ev.push({t:'bossCast',role:p.boss.patternRoles?.[c.pat]??'slam'});
         const charge=chargeMotionForCue(c,oldTelegraphs,oldBoss,screen.boss,p.t);
         if(charge) screen.bossCharge=charge;
       } else if(c.kind==='bossStagger'&&c.charge&&screen.boss&&!screen.boss.dead){
         screen.bossChargeBlockedUntil=Math.min(c.until,p.t+.9);
         ev.push({t:'bossBlock',x:screen.boss.x,z:screen.boss.z});
+      } else if(c.kind==='bossRecoil'&&screen.boss&&!screen.boss.dead){
+        ev.push({t:'duelRecoil',x:screen.boss.x,z:screen.boss.z});
       } else if(c.kind==='gate'){
         const row=screen.rows[c.row], cell=row?.cells[c.cell];
         if(cell)ev.push({t:'gate',row:row.id,cell:c.cell,op:c.op,v:c.value,before:c.before,after:c.n,
@@ -193,11 +233,15 @@ export function syncCampaignView(screen, session, {events=false}={}) {
         if(cell)ev.push({t:'flip',row:row.id,v:c.value,cap:c.cap,x:(cell.x0+cell.x1)/2,x0:cell.x0,x1:cell.x1,z:c.z});
       } else if(c.kind==='kill'&&c.def?.startsWith('bfoe:')){
         const id=tail(c.def);
+        if(id==='hot-drum'||id===DECOY||DUEL_WALLS.has(id)){ev.push({t:'duelBreak',what:id,x:c.x,z:c.z});continue;}
         ev.push({t:'kill',kind:normal.has(id)?id:'grunt',x:c.x,z:c.z});
+      } else if(c.kind==='kill'&&c.def?.startsWith('bprop:')){
+        ev.push({t:'propBreak',def:tail(c.def)});
       } else if(c.kind==='loss'&&c.amount){
         ev.push({t:'loss',cause:c.cause,n:c.amount,x:q.x,z:q.z});
         if(!q.n)screen.cause=c.cause;
-      } else if(c.kind==='heroBasicVfx')ev.push({...c,t:'heroBasicVfx'});
+      } else if(c.kind==='shotHit')ev.push({...c,t:'shotHit'});
+      else if(c.kind==='heroBasicVfx')ev.push({...c,t:'heroBasicVfx'});
       else if(c.kind==='allied'&&c.what==='skill'&&c.ok&&screen.hero)ev.push({t:'heroCast',id:screen.hero.id,x:screen.hero.x??q.x,z:screen.hero.z??q.z});
       else if(c.kind==='allied'&&c.ok&&c.source&&(c.what==='basic'||c.what==='targeted'))ev.push({t:'vfxCast',source:c.source,sourceId:c.sourceId,sourceDef:c.sourceDef,sourceOrder:c.sourceOrder,ability:c.ability});
     }

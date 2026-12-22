@@ -41,6 +41,8 @@ export const NATIVE_ACTORS = [{"id":"infantry","group":"soldier","file":"soldier
 const NATIVE_FOE_WALKS = ['grunt','runner'].map(id => ({
   id:id+'-walk',group:'enemy',file:'enemy-'+id+'-walk-8x1.png',cell:64,foot:62,hold:false,
 }));
+// Recoloured at decode time; the look id is the foe id the screen adapter names.
+const NATIVE_FOE_LOOKS = [{id:'shield-ice',look:'sentry',group:'enemy',file:'enemy-shield-8x1.png',cell:64,foot:62,hold:false}];
 export const NATIVE_MUZZLES=Object.freeze({"infantry":[[42,12],[42,12],[42,12],[42,22],[42,13],[42,12],[42,12],[42,13]],"machine-gunner":[[41,13],[41,15],[41,13],[41,19],[41,18],[41,13],[41,12],[41,12]],"tractor":[[24,28],[24,28],[24,27],[24,29],[24,29],[22,28],[23,28],[24,27]],"tank":[[47,20],[46,20],[46,20],[47,25],[46,22],[46,20],[46,20],[46,20]],"marksman":[[42,10],[42,11],[42,12],[42,17],[42,11],[42,10],[42,11],[42,11]],"rocket":[[40,10],[40,10],[40,10],[40,11],[40,11],[40,10],[40,11],[40,10]]});
 // Presentation-only palette for the common zombie: cool ash skin against warm roads,
 // with the original plum hair/rags and shaded silhouette left distinct. Bake once.
@@ -56,6 +58,15 @@ function contrastGrunt(data) {
       data[i+1]=g+18+lift;
       data[i+2]=b+25+lift;
     }
+  }
+}
+// Runtime ice palette of the shipped shield zombie: the frozen soldiers 빙수 calls. Same pixels, no new sheet.
+const ICE = [[22,28,58],[52,84,140],[108,160,214],[190,226,248],[245,252,255]];
+function iceSentry(data) {
+  for (let i=0;i<data.length;i+=4) {
+    if (!data[i+3]) continue;
+    const l=Math.min(1,Math.max(0,((data[i]*0.3+data[i+1]*0.59+data[i+2]*0.11)/255-0.08)*1.75))*4, k=Math.min(3,Math.floor(l)), f=l-k;
+    for (let c=0;c<3;c++) data[i+c]=Math.round(ICE[k][c]*(1-f)+ICE[k+1][c]*f);
   }
 }
 async function pixels(entry,decorateFrame){
@@ -82,6 +93,7 @@ async function pixels(entry,decorateFrame){
   const {data}=g.getImageData(0,0,w*8,w);
   for(let i=3;i<data.length;i+=4)if(data[i]!==0&&data[i]!==255)throw new Error('Nonbinary sprite alpha: '+entry.id);
   if (entry.group==='enemy' && (entry.id==='grunt'||entry.id==='grunt-walk')) contrastGrunt(data);
+  if (entry.id==='shield-ice') iceSentry(data);
   if (entry.group==='boss-mid' && entry.id==='mid-mycelium' && clearMyceliumMatte(data,w*8,c,dx,dy)) {
     finishMyceliumContour(data,w*8,c,dx,dy);
   }
@@ -117,14 +129,16 @@ export function createNativePixelGrid({decorateFrame=inkNativeFrame}={}){
   const catalog=buildActorCatalog(NATIVE_ACTORS);
   // Preserve the actor catalog: these are alternate poses, not new foe types.
   const walks=buildActorCatalog(NATIVE_FOE_WALKS).all;
-  const meta=new Map([...catalog.all,...walks].map(x=>[x.name,x]));
+  const looks=buildActorCatalog(NATIVE_FOE_LOOKS).all;
+  const meta=new Map([...catalog.all,...walks,...looks].map(x=>[x.name,x]));
   const decoded=new Map(),pending=new Map(),failed=new Set();
-  const army={},foes={},foeWalks={},bosses={},layout={};
-  for(const r of [...catalog.all,...walks]){
+  const army={},foes={},foeWalks={},foeLooks={},bosses={},layout={};
+  for(const r of [...catalog.all,...walks,...looks]){
     layout[r.name]={cell:Math.ceil((r.cell+2)/3)*3,n:8,s:3};
     if(r.group==='soldier'||r.group==='vehicle')army[r.id]=r.name;
     else if(r.group==='enemy'){
-      if(r.id.endsWith('-walk'))foeWalks[r.id.slice(0,-5)]=r.name;
+      if(r.look)foeLooks[r.look]=r.name;
+      else if(r.id.endsWith('-walk'))foeWalks[r.id.slice(0,-5)]=r.name;
       else foes[r.id]=r.name;
     }
     else bosses['bboss:'+r.id]=r.name;
@@ -142,8 +156,8 @@ export function createNativePixelGrid({decorateFrame=inkNativeFrame}={}){
     return p;
   }
   const ls=xs=>xs.map(x=>x.name);
-  return {lazy:true,army,foes,foeWalks,bosses,layout,
-    names:()=>ls(catalog.all),walks:()=>ls(walks),boot:()=>ls(catalog.boot),common:()=>ls(catalog.common),
+  return {lazy:true,army,foes,foeWalks,foeLooks,bosses,layout,
+    names:()=>ls(catalog.all),walks:()=>ls(walks),looks:()=>ls(looks),boot:()=>ls(catalog.boot),common:()=>ls(catalog.common),
     regionOf:name=>meta.get(name)?.region||'',byBiome:bid=>ls(catalog.byBiome[bid]||[]),
     get:name=>decoded.get(name)??null,load:names=>Promise.all(names.map(request)).then(x=>x.filter(Boolean)),
     get loaded(){return [...decoded.keys()]},get failed(){return [...failed]},

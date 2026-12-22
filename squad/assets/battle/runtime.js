@@ -14,6 +14,7 @@ import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemp
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
+import { verifyDuel } from './boss-duel.js';
 import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
@@ -523,6 +524,13 @@ function runtime(cfg, content, st0, l20, ports) {
           cues.push({kind:'heroBasicVfx', visualKey:basic.visualKey, phase:ev.phase??'hit',
             source:'hero', sourceDef:st.forces.hero.def, ability:ev.ab, act:ev.act,
             x:ev.x, z:ev.z, dx:ev.dx, dz:ev.dz, pulse:ev.pulse});
+      }
+      // Presentation cue: which ally projectile really touched which foe/boss, and where. Read-only; no rule consumes it.
+      if (ev.type === 'hit' && ev.proj !== undefined) {
+        const rec = id => st.registry[id] ?? st.tombstones[id]; // no attribution fault from a drawing cue
+        const shooter = rec(ev.src), tgt = rec(ev.tgt);
+        if (GROWTH_ALLIES.has(shooter?.kind) && (tgt?.kind === 'foe' || tgt?.kind === 'boss'))
+          cues.push({ kind: 'shotHit', proj: ev.proj, source: shooter.kind, sourceDef: shooter.def, target: tgt.kind, tgt: tgt.id, x: ev.cx, z: ev.cz });
       }
       if (ev.type === 'port' && ev.mode === 'heal' && body && ev.tgt === body.l2) { if (!sq.wiped) BS.applyHeal(sq, ev.amount, sqDef, pipe()); }
       else if (ev.type === 'port' && ev.mode === 'damage' && (!body || ev.tgt !== body.l2)) BF.onPort(ctx, ev);
@@ -1315,10 +1323,11 @@ function runtime(cfg, content, st0, l20, ports) {
       const slots = boss.phase === 0 ? d.slots : d.phases[boss.phase - 1].slots;
       need(canonical(boss.slots) === canonical(Object.fromEntries(slots.map(x => [x.role, x.ability]))), 'foes.boss.slots', 'slots differ from the boss phase');
       need(Array.isArray(boss.pats) && boss.pats.length === d.patterns.length, 'foes.boss.pats', 'pattern clocks');
-      for (const t of boss.tele) need(Object.values(boss.slots).includes(t.ability) && d.patterns[t.pat]?.role === t.role && t.kind === (d.patterns[t.pat].kind ?? 'strike'), 'foes.boss.tele', 'telegraph ability not installed');
+      for (const t of boss.tele) need(Object.values(boss.slots).includes(t.ability) && d.patterns[t.pat]?.role === t.role && (t.kind === (d.patterns[t.pat].kind ?? 'strike') || (d.patterns[t.pat].kind === 'combo' && ['lane', 'light', 'charge'].includes(t.kind))), 'foes.boss.tele', 'telegraph ability not installed');
+      verifyDuel(need, d, boss, c.t);
       need(boss.rep === null || (!!d.patterns[boss.rep.pat]?.repeat && Number.isSafeInteger(boss.rep.left) && boss.rep.left >= 1), 'foes.boss.rep', 'repeat');
       need(Number.isFinite(boss.gapT), 'foes.boss.gapT', 'gap clock');
-      need(Number.isFinite(boss.acc) && boss.acc >= 0 && (!d.stagger ? boss.acc === 0 : boss.acc < BE.bossStaggerNeed(d,ctx.stage.star3Troops,encounterHpScale,boss.tele.some(t=>t.kind==='charge'))) && Number.isFinite(boss.stun) && boss.stun <= c.t + (d.stagger?.time ?? 0) + 1e-9, 'foes.boss.stagger', 'stagger state');
+      need(Number.isFinite(boss.acc) && boss.acc >= 0 && (!d.stagger ? boss.acc === 0 : boss.acc < Math.max(boss.duel?.need ?? 0, BE.bossStaggerNeed(d,ctx.stage.star3Troops,encounterHpScale,boss.tele.some(t=>t.kind==='charge')))) && Number.isFinite(boss.stun) && boss.stun <= c.t + (d.stagger?.time ?? 0) + 1e-9, 'foes.boss.stagger', 'stagger state');
       if(d.move?.sweep){
         const q=boss.sweep;
         need(q && [-1,1].includes(q.dir) && Number.isFinite(q.next) && q.next<=c.t+.25+1e-9 &&
@@ -1332,7 +1341,8 @@ function runtime(cfg, content, st0, l20, ports) {
         linked(boss, 'boss', 'foes.boss');
         // The boss holds still while a telegraph is pending: the drawn origin is the judged origin.
         const be = l2.entity(boss.l2);
-        for (const t of boss.tele) need(t.ox === be.x && t.oz === be.z, 'foes.boss.tele', 'telegraph origin differs from the boss position');
+        // Combo lanes start at the lane, not at the body.
+        for (const t of boss.tele) if (t.kind !== 'lane' && t.kind !== 'light' && t.kind !== 'pounce') need(t.ox === be.x && t.oz === be.z, 'foes.boss.tele', 'telegraph origin differs from the boss position');
       } else need(!boss.tele.length && boss.rep === null, 'foes.boss', 'a downed boss keeps no telegraph');
     }
     // deferred / diagnostics

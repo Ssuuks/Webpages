@@ -19,7 +19,7 @@ const validPhase=new Set(['entry','preBoss','postClear','safeReturn','ending']);
 const knownBg=new Set(['black',...productNarrativeDefinitions().flatMap(s=>s.data.frames.map(f=>f.visual?.background).filter(Boolean))]);
 const noPortrait=new Set(['cmd','haru','bcast','urak','bingsu','jangchang']);
 const sourceLines=readFileSync(new URL(SOURCE,ROOT),'utf8').split(/\r?\n/);
-const cueKeys=new Set(['type','framing','emphasis','blackout','effects']);
+const cueKeys=new Set(['type','framing','emphasis','blackout','effects','bgm']);
 const quoteText=/“([^”]+)”|'([^']+)'/g;
 
 function readCast(owner,id) {
@@ -135,8 +135,8 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
       const source={path,lines:[...new Set(sourceLineNumbers)]};
       const condition={kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:'lab:c02:'+s.id};
       defs.push({namespace:'narrative-scene',id:'narrative-scene:'+s.id,source:path+':'+source.lines[0],
-        data:{title:s.title,trigger:'event',condition,priority:defs.length,frames}});
-      return {id:s.id,title:s.title,phase:s.phase,...(s.afterStage?{afterStage:s.afterStage}:{}),...(s.optional?{optional:true}:{}),...(s.opens?{opens:s.opens}:{}),...(s.joins?{joins:s.joins}:{}),after:s.after,source,frames};
+        data:{title:s.title,trigger:'event',condition,priority:defs.length,...(s.bgm?{bgm:s.bgm}:{}),frames}});
+      return {id:s.id,title:s.title,phase:s.phase,...(s.afterStage?{afterStage:s.afterStage}:{}),...(s.optional?{optional:true}:{}),...(s.opens?{opens:s.opens}:{}),...(s.joins?{joins:s.joins}:{}),...(s.bgm?{bgm:s.bgm}:{}),after:s.after,source,frames};
     });
     return {id,title:r.title,mapId:r.mapId,provisionalStageCount:r.provisionalStageCount,rewardCandidates,scenes};
   });
