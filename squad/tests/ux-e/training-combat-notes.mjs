@@ -38,3 +38,28 @@ test('CD-HR2 training summaries and details track the revised sortie abilities',
   assert.match(newt.leadSummary, /대장·특수병/);
   assert.match(newt.skill, /대장·특수병 공격력.*대장·특수병 공격 속도/);
 });
+
+test('locked hero guidance follows the current M02 join data, not the legacy save schedule', async () => {
+  const {MATES_DATA}=await import('../../assets/catalog/roster-legacy-data.js');
+  const {MATES,HEROES}=await import('../../assets/roster.js');
+  for (const {key,joinKind,joinAt} of MATES_DATA) {
+    const hint=MATES[key].joinText;
+    assert.ok(hint,key);
+    assert.equal(HEROES[key].unlock.type,joinKind,key);
+    if (joinKind==='clear') {
+      assert.equal(HEROES[key].unlock.L,joinAt,key);
+      if(key!=='puppy') assert.ok(hint.includes(`레벨 ${joinAt}`),key);
+    } else if (joinKind==='stars') {
+      assert.equal(HEROES[key].unlock.n,joinAt,key);
+      assert.ok(hint.includes(`별 ${joinAt}개`),key);
+    }
+  }
+  assert.equal(MATES.penguin.joinText,'레벨 30을 깨면 합류');
+  assert.equal(MATES.nabi.joinText,'레벨 25를 깨면 합류');
+  const {catalog,facts,wallet,port}=await import('../ar-m02/fixtures.mjs');
+  const {createRoster,reduceRoster}=await import('../../assets/domain/roster.js');
+  const joinAt=maxLevel=>reduceRoster(catalog,createRoster(),facts({maxLevel,stars:0}),
+    {type:'join-progress'},port(wallet()),{revision:0});
+  assert.ok(!joinAt(30).roster.members['mate:penguin']);
+  assert.ok(joinAt(31).roster.members['mate:penguin']);
+});

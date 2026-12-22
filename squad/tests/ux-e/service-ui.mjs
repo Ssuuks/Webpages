@@ -65,12 +65,20 @@ test('barracks recruit/gear commands pending lock, rejection, committed refresh'
 test('mate leader cannot support itself; growth, lineup and dispatch use committed state',async()=>{
  const {document,get}=dom(),p=port();
  const d={coins:1000,parts:20,deck:{lead:'a',sup:[]},pets:{slots:2},call:{pick:0,pity:0},mates:{a:{star:1,sig:0},b:{star:1,sig:0},c:{star:1,sig:0}},send:[],lv:{a:1,b:1,c:1}};
- const ids=['a','b','c'],MATES=Object.fromEntries(ids.map(id=>[id,{name:id,kind:'동료',lead:true,sup:true}]));
+ const ids=['a','b','c','locked-hero'],MATES=Object.fromEntries(ids.map(id=>[id,{name:id,kind:'동료',lead:true,sup:true,joinText:'레벨 30을 깨면 합류'}]));
  const HEROES=Object.fromEntries(ids.map(id=>[id,{skill:{name:'skill',text:()=>''},passive:{name:'passive',text:()=>''}}]));
  const PETS=Object.fromEntries(ids.map(id=>[id,{text:()=>''}]));
- const create=load('matesview.js','createMatesView',{document,heroBasicStats,joinCombatNotes,statFormat,MATES,MATE_IDS:ids,HEROES,PETS,BIOMES:[{name:'사막'}],CAPS:{heroFinal:10},STAR_MAX:5,STAR_TRAIT:{first:{star:2,charge:0.5},quick:{star:3,cd:0.8}},CALL:{parts:10,pack:{coins:50,parts:10,per:2},sig:3,pick:5},PET_SLOTS:[0,100,200],heroCost:()=>100,heroLvOf:(x,id)=>x.lv[id],mateOf:(x,id)=>x.mates[id],joined:()=>true,canLead:()=>true,canSup:()=>true,supLv:()=>1,nextStep:()=>({k:'star',to:2,cost:5}),sigLeft:()=>5,callOdds:()=>1/3,packLeft:()=>2,resPct:()=>({}),isAway:(x,id)=>x.send.some(t=>t.id===id),pityOf:()=>10,radioMemberIds:()=>ids,deckIds:x=>[x.deck.lead,...x.deck.sup],MATE_LINES:{},bondInfo:()=>null,pairLine:()=>null,shoutOf:()=>'',sendInfo:x=>({out:x.send,slots:2,open:true,can:ids.filter(id=>id!==x.deck.lead&&!x.deck.sup.includes(id)&&!x.send.some(t=>t.id===id)),lands:[{name:'사막',to:0,loops:1,coin:300,sig:2,parts:0.3,deco:0.2,left:2}]})});
+ const create=load('matesview.js','createMatesView',{document,heroBasicStats,joinCombatNotes,statFormat,MATES,MATE_IDS:ids,HEROES,PETS,BIOMES:[{name:'사막'}],CAPS:{heroFinal:10},STAR_MAX:5,STAR_TRAIT:{first:{star:2,charge:0.5},quick:{star:3,cd:0.8}},CALL:{parts:10,pack:{coins:50,parts:10,per:2},sig:3,pick:5},PET_SLOTS:[0,100,200],heroCost:()=>100,heroLvOf:(x,id)=>x.lv[id],mateOf:(x,id)=>x.mates[id],joined:(x,id)=>!!x.mates[id],canLead:(x,id)=>!!x.mates[id],canSup:(x,id)=>!!x.mates[id],supLv:()=>1,nextStep:()=>({k:'star',to:2,cost:5}),sigLeft:()=>5,callOdds:()=>1/3,packLeft:()=>2,resPct:()=>({}),isAway:(x,id)=>x.send.some(t=>t.id===id),pityOf:()=>10,radioMemberIds:()=>ids,deckIds:x=>[x.deck.lead,...x.deck.sup],MATE_LINES:{},bondInfo:()=>null,pairLine:()=>null,shoutOf:()=>'',sendInfo:x=>({out:x.send,slots:2,open:true,can:ids.filter(id=>x.mates[id]&&id!==x.deck.lead&&!x.deck.sup.includes(id)&&!x.send.some(t=>t.id===id)),lands:[{name:'사막',to:0,loops:1,coin:300,sig:2,parts:0.3,deco:0.2,left:2}]})});
  const view=create({data:()=>d,roster:p.send,village:p.send,sfx:{...p.sfx,buy(){},join(){}},toast:p.toast,renderTitle(){},faceEl:()=>document.createElement(),compact:String,petOpen:()=>true,pickingForCard:()=>false,pickForCard:()=>false,heroLimit:()=>({cap:10}),seed:()=>7});
- view.renderHouse();const root=get('heroDetail');
+ // Stale selection and even a stale deck slot must not reveal unjoined identities.
+ view.setView('locked-hero');d.deck.sup=['locked-hero'];view.renderHouse();
+ for(const section of ['heroDeck','heroDetail','heroList']) {
+   const text=walk(get(section)).map(e=>e.textContent).join(' ');
+   assert.doesNotMatch(text,/locked-hero|레벨 30을 깨면 합류/);
+ }
+ assert.equal(get('heroList').childElementCount,3);
+ assert.equal(get('heroDetail').dataset.mate,'a');
+ d.deck.sup=[];view.renderHouse();const root=get('heroDetail');
  assert.ok(button(root,'대장으로 편성 중 · 지원 불가').disabled);
  const level=()=>walk(root).find(e=>e.innerHTML?.startsWith('대장 Lv'));
  const original=level();original.click();original.click();
@@ -84,4 +92,30 @@ test('mate leader cannot support itself; growth, lineup and dispatch use committ
  const send=land();send.click();send.click();assert.equal(p.calls.filter(c=>c.type==='dispatch').length,1);assert.deepEqual(p.calls.at(-1),{type:'dispatch',id:'mate:c',to:0});assert.ok(land().disabled);
  d.send=[{id:'c',to:0,left:3}];p.resolve({ok:true});await flush();await flush();
  assert.ok(walk(board).some(e=>e.textContent.includes('파견 중 1/2칸')));assert.ok(!land());
+ // A real acquisition (membership) reveals the newly joined hero, independent of level.
+ d.mates['locked-hero']={star:1,sig:0};d.lv['locked-hero']=1;
+ view.setView('locked-hero');view.renderHouse();
+ assert.equal(get('heroList').childElementCount,4);
+ assert.equal(get('heroDetail').dataset.mate,'locked-hero');
+});
+
+test('SSD7 sortie choices and deck slots never expose unjoined heroes',()=>{
+ const {document}=dom();
+ const d={deck:{lead:'a',sup:['b'],positions:[0]},mates:{a:{star:1}}};
+ const ids=['a','b'],MATES={a:{name:'합류한 동료',kind:'운영'},b:{name:'미합류 인물',kind:'공격'}};
+ const create=load('trainingview.js','createTrainingView',{document});
+ const view=create({data:()=>d,MATES,MATE_IDS:ids,slots:()=>1,joined:(x,id)=>!!x.mates[id],
+   canLead:()=>true,canSup:()=>true,isAway:()=>false,faceEl:()=>document.createElement('span'),
+   heroLv:()=>1,combatNotes:()=>({skillName:'기술',cd:10,leadSummary:'효과'})});
+ const head=document.createElement('div'),choices=document.createElement('div');
+ choices.querySelectorAll=()=>walk(choices).filter(e=>e.dataset.mate);
+ const pickIds=()=>walk(choices).filter(e=>e.dataset.mate).map(e=>e.dataset.mate);
+ view.sortie(head,choices,true,()=>{});
+ assert.deepEqual(pickIds(),['a']);
+ assert.ok(!walk(head).some(e=>e.textContent==='미합류 인물'));
+ assert.ok(walk(head).some(e=>e.textContent==='빈 칸'));
+ d.mates.b={star:1};
+ view.sortie(head,choices,true,()=>{});
+ assert.deepEqual(pickIds(),['a','b']);
+ assert.ok(walk(head).some(e=>e.textContent==='미합류 인물'));
 });
