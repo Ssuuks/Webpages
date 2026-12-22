@@ -114,7 +114,7 @@ export function createTrainingView(ctx) {
       list.append(supports);
     }
     // 시안처럼 출격 총 이름(기관단총·산탄총·소총, 출격 화면에서 고름) 아래에 탄종
-    list.append(row({ lead: icon('gear'), title: ctx.gunName?.() || '탄종', desc: ctx.ammoName(), right: '정비', onClick: () => ctx.openTab('ammo') }));
+    if (ctx.ammoOpen?.() !== false) list.append(row({ lead: icon('gear'), title: ctx.gunName?.() || '탄종', desc: ctx.ammoName(), right: '정비', onClick: () => ctx.openTab('ammo') }));
     box.append(list);
     const stats = el('dl', 'ssd-metrics');
     // 시안의 이름(시작 병력 · 총알 피해 · 코인 보급)으로, 값은 강화 효과 글(store.UPGRADES)에서 그대로 읽는다

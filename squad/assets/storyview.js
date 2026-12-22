@@ -563,7 +563,7 @@ export function createStoryView(ctx) {
     const gh = document.createElement('h3');
     gh.textContent = rollCycle === 1 ? '기억할 이름 — 돌아오지 못한 사람' : `기억할 이름 — 그날 밤의 41명 (${gr.filter((g) => g.name).length}/${gravesTotal(2)})`;
     gb.appendChild(gh);
-    if (!gr.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = rollCycle === 1 ? '장의 대왕을 쓰러뜨릴 때, 돌아오지 못한 사람의 이름이 적혀요.' : '2회차 대왕을 쓰러뜨릴 때마다 그날 밤 돌아오지 못한 사람의 이름이 적혀요.'; gb.appendChild(p); }
+    if (!gr.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = rollCycle === 1 ? '지역의 대왕을 쓰러뜨릴 때, 돌아오지 못한 사람의 이름이 적혀요.' : '2장 대왕을 쓰러뜨릴 때마다 그날 밤 돌아오지 못한 사람의 이름이 적혀요.'; gb.appendChild(p); }
     const ul = document.createElement('ul');
     ul.className = 'grave-list';
     for (const g of gr) {

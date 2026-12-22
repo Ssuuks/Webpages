@@ -7,14 +7,10 @@ export const C02_PREVIEW_REGIONS = [
     "provisionalStageCount": 15,
     "rewardCandidates": [
       {
-        "id": "rapid",
-        "label": "속사탄",
-        "status": "pending"
-      },
-      {
         "id": "slot2",
         "label": "지원 2칸",
-        "status": "pending"
+        "status": "pending",
+        "afterStage": 10
       },
       {
         "id": "mg-tower",
@@ -403,6 +399,213 @@ export const C02_PREVIEW_REGIONS = [
             "text": "돌아갈 길부터 확인하고 정류장으로 갔다.",
             "visual": {
               "background": "p01-shuttle"
+            }
+          }
+        ]
+      },
+      {
+        "id": "br_eutteum_pair_mungchi_01",
+        "title": "으뜸어 사전",
+        "phase": "safeReturn",
+        "afterStage": 5,
+        "optional": true,
+        "after": "c02p01_crossing",
+        "source": {
+          "path": "work/base-remaster/cast/eutteum.md",
+          "lines": [
+            896
+          ]
+        },
+        "frames": [
+          {
+            "who": "mungchi",
+            "text": "지휘관! 으뜸이 하는 말을 모아 봤어. 번역까지 했다고!",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "수첩에는 ‘비생산적: 쓸데없다’, ‘인지 처리 저하: 졸리다’라고 적혀 있었다.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "발명가 으뜸이 어깨 너머로 들여다봤다.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "left"
+                },
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "원문의 의미론적 정밀성이 심각하게 훼손됐군.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "left"
+                },
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "오, 잠깐만. 그것도 적을게.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "left"
+                },
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "뭉치가 맨 아래에 ‘마음에 안 든다’라고 썼다.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center",
+                  "expression": "signature"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "c02p01_slot2",
+        "title": "두 번째 명패",
+        "phase": "safeReturn",
+        "afterStage": 10,
+        "optional": true,
+        "after": "c02p01_crossing",
+        "source": {
+          "path": "lore/SCENARIO.md",
+          "lines": [
+            1417,
+            1418,
+            1419
+          ]
+        },
+        "frames": [
+          {
+            "who": "narr",
+            "text": "방울이 편성판에서 첫 명패를 빼려다 옆 칸에 새 명패를 꽂았다.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "penguin",
+            "text": "앗, 속보입니다. 지원 한 자리 더 생겼습니다.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left",
+                  "expression": "happy"
+                },
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "penguin",
+            "text": "이제 두 분 다 남으세요!",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left",
+                  "expression": "happy"
+                },
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "명패한테 무전할 필요는 없어요. 두 분한테는 해 주세요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left"
+                },
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "right"
+                }
+              ]
             }
           }
         ]
@@ -944,193 +1147,6 @@ export const C02_PREVIEW_REGIONS = [
             }
           }
         ]
-      },
-      {
-        "id": "br_eutteum_progress_c2_01",
-        "title": "으뜸의 속사탄",
-        "phase": "safeReturn",
-        "after": "br_click_discover",
-        "source": {
-          "path": "work/base-remaster/cast/eutteum.md",
-          "lines": [
-            1175
-          ]
-        },
-        "frames": [
-          {
-            "who": "narr",
-            "text": "발명가 으뜸이 뭉치 앞에 탄약 상자를 내려놓았다.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "left"
-                },
-                {
-                  "who": "eutteum",
-                  "art": "eutteum",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "eutteum",
-            "text": "다음엔 더 강한 놈들이 나올 거잖아.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "eutteum",
-                  "art": "eutteum",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "eutteum",
-            "text": "너희가 터무니없이 약해서 속사탄도 준비했어.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "eutteum",
-                  "art": "eutteum",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "mungchi",
-            "text": "그럼 이것도 공짜지? 우리가 약해서 주는 거니까.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "eutteum",
-            "text": "……한 상자만 가져가.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "eutteum",
-                  "art": "eutteum",
-                  "slot": "center"
-                }
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "id": "br_click_settle",
-        "title": "우리 동네 좋다",
-        "phase": "safeReturn",
-        "after": "br_click_discover",
-        "source": {
-          "path": "work/base-remaster/cast/click.md",
-          "lines": [
-            104
-          ]
-        },
-        "frames": [
-          {
-            "who": "narr",
-            "text": "광장으로 나온 딸깍이 길을 따라 걸으며 주민들에게 손을 흔든다.",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "narr",
-            "text": "한 주민이 천을 널고 다른 주민이 빈 의자를 닦는다.",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "resident",
-                  "art": "resident",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "여기 완전 살기 좋다! 저기 뭐 만드는 데야?",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "밥은 어디서 먹어?",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "narr",
-            "text": "잠시 후 딸깍은 모르는 주민 옆에 앉아 빵을 반으로 나눈다.",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "이거 맛있지 않아요? 내일도 여기서 봐요!",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          }
-        ]
       }
     ]
   },
@@ -1141,14 +1157,11 @@ export const C02_PREVIEW_REGIONS = [
     "provisionalStageCount": 10,
     "rewardCandidates": [
       {
-        "id": "frost",
-        "label": "빙결탄",
-        "status": "pending"
-      },
-      {
-        "id": "dispatch",
-        "label": "파견",
-        "status": "pending"
+        "id": "rapid",
+        "label": "속사탄",
+        "status": "pending",
+        "afterStage": 5,
+        "scene": "br_eutteum_progress_c2_01"
       }
     ],
     "scenes": [
@@ -1160,7 +1173,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1426
+            1440
           ]
         },
         "frames": [
@@ -1263,6 +1276,218 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
+        "id": "br_click_settle",
+        "title": "우리 동네 좋다",
+        "phase": "safeReturn",
+        "afterStage": 3,
+        "optional": true,
+        "after": "br_click_discover",
+        "source": {
+          "path": "work/base-remaster/cast/click.md",
+          "lines": [
+            104
+          ]
+        },
+        "frames": [
+          {
+            "who": "narr",
+            "text": "광장으로 나온 딸깍이 주민들에게 손을 흔들었다.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "한 주민이 천을 널고 다른 주민이 빈 의자를 닦았다.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "resident",
+                  "art": "resident",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "여기 완전 살기 좋다! 저기 뭐 만드는 데야?",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "밥은 어디서 먹어?",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "잠시 뒤 딸깍은 모르는 주민 옆에 앉아 빵을 반으로 나눴다.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "이거 맛있지 않아요? 내일도 여기서 봐요!",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center",
+                  "expression": "happy"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "br_eutteum_progress_c2_01",
+        "title": "으뜸의 속사탄",
+        "phase": "safeReturn",
+        "afterStage": 5,
+        "opens": "rapid",
+        "after": "br_click_discover",
+        "source": {
+          "path": "work/base-remaster/cast/eutteum.md",
+          "lines": [
+            1175
+          ]
+        },
+        "frames": [
+          {
+            "who": "narr",
+            "text": "발명가 으뜸이 뭉치 앞에 탄약 상자를 내려놓았다.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "left"
+                },
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "다음엔 더 강한 놈들이 나올 거잖아.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "left"
+                },
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "너희가 터무니없이 약해서 속사탄도 준비했어.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "left"
+                },
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "그럼 이것도 공짜지? 우리가 약해서 주는 거니까.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "left"
+                },
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "……한 상자만 가져가.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "left"
+                },
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "right"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
         "id": "dawn2_2",
         "title": "대답이 돌아오는 점호",
         "phase": "postClear",
@@ -1270,9 +1495,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1438,
-            1442,
-            1443
+            1452,
+            1456,
+            1457
           ]
         },
         "frames": [
@@ -1462,76 +1687,6 @@ export const C02_PREVIEW_REGIONS = [
             }
           }
         ]
-      },
-      {
-        "id": "br_eutteum_progress_c2_02",
-        "title": "으뜸의 빙결탄",
-        "phase": "safeReturn",
-        "after": "dawn2_2",
-        "source": {
-          "path": "work/base-remaster/cast/eutteum.md",
-          "lines": [
-            1201
-          ]
-        },
-        "frames": [
-          {
-            "who": "eutteum",
-            "text": "기지에서 만난 빙결 좀비 있지?",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "eutteum",
-                  "art": "eutteum",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "eutteum",
-            "text": "그 녀석을 연구해서 빙결탄을 만들었어.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "eutteum",
-                  "art": "eutteum",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "nabi",
-            "text": "멈추진 않았어.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "nabi",
-                  "art": "nabi",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "eutteum",
-            "text": "맞아. 내가 틀렸어. ……만든 사람도 적어 줄래?",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "eutteum",
-                  "art": "eutteum",
-                  "slot": "center"
-                }
-              ]
-            }
-          }
-        ]
       }
     ]
   },
@@ -1542,14 +1697,23 @@ export const C02_PREVIEW_REGIONS = [
     "provisionalStageCount": 15,
     "rewardCandidates": [
       {
-        "id": "acid",
-        "label": "부식탄",
-        "status": "pending"
+        "id": "dispatch",
+        "label": "파견",
+        "status": "pending",
+        "afterStage": 3
+      },
+      {
+        "id": "frost",
+        "label": "빙결탄",
+        "status": "pending",
+        "afterStage": 5,
+        "scene": "br_eutteum_progress_c2_02"
       },
       {
         "id": "relics",
         "label": "원정 유물 소개",
-        "status": "pending"
+        "status": "pending",
+        "afterStage": 10
       }
     ],
     "scenes": [
@@ -1561,7 +1725,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1459
+            1472
           ]
         },
         "frames": [
@@ -1631,6 +1795,396 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
+        "id": "c02p03_dispatch",
+        "title": "파견 첫 접수",
+        "phase": "safeReturn",
+        "afterStage": 3,
+        "optional": true,
+        "after": "dawn2_2",
+        "source": {
+          "path": "lore/SCENARIO.md",
+          "lines": [
+            1488
+          ]
+        },
+        "frames": [
+          {
+            "who": "narr",
+            "text": "쪽지가 출발표 옆에 복귀란을 그었다.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "오늘부터 파견 접수합니다.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "보낼 사람 이름 옆에 돌아오는 날도 적어 주세요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "이슬아, 마을에선 이름 옆에 반찬도 적는 거야.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "left"
+                },
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "제일 좋아하는 걸로.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "left"
+                },
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "sprite",
+            "text": "그래요?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "left"
+                },
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "이슬이 또박또박 ‘버섯볶음’이라고 적었다.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "……그런 칸은 없어요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left"
+                },
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "sprite",
+            "text": "……이슬은 이 일을 기억할 것입니다.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left"
+                },
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "크흠.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "그나저나 나간다는 건 한 줄인데, 돌아오는 칸은 왜 이렇게 커?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "돌아와서 제일 먼저 볼 칸이니까요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left",
+                  "expression": "happy"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "br_eutteum_progress_c2_02",
+        "title": "으뜸의 빙결탄",
+        "phase": "safeReturn",
+        "afterStage": 5,
+        "opens": "frost",
+        "after": "dawn2_2",
+        "source": {
+          "path": "work/base-remaster/cast/eutteum.md",
+          "lines": [
+            1201
+          ]
+        },
+        "frames": [
+          {
+            "who": "eutteum",
+            "text": "기지에서 만난 빙결 좀비 있지?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "그 녀석을 연구해서 빙결탄을 만들었어.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "nabi",
+            "text": "멈추진 않았어.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "nabi",
+                  "art": "nabi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "맞아. 내가 틀렸어. ……만든 사람도 적어 줄래?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "c02p03_relics",
+        "title": "그건 돌이에요",
+        "phase": "safeReturn",
+        "afterStage": 10,
+        "optional": true,
+        "after": "dawn2_2",
+        "source": {
+          "path": "lore/SCENARIO.md",
+          "lines": [
+            1489
+          ]
+        },
+        "frames": [
+          {
+            "who": "cat",
+            "text": "이건 원정에서 확인한 유물이에요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left"
+                },
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "sprite",
+            "text": "그럼 제가 그냥 주워 온 돌은요?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left"
+                },
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "그건 돌이에요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left"
+                },
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "sprite",
+            "text": "다행이다. 문 고이는 데 쓰고 있었어요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left"
+                },
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "right",
+                  "expression": "happy"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
         "id": "c02p03_trace",
         "title": "숲길 표식",
         "phase": "preBoss",
@@ -1638,7 +2192,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1463
+            1476
           ]
         },
         "frames": [
@@ -1773,10 +2327,10 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1465,
-            1467,
-            1469,
-            1471
+            1478,
+            1480,
+            1482,
+            1484
           ]
         },
         "frames": [
@@ -2116,18 +2670,20 @@ export const C02_PREVIEW_REGIONS = [
     "provisionalStageCount": 15,
     "rewardCandidates": [
       {
-        "id": "burst",
-        "label": "작렬탄",
-        "status": "pending"
-      },
-      {
-        "id": "flame-trial",
-        "label": "화염병 체험",
-        "status": "pending"
+        "id": "acid",
+        "label": "부식탄",
+        "status": "pending",
+        "afterStage": 5
       },
       {
         "id": "slot3",
         "label": "지원 3칸",
+        "status": "pending",
+        "afterStage": 10
+      },
+      {
+        "id": "flame-trial",
+        "label": "화염병 체험",
         "status": "pending"
       },
       {
@@ -2145,15 +2701,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1483,
-            1485,
-            1486,
-            1487,
-            1488,
-            1489,
-            1490,
-            1491,
-            1492
+            1497,
+            1499,
+            1500,
+            1501,
+            1502,
+            1503,
+            1504,
+            1505,
+            1506
           ]
         },
         "frames": [
@@ -2342,6 +2898,287 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
+        "id": "br_eutteum_progress_c2_04",
+        "title": "으뜸의 부식탄",
+        "phase": "safeReturn",
+        "afterStage": 5,
+        "after": "c02p03_memorial",
+        "source": {
+          "path": "work/base-remaster/cast/eutteum.md",
+          "lines": [
+            1253
+          ]
+        },
+        "frames": [
+          {
+            "who": "narr",
+            "text": "숲에서 돌아오자 으뜸이 시험표 한 장을 밀어 두고 두 번째 장을 펼쳤다.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "첫 장만 보면 실패지. 조금 뒤에 보라고 했잖아.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "두 번째 표가 끝까지 펴졌다.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "eutteum",
+            "text": "기다리는 시간까지 내가 맞혔어. 그 칸도 체크해.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "eutteum",
+                  "art": "eutteum",
+                  "slot": "center",
+                  "expression": "signature"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "br_click_pair_puppy_01",
+        "title": "두 개 한정판",
+        "phase": "safeReturn",
+        "afterStage": 8,
+        "optional": true,
+        "after": "c02p03_memorial",
+        "source": {
+          "path": "work/base-remaster/cast/click.md",
+          "lines": [
+            1072
+          ]
+        },
+        "frames": [
+          {
+            "who": "puppy",
+            "text": "이 장식은 딱 두 개밖에 없답니다.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "left"
+                },
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "에~? 그럼 두 개 다 살래!",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "left"
+                },
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "puppy",
+            "text": "두 개 다요?",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "left"
+                },
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "응! 하나는 너 줄게.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "left"
+                },
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right",
+                  "expression": "happy"
+                }
+              ]
+            }
+          },
+          {
+            "who": "puppy",
+            "text": "…저한테요?",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "left",
+                  "expression": "serious"
+                },
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "너도 해. 같이 하면 예쁘겠다!",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "left"
+                },
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right",
+                  "expression": "happy"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "c02p04_slot3",
+        "title": "나까지 넷",
+        "phase": "safeReturn",
+        "afterStage": 10,
+        "optional": true,
+        "after": "c02p03_memorial",
+        "source": {
+          "path": "lore/SCENARIO.md",
+          "lines": [
+            1556
+          ]
+        },
+        "frames": [
+          {
+            "who": "penguin",
+            "text": "앗, 속보입니다!",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left",
+                  "expression": "happy"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "penguin",
+            "text": "이제 지원 동료 셋까지 같이 출격할 수 있어요!",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left",
+                  "expression": "happy"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "좋아! 그럼 나까지 넷이네!",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right",
+                  "expression": "happy"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
         "id": "c02p04_shutdown",
         "title": "멈춰도 되는 일",
         "phase": "preBoss",
@@ -2349,21 +3186,21 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1494,
-            1496,
-            1497,
-            1498,
-            1499,
-            1500,
-            1501,
-            1502,
-            1503,
-            1504,
-            1505,
-            1507,
             1508,
-            1509,
-            1510
+            1510,
+            1511,
+            1512,
+            1513,
+            1514,
+            1515,
+            1516,
+            1517,
+            1518,
+            1519,
+            1521,
+            1522,
+            1523,
+            1524
           ]
         },
         "frames": [
@@ -2663,19 +3500,19 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1514,
-            1515,
-            1516,
-            1522,
-            1523,
-            1524,
-            1525,
-            1526,
-            1527,
+            1528,
             1529,
-            1531,
-            1532,
-            1533
+            1530,
+            1536,
+            1537,
+            1538,
+            1539,
+            1540,
+            1541,
+            1543,
+            1545,
+            1546,
+            1547
           ]
         },
         "frames": [
@@ -3021,11 +3858,147 @@ export const C02_PREVIEW_REGIONS = [
             }
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "C02-P05",
+    "title": "무너진 도시",
+    "mapId": "city",
+    "provisionalStageCount": 15,
+    "rewardCandidates": [
+      {
+        "id": "burst",
+        "label": "작렬탄",
+        "status": "pending",
+        "afterStage": 5,
+        "scene": "br_eutteum_progress_c2_05"
+      },
+      {
+        "id": "mortar",
+        "label": "박격포 (기존 방어시설 · 신규 해금 아님)",
+        "status": "pending"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "c02p05_depart",
+        "title": "그날의 안내 방송",
+        "phase": "entry",
+        "after": "c02p04_evidence",
+        "source": {
+          "path": "lore/SCENARIO.md",
+          "lines": [
+            1566
+          ]
+        },
+        "frames": [
+          {
+            "who": "cat",
+            "text": "딸깍 씨, 그날 방송한 내용을 한 번만 정확히 말해 줄 수 있어요?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "‘그 자리에서 기다려 달라.’ 거기까지야.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "그다음 안내는요?",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "못 했어. 다음 지시가 안 왔거든.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "그대로 적을게요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "회사가 그날 뭘 정했는지는 본사 기록에 있을 거예요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "밖에 왜 그렇게 냈는지도요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          }
+        ]
       },
       {
         "id": "br_eutteum_progress_c2_05",
         "title": "으뜸의 작렬탄",
         "phase": "safeReturn",
+        "afterStage": 5,
+        "opens": "burst",
         "after": "c02p04_evidence",
         "source": {
           "path": "work/base-remaster/cast/eutteum.md",
@@ -3105,32 +4078,96 @@ export const C02_PREVIEW_REGIONS = [
             }
           }
         ]
-      }
-    ]
-  },
-  {
-    "id": "C02-P05",
-    "title": "무너진 도시",
-    "mapId": "city",
-    "provisionalStageCount": 15,
-    "rewardCandidates": [
-      {
-        "id": "shock",
-        "label": "전격탄",
-        "status": "pending"
       },
       {
-        "id": "research",
-        "label": "연구소",
-        "status": "pending"
+        "id": "br_cat_daily_19",
+        "title": "회의를 만드는 회의",
+        "phase": "safeReturn",
+        "afterStage": 10,
+        "optional": true,
+        "after": "c02p04_evidence",
+        "source": {
+          "path": "work/base-remaster/cast/cat.md",
+          "lines": [
+            867
+          ]
+        },
+        "frames": [
+          {
+            "who": "narr",
+            "text": "쪽지가 회의에 온 주민들을 배웅하고 만족스러운 얼굴로 종이를 정리했다.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center",
+                  "expression": "happy"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "오늘 회의는 성공적이었습니다.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center",
+                  "expression": "happy"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "비어 있는 안건 칸을 가리켰다.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "아, 오늘은 행정부에서 앞으로 무슨 회의를 열지 정하는 회의였거든요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "첫 정기 회의는 다음 주로 잡았습니다. 다들 만장일치였어요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center",
+                  "expression": "happy"
+                }
+              ]
+            }
+          }
+        ]
       },
-      {
-        "id": "mortar",
-        "label": "박격포 (기존 방어시설 · 신규 해금 아님)",
-        "status": "pending"
-      }
-    ],
-    "scenes": [
       {
         "id": "c02p05_hq_approach",
         "title": "본사 문 앞",
@@ -3139,7 +4176,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1554
+            1568
           ]
         },
         "frames": [
@@ -3280,8 +4317,8 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1556,
-            1558
+            1570,
+            1572
           ]
         },
         "frames": [
@@ -3454,21 +4491,21 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1564,
-            1565,
-            1566,
-            1567,
-            1568,
-            1570,
-            1571,
-            1572,
-            1573,
-            1574,
-            1575,
-            1576,
-            1577,
             1578,
-            1579
+            1579,
+            1580,
+            1581,
+            1582,
+            1584,
+            1585,
+            1586,
+            1587,
+            1588,
+            1589,
+            1590,
+            1591,
+            1592,
+            1593
           ]
         },
         "frames": [
@@ -3818,16 +4855,16 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1583,
-            1584,
-            1585,
-            1586,
-            1587,
-            1588,
-            1589,
-            1590,
-            1591,
-            1592
+            1597,
+            1598,
+            1599,
+            1600,
+            1601,
+            1602,
+            1603,
+            1604,
+            1605,
+            1606
           ]
         },
         "frames": [
@@ -4032,12 +5069,229 @@ export const C02_PREVIEW_REGIONS = [
             }
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "C02-P06",
+    "title": "놀이공원",
+    "mapId": "park",
+    "provisionalStageCount": 20,
+    "rewardCandidates": [
+      {
+        "id": "shock",
+        "label": "전격탄",
+        "status": "pending",
+        "afterStage": 5,
+        "scene": "br_eutteum_progress_c2_03"
+      },
+      {
+        "id": "research",
+        "label": "연구소",
+        "status": "pending",
+        "afterStage": 10
+      },
+      {
+        "id": "execute",
+        "label": "소멸탄 소개 후보 (지급 미정)",
+        "status": "pending"
+      },
+      {
+        "id": "eutteum",
+        "label": "으뜸 전투 합류",
+        "status": "pending"
+      },
+      {
+        "id": "relic-all",
+        "label": "유물 선택 폭",
+        "status": "pending"
+      },
+      {
+        "id": "cap-final",
+        "label": "최종 강화",
+        "status": "pending"
+      },
+      {
+        "id": "click",
+        "label": "딸깍 (전체 3성 별도)",
+        "status": "pending"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "chief56",
+        "title": "출구를 닫으라 한 사람",
+        "phase": "safeReturn",
+        "afterStage": 2,
+        "after": "lastline",
+        "source": {
+          "path": "lore/SCENARIO.md",
+          "lines": [
+            1651,
+            1652,
+            1653,
+            1655,
+            1656
+          ]
+        },
+        "frames": [
+          {
+            "who": "narr",
+            "text": "촌장이 등불을 들고 광장 한가운데 섰다.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "사람들이 모였다.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "본사 서류 얘기, 남은 건 내 입으로 해야겄어.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "그때 운영 부장이 나였어. 출구를 닫으라 한 사람도 나여.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "사람이 깔릴까 봐. 그게 맞다고 믿었어.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "그래서 기다린 사람 마흔하나가 못 나왔어.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "용서해 달라고는 안 해.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "다 끝나면 그 이름들, 내가 읽을 거여.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "손님들한테 기다리라고 방송한 건 저예요.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "두고 나온 건 나야.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center",
+                  "expression": "sad"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "셋이 있는 데로 가서 섰다.",
+            "visual": {
+              "background": "town-night"
+            }
+          }
+        ]
       },
       {
         "id": "br_eutteum_progress_c2_03",
         "title": "으뜸의 전격탄",
         "phase": "safeReturn",
-        "after": "lastline",
+        "afterStage": 5,
+        "opens": "shock",
+        "after": "chief56",
         "source": {
           "path": "work/base-remaster/cast/eutteum.md",
           "lines": [
@@ -4179,11 +5433,12 @@ export const C02_PREVIEW_REGIONS = [
         "id": "c02p05_research",
         "title": "으뜸의 연구소",
         "phase": "safeReturn",
-        "after": "br_eutteum_progress_c2_03",
+        "afterStage": 10,
+        "after": "chief56",
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1599
+            1640
           ]
         },
         "frames": [
@@ -4286,204 +5541,135 @@ export const C02_PREVIEW_REGIONS = [
             }
           }
         ]
-      }
-    ]
-  },
-  {
-    "id": "C02-P06",
-    "title": "놀이공원",
-    "mapId": "park",
-    "provisionalStageCount": 20,
-    "rewardCandidates": [
-      {
-        "id": "execute",
-        "label": "소멸탄 소개 후보 (지급 미정)",
-        "status": "pending"
       },
       {
-        "id": "eutteum",
-        "label": "으뜸 전투 합류",
-        "status": "pending"
-      },
-      {
-        "id": "relic-all",
-        "label": "유물 선택 폭",
-        "status": "pending"
-      },
-      {
-        "id": "cap-final",
-        "label": "최종 강화",
-        "status": "pending"
-      },
-      {
-        "id": "click",
-        "label": "딸깍 (전체 3성 별도)",
-        "status": "pending"
-      }
-    ],
-    "scenes": [
-      {
-        "id": "chief56",
-        "title": "출구를 닫으라 한 사람",
-        "phase": "entry",
-        "after": "lastline",
+        "id": "br_click_pair_penguin_01",
+        "title": "방송과 무전",
+        "phase": "safeReturn",
+        "afterStage": 15,
+        "optional": true,
+        "after": "chief56",
         "source": {
-          "path": "lore/SCENARIO.md",
+          "path": "work/base-remaster/cast/click.md",
           "lines": [
-            1634,
-            1635,
-            1636,
-            1638,
-            1639
+            932
           ]
         },
         "frames": [
           {
-            "who": "narr",
-            "text": "촌장이 등불을 들고 광장 한가운데 섰다.",
+            "who": "penguin",
+            "text": "지휘관님! 외부 통신 들어왔어요.",
             "visual": {
-              "background": "town-night",
+              "background": "town-plaza",
               "actors": [
                 {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "narr",
-            "text": "사람들이 모였다.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left"
+                },
                 {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "chief",
-            "text": "본사 서류 얘기, 남은 건 내 입으로 해야겄어.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "chief",
-            "text": "그날 출구를 닫으라 한 사람이 나여. 사람이 깔릴까 봐.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "chief",
-            "text": "그게 맞다고 믿었어.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "chief",
-            "text": "그래서 기다린 사람 마흔하나가 못 나왔어.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "chief",
-            "text": "용서해 달라고는 안 해.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "chief",
-            "text": "다 끝나면 그 이름들, 내가 읽을 거여.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center"
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right"
                 }
               ]
             }
           },
           {
             "who": "click",
-            "text": "손님들한테 기다리라고 방송한 건 저예요.",
+            "text": "아, 그럼 내 쪽은 잠깐 끌게.",
             "visual": {
-              "background": "town-night",
+              "background": "town-plaza",
               "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left"
+                },
                 {
                   "who": "click",
                   "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "mungchi",
-            "text": "두고 나온 건 나야.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "center",
-                  "expression": "sad"
+                  "slot": "right"
                 }
               ]
             }
           },
           {
             "who": "narr",
-            "text": "셋이 있는 데로 가서 섰다.",
+            "text": "방울이 외부 무전을 마치고 딸깍 쪽에 고개를 끄덕였다.",
             "visual": {
-              "background": "town-night"
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left"
+                },
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "이제 우리 저녁 행사 공지해도 돼?",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left"
+                },
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "penguin",
+            "text": "네! 저도 같이 들을래요.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left",
+                  "expression": "happy"
+                },
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "그럼 너 신청곡 먼저 받아 줄게!",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left"
+                },
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right",
+                  "expression": "happy"
+                }
+              ]
             }
           }
         ]
@@ -4496,11 +5682,11 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1610,
-            1612,
-            1613,
-            1614,
-            1615
+            1622,
+            1624,
+            1625,
+            1626,
+            1627
           ]
         },
         "frames": [
@@ -4543,6 +5729,20 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
+            "text": "출구 손잡이에 손을 얹었다.",
+            "visual": {
+              "background": "p06-entrance"
+            }
+          },
+          {
+            "who": "narr",
+            "text": "수레 쪽을 봤다.",
+            "visual": {
+              "background": "p06-entrance"
+            }
+          },
+          {
+            "who": "narr",
             "text": "그날도 기다려 달라는 방송이 나왔다.",
             "visual": {
               "background": "p06-entrance"
@@ -4568,20 +5768,6 @@ export const C02_PREVIEW_REGIONS = [
             "visual": {
               "background": "p06-entrance"
             }
-          },
-          {
-            "who": "narr",
-            "text": "출구 손잡이에 손을 얹었다.",
-            "visual": {
-              "background": "p06-entrance"
-            }
-          },
-          {
-            "who": "narr",
-            "text": "수레 쪽을 봤다.",
-            "visual": {
-              "background": "p06-entrance"
-            }
           }
         ]
       },
@@ -4593,15 +5779,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1649,
-            1650,
-            1651,
-            1652,
-            1653,
-            1654,
-            1619,
-            1655,
-            1657
+            1666,
+            1667,
+            1668,
+            1669,
+            1670,
+            1671,
+            1631,
+            1672,
+            1674
           ]
         },
         "frames": [

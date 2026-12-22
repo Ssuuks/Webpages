@@ -893,7 +893,7 @@ location: "광장/수첩"
 cast: ["mungchi","narr","eutteum"]
 purpose: "으뜸어 사전"
 conflictActionDecision: ["으뜸어 사전","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"mungchi","text":"지휘관! 으뜸이 하는 말을 모아 봤어. 번역까지 했다고!"},{"who":"narr","text":"수첩에는 '비생산적: 쓸데없다', '인지 처리 저하: 졸리다'라고 적혀 있다."},{"who":"eutteum","text":"원문의 의미론적 정밀성이 심각하게 훼손됐군."},{"who":"mungchi","text":"오, 잠깐만. 그것도 적을게."},{"who":"narr","text":"뭉치가 맨 아래에 '마음에 안 든다'라고 쓴다."}]
+lines: [{"who":"mungchi","text":"지휘관! 으뜸이 하는 말을 모아 봤어. 번역까지 했다고!"},{"who":"narr","text":"수첩에는 ‘비생산적: 쓸데없다’, ‘인지 처리 저하: 졸리다’라고 적혀 있었다. 발명가 으뜸이 어깨 너머로 들여다봤다."},{"who":"eutteum","text":"원문의 의미론적 정밀성이 심각하게 훼손됐군."},{"who":"mungchi","text":"오, 잠깐만. 그것도 적을게."},{"who":"narr","text":"뭉치가 맨 아래에 ‘마음에 안 든다’라고 썼다."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 20
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -1250,7 +1250,7 @@ location: "마을 연구 작업대/현장 기록 열람"
 cast: ["narr","eutteum"]
 purpose: "반례가 남긴 것"
 conflictActionDecision: ["반례가 남긴 것","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"숲에서 돌아온 뒤, 으뜸이 방금 받은 시험표를 옆으로 밀고 두 번째 시험표를 펼친다."},{"who":"eutteum","text":"첫 장만 보면 실패지. 조금 뒤에 보라고 했잖아."},{"who":"narr","text":"두 번째 표가 끝까지 펴진다."},{"who":"eutteum","text":"기다리는 시간까지 내가 맞혔어. 그 칸도 체크해."}]
+lines: [{"who":"narr","text":"숲에서 돌아오자 으뜸이 시험표 한 장을 밀어 두고 두 번째 장을 펼쳤다."},{"who":"eutteum","text":"첫 장만 보면 실패지. 조금 뒤에 보라고 했잖아."},{"who":"narr","text":"두 번째 표가 끝까지 펴졌다."},{"who":"eutteum","text":"기다리는 시간까지 내가 맞혔어. 그 칸도 체크해."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 30
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."

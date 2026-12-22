@@ -68,7 +68,7 @@ export const UNLOCK_ITEMS = {
   relic3: { name: '무한모드 유물', where: '무한모드 3구간(정예) · 6구간(대왕) 뒤에 유물을 골라요' },
   lab: { name: '연구소', where: '연구소에서 현장 노트로 원정 갈래를 골라요. 변경은 무료예요' },
   acid: { name: '부식탄', where: '무한모드 출격 준비의 탄종에서 골라요' },
-  cure: { name: '치료탄', where: '무한모드 출격 준비의 탄종에서 골라요' },
+  cure: { name: '소멸탄', where: '무한모드 출격 준비의 탄종에서 골라요' },
   slot3: { name: '지원 칸 3', where: '동료 숙소 덱에서 지원 동료를 하나 더 태워요' },
   capFinal: { name: '최종 상한', where: `강화 ${CAPS.upgFinal}단계 · 대장 Lv${CAPS.heroFinal}까지 올려요` },
   flame: { name: '화염병', where: '무한모드 특수병 카드 · 철창에서 만나요' },
@@ -104,7 +104,7 @@ export const SCENES = [
   },
   {
     "id": "join_mungchi",
-    "grp": "1회차 1장 · 모래 고개",
+    "grp": "1장 1지역 · 모래 고개",
     "title": "뭉치 합류",
     "when": {
       "join": "mungchi"
@@ -112,7 +112,7 @@ export const SCENES = [
   },
   {
     "id": "raid_form",
-    "grp": "1회차 2장 · 눈보라 기지",
+    "grp": "1장 2지역 · 눈보라 기지",
     "title": "첫 행렬 — 수비대 결성",
     "when": {
       "guard": true,
@@ -121,7 +121,7 @@ export const SCENES = [
   },
   {
     "id": "br_fox_discover",
-    "grp": "1회차 1장 · 모래 고개",
+    "grp": "1장 1지역 · 모래 고개",
     "title": "무너진 휴게소",
     "when": {
       "cycle": 1,
@@ -131,7 +131,7 @@ export const SCENES = [
   },
   {
     "id": "join_fox",
-    "grp": "1회차 1장 · 모래 고개",
+    "grp": "1장 1지역 · 모래 고개",
     "title": "모루 합류 — 무너진 휴게소",
     "when": {
       "join": "fox"
@@ -139,7 +139,7 @@ export const SCENES = [
   },
   {
     "id": "br_infirmary_approach",
-    "grp": "1회차 1장 · 모래 고개",
+    "grp": "1장 1지역 · 모래 고개",
     "title": "다시 만난 표지판",
     "when": {
       "cycle": 1,
@@ -149,7 +149,7 @@ export const SCENES = [
   },
   {
     "id": "br_bori_discover",
-    "grp": "1회차 1장 · 모래 고개",
+    "grp": "1장 1지역 · 모래 고개",
     "title": "고개 보건소",
     "when": {
       "cycle": 1,
@@ -159,7 +159,7 @@ export const SCENES = [
   },
   {
     "id": "join_bori",
-    "grp": "1회차 1장 · 모래 고개",
+    "grp": "1장 1지역 · 모래 고개",
     "title": "보리 합류 — 현장에 가고 싶어요",
     "when": {
       "join": "bori"
@@ -167,7 +167,7 @@ export const SCENES = [
   },
   {
     "id": "br_urak_standoff",
-    "grp": "1회차 1장 · 모래 고개",
+    "grp": "1장 1지역 · 모래 고개",
     "title": "막힌 셔틀 정류장",
     "when": {
       "cycle": 1,
@@ -177,7 +177,7 @@ export const SCENES = [
   },
   {
     "id": "dawn1_1",
-    "grp": "1회차 1장 · 모래 고개",
+    "grp": "1장 1지역 · 모래 고개",
     "title": "새벽 — 처음 돌아올 곳",
     "when": {
       "cycle": 1,
@@ -187,7 +187,7 @@ export const SCENES = [
   },
   {
     "id": "br_p02_chief",
-    "grp": "1회차 2장 · 눈보라 기지",
+    "grp": "1장 2지역 · 눈보라 기지",
     "title": "처음 부르는 이름",
     "when": {
       "firstDefenseSafe": true
@@ -195,7 +195,7 @@ export const SCENES = [
   },
   {
     "id": "br_penguin_discover",
-    "grp": "1회차 2장 · 눈보라 기지",
+    "grp": "1장 2지역 · 눈보라 기지",
     "title": "통신실 밖의 발소리",
     "when": {
       "cycle": 1,
@@ -205,7 +205,7 @@ export const SCENES = [
   },
   {
     "id": "join_penguin",
-    "grp": "1회차 2장 · 눈보라 기지",
+    "grp": "1장 2지역 · 눈보라 기지",
     "title": "진짜 사람이 왔어요",
     "when": {
       "join": "penguin",
@@ -214,7 +214,7 @@ export const SCENES = [
   },
   {
     "id": "join_nabi",
-    "grp": "1회차 2장 · 눈보라 기지",
+    "grp": "1장 2지역 · 눈보라 기지",
     "title": "나비 합류 — 기지 경계탑",
     "when": {
       "join": "nabi"
@@ -222,7 +222,7 @@ export const SCENES = [
   },
   {
     "id": "dawn1_2",
-    "grp": "1회차 2장 · 눈보라 기지",
+    "grp": "1장 2지역 · 눈보라 기지",
     "title": "새벽 — 빙수",
     "when": {
       "cycle": 1,
@@ -232,7 +232,7 @@ export const SCENES = [
   },
   {
     "id": "join_cat",
-    "grp": "1회차 3장 · 무너진 도시",
+    "grp": "1장 3지역 · 무너진 도시",
     "title": "쪽지 합류 — 본사 사무실",
     "when": {
       "join": "cat",
@@ -241,7 +241,7 @@ export const SCENES = [
   },
   {
     "id": "br_p03_houses",
-    "grp": "1회차 3장 · 무너진 도시",
+    "grp": "1장 3지역 · 무너진 도시",
     "title": "진짜 우리 집",
     "when": {
       "cycle": 1,
@@ -251,7 +251,7 @@ export const SCENES = [
   },
   {
     "id": "br_p03_open_road",
-    "grp": "1회차 3장 · 무너진 도시",
+    "grp": "1장 3지역 · 무너진 도시",
     "title": "새로 세운 표지판",
     "when": {
       "cycle": 1,
@@ -261,7 +261,7 @@ export const SCENES = [
   },
   {
     "id": "dawn1_3",
-    "grp": "1회차 3장 · 무너진 도시",
+    "grp": "1장 3지역 · 무너진 도시",
     "title": "새벽 — 다시 열린 길",
     "when": {
       "cycle": 1,
@@ -271,7 +271,7 @@ export const SCENES = [
   },
   {
     "id": "join_sprite",
-    "grp": "1회차 4장 · 버섯 숲",
+    "grp": "1장 4지역 · 버섯 숲",
     "title": "이슬 합류 — 숲 속 추모비",
     "when": {
       "join": "sprite"
@@ -279,7 +279,7 @@ export const SCENES = [
   },
   {
     "id": "dawn1_4",
-    "grp": "1회차 4장 · 버섯 숲",
+    "grp": "1장 4지역 · 버섯 숲",
     "title": "새벽 — 내일 또 오자",
     "when": {
       "cycle": 1,
@@ -289,7 +289,7 @@ export const SCENES = [
   },
   {
     "id": "join_newt",
-    "grp": "1회차 5장 · 용암 협곡",
+    "grp": "1장 5지역 · 용암 협곡",
     "title": "영차 합류 — 협곡 갱도",
     "when": {
       "join": "newt"
@@ -297,7 +297,7 @@ export const SCENES = [
   },
   {
     "id": "dawn1_5",
-    "grp": "1회차 5장 · 용암 협곡",
+    "grp": "1장 5지역 · 용암 협곡",
     "title": "새벽 — 불이 켜지는 마을",
     "when": {
       "cycle": 1,
@@ -307,7 +307,7 @@ export const SCENES = [
   },
   {
     "id": "join_puppy",
-    "grp": "1회차 6장 · 한밤 놀이공원",
+    "grp": "1장 6지역 · 한밤 놀이공원",
     "title": "짤랑 합류 — 공원 매표소",
     "when": {
       "join": "puppy"
@@ -315,7 +315,7 @@ export const SCENES = [
   },
   {
     "id": "br_p06_park_entry",
-    "grp": "1회차 6장 · 한밤 놀이공원",
+    "grp": "1장 6지역 · 한밤 놀이공원",
     "title": "다시 켜진 불빛",
     "when": {
       "cycle": 1,
@@ -325,7 +325,7 @@ export const SCENES = [
   },
   {
     "id": "confession",
-    "grp": "1회차 6장 · 한밤 놀이공원",
+    "grp": "1장 6지역 · 한밤 놀이공원",
     "title": "둘만의 약속",
     "when": {
       "cycle": 1,
@@ -335,7 +335,7 @@ export const SCENES = [
   },
   {
     "id": "br_p06_empty_costume",
-    "grp": "1회차 6장 · 한밤 놀이공원",
+    "grp": "1장 6지역 · 한밤 놀이공원",
     "title": "중심 광장",
     "when": {
       "cycle": 1,
@@ -345,7 +345,7 @@ export const SCENES = [
   },
   {
     "id": "ending1",
-    "grp": "1회차 6장 · 한밤 놀이공원",
+    "grp": "1장 6지역 · 한밤 놀이공원",
     "title": "빈 탈 — 우리가 해냈다",
     "when": {
       "cycle": 1,
@@ -654,11 +654,11 @@ const NATIVE_QUEST_METRIC = {
   gateGain: n=>`게이트로 병력 ${n}명 이상 늘리기`,
   teamBossShare: n=>`대장·지원·특수병의 우두머리 피해 기여도 ${Math.round(n*100)}% 이상`,
 };
-const NATIVE_QUEST_CAUSE={prop:'장애물 충돌',bomb:'폭발 좀비',drum:'드럼통 폭발',fire:'불',mole:'땅굴 공격',mine:'지뢰'};
+const NATIVE_QUEST_CAUSE={saw:'톱날',prop:'장애물 충돌',bomb:'폭발 좀비',drum:'드럼통 폭발',fire:'불',mole:'땅굴 공격',mine:'지뢰'};
 export const QUEST_TEXT = {
   metric: q=>NATIVE_QUEST_METRIC[q.key](q.n),
   loss: q=>`${q.causes.map(c=>NATIVE_QUEST_CAUSE[c]).join(' · ')}로 병력을 잃지 않고 이기기`,
-  bossLoss: q=>`우두머리 일반 공격·충돌로 잃은 병력을 최대 병력의 ${Math.round(q.pct*100)}% 이하로 제한`, 
+  bossLoss: q=>`우두머리에게 잃는 병력을 최대의 ${Math.round(q.pct*100)}% 이하로`,
   kills: (q) => `좀비 ${q.n}마리 이상 처치하고 이기기`,
   kill: (q) => `${QUEST_SRC[q.key]}로 좀비 ${q.n}마리`,
   safe: (q) => `${q.causes.map((c) => QUEST_CAUSE[c]).join(' · ')}에 한 명도 잃지 않고 이기기`,

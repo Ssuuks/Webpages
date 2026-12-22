@@ -292,7 +292,8 @@ export function createMatesView(ctx) {
   function renderRadio() {
     const d = D();
     document.getElementById('pCoins').textContent = ctx.compact(d.coins);
-    document.getElementById('pParts').textContent = `부품 ${ko(d.parts)}`;
+    document.getElementById('pParts').textContent = ko(d.parts);
+    document.getElementById('pParts').setAttribute('aria-label', `부품 ${ko(d.parts)}`);
     const radioIds = radioMemberIds(d);
     if (!radioIds.includes(radioView)) radioView = radioIds.find(x => joined(d,x)) || radioIds[0];
     const id = radioView, M = MATES[id], m = mateOf(d, id);
@@ -348,11 +349,11 @@ export function createMatesView(ctx) {
     call.textContent = '';
     const row = el('div', 'row');
     const one = el('button', 'btn' + (d.parts >= CALL.parts ? ' glow' : ''));
-    one.innerHTML = `호출하기 · 부품 ${CALL.parts}`;
+    one.innerHTML = `<span class="lines">호출하기<small>부품 ${CALL.parts}</small></span>`;
     one.disabled = busy || d.parts < CALL.parts;
     one.addEventListener('click', () => doCall(1));
     const ten = el('button', 'btn');
-    ten.innerHTML = `10번 호출 · 부품 ${CALL.parts * 10}`;
+    ten.innerHTML = `<span class="lines">10번 호출<small>부품 ${CALL.parts * 10}</small></span>`;
     ten.disabled = busy || d.parts < CALL.parts * 10;
     ten.addEventListener('click', () => doCall(10));
     row.append(one, ten);
@@ -360,15 +361,15 @@ export function createMatesView(ctx) {
     const pk = el('button', 'btn');
     pk.style.cssText = 'width:100%;margin-top:8px';
     const pl = packLeft(d);
-    pk.innerHTML = `부품 꾸러미 +${CALL.pack.parts} · <span class="coinchip">${ko(CALL.pack.coins)}</span> <small>(이번 출격 ${pl}/${CALL.pack.per})</small>`;
+    pk.innerHTML = `<span class="lines">부품 꾸러미 +${CALL.pack.parts}<small><span class="coinchip">${ko(CALL.pack.coins)}</span> · 남은 구매 ${pl}/${CALL.pack.per}</small></span>`;
     pk.disabled = busy || pl <= 0 || d.coins < CALL.pack.coins;
     pk.addEventListener('click', () => { send(ctx.roster, { type: 'buy-pack' }, renderRadio).then((r) => { if (!r.ok) return; ctx.sfx.buy(); done(); renderRadio(); }); });
     call.appendChild(pk);
     const odds = el('p', 'muted');
     const pct = (callOdds(d) * 100).toFixed(1);
     const pity = pityOf(d);
-    odds.textContent = `호출 하나: 동료 ${radioIds.length}명 가운데 하나(각 ${pct}%)의 신호 ${CALL.sig}. ${pity}번째 호출마다 원하는 동료에게 줄 '고르는 신호' ${CALL.pick} — 지금 ${d.call.pity}/${pity}. ` +
-      `5성이 된 동료의 신호는 공명으로 가요. 신호는 원정에서 더 많이 와요(보스마다 덱 동료 하나 · 대왕마다 덱 전원 · 처음 닿는 바퀴마다 고르는 신호 ${CALL.pick}). 부품은 원정 보스 · 2회차 대왕 첫 격파에서도 얻어요.`;
+    odds.textContent = `호출하면 동료 신호 ${CALL.sig}개 · 동료마다 ${pct}%\n` +
+      `고르는 신호까지 ${pity - d.call.pity}번 · 원정에서도 얻어요`;
     call.appendChild(odds);
     renderSend();
   }

@@ -101,7 +101,7 @@ location: "마을 광장"
 cast: ["narr","click"]
 purpose: "우리 동네 좋다"
 conflictActionDecision: ["상황 또는 실제 사건 확인","우리 동네 좋다","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"광장으로 나온 딸깍이 길을 따라 걸으며 주민들에게 손을 흔든다. 한 주민이 천을 널고 다른 주민이 빈 의자를 닦는다."},{"who":"click","text":"여기 완전 살기 좋다! 저기 뭐 만드는 데야? 밥은 어디서 먹어?"},{"who":"narr","text":"지휘관이 식당 쪽을 가리킨다."},{"who":"click","text":"아, 가자 가자! 나 여기 친구부터 사귀어야겠어."},{"who":"narr","text":"잠시 후 딸깍은 모르는 주민 옆에 앉아 빵을 반으로 나눈다."},{"who":"click","text":"이거 맛있지 않아요? 내일도 여기서 봐요!"}]
+lines: [{"who":"narr","text":"광장으로 나온 딸깍이 주민들에게 손을 흔들었다. 한 주민이 천을 널고 다른 주민이 빈 의자를 닦았다."},{"who":"click","text":"여기 완전 살기 좋다! 저기 뭐 만드는 데야? 밥은 어디서 먹어?"},{"who":"narr","text":"지휘관이 식당 쪽을 가리킨다."},{"who":"click","text":"아, 가자 가자! 나 여기 친구부터 사귀어야겠어."},{"who":"narr","text":"잠시 뒤 딸깍은 모르는 주민 옆에 앉아 빵을 반으로 나눴다."},{"who":"click","text":"이거 맛있지 않아요? 내일도 여기서 봐요!"}]
 cue: "A1 첫 생활 컷/밝은 미소; 기존 광장 배경"
 estimatedReadingSeconds: 25
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -929,7 +929,7 @@ location: "무전탑"
 cast: ["penguin","click","narr"]
 purpose: "방송과 무전"
 conflictActionDecision: ["상대의 생활 행동","외부 통신과 주민 방송의 분업","함께할 방법을 찾거나 요청 수용"]
-lines: [{"who":"penguin","text":"지휘관님! 외부 통신 들어왔어요."},{"who":"click","text":"아, 그럼 내 쪽은 잠깐 끌게."},{"who":"narr","text":"방울이 외부 무전을 마친 뒤 딸깍 쪽에 고개를 끄덕인다."},{"who":"click","text":"이제 우리 저녁 행사 공지해도 돼?"},{"who":"penguin","text":"네! 저도 같이 들을래요."},{"who":"click","text":"그럼 너 신청곡 먼저 받아 줄게!"}]
+lines: [{"who":"penguin","text":"지휘관님! 외부 통신 들어왔어요."},{"who":"click","text":"아, 그럼 내 쪽은 잠깐 끌게."},{"who":"narr","text":"방울이 외부 무전을 마치고 딸깍 쪽에 고개를 끄덕였다."},{"who":"click","text":"이제 우리 저녁 행사 공지해도 돼?"},{"who":"penguin","text":"네! 저도 같이 들을래요."},{"who":"click","text":"그럼 너 신청곡 먼저 받아 줄게!"}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 15
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."

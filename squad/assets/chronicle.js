@@ -175,7 +175,7 @@ export function lastLine(d) {
 /* ---------- 장 끝 보상 띠 ---------- */
 export function bandOf(sc) {
   const items = (BAND_ITEMS[sc.n] || []).map((id) => ({ id, ...UNLOCK_ITEMS[id] })).filter((it) => !it.soon);
-  return { n: sc.n, title: sc.n >= 6 ? '2회차 엔딩 — 전부 열렸어요' : `2회차 ${sc.n}장 끝 — 이제 열려 있어요`, items };
+  return { n: sc.n, title: sc.n >= 6 ? '2장 엔딩 — 전부 열렸어요' : `2장 ${sc.n}지역 끝 — 이제 열려 있어요`, items };
 }
 
 /* ---------- 레벨 카드 한 줄 — 장의 첫 레벨(1회차 · 2회차) ---------- */

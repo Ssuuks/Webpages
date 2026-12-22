@@ -43,12 +43,12 @@ with sync_playwright() as pw:
       await owner('M01',{type:'select-cycle',cycle:2});
       const earlyCard={15:'c02p01_roadblock',16:'c02p02_relay',26:'c02p03_approach'};
       for(let L=1;L<=89;L++){
-        if([1,15,16,26,40,41,55,70,71].includes(L))await drain({kind:'card',cycle:2,L},'card-'+L);
+        if([1,15,16,26,40,41,55,56,70,71].includes(L))await drain({kind:'card',cycle:2,L},'card-'+L);
         if(earlyCard[L]&&!a.game().scene.history['narrative-scene:'+earlyCard[L]]?.skipped)
           throw Error('Missing authored card before sortie '+L);
         await win(2,L);
-        if([15,25,40,55,70].includes(L))await drain({kind:'after',safeVillage:true},'return-'+L);
-        const reaction={15:'br_eutteum_progress_c2_01',25:'br_eutteum_progress_c2_02',55:'br_eutteum_progress_c2_05',70:'br_eutteum_progress_c2_03'}[L];
+        if([5,10,15,18,20,25,28,30,35,40,45,48,50,55,60,65,70,72,75,80,85].includes(L)){await drain({kind:'after',safeVillage:true},'return-'+L);await drain({kind:'event',event:'town-visit'},'town-'+L);}
+        const reaction={20:'br_eutteum_progress_c2_01',30:'br_eutteum_progress_c2_02',45:'br_eutteum_progress_c2_04',60:'br_eutteum_progress_c2_05',75:'br_eutteum_progress_c2_03',80:'c02p05_research'}[L];
         if(reaction&&!a.game().scene.history['narrative-scene:'+reaction]?.skipped)
           throw Error('Missing regional research reaction after stage '+L);
       }
