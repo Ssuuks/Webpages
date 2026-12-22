@@ -12,6 +12,7 @@ import { SCENE_ART, SCENE_CUTS, sceneBackground } from './settlementart.js';
 import { worldOf } from './c1.js';
 import { parseVNJSON } from './catalog/narrative-data.js';
 import { mountVN } from './vn-player.js';
+import { cueAt } from './story-bgm.js';
 import {JOIN_ART, JOIN_SCENE_MOTION} from './join-art.js';
 
 const $ = (id) => document.getElementById(id);
@@ -195,6 +196,8 @@ export function createStoryView(ctx) {
     const dots = $('storyDots');
     dots.textContent = lines.length <= 14 ? lines.map((_, k) => (k === i ? '●' : '○')).join('') : `${i + 1} / ${lines.length}`;
     $('storyNext').textContent = i >= lines.length - 1 ? (back && !cur.replay ? '탭해서 마을로' : '탭해서 닫아요') : '탭해서 넘겨요 ▶';
+    const cue = cueAt(sc, lines, i);
+    if (cue) ctx.bgm?.(cue);
     syncPilot();
   }
   function renderBand() {
@@ -288,6 +291,7 @@ export function createStoryView(ctx) {
     root().hidden=true;
     cur=null;
     after=null;
+    ctx.bgm?.(null);
     missing=null;
     retry=null;
     queue=[];
@@ -356,6 +360,7 @@ export function createStoryView(ctx) {
     root().hidden = true;
     cur = null;
     retry = null;
+    ctx.bgm?.(null);
     $('storySkip').hidden = false;
     const fn = after;
     const arrived = firstRecall;

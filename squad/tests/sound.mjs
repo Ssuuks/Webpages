@@ -129,3 +129,29 @@ test('그리기: 빛 효과는 고사양에서만, 파워업 빛기둥·보스 �
   assert.match(src, /if \(!reduce\) \{\n      ctx\.fillStyle = '#E8384F';/, '경고 띠의 붉은 숨');
   assert.match(src, /\} else if \(bossDeath && !reduce\) \{/, '빛살');
 });
+
+test('서사곡: 지정한 장면과 대사 지점이 실제로 있고, 곡이 모두 있다', async () => {
+  const { PICK, CUES, cueAt, autoCue, sceneKey } = await import('../assets/story-bgm.js');
+  const { productNarrativeDefinitions } = await import('../assets/catalog/narrative-product.js');
+  const { C02_PREVIEW_REGIONS } = await import('../assets/catalog/c02-vn.generated.js');
+  const scenes = new Map([
+    ...productNarrativeDefinitions().filter((x) => x.data.frames).map((x) => [sceneKey(x.id), x.data.frames]),
+    ...C02_PREVIEW_REGIONS.flatMap((r) => r.scenes).map((s) => [s.id, s.frames]),
+  ]);
+  for (const c of CUES) assert.ok(SONGS[c] && tuneOf('story:' + c), c);
+  for (const [id, pick] of Object.entries(PICK)) {
+    const lines = scenes.get(id);
+    assert.ok(lines, `장면 ${id}`);
+    for (const [from, c] of typeof pick === 'string' ? [['', pick]] : pick) {
+      assert.ok(CUES.includes(c), `${id} ${c}`);
+      assert.ok(!from || lines.some((ln) => ln.text.includes(from)), `${id}: '${from}'`);
+    }
+  }
+  for (const [id, lines] of scenes) {
+    const c = cueAt({ id }, lines, 0);
+    assert.ok(lines.length < 2 ? c === null : CUES.includes(c), `${id} ${c}`);
+    assert.ok(CUES.includes(autoCue(lines)));
+  }
+  assert.equal(cueAt({ id: 'x', excerpt: true }, [{ text: 'a' }, { text: 'b' }], 0), null);
+  assert.equal(cueAt({ id: 'x', bgm: 'sad' }, [{ text: 'a' }, { text: 'b', bgm: 'tense' }], 1), 'tense');
+});
