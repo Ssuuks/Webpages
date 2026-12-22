@@ -1581,7 +1581,9 @@ function openJoin(id, {storyReady=false} = {}) {
     onReveal:()=> $('joinConfirm').focus({preventScroll:true}),
     onPlay:()=> $('joinSkip').focus({preventScroll:true})});
   joinPresentation.start();
-  sfx.join();
+  // 합류 곡(updateMusic)이 흐른다. 음악을 껐으면 짧은 신호음만
+  updateMusic();
+  if (!data.set.music) sfx.join();
   return true;
 }
 /* 합류 전신이 아직 연결되지 않은 동료: 정산 화면과 같은 제품 연결 포즈를 쓰고, 없을 때만 얼굴 도트 */
@@ -1617,6 +1619,7 @@ async function confirmJoin() {
   }
   joinPresentation?.destroy(); joinPresentation=null;
   el.hidden = true;
+  updateMusic();
   $('joinFace').replaceChildren();
   $('joinDetails').replaceChildren();
   const after = joinAfter;
@@ -2179,14 +2182,14 @@ const NEW_THING = {
   2: '새로 나와요: ×2 게이트, 쏴서 올리는 마이너스 게이트, 뭉치 대장과 함께 출격',
   3: '새로 나와요: 바리케이드',
   4: '새로 나와요: 보급 상자, 질주 좀비',
-  5: '새로 나와요: 독침 좀비, 보스 앞 몰이(양옆에서도 와요), 철창 속 의무병',
+  5: '새로 나와요: 독침 좀비, 보스 앞 몰이(양옆에서도 와요)',
   6: '새로 나와요: 톱날',
   7: '새로 나와요: 거구 좀비',
-  9: '새로 나와요: 저격수, 금색 특수병 게이트',
-  10: '새로 나와요: 세 갈래 게이트, ×3',
-  13: '새로 나와요: 로켓병',
+  10: '새로 나와요: 세 갈래 게이트, ×3, 철창 속 의무병, 금색 특수병 게이트',
   17: '새로 나와요: ÷2 게이트',
   16: '새로 나와요: 오염 좀비 — 쓰러진 자리의 보라 웅덩이를 피하세요',
+  25: '새로 나와요: 저격수',
+  31: '새로 나와요: 로켓병',
   36: '새로 나와요: 분열 좀비 — 쓰러지면 둘로 갈라져요',
 };
 let startToken = 0;     // 카드가 떠 있는 동안 다른 레벨을 누르면 앞의 예약은 버린다
@@ -5307,10 +5310,11 @@ function updateMusic() {
   const bi = Math.max(0, BIOMES.indexOf(campaignBiome(L,(s?.endless||s?.mode==='raid')&&mode!=='card'?1:runCycle)));
   const bossOn = mode !== 'card' && s && s.boss && s.boss.hp > 0;
   let want = mode === 'card' || inRun ? (bossOn ? `boss:${bi}:${s?.battleTag??(mode==='card'&&runCycle===2?c02StageTag(L).tag:tagOf(L).tag)}` : `run:${bi}`) : 'title';
+  if (!$('scrJoin').hidden) { want = 'join'; if (music.setTempo) music.setTempo(1); }
   if (storyCue) { want = `story:${storyCue}`; if (music.setTempo) music.setTempo(1); }
   if (music.current !== want) music.play(want);
   if (!inRun && music.setTempo) music.setTempo(1);   // 89절: 판 밖 곡은 제 빠르기
-  music.setMuffled(!storyCue && (mode === 'pause' || mode === 'pick' || fromRun));   // 멈춘 동안은 먹먹하게(끊지 않는다)
+  music.setMuffled(!storyCue && $('scrJoin').hidden && (mode === 'pause' || mode === 'pick' || fromRun));   // 멈춘 동안은 먹먹하게(끊지 않는다)
 }
 /* 음악의 세기를 판에 맞춘다(프레임마다 — 음악은 마디마다 따라온다): 달리기는 무기 단계·병력·가까운 좀비 수, 보스전은 등급·남은 체력·분노.
    보스 체력이 75·50·25%를 지날 때의 깨지는 소리도 여기서(시뮬레이션에는 그 이벤트가 없다 — 소리만) */

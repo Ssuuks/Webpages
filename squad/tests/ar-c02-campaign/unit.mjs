@@ -7,7 +7,7 @@ import {prepareC02CampaignLevel,c02StageAt} from '../../assets/mode/c02-campaign
 import {createCampaignSession,mainStoryLevel,projectCampaignStage} from '../../assets/battle/campaign-session.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {newCampaignDisplay} from '../../assets/battle/campaign-view.js';
-import {prepareLevel} from '../../assets/core.js';
+import {prepareDonorLevel,prepareLevel} from '../../assets/core.js';
 
 test('C02 independent region indices and a separate final boss',()=>{
   assert.equal(C02_LEVELS,90);
@@ -29,7 +29,7 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
   const content=await createProductBattleContent();
   for(let L=1;L<=C02_LEVELS;L++){
     const profile=c02StageAt(L), level=prepareC02CampaignLevel(L);
-    const donor=mainStoryLevel(prepareLevel(profile.sourceLevel,1));
+    const donor=mainStoryLevel(prepareDonorLevel(profile.sourceLevel));
     if(!c02BalanceIds.includes(profile.id)&&!C02_MAP_TYPES[profile.id]){
       assert.deepEqual(level.foes,donor.foes);
       assert.deepEqual(level.rows,donor.rows);

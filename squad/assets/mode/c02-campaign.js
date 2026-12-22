@@ -2,7 +2,7 @@
 import {C02_REGIONS,C02_LEVELS,C02_FINAL_BOSS} from '../c02.js';
 export {C02_LEVELS};
 import {chapterStageCandidates} from './chapter-stages.js';
-import {prepareLevel,levelTag,levelTagInfo} from '../core.js';
+import {prepareDonorLevel,levelTag,levelTagInfo} from '../core.js';
 import {mainStoryLevel} from '../battle/campaign-session.js';
 import {tuneC02Stage,C02_MAP_TYPES} from './c02-balance.js';
 import {mapRecipe,buildMap} from './map-types.js';
@@ -19,7 +19,7 @@ export function c02StageTag(L){
   return levelTagInfo(p.bossId==='bboss:'+p.mapId||donor==='super'?'hard':donor);
 }
 
-export function prepareC02CampaignLevel(L,{prepareDonor=prepareLevel}={}){
+export function prepareC02CampaignLevel(L,{prepareDonor=prepareDonorLevel}={}){
   const profile=c02StageAt(L);
   if(!profile)throw new RangeError('Unknown C02 stage: '+L);
   if(profile.status!=='candidate'||!profile.bossId)throw new RangeError('마지막 퍼레이드 차 전투 준비 중');

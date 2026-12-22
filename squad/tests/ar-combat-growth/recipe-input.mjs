@@ -80,7 +80,7 @@ test('moveSupply pulls one authored supply gate row forward on a story anchor; v
   assert.deepEqual(r.level.rows.map(({z,...x})=>x),base.rows.map(({z,...x})=>x),'gate values and kinds unchanged');
   for (const k of ['foes','marks','arenaZ','bossHp','par']) assert.deepEqual(r.level[k],base[k]);
   assert.equal(r.exportProblem,null);
-  assert.equal(r.candidateId,'4e76315f','same road as the approved L15 route');
+  assert.equal(r.candidateId,'54dbaf1a','same road as the approved L15 route');
   assert.throws(()=>buildStageRecipes(plan(row(15,'T0',{},{route:{moveSupply:{from:308,z:320}}}))),/forward/);
   assert.throws(()=>buildStageRecipes(plan(row(15,'T0',{},{route:{moveSupply:{from:308,z:170}}}))),/after the previous gate row/);
   assert.throws(()=>buildStageRecipes(plan(row(15,'T0',{},{route:{moveSupply:{from:308,z:230.5}}}))),/integer/);

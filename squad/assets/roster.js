@@ -14,7 +14,7 @@ import { MATES_DATA, progressOnlyJoin } from './catalog/roster-legacy-data.js';
 export const SP_LV_MAX = 3;
 export const UNITS = {
   medic: {
-    name: '의무병', unlock: 5, color: '#FF8FB8',
+    name: '의무병', unlock: 10, color: '#FF8FB8',
     line: '다친 병사를 일으켜 세워요',
     desc: '좀비·벽·독침·톱날·보스에게 잃은 병사의 60%가 몇 초 만에 다시 일어나요(분대 숫자 옆 초록 +N이 돌아올 병사)',
     tip: '의무병 합류! 잃은 병사 일부가 다시 일어나요',
@@ -24,7 +24,7 @@ export const UNITS = {
     up: (lv) => `잃은 병사의 ${pc(unitVal('medic', 'share', lv))}%를 되살려요`,
   },
   sniper: {
-    name: '저격수', unlock: 9, color: '#4FD1C5',
+    name: '저격수', unlock: 25, color: '#4FD1C5',
     line: '서 있는 칸과 상관없이 멀리 있는 강적부터',
     desc: '1.2초마다 독침 좀비·거구를 먼저 저격해요. 보스전에서는 보스를 쏴요',
     tip: '저격수 합류! 독침 좀비와 거구를 먼저 노려요',
@@ -34,7 +34,7 @@ export const UNITS = {
     up: (lv) => `${unitVal('sniper', 'every', lv)}초마다 저격(위력 ${pc(unitVal('sniper', 'dmg', lv))}%)`,
   },
   rocket: {
-    name: '로켓병', unlock: 13, color: '#FFB347',
+    name: '로켓병', unlock: 31, color: '#FFB347',
     line: '뭉친 좀비에 펑!',
     desc: '2.4초마다 가장 큰 무리나 앞을 막은 벽에 범위 로켓을 쏴요',
     tip: '로켓병 합류! 몰려온 좀비 떼를 한 번에 날려요',
