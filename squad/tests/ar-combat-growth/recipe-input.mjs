@@ -86,14 +86,14 @@ test('moveSupply pulls one authored supply gate row forward on a story anchor; v
   assert.throws(()=>buildStageRecipes(plan(row(15,'T0',{},{route:{moveSupply:{z:230}}}))),/integer/);
   assert.throws(()=>buildStageRecipes(plan(row(15,'T0',{},{route:{moveSupply:{from:308,z:230,value:9}}}))),/unknown field value/);
 });
-test('P02 joins the V3 campaign tool: L16–35 accepted, named encounters and the king are anchors, L36 refused',()=>{
+test('P02 joins the V3 campaign tool: L16–115 accepted, named encounters and every king are anchors, L116 refused',()=>{
   const r=buildStageRecipes(plan(row(18,'T0',{},{route:{moveSupply:{from:386,z:312}}}))).rows[0];
   assert.deepEqual(r.level.rows.map(x=>x.z),[64,160,212,288,312,560]);
   assert.deepEqual(r.level.foes,prepareLevel(18).foes);
   assert.equal(r.candidateId,STAGE_ROUTES['1:18'].candidate);
-  for (const L of [20,25,30,35]) assert.throws(()=>buildStageRecipes(plan(row(L,'T1',{foeCount:20,density:.3}))),/story\/tutorial anchor/,'L'+L);
+  for (const L of [20,25,30,35,45,55,95,115]) assert.throws(()=>buildStageRecipes(plan(row(L,'T1',{foeCount:20,density:.3}))),/story\/tutorial anchor/,'L'+L);
   assert.equal(buildStageRecipes(plan(row(22,'T1',{foeCount:30,density:.3}))).rows[0].stageId,22);
-  assert.throws(()=>buildStageRecipes(plan(row(36))),/stageId 1–35/);
+  assert.throws(()=>buildStageRecipes(plan(row(116))),/stageId 1–115/);
   assert.equal(standardFormations(27).length,3);
 });
 test('approved routes: committed data equals the plan export, bases are current and the product reads them only where scoped',()=>{

@@ -4,7 +4,7 @@
 import {readFile, writeFile} from 'node:fs/promises';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {START_N, expectAt, prepareLevel, upgCap} from '../assets/core.js';
-import {GROWTH_V3_CAMPAIGN_END, c1BossDef, isC1NamedEncounter, worldEnd} from '../assets/c1.js';
+import {C1_LEVELS, c1BossDef, isC1NamedEncounter, isWorldEnd} from '../assets/c1.js';
 import {heroCap} from '../assets/roster.js';
 import {createProductBattleContent} from '../assets/battle/product.js';
 import {STAGE_ROUTE_KEYS, STAGE_ROUTE_SCOPES, mainStoryLevel, stageRouteApprovalId, stageRouteFingerprint, stageRouteKey} from '../assets/battle/campaign-session.js';
@@ -12,9 +12,9 @@ import {STAGE_ROUTES} from '../assets/battle/stage-routes.js';
 import {compareTrial, makeCandidate, runTrial} from './combat-growth-sim.mjs';
 
 export const ROUTES_FILE = fileURLToPath(new URL('../assets/battle/stage-routes.js', import.meta.url));
-const MAX_STAGE = GROWTH_V3_CAMPAIGN_END;
+const MAX_STAGE = C1_LEVELS;
 // Story/tutorial anchors: the L1–3 tutorial, every named encounter and every region's king (P01: 1,2,3,5,10,15 · P02: 20,25,30,35).
-const protectedStages = new Set(Array.from({length:MAX_STAGE},(_,i)=>i+1).filter(L=>L<=3||isC1NamedEncounter(L)||L===worldEnd(0)||L===worldEnd(1)));
+const protectedStages = new Set(Array.from({length:MAX_STAGE},(_,i)=>i+1).filter(L=>L<=3||isC1NamedEncounter(L)||isWorldEnd(L)));
 const types = new Set(['T0','T1','T2','T3','T4','T5']);
 const trapKeys = ['saws','mines','rocks','fires'];
 const isRecord = x => x !== null && typeof x === 'object' && !Array.isArray(x);

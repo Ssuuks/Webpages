@@ -1,4 +1,4 @@
-import {c02AmmoUnlocked} from './c02.js';
+import {C02_LEVELS, c02AmmoUnlocked} from './c02.js';
 /* C1 지역 배치(BT-C, 2026-12-14 사용자 결정 — lore/SCENARIO.md): 1회차는 6지역 115판.
    P01 모래 고개 15판, P02~P06(눈보라 기지 · 무너진 도시 · 버섯 숲 · 용암 협곡 · 한밤 놀이공원) 20판씩.
    전역 레벨 L(1~115)은 그대로 난이도 순서다. 지역 끝은 대왕(매우 어려움), 지역 안 5의 배수는 정예(어려움).
@@ -69,8 +69,9 @@ export const midBossOf = (biome) => { const row = C1_BOSS_ROWS.find(([named]) =>
 /* 1회차 P01을 깼다(정착 · 최초 마을) — 1회차 진행 maxL로 */
 export const P01_END = C1_WORLDS[0];
 export const settledBy = (maxL) => (maxL | 0) > P01_END;
-/* 전투 성장 V3를 쓰는 1회차 캠페인 끝 레벨(P01~P02, L1~35 — CD-BAL 6, 2026-12-20). 이후 지역은 기존 전투 규칙 */
-export const GROWTH_V3_CAMPAIGN_END = worldEnd(1);
+/* 전투 성장 V3를 쓰는 본편 판: 1장(C01) · 2장(C02) 전체 — 2026-12-22 사용자 결정(앞서 1장 L1~35만). 출격 결정과 런타임 검증이 같은 표를 읽는다 */
+export const GROWTH_V3_CAMPAIGN_END = Object.freeze({1: C1_LEVELS, 2: C02_LEVELS});
+export const growthV3Stage = (L, cycle = 1) => Number.isSafeInteger(L) && L >= 1 && L <= (GROWTH_V3_CAMPAIGN_END[cycle] ?? 0);
 /* 1회차 방어 행렬 k(1~12)의 경보가 오는 레벨: 이 레벨을 처음 깨면(첫 경보 = P02 L5 승리 뒤). 마지막(대왕 행렬)은 P06 L15 */
 export const RAID_AT = Object.freeze([20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 105, 110]);
 

@@ -3,7 +3,7 @@
 // Owns clock/phase/epoch, rng streams, domain ids, registry/tombstones, deferred/pendingFacts, stats and the L2 handle.
 // Domain modules (BS/BA/BE/BF/BD) never import each other; BR calls them in order with one ctx. Not wired into the
 // product: core.js/step.js/state.js (B01~05) are untouched until E07.
-import { GROWTH_V3_CAMPAIGN_END } from '../c1.js';
+import { growthV3Stage } from '../c1.js';
 import { DT, ValidationError, requireUint32 } from '../kernel/contracts.js';
 import { EDGE, ROAD } from './geometry.js';
 import { hash } from '../kernel/hash.js';
@@ -18,7 +18,7 @@ import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
 
-import { createGrowth, crossedTroopPromotion, troopPromotionTier, distanceMm, growthFacts, growthPace, heroGrowthRole, growthStep, nextGrowthSegment } from './growth.js';
+import { createGrowth, crossedTroopPromotion, troopPromotionTier, distanceMm, crowdBonusPct, growthFacts, growthPace, heroGrowthRole, growthStep, nextGrowthSegment } from './growth.js';
 
 export const BATTLE_STATE_VERSION = 6;
 const PRE_GROWTH_STATE_VERSION = 5;
@@ -152,7 +152,7 @@ function admitArenaShapes(s, content, field, z, fd) {
 /** StageSpec (config.stage and beginSegment{stage}): sorted rows/foes/props, gate cells, window, speed, arenaZ. */
 function admitStage(s, content, f) {
   if (!s || typeof s !== 'object') bad(f, 'object required');
-  for (const k of Object.keys(s)) if (!['speed', 'rows', 'foes', 'props', 'window', 'arenaZ', 'walls', 'pads', 'winds', 'zones', 'recoveryFloor', 'star3Troops'].includes(k)) bad(f + '.' + k, 'unknown');
+  for (const k of Object.keys(s)) if (!['speed', 'rows', 'foes', 'props', 'window', 'arenaZ', 'walls', 'pads', 'winds', 'zones', 'recoveryFloor', 'referenceTroops', 'star3Troops'].includes(k)) bad(f + '.' + k, 'unknown');
   if (!(s.speed >= 0) || !Number.isFinite(s.speed)) bad(f + '.speed', 'nonnegative');
   const sorted = (list, g) => { if (!Array.isArray(list)) bad(g, 'array'); list.forEach((x, i) => { if (!x || !Number.isFinite(x.z) || (i && x.z < list[i - 1].z)) bad(g, 'sorted by z'); }); };
   sorted(s.rows, f + '.rows'); sorted(s.foes, f + '.foes'); sorted(s.props, f + '.props');
@@ -187,6 +187,7 @@ function admitStage(s, content, f) {
   if (!s.window || !(s.window.ahead >= 0) || !(s.window.back >= 0)) bad(f + '.window', 'ahead/back >= 0');
   if (s.arenaZ !== undefined && !Number.isFinite(s.arenaZ)) bad(f + '.arenaZ', 'finite');
   if(s.recoveryFloor!==undefined&&(!Number.isSafeInteger(s.recoveryFloor)||s.recoveryFloor<1))bad(f+'.recoveryFloor','positive integer');
+  if(s.referenceTroops!==undefined&&(!Number.isSafeInteger(s.referenceTroops)||s.referenceTroops<1))bad(f+'.referenceTroops','positive integer');
   if(s.star3Troops!==undefined&&(!Number.isSafeInteger(s.star3Troops)||s.star3Troops<1||s.star3Troops>MAX_MAGNITUDE))bad(f+'.star3Troops','positive safe stage reference');
   admitStageShapes(s,content,f);
   return s;
@@ -207,6 +208,7 @@ function admitConfig(c, content) {
   defOf(content, sq.weapon, 'bweapon');
   const s = admitStage(c.stage, content, 'config.stage');
   if(s.recoveryFloor>sq.nMax)bad('config.stage.recoveryFloor','exceeds troop cap');
+  if(s.referenceTroops>sq.nMax)bad('config.stage.referenceTroops','exceeds troop cap');
   admitInitialShapes(s,content,'config.stage',0);
   const m = c.mode;
   if (!m || !['boss', 'distance', 'none'].includes(m.win) || (m.win === 'distance' && !Number.isFinite(m.endZ))) bad('config.mode', 'win boss|distance(endZ)|none');
@@ -244,8 +246,10 @@ function admitConfig(c, content) {
   if (l.referenceTroops === undefined && ids.some(id => kitActions(kitForMode(defOf(content, id, id.split(':')[0]), l.kitMode)).some(usesReferenceTroops))) bad('config.loadout.referenceTroops', 'required by ratio troop grant');
   if (m.growthV3 !== undefined && (!Number.isSafeInteger(m.growthV3) || m.growthV3 < 1 || m.growthV3 > 1000000 ||
     !(m.kind==='endless' && m.win==='none' ||
-      m.kind==='campaign' && m.win==='boss' && (m.cycle??1)===1 && Number.isSafeInteger(m.level) && m.level>=1 && m.level<=GROWTH_V3_CAMPAIGN_END)))
-    bad('config.mode.growthV3', 'P01–P02 campaign or endless pilot with fixed stage reference required');
+      m.kind==='campaign' && m.win==='boss' && growthV3Stage(m.level,m.cycle??1))))
+    bad('config.mode.growthV3', 'chapter 1–2 campaign or endless with fixed stage reference required');
+  if (m.bossReference !== undefined && (m.growthV3 === undefined || m.kind !== 'campaign' || !Number.isSafeInteger(m.bossReference) || m.bossReference < 1 || m.bossReference > 1000000))
+    bad('config.mode.bossReference', 'V3 campaign with positive integer boss reference troops');
   if (m.spitLead !== undefined && (m.spitLead!==true || !['campaign','endless'].includes(m.kind)))
     bad('config.mode.spitLead','new campaign and endless only');
   if (m.growthV3 !== undefined && l.hero) {
@@ -314,10 +318,12 @@ function runtime(cfg, content, st0, l20, ports) {
   const sqDef = initialSquad(cfg, content);
   // CD-BAL: V3 never makes foes/props/gates tankier than their authored values (GROWTH_ENCOUNTER_MAX). A stage whose reference is far above
   // its starting troops (P01 L13: 20 → 2,249) otherwise leaves the linear-N body ~9× weaker than legacy in its early fights.
+  // Boss HP and stagger read their own reference when the mode gives one (campaign: the troops that reach the boss); never below the road's.
+  const bossHpScale = () => cfg.mode.bossReference === undefined ? encounterHpScale : Math.max(encounterHpScale, BA.growthEncounterScale(content, cfg.mode.bossReference, defOf(content,cfg.squad,'bsquad').weapon));
   const encounterHpScale = cfg.mode.growthV3 === undefined ? 1 : Math.min(BA.GROWTH_ENCOUNTER_MAX, BA.growthEncounterScale(content, cfg.mode.growthV3, defOf(content,cfg.squad,'bsquad').weapon));
   const nsOf = id => id.slice(0, id.indexOf(':'));
   const ctx = {
-    get st() { return S.st; }, get l2() { return S.l2; }, cfg, content, sqDef, encounterHpScale,
+    get st() { return S.st; }, get l2() { return S.l2; }, cfg, content, sqDef, encounterHpScale, bossHpScale: bossHpScale(),
     /** Current segment StageSpec: config.stage until beginSegment{stage} replaces it (saved in field.stage). */
     get stage() { return S.st.field.stage ?? cfg.stage; },
     def: id => content.battle.require(nsOf(id), id).data,
@@ -416,7 +422,7 @@ function runtime(cfg, content, st0, l20, ports) {
       const m = modDef(a.mod);
       upsertMod(a.mod, 'skill', k.def, kitModLevel(a, ctx.kitLevel(k.def), m.maxLv), BA.kitDuration(a.duration ?? (d.duration || null) ?? m.duration ?? null, durationMul, 3600), m.uses ?? null);
       cues.push({ kind: 'modOn', mod: a.mod, owner: 'skill', src: k.def });
-    } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, kitTroopGrant(a, ctx.kitLevel(k.def), cfg.loadout.referenceTroops), 'skill', sqDef, pipe());
+    } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, kitTroopGrant(a, ctx.kitLevel(k.def), BA.troopReference(ctx)), 'skill', sqDef, pipe());
     else if (a.kind === 'fieldAction') {
       // The cast pre-check (fieldCheck) already admitted it; nothing changed between the check and here.
       const why = BF.fieldAction(ctx, a, false);
@@ -888,6 +894,7 @@ function runtime(cfg, content, st0, l20, ports) {
           if (cmd.stage === undefined) reject('stage-required');
           stage = clone(admitStage(cmd.stage, content, 'beginSegment.stage'));
           if(stage.recoveryFloor>sqDef.nMax)reject('recovery-floor-cap');
+          if(stage.referenceTroops>sqDef.nMax)reject('reference-troops-cap');
           if(sq.n<1)reject('segment-empty-squad');
           admitInitialShapes(stage,content,'beginSegment.stage',sq.z,true);
           windowCheck(stage);
@@ -985,6 +992,15 @@ function runtime(cfg, content, st0, l20, ports) {
   }
 
   // ---------- queries ----------
+  /** Live crowd bonus of the captain's kit (V3 only) and the troops its skill would add now — read-only display facts. */
+  function crowdNow() {
+    const crowd = cfg.mode.growthV3 !== undefined && S.st.forces.hero ? ctx.kit(S.st.forces.hero.def).crowd : null;
+    return crowd ? { pct: crowdBonusPct(crowd, S.st.squad.n, BA.troopReference(ctx)), max: crowd.bonusPct } : null;
+  }
+  function skillGain() {
+    const k = S.st.forces.hero, grant = k && kitActions(ctx.kit(k.def)).find(a => a.kind === 'grantTroops');
+    return grant ? BS.gainAmount(S.st.squad, kitTroopGrant(grant, ctx.kitLevel(k.def), BA.troopReference(ctx)), 'skill', sqDef, pipe()) : 0;
+  }
   function facts_() {
     const st = S.st, b = st.foes.boss, be = b && S.l2.body(b.l2);
     return deepFreeze({ tick: st.clock.tick, phase: st.clock.phase, epoch: st.clock.epoch, n: st.squad.n, specials: st.squad.sp.length,hookRejected:st.diagnostics.hookRejected,
@@ -1026,10 +1042,10 @@ function runtime(cfg, content, st0, l20, ports) {
     }),
     activeModifiers:()=>deepFreeze(clone(S.st.mods)),
     view: () => buildView(S.st, S.l2, content, sqDef.start,
-      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0, ctx.kit, ctx.stage.star3Troops, encounterHpScale, cfg.mode.growthV3!==undefined&&growthPace(cfg.mode.kind), cfg.mode.troopPromotion===true),
+      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0, ctx.kit, ctx.stage.star3Troops, ctx.bossHpScale, cfg.mode.growthV3!==undefined&&growthPace(cfg.mode.kind), cfg.mode.troopPromotion===true, crowdNow(), skillGain()),
     cues: () => freezeCues(cues),
     facts: () => facts_(),
-    growth: () => Object.freeze(growthFacts(S.st.growth, S.st.squad, S.st.forces.hero?.def, growthPace(cfg.mode.kind))),
+    growth: () => Object.freeze(growthFacts(S.st.growth, S.st.squad, S.st.forces.hero?.def, growthPace(cfg.mode.kind), crowdNow())),
     result: () => (TERMINAL.has(S.st.clock.phase) ? (result ??= buildResult()) : null),
     /** Tick-boundary checkpoint (§4.4/§10): not re-entrant, no unconsumed L2 event (else the session is blocked). */
     checkpoint: guard(() => {
@@ -1184,7 +1200,7 @@ function runtime(cfg, content, st0, l20, ports) {
       }
     }
     // stage cursors (BF / BE)
-    if (st.field.stage !== null) {admitStage(st.field.stage, content, 'checkpoint.field.stage');need(!(st.field.stage.recoveryFloor>sqDef.nMax),'field.stage.recoveryFloor','exceeds troop cap');}
+    if (st.field.stage !== null) {admitStage(st.field.stage, content, 'checkpoint.field.stage');need(!(st.field.stage.recoveryFloor>sqDef.nMax),'field.stage.recoveryFloor','exceeds troop cap');need(!(st.field.stage.referenceTroops>sqDef.nMax),'field.stage.referenceTroops','exceeds troop cap');}
     int(st.field.row, 0, ctx.stage.rows.length, 'field.row'); int(st.field.propNext, 0, ctx.stage.props.length, 'field.propNext'); int(st.foes.next, 0, ctx.stage.foes.length, 'foes.next');
     int(st.field.gateNext, 0, ctx.stage.rows.length, 'field.gateNext'); int(st.field.zoneNext, 0, (ctx.stage.zones ?? []).length, 'field.zoneNext');
     need(Number.isFinite(st.field.t0) && st.field.t0 >= 0 && st.field.t0 <= c.t + 1e-9, 'field.t0', 'segment start time');
@@ -1318,7 +1334,7 @@ function runtime(cfg, content, st0, l20, ports) {
       for (const t of boss.tele) need(Object.values(boss.slots).includes(t.ability) && d.patterns[t.pat]?.role === t.role && t.kind === (d.patterns[t.pat].kind ?? 'strike'), 'foes.boss.tele', 'telegraph ability not installed');
       need(boss.rep === null || (!!d.patterns[boss.rep.pat]?.repeat && Number.isSafeInteger(boss.rep.left) && boss.rep.left >= 1), 'foes.boss.rep', 'repeat');
       need(Number.isFinite(boss.gapT), 'foes.boss.gapT', 'gap clock');
-      need(Number.isFinite(boss.acc) && boss.acc >= 0 && (!d.stagger ? boss.acc === 0 : boss.acc < BE.bossStaggerNeed(d,ctx.stage.star3Troops,encounterHpScale,boss.tele.some(t=>t.kind==='charge'))) && Number.isFinite(boss.stun) && boss.stun <= c.t + (d.stagger?.time ?? 0) + 1e-9, 'foes.boss.stagger', 'stagger state');
+      need(Number.isFinite(boss.acc) && boss.acc >= 0 && (!d.stagger ? boss.acc === 0 : boss.acc < BE.bossStaggerNeed(d,ctx.stage.star3Troops,ctx.bossHpScale,boss.tele.some(t=>t.kind==='charge'))) && Number.isFinite(boss.stun) && boss.stun <= c.t + (d.stagger?.time ?? 0) + 1e-9, 'foes.boss.stagger', 'stagger state');
       if(d.move?.sweep){
         const q=boss.sweep;
         need(q && [-1,1].includes(q.dir) && Number.isFinite(q.next) && q.next<=c.t+.25+1e-9 &&

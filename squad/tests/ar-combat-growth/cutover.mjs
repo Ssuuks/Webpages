@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {BOSS_GAP,prepareLevel,parFor,starGoals} from '../../assets/core.js';
 import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
-import {createCampaignSession,restoreCampaignSession,GROWTH_CAMPAIGN_REFERENCE} from '../../assets/battle/campaign-session.js';
+import {createCampaignSession,restoreCampaignSession,GROWTH_CAMPAIGN_REFERENCE,campaignBossReference} from '../../assets/battle/campaign-session.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {attackForDps,heroDps,specialDps,GROWTH_PACE} from '../../assets/battle/growth.js';
 // Ticks to the first campaign defense step at speed 6 (100 ticks = 10 m): CD-BAL 6 campaign pace.
@@ -90,13 +90,17 @@ test('CG-04: same frozen B regardless of start, weapon, and grade; convert origi
   assert.equal(find(qb,'foe').base.attack,find(qa,'foe').base.attack);
   const arena=cp.config.mode.arena;
   assert.ok(a.command(arena).ok);assert.ok(b.command(arena).ok);
-  near(b.view().boss.maxHp,a.view().boss.maxHp*ratio);
+  // APPROVED-DIFF (2026-12-22): the boss converts for the troops that reach it (the stage's par), not for the road reference.
+  const bossRatio=Math.max(ratio,growthEncounterScale(C,cp.config.mode.bossReference,C.battle.require('bsquad','bsquad:main').data.weapon));
+  assert.equal(cp.config.mode.bossReference,campaignBossReference(prepareLevel(1).par));
+  near(b.view().boss.maxHp,a.view().boss.maxHp*bossRatio);
   const saved=b.checkpoint(), resumed=restoreBattle({content:C,checkpoint:saved});
   assert.equal(resumed.digest(),b.digest());
   assert.equal(fixture(false,15).checkpoint().battle.config.mode.growthV3,undefined);
-  // CD-BAL 6 APPROVED-DIFF (2026-12-20): P02 joins the V3 campaign, so L16 launches and the refusal moves past the P02 end (L36).
+  // APPROVED-DIFF (2026-12-22): every chapter 1 stage launches V3, so the refusal moves past the chapter end (L116).
   assert.equal(fixture(true,16).checkpoint().battle.config.mode.level,16);
-  assert.throws(()=>fixture(true,36),/P01–P02 campaign/);
+  assert.equal(fixture(true,36).checkpoint().battle.config.mode.level,36);
+  assert.throws(()=>fixture(true,116),/chapter 1–2 campaign/);
 });
 
 test('CG-04 pilot paces only the three opening waves and uses frozen stage supply, without mutating original recipes',()=>{

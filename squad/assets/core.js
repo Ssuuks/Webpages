@@ -2757,7 +2757,7 @@ function pickCardB(s, i, opt) {return modePickCardB(s,i,opt,{clamp,cardInfo,tier
    위협 밖의 덤이고, 바뀐 것은 덤까지 T 위로 넘친 몫도 정착한다는 것(예전엔 정리한 뒤에 보급해 다음 구간을 T + S(k)로 시작했다) */
 export const trimT = (k) => Math.max(1, Math.round(BUILD.trim.m * segBk(Math.max(1, k))));
 
-function trimB(s) {return modeTrimB(s,{trimT,segSupply,gain,BUILD,segCoins,emit,segInfo});}
+function trimB(s) {const p=petsOf(s).find(x=>PETS[x.id].stay);return modeTrimB(s,{trimT,segSupply,gain,BUILD,segCoins,emit,segInfo,stay:p?PETS[p.id].stay[p.lv-1]/100:0});}
 
 /* 다음 구간을 만드는 병력(개편 판): min(정비 전 병력, 방금 끝난 구간의 T) — 정비의 보급은 빼고, 카드로 바뀐 몫은 더한다 */
 const trimThreat = (s) => {

@@ -249,7 +249,7 @@ const bossReach = (ctx, d, b) => ctx.st.squad.z + SQUAD_DEPTH * radiusWithCap(ct
 const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx, d, b) + 1e-9;
 export function enterArena(ctx, def, x, z, instance = {}) {
   const d = ctx.def(def);
-  const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), maxHp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), x, z, ...shapeOfBody(d.halfX, d.depth, 4),
+  const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: (instance.hp ?? d.hp) * (ctx.bossHpScale ?? ctx.encounterHpScale ?? 1), maxHp: (instance.hp ?? d.hp) * (ctx.bossHpScale ?? ctx.encounterHpScale ?? 1), x, z, ...shapeOfBody(d.halfX, d.depth, 4),
     attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: instance.speed ?? d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
     abilities: d.slots.map(s => ({ ability: s.ability, auto: s.auto })), reactions: [] });
   const id = ctx.newId();
@@ -281,7 +281,7 @@ export function onBossDamage(ctx, amount) {
   if (!d.stagger || t + 1e-9 < b.stun) return;
   if (d.stagger.contactOnly && !chargePending(b) && !atClash(ctx, d, b, e)) { b.acc = 0; return; }
   b.acc += amount;
-  const need = bossStaggerNeed(d,ctx.stage?.star3Troops,ctx.encounterHpScale ?? 1,chargePending(b));
+  const need = bossStaggerNeed(d,ctx.stage?.star3Troops,ctx.bossHpScale ?? ctx.encounterHpScale ?? 1,chargePending(b));
   if (b.acc + 1e-9 < need) return;
   b.acc = 0; b.stun = t + d.stagger.time;
   const cancelled = b.tele.length, charge = chargePending(b); b.tele = []; b.rep = null;

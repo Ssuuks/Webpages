@@ -41,7 +41,7 @@ function fieldTelegraphs(st, ctxDef) {
   return out;
 }
 // growthPace: false without V3, else the mode's growth pace (growth.js GROWTH_PACE).
-export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops, encounterHpScale=1, growthPace=false, troopPromotion=false) {
+export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops, bossHpScale=1, growthPace=false, troopPromotion=false, crowd=null, skillGain=0) {
   const promotion=activeTroopPromotion(st.growth,st.clock.tick);
   const bodies = [], byId=new Map();
   const b = st.foes.boss, moving=new Set(st.foes.active.map(f=>f.l2));
@@ -69,7 +69,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
   const flameZones=l2.fixedCircleAreas?.(FLAME_ABILITIES)??[];
   return deepFreeze({
     ...(b?.sweep?{bossCorrosion:activeSweepZones(b,st.clock.t).map(z=>({...z}))}:{}),
-    ...(growthPace ? {growth:growthFacts(st.growth,sq,hero?.def,growthPace)} : {}),
+    ...(growthPace ? {growth:growthFacts(st.growth,sq,hero?.def,growthPace,crowd)} : {}),
     ...(troopPromotion?{troopPromotion:true}:{}),
     phase: st.clock.phase, tick: st.clock.tick, t: st.clock.t, n: sq.n, peak: sq.peak,
     endT: st.clock.endT, cause: st.clock.cause,
@@ -103,7 +103,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     // Thief drain per add cell ('row:cell' -> drained amount; the cell applies floor(value - drained)).
     drain: { ...st.field.drain },
     boss: be ? {depth:def(b.def).phases[b.phase-1]?.depth??def(b.def).depth,def:b.def,id:b.id,x:be.x,z:be.z,hp:be.hp,maxHp:be.maxHp,speed:be.moveSpeed,down:b.down, phase:b.phase, patternRoles:def(b.def).patterns.map(p=>p.role),
-      chargeInterrupt:!b.down&&def(b.def).stagger?.contactOnly&&b.tele.some(x=>x.kind==='charge')?{damage:b.acc,need:chargeInterruptNeed(def(b.def),star3Troops,encounterHpScale)}:null, staggerUntil:b.stun > st.clock.t ? b.stun : null } : null,
+      chargeInterrupt:!b.down&&def(b.def).stagger?.contactOnly&&b.tele.some(x=>x.kind==='charge')?{damage:b.acc,need:chargeInterruptNeed(def(b.def),star3Troops,bossHpScale)}:null, staggerUntil:b.stun > st.clock.t ? b.stun : null } : null,
     ...(flameZones.length ? { flameZones } : {}),
     spitFlights:l2.pendingFixedImpacts('l2ability:c-spit').map(p=>({
       ...p, radius:len(content.l2.require('l2ability','l2ability:c-spit').data.shape.radius),
@@ -118,7 +118,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
         sourceId:src?.id??null,sourceDef:src?.def??null,sourceOrder:sourceOrder??null,
         ...(src?.kind==='hero' && p.ab===heroBasic?.ability && heroBasic.visualKey ? {visualKey:heroBasic.visualKey} : {})};
     }),
-    hero: hero ? {def:hero.def,charge:hero.charge,cd:hero.cd,act:hero.act,uses:hero.uses,
+    hero: hero ? {def:hero.def,charge:hero.charge,cd:hero.cd,act:hero.act,uses:hero.uses,...(skillGain>0?{skillGain}:{}),
       x:byId.get(hero.l2).x,z:byId.get(hero.l2).z} : null,
     offer: st.mode.offer ? { id: st.mode.offer.id, choices: st.mode.offer.choices.length } : null,
   });

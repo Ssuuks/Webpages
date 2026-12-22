@@ -1,5 +1,5 @@
 // 훈련소·출격 정비와 LLM 위키가 함께 사용하는 표시 원본. 전투 계산과 저장은 하지 않는다.
-import { HEROES } from './roster.js';
+import { HEROES, PETS } from './roster.js';
 import { heroGrowthRole, GROWTH_PACE, MAX_GROWTH_BONUS_PCT, WORLD_UNIT_MM } from './battle/growth.js';
 import { battle as alliedBattle, l2 as alliedL2 } from './catalog/battle-allies.js';
 
@@ -104,7 +104,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
   }
   const active = kit.actions.flatMap(a => {
     if (a.kind === 'timedModifier') return [`${a.duration}초간 ${lines([a], leadLevel).join(' 및 ')}`];
-    if (a.kind === 'grantTroops') return [a.nByLevel ? `병력 ${atLevel(a.nByLevel, leadLevel)}명 즉시 합류` : `전투 기준 병력의 ${pct(atLevel(a.fractionByLevel, leadLevel))}만큼 합류`];
+    if (a.kind === 'grantTroops') return [a.nByLevel ? `병력 ${atLevel(a.nByLevel, leadLevel)}명 즉시 합류` : `전투 기준 병력의 ${pct(atLevel(a.fractionByLevel, leadLevel))}만큼 합류(무한모드는 구간이 오를수록 더 많이)`];
     if (a.kind === 'fieldAction') return [a.field === 'gatePull' ? '가장 가까운 사격 게이트를 최대치로 변경' : `전방 ${a.dist}m의 미발동 위험물 제거`];
     if (a.kind !== 'l2Activate') return [];
     const b = alliedAbilities.get(a.ability);
@@ -124,18 +124,19 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
     && ['attack.mul','attack.speed'].every(kind => supportEffects.some(e => e.kind === kind));
   return {
     skillName: HEROES[id]?.skill?.name, passiveName: HEROES[id]?.passive?.name,
-    cd: kit.cd, skill: active.join(' · '), passive: [id === 'eutteum' ? '으뜸의 기본 공격이 일반 적을 밀쳐 내요.' : '', lines(kit.passive, leadLevel).join(' · ')].filter(Boolean).join(' · ') || (id === 'click' ? HEROES.click.passive.text() : ''),
-    support: supportMods ? lines(supportMods, supportLevel).join(' · ') : '지원 편성 불가',
+    cd: kit.cd, skill: active.join(' · '), passive: [id === 'eutteum' ? '으뜸의 기본 공격이 일반 적을 밀쳐 내요.' : '', lines(kit.passive, leadLevel).join(' · ')].filter(Boolean).join(' · ') || (id === 'click' ? HEROES.click.passive.text(leadLevel) : ''),
+    support: supportMods ? lines(supportMods, supportLevel).join(' · ') : PETS[id]?.stay ? PETS[id].text(supportLevel) : '지원 편성 불가',
     leadSummary: summarizeActions(kit.actions),
-    supportSummary: !supportMods ? '지원 편성 불가' : sniper ? '저격수 공격력·공속 증가' : lines(supportMods, supportLevel, true).join(' · '),
+    supportSummary: !supportMods ? (PETS[id]?.stay ? '무한모드 정비에서 병사가 더 남음' : '지원 편성 불가') : sniper ? '저격수 공격력·공속 증가' : lines(supportMods, supportLevel, true).join(' · '),
   };
 }
 
 export function heroGrowthOf(id) {
   const role = heroGrowthRole('bhero:' + id), p = GROWTH_PACE.campaign, e = GROWTH_PACE.default;
-  return role === 'operations' ? ['운영형', 'V3에서 병력이 많을수록 대장의 기본 공격이 세져요']
-    : role === 'attack' ? ['공격형', `새 1장 P01–P02: 적 ${p.kills}마리마다 +${p.pct}% · 새 무한: ${e.kills}마리마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
-    : role === 'defense' ? ['방어형', `새 1장 P01–P02: ${p.mm / WORLD_UNIT_MM}m마다 +${p.pct}% · 새 무한: ${e.mm / WORLD_UNIT_MM}m마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
+  const crowd = heroKits.get('bhero:' + id)?.crowd;
+  return role === 'operations' ? ['운영형', '병력이 많을수록 대장의 기본 공격이 세져요' + (crowd ? ` · 부대가 커질수록 최대 +${crowd.bonusPct}% 더` : '')]
+    : role === 'attack' ? ['공격형', `캠페인: 적 ${p.kills}마리마다 +${p.pct}% · 무한모드: ${e.kills}마리마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
+    : role === 'defense' ? ['방어형', `캠페인: ${p.mm / WORLD_UNIT_MM}m마다 +${p.pct}% · 무한모드: ${e.mm / WORLD_UNIT_MM}m마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
     : null;
 }
 

@@ -202,6 +202,7 @@ const kitFields = { label: str, ability: opt(str), chargeMax: pos(1e6), chargePe
   formation: opt(enm(['front','rear'])),
   basic: opt(obj({ ability: str, aim: opt(enm(TARGET_POLICIES)), visualKey: opt(str), clearFront: opt(bool) })),
   power: opt(obj({ attackScale: arr(num({ min: 0, max: 1e6 }), 1, 10), troopInfluence: num({ min: 0, max: 1 }) })),
+  crowd: opt(obj({ bonusPct: num({ count: true, min: 1, max: 100 }), fullRatio: num({ min: 1.000001, max: 100 }) })),
   actions: opt(arr(rule('bkitAction'), 1, 4)), duration: opt(num({ min: 0, max: 600 })), uses: opt(count1),
   auto: opt(obj({ when: enm(['ready', 'target', 'troopsBelow']), frac: opt(num({ probability: true })) })),
   passive: opt(arr(obj({ mod: ref('bmod'), lv: opt(num({ count: true, min: 1, max: 10 })), scaleWithLevel: opt(bool) }), 1, 4)) };

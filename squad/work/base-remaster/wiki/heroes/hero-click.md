@@ -3,7 +3,7 @@ wiki_kind: "squad-hero"
 hero_id: "click"
 hero_name: "딸깍"
 battle_row: "후열"
-v3_growth_role: "미분류"
+v3_growth_role: "운영형"
 c01_appearance: "이 색인에서 근거 없음"
 c01_regions: []
 c01_scene_count: 0
@@ -18,7 +18,7 @@ hd3_status: "제품 HD3 등록"
 
 - [캐릭터 설정·원고 정본](../../cast/click.md)
 - [전투 카탈로그](../../../../assets/catalog/battle-allies.js): bhero:click, 기본 공격 l2ability:ally-basic-click
-- V3 대장 성장 유형: **미분류** · [역할 원본](../../../../assets/battle/growth.js) · [정의와 적용 범위](../engine.md#v3-영웅의-정의와-역할)
+- V3 대장 성장 유형: **운영형** · [역할 원본](../../../../assets/battle/growth.js) · [정의와 적용 범위](../engine.md#v3-영웅의-정의와-역할)
 - [SD 승인 입력 manifest](../../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json): 도트화 입력 승인
 - 개별 무기·공구 원화 등록 없음 ([외형 참조 목록](../../../../art-concepts/bg3-sd-roster-v2/weapons/README.md))
 - [HD3 제품 등록](../../../../assets/pix/bg3-source.js): 제품 HD3 등록 · [등록 모듈](../../../../assets/pix/hero64/click.js)
@@ -30,11 +30,11 @@ hd3_status: "제품 HD3 등록"
 | 항목 | 게임 표시 |
 |---|---|
 | 대장 후보 | 여기 여기 붙어라! · 병력 즉시 증원 |
-| 지원 후보 | 지원 편성 불가 |
-| 대장 성장 | 미분류 · V3 전용 성장 유형은 아직 지정하지 않았다. |
-| 지속 효과 · 음공 | 기본 공격으로 전방의 일반 적을 0.8m 밀쳐 내요. |
-| 스킬 · 여기 여기 붙어라! | 기본 충전 22초 · 전투 기준 병력의 12%만큼 합류 |
-| 지원 효과 | 지원 편성 불가 |
+| 지원 후보 | 무한모드 정비에서 병사가 더 남음 |
+| 대장 성장 | 운영형 · 병력이 많을수록 대장의 기본 공격이 세져요 · 부대가 커질수록 최대 +50% 더 |
+| 지속 효과 · 다 같이 놀자! | 함께하는 병사가 많을수록 기본 공격이 최대 50% 강해져요. 기본 공격은 전방의 일반 적을 0.8m 밀쳐 내요. |
+| 스킬 · 여기 여기 붙어라! | 기본 충전 22초 · 전투 기준 병력의 12%만큼 합류(무한모드는 구간이 오를수록 더 많이) |
+| 지원 효과 | 무한모드 정비에서 적정 병력을 넘은 병사가 15%까지 남아요(기본 10%) |
 
 [게임과 위키의 공통 설명](../../../../assets/training-guide.js) · [명칭과 성급 환산](../../../../assets/roster.js)
 
