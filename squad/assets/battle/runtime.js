@@ -246,6 +246,8 @@ function admitConfig(c, content) {
     !(m.kind==='endless' && m.win==='none' ||
       m.kind==='campaign' && m.win==='boss' && (m.cycle??1)===1 && Number.isSafeInteger(m.level) && m.level>=1 && m.level<=GROWTH_V3_CAMPAIGN_END)))
     bad('config.mode.growthV3', 'P01–P02 campaign or endless pilot with fixed stage reference required');
+  if (m.spitLead !== undefined && (m.spitLead!==true || !['campaign','endless'].includes(m.kind)))
+    bad('config.mode.spitLead','new campaign and endless only');
   if (m.growthV3 !== undefined && l.hero) {
     const kit = kitForMode(defOf(content,l.hero,'bhero'),l.kitMode);
     if (!kit.basic || kitActions(kit).some(a => a.kind === 'l2Activate' && a.ability === kit.basic.ability))
@@ -712,7 +714,11 @@ function runtime(cfg, content, st0, l20, ports) {
     if (barrier()) return end(); // C1b
     // R7 l2: exactly one step per live tick.
     const t0 = S.l2.tick;
-    S.l2.step();
+    // Only new forward fights opt in. Keep old active runs and stationary defenses untouched.
+    // Crossing the warning now regularly costs troops; use 30% of the former per-hit damage.
+    S.l2.step(cfg.mode.spitLead
+      ? {id:st.forces.body.l2,ability:'l2ability:c-spit',vz:Math.max(0,(sq.z-prevZ)/DT),scale:0.3}
+      : undefined);
     if (S.l2.tick !== t0 + 1) fault('l2 tick');
     if (barrier()) return end(); // C2
     // R8 patterns -> C3, then follow-up rounds (<= FOLLOW_MAX), remaining -> deferred.

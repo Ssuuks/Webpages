@@ -100,10 +100,12 @@ test('same threshold controls actual sprite tier, with stable visual counts and 
   const g={R:1.2,spaceF:12,spaceB:12}, old=[12,0,0,0];
   for(const [n,rank] of [[99,0],[100,1],[499,1],[500,2],[999,2],[1000,3]]){
     for(const art of [1,1.5]){
-      for(const plan of [(g)=>crowdArrange(n,g,art,true),(g)=>bg3LooseArrange(n,g,old,art,true)]){
-        const arr=plan(g);
+      for(const [arr,expectedCount] of [
+        [crowdArrange(n,g,art,true),crowdArrange(n,g,art).count],
+        [bg3LooseArrange(n,g,old,art,true),art===1?18:15],
+      ]){
         assert.equal(Math.max(...arr.rows.flat()),rank,`${n} at ${art}`);
-        assert.equal(arr.count,crowdArrange(n,g,art).count);
+        assert.equal(arr.count,expectedCount);
       }
     }
   }

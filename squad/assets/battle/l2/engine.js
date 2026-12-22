@@ -565,7 +565,7 @@ function runtime(catalog, plans, state) {
     for (const c of e.sh) if (test({ x: q.x + c.x, z: q.z + c.z, r: c.r })) return true;
     return false;
   }
-  function autoAim(src, p) {
+  function autoAim(src, p, lead) {
     // Continuous forward projectiles do not depend on an eligible target; collision still resolves normally.
     if (p.autoTrigger === 'continuous') return {};
     const R = p.range, fz = facing(src);
@@ -589,7 +589,12 @@ function runtime(catalog, plans, state) {
     }
     if (!best) return null;
     if (p.mode === 'target') return { targetId: best.id };
-    if (p.mode === 'point') return { x: best.x, z: best.z };
+    if (p.mode === 'point') {
+      // Optional per-run lead uses the full warning time and is committed once.
+      const predicts = best.id === lead?.id && p.id === lead.ability &&
+        p.delivery.kind === 'area' && p.delivery.anchor === 'fixed' && lead.vz > 0;
+      return predicts ? {x:best.x,z:best.z+lead.vz*p.delivery.delay,scale:lead.scale} : {x:best.x,z:best.z};
+    }
     return {};
   }
   function activate(src, p, aim, depth, rd = [], slotAttack) {
@@ -597,7 +602,7 @@ function runtime(catalog, plans, state) {
     let dx = 0, dz = fz, px = src.x, pz = src.z, tgt = null;
     if (p.mode === 'target') { const e = index.get(aim.targetId); tgt = e.id; px = e.x; pz = e.z; [dx, dz] = unit(px - src.x, pz - src.z, 0, fz); }
     else if (p.mode === 'point') { px = aim.x; pz = aim.z; [dx, dz] = unit(px - src.x, pz - src.z, 0, fz); }
-    const unitAmount = st.attack * p.coef; // per projectile / pulse / instant application; never divided by shot count
+    const unitAmount = st.attack * p.coef * (aim.scale ?? 1); // per projectile / pulse / instant application; never divided by shot count
     if (!Number.isFinite(unitAmount)) bad('activation', 'non-finite damage'); // unreachable: bounded admission + saturation
     const id = state.nextId++;
     // S7 root: a fresh activation is its own root; S3: the slot riders are snapshotted on the act (act.rd).
@@ -855,14 +860,14 @@ function runtime(catalog, plans, state) {
       if (q.kind === 'shot') { state.work--; shot(act, p); release(act); } else runPulse(q, act, p);
     }
   }
-  function autoFire() {
+  function autoFire(lead) {
     for (const e of state.entities) {
       if (!e.alive || !e.slots.length) continue;
       for (const slot of e.slots) {
         if (!e.alive || !slot.auto || slot.next > state.t + EPS || firedNow(e, slot.ab)) continue;
         const st = stats(e);
         if (!st.canAttack) break;
-        const p = plan(slot.ab), aim = autoAim(e, p);
+        const p = plan(slot.ab), aim = autoAim(e, p, lead);
         if (!aim || saturated(e, p)) continue;
         activate(e, p, aim, 0, slot.rd, slot.atk);
         markFired(e, slot.ab);
@@ -1027,11 +1032,11 @@ function runtime(catalog, plans, state) {
       return { ok: true, act };
     },
     /** One fixed step (kernel DT). Order: clock, statuses, scheduled shots/pulses, auto activations, projectiles, contacts, cleanup. */
-    step() {
+    step(lead) {
       state.tick++; state.t += DT;
       tickStatuses();
       runQueue();
-      autoFire();
+      autoFire(lead);
       moveProjectiles();
       contacts();
       if (state.entities.some(e => !e.alive)) {

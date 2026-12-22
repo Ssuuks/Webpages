@@ -484,7 +484,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     if(!log.hidden&&b?.dataset.vn!=='log-close')return;
     if(!b){
       const a=read();
-      if(a&&!next.hidden&&e.target.closest('.vn-panel,.vn-caption')&&!e.target.closest('a,input,select,textarea,label'))
+      if(a&&!next.hidden&&!e.defaultPrevented&&!e.target.closest('.vn-options,a,input,select,textarea,label,[contenteditable],[role=button]'))
         nextBeat(a);
       return;
     }

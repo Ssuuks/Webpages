@@ -2290,6 +2290,7 @@ function startLevel(L, opts = {}) {
   $('cardHero').hidden = true;
   $('cardGo').classList.add('off');
   $('hudL').textContent = L;
+  $('hudRegion').textContent = campaignBiome(L,runCycle).name;
   $('bossBar').hidden = true;
   $('bossBar').classList.remove('rage');
   hideEta();
