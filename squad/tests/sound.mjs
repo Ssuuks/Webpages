@@ -129,3 +129,59 @@ test('그리기: 빛 효과는 고사양에서만, 파워업 빛기둥·보스 �
   assert.match(src, /if \(!reduce\) \{\n      ctx\.fillStyle = '#E8384F';/, '경고 띠의 붉은 숨');
   assert.match(src, /\} else if \(bossDeath && !reduce\) \{/, '빛살');
 });
+
+test('서사곡: 지정한 장면과 대사 지점이 실제로 있고, 곡이 모두 있다', async () => {
+  const { PICK, CUES, cueAt, autoCue, sceneKey } = await import('../assets/story-bgm.js');
+  const { productNarrativeDefinitions } = await import('../assets/catalog/narrative-product.js');
+  const { C02_PREVIEW_REGIONS } = await import('../assets/catalog/c02-vn.generated.js');
+  const scenes = new Map([
+    ...productNarrativeDefinitions().filter((x) => x.data.frames).map((x) => [sceneKey(x.id), x.data.frames]),
+    ...C02_PREVIEW_REGIONS.flatMap((r) => r.scenes).map((s) => [s.id, s.frames]),
+  ]);
+  for (const c of CUES) assert.ok(SONGS[c] && tuneOf('story:' + c), c);
+  for (const [id, pick] of Object.entries(PICK)) {
+    const lines = scenes.get(id);
+    assert.ok(lines, `장면 ${id}`);
+    for (const [from, c] of typeof pick === 'string' ? [['', pick]] : pick) {
+      assert.ok(CUES.includes(c), `${id} ${c}`);
+      assert.ok(!from || lines.some((ln) => ln.text.includes(from)), `${id}: '${from}'`);
+    }
+  }
+  for (const [id, lines] of scenes) {
+    const c = cueAt({ id }, lines, 0);
+    assert.ok(lines.length < 2 ? c === null : CUES.includes(c), `${id} ${c}`);
+    assert.ok(CUES.includes(autoCue(lines)));
+  }
+  assert.equal(cueAt({ id: 'x', excerpt: true }, [{ text: 'a' }, { text: 'b' }], 0), null);
+  // 모닥불(발췌)도 원본에 지정한 곡은 튼다
+  assert.equal(cueAt({ id: 'camp-excerpt', excerpt: true }, [{ text: 'a', bgm: 'sad' }], 0), 'sad');
+  assert.equal(cueAt({ id: 'camp-excerpt', excerpt: true, bgm: 'day' }, [{ text: 'a' }], 0), 'day');
+  const view = fs.readFileSync(new URL('../assets/storyview.js', import.meta.url), 'utf8');
+  assert.match(view, /\}\),onEnd,bgm\);/, '모닥불 JSON 재생이 장면 곡을 넘긴다');
+  assert.equal(view.match(/\.\.\.cut\}/g)?.length, 2, '선택 응답과 인연 줄이 질문 컷의 곡을 이어받는다');
+  assert.match(fs.readFileSync(new URL('../assets/main.js', import.meta.url), 'utf8'), /showTownNews\(\);\}, manuscript\.bgm\)/, '게임 모닥불이 장면 곡을 넘긴다');
+  assert.equal(cueAt({ id: 'x', bgm: 'sad' }, [{ text: 'a' }, { text: 'b', bgm: 'tense' }], 1), 'tense');
+});
+
+test('서사곡: 원본에 지정한 bgm이 편집 JSON·초안·로컬 반영·재생까지 이어지고, 모르는 곡은 거절한다', async () => {
+  const { parseVNJSON, vnSceneJSON } = await import('../assets/catalog/narrative-data.js');
+  const { publishedCatalog, localVNProduct } = await import('../assets/app/catalog.js');
+  const { catalogScenePresentation } = await import('../assets/domain/scene.js');
+  const { cueAt } = await import('../assets/story-bgm.js');
+  const M = await import('../testlab/vn-editor-model.js');
+  const def = publishedCatalog.definitions.find((d) => d.namespace === 'narrative-scene' && !d.data.camp && d.data.frames.length > 2);
+  const doc = JSON.parse(vnSceneJSON(M.preview(def)));
+  doc.bgm = 'sad';
+  doc.frames[1].bgm = 'resolve';
+  const entry = M.replaceVNContent(M.newEntry(def, {}), parseVNJSON(JSON.stringify(doc)), null, () => 'x');
+  M.validateDraft({ ...M.emptyDraft(), entries: [entry] });
+  assert.ok(M.changed(entry));
+  const product = localVNProduct(publishedCatalog, { catalog: publishedCatalog.contentHash, history: [{ changes: [{ id: def.id, after: M.preview(def, entry) }] }] });
+  const scene = catalogScenePresentation(def.id, product);
+  assert.deepEqual([0, 1, 2].map((i) => cueAt(scene, scene.lines, i)), ['sad', 'resolve', 'resolve']);
+  // ""로 지우면 지정 해제(자동)
+  const cleared = M.replaceVNContent(entry, parseVNJSON(JSON.stringify({ ...doc, bgm: '' })), null, () => 'y');
+  assert.equal(M.preview(def, cleared).bgm, undefined);
+  assert.throws(() => parseVNJSON(JSON.stringify({ ...doc, bgm: 'x' })), /bgm/);
+  assert.throws(() => parseVNJSON(JSON.stringify({ frames: [{ who: 'narr', text: 'a', bgm: 'x' }] })), /bgm/);
+});

@@ -821,7 +821,7 @@ function openCamp() {
       if(!result.ok)return result;
       const reply=manuscript.camp.choices[index]?.reply||'';
       return {...result,text:reply};
-    }, result=>{if(mode==='social')renderSocial();if(result.news?.length)showTownNews();}))armHistory();
+    }, result=>{if(mode==='social')renderSocial();if(result.news?.length)showTownNews();}, manuscript.bgm))armHistory();
 }
 /* 모닥불 대답은 N02가 확정한다. 질문 번호는 지금 보이는 질문(낡은 대답은 거절) */
 let campBusy = false;
@@ -1182,6 +1182,7 @@ function renderTraining(id) {
 
 /* 이야기(storyview.js — 단계 2): 대화 상자 · 지난 이야기 · 주민 명부. 장면은 story.js, 셈은 chronicle.js */
 const story = createStoryView({
+  bgm: (cue) => { storyCue = cue; updateMusic(); },
   data: () => data,
   scene: {
     enqueue: (where) => act({ type: 'scene.enqueue', where }),
@@ -5269,6 +5270,7 @@ function updateSpChips() {
 }
 
 /* ---------- 배경 음악 ---------- */
+let storyCue = null;   // 장면이 떠 있는 동안의 서사곡(story-bgm.js)
 function updateMusic() {
   if (!music) return;
   // 일시정지에서 연 설정·백업 화면은 판 음악을 그대로, 카드는 늘 출발 곡(뒤의 시연 상태를 보지 않는다)
@@ -5278,10 +5280,11 @@ function updateMusic() {
   const L = mode === 'card' ? (lv ? lv.L : 1) : s ? s.L || 1 : 1;
   const bi = Math.max(0, BIOMES.indexOf(campaignBiome(L,(s?.endless||s?.mode==='raid')&&mode!=='card'?1:runCycle)));
   const bossOn = mode !== 'card' && s && s.boss && s.boss.hp > 0;
-  const want = mode === 'card' || inRun ? (bossOn ? `boss:${bi}:${s?.battleTag??(mode==='card'&&runCycle===2?c02StageTag(L).tag:tagOf(L).tag)}` : `run:${bi}`) : 'title';
+  let want = mode === 'card' || inRun ? (bossOn ? `boss:${bi}:${s?.battleTag??(mode==='card'&&runCycle===2?c02StageTag(L).tag:tagOf(L).tag)}` : `run:${bi}`) : 'title';
+  if (storyCue) { want = `story:${storyCue}`; if (music.setTempo) music.setTempo(1); }
   if (music.current !== want) music.play(want);
   if (!inRun && music.setTempo) music.setTempo(1);   // 89절: 판 밖 곡은 제 빠르기
-  music.setMuffled(mode === 'pause' || mode === 'pick' || fromRun);   // 멈춘 동안은 먹먹하게(끊지 않는다)
+  music.setMuffled(!storyCue && (mode === 'pause' || mode === 'pick' || fromRun));   // 멈춘 동안은 먹먹하게(끊지 않는다)
 }
 /* 음악의 세기를 판에 맞춘다(프레임마다 — 음악은 마디마다 따라온다): 달리기는 무기 단계·병력·가까운 좀비 수, 보스전은 등급·남은 체력·분노.
    보스 체력이 75·50·25%를 지날 때의 깨지는 소리도 여기서(시뮬레이션에는 그 이벤트가 없다 — 소리만) */
