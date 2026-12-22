@@ -35,6 +35,23 @@ export const heroDamageCoefficient = id => HERO_DAMAGE_COEFFICIENTS[id] ?? 1;
 
 /** Unassigned captains have the temporary 0.20N budget, without a formal role. */
 export const heroGrowthRole = id => Object.hasOwn(HERO_GROWTH_ROLES, id) ? HERO_GROWTH_ROLES[id] : null;
+// First lifetime Peak crossings only. Percentages and seconds are trial tuning.
+export const TROOP_PROMOTION_TRIAL = Object.freeze([
+  Object.freeze({rank:1, threshold:100, name:'기관총병', pct:20, seconds:2}),
+  Object.freeze({rank:2, threshold:500, name:'트랙터', pct:30, seconds:3}),
+  Object.freeze({rank:3, threshold:1000, name:'전차', pct:50, seconds:4}),
+]);
+export function crossedTroopPromotion(previousPeak, peak){
+  for(let i=TROOP_PROMOTION_TRIAL.length-1;i>=0;i--){
+    const x=TROOP_PROMOTION_TRIAL[i];
+    if(previousPeak<x.threshold&&peak>=x.threshold)return x;
+  }
+}
+export const troopPromotionTier = threshold => TROOP_PROMOTION_TRIAL.find(x=>x.threshold===threshold);
+export function activeTroopPromotion(growth,tick){
+  const p=growth?.promotion;
+  return p&&p.untilTick>tick?troopPromotionTier(p.threshold):null;
+}
 export const bodyDps = (n, bonus = 0) => n * (1 + bonus);
 export const growthStep = (role, kills, mm, pace = GROWTH_PACE.default) => role === 'attack'
   ? Math.min(maxGrowthStep(pace), Math.floor(kills / pace.kills))
@@ -72,7 +89,7 @@ export function distanceMm(growth) {
 /** Rebase at the record even if the squad has retreated across the boundary. */
 export function nextGrowthSegment(growth, z) {
   const originZ = Math.max(z, growth.highZ);
-  return {eligibleKills: growth.eligibleKills, priorMm: distanceMm(growth), originZ, highZ: originZ};
+  return {eligibleKills: growth.eligibleKills, priorMm: distanceMm(growth), originZ, highZ: originZ, ...(growth.promotion?{promotion:growth.promotion}:{})};
 }
 
 export function growthFacts(growth, squad, captain, pace = GROWTH_PACE.default) {
