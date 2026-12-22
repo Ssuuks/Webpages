@@ -1,0 +1,34 @@
+// 영웅별 연출(표시 전용): 모든 영웅이 평타·스킬에서 무언가를 그리고, 화면 상태를 바꾸지 않는다.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHeroVfx} from '../../assets/pix/hero-vfx.js';
+import {battle} from '../../assets/catalog/battle-allies.js';
+
+const heroes=battle.filter(d=>d.namespace==='bhero').map(d=>d.id.split(':')[1]);
+const ctx=()=>{const calls={n:0};return {calls,g:new Proxy({},{get:(_,k)=>k==='calls'?calls:(()=>{calls.n++;}),set:()=>true})};};
+const project=(x,y,z)=>({x:x*10,y:200-y*10-z*4,s:10});
+
+test('every catalog hero draws an effect for basic attacks and skill use, without mutating input',()=>{
+  assert.equal(heroes.length,11);
+  for(const id of heroes){
+    const vfx=createHeroVfx(), {g,calls}=ctx();
+    const s=Object.freeze({hero:Object.freeze({id})});
+    const events=Object.freeze(['hit','instant','pulse'].flatMap(phase=>['heroBasicVfx','heroSkillVfx']
+      .map(t=>Object.freeze({t,phase,x:0,z:6,act:1}))).concat([Object.freeze({t:'heroCast',id,x:0,z:2})]));
+    vfx.events(s,events,0,{shake(){},flash(){}});
+    assert.ok(vfx.size>0,id);
+    const world={id,act:1,R:1,squad:{x:0,z:0},hero:{x:0,z:2}};
+    for(const t of [0,.05,.1,.3,.6,1])vfx.draw(g,project,t,world);
+    assert.ok(calls.n>0,id);
+    vfx.draw(g,project,9,{...world,act:0});
+    assert.equal(vfx.size,0,id+' effects expire');
+  }
+});
+
+test('one attack hitting many foes shows at most three impact marks and the list stays bounded',()=>{
+  const vfx=createHeroVfx(), s={hero:{id:'fox'}};
+  vfx.events(s,Array.from({length:8},(_,i)=>({t:'heroBasicVfx',phase:'hit',x:i,z:4,act:7})),0);
+  assert.equal(vfx.size,3);
+  for(let a=0;a<200;a++)vfx.events(s,[{t:'heroBasicVfx',phase:'hit',x:0,z:4,act:100+a}],0);
+  assert.ok(vfx.size<=90);
+});
