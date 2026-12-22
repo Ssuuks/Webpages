@@ -22,6 +22,8 @@ export function warmImage(src) {
   return ready;
 }
 
+/* 이미 받아 디코딩까지 끝난 그림들인가 — 그렇다면 기다리는 화면을 띄우지 않는다 */
+export const imagesWarm = (srcs) => (srcs || []).every((src) => held.get(src)?.done);
 export const warmImages = (srcs) => Promise.all([...new Set((srcs || []).filter(Boolean))].map(warmImage));
 
 /* 기다려도 ms를 넘기지 않는다 — 느린 망에서도 화면은 멈추지 않는다 */

@@ -1,0 +1,76 @@
+// Shared scene cover: hold/lazy/overlap/cap contracts, art discovery, and the renderer's per-region sheet readiness.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createSceneCover, screenImages, COVER_HINT} from '../../assets/scene-cover.js';
+
+function fixture(t, opt = {}) {
+  t.mock.timers.enable({apis: ['setTimeout']});
+  const classes = new Set(), note = {textContent: ''}, frames = [], fades = [];
+  const el = {hidden: true, querySelector: () => note,
+    classList: {add: (...k) => k.forEach(x => classes.add(x)), remove: (...k) => k.forEach(x => classes.delete(x)), contains: k => classes.has(k)},
+    animate() { const f = {cancel() { this.cancelled = true; }}; fades.push(f); return f; }};
+  const cover = createSceneCover(el, {frame: fn => frames.push(fn), ...opt});
+  const paint = () => { for (const fn of frames.splice(0)) fn(); };
+  const finish = () => fades.splice(0).forEach(f => f.onfinish?.());
+  return {el, classes, note, cover, paint, finish, tick: ms => t.mock.timers.tick(ms)};
+}
+const flush = async () => { for (let i = 0; i < 8; i++) await Promise.resolve(); };
+
+test('hold covers at once, tells why only when it lasts, and lifts after the next screen has painted', t => {
+  const x = fixture(t), release = x.cover.hold({label: '마을로 이동 중…'});
+  assert.equal(x.el.hidden, false); assert.equal(x.classes.has('waiting'), false);
+  x.tick(COVER_HINT); assert.equal(x.classes.has('waiting'), true); assert.equal(x.note.textContent, '마을로 이동 중…');
+  release(); assert.equal(x.el.hidden, false, 'still covering until frames pass');
+  x.paint(); assert.equal(x.classes.has('leaving'), true); x.finish(); assert.equal(x.el.hidden, true);
+  release(); x.paint(); assert.equal(x.el.hidden, true, 'releasing twice is harmless');
+});
+
+test('back-to-back holds never open a gap, even a lazy one taken right after release', t => {
+  const x = fixture(t), first = x.cover.hold();
+  first(); const next = x.cover.hold({after: 180});
+  x.paint(); assert.equal(x.el.hidden, false); assert.equal(x.classes.has('leaving'), false);
+  const third = x.cover.hold(); next(); x.paint(); assert.equal(x.cover.open, true, 'the last holder decides');
+  third(); x.paint(); const again = x.cover.hold();
+  assert.equal(x.classes.has('leaving'), false, 'a new hold during the fade covers again'); x.finish();
+  assert.equal(x.el.hidden, false); again(); x.paint(); x.finish(); assert.equal(x.el.hidden, true);
+});
+
+test('a lazy hold that finishes in time never appears', async t => {
+  const x = fixture(t);
+  const done = x.cover.during(Promise.resolve(), {after: 180}); await flush();
+  assert.equal(await done, true); x.tick(500); assert.equal(x.el.hidden, true);
+  x.cover.hold({after: 180}); x.tick(180); assert.equal(x.el.hidden, false);
+});
+
+test('missing or endless art cannot trap the player', async t => {
+  const x = fixture(t, {still: () => true});
+  assert.equal(await x.cover.during(Promise.reject(new Error('offline'))), false);
+  x.paint(); assert.equal(x.el.hidden, true, 'no fade when motion is reduced');
+  const never = x.cover.during(new Promise(() => {}), {cap: 3000}); x.tick(3000); await flush();
+  assert.equal(await never, false); x.paint(); assert.equal(x.el.hidden, true);
+  x.cover.hold({cap: 1000}); x.tick(1000); x.paint(); assert.equal(x.el.hidden, true, 'a forgotten hold expires');
+});
+
+test('screen art comes from what is really drawn: visible backgrounds, borders, pseudo elements and images', t => {
+  const none = {backgroundImage: 'none', borderImageSource: 'none', maskImage: 'none', content: 'none'};
+  const node = (styles, extra = {}) => ({styles, getClientRects: () => extra.hiddenBox ? [] : [1], ...extra});
+  const kids = [
+    node({'': {backgroundImage: 'linear-gradient(red,blue), url("https://x/a.webp")'}, '::before': {content: '""', backgroundImage: 'url(https://x/b.webp)'}}),
+    node({'': {borderImageSource: 'url("https://x/c.png")', backgroundImage: 'url("data:image/png;base64,AA")'}, '::after': {backgroundImage: 'url(https://x/unused.webp)'}}),
+    node({'': {backgroundImage: 'url(https://x/hidden.webp)'}}, {hiddenBox: true}),
+    node({}, {tagName: 'IMG', src: 'https://x/d.webp'}),
+  ];
+  const root = {...node({}), querySelectorAll: () => kids};
+  globalThis.getComputedStyle = (el, pseudo) => ({...none, ...(el.styles[pseudo ?? ''] ?? {})});
+  t.after(() => { delete globalThis.getComputedStyle; });
+  assert.deepEqual(screenImages(root).sort(), ['https://x/a.webp', 'https://x/b.webp', 'https://x/c.png', 'https://x/d.webp']);
+  assert.ok(screenImages(root, {all: true}).includes('https://x/hidden.webp'), 'a screen can be warmed before it is shown');
+});
+
+test('sortie waits for the region art before the launch is committed, and a left screen spends nothing', () => {
+  const main = readFileSync(new URL('../../assets/main.js', import.meta.url), 'utf8');
+  const body = main.slice(main.indexOf('async function beginOwned('), main.indexOf('function rejectLaunch('));
+  const wait = body.indexOf('renderer.prepareEntryArt(screen)'), left = body.indexOf('mode!==from)return'), launch = body.indexOf("type:'run.launch'");
+  assert.ok(wait > 0 && wait < left && left < launch);
+});

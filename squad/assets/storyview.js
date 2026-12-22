@@ -11,7 +11,7 @@ import { maxCycle } from './store.js';
 import { SCENE_ART, SCENE_CUTS, sceneBackground } from './settlementart.js';
 import { worldOf } from './c1.js';
 import { parseVNJSON } from './catalog/narrative-data.js';
-import { mountVN } from './vn-player.js';
+import { mountVN, visualImages, warmImages } from './vn-player.js';
 import { cueAt } from './story-bgm.js';
 import {JOIN_ART, JOIN_SCENE_MOTION} from './join-art.js';
 
@@ -66,6 +66,8 @@ const lineVisual = (sc, lines, i) => {
 };
 const usesVN = sc => !!sc && (sc.excerpt || sc.catalogVisual || Object.hasOwn(VN_PILOTS, sc.id)
   || (!sc.kind && (sc.when?.cycle === 1 || sc.when?.join || sc.when?.guard || sc.when?.firstDefenseSafe)));
+const vnArt = key => Object.hasOwn(VN_ART, key) ? VN_ART[key] : resolvePoseArt(key);
+const FIRST_ART_WAIT = 1500;   // 장면 첫 그림을 가림막 뒤에서 기다리는 상한. 더 늦으면 VN의 '불러오는 중'이 이어받는다
 const hasVNShell = () => typeof HTMLElement !== 'undefined' && $('storyVN') instanceof HTMLElement;
 
 export function createStoryView(ctx) {
@@ -98,7 +100,7 @@ export function createStoryView(ctx) {
     shell.hidden = false;
     root().classList.add('story-vn-active');
     vn = mountVN(shell, {
-      resolve: key => Object.hasOwn(VN_ART, key) ? VN_ART[key] : resolvePoseArt(key),
+      resolve: vnArt,
       name: id => WHO[id]?.name ?? '',
       color: id => id==='cmd'?'#fff0ba':WHO[id]?.color,
       lowMotion: () => !!D().set.low,
@@ -304,6 +306,15 @@ export function createStoryView(ctx) {
     ctx.onStale?.();
     return true;
   }
+  /* 장면 첫 컷의 그림을 먼저 받아 둔다: 빈 무대에 글만 뜨지 않게 */
+  function firstArt(sc) {
+    if (!sc?.lines?.length || !usesVN(sc) || !hasVNShell()) return null;
+    const line = sc.lines[0];
+    return Promise.race([
+      warmImages(visualImages(poseVisual(lineVisual(sc, sc.lines, 0), line), vnArt)),
+      new Promise(resolve => setTimeout(resolve, FIRST_ART_WAIT)),
+    ]);
+  }
   async function nextScene(read = false, where = null) {
     if (pumping) return;
     const done = cur;
@@ -313,6 +324,8 @@ export function createStoryView(ctx) {
       close(); return;
     }
     const generation=viewGeneration;
+    // 장면을 확정·저장하는 동안 뒤의 전투/앞 화면이 비치지 않게 덮는다. 놓은 뒤 이어지는 화면이 다시 잡는다.
+    const uncover = ctx.cover?.() ?? (() => {});
     closePilot();
     pumping = true;
     stopTyping();
@@ -339,7 +352,9 @@ export function createStoryView(ctx) {
         }
         const id = ctx.scene.next();
         if (!id) break;
+        const art = firstArt(ctx.scene.definition?.(id));
         const st = await ctx.scene.start(id);
+        if (st.ok && art && generation===viewGeneration) await art;
         if(generation!==viewGeneration)return;
         if (!st.ok) { showRetry(() => nextScene()); return; }
         const sc = ctx.scene.definition?.(id);
@@ -347,7 +362,7 @@ export function createStoryView(ctx) {
         startScene(sc, false, st.sessionId);
         return;
       }
-    } finally { if(generation===viewGeneration)pumping = false; }
+    } finally { if(generation===viewGeneration)pumping = false; uncover(); }
     // close() calls the continuation synchronously. Release the lock FIRST,
     // and don't clear it afterwards: the continuation may open another scene.
     close();
