@@ -991,6 +991,8 @@ export const LEAN_REACH = 24;
 export function muzzleLean(lean, travelled) {
   return lean * clamp(1 - Math.max(0, travelled) / LEAN_REACH, 0, 1);
 }
+/* 탄을 겹쳐 그리는 순서: 본대(0) → 특수병(1) → 영웅(2). 시설 탄은 본대와 같은 층 */
+export const shotLayer = (b) => b.source === 'hero' ? 2 : b.source === 'special' ? 1 : 0;
 export function muzzleOn(f60, ph, period, low) {
   if (low) return (f60 & 1) === 0 && (((f60 >> 1) + ph) % period) === 0;
   return ((f60 + ph) % period) === 0;
@@ -2474,7 +2476,7 @@ export function createRenderer(cvs, opt = {}) {
           const arena = !!s.boss;
           if (!castRun || (arena && !castArena)) { cut = { t: 0, id: e.id }; castRun = true; if (arena) castArena = true; }
           const hz = heroDrawZ(s, q, R);
-          powerSurge(SKILL_LINE[e.id] || '#FFFFFF', true, true);   // 옅은 기둥: 영웅별 타격 연출을 가리지 않게
+          powerSurge(SKILL_LINE[e.id] || '#FFFFFF', true, !!bg3Fx || e.id==='mungchi');   // 영웅별 타격 연출이 나올 때만 옅은 기둥(가리지 않게). VFX 끔·저사양은 예전 그대로
           ring(q.x, q.z, 0.4, R + 2.2, 0.5, SKILL_LINE[e.id] || '#FFFFFF', { follow: 'sq', thick: 2 });
           if (e.id === 'bori') for (let i = 0; i < 10; i++) part(q.x + (Math.random() - 0.5) * 2 * R, 0.8 + Math.random(), q.z + (Math.random() - 0.5) * R, (Math.random() - 0.5) * 2, 2 + Math.random() * 2, 0, 1.1, '#FF6FA0', 1, 0, 'heart');
           if (e.id === 'mungchi') ring(q.x, hz, 0.5, 4, 0.5, '#FFD84A', { follow: true, thick: 2 });
@@ -4644,7 +4646,6 @@ export function createRenderer(cvs, opt = {}) {
     for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) ctx.drawImage(heroSil, x + dx, y + dy, W, H);
     ctx.drawImage(heroCv, x, y, W, H);
   }
-  /* 대장 탄(표시 전용): 병사 탄에 묻히지 않게 굵은 고유 모양으로 모든 탄 위에 그리고, 사라진 뒤 짧게 잔상을 남긴다. 판정·자리는 그대로 */
   // 특수병 연출(그리기만): 판정은 읽기만 한다. 저격 표시는 실제 명중(shotHit)에만, 회복 누계가 늘면 치료. VFX를 끄면(bg3Fx 없음) 모두 끈다
   const spMarks = []; let spHealed = null, spHealAt = -9, spEmber = 0;
   function specialFx(s, qx, R) {
@@ -4854,6 +4855,15 @@ export function createRenderer(cvs, opt = {}) {
      머리·꼬리 = 화력 강화(5단계부터 머리 2px, 10·20단계부터 불씨 꼬리 한 겹·두 겹, 30단계부터 머리 반짝임).
      한 총알의 모양은 그 총알의 x로 정한다(곧게 날아 x가 변하지 않는다 — 날아가는 동안 모양이 바뀌지 않게). 낮은 품질은 꼬리·잔상 없음 */
   const EMBER = ['#FF7A3C', '#C2452D'];
+  // 특수병·영웅 탄은 크기·모양 그대로 두고 병사 탄보다 나중에 그려 묻히지 않게 한다(그리기 순서만). 한 프레임에 한 번 나눠 모든 그리기 구간이 함께 쓴다
+  const shotLayers = [[], [], []];
+  let bodyVfxCap = 64;
+  function layerShots(s) {
+    for (const l of shotLayers) l.length = 0;
+    for (const b of s.bullets) shotLayers[shotLayer(b)].push(b);
+    // 먼저 그리는 본대 탄(산탄 등)이 비싼 효과 몫을 다 써서 특수병·영웅 탄이 단순한 탄으로 바뀌지 않게 몫을 남겨 둔다
+    bodyVfxCap = 64 - Math.min(32, 2 * (shotLayers[1].length + shotLayers[2].length));
+  }
   function drawBullets(s, alpha, behind = false) {
     const ext = BULLET_SPEED * DT * (alpha - 1);   // 카메라와 같은 시간축(R4)
     const gold = s.hero && s.hero.id === 'mungchi' && s.hero.act > 0;
@@ -4875,10 +4885,7 @@ export function createRenderer(cvs, opt = {}) {
     // 총알 빛(고사양, 무기 2단계부터·뭉치 금탄): 머리 둘레가 단계 색으로 번진다 — 한 번에 48발까지
     const lit = !low && (gold || tier >= 2);
     let nLit = 0;
-    // 특수병·영웅 탄은 크기·모양 그대로 두고 병사 탄보다 나중에 그려 묻히지 않게 한다(그리기 순서만: 병사 → 특수병 → 영웅)
-    const rank = b => b.source === 'hero' ? 2 : b.source === 'special' ? 1 : 0;
-    const shots = s.bullets.some(b => rank(b)) ? [...s.bullets].sort((a, b) => rank(a) - rank(b)) : s.bullets;
-    for (const b of shots) {
+    for (const layer of shotLayers) for (const b of layer) {
       if ((b.z + ext > plane) !== behind) continue;
       const vfxAllowed=bg3Fx&&(!productVfx||productProjectileVfxAllowed(b,{ammo,gold}));
       const ownLaunch=vfxAllowed&&(b.source==='hero'||b.source==='special');
@@ -4950,7 +4957,7 @@ export function createRenderer(cvs, opt = {}) {
         // Expensive pixel effects have a frame budget on the live renderer.
         // Overflow uses the pre-existing projectile renderer rather than disappearing.
         const cost=key==='pellet'?4:key==='shell'?3:key==='rocket'||key==='heavy'?2:1;
-        if(key&&(!productVfx||productVfxCost+cost<=64)){
+        if(key&&(!productVfx||productVfxCost+cost<=(shotLayer(b)?64:bodyVfxCap))){
           if(productVfx)productVfxCost+=cost;
           // Brief visual-only launch blend from the owning sprite to the authoritative trajectory.
           // No displacement at impact; BR projectile coordinates and collision are untouched.
@@ -6553,6 +6560,7 @@ export function createRenderer(cvs, opt = {}) {
     const sp = sq.sp;
     if (q.n > 0) for (let i = 0; i < sp.length; i++) push(specialSlot(s, sq, i, R, qx).z, 7, sp[i], i);
     if (s.hero && (q.n > 0 || s.phase === 'lost')) push(heroDrawZ(s, sq, R), 8, s.hero);
+    layerShots(s);
     const nOrd = sortItems();
     badgeBody.left=Infinity; badgeBody.right=-Infinity; badgeBody.front=Infinity; badgeBody.rear=-Infinity;
     // 길가 소품은 먼저(가까운 나무가 게이트 숫자를 가리지 않게)
