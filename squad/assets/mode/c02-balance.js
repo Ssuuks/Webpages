@@ -17,11 +17,11 @@ const C02_BOSS_HP=Object.freeze({1: 5.45, 2: 7.54, 5: 8, 6: 4.92, 9: 5.25, 10: 3
 // Stages drawn by the map type generator (mode/map-types.js) instead of a C01 road (user decision 2026-12-22). A stage is
 // one type plus the few variables it needs: a seed, foe HP fitted by bots, a boss HP in seconds of fire, and a crate where its quest asks for one.
 export const C02_MAP_TYPES=Object.freeze({
-  'C02-P01:3':{type:'basic',seed:101,bossSecs:20,vars:{troops:130,tough:300}},
-  'C02-P01:4':{type:'rough',seed:101,bossSecs:20,vars:{troops:130,tough:360}},
-  'C02-P01:7':{type:'swarm',seed:101,bossSecs:20,vars:{troops:140,tough:315}},
-  'C02-P01:8':{type:'elite',seed:101,bossSecs:20,vars:{troops:140,tough:370,boxes:1}},
-  'C02-P01:13':{type:'trick',seed:101,bossSecs:20,vars:{troops:150,tough:315,boxes:1}},
+  'C02-P01:3':{type:'basic',seed:101,bossSecs:20,vars:{troops:130,tough:265}},
+  'C02-P01:4':{type:'rough',seed:101,bossSecs:20,vars:{troops:130,tough:330}},
+  'C02-P01:7':{type:'swarm',seed:101,bossSecs:20,vars:{troops:140,tough:290}},
+  'C02-P01:8':{type:'elite',seed:101,bossSecs:20,vars:{troops:140,tough:340,boxes:1}},
+  'C02-P01:13':{type:'trick',seed:101,bossSecs:20,vars:{troops:150,tough:290,boxes:1}},
 });
 
 export const c02BossHpMul=L=>C02_BOSS_HP[L]??1;

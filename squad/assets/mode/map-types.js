@@ -36,9 +36,9 @@ export const MAP_TYPES = Object.freeze({
   elite: type('정예 등장', '수는 적지만 방패병과 거구가 길을 막아요',
     {length:440, crowd:5,  waves:6, walls:0, traps:0, supply:4, tough:205}, {shield:5, brute:4, grunt:1}, {deep:1}, {guns:['marksman'], ammo:['burst'], heroes:['penguin','nabi']}),
   rough: type('험난한 길', '멀고, 막히고, 함정이 많아요',
-    {length:600, crowd:6,  waves:5, walls:3, traps:5, supply:3, tough:190}, {grunt:8, bomb:2}, {ball:1}, {guns:[], ammo:[], heroes:['sprite','nabi','puppy']}),
+    {length:600, crowd:6,  waves:5, walls:3, traps:5, supply:3, tough:190}, {grunt:8, bomb:2}, {ball:1}, {guns:[], ammo:[], heroes:['sprite','puppy']}),
   trick: type('변칙 공격', '멀리서 쏘고, 달려들어 터져요',
-    {length:440, crowd:6,  waves:7, walls:0, traps:0, supply:4, tough:160}, {cannon:4, spit:3, bomb:3}, {wide:1}, {guns:['shotgun'], ammo:['acid'], heroes:['click','sprite','penguin']}),
+    {length:440, crowd:6,  waves:7, walls:0, traps:0, supply:4, tough:160}, {cannon:4, spit:3, bomb:3}, {wide:1}, {guns:['shotgun'], ammo:['acid'], heroes:['click','sprite','nabi']}),
 });
 
 export function seeded(seed) {
