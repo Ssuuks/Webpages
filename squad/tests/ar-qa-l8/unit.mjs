@@ -1,0 +1,81 @@
+// Exercise the actual main.js UI entry functions with a minimal isolated DOM;
+// no mock progression/settlement ownership or product code copied into the test.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const source=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
+const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
+function slice(start,end){return source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));}
+function fixture(){
+ const nodes=new Map(),timers=new Map();let next=0;
+ const pane={scrollTop:340},nested={scrollTop:120};
+ const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,style:{},dataset:{},scrollTop:0,
+  classList:{values:new Set(),contains(k){return this.values.has(k)},toggle(k,v){v?this.values.add(k):this.values.delete(k)}},querySelector:()=>null,querySelectorAll:()=>[pane,nested],
+  setAttribute(k,v){this[k]=v;},textContent:''});return nodes.get(id)};
+ const nop=()=>{};
+ const g=vm.createContext({$,data:{coins:289,deck:{lead:'fox'}},mode:'card',s:null,SCREENS:['scrTown','scrCard','scrHero'],TOWN_SUBSCREENS:new Set(),
+  townSceneVisible:false,vnBattleReveal:null,closeResourceHint:nop,townView:{setActive:nop},renderVillageTabs:nop,trainingView:{track:nop,setView:nop},matesView:{setView:nop},renderHero:nop,armHistory:nop,sfx:{click:nop},
+  syncSkillAvoidRect:nop,syncFormationHudTop:nop,renderer:{},updateMusic:nop,arenaSpeechT:0,compact:String,heroTab:'hero',heroPickFromCard:false,
+  setTimeout(fn){timers.set(++next,fn);return next;},clearTimeout(id){timers.delete(id);}});
+ vm.runInContext(slice('let toastT = 0;','let arenaSpeechT = 0;')+
+   slice('function show(id) {','// Legacy internal')+
+   slice('function showHudCoins(amount)','function updateHud()')+
+   slice('function openHero(tab','function openUpg('),g);
+ return {g,$,timers,pane,nested};
+}
+test('first and returning sortie card reads money from the committed current save',()=>{
+ const {g,$}=fixture();$('hudCoins').textContent='0';g.show('scrCard');
+ assert.equal($('hudCoins').textContent,'289');assert.equal($('hudCoins')['aria-label'],'코인 289');
+ g.data.coins=298;g.show('scrCard');assert.equal($('hudCoins').textContent,'298');
+ g.data.coins=201;g.show('scrHero');assert.equal($('hudCoins').textContent,'298');
+});
+test('quick launch stage banner is a HUD flow row; clears on timeout or leaving play',()=>{
+ const {g,$,timers}=fixture();
+ assert.match(html,/<div id="hudLiveStatus" hidden><\/div>\s*<div id="stageStartNotice" hidden role="status"><\/div>/);
+ assert.match(source,/ownedRunId=run.id;[\s\S]*?mode = 'play';[\s\S]*?show\(null\);\s*showStageStartNotice\(stageNotice\)/);
+ g.mode='play';g.showStageStartNotice('레벨 9 · ★★★ 355명');assert.equal($('stageStartNotice').hidden,false);
+ assert.equal($('stageStartNotice').textContent,'레벨 9 · ★★★ 355명');[...timers.values()][0]();assert.equal($('stageStartNotice').hidden,true);
+ g.showStageStartNotice('레벨 10');g.mode='pause';g.show('scrHero');assert.equal($('stageStartNotice').hidden,true);
+});
+test('reopening formation starts at the top without moving the scroll on in-screen refresh',()=>{
+ const {g,pane,nested}=fixture();g.mode='card';g.openHero();
+ assert.equal(pane.scrollTop,0);assert.equal(nested.scrollTop,0);
+ pane.scrollTop=220;nested.scrollTop=43;g.openHero();
+ assert.equal(pane.scrollTop,220);assert.equal(nested.scrollTop,43);
+});
+test('new companion receipt uses the accessible facility instead of a future training ground',()=>{
+ const line=source.split('\n').find(l=>l.includes('if (otherMates.length) lines.push'));
+ const g={otherMates:['fox'],MATES:{fox:{name:'모루'}},lines:[],presettled:()=>true};
+ vm.runInNewContext(line,g);assert.equal(g.lines[0][1],'모루 — 동료 편성에서 만나요');
+ g.presettled=()=>false;vm.runInNewContext(line,g);assert.equal(g.lines[1][1],'모루 — 훈련소에서 만나요');
+});
+
+test('formation informational toast never carries onto a sortie card or battle HUD',()=>{
+ const {g,$}=fixture();g.mode='hero';g.toast('1장 엔딩 후 지원 가능');
+ assert.equal($('toast').hidden,false);g.show('scrHero');assert.equal($('toast').hidden,false);
+ g.mode='card';g.show('scrCard');assert.equal($('toast').hidden,true);
+ g.mode='play';g.toast('전투 알림');g.show(null);assert.equal($('toast').hidden,false);
+});
+
+
+test('skill charge indicator is graphical, no numeric percent; other states remain readable',()=>{
+ const nodes=new Map(), progress=[];
+ const $=id=>{if(!nodes.has(id))nodes.set(id,{textContent:'',style:{setProperty:(k,v)=>progress.push(v)},classList:{toggle(){}},setAttribute(k,v){this[k]=v;}});return nodes.get(id)};
+ const h={id:'fox',charge:.12,act:0,cd:0};
+ const g=vm.createContext({$,s:{hero:h},mode:'play',brFor:()=>null,data:{set:{autoSkill:false}},HEROES:{fox:{skill:{name:'Counter'}}}});
+ vm.runInContext(slice("let skillState = ''","function updateSpChips()"),g);
+ const update=()=>g.updateHeroUi();
+ update();assert.equal($('skillMode').textContent,'\uC218\uB3D9 \u00B7 \uCDA9\uC804 \uC911');
+ assert.equal(progress.at(-1),'0.120');h.charge=.78;update();
+ assert.equal(progress.at(-1),'0.780');assert.equal($('skillMode').textContent,'\uC218\uB3D9 \u00B7 \uCDA9\uC804 \uC911');
+ assert.doesNotMatch($('skillBtn')['aria-label'],/%/);
+ h.charge=1;update();assert.match($('skillMode').textContent,/\uC900\uBE44!/);
+ g.data.set.autoSkill=true;update();assert.match($('skillMode').textContent,/\uC790\uB3D9 \uB300\uAE30/);
+ h.act=3;update();assert.match($('skillMode').textContent,/\uBC1C\uB3D9 3\uCD08/);
+ h.act=0;h.cd=7;update();assert.match($('skillMode').textContent,/\uB300\uAE30 7\uCD08/);
+ // A reinforcement skill (딸깍) shows how many troops would join now, and follows that number while it waits.
+ Object.assign(h,{cd:0,skillGain:96});g.fmtN=String;g.data.set.autoSkill=false;update();assert.equal($('skillMode').textContent,'수동 · +96명');
+ h.skillGain=120;update();assert.equal($('skillMode').textContent,'수동 · +120명');
+ assert.equal($('skillLbl').textContent,'Counter');
+});
