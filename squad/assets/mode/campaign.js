@@ -66,7 +66,7 @@ export function campaignLearning(L,cycle,{first,kMin}) {
 export const campaignGrowthV3=({cycle=1,kind,L})=>(kind??(cycle===1?'campaign':''))==='campaign'&&growthV3Stage(L,cycle);
 export function campaignLaunchOptions(opt,{cycle=1,kind,L}={}) {
   return {kind:kind??(cycle===1?'campaign':cycle===2?'learning':'patrol'),growthV3:campaignGrowthV3({cycle,kind,L}),
-    start:opt.start,fire:opt.fire,
+    start:opt.start,fire:opt.fire,weapon:opt.gun??'rifle',
     hero:opt.hero?{...opt.hero,lv:Math.min(10,opt.hero.lv),charge:(opt.hero.star?0.5:0.35)*100}:null,
     // Click support is a G02 segment policy, not an E06 combat source.
     coinSupports:opt.pets??[],

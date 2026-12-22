@@ -28,11 +28,21 @@ export const SPECIAL_DAMAGE_COEFFICIENTS = Object.freeze({
 
 // CD-BAL hero presets (V3 only): basic-slot coefficient per captain on top of the CG-01 role budget (heroDps), default 1.
 // Compensates kits whose basic attack lands less often than the role budget assumes, measured on the standard presets:
-// 모루(fox, 4 m) and 영차(newt, 5 m) are melee reach; 나비(nabi) snipes one target at a time; 짤랑(puppy) clears the
-// front obstacle first (clearFront), so part of its basic budget lands on props. Applied by forces.desired.
-export const HERO_DAMAGE_COEFFICIENTS = Object.freeze({ 'bhero:fox': 1.5, 'bhero:nabi': 1.5, 'bhero:newt': 2, 'bhero:puppy': 1.5 });
+// 모루(fox, 4 m) and 영차(newt, 5 m) are melee reach; 나비(nabi) snipes one target at a time; Below 1: 짤랑(puppy) hits up to
+// eight foes three times per cast, each at the single-target budget, so its area basic is cut (2026-12-22, was 1.5).
+// Applied by forces.desired.
+export const HERO_DAMAGE_COEFFICIENTS = Object.freeze({ 'bhero:fox': 1.5, 'bhero:nabi': 1.5, 'bhero:newt': 2, 'bhero:puppy': 0.4 });
 export const heroDamageCoefficient = id => HERO_DAMAGE_COEFFICIENTS[id] ?? 1;
 
+// Body gun trade-off, one table for every mode (2026-12-22): range stays with the gun, so the long rifle really fires
+// slower and the short shotgun hits harder. `rate` multiplies the live fire rate (the catalog period cannot do this:
+// attackForDps gives a slower period a bigger shot); `power` multiplies damage per shot. Missing = 1.
+export const BODY_WEAPON_TUNING = Object.freeze({
+  'bweapon:rifle': Object.freeze({rate: 0.92, power: 1}),
+  'bweapon:shotgun': Object.freeze({rate: 1, power: 1.2}),
+});
+const PLAIN_WEAPON = Object.freeze({rate: 1, power: 1});
+export const bodyWeaponTuning = id => Object.hasOwn(BODY_WEAPON_TUNING, id) ? BODY_WEAPON_TUNING[id] : PLAIN_WEAPON;
 /** Crowd bonus of a kit's basic attack (kit data `crowd`, V3 only), whole percent: 0 at the reference troops, `bonusPct` at
  *  `fullRatio` times them. It follows the live count, so losses lower it. Kits without `crowd` have none. */
 export const crowdBonusPct = (crowd, n, reference) => !crowd || !(reference > 0) ? 0

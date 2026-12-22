@@ -5,7 +5,7 @@
 // N, the roster levels and the active modifiers, and only differences are written (S2 `from` keeps the cooldown, flying
 // shots keep their activation snapshot). BR calls it once at R9' and R9 and after a command, so a body tier swaps at
 // most once per point. Queue items name a ROLE slot, resolved at R6b (v4.3). No content-ID branches.
-import { activeTroopPromotion, attackForDps, bodyDps, distanceMm, growthPace, growthStep, heroDamageCoefficient, crowdBonusPct, heroDps, heroGrowthRole, specialDps } from './growth.js';
+import { activeTroopPromotion, attackForDps, bodyDps, bodyWeaponTuning, distanceMm, growthPace, growthStep, heroDamageCoefficient, crowdBonusPct, heroDps, heroGrowthRole, specialDps } from './growth.js';
 import { DT } from '../kernel/contracts.js';
 import { heroDepthOffset, radiusWithCap } from './geometry.js';
 import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct, attackSourceMatches, SQUAD_R_CAP } from './content.js';
@@ -123,8 +123,9 @@ export function desired(ctx, n = ctx.st.squad.n) {
   // Normalize the ordinary tier, not the ammo profile: profile coefficient, pierce and riders retain their quirks.
   const bodyAtk = growthOn ? attackForDps(bodyDps(n,(cards?.body??0)/10) * (ctx.cfg.initial?.attackMul ?? 1), abilityDef(bodyAbility(w,n))) : shotAtk;
   const promotion=activeTroopPromotion(ctx.st.growth,ctx.st.clock?.tick);
-  const promotedBodyAtk=promotion?bodyAtk*(1+promotion.pct/100):bodyAtk;
-  const out = { body: { tier, key, ...base(mul(ctx, 'attack.mul', 'body', promotedBodyAtk, f.body.weapon), mul(ctx, 'attack.speed', 'body', 1, f.body.weapon), [slot(ctx, 'body', ability, w.aim === undefined, f.body.weapon)]) }, sources: [], kits: [] };
+  const gun=bodyWeaponTuning(f.body.weapon);
+  const promotedBodyAtk=(promotion?bodyAtk*(1+promotion.pct/100):bodyAtk)*gun.power;
+  const out = { body: { tier, key, ...base(mul(ctx, 'attack.mul', 'body', promotedBodyAtk, f.body.weapon), mul(ctx, 'attack.speed', 'body', gun.rate, f.body.weapon), [slot(ctx, 'body', ability, w.aim === undefined, f.body.weapon)]) }, sources: [], kits: [] };
   for (const s of f.sources) {
     const d = ctx.def(s.def), level = sq.sp.find(x => x.order === s.order).lv, L = specialLevel(d, level);
     const specialAtk = growthOn && abilityDef(L.ability).filter === 'hostile'

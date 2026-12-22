@@ -2,7 +2,7 @@ import {sendOpen} from '../../assets/send.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {C02_LEVELS,C02_REGIONS,c02RegionAt,c02ChaptersCleared,c02Playable} from '../../assets/c02.js';
-import {c02BalanceIds,c02BossHpMul} from '../../assets/mode/c02-balance.js';
+import {c02BalanceIds,c02BossHpMul,C02_MAP_TYPES} from '../../assets/mode/c02-balance.js';
 import {prepareC02CampaignLevel,c02StageAt} from '../../assets/mode/c02-campaign.js';
 import {createCampaignSession,mainStoryLevel,projectCampaignStage} from '../../assets/battle/campaign-session.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
@@ -30,15 +30,18 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
   for(let L=1;L<=C02_LEVELS;L++){
     const profile=c02StageAt(L), level=prepareC02CampaignLevel(L);
     const donor=mainStoryLevel(prepareDonorLevel(profile.sourceLevel));
-    if(!c02BalanceIds.includes(profile.id)){
+    if(!c02BalanceIds.includes(profile.id)&&!C02_MAP_TYPES[profile.id]){
       assert.deepEqual(level.foes,donor.foes);
       assert.deepEqual(level.rows,donor.rows);
     }
-    // APPROVED-DIFF (2026-12-22): V3 covers all of C02, so every boss is fitted by one per-stage table.
-    assert.equal(level.bossHp,Math.max(1,Math.round(donor.bossHp*c02BossHpMul(L))));
-    assert.deepEqual(level.foes.map(x=>[x.id,x.x,x.z,x.kind]),donor.foes.map(x=>[x.id,x.x,x.z,x.kind]));
-    assert.deepEqual(level.rows.map(x=>[x.id,x.z,x.cells.length]),donor.rows.map(x=>[x.id,x.z,x.cells.length]));
-    assert.deepEqual(level.props,donor.props);
+    // APPROVED-DIFF (2026-12-22, user): five stages are drawn by map type instead of a donor road (ar-map-types).
+    if(!C02_MAP_TYPES[profile.id]){
+      // APPROVED-DIFF (2026-12-22): V3 covers all of C02, so every boss is fitted by one per-stage table.
+      assert.equal(level.bossHp,Math.max(1,Math.round(donor.bossHp*c02BossHpMul(L))));
+      assert.deepEqual(level.foes.map(x=>[x.id,x.x,x.z,x.kind]),donor.foes.map(x=>[x.id,x.x,x.z,x.kind]));
+      assert.deepEqual(level.rows.map(x=>[x.id,x.z,x.cells.length]),donor.rows.map(x=>[x.id,x.z,x.cells.length]));
+      assert.deepEqual(level.props,donor.props);
+    }
     assert.equal(newCampaignDisplay(level).mapId,profile.mapId);
     const session=createCampaignSession({level,content,runId:'c02-test',bossGap:8,start:30,biome:level.mapId});
     const mode=session.checkpoint().battle.config.mode;

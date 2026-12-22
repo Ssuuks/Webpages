@@ -3883,14 +3883,23 @@ export function createRenderer(cvs, opt = {}) {
       if (prev !== fr && (fr === 0 || fr === 2)) part(f.x + (fr ? 0.4 : -0.4), 0.05, z, 0, 0.6, 0, 0.35, '#E6D2B0', 2, 0, 'dust');
       bruteStep.set(f.id, fr);
     }
-    if ((f.kind === 'brute' || f.kind === 'spit' || f.elite) && f.hp < f.max) {
+    // 거구·독침·정예의 체력바: 맞기 전부터 보인다. 앞의 적에 가리지 않게 모아 두었다가 다 그린 뒤 얹는다
+    if (f.kind === 'brute' || f.kind === 'spit' || f.elite) {
       const r = atlas.get(sheet, fr, st);
       const bw = Math.max(8, Math.round(r.w * 0.7));
-      const bx = Math.round(pxs - bw / 2), by = Math.round(pys) - r.ay - (f.elite ? 9 : 4);
-      ctx.fillStyle = OUT; ctx.fillRect(bx - 1, by, bw + 2, 3);
-      ctx.fillStyle = '#FF5D5D'; ctx.fillRect(bx, by + 1, Math.max(1, Math.round((bw * Math.max(0, f.hp)) / f.max)), 1);
+      foeBars.push(Math.round(pxs - bw / 2), Math.round(pys) - r.ay - (f.elite ? 9 : 4), bw, Math.max(1, Math.round((bw * clamp(f.hp / f.max, 0, 1)))), ctx.globalAlpha);
     }
     ctx.globalAlpha = 1;
+  }
+  const foeBars = [];   // x, y, 너비, 찬 너비, 투명도
+  function drawFoeBars() {
+    for (let i = 0; i < foeBars.length; i += 5) {
+      const x = foeBars[i], y = foeBars[i + 1], w = foeBars[i + 2];
+      ctx.globalAlpha = foeBars[i + 4];
+      ctx.fillStyle = OUT; ctx.fillRect(x - 1, y, w + 2, 3);
+      ctx.fillStyle = '#FF5D5D'; ctx.fillRect(x, y + 1, foeBars[i + 3], 1);
+    }
+    foeBars.length = 0; ctx.globalAlpha = 1;
   }
 
   /* ---------- 보스 ---------- */
@@ -4445,7 +4454,7 @@ export function createRenderer(cvs, opt = {}) {
     // 총구 불꽃은 60Hz 시계로(120Hz 화면에서 두 배로 번쩍이지 않게, T8)
     const fire = !loop && !gh && !won && q.n > 0 && s.t > 0 && u.fire && muzzleOn(f60, u.ph, firePeriod, quality === 'low');
     const scale = (u.scale ?? 1) * actorArtScale;
-    const nativeRank=pxRank&&!(shotgun&&u.t===0)?pxRank:null;
+    const nativeRank=pxRank;   // 산탄총 보병도 같은 원본 도트(총구 불꽃만 산탄용으로 따로 얹는다) — 예전 작은 그림으로 바뀌지 않게
     const walker = walkingRank;
     const nf=moving?(walker?advanceFireFrame(BODY_WALK,runStride,u.id,true):((runStride*10+ph)|0)&7):0;
     let recoil=0, shotAge=Infinity;
@@ -6500,6 +6509,7 @@ export function createRenderer(cvs, opt = {}) {
         default:
       }
     }
+    drawFoeBars();
     // 오래된 렌더러 상태 정리
     if (lodScen.size > 400) lodScen.clear();
     if (lodFoe.size > 600) lodFoe.clear();

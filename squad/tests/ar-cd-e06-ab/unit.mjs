@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { l2 as common, AFFINITY_ID } from '../../assets/catalog/battle-common.js';
 import { l2, battle, bindings, bodyWeaponId } from '../../assets/catalog/battle-allies.js';
 import { assembleBattleContent, shotAttackOf, shotTierOf, variantId } from '../../assets/battle/content.js';
+import { bodyWeaponTuning } from '../../assets/battle/growth.js';
 import { radiusOf } from '../../assets/battle/squad.js';
 import { createBattle, restoreBattle } from '../../assets/battle/runtime.js';
 import { createL2Session, restoreL2Session } from '../../assets/battle/l2/engine.js';
@@ -100,14 +101,14 @@ for(const w of weapons) test('AB02 ' + w + ' ten tier boundaries, attack indepen
     assert.equal(d.shotTable[shotTierOf(d,n)].shots,shots);
     assert.equal(slot(bt,body(bt).l2).ability,variantId(d.template,shots));
     const atk=shotAttackOf(d,n);
-    assert.ok(atk>=prev); assert.equal(body(bt).atk,atk); prev=atk;
+    assert.ok(atk>=prev); assert.equal(body(bt).atk,atk*bodyWeaponTuning(bodyWeaponId(w)).power); prev=atk; // APPROVED-DIFF 2026-12-22: gun trade-off table
     assert.ok(radiusOf(n)<=1.4);
   }
   for(const a of [d.template,...d.profiles.map(p=>p.template)]){
     const t=C.l2.require('l2ability',a).data;
     assert.equal(t.delivery.homing,undefined);
     assert.equal(t.targeting.mode,'forward');
-    assert.equal(t.attackType,'l2attack:'+({rifle:'light',shotgun:'shotgun',marksman:'rifle'}[w]));
+    assert.equal(t.attackType,'l2attack:'+({rifle:'light',shotgun:'body-shotgun',marksman:'body-rifle'}[w])); // APPROVED-DIFF 2026-12-23: the squad's 소총 and 산탄총 have their own affinity rows
   }
 });
 for(const s of specials) test('AB03 special growth ' + s, () => {
@@ -186,8 +187,9 @@ test('AB09 all seven ammo coexist; pierce and shock actually hit distinct target
   run(bt,240);
   const b=body(bt), sl=slot(bt,b.l2), stats=bt.l2view().ledger()[b.l2], log=stats.byAbility;
   assert.equal(b.profile,'pierce');
-  assert.equal(sl.riders.length,5);
-  assert.equal(b.spd,1.25);
+  // APPROVED-DIFF 2026-12-22 (user): frost adds a foe-only deep slow, rapid 1.25 -> 1.2.
+  assert.equal(sl.riders.length,6);
+  assert.equal(b.spd,1.2);
   const direct=log[sl.ability], arc=log['l2ability:ally-shock-arc'];
   assert.ok(direct.hits>stats.shots, 'pierce must strike more than one target per projectile on average: '+JSON.stringify({direct,shots:stats.shots}));
   assert.ok(arc.hits>0 && arc.damage>0,'shock must actually damage a neighbour');
