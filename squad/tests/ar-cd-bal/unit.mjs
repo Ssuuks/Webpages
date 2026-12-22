@@ -230,16 +230,32 @@ test('딸깍 support: only surplus troops stay (★1 15% … ★5 20% instead of
   assert.ok(plain.every(r=>r.stay===undefined));
   assert.deepEqual(endless('mungchi',[{id:'click',lv:10}]).checkpoint().battle.config.loadout.supports,[],'no in-battle support source');
 });
-test('으뜸 knockback: captain passive, skill and support raise the chance with their level (Lv1 10% … Lv10 19%); push and cooldown stay',()=>{
+test('으뜸 knockback: captain passive, skill and support raise the chance with their level (Lv1 10% … Lv10 19%); push is 2m for all, cooldown stays',()=>{
   const eff=id=>content.l2.require('l2effect',id).data;
   for(const key of ['eutteum-knockback','eutteum-knockback-specials','eutteum-knockback-sniper']){
     const ids=content.battle.require('bmod','bmod:ally-'+key).data.effects[0].ids;
     assert.deepEqual(ids.map(id=>Math.round(eff(id).chance*100)),[10,11,12,13,14,15,16,17,18,19],key);
+    assert.equal(eff(ids[0]).op.distance.value,2,key);   // 2026-12-23 사용자 결정: 1m → 2m
     for(const id of ids){assert.deepEqual(eff(id).op,eff(ids[0]).op);assert.deepEqual(eff(id).limit,eff(ids[0]).limit);}
   }
   const p=endless('eutteum');for(let i=0;i<60*8;i++)p.step(campaignBotInput(p.screen));
   const g=p.session.growth();assert.equal(g.role,'defense');assert.ok(g.bonusPct>=5);
   assert.ok(JSON.stringify(p.checkpoint().battle.l2).includes('l2effect:ally-knockback-lv5"'),'the Lv5 id is the one installed');
+});
+
+// 2026-12-23: supports work without a sniper or a crate; the eutteum support reuses the captain's riders (no new body rider id).
+test('supports: ★1/★5 values, eutteum support shares the captain riders, click keeps its rest-only support',()=>{
+  const fx=id=>content.battle.require('bsupport','bsupport:'+id).data.passive.flatMap(p=>content.battle.require('bmod',p.mod).data.effects);
+  const at=(id,kind,src)=>{const e=fx(id).find(x=>x.kind===kind&&(!src||x.src?.includes(src)));return [e.value[1],e.value[9]].map(v=>Math.round(v*1000)/1000);};
+  assert.deepEqual(at('mungchi','gate.bonus'),[2,6]);
+  assert.deepEqual(at('nabi','attack.mul','body'),[1.08,1.15]);
+  assert.deepEqual(at('newt','attack.speed','body'),[1.08,1.15]);
+  assert.deepEqual(at('puppy','gate.reduce'),[0.18,0.35]);
+  assert.deepEqual(at('cat','loss.contact'),[0.15,0.3]);
+  const lead=content.battle.require('bmod','bmod:ally-eutteum-knockback').data.effects[0].ids;
+  assert.deepEqual(fx('eutteum').map(e=>e.src[0]),['body','special']);
+  for(const e of fx('eutteum'))assert.deepEqual(e.ids,lead);
+  assert.equal(content.battle.list('bsupport').some(x=>x.id==='bsupport:click'),false);
 });
 
 // 2026-12-22: V3 firepower and the #643 boss HP table meet in one place (C1_BOSS_HP / C02_BOSS_HP). Played, not computed:
