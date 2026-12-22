@@ -10889,7 +10889,24 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
               "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
             }
           ]
         },
@@ -10923,24 +10940,7 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -10951,7 +10951,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         }
@@ -11277,7 +11277,7 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -11600,7 +11600,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -11682,7 +11682,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -11811,7 +11811,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -11921,7 +11921,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -11932,7 +11932,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -11943,7 +11943,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -11954,7 +11954,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -11965,7 +11965,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -11976,7 +11976,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -11987,7 +11987,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -11998,7 +11998,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -12009,7 +12009,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -12020,7 +12020,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -12031,7 +12031,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -12042,7 +12042,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         }
@@ -12102,7 +12102,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -12353,7 +12353,7 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -23580,7 +23580,7 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },

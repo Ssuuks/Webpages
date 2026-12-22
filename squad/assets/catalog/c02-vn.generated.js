@@ -3925,7 +3925,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "cat",
                   "art": "cat",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "sad"
                 }
               ]
             }

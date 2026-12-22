@@ -179,7 +179,7 @@ export const C02_VN_PLAN = {
       f('뭉치: “추모비에 없던',0,'mungchi'),
       f('쪽지: “네. 손님 마흔한 명',0,'cat'),
       f('뭉치: “누군지도',0,'mungchi'),
-      f('쪽지: “……지휘관님이에요.',0,'cat',null,close('upper','cat')),
+      f('쪽지: “……지휘관님이에요.',0,'cat',null,close('upper','cat:sad')),
       f('(뭉치가 서류에서','뭉치가 서류에서 눈을 떼고 나를 봤다.','narr',null,close('upper','mungchi:serious')),
       f('뭉치: “그런데 회사는 그때부터',0,'mungchi'),
       f('쪽지: “네. 실종된 것도',0,'cat'),
