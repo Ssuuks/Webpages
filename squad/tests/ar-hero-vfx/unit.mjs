@@ -1,7 +1,7 @@
 // 영웅별 연출(표시 전용): 모든 영웅이 평타·스킬에서 무언가를 그리고, 화면 상태를 바꾸지 않는다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createHeroVfx} from '../../assets/pix/hero-vfx.js';
+import {createHeroVfx,isSniperHit} from '../../assets/pix/hero-vfx.js';
 import {battle} from '../../assets/catalog/battle-allies.js';
 
 const heroes=battle.filter(d=>d.namespace==='bhero').map(d=>d.id.split(':')[1]);
@@ -31,4 +31,23 @@ test('one attack hitting many foes shows at most three impact marks and the list
   assert.equal(vfx.size,3);
   for(let a=0;a<200;a++)vfx.events(s,[{t:'heroBasicVfx',phase:'hit',x:0,z:4,act:100+a}],0);
   assert.ok(vfx.size<=90);
+});
+
+test('the sniper mark comes only from a real sniper hit record',()=>{
+  const hit={t:'shotHit',source:'special',sourceDef:'bspecial:sniper',x:0,z:9};
+  assert.equal(isSniperHit(hit),true);
+  for(const e of [{...hit,sourceDef:'bspecial:rocket'},{...hit,source:'body'},{t:'vfxCast',source:'special',sourceDef:'bspecial:sniper'},undefined])
+    assert.equal(isSniperHit(e),false);
+});
+
+test('shout words are held back while the skill cut-in shows the skill name',()=>{
+  const words=cut=>{
+    const vfx=createHeroVfx(), seen=[];
+    const g=new Proxy({},{get:(_,k)=>k==='fillText'?t=>seen.push(t):()=>{},set:()=>true});
+    vfx.events({hero:{id:'fox'}},[{t:'heroCast',id:'fox',x:0,z:2}],0,{shake(){},flash(){}});
+    vfx.draw(g,project,.4,{id:'fox',act:1,cut,R:1,squad:{x:0,z:0},hero:{x:0,z:2}});
+    return seen;
+  };
+  assert.ok(words(false).includes('카운터!'));
+  assert.equal(words(true).includes('카운터!'),false);
 });

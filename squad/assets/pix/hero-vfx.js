@@ -364,6 +364,9 @@ function zap(t, x, y, a, len, c, seed) {
 }
 
 /** 영웅 연출 재생기. events는 화면 사건, draw는 매 프레임(월드 연출 층). */
+/* 저격 명중 표시는 엔진의 실제 충돌 기록만 쓴다 — 빗나가거나 사거리가 끝난 탄은 표시하지 않는다 */
+export const isSniperHit = e => e?.t === 'shotHit' && e.source === 'special' && String(e.sourceDef ?? '').split(':').pop() === 'sniper';
+
 export function createHeroVfx() {
   const CAP = 90;
   let list = [], count = 0, lastAct = new Map();
@@ -394,6 +397,7 @@ export function createHeroVfx() {
       now = time;
       if (!list.length && !(world.act > 0)) return;
       const t = tools(g, project);
+      if (world.cut) t.word = () => {};   // 컷인이 스킬 이름을 보여 주는 동안에는 외침 글자를 겹치지 않는다
       g.save();
       if (world.act > 0) HERO_FX[world.id]?.aura?.(t, world, time);
       list = list.filter(o => time - o.born <= o.dur);
