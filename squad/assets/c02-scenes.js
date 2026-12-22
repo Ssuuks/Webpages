@@ -12,7 +12,7 @@ export function c02NarrativeDefinitions(regions=C02_PREVIEW_REGIONS){
     return region.scenes.map(scene=>{
       const card=scene.phase==='entry'||scene.phase==='preBoss';
       const trigger=card?'card':scene.phase==='ending'?'ending':'after';
-      const L=card&&scene.phase==='entry'?start:end;
+      const L=card&&scene.phase==='entry'?start:scene.afterStage?start+scene.afterStage-1:end;
       const rules=[eq('trigger-cycle',2),card?eq('trigger-level',L):clear(L)];
       const batch=region.id+':'+trigger+':'+L;
       const optional='br_click_settle';

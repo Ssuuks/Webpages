@@ -67,6 +67,8 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
     const scenes=r.scenes.map(s=>{
       if(!/^[a-z][a-z0-9_]*$/.test(s.id)||!s.title||!validPhase.has(s.phase)||prior.has(s.id)||
         (prior.size===0?s.after!==null:!prior.has(s.after)))throw Error('Invalid C02 preview scene: '+s.id);
+      if(s.afterStage!==undefined&&(s.phase!=='safeReturn'||!Number.isSafeInteger(s.afterStage)||s.afterStage<1||s.afterStage>r.provisionalStageCount))
+        throw Error('Invalid C02 scene stage: '+s.id);
       if(productNarrativeDefinitions().some(x=>x.id==='narrative-scene:'+s.id))throw Error('C02 preview shadows a shipped scene: '+s.id);
       prior.add(s.id);
       const cast=s.cast?readCast(s.cast,s.id):null;
@@ -90,7 +92,7 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
       const condition={kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:'lab:c02:'+s.id};
       defs.push({namespace:'narrative-scene',id:'narrative-scene:'+s.id,source:path+':'+source.lines[0],
         data:{title:s.title,trigger:'event',condition,priority:defs.length,frames}});
-      return {id:s.id,title:s.title,phase:s.phase,after:s.after,source,frames};
+      return {id:s.id,title:s.title,phase:s.phase,...(s.afterStage?{afterStage:s.afterStage}:{}),after:s.after,source,frames};
     });
     return {id,title:r.title,mapId:r.mapId,provisionalStageCount:r.provisionalStageCount,rewardCandidates,scenes};
   });

@@ -3318,12 +3318,206 @@ export const C02_PREVIEW_REGIONS = [
             }
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "C02-P06",
+    "title": "놀이공원",
+    "mapId": "park",
+    "provisionalStageCount": 20,
+    "rewardCandidates": [
+      {
+        "id": "execute",
+        "label": "소멸탄 소개 후보 (지급 미정)",
+        "status": "pending"
+      },
+      {
+        "id": "eutteum",
+        "label": "으뜸 전투 합류",
+        "status": "pending"
+      },
+      {
+        "id": "relic-all",
+        "label": "유물 선택 폭",
+        "status": "pending"
+      },
+      {
+        "id": "cap-final",
+        "label": "최종 강화",
+        "status": "pending"
+      },
+      {
+        "id": "click",
+        "label": "딸깍 (전체 3성 별도)",
+        "status": "pending"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "chief56",
+        "title": "출구를 닫으라 한 사람",
+        "phase": "entry",
+        "after": "lastline",
+        "source": {
+          "path": "lore/SCENARIO.md",
+          "lines": [
+            1513,
+            1514,
+            1515,
+            1517,
+            1518
+          ]
+        },
+        "frames": [
+          {
+            "who": "chief",
+            "text": "본사 서류 얘기, 남은 건 내 입으로 해야겄어.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "그때 운영 부장이 나였어.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "출구를 닫으라 한 사람도 나여.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "사람이 깔릴까 봐.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "그게 맞다고 믿었어.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "그래서 기다린 사람 마흔하나가 못 나왔어.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "용서해 달라고는 안 해.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "chief",
+            "text": "다 끝나면 그 이름들, 내가 읽을 거여.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "손님들한테 기다리라고 방송한 건 저예요.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "두고 나온 건 나야.",
+            "visual": {
+              "background": "town-night",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          }
+        ]
       },
       {
         "id": "br_eutteum_progress_c2_03",
         "title": "으뜸의 전격탄",
         "phase": "safeReturn",
-        "after": "lastline",
+        "afterStage": 3,
+        "after": "chief56",
         "source": {
           "path": "work/base-remaster/cast/eutteum.md",
           "lines": [
@@ -3477,11 +3671,12 @@ export const C02_PREVIEW_REGIONS = [
         "id": "c02p05_research",
         "title": "으뜸의 연구소",
         "phase": "safeReturn",
+        "afterStage": 6,
         "after": "br_eutteum_progress_c2_03",
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1475
+            1502
           ]
         },
         "frames": [
@@ -3612,199 +3807,6 @@ export const C02_PREVIEW_REGIONS = [
             }
           }
         ]
-      }
-    ]
-  },
-  {
-    "id": "C02-P06",
-    "title": "놀이공원",
-    "mapId": "park",
-    "provisionalStageCount": 20,
-    "rewardCandidates": [
-      {
-        "id": "execute",
-        "label": "소멸탄 소개 후보 (지급 미정)",
-        "status": "pending"
-      },
-      {
-        "id": "eutteum",
-        "label": "으뜸 전투 합류",
-        "status": "pending"
-      },
-      {
-        "id": "relic-all",
-        "label": "유물 선택 폭",
-        "status": "pending"
-      },
-      {
-        "id": "cap-final",
-        "label": "최종 강화",
-        "status": "pending"
-      },
-      {
-        "id": "click",
-        "label": "딸깍 (전체 3성 별도)",
-        "status": "pending"
-      }
-    ],
-    "scenes": [
-      {
-        "id": "chief56",
-        "title": "출구를 닫으라 한 사람",
-        "phase": "entry",
-        "after": "lastline",
-        "source": {
-          "path": "lore/SCENARIO.md",
-          "lines": [
-            1510,
-            1511,
-            1512,
-            1514,
-            1515
-          ]
-        },
-        "frames": [
-          {
-            "who": "chief",
-            "text": "본사 서류 얘기, 남은 건 내 입으로 해야겄어.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "chief",
-            "text": "그때 운영 부장이 나였어.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "chief",
-            "text": "출구를 닫으라 한 사람도 나여.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "chief",
-            "text": "사람이 깔릴까 봐.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "chief",
-            "text": "그게 맞다고 믿었어.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "chief",
-            "text": "그래서 기다린 사람 마흔하나가 못 나왔어.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "chief",
-            "text": "용서해 달라고는 안 해.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "chief",
-            "text": "다 끝나면 그 이름들, 내가 읽을 거여.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "손님들한테 기다리라고 방송한 건 저예요.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "mungchi",
-            "text": "두고 나온 건 나야.",
-            "visual": {
-              "background": "town-night",
-              "actors": [
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "center"
-                }
-              ]
-            }
-          }
-        ]
       },
       {
         "id": "parade",
@@ -3814,11 +3816,11 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            1484,
             1486,
+            1487,
             1488,
-            1489,
-            1490,
-            1491
+            1489
           ]
         },
         "frames": [
@@ -3909,15 +3911,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1525,
-            1526,
-            1527,
             1528,
             1529,
             1530,
-            1495,
             1531,
-            1533
+            1532,
+            1533,
+            1493,
+            1534,
+            1536
           ]
         },
         "frames": [

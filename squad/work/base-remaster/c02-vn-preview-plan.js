@@ -4,6 +4,7 @@ const f = (line, quote, who, background) => ({line, quote, who, ...(background ?
 const scene = (id,title,phase,after,background,frames) => ({id,title,phase,after,background,frames});
 const authored = (row, who, background) => ({row, who, ...(background ? {background} : {})});
 const castScene = (owner, ...args) => ({...scene(...args),cast:owner});
+const afterStage = (stage, s) => ({...s,afterStage:stage});
 const region = (title,mapId,count,rewardCandidates,scenes) => ({title,mapId,provisionalStageCount:count,rewardCandidates,scenes});
 export const C02_VN_PLAN = {
   'C02-P01': region('모래 고개','desert',15,[
@@ -151,17 +152,6 @@ export const C02_VN_PLAN = {
       f('쪽지: “네. 실종된 것도',0,'cat'),
       f('딸깍: “그 방송, 지금도',0,'click'), f('뭉치: “그럼 이번엔',0,'mungchi'),
     ]),
-    castScene('eutteum','br_eutteum_progress_c2_03','으뜸의 전격탄','safeReturn','lastline','town-hq',[
-      authored(0,'eutteum'), authored(1,'mungchi'), authored(2,'fox'),
-      authored(3,'narr','black'), authored(4,'eutteum'), authored(5,'mungchi'),
-    ]),
-    scene('c02p05_research','으뜸의 연구소','safeReturn','br_eutteum_progress_c2_03','town-hq',[
-      f('- **연구소.** 으뜸: “연구소까지',0,'eutteum'),
-      f('- **연구소.** 으뜸: “연구소까지',1,'eutteum'),
-      f('- **연구소.** 으뜸: “연구소까지',2,'sprite'),
-      f('- **연구소.** 으뜸: “연구소까지',3,'eutteum'),
-      f('- **연구소.** 으뜸: “연구소까지',4,'sprite'),
-    ]),
   ]),
   'C02-P06': region('놀이공원','park',20,[
     ['execute','소멸탄 소개 후보 (지급 미정)'],['eutteum','으뜸 전투 합류'],['relic-all','유물 선택 폭'],['cap-final','최종 강화'],['click','딸깍 (전체 3성 별도)'],
@@ -170,6 +160,18 @@ export const C02_VN_PLAN = {
       f('1. 밤. 촌장이',0,'chief'), f('2. 촌장 ',0,'chief'), f('3. 촌장 ',0,'chief'), f('5. 촌장 ',0,'chief'),
       f('6. 딸깍 ',0,'click'), f('6. 딸깍 ',1,'mungchi'),
     ]),
+    // 촌장 고백과 마지막 퍼레이드 사이의 숨 고르기. 지역 n번째 판을 이긴 뒤 재생한다.
+    afterStage(3,castScene('eutteum','br_eutteum_progress_c2_03','으뜸의 전격탄','safeReturn','chief56','town-hq',[
+      authored(0,'eutteum'), authored(1,'mungchi'), authored(2,'fox'),
+      authored(3,'narr','black'), authored(4,'eutteum'), authored(5,'mungchi'),
+    ])),
+    afterStage(6,scene('c02p05_research','으뜸의 연구소','safeReturn','br_eutteum_progress_c2_03','town-hq',[
+      f('- **연구소.** 으뜸: “연구소까지',0,'eutteum'),
+      f('- **연구소.** 으뜸: “연구소까지',1,'eutteum'),
+      f('- **연구소.** 으뜸: “연구소까지',2,'sprite'),
+      f('- **연구소.** 으뜸: “연구소까지',3,'eutteum'),
+      f('- **연구소.** 으뜸: “연구소까지',4,'sprite'),
+    ])),
     scene('parade','이번에는 맨 뒤에서','preBoss','chief56','p06-entrance',[
       f('**마지막 출격.**','딸깍은 방송실로, 지휘관은 출구로, 뭉치는 수레 앞으로 간다.','narr'),
       f('- 뭉치: “수레는 내가 맡을게.',0,'mungchi'), f('- (출구. 밤 방송',0,'bcast'),

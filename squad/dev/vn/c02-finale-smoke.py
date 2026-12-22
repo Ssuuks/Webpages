@@ -47,8 +47,8 @@ with sync_playwright() as pw:
         if(earlyCard[L]&&!a.game().scene.history['narrative-scene:'+earlyCard[L]]?.skipped)
           throw Error('Missing authored card before sortie '+L);
         await win(2,L);
-        if([15,25,40,55,70].includes(L))await drain({kind:'after',safeVillage:true},'return-'+L);
-        const reaction={15:'br_eutteum_progress_c2_01',25:'br_eutteum_progress_c2_02',55:'br_eutteum_progress_c2_05',70:'br_eutteum_progress_c2_03'}[L];
+        if([15,25,40,55,70,73,76].includes(L))await drain({kind:'after',safeVillage:true},'return-'+L);
+        const reaction={15:'br_eutteum_progress_c2_01',25:'br_eutteum_progress_c2_02',55:'br_eutteum_progress_c2_05',73:'br_eutteum_progress_c2_03',76:'c02p05_research'}[L];
         if(reaction&&!a.game().scene.history['narrative-scene:'+reaction]?.skipped)
           throw Error('Missing regional research reaction after stage '+L);
       }

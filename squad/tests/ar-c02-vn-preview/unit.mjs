@@ -145,23 +145,25 @@ test('early field beats are chapter cards, without adding hard dependencies to l
 
 import {ammoUnlocked} from '../../assets/domain/roster.js';
 import {labOpen} from '../../assets/lab.js';
-test('P05 unlock reactions reuse authored lines, follow the records, and do not postpone P06',()=>{
+test('P05 unlock reactions reuse authored lines and play one at a time between the confession and the parade',()=>{
   const shock=byId('br_eutteum_progress_c2_03'), research=byId('c02p05_research');
   for(const maxL of [70,71]){
     assert.equal(ammoUnlocked(publishedCatalog,'roster-ammo:shock',{stars:500,cycle2MaxLevel:maxL},false),maxL===71);
     assert.equal(labOpen({cyc:{2:{maxL}}}),maxL===71);
   }
   assert.equal(shock.source.path,'work/base-remaster/cast/eutteum.md');
-  assert.equal(shock.after,'lastline');
+  assert.equal(shock.after,'chief56');
   assert.equal(research.after,shock.id);
   assert.equal(byId('chief56').after,'lastline');
   assert.ok(shock.frames.some(f=>f.who==='fox'&&f.text.includes('이리 줘')));
   assert.ok(shock.frames.some(f=>f.who==='narr'&&f.visual.background==='black'));
   assert.match(text(research.id),/연구소까지.*내 천재성을.*내 설계도.*내일은 걷어드릴게요/);
-  for(const s of [shock,research]){
+  assert.equal(byId('parade').after,'chief56');
+  for(const [s,L,previous] of [[shock,73,'chief56'],[research,76,shock.id]]){
     const def=publishedCatalog.require('narrative-scene','narrative-scene:'+s.id).data;
     assert.equal(def.trigger,'after');
-    assert.deepEqual(def.condition.children.map(x=>[x.metric.kind,x.value]),[['trigger-cycle',2],['max-cleared-level',70]]);
+    assert.deepEqual(def.condition.children.slice(0,2).map(x=>[x.metric.kind,x.value]),[['trigger-cycle',2],['max-cleared-level',L]]);
+    assert.equal(def.condition.children[2].fact.id,'narrative-scene:'+previous);
     assert.doesNotMatch(text(s.id),/박격포/);
   }
 });
