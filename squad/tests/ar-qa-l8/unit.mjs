@@ -74,5 +74,8 @@ test('skill charge indicator is graphical, no numeric percent; other states rema
  g.data.set.autoSkill=true;update();assert.match($('skillMode').textContent,/\uC790\uB3D9 \uB300\uAE30/);
  h.act=3;update();assert.match($('skillMode').textContent,/\uBC1C\uB3D9 3\uCD08/);
  h.act=0;h.cd=7;update();assert.match($('skillMode').textContent,/\uB300\uAE30 7\uCD08/);
+ // A reinforcement skill (딸깍) shows how many troops would join now, and follows that number while it waits.
+ Object.assign(h,{cd:0,skillGain:96});g.fmtN=String;g.data.set.autoSkill=false;update();assert.equal($('skillMode').textContent,'수동 · +96명');
+ h.skillGain=120;update();assert.equal($('skillMode').textContent,'수동 · +120명');
  assert.equal($('skillLbl').textContent,'Counter');
 });

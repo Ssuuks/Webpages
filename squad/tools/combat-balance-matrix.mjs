@@ -14,7 +14,7 @@
 import {pathToFileURL, fileURLToPath} from 'node:url';
 import {readFile} from 'node:fs/promises';
 import {spawn} from 'node:child_process';
-import {GROWTH_V3_CAMPAIGN_END, P01_END} from '../assets/c1.js';
+import {C1_LEVELS, C1_WORLDS, worldStart, worldEnd} from '../assets/c1.js';
 
 export const HEROES = Object.freeze(['bori','cat','fox','mungchi','nabi','newt','penguin','puppy','sprite']);
 export const HERO_NAMES = Object.freeze({bori:'보리 (방어)',cat:'쪽지 (운영)',fox:'모루 (공격)',mungchi:'뭉치 (운영)',
@@ -28,7 +28,7 @@ function list(value, allowed, name) {
   return out;
 }
 export function parseArgs(args) {
-  const o = {rules:['v3','legacy'], policy:['greedy','sloppy'], stages:[2,GROWTH_V3_CAMPAIGN_END], heroes:[...HEROES], profiles:['favorable','average'], jobs:1};
+  const o = {rules:['v3','legacy'], policy:['greedy','sloppy'], stages:[2,C1_LEVELS], heroes:[...HEROES], profiles:['favorable','average'], jobs:1};
   for (let i = 0; i < args.length; i += 2) {
     const k = args[i], v = args[i+1];
     if (v === undefined) throw new RangeError(k+': value required');
@@ -38,7 +38,7 @@ export function parseArgs(args) {
     else if (k === '--profiles') o.profiles = list(v, PROFILES, 'profiles');
     else if (k === '--stages') {
       const [a, b = a] = v.split('-').map(Number);
-      if (!Number.isInteger(a) || !Number.isInteger(b) || a < 2 || b > GROWTH_V3_CAMPAIGN_END || a > b) throw new RangeError('--stages: 2–'+GROWTH_V3_CAMPAIGN_END);
+      if (!Number.isInteger(a) || !Number.isInteger(b) || a < 2 || b > C1_LEVELS || a > b) throw new RangeError('--stages: 2–'+C1_LEVELS);
       o.stages = [a, b];
     } else if (k === '--jobs') {
       o.jobs = Number(v);
@@ -87,7 +87,7 @@ async function runJobs(o) {
 const won = r => r.outcome === 'won';
 const sum = (a, f) => a.reduce((n, r) => n + f(r), 0);
 const quant = (v, p) => v[Math.floor(p * (v.length - 1))];
-export const RANGES = Object.freeze([['P01', 2, P01_END], ['P02', P01_END + 1, GROWTH_V3_CAMPAIGN_END]]);
+export const RANGES = Object.freeze(C1_WORLDS.map((_, w) => ['P0' + (w + 1), Math.max(2, worldStart(w)), worldEnd(w)]));
 const inRange = (r, [, lo, hi]) => r.L >= lo && r.L <= hi;
 const cell = rs => { const loss = rs.filter(r => !won(r)).length; return sum(rs, r => won(r) ? r.stars : 0) + (loss ? '·' + loss + '패' : ''); };
 

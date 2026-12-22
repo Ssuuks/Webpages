@@ -1,36 +1,36 @@
 // CD-BAL: targeted corrections for C02's imported routes; keys are stable C02
 // stage IDs. C01 generator/roads and Endless do not read this data.
 const TUNING=Object.freeze({
-  // Midbosses that fell in 2-6 s, before their own act.
-  'C02-P01:1':{sourceLevel:1,bossHpMul:3.8}, // L1
-  'C02-P01:2':{sourceLevel:2,bossHpMul:3.1}, // L2
-  'C02-P01:3':{sourceLevel:3,bossHpMul:4.2}, // L3
-  'C02-P01:4':{sourceLevel:4,bossHpMul:3.5}, // L4
-  'C02-P01:5':{sourceLevel:6,bossHpMul:2}, // L5
-  'C02-P01:6':{sourceLevel:7,bossHpMul:1.4}, // L6
-  'C02-P01:7':{sourceLevel:8,bossHpMul:1.9}, // L7
-  'C02-P01:14':{sourceLevel:15,bossHpMul:3.8}, // L14
-  'C02-P02:1':{sourceLevel:16,bossHpMul:1.6}, // L16
-  'C02-P02:2':{sourceLevel:17,bossHpMul:1.4}, // L17
-  'C02-P02:3':{sourceLevel:18,bossHpMul:1.4}, // L18
-  // Boss duels: long enough for the boss's own fight to show, short enough for the wall fight (standing still must lose).
-  'C02-P01:15':{sourceLevel:5,bossHpMul:3.2}, // L15
-  'C02-P02:10':{sourceLevel:20,bossHpMul:2}, // L25
-  'C02-P04:15':{sourceLevel:80,bossHpMul:2.9}, // L55
-  'C02-P05:15':{sourceLevel:40,bossHpMul:.6}, // L70
   'C02-P02:5':{sourceLevel:21,substitute:{id:4,from:'toxic',to:'ice'}}, // One visible source for Woomteum's frost study; no extra foe.
-  'C02-P03:15':{sourceLevel:60,bossHpMul:.68}, // L40: boss failure in both imperfect policies
-  'C02-P04:1':{sourceLevel:76,bossHpMul:.73,par:440,gates:[{z:556,from:-190,to:85}]}, // L41: allow recovery after the forest boss
+  'C02-P03:13':{sourceLevel:69,gates:[{z:64,from:10,to:18}]}, // L38: V3 formations fell before the arena; one larger first gift
+  'C02-P04:1':{sourceLevel:76,par:440,gates:[{z:556,from:-190,to:85}]}, // L41: allow recovery after the forest boss
   'C02-P04:4':{sourceLevel:79,par:315,foes:{start:325,end:344,hpMul:.84},gates:[{z:64,from:-11,to:5}]}, // L44: avoid forcing losses before the dense wave
-  'C02-P06:15':{sourceLevel:110,bossHpMul:.57,par:100,gates:[{z:162,from:-25,to:8},{z:310,from:-20,to:45},{z:310,from:40,to:70}]}, // L85: preserve risk but remove the lethal late lane
-  'C02-P06:20':{sourceLevel:115,bossHpMul:.83,par:190,gates:[{z:306,from:100,to:185}]}, // Sweep makes the same park road costlier than C01.
+  'C02-P04:5':{sourceLevel:81,gates:[{z:64,from:-19,to:-14}]}, // L45: V3 formations fell at the -17 gate before the reinforcements
+  'C02-P06:15':{sourceLevel:110,par:100,gates:[{z:162,from:-25,to:8},{z:310,from:-20,to:45},{z:310,from:40,to:70}]}, // L85: preserve risk but remove the lethal late lane
+  'C02-P06:20':{sourceLevel:115,par:190,gates:[{z:306,from:100,to:185}]}, // Sweep makes the same park road costlier than C01.
 });
 
+// Boss HP multiplier per C02 stage (local level), fitted by bots under combat growth V3 (2026-12-22): midbosses about
+// 10-14 s, region bosses 18-30 s, the last parade as long as before. The only boss HP rule on top of the shared V3 road scale.
+const C02_BOSS_HP=Object.freeze({1: 5.45, 2: 7.54, 5: 8, 6: 4.92, 9: 5.25, 10: 3.22, 11: 8.44, 12: 12.2, 14: 18, 15: 5.82, 16: 10.9, 17: 3.16, 18: 3.5, 19: 6.29, 20: 4.48, 21: 5.75, 22: 4.23, 23: 4.06, 24: 3.13, 25: 5.28, 26: 4.68, 27: 5.36, 28: 4.38, 29: 1.8, 30: 5.82, 31: 5.03, 32: 1.37, 33: 2.95, 34: 3.01, 35: 5.92, 36: 4.09, 37: 1.74, 38: 2.08, 39: 1.1, 40: 2.72, 41: 2.52, 42: 2.24, 43: 3.73, 44: 1.84, 45: 3.54, 46: 2.72, 47: 3.08, 48: 1.9, 49: 2.39, 50: 3.83, 51: 5.01, 52: 1.66, 54: 2.07, 55: 26.2, 56: 1.42, 57: 2.33, 58: 3.59, 59: 1.16, 60: 2.92, 61: 1.05, 62: 1.16, 64: 2.02, 65: 1.26, 66: 2.84, 67: 2.02, 68: 0.792, 69: 2.83, 70: 3.65, 71: 2.39, 72: 5.82, 73: 3.29, 74: 2.83, 75: 1.91, 76: 2.92, 77: 2.3, 78: 2.69, 79: 1.95, 80: 2.23, 81: 3.55, 82: 1.12, 83: 5.1, 84: 1.18, 85: 0.57, 86: 4.16, 87: 1.97, 88: 2.8, 89: 3.95, 90: 1.81});
+
+// Stages drawn by the map type generator (mode/map-types.js) instead of a C01 road (user decision 2026-12-22). A stage is
+// one type plus the few variables it needs: a seed, foe HP fitted by bots, a boss HP in seconds of fire, and a crate where its quest asks for one.
+export const C02_MAP_TYPES=Object.freeze({
+  'C02-P01:3':{type:'basic',seed:101,bossSecs:20,vars:{troops:130,tough:300}},
+  'C02-P01:4':{type:'rough',seed:101,bossSecs:20,vars:{troops:130,tough:360}},
+  'C02-P01:7':{type:'swarm',seed:101,bossSecs:20,vars:{troops:140,tough:315}},
+  'C02-P01:8':{type:'elite',seed:101,bossSecs:20,vars:{troops:140,tough:370,boxes:1}},
+  'C02-P01:13':{type:'trick',seed:101,bossSecs:20,vars:{troops:150,tough:315,boxes:1}},
+});
+
+export const c02BossHpMul=L=>C02_BOSS_HP[L]??1;
 export const c02BalanceIds=Object.freeze(Object.keys(TUNING));
 
 export function tuneC02Stage(level){
   const tune=TUNING[level.stageId];
-  if(!tune)return level;
+  const bossHpMul=c02BossHpMul(level.L),scaled=out=>{if(bossHpMul!==1)out.bossHp=Math.max(1,Math.round(out.bossHp*bossHpMul));return out;};
+  if(!tune)return scaled(level);
   if(level.cycle!==2||level.sourceLevel!==tune.sourceLevel)
     throw new Error('Unexpected donor for '+level.stageId);
   const out=structuredClone(level);
@@ -53,6 +53,5 @@ export function tuneC02Stage(level){
       ...(Number.isFinite(f.max)?{max:Math.max(1,Math.round(f.max*hpMul))}:{})});
   }
   if(tune.par)out.par=tune.par;
-  if(tune.bossHpMul)out.bossHp=Math.max(1,Math.round(out.bossHp*tune.bossHpMul));
-  return out;
+  return scaled(out);
 }

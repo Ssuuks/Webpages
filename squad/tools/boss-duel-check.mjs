@@ -2,10 +2,11 @@
 // Levels written 2:15 are chapter two stages with the fixed chapter two formation (profile ignored).
 //   node squad/tools/boss-duel-check.mjs [levels=5,10,15] [profiles=average] [bots=person1,careful,still]
 // Bots: careful = reacts in 0.35 s; person<seed> = reacts in 0.5 s and misses a quarter of the warnings; still = never moves; still-4 / still4 = never moves at that x.
+// Fourth argument: captains to compare (default = the formation's own), e.g. mungchi,fox,click.
 // One JSON row per run: troops at the arena, boss HP, seconds, acts, combos, exposed windows, losses by cause, outcome.
 import {BOSS_GAP,parFor,prepareLevel,starGoals,starsFor} from '../assets/core.js';
 import {biomeOf} from '../assets/roster.js';
-import {GROWTH_V3_CAMPAIGN_END,c1BossDef} from '../assets/c1.js';
+import {growthV3Stage,c1BossDef} from '../assets/c1.js';
 import {createProductBattleContent} from '../assets/battle/product.js';
 import {createCampaignSession,mainStoryLevel,restoreCampaignSession} from '../assets/battle/campaign-session.js';
 import {LANES} from '../assets/battle/boss-duel.js';
@@ -38,13 +39,15 @@ export function arenaBot({react,miss=0,seed=1}){
     return ok.length?ok.reduce((a,b)=>Math.abs(b-target.x)<Math.abs(a-target.x)?b:a):target.x;
   };
 }
-export function runBossStage(content,L,{profile='average',bot='careful',restoreEvery=0,chapter=1}={}){
-  const second=chapter===2,growthV3=!second&&L<=GROWTH_V3_CAMPAIGN_END;
-  const {start,fire,hero}=second?{start:32,fire:10,hero:{id:'mungchi',lv:5,charge:35}}:standardFormations(L).find(x=>x.profile===profile).loadout;
+export function runBossStage(content,L,{profile='average',bot='careful',restoreEvery=0,chapter=1,captain=null,hpMul=1}={}){
+  const second=chapter===2,growthV3=growthV3Stage(L,chapter);
+  const {start,fire,hero:standard}=second?{start:32,fire:10,hero:{id:'mungchi',lv:5,charge:35}}:standardFormations(L).find(x=>x.profile===profile).loadout;
+  const hero=captain&&standard?{...standard,id:captain}:standard;
   const level=second?prepareC02CampaignLevel(L):mainStoryLevel(structuredClone(prepareLevel(L)),{growthV3});
+  if(hpMul!==1)level.bossHp*=hpMul; // trial multiplier on top of the product tables, for fitting only
   let s=createCampaignSession({content,level,runId:'boss-duel:'+L,biome:level.mapId??biomeOf(L).id,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon:'rifle',growthV3,spitLead:true,...(hero?{hero}:{})});
   const steer=bot.startsWith('still')?null:arenaBot(bot.startsWith('person')?{react:.5,miss:.25,seed:+bot.slice(6)||1}:{react:.35});
-  const o={...(second?{chapter}:{}),L,boss:(second?level.bossId:c1BossDef(L)).slice(6),profile,bot,troops:0,bossHp:0,seconds:null,left:0,outcome:null,stars:0,acts:0,combos:0,exposed:0,lost:{}};let from=null,stand=0;
+  const o={...(second?{chapter}:{}),L,boss:(second?level.bossId:c1BossDef(L)).slice(6),profile,bot,...(captain?{captain}:{}),troops:0,bossHp:0,seconds:null,left:0,outcome:null,stars:0,acts:0,combos:0,exposed:0,lost:{}};let from=null,stand=0;
   for(let t=0;t<HZ*MAX_S&&!s.result();t++){
     const v=s.view();
     if(v.phase!=='arena')s.step({tx:bestGate(level,v.squad,v.n),skill:true});
@@ -61,6 +64,6 @@ export function runBossStage(content,L,{profile='average',bot='careful',restoreE
   return o;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const [levels='5,10,15',profiles='average',bots='person1,careful,still']=process.argv.slice(2),content=await createProductBattleContent();
-  for(const [L,chapter] of levels.split(',').map(x=>x.startsWith('2:')?[+x.slice(2),2]:[+x,1]))for(const profile of profiles.split(','))for(const bot of bots.split(','))console.log(JSON.stringify(runBossStage(content,L,{profile,bot,chapter})));
+  const [levels='5,10,15',profiles='average',bots='person1,careful,still',captains='']=process.argv.slice(2),content=await createProductBattleContent();
+  for(const [L,chapter] of levels.split(',').map(x=>x.startsWith('2:')?[+x.slice(2),2]:[+x,1]))for(const profile of profiles.split(','))for(const captain of captains?captains.split(','):[null])for(const bot of bots.split(','))console.log(JSON.stringify(runBossStage(content,L,{profile,bot,chapter,captain})));
 }

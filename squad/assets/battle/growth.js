@@ -18,9 +18,9 @@ export const growthPace = kind => Object.hasOwn(GROWTH_PACE, kind) ? GROWTH_PACE
 export const maxGrowthStep = (pace = GROWTH_PACE.default) => MAX_GROWTH_BONUS_PCT / pace.pct;
 
 export const HERO_GROWTH_ROLES = Object.freeze({
-  'bhero:mungchi': 'operations', 'bhero:cat': 'operations', 'bhero:puppy': 'operations',
+  'bhero:mungchi': 'operations', 'bhero:cat': 'operations', 'bhero:puppy': 'operations', 'bhero:click': 'operations',
   'bhero:nabi': 'attack', 'bhero:fox': 'attack', 'bhero:penguin': 'attack',
-  'bhero:bori': 'defense', 'bhero:sprite': 'defense', 'bhero:newt': 'defense',
+  'bhero:bori': 'defense', 'bhero:sprite': 'defense', 'bhero:newt': 'defense', 'bhero:eutteum': 'defense',
 });
 export const SPECIAL_DAMAGE_COEFFICIENTS = Object.freeze({
   'bspecial:sniper': 1, 'bspecial:rocket': 0.45, 'bspecial:flame': 0.25, 'bspecial:medic': 0,
@@ -43,6 +43,10 @@ export const BODY_WEAPON_TUNING = Object.freeze({
 });
 const PLAIN_WEAPON = Object.freeze({rate: 1, power: 1});
 export const bodyWeaponTuning = id => Object.hasOwn(BODY_WEAPON_TUNING, id) ? BODY_WEAPON_TUNING[id] : PLAIN_WEAPON;
+/** Crowd bonus of a kit's basic attack (kit data `crowd`, V3 only), whole percent: 0 at the reference troops, `bonusPct` at
+ *  `fullRatio` times them. It follows the live count, so losses lower it. Kits without `crowd` have none. */
+export const crowdBonusPct = (crowd, n, reference) => !crowd || !(reference > 0) ? 0
+  : Math.floor(crowd.bonusPct * Math.max(0, Math.min(1, (n / reference - 1) / (crowd.fullRatio - 1))) + 1e-9);
 
 /** Unassigned captains have the temporary 0.20N budget, without a formal role. */
 export const heroGrowthRole = id => Object.hasOwn(HERO_GROWTH_ROLES, id) ? HERO_GROWTH_ROLES[id] : null;
@@ -103,11 +107,12 @@ export function nextGrowthSegment(growth, z) {
   return {eligibleKills: growth.eligibleKills, priorMm: distanceMm(growth), originZ, highZ: originZ, ...(growth.promotion?{promotion:growth.promotion}:{})};
 }
 
-export function growthFacts(growth, squad, captain, pace = GROWTH_PACE.default) {
+/** `crowd` = {pct, max} of the live crowd bonus, for a captain whose kit has one. */
+export function growthFacts(growth, squad, captain, pace = GROWTH_PACE.default, crowd = null) {
   const role = heroGrowthRole(captain), mm = distanceMm(growth);
   const step = growthStep(role, growth.eligibleKills, mm, pace);
-  return {role, segmentPeak: squad.segmentPeak, eligibleKills: growth.eligibleKills,
-    distanceMm: mm, step, bonusPct: step * pace.pct, capped: step === maxGrowthStep(pace)};
+  return {role, segmentPeak: squad.segmentPeak, eligibleKills: growth.eligibleKills, distanceMm: mm, step,
+    bonusPct: crowd ? crowd.pct : step * pace.pct, capped: crowd ? crowd.pct === crowd.max : step === maxGrowthStep(pace)};
 }
 
 /** Base single-target throughput excludes attack-speed buffs and bonus/rider effects. */
