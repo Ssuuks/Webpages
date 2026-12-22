@@ -81,6 +81,8 @@ const SPARK4 = '#F2E8FF';   // 4단계 총알 옆 전기 불꽃
 /* 유물(무한모드 3·5단계)의 색: 보라 테두리 + 금빛 — 카드(index.html .pick-card.relic)·HUD 줄·나침반 표시가 같은 짝 */
 export const RELIC_COL = '#9B6BFF', RELIC_GOLD = '#FFD84A';
 const GOLD_BULLET = '#FFD84A';
+// 병종 등장 강화 중인 본대 탄(단계별): 흰 머리 + 금빛 몸 + 주황 테두리(탄마다 갈라져 보이게). 피해·수·궤적은 그대로
+const BOOST_SHOT = Object.freeze([null, {len:1.2,rim:'#D9641A',glow:'#FFB52E'}, {len:1.35,rim:'#D24A12',glow:'#FFA01F'}, {len:1.5,rim:'#C2300C',glow:'#FF8A1C'}]);
 const FORM_N_MAX = 9999;     // 대형으로 그리는 병력의 끝(전차 9대 몫) — 그 위는 숫자만 커진다
 const AMMO_COL = { pierce: '#F4F7FF', burst: '#FFB347', rapid: '#FFF4B0', frost: '#8FD3FF', shock: '#D6CCFF', acid: '#9BE36B', cure: '#FF8FB8' };   // 탄종 머리 색(roster.AMMO와 같은 id)
 const GUN_COL = { shotgun: '#FF8A5B', marksman: '#7FE3FF', rifle: '#FFE38A' };   // 총 종류(21절) 색 — roster.GUNS와 같은 id
@@ -752,6 +754,8 @@ export function formPositions(arr, g, out = []) {
    coexist with a main-sized rank even when the visual sum exceeds n. HUD remains exact.
    Rows are ordered far (screen top) to near (screen bottom); the near row is the
    readable front, the penultimate row is a rank showcase, the rear packs densely. */
+/* 병종 등장 강화(본대 일시 화력)가 켜져 있으면 그 항목(남은 시간·단계) — 엔진이 준 값을 읽기만 한다 */
+export const troopBoost = (s) => ((s.phase === 'run' || s.phase === 'arena') && s.timedMods?.find((m) => m.promotion && m.left > 0)) || null;
 export function crowdArrange(n, g, artScale = 1, promotionRanks = false) {
   n = Math.max(0, Math.floor(n));
   const baseCap = Math.min(43, Math.max(12, 12 + Math.floor(g.R * 13)));
@@ -1883,6 +1887,10 @@ export function createRenderer(cvs, opt = {}) {
         case 'troopPromotion': {
           const tier=troopPromotionTier(e.threshold)?.rank ?? 1;
           const blue='#90DEFF',gold='#FFE29A',ink=tier===1?blue:gold;
+          if(!reduce){
+            screenFlash(.12+tier*.04,'255,214,110');shake(.10+tier*.06);
+            ring(e.x,e.z,.3,R+2.2+tier*.5,.55,GOLD_BULLET,{follow:'sq',thick:3});
+          }
           ring(e.x,e.z,Math.max(.3,R*.36),R+.65+tier*.13,.48,ink,{follow:'sq',thick:2});
           if(!reduce){
             ring(e.x,e.z,Math.max(.2,R*.21),R+.34+tier*.10,.65,tier===1?gold:blue,{follow:'sq',thick:1});
@@ -1895,7 +1903,7 @@ export function createRenderer(cvs, opt = {}) {
                 .32+(i%4)*.075,i%3===0?gold:i%3===1?blue:'#F3FBFF',i%4===0?2:1,8);
             }
           }
-          float(q.x,2.1+.3*R,q.z,e.name+' 등장!',ink,{life:1,vz:q.vz,rise:.42,pill:true,nativeLabel:true});
+          float(q.x,2.1+.3*R,q.z,`${e.name} 등장! 화력 +${e.pct}%`,ink,{life:1.6,vz:q.vz,rise:.42,pill:true,nativeLabel:true});
           break;
         }
         case 'tick': tickAt.set(e.row, time); if (Math.random() < 0.5) fx('spark', e.x, 1.2 + Math.random(), e.z, 0.07); break;
@@ -4794,6 +4802,7 @@ export function createRenderer(cvs, opt = {}) {
     // 총알 빛(고사양, 무기 2단계부터·뭉치 금탄): 머리 둘레가 단계 색으로 번진다 — 한 번에 48발까지
     const lit = !low && (gold || tier >= 2);
     let nLit = 0;
+    const boost = BOOST_SHOT[troopPromotionTier(troopBoost(s)?.promotion.threshold)?.rank ?? 0];
     for (const b of s.bullets) {
       if ((b.z + ext > plane) !== behind) continue;
       const vfxAllowed=bg3Fx&&(!productVfx||productProjectileVfxAllowed(b,{ammo,gold}));
@@ -4834,14 +4843,15 @@ export function createRenderer(cvs, opt = {}) {
         }
         { // 병종별 탄: 밝은 머리 · 몸 · 식어 가는 꼬리
           const k=BODY_SHOT[o.kind??Math.min(2,rank)], far=clamp(P.s/17,.55,1);
-          const L=Math.max(4,Math.round(7*k.len*(far+.15)*(gold?1.3:1))), head=Math.max(2,Math.round(L*.3)), W=k.w>1&&far>.6?2:1, ga=ctx.globalAlpha;
-          const main=gold?col:o.kind===0&&tier>0?col:k.body, hot=gold?'#FFF9D5':k.head;   // 보병 탄은 무기 단계 색을 그대로 알린다
+          const L=Math.max(4,Math.round(7*(boost?Math.max(k.len,boost.len):k.len)*(far+.15)*(gold?1.3:1))), head=Math.max(2,Math.round(L*.3)), W=(boost||k.w>1)&&far>.6?2:1, ga=ctx.globalAlpha;
+          const main=boost&&!k.twin?GOLD_BULLET:gold?col:o.kind===0&&tier>0?col:k.body, hot=boost?'#FFFFFF':gold?'#FFF9D5':k.head;   // 보병 탄은 무기 단계 색을 그대로 알린다
           ctx.save();ctx.translate(0,Math.round(((b.id*.754878)%1)*1.1*P.s*(1-p.blend))); // 한 줄로 늘어서지 않게 앞뒤로 흩는다(표시만)
-          for(let n=0;n<(k.twin?2:1);n++){
+                    for(let n=0;n<(k.twin?2:1);n++){
             const bx=k.twin?x+(n?W+1:-W):x;
             ctx.globalAlpha=ga*.45;ctx.fillStyle=k.tail;ctx.fillRect(bx,y+L,1,Math.max(2,Math.round(L*.7)));
             ctx.globalAlpha=ga;
-            if(k.twin){ctx.fillStyle=OUT;ctx.fillRect(bx-1,y,W+2,L-1);ctx.fillRect(bx,y-1,W,L+1);}
+            if(boost)boostRim(bx,y,W,L,boost);
+            else if(k.twin){ctx.fillStyle=OUT;ctx.fillRect(bx-1,y,W+2,L-1);ctx.fillRect(bx,y-1,W,L+1);}
             ctx.fillStyle=k.tail;ctx.fillRect(bx,y+head,W,L-head);
             ctx.fillStyle=main;ctx.fillRect(bx,y,W,Math.round(L*.75));
             ctx.fillStyle=hot;ctx.fillRect(bx,y,W,head);
@@ -4858,6 +4868,10 @@ export function createRenderer(cvs, opt = {}) {
         if(anchor&&blend>0){hx=Math.round(hx+(anchor.x-hx)*blend);hy=Math.round(hy+(anchor.y-hy)*blend);}
         drawMungchiTracer(ctx,hx,hy);
         continue;
+      }
+      if (boost && b.source === 'body') {   // 탄종·산탄·저격 탄은 제 모양 그대로 두고 뒤에 금빛 꼬리만 단다
+        ctx.fillStyle = boost.rim; ctx.fillRect(hx - 1, hy + 2, 3, 7);
+        ctx.fillStyle = GOLD_BULLET; ctx.fillRect(hx, hy + 1, 1, 7);
       }
       if(vfxAllowed){
         if(b.source==='hero'&&(b.sourceDef?.endsWith(':fox')||b.ability?.endsWith('-fox')))continue;
@@ -5015,6 +5029,8 @@ export function createRenderer(cvs, opt = {}) {
       if (crackle) spark4(hx, hy, len, shape === 1 ? Math.max(2, wide) : wide, b.x);
     }
   }
+  /* 병종 등장 강화 중의 탄 테두리: 1px 주황 — 빛을 더하지 않아 탄이 몰려도 한 덩어리로 뭉치지 않는다 */
+  function boostRim(x, y, w, len, look) { ctx.fillStyle = look.rim; ctx.fillRect(x - 1, y, w + 2, len); ctx.fillRect(x, y - 1, w, len + 2); }
   /* 4단계 총알의 전기 불꽃: 몸 옆 한 칸에 1px — 박자(f60)와 총알 x로 왼쪽·오른쪽·몸 중간 높이를 바꾼다(그리기만, 맞는 자리는 그대로) */
   function spark4(hx, hy, len, w, bx) {
     const ph = (f60 + ((Math.abs(bx) * 13.7) | 0)) & 3;
@@ -5310,6 +5326,7 @@ export function createRenderer(cvs, opt = {}) {
         if (!reduce) for (let k = beats(2); k > 0; k--) ring(qx, q.z, 0.3, R + 1.3, 0.45, hc, { follow: 'sq' });
         if (s.hero.id === 'mungchi' && !lowFx() && Math.random() < 0.25) part(qx + (Math.random() - 0.5) * 2 * R, 0.3, q.z + (Math.random() - 0.5) * R, 0, 1.8 + Math.random(), q.vz || 0, 0.6, GOLD_BULLET, 1, -0.5, 'star');
       }
+      drawTroopBoost(s, qx, q, R);
       // 희귀 강화가 켜진 순간들(글자 없이): 신바람(잡으면 잠깐 연사) = 노란 고리가 빠르게 번지고 발밑이 노랗게,
       // 뜨거운 기운(불 위에서 연사) = 주황 열기가 피어오른다. 강화가 겹칠수록 밝고 잦다
       if ((s.phase === 'run' || s.phase === 'arena') && project(view, qx, 0.02, q.z)) {
@@ -5471,6 +5488,28 @@ export function createRenderer(cvs, opt = {}) {
       ctx.globalAlpha = u > 0.7 ? 0.5 : 1;
       ellRing(P.x, P.y, rr * P.s, rr * P.s * 0.36, r.thick);
       ctx.globalAlpha = 1;
+    }
+  }
+
+  /* 병종 등장 강화 중(100·500·1000명): 발밑 금빛 + 남은 시간만큼 이어지는 굵은 고리 + 솟는 불티. 마지막 1초는 깜박인다.
+     영웅 스킬 고리(R + 1.1)보다 바깥이라 함께 켜져도 겹치지 않는다. 움직임 줄이기에서는 깜박임·불티 없이 고리만 */
+  function drawTroopBoost(s, qx, q, R) {
+    const m = troopBoost(s);
+    if (!m || !project(view, qx, 0.02, q.z)) return;
+    const {rank, seconds} = troopPromotionTier(m.promotion.threshold), left = clamp(m.left / seconds, 0, 1);
+    const dim = !reduce && m.left < 1 && (f60 & 4) ? 0.35 : 1, look = BOOST_SHOT[rank];
+    glow(P.x, P.y, (R + 1.7) * P.s, (R + 1.7) * P.s * 0.42, look.glow, (0.5 + rank * 0.08 + (reduce ? 0 : 0.1 * Math.sin(time * 10))) * dim);
+    const rx = (R + 1.5) * P.s, ry = rx * 0.4, n = 40, on = Math.ceil(n * left);
+    for (let pass = 0; pass < 2; pass++) for (let i = 0; i < on; i++) {
+      const a = -Math.PI / 2 + (i / n) * 6.283, x = Math.round(P.x + Math.cos(a) * rx), y = Math.round(P.y + Math.sin(a) * ry);
+      ctx.globalAlpha = dim;
+      if (pass) { ctx.fillStyle = i === on - 1 ? '#FFFFFF' : GOLD_BULLET; ctx.fillRect(x - 1, y - 1, 3, 2); }
+      else { ctx.fillStyle = OUT; ctx.fillRect(x - 2, y - 2, 5, 4); }
+    }
+    ctx.globalAlpha = 1;
+    if (!reduce) for (let i = beats(8 + rank * 4); i > 0; i--) {
+      const a = Math.random() * 6.283;
+      part(qx + Math.cos(a) * (R + 0.4), 0.2, q.z + Math.sin(a) * (R + 0.2), 0, 2.4 + Math.random() * 1.6, q.vz || 0, 0.55, i & 1 ? '#FFF3B0' : GOLD_BULLET, i % 3 ? 1 : 2, -0.6);
     }
   }
 

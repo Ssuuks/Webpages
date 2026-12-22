@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {crowdArrange,bg3LooseArrange} from '../../assets/render.js';
+import {crowdArrange,bg3LooseArrange,troopBoost} from '../../assets/render.js';
 import {DT} from '../../assets/kernel/contracts.js';
 import {createBattle, restoreBattle} from '../../assets/battle/runtime.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
+import {TROOP_PROMOTION_TRIAL} from '../../assets/battle/growth.js';
 import {hudStatusModel} from '../../assets/battle/hud-status.js';
 
 const content=await createProductBattleContent();
@@ -29,30 +30,49 @@ test('a genuine gate crossing produces the tier cue, HUD and exact body-only tri
   tick(control,b.view().tick);
   assert.equal(b.view().n,105);
   assert.deepEqual(cues(b).map(c=>c.threshold),[100]);
-  assert.equal(fx(b).left,2);
+  assert.equal(fx(b).left,4);
   const [body,hero,rocket]=strength(b), [base,heroBase,rocketBase]=strength(control);
   close(body,base*1.20);close(hero,heroBase);close(rocket,rocketBase);
   assert.match(hudStatusModel(b.view()).effects.find(e=>e.label.includes('등장')).label,/기관총병 등장!.*\+20%/);
   assert.equal(fx(control),undefined);
-  tick(b,Math.round(2/DT)-1);assert.ok(fx(b));
+  tick(b,Math.round(4/DT)-1);assert.ok(fx(b));
   tick(b);assert.equal(fx(b),undefined);close(strength(b)[0],base);
+});
+// APPROVED-DIFF 2026-12-23 (사용자): 발동 조건·세기는 그대로, 지속 시간만 2·3·4초 → 4·5·6초.
+test('duration is 4/5/6 s with the same thresholds and strength',()=>{
+  assert.deepEqual(TROOP_PROMOTION_TRIAL.map(({threshold,pct,seconds})=>[threshold,pct,seconds]),[[100,20,4],[500,30,5],[1000,50,6]]);
+});
+test('a checkpoint saved under the shorter duration keeps its own remaining time',()=>{
+  const b=battle(12);b.command({kind:'grantTroops',n:88});
+  const saved=b.checkpoint();saved.growth.promotion.untilTick=saved.clock.tick+Math.round(2/DT);
+  close(fx(restoreBattle({content,checkpoint:saved})).left,2);
+});
+test('the renderer/audio boost look follows the engine timer only, and only while fighting',()=>{
+  const b=battle(12);b.command({kind:'grantTroops',n:88});
+  const screen=phase=>({phase,timedMods:b.view().timedMods});
+  assert.equal(troopBoost(screen('run')).promotion.threshold,100);
+  assert.equal(troopBoost(screen('arena')).promotion.threshold,100);
+  for(const phase of ['won','lost'])assert.equal(troopBoost(screen(phase)),null);
+  tick(b,Math.round(4/DT));
+  assert.equal(troopBoost(screen('run')),null);
+  assert.equal(troopBoost({phase:'run'}),null);
 });
 test('exact first threshold, losses and return do not duplicate; higher stage replaces, no stack',()=>{
   const b=battle();
   assert.equal(fx(b),undefined);
   b.command({kind:'grantTroops',n:1});
   assert.equal(fx(b).promotion.threshold,100);
-  assert.equal(fx(b).left,2);
+  assert.equal(fx(b).left,4);
   tick(b,5);
   b.command({kind:'trapLoss',n:2});
   assert.equal(b.view().n,98);
   b.command({kind:'grantTroops',n:2});
   assert.deepEqual(cues(b),[]);
-  close(fx(b).left,2-5*DT);
+  close(fx(b).left,4-5*DT);
   b.command({kind:'grantTroops',n:900}); // crosses 500 and 1000 in a single grant
   assert.deepEqual(cues(b).map(c=>c.threshold),[1000]);
   assert.equal(b.view().timedMods.filter(m=>m.mod==='troop-promotion').length,1);
-  assert.equal(fx(b).left,4);
+  assert.equal(fx(b).left,6);
   const c=battle(1000,{enabled:false});
   close(strength(b)[0],strength(c)[0]*1.5);
 });
@@ -76,9 +96,9 @@ test('restore · segment changes retain exact remaining time and no saved cue; s
   const revived=restoreBattle({content,checkpoint:saved});
   assert.deepEqual(revived.checkpoint(),saved);
   assert.deepEqual(cues(revived),[]);
-  close(fx(revived).left,3-37*DT);
+  close(fx(revived).left,5-37*DT);
   assert.equal(revived.command({kind:'beginSegment',stage}).ok,true);
-  close(fx(revived).left,3-37*DT);
+  close(fx(revived).left,5-37*DT);
   const steps=Math.round(fx(revived).left/DT);
   tick(revived,steps-1);
   assert.ok(fx(revived));
@@ -93,7 +113,7 @@ test('two different gates on one tick report only the highest milestone',()=>{
   runUntil(b,()=>cues(b).length);
   assert.equal(b.view().n,600);
   assert.deepEqual(cues(b).map(c=>c.threshold),[500]);
-  assert.equal(fx(b).left,3);
+  assert.equal(fx(b).left,5);
 });
 
 test('same threshold controls actual sprite tier, with stable visual counts and legacy recipes unchanged',()=>{
