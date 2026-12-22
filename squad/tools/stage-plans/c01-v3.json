@@ -25,6 +25,26 @@
       "approved": "87a2383c"
     },
     {
+      "id": "L79-supply-20",
+      "stageId": 79,
+      "storyGoal": "거의 모든 편성이 100~200m에서 전멸하던 필수 판. 적은 그대로 두고 첫 파동 간격을 넓히고 첫 증원과 다음 증원 줄을 앞으로 옮긴다",
+      "route": {
+        "opening": {
+          "before": 150,
+          "start": 60,
+          "spacing": 6
+        },
+        "firstSupply": {
+          "value": 20
+        },
+        "moveSupply": {
+          "from": 376,
+          "z": 310
+        }
+      },
+      "approved": "23089bbd"
+    },
+    {
       "id": "L81-opening-10m",
       "stageId": 81,
       "storyGoal": "V3에서 앞을 먼저 정리하지 않은 편성이 350m 손실 게이트를 못 넘던 판. 적은 그대로 두고 첫 파동 간격만 10m로 넓힌다",

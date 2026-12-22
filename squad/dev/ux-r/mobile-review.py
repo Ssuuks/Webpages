@@ -230,10 +230,9 @@ with sync_playwright() as pw:
     expect(page.locator("#scrUpg")).to_be_visible()
     # No special ammo opens in chapter 1 (user decision): the tab must not exist yet.
     # The unlocked tab itself is exercised on the after-ending save below.
-    expect(page.locator('#scrUpg [data-village-tab="upg"]')).to_be_visible()
     expect(page.locator('#scrUpg [data-village-tab="ammo"]')).to_have_count(0)
     expect(page.locator("#upgAmmoBox")).to_be_hidden()
-    expect(page.locator("#upgList")).to_be_visible()
+    expect(page.locator("#scrUpg").get_by_role("button", name="시작 병력")).to_be_visible()
     tap("#upgBack")
     expect(page.locator("#townFacilityList")).to_be_visible()
     tap('[data-group="social"]')
@@ -253,7 +252,7 @@ with sync_playwright() as pw:
     except PlaywrightTimeoutError:
         pass
     if vn.is_visible():
-        assert "주민 둘이 남은 목재를 어디에 쓸지 실랑이한다." in vn.inner_text()
+        assert "주민 둘이 남은 목재를 두고 실랑이했다." in vn.inner_text()
         expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
         expect(page.locator("#scrLevels")).to_be_hidden()
         for _ in range(80):
@@ -326,6 +325,7 @@ with sync_playwright() as pw:
     page.locator('#scrUpg [data-village-tab="ammo"]').tap()
     expect(page.locator("#upgAmmoBox")).to_be_visible()
     expect(page.locator("#upgList")).to_be_hidden()
+    expect(page.locator("#scrUpg").get_by_role("button", name="시작 병력")).to_have_count(0)
     page.screenshot(path=str(out/f"{width}x{height}-ammo-unlocked.png"),animations="disabled")
     assert not errors, errors
     print("360x640: chapter 1 ending opens the ammo tab")
