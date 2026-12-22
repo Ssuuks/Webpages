@@ -5129,14 +5129,16 @@ export function createRenderer(cvs, opt = {}) {
         }
         { // 병종별 탄: 밝은 머리 · 몸 · 식어 가는 꼬리
           const k=BODY_SHOT[o.kind??Math.min(2,rank)], far=clamp(P.s/17,.55,1);
-          const L=Math.max(4,Math.round(7*(boost?Math.max(k.len,boost.len):k.len)*(far+.15)*(gold?1.3:1))), head=Math.max(2,Math.round(L*.3)), W=(boost||k.w>1)&&far>.6?2:1, ga=ctx.globalAlpha;
+          const L=Math.max(4,Math.round(7*(boost?Math.max(k.len,boost.len):k.len)*(far+.15)*(gold?1.3:1))), head=Math.max(2,Math.round(L*.3)), W=boost||k.w>1&&far>.6?2:1, ga=ctx.globalAlpha;
+          // 멀리서는 테두리끼리 붙어 빨간 덩어리(위험 예고 색)로 보인다: 거리에 따라 옅어지고 금빛 몸만 남는다
+          const rim=boost?clamp((far-.6)/.2,0,1):0;
           const main=boost&&!k.twin?GOLD_BULLET:gold?col:o.kind===0&&tier>0?col:k.body, hot=boost?'#FFFFFF':gold?'#FFF9D5':k.head;   // 보병 탄은 무기 단계 색을 그대로 알린다
           ctx.save();ctx.translate(0,Math.round(((b.id*.754878)%1)*1.1*P.s*(1-p.blend))); // 한 줄로 늘어서지 않게 앞뒤로 흩는다(표시만)
           for(let n=0;n<(k.twin?2:1);n++){
             const bx=k.twin?x+(n?W+1:-W):x;
             ctx.globalAlpha=ga*.45;ctx.fillStyle=k.tail;ctx.fillRect(bx,y+L,1,Math.max(2,Math.round(L*.7)));
             ctx.globalAlpha=ga;
-            if(boost)boostRim(bx,y,W,L,boost);
+            if(rim>0){ctx.globalAlpha=ga*rim;boostRim(bx,y,W,L,boost);ctx.globalAlpha=ga;}
             else if(k.twin){ctx.fillStyle=OUT;ctx.fillRect(bx-1,y,W+2,L-1);ctx.fillRect(bx,y-1,W,L+1);}
             ctx.fillStyle=k.tail;ctx.fillRect(bx,y+head,W,L-head);
             ctx.fillStyle=main;ctx.fillRect(bx,y,W,Math.round(L*.75));
