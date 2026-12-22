@@ -9,6 +9,7 @@ const direct = ['l2effect:direct'], instant = { kind: 'instant' };
 const near = mode => ({ mode, select: 'nearest' });
 const circle = (radius, maxTargets = 8) => ({ kind: 'circle', radius: M(radius), maxTargets });
 const line = (length, width) => ({ kind: 'line', length: M(length), width: M(width), maxTargets: 8 });
+const COMBO_ROLES = ['corner', 'patrol', 'rewind', 'forget', 'overwork', 'spotlight'];
 const area = (delay, pulses = 1, interval = 0, anchor = 'fixed') => ({ kind: 'area', delay: S(delay), pulses, interval: S(interval), anchor });
 const ab = (key, data, origin) => {
   const value = {
@@ -56,6 +57,12 @@ export const l2 = [
   ab('wide', { targeting: near('point'), range: M(40), shape: line(26, 5.2), coefficient: 1.25 }),
   ab('double', { targeting: near('point'), range: M(40), shape: line(26, 3.3) }),
   ab('drumroll', { ...point(1), coefficient: 0 }),
+  // Boss duels (boss-duel.js). Lane strikes of a combo, melee swing, jump, and the blast of a broken thrown drum.
+  ...COMBO_ROLES.map(key => ab(key, { targeting: near('point'), range: M(40), shape: line(27, 2.8) })),
+  ...['rollcall', 'split', 'wall', 'throw'].map(key => ab(key, { ...point(1), coefficient: 0 })),
+  ab('club', { range: M(10), period: S(1.3), coefficient: 1.4 }),
+  ab('hug', { ...point(2.1), coefficient: 1.6 }),
+  ab('recoil', { attackType: 'l2attack:light', ...event(2), targetLabels: ['boss'] }),
   ab('firespray', { ...point(1.8, 0.3, 5, 0.5), coefficient: 0.45 }),
 ];
 const contact = (ability = 'bite', events) => ({ ability: A(ability), reach: 1.2, ...(events ? { events } : {}) });
@@ -87,6 +94,66 @@ const boss = (key, classification, label, hp, attack, roles, extra = {}) => {
     slots, phases: [{ below: 0.5, slots, defense: 'large', depth: 0.8, rate: 1.25, moveRate: 1.25 }],
     patterns: roles.map(role => pattern[role]), ...extra });
 };
+// ---------------- Boss duels: own fight + shipped basics; kings add their combo ----------------
+// Sizes are seconds of the attacking squad's own fire, capped by a share of the boss HP (boss-duel.js).
+const EXPOSED = (time, exposed) => ({ time, exposed });
+const STYLE = {
+  brawl: { kind: 'brawl', speed: 5, side: 1.6, reach: 2.6 }, far: { kind: 'hold', keep: 19, side: 0.8, speed: 1.3 },
+  near: { kind: 'hold', keep: 13.5, side: 0.8, speed: 6 }, hop: { kind: 'hop', keep: 14, speed: 1.3, every: 1.7, air: 0.5 },
+};
+const safe = lane => [0, 1, 2].filter(x => x !== lane);
+/** `list` = the safe lane of each beat. */
+const beats = (list, beat, warn, from = 0) => list.map((lane, i) => ({ t: +(from + i * beat).toFixed(3), lanes: safe(lane), warn }));
+const combo = (role, variants, rest = EXPOSED(1.8, 1.6), extra = {}) => ({ role, kind: 'combo', every: 8, first: 6, warn: 1, weight: 5, tempo: 0.92, rest, combo: variants, ...extra });
+const basic = (key, every, first, extra = {}) => ({ ...pattern[key], every, first, mix: true, weight: 2, ...extra });
+const ACT = {
+  // Own fights
+  charge: { ...pattern.charge, every: 11, first: 9, weight: 6, rest: EXPOSED(1.6, 1.6) },
+  rollcall: { role: 'rollcall', weight: 6, every: 3.4, first: 1, warn: 0.9, kind: 'summon', foe: F('sentry'), count: 7, spread: 3.9, line: { gaps: 0, rows: 3, dz: 1.5 }, size: { secs: 0.18, share: 0.009 }, rest: EXPOSED(3.4, 1.8) },
+  split: { role: 'split', weight: 6, every: 3.5, first: 1.2, warn: 0.9, kind: 'summon', scene: 'split', foe: F('decoy'), size: { secs: 0.9, share: 0.036 }, life: 8, find: { secs: 2.2, share: 0.09 }, rest: EXPOSED(3, 1.8) },
+  wall: { role: 'wall', weight: 6, every: 3.4, first: 1, warn: 0.9, kind: 'summon', scene: 'wall', mix: false, foe: F('wall'), size: { secs: 14, share: 1 }, weak: { foe: F('wall-weak'), secs: 1.6, share: 0.075 }, rest: EXPOSED(2.8, 1.6) },
+  throw: { role: 'throw', weight: 6, every: 3.2, first: 1, warn: 0.6, kind: 'summon', scene: 'throw', foe: F('hot-drum'), size: { secs: 0.64, share: 0.0225 }, recoil: { ability: A('recoil'), share: 0.08, within: 12 } },
+  hug: { role: 'hug', weight: 6, every: 6.5, first: 4.5, warn: 1.6, kind: 'pounce', rest: EXPOSED(2.2, 1.8) },
+  // Shipped basics
+  slam: basic('slam', 3, 3), double: basic('double', 4.5, 3), volley: basic('volley', 4, 3), wide: basic('wide', 6, 5),
+  line: basic('line', 8, 6, { mix: false, weight: 6, size: { secs: 0.2, share: 0.01 } }),
+  // King combos
+  corner: combo('corner', [1, 0, 2].map(i => [{ t: 0, lanes: safe(i), warn: 1.5 }, { t: 1.55, charge: true, warn: 1.7 }]), EXPOSED(1.8, 1.6), { first: 5 }),
+  patrol: combo('patrol', [[1, 2, 1, 0], [1, 0, 1, 2]].map(l => beats(l, 1.15, 1.35))),
+  rewind: combo('rewind', [[0, 1], [2, 1], [1, 0], [1, 2]].map(l => [...beats(l, 1.35, 1.5), ...beats([...l].reverse(), 1.15, 1.15, 3.1)])),
+  forget: combo('forget', [[0, 1], [1, 2], [2, 1], [1, 0]].map(l => l.map((lane, i) => ({ t: i, lanes: safe(lane), warn: i ? 2.5 : 2.4, show: 1 })))),
+  overwork: combo('overwork', [[[0, 1.4], [1.4, 1.25], [2.65, 1.1], [3.75, 1], [4.75, 0.95]].map(([t, warn]) => ({ t, aim: true, warn }))], EXPOSED(3, 1.8)),
+  spotlight: combo('spotlight', [[1, 0], [0, 2], [2, 0, 1], [1, 2], [0, 1, 2]].map(l => l.map((lane, i) => ({ t: +(i * 0.9).toFixed(3), lanes: safe(lane), light: lane, ...(i === l.length - 1 ? { warn: 1.35 } : { warn: 1.7, feint: 0.85 }) })))),
+};
+const STAGGER = { damage: 90, time: 1.2, push: 9, contactOnly: true, brawl: { secs: 1.5, share: 0.062 } };
+const slotsOf = roles => [...roles.map(role => ({ role, ability: A(role), auto: false })), { role: 'clash', ability: A('club'), auto: false }];
+/** acts: one per phase; a single act repeats faster below half HP. `lite` replaces parts of an act (midbosses). */
+const duel = (key, classification, label, hp, attack, acts, { lite = {}, ...extra } = {}) => {
+  const phase = (act, below, rate) => ({ below, slots: slotsOf(act.roles), defense: 'large', depth: 0.8, rate, style: STYLE[act.style] });
+  return d('bboss', key, { ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 1.7, move: { speed: 0.6, approach: 1.3 }, clash: 'clash',
+    stagger: STAGGER, style: STYLE[acts[0].style], slots: slotsOf(acts[0].roles),
+    phases: acts.length > 1 ? acts.slice(1).map((act, i) => phase(act, 1 - (i + 1) / acts.length, 1)) : [phase(acts[0], 0.5, 1.25)],
+    patterns: [...new Set(acts.flatMap(act => act.roles))].map(role => Object.fromEntries(Object.entries({ ...ACT[role], ...lite[role] }).filter(([, v]) => v !== undefined))), ...extra });
+};
+const DUELS = [
+  ['desert', '우락이', 850, 8, 'brawl', ['charge', 'slam'], 'corner', ['tank', 'melee'], 85, 93],
+  ['snow', '빙수', 950, 5.5, 'far', ['rollcall', 'double', 'slam'], 'patrol', ['tank', 'melee', 'summon'], 86, 94],
+  ['city', '와장창', 1100, 8, 'far', ['wall', 'slam', 'wide'], 'rewind', ['tank', 'melee', 'area', 'summon'], 87, 96],
+  ['forest', '뽀글이', 1000, 5.4, 'near', ['split', 'volley', 'line'], 'forget', ['tank', 'ranged', 'summon'], 88, 97],
+  ['lava', '화르륵', 1200, 6.8, 'far', ['throw', 'slam', 'wide'], 'overwork', ['tank', 'area', 'ranged'], 91, 99],
+  ['park', '곰곰이', 1150, 6.2, 'hop', ['hug', 'slam', 'double'], 'spotlight', ['tank', 'melee', 'summon'], 90, 98],
+];
+const MID_BASICS = { slam: { every: 5, first: 4 }, double: { every: 7, first: 4 }, volley: { every: 6.5, first: 4 } };
+const MIDS = [
+  ['mid-lost-giant', '길 잃은 거인', 400, 4, 'brawl', ['charge', 'slam'], {}, ['tank', 'melee'], 77],
+  ['mid-yeti', '설인', 460, 4, 'far', ['rollcall', 'slam'], { rollcall: { every: 7, count: 5, line: { gaps: 0, rows: 2, dz: 1.5 } } }, ['tank', 'melee', 'summon'], 78],
+  // Two walls and an open lane instead of a weak wall to break.
+  ['mid-demolition', '철거 작업자', 480, 5, 'far', ['wall', 'slam'], { wall: { every: 9, weak: undefined, size: { secs: 5, share: 0.3 } } }, ['tank', 'area', 'summon'], 79],
+  ['mid-mycelium', '균사 거인', 430, 4, 'near', ['split', 'volley'], { split: { every: 9, count: 1, life: 5 } }, ['tank', 'ranged', 'summon'], 80],
+  ['mid-coal', '석탄 노동 거인', 500, 5, 'far', ['throw', 'slam'], { throw: { every: 4 } }, ['tank', 'ranged', 'melee'], 82],
+  ['mid-conductor', '악단 지휘자', 450, 4, 'hop', ['hug', 'slam'], { hug: { every: 9, warn: 1.9 } }, ['tank', 'area'], 84],
+];
+const NAMED_ATTACK = 1.6, KING_ATTACK = 1.9, MID_ATTACK = 1.2;
 const policy = (key, lossUnit, threat, cause) => d('bpolicy', 'c-' + key, { ability: A(key), lossUnit, threat, cause });
 // CD-BAL AI P0/P1 (CD-BAL-DESIGN §3.2): one shared pursuit table per behaviour class. Lateral caps stay well under the
 // squad's 16 m/s so a feint and reversal still dodges; react is the aim lag. Provisional until the same-seed comparison.
@@ -135,29 +202,25 @@ export const battle = [
   // Boss summon can spawn only bfoe. A shot-destructible large rolling object uses the same body/contact/event contract.
   foe('rolling-drum', { targetLabel: 'prop', moveScale: 1, tier: 2, targetPriority: 55, tags: ['fast', 'explosive', 'obstacle'], label: '굴러오는 드럼통', defense: 'building', hp: 24, r: 0.48, speed: 5, attack: 4,
     contact: drumContact, death: drumDeaths }),
-  boss('desert', { tier: 5, targetPriority: 85, tags: ['tank', 'melee', 'summon'] }, '우락이', 850, 6, ['slam','line','charge'], { stagger: { damage: 90, time: 1.3, push: 2, contactOnly: true } }),
-  boss('snow', { tier: 5, targetPriority: 86, tags: ['tank', 'melee', 'summon'] }, '빙수', 950, 6, ['slam','line','double']),
-  boss('city', { tier: 5, targetPriority: 87, tags: ['tank', 'melee', 'area', 'summon'] }, '와장창', 1100, 7, ['slam','wide','drumroll']),
-  boss('forest', { tier: 5, targetPriority: 88, tags: ['tank', 'ranged', 'summon'] }, '뽀글이', 1000, 6, ['volley','line','double']),
-  boss('lava', { tier: 5, targetPriority: 91, tags: ['tank', 'area', 'ranged'] }, '화르륵', 1200, 8, ['slam','wide','firespray']),
-  boss('park', { tier: 5, targetPriority: 90, tags: ['tank', 'melee', 'summon'] }, '곰곰이', 1150, 7, ['charge','double','line']),
+  // Bodies a boss brings into its fight: sized and armed per fight (ACT), so hp/attack here are only defaults.
+  foe('sentry', { tier: 1, targetPriority: 11, tags: ['melee'], label: '얼어붙은 보초', speed: 3.2, moveScale: 1, seek: 0.8 }),
+  foe('decoy', { tier: 2, targetPriority: 16, tags: ['melee'], label: '분신', hp: 150, r: 1.1, speed: 2.2, moveScale: 1, attack: 28, seek: 0.5 }),
+  foe('wall', { tier: 2, targetPriority: 17, tags: ['obstacle'], label: '밀려오는 벽', defense: 'building', hp: 2400, r: 1.6, speed: 3.4, moveScale: 1, attack: 36 }),
+  foe('wall-weak', { tier: 2, targetPriority: 14, tags: ['obstacle'], label: '금 간 벽', defense: 'building', hp: 280, r: 1.6, speed: 3.4, moveScale: 1, attack: 26 }),
+  foe('hot-drum', { targetLabel: 'prop', tier: 2, targetPriority: 15, tags: ['explosive', 'obstacle'], label: '불붙은 드럼통', defense: 'building', hp: 108, r: 0.9, speed: 5.2, moveScale: 1, attack: 22, seek: 1.5 }),
+  ...DUELS.map(([key, label, hp, attack, style, roles, , tags, priority]) => duel(key, { tier: 5, targetPriority: priority, tags }, label, hp, attack * NAMED_ATTACK, [{ style, roles }])),
   // C02 finale uses a single positional mechanic and ordinary contact.
   boss('last-parade', { tier:5, targetPriority:100, tags:['tank','melee'] }, '마지막 퍼레이드 차', 1350, 5, [],
     {move:{speed:1.5,approach:1.3,sweep:{edge:3.5,halfX:.45,halfZ:.72,life:1.35,slow:.68}},phases:[]}),
-  // C1 final forms: separate definitions, initially same combat kit as each named boss.
-  boss('desert-king', { tier: 5, targetPriority: 93, tags: ['tank', 'melee', 'summon'] }, '우락이', 850, 6, ['slam','line','charge'], { stagger: { damage: 90, time: 1.3, push: 2, contactOnly: true } }),
-  boss('snow-king', { tier: 5, targetPriority: 94, tags: ['tank', 'melee', 'summon'] }, '빙수', 950, 6, ['slam','line','double']),
-  boss('city-king', { tier: 5, targetPriority: 96, tags: ['tank', 'melee', 'area', 'summon'] }, '와장창', 1100, 7, ['slam','wide','drumroll']),
-  boss('forest-king', { tier: 5, targetPriority: 97, tags: ['tank', 'ranged', 'summon'] }, '뽀글이', 1000, 6, ['volley','line','double']),
-  boss('lava-king', { tier: 5, targetPriority: 99, tags: ['tank', 'area', 'ranged'] }, '화르륵', 1200, 8, ['slam','wide','firespray']),
-  boss('park-king', { tier: 5, targetPriority: 98, tags: ['tank', 'melee', 'summon'] }, '곰곰이', 1150, 7, ['charge','double','line']),
+  // C1 final forms: the named boss's fight plus its own combo, hitting harder.
+  ...DUELS.map(([key, label, hp, attack, style, roles, sign, tags, , priority]) => duel(key + '-king', { tier: 5, targetPriority: priority, tags }, label, hp, attack * KING_ATTACK, [{ style, roles: [...roles, sign] }])),
+  // Endless great king (every sixth segment): three fights in one, changing at each third of its HP.
+  duel('grand', { tier: 5, targetPriority: 75, tags: ['tank', 'melee', 'summon'] }, '대왕', 1200, 9.5, [
+    { style: 'far', roles: ['rollcall', 'double', 'patrol'] }, { style: 'near', roles: ['split', 'volley', 'forget'] }, { style: 'brawl', roles: ['charge', 'corner'] },
+  ], { look: 'desert-king' }),
   // Regional midbosses.
-  boss('mid-lost-giant', { tier: 4, targetPriority: 77, tags: ['tank', 'melee'] }, '길 잃은 거인', 400, 4, ['slam','charge']),
-  boss('mid-yeti', { tier: 4, targetPriority: 78, tags: ['tank', 'melee'] }, '설인', 460, 4, ['slam','double']),
-  boss('mid-demolition', { tier: 4, targetPriority: 79, tags: ['tank', 'area', 'summon'] }, '철거 작업자', 480, 5, ['wide','drumroll']),
-  boss('mid-mycelium', { tier: 4, targetPriority: 80, tags: ['tank', 'ranged', 'summon'] }, '균사 거인', 430, 4, ['volley','line']),
-  boss('mid-coal', { tier: 4, targetPriority: 82, tags: ['tank', 'ranged', 'melee'] }, '석탄 노동 거인', 500, 5, ['volley','slam']),
-  boss('mid-conductor', { tier: 4, targetPriority: 84, tags: ['tank', 'area'] }, '악단 지휘자', 450, 4, ['double','wide']),
+  // The region boss's own fight, scaled down: smaller act, slower and weaker blows, no combo.
+  ...MIDS.map(([key, label, hp, attack, style, roles, lite, tags, priority]) => duel(key, { tier: 4, targetPriority: priority, tags }, label, hp, attack * MID_ATTACK, [{ style, roles }], { gap: 2.6, stagger: { ...STAGGER, damage: hp * 0.15 }, lite: { ...MID_BASICS, ...lite } })),
   policy('bite','hit','normal','foe'), policy('mycelium-bite','hit','normal','mycelium'),
   policy('spit','hit','normal','spit'), policy('toxic-pool','hit','normal','toxin'),
   policy('bomb-hostile','hit','normal','bomb'), policy('bomb-collateral','hit','normal','bomb'),
@@ -166,6 +229,7 @@ export const battle = [
   policy('clash','hit','normal','boss-clash'), policy('slam','activation','heavy','boss'), policy('volley','hit','normal','boss'),
   policy('charge','hit','normal','boss'), policy('wide','activation','heavy','boss'), policy('double','activation','heavy','boss'),
   policy('firespray','hit','normal','fire'),
+  ...COMBO_ROLES.map(key => policy(key, 'hit', 'normal', 'boss')), policy('club', 'hit', 'normal', 'boss-clash'), policy('hug', 'hit', 'normal', 'boss'),
 ];
 const bind = (namespace, keys, prefix) => Object.fromEntries(keys.map(key => [namespace + ':' + key, [prefix + key]]));
 export const bindings = {
