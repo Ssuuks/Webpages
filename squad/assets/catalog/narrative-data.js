@@ -9,6 +9,9 @@ const choice={type:'object',fields:{id:str,text:str,
 const condition={type:'condition'};
 const enumOf=values=>({type:'enum',values});
 const assetKey={type:'string',minLength:1,maxLength:160};
+/* 장면·컷의 배경음악(music.js 서사곡). 없으면 story-bgm.js가 고른다 */
+export const BGM_CUES=['day','tense','sad','resolve'];
+const bgm=enumOf(BGM_CUES);
 const expression=enumOf(['normal','happy','sad','serious','signature']);
 const actor={type:'object',fields:{who:str,slot:enumOf(['left','center','right']),art:assetKey,motion:optional(assetKey),expression:optional(expression),fallbackArt:optional(assetKey)}};
 const visual={type:'object',fields:{background:optional(assetKey),cg:optional(assetKey),cgMotion:optional(assetKey),
@@ -19,6 +22,7 @@ const effect={type:'object',fields:{
   intensity:optional(enumOf(['weak','medium','strong'])),duration:optional(integer),
   scale:optional({type:'number'}),direction:optional(enumOf(['in','out','left','right']))}};
 const frame={type:'object',fields:{who:str,
+  bgm:optional(bgm),
   framing:optional(enumOf(['full','thigh','upper'])),
   type:optional(enumOf(['dialogue','narration','center_text'])),
   emphasis:optional({type:'boolean'}),blackout:optional({type:'boolean'}),
@@ -27,7 +31,7 @@ const frame={type:'object',fields:{who:str,
 const campChoice={type:'object',fields:{choice:str,reply:optional(str),big:optional({type:'boolean'}),gain:optional(integer)}};
 export const narrativeContracts={
   schemas:{'narrative-scene':{fields:{
-    title:str,trigger:enumOf(['first','card','after','ending','event','followup']),
+    title:str,trigger:enumOf(['first','card','after','ending','event','followup']),bgm:optional(bgm),
     condition,priority:integer,frames:{type:'array',min:1,items:frame},
     camp:optional({type:'object',fields:{choices:{type:'array',min:2,max:2,items:campChoice}}}),
     stale:optional(condition),late:optional(enumOf(['defer','recall','omit'])),
@@ -72,23 +76,27 @@ export const narrativeContracts={
 };
 
 // Portable VN content. Scene IDs, triggers, rewards and review metadata stay with the host.
-export function vnSceneJSON({frames,camp}){
-  return JSON.stringify(camp?{frames,camp}:{frames},null,2);
+export function vnSceneJSON({frames,camp,bgm}){
+  return JSON.stringify({...(bgm?{bgm}:{}),frames,...(camp?{camp}:{})},null,2);
 }
 export function parseVNJSON(source,{single=false,resolveSpeaker=x=>x}={}){
   const value=JSON.parse(source);
   const scene=single?{frames:[value]}:Array.isArray(value)?{frames:value}:value;
   if(!Array.isArray(scene?.frames)||!scene.frames.length)throw Error('frames 배열에 최소 한 컷을 넣어 주세요.');
-  for(const k of Object.keys(scene))if(!['frames','camp'].includes(k))throw Error('알 수 없는 장면 필드 '+k);
+  for(const k of Object.keys(scene))if(!['frames','camp','bgm'].includes(k))throw Error('알 수 없는 장면 필드 '+k);
+  // 장면의 bgm: 값이 없으면 그대로 두고, ""·null이면 지정 해제(자동)
+  if(scene.bgm==='')scene.bgm=null;
+  if(scene.bgm!=null&&!BGM_CUES.includes(scene.bgm))throw Error('bgm은 '+BGM_CUES.join(', ')+' 중 하나입니다.');
   for(const [i,f] of scene.frames.entries()){
     const fail=msg=>{throw Error((i+1)+'번째 컷 · '+msg);};
     if(!f||typeof f!=='object'||Array.isArray(f))fail('컷은 JSON 객체여야 합니다.');
-    for(const k of ['framing','type','effects','emphasis','blackout','expression','visual']){
+    for(const k of ['framing','type','effects','emphasis','blackout','expression','visual','bgm']){
       if(f[k]==null||f[k]==='')delete f[k];
     }
     if(f.visual&&typeof f.visual==='object'){
       for(const k of ['background','cg','cgMotion','cgMotionPresentation','actors'])if(f.visual[k]==null||f.visual[k]==='')delete f.visual[k];
     }
+    if(f.bgm!==undefined&&!BGM_CUES.includes(f.bgm))fail('bgm은 '+BGM_CUES.join(', ')+' 중 하나입니다.');
     if(f.framing!==undefined&&!frame.fields.framing.values.includes(f.framing))fail('framing은 full, thigh 또는 upper입니다.');
     if(Object.hasOwn(f,'speaker')){
       if(Object.hasOwn(f,'who'))fail('who와 speaker 중 하나만 사용하세요.');

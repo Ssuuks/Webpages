@@ -55,14 +55,16 @@ export function timeline(defs,mates,{lastLevel,raidAt,worldOf}){
 }
 export const emptyDraft=()=>({schema:1,entries:[],notes:[]});
 export const baseFrames=def=>def.data.frames.map((frame,i)=>({key:'b'+i,frame:clone(frame)}));
+const bgmOf=e=>e.bgm===undefined?e.original.bgm??null:e.bgm;
+const withBgm=(o,bgm)=>{if(bgm)o.bgm=bgm;else delete o.bgm;return o;};
 export const placementOf=d=>({trigger:d.trigger,priority:d.priority,condition:clone(d.condition)});
 export function newEntry(def,base){
-  return {id:def.id,source:def.source,base:clone(base),original:clone(def.data),frames:baseFrames(def),camp:clone(def.data.camp??null),placement:placementOf(def.data)};
+  return {id:def.id,source:def.source,base:clone(base),original:clone(def.data),frames:baseFrames(def),camp:clone(def.data.camp??null),bgm:def.data.bgm??null,placement:placementOf(def.data)};
 }
-export function changed(e){return !equal(e.original.frames,e.frames.map(x=>x.frame))||!equal(e.original.camp??null,e.camp)||!equal(placementOf(e.original),e.placement??placementOf(e.original));}
+export function changed(e){return !equal(e.original.frames,e.frames.map(x=>x.frame))||!equal(e.original.camp??null,e.camp)||(e.original.bgm??null)!==bgmOf(e)||!equal(placementOf(e.original),e.placement??placementOf(e.original));}
 export function proposedDefinition(e){
   const p={...clone(e.original),...clone(e.placement??placementOf(e.original)),frames:e.frames.map(x=>clone(x.frame))};
-  if(e.camp===null)delete p.camp;else p.camp=clone(e.camp);return p;
+  if(e.camp===null)delete p.camp;else p.camp=clone(e.camp);return withBgm(p,bgmOf(e));
 }
 export function status(e,def){
   if(!def)return 'missing';
@@ -71,7 +73,7 @@ export function status(e,def){
   return changed(e)&&equal(proposed,def.data)?'reflected':'conflict';
 }
 export function preview(def,entry){
-  return entry&&status(entry,def)==='pending'?{frames:entry.frames.map(x=>clone(x.frame)),camp:clone(entry.camp)}:{frames:clone(def.data.frames),camp:clone(def.data.camp??null)};
+  return entry&&status(entry,def)==='pending'?withBgm({frames:entry.frames.map(x=>clone(x.frame)),camp:clone(entry.camp)},bgmOf(entry)):withBgm({frames:clone(def.data.frames),camp:clone(def.data.camp??null)},def.data.bgm);
 }
 export function mergeDraft(local,incoming){
   const result=clone(local);
@@ -116,6 +118,7 @@ export function replaceVNContent(entry,content,beatKey,makeId){
   }
   if(next.camp&&next.frames.length!==content.frames.length)throw Error('모닥불은 컷 수 변경 불가');
   if(Object.hasOwn(content,'camp'))next.camp=clone(content.camp);
+  if(content.bgm!==undefined)next.bgm=content.bgm;
   const unused=new Set(next.frames);
   const matches=content.frames.map((frame,i)=>{
     const same=x=>unused.has(x)&&equal(x.frame,frame);
@@ -170,7 +173,7 @@ const revision=content=>{
   return (v>>>0).toString(16);
 };
 export function batchDocument(items){
-  return {format:'vn-scenes-v1',scenes:items.map(({content,...meta})=>({...meta,revision:revision(content),frames:content.frames,...(content.camp?{camp:content.camp}:{})}))};
+  return {format:'vn-scenes-v1',scenes:items.map(({content,...meta})=>({...meta,revision:revision(content),...(content.bgm?{bgm:content.bgm}:{}),frames:content.frames,...(content.camp?{camp:content.camp}:{})}))};
 }
 export function importBatch(doc,items,draft,entry,parse,makeId){
   if(doc?.format!=='vn-scenes-v1'||!Array.isArray(doc.scenes)||!doc.scenes.length)throw Error('vn-scenes-v1 형식의 scenes 배열이 필요합니다.');
@@ -183,7 +186,7 @@ export function importBatch(doc,items,draft,entry,parse,makeId){
     const {order,group,C,P,L,endL,endP,variable,cast,revision:rev,id:key,...source}=scene;
     try{
       const content=parse(JSON.stringify(source));
-      if(equal(content.frames,r.content.frames)&&equal(content.camp??r.content.camp,r.content.camp))continue;
+      if(equal(content.frames,r.content.frames)&&equal(content.camp??r.content.camp,r.content.camp)&&(content.bgm===undefined||(content.bgm??null)===(r.content.bgm??null)))continue;
       const next=replaceVNContent(entry(id),content,null,makeId);
       updates.set(id,next);
     }catch(e){throw Error(id+' · '+e.message);}

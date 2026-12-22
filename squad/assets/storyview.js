@@ -12,6 +12,7 @@ import { SCENE_ART, SCENE_CUTS, sceneBackground } from './settlementart.js';
 import { worldOf } from './c1.js';
 import { parseVNJSON } from './catalog/narrative-data.js';
 import { mountVN } from './vn-player.js';
+import { cueAt } from './story-bgm.js';
 import {JOIN_ART, JOIN_SCENE_MOTION} from './join-art.js';
 
 const $ = (id) => document.getElementById(id);
@@ -195,6 +196,8 @@ export function createStoryView(ctx) {
     const dots = $('storyDots');
     dots.textContent = lines.length <= 14 ? lines.map((_, k) => (k === i ? '●' : '○')).join('') : `${i + 1} / ${lines.length}`;
     $('storyNext').textContent = i >= lines.length - 1 ? (back && !cur.replay ? '탭해서 마을로' : '탭해서 닫아요') : '탭해서 넘겨요 ▶';
+    const cue = cueAt(sc, lines, i);
+    if (cue) ctx.bgm?.(cue);
     syncPilot();
   }
   function renderBand() {
@@ -288,6 +291,7 @@ export function createStoryView(ctx) {
     root().hidden=true;
     cur=null;
     after=null;
+    ctx.bgm?.(null);
     missing=null;
     retry=null;
     queue=[];
@@ -356,6 +360,7 @@ export function createStoryView(ctx) {
     root().hidden = true;
     cur = null;
     retry = null;
+    ctx.bgm?.(null);
     $('storySkip').hidden = false;
     const fn = after;
     const arrived = firstRecall;
@@ -414,16 +419,20 @@ export function createStoryView(ctx) {
   /* N02 already validated access. A replay here has no scene/save/points command. */
   // JSON replay never invokes progression, ownership or reward commands.
   function playJSON(source, {id='vn-preview',title='',offset=0,onEnd}={}) {
-    const {frames,camp}=parseVNJSON(source);
+    const {frames,camp,bgm}=parseVNJSON(source);
     if(camp){
       if(!Array.isArray(camp.choices)||camp.choices.length!==2)return false;
       const options=camp.choices.map((x,i)=>({id:String(i),text:x.choice||((i+1)+'번째 답변')}));
       return playChoice(title,frames[0],options,async i=>({
         ok:true,text:camp.choices[Number(i)]?.reply||'검수 선택 · 점수 및 저장 변경 없음'
-      }),onEnd);
+      }),onEnd,bgm);
     }
     if(!Number.isInteger(offset)||offset<0||offset>=frames.length)return false;
-    return play([{id,title,catalogVisual:true,lines:frames.slice(offset)}],onEnd,{replay:true});
+    const lines=frames.slice(offset);
+    // 중간 컷부터 재생해도 앞 컷에서 바꾼 곡을 이어 간다
+    const carried=frames.slice(0,offset+1).findLast(f=>f.bgm)?.bgm;
+    if(carried)lines[0]={...lines[0],bgm:carried};
+    return play([{id,title,catalogVisual:true,lines,...(bgm?{bgm}:{})}],onEnd,{replay:true});
   }
   function playExcerpt(title, lines, background = 'town-plaza') {
     if (isOpen() || !Array.isArray(lines) || !lines.length || lines.some(x => typeof x?.who !== 'string' || typeof x?.text !== 'string')) return false;
@@ -432,11 +441,11 @@ export function createStoryView(ctx) {
     startScene({ id: 'bond-excerpt', title, excerpt: true, lines, background }, true);
     return true;
   }
-  function playChoice(title, line, options, answer, onClosed) {
+  function playChoice(title, line, options, answer, onClosed, bgm) {
     if (isOpen() || !options.length || typeof answer !== 'function') return false;
     queue=[];
     after=null;
-    startScene({id:'camp-excerpt',title,excerpt:true,lines:[line],choice:{options,answer,onClosed,done:null}},false);
+    startScene({id:'camp-excerpt',title,excerpt:true,lines:[line],...(bgm?{bgm}:{}),choice:{options,answer,onClosed,done:null}},false);
     return true;
   }
   function advanceChoice() {
@@ -456,9 +465,11 @@ export function createStoryView(ctx) {
     const response = view.lines[0];
     const reply = typeof result.text==='string' ? result.text.trim() : '';
     const gain = Number.isInteger(result.gain) && result.gain>0 ? result.gain : 0;
-    view.lines = reply ? [{who:result.who||response.who,text:reply,visual:response.visual}] : [];
+    // 질문 컷에 지정한 곡은 대답 뒤에도 이어 간다(없으면 장면 곡으로 되돌아간다)
+    const cut = response.bgm ? {bgm:response.bgm} : {};
+    view.lines = reply ? [{who:result.who||response.who,text:reply,visual:response.visual,...cut}] : [];
     if (gain || !view.lines.length) view.lines.push({who:'narr',type:'center_text',
-      text:gain ? `인연 +${gain}` : '대화를 마쳤어요.',visual:{background:'black',actors:[]}});
+      text:gain ? `인연 +${gain}` : '대화를 마쳤어요.',visual:{background:'black',actors:[]},...cut});
     view.i=0;
     renderLine();
     return {ok:true};
