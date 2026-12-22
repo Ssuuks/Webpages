@@ -1323,3 +1323,13 @@ body :is(#toast,#pickNext,#noticeText,#scrPet .muted,#ammoList .upg-eff,#ldAmmo 
 body:has(#noticeRows:not([hidden])):has(#scrNotice:not([hidden])) #toast{top:max(8px,env(safe-area-inset-top))}
 @keyframes noticeReveal{from{opacity:0;transform:scale(.82)}}
 @media(prefers-reduced-motion:reduce){.notice-row{animation:none}}
+
+/* 방어전 대사와 결과: 얼굴은 왼쪽, 덧붙이는 말은 아랫줄 */
+.raid-line:not([hidden]){display:flex;align-items:center;gap:10px}
+.speaker-words{min-width:0}
+.raid-line .speaker-words b{display:block;margin:0 0 1px;color:#ffdf91}
+.speaker-face{position:relative;flex:none;width:48px;height:48px;overflow:hidden;border-radius:10px;background:#1b3150}
+.speaker-face img{position:absolute;max-width:none;pointer-events:none}
+#scrRaidRes .speaker-face{width:64px;height:64px;border-radius:12px}
+#scrRaidRes .sheet #rrLine{color:#e6effa;font-size:15px}
+.line-sub{display:block;margin-top:1px;font-size:.875em;font-weight:400;color:#a9bdd4}

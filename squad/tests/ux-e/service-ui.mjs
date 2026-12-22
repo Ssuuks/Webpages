@@ -28,6 +28,7 @@ function load(f,name,env){
  env={structuredClone:x=>JSON.parse(JSON.stringify(x)),...env};
  return new Function(...Object.keys(env),code+'\nreturn '+name+';')(...Object.values(env));
 }
+const textKit={speakerLine(){},dashText(el,text){el.textContent=text;return el;},raidLine(){}};
 test('research choice pending lock, rejection, committed refresh',async()=>{
  const {document,get}=dom(),p=port();let chosen='',can=true;
  const create=load('fieldview.js','createFieldView',{document,BIOMES:[{id:'sand',name:'사막'}],QUEST_REGIONS:[{biome:0,levels:[1]}],LAB_LOCK:'잠김',createGround:()=>({draw(){}}),makeView:()=>({}),fitView(){},ROAD:{},BIOME:{},SHEETS:{cactus:{frames:[0]}},frameRaster:()=>({h:0,w:0}),labOpen:()=>true,labInfo:()=>({notes:5,rows:[{n:0,need:5,can,pick:chosen,a:{id:'a',name:'A',text:''},b:{id:'b',name:'B',text:''}}]})});
@@ -41,7 +42,7 @@ test('research choice pending lock, rejection, committed refresh',async()=>{
 });
 test('facility repair/build pending lock, rejection, committed refresh',async()=>{
  const {document,get}=dom(),p=port();const d={coins:1000,parts:5,fort:{scar:['tower'],sleep:2},deck:{}};
- const create=load('fortview.js','createFortView',{document,WHO:{},RAID_LINES:{},GUARD:{slots:[2]},BLUEPRINTS:[],FAC:{tower:{name:'탑'}},FACS:[{id:'tower',name:'탑'}],facLv:()=>0,scarred:()=>false,facSlots:()=>2,facCount:()=>0,facCost:()=>({coin:100,parts:0,lv:1,bpOk:true}),facUnlocked:()=>true,needRepair:x=>!!(x.fort.scar.length||x.fort.sleep),repairCost:()=>({coin:50,parts:0}),guardOn:()=>true,baseB:()=>1,raidDue:()=>null,syncDefense:()=>false,defenseBadge:()=>document.createElement(),facilityRaster:()=>({}),rasterCanvas:()=>document.createElement()});
+ const create=load('fortview.js','createFortView',{document,...textKit,WHO:{},RAID_LINES:{},GUARD:{slots:[2]},BLUEPRINTS:[],FAC:{tower:{name:'탑'}},FACS:[{id:'tower',name:'탑'}],facLv:()=>0,scarred:()=>false,facSlots:()=>2,facCount:()=>0,facCost:()=>({coin:100,parts:0,lv:1,bpOk:true}),facUnlocked:()=>true,needRepair:x=>!!(x.fort.scar.length||x.fort.sleep),repairCost:()=>({coin:50,parts:0}),guardOn:()=>true,baseB:()=>1,raidDue:()=>null,syncDefense:()=>false,defenseBadge:()=>document.createElement(),facilityRaster:()=>({}),rasterCanvas:()=>document.createElement()});
  const view=create({data:()=>d,defense:p.send,purchaseFacility:(id,lv)=>p.send({type:'build-facility',id,expectedLv:lv}),compact:String,sfx:p.sfx,toast:p.toast,open(){},start(){throw Error('launch during pending');}});
  view.open();const root=get('ftBody'),pay=button(root,'재화로 복구'),build=button(root,'짓기'),run=button(root,'복구 의뢰 · 무료');
  pay.click();pay.click();build.click();run.click();assert.deepEqual(p.calls,[{type:'repair-pay',scar:'tower',sleep:2}]);
@@ -53,7 +54,7 @@ test('facility repair/build pending lock, rejection, committed refresh',async()=
 });
 test('barracks recruit/gear commands pending lock, rejection, committed refresh',async()=>{
  const {document,get}=dom(),p=port();const d={coins:1000,parts:0,guard:{n:10,gun:1,armor:1,units:[],kits:{},bp:{}}};
- const create=load('raidview.js','createRaidView',{document,RAID:{armor:0.1},WHO:{},RAID_LINES:{recruit:{text:'모집 완료'}},syncDefense:()=>false,baseB:()=>1,recruitCost:()=>({coin:100,parts:0,n:2}),guardCap:()=>30,hurtN:()=>0,guardReady:x=>({n:x.guard.n}),gearCost:()=>({coin:200,parts:0,t:2}),unitSlots:()=>0,unitCost:()=>({coin:50}),CLASSES:[],KITS:[],BLUEPRINTS:[],bpCount:()=>0,GUARD:{slots:[0]},kitCost:()=>({coin:0,parts:0})});
+ const create=load('raidview.js','createRaidView',{document,...textKit,RAID:{armor:0.1},WHO:{},RAID_LINES:{recruit:{text:'모집 완료'}},syncDefense:()=>false,baseB:()=>1,recruitCost:()=>({coin:100,parts:0,n:2}),guardCap:()=>30,hurtN:()=>0,guardReady:x=>({n:x.guard.n}),gearCost:()=>({coin:200,parts:0,t:2}),unitSlots:()=>0,unitCost:()=>({coin:50}),CLASSES:[],KITS:[],BLUEPRINTS:[],bpCount:()=>0,GUARD:{slots:[0]},kitCost:()=>({coin:0,parts:0})});
  const view=create({data:()=>d,defense:p.send,sfx:p.sfx,toast:p.toast,open(){},compact:String});
  view.openBarracks();const root=get('gdBody'),recruit=button(root,'100'),gear=button(root,'200');
  recruit.click();gear.click();recruit.click();assert.deepEqual(p.calls,[{type:'recruit'}]);assert.ok(button(root,'100').disabled&&button(root,'200').disabled);

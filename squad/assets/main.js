@@ -2434,13 +2434,13 @@ function startRaid(level, st, meta) {
   hudCache = '';
   drag.clear();
   ++startToken;
-  prepBiome(level.L, meta.c, 'raid');
+  prepBiome(level.L, 1, 'raid');   // 행렬의 지역은 회차와 상관없이 1회차 지역 표를 따른다(guard.raidInfo와 같게)
   lv = level;
   run = { id: Math.random().toString(36).slice(2, 10), mode: 'raid', L: level.L, cycle: meta.c, k: meta.k, start: meta.n, fire: st.fireLv | 0, support: 0, hero: st.hero ? { id: st.hero.id, lv: st.hero.lv } : null, worst: null, arenaN: 0, fix: !!meta.fix };
   par = 0;
   s=st;
   const battle=createRaidSession({content:battleContent,level,screen:s,runId:run.id,
-    biome:campaignBiome(level.L,meta.c).id,bossGap:BOSS_GAP,armorPerLevel:RAID.armor});
+    biome:campaignBiome(level.L).id,bossGap:BOSS_GAP,armorPerLevel:RAID.armor});
   brByScreen.set(s,battle);
   syncCampaignView(s,battle);
   prevZ = s.squad.z;

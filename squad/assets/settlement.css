@@ -438,6 +438,7 @@
 }
 .raid-odds i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #b37ed9, #f2b5e2); }
 .raid-detail { margin-top: 6px; padding: 0 10px; border: 1px solid #9f82936b; border-radius: 8px; background: #1d1726a8; }
+.rd-cons button > span { white-space: pre-line; }
 .raid-detail summary { min-height: 44px; padding: 12px 0; cursor: pointer; color: #f7dbc5; font-size: 13px; font-weight: 700; }
 .raid-detail summary span { float: right; color: #e8badd; font-size: 12px; font-variant-numeric: tabular-nums; }
 .raid-detail[open] { padding-bottom: 10px; }
@@ -501,7 +502,7 @@
 .defense-status[data-state="scar"]::before { clip-path: polygon(40% 0, 100% 0, 71% 43%, 100% 43%, 30% 100%, 45% 57%, 10% 57%); }
 .defense-status[data-state="fixed"] { color: #bfe3a6; }
 .defense-status[data-state="fixed"]::before { clip-path: polygon(0 45%, 14% 30%, 40% 55%, 84% 8%, 100% 23%, 42% 88%); }
-.defense-status[data-state="sleep"]::before { clip-path: polygon(14% 0, 90% 0, 90% 21%, 44% 74%, 90% 74%, 90% 95%, 10% 95%, 10% 74%, 58% 21%, 14% 21%); }
+.defense-status[data-state="sleep"]::before { clip-path: polygon(40% 0, 96% 12%, 96% 38%, 57% 27%, 57% 80%, 48% 95%, 28% 100%, 9% 93%, 6% 77%, 20% 65%, 40% 65%); }   /* 홀린 주민: 북소리 음표 */
 .defense-sheet .upg > .defense-status { grid-column: 1 / -1; }
 
 #hud .hud-top { border-radius: 10px; }

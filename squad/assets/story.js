@@ -417,29 +417,32 @@ export const ROLL = {
 /* ---------- 밤 행렬(STORY.md 7 · lore/SCENARIO.md 5 · lore/CHARACTERS.md 4.4 · 6) — 방어 시트 · 막사 · 결과 한 줄 ---------- */
 export const RAID_LINES = {
   sheet: { who: 'mungchi', text: '마을 문 앞이다! 한 명도 못 데려가!' },
-  won: { who: 'folk', text: '행렬에 우리 옆집 사람이 있었어요. 깨웠어요!' },
-  lost: { who: 'bori', text: '잠든 사람 이름 불러 줘요. 크게.' },
+  won: { who: 'folk', text: '북소리에 홀려 따라왔대요. 이제 정신이 들었어요!' },
+  lost: { who: 'bori', text: '홀린 분들 이름을 불러 주세요. 대답할 때까지요.' },
   hurt: { who: 'folk', text: '괜찮아요, 두 밤만 쉬면 돼요. 보리 선생님이 그랬어요.' },
-  barracks: { who: 'goblin', text: '훈련은 세게! 집엔 꼭 가!' },
-  recruit: { who: 'goblin', text: '머릿수 늘었다! 숫자는 거짓말 안 해!' },
-  // 단계 6(lore/CHARACTERS.md 4.4 · SCENARIO.md 5.2): 자동 · 위임 · 졌을 때 · 고쳤을 때 · 방어 시설
-  auto: { who: 'goblin', text: '지휘관 없어도 한다! …있으면 더 좋고!' },
+  barracks: { who: 'mungchi', text: '우리 수비대, 백 명 몫은 한다! …그래도 집엔 꼭 들어가!' },
+  recruit: { who: 'mungchi', text: '또 늘었다! 이러다 금방 천 명 되겠는데?' },
+  auto: { who: 'folk', text: '마을은 저희가 지킬게요. 다녀오세요!' },
   hire: { who: 'puppy', text: '확실 경비 불렀어요, 단골님. 비싸요. 대신 확실해요. 아무도 안 구하고 쫓아내기만 하지만요.' },
   hired: { who: 'puppy', text: '확실 경비 왔다 갔어요. 아무도 안 구하고 쫓아내기만 했어요. 확실하죠?' },
-  scar: { who: 'helmet', text: '덩굴 걷고 판자 댄다! 새로 짓자, 원래대로 말고!' },
-  fixed: { who: 'helmet', text: '판자 댔다! 흉터는 남겨 둬. 그것도 마을 얘기니까.' },
-  fort: { who: 'helmet', text: '울타리부터 세운다! 새로 짓자, 원래대로 말고!' },
-  tower: { who: 'goblin', text: '감시탑 섰다! 이제 우리끼리도 막아 본다!' },
-  // 지역(0 모래 고개 ~ 5 놀이공원)의 터줏대감이 행렬을 이끌고 하는 말
+  // before: 쪽지가 합류하기 전에는 주민이 말한다(raidLine)
+  scar: { who: 'cat', text: '덩굴부터 걷고 판자를 대죠. 복구 회의는… 걷으면서 하겠습니다!', before: { who: 'folk', text: '덩굴부터 걷어요. 판자는 저희 집에 남은 게 있어요.' } },
+  fixed: { who: 'cat', text: '복구 끝났습니다! 고친 자리도 빠짐없이 적어 두겠습니다.', before: { who: 'folk', text: '다 고쳤어요! 판자 자국은 남았지만 튼튼해요.' } },
+  fort: { who: 'cat', text: '시설 배치 건으로 회의를… 아, 지휘관님만 오셨네요. 바로 정하시죠!', before: { who: 'folk', text: '울타리부터 세워요. 여긴 저희 집이잖아요.' } },
+  tower: { who: 'folk', text: '감시탑이 섰어요! 이제 저희끼리도 막아 볼게요.' },
+  // 지역(0 모래 고개 ~ 5 놀이공원)의 수문장(중간보스)이 앞장선다 — 지역 보스는 제자리를 지킨다. 말은 살피고 온 주민이 한다
   boss: [
-    { who: 'urak', text: '마을? 거기도 고개야. 다들 처음으로 돌아가!' },
-    { who: 'bingsu', text: '보초가 모자라~ 마을 사람 전부 보초로 세워 주마!' },
-    { who: 'jangchang', text: '이 마을 무허가! 철거 들어간다!' },
-    { who: 'bogeul', text: '이 마을도 숲으로 덮자~ 그럼 아무도 안 아파~' },
-    { who: 'hareuruk', text: '연료가 모자라! 마을에 사람 많다며?' },
-    { who: 'gomgom', text: '퍼레이드 손님 모집 중~ 마을 사람 전원 초대!' },
+    { who: 'folk', text: '길 잃은 거인이 앞장섰어요! 이번엔 우리 마을로 길을 잡았나 봐요.' },
+    { who: 'folk', text: '설인이 맨 앞이에요! 그 뒤로 사람들이 줄줄이 따라와요.' },
+    { who: 'folk', text: '철거 작업자가 앞장섰어요! 우리 집 앞길부터 부술 셈이에요.' },
+    { who: 'folk', text: '균사 거인이 와요! 따라오는 사람들, 다 눈을 감고 있어요.' },
+    { who: 'folk', text: '석탄 노동 거인이에요! 삽을 멘 채로 곧장 올라와요.' },
+    { who: 'folk', text: '악단 지휘자가 앞에 있어요! 북소리가 저기서 나요.' },
   ],
 };
+
+/* 지금 말할 사람의 줄: before가 있으면 그 동료가 합류한 뒤에만 본인이 말한다 */
+export const raidLine = (id, d) => { const L = RAID_LINES[id]; return L.before && !(d && d.mates && d.mates[L.who]) ? L.before : L; };
 
 /* ---------- 인연(STORY.md 10.2 · lore/CHARACTERS.md 9절 — 6a-E2) ----------
    BOND_LINES[id][단계 − 1] = { text, need?: 본 장면 id, mate?: 합류해 있어야 할 동료 } — 단계가 오르면 마을 알림 한 줄.

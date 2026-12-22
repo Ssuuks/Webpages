@@ -21,7 +21,7 @@
       "id": "br_mungchi_discover",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 44,
       "sourceEnd": 69,
       "currentMetadataLines": [
@@ -56,7 +56,7 @@
       "id": "join_mungchi",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 70,
       "sourceEnd": 95,
       "currentMetadataLines": [
@@ -91,7 +91,7 @@
       "id": "br_mungchi_settle",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 96,
       "sourceEnd": 121,
       "currentMetadataLines": [
@@ -129,7 +129,7 @@
       "id": "br_mungchi_bond_01",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 122,
       "sourceEnd": 150,
       "currentMetadataLines": [
@@ -158,7 +158,7 @@
       "id": "br_mungchi_bond_02",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 151,
       "sourceEnd": 179,
       "currentMetadataLines": [
@@ -187,7 +187,7 @@
       "id": "br_mungchi_bond_03",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 180,
       "sourceEnd": 208,
       "currentMetadataLines": [
@@ -216,7 +216,7 @@
       "id": "br_mungchi_bond_04",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 209,
       "sourceEnd": 237,
       "currentMetadataLines": [
@@ -245,7 +245,7 @@
       "id": "br_mungchi_bond_05",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 238,
       "sourceEnd": 266,
       "currentMetadataLines": [
@@ -274,7 +274,7 @@
       "id": "br_mungchi_camp_01",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 267,
       "sourceEnd": 294,
       "currentMetadataLines": [
@@ -306,7 +306,7 @@
       "id": "br_mungchi_camp_02",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 295,
       "sourceEnd": 322,
       "currentMetadataLines": [
@@ -338,7 +338,7 @@
       "id": "br_mungchi_camp_03",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 323,
       "sourceEnd": 350,
       "currentMetadataLines": [
@@ -370,7 +370,7 @@
       "id": "br_mungchi_daily_01",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 351,
       "sourceEnd": 376,
       "currentMetadataLines": [
@@ -404,7 +404,7 @@
       "id": "br_mungchi_daily_02",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 377,
       "sourceEnd": 402,
       "currentMetadataLines": [
@@ -438,7 +438,7 @@
       "id": "br_mungchi_daily_03",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 403,
       "sourceEnd": 428,
       "currentMetadataLines": [
@@ -474,7 +474,7 @@
       "id": "br_mungchi_daily_04",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 429,
       "sourceEnd": 454,
       "currentMetadataLines": [
@@ -505,7 +505,7 @@
       "id": "br_mungchi_daily_05",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 455,
       "sourceEnd": 480,
       "currentMetadataLines": [
@@ -539,7 +539,7 @@
       "id": "br_mungchi_daily_06",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 481,
       "sourceEnd": 506,
       "currentMetadataLines": [
@@ -571,7 +571,7 @@
       "id": "br_mungchi_daily_07",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 507,
       "sourceEnd": 532,
       "currentMetadataLines": [
@@ -605,7 +605,7 @@
       "id": "br_mungchi_daily_08",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 533,
       "sourceEnd": 558,
       "currentMetadataLines": [
@@ -639,7 +639,7 @@
       "id": "br_mungchi_daily_09",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 559,
       "sourceEnd": 584,
       "currentMetadataLines": [
@@ -673,7 +673,7 @@
       "id": "br_mungchi_daily_10",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 585,
       "sourceEnd": 610,
       "currentMetadataLines": [
@@ -704,7 +704,7 @@
       "id": "br_mungchi_daily_11",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 611,
       "sourceEnd": 636,
       "currentMetadataLines": [
@@ -740,7 +740,7 @@
       "id": "br_mungchi_daily_12",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 637,
       "sourceEnd": 662,
       "currentMetadataLines": [
@@ -771,7 +771,7 @@
       "id": "br_mungchi_daily_13",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 663,
       "sourceEnd": 688,
       "currentMetadataLines": [
@@ -809,7 +809,7 @@
       "id": "br_mungchi_daily_14",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 689,
       "sourceEnd": 714,
       "currentMetadataLines": [
@@ -840,7 +840,7 @@
       "id": "br_mungchi_daily_15",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 715,
       "sourceEnd": 740,
       "currentMetadataLines": [
@@ -877,7 +877,7 @@
       "id": "br_mungchi_daily_16",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 741,
       "sourceEnd": 766,
       "currentMetadataLines": [
@@ -913,7 +913,7 @@
       "id": "br_mungchi_daily_17",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 767,
       "sourceEnd": 792,
       "currentMetadataLines": [
@@ -947,7 +947,7 @@
       "id": "br_mungchi_daily_18",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 793,
       "sourceEnd": 818,
       "currentMetadataLines": [
@@ -984,7 +984,7 @@
       "id": "br_mungchi_daily_19",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 819,
       "sourceEnd": 844,
       "currentMetadataLines": [
@@ -1021,7 +1021,7 @@
       "id": "br_mungchi_daily_20",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 845,
       "sourceEnd": 870,
       "currentMetadataLines": [
@@ -1057,7 +1057,7 @@
       "id": "br_mungchi_pair_penguin_01",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 871,
       "sourceEnd": 896,
       "currentMetadataLines": [
@@ -1096,7 +1096,7 @@
       "id": "br_mungchi_pair_penguin_02",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 897,
       "sourceEnd": 922,
       "currentMetadataLines": [
@@ -1130,7 +1130,7 @@
       "id": "br_mungchi_progress_01",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 923,
       "sourceEnd": 948,
       "currentMetadataLines": [
@@ -1171,7 +1171,7 @@
       "id": "br_mungchi_progress_02",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 949,
       "sourceEnd": 974,
       "currentMetadataLines": [
@@ -1210,7 +1210,7 @@
       "id": "br_mungchi_progress_03",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 975,
       "sourceEnd": 1000,
       "currentMetadataLines": [
@@ -1249,7 +1249,7 @@
       "id": "br_mungchi_progress_04",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1001,
       "sourceEnd": 1026,
       "currentMetadataLines": [
@@ -1285,7 +1285,7 @@
       "id": "br_mungchi_progress_05",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1027,
       "sourceEnd": 1052,
       "currentMetadataLines": [
@@ -1321,7 +1321,7 @@
       "id": "br_mungchi_progress_06",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1053,
       "sourceEnd": 1078,
       "currentMetadataLines": [
@@ -1356,7 +1356,7 @@
       "id": "br_mungchi_progress_07",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1079,
       "sourceEnd": 1104,
       "currentMetadataLines": [
@@ -1388,7 +1388,7 @@
       "id": "br_mungchi_progress_08",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1105,
       "sourceEnd": 1130,
       "currentMetadataLines": [
@@ -1423,7 +1423,7 @@
       "id": "br_mungchi_progress_09",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1131,
       "sourceEnd": 1156,
       "currentMetadataLines": [
@@ -1458,7 +1458,7 @@
       "id": "br_mungchi_progress_10",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1157,
       "sourceEnd": 1182,
       "currentMetadataLines": [
@@ -1493,7 +1493,7 @@
       "id": "br_mungchi_call",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1183,
       "sourceEnd": 1208,
       "currentMetadataLines": [
@@ -1522,7 +1522,7 @@
       "id": "br_mungchi_star5",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1209,
       "sourceEnd": 1234,
       "currentMetadataLines": [
@@ -1554,7 +1554,7 @@
       "id": "br_mungchi_sortie",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1235,
       "sourceEnd": 1260,
       "currentMetadataLines": [
@@ -1583,7 +1583,7 @@
       "id": "br_mungchi_skill",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1261,
       "sourceEnd": 1286,
       "currentMetadataLines": [
@@ -1612,7 +1612,7 @@
       "id": "br_mungchi_win",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1287,
       "sourceEnd": 1312,
       "currentMetadataLines": [
@@ -1641,7 +1641,7 @@
       "id": "br_mungchi_loss",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1313,
       "sourceEnd": 1338,
       "currentMetadataLines": [
@@ -1670,7 +1670,7 @@
       "id": "br_mungchi_return",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1339,
       "sourceEnd": 1364,
       "currentMetadataLines": [
@@ -1699,7 +1699,7 @@
       "id": "br_mungchi_three_stars",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1365,
       "sourceEnd": 1390,
       "currentMetadataLines": [
@@ -1728,7 +1728,7 @@
       "id": "br_mungchi_shout",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1391,
       "sourceEnd": 1416,
       "currentMetadataLines": [
@@ -1757,7 +1757,7 @@
       "id": "br_mungchi_raid",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1417,
       "sourceEnd": 1442,
       "currentMetadataLines": [
@@ -1786,7 +1786,7 @@
       "id": "br_mungchi_fire",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "1753b5f061384a465b1cc0baeeea89a10068b47e",
+      "sourceBlob": "abf1a3253264082d175d550c7629234688126fe1",
       "sourceLine": 1443,
       "sourceEnd": 1468,
       "currentMetadataLines": [
@@ -3566,7 +3566,7 @@
       "id": "br_bori_discover",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 51,
       "sourceEnd": 76,
       "currentMetadataLines": [
@@ -3602,7 +3602,7 @@
       "id": "join_bori",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 77,
       "sourceEnd": 103,
       "currentMetadataLines": [
@@ -3638,7 +3638,7 @@
       "id": "br_bori_settle",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 104,
       "sourceEnd": 129,
       "currentMetadataLines": [
@@ -3676,7 +3676,7 @@
       "id": "br_bori_bond_01",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 130,
       "sourceEnd": 158,
       "currentMetadataLines": [
@@ -3705,7 +3705,7 @@
       "id": "br_bori_bond_02",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 159,
       "sourceEnd": 188,
       "currentMetadataLines": [
@@ -3734,7 +3734,7 @@
       "id": "br_bori_bond_03",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 189,
       "sourceEnd": 218,
       "currentMetadataLines": [
@@ -3763,7 +3763,7 @@
       "id": "br_bori_bond_04",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 219,
       "sourceEnd": 248,
       "currentMetadataLines": [
@@ -3792,7 +3792,7 @@
       "id": "br_bori_bond_05",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 249,
       "sourceEnd": 278,
       "currentMetadataLines": [
@@ -3821,7 +3821,7 @@
       "id": "br_bori_camp_01",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 279,
       "sourceEnd": 307,
       "currentMetadataLines": [
@@ -3853,7 +3853,7 @@
       "id": "br_bori_camp_02",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 308,
       "sourceEnd": 336,
       "currentMetadataLines": [
@@ -3885,7 +3885,7 @@
       "id": "br_bori_camp_03",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 337,
       "sourceEnd": 366,
       "currentMetadataLines": [
@@ -3917,7 +3917,7 @@
       "id": "br_bori_daily_01",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 367,
       "sourceEnd": 393,
       "currentMetadataLines": [
@@ -3951,7 +3951,7 @@
       "id": "br_bori_daily_02",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 394,
       "sourceEnd": 420,
       "currentMetadataLines": [
@@ -3985,7 +3985,7 @@
       "id": "br_bori_daily_03",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 421,
       "sourceEnd": 447,
       "currentMetadataLines": [
@@ -4016,7 +4016,7 @@
       "id": "br_bori_daily_04",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 448,
       "sourceEnd": 475,
       "currentMetadataLines": [
@@ -4053,7 +4053,7 @@
       "id": "br_bori_daily_05",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 476,
       "sourceEnd": 502,
       "currentMetadataLines": [
@@ -4087,7 +4087,7 @@
       "id": "br_bori_daily_06",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 503,
       "sourceEnd": 529,
       "currentMetadataLines": [
@@ -4121,7 +4121,7 @@
       "id": "br_bori_daily_07",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 530,
       "sourceEnd": 556,
       "currentMetadataLines": [
@@ -4155,7 +4155,7 @@
       "id": "br_bori_daily_08",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 557,
       "sourceEnd": 582,
       "currentMetadataLines": [
@@ -4189,7 +4189,7 @@
       "id": "br_bori_daily_09",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 583,
       "sourceEnd": 608,
       "currentMetadataLines": [
@@ -4227,7 +4227,7 @@
       "id": "br_bori_daily_10",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 609,
       "sourceEnd": 634,
       "currentMetadataLines": [
@@ -4259,7 +4259,7 @@
       "id": "br_bori_daily_11",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 635,
       "sourceEnd": 660,
       "currentMetadataLines": [
@@ -4290,7 +4290,7 @@
       "id": "br_bori_daily_12",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 661,
       "sourceEnd": 686,
       "currentMetadataLines": [
@@ -4324,7 +4324,7 @@
       "id": "br_bori_daily_13",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 687,
       "sourceEnd": 712,
       "currentMetadataLines": [
@@ -4361,7 +4361,7 @@
       "id": "br_bori_daily_14",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 713,
       "sourceEnd": 738,
       "currentMetadataLines": [
@@ -4397,7 +4397,7 @@
       "id": "br_bori_daily_15",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 739,
       "sourceEnd": 764,
       "currentMetadataLines": [
@@ -4433,7 +4433,7 @@
       "id": "br_bori_daily_16",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 765,
       "sourceEnd": 790,
       "currentMetadataLines": [
@@ -4470,7 +4470,7 @@
       "id": "br_bori_daily_17",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 791,
       "sourceEnd": 816,
       "currentMetadataLines": [
@@ -4506,7 +4506,7 @@
       "id": "br_bori_pair_puppy_01",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 817,
       "sourceEnd": 842,
       "currentMetadataLines": [
@@ -4543,7 +4543,7 @@
       "id": "br_bori_progress_01",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 843,
       "sourceEnd": 868,
       "currentMetadataLines": [
@@ -4583,7 +4583,7 @@
       "id": "br_bori_progress_02",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 869,
       "sourceEnd": 894,
       "currentMetadataLines": [
@@ -4623,7 +4623,7 @@
       "id": "br_bori_progress_03",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 895,
       "sourceEnd": 920,
       "currentMetadataLines": [
@@ -4659,7 +4659,7 @@
       "id": "br_bori_progress_04",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 921,
       "sourceEnd": 946,
       "currentMetadataLines": [
@@ -4695,7 +4695,7 @@
       "id": "br_bori_progress_05",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 947,
       "sourceEnd": 972,
       "currentMetadataLines": [
@@ -4730,7 +4730,7 @@
       "id": "br_bori_progress_06",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 973,
       "sourceEnd": 998,
       "currentMetadataLines": [
@@ -4765,7 +4765,7 @@
       "id": "br_bori_progress_07",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 999,
       "sourceEnd": 1024,
       "currentMetadataLines": [
@@ -4800,7 +4800,7 @@
       "id": "br_bori_progress_08",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1025,
       "sourceEnd": 1050,
       "currentMetadataLines": [
@@ -4835,7 +4835,7 @@
       "id": "br_bori_progress_09",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1051,
       "sourceEnd": 1076,
       "currentMetadataLines": [
@@ -4870,7 +4870,7 @@
       "id": "br_bori_progress_10",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1077,
       "sourceEnd": 1102,
       "currentMetadataLines": [
@@ -4905,7 +4905,7 @@
       "id": "br_bori_progress_11",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1103,
       "sourceEnd": 1128,
       "currentMetadataLines": [
@@ -4940,7 +4940,7 @@
       "id": "br_bori_progress_12",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1129,
       "sourceEnd": 1154,
       "currentMetadataLines": [
@@ -4975,7 +4975,7 @@
       "id": "br_bori_call",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1155,
       "sourceEnd": 1181,
       "currentMetadataLines": [
@@ -5004,7 +5004,7 @@
       "id": "br_bori_star5",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1182,
       "sourceEnd": 1208,
       "currentMetadataLines": [
@@ -5036,7 +5036,7 @@
       "id": "br_bori_lead",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1209,
       "sourceEnd": 1234,
       "currentMetadataLines": [
@@ -5065,7 +5065,7 @@
       "id": "br_bori_medic",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1235,
       "sourceEnd": 1260,
       "currentMetadataLines": [
@@ -5094,7 +5094,7 @@
       "id": "br_bori_sup",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1261,
       "sourceEnd": 1287,
       "currentMetadataLines": [
@@ -5123,7 +5123,7 @@
       "id": "br_bori_cast",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1288,
       "sourceEnd": 1314,
       "currentMetadataLines": [
@@ -5152,7 +5152,7 @@
       "id": "br_bori_shout",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1315,
       "sourceEnd": 1341,
       "currentMetadataLines": [
@@ -5181,7 +5181,7 @@
       "id": "br_bori_heal",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1342,
       "sourceEnd": 1367,
       "currentMetadataLines": [
@@ -5210,7 +5210,7 @@
       "id": "br_bori_win",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1368,
       "sourceEnd": 1394,
       "currentMetadataLines": [
@@ -5239,7 +5239,7 @@
       "id": "br_bori_three",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1395,
       "sourceEnd": 1421,
       "currentMetadataLines": [
@@ -5268,7 +5268,7 @@
       "id": "br_bori_lose",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1422,
       "sourceEnd": 1448,
       "currentMetadataLines": [
@@ -5297,7 +5297,7 @@
       "id": "br_bori_return",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1449,
       "sourceEnd": 1474,
       "currentMetadataLines": [
@@ -5326,7 +5326,7 @@
       "id": "br_bori_level",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1475,
       "sourceEnd": 1500,
       "currentMetadataLines": [
@@ -5355,7 +5355,7 @@
       "id": "br_bori_raid_lost",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1501,
       "sourceEnd": 1527,
       "currentMetadataLines": [
@@ -5365,10 +5365,10 @@
         "condition: \"실제 방어 패배 AND settled(bori) AND 보리 현장 가능; 전투 소유/편성 불필요\"",
         "requiredJoins: []",
         "requiredSeen: []",
-        "purpose: \"잠든 사람에게 이름 불러 주기; 조기 미합류 충돌 방지\"",
+        "purpose: \"홀린 주민에게 이름 불러 주기; 조기 미합류 충돌 방지\"",
         "cue: \"기존 초상/지문 우선; 새 동작·소품은 UX 후보\"",
         "skipReplay: \"선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음\"",
-        "variants: \"보리 미합류/부재 시 기존 주민 또는 sys의 중립 안내 후보: '잠든 주민의 이름을 불러 주세요.' 실제 주민 상태 조건 확인, 없으면 생략. 직접/자동/위임 실제 출격 단정 없음.\""
+        "variants: \"보리 미합류/부재 시 기존 주민 또는 sys의 중립 안내 후보: '홀린 주민의 이름을 불러 주세요.' 실제 주민 상태 조건 확인, 없으면 생략. 직접/자동/위임 실제 출격 단정 없음.\""
       ],
       "placement": {
         "state": "draft",
@@ -5384,7 +5384,7 @@
       "id": "br_bori_fire",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "f8a33e9c316cf45a9ba1662c3e4efd5a754f8bd7",
+      "sourceBlob": "23eaa6f7c111785d7e7cdce944d8da91af75c912",
       "sourceLine": 1528,
       "sourceEnd": 1554,
       "currentMetadataLines": [
@@ -8912,7 +8912,7 @@
       "id": "br_cat_discover",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 43,
       "sourceEnd": 68,
       "currentMetadataLines": [
@@ -8946,7 +8946,7 @@
       "id": "join_cat",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 95,
       "sourceEnd": 122,
       "currentMetadataLines": [
@@ -8980,7 +8980,7 @@
       "id": "br_cat_settle",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 123,
       "sourceEnd": 148,
       "currentMetadataLines": [
@@ -9015,7 +9015,7 @@
       "id": "br_cat_bond_01",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 149,
       "sourceEnd": 176,
       "currentMetadataLines": [
@@ -9044,7 +9044,7 @@
       "id": "br_cat_bond_02",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 177,
       "sourceEnd": 204,
       "currentMetadataLines": [
@@ -9073,7 +9073,7 @@
       "id": "br_cat_bond_03",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 205,
       "sourceEnd": 232,
       "currentMetadataLines": [
@@ -9102,7 +9102,7 @@
       "id": "br_cat_bond_04",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 233,
       "sourceEnd": 260,
       "currentMetadataLines": [
@@ -9131,7 +9131,7 @@
       "id": "br_cat_bond_05",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 261,
       "sourceEnd": 288,
       "currentMetadataLines": [
@@ -9160,7 +9160,7 @@
       "id": "br_cat_camp_01",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 289,
       "sourceEnd": 317,
       "currentMetadataLines": [
@@ -9192,7 +9192,7 @@
       "id": "br_cat_camp_02",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 318,
       "sourceEnd": 346,
       "currentMetadataLines": [
@@ -9224,7 +9224,7 @@
       "id": "br_cat_camp_03",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 347,
       "sourceEnd": 375,
       "currentMetadataLines": [
@@ -9256,7 +9256,7 @@
       "id": "br_cat_daily_01",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 376,
       "sourceEnd": 402,
       "currentMetadataLines": [
@@ -9288,7 +9288,7 @@
       "id": "br_cat_daily_02",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 403,
       "sourceEnd": 429,
       "currentMetadataLines": [
@@ -9320,7 +9320,7 @@
       "id": "br_cat_daily_03",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 430,
       "sourceEnd": 456,
       "currentMetadataLines": [
@@ -9351,7 +9351,7 @@
       "id": "br_cat_daily_04",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 457,
       "sourceEnd": 483,
       "currentMetadataLines": [
@@ -9382,7 +9382,7 @@
       "id": "br_cat_daily_05",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 484,
       "sourceEnd": 510,
       "currentMetadataLines": [
@@ -9414,7 +9414,7 @@
       "id": "br_cat_daily_06",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 511,
       "sourceEnd": 537,
       "currentMetadataLines": [
@@ -9446,7 +9446,7 @@
       "id": "br_cat_daily_07",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 538,
       "sourceEnd": 563,
       "currentMetadataLines": [
@@ -9478,7 +9478,7 @@
       "id": "br_cat_daily_08",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 564,
       "sourceEnd": 589,
       "currentMetadataLines": [
@@ -9509,7 +9509,7 @@
       "id": "br_cat_daily_09",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 590,
       "sourceEnd": 615,
       "currentMetadataLines": [
@@ -9540,7 +9540,7 @@
       "id": "br_cat_daily_10",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 616,
       "sourceEnd": 641,
       "currentMetadataLines": [
@@ -9577,7 +9577,7 @@
       "id": "br_cat_daily_11",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 642,
       "sourceEnd": 667,
       "currentMetadataLines": [
@@ -9614,7 +9614,7 @@
       "id": "br_cat_daily_12",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 668,
       "sourceEnd": 693,
       "currentMetadataLines": [
@@ -9645,7 +9645,7 @@
       "id": "br_cat_daily_13",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 694,
       "sourceEnd": 719,
       "currentMetadataLines": [
@@ -9682,7 +9682,7 @@
       "id": "br_cat_daily_14",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 720,
       "sourceEnd": 745,
       "currentMetadataLines": [
@@ -9719,7 +9719,7 @@
       "id": "br_cat_daily_15",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 746,
       "sourceEnd": 771,
       "currentMetadataLines": [
@@ -9750,7 +9750,7 @@
       "id": "br_cat_daily_16",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 772,
       "sourceEnd": 797,
       "currentMetadataLines": [
@@ -9786,7 +9786,7 @@
       "id": "br_cat_daily_17",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 798,
       "sourceEnd": 823,
       "currentMetadataLines": [
@@ -9818,7 +9818,7 @@
       "id": "br_cat_daily_18",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 824,
       "sourceEnd": 849,
       "currentMetadataLines": [
@@ -9855,7 +9855,7 @@
       "id": "br_cat_daily_19",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 850,
       "sourceEnd": 875,
       "currentMetadataLines": [
@@ -9892,7 +9892,7 @@
       "id": "br_cat_pair_newt_01",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 876,
       "sourceEnd": 901,
       "currentMetadataLines": [
@@ -9931,7 +9931,7 @@
       "id": "br_cat_pair_newt_02",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 902,
       "sourceEnd": 928,
       "currentMetadataLines": [
@@ -9965,7 +9965,7 @@
       "id": "br_cat_progress_01",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 929,
       "sourceEnd": 954,
       "currentMetadataLines": [
@@ -10001,7 +10001,7 @@
       "id": "br_cat_progress_02",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 955,
       "sourceEnd": 980,
       "currentMetadataLines": [
@@ -10037,7 +10037,7 @@
       "id": "br_cat_progress_03",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 981,
       "sourceEnd": 1006,
       "currentMetadataLines": [
@@ -10072,7 +10072,7 @@
       "id": "br_cat_progress_04",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1007,
       "sourceEnd": 1032,
       "currentMetadataLines": [
@@ -10107,7 +10107,7 @@
       "id": "br_cat_progress_05",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1033,
       "sourceEnd": 1058,
       "currentMetadataLines": [
@@ -10142,7 +10142,7 @@
       "id": "br_cat_progress_06",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1059,
       "sourceEnd": 1084,
       "currentMetadataLines": [
@@ -10174,7 +10174,7 @@
       "id": "br_cat_progress_07",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1085,
       "sourceEnd": 1110,
       "currentMetadataLines": [
@@ -10209,7 +10209,7 @@
       "id": "br_cat_progress_08",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1111,
       "sourceEnd": 1136,
       "currentMetadataLines": [
@@ -10244,7 +10244,7 @@
       "id": "br_cat_progress_09",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1137,
       "sourceEnd": 1162,
       "currentMetadataLines": [
@@ -10279,7 +10279,7 @@
       "id": "br_cat_progress_10",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1163,
       "sourceEnd": 1188,
       "currentMetadataLines": [
@@ -10314,7 +10314,7 @@
       "id": "br_cat_combat_call",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1189,
       "sourceEnd": 1215,
       "currentMetadataLines": [
@@ -10343,7 +10343,7 @@
       "id": "br_cat_combat_star5",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1216,
       "sourceEnd": 1242,
       "currentMetadataLines": [
@@ -10375,7 +10375,7 @@
       "id": "br_cat_combat_lead",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1243,
       "sourceEnd": 1268,
       "currentMetadataLines": [
@@ -10404,7 +10404,7 @@
       "id": "br_cat_combat_paper",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1269,
       "sourceEnd": 1294,
       "currentMetadataLines": [
@@ -10433,7 +10433,7 @@
       "id": "br_cat_combat_skill",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1295,
       "sourceEnd": 1321,
       "currentMetadataLines": [
@@ -10462,7 +10462,7 @@
       "id": "br_cat_combat_sup",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1322,
       "sourceEnd": 1348,
       "currentMetadataLines": [
@@ -10491,7 +10491,7 @@
       "id": "br_cat_combat_win",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1349,
       "sourceEnd": 1375,
       "currentMetadataLines": [
@@ -10520,7 +10520,7 @@
       "id": "br_cat_combat_lose",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1376,
       "sourceEnd": 1401,
       "currentMetadataLines": [
@@ -10549,7 +10549,7 @@
       "id": "br_cat_combat_level",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1402,
       "sourceEnd": 1427,
       "currentMetadataLines": [
@@ -10578,7 +10578,7 @@
       "id": "br_cat_combat_shout",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1428,
       "sourceEnd": 1454,
       "currentMetadataLines": [
@@ -10607,7 +10607,7 @@
       "id": "br_cat_combat_raid",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1455,
       "sourceEnd": 1480,
       "currentMetadataLines": [
@@ -10636,7 +10636,7 @@
       "id": "br_cat_combat_return",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1481,
       "sourceEnd": 1506,
       "currentMetadataLines": [
@@ -10665,7 +10665,7 @@
       "id": "br_cat_fire",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1507,
       "sourceEnd": 1533,
       "currentMetadataLines": [
@@ -12430,7 +12430,7 @@
       "id": "br_newt_discover",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 46,
       "sourceEnd": 71,
       "currentMetadataLines": [
@@ -12465,7 +12465,7 @@
       "id": "join_newt",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 72,
       "sourceEnd": 99,
       "currentMetadataLines": [
@@ -12500,7 +12500,7 @@
       "id": "br_newt_settle",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 100,
       "sourceEnd": 125,
       "currentMetadataLines": [
@@ -12534,7 +12534,7 @@
       "id": "br_newt_bond_01",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 126,
       "sourceEnd": 154,
       "currentMetadataLines": [
@@ -12563,7 +12563,7 @@
       "id": "br_newt_bond_02",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 155,
       "sourceEnd": 183,
       "currentMetadataLines": [
@@ -12592,7 +12592,7 @@
       "id": "br_newt_bond_03",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 184,
       "sourceEnd": 212,
       "currentMetadataLines": [
@@ -12621,7 +12621,7 @@
       "id": "br_newt_bond_04",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 213,
       "sourceEnd": 241,
       "currentMetadataLines": [
@@ -12650,7 +12650,7 @@
       "id": "br_newt_bond_05",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 242,
       "sourceEnd": 270,
       "currentMetadataLines": [
@@ -12679,7 +12679,7 @@
       "id": "br_newt_camp_01",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 273,
       "sourceEnd": 302,
       "currentMetadataLines": [
@@ -12711,7 +12711,7 @@
       "id": "br_newt_camp_02",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 303,
       "sourceEnd": 332,
       "currentMetadataLines": [
@@ -12743,7 +12743,7 @@
       "id": "br_newt_camp_03",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 333,
       "sourceEnd": 362,
       "currentMetadataLines": [
@@ -12775,7 +12775,7 @@
       "id": "br_newt_daily_01",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 365,
       "sourceEnd": 390,
       "currentMetadataLines": [
@@ -12806,7 +12806,7 @@
       "id": "br_newt_daily_02",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 391,
       "sourceEnd": 417,
       "currentMetadataLines": [
@@ -12837,7 +12837,7 @@
       "id": "br_newt_daily_03",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 418,
       "sourceEnd": 443,
       "currentMetadataLines": [
@@ -12868,7 +12868,7 @@
       "id": "br_newt_daily_04",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 444,
       "sourceEnd": 469,
       "currentMetadataLines": [
@@ -12899,7 +12899,7 @@
       "id": "br_newt_daily_05",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 470,
       "sourceEnd": 495,
       "currentMetadataLines": [
@@ -12930,7 +12930,7 @@
       "id": "br_newt_daily_06",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 496,
       "sourceEnd": 522,
       "currentMetadataLines": [
@@ -12961,7 +12961,7 @@
       "id": "br_newt_daily_07",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 523,
       "sourceEnd": 548,
       "currentMetadataLines": [
@@ -12992,7 +12992,7 @@
       "id": "br_newt_daily_08",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 549,
       "sourceEnd": 574,
       "currentMetadataLines": [
@@ -13023,7 +13023,7 @@
       "id": "br_newt_daily_09",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 575,
       "sourceEnd": 600,
       "currentMetadataLines": [
@@ -13054,7 +13054,7 @@
       "id": "br_newt_daily_10",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 601,
       "sourceEnd": 626,
       "currentMetadataLines": [
@@ -13085,7 +13085,7 @@
       "id": "br_newt_daily_11",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 627,
       "sourceEnd": 652,
       "currentMetadataLines": [
@@ -13122,7 +13122,7 @@
       "id": "br_newt_daily_12",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 653,
       "sourceEnd": 678,
       "currentMetadataLines": [
@@ -13153,7 +13153,7 @@
       "id": "br_newt_daily_13",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 679,
       "sourceEnd": 704,
       "currentMetadataLines": [
@@ -13184,7 +13184,7 @@
       "id": "br_newt_daily_14",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 705,
       "sourceEnd": 730,
       "currentMetadataLines": [
@@ -13215,7 +13215,7 @@
       "id": "br_newt_daily_15",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 731,
       "sourceEnd": 756,
       "currentMetadataLines": [
@@ -13246,7 +13246,7 @@
       "id": "br_newt_daily_16",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 757,
       "sourceEnd": 782,
       "currentMetadataLines": [
@@ -13282,7 +13282,7 @@
       "id": "br_newt_daily_17",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 783,
       "sourceEnd": 808,
       "currentMetadataLines": [
@@ -13318,7 +13318,7 @@
       "id": "br_newt_daily_18",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 809,
       "sourceEnd": 834,
       "currentMetadataLines": [
@@ -13354,7 +13354,7 @@
       "id": "br_newt_daily_19",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 835,
       "sourceEnd": 860,
       "currentMetadataLines": [
@@ -13390,7 +13390,7 @@
       "id": "br_newt_daily_20",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 861,
       "sourceEnd": 886,
       "currentMetadataLines": [
@@ -13426,7 +13426,7 @@
       "id": "br_newt_pair_fox_01",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 889,
       "sourceEnd": 914,
       "currentMetadataLines": [
@@ -13462,7 +13462,7 @@
       "id": "br_newt_pair_fox_02",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 915,
       "sourceEnd": 940,
       "currentMetadataLines": [
@@ -13500,7 +13500,7 @@
       "id": "br_newt_progress_first_raid",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 943,
       "sourceEnd": 968,
       "currentMetadataLines": [
@@ -13534,7 +13534,7 @@
       "id": "br_newt_progress_lava_43",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 969,
       "sourceEnd": 994,
       "currentMetadataLines": [
@@ -13568,7 +13568,7 @@
       "id": "br_newt_progress_lava_50",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 995,
       "sourceEnd": 1020,
       "currentMetadataLines": [
@@ -13603,7 +13603,7 @@
       "id": "br_newt_progress_forge",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1021,
       "sourceEnd": 1046,
       "currentMetadataLines": [
@@ -13638,7 +13638,7 @@
       "id": "br_newt_progress_park",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1047,
       "sourceEnd": 1072,
       "currentMetadataLines": [
@@ -13672,7 +13672,7 @@
       "id": "br_newt_progress_ending1",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1073,
       "sourceEnd": 1098,
       "currentMetadataLines": [
@@ -13707,7 +13707,7 @@
       "id": "br_newt_progress_cycle2",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1099,
       "sourceEnd": 1124,
       "currentMetadataLines": [
@@ -13741,7 +13741,7 @@
       "id": "br_newt_progress_tape5",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1125,
       "sourceEnd": 1150,
       "currentMetadataLines": [
@@ -13772,7 +13772,7 @@
       "id": "br_newt_progress_ending2",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1151,
       "sourceEnd": 1176,
       "currentMetadataLines": [
@@ -13807,7 +13807,7 @@
       "id": "br_newt_progress_patrol",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1177,
       "sourceEnd": 1202,
       "currentMetadataLines": [
@@ -13842,7 +13842,7 @@
       "id": "br_newt_combat_call",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1205,
       "sourceEnd": 1230,
       "currentMetadataLines": [
@@ -13871,7 +13871,7 @@
       "id": "br_newt_combat_star5",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1231,
       "sourceEnd": 1256,
       "currentMetadataLines": [
@@ -13903,7 +13903,7 @@
       "id": "br_newt_combat_sortie",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1257,
       "sourceEnd": 1282,
       "currentMetadataLines": [
@@ -13932,7 +13932,7 @@
       "id": "br_newt_combat_skill",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1283,
       "sourceEnd": 1308,
       "currentMetadataLines": [
@@ -13961,7 +13961,7 @@
       "id": "br_newt_combat_skill_no_special",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1309,
       "sourceEnd": 1334,
       "currentMetadataLines": [
@@ -13990,7 +13990,7 @@
       "id": "br_newt_combat_song",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1335,
       "sourceEnd": 1360,
       "currentMetadataLines": [
@@ -14019,7 +14019,7 @@
       "id": "br_newt_combat_win",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1361,
       "sourceEnd": 1386,
       "currentMetadataLines": [
@@ -14048,7 +14048,7 @@
       "id": "br_newt_combat_loss",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1387,
       "sourceEnd": 1412,
       "currentMetadataLines": [
@@ -14077,7 +14077,7 @@
       "id": "br_newt_combat_shout",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1413,
       "sourceEnd": 1438,
       "currentMetadataLines": [
@@ -14106,7 +14106,7 @@
       "id": "br_newt_fire",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "751b4f41bcf80d63bbb05e327910a82b793f4206",
+      "sourceBlob": "ce1a1c888d9228ac88c4050fb6642240660f6fc8",
       "sourceLine": 1441,
       "sourceEnd": 1467,
       "currentMetadataLines": [
@@ -14138,7 +14138,7 @@
       "id": "br_puppy_discover",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 43,
       "sourceEnd": 68,
       "currentMetadataLines": [
@@ -14172,7 +14172,7 @@
       "id": "join_puppy",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 69,
       "sourceEnd": 96,
       "currentMetadataLines": [
@@ -14206,7 +14206,7 @@
       "id": "br_puppy_settle",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 123,
       "sourceEnd": 148,
       "currentMetadataLines": [
@@ -14240,7 +14240,7 @@
       "id": "br_puppy_bond_01",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 149,
       "sourceEnd": 176,
       "currentMetadataLines": [
@@ -14269,7 +14269,7 @@
       "id": "br_puppy_bond_02",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 177,
       "sourceEnd": 204,
       "currentMetadataLines": [
@@ -14298,7 +14298,7 @@
       "id": "br_puppy_bond_03",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 205,
       "sourceEnd": 232,
       "currentMetadataLines": [
@@ -14327,7 +14327,7 @@
       "id": "br_puppy_bond_04",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 233,
       "sourceEnd": 260,
       "currentMetadataLines": [
@@ -14356,7 +14356,7 @@
       "id": "br_puppy_bond_05",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 261,
       "sourceEnd": 288,
       "currentMetadataLines": [
@@ -14385,7 +14385,7 @@
       "id": "br_puppy_camp_01",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 291,
       "sourceEnd": 319,
       "currentMetadataLines": [
@@ -14417,7 +14417,7 @@
       "id": "br_puppy_camp_02",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 320,
       "sourceEnd": 348,
       "currentMetadataLines": [
@@ -14449,7 +14449,7 @@
       "id": "br_puppy_camp_03",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 349,
       "sourceEnd": 377,
       "currentMetadataLines": [
@@ -14481,7 +14481,7 @@
       "id": "br_puppy_daily_01",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 380,
       "sourceEnd": 405,
       "currentMetadataLines": [
@@ -14512,7 +14512,7 @@
       "id": "br_puppy_daily_02",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 406,
       "sourceEnd": 431,
       "currentMetadataLines": [
@@ -14543,7 +14543,7 @@
       "id": "br_puppy_daily_03",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 432,
       "sourceEnd": 458,
       "currentMetadataLines": [
@@ -14574,7 +14574,7 @@
       "id": "br_puppy_daily_04",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 459,
       "sourceEnd": 485,
       "currentMetadataLines": [
@@ -14605,7 +14605,7 @@
       "id": "br_puppy_daily_05",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 486,
       "sourceEnd": 511,
       "currentMetadataLines": [
@@ -14636,7 +14636,7 @@
       "id": "br_puppy_daily_06",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 512,
       "sourceEnd": 537,
       "currentMetadataLines": [
@@ -14667,7 +14667,7 @@
       "id": "br_puppy_daily_07",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 538,
       "sourceEnd": 563,
       "currentMetadataLines": [
@@ -14698,7 +14698,7 @@
       "id": "br_puppy_daily_08",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 564,
       "sourceEnd": 589,
       "currentMetadataLines": [
@@ -14729,7 +14729,7 @@
       "id": "br_puppy_daily_09",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 590,
       "sourceEnd": 615,
       "currentMetadataLines": [
@@ -14760,7 +14760,7 @@
       "id": "br_puppy_daily_10",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 616,
       "sourceEnd": 641,
       "currentMetadataLines": [
@@ -14791,7 +14791,7 @@
       "id": "br_puppy_daily_11",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 642,
       "sourceEnd": 667,
       "currentMetadataLines": [
@@ -14822,7 +14822,7 @@
       "id": "br_puppy_daily_12",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 668,
       "sourceEnd": 693,
       "currentMetadataLines": [
@@ -14853,7 +14853,7 @@
       "id": "br_puppy_daily_13",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 694,
       "sourceEnd": 719,
       "currentMetadataLines": [
@@ -14890,7 +14890,7 @@
       "id": "br_puppy_daily_14",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 720,
       "sourceEnd": 745,
       "currentMetadataLines": [
@@ -14921,7 +14921,7 @@
       "id": "br_puppy_daily_15",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 746,
       "sourceEnd": 771,
       "currentMetadataLines": [
@@ -14952,7 +14952,7 @@
       "id": "br_puppy_daily_16",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 772,
       "sourceEnd": 797,
       "currentMetadataLines": [
@@ -14989,7 +14989,7 @@
       "id": "br_puppy_daily_17",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 798,
       "sourceEnd": 823,
       "currentMetadataLines": [
@@ -15025,7 +15025,7 @@
       "id": "br_puppy_daily_18",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 824,
       "sourceEnd": 849,
       "currentMetadataLines": [
@@ -15061,7 +15061,7 @@
       "id": "br_puppy_daily_19",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 850,
       "sourceEnd": 875,
       "currentMetadataLines": [
@@ -15097,7 +15097,7 @@
       "id": "br_puppy_daily_20",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 876,
       "sourceEnd": 901,
       "currentMetadataLines": [
@@ -15133,7 +15133,7 @@
       "id": "br_puppy_daily_21",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 902,
       "sourceEnd": 927,
       "currentMetadataLines": [
@@ -15172,7 +15172,7 @@
       "id": "br_puppy_daily_22",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 928,
       "sourceEnd": 953,
       "currentMetadataLines": [
@@ -15211,7 +15211,7 @@
       "id": "br_puppy_pair_mungchi_01",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 956,
       "sourceEnd": 981,
       "currentMetadataLines": [
@@ -15245,7 +15245,7 @@
       "id": "br_puppy_pair_mungchi_02",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 982,
       "sourceEnd": 1007,
       "currentMetadataLines": [
@@ -15280,7 +15280,7 @@
       "id": "br_puppy_pair_mungchi_03",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1008,
       "sourceEnd": 1033,
       "currentMetadataLines": [
@@ -15314,7 +15314,7 @@
       "id": "br_puppy_progress_01",
       "owner": "총괄",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1036,
       "sourceEnd": 1061,
       "currentMetadataLines": [
@@ -15349,7 +15349,7 @@
       "id": "br_puppy_progress_02",
       "owner": "총괄",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1062,
       "sourceEnd": 1087,
       "currentMetadataLines": [
@@ -15385,7 +15385,7 @@
       "id": "br_puppy_progress_03",
       "owner": "총괄",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1088,
       "sourceEnd": 1113,
       "currentMetadataLines": [
@@ -15420,7 +15420,7 @@
       "id": "br_puppy_progress_04",
       "owner": "총괄",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1114,
       "sourceEnd": 1139,
       "currentMetadataLines": [
@@ -15455,7 +15455,7 @@
       "id": "br_puppy_progress_05",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1140,
       "sourceEnd": 1165,
       "currentMetadataLines": [
@@ -15490,7 +15490,7 @@
       "id": "br_puppy_progress_06",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1166,
       "sourceEnd": 1191,
       "currentMetadataLines": [
@@ -15525,7 +15525,7 @@
       "id": "br_puppy_progress_07",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1192,
       "sourceEnd": 1217,
       "currentMetadataLines": [
@@ -15560,7 +15560,7 @@
       "id": "br_puppy_progress_08",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1218,
       "sourceEnd": 1243,
       "currentMetadataLines": [
@@ -15595,7 +15595,7 @@
       "id": "br_puppy_progress_09",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1244,
       "sourceEnd": 1269,
       "currentMetadataLines": [
@@ -15630,7 +15630,7 @@
       "id": "br_puppy_progress_10",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1270,
       "sourceEnd": 1295,
       "currentMetadataLines": [
@@ -15665,7 +15665,7 @@
       "id": "br_puppy_combat_01",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1298,
       "sourceEnd": 1323,
       "currentMetadataLines": [
@@ -15694,7 +15694,7 @@
       "id": "br_puppy_combat_02",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1324,
       "sourceEnd": 1349,
       "currentMetadataLines": [
@@ -15723,7 +15723,7 @@
       "id": "br_puppy_combat_03",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1350,
       "sourceEnd": 1375,
       "currentMetadataLines": [
@@ -15752,7 +15752,7 @@
       "id": "br_puppy_combat_04",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1376,
       "sourceEnd": 1401,
       "currentMetadataLines": [
@@ -15781,7 +15781,7 @@
       "id": "br_puppy_combat_05",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1402,
       "sourceEnd": 1428,
       "currentMetadataLines": [
@@ -15810,7 +15810,7 @@
       "id": "br_puppy_combat_06",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1429,
       "sourceEnd": 1454,
       "currentMetadataLines": [
@@ -15839,7 +15839,7 @@
       "id": "br_puppy_combat_07",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1455,
       "sourceEnd": 1480,
       "currentMetadataLines": [
@@ -15868,7 +15868,7 @@
       "id": "br_puppy_combat_08",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1481,
       "sourceEnd": 1506,
       "currentMetadataLines": [
@@ -15897,7 +15897,7 @@
       "id": "br_puppy_combat_09",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1507,
       "sourceEnd": 1532,
       "currentMetadataLines": [
@@ -15926,7 +15926,7 @@
       "id": "br_puppy_fire",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "c905955870ac82e43bc1bf610d5aa33099da180b",
+      "sourceBlob": "005d77fd6044c2da614e9c5b7cd90b13abbd7163",
       "sourceLine": 1535,
       "sourceEnd": 1560,
       "currentMetadataLines": [
@@ -15958,7 +15958,7 @@
       "id": "br_eutteum_discover",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 58,
       "sourceEnd": 85,
       "currentMetadataLines": [
@@ -15992,7 +15992,7 @@
       "id": "br_eutteum_settle",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 86,
       "sourceEnd": 113,
       "currentMetadataLines": [
@@ -16026,7 +16026,7 @@
       "id": "br_eutteum_join",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 114,
       "sourceEnd": 141,
       "currentMetadataLines": [
@@ -16060,7 +16060,7 @@
       "id": "br_eutteum_bond_01",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 142,
       "sourceEnd": 170,
       "currentMetadataLines": [
@@ -16090,7 +16090,7 @@
       "id": "br_eutteum_bond_02",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 171,
       "sourceEnd": 199,
       "currentMetadataLines": [
@@ -16120,7 +16120,7 @@
       "id": "br_eutteum_bond_03",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 200,
       "sourceEnd": 228,
       "currentMetadataLines": [
@@ -16150,7 +16150,7 @@
       "id": "br_eutteum_bond_04",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 229,
       "sourceEnd": 257,
       "currentMetadataLines": [
@@ -16180,7 +16180,7 @@
       "id": "br_eutteum_bond_05",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 258,
       "sourceEnd": 286,
       "currentMetadataLines": [
@@ -16210,7 +16210,7 @@
       "id": "br_eutteum_camp_01",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 290,
       "sourceEnd": 318,
       "currentMetadataLines": [
@@ -16243,7 +16243,7 @@
       "id": "br_eutteum_camp_02",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 319,
       "sourceEnd": 347,
       "currentMetadataLines": [
@@ -16276,7 +16276,7 @@
       "id": "br_eutteum_camp_03",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 348,
       "sourceEnd": 376,
       "currentMetadataLines": [
@@ -16309,7 +16309,7 @@
       "id": "br_eutteum_daily_01",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 380,
       "sourceEnd": 405,
       "currentMetadataLines": [
@@ -16340,7 +16340,7 @@
       "id": "br_eutteum_daily_02",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 406,
       "sourceEnd": 431,
       "currentMetadataLines": [
@@ -16371,7 +16371,7 @@
       "id": "br_eutteum_daily_03",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 432,
       "sourceEnd": 457,
       "currentMetadataLines": [
@@ -16402,7 +16402,7 @@
       "id": "br_eutteum_daily_04",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 458,
       "sourceEnd": 483,
       "currentMetadataLines": [
@@ -16433,7 +16433,7 @@
       "id": "br_eutteum_daily_05",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 484,
       "sourceEnd": 509,
       "currentMetadataLines": [
@@ -16464,7 +16464,7 @@
       "id": "br_eutteum_daily_06",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 510,
       "sourceEnd": 535,
       "currentMetadataLines": [
@@ -16495,7 +16495,7 @@
       "id": "br_eutteum_daily_07",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 536,
       "sourceEnd": 561,
       "currentMetadataLines": [
@@ -16526,7 +16526,7 @@
       "id": "br_eutteum_daily_08",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 562,
       "sourceEnd": 587,
       "currentMetadataLines": [
@@ -16557,7 +16557,7 @@
       "id": "br_eutteum_daily_09",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 588,
       "sourceEnd": 613,
       "currentMetadataLines": [
@@ -16588,7 +16588,7 @@
       "id": "br_eutteum_daily_10",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 614,
       "sourceEnd": 639,
       "currentMetadataLines": [
@@ -16619,7 +16619,7 @@
       "id": "br_eutteum_daily_11",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 640,
       "sourceEnd": 665,
       "currentMetadataLines": [
@@ -16650,7 +16650,7 @@
       "id": "br_eutteum_daily_12",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 666,
       "sourceEnd": 691,
       "currentMetadataLines": [
@@ -16681,7 +16681,7 @@
       "id": "br_eutteum_daily_13",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 692,
       "sourceEnd": 717,
       "currentMetadataLines": [
@@ -16712,7 +16712,7 @@
       "id": "br_eutteum_daily_14",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 718,
       "sourceEnd": 744,
       "currentMetadataLines": [
@@ -16752,7 +16752,7 @@
       "id": "br_eutteum_daily_15",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 745,
       "sourceEnd": 770,
       "currentMetadataLines": [
@@ -16783,7 +16783,7 @@
       "id": "br_eutteum_daily_16",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 771,
       "sourceEnd": 796,
       "currentMetadataLines": [
@@ -16820,7 +16820,7 @@
       "id": "br_eutteum_daily_17",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 797,
       "sourceEnd": 822,
       "currentMetadataLines": [
@@ -16851,7 +16851,7 @@
       "id": "br_eutteum_daily_18",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 823,
       "sourceEnd": 848,
       "currentMetadataLines": [
@@ -16882,7 +16882,7 @@
       "id": "br_eutteum_daily_19",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 849,
       "sourceEnd": 875,
       "currentMetadataLines": [
@@ -16922,7 +16922,7 @@
       "id": "br_eutteum_pair_mungchi_01",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 879,
       "sourceEnd": 904,
       "currentMetadataLines": [
@@ -16956,7 +16956,7 @@
       "id": "br_eutteum_pair_fox_01",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 905,
       "sourceEnd": 930,
       "currentMetadataLines": [
@@ -16991,7 +16991,7 @@
       "id": "br_eutteum_pair_bori_01",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 931,
       "sourceEnd": 956,
       "currentMetadataLines": [
@@ -17025,7 +17025,7 @@
       "id": "br_eutteum_pair_newt_01",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 957,
       "sourceEnd": 982,
       "currentMetadataLines": [
@@ -17060,7 +17060,7 @@
       "id": "br_eutteum_pair_cat_01",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 983,
       "sourceEnd": 1008,
       "currentMetadataLines": [
@@ -17095,7 +17095,7 @@
       "id": "br_eutteum_pair_nabi_01",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1009,
       "sourceEnd": 1034,
       "currentMetadataLines": [
@@ -17133,7 +17133,7 @@
       "id": "br_eutteum_pair_penguin_01",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1035,
       "sourceEnd": 1060,
       "currentMetadataLines": [
@@ -17168,7 +17168,7 @@
       "id": "br_eutteum_pair_sprite_01",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1061,
       "sourceEnd": 1086,
       "currentMetadataLines": [
@@ -17202,7 +17202,7 @@
       "id": "br_eutteum_pair_puppy_01",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1087,
       "sourceEnd": 1112,
       "currentMetadataLines": [
@@ -17240,7 +17240,7 @@
       "id": "br_eutteum_pair_click_01",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1113,
       "sourceEnd": 1138,
       "currentMetadataLines": [
@@ -17275,7 +17275,7 @@
       "id": "br_eutteum_progress_c2_01",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1158,
       "sourceEnd": 1183,
       "currentMetadataLines": [
@@ -17309,7 +17309,7 @@
       "id": "br_eutteum_progress_c2_02",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1184,
       "sourceEnd": 1209,
       "currentMetadataLines": [
@@ -17340,7 +17340,7 @@
       "id": "br_eutteum_progress_c2_03",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1210,
       "sourceEnd": 1235,
       "currentMetadataLines": [
@@ -17371,7 +17371,7 @@
       "id": "br_eutteum_progress_c2_04",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1236,
       "sourceEnd": 1261,
       "currentMetadataLines": [
@@ -17402,7 +17402,7 @@
       "id": "br_eutteum_progress_c2_05",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1262,
       "sourceEnd": 1287,
       "currentMetadataLines": [
@@ -17433,7 +17433,7 @@
       "id": "br_eutteum_progress_c2_06",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1288,
       "sourceEnd": 1313,
       "currentMetadataLines": [
@@ -17467,7 +17467,7 @@
       "id": "br_eutteum_combat_01",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1317,
       "sourceEnd": 1342,
       "currentMetadataLines": [
@@ -17496,7 +17496,7 @@
       "id": "br_eutteum_combat_02",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1343,
       "sourceEnd": 1368,
       "currentMetadataLines": [
@@ -17525,7 +17525,7 @@
       "id": "br_eutteum_combat_03",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1369,
       "sourceEnd": 1394,
       "currentMetadataLines": [
@@ -17554,7 +17554,7 @@
       "id": "br_eutteum_combat_04",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1395,
       "sourceEnd": 1420,
       "currentMetadataLines": [
@@ -17583,7 +17583,7 @@
       "id": "br_eutteum_combat_05",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1421,
       "sourceEnd": 1446,
       "currentMetadataLines": [
@@ -17612,7 +17612,7 @@
       "id": "br_eutteum_combat_06",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1447,
       "sourceEnd": 1472,
       "currentMetadataLines": [
@@ -17641,7 +17641,7 @@
       "id": "br_eutteum_combat_07",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1473,
       "sourceEnd": 1498,
       "currentMetadataLines": [
@@ -17670,7 +17670,7 @@
       "id": "br_eutteum_combat_08",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1499,
       "sourceEnd": 1524,
       "currentMetadataLines": [
@@ -17699,7 +17699,7 @@
       "id": "br_eutteum_combat_09",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1525,
       "sourceEnd": 1550,
       "currentMetadataLines": [
@@ -17728,7 +17728,7 @@
       "id": "br_eutteum_combat_10",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1551,
       "sourceEnd": 1576,
       "currentMetadataLines": [
@@ -17757,7 +17757,7 @@
       "id": "br_eutteum_combat_11",
       "owner": "eutteum",
       "source": "cast/eutteum.md",
-      "sourceBlob": "c759111d773120e3afb62011cc9e007877f1a6c8",
+      "sourceBlob": "43f8d84e3ad9d5bddf38366449e02471f3ebf790",
       "sourceLine": 1577,
       "sourceEnd": 1602,
       "currentMetadataLines": [
@@ -19867,7 +19867,7 @@
       "id": "c1p03_cat_before",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 69,
       "sourceEnd": 94,
       "currentMetadataLines": [
@@ -19901,7 +19901,7 @@
       "id": "br_cat_sortie",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "ab16145446407777365734b62afb8be8bc8ca904",
+      "sourceBlob": "cc8cd69695fda651b0cd26721cfd5f11beebd575",
       "sourceLine": 1534,
       "sourceEnd": 1557,
       "currentMetadataLines": [

@@ -356,7 +356,7 @@ async function sibling(page,url,errors){
 function quoteCheck(d,brief){
   const due=raidDue(d),calc=autoCalc(d,due.c,due.k,{});
   assert.ok(calc.Q>0);assert.equal(calc.F,0);
-  assert.equal(brief.line,calc.line);assert.equal(brief.odds,'막을 확률 '+Math.round(100*calc.p)+'%');
+  assert.equal(brief.line,calc.summary);assert.equal(brief.odds,'막을 확률 '+Math.round(100*calc.p)+'%');
 }
 async function readBrief(page){return page.evaluate(()=>({line:document.querySelector('#rdCalc').textContent,odds:document.querySelector('#rdAutoOdds').textContent}));}
 async function resultFlag(page){return page.evaluate(()=>({visible:!document.querySelector('#scrRaidRes').hidden,title:document.querySelector('#rrTitle').textContent}));}

@@ -54,7 +54,7 @@ export function townPopInfo(d) {
     rescued += p.rescued;
     migrants += p.migrants;
   }
-  const woke = d.raid ? Math.max(0, d.raid.woke | 0) : 0;   // 밤 행렬에서 깨운 사람(guard.winRaid — 1 · 2회차)
+  const woke = d.raid ? Math.max(0, d.raid.woke | 0) : 0;   // 밤 행렬에 홀린 사람을 구한 수(guard.winRaid — 1 · 2회차)
   const quest = d.quest ? Object.keys(d.quest).length * RESCUE.quest : 0;   // 현장 의뢰로 구한 사람(8-E1)
   const dawn = dawnPop(d);   // 새벽 지도 이주민(7-E1 — 셈)
   const mig = Math.max(0, (d.town && d.town.mig) | 0);   // 만족도로 온 이주민(7-E1 — deco.dayDeco가 쌓는다)
@@ -159,8 +159,8 @@ export const BUILDINGS = [
   { id: 'lodge', name: '동료 숙소', who: '보리', opens: 'hero' },
   { id: 'armory', name: '무기고', who: '뭉치', opens: 'upg', only: 'ammo' },
   { id: 'radio', name: '무전탑', who: '방울', opens: 'pet' },
-  { id: 'guard', name: '수비대 막사', who: '꼬마 도깨비', opens: 'guard' },   // 단계 5: 첫 행렬(수비대 결성) 뒤에 열린다 — 병력 모집 · 공용 장비 · 병과 조 · 승급
-  { id: 'fort', name: '방어 시설', who: '안전모', opens: 'fort' },   // 단계 6: 첫 행렬 뒤 — 시설 칸 · 짓기 · 침식 흔적 · 복구
+  { id: 'guard', name: '수비대 막사', who: '뭉치', opens: 'guard' },   // 단계 5: 첫 행렬(수비대 결성) 뒤에 열린다 — 병력 모집 · 공용 장비 · 병과 조 · 승급
+  { id: 'fort', name: '방어 시설', who: '쪽지', opens: 'fort' },   // 단계 6: 첫 행렬 뒤 — 시설 칸 · 짓기 · 침식 흔적 · 복구
 ];
 
 /* 새 일이 있는 건물(점) — 살 수 있는 강화 · 새로 합류한 영웅 · 호출할 부품 · 올릴 성. opt: { newHero(합류 안내를 아직 안 본 영웅이 있다), petOpen(무전탑이 열렸다) } */

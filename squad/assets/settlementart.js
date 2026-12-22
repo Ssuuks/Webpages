@@ -110,6 +110,63 @@ const FORMATION_HEAD_INSETS = Object.freeze({
   click: '2.2% 32.2% 74.2% 32.2%',
 });
 
+/* 대사 옆 얼굴 — 승인된 VN 전신에서 얼굴만 보인다. 동료는 편성 얼굴과 같은 자리, 주민은 [x, y, 한 변](1024×1536 기준). */
+const SPEAKER_ART = Object.freeze({ folk: 'resident' });
+const SPEAKER_CROPS = Object.freeze({ resident: [393, 33, 254] });
+function speakerFace(who) {
+  const id = SPEAKER_ART[who] ?? who;
+  const crop = SPEAKER_CROPS[id], inset = FORMATION_HEAD_INSETS[id];
+  if (!Object.hasOwn(VN_STILLS, id) || (!crop && !inset)) return null;
+  const frame = document.createElement('span');
+  frame.className = 'speaker-face';
+  const img = document.createElement('img');
+  img.alt = ''; img.decoding = 'async'; img.hidden = true;
+  img.onload = () => {
+    const W = img.naturalWidth, H = img.naturalHeight;
+    let box;
+    if (crop) box = [crop[0] / 1024 * W, crop[1] / 1536 * H, crop[2] / 1024 * W, crop[2] / 1536 * H];
+    else {
+      const [t, r, b, l] = inset.split(' ').map((v) => parseFloat(v) / 100);
+      box = [l * W, t * H, (1 - l - r) * W, (1 - t - b) * H];
+    }
+    // object-view-box가 없는 브라우저(사파리)에서도 같은 자리: 정사각 틀에 상자를 꽉 채운다
+    const k = 100 / Math.min(box[2], box[3]);
+    img.style.width = `${W * k}%`; img.style.height = `${H * k}%`;
+    img.style.left = `${50 - (box[0] + box[2] / 2) * k}%`;
+    img.style.top = `${-box[1] * k}%`;
+    img.hidden = false;
+  };
+  img.onerror = () => { frame.remove(); };
+  frame.append(img);
+  img.src = VN_STILLS[id];
+  return frame;
+}
+/* 대사 한 줄: 얼굴 · 이름 · 말. 그림이 없는 화자는 이름과 말만 */
+export function speakerLine(el, line, name = '') {
+  el.textContent = '';
+  el.hidden = !line;
+  if (!line) return;
+  const face = speakerFace(line.who);
+  const words = document.createElement('span');
+  words.className = 'speaker-words';
+  const b = document.createElement('b');
+  b.textContent = name;
+  words.append(b, line.text);
+  if (face) el.append(face, words); else el.append(words);
+}
+/* '결과 — 덧붙이는 말'을 두 줄로: 앞은 그대로, 뒤는 아래 작은 줄 */
+export function dashText(el, text) {
+  const [main, ...rest] = String(text).split(' — ');
+  el.textContent = main;
+  for (const more of rest) {
+    const s = document.createElement('span');
+    s.className = 'line-sub';
+    s.textContent = more;
+    el.append(s);
+  }
+  return el;
+}
+
 let activeFormationMotion = null;
 function formationClip(id) {
   const scene=JOIN_SCENE_MOTION[id];
