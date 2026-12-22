@@ -105,13 +105,14 @@ export function createRepository({ adapter, identity, writerId, priorIdentities=
       return verifyRecoveryFloor(raw,acceptedIdentity(raw));
     }
   }
-  async function replaceDamaged(token, game, source, {signal, confirm} = {}) {
+  async function replaceDamaged(token, game, source, {signal, confirm, restart = false} = {}) {
     check(confirm === 'discard-unverified-history', 'confirmation-required');
     check(record(token) && Object.hasOwn(token, 'raw'), 'invalid-input');
     const expected = structuredClone(token.raw);
     const raw = await adapter.read();
     if (!sameRaw(expected, raw)) return fail('recovery-conflict');
-    await damaged(raw);
+    check(raw !== undefined, 'missing');
+    if (!restart) await damaged(raw);
     const lineage = newLineage();
     check(id(lineage) && lineage !== raw?.lineage && lineage !== source?.lineage, 'invalid-lineage');
     // Never reactivate old pending work when the receipt floor cannot be trusted.
@@ -298,6 +299,13 @@ export function createRepository({ adapter, identity, writerId, priorIdentities=
     resetDamaged: safely(async (token, game, options) => {
       game = copy(game); check(record(game));
       return replaceDamaged(token, game, null, options);
+    }),
+    // The player gave up an unreadable slot and starts over: same new lineage and
+    // quarantine as resetDamaged, but a verified receipt floor does not block it.
+    restartDamaged: safely(async (token, game, { signal, confirm } = {}) => {
+      check(confirm === 'discard-current-progress', 'confirmation-required');
+      game = copy(game); check(record(game));
+      return replaceDamaged(token, game, null, { signal, confirm: 'discard-unverified-history', restart: true });
     }),
     restoreDamaged: safely(async (token, backup, options) => {
       const source = await parseBackup(backup);
