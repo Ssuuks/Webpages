@@ -59,6 +59,23 @@ const SKILL_FACE_SOURCE = Object.freeze({
   "eutteum": productImage('product.art-concepts.br-character.eutteum.eutteum-vn-pose-serious-v01'),
   "click": productImage('product.art-concepts.br-character.click.click-vn-pose-serious-v01')
 });
+// Authored HUD face framing: [head center x, crop top y, square side], all normalized to source width.
+// The upper silhouette includes hats, ponytails, raised hands and tools, so its width is
+// not a reliable head measure. Keep the source art and 128px canvas; only framing differs.
+// Main cranial/head scale is kept comparable while retaining recognizable hair and headwear.
+const SKILL_FACE_CROP = Object.freeze({
+  "mungchi": [0.5, 0.115, 0.305],
+  "fox": [0.51, 0.022, 0.285],
+  "bori": [0.49, 0, 0.29],
+  "penguin": [0.495, 0.007, 0.27],
+  "nabi": [0.49, 0.005, 0.27],
+  "cat": [0.5, 0.02, 0.27],
+  "sprite": [0.53, 0.03, 0.275],
+  "newt": [0.53, 0.063, 0.285],
+  "puppy": [0.5, 0.022, 0.28],
+  "eutteum": [0.47, 0.072, 0.31],
+  "click": [0.5, 0.043, 0.27]
+});
 import { upgState, heroLimitOf, townPop, townStageInfo, resultTownDot } from './town.js';
 import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle } from './townview.js';
 import { createDecoView } from './decoview.js';
@@ -5083,41 +5100,19 @@ function setSkillFace() {
     const fallback = faceEl(s.hero.id, 2);
     face.appendChild(fallback);
     const heroId = s.hero.id;
-    const src = SKILL_FACE_SOURCE[heroId];
-    if (src) {
+    const src = SKILL_FACE_SOURCE[heroId], crop = SKILL_FACE_CROP[heroId];
+    if (src && crop) {
       const image = new Image(); image.decoding = 'async';
       image.onload = () => {
         if (!fallback.isConnected || !image.naturalWidth || !image.naturalHeight) return;
         try {
-          // Mungchi's raised scarf is not part of the face bounds. Explicit crop measured
-          // on #436 serious source (1024×1536), normalized for proportional source sizes.
-          if (heroId === 'mungchi') {
-            const c = document.createElement('canvas'); c.width = c.height = 128;
-            const cg = c.getContext('2d'); cg.imageSmoothingQuality = 'high';
-            const k = image.naturalWidth / 1024;
-            if (Math.abs(image.naturalHeight / image.naturalWidth - 1.5) < 0.001) {
-              cg.drawImage(image, 345*k, 120*k, 320*k, 320*k, 0, 0, 128, 128);
-              fallback.replaceWith(c);
-              return;
-            }
-          }
-          // Crop the upper silhouette from the face-edited #436 full-body source; keep fallback on failure.
-          const sample = document.createElement('canvas'); sample.width = 96; sample.height = Math.round(96 * image.naturalHeight / image.naturalWidth);
-          const g = sample.getContext('2d', {willReadFrequently:true}); g.drawImage(image,0,0,sample.width,sample.height);
-          const {data} = g.getImageData(0,0,sample.width,sample.height);
-          let top=sample.height, bottom=0;
-          for(let y=0;y<sample.height;y++) for(let x=0;x<sample.width;x++) if(data[(y*sample.width+x)*4+3]>200){top=Math.min(top,y);bottom=Math.max(bottom,y);}
-          if(bottom<=top)return;
-          const edge=Math.min(sample.height-1, Math.round(top+(bottom-top)*0.24));
-          let left=sample.width,right=0;
-          for(let y=top;y<=edge;y++)for(let x=0;x<sample.width;x++)if(data[(y*sample.width+x)*4+3]>200){left=Math.min(left,x);right=Math.max(right,x);}
-          if(right<=left)return;
-          const span=Math.min(sample.width,Math.max(edge-top+1,(right-left+1)*0.88));
-          const sx=Math.max(0,Math.min(sample.width-span,(left+right-span)/2));
-          const sy=Math.max(0,Math.min(sample.height-span,top-2));
-          const c=document.createElement('canvas'); c.width=c.height=128;
-          const cg=c.getContext('2d'); cg.imageSmoothingQuality='high'; const k=image.naturalWidth/sample.width;
-          cg.drawImage(image,sx*k,sy*k,span*k,span*k,0,0,128,128);
+          const w = image.naturalWidth, h = image.naturalHeight;
+          const side = Math.min(w,h,w*crop[2]);
+          const sx = Math.max(0,Math.min(w-side,w*crop[0]-side/2));
+          const sy = Math.max(0,Math.min(h-side,w*crop[1]));
+          const c = document.createElement('canvas'); c.width = c.height = 128;
+          const cg = c.getContext('2d'); cg.imageSmoothingQuality = 'high';
+          cg.drawImage(image,sx,sy,side,side,0,0,128,128);
           fallback.replaceWith(c);
         } catch { /* old portrait remains */ }
       };
