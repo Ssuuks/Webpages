@@ -147,10 +147,10 @@ import {ammoUnlocked} from '../../assets/domain/roster.js';
 import {labOpen} from '../../assets/lab.js';
 test('P05 unlock reactions reuse authored lines and play one at a time between the confession and the parade',()=>{
   const shock=byId('br_eutteum_progress_c2_03'), research=byId('c02p05_research');
-  for(const maxL of [70,71,73,74]){
-    // Shock opens on the very clear that plays its scene (L73); the laboratory opens with P05.
-    assert.equal(ammoUnlocked(publishedCatalog,'roster-ammo:shock',{stars:500,cycle2MaxLevel:maxL},false),maxL===74);
-    assert.equal(labOpen({cyc:{2:{maxL}}}),maxL>=71);
+  for(const maxL of [70,71,73,74,76,77]){
+    // Each opens on the very clear that plays its scene: shock L73, laboratory L76.
+    assert.equal(ammoUnlocked(publishedCatalog,'roster-ammo:shock',{stars:500,cycle2MaxLevel:maxL},false),maxL>=74);
+    assert.equal(labOpen({cyc:{2:{maxL}}}),maxL>=77);
   }
   assert.equal(shock.source.path,'work/base-remaster/cast/eutteum.md');
   assert.equal(shock.after,'chief56');

@@ -1,11 +1,12 @@
-/* 연구소(STORY.md 10.1 — 8-E3) — DOM 없는 셈. 2회차 5장 끝에 연다. 현장 노트(quest.notes)가 단계의 need에 닿으면 두 갈래 가운데 하나를 고른다(바꾸기 무료).
+/* 연구소(STORY.md 10.1 — 8-E3) — DOM 없는 셈. 2장 L76 승리로 소개 장면과 함께 연다. 현장 노트(quest.notes)가 단계의 need에 닿으면 두 갈래 가운데 하나를 고른다(바꾸기 무료).
    고른 것은 원정에만 든다: 판 안의 것은 labOpt → core opt.lab, 판 밖의 것(coin · sig)은 labMeta(원정 정산). 저장: lab ['', …] */
-import { chapterEnds } from './store.js';
+import { c02RewardLevel } from './c02.js';
 import { notes } from './quest.js';
 import { addSig } from './mates.js';
 import { LAB_RUN } from './roster.js';
 
-export const LAB_OPEN = 5;   // 2회차 5장 끝(chapterEnds ≥ 5 — CHAPTER_UNLOCKS의 'lab')
+export const LAB_OPEN = c02RewardLevel('research');   // 이 판을 이기면 연다(C02 보상 데이터)
+export const LAB_LOCK = `2장 레벨 ${LAB_OPEN}을 이기면 열려요`;
 export const LAB_ROWS = [
   { need: 5, a: { id: 'card4', name: '넓은 탁자', text: '첫 보스 뒤 카드 4장' }, b: { id: 'rr', name: '여분 주사위', text: '다시 뽑기 +1' } },
   { need: 12, a: { id: 'crate', name: '튼튼한 상자', text: '보급 상자 병력 +20%' }, b: { id: 'trap', name: '함정 지도', text: '톱날 · 불 · 낙석 · 지뢰에 잃는 병사 −20%' } },
@@ -16,7 +17,7 @@ export const LAB_ROWS = [
 ];
 export const LAB_META = { coin: 0.2, sig: 2 };   // [초안]
 
-export const labOpen = (d) => chapterEnds(d) >= LAB_OPEN;
+export const labOpen = (d) => (d.cyc?.[2]?.maxL ?? 1) > LAB_OPEN;
 export function labPicks(d) {
   const have = Array.isArray(d.lab) ? d.lab : [];
   const n = notes(d);
@@ -27,7 +28,7 @@ export function labInfo(d) {
   return { open, notes: n, rows: LAB_ROWS.map((r, i) => ({ n: i, need: r.need, a: r.a, b: r.b, pick: picks[i], can: open && n >= r.need })) };
 }
 export function choose(d, n, id) {
-  if (!labOpen(d)) return '2장 5지역을 끝내면 열려요';
+  if (!labOpen(d)) return LAB_LOCK;
   if (!Number.isInteger(n) || n < 0 || n >= LAB_ROWS.length) return '';
   const r = LAB_ROWS[n];
   if (notes(d) < r.need) return `현장 노트 ${r.need}개가 필요해요`;

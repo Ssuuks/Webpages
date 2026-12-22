@@ -225,10 +225,12 @@ test('M05 native terminal fact projection, G01 settlement and M01 command',()=>{
 });
 test('M05 research unlock/notes/choice, free switch, rounding, M02 signals and duplicate receipt',()=>{
  const normal=context();
- const ctx={...normal,progress:{...normal.progress,cyc:{...normal.progress.cyc,2:{...normal.progress.cyc[2],maxL:71}}}},w=wallet(),state=cp(createVillage());
+ const ctx={...normal,progress:{...normal.progress,cyc:{...normal.progress.cyc,2:{...normal.progress.cyc[2],maxL:77}}}},w=wallet(),state=cp(createVillage());
  state.quest=Object.fromEntries(Array.from({length:55},(_,i)=>[i+1,1]));
  assert.equal(reduceVillage(createVillage(),ctx,{type:'choose-research',row:5,id:'coin'},port(w)).ok,false);
  assert.equal(reduceVillage(state,ctx,{type:'choose-research',row:0,id:'coin'},port(w)).ok,false);
+ // Clearing L75 is not enough; the L76 clear opens it together with its scene.
+ assert.equal(reduceVillage(state,{...ctx,progress:{...ctx.progress,cyc:{...ctx.progress.cyc,2:{...ctx.progress.cyc[2],maxL:76}}}},{type:'choose-research',row:0,id:'card4'},port(w)).ok,false);
  let a=apply(state,ctx,w,{type:'choose-research',row:0,id:'card4'});
  assert.deepEqual(villageQuery(a.state,ctx,port(w)).labOpt,['card4']);
  a=apply(a.state,ctx,w,{type:'choose-research',row:5,id:'coin'});

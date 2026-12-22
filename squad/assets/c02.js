@@ -15,6 +15,10 @@ export const c02Playable=L=>!!c02RegionAt(L);
 const rosterAmmo=new Set(['rapid','frost','acid','burst','shock']);
 // The stage whose clear opens a reward: its own stage in the region, otherwise the region's last.
 const rewardLevel=(r,reward)=>reward.afterStage?r.start+reward.afterStage-1:r.end;
+export const c02RewardLevel=id=>{
+  for(const r of C02_REGIONS)for(const x of r.rewardCandidates??[])if(x.id===id)return rewardLevel(r,x);
+  return Infinity;
+};
 export const c02RewardUnlocked=(id,maxLevel)=>C02_REGIONS.some(r=>r.rewardCandidates?.some(x=>x.id===id&&maxLevel>rewardLevel(r,x)));
 export const c02AmmoRegion=id=>C02_REGIONS.find(r=>rosterAmmo.has(id)&&r.rewardCandidates?.some(reward=>reward.id===id));
 export const c02AmmoUnlocked=(id,maxLevel)=>rosterAmmo.has(id)&&c02RewardUnlocked(id,maxLevel);

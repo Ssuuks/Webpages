@@ -3,7 +3,7 @@ import { ROAD } from './core.js';
 import { BIOMES } from './roster.js';
 import { maxCycle } from './store.js';
 import { questInfo, notesInfo, QUEST, QUEST_REGIONS } from './quest.js';
-import { labInfo, labOpen, LAB_OPEN } from './lab.js';
+import { labInfo, labOpen, LAB_LOCK } from './lab.js';
 import { newsText } from './village.js';
 import { DECO_BY_ID, dawnMap } from './deco.js';
 import { BIOME, SHEETS } from './pix/art.js';
@@ -13,7 +13,6 @@ import { fitView, makeView } from './view.js';
 
 export const boardOpen = (d) => maxCycle(d) >= QUEST.cycle;
 export const BOARD_LOCK = '1장 엔딩 뒤에 열려요';
-export const LAB_LOCK = `2장 ${LAB_OPEN}지역을 끝내면 열려요`;
 const PAUSE = '비상 — 게시판이 멈췄어요';
 const LANDMARKS = ['cactus', 'pine', 'rubble', 'shroom', 'vent', 'booth'];
 const artCache = new Map();

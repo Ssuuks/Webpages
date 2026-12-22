@@ -94,11 +94,6 @@ export const C02_REGION_DESIGN = [
     "provisionalStageCount": 15,
     "rewardCandidates": [
       {
-        "id": "research",
-        "label": "연구소",
-        "status": "pending"
-      },
-      {
         "id": "mortar",
         "label": "박격포 (기존 방어시설 · 신규 해금 아님)",
         "status": "pending"
@@ -116,6 +111,12 @@ export const C02_REGION_DESIGN = [
         "label": "전격탄",
         "status": "pending",
         "afterStage": 3
+      },
+      {
+        "id": "research",
+        "label": "연구소",
+        "status": "pending",
+        "afterStage": 6
       },
       {
         "id": "execute",
