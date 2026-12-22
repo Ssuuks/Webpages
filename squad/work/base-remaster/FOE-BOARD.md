@@ -132,7 +132,7 @@ G02는 도로/아레나의 자기 배치 정책에서 후보 인수. S1의 배�
 
 ### 5.6 보스가 데려오는 몸 — 2026-12-22 사용자 결정
 
-얼어붙은 보초(`bfoe:sentry`, 빙수) · 분신(`bfoe:decoy`, 뽀글이) · 밀려오는 벽 / 금 간 벽(`bfoe:wall`, `bfoe:wall-weak`, 와장창) · 불붙은 드럼통(`bfoe:hot-drum`, 화르륵)은 보스전에서만 나온다. 길 배치에는 쓰지 않는다. 그림은 기존 방패 좀비(실행 중 얼음 색), 보스 자신, 길의 벽, 드럼통을 재사용하며 새 어셋은 없다. 규칙과 결과는 [보스 대결](../combat-design/boss-duel-2026-12-22/README.md).
+얼어붙은 보초(`bfoe:sentry`, 빙수) · 분신(`bfoe:decoy`, 뽀글이) · 밀려오는 벽 / 금 간 벽(`bfoe:wall`, `bfoe:wall-weak`, 와장창) · 불붙은 드럼통(`bfoe:hot-drum`, 화르륵)은 보스전에서만 나온다. 길 배치에는 쓰지 않는다. 그림은 기존 방패 좀비(실행 중 얼음 색), 보스 자신, 길의 벽, 드럼통을 재사용하며 새 어셋은 없다. 중간보스 6종도 같은 몸을 적은 수로 쓴다. 규칙과 결과는 [보스 대결](../combat-design/boss-duel-2026-12-22/README.md).
 
 ## 6. 적 티어·전술 유형·표적 우선순위 (CD-TARGET, 사용자 승인)
 
@@ -172,7 +172,7 @@ G02는 도로/아레나의 자기 배치 정책에서 후보 인수. S1의 배�
 | bboss:park | T5 | 90 | tank, melee, summon |
 | bboss:grand (무한모드 대왕) | T5 | 75 | tank, melee, summon |
 | bboss:mid-lost-giant | T4 | 77 | tank, melee |
-| bboss:mid-yeti | T4 | 78 | tank, melee |
+| bboss:mid-yeti | T4 | 78 | tank, melee, summon |
 | bboss:mid-demolition | T4 | 79 | tank, area, summon |
 | bboss:mid-mycelium | T4 | 80 | tank, ranged, summon |
 | bboss:mid-coal | T4 | 82 | tank, ranged, melee |
